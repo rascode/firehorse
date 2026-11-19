@@ -319,12 +319,12 @@ if (finder) {
         const count = Math.round((name.length * 913 + i * 4021) % 48000 + 1200);
         return [{ n, label, tone, icon, unit, count, handle: `@${handle}${i ? i : ""}`, face: faces[(name.length + i) % faces.length], role: roles[(i + name.length) % roles.length], match: 98 - i * 7 }];
       });
-      status.innerHTML = `<span class="fh-badge" data-tone="lime">${items.length} profiles</span><span class="fh-muted">Sample results · ranked by match</span>`;
+      status.innerHTML = `<span class="fh-badge fh-badge--count" data-tone="lime">${items.length} profiles</span><span class="fh-muted">Sample results · ranked by match</span>`;
       out.innerHTML = items.map((it) => `<li data-tone="${it.tone}">
         <span class="fh-avatar fh-avatar--circle"><img src="/img/avatars/${it.face}.webp" alt=""></span>
         <div style="flex:1;min-inline-size:0"><p class="fh-list__title">${name.replace(/[<>&]/g, "")} <span class="fh-icon-tile" style="--fh-icon-tile:1.3rem;vertical-align:middle"><i class="fh-icon fh-icon--${it.icon}" aria-hidden="true"></i></span></p>
         <p class="fh-list__meta">${it.handle} · ${it.label} · ${it.role} · ${it.count.toLocaleString()} ${it.unit}</p></div>
-        <span class="fh-badge" data-tone="${it.match > 90 ? "lime" : "amber"}">${it.match}% match</span>
+        <span class="fh-badge fh-badge--count" data-tone="${it.match > 90 ? "lime" : "amber"}">${it.match}% match</span>
         <button class="fh-button fh-button--etched" type="button" data-finder-add>Add</button></li>`).join("");
     }, 650);
   };

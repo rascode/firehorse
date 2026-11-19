@@ -32,7 +32,7 @@
       "meaning": "a tone mark or icon block at the start",
       "cardinality": "one",
       "accepts": [
-        "MRK",
+        "BDG",
         "CUB"
       ]
     },
@@ -248,7 +248,7 @@
           "required": false,
           "accepts": [
             "CUB",
-            "MRK"
+            "BDG"
           ]
         },
         {
@@ -522,6 +522,10 @@
         }
       ]
     },
+    "BDG": {
+      "layer": "part",
+      "transparent": false
+    },
     "BIZ": {
       "layer": "composite",
       "transparent": false,
@@ -533,7 +537,7 @@
           "required": false,
           "accepts": [
             "CUB",
-            "MRK"
+            "BDG"
           ]
         },
         {
@@ -723,7 +727,7 @@
           "required": false,
           "accepts": [
             "CUB",
-            "MRK"
+            "BDG"
           ]
         },
         {
@@ -1167,7 +1171,7 @@
           "required": false,
           "accepts": [
             "CUB",
-            "MRK"
+            "BDG"
           ]
         },
         {
@@ -1731,7 +1735,7 @@
           "required": false,
           "accepts": [
             "CUB",
-            "MRK"
+            "BDG"
           ]
         },
         {
@@ -1855,7 +1859,7 @@
           "required": false,
           "accepts": [
             "CUB",
-            "MRK"
+            "BDG"
           ]
         },
         {
@@ -1974,7 +1978,7 @@
           "required": true,
           "accepts": [
             "CUB",
-            "MRK"
+            "BDG"
           ]
         },
         {
@@ -2423,7 +2427,7 @@
           "accepts": [
             "AVT",
             "CUB",
-            "MRK"
+            "BDG"
           ],
           "default": "AVT"
         },
@@ -2957,7 +2961,7 @@
           "required": false,
           "accepts": [
             "CUB",
-            "MRK"
+            "BDG"
           ]
         },
         {
@@ -3569,7 +3573,7 @@
           "accepts": [
             "AVT",
             "CUB",
-            "MRK"
+            "BDG"
           ]
         },
         {
@@ -4163,7 +4167,7 @@
           "required": false,
           "accepts": [
             "CUB",
-            "MRK"
+            "BDG"
           ]
         },
         {
@@ -4507,7 +4511,7 @@
           "required": false,
           "accepts": [
             "CUB",
-            "MRK"
+            "BDG"
           ]
         },
         {
@@ -4803,7 +4807,7 @@
           "required": false,
           "accepts": [
             "CUB",
-            "MRK"
+            "BDG"
           ]
         },
         {
@@ -5104,7 +5108,7 @@
           "required": false,
           "accepts": [
             "CUB",
-            "MRK"
+            "BDG"
           ]
         },
         {
@@ -5922,7 +5926,7 @@
           "required": true,
           "accepts": [
             "CUB",
-            "MRK"
+            "BDG"
           ]
         },
         {
@@ -5957,7 +5961,7 @@
           "required": false,
           "accepts": [
             "CUB",
-            "MRK"
+            "BDG"
           ]
         },
         {

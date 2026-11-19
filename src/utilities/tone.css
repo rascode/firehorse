@@ -55,7 +55,7 @@
    * low to urgent reads as more of the same colour, never as a status. resolveValue() gives each option its
    * step (r.optionSet.options[].ramp, 1 to 4). The hue is --fh-ramp-hue (orange by default, display-rules.json
    * ramp.hue); step 4 also takes a heavier weight.
-   *   <span class="fh-value fh-value--dot" data-ramp="3" data-fh="VAL-1.1"><span class="fh-dot"></span>High</span> */
+   *   <span class="fh-value fh-value--dot" data-ramp="3" data-fh="VAL-1.1"><span class="fh-badge fh-badge--dot"></span>High</span> */
   [data-ramp] { --fh-tone: color-mix(in oklab, var(--fh-ramp-hue, var(--fh-tone-orange)) var(--_ramp, 100%), var(--fh-tone-neutral)); --fh-tone-fill: color-mix(in oklab, var(--fh-ramp-fill, var(--fh-fill-orange)) var(--_ramp, 100%), var(--fh-fill-neutral)); }
   [data-ramp="1"] { --_ramp: 30%; }
   [data-ramp="2"] { --_ramp: 60%; }

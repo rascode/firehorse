@@ -201,8 +201,8 @@
 
 @layer fh.components {
   /* —— Menu extras: labels, icons, shortcuts, checks, danger —— */
-  /* The section labels: the head's title and every group label, one pattern (--fh-section-label-color, -weight). A shortcut is the Kbd part
-     (content/kbd.css): a box per key. */
+  /* The section labels: the head's title and every group label, one pattern (--fh-section-label-color, -weight). A shortcut is the key badge
+     (actions/badge.css, the key badge): a box per key. */
   :is(.fh-menu__label, .fh-menu__title) {
     margin: 0;
     color: var(--fh-section-label-color, var(--fh-color-text));

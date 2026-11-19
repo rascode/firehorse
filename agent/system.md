@@ -183,7 +183,7 @@ enhancer. Use one dock per page. Don't repeat the dock's section chips in the
 header: the header carries site destinations, the dock carries the page.
 For the dock title use a segmented eyebrow pill whose parts roll with the
 section in view (live dot, label, then "NN / total"):
-`<p class="fh-eyebrow-pill fh-dock__heading" data-tone="accent"><span class="fh-dot fh-dot--live"></span><span class="fh-eyebrow-pill__seg"><span class="fh-rollover" data-fh-rollover="sections" data-fh-default="Name"><span class="fh-rollover__item">Name</span></span></span><span class="fh-eyebrow-pill__seg"><strong><span class="fh-rollover" data-fh-rollover="sections" data-fh-part="index" data-fh-default="v1" aria-hidden="true"><span class="fh-rollover__item">v1</span></span></strong></span></p>`
+`<p class="fh-eyebrow-pill fh-dock__heading" data-tone="accent"><span class="fh-badge fh-badge--dot fh-badge--live"></span><span class="fh-eyebrow-pill__seg"><span class="fh-rollover" data-fh-rollover="sections" data-fh-default="Name"><span class="fh-rollover__item">Name</span></span></span><span class="fh-eyebrow-pill__seg"><strong><span class="fh-rollover" data-fh-rollover="sections" data-fh-part="index" data-fh-default="v1" aria-hidden="true"><span class="fh-rollover__item">v1</span></span></strong></span></p>`
 and give each section `data-fh-label` (and `data-fh-index` for its number).
 The pill and its dot take the section's tone.
 Number section chips with `fh-chip--indexed` + `<b class="fh-chip__index">NN</b>`
@@ -287,7 +287,7 @@ the brand works in both schemes:
 
 Public component knobs: `--fh-button-bg`, `--fh-button-fg`, `--fh-button-border`,
 `--fh-button-radius`, `--fh-button-font`, `--fh-card-radius`, `--fh-dialog-size`,
-`--fh-dot-size`, `--fh-gap`, `--fh-grid-min`, `--fh-grid-max-cols`, `--fh-split`,
+`--fh-badge-dot`, `--fh-gap`, `--fh-grid-min`, `--fh-grid-max-cols`, `--fh-split`,
 `--fh-align`, `--fh-justify`, `--fh-measure-max`, `--fh-ratio`, `--fh-reel-item`,
 `--fh-action-color`.
 

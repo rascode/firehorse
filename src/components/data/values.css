@@ -10,7 +10,7 @@
  * file only lays them out and adds what no part has: alignment, figures, the empty dash, the edit affordance
  * and the one size step. Agent doc: agent/components/values.md.
  *
- *   <span class="fh-value fh-value--dot" data-tone="sky" data-fh="VAL-1.1"><span class="fh-dot"></span>running</span>
+ *   <span class="fh-value fh-value--dot" data-tone="sky" data-fh="VAL-1.1"><span class="fh-badge fh-badge--dot"></span>running</span>
  *
  * Groups: VAL-1 Option · VAL-2 Options · VAL-3 Entity · VAL-4 Money · VAL-5 Ratio · VAL-6 Number ·
  * VAL-7 Temporal · VAL-8 File · VAL-9 Link · VAL-10 Flag · VAL-11 Prose, text and code · VAL-12 Place.
@@ -144,7 +144,7 @@
   }
 
   /* —— VAL-1 Option, VAL-2 Options: chips at the family's size —— */
-  .fh-value > .fh-dot { --fh-dot-size: 0.45em; }
+  .fh-value > .fh-badge--dot { --fh-badge-dot: 0.45em; }
 
   .fh-value .fh-chip {
     font-family: var(--fh-type-meta-family, var(--fh-font-sans));
@@ -154,7 +154,7 @@
     text-transform: none;
   }
 
-  .fh-value .fh-badge {
+  .fh-value :is(.fh-badge--label, .fh-badge--count) {
     font-family: var(--fh-type-meta-family, var(--fh-font-sans));
     font-size: var(--fh-type-meta);
     font-weight: var(--fh-type-meta-weight);
@@ -171,7 +171,7 @@
   .fh-value--lg {
     --_chip-pad: var(--fh-value-chip-pad-lg, calc(var(--fh-gap-bound) + var(--fh-border-heavy)));
   }
-  .fh-value :is(.fh-chip, .fh-badge) {
+  .fh-value :is(.fh-chip, :is(.fh-badge--label, .fh-badge--count)) {
     box-sizing: border-box;
     block-size: calc(1lh + 2 * (var(--_chip-pad) + var(--fh-border-thin)));
     padding-block: 0;
@@ -424,7 +424,7 @@
       gap: var(--fh-gap-bound);
     }
 
-    & .fh-dot { --fh-dot-size: 0.45em; }
+    & .fh-badge--dot { --fh-badge-dot: 0.45em; }
 
     & b {
       color: var(--fh-color-text);
@@ -468,7 +468,7 @@
   .fh-value--media .fh-card__media { inline-size: var(--fh-value-media, var(--fh-spark-value)); border-radius: var(--fh-card-radius, var(--fh-radius-md)); overflow: hidden; }
   .fh-value--media-badge { position: relative; display: inline-block; }
   .fh-value--media-badge .fh-card__media { inline-size: var(--fh-value-media, var(--fh-spark-value)); margin: 0; }
-  .fh-value--media-badge .fh-badge {
+  .fh-value--media-badge :is(.fh-badge--label, .fh-badge--count) {
     position: absolute;
     inset-block-end: var(--fh-gap-bound);
     inset-inline-end: var(--fh-gap-bound);
@@ -573,7 +573,7 @@
     gap: var(--fh-gap-related);
     min-inline-size: 0;
 
-    & > .fh-dot { --fh-dot-size: 0.45em; }
+    & > .fh-badge--dot { --fh-badge-dot: 0.45em; }
     & > .fh-value__sub { overflow: hidden; text-overflow: ellipsis; }
   }
 

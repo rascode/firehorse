@@ -226,7 +226,7 @@
       justify-items: center;
       min-inline-size: 0;
 
-      & .fh-label, & .fh-badge, & .fh-sidenav__label, & .fh-sidenav__chevron, & .fh-sidenav__children {
+      & .fh-label, & :is(.fh-badge--label, .fh-badge--count), & .fh-sidenav__label, & .fh-sidenav__chevron, & .fh-sidenav__children {
         display: none;
       }
 
@@ -1346,7 +1346,7 @@
     overflow: visible;
   }
 
-  .fh-sidebar[data-fh-side="rail"] .fh-sidebar__item .fh-badge {
+  .fh-sidebar[data-fh-side="rail"] .fh-sidebar__item :is(.fh-badge--label, .fh-badge--count) {
     block-size: 1px;
     inline-size: 1px;
     margin: calc(-1 * var(--fh-border-thin));
@@ -1558,7 +1558,7 @@
     --_env-pad-i: var(--fh-env-pad-inline, var(--fh-inset-control));
     --_env-frame: var(--fh-env-frame, var(--fh-item-frame));
     --_env-gap: var(--fh-env-gap, var(--fh-gap-related));
-    --_env-dot: var(--fh-env-dot, var(--fh-dot-size, .4rem));
+    --_env-dot: var(--fh-env-dot, var(--fh-badge-dot, .4rem));
     --_env-halo: var(--fh-env-halo, var(--fh-border-heavy));
     --_env-chevron: var(--fh-env-chevron, 1em);
     --_env-warn: var(--fh-env-warn, var(--fh-color-warning));
@@ -1640,7 +1640,7 @@
     background-color: #0000;
     gap: 0;
 
-    & > .fh-dot {
+    & > .fh-badge--dot {
       margin-inline-end: var(--_env-gap);
     }
 

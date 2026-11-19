@@ -43,7 +43,7 @@ const SHAPE_RULES = [
   ["entities", /\b(members|assignees|people|owners|users)\b|fh-avatars\b/i],
   ["entity", /\b(owner|user|assignee|author|person|who|org|organization|organisation|account|agent)\b|fh-avatar\b|fh-entity\b/i],
   ["options", /\b(tags|labels|scopes|capabilities|roles)\b/i],
-  ["option", /\b(status|state|kind|type|tier|level|priority|severity|stage|mode|role|category|verdict|result|health|outcome|provider|target|source|format|grade)\b|fh-status\b|fh-dot\b|data-status|data-tone/i],
+  ["option", /\b(status|state|kind|type|tier|level|priority|severity|stage|mode|role|category|verdict|result|health|outcome|provider|target|source|format|grade)\b|fh-status\b|fh-badge fh-badge--dot\b|data-status|data-tone/i],
   ["bool", /\b(enabled|disabled|required|yes|no|on\/off|toggle|checked|active\?)\b|[✓✔✗]/i],
   ["file", /\b(file|files|image|thumb|attachment|upload|media|logo)\b/i],
   ["link", /\b(url|urls|website|link|links|email|phone|host|domain|href)\b/i],
@@ -63,9 +63,10 @@ const block = (name) => new RegExp(`(^|[^\\w-])${name.replace(/[.*+?^${}()|[\]\\
 let JSX = false; // set per file: in .jsx/.tsx a ">${" is a dollar sign before an expression
 const DETECTORS = [
   ["fh-status", (l) => block("fh-status").test(l), () => "option"],
-  ["fh-dot", (l) => block("fh-dot").test(l), () => "option"],
+  ["fh-badge--dot", (l) => block("fh-badge--dot").test(l), () => "option"],
   ["fh-chip[data-status]", (l) => block("fh-chip").test(l) && /data-status/.test(l), () => "option"],
-  ["fh-badge", (l) => block("fh-badge").test(l), (l) => (/\{[^}]*(count|length|total|n)\b[^}]*\}/i.test(l) ? "number" : "option")],
+  ["fh-badge--count", (l) => block("fh-badge--count").test(l), () => "number"],
+  ["fh-badge--label", (l) => block("fh-badge--label").test(l), () => "option"],
   ["fh-pill", (l) => block("fh-pill").test(l), (l) => (/multi|tags/i.test(l) ? "options" : "option")],
   ["fh-kv", (l) => block("fh-kv").test(l), (l) => inferShape(l)],
   ["fh-dl", (l) => block("fh-dl").test(l), (l) => inferShape(l)],

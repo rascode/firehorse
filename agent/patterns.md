@@ -87,13 +87,13 @@ Anatomy, top to bottom:
   <div class="fh-etched-split fh-etched-split--roomy fh-bleed">
     <div class="fh-etched-split__pane fh-crosses" data-fh="CTB" data-fh-slot="body">
       <div class="fh-stack">
-        <p class="fh-eyebrow-pill" data-tone="rose" data-fh="EYE-1.1" data-fh-slot="eyebrow"><span class="fh-dot fh-dot--live" aria-hidden="true"></span><span>Why it matters</span></p>
+        <p class="fh-eyebrow-pill" data-tone="rose" data-fh="EYE-1.1" data-fh-slot="eyebrow"><span class="fh-badge fh-badge--dot fh-badge--live" aria-hidden="true"></span><span>Why it matters</span></p>
         <h2 id="cinch-demo-heading" class="fh-h2">A design system that ships the layouts, not only the parts.</h2>
       </div>
     </div>
     <div class="fh-etched-split__pane fh-crosses" data-fh="CTB" data-fh-slot="body">
       <div class="fh-stack">
-        <p class="fh-eyebrow-pill" data-tone="orange" data-fh="EYE-1.1" data-fh-slot="eyebrow"><span class="fh-dot fh-dot--live" aria-hidden="true"></span><span>The design pattern</span></p>
+        <p class="fh-eyebrow-pill" data-tone="orange" data-fh="EYE-1.1" data-fh-slot="eyebrow"><span class="fh-badge fh-badge--dot fh-badge--live" aria-hidden="true"></span><span>The design pattern</span></p>
         <p class="fh-subtitle-2">Every design pattern has an ID, a live demo and the rules that keep its fit, so a person or an agent can cut it again in any theme.</p>
         <p class="fh-body fh-muted">Design patterns at launch: <strong>2</strong>, plus 3 building blocks.</p>
       </div>
@@ -144,14 +144,14 @@ A full-bleed pair that breaks out of the content column while its copy still lin
 <div class="fh-etched-split fh-bleed" data-fh="CIN">
   <div class="fh-etched-split__pane fh-crosses" data-fh="CTB" data-fh-slot="body">
     <div class="fh-stack fh-stack--lg">
-      <p class="fh-eyebrow-pill" data-tone="rose" data-fh="EYE-1.1" data-fh-slot="eyebrow"><span class="fh-dot fh-dot--live"></span>Why it matters</p>
+      <p class="fh-eyebrow-pill" data-tone="rose" data-fh="EYE-1.1" data-fh-slot="eyebrow"><span class="fh-badge fh-badge--dot fh-badge--live"></span>Why it matters</p>
       <h3 class="fh-h2">Most systems fail at the seams, not the center</h3>
       <p class="fh-subtitle-2">Each tool works on its own. The cost shows up where data crosses from one to the next: re-keyed orders, stale reports, follow-ups nobody owns.</p>
     </div>
   </div>
   <div class="fh-etched-split__pane fh-crosses" data-fh="CTB" data-fh-slot="body">
     <div class="fh-stack fh-stack--lg">
-      <p class="fh-eyebrow-pill" data-tone="orange" data-fh="EYE-1.1" data-fh-slot="eyebrow"><span class="fh-dot fh-dot--live"></span>The approach</p>
+      <p class="fh-eyebrow-pill" data-tone="orange" data-fh="EYE-1.1" data-fh-slot="eyebrow"><span class="fh-badge fh-badge--dot fh-badge--live"></span>The approach</p>
       <ul class="fh-checklist" data-tone="orange" data-fh="CKL" data-fh-slot="body">
         <li>Map every hand-off between systems</li>
         <li>Fix the model before adding automation</li>
@@ -169,7 +169,7 @@ The closing ask. A display-size title and the actions on the left; the proof on 
 ```html
 <div class="fh-cta-band fh-crosses" data-tone="accent">
   <div class="fh-cta-band__main">
-    <p class="fh-eyebrow-pill" data-tone="live" data-fh="EYE-1.1" data-fh-slot="eyebrow"><span class="fh-dot fh-dot--live" aria-hidden="true"></span>Booking November</p>
+    <p class="fh-eyebrow-pill" data-tone="live" data-fh="EYE-1.1" data-fh-slot="eyebrow"><span class="fh-badge fh-badge--dot fh-badge--live" aria-hidden="true"></span>Booking November</p>
     <h2 class="fh-cta-band__title" data-fh-slot="title">Ready when <em>the path is clear.</em></h2>
     <p class="fh-subtitle-1">Two weeks from kickoff to a site your team can run. Fixed price, no retainer, and everything we build is yours.</p>
     <div class="fh-hero__actions">

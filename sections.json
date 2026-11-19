@@ -115,7 +115,7 @@
     "id": "SCR",
     "members": ["CHP", "CLS"],
     "status": "fh-chip fh-chip--tone fh-chip--sm with data-status; the tone follows the value. In the record header, a collapsed section summary, and once per row.",
-    "count": "fh-badge: counts only",
+    "count": "fh-badge--count for counts; fh-badge--label for short metadata words, never the status of a record",
     "inline": "fh-status: inline status text only, never in a header or a row"
   },
   "css": {

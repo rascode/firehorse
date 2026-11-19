@@ -11,7 +11,7 @@
    *   <ul class="fh-list">
    *     <li><span class="fh-avatar">AL</span>
    *       <div><b>Ada Lovelace</b><small>Booked an assessment · 2h</small></div>
-   *       <span class="fh-badge" data-tone="lime">Paid</span></li>
+   *       <span class="fh-badge fh-badge--label" data-tone="lime">Paid</span></li>
    *   </ul> */
   .fh-list {
     display: grid;

@@ -49,7 +49,8 @@
 | `CTB` | CTA band | composite | Building blocks | — | [open](https://firehorse.rascode.dev/patterns/cta-band/) |
 | `BTN` | Button | part | Actions | 1 Solid (7) · 2 Quiet (6) · 3 States (3) · 4 Icon (4) · 5 Pill (2) · 6 Menu (5) | [open](https://firehorse.rascode.dev/components/actions/button/) |
 | `ACT` | Action & link | part | Actions | 1 Action (4) · 2 Link (2) · 3 Cue (4) | [open](https://firehorse.rascode.dev/components/actions/action-and-link/) |
-| `MRK` | Markers | part | Actions | 1 Markers (2) | [open](https://firehorse.rascode.dev/components/actions/markers/) |
+| `MRK` | Markers | part | Actions | 1 Markers (1) | [open](https://firehorse.rascode.dev/components/actions/markers/) |
+| `BDG` | Badge | part | Actions | 1 Label (4) · 2 Count (4) · 3 Dot (6) · 4 Key (3) | [open](https://firehorse.rascode.dev/components/actions/badge/) |
 | `EYE` | Eyebrow pill | part | Actions | 1 Lines (7) · 2 Shapes (4) · 3 Fills (4) · 4 Edges (2) · 5 Parts (4) · 6 Sentences (3) | [open](https://firehorse.rascode.dev/components/actions/eyebrow-pill/) |
 | `CHP` | Chips | part | Actions | 1 Kinds (4) · 2 Parts (3) · 3 Chip cards (5) | [open](https://firehorse.rascode.dev/components/actions/chips/) |
 | `CUB` | Cubes | part | Actions | 1 Cubes (6) · 2 Cube cards (4) | [open](https://firehorse.rascode.dev/components/actions/cubes/) |
@@ -100,7 +101,7 @@ The one gray ramp every surface, line and text colour is mixed from, darkest fir
 
 Layer: token.
 
-Classes: `fh-swatch-cards` `fh-swatch-card` `fh-swatch-card__cube` `fh-swatch-card__body` `fh-swatch-card__name` `fh-swatch-card__role` `fh-swatch-card__values` `fh-swatch-card__value` `fh-badge` `fh-icon`
+Classes: `fh-swatch-cards` `fh-swatch-card` `fh-swatch-card__cube` `fh-swatch-card__body` `fh-swatch-card__name` `fh-swatch-card__role` `fh-swatch-card__values` `fh-swatch-card__value` `fh-badge` `fh-badge--label` `fh-icon`
 
 Markup: see [components.md](components.md) or copy from https://firehorse.rascode.dev/foundations/neutral-ramp/.
 
@@ -110,7 +111,7 @@ Category colour. Set data-tone once; everything inside follows. Each tone is two
 
 Layer: token.
 
-Classes: `fh-swatch-cards` `fh-swatch-card` `fh-swatch-card__cube` `fh-swatch-card__body` `fh-swatch-card__name` `fh-swatch-card__role` `fh-swatch-card__values` `fh-swatch-card__value` `fh-badge` `fh-icon`
+Classes: `fh-swatch-cards` `fh-swatch-card` `fh-swatch-card__cube` `fh-swatch-card__body` `fh-swatch-card__name` `fh-swatch-card__role` `fh-swatch-card__values` `fh-swatch-card__value` `fh-badge` `fh-badge--label` `fh-icon`
 
 Markup: see [components.md](components.md) or copy from https://firehorse.rascode.dev/foundations/tones/.
 
@@ -658,7 +659,7 @@ Classes: `fh-stack` `fh-stack--2xs` `fh-label` `fh-body-sm` `fh-muted` `fh-stack
 
 Layer: part (transparent).
 
-Classes: `fh-cluster` `fh-badge` `fh-cluster--between` `fh-label` `fh-cluster--end`
+Classes: `fh-cluster` `fh-badge` `fh-badge--label` `fh-cluster--between` `fh-label` `fh-cluster--end`
 
 ### CLS-1 · Cluster
 
@@ -666,10 +667,10 @@ Classes: `fh-cluster` `fh-badge` `fh-cluster--between` `fh-label` `fh-cluster--e
 
 ```html
 <div class="fh-cluster">
-  <span class="fh-badge" data-tone="sky" data-fh="CLS-1.1">Agents</span>
-  <span class="fh-badge" data-tone="teal" data-fh="CLS-1.1">Data</span>
-  <span class="fh-badge" data-tone="orange" data-fh="CLS-1.1">Automation</span>
-  <span class="fh-badge" data-fh="CLS-1.1">Managed</span>
+  <span class="fh-badge fh-badge--label" data-tone="sky">Agents</span>
+  <span class="fh-badge fh-badge--label" data-tone="teal">Data</span>
+  <span class="fh-badge fh-badge--label" data-tone="orange">Automation</span>
+  <span class="fh-badge fh-badge--label">Managed</span>
 </div>
 ```
 
@@ -678,7 +679,7 @@ Classes: `fh-cluster` `fh-badge` `fh-cluster--between` `fh-label` `fh-cluster--e
 ```html
 <div class="fh-cluster fh-cluster--between" style="inline-size: 100%">
   <span class="fh-label">Between</span>
-  <span class="fh-badge" data-tone="lime" data-fh="CLS-1.2">Flush ends</span>
+  <span class="fh-badge fh-badge--label" data-tone="lime">Flush ends</span>
 </div>
 ```
 
@@ -686,8 +687,8 @@ Classes: `fh-cluster` `fh-badge` `fh-cluster--between` `fh-label` `fh-cluster--e
 
 ```html
 <div class="fh-cluster fh-cluster--end" style="inline-size: 100%">
-  <span class="fh-badge" data-tone="sky" data-fh="CLS-1.3">End</span>
-  <span class="fh-badge" data-tone="teal" data-fh="CLS-1.3">aligned</span>
+  <span class="fh-badge fh-badge--label" data-tone="sky">End</span>
+  <span class="fh-badge fh-badge--label" data-tone="teal">aligned</span>
 </div>
 ```
 
@@ -735,7 +736,7 @@ The grid itself. data-cols="16" for the finer one; a child .fh-cols[data-subgrid
 
 Layer: part (transparent).
 
-Classes: `fh-cols` `fh-card` `fh-card--solid` `fh-stack` `fh-eyebrow-pill` `fh-dot` `fh-h2` `fh-body`
+Classes: `fh-cols` `fh-card` `fh-card--solid` `fh-stack` `fh-eyebrow-pill` `fh-badge` `fh-badge--dot` `fh-h2` `fh-body`
 
 ### COL-1 · Columns
 
@@ -783,7 +784,7 @@ Three placements to start from. Offset: copy held to the left, the image breakin
 ```html
 <div class="fh-cols" data-fh="COL-2.1">
   <div class="fh-stack" data-span="5" data-start="2" data-span-md="8">
-    <p class="fh-eyebrow-pill" data-tone="violet" data-fh="EYE-1.1"><span class="fh-dot"></span>Offset</p>
+    <p class="fh-eyebrow-pill" data-tone="violet" data-fh="EYE-1.1"><span class="fh-badge fh-badge--dot"></span>Offset</p>
     <h3 class="fh-h2">Copy from column 2</h3>
     <p class="fh-body">The text starts one column in; the picture takes the right half and runs to the edge of the grid.</p>
   </div>
@@ -815,7 +816,7 @@ The head of a page or app. The header is a glass panel with a large caption: num
 
 Layer: composite. Slots: `mark` `eyebrow` `media` `title` `body` `items` `label` `meta` `link` `chips` `value` `summary` `actions` `name`.
 
-Classes: `fh-masthead` `fh-masthead--bar` `fh-avatar` `fh-avatar--circle` `fh-masthead__mark` `fh-masthead__caption` `fh-masthead__index` `fh-masthead__title` `fh-masthead__foot` `fh-masthead__meta` `fh-masthead__tools` `fh-segmented` `fh-segmented--sm` `fh-sr-only` `fh-chip` `fh-button` `fh-masthead--split` `fh-masthead--lockup` `fh-eyebrow-pill` `fh-masthead__above` `fh-dot` `fh-dot--live` `fh-eyebrow-pill__seg` `fh-masthead__wordmark` `fh-masthead__bar` `fh-masthead__etch` `fh-masthead__headline` `fh-masthead__top` `fh-masthead__turn` `fh-rotator` `fh-rotator--walk` `fh-masthead__below` `fh-subtitle-1` `fh-masthead--app` `fh-masthead__lead` `fh-sidebar__cube` `fh-icon` `fh-masthead__crumb` `fh-masthead__summary` `fh-stack` `fh-stack--lg` `fh-cluster` `fh-sidebar` `fh-sidebar__head` `fh-app__brand` `fh-sidebar__toggle` `fh-summary-chip` `fh-summary-chip__label` `fh-summary-chip__value` `fh-num` `fh-summary-chip__short` `fh-summary-chip__bar` `fh-working` `fh-working__mark` `fh-working__what` `fh-button--icon` `fh-button--pill` `fh-profile` `fh-profile--compact` `fh-menu` `fh-kv` `fh-kv--single` `fh-menu__foot` `fh-link` `fh-profile-menu` `fh-profile-menu__card` `fh-profile-menu__id` `fh-backdrop` `fh-stack--md` `fh-body-sm` `fh-muted` `fh-stack--sm` `fh-masthead--app-inline` `fh-masthead--app-tiles` `fh-masthead--app-crumbs` `fh-crumbs` `fh-crumbs__list` `fh-crumb` `fh-crumb--area` `fh-crumb__button` `fh-crumb__name` `fh-crumb__caret` `fh-menu--rich` `fh-crumb-menu` `fh-crumb-menu__search` `fh-crumb-menu__list` `fh-menu__label` `fh-crumb-menu__row` `fh-crumb__mark` `fh-crumb-menu__status` `fh-crumb--record` `fh-crumb__sep` `fh-crumb__initial` `fh-crumb__meta` `fh-crumbs__sheet`
+Classes: `fh-masthead` `fh-masthead--bar` `fh-avatar` `fh-avatar--circle` `fh-masthead__mark` `fh-masthead__caption` `fh-masthead__index` `fh-masthead__title` `fh-masthead__foot` `fh-masthead__meta` `fh-masthead__tools` `fh-segmented` `fh-segmented--sm` `fh-sr-only` `fh-chip` `fh-button` `fh-masthead--split` `fh-masthead--lockup` `fh-eyebrow-pill` `fh-masthead__above` `fh-badge` `fh-badge--dot` `fh-badge--live` `fh-eyebrow-pill__seg` `fh-masthead__wordmark` `fh-masthead__bar` `fh-masthead__etch` `fh-masthead__headline` `fh-masthead__top` `fh-masthead__turn` `fh-rotator` `fh-rotator--walk` `fh-masthead__below` `fh-subtitle-1` `fh-masthead--app` `fh-masthead__lead` `fh-sidebar__cube` `fh-icon` `fh-masthead__crumb` `fh-masthead__summary` `fh-stack` `fh-stack--lg` `fh-cluster` `fh-sidebar` `fh-sidebar__head` `fh-app__brand` `fh-sidebar__toggle` `fh-summary-chip` `fh-summary-chip__label` `fh-summary-chip__value` `fh-num` `fh-summary-chip__short` `fh-summary-chip__bar` `fh-working` `fh-working__mark` `fh-working__what` `fh-button--icon` `fh-button--pill` `fh-profile` `fh-profile--compact` `fh-menu` `fh-kv` `fh-kv--single` `fh-menu__foot` `fh-link` `fh-profile-menu` `fh-profile-menu__card` `fh-profile-menu__id` `fh-backdrop` `fh-stack--md` `fh-body-sm` `fh-muted` `fh-stack--sm` `fh-masthead--app-inline` `fh-masthead--app-tiles` `fh-masthead--app-crumbs` `fh-crumbs` `fh-crumbs__list` `fh-crumb` `fh-crumb--area` `fh-crumb__button` `fh-crumb__name` `fh-crumb__caret` `fh-menu--rich` `fh-crumb-menu` `fh-crumb-menu__search` `fh-crumb-menu__list` `fh-menu__label` `fh-crumb-menu__row` `fh-crumb__mark` `fh-crumb-menu__status` `fh-crumb--record` `fh-crumb__sep` `fh-crumb__initial` `fh-crumb__meta` `fh-crumbs__sheet`
 
 ### MST-1 · Header
 
@@ -864,7 +865,7 @@ Classes: `fh-masthead` `fh-masthead--bar` `fh-avatar` `fh-avatar--circle` `fh-ma
 
 ```html
 <header class="fh-masthead fh-masthead--lockup" data-fh="MST-2.1">
-  <p class="fh-eyebrow-pill fh-masthead__above" data-tone="accent" data-fh="EYE-5.2" data-fh-slot="eyebrow"><span class="fh-dot fh-dot--live" aria-hidden="true"></span><span class="fh-eyebrow-pill__seg">Introducing</span><span class="fh-eyebrow-pill__seg"><strong>Firehorse v1.1</strong></span></p>
+  <p class="fh-eyebrow-pill fh-masthead__above" data-tone="accent" data-fh="EYE-5.2" data-fh-slot="eyebrow"><span class="fh-badge fh-badge--dot fh-badge--live" aria-hidden="true"></span><span class="fh-eyebrow-pill__seg">Introducing</span><span class="fh-eyebrow-pill__seg"><strong>Firehorse v1.1</strong></span></p>
   <p class="fh-masthead__wordmark" data-fh-slot="media"><span class="fh-masthead__bar">_</span>firehorse</p>
   <span class="fh-masthead__etch" aria-hidden="true"></span>
   <p class="fh-masthead__headline"><span class="fh-masthead__top">The design system</span> <span class="fh-masthead__turn">that <em><span class="fh-rotator fh-rotator--walk" data-fh="WRT-1" data-fh-slot="title"><span>scales</span><span aria-hidden="true">adapts</span><span aria-hidden="true">grows</span><span aria-hidden="true">responds</span></span>.</em></span></p>
@@ -1233,7 +1234,7 @@ A page's opening argument, right under its sub-nav: the claim on the left, the s
 
 Layer: section. Slots: `body`.
 
-Classes: `fh-section` `fh-section--flush` `fh-etched-split` `fh-etched-split--roomy` `fh-bleed` `fh-etched-split__pane` `fh-crosses` `fh-stack` `fh-eyebrow-pill` `fh-dot` `fh-dot--live` `fh-h2` `fh-subtitle-2` `fh-body` `fh-muted`
+Classes: `fh-section` `fh-section--flush` `fh-etched-split` `fh-etched-split--roomy` `fh-bleed` `fh-etched-split__pane` `fh-crosses` `fh-stack` `fh-eyebrow-pill` `fh-badge` `fh-badge--dot` `fh-badge--live` `fh-h2` `fh-subtitle-2` `fh-body` `fh-muted`
 
 Markup: see [components.md](components.md) or copy from https://firehorse.rascode.dev/patterns/cinch/.
 
@@ -1253,7 +1254,7 @@ A full-bleed pair that breaks out of the content column while its copy still lin
 
 Layer: composite.
 
-Classes: `fh-etched-split` `fh-bleed` `fh-etched-split__pane` `fh-crosses` `fh-stack` `fh-stack--lg` `fh-eyebrow-pill` `fh-dot` `fh-dot--live` `fh-h2` `fh-subtitle-2` `fh-checklist`
+Classes: `fh-etched-split` `fh-bleed` `fh-etched-split__pane` `fh-crosses` `fh-stack` `fh-stack--lg` `fh-eyebrow-pill` `fh-badge` `fh-badge--dot` `fh-badge--live` `fh-h2` `fh-subtitle-2` `fh-checklist`
 
 Markup: see [components.md](components.md) or copy from https://firehorse.rascode.dev/patterns/etched-split/.
 
@@ -1263,7 +1264,7 @@ The closing ask. A display-size title and the actions on the left; the proof on 
 
 Layer: composite. Slots: `eyebrow` `title` `actions` `media` `who` `body` `note`.
 
-Classes: `fh-cta-band` `fh-crosses` `fh-cta-band__main` `fh-eyebrow-pill` `fh-dot` `fh-dot--live` `fh-cta-band__title` `fh-subtitle-1` `fh-hero__actions` `fh-button` `fh-button--etched` `fh-cta-band__aside` `fh-cubes` `fh-cube` `fh-cube--lg` `fh-cta-band__people` `fh-avatars` `fh-avatar` `fh-cta-band__fine`
+Classes: `fh-cta-band` `fh-crosses` `fh-cta-band__main` `fh-eyebrow-pill` `fh-badge` `fh-badge--dot` `fh-badge--live` `fh-cta-band__title` `fh-subtitle-1` `fh-hero__actions` `fh-button` `fh-button--etched` `fh-cta-band__aside` `fh-cubes` `fh-cube` `fh-cube--lg` `fh-cta-band__people` `fh-avatars` `fh-avatar` `fh-cta-band__fine`
 
 Markup: see [components.md](components.md) or copy from https://firehorse.rascode.dev/patterns/cta-band/.
 
@@ -1525,11 +1526,11 @@ Classes: `fh-action` `fh-action--lg` `fh-link` `fh-link--quiet` `fh-action--cue`
 
 ## MRK · Markers
 
-Dots, eyebrow pills, breadcrumbs and badges. A badge is for counts only; a status is an fh-chip with data-status, or inline fh-status text.
+The breadcrumb. Dots, counts, labels and keyboard keys are the Badge.
 
 Layer: part.
 
-Classes: `fh-breadcrumb` `fh-breadcrumb__back` `fh-dot` `fh-dot--live` `fh-cluster` `fh-badge` `fh-badge--solid`
+Classes: `fh-breadcrumb` `fh-breadcrumb__back` `fh-badge` `fh-badge--dot` `fh-badge--live`
 
 ### MRK-1 · Markers
 
@@ -1537,7 +1538,7 @@ Classes: `fh-breadcrumb` `fh-breadcrumb__back` `fh-dot` `fh-dot--live` `fh-clust
 
 ```html
 <nav class="fh-breadcrumb" aria-label="Breadcrumb" data-tone="teal" data-fh="MRK-1.1">
-  <a class="fh-breadcrumb__back" href="#c-markers" aria-label="Back"><span class="fh-dot fh-dot--live"></span></a>
+  <a class="fh-breadcrumb__back" href="#c-markers" aria-label="Back"><span class="fh-badge fh-badge--dot fh-badge--live"></span></a>
   <ol>
     <li><a href="#c-markers">Services</a></li>
     <li><a href="#c-markers">Data</a></li>
@@ -1546,14 +1547,122 @@ Classes: `fh-breadcrumb` `fh-breadcrumb__back` `fh-dot` `fh-dot--live` `fh-clust
 </nav>
 ```
 
-#### MRK-1.2 · Badges
+## BDG · Badge
+
+One part, four variants. A label holds a short metadata word, a count a number, a dot a tone and a key one keyboard key. fh-badge--fill fills any of them one step, and data-tone sets the tone. The status of a record is an fh-chip with data-status, never a badge. Each row runs extra small to extra large.
+
+Layer: part.
+
+Classes: `fh-cluster` `fh-badge` `fh-badge--label` `fh-badge--fill` `fh-badge--count` `fh-badge--dot` `fh-badge--ring` `fh-badge--square` `fh-badge--diamond` `fh-badge--bar` `fh-badge--live` `fh-badge--key`
+
+### BDG-1 · Label
+
+#### BDG-1.1 · Label
 
 ```html
-<div class="fh-cluster">
-  <span class="fh-badge" data-fh="MRK-1.2">Required</span>
-  <span class="fh-badge" data-tone="lime" data-fh="MRK-1.2">Live</span>
-  <span class="fh-badge fh-badge--solid" data-tone="amber" data-fh="MRK-1.2">Beta</span>
-</div>
+<div class="fh-cluster"><span data-fh-size="xs"><span class="fh-badge fh-badge--label">Required</span></span><span data-fh-size="sm"><span class="fh-badge fh-badge--label">Required</span></span><span data-fh-size="md"><span class="fh-badge fh-badge--label">Required</span></span><span data-fh-size="lg"><span class="fh-badge fh-badge--label">Required</span></span><span data-fh-size="xl"><span class="fh-badge fh-badge--label">Required</span></span></div>
+```
+
+#### BDG-1.2 · Label, toned
+
+```html
+<div class="fh-cluster"><span data-fh-size="xs"><span class="fh-badge fh-badge--label" data-tone="lime">Live</span></span><span data-fh-size="sm"><span class="fh-badge fh-badge--label" data-tone="lime">Live</span></span><span data-fh-size="md"><span class="fh-badge fh-badge--label" data-tone="lime">Live</span></span><span data-fh-size="lg"><span class="fh-badge fh-badge--label" data-tone="lime">Live</span></span><span data-fh-size="xl"><span class="fh-badge fh-badge--label" data-tone="lime">Live</span></span></div>
+```
+
+#### BDG-1.3 · Label, filled
+
+```html
+<div class="fh-cluster"><span data-fh-size="xs"><span class="fh-badge fh-badge--label fh-badge--fill">Beta</span></span><span data-fh-size="sm"><span class="fh-badge fh-badge--label fh-badge--fill">Beta</span></span><span data-fh-size="md"><span class="fh-badge fh-badge--label fh-badge--fill">Beta</span></span><span data-fh-size="lg"><span class="fh-badge fh-badge--label fh-badge--fill">Beta</span></span><span data-fh-size="xl"><span class="fh-badge fh-badge--label fh-badge--fill">Beta</span></span></div>
+```
+
+#### BDG-1.4 · Label, filled, toned
+
+```html
+<div class="fh-cluster"><span data-fh-size="xs"><span class="fh-badge fh-badge--label fh-badge--fill" data-tone="amber">Beta</span></span><span data-fh-size="sm"><span class="fh-badge fh-badge--label fh-badge--fill" data-tone="amber">Beta</span></span><span data-fh-size="md"><span class="fh-badge fh-badge--label fh-badge--fill" data-tone="amber">Beta</span></span><span data-fh-size="lg"><span class="fh-badge fh-badge--label fh-badge--fill" data-tone="amber">Beta</span></span><span data-fh-size="xl"><span class="fh-badge fh-badge--label fh-badge--fill" data-tone="amber">Beta</span></span></div>
+```
+
+### BDG-2 · Count
+
+#### BDG-2.1 · Count
+
+```html
+<div class="fh-cluster"><span data-fh-size="xs"><span class="fh-badge fh-badge--count">14</span></span><span data-fh-size="sm"><span class="fh-badge fh-badge--count">14</span></span><span data-fh-size="md"><span class="fh-badge fh-badge--count">14</span></span><span data-fh-size="lg"><span class="fh-badge fh-badge--count">14</span></span><span data-fh-size="xl"><span class="fh-badge fh-badge--count">14</span></span></div>
+```
+
+#### BDG-2.2 · Count, toned
+
+```html
+<div class="fh-cluster"><span data-fh-size="xs"><span class="fh-badge fh-badge--count" data-tone="sky">3 new</span></span><span data-fh-size="sm"><span class="fh-badge fh-badge--count" data-tone="sky">3 new</span></span><span data-fh-size="md"><span class="fh-badge fh-badge--count" data-tone="sky">3 new</span></span><span data-fh-size="lg"><span class="fh-badge fh-badge--count" data-tone="sky">3 new</span></span><span data-fh-size="xl"><span class="fh-badge fh-badge--count" data-tone="sky">3 new</span></span></div>
+```
+
+#### BDG-2.3 · Count, filled
+
+```html
+<div class="fh-cluster"><span data-fh-size="xs"><span class="fh-badge fh-badge--count fh-badge--fill">8</span></span><span data-fh-size="sm"><span class="fh-badge fh-badge--count fh-badge--fill">8</span></span><span data-fh-size="md"><span class="fh-badge fh-badge--count fh-badge--fill">8</span></span><span data-fh-size="lg"><span class="fh-badge fh-badge--count fh-badge--fill">8</span></span><span data-fh-size="xl"><span class="fh-badge fh-badge--count fh-badge--fill">8</span></span></div>
+```
+
+#### BDG-2.4 · Count, filled, toned
+
+```html
+<div class="fh-cluster"><span data-fh-size="xs"><span class="fh-badge fh-badge--count fh-badge--fill" data-tone="danger">2</span></span><span data-fh-size="sm"><span class="fh-badge fh-badge--count fh-badge--fill" data-tone="danger">2</span></span><span data-fh-size="md"><span class="fh-badge fh-badge--count fh-badge--fill" data-tone="danger">2</span></span><span data-fh-size="lg"><span class="fh-badge fh-badge--count fh-badge--fill" data-tone="danger">2</span></span><span data-fh-size="xl"><span class="fh-badge fh-badge--count fh-badge--fill" data-tone="danger">2</span></span></div>
+```
+
+### BDG-3 · Dot
+
+#### BDG-3.1 · Dot
+
+```html
+<div class="fh-cluster"><span data-fh-size="xs"><span class="fh-badge fh-badge--dot" data-tone="lime"></span></span><span data-fh-size="sm"><span class="fh-badge fh-badge--dot" data-tone="lime"></span></span><span data-fh-size="md"><span class="fh-badge fh-badge--dot" data-tone="lime"></span></span><span data-fh-size="lg"><span class="fh-badge fh-badge--dot" data-tone="lime"></span></span><span data-fh-size="xl"><span class="fh-badge fh-badge--dot" data-tone="lime"></span></span></div>
+```
+
+#### BDG-3.2 · Dot, ring
+
+```html
+<div class="fh-cluster"><span data-fh-size="xs"><span class="fh-badge fh-badge--dot fh-badge--ring" data-tone="sky"></span></span><span data-fh-size="sm"><span class="fh-badge fh-badge--dot fh-badge--ring" data-tone="sky"></span></span><span data-fh-size="md"><span class="fh-badge fh-badge--dot fh-badge--ring" data-tone="sky"></span></span><span data-fh-size="lg"><span class="fh-badge fh-badge--dot fh-badge--ring" data-tone="sky"></span></span><span data-fh-size="xl"><span class="fh-badge fh-badge--dot fh-badge--ring" data-tone="sky"></span></span></div>
+```
+
+#### BDG-3.3 · Dot, square
+
+```html
+<div class="fh-cluster"><span data-fh-size="xs"><span class="fh-badge fh-badge--dot fh-badge--square" data-tone="violet"></span></span><span data-fh-size="sm"><span class="fh-badge fh-badge--dot fh-badge--square" data-tone="violet"></span></span><span data-fh-size="md"><span class="fh-badge fh-badge--dot fh-badge--square" data-tone="violet"></span></span><span data-fh-size="lg"><span class="fh-badge fh-badge--dot fh-badge--square" data-tone="violet"></span></span><span data-fh-size="xl"><span class="fh-badge fh-badge--dot fh-badge--square" data-tone="violet"></span></span></div>
+```
+
+#### BDG-3.4 · Dot, diamond
+
+```html
+<div class="fh-cluster"><span data-fh-size="xs"><span class="fh-badge fh-badge--dot fh-badge--diamond" data-tone="amber"></span></span><span data-fh-size="sm"><span class="fh-badge fh-badge--dot fh-badge--diamond" data-tone="amber"></span></span><span data-fh-size="md"><span class="fh-badge fh-badge--dot fh-badge--diamond" data-tone="amber"></span></span><span data-fh-size="lg"><span class="fh-badge fh-badge--dot fh-badge--diamond" data-tone="amber"></span></span><span data-fh-size="xl"><span class="fh-badge fh-badge--dot fh-badge--diamond" data-tone="amber"></span></span></div>
+```
+
+#### BDG-3.5 · Dot, bar
+
+```html
+<div class="fh-cluster"><span data-fh-size="xs"><span class="fh-badge fh-badge--dot fh-badge--bar" data-tone="teal"></span></span><span data-fh-size="sm"><span class="fh-badge fh-badge--dot fh-badge--bar" data-tone="teal"></span></span><span data-fh-size="md"><span class="fh-badge fh-badge--dot fh-badge--bar" data-tone="teal"></span></span><span data-fh-size="lg"><span class="fh-badge fh-badge--dot fh-badge--bar" data-tone="teal"></span></span><span data-fh-size="xl"><span class="fh-badge fh-badge--dot fh-badge--bar" data-tone="teal"></span></span></div>
+```
+
+#### BDG-3.6 · Dot, live
+
+```html
+<div class="fh-cluster"><span data-fh-size="xs"><span class="fh-badge fh-badge--dot fh-badge--live" data-tone="lime"></span></span><span data-fh-size="sm"><span class="fh-badge fh-badge--dot fh-badge--live" data-tone="lime"></span></span><span data-fh-size="md"><span class="fh-badge fh-badge--dot fh-badge--live" data-tone="lime"></span></span><span data-fh-size="lg"><span class="fh-badge fh-badge--dot fh-badge--live" data-tone="lime"></span></span><span data-fh-size="xl"><span class="fh-badge fh-badge--dot fh-badge--live" data-tone="lime"></span></span></div>
+```
+
+### BDG-4 · Key
+
+#### BDG-4.1 · Key
+
+```html
+<div class="fh-cluster"><span data-fh-size="xs"><kbd class="fh-badge fh-badge--key">K</kbd></span><span data-fh-size="sm"><kbd class="fh-badge fh-badge--key">K</kbd></span><span data-fh-size="md"><kbd class="fh-badge fh-badge--key">K</kbd></span><span data-fh-size="lg"><kbd class="fh-badge fh-badge--key">K</kbd></span><span data-fh-size="xl"><kbd class="fh-badge fh-badge--key">K</kbd></span></div>
+```
+
+#### BDG-4.2 · Key, filled
+
+```html
+<div class="fh-cluster"><span data-fh-size="xs"><kbd class="fh-badge fh-badge--key fh-badge--fill">Esc</kbd></span><span data-fh-size="sm"><kbd class="fh-badge fh-badge--key fh-badge--fill">Esc</kbd></span><span data-fh-size="md"><kbd class="fh-badge fh-badge--key fh-badge--fill">Esc</kbd></span><span data-fh-size="lg"><kbd class="fh-badge fh-badge--key fh-badge--fill">Esc</kbd></span><span data-fh-size="xl"><kbd class="fh-badge fh-badge--key fh-badge--fill">Esc</kbd></span></div>
+```
+
+#### BDG-4.3 · Shortcut
+
+```html
+<div class="fh-cluster"><span data-fh-size="xs"><kbd class="fh-badge fh-badge--key"><kbd>CMD</kbd><kbd>K</kbd></kbd></span><span data-fh-size="sm"><kbd class="fh-badge fh-badge--key"><kbd>CMD</kbd><kbd>K</kbd></kbd></span><span data-fh-size="md"><kbd class="fh-badge fh-badge--key"><kbd>CMD</kbd><kbd>K</kbd></kbd></span><span data-fh-size="lg"><kbd class="fh-badge fh-badge--key"><kbd>CMD</kbd><kbd>K</kbd></kbd></span><span data-fh-size="xl"><kbd class="fh-badge fh-badge--key"><kbd>CMD</kbd><kbd>K</kbd></kbd></span></div>
 ```
 
 ## EYE · Eyebrow pill
@@ -1562,7 +1671,7 @@ The Doppler pill as a full component: a dot and a short label that sit above a h
 
 Layer: part.
 
-Classes: `fh-eyebrow-pill` `fh-dot` `fh-dot--live` `fh-eyebrow-pill--tone` `fh-eyebrow-pill--lg` `fh-eyebrow-pill--etched` `fh-eyebrow-pill--dotted` `fh-eyebrow-pill--double` `fh-dot--square` `fh-eyebrow-pill--rounded` `fh-eyebrow-pill--sharp` `fh-dot--diamond` `fh-eyebrow-pill--oval` `fh-eyebrow-pill--tab` `fh-eyebrow-pill--solid` `fh-dot--blink` `fh-eyebrow-pill--gradient` `fh-eyebrow-pill--glass` `fh-dot--ring` `fh-eyebrow-pill--ghost` `fh-eyebrow-pill--bracket` `fh-dot--bar` `fh-eyebrow-pill--underline` `fh-eyebrow-pill__index` `fh-eyebrow-pill__seg` `fh-eyebrow-pill__count` `fh-eyebrow-pill--filled-end` `fh-eyebrow-pill--sentence` `fh-avatar` `fh-avatar--circle` `fh-eyebrow-pill__action` `fh-kbd`
+Classes: `fh-eyebrow-pill` `fh-badge` `fh-badge--dot` `fh-badge--live` `fh-eyebrow-pill--tone` `fh-eyebrow-pill--lg` `fh-eyebrow-pill--etched` `fh-eyebrow-pill--dotted` `fh-eyebrow-pill--double` `fh-badge--square` `fh-eyebrow-pill--rounded` `fh-eyebrow-pill--sharp` `fh-badge--diamond` `fh-eyebrow-pill--oval` `fh-eyebrow-pill--tab` `fh-eyebrow-pill--solid` `fh-badge--blink` `fh-eyebrow-pill--gradient` `fh-eyebrow-pill--glass` `fh-badge--ring` `fh-eyebrow-pill--ghost` `fh-eyebrow-pill--bracket` `fh-badge--bar` `fh-eyebrow-pill--underline` `fh-eyebrow-pill__index` `fh-eyebrow-pill__seg` `fh-eyebrow-pill__count` `fh-eyebrow-pill--filled-end` `fh-eyebrow-pill--sentence` `fh-avatar` `fh-avatar--circle` `fh-eyebrow-pill__action` `fh-badge--key`
 
 ### EYE-1 · Lines
 
@@ -1571,43 +1680,43 @@ Classes: `fh-eyebrow-pill` `fh-dot` `fh-dot--live` `fh-eyebrow-pill--tone` `fh-e
 #### EYE-1.1 · Solid line
 
 ```html
-<p class="fh-eyebrow-pill" data-tone="sky" data-fh="EYE-1.1"><span class="fh-dot fh-dot--live"></span>Solid line</p>
+<p class="fh-eyebrow-pill" data-tone="sky" data-fh="EYE-1.1"><span class="fh-badge fh-badge--dot fh-badge--live"></span>Solid line</p>
 ```
 
 #### EYE-1.2 · Tone tinted
 
 ```html
-<p class="fh-eyebrow-pill fh-eyebrow-pill--tone" data-tone="violet" data-fh="EYE-1.2"><span class="fh-dot fh-dot--live"></span>Tone tinted</p>
+<p class="fh-eyebrow-pill fh-eyebrow-pill--tone" data-tone="violet" data-fh="EYE-1.2"><span class="fh-badge fh-badge--dot fh-badge--live"></span>Tone tinted</p>
 ```
 
 #### EYE-1.3 · Large
 
 ```html
-<p class="fh-eyebrow-pill fh-eyebrow-pill--lg" data-tone="accent" data-fh="EYE-1.3"><span class="fh-dot fh-dot--live"></span>Large</p>
+<p class="fh-eyebrow-pill fh-eyebrow-pill--lg" data-tone="accent" data-fh="EYE-1.3"><span class="fh-badge fh-badge--dot fh-badge--live"></span>Large</p>
 ```
 
 #### EYE-1.4 · Large, toned
 
 ```html
-<p class="fh-eyebrow-pill fh-eyebrow-pill--lg fh-eyebrow-pill--tone" data-tone="amber" data-fh="EYE-1.4"><span class="fh-dot fh-dot--live"></span>Large, toned</p>
+<p class="fh-eyebrow-pill fh-eyebrow-pill--lg fh-eyebrow-pill--tone" data-tone="amber" data-fh="EYE-1.4"><span class="fh-badge fh-badge--dot fh-badge--live"></span>Large, toned</p>
 ```
 
 #### EYE-1.5 · Etched line
 
 ```html
-<p class="fh-eyebrow-pill fh-eyebrow-pill--etched" data-tone="teal" data-fh="EYE-1.5"><span class="fh-dot fh-dot--live"></span>Etched line</p>
+<p class="fh-eyebrow-pill fh-eyebrow-pill--etched" data-tone="teal" data-fh="EYE-1.5"><span class="fh-badge fh-badge--dot fh-badge--live"></span>Etched line</p>
 ```
 
 #### EYE-1.6 · Dotted line
 
 ```html
-<p class="fh-eyebrow-pill fh-eyebrow-pill--dotted" data-tone="lime" data-fh="EYE-1.6"><span class="fh-dot"></span>Dotted line</p>
+<p class="fh-eyebrow-pill fh-eyebrow-pill--dotted" data-tone="lime" data-fh="EYE-1.6"><span class="fh-badge fh-badge--dot"></span>Dotted line</p>
 ```
 
 #### EYE-1.7 · Double line
 
 ```html
-<p class="fh-eyebrow-pill fh-eyebrow-pill--double" data-tone="amber" data-fh="EYE-1.7"><span class="fh-dot fh-dot--square"></span>Double line</p>
+<p class="fh-eyebrow-pill fh-eyebrow-pill--double" data-tone="amber" data-fh="EYE-1.7"><span class="fh-badge fh-badge--dot fh-badge--square"></span>Double line</p>
 ```
 
 ### EYE-2 · Shapes
@@ -1617,25 +1726,25 @@ Classes: `fh-eyebrow-pill` `fh-dot` `fh-dot--live` `fh-eyebrow-pill--tone` `fh-e
 #### EYE-2.1 · Rounded
 
 ```html
-<p class="fh-eyebrow-pill fh-eyebrow-pill--rounded" data-tone="orange" data-fh="EYE-2.1"><span class="fh-dot"></span>Rounded</p>
+<p class="fh-eyebrow-pill fh-eyebrow-pill--rounded" data-tone="orange" data-fh="EYE-2.1"><span class="fh-badge fh-badge--dot"></span>Rounded</p>
 ```
 
 #### EYE-2.2 · Sharp
 
 ```html
-<p class="fh-eyebrow-pill fh-eyebrow-pill--sharp fh-eyebrow-pill--etched" data-tone="rose" data-fh="EYE-2.2"><span class="fh-dot fh-dot--diamond"></span>Sharp</p>
+<p class="fh-eyebrow-pill fh-eyebrow-pill--sharp fh-eyebrow-pill--etched" data-tone="rose" data-fh="EYE-2.2"><span class="fh-badge fh-badge--dot fh-badge--diamond"></span>Sharp</p>
 ```
 
 #### EYE-2.3 · Oval
 
 ```html
-<p class="fh-eyebrow-pill fh-eyebrow-pill--oval fh-eyebrow-pill--etched" data-tone="fuchsia" data-fh="EYE-2.3"><span class="fh-dot fh-dot--live"></span>Oval</p>
+<p class="fh-eyebrow-pill fh-eyebrow-pill--oval fh-eyebrow-pill--etched" data-tone="fuchsia" data-fh="EYE-2.3"><span class="fh-badge fh-badge--dot fh-badge--live"></span>Oval</p>
 ```
 
 #### EYE-2.4 · Tab
 
 ```html
-<p class="fh-eyebrow-pill fh-eyebrow-pill--tab fh-eyebrow-pill--etched" data-tone="sky" data-fh="EYE-2.4"><span class="fh-dot"></span>Tab</p>
+<p class="fh-eyebrow-pill fh-eyebrow-pill--tab fh-eyebrow-pill--etched" data-tone="sky" data-fh="EYE-2.4"><span class="fh-badge fh-badge--dot"></span>Tab</p>
 ```
 
 ### EYE-3 · Fills
@@ -1645,25 +1754,25 @@ Classes: `fh-eyebrow-pill` `fh-dot` `fh-dot--live` `fh-eyebrow-pill--tone` `fh-e
 #### EYE-3.1 · Solid tone
 
 ```html
-<p class="fh-eyebrow-pill fh-eyebrow-pill--solid" data-tone="sky" data-fh="EYE-3.1"><span class="fh-dot fh-dot--blink"></span>Solid tone</p>
+<p class="fh-eyebrow-pill fh-eyebrow-pill--solid" data-tone="sky" data-fh="EYE-3.1"><span class="fh-badge fh-badge--dot fh-badge--blink"></span>Solid tone</p>
 ```
 
 #### EYE-3.2 · Gradient sweep
 
 ```html
-<p class="fh-eyebrow-pill fh-eyebrow-pill--gradient" data-tone="fuchsia" data-fh="EYE-3.2"><span class="fh-dot fh-dot--live"></span>Gradient sweep</p>
+<p class="fh-eyebrow-pill fh-eyebrow-pill--gradient" data-tone="fuchsia" data-fh="EYE-3.2"><span class="fh-badge fh-badge--dot fh-badge--live"></span>Gradient sweep</p>
 ```
 
 #### EYE-3.3 · Glass
 
 ```html
-<p class="fh-eyebrow-pill fh-eyebrow-pill--glass" data-tone="teal" data-fh="EYE-3.3"><span class="fh-dot fh-dot--ring"></span>Glass</p>
+<p class="fh-eyebrow-pill fh-eyebrow-pill--glass" data-tone="teal" data-fh="EYE-3.3"><span class="fh-badge fh-badge--dot fh-badge--ring"></span>Glass</p>
 ```
 
 #### EYE-3.4 · Ghost
 
 ```html
-<p class="fh-eyebrow-pill fh-eyebrow-pill--ghost" data-tone="lime" data-fh="EYE-3.4"><span class="fh-dot fh-dot--live"></span>Ghost</p>
+<p class="fh-eyebrow-pill fh-eyebrow-pill--ghost" data-tone="lime" data-fh="EYE-3.4"><span class="fh-badge fh-badge--dot fh-badge--live"></span>Ghost</p>
 ```
 
 ### EYE-4 · Edges
@@ -1673,13 +1782,13 @@ Classes: `fh-eyebrow-pill` `fh-dot` `fh-dot--live` `fh-eyebrow-pill--tone` `fh-e
 #### EYE-4.1 · Bracketed
 
 ```html
-<p class="fh-eyebrow-pill fh-eyebrow-pill--bracket" data-tone="amber" data-fh="EYE-4.1"><span class="fh-dot fh-dot--bar"></span>Bracketed</p>
+<p class="fh-eyebrow-pill fh-eyebrow-pill--bracket" data-tone="amber" data-fh="EYE-4.1"><span class="fh-badge fh-badge--dot fh-badge--bar"></span>Bracketed</p>
 ```
 
 #### EYE-4.2 · Underline
 
 ```html
-<p class="fh-eyebrow-pill fh-eyebrow-pill--underline" data-tone="orange" data-fh="EYE-4.2"><span class="fh-dot"></span>Underline</p>
+<p class="fh-eyebrow-pill fh-eyebrow-pill--underline" data-tone="orange" data-fh="EYE-4.2"><span class="fh-badge fh-badge--dot"></span>Underline</p>
 ```
 
 ### EYE-5 · Parts
@@ -1695,29 +1804,29 @@ __index · __seg · __count · --filled-end
 #### EYE-5.2 · Segmented
 
 ```html
-<p class="fh-eyebrow-pill" data-tone="orange" data-fh="EYE-5.2"><span class="fh-dot fh-dot--live"></span><span class="fh-eyebrow-pill__seg">Automation</span><span class="fh-eyebrow-pill__seg"><strong>4 services</strong></span></p>
+<p class="fh-eyebrow-pill" data-tone="orange" data-fh="EYE-5.2"><span class="fh-badge fh-badge--dot fh-badge--live"></span><span class="fh-eyebrow-pill__seg">Automation</span><span class="fh-eyebrow-pill__seg"><strong>4 services</strong></span></p>
 ```
 
 #### EYE-5.3 · Counted
 
 ```html
-<p class="fh-eyebrow-pill fh-eyebrow-pill--rounded" data-tone="rose" data-fh="EYE-5.3"><span class="fh-dot fh-dot--live"></span>Open roles <span class="fh-eyebrow-pill__count">3</span></p>
+<p class="fh-eyebrow-pill fh-eyebrow-pill--rounded" data-tone="rose" data-fh="EYE-5.3"><span class="fh-badge fh-badge--dot fh-badge--live"></span>Open roles <span class="fh-eyebrow-pill__count">3</span></p>
 ```
 
 #### EYE-5.4 · Filled end
 
 ```html
-<p class="fh-eyebrow-pill fh-eyebrow-pill--filled-end" data-tone="orange" data-fh="EYE-5.4"><span class="fh-dot"></span><span class="fh-eyebrow-pill__seg">Automation</span><span class="fh-eyebrow-pill__seg"><strong>4 services</strong></span></p>
+<p class="fh-eyebrow-pill fh-eyebrow-pill--filled-end" data-tone="orange" data-fh="EYE-5.4"><span class="fh-badge fh-badge--dot"></span><span class="fh-eyebrow-pill__seg">Automation</span><span class="fh-eyebrow-pill__seg"><strong>4 services</strong></span></p>
 ```
 
 ### EYE-6 · Sentences
 
---sentence · __action · .fh-kbd
+--sentence · __action · .fh-badge--key
 
 #### EYE-6.1 · Accepting · action
 
 ```html
-<p class="fh-eyebrow-pill fh-eyebrow-pill--sentence" data-tone="live" data-fh="EYE-6.1"><span class="fh-dot fh-dot--live"></span><span>Now accepting proposals · <strong>Book a call</strong></span></p>
+<p class="fh-eyebrow-pill fh-eyebrow-pill--sentence" data-tone="live" data-fh="EYE-6.1"><span class="fh-badge fh-badge--dot fh-badge--live"></span><span>Now accepting proposals · <strong>Book a call</strong></span></p>
 ```
 
 #### EYE-6.2 · Agent · avatar
@@ -1729,12 +1838,12 @@ __index · __seg · __count · --filled-end
 #### EYE-6.3 · Search · shortcut
 
 ```html
-<p class="fh-eyebrow-pill fh-eyebrow-pill--etched fh-eyebrow-pill--sentence" data-tone="neutral" data-fh="EYE-6.3"><span>Search the docs</span><kbd class="fh-kbd">⌘K</kbd></p>
+<p class="fh-eyebrow-pill fh-eyebrow-pill--etched fh-eyebrow-pill--sentence" data-tone="neutral" data-fh="EYE-6.3"><span>Search the docs</span><kbd class="fh-badge fh-badge--key">⌘K</kbd></p>
 ```
 
 ## CHP · Chips
 
-Chips filter or jump; the selected one fills with its tone. Icons replace the dot. Every variant takes the tone from data-tone. For the status of a record use data-status instead (merged, running, queued, failed, archived): the tone follows the value. A chip is for status, and sits only in a record's head, a collapsed section's summary and once per row; counts are an fh-badge; inline status text is an fh-status.
+Chips filter or jump; the selected one fills with its tone. Icons replace the dot. Every variant takes the tone from data-tone. For the status of a record use data-status instead (merged, running, queued, failed, archived): the tone follows the value. A chip is for status, and sits only in a record's head, a collapsed section's summary and once per row; counts are an fh-badge--count and metadata words an fh-badge--label; inline status text is an fh-status.
 
 Layer: part.
 
@@ -2352,11 +2461,11 @@ Classes: `fh-image-stack` `fh-image-stack__list` `fh-image-stack__item` `fh-imag
 
 ## DET · Code and divider
 
-A code block with its copy button, a divider with a word in it, and keyboard keys. The description list that sat here moved to the Record table (TBL-3.5, Stacked).
+A code block with its copy button, a divider with a word in it, and keyboard keys (the key Badge). The description list that sat here moved to the Record table (TBL-3.5, Stacked).
 
 Layer: part.
 
-Classes: `fh-stack` `fh-stack--lg` `fh-divider` `fh-code` `fh-button` `fh-button--ghost` `fh-body-sm` `fh-muted` `fh-kbd`
+Classes: `fh-stack` `fh-stack--lg` `fh-divider` `fh-code` `fh-button` `fh-button--ghost` `fh-body-sm` `fh-muted` `fh-badge` `fh-badge--key`
 
 Markup: see [components.md](components.md) or copy from https://firehorse.rascode.dev/components/content/code-and-divider/.
 
@@ -2402,7 +2511,7 @@ Pagination, a wizard stepper, search and a side nav. Nav links are a site's top 
 
 Layer: composite. Slots: `media` `label` `link` `actions` `body`.
 
-Classes: `fh-nav` `fh-nav--links` `fh-nav__link` `fh-roll` `fh-icon` `fh-menu` `fh-nav--tone` `fh-nav--lg` `fh-search` `fh-sr-only` `fh-kbd` `fh-stepper` `fh-pagination` `fh-sidenav` `fh-label` `fh-badge` `fh-sidenav__area` `fh-sidenav__area-head` `fh-sidenav__row` `fh-cluster` `fh-sidenav__label` `fh-sidenav__badge` `fh-sidenav__chevron` `fh-sidenav__children` `fh-sidenav__child`
+Classes: `fh-nav` `fh-nav--links` `fh-nav__link` `fh-roll` `fh-icon` `fh-menu` `fh-nav--tone` `fh-nav--lg` `fh-search` `fh-sr-only` `fh-badge` `fh-badge--key` `fh-stepper` `fh-pagination` `fh-sidenav` `fh-label` `fh-badge--count` `fh-sidenav__area` `fh-sidenav__area-head` `fh-sidenav__row` `fh-cluster` `fh-sidenav__label` `fh-sidenav__badge` `fh-sidenav__chevron` `fh-sidenav__children` `fh-sidenav__child`
 
 ### NAV-1 · Nav links
 
@@ -2459,7 +2568,7 @@ Classes: `fh-nav` `fh-nav--links` `fh-nav__link` `fh-roll` `fh-icon` `fh-menu` `
 #### NAV-2.1 · Search field
 
 ```html
-<label class="fh-search" data-fh="NAV-2.1"><span class="fh-sr-only">Search</span><input type="search" placeholder="Search components"><kbd class="fh-kbd">⌘K</kbd></label>
+<label class="fh-search" data-fh="NAV-2.1"><span class="fh-sr-only">Search</span><input type="search" placeholder="Search components"><kbd class="fh-badge fh-badge--key">⌘K</kbd></label>
 ```
 
 ### NAV-3 · Stepper
@@ -2499,7 +2608,7 @@ Classes: `fh-nav` `fh-nav--links` `fh-nav__link` `fh-roll` `fh-icon` `fh-menu` `
 <nav class="fh-sidenav" aria-label="Portal" data-tone="sky" data-fh="NAV-5.1">
   <section><p class="fh-label">Portal</p>
     <a href="#c-nav" aria-current="page">Overview</a>
-    <a href="#c-nav">Invoices <span class="fh-badge" data-tone="amber" data-fh="CLS-1">2</span></a>
+    <a href="#c-nav">Invoices <span class="fh-badge fh-badge--count" data-tone="amber" data-fh="CLS-1">2</span></a>
     <a href="#c-nav">Agents</a>
   </section>
 </nav>
@@ -2513,7 +2622,7 @@ Classes: `fh-nav` `fh-nav--links` `fh-nav__link` `fh-roll` `fh-icon` `fh-menu` `
     <div class="fh-sidenav__area-head">
       <a href="#c-nav" class="fh-sidenav__row" data-contains-active="true">
         <span class="fh-cluster" style="--fh-gap: var(--fh-space-4)"><i class="fh-icon fh-icon--database" aria-hidden="true"></i><span class="fh-sidenav__label" data-fh-slot="label">Schemas</span></span>
-        <span class="fh-badge fh-sidenav__badge" data-tone="rose" data-alert="true" data-fh="CLS-1">3</span>
+        <span class="fh-badge fh-badge--count fh-sidenav__badge" data-tone="rose" data-alert="true" data-fh="CLS-1">3</span>
       </a>
       <button type="button" class="fh-sidenav__chevron" aria-expanded="true" aria-controls="demo-schemas" aria-label="Collapse Schemas"><i class="fh-icon fh-icon--chevron-right" aria-hidden="true"></i></button>
     </div>
@@ -2639,7 +2748,7 @@ Every menu is rows on the size scale's control rail, one anatomy left to right: 
 
 Layer: composite. Slots: `title` `label` `chips` `body` `fields` `actions` `items`.
 
-Classes: `fh-menu` `fh-menu__label` `fh-icon` `fh-menu__danger` `fh-menu--inset` `fh-menu--tiles` `fh-menu__head` `fh-menu__title` `fh-menu__status` `fh-tiles` `fh-tiles--launch` `fh-tile` `fh-tile__cube` `fh-tile__title` `fh-tile__note` `fh-tile__go` `fh-tile--command` `fh-menu__foot` `fh-menu__pill` `fh-menu__ask` `fh-menu__ask-q` `fh-menu__ask-go` `fh-field` `fh-input` `fh-field--optional` `fh-button` `fh-cluster` `fh-card` `fh-label` `fh-muted` `fh-menu--context` `fh-menu__note` `fh-menu__sub` `fh-menu--rich` `fh-menu__item` `fh-menu__tile` `fh-roll` `fh-menu--display` `fh-menu__hint` `fh-menu__grid` `fh-menu__line` `fh-value` `fh-value--dot` `fh-dot` `fh-menu__name` `fh-value--chip` `fh-chip` `fh-chip--tone` `fh-chip--sm` `fh-menu__rail`
+Classes: `fh-menu` `fh-menu__label` `fh-icon` `fh-menu__danger` `fh-menu--inset` `fh-menu--tiles` `fh-menu__head` `fh-menu__title` `fh-menu__status` `fh-tiles` `fh-tiles--launch` `fh-tile` `fh-tile__cube` `fh-tile__title` `fh-tile__note` `fh-tile__go` `fh-tile--command` `fh-menu__foot` `fh-menu__pill` `fh-menu__ask` `fh-menu__ask-q` `fh-menu__ask-go` `fh-field` `fh-input` `fh-field--optional` `fh-button` `fh-cluster` `fh-card` `fh-label` `fh-muted` `fh-menu--context` `fh-menu__note` `fh-menu__sub` `fh-menu--rich` `fh-menu__item` `fh-menu__tile` `fh-roll` `fh-menu--display` `fh-menu__hint` `fh-menu__grid` `fh-menu__line` `fh-value` `fh-value--dot` `fh-badge` `fh-badge--dot` `fh-menu__name` `fh-value--chip` `fh-chip` `fh-chip--tone` `fh-chip--sm` `fh-menu__rail`
 
 ### DRP-1 · Default
 
@@ -2759,7 +2868,7 @@ Classes: `fh-menu` `fh-menu__label` `fh-icon` `fh-menu__danger` `fh-menu--inset`
 <div class="fh-menu fh-menu--rich fh-menu--display" role="menu" aria-label="Stage, display (static)" style="position: static; display: block; margin: 0; opacity: 1; translate: none; max-block-size: none" data-fh="DRP-4.2">
   <header class="fh-menu__head"><span class="fh-menu__title" data-fh-slot="title">Stage</span><span class="fh-menu__label" data-fh-slot="label">Display as</span><small class="fh-menu__hint">2 options · saved in this browser</small></header>
   <div class="fh-menu__grid">
-    <button class="fh-menu__item" type="button" role="menuitemradio" aria-checked="false"><span class="fh-menu__line"><span class="fh-value fh-value--dot" data-tone="amber" data-fh="VAL-1.1" data-fh-slot="body"><span class="fh-dot"></span>Proposal</span></span><span class="fh-menu__name">Dot and word</span><small class="fh-menu__note">Default</small></button>
+    <button class="fh-menu__item" type="button" role="menuitemradio" aria-checked="false"><span class="fh-menu__line"><span class="fh-value fh-value--dot" data-tone="amber" data-fh="VAL-1.1" data-fh-slot="body"><span class="fh-badge fh-badge--dot"></span>Proposal</span></span><span class="fh-menu__name">Dot and word</span><small class="fh-menu__note">Default</small></button>
     <button class="fh-menu__item" type="button" role="menuitemradio" aria-checked="true"><span class="fh-menu__line"><span class="fh-value fh-value--chip" data-fh="VAL-1.2" data-fh-slot="body"><span class="fh-chip fh-chip--tone fh-chip--sm" data-tone="amber" data-fh="CHP">Proposal</span></span></span><span class="fh-menu__name">Toned chip</span></button>
       </div>
   <div class="fh-menu__rail"><button type="button" role="menuitem"><i class="fh-icon fh-icon--rotate-ccw" aria-hidden="true"></i>Reset to default</button></div>
@@ -3600,7 +3709,7 @@ Fields and rows in, a database out: search, filters, multi-sort, grouping with t
 
 Layer: composite. Slots: `title` `actions` `count` `value` `chips` `body` `stage` `caption` `link`.
 
-Classes: `fh-dt` `fh-dt--records` `fh-dt__scroll` `fh-dt__table` `fh-value` `fh-value--ref-key` `fh-ref` `fh-ref__label` `fh-ref__key` `fh-value--ref` `fh-value--duration` `fh-value--tabular` `fh-value--dot` `fh-dot` `fh-ref--gone` `fh-ref__note` `fh-sr-only` `fh-dt__expand` `fh-value--plain` `fh-dt__detail` `fh-panel-section__stage` `fh-button` `fh-button--etched` `fh-panel-section__caption` `fh-chips` `fh-chips--wrap` `fh-chip` `fh-value--date` `fh-dt--tree` `fh-dt__node`
+Classes: `fh-dt` `fh-dt--records` `fh-dt__scroll` `fh-dt__table` `fh-value` `fh-value--ref-key` `fh-ref` `fh-ref__label` `fh-ref__key` `fh-value--ref` `fh-value--duration` `fh-value--tabular` `fh-value--dot` `fh-badge` `fh-badge--dot` `fh-ref--gone` `fh-ref__note` `fh-sr-only` `fh-dt__expand` `fh-value--plain` `fh-dt__detail` `fh-panel-section__stage` `fh-button` `fh-button--etched` `fh-panel-section__caption` `fh-chips` `fh-chips--wrap` `fh-chip` `fh-value--date` `fh-dt--tree` `fh-dt__node`
 
 ### DTB-1 · Datatable
 
@@ -3616,7 +3725,7 @@ Static markup, or table.js from the same fields and rows the datatable takes (fi
 
 Layer: composite. Slots: `body` `date` `link` `fields` `value` `actions` `chips` `hint`.
 
-Classes: `fh-table-wrap` `fh-table` `fh-table--reflow` `fh-num` `fh-badge` `fh-table__th` `fh-roll` `fh-colmenu__button` `fh-value` `fh-value--mono` `fh-value--ref` `fh-ref` `fh-ref__label` `fh-value--avatar-name` `fh-avatar` `fh-avatar--circle` `fh-value__name` `fh-value--dot` `fh-dot` `fh-value--date-relative` `fh-value__sub` `fh-value--amount` `fh-value--tabular` `fh-sr-only` `fh-table__head` `fh-h5` `fh-chip` `fh-record-table` `fh-record-table--read` `fh-value--line` `fh-value--copyable` `fh-kbd` `fh-value__action` `fh-icon` `fh-value--plain` `fh-value--unit` `fh-value--chip` `fh-chip--tone` `fh-chip--sm` `fh-record-table--fields` `fh-value--input` `fh-value--field` `fh-input` `fh-value--email-input` `fh-value--segmented` `fh-segment` `fh-segment--mode` `fh-value--switch` `fh-check` `fh-switch` `fh-record-table__full` `fh-value--textarea` `fh-textarea` `fh-record-table--mixed` `fh-value--full` `fh-entity` `fh-entity__who` `fh-value--amount-code` `fh-value--file-row` `fh-files` `fh-value--prose` `fh-record-table--review` `fh-action` `fh-record-table__edit` `fh-value--email` `fh-link` `fh-record-table--stacked` `fh-value--date` `fh-value--chips-inline` `fh-chips` `fh-segmented` `fh-segmented--sm` `fh-tbl`
+Classes: `fh-table-wrap` `fh-table` `fh-table--reflow` `fh-num` `fh-badge` `fh-badge--label` `fh-table__th` `fh-roll` `fh-colmenu__button` `fh-value` `fh-value--mono` `fh-value--ref` `fh-ref` `fh-ref__label` `fh-value--avatar-name` `fh-avatar` `fh-avatar--circle` `fh-value__name` `fh-value--dot` `fh-badge--dot` `fh-value--date-relative` `fh-value__sub` `fh-value--amount` `fh-value--tabular` `fh-sr-only` `fh-table__head` `fh-h5` `fh-chip` `fh-record-table` `fh-record-table--read` `fh-value--line` `fh-value--copyable` `fh-badge--key` `fh-value__action` `fh-icon` `fh-value--plain` `fh-value--unit` `fh-value--chip` `fh-chip--tone` `fh-chip--sm` `fh-record-table--fields` `fh-value--input` `fh-value--field` `fh-input` `fh-value--email-input` `fh-value--segmented` `fh-segment` `fh-segment--mode` `fh-value--switch` `fh-check` `fh-switch` `fh-record-table__full` `fh-value--textarea` `fh-textarea` `fh-record-table--mixed` `fh-value--full` `fh-entity` `fh-entity__who` `fh-value--amount-code` `fh-value--file-row` `fh-files` `fh-value--prose` `fh-record-table--review` `fh-action` `fh-record-table__edit` `fh-value--email` `fh-link` `fh-record-table--stacked` `fh-value--date` `fh-value--chips-inline` `fh-chips` `fh-segmented` `fh-segmented--sm` `fh-tbl`
 
 ### TBL-1 · Table
 
@@ -3627,9 +3736,9 @@ Classes: `fh-table-wrap` `fh-table` `fh-table--reflow` `fh-num` `fh-badge` `fh-t
   <table class="fh-table fh-table--reflow" data-fh="TBL-1" data-fh-slot="body">
     <thead><tr><th>Invoice</th><th>Client</th><th>Status</th><th class="fh-num">Amount</th></tr></thead>
     <tbody>
-      <tr><td data-label="Invoice">RC-0142</td><td data-label="Client">Northwind</td><td data-label="Status"><span class="fh-badge" data-tone="lime" data-fh="CLS-1">Paid</span></td><td data-label="Amount" class="fh-num">$4,800.00</td></tr>
-      <tr><td data-label="Invoice">RC-0143</td><td data-label="Client">Tastin</td><td data-label="Status"><span class="fh-badge" data-tone="amber" data-fh="CLS-1">Sent</span></td><td data-label="Amount" class="fh-num">$1,250.00</td></tr>
-      <tr><td data-label="Invoice">RC-0144</td><td data-label="Client">Halcyon</td><td data-label="Status"><span class="fh-badge" data-fh="CLS-1">Draft</span></td><td data-label="Amount" class="fh-num">$750.00</td></tr>
+      <tr><td data-label="Invoice">RC-0142</td><td data-label="Client">Northwind</td><td data-label="Status"><span class="fh-badge fh-badge--label" data-tone="lime" data-fh="CLS-1">Paid</span></td><td data-label="Amount" class="fh-num">$4,800.00</td></tr>
+      <tr><td data-label="Invoice">RC-0143</td><td data-label="Client">Tastin</td><td data-label="Status"><span class="fh-badge fh-badge--label" data-tone="amber" data-fh="CLS-1">Sent</span></td><td data-label="Amount" class="fh-num">$1,250.00</td></tr>
+      <tr><td data-label="Invoice">RC-0144</td><td data-label="Client">Halcyon</td><td data-label="Status"><span class="fh-badge fh-badge--label" data-fh="CLS-1">Draft</span></td><td data-label="Amount" class="fh-num">$750.00</td></tr>
     </tbody>
   </table>
 </div>
@@ -3661,7 +3770,7 @@ One record as a table turned on its side: a row per field, the label on the left
 ```html
 <dl class="fh-record-table fh-record-table--read" aria-label="Parcel" data-fh-was="KVL-1.1" data-fh="TBL-3.1">
   <div data-fh-field="county" data-semantic="short_text"><dt>County</dt><dd data-fh-value="&quot;Travis&quot;"><span class="fh-value fh-value--line" data-fh="VAL-11.5" data-fh-slot="value"><span class="fh-value__name">Travis</span></span></dd></div>
-  <div data-fh-field="parcel" data-semantic="external_id"><dt data-fh-colmenu-host><span class="fh-roll">Parcel</span><button class="fh-colmenu__button" type="button" aria-haspopup="menu" aria-expanded="false" data-fh-colmenu="parcel" aria-label="Display Parcel as" title="Display as" data-fh-slot="actions"></button></dt><dd data-fh-value="&quot;0219-0402-11&quot;"><span class="fh-value fh-value--copyable" data-fh="VAL-11.8" data-fh-slot="value"><code class="fh-kbd" title="0219-0402-11">0219-0402-11</code><button class="fh-value__action" type="button" aria-label="Copy Parcel" title="Copy" onclick="navigator.clipboard?.writeText(this.previousElementSibling.title)"><i class="fh-icon fh-icon--copy" aria-hidden="true"></i></button></span></dd></div>
+  <div data-fh-field="parcel" data-semantic="external_id"><dt data-fh-colmenu-host><span class="fh-roll">Parcel</span><button class="fh-colmenu__button" type="button" aria-haspopup="menu" aria-expanded="false" data-fh-colmenu="parcel" aria-label="Display Parcel as" title="Display as" data-fh-slot="actions"></button></dt><dd data-fh-value="&quot;0219-0402-11&quot;"><span class="fh-value fh-value--copyable" data-fh="VAL-11.8" data-fh-slot="value"><code class="fh-badge fh-badge--key" title="0219-0402-11">0219-0402-11</code><button class="fh-value__action" type="button" aria-label="Copy Parcel" title="Copy" onclick="navigator.clipboard?.writeText(this.previousElementSibling.title)"><i class="fh-icon fh-icon--copy" aria-hidden="true"></i></button></span></dd></div>
   <div data-fh-field="built" data-fh-field-json="{&quot;shape&quot;:&quot;number&quot;,&quot;kind&quot;:&quot;id&quot;}"><dt>Year built</dt><dd data-fh-value="1987"><span class="fh-value fh-value--plain fh-value--tabular" data-fh="VAL-6.1" data-fh-slot="value">1987</span></dd></div>
   <div data-fh-field="lot" data-fh-field-json="{&quot;shape&quot;:&quot;number&quot;,&quot;unit&quot;:&quot;ac&quot;}"><dt data-fh-colmenu-host><span class="fh-roll">Lot</span><button class="fh-colmenu__button" type="button" aria-haspopup="menu" aria-expanded="false" data-fh-colmenu="lot" aria-label="Display Lot as" title="Display as" data-fh-slot="actions"></button></dt><dd data-fh-value="0.21"><span class="fh-value fh-value--unit fh-value--tabular" data-fh="VAL-6.2" data-fh-slot="value">0.21<span class="fh-value__sub">ac</span></span></dd></div>
   <div data-fh-field="zoning" data-fh-field-json="{&quot;shape&quot;:&quot;option&quot;,&quot;options&quot;:[{&quot;value&quot;:&quot;r1&quot;,&quot;label&quot;:&quot;R-1 residential&quot;,&quot;tone&quot;:&quot;teal&quot;},{&quot;value&quot;:&quot;c2&quot;,&quot;label&quot;:&quot;C-2 commercial&quot;,&quot;tone&quot;:&quot;violet&quot;}]}"><dt data-fh-colmenu-host><span class="fh-roll">Zoning</span><button class="fh-colmenu__button" type="button" aria-haspopup="menu" aria-expanded="false" data-fh-colmenu="zoning" aria-label="Display Zoning as" title="Display as" data-fh-slot="actions"></button></dt><dd data-fh-value="&quot;r1&quot;"><span class="fh-value fh-value--chip" data-fh="VAL-1.2" data-fh-slot="value"><span class="fh-chip fh-chip--tone fh-chip--sm" data-tone="teal" data-fh="CHP">R-1 residential</span></span></dd></div>
@@ -3801,7 +3910,7 @@ Drawn from data by metrics.js: the figure, its delta, a ratio and the people com
 
 Layer: composite. Slots: `media` `label` `body` `items` `sub` `value` `source` `actions`.
 
-Classes: `fh-metric` `fh-metric__label` `fh-cube` `fh-cube--icon` `fh-icon` `fh-metric__sub` `fh-metric__figure` `fh-metric__value` `fh-value` `fh-value--line` `fh-value__name` `fh-metric__source` `fh-value--text` `fh-value--tabular` `fh-value--bar` `fh-progress` `fh-metric--needed` `fh-value--plain-delta` `fh-metric--spread` `fh-value--plain` `fh-value--stack` `fh-avatars` `fh-avatar` `fh-avatar--circle` `fh-value--compact-delta` `fh-value--mono` `fh-metric__more` `fh-record-table` `fh-record-table--read` `fh-value--amount-code` `fh-value__sub` `fh-metric__delta` `fh-value--sparkline` `fh-sparkline` `fh-value--meter` `fh-gauge` `fh-value--avatar-ref` `fh-value--lg` `fh-avatar--square` `fh-ref` `fh-ref__label` `fh-metric--tinted` `fh-metric--full` `fh-metric--wide` `fh-table-wrap` `fh-table` `fh-table--reflow` `fh-num` `fh-value--date` `fh-value--amount` `fh-value--dot` `fh-dot` `fh-cube--soft` `fh-cube--outline` `fh-metrics` `fh-cube--solid` `fh-ring`
+Classes: `fh-metric` `fh-metric__label` `fh-cube` `fh-cube--icon` `fh-icon` `fh-metric__sub` `fh-metric__figure` `fh-metric__value` `fh-value` `fh-value--line` `fh-value__name` `fh-metric__source` `fh-value--text` `fh-value--tabular` `fh-value--bar` `fh-progress` `fh-metric--needed` `fh-value--plain-delta` `fh-metric--spread` `fh-value--plain` `fh-value--stack` `fh-avatars` `fh-avatar` `fh-avatar--circle` `fh-value--compact-delta` `fh-value--mono` `fh-metric__more` `fh-record-table` `fh-record-table--read` `fh-value--amount-code` `fh-value__sub` `fh-metric__delta` `fh-value--sparkline` `fh-sparkline` `fh-value--meter` `fh-gauge` `fh-value--avatar-ref` `fh-value--lg` `fh-avatar--square` `fh-ref` `fh-ref__label` `fh-metric--tinted` `fh-metric--full` `fh-metric--wide` `fh-table-wrap` `fh-table` `fh-table--reflow` `fh-num` `fh-value--date` `fh-value--amount` `fh-value--dot` `fh-badge` `fh-badge--dot` `fh-cube--soft` `fh-cube--outline` `fh-metrics` `fh-cube--solid` `fh-ring`
 
 ### MET-1 · Metric tile
 
@@ -4026,10 +4135,10 @@ The flagship tile: a bold title and its line at the top, a wide gap, the figure 
   <div class="fh-table-wrap" data-fh="TBL-1" data-fh-slot="body"><table class="fh-table fh-table--reflow" aria-label="Invoices this month">
     <thead><tr><th scope="col" data-fh-field="inv" data-semantic="external_id">Invoice</th><th scope="col" data-fh-field="cust" data-semantic="short_text">Customer</th><th scope="col" data-fh-field="sent" data-semantic="date" data-fh-field-json="{&quot;display&quot;:{&quot;cell&quot;:&quot;date&quot;}}">Sent</th><th scope="col" data-fh-field="amt" data-semantic="fiat_amount" data-fh-field-json="{&quot;currency&quot;:&quot;USD&quot;}" class="fh-num">Amount</th><th scope="col" data-fh-field="status" data-fh-field-json="{&quot;shape&quot;:&quot;option&quot;,&quot;kind&quot;:&quot;status&quot;,&quot;options&quot;:[{&quot;value&quot;:&quot;paid&quot;,&quot;label&quot;:&quot;Paid&quot;,&quot;state&quot;:&quot;done&quot;},{&quot;value&quot;:&quot;sent&quot;,&quot;label&quot;:&quot;Sent&quot;,&quot;state&quot;:&quot;moving&quot;},{&quot;value&quot;:&quot;overdue&quot;,&quot;label&quot;:&quot;Overdue&quot;,&quot;state&quot;:&quot;failed&quot;},{&quot;value&quot;:&quot;draft&quot;,&quot;label&quot;:&quot;Draft&quot;,&quot;state&quot;:&quot;waiting&quot;}]}">Status</th></tr></thead>
     <tbody>
-      <tr><td data-label="Invoice" data-fh-value="&quot;INV-1042&quot;"><span class="fh-value fh-value--mono" data-fh="VAL-11.7" data-fh-slot="value">INV-1042</span></td><td data-label="Customer" data-fh-value="&quot;Brightline Builders&quot;"><span class="fh-value fh-value--line" data-fh="VAL-11.5" data-fh-slot="value"><span class="fh-value__name">Brightline Builders</span></span></td><td data-label="Sent" data-fh-value="&quot;2026-10-30&quot;"><span class="fh-value fh-value--date" data-fh="VAL-7.1" data-fh-slot="value"><time datetime="2026-10-30">Oct 30, 2026</time></span></td><td data-label="Amount" data-fh-value="2180" class="fh-num"><span class="fh-value fh-value--amount fh-value--tabular fh-value--mono" data-fh="VAL-4.1" data-fh-slot="value"><data value="2180.00">$2,180</data></span></td><td data-label="Status" data-fh-value="&quot;paid&quot;"><span class="fh-value fh-value--dot" data-tone="lime" data-fh="VAL-1.1" data-fh-slot="value"><span class="fh-dot"></span>Paid</span></td></tr>
-      <tr><td data-label="Invoice" data-fh-value="&quot;INV-1043&quot;"><span class="fh-value fh-value--mono" data-fh="VAL-11.7" data-fh-slot="value">INV-1043</span></td><td data-label="Customer" data-fh-value="&quot;Mesa Homes&quot;"><span class="fh-value fh-value--line" data-fh="VAL-11.5" data-fh-slot="value"><span class="fh-value__name">Mesa Homes</span></span></td><td data-label="Sent" data-fh-value="&quot;2026-11-02&quot;"><span class="fh-value fh-value--date" data-fh="VAL-7.1" data-fh-slot="value"><time datetime="2026-11-02">Nov 2, 2026</time></span></td><td data-label="Amount" data-fh-value="3420" class="fh-num"><span class="fh-value fh-value--amount fh-value--tabular fh-value--mono" data-fh="VAL-4.1" data-fh-slot="value"><data value="3420.00">$3,420</data></span></td><td data-label="Status" data-fh-value="&quot;sent&quot;"><span class="fh-value fh-value--dot" data-tone="sky" data-fh="VAL-1.1" data-fh-slot="value"><span class="fh-dot"></span>Sent</span></td></tr>
-      <tr><td data-label="Invoice" data-fh-value="&quot;INV-1044&quot;"><span class="fh-value fh-value--mono" data-fh="VAL-11.7" data-fh-slot="value">INV-1044</span></td><td data-label="Customer" data-fh-value="&quot;Harbor &amp; Pine&quot;"><span class="fh-value fh-value--line" data-fh="VAL-11.5" data-fh-slot="value"><span class="fh-value__name">Harbor &amp; Pine</span></span></td><td data-label="Sent" data-fh-value="&quot;2026-11-05&quot;"><span class="fh-value fh-value--date" data-fh="VAL-7.1" data-fh-slot="value"><time datetime="2026-11-05">Nov 5, 2026</time></span></td><td data-label="Amount" data-fh-value="940" class="fh-num"><span class="fh-value fh-value--amount fh-value--tabular fh-value--mono" data-fh="VAL-4.1" data-fh-slot="value"><data value="940.00">$940</data></span></td><td data-label="Status" data-fh-value="&quot;sent&quot;"><span class="fh-value fh-value--dot" data-tone="sky" data-fh="VAL-1.1" data-fh-slot="value"><span class="fh-dot"></span>Sent</span></td></tr>
-      <tr><td data-label="Invoice" data-fh-value="&quot;INV-1045&quot;"><span class="fh-value fh-value--mono" data-fh="VAL-11.7" data-fh-slot="value">INV-1045</span></td><td data-label="Customer" data-fh-value="&quot;Cobalt Roofing&quot;"><span class="fh-value fh-value--line" data-fh="VAL-11.5" data-fh-slot="value"><span class="fh-value__name">Cobalt Roofing</span></span></td><td data-label="Sent" data-fh-value="&quot;2026-10-12&quot;"><span class="fh-value fh-value--date" data-fh="VAL-7.1" data-fh-slot="value"><time datetime="2026-10-12">Oct 12, 2026</time></span></td><td data-label="Amount" data-fh-value="400" class="fh-num"><span class="fh-value fh-value--amount fh-value--tabular fh-value--mono" data-fh="VAL-4.1" data-fh-slot="value"><data value="400.00">$400</data></span></td><td data-label="Status" data-fh-value="&quot;overdue&quot;"><span class="fh-value fh-value--dot" data-tone="rose" data-fh="VAL-1.1" data-fh-slot="value"><span class="fh-dot"></span>Overdue</span></td></tr>
+      <tr><td data-label="Invoice" data-fh-value="&quot;INV-1042&quot;"><span class="fh-value fh-value--mono" data-fh="VAL-11.7" data-fh-slot="value">INV-1042</span></td><td data-label="Customer" data-fh-value="&quot;Brightline Builders&quot;"><span class="fh-value fh-value--line" data-fh="VAL-11.5" data-fh-slot="value"><span class="fh-value__name">Brightline Builders</span></span></td><td data-label="Sent" data-fh-value="&quot;2026-10-30&quot;"><span class="fh-value fh-value--date" data-fh="VAL-7.1" data-fh-slot="value"><time datetime="2026-10-30">Oct 30, 2026</time></span></td><td data-label="Amount" data-fh-value="2180" class="fh-num"><span class="fh-value fh-value--amount fh-value--tabular fh-value--mono" data-fh="VAL-4.1" data-fh-slot="value"><data value="2180.00">$2,180</data></span></td><td data-label="Status" data-fh-value="&quot;paid&quot;"><span class="fh-value fh-value--dot" data-tone="lime" data-fh="VAL-1.1" data-fh-slot="value"><span class="fh-badge fh-badge--dot"></span>Paid</span></td></tr>
+      <tr><td data-label="Invoice" data-fh-value="&quot;INV-1043&quot;"><span class="fh-value fh-value--mono" data-fh="VAL-11.7" data-fh-slot="value">INV-1043</span></td><td data-label="Customer" data-fh-value="&quot;Mesa Homes&quot;"><span class="fh-value fh-value--line" data-fh="VAL-11.5" data-fh-slot="value"><span class="fh-value__name">Mesa Homes</span></span></td><td data-label="Sent" data-fh-value="&quot;2026-11-02&quot;"><span class="fh-value fh-value--date" data-fh="VAL-7.1" data-fh-slot="value"><time datetime="2026-11-02">Nov 2, 2026</time></span></td><td data-label="Amount" data-fh-value="3420" class="fh-num"><span class="fh-value fh-value--amount fh-value--tabular fh-value--mono" data-fh="VAL-4.1" data-fh-slot="value"><data value="3420.00">$3,420</data></span></td><td data-label="Status" data-fh-value="&quot;sent&quot;"><span class="fh-value fh-value--dot" data-tone="sky" data-fh="VAL-1.1" data-fh-slot="value"><span class="fh-badge fh-badge--dot"></span>Sent</span></td></tr>
+      <tr><td data-label="Invoice" data-fh-value="&quot;INV-1044&quot;"><span class="fh-value fh-value--mono" data-fh="VAL-11.7" data-fh-slot="value">INV-1044</span></td><td data-label="Customer" data-fh-value="&quot;Harbor &amp; Pine&quot;"><span class="fh-value fh-value--line" data-fh="VAL-11.5" data-fh-slot="value"><span class="fh-value__name">Harbor &amp; Pine</span></span></td><td data-label="Sent" data-fh-value="&quot;2026-11-05&quot;"><span class="fh-value fh-value--date" data-fh="VAL-7.1" data-fh-slot="value"><time datetime="2026-11-05">Nov 5, 2026</time></span></td><td data-label="Amount" data-fh-value="940" class="fh-num"><span class="fh-value fh-value--amount fh-value--tabular fh-value--mono" data-fh="VAL-4.1" data-fh-slot="value"><data value="940.00">$940</data></span></td><td data-label="Status" data-fh-value="&quot;sent&quot;"><span class="fh-value fh-value--dot" data-tone="sky" data-fh="VAL-1.1" data-fh-slot="value"><span class="fh-badge fh-badge--dot"></span>Sent</span></td></tr>
+      <tr><td data-label="Invoice" data-fh-value="&quot;INV-1045&quot;"><span class="fh-value fh-value--mono" data-fh="VAL-11.7" data-fh-slot="value">INV-1045</span></td><td data-label="Customer" data-fh-value="&quot;Cobalt Roofing&quot;"><span class="fh-value fh-value--line" data-fh="VAL-11.5" data-fh-slot="value"><span class="fh-value__name">Cobalt Roofing</span></span></td><td data-label="Sent" data-fh-value="&quot;2026-10-12&quot;"><span class="fh-value fh-value--date" data-fh="VAL-7.1" data-fh-slot="value"><time datetime="2026-10-12">Oct 12, 2026</time></span></td><td data-label="Amount" data-fh-value="400" class="fh-num"><span class="fh-value fh-value--amount fh-value--tabular fh-value--mono" data-fh="VAL-4.1" data-fh-slot="value"><data value="400.00">$400</data></span></td><td data-label="Status" data-fh-value="&quot;overdue&quot;"><span class="fh-value fh-value--dot" data-tone="rose" data-fh="VAL-1.1" data-fh-slot="value"><span class="fh-badge fh-badge--dot"></span>Overdue</span></td></tr>
     </tbody>
   </table></div>
 </article>
@@ -4258,7 +4367,7 @@ Classes: `fh-invoice` `fh-invoice__cover` `fh-invoice__head` `fh-invoice__logo` 
 
 Layer: token.
 
-Classes: `fh-swatch-cards` `fh-swatch-card` `fh-swatch-card__cube` `fh-swatch-card__body` `fh-swatch-card__name` `fh-swatch-card__role` `fh-swatch-card__values` `fh-swatch-card__value` `fh-badge` `fh-icon`
+Classes: `fh-swatch-cards` `fh-swatch-card` `fh-swatch-card__cube` `fh-swatch-card__body` `fh-swatch-card__name` `fh-swatch-card__role` `fh-swatch-card__values` `fh-swatch-card__value` `fh-badge` `fh-badge--label` `fh-icon`
 
 Markup: see [components.md](components.md) or copy from https://firehorse.rascode.dev/theming/brand-theme-file/.
 
@@ -4290,7 +4399,7 @@ Classes: `fh-field` `fh-select` `fh-theme-menu` `fh-theme-menu__head` `fh-theme-
 
 Layer: composite. Slots: `date` `label` `stage` `title` `chips` `media` `count` `who` `kind` `time` `summary` `links` `body` `actions`.
 
-Classes: `fh-milestones` `fh-milestones__item` `fh-milestones__date` `fh-milestones__body` `fh-milestones__title` `fh-phases` `fh-phases__stop` `fh-phases__date` `fh-phases__title` `fh-phases__items` `fh-dot` `fh-dot--live` `fh-schedule` `fh-schedule__grid` `fh-schedule__head` `fh-schedule__row` `fh-schedule__label` `fh-schedule__bar` `fh-activity` `fh-activity__day` `fh-activity__item` `fh-avatar` `fh-activity__body` `fh-activity__line` `fh-status` `fh-activity__time` `fh-activity__remark` `fh-progress` `fh-activity-log` `fh-activity-log__bar` `fh-activity-log__title` `fh-segment` `fh-segment--mode` `fh-activity-log__render` `fh-activity-log__list` `fh-activity-log__entry` `fh-icon` `fh-activity-log__main` `fh-activity-log__head` `fh-activity-log__actor` `fh-chip` `fh-chip--tone` `fh-chip--sm` `fh-activity-log__kind` `fh-activity-log__time` `fh-activity-log__summary` `fh-fold` `fh-fold__body` `fh-activity-log__text` `fh-button` `fh-button--ghost` `fh-fold__toggle` `fh-activity-log__links` `fh-avatar--circle` `fh-avatar--generated` `fh-activity-log--media` `fh-activity-log__media` `fh-image-stack` `fh-image-stack__list` `fh-image-stack__item` `fh-image-stack__shot` `fh-image-stack__open` `fh-image-stack__file` `fh-image-stack__meta` `fh-image-stack__count` `fh-activity-log--compact` `fh-activity-log__more` `fh-activity-log--grouped` `fh-activity-log__groups` `fh-activity-log__group` `fh-activity-log__group-title` `fh-activity-log__count`
+Classes: `fh-milestones` `fh-milestones__item` `fh-milestones__date` `fh-milestones__body` `fh-milestones__title` `fh-phases` `fh-phases__stop` `fh-phases__date` `fh-phases__title` `fh-phases__items` `fh-badge` `fh-badge--dot` `fh-badge--live` `fh-schedule` `fh-schedule__grid` `fh-schedule__head` `fh-schedule__row` `fh-schedule__label` `fh-schedule__bar` `fh-activity` `fh-activity__day` `fh-activity__item` `fh-avatar` `fh-activity__body` `fh-activity__line` `fh-status` `fh-activity__time` `fh-activity__remark` `fh-progress` `fh-activity-log` `fh-activity-log__bar` `fh-activity-log__title` `fh-segment` `fh-segment--mode` `fh-activity-log__render` `fh-activity-log__list` `fh-activity-log__entry` `fh-icon` `fh-activity-log__main` `fh-activity-log__head` `fh-activity-log__actor` `fh-chip` `fh-chip--tone` `fh-chip--sm` `fh-activity-log__kind` `fh-activity-log__time` `fh-activity-log__summary` `fh-fold` `fh-fold__body` `fh-activity-log__text` `fh-button` `fh-button--ghost` `fh-fold__toggle` `fh-activity-log__links` `fh-avatar--circle` `fh-avatar--generated` `fh-activity-log--media` `fh-activity-log__media` `fh-image-stack` `fh-image-stack__list` `fh-image-stack__item` `fh-image-stack__shot` `fh-image-stack__open` `fh-image-stack__file` `fh-image-stack__meta` `fh-image-stack__count` `fh-activity-log--compact` `fh-activity-log__more` `fh-activity-log--grouped` `fh-activity-log__groups` `fh-activity-log__group` `fh-activity-log__group-title` `fh-activity-log__count`
 
 ### TML-1 · Timelines
 
@@ -4315,7 +4424,7 @@ Classes: `fh-milestones` `fh-milestones__item` `fh-milestones__date` `fh-milesto
 <ol class="fh-phases" data-tone="violet" aria-label="Project phases" data-fh="TML-1.2">
   <li class="fh-phases__stop" data-state="done"><time class="fh-phases__date" data-fh-slot="date">Oct 6</time><p class="fh-phases__title" data-fh-slot="title">Discovery</p><p>Scope signed.</p></li>
   <li class="fh-phases__stop" data-state="done"><time class="fh-phases__date" data-fh-slot="date">Oct 20</time><p class="fh-phases__title" data-fh-slot="title">Design</p><p>System approved.</p></li>
-  <li class="fh-phases__stop" data-state="now"><time class="fh-phases__date" data-fh-slot="date">Nov 3</time><p class="fh-phases__title" data-fh-slot="title">Build</p><p>Sprint 2 of 3.</p><ul class="fh-phases__items"><li><span class="fh-dot fh-dot--live" data-tone="amber" aria-hidden="true"></span><span>Checkout</span></li><li><span class="fh-dot" data-tone="violet" aria-hidden="true"></span><span>Order emails</span></li></ul></li>
+  <li class="fh-phases__stop" data-state="now"><time class="fh-phases__date" data-fh-slot="date">Nov 3</time><p class="fh-phases__title" data-fh-slot="title">Build</p><p>Sprint 2 of 3.</p><ul class="fh-phases__items"><li><span class="fh-badge fh-badge--dot fh-badge--live" data-tone="amber" aria-hidden="true"></span><span>Checkout</span></li><li><span class="fh-badge fh-badge--dot" data-tone="violet" aria-hidden="true"></span><span>Order emails</span></li></ul></li>
   <li class="fh-phases__stop" data-state="next"><time class="fh-phases__date" data-fh-slot="date">Dec 1</time><p class="fh-phases__title" data-fh-slot="title">Launch</p><p>Go-live and handover.</p></li>
 </ol>
 </div>
@@ -4665,8 +4774,9 @@ IDs retired before or since release, and what replaced them. Use the new ID.
 | `KVL-2` | `TBL-4` |
 | `KVL-2.1` | `TBL-4.1` |
 | `MRK-01` | `EYE` |
+| `MRK-1.2` | `BDG-1.1` |
 | `MRK-02` | `MRK-1.1` |
-| `MRK-03` | `MRK-1.2` |
+| `MRK-03` | `BDG-1.1` |
 | `PRP` | `TBL-3` |
 | `PRP-1` | `TBL-3` |
 | `PRP-1.1` | `TBL-3.1` |

@@ -28,7 +28,7 @@ export function NavBadge({ count, alert, tone, className, ...p }: NavBadgeProps)
       data-fh="NAV-5.1"
       data-tone={tone ?? (alertTone ? "rose" : "amber")}
       data-alert={alertTone ? "true" : undefined}
-      className={cx("fh-badge", "fh-sidenav__badge", className)}
+      className={cx("fh-badge", "fh-badge--count", "fh-sidenav__badge", className)}
       {...p}
     >
       {count}

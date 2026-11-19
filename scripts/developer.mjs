@@ -111,7 +111,7 @@ ${rows.join("\n")}
       const info = folderInfo(folder);
       const rows = ms.filter((m) => m.folder === folder).map((m) => {
         const search = [m.name, m.file, m.id, ...m.classes].filter(Boolean).join(" ").toLowerCase();
-        const id = m.id ? (m.docs ? `<a class="fh-badge" href="${esc(m.docs)}#${esc(m.id)}">${esc(m.id)}</a>` : `<span class="fh-badge">${esc(m.id)}</span>`) : "";
+        const id = m.id ? (m.docs ? `<a class="fh-badge fh-badge--label" href="${esc(m.docs)}#${esc(m.id)}">${esc(m.id)}</a>` : `<span class="fh-badge fh-badge--label">${esc(m.id)}</span>`) : "";
         const cls = m.classes.filter((c) => !/__|--/.test(c)).slice(0, 3);
         return `      <tr data-dev-row data-search="${esc(search)}">
         <th scope="row"><button class="site-dev__open" type="button" data-dev-src="${esc(m.path)}" data-dev-name="${esc(m.name)}" data-dev-id="${esc(m.id ?? "")}" data-dev-layer="${esc(m.layers.join(", "))}" data-dev-bundle="${esc(m.bundle)}">${esc(m.name)}</button><small>${esc(m.file)}</small></th>

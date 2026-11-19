@@ -605,7 +605,7 @@ export class TableSurface {
       }).join("");
       return `<div class="fh-tbl__lane" data-row="${id}">${links}<span class="fh-tbl__bar${done ? " is-done" : ""}${p === 0 ? " is-planned" : ""}" data-tone="${tone}" data-bar="${id}" style="inset-inline-start: calc(${at(s)} + 4px); inline-size: calc(var(--_day) * ${daysBetween(s, e) + 1} - 8px)"${this.isFrozen(r) ? " data-frozen" : ""} tabindex="0" aria-label="${title}, ${esc(md(s))} to ${esc(md(e))}${done ? ", done" : `, ${Math.round(p)}%`}">
         <span class="fh-tbl__bar-done" style="inline-size: ${done ? 100 : p}%"></span>
-        <span class="fh-tbl__bar-block">${esc(initialsOf(who ?? "").slice(0, 2) || "·")}${live ? `<span class="fh-dot fh-dot--live" aria-hidden="true" data-fh="MRK"></span>` : ""}</span>
+        <span class="fh-tbl__bar-block">${esc(initialsOf(who ?? "").slice(0, 2) || "·")}${live ? `<span class="fh-badge fh-badge--dot fh-badge--live" aria-hidden="true" data-fh="MRK"></span>` : ""}</span>
         <span class="fh-tbl__bar-seg"><b>${title}${done ? ` ${icon("check")}` : ""}</b><span class="fh-tbl__stamp">${stamp}</span></span>
         ${done ? "" : `<span class="fh-tbl__bar-prog"><b>${Math.round(p)}%</b><progress class="fh-progress" value="${Math.round(p)}" max="100" data-fh="MET">${Math.round(p)}%</progress></span>`}
         <span class="fh-tbl__bar-out" aria-hidden="true"><b>${title}${done ? ` ${icon("check")}` : ""}</b><span class="fh-tbl__stamp">${stamp}${done ? "" : ` <i>·</i> ${Math.round(p)}%`}</span></span>

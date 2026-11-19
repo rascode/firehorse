@@ -31,7 +31,7 @@ About 12 KB gzipped. MIT.
   <main class="fh-main">
     <section class="fh-section fh-section--hero">
       <div class="fh-hero">
-        <p class="fh-eyebrow-pill" data-tone="live"><span class="fh-dot fh-dot--live"></span>Now booking</p>
+        <p class="fh-eyebrow-pill" data-tone="live"><span class="fh-badge fh-badge--dot fh-badge--live"></span>Now booking</p>
         <h1 class="fh-display-2">Build the foundation.</h1>
         <p class="fh-subtitle-1">Connect the systems. Activate your AI.</p>
         <div class="fh-hero__actions">

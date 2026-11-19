@@ -109,7 +109,7 @@ export function AccountIdentity({ name, email, facts, image, initials, tone = "s
         {email ? <small>{email}</small> : null}
         {facts ? <small className="fh-account-identity__facts">{facts}</small> : null}
       </span>
-      {badge ? <span className="fh-badge" data-tone={badgeTone ?? tone}>{badge}</span> : null}
+      {badge ? <span className="fh-badge fh-badge--label" data-tone={badgeTone ?? tone}>{badge}</span> : null}
     </div>
   );
 }

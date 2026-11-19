@@ -2,7 +2,7 @@
 //
 //   import { renderValue } from "@rascode/firehorse/values";
 //   renderValue({ key: "state", semanticType: "status" }, "running", "cell");
-//   // → <span class="fh-value fh-value--dot" data-tone="sky" data-fh="VAL-1.1"><span class="fh-dot"></span>Running</span>
+//   // → <span class="fh-value fh-value--dot" data-tone="sky" data-fh="VAL-1.1"><span class="fh-badge fh-badge--dot"></span>Running</span>
 //
 // Every surface (datatable, table, record table, metric tile, card) draws a value with this one function, so a
 // status, a person or an amount looks the same wherever it sits. resolveValue() picks the variant (the field
@@ -201,7 +201,7 @@ const option = {
   },
   dot: (o) => {
     const set = o.r.optionSet, v = optValue(o.value);
-    return `${rootOpen("span", o.r, "dot", o.opts, { id: o.id, tone: rampOf(set, v) ? null : toneOf(set, v), ramp: rampOf(set, v) })}<span class="fh-dot${optLive(set, v) ? " fh-dot--live" : ""}"></span>${esc(optLabel(set, o.value))}</span>`;
+    return `${rootOpen("span", o.r, "dot", o.opts, { id: o.id, tone: rampOf(set, v) ? null : toneOf(set, v), ramp: rampOf(set, v) })}<span class="fh-badge fh-badge--dot${optLive(set, v) ? " fh-badge--live" : ""}"></span>${esc(optLabel(set, o.value))}</span>`;
   },
   chip: (o) => {
     const set = o.r.optionSet, v = optValue(o.value);
@@ -234,7 +234,7 @@ const options = {
   chips: (o) => {
     const set = o.r.optionSet, vals = list(o.value), n = maxOf(o.r, o.opts, o.context, vals.length);
     const shown = vals.slice(0, n), rest = vals.length - shown.length;
-    return `${rootOpen("span", o.r, "chips", o.opts, { id: o.id })}<span class="fh-chips">${shown.map((v) => chip(optLabel(set, v), toneOf(set, optValue(v)), { ramp: rampOf(set, optValue(v)) }).replace("fh-chip--tone ", "")).join("")}</span>${rest > 0 ? `<span class="fh-badge">+${rest}</span>` : ""}</span>`;
+    return `${rootOpen("span", o.r, "chips", o.opts, { id: o.id })}<span class="fh-chips">${shown.map((v) => chip(optLabel(set, v), toneOf(set, optValue(v)), { ramp: rampOf(set, optValue(v)) }).replace("fh-chip--tone ", "")).join("")}</span>${rest > 0 ? `<span class="fh-badge fh-badge--count">+${rest}</span>` : ""}</span>`;
   },
   "chips-inline": (o) => {
     const set = o.r.optionSet;
@@ -268,7 +268,7 @@ const each = (draw) => (o) => {
 const entity = {
   cube: each((o) => { const e = entityOf(o.value); return `${rootOpen("span", o.r, "cube", o.opts, { id: o.id })}${cubeOf(e.label, { tone: e.tone })}</span>`; }),
   name: each((o) => `${rootOpen("span", o.r, "name", o.opts, { id: o.id })}${entityName(entityOf(o.value))}</span>`),
-  "name-key": each((o) => { const e = entityOf(o.value); return `${rootOpen("span", o.r, "name-key", o.opts, { id: o.id })}${entityName(e)}${e.key ? `<code class="fh-kbd">${esc(e.key)}</code>` : ""}</span>`; }),
+  "name-key": each((o) => { const e = entityOf(o.value); return `${rootOpen("span", o.r, "name-key", o.opts, { id: o.id })}${entityName(e)}${e.key ? `<code class="fh-badge fh-badge--key">${esc(e.key)}</code>` : ""}</span>`; }),
   "avatar-name": each((o) => { const e = entityOf(o.value); return `${rootOpen("span", o.r, "avatar-name", o.opts, { id: o.id })}${avatar(e, { kind: o.r.avatar?.kind ?? "person" })}${entityName(e)}</span>`; }),
   "avatar-name-description": each((o) => { const e = entityOf(o.value); return `${rootOpen("span", o.r, "avatar-name-description", o.opts, { id: o.id })}${avatar(e, { kind: o.r.avatar?.kind ?? "person" })}${who(e)}</span>`; }),
   full: each((o) => {
@@ -381,7 +381,7 @@ const bytesOf = (f) => (f.bytes != null ? formatBytes(f.bytes) : sizeOf(f.size))
 const file = {
   "type-chip": (o) => {
     const files = list(o.value).map(fileOf), n = maxOf(o.r, o.opts, o.context, files.length), rest = files.length - Math.min(n, files.length);
-    return `${rootOpen("span", o.r, "type-chip", o.opts, { id: o.id })}<span class="fh-chips">${files.slice(0, n).map(typeChip).join("")}</span>${rest > 0 ? `<span class="fh-badge">+${rest}</span>` : ""}</span>`;
+    return `${rootOpen("span", o.r, "type-chip", o.opts, { id: o.id })}<span class="fh-chips">${files.slice(0, n).map(typeChip).join("")}</span>${rest > 0 ? `<span class="fh-badge fh-badge--count">+${rest}</span>` : ""}</span>`;
   },
   thumb: (o) => `${rootOpen("span", o.r, "thumb", o.opts, { id: o.id })}${thumb(fileOf(list(o.value)[0]))}</span>`,
   thumbs: (o) => {
@@ -396,7 +396,7 @@ const file = {
   media: (o) => { const f = fileOf(list(o.value)[0]); return `${rootOpen("span", o.r, "media", o.opts, { id: o.id })}${urlOf(f) ? mediaFrame(f) : typeChip(f)}</span>`; },
   "media-badge": (o) => {
     const files = list(o.value).map(fileOf), f = files[0], rest = files.length - 1;
-    return `${rootOpen("span", o.r, "media-badge", o.opts, { id: o.id })}${urlOf(f) ? mediaFrame(f) : typeChip(f)}${rest > 0 ? `<span class="fh-badge">+${rest}</span>` : ""}</span>`;
+    return `${rootOpen("span", o.r, "media-badge", o.opts, { id: o.id })}${urlOf(f) ? mediaFrame(f) : typeChip(f)}${rest > 0 ? `<span class="fh-badge fh-badge--count">+${rest}</span>` : ""}</span>`;
   },
   "doc-cell": (o) => { const f = fileOf(list(o.value)[0]); return `${rootOpen("span", o.r, "doc-cell", o.opts, { id: o.id })}<span class="fh-cell__file">${docThumb(f)}<span>${esc(f.name)}</span></span></span>`; },
   "doc-portrait": (o) => {
@@ -475,7 +475,7 @@ function badgesOf(b, opts) {
   if (r.shape === "entity") return vals.map(entityOf).filter(Boolean).map((e) => `<span class="fh-chip fh-chip--sm fh-chip--avatar">${avatar(e, { kind: r.avatar?.kind ?? "person" })}${esc(e.label)}</span>`).join("");
   return vals.map((v) => {
     const tone = toneOf(set, optValue(v)), ramp = rampOf(set, optValue(v)), label = optLabel(set, v);
-    if (b.as === "dots") return `<span class="fh-value fh-value--dot"${attr("data-tone", ramp ? null : tone)}${attr("data-ramp", ramp)}><span class="fh-dot"></span>${esc(label)}</span>`;
+    if (b.as === "dots") return `<span class="fh-value fh-value--dot"${attr("data-tone", ramp ? null : tone)}${attr("data-ramp", ramp)}><span class="fh-badge fh-badge--dot"></span>${esc(label)}</span>`;
     return b.as === "outline" ? `<span class="fh-chip fh-chip--sm"${attr("data-tone", ramp ? null : tone)}${attr("data-ramp", ramp)}>${esc(label)}</span>` : chip(label, tone, { ramp });
   }).join("");
 }
@@ -483,8 +483,8 @@ function badgesOf(b, opts) {
 const shortCode = (s) => (s.length > 14 ? `${s.slice(0, 6)}…${s.slice(-4)}` : s);
 const code = {
   mono: (o) => `${rootOpen("span", o.r, "mono", o.opts, { id: o.id })}${esc(plainText(o.value))}</span>`.replace("fh-value--mono fh-value--mono", "fh-value--mono"),
-  copyable: (o) => { const s = plainText(o.value); return `${rootOpen("span", o.r, "copyable", o.opts, { id: o.id })}<code class="fh-kbd" title="${esc(s)}">${esc(shortCode(s))}</code>${copyButton(o)}</span>`; },
-  masked: (o) => { const last = String(o.value?.last4 ?? plainText(o.value).slice(-4)); return `${rootOpen("span", o.r, "masked", o.opts, { id: o.id })}<code class="fh-kbd" aria-label="${esc(`${o.label} ending ${last}`.trim())}"><span aria-hidden="true">••••••••</span>${esc(last)}</code></span>`; },
+  copyable: (o) => { const s = plainText(o.value); return `${rootOpen("span", o.r, "copyable", o.opts, { id: o.id })}<code class="fh-badge fh-badge--key" title="${esc(s)}">${esc(shortCode(s))}</code>${copyButton(o)}</span>`; },
+  masked: (o) => { const last = String(o.value?.last4 ?? plainText(o.value).slice(-4)); return `${rootOpen("span", o.r, "masked", o.opts, { id: o.id })}<code class="fh-badge fh-badge--key" aria-label="${esc(`${o.label} ending ${last}`.trim())}"><span aria-hidden="true">••••••••</span>${esc(last)}</code></span>`; },
   "code-block": (o) => `${rootOpen("div", o.r, "code-block", o.opts, { id: o.id })}<figure class="fh-code"><pre><code>${esc(typeof o.value === "string" ? o.value : JSON.stringify(o.value, null, 2))}</code></pre></figure></div>`,
   "input-mono": (o) => field(o, `<input class="fh-input" type="text"${isEmpty(o.value) ? "" : ` value="${esc(plainText(o.value))}"`}${inputAttrs(o, o.label)}>`, ["fh-value--mono"]),
   "textarea-mono": (o) => field(o, `<textarea class="fh-textarea" rows="4"${inputAttrs(o, o.label)}>${esc(isEmpty(o.value) ? "" : typeof o.value === "string" ? o.value : JSON.stringify(o.value, null, 2))}</textarea>`, ["fh-value--mono"]),
@@ -523,7 +523,7 @@ function hoursOf(h, o) {
   const v = typeof h === "object" ? h : { state: "open", label: String(h) };
   const state = rules.place?.hours?.[v.state] ? v.state : "open";
   const words = v.label ?? (state === "closed" ? `Closed${v.opens ? ` · Opens ${clock(v.opens, o)}` : ""}` : state === "closing" ? `Closes at ${clock(v.until, o)}` : v.until ? `Open until ${clock(v.until, o)}` : "Open");
-  return `<span class="fh-value__hours" data-state="${state}" data-tone="${stateTone("hours", state)}"><span class="fh-dot"></span><span class="fh-value__sub">${esc(words)}</span></span>`;
+  return `<span class="fh-value__hours" data-state="${state}" data-tone="${stateTone("hours", state)}"><span class="fh-badge fh-badge--dot"></span><span class="fh-value__sub">${esc(words)}</span></span>`;
 }
 const MATCH = { matched: "Matched", unmatched: "Unmatched", review: "Review" };
 const matchChip = (m) => (m && rules.place?.match?.[m] ? chip(MATCH[m] ?? m, stateTone("match", m)).replace("<span class=\"fh-chip", `<span data-match="${esc(m)}" class="fh-chip`) : "");

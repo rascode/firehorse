@@ -12,7 +12,8 @@
  *
  * A part reads --fh-size-control, --fh-size-control-pad, --fh-size-control-text, --fh-size-control-caps (mono caps text: buttons,
  * segment switches), --fh-size-inline,
- * --fh-size-inline-pad, --fh-size-inline-text, --fh-size-icon, --fh-size-gap, --fh-size-radius, --fh-size-avatar
+ * --fh-size-inline-pad, --fh-size-inline-text, --fh-size-badge, --fh-size-badge-pad (the badge rail: label, count, dot and key,
+ * the icon rail × 1.25, Rascode 2026-11-19), --fh-size-icon, --fh-size-gap, --fh-size-radius, --fh-size-avatar
  * --fh-size-title, -title-weight, -title-leading, -title-tracking, -subtitle, -subtitle-weight, -subtitle-leading (the heading
  * and subtitle pair: H6 and body small at XS, H5 and body, H4 and subtitle 2, H2 and subtitle 2, H1 and subtitle 1 at XL)
  * (the step in effect) under its own knobs. A theme retunes the whole scale through --fh-size-<step>-<token>.
@@ -36,6 +37,8 @@
     --fh-size-xs-control-caps: var(--fh-type-fine); --fh-size-sm-control-caps: var(--fh-type-fine); --fh-size-md-control-caps: var(--fh-type-fine); --fh-size-lg-control-caps: var(--fh-type-fine); --fh-size-xl-control-caps: var(--fh-type-caption);
     --fh-size-xs-inline: 1.125rem; --fh-size-sm-inline: 1.375rem; --fh-size-md-inline: 1.75rem; --fh-size-lg-inline: 2.25rem; --fh-size-xl-inline: 2.75rem;
     --fh-size-xs-inline-pad: var(--fh-space-3); --fh-size-sm-inline-pad: var(--fh-space-4); --fh-size-md-inline-pad: var(--fh-space-5); --fh-size-lg-inline-pad: var(--fh-space-6); --fh-size-xl-inline-pad: var(--fh-space-7);
+    --fh-size-xs-badge: 0.9375rem; --fh-size-sm-badge: 1.09375rem; --fh-size-md-badge: 1.25rem; --fh-size-lg-badge: 1.40625rem; --fh-size-xl-badge: 1.5625rem;
+    --fh-size-xs-badge-pad: var(--fh-space-2); --fh-size-sm-badge-pad: var(--fh-space-2); --fh-size-md-badge-pad: var(--fh-space-3); --fh-size-lg-badge-pad: var(--fh-space-4); --fh-size-xl-badge-pad: var(--fh-space-5);
     --fh-size-xs-inline-text: var(--fh-type-label); --fh-size-sm-inline-text: var(--fh-type-caption); --fh-size-md-inline-text: var(--fh-type-caption); --fh-size-lg-inline-text: var(--fh-type-caption); --fh-size-xl-inline-text: var(--fh-type-body-sm);
     --fh-size-xs-icon: 0.75rem; --fh-size-sm-icon: 0.875rem; --fh-size-md-icon: 1rem; --fh-size-lg-icon: 1.125rem; --fh-size-xl-icon: 1.25rem;
     --fh-size-xs-gap: var(--fh-space-2); --fh-size-sm-gap: var(--fh-space-3); --fh-size-md-gap: var(--fh-space-4); --fh-size-lg-gap: var(--fh-space-5); --fh-size-xl-gap: var(--fh-space-6);
@@ -66,6 +69,8 @@
     --fh-size-control-caps: var(--fh-size-xs-control-caps);
     --fh-size-inline: var(--fh-size-xs-inline);
     --fh-size-inline-pad: var(--fh-size-xs-inline-pad);
+    --fh-size-badge: var(--fh-size-xs-badge);
+    --fh-size-badge-pad: var(--fh-size-xs-badge-pad);
     --fh-size-inline-text: var(--fh-size-xs-inline-text);
     --fh-size-icon: var(--fh-size-xs-icon);
     --fh-size-gap: var(--fh-size-xs-gap);
@@ -89,6 +94,8 @@
     --fh-size-control-caps: var(--fh-size-sm-control-caps);
     --fh-size-inline: var(--fh-size-sm-inline);
     --fh-size-inline-pad: var(--fh-size-sm-inline-pad);
+    --fh-size-badge: var(--fh-size-sm-badge);
+    --fh-size-badge-pad: var(--fh-size-sm-badge-pad);
     --fh-size-inline-text: var(--fh-size-sm-inline-text);
     --fh-size-icon: var(--fh-size-sm-icon);
     --fh-size-gap: var(--fh-size-sm-gap);
@@ -113,6 +120,8 @@
     --fh-size-control-caps: var(--fh-size-md-control-caps);
     --fh-size-inline: var(--fh-size-md-inline);
     --fh-size-inline-pad: var(--fh-size-md-inline-pad);
+    --fh-size-badge: var(--fh-size-md-badge);
+    --fh-size-badge-pad: var(--fh-size-md-badge-pad);
     --fh-size-inline-text: var(--fh-size-md-inline-text);
     --fh-size-icon: var(--fh-size-md-icon);
     --fh-size-gap: var(--fh-size-md-gap);
@@ -136,6 +145,8 @@
     --fh-size-control-caps: var(--fh-size-lg-control-caps);
     --fh-size-inline: var(--fh-size-lg-inline);
     --fh-size-inline-pad: var(--fh-size-lg-inline-pad);
+    --fh-size-badge: var(--fh-size-lg-badge);
+    --fh-size-badge-pad: var(--fh-size-lg-badge-pad);
     --fh-size-inline-text: var(--fh-size-lg-inline-text);
     --fh-size-icon: var(--fh-size-lg-icon);
     --fh-size-gap: var(--fh-size-lg-gap);
@@ -159,6 +170,8 @@
     --fh-size-control-caps: var(--fh-size-xl-control-caps);
     --fh-size-inline: var(--fh-size-xl-inline);
     --fh-size-inline-pad: var(--fh-size-xl-inline-pad);
+    --fh-size-badge: var(--fh-size-xl-badge);
+    --fh-size-badge-pad: var(--fh-size-xl-badge-pad);
     --fh-size-inline-text: var(--fh-size-xl-inline-text);
     --fh-size-icon: var(--fh-size-xl-icon);
     --fh-size-gap: var(--fh-size-xl-gap);

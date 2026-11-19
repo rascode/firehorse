@@ -22,7 +22,7 @@ const stack = (list, max) => stackMarkup(list.map(person), { max });
 const value = (variant, html) => `<span class="fh-value fh-value--${variant}">${html}</span>`;
 const chip = (text, tone = "neutral", extra = "", ramp = null) => `<span class="fh-chip fh-chip--tone fh-chip--sm" data-tone="${tone}"${ramp ? ` data-ramp="${ramp}"` : ""}>${extra}${esc(text)}</span>`;
 // Dot and word (VAL-1.1): a status in a table cell (decision 5); an ordinal option takes its ramp step instead of a tone.
-const dot = (o) => `<span class="fh-value fh-value--dot" ${o.ramp ? `data-ramp="${o.ramp}"` : `data-tone="${o.tone}"`} data-fh="VAL-1.1"><span class="fh-dot"></span>${esc(o.label)}</span>`;
+const dot = (o) => `<span class="fh-value fh-value--dot" ${o.ramp ? `data-ramp="${o.ramp}"` : `data-tone="${o.tone}"`} data-fh="VAL-1.1"><span class="fh-badge fh-badge--dot"></span>${esc(o.label)}</span>`;
 const optionChip = (o) => chip(o.label, o.tone, "", o.ramp);
 const chev = ` ${icon("chevron-down")}`;
 const num = (s) => `<span class="fh-num site-dr__num">${s}</span>`;
@@ -119,7 +119,7 @@ function draw(row, variant, max, r, context) {
     case "image:dropzone": return `<label class="fh-dropzone fh-dropzone--compact" data-tone="sky"><span class="fh-dropzone__title">Replace or remove</span>${thumbMarkup(imgOf("a"), { open: false })}</label>`;
     case "images:thumbs": return thumbClusterMarkup(imgSamples, { max });
     case "images:gallery": return `<span class="fh-thumb-gallery">${imgSamples.map((f) => thumbMarkup(f)).join("")}</span>`;
-    case "images:media-badge": return `<span class="fh-value fh-value--media-badge">${mediaFrame(imgOf("a"))}<span class="fh-badge">+2</span></span>`;
+    case "images:media-badge": return `<span class="fh-value fh-value--media-badge">${mediaFrame(imgOf("a"))}<span class="fh-badge fh-badge--count">+2</span></span>`;
     case "images:dropzone": return `<label class="fh-dropzone fh-dropzone--compact" data-tone="sky"><span class="fh-dropzone__title">Add images</span><span class="fh-thumb-gallery">${imgSamples.slice(0, 2).map((f) => thumbMarkup(f, { open: false })).join("")}</span></label>`;
     case "images:count": return num(`${imgSamples.length} files`);
     case "document:doc-cell": return `<span class="site-dr__stack"><span class="site-dr__row">${thumbMarkup({ ...docPreview, url: docPreview.preview }, { portrait: true })}<b>${esc(docPreview.name)}</b></span><span class="site-dr__row">${chip("DOCX")} <b>${esc(docPlain.name)}</b></span></span>`;

@@ -6,7 +6,7 @@
 @layer fh.components {
   /* —— Search field ——
    *   <label class="fh-search"><span class="fh-sr-only">Search</span>
-   *     <input type="search" placeholder="Search docs"><kbd class="fh-kbd">/</kbd></label>
+   *     <input type="search" placeholder="Search docs"><kbd class="fh-badge fh-badge--key">/</kbd></label>
    * At the family height (--fh-nav-height, control height); the glass at --fh-nav-icon. */
   .fh-search {
     display: flex;

@@ -476,7 +476,7 @@ t("a place (VAL-12): two lines, hours today and the match chip on the status sta
   const record = renderValue(field, v, "record");
   assert.match(record, /^<div class="fh-value fh-value--place-address" data-fh="VAL-12\.1"><address class="fh-value__lines"><span>2200 NE MLK Blvd<\/span><span>Suite 140, Portland, OR 97212<\/span><\/address>/);
   assert.match(record, /<a class="fh-value__action" href="https:\/\/maps\.example\/\?q=2200"[^>]*><i class="fh-icon fh-icon--map-pin"/);
-  assert.match(record, /class="fh-value__hours" data-state="open" data-tone="lime"><span class="fh-dot"><\/span><span class="fh-value__sub">Open until 6 PM</);
+  assert.match(record, /class="fh-value__hours" data-state="open" data-tone="lime"><span class="fh-badge fh-badge--dot"><\/span><span class="fh-value__sub">Open until 6 PM</);
   assert.match(record, /data-match="review" class="fh-chip fh-chip--tone fh-chip--sm" data-tone="sky">Review</);
   assert.match(renderValue(field, { ...v, hours: { state: "closed", opens: "09:00" } }, "card"), /data-tone="neutral">.*Closed · Opens 9 AM/);
   assert.match(renderValue(field, { ...v, hours: { state: "closing", until: "17:30" } }, "card"), /data-tone="amber">.*Closes at 5:30 PM/);

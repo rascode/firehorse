@@ -56,7 +56,7 @@ let md = `# Firehorse — component markup
 | Backdrop | \`fh-backdrop\` (\`--frost\`) \`fh-frost\` \`[data-fh-frost-select]\` |
 | Type | \`fh-display-2\` \`fh-h1\` \`fh-h2\` \`fh-h5\` \`fh-subtitle-1\` (under a title) \`fh-subtitle-2\` (under a heading) \`fh-body\` \`fh-body-sm\` \`fh-label\` \`fh-overline\` \`fh-code\` \`fh-index\` \`fh-price\` \`fh-signature\` \`fh-prose\` \`fh-muted\` \`fh-subtle\` \`fh-rotator\` (\`--walk\`) |
 | Actions | \`fh-button\` (\`--secondary\` \`--outline\` \`--ghost\` \`--accent\` \`--plain\` \`--sm\` \`--lg\` \`--block\` \`--icon\`) \`fh-action\` (\`--lg\` \`--cue\` \`__phrase\`) \`fh-link\` (\`--quiet\`) \`fh-roll\` \`fh-close\` |
-| Markers | \`fh-dot\` (\`--live\`) \`fh-eyebrow-pill\` (\`--sentence\`) \`fh-breadcrumb\` \`fh-badge\` (\`--solid\`) |
+| Markers | \`fh-badge fh-badge--dot\` (\`--live\`) \`fh-eyebrow-pill\` (\`--sentence\`) \`fh-breadcrumb\` \`fh-badge\` (\`--solid\`) |
 | Content | \`fh-card\` (\`__meta\` \`__title\` \`__body\` \`__footer\` \`__price\` \`--solid\`) \`fh-stats\` \`fh-kv\` (\`__full\` \`--fields\` \`--single\`) \`[data-fh-rows]\` \`[data-fh-rows-select]\` \`fh-checklist\` \`fh-steps\` (\`--grid\`) \`fh-quote\` \`fh-crosses\` \`fh-table-wrap\` \`fh-table\` (\`--reflow\`) \`fh-matrix\` \`fh-deck\` (\`__card\` \`__card--split\` \`__media\` \`__body\` \`__caption\` \`__caption--top\` \`__index\` \`__title\` \`__meta\` \`--hero\` \`--fade\` \`--blur\` \`--lift\` \`--fan\` \`--count\` \`--x\` \`--reverse\` \`--flush\` \`--plain\`) \`fh-member\` (\`__art\` \`__glyphs\` \`__body\` \`__name\` \`__id\` \`__facts\` \`__role\` \`__stamp\` \`__tagline\` \`__meta\` \`__badge\` \`--glow\` \`--square\` \`--plates\` \`--smear\`) \`fh-story\` (\`__head\` \`__logo\` \`__tag\` \`__field\` \`__field--lines\` \`__mark\` \`__figure\` \`__figure-label\` \`__ring\` \`__chart\` \`__foot\` \`__quote\` \`__link\` \`__media\` \`--deep\` \`--ink\` \`--paper\` \`--duotone\` \`--glare\`) \`fh-speed\` (\`__smear\` \`__img\` \`--orbit\` \`--still\`) \`fh-dither\` (\`__plate\` \`--paper\` \`--lines\` \`--fine\` \`--coarse\`) \`fh-glass\` (\`--dark\` \`--clear\` \`--pill\` \`--prism\`) |
 | Metrics | \`fh-metrics\` \`fh-metric\` (\`__label\` \`__value\` \`__sub\` \`__source\` \`__row\` \`__more\` \`__delta\` \`__figure\` \`--needed\` \`--spread\` \`--tinted\` \`--wide\` \`--full\`) |
 | Admin (admin.css) | \`fh-app\` \`fh-record\` (\`--cover\` \`__cover\`) \`fh-section-card\` (\`__head\` \`__title\` \`__tools\` \`__lede\` \`__subhead\` \`__note\` \`__foot\` \`--inset\` \`--aside\`) \`fh-gauge\` \`fh-tracker\` (\`__head\` \`__meter\` \`__done\` \`__body\` \`__log\`) \`fh-quick\` (\`__label\` \`__action\`) \`fh-check-cards\` \`fh-check-card\` (\`__check\` \`__area\` \`__icon\` \`__title\` \`__meter\` \`__above\` \`__below\`) |
@@ -101,7 +101,7 @@ Attributes: \`data-tone\` (tone), \`data-fh-scheme\` (light | dark | auto),
   <main id="main" class="fh-main">
     <section class="fh-section fh-section--hero">
       <div class="fh-hero">
-        <p class="fh-eyebrow-pill" data-tone="live"><span class="fh-dot fh-dot--live"></span>Now booking</p>
+        <p class="fh-eyebrow-pill" data-tone="live"><span class="fh-badge fh-badge--dot fh-badge--live"></span>Now booking</p>
         <h1 class="fh-display-2">Headline in sentence case.</h1>
         <p class="fh-subtitle-1">One or two sentences.</p>
         <div class="fh-hero__actions"><a class="fh-button" href="/contact">Primary</a><a class="fh-button fh-button--etched" href="/work">Secondary</a></div>
@@ -109,7 +109,7 @@ Attributes: \`data-tone\` (tone), \`data-fh-scheme\` (light | dark | auto),
     </section>
     <section class="fh-section fh-section--ruled" aria-labelledby="s1">
       <header class="fh-section-head">
-        <div><p class="fh-eyebrow-pill" data-tone="teal"><span class="fh-dot"></span>Label</p><h2 id="s1" class="fh-h2">Section title</h2></div>
+        <div><p class="fh-eyebrow-pill" data-tone="teal"><span class="fh-badge fh-badge--dot"></span>Label</p><h2 id="s1" class="fh-h2">Section title</h2></div>
         <a class="fh-action fh-action--lg" href="#">View all</a>
       </header>
       <!-- components -->

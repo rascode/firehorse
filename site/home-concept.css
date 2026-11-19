@@ -115,12 +115,12 @@ body:has(.site-hc) .fh-main { padding: 0; margin: 0; }
   gap: var(--fh-space-4);
 }
 .site-hc__sections .fh-eyebrow-pill { margin: 0; text-decoration: none; }
-.site-hc__sections .fh-dot + .fh-eyebrow-pill__seg { flex: none; inline-size: calc(var(--_chars) * (1ch + 0.1em)); }
+.site-hc__sections .fh-badge--dot + .fh-eyebrow-pill__seg { flex: none; inline-size: calc(var(--_chars) * (1ch + 0.1em)); }
 .site-hc__sections .fh-eyebrow-pill:focus-visible { outline: var(--fh-focus-width) solid var(--fh-color-focus); outline-offset: 2px; }
-/* Dots solid at rest; the Doppler ripple (Firehorse's fh-doppler, as on .fh-dot--live) only
+/* Dots solid at rest; the Doppler ripple (Firehorse's fh-doppler, as on .fh-badge--live) only
    while the pill is hovered or focused. */
 @media (prefers-reduced-motion: no-preference) {
-  .site-hc__sections .fh-eyebrow-pill:is(:hover, :focus-visible) .fh-dot { animation: fh-doppler var(--fh-duration-pulse) ease-out infinite; }
+  .site-hc__sections .fh-eyebrow-pill:is(:hover, :focus-visible) .fh-badge--dot { animation: fh-doppler var(--fh-duration-pulse) ease-out infinite; }
 }
 
 
@@ -707,7 +707,7 @@ body:has(.site-hc) .site-kc-launch .site-kc-face { inline-size: 2rem; }
 
 
 /* Start here: the label and a right arrow, one segment, no separator */
-.site-hc__sections .site-hc__vivid .fh-dot + .fh-eyebrow-pill__seg { inline-size: auto; display: inline-flex; align-items: center; gap: 0.4em; }
+.site-hc__sections .site-hc__vivid .fh-badge--dot + .fh-eyebrow-pill__seg { inline-size: auto; display: inline-flex; align-items: center; gap: 0.4em; }
 .site-hc-nav--dock .site-hc__vivid .fh-eyebrow-pill__seg { display: inline-flex; align-items: center; gap: 0.4em; }
 .site-hc__start-go { --fh-icon-size: 1.05em; color: var(--fh-tone); transition: translate 200ms cubic-bezier(0.16, 1, 0.3, 1); }
 .site-hc__vivid:hover .site-hc__start-go { translate: 2px 0; }

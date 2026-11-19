@@ -19,7 +19,7 @@
    *     <div class="fh-profile-menu__card" data-tone="sky">
    *       <span class="fh-avatar fh-avatar--circle">JR</span>
    *       <span class="fh-profile-menu__id"><b>Justin Rascoe</b><small>justin@rascode.dev</small></span>
-   *       <span class="fh-badge" data-tone="sky">Owner</span>
+   *       <span class="fh-badge fh-badge--label" data-tone="sky">Owner</span>
    *     </div>
    *     <dl class="fh-profile-menu__facts"><div><dt>Member</dt><dd>2019</dd></div> …</dl>
    *     <p class="fh-menu__label">Account</p>
@@ -279,7 +279,7 @@
    *           <span class="fh-avatar" data-tone="sky">JR</span>
    *           <span class="fh-account-identity__who"><b>Justin Rascoe</b><small>justin@rascode.dev</small>
    *             <small class="fh-account-identity__facts">Member since 2019 · 214 ideas · 51 remarks</small></span>
-   *           <span class="fh-badge" data-tone="amber">Prod</span>
+   *           <span class="fh-badge fh-badge--label" data-tone="amber">Prod</span>
    *         </div>
    *         <hr>
    *         <button class="fh-account-row" type="button" role="menuitem" data-tone="amber"
@@ -422,7 +422,7 @@
       box-shadow: none;
     }
 
-    & > .fh-badge { grid-column: 3; grid-row: 1; margin-block-start: var(--fh-gap-bound); }
+    & > :is(.fh-badge--label, .fh-badge--count) { grid-column: 3; grid-row: 1; margin-block-start: var(--fh-gap-bound); }
   }
 
   /* The name, email and facts are grid items of the identity row itself (display: contents), so the facts line

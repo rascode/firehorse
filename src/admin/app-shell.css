@@ -121,7 +121,7 @@
   /* —— Focus: what's in progress and what's next, under the brand ——
    *   <section class="fh-app__focus" aria-label="Now and next">
    *     <a class="fh-app__focus-item" data-tone="amber" href="…">
-   *       <span class="fh-app__focus-label"><span class="fh-dot fh-dot--live"></span>Now</span>
+   *       <span class="fh-app__focus-label"><span class="fh-badge fh-badge--dot fh-badge--live"></span>Now</span>
    *       <span class="fh-app__focus-title">Build Applications</span>
    *     </a>
    *     <p class="fh-app__focus-item" data-tone="violet">…</p>   (nothing to open: a <p>)
@@ -258,7 +258,7 @@
       min-inline-size: 0;
       justify-items: center;
 
-      & .fh-label, & .fh-badge, & .fh-sidenav__label, & .fh-sidenav__chevron, & .fh-sidenav__children { display: none; }
+      & .fh-label, & :is(.fh-badge--label, .fh-badge--count), & .fh-sidenav__label, & .fh-sidenav__chevron, & .fh-sidenav__children { display: none; }
       & a, & .fh-sidenav__row { justify-content: center; inline-size: 2.6rem; padding-inline: 0; }
       & .fh-sidenav__area-head { justify-content: center; }
     }

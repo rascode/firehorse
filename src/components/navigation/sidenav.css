@@ -17,7 +17,7 @@
    *   <nav class="fh-sidenav" aria-label="Portal" data-fh="NAV">
    *     <section><p class="fh-label">Portal</p>
    *       <a href="…" aria-current="page">Overview</a>
-   *       <a href="…">Invoices <span class="fh-badge">2</span></a>
+   *       <a href="…">Invoices <span class="fh-badge fh-badge--count">2</span></a>
    *     </section>
    *   </nav> */
   /* Rows on the item recipe (--fh-item-block by --fh-item-inline); section heads in the family's

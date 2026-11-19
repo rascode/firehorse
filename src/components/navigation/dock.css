@@ -385,7 +385,7 @@
 
     & > .fh-eyebrow-pill__seg { min-inline-size: 0; }
     & > .fh-eyebrow-pill__seg:last-child { flex: none; }
-    & .fh-dot { transition: background-color var(--fh-duration-base) var(--fh-ease-standard); }
+    & .fh-badge--dot { transition: background-color var(--fh-duration-base) var(--fh-ease-standard); }
   }
 
 }

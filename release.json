@@ -474,13 +474,38 @@
     },
     {
       "id": "MRK",
-      "name": "Markers",
+      "name": "Breadcrumb",
       "category": "actions",
       "status": "live",
       "tier": "free",
       "versions": {
-        "MRK-1.1": 1,
-        "MRK-1.2": 1
+        "MRK-1.1": 1
+      }
+    },
+    {
+      "id": "BDG",
+      "name": "Badge",
+      "category": "actions",
+      "status": "live",
+      "tier": "free",
+      "versions": {
+        "BDG-1.1": 1,
+        "BDG-1.2": 1,
+        "BDG-1.3": 1,
+        "BDG-1.4": 1,
+        "BDG-2.1": 1,
+        "BDG-2.2": 1,
+        "BDG-2.3": 1,
+        "BDG-2.4": 1,
+        "BDG-3.1": 1,
+        "BDG-3.2": 1,
+        "BDG-3.3": 1,
+        "BDG-3.4": 1,
+        "BDG-3.5": 1,
+        "BDG-3.6": 1,
+        "BDG-4.1": 1,
+        "BDG-4.2": 1,
+        "BDG-4.3": 1
       }
     },
     {

@@ -201,7 +201,7 @@ const pageHead = (p, chips, all) => {
     <section id="top" class="${heroClass}" data-tone="${tone}" aria-labelledby="page-title">
       <div class="fh-hero">
         <nav class="fh-breadcrumb" aria-label="Breadcrumb" data-tone="${tone}" data-schema="breadcrumb">
-          <a class="fh-breadcrumb__back" href="${parent ? parent.path : "/"}" aria-label="Back to ${escHtml(parent ? parent.meta.name : "Firehorse")}"><span class="fh-dot fh-dot--live"></span></a>
+          <a class="fh-breadcrumb__back" href="${parent ? parent.path : "/"}" aria-label="Back to ${escHtml(parent ? parent.meta.name : "Firehorse")}"><span class="fh-badge fh-badge--dot fh-badge--live"></span></a>
           <ol>${crumbs}</ol>
         </nav>
         <h1 class="fh-display-2" id="page-title">${m.headline ?? escHtml(m.name)}</h1>${m.stage === "preview" ? `\n        <p class="site-page-stage">${previewChip("preview")}</p>` : ""}
@@ -215,7 +215,7 @@ ${summary(p, chips, kids, all)}
       <div class="site-dock__bar">
         <a class="site-mark site-dock-home" href="/" aria-label="Firehorse home"><span class="site-mark__word" aria-hidden="true"><span class="site-mark__bar">_</span>f<span class="site-dock-fold site-dock-fold--ire">ire</span>h<span class="site-dock-fold site-dock-fold--orse">orse</span></span></a>
         <div class="site-dock__identity">
-          <p class="fh-eyebrow-pill site-dock__heading" data-tone="${tone}"><span class="fh-dot fh-dot--live"></span><span class="fh-eyebrow-pill__seg"><span class="site-rollover" data-site-rollover="sections" data-site-default="${escHtml(m.name)}" aria-live="polite"><span class="site-rollover__item">${escHtml(m.name)}</span></span></span><span class="fh-eyebrow-pill__seg">${m.dockBadge ?? `<strong><span class="site-rollover" data-site-rollover="sections" data-site-part="index" data-site-default="${pad(chips.length)}" aria-hidden="true"><span class="site-rollover__item">${pad(chips.length)}</span></span></strong>`}</span></p>
+          <p class="fh-eyebrow-pill site-dock__heading" data-tone="${tone}"><span class="fh-badge fh-badge--dot fh-badge--live"></span><span class="fh-eyebrow-pill__seg"><span class="site-rollover" data-site-rollover="sections" data-site-default="${escHtml(m.name)}" aria-live="polite"><span class="site-rollover__item">${escHtml(m.name)}</span></span></span><span class="fh-eyebrow-pill__seg">${m.dockBadge ?? `<strong><span class="site-rollover" data-site-rollover="sections" data-site-part="index" data-site-default="${pad(chips.length)}" aria-hidden="true"><span class="site-rollover__item">${pad(chips.length)}</span></span></strong>`}</span></p>
         </div>
 ${m.dockCta ? "" : `        <nav class="site-jump" data-spy aria-label="On this page">
 ${chipHtml}

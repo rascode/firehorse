@@ -424,8 +424,8 @@
     }
     & > li::before {
       content: "";
-      inline-size: var(--fh-dot-size, 0.4rem);
-      block-size: var(--fh-dot-size, 0.4rem);
+      inline-size: var(--fh-badge-dot, 0.4rem);
+      block-size: var(--fh-badge-dot, 0.4rem);
       border: var(--fh-border-thin) var(--fh-card-border-style, solid) currentColor;
       border-radius: var(--fh-radius-round);
     }

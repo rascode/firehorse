@@ -56,7 +56,7 @@ const SAMPLE = {
   caption: "Figure 2 · Orders by week, last quarter.", fine: "Prices exclude tax. Terms apply to new accounts only.",
   overline: "Case study", label: "Timeline · 2–3 weeks", meta: "Due 31 Dec · 46 days left · 3 goals",
   quote: "We stopped re-keying orders the week it went live.", "pull-quote": "Most systems fail at the seams, not the center.",
-  code: "const total = sum(orders.map((o) => o.amount));", kbd: '<kbd class="fh-kbd"><kbd>CMD</kbd><kbd>K</kbd></kbd>',
+  code: "const total = sum(orders.map((o) => o.amount));", kbd: '<kbd class="fh-badge fh-badge--key"><kbd>CMD</kbd><kbd>K</kbd></kbd>',
   figure: "1,284.50 · 96.2% · 00:42:17", stat: "$48.2k", signature: "Justin",
 };
 const sizeOf = (r) => { const x = steps.find((y) => y.step === r.step); return x ? (x.max ? `${px(x.min)} to ${px(x.max)}` : px(x.min)) : "the size around it"; };
@@ -74,7 +74,7 @@ for (const [group, names] of Object.entries(cfg.groups)) {
     const NAMES = { "body-lg": "Body large", "body-sm": "Body small", kbd: "Keyboard key", "pull-quote": "Pull quote" };
     const label = NAMES[name] ?? name.replace(/^h(\d)$/, "H$1").replace(/-(\d)$/, " $1").replace(/-/g, " ").replace(/^./, (c) => c.toUpperCase());
     const sample = name === "kbd" ? SAMPLE.kbd : name === "code" ? `<pre class="fh-code-block">${esc(SAMPLE.code)}</pre>` : `<p class="fh-${name}">${esc(SAMPLE[name] ?? name)}</p>`;
-    rows.push(`              <div><div><span class="fh-label">${label}</span><code>${name === "kbd" ? ".fh-kbd" : name === "code" ? ".fh-code · .fh-code-block" : `.fh-${name}`}</code><span class="fh-type-scale__spec">${esc(spec(name, r))}</span></div>${sample}</div>`);
+    rows.push(`              <div><div><span class="fh-label">${label}</span><code>${name === "kbd" ? ".fh-badge--key" : name === "code" ? ".fh-code · .fh-code-block" : `.fh-${name}`}</code><span class="fh-type-scale__spec">${esc(spec(name, r))}</span></div>${sample}</div>`);
   }
 }
 const pagePath = join(root, "site/pages/foundations/index.html");

@@ -35,7 +35,6 @@
 @import "./components/actions/action-link.css";
 @import "./components/actions/text-link.css";
 @import "./components/actions/rollover-heading.css";
-@import "./components/actions/dot.css";
 @import "./components/actions/eyebrow-pill.css";
 @import "./components/actions/breadcrumb.css";
 @import "./components/actions/badge.css";
@@ -142,7 +141,6 @@
 @import "./components/content/fold.css";
 @import "./components/content/image-stack.css";
 @import "./components/content/activity-log.css";
-@import "./components/content/kbd.css";
 @import "./components/content/heading-group.css";
 @import "./components/content/divider.css";
 @import "./components/content/code-block.css";

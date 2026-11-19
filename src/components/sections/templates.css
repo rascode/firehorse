@@ -74,11 +74,11 @@
    * link marked aria-current="page" (Tabs styles that as the selected tab).
    * When an area has more than one page every page carries the same tabs in
    * the same order; ten tabs at most, labels of one or two words. A count is
-   * one fh-badge after the label.
+   * one fh-badge--count after the label.
    *   <div class="fh-tpl__nav">
    *     <nav class="fh-tabs fh-tabs--sub" aria-label="Goals pages">
    *       <a href="…" aria-current="page">Overview</a>
-   *       <a href="…">Open <span class="fh-badge">14</span></a> …
+   *       <a href="…">Open <span class="fh-badge fh-badge--count">14</span></a> …
    *     </nav>
    *   </div>
    * Under 36rem the tabs stay on one line and scroll sideways inside the

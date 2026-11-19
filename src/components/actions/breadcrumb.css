@@ -7,7 +7,7 @@
   /* —— Breadcrumb ——
    *   <nav class="fh-breadcrumb" aria-label="Breadcrumb" data-tone="teal">
    *     <a class="fh-breadcrumb__back" href="/services" aria-label="Back">
-   *       <span class="fh-dot fh-dot--live"></span></a>
+   *       <span class="fh-badge fh-badge--dot fh-badge--live"></span></a>
    *     <ol>
    *       <li><a href="/services">Services</a></li>
    *       <li><span aria-current="page">Data architecture</span></li>

@@ -25,7 +25,7 @@
     }
 
     /* Inline-level components stack as their own rows. */
-    & > :is(.fh-action, .fh-button, .fh-badge, .fh-chip, .fh-person, .fh-cube) {
+    & > :is(.fh-action, .fh-button, :is(.fh-badge--label, .fh-badge--count), .fh-chip, .fh-person, .fh-cube) {
       display: flex;
       inline-size: fit-content;
     }

@@ -935,7 +935,7 @@ export function Sidebar({
         <Cube icon={area.icon} tone={area.tone} />
         <span className="fh-sidebar__label">{area.label}</span>
         {area.metric ? <Metric metric={area.metric} /> : null}
-        {area.soon && side === "open" ? <span className="fh-badge">Soon</span> : null}
+        {area.soon && side === "open" ? <span className="fh-badge fh-badge--label">Soon</span> : null}
       </>
     );
 

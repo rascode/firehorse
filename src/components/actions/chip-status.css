@@ -22,7 +22,8 @@
    * Which marker for what (the chip rules):
    *   fh-chip    status of a record: in the record header, in a collapsed
    *              section's summary, and once per row (status only).
-   *   fh-badge   counts only: "12", "3 new". Never a status word.
+   *   fh-badge   a count (fh-badge--count: "12", "3 new") or a short metadata word
+   *              (fh-badge--label: "Required", "Beta"). Never the status of a record.
    *   fh-status  inline status text inside a sentence or a cell of prose:
    *              a dot and a word. Never in a header or a row.
    */

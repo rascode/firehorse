@@ -32,7 +32,7 @@ const TIERS = new Set([30, 48, 64, 80]);
 const sizeClasses = [];
 const rawSpacing = [];
 // Families rebuilt on the size scale: their stylesheets may not set a raw length in a spacing property.
-const SPACING_STRICT = ["components/actions/button.css", "components/people/avatar.css", "components/people/avatar-group.css", "components/overlays/menu.css", "components/content/kbd.css", "components/content/token-specimens.css", "components/content/heading-group.css", "tokens/size.css"];
+const SPACING_STRICT = ["components/actions/button.css", "components/people/avatar.css", "components/people/avatar-group.css", "components/overlays/menu.css", "components/actions/badge.css", "components/content/token-specimens.css", "components/content/heading-group.css", "tokens/size.css"];
 const PRIMITIVE = /--fh-(gray|ember|sky|lime|orange|teal|fuchsia|violet|rose|amber|green|red)-\d+/;
 for (const f of files) {
   const rel = relative(target, f);
