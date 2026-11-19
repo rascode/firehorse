@@ -206,7 +206,17 @@
    * the space scale under data-fh-density="compress" and up one under "spacious" (bound 2 · 4 · 6px, related
    * 6 · 8 · 12, grouped 8 · 12 · 16, grouped-wide 12 · 16 · 20, sectioned 20 · 24 · 32, separated 40 · 48 · 64;
    * insets tight 6 · 8 · 12, control 8 · 12 · 16, tile 12 · 16 · 20, card 20 · 24 · 32), read from the density
-   * weights in tokens/size.css. A part's own height and padding follow its size rail only, never density. */
+   * weights in tokens/size.css. A part's own height and padding follow its size rail only, never density.
+   * Size does not move these tokens. That follows the industry standard (recorded 2026-11-19, Rascode: "follow
+   * the industry standard"): spacing inside a component scales with that component's size, and spacing between
+   * components is its own track that changes with density, not with the size of the parts in it. Sources: Adobe
+   * Spectrum, spacing (https://spectrum.adobe.com/page/spacing): component spacing and layout spacing scale at
+   * different rates; Material Design, density (https://m2.material.io/blog/material-density-web): global density
+   * changes the spacing between elements; Carbon, spacing (https://v9.carbondesignsystem.com/guidelines/spacing):
+   * one scale within components, another for layout; EightShapes, size in design systems
+   * (https://eightshapes.com/articles/size-in-design-systems/): a size tunes a component's own type and padding.
+   * So in Firehorse: the size rails (tokens/size.css) carry a part's own inset and gaps; these tokens carry the
+   * space between parts and follow density only. */
   :root,
   [data-fh-density] {
     --fh-gap-bound: calc(var(--fh-space-1) * var(--fh-density-compress, 0) + var(--fh-space-2) * var(--fh-density-standard, 1) + var(--fh-space-3) * var(--fh-density-spacious, 0));
