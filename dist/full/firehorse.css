@@ -191,24 +191,20 @@
     --fh-tracking-wider: .08em;
     --fh-tracking-widest: .1em;
     --fh-tracking-caps: .12em;
-    --fh-space-px: 1px;
-    --fh-space-0-5: .125rem;
-    --fh-space-1: .25rem;
-    --fh-space-1-5: .375rem;
-    --fh-space-2: .5rem;
-    --fh-space-2-5: .625rem;
-    --fh-space-3: .75rem;
-    --fh-space-3-5: .875rem;
-    --fh-space-4: 1rem;
-    --fh-space-5: 1.25rem;
-    --fh-space-6: 1.5rem;
-    --fh-space-7: 1.75rem;
-    --fh-space-8: 2rem;
+    --fh-space-1: .125rem;
+    --fh-space-2: .25rem;
+    --fh-space-3: .375rem;
+    --fh-space-4: .5rem;
+    --fh-space-5: .75rem;
+    --fh-space-6: 1rem;
+    --fh-space-7: 1.25rem;
+    --fh-space-8: 1.5rem;
+    --fh-space-9: 2rem;
     --fh-space-10: 2.5rem;
-    --fh-space-12: 3rem;
-    --fh-space-16: 4rem;
-    --fh-space-20: 5rem;
-    --fh-space-24: 6rem;
+    --fh-space-11: 3rem;
+    --fh-space-12: 4rem;
+    --fh-space-13: 5rem;
+    --fh-space-14: 6rem;
     --fh-radius-none: 0;
     --fh-radius-sm: 3px;
     --fh-radius-md: 7px;
@@ -455,16 +451,16 @@
   }
 
   :root, [data-fh-density] {
-    --fh-gap-bound: var(--fh-space-1);
-    --fh-gap-related: var(--fh-space-2);
-    --fh-gap-grouped: var(--fh-space-3);
-    --fh-gap-grouped-wide: var(--fh-space-4);
-    --fh-gap-sectioned: var(--fh-space-6);
-    --fh-gap-separated: var(--fh-space-12);
-    --fh-inset-tight: var(--fh-space-2);
-    --fh-inset-control: var(--fh-space-3);
-    --fh-inset-tile: var(--fh-space-4);
-    --fh-inset-card: var(--fh-space-6);
+    --fh-gap-bound: var(--fh-space-2);
+    --fh-gap-related: var(--fh-space-4);
+    --fh-gap-grouped: var(--fh-space-5);
+    --fh-gap-grouped-wide: var(--fh-space-6);
+    --fh-gap-sectioned: var(--fh-space-8);
+    --fh-gap-separated: var(--fh-space-11);
+    --fh-inset-tight: var(--fh-space-4);
+    --fh-inset-control: var(--fh-space-5);
+    --fh-inset-tile: var(--fh-space-6);
+    --fh-inset-card: var(--fh-space-8);
     --fh-inset-page: var(--fh-page-margin);
     --fh-item-block: var(--fh-inset-tight);
     --fh-item-inline: var(--fh-inset-control);
@@ -612,11 +608,11 @@
     --fh-size-md-control: 2.25rem;
     --fh-size-lg-control: 3rem;
     --fh-size-xl-control: 3.75rem;
-    --fh-size-xs-control-pad: var(--fh-space-2);
-    --fh-size-sm-control-pad: var(--fh-space-3);
-    --fh-size-md-control-pad: var(--fh-space-4);
-    --fh-size-lg-control-pad: var(--fh-space-5);
-    --fh-size-xl-control-pad: var(--fh-space-6);
+    --fh-size-xs-control-pad: var(--fh-space-4);
+    --fh-size-sm-control-pad: var(--fh-space-5);
+    --fh-size-md-control-pad: var(--fh-space-6);
+    --fh-size-lg-control-pad: var(--fh-space-7);
+    --fh-size-xl-control-pad: var(--fh-space-8);
     --fh-size-xs-control-text: var(--fh-text-caption);
     --fh-size-sm-control-text: var(--fh-text-small);
     --fh-size-md-control-text: var(--fh-text-small);
@@ -632,11 +628,11 @@
     --fh-size-md-inline: 1.75rem;
     --fh-size-lg-inline: 2.25rem;
     --fh-size-xl-inline: 2.75rem;
-    --fh-size-xs-inline-pad: var(--fh-space-1-5);
-    --fh-size-sm-inline-pad: var(--fh-space-2);
-    --fh-size-md-inline-pad: var(--fh-space-2-5);
-    --fh-size-lg-inline-pad: var(--fh-space-3);
-    --fh-size-xl-inline-pad: var(--fh-space-4);
+    --fh-size-xs-inline-pad: var(--fh-space-3);
+    --fh-size-sm-inline-pad: var(--fh-space-4);
+    --fh-size-md-inline-pad: var(--fh-space-5);
+    --fh-size-lg-inline-pad: var(--fh-space-6);
+    --fh-size-xl-inline-pad: var(--fh-space-7);
     --fh-size-xs-inline-text: var(--fh-text-label);
     --fh-size-sm-inline-text: var(--fh-text-caption);
     --fh-size-md-inline-text: var(--fh-text-caption);
@@ -647,26 +643,26 @@
     --fh-size-md-icon: 1rem;
     --fh-size-lg-icon: 1.125rem;
     --fh-size-xl-icon: 1.25rem;
-    --fh-size-xs-gap: var(--fh-space-1);
-    --fh-size-sm-gap: var(--fh-space-1-5);
-    --fh-size-md-gap: var(--fh-space-2);
-    --fh-size-lg-gap: var(--fh-space-3);
-    --fh-size-xl-gap: var(--fh-space-4);
-    --fh-spacer-xs-compress: var(--fh-space-1);
-    --fh-spacer-sm-compress: var(--fh-space-1-5);
-    --fh-spacer-md-compress: var(--fh-space-2);
-    --fh-spacer-lg-compress: var(--fh-space-3);
-    --fh-spacer-xl-compress: var(--fh-space-4);
-    --fh-spacer-xs-standard: var(--fh-space-2);
-    --fh-spacer-sm-standard: var(--fh-space-3);
-    --fh-spacer-md-standard: var(--fh-space-4);
-    --fh-spacer-lg-standard: var(--fh-space-6);
-    --fh-spacer-xl-standard: var(--fh-space-8);
-    --fh-spacer-xs-spacious: var(--fh-space-3);
-    --fh-spacer-sm-spacious: var(--fh-space-4);
-    --fh-spacer-md-spacious: var(--fh-space-6);
-    --fh-spacer-lg-spacious: var(--fh-space-8);
-    --fh-spacer-xl-spacious: var(--fh-space-12);
+    --fh-size-xs-gap: var(--fh-space-2);
+    --fh-size-sm-gap: var(--fh-space-3);
+    --fh-size-md-gap: var(--fh-space-4);
+    --fh-size-lg-gap: var(--fh-space-5);
+    --fh-size-xl-gap: var(--fh-space-6);
+    --fh-spacer-xs-compress: var(--fh-space-2);
+    --fh-spacer-sm-compress: var(--fh-space-3);
+    --fh-spacer-md-compress: var(--fh-space-4);
+    --fh-spacer-lg-compress: var(--fh-space-5);
+    --fh-spacer-xl-compress: var(--fh-space-6);
+    --fh-spacer-xs-standard: var(--fh-space-4);
+    --fh-spacer-sm-standard: var(--fh-space-5);
+    --fh-spacer-md-standard: var(--fh-space-6);
+    --fh-spacer-lg-standard: var(--fh-space-8);
+    --fh-spacer-xl-standard: var(--fh-space-9);
+    --fh-spacer-xs-spacious: var(--fh-space-5);
+    --fh-spacer-sm-spacious: var(--fh-space-6);
+    --fh-spacer-md-spacious: var(--fh-space-8);
+    --fh-spacer-lg-spacious: var(--fh-space-9);
+    --fh-spacer-xl-spacious: var(--fh-space-11);
     --fh-size-xs-radius: 3px;
     --fh-size-sm-radius: 5px;
     --fh-size-md-radius: 7px;
@@ -772,27 +768,27 @@
     --fh-density-compress: 0;
     --fh-density-standard: 1;
     --fh-density-spacious: 0;
-    --fh-density-pad-block: var(--fh-space-3);
-    --fh-density-pad-inline: var(--fh-space-6);
-    --fh-density-gap: var(--fh-space-3);
+    --fh-density-pad-block: var(--fh-space-5);
+    --fh-density-pad-inline: var(--fh-space-8);
+    --fh-density-gap: var(--fh-space-5);
   }
 
   [data-fh-density="compress"] {
     --fh-density-compress: 1;
     --fh-density-standard: 0;
     --fh-density-spacious: 0;
-    --fh-density-pad-block: var(--fh-space-2);
-    --fh-density-pad-inline: var(--fh-space-3);
-    --fh-density-gap: var(--fh-space-2);
+    --fh-density-pad-block: var(--fh-space-4);
+    --fh-density-pad-inline: var(--fh-space-5);
+    --fh-density-gap: var(--fh-space-4);
   }
 
   [data-fh-density="spacious"] {
     --fh-density-compress: 0;
     --fh-density-standard: 0;
     --fh-density-spacious: 1;
-    --fh-density-pad-block: var(--fh-space-6);
-    --fh-density-pad-inline: var(--fh-space-6);
-    --fh-density-gap: var(--fh-space-5);
+    --fh-density-pad-block: var(--fh-space-8);
+    --fh-density-pad-inline: var(--fh-space-8);
+    --fh-density-gap: var(--fh-space-7);
   }
 
   :root, [data-fh-size], [data-fh-density] {
@@ -814,15 +810,15 @@
     accent-color: var(--fh-color-accent);
     scrollbar-gutter: stable;
     hanging-punctuation: first allow-end last;
-    scroll-padding-block-start: calc(var(--fh-header-height) + var(--fh-space-4));
+    scroll-padding-block-start: calc(var(--fh-header-height) + var(--fh-space-6));
   }
 
   html:has(.fh-dock) {
-    scroll-padding-block-start: calc(var(--fh-header-height) + var(--fh-dock-height) + var(--fh-space-4));
+    scroll-padding-block-start: calc(var(--fh-header-height) + var(--fh-dock-height) + var(--fh-space-6));
   }
 
   .fh-section[id] {
-    scroll-margin-block-start: calc(var(--fh-section-space) * -1 + var(--fh-space-2));
+    scroll-margin-block-start: calc(var(--fh-section-space) * -1 + var(--fh-space-4));
   }
 
   .fh-section--flush[id], .fh-section--tight[id] {
@@ -1127,7 +1123,7 @@
     & blockquote {
       border-inline-start: var(--fh-border-thin) var(--fh-card-border-style, dashed) var(--fh-color-etch);
       color: var(--fh-color-text);
-      padding-inline-start: var(--fh-space-5);
+      padding-inline-start: var(--fh-space-7);
     }
 
     & :not(pre) > code {
@@ -1138,7 +1134,7 @@
     }
 
     & pre {
-      padding: var(--fh-space-4);
+      padding: var(--fh-space-6);
       border: var(--fh-border-thin) var(--fh-card-border-style, dashed) var(--fh-color-etch);
       border-radius: var(--fh-radius-md);
       font-size: var(--fh-text-small);
@@ -1278,7 +1274,7 @@
   }
 
   .fh-stack {
-    --_gap: var(--fh-gap, var(--fh-space-4));
+    --_gap: var(--fh-gap, var(--fh-space-6));
     gap: var(--_gap);
     flex-direction: column;
     display: flex;
@@ -1294,23 +1290,23 @@
   }
 
   .fh-stack--2xs {
-    --fh-gap: var(--fh-space-1-5);
-  }
-
-  .fh-stack--xs {
-    --fh-gap: var(--fh-space-2-5);
-  }
-
-  .fh-stack--sm {
     --fh-gap: var(--fh-space-3);
   }
 
-  .fh-stack--md {
+  .fh-stack--xs {
     --fh-gap: var(--fh-space-4);
   }
 
-  .fh-stack--lg {
+  .fh-stack--sm {
+    --fh-gap: var(--fh-space-5);
+  }
+
+  .fh-stack--md {
     --fh-gap: var(--fh-space-6);
+  }
+
+  .fh-stack--lg {
+    --fh-gap: var(--fh-space-8);
   }
 
   .fh-stack--xl {
@@ -1318,13 +1314,13 @@
   }
 
   .fh-stack--2xl {
-    --fh-gap: var(--fh-space-12);
+    --fh-gap: var(--fh-space-11);
   }
 
   .fh-cluster {
     align-items: var(--fh-align, center);
     justify-content: var(--fh-justify, flex-start);
-    gap: var(--fh-gap, var(--fh-space-3));
+    gap: var(--fh-gap, var(--fh-space-5));
     flex-wrap: wrap;
     display: flex;
   }
@@ -1340,7 +1336,7 @@
   .fh-grid {
     --_min: var(--fh-grid-min, 16rem);
     --_cols: var(--fh-grid-max-cols, 4);
-    --_gap: var(--fh-gap, var(--fh-space-5));
+    --_gap: var(--fh-gap, var(--fh-space-7));
     gap: var(--_gap);
     grid-template-columns: repeat(auto-fit,
       minmax(min(100%, max(var(--_min), (100% - (var(--_cols) - 1) * var(--_gap)) / var(--_cols))),
@@ -1395,7 +1391,7 @@
   }
 
   .fh-split {
-    --_gap: var(--fh-gap, clamp(var(--fh-space-8), 5cqi, var(--fh-space-12)));
+    --_gap: var(--fh-gap, clamp(var(--fh-space-9), 5cqi, var(--fh-space-11)));
     gap: var(--_gap);
     align-items: var(--fh-align, start);
     grid-template-columns: minmax(0, 1fr);
@@ -1445,7 +1441,7 @@
   .fh-reel {
     grid-auto-flow: column;
     grid-auto-columns: var(--fh-reel-item, minmax(16rem, 1fr));
-    gap: var(--fh-gap, var(--fh-space-4));
+    gap: var(--fh-gap, var(--fh-space-6));
     overscroll-behavior-inline: contain;
     scroll-snap-type: inline mandatory;
     scrollbar-width: thin;
@@ -1466,10 +1462,10 @@
 
   .fh-cols {
     --fh-cols: 12;
-    --fh-cols-gutter: var(--fh-space-6);
+    --fh-cols-gutter: var(--fh-space-8);
     grid-template-columns: repeat(var(--fh-cols, 12), minmax(0, 1fr));
-    column-gap: var(--fh-cols-gutter, var(--fh-space-6));
-    row-gap: var(--fh-gap, var(--fh-space-8));
+    column-gap: var(--fh-cols-gutter, var(--fh-space-8));
+    row-gap: var(--fh-gap, var(--fh-space-9));
     align-items: start;
     display: grid;
     container: fh-cols / inline-size;
@@ -1503,7 +1499,7 @@
 
   .fh-cols > .fh-cols[data-subgrid] {
     grid-template-columns: subgrid;
-    column-gap: var(--fh-cols-gutter, var(--fh-space-6));
+    column-gap: var(--fh-cols-gutter, var(--fh-space-8));
   }
 
   @container fh-cols (inline-size >= 48rem) {
@@ -27126,8 +27122,8 @@
     --fh-card-content-backdrop: blur(18px) saturate(1.5);
     --fh-card-content-border: oklch(from currentColor l c h / .16);
     --fh-card-content-radius: var(--fh-radius-md);
-    --fh-card-content-pad: var(--fh-space-4);
-    --fh-card-content-inset: var(--fh-space-3);
+    --fh-card-content-pad: var(--fh-space-6);
+    --fh-card-content-inset: var(--fh-space-5);
     --fh-card-content-overlap: 4.5rem;
     --fh-card-content-scrim: none;
   }
@@ -27234,22 +27230,22 @@
   }
 
   [data-fh-rows="sm"] {
-    --fh-row-pad: var(--fh-space-2);
+    --fh-row-pad: var(--fh-space-4);
     --fh-row-media: 1.5rem;
   }
 
   [data-fh-rows="md"] {
-    --fh-row-pad: var(--fh-space-3);
+    --fh-row-pad: var(--fh-space-5);
     --fh-row-media: 2rem;
   }
 
   [data-fh-rows="lg"] {
-    --fh-row-pad: var(--fh-space-4);
+    --fh-row-pad: var(--fh-space-6);
     --fh-row-media: 2.75rem;
   }
 
   [data-fh-rows="xl"] {
-    --fh-row-pad: var(--fh-space-5);
+    --fh-row-pad: var(--fh-space-7);
     --fh-row-media: 3.5rem;
   }
 
@@ -27258,19 +27254,16 @@
   }
 
   [data-fh-density] {
-    --fh-space-1: calc(.25rem * var(--fh-density));
-    --fh-space-1-5: calc(.375rem * var(--fh-density));
-    --fh-space-2: calc(.5rem * var(--fh-density));
-    --fh-space-2-5: calc(.625rem * var(--fh-density));
-    --fh-space-3: calc(.75rem * var(--fh-density));
-    --fh-space-3-5: calc(.875rem * var(--fh-density));
-    --fh-space-4: calc(1rem * var(--fh-density));
-    --fh-space-5: calc(1.25rem * var(--fh-density));
-    --fh-space-6: calc(1.5rem * var(--fh-density));
-    --fh-space-7: calc(1.75rem * var(--fh-density));
-    --fh-space-8: calc(2rem * var(--fh-density));
+    --fh-space-2: calc(.25rem * var(--fh-density));
+    --fh-space-3: calc(.375rem * var(--fh-density));
+    --fh-space-4: calc(.5rem * var(--fh-density));
+    --fh-space-5: calc(.75rem * var(--fh-density));
+    --fh-space-6: calc(1rem * var(--fh-density));
+    --fh-space-7: calc(1.25rem * var(--fh-density));
+    --fh-space-8: calc(1.5rem * var(--fh-density));
+    --fh-space-9: calc(2rem * var(--fh-density));
     --fh-space-10: calc(2.5rem * var(--fh-density));
-    --fh-space-12: calc(3rem * var(--fh-density));
+    --fh-space-11: calc(3rem * var(--fh-density));
   }
 
   [data-fh-density="compact"] {
@@ -27555,7 +27548,7 @@
   .fh-sr-only:not(:focus, :focus-within) {
     block-size: 1px;
     inline-size: 1px;
-    margin: calc(-1 * var(--fh-space-px));
+    margin: calc(-1 * var(--fh-border-thin));
     clip-path: inset(50%);
     white-space: nowrap;
     border: 0;
@@ -27566,7 +27559,7 @@
 
   .fh-skip {
     z-index: var(--fh-z-modal);
-    padding: var(--fh-space-2) var(--fh-space-4);
+    padding: var(--fh-space-4) var(--fh-space-6);
     border-radius: var(--fh-radius-sm);
     background-color: var(--fh-color-primary);
     color: var(--fh-color-on-primary);
@@ -27575,8 +27568,8 @@
     letter-spacing: var(--fh-tracking-wider);
     text-transform: uppercase;
     position: absolute;
-    inset-block-start: var(--fh-space-2);
-    inset-inline-start: var(--fh-space-2);
+    inset-block-start: var(--fh-space-4);
+    inset-inline-start: var(--fh-space-4);
     translate: 0 -200%;
 
     &:focus {
@@ -28249,9 +28242,9 @@
   :root {
     --fh-guides-color: color-mix(in oklab, var(--fh-color-accent) 55%, transparent);
     --fh-guides-fill: color-mix(in oklab, var(--fh-color-accent) 9%, transparent);
-    --fh-guides-baseline: var(--fh-space-2);
-    --fh-guides-module: var(--fh-space-8);
-    --fh-cols-gutter: var(--fh-space-6);
+    --fh-guides-baseline: var(--fh-space-4);
+    --fh-guides-module: var(--fh-space-9);
+    --fh-cols-gutter: var(--fh-space-8);
   }
 
   html[data-fh-guides]:before, html[data-fh-guides]:after {
@@ -28266,8 +28259,8 @@
     --_n: 12;
     --_edge: max(var(--fh-page-margin), (100vw - var(--fh-content-max)) / 2);
     inset-inline: var(--_edge);
-    background-image: linear-gradient(to right, var(--fh-guides-fill, color-mix(in oklab, var(--fh-color-accent) 9%, transparent)) 0 calc(100% - var(--fh-cols-gutter, var(--fh-space-6))), transparent 0);
-    background-size: calc((100% + var(--fh-cols-gutter, var(--fh-space-6))) / var(--_n)) 100%;
+    background-image: linear-gradient(to right, var(--fh-guides-fill, color-mix(in oklab, var(--fh-color-accent) 9%, transparent)) 0 calc(100% - var(--fh-cols-gutter, var(--fh-space-8))), transparent 0);
+    background-size: calc((100% + var(--fh-cols-gutter, var(--fh-space-8))) / var(--_n)) 100%;
     outline: var(--fh-border-thin) dashed var(--fh-guides-color, color-mix(in oklab, var(--fh-color-accent) 55%, transparent));
     background-repeat: repeat-x;
   }
@@ -28299,12 +28292,12 @@
   }
 
   html[data-fh-guides~="baseline"]:after {
-    --_baseline: repeating-linear-gradient(to bottom, color-mix(in oklab, var(--fh-color-accent) 22%, transparent) 0 var(--fh-border-thin), transparent var(--fh-border-thin) var(--fh-guides-baseline, var(--fh-space-2)));
+    --_baseline: repeating-linear-gradient(to bottom, color-mix(in oklab, var(--fh-color-accent) 22%, transparent) 0 var(--fh-border-thin), transparent var(--fh-border-thin) var(--fh-guides-baseline, var(--fh-space-4)));
   }
 
   html[data-fh-guides~="modular"]:after {
-    --_modular: repeating-linear-gradient(to right, color-mix(in oklab, var(--fh-color-accent) 16%, transparent) 0 var(--fh-border-thin), transparent var(--fh-border-thin) var(--fh-guides-module, var(--fh-space-8)));
-    --_modular-y: repeating-linear-gradient(to bottom, color-mix(in oklab, var(--fh-color-accent) 16%, transparent) 0 var(--fh-border-thin), transparent var(--fh-border-thin) var(--fh-guides-module, var(--fh-space-8)));
+    --_modular: repeating-linear-gradient(to right, color-mix(in oklab, var(--fh-color-accent) 16%, transparent) 0 var(--fh-border-thin), transparent var(--fh-border-thin) var(--fh-guides-module, var(--fh-space-9)));
+    --_modular-y: repeating-linear-gradient(to bottom, color-mix(in oklab, var(--fh-color-accent) 16%, transparent) 0 var(--fh-border-thin), transparent var(--fh-border-thin) var(--fh-guides-module, var(--fh-space-9)));
   }
 
   html[data-fh-guides~="safe"]:after {

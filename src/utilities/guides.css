@@ -21,9 +21,9 @@
   :root {
     --fh-guides-color: color-mix(in oklab, var(--fh-color-accent) 55%, transparent);
     --fh-guides-fill: color-mix(in oklab, var(--fh-color-accent) 9%, transparent);
-    --fh-guides-baseline: var(--fh-space-2);
-    --fh-guides-module: var(--fh-space-8);
-    --fh-cols-gutter: var(--fh-space-6);
+    --fh-guides-baseline: var(--fh-space-4);
+    --fh-guides-module: var(--fh-space-9);
+    --fh-cols-gutter: var(--fh-space-8);
   }
 
   html[data-fh-guides]::before,
@@ -41,8 +41,8 @@
     --_n: 12;
     --_edge: max(var(--fh-page-margin), (100vw - var(--fh-content-max)) / 2);
     inset-inline: var(--_edge);
-    background-image: linear-gradient(to right, var(--fh-guides-fill, color-mix(in oklab, var(--fh-color-accent) 9%, transparent)) 0 calc(100% - var(--fh-cols-gutter, var(--fh-space-6))), transparent 0);
-    background-size: calc((100% + var(--fh-cols-gutter, var(--fh-space-6))) / var(--_n)) 100%;
+    background-image: linear-gradient(to right, var(--fh-guides-fill, color-mix(in oklab, var(--fh-color-accent) 9%, transparent)) 0 calc(100% - var(--fh-cols-gutter, var(--fh-space-8))), transparent 0);
+    background-size: calc((100% + var(--fh-cols-gutter, var(--fh-space-8))) / var(--_n)) 100%;
     background-repeat: repeat-x;
     outline: var(--fh-border-thin) dashed var(--fh-guides-color, color-mix(in oklab, var(--fh-color-accent) 55%, transparent));
   }
@@ -70,11 +70,11 @@
     --_thirds-y: linear-gradient(to bottom, transparent calc(33.333% - var(--fh-border-thin) / 2), var(--_c) 0 calc(33.333% + var(--fh-border-thin) / 2), transparent 0 calc(66.667% - var(--fh-border-thin) / 2), var(--_c) 0 calc(66.667% + var(--fh-border-thin) / 2), transparent 0);
   }
   html[data-fh-guides~="baseline"]::after {
-    --_baseline: repeating-linear-gradient(to bottom, color-mix(in oklab, var(--fh-color-accent) 22%, transparent) 0 var(--fh-border-thin), transparent var(--fh-border-thin) var(--fh-guides-baseline, var(--fh-space-2)));
+    --_baseline: repeating-linear-gradient(to bottom, color-mix(in oklab, var(--fh-color-accent) 22%, transparent) 0 var(--fh-border-thin), transparent var(--fh-border-thin) var(--fh-guides-baseline, var(--fh-space-4)));
   }
   html[data-fh-guides~="modular"]::after {
-    --_modular: repeating-linear-gradient(to right, color-mix(in oklab, var(--fh-color-accent) 16%, transparent) 0 var(--fh-border-thin), transparent var(--fh-border-thin) var(--fh-guides-module, var(--fh-space-8)));
-    --_modular-y: repeating-linear-gradient(to bottom, color-mix(in oklab, var(--fh-color-accent) 16%, transparent) 0 var(--fh-border-thin), transparent var(--fh-border-thin) var(--fh-guides-module, var(--fh-space-8)));
+    --_modular: repeating-linear-gradient(to right, color-mix(in oklab, var(--fh-color-accent) 16%, transparent) 0 var(--fh-border-thin), transparent var(--fh-border-thin) var(--fh-guides-module, var(--fh-space-9)));
+    --_modular-y: repeating-linear-gradient(to bottom, color-mix(in oklab, var(--fh-color-accent) 16%, transparent) 0 var(--fh-border-thin), transparent var(--fh-border-thin) var(--fh-guides-module, var(--fh-space-9)));
   }
   html[data-fh-guides~="safe"]::after {
     --_m: var(--fh-page-margin);

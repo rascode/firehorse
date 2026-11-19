@@ -17,7 +17,7 @@
     color: var(--fh-color-text);
     accent-color: var(--fh-color-accent);
     scrollbar-gutter: stable;
-    scroll-padding-block-start: calc(var(--fh-header-height) + var(--fh-space-4));
+    scroll-padding-block-start: calc(var(--fh-header-height) + var(--fh-space-6));
     hanging-punctuation: first allow-end last;
   }
 
@@ -25,10 +25,10 @@
    * the page has one. A section lands with its heading just under the
    * chrome, not its top padding (the negative margin cancels it). */
   html:has(.fh-dock) {
-    scroll-padding-block-start: calc(var(--fh-header-height) + var(--fh-dock-height) + var(--fh-space-4));
+    scroll-padding-block-start: calc(var(--fh-header-height) + var(--fh-dock-height) + var(--fh-space-6));
   }
   .fh-section[id] {
-    scroll-margin-block-start: calc(var(--fh-section-space) * -1 + var(--fh-space-2));
+    scroll-margin-block-start: calc(var(--fh-section-space) * -1 + var(--fh-space-4));
   }
   .fh-section--flush[id],
   .fh-section--tight[id] {

@@ -12,7 +12,7 @@
 @layer fh.layout {
   /* —— Stack: vertical flow with one gap —— */
   .fh-stack {
-    --_gap: var(--fh-gap, var(--fh-space-4));
+    --_gap: var(--fh-gap, var(--fh-space-6));
 
     /* Gap, not sibling margins: components reset their own margins in a
      * higher layer, which would silently collapse a margin-based stack. */
@@ -31,14 +31,14 @@
     }
   }
 
-  .fh-stack--2xs { --fh-gap: var(--fh-space-1-5); }
-  .fh-stack--xs { --fh-gap: var(--fh-space-2-5); }
-  .fh-stack--sm { --fh-gap: var(--fh-space-3); }
+  .fh-stack--2xs { --fh-gap: var(--fh-space-3); }
+  .fh-stack--xs { --fh-gap: var(--fh-space-4); }
+  .fh-stack--sm { --fh-gap: var(--fh-space-5); }
   /* The default gap, named: fh-stack--md reads the same as fh-stack. */
-  .fh-stack--md { --fh-gap: var(--fh-space-4); }
-  .fh-stack--lg { --fh-gap: var(--fh-space-6); }
+  .fh-stack--md { --fh-gap: var(--fh-space-6); }
+  .fh-stack--lg { --fh-gap: var(--fh-space-8); }
   .fh-stack--xl { --fh-gap: var(--fh-space-10); }
-  .fh-stack--2xl { --fh-gap: var(--fh-space-12); }
+  .fh-stack--2xl { --fh-gap: var(--fh-space-11); }
 
   /* —— Cluster: inline items that wrap —— */
   .fh-cluster {
@@ -46,7 +46,7 @@
     flex-wrap: wrap;
     align-items: var(--fh-align, center);
     justify-content: var(--fh-justify, flex-start);
-    gap: var(--fh-gap, var(--fh-space-3));
+    gap: var(--fh-gap, var(--fh-space-5));
   }
 
   .fh-cluster--between {
@@ -63,7 +63,7 @@
   .fh-grid {
     --_min: var(--fh-grid-min, 16rem);
     --_cols: var(--fh-grid-max-cols, 4);
-    --_gap: var(--fh-gap, var(--fh-space-5));
+    --_gap: var(--fh-gap, var(--fh-space-7));
 
     display: grid;
     gap: var(--_gap);
@@ -117,7 +117,7 @@
   /* —— Split: two panes that sit side by side when the slot allows ——
    * Panes become containers, so anything inside adapts to the pane. */
   .fh-split {
-    --_gap: var(--fh-gap, clamp(var(--fh-space-8), 5cqi, var(--fh-space-12)));
+    --_gap: var(--fh-gap, clamp(var(--fh-space-9), 5cqi, var(--fh-space-11)));
 
     display: grid;
     grid-template-columns: minmax(0, 1fr);
@@ -172,7 +172,7 @@
     display: grid;
     grid-auto-flow: column;
     grid-auto-columns: var(--fh-reel-item, minmax(16rem, 1fr));
-    gap: var(--fh-gap, var(--fh-space-4));
+    gap: var(--fh-gap, var(--fh-space-6));
     overflow-x: auto;
     overscroll-behavior-inline: contain;
     scroll-snap-type: inline mandatory;

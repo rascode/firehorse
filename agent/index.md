@@ -151,7 +151,7 @@ Four faces as one attribute: data-fh-type sets the sans and display families and
 
 ## SPC · Space
 
-Every step of the space scale. Every inset, gap and margin in Firehorse reads one of these, or a size, density or spacer token built on them: never a raw length.
+Fourteen steps, numbered in order: --fh-space-1 is the smallest (2px), --fh-space-14 the largest (96px). A hairline is --fh-border-thin, not a space. Every inset, gap and margin in Firehorse reads one of these, or a size, density or spacer token built on them: never a raw length.
 
 Layer: token.
 
@@ -906,7 +906,7 @@ Classes: `fh-masthead` `fh-masthead--bar` `fh-avatar` `fh-avatar--circle` `fh-ma
   <div id="mst-32-dt" popover class="fh-menu" aria-label="Today" style="position-anchor: --mst-32-dt" data-fh="MST-3.2"><dl class="fh-kv fh-kv--single" data-fh="TBL" data-fh-slot="body"><div><dt>Day</dt><dd>318</dd></div><div><dt>Days left in 2026</dt><dd>47</dd></div></dl></div>
   <div id="mst-32-cy" popover class="fh-menu" aria-label="Cycle" style="position-anchor: --mst-32-cy" data-fh="MST-3.2"><dl class="fh-kv fh-kv--single" data-fh="TBL" data-fh-slot="body"><div><dt>House</dt><dd>4</dd></div><div><dt>Vibration</dt><dd>8</dd></div><div><dt>Age number</dt><dd>4</dd></div><div><dt>Chapter 3</dt><dd>Saturn</dd></div><div><dt>Days left</dt><dd>112</dd></div></dl><div class="fh-menu__foot"><a class="fh-link" href="#l-masthead" data-fh="ACT-2.1" data-fh-slot="link">Open year</a><a class="fh-link" href="#l-masthead" data-fh="ACT-2.1" data-fh-slot="link">Open cycle</a></div></div>
   <div id="mst-32-prf" popover class="fh-menu fh-profile-menu" role="menu" aria-label="Account" style="position-anchor: --mst-32-prf" data-fh="MST-3.2"><div class="fh-profile-menu__card" data-tone="sky"><span class="fh-avatar fh-avatar--circle" data-tone="sky" data-fh="AVT" data-fh-slot="media">JR</span><span class="fh-profile-menu__id"><b>Justin Rascoe</b><small>justin@rascode.dev</small></span></div></div>
-  <div style="position: relative; overflow: hidden; contain: paint; padding: var(--fh-space-6); border-radius: var(--fh-radius-lg)">
+  <div style="position: relative; overflow: hidden; contain: paint; padding: var(--fh-space-8); border-radius: var(--fh-radius-lg)">
     <div class="fh-backdrop" data-fh-backdrop="blueprint" aria-hidden="true" style="position: absolute; inset: 0" data-fh="MST-3.2"></div>
     <header class="fh-masthead fh-masthead--app" style="position: relative; z-index: 1" data-fh="MST-3.2">
       <div class="fh-masthead__lead" data-tone="sky"><span class="fh-sidebar__cube" data-tone="sky" data-fh-slot="media"><i class="fh-icon fh-icon--sun" aria-hidden="true"></i></span><span class="fh-masthead__title" data-fh-slot="title">Today</span></div>
@@ -962,7 +962,7 @@ Classes: `fh-masthead` `fh-masthead--bar` `fh-avatar` `fh-avatar--circle` `fh-ma
 
 ```html
 <div class="fh-stack fh-stack--lg">
-  <div style="position: relative; overflow: hidden; contain: paint; padding: var(--fh-space-6); border-radius: var(--fh-radius-lg)">
+  <div style="position: relative; overflow: hidden; contain: paint; padding: var(--fh-space-8); border-radius: var(--fh-radius-lg)">
     <div class="fh-backdrop" data-fh-backdrop="blueprint" aria-hidden="true" style="position: absolute; inset: 0" data-fh="MST-4.1"></div>
     <div class="fh-cluster" style="position: relative; z-index: 1; align-items: start; gap: var(--fh-gap-grouped); flex-wrap: wrap">
     <nav class="fh-sidebar" aria-label="Helm" style="inline-size: 12rem; flex: none; min-block-size: 0; grid-template-rows: auto; margin: 0">
@@ -1008,7 +1008,7 @@ Classes: `fh-masthead` `fh-masthead--bar` `fh-avatar` `fh-avatar--circle` `fh-ma
 
 ```html
 <div class="fh-stack fh-stack--lg">
-  <div style="position: relative; overflow: hidden; contain: paint; padding: var(--fh-space-6); border-radius: var(--fh-radius-lg)">
+  <div style="position: relative; overflow: hidden; contain: paint; padding: var(--fh-space-8); border-radius: var(--fh-radius-lg)">
     <div class="fh-backdrop" data-fh-backdrop="blueprint" aria-hidden="true" style="position: absolute; inset: 0" data-fh="MST-4.2"></div>
     <div class="fh-cluster" style="position: relative; z-index: 1; align-items: start; gap: var(--fh-gap-grouped); flex-wrap: wrap">
     <nav class="fh-sidebar" aria-label="Helm" style="inline-size: 12rem; flex: none; min-block-size: 0; grid-template-rows: auto; margin: 0">
@@ -1054,7 +1054,7 @@ Classes: `fh-masthead` `fh-masthead--bar` `fh-avatar` `fh-avatar--circle` `fh-ma
 
 ```html
 <div class="fh-stack fh-stack--lg">
-  <div style="position: relative; overflow: hidden; contain: paint; padding: var(--fh-space-6); border-radius: var(--fh-radius-lg)">
+  <div style="position: relative; overflow: hidden; contain: paint; padding: var(--fh-space-8); border-radius: var(--fh-radius-lg)">
     <div class="fh-backdrop" data-fh-backdrop="blueprint" aria-hidden="true" style="position: absolute; inset: 0" data-fh="MST-4.3"></div>
     <div class="fh-cluster" style="position: relative; z-index: 1; align-items: start; gap: var(--fh-gap-grouped); flex-wrap: wrap">
     <nav class="fh-sidebar" aria-label="Helm" style="inline-size: 12rem; flex: none; min-block-size: 0; grid-template-rows: auto; margin: 0">
@@ -1100,7 +1100,7 @@ Classes: `fh-masthead` `fh-masthead--bar` `fh-avatar` `fh-avatar--circle` `fh-ma
 
 ```html
 <div class="fh-stack fh-stack--lg">
-  <div style="position: relative; overflow: hidden; contain: paint; padding: var(--fh-space-6); border-radius: var(--fh-radius-lg)">
+  <div style="position: relative; overflow: hidden; contain: paint; padding: var(--fh-space-8); border-radius: var(--fh-radius-lg)">
     <div class="fh-backdrop" data-fh-backdrop="blueprint" aria-hidden="true" style="position: absolute; inset: 0" data-fh="MST-4.4"></div>
     <div class="fh-cluster" style="position: relative; z-index: 1; align-items: start; gap: var(--fh-gap-grouped); flex-wrap: wrap">
     <nav class="fh-sidebar" aria-label="Helm" style="inline-size: 12rem; flex: none; min-block-size: 0; grid-template-rows: auto; margin: 0; padding-block-end: 0">
@@ -1174,7 +1174,7 @@ Classes: `fh-backdrop` `fh-field` `fh-field__label` `fh-range` `fh-backdrop--fro
 #### BKD-1.2 · Frost slider
 
 ```html
-<label class="fh-field" style="position: relative; z-index: 1; max-inline-size: 16rem; margin-block-end: var(--fh-space-4)" data-fh="BKD-1.2"><span class="fh-field__label" data-fh-slot="label">Frost</span><input class="fh-range" type="range" min="0" max="100" value="60" data-fh-frost-select data-fh="UPL" data-fh-slot="fields"></label>
+<label class="fh-field" style="position: relative; z-index: 1; max-inline-size: 16rem; margin-block-end: var(--fh-space-6)" data-fh="BKD-1.2"><span class="fh-field__label" data-fh-slot="label">Frost</span><input class="fh-range" type="range" min="0" max="100" value="60" data-fh-frost-select data-fh="UPL" data-fh-slot="fields"></label>
 ```
 
 ### BKD-2 · Frost
@@ -1182,7 +1182,7 @@ Classes: `fh-backdrop` `fh-field` `fh-field__label` `fh-range` `fh-backdrop--fro
 #### BKD-2.1 · Frost line
 
 ```html
-<div style="position: relative; overflow: hidden; contain: paint; min-block-size: 16rem; margin-block-start: var(--fh-space-6); border-radius: var(--fh-radius-sm); border: var(--fh-border-thin) var(--fh-card-border-style, dashed) var(--fh-color-etch)">
+<div style="position: relative; overflow: hidden; contain: paint; min-block-size: 16rem; margin-block-start: var(--fh-space-8); border-radius: var(--fh-radius-sm); border: var(--fh-border-thin) var(--fh-card-border-style, dashed) var(--fh-color-etch)">
   <div style="position: absolute; inset: 0; background-color: var(--fh-color-text); mask: url(/img/backdrop/firehorse-horse.webp) center 30% / cover no-repeat" aria-hidden="true"></div>
   <div class="fh-backdrop fh-backdrop--frost" style="--fh-backdrop-frost-from: 55%" aria-hidden="true" data-fh="BKD-2.1"></div>
 </div>
@@ -1193,7 +1193,7 @@ Classes: `fh-backdrop` `fh-field` `fh-field__label` `fh-range` `fh-backdrop--fro
 #### BKD-3.1 · Blueprint
 
 ```html
-<div class="fh-grid" data-cols="2" style="--fh-grid-min: 10rem; --fh-gap: var(--fh-space-4); position: relative; z-index: 1; margin-block-start: var(--fh-space-6)">
+<div class="fh-grid" data-cols="2" style="--fh-grid-min: 10rem; --fh-gap: var(--fh-space-6); position: relative; z-index: 1; margin-block-start: var(--fh-space-8)">
   <div data-fh-scheme="light" style="position: relative; overflow: hidden; contain: paint; min-block-size: 11rem; border-radius: var(--fh-radius-sm); border: var(--fh-border-thin) var(--fh-card-border-style, dashed) var(--fh-color-etch)">
     <div class="fh-backdrop" data-fh-backdrop="blueprint" style="position: absolute" aria-hidden="true" data-fh="BKD-3.1"></div>
   </div>
@@ -1208,7 +1208,7 @@ Classes: `fh-backdrop` `fh-field` `fh-field__label` `fh-range` `fh-backdrop--fro
 #### BKD-4.1 · Background chooser
 
 ```html
-<ul class="fh-tiles fh-tiles--options" aria-label="Backdrop" style="position: relative; z-index: 1; max-inline-size: 40rem; margin-block-start: var(--fh-space-6)" data-fh="BKD-4.1">
+<ul class="fh-tiles fh-tiles--options" aria-label="Backdrop" style="position: relative; z-index: 1; max-inline-size: 40rem; margin-block-start: var(--fh-space-8)" data-fh="BKD-4.1">
   <li><button class="fh-tile fh-tile--option" type="button" data-fh-backdrop-select data-backdrop="default" aria-pressed="true" data-fh="TIL" data-fh-slot="items"><span class="fh-tile__media" style="background-color: var(--fh-color-canvas); background-image: radial-gradient(42% 48% at 16% 22%, color-mix(in oklab, var(--fh-tone-violet) 22%, transparent), transparent 72%), radial-gradient(38% 42% at 82% 78%, color-mix(in oklab, var(--fh-tone-teal) 16%, transparent), transparent 72%)" data-fh-slot="media"></span><b class="fh-tile__title" data-fh-slot="title">Default</b><span class="fh-tile__note" data-fh-slot="note">Tone · etched art</span><i class="fh-icon fh-icon--check fh-tile__go" aria-hidden="true" data-fh-slot="link"></i></button></li>
   <li><button class="fh-tile fh-tile--option" type="button" data-fh-backdrop-select data-backdrop="blueprint" aria-pressed="false" data-fh="TIL" data-fh-slot="items"><span class="fh-tile__media" style="background-color: light-dark(color-mix(in oklab, var(--fh-color-canvas) 94%, var(--fh-tone-sky)), color-mix(in oklab, var(--fh-color-canvas) 72%, var(--fh-tone-sky))); background-image: linear-gradient(light-dark(color-mix(in oklab, var(--fh-tone-sky) 26%, transparent), var(--fh-color-etch)) 1px, transparent 1px), linear-gradient(90deg, light-dark(color-mix(in oklab, var(--fh-tone-sky) 26%, transparent), var(--fh-color-etch)) 1px, transparent 1px); background-size: 16px 16px" data-fh-slot="media"></span><b class="fh-tile__title" data-fh-slot="title">Blueprint</b><span class="fh-tile__note" data-fh-slot="note">Grid · drafting sheet</span><i class="fh-icon fh-icon--check fh-tile__go" aria-hidden="true" data-fh-slot="link"></i></button></li>
   <li><button class="fh-tile fh-tile--option" type="button" data-fh-backdrop-select data-backdrop="image" data-image="/img/backdrop/hv-hat-thumb.webp" aria-pressed="false" data-fh="TIL" data-fh-slot="items"><span class="fh-tile__media" data-fh-slot="media"><img src="/img/backdrop/hv-hat-thumb.webp" alt loading="lazy"></span><b class="fh-tile__title" data-fh-slot="title">Photo</b><span class="fh-tile__note" data-fh-slot="note">Image · still</span><i class="fh-icon fh-icon--check fh-tile__go" aria-hidden="true" data-fh-slot="link"></i></button></li>
@@ -2477,7 +2477,7 @@ Classes: `fh-nav` `fh-nav--links` `fh-nav__link` `fh-roll` `fh-icon` `fh-menu` `
   <div class="fh-sidenav__area" data-open="true">
     <div class="fh-sidenav__area-head">
       <a href="#c-nav" class="fh-sidenav__row" data-contains-active="true">
-        <span class="fh-cluster" style="--fh-gap: var(--fh-space-2)"><i class="fh-icon fh-icon--database" aria-hidden="true"></i><span class="fh-sidenav__label" data-fh-slot="label">Schemas</span></span>
+        <span class="fh-cluster" style="--fh-gap: var(--fh-space-4)"><i class="fh-icon fh-icon--database" aria-hidden="true"></i><span class="fh-sidenav__label" data-fh-slot="label">Schemas</span></span>
         <span class="fh-badge fh-sidenav__badge" data-tone="rose" data-alert="true" data-fh="CLS-1">3</span>
       </a>
       <button type="button" class="fh-sidenav__chevron" aria-expanded="true" aria-controls="demo-schemas" aria-label="Collapse Schemas"><i class="fh-icon fh-icon--chevron-right" aria-hidden="true"></i></button>
@@ -2490,7 +2490,7 @@ Classes: `fh-nav` `fh-nav--links` `fh-nav__link` `fh-roll` `fh-icon` `fh-menu` `
   <div class="fh-sidenav__area" data-open="false">
     <div class="fh-sidenav__area-head">
       <a href="#c-nav" class="fh-sidenav__row">
-        <span class="fh-cluster" style="--fh-gap: var(--fh-space-2)"><i class="fh-icon fh-icon--store" aria-hidden="true"></i><span class="fh-sidenav__label" data-fh-slot="label">Store</span></span>
+        <span class="fh-cluster" style="--fh-gap: var(--fh-space-4)"><i class="fh-icon fh-icon--store" aria-hidden="true"></i><span class="fh-sidenav__label" data-fh-slot="label">Store</span></span>
       </a>
       <button type="button" class="fh-sidenav__chevron" aria-expanded="false" aria-controls="demo-store" aria-label="Expand Store"><i class="fh-icon fh-icon--chevron-right" aria-hidden="true"></i></button>
     </div>

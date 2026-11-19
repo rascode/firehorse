@@ -1,6 +1,6 @@
 /* Firehorse site: the display rules specimen (/data/display-rules/, data display contract W1). Page chrome only:
    the samples inside the grid are today's Firehorse parts. */
-.site-dr__scroll { overflow-x: auto; margin-block: var(--fh-space-4, 1rem); }
+.site-dr__scroll { overflow-x: auto; margin-block: var(--fh-space-6, 1rem); }
 .site-dr__grid, .site-dr__types { min-width: 60rem; width: 100%; }
 .site-dr__grid { table-layout: fixed; }
 .site-dr__grid col.site-dr__label, .site-dr__grid thead th:first-child { width: 13rem; }

@@ -66,8 +66,8 @@ const semanticFields = `        <div class="site-demo site-anchor" id="c-field-t
 <form class="fh-stack fh-stack--lg" novalidate onsubmit="event.preventDefault()">
 ${groupsOf.map((g) => {
     const held = g.status !== "live" ? ` data-fh-release="${g.status}"` : "";
-    return `  <fieldset class="fh-stack"${held} style="border:0;padding:0;margin:0"><legend class="fh-subheading" style="margin-block-end: var(--fh-space-4)">${esc(g.name)} <span class="fh-muted">${g.list.length}</span>${held ? ` ${chip(g.status)}` : ""}</legend>
-  <div class="fh-grid" style="--fh-grid-min: 15rem; --fh-grid-max-cols: 3; --fh-gap: var(--fh-space-5)">
+    return `  <fieldset class="fh-stack"${held} style="border:0;padding:0;margin:0"><legend class="fh-subheading" style="margin-block-end: var(--fh-space-6)">${esc(g.name)} <span class="fh-muted">${g.list.length}</span>${held ? ` ${chip(g.status)}` : ""}</legend>
+  <div class="fh-grid" style="--fh-grid-min: 15rem; --fh-grid-max-cols: 3; --fh-gap: var(--fh-space-7)">
 ${g.list.map((t) => `    ${fieldOf(t)}`).join("\n")}
   </div></fieldset>`;
   }).join("\n")}

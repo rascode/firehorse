@@ -69,7 +69,7 @@ export const SideNavItem = React.forwardRef<HTMLAnchorElement, SideNavItemProps>
     );
     const body = (
       <>
-        <span className={cx("fh-cluster", labelClassName)} style={{ ["--fh-gap" as string]: "var(--fh-space-2)" }}>
+        <span className={cx("fh-cluster", labelClassName)} style={{ ["--fh-gap" as string]: "var(--fh-space-4)" }}>
           {icon ? <i className={cx("fh-icon", `fh-icon--${icon}`)} aria-hidden="true" /> : null}
           <span className="fh-sidenav__label">{children}</span>
         </span>
@@ -146,7 +146,7 @@ export function SideNavSection({
 
   const labelInner = (
     <>
-      <span className="fh-cluster" style={{ ["--fh-gap" as string]: "var(--fh-space-2)" }}>
+      <span className="fh-cluster" style={{ ["--fh-gap" as string]: "var(--fh-space-4)" }}>
         {icon ? <i className={cx("fh-icon", `fh-icon--${icon}`)} aria-hidden="true" /> : null}
         <span className="fh-sidenav__label">{label}</span>
       </span>

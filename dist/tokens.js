@@ -635,79 +635,55 @@ export const tokens = {
     "tier": "primitives",
     "group": "tracking"
   },
-  "--fh-space-px": {
-    "$value": "1px",
-    "$type": "dimension",
-    "tier": "primitives",
-    "group": "space"
-  },
-  "--fh-space-0-5": {
+  "--fh-space-1": {
     "$value": "0.125rem",
     "$type": "dimension",
     "tier": "primitives",
     "group": "space"
   },
-  "--fh-space-1": {
+  "--fh-space-2": {
     "$value": "calc(0.25rem * var(--fh-density))",
     "$type": "dimension",
     "tier": "config",
     "group": "space"
   },
-  "--fh-space-1-5": {
+  "--fh-space-3": {
     "$value": "calc(0.375rem * var(--fh-density))",
     "$type": "dimension",
     "tier": "config",
     "group": "space"
   },
-  "--fh-space-2": {
+  "--fh-space-4": {
     "$value": "calc(0.5rem * var(--fh-density))",
     "$type": "dimension",
     "tier": "config",
     "group": "space"
   },
-  "--fh-space-2-5": {
-    "$value": "calc(0.625rem * var(--fh-density))",
-    "$type": "dimension",
-    "tier": "config",
-    "group": "space"
-  },
-  "--fh-space-3": {
+  "--fh-space-5": {
     "$value": "calc(0.75rem * var(--fh-density))",
     "$type": "dimension",
     "tier": "config",
     "group": "space"
   },
-  "--fh-space-3-5": {
-    "$value": "calc(0.875rem * var(--fh-density))",
-    "$type": "dimension",
-    "tier": "config",
-    "group": "space"
-  },
-  "--fh-space-4": {
+  "--fh-space-6": {
     "$value": "calc(1rem * var(--fh-density))",
     "$type": "dimension",
     "tier": "config",
     "group": "space"
   },
-  "--fh-space-5": {
+  "--fh-space-7": {
     "$value": "calc(1.25rem * var(--fh-density))",
     "$type": "dimension",
     "tier": "config",
     "group": "space"
   },
-  "--fh-space-6": {
+  "--fh-space-8": {
     "$value": "calc(1.5rem * var(--fh-density))",
     "$type": "dimension",
     "tier": "config",
     "group": "space"
   },
-  "--fh-space-7": {
-    "$value": "calc(1.75rem * var(--fh-density))",
-    "$type": "dimension",
-    "tier": "config",
-    "group": "space"
-  },
-  "--fh-space-8": {
+  "--fh-space-9": {
     "$value": "calc(2rem * var(--fh-density))",
     "$type": "dimension",
     "tier": "config",
@@ -719,25 +695,25 @@ export const tokens = {
     "tier": "config",
     "group": "space"
   },
-  "--fh-space-12": {
+  "--fh-space-11": {
     "$value": "calc(3rem * var(--fh-density))",
     "$type": "dimension",
     "tier": "config",
     "group": "space"
   },
-  "--fh-space-16": {
+  "--fh-space-12": {
     "$value": "4rem",
     "$type": "dimension",
     "tier": "primitives",
     "group": "space"
   },
-  "--fh-space-20": {
+  "--fh-space-13": {
     "$value": "5rem",
     "$type": "dimension",
     "tier": "primitives",
     "group": "space"
   },
-  "--fh-space-24": {
+  "--fh-space-14": {
     "$value": "6rem",
     "$type": "dimension",
     "tier": "primitives",
@@ -2034,61 +2010,61 @@ export const tokens = {
     "group": "blueprint"
   },
   "--fh-gap-bound": {
-    "$value": "var(--fh-space-1)",
+    "$value": "var(--fh-space-2)",
     "$type": "dimension",
     "tier": "semantic",
     "group": "gap"
   },
   "--fh-gap-related": {
-    "$value": "var(--fh-space-2)",
+    "$value": "var(--fh-space-4)",
     "$type": "dimension",
     "tier": "semantic",
     "group": "gap"
   },
   "--fh-gap-grouped": {
-    "$value": "var(--fh-space-3)",
+    "$value": "var(--fh-space-5)",
     "$type": "dimension",
     "tier": "semantic",
     "group": "gap"
   },
   "--fh-gap-grouped-wide": {
-    "$value": "var(--fh-space-4)",
+    "$value": "var(--fh-space-6)",
     "$type": "dimension",
     "tier": "semantic",
     "group": "gap"
   },
   "--fh-gap-sectioned": {
-    "$value": "var(--fh-space-6)",
+    "$value": "var(--fh-space-8)",
     "$type": "dimension",
     "tier": "semantic",
     "group": "gap"
   },
   "--fh-gap-separated": {
-    "$value": "var(--fh-space-12)",
+    "$value": "var(--fh-space-11)",
     "$type": "dimension",
     "tier": "semantic",
     "group": "gap"
   },
   "--fh-inset-tight": {
-    "$value": "var(--fh-space-2)",
-    "$type": "dimension",
-    "tier": "semantic",
-    "group": "inset"
-  },
-  "--fh-inset-control": {
-    "$value": "var(--fh-space-3)",
-    "$type": "dimension",
-    "tier": "semantic",
-    "group": "inset"
-  },
-  "--fh-inset-tile": {
     "$value": "var(--fh-space-4)",
     "$type": "dimension",
     "tier": "semantic",
     "group": "inset"
   },
-  "--fh-inset-card": {
+  "--fh-inset-control": {
+    "$value": "var(--fh-space-5)",
+    "$type": "dimension",
+    "tier": "semantic",
+    "group": "inset"
+  },
+  "--fh-inset-tile": {
     "$value": "var(--fh-space-6)",
+    "$type": "dimension",
+    "tier": "semantic",
+    "group": "inset"
+  },
+  "--fh-inset-card": {
+    "$value": "var(--fh-space-8)",
     "$type": "dimension",
     "tier": "semantic",
     "group": "inset"
@@ -2214,13 +2190,13 @@ export const tokens = {
     "group": "card"
   },
   "--fh-card-content-pad": {
-    "$value": "var(--fh-space-4)",
+    "$value": "var(--fh-space-6)",
     "$type": "dimension",
     "tier": "config",
     "group": "card"
   },
   "--fh-card-content-inset": {
-    "$value": "var(--fh-space-3)",
+    "$value": "var(--fh-space-5)",
     "$type": "dimension",
     "tier": "config",
     "group": "card"
@@ -2310,7 +2286,7 @@ export const tokens = {
     "group": "cursor"
   },
   "--fh-row-pad": {
-    "$value": "var(--fh-space-5)",
+    "$value": "var(--fh-space-7)",
     "$type": "dimension",
     "tier": "config",
     "group": "row"

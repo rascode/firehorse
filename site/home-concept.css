@@ -85,14 +85,14 @@ body:has(.site-hc) .fh-main { padding: 0; margin: 0; }
      zero-height lower row, so the line stays put and "that ___." hangs below the box. */
   --fh-masthead-mark-size: var(--fh-heading-size);
   --fh-masthead-turn-row: 0;
-  padding-block-end: calc(var(--fh-space-1-5) + var(--fh-text-label) * 1.2);
+  padding-block-end: calc(var(--fh-space-3) + var(--fh-text-label) * 1.2);
 }
 
 /* Frost: Backdrop's frost line (BKD-2.1), from the top of the etch line to the bottom of the
    window. Its line is the etch's top, from the same numbers that place the marks: the row's
    foot, the legal row's space, the etch's 0.215em lift and its 2px. The logo sits above it. */
 .site-hc__frost {
-  --fh-backdrop-frost-from: calc(100vh - (50vh - 2.575rem) - (var(--fh-space-1-5) + var(--fh-text-label) * 1.2) - var(--fh-heading-size) * 0.215 - 2px);
+  --fh-backdrop-frost-from: calc(100vh - (50vh - 2.575rem) - (var(--fh-space-3) + var(--fh-text-label) * 1.2) - var(--fh-heading-size) * 0.215 - 2px);
 }
 .site-hc__marks { z-index: 1; }
 
@@ -112,7 +112,7 @@ body:has(.site-hc) .fh-main { padding: 0; margin: 0; }
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: var(--fh-space-2);
+  gap: var(--fh-space-4);
 }
 .site-hc__sections .fh-eyebrow-pill { margin: 0; text-decoration: none; }
 .site-hc__sections .fh-dot + .fh-eyebrow-pill__seg { flex: none; inline-size: calc(var(--_chars) * (1ch + 0.1em)); }
@@ -131,7 +131,7 @@ body:has(.site-hc) .fh-main { padding: 0; margin: 0; }
   --_c: var(--fh-color-accent);
   display: flex;
   align-items: center;
-  gap: var(--fh-space-2); /* the header's actions gap */
+  gap: var(--fh-space-4); /* the header's actions gap */
   position: absolute;
   z-index: 1;
   inset-inline-end: calc(max(var(--fh-page-margin), (100% - var(--fh-content-max)) / 2) + 5px);
@@ -141,14 +141,14 @@ body:has(.site-hc) .fh-main { padding: 0; margin: 0; }
   --fh-button-bg: var(--site-nav-fill);
   --fh-button-fg: var(--fh-color-text);
   --fh-button-border: var(--fh-color-etch, var(--fh-color-border-strong));
-  gap: var(--fh-space-2);
+  gap: var(--fh-space-4);
   color: var(--fh-color-text);
   /* Fully rounded, a grey etch (not the accent), the text a step up from the header's 11px. */
   border: var(--fh-border-thin) dashed var(--fh-color-etch, var(--fh-color-border-strong));
   border-radius: var(--fh-radius-pill, 999px);
   background-color: var(--site-nav-fill);
   backdrop-filter: blur(var(--fh-blur-chrome));
-  padding-inline: var(--fh-space-4);
+  padding-inline: var(--fh-space-6);
   font-size: 0.8rem;
 }
 /* A downward arrow in the theme colour, in place of the GitHub mark. */
@@ -166,11 +166,11 @@ body:has(.site-hc) .fh-main { padding: 0; margin: 0; }
   position: absolute;
   grid-area: 3 / 1 / 4 / 2; /* the lockup's lower row, under the logo */
   inset-inline-start: 0;
-  inset-block-start: var(--fh-space-5);
+  inset-block-start: var(--fh-space-7);
   display: grid;
   grid-template-columns: minmax(0, 1fr); /* the logo's width; only the chip runs past it */
   justify-items: start;
-  gap: var(--fh-space-4);
+  gap: var(--fh-space-6);
   inline-size: 100%;
 }
 .site-hc__meta {
@@ -387,7 +387,7 @@ body:has(.site-hc) .site-kc-launch .site-kc-face { inline-size: 2rem; }
 
 /* The lede: one line, tucked right under the logo, "The" starting under the f of "firehorse"
    (offset set by home-concept.js as --hc-lede-x), a down arrow after "workflows". */
-.site-hc__below { inset-block-start: var(--fh-space-2); }
+.site-hc__below { inset-block-start: var(--fh-space-4); }
 .site-hc__lede { padding-inline-start: var(--hc-lede-x, 0.6em); }
 
 /* —— Below the fold: "Build with" and the services flowing past ——
@@ -396,16 +396,16 @@ body:has(.site-hc) .site-kc-launch .site-kc-face { inline-size: 2rem; }
 .site-hc-svc {
   inline-size: 100vw;
   margin-inline: calc(50% - 50vw);
-  padding-block: var(--fh-space-16, 4rem) var(--fh-space-20, 5rem);
+  padding-block: var(--fh-space-12, 4rem) var(--fh-space-13, 5rem);
   padding-inline: max(var(--fh-page-margin), (100vw - var(--fh-content-max)) / 2);
 }
 .site-hc-svc__box {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
-  gap: clamp(var(--fh-space-6), 4vw, var(--fh-space-12));
+  gap: clamp(var(--fh-space-8), 4vw, var(--fh-space-11));
   padding-block: clamp(4.5rem, 9vw, 8rem);
-  padding-inline: clamp(var(--fh-space-6), 4vw, var(--fh-space-12));
+  padding-inline: clamp(var(--fh-space-8), 4vw, var(--fh-space-11));
   border: var(--fh-border-thin) dashed var(--fh-color-etch, var(--fh-color-border-strong));
   border-radius: var(--fh-radius-lg, 12px);
   background: light-dark(oklch(1 0 0 / 0.42), oklch(0.18 0 0 / 0.42));
@@ -442,7 +442,7 @@ body:has(.site-hc) .site-kc-launch .site-kc-face { inline-size: 2rem; }
   display: inline-flex;
   align-items: center;
   gap: 0.5em;
-  margin-inline-end: clamp(var(--fh-space-8), 4vw, var(--fh-space-16));
+  margin-inline-end: clamp(var(--fh-space-9), 4vw, var(--fh-space-12));
   white-space: nowrap;
   font-size: clamp(1.25rem, 0.9rem + 1.1vw, 1.875rem);
   font-weight: var(--fh-heading-weight);
@@ -455,11 +455,11 @@ body:has(.site-hc) .site-kc-launch .site-kc-face { inline-size: 2rem; }
 .site-hc-svc__item .fh-icon { --fh-icon-size: 0.9em; }
 .site-hc-svc__item.is-lit { color: var(--_lit); opacity: 1; filter: none; }
 @media (prefers-reduced-motion: reduce) {
-  .site-hc-svc__list { animation: none; flex-wrap: wrap; inline-size: auto; row-gap: var(--fh-space-4); }
+  .site-hc-svc__list { animation: none; flex-wrap: wrap; inline-size: auto; row-gap: var(--fh-space-6); }
   .site-hc-svc__item[aria-hidden] { display: none; }
 }
 @media (width < 48rem) {
-  .site-hc-svc__box { grid-template-columns: minmax(0, 1fr); padding-block: var(--fh-space-12); }
+  .site-hc-svc__box { grid-template-columns: minmax(0, 1fr); padding-block: var(--fh-space-11); }
 }
 
 /* —— Build with, revised: edge to edge, flush to the hero, half the height ——————————— */
@@ -470,7 +470,7 @@ body:has(.site-hc) .site-kc-launch .site-kc-face { inline-size: 2rem; }
   border-inline: 0;
   border-radius: 0;
 }
-.site-hc-svc__intro { display: grid; gap: var(--fh-space-1); }
+.site-hc-svc__intro { display: grid; gap: var(--fh-space-2); }
 .site-hc-svc__lead { font-size: var(--fh-text-lede, 1.125rem); letter-spacing: var(--fh-tracking-tight); }
 .site-hc-svc__sub { margin: 0; max-inline-size: 15rem; font-size: var(--fh-text-caption, 0.8125rem); line-height: 1.4; color: var(--fh-color-text-muted); }
 .site-hc-svc__item { font-size: clamp(1.0625rem, 0.85rem + 0.6vw, 1.375rem); cursor: pointer; border-radius: var(--fh-radius-sm); outline-offset: 6px; }
@@ -528,8 +528,8 @@ body:has(.site-hc) .site-kc-launch .site-kc-face { inline-size: 2rem; }
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--fh-space-3);
-  padding: var(--fh-space-3) var(--fh-space-4);
+  gap: var(--fh-space-5);
+  padding: var(--fh-space-5) var(--fh-space-6);
   border-block-end: var(--_etch);
 }
 .site-hc-svc__card-head .hc-c-title { color: var(--fh-color-text); font-weight: var(--fh-weight-bold, 700); }
@@ -540,16 +540,16 @@ body:has(.site-hc) .site-kc-launch .site-kc-face { inline-size: 2rem; }
   display: grid;
   align-content: start;
   justify-items: start;
-  gap: var(--fh-space-1-5, 0.375rem);
-  padding: var(--fh-space-4);
+  gap: var(--fh-space-3, 0.375rem);
+  padding: var(--fh-space-6);
   border-inline-end: var(--_etch-soft);
 }
-.site-hc-svc__card-cube { display: grid; place-items: center; inline-size: 2rem; aspect-ratio: 1; margin-block-end: var(--fh-space-1); border-radius: var(--fh-radius-md); background: var(--_b); color: var(--_on); font-size: 0.95rem; }
-.site-hc-svc__card-tile .hc-c-num { position: absolute; inset-block-start: calc(var(--fh-space-4) + 0.55rem); inset-inline-end: 2.4rem; line-height: 1; }
-.site-hc-svc__card-tile .hc-c-go { position: absolute; inset-block-start: var(--fh-space-4); inset-inline-end: var(--fh-space-4); color: var(--_b); }
+.site-hc-svc__card-cube { display: grid; place-items: center; inline-size: 2rem; aspect-ratio: 1; margin-block-end: var(--fh-space-2); border-radius: var(--fh-radius-md); background: var(--_b); color: var(--_on); font-size: 0.95rem; }
+.site-hc-svc__card-tile .hc-c-num { position: absolute; inset-block-start: calc(var(--fh-space-6) + 0.55rem); inset-inline-end: 2.4rem; line-height: 1; }
+.site-hc-svc__card-tile .hc-c-go { position: absolute; inset-block-start: var(--fh-space-6); inset-inline-end: var(--fh-space-6); color: var(--_b); }
 .site-hc-svc__card-tile b { font-size: var(--fh-text-lede, 1.125rem); font-weight: var(--fh-heading-weight); letter-spacing: var(--fh-tracking-tight); line-height: 1.1; color: var(--fh-color-text); }
 .site-hc-svc__card-tile small { font-size: var(--fh-text-caption, 0.75rem); color: var(--fh-color-text-muted); }
-.site-hc-svc__card-prompt { display: grid; grid-template-rows: auto 1fr; gap: var(--fh-space-1-5, 0.375rem); padding: var(--fh-space-3) var(--fh-space-4) var(--fh-space-4); min-inline-size: 0; }
+.site-hc-svc__card-prompt { display: grid; grid-template-rows: auto 1fr; gap: var(--fh-space-3, 0.375rem); padding: var(--fh-space-5) var(--fh-space-6) var(--fh-space-6); min-inline-size: 0; }
 .site-hc-svc__card textarea {
   display: block;
   inline-size: 100%;
@@ -573,9 +573,9 @@ body:has(.site-hc) .site-kc-launch .site-kc-face { inline-size: 2rem; }
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--fh-space-2);
+  gap: var(--fh-space-4);
   min-block-size: 2.75rem;
-  padding: 0 var(--fh-space-4);
+  padding: 0 var(--fh-space-6);
   border: 0;
   background: none;
   font-family: var(--fh-font-mono);
@@ -627,7 +627,7 @@ body:has(.site-hc) .site-kc-launch .site-kc-face { inline-size: 2rem; }
    One row, top left. Docs opens a tile menu (the agent picker's card language: dashed etch
    cells, tone cubes, numbers, arrows). Once the page scrolls, a copy docks top centre as the
    global nav (home-concept.js). */
-.site-hc-nav { flex-direction: row; align-items: center; gap: var(--fh-space-2); }
+.site-hc-nav { flex-direction: row; align-items: center; gap: var(--fh-space-4); }
 .site-hc-nav__links { display: flex; align-items: center; }
 /* The links are Nav links (NAV-1.1); the page keeps their entrance and their glide below. */
 @media (prefers-reduced-motion: no-preference) {
@@ -651,7 +651,7 @@ body:has(.site-hc) .site-kc-launch .site-kc-face { inline-size: 2rem; }
 .site-hc-nav--dock {
   position: fixed;
   z-index: 60;
-  inset-block-start: var(--fh-space-3);
+  inset-block-start: var(--fh-space-5);
   inset-inline-start: 50%;
   display: flex;
   padding: 0.3125rem;
@@ -723,7 +723,7 @@ body:has(.site-hc) .site-kc-launch .site-kc-face { inline-size: 2rem; }
   inset-inline-end: var(--_col);
   inline-size: auto;
   max-inline-size: none;
-  margin: var(--fh-space-2) 0 0;
+  margin: var(--fh-space-4) 0 0;
   max-block-size: calc(100dvh - 6rem);
   overflow-y: auto;
 }
@@ -939,7 +939,7 @@ body:has(.site-hc) .site-kc-launch .site-kc-face { inline-size: 2rem; }
   letter-spacing: var(--fh-tracking-wordmark, -0.05em);
   line-height: 1;
 }
-.site-hc-svc__intro { gap: var(--fh-space-2); }
+.site-hc-svc__intro { gap: var(--fh-space-4); }
 .site-hc-svc__sub { font-size: 0.9375rem; max-inline-size: 10rem; line-height: 1.4; }
 /* "_build with": the logo as it sits in the top bar once you've scrolled (78% of the hero
    logo), lowercase, with the accent underscore */
@@ -1048,7 +1048,7 @@ body:has(.site-hc) .site-kc-launch .site-kc-face { inline-size: 2rem; }
 .site-hc-ps__card {
   display: grid;
   align-content: start;
-  gap: var(--fh-space-5);
+  gap: var(--fh-space-7);
   padding-block: clamp(3rem, 6vw, 5.5rem);
   border-block: var(--_etch);
   background: light-dark(oklch(1 0 0 / 0.42), oklch(0.18 0 0 / 0.42));
@@ -1059,7 +1059,7 @@ body:has(.site-hc) .site-kc-launch .site-kc-face { inline-size: 2rem; }
 .site-hc-ps__card--solution { padding-inline: clamp(1.5rem, 4vw, 3.5rem) var(--_edge); border-inline-start: var(--_etch); text-align: end; justify-items: end; }
 .site-hc-ps__eyebrow {
   display: flex;
-  gap: var(--fh-space-3);
+  gap: var(--fh-space-5);
   margin: 0;
   font-family: var(--fh-font-mono);
   font-size: var(--fh-text-label);
@@ -1092,7 +1092,7 @@ body:has(.site-hc) .site-kc-launch .site-kc-face { inline-size: 2rem; }
 .site-hc-ps__rows {
   display: grid;
   inline-size: min(100%, 34rem);
-  margin: var(--fh-space-2) 0 0;
+  margin: var(--fh-space-4) 0 0;
   padding: 0;
   list-style: none;
   border-block-start: var(--_etch-soft);
@@ -1100,9 +1100,9 @@ body:has(.site-hc) .site-kc-launch .site-kc-face { inline-size: 2rem; }
 .site-hc-ps__rows li {
   display: grid;
   grid-template-columns: 7.5rem minmax(0, 1fr);
-  gap: var(--fh-space-4);
+  gap: var(--fh-space-6);
   align-items: baseline;
-  padding-block: var(--fh-space-3);
+  padding-block: var(--fh-space-5);
   border-block-end: var(--_etch-soft);
 }
 .site-hc-ps__card--solution .site-hc-ps__rows li { grid-template-columns: minmax(0, 1fr) 7.5rem; }
@@ -1139,7 +1139,7 @@ body:has(.site-hc) .site-kc-launch .site-kc-face { inline-size: 2rem; }
 .site-hc-ps__card--solution {
   display: flex;
   flex-direction: column;
-  gap: var(--fh-space-5);
+  gap: var(--fh-space-7);
   block-size: calc(100vh - var(--_gap) * 2);
   min-block-size: 32rem;
   box-sizing: border-box;
@@ -1243,7 +1243,7 @@ body:has(.site-hc) .site-kc-launch .site-kc-face { inline-size: 2rem; }
   -webkit-backdrop-filter: blur(14px) saturate(1.15);
   backdrop-filter: blur(14px) saturate(1.15);
 }
-.site-hc-cfg__panel .site-open__body { display: grid; gap: var(--fh-space-4); margin: 0; }
+.site-hc-cfg__panel .site-open__body { display: grid; gap: var(--fh-space-6); margin: 0; }
 .site-hc-cfg__panel .site-open__display--quote em { font-style: normal; color: var(--fh-color-accent); }
 .site-hc-cfg__blurb {
   max-inline-size: 44rem;
@@ -1357,9 +1357,9 @@ body:has(.site-hc) .site-kc-launch .site-kc-face { inline-size: 2rem; }
   display: grid;
   grid-template-columns: 3.25rem minmax(0, 1fr);
   align-items: center;
-  gap: var(--fh-space-3);
+  gap: var(--fh-space-5);
   inline-size: 100%;
-  padding: var(--fh-space-2-5, 0.625rem) var(--fh-space-4);
+  padding: var(--fh-space-4) var(--fh-space-6);
   border: 0;
   background: none;
   color: inherit;
@@ -1481,7 +1481,7 @@ body:has(.site-hc) .site-kc-launch .site-kc-face { inline-size: 2rem; }
 /* The picker's photo grid and the effect switch */
 .site-hc__bgs-label {
   margin: 0;
-  padding: var(--fh-space-3) 0 var(--fh-space-2);
+  padding: var(--fh-space-5) 0 var(--fh-space-4);
   font: 800 var(--fh-text-label) / 1.2 var(--fh-font-mono);
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -1537,8 +1537,8 @@ body:has(.site-hc) .site-kc-launch .site-kc-face { inline-size: 2rem; }
   display: grid;
   grid-template-columns: minmax(0, 1fr) 7.5rem;
   align-items: center;
-  gap: var(--fh-space-3);
-  padding: 0 0 var(--fh-space-3);
+  gap: var(--fh-space-5);
+  padding: 0 0 var(--fh-space-5);
 }
 .site-hc__bgs-amt input { inline-size: 100%; margin: 0; accent-color: var(--fh-color-accent); cursor: pointer; }
 .site-hc__bgs-amt output { font-variant-numeric: tabular-nums; }
@@ -1547,7 +1547,7 @@ body:has(.site-hc) .site-kc-launch .site-kc-face { inline-size: 2rem; }
 /* Drift styles: free and Pro (site/drift.js holds the library; tier is data there). */
 .site-hc__bgs ul.site-hc__bgs-drifts {
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--fh-space-1-5, 0.375rem);
+  gap: var(--fh-space-3, 0.375rem);
 }
 .site-hc__bgs .site-hc__bgs-drifts li + li { border: 0; }
 .site-hc__bgs .site-hc__bgs-drifts button {
@@ -1646,10 +1646,10 @@ body:has(.site-hc) .site-kc-launch .site-kc-face { inline-size: 2rem; }
   inline-size: max-content;
   max-inline-size: none;
 }
-:root:not(.fh-js) .site-hc__announce { inset-block: auto calc(100% + var(--fh-space-4)); }
+:root:not(.fh-js) .site-hc__announce { inset-block: auto calc(100% + var(--fh-space-6)); }
 
 /* The announcement banner (EMP-1.2) holds the top of the window; the page's chrome sits below it. */
 .site-hc__banner { position: fixed; inset: 0 0 auto; z-index: 60; }
-:root:root:has(.site-hc__banner) { --site-hc-banner: calc(var(--fh-banner-height, var(--fh-control-height)) + 2 * (var(--fh-item-frame) + var(--fh-border-thin))); --site-chrome-top: calc(var(--site-hc-banner) + var(--fh-space-4)); }
+:root:root:has(.site-hc__banner) { --site-hc-banner: calc(var(--fh-banner-height, var(--fh-control-height)) + 2 * (var(--fh-item-frame) + var(--fh-border-thin))); --site-chrome-top: calc(var(--site-hc-banner) + var(--fh-space-6)); }
 /* The art moves down with the hero, so its lines stay on the hero's. */
 :root:has(.site-hc__banner) :is(.site-hc__art, .site-backdrop) { translate: 0 var(--site-hc-banner); }

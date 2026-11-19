@@ -22,11 +22,11 @@
 @layer fh.layout {
   .fh-cols {
     --fh-cols: 12;
-    --fh-cols-gutter: var(--fh-space-6);
+    --fh-cols-gutter: var(--fh-space-8);
     display: grid;
     grid-template-columns: repeat(var(--fh-cols, 12), minmax(0, 1fr));
-    column-gap: var(--fh-cols-gutter, var(--fh-space-6));
-    row-gap: var(--fh-gap, var(--fh-space-8));
+    column-gap: var(--fh-cols-gutter, var(--fh-space-8));
+    row-gap: var(--fh-gap, var(--fh-space-9));
     align-items: start;
     container: fh-cols / inline-size;
 
@@ -44,7 +44,7 @@
 
   .fh-cols > .fh-cols[data-subgrid] {
     grid-template-columns: subgrid;
-    column-gap: var(--fh-cols-gutter, var(--fh-space-6));
+    column-gap: var(--fh-cols-gutter, var(--fh-space-8));
   }
 
   @container fh-cols (inline-size >= 48rem) {

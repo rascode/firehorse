@@ -204,17 +204,17 @@
    * dense section tightens every relationship together. */
   :root,
   [data-fh-density] {
-    --fh-gap-bound: var(--fh-space-1);
-    --fh-gap-related: var(--fh-space-2);
-    --fh-gap-grouped: var(--fh-space-3);
-    --fh-gap-grouped-wide: var(--fh-space-4);
-    --fh-gap-sectioned: var(--fh-space-6);
-    --fh-gap-separated: var(--fh-space-12);
+    --fh-gap-bound: var(--fh-space-2);
+    --fh-gap-related: var(--fh-space-4);
+    --fh-gap-grouped: var(--fh-space-5);
+    --fh-gap-grouped-wide: var(--fh-space-6);
+    --fh-gap-sectioned: var(--fh-space-8);
+    --fh-gap-separated: var(--fh-space-11);
 
-    --fh-inset-tight: var(--fh-space-2);
-    --fh-inset-control: var(--fh-space-3);
-    --fh-inset-tile: var(--fh-space-4);
-    --fh-inset-card: var(--fh-space-6);
+    --fh-inset-tight: var(--fh-space-4);
+    --fh-inset-control: var(--fh-space-5);
+    --fh-inset-tile: var(--fh-space-6);
+    --fh-inset-card: var(--fh-space-8);
     --fh-inset-page: var(--fh-page-margin);
 
     /* Items: every menu item, select option, picker option and segmented

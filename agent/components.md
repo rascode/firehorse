@@ -151,28 +151,24 @@ Inter, Geist Mono and Caveat in the Rascode theme; system stacks in core. Fluid 
 
 ### SPC · Space
 
-Every step of the space scale. Every inset, gap and margin in Firehorse reads one of these, or a size, density or spacer token built on them: never a raw length.
+Fourteen steps, numbered in order: --fh-space-1 is the smallest (2px), --fh-space-14 the largest (96px). A hairline is --fh-border-thin, not a space. Every inset, gap and margin in Firehorse reads one of these, or a size, density or spacer token built on them: never a raw length.
 
 ```html
 <div class="fh-space-scale" data-tone="lime" data-fh="SPC">
-  <div><span>--fh-space-px</span><span>1px</span><i style="--s: var(--fh-space-px)"></i></div>
-  <div><span>--fh-space-0-5</span><span>2px</span><i style="--s: var(--fh-space-0-5)"></i></div>
-  <div><span>--fh-space-1</span><span>4px</span><i style="--s: var(--fh-space-1)"></i></div>
-  <div><span>--fh-space-1-5</span><span>6px</span><i style="--s: var(--fh-space-1-5)"></i></div>
-  <div><span>--fh-space-2</span><span>8px</span><i style="--s: var(--fh-space-2)"></i></div>
-  <div><span>--fh-space-2-5</span><span>10px</span><i style="--s: var(--fh-space-2-5)"></i></div>
-  <div><span>--fh-space-3</span><span>12px</span><i style="--s: var(--fh-space-3)"></i></div>
-  <div><span>--fh-space-3-5</span><span>14px</span><i style="--s: var(--fh-space-3-5)"></i></div>
-  <div><span>--fh-space-4</span><span>16px</span><i style="--s: var(--fh-space-4)"></i></div>
-  <div><span>--fh-space-5</span><span>20px</span><i style="--s: var(--fh-space-5)"></i></div>
-  <div><span>--fh-space-6</span><span>24px</span><i style="--s: var(--fh-space-6)"></i></div>
-  <div><span>--fh-space-7</span><span>28px</span><i style="--s: var(--fh-space-7)"></i></div>
-  <div><span>--fh-space-8</span><span>32px</span><i style="--s: var(--fh-space-8)"></i></div>
+  <div><span>--fh-space-1</span><span>2px</span><i style="--s: var(--fh-space-1)"></i></div>
+  <div><span>--fh-space-2</span><span>4px</span><i style="--s: var(--fh-space-2)"></i></div>
+  <div><span>--fh-space-3</span><span>6px</span><i style="--s: var(--fh-space-3)"></i></div>
+  <div><span>--fh-space-4</span><span>8px</span><i style="--s: var(--fh-space-4)"></i></div>
+  <div><span>--fh-space-5</span><span>12px</span><i style="--s: var(--fh-space-5)"></i></div>
+  <div><span>--fh-space-6</span><span>16px</span><i style="--s: var(--fh-space-6)"></i></div>
+  <div><span>--fh-space-7</span><span>20px</span><i style="--s: var(--fh-space-7)"></i></div>
+  <div><span>--fh-space-8</span><span>24px</span><i style="--s: var(--fh-space-8)"></i></div>
+  <div><span>--fh-space-9</span><span>32px</span><i style="--s: var(--fh-space-9)"></i></div>
   <div><span>--fh-space-10</span><span>40px</span><i style="--s: var(--fh-space-10)"></i></div>
-  <div><span>--fh-space-12</span><span>48px</span><i style="--s: var(--fh-space-12)"></i></div>
-  <div><span>--fh-space-16</span><span>64px</span><i style="--s: var(--fh-space-16)"></i></div>
-  <div><span>--fh-space-20</span><span>80px</span><i style="--s: var(--fh-space-20)"></i></div>
-  <div><span>--fh-space-24</span><span>96px</span><i style="--s: var(--fh-space-24)"></i></div>
+  <div><span>--fh-space-11</span><span>48px</span><i style="--s: var(--fh-space-11)"></i></div>
+  <div><span>--fh-space-12</span><span>64px</span><i style="--s: var(--fh-space-12)"></i></div>
+  <div><span>--fh-space-13</span><span>80px</span><i style="--s: var(--fh-space-13)"></i></div>
+  <div><span>--fh-space-14</span><span>96px</span><i style="--s: var(--fh-space-14)"></i></div>
   <div><span>--fh-section-space</span><span>fluid</span><i style="--s: var(--fh-section-space)"></i></div>
 </div>
 ```
@@ -195,7 +191,7 @@ Every step of the space scale. Every inset, gap and margin in Firehorse reads on
 Drop shadows are a theme setting, data-fh-shadow (or "shadow" in a theme's config): none, hint (the default: no shadow on panels, bars, cards and rows, a barely visible one under menus and overlays), soft or full. A style that asks for a shadow keeps it, like the convex button (data-fh-button="convex"): bends out at rest, the shadow inverts on hover, it sinks on press.
 
 ```html
-<div class="fh-cluster" style="--fh-gap: var(--fh-space-6)">
+<div class="fh-cluster" style="--fh-gap: var(--fh-space-8)">
   <a class="fh-button" href="#foundations" data-fh="BTN">Rest</a>
   <span class="fh-button" style="box-shadow: var(--fh-shadow-convex-hover)" data-fh="BTN">Hover</span>
   <span class="fh-button" style="translate: 0 2px; box-shadow: var(--fh-shadow-convex-active)" data-fh="BTN">Press</span>
@@ -743,7 +739,7 @@ The head of a page or app. The header is a glass panel with a large caption: num
   <div id="mst-32-dt" popover class="fh-menu" aria-label="Today" style="position-anchor: --mst-32-dt" data-fh="MST-3.2"><dl class="fh-kv fh-kv--single" data-fh="TBL" data-fh-slot="body"><div><dt>Day</dt><dd>318</dd></div><div><dt>Days left in 2026</dt><dd>47</dd></div></dl></div>
   <div id="mst-32-cy" popover class="fh-menu" aria-label="Cycle" style="position-anchor: --mst-32-cy" data-fh="MST-3.2"><dl class="fh-kv fh-kv--single" data-fh="TBL" data-fh-slot="body"><div><dt>House</dt><dd>4</dd></div><div><dt>Vibration</dt><dd>8</dd></div><div><dt>Age number</dt><dd>4</dd></div><div><dt>Chapter 3</dt><dd>Saturn</dd></div><div><dt>Days left</dt><dd>112</dd></div></dl><div class="fh-menu__foot"><a class="fh-link" href="#l-masthead" data-fh="ACT-2.1" data-fh-slot="link">Open year</a><a class="fh-link" href="#l-masthead" data-fh="ACT-2.1" data-fh-slot="link">Open cycle</a></div></div>
   <div id="mst-32-prf" popover class="fh-menu fh-profile-menu" role="menu" aria-label="Account" style="position-anchor: --mst-32-prf" data-fh="MST-3.2"><div class="fh-profile-menu__card" data-tone="sky"><span class="fh-avatar fh-avatar--circle" data-tone="sky" data-fh="AVT" data-fh-slot="media">JR</span><span class="fh-profile-menu__id"><b>Justin Rascoe</b><small>justin@rascode.dev</small></span></div></div>
-  <div style="position: relative; overflow: hidden; contain: paint; padding: var(--fh-space-6); border-radius: var(--fh-radius-lg)">
+  <div style="position: relative; overflow: hidden; contain: paint; padding: var(--fh-space-8); border-radius: var(--fh-radius-lg)">
     <div class="fh-backdrop" data-fh-backdrop="blueprint" aria-hidden="true" style="position: absolute; inset: 0" data-fh="MST-3.2"></div>
     <header class="fh-masthead fh-masthead--app" style="position: relative; z-index: 1" data-fh="MST-3.2">
       <div class="fh-masthead__lead" data-tone="sky"><span class="fh-sidebar__cube" data-tone="sky" data-fh-slot="media"><i class="fh-icon fh-icon--sun" aria-hidden="true"></i></span><span class="fh-masthead__title" data-fh-slot="title">Today</span></div>
@@ -788,7 +784,7 @@ The head of a page or app. The header is a glass panel with a large caption: num
 
 <!-- MST-4.1 · App bar layouts › Centered -->
 <div class="fh-stack fh-stack--lg">
-  <div style="position: relative; overflow: hidden; contain: paint; padding: var(--fh-space-6); border-radius: var(--fh-radius-lg)">
+  <div style="position: relative; overflow: hidden; contain: paint; padding: var(--fh-space-8); border-radius: var(--fh-radius-lg)">
     <div class="fh-backdrop" data-fh-backdrop="blueprint" aria-hidden="true" style="position: absolute; inset: 0" data-fh="MST-4.1"></div>
     <div class="fh-cluster" style="position: relative; z-index: 1; align-items: start; gap: var(--fh-gap-grouped); flex-wrap: wrap">
     <nav class="fh-sidebar" aria-label="Helm" style="inline-size: 12rem; flex: none; min-block-size: 0; grid-template-rows: auto; margin: 0">
@@ -831,7 +827,7 @@ The head of a page or app. The header is a glass panel with a large caption: num
 
 <!-- MST-4.2 · App bar layouts › Inline readout -->
 <div class="fh-stack fh-stack--lg">
-  <div style="position: relative; overflow: hidden; contain: paint; padding: var(--fh-space-6); border-radius: var(--fh-radius-lg)">
+  <div style="position: relative; overflow: hidden; contain: paint; padding: var(--fh-space-8); border-radius: var(--fh-radius-lg)">
     <div class="fh-backdrop" data-fh-backdrop="blueprint" aria-hidden="true" style="position: absolute; inset: 0" data-fh="MST-4.2"></div>
     <div class="fh-cluster" style="position: relative; z-index: 1; align-items: start; gap: var(--fh-gap-grouped); flex-wrap: wrap">
     <nav class="fh-sidebar" aria-label="Helm" style="inline-size: 12rem; flex: none; min-block-size: 0; grid-template-rows: auto; margin: 0">
@@ -874,7 +870,7 @@ The head of a page or app. The header is a glass panel with a large caption: num
 
 <!-- MST-4.3 · App bar layouts › Tiles -->
 <div class="fh-stack fh-stack--lg">
-  <div style="position: relative; overflow: hidden; contain: paint; padding: var(--fh-space-6); border-radius: var(--fh-radius-lg)">
+  <div style="position: relative; overflow: hidden; contain: paint; padding: var(--fh-space-8); border-radius: var(--fh-radius-lg)">
     <div class="fh-backdrop" data-fh-backdrop="blueprint" aria-hidden="true" style="position: absolute; inset: 0" data-fh="MST-4.3"></div>
     <div class="fh-cluster" style="position: relative; z-index: 1; align-items: start; gap: var(--fh-gap-grouped); flex-wrap: wrap">
     <nav class="fh-sidebar" aria-label="Helm" style="inline-size: 12rem; flex: none; min-block-size: 0; grid-template-rows: auto; margin: 0">
@@ -917,7 +913,7 @@ The head of a page or app. The header is a glass panel with a large caption: num
 
 <!-- MST-4.4 · App bar layouts › Crumbs -->
 <div class="fh-stack fh-stack--lg">
-  <div style="position: relative; overflow: hidden; contain: paint; padding: var(--fh-space-6); border-radius: var(--fh-radius-lg)">
+  <div style="position: relative; overflow: hidden; contain: paint; padding: var(--fh-space-8); border-radius: var(--fh-radius-lg)">
     <div class="fh-backdrop" data-fh-backdrop="blueprint" aria-hidden="true" style="position: absolute; inset: 0" data-fh="MST-4.4"></div>
     <div class="fh-cluster" style="position: relative; z-index: 1; align-items: start; gap: var(--fh-gap-grouped); flex-wrap: wrap">
     <nav class="fh-sidebar" aria-label="Helm" style="inline-size: 12rem; flex: none; min-block-size: 0; grid-template-rows: auto; margin: 0; padding-block-end: 0">
@@ -970,16 +966,16 @@ A quiet abstract picture behind a whole page or app: soft tone fields under the 
 <div class="fh-backdrop" aria-hidden="true" style="position: absolute" data-fh="BKD-1.1"></div>
 
 <!-- BKD-1.2 · Backdrop › Frost slider -->
-<label class="fh-field" style="position: relative; z-index: 1; max-inline-size: 16rem; margin-block-end: var(--fh-space-4)" data-fh="BKD-1.2"><span class="fh-field__label" data-fh-slot="label">Frost</span><input class="fh-range" type="range" min="0" max="100" value="60" data-fh-frost-select data-fh="UPL" data-fh-slot="fields"></label>
+<label class="fh-field" style="position: relative; z-index: 1; max-inline-size: 16rem; margin-block-end: var(--fh-space-6)" data-fh="BKD-1.2"><span class="fh-field__label" data-fh-slot="label">Frost</span><input class="fh-range" type="range" min="0" max="100" value="60" data-fh-frost-select data-fh="UPL" data-fh-slot="fields"></label>
 
 <!-- BKD-2.1 · Frost › Frost line -->
-<div style="position: relative; overflow: hidden; contain: paint; min-block-size: 16rem; margin-block-start: var(--fh-space-6); border-radius: var(--fh-radius-sm); border: var(--fh-border-thin) var(--fh-card-border-style, dashed) var(--fh-color-etch)">
+<div style="position: relative; overflow: hidden; contain: paint; min-block-size: 16rem; margin-block-start: var(--fh-space-8); border-radius: var(--fh-radius-sm); border: var(--fh-border-thin) var(--fh-card-border-style, dashed) var(--fh-color-etch)">
   <div style="position: absolute; inset: 0; background-color: var(--fh-color-text); mask: url(/img/backdrop/firehorse-horse.webp) center 30% / cover no-repeat" aria-hidden="true"></div>
   <div class="fh-backdrop fh-backdrop--frost" style="--fh-backdrop-frost-from: 55%" aria-hidden="true" data-fh="BKD-2.1"></div>
 </div>
 
 <!-- BKD-3.1 · Blueprint › Blueprint -->
-<div class="fh-grid" data-cols="2" style="--fh-grid-min: 10rem; --fh-gap: var(--fh-space-4); position: relative; z-index: 1; margin-block-start: var(--fh-space-6)">
+<div class="fh-grid" data-cols="2" style="--fh-grid-min: 10rem; --fh-gap: var(--fh-space-6); position: relative; z-index: 1; margin-block-start: var(--fh-space-8)">
   <div data-fh-scheme="light" style="position: relative; overflow: hidden; contain: paint; min-block-size: 11rem; border-radius: var(--fh-radius-sm); border: var(--fh-border-thin) var(--fh-card-border-style, dashed) var(--fh-color-etch)">
     <div class="fh-backdrop" data-fh-backdrop="blueprint" style="position: absolute" aria-hidden="true" data-fh="BKD-3.1"></div>
   </div>
@@ -989,7 +985,7 @@ A quiet abstract picture behind a whole page or app: soft tone fields under the 
 </div>
 
 <!-- BKD-4.1 · Chooser › Background chooser -->
-<ul class="fh-tiles fh-tiles--options" aria-label="Backdrop" style="position: relative; z-index: 1; max-inline-size: 40rem; margin-block-start: var(--fh-space-6)" data-fh="BKD-4.1">
+<ul class="fh-tiles fh-tiles--options" aria-label="Backdrop" style="position: relative; z-index: 1; max-inline-size: 40rem; margin-block-start: var(--fh-space-8)" data-fh="BKD-4.1">
   <li><button class="fh-tile fh-tile--option" type="button" data-fh-backdrop-select data-backdrop="default" aria-pressed="true" data-fh="TIL" data-fh-slot="items"><span class="fh-tile__media" style="background-color: var(--fh-color-canvas); background-image: radial-gradient(42% 48% at 16% 22%, color-mix(in oklab, var(--fh-tone-violet) 22%, transparent), transparent 72%), radial-gradient(38% 42% at 82% 78%, color-mix(in oklab, var(--fh-tone-teal) 16%, transparent), transparent 72%)" data-fh-slot="media"></span><b class="fh-tile__title" data-fh-slot="title">Default</b><span class="fh-tile__note" data-fh-slot="note">Tone · etched art</span><i class="fh-icon fh-icon--check fh-tile__go" aria-hidden="true" data-fh-slot="link"></i></button></li>
   <li><button class="fh-tile fh-tile--option" type="button" data-fh-backdrop-select data-backdrop="blueprint" aria-pressed="false" data-fh="TIL" data-fh-slot="items"><span class="fh-tile__media" style="background-color: light-dark(color-mix(in oklab, var(--fh-color-canvas) 94%, var(--fh-tone-sky)), color-mix(in oklab, var(--fh-color-canvas) 72%, var(--fh-tone-sky))); background-image: linear-gradient(light-dark(color-mix(in oklab, var(--fh-tone-sky) 26%, transparent), var(--fh-color-etch)) 1px, transparent 1px), linear-gradient(90deg, light-dark(color-mix(in oklab, var(--fh-tone-sky) 26%, transparent), var(--fh-color-etch)) 1px, transparent 1px); background-size: 16px 16px" data-fh-slot="media"></span><b class="fh-tile__title" data-fh-slot="title">Blueprint</b><span class="fh-tile__note" data-fh-slot="note">Grid · drafting sheet</span><i class="fh-icon fh-icon--check fh-tile__go" aria-hidden="true" data-fh-slot="link"></i></button></li>
   <li><button class="fh-tile fh-tile--option" type="button" data-fh-backdrop-select data-backdrop="image" data-image="/img/backdrop/hv-hat-thumb.webp" aria-pressed="false" data-fh="TIL" data-fh-slot="items"><span class="fh-tile__media" data-fh-slot="media"><img src="/img/backdrop/hv-hat-thumb.webp" alt loading="lazy"></span><b class="fh-tile__title" data-fh-slot="title">Photo</b><span class="fh-tile__note" data-fh-slot="note">Image · still</span><i class="fh-icon fh-icon--check fh-tile__go" aria-hidden="true" data-fh-slot="link"></i></button></li>
@@ -1873,7 +1869,7 @@ Each tier is a card in the new look: an Icon cube in its tone, a numbered name a
 ### FEA · Features
 
 ```html
-<div class="fh-grid" data-cols="2" style="--fh-grid-min: 12rem; --fh-gap: var(--fh-space-8)">
+<div class="fh-grid" data-cols="2" style="--fh-grid-min: 12rem; --fh-gap: var(--fh-space-9)">
   <div class="fh-feature" data-tone="teal" data-fh="FEA"><span class="fh-feature__icon" data-fh-slot="icon">CQ</span><h3>Container queries</h3><p>Every slot is a query container.</p></div>
   <div class="fh-feature" data-tone="amber" data-fh="FEA"><span class="fh-feature__icon" data-fh-slot="icon">L8</span><h3>Eight layers</h3><p>Override without !important.</p></div>
   <div class="fh-feature" data-tone="fuchsia" data-fh="FEA"><span class="fh-feature__icon" data-fh-slot="icon">◐</span><h3>Two schemes</h3><p>light-dark() on every role.</p></div>
@@ -1977,7 +1973,7 @@ Pagination, a wizard stepper, search and a side nav. Nav links are a site's top 
   <div class="fh-sidenav__area" data-open="true">
     <div class="fh-sidenav__area-head">
       <a href="#c-nav" class="fh-sidenav__row" data-contains-active="true">
-        <span class="fh-cluster" style="--fh-gap: var(--fh-space-2)"><i class="fh-icon fh-icon--database" aria-hidden="true"></i><span class="fh-sidenav__label" data-fh-slot="label">Schemas</span></span>
+        <span class="fh-cluster" style="--fh-gap: var(--fh-space-4)"><i class="fh-icon fh-icon--database" aria-hidden="true"></i><span class="fh-sidenav__label" data-fh-slot="label">Schemas</span></span>
         <span class="fh-badge fh-sidenav__badge" data-tone="rose" data-alert="true" data-fh="CLS-1">3</span>
       </a>
       <button type="button" class="fh-sidenav__chevron" aria-expanded="true" aria-controls="demo-schemas" aria-label="Collapse Schemas"><i class="fh-icon fh-icon--chevron-right" aria-hidden="true"></i></button>
@@ -1990,7 +1986,7 @@ Pagination, a wizard stepper, search and a side nav. Nav links are a site's top 
   <div class="fh-sidenav__area" data-open="false">
     <div class="fh-sidenav__area-head">
       <a href="#c-nav" class="fh-sidenav__row">
-        <span class="fh-cluster" style="--fh-gap: var(--fh-space-2)"><i class="fh-icon fh-icon--store" aria-hidden="true"></i><span class="fh-sidenav__label" data-fh-slot="label">Store</span></span>
+        <span class="fh-cluster" style="--fh-gap: var(--fh-space-4)"><i class="fh-icon fh-icon--store" aria-hidden="true"></i><span class="fh-sidenav__label" data-fh-slot="label">Store</span></span>
       </a>
       <button type="button" class="fh-sidenav__chevron" aria-expanded="false" aria-controls="demo-store" aria-label="Expand Store"><i class="fh-icon fh-icon--chevron-right" aria-hidden="true"></i></button>
     </div>
@@ -2208,7 +2204,7 @@ Native `<details>` with a shared `name`, so only one stays open. The height anim
 Native `<dialog>` and popovers, with enter and exit animations from `@starting-style`. A toast is neutral, success or danger: a title, an optional muted description, and an optional action that is the text link.
 
 ```html
-<div class="fh-cluster" style="--fh-gap: var(--fh-space-4)">
+<div class="fh-cluster" style="--fh-gap: var(--fh-space-6)">
   <button class="fh-button" type="button" data-open-dialog="demo-dialog" data-fh="BTN">Open dialog</button>
   <button class="fh-button fh-button--etched" type="button" popovertarget="demo-menu" style="anchor-name: --demo-menu" data-fh="BTN-2.1">Open menu</button>
   <button class="fh-button fh-button--ghost" type="button" data-toast="Saved. We'll be in touch within a day." data-fh="BTN-2.2">Show toast</button>
@@ -2769,7 +2765,7 @@ Real radios and checkboxes under the styling, so they submit with the form and w
 A dropzone over a real file input, a styled range, a tag field, and a dialog that slides in as a side sheet.
 
 ```html
-<div class="fh-grid" data-cols="2" style="--fh-grid-min: 17rem; --fh-gap: var(--fh-space-6)">
+<div class="fh-grid" data-cols="2" style="--fh-grid-min: 17rem; --fh-gap: var(--fh-space-8)">
   <label class="fh-dropzone" data-tone="sky" data-fh="UPL">
     <input type="file" multiple>
     <span class="fh-dropzone__title">Drop files or browse</span>
