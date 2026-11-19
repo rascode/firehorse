@@ -188,7 +188,7 @@
       const [a, b] = [luminance(c), luminance(bg)].sort((x, y) => y - x);
       const ratio = (a + 0.05) / (b + 0.05);
       const span = el.querySelector("[data-contrast]");
-      if (span) span.textContent = `${ratio.toFixed(2)}:1`;
+      if (span) span.textContent = el.matches(".fh-swatch-card") ? ` · ink ${ratio.toFixed(2)}:1 here` : `${ratio.toFixed(2)}:1`;
     });
   }
   paintContrast();
