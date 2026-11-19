@@ -129,12 +129,11 @@ export function thumbMarkup(file, opts = {}) {
   const url = fileUrlOf(file);
   const alt = escHtml(String(file?.alt ?? name));
   const portrait = opts.portrait ? " fh-thumb--portrait" : "";
-  const lg = opts.lg ? " fh-thumb--lg" : "";
   if (url) {
     const open = opts.open !== false ? ` data-media-open data-media-url="${escHtml(url)}" data-media-alt="${alt}"` : "";
-    return `<button type="button" class="fh-thumb${portrait}${lg}"${open}><img src="${escHtml(url)}" alt="${alt}"></button>`;
+    return `<button type="button" class="fh-thumb${portrait}"${open}><img src="${escHtml(url)}" alt="${alt}"></button>`;
   }
-  return `<span class="fh-thumb fh-thumb--tile${portrait}${lg}" title="${escHtml(name)}">${escHtml(fileExtOf(name) || "?")}</span>`;
+  return `<span class="fh-thumb fh-thumb--tile${portrait}" title="${escHtml(name)}">${escHtml(fileExtOf(name) || "?")}</span>`;
 }
 
 /** Side-by-side thumbs with +N (DR4): no overlap. */

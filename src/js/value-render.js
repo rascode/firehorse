@@ -390,7 +390,7 @@ const file = {
   },
   preview: (o) => {
     const f = fileOf(list(o.value)[0]);
-    return `${rootOpen("span", o.r, "preview", o.opts, { id: o.id })}${thumb(f, { lg: true })}<span><b>${esc(f.name)}</b>${bytesOf(f) ? `<span class="fh-value__sub">${esc(bytesOf(f))}</span>` : ""}</span></span>`;
+    return `${rootOpen("span", o.r, "preview", o.opts, { id: o.id })}${thumb(f)}<span><b>${esc(f.name)}</b>${bytesOf(f) ? `<span class="fh-value__sub">${esc(bytesOf(f))}</span>` : ""}</span></span>`;
   },
   gallery: (o) => `${rootOpen("span", o.r, "gallery", o.opts, { id: o.id })}<span class="fh-thumb-gallery">${list(o.value).map(fileOf).map((f) => thumb(f)).join("")}</span></span>`,
   media: (o) => { const f = fileOf(list(o.value)[0]); return `${rootOpen("span", o.r, "media", o.opts, { id: o.id })}${urlOf(f) ? mediaFrame(f) : typeChip(f)}</span>`; },
@@ -401,7 +401,7 @@ const file = {
   "doc-cell": (o) => { const f = fileOf(list(o.value)[0]); return `${rootOpen("span", o.r, "doc-cell", o.opts, { id: o.id })}<span class="fh-cell__file">${docThumb(f)}<span>${esc(f.name)}</span></span></span>`; },
   "doc-portrait": (o) => {
     const f = fileOf(list(o.value)[0]);
-    return `${rootOpen("span", o.r, "doc-portrait", o.opts, { id: o.id })}${docThumb(f, { lg: true })}<span><b>${esc(f.name)}</b><span class="fh-value__sub">${esc([bytesOf(f), extOf(f)].filter(Boolean).join(" · "))}</span></span></span>`;
+    return `${rootOpen("span", o.r, "doc-portrait", o.opts, { id: o.id })}${docThumb(f)}<span><b>${esc(f.name)}</b><span class="fh-value__sub">${esc([bytesOf(f), extOf(f)].filter(Boolean).join(" · "))}</span></span></span>`;
   },
   "file-row": (o) => `${rootOpen("div", o.r, "file-row", o.opts, { id: o.id })}<ul class="fh-files">${list(o.value).map(fileOf).map((f) => { const inner = `${icon(isImage(f) ? "image" : "file-text")}<span>${esc(f.name)}</span>${f.size != null ? `<small>${esc(sizeOf(f.size))}</small>` : ""}${f.date ? `<time datetime="${esc(f.date)}">${esc(dateText(asDate(f.date), o, { month: "short", day: "numeric" }))}</time>` : ""}`; return `<li>${f.url ? `<a href="${esc(f.url)}">${inner}</a>` : `<span>${inner}</span>`}</li>`; }).join("")}</ul></div>`,
   count: (o) => { const n = list(o.value).length; return `${rootOpen("span", o.r, "count", o.opts, { id: o.id })}${icon("paperclip")}${esc(word(n, "file", "files"))}</span>`; },

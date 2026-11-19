@@ -2182,6 +2182,10 @@
         }
       ]
     },
+    "MED": {
+      "layer": "part",
+      "transparent": false
+    },
     "MEG": {
       "layer": "composite",
       "transparent": false,

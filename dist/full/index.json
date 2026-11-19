@@ -35725,6 +35725,139 @@
       "tier": "free"
     },
     {
+      "id": "MED",
+      "name": "Media",
+      "section": "Social",
+      "anchor": "c-thumbnail",
+      "page": "/media/",
+      "url": "https://firehorse.rascode.dev/media/#MED",
+      "summary": "A small framed picture of a file: the image, a portrait page, or a tile that names its kind; a row with +N after the limit, and a gallery that wraps. On the inline rail: side, corner and the tile's mono caps step together. Neutral. Each row runs extra small to extra large.",
+      "classes": [
+        "fh-cluster",
+        "fh-thumb",
+        "fh-thumb--portrait",
+        "fh-thumb--tile",
+        "fh-thumbs-row",
+        "fh-thumb--more",
+        "fh-thumb-gallery"
+      ],
+      "markup": "<div class=\"fh-cluster\"><span data-fh-size=\"xs\"><span class=\"fh-thumb\" data-fh=\"MED-1.1\"><img src=\"img/shop/ceramic-jar.svg\" alt></span></span><span data-fh-size=\"sm\"><span class=\"fh-thumb\" data-fh=\"MED-1.1\"><img src=\"img/shop/ceramic-jar.svg\" alt></span></span><span data-fh-size=\"md\"><span class=\"fh-thumb\" data-fh=\"MED-1.1\"><img src=\"img/shop/ceramic-jar.svg\" alt></span></span><span data-fh-size=\"lg\"><span class=\"fh-thumb\" data-fh=\"MED-1.1\"><img src=\"img/shop/ceramic-jar.svg\" alt></span></span><span data-fh-size=\"xl\"><span class=\"fh-thumb\" data-fh=\"MED-1.1\"><img src=\"img/shop/ceramic-jar.svg\" alt></span></span></div>",
+      "groups": [
+        {
+          "id": "MED-1",
+          "name": "Thumbnail",
+          "summary": "",
+          "variants": [
+            "MED-1.1",
+            "MED-1.2",
+            "MED-1.3"
+          ],
+          "markup": "<div class=\"fh-cluster\"><span data-fh-size=\"xs\"><span class=\"fh-thumb\" data-fh=\"MED-1.1\"><img src=\"img/shop/ceramic-jar.svg\" alt></span></span><span data-fh-size=\"sm\"><span class=\"fh-thumb\" data-fh=\"MED-1.1\"><img src=\"img/shop/ceramic-jar.svg\" alt></span></span><span data-fh-size=\"md\"><span class=\"fh-thumb\" data-fh=\"MED-1.1\"><img src=\"img/shop/ceramic-jar.svg\" alt></span></span><span data-fh-size=\"lg\"><span class=\"fh-thumb\" data-fh=\"MED-1.1\"><img src=\"img/shop/ceramic-jar.svg\" alt></span></span><span data-fh-size=\"xl\"><span class=\"fh-thumb\" data-fh=\"MED-1.1\"><img src=\"img/shop/ceramic-jar.svg\" alt></span></span></div>",
+          "markupFrom": "variant"
+        },
+        {
+          "id": "MED-2",
+          "name": "Sets",
+          "summary": "",
+          "variants": [
+            "MED-2.1",
+            "MED-2.2"
+          ],
+          "markup": "<div class=\"fh-cluster\"><span data-fh-size=\"xs\"><span class=\"fh-thumbs-row\" data-fh=\"MED-2.1\" role=\"group\" aria-label=\"5 images\"><span class=\"fh-thumb\" data-fh=\"MED\"><img src=\"img/shop/ceramic-jar.svg\" alt></span><span class=\"fh-thumb\" data-fh=\"MED\"><img src=\"img/shop/candle.svg\" alt></span><span class=\"fh-thumb\" data-fh=\"MED\"><img src=\"img/shop/soap.svg\" alt></span><span class=\"fh-thumb fh-thumb--tile fh-thumb--more\" data-fh=\"MED\" aria-hidden=\"true\">+2</span></span></span><span data-fh-size=\"sm\"><span class=\"fh-thumbs-row\" data-fh=\"MED-2.1\" role=\"group\" aria-label=\"5 images\"><span class=\"fh-thumb\" data-fh=\"MED\"><img src=\"img/shop/ceramic-jar.svg\" alt></span><span class=\"fh-thumb\" data-fh=\"MED\"><img src=\"img/shop/candle.svg\" alt></span><span class=\"fh-thumb\" data-fh=\"MED\"><img src=\"img/shop/soap.svg\" alt></span><span class=\"fh-thumb fh-thumb--tile fh-thumb--more\" data-fh=\"MED\" aria-hidden=\"true\">+2</span></span></span><span data-fh-size=\"md\"><span class=\"fh-thumbs-row\" data-fh=\"MED-2.1\" role=\"group\" aria-label=\"5 images\"><span class=\"fh-thumb\" data-fh=\"MED\"><img src=\"img/shop/ceramic-jar.svg\" alt></span><span class=\"fh-thumb\" data-fh=\"MED\"><img src=\"img/shop/candle.svg\" alt></span><span class=\"fh-thumb\" data-fh=\"MED\"><img src=\"img/shop/soap.svg\" alt></span><span class=\"fh-thumb fh-thumb--tile fh-thumb--more\" data-fh=\"MED\" aria-hidden=\"true\">+2</span></span></span><span data-fh-size=\"lg\"><span class=\"fh-thumbs-row\" data-fh=\"MED-2.1\" role=\"group\" aria-label=\"5 images\"><span class=\"fh-thumb\" data-fh=\"MED\"><img src=\"img/shop/ceramic-jar.svg\" alt></span><span class=\"fh-thumb\" data-fh=\"MED\"><img src=\"img/shop/candle.svg\" alt></span><span class=\"fh-thumb\" data-fh=\"MED\"><img src=\"img/shop/soap.svg\" alt></span><span class=\"fh-thumb fh-thumb--tile fh-thumb--more\" data-fh=\"MED\" aria-hidden=\"true\">+2</span></span></span><span data-fh-size=\"xl\"><span class=\"fh-thumbs-row\" data-fh=\"MED-2.1\" role=\"group\" aria-label=\"5 images\"><span class=\"fh-thumb\" data-fh=\"MED\"><img src=\"img/shop/ceramic-jar.svg\" alt></span><span class=\"fh-thumb\" data-fh=\"MED\"><img src=\"img/shop/candle.svg\" alt></span><span class=\"fh-thumb\" data-fh=\"MED\"><img src=\"img/shop/soap.svg\" alt></span><span class=\"fh-thumb fh-thumb--tile fh-thumb--more\" data-fh=\"MED\" aria-hidden=\"true\">+2</span></span></span></div>",
+          "markupFrom": "variant"
+        }
+      ],
+      "variants": [
+        {
+          "id": "MED-1.1",
+          "group": "MED-1",
+          "name": "Image",
+          "classes": [
+            "fh-cluster",
+            "fh-thumb"
+          ],
+          "config": {},
+          "markup": "<div class=\"fh-cluster\"><span data-fh-size=\"xs\"><span class=\"fh-thumb\" data-fh=\"MED-1.1\"><img src=\"img/shop/ceramic-jar.svg\" alt></span></span><span data-fh-size=\"sm\"><span class=\"fh-thumb\" data-fh=\"MED-1.1\"><img src=\"img/shop/ceramic-jar.svg\" alt></span></span><span data-fh-size=\"md\"><span class=\"fh-thumb\" data-fh=\"MED-1.1\"><img src=\"img/shop/ceramic-jar.svg\" alt></span></span><span data-fh-size=\"lg\"><span class=\"fh-thumb\" data-fh=\"MED-1.1\"><img src=\"img/shop/ceramic-jar.svg\" alt></span></span><span data-fh-size=\"xl\"><span class=\"fh-thumb\" data-fh=\"MED-1.1\"><img src=\"img/shop/ceramic-jar.svg\" alt></span></span></div>",
+          "status": "hold",
+          "tier": "free"
+        },
+        {
+          "id": "MED-1.2",
+          "group": "MED-1",
+          "name": "Portrait",
+          "classes": [
+            "fh-cluster",
+            "fh-thumb",
+            "fh-thumb--portrait"
+          ],
+          "config": {},
+          "markup": "<div class=\"fh-cluster\"><span data-fh-size=\"xs\"><span class=\"fh-thumb fh-thumb--portrait\" data-fh=\"MED-1.2\"><img src=\"img/shop/candle.svg\" alt></span></span><span data-fh-size=\"sm\"><span class=\"fh-thumb fh-thumb--portrait\" data-fh=\"MED-1.2\"><img src=\"img/shop/candle.svg\" alt></span></span><span data-fh-size=\"md\"><span class=\"fh-thumb fh-thumb--portrait\" data-fh=\"MED-1.2\"><img src=\"img/shop/candle.svg\" alt></span></span><span data-fh-size=\"lg\"><span class=\"fh-thumb fh-thumb--portrait\" data-fh=\"MED-1.2\"><img src=\"img/shop/candle.svg\" alt></span></span><span data-fh-size=\"xl\"><span class=\"fh-thumb fh-thumb--portrait\" data-fh=\"MED-1.2\"><img src=\"img/shop/candle.svg\" alt></span></span></div>",
+          "status": "hold",
+          "tier": "free"
+        },
+        {
+          "id": "MED-1.3",
+          "group": "MED-1",
+          "name": "Tile",
+          "classes": [
+            "fh-cluster",
+            "fh-thumb",
+            "fh-thumb--tile"
+          ],
+          "config": {},
+          "markup": "<div class=\"fh-cluster\"><span data-fh-size=\"xs\"><span class=\"fh-thumb fh-thumb--tile\" data-fh=\"MED-1.3\">PDF</span></span><span data-fh-size=\"sm\"><span class=\"fh-thumb fh-thumb--tile\" data-fh=\"MED-1.3\">PDF</span></span><span data-fh-size=\"md\"><span class=\"fh-thumb fh-thumb--tile\" data-fh=\"MED-1.3\">PDF</span></span><span data-fh-size=\"lg\"><span class=\"fh-thumb fh-thumb--tile\" data-fh=\"MED-1.3\">PDF</span></span><span data-fh-size=\"xl\"><span class=\"fh-thumb fh-thumb--tile\" data-fh=\"MED-1.3\">PDF</span></span></div>",
+          "status": "hold",
+          "tier": "free"
+        },
+        {
+          "id": "MED-2.1",
+          "group": "MED-2",
+          "name": "Row, +N",
+          "classes": [
+            "fh-cluster",
+            "fh-thumbs-row",
+            "fh-thumb",
+            "fh-thumb--tile",
+            "fh-thumb--more"
+          ],
+          "config": {},
+          "markup": "<div class=\"fh-cluster\"><span data-fh-size=\"xs\"><span class=\"fh-thumbs-row\" data-fh=\"MED-2.1\" role=\"group\" aria-label=\"5 images\"><span class=\"fh-thumb\" data-fh=\"MED\"><img src=\"img/shop/ceramic-jar.svg\" alt></span><span class=\"fh-thumb\" data-fh=\"MED\"><img src=\"img/shop/candle.svg\" alt></span><span class=\"fh-thumb\" data-fh=\"MED\"><img src=\"img/shop/soap.svg\" alt></span><span class=\"fh-thumb fh-thumb--tile fh-thumb--more\" data-fh=\"MED\" aria-hidden=\"true\">+2</span></span></span><span data-fh-size=\"sm\"><span class=\"fh-thumbs-row\" data-fh=\"MED-2.1\" role=\"group\" aria-label=\"5 images\"><span class=\"fh-thumb\" data-fh=\"MED\"><img src=\"img/shop/ceramic-jar.svg\" alt></span><span class=\"fh-thumb\" data-fh=\"MED\"><img src=\"img/shop/candle.svg\" alt></span><span class=\"fh-thumb\" data-fh=\"MED\"><img src=\"img/shop/soap.svg\" alt></span><span class=\"fh-thumb fh-thumb--tile fh-thumb--more\" data-fh=\"MED\" aria-hidden=\"true\">+2</span></span></span><span data-fh-size=\"md\"><span class=\"fh-thumbs-row\" data-fh=\"MED-2.1\" role=\"group\" aria-label=\"5 images\"><span class=\"fh-thumb\" data-fh=\"MED\"><img src=\"img/shop/ceramic-jar.svg\" alt></span><span class=\"fh-thumb\" data-fh=\"MED\"><img src=\"img/shop/candle.svg\" alt></span><span class=\"fh-thumb\" data-fh=\"MED\"><img src=\"img/shop/soap.svg\" alt></span><span class=\"fh-thumb fh-thumb--tile fh-thumb--more\" data-fh=\"MED\" aria-hidden=\"true\">+2</span></span></span><span data-fh-size=\"lg\"><span class=\"fh-thumbs-row\" data-fh=\"MED-2.1\" role=\"group\" aria-label=\"5 images\"><span class=\"fh-thumb\" data-fh=\"MED\"><img src=\"img/shop/ceramic-jar.svg\" alt></span><span class=\"fh-thumb\" data-fh=\"MED\"><img src=\"img/shop/candle.svg\" alt></span><span class=\"fh-thumb\" data-fh=\"MED\"><img src=\"img/shop/soap.svg\" alt></span><span class=\"fh-thumb fh-thumb--tile fh-thumb--more\" data-fh=\"MED\" aria-hidden=\"true\">+2</span></span></span><span data-fh-size=\"xl\"><span class=\"fh-thumbs-row\" data-fh=\"MED-2.1\" role=\"group\" aria-label=\"5 images\"><span class=\"fh-thumb\" data-fh=\"MED\"><img src=\"img/shop/ceramic-jar.svg\" alt></span><span class=\"fh-thumb\" data-fh=\"MED\"><img src=\"img/shop/candle.svg\" alt></span><span class=\"fh-thumb\" data-fh=\"MED\"><img src=\"img/shop/soap.svg\" alt></span><span class=\"fh-thumb fh-thumb--tile fh-thumb--more\" data-fh=\"MED\" aria-hidden=\"true\">+2</span></span></span></div>",
+          "status": "hold",
+          "tier": "free"
+        },
+        {
+          "id": "MED-2.2",
+          "group": "MED-2",
+          "name": "Gallery",
+          "classes": [
+            "fh-cluster",
+            "fh-thumb-gallery",
+            "fh-thumb"
+          ],
+          "config": {},
+          "markup": "<div class=\"fh-cluster\" style=\"flex-wrap: nowrap; align-items: center\"><div data-fh-size=\"xs\" style=\"flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center\"><span class=\"fh-thumb-gallery\" data-fh=\"MED-2.2\"><span class=\"fh-thumb\" data-fh=\"MED\"><img src=\"img/shop/ceramic-jar.svg\" alt></span><span class=\"fh-thumb\" data-fh=\"MED\"><img src=\"img/shop/candle.svg\" alt></span><span class=\"fh-thumb\" data-fh=\"MED\"><img src=\"img/shop/soap.svg\" alt></span><span class=\"fh-thumb\" data-fh=\"MED\"><img src=\"img/shop/dropper.svg\" alt></span><span class=\"fh-thumb\" data-fh=\"MED\"><img src=\"img/shop/balm-tin.svg\" alt></span><span class=\"fh-thumb\" data-fh=\"MED\"><img src=\"img/shop/amber-tincture.svg\" alt></span></span></div><div data-fh-size=\"sm\" style=\"flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center\"><span class=\"fh-thumb-gallery\" data-fh=\"MED-2.2\"><span class=\"fh-thumb\" data-fh=\"MED\"><img src=\"img/shop/ceramic-jar.svg\" alt></span><span class=\"fh-thumb\" data-fh=\"MED\"><img src=\"img/shop/candle.svg\" alt></span><span class=\"fh-thumb\" data-fh=\"MED\"><img src=\"img/shop/soap.svg\" alt></span><span class=\"fh-thumb\" data-fh=\"MED\"><img src=\"img/shop/dropper.svg\" alt></span><span class=\"fh-thumb\" data-fh=\"MED\"><img src=\"img/shop/balm-tin.svg\" alt></span><span class=\"fh-thumb\" data-fh=\"MED\"><img src=\"img/shop/amber-tincture.svg\" alt></span></span></div><div data-fh-size=\"md\" style=\"flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center\"><span class=\"fh-thumb-gallery\" data-fh=\"MED-2.2\"><span class=\"fh-thumb\" data-fh=\"MED\"><img src=\"img/shop/ceramic-jar.svg\" alt></span><span class=\"fh-thumb\" data-fh=\"MED\"><img src=\"img/shop/candle.svg\" alt></span><span class=\"fh-thumb\" data-fh=\"MED\"><img src=\"img/shop/soap.svg\" alt></span><span class=\"fh-thumb\" data-fh=\"MED\"><img src=\"img/shop/dropper.svg\" alt></span><span class=\"fh-thumb\" data-fh=\"MED\"><img src=\"img/shop/balm-tin.svg\" alt></span><span class=\"fh-thumb\" data-fh=\"MED\"><img src=\"img/shop/amber-tincture.svg\" alt></span></span></div><div data-fh-size=\"lg\" style=\"flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center\"><span class=\"fh-thumb-gallery\" data-fh=\"MED-2.2\"><span class=\"fh-thumb\" data-fh=\"MED\"><img src=\"img/shop/ceramic-jar.svg\" alt></span><span class=\"fh-thumb\" data-fh=\"MED\"><img src=\"img/shop/candle.svg\" alt></span><span class=\"fh-thumb\" data-fh=\"MED\"><img src=\"img/shop/soap.svg\" alt></span><span class=\"fh-thumb\" data-fh=\"MED\"><img src=\"img/shop/dropper.svg\" alt></span><span class=\"fh-thumb\" data-fh=\"MED\"><img src=\"img/shop/balm-tin.svg\" alt></span><span class=\"fh-thumb\" data-fh=\"MED\"><img src=\"img/shop/amber-tincture.svg\" alt></span></span></div><div data-fh-size=\"xl\" style=\"flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center\"><span class=\"fh-thumb-gallery\" data-fh=\"MED-2.2\"><span class=\"fh-thumb\" data-fh=\"MED\"><img src=\"img/shop/ceramic-jar.svg\" alt></span><span class=\"fh-thumb\" data-fh=\"MED\"><img src=\"img/shop/candle.svg\" alt></span><span class=\"fh-thumb\" data-fh=\"MED\"><img src=\"img/shop/soap.svg\" alt></span><span class=\"fh-thumb\" data-fh=\"MED\"><img src=\"img/shop/dropper.svg\" alt></span><span class=\"fh-thumb\" data-fh=\"MED\"><img src=\"img/shop/balm-tin.svg\" alt></span><span class=\"fh-thumb\" data-fh=\"MED\"><img src=\"img/shop/amber-tincture.svg\" alt></span></span></div></div>",
+          "status": "hold",
+          "tier": "free"
+        }
+      ],
+      "stageClasses": [
+        "fh-dl",
+        "fh-cluster",
+        "fh-thumb",
+        "fh-thumb--portrait",
+        "fh-thumb--tile",
+        "fh-thumbs-row",
+        "fh-thumb--more",
+        "fh-thumb-gallery"
+      ],
+      "layer": "part",
+      "transparent": false,
+      "slots": [],
+      "compositions": [],
+      "status": "hold",
+      "tier": "free"
+    },
+    {
       "id": "THB",
       "name": "Thumbnails & link cards",
       "section": "Social",
@@ -40364,6 +40497,7 @@
     "fh-reel": "REL",
     "fh-mixer": "MIX",
     "fh-parameter": "PRM",
+    "fh-media": "MED",
     "fh-timeline": "TML",
     "fh-rotator": "WRT",
     "fh-split": "ESP",
@@ -40438,6 +40572,7 @@
     "fh-app-composer": "CPS",
     "fh-app-dock": "ADK",
     "fh-meter-level": "MIX",
+    "fh-thumb": "MED",
     "fh-canvas": "THB",
     "fh-theme-menu": "THS",
     "fh-activity-log": "TML",
