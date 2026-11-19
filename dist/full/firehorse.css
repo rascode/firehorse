@@ -14267,10 +14267,11 @@
   .fh-spinner {
     inline-size: var(--fh-spinner-size, var(--fh-size-icon, 1rem));
     aspect-ratio: 1;
-    border: var(--fh-border-heavy) var(--fh-card-border-style, solid) color-mix(in oklab, currentColor 25%, transparent);
+    --_c: var(--fh-tone-fill, var(--fh-tone, currentColor));
+    border: var(--fh-border-heavy) var(--fh-card-border-style, solid) color-mix(in oklab, var(--_c) 25%, transparent);
+    border-block-start-color: var(--_c);
     border-radius: var(--fh-radius-round);
     animation: fh-spin var(--fh-duration-reveal) linear infinite;
-    border-block-start-color: currentColor;
     display: inline-block;
   }
 
