@@ -151,14 +151,6 @@
     font-weight: var(--fh-weight-bold);
   }
 
-  .fh-activity-log__time {
-    color: var(--fh-color-text-subtle);
-    font-family: var(--fh-font-mono);
-    font-size: var(--fh-type-fine);
-    letter-spacing: var(--fh-tracking-mono);
-    font-variant-numeric: tabular-nums;
-  }
-
   .fh-activity-log__summary {
     margin: 0;
     color: var(--fh-color-text);

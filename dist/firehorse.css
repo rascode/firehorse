@@ -14038,13 +14038,8 @@
       }
 
       & > time, & > .fh-timeline__when {
-        color: var(--fh-color-text-subtle);
-        font-family: var(--fh-font-mono);
-        font-size: var(--fh-type-fine);
-        letter-spacing: var(--fh-tracking-wider);
         text-align: end;
-        text-transform: uppercase;
-        font-variant-numeric: tabular-nums;
+        white-space: normal;
         grid-column: 1;
         padding-block-start: var(--fh-gap-bound);
       }
@@ -14195,6 +14190,37 @@
     .fh-rail {
       --_c: CanvasText;
     }
+  }
+
+  .fh-stamp, .fh-timeline > li > :is(time, .fh-timeline__when), .fh-activity-log__time, .fh-activity__time, .fh-milestones__date, .fh-phases__date {
+    color: var(--fh-stamp-color, var(--fh-color-text-subtle));
+    font-family: var(--fh-font-mono);
+    font-size: var(--fh-stamp-text, var(--fh-size-control-caps, var(--fh-type-fine)));
+    font-weight: var(--fh-weight-regular);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: var(--fh-tracking-mono);
+    line-height: var(--fh-leading-snug);
+    text-transform: none;
+    white-space: nowrap;
+  }
+
+  .fh-stamp {
+    align-items: baseline;
+    gap: calc(var(--fh-size-gap, .5rem) / 2);
+    display: inline-flex;
+  }
+
+  .fh-stamp__sep {
+    color: var(--fh-color-text-ghost);
+  }
+
+  .fh-stamp--caps, .fh-timeline > li > :is(time, .fh-timeline__when), .fh-milestones__date, .fh-phases__date {
+    letter-spacing: var(--fh-tracking-wider);
+    text-transform: uppercase;
+  }
+
+  .fh-stamp[data-tone], [data-state="now"] > :is(.fh-milestones__date, .fh-phases__date) {
+    color: var(--fh-tone);
   }
 
   .fh-fold {
@@ -14692,14 +14718,6 @@
   .fh-activity-log__actor {
     color: var(--fh-color-text);
     font-weight: var(--fh-weight-bold);
-  }
-
-  .fh-activity-log__time {
-    color: var(--fh-color-text-subtle);
-    font-family: var(--fh-font-mono);
-    font-size: var(--fh-type-fine);
-    letter-spacing: var(--fh-tracking-mono);
-    font-variant-numeric: tabular-nums;
   }
 
   .fh-activity-log__summary {
@@ -18875,7 +18893,7 @@
     --fh-avatar-size: var(--_thumb);
   }
 
-  .fh-value--thumb .fh-thumb {
+  .fh-value--thumb .fh-thumb, .fh-value--thumbs .fh-thumbs-row {
     --fh-thumb-size: var(--_thumb);
   }
 
@@ -19349,6 +19367,20 @@
     aspect-ratio: 3 / 4;
     inline-size: auto;
     block-size: var(--_size);
+  }
+
+  .fh-thumbs-row {
+    align-items: center;
+    gap: var(--fh-size-gap, var(--fh-gap-bound));
+    vertical-align: middle;
+    display: inline-flex;
+
+    & > .fh-thumb--more {
+      font-family: var(--fh-type-figure-family, var(--fh-font-mono));
+      font-size: var(--fh-size-control-caps, var(--fh-type-fine));
+      font-variant-numeric: tabular-nums;
+      letter-spacing: var(--fh-type-figure-tracking);
+    }
   }
 
   .fh-thumb-gallery {

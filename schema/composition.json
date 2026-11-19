@@ -4967,6 +4967,10 @@
         }
       ]
     },
+    "STM": {
+      "layer": "part",
+      "transparent": false
+    },
     "STP": {
       "layer": "part",
       "transparent": false

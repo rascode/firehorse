@@ -61,6 +61,7 @@
 | `TIL` | Tiles | composite | Content | 1 Index tiles (2) · 2 Launch tiles (3) · 3 Option tiles (4) | [open](https://firehorse.rascode.dev/components/content/tiles/) |
 | `NOD` | Node | part | Content | 1 Dot (4) · 2 Icon (2) | [open](https://firehorse.rascode.dev/components/content/node/) |
 | `RAL` | Rail | part | Content | 1 Line (3) · 2 State (2) | [open](https://firehorse.rascode.dev/components/content/rail/) |
+| `STM` | Stamp | part | Content | 1 Time (3) · 2 Look (2) | [open](https://firehorse.rascode.dev/components/content/stamp/) |
 | `STA` | Stats strip | composite | Content | — | [open](https://firehorse.rascode.dev/components/content/stats-strip/) |
 | `CKL` | Checklist | composite | Content | — | [open](https://firehorse.rascode.dev/components/content/checklist/) |
 | `STP` | Steps | part | Content | 1 Steps (1) · 2 Form steps (1) | [open](https://firehorse.rascode.dev/components/content/steps/) |
@@ -92,6 +93,7 @@
 | `DTB` | Datatable | composite | Data | 1 Datatable (1) | [open](https://firehorse.rascode.dev/data/datatable/) |
 | `TBL` | Table | composite | Table | 1 Table (1) · 2 Caption head (1) · 3 Record table (4) · 4 Row spacing (1) · 5 Table surface (12) | [open](https://firehorse.rascode.dev/data/table/) |
 | `MET` | Metric tiles | composite | Metrics | 1 Metric tile (11) · 2 Spread tiles (8) · 3 Icon looks (3) · 4 Parts (2) | [open](https://firehorse.rascode.dev/data/metric-tiles/) |
+| `MED` | Media | part | Values | 1 Thumbnail (3) · 2 Sets (2) | [open](https://firehorse.rascode.dev/data/media/) |
 | `INV` | Invoice | composite | Invoice | 1 Sheet (3) · 2 Pay (1) | [open](https://firehorse.rascode.dev/commerce/invoice/) |
 | `THM` | Brand theme file | token | Theming | — | [open](https://firehorse.rascode.dev/theming/brand-theme-file/) |
 | `THS` | Theme select | part | Themes | 1 Select (1) · 2 Colour menu (1) | [open](https://firehorse.rascode.dev/theming/theme-select/) |
@@ -2350,6 +2352,48 @@ Classes: `fh-cluster` `fh-stack` `fh-node` `fh-rail` `fh-rail--solid` `fh-rail--
 <div class="fh-cluster"><span data-fh-size="xs"><span class="fh-stack" style="--fh-gap: 0; align-items: center"><span class="fh-node" data-fh="NOD" aria-hidden="true"></span><span class="fh-rail fh-rail--remaining" data-fh="RAL-2.2" aria-hidden="true"></span><span class="fh-node" data-fh="NOD" aria-hidden="true"></span></span></span><span data-fh-size="sm"><span class="fh-stack" style="--fh-gap: 0; align-items: center"><span class="fh-node" data-fh="NOD" aria-hidden="true"></span><span class="fh-rail fh-rail--remaining" data-fh="RAL-2.2" aria-hidden="true"></span><span class="fh-node" data-fh="NOD" aria-hidden="true"></span></span></span><span data-fh-size="md"><span class="fh-stack" style="--fh-gap: 0; align-items: center"><span class="fh-node" data-fh="NOD" aria-hidden="true"></span><span class="fh-rail fh-rail--remaining" data-fh="RAL-2.2" aria-hidden="true"></span><span class="fh-node" data-fh="NOD" aria-hidden="true"></span></span></span><span data-fh-size="lg"><span class="fh-stack" style="--fh-gap: 0; align-items: center"><span class="fh-node" data-fh="NOD" aria-hidden="true"></span><span class="fh-rail fh-rail--remaining" data-fh="RAL-2.2" aria-hidden="true"></span><span class="fh-node" data-fh="NOD" aria-hidden="true"></span></span></span><span data-fh-size="xl"><span class="fh-stack" style="--fh-gap: 0; align-items: center"><span class="fh-node" data-fh="NOD" aria-hidden="true"></span><span class="fh-rail fh-rail--remaining" data-fh="RAL-2.2" aria-hidden="true"></span><span class="fh-node" data-fh="NOD" aria-hidden="true"></span></span></span></div>
 ```
 
+## STM · Stamp
+
+A time or a date in mono with tabular figures, in the subtle ink: absolute, relative or a range; caps for a date that heads a timeline entry; toned for now, due or late. It takes the caps rail's text, like a badge. Neutral. Each row runs extra small to extra large.
+
+Layer: part.
+
+Classes: `fh-cluster` `fh-stamp` `fh-stamp__sep` `fh-stamp--caps`
+
+### STM-1 · Time
+
+#### STM-1.1 · Absolute
+
+```html
+<div class="fh-cluster"><span data-fh-size="xs"><time class="fh-stamp" data-fh="STM-1.1" datetime="2026-11-19T20:41">8:41 PM</time></span><span data-fh-size="sm"><time class="fh-stamp" data-fh="STM-1.1" datetime="2026-11-19T20:41">8:41 PM</time></span><span data-fh-size="md"><time class="fh-stamp" data-fh="STM-1.1" datetime="2026-11-19T20:41">8:41 PM</time></span><span data-fh-size="lg"><time class="fh-stamp" data-fh="STM-1.1" datetime="2026-11-19T20:41">8:41 PM</time></span><span data-fh-size="xl"><time class="fh-stamp" data-fh="STM-1.1" datetime="2026-11-19T20:41">8:41 PM</time></span></div>
+```
+
+#### STM-1.2 · Relative
+
+```html
+<div class="fh-cluster"><span data-fh-size="xs"><time class="fh-stamp" data-fh="STM-1.2" datetime="2026-11-19T18:41">2h ago</time></span><span data-fh-size="sm"><time class="fh-stamp" data-fh="STM-1.2" datetime="2026-11-19T18:41">2h ago</time></span><span data-fh-size="md"><time class="fh-stamp" data-fh="STM-1.2" datetime="2026-11-19T18:41">2h ago</time></span><span data-fh-size="lg"><time class="fh-stamp" data-fh="STM-1.2" datetime="2026-11-19T18:41">2h ago</time></span><span data-fh-size="xl"><time class="fh-stamp" data-fh="STM-1.2" datetime="2026-11-19T18:41">2h ago</time></span></div>
+```
+
+#### STM-1.3 · Range
+
+```html
+<div class="fh-cluster"><span data-fh-size="xs"><span class="fh-stamp" data-fh="STM-1.3"><time datetime="2026-11-01">Nov 1</time><span class="fh-stamp__sep">–</span><time datetime="2026-11-09">Nov 9</time></span></span><span data-fh-size="sm"><span class="fh-stamp" data-fh="STM-1.3"><time datetime="2026-11-01">Nov 1</time><span class="fh-stamp__sep">–</span><time datetime="2026-11-09">Nov 9</time></span></span><span data-fh-size="md"><span class="fh-stamp" data-fh="STM-1.3"><time datetime="2026-11-01">Nov 1</time><span class="fh-stamp__sep">–</span><time datetime="2026-11-09">Nov 9</time></span></span><span data-fh-size="lg"><span class="fh-stamp" data-fh="STM-1.3"><time datetime="2026-11-01">Nov 1</time><span class="fh-stamp__sep">–</span><time datetime="2026-11-09">Nov 9</time></span></span><span data-fh-size="xl"><span class="fh-stamp" data-fh="STM-1.3"><time datetime="2026-11-01">Nov 1</time><span class="fh-stamp__sep">–</span><time datetime="2026-11-09">Nov 9</time></span></span></div>
+```
+
+### STM-2 · Look
+
+#### STM-2.1 · Caps
+
+```html
+<div class="fh-cluster"><span data-fh-size="xs"><time class="fh-stamp fh-stamp--caps" data-fh="STM-2.1" datetime="2026-11-01">Nov 1</time></span><span data-fh-size="sm"><time class="fh-stamp fh-stamp--caps" data-fh="STM-2.1" datetime="2026-11-01">Nov 1</time></span><span data-fh-size="md"><time class="fh-stamp fh-stamp--caps" data-fh="STM-2.1" datetime="2026-11-01">Nov 1</time></span><span data-fh-size="lg"><time class="fh-stamp fh-stamp--caps" data-fh="STM-2.1" datetime="2026-11-01">Nov 1</time></span><span data-fh-size="xl"><time class="fh-stamp fh-stamp--caps" data-fh="STM-2.1" datetime="2026-11-01">Nov 1</time></span></div>
+```
+
+#### STM-2.2 · Toned
+
+```html
+<div class="fh-cluster"><span data-fh-size="xs"><time class="fh-stamp" data-fh="STM-2.2" data-tone="lime" datetime="2026-11-19">Today</time></span><span data-fh-size="sm"><time class="fh-stamp" data-fh="STM-2.2" data-tone="lime" datetime="2026-11-19">Today</time></span><span data-fh-size="md"><time class="fh-stamp" data-fh="STM-2.2" data-tone="lime" datetime="2026-11-19">Today</time></span><span data-fh-size="lg"><time class="fh-stamp" data-fh="STM-2.2" data-tone="lime" datetime="2026-11-19">Today</time></span><span data-fh-size="xl"><time class="fh-stamp" data-fh="STM-2.2" data-tone="lime" datetime="2026-11-19">Today</time></span></div>
+```
+
 ## STA · Stats strip
 
 One column, two, or a row, depending on the slot.
@@ -4457,6 +4501,48 @@ The two pieces a tile draws that a value also draws on its own, each a part so a
 
 ```html
 <span class="fh-ring" data-tone="teal" style="--fh-value: 69" role="img" aria-label="69% complete" data-fh="MET-4.2"><b>69%</b></span>
+```
+
+## MED · Media
+
+A small framed picture of a file: the image, a portrait page, or a tile that names its kind; a row with +N after the limit, and a gallery that wraps. On the inline rail: side, corner and the tile's mono caps step together. Neutral. Each row runs extra small to extra large.
+
+Layer: part.
+
+Classes: `fh-cluster` `fh-thumb` `fh-thumb--portrait` `fh-thumb--tile` `fh-thumbs-row` `fh-thumb--more` `fh-thumb-gallery`
+
+### MED-1 · Thumbnail
+
+#### MED-1.1 · Image
+
+```html
+<div class="fh-cluster"><span data-fh-size="xs"><span class="fh-thumb" data-fh="MED-1.1"><img src="img/shop/ceramic-jar.svg" alt></span></span><span data-fh-size="sm"><span class="fh-thumb" data-fh="MED-1.1"><img src="img/shop/ceramic-jar.svg" alt></span></span><span data-fh-size="md"><span class="fh-thumb" data-fh="MED-1.1"><img src="img/shop/ceramic-jar.svg" alt></span></span><span data-fh-size="lg"><span class="fh-thumb" data-fh="MED-1.1"><img src="img/shop/ceramic-jar.svg" alt></span></span><span data-fh-size="xl"><span class="fh-thumb" data-fh="MED-1.1"><img src="img/shop/ceramic-jar.svg" alt></span></span></div>
+```
+
+#### MED-1.2 · Portrait
+
+```html
+<div class="fh-cluster"><span data-fh-size="xs"><span class="fh-thumb fh-thumb--portrait" data-fh="MED-1.2"><img src="img/shop/candle.svg" alt></span></span><span data-fh-size="sm"><span class="fh-thumb fh-thumb--portrait" data-fh="MED-1.2"><img src="img/shop/candle.svg" alt></span></span><span data-fh-size="md"><span class="fh-thumb fh-thumb--portrait" data-fh="MED-1.2"><img src="img/shop/candle.svg" alt></span></span><span data-fh-size="lg"><span class="fh-thumb fh-thumb--portrait" data-fh="MED-1.2"><img src="img/shop/candle.svg" alt></span></span><span data-fh-size="xl"><span class="fh-thumb fh-thumb--portrait" data-fh="MED-1.2"><img src="img/shop/candle.svg" alt></span></span></div>
+```
+
+#### MED-1.3 · Tile
+
+```html
+<div class="fh-cluster"><span data-fh-size="xs"><span class="fh-thumb fh-thumb--tile" data-fh="MED-1.3">PDF</span></span><span data-fh-size="sm"><span class="fh-thumb fh-thumb--tile" data-fh="MED-1.3">PDF</span></span><span data-fh-size="md"><span class="fh-thumb fh-thumb--tile" data-fh="MED-1.3">PDF</span></span><span data-fh-size="lg"><span class="fh-thumb fh-thumb--tile" data-fh="MED-1.3">PDF</span></span><span data-fh-size="xl"><span class="fh-thumb fh-thumb--tile" data-fh="MED-1.3">PDF</span></span></div>
+```
+
+### MED-2 · Sets
+
+#### MED-2.1 · Row, +N
+
+```html
+<div class="fh-cluster"><span data-fh-size="xs"><span class="fh-thumbs-row" data-fh="MED-2.1" role="group" aria-label="5 images"><span class="fh-thumb" data-fh="MED"><img src="img/shop/ceramic-jar.svg" alt></span><span class="fh-thumb" data-fh="MED"><img src="img/shop/candle.svg" alt></span><span class="fh-thumb" data-fh="MED"><img src="img/shop/soap.svg" alt></span><span class="fh-thumb fh-thumb--tile fh-thumb--more" data-fh="MED" aria-hidden="true">+2</span></span></span><span data-fh-size="sm"><span class="fh-thumbs-row" data-fh="MED-2.1" role="group" aria-label="5 images"><span class="fh-thumb" data-fh="MED"><img src="img/shop/ceramic-jar.svg" alt></span><span class="fh-thumb" data-fh="MED"><img src="img/shop/candle.svg" alt></span><span class="fh-thumb" data-fh="MED"><img src="img/shop/soap.svg" alt></span><span class="fh-thumb fh-thumb--tile fh-thumb--more" data-fh="MED" aria-hidden="true">+2</span></span></span><span data-fh-size="md"><span class="fh-thumbs-row" data-fh="MED-2.1" role="group" aria-label="5 images"><span class="fh-thumb" data-fh="MED"><img src="img/shop/ceramic-jar.svg" alt></span><span class="fh-thumb" data-fh="MED"><img src="img/shop/candle.svg" alt></span><span class="fh-thumb" data-fh="MED"><img src="img/shop/soap.svg" alt></span><span class="fh-thumb fh-thumb--tile fh-thumb--more" data-fh="MED" aria-hidden="true">+2</span></span></span><span data-fh-size="lg"><span class="fh-thumbs-row" data-fh="MED-2.1" role="group" aria-label="5 images"><span class="fh-thumb" data-fh="MED"><img src="img/shop/ceramic-jar.svg" alt></span><span class="fh-thumb" data-fh="MED"><img src="img/shop/candle.svg" alt></span><span class="fh-thumb" data-fh="MED"><img src="img/shop/soap.svg" alt></span><span class="fh-thumb fh-thumb--tile fh-thumb--more" data-fh="MED" aria-hidden="true">+2</span></span></span><span data-fh-size="xl"><span class="fh-thumbs-row" data-fh="MED-2.1" role="group" aria-label="5 images"><span class="fh-thumb" data-fh="MED"><img src="img/shop/ceramic-jar.svg" alt></span><span class="fh-thumb" data-fh="MED"><img src="img/shop/candle.svg" alt></span><span class="fh-thumb" data-fh="MED"><img src="img/shop/soap.svg" alt></span><span class="fh-thumb fh-thumb--tile fh-thumb--more" data-fh="MED" aria-hidden="true">+2</span></span></span></div>
+```
+
+#### MED-2.2 · Gallery
+
+```html
+<div class="fh-cluster" style="flex-wrap: nowrap; align-items: center"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><span class="fh-thumb-gallery" data-fh="MED-2.2"><span class="fh-thumb" data-fh="MED"><img src="img/shop/ceramic-jar.svg" alt></span><span class="fh-thumb" data-fh="MED"><img src="img/shop/candle.svg" alt></span><span class="fh-thumb" data-fh="MED"><img src="img/shop/soap.svg" alt></span><span class="fh-thumb" data-fh="MED"><img src="img/shop/dropper.svg" alt></span><span class="fh-thumb" data-fh="MED"><img src="img/shop/balm-tin.svg" alt></span><span class="fh-thumb" data-fh="MED"><img src="img/shop/amber-tincture.svg" alt></span></span></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><span class="fh-thumb-gallery" data-fh="MED-2.2"><span class="fh-thumb" data-fh="MED"><img src="img/shop/ceramic-jar.svg" alt></span><span class="fh-thumb" data-fh="MED"><img src="img/shop/candle.svg" alt></span><span class="fh-thumb" data-fh="MED"><img src="img/shop/soap.svg" alt></span><span class="fh-thumb" data-fh="MED"><img src="img/shop/dropper.svg" alt></span><span class="fh-thumb" data-fh="MED"><img src="img/shop/balm-tin.svg" alt></span><span class="fh-thumb" data-fh="MED"><img src="img/shop/amber-tincture.svg" alt></span></span></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><span class="fh-thumb-gallery" data-fh="MED-2.2"><span class="fh-thumb" data-fh="MED"><img src="img/shop/ceramic-jar.svg" alt></span><span class="fh-thumb" data-fh="MED"><img src="img/shop/candle.svg" alt></span><span class="fh-thumb" data-fh="MED"><img src="img/shop/soap.svg" alt></span><span class="fh-thumb" data-fh="MED"><img src="img/shop/dropper.svg" alt></span><span class="fh-thumb" data-fh="MED"><img src="img/shop/balm-tin.svg" alt></span><span class="fh-thumb" data-fh="MED"><img src="img/shop/amber-tincture.svg" alt></span></span></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><span class="fh-thumb-gallery" data-fh="MED-2.2"><span class="fh-thumb" data-fh="MED"><img src="img/shop/ceramic-jar.svg" alt></span><span class="fh-thumb" data-fh="MED"><img src="img/shop/candle.svg" alt></span><span class="fh-thumb" data-fh="MED"><img src="img/shop/soap.svg" alt></span><span class="fh-thumb" data-fh="MED"><img src="img/shop/dropper.svg" alt></span><span class="fh-thumb" data-fh="MED"><img src="img/shop/balm-tin.svg" alt></span><span class="fh-thumb" data-fh="MED"><img src="img/shop/amber-tincture.svg" alt></span></span></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><span class="fh-thumb-gallery" data-fh="MED-2.2"><span class="fh-thumb" data-fh="MED"><img src="img/shop/ceramic-jar.svg" alt></span><span class="fh-thumb" data-fh="MED"><img src="img/shop/candle.svg" alt></span><span class="fh-thumb" data-fh="MED"><img src="img/shop/soap.svg" alt></span><span class="fh-thumb" data-fh="MED"><img src="img/shop/dropper.svg" alt></span><span class="fh-thumb" data-fh="MED"><img src="img/shop/balm-tin.svg" alt></span><span class="fh-thumb" data-fh="MED"><img src="img/shop/amber-tincture.svg" alt></span></span></div></div>
 ```
 
 ## INV · Invoice

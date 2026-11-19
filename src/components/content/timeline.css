@@ -43,17 +43,13 @@
         inset-inline-start: calc(var(--_x) - var(--_dot) / 2);
       }
 
+      /* The time is a Stamp (STM, caps); the timeline places it. */
       & > time,
       & > .fh-timeline__when {
         grid-column: 1;
         padding-block-start: var(--fh-gap-bound);
-        color: var(--fh-color-text-subtle);
-        font-family: var(--fh-font-mono);
-        font-size: var(--fh-type-fine);
-        letter-spacing: var(--fh-tracking-wider);
         text-align: end;
-        text-transform: uppercase;
-        font-variant-numeric: tabular-nums;
+        white-space: normal;
       }
 
       & > :not(time, .fh-timeline__when) {

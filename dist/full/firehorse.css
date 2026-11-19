@@ -14673,13 +14673,8 @@
       }
 
       & > time, & > .fh-timeline__when {
-        color: var(--fh-color-text-subtle);
-        font-family: var(--fh-font-mono);
-        font-size: var(--fh-type-fine);
-        letter-spacing: var(--fh-tracking-wider);
         text-align: end;
-        text-transform: uppercase;
-        font-variant-numeric: tabular-nums;
+        white-space: normal;
         grid-column: 1;
         padding-block-start: var(--fh-gap-bound);
       }
@@ -14830,6 +14825,37 @@
     .fh-rail {
       --_c: CanvasText;
     }
+  }
+
+  .fh-stamp, .fh-timeline > li > :is(time, .fh-timeline__when), .fh-activity-log__time, .fh-message__time, .fh-activity__time, .fh-milestones__date, .fh-phases__date {
+    color: var(--fh-stamp-color, var(--fh-color-text-subtle));
+    font-family: var(--fh-font-mono);
+    font-size: var(--fh-stamp-text, var(--fh-size-control-caps, var(--fh-type-fine)));
+    font-weight: var(--fh-weight-regular);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: var(--fh-tracking-mono);
+    line-height: var(--fh-leading-snug);
+    text-transform: none;
+    white-space: nowrap;
+  }
+
+  .fh-stamp {
+    align-items: baseline;
+    gap: calc(var(--fh-size-gap, .5rem) / 2);
+    display: inline-flex;
+  }
+
+  .fh-stamp__sep {
+    color: var(--fh-color-text-ghost);
+  }
+
+  .fh-stamp--caps, .fh-timeline > li > :is(time, .fh-timeline__when), .fh-milestones__date, .fh-phases__date {
+    letter-spacing: var(--fh-tracking-wider);
+    text-transform: uppercase;
+  }
+
+  .fh-stamp[data-tone], [data-state="now"] > :is(.fh-milestones__date, .fh-phases__date) {
+    color: var(--fh-tone);
   }
 
   .fh-chat {
@@ -15431,14 +15457,6 @@
   .fh-activity-log__actor {
     color: var(--fh-color-text);
     font-weight: var(--fh-weight-bold);
-  }
-
-  .fh-activity-log__time {
-    color: var(--fh-color-text-subtle);
-    font-family: var(--fh-font-mono);
-    font-size: var(--fh-type-fine);
-    letter-spacing: var(--fh-tracking-mono);
-    font-variant-numeric: tabular-nums;
   }
 
   .fh-activity-log__summary {
@@ -23163,14 +23181,6 @@
 
   .fh-panel-section--metrics .fh-metrics {
     --fh-metrics-min: 9rem;
-  }
-
-  .fh-message__time {
-    color: var(--fh-color-text-subtle);
-    font-family: var(--fh-font-mono);
-    font-size: var(--fh-type-fine);
-    letter-spacing: var(--fh-tracking-mono);
-    font-variant-numeric: tabular-nums;
   }
 
   .fh-message__head {

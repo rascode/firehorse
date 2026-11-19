@@ -7363,6 +7363,123 @@
       "tier": "free"
     },
     {
+      "id": "STM",
+      "name": "Stamp",
+      "section": "Content",
+      "anchor": "c-stamp",
+      "page": "/components/content/",
+      "url": "https://firehorse.rascode.dev/components/content/stamp/",
+      "summary": "A time or a date in mono with tabular figures, in the subtle ink: absolute, relative or a range; caps for a date that heads a timeline entry; toned for now, due or late. It takes the caps rail's text, like a badge. Neutral. Each row runs extra small to extra large.",
+      "classes": [
+        "fh-cluster",
+        "fh-stamp",
+        "fh-stamp__sep",
+        "fh-stamp--caps"
+      ],
+      "markup": "<div class=\"fh-cluster\"><span data-fh-size=\"xs\"><time class=\"fh-stamp\" data-fh=\"STM-1.1\" datetime=\"2026-11-19T20:41\">8:41 PM</time></span><span data-fh-size=\"sm\"><time class=\"fh-stamp\" data-fh=\"STM-1.1\" datetime=\"2026-11-19T20:41\">8:41 PM</time></span><span data-fh-size=\"md\"><time class=\"fh-stamp\" data-fh=\"STM-1.1\" datetime=\"2026-11-19T20:41\">8:41 PM</time></span><span data-fh-size=\"lg\"><time class=\"fh-stamp\" data-fh=\"STM-1.1\" datetime=\"2026-11-19T20:41\">8:41 PM</time></span><span data-fh-size=\"xl\"><time class=\"fh-stamp\" data-fh=\"STM-1.1\" datetime=\"2026-11-19T20:41\">8:41 PM</time></span></div>",
+      "groups": [
+        {
+          "id": "STM-1",
+          "name": "Time",
+          "summary": "",
+          "variants": [
+            "STM-1.1",
+            "STM-1.2",
+            "STM-1.3"
+          ],
+          "markup": "<div class=\"fh-cluster\"><span data-fh-size=\"xs\"><time class=\"fh-stamp\" data-fh=\"STM-1.1\" datetime=\"2026-11-19T20:41\">8:41 PM</time></span><span data-fh-size=\"sm\"><time class=\"fh-stamp\" data-fh=\"STM-1.1\" datetime=\"2026-11-19T20:41\">8:41 PM</time></span><span data-fh-size=\"md\"><time class=\"fh-stamp\" data-fh=\"STM-1.1\" datetime=\"2026-11-19T20:41\">8:41 PM</time></span><span data-fh-size=\"lg\"><time class=\"fh-stamp\" data-fh=\"STM-1.1\" datetime=\"2026-11-19T20:41\">8:41 PM</time></span><span data-fh-size=\"xl\"><time class=\"fh-stamp\" data-fh=\"STM-1.1\" datetime=\"2026-11-19T20:41\">8:41 PM</time></span></div>",
+          "markupFrom": "variant"
+        },
+        {
+          "id": "STM-2",
+          "name": "Look",
+          "summary": "",
+          "variants": [
+            "STM-2.1",
+            "STM-2.2"
+          ],
+          "markup": "<div class=\"fh-cluster\"><span data-fh-size=\"xs\"><time class=\"fh-stamp fh-stamp--caps\" data-fh=\"STM-2.1\" datetime=\"2026-11-01\">Nov 1</time></span><span data-fh-size=\"sm\"><time class=\"fh-stamp fh-stamp--caps\" data-fh=\"STM-2.1\" datetime=\"2026-11-01\">Nov 1</time></span><span data-fh-size=\"md\"><time class=\"fh-stamp fh-stamp--caps\" data-fh=\"STM-2.1\" datetime=\"2026-11-01\">Nov 1</time></span><span data-fh-size=\"lg\"><time class=\"fh-stamp fh-stamp--caps\" data-fh=\"STM-2.1\" datetime=\"2026-11-01\">Nov 1</time></span><span data-fh-size=\"xl\"><time class=\"fh-stamp fh-stamp--caps\" data-fh=\"STM-2.1\" datetime=\"2026-11-01\">Nov 1</time></span></div>",
+          "markupFrom": "variant"
+        }
+      ],
+      "variants": [
+        {
+          "id": "STM-1.1",
+          "group": "STM-1",
+          "name": "Absolute",
+          "classes": [
+            "fh-cluster",
+            "fh-stamp"
+          ],
+          "config": {},
+          "markup": "<div class=\"fh-cluster\"><span data-fh-size=\"xs\"><time class=\"fh-stamp\" data-fh=\"STM-1.1\" datetime=\"2026-11-19T20:41\">8:41 PM</time></span><span data-fh-size=\"sm\"><time class=\"fh-stamp\" data-fh=\"STM-1.1\" datetime=\"2026-11-19T20:41\">8:41 PM</time></span><span data-fh-size=\"md\"><time class=\"fh-stamp\" data-fh=\"STM-1.1\" datetime=\"2026-11-19T20:41\">8:41 PM</time></span><span data-fh-size=\"lg\"><time class=\"fh-stamp\" data-fh=\"STM-1.1\" datetime=\"2026-11-19T20:41\">8:41 PM</time></span><span data-fh-size=\"xl\"><time class=\"fh-stamp\" data-fh=\"STM-1.1\" datetime=\"2026-11-19T20:41\">8:41 PM</time></span></div>",
+          "tier": "free"
+        },
+        {
+          "id": "STM-1.2",
+          "group": "STM-1",
+          "name": "Relative",
+          "classes": [
+            "fh-cluster",
+            "fh-stamp"
+          ],
+          "config": {},
+          "markup": "<div class=\"fh-cluster\"><span data-fh-size=\"xs\"><time class=\"fh-stamp\" data-fh=\"STM-1.2\" datetime=\"2026-11-19T18:41\">2h ago</time></span><span data-fh-size=\"sm\"><time class=\"fh-stamp\" data-fh=\"STM-1.2\" datetime=\"2026-11-19T18:41\">2h ago</time></span><span data-fh-size=\"md\"><time class=\"fh-stamp\" data-fh=\"STM-1.2\" datetime=\"2026-11-19T18:41\">2h ago</time></span><span data-fh-size=\"lg\"><time class=\"fh-stamp\" data-fh=\"STM-1.2\" datetime=\"2026-11-19T18:41\">2h ago</time></span><span data-fh-size=\"xl\"><time class=\"fh-stamp\" data-fh=\"STM-1.2\" datetime=\"2026-11-19T18:41\">2h ago</time></span></div>",
+          "tier": "free"
+        },
+        {
+          "id": "STM-1.3",
+          "group": "STM-1",
+          "name": "Range",
+          "classes": [
+            "fh-cluster",
+            "fh-stamp",
+            "fh-stamp__sep"
+          ],
+          "config": {},
+          "markup": "<div class=\"fh-cluster\"><span data-fh-size=\"xs\"><span class=\"fh-stamp\" data-fh=\"STM-1.3\"><time datetime=\"2026-11-01\">Nov 1</time><span class=\"fh-stamp__sep\">–</span><time datetime=\"2026-11-09\">Nov 9</time></span></span><span data-fh-size=\"sm\"><span class=\"fh-stamp\" data-fh=\"STM-1.3\"><time datetime=\"2026-11-01\">Nov 1</time><span class=\"fh-stamp__sep\">–</span><time datetime=\"2026-11-09\">Nov 9</time></span></span><span data-fh-size=\"md\"><span class=\"fh-stamp\" data-fh=\"STM-1.3\"><time datetime=\"2026-11-01\">Nov 1</time><span class=\"fh-stamp__sep\">–</span><time datetime=\"2026-11-09\">Nov 9</time></span></span><span data-fh-size=\"lg\"><span class=\"fh-stamp\" data-fh=\"STM-1.3\"><time datetime=\"2026-11-01\">Nov 1</time><span class=\"fh-stamp__sep\">–</span><time datetime=\"2026-11-09\">Nov 9</time></span></span><span data-fh-size=\"xl\"><span class=\"fh-stamp\" data-fh=\"STM-1.3\"><time datetime=\"2026-11-01\">Nov 1</time><span class=\"fh-stamp__sep\">–</span><time datetime=\"2026-11-09\">Nov 9</time></span></span></div>",
+          "tier": "free"
+        },
+        {
+          "id": "STM-2.1",
+          "group": "STM-2",
+          "name": "Caps",
+          "classes": [
+            "fh-cluster",
+            "fh-stamp",
+            "fh-stamp--caps"
+          ],
+          "config": {},
+          "markup": "<div class=\"fh-cluster\"><span data-fh-size=\"xs\"><time class=\"fh-stamp fh-stamp--caps\" data-fh=\"STM-2.1\" datetime=\"2026-11-01\">Nov 1</time></span><span data-fh-size=\"sm\"><time class=\"fh-stamp fh-stamp--caps\" data-fh=\"STM-2.1\" datetime=\"2026-11-01\">Nov 1</time></span><span data-fh-size=\"md\"><time class=\"fh-stamp fh-stamp--caps\" data-fh=\"STM-2.1\" datetime=\"2026-11-01\">Nov 1</time></span><span data-fh-size=\"lg\"><time class=\"fh-stamp fh-stamp--caps\" data-fh=\"STM-2.1\" datetime=\"2026-11-01\">Nov 1</time></span><span data-fh-size=\"xl\"><time class=\"fh-stamp fh-stamp--caps\" data-fh=\"STM-2.1\" datetime=\"2026-11-01\">Nov 1</time></span></div>",
+          "tier": "free"
+        },
+        {
+          "id": "STM-2.2",
+          "group": "STM-2",
+          "name": "Toned",
+          "classes": [
+            "fh-cluster",
+            "fh-stamp"
+          ],
+          "config": {},
+          "markup": "<div class=\"fh-cluster\"><span data-fh-size=\"xs\"><time class=\"fh-stamp\" data-fh=\"STM-2.2\" data-tone=\"lime\" datetime=\"2026-11-19\">Today</time></span><span data-fh-size=\"sm\"><time class=\"fh-stamp\" data-fh=\"STM-2.2\" data-tone=\"lime\" datetime=\"2026-11-19\">Today</time></span><span data-fh-size=\"md\"><time class=\"fh-stamp\" data-fh=\"STM-2.2\" data-tone=\"lime\" datetime=\"2026-11-19\">Today</time></span><span data-fh-size=\"lg\"><time class=\"fh-stamp\" data-fh=\"STM-2.2\" data-tone=\"lime\" datetime=\"2026-11-19\">Today</time></span><span data-fh-size=\"xl\"><time class=\"fh-stamp\" data-fh=\"STM-2.2\" data-tone=\"lime\" datetime=\"2026-11-19\">Today</time></span></div>",
+          "tier": "free"
+        }
+      ],
+      "stageClasses": [
+        "fh-dl",
+        "fh-cluster",
+        "fh-stamp",
+        "fh-stamp__sep",
+        "fh-stamp--caps"
+      ],
+      "layer": "part",
+      "transparent": false,
+      "slots": [],
+      "compositions": [],
+      "tier": "free"
+    },
+    {
       "id": "STA",
       "name": "Stats strip",
       "section": "Content",
@@ -14470,6 +14587,133 @@
       "tier": "free"
     },
     {
+      "id": "MED",
+      "name": "Media",
+      "section": "Values",
+      "anchor": "c-thumbnail",
+      "page": "/data/",
+      "url": "https://firehorse.rascode.dev/data/media/",
+      "summary": "A small framed picture of a file: the image, a portrait page, or a tile that names its kind; a row with +N after the limit, and a gallery that wraps. On the inline rail: side, corner and the tile's mono caps step together. Neutral. Each row runs extra small to extra large.",
+      "classes": [
+        "fh-cluster",
+        "fh-thumb",
+        "fh-thumb--portrait",
+        "fh-thumb--tile",
+        "fh-thumbs-row",
+        "fh-thumb--more",
+        "fh-thumb-gallery"
+      ],
+      "markup": "<div class=\"fh-cluster\"><span data-fh-size=\"xs\"><span class=\"fh-thumb\" data-fh=\"MED-1.1\"><img src=\"img/shop/ceramic-jar.svg\" alt></span></span><span data-fh-size=\"sm\"><span class=\"fh-thumb\" data-fh=\"MED-1.1\"><img src=\"img/shop/ceramic-jar.svg\" alt></span></span><span data-fh-size=\"md\"><span class=\"fh-thumb\" data-fh=\"MED-1.1\"><img src=\"img/shop/ceramic-jar.svg\" alt></span></span><span data-fh-size=\"lg\"><span class=\"fh-thumb\" data-fh=\"MED-1.1\"><img src=\"img/shop/ceramic-jar.svg\" alt></span></span><span data-fh-size=\"xl\"><span class=\"fh-thumb\" data-fh=\"MED-1.1\"><img src=\"img/shop/ceramic-jar.svg\" alt></span></span></div>",
+      "groups": [
+        {
+          "id": "MED-1",
+          "name": "Thumbnail",
+          "summary": "",
+          "variants": [
+            "MED-1.1",
+            "MED-1.2",
+            "MED-1.3"
+          ],
+          "markup": "<div class=\"fh-cluster\"><span data-fh-size=\"xs\"><span class=\"fh-thumb\" data-fh=\"MED-1.1\"><img src=\"img/shop/ceramic-jar.svg\" alt></span></span><span data-fh-size=\"sm\"><span class=\"fh-thumb\" data-fh=\"MED-1.1\"><img src=\"img/shop/ceramic-jar.svg\" alt></span></span><span data-fh-size=\"md\"><span class=\"fh-thumb\" data-fh=\"MED-1.1\"><img src=\"img/shop/ceramic-jar.svg\" alt></span></span><span data-fh-size=\"lg\"><span class=\"fh-thumb\" data-fh=\"MED-1.1\"><img src=\"img/shop/ceramic-jar.svg\" alt></span></span><span data-fh-size=\"xl\"><span class=\"fh-thumb\" data-fh=\"MED-1.1\"><img src=\"img/shop/ceramic-jar.svg\" alt></span></span></div>",
+          "markupFrom": "variant"
+        },
+        {
+          "id": "MED-2",
+          "name": "Sets",
+          "summary": "",
+          "variants": [
+            "MED-2.1",
+            "MED-2.2"
+          ],
+          "markup": "<div class=\"fh-cluster\"><span data-fh-size=\"xs\"><span class=\"fh-thumbs-row\" data-fh=\"MED-2.1\" role=\"group\" aria-label=\"5 images\"><span class=\"fh-thumb\" data-fh=\"MED\"><img src=\"img/shop/ceramic-jar.svg\" alt></span><span class=\"fh-thumb\" data-fh=\"MED\"><img src=\"img/shop/candle.svg\" alt></span><span class=\"fh-thumb\" data-fh=\"MED\"><img src=\"img/shop/soap.svg\" alt></span><span class=\"fh-thumb fh-thumb--tile fh-thumb--more\" data-fh=\"MED\" aria-hidden=\"true\">+2</span></span></span><span data-fh-size=\"sm\"><span class=\"fh-thumbs-row\" data-fh=\"MED-2.1\" role=\"group\" aria-label=\"5 images\"><span class=\"fh-thumb\" data-fh=\"MED\"><img src=\"img/shop/ceramic-jar.svg\" alt></span><span class=\"fh-thumb\" data-fh=\"MED\"><img src=\"img/shop/candle.svg\" alt></span><span class=\"fh-thumb\" data-fh=\"MED\"><img src=\"img/shop/soap.svg\" alt></span><span class=\"fh-thumb fh-thumb--tile fh-thumb--more\" data-fh=\"MED\" aria-hidden=\"true\">+2</span></span></span><span data-fh-size=\"md\"><span class=\"fh-thumbs-row\" data-fh=\"MED-2.1\" role=\"group\" aria-label=\"5 images\"><span class=\"fh-thumb\" data-fh=\"MED\"><img src=\"img/shop/ceramic-jar.svg\" alt></span><span class=\"fh-thumb\" data-fh=\"MED\"><img src=\"img/shop/candle.svg\" alt></span><span class=\"fh-thumb\" data-fh=\"MED\"><img src=\"img/shop/soap.svg\" alt></span><span class=\"fh-thumb fh-thumb--tile fh-thumb--more\" data-fh=\"MED\" aria-hidden=\"true\">+2</span></span></span><span data-fh-size=\"lg\"><span class=\"fh-thumbs-row\" data-fh=\"MED-2.1\" role=\"group\" aria-label=\"5 images\"><span class=\"fh-thumb\" data-fh=\"MED\"><img src=\"img/shop/ceramic-jar.svg\" alt></span><span class=\"fh-thumb\" data-fh=\"MED\"><img src=\"img/shop/candle.svg\" alt></span><span class=\"fh-thumb\" data-fh=\"MED\"><img src=\"img/shop/soap.svg\" alt></span><span class=\"fh-thumb fh-thumb--tile fh-thumb--more\" data-fh=\"MED\" aria-hidden=\"true\">+2</span></span></span><span data-fh-size=\"xl\"><span class=\"fh-thumbs-row\" data-fh=\"MED-2.1\" role=\"group\" aria-label=\"5 images\"><span class=\"fh-thumb\" data-fh=\"MED\"><img src=\"img/shop/ceramic-jar.svg\" alt></span><span class=\"fh-thumb\" data-fh=\"MED\"><img src=\"img/shop/candle.svg\" alt></span><span class=\"fh-thumb\" data-fh=\"MED\"><img src=\"img/shop/soap.svg\" alt></span><span class=\"fh-thumb fh-thumb--tile fh-thumb--more\" data-fh=\"MED\" aria-hidden=\"true\">+2</span></span></span></div>",
+          "markupFrom": "variant"
+        }
+      ],
+      "variants": [
+        {
+          "id": "MED-1.1",
+          "group": "MED-1",
+          "name": "Image",
+          "classes": [
+            "fh-cluster",
+            "fh-thumb"
+          ],
+          "config": {},
+          "markup": "<div class=\"fh-cluster\"><span data-fh-size=\"xs\"><span class=\"fh-thumb\" data-fh=\"MED-1.1\"><img src=\"img/shop/ceramic-jar.svg\" alt></span></span><span data-fh-size=\"sm\"><span class=\"fh-thumb\" data-fh=\"MED-1.1\"><img src=\"img/shop/ceramic-jar.svg\" alt></span></span><span data-fh-size=\"md\"><span class=\"fh-thumb\" data-fh=\"MED-1.1\"><img src=\"img/shop/ceramic-jar.svg\" alt></span></span><span data-fh-size=\"lg\"><span class=\"fh-thumb\" data-fh=\"MED-1.1\"><img src=\"img/shop/ceramic-jar.svg\" alt></span></span><span data-fh-size=\"xl\"><span class=\"fh-thumb\" data-fh=\"MED-1.1\"><img src=\"img/shop/ceramic-jar.svg\" alt></span></span></div>",
+          "tier": "free"
+        },
+        {
+          "id": "MED-1.2",
+          "group": "MED-1",
+          "name": "Portrait",
+          "classes": [
+            "fh-cluster",
+            "fh-thumb",
+            "fh-thumb--portrait"
+          ],
+          "config": {},
+          "markup": "<div class=\"fh-cluster\"><span data-fh-size=\"xs\"><span class=\"fh-thumb fh-thumb--portrait\" data-fh=\"MED-1.2\"><img src=\"img/shop/candle.svg\" alt></span></span><span data-fh-size=\"sm\"><span class=\"fh-thumb fh-thumb--portrait\" data-fh=\"MED-1.2\"><img src=\"img/shop/candle.svg\" alt></span></span><span data-fh-size=\"md\"><span class=\"fh-thumb fh-thumb--portrait\" data-fh=\"MED-1.2\"><img src=\"img/shop/candle.svg\" alt></span></span><span data-fh-size=\"lg\"><span class=\"fh-thumb fh-thumb--portrait\" data-fh=\"MED-1.2\"><img src=\"img/shop/candle.svg\" alt></span></span><span data-fh-size=\"xl\"><span class=\"fh-thumb fh-thumb--portrait\" data-fh=\"MED-1.2\"><img src=\"img/shop/candle.svg\" alt></span></span></div>",
+          "tier": "free"
+        },
+        {
+          "id": "MED-1.3",
+          "group": "MED-1",
+          "name": "Tile",
+          "classes": [
+            "fh-cluster",
+            "fh-thumb",
+            "fh-thumb--tile"
+          ],
+          "config": {},
+          "markup": "<div class=\"fh-cluster\"><span data-fh-size=\"xs\"><span class=\"fh-thumb fh-thumb--tile\" data-fh=\"MED-1.3\">PDF</span></span><span data-fh-size=\"sm\"><span class=\"fh-thumb fh-thumb--tile\" data-fh=\"MED-1.3\">PDF</span></span><span data-fh-size=\"md\"><span class=\"fh-thumb fh-thumb--tile\" data-fh=\"MED-1.3\">PDF</span></span><span data-fh-size=\"lg\"><span class=\"fh-thumb fh-thumb--tile\" data-fh=\"MED-1.3\">PDF</span></span><span data-fh-size=\"xl\"><span class=\"fh-thumb fh-thumb--tile\" data-fh=\"MED-1.3\">PDF</span></span></div>",
+          "tier": "free"
+        },
+        {
+          "id": "MED-2.1",
+          "group": "MED-2",
+          "name": "Row, +N",
+          "classes": [
+            "fh-cluster",
+            "fh-thumbs-row",
+            "fh-thumb",
+            "fh-thumb--tile",
+            "fh-thumb--more"
+          ],
+          "config": {},
+          "markup": "<div class=\"fh-cluster\"><span data-fh-size=\"xs\"><span class=\"fh-thumbs-row\" data-fh=\"MED-2.1\" role=\"group\" aria-label=\"5 images\"><span class=\"fh-thumb\" data-fh=\"MED\"><img src=\"img/shop/ceramic-jar.svg\" alt></span><span class=\"fh-thumb\" data-fh=\"MED\"><img src=\"img/shop/candle.svg\" alt></span><span class=\"fh-thumb\" data-fh=\"MED\"><img src=\"img/shop/soap.svg\" alt></span><span class=\"fh-thumb fh-thumb--tile fh-thumb--more\" data-fh=\"MED\" aria-hidden=\"true\">+2</span></span></span><span data-fh-size=\"sm\"><span class=\"fh-thumbs-row\" data-fh=\"MED-2.1\" role=\"group\" aria-label=\"5 images\"><span class=\"fh-thumb\" data-fh=\"MED\"><img src=\"img/shop/ceramic-jar.svg\" alt></span><span class=\"fh-thumb\" data-fh=\"MED\"><img src=\"img/shop/candle.svg\" alt></span><span class=\"fh-thumb\" data-fh=\"MED\"><img src=\"img/shop/soap.svg\" alt></span><span class=\"fh-thumb fh-thumb--tile fh-thumb--more\" data-fh=\"MED\" aria-hidden=\"true\">+2</span></span></span><span data-fh-size=\"md\"><span class=\"fh-thumbs-row\" data-fh=\"MED-2.1\" role=\"group\" aria-label=\"5 images\"><span class=\"fh-thumb\" data-fh=\"MED\"><img src=\"img/shop/ceramic-jar.svg\" alt></span><span class=\"fh-thumb\" data-fh=\"MED\"><img src=\"img/shop/candle.svg\" alt></span><span class=\"fh-thumb\" data-fh=\"MED\"><img src=\"img/shop/soap.svg\" alt></span><span class=\"fh-thumb fh-thumb--tile fh-thumb--more\" data-fh=\"MED\" aria-hidden=\"true\">+2</span></span></span><span data-fh-size=\"lg\"><span class=\"fh-thumbs-row\" data-fh=\"MED-2.1\" role=\"group\" aria-label=\"5 images\"><span class=\"fh-thumb\" data-fh=\"MED\"><img src=\"img/shop/ceramic-jar.svg\" alt></span><span class=\"fh-thumb\" data-fh=\"MED\"><img src=\"img/shop/candle.svg\" alt></span><span class=\"fh-thumb\" data-fh=\"MED\"><img src=\"img/shop/soap.svg\" alt></span><span class=\"fh-thumb fh-thumb--tile fh-thumb--more\" data-fh=\"MED\" aria-hidden=\"true\">+2</span></span></span><span data-fh-size=\"xl\"><span class=\"fh-thumbs-row\" data-fh=\"MED-2.1\" role=\"group\" aria-label=\"5 images\"><span class=\"fh-thumb\" data-fh=\"MED\"><img src=\"img/shop/ceramic-jar.svg\" alt></span><span class=\"fh-thumb\" data-fh=\"MED\"><img src=\"img/shop/candle.svg\" alt></span><span class=\"fh-thumb\" data-fh=\"MED\"><img src=\"img/shop/soap.svg\" alt></span><span class=\"fh-thumb fh-thumb--tile fh-thumb--more\" data-fh=\"MED\" aria-hidden=\"true\">+2</span></span></span></div>",
+          "tier": "free"
+        },
+        {
+          "id": "MED-2.2",
+          "group": "MED-2",
+          "name": "Gallery",
+          "classes": [
+            "fh-cluster",
+            "fh-thumb-gallery",
+            "fh-thumb"
+          ],
+          "config": {},
+          "markup": "<div class=\"fh-cluster\" style=\"flex-wrap: nowrap; align-items: center\"><div data-fh-size=\"xs\" style=\"flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center\"><span class=\"fh-thumb-gallery\" data-fh=\"MED-2.2\"><span class=\"fh-thumb\" data-fh=\"MED\"><img src=\"img/shop/ceramic-jar.svg\" alt></span><span class=\"fh-thumb\" data-fh=\"MED\"><img src=\"img/shop/candle.svg\" alt></span><span class=\"fh-thumb\" data-fh=\"MED\"><img src=\"img/shop/soap.svg\" alt></span><span class=\"fh-thumb\" data-fh=\"MED\"><img src=\"img/shop/dropper.svg\" alt></span><span class=\"fh-thumb\" data-fh=\"MED\"><img src=\"img/shop/balm-tin.svg\" alt></span><span class=\"fh-thumb\" data-fh=\"MED\"><img src=\"img/shop/amber-tincture.svg\" alt></span></span></div><div data-fh-size=\"sm\" style=\"flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center\"><span class=\"fh-thumb-gallery\" data-fh=\"MED-2.2\"><span class=\"fh-thumb\" data-fh=\"MED\"><img src=\"img/shop/ceramic-jar.svg\" alt></span><span class=\"fh-thumb\" data-fh=\"MED\"><img src=\"img/shop/candle.svg\" alt></span><span class=\"fh-thumb\" data-fh=\"MED\"><img src=\"img/shop/soap.svg\" alt></span><span class=\"fh-thumb\" data-fh=\"MED\"><img src=\"img/shop/dropper.svg\" alt></span><span class=\"fh-thumb\" data-fh=\"MED\"><img src=\"img/shop/balm-tin.svg\" alt></span><span class=\"fh-thumb\" data-fh=\"MED\"><img src=\"img/shop/amber-tincture.svg\" alt></span></span></div><div data-fh-size=\"md\" style=\"flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center\"><span class=\"fh-thumb-gallery\" data-fh=\"MED-2.2\"><span class=\"fh-thumb\" data-fh=\"MED\"><img src=\"img/shop/ceramic-jar.svg\" alt></span><span class=\"fh-thumb\" data-fh=\"MED\"><img src=\"img/shop/candle.svg\" alt></span><span class=\"fh-thumb\" data-fh=\"MED\"><img src=\"img/shop/soap.svg\" alt></span><span class=\"fh-thumb\" data-fh=\"MED\"><img src=\"img/shop/dropper.svg\" alt></span><span class=\"fh-thumb\" data-fh=\"MED\"><img src=\"img/shop/balm-tin.svg\" alt></span><span class=\"fh-thumb\" data-fh=\"MED\"><img src=\"img/shop/amber-tincture.svg\" alt></span></span></div><div data-fh-size=\"lg\" style=\"flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center\"><span class=\"fh-thumb-gallery\" data-fh=\"MED-2.2\"><span class=\"fh-thumb\" data-fh=\"MED\"><img src=\"img/shop/ceramic-jar.svg\" alt></span><span class=\"fh-thumb\" data-fh=\"MED\"><img src=\"img/shop/candle.svg\" alt></span><span class=\"fh-thumb\" data-fh=\"MED\"><img src=\"img/shop/soap.svg\" alt></span><span class=\"fh-thumb\" data-fh=\"MED\"><img src=\"img/shop/dropper.svg\" alt></span><span class=\"fh-thumb\" data-fh=\"MED\"><img src=\"img/shop/balm-tin.svg\" alt></span><span class=\"fh-thumb\" data-fh=\"MED\"><img src=\"img/shop/amber-tincture.svg\" alt></span></span></div><div data-fh-size=\"xl\" style=\"flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center\"><span class=\"fh-thumb-gallery\" data-fh=\"MED-2.2\"><span class=\"fh-thumb\" data-fh=\"MED\"><img src=\"img/shop/ceramic-jar.svg\" alt></span><span class=\"fh-thumb\" data-fh=\"MED\"><img src=\"img/shop/candle.svg\" alt></span><span class=\"fh-thumb\" data-fh=\"MED\"><img src=\"img/shop/soap.svg\" alt></span><span class=\"fh-thumb\" data-fh=\"MED\"><img src=\"img/shop/dropper.svg\" alt></span><span class=\"fh-thumb\" data-fh=\"MED\"><img src=\"img/shop/balm-tin.svg\" alt></span><span class=\"fh-thumb\" data-fh=\"MED\"><img src=\"img/shop/amber-tincture.svg\" alt></span></span></div></div>",
+          "tier": "free"
+        }
+      ],
+      "stageClasses": [
+        "fh-dl",
+        "fh-cluster",
+        "fh-thumb",
+        "fh-thumb--portrait",
+        "fh-thumb--tile",
+        "fh-thumbs-row",
+        "fh-thumb--more",
+        "fh-thumb-gallery"
+      ],
+      "layer": "part",
+      "transparent": false,
+      "slots": [],
+      "compositions": [],
+      "tier": "free"
+    },
+    {
       "id": "INV",
       "name": "Invoice",
       "section": "Invoice",
@@ -16280,6 +16524,7 @@
     "fh-tile": "TIL",
     "fh-node": "NOD",
     "fh-rail": "RAL",
+    "fh-stamp": "STM",
     "fh-checklist": "CKL",
     "fh-step": "STP",
     "fh-carousel": "CAR",
@@ -16297,6 +16542,7 @@
     "fh-choice": "CHO",
     "fh-datatable": "DTB",
     "fh-table": "TBL",
+    "fh-media": "MED",
     "fh-invoice": "INV",
     "fh-rotator": "WRT",
     "fh-split": "ESP",
@@ -16332,6 +16578,7 @@
     "fh-dt": "DTB",
     "fh-tbl": "TBL",
     "fh-metric": "MET",
+    "fh-thumb": "MED",
     "fh-theme-menu": "THS",
     "fh-activity-log": "TML",
     "fh-keyfield": "KEY",
@@ -16468,6 +16715,7 @@
     "fh-spacer-grid",
     "fh-sparkline",
     "fh-spinner",
+    "fh-stamp",
     "fh-stats",
     "fh-status",
     "fh-stepper",
@@ -16483,6 +16731,9 @@
     "fh-testimonial",
     "fh-textarea",
     "fh-theme-menu",
+    "fh-thumb",
+    "fh-thumb-gallery",
+    "fh-thumbs-row",
     "fh-tier",
     "fh-tier-scale",
     "fh-tiers",

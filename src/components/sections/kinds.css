@@ -72,15 +72,7 @@
     --fh-metrics-min: 9rem;
   }
 
-  /* Chat: the speaker and the time share the line above the message. */
-  .fh-message__time {
-    color: var(--fh-color-text-subtle);
-    font-family: var(--fh-font-mono);
-    font-size: var(--fh-type-fine);
-    letter-spacing: var(--fh-tracking-mono);
-    font-variant-numeric: tabular-nums;
-  }
-
+  /* Chat: the speaker and the time share the line above the message (the time is a Stamp, STM). */
   .fh-message__head {
     display: flex;
     align-items: baseline;

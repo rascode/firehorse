@@ -656,6 +656,20 @@
       }
     },
     {
+      "id": "STM",
+      "name": "Stamp",
+      "category": "content",
+      "status": "live",
+      "tier": "free",
+      "versions": {
+        "STM-1.1": 1,
+        "STM-1.2": 1,
+        "STM-1.3": 1,
+        "STM-2.1": 1,
+        "STM-2.2": 1
+      }
+    },
+    {
       "id": "CKL",
       "name": "Checklist",
       "category": "content",
@@ -1636,7 +1650,7 @@
     {
       "id": "MED",
       "name": "Media",
-      "category": "media",
+      "category": "data",
       "status": "live",
       "tier": "free",
       "versions": {

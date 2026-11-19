@@ -139,6 +139,7 @@
 @import "./components/content/timeline.css";
 @import "./components/content/node.css";
 @import "./components/content/rail.css";
+@import "./components/content/stamp.css";
 @import "./components/content/chat.css";
 @import "./components/content/fold.css";
 @import "./components/content/image-stack.css";
