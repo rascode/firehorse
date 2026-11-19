@@ -4702,15 +4702,16 @@
           order: 0;
         }
 
-        & > .fh-menu__line {
+        & > .fh-menu__note {
           order: 1;
           justify-self: auto;
-          max-inline-size: none;
         }
 
-        & > .fh-menu__note {
+        & > .fh-menu__line {
           order: 2;
           justify-self: auto;
+          max-inline-size: none;
+          margin-inline-start: auto;
         }
       }
 

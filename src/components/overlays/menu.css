@@ -593,8 +593,8 @@
       & > .fh-menu__line > .fh-select-wrap { inline-size: 11rem; }
 
       /* A setting (role="group": a control, not a pick) is a Label and value row, the same as a record's rows
-         in a sidecar or a record table (TBL-3.1): the name as the mono caps label in its own column, the control
-         just after it, flush left, then the note, quiet. One look for a label and its value, whatever holds it. */
+         in a sidecar or a record table (TBL-3.1): the name as the mono caps label in its own column, the note
+         quiet after it, and the control at the end of the row (Rascode, 2026-11-19: "flex right"). One look for a label and its value, whatever holds it. */
       &[role="group"] {
         display: flex;
         flex-wrap: wrap;
@@ -610,8 +610,8 @@
           letter-spacing: var(--fh-tracking-wider);
           text-transform: uppercase;
         }
-        & > .fh-menu__line { order: 1; justify-self: auto; max-inline-size: none; }
-        & > .fh-menu__note { order: 2; justify-self: auto; }
+        & > .fh-menu__note { order: 1; justify-self: auto; }
+        & > .fh-menu__line { order: 2; justify-self: auto; max-inline-size: none; margin-inline-start: auto; }
       }
       &[aria-checked="true"] > .fh-menu__line:has(> .fh-icon:only-child) { color: var(--fh-color-text); }
       & .fh-icon-tile { --fh-icon-tile: calc(var(--_row) - 2 * var(--_item-b) - 0.25rem); }
