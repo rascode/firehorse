@@ -30,7 +30,7 @@
   .fh-title {
     max-inline-size: var(--fh-measure-title);
     font-size: var(--fh-text-h1);
-    font-weight: var(--fh-weight-bold);
+    font-weight: var(--fh-title-weight, var(--fh-weight-heavy));
     line-height: var(--fh-leading-tight);
     letter-spacing: var(--fh-tracking-tight);
   }

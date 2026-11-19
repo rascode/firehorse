@@ -1535,6 +1535,12 @@ export const tokens = {
     "tier": "semantic",
     "group": "display"
   },
+  "--fh-title-weight": {
+    "$value": "var(--fh-weight-heavy)",
+    "$type": "fontWeight",
+    "tier": "semantic",
+    "group": "title"
+  },
   "--fh-subheading-weight": {
     "$value": "var(--fh-weight-bold)",
     "$type": "fontWeight",

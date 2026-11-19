@@ -256,6 +256,7 @@ export type FirehorseToken =
   | "--fh-heading-weight"
   | "--fh-heading-tracking"
   | "--fh-display-weight"
+  | "--fh-title-weight"
   | "--fh-subheading-weight"
   | "--fh-action-label-weight"
   | "--fh-section-label-color"
