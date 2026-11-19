@@ -1695,6 +1695,10 @@
       "layer": "part",
       "transparent": true
     },
+    "HDL": {
+      "layer": "part",
+      "transparent": false
+    },
     "HDR": {
       "layer": "composite",
       "transparent": false,

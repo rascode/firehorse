@@ -5092,6 +5092,78 @@
       "tier": "free"
     },
     {
+      "id": "HDL",
+      "name": "Handle",
+      "section": "Actions",
+      "anchor": "c-handle",
+      "page": "/components/actions/",
+      "url": "https://firehorse.rascode.dev/components/actions/handle/",
+      "summary": "What you drag. A grip moves or reorders; a resize bar changes a width. Faint until hovered, focused or dragged, then full ink; neutral, never the accent. The component places it: the sidecar's edge, a column's edge, a header's start. Each row runs extra small to extra large.",
+      "classes": [
+        "fh-cluster",
+        "fh-handle",
+        "fh-handle--grip",
+        "fh-icon",
+        "fh-handle--resize"
+      ],
+      "markup": "<div class=\"fh-cluster\"><span data-fh-size=\"xs\"><span class=\"fh-handle fh-handle--grip\" data-fh=\"HDL-1.1\" aria-hidden=\"true\"><i class=\"fh-icon fh-icon--grip-vertical\"></i></span></span><span data-fh-size=\"sm\"><span class=\"fh-handle fh-handle--grip\" data-fh=\"HDL-1.1\" aria-hidden=\"true\"><i class=\"fh-icon fh-icon--grip-vertical\"></i></span></span><span data-fh-size=\"md\"><span class=\"fh-handle fh-handle--grip\" data-fh=\"HDL-1.1\" aria-hidden=\"true\"><i class=\"fh-icon fh-icon--grip-vertical\"></i></span></span><span data-fh-size=\"lg\"><span class=\"fh-handle fh-handle--grip\" data-fh=\"HDL-1.1\" aria-hidden=\"true\"><i class=\"fh-icon fh-icon--grip-vertical\"></i></span></span><span data-fh-size=\"xl\"><span class=\"fh-handle fh-handle--grip\" data-fh=\"HDL-1.1\" aria-hidden=\"true\"><i class=\"fh-icon fh-icon--grip-vertical\"></i></span></span></div>",
+      "groups": [
+        {
+          "id": "HDL-1",
+          "name": "Handle",
+          "summary": "",
+          "variants": [
+            "HDL-1.1",
+            "HDL-1.2"
+          ],
+          "markup": "<div class=\"fh-cluster\"><span data-fh-size=\"xs\"><span class=\"fh-handle fh-handle--grip\" data-fh=\"HDL-1.1\" aria-hidden=\"true\"><i class=\"fh-icon fh-icon--grip-vertical\"></i></span></span><span data-fh-size=\"sm\"><span class=\"fh-handle fh-handle--grip\" data-fh=\"HDL-1.1\" aria-hidden=\"true\"><i class=\"fh-icon fh-icon--grip-vertical\"></i></span></span><span data-fh-size=\"md\"><span class=\"fh-handle fh-handle--grip\" data-fh=\"HDL-1.1\" aria-hidden=\"true\"><i class=\"fh-icon fh-icon--grip-vertical\"></i></span></span><span data-fh-size=\"lg\"><span class=\"fh-handle fh-handle--grip\" data-fh=\"HDL-1.1\" aria-hidden=\"true\"><i class=\"fh-icon fh-icon--grip-vertical\"></i></span></span><span data-fh-size=\"xl\"><span class=\"fh-handle fh-handle--grip\" data-fh=\"HDL-1.1\" aria-hidden=\"true\"><i class=\"fh-icon fh-icon--grip-vertical\"></i></span></span></div>",
+          "markupFrom": "variant"
+        }
+      ],
+      "variants": [
+        {
+          "id": "HDL-1.1",
+          "group": "HDL-1",
+          "name": "Grip",
+          "classes": [
+            "fh-cluster",
+            "fh-handle",
+            "fh-handle--grip",
+            "fh-icon"
+          ],
+          "config": {},
+          "markup": "<div class=\"fh-cluster\"><span data-fh-size=\"xs\"><span class=\"fh-handle fh-handle--grip\" data-fh=\"HDL-1.1\" aria-hidden=\"true\"><i class=\"fh-icon fh-icon--grip-vertical\"></i></span></span><span data-fh-size=\"sm\"><span class=\"fh-handle fh-handle--grip\" data-fh=\"HDL-1.1\" aria-hidden=\"true\"><i class=\"fh-icon fh-icon--grip-vertical\"></i></span></span><span data-fh-size=\"md\"><span class=\"fh-handle fh-handle--grip\" data-fh=\"HDL-1.1\" aria-hidden=\"true\"><i class=\"fh-icon fh-icon--grip-vertical\"></i></span></span><span data-fh-size=\"lg\"><span class=\"fh-handle fh-handle--grip\" data-fh=\"HDL-1.1\" aria-hidden=\"true\"><i class=\"fh-icon fh-icon--grip-vertical\"></i></span></span><span data-fh-size=\"xl\"><span class=\"fh-handle fh-handle--grip\" data-fh=\"HDL-1.1\" aria-hidden=\"true\"><i class=\"fh-icon fh-icon--grip-vertical\"></i></span></span></div>",
+          "tier": "free"
+        },
+        {
+          "id": "HDL-1.2",
+          "group": "HDL-1",
+          "name": "Resize",
+          "classes": [
+            "fh-cluster",
+            "fh-handle",
+            "fh-handle--resize"
+          ],
+          "config": {},
+          "markup": "<div class=\"fh-cluster\"><span data-fh-size=\"xs\"><span class=\"fh-handle fh-handle--resize\" data-fh=\"HDL-1.2\" role=\"separator\" aria-orientation=\"vertical\" aria-label=\"Drag to resize\" tabindex=\"0\"></span></span><span data-fh-size=\"sm\"><span class=\"fh-handle fh-handle--resize\" data-fh=\"HDL-1.2\" role=\"separator\" aria-orientation=\"vertical\" aria-label=\"Drag to resize\" tabindex=\"0\"></span></span><span data-fh-size=\"md\"><span class=\"fh-handle fh-handle--resize\" data-fh=\"HDL-1.2\" role=\"separator\" aria-orientation=\"vertical\" aria-label=\"Drag to resize\" tabindex=\"0\"></span></span><span data-fh-size=\"lg\"><span class=\"fh-handle fh-handle--resize\" data-fh=\"HDL-1.2\" role=\"separator\" aria-orientation=\"vertical\" aria-label=\"Drag to resize\" tabindex=\"0\"></span></span><span data-fh-size=\"xl\"><span class=\"fh-handle fh-handle--resize\" data-fh=\"HDL-1.2\" role=\"separator\" aria-orientation=\"vertical\" aria-label=\"Drag to resize\" tabindex=\"0\"></span></span></div>",
+          "tier": "free"
+        }
+      ],
+      "stageClasses": [
+        "fh-dl",
+        "fh-cluster",
+        "fh-handle",
+        "fh-handle--grip",
+        "fh-icon",
+        "fh-handle--resize"
+      ],
+      "layer": "part",
+      "transparent": false,
+      "slots": [],
+      "compositions": [],
+      "tier": "free"
+    },
+    {
       "id": "EYE",
       "name": "Eyebrow pill",
       "section": "Actions",
@@ -15656,6 +15728,7 @@
     "fh-button": "BTN",
     "fh-marker": "MRK",
     "fh-badge": "BDG",
+    "fh-handle": "HDL",
     "fh-chip": "CHP",
     "fh-cube": "CUB",
     "fh-tile": "TIL",
@@ -15780,6 +15853,7 @@
     "fh-form-step",
     "fh-form-steps",
     "fh-frost",
+    "fh-handle",
     "fh-heading-group",
     "fh-hero",
     "fh-hero-split",

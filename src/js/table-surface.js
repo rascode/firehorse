@@ -394,7 +394,7 @@ export class TableSurface {
     parts.push(query || this._searching
       ? `<label class="fh-tbl__filter fh-tbl__filter--search" style="grid-column: span 1"><span class="fh-sr-only">Search records</span><input class="fh-tbl__search" type="search" value="${esc(query)}" placeholder="Search" data-search></label>`
       : `<button class="fh-tbl__filter fh-tbl__filter--search" type="button" aria-label="Search records" data-open="search">${icon("search")}</button>`);
-    const grips = parts.slice(0, -1).map((_, i) => `<span class="fh-tbl__grip" data-grip="${i}" aria-hidden="true"></span>`).join("");
+    const grips = parts.slice(0, -1).map((_, i) => `<span class="fh-handle fh-handle--resize fh-tbl__grip" data-grip="${i}" aria-hidden="true"></span>`).join("");
     return `<div class="fh-tbl__filters" role="toolbar" aria-label="Filter records">${parts.join("")}${grips}</div>`;
   }
   /** Selected records act together: a quiet bar over the records (cards bulk-act like data rows). */
@@ -414,7 +414,7 @@ export class TableSurface {
 
   thMarkup(f, i) {
     const primary = f.key === this.state.primary;
-    return `<th scope="col" data-key="${esc(f.key)}" data-fh-colmenu-host data-col="${i}"><span class="fh-tbl__th">${primary ? "" : `<span class="fh-tbl__drag" data-drag="${esc(f.key)}">${icon("grip-vertical")}</span>`}<span class="fh-roll">${esc(labelOf(f))}</span>${primary ? `<span class="fh-tbl__primary" title="Primary field: locked left">${icon("lock")}Primary</span>` : ""}${menuTrigger(f, "cell")}</span></th>`;
+    return `<th scope="col" data-key="${esc(f.key)}" data-fh-colmenu-host data-col="${i}"><span class="fh-tbl__th">${primary ? "" : `<span class="fh-handle fh-handle--grip fh-tbl__drag" data-drag="${esc(f.key)}">${icon("grip-vertical")}</span>`}<span class="fh-roll">${esc(labelOf(f))}</span>${primary ? `<span class="fh-tbl__primary" title="Primary field: locked left">${icon("lock")}Primary</span>` : ""}${menuTrigger(f, "cell")}</span></th>`;
   }
   /** The end column: the quiet plus in the header (show a hidden field), a more-actions button per row. */
   endTh() { return `<th class="fh-tbl__end" scope="col"><button class="fh-tbl__plus" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="Show a hidden field" data-open="fields">${icon("plus")}</button></th>`; }

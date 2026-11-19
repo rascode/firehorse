@@ -198,23 +198,12 @@
     font: inherit;
     outline: none;
   }
-  /* A separator is a drag handle: it resizes the part on its left. */
+  /* A separator is the resize handle (HDL-1.2): it resizes the part on its left. */
   .fh-tbl__grip {
     position: absolute;
     inset-block: 0;
-    inline-size: 0.75rem;
-    margin-inline-start: -0.375rem;
-    cursor: col-resize;
-    touch-action: none;
+    margin-inline-start: calc(-1 * var(--fh-size-icon, 1rem) / 2);
     z-index: 1;
-
-    &:hover::after, &[data-dragging]::after {
-      content: "";
-      position: absolute;
-      inset-block: 0;
-      inset-inline-start: calc(50% - 1px);
-      border-inline-start: 2px solid var(--fh-color-accent);
-    }
   }
 
   /* —— The table: header cells, rows, cells —— */
@@ -265,16 +254,10 @@
 
   .fh-tbl__th { display: flex; align-items: center; gap: var(--fh-gap-bound); min-inline-size: 0; }
   .fh-tbl__th > span:first-of-type { overflow: hidden; text-overflow: ellipsis; }
+  /* A column's grip (HDL-1.1) sits before its name. */
   .fh-tbl__drag {
-    margin-inline-start: -0.9rem;
-    inline-size: 0.75rem;
-    color: var(--fh-color-text-subtle);
-    cursor: grab;
-    opacity: 0;
-    touch-action: none;
+    margin-inline-start: calc(-1 * var(--fh-size-icon, 1rem));
   }
-  .fh-tbl__table th:hover .fh-tbl__drag,
-  .fh-tbl__table th:focus-within .fh-tbl__drag { opacity: 1; }
   .fh-tbl__table th[data-dragging] { opacity: 0.45; }
   .fh-tbl__insert { position: absolute; inset-block: 0; border-inline-start: 2px dashed var(--fh-color-accent); pointer-events: none; z-index: 4; }
   .fh-tbl__primary {

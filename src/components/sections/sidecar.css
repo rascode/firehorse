@@ -165,37 +165,12 @@
     overscroll-behavior: contain;
   }
 
-  /* Drag handle for data-sidecar-resize. The dialog is already positioned,
-   * so this sits on its inline start edge, above the body. */
+  /* The resize handle (HDL-1.2) for data-sidecar-resize, placed on the inline start edge, the full height. */
   .fh-sidecar__resize {
     position: absolute;
     z-index: var(--fh-z-raised);
     inset-block: 0;
     inset-inline-start: 0;
-    inline-size: 0.75rem;
-    margin: 0;
-    padding: 0;
-    cursor: ew-resize;
-    touch-action: none;
-    user-select: none;
-
-    &::after {
-      content: "";
-      position: absolute;
-      inset-inline-start: 50%;
-      inset-block-start: 50%;
-      inline-size: 0.1875rem;
-      block-size: 3rem;
-      border-radius: var(--fh-radius-pill);
-      background-color: var(--fh-color-etch);
-      transform: translate(-50%, -50%);
-    }
-
-    &:hover::after,
-    &:active::after,
-    &:focus-visible::after {
-      background-color: var(--fh-color-text-strong);
-    }
   }
 
   @container fh-sidecar (max-inline-size: 30rem) {

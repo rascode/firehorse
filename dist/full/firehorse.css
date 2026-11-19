@@ -9105,21 +9105,10 @@
   }
 
   .fh-tbl__grip {
-    cursor: col-resize;
-    touch-action: none;
     z-index: 1;
-    inline-size: .75rem;
-    margin-inline-start: -.375rem;
+    margin-inline-start: calc(-1 * var(--fh-size-icon, 1rem) / 2);
     position: absolute;
     inset-block: 0;
-
-    &:hover:after, &[data-dragging]:after {
-      content: "";
-      border-inline-start: 2px solid var(--fh-color-accent);
-      position: absolute;
-      inset-block: 0;
-      inset-inline-start: calc(50% - 1px);
-    }
   }
 
   .fh-tbl__scroll {
@@ -9204,16 +9193,7 @@
   }
 
   .fh-tbl__drag {
-    inline-size: .75rem;
-    color: var(--fh-color-text-subtle);
-    cursor: grab;
-    opacity: 0;
-    touch-action: none;
-    margin-inline-start: -.9rem;
-  }
-
-  .fh-tbl__table th:hover .fh-tbl__drag, .fh-tbl__table th:focus-within .fh-tbl__drag {
-    opacity: 1;
+    margin-inline-start: calc(-1 * var(--fh-size-icon, 1rem));
   }
 
   .fh-tbl__table th[data-dragging] {
@@ -11283,27 +11263,9 @@
 
   .fh-dt__resize {
     z-index: var(--fh-z-cell-handle);
-    inline-size: var(--fh-gap-related);
-    cursor: col-resize;
-    touch-action: none;
     position: absolute;
     inset-block: 0;
-    inset-inline-end: calc(-1 * var(--fh-gap-bound));
-
-    &:after {
-      content: "";
-      inline-size: var(--fh-border-heavy);
-      border-radius: var(--fh-radius-pill);
-      background-color: var(--fh-tone-fill, var(--fh-tone));
-      opacity: 0;
-      position: absolute;
-      inset-block: 25%;
-      inset-inline-start: var(--fh-gap-bound);
-    }
-
-    &:hover:after, &[data-dragging]:after {
-      opacity: 1;
-    }
+    inset-inline-end: calc(-1 * var(--fh-size-icon, 1rem) / 2);
   }
 
   .fh-dt__group > td {
@@ -12943,6 +12905,67 @@
 
     & > li:nth-child(3n+3) .fh-cube {
       --_cube: oklch(from var(--fh-tone) l c calc(h + 56));
+    }
+  }
+
+  .fh-handle {
+    --_c: var(--fh-handle-color, var(--fh-color-etch));
+    --_on: var(--fh-handle-color-active, var(--fh-tone, var(--fh-color-text)));
+    color: var(--_c);
+    touch-action: none;
+    -webkit-user-select: none;
+    user-select: none;
+    transition: color var(--fh-duration-fast) var(--fh-ease-standard);
+    background: none;
+    border: 0;
+    flex: none;
+    place-items: center;
+    margin: 0;
+    padding: 0;
+    display: inline-grid;
+
+    &:hover, &:focus-visible, &[data-dragging] {
+      color: var(--_on);
+    }
+
+    &:focus-visible {
+      outline: var(--fh-focus-width) solid var(--fh-color-focus);
+      outline-offset: calc(-1 * var(--fh-focus-width));
+    }
+  }
+
+  .fh-handle--grip {
+    inline-size: var(--fh-size-icon, 1rem);
+    block-size: var(--fh-size-icon, 1rem);
+    cursor: grab;
+
+    & > .fh-icon {
+      --fh-icon-size: var(--fh-size-icon, 1rem);
+    }
+
+    &[data-dragging] {
+      cursor: grabbing;
+    }
+  }
+
+  .fh-handle--resize {
+    inline-size: var(--fh-size-icon, 1rem);
+    min-block-size: calc(var(--fh-size-icon, 1rem) * 2);
+    cursor: col-resize;
+    position: relative;
+
+    &:after {
+      content: "";
+      inline-size: var(--fh-border-thin);
+      block-size: calc(var(--fh-size-icon, 1rem) * 2);
+      border-radius: var(--fh-radius-pill);
+      background-color: currentColor;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .fh-handle {
+      color: canvastext;
     }
   }
 
@@ -23075,32 +23098,9 @@
 
   .fh-sidecar__resize {
     z-index: var(--fh-z-raised);
-    cursor: ew-resize;
-    touch-action: none;
-    -webkit-user-select: none;
-    user-select: none;
-    inline-size: .75rem;
-    margin: 0;
-    padding: 0;
     position: absolute;
     inset-block: 0;
     inset-inline-start: 0;
-
-    &:after {
-      content: "";
-      border-radius: var(--fh-radius-pill);
-      background-color: var(--fh-color-etch);
-      block-size: 3rem;
-      inline-size: .1875rem;
-      position: absolute;
-      inset-block-start: 50%;
-      inset-inline-start: 50%;
-      transform: translate(-50%, -50%);
-    }
-
-    &:hover:after, &:active:after, &:focus-visible:after {
-      background-color: var(--fh-color-text-strong);
-    }
   }
 
   @container fh-sidecar (inline-size <= 30rem) {

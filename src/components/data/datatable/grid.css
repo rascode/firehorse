@@ -133,28 +133,12 @@
     font-size: var(--fh-type-fine);
   }
 
-  /* Column resize handle. */
+  /* Column resize: the resize handle (HDL-1.2) on the column's end edge. */
   .fh-dt__resize {
     position: absolute;
     inset-block: 0;
-    inset-inline-end: calc(-1 * var(--fh-gap-bound));
+    inset-inline-end: calc(-1 * var(--fh-size-icon, 1rem) / 2);
     z-index: var(--fh-z-cell-handle);
-    inline-size: var(--fh-gap-related);
-    cursor: col-resize;
-    touch-action: none;
-
-    &::after {
-      content: "";
-      position: absolute;
-      inset-block: 25%;
-      inset-inline-start: var(--fh-gap-bound);
-      inline-size: var(--fh-border-heavy);
-      border-radius: var(--fh-radius-pill);
-      background-color: var(--fh-tone-fill, var(--fh-tone));
-      opacity: 0;
-    }
-    &:hover::after,
-    &[data-dragging]::after { opacity: 1; }
   }
 
   /* —— Group rows —— */

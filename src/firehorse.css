@@ -110,6 +110,7 @@
 
 /* components/actions */
 @import "./components/actions/cubes.css";
+@import "./components/actions/handle.css";
 @import "./components/actions/chips.css";
 @import "./components/actions/chip-status.css";
 @import "./components/actions/chip-cards.css";

@@ -51,6 +51,7 @@
 | `ACT` | Action & link | part | Actions | 1 Action (4) · 2 Link (2) · 3 Cue (4) | [open](https://firehorse.rascode.dev/components/actions/action-and-link/) |
 | `MRK` | Markers | part | Actions | 1 Markers (1) | [open](https://firehorse.rascode.dev/components/actions/markers/) |
 | `BDG` | Badge | part | Actions | 1 Label (4) · 2 Count (4) · 3 Dot (6) · 4 Key (3) | [open](https://firehorse.rascode.dev/components/actions/badge/) |
+| `HDL` | Handle | part | Actions | 1 Handle (2) | [open](https://firehorse.rascode.dev/components/actions/handle/) |
 | `EYE` | Eyebrow pill | part | Actions | 1 Lines (7) · 2 Shapes (4) · 3 Fills (4) · 4 Edges (2) · 5 Parts (4) · 6 Sentences (3) | [open](https://firehorse.rascode.dev/components/actions/eyebrow-pill/) |
 | `CHP` | Chips | part | Actions | 1 Kinds (4) · 2 Parts (3) · 3 Chip cards (5) | [open](https://firehorse.rascode.dev/components/actions/chips/) |
 | `CUB` | Cubes | part | Actions | 1 Cubes (9) · 2 Cube cards (4) · 3 Facts list (1) | [open](https://firehorse.rascode.dev/components/actions/cubes/) |
@@ -1663,6 +1664,28 @@ Classes: `fh-cluster` `fh-badge` `fh-badge--label` `fh-badge--fill` `fh-badge--c
 
 ```html
 <div class="fh-cluster"><span data-fh-size="xs"><kbd class="fh-badge fh-badge--key"><kbd>CMD</kbd><kbd>K</kbd></kbd></span><span data-fh-size="sm"><kbd class="fh-badge fh-badge--key"><kbd>CMD</kbd><kbd>K</kbd></kbd></span><span data-fh-size="md"><kbd class="fh-badge fh-badge--key"><kbd>CMD</kbd><kbd>K</kbd></kbd></span><span data-fh-size="lg"><kbd class="fh-badge fh-badge--key"><kbd>CMD</kbd><kbd>K</kbd></kbd></span><span data-fh-size="xl"><kbd class="fh-badge fh-badge--key"><kbd>CMD</kbd><kbd>K</kbd></kbd></span></div>
+```
+
+## HDL · Handle
+
+What you drag. A grip moves or reorders; a resize bar changes a width. Faint until hovered, focused or dragged, then full ink; neutral, never the accent. The component places it: the sidecar's edge, a column's edge, a header's start. Each row runs extra small to extra large.
+
+Layer: part.
+
+Classes: `fh-cluster` `fh-handle` `fh-handle--grip` `fh-icon` `fh-handle--resize`
+
+### HDL-1 · Handle
+
+#### HDL-1.1 · Grip
+
+```html
+<div class="fh-cluster"><span data-fh-size="xs"><span class="fh-handle fh-handle--grip" data-fh="HDL-1.1" aria-hidden="true"><i class="fh-icon fh-icon--grip-vertical"></i></span></span><span data-fh-size="sm"><span class="fh-handle fh-handle--grip" data-fh="HDL-1.1" aria-hidden="true"><i class="fh-icon fh-icon--grip-vertical"></i></span></span><span data-fh-size="md"><span class="fh-handle fh-handle--grip" data-fh="HDL-1.1" aria-hidden="true"><i class="fh-icon fh-icon--grip-vertical"></i></span></span><span data-fh-size="lg"><span class="fh-handle fh-handle--grip" data-fh="HDL-1.1" aria-hidden="true"><i class="fh-icon fh-icon--grip-vertical"></i></span></span><span data-fh-size="xl"><span class="fh-handle fh-handle--grip" data-fh="HDL-1.1" aria-hidden="true"><i class="fh-icon fh-icon--grip-vertical"></i></span></span></div>
+```
+
+#### HDL-1.2 · Resize
+
+```html
+<div class="fh-cluster"><span data-fh-size="xs"><span class="fh-handle fh-handle--resize" data-fh="HDL-1.2" role="separator" aria-orientation="vertical" aria-label="Drag to resize" tabindex="0"></span></span><span data-fh-size="sm"><span class="fh-handle fh-handle--resize" data-fh="HDL-1.2" role="separator" aria-orientation="vertical" aria-label="Drag to resize" tabindex="0"></span></span><span data-fh-size="md"><span class="fh-handle fh-handle--resize" data-fh="HDL-1.2" role="separator" aria-orientation="vertical" aria-label="Drag to resize" tabindex="0"></span></span><span data-fh-size="lg"><span class="fh-handle fh-handle--resize" data-fh="HDL-1.2" role="separator" aria-orientation="vertical" aria-label="Drag to resize" tabindex="0"></span></span><span data-fh-size="xl"><span class="fh-handle fh-handle--resize" data-fh="HDL-1.2" role="separator" aria-orientation="vertical" aria-label="Drag to resize" tabindex="0"></span></span></div>
 ```
 
 ## EYE · Eyebrow pill

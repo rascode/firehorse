@@ -572,6 +572,17 @@
       "tier": "free"
     },
     {
+      "id": "HDL",
+      "name": "Handle",
+      "category": "actions",
+      "status": "live",
+      "tier": "free",
+      "versions": {
+        "HDL-1.1": 1,
+        "HDL-1.2": 1
+      }
+    },
+    {
       "id": "LGS",
       "name": "Logo strip",
       "category": "content",

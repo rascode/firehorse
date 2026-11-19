@@ -216,7 +216,7 @@ const mountResize = (dlg) => {
   if (handle?.__fhResize) return;
   if (!handle) {
     handle = document.createElement("div");
-    handle.className = "fh-sidecar__resize";
+    handle.className = "fh-handle fh-handle--resize fh-sidecar__resize";
     handle.setAttribute("role", "separator");
     handle.setAttribute("aria-orientation", "vertical");
     handle.tabIndex = 0;
