@@ -142,7 +142,7 @@ function buildRow(item) {
     mark.className = "fh-crumb__mark";
     mark.append(item.mark);
   } else {
-    mark.className = "fh-sidebar__cube fh-crumb__mark";
+    mark.className = "fh-cube fh-cube--icon fh-crumb__mark";
     mark.dataset.tone = item.tone || "neutral";
     const text = typeof item.mark === "string" && item.mark ? item.mark : (item.name || "").trim().charAt(0).toUpperCase();
     if (item.icon) {

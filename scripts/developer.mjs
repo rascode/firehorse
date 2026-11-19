@@ -81,7 +81,7 @@ const BLOCKS = {
       [kb(gzipSync(min).length), "Core, gzipped", "firehorse.min.css over the wire."],
     ];
     return `<ul class="site-stats" data-tone="teal" aria-label="The source in numbers">
-${cells.map(([v, l, b]) => `  <li class="site-stat"><b class="fh-cube fh-cube--lg">${esc(v)}</b><span><strong>${esc(l)}</strong>${esc(b)}</span></li>`).join("\n")}
+${cells.map(([v, l, b]) => `  <li class="site-stat"><b class="fh-cube" data-fh-size="lg">${esc(v)}</b><span><strong>${esc(l)}</strong>${esc(b)}</span></li>`).join("\n")}
 </ul>`;
   },
 

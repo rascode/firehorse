@@ -14,7 +14,7 @@
 @layer fh.components {
   /* The row cube (sidebar rows, the App bar's lead, summary chips) is the Icon cube, CUB-1.5 in cubes.css: one part,
    * sized by the primitives --fh-tile-cube-size, --fh-tile-cube-radius and --fh-tile-cube-icon. */
-  :is(.fh-sidebar__cube, .fh-masthead__lead > .fh-sidebar__cube)[data-tone] {
+  .fh-cube--icon[data-tone] {
     --_c: var(--fh-tone);
   }
 
@@ -387,12 +387,12 @@
 
   /* —— App bar layouts (MST-4) ——
    * Modifiers on .fh-masthead--app; panel, cube and chip rules stay shared. The same markup
-   * serves all three: a chip may start with a cube (.fh-sidebar__cube, data-tone, an icon),
+   * serves all three: a chip may start with a cube (.fh-cube--icon, data-tone, an icon),
    * shown by the tiles layout only.
    *   MST-4.1 Centered: .fh-masthead--app as is.
    *   MST-4.2 Inline readout: .fh-masthead--app.fh-masthead--app-inline
    *   MST-4.3 Tiles: .fh-masthead--app.fh-masthead--app-tiles */
-  .fh-summary-chip > .fh-sidebar__cube { display: none; }
+  .fh-summary-chip > .fh-cube--icon { display: none; }
 
   /* Inline readout (MST-4.2): the summary follows the lead as one quiet strip, label and value on
      one line, short etched rules between items, the bar a 2px line under its value only. */
@@ -429,7 +429,7 @@
       grid-template-columns: auto minmax(0, auto);
       text-align: start;
     }
-    & .fh-summary-chip > .fh-sidebar__cube {
+    & .fh-summary-chip > .fh-cube--icon {
       display: inline-grid;
       grid-area: 1 / 1 / span 3;
       align-self: center;

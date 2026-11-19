@@ -92,7 +92,7 @@ const isImage = (s: string) => /^(https?:|\/|data:image\/)/.test(s);
 /** A record's mark: a solid cube (the area cube's look) holding a logo or an initial. */
 function Cube({ tone, logo, text, icon }: { tone?: string; logo?: string | null; text: string; icon?: string }) {
   return (
-    <span className="fh-sidebar__cube fh-crumb__mark" data-tone={tone ?? "neutral"} aria-hidden="true">
+    <span className="fh-cube fh-cube--icon fh-crumb__mark" data-tone={tone ?? "neutral"} aria-hidden="true">
       {icon ? <i className={`fh-icon fh-icon--${icon}`} /> : logo ? <img src={logo} alt="" /> : <span className="fh-crumb__initial">{text}</span>}
     </span>
   );
@@ -149,7 +149,7 @@ export function AreaCrumb({ label, cube, menuLabel = "Areas", current, first: _f
     <li className="fh-crumb fh-crumb--area" data-fh-crumb>
       <button className="fh-crumb__button" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls={id}
         aria-current={current ? "page" : undefined} aria-label={`${label}, switch area`}>
-        {cube ? <span className="fh-sidebar__cube" data-tone={cube.tone} aria-hidden="true"><i className={`fh-icon fh-icon--${cube.icon}`} /></span> : null}
+        {cube ? <span className="fh-cube fh-cube--icon" data-tone={cube.tone} aria-hidden="true"><i className={`fh-icon fh-icon--${cube.icon}`} /></span> : null}
         <span className="fh-crumb__name">{label}</span>
         <Caret />
       </button>

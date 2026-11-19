@@ -9,7 +9,7 @@
    * what it measures. In a .fh-cube-cards group the tones walk the
    * hue wheel like a list of cubes.
    *   <div class="fh-cube-cards" data-tone="teal">
-   *     <article class="fh-cube-card"><b class="fh-cube fh-cube--xl">14</b>
+   *     <article class="fh-cube-card"><b class="fh-cube" data-fh-size="xl">14</b>
    *       <div class="fh-cube-card__text"><b>Days</b><small>From kickoff to handoff</small></div></article>
    *   </div> */
   .fh-cube-cards {
@@ -62,7 +62,7 @@
    * summary on the Firehorse docs). No fills: the cells are clear and the
    * cubes are etched outlines; only the number carries the tone.
    *   <ul class="fh-cube-cards fh-cube-cards--strip" data-tone="sky">
-   *     <li class="fh-cube-card"><b class="fh-cube fh-cube--xl">9</b>
+   *     <li class="fh-cube-card"><b class="fh-cube" data-fh-size="xl">9</b>
    *       <div class="fh-cube-card__text"><b>Chapters</b><small>Spacing, type, colour…</small></div></li>
    *   </ul> */
   .fh-cube-cards--strip {

@@ -603,7 +603,7 @@ export class TableSurface {
         const from_ = placed[laneIndex.get(String(d))], a = laneIndex.get(String(d)), b = laneIndex.get(this.rid(r));
         return `<span class="fh-tbl__link" aria-hidden="true" style="inset-inline-start: calc(${at(addDays(from_.e, 1))} - 4px); inline-size: calc(var(--_day) * ${Math.max(0, daysBetween(addDays(from_.e, 1), s))} + 14px); inset-block-start: calc(var(--_lane) * ${a - b} + var(--_lane) / 2); block-size: calc(var(--_lane) * ${b - a} - var(--_lane) / 2 + 0.875rem)"></span>`;
       }).join("");
-      return `<div class="fh-tbl__lane" data-row="${id}">${links}<span class="fh-tbl__bar${done ? " is-done" : ""}${p === 0 ? " is-planned" : ""}" data-tone="${tone}" data-bar="${id}" style="inset-inline-start: calc(${at(s)} + 4px); inline-size: calc(var(--_day) * ${daysBetween(s, e) + 1} - 8px)"${this.isFrozen(r) ? " data-frozen" : ""} tabindex="0" aria-label="${title}, ${esc(md(s))} to ${esc(md(e))}${done ? ", done" : `, ${Math.round(p)}%`}">
+      return `<div class="fh-tbl__lane" data-row="${id}">${links}<span class="fh-tbl__bar${done ?" is-done" : ""}${p === 0 ? " is-planned" : ""}" data-tone="${tone}" data-bar="${id}" style="inset-inline-start: calc(${at(s)} + 4px); inline-size: calc(var(--_day) * ${daysBetween(s, e) + 1} - 8px)"${this.isFrozen(r) ? " data-frozen" : ""} tabindex="0" aria-label="${title}, ${esc(md(s))} to ${esc(md(e))}${done ? ", done" : `, ${Math.round(p)}%`}">
         <span class="fh-tbl__bar-done" style="inline-size: ${done ? 100 : p}%"></span>
         <span class="fh-tbl__bar-block">${esc(initialsOf(who ?? "").slice(0, 2) || "·")}${live ? `<span class="fh-badge fh-badge--dot fh-badge--live" aria-hidden="true" data-fh="MRK"></span>` : ""}</span>
         <span class="fh-tbl__bar-seg"><b>${title}${done ? ` ${icon("check")}` : ""}</b><span class="fh-tbl__stamp">${stamp}</span></span>
@@ -653,7 +653,7 @@ export class TableSurface {
     return `<div class="fh-tbl__gallery">${rows.map((r) => {
       const id = esc(this.rid(r));
       const tone = esc((status && this.toneOf(status, r[status.key])) ?? lead.tone ?? r[lead.key]?.tone ?? this.cfg.tone ?? "accent");
-      const cover = img && !isEmpty(r[img.key]) ? renderValue(img, r[img.key], "card", { variant: "media" }) : `<b class="fh-cube fh-cube--xl" data-tone="${tone}" data-fh="CUB">${esc(initialsOf(textOf(lead, r[lead.key]) ?? "").slice(0, 2))}</b>`;
+      const cover = img && !isEmpty(r[img.key]) ? renderValue(img, r[img.key], "card", { variant: "media" }) : `<b class="fh-cube" data-fh-size="xl" data-tone="${tone}" data-fh="CUB">${esc(initialsOf(textOf(lead, r[lead.key]) ?? "").slice(0, 2))}</b>`;
       return `<article class="fh-tbl__tile" data-row="${id}"${this.isFrozen(r) ? " data-frozen" : ""}${this.state.selected.has(this.rid(r)) ? ' aria-selected="true"' : ""}><div class="fh-tbl__cover" data-tone="${tone}">${cover}${status && !isEmpty(r[status.key]) ? `<span class="fh-tbl__cover-status">${renderValue(status, r[status.key], "card", { variant: this.choice[status.key] })}</span>` : ""}${this.pickBox(r)}</div><div class="fh-tbl__tile-body"><div class="fh-tbl__tile-lead">${this.cell(lead, r, "card", "narrow")}${this.frozenMark(r)}${this.moreButton(r)}</div>${shown.map((f) => `<div class="fh-tbl__tile-row"><span class="fh-tbl__key" data-fh-colmenu-host><span class="fh-roll">${esc(labelOf(f))}</span>${menuTrigger(f, "card")}</span><span data-key="${esc(f.key)}">${this.cell(f, r, "card", "narrow")}</span></div>`).join("")}</div></article>`;
     }).join("")}</div>`;
   }

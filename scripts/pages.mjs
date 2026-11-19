@@ -106,7 +106,7 @@ const anchorDemos = (main) => {
     let id = "c-" + slug(stripTags(h3)), i = 2;
     while (taken.has(id)) id = `c-${slug(stripTags(h3))}-${i++}`;
     taken.add(id);
-    return `<div class="site-demo${/site-anchor/.test(cls) ? cls : cls + " site-anchor"}" id="${id}"${rest}>${tail ?? ""}`;
+    return `<div class="site-demo${/site-anchor/.test(cls) ? cls : cls +" site-anchor"}" id="${id}"${rest}>${tail ?? ""}`;
   });
 };
 
@@ -182,7 +182,7 @@ ${cells.slice(0, 4).map((x, i) => `        <li style="--_w: var(--site-walk-${wa
       </ul>`;
   }
   return `      <ul class="site-stats site-stats--strip site-page-summary" data-tone="${p.meta.tone ?? "accent"}" aria-label="In this category">
-${cells.slice(0, 4).map((x) => `        <li class="site-stat"><b class="fh-cube fh-cube--xl">${fill(x.value)}</b><div class="site-stat__text"><b>${x.label}</b><small>${fill(x.blurb)}</small></div></li>`).join("\n")}
+${cells.slice(0, 4).map((x) => `        <li class="site-stat"><b class="fh-cube" data-fh-size="xl">${fill(x.value)}</b><div class="site-stat__text"><b>${x.label}</b><small>${fill(x.blurb)}</small></div></li>`).join("\n")}
       </ul>`;
 };
 
@@ -234,7 +234,7 @@ ${chipHtml}
 const cards = (list) => `      <div class="fh-grid fh-grid--ruled fh-grid--etched site-page-cards" data-cols="3">
 ${list.map((x) => {
     const c = counts(x.main);
-    const ids = c.families.slice(0, 10).map((id) => `<li><b class="fh-cube fh-cube--sm">${id}</b></li>`).join("");
+    const ids = c.families.slice(0, 10).map((id) => `<li><b class="fh-cube">${id}</b></li>`).join("");
     const meta = [c.families.length ? `${c.families.length} families` : "", c.variants ? `${c.variants} variants` : ""].filter(Boolean).join(" · ") || "Guide";
     const held = x.release && x.release !== "live" ? ` data-fh-release="${x.release}"` : "";
     return `        <article class="fh-card" data-tone="${x.meta.tone ?? "accent"}"${held}>
@@ -257,7 +257,7 @@ const exploreTiles = (list) => {
     const meta = c.families.length ? `${c.families.length} families` : "Guide";
     const held = x.release && x.release !== "live";
     // Firehorse index tiles (TIL-1.1), each in a step of the site's colour walk.
-    return `        <li style="--fh-tile-tone: var(--site-walk-${walk[i % walk.length]})"${held ? ` data-fh-release="${x.release}"` : ""}><a class="fh-tile" href="${x.path}"><span class="fh-tile__cube" aria-hidden="true"><i class="fh-icon fh-icon--${x.meta.icon ?? "file-text"}"></i></span><small class="fh-tile__eyebrow">${String(i + 1).padStart(2, "0")} · ${meta}${held ? ` ${chip(x.release)}` : ""}</small><b class="fh-tile__title">${escHtml(x.meta.name)}</b><span class="fh-tile__note">${escHtml(short(x.meta.description ?? ""))}</span><i class="fh-icon fh-icon--arrow-right fh-tile__go" aria-hidden="true"></i></a></li>`;
+    return `        <li style="--fh-tile-tone: var(--site-walk-${walk[i % walk.length]})"${held ? ` data-fh-release="${x.release}"` : ""}><a class="fh-tile" href="${x.path}"><span class="fh-tile__cube" aria-hidden="true"><i class="fh-icon fh-icon--${x.meta.icon ??"file-text"}"></i></span><small class="fh-tile__eyebrow">${String(i + 1).padStart(2, "0")} · ${meta}${held ? ` ${chip(x.release)}` : ""}</small><b class="fh-tile__title">${escHtml(x.meta.name)}</b><span class="fh-tile__note">${escHtml(short(x.meta.description ?? ""))}</span><i class="fh-icon fh-icon--arrow-right fh-tile__go" aria-hidden="true"></i></a></li>`;
   }).join("\n");
   return `    <section id="explore" class="fh-section site-anchor site-open site-explore" data-tone="accent" aria-labelledby="explore-title" data-fh-label="Explore" data-fh-index="02">
       <hr class="site-open__rule" aria-hidden="true">
@@ -292,7 +292,7 @@ const navParts = (all) => {
   const walk = [0, 3, 1, 5, 6, 2]; // root, a split complement, warm, the other complement, cool, warm-far
   // "Firehorse forms: fields and…" reads as "Fields and…" under the title that already says Forms.
   const blurb = (d) => { const t = d.replace(/^(The )?Firehorse [^:]{1,40}:\s*/, ""); return t.charAt(0).toUpperCase() + t.slice(1); };
-  const item = (x, pre) => `${pre}<li><a class="fh-menu__item" href="${x.path}"><span class="fh-menu__tile"><i class="fh-icon fh-icon--${x.meta.icon ?? "file-text"}" aria-hidden="true"></i></span><span class="fh-roll">${escHtml(x.meta.name)}</span>${previewChip(x.meta.stage, { sm: true })}${x.meta.description ? `<small>${escHtml(blurb(x.meta.description))}</small>` : ""}</a></li>`;
+  const item = (x, pre) => `${pre}<li><a class="fh-menu__item" href="${x.path}"><span class="fh-menu__tile"><i class="fh-icon fh-icon--${x.meta.icon ??"file-text"}" aria-hidden="true"></i></span><span class="fh-roll">${escHtml(x.meta.name)}</span>${previewChip(x.meta.stage, { sm: true })}${x.meta.description ? `<small>${escHtml(blurb(x.meta.description))}</small>` : ""}</a></li>`;
   const mega = `    <div class="fh-mega__grid">
 ${MEGA.map((col, i) => {
     const items = (col.parent ? [by(col.parent), ...list.filter((x) => x.meta.parent === col.parent)] : col.paths.map((p) => (typeof p === "string" ? by(p) : by(p.path.split("#")[0]) && { path: p.path, meta: { name: p.name, icon: p.icon, description: p.description } }))).filter(Boolean);
@@ -308,7 +308,7 @@ ${items.map((x) => item(x, "          ")).join("\n")}
     </div>`;
   const docsList = top.flatMap((x) => [x, ...list.filter((k) => k.meta.parent === x.path)]).map((x) => li(x, x.meta.parent ? "        " : "        ").replace("<li>", x.meta.parent ? '<li class="site-drawer__sub">' : "<li>")).join("\n");
   const footer = top.map((x) => `<li><a href="${x.path}">${escHtml(x.meta.name)}</a></li>`).join("");
-  const cmdk = [...all.filter((x) => x.path !== "/" && !x.meta.unlisted), ...MEGA.flatMap((c) => (c.paths ?? []).filter((p) => typeof p !== "string" && p.path.includes("#") && by(p.path.split("#")[0])).map((p) => ({ path: p.path, meta: { name: p.name, tone: by(p.path.split("#")[0])?.meta.tone, icon: "monitor", parent: p.path.split("#")[0] } })))].map((x) => `    <a href="${x.path}" data-tone="${x.meta.tone ?? "accent"}"><span class="fh-icon-tile"><i class="fh-icon fh-icon--${x.meta.icon ?? "file-text"}" aria-hidden="true"></i></span>${escHtml(x.meta.parent ? `${by(x.meta.parent).meta.name} › ${x.meta.name}` : x.meta.name)}</a>`).join("\n");
+  const cmdk = [...all.filter((x) => x.path !== "/" && !x.meta.unlisted), ...MEGA.flatMap((c) => (c.paths ?? []).filter((p) => typeof p !== "string" && p.path.includes("#") && by(p.path.split("#")[0])).map((p) => ({ path: p.path, meta: { name: p.name, tone: by(p.path.split("#")[0])?.meta.tone, icon: "monitor", parent: p.path.split("#")[0] } })))].map((x) => `    <a href="${x.path}" data-tone="${x.meta.tone ?? "accent"}"><span class="fh-icon-tile"><i class="fh-icon fh-icon--${x.meta.icon ??"file-text"}" aria-hidden="true"></i></span>${escHtml(x.meta.parent ? `${by(x.meta.parent).meta.name} › ${x.meta.name}` : x.meta.name)}</a>`).join("\n");
   const chips = top.map((x, i) => `          <a class="fh-chip fh-chip--indexed" data-tone="${x.meta.tone ?? "accent"}" href="${x.path}"><b class="fh-chip__index">${pad(i + 1)}</b><span class="fh-roll">${escHtml(x.meta.name)}</span></a>`).join("\n");
   return { "{{DOCS_MEGA}}": mega, "{{DOCS_LIST}}": docsList, "{{FOOTER_DOCS}}": footer, "{{CMDK_PAGES}}": cmdk, "{{CATEGORY_CHIPS}}": chips };
 };
@@ -328,8 +328,8 @@ const gridMain = (p, main, redirects, moved, specOf) => {
     const demos = elements(html, /\sdata-fh-id="[A-Z]{3}(?:-\d+(?:\.\d+)?)?"/).map((e) => ({ ...e, fam: e.open.match(/data-fh-id="([A-Z]{3})/)[1] }));
     const moves = demos.filter((e) => specOf.has(e.fam));
     const untagged = elements(html, /class="site-demo\b/).filter((d) => !/\sdata-fh-id=/.test(d.open) && !demos.some((e) => e.start <= d.start && e.end >= d.end));
-    // A layout wrapper (fh-split, fh-grid) the cut left empty goes too.
-    return moves.length < demos.length || untagged.length ? cut(html, moves).replace(/\n[ \t]*<div class="fh-[\w-]+(?: [\w-]+)*">\s*<\/div>/g, "") : "";
+ // A layout wrapper (fh-split, fh-grid) the cut left empty goes too.
+ return moves.length < demos.length || untagged.length ? cut(html, moves).replace(/\n[ \t]*<div class="fh-[\w-]+(?: [\w-]+)*">\s*<\/div>/g, "") : "";
   };
   let out = "", last = 0, grid = false;
   for (const s of fams) {

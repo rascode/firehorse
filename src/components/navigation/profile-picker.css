@@ -502,8 +502,8 @@
     & > .fh-cube--icon {
       --_cube: var(--_c);
 
-      background-color: color-mix(in oklab, var(--_ic) 14%, transparent);
-      color: var(--_ic);
+      background-color: color-mix(in oklab, var(--_hue) 14%, transparent);
+      color: var(--_hue);
     }
   }
 

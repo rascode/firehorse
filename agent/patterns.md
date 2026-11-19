@@ -178,10 +178,10 @@ The closing ask. A display-size title and the actions on the left; the proof on 
     </div>
   </div>
   <aside class="fh-cta-band__aside" aria-label="What to expect">
-    <ul class="fh-cubes" data-fh="CUB-1" data-fh-slot="media">
-      <li><b class="fh-cube fh-cube--lg" data-fh="CUB">$1,250</b> fixed</li>
-      <li><b class="fh-cube fh-cube--lg" data-fh="CUB">14</b> days</li>
-      <li><b class="fh-cube fh-cube--lg" data-fh="CUB">4</b> deliverables</li>
+    <ul class="fh-cubes" data-fh="CUB-3" data-fh-slot="media">
+      <li><b class="fh-cube" data-fh-size="lg" data-fh="CUB">$1,250</b> fixed</li>
+      <li><b class="fh-cube" data-fh-size="lg" data-fh="CUB">14</b> days</li>
+      <li><b class="fh-cube" data-fh-size="lg" data-fh="CUB">4</b> deliverables</li>
     </ul>
     <div class="fh-cta-band__people">
       <div class="fh-avatars" role="group" aria-label="Your team" data-fh="AVT" data-fh-slot="who"><span class="fh-avatar" data-face data-fh="AVT"><img src="img/avatars/ava.webp" alt="Ava"></span><span class="fh-avatar" data-face data-fh="AVT"><img src="img/avatars/cole.webp" alt="Cole"></span><span class="fh-avatar" data-face data-fh="AVT"><img src="img/avatars/maya.webp" alt="Maya"></span></div>

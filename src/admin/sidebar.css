@@ -256,9 +256,9 @@
   /* Only where you are carries the full colour block: the current row's cube, or its area's when the current page
    * is a subpage. Every other cube is a soft tint of its tone (the icon in the tone, a faint fill), so colour
    * supports finding things without competing with the current page. */
-  .fh-sidebar__item:not([aria-current="page"], [data-contains-active="true"]) .fh-sidebar__cube {
-    background-color: color-mix(in oklab, var(--_ic) 14%, transparent);
-    color: var(--_ic);
+  .fh-sidebar__item:not([aria-current="page"], [data-contains-active="true"]) .fh-cube--icon {
+    background-color: color-mix(in oklab, var(--_hue) 14%, transparent);
+    color: var(--_hue);
     transition: background-color var(--fh-duration-fast) var(--fh-ease-standard), color var(--fh-duration-fast) var(--fh-ease-standard);
   }
 
@@ -273,9 +273,9 @@
     pointer-events: none;
   }
 
-  /* The row's icon block is the Icon cube (CUB-1.5): fh-cube fh-cube--icon fh-sidebar__cube. The sidebar sets
+  /* The row's icon block is the Icon cube (CUB-1.5): fh-cube fh-cube--icon fh-cube fh-cube--icon. The sidebar sets
    * only its size and colour, so the cube's looks (soft, outline, data-fh-cube) reach the sidebar too. */
-  .fh-sidebar__cube {
+  .fh-cube--icon {
     --fh-cube-size: var(--fh-sidebar-cube, var(--fh-tile-cube-size));
     --_cube: var(--_c);
   }
@@ -325,7 +325,7 @@
     align-items: center;
   }
 
-  .fh-sidebar__item:has(> .fh-sidebar__metric[data-display="bar"]) .fh-sidebar__cube {
+  .fh-sidebar__item:has(> .fh-sidebar__metric[data-display="bar"]) .fh-cube--icon {
     grid-row: 1 / -1;
   }
 
@@ -718,7 +718,7 @@
     border: 0;
   }
 
-  .fh-sidebar[data-fh-side="rail"] .fh-sidebar__cube {
+  .fh-sidebar[data-fh-side="rail"] .fh-cube--icon {
     position: relative;
     overflow: visible;
   }
@@ -773,7 +773,7 @@
     grid-template-rows: none;
   }
 
-  .fh-sidebar[data-fh-side="rail"] .fh-sidebar__item:has(> .fh-sidebar__metric[data-display="bar"]) .fh-sidebar__cube {
+  .fh-sidebar[data-fh-side="rail"] .fh-sidebar__item:has(> .fh-sidebar__metric[data-display="bar"]) .fh-cube--icon {
     grid-row: auto;
   }
 

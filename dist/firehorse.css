@@ -12582,94 +12582,70 @@
   }
 
   .fh-cube {
-    --_cube-pad-b: var(--fh-cube-pad-block, .4em);
-    --_cube-pad-i: var(--fh-cube-pad-inline, .7em);
+    --_h: var(--fh-cube-size, var(--fh-size-inline, 1.75rem));
+    --_hue: var(--_cube, var(--_c, var(--fh-tone-fill, var(--fh-tone, var(--fh-color-text-muted)))));
+    --_on: oklch(from var(--_hue) clamp(.16, (.64 - l) * 100, .99) calc(c * .25) h);
+    box-sizing: border-box;
     justify-content: center;
     align-items: center;
-    gap: var(--fh-gap-bound);
-    min-inline-size: var(--fh-cube-min, 3em);
+    gap: var(--fh-size-gap, var(--fh-gap-related));
+    min-inline-size: var(--_h);
     max-inline-size: var(--fh-cube-max, 15em);
-    min-block-size: calc(1lh + 2 * var(--_cube-pad-b) + 2 * var(--fh-border-thin));
-    padding: var(--_cube-pad-b) var(--_cube-pad-i);
-    border: var(--fh-border-thin) var(--fh-card-border-style, solid) transparent;
+    block-size: var(--_h);
+    padding-block: 0;
+    padding-inline: var(--fh-size-inline-pad, var(--fh-inset-control));
+    border: var(--fh-border-thin) solid transparent;
     border-radius: var(--fh-cube-radius, var(--fh-radius-sm));
-    background-color: var(--_cube, var(--fh-tone-fill, var(--fh-tone)));
-    color: var(--fh-color-on-tone);
+    background-color: var(--_hue);
+    color: var(--_on);
     font-family: var(--fh-font-mono);
-    font-size: var(--fh-cube-text, var(--fh-type-fine));
-    font-weight: var(--fh-cube-weight, var(--fh-weight-heavy));
-    letter-spacing: var(--fh-cube-tracking, var(--fh-tracking-mono));
-    font-style: normal;
-    line-height: var(--fh-cube-leading, var(--fh-leading-snug));
+    font-size: var(--fh-cube-text, var(--fh-size-inline-text, var(--fh-type-caption)));
+    font-weight: var(--fh-weight-heavy);
+    letter-spacing: var(--fh-tracking-mono);
     font-variant-numeric: tabular-nums;
     text-overflow: ellipsis;
     white-space: nowrap;
     transition: background-color var(--fh-duration-base) var(--fh-ease-standard);
     flex: none;
+    font-style: normal;
+    line-height: 1;
     display: inline-flex;
     overflow: hidden;
-  }
-
-  .fh-cube--lg {
-    font-size: var(--fh-type-body-sm);
-  }
-
-  .fh-cube--xl {
-    font-size: var(--fh-type-body-lg);
-  }
-
-  .fh-cube > .fh-icon {
-    font-size: var(--fh-cube-icon, 1em);
-  }
-
-  .fh-cube--outline {
-    border: var(--fh-border-thin) var(--fh-card-border-style, dashed) var(--_cube, var(--fh-tone));
-    background-color: color-mix(in oklab, var(--_cube, var(--fh-tone-fill, var(--fh-tone))) 8%, transparent);
-    color: var(--_cube, var(--fh-tone));
-  }
-
-  :is(.fh-cube--icon, .fh-sidebar__cube) {
-    --_ic: var(--_cube, var(--_c, var(--fh-tone, var(--fh-color-accent))));
-    --_ic-size: var(--fh-cube-size, var(--fh-tile-cube-size));
-    inline-size: var(--_ic-size);
-    block-size: var(--_ic-size);
-    border-radius: var(--fh-tile-cube-radius, var(--fh-radius-sm));
-    min-block-size: 0;
-    min-inline-size: 0;
-    max-inline-size: none;
-    color: oklch(from var(--_ic) clamp(.16, (.64 - l) * 100, .99) calc(c * .25) h);
-    background-color: var(--_ic);
-    font-family: inherit;
-    font-size: var(--fh-type-caption);
-    font-weight: var(--fh-type-display-weight);
-    letter-spacing: normal;
-    flex: none;
-    place-items: center;
-    padding: 0;
-    line-height: 1;
-    display: inline-grid;
 
     & > .fh-icon {
-      --fh-icon-size: var(--fh-tile-cube-icon, calc(var(--_ic-size) * .63));
-      font-size: var(--fh-type-caption);
+      --fh-icon-size: var(--fh-size-icon, 1em);
+      flex: none;
     }
   }
 
-  :where([data-fh-cube="soft"]) :is(.fh-cube--icon, .fh-sidebar__cube), .fh-cube--icon.fh-cube--soft {
-    background-color: color-mix(in oklab, var(--_ic) 16%, transparent);
-    color: var(--_ic);
+  .fh-cube--icon {
+    inline-size: var(--_h);
+    place-items: center;
+    min-inline-size: 0;
+    max-inline-size: none;
+    padding: 0;
+    display: inline-grid;
+
+    & > .fh-icon {
+      --fh-icon-size: calc(var(--_h) * .63);
+    }
   }
 
-  :where([data-fh-cube="outline"]) :is(.fh-cube--icon, .fh-sidebar__cube), .fh-cube--icon.fh-cube--outline {
-    border: var(--fh-border-thin) var(--fh-card-border-style, dashed) var(--_ic);
-    background-color: color-mix(in oklab, var(--_ic) 8%, transparent);
-    color: var(--_ic);
+  .fh-cube--soft {
+    background-color: color-mix(in oklab, var(--_hue) 16%, transparent);
+    color: var(--_cube, var(--_c, var(--fh-tone, var(--fh-color-text))));
   }
 
-  .fh-cube--icon.fh-cube--solid {
-    background-color: var(--_ic);
-    color: oklch(from var(--_ic) clamp(.16, (.64 - l) * 100, .99) calc(c * .25) h);
-    border: 0;
+  .fh-cube--outline {
+    border: var(--fh-border-thin) var(--fh-card-border-style, dashed) var(--_hue);
+    background-color: color-mix(in oklab, var(--_hue) 8%, transparent);
+    color: var(--_cube, var(--_c, var(--fh-tone, var(--fh-color-text))));
+  }
+
+  @media (forced-colors: active) {
+    .fh-cube {
+      border-color: canvastext;
+    }
   }
 
   .fh-cubes {
@@ -17142,8 +17118,8 @@
 
     & > .fh-cube--icon {
       --_cube: var(--_c);
-      background-color: color-mix(in oklab, var(--_ic) 14%, transparent);
-      color: var(--_ic);
+      background-color: color-mix(in oklab, var(--_hue) 14%, transparent);
+      color: var(--_hue);
     }
   }
 
@@ -19918,7 +19894,7 @@
     line-height: 1;
   }
 
-  :is(.fh-crumbs, .fh-crumb-menu) .fh-sidebar__cube {
+  :is(.fh-crumbs, .fh-crumb-menu) .fh-cube--icon {
     --fh-cube-size: var(--fh-crumb-mark, 1.5rem);
   }
 
@@ -20267,7 +20243,7 @@
     }
   }
 
-  :is(.fh-sidebar__cube, .fh-masthead__lead > .fh-sidebar__cube)[data-tone] {
+  .fh-cube--icon[data-tone] {
     --_c: var(--fh-tone);
   }
 
@@ -20620,7 +20596,7 @@
     }
   }
 
-  .fh-summary-chip > .fh-sidebar__cube {
+  .fh-summary-chip > .fh-cube--icon {
     display: none;
   }
 
@@ -20670,7 +20646,7 @@
       grid-template-columns: auto minmax(0, auto);
     }
 
-    & .fh-summary-chip > .fh-sidebar__cube {
+    & .fh-summary-chip > .fh-cube--icon {
       grid-area: 1 / 1 / span 3;
       align-self: center;
       display: inline-grid;
