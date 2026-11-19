@@ -42,7 +42,7 @@ const INLINE_ROOTS = new Set(["a", "button", "span", "code", "kbd", "img", "svg"
 const VOID_TAGS = new Set(["area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"]);
 // One narrow column by nature: form fields, choices, upload, tag field, key value list, checklist.
 // The stage is then at most 40rem. The component still fills that stage.
-export const NARROW_STAGE = new Set(["FLD", "CHO", "UPL", "TAG", "KVL", "CKL"]);
+export const NARROW_STAGE = new Set(["FLD", "CHO", "UPD", "TAG", "KVL", "CKL"]);
 
 /** The next tag, comment or null. Quotes are respected, so a ">" inside an attribute does not end the tag. */
 const readTag = (s, i) => {

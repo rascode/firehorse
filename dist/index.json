@@ -3383,7 +3383,7 @@
             "fh-range"
           ],
           "config": {},
-          "markup": "<label class=\"fh-field\" style=\"position: relative; z-index: 1; max-inline-size: 16rem; margin-block-end: var(--fh-space-6)\" data-fh=\"BKD-1.2\"><span class=\"fh-field__label\" data-fh-slot=\"label\">Frost</span><input class=\"fh-range\" type=\"range\" min=\"0\" max=\"100\" value=\"60\" data-fh-frost-select data-fh=\"UPL\" data-fh-slot=\"fields\"></label>",
+          "markup": "<label class=\"fh-field\" style=\"position: relative; z-index: 1; max-inline-size: 16rem; margin-block-end: var(--fh-space-6)\" data-fh=\"BKD-1.2\"><span class=\"fh-field__label\" data-fh-slot=\"label\">Frost</span><input class=\"fh-range\" type=\"range\" min=\"0\" max=\"100\" value=\"60\" data-fh-frost-select data-fh=\"FLD\" data-fh-slot=\"fields\"></label>",
           "tier": "free"
         },
         {
@@ -3487,9 +3487,9 @@
           "cardinality": "many",
           "required": false,
           "accepts": [
-            "UPL"
+            "FLD"
           ],
-          "default": "UPL"
+          "default": "FLD"
         },
         {
           "key": "items",
@@ -3505,7 +3505,7 @@
       "compositions": [
         {
           "parent": "BKD-1.2",
-          "child": "UPL",
+          "child": "FLD",
           "slot": "fields",
           "order": 1,
           "source": "specimen"
@@ -9716,9 +9716,13 @@
         "fh-h5",
         "fh-dialog__body",
         "fh-body",
-        "fh-dialog__footer"
+        "fh-dialog__footer",
+        "fh-dialog--sheet",
+        "fh-check",
+        "fh-switch",
+        "fh-dl"
       ],
-      "markup": "<div class=\"fh-cluster\" style=\"--fh-gap: var(--fh-space-6)\">\n  <button class=\"fh-button\" type=\"button\" data-open-dialog=\"demo-dialog\" data-fh=\"BTN\">Open dialog</button>\n  <button class=\"fh-button fh-button--etched\" type=\"button\" popovertarget=\"demo-menu\" style=\"anchor-name: --demo-menu\" data-fh=\"BTN-2.1\">Open menu</button>\n  <button class=\"fh-button fh-button--ghost\" type=\"button\" data-toast=\"Saved. We'll be in touch within a day.\" data-fh=\"BTN-2.2\">Show toast</button>\n</div>\n<div class=\"fh-stack\" style=\"--fh-gap: var(--fh-gap-grouped)\">\n  <div class=\"fh-toast\" data-tone=\"neutral\" role=\"status\" data-fh=\"DLG\">\n    <div class=\"fh-toast__body\" data-fh-slot=\"body\">\n      <p>Saved.</p>\n    </div>\n    <button class=\"fh-close\" type=\"button\" aria-label=\"Dismiss\" data-fh-slot=\"actions\"></button>\n  </div>\n  <div class=\"fh-toast\" data-tone=\"success\" role=\"status\" data-fh=\"DLG\">\n    <div class=\"fh-toast__body\" data-fh-slot=\"body\">\n      <p>Published to X</p>\n      <a class=\"fh-link fh-toast__action\" data-fh=\"ACT-2.1\" data-fh-slot=\"actions\" href=\"https://x.com\" target=\"_blank\" rel=\"noreferrer\">View on X</a>\n    </div>\n    <button class=\"fh-close\" type=\"button\" aria-label=\"Dismiss\" data-fh-slot=\"actions\"></button>\n  </div>\n  <div class=\"fh-toast\" data-tone=\"danger\" role=\"alert\" data-fh=\"DLG\">\n    <div class=\"fh-toast__body\" data-fh-slot=\"body\">\n      <p>Could not publish</p>\n      <p class=\"fh-toast__description\">The post did not go out. Try again in a moment.</p>\n    </div>\n    <button class=\"fh-close\" type=\"button\" aria-label=\"Dismiss\" data-fh-slot=\"actions\"></button>\n  </div>\n</div>\n<div id=\"demo-menu\" popover class=\"fh-menu\" style=\"position-anchor: --demo-menu\" data-fh=\"DRP-1.1\">\n  <a href=\"#c-overlay\">Duplicate</a>\n  <a href=\"#c-overlay\">Share link</a>\n  <hr>\n  <button type=\"button\">Archive</button>\n</div>\n<dialog class=\"fh-dialog\" id=\"demo-dialog\" aria-labelledby=\"demo-dialog-title\" data-fh=\"DLG\">\n  <form method=\"dialog\">\n    <div class=\"fh-dialog__header\">\n      <div class=\"fh-stack fh-stack--xs\">\n        <p class=\"fh-label\">Book a call</p>\n        <h3 class=\"fh-h5\" id=\"demo-dialog-title\">15 minutes, no slides</h3>\n      </div>\n      <button class=\"fh-close\" value=\"cancel\" aria-label=\"Close\"></button>\n    </div>\n    <div class=\"fh-dialog__body\" data-fh-slot=\"body\">\n      <p class=\"fh-body\">Tell us where it hurts and we'll tell you if we can help. If we can't, we'll say so.</p>\n    </div>\n    <div class=\"fh-dialog__footer\">\n      <button class=\"fh-button fh-button--etched\" value=\"cancel\" data-fh=\"BTN-2.1\" data-fh-slot=\"actions\">Not now</button>\n      <button class=\"fh-button\" value=\"ok\" data-fh=\"BTN\" data-fh-slot=\"actions\">Pick a time</button>\n    </div>\n  </form>\n</dialog>",
+      "markup": "<div class=\"fh-cluster\" style=\"--fh-gap: var(--fh-space-6)\">\n  <button class=\"fh-button\" type=\"button\" data-open-dialog=\"demo-dialog\" data-fh=\"BTN\">Open dialog</button>\n  <button class=\"fh-button fh-button--etched\" type=\"button\" popovertarget=\"demo-menu\" style=\"anchor-name: --demo-menu\" data-fh=\"BTN-2.1\">Open menu</button>\n  <button class=\"fh-button fh-button--ghost\" type=\"button\" data-toast=\"Saved. We'll be in touch within a day.\" data-fh=\"BTN-2.2\">Show toast</button>\n</div>\n<div class=\"fh-stack\" style=\"--fh-gap: var(--fh-gap-grouped)\">\n  <div class=\"fh-toast\" data-tone=\"neutral\" role=\"status\" data-fh=\"DLG\">\n    <div class=\"fh-toast__body\" data-fh-slot=\"body\">\n      <p>Saved.</p>\n    </div>\n    <button class=\"fh-close\" type=\"button\" aria-label=\"Dismiss\" data-fh-slot=\"actions\"></button>\n  </div>\n  <div class=\"fh-toast\" data-tone=\"success\" role=\"status\" data-fh=\"DLG\">\n    <div class=\"fh-toast__body\" data-fh-slot=\"body\">\n      <p>Published to X</p>\n      <a class=\"fh-link fh-toast__action\" data-fh=\"ACT-2.1\" data-fh-slot=\"actions\" href=\"https://x.com\" target=\"_blank\" rel=\"noreferrer\">View on X</a>\n    </div>\n    <button class=\"fh-close\" type=\"button\" aria-label=\"Dismiss\" data-fh-slot=\"actions\"></button>\n  </div>\n  <div class=\"fh-toast\" data-tone=\"danger\" role=\"alert\" data-fh=\"DLG\">\n    <div class=\"fh-toast__body\" data-fh-slot=\"body\">\n      <p>Could not publish</p>\n      <p class=\"fh-toast__description\">The post did not go out. Try again in a moment.</p>\n    </div>\n    <button class=\"fh-close\" type=\"button\" aria-label=\"Dismiss\" data-fh-slot=\"actions\"></button>\n  </div>\n</div>\n<div id=\"demo-menu\" popover class=\"fh-menu\" style=\"position-anchor: --demo-menu\" data-fh=\"DRP-1.1\">\n  <a href=\"#c-overlay\">Duplicate</a>\n  <a href=\"#c-overlay\">Share link</a>\n  <hr>\n  <button type=\"button\">Archive</button>\n</div>\n<dialog class=\"fh-dialog\" id=\"demo-dialog\" aria-labelledby=\"demo-dialog-title\" data-fh=\"DLG\">\n  <form method=\"dialog\">\n    <div class=\"fh-dialog__header\">\n      <div class=\"fh-stack fh-stack--xs\">\n        <p class=\"fh-label\">Book a call</p>\n        <h3 class=\"fh-h5\" id=\"demo-dialog-title\">15 minutes, no slides</h3>\n      </div>\n      <button class=\"fh-close\" value=\"cancel\" aria-label=\"Close\"></button>\n    </div>\n    <div class=\"fh-dialog__body\" data-fh-slot=\"body\">\n      <p class=\"fh-body\">Tell us where it hurts and we'll tell you if we can help. If we can't, we'll say so.</p>\n    </div>\n    <div class=\"fh-dialog__footer\">\n      <button class=\"fh-button fh-button--etched\" value=\"cancel\" data-fh=\"BTN-2.1\" data-fh-slot=\"actions\">Not now</button>\n      <button class=\"fh-button\" value=\"ok\" data-fh=\"BTN\" data-fh-slot=\"actions\">Pick a time</button>\n    </div>\n  </form>\n</dialog>\n<button class=\"fh-button fh-button--etched\" type=\"button\" data-open-dialog=\"demo-sheet\" data-fh=\"BTN-2.1\">Open side sheet</button>\n<dialog class=\"fh-dialog fh-dialog--sheet\" id=\"demo-sheet\" aria-labelledby=\"demo-sheet-title\" data-fh=\"DLG\">\n  <form method=\"dialog\">\n    <div class=\"fh-dialog__header\"><h3 class=\"fh-h5\" id=\"demo-sheet-title\">Agent settings</h3><button class=\"fh-close\" value=\"cancel\" aria-label=\"Close\"></button></div>\n    <div class=\"fh-dialog__body fh-stack\">\n      <label class=\"fh-check\" data-fh=\"CHO\" data-fh-slot=\"body\"><input class=\"fh-switch\" type=\"checkbox\" role=\"switch\" checked data-fh=\"SEG\"> Answer after hours</label>\n      <label class=\"fh-check\" data-fh=\"CHO\" data-fh-slot=\"body\"><input class=\"fh-switch\" type=\"checkbox\" role=\"switch\" data-fh=\"SEG\"> Voice replies</label>\n      <dl class=\"fh-dl\"><div><dt>Agent</dt><dd>Wes</dd></div><div><dt>Plan</dt><dd>Monthly</dd></div></dl>\n    </div>\n    <div class=\"fh-dialog__footer\"><button class=\"fh-button\" value=\"ok\" data-fh=\"BTN\" data-fh-slot=\"actions\">Save</button></div>\n  </form>\n</dialog>",
       "groups": [],
       "variants": [],
       "stageClasses": [
@@ -9741,7 +9745,11 @@
         "fh-h5",
         "fh-dialog__body",
         "fh-body",
-        "fh-dialog__footer"
+        "fh-dialog__footer",
+        "fh-dialog--sheet",
+        "fh-check",
+        "fh-switch",
+        "fh-dl"
       ],
       "layer": "composite",
       "transparent": false,
@@ -11721,7 +11729,10 @@
         "fh-input-reveal",
         "fh-money",
         "fh-money__currency",
-        "fh-money__select"
+        "fh-money__select",
+        "fh-range",
+        "fh-stack",
+        "fh-range-field"
       ],
       "markup": "<form class=\"fh-form\" novalidate onsubmit=\"event.preventDefault()\" data-fh=\"FLD-1.1\">\n  <div class=\"fh-form__row\">\n    <div class=\"fh-field\" data-fh=\"FLD-4.1\">\n      <label for=\"f-email\">Work email</label>\n      <input class=\"fh-input\" id=\"f-email\" type=\"email\" required placeholder=\"you@company.com\" data-fh=\"FLD\">\n      <p class=\"fh-field__error\">Enter an email like name@company.com.</p>\n    </div>\n    <div class=\"fh-field fh-field--optional\" data-fh=\"FLD-4.1\">\n      <label for=\"f-site\">Website</label>\n      <div class=\"fh-input-group\" data-fh=\"FLD\"><span>https://</span><input class=\"fh-input\" id=\"f-site\" placeholder=\"company.com\" data-fh=\"FLD\"></div>\n    </div>\n  </div>\n  <div class=\"fh-field\" data-fh=\"FLD-4.1\">\n    <label for=\"f-service\">Service</label>\n    <div class=\"fh-select-wrap\" data-fh=\"THS\">\n      <select class=\"fh-select\" id=\"f-service\" required data-fh=\"THS\">\n        <option value>Choose a service</option>\n        <option>Data architecture</option>\n        <option>Automation</option>\n        <option>AI agents</option>\n      </select>\n    </div>\n  </div>\n  <div class=\"fh-field fh-field--optional\" data-fh=\"FLD-4.1\">\n    <label for=\"f-msg\">What's going on?</label>\n    <textarea class=\"fh-textarea\" id=\"f-msg\" placeholder=\"A few lines is plenty.\" data-fh=\"FLD\"></textarea>\n    <p class=\"fh-field__hint\">We reply within one business day.</p>\n  </div>\n  <div class=\"fh-form__actions\">\n    <button class=\"fh-button\" type=\"submit\" data-fh=\"BTN\">Send inquiry</button>\n  </div>\n</form>",
       "groups": [
@@ -11789,11 +11800,28 @@
             "FLD-6.8",
             "FLD-6.9",
             "FLD-6.10",
-            "FLD-6.11"
+            "FLD-6.11",
+            "FLD-6.12",
+            "FLD-6.13"
           ],
-          "markup": "<dl class=\"fh-dl site-rows\">\n  <div><dt>Text</dt><dd><div class=\"fh-cluster\" style=\"flex-wrap: nowrap\"><div data-fh-size=\"xs\" style=\"flex: 1 1 0; min-inline-size: 0\"><input class=\"fh-input\" data-fh=\"FLD-6.1\" aria-label=\"Email\" placeholder=\"you@company.com\"></div><div data-fh-size=\"sm\" style=\"flex: 1 1 0; min-inline-size: 0\"><input class=\"fh-input\" data-fh=\"FLD-6.1\" aria-label=\"Email\" placeholder=\"you@company.com\"></div><div data-fh-size=\"md\" style=\"flex: 1 1 0; min-inline-size: 0\"><input class=\"fh-input\" data-fh=\"FLD-6.1\" aria-label=\"Email\" placeholder=\"you@company.com\"></div><div data-fh-size=\"lg\" style=\"flex: 1 1 0; min-inline-size: 0\"><input class=\"fh-input\" data-fh=\"FLD-6.1\" aria-label=\"Email\" placeholder=\"you@company.com\"></div><div data-fh-size=\"xl\" style=\"flex: 1 1 0; min-inline-size: 0\"><input class=\"fh-input\" data-fh=\"FLD-6.1\" aria-label=\"Email\" placeholder=\"you@company.com\"></div></div></dd></div>\n  <div><dt>Text, error</dt><dd><div class=\"fh-cluster\" style=\"flex-wrap: nowrap\"><div data-fh-size=\"xs\" style=\"flex: 1 1 0; min-inline-size: 0\"><input class=\"fh-input\" data-fh=\"FLD-6.2\" aria-label=\"Email\" placeholder=\"you@company.com\" aria-invalid=\"true\"></div><div data-fh-size=\"sm\" style=\"flex: 1 1 0; min-inline-size: 0\"><input class=\"fh-input\" data-fh=\"FLD-6.2\" aria-label=\"Email\" placeholder=\"you@company.com\" aria-invalid=\"true\"></div><div data-fh-size=\"md\" style=\"flex: 1 1 0; min-inline-size: 0\"><input class=\"fh-input\" data-fh=\"FLD-6.2\" aria-label=\"Email\" placeholder=\"you@company.com\" aria-invalid=\"true\"></div><div data-fh-size=\"lg\" style=\"flex: 1 1 0; min-inline-size: 0\"><input class=\"fh-input\" data-fh=\"FLD-6.2\" aria-label=\"Email\" placeholder=\"you@company.com\" aria-invalid=\"true\"></div><div data-fh-size=\"xl\" style=\"flex: 1 1 0; min-inline-size: 0\"><input class=\"fh-input\" data-fh=\"FLD-6.2\" aria-label=\"Email\" placeholder=\"you@company.com\" aria-invalid=\"true\"></div></div></dd></div>\n  <div><dt>Text, disabled</dt><dd><div class=\"fh-cluster\" style=\"flex-wrap: nowrap\"><div data-fh-size=\"xs\" style=\"flex: 1 1 0; min-inline-size: 0\"><input class=\"fh-input\" data-fh=\"FLD-6.3\" aria-label=\"Email\" placeholder=\"you@company.com\" disabled></div><div data-fh-size=\"sm\" style=\"flex: 1 1 0; min-inline-size: 0\"><input class=\"fh-input\" data-fh=\"FLD-6.3\" aria-label=\"Email\" placeholder=\"you@company.com\" disabled></div><div data-fh-size=\"md\" style=\"flex: 1 1 0; min-inline-size: 0\"><input class=\"fh-input\" data-fh=\"FLD-6.3\" aria-label=\"Email\" placeholder=\"you@company.com\" disabled></div><div data-fh-size=\"lg\" style=\"flex: 1 1 0; min-inline-size: 0\"><input class=\"fh-input\" data-fh=\"FLD-6.3\" aria-label=\"Email\" placeholder=\"you@company.com\" disabled></div><div data-fh-size=\"xl\" style=\"flex: 1 1 0; min-inline-size: 0\"><input class=\"fh-input\" data-fh=\"FLD-6.3\" aria-label=\"Email\" placeholder=\"you@company.com\" disabled></div></div></dd></div>\n  <div><dt>Textarea</dt><dd><div class=\"fh-cluster\" style=\"flex-wrap: nowrap\"><div data-fh-size=\"xs\" style=\"flex: 1 1 0; min-inline-size: 0\"><textarea class=\"fh-textarea\" data-fh=\"FLD-6.4\" aria-label=\"Notes\" rows=\"2\" placeholder=\"A few lines\"></textarea></div><div data-fh-size=\"sm\" style=\"flex: 1 1 0; min-inline-size: 0\"><textarea class=\"fh-textarea\" data-fh=\"FLD-6.4\" aria-label=\"Notes\" rows=\"2\" placeholder=\"A few lines\"></textarea></div><div data-fh-size=\"md\" style=\"flex: 1 1 0; min-inline-size: 0\"><textarea class=\"fh-textarea\" data-fh=\"FLD-6.4\" aria-label=\"Notes\" rows=\"2\" placeholder=\"A few lines\"></textarea></div><div data-fh-size=\"lg\" style=\"flex: 1 1 0; min-inline-size: 0\"><textarea class=\"fh-textarea\" data-fh=\"FLD-6.4\" aria-label=\"Notes\" rows=\"2\" placeholder=\"A few lines\"></textarea></div><div data-fh-size=\"xl\" style=\"flex: 1 1 0; min-inline-size: 0\"><textarea class=\"fh-textarea\" data-fh=\"FLD-6.4\" aria-label=\"Notes\" rows=\"2\" placeholder=\"A few lines\"></textarea></div></div></dd></div>\n  <div><dt>Textarea, error</dt><dd><div class=\"fh-cluster\" style=\"flex-wrap: nowrap\"><div data-fh-size=\"xs\" style=\"flex: 1 1 0; min-inline-size: 0\"><textarea class=\"fh-textarea\" data-fh=\"FLD-6.5\" aria-label=\"Notes\" rows=\"2\" placeholder=\"A few lines\" aria-invalid=\"true\"></textarea></div><div data-fh-size=\"sm\" style=\"flex: 1 1 0; min-inline-size: 0\"><textarea class=\"fh-textarea\" data-fh=\"FLD-6.5\" aria-label=\"Notes\" rows=\"2\" placeholder=\"A few lines\" aria-invalid=\"true\"></textarea></div><div data-fh-size=\"md\" style=\"flex: 1 1 0; min-inline-size: 0\"><textarea class=\"fh-textarea\" data-fh=\"FLD-6.5\" aria-label=\"Notes\" rows=\"2\" placeholder=\"A few lines\" aria-invalid=\"true\"></textarea></div><div data-fh-size=\"lg\" style=\"flex: 1 1 0; min-inline-size: 0\"><textarea class=\"fh-textarea\" data-fh=\"FLD-6.5\" aria-label=\"Notes\" rows=\"2\" placeholder=\"A few lines\" aria-invalid=\"true\"></textarea></div><div data-fh-size=\"xl\" style=\"flex: 1 1 0; min-inline-size: 0\"><textarea class=\"fh-textarea\" data-fh=\"FLD-6.5\" aria-label=\"Notes\" rows=\"2\" placeholder=\"A few lines\" aria-invalid=\"true\"></textarea></div></div></dd></div>\n  <div><dt>Textarea, disabled</dt><dd><div class=\"fh-cluster\" style=\"flex-wrap: nowrap\"><div data-fh-size=\"xs\" style=\"flex: 1 1 0; min-inline-size: 0\"><textarea class=\"fh-textarea\" data-fh=\"FLD-6.6\" aria-label=\"Notes\" rows=\"2\" placeholder=\"A few lines\" disabled></textarea></div><div data-fh-size=\"sm\" style=\"flex: 1 1 0; min-inline-size: 0\"><textarea class=\"fh-textarea\" data-fh=\"FLD-6.6\" aria-label=\"Notes\" rows=\"2\" placeholder=\"A few lines\" disabled></textarea></div><div data-fh-size=\"md\" style=\"flex: 1 1 0; min-inline-size: 0\"><textarea class=\"fh-textarea\" data-fh=\"FLD-6.6\" aria-label=\"Notes\" rows=\"2\" placeholder=\"A few lines\" disabled></textarea></div><div data-fh-size=\"lg\" style=\"flex: 1 1 0; min-inline-size: 0\"><textarea class=\"fh-textarea\" data-fh=\"FLD-6.6\" aria-label=\"Notes\" rows=\"2\" placeholder=\"A few lines\" disabled></textarea></div><div data-fh-size=\"xl\" style=\"flex: 1 1 0; min-inline-size: 0\"><textarea class=\"fh-textarea\" data-fh=\"FLD-6.6\" aria-label=\"Notes\" rows=\"2\" placeholder=\"A few lines\" disabled></textarea></div></div></dd></div>\n  <div><dt>Select</dt><dd><div class=\"fh-cluster\" style=\"flex-wrap: nowrap\"><div data-fh-size=\"xs\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-select-wrap\" data-fh=\"FLD-6.7\"><select class=\"fh-select\" data-fh=\"FLD\" aria-label=\"Plan\"><option>Studio</option><option>Team</option></select></div></div><div data-fh-size=\"sm\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-select-wrap\" data-fh=\"FLD-6.7\"><select class=\"fh-select\" data-fh=\"FLD\" aria-label=\"Plan\"><option>Studio</option><option>Team</option></select></div></div><div data-fh-size=\"md\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-select-wrap\" data-fh=\"FLD-6.7\"><select class=\"fh-select\" data-fh=\"FLD\" aria-label=\"Plan\"><option>Studio</option><option>Team</option></select></div></div><div data-fh-size=\"lg\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-select-wrap\" data-fh=\"FLD-6.7\"><select class=\"fh-select\" data-fh=\"FLD\" aria-label=\"Plan\"><option>Studio</option><option>Team</option></select></div></div><div data-fh-size=\"xl\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-select-wrap\" data-fh=\"FLD-6.7\"><select class=\"fh-select\" data-fh=\"FLD\" aria-label=\"Plan\"><option>Studio</option><option>Team</option></select></div></div></div></dd></div>\n  <div><dt>Select, error</dt><dd><div class=\"fh-cluster\" style=\"flex-wrap: nowrap\"><div data-fh-size=\"xs\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-select-wrap\" data-fh=\"FLD-6.8\"><select class=\"fh-select\" data-fh=\"FLD\" aria-label=\"Plan\" aria-invalid=\"true\"><option>Studio</option><option>Team</option></select></div></div><div data-fh-size=\"sm\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-select-wrap\" data-fh=\"FLD-6.8\"><select class=\"fh-select\" data-fh=\"FLD\" aria-label=\"Plan\" aria-invalid=\"true\"><option>Studio</option><option>Team</option></select></div></div><div data-fh-size=\"md\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-select-wrap\" data-fh=\"FLD-6.8\"><select class=\"fh-select\" data-fh=\"FLD\" aria-label=\"Plan\" aria-invalid=\"true\"><option>Studio</option><option>Team</option></select></div></div><div data-fh-size=\"lg\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-select-wrap\" data-fh=\"FLD-6.8\"><select class=\"fh-select\" data-fh=\"FLD\" aria-label=\"Plan\" aria-invalid=\"true\"><option>Studio</option><option>Team</option></select></div></div><div data-fh-size=\"xl\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-select-wrap\" data-fh=\"FLD-6.8\"><select class=\"fh-select\" data-fh=\"FLD\" aria-label=\"Plan\" aria-invalid=\"true\"><option>Studio</option><option>Team</option></select></div></div></div></dd></div>\n  <div><dt>Select, disabled</dt><dd><div class=\"fh-cluster\" style=\"flex-wrap: nowrap\"><div data-fh-size=\"xs\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-select-wrap\" data-fh=\"FLD-6.9\"><select class=\"fh-select\" data-fh=\"FLD\" aria-label=\"Plan\" disabled><option>Studio</option><option>Team</option></select></div></div><div data-fh-size=\"sm\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-select-wrap\" data-fh=\"FLD-6.9\"><select class=\"fh-select\" data-fh=\"FLD\" aria-label=\"Plan\" disabled><option>Studio</option><option>Team</option></select></div></div><div data-fh-size=\"md\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-select-wrap\" data-fh=\"FLD-6.9\"><select class=\"fh-select\" data-fh=\"FLD\" aria-label=\"Plan\" disabled><option>Studio</option><option>Team</option></select></div></div><div data-fh-size=\"lg\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-select-wrap\" data-fh=\"FLD-6.9\"><select class=\"fh-select\" data-fh=\"FLD\" aria-label=\"Plan\" disabled><option>Studio</option><option>Team</option></select></div></div><div data-fh-size=\"xl\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-select-wrap\" data-fh=\"FLD-6.9\"><select class=\"fh-select\" data-fh=\"FLD\" aria-label=\"Plan\" disabled><option>Studio</option><option>Team</option></select></div></div></div></dd></div>\n  <div><dt>Input group</dt><dd><div class=\"fh-cluster\" style=\"flex-wrap: nowrap\"><div data-fh-size=\"xs\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-input-group\" data-fh=\"FLD-6.10\"><span>https://</span><input class=\"fh-input\" data-fh=\"FLD\" aria-label=\"Website\" placeholder=\"company.com\"></div></div><div data-fh-size=\"sm\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-input-group\" data-fh=\"FLD-6.10\"><span>https://</span><input class=\"fh-input\" data-fh=\"FLD\" aria-label=\"Website\" placeholder=\"company.com\"></div></div><div data-fh-size=\"md\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-input-group\" data-fh=\"FLD-6.10\"><span>https://</span><input class=\"fh-input\" data-fh=\"FLD\" aria-label=\"Website\" placeholder=\"company.com\"></div></div><div data-fh-size=\"lg\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-input-group\" data-fh=\"FLD-6.10\"><span>https://</span><input class=\"fh-input\" data-fh=\"FLD\" aria-label=\"Website\" placeholder=\"company.com\"></div></div><div data-fh-size=\"xl\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-input-group\" data-fh=\"FLD-6.10\"><span>https://</span><input class=\"fh-input\" data-fh=\"FLD\" aria-label=\"Website\" placeholder=\"company.com\"></div></div></div></dd></div>\n  <div><dt>Text, with a background</dt><dd><div class=\"fh-cluster\" style=\"flex-wrap: nowrap\" data-fh-field-bg=\"half\"><div data-fh-size=\"xs\" style=\"flex: 1 1 0; min-inline-size: 0\"><input class=\"fh-input\" aria-label=\"Email\" placeholder=\"you@company.com\" data-fh=\"FLD-6.11\"></div><div data-fh-size=\"sm\" style=\"flex: 1 1 0; min-inline-size: 0\"><input class=\"fh-input\" aria-label=\"Email\" placeholder=\"you@company.com\" data-fh=\"FLD-6.11\"></div><div data-fh-size=\"md\" style=\"flex: 1 1 0; min-inline-size: 0\"><input class=\"fh-input\" aria-label=\"Email\" placeholder=\"you@company.com\" data-fh=\"FLD-6.11\"></div><div data-fh-size=\"lg\" style=\"flex: 1 1 0; min-inline-size: 0\"><input class=\"fh-input\" aria-label=\"Email\" placeholder=\"you@company.com\" data-fh=\"FLD-6.11\"></div><div data-fh-size=\"xl\" style=\"flex: 1 1 0; min-inline-size: 0\"><input class=\"fh-input\" aria-label=\"Email\" placeholder=\"you@company.com\" data-fh=\"FLD-6.11\"></div></div></dd></div>\n</dl>",
+          "markup": "<dl class=\"fh-dl site-rows\">\n  <div><dt>Text</dt><dd><div class=\"fh-cluster\" style=\"flex-wrap: nowrap\"><div data-fh-size=\"xs\" style=\"flex: 1 1 0; min-inline-size: 0\"><input class=\"fh-input\" data-fh=\"FLD-6.1\" aria-label=\"Email\" placeholder=\"you@company.com\"></div><div data-fh-size=\"sm\" style=\"flex: 1 1 0; min-inline-size: 0\"><input class=\"fh-input\" data-fh=\"FLD-6.1\" aria-label=\"Email\" placeholder=\"you@company.com\"></div><div data-fh-size=\"md\" style=\"flex: 1 1 0; min-inline-size: 0\"><input class=\"fh-input\" data-fh=\"FLD-6.1\" aria-label=\"Email\" placeholder=\"you@company.com\"></div><div data-fh-size=\"lg\" style=\"flex: 1 1 0; min-inline-size: 0\"><input class=\"fh-input\" data-fh=\"FLD-6.1\" aria-label=\"Email\" placeholder=\"you@company.com\"></div><div data-fh-size=\"xl\" style=\"flex: 1 1 0; min-inline-size: 0\"><input class=\"fh-input\" data-fh=\"FLD-6.1\" aria-label=\"Email\" placeholder=\"you@company.com\"></div></div></dd></div>\n  <div><dt>Text, error</dt><dd><div class=\"fh-cluster\" style=\"flex-wrap: nowrap\"><div data-fh-size=\"xs\" style=\"flex: 1 1 0; min-inline-size: 0\"><input class=\"fh-input\" data-fh=\"FLD-6.2\" aria-label=\"Email\" placeholder=\"you@company.com\" aria-invalid=\"true\"></div><div data-fh-size=\"sm\" style=\"flex: 1 1 0; min-inline-size: 0\"><input class=\"fh-input\" data-fh=\"FLD-6.2\" aria-label=\"Email\" placeholder=\"you@company.com\" aria-invalid=\"true\"></div><div data-fh-size=\"md\" style=\"flex: 1 1 0; min-inline-size: 0\"><input class=\"fh-input\" data-fh=\"FLD-6.2\" aria-label=\"Email\" placeholder=\"you@company.com\" aria-invalid=\"true\"></div><div data-fh-size=\"lg\" style=\"flex: 1 1 0; min-inline-size: 0\"><input class=\"fh-input\" data-fh=\"FLD-6.2\" aria-label=\"Email\" placeholder=\"you@company.com\" aria-invalid=\"true\"></div><div data-fh-size=\"xl\" style=\"flex: 1 1 0; min-inline-size: 0\"><input class=\"fh-input\" data-fh=\"FLD-6.2\" aria-label=\"Email\" placeholder=\"you@company.com\" aria-invalid=\"true\"></div></div></dd></div>\n  <div><dt>Text, disabled</dt><dd><div class=\"fh-cluster\" style=\"flex-wrap: nowrap\"><div data-fh-size=\"xs\" style=\"flex: 1 1 0; min-inline-size: 0\"><input class=\"fh-input\" data-fh=\"FLD-6.3\" aria-label=\"Email\" placeholder=\"you@company.com\" disabled></div><div data-fh-size=\"sm\" style=\"flex: 1 1 0; min-inline-size: 0\"><input class=\"fh-input\" data-fh=\"FLD-6.3\" aria-label=\"Email\" placeholder=\"you@company.com\" disabled></div><div data-fh-size=\"md\" style=\"flex: 1 1 0; min-inline-size: 0\"><input class=\"fh-input\" data-fh=\"FLD-6.3\" aria-label=\"Email\" placeholder=\"you@company.com\" disabled></div><div data-fh-size=\"lg\" style=\"flex: 1 1 0; min-inline-size: 0\"><input class=\"fh-input\" data-fh=\"FLD-6.3\" aria-label=\"Email\" placeholder=\"you@company.com\" disabled></div><div data-fh-size=\"xl\" style=\"flex: 1 1 0; min-inline-size: 0\"><input class=\"fh-input\" data-fh=\"FLD-6.3\" aria-label=\"Email\" placeholder=\"you@company.com\" disabled></div></div></dd></div>\n  <div><dt>Textarea</dt><dd><div class=\"fh-cluster\" style=\"flex-wrap: nowrap\"><div data-fh-size=\"xs\" style=\"flex: 1 1 0; min-inline-size: 0\"><textarea class=\"fh-textarea\" data-fh=\"FLD-6.4\" aria-label=\"Notes\" rows=\"2\" placeholder=\"A few lines\"></textarea></div><div data-fh-size=\"sm\" style=\"flex: 1 1 0; min-inline-size: 0\"><textarea class=\"fh-textarea\" data-fh=\"FLD-6.4\" aria-label=\"Notes\" rows=\"2\" placeholder=\"A few lines\"></textarea></div><div data-fh-size=\"md\" style=\"flex: 1 1 0; min-inline-size: 0\"><textarea class=\"fh-textarea\" data-fh=\"FLD-6.4\" aria-label=\"Notes\" rows=\"2\" placeholder=\"A few lines\"></textarea></div><div data-fh-size=\"lg\" style=\"flex: 1 1 0; min-inline-size: 0\"><textarea class=\"fh-textarea\" data-fh=\"FLD-6.4\" aria-label=\"Notes\" rows=\"2\" placeholder=\"A few lines\"></textarea></div><div data-fh-size=\"xl\" style=\"flex: 1 1 0; min-inline-size: 0\"><textarea class=\"fh-textarea\" data-fh=\"FLD-6.4\" aria-label=\"Notes\" rows=\"2\" placeholder=\"A few lines\"></textarea></div></div></dd></div>\n  <div><dt>Textarea, error</dt><dd><div class=\"fh-cluster\" style=\"flex-wrap: nowrap\"><div data-fh-size=\"xs\" style=\"flex: 1 1 0; min-inline-size: 0\"><textarea class=\"fh-textarea\" data-fh=\"FLD-6.5\" aria-label=\"Notes\" rows=\"2\" placeholder=\"A few lines\" aria-invalid=\"true\"></textarea></div><div data-fh-size=\"sm\" style=\"flex: 1 1 0; min-inline-size: 0\"><textarea class=\"fh-textarea\" data-fh=\"FLD-6.5\" aria-label=\"Notes\" rows=\"2\" placeholder=\"A few lines\" aria-invalid=\"true\"></textarea></div><div data-fh-size=\"md\" style=\"flex: 1 1 0; min-inline-size: 0\"><textarea class=\"fh-textarea\" data-fh=\"FLD-6.5\" aria-label=\"Notes\" rows=\"2\" placeholder=\"A few lines\" aria-invalid=\"true\"></textarea></div><div data-fh-size=\"lg\" style=\"flex: 1 1 0; min-inline-size: 0\"><textarea class=\"fh-textarea\" data-fh=\"FLD-6.5\" aria-label=\"Notes\" rows=\"2\" placeholder=\"A few lines\" aria-invalid=\"true\"></textarea></div><div data-fh-size=\"xl\" style=\"flex: 1 1 0; min-inline-size: 0\"><textarea class=\"fh-textarea\" data-fh=\"FLD-6.5\" aria-label=\"Notes\" rows=\"2\" placeholder=\"A few lines\" aria-invalid=\"true\"></textarea></div></div></dd></div>\n  <div><dt>Textarea, disabled</dt><dd><div class=\"fh-cluster\" style=\"flex-wrap: nowrap\"><div data-fh-size=\"xs\" style=\"flex: 1 1 0; min-inline-size: 0\"><textarea class=\"fh-textarea\" data-fh=\"FLD-6.6\" aria-label=\"Notes\" rows=\"2\" placeholder=\"A few lines\" disabled></textarea></div><div data-fh-size=\"sm\" style=\"flex: 1 1 0; min-inline-size: 0\"><textarea class=\"fh-textarea\" data-fh=\"FLD-6.6\" aria-label=\"Notes\" rows=\"2\" placeholder=\"A few lines\" disabled></textarea></div><div data-fh-size=\"md\" style=\"flex: 1 1 0; min-inline-size: 0\"><textarea class=\"fh-textarea\" data-fh=\"FLD-6.6\" aria-label=\"Notes\" rows=\"2\" placeholder=\"A few lines\" disabled></textarea></div><div data-fh-size=\"lg\" style=\"flex: 1 1 0; min-inline-size: 0\"><textarea class=\"fh-textarea\" data-fh=\"FLD-6.6\" aria-label=\"Notes\" rows=\"2\" placeholder=\"A few lines\" disabled></textarea></div><div data-fh-size=\"xl\" style=\"flex: 1 1 0; min-inline-size: 0\"><textarea class=\"fh-textarea\" data-fh=\"FLD-6.6\" aria-label=\"Notes\" rows=\"2\" placeholder=\"A few lines\" disabled></textarea></div></div></dd></div>\n  <div><dt>Select</dt><dd><div class=\"fh-cluster\" style=\"flex-wrap: nowrap\"><div data-fh-size=\"xs\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-select-wrap\" data-fh=\"FLD-6.7\"><select class=\"fh-select\" data-fh=\"FLD\" aria-label=\"Plan\"><option>Studio</option><option>Team</option></select></div></div><div data-fh-size=\"sm\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-select-wrap\" data-fh=\"FLD-6.7\"><select class=\"fh-select\" data-fh=\"FLD\" aria-label=\"Plan\"><option>Studio</option><option>Team</option></select></div></div><div data-fh-size=\"md\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-select-wrap\" data-fh=\"FLD-6.7\"><select class=\"fh-select\" data-fh=\"FLD\" aria-label=\"Plan\"><option>Studio</option><option>Team</option></select></div></div><div data-fh-size=\"lg\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-select-wrap\" data-fh=\"FLD-6.7\"><select class=\"fh-select\" data-fh=\"FLD\" aria-label=\"Plan\"><option>Studio</option><option>Team</option></select></div></div><div data-fh-size=\"xl\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-select-wrap\" data-fh=\"FLD-6.7\"><select class=\"fh-select\" data-fh=\"FLD\" aria-label=\"Plan\"><option>Studio</option><option>Team</option></select></div></div></div></dd></div>\n  <div><dt>Select, error</dt><dd><div class=\"fh-cluster\" style=\"flex-wrap: nowrap\"><div data-fh-size=\"xs\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-select-wrap\" data-fh=\"FLD-6.8\"><select class=\"fh-select\" data-fh=\"FLD\" aria-label=\"Plan\" aria-invalid=\"true\"><option>Studio</option><option>Team</option></select></div></div><div data-fh-size=\"sm\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-select-wrap\" data-fh=\"FLD-6.8\"><select class=\"fh-select\" data-fh=\"FLD\" aria-label=\"Plan\" aria-invalid=\"true\"><option>Studio</option><option>Team</option></select></div></div><div data-fh-size=\"md\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-select-wrap\" data-fh=\"FLD-6.8\"><select class=\"fh-select\" data-fh=\"FLD\" aria-label=\"Plan\" aria-invalid=\"true\"><option>Studio</option><option>Team</option></select></div></div><div data-fh-size=\"lg\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-select-wrap\" data-fh=\"FLD-6.8\"><select class=\"fh-select\" data-fh=\"FLD\" aria-label=\"Plan\" aria-invalid=\"true\"><option>Studio</option><option>Team</option></select></div></div><div data-fh-size=\"xl\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-select-wrap\" data-fh=\"FLD-6.8\"><select class=\"fh-select\" data-fh=\"FLD\" aria-label=\"Plan\" aria-invalid=\"true\"><option>Studio</option><option>Team</option></select></div></div></div></dd></div>\n  <div><dt>Select, disabled</dt><dd><div class=\"fh-cluster\" style=\"flex-wrap: nowrap\"><div data-fh-size=\"xs\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-select-wrap\" data-fh=\"FLD-6.9\"><select class=\"fh-select\" data-fh=\"FLD\" aria-label=\"Plan\" disabled><option>Studio</option><option>Team</option></select></div></div><div data-fh-size=\"sm\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-select-wrap\" data-fh=\"FLD-6.9\"><select class=\"fh-select\" data-fh=\"FLD\" aria-label=\"Plan\" disabled><option>Studio</option><option>Team</option></select></div></div><div data-fh-size=\"md\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-select-wrap\" data-fh=\"FLD-6.9\"><select class=\"fh-select\" data-fh=\"FLD\" aria-label=\"Plan\" disabled><option>Studio</option><option>Team</option></select></div></div><div data-fh-size=\"lg\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-select-wrap\" data-fh=\"FLD-6.9\"><select class=\"fh-select\" data-fh=\"FLD\" aria-label=\"Plan\" disabled><option>Studio</option><option>Team</option></select></div></div><div data-fh-size=\"xl\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-select-wrap\" data-fh=\"FLD-6.9\"><select class=\"fh-select\" data-fh=\"FLD\" aria-label=\"Plan\" disabled><option>Studio</option><option>Team</option></select></div></div></div></dd></div>\n  <div><dt>Input group</dt><dd><div class=\"fh-cluster\" style=\"flex-wrap: nowrap\"><div data-fh-size=\"xs\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-input-group\" data-fh=\"FLD-6.10\"><span>https://</span><input class=\"fh-input\" data-fh=\"FLD\" aria-label=\"Website\" placeholder=\"company.com\"></div></div><div data-fh-size=\"sm\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-input-group\" data-fh=\"FLD-6.10\"><span>https://</span><input class=\"fh-input\" data-fh=\"FLD\" aria-label=\"Website\" placeholder=\"company.com\"></div></div><div data-fh-size=\"md\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-input-group\" data-fh=\"FLD-6.10\"><span>https://</span><input class=\"fh-input\" data-fh=\"FLD\" aria-label=\"Website\" placeholder=\"company.com\"></div></div><div data-fh-size=\"lg\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-input-group\" data-fh=\"FLD-6.10\"><span>https://</span><input class=\"fh-input\" data-fh=\"FLD\" aria-label=\"Website\" placeholder=\"company.com\"></div></div><div data-fh-size=\"xl\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-input-group\" data-fh=\"FLD-6.10\"><span>https://</span><input class=\"fh-input\" data-fh=\"FLD\" aria-label=\"Website\" placeholder=\"company.com\"></div></div></div></dd></div>\n  <div><dt>Text, with a background</dt><dd><div class=\"fh-cluster\" style=\"flex-wrap: nowrap\" data-fh-field-bg=\"half\"><div data-fh-size=\"xs\" style=\"flex: 1 1 0; min-inline-size: 0\"><input class=\"fh-input\" aria-label=\"Email\" placeholder=\"you@company.com\" data-fh=\"FLD-6.11\"></div><div data-fh-size=\"sm\" style=\"flex: 1 1 0; min-inline-size: 0\"><input class=\"fh-input\" aria-label=\"Email\" placeholder=\"you@company.com\" data-fh=\"FLD-6.11\"></div><div data-fh-size=\"md\" style=\"flex: 1 1 0; min-inline-size: 0\"><input class=\"fh-input\" aria-label=\"Email\" placeholder=\"you@company.com\" data-fh=\"FLD-6.11\"></div><div data-fh-size=\"lg\" style=\"flex: 1 1 0; min-inline-size: 0\"><input class=\"fh-input\" aria-label=\"Email\" placeholder=\"you@company.com\" data-fh=\"FLD-6.11\"></div><div data-fh-size=\"xl\" style=\"flex: 1 1 0; min-inline-size: 0\"><input class=\"fh-input\" aria-label=\"Email\" placeholder=\"you@company.com\" data-fh=\"FLD-6.11\"></div></div></dd></div>\n  <div><dt>Range</dt><dd><div class=\"fh-cluster\" style=\"flex-wrap: nowrap; align-items: center\"><div data-fh-size=\"xs\" style=\"flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center\"><input class=\"fh-range\" type=\"range\" min=\"0\" max=\"100\" value=\"40\" aria-label=\"Ink coverage\" data-fh=\"FLD-6.12\"></div><div data-fh-size=\"sm\" style=\"flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center\"><input class=\"fh-range\" type=\"range\" min=\"0\" max=\"100\" value=\"40\" aria-label=\"Ink coverage\" data-fh=\"FLD-6.12\"></div><div data-fh-size=\"md\" style=\"flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center\"><input class=\"fh-range\" type=\"range\" min=\"0\" max=\"100\" value=\"40\" aria-label=\"Ink coverage\" data-fh=\"FLD-6.12\"></div><div data-fh-size=\"lg\" style=\"flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center\"><input class=\"fh-range\" type=\"range\" min=\"0\" max=\"100\" value=\"40\" aria-label=\"Ink coverage\" data-fh=\"FLD-6.12\"></div><div data-fh-size=\"xl\" style=\"flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center\"><input class=\"fh-range\" type=\"range\" min=\"0\" max=\"100\" value=\"40\" aria-label=\"Ink coverage\" data-fh=\"FLD-6.12\"></div></div></dd></div>\n  <div><dt>Range, disabled</dt><dd><div class=\"fh-cluster\" style=\"flex-wrap: nowrap; align-items: center\"><div data-fh-size=\"xs\" style=\"flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center\"><input class=\"fh-range\" type=\"range\" min=\"0\" max=\"100\" value=\"40\" aria-label=\"Ink coverage\" data-fh=\"FLD-6.13\" disabled></div><div data-fh-size=\"sm\" style=\"flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center\"><input class=\"fh-range\" type=\"range\" min=\"0\" max=\"100\" value=\"40\" aria-label=\"Ink coverage\" data-fh=\"FLD-6.13\" disabled></div><div data-fh-size=\"md\" style=\"flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center\"><input class=\"fh-range\" type=\"range\" min=\"0\" max=\"100\" value=\"40\" aria-label=\"Ink coverage\" data-fh=\"FLD-6.13\" disabled></div><div data-fh-size=\"lg\" style=\"flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center\"><input class=\"fh-range\" type=\"range\" min=\"0\" max=\"100\" value=\"40\" aria-label=\"Ink coverage\" data-fh=\"FLD-6.13\" disabled></div><div data-fh-size=\"xl\" style=\"flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center\"><input class=\"fh-range\" type=\"range\" min=\"0\" max=\"100\" value=\"40\" aria-label=\"Ink coverage\" data-fh=\"FLD-6.13\" disabled></div></div></dd></div>\n</dl>",
           "markupFrom": "group",
           "anchor": "c-controls",
+          "demo": true
+        },
+        {
+          "id": "FLD-7",
+          "name": "Range field",
+          "summary": "The label and the live value share the first line. The range sits below. The host writes the output; there is no script. A disabled field mutes the label and the value.",
+          "variants": [],
+          "markup": "<div class=\"fh-stack\">\n  <div class=\"fh-range-field\" data-tone=\"sky\" data-fh=\"FLD-7\">\n    <label for=\"ink-coverage\">Ink coverage</label>\n    <output for=\"ink-coverage\">40</output>\n    <input class=\"fh-range\" id=\"ink-coverage\" type=\"range\" min=\"0\" max=\"100\" value=\"40\" data-fh=\"FLD\">\n  </div>\n  <div class=\"fh-range-field\" data-fh=\"FLD-7\">\n    <label for=\"print-size\">Print size</label>\n    <output for=\"print-size\">12</output>\n    <input class=\"fh-range\" id=\"print-size\" type=\"range\" min=\"8\" max=\"16\" value=\"12\" disabled data-fh=\"FLD\">\n  </div>\n</div>",
+          "markupFrom": "group",
+          "classes": [
+            "fh-stack",
+            "fh-range-field",
+            "fh-range"
+          ],
+          "anchor": "c-range-field",
           "demo": true
         }
       ],
@@ -12054,6 +12082,30 @@
           ],
           "config": {},
           "markup": "<div class=\"fh-cluster\" style=\"flex-wrap: nowrap\" data-fh-field-bg=\"half\"><div data-fh-size=\"xs\" style=\"flex: 1 1 0; min-inline-size: 0\"><input class=\"fh-input\" aria-label=\"Email\" placeholder=\"you@company.com\" data-fh=\"FLD-6.11\"></div><div data-fh-size=\"sm\" style=\"flex: 1 1 0; min-inline-size: 0\"><input class=\"fh-input\" aria-label=\"Email\" placeholder=\"you@company.com\" data-fh=\"FLD-6.11\"></div><div data-fh-size=\"md\" style=\"flex: 1 1 0; min-inline-size: 0\"><input class=\"fh-input\" aria-label=\"Email\" placeholder=\"you@company.com\" data-fh=\"FLD-6.11\"></div><div data-fh-size=\"lg\" style=\"flex: 1 1 0; min-inline-size: 0\"><input class=\"fh-input\" aria-label=\"Email\" placeholder=\"you@company.com\" data-fh=\"FLD-6.11\"></div><div data-fh-size=\"xl\" style=\"flex: 1 1 0; min-inline-size: 0\"><input class=\"fh-input\" aria-label=\"Email\" placeholder=\"you@company.com\" data-fh=\"FLD-6.11\"></div></div>",
+          "tier": "free"
+        },
+        {
+          "id": "FLD-6.12",
+          "group": "FLD-6",
+          "name": "Range",
+          "classes": [
+            "fh-cluster",
+            "fh-range"
+          ],
+          "config": {},
+          "markup": "<div class=\"fh-cluster\" style=\"flex-wrap: nowrap; align-items: center\"><div data-fh-size=\"xs\" style=\"flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center\"><input class=\"fh-range\" type=\"range\" min=\"0\" max=\"100\" value=\"40\" aria-label=\"Ink coverage\" data-fh=\"FLD-6.12\"></div><div data-fh-size=\"sm\" style=\"flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center\"><input class=\"fh-range\" type=\"range\" min=\"0\" max=\"100\" value=\"40\" aria-label=\"Ink coverage\" data-fh=\"FLD-6.12\"></div><div data-fh-size=\"md\" style=\"flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center\"><input class=\"fh-range\" type=\"range\" min=\"0\" max=\"100\" value=\"40\" aria-label=\"Ink coverage\" data-fh=\"FLD-6.12\"></div><div data-fh-size=\"lg\" style=\"flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center\"><input class=\"fh-range\" type=\"range\" min=\"0\" max=\"100\" value=\"40\" aria-label=\"Ink coverage\" data-fh=\"FLD-6.12\"></div><div data-fh-size=\"xl\" style=\"flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center\"><input class=\"fh-range\" type=\"range\" min=\"0\" max=\"100\" value=\"40\" aria-label=\"Ink coverage\" data-fh=\"FLD-6.12\"></div></div>",
+          "tier": "free"
+        },
+        {
+          "id": "FLD-6.13",
+          "group": "FLD-6",
+          "name": "Range, disabled",
+          "classes": [
+            "fh-cluster",
+            "fh-range"
+          ],
+          "config": {},
+          "markup": "<div class=\"fh-cluster\" style=\"flex-wrap: nowrap; align-items: center\"><div data-fh-size=\"xs\" style=\"flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center\"><input class=\"fh-range\" type=\"range\" min=\"0\" max=\"100\" value=\"40\" aria-label=\"Ink coverage\" data-fh=\"FLD-6.13\" disabled></div><div data-fh-size=\"sm\" style=\"flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center\"><input class=\"fh-range\" type=\"range\" min=\"0\" max=\"100\" value=\"40\" aria-label=\"Ink coverage\" data-fh=\"FLD-6.13\" disabled></div><div data-fh-size=\"md\" style=\"flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center\"><input class=\"fh-range\" type=\"range\" min=\"0\" max=\"100\" value=\"40\" aria-label=\"Ink coverage\" data-fh=\"FLD-6.13\" disabled></div><div data-fh-size=\"lg\" style=\"flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center\"><input class=\"fh-range\" type=\"range\" min=\"0\" max=\"100\" value=\"40\" aria-label=\"Ink coverage\" data-fh=\"FLD-6.13\" disabled></div><div data-fh-size=\"xl\" style=\"flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center\"><input class=\"fh-range\" type=\"range\" min=\"0\" max=\"100\" value=\"40\" aria-label=\"Ink coverage\" data-fh=\"FLD-6.13\" disabled></div></div>",
           "tier": "free"
         }
       ],
@@ -12366,67 +12418,178 @@
       "tier": "free"
     },
     {
-      "id": "UPL",
-      "name": "Upload, range, tags, sheet",
+      "id": "UPD",
+      "name": "Upload",
       "section": "Fields & choices",
-      "anchor": "c-formx",
+      "anchor": "c-upload",
       "page": "/forms/",
-      "url": "https://firehorse.rascode.dev/forms/upload-range-tags-sheet/",
-      "summary": "A dropzone over a real file input, a styled range, a tag field, and a dialog that slides in as a side sheet.",
+      "url": "https://firehorse.rascode.dev/forms/upload/",
+      "summary": "A dropzone over a real file input. Compact is one control tall, as tall as a field beside it; the full dropzone takes its inset from twice the control inset and its icon at twice the icon rail. data-fh-size sets both, density never does. Neutral: with no tone the icon is the muted ink and hover deepens the etch in the ink, never the accent; data-tone colours it. No ground unless data-fh-field-bg sets one. Busy turns the icon into the spinner; invalid draws a solid danger edge and the error line.",
       "classes": [
-        "fh-grid",
+        "fh-cluster",
         "fh-dropzone",
+        "fh-dropzone--compact",
         "fh-dropzone__title",
         "fh-dropzone__hint",
-        "fh-stack",
-        "fh-stack--lg",
-        "fh-field",
-        "fh-range",
-        "fh-field--optional",
-        "fh-tags",
-        "fh-chip",
-        "fh-chip__remove",
-        "fh-button",
-        "fh-button--etched",
-        "fh-dialog",
-        "fh-dialog--sheet",
-        "fh-dialog__header",
-        "fh-h5",
-        "fh-close",
-        "fh-dialog__body",
-        "fh-check",
-        "fh-switch",
-        "fh-dl",
-        "fh-dialog__footer"
+        "fh-dropzone__error"
       ],
-      "markup": "<div class=\"fh-grid\" data-cols=\"2\" style=\"--fh-grid-min: 17rem; --fh-gap: var(--fh-space-8)\">\n  <label class=\"fh-dropzone\" data-tone=\"sky\" data-fh=\"UPL\">\n    <input type=\"file\" multiple>\n    <span class=\"fh-dropzone__title\">Drop files or browse</span>\n    <span class=\"fh-dropzone__hint\">PDF, PNG or JPG · up to 10 MB</span>\n  </label>\n  <div class=\"fh-stack fh-stack--lg\">\n    <div class=\"fh-field\" data-tone=\"lime\" data-fh=\"FLD-4.1\"><label for=\"fx-budget\">Monthly budget</label><input class=\"fh-range\" id=\"fx-budget\" type=\"range\" min=\"500\" max=\"5000\" step=\"100\" value=\"1700\" data-fh=\"UPL\"></div>\n    <div class=\"fh-field fh-field--optional\" data-fh=\"FLD-4.1\"><label for=\"fx-tags\">Channels</label>\n      <div class=\"fh-tags\" data-fh=\"TAG\">\n        <span class=\"fh-chip\" data-tone=\"sky\" data-fh=\"CHP\">Messenger <button class=\"fh-chip__remove\" type=\"button\" aria-label=\"Remove Messenger\"></button></span>\n        <span class=\"fh-chip\" data-tone=\"lime\" data-fh=\"CHP\">WhatsApp <button class=\"fh-chip__remove\" type=\"button\" aria-label=\"Remove WhatsApp\"></button></span>\n        <input id=\"fx-tags\" placeholder=\"Add a channel\">\n      </div>\n    </div>\n    <button class=\"fh-button fh-button--etched\" type=\"button\" data-open-dialog=\"demo-sheet\" data-fh=\"BTN-2.1\">Open side sheet</button>\n  </div>\n</div>\n<dialog class=\"fh-dialog fh-dialog--sheet\" id=\"demo-sheet\" aria-labelledby=\"demo-sheet-title\" data-fh=\"DLG\">\n  <form method=\"dialog\">\n    <div class=\"fh-dialog__header\"><h3 class=\"fh-h5\" id=\"demo-sheet-title\">Agent settings</h3><button class=\"fh-close\" value=\"cancel\" aria-label=\"Close\"></button></div>\n    <div class=\"fh-dialog__body fh-stack\">\n      <label class=\"fh-check\" data-fh=\"CHO\" data-fh-slot=\"body\"><input class=\"fh-switch\" type=\"checkbox\" role=\"switch\" checked data-fh=\"SEG\"> Answer after hours</label>\n      <label class=\"fh-check\" data-fh=\"CHO\" data-fh-slot=\"body\"><input class=\"fh-switch\" type=\"checkbox\" role=\"switch\" data-fh=\"SEG\"> Voice replies</label>\n      <dl class=\"fh-dl\"><div><dt>Agent</dt><dd>Wes</dd></div><div><dt>Plan</dt><dd>Monthly</dd></div></dl>\n    </div>\n    <div class=\"fh-dialog__footer\"><button class=\"fh-button\" value=\"ok\" data-fh=\"BTN\" data-fh-slot=\"actions\">Save</button></div>\n  </form>\n</dialog>",
-      "groups": [],
-      "variants": [],
+      "markup": "<div class=\"fh-cluster\" style=\"flex-wrap: nowrap; align-items: center\"><div data-fh-size=\"xs\" style=\"flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center\"><label class=\"fh-dropzone fh-dropzone--compact\" data-fh=\"UPD-1.1\"><input type=\"file\"><span class=\"fh-dropzone__title\">Drop art</span><span class=\"fh-dropzone__hint\">PNG or JPG</span></label></div><div data-fh-size=\"sm\" style=\"flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center\"><label class=\"fh-dropzone fh-dropzone--compact\" data-fh=\"UPD-1.1\"><input type=\"file\"><span class=\"fh-dropzone__title\">Drop art</span><span class=\"fh-dropzone__hint\">PNG or JPG</span></label></div><div data-fh-size=\"md\" style=\"flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center\"><label class=\"fh-dropzone fh-dropzone--compact\" data-fh=\"UPD-1.1\"><input type=\"file\"><span class=\"fh-dropzone__title\">Drop art</span><span class=\"fh-dropzone__hint\">PNG or JPG</span></label></div><div data-fh-size=\"lg\" style=\"flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center\"><label class=\"fh-dropzone fh-dropzone--compact\" data-fh=\"UPD-1.1\"><input type=\"file\"><span class=\"fh-dropzone__title\">Drop art</span><span class=\"fh-dropzone__hint\">PNG or JPG</span></label></div><div data-fh-size=\"xl\" style=\"flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center\"><label class=\"fh-dropzone fh-dropzone--compact\" data-fh=\"UPD-1.1\"><input type=\"file\"><span class=\"fh-dropzone__title\">Drop art</span><span class=\"fh-dropzone__hint\">PNG or JPG</span></label></div></div>",
+      "groups": [
+        {
+          "id": "UPD-1",
+          "name": "Compact dropzone",
+          "summary": "",
+          "variants": [
+            "UPD-1.1",
+            "UPD-1.2",
+            "UPD-1.3",
+            "UPD-1.4"
+          ],
+          "markup": "<div class=\"fh-cluster\" style=\"flex-wrap: nowrap; align-items: center\"><div data-fh-size=\"xs\" style=\"flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center\"><label class=\"fh-dropzone fh-dropzone--compact\" data-fh=\"UPD-1.1\"><input type=\"file\"><span class=\"fh-dropzone__title\">Drop art</span><span class=\"fh-dropzone__hint\">PNG or JPG</span></label></div><div data-fh-size=\"sm\" style=\"flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center\"><label class=\"fh-dropzone fh-dropzone--compact\" data-fh=\"UPD-1.1\"><input type=\"file\"><span class=\"fh-dropzone__title\">Drop art</span><span class=\"fh-dropzone__hint\">PNG or JPG</span></label></div><div data-fh-size=\"md\" style=\"flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center\"><label class=\"fh-dropzone fh-dropzone--compact\" data-fh=\"UPD-1.1\"><input type=\"file\"><span class=\"fh-dropzone__title\">Drop art</span><span class=\"fh-dropzone__hint\">PNG or JPG</span></label></div><div data-fh-size=\"lg\" style=\"flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center\"><label class=\"fh-dropzone fh-dropzone--compact\" data-fh=\"UPD-1.1\"><input type=\"file\"><span class=\"fh-dropzone__title\">Drop art</span><span class=\"fh-dropzone__hint\">PNG or JPG</span></label></div><div data-fh-size=\"xl\" style=\"flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center\"><label class=\"fh-dropzone fh-dropzone--compact\" data-fh=\"UPD-1.1\"><input type=\"file\"><span class=\"fh-dropzone__title\">Drop art</span><span class=\"fh-dropzone__hint\">PNG or JPG</span></label></div></div>",
+          "markupFrom": "variant"
+        },
+        {
+          "id": "UPD-2",
+          "name": "Dropzone",
+          "summary": "",
+          "variants": [
+            "UPD-2.1",
+            "UPD-2.2",
+            "UPD-2.3",
+            "UPD-2.4"
+          ],
+          "markup": "<div class=\"fh-cluster\" style=\"flex-wrap: nowrap; align-items: center\"><div data-fh-size=\"xs\" style=\"flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center\"><label class=\"fh-dropzone\" data-fh=\"UPD-2.1\"><input type=\"file\"><span class=\"fh-dropzone__title\">Drop files or browse</span><span class=\"fh-dropzone__hint\">PDF, PNG or JPG</span></label></div><div data-fh-size=\"sm\" style=\"flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center\"><label class=\"fh-dropzone\" data-fh=\"UPD-2.1\"><input type=\"file\"><span class=\"fh-dropzone__title\">Drop files or browse</span><span class=\"fh-dropzone__hint\">PDF, PNG or JPG</span></label></div><div data-fh-size=\"md\" style=\"flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center\"><label class=\"fh-dropzone\" data-fh=\"UPD-2.1\"><input type=\"file\"><span class=\"fh-dropzone__title\">Drop files or browse</span><span class=\"fh-dropzone__hint\">PDF, PNG or JPG</span></label></div><div data-fh-size=\"lg\" style=\"flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center\"><label class=\"fh-dropzone\" data-fh=\"UPD-2.1\"><input type=\"file\"><span class=\"fh-dropzone__title\">Drop files or browse</span><span class=\"fh-dropzone__hint\">PDF, PNG or JPG</span></label></div><div data-fh-size=\"xl\" style=\"flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center\"><label class=\"fh-dropzone\" data-fh=\"UPD-2.1\"><input type=\"file\"><span class=\"fh-dropzone__title\">Drop files or browse</span><span class=\"fh-dropzone__hint\">PDF, PNG or JPG</span></label></div></div>",
+          "markupFrom": "variant"
+        }
+      ],
+      "variants": [
+        {
+          "id": "UPD-1.1",
+          "group": "UPD-1",
+          "name": "Compact",
+          "classes": [
+            "fh-cluster",
+            "fh-dropzone",
+            "fh-dropzone--compact",
+            "fh-dropzone__title",
+            "fh-dropzone__hint"
+          ],
+          "config": {},
+          "markup": "<div class=\"fh-cluster\" style=\"flex-wrap: nowrap; align-items: center\"><div data-fh-size=\"xs\" style=\"flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center\"><label class=\"fh-dropzone fh-dropzone--compact\" data-fh=\"UPD-1.1\"><input type=\"file\"><span class=\"fh-dropzone__title\">Drop art</span><span class=\"fh-dropzone__hint\">PNG or JPG</span></label></div><div data-fh-size=\"sm\" style=\"flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center\"><label class=\"fh-dropzone fh-dropzone--compact\" data-fh=\"UPD-1.1\"><input type=\"file\"><span class=\"fh-dropzone__title\">Drop art</span><span class=\"fh-dropzone__hint\">PNG or JPG</span></label></div><div data-fh-size=\"md\" style=\"flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center\"><label class=\"fh-dropzone fh-dropzone--compact\" data-fh=\"UPD-1.1\"><input type=\"file\"><span class=\"fh-dropzone__title\">Drop art</span><span class=\"fh-dropzone__hint\">PNG or JPG</span></label></div><div data-fh-size=\"lg\" style=\"flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center\"><label class=\"fh-dropzone fh-dropzone--compact\" data-fh=\"UPD-1.1\"><input type=\"file\"><span class=\"fh-dropzone__title\">Drop art</span><span class=\"fh-dropzone__hint\">PNG or JPG</span></label></div><div data-fh-size=\"xl\" style=\"flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center\"><label class=\"fh-dropzone fh-dropzone--compact\" data-fh=\"UPD-1.1\"><input type=\"file\"><span class=\"fh-dropzone__title\">Drop art</span><span class=\"fh-dropzone__hint\">PNG or JPG</span></label></div></div>",
+          "tier": "free"
+        },
+        {
+          "id": "UPD-1.2",
+          "group": "UPD-1",
+          "name": "Compact, busy",
+          "classes": [
+            "fh-cluster",
+            "fh-dropzone",
+            "fh-dropzone--compact",
+            "fh-dropzone__title",
+            "fh-dropzone__hint"
+          ],
+          "config": {},
+          "markup": "<div class=\"fh-cluster\" style=\"flex-wrap: nowrap; align-items: center\"><div data-fh-size=\"xs\" style=\"flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center\"><label class=\"fh-dropzone fh-dropzone--compact\" data-fh=\"UPD-1.2\" data-busy><input type=\"file\"><span class=\"fh-dropzone__title\">Uploading art</span><span class=\"fh-dropzone__hint\">PNG or JPG</span></label></div><div data-fh-size=\"sm\" style=\"flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center\"><label class=\"fh-dropzone fh-dropzone--compact\" data-fh=\"UPD-1.2\" data-busy><input type=\"file\"><span class=\"fh-dropzone__title\">Uploading art</span><span class=\"fh-dropzone__hint\">PNG or JPG</span></label></div><div data-fh-size=\"md\" style=\"flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center\"><label class=\"fh-dropzone fh-dropzone--compact\" data-fh=\"UPD-1.2\" data-busy><input type=\"file\"><span class=\"fh-dropzone__title\">Uploading art</span><span class=\"fh-dropzone__hint\">PNG or JPG</span></label></div><div data-fh-size=\"lg\" style=\"flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center\"><label class=\"fh-dropzone fh-dropzone--compact\" data-fh=\"UPD-1.2\" data-busy><input type=\"file\"><span class=\"fh-dropzone__title\">Uploading art</span><span class=\"fh-dropzone__hint\">PNG or JPG</span></label></div><div data-fh-size=\"xl\" style=\"flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center\"><label class=\"fh-dropzone fh-dropzone--compact\" data-fh=\"UPD-1.2\" data-busy><input type=\"file\"><span class=\"fh-dropzone__title\">Uploading art</span><span class=\"fh-dropzone__hint\">PNG or JPG</span></label></div></div>",
+          "tier": "free"
+        },
+        {
+          "id": "UPD-1.3",
+          "group": "UPD-1",
+          "name": "Compact, invalid",
+          "classes": [
+            "fh-cluster",
+            "fh-dropzone",
+            "fh-dropzone--compact",
+            "fh-dropzone__title",
+            "fh-dropzone__hint",
+            "fh-dropzone__error"
+          ],
+          "config": {},
+          "markup": "<div class=\"fh-cluster\" style=\"flex-wrap: nowrap; align-items: center\"><div data-fh-size=\"xs\" style=\"flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center\"><label class=\"fh-dropzone fh-dropzone--compact\" data-fh=\"UPD-1.3\" data-invalid><input type=\"file\"><span class=\"fh-dropzone__title\">Drop art</span><span class=\"fh-dropzone__hint\">PNG or JPG</span><p class=\"fh-dropzone__error\">That file is over 10 MB</p></label></div><div data-fh-size=\"sm\" style=\"flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center\"><label class=\"fh-dropzone fh-dropzone--compact\" data-fh=\"UPD-1.3\" data-invalid><input type=\"file\"><span class=\"fh-dropzone__title\">Drop art</span><span class=\"fh-dropzone__hint\">PNG or JPG</span><p class=\"fh-dropzone__error\">That file is over 10 MB</p></label></div><div data-fh-size=\"md\" style=\"flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center\"><label class=\"fh-dropzone fh-dropzone--compact\" data-fh=\"UPD-1.3\" data-invalid><input type=\"file\"><span class=\"fh-dropzone__title\">Drop art</span><span class=\"fh-dropzone__hint\">PNG or JPG</span><p class=\"fh-dropzone__error\">That file is over 10 MB</p></label></div><div data-fh-size=\"lg\" style=\"flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center\"><label class=\"fh-dropzone fh-dropzone--compact\" data-fh=\"UPD-1.3\" data-invalid><input type=\"file\"><span class=\"fh-dropzone__title\">Drop art</span><span class=\"fh-dropzone__hint\">PNG or JPG</span><p class=\"fh-dropzone__error\">That file is over 10 MB</p></label></div><div data-fh-size=\"xl\" style=\"flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center\"><label class=\"fh-dropzone fh-dropzone--compact\" data-fh=\"UPD-1.3\" data-invalid><input type=\"file\"><span class=\"fh-dropzone__title\">Drop art</span><span class=\"fh-dropzone__hint\">PNG or JPG</span><p class=\"fh-dropzone__error\">That file is over 10 MB</p></label></div></div>",
+          "tier": "free"
+        },
+        {
+          "id": "UPD-1.4",
+          "group": "UPD-1",
+          "name": "Compact, disabled",
+          "classes": [
+            "fh-cluster",
+            "fh-dropzone",
+            "fh-dropzone--compact",
+            "fh-dropzone__title",
+            "fh-dropzone__hint"
+          ],
+          "config": {},
+          "markup": "<div class=\"fh-cluster\" style=\"flex-wrap: nowrap; align-items: center\"><div data-fh-size=\"xs\" style=\"flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center\"><label class=\"fh-dropzone fh-dropzone--compact\" data-fh=\"UPD-1.4\"><input type=\"file\" disabled><span class=\"fh-dropzone__title\">Drop art</span><span class=\"fh-dropzone__hint\">PNG or JPG</span></label></div><div data-fh-size=\"sm\" style=\"flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center\"><label class=\"fh-dropzone fh-dropzone--compact\" data-fh=\"UPD-1.4\"><input type=\"file\" disabled><span class=\"fh-dropzone__title\">Drop art</span><span class=\"fh-dropzone__hint\">PNG or JPG</span></label></div><div data-fh-size=\"md\" style=\"flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center\"><label class=\"fh-dropzone fh-dropzone--compact\" data-fh=\"UPD-1.4\"><input type=\"file\" disabled><span class=\"fh-dropzone__title\">Drop art</span><span class=\"fh-dropzone__hint\">PNG or JPG</span></label></div><div data-fh-size=\"lg\" style=\"flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center\"><label class=\"fh-dropzone fh-dropzone--compact\" data-fh=\"UPD-1.4\"><input type=\"file\" disabled><span class=\"fh-dropzone__title\">Drop art</span><span class=\"fh-dropzone__hint\">PNG or JPG</span></label></div><div data-fh-size=\"xl\" style=\"flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center\"><label class=\"fh-dropzone fh-dropzone--compact\" data-fh=\"UPD-1.4\"><input type=\"file\" disabled><span class=\"fh-dropzone__title\">Drop art</span><span class=\"fh-dropzone__hint\">PNG or JPG</span></label></div></div>",
+          "tier": "free"
+        },
+        {
+          "id": "UPD-2.1",
+          "group": "UPD-2",
+          "name": "Dropzone",
+          "classes": [
+            "fh-cluster",
+            "fh-dropzone",
+            "fh-dropzone__title",
+            "fh-dropzone__hint"
+          ],
+          "config": {},
+          "markup": "<div class=\"fh-cluster\" style=\"flex-wrap: nowrap; align-items: center\"><div data-fh-size=\"xs\" style=\"flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center\"><label class=\"fh-dropzone\" data-fh=\"UPD-2.1\"><input type=\"file\"><span class=\"fh-dropzone__title\">Drop files or browse</span><span class=\"fh-dropzone__hint\">PDF, PNG or JPG</span></label></div><div data-fh-size=\"sm\" style=\"flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center\"><label class=\"fh-dropzone\" data-fh=\"UPD-2.1\"><input type=\"file\"><span class=\"fh-dropzone__title\">Drop files or browse</span><span class=\"fh-dropzone__hint\">PDF, PNG or JPG</span></label></div><div data-fh-size=\"md\" style=\"flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center\"><label class=\"fh-dropzone\" data-fh=\"UPD-2.1\"><input type=\"file\"><span class=\"fh-dropzone__title\">Drop files or browse</span><span class=\"fh-dropzone__hint\">PDF, PNG or JPG</span></label></div><div data-fh-size=\"lg\" style=\"flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center\"><label class=\"fh-dropzone\" data-fh=\"UPD-2.1\"><input type=\"file\"><span class=\"fh-dropzone__title\">Drop files or browse</span><span class=\"fh-dropzone__hint\">PDF, PNG or JPG</span></label></div><div data-fh-size=\"xl\" style=\"flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center\"><label class=\"fh-dropzone\" data-fh=\"UPD-2.1\"><input type=\"file\"><span class=\"fh-dropzone__title\">Drop files or browse</span><span class=\"fh-dropzone__hint\">PDF, PNG or JPG</span></label></div></div>",
+          "tier": "free"
+        },
+        {
+          "id": "UPD-2.2",
+          "group": "UPD-2",
+          "name": "Dropzone, toned",
+          "classes": [
+            "fh-cluster",
+            "fh-dropzone",
+            "fh-dropzone__title",
+            "fh-dropzone__hint"
+          ],
+          "config": {},
+          "markup": "<div class=\"fh-cluster\" style=\"flex-wrap: nowrap; align-items: center\"><div data-fh-size=\"xs\" style=\"flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center\"><label class=\"fh-dropzone\" data-fh=\"UPD-2.2\" data-tone=\"sky\"><input type=\"file\"><span class=\"fh-dropzone__title\">Drop files or browse</span><span class=\"fh-dropzone__hint\">PDF, PNG or JPG</span></label></div><div data-fh-size=\"sm\" style=\"flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center\"><label class=\"fh-dropzone\" data-fh=\"UPD-2.2\" data-tone=\"sky\"><input type=\"file\"><span class=\"fh-dropzone__title\">Drop files or browse</span><span class=\"fh-dropzone__hint\">PDF, PNG or JPG</span></label></div><div data-fh-size=\"md\" style=\"flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center\"><label class=\"fh-dropzone\" data-fh=\"UPD-2.2\" data-tone=\"sky\"><input type=\"file\"><span class=\"fh-dropzone__title\">Drop files or browse</span><span class=\"fh-dropzone__hint\">PDF, PNG or JPG</span></label></div><div data-fh-size=\"lg\" style=\"flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center\"><label class=\"fh-dropzone\" data-fh=\"UPD-2.2\" data-tone=\"sky\"><input type=\"file\"><span class=\"fh-dropzone__title\">Drop files or browse</span><span class=\"fh-dropzone__hint\">PDF, PNG or JPG</span></label></div><div data-fh-size=\"xl\" style=\"flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center\"><label class=\"fh-dropzone\" data-fh=\"UPD-2.2\" data-tone=\"sky\"><input type=\"file\"><span class=\"fh-dropzone__title\">Drop files or browse</span><span class=\"fh-dropzone__hint\">PDF, PNG or JPG</span></label></div></div>",
+          "tier": "free"
+        },
+        {
+          "id": "UPD-2.3",
+          "group": "UPD-2",
+          "name": "Dropzone, busy",
+          "classes": [
+            "fh-cluster",
+            "fh-dropzone",
+            "fh-dropzone__title",
+            "fh-dropzone__hint"
+          ],
+          "config": {},
+          "markup": "<div class=\"fh-cluster\" style=\"flex-wrap: nowrap; align-items: center\"><div data-fh-size=\"xs\" style=\"flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center\"><label class=\"fh-dropzone\" data-fh=\"UPD-2.3\" data-busy><input type=\"file\"><span class=\"fh-dropzone__title\">Uploading 3 files</span><span class=\"fh-dropzone__hint\">PDF, PNG or JPG</span></label></div><div data-fh-size=\"sm\" style=\"flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center\"><label class=\"fh-dropzone\" data-fh=\"UPD-2.3\" data-busy><input type=\"file\"><span class=\"fh-dropzone__title\">Uploading 3 files</span><span class=\"fh-dropzone__hint\">PDF, PNG or JPG</span></label></div><div data-fh-size=\"md\" style=\"flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center\"><label class=\"fh-dropzone\" data-fh=\"UPD-2.3\" data-busy><input type=\"file\"><span class=\"fh-dropzone__title\">Uploading 3 files</span><span class=\"fh-dropzone__hint\">PDF, PNG or JPG</span></label></div><div data-fh-size=\"lg\" style=\"flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center\"><label class=\"fh-dropzone\" data-fh=\"UPD-2.3\" data-busy><input type=\"file\"><span class=\"fh-dropzone__title\">Uploading 3 files</span><span class=\"fh-dropzone__hint\">PDF, PNG or JPG</span></label></div><div data-fh-size=\"xl\" style=\"flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center\"><label class=\"fh-dropzone\" data-fh=\"UPD-2.3\" data-busy><input type=\"file\"><span class=\"fh-dropzone__title\">Uploading 3 files</span><span class=\"fh-dropzone__hint\">PDF, PNG or JPG</span></label></div></div>",
+          "tier": "free"
+        },
+        {
+          "id": "UPD-2.4",
+          "group": "UPD-2",
+          "name": "Dropzone, invalid",
+          "classes": [
+            "fh-cluster",
+            "fh-dropzone",
+            "fh-dropzone__title",
+            "fh-dropzone__hint",
+            "fh-dropzone__error"
+          ],
+          "config": {},
+          "markup": "<div class=\"fh-cluster\" style=\"flex-wrap: nowrap; align-items: center\"><div data-fh-size=\"xs\" style=\"flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center\"><label class=\"fh-dropzone\" data-fh=\"UPD-2.4\" data-invalid><input type=\"file\"><span class=\"fh-dropzone__title\">Drop files or browse</span><span class=\"fh-dropzone__hint\">PDF, PNG or JPG</span><p class=\"fh-dropzone__error\">That file is over 10 MB</p></label></div><div data-fh-size=\"sm\" style=\"flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center\"><label class=\"fh-dropzone\" data-fh=\"UPD-2.4\" data-invalid><input type=\"file\"><span class=\"fh-dropzone__title\">Drop files or browse</span><span class=\"fh-dropzone__hint\">PDF, PNG or JPG</span><p class=\"fh-dropzone__error\">That file is over 10 MB</p></label></div><div data-fh-size=\"md\" style=\"flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center\"><label class=\"fh-dropzone\" data-fh=\"UPD-2.4\" data-invalid><input type=\"file\"><span class=\"fh-dropzone__title\">Drop files or browse</span><span class=\"fh-dropzone__hint\">PDF, PNG or JPG</span><p class=\"fh-dropzone__error\">That file is over 10 MB</p></label></div><div data-fh-size=\"lg\" style=\"flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center\"><label class=\"fh-dropzone\" data-fh=\"UPD-2.4\" data-invalid><input type=\"file\"><span class=\"fh-dropzone__title\">Drop files or browse</span><span class=\"fh-dropzone__hint\">PDF, PNG or JPG</span><p class=\"fh-dropzone__error\">That file is over 10 MB</p></label></div><div data-fh-size=\"xl\" style=\"flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center\"><label class=\"fh-dropzone\" data-fh=\"UPD-2.4\" data-invalid><input type=\"file\"><span class=\"fh-dropzone__title\">Drop files or browse</span><span class=\"fh-dropzone__hint\">PDF, PNG or JPG</span><p class=\"fh-dropzone__error\">That file is over 10 MB</p></label></div></div>",
+          "tier": "free"
+        }
+      ],
       "stageClasses": [
-        "fh-grid",
+        "fh-dl",
+        "fh-cluster",
         "fh-dropzone",
+        "fh-dropzone--compact",
         "fh-dropzone__title",
         "fh-dropzone__hint",
-        "fh-stack",
-        "fh-stack--lg",
-        "fh-field",
-        "fh-range",
-        "fh-field--optional",
-        "fh-tags",
-        "fh-chip",
-        "fh-chip__remove",
-        "fh-button",
-        "fh-button--etched",
-        "fh-dialog",
-        "fh-dialog--sheet",
-        "fh-dialog__header",
-        "fh-h5",
-        "fh-close",
-        "fh-dialog__body",
-        "fh-check",
-        "fh-switch",
-        "fh-dl",
-        "fh-dialog__footer"
+        "fh-dropzone__error"
       ],
       "layer": "part",
       "transparent": false,
@@ -16575,6 +16738,9 @@
     "TML-02": "TML-1.3",
     "TML-03": "TML-1.4",
     "TML-04": "TML-1.2",
+    "UPL": "UPD",
+    "UPL-1": "FLD-7",
+    "UPL-2": "UPD-1",
     "WRT-01": "WRT-1.1",
     "WRT-02": "WRT-1.2"
   },
@@ -16676,6 +16842,7 @@
     "fh-avatar": "AVT",
     "fh-field": "FLD",
     "fh-choice": "CHO",
+    "fh-upload": "UPD",
     "fh-datatable": "DTB",
     "fh-table": "TBL",
     "fh-media": "MED",
@@ -16693,7 +16860,6 @@
     "fh-banner": "EMP",
     "fh-segment": "SEG",
     "fh-switch": "SEG",
-    "fh-range": "UPL",
     "fh-select": "THS",
     "fh-type-scale": "TYP",
     "fh-action": "ACT",
@@ -16710,6 +16876,7 @@
     "fh-auth": "AUT",
     "fh-choice-row": "CHO",
     "fh-form-step": "STP",
+    "fh-dropzone": "UPD",
     "fh-tags": "TAG",
     "fh-dt": "DTB",
     "fh-tbl": "TBL",

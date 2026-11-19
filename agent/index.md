@@ -85,10 +85,10 @@
 | `EMP` | Empty state & banner | composite | Overlays & feedback | 1 Banner (2) · 2 Empty (1) | [open](https://firehorse.rascode.dev/components/overlays/empty-state-and-banner/) |
 | `AVT` | Avatars | part | Avatars | 1 Shapes (5) · 2 Presence (5) · 3 Lines (3) · 4 Generated (8) · 5 Groups (6) · 6 Kinds (6) | [open](https://firehorse.rascode.dev/components/avatars/avatars/) |
 | `AUT` | Sign in & sign up | composite | Forms | 1 Layouts (4) · 2 Method (1) | [open](https://firehorse.rascode.dev/forms/sign-in-and-sign-up/) |
-| `FLD` | Fields | part | Fields & choices | 1 Fields (1) · 2 Dictation (2) · 3 Quiet (3) · 4 Password reveal (1) · 6 Controls (11) | [open](https://firehorse.rascode.dev/forms/fields/) |
+| `FLD` | Fields | part | Fields & choices | 1 Fields (1) · 2 Dictation (2) · 3 Quiet (3) · 4 Password reveal (1) · 6 Controls (13) · 7 Range field | [open](https://firehorse.rascode.dev/forms/fields/) |
 | `SEG` | Segment switch | part | Fields & choices | 1 Switch (3) · 2 Toggle (5) | [open](https://firehorse.rascode.dev/forms/segment-switch/) |
 | `CHO` | Choices | part | Fields & choices | 1 Choice row (2) | [open](https://firehorse.rascode.dev/forms/choices/) |
-| `UPL` | Upload, range, tags, sheet | part | Fields & choices | — | [open](https://firehorse.rascode.dev/forms/upload-range-tags-sheet/) |
+| `UPD` | Upload | part | Fields & choices | 1 Compact dropzone (4) · 2 Dropzone (4) | [open](https://firehorse.rascode.dev/forms/upload/) |
 | `TAG` | Tag field | part | Fields & choices | 1 Field (1) · 2 Inline (4) | [open](https://firehorse.rascode.dev/forms/tag-field/) |
 | `DTB` | Datatable | composite | Data | 1 Datatable (1) | [open](https://firehorse.rascode.dev/data/datatable/) |
 | `TBL` | Table | composite | Table | 1 Table (1) · 2 Caption head (1) · 3 Record table (4) · 4 Row spacing (1) · 5 Table surface (12) | [open](https://firehorse.rascode.dev/data/table/) |
@@ -1183,7 +1183,7 @@ Classes: `fh-backdrop` `fh-field` `fh-field__label` `fh-range` `fh-backdrop--fro
 #### BKD-1.2 · Frost slider
 
 ```html
-<label class="fh-field" style="position: relative; z-index: 1; max-inline-size: 16rem; margin-block-end: var(--fh-space-6)" data-fh="BKD-1.2"><span class="fh-field__label" data-fh-slot="label">Frost</span><input class="fh-range" type="range" min="0" max="100" value="60" data-fh-frost-select data-fh="UPL" data-fh-slot="fields"></label>
+<label class="fh-field" style="position: relative; z-index: 1; max-inline-size: 16rem; margin-block-end: var(--fh-space-6)" data-fh="BKD-1.2"><span class="fh-field__label" data-fh-slot="label">Frost</span><input class="fh-range" type="range" min="0" max="100" value="60" data-fh-frost-select data-fh="FLD" data-fh-slot="fields"></label>
 ```
 
 ### BKD-2 · Frost
@@ -3034,7 +3034,7 @@ Native <dialog> and popovers, with enter and exit animations from @starting-styl
 
 Layer: composite. Slots: `body` `actions`.
 
-Classes: `fh-cluster` `fh-button` `fh-button--etched` `fh-button--ghost` `fh-stack` `fh-toast` `fh-toast__body` `fh-close` `fh-link` `fh-toast__action` `fh-toast__description` `fh-menu` `fh-dialog` `fh-dialog__header` `fh-stack--xs` `fh-label` `fh-h5` `fh-dialog__body` `fh-body` `fh-dialog__footer`
+Classes: `fh-cluster` `fh-button` `fh-button--etched` `fh-button--ghost` `fh-stack` `fh-toast` `fh-toast__body` `fh-close` `fh-link` `fh-toast__action` `fh-toast__description` `fh-menu` `fh-dialog` `fh-dialog__header` `fh-stack--xs` `fh-label` `fh-h5` `fh-dialog__body` `fh-body` `fh-dialog__footer` `fh-dialog--sheet` `fh-check` `fh-switch` `fh-dl`
 
 Markup: see [components.md](components.md) or copy from https://firehorse.rascode.dev/components/overlays/dialog-menu-toast/.
 
@@ -3665,7 +3665,7 @@ The "Required" chip comes from the input's own required attribute and settles to
 
 Layer: part. Slots: `label` `hint` `error` `currency` `input`.
 
-Classes: `fh-form` `fh-form__row` `fh-field` `fh-input` `fh-field__error` `fh-field--optional` `fh-input-group` `fh-select-wrap` `fh-select` `fh-textarea` `fh-field__hint` `fh-form__actions` `fh-button` `fh-field--dictate` `fh-segment` `fh-segment--mode` `fh-dictate` `fh-dictate__mode` `fh-dictate__live` `fh-dictate__wave` `fh-dictate__clock` `fh-dictate__interim` `fh-dictate__error` `fh-icon` `fh-cluster` `fh-textarea--quiet` `fh-input--quiet` `fh-select--quiet` `fh-input-reveal` `fh-money` `fh-money__currency` `fh-money__select`
+Classes: `fh-form` `fh-form__row` `fh-field` `fh-input` `fh-field__error` `fh-field--optional` `fh-input-group` `fh-select-wrap` `fh-select` `fh-textarea` `fh-field__hint` `fh-form__actions` `fh-button` `fh-field--dictate` `fh-segment` `fh-segment--mode` `fh-dictate` `fh-dictate__mode` `fh-dictate__live` `fh-dictate__wave` `fh-dictate__clock` `fh-dictate__interim` `fh-dictate__error` `fh-icon` `fh-cluster` `fh-textarea--quiet` `fh-input--quiet` `fh-select--quiet` `fh-input-reveal` `fh-money` `fh-money__currency` `fh-money__select` `fh-range` `fh-stack` `fh-range-field`
 
 ### FLD-1 · Fields
 
@@ -3850,6 +3850,37 @@ The Field part: the text input, the textarea, the select and the input group, ea
 <div class="fh-cluster" style="flex-wrap: nowrap" data-fh-field-bg="half"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><input class="fh-input" aria-label="Email" placeholder="you@company.com" data-fh="FLD-6.11"></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><input class="fh-input" aria-label="Email" placeholder="you@company.com" data-fh="FLD-6.11"></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><input class="fh-input" aria-label="Email" placeholder="you@company.com" data-fh="FLD-6.11"></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><input class="fh-input" aria-label="Email" placeholder="you@company.com" data-fh="FLD-6.11"></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><input class="fh-input" aria-label="Email" placeholder="you@company.com" data-fh="FLD-6.11"></div></div>
 ```
 
+#### FLD-6.12 · Range
+
+```html
+<div class="fh-cluster" style="flex-wrap: nowrap; align-items: center"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><input class="fh-range" type="range" min="0" max="100" value="40" aria-label="Ink coverage" data-fh="FLD-6.12"></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><input class="fh-range" type="range" min="0" max="100" value="40" aria-label="Ink coverage" data-fh="FLD-6.12"></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><input class="fh-range" type="range" min="0" max="100" value="40" aria-label="Ink coverage" data-fh="FLD-6.12"></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><input class="fh-range" type="range" min="0" max="100" value="40" aria-label="Ink coverage" data-fh="FLD-6.12"></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><input class="fh-range" type="range" min="0" max="100" value="40" aria-label="Ink coverage" data-fh="FLD-6.12"></div></div>
+```
+
+#### FLD-6.13 · Range, disabled
+
+```html
+<div class="fh-cluster" style="flex-wrap: nowrap; align-items: center"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><input class="fh-range" type="range" min="0" max="100" value="40" aria-label="Ink coverage" data-fh="FLD-6.13" disabled></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><input class="fh-range" type="range" min="0" max="100" value="40" aria-label="Ink coverage" data-fh="FLD-6.13" disabled></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><input class="fh-range" type="range" min="0" max="100" value="40" aria-label="Ink coverage" data-fh="FLD-6.13" disabled></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><input class="fh-range" type="range" min="0" max="100" value="40" aria-label="Ink coverage" data-fh="FLD-6.13" disabled></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><input class="fh-range" type="range" min="0" max="100" value="40" aria-label="Ink coverage" data-fh="FLD-6.13" disabled></div></div>
+```
+
+### FLD-7 · Range field
+
+The label and the live value share the first line. The range sits below. The host writes the output; there is no script. A disabled field mutes the label and the value.
+
+```html
+<div class="fh-stack">
+  <div class="fh-range-field" data-tone="sky" data-fh="FLD-7">
+    <label for="ink-coverage">Ink coverage</label>
+    <output for="ink-coverage">40</output>
+    <input class="fh-range" id="ink-coverage" type="range" min="0" max="100" value="40" data-fh="FLD">
+  </div>
+  <div class="fh-range-field" data-fh="FLD-7">
+    <label for="print-size">Print size</label>
+    <output for="print-size">12</output>
+    <input class="fh-range" id="print-size" type="range" min="8" max="16" value="12" disabled data-fh="FLD">
+  </div>
+</div>
+```
+
 ## SEG · Segment switch
 
 One etched pill of choices, or a toggle between states. The switch is links, buttons or real radios with one current, tinted; its entity chips match it. The rolling toggle is one solid pill whose word rolls; the mode toggle fills the pressed one, with buttons, icons or radios, and stacks only when told to. On the control rail: as tall as a button or a field beside it. It never wraps or stacks on its own; it scrolls inside itself. Neutral. Each row runs extra small to extra large.
@@ -3944,15 +3975,65 @@ The Helm iOS form choice: fh-choice-row holds fh-choice pills, each led by its t
 </div>
 ```
 
-## UPL · Upload, range, tags, sheet
+## UPD · Upload
 
-A dropzone over a real file input, a styled range, a tag field, and a dialog that slides in as a side sheet.
+A dropzone over a real file input. Compact is one control tall, as tall as a field beside it; the full dropzone takes its inset from twice the control inset and its icon at twice the icon rail. data-fh-size sets both, density never does. Neutral: with no tone the icon is the muted ink and hover deepens the etch in the ink, never the accent; data-tone colours it. No ground unless data-fh-field-bg sets one. Busy turns the icon into the spinner; invalid draws a solid danger edge and the error line.
 
 Layer: part.
 
-Classes: `fh-grid` `fh-dropzone` `fh-dropzone__title` `fh-dropzone__hint` `fh-stack` `fh-stack--lg` `fh-field` `fh-range` `fh-field--optional` `fh-tags` `fh-chip` `fh-chip__remove` `fh-button` `fh-button--etched` `fh-dialog` `fh-dialog--sheet` `fh-dialog__header` `fh-h5` `fh-close` `fh-dialog__body` `fh-check` `fh-switch` `fh-dl` `fh-dialog__footer`
+Classes: `fh-cluster` `fh-dropzone` `fh-dropzone--compact` `fh-dropzone__title` `fh-dropzone__hint` `fh-dropzone__error`
 
-Markup: see [components.md](components.md) or copy from https://firehorse.rascode.dev/forms/upload-range-tags-sheet/.
+### UPD-1 · Compact dropzone
+
+#### UPD-1.1 · Compact
+
+```html
+<div class="fh-cluster" style="flex-wrap: nowrap; align-items: center"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><label class="fh-dropzone fh-dropzone--compact" data-fh="UPD-1.1"><input type="file"><span class="fh-dropzone__title">Drop art</span><span class="fh-dropzone__hint">PNG or JPG</span></label></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><label class="fh-dropzone fh-dropzone--compact" data-fh="UPD-1.1"><input type="file"><span class="fh-dropzone__title">Drop art</span><span class="fh-dropzone__hint">PNG or JPG</span></label></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><label class="fh-dropzone fh-dropzone--compact" data-fh="UPD-1.1"><input type="file"><span class="fh-dropzone__title">Drop art</span><span class="fh-dropzone__hint">PNG or JPG</span></label></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><label class="fh-dropzone fh-dropzone--compact" data-fh="UPD-1.1"><input type="file"><span class="fh-dropzone__title">Drop art</span><span class="fh-dropzone__hint">PNG or JPG</span></label></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><label class="fh-dropzone fh-dropzone--compact" data-fh="UPD-1.1"><input type="file"><span class="fh-dropzone__title">Drop art</span><span class="fh-dropzone__hint">PNG or JPG</span></label></div></div>
+```
+
+#### UPD-1.2 · Compact, busy
+
+```html
+<div class="fh-cluster" style="flex-wrap: nowrap; align-items: center"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><label class="fh-dropzone fh-dropzone--compact" data-fh="UPD-1.2" data-busy><input type="file"><span class="fh-dropzone__title">Uploading art</span><span class="fh-dropzone__hint">PNG or JPG</span></label></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><label class="fh-dropzone fh-dropzone--compact" data-fh="UPD-1.2" data-busy><input type="file"><span class="fh-dropzone__title">Uploading art</span><span class="fh-dropzone__hint">PNG or JPG</span></label></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><label class="fh-dropzone fh-dropzone--compact" data-fh="UPD-1.2" data-busy><input type="file"><span class="fh-dropzone__title">Uploading art</span><span class="fh-dropzone__hint">PNG or JPG</span></label></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><label class="fh-dropzone fh-dropzone--compact" data-fh="UPD-1.2" data-busy><input type="file"><span class="fh-dropzone__title">Uploading art</span><span class="fh-dropzone__hint">PNG or JPG</span></label></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><label class="fh-dropzone fh-dropzone--compact" data-fh="UPD-1.2" data-busy><input type="file"><span class="fh-dropzone__title">Uploading art</span><span class="fh-dropzone__hint">PNG or JPG</span></label></div></div>
+```
+
+#### UPD-1.3 · Compact, invalid
+
+```html
+<div class="fh-cluster" style="flex-wrap: nowrap; align-items: center"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><label class="fh-dropzone fh-dropzone--compact" data-fh="UPD-1.3" data-invalid><input type="file"><span class="fh-dropzone__title">Drop art</span><span class="fh-dropzone__hint">PNG or JPG</span><p class="fh-dropzone__error">That file is over 10 MB</p></label></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><label class="fh-dropzone fh-dropzone--compact" data-fh="UPD-1.3" data-invalid><input type="file"><span class="fh-dropzone__title">Drop art</span><span class="fh-dropzone__hint">PNG or JPG</span><p class="fh-dropzone__error">That file is over 10 MB</p></label></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><label class="fh-dropzone fh-dropzone--compact" data-fh="UPD-1.3" data-invalid><input type="file"><span class="fh-dropzone__title">Drop art</span><span class="fh-dropzone__hint">PNG or JPG</span><p class="fh-dropzone__error">That file is over 10 MB</p></label></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><label class="fh-dropzone fh-dropzone--compact" data-fh="UPD-1.3" data-invalid><input type="file"><span class="fh-dropzone__title">Drop art</span><span class="fh-dropzone__hint">PNG or JPG</span><p class="fh-dropzone__error">That file is over 10 MB</p></label></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><label class="fh-dropzone fh-dropzone--compact" data-fh="UPD-1.3" data-invalid><input type="file"><span class="fh-dropzone__title">Drop art</span><span class="fh-dropzone__hint">PNG or JPG</span><p class="fh-dropzone__error">That file is over 10 MB</p></label></div></div>
+```
+
+#### UPD-1.4 · Compact, disabled
+
+```html
+<div class="fh-cluster" style="flex-wrap: nowrap; align-items: center"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><label class="fh-dropzone fh-dropzone--compact" data-fh="UPD-1.4"><input type="file" disabled><span class="fh-dropzone__title">Drop art</span><span class="fh-dropzone__hint">PNG or JPG</span></label></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><label class="fh-dropzone fh-dropzone--compact" data-fh="UPD-1.4"><input type="file" disabled><span class="fh-dropzone__title">Drop art</span><span class="fh-dropzone__hint">PNG or JPG</span></label></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><label class="fh-dropzone fh-dropzone--compact" data-fh="UPD-1.4"><input type="file" disabled><span class="fh-dropzone__title">Drop art</span><span class="fh-dropzone__hint">PNG or JPG</span></label></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><label class="fh-dropzone fh-dropzone--compact" data-fh="UPD-1.4"><input type="file" disabled><span class="fh-dropzone__title">Drop art</span><span class="fh-dropzone__hint">PNG or JPG</span></label></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><label class="fh-dropzone fh-dropzone--compact" data-fh="UPD-1.4"><input type="file" disabled><span class="fh-dropzone__title">Drop art</span><span class="fh-dropzone__hint">PNG or JPG</span></label></div></div>
+```
+
+### UPD-2 · Dropzone
+
+#### UPD-2.1 · Dropzone
+
+```html
+<div class="fh-cluster" style="flex-wrap: nowrap; align-items: center"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><label class="fh-dropzone" data-fh="UPD-2.1"><input type="file"><span class="fh-dropzone__title">Drop files or browse</span><span class="fh-dropzone__hint">PDF, PNG or JPG</span></label></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><label class="fh-dropzone" data-fh="UPD-2.1"><input type="file"><span class="fh-dropzone__title">Drop files or browse</span><span class="fh-dropzone__hint">PDF, PNG or JPG</span></label></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><label class="fh-dropzone" data-fh="UPD-2.1"><input type="file"><span class="fh-dropzone__title">Drop files or browse</span><span class="fh-dropzone__hint">PDF, PNG or JPG</span></label></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><label class="fh-dropzone" data-fh="UPD-2.1"><input type="file"><span class="fh-dropzone__title">Drop files or browse</span><span class="fh-dropzone__hint">PDF, PNG or JPG</span></label></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><label class="fh-dropzone" data-fh="UPD-2.1"><input type="file"><span class="fh-dropzone__title">Drop files or browse</span><span class="fh-dropzone__hint">PDF, PNG or JPG</span></label></div></div>
+```
+
+#### UPD-2.2 · Dropzone, toned
+
+```html
+<div class="fh-cluster" style="flex-wrap: nowrap; align-items: center"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><label class="fh-dropzone" data-fh="UPD-2.2" data-tone="sky"><input type="file"><span class="fh-dropzone__title">Drop files or browse</span><span class="fh-dropzone__hint">PDF, PNG or JPG</span></label></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><label class="fh-dropzone" data-fh="UPD-2.2" data-tone="sky"><input type="file"><span class="fh-dropzone__title">Drop files or browse</span><span class="fh-dropzone__hint">PDF, PNG or JPG</span></label></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><label class="fh-dropzone" data-fh="UPD-2.2" data-tone="sky"><input type="file"><span class="fh-dropzone__title">Drop files or browse</span><span class="fh-dropzone__hint">PDF, PNG or JPG</span></label></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><label class="fh-dropzone" data-fh="UPD-2.2" data-tone="sky"><input type="file"><span class="fh-dropzone__title">Drop files or browse</span><span class="fh-dropzone__hint">PDF, PNG or JPG</span></label></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><label class="fh-dropzone" data-fh="UPD-2.2" data-tone="sky"><input type="file"><span class="fh-dropzone__title">Drop files or browse</span><span class="fh-dropzone__hint">PDF, PNG or JPG</span></label></div></div>
+```
+
+#### UPD-2.3 · Dropzone, busy
+
+```html
+<div class="fh-cluster" style="flex-wrap: nowrap; align-items: center"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><label class="fh-dropzone" data-fh="UPD-2.3" data-busy><input type="file"><span class="fh-dropzone__title">Uploading 3 files</span><span class="fh-dropzone__hint">PDF, PNG or JPG</span></label></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><label class="fh-dropzone" data-fh="UPD-2.3" data-busy><input type="file"><span class="fh-dropzone__title">Uploading 3 files</span><span class="fh-dropzone__hint">PDF, PNG or JPG</span></label></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><label class="fh-dropzone" data-fh="UPD-2.3" data-busy><input type="file"><span class="fh-dropzone__title">Uploading 3 files</span><span class="fh-dropzone__hint">PDF, PNG or JPG</span></label></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><label class="fh-dropzone" data-fh="UPD-2.3" data-busy><input type="file"><span class="fh-dropzone__title">Uploading 3 files</span><span class="fh-dropzone__hint">PDF, PNG or JPG</span></label></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><label class="fh-dropzone" data-fh="UPD-2.3" data-busy><input type="file"><span class="fh-dropzone__title">Uploading 3 files</span><span class="fh-dropzone__hint">PDF, PNG or JPG</span></label></div></div>
+```
+
+#### UPD-2.4 · Dropzone, invalid
+
+```html
+<div class="fh-cluster" style="flex-wrap: nowrap; align-items: center"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><label class="fh-dropzone" data-fh="UPD-2.4" data-invalid><input type="file"><span class="fh-dropzone__title">Drop files or browse</span><span class="fh-dropzone__hint">PDF, PNG or JPG</span><p class="fh-dropzone__error">That file is over 10 MB</p></label></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><label class="fh-dropzone" data-fh="UPD-2.4" data-invalid><input type="file"><span class="fh-dropzone__title">Drop files or browse</span><span class="fh-dropzone__hint">PDF, PNG or JPG</span><p class="fh-dropzone__error">That file is over 10 MB</p></label></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><label class="fh-dropzone" data-fh="UPD-2.4" data-invalid><input type="file"><span class="fh-dropzone__title">Drop files or browse</span><span class="fh-dropzone__hint">PDF, PNG or JPG</span><p class="fh-dropzone__error">That file is over 10 MB</p></label></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><label class="fh-dropzone" data-fh="UPD-2.4" data-invalid><input type="file"><span class="fh-dropzone__title">Drop files or browse</span><span class="fh-dropzone__hint">PDF, PNG or JPG</span><p class="fh-dropzone__error">That file is over 10 MB</p></label></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><label class="fh-dropzone" data-fh="UPD-2.4" data-invalid><input type="file"><span class="fh-dropzone__title">Drop files or browse</span><span class="fh-dropzone__hint">PDF, PNG or JPG</span><p class="fh-dropzone__error">That file is over 10 MB</p></label></div></div>
+```
 
 ## TAG · Tag field
 
@@ -5172,5 +5253,8 @@ IDs retired before or since release, and what replaced them. Use the new ID.
 | `TML-02` | `TML-1.3` |
 | `TML-03` | `TML-1.4` |
 | `TML-04` | `TML-1.2` |
+| `UPL` | `UPD` |
+| `UPL-1` | `FLD-7` |
+| `UPL-2` | `UPD-1` |
 | `WRT-01` | `WRT-1.1` |
 | `WRT-02` | `WRT-1.2` |

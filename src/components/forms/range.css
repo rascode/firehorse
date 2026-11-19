@@ -1,6 +1,9 @@
 /*
- * Firehorse — Range (UPL)
- * components/forms · layer fh.components · docs /forms/#UPL
+ * Firehorse — Range (FLD-6.12, 6.13) and the range field (FLD-7)
+ * components/forms · layer fh.components · docs /forms/#FLD
+ * Moved out of Upload into Field (Rascode, 2026-11-19: the choice "Dropzone only"). On the size scale: data-fh-size
+ * (xs to xl) sets the thumb on the icon rail (12 to 20px), the bar a quarter of it (3 to 5px) and the slider's height
+ * on the badge rail; density never changes it. The labelled range field waits for the Components list.
  */
 
 @layer fh.components {
@@ -21,12 +24,12 @@
   .fh-range[data-tone] { --fh-range-fill: var(--fh-tone-fill, var(--fh-tone)); }
   .fh-range {
     --_track: color-mix(in oklab, var(--fh-color-text) 14%, transparent);
-    --_bar: var(--fh-range-bar, var(--fh-gap-bound));
-    --_thumb: var(--fh-range-thumb, calc(var(--fh-inset-tile) + var(--fh-border-heavy)));
+    --_bar: var(--fh-range-bar, calc(var(--fh-size-icon, 1rem) / 4));
+    --_thumb: var(--fh-range-thumb, var(--fh-size-icon, 1rem));
     --_cut: var(--fh-range-cut, calc(var(--fh-border-heavy) + var(--fh-border-thin)));
 
     inline-size: 100%;
-    block-size: 1.25rem;
+    block-size: var(--fh-size-badge, 1.25rem);
     margin: 0;
     background: transparent;
     --_fill: var(--fh-range-fill, var(--fh-color-text));
@@ -54,6 +57,7 @@
 
     &::-webkit-slider-thumb {
       appearance: none;
+      box-sizing: border-box;
       inline-size: var(--_thumb);
       aspect-ratio: 1;
       margin-block-start: calc((var(--_bar) - var(--_thumb)) / 2);
@@ -64,6 +68,7 @@
     }
 
     &::-moz-range-thumb {
+      box-sizing: border-box;
       inline-size: var(--_thumb);
       block-size: var(--_thumb);
       border: var(--_cut) solid var(--fh-color-canvas);
@@ -87,7 +92,7 @@
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
     align-items: baseline;
-    gap: var(--fh-gap-bound) var(--fh-gap-related);
+    gap: calc(var(--fh-size-gap, 0.5rem) / 2) var(--fh-size-gap, 0.5rem);
 
     & > label {
       min-inline-size: 0;

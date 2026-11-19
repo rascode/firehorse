@@ -595,9 +595,9 @@
           "cardinality": "many",
           "required": false,
           "accepts": [
-            "UPL"
+            "FLD"
           ],
-          "default": "UPL"
+          "default": "FLD"
         },
         {
           "key": "items",
@@ -5897,7 +5897,7 @@
       "layer": "token",
       "transparent": false
     },
-    "UPL": {
+    "UPD": {
       "layer": "part",
       "transparent": false
     },

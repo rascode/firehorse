@@ -101,6 +101,18 @@
     </div>
   </form>
 </dialog>
+<button class="fh-button fh-button--etched" type="button" data-open-dialog="demo-sheet" data-fh="BTN-2.1">Open side sheet</button>
+<dialog class="fh-dialog fh-dialog--sheet" id="demo-sheet" aria-labelledby="demo-sheet-title" data-fh="DLG">
+  <form method="dialog">
+    <div class="fh-dialog__header"><h3 class="fh-h5" id="demo-sheet-title">Agent settings</h3><button class="fh-close" value="cancel" aria-label="Close"></button></div>
+    <div class="fh-dialog__body fh-stack">
+      <label class="fh-check" data-fh="CHO" data-fh-slot="body"><input class="fh-switch" type="checkbox" role="switch" checked data-fh="SEG"> Answer after hours</label>
+      <label class="fh-check" data-fh="CHO" data-fh-slot="body"><input class="fh-switch" type="checkbox" role="switch" data-fh="SEG"> Voice replies</label>
+      <dl class="fh-dl"><div><dt>Agent</dt><dd>Wes</dd></div><div><dt>Plan</dt><dd>Monthly</dd></div></dl>
+    </div>
+    <div class="fh-dialog__footer"><button class="fh-button" value="ok" data-fh="BTN" data-fh-slot="actions">Save</button></div>
+  </form>
+</dialog>
           </div>
         </div>
 

@@ -6755,12 +6755,16 @@
   }
 
   .fh-dropzone {
+    --_ink: var(--fh-tone-fill, var(--fh-tone, var(--fh-color-text)));
+    --_ground: color-mix(in oklab, var(--fh-field-bg, var(--fh-color-field)) var(--fh-field-bg-opacity, 0%), transparent);
+    --_icon: var(--fh-dropzone-icon, calc(var(--fh-size-icon, 1rem) * 2));
     justify-items: center;
-    gap: var(--fh-gap-related);
-    padding: var(--fh-inset-card) var(--fh-inset-card);
+    gap: var(--fh-size-gap, var(--fh-gap-related));
+    box-sizing: border-box;
+    padding: var(--fh-dropzone-pad, calc(var(--fh-size-control-pad, var(--fh-inset-control)) * 2));
     border: var(--fh-border-thick) var(--fh-card-border-style, dashed) var(--fh-color-etch);
-    border-radius: var(--fh-radius-md);
-    background-color: color-mix(in oklab, var(--fh-color-field) 35%, transparent);
+    border-radius: var(--fh-size-radius, var(--fh-radius-md));
+    background-color: var(--_ground);
     color: var(--fh-color-text-muted);
     text-align: center;
     cursor: var(--fh-cursor-action);
@@ -6771,9 +6775,10 @@
 
     &:before {
       content: "";
+      inline-size: var(--_icon);
       aspect-ratio: 1;
-      background-color: var(--fh-tone-fill, var(--fh-tone));
-      inline-size: 1.5rem;
+      box-sizing: border-box;
+      background-color: var(--fh-tone-fill, var(--fh-tone, var(--fh-color-text-muted)));
       mask: var(--fh-icon-upload) center / contain no-repeat;
     }
 
@@ -6785,8 +6790,8 @@
     }
 
     &:hover, &[data-dragging] {
-      border-color: color-mix(in oklab, var(--fh-tone-fill, var(--fh-tone)) 70%, transparent);
-      background-color: color-mix(in oklab, var(--fh-tone-fill, var(--fh-tone)) 8%, transparent);
+      border-color: color-mix(in oklab, var(--_ink) 55%, transparent);
+      background-color: color-mix(in oklab, var(--_ink) 5%, var(--_ground));
     }
 
     &:has(:focus-visible) {
@@ -6798,7 +6803,7 @@
       cursor: default;
 
       &:before {
-        border: var(--fh-border-heavy) var(--fh-card-border-style, solid) color-mix(in oklab, currentColor 25%, transparent);
+        border: var(--fh-border-heavy) solid color-mix(in oklab, currentColor 25%, transparent);
         border-radius: var(--fh-radius-round);
         animation: fh-spin var(--fh-duration-reveal) linear infinite;
         background: none;
@@ -6809,15 +6814,10 @@
       &, & > input {
         pointer-events: none;
       }
-
-      &:hover, &[data-dragging] {
-        border-color: var(--fh-color-etch);
-        background-color: color-mix(in oklab, var(--fh-color-field) 35%, transparent);
-      }
     }
 
-    &[data-invalid], &[data-invalid]:hover {
-      border-style: var(--fh-card-border-style, solid);
+    &[data-invalid] {
+      border-style: solid;
       border-color: color-mix(in oklab, var(--fh-color-danger) 70%, transparent);
     }
 
@@ -6828,26 +6828,23 @@
       & > input {
         cursor: not-allowed;
       }
+    }
 
-      &:hover, &[data-dragging] {
-        border-color: var(--fh-color-etch);
-        background-color: color-mix(in oklab, var(--fh-color-field) 35%, transparent);
-      }
+    &:is([data-busy], :has(:disabled)):is(:hover, [data-dragging]) {
+      border-color: var(--fh-color-etch);
+      background-color: var(--_ground);
     }
   }
 
   .fh-dropzone--compact {
+    --_icon: var(--fh-dropzone-icon, var(--fh-size-icon, 1rem));
     place-items: center start;
-    column-gap: var(--fh-gap-related);
-    row-gap: var(--fh-gap-bound);
-    padding: var(--fh-gap-bound) var(--fh-inset-control);
-    min-block-size: var(--fh-field-height, var(--fh-control-height));
+    column-gap: var(--fh-size-gap, var(--fh-gap-related));
+    row-gap: calc(var(--fh-size-gap, var(--fh-gap-related)) / 2);
+    min-block-size: var(--fh-size-control, var(--fh-control-height));
+    padding: 0 var(--fh-dropzone-pad, var(--fh-size-control-pad, var(--fh-inset-control)));
     text-align: start;
     grid-template-columns: auto auto minmax(0, 1fr);
-
-    &:before {
-      inline-size: 1.05rem;
-    }
 
     & > .fh-dropzone__title {
       white-space: nowrap;
@@ -6864,21 +6861,24 @@
 
     & > .fh-dropzone__error {
       grid-column: 1 / -1;
+      padding-block-end: calc(var(--fh-size-gap, var(--fh-gap-related)) / 2);
     }
   }
 
   .fh-dropzone__title {
     color: var(--fh-color-text);
     font-family: var(--fh-type-value-family, var(--fh-font-sans));
-    font-size: var(--fh-type-value);
+    font-size: var(--fh-size-control-text, var(--fh-type-value));
     font-weight: var(--fh-type-name-weight);
     letter-spacing: var(--fh-type-value-tracking);
+    line-height: var(--fh-leading-snug);
   }
 
   .fh-dropzone__hint {
     font-family: var(--fh-font-mono);
-    font-size: var(--fh-type-fine);
+    font-size: var(--fh-size-control-caps, var(--fh-type-fine));
     letter-spacing: var(--fh-tracking-wider);
+    line-height: var(--fh-leading-snug);
     text-transform: uppercase;
   }
 
@@ -6892,6 +6892,12 @@
 
   .fh-dropzone[data-invalid] > .fh-dropzone__error {
     display: block;
+  }
+
+  @media (forced-colors: active) {
+    .fh-dropzone:before {
+      background-color: canvastext;
+    }
   }
 
   .fh-image-field {
@@ -7037,12 +7043,12 @@
 
   .fh-range {
     --_track: color-mix(in oklab, var(--fh-color-text) 14%, transparent);
-    --_bar: var(--fh-range-bar, var(--fh-gap-bound));
-    --_thumb: var(--fh-range-thumb, calc(var(--fh-inset-tile) + var(--fh-border-heavy)));
+    --_bar: var(--fh-range-bar, calc(var(--fh-size-icon, 1rem) / 4));
+    --_thumb: var(--fh-range-thumb, var(--fh-size-icon, 1rem));
     --_cut: var(--fh-range-cut, calc(var(--fh-border-heavy) + var(--fh-border-thin)));
-    --_fill: var(--fh-range-fill, var(--fh-color-text));
-    block-size: 1.25rem;
     inline-size: 100%;
+    block-size: var(--fh-size-badge, 1.25rem);
+    --_fill: var(--fh-range-fill, var(--fh-color-text));
     accent-color: var(--_fill);
     appearance: none;
     cursor: var(--fh-cursor-action);
@@ -7069,6 +7075,7 @@
 
     &::-webkit-slider-thumb {
       appearance: none;
+      box-sizing: border-box;
       inline-size: var(--_thumb);
       aspect-ratio: 1;
       border: var(--_cut) solid var(--fh-color-canvas);
@@ -7079,6 +7086,7 @@
     }
 
     &::-moz-range-thumb {
+      box-sizing: border-box;
       inline-size: var(--_thumb);
       block-size: var(--_thumb);
       border: var(--_cut) solid var(--fh-color-canvas);
@@ -7099,7 +7107,7 @@
 
   .fh-range-field {
     align-items: baseline;
-    gap: var(--fh-gap-bound) var(--fh-gap-related);
+    gap: calc(var(--fh-size-gap, .5rem) / 2) var(--fh-size-gap, .5rem);
     grid-template-columns: minmax(0, 1fr) auto;
     display: grid;
 

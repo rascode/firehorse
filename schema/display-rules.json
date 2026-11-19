@@ -1589,7 +1589,7 @@
           "id": "VAL-5.5",
           "label": "Range",
           "parts": [
-            "UPL"
+            "FLD"
           ],
           "editable": true
         },
@@ -1823,7 +1823,7 @@
           "id": "VAL-8.6",
           "label": "Dropzone",
           "parts": [
-            "UPL"
+            "UPD"
           ],
           "editable": true
         },

@@ -1,35 +1,46 @@
 /*
- * Firehorse — Dropzone (UPL)
+ * Firehorse — Upload (UPL)
  * components/forms · layer fh.components · docs /forms/#UPL
+ * Rebuilt on the size scale (Rascode, 2026-11-19: "Upload", the choices "Dropzone only" and "Both on the scale").
+ *
+ *   <label class="fh-dropzone" data-fh="UPL">
+ *     <input type="file" multiple>
+ *     <span class="fh-dropzone__title">Drop files or browse</span>
+ *     <span class="fh-dropzone__hint">PDF, PNG or JPG · up to 10 MB</span>
+ *   </label>
+ *
+ *   UPL-2.1 Compact (fh-dropzone--compact): one control tall, for an inspector row: icon, title, hint.
+ *   UPL-2.2 Compact, busy (data-busy): the icon gives way to the spinner and the control takes no pointer.
+ *   UPL-2.3 Compact, invalid (data-invalid): a solid danger edge and an fh-dropzone__error line.
+ *   UPL-2.4 Compact, disabled (disabled on the file input).
+ *   UPL-3.1 Dropzone: the drop area, the icon over the title and the hint.
+ *   UPL-3.2 Dropzone, toned (data-tone): the icon and the hover edge take the tone.
+ *   UPL-3.3 Dropzone, busy and 3.4 Dropzone, invalid: as the compact ones.
+ * The enhancer adds data-dragging while files hover over it.
+ *
+ * Size: data-fh-size (xs to xl) on the dropzone or any ancestor. Compact sits on the control rail (24, 30, 36, 48 and
+ * 60px, as tall as a field beside it), its icon on the icon rail. The full dropzone takes its inset from twice the
+ * control rail's inset, its gaps from the gap rail and its icon at twice the icon rail (24 to 40px). The title takes
+ * the control text, the hint the caps. Density never changes it.
+ * Neutral: with no tone the icon is the muted ink and hover deepens the etch in the ink, never the accent.
+ * No ground by default, like every field: data-fh-field-bg (none, faint, half, full) on it or an ancestor sets one.
+ * Knobs: --fh-dropzone-icon, --fh-dropzone-pad.
  */
 
 @layer fh.components {
-  /* —— Dropzone ——
-   *   <label class="fh-dropzone">
-   *     <input type="file" multiple>
-   *     <span class="fh-dropzone__title">Drop files or browse</span>
-   *     <span class="fh-dropzone__hint">PDF, PNG or JPG · up to 10 MB</span>
-   *   </label>
-   * The enhancer adds data-dragging while files hover over it.
-   *
-   * Compact, one control tall, for an inspector row: icon, title, hint.
-   *   <label class="fh-dropzone fh-dropzone--compact">
-   *     <input type="file" accept="image/*">
-   *     <span class="fh-dropzone__title">Drop art</span>
-   *     <span class="fh-dropzone__hint">PNG or JPG</span>
-   *   </label>
-   * data-busy: the icon gives way to the spinner and the control takes no
-   * pointer. data-invalid: a danger border and an fh-dropzone__error line.
-   * Disabled: disabled on the file input. */
   .fh-dropzone {
+    --_ink: var(--fh-tone-fill, var(--fh-tone, var(--fh-color-text)));
+    --_ground: color-mix(in oklab, var(--fh-field-bg, var(--fh-color-field)) var(--fh-field-bg-opacity, 0%), transparent);
+    --_icon: var(--fh-dropzone-icon, calc(var(--fh-size-icon, 1rem) * 2));
     position: relative;
     display: grid;
     justify-items: center;
-    gap: var(--fh-gap-related);
-    padding: var(--fh-inset-card) var(--fh-inset-card);
+    gap: var(--fh-size-gap, var(--fh-gap-related));
+    box-sizing: border-box;
+    padding: var(--fh-dropzone-pad, calc(var(--fh-size-control-pad, var(--fh-inset-control)) * 2));
     border: var(--fh-border-thick) var(--fh-card-border-style, dashed) var(--fh-color-etch);
-    border-radius: var(--fh-radius-md);
-    background-color: color-mix(in oklab, var(--fh-color-field) 35%, transparent);
+    border-radius: var(--fh-size-radius, var(--fh-radius-md));
+    background-color: var(--_ground);
     color: var(--fh-color-text-muted);
     text-align: center;
     cursor: var(--fh-cursor-action);
@@ -39,9 +50,10 @@
 
     &::before {
       content: "";
-      inline-size: 1.5rem;
+      inline-size: var(--_icon);
       aspect-ratio: 1;
-      background-color: var(--fh-tone-fill, var(--fh-tone));
+      box-sizing: border-box;
+      background-color: var(--fh-tone-fill, var(--fh-tone, var(--fh-color-text-muted)));
       mask: var(--fh-icon-upload) center / contain no-repeat;
     }
 
@@ -54,8 +66,8 @@
 
     &:hover,
     &[data-dragging] {
-      border-color: color-mix(in oklab, var(--fh-tone-fill, var(--fh-tone)) 70%, transparent);
-      background-color: color-mix(in oklab, var(--fh-tone-fill, var(--fh-tone)) 8%, transparent);
+      border-color: color-mix(in oklab, var(--_ink) 55%, transparent);
+      background-color: color-mix(in oklab, var(--_ink) 5%, var(--_ground));
     }
 
     &:has(:focus-visible) {
@@ -67,7 +79,7 @@
       cursor: default;
 
       &::before {
-        border: var(--fh-border-heavy) var(--fh-card-border-style, solid) color-mix(in oklab, currentColor 25%, transparent);
+        border: var(--fh-border-heavy) solid color-mix(in oklab, currentColor 25%, transparent);
         border-block-start-color: currentColor;
         border-radius: var(--fh-radius-round);
         background: none;
@@ -77,17 +89,10 @@
 
       &,
       & > input { pointer-events: none; }
-
-      &:hover,
-      &[data-dragging] {
-        border-color: var(--fh-color-etch);
-        background-color: color-mix(in oklab, var(--fh-color-field) 35%, transparent);
-      }
     }
 
-    &[data-invalid],
-    &[data-invalid]:hover {
-      border-style: var(--fh-card-border-style, solid);
+    &[data-invalid] {
+      border-style: solid;
       border-color: color-mix(in oklab, var(--fh-color-danger) 70%, transparent);
     }
 
@@ -96,26 +101,25 @@
       opacity: 0.55;
 
       & > input { cursor: not-allowed; }
+    }
 
-      &:hover,
-      &[data-dragging] {
-        border-color: var(--fh-color-etch);
-        background-color: color-mix(in oklab, var(--fh-color-field) 35%, transparent);
-      }
+    &:is([data-busy], :has(:disabled)):is(:hover, [data-dragging]) {
+      border-color: var(--fh-color-etch);
+      background-color: var(--_ground);
     }
   }
 
+  /* UPL-2 Compact: one control tall. */
   .fh-dropzone--compact {
+    --_icon: var(--fh-dropzone-icon, var(--fh-size-icon, 1rem));
     grid-template-columns: auto auto minmax(0, 1fr);
     justify-items: start;
     align-items: center;
-    column-gap: var(--fh-gap-related);
-    row-gap: var(--fh-gap-bound);
-    padding: var(--fh-gap-bound) var(--fh-inset-control);
-    min-block-size: var(--fh-field-height, var(--fh-control-height));
+    column-gap: var(--fh-size-gap, var(--fh-gap-related));
+    row-gap: calc(var(--fh-size-gap, var(--fh-gap-related)) / 2);
+    min-block-size: var(--fh-size-control, var(--fh-control-height));
+    padding: 0 var(--fh-dropzone-pad, var(--fh-size-control-pad, var(--fh-inset-control)));
     text-align: start;
-
-    &::before { inline-size: 1.05rem; }
 
     & > .fh-dropzone__title { white-space: nowrap; }
 
@@ -128,21 +132,23 @@
       white-space: nowrap;
     }
 
-    & > .fh-dropzone__error { grid-column: 1 / -1; }
+    & > .fh-dropzone__error { grid-column: 1 / -1; padding-block-end: calc(var(--fh-size-gap, var(--fh-gap-related)) / 2); }
   }
 
   .fh-dropzone__title {
     color: var(--fh-color-text);
     font-family: var(--fh-type-value-family, var(--fh-font-sans));
-    font-size: var(--fh-type-value);
+    font-size: var(--fh-size-control-text, var(--fh-type-value));
     font-weight: var(--fh-type-name-weight);
     letter-spacing: var(--fh-type-value-tracking);
+    line-height: var(--fh-leading-snug);
   }
 
   .fh-dropzone__hint {
     font-family: var(--fh-font-mono);
-    font-size: var(--fh-type-fine);
+    font-size: var(--fh-size-control-caps, var(--fh-type-fine));
     letter-spacing: var(--fh-tracking-wider);
+    line-height: var(--fh-leading-snug);
     text-transform: uppercase;
   }
 
@@ -156,4 +162,7 @@
 
   .fh-dropzone[data-invalid] > .fh-dropzone__error { display: block; }
 
+  @media (forced-colors: active) {
+    .fh-dropzone::before { background-color: CanvasText; }
+  }
 }
