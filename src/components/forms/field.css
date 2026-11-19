@@ -1,43 +1,57 @@
 /*
- * Firehorse — Field (FLD)
- * components/forms · layer fh.components · docs /forms/#FLD
- */
-
-/*
- * Firehorse — forms
- * ---------------------------------------------------------------
- * Fields sit one step above the canvas so empty inputs stay
- * visible on dark. Labels are mono caps. Required/optional chips are
- * generated from the input's own `required` attribute — no extra
- * markup, and the label can never disagree with the input.
+ * Firehorse — Labelled field (FLD-1) · component · layer fh.components · docs /forms/#FLD
+ * Built from parts: a label, a control (Field, FLD-6), an optional end item and a hint or error line. One shape for
+ * every labelled control (Rascode, 2026-11-19: "One field, an end slot"): the labelled field, Dictation (FLD-2), the
+ * range field (FLD-7) and the progress field (FLD-8) are all fh-field.
  *
- *   <div class="fh-field">
+ *   <div class="fh-field" data-fh-size="lg">
  *     <label for="email">Work email</label>
  *     <input class="fh-input" id="email" type="email" required>
  *     <p class="fh-field__hint">We reply within one business day.</p>
  *   </div>
  *
- * Validation styling uses :user-invalid, so errors appear only after
- * the visitor has interacted with the field. aria-invalid="true" shows the
- * same error state at once: for errors the server returns, and for pages
- * that must show the state without interaction.
+ * The end slot: whatever comes straight after the label sits at the end of the label's line. An <output> or
+ * .fh-field__value (a live value: the range's number, the progress percentage), a Segment switch (Dictation's Text |
+ * Transcribe) or .fh-field__end (anything else). Everything after it takes the full width.
+ *
+ * Size: one data-fh-size on the field sets every part inside it (the control on the control rail, the label and the
+ * value on the caps rail, the hint and error on the inline text rail, the Required chip on the badge rail). The field
+ * sets no lengths of its own. Density moves the gaps between the parts (--fh-gap-bound, --fh-gap-related).
+ *
+ * The label: mono caps in the muted ink, the same as the label and value row (TBL-3.1) and a menu's setting rows. The
+ * Required, Optional and Done chips draw the label badge (BDG-1) from the input's own required attribute: no markup,
+ * and the label can never disagree with the input. Never the accent.
+ *
+ * Beside (FLD-1.5, fh-field--beside): the label in the label and value row's column (--fh-record-table-label, 11rem;
+ * knob --fh-field-label-width), centred on the control's first line, the control after it, the end item last.
+ *
+ * Validation uses :user-invalid, so errors appear only after the visitor has interacted with the field.
+ * aria-invalid="true" shows the same error state at once (for errors the server returns).
  */
 
 @layer fh.components {
   .fh-field {
     display: grid;
-    gap: var(--fh-gap-bound);
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--fh-gap-bound) var(--fh-gap-related);
     min-inline-size: 0;
 
-    & > label,
-    & > .fh-field__label,
-    & > legend {
+    & > * {
+      grid-column: 1 / -1;
+      min-inline-size: 0;
+    }
+
+    & > :is(label, .fh-field__label, legend) {
+      grid-column: 1;
       display: inline-flex;
       align-items: center;
+      flex-wrap: wrap;
       gap: var(--fh-gap-related);
+      justify-self: start;
       padding: 0;
       font-family: var(--fh-type-label-family, var(--fh-font-mono));
-      font-size: var(--fh-type-label);
+      font-size: var(--fh-size-control-caps, var(--fh-type-fine));
       font-weight: var(--fh-type-label-weight);
       letter-spacing: var(--fh-type-label-tracking);
       line-height: var(--fh-leading-snug);
@@ -45,9 +59,26 @@
       color: var(--fh-color-text-muted);
     }
 
-    /* Auto chips */
-    /* The Required, Optional and Done chips draw the label badge (BDG-1, actions/badge.css) from the input's own
-       required attribute: no markup, and the label can never disagree with the input. */
+    /* The end slot. */
+    & > :is(label, .fh-field__label, legend) + :is(output, .fh-field__value, .fh-field__end, .fh-segment) {
+      grid-column: 2;
+      justify-self: end;
+    }
+    & > :is(label, .fh-field__label, legend) + :is(output, .fh-field__value) {
+      margin: 0;
+      padding: 0;
+      border: 0;
+      background: none;
+      font-family: var(--fh-type-figure-family, var(--fh-font-mono));
+      font-size: var(--fh-size-control-caps, var(--fh-type-fine));
+      font-weight: var(--fh-weight-medium);
+      letter-spacing: var(--fh-type-label-tracking);
+      line-height: var(--fh-leading-snug);
+      font-variant-numeric: tabular-nums;
+      color: var(--fh-color-text);
+    }
+
+    /* Auto chips: the label badge (BDG-1), from the input's own required attribute. */
     &:has(:is(input, textarea, select)[required]) > label::after,
     &.fh-field--optional > label::after {
       content: "Required";
@@ -71,15 +102,19 @@
       content: "Optional";
     }
 
-    /* Valid + required: the chip settles to a check. */
+    /* Valid and required: the chip settles to Done. */
     &:has(:is(input, textarea, select)[required]:valid:not(:placeholder-shown, [aria-invalid="true"])) > label::after {
       content: "Done";
       border-color: color-mix(in oklab, var(--fh-color-success) 55%, transparent);
       color: var(--fh-color-success);
     }
 
-    &:has(:user-invalid, [aria-invalid="true"]) > label {
+    &:has(:user-invalid, [aria-invalid="true"]) > :is(label, .fh-field__label) {
       color: var(--fh-color-danger);
+    }
+
+    &:has(:disabled) > :is(label, .fh-field__label, output, .fh-field__value) {
+      color: var(--fh-color-text-subtle);
     }
   }
 
@@ -87,7 +122,7 @@
   .fh-field__error {
     margin: 0;
     font-family: var(--fh-type-meta-family, var(--fh-font-sans));
-    font-size: var(--fh-type-meta);
+    font-size: var(--fh-size-inline-text, var(--fh-type-meta));
     font-weight: var(--fh-type-meta-weight);
     letter-spacing: var(--fh-type-meta-tracking);
     line-height: var(--fh-leading-normal);
@@ -104,4 +139,29 @@
     display: block;
   }
 
+  /* Beside: the label in the label and value row's column. */
+  .fh-field--beside {
+    grid-template-columns: var(--fh-field-label-width, var(--fh-record-table-label, 11rem)) minmax(0, 1fr) auto;
+    align-items: start;
+
+    & > * {
+      grid-column: 2 / -1;
+    }
+    & > :is(label, .fh-field__label, legend) {
+      grid-column: 1;
+      grid-row: 1;
+      align-self: start;
+      min-block-size: var(--fh-size-control, 2.25rem);
+    }
+    & > :is(label, .fh-field__label, legend) + :is(output, .fh-field__value, .fh-field__end, .fh-segment) {
+      grid-column: 3;
+      grid-row: 1;
+      align-self: center;
+      min-block-size: 0;
+    }
+    & > :is(label, .fh-field__label, legend) + :is(output, .fh-field__value, .fh-field__end, .fh-segment) + * {
+      grid-column: 2;
+      grid-row: 1;
+    }
+  }
 }

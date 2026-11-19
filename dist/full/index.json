@@ -24333,19 +24333,18 @@
       "url": "https://firehorse.rascode.dev/forms/fields/",
       "summary": "The \"Required\" chip comes from the input's own required attribute and settles to \"Done\" once the field is valid. Errors only show after the visitor has interacted, or at once with aria-invalid=\"true\" (for errors the server sends back).",
       "classes": [
-        "fh-form",
-        "fh-form__row",
+        "fh-cluster",
         "fh-field",
         "fh-input",
-        "fh-field__error",
         "fh-field--optional",
         "fh-input-group",
-        "fh-select-wrap",
-        "fh-select",
         "fh-textarea",
         "fh-field__hint",
-        "fh-form__actions",
-        "fh-button",
+        "fh-field__error",
+        "fh-field__value",
+        "fh-select-wrap",
+        "fh-select",
+        "fh-field--beside",
         "fh-field--dictate",
         "fh-segment",
         "fh-segment--mode",
@@ -24357,7 +24356,6 @@
         "fh-dictate__interim",
         "fh-dictate__error",
         "fh-icon",
-        "fh-cluster",
         "fh-textarea--quiet",
         "fh-input--quiet",
         "fh-select--quiet",
@@ -24369,17 +24367,25 @@
         "fh-stack",
         "fh-range-field"
       ],
-      "markup": "<form class=\"fh-form\" novalidate onsubmit=\"event.preventDefault()\" data-fh=\"FLD-1.1\">\n  <div class=\"fh-form__row\">\n    <div class=\"fh-field\" data-fh=\"FLD-4.1\">\n      <label for=\"f-email\">Work email</label>\n      <input class=\"fh-input\" id=\"f-email\" type=\"email\" required placeholder=\"you@company.com\" data-fh=\"FLD\">\n      <p class=\"fh-field__error\">Enter an email like name@company.com.</p>\n    </div>\n    <div class=\"fh-field fh-field--optional\" data-fh=\"FLD-4.1\">\n      <label for=\"f-site\">Website</label>\n      <div class=\"fh-input-group\" data-fh=\"FLD\"><span>https://</span><input class=\"fh-input\" id=\"f-site\" placeholder=\"company.com\" data-fh=\"FLD\"></div>\n    </div>\n  </div>\n  <div class=\"fh-field\" data-fh=\"FLD-4.1\">\n    <label for=\"f-service\">Service</label>\n    <div class=\"fh-select-wrap\" data-fh=\"THS\">\n      <select class=\"fh-select\" id=\"f-service\" required data-fh=\"THS\">\n        <option value>Choose a service</option>\n        <option>Data architecture</option>\n        <option>Automation</option>\n        <option>AI agents</option>\n      </select>\n    </div>\n  </div>\n  <div class=\"fh-field fh-field--optional\" data-fh=\"FLD-4.1\">\n    <label for=\"f-msg\">What's going on?</label>\n    <textarea class=\"fh-textarea\" id=\"f-msg\" placeholder=\"A few lines is plenty.\" data-fh=\"FLD\"></textarea>\n    <p class=\"fh-field__hint\">We reply within one business day.</p>\n  </div>\n  <div class=\"fh-form__actions\">\n    <button class=\"fh-button\" type=\"submit\" data-fh=\"BTN\">Send inquiry</button>\n  </div>\n</form>",
+      "markup": "<div class=\"fh-cluster\" style=\"flex-wrap: nowrap; align-items: flex-start\"><div data-fh-size=\"xs\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-field\" data-fh=\"FLD-1.1\"><label for=\"f11-xs\">Work email</label><input class=\"fh-input\" id=\"f11-xs\" type=\"email\" required placeholder=\"you@company.com\" data-fh=\"FLD\"></div></div><div data-fh-size=\"sm\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-field\" data-fh=\"FLD-1.1\"><label for=\"f11-sm\">Work email</label><input class=\"fh-input\" id=\"f11-sm\" type=\"email\" required placeholder=\"you@company.com\" data-fh=\"FLD\"></div></div><div data-fh-size=\"md\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-field\" data-fh=\"FLD-1.1\"><label for=\"f11-md\">Work email</label><input class=\"fh-input\" id=\"f11-md\" type=\"email\" required placeholder=\"you@company.com\" data-fh=\"FLD\"></div></div><div data-fh-size=\"lg\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-field\" data-fh=\"FLD-1.1\"><label for=\"f11-lg\">Work email</label><input class=\"fh-input\" id=\"f11-lg\" type=\"email\" required placeholder=\"you@company.com\" data-fh=\"FLD\"></div></div><div data-fh-size=\"xl\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-field\" data-fh=\"FLD-1.1\"><label for=\"f11-xl\">Work email</label><input class=\"fh-input\" id=\"f11-xl\" type=\"email\" required placeholder=\"you@company.com\" data-fh=\"FLD\"></div></div></div>",
       "groups": [
         {
           "id": "FLD-1",
-          "name": "Fields",
-          "summary": "",
+          "name": "Labelled field",
+          "summary": "A label, its control and a hint or error line, built from parts: one data-fh-size on the field sets them all (the control on the control rail, the label in mono caps on the caps rail, the hint on the inline text rail, the chip on the badge rail); density moves only the gaps between them. Whatever comes straight after the label sits at the end of its line: an <output> or fh-field__value, a Segment switch, or fh-field__end. The Required chip comes from the input's own required attribute and settles to Done once the field is valid; errors show after the visitor has interacted, or at once with aria-invalid=\"true\". Beside (fh-field--beside) puts the label in the label and value row's column. Never the accent. Each row runs extra small to extra large.",
           "variants": [
-            "FLD-1.1"
+            "FLD-1.1",
+            "FLD-1.2",
+            "FLD-1.3",
+            "FLD-1.4",
+            "FLD-1.5",
+            "FLD-1.6",
+            "FLD-1.7"
           ],
-          "markup": "<form class=\"fh-form\" novalidate onsubmit=\"event.preventDefault()\" data-fh=\"FLD-1.1\">\n  <div class=\"fh-form__row\">\n    <div class=\"fh-field\" data-fh=\"FLD-4.1\">\n      <label for=\"f-email\">Work email</label>\n      <input class=\"fh-input\" id=\"f-email\" type=\"email\" required placeholder=\"you@company.com\" data-fh=\"FLD\">\n      <p class=\"fh-field__error\">Enter an email like name@company.com.</p>\n    </div>\n    <div class=\"fh-field fh-field--optional\" data-fh=\"FLD-4.1\">\n      <label for=\"f-site\">Website</label>\n      <div class=\"fh-input-group\" data-fh=\"FLD\"><span>https://</span><input class=\"fh-input\" id=\"f-site\" placeholder=\"company.com\" data-fh=\"FLD\"></div>\n    </div>\n  </div>\n  <div class=\"fh-field\" data-fh=\"FLD-4.1\">\n    <label for=\"f-service\">Service</label>\n    <div class=\"fh-select-wrap\" data-fh=\"THS\">\n      <select class=\"fh-select\" id=\"f-service\" required data-fh=\"THS\">\n        <option value>Choose a service</option>\n        <option>Data architecture</option>\n        <option>Automation</option>\n        <option>AI agents</option>\n      </select>\n    </div>\n  </div>\n  <div class=\"fh-field fh-field--optional\" data-fh=\"FLD-4.1\">\n    <label for=\"f-msg\">What's going on?</label>\n    <textarea class=\"fh-textarea\" id=\"f-msg\" placeholder=\"A few lines is plenty.\" data-fh=\"FLD\"></textarea>\n    <p class=\"fh-field__hint\">We reply within one business day.</p>\n  </div>\n  <div class=\"fh-form__actions\">\n    <button class=\"fh-button\" type=\"submit\" data-fh=\"BTN\">Send inquiry</button>\n  </div>\n</form>",
-          "markupFrom": "variant"
+          "markup": "<dl class=\"fh-dl site-rows\">\n  <div><dt>Required</dt><dd><div class=\"fh-cluster\" style=\"flex-wrap: nowrap; align-items: flex-start\"><div data-fh-size=\"xs\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-field\" data-fh=\"FLD-1.1\"><label for=\"f11-xs\">Work email</label><input class=\"fh-input\" id=\"f11-xs\" type=\"email\" required placeholder=\"you@company.com\" data-fh=\"FLD\"></div></div><div data-fh-size=\"sm\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-field\" data-fh=\"FLD-1.1\"><label for=\"f11-sm\">Work email</label><input class=\"fh-input\" id=\"f11-sm\" type=\"email\" required placeholder=\"you@company.com\" data-fh=\"FLD\"></div></div><div data-fh-size=\"md\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-field\" data-fh=\"FLD-1.1\"><label for=\"f11-md\">Work email</label><input class=\"fh-input\" id=\"f11-md\" type=\"email\" required placeholder=\"you@company.com\" data-fh=\"FLD\"></div></div><div data-fh-size=\"lg\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-field\" data-fh=\"FLD-1.1\"><label for=\"f11-lg\">Work email</label><input class=\"fh-input\" id=\"f11-lg\" type=\"email\" required placeholder=\"you@company.com\" data-fh=\"FLD\"></div></div><div data-fh-size=\"xl\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-field\" data-fh=\"FLD-1.1\"><label for=\"f11-xl\">Work email</label><input class=\"fh-input\" id=\"f11-xl\" type=\"email\" required placeholder=\"you@company.com\" data-fh=\"FLD\"></div></div></div></dd></div>\n  <div><dt>Optional</dt><dd><div class=\"fh-cluster\" style=\"flex-wrap: nowrap; align-items: flex-start\"><div data-fh-size=\"xs\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-field fh-field--optional\" data-fh=\"FLD-1.2\"><label for=\"f12-xs\">Website</label><div class=\"fh-input-group\" data-fh=\"FLD\"><span>https://</span><input class=\"fh-input\" id=\"f12-xs\" placeholder=\"company.com\" data-fh=\"FLD\"></div></div></div><div data-fh-size=\"sm\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-field fh-field--optional\" data-fh=\"FLD-1.2\"><label for=\"f12-sm\">Website</label><div class=\"fh-input-group\" data-fh=\"FLD\"><span>https://</span><input class=\"fh-input\" id=\"f12-sm\" placeholder=\"company.com\" data-fh=\"FLD\"></div></div></div><div data-fh-size=\"md\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-field fh-field--optional\" data-fh=\"FLD-1.2\"><label for=\"f12-md\">Website</label><div class=\"fh-input-group\" data-fh=\"FLD\"><span>https://</span><input class=\"fh-input\" id=\"f12-md\" placeholder=\"company.com\" data-fh=\"FLD\"></div></div></div><div data-fh-size=\"lg\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-field fh-field--optional\" data-fh=\"FLD-1.2\"><label for=\"f12-lg\">Website</label><div class=\"fh-input-group\" data-fh=\"FLD\"><span>https://</span><input class=\"fh-input\" id=\"f12-lg\" placeholder=\"company.com\" data-fh=\"FLD\"></div></div></div><div data-fh-size=\"xl\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-field fh-field--optional\" data-fh=\"FLD-1.2\"><label for=\"f12-xl\">Website</label><div class=\"fh-input-group\" data-fh=\"FLD\"><span>https://</span><input class=\"fh-input\" id=\"f12-xl\" placeholder=\"company.com\" data-fh=\"FLD\"></div></div></div></div></dd></div>\n  <div><dt>With a hint</dt><dd><div class=\"fh-cluster\" style=\"flex-wrap: nowrap; align-items: flex-start\"><div data-fh-size=\"xs\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-field\" data-fh=\"FLD-1.3\"><label for=\"f13-xs\">What's going on?</label><textarea class=\"fh-textarea\" id=\"f13-xs\" rows=\"2\" placeholder=\"A few lines is plenty.\" data-fh=\"FLD\"></textarea><p class=\"fh-field__hint\">We reply within one business day.</p></div></div><div data-fh-size=\"sm\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-field\" data-fh=\"FLD-1.3\"><label for=\"f13-sm\">What's going on?</label><textarea class=\"fh-textarea\" id=\"f13-sm\" rows=\"2\" placeholder=\"A few lines is plenty.\" data-fh=\"FLD\"></textarea><p class=\"fh-field__hint\">We reply within one business day.</p></div></div><div data-fh-size=\"md\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-field\" data-fh=\"FLD-1.3\"><label for=\"f13-md\">What's going on?</label><textarea class=\"fh-textarea\" id=\"f13-md\" rows=\"2\" placeholder=\"A few lines is plenty.\" data-fh=\"FLD\"></textarea><p class=\"fh-field__hint\">We reply within one business day.</p></div></div><div data-fh-size=\"lg\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-field\" data-fh=\"FLD-1.3\"><label for=\"f13-lg\">What's going on?</label><textarea class=\"fh-textarea\" id=\"f13-lg\" rows=\"2\" placeholder=\"A few lines is plenty.\" data-fh=\"FLD\"></textarea><p class=\"fh-field__hint\">We reply within one business day.</p></div></div><div data-fh-size=\"xl\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-field\" data-fh=\"FLD-1.3\"><label for=\"f13-xl\">What's going on?</label><textarea class=\"fh-textarea\" id=\"f13-xl\" rows=\"2\" placeholder=\"A few lines is plenty.\" data-fh=\"FLD\"></textarea><p class=\"fh-field__hint\">We reply within one business day.</p></div></div></div></dd></div>\n  <div><dt>Error</dt><dd><div class=\"fh-cluster\" style=\"flex-wrap: nowrap; align-items: flex-start\"><div data-fh-size=\"xs\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-field\" data-fh=\"FLD-1.4\"><label for=\"f14-xs\">Work email</label><input class=\"fh-input\" id=\"f14-xs\" type=\"email\" value=\"ava@\" aria-invalid=\"true\" data-fh=\"FLD\"><p class=\"fh-field__error\">Enter an email like name@company.com.</p></div></div><div data-fh-size=\"sm\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-field\" data-fh=\"FLD-1.4\"><label for=\"f14-sm\">Work email</label><input class=\"fh-input\" id=\"f14-sm\" type=\"email\" value=\"ava@\" aria-invalid=\"true\" data-fh=\"FLD\"><p class=\"fh-field__error\">Enter an email like name@company.com.</p></div></div><div data-fh-size=\"md\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-field\" data-fh=\"FLD-1.4\"><label for=\"f14-md\">Work email</label><input class=\"fh-input\" id=\"f14-md\" type=\"email\" value=\"ava@\" aria-invalid=\"true\" data-fh=\"FLD\"><p class=\"fh-field__error\">Enter an email like name@company.com.</p></div></div><div data-fh-size=\"lg\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-field\" data-fh=\"FLD-1.4\"><label for=\"f14-lg\">Work email</label><input class=\"fh-input\" id=\"f14-lg\" type=\"email\" value=\"ava@\" aria-invalid=\"true\" data-fh=\"FLD\"><p class=\"fh-field__error\">Enter an email like name@company.com.</p></div></div><div data-fh-size=\"xl\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-field\" data-fh=\"FLD-1.4\"><label for=\"f14-xl\">Work email</label><input class=\"fh-input\" id=\"f14-xl\" type=\"email\" value=\"ava@\" aria-invalid=\"true\" data-fh=\"FLD\"><p class=\"fh-field__error\">Enter an email like name@company.com.</p></div></div></div></dd></div>\n  <div><dt>With a value</dt><dd><div class=\"fh-cluster\" style=\"flex-wrap: nowrap; align-items: flex-start\"><div data-fh-size=\"xs\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-field\" data-fh=\"FLD-1.5\"><label for=\"f15-xs\">Headline</label><output class=\"fh-field__value\" for=\"f15-xs\">24 / 60</output><input class=\"fh-input\" id=\"f15-xs\" value=\"Data architecture, done\" data-fh=\"FLD\"></div></div><div data-fh-size=\"sm\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-field\" data-fh=\"FLD-1.5\"><label for=\"f15-sm\">Headline</label><output class=\"fh-field__value\" for=\"f15-sm\">24 / 60</output><input class=\"fh-input\" id=\"f15-sm\" value=\"Data architecture, done\" data-fh=\"FLD\"></div></div><div data-fh-size=\"md\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-field\" data-fh=\"FLD-1.5\"><label for=\"f15-md\">Headline</label><output class=\"fh-field__value\" for=\"f15-md\">24 / 60</output><input class=\"fh-input\" id=\"f15-md\" value=\"Data architecture, done\" data-fh=\"FLD\"></div></div><div data-fh-size=\"lg\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-field\" data-fh=\"FLD-1.5\"><label for=\"f15-lg\">Headline</label><output class=\"fh-field__value\" for=\"f15-lg\">24 / 60</output><input class=\"fh-input\" id=\"f15-lg\" value=\"Data architecture, done\" data-fh=\"FLD\"></div></div><div data-fh-size=\"xl\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-field\" data-fh=\"FLD-1.5\"><label for=\"f15-xl\">Headline</label><output class=\"fh-field__value\" for=\"f15-xl\">24 / 60</output><input class=\"fh-input\" id=\"f15-xl\" value=\"Data architecture, done\" data-fh=\"FLD\"></div></div></div></dd></div>\n  <div><dt>Disabled</dt><dd><div class=\"fh-cluster\" style=\"flex-wrap: nowrap; align-items: flex-start\"><div data-fh-size=\"xs\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-field\" data-fh=\"FLD-1.6\"><label for=\"f16-xs\">Plan</label><div class=\"fh-select-wrap\" data-fh=\"FLD\"><select class=\"fh-select\" id=\"f16-xs\" disabled data-fh=\"FLD\"><option>Studio</option></select></div></div></div><div data-fh-size=\"sm\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-field\" data-fh=\"FLD-1.6\"><label for=\"f16-sm\">Plan</label><div class=\"fh-select-wrap\" data-fh=\"FLD\"><select class=\"fh-select\" id=\"f16-sm\" disabled data-fh=\"FLD\"><option>Studio</option></select></div></div></div><div data-fh-size=\"md\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-field\" data-fh=\"FLD-1.6\"><label for=\"f16-md\">Plan</label><div class=\"fh-select-wrap\" data-fh=\"FLD\"><select class=\"fh-select\" id=\"f16-md\" disabled data-fh=\"FLD\"><option>Studio</option></select></div></div></div><div data-fh-size=\"lg\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-field\" data-fh=\"FLD-1.6\"><label for=\"f16-lg\">Plan</label><div class=\"fh-select-wrap\" data-fh=\"FLD\"><select class=\"fh-select\" id=\"f16-lg\" disabled data-fh=\"FLD\"><option>Studio</option></select></div></div></div><div data-fh-size=\"xl\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-field\" data-fh=\"FLD-1.6\"><label for=\"f16-xl\">Plan</label><div class=\"fh-select-wrap\" data-fh=\"FLD\"><select class=\"fh-select\" id=\"f16-xl\" disabled data-fh=\"FLD\"><option>Studio</option></select></div></div></div></div></dd></div>\n  <div><dt>Beside</dt><dd><div class=\"fh-cluster\" style=\"flex-wrap: nowrap; align-items: flex-start\"><div data-fh-size=\"xs\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-field fh-field--beside\" data-fh=\"FLD-1.7\" style=\"--fh-field-label-width: 40%\"><label for=\"f17-xs\">Name</label><input class=\"fh-input\" id=\"f17-xs\" value=\"Ava Marlow\" data-fh=\"FLD\"></div></div><div data-fh-size=\"sm\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-field fh-field--beside\" data-fh=\"FLD-1.7\" style=\"--fh-field-label-width: 40%\"><label for=\"f17-sm\">Name</label><input class=\"fh-input\" id=\"f17-sm\" value=\"Ava Marlow\" data-fh=\"FLD\"></div></div><div data-fh-size=\"md\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-field fh-field--beside\" data-fh=\"FLD-1.7\" style=\"--fh-field-label-width: 40%\"><label for=\"f17-md\">Name</label><input class=\"fh-input\" id=\"f17-md\" value=\"Ava Marlow\" data-fh=\"FLD\"></div></div><div data-fh-size=\"lg\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-field fh-field--beside\" data-fh=\"FLD-1.7\" style=\"--fh-field-label-width: 40%\"><label for=\"f17-lg\">Name</label><input class=\"fh-input\" id=\"f17-lg\" value=\"Ava Marlow\" data-fh=\"FLD\"></div></div><div data-fh-size=\"xl\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-field fh-field--beside\" data-fh=\"FLD-1.7\" style=\"--fh-field-label-width: 40%\"><label for=\"f17-xl\">Name</label><input class=\"fh-input\" id=\"f17-xl\" value=\"Ava Marlow\" data-fh=\"FLD\"></div></div></div></dd></div>\n</dl>",
+          "markupFrom": "group",
+          "anchor": "c-labelled",
+          "demo": true
         },
         {
           "id": "FLD-2",
@@ -24479,24 +24485,105 @@
         {
           "id": "FLD-1.1",
           "group": "FLD-1",
-          "name": "Fields",
+          "name": "Required",
           "classes": [
-            "fh-form",
-            "fh-form__row",
+            "fh-cluster",
             "fh-field",
-            "fh-input",
-            "fh-field__error",
-            "fh-field--optional",
-            "fh-input-group",
-            "fh-select-wrap",
-            "fh-select",
-            "fh-textarea",
-            "fh-field__hint",
-            "fh-form__actions",
-            "fh-button"
+            "fh-input"
           ],
           "config": {},
-          "markup": "<form class=\"fh-form\" novalidate onsubmit=\"event.preventDefault()\" data-fh=\"FLD-1.1\">\n  <div class=\"fh-form__row\">\n    <div class=\"fh-field\" data-fh=\"FLD-4.1\">\n      <label for=\"f-email\">Work email</label>\n      <input class=\"fh-input\" id=\"f-email\" type=\"email\" required placeholder=\"you@company.com\" data-fh=\"FLD\">\n      <p class=\"fh-field__error\">Enter an email like name@company.com.</p>\n    </div>\n    <div class=\"fh-field fh-field--optional\" data-fh=\"FLD-4.1\">\n      <label for=\"f-site\">Website</label>\n      <div class=\"fh-input-group\" data-fh=\"FLD\"><span>https://</span><input class=\"fh-input\" id=\"f-site\" placeholder=\"company.com\" data-fh=\"FLD\"></div>\n    </div>\n  </div>\n  <div class=\"fh-field\" data-fh=\"FLD-4.1\">\n    <label for=\"f-service\">Service</label>\n    <div class=\"fh-select-wrap\" data-fh=\"THS\">\n      <select class=\"fh-select\" id=\"f-service\" required data-fh=\"THS\">\n        <option value>Choose a service</option>\n        <option>Data architecture</option>\n        <option>Automation</option>\n        <option>AI agents</option>\n      </select>\n    </div>\n  </div>\n  <div class=\"fh-field fh-field--optional\" data-fh=\"FLD-4.1\">\n    <label for=\"f-msg\">What's going on?</label>\n    <textarea class=\"fh-textarea\" id=\"f-msg\" placeholder=\"A few lines is plenty.\" data-fh=\"FLD\"></textarea>\n    <p class=\"fh-field__hint\">We reply within one business day.</p>\n  </div>\n  <div class=\"fh-form__actions\">\n    <button class=\"fh-button\" type=\"submit\" data-fh=\"BTN\">Send inquiry</button>\n  </div>\n</form>",
+          "markup": "<div class=\"fh-cluster\" style=\"flex-wrap: nowrap; align-items: flex-start\"><div data-fh-size=\"xs\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-field\" data-fh=\"FLD-1.1\"><label for=\"f11-xs\">Work email</label><input class=\"fh-input\" id=\"f11-xs\" type=\"email\" required placeholder=\"you@company.com\" data-fh=\"FLD\"></div></div><div data-fh-size=\"sm\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-field\" data-fh=\"FLD-1.1\"><label for=\"f11-sm\">Work email</label><input class=\"fh-input\" id=\"f11-sm\" type=\"email\" required placeholder=\"you@company.com\" data-fh=\"FLD\"></div></div><div data-fh-size=\"md\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-field\" data-fh=\"FLD-1.1\"><label for=\"f11-md\">Work email</label><input class=\"fh-input\" id=\"f11-md\" type=\"email\" required placeholder=\"you@company.com\" data-fh=\"FLD\"></div></div><div data-fh-size=\"lg\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-field\" data-fh=\"FLD-1.1\"><label for=\"f11-lg\">Work email</label><input class=\"fh-input\" id=\"f11-lg\" type=\"email\" required placeholder=\"you@company.com\" data-fh=\"FLD\"></div></div><div data-fh-size=\"xl\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-field\" data-fh=\"FLD-1.1\"><label for=\"f11-xl\">Work email</label><input class=\"fh-input\" id=\"f11-xl\" type=\"email\" required placeholder=\"you@company.com\" data-fh=\"FLD\"></div></div></div>",
+          "status": "live",
+          "tier": "free"
+        },
+        {
+          "id": "FLD-1.2",
+          "group": "FLD-1",
+          "name": "Optional",
+          "classes": [
+            "fh-cluster",
+            "fh-field",
+            "fh-field--optional",
+            "fh-input-group",
+            "fh-input"
+          ],
+          "config": {},
+          "markup": "<div class=\"fh-cluster\" style=\"flex-wrap: nowrap; align-items: flex-start\"><div data-fh-size=\"xs\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-field fh-field--optional\" data-fh=\"FLD-1.2\"><label for=\"f12-xs\">Website</label><div class=\"fh-input-group\" data-fh=\"FLD\"><span>https://</span><input class=\"fh-input\" id=\"f12-xs\" placeholder=\"company.com\" data-fh=\"FLD\"></div></div></div><div data-fh-size=\"sm\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-field fh-field--optional\" data-fh=\"FLD-1.2\"><label for=\"f12-sm\">Website</label><div class=\"fh-input-group\" data-fh=\"FLD\"><span>https://</span><input class=\"fh-input\" id=\"f12-sm\" placeholder=\"company.com\" data-fh=\"FLD\"></div></div></div><div data-fh-size=\"md\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-field fh-field--optional\" data-fh=\"FLD-1.2\"><label for=\"f12-md\">Website</label><div class=\"fh-input-group\" data-fh=\"FLD\"><span>https://</span><input class=\"fh-input\" id=\"f12-md\" placeholder=\"company.com\" data-fh=\"FLD\"></div></div></div><div data-fh-size=\"lg\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-field fh-field--optional\" data-fh=\"FLD-1.2\"><label for=\"f12-lg\">Website</label><div class=\"fh-input-group\" data-fh=\"FLD\"><span>https://</span><input class=\"fh-input\" id=\"f12-lg\" placeholder=\"company.com\" data-fh=\"FLD\"></div></div></div><div data-fh-size=\"xl\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-field fh-field--optional\" data-fh=\"FLD-1.2\"><label for=\"f12-xl\">Website</label><div class=\"fh-input-group\" data-fh=\"FLD\"><span>https://</span><input class=\"fh-input\" id=\"f12-xl\" placeholder=\"company.com\" data-fh=\"FLD\"></div></div></div></div>",
+          "status": "live",
+          "tier": "free"
+        },
+        {
+          "id": "FLD-1.3",
+          "group": "FLD-1",
+          "name": "With a hint",
+          "classes": [
+            "fh-cluster",
+            "fh-field",
+            "fh-textarea",
+            "fh-field__hint"
+          ],
+          "config": {},
+          "markup": "<div class=\"fh-cluster\" style=\"flex-wrap: nowrap; align-items: flex-start\"><div data-fh-size=\"xs\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-field\" data-fh=\"FLD-1.3\"><label for=\"f13-xs\">What's going on?</label><textarea class=\"fh-textarea\" id=\"f13-xs\" rows=\"2\" placeholder=\"A few lines is plenty.\" data-fh=\"FLD\"></textarea><p class=\"fh-field__hint\">We reply within one business day.</p></div></div><div data-fh-size=\"sm\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-field\" data-fh=\"FLD-1.3\"><label for=\"f13-sm\">What's going on?</label><textarea class=\"fh-textarea\" id=\"f13-sm\" rows=\"2\" placeholder=\"A few lines is plenty.\" data-fh=\"FLD\"></textarea><p class=\"fh-field__hint\">We reply within one business day.</p></div></div><div data-fh-size=\"md\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-field\" data-fh=\"FLD-1.3\"><label for=\"f13-md\">What's going on?</label><textarea class=\"fh-textarea\" id=\"f13-md\" rows=\"2\" placeholder=\"A few lines is plenty.\" data-fh=\"FLD\"></textarea><p class=\"fh-field__hint\">We reply within one business day.</p></div></div><div data-fh-size=\"lg\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-field\" data-fh=\"FLD-1.3\"><label for=\"f13-lg\">What's going on?</label><textarea class=\"fh-textarea\" id=\"f13-lg\" rows=\"2\" placeholder=\"A few lines is plenty.\" data-fh=\"FLD\"></textarea><p class=\"fh-field__hint\">We reply within one business day.</p></div></div><div data-fh-size=\"xl\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-field\" data-fh=\"FLD-1.3\"><label for=\"f13-xl\">What's going on?</label><textarea class=\"fh-textarea\" id=\"f13-xl\" rows=\"2\" placeholder=\"A few lines is plenty.\" data-fh=\"FLD\"></textarea><p class=\"fh-field__hint\">We reply within one business day.</p></div></div></div>",
+          "status": "live",
+          "tier": "free"
+        },
+        {
+          "id": "FLD-1.4",
+          "group": "FLD-1",
+          "name": "Error",
+          "classes": [
+            "fh-cluster",
+            "fh-field",
+            "fh-input",
+            "fh-field__error"
+          ],
+          "config": {},
+          "markup": "<div class=\"fh-cluster\" style=\"flex-wrap: nowrap; align-items: flex-start\"><div data-fh-size=\"xs\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-field\" data-fh=\"FLD-1.4\"><label for=\"f14-xs\">Work email</label><input class=\"fh-input\" id=\"f14-xs\" type=\"email\" value=\"ava@\" aria-invalid=\"true\" data-fh=\"FLD\"><p class=\"fh-field__error\">Enter an email like name@company.com.</p></div></div><div data-fh-size=\"sm\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-field\" data-fh=\"FLD-1.4\"><label for=\"f14-sm\">Work email</label><input class=\"fh-input\" id=\"f14-sm\" type=\"email\" value=\"ava@\" aria-invalid=\"true\" data-fh=\"FLD\"><p class=\"fh-field__error\">Enter an email like name@company.com.</p></div></div><div data-fh-size=\"md\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-field\" data-fh=\"FLD-1.4\"><label for=\"f14-md\">Work email</label><input class=\"fh-input\" id=\"f14-md\" type=\"email\" value=\"ava@\" aria-invalid=\"true\" data-fh=\"FLD\"><p class=\"fh-field__error\">Enter an email like name@company.com.</p></div></div><div data-fh-size=\"lg\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-field\" data-fh=\"FLD-1.4\"><label for=\"f14-lg\">Work email</label><input class=\"fh-input\" id=\"f14-lg\" type=\"email\" value=\"ava@\" aria-invalid=\"true\" data-fh=\"FLD\"><p class=\"fh-field__error\">Enter an email like name@company.com.</p></div></div><div data-fh-size=\"xl\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-field\" data-fh=\"FLD-1.4\"><label for=\"f14-xl\">Work email</label><input class=\"fh-input\" id=\"f14-xl\" type=\"email\" value=\"ava@\" aria-invalid=\"true\" data-fh=\"FLD\"><p class=\"fh-field__error\">Enter an email like name@company.com.</p></div></div></div>",
+          "status": "live",
+          "tier": "free"
+        },
+        {
+          "id": "FLD-1.5",
+          "group": "FLD-1",
+          "name": "With a value",
+          "classes": [
+            "fh-cluster",
+            "fh-field",
+            "fh-field__value",
+            "fh-input"
+          ],
+          "config": {},
+          "markup": "<div class=\"fh-cluster\" style=\"flex-wrap: nowrap; align-items: flex-start\"><div data-fh-size=\"xs\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-field\" data-fh=\"FLD-1.5\"><label for=\"f15-xs\">Headline</label><output class=\"fh-field__value\" for=\"f15-xs\">24 / 60</output><input class=\"fh-input\" id=\"f15-xs\" value=\"Data architecture, done\" data-fh=\"FLD\"></div></div><div data-fh-size=\"sm\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-field\" data-fh=\"FLD-1.5\"><label for=\"f15-sm\">Headline</label><output class=\"fh-field__value\" for=\"f15-sm\">24 / 60</output><input class=\"fh-input\" id=\"f15-sm\" value=\"Data architecture, done\" data-fh=\"FLD\"></div></div><div data-fh-size=\"md\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-field\" data-fh=\"FLD-1.5\"><label for=\"f15-md\">Headline</label><output class=\"fh-field__value\" for=\"f15-md\">24 / 60</output><input class=\"fh-input\" id=\"f15-md\" value=\"Data architecture, done\" data-fh=\"FLD\"></div></div><div data-fh-size=\"lg\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-field\" data-fh=\"FLD-1.5\"><label for=\"f15-lg\">Headline</label><output class=\"fh-field__value\" for=\"f15-lg\">24 / 60</output><input class=\"fh-input\" id=\"f15-lg\" value=\"Data architecture, done\" data-fh=\"FLD\"></div></div><div data-fh-size=\"xl\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-field\" data-fh=\"FLD-1.5\"><label for=\"f15-xl\">Headline</label><output class=\"fh-field__value\" for=\"f15-xl\">24 / 60</output><input class=\"fh-input\" id=\"f15-xl\" value=\"Data architecture, done\" data-fh=\"FLD\"></div></div></div>",
+          "status": "live",
+          "tier": "free"
+        },
+        {
+          "id": "FLD-1.6",
+          "group": "FLD-1",
+          "name": "Disabled",
+          "classes": [
+            "fh-cluster",
+            "fh-field",
+            "fh-select-wrap",
+            "fh-select"
+          ],
+          "config": {},
+          "markup": "<div class=\"fh-cluster\" style=\"flex-wrap: nowrap; align-items: flex-start\"><div data-fh-size=\"xs\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-field\" data-fh=\"FLD-1.6\"><label for=\"f16-xs\">Plan</label><div class=\"fh-select-wrap\" data-fh=\"FLD\"><select class=\"fh-select\" id=\"f16-xs\" disabled data-fh=\"FLD\"><option>Studio</option></select></div></div></div><div data-fh-size=\"sm\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-field\" data-fh=\"FLD-1.6\"><label for=\"f16-sm\">Plan</label><div class=\"fh-select-wrap\" data-fh=\"FLD\"><select class=\"fh-select\" id=\"f16-sm\" disabled data-fh=\"FLD\"><option>Studio</option></select></div></div></div><div data-fh-size=\"md\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-field\" data-fh=\"FLD-1.6\"><label for=\"f16-md\">Plan</label><div class=\"fh-select-wrap\" data-fh=\"FLD\"><select class=\"fh-select\" id=\"f16-md\" disabled data-fh=\"FLD\"><option>Studio</option></select></div></div></div><div data-fh-size=\"lg\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-field\" data-fh=\"FLD-1.6\"><label for=\"f16-lg\">Plan</label><div class=\"fh-select-wrap\" data-fh=\"FLD\"><select class=\"fh-select\" id=\"f16-lg\" disabled data-fh=\"FLD\"><option>Studio</option></select></div></div></div><div data-fh-size=\"xl\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-field\" data-fh=\"FLD-1.6\"><label for=\"f16-xl\">Plan</label><div class=\"fh-select-wrap\" data-fh=\"FLD\"><select class=\"fh-select\" id=\"f16-xl\" disabled data-fh=\"FLD\"><option>Studio</option></select></div></div></div></div>",
+          "status": "live",
+          "tier": "free"
+        },
+        {
+          "id": "FLD-1.7",
+          "group": "FLD-1",
+          "name": "Beside",
+          "classes": [
+            "fh-cluster",
+            "fh-field",
+            "fh-field--beside",
+            "fh-input"
+          ],
+          "config": {},
+          "markup": "<div class=\"fh-cluster\" style=\"flex-wrap: nowrap; align-items: flex-start\"><div data-fh-size=\"xs\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-field fh-field--beside\" data-fh=\"FLD-1.7\" style=\"--fh-field-label-width: 40%\"><label for=\"f17-xs\">Name</label><input class=\"fh-input\" id=\"f17-xs\" value=\"Ava Marlow\" data-fh=\"FLD\"></div></div><div data-fh-size=\"sm\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-field fh-field--beside\" data-fh=\"FLD-1.7\" style=\"--fh-field-label-width: 40%\"><label for=\"f17-sm\">Name</label><input class=\"fh-input\" id=\"f17-sm\" value=\"Ava Marlow\" data-fh=\"FLD\"></div></div><div data-fh-size=\"md\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-field fh-field--beside\" data-fh=\"FLD-1.7\" style=\"--fh-field-label-width: 40%\"><label for=\"f17-md\">Name</label><input class=\"fh-input\" id=\"f17-md\" value=\"Ava Marlow\" data-fh=\"FLD\"></div></div><div data-fh-size=\"lg\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-field fh-field--beside\" data-fh=\"FLD-1.7\" style=\"--fh-field-label-width: 40%\"><label for=\"f17-lg\">Name</label><input class=\"fh-input\" id=\"f17-lg\" value=\"Ava Marlow\" data-fh=\"FLD\"></div></div><div data-fh-size=\"xl\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-field fh-field--beside\" data-fh=\"FLD-1.7\" style=\"--fh-field-label-width: 40%\"><label for=\"f17-xl\">Name</label><input class=\"fh-input\" id=\"f17-xl\" value=\"Ava Marlow\" data-fh=\"FLD\"></div></div></div>",
           "status": "live",
           "tier": "free"
         },

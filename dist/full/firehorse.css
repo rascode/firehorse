@@ -5761,22 +5761,51 @@
   }
 
   .fh-field {
-    gap: var(--fh-gap-bound);
+    align-items: center;
+    gap: var(--fh-gap-bound) var(--fh-gap-related);
+    grid-template-columns: minmax(0, 1fr) auto;
     min-inline-size: 0;
     display: grid;
 
-    & > label, & > .fh-field__label, & > legend {
+    & > * {
+      grid-column: 1 / -1;
+      min-inline-size: 0;
+    }
+
+    & > :is(label, .fh-field__label, legend) {
       align-items: center;
       gap: var(--fh-gap-related);
       font-family: var(--fh-type-label-family, var(--fh-font-mono));
-      font-size: var(--fh-type-label);
+      font-size: var(--fh-size-control-caps, var(--fh-type-fine));
       font-weight: var(--fh-type-label-weight);
       letter-spacing: var(--fh-type-label-tracking);
       line-height: var(--fh-leading-snug);
       text-transform: var(--fh-type-label-case);
       color: var(--fh-color-text-muted);
+      flex-wrap: wrap;
+      grid-column: 1;
+      justify-self: start;
       padding: 0;
       display: inline-flex;
+    }
+
+    & > :is(label, .fh-field__label, legend) + :is(output, .fh-field__value, .fh-field__end, .fh-segment) {
+      grid-column: 2;
+      justify-self: end;
+    }
+
+    & > :is(label, .fh-field__label, legend) + :is(output, .fh-field__value) {
+      font-family: var(--fh-type-figure-family, var(--fh-font-mono));
+      font-size: var(--fh-size-control-caps, var(--fh-type-fine));
+      font-weight: var(--fh-weight-medium);
+      letter-spacing: var(--fh-type-label-tracking);
+      line-height: var(--fh-leading-snug);
+      font-variant-numeric: tabular-nums;
+      color: var(--fh-color-text);
+      background: none;
+      border: 0;
+      margin: 0;
+      padding: 0;
     }
 
     &:has(:is(input, textarea, select)[required]) > label:after, &.fh-field--optional > label:after {
@@ -5808,14 +5837,18 @@
       color: var(--fh-color-success);
     }
 
-    &:has(:user-invalid, [aria-invalid="true"]) > label {
+    &:has(:user-invalid, [aria-invalid="true"]) > :is(label, .fh-field__label) {
       color: var(--fh-color-danger);
+    }
+
+    &:has(:disabled) > :is(label, .fh-field__label, output, .fh-field__value) {
+      color: var(--fh-color-text-subtle);
     }
   }
 
   .fh-field__hint, .fh-field__error {
     font-family: var(--fh-type-meta-family, var(--fh-font-sans));
-    font-size: var(--fh-type-meta);
+    font-size: var(--fh-size-inline-text, var(--fh-type-meta));
     font-weight: var(--fh-type-meta-weight);
     letter-spacing: var(--fh-type-meta-tracking);
     line-height: var(--fh-leading-normal);
@@ -5831,6 +5864,31 @@
 
   .fh-field:has(:user-invalid, [aria-invalid="true"]) .fh-field__error {
     display: block;
+  }
+
+  .fh-field--beside {
+    grid-template-columns: var(--fh-field-label-width, var(--fh-record-table-label, 11rem)) minmax(0, 1fr) auto;
+    align-items: start;
+
+    & > * {
+      grid-column: 2 / -1;
+    }
+
+    & > :is(label, .fh-field__label, legend) {
+      min-block-size: var(--fh-size-control, 2.25rem);
+      grid-area: 1 / 1;
+      align-self: start;
+    }
+
+    & > :is(label, .fh-field__label, legend) + :is(output, .fh-field__value, .fh-field__end, .fh-segment) {
+      grid-area: 1 / 3;
+      align-self: center;
+      min-block-size: 0;
+    }
+
+    & > :is(label, .fh-field__label, legend) + :is(output, .fh-field__value, .fh-field__end, .fh-segment) + * {
+      grid-area: 1 / 2;
+    }
   }
 
   :is(.fh-input, .fh-textarea, .fh-select, .fh-input-group, .fh-tags, .fh-entity-picker > .fh-entity, .fh-search) {

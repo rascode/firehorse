@@ -85,7 +85,7 @@
 | `EMP` | Empty state & banner | composite | Overlays & feedback | 1 Banner (2) · 2 Empty (1) | [open](https://firehorse.rascode.dev/components/overlays/empty-state-and-banner/) |
 | `AVT` | Avatars | part | Avatars | 1 Shapes (5) · 2 Presence (5) · 3 Lines (3) · 4 Generated (8) · 5 Groups (6) · 6 Kinds (6) | [open](https://firehorse.rascode.dev/components/avatars/avatars/) |
 | `AUT` | Sign in & sign up | composite | Forms | 1 Layouts (4) · 2 Method (1) | [open](https://firehorse.rascode.dev/forms/sign-in-and-sign-up/) |
-| `FLD` | Fields | part | Fields & choices | 1 Fields (1) · 2 Dictation (2) · 3 Quiet (3) · 4 Password reveal (1) · 6 Controls (13) · 7 Range field | [open](https://firehorse.rascode.dev/forms/fields/) |
+| `FLD` | Fields | part | Fields & choices | 1 Labelled field (7) · 2 Dictation (2) · 3 Quiet (3) · 4 Password reveal (1) · 6 Controls (13) · 7 Range field | [open](https://firehorse.rascode.dev/forms/fields/) |
 | `SEG` | Segment switch | part | Fields & choices | 1 Switch (3) · 2 Toggle (5) | [open](https://firehorse.rascode.dev/forms/segment-switch/) |
 | `CHO` | Choices | part | Fields & choices | 1 Choice row (2) | [open](https://firehorse.rascode.dev/forms/choices/) |
 | `UPD` | Upload | part | Fields & choices | 1 Compact dropzone (4) · 2 Dropzone (4) | [open](https://firehorse.rascode.dev/forms/upload/) |
@@ -3665,45 +3665,52 @@ The "Required" chip comes from the input's own required attribute and settles to
 
 Layer: part. Slots: `label` `hint` `error` `currency` `input`.
 
-Classes: `fh-form` `fh-form__row` `fh-field` `fh-input` `fh-field__error` `fh-field--optional` `fh-input-group` `fh-select-wrap` `fh-select` `fh-textarea` `fh-field__hint` `fh-form__actions` `fh-button` `fh-field--dictate` `fh-segment` `fh-segment--mode` `fh-dictate` `fh-dictate__mode` `fh-dictate__live` `fh-dictate__wave` `fh-dictate__clock` `fh-dictate__interim` `fh-dictate__error` `fh-icon` `fh-cluster` `fh-textarea--quiet` `fh-input--quiet` `fh-select--quiet` `fh-input-reveal` `fh-money` `fh-money__currency` `fh-money__select` `fh-range` `fh-stack` `fh-range-field`
+Classes: `fh-cluster` `fh-field` `fh-input` `fh-field--optional` `fh-input-group` `fh-textarea` `fh-field__hint` `fh-field__error` `fh-field__value` `fh-select-wrap` `fh-select` `fh-field--beside` `fh-field--dictate` `fh-segment` `fh-segment--mode` `fh-dictate` `fh-dictate__mode` `fh-dictate__live` `fh-dictate__wave` `fh-dictate__clock` `fh-dictate__interim` `fh-dictate__error` `fh-icon` `fh-textarea--quiet` `fh-input--quiet` `fh-select--quiet` `fh-input-reveal` `fh-money` `fh-money__currency` `fh-money__select` `fh-range` `fh-stack` `fh-range-field`
 
-### FLD-1 · Fields
+### FLD-1 · Labelled field
 
-#### FLD-1.1 · Fields
+A label, its control and a hint or error line, built from parts: one data-fh-size on the field sets them all (the control on the control rail, the label in mono caps on the caps rail, the hint on the inline text rail, the chip on the badge rail); density moves only the gaps between them. Whatever comes straight after the label sits at the end of its line: an <output> or fh-field__value, a Segment switch, or fh-field__end. The Required chip comes from the input's own required attribute and settles to Done once the field is valid; errors show after the visitor has interacted, or at once with aria-invalid="true". Beside (fh-field--beside) puts the label in the label and value row's column. Never the accent. Each row runs extra small to extra large.
+
+#### FLD-1.1 · Required
 
 ```html
-<form class="fh-form" novalidate onsubmit="event.preventDefault()" data-fh="FLD-1.1">
-  <div class="fh-form__row">
-    <div class="fh-field" data-fh="FLD-4.1">
-      <label for="f-email">Work email</label>
-      <input class="fh-input" id="f-email" type="email" required placeholder="you@company.com" data-fh="FLD">
-      <p class="fh-field__error">Enter an email like name@company.com.</p>
-    </div>
-    <div class="fh-field fh-field--optional" data-fh="FLD-4.1">
-      <label for="f-site">Website</label>
-      <div class="fh-input-group" data-fh="FLD"><span>https://</span><input class="fh-input" id="f-site" placeholder="company.com" data-fh="FLD"></div>
-    </div>
-  </div>
-  <div class="fh-field" data-fh="FLD-4.1">
-    <label for="f-service">Service</label>
-    <div class="fh-select-wrap" data-fh="THS">
-      <select class="fh-select" id="f-service" required data-fh="THS">
-        <option value>Choose a service</option>
-        <option>Data architecture</option>
-        <option>Automation</option>
-        <option>AI agents</option>
-      </select>
-    </div>
-  </div>
-  <div class="fh-field fh-field--optional" data-fh="FLD-4.1">
-    <label for="f-msg">What's going on?</label>
-    <textarea class="fh-textarea" id="f-msg" placeholder="A few lines is plenty." data-fh="FLD"></textarea>
-    <p class="fh-field__hint">We reply within one business day.</p>
-  </div>
-  <div class="fh-form__actions">
-    <button class="fh-button" type="submit" data-fh="BTN">Send inquiry</button>
-  </div>
-</form>
+<div class="fh-cluster" style="flex-wrap: nowrap; align-items: flex-start"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-1.1"><label for="f11-xs">Work email</label><input class="fh-input" id="f11-xs" type="email" required placeholder="you@company.com" data-fh="FLD"></div></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-1.1"><label for="f11-sm">Work email</label><input class="fh-input" id="f11-sm" type="email" required placeholder="you@company.com" data-fh="FLD"></div></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-1.1"><label for="f11-md">Work email</label><input class="fh-input" id="f11-md" type="email" required placeholder="you@company.com" data-fh="FLD"></div></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-1.1"><label for="f11-lg">Work email</label><input class="fh-input" id="f11-lg" type="email" required placeholder="you@company.com" data-fh="FLD"></div></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-1.1"><label for="f11-xl">Work email</label><input class="fh-input" id="f11-xl" type="email" required placeholder="you@company.com" data-fh="FLD"></div></div></div>
+```
+
+#### FLD-1.2 · Optional
+
+```html
+<div class="fh-cluster" style="flex-wrap: nowrap; align-items: flex-start"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field fh-field--optional" data-fh="FLD-1.2"><label for="f12-xs">Website</label><div class="fh-input-group" data-fh="FLD"><span>https://</span><input class="fh-input" id="f12-xs" placeholder="company.com" data-fh="FLD"></div></div></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field fh-field--optional" data-fh="FLD-1.2"><label for="f12-sm">Website</label><div class="fh-input-group" data-fh="FLD"><span>https://</span><input class="fh-input" id="f12-sm" placeholder="company.com" data-fh="FLD"></div></div></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field fh-field--optional" data-fh="FLD-1.2"><label for="f12-md">Website</label><div class="fh-input-group" data-fh="FLD"><span>https://</span><input class="fh-input" id="f12-md" placeholder="company.com" data-fh="FLD"></div></div></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field fh-field--optional" data-fh="FLD-1.2"><label for="f12-lg">Website</label><div class="fh-input-group" data-fh="FLD"><span>https://</span><input class="fh-input" id="f12-lg" placeholder="company.com" data-fh="FLD"></div></div></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field fh-field--optional" data-fh="FLD-1.2"><label for="f12-xl">Website</label><div class="fh-input-group" data-fh="FLD"><span>https://</span><input class="fh-input" id="f12-xl" placeholder="company.com" data-fh="FLD"></div></div></div></div>
+```
+
+#### FLD-1.3 · With a hint
+
+```html
+<div class="fh-cluster" style="flex-wrap: nowrap; align-items: flex-start"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-1.3"><label for="f13-xs">What's going on?</label><textarea class="fh-textarea" id="f13-xs" rows="2" placeholder="A few lines is plenty." data-fh="FLD"></textarea><p class="fh-field__hint">We reply within one business day.</p></div></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-1.3"><label for="f13-sm">What's going on?</label><textarea class="fh-textarea" id="f13-sm" rows="2" placeholder="A few lines is plenty." data-fh="FLD"></textarea><p class="fh-field__hint">We reply within one business day.</p></div></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-1.3"><label for="f13-md">What's going on?</label><textarea class="fh-textarea" id="f13-md" rows="2" placeholder="A few lines is plenty." data-fh="FLD"></textarea><p class="fh-field__hint">We reply within one business day.</p></div></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-1.3"><label for="f13-lg">What's going on?</label><textarea class="fh-textarea" id="f13-lg" rows="2" placeholder="A few lines is plenty." data-fh="FLD"></textarea><p class="fh-field__hint">We reply within one business day.</p></div></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-1.3"><label for="f13-xl">What's going on?</label><textarea class="fh-textarea" id="f13-xl" rows="2" placeholder="A few lines is plenty." data-fh="FLD"></textarea><p class="fh-field__hint">We reply within one business day.</p></div></div></div>
+```
+
+#### FLD-1.4 · Error
+
+```html
+<div class="fh-cluster" style="flex-wrap: nowrap; align-items: flex-start"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-1.4"><label for="f14-xs">Work email</label><input class="fh-input" id="f14-xs" type="email" value="ava@" aria-invalid="true" data-fh="FLD"><p class="fh-field__error">Enter an email like name@company.com.</p></div></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-1.4"><label for="f14-sm">Work email</label><input class="fh-input" id="f14-sm" type="email" value="ava@" aria-invalid="true" data-fh="FLD"><p class="fh-field__error">Enter an email like name@company.com.</p></div></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-1.4"><label for="f14-md">Work email</label><input class="fh-input" id="f14-md" type="email" value="ava@" aria-invalid="true" data-fh="FLD"><p class="fh-field__error">Enter an email like name@company.com.</p></div></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-1.4"><label for="f14-lg">Work email</label><input class="fh-input" id="f14-lg" type="email" value="ava@" aria-invalid="true" data-fh="FLD"><p class="fh-field__error">Enter an email like name@company.com.</p></div></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-1.4"><label for="f14-xl">Work email</label><input class="fh-input" id="f14-xl" type="email" value="ava@" aria-invalid="true" data-fh="FLD"><p class="fh-field__error">Enter an email like name@company.com.</p></div></div></div>
+```
+
+#### FLD-1.5 · With a value
+
+```html
+<div class="fh-cluster" style="flex-wrap: nowrap; align-items: flex-start"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-1.5"><label for="f15-xs">Headline</label><output class="fh-field__value" for="f15-xs">24 / 60</output><input class="fh-input" id="f15-xs" value="Data architecture, done" data-fh="FLD"></div></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-1.5"><label for="f15-sm">Headline</label><output class="fh-field__value" for="f15-sm">24 / 60</output><input class="fh-input" id="f15-sm" value="Data architecture, done" data-fh="FLD"></div></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-1.5"><label for="f15-md">Headline</label><output class="fh-field__value" for="f15-md">24 / 60</output><input class="fh-input" id="f15-md" value="Data architecture, done" data-fh="FLD"></div></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-1.5"><label for="f15-lg">Headline</label><output class="fh-field__value" for="f15-lg">24 / 60</output><input class="fh-input" id="f15-lg" value="Data architecture, done" data-fh="FLD"></div></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-1.5"><label for="f15-xl">Headline</label><output class="fh-field__value" for="f15-xl">24 / 60</output><input class="fh-input" id="f15-xl" value="Data architecture, done" data-fh="FLD"></div></div></div>
+```
+
+#### FLD-1.6 · Disabled
+
+```html
+<div class="fh-cluster" style="flex-wrap: nowrap; align-items: flex-start"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-1.6"><label for="f16-xs">Plan</label><div class="fh-select-wrap" data-fh="FLD"><select class="fh-select" id="f16-xs" disabled data-fh="FLD"><option>Studio</option></select></div></div></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-1.6"><label for="f16-sm">Plan</label><div class="fh-select-wrap" data-fh="FLD"><select class="fh-select" id="f16-sm" disabled data-fh="FLD"><option>Studio</option></select></div></div></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-1.6"><label for="f16-md">Plan</label><div class="fh-select-wrap" data-fh="FLD"><select class="fh-select" id="f16-md" disabled data-fh="FLD"><option>Studio</option></select></div></div></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-1.6"><label for="f16-lg">Plan</label><div class="fh-select-wrap" data-fh="FLD"><select class="fh-select" id="f16-lg" disabled data-fh="FLD"><option>Studio</option></select></div></div></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-1.6"><label for="f16-xl">Plan</label><div class="fh-select-wrap" data-fh="FLD"><select class="fh-select" id="f16-xl" disabled data-fh="FLD"><option>Studio</option></select></div></div></div></div>
+```
+
+#### FLD-1.7 · Beside
+
+```html
+<div class="fh-cluster" style="flex-wrap: nowrap; align-items: flex-start"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field fh-field--beside" data-fh="FLD-1.7" style="--fh-field-label-width: 40%"><label for="f17-xs">Name</label><input class="fh-input" id="f17-xs" value="Ava Marlow" data-fh="FLD"></div></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field fh-field--beside" data-fh="FLD-1.7" style="--fh-field-label-width: 40%"><label for="f17-sm">Name</label><input class="fh-input" id="f17-sm" value="Ava Marlow" data-fh="FLD"></div></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field fh-field--beside" data-fh="FLD-1.7" style="--fh-field-label-width: 40%"><label for="f17-md">Name</label><input class="fh-input" id="f17-md" value="Ava Marlow" data-fh="FLD"></div></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field fh-field--beside" data-fh="FLD-1.7" style="--fh-field-label-width: 40%"><label for="f17-lg">Name</label><input class="fh-input" id="f17-lg" value="Ava Marlow" data-fh="FLD"></div></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field fh-field--beside" data-fh="FLD-1.7" style="--fh-field-label-width: 40%"><label for="f17-xl">Name</label><input class="fh-input" id="f17-xl" value="Ava Marlow" data-fh="FLD"></div></div></div>
 ```
 
 ### FLD-2 · Dictation
