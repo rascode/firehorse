@@ -1999,39 +1999,42 @@
 
   .fh-button__menu {
     --_w: var(--fh-button-menu, calc(var(--_icon) * 1.125));
-    --_bar: max(1.5px, calc(var(--_icon) * .125));
-    --_bars: calc(var(--_w) * .32);
+    --_bar: var(--fh-button-menu-bar, max(2px, round(up, calc(var(--_icon) * .16), 1px)));
+    --_space: calc(var(--_w) * .3);
+    --_short: var(--fh-button-menu-short, 58%);
+    --_meet: calc((var(--_space) + var(--_bar)) / 2);
+    --_dur: var(--fh-duration-base);
     inline-size: var(--_w);
-    block-size: var(--_bar);
-    border-radius: var(--_bar);
-    transition: background-color var(--fh-duration-base), rotate var(--fh-duration-base) var(--fh-ease-out);
-    background-color: currentColor;
+    block-size: calc(2 * var(--_bar) + var(--_space));
     flex: none;
     display: block;
     position: relative;
 
     &:before, &:after {
       content: "";
-      border-radius: inherit;
-      block-size: 100%;
-      inline-size: 100%;
-      transition: rotate var(--fh-duration-base) var(--fh-ease-out), translate var(--fh-duration-base) var(--fh-ease-out), inline-size var(--fh-duration-base) var(--fh-ease-out);
+      block-size: var(--_bar);
+      border-radius: var(--_bar);
+      transition: inline-size var(--_dur) var(--fh-ease-out),
+        translate var(--_dur) var(--fh-ease-out),
+        rotate var(--_dur) var(--fh-ease-out);
       background-color: currentColor;
       position: absolute;
       inset-inline-start: 0;
     }
 
     &:before {
-      translate: 0 calc(-1 * var(--_bars));
+      inline-size: 100%;
+      inset-block-start: 0;
     }
 
     &:after {
-      translate: 0 var(--_bars);
+      inline-size: var(--_short);
+      inset-block-end: 0;
     }
   }
 
-  .fh-button:hover:not(:disabled) > .fh-button__menu:after {
-    inline-size: 62%;
+  .fh-button:is(:hover, :focus-visible):not(:disabled) > .fh-button__menu:after {
+    inline-size: 100%;
   }
 
   .fh-button__label[data-closed]:after {
@@ -2043,39 +2046,31 @@
       content: attr(data-open);
     }
 
-    & > .fh-button__menu {
-      background-color: #0000;
-    }
-
     & > .fh-button__menu:before {
       inline-size: 100%;
-      translate: 0;
+      translate: 0 var(--_meet);
       rotate: 45deg;
     }
 
     & > .fh-button__menu:after {
       inline-size: 100%;
-      translate: 0;
+      translate: 0 calc(-1 * var(--_meet));
       rotate: -45deg;
     }
 
-    &:is(.fh-button--ghost, .fh-button--etched):not([data-tone]):has( > .fh-button__menu) {
-      color: var(--fh-color-accent);
-    }
-
     &[data-fh-morph="arrow"] > .fh-button__menu {
-      background-color: currentColor;
-
       &:before {
-        inline-size: 55%;
-        translate: -1px calc(var(--_w) * -.17);
-        rotate: -40deg;
+        inline-size: 58%;
+        translate: calc(var(--_w) * .2) var(--_meet);
+        transform-origin: calc(var(--_bar) / 2) 50%;
+        rotate: -42deg;
       }
 
       &:after {
-        inline-size: 55%;
-        translate: -1px calc(var(--_w) * .17);
-        rotate: 40deg;
+        inline-size: 58%;
+        translate: calc(var(--_w) * .2) calc(-1 * var(--_meet));
+        transform-origin: calc(var(--_bar) / 2) 50%;
+        rotate: 42deg;
       }
     }
   }
@@ -2099,7 +2094,7 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .fh-button, .fh-button:after, .fh-button__menu, .fh-button__menu:before, .fh-button__menu:after {
+    .fh-button, .fh-button:after, .fh-button__menu:before, .fh-button__menu:after {
       transition: none;
     }
 
@@ -2113,12 +2108,8 @@
   }
 
   @media (forced-colors: active) {
-    .fh-button:after, .fh-button__menu, .fh-button__menu:before, .fh-button__menu:after {
+    .fh-button:after, .fh-button__menu:before, .fh-button__menu:after {
       background-color: buttontext;
-    }
-
-    :is(.fh-button[aria-expanded="true"], .fh-button:has( + :popover-open)) > .fh-button__menu {
-      background-color: #0000;
     }
   }
 

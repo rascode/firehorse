@@ -26,7 +26,7 @@
  *   text and the edge.
  * Arrows: Solid text buttons get an up-right arrow; an etched pill (a trigger that opens something above the page)
  *   gets an ↑ in the accent. fh-button--plain drops either.
- * Menu: a .fh-button__menu glyph draws three bars that become a cross while open (aria-expanded="true", or a
+ * Menu: a .fh-button__menu glyph draws two heavy bars, the lower one shorter, that become a cross while open (aria-expanded="true", or a
  *   popover that is the next sibling and open); data-fh-morph="arrow" folds them into a back arrow instead.
  *   A .fh-button__label with data-closed and data-open swaps its word when open (Menu, then Close).
  * States, not variants: aria-busy="true" (a spinner, the size kept) · disabled or aria-disabled="true" ·
@@ -278,52 +278,55 @@
     inline-size: 100%;
   }
 
-  /* —— Menu glyph ——————————————————————————————————————————————————————————————————————————————————————————————
-   * Three bars (one bar and two pseudo bars) that become a cross while open, or a back arrow with data-fh-morph. */
+  /* —— Menu glyph (Rascode, 2026-11-19) ——————————————————————————————————————————————————————————————————————————
+   * Two heavy bars with round ends, their left edges lined up: the top one full, the one under it shorter. On hover
+   * the short bar draws out to the full width; while open (aria-expanded="true", or a popover that is the next
+   * sibling and open) the two turn into a cross, and back. data-fh-morph="arrow" folds them into a back chevron. */
   .fh-button__menu {
     --_w: var(--fh-button-menu, calc(var(--_icon) * 1.125));
-    --_bar: max(1.5px, calc(var(--_icon) * 0.125));
-    --_bars: calc(var(--_w) * 0.32);
+    --_bar: var(--fh-button-menu-bar, max(2px, round(up, calc(var(--_icon) * 0.16), 1px)));
+    --_space: calc(var(--_w) * 0.3);
+    --_short: var(--fh-button-menu-short, 58%);
+    --_meet: calc((var(--_space) + var(--_bar)) / 2);
+    --_dur: var(--fh-duration-base);
 
     position: relative;
     display: block;
     flex: none;
     inline-size: var(--_w);
-    block-size: var(--_bar);
-    border-radius: var(--_bar);
-    background-color: currentColor;
-    transition: background-color var(--fh-duration-base), rotate var(--fh-duration-base) var(--fh-ease-out);
+    block-size: calc(2 * var(--_bar) + var(--_space));
 
     &::before,
     &::after {
       content: "";
       position: absolute;
       inset-inline-start: 0;
-      inline-size: 100%;
-      block-size: 100%;
-      border-radius: inherit;
+      block-size: var(--_bar);
+      border-radius: var(--_bar);
       background-color: currentColor;
-      transition: rotate var(--fh-duration-base) var(--fh-ease-out), translate var(--fh-duration-base) var(--fh-ease-out), inline-size var(--fh-duration-base) var(--fh-ease-out);
+      transition:
+        inline-size var(--_dur) var(--fh-ease-out),
+        translate var(--_dur) var(--fh-ease-out),
+        rotate var(--_dur) var(--fh-ease-out);
     }
-    &::before { translate: 0 calc(-1 * var(--_bars)); }
-    &::after { translate: 0 var(--_bars); }
+    &::before { inset-block-start: 0; inline-size: 100%; }
+    &::after { inset-block-end: 0; inline-size: var(--_short); }
   }
-  /* Hover: the bottom bar draws in, a hint that it moves. */
-  .fh-button:hover:not(:disabled) > .fh-button__menu::after { inline-size: 62%; }
+  /* Hover: the short bar draws out to meet the long one. */
+  .fh-button:is(:hover, :focus-visible):not(:disabled) > .fh-button__menu::after { inline-size: 100%; }
 
   /* A label that swaps its word when open: <span class="fh-button__label" data-closed="Menu" data-open="Close"></span> */
   .fh-button__label[data-closed]::after { content: attr(data-closed); }
 
+  /* Open: the cross. */
   :is(.fh-button[aria-expanded="true"], .fh-button:has(+ :popover-open)) {
     & > .fh-button__label[data-open]::after { content: attr(data-open); }
-    & > .fh-button__menu { background-color: transparent; }
-    & > .fh-button__menu::before { translate: 0 0; rotate: 45deg; inline-size: 100%; }
-    & > .fh-button__menu::after { translate: 0 0; rotate: -45deg; inline-size: 100%; }
-    &:is(.fh-button--ghost, .fh-button--etched):not([data-tone]):has(> .fh-button__menu) { color: var(--fh-color-accent); }
+    & > .fh-button__menu::before { inline-size: 100%; translate: 0 var(--_meet); rotate: 45deg; }
+    & > .fh-button__menu::after { inline-size: 100%; translate: 0 calc(-1 * var(--_meet)); rotate: -45deg; }
+    /* The back chevron: each bar turns about its left end and they meet at the middle. */
     &[data-fh-morph="arrow"] > .fh-button__menu {
-      background-color: currentColor;
-      &::before { inline-size: 55%; translate: -1px calc(var(--_w) * -0.17); rotate: -40deg; }
-      &::after { inline-size: 55%; translate: -1px calc(var(--_w) * 0.17); rotate: 40deg; }
+      &::before { inline-size: 58%; translate: calc(var(--_w) * 0.2) var(--_meet); rotate: -42deg; transform-origin: calc(var(--_bar) / 2) 50%; }
+      &::after { inline-size: 58%; translate: calc(var(--_w) * 0.2) calc(-1 * var(--_meet)); rotate: 42deg; transform-origin: calc(var(--_bar) / 2) 50%; }
     }
   }
 
@@ -347,12 +350,11 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .fh-button, .fh-button::after, .fh-button__menu, .fh-button__menu::before, .fh-button__menu::after { transition: none; }
+    .fh-button, .fh-button::after, .fh-button__menu::before, .fh-button__menu::after { transition: none; }
     .fh-button--icon.fh-button--pill:is(:hover, [aria-expanded="true"], :active) { scale: none; }
     .fh-button:hover::after { translate: none; }
   }
   @media (forced-colors: active) {
-    .fh-button::after, .fh-button__menu, .fh-button__menu::before, .fh-button__menu::after { background-color: ButtonText; }
-    :is(.fh-button[aria-expanded="true"], .fh-button:has(+ :popover-open)) > .fh-button__menu { background-color: transparent; }
+    .fh-button::after, .fh-button__menu::before, .fh-button__menu::after { background-color: ButtonText; }
   }
 }
