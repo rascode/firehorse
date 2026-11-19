@@ -5644,7 +5644,7 @@
   }
 
   :is(.fh-input, .fh-textarea, .fh-select, .fh-input-group, .fh-tags, .fh-entity-picker > .fh-entity, .fh-search) {
-    --_ground: color-mix(in oklab, var(--fh-field-bg, var(--fh-color-field)) var(--fh-field-bg-opacity, 100%), transparent);
+    --_ground: color-mix(in oklab, var(--fh-field-bg, var(--fh-color-field)) var(--fh-field-bg-opacity, 0%), transparent);
     background-color: var(--_ground);
     outline: var(--fh-field-etch-width, var(--fh-border-thin)) var(--fh-field-etch-style, dashed) var(--fh-field-etch-color, color-mix(in oklab, var(--fh-color-etch) 55%, transparent));
     outline-offset: var(--fh-field-etch-offset, 3px);
@@ -5675,6 +5675,22 @@
 
   [data-fh-field-etch="off"] {
     --fh-field-etch-color: transparent;
+  }
+
+  [data-fh-field-bg="none"] {
+    --fh-field-bg-opacity: 0%;
+  }
+
+  [data-fh-field-bg="faint"] {
+    --fh-field-bg-opacity: 30%;
+  }
+
+  [data-fh-field-bg="half"] {
+    --fh-field-bg-opacity: 60%;
+  }
+
+  [data-fh-field-bg="full"] {
+    --fh-field-bg-opacity: 100%;
   }
 
   [data-fh-field-etch="soft"] {

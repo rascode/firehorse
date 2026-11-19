@@ -13,16 +13,18 @@
    *   <form data-fh-field-etch="solid">…</form>     soft · solid · off
    * The ring is the outline, so a focused field trades it for the focus ring.
    *
-   * The ground: every field's background is a configuration, its colour and its opacity, defined at the theme level
-   * and inherited, so a theme or any surface sets them once for every field inside it:
-   *   [data-fh-theme="…"] { --fh-field-bg: …; --fh-field-bg-opacity: 60%; }
+   * The ground: a field has no background by default, only its etch (Rascode, 2026-11-19: "remove the background from
+   * the fields now"). A ground is a setting, its opacity in four steps, on a field or any ancestor:
+   *   <form data-fh-field-bg="half">…</form>     none (the default) · faint 30% · half 60% · full 100%
+   * The colour and an exact opacity are knobs a theme or any surface sets once for every field inside it:
+   *   [data-fh-theme="…"] { --fh-field-bg: …; --fh-field-bg-opacity: 45%; }
    *
    * Size: on the control rail. A field is as tall as a button beside it at every step (data-fh-size).
    * Knobs (all inherited): --fh-field-bg, --fh-field-bg-opacity, --fh-field-bg-hover (the hover mix, 6%),
    * --fh-field-etch-color, --fh-field-etch-style, --fh-field-etch-width, --fh-field-etch-offset.
    */
   :is(.fh-input, .fh-textarea, .fh-select, .fh-input-group, .fh-tags, .fh-entity-picker > .fh-entity, .fh-search) {
-    --_ground: color-mix(in oklab, var(--fh-field-bg, var(--fh-color-field)) var(--fh-field-bg-opacity, 100%), transparent);
+    --_ground: color-mix(in oklab, var(--fh-field-bg, var(--fh-color-field)) var(--fh-field-bg-opacity, 0%), transparent);
     background-color: var(--_ground);
     outline: var(--fh-field-etch-width, var(--fh-border-thin)) var(--fh-field-etch-style, dashed) var(--fh-field-etch-color, color-mix(in oklab, var(--fh-color-etch) 55%, transparent));
     outline-offset: var(--fh-field-etch-offset, 3px);
@@ -45,6 +47,10 @@
   /* The settings. */
   [data-fh-field-etch="solid"] { --fh-field-etch-style: solid; --fh-field-etch-color: color-mix(in oklab, var(--fh-color-etch) 70%, transparent); }
   [data-fh-field-etch="off"] { --fh-field-etch-color: transparent; }
+  [data-fh-field-bg="none"] { --fh-field-bg-opacity: 0%; }
+  [data-fh-field-bg="faint"] { --fh-field-bg-opacity: 30%; }
+  [data-fh-field-bg="half"] { --fh-field-bg-opacity: 60%; }
+  [data-fh-field-bg="full"] { --fh-field-bg-opacity: 100%; }
   [data-fh-field-etch="soft"] { --fh-field-etch-style: dashed; --fh-field-etch-color: color-mix(in oklab, var(--fh-color-etch) 55%, transparent); }
 
   @media (forced-colors: active) {

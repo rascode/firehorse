@@ -9,7 +9,8 @@
  *   <div class="fh-select-wrap"><select class="fh-select">…</select></div>   Select
  *   <input class="fh-input fh-input--quiet">                      Quiet: each control names its own look
  *
- * Looks: the field frame (field-frame.css) by default · fh-input--quiet, fh-textarea--quiet, fh-select--quiet (a
+ * Looks: the field frame (field-frame.css) by default, with no background; a ground is the data-fh-field-bg setting
+ *   (none, faint, half, full) · fh-input--quiet, fh-textarea--quiet, fh-select--quiet (a
  *   faint lift, no frame). States, not variants: :user-invalid or aria-invalid="true" (error), disabled.
  * Size: data-fh-size (xs to xl) on the control or any ancestor; the control rail sets the height, the inset, the
  *   text and the select's chevron, so a field is as tall as a button beside it. There are no size classes.

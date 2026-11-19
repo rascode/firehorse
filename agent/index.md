@@ -80,7 +80,7 @@
 | `EMP` | Empty state & banner | composite | Overlays & feedback | 1 Banner (2) · 2 Empty (1) | [open](https://firehorse.rascode.dev/components/overlays/empty-state-and-banner/) |
 | `AVT` | Avatars | part | Avatars | 1 Shapes (5) · 2 Presence (5) · 3 Lines (3) · 4 Generated (8) · 5 Groups (6) · 6 Kinds (6) | [open](https://firehorse.rascode.dev/components/avatars/avatars/) |
 | `AUT` | Sign in & sign up | composite | Forms | 1 Layouts (4) · 2 Method (1) | [open](https://firehorse.rascode.dev/forms/sign-in-and-sign-up/) |
-| `FLD` | Fields | part | Fields & choices | 1 Fields (1) · 2 Dictation (2) · 3 Quiet (3) · 4 Password reveal (1) · 6 Controls (10) | [open](https://firehorse.rascode.dev/forms/fields/) |
+| `FLD` | Fields | part | Fields & choices | 1 Fields (1) · 2 Dictation (2) · 3 Quiet (3) · 4 Password reveal (1) · 6 Controls (11) | [open](https://firehorse.rascode.dev/forms/fields/) |
 | `SEG` | Segment switch | part | Fields & choices | 1 Switch (2) · 2 Toggle (3) | [open](https://firehorse.rascode.dev/forms/segment-switch/) |
 | `CHO` | Choices | part | Fields & choices | 1 Choice row (2) | [open](https://firehorse.rascode.dev/forms/choices/) |
 | `UPL` | Upload, range, tags, sheet | part | Fields & choices | — | [open](https://firehorse.rascode.dev/forms/upload-range-tags-sheet/) |
@@ -3555,7 +3555,7 @@ A show and hide toggle inside a password field. Put the input in an fh-input-gro
 
 ### FLD-6 · Controls
 
-The Field part: the text input, the textarea, the select and the input group, each on the control rail, so a field is as tall as a button beside it at every size. Error (aria-invalid="true" or :user-invalid) and disabled are states. Each row runs extra small to extra large.
+The Field part: the text input, the textarea, the select and the input group, each on the control rail, so a field is as tall as a button beside it at every size. Error (aria-invalid="true" or :user-invalid) and disabled are states. A field has no background by default; data-fh-field-bg (none, faint, half, full) on a field or any ancestor gives it one. Each row runs extra small to extra large.
 
 #### FLD-6.1 · Text
 
@@ -3615,6 +3615,12 @@ The Field part: the text input, the textarea, the select and the input group, ea
 
 ```html
 <div class="fh-cluster" style="flex-wrap: nowrap"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-input-group" data-fh="FLD-6.10"><span>https://</span><input class="fh-input" data-fh="FLD" aria-label="Website" placeholder="company.com"></div></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-input-group" data-fh="FLD-6.10"><span>https://</span><input class="fh-input" data-fh="FLD" aria-label="Website" placeholder="company.com"></div></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-input-group" data-fh="FLD-6.10"><span>https://</span><input class="fh-input" data-fh="FLD" aria-label="Website" placeholder="company.com"></div></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-input-group" data-fh="FLD-6.10"><span>https://</span><input class="fh-input" data-fh="FLD" aria-label="Website" placeholder="company.com"></div></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-input-group" data-fh="FLD-6.10"><span>https://</span><input class="fh-input" data-fh="FLD" aria-label="Website" placeholder="company.com"></div></div></div>
+```
+
+#### FLD-6.11 · Text, with a background
+
+```html
+<div class="fh-cluster" style="flex-wrap: nowrap" data-fh-field-bg="half"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><input class="fh-input" aria-label="Email" placeholder="you@company.com" data-fh="FLD-6.11"></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><input class="fh-input" aria-label="Email" placeholder="you@company.com" data-fh="FLD-6.11"></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><input class="fh-input" aria-label="Email" placeholder="you@company.com" data-fh="FLD-6.11"></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><input class="fh-input" aria-label="Email" placeholder="you@company.com" data-fh="FLD-6.11"></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><input class="fh-input" aria-label="Email" placeholder="you@company.com" data-fh="FLD-6.11"></div></div>
 ```
 
 ## SEG · Segment switch
