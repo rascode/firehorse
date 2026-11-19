@@ -85,6 +85,8 @@
   .fh-action--cue {
     display: inline-block; /* running text, so its spaces stay spaces; the arrow sits inline after it */
     inline-size: fit-content;
+    max-inline-size: 100%;
+    white-space: normal;
     padding-block-end: 0;
     border-block-end: 0;
 
