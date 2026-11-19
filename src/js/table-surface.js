@@ -312,7 +312,7 @@ export class TableSurface {
   tiersMarkup(k) {
     const t = this.tiers(k);
     const pick = (name, cur, allow) => `<span class="fh-select-wrap"><select class="fh-select" data-tier="${name}" aria-label="${name === "line" ? "Second line from" : "Badges from"}"><option value="">None</option>${this.fields.filter((f) => f.key !== k && allow(f)).map((f) => `<option value="${esc(f.key)}"${f.key === cur ? " selected" : ""}>${esc(labelOf(f))}</option>`).join("")}</select></span>`;
-    const seg = (name, cur, opts) => `<fieldset class="fh-segmented fh-segmented--sm" data-fh="SEG"><legend class="fh-sr-only">Shown as</legend>${opts.map(([v, l]) => `<label><input type="radio" name="${esc(this.id)}-${k}-${name}" value="${v}" data-tier="${name}"${cur === v ? " checked" : ""}> ${l}</label>`).join("")}</fieldset>`;
+    const seg = (name, cur, opts) => `<fieldset class="fh-segment fh-segment--mode" data-fh-size="sm" data-fh="SEG"><legend class="fh-sr-only">Shown as</legend>${opts.map(([v, l]) => `<label><input type="radio" name="${esc(this.id)}-${k}-${name}" value="${v}" data-tier="${name}"${cur === v ? " checked" : ""}> ${l}</label>`).join("")}</fieldset>`;
     const row = (n, label, what, how) => `<div class="fh-tbl__tier"><span class="fh-tbl__tier-n">Tier ${n}</span><span class="fh-tbl__tier-what">${what}</span><span class="fh-tbl__tier-how">${how ?? `<small class="fh-menu__note">${esc(label)}</small>`}</span></div>`;
     return `<section class="fh-tbl__tiers" aria-label="Tiers"><header class="fh-menu__head"><span class="fh-menu__title">Tiers</span><span class="fh-menu__label">Each from any field</span><small class="fh-menu__hint">Shown its own way</small></header>
       ${row(1, "This field, the title", `<span class="fh-eyebrow-pill" data-tone="accent" data-fh="EYE-5.2"><span class="fh-eyebrow-pill__seg"><strong>${esc(labelOf(this.field(k)))}</strong></span><span class="fh-eyebrow-pill__seg">text</span></span>`)}
@@ -369,7 +369,7 @@ export class TableSurface {
     const tone = esc(this.cfg.tone ?? "accent");
     const all = this.fields.filter((f) => f.key !== this.state.primary && !isParent(f));
     const shown = CARDISH.has(level) && this.state.cardFields ? this.cardColumns().length : all.filter((f) => !this.state.hidden.includes(f.key)).length;
-    const zoom = level === "timeline" ? `<fieldset class="fh-segmented fh-segmented--sm" data-fh="SEG"><legend class="fh-sr-only">Zoom</legend>${OPTIONS.zoom.map(([v, l]) => `<label><input type="radio" name="${esc(this.id)}-zoom-head" value="${v}" data-zoom${options.zoom === v ? " checked" : ""}> ${l}</label>`).join("")}</fieldset><button class="fh-tbl__switch" type="button" data-today>${icon("target")}<span>Today</span></button>` : "";
+    const zoom = level === "timeline" ? `<fieldset class="fh-segment fh-segment--mode" data-fh-size="sm" data-fh="SEG"><legend class="fh-sr-only">Zoom</legend>${OPTIONS.zoom.map(([v, l]) => `<label><input type="radio" name="${esc(this.id)}-zoom-head" value="${v}" data-zoom${options.zoom === v ? " checked" : ""}> ${l}</label>`).join("")}</fieldset><button class="fh-tbl__switch" type="button" data-today>${icon("target")}<span>Today</span></button>` : "";
     return `<header class="fh-tbl__head">
       <span class="fh-icon-tile" data-tone="${tone}" data-fh="CUB">${icon(this.cfg.icon ?? "table-2")}</span>
       <div class="fh-tbl__id">${this.cfg.eyebrow ? `<span class="fh-tbl__eyebrow">${esc(this.cfg.eyebrow)}</span>` : ""}
@@ -790,7 +790,7 @@ export class TableSurface {
   }
   segTile(name) {
     const o = this.state.options;
-    return `<div class="fh-menu__item" role="group" aria-label="${OPTION_NAMES[name]}"><span class="fh-menu__line"><fieldset class="fh-segmented fh-segmented--sm" data-fh="SEG"><legend class="fh-sr-only">${OPTION_NAMES[name]}</legend>${OPTIONS[name].map(([v, l]) => `<label><input type="radio" name="${esc(this.id)}-${name}" value="${v}" data-opt="${name}"${o[name] === v ? " checked" : ""}> ${l}</label>`).join("")}</fieldset></span><span class="fh-menu__name">${OPTION_NAMES[name]}</span></div>`;
+    return `<div class="fh-menu__item" role="group" aria-label="${OPTION_NAMES[name]}"><span class="fh-menu__line"><fieldset class="fh-segment fh-segment--mode" data-fh-size="sm" data-fh="SEG"><legend class="fh-sr-only">${OPTION_NAMES[name]}</legend>${OPTIONS[name].map(([v, l]) => `<label><input type="radio" name="${esc(this.id)}-${name}" value="${v}" data-opt="${name}"${o[name] === v ? " checked" : ""}> ${l}</label>`).join("")}</fieldset></span><span class="fh-menu__name">${OPTION_NAMES[name]}</span></div>`;
   }
   /** A field picker tile: a select of the fields that fit, writing to a state path (group, board, timeline.start…). */
   selectTile(path, name, list, current, { none = "None", note = "" } = {}) {

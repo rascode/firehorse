@@ -46,8 +46,8 @@
         <p class="fh-masthead__caption"><span class="fh-masthead__index">02</span><span class="fh-masthead__title">Business · Acme Supply</span></p>
         <div class="fh-masthead__foot">
           <div class="fh-masthead__tools">
-            <fieldset class="fh-segmented fh-segmented--sm" title="Colour scheme"><legend class="fh-sr-only">Colour scheme</legend><label><input type="radio" name="scheme" value="light" data-scheme-select checked> Light</label><label><input type="radio" name="scheme" value="dark" data-scheme-select> Dark</label><label><input type="radio" name="scheme" value="auto" data-scheme-select> Auto</label></fieldset>
-            <fieldset class="fh-segmented fh-segmented--sm" title="Row spacing"><legend class="fh-sr-only">Row spacing</legend><label><input type="radio" name="rows" value="sm" data-fh-rows-select> S</label><label><input type="radio" name="rows" value="md" data-fh-rows-select checked> M</label><label><input type="radio" name="rows" value="lg" data-fh-rows-select> L</label><label><input type="radio" name="rows" value="xl" data-fh-rows-select> XL</label></fieldset>
+            <fieldset class="fh-segment fh-segment--mode" data-fh-size="sm" title="Colour scheme"><legend class="fh-sr-only">Colour scheme</legend><label><input type="radio" name="scheme" value="light" data-scheme-select checked> Light</label><label><input type="radio" name="scheme" value="dark" data-scheme-select> Dark</label><label><input type="radio" name="scheme" value="auto" data-scheme-select> Auto</label></fieldset>
+            <fieldset class="fh-segment fh-segment--mode" data-fh-size="sm" title="Row spacing"><legend class="fh-sr-only">Row spacing</legend><label><input type="radio" name="rows" value="sm" data-fh-rows-select> S</label><label><input type="radio" name="rows" value="md" data-fh-rows-select checked> M</label><label><input type="radio" name="rows" value="lg" data-fh-rows-select> L</label><label><input type="radio" name="rows" value="xl" data-fh-rows-select> XL</label></fieldset>
           </div>
         </div>
       </header>
@@ -166,8 +166,8 @@
   <header class="fh-section-card__head"><h2 class="fh-section-card__title" id="announce-t"><i class="fh-icon fh-icon--send" aria-hidden="true"></i>Announcement</h2><div class="fh-section-card__tools"><span class="fh-chip" data-tone="fuchsia">Draft</span></div></header>
   <p class="fh-section-card__lede">Tell customers about a change. Pick a channel and an audience, then copy or send.</p>
   <div class="fh-cluster">
-    <fieldset class="fh-segmented fh-segmented--sm"><legend class="fh-sr-only">Channel</legend><label><input type="radio" name="an-ch" checked> Email</label><label><input type="radio" name="an-ch"> Text</label><label><input type="radio" name="an-ch"> Post</label></fieldset>
-    <fieldset class="fh-segmented fh-segmented--sm"><legend class="fh-sr-only">Audience</legend><label><input type="radio" name="an-au" checked> All customers</label><label><input type="radio" name="an-au"> Trade accounts</label></fieldset>
+    <fieldset class="fh-segment fh-segment--mode" data-fh-size="sm"><legend class="fh-sr-only">Channel</legend><label><input type="radio" name="an-ch" checked> Email</label><label><input type="radio" name="an-ch"> Text</label><label><input type="radio" name="an-ch"> Post</label></fieldset>
+    <fieldset class="fh-segment fh-segment--mode" data-fh-size="sm"><legend class="fh-sr-only">Audience</legend><label><input type="radio" name="an-au" checked> All customers</label><label><input type="radio" name="an-au"> Trade accounts</label></fieldset>
   </div>
   <p class="fh-section-card__note">Goes to 214 customers who agreed to email.</p>
   <figure class="fh-code"><figcaption>Email · Holiday hours <button class="fh-button fh-button--ghost" type="button">Copy</button></figcaption><pre><code>Subject: Holiday hours at Acme

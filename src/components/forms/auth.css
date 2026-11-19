@@ -19,7 +19,7 @@
  *   <section class="fh-auth" aria-label="Account">
  *     <div class="fh-auth__art" aria-hidden="true"></div>
  *     <div class="fh-auth__panel">
- *       <fieldset class="fh-segmented fh-auth__switch">
+ *       <fieldset class="fh-segment fh-segment--mode fh-auth__switch">
  *         <legend class="fh-sr-only">Account</legend>
  *         <label><input type="radio" name="auth" value="in" checked> Sign in</label>
  *         <label><input type="radio" name="auth" value="up"> Sign up</label>
@@ -38,7 +38,7 @@
  * password or an emailed link. Anything marked data-fh-method="password"
  * or "link" shows only for that method, the same way data-fh-auth works:
  *
- *   <fieldset class="fh-segmented fh-segmented--sm fh-auth__method" data-fh-auth="in">
+ *   <fieldset class="fh-segment fh-segment--mode fh-auth__method" data-fh-size="sm" data-fh-auth="in">
  *     <legend class="fh-sr-only">Sign in with</legend>
  *     <label><input type="radio" name="method" value="password" checked> Password</label>
  *     <label><input type="radio" name="method" value="link"> Email link</label>
@@ -146,7 +146,7 @@
     inset-block-start: var(--fh-gap-grouped-wide);
     inset-inline-end: var(--fh-gap-grouped-wide);
 
-    & .fh-segmented {
+    & .fh-segment {
       background-color: var(--_auth-glass);
       backdrop-filter: blur(var(--_auth-glass-blur)) saturate(1.2);
     }
@@ -215,19 +215,6 @@
 
   .fh-auth__switch {
     inline-size: 100%;
-  }
-
-  /* The auth switches hold two short labels, so they stay on one row at
-     every width instead of stacking like other segmented controls. */
-  .fh-auth .fh-segmented:is(.fh-auth__switch, .fh-auth__method) {
-    flex-direction: row;
-    border-radius: var(--fh-radius-pill);
-
-    & > label {
-      min-inline-size: 0;
-      padding-inline: var(--fh-inset-tight);
-      border-radius: var(--fh-radius-pill);
-    }
   }
 
   .fh-auth__form {

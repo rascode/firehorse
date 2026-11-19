@@ -1624,7 +1624,7 @@
   }
 
   @container fh-app (inline-size < 48rem) {
-    .fh-env__host, .fh-app__bar-end > .fh-segmented {
+    .fh-env__host, .fh-app__bar-end > .fh-segment {
       display: none;
     }
   }

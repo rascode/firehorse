@@ -335,13 +335,13 @@ export class FirehorseTable {
       <div class="fh-dt__toolbar">
         <h3 class="fh-dt__title">${c.icon ? `<span class="fh-icon-tile" data-tone="${c.tone ?? "accent"}" style="--fh-icon-tile: 1.75rem">${icon(c.icon)}</span>` : ""}${esc(c.title ?? "Records")}</h3>
         <span class="fh-dt__count" data-count aria-live="polite"></span>
-        <fieldset class="fh-segmented fh-segmented--sm fh-dt__views" aria-label="View">
+        <fieldset class="fh-segment fh-dt__views" data-fh-size="sm" aria-label="View">
           ${(c.views ?? ["grid", "gallery", "board"]).map((v) => `<label><input type="radio" name="${id}-view" value="${v}" ${this.state.view === v ? "checked" : ""}> ${icon({ grid: "table-2", gallery: "layout-grid", board: "kanban" }[v])} ${v[0].toUpperCase() + v.slice(1)}</label>`).join("")}
         </fieldset>
         <span class="fh-dt__spacer"></span>
         <label class="fh-search fh-dt__search"><span class="fh-sr-only">Search records</span><input type="search" placeholder="Search" data-search></label>
         <span class="fh-dt__tools">${tool("filter", "Filter", "filter")}${tool("sort", "Sort", "arrow-up-down")}${tool("group", "Group", "rows-3")}${tool("fields", "Fields", "eye-off")}</span>
-        <fieldset class="fh-segmented fh-segmented--sm fh-dt__density" aria-label="Row height">
+        <fieldset class="fh-segment fh-dt__density" data-fh-size="sm" aria-label="Row height">
           ${["compact", "comfortable", "spacious"].map((d) => `<label title="${d[0].toUpperCase() + d.slice(1)}"><input type="radio" name="${id}-density" value="${d}" ${this.state.density === d ? "checked" : ""}> ${{ compact: "S", comfortable: "M", spacious: "L" }[d]}</label>`).join("")}
         </fieldset>
         ${c.action ? `<button class="fh-dt__tool fh-dt__tool--action" type="button" data-action>${icon("plus")}<span>${esc(c.action)}</span></button>` : ""}
@@ -754,7 +754,7 @@ export class FirehorseTable {
       p.innerHTML = `<h3>Filters</h3>${rows || `<p class="fh-muted" style="margin:0">No filters yet. Add one to narrow the records.</p>`}<div class="fh-cluster" style="--fh-gap: var(--fh-space-4)"><button class="fh-button fh-button--etched" type="button" data-part="add">${icon("plus")} Add filter</button>${rows ? `<button class="fh-dt__tool" type="button" data-part="clear">Clear all</button>` : ""}</div>`;
     }
     if (name === "sort") {
-      const rows = this.state.sort.map((s, i) => `<div class="fh-dt__rule" style="grid-template-columns: minmax(0,1fr) auto auto"><select class="fh-select" data-i="${i}" data-part="key">${fieldOpts(s.key)}</select><fieldset class="fh-segmented fh-segmented--sm"><label><input type="radio" name="${this.id}-dir-${i}" value="asc" data-i="${i}" data-part="dir" ${s.dir === "asc" ? "checked" : ""}> A→Z</label><label><input type="radio" name="${this.id}-dir-${i}" value="desc" data-i="${i}" data-part="dir" ${s.dir === "desc" ? "checked" : ""}> Z→A</label></fieldset><button class="fh-close" type="button" data-i="${i}" data-part="remove" aria-label="Remove sort"></button></div>`).join("");
+      const rows = this.state.sort.map((s, i) => `<div class="fh-dt__rule" style="grid-template-columns: minmax(0,1fr) auto auto"><select class="fh-select" data-i="${i}" data-part="key">${fieldOpts(s.key)}</select><fieldset class="fh-segment fh-segment--mode" data-fh-size="sm"><label><input type="radio" name="${this.id}-dir-${i}" value="asc" data-i="${i}" data-part="dir" ${s.dir === "asc" ? "checked" : ""}> A→Z</label><label><input type="radio" name="${this.id}-dir-${i}" value="desc" data-i="${i}" data-part="dir" ${s.dir === "desc" ? "checked" : ""}> Z→A</label></fieldset><button class="fh-close" type="button" data-i="${i}" data-part="remove" aria-label="Remove sort"></button></div>`).join("");
       p.innerHTML = `<h3>Sort</h3>${rows || `<p class="fh-muted" style="margin:0">Click a column header to sort. Shift-click to add a second sort.</p>`}<div><button class="fh-button fh-button--etched" type="button" data-part="add">${icon("plus")} Add sort</button></div>`;
     }
     if (name === "group") {

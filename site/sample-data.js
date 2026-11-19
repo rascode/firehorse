@@ -40,7 +40,7 @@ function ensurePanel() {
         <p><a class="fh-button" href="/pro/">Become a Pro member</a></p>
       </div>
       <div id="fh-sample-body" class="fh-stack fh-stack--md">
-        <fieldset class="fh-segmented" aria-label="How many">
+        <fieldset class="fh-segment fh-segment--mode" aria-label="How many">
           ${COUNTS.map((n, i) => `<label><input type="radio" name="fh-sample-count" value="${n}"${i === 1 ? " checked" : ""}> ${n}</label>`).join("")}
         </fieldset>
         <div class="fh-cluster" style="gap:var(--fh-gap-grouped)">

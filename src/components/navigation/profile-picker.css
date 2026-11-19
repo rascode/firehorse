@@ -24,7 +24,7 @@
    *     <dl class="fh-profile-menu__facts"><div><dt>Member</dt><dd>2019</dd></div> …</dl>
    *     <p class="fh-menu__label">Account</p>
    *     <a href="…"><i class="fh-icon fh-icon--user"></i>Profile<kbd>⌘P</kbd></a> …
-   *     <div class="fh-profile-menu__row"><span>Theme</span><fieldset class="fh-segmented fh-segmented--sm">…</fieldset></div>
+   *     <div class="fh-profile-menu__row"><span>Theme</span><fieldset class="fh-segment fh-segment--mode" data-fh-size="sm">…</fieldset></div>
    *     <hr>
    *     <p class="fh-menu__label">Switch profile</p>
    *     <button role="menuitemradio" aria-checked="true" class="fh-profile-menu__option">
@@ -642,7 +642,7 @@
 
   /* The Theme switch inside the account menu: the new look, not a pill. The cube's corner on each option and
    * the ring's corner on the track; the chosen option is a quiet tint, not a solid fill. */
-  .fh-account-menu .fh-segmented {
+  .fh-account-menu .fh-segment {
     border-radius: calc(var(--fh-tile-cube-radius, var(--fh-radius-sm)) + var(--fh-gap-bound));
 
     & > label { border-radius: var(--fh-tile-cube-radius, var(--fh-radius-sm)); }

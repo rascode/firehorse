@@ -12,7 +12,7 @@
    * The textarea can be a dictation field (fh-field--dictate) to type or talk.
    * Group trailing controls on the right with __actions (the field's
    * Text | Transcribe switch, then the primary button):
-   *   <div class="fh-app-composer__actions"><div class="fh-dictate">…</div><button class="fh-button">…</button></div>
+   *   <div class="fh-app-composer__actions"><div class="fh-segment fh-segment--mode fh-dictate">…</div><button class="fh-button">…</button></div>
    * Frosted like the chrome; grows with its text. Pair it with the
    * dock (ADK) to keep it in reach while the page scrolls. */
   .fh-app-composer {

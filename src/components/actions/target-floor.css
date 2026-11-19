@@ -19,8 +19,7 @@
 @layer fh.components {
   :where(
     .fh-button:not([data-tone]):not([aria-busy="true"]):not(.fh-button--icon.fh-button--pill),
-    .fh-segmented > label,
-    :is(.fh-segment, .fh-dictate) > :is(a, button),
+    .fh-segment > :is(a, button, label),
     .fh-tabs > :is(button, a),
     .fh-menu > :is(a, button, [role^="menuitem"]),
     .fh-menu > .fh-menu__sub > :is(a, button, [role^="menuitem"]),
@@ -36,8 +35,7 @@
 
   :where(
     .fh-button:not([data-tone]):not([aria-busy="true"]):not(.fh-button--icon.fh-button--pill),
-    .fh-segmented > label,
-    :is(.fh-segment, .fh-dictate) > :is(a, button),
+    .fh-segment > :is(a, button, label),
     .fh-tabs > :is(button, a),
     .fh-menu > :is(a, button, [role^="menuitem"]),
     .fh-menu > .fh-menu__sub > :is(a, button, [role^="menuitem"]),
@@ -58,8 +56,7 @@
   @media (pointer: coarse) {
     :where(
       .fh-button:not([data-tone]):not([aria-busy="true"]):not(.fh-button--icon.fh-button--pill),
-      .fh-segmented > label,
-      :is(.fh-segment, .fh-dictate) > :is(a, button),
+      .fh-segment > :is(a, button, label),
       .fh-tabs > :is(button, a),
       .fh-menu > :is(a, button, [role^="menuitem"]),
       .fh-menu > .fh-menu__sub > :is(a, button, [role^="menuitem"]),

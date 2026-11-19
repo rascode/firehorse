@@ -121,7 +121,7 @@ function setTheme(name, { target = document.documentElement, key = target === do
   addEventListener("load", syncThemes, { once: true });
 }
 
-/* Row spacing select: <fieldset class="fh-segmented"> radios, or a select,
+/* Row spacing select: <fieldset class="fh-segment fh-segment--mode"> radios, or a select,
  * with data-fh-rows-select and value sm · md · lg · xl. Sets data-fh-rows
  * on <html> (or data-fh-rows-target) and remembers it in
  * localStorage["fh-rows"]. Fires fh:rows. Firehorse.setRows("lg"). */

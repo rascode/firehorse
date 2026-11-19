@@ -1172,9 +1172,6 @@ body::before {
 .site-pricing__head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--fh-space-7); }
 .site-pricing__head > .fh-stack { max-inline-size: 40rem; }
 .site-pricing__billing { flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: var(--fh-space-5); }
-/* Two short options always fit on one row, even where fh-segmented would stack. */
-.site-pricing__billing .fh-segmented { display: inline-flex; flex-direction: row; flex-wrap: nowrap; inline-size: auto; border-radius: var(--fh-radius-pill); }
-.site-pricing__billing .fh-segmented > label { border-radius: var(--fh-radius-pill); }
 .site-pricing:has(input[name="billing"][value="annual"]:checked) [data-price-monthly],
 .site-pricing:has(input[name="billing"][value="monthly"]:checked) [data-price-annual] { display: none; }
 .site-pricing__tiers { grid-template-columns: minmax(0, 1fr); }

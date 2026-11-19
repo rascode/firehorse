@@ -85,7 +85,7 @@
 | `AVT` | Avatars | part | Avatars | 1 Shapes (5) · 2 Presence (5) · 3 Lines (3) · 4 Generated (8) · 5 Groups (6) · 6 Kinds (6) | [open](https://firehorse.rascode.dev/components/avatars/avatars/) |
 | `AUT` | Sign in & sign up | composite | Forms | 1 Layouts (4) · 2 Method (1) | [open](https://firehorse.rascode.dev/forms/sign-in-and-sign-up/) |
 | `FLD` | Fields | part | Fields & choices | 1 Fields (1) · 2 Dictation (2) · 3 Quiet (3) · 4 Password reveal (1) · 6 Controls (11) | [open](https://firehorse.rascode.dev/forms/fields/) |
-| `SEG` | Segment switch | part | Fields & choices | 1 Switch (2) · 2 Toggle (3) | [open](https://firehorse.rascode.dev/forms/segment-switch/) |
+| `SEG` | Segment switch | part | Fields & choices | 1 Switch (3) · 2 Toggle (5) | [open](https://firehorse.rascode.dev/forms/segment-switch/) |
 | `CHO` | Choices | part | Fields & choices | 1 Choice row (2) | [open](https://firehorse.rascode.dev/forms/choices/) |
 | `UPL` | Upload, range, tags, sheet | part | Fields & choices | — | [open](https://firehorse.rascode.dev/forms/upload-range-tags-sheet/) |
 | `TAG` | Tag field | part | Fields & choices | 1 Field (1) · 2 Inline (4) | [open](https://firehorse.rascode.dev/forms/tag-field/) |
@@ -371,7 +371,7 @@ The smallest hit area on a fine pointer is --fh-target-floor (1rem), in both dir
 
 Layer: token.
 
-Classes: `fh-target-floor` `fh-stack` `fh-stack--lg` `fh-check` `fh-cluster` `fh-stack--2xs` `fh-label` `fh-button` `fh-button--icon` `fh-icon` `fh-button--pill` `fh-chip` `fh-chip--sm` `fh-chip__remove` `fh-switch` `fh-segmented` `fh-segmented--sm` `fh-sr-only` `fh-segment` `fh-stack--sm` `fh-tabs` `fh-tabs--sub` `fh-menu` `fh-entity` `fh-sidenav` `fh-sidebar__item` `fh-masthead` `fh-crumbs` `fh-crumbs__list` `fh-crumb` `fh-crumb--area` `fh-crumb__button` `fh-crumb__name` `fh-account-menu` `fh-account-menu--static` `fh-account-menu__stage` `fh-account-menu__panel` `fh-account-row` `fh-cube` `fh-cube--icon` `fh-account-row__label` `fh-account-row__value` `fh-account-row__go`
+Classes: `fh-target-floor` `fh-stack` `fh-stack--lg` `fh-check` `fh-cluster` `fh-stack--2xs` `fh-label` `fh-button` `fh-button--icon` `fh-icon` `fh-button--pill` `fh-chip` `fh-chip--sm` `fh-chip__remove` `fh-switch` `fh-segment` `fh-segment--mode` `fh-sr-only` `fh-stack--sm` `fh-tabs` `fh-tabs--sub` `fh-menu` `fh-entity` `fh-sidenav` `fh-sidebar__item` `fh-masthead` `fh-crumbs` `fh-crumbs__list` `fh-crumb` `fh-crumb--area` `fh-crumb__button` `fh-crumb__name` `fh-account-menu` `fh-account-menu--static` `fh-account-menu__stage` `fh-account-menu__panel` `fh-account-row` `fh-cube` `fh-cube--icon` `fh-account-row__label` `fh-account-row__value` `fh-account-row__go`
 
 Markup: see [components.md](components.md) or copy from https://firehorse.rascode.dev/foundations/target-floor/.
 
@@ -820,7 +820,7 @@ The head of a page or app. The header is a glass panel with a large caption: num
 
 Layer: composite. Slots: `mark` `eyebrow` `media` `title` `body` `items` `label` `meta` `link` `chips` `value` `summary` `actions` `name`.
 
-Classes: `fh-masthead` `fh-masthead--bar` `fh-avatar` `fh-avatar--circle` `fh-masthead__mark` `fh-masthead__caption` `fh-masthead__index` `fh-masthead__title` `fh-masthead__foot` `fh-masthead__meta` `fh-masthead__tools` `fh-segmented` `fh-segmented--sm` `fh-sr-only` `fh-chip` `fh-button` `fh-masthead--split` `fh-masthead--lockup` `fh-eyebrow-pill` `fh-masthead__above` `fh-badge` `fh-badge--dot` `fh-badge--live` `fh-eyebrow-pill__seg` `fh-masthead__wordmark` `fh-masthead__bar` `fh-masthead__etch` `fh-masthead__headline` `fh-masthead__top` `fh-masthead__turn` `fh-rotator` `fh-rotator--walk` `fh-masthead__below` `fh-subtitle-1` `fh-masthead--app` `fh-masthead__lead` `fh-cube` `fh-cube--icon` `fh-icon` `fh-masthead__crumb` `fh-masthead__summary` `fh-stack` `fh-stack--lg` `fh-cluster` `fh-sidebar` `fh-sidebar__head` `fh-app__brand` `fh-sidebar__toggle` `fh-summary-chip` `fh-summary-chip__label` `fh-summary-chip__value` `fh-num` `fh-summary-chip__short` `fh-summary-chip__bar` `fh-working` `fh-working__mark` `fh-working__what` `fh-button--icon` `fh-button--pill` `fh-profile` `fh-profile--compact` `fh-menu` `fh-kv` `fh-kv--single` `fh-menu__foot` `fh-link` `fh-profile-menu` `fh-profile-menu__card` `fh-profile-menu__id` `fh-backdrop` `fh-stack--md` `fh-body-sm` `fh-muted` `fh-stack--sm` `fh-masthead--app-inline` `fh-masthead--app-tiles` `fh-masthead--app-crumbs` `fh-crumbs` `fh-crumbs__list` `fh-crumb` `fh-crumb--area` `fh-crumb__button` `fh-crumb__name` `fh-crumb__caret` `fh-menu--rich` `fh-crumb-menu` `fh-crumb-menu__search` `fh-crumb-menu__list` `fh-menu__label` `fh-crumb-menu__row` `fh-crumb__mark` `fh-crumb-menu__status` `fh-crumb--record` `fh-crumb__sep` `fh-crumb__initial` `fh-crumb__meta` `fh-crumbs__sheet`
+Classes: `fh-masthead` `fh-masthead--bar` `fh-avatar` `fh-avatar--circle` `fh-masthead__mark` `fh-masthead__caption` `fh-masthead__index` `fh-masthead__title` `fh-masthead__foot` `fh-masthead__meta` `fh-masthead__tools` `fh-segment` `fh-segment--mode` `fh-sr-only` `fh-chip` `fh-button` `fh-masthead--split` `fh-masthead--lockup` `fh-eyebrow-pill` `fh-masthead__above` `fh-badge` `fh-badge--dot` `fh-badge--live` `fh-eyebrow-pill__seg` `fh-masthead__wordmark` `fh-masthead__bar` `fh-masthead__etch` `fh-masthead__headline` `fh-masthead__top` `fh-masthead__turn` `fh-rotator` `fh-rotator--walk` `fh-masthead__below` `fh-subtitle-1` `fh-masthead--app` `fh-masthead__lead` `fh-cube` `fh-cube--icon` `fh-icon` `fh-masthead__crumb` `fh-masthead__summary` `fh-stack` `fh-stack--lg` `fh-cluster` `fh-sidebar` `fh-sidebar__head` `fh-app__brand` `fh-sidebar__toggle` `fh-summary-chip` `fh-summary-chip__label` `fh-summary-chip__value` `fh-num` `fh-summary-chip__short` `fh-summary-chip__bar` `fh-working` `fh-working__mark` `fh-working__what` `fh-button--icon` `fh-button--pill` `fh-profile` `fh-profile--compact` `fh-menu` `fh-kv` `fh-kv--single` `fh-menu__foot` `fh-link` `fh-profile-menu` `fh-profile-menu__card` `fh-profile-menu__id` `fh-backdrop` `fh-stack--md` `fh-body-sm` `fh-muted` `fh-stack--sm` `fh-masthead--app-inline` `fh-masthead--app-tiles` `fh-masthead--app-crumbs` `fh-crumbs` `fh-crumbs__list` `fh-crumb` `fh-crumb--area` `fh-crumb__button` `fh-crumb__name` `fh-crumb__caret` `fh-menu--rich` `fh-crumb-menu` `fh-crumb-menu__search` `fh-crumb-menu__list` `fh-menu__label` `fh-crumb-menu__row` `fh-crumb__mark` `fh-crumb-menu__status` `fh-crumb--record` `fh-crumb__sep` `fh-crumb__initial` `fh-crumb__meta` `fh-crumbs__sheet`
 
 ### MST-1 · Header
 
@@ -833,7 +833,7 @@ Classes: `fh-masthead` `fh-masthead--bar` `fh-avatar` `fh-avatar--circle` `fh-ma
   <div class="fh-masthead__foot">
     <p class="fh-masthead__meta" data-fh-slot="meta">7 businesses</p>
     <div class="fh-masthead__tools">
-      <fieldset class="fh-segmented fh-segmented--sm" data-fh="TBL-4.1" data-fh-slot="body"><legend class="fh-sr-only">Row spacing</legend><label><input type="radio" name="mst-rows" value="sm" data-fh-rows-select> S</label><label><input type="radio" name="mst-rows" value="md" data-fh-rows-select checked> M</label><label><input type="radio" name="mst-rows" value="lg" data-fh-rows-select> L</label><label><input type="radio" name="mst-rows" value="xl" data-fh-rows-select> XL</label></fieldset>
+      <fieldset class="fh-segment fh-segment--mode" data-fh-size="sm" data-fh="TBL-4.1" data-fh-slot="body"><legend class="fh-sr-only">Row spacing</legend><label><input type="radio" name="mst-rows" value="sm" data-fh-rows-select> S</label><label><input type="radio" name="mst-rows" value="md" data-fh-rows-select checked> M</label><label><input type="radio" name="mst-rows" value="lg" data-fh-rows-select> L</label><label><input type="radio" name="mst-rows" value="xl" data-fh-rows-select> XL</label></fieldset>
     </div>
   </div>
 </header>
@@ -3378,7 +3378,7 @@ Four layouts, all container-sized. Split puts the art beside the form and moves 
 
 Layer: composite. Slots: `media` `fields` `meta` `body` `actions` `links` `link`.
 
-Classes: `fh-auth` `fh-auth__art` `fh-auth__panel` `fh-auth__brand` `fh-icon` `fh-segmented` `fh-auth__switch` `fh-sr-only` `fh-auth__head` `fh-auth__form` `fh-field` `fh-input` `fh-input-group` `fh-input-reveal` `fh-auth__row` `fh-check` `fh-button` `fh-divider` `fh-auth__social` `fh-button--etched` `fh-field__hint` `fh-auth__foot` `fh-auth--card` `fh-auth--plain` `fh-auth--glass` `fh-auth__corner` `fh-segmented--sm` `fh-auth__logo` `fh-auth__method` `fh-auth__forgot` `fh-auth__rules`
+Classes: `fh-auth` `fh-auth__art` `fh-auth__panel` `fh-auth__brand` `fh-icon` `fh-segment` `fh-segment--mode` `fh-auth__switch` `fh-sr-only` `fh-auth__head` `fh-auth__form` `fh-field` `fh-input` `fh-input-group` `fh-input-reveal` `fh-auth__row` `fh-check` `fh-button` `fh-divider` `fh-auth__social` `fh-button--etched` `fh-field__hint` `fh-auth__foot` `fh-auth--card` `fh-auth--plain` `fh-auth--glass` `fh-auth__corner` `fh-auth__logo` `fh-auth__method` `fh-auth__forgot` `fh-auth__rules`
 
 ### AUT-1 · Layouts
 
@@ -3389,7 +3389,7 @@ Classes: `fh-auth` `fh-auth__art` `fh-auth__panel` `fh-auth__brand` `fh-icon` `f
   <div class="fh-auth__art" aria-hidden="true" data-fh-slot="media"></div>
   <div class="fh-auth__panel">
     <p class="fh-auth__brand" data-fh-slot="media"><i class="fh-icon fh-icon--shield-check" aria-hidden="true"></i><b>Northwind Studio</b></p>
-    <fieldset class="fh-segmented fh-auth__switch" data-fh="SEG" data-fh-slot="fields">
+    <fieldset class="fh-segment fh-segment--mode fh-auth__switch" data-fh="SEG" data-fh-slot="fields">
       <legend class="fh-sr-only">Account</legend>
       <label><input type="radio" name="auth-split" id="auth-split-in" value="in" checked> Sign in</label>
       <label><input type="radio" name="auth-split" id="auth-split-up" value="up"> Sign up</label>
@@ -3436,7 +3436,7 @@ Classes: `fh-auth` `fh-auth__art` `fh-auth__panel` `fh-auth__brand` `fh-icon` `f
   <div class="fh-auth__art" aria-hidden="true" data-fh-slot="media"></div>
   <div class="fh-auth__panel">
     <p class="fh-auth__brand" data-fh-slot="media"><i class="fh-icon fh-icon--shield-check" aria-hidden="true"></i><b>Northwind Studio</b></p>
-    <fieldset class="fh-segmented fh-auth__switch" data-fh="SEG" data-fh-slot="fields">
+    <fieldset class="fh-segment fh-segment--mode fh-auth__switch" data-fh="SEG" data-fh-slot="fields">
       <legend class="fh-sr-only">Account</legend>
       <label><input type="radio" name="auth-card" id="auth-card-in" value="in" checked> Sign in</label>
       <label><input type="radio" name="auth-card" id="auth-card-up" value="up"> Sign up</label>
@@ -3482,7 +3482,7 @@ Classes: `fh-auth` `fh-auth__art` `fh-auth__panel` `fh-auth__brand` `fh-icon` `f
 <section class="fh-auth fh-auth--plain" data-tone="sky" aria-label="Sign in or create an account" data-fh="AUT-1.3">
   <div class="fh-auth__panel">
     <p class="fh-auth__brand" data-fh-slot="media"><i class="fh-icon fh-icon--shield-check" aria-hidden="true"></i><b>Northwind Studio</b></p>
-    <fieldset class="fh-segmented fh-auth__switch" data-fh="SEG" data-fh-slot="fields">
+    <fieldset class="fh-segment fh-segment--mode fh-auth__switch" data-fh="SEG" data-fh-slot="fields">
       <legend class="fh-sr-only">Account</legend>
       <label><input type="radio" name="auth-plain" id="auth-plain-in" value="in" checked> Sign in</label>
       <label><input type="radio" name="auth-plain" id="auth-plain-up" value="up"> Sign up</label>
@@ -3528,11 +3528,11 @@ Classes: `fh-auth` `fh-auth__art` `fh-auth__panel` `fh-auth__brand` `fh-icon` `f
 <section class="fh-auth fh-auth--glass" data-tone="orange" aria-label="Sign in or create an account" data-fh="AUT-1.4">
   <div class="fh-auth__art" aria-hidden="true" data-fh-slot="media"></div>
   <div class="fh-auth__corner">
-    <fieldset class="fh-segmented fh-segmented--sm" data-fh="SEG" data-fh-slot="fields"><legend class="fh-sr-only">Colour scheme</legend><label><input type="radio" name="auth-glass-scheme" value="light" checked> Light</label><label><input type="radio" name="auth-glass-scheme" value="dark"> Dark</label></fieldset>
+    <fieldset class="fh-segment fh-segment--mode" data-fh-size="sm" data-fh="SEG" data-fh-slot="fields"><legend class="fh-sr-only">Colour scheme</legend><label><input type="radio" name="auth-glass-scheme" value="light" checked> Light</label><label><input type="radio" name="auth-glass-scheme" value="dark"> Dark</label></fieldset>
   </div>
   <div class="fh-auth__panel">
     <p class="fh-auth__brand"><span class="fh-auth__logo" style="--fh-auth-logo: none" aria-hidden="true" data-fh-slot="media"></span><b>Northwind Studio</b></p>
-    <fieldset class="fh-segmented fh-auth__switch" data-fh="SEG" data-fh-slot="fields">
+    <fieldset class="fh-segment fh-segment--mode fh-auth__switch" data-fh="SEG" data-fh-slot="fields">
       <legend class="fh-sr-only">Account</legend>
       <label><input type="radio" name="auth-glass" id="auth-glass-in" value="in" checked> Sign in</label>
       <label><input type="radio" name="auth-glass" id="auth-glass-up" value="up"> Sign up</label>
@@ -3570,7 +3570,7 @@ Classes: `fh-auth` `fh-auth__art` `fh-auth__panel` `fh-auth__brand` `fh-icon` `f
   <div class="fh-auth__art" aria-hidden="true" data-fh-slot="media"></div>
   <div class="fh-auth__panel">
     <p class="fh-auth__brand" data-fh-slot="media"><i class="fh-icon fh-icon--shield-check" aria-hidden="true"></i><b>Northwind</b> Admin</p>
-    <fieldset class="fh-segmented fh-auth__switch" data-fh="SEG" data-fh-slot="fields">
+    <fieldset class="fh-segment fh-segment--mode fh-auth__switch" data-fh="SEG" data-fh-slot="fields">
       <legend class="fh-sr-only">Account</legend>
       <label><input type="radio" name="auth-method-mode" id="auth-method-in" value="in" checked> Sign in</label>
       <label><input type="radio" name="auth-method-mode" id="auth-method-up" value="up"> Create account</label>
@@ -3581,7 +3581,7 @@ Classes: `fh-auth` `fh-auth__art` `fh-auth__panel` `fh-auth__brand` `fh-icon` `f
       <p data-fh-auth="in">Sign in to pick up where you left off.</p>
       <p data-fh-auth="up">We email you a link to verify your address.</p>
     </header>
-    <fieldset class="fh-segmented fh-segmented--sm fh-auth__method" data-fh-auth="in" data-fh="SEG" data-fh-slot="fields">
+    <fieldset class="fh-segment fh-segment--mode fh-auth__method" data-fh-size="sm" data-fh-auth="in" data-fh="SEG" data-fh-slot="fields">
       <legend class="fh-sr-only">Sign in with</legend>
       <label><input type="radio" name="auth-method-how" value="password" checked> Password</label>
       <label><input type="radio" name="auth-method-how" value="link"> Email link</label>
@@ -3807,32 +3807,30 @@ The Field part: the text input, the textarea, the select and the input group, ea
 
 ## SEG · Segment switch
 
-One etched pill of choices, or a toggle between two states. The switch is links or buttons with one current, and its entity chips match it. Every variant sets its text at one size; add fh-segment--lg to any of them for a step up; the rolling toggle is a single solid pill whose word rolls to the other state; the mode toggle fills the pressed button, as in the dictation field's Text | Transcribe, with or without an icon before each label.
+One etched pill of choices, or a toggle between states. The switch is links, buttons or real radios with one current, tinted; its entity chips match it. The rolling toggle is one solid pill whose word rolls; the mode toggle fills the pressed one, with buttons, icons or radios, and stacks only when told to. On the control rail: as tall as a button or a field beside it. It never wraps or stacks on its own; it scrolls inside itself. Neutral. Each row runs extra small to extra large.
 
 Layer: part.
 
-Classes: `fh-segment` `fh-segment--entities` `fh-segment--roll` `fh-segment__roll` `fh-segment--mode` `fh-icon`
+Classes: `fh-cluster` `fh-segment` `fh-segment--entities` `fh-sr-only` `fh-segment--roll` `fh-segment__roll` `fh-segment--mode` `fh-icon` `fh-segment--stack`
 
 ### SEG-1 · Switch
 
 #### SEG-1.1 · Switch
 
 ```html
-<nav class="fh-segment" aria-label="Segment" data-fh="SEG-1.1">
-  <a href="#c-segment" aria-current="true">All <b>9</b></a>
-  <a href="#c-segment" data-tone="amber">Business <b>5</b></a>
-  <a href="#c-segment" data-tone="sky">Personal <b>4</b></a>
-</nav>
+<div class="fh-cluster"><span data-fh-size="xs"><nav class="fh-segment" data-fh="SEG-1.1" aria-label="Segment"><a href="#c-segment" aria-current="true">All <b>9</b></a><a href="#c-segment" data-tone="amber">Business <b>5</b></a><a href="#c-segment" data-tone="sky">Personal <b>4</b></a></nav></span><span data-fh-size="sm"><nav class="fh-segment" data-fh="SEG-1.1" aria-label="Segment"><a href="#c-segment" aria-current="true">All <b>9</b></a><a href="#c-segment" data-tone="amber">Business <b>5</b></a><a href="#c-segment" data-tone="sky">Personal <b>4</b></a></nav></span><span data-fh-size="md"><nav class="fh-segment" data-fh="SEG-1.1" aria-label="Segment"><a href="#c-segment" aria-current="true">All <b>9</b></a><a href="#c-segment" data-tone="amber">Business <b>5</b></a><a href="#c-segment" data-tone="sky">Personal <b>4</b></a></nav></span><span data-fh-size="lg"><nav class="fh-segment" data-fh="SEG-1.1" aria-label="Segment"><a href="#c-segment" aria-current="true">All <b>9</b></a><a href="#c-segment" data-tone="amber">Business <b>5</b></a><a href="#c-segment" data-tone="sky">Personal <b>4</b></a></nav></span><span data-fh-size="xl"><nav class="fh-segment" data-fh="SEG-1.1" aria-label="Segment"><a href="#c-segment" aria-current="true">All <b>9</b></a><a href="#c-segment" data-tone="amber">Business <b>5</b></a><a href="#c-segment" data-tone="sky">Personal <b>4</b></a></nav></span></div>
 ```
 
 #### SEG-1.2 · Entities
 
 ```html
-<nav class="fh-segment fh-segment--entities" aria-label="Business" data-fh="SEG-1.2">
-  <a href="#c-segment" aria-current="true">All businesses</a>
-  <a href="#c-segment" data-tone="orange">Rascode</a>
-  <a href="#c-segment" data-tone="violet">Lymynal</a>
-</nav>
+<div class="fh-cluster"><span data-fh-size="xs"><nav class="fh-segment fh-segment--entities" data-fh="SEG-1.2" aria-label="Business"><a href="#c-segment" aria-current="true">All</a><a href="#c-segment" data-tone="orange">Rascode</a><a href="#c-segment" data-tone="violet">Lymynal</a></nav></span><span data-fh-size="sm"><nav class="fh-segment fh-segment--entities" data-fh="SEG-1.2" aria-label="Business"><a href="#c-segment" aria-current="true">All</a><a href="#c-segment" data-tone="orange">Rascode</a><a href="#c-segment" data-tone="violet">Lymynal</a></nav></span><span data-fh-size="md"><nav class="fh-segment fh-segment--entities" data-fh="SEG-1.2" aria-label="Business"><a href="#c-segment" aria-current="true">All</a><a href="#c-segment" data-tone="orange">Rascode</a><a href="#c-segment" data-tone="violet">Lymynal</a></nav></span><span data-fh-size="lg"><nav class="fh-segment fh-segment--entities" data-fh="SEG-1.2" aria-label="Business"><a href="#c-segment" aria-current="true">All</a><a href="#c-segment" data-tone="orange">Rascode</a><a href="#c-segment" data-tone="violet">Lymynal</a></nav></span><span data-fh-size="xl"><nav class="fh-segment fh-segment--entities" data-fh="SEG-1.2" aria-label="Business"><a href="#c-segment" aria-current="true">All</a><a href="#c-segment" data-tone="orange">Rascode</a><a href="#c-segment" data-tone="violet">Lymynal</a></nav></span></div>
+```
+
+#### SEG-1.3 · Switch, radios
+
+```html
+<div class="fh-cluster"><span data-fh-size="xs"><fieldset class="fh-segment" data-fh="SEG-1.3"><legend class="fh-sr-only">Rows</legend><label><input type="radio" name="seg-rows-xs" value="compact" checked> Compact</label><label><input type="radio" name="seg-rows-xs" value="regular"> Regular</label></fieldset></span><span data-fh-size="sm"><fieldset class="fh-segment" data-fh="SEG-1.3"><legend class="fh-sr-only">Rows</legend><label><input type="radio" name="seg-rows-sm" value="compact" checked> Compact</label><label><input type="radio" name="seg-rows-sm" value="regular"> Regular</label></fieldset></span><span data-fh-size="md"><fieldset class="fh-segment" data-fh="SEG-1.3"><legend class="fh-sr-only">Rows</legend><label><input type="radio" name="seg-rows-md" value="compact" checked> Compact</label><label><input type="radio" name="seg-rows-md" value="regular"> Regular</label></fieldset></span><span data-fh-size="lg"><fieldset class="fh-segment" data-fh="SEG-1.3"><legend class="fh-sr-only">Rows</legend><label><input type="radio" name="seg-rows-lg" value="compact" checked> Compact</label><label><input type="radio" name="seg-rows-lg" value="regular"> Regular</label></fieldset></span><span data-fh-size="xl"><fieldset class="fh-segment" data-fh="SEG-1.3"><legend class="fh-sr-only">Rows</legend><label><input type="radio" name="seg-rows-xl" value="compact" checked> Compact</label><label><input type="radio" name="seg-rows-xl" value="regular"> Regular</label></fieldset></span></div>
 ```
 
 ### SEG-2 · Toggle
@@ -3840,30 +3838,36 @@ Classes: `fh-segment` `fh-segment--entities` `fh-segment--roll` `fh-segment__rol
 #### SEG-2.1 · Rolling toggle
 
 ```html
-<button class="fh-segment fh-segment--roll" type="button" aria-pressed="false" aria-label="Dark mode" onclick="this.setAttribute('aria-pressed', String(this.getAttribute('aria-pressed') !== 'true'))" data-fh="SEG-2.1"><span class="fh-segment__roll" aria-hidden="true"><span>Light</span><span>Dark</span></span></button>
+<div class="fh-cluster"><span data-fh-size="xs"><button class="fh-segment fh-segment--roll" data-fh="SEG-2.1" type="button" aria-pressed="false" aria-label="Dark mode" onclick="this.setAttribute('aria-pressed', String(this.getAttribute('aria-pressed') !== 'true'))"><span class="fh-segment__roll" aria-hidden="true"><span>Light</span><span>Dark</span></span></button></span><span data-fh-size="sm"><button class="fh-segment fh-segment--roll" data-fh="SEG-2.1" type="button" aria-pressed="false" aria-label="Dark mode" onclick="this.setAttribute('aria-pressed', String(this.getAttribute('aria-pressed') !== 'true'))"><span class="fh-segment__roll" aria-hidden="true"><span>Light</span><span>Dark</span></span></button></span><span data-fh-size="md"><button class="fh-segment fh-segment--roll" data-fh="SEG-2.1" type="button" aria-pressed="false" aria-label="Dark mode" onclick="this.setAttribute('aria-pressed', String(this.getAttribute('aria-pressed') !== 'true'))"><span class="fh-segment__roll" aria-hidden="true"><span>Light</span><span>Dark</span></span></button></span><span data-fh-size="lg"><button class="fh-segment fh-segment--roll" data-fh="SEG-2.1" type="button" aria-pressed="false" aria-label="Dark mode" onclick="this.setAttribute('aria-pressed', String(this.getAttribute('aria-pressed') !== 'true'))"><span class="fh-segment__roll" aria-hidden="true"><span>Light</span><span>Dark</span></span></button></span><span data-fh-size="xl"><button class="fh-segment fh-segment--roll" data-fh="SEG-2.1" type="button" aria-pressed="false" aria-label="Dark mode" onclick="this.setAttribute('aria-pressed', String(this.getAttribute('aria-pressed') !== 'true'))"><span class="fh-segment__roll" aria-hidden="true"><span>Light</span><span>Dark</span></span></button></span></div>
 ```
 
 #### SEG-2.2 · Mode toggle
 
 ```html
-<div class="fh-segment fh-segment--mode" role="group" aria-label="Input" onclick="const b = event.target.closest('button'); if (b) for (const x of this.querySelectorAll('button')) x.setAttribute('aria-pressed', String(x === b))" data-fh="SEG-2.2">
-  <button type="button" aria-pressed="true">Text</button>
-  <button type="button" aria-pressed="false">Transcribe</button>
-</div>
+<div class="fh-cluster"><span data-fh-size="xs"><div class="fh-segment fh-segment--mode" data-fh="SEG-2.2" role="group" aria-label="Input" onclick="const b = event.target.closest('button'); if (b) for (const x of this.querySelectorAll('button')) x.setAttribute('aria-pressed', String(x === b))"><button type="button" aria-pressed="true">Text</button><button type="button" aria-pressed="false">Transcribe</button></div></span><span data-fh-size="sm"><div class="fh-segment fh-segment--mode" data-fh="SEG-2.2" role="group" aria-label="Input" onclick="const b = event.target.closest('button'); if (b) for (const x of this.querySelectorAll('button')) x.setAttribute('aria-pressed', String(x === b))"><button type="button" aria-pressed="true">Text</button><button type="button" aria-pressed="false">Transcribe</button></div></span><span data-fh-size="md"><div class="fh-segment fh-segment--mode" data-fh="SEG-2.2" role="group" aria-label="Input" onclick="const b = event.target.closest('button'); if (b) for (const x of this.querySelectorAll('button')) x.setAttribute('aria-pressed', String(x === b))"><button type="button" aria-pressed="true">Text</button><button type="button" aria-pressed="false">Transcribe</button></div></span><span data-fh-size="lg"><div class="fh-segment fh-segment--mode" data-fh="SEG-2.2" role="group" aria-label="Input" onclick="const b = event.target.closest('button'); if (b) for (const x of this.querySelectorAll('button')) x.setAttribute('aria-pressed', String(x === b))"><button type="button" aria-pressed="true">Text</button><button type="button" aria-pressed="false">Transcribe</button></div></span><span data-fh-size="xl"><div class="fh-segment fh-segment--mode" data-fh="SEG-2.2" role="group" aria-label="Input" onclick="const b = event.target.closest('button'); if (b) for (const x of this.querySelectorAll('button')) x.setAttribute('aria-pressed', String(x === b))"><button type="button" aria-pressed="true">Text</button><button type="button" aria-pressed="false">Transcribe</button></div></span></div>
 ```
 
 #### SEG-2.3 · Mode toggle, icons
 
 ```html
-<div class="fh-segment fh-segment--mode" role="group" aria-label="Input" onclick="const b = event.target.closest('button'); if (b) for (const x of this.querySelectorAll('button')) x.setAttribute('aria-pressed', String(x === b))" data-fh="SEG-2.3">
-  <button type="button" aria-pressed="true"><i class="fh-icon fh-icon--keyboard" aria-hidden="true"></i>Text</button>
-  <button type="button" aria-pressed="false"><i class="fh-icon fh-icon--mic" aria-hidden="true"></i>Transcribe</button>
-</div>
+<div class="fh-cluster"><span data-fh-size="xs"><div class="fh-segment fh-segment--mode" data-fh="SEG-2.3" role="group" aria-label="Input" onclick="const b = event.target.closest('button'); if (b) for (const x of this.querySelectorAll('button')) x.setAttribute('aria-pressed', String(x === b))"><button type="button" aria-pressed="true"><i class="fh-icon fh-icon--keyboard" aria-hidden="true"></i>Text</button><button type="button" aria-pressed="false"><i class="fh-icon fh-icon--mic" aria-hidden="true"></i>Transcribe</button></div></span><span data-fh-size="sm"><div class="fh-segment fh-segment--mode" data-fh="SEG-2.3" role="group" aria-label="Input" onclick="const b = event.target.closest('button'); if (b) for (const x of this.querySelectorAll('button')) x.setAttribute('aria-pressed', String(x === b))"><button type="button" aria-pressed="true"><i class="fh-icon fh-icon--keyboard" aria-hidden="true"></i>Text</button><button type="button" aria-pressed="false"><i class="fh-icon fh-icon--mic" aria-hidden="true"></i>Transcribe</button></div></span><span data-fh-size="md"><div class="fh-segment fh-segment--mode" data-fh="SEG-2.3" role="group" aria-label="Input" onclick="const b = event.target.closest('button'); if (b) for (const x of this.querySelectorAll('button')) x.setAttribute('aria-pressed', String(x === b))"><button type="button" aria-pressed="true"><i class="fh-icon fh-icon--keyboard" aria-hidden="true"></i>Text</button><button type="button" aria-pressed="false"><i class="fh-icon fh-icon--mic" aria-hidden="true"></i>Transcribe</button></div></span><span data-fh-size="lg"><div class="fh-segment fh-segment--mode" data-fh="SEG-2.3" role="group" aria-label="Input" onclick="const b = event.target.closest('button'); if (b) for (const x of this.querySelectorAll('button')) x.setAttribute('aria-pressed', String(x === b))"><button type="button" aria-pressed="true"><i class="fh-icon fh-icon--keyboard" aria-hidden="true"></i>Text</button><button type="button" aria-pressed="false"><i class="fh-icon fh-icon--mic" aria-hidden="true"></i>Transcribe</button></div></span><span data-fh-size="xl"><div class="fh-segment fh-segment--mode" data-fh="SEG-2.3" role="group" aria-label="Input" onclick="const b = event.target.closest('button'); if (b) for (const x of this.querySelectorAll('button')) x.setAttribute('aria-pressed', String(x === b))"><button type="button" aria-pressed="true"><i class="fh-icon fh-icon--keyboard" aria-hidden="true"></i>Text</button><button type="button" aria-pressed="false"><i class="fh-icon fh-icon--mic" aria-hidden="true"></i>Transcribe</button></div></span></div>
+```
+
+#### SEG-2.4 · Mode toggle, radios
+
+```html
+<div class="fh-cluster"><span data-fh-size="xs"><fieldset class="fh-segment fh-segment--mode" data-fh="SEG-2.4"><legend class="fh-sr-only">Reach by</legend><label><input type="radio" name="seg-reach-xs" value="email" checked> Email</label><label><input type="radio" name="seg-reach-xs" value="call"> Call</label><label><input type="radio" name="seg-reach-xs" value="text"> Text</label></fieldset></span><span data-fh-size="sm"><fieldset class="fh-segment fh-segment--mode" data-fh="SEG-2.4"><legend class="fh-sr-only">Reach by</legend><label><input type="radio" name="seg-reach-sm" value="email" checked> Email</label><label><input type="radio" name="seg-reach-sm" value="call"> Call</label><label><input type="radio" name="seg-reach-sm" value="text"> Text</label></fieldset></span><span data-fh-size="md"><fieldset class="fh-segment fh-segment--mode" data-fh="SEG-2.4"><legend class="fh-sr-only">Reach by</legend><label><input type="radio" name="seg-reach-md" value="email" checked> Email</label><label><input type="radio" name="seg-reach-md" value="call"> Call</label><label><input type="radio" name="seg-reach-md" value="text"> Text</label></fieldset></span><span data-fh-size="lg"><fieldset class="fh-segment fh-segment--mode" data-fh="SEG-2.4"><legend class="fh-sr-only">Reach by</legend><label><input type="radio" name="seg-reach-lg" value="email" checked> Email</label><label><input type="radio" name="seg-reach-lg" value="call"> Call</label><label><input type="radio" name="seg-reach-lg" value="text"> Text</label></fieldset></span><span data-fh-size="xl"><fieldset class="fh-segment fh-segment--mode" data-fh="SEG-2.4"><legend class="fh-sr-only">Reach by</legend><label><input type="radio" name="seg-reach-xl" value="email" checked> Email</label><label><input type="radio" name="seg-reach-xl" value="call"> Call</label><label><input type="radio" name="seg-reach-xl" value="text"> Text</label></fieldset></span></div>
+```
+
+#### SEG-2.5 · Mode toggle, stacked
+
+```html
+<div class="fh-cluster"><span data-fh-size="xs"><fieldset class="fh-segment fh-segment--mode fh-segment--stack" data-fh="SEG-2.5"><legend class="fh-sr-only">Plan</legend><label><input type="radio" name="seg-plan-xs" value="month" checked> Monthly</label><label><input type="radio" name="seg-plan-xs" value="year"> Annual</label></fieldset></span><span data-fh-size="sm"><fieldset class="fh-segment fh-segment--mode fh-segment--stack" data-fh="SEG-2.5"><legend class="fh-sr-only">Plan</legend><label><input type="radio" name="seg-plan-sm" value="month" checked> Monthly</label><label><input type="radio" name="seg-plan-sm" value="year"> Annual</label></fieldset></span><span data-fh-size="md"><fieldset class="fh-segment fh-segment--mode fh-segment--stack" data-fh="SEG-2.5"><legend class="fh-sr-only">Plan</legend><label><input type="radio" name="seg-plan-md" value="month" checked> Monthly</label><label><input type="radio" name="seg-plan-md" value="year"> Annual</label></fieldset></span><span data-fh-size="lg"><fieldset class="fh-segment fh-segment--mode fh-segment--stack" data-fh="SEG-2.5"><legend class="fh-sr-only">Plan</legend><label><input type="radio" name="seg-plan-lg" value="month" checked> Monthly</label><label><input type="radio" name="seg-plan-lg" value="year"> Annual</label></fieldset></span><span data-fh-size="xl"><fieldset class="fh-segment fh-segment--mode fh-segment--stack" data-fh="SEG-2.5"><legend class="fh-sr-only">Plan</legend><label><input type="radio" name="seg-plan-xl" value="month" checked> Monthly</label><label><input type="radio" name="seg-plan-xl" value="year"> Annual</label></fieldset></span></div>
 ```
 
 ## CHO · Choices
 
-Real radios and checkboxes under the styling, so they submit with the form and work with the keyboard. The segmented switch stays a row in a phone-width slot; add fh-segmented--stack to stack its options.
+Real radios and checkboxes under the styling, so they submit with the form and work with the keyboard. The radio switch is the Segment switch (SEG-1.3, SEG-2.4).
 
 Layer: part.
 
@@ -3986,7 +3990,7 @@ Static markup, or table.js from the same fields and rows the datatable takes (fi
 
 Layer: composite. Slots: `body` `date` `link` `fields` `value` `actions` `chips` `hint`.
 
-Classes: `fh-table-wrap` `fh-table` `fh-table--reflow` `fh-num` `fh-badge` `fh-badge--label` `fh-table__th` `fh-roll` `fh-colmenu__button` `fh-value` `fh-value--mono` `fh-value--ref` `fh-ref` `fh-ref__label` `fh-value--avatar-name` `fh-avatar` `fh-avatar--circle` `fh-value__name` `fh-value--dot` `fh-badge--dot` `fh-value--date-relative` `fh-value__sub` `fh-value--amount` `fh-value--tabular` `fh-sr-only` `fh-table__head` `fh-h5` `fh-chip` `fh-record-table` `fh-record-table--read` `fh-value--line` `fh-value--copyable` `fh-badge--key` `fh-value__action` `fh-icon` `fh-value--plain` `fh-value--unit` `fh-value--chip` `fh-chip--tone` `fh-chip--sm` `fh-record-table--fields` `fh-value--input` `fh-value--field` `fh-input` `fh-value--email-input` `fh-value--segmented` `fh-segment` `fh-segment--mode` `fh-value--switch` `fh-check` `fh-switch` `fh-record-table__full` `fh-value--textarea` `fh-textarea` `fh-record-table--mixed` `fh-value--full` `fh-entity` `fh-entity__who` `fh-value--amount-code` `fh-value--file-row` `fh-files` `fh-value--prose` `fh-record-table--review` `fh-action` `fh-record-table__edit` `fh-value--email` `fh-link` `fh-record-table--stacked` `fh-value--date` `fh-value--chips-inline` `fh-chips` `fh-segmented` `fh-segmented--sm` `fh-tbl`
+Classes: `fh-table-wrap` `fh-table` `fh-table--reflow` `fh-num` `fh-badge` `fh-badge--label` `fh-table__th` `fh-roll` `fh-colmenu__button` `fh-value` `fh-value--mono` `fh-value--ref` `fh-ref` `fh-ref__label` `fh-value--avatar-name` `fh-avatar` `fh-avatar--circle` `fh-value__name` `fh-value--dot` `fh-badge--dot` `fh-value--date-relative` `fh-value__sub` `fh-value--amount` `fh-value--tabular` `fh-sr-only` `fh-table__head` `fh-h5` `fh-chip` `fh-record-table` `fh-record-table--read` `fh-value--line` `fh-value--copyable` `fh-badge--key` `fh-value__action` `fh-icon` `fh-value--plain` `fh-value--unit` `fh-value--chip` `fh-chip--tone` `fh-chip--sm` `fh-record-table--fields` `fh-value--input` `fh-value--field` `fh-input` `fh-value--email-input` `fh-value--segmented` `fh-segment` `fh-segment--mode` `fh-value--switch` `fh-check` `fh-switch` `fh-record-table__full` `fh-value--textarea` `fh-textarea` `fh-record-table--mixed` `fh-value--full` `fh-entity` `fh-entity__who` `fh-value--amount-code` `fh-value--file-row` `fh-files` `fh-value--prose` `fh-record-table--review` `fh-action` `fh-record-table__edit` `fh-value--email` `fh-link` `fh-record-table--stacked` `fh-value--date` `fh-value--chips-inline` `fh-chips` `fh-tbl`
 
 ### TBL-1 · Table
 
@@ -4080,7 +4084,7 @@ One record as a table turned on its side: a row per field, the label on the left
 #### TBL-4.1 · Row spacing
 
 ```html
-<fieldset class="fh-segmented fh-segmented--sm" data-fh-was="KVL-2.1" data-fh="TBL-4.1">
+<fieldset class="fh-segment fh-segment--mode" data-fh-size="sm" data-fh-was="KVL-2.1" data-fh="TBL-4.1">
   <legend class="fh-sr-only">Row spacing</legend>
   <label><input type="radio" name="rt-rows" value="sm" data-fh-rows-select> S</label>
   <label><input type="radio" name="rt-rows" value="md" data-fh-rows-select checked> M</label>

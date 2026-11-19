@@ -212,7 +212,7 @@ table.addEventListener(<span class="v">"fh:row-open"</span>, (e) =&gt; drawer.sh
     </tbody>
   </table>
 </div>
-<fieldset class="fh-segmented fh-segmented--sm" data-fh-id="TBL-4.1" data-fh-name="Row spacing" data-fh-was="KVL-2.1">
+<fieldset class="fh-segment fh-segment--mode" data-fh-size="sm" data-fh-id="TBL-4.1" data-fh-name="Row spacing" data-fh-was="KVL-2.1">
   <legend class="fh-sr-only">Row spacing</legend>
   <label><input type="radio" name="rt-rows" value="sm" data-fh-rows-select> S</label>
   <label><input type="radio" name="rt-rows" value="md" data-fh-rows-select checked> M</label>
@@ -521,7 +521,7 @@ table.addEventListener(<span class="v">"fh:row-open"</span>, (e) =&gt; drawer.sh
 <div class="fh-stack" data-fh-id="VAL-1.5" data-fh-name="Segmented">
   <div class="fh-value fh-value--segmented" data-mode="read"><div class="fh-segment fh-segment--mode" role="group" aria-label="Billing" data-fh="SEG-2"><button type="button" aria-pressed="false" disabled>Monthly</button><button type="button" aria-pressed="false" disabled>Quarterly</button><button type="button" aria-pressed="true" disabled>Annual</button></div></div>
   <div class="fh-value fh-value--segmented" data-mode="edit"><div class="fh-segment fh-segment--mode" role="group" aria-label="Billing" onclick="const b = event.target.closest('button'); if (b && !b.disabled) for (const x of this.querySelectorAll('button')) x.setAttribute('aria-pressed', String(x === b))" data-fh="SEG-2"><button type="button" aria-pressed="false">Monthly</button><button type="button" aria-pressed="false">Quarterly</button><button type="button" aria-pressed="true">Annual</button></div></div>
-  <div class="fh-value fh-value--segmented fh-value--lg" data-mode="edit"><div class="fh-segment fh-segment--mode fh-segment--lg" role="group" aria-label="Billing" onclick="const b = event.target.closest('button'); if (b && !b.disabled) for (const x of this.querySelectorAll('button')) x.setAttribute('aria-pressed', String(x === b))" data-fh="SEG-2"><button type="button" aria-pressed="false">Monthly</button><button type="button" aria-pressed="false">Quarterly</button><button type="button" aria-pressed="true">Annual</button></div></div>
+  <div class="fh-value fh-value--segmented fh-value--lg" data-mode="edit"><div class="fh-segment fh-segment--mode" data-fh-size="lg" role="group" aria-label="Billing" onclick="const b = event.target.closest('button'); if (b && !b.disabled) for (const x of this.querySelectorAll('button')) x.setAttribute('aria-pressed', String(x === b))" data-fh="SEG-2"><button type="button" aria-pressed="false">Monthly</button><button type="button" aria-pressed="false">Quarterly</button><button type="button" aria-pressed="true">Annual</button></div></div>
 </div>
 <div class="fh-cluster" data-fh-id="VAL-1.6" data-fh-name="Select with search">
   <span class="fh-value fh-value--select-search" data-mode="read"><span class="fh-chip fh-chip--sm" data-tone="teal" data-fh="CHP">Healthcare</span></span>
@@ -1225,7 +1225,7 @@ Austin, TX 78701</textarea></div>
         <div><dt><i class="fh-icon fh-icon--activity" aria-hidden="true"></i>Stage</dt><dd><div class="fh-select-wrap"><select class="fh-select" data-r-edit="stage" aria-label="Stage"></select></div></dd></div>
         <div><dt><i class="fh-icon fh-icon--calendar" aria-hidden="true"></i>Next step</dt><dd><input class="fh-input" type="date" data-r-edit="next" aria-label="Next step date"></dd></div>
         <div><dt><i class="fh-icon fh-icon--toggle-right" aria-hidden="true"></i>Signed</dt><dd><label class="fh-check"><input class="fh-switch" type="checkbox" role="switch" data-r-edit="signed"> <span>Contract signed</span></label></dd></div>
-        <div><dt><i class="fh-icon fh-icon--star" aria-hidden="true"></i>Priority</dt><dd><fieldset class="fh-segmented fh-segmented--sm" aria-label="Priority" data-r-edit="priority">
+        <div><dt><i class="fh-icon fh-icon--star" aria-hidden="true"></i>Priority</dt><dd><fieldset class="fh-segment fh-segment--mode" data-fh-size="sm" aria-label="Priority" data-r-edit="priority">
           <label><input type="radio" name="r-priority" value="1"> 1</label><label><input type="radio" name="r-priority" value="2"> 2</label><label><input type="radio" name="r-priority" value="3"> 3</label><label><input type="radio" name="r-priority" value="4"> 4</label><label><input type="radio" name="r-priority" value="5"> 5</label></fieldset></dd></div>
       </dl>
     </section>
