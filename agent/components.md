@@ -586,7 +586,7 @@ The head of a page or app. The header is a glass panel with a large caption: num
   <p class="fh-masthead__caption"><span class="fh-masthead__index">05</span><span class="fh-masthead__title" data-fh-slot="title">Today is <small>Nov-05-26</small></span></p>
   <div class="fh-masthead__tools">
     <span class="fh-chip" data-tone="lime" data-fh="CHP" data-fh-slot="chips">Local</span>
-    <span class="fh-avatar fh-avatar--circle fh-avatar--sm" data-tone="sky" data-fh="AVT" data-fh-slot="media">HJ</span>
+    <span class="fh-avatar fh-avatar--circle" data-fh-size="sm" data-tone="sky" data-fh="AVT" data-fh-slot="media">HJ</span>
   </div>
 </header>
 
@@ -2184,63 +2184,63 @@ Shapes, sizes and presence, rings and halos, generated avatars, kinds (shape by 
 
 ```html
 <!-- AVT-1.1 · Shapes › Rounded rect -->
-<figure><span class="fh-avatar fh-avatar--2xl" data-face data-fh="AVT-1.1"><img src="img/avatars/ava.webp" alt="Ava"></span><figcaption>Rounded rect</figcaption></figure>
+<figure><span class="fh-avatar fh-avatar--profile" data-face data-fh="AVT-1.1"><img src="img/avatars/ava.webp" alt="Ava"></span><figcaption>Rounded rect</figcaption></figure>
 
 <!-- AVT-1.2 · Shapes › Circle -->
-<figure><span class="fh-avatar fh-avatar--2xl fh-avatar--circle" data-face data-fh="AVT-1.2"><img src="img/avatars/mateo.webp" alt="Mateo"></span><figcaption>Circle</figcaption></figure>
+<figure><span class="fh-avatar fh-avatar--profile fh-avatar--circle" data-face data-fh="AVT-1.2"><img src="img/avatars/mateo.webp" alt="Mateo"></span><figcaption>Circle</figcaption></figure>
 
 <!-- AVT-1.3 · Shapes › Oval -->
-<figure><span class="fh-avatar fh-avatar--2xl fh-avatar--oval" data-face data-fh="AVT-1.3"><img src="img/avatars/eleanor.webp" alt="Eleanor"></span><figcaption>Oval</figcaption></figure>
+<figure><span class="fh-avatar fh-avatar--profile fh-avatar--oval" data-face data-fh="AVT-1.3"><img src="img/avatars/eleanor.webp" alt="Eleanor"></span><figcaption>Oval</figcaption></figure>
 
 <!-- AVT-1.4 · Shapes › Squircle -->
-<figure><span class="fh-avatar fh-avatar--2xl fh-avatar--squircle" data-face data-fh="AVT-1.4"><img src="img/avatars/ray.webp" alt="Ray"></span><figcaption>Squircle</figcaption></figure>
+<figure><span class="fh-avatar fh-avatar--profile fh-avatar--squircle" data-face data-fh="AVT-1.4"><img src="img/avatars/ray.webp" alt="Ray"></span><figcaption>Squircle</figcaption></figure>
 
 <!-- AVT-1.5 · Shapes › Square -->
-<figure><span class="fh-avatar fh-avatar--2xl fh-avatar--square" data-face data-fh="AVT-1.5"><img src="img/avatars/isla.webp" alt="Isla"></span><figcaption>Square</figcaption></figure>
+<figure><span class="fh-avatar fh-avatar--profile fh-avatar--square" data-face data-fh="AVT-1.5"><img src="img/avatars/isla.webp" alt="Isla"></span><figcaption>Square</figcaption></figure>
 
 <!-- AVT-6.1 · Kinds › Kinds · light -->
 <div class="fh-stack">
   <div class="fh-cluster" style="--fh-gap: var(--fh-space-4); --fh-align: center" role="group" aria-label="People are circles.">
     <code>person</code>
-    <span class="fh-avatar fh-avatar--xs" data-kind="person" data-face data-fh="AVT-6.1"><img src="img/avatars/ava.webp" alt="Ava Mendes"></span>
-    <span class="fh-avatar fh-avatar--sm" data-kind="person" data-face data-fh="AVT-6.1"><img src="img/avatars/ava.webp" alt="Ava Mendes"></span>
+    <span class="fh-avatar" data-fh-size="xs" data-kind="person" data-face data-fh="AVT-6.1"><img src="img/avatars/ava.webp" alt="Ava Mendes"></span>
+    <span class="fh-avatar" data-fh-size="sm" data-kind="person" data-face data-fh="AVT-6.1"><img src="img/avatars/ava.webp" alt="Ava Mendes"></span>
     <span class="fh-avatar" data-kind="person" data-face data-fh="AVT-6.1"><img src="img/avatars/ava.webp" alt="Ava Mendes"></span>
-    <span class="fh-avatar fh-avatar--lg" data-kind="person" data-face data-fh="AVT-6.1"><img src="img/avatars/ava.webp" alt="Ava Mendes"></span>
-    <span class="fh-avatar fh-avatar--xl" data-kind="person" data-face data-fh="AVT-6.1"><img src="img/avatars/ava.webp" alt="Ava Mendes"></span>
-    <span class="fh-avatar fh-avatar--2xl" data-kind="person" data-face data-fh="AVT-6.1"><img src="img/avatars/ava.webp" alt="Ava Mendes"></span>
+    <span class="fh-avatar" data-fh-size="lg" data-kind="person" data-face data-fh="AVT-6.1"><img src="img/avatars/ava.webp" alt="Ava Mendes"></span>
+    <span class="fh-avatar" data-fh-size="xl" data-kind="person" data-face data-fh="AVT-6.1"><img src="img/avatars/ava.webp" alt="Ava Mendes"></span>
+    <span class="fh-avatar fh-avatar--profile" data-kind="person" data-face data-fh="AVT-6.1"><img src="img/avatars/ava.webp" alt="Ava Mendes"></span>
     <span class="fh-avatars" role="group" aria-label="Mateo Ruiz, Eleanor Park, Ray Okafor and 2 more" data-fh="AVT-6.1"><span class="fh-avatar" data-kind="person" data-face data-fh="AVT"><img src="img/avatars/mateo.webp" alt="Mateo Ruiz"></span><span class="fh-avatar" data-kind="person" data-face data-fh="AVT"><img src="img/avatars/eleanor.webp" alt="Eleanor Park"></span><span class="fh-avatar" data-kind="person" data-face data-fh="AVT"><img src="img/avatars/ray.webp" alt="Ray Okafor"></span><span class="fh-avatar fh-avatars__more" data-kind="person" aria-hidden="true" data-fh="AVT">+2</span></span>
     <button class="fh-avatar fh-avatar--add" data-kind="person" type="button" aria-label="Add a person" data-fh="AVT-6.1"><i class="fh-icon fh-icon--plus" aria-hidden="true"></i></button>
   </div>
   <div class="fh-cluster" style="--fh-gap: var(--fh-space-4); --fh-align: center" role="group" aria-label="Orgs are rounded squares.">
     <code>org</code>
-    <span class="fh-avatar fh-avatar--xs" data-kind="org" role="img" aria-label="Northwind Studio" data-fh="AVT-6.1">NS</span>
-    <span class="fh-avatar fh-avatar--sm" data-kind="org" role="img" aria-label="Northwind Studio" data-fh="AVT-6.1">NS</span>
+    <span class="fh-avatar" data-fh-size="xs" data-kind="org" role="img" aria-label="Northwind Studio" data-fh="AVT-6.1">NS</span>
+    <span class="fh-avatar" data-fh-size="sm" data-kind="org" role="img" aria-label="Northwind Studio" data-fh="AVT-6.1">NS</span>
     <span class="fh-avatar" data-kind="org" role="img" aria-label="Northwind Studio" data-fh="AVT-6.1">NS</span>
-    <span class="fh-avatar fh-avatar--lg" data-kind="org" role="img" aria-label="Northwind Studio" data-fh="AVT-6.1">NS</span>
-    <span class="fh-avatar fh-avatar--xl" data-kind="org" role="img" aria-label="Northwind Studio" data-fh="AVT-6.1">NS</span>
-    <span class="fh-avatar fh-avatar--2xl" data-kind="org" role="img" aria-label="Northwind Studio" data-fh="AVT-6.1">NS</span>
+    <span class="fh-avatar" data-fh-size="lg" data-kind="org" role="img" aria-label="Northwind Studio" data-fh="AVT-6.1">NS</span>
+    <span class="fh-avatar" data-fh-size="xl" data-kind="org" role="img" aria-label="Northwind Studio" data-fh="AVT-6.1">NS</span>
+    <span class="fh-avatar fh-avatar--profile" data-kind="org" role="img" aria-label="Northwind Studio" data-fh="AVT-6.1">NS</span>
     <span class="fh-avatars" role="group" aria-label="Northwind Studio, Halcyon Health, Juniper Labs and 2 more" data-fh="AVT-6.1"><span class="fh-avatar" data-kind="org" role="img" aria-label="Northwind Studio" data-fh="AVT">NS</span><span class="fh-avatar" data-kind="org" role="img" aria-label="Halcyon Health" data-fh="AVT">HH</span><span class="fh-avatar" data-kind="org" role="img" aria-label="Juniper Labs" data-fh="AVT">JL</span><span class="fh-avatar fh-avatars__more" data-kind="org" aria-hidden="true" data-fh="AVT">+2</span></span>
     <button class="fh-avatar fh-avatar--add" data-kind="org" type="button" aria-label="Add an org" data-fh="AVT-6.1"><i class="fh-icon fh-icon--plus" aria-hidden="true"></i></button>
   </div>
   <div class="fh-cluster" style="--fh-gap: var(--fh-space-4); --fh-align: center" role="group" aria-label="Agents are rounded squares.">
     <code>agent</code>
-    <span class="fh-avatar fh-avatar--xs" data-kind="agent" data-face data-fh="AVT-6.1"><img src="img/avatars/reginald.webp" alt="Reginald, support agent"></span>
-    <span class="fh-avatar fh-avatar--sm" data-kind="agent" data-face data-fh="AVT-6.1"><img src="img/avatars/reginald.webp" alt="Reginald, support agent"></span>
+    <span class="fh-avatar" data-fh-size="xs" data-kind="agent" data-face data-fh="AVT-6.1"><img src="img/avatars/reginald.webp" alt="Reginald, support agent"></span>
+    <span class="fh-avatar" data-fh-size="sm" data-kind="agent" data-face data-fh="AVT-6.1"><img src="img/avatars/reginald.webp" alt="Reginald, support agent"></span>
     <span class="fh-avatar" data-kind="agent" data-face data-fh="AVT-6.1"><img src="img/avatars/reginald.webp" alt="Reginald, support agent"></span>
-    <span class="fh-avatar fh-avatar--lg" data-kind="agent" data-face data-fh="AVT-6.1"><img src="img/avatars/reginald.webp" alt="Reginald, support agent"></span>
-    <span class="fh-avatar fh-avatar--xl" data-kind="agent" data-face data-fh="AVT-6.1"><img src="img/avatars/reginald.webp" alt="Reginald, support agent"></span>
-    <span class="fh-avatar fh-avatar--2xl" data-kind="agent" data-face data-fh="AVT-6.1"><img src="img/avatars/reginald.webp" alt="Reginald, support agent"></span>
+    <span class="fh-avatar" data-fh-size="lg" data-kind="agent" data-face data-fh="AVT-6.1"><img src="img/avatars/reginald.webp" alt="Reginald, support agent"></span>
+    <span class="fh-avatar" data-fh-size="xl" data-kind="agent" data-face data-fh="AVT-6.1"><img src="img/avatars/reginald.webp" alt="Reginald, support agent"></span>
+    <span class="fh-avatar fh-avatar--profile" data-kind="agent" data-face data-fh="AVT-6.1"><img src="img/avatars/reginald.webp" alt="Reginald, support agent"></span>
     <span class="fh-avatars" role="group" aria-label="Reginald, Scout, Ledger and 2 more" data-fh="AVT-6.1"><span class="fh-avatar" data-kind="agent" data-face data-fh="AVT"><img src="img/avatars/reginald.webp" alt="Reginald"></span><span class="fh-avatar" data-kind="agent" role="img" aria-label="Scout" data-fh="AVT">SC</span><span class="fh-avatar" data-kind="agent" role="img" aria-label="Ledger" data-fh="AVT">LD</span><span class="fh-avatar fh-avatars__more" data-kind="agent" aria-hidden="true" data-fh="AVT">+2</span></span>
     <button class="fh-avatar fh-avatar--add" data-kind="agent" type="button" aria-label="Add an agent" data-fh="AVT-6.1"><i class="fh-icon fh-icon--plus" aria-hidden="true"></i></button>
   </div>
   <div class="fh-cluster" style="--fh-gap: var(--fh-space-4); --fh-align: center" role="group" aria-label="Records are rounded squares.">
     <code>record</code>
-    <span class="fh-avatar fh-avatar--xs" data-kind="record" role="img" aria-label="Goal GL-014" data-fh="AVT-6.1">GL</span>
-    <span class="fh-avatar fh-avatar--sm" data-kind="record" role="img" aria-label="Goal GL-014" data-fh="AVT-6.1">GL</span>
+    <span class="fh-avatar" data-fh-size="xs" data-kind="record" role="img" aria-label="Goal GL-014" data-fh="AVT-6.1">GL</span>
+    <span class="fh-avatar" data-fh-size="sm" data-kind="record" role="img" aria-label="Goal GL-014" data-fh="AVT-6.1">GL</span>
     <span class="fh-avatar" data-kind="record" role="img" aria-label="Goal GL-014" data-fh="AVT-6.1">GL</span>
-    <span class="fh-avatar fh-avatar--lg" data-kind="record" role="img" aria-label="Goal GL-014" data-fh="AVT-6.1">GL</span>
-    <span class="fh-avatar fh-avatar--xl" data-kind="record" role="img" aria-label="Goal GL-014" data-fh="AVT-6.1">GL</span>
-    <span class="fh-avatar fh-avatar--2xl" data-kind="record" role="img" aria-label="Goal GL-014" data-fh="AVT-6.1">GL</span>
+    <span class="fh-avatar" data-fh-size="lg" data-kind="record" role="img" aria-label="Goal GL-014" data-fh="AVT-6.1">GL</span>
+    <span class="fh-avatar" data-fh-size="xl" data-kind="record" role="img" aria-label="Goal GL-014" data-fh="AVT-6.1">GL</span>
+    <span class="fh-avatar fh-avatar--profile" data-kind="record" role="img" aria-label="Goal GL-014" data-fh="AVT-6.1">GL</span>
     <span class="fh-avatars" role="group" aria-label="Goal GL-014, Goal GL-015, Goal GL-016 and 1 more" data-fh="AVT-6.1"><span class="fh-avatar" data-kind="record" role="img" aria-label="Goal GL-014" data-fh="AVT">GL</span><span class="fh-avatar" data-kind="record" role="img" aria-label="Goal GL-015" data-fh="AVT">GL</span><span class="fh-avatar" data-kind="record" role="img" aria-label="Goal GL-016" data-fh="AVT">GL</span><span class="fh-avatar fh-avatars__more" data-kind="record" aria-hidden="true" data-fh="AVT">+1</span></span>
     <button class="fh-avatar fh-avatar--add" data-kind="record" type="button" aria-label="Add a record" data-fh="AVT-6.1"><i class="fh-icon fh-icon--plus" aria-hidden="true"></i></button>
   </div>
@@ -2250,45 +2250,45 @@ Shapes, sizes and presence, rings and halos, generated avatars, kinds (shape by 
 <div class="fh-stack">
   <div class="fh-cluster" style="--fh-gap: var(--fh-space-4); --fh-align: center" role="group" aria-label="People are circles.">
     <code>person</code>
-    <span class="fh-avatar fh-avatar--xs" data-kind="person" data-face data-fh="AVT-6.2"><img src="img/avatars/ava.webp" alt="Ava Mendes"></span>
-    <span class="fh-avatar fh-avatar--sm" data-kind="person" data-face data-fh="AVT-6.2"><img src="img/avatars/ava.webp" alt="Ava Mendes"></span>
+    <span class="fh-avatar" data-fh-size="xs" data-kind="person" data-face data-fh="AVT-6.2"><img src="img/avatars/ava.webp" alt="Ava Mendes"></span>
+    <span class="fh-avatar" data-fh-size="sm" data-kind="person" data-face data-fh="AVT-6.2"><img src="img/avatars/ava.webp" alt="Ava Mendes"></span>
     <span class="fh-avatar" data-kind="person" data-face data-fh="AVT-6.2"><img src="img/avatars/ava.webp" alt="Ava Mendes"></span>
-    <span class="fh-avatar fh-avatar--lg" data-kind="person" data-face data-fh="AVT-6.2"><img src="img/avatars/ava.webp" alt="Ava Mendes"></span>
-    <span class="fh-avatar fh-avatar--xl" data-kind="person" data-face data-fh="AVT-6.2"><img src="img/avatars/ava.webp" alt="Ava Mendes"></span>
-    <span class="fh-avatar fh-avatar--2xl" data-kind="person" data-face data-fh="AVT-6.2"><img src="img/avatars/ava.webp" alt="Ava Mendes"></span>
+    <span class="fh-avatar" data-fh-size="lg" data-kind="person" data-face data-fh="AVT-6.2"><img src="img/avatars/ava.webp" alt="Ava Mendes"></span>
+    <span class="fh-avatar" data-fh-size="xl" data-kind="person" data-face data-fh="AVT-6.2"><img src="img/avatars/ava.webp" alt="Ava Mendes"></span>
+    <span class="fh-avatar fh-avatar--profile" data-kind="person" data-face data-fh="AVT-6.2"><img src="img/avatars/ava.webp" alt="Ava Mendes"></span>
     <span class="fh-avatars" role="group" aria-label="Mateo Ruiz, Eleanor Park, Ray Okafor and 2 more" data-fh="AVT-6.2"><span class="fh-avatar" data-kind="person" data-face data-fh="AVT"><img src="img/avatars/mateo.webp" alt="Mateo Ruiz"></span><span class="fh-avatar" data-kind="person" data-face data-fh="AVT"><img src="img/avatars/eleanor.webp" alt="Eleanor Park"></span><span class="fh-avatar" data-kind="person" data-face data-fh="AVT"><img src="img/avatars/ray.webp" alt="Ray Okafor"></span><span class="fh-avatar fh-avatars__more" data-kind="person" aria-hidden="true" data-fh="AVT">+2</span></span>
     <button class="fh-avatar fh-avatar--add" data-kind="person" type="button" aria-label="Add a person" data-fh="AVT-6.2"><i class="fh-icon fh-icon--plus" aria-hidden="true"></i></button>
   </div>
   <div class="fh-cluster" style="--fh-gap: var(--fh-space-4); --fh-align: center" role="group" aria-label="Orgs are rounded squares.">
     <code>org</code>
-    <span class="fh-avatar fh-avatar--xs" data-kind="org" role="img" aria-label="Northwind Studio" data-fh="AVT-6.2">NS</span>
-    <span class="fh-avatar fh-avatar--sm" data-kind="org" role="img" aria-label="Northwind Studio" data-fh="AVT-6.2">NS</span>
+    <span class="fh-avatar" data-fh-size="xs" data-kind="org" role="img" aria-label="Northwind Studio" data-fh="AVT-6.2">NS</span>
+    <span class="fh-avatar" data-fh-size="sm" data-kind="org" role="img" aria-label="Northwind Studio" data-fh="AVT-6.2">NS</span>
     <span class="fh-avatar" data-kind="org" role="img" aria-label="Northwind Studio" data-fh="AVT-6.2">NS</span>
-    <span class="fh-avatar fh-avatar--lg" data-kind="org" role="img" aria-label="Northwind Studio" data-fh="AVT-6.2">NS</span>
-    <span class="fh-avatar fh-avatar--xl" data-kind="org" role="img" aria-label="Northwind Studio" data-fh="AVT-6.2">NS</span>
-    <span class="fh-avatar fh-avatar--2xl" data-kind="org" role="img" aria-label="Northwind Studio" data-fh="AVT-6.2">NS</span>
+    <span class="fh-avatar" data-fh-size="lg" data-kind="org" role="img" aria-label="Northwind Studio" data-fh="AVT-6.2">NS</span>
+    <span class="fh-avatar" data-fh-size="xl" data-kind="org" role="img" aria-label="Northwind Studio" data-fh="AVT-6.2">NS</span>
+    <span class="fh-avatar fh-avatar--profile" data-kind="org" role="img" aria-label="Northwind Studio" data-fh="AVT-6.2">NS</span>
     <span class="fh-avatars" role="group" aria-label="Northwind Studio, Halcyon Health, Juniper Labs and 2 more" data-fh="AVT-6.2"><span class="fh-avatar" data-kind="org" role="img" aria-label="Northwind Studio" data-fh="AVT">NS</span><span class="fh-avatar" data-kind="org" role="img" aria-label="Halcyon Health" data-fh="AVT">HH</span><span class="fh-avatar" data-kind="org" role="img" aria-label="Juniper Labs" data-fh="AVT">JL</span><span class="fh-avatar fh-avatars__more" data-kind="org" aria-hidden="true" data-fh="AVT">+2</span></span>
     <button class="fh-avatar fh-avatar--add" data-kind="org" type="button" aria-label="Add an org" data-fh="AVT-6.2"><i class="fh-icon fh-icon--plus" aria-hidden="true"></i></button>
   </div>
   <div class="fh-cluster" style="--fh-gap: var(--fh-space-4); --fh-align: center" role="group" aria-label="Agents are rounded squares.">
     <code>agent</code>
-    <span class="fh-avatar fh-avatar--xs" data-kind="agent" data-face data-fh="AVT-6.2"><img src="img/avatars/reginald.webp" alt="Reginald, support agent"></span>
-    <span class="fh-avatar fh-avatar--sm" data-kind="agent" data-face data-fh="AVT-6.2"><img src="img/avatars/reginald.webp" alt="Reginald, support agent"></span>
+    <span class="fh-avatar" data-fh-size="xs" data-kind="agent" data-face data-fh="AVT-6.2"><img src="img/avatars/reginald.webp" alt="Reginald, support agent"></span>
+    <span class="fh-avatar" data-fh-size="sm" data-kind="agent" data-face data-fh="AVT-6.2"><img src="img/avatars/reginald.webp" alt="Reginald, support agent"></span>
     <span class="fh-avatar" data-kind="agent" data-face data-fh="AVT-6.2"><img src="img/avatars/reginald.webp" alt="Reginald, support agent"></span>
-    <span class="fh-avatar fh-avatar--lg" data-kind="agent" data-face data-fh="AVT-6.2"><img src="img/avatars/reginald.webp" alt="Reginald, support agent"></span>
-    <span class="fh-avatar fh-avatar--xl" data-kind="agent" data-face data-fh="AVT-6.2"><img src="img/avatars/reginald.webp" alt="Reginald, support agent"></span>
-    <span class="fh-avatar fh-avatar--2xl" data-kind="agent" data-face data-fh="AVT-6.2"><img src="img/avatars/reginald.webp" alt="Reginald, support agent"></span>
+    <span class="fh-avatar" data-fh-size="lg" data-kind="agent" data-face data-fh="AVT-6.2"><img src="img/avatars/reginald.webp" alt="Reginald, support agent"></span>
+    <span class="fh-avatar" data-fh-size="xl" data-kind="agent" data-face data-fh="AVT-6.2"><img src="img/avatars/reginald.webp" alt="Reginald, support agent"></span>
+    <span class="fh-avatar fh-avatar--profile" data-kind="agent" data-face data-fh="AVT-6.2"><img src="img/avatars/reginald.webp" alt="Reginald, support agent"></span>
     <span class="fh-avatars" role="group" aria-label="Reginald, Scout, Ledger and 2 more" data-fh="AVT-6.2"><span class="fh-avatar" data-kind="agent" data-face data-fh="AVT"><img src="img/avatars/reginald.webp" alt="Reginald"></span><span class="fh-avatar" data-kind="agent" role="img" aria-label="Scout" data-fh="AVT">SC</span><span class="fh-avatar" data-kind="agent" role="img" aria-label="Ledger" data-fh="AVT">LD</span><span class="fh-avatar fh-avatars__more" data-kind="agent" aria-hidden="true" data-fh="AVT">+2</span></span>
     <button class="fh-avatar fh-avatar--add" data-kind="agent" type="button" aria-label="Add an agent" data-fh="AVT-6.2"><i class="fh-icon fh-icon--plus" aria-hidden="true"></i></button>
   </div>
   <div class="fh-cluster" style="--fh-gap: var(--fh-space-4); --fh-align: center" role="group" aria-label="Records are rounded squares.">
     <code>record</code>
-    <span class="fh-avatar fh-avatar--xs" data-kind="record" role="img" aria-label="Goal GL-014" data-fh="AVT-6.2">GL</span>
-    <span class="fh-avatar fh-avatar--sm" data-kind="record" role="img" aria-label="Goal GL-014" data-fh="AVT-6.2">GL</span>
+    <span class="fh-avatar" data-fh-size="xs" data-kind="record" role="img" aria-label="Goal GL-014" data-fh="AVT-6.2">GL</span>
+    <span class="fh-avatar" data-fh-size="sm" data-kind="record" role="img" aria-label="Goal GL-014" data-fh="AVT-6.2">GL</span>
     <span class="fh-avatar" data-kind="record" role="img" aria-label="Goal GL-014" data-fh="AVT-6.2">GL</span>
-    <span class="fh-avatar fh-avatar--lg" data-kind="record" role="img" aria-label="Goal GL-014" data-fh="AVT-6.2">GL</span>
-    <span class="fh-avatar fh-avatar--xl" data-kind="record" role="img" aria-label="Goal GL-014" data-fh="AVT-6.2">GL</span>
-    <span class="fh-avatar fh-avatar--2xl" data-kind="record" role="img" aria-label="Goal GL-014" data-fh="AVT-6.2">GL</span>
+    <span class="fh-avatar" data-fh-size="lg" data-kind="record" role="img" aria-label="Goal GL-014" data-fh="AVT-6.2">GL</span>
+    <span class="fh-avatar" data-fh-size="xl" data-kind="record" role="img" aria-label="Goal GL-014" data-fh="AVT-6.2">GL</span>
+    <span class="fh-avatar fh-avatar--profile" data-kind="record" role="img" aria-label="Goal GL-014" data-fh="AVT-6.2">GL</span>
     <span class="fh-avatars" role="group" aria-label="Goal GL-014, Goal GL-015, Goal GL-016 and 1 more" data-fh="AVT-6.2"><span class="fh-avatar" data-kind="record" role="img" aria-label="Goal GL-014" data-fh="AVT">GL</span><span class="fh-avatar" data-kind="record" role="img" aria-label="Goal GL-015" data-fh="AVT">GL</span><span class="fh-avatar" data-kind="record" role="img" aria-label="Goal GL-016" data-fh="AVT">GL</span><span class="fh-avatar fh-avatars__more" data-kind="record" aria-hidden="true" data-fh="AVT">+1</span></span>
     <button class="fh-avatar fh-avatar--add" data-kind="record" type="button" aria-label="Add a record" data-fh="AVT-6.2"><i class="fh-icon fh-icon--plus" aria-hidden="true"></i></button>
   </div>
@@ -3469,45 +3469,45 @@ New: `fh-stack--md` (the default gap, named), `fh-text-small`, `fh-text-micro`, 
 <div class="fh-stack">
   <div class="fh-cluster" style="--fh-gap: var(--fh-space-4); --fh-align: center" role="group" aria-label="People are circles.">
     <code>person</code>
-    <span class="fh-avatar fh-avatar--xs" data-kind="person" data-face><img src="img/avatars/ava.webp" alt="Ava Mendes"></span>
-    <span class="fh-avatar fh-avatar--sm" data-kind="person" data-face><img src="img/avatars/ava.webp" alt="Ava Mendes"></span>
+    <span class="fh-avatar" data-fh-size="xs" data-kind="person" data-face><img src="img/avatars/ava.webp" alt="Ava Mendes"></span>
+    <span class="fh-avatar" data-fh-size="sm" data-kind="person" data-face><img src="img/avatars/ava.webp" alt="Ava Mendes"></span>
     <span class="fh-avatar" data-kind="person" data-face><img src="img/avatars/ava.webp" alt="Ava Mendes"></span>
-    <span class="fh-avatar fh-avatar--lg" data-kind="person" data-face><img src="img/avatars/ava.webp" alt="Ava Mendes"></span>
-    <span class="fh-avatar fh-avatar--xl" data-kind="person" data-face><img src="img/avatars/ava.webp" alt="Ava Mendes"></span>
-    <span class="fh-avatar fh-avatar--2xl" data-kind="person" data-face><img src="img/avatars/ava.webp" alt="Ava Mendes"></span>
+    <span class="fh-avatar" data-fh-size="lg" data-kind="person" data-face><img src="img/avatars/ava.webp" alt="Ava Mendes"></span>
+    <span class="fh-avatar" data-fh-size="xl" data-kind="person" data-face><img src="img/avatars/ava.webp" alt="Ava Mendes"></span>
+    <span class="fh-avatar fh-avatar--profile" data-kind="person" data-face><img src="img/avatars/ava.webp" alt="Ava Mendes"></span>
     <span class="fh-avatars" role="group" aria-label="Mateo Ruiz, Eleanor Park, Ray Okafor and 2 more"><span class="fh-avatar" data-kind="person" data-face data-fh="AVT"><img src="img/avatars/mateo.webp" alt="Mateo Ruiz"></span><span class="fh-avatar" data-kind="person" data-face data-fh="AVT"><img src="img/avatars/eleanor.webp" alt="Eleanor Park"></span><span class="fh-avatar" data-kind="person" data-face data-fh="AVT"><img src="img/avatars/ray.webp" alt="Ray Okafor"></span><span class="fh-avatar fh-avatars__more" data-kind="person" aria-hidden="true" data-fh="AVT">+2</span></span>
     <button class="fh-avatar fh-avatar--add" data-kind="person" type="button" aria-label="Add a person"><i class="fh-icon fh-icon--plus" aria-hidden="true"></i></button>
   </div>
   <div class="fh-cluster" style="--fh-gap: var(--fh-space-4); --fh-align: center" role="group" aria-label="Orgs are rounded squares.">
     <code>org</code>
-    <span class="fh-avatar fh-avatar--xs" data-kind="org" role="img" aria-label="Northwind Studio">NS</span>
-    <span class="fh-avatar fh-avatar--sm" data-kind="org" role="img" aria-label="Northwind Studio">NS</span>
+    <span class="fh-avatar" data-fh-size="xs" data-kind="org" role="img" aria-label="Northwind Studio">NS</span>
+    <span class="fh-avatar" data-fh-size="sm" data-kind="org" role="img" aria-label="Northwind Studio">NS</span>
     <span class="fh-avatar" data-kind="org" role="img" aria-label="Northwind Studio">NS</span>
-    <span class="fh-avatar fh-avatar--lg" data-kind="org" role="img" aria-label="Northwind Studio">NS</span>
-    <span class="fh-avatar fh-avatar--xl" data-kind="org" role="img" aria-label="Northwind Studio">NS</span>
-    <span class="fh-avatar fh-avatar--2xl" data-kind="org" role="img" aria-label="Northwind Studio">NS</span>
+    <span class="fh-avatar" data-fh-size="lg" data-kind="org" role="img" aria-label="Northwind Studio">NS</span>
+    <span class="fh-avatar" data-fh-size="xl" data-kind="org" role="img" aria-label="Northwind Studio">NS</span>
+    <span class="fh-avatar fh-avatar--profile" data-kind="org" role="img" aria-label="Northwind Studio">NS</span>
     <span class="fh-avatars" role="group" aria-label="Northwind Studio, Halcyon Health, Juniper Labs and 2 more"><span class="fh-avatar" data-kind="org" role="img" aria-label="Northwind Studio" data-fh="AVT">NS</span><span class="fh-avatar" data-kind="org" role="img" aria-label="Halcyon Health" data-fh="AVT">HH</span><span class="fh-avatar" data-kind="org" role="img" aria-label="Juniper Labs" data-fh="AVT">JL</span><span class="fh-avatar fh-avatars__more" data-kind="org" aria-hidden="true" data-fh="AVT">+2</span></span>
     <button class="fh-avatar fh-avatar--add" data-kind="org" type="button" aria-label="Add an org"><i class="fh-icon fh-icon--plus" aria-hidden="true"></i></button>
   </div>
   <div class="fh-cluster" style="--fh-gap: var(--fh-space-4); --fh-align: center" role="group" aria-label="Agents are rounded squares.">
     <code>agent</code>
-    <span class="fh-avatar fh-avatar--xs" data-kind="agent" data-face><img src="img/avatars/reginald.webp" alt="Reginald, support agent"></span>
-    <span class="fh-avatar fh-avatar--sm" data-kind="agent" data-face><img src="img/avatars/reginald.webp" alt="Reginald, support agent"></span>
+    <span class="fh-avatar" data-fh-size="xs" data-kind="agent" data-face><img src="img/avatars/reginald.webp" alt="Reginald, support agent"></span>
+    <span class="fh-avatar" data-fh-size="sm" data-kind="agent" data-face><img src="img/avatars/reginald.webp" alt="Reginald, support agent"></span>
     <span class="fh-avatar" data-kind="agent" data-face><img src="img/avatars/reginald.webp" alt="Reginald, support agent"></span>
-    <span class="fh-avatar fh-avatar--lg" data-kind="agent" data-face><img src="img/avatars/reginald.webp" alt="Reginald, support agent"></span>
-    <span class="fh-avatar fh-avatar--xl" data-kind="agent" data-face><img src="img/avatars/reginald.webp" alt="Reginald, support agent"></span>
-    <span class="fh-avatar fh-avatar--2xl" data-kind="agent" data-face><img src="img/avatars/reginald.webp" alt="Reginald, support agent"></span>
+    <span class="fh-avatar" data-fh-size="lg" data-kind="agent" data-face><img src="img/avatars/reginald.webp" alt="Reginald, support agent"></span>
+    <span class="fh-avatar" data-fh-size="xl" data-kind="agent" data-face><img src="img/avatars/reginald.webp" alt="Reginald, support agent"></span>
+    <span class="fh-avatar fh-avatar--profile" data-kind="agent" data-face><img src="img/avatars/reginald.webp" alt="Reginald, support agent"></span>
     <span class="fh-avatars" role="group" aria-label="Reginald, Scout, Ledger and 2 more"><span class="fh-avatar" data-kind="agent" data-face data-fh="AVT"><img src="img/avatars/reginald.webp" alt="Reginald"></span><span class="fh-avatar" data-kind="agent" role="img" aria-label="Scout" data-fh="AVT">SC</span><span class="fh-avatar" data-kind="agent" role="img" aria-label="Ledger" data-fh="AVT">LD</span><span class="fh-avatar fh-avatars__more" data-kind="agent" aria-hidden="true" data-fh="AVT">+2</span></span>
     <button class="fh-avatar fh-avatar--add" data-kind="agent" type="button" aria-label="Add an agent"><i class="fh-icon fh-icon--plus" aria-hidden="true"></i></button>
   </div>
   <div class="fh-cluster" style="--fh-gap: var(--fh-space-4); --fh-align: center" role="group" aria-label="Records are rounded squares.">
     <code>record</code>
-    <span class="fh-avatar fh-avatar--xs" data-kind="record" role="img" aria-label="Goal GL-014">GL</span>
-    <span class="fh-avatar fh-avatar--sm" data-kind="record" role="img" aria-label="Goal GL-014">GL</span>
+    <span class="fh-avatar" data-fh-size="xs" data-kind="record" role="img" aria-label="Goal GL-014">GL</span>
+    <span class="fh-avatar" data-fh-size="sm" data-kind="record" role="img" aria-label="Goal GL-014">GL</span>
     <span class="fh-avatar" data-kind="record" role="img" aria-label="Goal GL-014">GL</span>
-    <span class="fh-avatar fh-avatar--lg" data-kind="record" role="img" aria-label="Goal GL-014">GL</span>
-    <span class="fh-avatar fh-avatar--xl" data-kind="record" role="img" aria-label="Goal GL-014">GL</span>
-    <span class="fh-avatar fh-avatar--2xl" data-kind="record" role="img" aria-label="Goal GL-014">GL</span>
+    <span class="fh-avatar" data-fh-size="lg" data-kind="record" role="img" aria-label="Goal GL-014">GL</span>
+    <span class="fh-avatar" data-fh-size="xl" data-kind="record" role="img" aria-label="Goal GL-014">GL</span>
+    <span class="fh-avatar fh-avatar--profile" data-kind="record" role="img" aria-label="Goal GL-014">GL</span>
     <span class="fh-avatars" role="group" aria-label="Goal GL-014, Goal GL-015, Goal GL-016 and 1 more"><span class="fh-avatar" data-kind="record" role="img" aria-label="Goal GL-014" data-fh="AVT">GL</span><span class="fh-avatar" data-kind="record" role="img" aria-label="Goal GL-015" data-fh="AVT">GL</span><span class="fh-avatar" data-kind="record" role="img" aria-label="Goal GL-016" data-fh="AVT">GL</span><span class="fh-avatar fh-avatars__more" data-kind="record" aria-hidden="true" data-fh="AVT">+1</span></span>
     <button class="fh-avatar fh-avatar--add" data-kind="record" type="button" aria-label="Add a record"><i class="fh-icon fh-icon--plus" aria-hidden="true"></i></button>
   </div>
@@ -3522,45 +3522,45 @@ New: `fh-stack--md` (the default gap, named), `fh-text-small`, `fh-text-micro`, 
 <div class="fh-stack">
   <div class="fh-cluster" style="--fh-gap: var(--fh-space-4); --fh-align: center" role="group" aria-label="People are circles.">
     <code>person</code>
-    <span class="fh-avatar fh-avatar--xs" data-kind="person" data-face><img src="img/avatars/ava.webp" alt="Ava Mendes"></span>
-    <span class="fh-avatar fh-avatar--sm" data-kind="person" data-face><img src="img/avatars/ava.webp" alt="Ava Mendes"></span>
+    <span class="fh-avatar" data-fh-size="xs" data-kind="person" data-face><img src="img/avatars/ava.webp" alt="Ava Mendes"></span>
+    <span class="fh-avatar" data-fh-size="sm" data-kind="person" data-face><img src="img/avatars/ava.webp" alt="Ava Mendes"></span>
     <span class="fh-avatar" data-kind="person" data-face><img src="img/avatars/ava.webp" alt="Ava Mendes"></span>
-    <span class="fh-avatar fh-avatar--lg" data-kind="person" data-face><img src="img/avatars/ava.webp" alt="Ava Mendes"></span>
-    <span class="fh-avatar fh-avatar--xl" data-kind="person" data-face><img src="img/avatars/ava.webp" alt="Ava Mendes"></span>
-    <span class="fh-avatar fh-avatar--2xl" data-kind="person" data-face><img src="img/avatars/ava.webp" alt="Ava Mendes"></span>
+    <span class="fh-avatar" data-fh-size="lg" data-kind="person" data-face><img src="img/avatars/ava.webp" alt="Ava Mendes"></span>
+    <span class="fh-avatar" data-fh-size="xl" data-kind="person" data-face><img src="img/avatars/ava.webp" alt="Ava Mendes"></span>
+    <span class="fh-avatar fh-avatar--profile" data-kind="person" data-face><img src="img/avatars/ava.webp" alt="Ava Mendes"></span>
     <span class="fh-avatars" role="group" aria-label="Mateo Ruiz, Eleanor Park, Ray Okafor and 2 more"><span class="fh-avatar" data-kind="person" data-face data-fh="AVT"><img src="img/avatars/mateo.webp" alt="Mateo Ruiz"></span><span class="fh-avatar" data-kind="person" data-face data-fh="AVT"><img src="img/avatars/eleanor.webp" alt="Eleanor Park"></span><span class="fh-avatar" data-kind="person" data-face data-fh="AVT"><img src="img/avatars/ray.webp" alt="Ray Okafor"></span><span class="fh-avatar fh-avatars__more" data-kind="person" aria-hidden="true" data-fh="AVT">+2</span></span>
     <button class="fh-avatar fh-avatar--add" data-kind="person" type="button" aria-label="Add a person"><i class="fh-icon fh-icon--plus" aria-hidden="true"></i></button>
   </div>
   <div class="fh-cluster" style="--fh-gap: var(--fh-space-4); --fh-align: center" role="group" aria-label="Orgs are rounded squares.">
     <code>org</code>
-    <span class="fh-avatar fh-avatar--xs" data-kind="org" role="img" aria-label="Northwind Studio">NS</span>
-    <span class="fh-avatar fh-avatar--sm" data-kind="org" role="img" aria-label="Northwind Studio">NS</span>
+    <span class="fh-avatar" data-fh-size="xs" data-kind="org" role="img" aria-label="Northwind Studio">NS</span>
+    <span class="fh-avatar" data-fh-size="sm" data-kind="org" role="img" aria-label="Northwind Studio">NS</span>
     <span class="fh-avatar" data-kind="org" role="img" aria-label="Northwind Studio">NS</span>
-    <span class="fh-avatar fh-avatar--lg" data-kind="org" role="img" aria-label="Northwind Studio">NS</span>
-    <span class="fh-avatar fh-avatar--xl" data-kind="org" role="img" aria-label="Northwind Studio">NS</span>
-    <span class="fh-avatar fh-avatar--2xl" data-kind="org" role="img" aria-label="Northwind Studio">NS</span>
+    <span class="fh-avatar" data-fh-size="lg" data-kind="org" role="img" aria-label="Northwind Studio">NS</span>
+    <span class="fh-avatar" data-fh-size="xl" data-kind="org" role="img" aria-label="Northwind Studio">NS</span>
+    <span class="fh-avatar fh-avatar--profile" data-kind="org" role="img" aria-label="Northwind Studio">NS</span>
     <span class="fh-avatars" role="group" aria-label="Northwind Studio, Halcyon Health, Juniper Labs and 2 more"><span class="fh-avatar" data-kind="org" role="img" aria-label="Northwind Studio" data-fh="AVT">NS</span><span class="fh-avatar" data-kind="org" role="img" aria-label="Halcyon Health" data-fh="AVT">HH</span><span class="fh-avatar" data-kind="org" role="img" aria-label="Juniper Labs" data-fh="AVT">JL</span><span class="fh-avatar fh-avatars__more" data-kind="org" aria-hidden="true" data-fh="AVT">+2</span></span>
     <button class="fh-avatar fh-avatar--add" data-kind="org" type="button" aria-label="Add an org"><i class="fh-icon fh-icon--plus" aria-hidden="true"></i></button>
   </div>
   <div class="fh-cluster" style="--fh-gap: var(--fh-space-4); --fh-align: center" role="group" aria-label="Agents are rounded squares.">
     <code>agent</code>
-    <span class="fh-avatar fh-avatar--xs" data-kind="agent" data-face><img src="img/avatars/reginald.webp" alt="Reginald, support agent"></span>
-    <span class="fh-avatar fh-avatar--sm" data-kind="agent" data-face><img src="img/avatars/reginald.webp" alt="Reginald, support agent"></span>
+    <span class="fh-avatar" data-fh-size="xs" data-kind="agent" data-face><img src="img/avatars/reginald.webp" alt="Reginald, support agent"></span>
+    <span class="fh-avatar" data-fh-size="sm" data-kind="agent" data-face><img src="img/avatars/reginald.webp" alt="Reginald, support agent"></span>
     <span class="fh-avatar" data-kind="agent" data-face><img src="img/avatars/reginald.webp" alt="Reginald, support agent"></span>
-    <span class="fh-avatar fh-avatar--lg" data-kind="agent" data-face><img src="img/avatars/reginald.webp" alt="Reginald, support agent"></span>
-    <span class="fh-avatar fh-avatar--xl" data-kind="agent" data-face><img src="img/avatars/reginald.webp" alt="Reginald, support agent"></span>
-    <span class="fh-avatar fh-avatar--2xl" data-kind="agent" data-face><img src="img/avatars/reginald.webp" alt="Reginald, support agent"></span>
+    <span class="fh-avatar" data-fh-size="lg" data-kind="agent" data-face><img src="img/avatars/reginald.webp" alt="Reginald, support agent"></span>
+    <span class="fh-avatar" data-fh-size="xl" data-kind="agent" data-face><img src="img/avatars/reginald.webp" alt="Reginald, support agent"></span>
+    <span class="fh-avatar fh-avatar--profile" data-kind="agent" data-face><img src="img/avatars/reginald.webp" alt="Reginald, support agent"></span>
     <span class="fh-avatars" role="group" aria-label="Reginald, Scout, Ledger and 2 more"><span class="fh-avatar" data-kind="agent" data-face data-fh="AVT"><img src="img/avatars/reginald.webp" alt="Reginald"></span><span class="fh-avatar" data-kind="agent" role="img" aria-label="Scout" data-fh="AVT">SC</span><span class="fh-avatar" data-kind="agent" role="img" aria-label="Ledger" data-fh="AVT">LD</span><span class="fh-avatar fh-avatars__more" data-kind="agent" aria-hidden="true" data-fh="AVT">+2</span></span>
     <button class="fh-avatar fh-avatar--add" data-kind="agent" type="button" aria-label="Add an agent"><i class="fh-icon fh-icon--plus" aria-hidden="true"></i></button>
   </div>
   <div class="fh-cluster" style="--fh-gap: var(--fh-space-4); --fh-align: center" role="group" aria-label="Records are rounded squares.">
     <code>record</code>
-    <span class="fh-avatar fh-avatar--xs" data-kind="record" role="img" aria-label="Goal GL-014">GL</span>
-    <span class="fh-avatar fh-avatar--sm" data-kind="record" role="img" aria-label="Goal GL-014">GL</span>
+    <span class="fh-avatar" data-fh-size="xs" data-kind="record" role="img" aria-label="Goal GL-014">GL</span>
+    <span class="fh-avatar" data-fh-size="sm" data-kind="record" role="img" aria-label="Goal GL-014">GL</span>
     <span class="fh-avatar" data-kind="record" role="img" aria-label="Goal GL-014">GL</span>
-    <span class="fh-avatar fh-avatar--lg" data-kind="record" role="img" aria-label="Goal GL-014">GL</span>
-    <span class="fh-avatar fh-avatar--xl" data-kind="record" role="img" aria-label="Goal GL-014">GL</span>
-    <span class="fh-avatar fh-avatar--2xl" data-kind="record" role="img" aria-label="Goal GL-014">GL</span>
+    <span class="fh-avatar" data-fh-size="lg" data-kind="record" role="img" aria-label="Goal GL-014">GL</span>
+    <span class="fh-avatar" data-fh-size="xl" data-kind="record" role="img" aria-label="Goal GL-014">GL</span>
+    <span class="fh-avatar fh-avatar--profile" data-kind="record" role="img" aria-label="Goal GL-014">GL</span>
     <span class="fh-avatars" role="group" aria-label="Goal GL-014, Goal GL-015, Goal GL-016 and 1 more"><span class="fh-avatar" data-kind="record" role="img" aria-label="Goal GL-014" data-fh="AVT">GL</span><span class="fh-avatar" data-kind="record" role="img" aria-label="Goal GL-015" data-fh="AVT">GL</span><span class="fh-avatar" data-kind="record" role="img" aria-label="Goal GL-016" data-fh="AVT">GL</span><span class="fh-avatar fh-avatars__more" data-kind="record" aria-hidden="true" data-fh="AVT">+1</span></span>
     <button class="fh-avatar fh-avatar--add" data-kind="record" type="button" aria-label="Add a record"><i class="fh-icon fh-icon--plus" aria-hidden="true"></i></button>
   </div>

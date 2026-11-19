@@ -340,7 +340,7 @@ function mountKC(list) {
   };
   const say = (who, html) => {
     log.insertAdjacentHTML("beforeend", who === "kc"
-      ? `<div class="site-message" data-from="them" data-tone="sky"><span class="fh-avatar fh-avatar--sm site-kc-face">${face}</span><div class="site-message__bubble"><p class="site-message__name">KC</p>${html}</div></div>`
+      ? `<div class="site-message" data-from="them" data-tone="sky"><span class="fh-avatar site-kc-face" data-fh-size="sm">${face}</span><div class="site-message__bubble"><p class="site-message__name">KC</p>${html}</div></div>`
       : `<div class="site-message" data-from="me"><div class="site-message__bubble"><p>${esc(html)}</p></div></div>`);
     log.lastElementChild.scrollIntoView({ block: "nearest" });
   };

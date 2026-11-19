@@ -1,5 +1,5 @@
 /*
- * Firehorse — Avatar (AVS)
+ * Firehorse — Avatar (AVT)
  * components/people · layer fh.components · docs /components/avatars/#AVS
  */
 
@@ -11,7 +11,7 @@
   /* The six steps (--fh-avatar-xs … -2xl, -inline, -identity) are tokens: src/tokens/primitives.css. */
 
   /* —— Avatar ——
-   * Rounded plate by default (the Firehorse portrait). data-kind sets the
+   * Rounded plate by default (the Firehorse portrait; its corner grows with the plate). data-kind sets the
    * shape from what the avatar stands for: a person is a circle; an org,
    * an agent and a record are rounded squares. Initials fall back when
    * there is no image, at most two letters.
@@ -23,11 +23,13 @@
    * --fh-avatar-squircle-radius (32%), --fh-avatar-dot (0.75em, the presence dot, scaling with
    * the initials), --fh-avatar-ring (border-heavy, the canvas gap of a ring, a halo and a stack
    * cut-out) and --fh-avatar-tracking (mono, the uppercase initials). A stack reads
-   * --fh-avatars-overlap (0.3 of a face). Size steps set the plate and the initials' tier: the
+   * --fh-avatars-overlap (0.3 of a face). The size step sets the plate, and the corner, initials and dot follow it: the
    * plate is what an avatar is. */
   .fh-avatar {
-    --_size: var(--fh-avatar-size, var(--fh-avatar-md));
+    --_size: var(--fh-avatar-size, var(--fh-size-avatar, var(--fh-avatar-md)));
     --_avt-ring: var(--fh-avatar-ring, var(--fh-border-heavy));
+    /* The plate's corner and the initials grow with the plate, so every step is the same avatar, larger. */
+    --_plate: var(--fh-avatar-plate-radius, max(var(--fh-radius-sm), round(calc(var(--_size) * 0.2), 1px)));
 
     position: relative;
     display: inline-grid;
@@ -39,11 +41,11 @@
     border: var(--fh-border-thin) var(--fh-card-border-style, solid) var(--fh-color-etch);
     /* Shape comes from config tokens (see tokens/config.css) so one
      * data-fh-avatar on <html> reshapes every avatar on the site. */
-    border-radius: var(--fh-avatar-radius, var(--fh-radius-md));
+    border-radius: var(--fh-avatar-radius, var(--_plate));
     background-color: var(--fh-color-surface-raised);
     color: var(--fh-color-text);
     font-family: var(--fh-font-mono);
-    font-size: var(--fh-avatar-initials, var(--fh-type-meta));
+    font-size: var(--fh-avatar-initials, max(var(--fh-text-label), calc(var(--_size) * 0.36)));
     font-weight: var(--fh-weight-medium);
     font-variant-numeric: tabular-nums;
     letter-spacing: var(--fh-avatar-tracking, var(--fh-tracking-mono));
@@ -63,7 +65,7 @@
       position: absolute;
       inset-block-end: calc(var(--fh-border-heavy) * -1);
       inset-inline-end: calc(var(--fh-border-heavy) * -1);
-      inline-size: var(--fh-avatar-dot, 0.75em);
+      inline-size: var(--fh-avatar-dot, max(0.375rem, calc(var(--_size) * 0.28)));
       aspect-ratio: 1;
       border: var(--fh-border-heavy) var(--fh-card-border-style, solid) var(--fh-color-canvas);
       border-radius: var(--fh-radius-round);
@@ -74,17 +76,15 @@
     &[data-status="busy"]::after { background-color: var(--fh-color-danger); }
   }
 
-  /* Sizes: xs and sm set their initials in the label tier, md and up in meta. */
-  .fh-avatar--xs { --fh-avatar-size: var(--fh-avatar-xs); --fh-avatar-initials: var(--fh-type-label); --fh-avatar-plate-radius: var(--fh-radius-sm); }
-  .fh-avatar--sm { --fh-avatar-size: var(--fh-avatar-sm); --fh-avatar-initials: var(--fh-type-label); }
-  .fh-avatar--md { --fh-avatar-size: var(--fh-avatar-md); --fh-avatar-initials: var(--fh-type-meta); }
-  .fh-avatar--lg { --fh-avatar-size: var(--fh-avatar-lg); --fh-avatar-initials: var(--fh-type-meta); }
-  .fh-avatar--xl { --fh-avatar-size: var(--fh-avatar-xl); --fh-avatar-initials: var(--fh-type-meta); }
+  /* Size: data-fh-size (xs to xl) on the avatar or any ancestor, on the avatar rail of the size scale
+   * (--fh-size-avatar: 1.375, 1.75, 2.25, 3 and 5.5rem). There are no size classes. A profile header and its
+   * photo take fh-avatar--profile (7rem), the one avatar larger than the scale (Rascode, 2026-11-15). */
+  .fh-avatar--profile { --fh-avatar-size: var(--fh-avatar-2xl); }
 
   /* Shape by kind. Low specificity, so a shape modifier still wins outside
    * a value; inside .fh-value the kind wins (components/data/values.css). */
   .fh-avatar:where([data-kind="person"]) { --fh-avatar-radius: var(--fh-avatar-person-radius, var(--fh-radius-pill)); --fh-avatar-ratio: 1; }
-  .fh-avatar:where([data-kind="org"], [data-kind="agent"], [data-kind="record"]) { --fh-avatar-radius: var(--fh-avatar-entity-radius, var(--fh-avatar-plate-radius, var(--fh-radius-md))); --fh-avatar-ratio: 1; }
+  .fh-avatar:where([data-kind="org"], [data-kind="agent"], [data-kind="record"]) { --fh-avatar-radius: var(--fh-avatar-entity-radius, var(--_plate)); --fh-avatar-ratio: 1; }
 
   /* Overlapping stack: at most three faces, then "+N" (avatar-group.css).
    *   <div class="fh-avatars">…avatars… <span class="fh-avatar fh-avatars__more">+4</span></div>
@@ -116,6 +116,11 @@
       outline: var(--fh-focus-width) solid var(--fh-color-focus);
       outline-offset: var(--fh-focus-offset);
     }
+
+    /* Touch: the look stays, the hit area grows to the tap target. */
+    @media (pointer: coarse) {
+      &::before { content: ""; position: absolute; inset: min(0px, calc((var(--_size) - var(--fh-tap-target, 2.75rem)) / 2)); border-radius: inherit; }
+    }
   }
 
 }
@@ -124,10 +129,8 @@
   /* —— Avatar shapes, sizes, rings ——
    * Rounded rect is the Firehorse plate; every other shape is one
    * modifier away. */
-  .fh-avatar--2xl { --fh-avatar-size: var(--fh-avatar-2xl); --fh-avatar-initials: var(--fh-type-meta); }
   .fh-avatar--circle { --fh-avatar-radius: var(--fh-radius-pill); --fh-avatar-ratio: 1; }
   .fh-avatar--square { --fh-avatar-radius: var(--fh-radius-sm); --fh-avatar-ratio: 1; }
-  .fh-avatar--rounded { --fh-avatar-radius: var(--fh-radius-md); --fh-avatar-ratio: 1; }
   /* Oval: a portrait rectangle capped with a half circle top and bottom. */
   .fh-avatar--oval { --fh-avatar-radius: var(--fh-radius-pill); --fh-avatar-ratio: 3 / 4; }
   .fh-avatar--squircle { --fh-avatar-radius: var(--fh-avatar-squircle-radius, 32%); --fh-avatar-ratio: 1; --fh-avatar-corner-shape: squircle; }

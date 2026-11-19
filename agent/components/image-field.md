@@ -14,7 +14,7 @@ the tone. It adds no colour, radius or shadow of its own.
 ```html
 <div class="fh-image-field" data-kind="person" data-size="xl">
   <div class="fh-image-field__layout">
-    <div class="fh-image-field__preview"><span class="fh-avatar fh-avatar--xl" data-kind="person">AM</span></div>
+    <div class="fh-image-field__preview"><span class="fh-avatar" data-fh-size="xl" data-kind="person">AM</span></div>
     <div class="fh-image-field__main">
       <div class="fh-segment fh-segment--mode fh-image-field__modes" role="group" aria-label="Photo source">
         <button type="button" data-pane="upload" aria-pressed="true">Upload</button>
@@ -40,7 +40,7 @@ the tone. It adds no colour, radius or shadow of its own.
 ```
 
 - Shape: `data-kind` on the field and the avatar. Person is a circle; org, agent, record and goal are rounded squares.
-  Size: `fh-avatar--sm|md|lg|xl` on the preview (and `data-size` on the field). No image: the initials.
+  Size: `data-fh-size` (sm to xl) on the preview avatar, or `fh-avatar--profile`. No image: the initials.
 - URL pane states, by `data-state` on the pane: `idle`, `loading` (the status line), `error` (the field error line and
   a danger border; put the message in `fh-field__error`), `ready` (the fetched preview line). The host sets them.
 - Icon pane: only with `data-icons` on the field. A third mode button (`data-pane="icon"`), a search input with

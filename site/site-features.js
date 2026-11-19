@@ -138,7 +138,7 @@ export const themeCards = () => {
       <input class="fh-sr-only" type="radio" name="${group}" value="${t.name}" data-fh-theme-select>
       <span class="site-theme__head"><b>${escHtml(t.label)}</b><span class="site-theme__swatches" aria-hidden="true"><i style="background: var(--fh-color-canvas)"></i><i style="background: var(--fh-color-surface-raised)"></i><i style="background: var(--fh-color-text)"></i><i style="background: var(--fh-color-accent)"></i></span></span>
       <span class="site-theme__tagline">${escHtml(t.horse?.line || t.tagline)}</span>
-      <span class="site-theme__sample" aria-hidden="true"><span class="fh-button">Button</span><span class="fh-chip" data-tone="sky">Chip</span><span class="fh-avatar fh-avatar--sm">${t.label.slice(0, 2)}</span></span>
+      <span class="site-theme__sample" aria-hidden="true"><span class="fh-button">Button</span><span class="fh-chip" data-tone="sky">Chip</span><span class="fh-avatar" data-fh-size="sm">${t.label.slice(0, 2)}</span></span>
     </label>`).join("")}</div>`;
 };
 const decisions = (t) => Object.entries(LABELS).map(([k, label]) => `<div><dt>${label}</dt><dd>${escHtml(t.config?.[k] ?? "default")}</dd></div>`).join("");

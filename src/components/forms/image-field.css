@@ -5,12 +5,12 @@
  * One image: a preview in the avatar part, then a Segmented control (SEG-2.2)
  * whose panes are the compact dropzone (UPL), an https field, and (only with
  * data-icons) an icon search. The size is the avatar step on the preview
- * (fh-avatar--sm through fh-avatar--2xl; 2xl, 7rem, for a profile header and photo, Rascode 2026-11-15). data-kind sets the avatar shape:
+ * (data-fh-size sm to xl on the size scale's avatar rail, or fh-avatar--profile, 7rem, for a profile header and photo, Rascode 2026-11-15). data-kind sets the avatar shape:
  * person is a circle; org, agent, record and goal are rounded squares.
  *
- *   <div class="fh-image-field" data-kind="person" data-size="xl">
+ *   <div class="fh-image-field" data-kind="person">
  *     <div class="fh-image-field__layout">
- *       <div class="fh-image-field__preview"><span class="fh-avatar fh-avatar--xl" data-kind="person">AM</span></div>
+ *       <div class="fh-image-field__preview"><span class="fh-avatar" data-fh-size="xl" data-kind="person">AM</span></div>
  *       <div class="fh-image-field__main">…segment, panes…</div>
  *     </div>
  *     <p class="fh-image-field__source">From Ava's photo <button class="fh-button fh-button--ghost" type="button" data-reset>Reset</button></p>
