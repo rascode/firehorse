@@ -2665,6 +2665,10 @@
       "layer": "token",
       "transparent": false
     },
+    "NOD": {
+      "layer": "part",
+      "transparent": false
+    },
     "PAY": {
       "layer": "composite",
       "transparent": false

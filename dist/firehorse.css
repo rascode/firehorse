@@ -14184,6 +14184,80 @@
     }
   }
 
+  .fh-node {
+    inline-size: var(--fh-node-size, var(--fh-size-inline, 1.75rem));
+    block-size: var(--fh-node-size, var(--fh-size-inline, 1.75rem));
+    vertical-align: middle;
+    flex: none;
+    place-items: center;
+    display: inline-grid;
+  }
+
+  .fh-node:not(.fh-node--icon):before, .fh-timeline > li:after, .fh-milestones__item:before, .fh-phases__stop:before {
+    --_lane: var(--fh-node-size, var(--fh-size-inline, 1.75rem));
+    --_ink: var(--fh-tone-fill, var(--fh-tone, var(--fh-color-text-muted)));
+    content: "";
+    box-sizing: border-box;
+    inline-size: var(--fh-node-dot, calc(var(--_lane) * .36));
+    block-size: var(--fh-node-dot, calc(var(--_lane) * .36));
+    border: 0 solid var(--_ink);
+    border-radius: var(--fh-radius-round);
+    background-color: var(--_ink);
+    box-shadow: 0 0 0 calc(var(--_lane) * .1) var(--fh-node-halo, var(--fh-color-canvas));
+  }
+
+  .fh-node--ring:before, .fh-milestones__item:not([data-state="done"], [data-state="now"]):before, .fh-phases__stop:not([data-state="done"], [data-state="now"]):before {
+    border-width: max(var(--fh-border-thick), calc(var(--_lane) * .06));
+    background-color: var(--fh-node-halo, var(--fh-color-canvas));
+  }
+
+  .fh-node--live:before, .fh-milestones__item[data-state="now"]:before, .fh-phases__stop[data-state="now"]:before {
+    animation: fh-node-pulse var(--fh-duration-pulse) var(--fh-ease-out) infinite;
+  }
+
+  @keyframes fh-node-pulse {
+    0% {
+      box-shadow: 0 0 0 calc(var(--_lane) * .1) var(--fh-node-halo, var(--fh-color-canvas)), 0 0 0 0 color-mix(in oklab, var(--_ink) 45%, transparent);
+    }
+
+    100% {
+      box-shadow: 0 0 0 calc(var(--_lane) * .1) var(--fh-node-halo, var(--fh-color-canvas)), 0 0 0 calc(var(--_lane) * .32) transparent;
+    }
+  }
+
+  .fh-node--icon {
+    --_ink: var(--fh-tone-fill, var(--fh-tone, var(--fh-color-text-muted)));
+    border-radius: var(--fh-radius-round);
+    background-color: color-mix(in oklab, var(--_ink) 14%, var(--fh-node-halo, var(--fh-color-canvas)));
+    box-shadow: 0 0 0 calc(var(--fh-node-size, var(--fh-size-inline, 1.75rem)) * .1) var(--fh-node-halo, var(--fh-color-canvas));
+    color: var(--fh-tone, var(--fh-color-text));
+
+    & > :is(.fh-icon, svg) {
+      --fh-icon-size: var(--fh-size-icon, 1rem);
+      inline-size: var(--fh-size-icon, 1rem);
+      block-size: var(--fh-size-icon, 1rem);
+    }
+  }
+
+  .fh-node--solid {
+    background-color: var(--_ink);
+    color: var(--fh-color-on-tone);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .fh-node--live:before, .fh-milestones__item[data-state="now"]:before, .fh-phases__stop[data-state="now"]:before {
+      animation: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .fh-node:before {
+      forced-color-adjust: none;
+      background-color: canvastext;
+      border-color: canvastext;
+    }
+  }
+
   .fh-fold {
     justify-items: start;
     gap: var(--fh-gap-bound);

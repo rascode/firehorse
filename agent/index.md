@@ -59,6 +59,7 @@
 | `LGS` | Logo strip | composite | Content | 1 Logo strip (1) | [open](https://firehorse.rascode.dev/components/content/logo-strip/) |
 | `CRD` | Card in a ruled grid | composite | Content | — | [open](https://firehorse.rascode.dev/components/content/card-in-a-ruled-grid/) |
 | `TIL` | Tiles | composite | Content | 1 Index tiles (2) · 2 Launch tiles (3) · 3 Option tiles (4) | [open](https://firehorse.rascode.dev/components/content/tiles/) |
+| `NOD` | Node | part | Content | 1 Dot (4) · 2 Icon (2) | [open](https://firehorse.rascode.dev/components/content/node/) |
 | `STA` | Stats strip | composite | Content | — | [open](https://firehorse.rascode.dev/components/content/stats-strip/) |
 | `CKL` | Checklist | composite | Content | — | [open](https://firehorse.rascode.dev/components/content/checklist/) |
 | `STP` | Steps | part | Content | 1 Steps (1) · 2 Form steps (1) | [open](https://firehorse.rascode.dev/components/content/steps/) |
@@ -2256,6 +2257,54 @@ Classes: `fh-tiles` `fh-tiles--lg` `fh-tile` `fh-tile__cube` `fh-icon` `fh-tile_
   <li><button class="fh-tile fh-tile--option fh-tile--colour" type="button" aria-pressed="true" style="--fh-tile-tone: #10b981" data-fh="TIL" data-fh-slot="items"><span class="fh-tile__media"><span class="fh-tile__code" data-fh-slot="key">#10B981</span></span><b class="fh-tile__title" data-fh-slot="title">Emerald</b><span class="fh-tile__note" data-fh-slot="note">Fresh · calm</span><i class="fh-icon fh-icon--check fh-tile__go" aria-hidden="true" data-fh-slot="link"></i></button></li>
   <li><button class="fh-tile fh-tile--option fh-tile--colour" type="button" aria-pressed="false" style="--fh-tile-tone: #3b82f6" data-fh="TIL" data-fh-slot="items"><span class="fh-tile__media"><span class="fh-tile__code" data-fh-slot="key">#3B82F6</span></span><b class="fh-tile__title" data-fh-slot="title">Blue</b><span class="fh-tile__note" data-fh-slot="note">Clear · steady</span><i class="fh-icon fh-icon--check fh-tile__go" aria-hidden="true" data-fh-slot="link"></i></button></li>
 </ul>
+```
+
+## NOD · Node
+
+The mark on a timeline, one per entry, joined by a rail: a dot (a status with data-tone), a ring for what is still to come, a live pulse for what is happening now, or an icon. A square lane on the inline rail with a halo of the canvas, so a rail behind it stops short. Neutral. Each row runs extra small to extra large.
+
+Layer: part.
+
+Classes: `fh-cluster` `fh-node` `fh-node--ring` `fh-node--live` `fh-node--icon` `fh-icon` `fh-node--solid`
+
+### NOD-1 · Dot
+
+#### NOD-1.1 · Dot
+
+```html
+<div class="fh-cluster"><span data-fh-size="xs"><span class="fh-node" data-fh="NOD-1.1" aria-hidden="true"></span></span><span data-fh-size="sm"><span class="fh-node" data-fh="NOD-1.1" aria-hidden="true"></span></span><span data-fh-size="md"><span class="fh-node" data-fh="NOD-1.1" aria-hidden="true"></span></span><span data-fh-size="lg"><span class="fh-node" data-fh="NOD-1.1" aria-hidden="true"></span></span><span data-fh-size="xl"><span class="fh-node" data-fh="NOD-1.1" aria-hidden="true"></span></span></div>
+```
+
+#### NOD-1.2 · Dot, toned
+
+```html
+<div class="fh-cluster"><span data-fh-size="xs"><span class="fh-node" data-fh="NOD-1.2" data-tone="lime" aria-hidden="true"></span></span><span data-fh-size="sm"><span class="fh-node" data-fh="NOD-1.2" data-tone="lime" aria-hidden="true"></span></span><span data-fh-size="md"><span class="fh-node" data-fh="NOD-1.2" data-tone="lime" aria-hidden="true"></span></span><span data-fh-size="lg"><span class="fh-node" data-fh="NOD-1.2" data-tone="lime" aria-hidden="true"></span></span><span data-fh-size="xl"><span class="fh-node" data-fh="NOD-1.2" data-tone="lime" aria-hidden="true"></span></span></div>
+```
+
+#### NOD-1.3 · Ring
+
+```html
+<div class="fh-cluster"><span data-fh-size="xs"><span class="fh-node fh-node--ring" data-fh="NOD-1.3" aria-hidden="true"></span></span><span data-fh-size="sm"><span class="fh-node fh-node--ring" data-fh="NOD-1.3" aria-hidden="true"></span></span><span data-fh-size="md"><span class="fh-node fh-node--ring" data-fh="NOD-1.3" aria-hidden="true"></span></span><span data-fh-size="lg"><span class="fh-node fh-node--ring" data-fh="NOD-1.3" aria-hidden="true"></span></span><span data-fh-size="xl"><span class="fh-node fh-node--ring" data-fh="NOD-1.3" aria-hidden="true"></span></span></div>
+```
+
+#### NOD-1.4 · Live
+
+```html
+<div class="fh-cluster"><span data-fh-size="xs"><span class="fh-node fh-node--live" data-fh="NOD-1.4" aria-hidden="true"></span></span><span data-fh-size="sm"><span class="fh-node fh-node--live" data-fh="NOD-1.4" aria-hidden="true"></span></span><span data-fh-size="md"><span class="fh-node fh-node--live" data-fh="NOD-1.4" aria-hidden="true"></span></span><span data-fh-size="lg"><span class="fh-node fh-node--live" data-fh="NOD-1.4" aria-hidden="true"></span></span><span data-fh-size="xl"><span class="fh-node fh-node--live" data-fh="NOD-1.4" aria-hidden="true"></span></span></div>
+```
+
+### NOD-2 · Icon
+
+#### NOD-2.1 · Icon
+
+```html
+<div class="fh-cluster"><span data-fh-size="xs"><span class="fh-node fh-node--icon" data-fh="NOD-2.1"><i class="fh-icon fh-icon--check" aria-hidden="true"></i></span></span><span data-fh-size="sm"><span class="fh-node fh-node--icon" data-fh="NOD-2.1"><i class="fh-icon fh-icon--check" aria-hidden="true"></i></span></span><span data-fh-size="md"><span class="fh-node fh-node--icon" data-fh="NOD-2.1"><i class="fh-icon fh-icon--check" aria-hidden="true"></i></span></span><span data-fh-size="lg"><span class="fh-node fh-node--icon" data-fh="NOD-2.1"><i class="fh-icon fh-icon--check" aria-hidden="true"></i></span></span><span data-fh-size="xl"><span class="fh-node fh-node--icon" data-fh="NOD-2.1"><i class="fh-icon fh-icon--check" aria-hidden="true"></i></span></span></div>
+```
+
+#### NOD-2.2 · Icon, solid
+
+```html
+<div class="fh-cluster"><span data-fh-size="xs"><span class="fh-node fh-node--icon fh-node--solid" data-fh="NOD-2.2"><i class="fh-icon fh-icon--check" aria-hidden="true"></i></span></span><span data-fh-size="sm"><span class="fh-node fh-node--icon fh-node--solid" data-fh="NOD-2.2"><i class="fh-icon fh-icon--check" aria-hidden="true"></i></span></span><span data-fh-size="md"><span class="fh-node fh-node--icon fh-node--solid" data-fh="NOD-2.2"><i class="fh-icon fh-icon--check" aria-hidden="true"></i></span></span><span data-fh-size="lg"><span class="fh-node fh-node--icon fh-node--solid" data-fh="NOD-2.2"><i class="fh-icon fh-icon--check" aria-hidden="true"></i></span></span><span data-fh-size="xl"><span class="fh-node fh-node--icon fh-node--solid" data-fh="NOD-2.2"><i class="fh-icon fh-icon--check" aria-hidden="true"></i></span></span></div>
 ```
 
 ## STA · Stats strip

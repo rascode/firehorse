@@ -1709,6 +1709,30 @@ Open tiles on one ruled grid: a solid icon block in the tile's tone, a numbered 
 </ul>
 ```
 
+### NOD · Node
+
+The mark on a timeline, one per entry, joined by a rail: a dot (a status with data-tone), a ring for what is still to come, a live pulse for what is happening now, or an icon. A square lane on the inline rail with a halo of the canvas, so a rail behind it stops short. Neutral. Each row runs extra small to extra large.
+
+```html
+<!-- NOD-1.1 · Dot › Dot -->
+<div class="fh-cluster"><span data-fh-size="xs"><span class="fh-node" data-fh="NOD-1.1" aria-hidden="true"></span></span><span data-fh-size="sm"><span class="fh-node" data-fh="NOD-1.1" aria-hidden="true"></span></span><span data-fh-size="md"><span class="fh-node" data-fh="NOD-1.1" aria-hidden="true"></span></span><span data-fh-size="lg"><span class="fh-node" data-fh="NOD-1.1" aria-hidden="true"></span></span><span data-fh-size="xl"><span class="fh-node" data-fh="NOD-1.1" aria-hidden="true"></span></span></div>
+
+<!-- NOD-1.2 · Dot › Dot, toned -->
+<div class="fh-cluster"><span data-fh-size="xs"><span class="fh-node" data-fh="NOD-1.2" data-tone="lime" aria-hidden="true"></span></span><span data-fh-size="sm"><span class="fh-node" data-fh="NOD-1.2" data-tone="lime" aria-hidden="true"></span></span><span data-fh-size="md"><span class="fh-node" data-fh="NOD-1.2" data-tone="lime" aria-hidden="true"></span></span><span data-fh-size="lg"><span class="fh-node" data-fh="NOD-1.2" data-tone="lime" aria-hidden="true"></span></span><span data-fh-size="xl"><span class="fh-node" data-fh="NOD-1.2" data-tone="lime" aria-hidden="true"></span></span></div>
+
+<!-- NOD-1.3 · Dot › Ring -->
+<div class="fh-cluster"><span data-fh-size="xs"><span class="fh-node fh-node--ring" data-fh="NOD-1.3" aria-hidden="true"></span></span><span data-fh-size="sm"><span class="fh-node fh-node--ring" data-fh="NOD-1.3" aria-hidden="true"></span></span><span data-fh-size="md"><span class="fh-node fh-node--ring" data-fh="NOD-1.3" aria-hidden="true"></span></span><span data-fh-size="lg"><span class="fh-node fh-node--ring" data-fh="NOD-1.3" aria-hidden="true"></span></span><span data-fh-size="xl"><span class="fh-node fh-node--ring" data-fh="NOD-1.3" aria-hidden="true"></span></span></div>
+
+<!-- NOD-1.4 · Dot › Live -->
+<div class="fh-cluster"><span data-fh-size="xs"><span class="fh-node fh-node--live" data-fh="NOD-1.4" aria-hidden="true"></span></span><span data-fh-size="sm"><span class="fh-node fh-node--live" data-fh="NOD-1.4" aria-hidden="true"></span></span><span data-fh-size="md"><span class="fh-node fh-node--live" data-fh="NOD-1.4" aria-hidden="true"></span></span><span data-fh-size="lg"><span class="fh-node fh-node--live" data-fh="NOD-1.4" aria-hidden="true"></span></span><span data-fh-size="xl"><span class="fh-node fh-node--live" data-fh="NOD-1.4" aria-hidden="true"></span></span></div>
+
+<!-- NOD-2.1 · Icon › Icon -->
+<div class="fh-cluster"><span data-fh-size="xs"><span class="fh-node fh-node--icon" data-fh="NOD-2.1"><i class="fh-icon fh-icon--check" aria-hidden="true"></i></span></span><span data-fh-size="sm"><span class="fh-node fh-node--icon" data-fh="NOD-2.1"><i class="fh-icon fh-icon--check" aria-hidden="true"></i></span></span><span data-fh-size="md"><span class="fh-node fh-node--icon" data-fh="NOD-2.1"><i class="fh-icon fh-icon--check" aria-hidden="true"></i></span></span><span data-fh-size="lg"><span class="fh-node fh-node--icon" data-fh="NOD-2.1"><i class="fh-icon fh-icon--check" aria-hidden="true"></i></span></span><span data-fh-size="xl"><span class="fh-node fh-node--icon" data-fh="NOD-2.1"><i class="fh-icon fh-icon--check" aria-hidden="true"></i></span></span></div>
+
+<!-- NOD-2.2 · Icon › Icon, solid -->
+<div class="fh-cluster"><span data-fh-size="xs"><span class="fh-node fh-node--icon fh-node--solid" data-fh="NOD-2.2"><i class="fh-icon fh-icon--check" aria-hidden="true"></i></span></span><span data-fh-size="sm"><span class="fh-node fh-node--icon fh-node--solid" data-fh="NOD-2.2"><i class="fh-icon fh-icon--check" aria-hidden="true"></i></span></span><span data-fh-size="md"><span class="fh-node fh-node--icon fh-node--solid" data-fh="NOD-2.2"><i class="fh-icon fh-icon--check" aria-hidden="true"></i></span></span><span data-fh-size="lg"><span class="fh-node fh-node--icon fh-node--solid" data-fh="NOD-2.2"><i class="fh-icon fh-icon--check" aria-hidden="true"></i></span></span><span data-fh-size="xl"><span class="fh-node fh-node--icon fh-node--solid" data-fh="NOD-2.2"><i class="fh-icon fh-icon--check" aria-hidden="true"></i></span></span></div>
+```
+
 ### STA · Stats strip
 
 One column, two, or a row, depending on the slot.

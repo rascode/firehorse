@@ -1,0 +1,98 @@
+/*
+ * Firehorse — Node (NOD)
+ * components/content · layer fh.components · docs /components/content/#NOD
+ * New part (Rascode, 2026-11-19: "Node (the timeline dot: status, ring, live pulse, icon)", on the inline rail).
+ *
+ * The mark on a timeline: one per entry, joined by a Rail. The node is a square lane the inline rail tall and wide;
+ * its mark sits in the middle with a halo of the canvas, so a rail running behind it stops short of the mark.
+ *
+ *   <span class="fh-node" aria-hidden="true"></span>                                  NOD-1.1 Dot
+ *   <span class="fh-node" data-tone="lime" aria-hidden="true"></span>                 NOD-1.2 Dot, toned (a status)
+ *   <span class="fh-node fh-node--ring" aria-hidden="true"></span>                    NOD-1.3 Ring (still to come)
+ *   <span class="fh-node fh-node--live" aria-hidden="true"></span>                    NOD-1.4 Live (a pulse: happening now)
+ *   <span class="fh-node fh-node--icon"><i class="fh-icon fh-icon--check" aria-hidden="true"></i></span>
+ *                                                                                      NOD-2.1 Icon (a tint and the icon)
+ *   <span class="fh-node fh-node--icon fh-node--solid"><i class="fh-icon fh-icon--check" aria-hidden="true"></i></span>
+ *                                                                                      NOD-2.2 Icon, solid
+ *
+ * Size: data-fh-size (xs to xl) on the node or any ancestor. The lane is the inline rail (18, 22, 28, 36 and 44px);
+ * the dot is a little over a third of it, the icon the icon rail. Neutral: with no tone the ink is the muted text,
+ * never the accent; data-tone gives it a status colour.
+ * The timeline (LST), milestones and phases (TML) draw their nodes from this stylesheet: their own
+ * markup only places the node (Rascode 2026-11-19: "Parts and adoption now").
+ * Knobs: --fh-node-size (the lane), --fh-node-dot, --fh-node-halo (the colour behind it, the canvas by default).
+ */
+
+@layer fh.components {
+  .fh-node {
+    display: inline-grid;
+    flex: none;
+    place-items: center;
+    inline-size: var(--fh-node-size, var(--fh-size-inline, 1.75rem));
+    block-size: var(--fh-node-size, var(--fh-size-inline, 1.75rem));
+    vertical-align: middle;
+  }
+
+  /* The mark: the node's own, and the ones the timeline patterns draw on their entries. */
+  .fh-node:not(.fh-node--icon)::before,
+  .fh-timeline > li::after,
+  .fh-milestones__item::before,
+  .fh-phases__stop::before {
+    --_lane: var(--fh-node-size, var(--fh-size-inline, 1.75rem));
+    --_ink: var(--fh-tone-fill, var(--fh-tone, var(--fh-color-text-muted)));
+    content: "";
+    box-sizing: border-box;
+    inline-size: var(--fh-node-dot, calc(var(--_lane) * 0.36));
+    block-size: var(--fh-node-dot, calc(var(--_lane) * 0.36));
+    border: 0 solid var(--_ink);
+    border-radius: var(--fh-radius-round);
+    background-color: var(--_ink);
+    box-shadow: 0 0 0 calc(var(--_lane) * 0.1) var(--fh-node-halo, var(--fh-color-canvas));
+  }
+
+  /* Ring: hollow, for what is still to come. */
+  .fh-node--ring::before,
+  .fh-milestones__item:not([data-state="done"], [data-state="now"])::before,
+  .fh-phases__stop:not([data-state="done"], [data-state="now"])::before {
+    border-width: max(var(--fh-border-thick), calc(var(--_lane) * 0.06));
+    background-color: var(--fh-node-halo, var(--fh-color-canvas));
+  }
+
+  /* Live: the dot with a pulse in its own ink, for what is happening now. */
+  .fh-node--live::before,
+  .fh-milestones__item[data-state="now"]::before,
+  .fh-phases__stop[data-state="now"]::before {
+    animation: fh-node-pulse var(--fh-duration-pulse) var(--fh-ease-out) infinite;
+  }
+
+  @keyframes fh-node-pulse {
+    0% { box-shadow: 0 0 0 calc(var(--_lane) * 0.1) var(--fh-node-halo, var(--fh-color-canvas)), 0 0 0 0 color-mix(in oklab, var(--_ink) 45%, transparent); }
+    100% { box-shadow: 0 0 0 calc(var(--_lane) * 0.1) var(--fh-node-halo, var(--fh-color-canvas)), 0 0 0 calc(var(--_lane) * 0.32) transparent; }
+  }
+
+  /* Icon: the whole lane is a disc, tinted with the ink; the icon on the icon rail. Solid fills it. */
+  .fh-node--icon {
+    --_ink: var(--fh-tone-fill, var(--fh-tone, var(--fh-color-text-muted)));
+    border-radius: var(--fh-radius-round);
+    background-color: color-mix(in oklab, var(--_ink) 14%, var(--fh-node-halo, var(--fh-color-canvas)));
+    box-shadow: 0 0 0 calc(var(--fh-node-size, var(--fh-size-inline, 1.75rem)) * 0.1) var(--fh-node-halo, var(--fh-color-canvas));
+    color: var(--fh-tone, var(--fh-color-text));
+
+    & > :is(.fh-icon, svg) { --fh-icon-size: var(--fh-size-icon, 1rem); inline-size: var(--fh-size-icon, 1rem); block-size: var(--fh-size-icon, 1rem); }
+  }
+
+  .fh-node--solid {
+    background-color: var(--_ink);
+    color: var(--fh-color-on-tone);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .fh-node--live::before,
+    .fh-milestones__item[data-state="now"]::before,
+    .fh-phases__stop[data-state="now"]::before { animation: none; }
+  }
+
+  @media (forced-colors: active) {
+    .fh-node::before { forced-color-adjust: none; background-color: CanvasText; border-color: CanvasText; }
+  }
+}
