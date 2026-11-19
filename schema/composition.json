@@ -1260,6 +1260,10 @@
         }
       ]
     },
+    "DEN": {
+      "layer": "token",
+      "transparent": false
+    },
     "DET": {
       "layer": "part",
       "transparent": false
@@ -1754,6 +1758,10 @@
           "default": "AVT"
         }
       ]
+    },
+    "HGR": {
+      "layer": "composite",
+      "transparent": false
     },
     "HLP": {
       "layer": "token",
@@ -4547,18 +4555,6 @@
       "layer": "token",
       "transparent": false
     },
-    "SZS": {
-      "layer": "token",
-      "transparent": false
-    },
-    "DEN": {
-      "layer": "token",
-      "transparent": false
-    },
-    "WTR": {
-      "layer": "token",
-      "transparent": false
-    },
     "SPD": {
       "layer": "token",
       "transparent": false
@@ -4712,6 +4708,10 @@
           "required": false
         }
       ]
+    },
+    "SPT": {
+      "layer": "part",
+      "transparent": true
     },
     "SRC": {
       "layer": "section",
@@ -4877,10 +4877,6 @@
       ]
     },
     "STK": {
-      "layer": "part",
-      "transparent": true
-    },
-    "SPT": {
       "layer": "part",
       "transparent": true
     },
@@ -5151,6 +5147,10 @@
     },
     "SUM": {
       "layer": "composite",
+      "transparent": false
+    },
+    "SZS": {
+      "layer": "token",
       "transparent": false
     },
     "TAB": {
@@ -5973,6 +5973,10 @@
     },
     "WRT": {
       "layer": "part",
+      "transparent": false
+    },
+    "WTR": {
+      "layer": "token",
       "transparent": false
     }
   },

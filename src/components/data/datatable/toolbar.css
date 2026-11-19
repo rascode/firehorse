@@ -61,7 +61,7 @@
     align-items: center;
     gap: var(--fh-gap-related);
     margin: 0;
-    font-size: var(--fh-text-body);
+    font-size: var(--fh-type-body);
     font-weight: var(--fh-weight-medium);
     letter-spacing: var(--fh-tracking-heading);
     white-space: nowrap;
@@ -70,7 +70,7 @@
   .fh-dt__count {
     color: var(--fh-color-text-subtle);
     font-family: var(--fh-font-mono);
-    font-size: var(--fh-text-label);
+    font-size: var(--fh-type-label);
     letter-spacing: var(--fh-tracking-caps);
     white-space: nowrap;
   }
@@ -83,7 +83,7 @@
     min-block-size: var(--_ctl);
     border: var(--fh-border-thin) var(--fh-card-border-style, solid) var(--fh-color-border);
     background-color: transparent;
-    font-size: var(--fh-text-small);
+    font-size: var(--fh-type-body-sm);
     transition: border-color var(--fh-duration-fast) var(--fh-ease-standard);
 
     block-size: var(--_ctl);
@@ -114,7 +114,7 @@
     background: none;
     color: var(--fh-color-text-muted);
     font: inherit;
-    font-size: var(--fh-text-small);
+    font-size: var(--fh-type-body-sm);
     white-space: nowrap;
     cursor: var(--fh-cursor-action);
 
@@ -134,7 +134,7 @@
     & b {
       color: var(--fh-tone);
       font-family: var(--fh-font-mono);
-      font-size: var(--fh-text-label);
+      font-size: var(--fh-type-label);
       font-weight: var(--fh-weight-medium);
     }
   }
@@ -167,7 +167,7 @@
       margin: 0 0 var(--fh-gap-bound);
       color: var(--fh-color-text-subtle);
       font-family: var(--fh-font-mono);
-      font-size: var(--fh-text-label);
+      font-size: var(--fh-type-label);
       font-weight: var(--fh-weight-medium);
       letter-spacing: var(--fh-tracking-wider);
       text-transform: uppercase;
@@ -188,7 +188,7 @@
     gap: var(--fh-gap-bound);
     align-items: center;
 
-    & :is(select, input) { min-block-size: 2rem; padding-block: var(--fh-gap-bound); font-size: var(--fh-text-small); }
+    & :is(select, input) { min-block-size: 2rem; padding-block: var(--fh-gap-bound); font-size: var(--fh-type-body-sm); }
   }
 
   .fh-dt__field-row {

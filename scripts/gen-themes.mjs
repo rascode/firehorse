@@ -19,6 +19,7 @@
 import { readFileSync, writeFileSync, readdirSync, mkdirSync } from "node:fs";
 import { join, dirname, basename, resolve as resolvePath } from "node:path";
 import { fileURLToPath } from "node:url";
+import { ladder, roleTokenNames } from "./type-scale.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const strip = (s) => s.replace(/\/\*[\s\S]*?\*\//g, "");
@@ -30,6 +31,8 @@ const primitivesCss = read("primitives.css");
 const semanticCss = read("semantic.css");
 const adaptiveCss = read("adaptive.css");
 const configCss = read("config.css");
+const typeCss = read("type.css");
+const typeConfig = JSON.parse(readFileSync(join(root, "src/tokens/type.config.json"), "utf8"));
 
 const primitives = Object.fromEntries(decls(primitivesCss));
 const semanticBlock = semanticCss.match(/:root\s*\{([^}]*--fh-color-canvas[^}]*)\}/)[1];
@@ -60,21 +63,9 @@ const CONFIG_KEYS = {
   rows: "rows",
   type: "type",
 };
-const TYPE_TIER_KEYS = new Set([
-  "--fh-type-value",
-  "--fh-type-meta",
-  "--fh-type-label",
-  "--fh-type-value-weight",
-  "--fh-type-name-weight",
-  "--fh-type-value-tracking",
-  "--fh-type-figure-tracking",
-  "--fh-type-meta-weight",
-  "--fh-type-meta-tracking",
-  "--fh-type-label-weight",
-  "--fh-type-label-tracking",
-  "--fh-type-label-case",
-  "--fh-type-field-floor",
-]);
+// Every role token a theme's type block may set (see src/tokens/type.config.json).
+const TYPE_ROLE_TOKENS = roleTokenNames(typeConfig.roles);
+const TYPE_PROPS = { size: "", step: "", family: "-family", weight: "-weight", leading: "-leading", tracking: "-tracking", case: "-case", color: "-color" };
 
 /* —— OKLCH ⇄ sRGB ——————————————————————————————————————————— */
 const toLin = (x) => (x <= 0.04045 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4);
@@ -125,6 +116,7 @@ export function compile(def, { source = "" } = {}) {
   // (used to preview the defaults in a page that has a theme applied).
   if (def.base) {
     for (const [n, v] of Object.entries(primitives)) add(n, v);
+    for (const [n, v] of decls(typeCss)) add(n, v);
     for (const [n, v] of decls(adaptiveCss.slice(0, adaptiveCss.indexOf("@supports")).match(/:root\s*\{([^}]*)\}/)[1])) if (/^--fh-ember-/.test(n)) add(n, v);
   }
 
@@ -138,20 +130,22 @@ export function compile(def, { source = "" } = {}) {
   if (font.mono) add("--fh-font-mono", font.mono);
   if (font.script) add("--fh-font-script", font.script);
 
+  // Type: type.scale rebuilds the ladder (--fh-step-1 to N) from the theme's own numbers; every other key in
+  // type names a role (h1, body, label, value ...) and sets its size or step, family, weight, leading,
+  // tracking, case or colour. A theme never sets a raw size on a role it could get from a step.
   const type = def.type ?? {};
-  const setType = (block, map) => {
-    for (const [key, token] of Object.entries(map)) {
-      const v = block?.[key];
+  if (type.scale) for (const x of ladder({ ...typeConfig.scale, ...type.scale })) add(`--fh-step-${x.step}`, x.value);
+  for (const [role, block] of Object.entries(type)) {
+    if (role === "scale" || role === "fieldFloor") continue;
+    if (!typeConfig.roles[role]) { errors.push(`type: unknown role "${role}"`); continue; }
+    for (const [key, v] of Object.entries(block ?? {})) {
       if (v == null || v === "") continue;
-      if (!TYPE_TIER_KEYS.has(token)) { errors.push(`type: unknown token "${token}"`); continue; }
-      add(token, String(v));
+      if (!(key in TYPE_PROPS)) { errors.push(`type.${role}: unknown property "${key}"`); continue; }
+      const token = `--fh-type-${role}${TYPE_PROPS[key]}`;
+      if (!TYPE_ROLE_TOKENS.has(token)) { errors.push(`type: unknown token "${token}"`); continue; }
+      add(token, key === "step" ? `var(--fh-step-${v})` : String(v));
     }
-  };
-  setType(type.value, { size: "--fh-type-value", weight: "--fh-type-value-weight", tracking: "--fh-type-value-tracking" });
-  setType(type.figure, { tracking: "--fh-type-figure-tracking" });
-  setType(type.name, { weight: "--fh-type-name-weight" });
-  setType(type.meta, { size: "--fh-type-meta", weight: "--fh-type-meta-weight", tracking: "--fh-type-meta-tracking" });
-  setType(type.label, { size: "--fh-type-label", weight: "--fh-type-label-weight", tracking: "--fh-type-label-tracking", case: "--fh-type-label-case" });
+  }
   if (type.fieldFloor != null) add("--fh-type-field-floor", String(type.fieldFloor));
 
   // Neutral ramp: every gray keeps its lightness and takes the theme's hue.

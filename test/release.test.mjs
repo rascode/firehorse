@@ -84,7 +84,7 @@ for (const f of files) {
   const html = readFileSync(f, "utf8"), rel = f.slice(root.length + 1);
   const description = html.match(/<meta name="description" content="([^"]*)"/)?.[1];
   if (description == null) continue;
-  const lede = html.match(/<p class="fh-lede">([\s\S]*?)<\/p>/)?.[1] ?? "";
+  const lede = html.match(/<p class="fh-subtitle-1">([\s\S]*?)<\/p>/)?.[1] ?? "";
   copyChecked++;
   for (const [name, id] of heldNames) {
     if (ALLOW.has(name)) continue;

@@ -29,21 +29,6 @@
     --fh-color-canvas: light-dark(var(--fh-gray-50), var(--fh-gray-950));
     --fh-color-surface: light-dark(var(--fh-gray-0), var(--fh-gray-925));
     --fh-color-surface-raised: light-dark(var(--fh-gray-0), var(--fh-gray-900));
-    /* Headings, set per theme: the secondary header (section titles, .fh-heading) and the display
-     * (hero, .fh-display). Size, weight and tracking travel together. */
-    --fh-heading-size: clamp(1.4rem, 1rem + 1.5vw, 2.2rem);
-    --fh-heading-weight: var(--fh-weight-heavy);
-    --fh-heading-tracking: var(--fh-tracking-tight);
-    --fh-display-weight: var(--fh-weight-heavy);
-    /* The page title: as heavy as the display and the heading above and below it (Rascode, 2026-11-19). */
-    --fh-title-weight: var(--fh-weight-heavy);
-    /* Supporting lines: the lede pairs with a title, the intro pairs with a heading. */
-    --fh-lede-size: var(--fh-text-subtitle);
-    --fh-lede-weight: var(--fh-weight-medium);
-    --fh-intro-size: var(--fh-text-lede);
-    --fh-intro-weight: var(--fh-weight-regular);
-    /* Card and block titles: one step under the heading, same face, so every title reads as one voice. */
-    --fh-subheading-weight: var(--fh-weight-bold);
     /* Every mono caps action label (buttons, action links, a menu's pill actions) carries one weight, so
        an action reads the same wherever it sits (Rascode, 2026-11-19: "a heavier weight, standardized"). */
     --fh-action-label-weight: var(--fh-weight-heavy);

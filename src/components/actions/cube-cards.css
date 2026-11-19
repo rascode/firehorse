@@ -53,9 +53,9 @@
     min-inline-size: 0;
 
     & b { overflow: hidden; font-weight: var(--fh-weight-medium); text-overflow: ellipsis; white-space: nowrap; }
-    & small { color: var(--fh-color-text-subtle); font-size: var(--fh-text-caption); line-height: var(--fh-leading-snug); }
+    & small { color: var(--fh-color-text-subtle); font-size: var(--fh-type-caption); line-height: var(--fh-leading-snug); }
   }
-  .fh-cube-card__trend { margin-inline-start: auto; color: var(--fh-color-text-subtle); font-family: var(--fh-font-mono); font-size: var(--fh-text-label); white-space: nowrap; }
+  .fh-cube-card__trend { margin-inline-start: auto; color: var(--fh-color-text-subtle); font-family: var(--fh-font-mono); font-size: var(--fh-type-label); white-space: nowrap; }
   .fh-cube-card__trend[data-dir="up"] { color: var(--fh-color-success); }
   .fh-cube-card__trend[data-dir="down"] { color: var(--fh-color-danger); }
   /* Strip: the cards joined into one etched strip, kept quiet (the page

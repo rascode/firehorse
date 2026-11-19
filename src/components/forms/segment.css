@@ -47,13 +47,13 @@
 @layer fh.components {
   /* The family's measures (see above). .fh-dictate is the dictation field's own name for the mode toggle. */
   :is(.fh-segment, .fh-dictate) {
-    --_text: var(--fh-segment-text, var(--fh-text-label));
+    --_text: var(--fh-segment-text, var(--fh-type-label));
     --_pad-b: var(--fh-segment-pad-block, var(--fh-gap-bound));
     --_pad-i: var(--fh-segment-pad-inline, var(--fh-inset-control));
     --_frame: var(--fh-segment-frame, var(--fh-item-frame));
     --_etch: var(--fh-border-thin) var(--fh-card-border-style, dashed) var(--fh-color-etch);
   }
-  .fh-segment--lg { --_text: var(--fh-segment-text, var(--fh-text-caption)); }
+  .fh-segment--lg { --_text: var(--fh-segment-text, var(--fh-type-caption)); }
 
   /* SEG-1.1 Switch, and the frame every grouped variant shares. */
   :is(.fh-segment, .fh-dictate) {
@@ -116,7 +116,7 @@
     text-transform: none;
     letter-spacing: normal;
     font-family: var(--fh-font-sans);
-    font-size: var(--fh-text-small);
+    font-size: var(--fh-type-body-sm);
   }
 
   /* SEG-2.1 Rolling toggle: the whole pill is the button, as tall as a switch (its padding is an

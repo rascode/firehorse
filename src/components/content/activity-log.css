@@ -55,7 +55,7 @@
     /* Family values: one set for every variant. --lg is the only step. */
     --_av: var(--fh-activity-log-avatar, 2rem);
     --_media: var(--fh-activity-log-media, 14rem);
-    --_text: var(--fh-activity-log-text, var(--fh-text-small));
+    --_text: var(--fh-activity-log-text, var(--fh-type-body-sm));
     --_gap: var(--fh-activity-log-gap, var(--fh-inset-card));
     --_rail: var(--fh-border-thin) var(--fh-card-border-style, dashed) var(--fh-color-etch);
 
@@ -68,7 +68,7 @@
   .fh-activity-log--lg {
     --_av: var(--fh-activity-log-avatar-lg, 2.5rem);
     --_media: var(--fh-activity-log-media-lg, 16.5rem);
-    --_text: var(--fh-activity-log-text-lg, var(--fh-text-body));
+    --_text: var(--fh-activity-log-text-lg, var(--fh-type-body));
   }
 
   /* —— Bar: title and the Rendered | Plain text switch ———————— */
@@ -155,7 +155,7 @@
   .fh-activity-log__time {
     color: var(--fh-color-text-subtle);
     font-family: var(--fh-font-mono);
-    font-size: var(--fh-text-micro);
+    font-size: var(--fh-type-fine);
     letter-spacing: var(--fh-tracking-mono);
     font-variant-numeric: tabular-nums;
   }
@@ -208,7 +208,7 @@
       background-color: var(--fh-color-surface-sunken);
       white-space: pre;
 
-      & code { padding: 0; background: none; font-size: var(--fh-text-micro); }
+      & code { padding: 0; background: none; font-size: var(--fh-type-fine); }
     }
 
     & blockquote {
@@ -332,7 +332,7 @@
   .fh-activity-log__count {
     color: var(--fh-color-text-subtle);
     font-family: var(--fh-font-mono);
-    font-size: var(--fh-text-micro);
+    font-size: var(--fh-type-fine);
     letter-spacing: var(--fh-tracking-mono);
     font-variant-numeric: tabular-nums;
   }

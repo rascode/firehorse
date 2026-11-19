@@ -66,7 +66,7 @@
     gap: var(--fh-social-name-gap, 0.35em);
     margin: 0;
     font-family: var(--fh-font-display);
-    font-size: var(--fh-social-name, var(--fh-text-h3));
+    font-size: var(--fh-social-name, var(--fh-type-h4));
     font-weight: var(--fh-weight-bold);
     letter-spacing: var(--fh-tracking-heading);
   }
@@ -77,7 +77,7 @@
   .fh-social__bio {
     margin: 0;
     color: var(--fh-color-text-muted);
-    font-size: var(--fh-text-small);
+    font-size: var(--fh-type-body-sm);
     line-height: var(--fh-leading-normal);
   }
   .fh-social__foot {
@@ -94,7 +94,7 @@
   }
   .fh-social__stats > div { display: flex; align-items: center; gap: var(--fh-social-stat-gap, 0.35em); }
   .fh-social__stats dt { display: inline-flex; color: var(--fh-color-text-muted); }
-  .fh-social__stats dd { margin: 0; font-weight: var(--fh-weight-bold); font-variant-numeric: tabular-nums; font-size: var(--fh-text-small); }
+  .fh-social__stats dd { margin: 0; font-weight: var(--fh-weight-bold); font-variant-numeric: tabular-nums; font-size: var(--fh-type-body-sm); }
   .fh-social__foot > .fh-button { border-radius: var(--fh-radius-pill); }
 
   /* —— Full-bleed treatments —— */

@@ -30,7 +30,7 @@
    */
   :is(.fh-env, .fh-env-pill, .fh-env-menu) {
     --_env-tone: var(--fh-env-tone, var(--fh-color-text-subtle));
-    --_env-text: var(--fh-env-text, var(--fh-text-label));
+    --_env-text: var(--fh-env-text, var(--fh-type-label));
     --_env-weight: var(--fh-env-weight, var(--fh-weight-medium));
     --_env-leading: var(--fh-env-leading, var(--fh-leading-snug));
     --_env-pad-b: var(--fh-env-pad-block, var(--fh-gap-bound));
@@ -210,7 +210,7 @@
       margin-inline-start: auto;
       color: var(--fh-color-text-subtle);
       font-family: var(--fh-font-mono);
-      font-size: var(--fh-text-micro);
+      font-size: var(--fh-type-fine);
     }
   }
 
@@ -221,7 +221,7 @@
     margin: 0;
     padding: var(--_env-pad-b) var(--_pad-i, var(--fh-inset-tile)) var(--_item-b, var(--fh-inset-tight));
     color: var(--fh-color-text-muted);
-    font-size: var(--fh-text-caption);
+    font-size: var(--fh-type-caption);
 
     & b {
       color: var(--_env-tone);

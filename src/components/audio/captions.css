@@ -19,7 +19,7 @@
   }
   .fh-captions__line {
     margin: 0;
-    font-size: var(--fh-text-lede);
+    font-size: var(--fh-type-body-lg);
     font-weight: var(--fh-weight-medium);
     letter-spacing: var(--fh-tracking-body);
     line-height: var(--fh-leading-snug);

@@ -22,7 +22,7 @@
    *   --fh-empty-hatch          the hatch's line colour (border);  --fh-empty-hatch-step  its spacing (hatch-step)
    *   --fh-empty-icon-box       the icon box (control-height);  --fh-empty-icon  the icon (1em) */
   .fh-empty {
-    --_title: var(--fh-empty-title, var(--fh-text-h4));
+    --_title: var(--fh-empty-title, var(--fh-type-h5));
     --_title-weight: var(--fh-empty-title-weight, var(--fh-weight-bold));
     --_tracking: var(--fh-empty-tracking, var(--fh-tracking-heading));
     --_leading: var(--fh-empty-leading, var(--fh-leading-heading));

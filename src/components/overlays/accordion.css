@@ -26,7 +26,7 @@
       gap: var(--fh-gap-sectioned);
       padding: var(--fh-inset-card) clamp(var(--fh-inset-tile), var(--fh-accordion-pad, 3cqi), var(--fh-inset-card));
       color: var(--fh-color-text);
-      font-size: var(--fh-text-body);
+      font-size: var(--fh-type-body);
       font-weight: var(--fh-weight-semibold);
       letter-spacing: var(--fh-tracking-heading);
       line-height: var(--fh-leading-normal);

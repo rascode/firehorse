@@ -46,7 +46,7 @@
     background-color: var(--fh-color-surface-raised);
     color: var(--fh-color-text);
     box-shadow: 0 0 0 var(--fh-border-thin) var(--fh-color-border), var(--fh-shadow-panel);
-    font-size: var(--fh-text-small);
+    font-size: var(--fh-type-body-sm);
   }
 
   .fh-invoice__cover {
@@ -72,7 +72,7 @@
   .fh-invoice__number {
     margin: 0;
     font-family: var(--fh-font-mono);
-    font-size: var(--fh-text-micro);
+    font-size: var(--fh-type-fine);
     font-weight: var(--fh-weight-bold);
     letter-spacing: var(--fh-tracking-wide);
   }
@@ -80,7 +80,7 @@
     grid-column: 1 / -1;
     margin: 0;
     font-family: var(--fh-font-display);
-    font-size: var(--fh-invoice-title-text, var(--fh-text-display));
+    font-size: var(--fh-invoice-title-text, var(--fh-type-display-2));
     font-weight: var(--fh-weight-bold);
     line-height: 0.95;
     letter-spacing: var(--fh-tracking-tightest);
@@ -93,7 +93,7 @@
     margin: 0 0 var(--fh-gap-related);
     color: var(--fh-color-text-subtle);
     font-family: var(--fh-font-mono);
-    font-size: var(--fh-text-micro);
+    font-size: var(--fh-type-fine);
     font-weight: var(--fh-weight-regular);
     letter-spacing: var(--fh-tracking-wide);
     text-transform: uppercase;
@@ -169,7 +169,7 @@
     justify-self: end;
     margin: calc(var(--fh-gap-grouped-wide) * -1) 0 0;
     font-family: var(--fh-font-script);
-    font-size: var(--fh-invoice-sign-text, var(--fh-text-h2));
+    font-size: var(--fh-invoice-sign-text, var(--fh-type-h2));
     line-height: var(--fh-leading-none);
   }
 
@@ -201,7 +201,7 @@
   .fh-invoice--classic .fh-invoice__title {
     grid-column: 1;
     grid-row: 2;
-    font-size: var(--fh-text-body);
+    font-size: var(--fh-type-body);
     font-weight: var(--fh-weight-bold);
     letter-spacing: var(--fh-tracking-caps);
     text-transform: uppercase;
@@ -248,7 +248,7 @@
     background-color: var(--fh-color-surface-raised);
     color: var(--fh-color-text);
     box-shadow: 0 0 0 var(--fh-border-thin) var(--fh-color-border), var(--fh-shadow-overlay);
-    font-size: var(--fh-text-small);
+    font-size: var(--fh-type-body-sm);
   }
   .fh-pay--float {
     position: sticky;
@@ -278,7 +278,7 @@
   .fh-pay__doc small {
     color: var(--fh-color-text-subtle);
     font-family: var(--fh-font-mono);
-    font-size: var(--fh-text-micro);
+    font-size: var(--fh-type-fine);
   }
   .fh-pay__amount {
     padding-inline: var(--fh-inset-tight);
@@ -317,7 +317,7 @@
     background-color: var(--fh-color-surface-raised);
     color: var(--fh-color-text);
     box-shadow: 0 0 0 var(--fh-border-thin) var(--fh-color-border), var(--fh-shadow-overlay);
-    font-size: var(--fh-text-small);
+    font-size: var(--fh-type-body-sm);
   }
   .fh-pay__panel:popover-open {
     display: grid;
@@ -381,13 +381,13 @@
   .fh-pay__details dt {
     color: var(--fh-color-text-subtle);
     font-family: var(--fh-font-mono);
-    font-size: var(--fh-text-micro);
+    font-size: var(--fh-type-fine);
     letter-spacing: var(--fh-tracking-wide);
     text-transform: uppercase;
   }
   .fh-pay__total > b {
     font-family: var(--fh-font-figure, var(--fh-font-display));
-    font-size: var(--fh-pay-total-text, var(--fh-text-stat));
+    font-size: var(--fh-pay-total-text, var(--fh-type-stat));
     font-weight: var(--fh-weight-bold);
     line-height: var(--fh-leading-none);
     letter-spacing: var(--fh-tracking-snug);
@@ -406,7 +406,7 @@
     padding: var(--fh-inset-control) var(--fh-inset-tile);
     color: var(--fh-color-text-muted);
     font-family: var(--fh-font-mono);
-    font-size: var(--fh-text-micro);
+    font-size: var(--fh-type-fine);
     letter-spacing: var(--fh-tracking-wide);
     text-transform: uppercase;
     cursor: var(--fh-cursor-action);

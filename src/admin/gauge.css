@@ -76,7 +76,7 @@
       max-inline-size: calc(100cqi - var(--_w) * 4);
       color: var(--fh-color-text-subtle);
       font-family: var(--fh-font-mono);
-      font-size: max(var(--fh-text-micro), var(--fh-gauge-caption, calc(100cqi / 14)));
+      font-size: max(var(--fh-type-fine), var(--fh-gauge-caption, calc(100cqi / 14)));
       letter-spacing: var(--fh-tracking-wider);
       line-height: 1.2;
       text-transform: uppercase;

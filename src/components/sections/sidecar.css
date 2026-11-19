@@ -41,9 +41,9 @@
    * fires fh:sidecar-resize with detail { width }. The handle hides when
    * the sidecar is under 22rem. */
   .fh-sidecar {
-    --fh-text-body: var(--fh-sidecar-text, 0.8125rem);
-    --fh-text-small: var(--fh-sidecar-small, 0.78rem);
-    --fh-text-caption: var(--fh-sidecar-caption, 0.72rem);
+    --fh-type-body: var(--fh-sidecar-text, 0.8125rem);
+    --fh-type-body-sm: var(--fh-sidecar-small, 0.78rem);
+    --fh-type-caption: var(--fh-sidecar-caption, 0.72rem);
     --fh-panel-section-title: var(--fh-sidecar-section-title, 1.08em);
     --fh-panel-section-icon: var(--fh-sidecar-section-icon, 1rem);
 
@@ -52,7 +52,7 @@
     padding: 0;
     overflow: hidden;
     color: var(--fh-color-text);
-    font-size: var(--fh-text-body);
+    font-size: var(--fh-type-body);
     line-height: var(--fh-leading-normal);
     container: fh-sidecar / inline-size;
   }
@@ -90,7 +90,7 @@
     gap: var(--fh-gap-related);
     color: var(--fh-color-text-subtle);
     font-family: var(--fh-font-mono);
-    font-size: var(--fh-text-label);
+    font-size: var(--fh-type-label);
     letter-spacing: var(--fh-tracking-wider);
     text-transform: uppercase;
   }
@@ -142,7 +142,7 @@
   .fh-sidecar__sub {
     margin: var(--fh-gap-bound) 0 0;
     color: var(--fh-color-text-muted);
-    font-size: var(--fh-text-small);
+    font-size: var(--fh-type-body-sm);
     overflow-wrap: anywhere;
   }
 
@@ -154,7 +154,7 @@
 
     & > .fh-chip {
       padding: var(--fh-gap-bound) var(--fh-inset-tight);
-      font-size: var(--fh-text-caption);
+      font-size: var(--fh-type-caption);
     }
   }
 

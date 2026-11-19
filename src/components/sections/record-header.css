@@ -85,7 +85,7 @@
 
   .fh-record__title {
     margin: 0;
-    font-size: var(--fh-record-title, var(--fh-text-h2));
+    font-size: var(--fh-record-title, var(--fh-type-h2));
     font-weight: var(--fh-weight-medium);
     letter-spacing: var(--fh-tracking-heading);
     line-height: var(--fh-leading-tight);
@@ -105,7 +105,7 @@
     margin: var(--fh-gap-bound) 0 0;
     color: var(--fh-color-text-subtle);
     font-family: var(--fh-font-mono);
-    font-size: var(--fh-text-label);
+    font-size: var(--fh-type-label);
     letter-spacing: var(--fh-tracking-wider);
     text-transform: uppercase;
 

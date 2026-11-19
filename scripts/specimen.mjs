@@ -276,16 +276,16 @@ ${g.items.map((e) => `            <a class="site-variant" href="#${e.id}" data-s
         <ol>${crumbs}</ol>
       </nav>
       <div class="site-specimen__title">
-        <h1 class="fh-display" id="specimen-title">${esc(f.name)}</h1>
-        <p class="site-specimen__meta"><code class="fh-chip fh-chip--plain fh-mono" id="${f.id}">${f.id}</code> <span class="fh-chip fh-chip--tone" data-tone="${tier === "pro" ? "fuchsia" : tone}" data-specimen-tier>${tier === "pro" ? "Pro" : "Free"}</span>${previewChip(stageOf(f.id)) ? " " + previewChip(stageOf(f.id)) : ""}${held}</p>
+        <h1 class="fh-display-2" id="specimen-title">${esc(f.name)}</h1>
+        <p class="site-specimen__meta"><code class="fh-chip fh-chip--plain fh-code" id="${f.id}">${f.id}</code> <span class="fh-chip fh-chip--tone" data-tone="${tier === "pro" ? "fuchsia" : tone}" data-specimen-tier>${tier === "pro" ? "Pro" : "Free"}</span>${previewChip(stageOf(f.id)) ? " " + previewChip(stageOf(f.id)) : ""}${held}</p>
       </div>
-      ${f.summary ? `<p class="fh-lede">${esc(f.summary)}</p>` : ""}
+      ${f.summary ? `<p class="fh-subtitle-1">${esc(f.summary)}</p>` : ""}
       <div class="site-specimen__modebar">
         <div class="fh-segment fh-segment--mode" role="group" aria-label="Colour mode of the previews" data-specimen-mode data-fh="SEG-2.3">
           <button type="button" data-mode="dark" aria-pressed="true"><i class="fh-icon fh-icon--moon" aria-hidden="true"></i>Dark</button>
           <button type="button" data-mode="light" aria-pressed="false"><i class="fh-icon fh-icon--sun" aria-hidden="true"></i>Light</button>
         </div>
-        <span class="fh-small fh-muted">Shows every preview below in dark or light.</span>
+        <span class="fh-body-sm fh-muted">Shows every preview below in dark or light.</span>
       </div>
     </section>
 
@@ -295,29 +295,29 @@ ${stages}
       </div>
 ${switcher}      <div class="site-specimen__panels">
         <section class="site-specimen__panel" aria-labelledby="panel-markup" data-specimen-panel="markup">
-          <h2 class="fh-subheading" id="panel-markup">Markup</h2>
+          <h2 class="fh-h5" id="panel-markup">Markup</h2>
 ${markupPanel}
         </section>
         <section class="site-specimen__panel" aria-labelledby="panel-values" data-specimen-panel="values">
-          <h2 class="fh-subheading" id="panel-values">Family values</h2>
-          ${values.length ? `<p class="fh-small fh-muted">The family's own knobs: set one on the family (or any ancestor) to retune every variant at once.</p>
+          <h2 class="fh-h5" id="panel-values">Family values</h2>
+          ${values.length ? `<p class="fh-body-sm fh-muted">The family's own knobs: set one on the family (or any ancestor) to retune every variant at once.</p>
           <div class="fh-table-wrap"><table class="fh-table site-specimen__values"><thead><tr><th scope="col">Knob</th><th scope="col">Default</th><th scope="col">Sets</th></tr></thead><tbody>
 ${values.map((v) => `            <tr><td><code>${esc(v.name)}</code></td><td><code>${esc(v.def || "—")}</code></td><td>${v.sets.map((x) => `<code>${esc(x)}</code>`).join(" ") || "—"}</td></tr>`).join("\n")}
-          </tbody></table></div>` : `<p class="fh-small">This family has no knobs of its own yet; it reads the system tokens directly.</p>`}
+          </tbody></table></div>` : `<p class="fh-body-sm">This family has no knobs of its own yet; it reads the system tokens directly.</p>`}
         </section>
         <section class="site-specimen__panel" aria-labelledby="panel-classes" data-specimen-panel="classes">
-          <h2 class="fh-subheading" id="panel-classes">Classes &amp; tokens</h2>
-          <p class="fh-small fh-muted">Classes from the Firehorse Index.</p>
+          <h2 class="fh-h5" id="panel-classes">Classes &amp; tokens</h2>
+          <p class="fh-body-sm fh-muted">Classes from the Firehorse Index.</p>
           ${list_(f.classes ?? [])}
-          <p class="fh-small fh-muted">Custom properties its CSS reads${files.length ? `, from ${files.map((x) => `<code>${x}</code>`).join(", ")}` : ""}.</p>
-          ${tokens.length ? list_(tokens) : `<p class="fh-small">None found in <code>src</code>.</p>`}
+          <p class="fh-body-sm fh-muted">Custom properties its CSS reads${files.length ? `, from ${files.map((x) => `<code>${x}</code>`).join(", ")}` : ""}.</p>
+          ${tokens.length ? list_(tokens) : `<p class="fh-body-sm">None found in <code>src</code>.</p>`}
         </section>
         <section class="site-specimen__panel" aria-labelledby="panel-agent" data-specimen-panel="agent">
-          <h2 class="fh-subheading" id="panel-agent">Agent notes</h2>
+          <h2 class="fh-h5" id="panel-agent">Agent notes</h2>
           <div class="fh-prose site-specimen__notes">
             ${notes ? mdToHtml(notes) : `<p>No entry in <code>agent/components.md</code> for ${f.id} in this build.</p>`}
           </div>
-          <p class="fh-small fh-muted">To ask an agent for it by ID:</p>
+          <p class="fh-body-sm fh-muted">To ask an agent for it by ID:</p>
             ${asks}
         </section>
       </div>
@@ -497,7 +497,7 @@ ${preview}
 ${cards}
       </div>
       <noscript>
-        <p class="fh-small">Each family has its own page now. An old link to a demo on this page lands here; follow it on:</p>
+        <p class="fh-body-sm">Each family has its own page now. An old link to a demo on this page lands here; follow it on:</p>
         <ul class="site-specimen__codes">${p.specimenGrid.map((s) => `<li><a class="fh-link" href="${s.path}">${s.specimen.id} · ${esc(s.specimen.name)}</a></li>`).join("")}</ul>
       </noscript>
       <script type="application/json" id="site-specimen-map">${map.replace(/</g, "\\u003c")}</script>

@@ -1,0 +1,65 @@
+/*
+ * Firehorse — Heading group (HGR) · component · layer fh.components
+ * Two type roles pulled together: a title and the line under it, with an optional overline above and meta
+ * below. The pair follows the size scale, so one attribute sets both lines in step:
+ *   XS  H6 and body small    S  H5 and body    M  H4 and subtitle 2 (default)    L  H2 and subtitle 2    XL  H1 and subtitle 1
+ *   <hgroup class="fh-heading-group" data-fh-size="xl">
+ *     <p class="fh-heading-group__overline">Case study</p>
+ *     <h1 class="fh-heading-group__title">Data architecture</h1>
+ *     <p class="fh-heading-group__subtitle">Assess when you need the map.</p>
+ *     <p class="fh-heading-group__meta">Updated 2 days ago</p>
+ *   </hgroup>
+ * Knobs: --fh-heading-group-gap (default the size gap), --fh-heading-group-measure.
+ */
+@layer fh.components {
+  .fh-heading-group {
+    display: grid;
+    gap: var(--fh-heading-group-gap, var(--fh-size-gap));
+    justify-items: start;
+    max-inline-size: var(--fh-heading-group-measure, var(--fh-measure));
+    margin: 0;
+  }
+
+  .fh-heading-group__overline {
+    margin: 0;
+    font-family: var(--fh-type-overline-family);
+    font-size: var(--fh-type-overline);
+    font-weight: var(--fh-type-overline-weight);
+    line-height: var(--fh-type-overline-leading);
+    letter-spacing: var(--fh-type-overline-tracking);
+    text-transform: var(--fh-type-overline-case);
+    color: var(--fh-type-overline-color);
+  }
+
+  .fh-heading-group__title {
+    margin: 0;
+    font-family: var(--fh-type-h1-family);
+    font-size: var(--fh-size-title);
+    font-weight: var(--fh-size-title-weight);
+    line-height: var(--fh-size-title-leading);
+    letter-spacing: var(--fh-size-title-tracking);
+    color: var(--fh-color-text);
+    text-wrap: balance;
+  }
+
+  .fh-heading-group__subtitle {
+    margin: 0;
+    font-family: var(--fh-type-subtitle-1-family);
+    font-size: var(--fh-size-subtitle);
+    font-weight: var(--fh-size-subtitle-weight);
+    line-height: var(--fh-size-subtitle-leading);
+    letter-spacing: var(--fh-type-body-tracking);
+    color: var(--fh-color-text-muted);
+    text-wrap: pretty;
+  }
+
+  .fh-heading-group__meta {
+    margin: 0;
+    font-family: var(--fh-type-meta-family);
+    font-size: var(--fh-type-meta);
+    font-weight: var(--fh-type-meta-weight);
+    line-height: var(--fh-type-meta-leading);
+    letter-spacing: var(--fh-type-meta-tracking);
+    color: var(--fh-type-meta-color);
+  }
+}

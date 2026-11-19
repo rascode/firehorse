@@ -16,18 +16,18 @@
     <section id="source" class="fh-section fh-section--ruled site-anchor" data-tone="teal" aria-labelledby="source-title" data-fh-label="How it’s built" data-fh-index="01">
       <div class="fh-stack fh-stack--xl">
         <header class="fh-stack fh-stack--sm">
-          <p class="fh-eyebrow">Developer portal</p>
-          <h2 class="fh-title" id="source-title">How it’s built</h2>
-          <p class="fh-lede">Layers decide what wins; modules decide where things live. Every number on this page is counted from <code>src/</code> when the site builds.</p>
+          <p class="fh-overline">Developer portal</p>
+          <h2 class="fh-h1" id="source-title">How it’s built</h2>
+          <p class="fh-subtitle-1">Layers decide what wins; modules decide where things live. Every number on this page is counted from <code>src/</code> when the site builds.</p>
         </header>
         <div class="fh-split">
           <div class="fh-stack fh-stack--sm">
-            <h3 class="fh-subheading">Layers, lowest first</h3>
+            <h3 class="fh-h5">Layers, lowest first</h3>
             <p class="fh-muted">Every rule lives in a cascade layer, so order between layers is fixed and anything you write outside a layer wins without <code>!important</code>. Inside a layer, a later module wins a tie with an earlier one.</p>
 <!-- gen:layers -->
           </div>
           <div class="fh-stack fh-stack--sm">
-            <h3 class="fh-subheading">How a stylesheet is made</h3>
+            <h3 class="fh-h5">How a stylesheet is made</h3>
             <ol class="fh-steps">
               <li><b>Modules</b><p>One file per component under <code>src/</code>, native nesting, tokens only. Each opens with its name, Index ID and layer.</p></li>
               <li><b>Manifests</b><p><code>src/firehorse.css</code> imports every module in cascade order.</p></li>
@@ -44,8 +44,8 @@
       <div class="fh-stack fh-stack--xl">
         <header class="fh-section-head">
           <div class="fh-stack fh-stack--sm">
-            <h2 class="fh-title" id="modules-title">Modules</h2>
-            <p class="fh-lede">Every source file, by folder. Open one to read it; the ID links to its demo.</p>
+            <h2 class="fh-h1" id="modules-title">Modules</h2>
+            <p class="fh-subtitle-1">Every source file, by folder. Open one to read it; the ID links to its demo.</p>
           </div>
           <div class="fh-search site-dev__search">
             <label class="fh-sr-only" for="dev-search">Find a module</label>
@@ -63,8 +63,8 @@
     <section id="cascade" class="fh-section fh-section--ruled site-anchor" data-tone="violet" aria-labelledby="cascade-title" data-fh-label="Cascade order" data-fh-index="03">
       <div class="fh-split">
         <header class="fh-stack fh-stack--sm">
-          <h2 class="fh-title" id="cascade-title">Cascade order</h2>
-          <p class="fh-lede">The order the manifests import the modules. Within a layer it decides ties, so a new module goes where it belongs in this list, not at the end.</p>
+          <h2 class="fh-h1" id="cascade-title">Cascade order</h2>
+          <p class="fh-subtitle-1">The order the manifests import the modules. Within a layer it decides ties, so a new module goes where it belongs in this list, not at the end.</p>
         </header>
         <div class="fh-stack fh-stack--sm">
 <!-- gen:cascade -->
@@ -76,8 +76,8 @@
     <section id="bundles" class="fh-section fh-section--ruled site-anchor" data-tone="amber" aria-labelledby="bundles-title" data-fh-label="What ships" data-fh-index="04">
       <div class="fh-stack fh-stack--xl">
         <header class="fh-stack fh-stack--sm">
-          <h2 class="fh-title" id="bundles-title">What ships</h2>
-          <p class="fh-lede">The files in <code>dist/</code>. Import one bundle; the modules are for reading and contributing, not for importing piecemeal.</p>
+          <h2 class="fh-h1" id="bundles-title">What ships</h2>
+          <p class="fh-subtitle-1">The files in <code>dist/</code>. Import one bundle; the modules are for reading and contributing, not for importing piecemeal.</p>
         </header>
 <!-- gen:bundles -->
       </div>
@@ -87,8 +87,8 @@
     <section id="contribute" class="fh-section fh-section--ruled site-anchor" data-tone="lime" aria-labelledby="contribute-title" data-fh-label="Add a module" data-fh-index="05">
       <div class="fh-split">
         <header class="fh-stack fh-stack--sm">
-          <h2 class="fh-title" id="contribute-title">Add a module</h2>
-          <p class="fh-lede">Every component follows the same five steps, so the source, the docs and the Index stay in step.</p>
+          <h2 class="fh-h1" id="contribute-title">Add a module</h2>
+          <p class="fh-subtitle-1">Every component follows the same five steps, so the source, the docs and the Index stay in step.</p>
         </header>
         <ol class="fh-steps">
           <li><b>Write the file</b><p>One component per file in its category folder, opening with <code>/* Firehorse — Name (ID) */</code>, all rules inside <code>@layer fh.components</code>, tokens only.</p></li>

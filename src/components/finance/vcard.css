@@ -37,7 +37,7 @@
       justify-content: space-between;
       gap: var(--fh-gap-related);
       font-family: var(--fh-font-mono);
-      font-size: var(--fh-text-micro);
+      font-size: var(--fh-type-fine);
       letter-spacing: var(--fh-tracking-wider);
       text-transform: uppercase;
       color: var(--fh-color-text-muted);
@@ -48,7 +48,7 @@
   .fh-vcard__name {
     overflow: hidden;
     font-family: var(--fh-font-sans);
-    font-size: var(--fh-text-small);
+    font-size: var(--fh-type-body-sm);
     font-weight: var(--fh-weight-medium);
     letter-spacing: normal;
     text-overflow: ellipsis;
@@ -61,7 +61,7 @@
     align-self: end;
     margin: 0;
     font-family: var(--fh-font-mono);
-    font-size: var(--fh-text-large);
+    font-size: var(--fh-type-body-lg);
     letter-spacing: var(--fh-tracking-caps);
     font-variant-numeric: tabular-nums;
   }
@@ -69,7 +69,7 @@
   .fh-vcard__limit {
     display: grid;
     gap: var(--fh-gap-bound);
-    font-size: var(--fh-text-caption);
+    font-size: var(--fh-type-caption);
     color: var(--fh-color-text-muted);
 
     &::before {

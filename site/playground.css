@@ -11,7 +11,7 @@
 .pg-bar .site-mark { font-size: 1.05rem; text-decoration: none; }
 .pg-bar__spacer { flex: 1; }
 .pg-preset { min-inline-size: 12rem; }
-.pg-preset .fh-select { min-block-size: 2rem; padding-block: 0.25rem; font-size: var(--fh-text-small); }
+.pg-preset .fh-select { min-block-size: 2rem; padding-block: 0.25rem; font-size: var(--fh-type-body-sm); }
 .pg-app { display: grid; grid-template-columns: minmax(0, 1fr); min-block-size: calc(100dvh - 3.5rem); }
 @container pg (inline-size >= 48rem) { .pg-app { grid-template-columns: 17rem minmax(0, 1fr); } }
 .pg-library { display: grid; align-content: start; gap: var(--fh-space-5); padding: var(--fh-space-6); border-inline-end: var(--fh-border-thin) solid var(--fh-color-border); background: var(--fh-color-surface); }
@@ -21,7 +21,7 @@
 .pg-item {
   display: flex; align-items: center; gap: var(--fh-space-4);
   padding: var(--fh-space-4); border: var(--fh-border-thin) solid transparent; border-radius: var(--fh-radius-md);
-  background: none; color: var(--fh-color-text); font: inherit; font-size: var(--fh-text-small); text-align: start; cursor: grab;
+  background: none; color: var(--fh-color-text); font: inherit; font-size: var(--fh-type-body-sm); text-align: start; cursor: grab;
 }
 .pg-item:hover { border-color: var(--fh-color-border); background: color-mix(in oklab, var(--fh-tone) 8%, transparent); }
 .pg-item:focus-visible { outline: var(--fh-focus-width) solid var(--fh-color-focus); outline-offset: 1px; }

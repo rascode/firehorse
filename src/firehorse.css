@@ -17,10 +17,12 @@
 @import "./tokens/adaptive.css";
 @import "./tokens/config.css";
 @import "./tokens/size.css";
+@import "./tokens/type.css";
 
 /* base */
 @import "./base/reset.css";
 @import "./base/document.css";
+@import "./base/type.css";
 @import "./base/typography.css";
 
 /* layout */
@@ -141,6 +143,7 @@
 @import "./components/content/image-stack.css";
 @import "./components/content/activity-log.css";
 @import "./components/content/kbd.css";
+@import "./components/content/heading-group.css";
 @import "./components/content/divider.css";
 @import "./components/content/code-block.css";
 

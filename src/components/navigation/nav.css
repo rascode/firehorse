@@ -43,7 +43,7 @@
    * chevron. --lg (on the nav or the link): the text, nothing else. --tone: the current and open
    * link wash in the nav's data-tone, the chevron in it too. */
   .fh-nav__link {
-    --_text: var(--fh-nav-text, var(--fh-nav-size, var(--fh-text-label)));
+    --_text: var(--fh-nav-text, var(--fh-nav-size, var(--fh-type-label)));
     --_wash: var(--fh-nav-wash, color-mix(in oklab, var(--fh-color-text) 6%, transparent));
     --_mark: var(--fh-color-accent-text, var(--fh-color-accent));
 
@@ -106,7 +106,7 @@
 
   /* Size: the text, nothing else. */
   :is(.fh-nav--lg .fh-nav__link, .fh-nav__link.fh-nav__link--lg) {
-    --_text: var(--fh-nav-text, var(--fh-nav-size, var(--fh-text-caption)));
+    --_text: var(--fh-nav-text, var(--fh-nav-size, var(--fh-type-caption)));
   }
 
   /* Toned (NAV-1.2): the current and open link wash in the nav's tone; the chevron takes it. */

@@ -129,7 +129,7 @@
   }
   .fh-tone-panel__figures dt {
     margin-block-end: var(--fh-gap-bound);
-    font-size: var(--fh-text-small);
+    font-size: var(--fh-type-body-sm);
     opacity: 0.8;
   }
   .fh-tone-panel__figures dd {
@@ -145,7 +145,7 @@
     display: flex;
     flex-wrap: wrap;
     gap: var(--fh-gap-grouped-wide);
-    font-size: var(--fh-text-small);
+    font-size: var(--fh-type-body-sm);
   }
   .fh-tone-panel__actions :is(a, button) {
     display: inline-flex;
@@ -170,7 +170,7 @@
   }
   .fh-tone-panel__table th {
     padding: 0 var(--fh-inset-control) var(--fh-inset-tight) 0;
-    font-size: var(--fh-text-small);
+    font-size: var(--fh-type-body-sm);
     font-weight: var(--fh-weight-regular);
     text-align: start;
     opacity: 0.75;

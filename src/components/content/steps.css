@@ -27,7 +27,7 @@
 
     & h3 {
       max-inline-size: 22ch;
-      font-size: var(--fh-text-lede);
+      font-size: var(--fh-type-body-lg);
       font-weight: var(--fh-weight-bold);
     }
 
@@ -46,7 +46,7 @@
     min-inline-size: 2rem;
     color: var(--fh-tone);
     font-family: var(--fh-font-mono);
-    font-size: var(--fh-text-micro);
+    font-size: var(--fh-type-fine);
     letter-spacing: var(--fh-tracking-wider);
 
     &:empty::after {

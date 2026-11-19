@@ -37,7 +37,7 @@
       border: 0;
       background: none;
       color: var(--fh-color-text);
-      font-size: var(--fh-text-body);
+      font-size: var(--fh-type-body);
       outline: none;
     }
 

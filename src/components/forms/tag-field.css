@@ -76,7 +76,7 @@
       padding: var(--fh-gap-bound) var(--fh-inset-tight);
       border: 0;
       background: none;
-      font-size: var(--fh-text-label);
+      font-size: var(--fh-type-label);
       box-shadow: none;
       outline: none;
     }
@@ -141,7 +141,7 @@
       outline: 0;
       background: none;
       color: var(--fh-color-text);
-      font-size: var(--fh-text-label);
+      font-size: var(--fh-type-label);
     }
   }
 
@@ -153,7 +153,7 @@
     background: none;
     color: var(--fh-color-text-subtle);
     font-family: var(--fh-font-mono);
-    font-size: var(--fh-text-micro);
+    font-size: var(--fh-type-fine);
     cursor: var(--fh-cursor-action);
 
     &:hover, &:focus-visible { background-color: color-mix(in oklab, var(--fh-color-text) 8%, transparent); color: var(--fh-color-text); }

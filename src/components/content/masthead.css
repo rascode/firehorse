@@ -54,9 +54,9 @@
    * whether it is the Bar, either Split pill or any App bar layout. Inside, every division keeps
    * the family gap on both sides. */
   .fh-masthead {
-    --_text: var(--fh-masthead-text, var(--fh-text-h4));
+    --_text: var(--fh-masthead-text, var(--fh-type-h5));
     --_value: var(--fh-masthead-value-text, var(--fh-type-value));
-    --_label: var(--fh-masthead-label, var(--fh-text-label));
+    --_label: var(--fh-masthead-label, var(--fh-type-label));
     --_weight: var(--fh-masthead-weight, var(--fh-weight-regular));
     --_leading: var(--fh-masthead-leading, var(--fh-leading-snug));
     --_height: var(--fh-masthead-height, var(--fh-control-height));
@@ -90,7 +90,7 @@
     padding-block-end: var(--_gap);
     border-block-end: var(--fh-border-thin) var(--fh-card-border-style, dashed) var(--_rule);
     font-family: var(--fh-font-display);
-    font-size: var(--fh-masthead-caption-text, var(--fh-text-display));
+    font-size: var(--fh-masthead-caption-text, var(--fh-type-display-2));
     font-weight: var(--_weight);
     letter-spacing: var(--fh-masthead-tracking, var(--fh-tracking-heading));
     line-height: var(--fh-leading-none);
@@ -164,7 +164,7 @@
     }
     & .fh-masthead__title { text-align: start; }
     /* A qualifier after the title (a date, a count), smaller and quieter. */
-    & .fh-masthead__title > small { margin-inline-start: var(--_gap); color: var(--fh-color-text-muted); font-size: var(--fh-masthead-small-text, var(--fh-text-caption)); font-variant-numeric: tabular-nums; }
+    & .fh-masthead__title > small { margin-inline-start: var(--_gap); color: var(--fh-color-text-muted); font-size: var(--fh-masthead-small-text, var(--fh-type-caption)); font-variant-numeric: tabular-nums; }
     & .fh-masthead__foot { display: contents; }
     & .fh-masthead__meta { display: none; }
   }
@@ -232,7 +232,7 @@
   }
 
   .fh-masthead--lockup {
-    --_mark: var(--fh-masthead-mark-size, var(--fh-text-h2));
+    --_mark: var(--fh-masthead-mark-size, var(--fh-type-h2));
     /* Registered, so the em resolves here, against the mark, and children inherit the length. */
     --_mst-lift: var(--fh-masthead-lift, 0.215em);
     --_lift: var(--_mst-lift);
@@ -275,8 +275,8 @@
   }
   .fh-masthead__headline {
     display: contents;
-    font-size: var(--fh-masthead-headline-size, var(--fh-text-hero));
-    font-weight: var(--fh-display-weight);
+    font-size: var(--fh-masthead-headline-size, var(--fh-type-display-1));
+    font-weight: var(--fh-type-display-weight);
     letter-spacing: var(--fh-tracking-wordmark);
     line-height: 0.96;
     color: var(--fh-color-text-strong, var(--fh-color-text));
@@ -294,7 +294,7 @@
   .fh-masthead__turn em { font-style: normal; color: var(--fh-color-text-muted); }
   /* Above: its top on the top of the headline's first part; below: just under the line. */
   /* No specificity: a part placed in a slot (an eyebrow pill) keeps its own size. */
-  :where(.fh-masthead--lockup) > :where(.fh-masthead__above, .fh-masthead__below) { font-size: var(--fh-masthead-slot-text, var(--fh-text-body)); }
+  :where(.fh-masthead--lockup) > :where(.fh-masthead__above, .fh-masthead__below) { font-size: var(--fh-masthead-slot-text, var(--fh-type-body)); }
   .fh-masthead__above { grid-area: 1 / 1; align-self: start; justify-self: start; margin-block-end: var(--fh-gap-grouped-wide); }
   .fh-masthead__below { grid-area: 3 / 1; align-self: start; margin-block-start: var(--fh-gap-related); }
 

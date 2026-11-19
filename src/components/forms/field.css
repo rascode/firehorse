@@ -52,7 +52,7 @@
       padding: 0 var(--fh-inset-tight);
       border: var(--fh-border-thin) var(--fh-card-border-style, dashed) color-mix(in oklab, var(--fh-color-text) 32%, transparent);
       border-radius: var(--fh-radius-pill);
-      font-size: var(--fh-text-micro);
+      font-size: var(--fh-type-fine);
       line-height: var(--fh-leading-normal);
       color: color-mix(in oklab, var(--fh-color-text-muted) 78%, var(--fh-color-text));
     }

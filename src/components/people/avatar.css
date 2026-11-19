@@ -46,7 +46,7 @@
     background-color: var(--fh-color-surface-raised);
     color: var(--fh-color-text);
     font-family: var(--fh-font-mono);
-    font-size: var(--fh-avatar-initials, max(var(--fh-text-label), calc(var(--_size) * 0.36)));
+    font-size: var(--fh-avatar-initials, max(var(--fh-type-label), calc(var(--_size) * 0.36)));
     font-weight: var(--fh-weight-medium);
     font-variant-numeric: tabular-nums;
     letter-spacing: var(--fh-avatar-tracking, var(--fh-tracking-mono));

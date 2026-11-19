@@ -489,7 +489,7 @@
  * resize. Narrow screens keep their own crop. */
 (() => {
   const backdrop = document.querySelector(".site-backdrop");
-  const card = document.querySelector(".site-hero .site-facts > :first-child, .site-hero .fh-lede");
+  const card = document.querySelector(".site-hero .site-facts > :first-child, .site-hero .fh-subtitle-1");
   if (!backdrop || !card) return;
   // x of the left dimension line in each theme's horse art (same 1453px canvas).
   const LINES = { "": 29 / 1453, lipizzaner: 42.5 / 1453 };

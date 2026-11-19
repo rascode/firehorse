@@ -49,14 +49,14 @@
    * Placement: --fh-mega-top (default the header height), --fh-mega-inline (from each side,
    * default 0), --fh-mega-columns (the groups' track list). */
   .fh-mega {
-    --_label: var(--fh-mega-label, var(--fh-text-label));
+    --_label: var(--fh-mega-label, var(--fh-type-label));
     --_strong: var(--fh-mega-title-weight, var(--fh-weight-bold));
     --_leading: var(--fh-mega-leading, var(--fh-leading-snug));
-    --_text: var(--fh-mega-text, var(--fh-text-small));
+    --_text: var(--fh-mega-text, var(--fh-type-body-sm));
     --_pad-b: var(--fh-mega-pad-block, var(--fh-inset-control));
     --_pad-i: var(--fh-mega-pad-inline, var(--fh-inset-tile));
     --_gap: var(--fh-mega-gap, var(--fh-gap-related));
-    --_icon: var(--fh-mega-icon, var(--fh-text-body));
+    --_icon: var(--fh-mega-icon, var(--fh-type-body));
     --_arrow: var(--fh-mega-arrow, 1em);
     --_nudge: var(--fh-mega-nudge, var(--fh-gap-bound));
     --_rail: var(--fh-mega-rail-height, var(--fh-tap-target));
@@ -200,7 +200,7 @@
     padding: var(--_pad-b, var(--fh-inset-control));
     border-radius: var(--fh-radius-md);
     color: var(--fh-color-text);
-    font-size: var(--_text, var(--fh-text-small));
+    font-size: var(--_text, var(--fh-type-body-sm));
     text-decoration: none;
     transition: background-color var(--fh-duration-fast) var(--fh-ease-standard);
 
@@ -242,9 +242,9 @@
     color: var(--fh-tone, var(--fh-color-text-muted));
 
     & :is(svg, .fh-icon) {
-      --fh-icon-size: var(--_icon, var(--fh-text-body));
-      inline-size: var(--_icon, var(--fh-text-body));
-      block-size: var(--_icon, var(--fh-text-body));
+      --fh-icon-size: var(--_icon, var(--fh-type-body));
+      inline-size: var(--_icon, var(--fh-type-body));
+      block-size: var(--_icon, var(--fh-type-body));
     }
 
     &:has(> img),
@@ -272,7 +272,7 @@
     line-clamp: 2;
     overflow: hidden;
     color: color-mix(in oklab, var(--fh-color-text-strong) 92%, transparent);
-    font-size: var(--_text, var(--fh-text-small));
+    font-size: var(--_text, var(--fh-type-body-sm));
     font-weight: var(--fh-weight-medium);
     letter-spacing: var(--fh-tracking-snug);
     line-height: var(--_leading, var(--fh-leading-snug));
@@ -282,7 +282,7 @@
   /* The rich link's mono lines: the role in the tone, the description muted, the meta subtle. */
   :is(.fh-mega__link-role, .fh-mega__link-desc, .fh-mega__link-meta) {
     font-family: var(--fh-font-mono);
-    font-size: var(--_label, var(--fh-text-label));
+    font-size: var(--_label, var(--fh-type-label));
     line-height: var(--_leading, var(--fh-leading-snug));
   }
   :is(.fh-mega__link-role, .fh-mega__link-meta) {

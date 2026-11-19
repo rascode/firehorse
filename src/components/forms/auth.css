@@ -72,7 +72,7 @@
 
 @layer fh.components {
   .fh-auth {
-    --_auth-text: var(--fh-auth-text, var(--fh-text-small));
+    --_auth-text: var(--fh-auth-text, var(--fh-type-body-sm));
     --_auth-gap: var(--fh-auth-gap, var(--fh-gap-sectioned));
     --_auth-form-gap: var(--fh-auth-form-gap, var(--fh-gap-grouped-wide));
     --_auth-width: var(--fh-auth-width, 27rem);
@@ -182,7 +182,7 @@
     gap: var(--fh-gap-related);
     color: var(--fh-color-text-muted);
     font-family: var(--fh-font-mono);
-    font-size: var(--fh-auth-label, var(--fh-text-label));
+    font-size: var(--fh-auth-label, var(--fh-type-label));
     letter-spacing: var(--fh-auth-tracking, var(--fh-tracking-caps));
     text-transform: uppercase;
 
@@ -197,7 +197,7 @@
     & h2,
     & h3 {
       margin: 0;
-      font-size: var(--fh-auth-title, var(--fh-text-h3));
+      font-size: var(--fh-auth-title, var(--fh-type-h4));
       font-weight: var(--fh-auth-title-weight, var(--fh-weight-medium));
       letter-spacing: var(--fh-auth-title-tracking, var(--fh-tracking-heading));
       line-height: var(--fh-auth-title-leading, var(--fh-leading-tight));
@@ -279,7 +279,7 @@
   .fh-auth__fine {
     margin: 0;
     color: var(--fh-color-text-subtle);
-    font-size: var(--fh-text-micro);
+    font-size: var(--fh-type-fine);
     text-align: center;
   }
 
@@ -414,7 +414,7 @@
     margin: 0;
     padding: 0;
     color: var(--fh-color-text-subtle);
-    font-size: var(--fh-text-caption);
+    font-size: var(--fh-type-caption);
     list-style: none;
 
     & > li {

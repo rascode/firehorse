@@ -26,7 +26,7 @@
     border-radius: var(--fh-radius-sm);
     background-color: color-mix(in oklab, var(--fh-tone) 7%, transparent);
     color: var(--fh-color-text-muted);
-    font-size: var(--fh-text-small);
+    font-size: var(--fh-type-body-sm);
     line-height: var(--fh-leading-normal);
 
     /* status dot in the first column */

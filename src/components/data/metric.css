@@ -110,7 +110,7 @@
     gap: var(--fh-gap-related);
     color: var(--fh-color-text);
     font-family: var(--fh-font-mono);
-    font-size: var(--fh-text-label);
+    font-size: var(--fh-type-label);
     font-weight: var(--fh-weight-bold);
     letter-spacing: var(--fh-tracking-wider);
     text-transform: uppercase;
@@ -124,7 +124,7 @@
   .fh-metric__value {
     overflow-wrap: anywhere;
     font-family: var(--fh-font-figure);
-    font-size: var(--fh-text-h3);
+    font-size: var(--fh-type-h4);
     font-weight: var(--fh-weight-medium);
     font-variant-numeric: tabular-nums;
     line-height: var(--fh-leading-tight);
@@ -132,14 +132,14 @@
 
   .fh-metric__sub {
     color: var(--fh-color-text-muted);
-    font-size: var(--fh-text-small);
+    font-size: var(--fh-type-body-sm);
     line-height: var(--fh-leading-snug);
   }
 
   .fh-metric__source {
     color: var(--fh-color-text-subtle);
     font-family: var(--fh-font-mono);
-    font-size: var(--fh-text-micro);
+    font-size: var(--fh-type-fine);
     letter-spacing: var(--fh-tracking-wider);
     text-transform: uppercase;
   }
@@ -222,7 +222,7 @@
       padding-block: var(--fh-inset-control) 0;
       color: var(--fh-color-text-muted);
       font-family: var(--fh-font-mono);
-      font-size: var(--fh-text-label);
+      font-size: var(--fh-type-label);
       letter-spacing: var(--fh-tracking-wider);
       text-transform: uppercase;
       list-style: none;
@@ -257,7 +257,7 @@
     background-color: color-mix(in oklab, var(--_c, var(--fh-color-text-muted)) 14%, transparent);
     color: var(--_c, var(--fh-color-text-muted));
     font-family: var(--fh-font-mono);
-    font-size: var(--fh-text-label);
+    font-size: var(--fh-type-label);
     font-weight: var(--fh-weight-medium);
     font-variant-numeric: tabular-nums;
 

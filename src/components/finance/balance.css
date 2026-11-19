@@ -28,7 +28,7 @@
   .fh-balance__legend span {
     margin: 0;
     font-family: var(--fh-font-mono);
-    font-size: var(--fh-text-label);
+    font-size: var(--fh-type-label);
     font-weight: var(--fh-weight-medium);
     letter-spacing: var(--fh-tracking-wider);
     text-transform: uppercase;
@@ -38,7 +38,7 @@
   .fh-balance__figure {
     margin: 0;
     font-family: var(--fh-font-figure);
-    font-size: var(--fh-balance-figure, clamp(var(--fh-text-stat), 9cqi, var(--fh-text-display)));
+    font-size: var(--fh-balance-figure, clamp(var(--fh-type-stat), 9cqi, var(--fh-type-display-2)));
     font-weight: var(--fh-weight-medium);
     letter-spacing: var(--fh-tracking-tightest);
     line-height: var(--fh-leading-none);
@@ -66,7 +66,7 @@
     & dd {
       margin: 0;
       font-family: var(--fh-font-figure);
-      font-size: var(--fh-text-large);
+      font-size: var(--fh-type-body-lg);
       font-variant-numeric: tabular-nums;
     }
     & [data-status="pending"] dd { color: var(--fh-color-warning); }

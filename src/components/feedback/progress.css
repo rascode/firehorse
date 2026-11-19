@@ -57,7 +57,7 @@
     grid-template-columns: minmax(0, 1fr) auto;
     gap: var(--fh-gap-related);
     font-family: var(--fh-font-mono);
-    font-size: var(--fh-text-label);
+    font-size: var(--fh-type-label);
     letter-spacing: var(--fh-tracking-wider);
     text-transform: uppercase;
     color: var(--fh-color-text-muted);

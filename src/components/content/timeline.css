@@ -52,7 +52,7 @@
         padding-block-start: var(--fh-gap-bound);
         color: var(--fh-color-text-subtle);
         font-family: var(--fh-font-mono);
-        font-size: var(--fh-text-micro);
+        font-size: var(--fh-type-fine);
         letter-spacing: var(--fh-tracking-wider);
         text-align: end;
         text-transform: uppercase;
@@ -63,7 +63,7 @@
         grid-column: 2;
         margin: 0;
         color: var(--fh-color-text-muted);
-        font-size: var(--fh-text-small);
+        font-size: var(--fh-type-body-sm);
         line-height: var(--fh-leading-normal);
       }
 

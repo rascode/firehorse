@@ -92,7 +92,7 @@
 
     & > b {
       overflow: hidden;
-      font-size: var(--fh-text-small);
+      font-size: var(--fh-type-body-sm);
       font-weight: var(--fh-weight-medium);
       text-overflow: ellipsis;
       white-space: nowrap;
@@ -102,7 +102,7 @@
       overflow: hidden;
       color: var(--fh-color-text-muted);
       font-family: var(--fh-font-mono);
-      font-size: var(--fh-text-micro);
+      font-size: var(--fh-type-fine);
       letter-spacing: var(--fh-tracking-wide);
       text-overflow: ellipsis;
       white-space: nowrap;
@@ -203,13 +203,13 @@
     & > small {
       overflow: hidden;
       color: var(--fh-color-text-muted);
-      font-size: var(--fh-text-caption);
+      font-size: var(--fh-type-caption);
       text-overflow: ellipsis;
       white-space: nowrap;
     }
   }
 
-  .fh-profile-menu__card .fh-profile-menu__id > b { font-size: var(--fh-text-body); }
+  .fh-profile-menu__card .fh-profile-menu__id > b { font-size: var(--fh-type-body); }
 
   /* A row of small facts under the card (member since, plan, role…). */
   .fh-profile-menu__facts {
@@ -230,7 +230,7 @@
     & dt {
       color: var(--fh-color-text-subtle);
       font-family: var(--fh-font-mono);
-      font-size: var(--fh-text-micro);
+      font-size: var(--fh-type-fine);
       letter-spacing: var(--fh-tracking-wider);
       text-transform: uppercase;
     }
@@ -238,7 +238,7 @@
     & dd {
       margin: 0;
       font-family: var(--fh-font-figure);
-      font-size: var(--fh-text-small);
+      font-size: var(--fh-type-body-sm);
       font-weight: var(--fh-weight-medium);
       font-variant-numeric: tabular-nums;
     }
@@ -251,7 +251,7 @@
     justify-content: space-between;
     gap: var(--fh-gap-grouped);
     padding: var(--fh-gap-bound) var(--fh-item-inline);
-    font-size: var(--fh-text-small);
+    font-size: var(--fh-type-body-sm);
 
     & > :first-child {
       display: inline-flex;
@@ -320,7 +320,7 @@
     backdrop-filter: var(--_filter);
     box-shadow: none;
     color: var(--fh-color-text);
-    font-size: var(--fh-text-small);
+    font-size: var(--fh-type-body-sm);
     line-height: var(--fh-leading-snug);
 
     &:popover-open {
@@ -435,7 +435,7 @@
       grid-column: 2;
       min-inline-size: 0;
       overflow: hidden;
-      font-size: var(--fh-text-body);
+      font-size: var(--fh-type-body);
       font-weight: var(--fh-weight-bold);
       text-overflow: ellipsis;
       white-space: nowrap;
@@ -446,7 +446,7 @@
       min-inline-size: 0;
       overflow: hidden;
       color: var(--fh-color-text-muted);
-      font-size: var(--fh-text-caption);
+      font-size: var(--fh-type-caption);
       text-overflow: ellipsis;
       white-space: nowrap;
     }
@@ -454,7 +454,7 @@
     & > .fh-account-identity__facts {
       grid-column: 2 / -1;
       margin-block-start: var(--fh-gap-bound);
-      font-size: var(--fh-text-micro);
+      font-size: var(--fh-type-fine);
     }
   }
 
@@ -476,7 +476,7 @@
     background: transparent;
     color: var(--fh-color-text-muted);
     font: inherit;
-    font-size: var(--fh-text-small);
+    font-size: var(--fh-type-body-sm);
     text-align: start;
     text-decoration: none;
     cursor: var(--fh-cursor-action);
@@ -519,7 +519,7 @@
     overflow: hidden;
     color: var(--fh-color-text-muted);
     font-family: var(--fh-font-mono);
-    font-size: var(--fh-text-label);
+    font-size: var(--fh-type-label);
     font-variant-numeric: tabular-nums;
     text-align: end;
     text-overflow: ellipsis;
@@ -565,7 +565,7 @@
     & > :last-child {
       color: var(--fh-color-text);
       font-family: var(--fh-font-mono);
-      font-size: var(--fh-text-label);
+      font-size: var(--fh-type-label);
       font-variant-numeric: tabular-nums;
     }
   }
@@ -581,8 +581,8 @@
     border-radius: var(--_cube-r);
     background-color: color-mix(in oklab, var(--_c) 6%, transparent);
 
-    & > b { font-size: var(--fh-text-body); font-weight: var(--fh-weight-bold); }
-    & > small { color: var(--fh-color-text-muted); font-size: var(--fh-text-caption); }
+    & > b { font-size: var(--fh-type-body); font-weight: var(--fh-weight-bold); }
+    & > small { color: var(--fh-color-text-muted); font-size: var(--fh-type-caption); }
     & .fh-account-fact { padding-inline: 0; }
     & .fh-progress { --fh-tone: var(--_c); }
   }
@@ -602,7 +602,7 @@
     & > input { margin: 0.15rem 0 0; accent-color: var(--fh-color-primary); }
     & > span { display: grid; min-inline-size: 0; }
     & > span > b { font-weight: var(--fh-weight-medium); }
-    & > span > small { color: var(--fh-color-text-muted); font-size: var(--fh-text-caption); }
+    & > span > small { color: var(--fh-color-text-muted); font-size: var(--fh-type-caption); }
     &:has(> .fh-switch) { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
   }
 
@@ -622,7 +622,7 @@
     & > span > :last-child {
       color: var(--fh-color-text);
       font-family: var(--fh-font-mono);
-      font-size: var(--fh-text-label);
+      font-size: var(--fh-type-label);
       font-variant-numeric: tabular-nums;
     }
   }
@@ -653,7 +653,7 @@
   }
 
   /* A choice row (AccountRow checked): a help line under the label, a check at the end when chosen. */
-  .fh-account-row__hint { display: block; color: var(--fh-color-text-muted); font-size: var(--fh-text-caption); }
+  .fh-account-row__hint { display: block; color: var(--fh-color-text-muted); font-size: var(--fh-type-caption); }
   .fh-account-row:is([role="menuitemradio"], [role="menuitemcheckbox"])::after {
     content: "";
     inline-size: 1rem;

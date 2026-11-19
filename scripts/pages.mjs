@@ -204,8 +204,8 @@ const pageHead = (p, chips, all) => {
           <a class="fh-breadcrumb__back" href="${parent ? parent.path : "/"}" aria-label="Back to ${escHtml(parent ? parent.meta.name : "Firehorse")}"><span class="fh-dot fh-dot--live"></span></a>
           <ol>${crumbs}</ol>
         </nav>
-        <h1 class="fh-display" id="page-title">${m.headline ?? escHtml(m.name)}</h1>${m.stage === "preview" ? `\n        <p class="site-page-stage">${previewChip("preview")}</p>` : ""}
-        ${m.lede ? `<p class="fh-lede">${m.lede}</p>` : ""}
+        <h1 class="fh-display-2" id="page-title">${m.headline ?? escHtml(m.name)}</h1>${m.stage === "preview" ? `\n        <p class="site-page-stage">${previewChip("preview")}</p>` : ""}
+        ${m.lede ? `<p class="fh-subtitle-1">${m.lede}</p>` : ""}
         ${m.heroCta ?? ""}
       </div>
 ${summary(p, chips, kids, all)}

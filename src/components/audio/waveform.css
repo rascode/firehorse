@@ -62,7 +62,7 @@
       background-color: var(--fh-color-surface-raised);
       color: var(--fh-color-text);
       font-family: var(--fh-font-mono);
-      font-size: var(--fh-text-micro);
+      font-size: var(--fh-type-fine);
       font-variant-numeric: tabular-nums;
       white-space: nowrap;
       opacity: 0;

@@ -40,12 +40,12 @@ Anatomy, top to bottom:
       </div>
       <aside data-fh-panel-start>
         <p class="fh-label">Closing note</p>
-        <p class="fh-small fh-muted">Ends the first chapter and opens the panel.</p>
+        <p class="fh-body-sm fh-muted">Ends the first chapter and opens the panel.</p>
       </aside>
     </section>
     <section class="fh-section fh-section--ruled">
       <header class="fh-section-head fh-panel-inset" data-fh="PNL" data-fh-slot="body">
-        <div><p data-tone="violet"><b>02</b> Next chapter</p><h3 class="fh-subheading">Stepped onto the panel</h3></div>
+        <div><p data-tone="violet"><b>02</b> Next chapter</p><h3 class="fh-h5">Stepped onto the panel</h3></div>
       </header>
       <div class="fh-grid" data-cols="2" style="--fh-grid-min: 8rem">
         <div class="fh-card" data-fh-slot="items" data-fh="CRD">Wide content runs across both tones</div>
@@ -70,13 +70,13 @@ A page's opening argument, right under its sub-nav: the claim on the left, the s
 
 Anatomy, top to bottom:
 
-1. The claim: a pill in one tone, then one `fh-heading`, four lines at most.
-2. The substance: a pill in a second tone, an `fh-lede` that explains it.
+1. The claim: a pill in one tone, then one `fh-h2`, four lines at most.
+2. The substance: a pill in a second tone, an `fh-subtitle-1` that explains it.
 3. The cinch: one dashed line between two equal panes, rules above and below, crosses at the joints.
 4. One muted fact that ends on a bold number.
 
 - **Use it for:** The top of a service, product or assessment page, under the sub-nav: why it matters, and what you get.
-- **Built from:** `ESP` etched split with `--roomy`, eyebrow pills, `fh-heading`, `fh-lede`. In a flush section, full bleed.
+- **Built from:** `ESP` etched split with `--roomy`, eyebrow pills, `fh-h2`, `fh-subtitle-1`. In a flush section, full bleed.
 - **Keep:** Full bleed, split exactly in half. Copy lines up with the content edge (the panes' outer padding is the page margin). Each pane gets the full section rhythm top and bottom. Two different tones. Claim on the left, facts on the right. One number.
 - **Change freely:** The words, the tones, the fact. A checklist on the right instead of the lede, as long as one fact still closes it.
 - **Phones:** The panes stack; the line becomes a dashed rule between them.
@@ -88,13 +88,13 @@ Anatomy, top to bottom:
     <div class="fh-etched-split__pane fh-crosses" data-fh="CTB" data-fh-slot="body">
       <div class="fh-stack">
         <p class="fh-eyebrow-pill" data-tone="rose" data-fh="EYE-1.1" data-fh-slot="eyebrow"><span class="fh-dot fh-dot--live" aria-hidden="true"></span><span>Why it matters</span></p>
-        <h2 id="cinch-demo-heading" class="fh-heading">A design system that ships the layouts, not only the parts.</h2>
+        <h2 id="cinch-demo-heading" class="fh-h2">A design system that ships the layouts, not only the parts.</h2>
       </div>
     </div>
     <div class="fh-etched-split__pane fh-crosses" data-fh="CTB" data-fh-slot="body">
       <div class="fh-stack">
         <p class="fh-eyebrow-pill" data-tone="orange" data-fh="EYE-1.1" data-fh-slot="eyebrow"><span class="fh-dot fh-dot--live" aria-hidden="true"></span><span>The design pattern</span></p>
-        <p class="fh-intro">Every design pattern has an ID, a live demo and the rules that keep its fit, so a person or an agent can cut it again in any theme.</p>
+        <p class="fh-subtitle-2">Every design pattern has an ID, a live demo and the rules that keep its fit, so a person or an agent can cut it again in any theme.</p>
         <p class="fh-body fh-muted">Design patterns at launch: <strong>2</strong>, plus 3 building blocks.</p>
       </div>
     </div>
@@ -117,12 +117,12 @@ A tinted column that begins where you mark it and runs to the bottom of the page
       <p class="fh-label">Section</p>
       <aside data-fh-panel-start>
         <p class="fh-label">The panel starts here</p>
-        <p class="fh-small fh-muted">data-fh-panel-start on any element.</p>
+        <p class="fh-body-sm fh-muted">data-fh-panel-start on any element.</p>
       </aside>
     </section>
     <section class="fh-section fh-section--ruled">
       <header class="fh-section-head fh-panel-inset" data-fh-slot="body">
-        <div><h3 class="fh-subheading">Next section</h3><p class="fh-small fh-muted">On the panel, stepped off its edge.</p></div>
+        <div><h3 class="fh-h5">Next section</h3><p class="fh-body-sm fh-muted">On the panel, stepped off its edge.</p></div>
       </header>
     </section>
   </main>
@@ -145,8 +145,8 @@ A full-bleed pair that breaks out of the content column while its copy still lin
   <div class="fh-etched-split__pane fh-crosses" data-fh="CTB" data-fh-slot="body">
     <div class="fh-stack fh-stack--lg">
       <p class="fh-eyebrow-pill" data-tone="rose" data-fh="EYE-1.1" data-fh-slot="eyebrow"><span class="fh-dot fh-dot--live"></span>Why it matters</p>
-      <h3 class="fh-heading">Most systems fail at the seams, not the center</h3>
-      <p class="fh-intro">Each tool works on its own. The cost shows up where data crosses from one to the next: re-keyed orders, stale reports, follow-ups nobody owns.</p>
+      <h3 class="fh-h2">Most systems fail at the seams, not the center</h3>
+      <p class="fh-subtitle-2">Each tool works on its own. The cost shows up where data crosses from one to the next: re-keyed orders, stale reports, follow-ups nobody owns.</p>
     </div>
   </div>
   <div class="fh-etched-split__pane fh-crosses" data-fh="CTB" data-fh-slot="body">
@@ -171,7 +171,7 @@ The closing ask. A display-size title and the actions on the left; the proof on 
   <div class="fh-cta-band__main">
     <p class="fh-eyebrow-pill" data-tone="live" data-fh="EYE-1.1" data-fh-slot="eyebrow"><span class="fh-dot fh-dot--live" aria-hidden="true"></span>Booking November</p>
     <h2 class="fh-cta-band__title" data-fh-slot="title">Ready when <em>the path is clear.</em></h2>
-    <p class="fh-lede">Two weeks from kickoff to a site your team can run. Fixed price, no retainer, and everything we build is yours.</p>
+    <p class="fh-subtitle-1">Two weeks from kickoff to a site your team can run. Fixed price, no retainer, and everything we build is yours.</p>
     <div class="fh-hero__actions">
       <a class="fh-button" href="#cta-band" data-fh="BTN" data-fh-slot="actions">Book a call</a>
       <a class="fh-button fh-button--etched" href="#cta-band" data-fh="BTN-2.1" data-fh-slot="actions">See pricing</a>

@@ -30,7 +30,7 @@
       gap: var(--fh-gap-related);
       margin: 0 0 var(--fh-gap-grouped-wide);
       font-family: var(--fh-font-mono);
-      font-size: var(--fh-text-label);
+      font-size: var(--fh-type-label);
       font-weight: var(--fh-weight-heavy);
       letter-spacing: var(--fh-tracking-caps);
       text-transform: uppercase;
@@ -56,7 +56,7 @@
 
     & a {
       color: var(--fh-color-text-muted);
-      font-size: var(--fh-text-small);
+      font-size: var(--fh-type-body-sm);
       font-weight: var(--fh-weight-book);
       letter-spacing: var(--fh-tracking-body);
       text-decoration: none;
@@ -77,7 +77,7 @@
     padding-block-start: var(--fh-inset-card);
     color: var(--fh-color-text-subtle);
     font-family: var(--fh-font-mono);
-    font-size: var(--fh-text-label);
+    font-size: var(--fh-type-label);
     letter-spacing: var(--fh-tracking-wide);
     text-transform: uppercase;
 

@@ -29,14 +29,14 @@ function ensurePanel() {
     <form method="dialog" class="fh-stack fh-stack--md" style="margin:0">
       <header class="fh-cluster fh-cluster--between" style="align-items:flex-start">
         <div>
-          <p class="fh-eyebrow" style="margin:0">Sample data</p>
-          <h2 class="fh-heading" id="fh-sample-title" style="margin:0;font-size:var(--fh-text-lg)">Type</h2>
+          <p class="fh-overline" style="margin:0">Sample data</p>
+          <h2 class="fh-h2" id="fh-sample-title" style="margin:0;font-size:var(--fh-type-h5)">Type</h2>
           <p class="fh-muted" id="fh-sample-key" style="margin:0"><code></code></p>
         </div>
         <button class="fh-close" type="submit" aria-label="Close"></button>
       </header>
       <div id="fh-sample-gate" class="fh-stack fh-stack--sm" hidden>
-        <p class="fh-lede" style="margin:0">Sample data is a Firehorse Pro feature. Sign in with a Rascode account that has an active Pro membership, then generate values from any field type's mock formula.</p>
+        <p class="fh-subtitle-1" style="margin:0">Sample data is a Firehorse Pro feature. Sign in with a Rascode account that has an active Pro membership, then generate values from any field type's mock formula.</p>
         <p><a class="fh-button" href="/pro/">Become a Pro member</a></p>
       </div>
       <div id="fh-sample-body" class="fh-stack fh-stack--md">
@@ -77,7 +77,7 @@ function showGate(panel, access) {
   const body = panel.querySelector("#fh-sample-body");
   gate.hidden = false;
   body.hidden = true;
-  const p = gate.querySelector(".fh-lede");
+  const p = gate.querySelector(".fh-subtitle-1");
   if (access.reason === "not_member") {
     p.textContent = "Your Rascode account is signed in, but Sample data needs an active Firehorse Pro membership.";
   } else if (access.reason === "error") {

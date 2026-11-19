@@ -18,13 +18,13 @@ if (existsSync(src)) {
   <p class="fh-card__meta">${esc(r.originator ?? r.source_name ?? "")}${r.published_year ? ` · ${r.published_year}` : ""}</p>
   <h3 class="fh-card__title"><a href="${esc(r.source_url)}" rel="noopener">${esc(r.title)}</a></h3>
   <p class="fh-card__body">${esc(r.summary)}</p>
-  ${r.explanation ? `<p class="fh-small fh-muted">${esc(r.explanation)}</p>` : ""}
+  ${r.explanation ? `<p class="fh-body-sm fh-muted">${esc(r.explanation)}</p>` : ""}
   <div class="fh-chips fh-chips--wrap">${(r.hig_chapters ?? []).map((c) => `<a class="fh-chip" href="#ch-${c}">${esc(CHAPTERS[c] ?? c)}</a>`).join("")}</div>
 </article>`;
   const byChapter = Object.keys(CHAPTERS).map((c) => [c, references.filter((r) => (r.hig_chapters ?? []).includes(c))]).filter(([, rs]) => rs.length);
   const index = byChapter.map(([c, rs]) => `<div id="ch-${c}"><dt>${esc(CHAPTERS[c])}</dt><dd><div class="fh-chips fh-chips--wrap">${rs.map((r) => `<a class="fh-chip" href="#ref-${esc(r.key)}">${esc(r.title.replace("Apple Human Interface Guidelines", "Apple HIG").replace("Understanding WCAG 2.2 ", "WCAG 2.2 ").replace("ARIA Authoring Practices Guide", "ARIA APG"))}</a>`).join("")}</div></dd></div>`).join("\n");
   const sections = groups.map(([k, rs], i) => `    <section id="${k.replace(/_/g, "-")}" class="fh-section fh-section--ruled site-anchor" data-tone="${TONE[k]}" aria-labelledby="${k}-title" data-fh-label="${esc(rs[0].category_label)}" data-fh-index="${String(i + 2).padStart(2, "0")}">
-      <header class="fh-section-head"><div><p class="fh-eyebrow">${esc(rs[0].category_label)} · ${rs.length}</p><h2 id="${k}-title" class="fh-heading">${esc({ design_system: "Published design systems", standard: "Standards: W3C, WAI and CSS", practice: "Practice", research: "Usability research" }[k] ?? rs[0].category_label)}</h2></div></header>
+      <header class="fh-section-head"><div><p class="fh-overline">${esc(rs[0].category_label)} · ${rs.length}</p><h2 id="${k}-title" class="fh-h2">${esc({ design_system: "Published design systems", standard: "Standards: W3C, WAI and CSS", practice: "Practice", research: "Usability research" }[k] ?? rs[0].category_label)}</h2></div></header>
       <div class="fh-grid" data-cols="2">
 ${rs.map(card).join("\n")}
       </div>
@@ -47,7 +47,7 @@ ${rs.map(card).join("\n")}
 }-->
 <!--@main-->
     <section id="by-chapter" class="fh-section fh-section--ruled site-anchor" data-tone="sky" aria-labelledby="by-chapter-title" data-fh-label="By chapter" data-fh-index="01">
-      <header class="fh-section-head"><div><p class="fh-eyebrow">Index</p><h2 id="by-chapter-title" class="fh-heading">By chapter</h2><p class="fh-intro">Each chapter of the HIG and the sources it draws on.</p></div></header>
+      <header class="fh-section-head"><div><p class="fh-overline">Index</p><h2 id="by-chapter-title" class="fh-h2">By chapter</h2><p class="fh-subtitle-2">Each chapter of the HIG and the sources it draws on.</p></div></header>
       <dl class="fh-dl">
 ${index}
       </dl>

@@ -96,7 +96,7 @@
     background-color: var(--fh-color-surface-raised);
     color: var(--fh-color-text);
     font-family: var(--fh-font-mono);
-    font-size: var(--fh-text-micro);
+    font-size: var(--fh-type-fine);
     font-weight: var(--fh-weight-heavy);
 
     & > img {
@@ -119,7 +119,7 @@
     margin: 0;
     overflow: hidden;
     color: var(--fh-color-text);
-    font-size: var(--fh-text-lede);
+    font-size: var(--fh-type-body-lg);
     font-weight: var(--fh-weight-bold);
     letter-spacing: var(--fh-tracking-heading);
     line-height: var(--fh-leading-snug);
@@ -140,7 +140,7 @@
     margin: 0;
     color: var(--fh-color-text-muted);
     font-family: var(--fh-font-mono);
-    font-size: var(--fh-text-micro);
+    font-size: var(--fh-type-fine);
     font-weight: var(--fh-weight-medium);
     letter-spacing: var(--fh-tracking-wider);
     text-transform: uppercase;
@@ -324,7 +324,7 @@
     .fh-dock__bar > .fh-chips > .fh-chip {
       scroll-snap-align: start;
       padding: var(--fh-gap-bound) var(--fh-item-inline);
-      font-size: var(--fh-text-caption);
+      font-size: var(--fh-type-caption);
     }
 
     /* Chips are always visible on narrow docks: they are the navigation. */
@@ -344,9 +344,9 @@
       max-inline-size: none;
       opacity: 1;
       translate: none;
-      font-size: var(--fh-text-body);
+      font-size: var(--fh-type-body);
     }
-    .fh-dock__meta { font-size: var(--fh-text-micro); }
+    .fh-dock__meta { font-size: var(--fh-type-fine); }
 
     /* CTA collapses to its icon; the label stays for assistive tech. */
     .fh-dock__actions .fh-button {
@@ -374,7 +374,7 @@
     min-inline-size: 0;
     margin: 0;
     color: var(--fh-color-text);
-    font-size: var(--fh-text-lede);
+    font-size: var(--fh-type-body-lg);
     font-weight: var(--fh-weight-bold);
     letter-spacing: var(--fh-tracking-heading);
   }

@@ -26,7 +26,7 @@
       border: 0;
       background: none;
       color: var(--fh-color-text-muted);
-      font-size: var(--fh-text-small);
+      font-size: var(--fh-type-body-sm);
       font-weight: var(--fh-weight-book);
       line-height: var(--fh-leading-snug);
       text-decoration: none;
@@ -55,12 +55,12 @@
   .fh-tabs--sub {
     border-block-end-color: color-mix(in oklab, var(--fh-color-text) 8%, transparent);
 
-    & > :is(button, a) { padding: var(--fh-inset-tight) var(--fh-gap-grouped); font-size: var(--fh-text-caption); }
+    & > :is(button, a) { padding: var(--fh-inset-tight) var(--fh-gap-grouped); font-size: var(--fh-type-caption); }
   }
 
   .fh-tabs--mono > :is(button, a) {
     font-family: var(--fh-font-mono);
-    font-size: var(--fh-text-label);
+    font-size: var(--fh-type-label);
     font-weight: var(--fh-weight-medium);
     letter-spacing: var(--fh-tracking-wider);
     text-transform: uppercase;

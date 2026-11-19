@@ -53,8 +53,8 @@
     --_on: oklch(from var(--_c) clamp(0.16, (0.64 - l) * 100, 0.99) calc(c * 0.25) h);
     --_pad: var(--fh-tier-pad, var(--fh-inset-card));
     --_gap: var(--fh-tier-gap, var(--fh-gap-related));
-    --_name: var(--fh-tier-name, var(--fh-text-h3));
-    --_mono: var(--fh-tier-mono, var(--fh-text-label));
+    --_name: var(--fh-tier-name, var(--fh-type-h4));
+    --_mono: var(--fh-tier-mono, var(--fh-type-label));
     --_leading: var(--fh-tier-leading, var(--fh-leading-snug));
     --_rule: var(--fh-border-thin) var(--fh-card-border-style, dashed) var(--fh-card-border-color, var(--fh-color-etch-soft));
 
@@ -115,14 +115,14 @@
   .fh-tier__name {
     margin: 0;
     font-size: var(--_name);
-    font-weight: var(--fh-tier-name-weight, var(--fh-heading-weight));
-    letter-spacing: var(--fh-tier-name-tracking, var(--fh-heading-tracking));
+    font-weight: var(--fh-tier-name-weight, var(--fh-type-h2-weight));
+    letter-spacing: var(--fh-tier-name-tracking, var(--fh-type-h2-tracking));
     line-height: var(--_leading);
   }
   .fh-tier__pitch {
     margin: 0;
     color: var(--fh-color-text-muted);
-    font-size: var(--fh-tier-pitch, var(--fh-text-small));
+    font-size: var(--fh-tier-pitch, var(--fh-type-body-sm));
     line-height: var(--fh-leading-normal);
   }
 
@@ -138,13 +138,13 @@
     padding: var(--_pad);
     border-block-start: var(--_rule);
     color: var(--fh-color-text-muted);
-    font-size: var(--fh-text-small);
+    font-size: var(--fh-type-body-sm);
 
     & > b {
       color: var(--fh-color-text);
       font-family: var(--fh-font-figure);
-      font-size: var(--fh-tier-price, var(--fh-text-h2));
-      font-weight: var(--fh-heading-weight);
+      font-size: var(--fh-tier-price, var(--fh-type-h2));
+      font-weight: var(--fh-type-h2-weight);
       letter-spacing: var(--fh-tracking-tight);
       line-height: var(--fh-leading-none);
       font-variant-numeric: tabular-nums;
@@ -170,17 +170,17 @@
 
     & > li {
       min-block-size: 0;
-      padding: 0 0 0 calc(var(--fh-tier-check, var(--fh-text-body)) + var(--_gap));
-      font-size: var(--fh-tier-text, var(--fh-text-small));
+      padding: 0 0 0 calc(var(--fh-tier-check, var(--fh-type-body)) + var(--_gap));
+      font-size: var(--fh-tier-text, var(--fh-type-body-sm));
       line-height: var(--fh-leading-normal);
     }
     & > li::before { display: none; }
     & > li::after {
-      inline-size: var(--fh-tier-check, var(--fh-text-body));
+      inline-size: var(--fh-tier-check, var(--fh-type-body));
       block-size: 1lh;
       aspect-ratio: auto;
       background-color: var(--_ink);
-      mask-size: var(--fh-tier-check, var(--fh-text-body));
+      mask-size: var(--fh-tier-check, var(--fh-type-body));
     }
   }
 
@@ -209,7 +209,7 @@
     cursor: var(--fh-cursor-action);
     transition: background-color var(--fh-duration-fast) var(--fh-ease-standard);
 
-    & > .fh-icon { flex: none; color: var(--_ink); font-size: var(--fh-text-body); transition: translate var(--fh-duration-fast) var(--fh-ease-standard); }
+    & > .fh-icon { flex: none; color: var(--_ink); font-size: var(--fh-type-body); transition: translate var(--fh-duration-fast) var(--fh-ease-standard); }
     &:is(:hover, :focus-visible) { background-color: color-mix(in oklab, var(--_c) 10%, transparent); }
     &:is(:hover, :focus-visible) > .fh-icon { translate: var(--fh-gap-bound) 0; }
     &:focus-visible { outline: var(--fh-focus-width) solid var(--fh-color-focus); outline-offset: calc(var(--fh-focus-width) * -1); }

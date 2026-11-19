@@ -58,7 +58,7 @@
       gap: var(--fh-gap-bound);
       color: var(--fh-color-text-muted);
       font-family: var(--fh-font-mono);
-      font-size: var(--fh-text-label);
+      font-size: var(--fh-type-label);
       letter-spacing: var(--fh-tracking-wider);
       text-transform: uppercase;
     }
@@ -72,7 +72,7 @@
       margin: 0;
       overflow-wrap: anywhere;
       color: var(--fh-color-text);
-      font-size: var(--fh-text-small);
+      font-size: var(--fh-type-body-sm);
       font-variant-numeric: tabular-nums;
       text-align: start;
       text-wrap: pretty;
@@ -139,7 +139,7 @@
       align-items: center;
       gap: var(--fh-gap-bound);
       color: var(--fh-color-text-subtle);
-      font-size: var(--fh-text-caption);
+      font-size: var(--fh-type-caption);
     }
 
     & > div > dd {
@@ -148,7 +148,7 @@
       gap: calc(var(--fh-gap-bound) / 2);
       margin: 0;
       color: var(--fh-color-text);
-      font-size: var(--fh-text-small);
+      font-size: var(--fh-type-body-sm);
       line-height: var(--fh-leading-normal);
       overflow-wrap: anywhere;
     }
@@ -189,7 +189,7 @@
       gap: var(--fh-gap-bound);
       color: var(--fh-color-text-muted);
       font-family: var(--fh-font-mono);
-      font-size: var(--fh-text-label);
+      font-size: var(--fh-type-label);
       letter-spacing: var(--fh-tracking-wider);
       text-transform: uppercase;
     }
@@ -197,7 +197,7 @@
     & dd {
       margin: 0;
       color: var(--fh-color-text);
-      font-size: var(--fh-text-small);
+      font-size: var(--fh-type-body-sm);
     }
   }
 

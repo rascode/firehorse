@@ -104,7 +104,7 @@
 
     & > .fh-chip {
       padding: var(--fh-gap-bound) var(--fh-inset-tight);
-      font-size: var(--fh-text-caption);
+      font-size: var(--fh-type-caption);
     }
   }
 

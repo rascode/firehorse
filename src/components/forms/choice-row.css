@@ -31,7 +31,7 @@
     background: none;
     color: var(--fh-color-text-muted);
     font: inherit;
-    font-size: var(--fh-text-small);
+    font-size: var(--fh-type-body-sm);
     font-weight: var(--fh-weight-regular);
     cursor: var(--fh-cursor-action);
 

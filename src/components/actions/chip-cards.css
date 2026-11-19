@@ -43,7 +43,7 @@
     background-color: var(--fh-tone);
     color: var(--fh-color-on-tone);
     font-family: var(--fh-font-mono);
-    font-size: var(--fh-text-micro);
+    font-size: var(--fh-type-fine);
     font-weight: var(--fh-weight-heavy);
     letter-spacing: var(--fh-tracking-caps);
 
@@ -66,7 +66,7 @@
 
     & > :first-child {
       overflow: hidden;
-      font-size: var(--fh-text-small);
+      font-size: var(--fh-type-body-sm);
       font-weight: var(--fh-weight-semibold);
       letter-spacing: var(--fh-tracking-heading);
       text-overflow: ellipsis;
@@ -77,7 +77,7 @@
       overflow: hidden;
       color: var(--fh-color-text-muted);
       font-family: var(--fh-font-mono);
-      font-size: var(--fh-text-micro);
+      font-size: var(--fh-type-fine);
       font-weight: var(--fh-weight-regular);
       letter-spacing: var(--fh-tracking-caps);
       text-overflow: ellipsis;

@@ -13,7 +13,7 @@
     align-items: flex-start;
     gap: var(--fh-gap-related);
     color: var(--fh-color-text);
-    font-size: var(--fh-text-small);
+    font-size: var(--fh-type-body-sm);
     line-height: var(--fh-leading-normal);
     cursor: var(--fh-cursor-action);
 

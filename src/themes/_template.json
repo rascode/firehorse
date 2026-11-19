@@ -20,19 +20,51 @@
     "avatarEntity": "rounded | circle | square | squircle"
   },
   "type": {
-    "value": { "size": "var(--fh-text-small)", "weight": "var(--fh-weight-regular)", "tracking": "var(--fh-tracking-body)" },
-    "figure": { "tracking": "var(--fh-tracking-mono)" },
-    "name": { "weight": "var(--fh-weight-medium)" },
-    "meta": { "size": "var(--fh-text-caption)", "weight": "var(--fh-weight-regular)", "tracking": "var(--fh-tracking-body)" },
-    "label": { "size": "var(--fh-text-label)", "weight": "var(--fh-weight-medium)", "tracking": "var(--fh-tracking-wide)", "case": "uppercase" },
+    "value": {
+      "weight": "var(--fh-weight-regular)",
+      "tracking": "var(--fh-tracking-body)",
+      "step": 3
+    },
+    "figure": {
+      "tracking": "var(--fh-tracking-mono)"
+    },
+    "name": {
+      "weight": "var(--fh-weight-medium)"
+    },
+    "meta": {
+      "weight": "var(--fh-weight-regular)",
+      "tracking": "var(--fh-tracking-body)",
+      "step": 2
+    },
+    "label": {
+      "weight": "var(--fh-weight-medium)",
+      "tracking": "var(--fh-tracking-wide)",
+      "case": "uppercase",
+      "step": 1
+    },
     "fieldFloor": "1rem"
   },
   "color": {
-    "neutral": { "hue": 250, "chroma": 0.012 },
-    "accent": { "light": "#1d4ed8", "dark": "#60a5fa" },
-    "accentHover": { "light": "#1e40af", "dark": "#93c5fd" },
-    "accentText": { "light": "#1d4ed8", "dark": "#7cb4fb" },
-    "onAccent": { "light": "#ffffff", "dark": "#0b1220" },
+    "neutral": {
+      "hue": 250,
+      "chroma": 0.012
+    },
+    "accent": {
+      "light": "#1d4ed8",
+      "dark": "#60a5fa"
+    },
+    "accentHover": {
+      "light": "#1e40af",
+      "dark": "#93c5fd"
+    },
+    "accentText": {
+      "light": "#1d4ed8",
+      "dark": "#7cb4fb"
+    },
+    "onAccent": {
+      "light": "#ffffff",
+      "dark": "#0b1220"
+    },
     "roles": {}
   },
   "font": {

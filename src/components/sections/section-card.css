@@ -51,7 +51,7 @@
     align-items: center;
     gap: var(--fh-gap-related);
     margin: 0;
-    font-size: var(--fh-text-h4);
+    font-size: var(--fh-type-h5);
     font-weight: var(--fh-weight-medium);
     letter-spacing: var(--fh-tracking-body);
     line-height: var(--fh-leading-tight);
@@ -71,7 +71,7 @@
   .fh-section-card__lede {
     max-inline-size: 72ch;
     color: var(--fh-color-text-muted);
-    font-size: var(--fh-text-small);
+    font-size: var(--fh-type-body-sm);
     line-height: var(--fh-leading-normal);
   }
 
@@ -80,7 +80,7 @@
     padding-block-start: var(--fh-inset-tile);
     border-block-start: var(--fh-border-thin) var(--fh-card-border-style, dashed) var(--fh-color-etch-soft);
     font-family: var(--fh-font-mono);
-    font-size: var(--fh-text-label);
+    font-size: var(--fh-type-label);
     font-weight: var(--fh-weight-medium);
     letter-spacing: var(--fh-tracking-wider);
     text-transform: uppercase;
@@ -89,7 +89,7 @@
 
   .fh-section-card__note {
     color: var(--fh-color-text-subtle);
-    font-size: var(--fh-text-small);
+    font-size: var(--fh-type-body-sm);
     max-inline-size: 72ch;
   }
 
@@ -118,7 +118,7 @@
 
     & .fh-section-card__title {
       font-family: var(--fh-font-mono);
-      font-size: var(--fh-text-label);
+      font-size: var(--fh-type-label);
       letter-spacing: var(--fh-tracking-wider);
       text-transform: uppercase;
     }

@@ -43,7 +43,7 @@
     display: inline-flex;
     align-items: center;
     gap: var(--fh-gap-bound);
-    font-size: var(--fh-text-caption);
+    font-size: var(--fh-type-caption);
 
     &::before {
       content: "";

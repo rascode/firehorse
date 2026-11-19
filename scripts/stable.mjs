@@ -136,9 +136,9 @@ const subscribe = (source, placement) => `
   <div class="fh-split fh-split--wide-start">
     <div class="fh-stack fh-stack--lg">
       <p class="fh-eyebrow-pill" data-tone="accent"><span class="fh-dot fh-dot--live"></span><span class="fh-eyebrow-pill__seg">The Stable</span><span class="fh-eyebrow-pill__seg"><strong>By email</strong></span></p>
-      <h2 class="fh-heading" id="subscribe-title">New posts, in your inbox</h2>
-      <p class="fh-lede">Highlights when something ships, or every detailed change if you build on Firehorse Pro. No more than you'd want. Unsubscribe from any email.</p>
-      <p class="fh-small fh-muted">Prefer a reader? <a class="fh-link" href="/stable/feed.xml">RSS feed</a>.</p>
+      <h2 class="fh-h2" id="subscribe-title">New posts, in your inbox</h2>
+      <p class="fh-subtitle-1">Highlights when something ships, or every detailed change if you build on Firehorse Pro. No more than you'd want. Unsubscribe from any email.</p>
+      <p class="fh-body-sm fh-muted">Prefer a reader? <a class="fh-link" href="/stable/feed.xml">RSS feed</a>.</p>
     </div>
     <form class="fh-form stable-form" data-subscribe data-source="${esc(source)}" data-placement="${esc(placement)}" novalidate>
       <div class="fh-field"><label for="sub-name">Name</label><input class="fh-input" id="sub-name" name="name" autocomplete="name"></div>
@@ -149,7 +149,7 @@ const subscribe = (source, placement) => `
       </fieldset>
       <input type="text" name="_hp" tabindex="-1" autocomplete="off" class="fh-sr-only" aria-hidden="true">
       <div class="fh-form__actions"><button class="fh-button" type="submit"><span class="fh-roll">Subscribe</span></button></div>
-      <p class="stable-form__status fh-small" role="status" aria-live="polite"></p>
+      <p class="stable-form__status fh-body-sm" role="status" aria-live="polite"></p>
     </form>
   </div>
 </section>`;
@@ -209,7 +209,7 @@ for (const p of posts) {
   <header class="fh-section stable-head">
     <div class="stable-measure stable-head__top">
       ${postPill(p, topic)}
-      <h1 class="fh-display stable-title">${esc(p.title)}</h1>
+      <h1 class="fh-display-2 stable-title">${esc(p.title)}</h1>
     </div>
     <div class="fh-frame stable-byline-strip"><div class="stable-measure"><div class="stable-byline">
       <span class="stable-author"><span class="fh-avatar fh-avatar--circle stable-author__mark" aria-hidden="true">${initials(p.author)}</span><span><b>${esc(p.author)}</b><small>${esc(p.role ?? "")}</small></span></span>
@@ -219,7 +219,7 @@ for (const p of posts) {
       </ul>
       ${topicChips(p.topics)}
     </div></div></div>
-    <div class="stable-measure"><p class="fh-lede stable-deck">${esc(p.description)}</p></div>
+    <div class="stable-measure"><p class="fh-subtitle-1 stable-deck">${esc(p.description)}</p></div>
   </header>
 
   <div class="fh-section stable-body">
@@ -246,8 +246,8 @@ const index = head({ title: "The Stable · Firehorse blog", description: "News, 
 <section class="fh-section stable-hero" data-tone="accent" aria-labelledby="stable-title">
   <div class="fh-stack fh-stack--lg">
     <p class="fh-eyebrow-pill" data-tone="accent"><span class="fh-dot fh-dot--live"></span><span class="fh-eyebrow-pill__seg">Firehorse</span><span class="fh-eyebrow-pill__seg"><strong>The blog</strong></span></p>
-    <h1 class="fh-display" id="stable-title">The Stable</h1>
-    <p class="fh-lede">Release notes, new components and the thinking behind them. Stable by name, stable by design.</p>
+    <h1 class="fh-display-2" id="stable-title">The Stable</h1>
+    <p class="fh-subtitle-1">Release notes, new components and the thinking behind them. Stable by name, stable by design.</p>
   </div>
 </section>
 ${lead ? `<section class="fh-section fh-section--ruled" aria-labelledby="latest-title">
@@ -255,7 +255,7 @@ ${lead ? `<section class="fh-section fh-section--ruled" aria-labelledby="latest-
     ${lead.cover ? `<figure class="stable-lead__media"><img src="/stable/img/${lead.cover}.webp" alt=""></figure>` : ""}
     <div class="stable-lead__text fh-stack">
       <p class="fh-label stable-meta"><span class="fh-dot fh-dot--live"></span>Latest · <time datetime="${lead.date}">${fmtDate(lead.date)}</time> · ${lead.minutes} min read</p>
-      <h2 class="fh-heading" id="latest-title">${esc(lead.title)}</h2>
+      <h2 class="fh-h2" id="latest-title">${esc(lead.title)}</h2>
       <p class="fh-muted">${esc(lead.description)}</p>
       ${topicChips(lead.topics)}
       <span class="fh-action" data-tone>Read the post</span>
@@ -263,8 +263,8 @@ ${lead ? `<section class="fh-section fh-section--ruled" aria-labelledby="latest-
   </a>
 </section>` : ""}
 <section class="fh-section fh-section--ruled" aria-labelledby="archive-title">
-  <header class="fh-section-head"><div><p class="fh-label">Archive</p><h2 class="fh-heading" id="archive-title">Earlier posts</h2></div></header>
-  ${rest.length ? `<ul class="stable-list">${rest.map((p) => `<li><a href="/stable/${p.slug}/"><time datetime="${p.date}">${fmtDate(p.date)}</time><b>${esc(p.title)}</b><span>${esc(p.description)}</span></a></li>`).join("")}</ul>` : `<div class="fh-empty stable-empty"><p class="fh-subheading">More are on the way</p><p class="fh-muted">The next posts cover the Firehorse Index in depth, and how KC turns a description into an ID. Subscribe and they'll come to you.</p></div>`}
+  <header class="fh-section-head"><div><p class="fh-label">Archive</p><h2 class="fh-h2" id="archive-title">Earlier posts</h2></div></header>
+  ${rest.length ? `<ul class="stable-list">${rest.map((p) => `<li><a href="/stable/${p.slug}/"><time datetime="${p.date}">${fmtDate(p.date)}</time><b>${esc(p.title)}</b><span>${esc(p.description)}</span></a></li>`).join("")}</ul>` : `<div class="fh-empty stable-empty"><p class="fh-h5">More are on the way</p><p class="fh-muted">The next posts cover the Firehorse Index in depth, and how KC turns a description into an ID. Subscribe and they'll come to you.</p></div>`}
 </section>
 ` + subscribe("stable:index", "stable-index-footer") + foot();
 writeFileSync(join(out, "index.html"), index);

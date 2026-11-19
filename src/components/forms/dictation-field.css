@@ -75,7 +75,7 @@
     margin: 0;
     color: var(--fh-color-text-muted);
     font-family: var(--fh-font-mono);
-    font-size: var(--fh-text-label);
+    font-size: var(--fh-type-label);
     letter-spacing: var(--fh-tracking-wide);
 
     &[hidden] {
@@ -93,7 +93,7 @@
     overflow: hidden;
     color: var(--fh-color-text-subtle);
     font-family: var(--fh-font-sans);
-    font-size: var(--fh-text-caption);
+    font-size: var(--fh-type-caption);
     font-style: italic;
     letter-spacing: normal;
     text-overflow: ellipsis;
@@ -123,7 +123,7 @@
   .fh-dictate__error {
     margin: 0;
     color: var(--fh-color-danger);
-    font-size: var(--fh-text-caption);
+    font-size: var(--fh-type-caption);
 
     &[hidden] {
       display: none;

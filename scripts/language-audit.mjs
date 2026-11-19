@@ -785,7 +785,7 @@ function render(files, familyOrder, issued, titles, breaches, forks, sharedFiles
   lines.push("");
   lines.push("### The type floor, guidelines against the token file");
   lines.push("");
-  lines.push("`site/pages/guidelines/index.html:119` says body text is at least 16px and UI text is never under 11px. The same page, line 117, says Firehorse body is 15.2px and that labels and micro sit below that floor. `src/tokens/primitives.css:88` sets `--fh-text-body` to `1rem`, and lines 84-85 set `--fh-text-micro` and `--fh-text-label` to `0.6875rem`. The script does not score `src/tokens/`. There is no family split to count. No preference is stated here.");
+  lines.push("`site/pages/guidelines/index.html:119` says body text is at least 16px and UI text is never under 11px. The same page, line 117, says Firehorse body is 15.2px and that labels and micro sit below that floor. `src/tokens/primitives.css:88` sets `--fh-type-body` to `1rem`, and lines 84-85 set `--fh-type-fine` and `--fh-type-label` to `0.6875rem`. The script does not score `src/tokens/`. There is no family split to count. No preference is stated here.");
   lines.push("");
   lines.push("## What the script cannot see");
   lines.push("");

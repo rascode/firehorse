@@ -1654,6 +1654,19 @@
         "KEY-1.4": 1,
         "KEY-2.1": 1
       }
+    },
+    {
+      "id": "HGR",
+      "name": "Heading group",
+      "category": "content",
+      "status": "live",
+      "tier": "free",
+      "versions": {
+        "HGR-1.1": 1,
+        "HGR-1.2": 1,
+        "HGR-1.3": 1,
+        "HGR-1.4": 1
+      }
     }
   ],
   "fieldGroups": [

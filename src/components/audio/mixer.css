@@ -50,9 +50,9 @@
 
     & b { display: flex; align-items: center; gap: var(--fh-gap-related); font-weight: var(--fh-weight-medium); }
     & b::before { content: ""; flex: none; inline-size: 0.5rem; aspect-ratio: 1; border-radius: var(--fh-radius-pill); background-color: var(--fh-tone, var(--fh-color-text)); box-shadow: 0 0 calc(var(--level) * 12px) var(--fh-tone, transparent); }
-    & small { overflow: hidden; color: var(--fh-color-text-subtle); font-family: var(--fh-font-mono); font-size: var(--fh-text-micro); letter-spacing: var(--fh-tracking-wider); text-overflow: ellipsis; text-transform: uppercase; white-space: nowrap; }
+    & small { overflow: hidden; color: var(--fh-color-text-subtle); font-family: var(--fh-font-mono); font-size: var(--fh-type-fine); letter-spacing: var(--fh-tracking-wider); text-overflow: ellipsis; text-transform: uppercase; white-space: nowrap; }
   }
-  .fh-channel__value { min-inline-size: 3.5rem; color: var(--fh-color-text-subtle); font-family: var(--fh-font-mono); font-size: var(--fh-text-label); font-variant-numeric: tabular-nums; text-align: end; }
+  .fh-channel__value { min-inline-size: 3.5rem; color: var(--fh-color-text-subtle); font-family: var(--fh-font-mono); font-size: var(--fh-type-label); font-variant-numeric: tabular-nums; text-align: end; }
   @container fh-mixer (inline-size < 30rem) {
     .fh-channel { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "name buttons" "wave wave" "gain gain"; }
   }

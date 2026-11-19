@@ -39,7 +39,7 @@
     background-color: var(--_cube, var(--fh-tone));
     color: var(--fh-color-on-tone);
     font-family: var(--fh-font-mono);
-    font-size: var(--fh-cube-text, var(--fh-text-micro));
+    font-size: var(--fh-cube-text, var(--fh-type-fine));
     font-weight: var(--fh-cube-weight, var(--fh-weight-heavy));
     font-style: normal;
     letter-spacing: var(--fh-cube-tracking, var(--fh-tracking-mono));
@@ -51,8 +51,8 @@
   }
 
   /* Size steps: the text only. */
-  .fh-cube--lg { font-size: var(--fh-text-small); }
-  .fh-cube--xl { font-size: var(--fh-text-lede); }
+  .fh-cube--lg { font-size: var(--fh-type-body-sm); }
+  .fh-cube--xl { font-size: var(--fh-type-body-lg); }
   .fh-cube > .fh-icon { font-size: var(--fh-cube-icon, 1em); }
   /* Outline cube: the tone as a dashed frame instead of a fill. */
   .fh-cube--outline { border: var(--fh-border-thin) var(--fh-card-border-style, dashed) var(--_cube, var(--fh-tone)); background-color: color-mix(in oklab, var(--_cube, var(--fh-tone)) 8%, transparent); color: var(--_cube, var(--fh-tone)); }
@@ -84,14 +84,14 @@
     color: oklch(from var(--_ic) clamp(0.16, (0.64 - l) * 100, 0.99) calc(c * 0.25) h);
     background-color: var(--_ic);
     font-family: inherit;
-    font-size: var(--fh-text-caption);
-    font-weight: var(--fh-display-weight);
+    font-size: var(--fh-type-caption);
+    font-weight: var(--fh-type-display-weight);
     letter-spacing: normal;
     line-height: 1;
 
     & > .fh-icon {
       --fh-icon-size: var(--fh-tile-cube-icon, calc(var(--_ic-size) * 0.63));
-      font-size: var(--fh-text-caption);
+      font-size: var(--fh-type-caption);
     }
   }
 
@@ -129,7 +129,7 @@
       gap: var(--fh-gap-related);
       color: var(--fh-color-text-muted);
       font-family: var(--fh-font-mono);
-      font-size: var(--fh-text-micro);
+      font-size: var(--fh-type-fine);
       font-weight: var(--fh-weight-medium);
       letter-spacing: var(--fh-tracking-wider);
       text-transform: uppercase;

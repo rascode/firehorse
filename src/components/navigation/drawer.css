@@ -65,7 +65,7 @@
       gap: var(--fh-gap-related);
       padding-block: var(--fh-inset-tight);
       color: var(--fh-color-text);
-      font-size: var(--fh-text-lede);
+      font-size: var(--fh-type-body-lg);
       letter-spacing: var(--fh-tracking-heading);
       text-decoration: none;
 
@@ -96,7 +96,7 @@
       padding-block: var(--fh-inset-tile);
       color: var(--fh-color-text);
       font-family: var(--fh-font-mono);
-      font-size: var(--fh-text-label);
+      font-size: var(--fh-type-label);
       font-weight: var(--fh-weight-medium);
       letter-spacing: var(--fh-tracking-wider);
       text-transform: uppercase;
@@ -144,7 +144,7 @@
       gap: var(--fh-gap-related);
       margin: 0 0 var(--fh-gap-related);
       font-family: var(--fh-font-mono);
-      font-size: var(--fh-text-label);
+      font-size: var(--fh-type-label);
       font-weight: var(--fh-weight-heavy);
       letter-spacing: var(--fh-tracking-caps);
       text-transform: uppercase;

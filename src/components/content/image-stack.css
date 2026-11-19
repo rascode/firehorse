@@ -158,14 +158,14 @@
 
   .fh-image-stack__file {
     color: var(--fh-color-text);
-    font-size: var(--fh-text-label);
+    font-size: var(--fh-type-label);
     font-weight: var(--fh-weight-bold);
   }
 
   .fh-image-stack__meta {
     color: var(--fh-color-text-subtle);
     font-family: var(--fh-font-mono);
-    font-size: var(--fh-text-micro);
+    font-size: var(--fh-type-fine);
     letter-spacing: var(--fh-tracking-mono);
     font-variant-numeric: tabular-nums;
   }
@@ -181,7 +181,7 @@
     background-color: var(--fh-color-text);
     color: var(--fh-color-canvas);
     font-family: var(--fh-font-mono);
-    font-size: var(--fh-text-micro);
+    font-size: var(--fh-type-fine);
     font-weight: var(--fh-weight-bold);
     letter-spacing: var(--fh-tracking-mono);
     pointer-events: none;
@@ -281,7 +281,7 @@
     margin: 0;
     color: var(--fh-color-text-subtle);
     font-family: var(--fh-font-mono);
-    font-size: var(--fh-text-micro);
+    font-size: var(--fh-type-fine);
     letter-spacing: var(--fh-tracking-mono);
     font-variant-numeric: tabular-nums;
   }
@@ -320,7 +320,7 @@
 
   .fh-image-viewer__file {
     color: var(--fh-color-text);
-    font-size: var(--fh-text-small);
+    font-size: var(--fh-type-body-sm);
     font-weight: var(--fh-weight-bold);
   }
 
@@ -329,7 +329,7 @@
   .fh-image-viewer__meta {
     color: var(--fh-color-text-subtle);
     font-family: var(--fh-font-mono);
-    font-size: var(--fh-text-micro);
+    font-size: var(--fh-type-fine);
     letter-spacing: var(--fh-tracking-mono);
   }
 }

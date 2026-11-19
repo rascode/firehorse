@@ -42,7 +42,7 @@
     --_bg: color-mix(in oklab, var(--_tone) var(--fh-story-depth, 52%), var(--fh-color-ink));
     --_pad: var(--fh-story-pad, var(--fh-inset-card));
     --_pitch: var(--fh-story-pitch, var(--fh-hatch-step));
-    --_label: var(--fh-story-label, var(--fh-text-label));
+    --_label: var(--fh-story-label, var(--fh-type-label));
 
     position: relative;
     display: grid;
@@ -91,7 +91,7 @@
     align-items: center;
     gap: var(--fh-gap-related);
     font-family: var(--fh-font-display);
-    font-size: var(--fh-story-logo, var(--fh-text-lede));
+    font-size: var(--fh-story-logo, var(--fh-type-body-lg));
     font-weight: var(--fh-weight-bold);
     letter-spacing: var(--fh-tracking-heading);
   }
@@ -136,7 +136,7 @@
   }
   .fh-story__quote {
     margin: 0;
-    font-size: var(--fh-story-quote, var(--fh-text-large));
+    font-size: var(--fh-story-quote, var(--fh-type-body-lg));
     font-weight: var(--fh-weight-regular);
     line-height: var(--fh-leading-heading);
     letter-spacing: var(--fh-tracking-heading);
@@ -148,7 +148,7 @@
     gap: var(--fh-gap-related);
     inline-size: fit-content;
     color: inherit;
-    font-size: var(--fh-text-small);
+    font-size: var(--fh-type-body-sm);
     text-decoration: none;
   }
   .fh-story__link::after {

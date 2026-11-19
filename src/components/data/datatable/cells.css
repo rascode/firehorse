@@ -25,7 +25,7 @@
     background:
       linear-gradient(90deg, var(--fh-tone) calc(var(--v, 0) * 20%), color-mix(in oklab, var(--fh-color-text) 16%, transparent) 0);
     mask: var(--_star) 0 50% / 1.1em 1.1em repeat-x;
-    font-size: var(--fh-text-small);
+    font-size: var(--fh-type-body-sm);
   }
 
   /* The header: the sort button, then the column display menu's button (column-menu.css). */

@@ -35,7 +35,7 @@
     background-color: var(--fh-color-primary);
     color: var(--fh-color-on-primary);
     font-family: var(--fh-font-mono);
-    font-size: var(--fh-text-label);
+    font-size: var(--fh-type-label);
     letter-spacing: var(--fh-tracking-wider);
     text-transform: uppercase;
     translate: 0 -200%;

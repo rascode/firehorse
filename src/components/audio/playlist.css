@@ -36,7 +36,7 @@
       content: counter(fh-track, decimal-leading-zero);
       color: var(--fh-color-text-subtle);
       font-family: var(--fh-font-mono);
-      font-size: var(--fh-text-label);
+      font-size: var(--fh-type-label);
     }
     & > .fh-eq { display: none; }
     &[aria-current="true"]::before { display: none; }
@@ -49,8 +49,8 @@
       background: radial-gradient(70% 60% at 50% 45%, color-mix(in oklab, var(--fh-tone, var(--fh-color-accent)) 35%, transparent), transparent 75%), var(--fh-color-surface-sunken);
     }
     & b { display: block; overflow: hidden; font-weight: var(--fh-weight-medium); text-overflow: ellipsis; white-space: nowrap; }
-    & small { color: var(--fh-color-text-subtle); font-size: var(--fh-text-caption); }
-    & > :last-child { color: var(--fh-color-text-subtle); font-family: var(--fh-font-mono); font-size: var(--fh-text-label); font-variant-numeric: tabular-nums; }
+    & small { color: var(--fh-color-text-subtle); font-size: var(--fh-type-caption); }
+    & > :last-child { color: var(--fh-color-text-subtle); font-family: var(--fh-font-mono); font-size: var(--fh-type-label); font-variant-numeric: tabular-nums; }
     &:hover { background-color: color-mix(in oklab, var(--fh-color-text) 4%, transparent); }
     &[aria-current="true"] b { color: var(--fh-tone, var(--fh-color-text)); }
     &:focus-visible { outline: var(--fh-focus-width) solid var(--fh-color-focus); outline-offset: -2px; }

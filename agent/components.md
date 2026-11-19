@@ -12,7 +12,7 @@
 | Layout | `fh-stack` (`--2xs`…`--2xl`) `fh-cluster` (`--between` `--end`) `fh-grid` (`[data-cols]` `--ruled` `--etched` `--rounded`) `fh-split` (`--wide-start` `--wide-end` `--sidebar`) `fh-center` `fh-ratio` `fh-reel` |
 | Masthead | `fh-masthead` (`__mark` `__caption` `__index` `__title` `__foot` `__meta` `__tools` `--bar` `--split` `--lockup` `__above` `__wordmark` `__bar` `__etch` `__headline` `__top` `__turn` `__below`) |
 | Backdrop | `fh-backdrop` (`--frost`) `fh-frost` `[data-fh-frost-select]` |
-| Type | `fh-display` `fh-title` `fh-heading` `fh-subheading` `fh-lede` (under a title) `fh-intro` (under a heading) `fh-body` `fh-small` `fh-label` `fh-eyebrow` `fh-mono` `fh-index` `fh-price` `fh-signature` `fh-prose` `fh-muted` `fh-subtle` `fh-rotator` (`--walk`) |
+| Type | `fh-display-2` `fh-h1` `fh-h2` `fh-h5` `fh-subtitle-1` (under a title) `fh-subtitle-2` (under a heading) `fh-body` `fh-body-sm` `fh-label` `fh-overline` `fh-code` `fh-index` `fh-price` `fh-signature` `fh-prose` `fh-muted` `fh-subtle` `fh-rotator` (`--walk`) |
 | Actions | `fh-button` (`--secondary` `--outline` `--ghost` `--accent` `--plain` `--sm` `--lg` `--block` `--icon`) `fh-action` (`--lg` `--cue` `__phrase`) `fh-link` (`--quiet`) `fh-roll` `fh-close` |
 | Markers | `fh-dot` (`--live`) `fh-eyebrow-pill` (`--sentence`) `fh-breadcrumb` `fh-badge` (`--solid`) |
 | Content | `fh-card` (`__meta` `__title` `__body` `__footer` `__price` `--solid`) `fh-stats` `fh-kv` (`__full` `--fields` `--single`) `[data-fh-rows]` `[data-fh-rows-select]` `fh-checklist` `fh-steps` (`--grid`) `fh-quote` `fh-crosses` `fh-table-wrap` `fh-table` (`--reflow`) `fh-matrix` `fh-deck` (`__card` `__card--split` `__media` `__body` `__caption` `__caption--top` `__index` `__title` `__meta` `--hero` `--fade` `--blur` `--lift` `--fan` `--count` `--x` `--reverse` `--flush` `--plain`) `fh-member` (`__art` `__glyphs` `__body` `__name` `__id` `__facts` `__role` `__stamp` `__tagline` `__meta` `__badge` `--glow` `--square` `--plates` `--smear`) `fh-story` (`__head` `__logo` `__tag` `__field` `__field--lines` `__mark` `__figure` `__figure-label` `__ring` `__chart` `__foot` `__quote` `__link` `__media` `--deep` `--ink` `--paper` `--duotone` `--glare`) `fh-speed` (`__smear` `__img` `--orbit` `--still`) `fh-dither` (`__plate` `--paper` `--lines` `--fine` `--coarse`) `fh-glass` (`--dark` `--clear` `--pill` `--prism`) |
@@ -23,7 +23,7 @@
 | Disclosure | `fh-accordion` `fh-tabs` (`--mono`) `fh-dialog` (`__header` `__body` `__footer`) `fh-menu` `fh-toaster` `fh-toast` (`__body` `__description` `__action`) |
 | Chrome | `fh-header` (`__bar` `__brand` `__actions` `__toggle`) `fh-nav` `fh-nav__link` `fh-drawer` (`__group`) `fh-mega` (`__grid` `__rail`) `fh-footer` (`__columns` `__column` `__base`) |
 | Design patterns | `fh-hero` `fh-hero__actions` `fh-hero-split` `fh-section-head` `fh-etched-split` (`__pane`) `fh-cta-band` (`__main` `__title` `__aside` `__people` `__fine`) `fh-window` (`__bar` `__body`) `fh-letter` (`__portrait`) `fh-panel` `fh-panel-inset` `[data-fh-panel-start]` `fh-footer--tall` |
-| Helpers | `fh-sr-only` `fh-skip` `fh-reveal` `fh-reveal-children` `fh-hide-narrow` `fh-hide-wide` `fh-tone-text` `fh-text-start|center|end` `fh-nowrap` `fh-tabular` `fh-full` `fh-text-small` `fh-text-micro` `fh-font-mono` `fh-stack--md` |
+| Helpers | `fh-sr-only` `fh-skip` `fh-reveal` `fh-reveal-children` `fh-hide-narrow` `fh-hide-wide` `fh-tone-text` `fh-text-start|center|end` `fh-nowrap` `fh-tabular` `fh-full` `fh-body-sm` `fh-fine` `fh-code` `fh-stack--md` |
 | Spacing (HIG) | gaps by relationship: `--fh-gap-bound` (4) `--fh-gap-related` (8) `--fh-gap-grouped` (12) `--fh-gap-grouped-wide` (16) `--fh-gap-sectioned` (24) `--fh-gap-separated` (48); padding: `--fh-inset-tight` `--fh-inset-control` `--fh-inset-tile` `--fh-inset-card` `--fh-inset-page`. Never a raw `--fh-space-*` in a component (/guidelines/). |
 
 Attributes: `data-tone` (tone), `data-fh-scheme` (light | dark | auto),
@@ -57,14 +57,14 @@ Attributes: `data-tone` (tone), `data-fh-scheme` (light | dark | auto),
     <section class="fh-section fh-section--hero">
       <div class="fh-hero">
         <p class="fh-eyebrow-pill" data-tone="live"><span class="fh-dot fh-dot--live"></span>Now booking</p>
-        <h1 class="fh-display">Headline in sentence case.</h1>
-        <p class="fh-lede">One or two sentences.</p>
+        <h1 class="fh-display-2">Headline in sentence case.</h1>
+        <p class="fh-subtitle-1">One or two sentences.</p>
         <div class="fh-hero__actions"><a class="fh-button" href="/contact">Primary</a><a class="fh-button fh-button--etched" href="/work">Secondary</a></div>
       </div>
     </section>
     <section class="fh-section fh-section--ruled" aria-labelledby="s1">
       <header class="fh-section-head">
-        <div><p class="fh-eyebrow-pill" data-tone="teal"><span class="fh-dot"></span>Label</p><h2 id="s1" class="fh-heading">Section title</h2></div>
+        <div><p class="fh-eyebrow-pill" data-tone="teal"><span class="fh-dot"></span>Label</p><h2 id="s1" class="fh-h2">Section title</h2></div>
         <a class="fh-action fh-action--lg" href="#">View all</a>
       </header>
       <!-- components -->
@@ -133,20 +133,20 @@ Category color. Set data-tone once; dots, marks, meta and links inside follow. R
 
 ### TYP · Type
 
-Inter, Geist Mono and Caveat in the Rascode theme; system stacks in core. Fluid roles scale with their container.
+One ladder of 13 steps and a role for every kind of text, generated from src/tokens/type.config.json. Steps 1 to 5 are fixed text sizes; steps 6 to 13 grow with the container they sit in. Every role names a step, a family, a weight, a leading, a tracking and a colour, as --fh-type- tokens; parts read roles, never steps.
 
 ```html
 <!-- TYP-1.1 · Type presets › Geist -->
-<div class="fh-type-scale" data-fh-type="geist" data-fh="TYP-1.1"><p class="fh-title">Ink, etch and ember.</p><p class="fh-body" style="margin: 0">The quick brown fox jumps over the lazy dog, 0123456789.</p></div>
+<div class="fh-type-scale" data-fh-type="geist" data-fh="TYP-1.1"><p class="fh-h1">Ink, etch and ember.</p><p class="fh-body" style="margin: 0">The quick brown fox jumps over the lazy dog, 0123456789.</p></div>
 
 <!-- TYP-1.2 · Type presets › Inter -->
-<div class="fh-type-scale" data-fh-type="inter" data-fh="TYP-1.2"><p class="fh-title">Built for every screen.</p><p class="fh-body" style="margin: 0">The quick brown fox jumps over the lazy dog, 0123456789.</p></div>
+<div class="fh-type-scale" data-fh-type="inter" data-fh="TYP-1.2"><p class="fh-h1">Built for every screen.</p><p class="fh-body" style="margin: 0">The quick brown fox jumps over the lazy dog, 0123456789.</p></div>
 
 <!-- TYP-1.3 · Type presets › Hanken Grotesk -->
-<div class="fh-type-scale" data-fh-type="hanken" data-fh="TYP-1.3"><p class="fh-title">Beyond the ordinary.</p><p class="fh-body" style="margin: 0">The quick brown fox jumps over the lazy dog, 0123456789.</p></div>
+<div class="fh-type-scale" data-fh-type="hanken" data-fh="TYP-1.3"><p class="fh-h1">Beyond the ordinary.</p><p class="fh-body" style="margin: 0">The quick brown fox jumps over the lazy dog, 0123456789.</p></div>
 
 <!-- TYP-1.4 · Type presets › Archivo -->
-<div class="fh-type-scale" data-fh-type="archivo" data-fh="TYP-1.4"><p class="fh-title">Create something different.</p><p class="fh-body" style="margin: 0">The quick brown fox jumps over the lazy dog, 0123456789.</p></div>
+<div class="fh-type-scale" data-fh-type="archivo" data-fh="TYP-1.4"><p class="fh-h1">Create something different.</p><p class="fh-body" style="margin: 0">The quick brown fox jumps over the lazy dog, 0123456789.</p></div>
 ```
 
 ### SPC · Space
@@ -416,10 +416,10 @@ The rolling word, without the usual wiring: no library, no word array in a scrip
 
 ```html
 <!-- WRT-1.1 · Word rotator › Headline -->
-<p class="fh-display">The design system that <span class="fh-rotator fh-rotator--walk" data-fh="WRT-1.1"><span>scales</span><span aria-hidden="true">adapts</span><span aria-hidden="true">fits</span><span aria-hidden="true">flexes</span><span aria-hidden="true">grows</span><span aria-hidden="true">adjusts</span><span aria-hidden="true">bends</span><span aria-hidden="true">shifts</span><span aria-hidden="true">responds</span></span>.</p>
+<p class="fh-display-2">The design system that <span class="fh-rotator fh-rotator--walk" data-fh="WRT-1.1"><span>scales</span><span aria-hidden="true">adapts</span><span aria-hidden="true">fits</span><span aria-hidden="true">flexes</span><span aria-hidden="true">grows</span><span aria-hidden="true">adjusts</span><span aria-hidden="true">bends</span><span aria-hidden="true">shifts</span><span aria-hidden="true">responds</span></span>.</p>
 
 <!-- WRT-1.2 · Word rotator › In a paragraph -->
-<p class="fh-lede">Firehorse is the design system that <span class="fh-rotator fh-rotator--walk" data-fh="WRT-1.2"><span>scales</span><span aria-hidden="true">adapts</span><span aria-hidden="true">fits</span><span aria-hidden="true">grows</span><span aria-hidden="true">responds</span></span> with your product: every component reads the box it sits in, so nothing needs a breakpoint.</p>
+<p class="fh-subtitle-1">Firehorse is the design system that <span class="fh-rotator fh-rotator--walk" data-fh="WRT-1.2"><span>scales</span><span aria-hidden="true">adapts</span><span aria-hidden="true">fits</span><span aria-hidden="true">grows</span><span aria-hidden="true">responds</span></span> with your product: every component reads the box it sits in, so nothing needs a breakpoint.</p>
 ```
 
 ### MOT · Motion
@@ -543,7 +543,7 @@ The rolling word, without the usual wiring: no library, no word array in a scrip
 <!-- STK-1.1 · Stack › 2xs -->
 <div class="fh-stack fh-stack--2xs">
   <p class="fh-label">2xs</p>
-  <p class="fh-small fh-muted" style="margin:0">Tightest sibling gap.</p>
+  <p class="fh-body-sm fh-muted" style="margin:0">Tightest sibling gap.</p>
 </div>
 
 <!-- STK-1.2 · Stack › sm -->
@@ -556,7 +556,7 @@ The rolling word, without the usual wiring: no library, no word array in a scrip
 <!-- STK-1.3 · Stack › 2xl -->
 <div class="fh-stack fh-stack--2xl">
   <p class="fh-label">2xl</p>
-  <p class="fh-small fh-muted" style="margin:0">Widest stack gap.</p>
+  <p class="fh-body-sm fh-muted" style="margin:0">Widest stack gap.</p>
 </div>
 ```
 
@@ -648,7 +648,7 @@ The grid itself. `data-cols="16"` for the finer one; a child `.fh-cols[data-subg
 <div class="fh-cols" data-fh="COL-2.1">
   <div class="fh-stack" data-span="5" data-start="2" data-span-md="8">
     <p class="fh-eyebrow-pill" data-tone="violet" data-fh="EYE-1.1"><span class="fh-dot"></span>Offset</p>
-    <h3 class="fh-heading">Copy from column 2</h3>
+    <h3 class="fh-h2">Copy from column 2</h3>
     <p class="fh-body">The text starts one column in; the picture takes the right half and runs to the edge of the grid.</p>
   </div>
   <div class="fh-card fh-card--solid" data-span="6" data-start="7" data-row="1" style="min-block-size: 12rem" data-fh="CRD">Image · 7–12</div>
@@ -708,7 +708,7 @@ The head of a page or app. The header is a glass panel with a large caption: num
   <p class="fh-masthead__wordmark" data-fh-slot="media"><span class="fh-masthead__bar">_</span>firehorse</p>
   <span class="fh-masthead__etch" aria-hidden="true"></span>
   <p class="fh-masthead__headline"><span class="fh-masthead__top">The design system</span> <span class="fh-masthead__turn">that <em><span class="fh-rotator fh-rotator--walk" data-fh="WRT-1" data-fh-slot="title"><span>scales</span><span aria-hidden="true">adapts</span><span aria-hidden="true">grows</span><span aria-hidden="true">responds</span></span>.</em></span></p>
-  <div class="fh-masthead__below"><p class="fh-lede">Built for modern workflows</p></div>
+  <div class="fh-masthead__below"><p class="fh-subtitle-1">Built for modern workflows</p></div>
 </header>
 
 <!-- MST-3.1 · App bar › Lead -->
@@ -757,7 +757,7 @@ The head of a page or app. The header is a glass panel with a large caption: num
 
 <!-- MST-3.3 · App bar › Tools -->
 <div class="fh-stack fh-stack--md">
-  <p class="fh-small fh-muted">Container width steps (64rem, 50rem, 36rem, 24rem).</p>
+  <p class="fh-body-sm fh-muted">Container width steps (64rem, 50rem, 36rem, 24rem).</p>
   <div style="inline-size: 64rem; max-inline-size: 100%; margin-inline: auto"><header class="fh-masthead fh-masthead--app" data-fh="MST-3.3"><div class="fh-masthead__lead" data-tone="sky"><span class="fh-sidebar__cube" data-tone="sky" data-fh-slot="media"><i class="fh-icon fh-icon--sun" aria-hidden="true"></i></span><span class="fh-masthead__title" data-fh-slot="title">Today</span></div><div class="fh-masthead__summary"><button class="fh-summary-chip" type="button" aria-label="Now" data-fh="MST-3.4" data-fh-slot="items"><span class="fh-summary-chip__value" data-fh-slot="value"><span class="fh-num">Sat 14 Nov · 11:15 PM EST</span></span><span class="fh-summary-chip__short">Sat 14</span></button><button class="fh-summary-chip" type="button" aria-label="Cycle" data-fh="MST-3.4" data-fh-slot="items"><span class="fh-summary-chip__value" data-fh-slot="value"><span class="fh-num">Cycle 5 · Year 4 · Ch 3</span></span><span class="fh-summary-chip__short">C5 · Y4</span><span class="fh-summary-chip__bar" style="--fh-summary-value: 87%" aria-hidden="true"></span></button></div><div class="fh-masthead__tools"><a class="fh-working" data-tone="violet" href="#l-masthead" data-fh="WRK-1.1" data-fh-slot="body"><i class="fh-icon fh-icon--sparkles fh-working__mark" aria-hidden="true" data-fh-slot="mark"></i><b>Claude</b><span class="fh-working__what" data-fh-slot="title">#636 · App bar</span></a><button class="fh-button fh-button--icon fh-button--pill" type="button" aria-label="Search" data-fh="BTN-4" data-fh-slot="actions"><i class="fh-icon fh-icon--search" aria-hidden="true"></i></button><button class="fh-profile fh-profile--compact" type="button" aria-label="Justin Rascoe" data-fh="PRF-1.2" data-fh-slot="body"><span class="fh-avatar fh-avatar--circle" data-tone="sky" data-fh="AVT" data-fh-slot="media">JR</span></button></div></header></div>
   <div style="inline-size: 50rem; max-inline-size: 100%; margin-inline: auto"><header class="fh-masthead fh-masthead--app" data-fh="MST-3.3"><div class="fh-masthead__lead" data-tone="sky"><span class="fh-sidebar__cube" data-tone="sky" data-fh-slot="media"><i class="fh-icon fh-icon--sun" aria-hidden="true"></i></span><span class="fh-masthead__title" data-fh-slot="title">Today</span></div><div class="fh-masthead__summary"><button class="fh-summary-chip" type="button" aria-label="Now" data-fh="MST-3.4" data-fh-slot="items"><span class="fh-summary-chip__value" data-fh-slot="value"><span class="fh-num">Sat 14 Nov · 11:15 PM EST</span></span><span class="fh-summary-chip__short">Sat 14</span></button><button class="fh-summary-chip" type="button" aria-label="Cycle" data-fh="MST-3.4" data-fh-slot="items"><span class="fh-summary-chip__value" data-fh-slot="value"><span class="fh-num">Cycle 5 · Year 4 · Ch 3</span></span><span class="fh-summary-chip__short">C5 · Y4</span></button></div><div class="fh-masthead__tools"><a class="fh-working" data-tone="violet" href="#l-masthead" data-fh="WRK-1.1" data-fh-slot="body"><i class="fh-icon fh-icon--sparkles fh-working__mark" aria-hidden="true" data-fh-slot="mark"></i><b>Claude</b><span class="fh-working__what" data-fh-slot="title">#636 · App bar</span></a><button class="fh-button fh-button--icon fh-button--pill" type="button" aria-label="Search" data-fh="BTN-4" data-fh-slot="actions"><i class="fh-icon fh-icon--search" aria-hidden="true"></i></button><button class="fh-profile fh-profile--compact" type="button" aria-label="Justin Rascoe" data-fh="PRF-1.2" data-fh-slot="body"><span class="fh-avatar fh-avatar--circle" data-tone="sky" data-fh="AVT" data-fh-slot="media">JR</span></button></div></header></div>
   <div style="inline-size: 36rem; max-inline-size: 100%; margin-inline: auto"><header class="fh-masthead fh-masthead--app" data-fh="MST-3.3"><div class="fh-masthead__lead" data-tone="sky"><span class="fh-sidebar__cube" data-tone="sky" data-fh-slot="media"><i class="fh-icon fh-icon--sun" aria-hidden="true"></i></span><span class="fh-masthead__title" data-fh-slot="title">Today</span></div><div class="fh-masthead__summary"><button class="fh-summary-chip" type="button" aria-label="Now" data-fh="MST-3.4" data-fh-slot="items"><span class="fh-summary-chip__value" data-fh-slot="value"><span class="fh-num">Sat 14 Nov · 11:15 PM EST</span></span><span class="fh-summary-chip__short">Sat 14</span></button><button class="fh-summary-chip" type="button" aria-label="Cycle" data-fh="MST-3.4" data-fh-slot="items"><span class="fh-summary-chip__value" data-fh-slot="value"><span class="fh-num">Cycle 5 · Year 4 · Ch 3</span></span><span class="fh-summary-chip__short">C5 · Y4</span></button></div><div class="fh-masthead__tools"><button class="fh-profile fh-profile--compact" type="button" aria-label="Justin Rascoe" data-fh="PRF-1.2" data-fh-slot="body"><span class="fh-avatar fh-avatar--circle" data-tone="sky" data-fh="AVT" data-fh-slot="media">JR</span></button></div></header></div>
@@ -806,7 +806,7 @@ The head of a page or app. The header is a glass panel with a large caption: num
   <div id="mst-41-dt" popover class="fh-menu" aria-label="Today" style="position-anchor: --mst-41-dt" data-fh="MST-4.1"><dl class="fh-kv fh-kv--single" data-fh="TBL" data-fh-slot="body"><div><dt>Day</dt><dd>318</dd></div><div><dt>Days left in 2026</dt><dd>47</dd></div></dl></div>
   <div id="mst-41-cy" popover class="fh-menu" aria-label="Cycle" style="position-anchor: --mst-41-cy" data-fh="MST-4.1"><dl class="fh-kv fh-kv--single" data-fh="TBL" data-fh-slot="body"><div><dt>House</dt><dd>4</dd></div><div><dt>Vibration</dt><dd>8</dd></div><div><dt>Age number</dt><dd>4</dd></div><div><dt>Chapter 3</dt><dd>Saturn</dd></div><div><dt>Days left</dt><dd>112</dd></div></dl><div class="fh-menu__foot"><a class="fh-link" href="#l-masthead" data-fh="ACT-2.1" data-fh-slot="link">Open year</a><a class="fh-link" href="#l-masthead" data-fh="ACT-2.1" data-fh-slot="link">Open cycle</a></div></div>
   <div id="mst-41-prf" popover class="fh-menu fh-profile-menu" role="menu" aria-label="Account" style="position-anchor: --mst-41-prf" data-fh="MST-4.1"><div class="fh-profile-menu__card" data-tone="sky"><span class="fh-avatar fh-avatar--circle" data-tone="sky" data-fh="AVT" data-fh-slot="media">JR</span><span class="fh-profile-menu__id"><b>Justin Rascoe</b><small>justin@rascode.dev</small></span></div></div>
-  <p class="fh-small fh-muted">Centered at 50rem and 24rem.</p>
+  <p class="fh-body-sm fh-muted">Centered at 50rem and 24rem.</p>
   <div style="inline-size: 50rem; max-inline-size: 100%; margin-inline: auto"><header class="fh-masthead fh-masthead--app" data-fh="MST-4.1">
       <div class="fh-masthead__lead" data-tone="sky"><span class="fh-sidebar__cube" data-tone="sky" data-fh-slot="media"><i class="fh-icon fh-icon--sun" aria-hidden="true"></i></span><span class="fh-masthead__title" data-fh-slot="title">Today</span></div>
       <div class="fh-masthead__summary">
@@ -849,7 +849,7 @@ The head of a page or app. The header is a glass panel with a large caption: num
   <div id="mst-42-dt" popover class="fh-menu" aria-label="Today" style="position-anchor: --mst-42-dt" data-fh="MST-4.2"><dl class="fh-kv fh-kv--single" data-fh="TBL" data-fh-slot="body"><div><dt>Day</dt><dd>318</dd></div><div><dt>Days left in 2026</dt><dd>47</dd></div></dl></div>
   <div id="mst-42-cy" popover class="fh-menu" aria-label="Cycle" style="position-anchor: --mst-42-cy" data-fh="MST-4.2"><dl class="fh-kv fh-kv--single" data-fh="TBL" data-fh-slot="body"><div><dt>House</dt><dd>4</dd></div><div><dt>Vibration</dt><dd>8</dd></div><div><dt>Age number</dt><dd>4</dd></div><div><dt>Chapter 3</dt><dd>Saturn</dd></div><div><dt>Days left</dt><dd>112</dd></div></dl><div class="fh-menu__foot"><a class="fh-link" href="#l-masthead" data-fh="ACT-2.1" data-fh-slot="link">Open year</a><a class="fh-link" href="#l-masthead" data-fh="ACT-2.1" data-fh-slot="link">Open cycle</a></div></div>
   <div id="mst-42-prf" popover class="fh-menu fh-profile-menu" role="menu" aria-label="Account" style="position-anchor: --mst-42-prf" data-fh="MST-4.2"><div class="fh-profile-menu__card" data-tone="sky"><span class="fh-avatar fh-avatar--circle" data-tone="sky" data-fh="AVT" data-fh-slot="media">JR</span><span class="fh-profile-menu__id"><b>Justin Rascoe</b><small>justin@rascode.dev</small></span></div></div>
-  <p class="fh-small fh-muted">Inline readout at 50rem and 24rem.</p>
+  <p class="fh-body-sm fh-muted">Inline readout at 50rem and 24rem.</p>
   <div style="inline-size: 50rem; max-inline-size: 100%; margin-inline: auto"><header class="fh-masthead fh-masthead--app fh-masthead--app-inline" data-fh="MST-4.2">
       <div class="fh-masthead__lead" data-tone="sky"><span class="fh-sidebar__cube" data-tone="sky" data-fh-slot="media"><i class="fh-icon fh-icon--sun" aria-hidden="true"></i></span><span class="fh-masthead__title" data-fh-slot="title">Today</span></div>
       <div class="fh-masthead__summary">
@@ -892,7 +892,7 @@ The head of a page or app. The header is a glass panel with a large caption: num
   <div id="mst-43-dt" popover class="fh-menu" aria-label="Today" style="position-anchor: --mst-43-dt" data-fh="MST-4.3"><dl class="fh-kv fh-kv--single" data-fh="TBL" data-fh-slot="body"><div><dt>Day</dt><dd>318</dd></div><div><dt>Days left in 2026</dt><dd>47</dd></div></dl></div>
   <div id="mst-43-cy" popover class="fh-menu" aria-label="Cycle" style="position-anchor: --mst-43-cy" data-fh="MST-4.3"><dl class="fh-kv fh-kv--single" data-fh="TBL" data-fh-slot="body"><div><dt>House</dt><dd>4</dd></div><div><dt>Vibration</dt><dd>8</dd></div><div><dt>Age number</dt><dd>4</dd></div><div><dt>Chapter 3</dt><dd>Saturn</dd></div><div><dt>Days left</dt><dd>112</dd></div></dl><div class="fh-menu__foot"><a class="fh-link" href="#l-masthead" data-fh="ACT-2.1" data-fh-slot="link">Open year</a><a class="fh-link" href="#l-masthead" data-fh="ACT-2.1" data-fh-slot="link">Open cycle</a></div></div>
   <div id="mst-43-prf" popover class="fh-menu fh-profile-menu" role="menu" aria-label="Account" style="position-anchor: --mst-43-prf" data-fh="MST-4.3"><div class="fh-profile-menu__card" data-tone="sky"><span class="fh-avatar fh-avatar--circle" data-tone="sky" data-fh="AVT" data-fh-slot="media">JR</span><span class="fh-profile-menu__id"><b>Justin Rascoe</b><small>justin@rascode.dev</small></span></div></div>
-  <p class="fh-small fh-muted">Tiles at 50rem and 24rem.</p>
+  <p class="fh-body-sm fh-muted">Tiles at 50rem and 24rem.</p>
   <div style="inline-size: 50rem; max-inline-size: 100%; margin-inline: auto"><header class="fh-masthead fh-masthead--app fh-masthead--app-tiles" data-fh="MST-4.3">
       <div class="fh-masthead__lead" data-tone="sky"><span class="fh-sidebar__cube" data-tone="sky" data-fh-slot="media"><i class="fh-icon fh-icon--sun" aria-hidden="true"></i></span><span class="fh-masthead__title" data-fh-slot="title">Today</span></div>
       <div class="fh-masthead__summary">
@@ -925,7 +925,7 @@ The head of a page or app. The header is a glass panel with a large caption: num
     <div style="flex: 1; min-inline-size: 16rem"><header class="fh-masthead fh-masthead--app fh-masthead--app-crumbs" data-fh="MST-4.4"><nav class="fh-crumbs" aria-label="Breadcrumb" data-fh-slot="body"><ol class="fh-crumbs__list"><li class="fh-crumb fh-crumb--area" data-fh-crumb data-fh-slot="body"><button class="fh-crumb__button" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="mst-44-a" aria-label="Organizations, switch area"><span class="fh-sidebar__cube" data-tone="sky" aria-hidden="true" data-fh-slot="media"><i class="fh-icon fh-icon--building-2" aria-hidden="true"></i></span><span class="fh-crumb__name" data-fh-slot="name">Organizations</span><i class="fh-icon fh-icon--chevron-down fh-crumb__caret" aria-hidden="true"></i></button><div id="mst-44-a" popover="manual" class="fh-menu fh-menu--rich fh-crumb-menu" role="menu" aria-label="Areas" data-fh="MST-5.1" data-fh-slot="body"><div class="fh-crumb-menu__search"><input type="search" aria-label="Filter areas" placeholder="Filter areas" value autocomplete="off"></div><div class="fh-crumb-menu__list"><p class="fh-menu__label" data-fh-slot="label">Work</p><a class="fh-crumb-menu__row" role="menuitemradio" aria-checked="false" tabindex="-1" href="#l-masthead"><span class="fh-crumb__mark" aria-hidden="true"><span class="fh-sidebar__cube" data-tone="sky" data-fh-slot="media"><i class="fh-icon fh-icon--sun" aria-hidden="true"></i></span></span><span class="fh-crumb__name" data-fh-slot="name">Today</span></a><a class="fh-crumb-menu__row" role="menuitemradio" aria-checked="false" tabindex="-1" href="#l-masthead"><span class="fh-crumb__mark" aria-hidden="true"><span class="fh-sidebar__cube" data-tone="teal" data-fh-slot="media"><i class="fh-icon fh-icon--target" aria-hidden="true"></i></span></span><span class="fh-crumb__name" data-fh-slot="name">Goals</span></a><a class="fh-crumb-menu__row" role="menuitemradio" aria-checked="false" tabindex="-1" href="#l-masthead" data-depth="1"><span class="fh-crumb__name" data-fh-slot="name">Active</span></a><a class="fh-crumb-menu__row" role="menuitemradio" aria-checked="false" tabindex="-1" href="#l-masthead" data-depth="1"><span class="fh-crumb__name" data-fh-slot="name">Archived</span></a><p class="fh-menu__label" data-fh-slot="label">Records</p><a class="fh-crumb-menu__row" role="menuitemradio" aria-checked="true" tabindex="-1" href="#l-masthead"><span class="fh-crumb__mark" aria-hidden="true"><span class="fh-sidebar__cube" data-tone="sky" data-fh-slot="media"><i class="fh-icon fh-icon--building-2" aria-hidden="true"></i></span></span><span class="fh-crumb__name" data-fh-slot="name">Organizations</span></a><a class="fh-crumb-menu__row" role="menuitemradio" aria-checked="false" tabindex="-1" href="#l-masthead"><span class="fh-crumb__mark" aria-hidden="true"><span class="fh-sidebar__cube" data-tone="amber" data-fh-slot="media"><i class="fh-icon fh-icon--users" aria-hidden="true"></i></span></span><span class="fh-crumb__name" data-fh-slot="name">People</span></a><a class="fh-crumb-menu__row" role="menuitemradio" aria-checked="false" tabindex="-1" href="#l-masthead"><span class="fh-crumb__mark" aria-hidden="true"><span class="fh-sidebar__cube" data-tone="neutral" data-fh-slot="media"><i class="fh-icon fh-icon--settings" aria-hidden="true"></i></span></span><span class="fh-crumb__name" data-fh-slot="name">Settings</span></a></div><p class="fh-crumb-menu__status" data-empty hidden data-fh-slot="chips">Nothing matches.</p></div></li><li class="fh-crumb fh-crumb--record" data-fh-crumb data-fh-slot="body"><i class="fh-icon fh-icon--chevron-right fh-crumb__sep" aria-hidden="true"></i><button class="fh-crumb__button" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="mst-44-o" aria-current="page" aria-label="Rascode, switch organization"><span class="fh-sidebar__cube fh-crumb__mark" data-tone="amber" aria-hidden="true" data-fh-slot="media"><span class="fh-crumb__initial">R</span></span><span class="fh-crumb__name" data-fh-slot="name">Rascode</span><i class="fh-icon fh-icon--chevron-down fh-crumb__caret" aria-hidden="true"></i></button><div id="mst-44-o" popover="manual" class="fh-menu fh-menu--rich fh-crumb-menu" role="menu" aria-label="Organizations" data-fh="MST-5.3" data-fh-slot="body"><div class="fh-crumb-menu__search"><input type="search" aria-label="Filter organizations" placeholder="Filter organizations" value autocomplete="off"></div><div class="fh-crumb-menu__list"><p class="fh-menu__label" data-fh-slot="label">Recent</p><a class="fh-crumb-menu__row" role="menuitemradio" aria-checked="true" tabindex="-1" href="#l-masthead"><span class="fh-sidebar__cube fh-crumb__mark" data-tone="amber" aria-hidden="true" data-fh-slot="media"><span class="fh-crumb__initial">R</span></span><span class="fh-crumb__name" data-fh-slot="name">Rascode</span><span class="fh-crumb__meta" data-fh-slot="meta">Company · Rascode and Company</span></a><a class="fh-crumb-menu__row" role="menuitemradio" aria-checked="false" tabindex="-1" href="#l-masthead"><span class="fh-sidebar__cube fh-crumb__mark" data-tone="sky" aria-hidden="true" data-fh-slot="media"><span class="fh-crumb__initial">A</span></span><span class="fh-crumb__name" data-fh-slot="name">Acme Supply</span><span class="fh-crumb__meta" data-fh-slot="meta">Company · Acme Holdings</span></a><p class="fh-menu__label" data-fh-slot="label">All organizations</p><a class="fh-crumb-menu__row" role="menuitemradio" aria-checked="false" tabindex="-1" href="#l-masthead"><span class="fh-sidebar__cube fh-crumb__mark" data-tone="lime" aria-hidden="true" data-fh-slot="media"><span class="fh-crumb__initial">B</span></span><span class="fh-crumb__name" data-fh-slot="name">Birch &amp; Co</span><span class="fh-crumb__meta" data-fh-slot="meta">Partnership</span></a><a class="fh-crumb-menu__row" role="menuitemradio" aria-checked="false" tabindex="-1" href="#l-masthead"><span class="fh-sidebar__cube fh-crumb__mark" data-tone="violet" aria-hidden="true" data-fh-slot="media"><span class="fh-crumb__initial">C</span></span><span class="fh-crumb__name" data-fh-slot="name">Cobalt Studio</span><span class="fh-crumb__meta" data-fh-slot="meta">Company · Cobalt Group</span></a><a class="fh-crumb-menu__row" role="menuitemradio" aria-checked="false" tabindex="-1" href="#l-masthead"><span class="fh-sidebar__cube fh-crumb__mark" data-tone="rose" aria-hidden="true" data-fh-slot="media"><span class="fh-crumb__initial">N</span></span><span class="fh-crumb__name" data-fh-slot="name">Northwind Traders</span><span class="fh-crumb__meta" data-fh-slot="meta">Company</span></a><a class="fh-crumb-menu__row" role="menuitemradio" aria-checked="false" tabindex="-1" href="#l-masthead"><span class="fh-sidebar__cube fh-crumb__mark" data-tone="orange" aria-hidden="true" data-fh-slot="media"><span class="fh-crumb__initial">O</span></span><span class="fh-crumb__name" data-fh-slot="name">Ostrich Ltd</span><span class="fh-crumb__meta" data-fh-slot="meta">Sole proprietor</span></a></div><p class="fh-crumb-menu__status" data-empty hidden data-fh-slot="chips">Nothing matches.</p></div></li></ol></nav><div class="fh-masthead__tools"><button class="fh-button fh-button--icon fh-button--pill" type="button" aria-label="Search" data-fh="BTN-4" data-fh-slot="actions"><i class="fh-icon fh-icon--search" aria-hidden="true"></i></button><button class="fh-profile fh-profile--compact" type="button" aria-label="Justin Rascoe" data-fh="PRF-1.2" data-fh-slot="body"><span class="fh-avatar fh-avatar--circle" data-tone="sky" data-fh="AVT" data-fh-slot="media">JR</span></button></div></header></div>
     </div>
   </div>
-  <p class="fh-small fh-muted">Live: hover a crumb (its chevron shows on hover), click it, or Tab to it and press Enter or the down arrow. Then at 56rem, 40rem and 24rem.</p>
+  <p class="fh-body-sm fh-muted">Live: hover a crumb (its chevron shows on hover), click it, or Tab to it and press Enter or the down arrow. Then at 56rem, 40rem and 24rem.</p>
   <div style="inline-size: 56rem; max-inline-size: 100%; margin-inline: auto"><header class="fh-masthead fh-masthead--app fh-masthead--app-crumbs" data-fh="MST-4.4"><nav class="fh-crumbs" aria-label="Breadcrumb" data-fh-slot="body"><ol class="fh-crumbs__list"><li class="fh-crumb fh-crumb--area" data-fh-slot="body"><button class="fh-crumb__button" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="Organizations, switch area"><span class="fh-sidebar__cube" data-tone="sky" aria-hidden="true" data-fh-slot="media"><i class="fh-icon fh-icon--building-2" aria-hidden="true"></i></span><span class="fh-crumb__name" data-fh-slot="name">Organizations</span><i class="fh-icon fh-icon--chevron-down fh-crumb__caret" aria-hidden="true"></i></button></li><li class="fh-crumb fh-crumb--record" data-fh-slot="body"><i class="fh-icon fh-icon--chevron-right fh-crumb__sep" aria-hidden="true"></i><button class="fh-crumb__button" type="button" aria-haspopup="menu" aria-expanded="false" aria-current="page" aria-label="Rascode, switch organization"><span class="fh-sidebar__cube fh-crumb__mark" data-tone="amber" aria-hidden="true" data-fh-slot="media"><span class="fh-crumb__initial">R</span></span><span class="fh-crumb__name" data-fh-slot="name">Rascode</span><i class="fh-icon fh-icon--chevron-down fh-crumb__caret" aria-hidden="true"></i></button></li></ol></nav><div class="fh-masthead__tools"><button class="fh-button fh-button--icon fh-button--pill" type="button" aria-label="Search" data-fh="BTN-4" data-fh-slot="actions"><i class="fh-icon fh-icon--search" aria-hidden="true"></i></button><button class="fh-profile fh-profile--compact" type="button" aria-label="Justin Rascoe" data-fh="PRF-1.2" data-fh-slot="body"><span class="fh-avatar fh-avatar--circle" data-tone="sky" data-fh="AVT" data-fh-slot="media">JR</span></button></div></header></div>
   <div style="inline-size: 40rem; max-inline-size: 100%; margin-inline: auto"><header class="fh-masthead fh-masthead--app fh-masthead--app-crumbs" data-fh="MST-4.4"><nav class="fh-crumbs" aria-label="Breadcrumb" data-fh-slot="body"><ol class="fh-crumbs__list"><li class="fh-crumb fh-crumb--area" data-fh-slot="body"><button class="fh-crumb__button" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="Organizations, switch area"><span class="fh-sidebar__cube" data-tone="sky" aria-hidden="true" data-fh-slot="media"><i class="fh-icon fh-icon--building-2" aria-hidden="true"></i></span><span class="fh-crumb__name" data-fh-slot="name">Organizations</span><i class="fh-icon fh-icon--chevron-down fh-crumb__caret" aria-hidden="true"></i></button></li><li class="fh-crumb fh-crumb--record" data-fh-slot="body"><i class="fh-icon fh-icon--chevron-right fh-crumb__sep" aria-hidden="true"></i><button class="fh-crumb__button" type="button" aria-haspopup="menu" aria-expanded="false" aria-current="page" aria-label="Rascode, switch organization"><span class="fh-sidebar__cube fh-crumb__mark" data-tone="amber" aria-hidden="true" data-fh-slot="media"><span class="fh-crumb__initial">R</span></span><span class="fh-crumb__name" data-fh-slot="name">Rascode</span><i class="fh-icon fh-icon--chevron-down fh-crumb__caret" aria-hidden="true"></i></button></li></ol></nav><div class="fh-masthead__tools"><button class="fh-button fh-button--icon fh-button--pill" type="button" aria-label="Search" data-fh="BTN-4" data-fh-slot="actions"><i class="fh-icon fh-icon--search" aria-hidden="true"></i></button><button class="fh-profile fh-profile--compact" type="button" aria-label="Justin Rascoe" data-fh="PRF-1.2" data-fh-slot="body"><span class="fh-avatar fh-avatar--circle" data-tone="sky" data-fh="AVT" data-fh-slot="media">JR</span></button></div></header></div>
   <div style="inline-size: 24rem; max-inline-size: 100%; margin-inline: auto"><header class="fh-masthead fh-masthead--app fh-masthead--app-crumbs" data-fh="MST-4.4"><button class="fh-button fh-button--icon fh-button--pill fh-crumbs__sheet" type="button" aria-label="Open menu" data-fh="BTN-4" data-fh-slot="actions"><i class="fh-icon fh-icon--menu" aria-hidden="true"></i></button><nav class="fh-crumbs" aria-label="Breadcrumb" data-fh-slot="body"><ol class="fh-crumbs__list"><li class="fh-crumb fh-crumb--area" data-fh-slot="body"><button class="fh-crumb__button" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="Organizations, switch area"><span class="fh-sidebar__cube" data-tone="sky" aria-hidden="true" data-fh-slot="media"><i class="fh-icon fh-icon--building-2" aria-hidden="true"></i></span><span class="fh-crumb__name" data-fh-slot="name">Organizations</span><i class="fh-icon fh-icon--chevron-down fh-crumb__caret" aria-hidden="true"></i></button></li><li class="fh-crumb fh-crumb--record" data-fh-slot="body"><i class="fh-icon fh-icon--chevron-right fh-crumb__sep" aria-hidden="true"></i><button class="fh-crumb__button" type="button" aria-haspopup="menu" aria-expanded="false" aria-current="page" aria-label="Rascode, switch organization"><span class="fh-sidebar__cube fh-crumb__mark" data-tone="amber" aria-hidden="true" data-fh-slot="media"><span class="fh-crumb__initial">R</span></span><span class="fh-crumb__name" data-fh-slot="name">Rascode</span><i class="fh-icon fh-icon--chevron-down fh-crumb__caret" aria-hidden="true"></i></button></li></ol></nav><div class="fh-masthead__tools"><button class="fh-button fh-button--icon fh-button--pill" type="button" aria-label="Search" data-fh="BTN-4" data-fh-slot="actions"><i class="fh-icon fh-icon--search" aria-hidden="true"></i></button><button class="fh-profile fh-profile--compact" type="button" aria-label="Justin Rascoe" data-fh="PRF-1.2" data-fh-slot="body"><span class="fh-avatar fh-avatar--circle" data-tone="sky" data-fh="AVT" data-fh-slot="media">JR</span></button></div></header></div>
@@ -941,7 +941,7 @@ The head of a page or app. The header is a glass panel with a large caption: num
 
 <!-- MST-5.2 · Crumb trail › Record crumb -->
 <div class="fh-stack fh-stack--md">
-  <p class="fh-small fh-muted">A record crumb (cube and name), another record kind, and a long name (truncated).</p>
+  <p class="fh-body-sm fh-muted">A record crumb (cube and name), another record kind, and a long name (truncated).</p>
   <header class="fh-masthead fh-masthead--app fh-masthead--app-crumbs" data-fh="MST-5.2"><nav class="fh-crumbs" aria-label="Breadcrumb" data-fh-slot="body"><ol class="fh-crumbs__list"><li class="fh-crumb fh-crumb--area" data-fh-slot="body"><button class="fh-crumb__button" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="Organizations, switch area"><span class="fh-sidebar__cube" data-tone="sky" aria-hidden="true" data-fh-slot="media"><i class="fh-icon fh-icon--building-2" aria-hidden="true"></i></span><span class="fh-crumb__name" data-fh-slot="name">Organizations</span><i class="fh-icon fh-icon--chevron-down fh-crumb__caret" aria-hidden="true"></i></button></li><li class="fh-crumb fh-crumb--record" data-fh-slot="body"><i class="fh-icon fh-icon--chevron-right fh-crumb__sep" aria-hidden="true"></i><button class="fh-crumb__button" type="button" aria-haspopup="menu" aria-expanded="false" aria-current="page" aria-label="Rascode, switch organization"><span class="fh-sidebar__cube fh-crumb__mark" data-tone="amber" aria-hidden="true" data-fh-slot="media"><span class="fh-crumb__initial">R</span></span><span class="fh-crumb__name" data-fh-slot="name">Rascode</span><i class="fh-icon fh-icon--chevron-down fh-crumb__caret" aria-hidden="true"></i></button></li></ol></nav><div class="fh-masthead__tools"><button class="fh-button fh-button--icon fh-button--pill" type="button" aria-label="Search" data-fh="BTN-4" data-fh-slot="actions"><i class="fh-icon fh-icon--search" aria-hidden="true"></i></button><button class="fh-profile fh-profile--compact" type="button" aria-label="Justin Rascoe" data-fh="PRF-1.2" data-fh-slot="body"><span class="fh-avatar fh-avatar--circle" data-tone="sky" data-fh="AVT" data-fh-slot="media">JR</span></button></div></header>
   <header class="fh-masthead fh-masthead--app fh-masthead--app-crumbs" data-fh="MST-5.2"><nav class="fh-crumbs" aria-label="Breadcrumb" data-fh-slot="body"><ol class="fh-crumbs__list"><li class="fh-crumb fh-crumb--area" data-fh-slot="body"><button class="fh-crumb__button" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="Organizations, switch area"><span class="fh-sidebar__cube" data-tone="sky" aria-hidden="true" data-fh-slot="media"><i class="fh-icon fh-icon--building-2" aria-hidden="true"></i></span><span class="fh-crumb__name" data-fh-slot="name">Organizations</span><i class="fh-icon fh-icon--chevron-down fh-crumb__caret" aria-hidden="true"></i></button></li><li class="fh-crumb fh-crumb--record" data-fh-crumb data-fh-slot="body"><i class="fh-icon fh-icon--chevron-right fh-crumb__sep" aria-hidden="true"></i><button class="fh-crumb__button" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="mst-44-b" aria-current="page" aria-label="Rascode Design, switch business"><span class="fh-sidebar__cube fh-crumb__mark" data-tone="teal" aria-hidden="true" data-fh-slot="media"><span class="fh-crumb__initial">B</span></span><span class="fh-crumb__name" data-fh-slot="name">Rascode Design</span><i class="fh-icon fh-icon--chevron-down fh-crumb__caret" aria-hidden="true"></i></button><div id="mst-44-b" popover="manual" class="fh-menu fh-menu--rich fh-crumb-menu" role="menu" aria-label="Businesses" data-fh="MST-5.3" data-fh-slot="body"><div class="fh-crumb-menu__search"><input type="search" aria-label="Filter businesses" placeholder="Filter businesses" value autocomplete="off"></div><div class="fh-crumb-menu__list"><a class="fh-crumb-menu__row" role="menuitemradio" aria-checked="true" tabindex="-1" href="#l-masthead"><span class="fh-sidebar__cube fh-crumb__mark" data-tone="teal" aria-hidden="true" data-fh-slot="media"><span class="fh-crumb__initial">B</span></span><span class="fh-crumb__name" data-fh-slot="name">Rascode Design</span><span class="fh-crumb__meta" data-fh-slot="meta">Business · Brand studio</span></a><a class="fh-crumb-menu__row" role="menuitemradio" aria-checked="false" tabindex="-1" href="#l-masthead"><span class="fh-sidebar__cube fh-crumb__mark" data-tone="violet" aria-hidden="true" data-fh-slot="media"><span class="fh-crumb__initial">L</span></span><span class="fh-crumb__name" data-fh-slot="name">Rascode Labs</span><span class="fh-crumb__meta" data-fh-slot="meta">Business · Product</span></a><a class="fh-crumb-menu__row" role="menuitemradio" aria-checked="false" tabindex="-1" href="#l-masthead"><span class="fh-sidebar__cube fh-crumb__mark" data-tone="rose" aria-hidden="true" data-fh-slot="media"><span class="fh-crumb__initial">P</span></span><span class="fh-crumb__name" data-fh-slot="name">Rascode Press</span><span class="fh-crumb__meta" data-fh-slot="meta">Business · Publishing</span></a></div><p class="fh-crumb-menu__status" data-empty hidden data-fh-slot="chips">Nothing matches.</p></div></li></ol></nav><div class="fh-masthead__tools"><button class="fh-button fh-button--icon fh-button--pill" type="button" aria-label="Search" data-fh="BTN-4" data-fh-slot="actions"><i class="fh-icon fh-icon--search" aria-hidden="true"></i></button><button class="fh-profile fh-profile--compact" type="button" aria-label="Justin Rascoe" data-fh="PRF-1.2" data-fh-slot="body"><span class="fh-avatar fh-avatar--circle" data-tone="sky" data-fh="AVT" data-fh-slot="media">JR</span></button></div></header>
   <div style="max-inline-size: 60rem"><header class="fh-masthead fh-masthead--app fh-masthead--app-crumbs" data-fh="MST-5.2"><nav class="fh-crumbs" aria-label="Breadcrumb" data-fh-slot="body"><ol class="fh-crumbs__list"><li class="fh-crumb fh-crumb--area" data-fh-slot="body"><button class="fh-crumb__button" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="Organizations, switch area"><span class="fh-sidebar__cube" data-tone="sky" aria-hidden="true" data-fh-slot="media"><i class="fh-icon fh-icon--building-2" aria-hidden="true"></i></span><span class="fh-crumb__name" data-fh-slot="name">Organizations</span><i class="fh-icon fh-icon--chevron-down fh-crumb__caret" aria-hidden="true"></i></button></li><li class="fh-crumb fh-crumb--record" data-fh-slot="body"><i class="fh-icon fh-icon--chevron-right fh-crumb__sep" aria-hidden="true"></i><button class="fh-crumb__button" type="button" aria-haspopup="menu" aria-expanded="false" aria-current="page" aria-label="The Rascode Organization for Applied Design Research and Education, switch organization"><span class="fh-sidebar__cube fh-crumb__mark" data-tone="amber" aria-hidden="true" data-fh-slot="media"><span class="fh-crumb__initial">R</span></span><span class="fh-crumb__name" data-fh-slot="name">The Rascode Organization for Applied Design Research and Education</span><i class="fh-icon fh-icon--chevron-down fh-crumb__caret" aria-hidden="true"></i></button></li></ol></nav><div class="fh-masthead__tools"><button class="fh-button fh-button--icon fh-button--pill" type="button" aria-label="Search" data-fh="BTN-4" data-fh-slot="actions"><i class="fh-icon fh-icon--search" aria-hidden="true"></i></button><button class="fh-profile fh-profile--compact" type="button" aria-label="Justin Rascoe" data-fh="PRF-1.2" data-fh-slot="body"><span class="fh-avatar fh-avatar--circle" data-tone="sky" data-fh="AVT" data-fh-slot="media">JR</span></button></div></header></div>
@@ -989,7 +989,7 @@ A quiet abstract picture behind a whole page or app: soft tone fields under the 
   <li><button class="fh-tile fh-tile--option" type="button" data-fh-backdrop-select data-backdrop="default" aria-pressed="true" data-fh="TIL" data-fh-slot="items"><span class="fh-tile__media" style="background-color: var(--fh-color-canvas); background-image: radial-gradient(42% 48% at 16% 22%, color-mix(in oklab, var(--fh-tone-violet) 22%, transparent), transparent 72%), radial-gradient(38% 42% at 82% 78%, color-mix(in oklab, var(--fh-tone-teal) 16%, transparent), transparent 72%)" data-fh-slot="media"></span><b class="fh-tile__title" data-fh-slot="title">Default</b><span class="fh-tile__note" data-fh-slot="note">Tone · etched art</span><i class="fh-icon fh-icon--check fh-tile__go" aria-hidden="true" data-fh-slot="link"></i></button></li>
   <li><button class="fh-tile fh-tile--option" type="button" data-fh-backdrop-select data-backdrop="blueprint" aria-pressed="false" data-fh="TIL" data-fh-slot="items"><span class="fh-tile__media" style="background-color: light-dark(color-mix(in oklab, var(--fh-color-canvas) 94%, var(--fh-tone-sky)), color-mix(in oklab, var(--fh-color-canvas) 72%, var(--fh-tone-sky))); background-image: linear-gradient(light-dark(color-mix(in oklab, var(--fh-tone-sky) 26%, transparent), var(--fh-color-etch)) 1px, transparent 1px), linear-gradient(90deg, light-dark(color-mix(in oklab, var(--fh-tone-sky) 26%, transparent), var(--fh-color-etch)) 1px, transparent 1px); background-size: 16px 16px" data-fh-slot="media"></span><b class="fh-tile__title" data-fh-slot="title">Blueprint</b><span class="fh-tile__note" data-fh-slot="note">Grid · drafting sheet</span><i class="fh-icon fh-icon--check fh-tile__go" aria-hidden="true" data-fh-slot="link"></i></button></li>
   <li><button class="fh-tile fh-tile--option" type="button" data-fh-backdrop-select data-backdrop="image" data-image="/img/backdrop/hv-hat-thumb.webp" aria-pressed="false" data-fh="TIL" data-fh-slot="items"><span class="fh-tile__media" data-fh-slot="media"><img src="/img/backdrop/hv-hat-thumb.webp" alt loading="lazy"></span><b class="fh-tile__title" data-fh-slot="title">Photo</b><span class="fh-tile__note" data-fh-slot="note">Image · still</span><i class="fh-icon fh-icon--check fh-tile__go" aria-hidden="true" data-fh-slot="link"></i></button></li>
-  <li><label class="fh-tile fh-tile--option" data-fh="TIL" data-fh-slot="items"><input type="file" accept="image/*" class="fh-sr-only" data-fh-backdrop-select data-backdrop="image"><span class="fh-tile__media" style="display: grid; place-items: center; border: var(--fh-border-thin) dashed var(--fh-color-etch); color: var(--fh-color-text-muted); font-family: var(--fh-font-mono); font-size: var(--fh-text-lede)" data-fh-slot="media">+</span><b class="fh-tile__title" data-fh-slot="title">Add an image</b><span class="fh-tile__note" data-fh-slot="note">Your file</span><i class="fh-icon fh-icon--check fh-tile__go" aria-hidden="true" data-fh-slot="link"></i></label></li>
+  <li><label class="fh-tile fh-tile--option" data-fh="TIL" data-fh-slot="items"><input type="file" accept="image/*" class="fh-sr-only" data-fh-backdrop-select data-backdrop="image"><span class="fh-tile__media" style="display: grid; place-items: center; border: var(--fh-border-thin) dashed var(--fh-color-etch); color: var(--fh-color-text-muted); font-family: var(--fh-font-mono); font-size: var(--fh-type-body-lg)" data-fh-slot="media">+</span><b class="fh-tile__title" data-fh-slot="title">Add an image</b><span class="fh-tile__note" data-fh-slot="note">Your file</span><i class="fh-icon fh-icon--check fh-tile__go" aria-hidden="true" data-fh-slot="link"></i></label></li>
 </ul>
 ```
 
@@ -1008,12 +1008,12 @@ A long page that changes gear partway. A note closes the first chapter and opens
       </div>
       
         <p class="fh-label">Closing note</p>
-        <p class="fh-small fh-muted">Ends the first chapter and opens the panel.</p>
+        <p class="fh-body-sm fh-muted">Ends the first chapter and opens the panel.</p>
       
     </section>
     <section class="fh-section fh-section--ruled">
       <header class="fh-section-head fh-panel-inset" data-fh="PNL" data-fh-slot="body">
-        <div><b>02</b> Next chapter<h3 class="fh-subheading">Stepped onto the panel</h3></div>
+        <div><b>02</b> Next chapter<h3 class="fh-h5">Stepped onto the panel</h3></div>
       </header>
       <div class="fh-grid" data-cols="2" style="--fh-grid-min: 8rem">
         <div class="fh-card" data-fh-slot="items" data-fh="CRD">Wide content runs across both tones</div>
@@ -1042,13 +1042,13 @@ A page's opening argument, right under its sub-nav: the claim on the left, the s
     <div class="fh-etched-split__pane fh-crosses" data-fh="CTB" data-fh-slot="body">
       <div class="fh-stack">
         <p class="fh-eyebrow-pill" data-tone="rose" data-fh="EYE-1.1" data-fh-slot="eyebrow"><span class="fh-dot fh-dot--live" aria-hidden="true"></span><span>Why it matters</span></p>
-        <h2 id="cinch-demo-heading" class="fh-heading">A design system that ships the layouts, not only the parts.</h2>
+        <h2 id="cinch-demo-heading" class="fh-h2">A design system that ships the layouts, not only the parts.</h2>
       </div>
     </div>
     <div class="fh-etched-split__pane fh-crosses" data-fh="CTB" data-fh-slot="body">
       <div class="fh-stack">
         <p class="fh-eyebrow-pill" data-tone="orange" data-fh="EYE-1.1" data-fh-slot="eyebrow"><span class="fh-dot fh-dot--live" aria-hidden="true"></span><span>The design pattern</span></p>
-        <p class="fh-intro">Every design pattern has an ID, a live demo and the rules that keep its fit, so a person or an agent can cut it again in any theme.</p>
+        <p class="fh-subtitle-2">Every design pattern has an ID, a live demo and the rules that keep its fit, so a person or an agent can cut it again in any theme.</p>
         <p class="fh-body fh-muted">Design patterns at launch: <strong>2</strong>, plus 3 building blocks.</p>
       </div>
     </div>
@@ -1067,12 +1067,12 @@ A tinted column that begins where you mark it and runs to the bottom of the page
       <p class="fh-label">Section</p>
       
         <p class="fh-label">The panel starts here</p>
-        <p class="fh-small fh-muted">data-fh-panel-start on any element.</p>
+        <p class="fh-body-sm fh-muted">data-fh-panel-start on any element.</p>
       
     </section>
     <section class="fh-section fh-section--ruled">
       <header class="fh-section-head fh-panel-inset" data-fh-slot="body">
-        <div><h3 class="fh-subheading">Next section</h3><p class="fh-small fh-muted">On the panel, stepped off its edge.</p></div>
+        <div><h3 class="fh-h5">Next section</h3><p class="fh-body-sm fh-muted">On the panel, stepped off its edge.</p></div>
       </header>
     </section>
   </main>
@@ -1095,8 +1095,8 @@ A full-bleed pair that breaks out of the content column while its copy still lin
   <div class="fh-etched-split__pane fh-crosses" data-fh="CTB" data-fh-slot="body">
     <div class="fh-stack fh-stack--lg">
       <p class="fh-eyebrow-pill" data-tone="rose" data-fh="EYE-1.1" data-fh-slot="eyebrow"><span class="fh-dot fh-dot--live"></span>Why it matters</p>
-      <h3 class="fh-heading">Most systems fail at the seams, not the center</h3>
-      <p class="fh-intro">Each tool works on its own. The cost shows up where data crosses from one to the next: re-keyed orders, stale reports, follow-ups nobody owns.</p>
+      <h3 class="fh-h2">Most systems fail at the seams, not the center</h3>
+      <p class="fh-subtitle-2">Each tool works on its own. The cost shows up where data crosses from one to the next: re-keyed orders, stale reports, follow-ups nobody owns.</p>
     </div>
   </div>
   <div class="fh-etched-split__pane fh-crosses" data-fh="CTB" data-fh-slot="body">
@@ -1121,7 +1121,7 @@ The closing ask. A display-size title and the actions on the left; the proof on 
   <div class="fh-cta-band__main">
     <p class="fh-eyebrow-pill" data-tone="live" data-fh="EYE-1.1" data-fh-slot="eyebrow"><span class="fh-dot fh-dot--live" aria-hidden="true"></span>Booking November</p>
     <h2 class="fh-cta-band__title" data-fh-slot="title">Ready when <em>the path is clear.</em></h2>
-    <p class="fh-lede">Two weeks from kickoff to a site your team can run. Fixed price, no retainer, and everything we build is yours.</p>
+    <p class="fh-subtitle-1">Two weeks from kickoff to a site your team can run. Fixed price, no retainer, and everything we build is yours.</p>
     <div class="fh-hero__actions">
       <a class="fh-button" href="#cta-band" data-fh="BTN" data-fh-slot="actions">Book a call</a>
       <a class="fh-button fh-button--etched" href="#cta-band" data-fh="BTN-2.1" data-fh-slot="actions">See pricing</a>
@@ -1515,6 +1515,24 @@ Tone blocks that carry one value. In a row they walk the hue wheel by 28°, so t
 </ul>
 ```
 
+### HGR · Heading group
+
+A title and the line under it, pulled together, with an optional overline above and meta below. One `data-fh-size` sets both lines in step: H6 and body small at XS, H5 and body at S, H4 and subtitle 2 at M (the default), H2 and subtitle 2 at L, H1 and subtitle 1 at XL.
+
+```html
+<!-- HGR-1.1 · Heading group › Title and subtitle -->
+<hgroup class="fh-heading-group" data-fh="HGR-1.1"><h3 class="fh-heading-group__title">Data architecture</h3><p class="fh-heading-group__subtitle">Assess when you need the map. Build when the path is clear.</p></hgroup>
+
+<!-- HGR-1.2 · Heading group › Overline, title and subtitle -->
+<hgroup class="fh-heading-group" data-fh="HGR-1.2"><p class="fh-heading-group__overline">Case study</p><h3 class="fh-heading-group__title">Connect the systems</h3><p class="fh-heading-group__subtitle">Every source reports to one ledger, so the numbers agree.</p></hgroup>
+
+<!-- HGR-1.3 · Heading group › Title, subtitle and meta -->
+<hgroup class="fh-heading-group" data-fh="HGR-1.3"><h3 class="fh-heading-group__title">Quarterly close</h3><p class="fh-heading-group__subtitle">Reconcile the ledgers before the board pack goes out.</p><p class="fh-heading-group__meta">Due 31 Dec · 46 days left · 3 goals</p></hgroup>
+
+<!-- HGR-1.4 · Heading group › Title only -->
+<hgroup class="fh-heading-group" data-fh="HGR-1.4"><h3 class="fh-heading-group__title">Recent changes</h3></hgroup>
+```
+
 ### LGS · Logo strip
 
 Grayscale marks that come to full colour on hover. Add `fh-logos--marquee` for an endless scroll (duplicate the list once). Only show logos you have permission to use.
@@ -1819,11 +1837,11 @@ A code block with its copy button, a divider with a word in it, and keyboard key
 ```html
 <div class="fh-stack fh-stack--lg">
   <p class="fh-divider" data-fh="DET">or install</p>
-  <figure class="fh-code" data-fh="DET">
+  <figure class="fh-code">
     <figcaption>terminal <button class="fh-button fh-button--ghost" type="button">Copy</button></figcaption>
     <pre><code>npm i https://firehorse.rascode.dev/npm/firehorse-1.1.0.tgz</code></pre>
   </figure>
-  <p class="fh-small fh-muted">Open the command menu with <kbd class="fh-kbd">⌘</kbd> <kbd class="fh-kbd">K</kbd>.</p>
+  <p class="fh-body-sm fh-muted">Open the command menu with <kbd class="fh-kbd">⌘</kbd> <kbd class="fh-kbd">K</kbd>.</p>
 </div>
 ```
 
@@ -2242,7 +2260,7 @@ Native `<dialog>` and popovers, with enter and exit animations from `@starting-s
     <div class="fh-dialog__header">
       <div class="fh-stack fh-stack--xs">
         <p class="fh-label">Book a call</p>
-        <h3 class="fh-subheading" id="demo-dialog-title">15 minutes, no slides</h3>
+        <h3 class="fh-h5" id="demo-dialog-title">15 minutes, no slides</h3>
       </div>
       <button class="fh-close" value="cancel" aria-label="Close"></button>
     </div>
@@ -2785,7 +2803,7 @@ A dropzone over a real file input, a styled range, a tag field, and a dialog tha
 </div>
 <dialog class="fh-dialog fh-dialog--sheet" id="demo-sheet" aria-labelledby="demo-sheet-title" data-fh="DLG">
   <form method="dialog">
-    <div class="fh-dialog__header"><h3 class="fh-subheading" id="demo-sheet-title">Agent settings</h3><button class="fh-close" value="cancel" aria-label="Close"></button></div>
+    <div class="fh-dialog__header"><h3 class="fh-h5" id="demo-sheet-title">Agent settings</h3><button class="fh-close" value="cancel" aria-label="Close"></button></div>
     <div class="fh-dialog__body fh-stack">
       <label class="fh-check" data-fh="CHO" data-fh-slot="body"><input class="fh-switch" type="checkbox" role="switch" checked data-fh="SEG"> Answer after hours</label>
       <label class="fh-check" data-fh="CHO" data-fh-slot="body"><input class="fh-switch" type="checkbox" role="switch" data-fh="SEG"> Voice replies</label>
@@ -2863,7 +2881,7 @@ Static markup, or `table.js` from the same fields and rows the datatable takes (
 <!-- TBL-2.1 · Caption head › Caption head -->
 <div class="fh-table-wrap" data-fh="TBL-2.1">
   <table class="fh-table" data-fh="TBL" data-fh-slot="body">
-    <caption><div class="fh-table__head"><h3 class="fh-subheading">Schema columns</h3><span class="fh-chip" data-tone="sky" data-fh="CHP" data-fh-slot="chips">12</span></div></caption>
+    <caption><div class="fh-table__head"><h3 class="fh-h5">Schema columns</h3><span class="fh-chip" data-tone="sky" data-fh="CHP" data-fh-slot="chips">12</span></div></caption>
     <thead><tr><th>Name</th><th>Type</th><th>Notes</th></tr></thead>
     <tbody>
       <tr><td>uuid</td><td>uuid</td><td>Primary key</td></tr>
@@ -3552,12 +3570,12 @@ Demos on the docs pages that are no Index family or group of their own.
 
 ### Size and alias helpers
 
-New: `fh-stack--md` (the default gap, named), `fh-text-small`, `fh-text-micro`, `fh-font-mono`. Aliases, kept so pages that use them render the same; use the class on the right: `fh-h` is `fh-heading`, `fh-h4` is `fh-subheading`, `fh-checkbox` is `fh-check`, `fh-table--hover` is plain `fh-table` (row hover is the default).
+New: `fh-stack--md` (the default gap, named), `fh-body-sm`, `fh-fine`, `fh-code`. Aliases, kept so pages that use them render the same; use the class on the right: `fh-checkbox` is `fh-check`, `fh-table--hover` is plain `fh-table` (row hover is the default).
 
 ```html
 <div class="fh-stack fh-stack--md" style="max-inline-size: var(--fh-measure-narrow)">
-  <p class="fh-text-small" style="margin:0">Small text, <code class="fh-font-mono">fh-font-mono</code> inline.</p>
-  <p class="fh-text-micro fh-muted" style="margin:0">Micro text for a footnote or a source line.</p>
+  <p class="fh-body-sm" style="margin:0">Small text, <code class="fh-code">fh-code</code> inline.</p>
+  <p class="fh-fine fh-muted" style="margin:0">Micro text for a footnote or a source line.</p>
 </div>
 ```
 

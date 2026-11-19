@@ -64,7 +64,7 @@
     margin: 0;
     color: var(--fh-color-text);
     font-family: var(--fh-font-sans);
-    font-size: var(--fh-text-body);
+    font-size: var(--fh-type-body);
     font-weight: var(--fh-weight-medium);
     line-height: var(--fh-leading-snug);
   }

@@ -35,7 +35,7 @@
 
   .fh-cal-book__label {
     margin: 0;
-    font-size: var(--fh-text-small);
+    font-size: var(--fh-type-body-sm);
     font-weight: var(--fh-weight-medium);
   }
 
@@ -50,7 +50,7 @@
     margin-block-end: var(--fh-gap-bound);
     color: var(--fh-color-text-subtle);
     font-family: var(--fh-font-mono);
-    font-size: var(--fh-text-label);
+    font-size: var(--fh-type-label);
     text-align: center;
   }
 
@@ -64,7 +64,7 @@
     background: none;
     color: var(--fh-color-text-subtle);
     font: inherit;
-    font-size: var(--fh-text-small);
+    font-size: var(--fh-type-body-sm);
     font-variant-numeric: tabular-nums;
     cursor: default;
 
@@ -99,7 +99,7 @@
     & .fh-chip {
       cursor: var(--fh-cursor-action);
       font: inherit;
-      font-size: var(--fh-text-caption);
+      font-size: var(--fh-type-caption);
       font-variant-numeric: tabular-nums;
     }
   }

@@ -32,7 +32,7 @@
       border-radius: var(--fh-radius-lg) var(--fh-radius-lg) var(--fh-radius-lg) var(--fh-radius-sm);
       background-color: var(--fh-color-surface-raised);
       color: var(--fh-color-text);
-      font-size: var(--fh-text-small);
+      font-size: var(--fh-type-body-sm);
       line-height: var(--fh-leading-normal);
     }
 
@@ -44,7 +44,7 @@
   .fh-message__name {
     color: var(--fh-tone);
     font-family: var(--fh-font-mono);
-    font-size: var(--fh-text-micro);
+    font-size: var(--fh-type-fine);
     letter-spacing: var(--fh-tracking-wider);
     text-transform: uppercase;
   }

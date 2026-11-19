@@ -23,13 +23,13 @@
     align-items: center;
 
     & > .fh-scrub { grid-area: range; }
-    & > .fh-param__hint { grid-area: hint; margin: 0; color: var(--fh-color-text-subtle); font-size: var(--fh-text-caption); }
+    & > .fh-param__hint { grid-area: hint; margin: 0; color: var(--fh-color-text-subtle); font-size: var(--fh-type-caption); }
   }
   .fh-param__label {
     grid-area: label;
     color: var(--fh-color-text-muted);
     font-family: var(--fh-font-mono);
-    font-size: var(--fh-text-label);
+    font-size: var(--fh-type-label);
     letter-spacing: var(--fh-tracking-wider);
     text-transform: uppercase;
   }
@@ -40,7 +40,7 @@
     border-radius: var(--fh-radius-sm);
     color: var(--fh-color-text);
     font-family: var(--fh-font-mono);
-    font-size: var(--fh-text-label);
+    font-size: var(--fh-type-label);
     font-variant-numeric: tabular-nums;
   }
 

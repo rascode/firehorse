@@ -15,7 +15,7 @@
     min-inline-size: 0;
     color: var(--fh-color-text);
     font-family: var(--fh-font-sans);
-    font-size: var(--fh-text-body);
+    font-size: var(--fh-type-body);
     letter-spacing: normal;
     line-height: var(--fh-leading-normal);
     text-align: start;

@@ -19,13 +19,13 @@
     background: none;
     color: var(--fh-color-text-muted);
     font-family: var(--fh-font-mono);
-    font-size: var(--fh-text-label);
+    font-size: var(--fh-type-label);
     letter-spacing: var(--fh-tracking-wide);
     text-transform: uppercase;
     cursor: var(--fh-cursor-action);
     transition: color var(--fh-duration-fast), border-color var(--fh-duration-fast), background-color var(--fh-duration-fast);
 
-    & > .fh-icon { font-size: var(--fh-text-body); }
+    & > .fh-icon { font-size: var(--fh-type-body); }
     &:hover { color: var(--fh-color-text); background-color: color-mix(in oklab, var(--fh-color-text) 6%, transparent); }
     &[aria-pressed="true"] { border-color: color-mix(in oklab, var(--fh-tone, var(--fh-color-text)) 55%, transparent); color: var(--fh-tone, var(--fh-color-text)); }
     &:focus-visible { outline: var(--fh-focus-width) solid var(--fh-color-focus); outline-offset: 2px; }

@@ -103,7 +103,7 @@ export function DialogContent({ title, description, variant, children, className
     <D.Portal>
       <D.Overlay className="fh-rx-overlay" />
       <D.Content data-fh="DLG" className={cx("fh-dialog", "fh-rx-dialog", variant && `fh-dialog--${variant}`, className)} {...p}>
-        <div className="fh-dialog__header"><div className="fh-stack fh-stack--xs"><D.Title className="fh-subheading">{title}</D.Title>{description && <D.Description className="fh-muted">{description}</D.Description>}</div><D.Close className="fh-close" aria-label="Close" /></div>
+        <div className="fh-dialog__header"><div className="fh-stack fh-stack--xs"><D.Title className="fh-h5">{title}</D.Title>{description && <D.Description className="fh-muted">{description}</D.Description>}</div><D.Close className="fh-close" aria-label="Close" /></div>
         <div className="fh-dialog__body">{children}</div>
       </D.Content>
     </D.Portal>

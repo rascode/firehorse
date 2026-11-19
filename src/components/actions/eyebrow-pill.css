@@ -40,7 +40,7 @@
   }
 
   .fh-eyebrow-pill {
-    --_text: var(--fh-eyebrow-text, var(--fh-text-label));
+    --_text: var(--fh-eyebrow-text, var(--fh-type-label));
     --_weight: var(--fh-eyebrow-weight, var(--fh-weight-regular));
     --_strong: var(--fh-eyebrow-title-weight, var(--fh-weight-bold));
     --_leading: var(--fh-eyebrow-leading, var(--fh-leading-snug));
@@ -100,7 +100,7 @@
 
   /* Same pill, sentence case — announcements ("Now accepting…"): sans at its own text size. */
   .fh-eyebrow-pill--sentence {
-    --_text: var(--fh-eyebrow-sentence-text, var(--fh-text-caption));
+    --_text: var(--fh-eyebrow-sentence-text, var(--fh-type-caption));
 
     font-family: var(--fh-font-sans);
     letter-spacing: var(--fh-tracking-body);
@@ -108,7 +108,7 @@
   }
 
   /* Size: the text, nothing else. */
-  .fh-eyebrow-pill--lg { --_text: var(--fh-eyebrow-text, var(--fh-text-caption)); }
+  .fh-eyebrow-pill--lg { --_text: var(--fh-eyebrow-text, var(--fh-type-caption)); }
 
   /* Shapes: the corners, nothing else. */
   .fh-eyebrow-pill--rounded { border-radius: var(--fh-radius-md); }

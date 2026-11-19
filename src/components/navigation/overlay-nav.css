@@ -65,7 +65,7 @@
       align-items: baseline;
       gap: var(--fh-gap-grouped-wide);
       color: var(--fh-color-text);
-      font-size: var(--fh-overlay-nav-link, var(--fh-text-hero));
+      font-size: var(--fh-overlay-nav-link, var(--fh-type-display-1));
       font-weight: var(--fh-weight-medium);
       letter-spacing: var(--fh-tracking-tightest);
       line-height: var(--fh-leading-none);
@@ -76,7 +76,7 @@
         content: counter(fh-onav, decimal-leading-zero);
         color: var(--fh-tone);
         font-family: var(--fh-font-mono);
-        font-size: var(--fh-text-label);
+        font-size: var(--fh-type-label);
         letter-spacing: var(--fh-tracking-wider);
       }
       &:hover,
@@ -95,7 +95,7 @@
     display: grid;
     gap: var(--fh-gap-grouped-wide);
     color: var(--fh-color-text-muted);
-    font-size: var(--fh-text-small);
+    font-size: var(--fh-type-body-sm);
   }
 
   .fh-overlay-nav__close {

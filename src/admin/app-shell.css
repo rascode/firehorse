@@ -109,7 +109,7 @@
     padding-inline: var(--fh-item-inline);
     color: var(--fh-color-text);
     font-family: var(--fh-font-mono);
-    font-size: var(--fh-text-label);
+    font-size: var(--fh-type-label);
     letter-spacing: var(--fh-tracking-wider);
     text-decoration: none;
     text-transform: uppercase;
@@ -152,7 +152,7 @@
     gap: var(--fh-gap-bound);
     color: var(--fh-tone, var(--fh-color-text-subtle));
     font-family: var(--fh-font-mono);
-    font-size: var(--fh-text-micro);
+    font-size: var(--fh-type-fine);
     letter-spacing: var(--fh-tracking-wider);
     text-transform: uppercase;
   }
@@ -160,7 +160,7 @@
   .fh-app__focus-title {
     display: -webkit-box;
     overflow: hidden;
-    font-size: var(--fh-text-small);
+    font-size: var(--fh-type-body-sm);
     font-weight: var(--fh-weight-medium);
     line-height: var(--fh-leading-heading);
     -webkit-box-orient: vertical;
@@ -173,7 +173,7 @@
     margin-block-start: auto;
     padding-inline: var(--fh-item-inline);
     color: var(--fh-color-text-subtle);
-    font-size: var(--fh-text-caption);
+    font-size: var(--fh-type-caption);
   }
 
   /* When the sidebar wraps on top (work area under 34rem beside a 15rem
@@ -298,7 +298,7 @@
 
   .fh-app__title {
     margin: 0;
-    font-size: var(--fh-text-small);
+    font-size: var(--fh-type-body-sm);
     font-weight: var(--fh-weight-medium);
   }
 
@@ -500,7 +500,7 @@
     background: none;
     color: var(--fh-color-text-subtle);
     font-family: var(--fh-font-mono);
-    font-size: var(--fh-text-micro);
+    font-size: var(--fh-type-fine);
     font-weight: var(--fh-weight-medium);
     letter-spacing: var(--fh-tracking-wider);
     line-height: var(--fh-leading-snug);
@@ -526,7 +526,7 @@
 
   .fh-app.fh-app--rail .fh-app__side-person {
     color: var(--fh-color-text);
-    font-size: var(--fh-text-small);
+    font-size: var(--fh-type-body-sm);
   }
 
   .fh-app.fh-app--rail .fh-app__side-env {
@@ -534,7 +534,7 @@
     align-items: center;
     gap: var(--fh-gap-bound);
     color: var(--fh-color-text-subtle);
-    font-size: var(--fh-text-caption);
+    font-size: var(--fh-type-caption);
   }
 
   /* Tone bar on the inline start edge in both states. The sidenav's

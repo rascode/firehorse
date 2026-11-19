@@ -14,8 +14,8 @@ const main = `<main id="main" class="fh-main">
   <section class="fh-section site-not-found" aria-labelledby="nf-title">
     <div class="fh-stack fh-stack--lg" style="max-inline-size: 44rem">
       <p class="fh-eyebrow-pill" data-tone="accent"><span class="fh-dot"></span><span class="fh-eyebrow-pill__seg">404</span><span class="fh-eyebrow-pill__seg"><strong>Not found</strong></span></p>
-      <h1 id="nf-title" class="fh-display">This page has wandered off.</h1>
-      <p class="fh-lede">The link may be old, or the page moved when the docs split into sections. Everything is still here, one click away.</p>
+      <h1 id="nf-title" class="fh-display-2">This page has wandered off.</h1>
+      <p class="fh-subtitle-1">The link may be old, or the page moved when the docs split into sections. Everything is still here, one click away.</p>
       <div class="fh-cluster" style="--fh-gap: var(--fh-space-5)">
         <a class="fh-button" href="/"><span class="fh-roll">Home</span></a>
         <a class="fh-button fh-button--etched" href="/components/"><span class="fh-roll">Components</span></a>

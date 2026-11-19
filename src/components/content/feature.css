@@ -16,7 +16,7 @@
 
     & > :is(h3, h4) {
       margin: 0;
-      font-size: var(--fh-text-lede);
+      font-size: var(--fh-type-body-lg);
       font-weight: var(--fh-weight-semibold);
       letter-spacing: var(--fh-tracking-heading);
     }

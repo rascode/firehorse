@@ -83,7 +83,7 @@
     padding-block-start: var(--fh-inset-tight);
     border-block-start: var(--fh-border-thin) var(--fh-card-border-style, dashed) var(--fh-color-etch);
 
-    & > .fh-input { min-block-size: 1.75rem; padding-block: var(--fh-gap-bound); font-size: var(--fh-text-small); }
+    & > .fh-input { min-block-size: 1.75rem; padding-block: var(--fh-gap-bound); font-size: var(--fh-type-body-sm); }
     /* A tag field (fh-tags) leads the row and takes the room left over. */
     & > .fh-tags:not(.fh-tags--inline) { flex: 1 1 22rem; min-block-size: 2.25rem; }
   }
@@ -92,7 +92,7 @@
     flex-basis: 100%;
     margin: 0;
     color: var(--fh-color-text-subtle);
-    font-size: var(--fh-text-caption);
+    font-size: var(--fh-type-caption);
   }
 
   .fh-app-composer__actions {

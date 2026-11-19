@@ -9,7 +9,7 @@
 /* On the Motion specimen page a scroll-linked variant sits alone in the stage, without its frame; it takes the
    frame's shape there so the art has a size to move. */
 .site-stage[data-stage] > .fh-motion-art { max-inline-size: 28rem; inline-size: 100%; justify-self: center; aspect-ratio: 4 / 3; border-radius: var(--fh-radius-md, 10px); overflow: clip; }
-.site-motion-frame > span { font: 600 var(--fh-text-label) / 1 var(--fh-font-mono); color: var(--fh-color-text-muted); }
+.site-motion-frame > span { font: 600 var(--fh-type-label) / 1 var(--fh-font-mono); color: var(--fh-color-text-muted); }
 
 .site-motion-choreo { display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); gap: var(--fh-space-5); }
 
@@ -20,7 +20,7 @@
 .site-motion-drift__styles > button { display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.4rem 0.7rem; border: var(--fh-border-thin) dashed var(--fh-color-etch, var(--fh-color-border-strong)); border-radius: 999px; background: none; color: inherit; font: 600 0.62rem / 1.2 var(--fh-font-mono); letter-spacing: 0.04em; text-transform: uppercase; cursor: pointer; }
 .site-motion-drift__styles > button[aria-pressed="true"] { border-style: solid; border-color: var(--fh-color-accent); color: var(--fh-color-accent); }
 .site-motion-drift__styles > button:focus-visible { outline: var(--fh-focus-width) solid var(--fh-color-focus); outline-offset: 2px; }
-.site-motion-drift__amt { display: inline-flex; align-items: center; gap: var(--fh-space-4); font: 600 var(--fh-text-label) / 1 var(--fh-font-mono); text-transform: uppercase; letter-spacing: var(--fh-tracking-wider); }
+.site-motion-drift__amt { display: inline-flex; align-items: center; gap: var(--fh-space-4); font: 600 var(--fh-type-label) / 1 var(--fh-font-mono); text-transform: uppercase; letter-spacing: var(--fh-tracking-wider); }
 .site-motion-drift__amt input { inline-size: 9rem; accent-color: var(--fh-color-accent); }
 .site-motion-ease { --site-ease-cols: 1; }
 .site-motion-rules { display: grid; gap: var(--fh-space-4); margin: 0; padding-inline-start: 1.25rem; }

@@ -32,7 +32,7 @@ const TIERS = new Set([30, 48, 64, 80]);
 const sizeClasses = [];
 const rawSpacing = [];
 // Families rebuilt on the size scale: their stylesheets may not set a raw length in a spacing property.
-const SPACING_STRICT = ["components/actions/button.css", "components/people/avatar.css", "components/people/avatar-group.css", "components/overlays/menu.css", "components/content/kbd.css", "components/content/token-specimens.css", "tokens/size.css"];
+const SPACING_STRICT = ["components/actions/button.css", "components/people/avatar.css", "components/people/avatar-group.css", "components/overlays/menu.css", "components/content/kbd.css", "components/content/token-specimens.css", "components/content/heading-group.css", "tokens/size.css"];
 const PRIMITIVE = /--fh-(gray|ember|sky|lime|orange|teal|fuchsia|violet|rose|amber|green|red)-\d+/;
 for (const f of files) {
   const rel = relative(target, f);
@@ -49,7 +49,7 @@ for (const f of files) {
     const isSpacingExempt = isToken || isIntegration || rel.startsWith("layout/") || rel.startsWith("base/") || rel.startsWith("utilities/");
     if (!isSpacingExempt) for (const m of line.matchAll(/var\(--fh-space-[\w-]+/g)) spacing.push(`${at} raw spacing ${m[0].slice(4)} — use a --fh-gap-* or --fh-inset-* token (HIG · Spacing)`);
     const fs = line.match(/font-size:\s*(\d*\.?\d+)(rem|px)\b/);
-    if (!isToken && fs && (fs[2] === "rem" ? Number(fs[1]) < 0.6875 : Number(fs[1]) < 11)) errors.push(`${at} font-size under 11px — the floor is --fh-text-micro (HIG · Type)`);
+    if (!isToken && fs && (fs[2] === "rem" ? Number(fs[1]) < 0.6875 : Number(fs[1]) < 11)) errors.push(`${at} font-size under 11px — the floor is --fh-type-fine (HIG · Type)`);
     if (/!important/.test(line) && !/(reset\.css|document\.css)/.test(rel)) errors.push(`${at} !important outside reset/motion safety`);
     const mq = line.match(/@media\s+([^{]+)/);
     if (mq && /(min|max)-width|width\s*[<>]/.test(mq[1])) errors.push(`${at} viewport width media query — use @container`);

@@ -43,7 +43,7 @@
     border-radius: var(--fh-radius-lg);
     background-color: var(--fh-color-surface);
     container: fh-dt / inline-size;
-    font-size: var(--fh-text-small);
+    font-size: var(--fh-type-body-sm);
     font-variant-numeric: tabular-nums;
     overflow: clip;
   }

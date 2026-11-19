@@ -121,7 +121,7 @@
     backdrop-filter: blur(6px);
     color: var(--fh-color-text);
     font-family: var(--fh-font-mono);
-    font-size: var(--fh-text-micro);
+    font-size: var(--fh-type-fine);
     letter-spacing: var(--fh-tracking-wider);
     font-variant-numeric: tabular-nums;
 

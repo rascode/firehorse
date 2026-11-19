@@ -76,7 +76,7 @@
   .fh-message__time {
     color: var(--fh-color-text-subtle);
     font-family: var(--fh-font-mono);
-    font-size: var(--fh-text-micro);
+    font-size: var(--fh-type-fine);
     letter-spacing: var(--fh-tracking-mono);
     font-variant-numeric: tabular-nums;
   }
@@ -104,7 +104,7 @@
     border-radius: var(--fh-radius-md);
     background-color: var(--fh-color-surface);
     font-family: var(--fh-font-mono);
-    font-size: var(--fh-text-caption);
+    font-size: var(--fh-type-caption);
 
     & > li {
       display: grid;
@@ -190,7 +190,7 @@
     min-inline-size: 0;
     color: var(--fh-color-text-strong);
     font-family: var(--fh-font-mono);
-    font-size: var(--fh-text-small);
+    font-size: var(--fh-type-body-sm);
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -199,7 +199,7 @@
   .fh-prompt__version {
     color: var(--fh-color-text-muted);
     font-family: var(--fh-font-mono);
-    font-size: var(--fh-text-small);
+    font-size: var(--fh-type-body-sm);
     font-variant-numeric: tabular-nums;
   }
 
@@ -211,7 +211,7 @@
   .fh-prompt__meta {
     grid-column: 1 / -1;
     color: var(--fh-color-text-subtle);
-    font-size: var(--fh-text-caption);
+    font-size: var(--fh-type-caption);
   }
 
   /* —— Links and files ——
@@ -263,7 +263,7 @@
       flex: none;
       color: var(--fh-color-text-subtle);
       font-family: var(--fh-font-mono);
-      font-size: var(--fh-text-caption);
+      font-size: var(--fh-type-caption);
       font-variant-numeric: tabular-nums;
     }
   }
@@ -345,7 +345,7 @@
   .fh-panel-section__note {
     margin: 0;
     color: var(--fh-color-text-muted);
-    font-size: var(--fh-text-caption);
+    font-size: var(--fh-type-caption);
     line-height: var(--fh-leading-normal);
   }
 
@@ -423,7 +423,7 @@
   .fh-panel-section__caption {
     margin: 0;
     color: var(--fh-color-text-subtle);
-    font-size: var(--fh-text-caption);
+    font-size: var(--fh-type-caption);
 
     & > code {
       font-family: var(--fh-font-mono);

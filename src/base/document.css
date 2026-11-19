@@ -37,7 +37,7 @@
 
   body {
     font-family: var(--fh-font-sans);
-    font-size: var(--fh-text-body);
+    font-size: var(--fh-type-body);
     font-weight: var(--fh-weight-regular);
     letter-spacing: var(--fh-tracking-body);
     line-height: var(--fh-leading-relaxed);

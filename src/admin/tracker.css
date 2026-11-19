@@ -56,7 +56,7 @@
     margin: 0 0 0 var(--fh-gap-sectioned);
 
     & > .fh-progress { --fh-progress-size: 0.375rem; inline-size: clamp(8rem, 22cqi, 16rem); }
-    & > b { color: var(--fh-color-text-muted); font-family: var(--fh-font-mono); font-size: var(--fh-text-label); font-weight: var(--fh-weight-medium); font-variant-numeric: tabular-nums; }
+    & > b { color: var(--fh-color-text-muted); font-family: var(--fh-font-mono); font-size: var(--fh-type-label); font-weight: var(--fh-weight-medium); font-variant-numeric: tabular-nums; }
   }
 
   /* Done items: chips, flush right. */
@@ -70,7 +70,7 @@
     list-style: none;
 
     & > .fh-chip { gap: var(--fh-gap-bound); }
-    & > .fh-chip b { margin-inline-start: var(--fh-gap-bound); color: var(--fh-color-text-subtle); font-family: var(--fh-font-mono); font-size: var(--fh-text-micro); font-weight: var(--fh-weight-medium); }
+    & > .fh-chip b { margin-inline-start: var(--fh-gap-bound); color: var(--fh-color-text-subtle); font-family: var(--fh-font-mono); font-size: var(--fh-type-fine); font-weight: var(--fh-weight-medium); }
   }
 
   /* Quick add: one etched bar across the page. */
@@ -90,7 +90,7 @@
     margin: 0 var(--fh-gap-related) 0 0;
     color: var(--fh-color-text-subtle);
     font-family: var(--fh-font-mono);
-    font-size: var(--fh-text-micro);
+    font-size: var(--fh-type-fine);
     letter-spacing: var(--fh-tracking-wider);
     text-transform: uppercase;
   }
@@ -105,7 +105,7 @@
     background: none;
     color: var(--fh-color-text);
     font: inherit;
-    font-size: var(--fh-text-small);
+    font-size: var(--fh-type-body-sm);
     cursor: var(--fh-cursor-action);
 
     & .fh-icon { color: var(--fh-tone, var(--fh-color-text-muted)); }
@@ -177,7 +177,7 @@
     gap: var(--fh-gap-bound);
     color: var(--fh-tone, var(--fh-color-text-muted));
     font-family: var(--fh-font-mono);
-    font-size: var(--fh-text-micro);
+    font-size: var(--fh-type-fine);
     letter-spacing: var(--fh-tracking-wider);
     text-transform: uppercase;
   }
@@ -195,11 +195,11 @@
   .fh-check-card__title {
     display: grid;
     gap: var(--fh-gap-bound);
-    font-size: var(--fh-text-small);
+    font-size: var(--fh-type-body-sm);
     font-weight: var(--fh-weight-medium);
     line-height: var(--fh-leading-snug);
 
-    & > small { color: var(--fh-color-text-subtle); font-family: var(--fh-font-mono); font-size: var(--fh-text-micro); font-weight: var(--fh-weight-regular); letter-spacing: var(--fh-tracking-wide); }
+    & > small { color: var(--fh-color-text-subtle); font-family: var(--fh-font-mono); font-size: var(--fh-type-fine); font-weight: var(--fh-weight-regular); letter-spacing: var(--fh-tracking-wide); }
   }
 
   /* The bar with a line above (how much · points) and a source line below. */
@@ -217,7 +217,7 @@
     gap: var(--fh-gap-related);
     color: var(--fh-color-text-subtle);
     font-family: var(--fh-font-mono);
-    font-size: var(--fh-text-micro);
+    font-size: var(--fh-type-fine);
 
     & > * { min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     & > :last-child { flex: none; font-variant-numeric: tabular-nums; }
@@ -226,7 +226,7 @@
   .fh-check-card__below {
     color: var(--fh-color-text-subtle);
     font-family: var(--fh-font-mono);
-    font-size: var(--fh-text-micro);
+    font-size: var(--fh-type-fine);
     letter-spacing: var(--fh-tracking-wide);
     text-transform: uppercase;
   }
@@ -239,7 +239,7 @@
       margin: 0 0 var(--fh-gap-related);
       color: var(--fh-color-text);
       font-family: var(--fh-font-mono);
-      font-size: var(--fh-text-label);
+      font-size: var(--fh-type-label);
       font-weight: var(--fh-weight-bold);
       letter-spacing: var(--fh-tracking-wider);
       text-transform: uppercase;
@@ -248,7 +248,7 @@
     }
     & > ol { display: grid; margin: 0; padding: 0; list-style: none; }
     & li { display: grid; grid-template-columns: 4rem minmax(0, 1fr); column-gap: var(--fh-gap-grouped-wide); margin: 0; }
-    & time { padding-block: var(--fh-inset-control); color: var(--fh-color-text-muted); font-family: var(--fh-font-mono); font-size: var(--fh-text-label); font-variant-numeric: tabular-nums; }
+    & time { padding-block: var(--fh-inset-control); color: var(--fh-color-text-muted); font-family: var(--fh-font-mono); font-size: var(--fh-type-label); font-variant-numeric: tabular-nums; }
     & li > div {
       position: relative;
       display: grid;
@@ -268,7 +268,7 @@
       }
     }
     & li b { font-weight: var(--fh-weight-medium); }
-    & li span { color: var(--fh-color-text-muted); font-size: var(--fh-text-small); }
+    & li span { color: var(--fh-color-text-muted); font-size: var(--fh-type-body-sm); }
   }
 
   @media (prefers-reduced-motion: reduce) {

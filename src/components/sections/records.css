@@ -57,7 +57,7 @@
     flex: none;
     color: var(--fh-color-text-subtle);
     font-family: var(--fh-font-mono);
-    font-size: var(--fh-text-label);
+    font-size: var(--fh-type-label);
     letter-spacing: var(--fh-tracking-wide);
   }
 
@@ -71,6 +71,6 @@
   .fh-ref__note {
     flex: none;
     color: var(--fh-color-danger);
-    font-size: var(--fh-text-caption);
+    font-size: var(--fh-type-caption);
   }
 }

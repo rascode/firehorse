@@ -31,8 +31,8 @@
   .fh-banner {
     --_c: var(--fh-tone, var(--fh-color-accent));
     --_ink: light-dark(oklch(from var(--_c) min(l, 0.5) c h), oklch(from var(--_c) max(l, 0.74) c h));
-    --_text: var(--fh-banner-text, var(--fh-text-small));
-    --_label: var(--fh-banner-label, var(--fh-text-label));
+    --_text: var(--fh-banner-text, var(--fh-type-body-sm));
+    --_label: var(--fh-banner-label, var(--fh-type-label));
     --_weight: var(--fh-banner-weight, var(--fh-weight-regular));
     --_title-weight: var(--fh-banner-title-weight, var(--fh-weight-bold));
     --_leading: var(--fh-banner-leading, var(--fh-leading-normal));

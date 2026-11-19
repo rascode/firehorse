@@ -49,7 +49,7 @@
     --_pad-i: var(--fh-button-pad-inline, var(--fh-size-control-pad, var(--fh-inset-tile)));
     --_gap: var(--fh-size-gap, var(--fh-gap-related));
     --_icon: var(--fh-size-icon, 1rem);
-    --_text: var(--fh-button-text, var(--fh-size-control-caps, var(--fh-text-micro)));
+    --_text: var(--fh-button-text, var(--fh-size-control-caps, var(--fh-type-fine)));
     --_arrow: var(--fh-button-arrow, 0.85em);
     --_nudge: var(--fh-button-nudge, 0.1em);
 

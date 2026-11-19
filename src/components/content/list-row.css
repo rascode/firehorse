@@ -73,7 +73,7 @@
 
   .fh-row__title {
     color: var(--fh-color-text-strong);
-    font-size: var(--fh-text-body);
+    font-size: var(--fh-type-body);
     font-weight: var(--fh-weight-medium);
   }
 
@@ -108,7 +108,7 @@
     & > b {
       color: var(--fh-color-text-strong);
       font-family: var(--fh-font-figure);
-      font-size: var(--fh-text-label);
+      font-size: var(--fh-type-label);
       font-variant-numeric: tabular-nums;
       font-weight: var(--fh-weight-semibold);
     }

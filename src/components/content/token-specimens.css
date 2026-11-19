@@ -35,13 +35,13 @@
       background-color: var(--sw, var(--fh-color-surface));
       color: var(--ink, var(--fh-color-on-ink));
       font-family: var(--fh-font-mono);
-      font-size: var(--fh-text-micro);
+      font-size: var(--fh-type-fine);
       letter-spacing: var(--fh-tracking-wide);
     }
 
     & b {
       font-weight: var(--fh-weight-medium);
-      font-size: var(--fh-text-micro);
+      font-size: var(--fh-type-fine);
     }
   }
 
@@ -82,7 +82,7 @@
       gap: var(--fh-gap-related);
       margin: 0;
       font-family: var(--fh-font-mono);
-      font-size: var(--fh-text-label);
+      font-size: var(--fh-type-label);
       letter-spacing: var(--fh-tracking-wider);
       text-transform: uppercase;
       color: var(--fh-tone);
@@ -102,7 +102,7 @@
   /* —— Type scale (TYP) ——
    * One row per role. A row is a plain div (meta, then the sample). A nested
    * .fh-type-scale is a sample of its own, not another row.
-   *   <div class="fh-type-scale"><div><div><span class="fh-label">Heading</span><code>.fh-heading</code></div><p class="fh-heading">Connect the systems</p></div></div>  */
+   *   <div class="fh-type-scale"><div><div><span class="fh-label">Heading</span><code>.fh-h2</code></div><p class="fh-h2">Connect the systems</p></div></div>  */
   .fh-type-scale {
     container-type: inline-size;
     display: grid;
@@ -126,7 +126,35 @@
     }
 
     & code {
-      font-size: var(--fh-text-micro);
+      font-size: var(--fh-type-fine);
+      color: var(--fh-color-text-subtle);
+    }
+
+    /* A group of roles (Headings, Body ...): its own line, above its first row. */
+    & > .fh-type-scale__group {
+      padding-block-start: var(--fh-gap-sectioned);
+      border-block-start: var(--fh-border-thin) var(--fh-card-border-style, solid) var(--fh-color-border-strong);
+
+      &:first-child {
+        padding-block-start: 0;
+        border-block-start: 0;
+      }
+    }
+
+    & > .fh-type-scale__group + div {
+      border-block-start: 0;
+    }
+
+    /* The meta column: name, class, then what the role is made of. */
+    & > div > div:first-child {
+      display: grid;
+      gap: var(--fh-gap-bound);
+      align-content: start;
+    }
+
+    & .fh-type-scale__spec {
+      font-size: var(--fh-type-fine);
+      line-height: var(--fh-type-fine-leading);
       color: var(--fh-color-text-subtle);
     }
   }
@@ -151,7 +179,7 @@
       align-items: center;
       gap: var(--fh-gap-grouped);
       font-family: var(--fh-font-mono);
-      font-size: var(--fh-text-micro);
+      font-size: var(--fh-type-fine);
       color: var(--fh-color-text-muted);
     }
 
@@ -183,7 +211,7 @@
     display: grid;
     gap: var(--fh-gap-related);
     font-family: var(--fh-font-mono);
-    font-size: var(--fh-text-micro);
+    font-size: var(--fh-type-fine);
     color: var(--fh-color-text-muted);
   }
   .fh-size-scale__row {
@@ -227,7 +255,7 @@
     gap: var(--fh-gap-related) var(--fh-gap-grouped);
     align-items: center;
     font-family: var(--fh-font-mono);
-    font-size: var(--fh-text-micro);
+    font-size: var(--fh-type-fine);
     color: var(--fh-color-text-muted);
 
     & > b { color: var(--fh-color-text); font-weight: var(--fh-section-label-weight, var(--fh-weight-heavy)); }
@@ -251,7 +279,7 @@
     display: grid;
     gap: var(--fh-gap-grouped);
     font-family: var(--fh-font-mono);
-    font-size: var(--fh-text-micro);
+    font-size: var(--fh-type-fine);
     color: var(--fh-color-text-muted);
 
     & > div { display: grid; grid-template-columns: 6rem 6rem minmax(0, 1fr); align-items: center; gap: var(--fh-gap-grouped); }
@@ -276,7 +304,7 @@
       border: var(--fh-border-thick) var(--fh-card-border-style, solid) var(--fh-color-text-muted);
       border-radius: var(--r, var(--fh-radius-md));
       font-family: var(--fh-font-mono);
-      font-size: var(--fh-text-micro);
+      font-size: var(--fh-type-fine);
       color: var(--fh-color-text-muted);
       text-align: center;
     }

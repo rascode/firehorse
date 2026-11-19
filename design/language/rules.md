@@ -206,7 +206,7 @@ Source: `src/tokens/semantic.css:48-56`. `site/pages/guidelines/index.html:129` 
 
 Check: not a separate score. A raw color is rule 6. The script cannot tell whether a line should have been muted rather than strong.
 
-Right: `src/base/typography.css:65` `color: var(--fh-color-text-muted)` on `.fh-lede`.
+Right: `src/base/typography.css:65` `color: var(--fh-color-text-muted)` on `.fh-subtitle-1`.
 
 Wrong: the `white` and `black` at `src/components/actions/button.css:51-53` (rule 6).
 
@@ -256,7 +256,7 @@ Source: `src/base/typography.css:3-4` (text classes map to roles, not sizes). `s
 
 Check: `font-size` whose value, after `var()` is removed, still has a `px`, `rem`, `em`, or `cqi` length. A length under 11px (`px` below 11, or `rem` below `0.6875`) is marked "under 11px". A fallback inside `var()` is not seen.
 
-Right: `src/components/actions/button.css:217` `font-size: var(--fh-text-micro)`.
+Right: `src/components/actions/button.css:217` `font-size: var(--fh-type-fine)`.
 
 Wrong: `src/components/actions/button.css:57` `font-size: 0.7rem`, and `src/components/commerce/product-page.css:22` `font-size: clamp(1.8rem, 5cqi, 2.8rem)`.
 
@@ -316,7 +316,7 @@ Source: `agent/system.md:121-122`. `site/pages/guidelines/index.html:119`.
 
 Check: not checkable by script. Absence of `font-variant-numeric: tabular-nums` is not proof of a breach, because most rules are not figures.
 
-Right: `src/base/typography.css:109` `font-variant-numeric: tabular-nums` on `.fh-index`.
+Right: `src/tokens/type.config.json` `"numeric": "tabular-nums"` on the figure and stat roles.
 
 Wrong: not a single line the script can call wrong without knowing which text is a figure.
 
@@ -324,11 +324,11 @@ Wrong: not a single line the script can call wrong without knowing which text is
 
 Body text on a reading surface is at least 16px. UI text is never under 11px.
 
-Source: `site/pages/guidelines/index.html:119`. The same page, line 117, says Firehorse body is 15.2px and labels and micro sit below the floor. The token file says something else: `src/tokens/primitives.css:88` sets `--fh-text-body` to `1rem`, and lines 84-85 set micro and label to `0.6875rem` (11px at a 16px root). `scripts/lint.mjs:46-47` fails a raw font-size under 11px.
+Source: `site/pages/guidelines/index.html:119`. The same page, line 117, says Firehorse body is 15.2px and labels and micro sit below the floor. The token file says something else: `src/tokens/primitives.css:88` sets `--fh-type-body` to `1rem`, and lines 84-85 set micro and label to `0.6875rem` (11px at a 16px root). `scripts/lint.mjs:46-47` fails a raw font-size under 11px.
 
 Check: not a separate family score. A raw font-size under 11px is marked on rule 20. The disagreement between the guidelines page and the token file is under "For Rascode to decide". The script does not score `src/tokens/`.
 
-Right: `src/base/document.css:40` `font-size: var(--fh-text-body)`.
+Right: `src/base/document.css:40` `font-size: var(--fh-type-body)`.
 
 Wrong: the guidelines' own "where Firehorse stands" sentence at `site/pages/guidelines/index.html:117`, which says the live sizes are under the floor the same page sets.
 

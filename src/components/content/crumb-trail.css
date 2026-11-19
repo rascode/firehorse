@@ -131,7 +131,7 @@
     overflow: hidden;
     max-inline-size: var(--fh-crumb-meta-max, 16rem);
     color: var(--fh-color-text-muted);
-    font-size: var(--fh-masthead-small-text, var(--fh-text-caption));
+    font-size: var(--fh-masthead-small-text, var(--fh-type-caption));
     text-overflow: ellipsis;
     white-space: nowrap;
   }
@@ -203,7 +203,7 @@
       background-color: color-mix(in oklab, var(--fh-color-text) 6%, transparent);
       color: var(--fh-color-text);
       font: inherit;
-      font-size: var(--fh-text-small);
+      font-size: var(--fh-type-body-sm);
       appearance: none;
 
       &::placeholder { color: var(--fh-color-text-subtle); }
@@ -236,7 +236,7 @@
     background: none;
     color: var(--fh-color-text);
     font: inherit;
-    font-size: var(--fh-text-small);
+    font-size: var(--fh-type-body-sm);
     text-align: start;
     text-decoration: none;
     cursor: var(--fh-cursor-action);
@@ -266,7 +266,7 @@
     margin: 0;
     padding: var(--fh-inset-control) var(--fh-inset-tile);
     color: var(--fh-color-text-muted);
-    font-size: var(--fh-text-small);
+    font-size: var(--fh-type-body-sm);
 
     &[hidden] { display: none; }
   }

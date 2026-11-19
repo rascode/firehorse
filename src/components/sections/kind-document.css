@@ -30,11 +30,11 @@
     }
 
     & h4 {
-      font-size: var(--fh-text-large);
+      font-size: var(--fh-type-body-lg);
     }
 
     & :is(h5, h6) {
-      font-size: var(--fh-text-body);
+      font-size: var(--fh-type-body);
     }
 
     & :is(h4, h5, h6) + * {

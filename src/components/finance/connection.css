@@ -39,8 +39,8 @@
     & > li[data-health="stale"] > b::before { background-color: var(--fh-color-warning); }
     & > li[data-health="error"] > b::before { background-color: var(--fh-color-danger); }
     & > li[data-health="off"] > b::before { background-color: var(--fh-color-etch-soft); }
-    & small { grid-column: 1; font-size: var(--fh-text-caption); color: var(--fh-color-text-muted); }
-    & time { grid-column: 1; font-family: var(--fh-font-mono); font-size: var(--fh-text-micro); color: var(--fh-color-text-muted); }
+    & small { grid-column: 1; font-size: var(--fh-type-caption); color: var(--fh-color-text-muted); }
+    & time { grid-column: 1; font-family: var(--fh-font-mono); font-size: var(--fh-type-fine); color: var(--fh-color-text-muted); }
     & > li > :is(a, button, form) { grid-column: 2; grid-row: 1 / span 3; }
   }
 

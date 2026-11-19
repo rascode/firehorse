@@ -15,7 +15,7 @@
    * --fh-action-tracking (wide), --fh-action-arrow (0.8em), --fh-action-color. */
   .fh-action {
     --_color: var(--fh-action-color, var(--fh-color-text));
-    --_text: var(--fh-action-text, var(--fh-text-caption));
+    --_text: var(--fh-action-text, var(--fh-type-caption));
     --_weight: var(--fh-action-weight, var(--fh-action-label-weight, var(--fh-weight-heavy)));
     --_arrow: var(--fh-action-arrow, 0.8em);
 
@@ -72,7 +72,7 @@
   }
 
   /* Large: a step up in text size, nothing else. */
-  .fh-action--lg { --_text: var(--fh-action-text, var(--fh-text-small)); }
+  .fh-action--lg { --_text: var(--fh-action-text, var(--fh-type-body-sm)); }
 
   /* —— Scroll cue (ACT-3.1) ——
    * A line of heavy mono caps that ends in a down arrow: "there's more below".

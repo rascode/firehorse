@@ -19,7 +19,7 @@
     align-items: center;
     gap: var(--fh-gap-bound);
     font-family: var(--fh-font-mono);
-    font-size: var(--fh-text-caption);
+    font-size: var(--fh-type-caption);
     font-variant-numeric: tabular-nums;
     line-height: var(--fh-nav-leading, var(--fh-leading-snug));
 
@@ -49,7 +49,7 @@
 
     & > :is([rel="prev"], [rel="next"]) {
       padding-inline: var(--fh-nav-pad-inline, var(--fh-inset-control));
-      font-size: var(--fh-nav-text, var(--fh-text-label));
+      font-size: var(--fh-nav-text, var(--fh-type-label));
       font-weight: var(--fh-nav-label-weight, var(--fh-weight-regular));
       letter-spacing: var(--fh-nav-tracking, var(--fh-tracking-caps));
       text-transform: uppercase;

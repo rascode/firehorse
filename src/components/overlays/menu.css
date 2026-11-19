@@ -64,9 +64,9 @@
    * ::picker(select) and options read the same ones (see forms/input.css). The Colour menu
    * (THS-2.1, forms/theme-select.css) reads them too. */
   :is(.fh-menu, .fh-select, .fh-value__select, .fh-theme-menu) {
-    --_text: var(--fh-menu-text, var(--fh-size-control-text, var(--fh-text-small)));
+    --_text: var(--fh-menu-text, var(--fh-size-control-text, var(--fh-type-body-sm)));
     --_row: var(--fh-menu-row, var(--fh-size-control, var(--fh-control-height)));
-    --_label: var(--fh-menu-label, var(--fh-text-label));
+    --_label: var(--fh-menu-label, var(--fh-type-label));
     --_strong: var(--fh-menu-title-weight, var(--fh-weight-bold));
     --_leading: var(--fh-menu-leading, var(--fh-leading-snug));
     --_pad-b: var(--fh-menu-pad-block, var(--fh-inset-control));
@@ -220,7 +220,7 @@
   :is(.fh-menu, .fh-menu__sub) > :is(a, button, [role^="menuitem"]) > .fh-menu__note {
     margin-inline-start: auto;
     color: var(--fh-color-text-subtle);
-    font-size: var(--fh-text-caption);
+    font-size: var(--fh-type-caption);
     white-space: nowrap;
     & ~ kbd { margin-inline-start: 0; }
   }
@@ -384,8 +384,8 @@
     gap: var(--fh-gap-bound);
     min-inline-size: 0;
 
-    & > b { font-size: var(--fh-text-body); font-weight: var(--fh-weight-bold); letter-spacing: var(--fh-tracking-heading); }
-    & > small { color: var(--fh-color-text-muted); font-size: var(--fh-text-caption); line-height: var(--_leading); }
+    & > b { font-size: var(--fh-type-body); font-weight: var(--fh-weight-bold); letter-spacing: var(--fh-tracking-heading); }
+    & > small { color: var(--fh-color-text-muted); font-size: var(--fh-type-caption); line-height: var(--_leading); }
   }
   .fh-menu__ask-go {
     display: inline-flex;
@@ -399,7 +399,7 @@
     background-color: color-mix(in oklab, var(--fh-color-canvas) 90%, transparent);
     color: var(--fh-color-text);
     font-family: var(--fh-font-mono);
-    font-size: var(--fh-size-control-caps, var(--fh-text-micro));
+    font-size: var(--fh-size-control-caps, var(--fh-type-fine));
     font-weight: var(--fh-action-label-weight, var(--fh-weight-heavy));
     letter-spacing: var(--fh-tracking-widest);
     text-transform: uppercase;
@@ -472,7 +472,7 @@
     background: none;
     color: var(--fh-color-text);
     font: inherit;
-    font-size: var(--fh-menu-text, var(--fh-text-small));
+    font-size: var(--fh-menu-text, var(--fh-type-body-sm));
     text-align: start;
     text-decoration: none;
     cursor: var(--fh-cursor-action);
@@ -502,7 +502,7 @@
     grid-column: 2;
     min-inline-size: 0;
     color: var(--fh-color-text-muted);
-    font-size: var(--fh-text-caption);
+    font-size: var(--fh-type-caption);
     line-height: 1.35;
   }
 
@@ -511,7 +511,7 @@
   .fh-menu__suffix {
     margin-inline-start: var(--fh-gap-related);
     color: var(--fh-color-text-subtle);
-    font-size: var(--fh-text-caption);
+    font-size: var(--fh-type-caption);
   }
 
   /* A pick from a set: the check at the end, the chosen tile solid. */
@@ -563,13 +563,13 @@
       padding: var(--fh-inset-control) var(--fh-inset-card);
       border-block-end: var(--fh-border-thin) var(--fh-card-border-style, dashed) var(--fh-color-etch);
     }
-    & > .fh-menu__head .fh-menu__title { font-family: var(--fh-font-sans); text-transform: none; color: var(--fh-color-text); font-size: var(--fh-text-body); font-weight: var(--fh-weight-bold); letter-spacing: var(--fh-tracking-heading); }
+    & > .fh-menu__head .fh-menu__title { font-family: var(--fh-font-sans); text-transform: none; color: var(--fh-color-text); font-size: var(--fh-type-body); font-weight: var(--fh-weight-bold); letter-spacing: var(--fh-tracking-heading); }
     & > .fh-menu__head :is(.fh-menu__title, .fh-menu__label, .fh-menu__hint) { margin: 0; white-space: nowrap; }
     & .fh-menu__hint {
       margin-inline-start: auto;
       color: var(--fh-color-text-subtle);
       font-family: var(--fh-font-mono);
-      font-size: var(--fh-text-label);
+      font-size: var(--fh-type-label);
       letter-spacing: var(--fh-tracking-wider);
       text-transform: uppercase;
     }
@@ -645,7 +645,7 @@
           order: 0;
           color: var(--fh-color-text-muted);
           font-family: var(--fh-font-mono);
-          font-size: var(--fh-text-label);
+          font-size: var(--fh-type-label);
           font-weight: var(--fh-weight-regular);
           letter-spacing: var(--fh-tracking-wider);
           text-transform: uppercase;
@@ -661,7 +661,7 @@
     & .fh-menu__note {
       grid-column: auto;
       color: var(--fh-color-text-subtle);
-      font-size: var(--fh-text-caption);
+      font-size: var(--fh-type-caption);
       white-space: nowrap;
     }
 
@@ -683,7 +683,7 @@
       background: none;
       color: var(--fh-color-text-muted);
       font: inherit;
-      font-size: var(--fh-text-caption);
+      font-size: var(--fh-type-caption);
       cursor: var(--fh-cursor-action);
 
       &:is(:hover, :focus-visible) { color: var(--fh-color-text); background-color: color-mix(in oklab, var(--fh-color-text) 4%, transparent); }

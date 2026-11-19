@@ -80,8 +80,8 @@
     --_on: oklch(from var(--_c) clamp(0.16, (0.64 - l) * 100, 0.99) calc(c * 0.25) h);
     --_pad: var(--fh-deck-pad, var(--fh-inset-card));
     --_parts: var(--fh-deck-gap-parts, var(--fh-gap-grouped));
-    --_mono: var(--fh-deck-mono, var(--fh-text-label));
-    --_arrow: var(--fh-deck-arrow, var(--fh-text-body));
+    --_mono: var(--fh-deck-mono, var(--fh-type-label));
+    --_arrow: var(--fh-deck-arrow, var(--fh-type-body));
     --_nudge: var(--fh-deck-nudge, var(--fh-gap-bound));
 
     position: sticky;
@@ -123,7 +123,7 @@
     font-size: var(--_mono);
     font-weight: var(--fh-weight-bold);
 
-    & > .fh-icon { inline-size: 1lh; block-size: 1lh; font-size: var(--fh-text-body); }
+    & > .fh-icon { inline-size: 1lh; block-size: 1lh; font-size: var(--fh-type-body); }
   }
   .fh-deck__eyebrow {
     flex: 1;
@@ -169,14 +169,14 @@
   }
   .fh-deck__title {
     font-family: var(--fh-font-display);
-    font-size: var(--fh-deck-title, var(--fh-text-h3));
-    font-weight: var(--fh-heading-weight, var(--fh-weight-bold));
+    font-size: var(--fh-deck-title, var(--fh-type-h4));
+    font-weight: var(--fh-type-h2-weight, var(--fh-weight-bold));
     line-height: var(--fh-leading-snug);
-    letter-spacing: var(--fh-heading-tracking, var(--fh-tracking-heading));
+    letter-spacing: var(--fh-type-h2-tracking, var(--fh-tracking-heading));
   }
   .fh-deck__note {
     color: var(--fh-color-text-muted);
-    font-size: var(--fh-deck-note, var(--fh-text-small));
+    font-size: var(--fh-deck-note, var(--fh-type-body-sm));
     line-height: var(--fh-leading-normal);
   }
 

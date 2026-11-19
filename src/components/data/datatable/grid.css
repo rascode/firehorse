@@ -43,7 +43,7 @@
       background-color: var(--_head);
       color: var(--fh-color-text-subtle);
       font-family: var(--fh-font-mono);
-      font-size: var(--fh-text-label);
+      font-size: var(--fh-type-label);
       font-weight: var(--fh-weight-medium);
       letter-spacing: var(--fh-tracking-wider);
       text-transform: uppercase;
@@ -85,7 +85,7 @@
       background-color: var(--_head);
       color: var(--fh-color-text-subtle);
       font-family: var(--fh-font-mono);
-      font-size: var(--fh-text-label);
+      font-size: var(--fh-type-label);
       letter-spacing: var(--fh-tracking-wide);
     }
     & tfoot td b { color: var(--fh-color-text); font-weight: var(--fh-weight-medium); }
@@ -130,7 +130,7 @@
   .fh-dt__sort-rank {
     color: var(--fh-tone);
     font-family: var(--fh-font-mono);
-    font-size: var(--fh-text-micro);
+    font-size: var(--fh-type-fine);
   }
 
   /* Column resize handle. */
@@ -189,7 +189,7 @@
     margin-inline-start: var(--fh-gap-grouped);
     color: var(--fh-color-text-subtle);
     font-family: var(--fh-font-mono);
-    font-size: var(--fh-text-label);
+    font-size: var(--fh-type-label);
     font-weight: var(--fh-weight-regular, 400);
     letter-spacing: var(--fh-tracking-wide);
   }
@@ -204,7 +204,7 @@
     padding: var(--fh-inset-tight) var(--fh-inset-control);
     border-block-start: var(--fh-border-thin) var(--fh-card-border-style, solid) var(--fh-color-border);
     color: var(--fh-color-text-subtle);
-    font-size: var(--fh-text-small);
+    font-size: var(--fh-type-body-sm);
   }
 
 }

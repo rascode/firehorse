@@ -30,7 +30,7 @@
       min-inline-size: 0;
       color: var(--fh-color-text-subtle);
       font-family: var(--fh-font-mono);
-      font-size: var(--fh-nav-text, var(--fh-text-label));
+      font-size: var(--fh-nav-text, var(--fh-type-label));
       font-weight: var(--fh-nav-label-weight, var(--fh-weight-regular));
       letter-spacing: var(--fh-nav-tracking, var(--fh-tracking-caps));
       line-height: var(--fh-nav-leading, var(--fh-leading-snug));
@@ -47,7 +47,7 @@
         aspect-ratio: 1;
         border: var(--fh-border-thick) var(--fh-card-border-style, dashed) var(--fh-color-etch);
         border-radius: var(--fh-radius-round);
-        font-size: var(--fh-nav-text, var(--fh-text-label));
+        font-size: var(--fh-nav-text, var(--fh-type-label));
         letter-spacing: var(--fh-tracking-none);
       }
 
@@ -98,7 +98,7 @@
       letter-spacing: 0;
 
       &::before {
-        font-size: var(--fh-nav-text, var(--fh-text-label));
+        font-size: var(--fh-nav-text, var(--fh-type-label));
       }
     }
 

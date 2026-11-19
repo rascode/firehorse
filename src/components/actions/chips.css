@@ -30,7 +30,7 @@
     background: var(--fh-chip-bg, none);
     box-shadow: inset 0 calc(-1 * var(--fh-chip-underline, 0px)) 0 color-mix(in oklab, var(--fh-tone) 70%, transparent);
     color: var(--fh-color-text-muted);
-    font-size: var(--fh-chip-text, var(--fh-text-caption));
+    font-size: var(--fh-chip-text, var(--fh-type-caption));
     line-height: var(--fh-leading-snug);
     text-decoration: none;
     white-space: nowrap;
@@ -184,7 +184,7 @@
     order: -1;
     color: var(--fh-tone);
     font-family: var(--fh-font-mono);
-    font-size: var(--fh-chip-index, var(--fh-text-label));
+    font-size: var(--fh-chip-index, var(--fh-type-label));
     font-weight: var(--fh-weight-medium);
     line-height: inherit;
     letter-spacing: var(--fh-tracking-wide);
@@ -211,8 +211,8 @@
     .fh-chip--live::before { animation: fh-doppler var(--fh-duration-pulse) var(--fh-ease-out) infinite; }
   }
 
-  .fh-chip--sm { --_pad-b: var(--fh-chip-pad-block-sm, var(--fh-gap-bound)); --_pad-i: var(--fh-chip-pad-inline-sm, var(--fh-inset-tight)); font-size: var(--fh-text-label); }
-  .fh-chip--lg { --_pad-b: var(--fh-chip-pad-block-lg, var(--fh-inset-tight)); --_pad-i: var(--fh-chip-pad-inline-lg, var(--fh-inset-tile)); font-size: var(--fh-text-small); }
+  .fh-chip--sm { --_pad-b: var(--fh-chip-pad-block-sm, var(--fh-gap-bound)); --_pad-i: var(--fh-chip-pad-inline-sm, var(--fh-inset-tight)); font-size: var(--fh-type-label); }
+  .fh-chip--lg { --_pad-b: var(--fh-chip-pad-block-lg, var(--fh-inset-tight)); --_pad-i: var(--fh-chip-pad-inline-lg, var(--fh-inset-tile)); font-size: var(--fh-type-body-sm); }
 
   .fh-chips {
     display: flex;

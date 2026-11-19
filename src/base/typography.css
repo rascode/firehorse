@@ -1,153 +1,39 @@
 /*
- * Firehorse — typography roles
- * Text classes map to roles, not sizes. Fluid roles scale with the
- * nearest container (see --fh-text-* in primitives.css).
+ * Firehorse — typography beyond the roles.
+ * The roles themselves (fh-display-1 to 3, fh-h1 to fh-h6, fh-subtitle-1 and 2, fh-body-lg, fh-body,
+ * fh-body-sm, fh-caption, fh-fine, fh-overline, fh-label, fh-meta, fh-quote, fh-pull-quote, fh-code,
+ * fh-figure, fh-stat, fh-signature) are generated into src/base/type.css from src/tokens/type.config.json.
+ * This file holds what reads those roles: code blocks, colour helpers and long-form prose.
  */
 
 @layer fh.base {
-  .fh-display,
-  .fh-title,
-  .fh-heading,
-  .fh-h,
-  .fh-subheading,
-  .fh-h4 {
+  /* Inline code sits in the line around it, a step smaller in proportion. */
+  .fh-code {
+    font-size: 0.92em;
+  }
+
+  /* A code block: the code role at its own size, in an etched panel. */
+  .fh-code-block {
     margin: 0;
-    font-family: var(--fh-font-display);
-    color: var(--fh-color-text);
-    text-wrap: balance;
+    padding: var(--fh-space-6);
+    border: var(--fh-border-thin) var(--fh-card-border-style, dashed) var(--fh-color-etch);
+    border-radius: var(--fh-radius-md);
+    overflow-x: auto;
+    font-family: var(--fh-type-code-family);
+    font-size: var(--fh-type-code);
+    font-weight: var(--fh-type-code-weight);
+    line-height: var(--fh-type-code-leading);
+    letter-spacing: var(--fh-type-code-tracking);
+    color: var(--fh-type-code-color);
   }
 
-  /* Home / campaign headline */
-  .fh-display {
-    max-inline-size: 18ch;
-    font-size: var(--fh-text-display);
-    font-weight: var(--fh-display-weight);
-    line-height: var(--fh-leading-tight);
-    letter-spacing: var(--fh-tracking-tight);
+  /* A block quotation's rule, and a pull quote's open mark. */
+  .fh-quote {
+    padding-inline-start: var(--fh-space-7);
+    border-inline-start: var(--fh-border-thin) var(--fh-card-border-style, dashed) var(--fh-color-etch);
   }
 
-  /* Page title (one per page) */
-  .fh-title {
-    max-inline-size: var(--fh-measure-title);
-    font-size: var(--fh-text-h1);
-    font-weight: var(--fh-title-weight, var(--fh-weight-heavy));
-    line-height: var(--fh-leading-tight);
-    letter-spacing: var(--fh-tracking-tight);
-  }
-
-  /* Section title */
-  /* fh-h is an alias of fh-heading: use fh-heading. */
-  .fh-heading,
-  .fh-h {
-    max-inline-size: var(--fh-measure-title);
-    font-size: var(--fh-heading-size);
-    font-weight: var(--fh-heading-weight);
-    line-height: var(--fh-leading-snug);
-    letter-spacing: var(--fh-heading-tracking);
-  }
-
-  /* Card / block title */
-  /* fh-h4 is an alias of fh-subheading: use fh-subheading. */
-  .fh-subheading,
-  .fh-h4 {
-    font-size: var(--fh-text-h4);
-    font-weight: var(--fh-subheading-weight);
-    line-height: var(--fh-leading-heading);
-    letter-spacing: var(--fh-tracking-heading);
-  }
-
-  /* Lede: the supporting line under a page title (.fh-title). */
-  .fh-lede {
-    margin: 0;
-    max-inline-size: var(--fh-measure);
-    font-size: var(--fh-lede-size, var(--fh-text-subtitle));
-    font-weight: var(--fh-lede-weight, var(--fh-weight-medium));
-    line-height: var(--fh-leading-normal);
-    letter-spacing: var(--fh-tracking-body);
-    color: var(--fh-color-text-muted);
-    text-wrap: pretty;
-  }
-
-  /* Intro: the supporting line under a section title (.fh-heading), one level below the lede. */
-  .fh-intro {
-    margin: 0;
-    max-inline-size: var(--fh-measure);
-    font-size: var(--fh-intro-size, var(--fh-text-lede));
-    font-weight: var(--fh-intro-weight, var(--fh-weight-regular));
-    line-height: var(--fh-leading-relaxed);
-    letter-spacing: var(--fh-tracking-body);
-    color: var(--fh-color-text-muted);
-    text-wrap: pretty;
-  }
-
-  .fh-body {
-    font-size: var(--fh-text-body);
-    line-height: var(--fh-leading-relaxed);
-    color: var(--fh-color-text-muted);
-  }
-
-  .fh-small {
-    font-size: var(--fh-text-small);
-    line-height: var(--fh-leading-normal);
-  }
-
-  /* Meta: the small light line of facts beside or under a title (a date, a count, a state).
-   * Sans, not mono: the label is chrome, meta is content. */
-  .fh-meta {
-    margin: 0;
-    font-family: var(--fh-type-meta-family);
-    font-size: var(--fh-type-meta);
-    font-weight: var(--fh-type-meta-weight);
-    letter-spacing: var(--fh-type-meta-tracking);
-    line-height: var(--fh-leading-snug);
-    color: var(--fh-color-text-light);
-  }
-
-  /* Mono uppercase chrome: eyebrows, labels, meta, indices */
-  .fh-label,
-  .fh-eyebrow {
-    margin: 0;
-    font-family: var(--fh-font-mono);
-    font-size: var(--fh-text-label);
-    font-weight: var(--fh-weight-medium);
-    letter-spacing: var(--fh-tracking-wider);
-    line-height: var(--fh-leading-snug);
-    text-transform: uppercase;
-    color: var(--fh-color-text-muted);
-  }
-
-  .fh-eyebrow {
-    font-size: var(--fh-text-caption);
-    letter-spacing: var(--fh-tracking-caps);
-    color: var(--fh-color-text-subtle);
-  }
-
-  .fh-mono {
-    font-family: var(--fh-font-mono);
-    letter-spacing: var(--fh-tracking-mono);
-  }
-
-  .fh-index {
-    font-family: var(--fh-font-mono);
-    font-size: var(--fh-text-micro);
-    letter-spacing: var(--fh-tracking-wider);
-    color: var(--fh-color-text-ghost);
-    font-variant-numeric: tabular-nums;
-  }
-
-  .fh-signature {
-    font-family: var(--fh-font-script);
-    font-size: var(--fh-signature-text, var(--fh-text-h1));
-    font-weight: var(--fh-weight-medium);
-    line-height: var(--fh-leading-tight);
-    letter-spacing: var(--fh-tracking-mono);
-  }
-
-  /* Size and face helpers for text that is not a role of its own. */
-  .fh-text-small { font-size: var(--fh-text-small); }
-  .fh-text-micro { font-size: var(--fh-text-micro); }
-  .fh-font-mono { font-family: var(--fh-font-mono); }
-
+  /* Colour helpers for text that keeps its role but steps back. */
   .fh-muted {
     color: var(--fh-color-text-muted);
   }
@@ -156,12 +42,13 @@
     color: var(--fh-color-text-subtle);
   }
 
-  /* Long-form reading (articles, legal, docs). The rhythm is in em, so it follows the prose's
-   * text size; each step is a knob: --fh-prose-text (lede), --fh-prose-leading (relaxed),
-   * --fh-prose-measure (42rem), --fh-prose-flow (between blocks, 1.15em), --fh-prose-section
-   * (above a heading, 2em), --fh-prose-after-head (under a heading, 0.65em), --fh-prose-indent
-   * (a list's indent, 1.25em), --fh-prose-item (between list items, 0.4em), --fh-prose-code-pad
-   * (inline code, 0.1em 0.35em). */
+  /* Long-form reading (articles, legal, docs): bare elements take the roles, so prose needs no classes.
+   * h1 to h6 read fh-h1 to fh-h6, p and li read body-lg (or --fh-prose-text), blockquote reads quote,
+   * code and pre read code, small reads fine, figcaption reads caption. The rhythm is in em, so it
+   * follows the prose's text size; each step is a knob: --fh-prose-text, --fh-prose-leading,
+   * --fh-prose-measure (42rem), --fh-prose-flow (between blocks, 1.15em), --fh-prose-section (above a
+   * heading, 2em), --fh-prose-after-head (under a heading, 0.65em), --fh-prose-indent (a list's indent,
+   * 1.25em), --fh-prose-item (between list items, 0.4em), --fh-prose-code-pad (inline code). */
   .fh-prose {
     --_flow: var(--fh-prose-flow, 1.15em);
     --_section: var(--fh-prose-section, 2em);
@@ -171,30 +58,35 @@
     --_code-pad: var(--fh-prose-code-pad, 0.1em 0.35em);
 
     max-inline-size: var(--fh-prose-measure, 42rem);
-    font-size: var(--fh-prose-text, var(--fh-text-lede));
-    line-height: var(--fh-prose-leading, var(--fh-leading-relaxed));
-    color: var(--fh-color-text-muted);
+    font-family: var(--fh-type-body-lg-family);
+    font-size: var(--fh-prose-text, var(--fh-type-body-lg));
+    line-height: var(--fh-prose-leading, var(--fh-type-body-lg-leading));
+    letter-spacing: var(--fh-type-body-lg-tracking);
+    color: var(--fh-type-body-lg-color);
 
     & > * + * {
       margin-block-start: var(--_flow);
     }
 
-    & :is(h2, h3, h4) {
-      color: var(--fh-color-text);
+    & :is(h1, h2, h3, h4, h5, h6) {
       margin-block-start: var(--_section);
+      text-wrap: balance;
     }
 
-    & h2 {
-      font-size: var(--fh-text-h3);
+    & :is(h1, h2, h3, h4, h5, h6):first-child {
+      margin-block-start: 0;
     }
 
-    & h3 {
-      font-size: var(--fh-text-h4);
-    }
-
-    & :is(h2, h3, h4) + * {
+    & :is(h1, h2, h3, h4, h5, h6) + * {
       margin-block-start: var(--_after-head);
     }
+
+    & h1 { font: var(--fh-type-h1-weight) var(--fh-type-h1) / var(--fh-type-h1-leading) var(--fh-type-h1-family); letter-spacing: var(--fh-type-h1-tracking); color: var(--fh-type-h1-color); }
+    & h2 { font: var(--fh-type-h2-weight) var(--fh-type-h2) / var(--fh-type-h2-leading) var(--fh-type-h2-family); letter-spacing: var(--fh-type-h2-tracking); color: var(--fh-type-h2-color); }
+    & h3 { font: var(--fh-type-h3-weight) var(--fh-type-h3) / var(--fh-type-h3-leading) var(--fh-type-h3-family); letter-spacing: var(--fh-type-h3-tracking); color: var(--fh-type-h3-color); }
+    & h4 { font: var(--fh-type-h4-weight) var(--fh-type-h4) / var(--fh-type-h4-leading) var(--fh-type-h4-family); letter-spacing: var(--fh-type-h4-tracking); color: var(--fh-type-h4-color); }
+    & h5 { font: var(--fh-type-h5-weight) var(--fh-type-h5) / var(--fh-type-h5-leading) var(--fh-type-h5-family); letter-spacing: var(--fh-type-h5-tracking); color: var(--fh-type-h5-color); }
+    & h6 { font: var(--fh-type-h6-weight) var(--fh-type-h6) / var(--fh-type-h6-leading) var(--fh-type-h6-family); letter-spacing: var(--fh-type-h6-tracking); color: var(--fh-type-h6-color); }
 
     & strong {
       color: var(--fh-color-text);
@@ -215,17 +107,32 @@
       margin-block-start: var(--_item);
     }
 
+    & small {
+      font-size: var(--fh-type-fine);
+      color: var(--fh-type-fine-color);
+    }
+
+    & figcaption {
+      font-size: var(--fh-type-caption);
+      line-height: var(--fh-type-caption-leading);
+      color: var(--fh-type-caption-color);
+    }
+
     & blockquote {
       padding-inline-start: var(--fh-space-7);
       border-inline-start: var(--fh-border-thin) var(--fh-card-border-style, dashed) var(--fh-color-etch);
-      color: var(--fh-color-text);
+      font-size: var(--fh-type-quote);
+      line-height: var(--fh-type-quote-leading);
+      color: var(--fh-type-quote-color);
     }
 
     & :not(pre) > code {
       padding: var(--_code-pad);
       border-radius: var(--fh-radius-sm);
       background: var(--fh-color-surface-raised);
-      color: var(--fh-color-text);
+      font-family: var(--fh-type-code-family);
+      font-size: 0.92em;
+      color: var(--fh-type-code-color);
     }
 
     & pre {
@@ -233,8 +140,9 @@
       border: var(--fh-border-thin) var(--fh-card-border-style, dashed) var(--fh-color-etch);
       border-radius: var(--fh-radius-md);
       overflow-x: auto;
-      font-size: var(--fh-text-small);
-      line-height: var(--fh-leading-normal);
+      font-family: var(--fh-type-code-family);
+      font-size: var(--fh-type-code);
+      line-height: var(--fh-type-code-leading);
     }
   }
 }

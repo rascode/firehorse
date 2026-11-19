@@ -40,7 +40,7 @@
       padding: var(--fh-inset-tight) var(--fh-inset-tile);
       border-inline-start: var(--fh-border-heavy) var(--fh-card-border-style, solid) transparent;
       color: var(--fh-color-text-muted);
-      font-size: var(--fh-text-small);
+      font-size: var(--fh-type-body-sm);
       line-height: var(--fh-leading-snug);
       text-decoration: none;
       transition:

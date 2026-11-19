@@ -31,7 +31,7 @@
     & dt {
       order: -1;
       font-family: var(--fh-font-mono);
-      font-size: var(--fh-text-label);
+      font-size: var(--fh-type-label);
       font-weight: var(--fh-weight-medium);
       letter-spacing: var(--fh-tracking-wider);
       text-transform: uppercase;
@@ -41,8 +41,8 @@
     & dd {
       margin: 0;
       font-family: var(--fh-font-figure);
-      font-size: var(--fh-text-stat);
-      font-weight: var(--fh-display-weight);
+      font-size: var(--fh-type-stat);
+      font-weight: var(--fh-type-display-weight);
       letter-spacing: var(--fh-tracking-tightest);
       line-height: var(--fh-leading-none);
       font-variant-numeric: tabular-nums;
@@ -51,7 +51,7 @@
 
     & dd + dd {
       font-family: var(--fh-font-sans);
-      font-size: var(--fh-text-small);
+      font-size: var(--fh-type-body-sm);
       font-weight: var(--fh-weight-regular);
       letter-spacing: var(--fh-tracking-body);
       line-height: var(--fh-leading-normal);

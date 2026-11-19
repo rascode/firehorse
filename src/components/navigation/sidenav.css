@@ -36,7 +36,7 @@
     & .fh-label {
       margin-block-end: var(--fh-gap-related);
       padding-inline: var(--fh-item-inline);
-      font-size: var(--fh-nav-text, var(--fh-text-label));
+      font-size: var(--fh-nav-text, var(--fh-type-label));
       font-weight: var(--fh-nav-label-weight, var(--fh-weight-regular));
       letter-spacing: var(--fh-nav-tracking, var(--fh-tracking-caps));
     }
@@ -50,7 +50,7 @@
       padding: var(--fh-item-block) var(--fh-item-inline);
       border-radius: var(--fh-radius-sm);
       color: var(--fh-color-text-muted);
-      font-size: var(--fh-text-small);
+      font-size: var(--fh-type-body-sm);
       text-decoration: none;
       background: transparent;
       border: 0;
@@ -172,7 +172,7 @@
      the row rule (.fh-sidenav a). */
   .fh-sidenav .fh-sidenav__child {
     padding-block: var(--fh-gap-bound);
-    font-size: var(--fh-text-caption);
+    font-size: var(--fh-type-caption);
     justify-content: flex-start;
   }
 
@@ -202,7 +202,7 @@
   .fh-sidenav-flyout__title {
     margin: 0 0 var(--fh-gap-related);
     padding-inline: var(--fh-inset-tight);
-    font-size: var(--fh-text-small);
+    font-size: var(--fh-type-body-sm);
     font-weight: var(--fh-weight-bold);
     color: var(--fh-color-text);
   }
@@ -223,7 +223,7 @@
     padding: var(--fh-item-block) var(--fh-item-inline);
     border-radius: var(--fh-radius-sm);
     color: var(--fh-color-text-muted);
-    font-size: var(--fh-text-small);
+    font-size: var(--fh-type-body-sm);
     text-decoration: none;
   }
 

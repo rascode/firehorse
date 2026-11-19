@@ -48,7 +48,7 @@ const SHAPE_RULES = [
   ["file", /\b(file|files|image|thumb|attachment|upload|media|logo)\b/i],
   ["link", /\b(url|urls|website|link|links|email|phone|host|domain|href)\b/i],
   ["long", /\b(description|notes|summary|body|message|remark|comment|reason|detail|details)\b/i],
-  ["identifier", /\b(id|ids|key|keys|hash|slug|uuid|sha|commit|code|path|ref|env|name key)\b|<code\b|fh-mono|font-mono/i],
+  ["identifier", /\b(id|ids|key|keys|hash|slug|uuid|sha|commit|code|path|ref|env|name key)\b|<code\b|fh-code|font-mono/i],
   ["number", /(\bcount|#|\brows\b|\btotal|\btokens|\bsize\b|\bbytes|\bturns|\bcalls|\bruns\b|\bversion|\bnumber|\bqty|\bquantity|\bscore|\bfiles\b|toLocaleString|Intl\.NumberFormat|toFixed|\.length\b)/i],
 ];
 function inferShape(text, fallback = "text") {

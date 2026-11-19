@@ -88,21 +88,21 @@
     margin: 0;
     color: var(--fh-tone, var(--fh-color-text-subtle));
     font-family: var(--fh-font-mono);
-    font-size: var(--fh-text-micro);
+    font-size: var(--fh-type-fine);
     letter-spacing: var(--fh-tracking-wider);
     text-transform: uppercase;
   }
   .fh-player__title {
     margin: 0;
     overflow: hidden;
-    font-size: var(--fh-text-lede);
+    font-size: var(--fh-type-body-lg);
     font-weight: var(--fh-weight-bold);
     letter-spacing: var(--fh-tracking-heading);
     line-height: var(--fh-leading-snug);
     text-overflow: ellipsis;
     white-space: nowrap;
   }
-  .fh-player__by { margin: 0; color: var(--fh-color-text-muted); font-size: var(--fh-text-small); }
+  .fh-player__by { margin: 0; color: var(--fh-color-text-muted); font-size: var(--fh-type-body-sm); }
 
   .fh-player > .fh-play { grid-area: play; }
   .fh-player > .fh-wave { grid-area: wave; }
@@ -113,7 +113,7 @@
     margin: 0;
     color: var(--fh-color-text-subtle);
     font-family: var(--fh-font-mono);
-    font-size: var(--fh-text-label);
+    font-size: var(--fh-type-label);
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
 

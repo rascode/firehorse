@@ -140,7 +140,7 @@
     align-self: first baseline;
     color: var(--fh-color-text-subtle);
     font-family: var(--fh-font-mono);
-    font-size: var(--fh-text-micro);
+    font-size: var(--fh-type-fine);
     font-weight: var(--fh-weight-regular);
     font-variant-numeric: tabular-nums;
     letter-spacing: var(--fh-tracking-caps);
@@ -160,7 +160,7 @@
   .fh-member__role {
     margin: 0;
     font-family: var(--fh-font-mono);
-    font-size: var(--fh-text-micro);
+    font-size: var(--fh-type-fine);
     font-weight: var(--fh-weight-regular);
     line-height: var(--fh-leading-relaxed);
     letter-spacing: var(--fh-tracking-caps);
@@ -246,7 +246,7 @@
     grid-column: 1 / -1;
     margin: var(--fh-gap-grouped-wide) 0 0;
     font-family: var(--fh-font-mono);
-    font-size: var(--fh-text-small);
+    font-size: var(--fh-type-body-sm);
     font-weight: var(--fh-weight-regular);
     letter-spacing: var(--fh-tracking-caps);
     text-transform: uppercase;
@@ -262,7 +262,7 @@
     border-block-start: var(--fh-border-thin) var(--fh-card-border-style, dashed) var(--fh-color-etch-soft);
     color: var(--fh-color-text-subtle);
     font-family: var(--fh-font-mono);
-    font-size: var(--fh-text-micro);
+    font-size: var(--fh-type-fine);
     font-weight: var(--fh-weight-regular);
     letter-spacing: var(--fh-tracking-caps);
     text-transform: uppercase;

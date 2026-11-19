@@ -50,7 +50,7 @@
 
       & > div > small {
         color: var(--fh-color-text-muted);
-        font-size: var(--fh-text-caption);
+        font-size: var(--fh-type-caption);
       }
 
       & a::after {
@@ -103,7 +103,7 @@
   .fh-list__meta {
     margin: 0;
     color: var(--fh-color-text-muted);
-    font-size: var(--fh-text-caption);
+    font-size: var(--fh-type-caption);
   }
 
 }

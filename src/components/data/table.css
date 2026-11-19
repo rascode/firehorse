@@ -32,14 +32,14 @@
   .fh-table {
     inline-size: 100%;
     border-collapse: collapse;
-    font-size: var(--fh-text-small);
+    font-size: var(--fh-type-body-sm);
     font-variant-numeric: tabular-nums;
 
     & caption {
       padding: var(--fh-inset-tile) var(--fh-inset-card);
       text-align: start;
       font-family: var(--fh-font-mono);
-      font-size: var(--fh-text-label);
+      font-size: var(--fh-type-label);
       letter-spacing: var(--fh-tracking-wider);
       text-transform: uppercase;
       color: var(--fh-color-text-muted);
@@ -53,7 +53,7 @@
       justify-content: space-between;
       gap: var(--fh-gap-grouped);
 
-      & .fh-subheading {
+      & .fh-h5 {
         margin: 0;
         color: var(--fh-color-text);
         font-family: var(--fh-font-sans);
@@ -67,7 +67,7 @@
       background-color: var(--fh-color-surface-raised);
       color: var(--fh-color-text-muted);
       font-family: var(--fh-font-mono);
-      font-size: var(--fh-text-label);
+      font-size: var(--fh-type-label);
       font-weight: var(--fh-weight-medium);
       letter-spacing: var(--fh-tracking-wider);
       text-align: start;
@@ -108,7 +108,7 @@
       background-position: calc(var(--fh-gap-sectioned) + 0.35rem) 0, calc(var(--fh-gap-sectioned) + 0.35rem) 50%;
     }
 
-    & tbody tr[data-depth="1"] :is(td, th) { color: var(--fh-color-text-muted); font-size: var(--fh-text-caption); }
+    & tbody tr[data-depth="1"] :is(td, th) { color: var(--fh-color-text-muted); font-size: var(--fh-type-caption); }
     & tbody tr[data-depth="1"] :is(td, th) { border-block-start-color: transparent; }
 
     /* Figures align left like every other value (Rascode 2026-11-15); fh-num keeps them mono and tabular. */
@@ -147,7 +147,7 @@
       & td[data-label]::before {
         content: attr(data-label);
         font-family: var(--fh-font-mono);
-        font-size: var(--fh-text-label);
+        font-size: var(--fh-type-label);
         letter-spacing: var(--fh-tracking-wider);
         text-transform: uppercase;
         color: var(--fh-color-text-muted);

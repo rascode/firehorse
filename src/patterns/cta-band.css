@@ -20,7 +20,7 @@
    *     <div class="fh-cta-band__main">
    *       <p class="fh-eyebrow-pill">…</p>
    *       <h2 class="fh-cta-band__title">Ready when <em>the path is clear.</em></h2>
-   *       <p class="fh-lede">…</p>
+   *       <p class="fh-subtitle-1">…</p>
    *       <div class="fh-hero__actions">…</div>
    *     </div>
    *     <aside class="fh-cta-band__aside">
@@ -43,7 +43,7 @@
       linear-gradient(var(--_bar), var(--_bar)) 0 0 / clamp(4rem, 14cqi, 9rem) 2px no-repeat border-box,
       color-mix(in oklab, var(--_bar) 4%, transparent);
 
-    & > .fh-heading {
+    & > .fh-h2 {
       max-inline-size: 24ch;
     }
   }
@@ -63,7 +63,7 @@
     margin: 0;
     color: var(--fh-color-text-strong);
     font-family: var(--fh-font-display);
-    font-size: var(--fh-text-display);
+    font-size: var(--fh-type-display-2);
     font-weight: var(--fh-weight-medium);
     line-height: var(--fh-leading-tight);
     letter-spacing: var(--fh-tracking-tight);
@@ -94,7 +94,7 @@
     align-items: center;
     gap: var(--fh-gap-grouped);
     color: var(--fh-color-text-muted);
-    font-size: var(--fh-text-small);
+    font-size: var(--fh-type-body-sm);
     line-height: var(--fh-leading-snug);
 
     & b { color: var(--fh-color-text); font-weight: var(--fh-weight-medium); }
@@ -104,7 +104,7 @@
     margin: 0;
     color: var(--fh-color-text-subtle);
     font-family: var(--fh-font-mono);
-    font-size: var(--fh-text-micro);
+    font-size: var(--fh-type-fine);
     letter-spacing: var(--fh-tracking-wider);
     text-transform: uppercase;
   }

@@ -69,17 +69,17 @@
 
   /* The family's values (see above), set once on the tile. */
   .fh-tile {
-    --_title: var(--fh-tile-title, var(--fh-text-lede));
-    --_title-weight: var(--fh-tile-title-weight, var(--fh-heading-weight));
-    --_title-tracking: var(--fh-tile-title-tracking, var(--fh-heading-tracking));
+    --_title: var(--fh-tile-title, var(--fh-type-body-lg));
+    --_title-weight: var(--fh-tile-title-weight, var(--fh-type-h2-weight));
+    --_title-tracking: var(--fh-tile-title-tracking, var(--fh-type-h2-tracking));
     --_leading: var(--fh-tile-leading, var(--fh-leading-snug));
-    --_note: var(--fh-tile-note, var(--fh-text-caption));
-    --_mono: var(--fh-tile-mono, var(--fh-text-label));
+    --_note: var(--fh-tile-note, var(--fh-type-caption));
+    --_mono: var(--fh-tile-mono, var(--fh-type-label));
     --_mono-weight: var(--fh-tile-mono-weight, var(--fh-weight-regular));
     --_pad-b: var(--fh-tile-pad-block, var(--fh-inset-tile));
     --_pad-i: var(--fh-tile-pad-inline, var(--fh-inset-tile));
     --_gap: var(--fh-tile-gap, var(--fh-gap-related));
-    --_arrow: var(--fh-tile-arrow, var(--fh-text-body));
+    --_arrow: var(--fh-tile-arrow, var(--fh-type-body));
     --_nudge: var(--fh-tile-nudge, var(--fh-gap-bound));
     --_c: var(--fh-tile-tone, var(--fh-tone, var(--fh-color-accent)));
     /* the tone as ink: dark enough on light, light enough on dark */
@@ -110,8 +110,8 @@
   }
 
   /* Size steps: the title only (the cube and its icon follow, being sized in em of it). */
-  :is(.fh-tiles--lg .fh-tile, .fh-tile--lg) { --_title: var(--fh-tile-title, var(--fh-text-h3)); }
-  :is(.fh-tiles--sm .fh-tile, .fh-tile--sm, .fh-tile--compact) { --_title: var(--fh-tile-title, var(--fh-text-small)); }
+  :is(.fh-tiles--lg .fh-tile, .fh-tile--lg) { --_title: var(--fh-tile-title, var(--fh-type-h4)); }
+  :is(.fh-tiles--sm .fh-tile, .fh-tile--sm, .fh-tile--compact) { --_title: var(--fh-tile-title, var(--fh-type-body-sm)); }
 
   /* The cube: solid in the tone, its icon or number in the tone's on-colour. Set in the title's
      size, so its em lengths follow the title through a size step. */
@@ -125,7 +125,7 @@
     background: var(--_c);
     color: var(--_on);
     font-size: var(--_title);
-    font-weight: var(--fh-display-weight);
+    font-weight: var(--fh-type-display-weight);
     line-height: var(--fh-leading-none);
     font-variant-numeric: tabular-nums;
     transition: scale var(--fh-duration-fast) var(--fh-ease-out);
@@ -288,7 +288,7 @@
     margin-block-end: var(--_gap);
     padding-inline-end: calc(var(--_arrow) + var(--_gap) + var(--_gap)); /* clear of the check */
     color: var(--fh-color-text);
-    font-size: var(--fh-tile-specimen, var(--fh-text-h1));
+    font-size: var(--fh-tile-specimen, var(--fh-type-h1));
     font-weight: var(--_title-weight);
     letter-spacing: var(--_title-tracking);
     line-height: var(--fh-leading-none);

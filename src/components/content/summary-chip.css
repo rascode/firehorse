@@ -53,7 +53,7 @@
   .fh-summary-chip__label {
     color: var(--fh-color-text-muted);
     font-family: var(--fh-type-label-family, var(--fh-font-mono));
-    font-size: var(--fh-masthead-label, var(--fh-text-label));
+    font-size: var(--fh-masthead-label, var(--fh-type-label));
     font-weight: var(--fh-masthead-label-weight, var(--fh-weight-regular));
     letter-spacing: var(--fh-masthead-label-tracking, var(--fh-tracking-caps));
     line-height: var(--fh-masthead-leading, var(--fh-leading-snug));

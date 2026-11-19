@@ -141,7 +141,7 @@
 
   .fh-dropzone__hint {
     font-family: var(--fh-font-mono);
-    font-size: var(--fh-text-micro);
+    font-size: var(--fh-type-fine);
     letter-spacing: var(--fh-tracking-wider);
     text-transform: uppercase;
   }
@@ -150,7 +150,7 @@
     display: none;
     margin: 0;
     color: var(--fh-color-danger);
-    font-size: var(--fh-text-caption);
+    font-size: var(--fh-type-caption);
     line-height: var(--fh-leading-snug);
   }
 
