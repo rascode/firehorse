@@ -13111,26 +13111,27 @@
   .fh-cube-cards {
     grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--fh-cube-card-min, 13rem)), 1fr));
     gap: var(--fh-gap, var(--fh-gap-grouped));
+    margin: 0;
+    padding: 0;
+    list-style: none;
     display: grid;
 
-    & > :nth-child(3n+2) {
+    &[data-tone] > :nth-child(3n+2):not([data-tone]) {
       --_cube: oklch(from var(--fh-tone) l c calc(h + 28));
     }
 
-    & > :nth-child(3n+3) {
+    &[data-tone] > :nth-child(3n+3):not([data-tone]) {
       --_cube: oklch(from var(--fh-tone) l c calc(h + 56));
     }
   }
 
   .fh-cube-card {
-    --_c: var(--_cube, var(--fh-tone));
-    --_cc-pad-b: var(--fh-cube-card-pad-block, var(--fh-inset-tile));
-    --_cc-pad-i: var(--fh-cube-card-pad-inline, var(--fh-inset-tile));
+    --_c: var(--_cube, var(--fh-tone, var(--fh-color-text-muted)));
     --_cc-gap: var(--fh-cube-card-gap, var(--fh-gap-grouped));
     align-items: flex-start;
     gap: var(--_cc-gap);
     min-inline-size: 0;
-    padding: var(--_cc-pad-b) var(--_cc-pad-i);
+    padding: var(--fh-cube-card-pad-block, var(--fh-inset-tile)) var(--fh-cube-card-pad-inline, var(--fh-inset-tile));
     border: var(--fh-border-thin) var(--fh-card-border-style, dashed) color-mix(in oklab, var(--_c) 40%, transparent);
     border-radius: var(--fh-radius-md);
     background-color: color-mix(in oklab, var(--_c) 5%, transparent);
@@ -13142,6 +13143,12 @@
 
     & > .fh-cube {
       --_cube: var(--_c);
+      flex: none;
+    }
+
+    & > .fh-stat__change {
+      align-self: flex-start;
+      margin-inline-start: auto;
     }
 
     &:is(a, button, label):hover {
@@ -13161,7 +13168,9 @@
     display: grid;
 
     & b {
+      font-size: var(--fh-size-control-text, var(--fh-type-body-sm));
       font-weight: var(--fh-weight-medium);
+      line-height: var(--fh-leading-snug);
       text-overflow: ellipsis;
       white-space: nowrap;
       overflow: hidden;
@@ -13169,25 +13178,9 @@
 
     & small {
       color: var(--fh-color-text-subtle);
-      font-size: var(--fh-type-caption);
+      font-size: var(--fh-size-inline-text, var(--fh-type-caption));
       line-height: var(--fh-leading-snug);
     }
-  }
-
-  .fh-cube-card__trend {
-    color: var(--fh-color-text-subtle);
-    font-family: var(--fh-font-mono);
-    font-size: var(--fh-type-label);
-    white-space: nowrap;
-    margin-inline-start: auto;
-  }
-
-  .fh-cube-card__trend[data-dir="up"] {
-    color: var(--fh-color-success);
-  }
-
-  .fh-cube-card__trend[data-dir="down"] {
-    color: var(--fh-color-danger);
   }
 
   .fh-cube-cards--strip {
@@ -13197,26 +13190,14 @@
     border-inline-start: var(--fh-border-thin) var(--fh-card-border-style, dashed) var(--fh-color-etch-soft);
     border-radius: var(--fh-radius-md);
     gap: 0;
-    margin: 0;
-    padding: 0;
-    list-style: none;
     overflow: hidden;
 
     & > .fh-cube-card {
-      --_c: var(--fh-tone);
       border: 0;
       border-inline-end: var(--fh-border-thin) var(--fh-card-border-style, dashed) var(--fh-color-etch-soft);
       border-block-end: var(--fh-border-thin) var(--fh-card-border-style, dashed) var(--fh-color-etch-soft);
       background: none;
       border-radius: 0;
-      align-items: flex-start;
-    }
-
-    & .fh-cube {
-      --_cube: var(--_c);
-      border: var(--fh-border-thin) var(--fh-card-border-style, dashed) var(--fh-color-etch);
-      color: var(--_c);
-      background: none;
     }
 
     & .fh-cube-card__text b {
@@ -13229,8 +13210,8 @@
     align-items: start;
 
     & > .fh-cubes {
-      border-block-start: var(--fh-border-thin) var(--fh-card-border-style, dashed) color-mix(in oklab, var(--_c) 30%, transparent);
       inline-size: 100%;
+      border-block-start: var(--fh-border-thin) var(--fh-card-border-style, dashed) color-mix(in oklab, var(--_c) 30%, transparent);
       margin-block-start: auto;
       padding-block-start: var(--_cc-gap);
     }

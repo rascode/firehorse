@@ -326,8 +326,8 @@ set the color and add `data-fh-surface`; never hand-pick text colors for it:
   `data-fh-loop`, `data-fh-skip="10"`, `data-fh-speed`, `data-fh-playlist="#player"`,
   `data-fh-captions="#player"`, `data-fh-reel="#player"`, `data-fh-mixer`.
 - Cubes: `fh-cube` (+ `--sm|--lg|--xl|--outline`, an `fh-icon` inside works) in `fh-cubes`.
-  Cube cards: `fh-cube-card` (+ `--stack`, `__text`, `__trend[data-dir=up|down]`) in
-  `fh-cube-cards`; both groups walk the tone hue by +28° per item.
+  Cube cards (CUB-2): `fh-cube-card` (+ `--stack`, `__text`, a Stat change `fh-stat__change[data-trend=up|down|flat]`) in
+  `fh-cube-cards` (+ `--strip`, with Outline cubes); one `data-fh-size` on the card or group sets the cube, title and note; a toned group walks the hue by +28° per item.
 - Floating bar: put the section chips in `.fh-dock__bar > .fh-chips` (use `fh-chip--indexed` with the
   real chapter number) and add `<p class="fh-dock__section" data-fh-dock-section></p>` before
   `.fh-dock__title`; on narrow widths it becomes the live section title.
