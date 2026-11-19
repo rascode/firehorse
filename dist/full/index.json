@@ -10775,7 +10775,21 @@
         "fh-menu--rich",
         "fh-menu__item",
         "fh-menu__tile",
-        "fh-roll"
+        "fh-roll",
+        "fh-menu--display",
+        "fh-menu__hint",
+        "fh-menu__grid",
+        "fh-menu__line",
+        "fh-value",
+        "fh-value--dot",
+        "fh-dot",
+        "fh-menu__name",
+        "fh-menu__note",
+        "fh-value--chip",
+        "fh-chip",
+        "fh-chip--tone",
+        "fh-chip--sm",
+        "fh-menu__rail"
       ],
       "markup": "<div class=\"fh-menu\" role=\"menu\" aria-label=\"Sample menu (static)\" style=\"position: static; display: block; margin: 0; opacity: 1; translate: none; max-inline-size: 16rem\" data-fh=\"DRP-1.1\">\n  <p class=\"fh-menu__label\" data-fh-slot=\"label\">View</p>\n  <button type=\"button\" role=\"menuitemradio\" aria-checked=\"true\"><i class=\"fh-icon fh-icon--table-2\" aria-hidden=\"true\"></i>Grid<kbd>G</kbd></button>\n  <button type=\"button\" role=\"menuitemradio\" aria-checked=\"false\"><i class=\"fh-icon fh-icon--kanban\" aria-hidden=\"true\"></i>Board<kbd>B</kbd></button>\n  <hr>\n  <p class=\"fh-menu__label\" data-fh-slot=\"label\">Show</p>\n  <button type=\"button\" role=\"menuitemcheckbox\" aria-checked=\"true\"><i class=\"fh-icon fh-icon--users\" aria-hidden=\"true\"></i>Owners</button>\n  <button type=\"button\" role=\"menuitemcheckbox\" aria-checked=\"false\"><i class=\"fh-icon fh-icon--chart-line\" aria-hidden=\"true\"></i>Health</button>\n  <hr>\n  <button type=\"button\" class=\"fh-menu__danger\"><i class=\"fh-icon fh-icon--trash-2\" aria-hidden=\"true\"></i>Delete view</button>\n</div>",
       "groups": [
@@ -10815,7 +10829,8 @@
           "name": "Rich menu",
           "summary": "",
           "variants": [
-            "DRP-4.1"
+            "DRP-4.1",
+            "DRP-4.2"
           ],
           "markup": "<div class=\"fh-menu fh-menu--rich\" role=\"menu\" aria-label=\"Firehorse Pro (static)\" style=\"position: static; display: block; margin: 0; opacity: 1; translate: none; max-inline-size: 20rem\" data-fh=\"DRP-4.1\">\n  <p class=\"fh-menu__label\" data-fh-slot=\"label\">Firehorse Pro</p>\n  <a class=\"fh-menu__item\" role=\"menuitem\" href=\"#c-dropdown\" style=\"--_w: var(--fh-walk-0)\"><span class=\"fh-menu__tile\"><i class=\"fh-icon fh-icon--sparkles\" aria-hidden=\"true\"></i></span><span class=\"fh-roll\">Pro overview</span><small>What Pro adds on top of the free core</small></a>\n  <a class=\"fh-menu__item\" role=\"menuitem\" href=\"#c-dropdown\" style=\"--_w: var(--fh-walk-3)\"><span class=\"fh-menu__tile\"><i class=\"fh-icon fh-icon--vault\" aria-hidden=\"true\"></i></span><span class=\"fh-roll\">Key fields</span><small>Copy-only secrets, reveal, rotation</small></a>\n  <a class=\"fh-menu__item\" role=\"menuitem\" href=\"#c-dropdown\" style=\"--_w: var(--fh-walk-2)\"><span class=\"fh-menu__tile\"><i class=\"fh-icon fh-icon--kanban\" aria-hidden=\"true\"></i></span><span class=\"fh-roll\">Project management</span><small>Milestones, schedules, date pickers</small></a>\n  <hr>\n  <a class=\"fh-menu__item\" role=\"menuitem\" href=\"#c-dropdown\" style=\"--_w: var(--fh-walk-8)\"><span class=\"fh-menu__tile\"><i class=\"fh-icon fh-icon--badge-percent\" aria-hidden=\"true\"></i></span><span class=\"fh-roll\">Pricing &amp; early access</span></a>\n</div>",
           "markupFrom": "variant"
@@ -10927,6 +10942,38 @@
           "markup": "<div class=\"fh-menu fh-menu--rich\" role=\"menu\" aria-label=\"Firehorse Pro (static)\" style=\"position: static; display: block; margin: 0; opacity: 1; translate: none; max-inline-size: 20rem\" data-fh=\"DRP-4.1\">\n  <p class=\"fh-menu__label\" data-fh-slot=\"label\">Firehorse Pro</p>\n  <a class=\"fh-menu__item\" role=\"menuitem\" href=\"#c-dropdown\" style=\"--_w: var(--fh-walk-0)\"><span class=\"fh-menu__tile\"><i class=\"fh-icon fh-icon--sparkles\" aria-hidden=\"true\"></i></span><span class=\"fh-roll\">Pro overview</span><small>What Pro adds on top of the free core</small></a>\n  <a class=\"fh-menu__item\" role=\"menuitem\" href=\"#c-dropdown\" style=\"--_w: var(--fh-walk-3)\"><span class=\"fh-menu__tile\"><i class=\"fh-icon fh-icon--vault\" aria-hidden=\"true\"></i></span><span class=\"fh-roll\">Key fields</span><small>Copy-only secrets, reveal, rotation</small></a>\n  <a class=\"fh-menu__item\" role=\"menuitem\" href=\"#c-dropdown\" style=\"--_w: var(--fh-walk-2)\"><span class=\"fh-menu__tile\"><i class=\"fh-icon fh-icon--kanban\" aria-hidden=\"true\"></i></span><span class=\"fh-roll\">Project management</span><small>Milestones, schedules, date pickers</small></a>\n  <hr>\n  <a class=\"fh-menu__item\" role=\"menuitem\" href=\"#c-dropdown\" style=\"--_w: var(--fh-walk-8)\"><span class=\"fh-menu__tile\"><i class=\"fh-icon fh-icon--badge-percent\" aria-hidden=\"true\"></i></span><span class=\"fh-roll\">Pricing &amp; early access</span></a>\n</div>",
           "status": "hold",
           "tier": "free"
+        },
+        {
+          "id": "DRP-4.2",
+          "group": "DRP-4",
+          "name": "Display menu",
+          "classes": [
+            "fh-menu",
+            "fh-menu--rich",
+            "fh-menu--display",
+            "fh-menu__head",
+            "fh-menu__title",
+            "fh-menu__label",
+            "fh-menu__hint",
+            "fh-menu__grid",
+            "fh-menu__item",
+            "fh-menu__line",
+            "fh-value",
+            "fh-value--dot",
+            "fh-dot",
+            "fh-menu__name",
+            "fh-menu__note",
+            "fh-value--chip",
+            "fh-chip",
+            "fh-chip--tone",
+            "fh-chip--sm",
+            "fh-menu__rail",
+            "fh-icon"
+          ],
+          "config": {},
+          "markup": "<div class=\"fh-menu fh-menu--rich fh-menu--display\" role=\"menu\" aria-label=\"Stage, display (static)\" style=\"position: static; display: block; margin: 0; opacity: 1; translate: none; max-block-size: none\" data-fh=\"DRP-4.2\">\n  <header class=\"fh-menu__head\"><span class=\"fh-menu__title\" data-fh-slot=\"title\">Stage</span><span class=\"fh-menu__label\" data-fh-slot=\"label\">Display as</span><small class=\"fh-menu__hint\">2 options · saved in this browser</small></header>\n  <div class=\"fh-menu__grid\">\n    <button class=\"fh-menu__item\" type=\"button\" role=\"menuitemradio\" aria-checked=\"false\"><span class=\"fh-menu__line\"><span class=\"fh-value fh-value--dot\" data-tone=\"amber\" data-fh=\"VAL-1.1\" data-fh-slot=\"body\"><span class=\"fh-dot\"></span>Proposal</span></span><span class=\"fh-menu__name\">Dot and word</span><small class=\"fh-menu__note\">Default</small></button>\n    <button class=\"fh-menu__item\" type=\"button\" role=\"menuitemradio\" aria-checked=\"true\"><span class=\"fh-menu__line\"><span class=\"fh-value fh-value--chip\" data-fh=\"VAL-1.2\" data-fh-slot=\"body\"><span class=\"fh-chip fh-chip--tone fh-chip--sm\" data-tone=\"amber\" data-fh=\"CHP\">Proposal</span></span></span><span class=\"fh-menu__name\">Toned chip</span></button>\n      </div>\n  <div class=\"fh-menu__rail\"><button type=\"button\" role=\"menuitem\"><i class=\"fh-icon fh-icon--rotate-ccw\" aria-hidden=\"true\"></i>Reset to default</button></div>\n</div>",
+          "status": "live",
+          "tier": "free"
         }
       ],
       "stageClasses": [
@@ -10978,7 +11025,13 @@
         "fh-value--chip",
         "fh-chip",
         "fh-chip--tone",
-        "fh-chip--sm"
+        "fh-chip--sm",
+        "fh-menu--display",
+        "fh-menu__hint",
+        "fh-menu__grid",
+        "fh-menu__name",
+        "fh-menu__note",
+        "fh-menu__rail"
       ],
       "layer": "composite",
       "transparent": false,
@@ -11112,6 +11165,20 @@
         },
         {
           "parent": "DRP-4.1",
+          "child": "VAL-1.2",
+          "slot": "body",
+          "order": 2,
+          "source": "specimen"
+        },
+        {
+          "parent": "DRP-4.2",
+          "child": "VAL-1.1",
+          "slot": "body",
+          "order": 1,
+          "source": "specimen"
+        },
+        {
+          "parent": "DRP-4.2",
           "child": "VAL-1.2",
           "slot": "body",
           "order": 2,
@@ -24393,7 +24460,8 @@
         "fh-value--chips-inline",
         "fh-chips",
         "fh-segmented",
-        "fh-segmented--sm"
+        "fh-segmented--sm",
+        "fh-tbl"
       ],
       "markup": "<div class=\"fh-table-wrap\" data-fh=\"TBL-1.1\">\n  <table class=\"fh-table fh-table--reflow\" data-fh=\"TBL-1\" data-fh-slot=\"body\">\n    <thead><tr><th>Invoice</th><th>Client</th><th>Status</th><th class=\"fh-num\">Amount</th></tr></thead>\n    <tbody>\n      <tr><td data-label=\"Invoice\">RC-0142</td><td data-label=\"Client\">Northwind</td><td data-label=\"Status\"><span class=\"fh-badge\" data-tone=\"lime\" data-fh=\"CLS-1\">Paid</span></td><td data-label=\"Amount\" class=\"fh-num\">$4,800.00</td></tr>\n      <tr><td data-label=\"Invoice\">RC-0143</td><td data-label=\"Client\">Tastin</td><td data-label=\"Status\"><span class=\"fh-badge\" data-tone=\"amber\" data-fh=\"CLS-1\">Sent</span></td><td data-label=\"Amount\" class=\"fh-num\">$1,250.00</td></tr>\n      <tr><td data-label=\"Invoice\">RC-0144</td><td data-label=\"Client\">Halcyon</td><td data-label=\"Status\"><span class=\"fh-badge\" data-fh=\"CLS-1\">Draft</span></td><td data-label=\"Amount\" class=\"fh-num\">$750.00</td></tr>\n    </tbody>\n  </table>\n</div>",
       "groups": [
@@ -24443,6 +24511,24 @@
           ],
           "markup": "<fieldset class=\"fh-segmented fh-segmented--sm\" data-fh-was=\"KVL-2.1\" data-fh=\"TBL-4.1\">\n  <legend class=\"fh-sr-only\">Row spacing</legend>\n  <label><input type=\"radio\" name=\"rt-rows\" value=\"sm\" data-fh-rows-select> S</label>\n  <label><input type=\"radio\" name=\"rt-rows\" value=\"md\" data-fh-rows-select checked> M</label>\n  <label><input type=\"radio\" name=\"rt-rows\" value=\"lg\" data-fh-rows-select> L</label>\n  <label><input type=\"radio\" name=\"rt-rows\" value=\"xl\" data-fh-rows-select> XL</label>\n</fieldset>",
           "markupFrom": "variant"
+        },
+        {
+          "id": "TBL-5",
+          "name": "Table surface",
+          "summary": "One surface, many levels, the same fields and rows. table-surface.js draws data, grid, simple, compact, list, card and sidecar from what the datatable takes, and the viewer switches level on the fly from the level switcher. Table options (Display menu) set the background from clear to solid, where the filters sit (band, in the head, off), rules, row spacing, header and editing. The filter band's parts resize from their separators; a column drags to a new place; the pin handle pins columns after the primary field, which stays locked left (set any column as primary from its display menu); double-click the title to rename it, click a cell to edit it. Everything is kept in this browser and announced as fh:title-change, fh:change, fh:level-change, fh:options-change, fh:columns-change and fh:filters-change for the app to save. Built from parts: every value is a Values part, every menu the Display menu.",
+          "variants": [
+            "TBL-5.1",
+            "TBL-5.2",
+            "TBL-5.3",
+            "TBL-5.4",
+            "TBL-5.5",
+            "TBL-5.6",
+            "TBL-5.7"
+          ],
+          "markup": "<div class=\"fh-stack fh-stack--lg\">\n<section class=\"fh-tbl\" data-fh-surface-demo=\"data\" data-level=\"data\" aria-label=\"Client pipeline, Data level\" data-fh=\"TBL-5.1\"></section>\n<section class=\"fh-tbl\" data-fh-surface-demo=\"grid\" data-level=\"grid\" aria-label=\"Client pipeline, Grid level\" data-fh=\"TBL-5.2\"></section>\n<section class=\"fh-tbl\" data-fh-surface-demo=\"simple\" data-level=\"simple\" aria-label=\"Client pipeline, Simple level\" data-fh=\"TBL-5.3\"></section>\n<section class=\"fh-tbl\" data-fh-surface-demo=\"compact\" data-level=\"compact\" aria-label=\"Client pipeline, Compact level\" data-fh=\"TBL-5.4\"></section>\n<section class=\"fh-tbl\" data-fh-surface-demo=\"list\" data-level=\"list\" aria-label=\"Client pipeline, List level\" data-fh=\"TBL-5.5\"></section>\n<section class=\"fh-tbl\" data-fh-surface-demo=\"card\" data-level=\"card\" aria-label=\"Client pipeline, Card level\" data-fh=\"TBL-5.6\"></section>\n<section class=\"fh-tbl\" data-fh-surface-demo=\"sidecar\" data-level=\"sidecar\" aria-label=\"Client pipeline, Sidecar level\" data-fh=\"TBL-5.7\"></section>\n</div>",
+          "markupFrom": "group",
+          "anchor": "c-table-surface",
+          "demo": true
         }
       ],
       "variants": [
@@ -24664,6 +24750,90 @@
           ],
           "config": {},
           "markup": "<fieldset class=\"fh-segmented fh-segmented--sm\" data-fh-was=\"KVL-2.1\" data-fh=\"TBL-4.1\">\n  <legend class=\"fh-sr-only\">Row spacing</legend>\n  <label><input type=\"radio\" name=\"rt-rows\" value=\"sm\" data-fh-rows-select> S</label>\n  <label><input type=\"radio\" name=\"rt-rows\" value=\"md\" data-fh-rows-select checked> M</label>\n  <label><input type=\"radio\" name=\"rt-rows\" value=\"lg\" data-fh-rows-select> L</label>\n  <label><input type=\"radio\" name=\"rt-rows\" value=\"xl\" data-fh-rows-select> XL</label>\n</fieldset>",
+          "status": "live",
+          "tier": "free"
+        },
+        {
+          "id": "TBL-5.1",
+          "group": "TBL-5",
+          "name": "Data",
+          "classes": [
+            "fh-tbl"
+          ],
+          "config": {},
+          "markup": "<section class=\"fh-tbl\" data-fh-surface-demo=\"data\" data-level=\"data\" aria-label=\"Client pipeline, Data level\" data-fh=\"TBL-5.1\"></section>",
+          "status": "live",
+          "tier": "free"
+        },
+        {
+          "id": "TBL-5.2",
+          "group": "TBL-5",
+          "name": "Grid",
+          "classes": [
+            "fh-tbl"
+          ],
+          "config": {},
+          "markup": "<section class=\"fh-tbl\" data-fh-surface-demo=\"grid\" data-level=\"grid\" aria-label=\"Client pipeline, Grid level\" data-fh=\"TBL-5.2\"></section>",
+          "status": "live",
+          "tier": "free"
+        },
+        {
+          "id": "TBL-5.3",
+          "group": "TBL-5",
+          "name": "Simple",
+          "classes": [
+            "fh-tbl"
+          ],
+          "config": {},
+          "markup": "<section class=\"fh-tbl\" data-fh-surface-demo=\"simple\" data-level=\"simple\" aria-label=\"Client pipeline, Simple level\" data-fh=\"TBL-5.3\"></section>",
+          "status": "live",
+          "tier": "free"
+        },
+        {
+          "id": "TBL-5.4",
+          "group": "TBL-5",
+          "name": "Compact",
+          "classes": [
+            "fh-tbl"
+          ],
+          "config": {},
+          "markup": "<section class=\"fh-tbl\" data-fh-surface-demo=\"compact\" data-level=\"compact\" aria-label=\"Client pipeline, Compact level\" data-fh=\"TBL-5.4\"></section>",
+          "status": "live",
+          "tier": "free"
+        },
+        {
+          "id": "TBL-5.5",
+          "group": "TBL-5",
+          "name": "List",
+          "classes": [
+            "fh-tbl"
+          ],
+          "config": {},
+          "markup": "<section class=\"fh-tbl\" data-fh-surface-demo=\"list\" data-level=\"list\" aria-label=\"Client pipeline, List level\" data-fh=\"TBL-5.5\"></section>",
+          "status": "live",
+          "tier": "free"
+        },
+        {
+          "id": "TBL-5.6",
+          "group": "TBL-5",
+          "name": "Card",
+          "classes": [
+            "fh-tbl"
+          ],
+          "config": {},
+          "markup": "<section class=\"fh-tbl\" data-fh-surface-demo=\"card\" data-level=\"card\" aria-label=\"Client pipeline, Card level\" data-fh=\"TBL-5.6\"></section>",
+          "status": "live",
+          "tier": "free"
+        },
+        {
+          "id": "TBL-5.7",
+          "group": "TBL-5",
+          "name": "Sidecar",
+          "classes": [
+            "fh-tbl"
+          ],
+          "config": {},
+          "markup": "<section class=\"fh-tbl\" data-fh-surface-demo=\"sidecar\" data-level=\"sidecar\" aria-label=\"Client pipeline, Sidecar level\" data-fh=\"TBL-5.7\"></section>",
           "status": "live",
           "tier": "free"
         }
@@ -37696,7 +37866,6 @@
     "fh-image-field": "IMF",
     "fh-tags": "TAG",
     "fh-dt": "DTB",
-    "fh-record-table": "TBL",
     "fh-metric": "MET",
     "fh-record": "REC",
     "fh-section-card": "SEC",
@@ -37920,6 +38089,7 @@
     "fh-tabs",
     "fh-tags",
     "fh-target-floor",
+    "fh-tbl",
     "fh-testimonial",
     "fh-textarea",
     "fh-theme-menu",

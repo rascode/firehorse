@@ -68,13 +68,15 @@ export function presentationStore(id, { store = true } = {}) {
  *   sample    (key) => the column's first non-empty value (the previews draw it)
  *   current   (key) => the variant in effect, or null for the field's default
  *   pick      (key, variant | null) => void   null is Reset to default
+ *   actions   (key) => [{ id, label, icon }]   optional buttons in the menu's rail (the table surface: Set as primary field, Pin up to here)
+ *   act       (key, id) => void              runs one of those actions
  *   options   (key) => renderValue() opts for the previews (row, currency, now)
  * Returns { close(), menu }.
  */
 export function bindColumnMenu(root, cfg) {
   const doc = root.ownerDocument;
   const menu = doc.createElement("div");
-  menu.className = "fh-menu fh-menu--rich fh-colmenu__menu";
+  menu.className = "fh-menu fh-menu--rich fh-menu--display fh-colmenu__menu";
   menu.id = `fh-colmenu-${++seq}`;
   menu.setAttribute("popover", "auto");
   menu.setAttribute("role", "menu");
@@ -93,7 +95,8 @@ export function bindColumnMenu(root, cfg) {
     const opts = cfg.options?.(key) ?? {};
     const name = field.label ?? field.key;
     menu.setAttribute("aria-label", `${name}, display`);
-    menu.innerHTML = `<p class="fh-menu__label">${esc(name)} · display</p>${list.map((v, i) => `<button class="fh-menu__item" type="button" role="menuitemradio" tabindex="-1" aria-checked="${v.variant === cur}" data-variant="${esc(v.variant)}" style="--_w: var(--fh-walk-${WALK[i % WALK.length]})"><span class="fh-menu__tile"><i class="fh-icon fh-icon--${ICON[v.variant] ?? "eye"}" aria-hidden="true"></i></span><span><span class="fh-roll">${esc(v.label)}</span>${v.default ? `<small class="fh-menu__suffix">Default</small>` : ""}</span><span class="fh-menu__line" inert>${renderValue(field, sample, cfg.context, { ...opts, variant: v.variant })}</span></button>`).join("")}<hr><button class="fh-menu__item" type="button" role="menuitem" tabindex="-1" data-variant="" style="--_w: var(--fh-walk-8)"${cfg.current(key) == null ? ' aria-disabled="true"' : ""}><span class="fh-menu__tile"><i class="fh-icon fh-icon--rotate-ccw" aria-hidden="true"></i></span><span class="fh-roll">Reset to default</span></button>`;
+    // DRP-4.2 Display menu: a head, the choices as preview tiles, one rail of actions (Rascode, 2026-11-18).
+    menu.innerHTML = `<header class="fh-menu__head"><span class="fh-menu__title">${esc(name)}</span><span class="fh-menu__label">Display as</span><small class="fh-menu__hint">${list.length} options · saved in this browser</small></header><div class="fh-menu__grid">${list.map((v, i) => `<button class="fh-menu__item" type="button" role="menuitemradio" tabindex="-1" aria-checked="${v.variant === cur}" data-variant="${esc(v.variant)}" style="--_w: var(--fh-walk-${WALK[i % WALK.length]})"><span class="fh-menu__tile"><i class="fh-icon fh-icon--${ICON[v.variant] ?? "eye"}" aria-hidden="true"></i></span><span class="fh-menu__line" inert>${renderValue(field, sample, cfg.context, { ...opts, variant: v.variant })}</span><span class="fh-menu__name">${esc(v.label)}</span>${v.default ? `<small class="fh-menu__note">Default</small>` : ""}</button>`).join("")}</div><div class="fh-menu__rail">${(cfg.actions?.(key) ?? []).map((a) => `<button type="button" role="menuitem" tabindex="-1" data-action="${esc(a.id)}"><i class="fh-icon fh-icon--${esc(a.icon ?? "dot")}" aria-hidden="true"></i>${esc(a.label)}</button>`).join("")}<button type="button" role="menuitem" tabindex="-1" data-variant=""${cfg.current(key) == null ? ' aria-disabled="true"' : ""}><i class="fh-icon fh-icon--rotate-ccw" aria-hidden="true"></i>Reset to default</button></div>`;
   };
 
   const open = (b, { focus = true } = {}) => {
@@ -153,6 +156,13 @@ export function bindColumnMenu(root, cfg) {
     later(() => close(), HOVER_CLOSE);
   });
   menu.addEventListener("click", (e) => {
+    const act = e.target.closest("[data-action]");
+    if (act && button) {
+      const key = button.dataset.fhColmenu;
+      close({ focus: true });
+      cfg.act?.(key, act.dataset.action);
+      return;
+    }
     const item = e.target.closest("[data-variant]");
     if (!item || !button || item.getAttribute("aria-disabled") === "true") return;
     const key = button.dataset.fhColmenu;

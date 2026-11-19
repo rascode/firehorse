@@ -110,6 +110,14 @@
       "development": "./src/js/datatable.js",
       "default": "./dist/datatable.js"
     },
+    "./table-surface": {
+      "development": "./src/js/table-surface.js",
+      "default": "./dist/table-surface.js"
+    },
+    "./table-surface.js": {
+      "development": "./src/js/table-surface.js",
+      "default": "./dist/table-surface.js"
+    },
     "./audio": {
       "development": "./src/js/audio.js",
       "default": "./dist/audio.js"

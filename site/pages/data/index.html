@@ -12,6 +12,7 @@
     "keyfield.js",
     "table.js",
     "record-table.js",
+    "table-surface-demo.js",
     "/records.js"
   ],
   "styles": [
@@ -176,7 +177,7 @@ table.addEventListener(<span class="v">"fh:row-open"</span>, (e) =&gt; drawer.sh
     <section id="tables" class="fh-section fh-section--ruled site-anchor" data-tone="sky" data-fh-label="Table" aria-label="Table">
       <div class="fh-stack fh-stack--xl">
 
-        <div class="site-demo site-anchor" id="c-table" data-fh-id="TBL" data-fh-groups="Table|Caption head|Record table|Row spacing">
+        <div class="site-demo site-anchor" id="c-table" data-fh-id="TBL" data-fh-groups="Table|Caption head|Record table|Row spacing|Table surface">
           <div class="site-demo__head"><h3>Table</h3><p>Static markup, or <code>table.js</code> from the same fields and rows the datatable takes (fields mode, no toolbar): every cell a Values part, each header naming its field and each cell its raw value, so any viewer can re-display a column from its <b>Display as</b> button. With <code>fh-table--reflow</code>, rows turn into labelled cards when the slot is under 36rem. <code>fh-table__head</code> in the caption is a title with a count chip.</p></div>
           <div class="site-demo__stage" data-demo>
 <div class="fh-stack fh-stack--lg">
@@ -218,6 +219,22 @@ table.addEventListener(<span class="v">"fh:row-open"</span>, (e) =&gt; drawer.sh
   <label><input type="radio" name="rt-rows" value="lg" data-fh-rows-select> L</label>
   <label><input type="radio" name="rt-rows" value="xl" data-fh-rows-select> XL</label>
 </fieldset>
+</div>
+          </div>
+        </div>
+
+
+        <div class="site-demo site-anchor" id="c-table-surface" data-fh-id="TBL-5">
+          <div class="site-demo__head"><h3>Table surface</h3><p>One surface, many levels, the same fields and rows. <code>table-surface.js</code> draws data, grid, simple, compact, list, card and sidecar from what the datatable takes, and the viewer switches level on the fly from the level switcher. Table options (Display menu) set the background from clear to solid, where the filters sit (band, in the head, off), rules, row spacing, header and editing. The filter band's parts resize from their separators; a column drags to a new place; the pin handle pins columns after the primary field, which stays locked left (set any column as primary from its display menu); double-click the title to rename it, click a cell to edit it. Everything is kept in this browser and announced as <code>fh:title-change</code>, <code>fh:change</code>, <code>fh:level-change</code>, <code>fh:options-change</code>, <code>fh:columns-change</code> and <code>fh:filters-change</code> for the app to save. Built from parts: every value is a Values part, every menu the Display menu.</p></div>
+          <div class="site-demo__stage" data-demo>
+<div class="fh-stack fh-stack--lg">
+<section class="fh-tbl" data-fh-surface-demo="data" data-level="data" aria-label="Client pipeline, Data level" data-fh-id="TBL-5.1" data-fh-name="Data"></section>
+<section class="fh-tbl" data-fh-surface-demo="grid" data-level="grid" aria-label="Client pipeline, Grid level" data-fh-id="TBL-5.2" data-fh-name="Grid"></section>
+<section class="fh-tbl" data-fh-surface-demo="simple" data-level="simple" aria-label="Client pipeline, Simple level" data-fh-id="TBL-5.3" data-fh-name="Simple"></section>
+<section class="fh-tbl" data-fh-surface-demo="compact" data-level="compact" aria-label="Client pipeline, Compact level" data-fh-id="TBL-5.4" data-fh-name="Compact"></section>
+<section class="fh-tbl" data-fh-surface-demo="list" data-level="list" aria-label="Client pipeline, List level" data-fh-id="TBL-5.5" data-fh-name="List"></section>
+<section class="fh-tbl" data-fh-surface-demo="card" data-level="card" aria-label="Client pipeline, Card level" data-fh-id="TBL-5.6" data-fh-name="Card"></section>
+<section class="fh-tbl" data-fh-surface-demo="sidecar" data-level="sidecar" aria-label="Client pipeline, Sidecar level" data-fh-id="TBL-5.7" data-fh-name="Sidecar"></section>
 </div>
           </div>
         </div>

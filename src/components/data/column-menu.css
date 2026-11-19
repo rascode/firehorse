@@ -3,7 +3,7 @@
  * components/data · layer fh.components · docs /data/datatable/, /data/table/
  *
  * Any viewer can re-display a column with the variants the data display contract allows for it
- * (decision 9). The menu is the Rich menu (DRP-4.1, the header's short menus); this file is the
+ * (decision 9). The menu is the Display menu (DRP-4.2, wide preview tiles); this file is the
  * trigger: a 1.5rem button at the end of a header cell or a record row's label, shown on hover and
  * on focus, and always on touch. The label of a column you can re-display rolls (TXL) like a header
  * nav link. Script: column-menu.js (the datatable, table.js and record-table.js wire it).
@@ -62,14 +62,10 @@
     }
   }
 
-  /* The menu: the Rich menu, a little wider for the previews. Previews are drawings, not controls. */
-  .fh-colmenu__menu {
-    --fh-menu-min: 16rem;
-    --fh-menu-max: min(28rem, 70dvh);
-  }
+  /* The menu: the Display menu (DRP-4.2, overlays/menu.css), wide preview tiles. Previews are drawings, not controls. */
 
   .fh-colmenu__menu .fh-menu__line { pointer-events: none; }
-  .fh-colmenu__menu .fh-menu__line > .fh-value { max-inline-size: 13rem; }
+  .fh-colmenu__menu .fh-menu__line > .fh-value { max-inline-size: 100%; }
   .fh-colmenu__menu .fh-menu__item[aria-disabled="true"] { opacity: 0.55; cursor: default; }
 
   @media (forced-colors: active) {

@@ -21,6 +21,8 @@
    * DRP-4.1 Rich menu: fh-menu--rich, the site header's short menus. Each item is a tinted tile, a title
    *   and a quiet line; the tiles walk the root's colours, one step per row (--_w: var(--fh-walk-N)).
    *   See DRP-4 below.
+   * DRP-4.2 Display menu: fh-menu--rich fh-menu--display, the wide menu of preview tiles for picking how a
+   *   value is shown (every table's column display menu). See DRP-4.2 below.
    * DRP-3.1 Context menu: the same menu, opened at the pointer (right-click, a long press on
    *   touch, Shift+F10 or the menu key) on any element that names it with data-fh-context.
    *   firehorse.js opens and places it, keeps it in the window, moves focus with the arrow keys
@@ -464,6 +466,141 @@
     &::after { grid-column: 3; grid-row: 1 / span 2; margin-inline-start: 0; background-color: var(--_t); }
     & > .fh-menu__tile { grid-row: 1 / span 2; }
     &[aria-checked="true"] > .fh-menu__tile { border-color: var(--_t); background-color: var(--_t); color: var(--fh-color-canvas); }
+  }
+
+  /* —— DRP-4.2 Display menu (Rascode, 2026-11-18: "A1, lock this in") ——————————————————
+   * The wide Rich menu for picking how a value is shown: every table's column display menu (DTB, TBL,
+   * the record table) and any "show as" pick. A head with the field name and "Display as", the choices as
+   * tiles in a grid (the live preview on top, the name and an optional mono note under it, the picked tile
+   * marked in the accent with a check), then one rail of actions along the bottom with short etched
+   * separators. Wide on purpose: about 40rem on a desktop, two columns of tiles on a phone. It sits on a
+   * solid ground, so the rows under it never show through.
+   *   <div popover class="fh-menu fh-menu--rich fh-menu--display" role="menu" aria-label="Stage, display">
+   *     <header class="fh-menu__head"><span class="fh-menu__title">Stage</span>
+   *       <span class="fh-menu__label">Display as</span><small class="fh-menu__hint">Saved in this browser</small></header>
+   *     <div class="fh-menu__grid">
+   *       <button class="fh-menu__item" type="button" role="menuitemradio" aria-checked="true">
+   *         <span class="fh-menu__line">…preview…</span><span class="fh-menu__name">Toned chip</span>
+   *         <small class="fh-menu__note">Default</small></button>
+   *     </div>
+   *     <div class="fh-menu__rail"><button type="button" role="menuitem">…Reset</button></div>
+   *   </div>
+   * Knobs: --fh-menu-display-width (40rem), --fh-menu-display-columns (3), --fh-menu-display-ground
+   * (the canvas). */
+  .fh-menu--display {
+    --_cols: var(--fh-menu-display-columns, 3);
+    inline-size: min(var(--fh-menu-display-width, 40rem), calc(100dvw - 2 * var(--fh-inset-card)));
+    min-inline-size: 0;
+    max-block-size: min(36rem, 80dvh);
+    padding: 0;
+    background-color: var(--fh-menu-display-ground, var(--fh-color-canvas));
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+
+    & > .fh-menu__head {
+      display: flex;
+      align-items: baseline;
+      gap: var(--fh-gap-grouped);
+      padding: var(--fh-inset-control) var(--fh-inset-card);
+      border-block-end: var(--fh-border-thin) var(--fh-card-border-style, dashed) var(--fh-color-etch);
+    }
+    & > .fh-menu__head .fh-menu__title { font-family: var(--fh-font-sans); text-transform: none; color: var(--fh-color-text); font-size: var(--fh-text-body); font-weight: var(--fh-weight-bold); letter-spacing: var(--fh-tracking-heading); }
+    & > .fh-menu__head .fh-menu__label { margin: 0; }
+    & .fh-menu__hint {
+      margin-inline-start: auto;
+      color: var(--fh-color-text-subtle);
+      font-family: var(--fh-font-mono);
+      font-size: var(--fh-text-label);
+      letter-spacing: var(--fh-tracking-wider);
+      text-transform: uppercase;
+    }
+
+    & > .fh-menu__grid {
+      display: grid;
+      grid-template-columns: repeat(var(--_cols), minmax(0, 1fr));
+      gap: var(--fh-gap-grouped);
+      padding: var(--fh-inset-control);
+    }
+
+    & .fh-menu__grid > .fh-menu__item {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--fh-gap-related);
+      padding: var(--fh-inset-control);
+      border: var(--fh-border-thin) var(--fh-card-border-style, dashed) var(--fh-color-etch);
+      border-radius: var(--fh-radius-md);
+
+      &::after { content: none; }
+      &:is(:hover, :focus-visible) { background-color: color-mix(in oklab, var(--fh-color-text) 4%, transparent); }
+      &[aria-checked="true"] {
+        border-color: var(--fh-color-accent);
+        background-color: color-mix(in oklab, var(--fh-color-accent) 7%, transparent);
+      }
+      &[aria-checked="true"]::before {
+        content: "";
+        position: absolute;
+        inset-block-start: var(--fh-inset-control);
+        inset-inline-end: var(--fh-inset-control);
+        inline-size: 0.875rem;
+        aspect-ratio: 1;
+        background-color: var(--fh-color-accent);
+        mask: var(--fh-icon-check) center / contain no-repeat;
+      }
+      & > .fh-menu__line { order: -1; min-block-size: 2.5rem; max-inline-size: 100%; }
+      & > .fh-menu__tile { display: none; }
+    }
+
+    & .fh-menu__name { font-size: var(--fh-text-small); font-weight: var(--fh-weight-medium); }
+    & .fh-menu__note {
+      grid-column: auto;
+      color: var(--fh-color-text-subtle);
+      font-family: var(--fh-font-mono);
+      font-size: var(--fh-text-label);
+      letter-spacing: var(--fh-tracking-wider);
+      text-transform: uppercase;
+    }
+
+    & > .fh-menu__rail {
+      display: flex;
+      align-items: stretch;
+      min-block-size: 2.75rem;
+      border-block-start: var(--fh-border-thin) var(--fh-card-border-style, dashed) var(--fh-color-etch);
+    }
+    & .fh-menu__rail > :is(button, a) {
+      position: relative;
+      display: inline-flex;
+      flex: 1;
+      align-items: center;
+      justify-content: center;
+      gap: var(--fh-gap-related);
+      padding: 0 var(--fh-inset-control);
+      border: 0;
+      background: none;
+      color: var(--fh-color-text-muted);
+      font: inherit;
+      font-size: var(--fh-text-caption);
+      cursor: var(--fh-cursor-action);
+
+      &:is(:hover, :focus-visible) { color: var(--fh-color-text); background-color: color-mix(in oklab, var(--fh-color-text) 4%, transparent); }
+      &:focus-visible { outline: var(--fh-focus-width) solid var(--fh-color-focus); outline-offset: -2px; }
+      &[aria-disabled="true"] { opacity: 0.5; cursor: default; }
+    }
+    & .fh-menu__rail > * + *::before {
+      content: "";
+      position: absolute;
+      inset-block: 30%;
+      inset-inline-start: 0;
+      border-inline-start: var(--fh-border-thin) var(--fh-card-border-style, dashed) var(--fh-color-etch);
+    }
+  }
+
+  @container (inline-size < 30rem) {
+    .fh-menu--display { --_cols: 2; }
+  }
+  @media (inline-size < 40rem) {
+    .fh-menu--display { --_cols: 2; }
   }
 
   @media (forced-colors: active) {

@@ -456,7 +456,7 @@ t("a branch and a path draw in mono with the full value as their title (VAL-11.1
   assert.deepEqual(["cell", "record", "card", "form"].map((c) => resolveValue(branch, c).variant), ["branch", "branch", "branch", "input-mono"]);
   assert.deepEqual(["cell", "record", "card", "form"].map((c) => resolveValue(path, c).variant), ["path", "path-copy", "path", "input-mono"]);
   assert.match(renderValue(branch, "relay/rs1", "cell"), /fh-value--branch fh-value--mono" data-fh="VAL-11\.14"><i class="fh-icon fh-icon--git-branch" aria-hidden="true"><\/i><span class="fh-value__name" title="relay\/rs1">relay\/rs1<\/span>/);
-  assert.match(renderValue(path, "namespaces/rascode/helm/web/scripts/claim.mts", "cell"), /data-fh="VAL-11\.15"><span class="fh-value__name" title="apps\/helm\/scripts\/claim\.mts">…\/scripts\/claim\.mts<\/span>/);
+  assert.match(renderValue(path, "namespaces/rascode/helm/web/scripts/claim.mts", "cell"), /data-fh="VAL-11\.15"><span class="fh-value__name" title="namespaces\/rascode\/helm\/web\/scripts\/claim\.mts">…\/scripts\/claim\.mts<\/span>/);
   assert.match(renderValue(path, "README.md", "cell"), /title="README\.md">README\.md</, "a short path is shown whole");
   assert.match(renderValue(path, "a/b/c.md", "record"), /data-fh="VAL-11\.16">.*…\/b\/c\.md<\/span><button class="fh-value__action" type="button" aria-label="Copy Path"/);
   assert.equal(textOf(path, "a/b/c.md"), "a/b/c.md", "the text form is the full path");
