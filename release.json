@@ -1101,8 +1101,28 @@
       "category": "overlays",
       "status": "live",
       "tier": "free",
+      "versions": {}
+    },
+    {
+      "id": "IND",
+      "name": "Indicator",
+      "category": "overlays",
+      "status": "live",
+      "tier": "free",
       "versions": {
-        "FBK-1.1": 1
+        "IND-1.1": 1,
+        "IND-1.2": 1,
+        "IND-2.1": 1,
+        "IND-2.2": 1,
+        "IND-2.3": 1,
+        "IND-3.1": 1,
+        "IND-3.2": 1,
+        "IND-3.3": 1,
+        "IND-4.1": 1,
+        "IND-4.2": 1,
+        "IND-4.3": 1,
+        "IND-5.1": 1,
+        "IND-5.2": 1
       }
     },
     {

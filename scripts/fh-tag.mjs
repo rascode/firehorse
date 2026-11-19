@@ -109,6 +109,8 @@ function tagOne(node, id, owners) {
   const tagged = [];
   for (const d of walk(scope)) {
     if (!blocksOf(d).some(ok)) continue;
+    // An element its author already marked as another family's keeps that mark.
+    const own = d.getAttribute("data-fh"); if (own && own.split("-")[0] !== fam) continue;
     let inner = false; for (let p = d.parentNode; p && p !== scope; p = p.parentNode) if (tagged.includes(p)) inner = true;
     if (!inner) { d.setAttribute("data-fh", id); tagged.push(d); }
   }

@@ -1,5 +1,5 @@
 /*
- * Firehorse — Skeleton (FBK)
+ * Firehorse — Skeleton (IND-2)
  * components/feedback · layer fh.components · docs /components/overlays/#FBK
  */
 
@@ -8,8 +8,8 @@
    *   <div class="fh-skeleton" style="--fh-lines: 3"></div>
    *   <span class="fh-skeleton fh-skeleton--block" style="block-size: 8rem"></span> */
   .fh-skeleton {
-    --_line: 0.9em;
-    --_gap: 0.6em;
+    --_line: calc(var(--fh-size-icon, 1rem) * 0.75);
+    --_gap: calc(var(--fh-size-icon, 1rem) * 0.5);
 
     display: block;
     block-size: calc(var(--fh-lines, 1) * (var(--_line) + var(--_gap)) - var(--_gap));
@@ -27,7 +27,7 @@
 
   .fh-skeleton--block {
     block-size: auto;
-    min-block-size: 2.5rem;
+    min-block-size: calc(var(--fh-size-icon, 1rem) * 2.5);
     mask: none;
     background:
       linear-gradient(90deg, transparent 0 30%, color-mix(in oklab, var(--fh-color-text) 6%, transparent) 50%, transparent 70%)
@@ -36,7 +36,7 @@
   }
 
   .fh-skeleton--circle {
-    inline-size: var(--fh-skeleton-size, 2.5rem);
+    inline-size: var(--fh-skeleton-size, calc(var(--fh-size-icon, 1rem) * 2));
     block-size: auto;
     aspect-ratio: 1;
     border-radius: var(--fh-radius-round);

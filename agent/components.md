@@ -1822,7 +1822,7 @@ Rows with a visual, text and a trailing slot. A dashed timeline for activity.
 <a class="fh-row" href="#c-list-row" data-tone="sky" data-fh="LST-1.3">
   <span class="fh-cube fh-cube--icon" data-fh="CUB" data-fh-slot="media"><i class="fh-icon fh-icon--target" aria-hidden="true"></i></span>
   <div class="fh-row__text"><p class="fh-row__title" data-fh-slot="title">Ship FirehorseKit</p><p class="fh-row__sub" data-fh-slot="sub">46 days left</p></div>
-  <div class="fh-row__end"><span class="fh-row__bar"><b>58%</b><progress class="fh-progress" value="58" max="100" data-fh="FBK" data-fh-slot="end">58%</progress></span></div>
+  <div class="fh-row__end"><span class="fh-row__bar"><b>58%</b><progress class="fh-progress" value="58" max="100" data-fh="IND" data-fh-slot="end">58%</progress></span></div>
 </a>
 
 <!-- LST-1.4 · List row › Rows -->
@@ -1840,7 +1840,7 @@ Rows with a visual, text and a trailing slot. A dashed timeline for activity.
   <a class="fh-row" href="#c-list-row" data-tone="sky" data-fh="LST-1.3" data-fh-slot="items">
     <span class="fh-cube fh-cube--icon" data-fh="CUB" data-fh-slot="media"><i class="fh-icon fh-icon--target" aria-hidden="true"></i></span>
     <div class="fh-row__text"><p class="fh-row__title" data-fh-slot="title">Ship FirehorseKit</p><p class="fh-row__sub" data-fh-slot="sub">46 days left</p></div>
-    <div class="fh-row__end"><span class="fh-row__bar"><b>58%</b><progress class="fh-progress" value="58" max="100" data-fh="FBK" data-fh-slot="end">58%</progress></span></div>
+    <div class="fh-row__end"><span class="fh-row__bar"><b>58%</b><progress class="fh-progress" value="58" max="100" data-fh="IND" data-fh-slot="end">58%</progress></span></div>
   </a>
 </div>
 ```
@@ -2335,13 +2335,80 @@ Native `<dialog>` and popovers, with enter and exit animations from `@starting-s
 </dialog>
 ```
 
+### IND · Indicator
+
+What shows that something is loading, filling or full: the spinner, the skeleton, the progress bar, the meter and the ring. With no tone an indicator is neutral, never the accent; `data-tone` colours it, and the meter colours itself by its value. On the icon rail (the ring on the avatar rail). Each row runs extra small to extra large.
+
+```html
+<!-- IND-1.1 · Spinner › Spinner -->
+<div class="fh-cluster" style="flex-wrap: nowrap; align-items: center"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><span class="fh-spinner" data-fh="IND-1.1" role="status" aria-label="Loading"></span></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><span class="fh-spinner" data-fh="IND-1.1" role="status" aria-label="Loading"></span></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><span class="fh-spinner" data-fh="IND-1.1" role="status" aria-label="Loading"></span></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><span class="fh-spinner" data-fh="IND-1.1" role="status" aria-label="Loading"></span></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><span class="fh-spinner" data-fh="IND-1.1" role="status" aria-label="Loading"></span></div></div>
+
+<!-- IND-1.2 · Spinner › Spinner, toned -->
+<div class="fh-cluster" style="flex-wrap: nowrap; align-items: center"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><span class="fh-spinner" data-fh="IND-1.2" data-tone="sky" role="status" aria-label="Loading"></span></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><span class="fh-spinner" data-fh="IND-1.2" data-tone="sky" role="status" aria-label="Loading"></span></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><span class="fh-spinner" data-fh="IND-1.2" data-tone="sky" role="status" aria-label="Loading"></span></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><span class="fh-spinner" data-fh="IND-1.2" data-tone="sky" role="status" aria-label="Loading"></span></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><span class="fh-spinner" data-fh="IND-1.2" data-tone="sky" role="status" aria-label="Loading"></span></div></div>
+
+<!-- IND-2.1 · Skeleton › Skeleton, lines -->
+<div class="fh-cluster" style="flex-wrap: nowrap; align-items: center"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><div class="fh-skeleton" data-fh="IND-2.1" style="--fh-lines: 3; inline-size: 100%" aria-hidden="true"></div></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><div class="fh-skeleton" data-fh="IND-2.1" style="--fh-lines: 3; inline-size: 100%" aria-hidden="true"></div></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><div class="fh-skeleton" data-fh="IND-2.1" style="--fh-lines: 3; inline-size: 100%" aria-hidden="true"></div></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><div class="fh-skeleton" data-fh="IND-2.1" style="--fh-lines: 3; inline-size: 100%" aria-hidden="true"></div></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><div class="fh-skeleton" data-fh="IND-2.1" style="--fh-lines: 3; inline-size: 100%" aria-hidden="true"></div></div></div>
+
+<!-- IND-2.2 · Skeleton › Skeleton, block -->
+<div class="fh-cluster" style="flex-wrap: nowrap; align-items: center"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><span class="fh-skeleton fh-skeleton--block" data-fh="IND-2.2" style="inline-size: 100%" aria-hidden="true"></span></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><span class="fh-skeleton fh-skeleton--block" data-fh="IND-2.2" style="inline-size: 100%" aria-hidden="true"></span></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><span class="fh-skeleton fh-skeleton--block" data-fh="IND-2.2" style="inline-size: 100%" aria-hidden="true"></span></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><span class="fh-skeleton fh-skeleton--block" data-fh="IND-2.2" style="inline-size: 100%" aria-hidden="true"></span></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><span class="fh-skeleton fh-skeleton--block" data-fh="IND-2.2" style="inline-size: 100%" aria-hidden="true"></span></div></div>
+
+<!-- IND-2.3 · Skeleton › Skeleton, circle -->
+<div class="fh-cluster" style="flex-wrap: nowrap; align-items: center"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><span class="fh-skeleton fh-skeleton--circle" data-fh="IND-2.3" aria-hidden="true"></span></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><span class="fh-skeleton fh-skeleton--circle" data-fh="IND-2.3" aria-hidden="true"></span></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><span class="fh-skeleton fh-skeleton--circle" data-fh="IND-2.3" aria-hidden="true"></span></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><span class="fh-skeleton fh-skeleton--circle" data-fh="IND-2.3" aria-hidden="true"></span></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><span class="fh-skeleton fh-skeleton--circle" data-fh="IND-2.3" aria-hidden="true"></span></div></div>
+
+<!-- IND-3.1 · Progress › Progress -->
+<div class="fh-cluster" style="flex-wrap: nowrap; align-items: center"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><progress class="fh-progress" data-fh="IND-3.1" value="64" max="100">64%</progress></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><progress class="fh-progress" data-fh="IND-3.1" value="64" max="100">64%</progress></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><progress class="fh-progress" data-fh="IND-3.1" value="64" max="100">64%</progress></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><progress class="fh-progress" data-fh="IND-3.1" value="64" max="100">64%</progress></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><progress class="fh-progress" data-fh="IND-3.1" value="64" max="100">64%</progress></div></div>
+
+<!-- IND-3.2 · Progress › Progress, toned -->
+<div class="fh-cluster" style="flex-wrap: nowrap; align-items: center"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><progress class="fh-progress" data-fh="IND-3.2" data-tone="lime" value="64" max="100">64%</progress></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><progress class="fh-progress" data-fh="IND-3.2" data-tone="lime" value="64" max="100">64%</progress></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><progress class="fh-progress" data-fh="IND-3.2" data-tone="lime" value="64" max="100">64%</progress></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><progress class="fh-progress" data-fh="IND-3.2" data-tone="lime" value="64" max="100">64%</progress></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><progress class="fh-progress" data-fh="IND-3.2" data-tone="lime" value="64" max="100">64%</progress></div></div>
+
+<!-- IND-3.3 · Progress › Progress, indeterminate -->
+<div class="fh-cluster" style="flex-wrap: nowrap; align-items: center"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><progress class="fh-progress" data-fh="IND-3.3" data-tone="sky">Loading</progress></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><progress class="fh-progress" data-fh="IND-3.3" data-tone="sky">Loading</progress></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><progress class="fh-progress" data-fh="IND-3.3" data-tone="sky">Loading</progress></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><progress class="fh-progress" data-fh="IND-3.3" data-tone="sky">Loading</progress></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><progress class="fh-progress" data-fh="IND-3.3" data-tone="sky">Loading</progress></div></div>
+
+<!-- IND-4.1 · Meter › Meter, good -->
+<div class="fh-cluster" style="flex-wrap: nowrap; align-items: center"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><meter class="fh-meter" data-fh="IND-4.1" min="0" max="100" low="70" high="90" optimum="10" value="40">40</meter></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><meter class="fh-meter" data-fh="IND-4.1" min="0" max="100" low="70" high="90" optimum="10" value="40">40</meter></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><meter class="fh-meter" data-fh="IND-4.1" min="0" max="100" low="70" high="90" optimum="10" value="40">40</meter></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><meter class="fh-meter" data-fh="IND-4.1" min="0" max="100" low="70" high="90" optimum="10" value="40">40</meter></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><meter class="fh-meter" data-fh="IND-4.1" min="0" max="100" low="70" high="90" optimum="10" value="40">40</meter></div></div>
+
+<!-- IND-4.2 · Meter › Meter, high -->
+<div class="fh-cluster" style="flex-wrap: nowrap; align-items: center"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><meter class="fh-meter" data-fh="IND-4.2" min="0" max="100" low="70" high="90" optimum="10" value="80">80</meter></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><meter class="fh-meter" data-fh="IND-4.2" min="0" max="100" low="70" high="90" optimum="10" value="80">80</meter></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><meter class="fh-meter" data-fh="IND-4.2" min="0" max="100" low="70" high="90" optimum="10" value="80">80</meter></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><meter class="fh-meter" data-fh="IND-4.2" min="0" max="100" low="70" high="90" optimum="10" value="80">80</meter></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><meter class="fh-meter" data-fh="IND-4.2" min="0" max="100" low="70" high="90" optimum="10" value="80">80</meter></div></div>
+
+<!-- IND-4.3 · Meter › Meter, over -->
+<div class="fh-cluster" style="flex-wrap: nowrap; align-items: center"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><meter class="fh-meter" data-fh="IND-4.3" min="0" max="100" low="70" high="90" optimum="10" value="96">96</meter></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><meter class="fh-meter" data-fh="IND-4.3" min="0" max="100" low="70" high="90" optimum="10" value="96">96</meter></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><meter class="fh-meter" data-fh="IND-4.3" min="0" max="100" low="70" high="90" optimum="10" value="96">96</meter></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><meter class="fh-meter" data-fh="IND-4.3" min="0" max="100" low="70" high="90" optimum="10" value="96">96</meter></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><meter class="fh-meter" data-fh="IND-4.3" min="0" max="100" low="70" high="90" optimum="10" value="96">96</meter></div></div>
+
+<!-- IND-5.1 · Ring › Ring -->
+<div class="fh-cluster" style="flex-wrap: nowrap; align-items: center"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><div class="fh-ring" data-fh="IND-5.1" style="--fh-value: 72" role="img" aria-label="72 percent">72</div></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><div class="fh-ring" data-fh="IND-5.1" style="--fh-value: 72" role="img" aria-label="72 percent">72</div></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><div class="fh-ring" data-fh="IND-5.1" style="--fh-value: 72" role="img" aria-label="72 percent">72</div></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><div class="fh-ring" data-fh="IND-5.1" style="--fh-value: 72" role="img" aria-label="72 percent">72</div></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><div class="fh-ring" data-fh="IND-5.1" style="--fh-value: 72" role="img" aria-label="72 percent">72</div></div></div>
+
+<!-- IND-5.2 · Ring › Ring, toned -->
+<div class="fh-cluster" style="flex-wrap: nowrap; align-items: center"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><div class="fh-ring" data-fh="IND-5.2" data-tone="teal" style="--fh-value: 38" role="img" aria-label="38 percent">38</div></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><div class="fh-ring" data-fh="IND-5.2" data-tone="teal" style="--fh-value: 38" role="img" aria-label="38 percent">38</div></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><div class="fh-ring" data-fh="IND-5.2" data-tone="teal" style="--fh-value: 38" role="img" aria-label="38 percent">38</div></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><div class="fh-ring" data-fh="IND-5.2" data-tone="teal" style="--fh-value: 38" role="img" aria-label="38 percent">38</div></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><div class="fh-ring" data-fh="IND-5.2" data-tone="teal" style="--fh-value: 38" role="img" aria-label="38 percent">38</div></div></div>
+```
+
 ### FBK · Feedback
 
 Alerts, progress, meters, rings, spinners, skeletons, empty states and tooltips.
 
 ```html
-<!-- FBK-1.1 · Feedback › Skeleton block -->
-<span class="fh-skeleton fh-skeleton--block" style="block-size: 6rem; inline-size: 100%" aria-hidden="true" data-fh="FBK-1.1"></span>
+<div class="fh-grid" data-cols="2" style="--fh-grid-min: 18rem; --fh-gap: var(--fh-space-8)">
+  <div class="fh-stack">
+    <div class="fh-alert" data-tone="sky" role="status" data-fh="FBK"><p class="fh-alert__title">Your agent goes live Monday</p><p>We'll text you when Wes answers his first lead.</p></div>
+    <div class="fh-alert" data-tone="live" role="status" data-fh="FBK"><p class="fh-alert__title">Payment received</p><p>Invoice RC-0142 is paid in full.</p></div>
+    <div class="fh-alert" data-tone="amber" role="status" data-fh="FBK"><p class="fh-alert__title">Trial ends in 2 days</p><p>Add a card to keep Maya on shift.</p><div class="fh-alert__actions"><a class="fh-button" href="#c-feedback" data-fh="BTN">Add card</a></div></div>
+    <div class="fh-alert" data-tone="danger" role="alert" data-fh="FBK"><p class="fh-alert__title">Messenger disconnected</p><p>Reconnect your Facebook page to resume replies.</p><button class="fh-close" type="button" aria-label="Dismiss"></button></div>
+  </div>
+  <div class="fh-stack fh-stack--lg">
+    <div class="fh-progress-field" data-tone="lime" data-fh="IND"><span>Scope complete</span><span class="fh-progress-field__value">64%</span><progress class="fh-progress" value="64" max="100" data-fh="IND">64%</progress></div>
+    <div class="fh-progress-field" data-tone="sky" data-fh="IND"><span>Uploading</span><span class="fh-progress-field__value">…</span><progress class="fh-progress" data-fh="IND"></progress></div>
+    <div class="fh-progress-field" data-fh="IND"><span>Message quota</span><span class="fh-progress-field__value">820 / 1,000</span><meter class="fh-meter" min="0" max="1000" low="700" high="900" optimum="200" value="820" data-fh="IND"></meter></div>
+    <div class="fh-cluster" style="--fh-gap: var(--fh-space-7)">
+      <div class="fh-ring" data-tone="teal" style="--fh-value: 72" role="img" aria-label="72 percent" data-fh="MET-4.2">72%</div>
+      <div class="fh-ring" data-tone="fuchsia" style="--fh-value: 38; --fh-ring-size: 3.5rem" role="img" aria-label="38 percent" data-fh="MET-4.2">38</div>
+      <span class="fh-spinner" aria-label="Loading" role="status" data-fh="IND"></span>
+      <button class="fh-button fh-button--icon fh-button--etched" type="button" aria-label="Copy" data-tooltip="Copy link" data-fh="BTN-2.1">⧉</button>
+    </div>
+    <div class="fh-cluster" style="--fh-align: flex-start; --fh-gap: var(--fh-space-5)">
+      <span class="fh-skeleton fh-skeleton--circle" data-fh="IND"></span>
+      <div class="fh-skeleton" style="--fh-lines: 3; flex: 1" data-fh="IND"></div>
+    </div>
+    <span class="fh-skeleton fh-skeleton--block" style="block-size: 6rem; inline-size: 100%" aria-hidden="true" data-fh="IND"></span>
+  </div>
+</div>
 ```
 
 ### EMP · Empty state & banner
@@ -3081,7 +3148,7 @@ Drawn from data by `metrics.js`: the figure, its delta, a ratio and the people c
   <p class="fh-metric__label"><span class="fh-cube fh-cube--icon" data-fh="CUB" data-fh-slot="media"><i class="fh-icon fh-icon--credit-card" aria-hidden="true"></i></span>Stripe</p>
   <p class="fh-metric__sub" data-fh-slot="sub">Next: bank account</p>
   <p class="fh-metric__value"><span class="fh-value fh-value--text fh-value--tabular" data-fh="VAL-5.1" data-fh-slot="value">82%</span></p>
-  <span class="fh-value fh-value--bar" data-tone="lime" data-fh="VAL-5.2" data-fh-slot="value"><progress class="fh-progress" value="82" max="100" data-fh="FBK">82%</progress><b>82%</b></span>
+  <span class="fh-value fh-value--bar" data-tone="lime" data-fh="VAL-5.2" data-fh-slot="value"><progress class="fh-progress" value="82" max="100" data-fh="IND">82%</progress><b>82%</b></span>
 </article>
 
 <!-- MET-1.3 · Metric tile › Needed -->
@@ -3103,7 +3170,7 @@ Drawn from data by `metrics.js`: the figure, its delta, a ratio and the people c
   <p class="fh-metric__label"><span class="fh-cube fh-cube--icon" data-fh="CUB" data-fh-slot="media"><i class="fh-icon fh-icon--shield-check" aria-hidden="true"></i></span>Payment readiness</p>
   <p class="fh-metric__sub" data-fh-slot="sub">What Stripe still needs before payouts</p>
   <p class="fh-metric__value"><span class="fh-value fh-value--text fh-value--tabular" data-fh="VAL-5.1" data-fh-slot="value">27%</span></p>
-  <span class="fh-value fh-value--bar" data-tone="fuchsia" data-fh="VAL-5.2" data-fh-slot="value"><progress class="fh-progress" value="27" max="100" data-fh="FBK">27%</progress><b>27%</b></span>
+  <span class="fh-value fh-value--bar" data-tone="fuchsia" data-fh="VAL-5.2" data-fh-slot="value"><progress class="fh-progress" value="27" max="100" data-fh="IND">27%</progress><b>27%</b></span>
 </article>
 
 <!-- MET-1.6 · Metric tile › People -->
@@ -3160,7 +3227,7 @@ Drawn from data by `metrics.js`: the figure, its delta, a ratio and the people c
   <p class="fh-metric__label"><span class="fh-cube fh-cube--icon" data-fh="CUB" data-fh-slot="media"><i class="fh-icon fh-icon--credit-card" aria-hidden="true"></i></span>Stripe</p>
   <p class="fh-metric__sub" data-fh-slot="sub">Next: confirm the payout bank account</p>
   <p class="fh-metric__value"><span class="fh-value fh-value--text fh-value--tabular" data-fh="VAL-5.1" data-fh-slot="value">82%</span></p>
-  <span class="fh-value fh-value--bar" data-tone="lime" data-fh="VAL-5.2" data-fh-slot="value"><progress class="fh-progress" value="82" max="100" data-fh="FBK">82%</progress><b>82%</b></span>
+  <span class="fh-value fh-value--bar" data-tone="lime" data-fh="VAL-5.2" data-fh-slot="value"><progress class="fh-progress" value="82" max="100" data-fh="IND">82%</progress><b>82%</b></span>
   <p class="fh-metric__source" data-fh-slot="source">9 of 11 facts</p>
 </article>
 
@@ -3193,7 +3260,7 @@ Drawn from data by `metrics.js`: the figure, its delta, a ratio and the people c
   <p class="fh-metric__label"><span class="fh-cube fh-cube--icon" data-fh="CUB" data-fh-slot="media"><i class="fh-icon fh-icon--globe" aria-hidden="true"></i></span>Google profile</p>
   <p class="fh-metric__sub" data-fh-slot="sub">Next: opening hours for each location</p>
   <p class="fh-metric__value"><span class="fh-value fh-value--text fh-value--tabular" data-fh="VAL-5.1" data-fh-slot="value">45%</span></p>
-  <span class="fh-value fh-value--bar" data-tone="orange" data-fh="VAL-5.2" data-fh-slot="value"><progress class="fh-progress" value="45" max="100" data-fh="FBK">45%</progress><b>45%</b></span>
+  <span class="fh-value fh-value--bar" data-tone="orange" data-fh="VAL-5.2" data-fh-slot="value"><progress class="fh-progress" value="45" max="100" data-fh="IND">45%</progress><b>45%</b></span>
   <p class="fh-metric__source" data-fh-slot="source">5 of 11 facts</p>
 </article>
 
@@ -3217,7 +3284,7 @@ Drawn from data by `metrics.js`: the figure, its delta, a ratio and the people c
   <p class="fh-metric__label"><span class="fh-cube fh-cube--icon" data-fh="CUB" data-fh-slot="media"><i class="fh-icon fh-icon--gauge" aria-hidden="true"></i></span>Credit line</p>
   <p class="fh-metric__sub" data-fh-slot="sub">Drawn against $40,000 at Cedar Valley Bank</p>
   <div class="fh-metric__figure"><p class="fh-metric__value"><span class="fh-value fh-value--compact-delta fh-value--tabular fh-value--mono" data-fh="VAL-4.5" data-fh-slot="value"><data value="12500" title="$12,500.00 USD">$12.5K</data><span class="fh-metric__delta" data-trend="flat" aria-label="No change">$0</span></span></p></div>
-  <span class="fh-value fh-value--bar" data-tone="teal" data-fh="VAL-5.2" data-fh-slot="value"><progress class="fh-progress" value="31" max="100" data-fh="FBK">31%</progress><b>31%</b></span>
+  <span class="fh-value fh-value--bar" data-tone="teal" data-fh="VAL-5.2" data-fh-slot="value"><progress class="fh-progress" value="31" max="100" data-fh="IND">31%</progress><b>31%</b></span>
   <p class="fh-metric__source" data-fh-slot="source">31% drawn · 9.4% rate</p>
 </article>
 

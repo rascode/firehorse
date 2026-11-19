@@ -1,5 +1,5 @@
 /*
- * Firehorse — Meter (FBK)
+ * Firehorse — Meter (IND-4)
  * components/feedback · layer fh.components · docs /components/overlays/#FBK
  */
 
@@ -9,13 +9,13 @@
     appearance: none;
     display: block;
     inline-size: 100%;
-    block-size: 0.5rem;
+    block-size: calc(var(--fh-size-icon, 1rem) / 4);
     border: 0;
     border-radius: var(--fh-radius-pill);
     background: color-mix(in oklab, var(--fh-color-text) 10%, transparent);
 
     &::-webkit-meter-bar {
-      block-size: 0.5rem;
+      block-size: calc(var(--fh-size-icon, 1rem) / 4);
       border: 0;
       border-radius: var(--fh-radius-pill);
       background: color-mix(in oklab, var(--fh-color-text) 10%, transparent);

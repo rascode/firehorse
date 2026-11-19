@@ -703,9 +703,9 @@ Every part below shows read, edit and `--lg`, in that order (generated from the 
 
 ```html
 <div class="fh-stack">
-  <span class="fh-value fh-value--bar" data-tone="lime" data-fh="VAL-5.2"><progress class="fh-progress" value="69" max="100" data-fh="FBK">69%</progress><b>69%</b></span>
+  <span class="fh-value fh-value--bar" data-tone="lime" data-fh="VAL-5.2"><progress class="fh-progress" value="69" max="100" data-fh="IND">69%</progress><b>69%</b></span>
   <span class="fh-value fh-value--bar" data-mode="edit" data-tone="lime" data-fh="VAL-5.2"><input class="fh-range" type="range" min="0" max="100" value="69" aria-label="Progress" oninput="this.nextElementSibling.value = this.value + '%'" data-fh="UPL"><output>69%</output></span>
-  <span class="fh-value fh-value--bar fh-value--lg" data-tone="lime" data-fh="VAL-5.2"><progress class="fh-progress" value="69" max="100" data-fh="FBK">69%</progress><b>69%</b></span>
+  <span class="fh-value fh-value--bar fh-value--lg" data-tone="lime" data-fh="VAL-5.2"><progress class="fh-progress" value="69" max="100" data-fh="IND">69%</progress><b>69%</b></span>
 </div>
 ```
 

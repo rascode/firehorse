@@ -1,5 +1,5 @@
 /*
- * Firehorse — Ring (FBK)
+ * Firehorse — Ring (IND-5)
  * components/feedback · layer fh.components · docs /components/overlays/#FBK
  */
 
@@ -13,7 +13,7 @@
   }
 
   .fh-ring {
-    --_size: var(--fh-ring-size, 4.5rem);
+    --_size: var(--fh-ring-size, var(--fh-size-avatar, 2.25rem));
 
     position: relative;
     display: inline-grid;
@@ -23,9 +23,9 @@
     border-radius: var(--fh-radius-round);
     background:
       radial-gradient(closest-side, var(--fh-color-canvas) 78%, transparent 79%),
-      conic-gradient(var(--fh-tone-fill, var(--fh-tone)) calc(var(--fh-value, 0) * 1%), color-mix(in oklab, var(--fh-color-text) 10%, transparent) 0);
+      conic-gradient(var(--fh-tone-fill, var(--fh-tone, var(--fh-color-text))) calc(var(--fh-value, 0) * 1%), color-mix(in oklab, var(--fh-color-text) 10%, transparent) 0);
     font-family: var(--fh-font-mono);
-    font-size: calc(var(--_size) / 5);
+    font-size: calc(var(--_size) / 4);
     font-weight: var(--fh-weight-bold);
     font-variant-numeric: tabular-nums;
     color: var(--fh-color-text);

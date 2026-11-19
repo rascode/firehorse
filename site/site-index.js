@@ -37,6 +37,7 @@ function tagOne(node, id) {
   if (scope === node && blocksOf(node).some(ok)) { node.setAttribute("data-fh", id); return; }
   for (const d of scope.querySelectorAll("*")) {
     if (!blocksOf(d).some(ok)) continue;
+    const own = d.getAttribute("data-fh"); if (own && own.split("-")[0] !== fam) continue;
     let inner = false; for (let p = d.parentElement; p && p !== scope; p = p.parentElement) if (p.getAttribute("data-fh") === id) inner = true;
     if (!inner) d.setAttribute("data-fh", id);
   }

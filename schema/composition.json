@@ -1835,6 +1835,10 @@
         }
       ]
     },
+    "IND": {
+      "layer": "part",
+      "transparent": false
+    },
     "INV": {
       "layer": "composite",
       "transparent": false,
@@ -2094,7 +2098,8 @@
             "BTN",
             "CHO",
             "CHP",
-            "FBK"
+            "FBK",
+            "IND"
           ],
           "default": "BTN"
         },
@@ -2839,7 +2844,8 @@
           "cardinality": "many",
           "required": false,
           "accepts": [
-            "FBK"
+            "FBK",
+            "IND"
           ]
         },
         {
@@ -2865,6 +2871,7 @@
           "accepts": [
             "ACT",
             "FBK",
+            "IND",
             "TBL"
           ]
         }
@@ -5583,6 +5590,7 @@
           "context": "cell",
           "accepts": [
             "FBK",
+            "IND",
             "SCR"
           ],
           "default": "SCR"
@@ -5805,7 +5813,8 @@
           "cardinality": "many",
           "required": false,
           "accepts": [
-            "FBK"
+            "FBK",
+            "IND"
           ],
           "default": "FBK"
         }

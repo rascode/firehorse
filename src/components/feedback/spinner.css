@@ -1,5 +1,5 @@
 /*
- * Firehorse — Spinner (FBK)
+ * Firehorse — Spinner (IND-1)
  * components/feedback · layer fh.components · docs /components/overlays/#FBK
  */
 
@@ -7,7 +7,7 @@
   /* —— Spinner —— */
   .fh-spinner {
     display: inline-block;
-    inline-size: var(--fh-spinner-size, 1rem);
+    inline-size: var(--fh-spinner-size, var(--fh-size-icon, 1rem));
     aspect-ratio: 1;
     border: var(--fh-border-heavy) var(--fh-card-border-style, solid) color-mix(in oklab, currentColor 25%, transparent);
     border-block-start-color: currentColor;
