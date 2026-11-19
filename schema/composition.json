@@ -2951,6 +2951,10 @@
       "layer": "token",
       "transparent": false
     },
+    "RAL": {
+      "layer": "part",
+      "transparent": false
+    },
     "RDT": {
       "layer": "composite",
       "transparent": false

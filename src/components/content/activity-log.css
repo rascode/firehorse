@@ -118,13 +118,12 @@
 
     & > .fh-avatar > .fh-icon { inline-size: 55%; block-size: 55%; }
 
-    /* Rail: from under the avatar to the next one. */
+    /* Rail (the Rail part draws it): from under the avatar to the next one. */
     &:not(:last-child)::before {
       content: "";
       position: absolute;
       inset-block: calc(var(--_av) + var(--fh-gap-bound)) var(--fh-gap-bound);
       inset-inline-start: calc(var(--_av) / 2 - 0.5px);
-      border-inline-start: var(--_rail);
     }
   }
 

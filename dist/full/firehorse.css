@@ -14768,6 +14768,8 @@
     & > li {
       grid-template-columns: var(--_when) minmax(0, 1fr);
       column-gap: calc(var(--fh-gap-grouped) * 2 + var(--fh-gap-grouped-wide));
+      --_x: calc(var(--_when) + var(--fh-gap-grouped) + var(--fh-inset-tight));
+      --_dot: var(--fh-node-dot, calc(var(--fh-node-size, var(--fh-size-inline, 1.75rem)) * .36));
       padding-block-end: var(--fh-inset-card);
       display: grid;
       position: relative;
@@ -14775,21 +14777,14 @@
       &:not(:last-child):before {
         content: "";
         inset-block: var(--fh-inset-tile) 0;
-        border-inline-start: var(--fh-border-thin) var(--fh-card-border-style, dashed) var(--fh-color-etch);
         position: absolute;
-        inset-inline-start: calc(var(--_when) + var(--fh-gap-grouped) + var(--fh-inset-tight));
+        inset-inline-start: var(--_x);
       }
 
       &:after {
-        content: "";
-        aspect-ratio: 1;
-        border-radius: var(--fh-radius-round);
-        background-color: var(--fh-tone-fill, var(--fh-tone));
-        inline-size: .6rem;
-        box-shadow: 0 0 0 3px var(--fh-color-canvas);
         position: absolute;
         inset-block-start: var(--fh-inset-tight);
-        inset-inline-start: calc(var(--_when) + var(--fh-gap-grouped) + var(--fh-inset-tight) - var(--fh-gap-bound));
+        inset-inline-start: calc(var(--_x) - var(--_dot) / 2);
       }
 
       & > time, & > .fh-timeline__when {
@@ -14890,6 +14885,65 @@
       forced-color-adjust: none;
       background-color: canvastext;
       border-color: canvastext;
+    }
+  }
+
+  .fh-rail {
+    inline-size: 0;
+    min-block-size: var(--fh-size-control, 2.25rem);
+    margin-block: var(--fh-rail-gap, var(--fh-size-gap, var(--fh-gap-bound)));
+    flex: auto;
+    place-self: stretch center;
+    margin-inline: auto;
+    display: block;
+  }
+
+  .fh-rail--across {
+    block-size: 0;
+    min-block-size: 0;
+    inline-size: auto;
+    min-inline-size: var(--fh-size-control, 2.25rem);
+    margin-block: auto;
+    margin-inline: var(--fh-rail-gap, var(--fh-size-gap, var(--fh-gap-bound)));
+    align-self: center;
+  }
+
+  .fh-rail, .fh-timeline > li:not(:last-child):before, .fh-activity-log__entry:not(:last-child):before, .fh-activity__item:not(:last-child):before, .fh-milestones__item:not(:last-child):after, .fh-phases__stop:not(:last-child):after {
+    --_w: var(--fh-rail-width, var(--fh-border-thin));
+    --_style: var(--fh-rail-style, var(--fh-card-border-style, dashed));
+    --_c: var(--fh-rail-color, var(--fh-color-etch));
+    border: 0;
+    border-inline-start: var(--_w) var(--_style) var(--_c);
+  }
+
+  .fh-rail--across, .fh-phases__stop:not(:last-child):after {
+    border-inline-start: 0;
+    border-block-start: var(--_w) var(--_style) var(--_c);
+  }
+
+  .fh-rail--solid {
+    --_style: var(--fh-rail-style, solid);
+  }
+
+  .fh-rail--dashed, .fh-milestones__item:not(:last-child):after, .fh-phases__stop:not(:last-child):after {
+    --_w: var(--fh-rail-width, var(--fh-border-heavy));
+    --_style: var(--fh-rail-style, dashed);
+  }
+
+  .fh-rail--done, .fh-milestones__item[data-state="done"]:not(:last-child):after, .fh-phases__stop[data-state="done"]:not(:last-child):after {
+    --_style: var(--fh-rail-style, solid);
+    --_c: var(--fh-rail-color, color-mix(in oklab, var(--fh-tone-fill, var(--fh-tone, var(--fh-color-text))) 55%, transparent));
+  }
+
+  .fh-rail--remaining {
+    --_style: var(--fh-rail-style, dotted);
+    --_w: var(--fh-rail-width, var(--fh-border-heavy));
+    --_c: var(--fh-rail-color, var(--fh-color-etch-soft));
+  }
+
+  @media (forced-colors: active) {
+    .fh-rail {
+      --_c: CanvasText;
     }
   }
 
@@ -15465,7 +15519,6 @@
     &:not(:last-child):before {
       content: "";
       inset-block: calc(var(--_av) + var(--fh-gap-bound)) var(--fh-gap-bound);
-      border-inline-start: var(--_rail);
       position: absolute;
       inset-inline-start: calc(var(--_av) / 2 - .5px);
     }

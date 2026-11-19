@@ -1,6 +1,8 @@
 /*
  * Firehorse — Timeline (LST)
  * components/content · layer fh.components · docs /components/content/#LST
+ * Its node is the Node part (NOD), its rail the Rail part (RAL), its time the Stamp part (STM): this file only
+ * places them.
  */
 
 @layer fh.components {
@@ -24,26 +26,21 @@
       column-gap: calc(var(--fh-gap-grouped) * 2 + var(--fh-gap-grouped-wide));
       padding-block-end: var(--fh-inset-card);
 
-      /* rail */
+      /* The rail (RAL) and the node (NOD) draw their own look; the timeline only places them. */
+      --_x: calc(var(--_when) + var(--fh-gap-grouped) + var(--fh-inset-tight));
+      --_dot: var(--fh-node-dot, calc(var(--fh-node-size, var(--fh-size-inline, 1.75rem)) * 0.36));
+
       &:not(:last-child)::before {
         content: "";
         position: absolute;
         inset-block: var(--fh-inset-tile) 0;
-        inset-inline-start: calc(var(--_when) + var(--fh-gap-grouped) + var(--fh-inset-tight));
-        border-inline-start: var(--fh-border-thin) var(--fh-card-border-style, dashed) var(--fh-color-etch);
+        inset-inline-start: var(--_x);
       }
 
-      /* node */
       &::after {
-        content: "";
         position: absolute;
         inset-block-start: var(--fh-inset-tight);
-        inset-inline-start: calc(var(--_when) + var(--fh-gap-grouped) + var(--fh-inset-tight) - var(--fh-gap-bound));
-        inline-size: 0.6rem;
-        aspect-ratio: 1;
-        border-radius: var(--fh-radius-round);
-        background-color: var(--fh-tone-fill, var(--fh-tone));
-        box-shadow: 0 0 0 3px var(--fh-color-canvas);
+        inset-inline-start: calc(var(--_x) - var(--_dot) / 2);
       }
 
       & > time,
