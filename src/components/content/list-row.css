@@ -17,7 +17,7 @@
    *     <div class="fh-row" data-tone="orange">
    *       <span class="fh-cube fh-cube--icon"><i class="fh-icon fh-icon--flame"></i></span>
    *       <div class="fh-row__text"><p class="fh-row__title">Push-ups</p><p class="fh-row__sub">50 of 100 reps</p></div>
-   *       <div class="fh-row__end"><button class="fh-button fh-button--sm">Log</button></div>
+   *       <div class="fh-row__end"><button class="fh-button">Log</button></div>
    *     </div>
    *   </div> */
   .fh-rows {

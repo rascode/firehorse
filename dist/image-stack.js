@@ -69,11 +69,11 @@ function buildViewer() {
   d.setAttribute("aria-label", "Image viewer");
   d.innerHTML =
     `<p class="fh-image-viewer__count" aria-live="polite"></p>` +
-    `<button type="button" class="fh-button fh-button--disc fh-image-viewer__close" aria-label="Close">${icon("x")}</button>` +
-    `<button type="button" class="fh-button fh-button--disc fh-image-viewer__prev" aria-label="Previous image">${icon("chevron-left")}</button>` +
+    `<button type="button" class="fh-button fh-button--icon fh-button--pill fh-image-viewer__close" aria-label="Close">${icon("x")}</button>` +
+    `<button type="button" class="fh-button fh-button--icon fh-button--pill fh-image-viewer__prev" aria-label="Previous image">${icon("chevron-left")}</button>` +
     `<figure class="fh-image-viewer__figure"><img class="fh-image-viewer__img" alt="">` +
     `<figcaption class="fh-image-viewer__caption"></figcaption></figure>` +
-    `<button type="button" class="fh-button fh-button--disc fh-image-viewer__next" aria-label="Next image">${icon("chevron-right")}</button>`;
+    `<button type="button" class="fh-button fh-button--icon fh-button--pill fh-image-viewer__next" aria-label="Next image">${icon("chevron-right")}</button>`;
   d.querySelector(".fh-image-viewer__close").addEventListener("click", () => d.close());
   d.querySelector(".fh-image-viewer__prev").addEventListener("click", () => show(state.index - 1));
   d.querySelector(".fh-image-viewer__next").addEventListener("click", () => show(state.index + 1));

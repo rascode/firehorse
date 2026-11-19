@@ -152,19 +152,19 @@
               <div class="fh-cluster">
                 <div class="fh-stack fh-stack--2xs">
                   <span class="fh-label">Button</span>
-                  <button class="fh-button fh-button--sm" type="button" data-fh-hit data-fh="BTN">Go</button>
+                  <button class="fh-button" type="button" data-fh-hit data-fh="BTN">Go</button>
                 </div>
                 <div class="fh-stack fh-stack--2xs">
                   <span class="fh-label">Icon</span>
-                  <button class="fh-button fh-button--icon fh-button--sm" type="button" aria-label="Add" data-fh-hit data-fh="BTN"><i class="fh-icon fh-icon--plus" aria-hidden="true"></i></button>
+                  <button class="fh-button fh-button--icon" type="button" aria-label="Add" data-fh-hit data-fh="BTN"><i class="fh-icon fh-icon--plus" aria-hidden="true"></i></button>
                 </div>
                 <div class="fh-stack fh-stack--2xs">
                   <span class="fh-label">Disc</span>
-                  <button class="fh-button fh-button--disc" type="button" aria-label="Typeface" data-fh-hit data-fh="BTN-4">T</button>
+                  <button class="fh-button fh-button--icon fh-button--pill" type="button" aria-label="Typeface" data-fh-hit data-fh="BTN-4">T</button>
                 </div>
                 <div class="fh-stack fh-stack--2xs">
                   <span class="fh-label">Link</span>
-                  <a class="fh-button fh-button--sm" href="#foundations" data-fh-hit data-fh="BTN">Link</a>
+                  <a class="fh-button" href="#foundations" data-fh-hit data-fh="BTN">Link</a>
                 </div>
                 <div class="fh-stack fh-stack--2xs">
                   <span class="fh-label">Chip</span>
@@ -257,7 +257,7 @@
           </div>
         </div>
         <div class="site-demo">
-          <div class="site-demo__head"><h3>Size and alias helpers</h3><p>New: <code>fh-stack--md</code> (the default gap, named), <code>fh-text-small</code>, <code>fh-text-micro</code>, <code>fh-font-mono</code>. Aliases, kept so pages that use them render the same; use the class on the right: <code>fh-button--primary</code> is plain <code>fh-button</code>, <code>fh-h</code> is <code>fh-heading</code>, <code>fh-h4</code> is <code>fh-subheading</code>, <code>fh-checkbox</code> is <code>fh-check</code>, <code>fh-table--hover</code> is plain <code>fh-table</code> (row hover is the default).</p></div>
+          <div class="site-demo__head"><h3>Size and alias helpers</h3><p>New: <code>fh-stack--md</code> (the default gap, named), <code>fh-text-small</code>, <code>fh-text-micro</code>, <code>fh-font-mono</code>. Aliases, kept so pages that use them render the same; use the class on the right: <code>fh-h</code> is <code>fh-heading</code>, <code>fh-h4</code> is <code>fh-subheading</code>, <code>fh-checkbox</code> is <code>fh-check</code>, <code>fh-table--hover</code> is plain <code>fh-table</code> (row hover is the default).</p></div>
           <div class="site-demo__stage" data-demo>
 <div class="fh-stack fh-stack--md" style="max-inline-size: var(--fh-measure-narrow)">
   <p class="fh-text-small" style="margin:0">Small text, <code class="fh-font-mono">fh-font-mono</code> inline.</p>
@@ -293,8 +293,8 @@
     <div class="site-motion__row">
       <p class="site-motion__roll" data-tone="sky"><span class="fh-rollover" id="motion-roll" data-fh="MTL"><span class="fh-rollover__item"><b>04</b>Data</span></span></p>
       <div class="fh-cluster" style="--fh-gap: var(--fh-space-2)">
-        <button class="fh-button fh-button--sm fh-button--secondary" type="button" data-roll="-1" data-fh="BTN-1.5">Back</button>
-        <button class="fh-button fh-button--sm fh-button--secondary" type="button" data-roll="1" data-fh="BTN-1.5">Forward</button>
+        <button class="fh-button fh-button--etched" type="button" data-roll="-1" data-fh="BTN-2.1">Back</button>
+        <button class="fh-button fh-button--etched" type="button" data-roll="1" data-fh="BTN-2.1">Forward</button>
       </div>
     </div>
     <p class="site-motion__note">Rolls up going forward, down going back. The floating bar's title uses it.</p></dd></div>
@@ -388,7 +388,7 @@
       <div class="fh-grid site-icon-uses" style="--fh-grid-min: 14rem; --fh-grid-max-cols: 4">
         <div class="site-demo"><div class="site-demo__stage fh-stack fh-stack--sm"><p class="fh-label">In chips</p><div class="fh-chips fh-chips--wrap"><span class="fh-chip fh-chip--tone" data-tone="sky"><i class="fh-icon fh-icon--bot" aria-hidden="true"></i>Agents</span><span class="fh-chip fh-chip--solid" data-tone="lime"><i class="fh-icon fh-icon--circle-check" aria-hidden="true"></i>Live</span><span class="fh-chip fh-chip--underline" data-tone="amber"><i class="fh-icon fh-icon--calendar" aria-hidden="true"></i>Today</span></div></div></div>
         <div class="site-demo"><div class="site-demo__stage fh-stack fh-stack--sm"><p class="fh-label">In headings</p><h3 class="fh-subheading site-icon-heading" data-tone="violet"><span class="fh-icon-tile"><i class="fh-icon fh-icon--workflow" aria-hidden="true"></i></span>Automation</h3><h4 class="site-icon-heading" data-tone="rose"><i class="fh-icon fh-icon--flame fh-icon--tone" aria-hidden="true"></i>Firehorse</h4></div></div>
-        <div class="site-demo"><div class="site-demo__stage fh-stack fh-stack--sm"><p class="fh-label">In buttons</p><div class="fh-cluster" style="--fh-gap: var(--fh-space-2)"><span class="fh-button fh-button--sm fh-button--plain"><i class="fh-icon fh-icon--download" aria-hidden="true"></i>Export</span><span class="fh-button fh-button--sm fh-button--secondary"><i class="fh-icon fh-icon--share-2" aria-hidden="true"></i>Share</span></div></div></div>
+        <div class="site-demo"><div class="site-demo__stage fh-stack fh-stack--sm"><p class="fh-label">In buttons</p><div class="fh-cluster" style="--fh-gap: var(--fh-space-2)"><span class="fh-button fh-button--plain"><i class="fh-icon fh-icon--download" aria-hidden="true"></i>Export</span><span class="fh-button fh-button--etched"><i class="fh-icon fh-icon--share-2" aria-hidden="true"></i>Share</span></div></div></div>
         <div class="site-demo"><div class="site-demo__stage fh-stack fh-stack--sm"><p class="fh-label">In tiles</p><div class="fh-cluster" style="--fh-gap: var(--fh-space-2)"><span class="fh-icon-tile" data-tone="sky"><i class="fh-icon fh-icon--database" aria-hidden="true"></i></span><span class="fh-icon-tile" data-tone="amber"><i class="fh-icon fh-icon--shopping-cart" aria-hidden="true"></i></span><span class="fh-icon-tile fh-icon-tile--solid" data-tone="fuchsia"><i class="fh-icon fh-icon--sparkles" aria-hidden="true"></i></span><span class="fh-icon-tile fh-icon-tile--solid" data-tone="teal"><i class="fh-icon fh-icon--accessibility" aria-hidden="true"></i></span></div></div></div>
       </div>
       <div class="site-icons-bar"><label class="fh-search"><span class="fh-sr-only">Search icons</span><input type="search" placeholder="Search 183 icons" data-icon-search></label>

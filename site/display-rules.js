@@ -150,7 +150,7 @@ function draw(row, variant, max, r, context) {
     case "code.json:code-block": return `<figure class="fh-code site-dr__block"><pre><code>{\n  "format": "ean13",\n  "checksum": true\n}</code></pre></figure>`;
     case "code.json:textarea-mono": return `<textarea class="fh-textarea site-dr__input site-dr__mono" rows="2" aria-label="Sample">{"format":"ean13"}</textarea>`;
     case "code:mono": return `<code>0xef11…6709</code>`;
-    case "code:copyable": return `<span class="site-dr__row"><code>0xef111265…6709</code><button class="fh-button fh-button--sm fh-button--ghost" type="button" aria-label="Copy">${icon("copy")}</button></span>`;
+    case "code:copyable": return `<span class="site-dr__row"><code>0xef111265…6709</code><button class="fh-button fh-button--ghost" type="button" aria-label="Copy">${icon("copy")}</button></span>`;
     case "code:input-mono": return input("0xef111265ee51e58e", "text", ' spellcheck="false"');
     case "text:line": return "Weekly review";
     case "text:input": return input("Weekly review");

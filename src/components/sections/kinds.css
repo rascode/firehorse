@@ -290,7 +290,7 @@
    *           <div class="fh-panel-section__slot" data-slot="field"></div>
    *         </fieldset>
    *         <div class="fh-panel-section__actions">
-   *           <button class="fh-button fh-button--sm" type="submit">Save</button>
+   *           <button class="fh-button" type="submit">Save</button>
    *           <span class="fh-status" data-tone="lime" role="status">Saved</span>
    *         </div>
    *       </form>

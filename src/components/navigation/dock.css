@@ -21,7 +21,7 @@
  *       <ul class="fh-cubes">
  *         <li><b class="fh-cube">$1,695</b> per month</li> …
  *       </ul>
- *       <div class="fh-dock__actions"><a class="fh-button fh-button--outline">Talk to Wes</a></div>
+ *       <div class="fh-dock__actions"><a class="fh-button fh-button--etched">Talk to Wes</a></div>
  *     </div>
  *     <span class="fh-dock__progress"></span>
  *   </div>
@@ -224,7 +224,7 @@
     }
 
     /* The outline CTA fills in, after the title has landed. */
-    & .fh-dock__actions .fh-button--outline {
+    & .fh-dock__actions .fh-button--etched {
       --_bg: var(--fh-color-primary);
       --_fg: var(--fh-color-on-primary);
       /* Depth comes from the theme's button style (data-fh-button), like every other CTA. */
@@ -250,7 +250,7 @@
       transition-delay: 0.1s, 0.1s, 0s;
     }
 
-    .fh-dock__actions .fh-button--outline {
+    .fh-dock__actions .fh-button--etched {
       --_bg: var(--fh-color-primary);
       --_fg: var(--fh-color-on-primary);
       /* Depth comes from the theme's button style (data-fh-button), like every other CTA. */
@@ -283,7 +283,7 @@
    * back to an inverted fill (canvas behind, text colour on top) so the
    * dock's action is the one primary on screen; it stays clickable.
    * (Needs data-active — set by the enhancer.) */
-  :root:has(.fh-dock[data-active="true"]) .fh-header__actions > .fh-button:not(.fh-button--secondary, .fh-button--ghost) {
+  :root:has(.fh-dock[data-active="true"]) .fh-header__actions > .fh-button:not(.fh-button--etched, .fh-button--ghost) {
     --fh-button-bg: var(--fh-color-canvas);
     --fh-button-fg: var(--fh-color-text);
     --fh-button-border: color-mix(in oklab, var(--fh-color-text) 35%, transparent);

@@ -145,7 +145,7 @@ for (const page of gridPages) {
   for (const f of fams) expect(previews.some((m) => m[2] === stageMode(f.markup)), `${page}: ${f.id} preview is not ${stageMode(f.markup)}`);
   expect(!/class="[^"]*site-specimen__(?:stage|preview)"/.test(main), `${page}: retired preview class`);
 }
-// Card previews (navigation): Drawer is open in the card only. Hamburger and Dropdown keep the closed
+// Card previews (navigation): Drawer is open in the card only. Dropdown keeps the closed
 // control and carry no state-label text. Family pages keep the original markup.
 // The stage is the card's own preview div. The old end marker was the next
 // <p class="fh-card__meta">, which the grid no longer writes (it writes
@@ -183,9 +183,6 @@ expect(/\sopen(?:[\s>]|$)/.test(drwTag) && /display:\s*block/.test(drwTag) && /o
 expect(stageText(drwStage).includes("Foundations"), "DRW card: open drawer has no links");
 const drawerPage = readFileSync(fileOf("/components/navigation/drawer/"), "utf8");
 expect(!/\bfh-drawer\b[^>]*\sopen[\s>]/.test(drawerPage), "DRW specimen page carries the card-only open attribute");
-const brgStage = cardStage(navCards, "BRG");
-expect(brgStage.includes("fh-burger") && !/fh-burger--open|aria-expanded="true"|<figcaption\b|data-state-label/.test(brgStage) && !stateLabelText.test(stageText(brgStage)), `BRG card: closed control still has a state label: ${stageText(brgStage) || brgStage.slice(0, 180)}`);
-expect(readFileSync(fileOf("/components/navigation/hamburger/"), "utf8").includes("<figcaption>Closed</figcaption>"), "BRG specimen page lost the Closed label");
 const drpStage = cardStage(navCards, "DRP");
 expect(drpStage.includes("fh-button") && !/\bfh-menu\b|<figcaption\b|data-state-label/.test(drpStage) && !stateLabelText.test(stageText(drpStage)) && stageText(drpStage).includes("View options"), `DRP card: closed control still has a state label: ${stageText(drpStage) || drpStage.slice(0, 180)}`);
 const grid = readFileSync(fileOf("/components/actions/"), "utf8");

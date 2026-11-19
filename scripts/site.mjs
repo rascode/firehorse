@@ -87,7 +87,7 @@ ${keyTypes.map((t, i) => `<div class="fh-keyfield" data-fh-keyfield data-kind="c
   </div>
   <form class="fh-keyfield__editor" hidden>
     <input class="fh-input" type="${esc(t.htmlInputType ?? "password")}" autocomplete="${esc(t.autocomplete ?? "off")}" spellcheck="false" aria-label="${esc(t.label)}">
-    <button class="fh-button fh-button--sm" type="submit">Save</button>
+    <button class="fh-button" type="submit">Save</button>
     <p class="fh-keyfield__hint">${esc(t.help ?? "")}</p>
   </form>
 </div>`).join("\n")}

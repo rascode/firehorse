@@ -215,7 +215,7 @@ function mountTags(list) {
   addEventListener("resize", () => requestAnimationFrame(placeTags));
 
   // IDs toggle: one in the floating bar, one in the index.
-  $$(".site-dock__actions").slice(0, 1).forEach((a) => a.insertAdjacentHTML("afterbegin", `<button class="fh-button fh-button--sm fh-button--ghost site-ids-toggle" type="button" data-ids-toggle aria-pressed="false" title="Show every variant's ID"><i class="fh-icon fh-icon--hash" aria-hidden="true"></i><span>IDs</span></button>`));
+  $$(".site-dock__actions").slice(0, 1).forEach((a) => a.insertAdjacentHTML("afterbegin", `<button class="fh-button fh-button--ghost site-ids-toggle" type="button" data-ids-toggle aria-pressed="false" title="Show every variant's ID"><i class="fh-icon fh-icon--hash" aria-hidden="true"></i><span>IDs</span></button>`));
   document.addEventListener("click", (ev) => { if (ev.target.closest("[data-ids-toggle]")) setIds(!root.hasAttribute("data-site-ids")); });
   let saved = null; try { saved = localStorage.getItem(IDS_KEY); } catch {}
   setIds(saved === "1", false);
@@ -253,7 +253,7 @@ function renderIndex(list, byId) {
     <div class="site-index__bar">
       <label class="fh-search site-index__search"><span class="fh-sr-only">Find a component</span><input type="search" placeholder="Find by name, class or ID" data-index-q></label>
       <p class="site-index__count" aria-live="polite"><b>${fams.length}</b> families · <b>${nV}</b> variants</p>
-      <button class="fh-button fh-button--sm fh-button--ghost site-ids-toggle" type="button" data-ids-toggle aria-pressed="${root.hasAttribute("data-site-ids")}"><i class="fh-icon fh-icon--hash" aria-hidden="true"></i><span>Show IDs on the page</span></button>
+      <button class="fh-button fh-button--ghost site-ids-toggle" type="button" data-ids-toggle aria-pressed="${root.hasAttribute("data-site-ids")}"><i class="fh-icon fh-icon--hash" aria-hidden="true"></i><span>Show IDs on the page</span></button>
     </div>
     <div class="fh-table-wrap site-index__wrap"><table class="fh-table site-index__table">
       <thead><tr><th scope="col">ID</th><th scope="col">Component</th><th scope="col">Section</th><th scope="col">Variants</th></tr></thead>
@@ -320,7 +320,7 @@ function mountKC(list) {
     </div>
   </div>
   <footer class="fh-detail__footer site-kc__footer">
-    <form class="site-kc__form" data-kc-form><label class="fh-sr-only" for="kc-q">Ask KC</label><input class="fh-input" id="kc-q" autocomplete="off" placeholder="Describe a component, or give an ID"><button class="fh-button fh-button--sm" type="submit">Ask</button></form>
+    <form class="site-kc__form" data-kc-form><label class="fh-sr-only" for="kc-q">Ask KC</label><input class="fh-input" id="kc-q" autocomplete="off" placeholder="Describe a component, or give an ID"><button class="fh-button" type="submit">Ask</button></form>
     <p class="site-kc__note">KC answers from the Firehorse Index. KC is traced from <a href="https://commons.wikimedia.org/wiki/File:Frison_au_galop_dans_la_neige.JPG" rel="noopener">a photo by Fchosson</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="noopener">CC BY-SA 3.0</a>.</p>
   </footer>
 </dialog>`);

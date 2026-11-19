@@ -6,7 +6,7 @@
 @layer fh.components {
   /* —— Code block ——
    *   <figure class="fh-code">
-   *     <figcaption>tokens.css <button class="fh-button fh-button--sm fh-button--ghost">Copy</button></figcaption>
+   *     <figcaption>tokens.css <button class="fh-button fh-button--ghost">Copy</button></figcaption>
    *     <pre><code>…</code></pre>
    *   </figure> */
   .fh-code {

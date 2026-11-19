@@ -232,7 +232,7 @@
    *     <b class="fh-pay__amount">$575</b>
    *     <span class="fh-chip fh-chip--tone" data-tone="amber">Pending</span>
    *     <a class="fh-pay__icon" href="…" aria-label="Download PDF"><i class="fh-icon fh-icon--download"></i></a>
-   *     <button class="fh-button fh-button--sm" type="button" popovertarget="pay-1">Pay</button>
+   *     <button class="fh-button" type="button" popovertarget="pay-1">Pay</button>
    *     <div class="fh-pay__panel" id="pay-1" popover>…</div>
    *   </div>
    *   modifiers  --float (sticks to the bottom of its scroller, centred)

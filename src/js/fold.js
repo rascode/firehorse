@@ -6,7 +6,7 @@
  *
  *   <div class="fh-fold">
  *     <div class="fh-fold__body" id="reply-1"><p>…</p></div>
- *     <button class="fh-button fh-button--ghost fh-button--sm fh-fold__toggle" type="button"
+ *     <button class="fh-button fh-button--ghost fh-fold__toggle" type="button"
  *       aria-expanded="false" aria-controls="reply-1" hidden>Show all</button>
  *   </div>
  *
@@ -89,7 +89,7 @@ export function initFold(fold) {
   if (!toggle) {
     toggle = doc.createElement("button");
     toggle.type = "button";
-    toggle.className = "fh-button fh-button--ghost fh-button--sm fh-fold__toggle";
+    toggle.className = "fh-button fh-button--ghost fh-fold__toggle";
     toggle.hidden = true;
     body.after(toggle);
   }

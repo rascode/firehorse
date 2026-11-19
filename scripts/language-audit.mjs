@@ -763,7 +763,7 @@ function render(files, familyOrder, issued, titles, breaches, forks, sharedFiles
     "State class (`--open`, `--active`, `--selected`, `--disabled`, `--busy`, `--invalid`, `--loading`, or `is-*` / `has-*`)",
     forks.cls,
   );
-  lines.push("Source of the split: `src/components/actions/button.css:242` uses `aria-busy`, and `src/components/navigation/hamburger.css:8-10` says open is `aria-expanded` or an open popover beside it (the class `fh-burger--open` was removed in the rebuild, 2026-11-19).");
+  lines.push("Source of the split: `src/components/actions/button.css:242` uses `aria-busy`, and the menu glyph in the same file says open is `aria-expanded` or an open popover beside it (the hamburger part was folded into Button, 2026-11-19).");
   lines.push("");
   fork(
     "Hard-coded border style: dashed or solid",

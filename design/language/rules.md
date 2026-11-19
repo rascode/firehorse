@@ -16,7 +16,7 @@ Source: `CONTRIBUTING.md:5` (prefix classes with `fh-`). `README.md:333` (lint f
 
 Check: a class selector that does not match that shape. `src/integrations/` is exempt, because `scripts/lint.mjs:35-36` allows a third-party library's own class names.
 
-Right: `src/components/actions/button.css:29` `.fh-button`, and line 139 `.fh-button--secondary`.
+Right: `src/components/actions/button.css:29` `.fh-button`, and line 139 `.fh-button--etched`.
 
 Wrong: `src/integrations/reveal.css:46` `.reveal`. The same class in a component file is a breach. In this file it is exempt.
 
@@ -24,13 +24,13 @@ Wrong: `src/integrations/reveal.css:46` `.reveal`. The same class in a component
 
 Hover, focus, active, disabled, busy, selected, invalid, and open are a pseudo-class or an attribute (`aria-*`, `data-state`, `data-*`), not a state class.
 
-Source: `src/components/actions/button.css:77-89` (`:hover`, `:active`, `:disabled`, `[aria-disabled]`) and line 242 (`[aria-busy="true"]`). `src/components/forms/field.css:20-23` (`:user-invalid` and `aria-invalid`). `src/components/sections/records.css:162-164` (`data-state` on a row).
+Source: `src/components/actions/button.css` (`:hover`, `:active`, `:disabled`, `[aria-disabled]`, `[aria-pressed]`, `[aria-expanded]`, `[aria-busy="true"]`). `src/components/forms/field.css:20-23` (`:user-invalid` and `aria-invalid`). `src/components/sections/records.css:162-164` (`data-state` on a row).
 
-Check: not checkable as a breach. `src/components/navigation/hamburger.css:8-10` says the open state may come from `aria-expanded` or from the class `fh-burger--open`. The audit counts both habits under "For Rascode to decide" and does not pick one.
+Check: the audit counts a state class (`--open`, `--active`, `is-*`) as a breach. Button's menu glyph reads open from `aria-expanded` or an open popover beside it, never a class.
 
-Right: `src/components/actions/button.css:242` `.fh-button[aria-busy="true"]`.
+Right: `src/components/actions/button.css` `.fh-button[aria-busy="true"]` and `.fh-button[aria-expanded="true"] > .fh-button__menu`.
 
-Wrong: `src/components/navigation/hamburger.css:76` `.fh-burger--open` used as a second way to say open. It is allowed by that file's own comment, so it is not scored as a breach.
+Wrong: a class such as `.fh-button--open` used as a second way to say open.
 
 ### 3. Custom property names
 
@@ -214,11 +214,11 @@ Wrong: the `white` and `black` at `src/components/actions/button.css:51-53` (rul
 
 At most one filled accent per view. Tones carry category. Rules stay grey.
 
-Source: `site/pages/guidelines/index.html:129`. `agent/system.md:106-107`. `src/components/actions/button.css:207-208`.
+Source: `site/pages/guidelines/index.html:129`. `agent/system.md:106-107`. `src/components/actions/button.css` (Tone).
 
 Check: not checkable by script. Accent is a property of a view, and the script sees one file at a time, not a page.
 
-Right: `src/components/actions/button.css:208` `.fh-button--accent` is the scarce variant, comment and all.
+Right: a solid `fh-button` with `data-tone="accent"` is the scarce filled accent; the Tone section of `src/components/actions/button.css` holds it legible.
 
 Wrong: the script cannot see two accent buttons in one view. The rule text at `agent/system.md:106-107` is the statement of the breach.
 

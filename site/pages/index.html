@@ -49,7 +49,7 @@
           <h1 class="fh-display">The design system <span class="site-hero__turn">that <em><span class="fh-rotator fh-rotator--walk"><span>scales</span><span aria-hidden="true">adapts</span><span aria-hidden="true">fits</span><span aria-hidden="true">flexes</span><span aria-hidden="true">grows</span><span aria-hidden="true">adjusts</span><span aria-hidden="true">bends</span><span aria-hidden="true">shifts</span><span aria-hidden="true">responds</span></span>.</em></span></h1>
           <p class="fh-lede">Firehorse is the design system behind rascode.dev, rebuilt as an open package. Every component sizes itself to the box it's in, not the screen. Drop a card into a sidebar, a modal or a full-width grid and it lays itself out. You don't write breakpoints.</p>
           <div class="fh-hero__actions">
-            <a class="fh-button fh-button--lg fh-button--plain site-git" href="https://github.com/rascode/firehorse"><span class="fh-roll">Download from Git</span></a>
+            <a class="fh-button fh-button--plain site-git" data-fh-size="lg" href="https://github.com/rascode/firehorse"><span class="fh-roll">Download from Git</span></a>
             <span class="site-agents" data-agent-menu="hero"></span>
           </div>
         </div>
@@ -72,7 +72,7 @@
           <a class="fh-chip fh-chip--indexed" data-tone="accent" href="#questions"><b class="fh-chip__index">05</b><span class="fh-roll">Questions</span></a>
         </nav>
         <div class="fh-dock__actions">
-          <a class="fh-button fh-button--sm fh-button--plain site-git" href="https://github.com/rascode/firehorse" rel="noopener"><span class="fh-roll">Download from Git</span></a>
+          <a class="fh-button fh-button--plain site-git" href="https://github.com/rascode/firehorse" rel="noopener"><span class="fh-roll">Download from Git</span></a>
         </div>
         <button class="fh-header__toggle site-dock-menu" type="button" popovertarget="site-drawer" aria-label="Open menu"></button>
       </div>
@@ -153,7 +153,7 @@
         <li style="--_w: var(--site-walk-5)"><b class="site-open__cube">4</b><h4>Ship</h4><p>Static HTML, no runtime required.</p></li>
       </ol>
       <div class="fh-hero__actions site-take__actions">
-        <a class="fh-button fh-button--lg fh-button--plain site-git" href="https://github.com/rascode/firehorse"><span class="fh-roll">Download from Git</span></a>
+        <a class="fh-button fh-button--plain site-git" data-fh-size="lg" href="https://github.com/rascode/firehorse"><span class="fh-roll">Download from Git</span></a>
         <a class="site-open__link" href="https://github.com/rascode/firehorse/archive/refs/heads/main.zip">Download ZIP <i class="fh-icon fh-icon--arrow-right" aria-hidden="true"></i></a>
       </div>
       <hr class="site-open__rule" aria-hidden="true">
@@ -186,7 +186,7 @@
           <h2 id="services-title" class="fh-heading">Want a custom design system, site or agent? Hire the studio that built Firehorse.</h2>
           <p class="fh-lede">Firehorse came out of real client work at Rascode and Company. We design systems and sites, build AI agents and automation, and help teams make the call before they write the code.</p>
         </div>
-        <button class="fh-button fh-button--lg" type="button" data-lead>Start a project</button>
+        <button class="fh-button" data-fh-size="lg" type="button" data-lead>Start a project</button>
       </header>
 
       <div class="fh-grid fh-grid--ruled fh-grid--etched site-services__grid" style="--fh-grid-min: 18rem; --fh-grid-max-cols: 3">
@@ -199,7 +199,7 @@
             <li>Marketing sites and landing pages</li>
             <li>Product UI and dashboards</li>
           </ul>
-          <footer class="fh-card__footer"><p class="fh-card__price">Scoped <b>in one call</b></p><button class="fh-button fh-button--sm fh-button--secondary site-service__go" type="button" data-lead="design">Start design<i class="fh-icon fh-icon--arrow-right" aria-hidden="true"></i></button></footer>
+          <footer class="fh-card__footer"><p class="fh-card__price">Scoped <b>in one call</b></p><button class="fh-button fh-button--etched site-service__go" type="button" data-lead="design">Start design<i class="fh-icon fh-icon--arrow-right" aria-hidden="true"></i></button></footer>
         </article>
         <article class="fh-card site-service" data-tone="violet" data-schema="service">
           <p class="fh-eyebrow-pill fh-eyebrow-pill--etched" data-tone="violet"><span class="fh-eyebrow-pill__index">02</span>AI</p>
@@ -210,7 +210,7 @@
             <li>Workflow and data automation</li>
             <li>AI visibility audits</li>
           </ul>
-          <footer class="fh-card__footer"><p class="fh-card__price">Live <b>in days</b></p><button class="fh-button fh-button--sm fh-button--secondary site-service__go" type="button" data-lead="ai">Start AI<i class="fh-icon fh-icon--arrow-right" aria-hidden="true"></i></button></footer>
+          <footer class="fh-card__footer"><p class="fh-card__price">Live <b>in days</b></p><button class="fh-button fh-button--etched site-service__go" type="button" data-lead="ai">Start AI<i class="fh-icon fh-icon--arrow-right" aria-hidden="true"></i></button></footer>
         </article>
         <article class="fh-card site-service" data-tone="teal" data-schema="service">
           <p class="fh-eyebrow-pill fh-eyebrow-pill--etched" data-tone="teal"><span class="fh-eyebrow-pill__index">03</span>Consulting</p>
@@ -221,7 +221,7 @@
             <li>Data modeling and schema design</li>
             <li>Design system adoption plans</li>
           </ul>
-          <footer class="fh-card__footer"><p class="fh-card__price">Fixed <b>scope</b></p><button class="fh-button fh-button--sm fh-button--secondary site-service__go" type="button" data-lead="consulting">Start consulting<i class="fh-icon fh-icon--arrow-right" aria-hidden="true"></i></button></footer>
+          <footer class="fh-card__footer"><p class="fh-card__price">Fixed <b>scope</b></p><button class="fh-button fh-button--etched site-service__go" type="button" data-lead="consulting">Start consulting<i class="fh-icon fh-icon--arrow-right" aria-hidden="true"></i></button></footer>
         </article>
       </div>
 
@@ -231,7 +231,7 @@
           <li data-tone="lime"><span class="fh-steps__mark"></span><div><p class="fh-eyebrow-pill fh-eyebrow-pill--etched" data-tone="lime"><span class="fh-eyebrow-pill__index">02</span>Step</p><h3>Get a reply</h3><p>Within one business day.</p></div></li>
           <li data-tone="amber"><span class="fh-steps__mark"></span><div><p class="fh-eyebrow-pill fh-eyebrow-pill--etched" data-tone="amber"><span class="fh-eyebrow-pill__index">03</span>Step</p><h3>Get a fixed scope</h3><p>Price and dates before any work starts.</p></div></li>
         </ol>
-        <div class="site-services__go"><button class="fh-button fh-button--lg fh-button--block" type="button" data-lead data-lead-side="end">Tell us what you're building</button></div>
+        <div class="site-services__go"><button class="fh-button fh-button--block" data-fh-size="lg" type="button" data-lead data-lead-side="end">Tell us what you're building</button></div>
       </div>
     </section>
     <!-- ═══════════════ QUESTIONS ═══════════════ -->

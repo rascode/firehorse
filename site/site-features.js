@@ -46,8 +46,8 @@ export function agentMenu(host, getPrompt = basePrompt, { label = "Send to an ag
   const launch = host.dataset.agentTiles === "launch";
   // data-agent-button="etched" on the host gives the etched pill (BTN-5.1), which draws its own ↑.
   const trigger = host.dataset.agentButton === "etched"
-    ? `<button class="fh-button fh-button--etched" type="button" popovertarget="${id}" style="anchor-name: --${id}" data-fh="BTN-5.1">${label}</button>`
-    : `<button class="fh-button fh-button--${host.classList.contains("site-agents--sm") ? "sm" : size} fh-button--secondary" type="button" popovertarget="${id}" style="anchor-name: --${id}"><i class="fh-icon fh-icon--send" aria-hidden="true"></i>${label}<i class="fh-icon fh-icon--chevron-down" aria-hidden="true"></i></button>`;
+    ? `<button class="fh-button fh-button--etched fh-button--pill" type="button" popovertarget="${id}" style="anchor-name: --${id}" data-fh="BTN-5.1">${label}</button>`
+    : `<button class="fh-button fh-button--${host.classList.contains("site-agents--sm") ? "sm" : size} fh-button--etched" type="button" popovertarget="${id}" style="anchor-name: --${id}"><i class="fh-icon fh-icon--send" aria-hidden="true"></i>${label}<i class="fh-icon fh-icon--chevron-down" aria-hidden="true"></i></button>`;
   host.innerHTML = `${trigger}
     <div class="fh-menu fh-menu--tiles site-agents__menu" id="${id}" popover style="position-anchor: --${id}" aria-label="Choose an agent" data-fh="DRP-2.1">
       <header class="fh-menu__head"><span class="fh-menu__title">Send to an agent</span><span class="fh-menu__status" data-tone="lime"><i class="fh-icon fh-icon--check" aria-hidden="true"></i>Prompt copied on every pick</span></header>
@@ -63,7 +63,7 @@ export function agentMenu(host, getPrompt = basePrompt, { label = "Send to an ag
           <div class="fh-field fh-field--optional"><label for="${id}-link">Link</label><input class="fh-input" id="${id}-link" name="link" type="url" maxlength="300" placeholder="https://"></div>
           <div class="fh-field fh-field--optional"><label for="${id}-email">Your email</label><input class="fh-input" id="${id}-email" name="email" type="email" maxlength="200" placeholder="you@company.com" autocomplete="email"><p class="fh-field__hint">To hear when it's in.</p></div>
           <input class="site-agents__ask-hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <button type="submit" class="fh-button fh-button--sm"><span>Send request</span></button>
+          <button type="submit" class="fh-button"><span>Send request</span></button>
           <p class="site-agents__ask-status" role="status" aria-live="polite"></p>
         </form>
       </details>
@@ -138,7 +138,7 @@ export const themeCards = () => {
       <input class="fh-sr-only" type="radio" name="${group}" value="${t.name}" data-fh-theme-select>
       <span class="site-theme__head"><b>${escHtml(t.label)}</b><span class="site-theme__swatches" aria-hidden="true"><i style="background: var(--fh-color-canvas)"></i><i style="background: var(--fh-color-surface-raised)"></i><i style="background: var(--fh-color-text)"></i><i style="background: var(--fh-color-accent)"></i></span></span>
       <span class="site-theme__tagline">${escHtml(t.horse?.line || t.tagline)}</span>
-      <span class="site-theme__sample" aria-hidden="true"><span class="fh-button fh-button--sm">Button</span><span class="fh-chip" data-tone="sky">Chip</span><span class="fh-avatar fh-avatar--sm">${t.label.slice(0, 2)}</span></span>
+      <span class="site-theme__sample" aria-hidden="true"><span class="fh-button">Button</span><span class="fh-chip" data-tone="sky">Chip</span><span class="fh-avatar fh-avatar--sm">${t.label.slice(0, 2)}</span></span>
     </label>`).join("")}</div>`;
 };
 const decisions = (t) => Object.entries(LABELS).map(([k, label]) => `<div><dt>${label}</dt><dd>${escHtml(t.config?.[k] ?? "default")}</dd></div>`).join("");
@@ -164,7 +164,7 @@ drawer.innerHTML = `<header class="fh-detail__header"><div class="fh-detail__bar
     <section class="fh-detail__section"><h3>What <span data-theme-name></span> decides</h3><dl class="fh-detail__fields" data-theme-decisions></dl></section>
     <pre class="site-pre site-config-code" data-theme-code></pre>
   </div>
-  <footer class="fh-detail__footer"><span class="fh-dt__count">Saved in this browser</span><a class="fh-button fh-button--sm fh-button--secondary" href="#themes">Make your own</a></footer>`;
+  <footer class="fh-detail__footer"><span class="fh-dt__count">Saved in this browser</span><a class="fh-button fh-button--etched" href="#themes">Make your own</a></footer>`;
 document.body.append(drawer);
 drawer.addEventListener("click", (e) => { if (e.target.closest('a[href^="#"]')) drawer.close(); });
 $$("[data-opens='themes']").forEach((b) => b.addEventListener("click", () => drawer.showModal()));
@@ -210,7 +210,7 @@ if (tpBtn) {
       </label>`).join("")}
     </div>
     <div class="site-tp2__guides"><p class="fh-label">Guides</p><div class="fh-cluster">${GUIDES.map(([g, label]) => `<button class="fh-chip fh-chip--sm" type="button" aria-pressed="false" data-guide="${g}">${label}</button>`).join("")}</div></div>
-    <footer class="site-tp2__foot"><button class="fh-button fh-button--sm fh-button--plain" type="button" data-tp-more>All theme options</button></footer>`;
+    <footer class="site-tp2__foot"><button class="fh-button fh-button--plain" type="button" data-tp-more>All theme options</button></footer>`;
   tpBtn.after(pop);
   syncGuides();
   $("[data-tp-more]", pop).addEventListener("click", () => { pop.hidePopover?.(); drawer.showModal(); });
@@ -325,7 +325,7 @@ if (finder) {
         <div style="flex:1;min-inline-size:0"><p class="fh-list__title">${name.replace(/[<>&]/g, "")} <span class="fh-icon-tile" style="--fh-icon-tile:1.3rem;vertical-align:middle"><i class="fh-icon fh-icon--${it.icon}" aria-hidden="true"></i></span></p>
         <p class="fh-list__meta">${it.handle} · ${it.label} · ${it.role} · ${it.count.toLocaleString()} ${it.unit}</p></div>
         <span class="fh-badge" data-tone="${it.match > 90 ? "lime" : "amber"}">${it.match}% match</span>
-        <button class="fh-button fh-button--sm fh-button--secondary" type="button" data-finder-add>Add</button></li>`).join("");
+        <button class="fh-button fh-button--etched" type="button" data-finder-add>Add</button></li>`).join("");
     }, 650);
   };
   q.addEventListener("input", run);
@@ -336,7 +336,7 @@ if (finder) {
 
 /* —— Small demos —— */
 document.addEventListener("click", (e) => {
-  const burger = e.target.closest?.(".fh-burger[data-toggle]");
+  const burger = e.target.closest?.(".fh-button[data-toggle]");
   if (burger) burger.setAttribute("aria-expanded", String(burger.getAttribute("aria-expanded") !== "true"));
   const fav = e.target.closest?.(".fh-product__fav");
   if (fav) { const on = fav.getAttribute("aria-pressed") !== "true"; fav.setAttribute("aria-pressed", String(on)); toast(on ? "Saved to your wishlist" : "Removed from your wishlist"); }

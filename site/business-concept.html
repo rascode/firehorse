@@ -61,8 +61,8 @@
           <p class="fh-record__meta"><span>acme</span><a href="#">acme-supply.example</a><span>Austin, TX</span><span>Since 2019</span></p>
         </div>
         <div class="fh-record__actions">
-          <a class="fh-button fh-button--sm fh-button--secondary" href="#"><i class="fh-icon fh-icon--external-link" aria-hidden="true"></i> Open site</a>
-          <a class="fh-button fh-button--sm" href="#identity"><i class="fh-icon fh-icon--pencil" aria-hidden="true"></i> Edit</a>
+          <a class="fh-button fh-button--etched" href="#"><i class="fh-icon fh-icon--external-link" aria-hidden="true"></i> Open site</a>
+          <a class="fh-button" href="#identity"><i class="fh-icon fh-icon--pencil" aria-hidden="true"></i> Edit</a>
         </div>
       </header>
 <section class="fh-section-card" data-tone="teal" id="overview" aria-labelledby="overview-t">
@@ -91,7 +91,7 @@
   <header class="fh-section-card__head"><h2 class="fh-section-card__title" id="identity-t"><i class="fh-icon fh-icon--building-2" aria-hidden="true"></i>Identity</h2><div class="fh-section-card__tools"><span class="fh-chip" data-tone="lime">Complete</span><span class="fh-chip" data-tone="teal">7 fields</span></div></header>
   <p class="fh-section-card__lede">Who the business is: its names, its code and how it describes itself.</p>
   <dl class="fh-kv fh-kv--fields"><div><dt><label for="id-legal"><i class="fh-icon fh-icon--scale" aria-hidden="true"></i>Legal name</label></dt><dd><input class="fh-input" id="id-legal" type="text" value="Acme Supply Co. LLC"></dd></div><div><dt><label for="id-dba"><i class="fh-icon fh-icon--tag" aria-hidden="true"></i>DBA</label></dt><dd><input class="fh-input" id="id-dba" type="text" value="Acme"></dd></div><div><dt><label for="id-code"><i class="fh-icon fh-icon--code" aria-hidden="true"></i>Code</label></dt><dd><input class="fh-input" id="id-code" type="text" value="acme"></dd></div><div><dt><label for="id-site"><i class="fh-icon fh-icon--globe" aria-hidden="true"></i>Website</label></dt><dd><input class="fh-input" id="id-site" type="url" value="https://acme-supply.example"></dd></div><div><dt><label for="id-ind"><i class="fh-icon fh-icon--briefcase" aria-hidden="true"></i>Industry</label></dt><dd><div class="fh-select-wrap"><select class="fh-select" id="id-ind"><option selected>Hardware wholesale</option><option>Retail</option><option>Construction</option></select></div></dd></div><div><dt><label for="id-kind"><i class="fh-icon fh-icon--users" aria-hidden="true"></i>Ownership</label></dt><dd><div class="fh-select-wrap"><select class="fh-select" id="id-kind"><option selected>Client</option><option>Owned</option></select></div></dd></div><div class="fh-kv__full"><dt><label for="id-about"><i class="fh-icon fh-icon--text-quote" aria-hidden="true"></i>About</label></dt><dd><textarea class="fh-textarea" id="id-about" rows="3">Tools, fasteners and parts for small builders across Central Texas. Same-day pickup in Austin.</textarea></dd></div></dl>
-  <footer class="fh-section-card__foot"><p class="fh-section-card__note">Last saved Oct 28</p><button class="fh-button fh-button--sm fh-button--secondary" type="button">Reset</button><button class="fh-button fh-button--sm" type="button">Save</button></footer>
+  <footer class="fh-section-card__foot"><p class="fh-section-card__note">Last saved Oct 28</p><button class="fh-button fh-button--etched" type="button">Reset</button><button class="fh-button" type="button">Save</button></footer>
 </section>
 <div class="fh-grid" data-cols="3"><section class="fh-section-card" data-tone="sky" id="legal" aria-labelledby="legal-t">
   <header class="fh-section-card__head"><h2 class="fh-section-card__title" id="legal-t"><i class="fh-icon fh-icon--scale" aria-hidden="true"></i>Registration</h2></header>
@@ -160,7 +160,7 @@
   <article class="fh-metric fh-metric--spread" data-tone="sky"><p class="fh-metric__label"><i class="fh-icon fh-icon--gauge" aria-hidden="true"></i>After this draw</p><div class="fh-gauge" data-tone="sky" style="--fh-value: 51" role="img" aria-label="51% of the credit line drawn after this draw"><b>51%</b><small>$20,500 of $40,000</small></div></article>
   </div>
   <p class="fh-section-card__note">Monthly payment = draw × rate ÷ 12 + draw ÷ term.</p>
-  <footer class="fh-section-card__foot"><button class="fh-button fh-button--sm fh-button--secondary" type="button">Save as draft</button><button class="fh-button fh-button--sm" type="button">Request draw</button></footer>
+  <footer class="fh-section-card__foot"><button class="fh-button fh-button--etched" type="button">Save as draft</button><button class="fh-button" type="button">Request draw</button></footer>
 </section>
 <section class="fh-section-card" data-tone="fuchsia" id="announce" aria-labelledby="announce-t">
   <header class="fh-section-card__head"><h2 class="fh-section-card__title" id="announce-t"><i class="fh-icon fh-icon--send" aria-hidden="true"></i>Announcement</h2><div class="fh-section-card__tools"><span class="fh-chip" data-tone="fuchsia">Draft</span></div></header>
@@ -170,7 +170,7 @@
     <fieldset class="fh-segmented fh-segmented--sm"><legend class="fh-sr-only">Audience</legend><label><input type="radio" name="an-au" checked> All customers</label><label><input type="radio" name="an-au"> Trade accounts</label></fieldset>
   </div>
   <p class="fh-section-card__note">Goes to 214 customers who agreed to email.</p>
-  <figure class="fh-code"><figcaption>Email · Holiday hours <button class="fh-button fh-button--sm fh-button--ghost" type="button">Copy</button></figcaption><pre><code>Subject: Holiday hours at Acme
+  <figure class="fh-code"><figcaption>Email · Holiday hours <button class="fh-button fh-button--ghost" type="button">Copy</button></figcaption><pre><code>Subject: Holiday hours at Acme
 
 Both stores close at 2 pm on Nov 26 and stay closed Nov 27.
 Same-day pickup returns Nov 28 at 7 am.
@@ -185,14 +185,14 @@ Same-day pickup returns Nov 28 at 7 am.
 <section class="fh-section-card" id="record" aria-labelledby="record-t">
   <header class="fh-section-card__head"><h2 class="fh-section-card__title" id="record-t"><i class="fh-icon fh-icon--code" aria-hidden="true"></i>Business record</h2></header>
   <p class="fh-section-card__lede">The record as stored, and as structured data for search engines.</p>
-  <div class="fh-accordion"><details><summary>Record JSON</summary><div><figure class="fh-code"><figcaption>business · acme <button class="fh-button fh-button--sm fh-button--ghost" type="button">Copy</button></figcaption><pre><code>{
+  <div class="fh-accordion"><details><summary>Record JSON</summary><div><figure class="fh-code"><figcaption>business · acme <button class="fh-button fh-button--ghost" type="button">Copy</button></figcaption><pre><code>{
   "code": "acme",
   "legal_name": "Acme Supply Co. LLC",
   "dba_name": "Acme",
   "ownership": "client",
   "organization": { "kind": "llc", "website": "https://acme-supply.example" },
   "brands": ["acme", "acme-pro", "field-kit"]
-}</code></pre></figure></div></details><details><summary>JSON-LD</summary><div><figure class="fh-code"><figcaption>Organization <button class="fh-button fh-button--sm fh-button--ghost" type="button">Copy</button></figcaption><pre><code>{
+}</code></pre></figure></div></details><details><summary>JSON-LD</summary><div><figure class="fh-code"><figcaption>Organization <button class="fh-button fh-button--ghost" type="button">Copy</button></figcaption><pre><code>{
   "@context": "https://schema.org",
   "@type": "Organization",
   "name": "Acme",

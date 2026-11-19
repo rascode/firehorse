@@ -312,8 +312,8 @@
   }
 
   /* Tools in the Crumbs bar are plain icons: no disc fill, no ring. Hover is the sidebar row's. */
-  .fh-masthead--app-crumbs :is(.fh-masthead__tools, .fh-crumbs__sheet) .fh-button--disc,
-  .fh-masthead--app-crumbs > .fh-crumbs__sheet.fh-button--disc {
+  .fh-masthead--app-crumbs :is(.fh-masthead__tools, .fh-crumbs__sheet) .fh-button--icon.fh-button--pill,
+  .fh-masthead--app-crumbs > .fh-crumbs__sheet.fh-button--icon.fh-button--pill {
     border: 0;
     border-radius: var(--fh-radius-sm);
     background: none;

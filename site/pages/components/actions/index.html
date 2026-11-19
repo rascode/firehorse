@@ -22,38 +22,69 @@
     <section id="actions" class="fh-section fh-section--ruled site-anchor" data-tone="sky" data-fh-label="Actions" aria-label="Actions">
       <div class="fh-stack fh-stack--xl">
 
-        <div class="site-demo site-anchor" id="c-button" data-fh-id="BTN" data-fh-groups="Solid|Line|States|Round icon|Etched pill">
-          <div class="site-demo__head"><h3>Button</h3><p>Flat 3px rect, mono caps, solid fill (<code>data-fh-button="convex"</code> for the bevelled one). Primary buttons get an arrow; <code>data-tone</code> lights the top edge; <code>--lg</code> is the one size step (the text, nothing else). <code>--flat</code> is solid black with white text in every scheme. <code>--disc</code> is one glyph on a round disc, in the text colour or, with <code>data-tone</code>, in a tone. <code>--etched</code> is a frosted pill with a dashed etch edge and an ↑, for a trigger that opens something over art.</p></div>
+        <div class="site-demo site-anchor" id="c-button" data-fh-id="BTN" data-fh-groups="Solid|Quiet|States|Icon|Pill|Menu">
+          <div class="site-demo__head"><h3>Button</h3><p>One button on the size scale's control rail. Four styles: Solid (the default, the text colour as the fill), <code>--soft</code> (the one gray), <code>--etched</code> (a frost inside the dashed etch) and <code>--ghost</code>. Three shapes: the flat 3px rect, <code>--pill</code> and <code>--icon</code> (with <code>--pill</code>, a disc). <code>data-tone</code> colours any style, held legible on light and dark. Size is <code>data-fh-size</code> on the button or any ancestor, XS to XL; there are no size classes. Busy, disabled and pressed are states. A <code>fh-button__menu</code> glyph makes it the menu button: three bars that cross while open.</p></div>
           <div class="site-demo__stage" data-demo>
 <dl class="fh-dl site-variants">
-  <div><dt>Primary<code>.fh-button</code></dt><dd>
-    <a class="fh-button" href="#c-button" data-fh-id="BTN-1.1" data-fh-name="Primary"><span class="fh-roll">Discuss a project</span></a></dd></div>
-  <div><dt>Tone edge<code>.fh-button · data-tone</code></dt><dd>
-    <a class="fh-button" href="#c-button" data-tone="sky" data-fh-id="BTN-1.2" data-fh-name="Tone edge">Tone edge</a></dd></div>
-  <div><dt>Large<code>--lg</code></dt><dd>
-    <a class="fh-button fh-button--lg" href="#c-button" data-fh-id="BTN-1.3" data-fh-name="Large">Discuss a project</a></dd></div>
-  <div><dt>Large, toned<code>--lg · data-tone</code></dt><dd>
-    <a class="fh-button fh-button--lg" href="#c-button" data-tone="sky" data-fh-id="BTN-1.4" data-fh-name="Large, toned">Tone edge</a></dd></div>
-  <div><dt>Secondary<code>--secondary</code></dt><dd>
-    <button class="fh-button fh-button--secondary" type="button" data-fh-id="BTN-1.5" data-fh-name="Secondary">Secondary</button></dd></div>
-  <div><dt>Accent<code>--accent</code></dt><dd>
-    <button class="fh-button fh-button--accent" type="button" data-fh-id="BTN-1.6" data-fh-name="Accent">Accent</button></dd></div>
-  <div><dt>Flat<code>--flat</code></dt><dd>
-    <button class="fh-button fh-button--flat" type="button" data-fh-id="BTN-1.7" data-fh-name="Flat">Flat</button></dd></div>
-  <div><dt>Outline<code>--outline</code></dt><dd>
-    <button class="fh-button fh-button--outline" type="button" data-fh-id="BTN-2.1" data-fh-name="Outline">Outline</button></dd></div>
+  <div><dt>Solid<code>.fh-button</code></dt><dd>
+    <a class="fh-button" href="#c-button" data-fh-id="BTN-1.1" data-fh-name="Solid"><span class="fh-roll">Discuss a project</span></a></dd></div>
+  <div><dt>Solid, toned<code>data-tone</code></dt><dd>
+    <a class="fh-button" href="#c-button" data-tone="sky" data-fh-id="BTN-1.2" data-fh-name="Solid, toned">Start a trial</a></dd></div>
+  <div><dt>Large<code>data-fh-size="lg"</code></dt><dd>
+    <a class="fh-button" data-fh-size="lg" href="#c-button" data-fh-id="BTN-1.3" data-fh-name="Large">Discuss a project</a></dd></div>
+  <div><dt>Large, toned<code>data-fh-size="lg" · data-tone</code></dt><dd>
+    <a class="fh-button" data-fh-size="lg" href="#c-button" data-tone="sky" data-fh-id="BTN-1.4" data-fh-name="Large, toned">Start a trial</a></dd></div>
+  <div><dt>Small<code>data-fh-size="sm"</code></dt><dd>
+    <button class="fh-button" data-fh-size="sm" type="button" data-fh-id="BTN-1.5" data-fh-name="Small">Log</button></dd></div>
+  <div><dt>Accent<code>data-tone="accent"</code></dt><dd>
+    <button class="fh-button" data-tone="accent" type="button" data-fh-id="BTN-1.6" data-fh-name="Accent">Book the call</button></dd></div>
+  <div><dt>Extra large<code>data-fh-size="xl"</code></dt><dd>
+    <a class="fh-button" data-fh-size="xl" href="#c-button" data-fh-id="BTN-1.7" data-fh-name="Extra large">Get Firehorse</a></dd></div>
+  <div><dt>Etched<code>--etched</code></dt><dd>
+    <button class="fh-button fh-button--etched" type="button" data-fh-id="BTN-2.1" data-fh-name="Etched">Cancel</button></dd></div>
   <div><dt>Ghost<code>--ghost</code></dt><dd>
-    <button class="fh-button fh-button--ghost" type="button" data-fh-id="BTN-2.2" data-fh-name="Ghost">Ghost</button></dd></div>
+    <button class="fh-button fh-button--ghost" type="button" data-fh-id="BTN-2.2" data-fh-name="Ghost">Skip</button></dd></div>
+  <div><dt>Soft<code>--soft</code></dt><dd>
+    <button class="fh-button fh-button--soft" type="button" data-fh-id="BTN-2.3" data-fh-name="Soft">Save draft</button></dd></div>
+  <div><dt>Soft, toned<code>--soft · data-tone</code></dt><dd>
+    <button class="fh-button fh-button--soft" type="button" data-tone="lime" data-fh-id="BTN-2.4" data-fh-name="Soft, toned">Approve</button></dd></div>
+  <div><dt>Etched, toned<code>--etched · data-tone</code></dt><dd>
+    <button class="fh-button fh-button--etched" type="button" data-tone="violet" data-fh-id="BTN-2.5" data-fh-name="Etched, toned">Preview</button></dd></div>
+  <div><dt>Ghost, toned<code>--ghost · data-tone</code></dt><dd>
+    <button class="fh-button fh-button--ghost" type="button" data-tone="danger" data-fh-id="BTN-2.6" data-fh-name="Ghost, toned">Delete</button></dd></div>
   <div><dt>Busy<code>aria-busy="true"</code></dt><dd>
     <button class="fh-button" type="button" aria-busy="true" data-fh-id="BTN-3.1" data-fh-name="Busy">Saving</button></dd></div>
   <div><dt>Disabled<code>disabled</code></dt><dd>
     <button class="fh-button" type="button" disabled data-fh-id="BTN-3.2" data-fh-name="Disabled">Disabled</button></dd></div>
-  <div><dt>Disc<code>--disc</code></dt><dd>
-    <button class="fh-button fh-button--disc" type="button" aria-label="Typeface" data-fh-id="BTN-4.1" data-fh-name="Disc"><i class="fh-icon fh-icon--type" aria-hidden="true"></i></button></dd></div>
-  <div><dt>Disc, tone<code>--disc · data-tone</code></dt><dd>
-    <button class="fh-button fh-button--disc" type="button" data-tone="accent" aria-label="Theme colour" data-fh-id="BTN-4.2" data-fh-name="Disc, tone"><i class="fh-icon fh-icon--palette" aria-hidden="true"></i></button></dd></div>
-  <div><dt>Etched pill<code>--etched</code></dt><dd>
-    <button class="fh-button fh-button--etched" type="button" data-fh-id="BTN-5.1" data-fh-name="Etched pill">Send to an agent</button></dd></div>
+  <div><dt>Pressed<code>aria-pressed="true"</code></dt><dd>
+    <button class="fh-button fh-button--soft" type="button" aria-pressed="true" data-fh-id="BTN-3.3" data-fh-name="Pressed">Following</button></dd></div>
+  <div><dt>Disc<code>--icon --pill</code></dt><dd>
+    <button class="fh-button fh-button--icon fh-button--pill" type="button" aria-label="Typeface" data-fh-id="BTN-4.1" data-fh-name="Disc"><i class="fh-icon fh-icon--type" aria-hidden="true"></i></button></dd></div>
+  <div><dt>Disc, tone<code>--icon --pill · data-tone</code></dt><dd>
+    <button class="fh-button fh-button--icon fh-button--pill" type="button" data-tone="accent" aria-label="Theme colour" data-fh-id="BTN-4.2" data-fh-name="Disc, tone"><i class="fh-icon fh-icon--palette" aria-hidden="true"></i></button></dd></div>
+  <div><dt>Icon, ghost<code>--ghost --icon</code></dt><dd>
+    <button class="fh-button fh-button--ghost fh-button--icon" type="button" aria-label="Copy link" data-fh-id="BTN-4.3" data-fh-name="Icon, ghost"><i class="fh-icon fh-icon--copy" aria-hidden="true"></i></button></dd></div>
+  <div><dt>Icon, etched<code>--etched --icon</code></dt><dd>
+    <button class="fh-button fh-button--etched fh-button--icon" type="button" aria-label="Search" data-fh-id="BTN-4.4" data-fh-name="Icon, etched"><i class="fh-icon fh-icon--search" aria-hidden="true"></i></button></dd></div>
+  <div><dt>Etched pill<code>--etched --pill</code></dt><dd>
+    <button class="fh-button fh-button--etched fh-button--pill" type="button" data-fh-id="BTN-5.1" data-fh-name="Etched pill">Send to an agent</button></dd></div>
+  <div><dt>Solid pill<code>--pill</code></dt><dd>
+    <a class="fh-button fh-button--pill" href="#c-button" data-fh-id="BTN-5.2" data-fh-name="Solid pill">Get Firehorse</a></dd></div>
+  <div><dt>Menu<code>--ghost --icon · __menu</code></dt><dd class="fh-cluster">
+    <button class="fh-button fh-button--ghost fh-button--icon" type="button" aria-label="Menu" aria-expanded="false" data-toggle data-fh-id="BTN-6.1" data-fh-name="Menu"><span class="fh-button__menu" aria-hidden="true"></span></button>
+    <button class="fh-button fh-button--ghost fh-button--icon" type="button" aria-label="Close" aria-expanded="true" data-toggle data-fh="BTN-6.1"><span class="fh-button__menu" aria-hidden="true"></span></button></dd></div>
+  <div><dt>Menu with label<code>--etched --pill · __label</code></dt><dd class="fh-cluster">
+    <button class="fh-button fh-button--etched fh-button--pill" type="button" aria-expanded="false" data-toggle data-fh-id="BTN-6.2" data-fh-name="Menu with label"><span class="fh-button__menu" aria-hidden="true"></span><span class="fh-button__label" data-closed="Menu" data-open="Close"></span></button>
+    <button class="fh-button fh-button--etched fh-button--pill" type="button" aria-expanded="true" data-toggle data-fh="BTN-6.2"><span class="fh-button__menu" aria-hidden="true"></span><span class="fh-button__label" data-closed="Menu" data-open="Close"></span></button></dd></div>
+  <div><dt>Back arrow<code>data-fh-morph="arrow"</code></dt><dd class="fh-cluster">
+    <button class="fh-button fh-button--etched fh-button--icon fh-button--pill" type="button" aria-label="Menu" aria-expanded="false" data-fh-morph="arrow" data-toggle data-fh-id="BTN-6.3" data-fh-name="Back arrow"><span class="fh-button__menu" aria-hidden="true"></span></button>
+    <button class="fh-button fh-button--etched fh-button--icon fh-button--pill" type="button" aria-label="Back" aria-expanded="true" data-fh-morph="arrow" data-toggle data-fh="BTN-6.3"><span class="fh-button__menu" aria-hidden="true"></span></button></dd></div>
+  <div><dt>Etched menu<code>--etched --icon --pill</code></dt><dd class="fh-cluster">
+    <button class="fh-button fh-button--etched fh-button--icon fh-button--pill" type="button" aria-label="Menu" aria-expanded="false" data-toggle data-fh-id="BTN-6.4" data-fh-name="Etched menu"><span class="fh-button__menu" aria-hidden="true"></span></button>
+    <button class="fh-button fh-button--etched fh-button--icon fh-button--pill" type="button" aria-label="Menu" aria-expanded="false" disabled data-fh="BTN-6.4"><span class="fh-button__menu" aria-hidden="true"></span></button></dd></div>
+  <div><dt>Soft menu<code>--soft --icon</code></dt><dd class="fh-cluster">
+    <button class="fh-button fh-button--soft fh-button--icon" type="button" aria-label="Menu" aria-expanded="false" data-toggle data-fh-id="BTN-6.5" data-fh-name="Soft menu"><span class="fh-button__menu" aria-hidden="true"></span></button>
+    <button class="fh-button fh-button--soft fh-button--icon" type="button" aria-label="Close" aria-expanded="true" data-toggle data-fh="BTN-6.5"><span class="fh-button__menu" aria-hidden="true"></span></button></dd></div>
 </dl>
           </div>
         </div>

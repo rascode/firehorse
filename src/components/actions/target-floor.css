@@ -18,7 +18,7 @@
 
 @layer fh.components {
   :where(
-    .fh-button:not([data-tone]):not([aria-busy="true"]):not(.fh-button--disc),
+    .fh-button:not([data-tone]):not([aria-busy="true"]):not(.fh-button--icon.fh-button--pill),
     .fh-segmented > label,
     :is(.fh-segment, .fh-dictate) > :is(a, button),
     .fh-tabs > :is(button, a),
@@ -35,7 +35,7 @@
   }
 
   :where(
-    .fh-button:not([data-tone]):not([aria-busy="true"]):not(.fh-button--disc),
+    .fh-button:not([data-tone]):not([aria-busy="true"]):not(.fh-button--icon.fh-button--pill),
     .fh-segmented > label,
     :is(.fh-segment, .fh-dictate) > :is(a, button),
     .fh-tabs > :is(button, a),
@@ -57,7 +57,7 @@
 
   @media (pointer: coarse) {
     :where(
-      .fh-button:not([data-tone]):not([aria-busy="true"]):not(.fh-button--disc),
+      .fh-button:not([data-tone]):not([aria-busy="true"]):not(.fh-button--icon.fh-button--pill),
       .fh-segmented > label,
       :is(.fh-segment, .fh-dictate) > :is(a, button),
       .fh-tabs > :is(button, a),

@@ -35,9 +35,6 @@
   @media (prefers-reduced-motion: reduce) {
     .fh-dialog--float,
     .fh-overlay-nav,
-    .fh-overlay-nav li,
-    .fh-burger__glyph,
-    .fh-burger__glyph::before,
-    .fh-burger__glyph::after { transition-duration: 0.01ms; }
+    .fh-overlay-nav li { transition-duration: 0.01ms; }
   }
 }

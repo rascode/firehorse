@@ -174,7 +174,7 @@ The closing ask. A display-size title and the actions on the left; the proof on 
     <p class="fh-lede">Two weeks from kickoff to a site your team can run. Fixed price, no retainer, and everything we build is yours.</p>
     <div class="fh-hero__actions">
       <a class="fh-button" href="#cta-band" data-fh="BTN" data-fh-slot="actions">Book a call</a>
-      <a class="fh-button fh-button--secondary" href="#cta-band" data-fh="BTN-1.5" data-fh-slot="actions">See pricing</a>
+      <a class="fh-button fh-button--etched" href="#cta-band" data-fh="BTN-2.1" data-fh-slot="actions">See pricing</a>
     </div>
   </div>
   <aside class="fh-cta-band__aside" aria-label="What to expect">

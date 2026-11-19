@@ -58,9 +58,9 @@ if (root) {
       li.append(thumb(i));
       li.insertAdjacentHTML("beforeend", `<button class="site-builder__pick" type="button" data-pick="${i}" aria-label="Edit slide ${i + 1}"${i === cur ? ' aria-pressed="true"' : ""}></button>
         <div class="site-builder__tools"><span>${pad(i + 1)}</span>
-          <button class="fh-button fh-button--sm fh-button--ghost fh-button--icon" type="button" data-move="-1" data-i="${i}" aria-label="Move slide ${i + 1} up"${i === 0 ? " disabled" : ""}><i class="fh-icon fh-icon--chevron-up" aria-hidden="true"></i></button>
-          <button class="fh-button fh-button--sm fh-button--ghost fh-button--icon" type="button" data-move="1" data-i="${i}" aria-label="Move slide ${i + 1} down"${i === deck.length - 1 ? " disabled" : ""}><i class="fh-icon fh-icon--chevron-down" aria-hidden="true"></i></button>
-          <button class="fh-button fh-button--sm fh-button--ghost fh-button--icon" type="button" data-remove="${i}" aria-label="Delete slide ${i + 1}"${deck.length === 1 ? " disabled" : ""}><i class="fh-icon fh-icon--trash-2" aria-hidden="true"></i></button>
+          <button class="fh-button fh-button--ghost fh-button--icon" type="button" data-move="-1" data-i="${i}" aria-label="Move slide ${i + 1} up"${i === 0 ? " disabled" : ""}><i class="fh-icon fh-icon--chevron-up" aria-hidden="true"></i></button>
+          <button class="fh-button fh-button--ghost fh-button--icon" type="button" data-move="1" data-i="${i}" aria-label="Move slide ${i + 1} down"${i === deck.length - 1 ? " disabled" : ""}><i class="fh-icon fh-icon--chevron-down" aria-hidden="true"></i></button>
+          <button class="fh-button fh-button--ghost fh-button--icon" type="button" data-remove="${i}" aria-label="Delete slide ${i + 1}"${deck.length === 1 ? " disabled" : ""}><i class="fh-icon fh-icon--trash-2" aria-hidden="true"></i></button>
         </div>`);
       return li;
     }));

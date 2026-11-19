@@ -10,7 +10,7 @@
    * holds a 1em icon in the tone; the title is bold at h4; the note is muted.
    *   <div class="fh-empty" data-tone="violet">
    *     <span class="fh-empty__icon"><i class="fh-icon fh-icon--inbox"></i></span>
-   *     <h4>No leads yet</h4><p>…</p><a class="fh-button fh-button--secondary" href="…">…</a>
+   *     <h4>No leads yet</h4><p>…</p><a class="fh-button fh-button--etched" href="…">…</a>
    *   </div>
    * The Empty module (EMP-3.1, admin) reads the same values, left-aligned and with no icon.
    * Family values, each a public knob set once here:

@@ -1283,10 +1283,6 @@ body::before {
 .site-type b { font-family: var(--fh-font-mono); font-size: var(--fh-text-small); font-weight: var(--fh-weight-medium); }
 .site-type span { color: var(--fh-color-text-subtle); font-size: 0.78rem; }
 
-/* Burgers */
-.fh-burger.site-hover { background-color: color-mix(in oklab, var(--fh-color-text) 7%, transparent); }
-.fh-burger.site-hover > span::after { inline-size: 70%; }
-.fh-burger.site-focus { outline: var(--fh-focus-width) solid var(--fh-color-focus); outline-offset: var(--fh-focus-offset); }
 .site-menu-static { position: static; display: block; opacity: 1; translate: none; margin-block-start: var(--fh-space-3); max-inline-size: 16rem; }
 .site-menu-static.fh-profile-menu { max-inline-size: 21rem; }
 
@@ -4224,7 +4220,7 @@ main > .fh-section[id] { scroll-margin-block-start: 0; }
 
     & .site-dock__title { max-inline-size: min(48cqi, 36rem); opacity: 1; translate: 0 0; }
     & :is(.fh-cubes, .fh-chips) { opacity: 1; visibility: visible; translate: 0 0; transition-delay: 0.1s, 0.1s, 0s; }
-    & .site-dock__actions .fh-button--outline {
+    & .site-dock__actions .fh-button--etched {
       --_bg: var(--fh-color-primary);
       --_fg: var(--fh-color-on-primary);
       --_shadow: var(--fh-button-shadow, none);
@@ -4236,7 +4232,7 @@ main > .fh-section[id] { scroll-margin-block-start: 0; }
   @container scroll-state(stuck: top) {
     .site-dock__title { max-inline-size: min(48cqi, 36rem); opacity: 1; translate: 0 0; }
     .site-dock :is(.fh-cubes, .fh-chips) { opacity: 1; visibility: visible; translate: 0 0; transition-delay: 0.1s, 0.1s, 0s; }
-    .site-dock__actions .fh-button--outline {
+    .site-dock__actions .fh-button--etched {
       --_bg: var(--fh-color-primary);
       --_fg: var(--fh-color-on-primary);
       --_shadow: var(--fh-button-shadow, none);
@@ -4259,7 +4255,7 @@ main > .fh-section[id] { scroll-margin-block-start: 0; }
   }
 
   /* Header hand-off: while the dock is engaged, the header CTA steps back to an inverted fill. */
-  :root:has(.site-dock[data-active="true"]) .site-header__actions > .fh-button:not(.fh-button--secondary, .fh-button--ghost) {
+  :root:has(.site-dock[data-active="true"]) .site-header__actions > .fh-button:not(.fh-button--etched, .fh-button--ghost) {
     --fh-button-bg: var(--fh-color-canvas);
     --fh-button-fg: var(--fh-color-text);
     --fh-button-border: color-mix(in oklab, var(--fh-color-text) 35%, transparent);

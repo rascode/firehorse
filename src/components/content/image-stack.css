@@ -246,9 +246,9 @@
    *     <figure class="fh-image-viewer__figure"><img class="fh-image-viewer__img" alt="…">
    *       <figcaption class="fh-image-viewer__caption">…</figcaption></figure>
    *     <p class="fh-image-viewer__count">2 / 3</p>
-   *     <button class="fh-button fh-button--disc fh-image-viewer__prev" aria-label="Previous image">…</button>
-   *     <button class="fh-button fh-button--disc fh-image-viewer__next" aria-label="Next image">…</button>
-   *     <button class="fh-button fh-button--disc fh-image-viewer__close" aria-label="Close">…</button>
+   *     <button class="fh-button fh-button--icon fh-button--pill fh-image-viewer__prev" aria-label="Previous image">…</button>
+   *     <button class="fh-button fh-button--icon fh-button--pill fh-image-viewer__next" aria-label="Next image">…</button>
+   *     <button class="fh-button fh-button--icon fh-button--pill fh-image-viewer__close" aria-label="Close">…</button>
    *   </dialog> */
   .fh-image-viewer {
     --_pad: var(--fh-image-viewer-pad, var(--fh-inset-card));

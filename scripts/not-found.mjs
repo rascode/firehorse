@@ -18,8 +18,8 @@ const main = `<main id="main" class="fh-main">
       <p class="fh-lede">The link may be old, or the page moved when the docs split into sections. Everything is still here, one click away.</p>
       <div class="fh-cluster" style="--fh-gap: var(--fh-space-3)">
         <a class="fh-button" href="/"><span class="fh-roll">Home</span></a>
-        <a class="fh-button fh-button--secondary" href="/components/"><span class="fh-roll">Components</span></a>
-        <a class="fh-button fh-button--secondary" href="/stable/"><span class="fh-roll">The Stable</span></a>
+        <a class="fh-button fh-button--etched" href="/components/"><span class="fh-roll">Components</span></a>
+        <a class="fh-button fh-button--etched" href="/stable/"><span class="fh-roll">The Stable</span></a>
       </div>
       <p class="fh-muted">Looking for a component? Press <kbd class="fh-kbd">⌘K</kbd> and type its name or Index ID.</p>
     </div>

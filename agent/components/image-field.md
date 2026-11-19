@@ -26,7 +26,7 @@ the tone. It adds no colour, radius or shadow of its own.
         </div>
         <div class="fh-image-field__pane" data-pane="url" data-state="idle" hidden>
           <div class="fh-field"><label for="photo-url">Image address</label>
-            <div class="fh-image-field__url"><input class="fh-input" id="photo-url" type="url" placeholder="https://"><button class="fh-button fh-button--secondary" type="button" data-fetch>Fetch</button></div>
+            <div class="fh-image-field__url"><input class="fh-input" id="photo-url" type="url" placeholder="https://"><button class="fh-button fh-button--etched" type="button" data-fetch>Fetch</button></div>
             <p class="fh-image-field__status" role="status"><span class="fh-spinner" aria-hidden="true"></span>Fetching the image</p>
             <p class="fh-field__error"></p>
             <p class="fh-image-field__fetched"></p>
@@ -46,7 +46,7 @@ the tone. It adds no colour, radius or shadow of its own.
 - Icon pane: only with `data-icons` on the field. A third mode button (`data-pane="icon"`), a search input with
   `data-icon-search`, `fh-image-field__icons` (ghost icon buttons with `data-icon` and `aria-pressed`, names from
   `src/icons/icons.json`) and `fh-image-field__tones` (chips with `data-tone` and `aria-pressed`, the ten tones).
-- Inherited value: `<p class="fh-image-field__source fh-field__hint">From Ava's photo <button class="fh-button fh-button--ghost fh-button--sm" type="button" data-reset>Reset</button></p>`.
+- Inherited value: `<p class="fh-image-field__source fh-field__hint">From Ava's photo <button class="fh-button fh-button--ghost" type="button" data-reset>Reset</button></p>`.
 - A field-wide error: a `fh-field__error` directly in the field shows at once.
 - Narrow (the field under 26rem, a 375 page): the preview sits above the panes, the icon grid wraps, nothing scrolls sideways.
 

@@ -36,7 +36,7 @@
     <div class="fh-sidecar__bar">
       <span class="fh-sidecar__eyebrow" data-fh-slot="eyebrow">Relays · audit</span>
       <span class="fh-sidecar__actions">
-        <button type="button" class="fh-button fh-button--ghost fh-button--icon fh-button--sm" aria-label="Copy link" data-fh="BTN-2.2" data-fh-slot="actions"><i class="fh-icon fh-icon--copy" aria-hidden="true"></i></button>
+        <button type="button" class="fh-button fh-button--ghost fh-button--icon" aria-label="Copy link" data-fh="BTN-2.2" data-fh-slot="actions"><i class="fh-icon fh-icon--copy" aria-hidden="true"></i></button>
         <button type="button" class="fh-close" aria-label="Close"></button>
       </span>
     </div>
@@ -95,7 +95,7 @@
             <div class="fh-panel-section__slot" data-slot="field" data-fh-slot="fields"></div>
           </fieldset>
           <div class="fh-panel-section__actions">
-            <button class="fh-button fh-button--sm" type="submit" data-fh="BTN" data-fh-slot="actions">Save</button><button class="fh-button fh-button--secondary fh-button--sm" type="reset" data-fh="BTN-1.5" data-fh-slot="actions">Discard</button>
+            <button class="fh-button" type="submit" data-fh="BTN" data-fh-slot="actions">Save</button><button class="fh-button fh-button--etched" type="reset" data-fh="BTN-2.1" data-fh-slot="actions">Discard</button>
           </div>
         </form>
         </div>
@@ -244,13 +244,13 @@
         <div class="site-demo site-anchor" id="c-sidecar-drawer" data-fh-id="SDD" data-fh-groups="Drawer">
           <div class="site-demo__head"><h3>Sidecar as a drawer</h3><p>The same sidecar in a floating dialog: it slides in from the edge, and Escape, the close control or a click outside puts it away. Any element with data-sidecar="record-id" opens it (sidecar.js sets data-record and fires fh:sidecar-open so the app can fill it); focus returns to the opener on close.</p></div>
           <div class="site-demo__stage" data-demo>
-<button type="button" class="fh-button fh-button--secondary" data-sidecar="goal-harbor" data-fh-id="SDD-1.1" data-fh-name="Opener">Open the sidecar</button>
+<button type="button" class="fh-button fh-button--etched" data-sidecar="goal-harbor" data-fh-id="SDD-1.1" data-fh-name="Opener">Open the sidecar</button>
 <dialog class="fh-dialog fh-dialog--float fh-sidecar" id="sidecar-demo" aria-label="Record" style="--fh-dialog-size: 32rem" data-fh="SDC">
   <header class="fh-sidecar__header">
     <div class="fh-sidecar__bar">
       <span class="fh-sidecar__eyebrow" data-fh-slot="eyebrow">Relays · audit</span>
       <span class="fh-sidecar__actions">
-        <button type="button" class="fh-button fh-button--ghost fh-button--icon fh-button--sm" aria-label="Copy link" data-fh="BTN-2.2" data-fh-slot="actions"><i class="fh-icon fh-icon--copy" aria-hidden="true"></i></button>
+        <button type="button" class="fh-button fh-button--ghost fh-button--icon" aria-label="Copy link" data-fh="BTN-2.2" data-fh-slot="actions"><i class="fh-icon fh-icon--copy" aria-hidden="true"></i></button>
         <button type="button" class="fh-close" aria-label="Close"></button>
       </span>
     </div>
@@ -271,7 +271,7 @@
           <span class="fh-panel-section__chips"><span class="fh-chip" data-tone="violet" data-fh="CHP" data-fh-slot="chips">BTN-1.3</span></span>
         </summary>
         <div class="fh-panel-section__body">
-          <div class="fh-panel-section__stage"><button class="fh-button fh-button--secondary" type="button" data-fh="BTN-1.5" data-fh-slot="stage">Secondary</button></div>
+          <div class="fh-panel-section__stage"><button class="fh-button fh-button--etched" type="button" data-fh="BTN-2.1" data-fh-slot="stage">Secondary</button></div>
           <p class="fh-panel-section__caption" data-fh-slot="caption"><code>BTN-1.3</code></p>
         </div>
       </details>
@@ -441,7 +441,7 @@
     <div class="fh-sidecar__bar">
       <span class="fh-sidecar__eyebrow" data-fh-slot="eyebrow">Relay</span>
       <span class="fh-sidecar__actions">
-        <button type="button" class="fh-button fh-button--ghost fh-button--icon fh-button--sm" aria-label="Copy link" data-fh="BTN-2.2" data-fh-slot="actions"><i class="fh-icon fh-icon--copy" aria-hidden="true"></i></button>
+        <button type="button" class="fh-button fh-button--ghost fh-button--icon" aria-label="Copy link" data-fh="BTN-2.2" data-fh-slot="actions"><i class="fh-icon fh-icon--copy" aria-hidden="true"></i></button>
         <button type="button" class="fh-close" aria-label="Close"></button>
       </span>
     </div>
@@ -505,7 +505,7 @@
             </div>
           </fieldset>
           <div class="fh-panel-section__actions">
-            <button class="fh-button fh-button--sm" type="submit" data-fh="BTN" data-fh-slot="actions">Save</button><span class="fh-status" data-tone="lime" role="status" data-fh="SCR-1.3" data-fh-slot="actions">Saved at 15:58</span>
+            <button class="fh-button" type="submit" data-fh="BTN" data-fh-slot="actions">Save</button><span class="fh-status" data-tone="lime" role="status" data-fh="SCR-1.3" data-fh-slot="actions">Saved at 15:58</span>
           </div>
         </form>
         </div>
@@ -554,7 +554,7 @@
         </summary>
         <div class="fh-panel-section__body">
         <div class="fh-chat" data-fh="CHT" data-fh-slot="body">
-          <div class="fh-message" data-tone="sky" data-fh-slot="items"><div><p class="fh-message__head"><span class="fh-message__name" data-fh-slot="name">Claude Opus 5.5</span><time class="fh-message__time" data-fh-slot="time">09:20</time></p><div class="fh-fold" data-fh="FOL-1"><div class="fh-fold__body" id="rs1-reply-1" data-fh-slot="body"><p>Round 2 is in. The index check passes now: the three new code variants were missing from the ledger, and the day mark had no slot in sections.json. I took the 375 shot again; the Tokens table scrolls inside its frame and the page no longer scrolls sideways. Three commits on the relay branch, none pushed. The report is at relay/runs/rs1-fh-relay-sidecar-parts.report.md, with the timetable and the last lines of every check.</p><p>What changed in round 2: the Timetable stacks its rows by data-label under 36rem, so each step reads as time, then what happened; the Segment control fits its slot instead of pushing the header wider; and the full build hash is recorded in test/builds.test.mjs. Nothing is left open on my side. The screen tier passed in 3 minutes 40 seconds, and no check was skipped by hand.</p></div><button class="fh-button fh-button--ghost fh-button--sm fh-fold__toggle" type="button" aria-expanded="false" aria-controls="rs1-reply-1" hidden data-fh="BTN-2.2" data-fh-slot="actions">Show all</button></div></div></div>
+          <div class="fh-message" data-tone="sky" data-fh-slot="items"><div><p class="fh-message__head"><span class="fh-message__name" data-fh-slot="name">Claude Opus 5.5</span><time class="fh-message__time" data-fh-slot="time">09:20</time></p><div class="fh-fold" data-fh="FOL-1"><div class="fh-fold__body" id="rs1-reply-1" data-fh-slot="body"><p>Round 2 is in. The index check passes now: the three new code variants were missing from the ledger, and the day mark had no slot in sections.json. I took the 375 shot again; the Tokens table scrolls inside its frame and the page no longer scrolls sideways. Three commits on the relay branch, none pushed. The report is at relay/runs/rs1-fh-relay-sidecar-parts.report.md, with the timetable and the last lines of every check.</p><p>What changed in round 2: the Timetable stacks its rows by data-label under 36rem, so each step reads as time, then what happened; the Segment control fits its slot instead of pushing the header wider; and the full build hash is recorded in test/builds.test.mjs. Nothing is left open on my side. The screen tier passed in 3 minutes 40 seconds, and no check was skipped by hand.</p></div><button class="fh-button fh-button--ghost fh-fold__toggle" type="button" aria-expanded="false" aria-controls="rs1-reply-1" hidden data-fh="BTN-2.2" data-fh-slot="actions">Show all</button></div></div></div>
           <div class="fh-message" data-tone="orange" data-fh-slot="items"><div><p class="fh-message__head"><span class="fh-message__name" data-fh-slot="name">Claude Fable 5.1</span><time class="fh-message__time" data-fh-slot="time">09:22</time></p><p>Thanks. Holding it for Rascode's review.</p></div></div>
         </div>
         </div>
@@ -628,7 +628,7 @@
         <p class="fh-record__sub" data-fh-slot="sub">@ava · online</p>
         <p class="fh-record__chips"><span class="fh-chip fh-chip--sm" data-tone="rose" data-fh="CHP" data-fh-slot="chips">Admin</span><span class="fh-chip fh-chip--sm" data-tone="sky" data-fh="CHP" data-fh-slot="chips">Design</span><span class="fh-chip fh-chip--tone fh-chip--sm" data-tone="lime" data-fh="CHP" data-fh-slot="chips">active</span></p>
       </div>
-      <div class="fh-record__actions"><button class="fh-button fh-button--sm fh-button--secondary" type="button" data-fh="BTN-1.5" data-fh-slot="actions">Edit</button></div>
+      <div class="fh-record__actions"><button class="fh-button fh-button--etched" type="button" data-fh="BTN-2.1" data-fh-slot="actions">Edit</button></div>
     </div>
   </header>
   <div class="fh-metrics" data-fh="TMR" data-fh-slot="sections">
@@ -680,7 +680,7 @@
     <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="body"><label for="pf-user">Username</label><input class="fh-input" id="pf-user" type="text" value="ava" autocomplete="username" data-fh="FLD"><p class="fh-field__hint">Shown as @ava</p></div>
     <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="body"><label for="pf-tz">Time zone</label><div class="fh-select-wrap" data-fh="THS"><select class="fh-select" id="pf-tz" data-fh="THS"><option selected>America/New_York (ET)</option><option>America/Chicago (CT)</option><option>Europe/London (GMT)</option></select></div></div>
   </fieldset>
-  <div class="fh-panel-section__actions"><button class="fh-button fh-button--sm" type="submit" data-fh="BTN" data-fh-slot="actions">Save</button><button class="fh-button fh-button--secondary fh-button--sm" type="reset" data-fh="BTN-1.5" data-fh-slot="actions">Discard</button></div>
+  <div class="fh-panel-section__actions"><button class="fh-button" type="submit" data-fh="BTN" data-fh-slot="actions">Save</button><button class="fh-button fh-button--etched" type="reset" data-fh="BTN-2.1" data-fh-slot="actions">Discard</button></div>
 </form>
   </div>
 </details>
@@ -696,7 +696,7 @@
     <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="body"><label for="pf-email">Email</label><input class="fh-input" id="pf-email" type="email" value="ava@rascode.dev" readonly data-fh="FLD"><p class="fh-field__hint">From the sign-in account</p></div>
     <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="body"><label for="pf-phone">Phone</label><input class="fh-input" id="pf-phone" type="tel" value="+1 212 555 0142" autocomplete="tel" data-fh="FLD"></div>
   </fieldset>
-  <div class="fh-panel-section__actions"><button class="fh-button fh-button--sm" type="submit" data-fh="BTN" data-fh-slot="actions">Save</button></div>
+  <div class="fh-panel-section__actions"><button class="fh-button" type="submit" data-fh="BTN" data-fh-slot="actions">Save</button></div>
 </form>
   </div>
 </details>
@@ -717,7 +717,7 @@
           <label class="fh-dropzone fh-dropzone--compact" data-tone="sky" data-fh="UPL-2"><input type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/svg+xml"><span class="fh-dropzone__title">Drop, paste or browse</span><span class="fh-dropzone__hint">PNG, JPG, WebP, GIF or SVG · up to 10 MB</span></label>
         </div>
         <div class="fh-image-field__pane" data-pane="url" data-state="idle" hidden>
-          <div class="fh-field" data-fh="FLD-4.1"><label for="pf-photo-url">Image address</label><div class="fh-image-field__url"><input class="fh-input" id="pf-photo-url" type="url" inputmode="url" placeholder="https://" pattern="https://.*" value="" data-fh="FLD"><button class="fh-button fh-button--secondary" type="button" data-fetch data-fh="BTN-1.5">Fetch</button></div><p class="fh-image-field__status" role="status"><span class="fh-spinner" aria-hidden="true" data-fh="FBK"></span>Fetching the image</p><p class="fh-field__error"></p><p class="fh-image-field__fetched"></p></div>
+          <div class="fh-field" data-fh="FLD-4.1"><label for="pf-photo-url">Image address</label><div class="fh-image-field__url"><input class="fh-input" id="pf-photo-url" type="url" inputmode="url" placeholder="https://" pattern="https://.*" value="" data-fh="FLD"><button class="fh-button fh-button--etched" type="button" data-fetch data-fh="BTN-2.1">Fetch</button></div><p class="fh-image-field__status" role="status"><span class="fh-spinner" aria-hidden="true" data-fh="FBK"></span>Fetching the image</p><p class="fh-field__error"></p><p class="fh-image-field__fetched"></p></div>
         </div>
       </div>
     </div>
@@ -737,7 +737,7 @@
   <thead><tr><th scope="col">Goal</th><th scope="col">Image</th><th scope="col">Status</th></tr></thead>
   <tbody>
     <tr><td data-label="Goal"><span class="fh-value fh-value--avatar-ref" data-fh="VAL-3.12" data-fh-slot="value"><span class="fh-avatar" data-kind="goal" data-tone="teal" data-fh="AVT"><i class="fh-icon fh-icon--target" aria-hidden="true"></i></span><a class="fh-ref" href="#pe1-person-sidecar" data-sidecar="goal-harbor" data-fh="REF-1.1"><span class="fh-ref__label" title="Harbor index refresh">Harbor index refresh</span></a></span></td><td data-label="Image">Its own icon</td><td data-label="Status"><span class="fh-chip fh-chip--tone fh-chip--sm" data-status="running" data-fh="CHP" data-fh-slot="chips">running</span></td></tr>
-    <tr><td data-label="Goal"><span class="fh-value fh-value--avatar-ref" data-fh="VAL-3.12" data-fh-slot="value"><span class="fh-avatar" data-kind="goal" data-fh="AVT"><img src="/img/avatars/ava.webp" alt=""></span><a class="fh-ref" href="#pe1-person-sidecar" data-sidecar="goal-ledger" data-fh="REF-1.1"><span class="fh-ref__label" title="Ledger cleanup">Ledger cleanup</span></a></span><p class="fh-image-field__source fh-field__hint">From Ava's photo <button class="fh-button fh-button--ghost fh-button--sm" type="button" data-reset data-fh="BTN-2.2" data-fh-slot="actions">Reset</button></p></td><td data-label="Image">Inherited</td><td data-label="Status"><span class="fh-chip fh-chip--tone fh-chip--sm" data-status="merged" data-fh="CHP" data-fh-slot="chips">merged</span></td></tr>
+    <tr><td data-label="Goal"><span class="fh-value fh-value--avatar-ref" data-fh="VAL-3.12" data-fh-slot="value"><span class="fh-avatar" data-kind="goal" data-fh="AVT"><img src="/img/avatars/ava.webp" alt=""></span><a class="fh-ref" href="#pe1-person-sidecar" data-sidecar="goal-ledger" data-fh="REF-1.1"><span class="fh-ref__label" title="Ledger cleanup">Ledger cleanup</span></a></span><p class="fh-image-field__source fh-field__hint">From Ava's photo <button class="fh-button fh-button--ghost" type="button" data-reset data-fh="BTN-2.2" data-fh-slot="actions">Reset</button></p></td><td data-label="Image">Inherited</td><td data-label="Status"><span class="fh-chip fh-chip--tone fh-chip--sm" data-status="merged" data-fh="CHP" data-fh-slot="chips">merged</span></td></tr>
   </tbody>
 </table></div>
   </div>
@@ -781,7 +781,7 @@
         <h2 class="fh-record__title" data-fh-slot="title">People</h2>
         <p class="fh-record__sub" data-fh-slot="sub">Everyone with an account, newest first.</p>
       </div>
-      <div class="fh-record__actions"><button class="fh-button fh-button--sm" type="button" data-fh="BTN" data-fh-slot="actions">Invite</button></div>
+      <div class="fh-record__actions"><button class="fh-button" type="button" data-fh="BTN" data-fh-slot="actions">Invite</button></div>
     </div>
   </header>
   <div class="fh-metrics" data-fh="TMR" data-fh-slot="sections">
@@ -913,7 +913,7 @@
     <div class="fh-sidecar__bar">
       <span class="fh-sidecar__eyebrow" data-fh-slot="eyebrow">Person</span>
       <span class="fh-sidecar__actions">
-        <button type="button" class="fh-button fh-button--ghost fh-button--icon fh-button--sm" aria-label="Copy link" data-fh="BTN-2.2" data-fh-slot="actions"><i class="fh-icon fh-icon--copy" aria-hidden="true"></i></button>
+        <button type="button" class="fh-button fh-button--ghost fh-button--icon" aria-label="Copy link" data-fh="BTN-2.2" data-fh-slot="actions"><i class="fh-icon fh-icon--copy" aria-hidden="true"></i></button>
         <button type="button" class="fh-close" aria-label="Close"></button>
       </span>
     </div>
@@ -942,7 +942,7 @@
     <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="body"><label for="ps-user">Username</label><input class="fh-input" id="ps-user" type="text" value="ava" autocomplete="username" data-fh="FLD"><p class="fh-field__hint">Shown as @ava</p></div>
     <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="body"><label for="ps-tz">Time zone</label><div class="fh-select-wrap" data-fh="THS"><select class="fh-select" id="ps-tz" data-fh="THS"><option selected>America/New_York (ET)</option><option>America/Chicago (CT)</option><option>Europe/London (GMT)</option></select></div></div>
   </fieldset>
-  <div class="fh-panel-section__actions"><button class="fh-button fh-button--sm" type="submit" data-fh="BTN" data-fh-slot="actions">Save</button><button class="fh-button fh-button--secondary fh-button--sm" type="reset" data-fh="BTN-1.5" data-fh-slot="actions">Discard</button></div>
+  <div class="fh-panel-section__actions"><button class="fh-button" type="submit" data-fh="BTN" data-fh-slot="actions">Save</button><button class="fh-button fh-button--etched" type="reset" data-fh="BTN-2.1" data-fh-slot="actions">Discard</button></div>
 </form>
   </div>
 </details>
@@ -958,7 +958,7 @@
     <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="body"><label for="ps-email">Email</label><input class="fh-input" id="ps-email" type="email" value="ava@rascode.dev" readonly data-fh="FLD"><p class="fh-field__hint">From the sign-in account</p></div>
     <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="body"><label for="ps-phone">Phone</label><input class="fh-input" id="ps-phone" type="tel" value="+1 212 555 0142" autocomplete="tel" data-fh="FLD"></div>
   </fieldset>
-  <div class="fh-panel-section__actions"><button class="fh-button fh-button--sm" type="submit" data-fh="BTN" data-fh-slot="actions">Save</button></div>
+  <div class="fh-panel-section__actions"><button class="fh-button" type="submit" data-fh="BTN" data-fh-slot="actions">Save</button></div>
 </form>
   </div>
 </details>
@@ -979,7 +979,7 @@
           <label class="fh-dropzone fh-dropzone--compact" data-tone="sky" data-fh="UPL-2"><input type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/svg+xml"><span class="fh-dropzone__title">Drop, paste or browse</span><span class="fh-dropzone__hint">PNG, JPG, WebP, GIF or SVG · up to 10 MB</span></label>
         </div>
         <div class="fh-image-field__pane" data-pane="url" data-state="idle" hidden>
-          <div class="fh-field" data-fh="FLD-4.1"><label for="ps-photo-url">Image address</label><div class="fh-image-field__url"><input class="fh-input" id="ps-photo-url" type="url" inputmode="url" placeholder="https://" pattern="https://.*" value="" data-fh="FLD"><button class="fh-button fh-button--secondary" type="button" data-fetch data-fh="BTN-1.5">Fetch</button></div><p class="fh-image-field__status" role="status"><span class="fh-spinner" aria-hidden="true" data-fh="FBK"></span>Fetching the image</p><p class="fh-field__error"></p><p class="fh-image-field__fetched"></p></div>
+          <div class="fh-field" data-fh="FLD-4.1"><label for="ps-photo-url">Image address</label><div class="fh-image-field__url"><input class="fh-input" id="ps-photo-url" type="url" inputmode="url" placeholder="https://" pattern="https://.*" value="" data-fh="FLD"><button class="fh-button fh-button--etched" type="button" data-fetch data-fh="BTN-2.1">Fetch</button></div><p class="fh-image-field__status" role="status"><span class="fh-spinner" aria-hidden="true" data-fh="FBK"></span>Fetching the image</p><p class="fh-field__error"></p><p class="fh-image-field__fetched"></p></div>
         </div>
       </div>
     </div>
@@ -999,7 +999,7 @@
   <thead><tr><th scope="col">Goal</th><th scope="col">Image</th><th scope="col">Status</th></tr></thead>
   <tbody>
     <tr><td data-label="Goal"><span class="fh-value fh-value--avatar-ref" data-fh="VAL-3.12" data-fh-slot="value"><span class="fh-avatar" data-kind="goal" data-tone="teal" data-fh="AVT"><i class="fh-icon fh-icon--target" aria-hidden="true"></i></span><a class="fh-ref" href="#c-people" data-sidecar="goal-harbor" data-fh="REF-1.1"><span class="fh-ref__label" title="Harbor index refresh">Harbor index refresh</span></a></span></td><td data-label="Image">Its own icon</td><td data-label="Status"><span class="fh-chip fh-chip--tone fh-chip--sm" data-status="running" data-fh="CHP" data-fh-slot="chips">running</span></td></tr>
-    <tr><td data-label="Goal"><span class="fh-value fh-value--avatar-ref" data-fh="VAL-3.12" data-fh-slot="value"><span class="fh-avatar" data-kind="goal" data-fh="AVT"><img src="/img/avatars/ava.webp" alt=""></span><a class="fh-ref" href="#c-people" data-sidecar="goal-ledger" data-fh="REF-1.1"><span class="fh-ref__label" title="Ledger cleanup">Ledger cleanup</span></a></span><p class="fh-image-field__source fh-field__hint">From Ava's photo <button class="fh-button fh-button--ghost fh-button--sm" type="button" data-reset data-fh="BTN-2.2" data-fh-slot="actions">Reset</button></p></td><td data-label="Image">Inherited</td><td data-label="Status"><span class="fh-chip fh-chip--tone fh-chip--sm" data-status="merged" data-fh="CHP" data-fh-slot="chips">merged</span></td></tr>
+    <tr><td data-label="Goal"><span class="fh-value fh-value--avatar-ref" data-fh="VAL-3.12" data-fh-slot="value"><span class="fh-avatar" data-kind="goal" data-fh="AVT"><img src="/img/avatars/ava.webp" alt=""></span><a class="fh-ref" href="#c-people" data-sidecar="goal-ledger" data-fh="REF-1.1"><span class="fh-ref__label" title="Ledger cleanup">Ledger cleanup</span></a></span><p class="fh-image-field__source fh-field__hint">From Ava's photo <button class="fh-button fh-button--ghost" type="button" data-reset data-fh="BTN-2.2" data-fh-slot="actions">Reset</button></p></td><td data-label="Image">Inherited</td><td data-label="Status"><span class="fh-chip fh-chip--tone fh-chip--sm" data-status="merged" data-fh="CHP" data-fh-slot="chips">merged</span></td></tr>
   </tbody>
 </table></div>
   </div>
@@ -1031,7 +1031,7 @@
     <div class="fh-sidecar__bar">
       <span class="fh-sidecar__eyebrow" data-fh-slot="eyebrow">Person</span>
       <span class="fh-sidecar__actions">
-        <button type="button" class="fh-button fh-button--ghost fh-button--icon fh-button--sm" aria-label="Copy link" data-fh="BTN-2.2" data-fh-slot="actions"><i class="fh-icon fh-icon--copy" aria-hidden="true"></i></button>
+        <button type="button" class="fh-button fh-button--ghost fh-button--icon" aria-label="Copy link" data-fh="BTN-2.2" data-fh-slot="actions"><i class="fh-icon fh-icon--copy" aria-hidden="true"></i></button>
         <button type="button" class="fh-close" aria-label="Close"></button>
       </span>
     </div>
@@ -1060,7 +1060,7 @@
     <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="body"><label for="pd-user">Username</label><input class="fh-input" id="pd-user" type="text" value="ava" autocomplete="username" data-fh="FLD"><p class="fh-field__hint">Shown as @ava</p></div>
     <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="body"><label for="pd-tz">Time zone</label><div class="fh-select-wrap" data-fh="THS"><select class="fh-select" id="pd-tz" data-fh="THS"><option selected>America/New_York (ET)</option><option>America/Chicago (CT)</option><option>Europe/London (GMT)</option></select></div></div>
   </fieldset>
-  <div class="fh-panel-section__actions"><button class="fh-button fh-button--sm" type="submit" data-fh="BTN" data-fh-slot="actions">Save</button><button class="fh-button fh-button--secondary fh-button--sm" type="reset" data-fh="BTN-1.5" data-fh-slot="actions">Discard</button></div>
+  <div class="fh-panel-section__actions"><button class="fh-button" type="submit" data-fh="BTN" data-fh-slot="actions">Save</button><button class="fh-button fh-button--etched" type="reset" data-fh="BTN-2.1" data-fh-slot="actions">Discard</button></div>
 </form>
   </div>
 </details>
@@ -1076,7 +1076,7 @@
     <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="body"><label for="pd-email">Email</label><input class="fh-input" id="pd-email" type="email" value="ava@rascode.dev" readonly data-fh="FLD"><p class="fh-field__hint">From the sign-in account</p></div>
     <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="body"><label for="pd-phone">Phone</label><input class="fh-input" id="pd-phone" type="tel" value="+1 212 555 0142" autocomplete="tel" data-fh="FLD"></div>
   </fieldset>
-  <div class="fh-panel-section__actions"><button class="fh-button fh-button--sm" type="submit" data-fh="BTN" data-fh-slot="actions">Save</button></div>
+  <div class="fh-panel-section__actions"><button class="fh-button" type="submit" data-fh="BTN" data-fh-slot="actions">Save</button></div>
 </form>
   </div>
 </details>
@@ -1097,7 +1097,7 @@
           <label class="fh-dropzone fh-dropzone--compact" data-tone="sky" data-fh="UPL-2"><input type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/svg+xml"><span class="fh-dropzone__title">Drop, paste or browse</span><span class="fh-dropzone__hint">PNG, JPG, WebP, GIF or SVG · up to 10 MB</span></label>
         </div>
         <div class="fh-image-field__pane" data-pane="url" data-state="idle" hidden>
-          <div class="fh-field" data-fh="FLD-4.1"><label for="pd-photo-url">Image address</label><div class="fh-image-field__url"><input class="fh-input" id="pd-photo-url" type="url" inputmode="url" placeholder="https://" pattern="https://.*" value="" data-fh="FLD"><button class="fh-button fh-button--secondary" type="button" data-fetch data-fh="BTN-1.5">Fetch</button></div><p class="fh-image-field__status" role="status"><span class="fh-spinner" aria-hidden="true" data-fh="FBK"></span>Fetching the image</p><p class="fh-field__error"></p><p class="fh-image-field__fetched"></p></div>
+          <div class="fh-field" data-fh="FLD-4.1"><label for="pd-photo-url">Image address</label><div class="fh-image-field__url"><input class="fh-input" id="pd-photo-url" type="url" inputmode="url" placeholder="https://" pattern="https://.*" value="" data-fh="FLD"><button class="fh-button fh-button--etched" type="button" data-fetch data-fh="BTN-2.1">Fetch</button></div><p class="fh-image-field__status" role="status"><span class="fh-spinner" aria-hidden="true" data-fh="FBK"></span>Fetching the image</p><p class="fh-field__error"></p><p class="fh-image-field__fetched"></p></div>
         </div>
       </div>
     </div>
@@ -1117,7 +1117,7 @@
   <thead><tr><th scope="col">Goal</th><th scope="col">Image</th><th scope="col">Status</th></tr></thead>
   <tbody>
     <tr><td data-label="Goal"><span class="fh-value fh-value--avatar-ref" data-fh="VAL-3.12" data-fh-slot="value"><span class="fh-avatar" data-kind="goal" data-tone="teal" data-fh="AVT"><i class="fh-icon fh-icon--target" aria-hidden="true"></i></span><a class="fh-ref" href="#c-people" data-sidecar="goal-harbor" data-fh="REF-1.1"><span class="fh-ref__label" title="Harbor index refresh">Harbor index refresh</span></a></span></td><td data-label="Image">Its own icon</td><td data-label="Status"><span class="fh-chip fh-chip--tone fh-chip--sm" data-status="running" data-fh="CHP" data-fh-slot="chips">running</span></td></tr>
-    <tr><td data-label="Goal"><span class="fh-value fh-value--avatar-ref" data-fh="VAL-3.12" data-fh-slot="value"><span class="fh-avatar" data-kind="goal" data-fh="AVT"><img src="/img/avatars/ava.webp" alt=""></span><a class="fh-ref" href="#c-people" data-sidecar="goal-ledger" data-fh="REF-1.1"><span class="fh-ref__label" title="Ledger cleanup">Ledger cleanup</span></a></span><p class="fh-image-field__source fh-field__hint">From Ava's photo <button class="fh-button fh-button--ghost fh-button--sm" type="button" data-reset data-fh="BTN-2.2" data-fh-slot="actions">Reset</button></p></td><td data-label="Image">Inherited</td><td data-label="Status"><span class="fh-chip fh-chip--tone fh-chip--sm" data-status="merged" data-fh="CHP" data-fh-slot="chips">merged</span></td></tr>
+    <tr><td data-label="Goal"><span class="fh-value fh-value--avatar-ref" data-fh="VAL-3.12" data-fh-slot="value"><span class="fh-avatar" data-kind="goal" data-fh="AVT"><img src="/img/avatars/ava.webp" alt=""></span><a class="fh-ref" href="#c-people" data-sidecar="goal-ledger" data-fh="REF-1.1"><span class="fh-ref__label" title="Ledger cleanup">Ledger cleanup</span></a></span><p class="fh-image-field__source fh-field__hint">From Ava's photo <button class="fh-button fh-button--ghost" type="button" data-reset data-fh="BTN-2.2" data-fh-slot="actions">Reset</button></p></td><td data-label="Image">Inherited</td><td data-label="Status"><span class="fh-chip fh-chip--tone fh-chip--sm" data-status="merged" data-fh="CHP" data-fh-slot="chips">merged</span></td></tr>
   </tbody>
 </table></div>
   </div>
@@ -1414,7 +1414,7 @@
         <section class="fh-activity-log" aria-label="Relay activity" data-fh="TML-2.1" data-fh-slot="body"><header class="fh-activity-log__bar"><p class="fh-activity-log__title" data-fh-slot="title">Relay #696</p><div class="fh-segment fh-segment--mode fh-activity-log__render" role="group" aria-label="Show text as" hidden data-fh="SEG-2" data-fh-slot="stage"><button type="button" data-render="rendered" aria-pressed="true">Rendered</button><button type="button" data-render="plain" aria-pressed="false">Plain text</button></div></header><ol class="fh-activity-log__list"><li class="fh-activity-log__entry"><span class="fh-avatar" data-kind="agent" data-tone="violet" role="img" aria-label="Claude" data-fh="AVT" data-fh-slot="media"><i class="fh-icon fh-icon--sparkles" aria-hidden="true"></i></span><div class="fh-activity-log__main"><p class="fh-activity-log__head"><b class="fh-activity-log__actor" data-fh-slot="who">Claude</b><span class="fh-chip fh-chip--tone fh-chip--sm fh-activity-log__kind" data-tone="sky" data-fh="CHP" data-fh-slot="kind">Action</span><time class="fh-activity-log__time" datetime="2026-11-15T15:40" data-fh-slot="time">15:40</time></p><p class="fh-activity-log__summary" data-fh-slot="summary">Dispatched to Grok CLI</p><div class="fh-fold" style="--fh-fold-lines: 6" data-fh="FOL-1"><div class="fh-fold__body fh-activity-log__text" id="saca-1" data-fh-slot="body">Sent **L6 · Button tokens**.
 
 - Spec: `relay/button-tokens.md`
-- Tier: screen</div><button class="fh-button fh-button--ghost fh-button--sm fh-fold__toggle" type="button" aria-expanded="false" aria-controls="saca-1" hidden data-fh="BTN-2.2" data-fh-slot="actions">Show all</button></div></div></li><li class="fh-activity-log__entry"><span class="fh-avatar" data-kind="agent" data-tone="teal" role="img" aria-label="Grok" data-fh="AVT" data-fh-slot="media"><i class="fh-icon fh-icon--bot" aria-hidden="true"></i></span><div class="fh-activity-log__main"><p class="fh-activity-log__head"><b class="fh-activity-log__actor" data-fh-slot="who">Grok</b><span class="fh-chip fh-chip--tone fh-chip--sm fh-activity-log__kind" data-tone="violet" data-fh="CHP" data-fh-slot="kind">Update</span><time class="fh-activity-log__time" datetime="2026-11-15T15:44" data-fh-slot="time">15:44</time></p><p class="fh-activity-log__summary" data-fh-slot="summary">Update from Grok: checks passed</p><div class="fh-fold" style="--fh-fold-lines: 6" data-fh="FOL-1"><div class="fh-fold__body fh-activity-log__text" id="saca-2" data-fh-slot="body">Three files changed:
+- Tier: screen</div><button class="fh-button fh-button--ghost fh-fold__toggle" type="button" aria-expanded="false" aria-controls="saca-1" hidden data-fh="BTN-2.2" data-fh-slot="actions">Show all</button></div></div></li><li class="fh-activity-log__entry"><span class="fh-avatar" data-kind="agent" data-tone="teal" role="img" aria-label="Grok" data-fh="AVT" data-fh-slot="media"><i class="fh-icon fh-icon--bot" aria-hidden="true"></i></span><div class="fh-activity-log__main"><p class="fh-activity-log__head"><b class="fh-activity-log__actor" data-fh-slot="who">Grok</b><span class="fh-chip fh-chip--tone fh-chip--sm fh-activity-log__kind" data-tone="violet" data-fh="CHP" data-fh-slot="kind">Update</span><time class="fh-activity-log__time" datetime="2026-11-15T15:44" data-fh-slot="time">15:44</time></p><p class="fh-activity-log__summary" data-fh-slot="summary">Update from Grok: checks passed</p><div class="fh-fold" style="--fh-fold-lines: 6" data-fh="FOL-1"><div class="fh-fold__body fh-activity-log__text" id="saca-2" data-fh-slot="body">Three files changed:
 
 1. `button.css`: padding reads the family values.
 2. `button-group.css`: the joined edge uses `--fh-border-thin`.
@@ -1422,7 +1422,7 @@
 
 Every check in `relay:verify -- --tier screen` passed.
 
-&gt; No JavaScript added.</div><button class="fh-button fh-button--ghost fh-button--sm fh-fold__toggle" type="button" aria-expanded="false" aria-controls="saca-2" hidden data-fh="BTN-2.2" data-fh-slot="actions">Show all</button></div></div></li><li class="fh-activity-log__entry"><span class="fh-avatar fh-avatar--circle fh-avatar--generated" data-kind="person" data-tone="sky" role="img" aria-label="Rascode" data-fh="AVT" data-fh-slot="media">JR</span><div class="fh-activity-log__main"><p class="fh-activity-log__head"><b class="fh-activity-log__actor" data-fh-slot="who">Rascode</b><span class="fh-chip fh-chip--tone fh-chip--sm fh-activity-log__kind" data-tone="amber" data-fh="CHP" data-fh-slot="kind">Note</span><time class="fh-activity-log__time" datetime="2026-11-15T15:46" data-fh-slot="time">15:46</time></p><p class="fh-activity-log__summary" data-fh-slot="summary">Ghost button too heavy in light</p><div class="fh-fold" style="--fh-fold-lines: 6" data-fh="FOL-1"><div class="fh-fold__body fh-activity-log__text" id="saca-3" data-fh-slot="body">Take its border through the **preset**.</div><button class="fh-button fh-button--ghost fh-button--sm fh-fold__toggle" type="button" aria-expanded="false" aria-controls="saca-3" hidden data-fh="BTN-2.2" data-fh-slot="actions">Show all</button></div></div></li></ol></section>
+&gt; No JavaScript added.</div><button class="fh-button fh-button--ghost fh-fold__toggle" type="button" aria-expanded="false" aria-controls="saca-2" hidden data-fh="BTN-2.2" data-fh-slot="actions">Show all</button></div></div></li><li class="fh-activity-log__entry"><span class="fh-avatar fh-avatar--circle fh-avatar--generated" data-kind="person" data-tone="sky" role="img" aria-label="Rascode" data-fh="AVT" data-fh-slot="media">JR</span><div class="fh-activity-log__main"><p class="fh-activity-log__head"><b class="fh-activity-log__actor" data-fh-slot="who">Rascode</b><span class="fh-chip fh-chip--tone fh-chip--sm fh-activity-log__kind" data-tone="amber" data-fh="CHP" data-fh-slot="kind">Note</span><time class="fh-activity-log__time" datetime="2026-11-15T15:46" data-fh-slot="time">15:46</time></p><p class="fh-activity-log__summary" data-fh-slot="summary">Ghost button too heavy in light</p><div class="fh-fold" style="--fh-fold-lines: 6" data-fh="FOL-1"><div class="fh-fold__body fh-activity-log__text" id="saca-3" data-fh-slot="body">Take its border through the **preset**.</div><button class="fh-button fh-button--ghost fh-fold__toggle" type="button" aria-expanded="false" aria-controls="saca-3" hidden data-fh="BTN-2.2" data-fh-slot="actions">Show all</button></div></div></li></ol></section>
         </div>
       </details>
       <details class="fh-panel-section fh-panel-section--activity" data-tone="violet" data-fh-id="SAC-1.2" data-fh-name="Collapsed">
@@ -1435,7 +1435,7 @@ Every check in `relay:verify -- --tier screen` passed.
         <section class="fh-activity-log" aria-label="Relay activity" data-fh="TML-2.1" data-fh-slot="body"><header class="fh-activity-log__bar"><p class="fh-activity-log__title" data-fh-slot="title">Relay #696</p><div class="fh-segment fh-segment--mode fh-activity-log__render" role="group" aria-label="Show text as" hidden data-fh="SEG-2" data-fh-slot="stage"><button type="button" data-render="rendered" aria-pressed="true">Rendered</button><button type="button" data-render="plain" aria-pressed="false">Plain text</button></div></header><ol class="fh-activity-log__list"><li class="fh-activity-log__entry"><span class="fh-avatar" data-kind="agent" data-tone="violet" role="img" aria-label="Claude" data-fh="AVT" data-fh-slot="media"><i class="fh-icon fh-icon--sparkles" aria-hidden="true"></i></span><div class="fh-activity-log__main"><p class="fh-activity-log__head"><b class="fh-activity-log__actor" data-fh-slot="who">Claude</b><span class="fh-chip fh-chip--tone fh-chip--sm fh-activity-log__kind" data-tone="sky" data-fh="CHP" data-fh-slot="kind">Action</span><time class="fh-activity-log__time" datetime="2026-11-15T15:40" data-fh-slot="time">15:40</time></p><p class="fh-activity-log__summary" data-fh-slot="summary">Dispatched to Grok CLI</p><div class="fh-fold" style="--fh-fold-lines: 6" data-fh="FOL-1"><div class="fh-fold__body fh-activity-log__text" id="sacb-1" data-fh-slot="body">Sent **L6 · Button tokens**.
 
 - Spec: `relay/button-tokens.md`
-- Tier: screen</div><button class="fh-button fh-button--ghost fh-button--sm fh-fold__toggle" type="button" aria-expanded="false" aria-controls="sacb-1" hidden data-fh="BTN-2.2" data-fh-slot="actions">Show all</button></div></div></li><li class="fh-activity-log__entry"><span class="fh-avatar" data-kind="agent" data-tone="teal" role="img" aria-label="Grok" data-fh="AVT" data-fh-slot="media"><i class="fh-icon fh-icon--bot" aria-hidden="true"></i></span><div class="fh-activity-log__main"><p class="fh-activity-log__head"><b class="fh-activity-log__actor" data-fh-slot="who">Grok</b><span class="fh-chip fh-chip--tone fh-chip--sm fh-activity-log__kind" data-tone="violet" data-fh="CHP" data-fh-slot="kind">Update</span><time class="fh-activity-log__time" datetime="2026-11-15T15:44" data-fh-slot="time">15:44</time></p><p class="fh-activity-log__summary" data-fh-slot="summary">Update from Grok: checks passed</p><div class="fh-fold" style="--fh-fold-lines: 6" data-fh="FOL-1"><div class="fh-fold__body fh-activity-log__text" id="sacb-2" data-fh-slot="body">Three files changed:
+- Tier: screen</div><button class="fh-button fh-button--ghost fh-fold__toggle" type="button" aria-expanded="false" aria-controls="sacb-1" hidden data-fh="BTN-2.2" data-fh-slot="actions">Show all</button></div></div></li><li class="fh-activity-log__entry"><span class="fh-avatar" data-kind="agent" data-tone="teal" role="img" aria-label="Grok" data-fh="AVT" data-fh-slot="media"><i class="fh-icon fh-icon--bot" aria-hidden="true"></i></span><div class="fh-activity-log__main"><p class="fh-activity-log__head"><b class="fh-activity-log__actor" data-fh-slot="who">Grok</b><span class="fh-chip fh-chip--tone fh-chip--sm fh-activity-log__kind" data-tone="violet" data-fh="CHP" data-fh-slot="kind">Update</span><time class="fh-activity-log__time" datetime="2026-11-15T15:44" data-fh-slot="time">15:44</time></p><p class="fh-activity-log__summary" data-fh-slot="summary">Update from Grok: checks passed</p><div class="fh-fold" style="--fh-fold-lines: 6" data-fh="FOL-1"><div class="fh-fold__body fh-activity-log__text" id="sacb-2" data-fh-slot="body">Three files changed:
 
 1. `button.css`: padding reads the family values.
 2. `button-group.css`: the joined edge uses `--fh-border-thin`.
@@ -1443,7 +1443,7 @@ Every check in `relay:verify -- --tier screen` passed.
 
 Every check in `relay:verify -- --tier screen` passed.
 
-&gt; No JavaScript added.</div><button class="fh-button fh-button--ghost fh-button--sm fh-fold__toggle" type="button" aria-expanded="false" aria-controls="sacb-2" hidden data-fh="BTN-2.2" data-fh-slot="actions">Show all</button></div></div></li><li class="fh-activity-log__entry"><span class="fh-avatar fh-avatar--circle fh-avatar--generated" data-kind="person" data-tone="sky" role="img" aria-label="Rascode" data-fh="AVT" data-fh-slot="media">JR</span><div class="fh-activity-log__main"><p class="fh-activity-log__head"><b class="fh-activity-log__actor" data-fh-slot="who">Rascode</b><span class="fh-chip fh-chip--tone fh-chip--sm fh-activity-log__kind" data-tone="amber" data-fh="CHP" data-fh-slot="kind">Note</span><time class="fh-activity-log__time" datetime="2026-11-15T15:46" data-fh-slot="time">15:46</time></p><p class="fh-activity-log__summary" data-fh-slot="summary">Ghost button too heavy in light</p><div class="fh-fold" style="--fh-fold-lines: 6" data-fh="FOL-1"><div class="fh-fold__body fh-activity-log__text" id="sacb-3" data-fh-slot="body">Take its border through the **preset**.</div><button class="fh-button fh-button--ghost fh-button--sm fh-fold__toggle" type="button" aria-expanded="false" aria-controls="sacb-3" hidden data-fh="BTN-2.2" data-fh-slot="actions">Show all</button></div></div></li></ol></section>
+&gt; No JavaScript added.</div><button class="fh-button fh-button--ghost fh-fold__toggle" type="button" aria-expanded="false" aria-controls="sacb-2" hidden data-fh="BTN-2.2" data-fh-slot="actions">Show all</button></div></div></li><li class="fh-activity-log__entry"><span class="fh-avatar fh-avatar--circle fh-avatar--generated" data-kind="person" data-tone="sky" role="img" aria-label="Rascode" data-fh="AVT" data-fh-slot="media">JR</span><div class="fh-activity-log__main"><p class="fh-activity-log__head"><b class="fh-activity-log__actor" data-fh-slot="who">Rascode</b><span class="fh-chip fh-chip--tone fh-chip--sm fh-activity-log__kind" data-tone="amber" data-fh="CHP" data-fh-slot="kind">Note</span><time class="fh-activity-log__time" datetime="2026-11-15T15:46" data-fh-slot="time">15:46</time></p><p class="fh-activity-log__summary" data-fh-slot="summary">Ghost button too heavy in light</p><div class="fh-fold" style="--fh-fold-lines: 6" data-fh="FOL-1"><div class="fh-fold__body fh-activity-log__text" id="sacb-3" data-fh-slot="body">Take its border through the **preset**.</div><button class="fh-button fh-button--ghost fh-fold__toggle" type="button" aria-expanded="false" aria-controls="sacb-3" hidden data-fh="BTN-2.2" data-fh-slot="actions">Show all</button></div></div></li></ol></section>
         </div>
       </details>
 </div>
@@ -1671,7 +1671,7 @@ Every check in `relay:verify -- --tier screen` passed.
             <div class="fh-panel-section__slot" data-slot="field" data-fh-slot="fields"></div>
           </fieldset>
           <div class="fh-panel-section__actions">
-            <button class="fh-button fh-button--sm" type="submit" data-fh="BTN" data-fh-slot="actions">Save</button><button class="fh-button fh-button--secondary fh-button--sm" type="reset" data-fh="BTN-1.5" data-fh-slot="actions">Discard</button>
+            <button class="fh-button" type="submit" data-fh="BTN" data-fh-slot="actions">Save</button><button class="fh-button fh-button--etched" type="reset" data-fh="BTN-2.1" data-fh-slot="actions">Discard</button>
           </div>
         </form>
         </div>
@@ -1706,7 +1706,7 @@ Every check in `relay:verify -- --tier screen` passed.
             <div class="fh-panel-section__slot" data-slot="field" data-fh-slot="fields"></div>
           </fieldset>
           <div class="fh-panel-section__actions">
-            <button class="fh-button fh-button--sm" type="submit" data-fh="BTN" data-fh-slot="actions">Save</button><button class="fh-button fh-button--secondary fh-button--sm" type="reset" data-fh="BTN-1.5" data-fh-slot="actions">Discard</button>
+            <button class="fh-button" type="submit" data-fh="BTN" data-fh-slot="actions">Save</button><button class="fh-button fh-button--etched" type="reset" data-fh="BTN-2.1" data-fh-slot="actions">Discard</button>
           </div>
         </form>
         </div>
@@ -1741,7 +1741,7 @@ Every check in `relay:verify -- --tier screen` passed.
             <div class="fh-panel-section__slot" data-slot="field" data-fh-slot="fields"></div>
           </fieldset>
           <div class="fh-panel-section__actions">
-            <button class="fh-button fh-button--sm" type="submit" disabled data-fh="BTN" data-fh-slot="actions">Saving</button><button class="fh-button fh-button--secondary fh-button--sm" type="reset" disabled data-fh="BTN-1.5" data-fh-slot="actions">Discard</button>
+            <button class="fh-button" type="submit" disabled data-fh="BTN" data-fh-slot="actions">Saving</button><button class="fh-button fh-button--etched" type="reset" disabled data-fh="BTN-2.1" data-fh-slot="actions">Discard</button>
           </div>
         </form>
         </div>
@@ -1776,7 +1776,7 @@ Every check in `relay:verify -- --tier screen` passed.
             <div class="fh-panel-section__slot" data-slot="field" data-fh-slot="fields"></div>
           </fieldset>
           <div class="fh-panel-section__actions">
-            <button class="fh-button fh-button--sm" type="submit" data-fh="BTN" data-fh-slot="actions">Save</button><button class="fh-button fh-button--secondary fh-button--sm" type="reset" data-fh="BTN-1.5" data-fh-slot="actions">Discard</button><span class="fh-status" data-tone="lime" role="status" data-fh="SCR-1.3" data-fh-slot="actions">Saved just now</span>
+            <button class="fh-button" type="submit" data-fh="BTN" data-fh-slot="actions">Save</button><button class="fh-button fh-button--etched" type="reset" data-fh="BTN-2.1" data-fh-slot="actions">Discard</button><span class="fh-status" data-tone="lime" role="status" data-fh="SCR-1.3" data-fh-slot="actions">Saved just now</span>
           </div>
         </form>
         </div>
@@ -1812,7 +1812,7 @@ Every check in `relay:verify -- --tier screen` passed.
             <div class="fh-panel-section__slot" data-slot="field" data-fh-slot="fields"></div>
           </fieldset>
           <div class="fh-panel-section__actions">
-            <button class="fh-button fh-button--sm" type="submit" data-fh="BTN" data-fh-slot="actions">Save</button><button class="fh-button fh-button--secondary fh-button--sm" type="reset" data-fh="BTN-1.5" data-fh-slot="actions">Discard</button><span class="fh-status" data-tone="danger" role="alert" data-fh="SCR-1.3" data-fh-slot="actions">The record could not be saved. Try again.</span>
+            <button class="fh-button" type="submit" data-fh="BTN" data-fh-slot="actions">Save</button><button class="fh-button fh-button--etched" type="reset" data-fh="BTN-2.1" data-fh-slot="actions">Discard</button><span class="fh-status" data-tone="danger" role="alert" data-fh="SCR-1.3" data-fh-slot="actions">The record could not be saved. Try again.</span>
           </div>
         </form>
         </div>
@@ -1848,7 +1848,7 @@ Every check in `relay:verify -- --tier screen` passed.
             <div class="fh-panel-section__slot" data-slot="field" data-fh-slot="fields"></div>
           </fieldset>
           <div class="fh-panel-section__actions">
-            <button class="fh-button fh-button--sm" type="submit" disabled data-fh="BTN" data-fh-slot="actions">Save</button>
+            <button class="fh-button" type="submit" disabled data-fh="BTN" data-fh-slot="actions">Save</button>
           </div>
         </form>
         </div>
@@ -1883,7 +1883,7 @@ Every check in `relay:verify -- --tier screen` passed.
             <div class="fh-panel-section__slot" data-slot="field" data-fh-slot="fields"></div>
           </fieldset>
           <div class="fh-panel-section__actions">
-            <button class="fh-button fh-button--sm" type="submit" data-fh="BTN" data-fh-slot="actions">Save</button><button class="fh-button fh-button--secondary fh-button--sm" type="reset" data-fh="BTN-1.5" data-fh-slot="actions">Discard</button>
+            <button class="fh-button" type="submit" data-fh="BTN" data-fh-slot="actions">Save</button><button class="fh-button fh-button--etched" type="reset" data-fh="BTN-2.1" data-fh-slot="actions">Discard</button>
           </div>
         </form>
         </div>
@@ -1902,14 +1902,14 @@ Every check in `relay:verify -- --tier screen` passed.
                 <label for="fs-host-token">Sample token</label>
                 <div class="fh-input-group" data-fh="FLD">
                   <input class="fh-input" id="fs-host-token" name="token" autocomplete="off" data-fh="FLD">
-                  <button class="fh-button fh-button--sm" type="submit" data-fh="BTN">Set</button>
+                  <button class="fh-button" type="submit" data-fh="BTN">Set</button>
                 </div>
                 <p class="fh-field__hint">This field owns its form, so the section body is a div.</p>
               </form>
             </div>
           </fieldset>
           <div class="fh-panel-section__actions">
-            <button class="fh-button fh-button--secondary fh-button--sm" type="button" data-fh="BTN-1.5" data-fh-slot="actions">Close</button>
+            <button class="fh-button fh-button--etched" type="button" data-fh="BTN-2.1" data-fh-slot="actions">Close</button>
           </div>
         </div>
         </div>
@@ -1929,7 +1929,7 @@ Every check in `relay:verify -- --tier screen` passed.
           <span class="fh-panel-section__chips"><span class="fh-chip" data-tone="violet" data-fh="CHP" data-fh-slot="chips">BTN-1.3</span></span>
         </summary>
         <div class="fh-panel-section__body">
-          <div class="fh-panel-section__stage"><button class="fh-button fh-button--secondary" type="button" data-fh="BTN-1.5" data-fh-slot="stage">Secondary</button></div>
+          <div class="fh-panel-section__stage"><button class="fh-button fh-button--etched" type="button" data-fh="BTN-2.1" data-fh-slot="stage">Secondary</button></div>
           <p class="fh-panel-section__caption" data-fh-slot="caption"><code>BTN-1.3</code></p>
         </div>
       </details>
@@ -1940,7 +1940,7 @@ Every check in `relay:verify -- --tier screen` passed.
           <span class="fh-panel-section__chips"><span class="fh-chip" data-tone="violet" data-fh="CHP" data-fh-slot="chips">BTN-1.3</span></span>
         </summary>
         <div class="fh-panel-section__body">
-          <div class="fh-panel-section__stage"><button class="fh-button fh-button--secondary" type="button" data-fh="BTN-1.5" data-fh-slot="stage">Secondary</button></div>
+          <div class="fh-panel-section__stage"><button class="fh-button fh-button--etched" type="button" data-fh="BTN-2.1" data-fh-slot="stage">Secondary</button></div>
           <p class="fh-panel-section__caption" data-fh-slot="caption"><code>BTN-1.3</code></p>
         </div>
       </details>
@@ -1998,7 +1998,7 @@ Every check in `relay:verify -- --tier screen` passed.
             <span>fold.js</span>
             <span class="fh-chip" data-tone="orange">js</span>
             <span class="fh-value fh-value--path-copy fh-value--mono" data-fh="VAL-11.16"><span class="fh-value__name" title="9f2a1c0e4b71">9f2a1c0</span><button class="fh-value__action" type="button" aria-label="Copy checksum" title="Copy" onclick="navigator.clipboard?.writeText(this.previousElementSibling.title)"><i class="fh-icon fh-icon--copy" aria-hidden="true"></i></button></span>
-            <button class="fh-button fh-button--sm fh-button--ghost" type="button" aria-label="Copy fold.js" onclick="navigator.clipboard?.writeText(this.closest('figure').querySelector('code').innerText)">Copy</button>
+            <button class="fh-button fh-button--ghost" type="button" aria-label="Copy fold.js" onclick="navigator.clipboard?.writeText(this.closest('figure').querySelector('code').innerText)">Copy</button>
           </figcaption>
           <pre><code><span class="fh-code__line">const LINES = 24;</span><span class="fh-code__line"></span><span class="fh-code__line">const clampOf = (fold) => {</span><span class="fh-code__line">  const raw = getComputedStyle(fold).getPropertyValue("--fh-fold-lines");</span><span class="fh-code__line">  const n = Number.parseInt(raw, 10);</span><span class="fh-code__line">  return Number.isFinite(n) && n > 0 ? n : LINES;</span><span class="fh-code__line">};</span><span class="fh-code__line"></span><span class="fh-code__line">export function measureFold(fold) {</span><span class="fh-code__line">  const body = fold.querySelector(".fh-fold__body");</span><span class="fh-code__line">  const toggle = fold.querySelector(".fh-fold__toggle");</span><span class="fh-code__line">  if (!body || !toggle) return;</span><span class="fh-code__line">  fold.classList.add("fh-fold--js");</span><span class="fh-code__line">  const line = Number.parseFloat(getComputedStyle(body).lineHeight);</span><span class="fh-code__line">  const over = body.scrollHeight > clampOf(fold) * line + 1;</span><span class="fh-code__line">  if (over) toggle.hidden = false;</span><span class="fh-code__line">  else fold.dataset.fits = "true";</span><span class="fh-code__line">}</span><span class="fh-code__line"></span><span class="fh-code__line">export const ready = true;</span></code></pre>
         </figure>
@@ -2016,7 +2016,7 @@ Every check in `relay:verify -- --tier screen` passed.
             <span>fold.js</span>
             <span class="fh-chip" data-tone="orange">js</span>
             <span class="fh-value fh-value--path-copy fh-value--mono" data-fh="VAL-11.16"><span class="fh-value__name" title="9f2a1c0e4b71">9f2a1c0</span><button class="fh-value__action" type="button" aria-label="Copy checksum" title="Copy" onclick="navigator.clipboard?.writeText(this.previousElementSibling.title)"><i class="fh-icon fh-icon--copy" aria-hidden="true"></i></button></span>
-            <button class="fh-button fh-button--sm fh-button--ghost" type="button" aria-label="Copy fold.js" onclick="navigator.clipboard?.writeText(this.closest('figure').querySelector('code').innerText)">Copy</button>
+            <button class="fh-button fh-button--ghost" type="button" aria-label="Copy fold.js" onclick="navigator.clipboard?.writeText(this.closest('figure').querySelector('code').innerText)">Copy</button>
           </figcaption>
           <pre><code><span class="fh-code__line">const LINES = 24;</span><span class="fh-code__line"></span><span class="fh-code__line">const clampOf = (fold) => {</span><span class="fh-code__line">  const raw = getComputedStyle(fold).getPropertyValue("--fh-fold-lines");</span><span class="fh-code__line">  const n = Number.parseInt(raw, 10);</span><span class="fh-code__line">  return Number.isFinite(n) && n > 0 ? n : LINES;</span><span class="fh-code__line">};</span><span class="fh-code__line"></span><span class="fh-code__line">export function measureFold(fold) {</span><span class="fh-code__line">  const body = fold.querySelector(".fh-fold__body");</span><span class="fh-code__line">  const toggle = fold.querySelector(".fh-fold__toggle");</span><span class="fh-code__line">  if (!body || !toggle) return;</span><span class="fh-code__line">  fold.classList.add("fh-fold--js");</span><span class="fh-code__line">  const line = Number.parseFloat(getComputedStyle(body).lineHeight);</span><span class="fh-code__line">  const over = body.scrollHeight > clampOf(fold) * line + 1;</span><span class="fh-code__line">  if (over) toggle.hidden = false;</span><span class="fh-code__line">  else fold.dataset.fits = "true";</span><span class="fh-code__line">}</span><span class="fh-code__line"></span><span class="fh-code__line">export const ready = true;</span></code></pre>
         </figure>
@@ -2034,7 +2034,7 @@ Every check in `relay:verify -- --tier screen` passed.
             <span>fold.css</span>
             <span class="fh-chip" data-tone="orange">css</span>
             <span class="fh-value fh-value--path-copy fh-value--mono" data-fh="VAL-11.16"><span class="fh-value__name" title="c31d0ab88e22">c31d0ab</span><button class="fh-value__action" type="button" aria-label="Copy checksum" title="Copy" onclick="navigator.clipboard?.writeText(this.previousElementSibling.title)"><i class="fh-icon fh-icon--copy" aria-hidden="true"></i></button></span>
-            <button class="fh-button fh-button--sm fh-button--ghost" type="button" aria-label="Copy fold.css" onclick="navigator.clipboard?.writeText(this.closest('figure').querySelector('code').innerText)">Copy</button>
+            <button class="fh-button fh-button--ghost" type="button" aria-label="Copy fold.css" onclick="navigator.clipboard?.writeText(this.closest('figure').querySelector('code').innerText)">Copy</button>
           </figcaption>
           <pre><code><span class="fh-code__line">.fh-fold {</span><span class="fh-code__line">  display: grid;</span><span class="fh-code__line">  min-inline-size: 0;</span><span class="fh-code__line">}</span><span class="fh-code__line"></span><span class="fh-code__line">.fh-fold__body { min-inline-size: 0; }</span></code></pre>
         </figure>
@@ -2043,7 +2043,7 @@ Every check in `relay:verify -- --tier screen` passed.
             <span>ready.js</span>
             <span class="fh-chip" data-tone="orange">js</span>
             <span class="fh-value fh-value--path-copy fh-value--mono" data-fh="VAL-11.16"><span class="fh-value__name" title="71ae04d2c908">71ae04d</span><button class="fh-value__action" type="button" aria-label="Copy checksum" title="Copy" onclick="navigator.clipboard?.writeText(this.previousElementSibling.title)"><i class="fh-icon fh-icon--copy" aria-hidden="true"></i></button></span>
-            <button class="fh-button fh-button--sm fh-button--ghost" type="button" aria-label="Copy ready.js" onclick="navigator.clipboard?.writeText(this.closest('figure').querySelector('code').innerText)">Copy</button>
+            <button class="fh-button fh-button--ghost" type="button" aria-label="Copy ready.js" onclick="navigator.clipboard?.writeText(this.closest('figure').querySelector('code').innerText)">Copy</button>
           </figcaption>
           <pre><code><span class="fh-code__line">export function ready(fold) {</span><span class="fh-code__line">  const body = fold.querySelector(".fh-fold__body");</span><span class="fh-code__line">  if (!body) return false;</span><span class="fh-code__line">  fold.classList.add("fh-fold--js");</span><span class="fh-code__line">  return true;</span><span class="fh-code__line">}</span></code></pre>
         </figure>
@@ -2108,7 +2108,7 @@ The report ends when the checks have a result.</code></pre>
             <p>Chips show only while the section is closed. For a document they are the word count and the date it was updated. The count is the words in the body, including the headings, the table and the code.</p>
             <p>When the run cannot finish, the report still gets written. It says what is left, and it ends by saying the report is incomplete. Updated with the sections for code, a document and a tree.</p>
           </div>
-          <button data-fh-slot="actions" class="fh-button fh-button--ghost fh-button--sm fh-fold__toggle" type="button" aria-expanded="false" aria-controls="sdo-open-body" hidden data-fh="BTN-2.2">Show all</button>
+          <button data-fh-slot="actions" class="fh-button fh-button--ghost fh-fold__toggle" type="button" aria-expanded="false" aria-controls="sdo-open-body" hidden data-fh="BTN-2.2">Show all</button>
         </div>
         </div>
       </details>
@@ -2163,7 +2163,7 @@ The report ends when the checks have a result.</code></pre>
             <p>Chips show only while the section is closed. For a document they are the word count and the date it was updated. The count is the words in the body, including the headings, the table and the code.</p>
             <p>When the run cannot finish, the report still gets written. It says what is left, and it ends by saying the report is incomplete. Updated with the sections for code, a document and a tree.</p>
           </div>
-          <button data-fh-slot="actions" class="fh-button fh-button--ghost fh-button--sm fh-fold__toggle" type="button" aria-expanded="false" aria-controls="sdo-collapsed-body" hidden data-fh="BTN-2.2">Show all</button>
+          <button data-fh-slot="actions" class="fh-button fh-button--ghost fh-fold__toggle" type="button" aria-expanded="false" aria-controls="sdo-collapsed-body" hidden data-fh="BTN-2.2">Show all</button>
         </div>
         </div>
       </details>
@@ -2670,7 +2670,7 @@ The report ends when the checks have a result.</code></pre>
         <h2 class="fh-record__title" data-fh-slot="title">Goals</h2>
         <p class="fh-record__sub" data-fh-slot="sub">What the team is working toward this cycle.</p>
       </div>
-      <div class="fh-record__actions"><button class="fh-button fh-button--sm" type="button" data-fh="BTN" data-fh-slot="actions">New goal</button></div>
+      <div class="fh-record__actions"><button class="fh-button" type="button" data-fh="BTN" data-fh-slot="actions">New goal</button></div>
     </div>
   </header>
   <div class="fh-tpl__nav">
@@ -2761,7 +2761,7 @@ The report ends when the checks have a result.</code></pre>
         <p class="fh-record__sub" data-fh-slot="sub">Rebuild the search index from the nightly export.</p>
         <p class="fh-record__chips"><span class="fh-chip fh-chip--tone fh-chip--sm" data-status="running" data-fh="CHP" data-fh-slot="chips">running</span><span class="fh-chip fh-chip--sm" data-tone="teal" data-fh="CHP" data-fh-slot="chips">GL-014</span></p>
       </div>
-      <div class="fh-record__actions"><button class="fh-button fh-button--sm fh-button--secondary" type="button" data-fh="BTN-1.5" data-fh-slot="actions">Edit</button></div>
+      <div class="fh-record__actions"><button class="fh-button fh-button--etched" type="button" data-fh="BTN-2.1" data-fh-slot="actions">Edit</button></div>
     </div>
   </header>
   <dl class="fh-tpl__facts">
@@ -2820,7 +2820,7 @@ The report ends when the checks have a result.</code></pre>
     </section>
   </div>
   <div class="fh-tpl__actions">
-    <button class="fh-button fh-button--secondary" type="button" data-fh="BTN-1.5" data-fh-slot="actions">Cancel</button>
+    <button class="fh-button fh-button--etched" type="button" data-fh="BTN-2.1" data-fh-slot="actions">Cancel</button>
     <button class="fh-button" type="button" data-fh="BTN" data-fh-slot="actions">Create goal</button>
   </div>
 </div>
@@ -2840,7 +2840,7 @@ The report ends when the checks have a result.</code></pre>
       <span class="fh-empty__icon" data-fh-slot="icon">∅</span>
       <h3>No goals yet</h3>
       <p>Goals you create show up here, with their owner and status.</p>
-      <button class="fh-button fh-button--sm" type="button" data-fh="BTN" data-fh-slot="actions">New goal</button>
+      <button class="fh-button" type="button" data-fh="BTN" data-fh-slot="actions">New goal</button>
     </div>
   </div>
 </div>

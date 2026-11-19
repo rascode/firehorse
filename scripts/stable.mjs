@@ -201,7 +201,7 @@ for (const p of posts) {
         <li><b class="fh-cube">${p.minutes}</b> min read</li>
         <li><b class="fh-cube" data-progress>0%</b> read</li>
       </ul>
-      <div class="site-dock__actions"><a class="fh-button fh-button--sm fh-button--outline" href="#subscribe"><span class="fh-roll">Subscribe</span></a></div>
+      <div class="site-dock__actions"><a class="fh-button fh-button--etched" href="#subscribe"><span class="fh-roll">Subscribe</span></a></div>
     </div>
     <span class="site-dock__progress" aria-hidden="true"></span>
   </div>
@@ -231,7 +231,7 @@ ${html}
     </div>
     <footer class="stable-foot">
       <div class="stable-author stable-author--lg"><span class="fh-avatar fh-avatar--circle stable-author__mark" aria-hidden="true">${initials(p.author)}</span><span><small>Written by</small><b>${esc(p.author)}</b><small>${esc(p.role ?? "")} · <time datetime="${p.date}">${fmtDate(p.date)}</time></small></span></div>
-      <div class="fh-cluster"><a class="fh-action" href="/stable/">More from The Stable</a><button class="fh-button fh-button--sm fh-button--ghost" type="button" data-kc-open>Ask KC about it</button></div>
+      <div class="fh-cluster"><a class="fh-action" href="/stable/">More from The Stable</a><button class="fh-button fh-button--ghost" type="button" data-kc-open>Ask KC about it</button></div>
     </footer>
   </div>
 </article>

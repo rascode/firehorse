@@ -135,7 +135,7 @@
     const code = raw.split("\n").map((l) => l.slice(indent)).join("\n");
     const d = document.createElement("details");
     d.className = "site-code";
-    d.innerHTML = `<summary>Markup</summary><pre class="site-pre"><button class="fh-button fh-button--sm fh-button--ghost site-copy" type="button">Copy</button><code></code></pre>`;
+    d.innerHTML = `<summary>Markup</summary><pre class="site-pre"><button class="fh-button fh-button--ghost site-copy" type="button">Copy</button><code></code></pre>`;
     d.querySelector("code").innerHTML = highlight(code);
     d.querySelector("button").onclick = () => copy(code, "Markup copied");
     stage.after(d);

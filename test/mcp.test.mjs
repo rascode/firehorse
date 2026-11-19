@@ -44,7 +44,7 @@ expect(button.retired === true, "BTN-01 marked retired");
 expect(/fh-button/.test(button.markup || ""), "BTN-1.1 markup has a button");
 
 const search = parse(await client.callTool({ name: "search_components", arguments: { query: "outline" } }));
-expect(Array.isArray(search) && search.some((h) => h.id === "BTN-2.1" || (h.classes || []).includes("fh-button--outline")), "search finds the outline button");
+expect(Array.isArray(search) && search.some((h) => h.id === "BTN-2.1" || (h.classes || []).includes("fh-button--etched")), "search finds the outline button");
 
 const tokens = parse(await client.callTool({ name: "get_tokens", arguments: { prefix: "--fh-color-text" } }));
 expect(Array.isArray(tokens) && tokens.length > 0, "get_tokens returns colour text tokens");

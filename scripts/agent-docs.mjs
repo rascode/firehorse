@@ -85,7 +85,7 @@ Attributes: \`data-tone\` (tone), \`data-fh-scheme\` (light | dark | auto),
         <a class="fh-nav__link" href="/work">Work</a>
         <button class="fh-nav__link" type="button" popovertarget="mega-services">Services</button>
       </nav>
-      <div class="fh-header__actions"><a class="fh-button fh-button--sm" href="/contact">Contact</a></div>
+      <div class="fh-header__actions"><a class="fh-button" href="/contact">Contact</a></div>
       <button class="fh-header__toggle" type="button" popovertarget="drawer" aria-label="Open menu"></button>
     </div>
   </header>
@@ -104,7 +104,7 @@ Attributes: \`data-tone\` (tone), \`data-fh-scheme\` (light | dark | auto),
         <p class="fh-eyebrow-pill" data-tone="live"><span class="fh-dot fh-dot--live"></span>Now booking</p>
         <h1 class="fh-display">Headline in sentence case.</h1>
         <p class="fh-lede">One or two sentences.</p>
-        <div class="fh-hero__actions"><a class="fh-button" href="/contact">Primary</a><a class="fh-button fh-button--secondary" href="/work">Secondary</a></div>
+        <div class="fh-hero__actions"><a class="fh-button" href="/contact">Primary</a><a class="fh-button fh-button--etched" href="/work">Secondary</a></div>
       </div>
     </section>
     <section class="fh-section fh-section--ruled" aria-labelledby="s1">

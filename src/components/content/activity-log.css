@@ -33,7 +33,7 @@
  *           <p class="fh-activity-log__summary">Dispatched the relay to Grok CLI</p>
  *           <div class="fh-fold" style="--fh-fold-lines: 6">
  *             <div class="fh-fold__body fh-activity-log__text" id="e1">Raw **markdown**, shown as typed until activity-log.js renders it.</div>
- *             <button class="fh-button fh-button--ghost fh-button--sm fh-fold__toggle" type="button"
+ *             <button class="fh-button fh-button--ghost fh-fold__toggle" type="button"
  *               aria-expanded="false" aria-controls="e1" hidden>Show all</button>
  *           </div>
  *           <ul class="fh-activity-log__links"><li><a class="fh-chip fh-chip--sm" href="…">Commit</a></li></ul>

@@ -103,7 +103,7 @@ same height.
    `(max-width…)` for layout. Use the frame, the primitives, and `@container`.
    Viewport media queries are only for `prefers-*`, `pointer`, `forced-colors`
    and `print`.
-4. **one-accent** — At most one filled accent (`fh-button--accent`, ember) per
+4. **one-accent** — At most one filled accent (`fh-button` with `data-tone="accent"`, ember) per
    view. Primary CTAs are `fh-button` (ink fill, 3px radius, mono caps).
 5. **etch-not-boxes** — Separate content with dashed etched rules
    (`fh-grid--ruled fh-grid--etched`, `fh-section--ruled`, `fh-etched-split`),

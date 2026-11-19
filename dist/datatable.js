@@ -585,7 +585,7 @@ export class FirehorseTable {
     const total = this.result.length;
     this.el.querySelector("[data-count]").textContent = `${total} of ${this.rows.length} records`;
     if (!total) {
-      body.innerHTML = `<div class="fh-dt__empty">${icon("search", "fh-icon--lg")}<p><b>No records match.</b><br>Try a different search or remove a filter.</p><button class="fh-button fh-button--sm fh-button--secondary" type="button" data-clear-filters>Clear filters</button></div>`;
+      body.innerHTML = `<div class="fh-dt__empty">${icon("search", "fh-icon--lg")}<p><b>No records match.</b><br>Try a different search or remove a filter.</p><button class="fh-button fh-button--etched" type="button" data-clear-filters>Clear filters</button></div>`;
       return this.renderBulk();
     }
     body.innerHTML = this.state.view === "gallery" ? this.gallery(rows) : this.state.view === "board" ? this.board(rows) : this.grid(rows);
@@ -728,7 +728,7 @@ export class FirehorseTable {
       this.el.querySelector("[data-body]").after(bar);
     }
     bar.hidden = !n;
-    bar.innerHTML = `<b>${n} selected</b>${(this.cfg.bulk ?? [["csv", "Export CSV", "download"], ["copy", "Copy", "copy"]]).map(([a, l, ic]) => `<button class="fh-button fh-button--sm fh-button--secondary" type="button" data-bulk="${a}">${icon(ic)} ${esc(l)}</button>`).join("")}<button class="fh-close" type="button" data-bulk="clear" aria-label="Clear selection"></button>`;
+    bar.innerHTML = `<b>${n} selected</b>${(this.cfg.bulk ?? [["csv", "Export CSV", "download"], ["copy", "Copy", "copy"]]).map(([a, l, ic]) => `<button class="fh-button fh-button--etched" type="button" data-bulk="${a}">${icon(ic)} ${esc(l)}</button>`).join("")}<button class="fh-close" type="button" data-bulk="clear" aria-label="Clear selection"></button>`;
     this.renderFooter();
   }
 
@@ -751,11 +751,11 @@ export class FirehorseTable {
         }
         return `<div class="fh-dt__rule"><select class="fh-select" data-i="${i}" data-part="key">${fieldOpts(fl.key)}</select><select class="fh-select" data-i="${i}" data-part="op">${ops}</select>${value || "<span></span>"}<button class="fh-close" type="button" data-i="${i}" data-part="remove" aria-label="Remove filter"></button></div>`;
       }).join("");
-      p.innerHTML = `<h3>Filters</h3>${rows || `<p class="fh-muted" style="margin:0">No filters yet. Add one to narrow the records.</p>`}<div class="fh-cluster" style="--fh-gap: var(--fh-space-2)"><button class="fh-button fh-button--sm fh-button--secondary" type="button" data-part="add">${icon("plus")} Add filter</button>${rows ? `<button class="fh-dt__tool" type="button" data-part="clear">Clear all</button>` : ""}</div>`;
+      p.innerHTML = `<h3>Filters</h3>${rows || `<p class="fh-muted" style="margin:0">No filters yet. Add one to narrow the records.</p>`}<div class="fh-cluster" style="--fh-gap: var(--fh-space-2)"><button class="fh-button fh-button--etched" type="button" data-part="add">${icon("plus")} Add filter</button>${rows ? `<button class="fh-dt__tool" type="button" data-part="clear">Clear all</button>` : ""}</div>`;
     }
     if (name === "sort") {
       const rows = this.state.sort.map((s, i) => `<div class="fh-dt__rule" style="grid-template-columns: minmax(0,1fr) auto auto"><select class="fh-select" data-i="${i}" data-part="key">${fieldOpts(s.key)}</select><fieldset class="fh-segmented fh-segmented--sm"><label><input type="radio" name="${this.id}-dir-${i}" value="asc" data-i="${i}" data-part="dir" ${s.dir === "asc" ? "checked" : ""}> A→Z</label><label><input type="radio" name="${this.id}-dir-${i}" value="desc" data-i="${i}" data-part="dir" ${s.dir === "desc" ? "checked" : ""}> Z→A</label></fieldset><button class="fh-close" type="button" data-i="${i}" data-part="remove" aria-label="Remove sort"></button></div>`).join("");
-      p.innerHTML = `<h3>Sort</h3>${rows || `<p class="fh-muted" style="margin:0">Click a column header to sort. Shift-click to add a second sort.</p>`}<div><button class="fh-button fh-button--sm fh-button--secondary" type="button" data-part="add">${icon("plus")} Add sort</button></div>`;
+      p.innerHTML = `<h3>Sort</h3>${rows || `<p class="fh-muted" style="margin:0">Click a column header to sort. Shift-click to add a second sort.</p>`}<div><button class="fh-button fh-button--etched" type="button" data-part="add">${icon("plus")} Add sort</button></div>`;
     }
     if (name === "group") {
       const groupable = (f) => ["option", "options", "bool"].includes(this.type(f).kind) || ["user", "users", "rating", "link"].includes(f.type) || this.shape(f) === "entity";

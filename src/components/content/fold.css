@@ -10,7 +10,7 @@
    * only applies once the script sets .fh-fold--js, and the toggle stays hidden.
    *   <div class="fh-fold" style="--fh-fold-lines: 6">
    *     <div class="fh-fold__body" id="reply-1"><p>…</p></div>
-   *     <button class="fh-button fh-button--ghost fh-button--sm fh-fold__toggle" type="button"
+   *     <button class="fh-button fh-button--ghost fh-fold__toggle" type="button"
    *       aria-expanded="false" aria-controls="reply-1" hidden>Show all</button>
    *   </div>
    * Open: data-open on .fh-fold (fold.js sets it, with aria-expanded and the label).

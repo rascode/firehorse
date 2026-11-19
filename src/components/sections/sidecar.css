@@ -15,7 +15,7 @@
    *       <div class="fh-sidecar__bar">
    *         <span class="fh-sidecar__eyebrow">Relays</span>
    *         <span class="fh-sidecar__actions">
-   *           <button class="fh-button fh-button--ghost fh-button--icon fh-button--sm" aria-label="Copy link">…</button>
+   *           <button class="fh-button fh-button--ghost fh-button--icon" aria-label="Copy link">…</button>
    *           <button class="fh-close" aria-label="Close"></button>
    *         </span>
    *       </div>

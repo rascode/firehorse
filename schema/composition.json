@@ -607,10 +607,6 @@
         }
       ]
     },
-    "BRG": {
-      "layer": "part",
-      "transparent": false
-    },
     "BTN": {
       "layer": "part",
       "transparent": false

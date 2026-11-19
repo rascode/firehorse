@@ -5,16 +5,16 @@
   "name": "Navigation",
   "tone": "violet",
   "title": "Navigation · Firehorse",
-  "description": "Firehorse navigation: tabs, search, stepper, pagination, hamburgers, dropdown menus, mega panels and drawers.",
+  "description": "Firehorse navigation: tabs, search, stepper, pagination, dropdown menus, mega panels and drawers.",
   "headline": "Bars, tabs and menus that keep people oriented",
-  "lede": "Tabs, search, steppers and pagination, then hamburgers, dropdowns, mega panels and drawers.",
+  "lede": "Tabs, search, steppers and pagination, then dropdowns, mega panels and drawers.",
   "scripts": [],
   "icon": "menu",
   "summary": [
     {
-      "value": "7",
-      "label": "Burger morphs",
-      "blurb": "Hamburgers that morph seven ways, with full states."
+      "value": "2",
+      "label": "Menu morphs",
+      "blurb": "The menu button (a Button with the menu glyph) crosses or folds into a back arrow."
     },
     {
       "value": "0",
@@ -45,7 +45,7 @@
       <li><b class="fh-cube" data-fh="CUB">3</b> day free trial</li>
       <li><b class="fh-cube" data-fh="CUB">5</b> channels wired</li>
     </ul>
-    <div class="fh-dock__actions"><a class="fh-button fh-button--sm fh-button--outline" href="#c-dock" data-fh="BTN-2.1" data-fh-slot="actions">Talk to Wes</a></div>
+    <div class="fh-dock__actions"><a class="fh-button fh-button--etched" href="#c-dock" data-fh="BTN-2.1" data-fh-slot="actions">Talk to Wes</a></div>
   </div>
 </div>
           </div>
@@ -62,7 +62,7 @@
                 <nav class="fh-float site-float-demo" aria-label="Quick actions" data-tone="sky">
                   <span class="fh-avatar fh-avatar--sm fh-avatar--circle" data-fh="AVT" data-fh-slot="media"><img src="img/avatars/maya.webp" alt=""></span>
                   <b class="fh-cube" data-fh="CUB" data-fh-slot="media">$1,495</b>
-                  <a class="fh-button fh-button--sm" href="#c-float" data-fh="BTN" data-fh-slot="actions">Add Maya</a>
+                  <a class="fh-button" href="#c-float" data-fh="BTN" data-fh-slot="actions">Add Maya</a>
                 </nav>
               </div>
             </div>
@@ -184,56 +184,13 @@
         <div>
           <p class="site-chapter" data-tone="violet"><b>02</b> Drawers &amp; menus</p>
           <h2 id="menus-title" class="fh-heading">Menus you don't have to build. Ever again.</h2>
-          <p class="fh-lede">A hamburger with real states, seven ways to open, a full-screen overlay menu, a command palette, richer dropdowns, a phone tab bar and a floating detail drawer. They open with native <code>popover</code> and <code>&lt;dialog&gt;</code>, so focus, Escape and the backdrop are handled for you.</p>
+          <p class="fh-lede">Menus open from the menu button (a <a href="/components/actions/#c-button">Button</a> with the menu glyph): a full-screen overlay menu, a command palette, richer dropdowns, a phone tab bar and a floating detail drawer. They open with native <code>popover</code> and <code>&lt;dialog&gt;</code>, so focus, Escape and the backdrop are handled for you.</p>
         </div>
         <span class="fh-cluster" style="--fh-gap: var(--fh-space-2)">
-          <button class="fh-button fh-button--secondary" type="button" onclick="window.fhPipeline &amp;&amp; window.fhPipeline.openRow(window.fhPipeline.result[0].id)"><i class="fh-icon fh-icon--panel-right" aria-hidden="true"></i>Open a record drawer</button>
+          <button class="fh-button fh-button--etched" type="button" onclick="window.fhPipeline &amp;&amp; window.fhPipeline.openRow(window.fhPipeline.result[0].id)"><i class="fh-icon fh-icon--panel-right" aria-hidden="true"></i>Open a record drawer</button>
           <button class="fh-button fh-button--plain" type="button" onclick="document.getElementById('cmdk').showModal()"><i class="fh-icon fh-icon--command" aria-hidden="true"></i>Command menu <kbd class="fh-kbd">⌘K</kbd></button>
         </span>
       </header>
-
-      <div class="site-demo site-anchor" id="c-burger" data-fh-id="BRG" data-fh-groups="Frame|Labelled|Morph">
-        <div class="site-demo__head"><h3>Hamburger</h3><p>The button that opens a menu, on the size scale's control rail: bare, etched or toned, with or without a mono label behind a short etched separator (Menu, then Close). Open turns it to the accent; the bars cross, or fold into a back arrow. Each row shows closed, open and disabled; click to toggle. Size with <code>data-fh-size</code>.</p></div>
-        <div class="site-demo__stage" data-demo>
-<div class="fh-stack fh-stack--lg">
-<div class="fh-cluster" data-fh-id="BRG-1.1" data-fh-name="Bare">
-  <button class="fh-burger" type="button" aria-label="Menu" aria-expanded="false" data-toggle><span class="fh-burger__glyph" aria-hidden="true"></span></button>
-  <button class="fh-burger" type="button" aria-label="Close" aria-expanded="true" data-toggle><span class="fh-burger__glyph" aria-hidden="true"></span></button>
-  <button class="fh-burger" type="button" aria-label="Menu" aria-expanded="false" disabled data-toggle><span class="fh-burger__glyph" aria-hidden="true"></span></button>
-</div>
-<div class="fh-cluster" data-fh-id="BRG-1.2" data-fh-name="Etched">
-  <button class="fh-burger fh-burger--etched" type="button" aria-label="Menu" aria-expanded="false" data-toggle><span class="fh-burger__glyph" aria-hidden="true"></span></button>
-  <button class="fh-burger fh-burger--etched" type="button" aria-label="Close" aria-expanded="true" data-toggle><span class="fh-burger__glyph" aria-hidden="true"></span></button>
-  <button class="fh-burger fh-burger--etched" type="button" aria-label="Menu" aria-expanded="false" disabled data-toggle><span class="fh-burger__glyph" aria-hidden="true"></span></button>
-</div>
-<div class="fh-cluster" data-fh-id="BRG-1.3" data-fh-name="Toned">
-  <button class="fh-burger fh-burger--toned" type="button" aria-label="Menu" aria-expanded="false" data-toggle><span class="fh-burger__glyph" aria-hidden="true"></span></button>
-  <button class="fh-burger fh-burger--toned" type="button" aria-label="Close" aria-expanded="true" data-toggle><span class="fh-burger__glyph" aria-hidden="true"></span></button>
-  <button class="fh-burger fh-burger--toned" type="button" aria-label="Menu" aria-expanded="false" disabled data-toggle><span class="fh-burger__glyph" aria-hidden="true"></span></button>
-</div>
-<div class="fh-cluster" data-fh-id="BRG-2.1" data-fh-name="Etched with label">
-  <button class="fh-burger fh-burger--etched" type="button" aria-label="Menu" aria-expanded="false" data-toggle><span class="fh-burger__glyph" aria-hidden="true"></span><span class="fh-burger__label" data-closed="Menu" data-open="Close" aria-hidden="true"></span></button>
-  <button class="fh-burger fh-burger--etched" type="button" aria-label="Close" aria-expanded="true" data-toggle><span class="fh-burger__glyph" aria-hidden="true"></span><span class="fh-burger__label" data-closed="Menu" data-open="Close" aria-hidden="true"></span></button>
-  <button class="fh-burger fh-burger--etched" type="button" aria-label="Menu" aria-expanded="false" disabled data-toggle><span class="fh-burger__glyph" aria-hidden="true"></span><span class="fh-burger__label" data-closed="Menu" data-open="Close" aria-hidden="true"></span></button>
-</div>
-<div class="fh-cluster" data-fh-id="BRG-2.2" data-fh-name="Toned with label">
-  <button class="fh-burger fh-burger--toned" type="button" aria-label="Menu" aria-expanded="false" data-toggle><span class="fh-burger__glyph" aria-hidden="true"></span><span class="fh-burger__label" data-closed="Menu" data-open="Close" aria-hidden="true"></span></button>
-  <button class="fh-burger fh-burger--toned" type="button" aria-label="Close" aria-expanded="true" data-toggle><span class="fh-burger__glyph" aria-hidden="true"></span><span class="fh-burger__label" data-closed="Menu" data-open="Close" aria-hidden="true"></span></button>
-  <button class="fh-burger fh-burger--toned" type="button" aria-label="Menu" aria-expanded="false" disabled data-toggle><span class="fh-burger__glyph" aria-hidden="true"></span><span class="fh-burger__label" data-closed="Menu" data-open="Close" aria-hidden="true"></span></button>
-</div>
-<div class="fh-cluster" data-fh-id="BRG-3.1" data-fh-name="Cross">
-  <button class="fh-burger fh-burger--etched" type="button" aria-label="Menu" aria-expanded="false" data-toggle><span class="fh-burger__glyph" aria-hidden="true"></span></button>
-  <button class="fh-burger fh-burger--etched" type="button" aria-label="Close" aria-expanded="true" data-toggle><span class="fh-burger__glyph" aria-hidden="true"></span></button>
-  <button class="fh-burger fh-burger--etched" type="button" aria-label="Menu" aria-expanded="false" disabled data-toggle><span class="fh-burger__glyph" aria-hidden="true"></span></button>
-</div>
-<div class="fh-cluster" data-fh-id="BRG-3.2" data-fh-name="Back arrow">
-  <button class="fh-burger fh-burger--etched" type="button" aria-label="Menu" aria-expanded="false" data-fh-morph="arrow" data-toggle><span class="fh-burger__glyph" aria-hidden="true"></span></button>
-  <button class="fh-burger fh-burger--etched" type="button" aria-label="Close" aria-expanded="true" data-fh-morph="arrow" data-toggle><span class="fh-burger__glyph" aria-hidden="true"></span></button>
-  <button class="fh-burger fh-burger--etched" type="button" aria-label="Menu" aria-expanded="false" data-fh-morph="arrow" disabled data-toggle><span class="fh-burger__glyph" aria-hidden="true"></span></button>
-</div>
-</div>
-        </div>
-      </div>
 
       <div class="site-demo site-anchor" id="c-mega" data-fh-id="MEG" data-fh-groups="Default|Headed|Tile panel">
         <div class="site-demo__head"><h3>Mega panel</h3><p>Grouped links under the header, on a frost ruled with the dashed etch: a quiet mono label over each group, a soft rule between groups and a rail of link cells along the foot. Default holds plain links; <code>--headed</code> lines the labels up on one row and pairs with <code>fh-mega__link</code> for rich rows; <code>--tiles</code> adds a mono title and count head and holds groups of tiles.</p></div>
@@ -278,10 +235,10 @@
       </div>
 
       <div class="site-demo site-anchor" id="c-drawer" data-fh-id="DRW" data-fh-groups="Drawer">
-        <div class="site-demo__head"><h3>Drawer</h3><p>The mobile menu: a full-width popover under the header with grouped links. Open it from the hamburger below, or use the site header's drawer on a narrow viewport.</p></div>
+        <div class="site-demo__head"><h3>Drawer</h3><p>The mobile menu: a full-width popover under the header with grouped links. Open it from the menu button below, or use the site header's drawer on a narrow viewport.</p></div>
         <div class="site-demo__stage" data-demo>
 <div class="fh-stack">
-  <button class="fh-burger fh-burger--etched" type="button" popovertarget="demo-drawer" aria-label="Open demo drawer" data-fh="BRG-2.1"><span class="fh-burger__glyph" aria-hidden="true"></span><span class="fh-burger__label" data-closed="Menu" data-open="Close" aria-hidden="true"></span></button>
+  <button class="fh-button fh-button--etched fh-button--pill" type="button" popovertarget="demo-drawer" aria-label="Open demo drawer" data-fh="BTN-6.2"><span class="fh-button__menu" aria-hidden="true"></span><span class="fh-button__label" data-closed="Menu" data-open="Close"></span></button>
   <div id="demo-drawer" popover class="fh-drawer" data-fh-id="DRW-1.1" data-fh-name="Drawer">
     <div class="fh-drawer__group">
       <p class="fh-label">Docs</p>
@@ -362,7 +319,7 @@
           <div class="site-demo__stage" data-demo>
 <div class="fh-stack fh-stack--lg">
 <div class="fh-cluster">
-            <button class="fh-button fh-button--secondary" type="button" popovertarget="actions-menu-2" style="anchor-name: --actions-menu-2" data-fh="BTN-1.5"><i class="fh-icon fh-icon--settings" aria-hidden="true"></i>View options</button>
+            <button class="fh-button fh-button--etched" type="button" popovertarget="actions-menu-2" style="anchor-name: --actions-menu-2" data-fh="BTN-2.1"><i class="fh-icon fh-icon--settings" aria-hidden="true"></i>View options</button>
             <div class="fh-menu" role="menu" aria-label="Sample menu (static)" data-fh-id="DRP-1.1" data-fh-name="Default" style="position: static; display: block; margin: 0; opacity: 1; translate: none; max-inline-size: 16rem">
               <p class="fh-menu__label" data-fh-slot="label">View</p>
               <button type="button" role="menuitemradio" aria-checked="true"><i class="fh-icon fh-icon--table-2" aria-hidden="true"></i>Grid<kbd>G</kbd></button>
@@ -398,7 +355,7 @@
     <form novalidate>
       <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="fields"><label for="drp-ask-agent">Agent</label><input class="fh-input" id="drp-ask-agent" name="agent" required placeholder="Its name" autocomplete="off" data-fh="FLD"></div>
       <div class="fh-field fh-field--optional" data-fh="FLD-4.1" data-fh-slot="fields"><label for="drp-ask-email">Your email</label><input class="fh-input" id="drp-ask-email" name="email" type="email" placeholder="you@company.com" data-fh="FLD"></div>
-      <button class="fh-button fh-button--sm" type="submit" data-fh="BTN" data-fh-slot="actions">Send request</button>
+      <button class="fh-button" type="submit" data-fh="BTN" data-fh-slot="actions">Send request</button>
     </form>
   </details>
 </div>
@@ -497,9 +454,9 @@
       </div>
     </section>
 <!--@after-->
-<!-- Overlay navigation (opened by the hamburger demo) -->
+<!-- Overlay navigation (opened by the menu button demo) -->
 <nav class="fh-overlay-nav" id="overlay-nav" popover aria-label="Overlay menu" data-tone="violet">
-  <button class="fh-burger fh-burger--etched fh-overlay-nav__close" type="button" popovertarget="overlay-nav" popovertargetaction="hide" aria-label="Close menu" aria-expanded="true"><span class="fh-burger__glyph" aria-hidden="true"></span><span class="fh-burger__label" data-closed="Menu" data-open="Close" aria-hidden="true"></span></button>
+  <button class="fh-button fh-button--etched fh-button--pill fh-overlay-nav__close" type="button" popovertarget="overlay-nav" popovertargetaction="hide" aria-label="Close menu" aria-expanded="true"><span class="fh-button__menu" aria-hidden="true"></span><span class="fh-button__label" data-closed="Menu" data-open="Close"></span></button>
   <ol>
     <li><a href="#data" aria-current="page">Data</a></li>
     <li><a href="#menus">Menus</a></li>

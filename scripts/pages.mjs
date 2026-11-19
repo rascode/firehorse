@@ -221,7 +221,7 @@ ${m.dockCta ? "" : `        <nav class="site-jump" data-spy aria-label="On this 
 ${chipHtml}
         </nav>
 `}${m.dockCta ? `        <div class="site-dock__actions">${m.dockCta}</div>` : next ? `        <div class="site-dock__actions">
-          <a class="fh-button fh-button--sm fh-button--outline" href="${next.path}"><span class="fh-roll">Next · ${escHtml(next.meta.name)}</span></a>
+          <a class="fh-button fh-button--etched" href="${next.path}"><span class="fh-roll">Next · ${escHtml(next.meta.name)}</span></a>
         </div>` : ""}
         <button class="site-header__toggle site-dock-menu" type="button" popovertarget="site-drawer" aria-label="Open menu"></button>
       </div>
