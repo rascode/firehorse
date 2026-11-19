@@ -4532,21 +4532,6 @@
     }
   }
 
-  .fh-menu__ask-cube {
-    inline-size: var(--fh-tile-cube, 2em);
-    aspect-ratio: 1;
-    border: var(--_etch);
-    border-radius: var(--fh-radius-md);
-    color: var(--fh-color-text);
-    flex: none;
-    place-items: center;
-    display: grid;
-
-    & > .fh-icon {
-      --fh-icon-size: var(--_icon);
-    }
-  }
-
   .fh-menu__ask-q {
     gap: var(--fh-gap-bound);
     flex: 1;

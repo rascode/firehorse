@@ -57,7 +57,7 @@ export function agentMenu(host, getPrompt = basePrompt, { label = "Send to an ag
       <div class="fh-tiles fh-tiles--launch">${AGENTS.filter((a) => a.command).map((a, i) => `<button class="fh-tile fh-tile--command" type="button" data-agent="${a.id}" data-tone="${a.tone}" style="--_i:${i + 10}"><b class="fh-tile__title">${a.name}</b><code>${a.command("…").replace(/"/g, "&quot;")}</code><i class="fh-icon fh-icon--copy fh-tile__go" aria-hidden="true"></i></button>`).join("")}</div>
       <div class="fh-menu__foot"><button type="button" class="fh-menu__pill" data-agent="copy"><i class="fh-icon fh-icon--copy" aria-hidden="true"></i>Copy the prompt only</button></div>
       <details class="fh-menu__ask">
-        <summary><span class="fh-menu__ask-cube" aria-hidden="true"><i class="fh-icon fh-icon--plus"></i></span><span class="fh-menu__ask-q"><b>Don't see your agent?</b><small>Tell us and we'll add it</small></span><span class="fh-menu__ask-go">Request it<i class="fh-icon fh-icon--chevron-down" aria-hidden="true"></i></span></summary>
+        <summary><span class="fh-menu__ask-q"><b>Don't see your agent?</b><small>Tell us and we'll add it</small></span><span class="fh-menu__ask-go">Request it<i class="fh-icon fh-icon--chevron-down" aria-hidden="true"></i></span></summary>
         <form class="site-agents__ask-form" novalidate data-placement="agent-menu">
           <div class="fh-field"><label for="${id}-agent">Agent</label><input class="fh-input" id="${id}-agent" name="agent" required maxlength="120" placeholder="Its name" autocomplete="off"></div>
           <div class="fh-field fh-field--optional"><label for="${id}-link">Link</label><input class="fh-input" id="${id}-link" name="link" type="url" maxlength="300" placeholder="https://"></div>
