@@ -6,13 +6,13 @@
 @layer fh.components {
   /* —— Avatar groups ——
    * A stack shows at most three faces, then "+N": the same size and shape
-   * as the faces (it follows the first face's kind), in the label tier.
+   * as the faces (it follows the first face's kind); its count grows with the plate.
    * Same in every context. */
   .fh-avatars__more {
     background-color: var(--fh-color-surface-chrome);
     color: var(--fh-color-text-muted);
     font-family: var(--fh-font-mono);
-    font-size: var(--fh-type-label);
+    font-size: max(var(--fh-type-label), calc(var(--_size) * 0.3));
     font-weight: var(--fh-weight-medium);
     font-variant-numeric: tabular-nums;
     letter-spacing: var(--fh-avatar-tracking, var(--fh-tracking-none));
