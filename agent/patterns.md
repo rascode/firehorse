@@ -94,7 +94,7 @@ Anatomy, top to bottom:
     <div class="fh-etched-split__pane fh-crosses" data-fh="CTB" data-fh-slot="body">
       <div class="fh-stack">
         <p class="fh-eyebrow-pill" data-tone="orange" data-fh="EYE-1.1" data-fh-slot="eyebrow"><span class="fh-dot fh-dot--live" aria-hidden="true"></span><span>The design pattern</span></p>
-        <p class="fh-lede">Every design pattern has an ID, a live demo and the rules that keep its fit, so a person or an agent can cut it again in any theme.</p>
+        <p class="fh-intro">Every design pattern has an ID, a live demo and the rules that keep its fit, so a person or an agent can cut it again in any theme.</p>
         <p class="fh-body fh-muted">Design patterns at launch: <strong>2</strong>, plus 3 building blocks.</p>
       </div>
     </div>
@@ -146,7 +146,7 @@ A full-bleed pair that breaks out of the content column while its copy still lin
     <div class="fh-stack fh-stack--lg">
       <p class="fh-eyebrow-pill" data-tone="rose" data-fh="EYE-1.1" data-fh-slot="eyebrow"><span class="fh-dot fh-dot--live"></span>Why it matters</p>
       <h3 class="fh-heading">Most systems fail at the seams, not the center</h3>
-      <p class="fh-lede">Each tool works on its own. The cost shows up where data crosses from one to the next: re-keyed orders, stale reports, follow-ups nobody owns.</p>
+      <p class="fh-intro">Each tool works on its own. The cost shows up where data crosses from one to the next: re-keyed orders, stale reports, follow-ups nobody owns.</p>
     </div>
   </div>
   <div class="fh-etched-split__pane fh-crosses" data-fh="CTB" data-fh-slot="body">

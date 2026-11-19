@@ -32,7 +32,7 @@ let out = `# Firehorse — design patterns
 `;
 for (const sec of doc.querySelectorAll("section.site-anchor")) {
   const title = md(sec.querySelector(".fh-section-head h2"));
-  if (title) out += `## ${md(sec.querySelector(".site-chapter")).replace(/^\*\*\d+\*\*\s*/, "")}\n\n${md(sec.querySelector(".fh-section-head .fh-lede"))}\n\n`;
+  if (title) out += `## ${md(sec.querySelector(".site-chapter")).replace(/^\*\*\d+\*\*\s*/, "")}\n\n${md(sec.querySelector(".fh-section-head :is(.fh-lede, .fh-intro)"))}\n\n`;
   for (const demo of sec.querySelectorAll(".site-demo[data-fh-id]")) {
     const id = demo.getAttribute("data-fh-id");
     out += `### ${id} · ${md(demo.querySelector(".site-demo__head h3"))}\n\n${md(demo.querySelector(".site-demo__head p"))}\n\n`;

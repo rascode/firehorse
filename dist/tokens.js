@@ -473,6 +473,12 @@ export const tokens = {
     "tier": "primitives",
     "group": "text"
   },
+  "--fh-text-subtitle": {
+    "$value": "clamp(1.15rem, 1rem + 0.8cqi, 1.4rem)",
+    "$type": "dimension",
+    "tier": "primitives",
+    "group": "text"
+  },
   "--fh-text-large": {
     "$value": "1.15rem",
     "$type": "dimension",
@@ -1540,6 +1546,30 @@ export const tokens = {
     "$type": "fontWeight",
     "tier": "semantic",
     "group": "title"
+  },
+  "--fh-lede-size": {
+    "$value": "var(--fh-text-subtitle)",
+    "$type": "dimension",
+    "tier": "semantic",
+    "group": "lede"
+  },
+  "--fh-lede-weight": {
+    "$value": "var(--fh-weight-medium)",
+    "$type": "fontWeight",
+    "tier": "semantic",
+    "group": "lede"
+  },
+  "--fh-intro-size": {
+    "$value": "var(--fh-text-lede)",
+    "$type": "dimension",
+    "tier": "semantic",
+    "group": "intro"
+  },
+  "--fh-intro-weight": {
+    "$value": "var(--fh-weight-regular)",
+    "$type": "fontWeight",
+    "tier": "semantic",
+    "group": "intro"
   },
   "--fh-subheading-weight": {
     "$value": "var(--fh-weight-bold)",

@@ -71,7 +71,8 @@
               <div><div><span class="fh-label">Display</span><code>.fh-display · cqi fluid</code></div><p class="fh-display" style="font-size: clamp(2rem, 1rem + 4cqi, 3.6rem)">Build the foundation.</p></div>
               <div><div><span class="fh-label">Title</span><code>.fh-title · 700</code></div><p class="fh-title">Data architecture</p></div>
               <div><div><span class="fh-label">Heading</span><code>.fh-heading · 700</code></div><p class="fh-heading">Connect the systems</p></div>
-              <div><div><span class="fh-label">Lede</span><code>.fh-lede · 1.05rem</code></div><p class="fh-lede">Assess when you need the map. Build when the path is clear. Operate when the systems need a steady hand.</p></div>
+              <div><div><span class="fh-label">Lede</span><code>.fh-lede · under a title · 500</code></div><div class="fh-stack fh-stack--sm"><p class="fh-title">Data architecture</p><p class="fh-lede">Assess when you need the map. Build when the path is clear. Operate when the systems need a steady hand.</p></div></div>
+              <div><div><span class="fh-label">Intro</span><code>.fh-intro · under a heading · 400</code></div><div class="fh-stack fh-stack--xs"><p class="fh-heading">Connect the systems</p><p class="fh-intro">Every source reports to one ledger, so the numbers agree wherever you read them.</p></div></div>
               <div><div><span class="fh-label">Label</span><code>.fh-label · mono caps</code></div><p class="fh-label">Timeline · 2–3 weeks</p></div>
               <div><div><span class="fh-label">Meta</span><code>.fh-meta · small, light</code></div><p class="fh-meta">Due 31 Dec · 46 days left · 3 goals</p></div>
               <div><div><span class="fh-label">Signature</span><code>.fh-signature · script</code></div><p class="fh-signature">Justin</p></div>
@@ -383,7 +384,7 @@
         <div>
           <p class="site-chapter" data-tone="lime"><b>02</b> Adaptive color</p>
           <h2 id="adaptive-title" class="fh-heading">Text that reads its background. Math, not JavaScript.</h2>
-          <p class="fh-lede">Every text and tone token is computed from the surface under it with CSS relative color: lightness is offset from the background's own OKLCH lightness and clamped, so paint any color and the text, muted text, links and nine tones re-derive to pass contrast. The build renders 432 pairs on 18 backgrounds and fails if one drops below AA.</p>
+          <p class="fh-intro">Every text and tone token is computed from the surface under it with CSS relative color: lightness is offset from the background's own OKLCH lightness and clamped, so paint any color and the text, muted text, links and nine tones re-derive to pass contrast. The build renders 432 pairs on 18 backgrounds and fails if one drops below AA.</p>
         </div>
       </header>
       <div class="site-adaptive">
@@ -426,7 +427,7 @@
         <div>
           <p class="site-chapter" data-tone="teal"><b>03</b> Icons</p>
           <h2 id="icons-title" class="fh-heading">183 icons that take the color and size of their text</h2>
-          <p class="fh-lede">Lucide glyphs as CSS masks in an optional stylesheet. One class drops an icon into a chip, a heading, a button, a table header or a tile, and it inherits <code>currentColor</code> and <code>font-size</code>, so it always matches. Click an icon to copy its markup.</p>
+          <p class="fh-intro">Lucide glyphs as CSS masks in an optional stylesheet. One class drops an icon into a chip, a heading, a button, a table header or a tile, and it inherits <code>currentColor</code> and <code>font-size</code>, so it always matches. Click an icon to copy its markup.</p>
         </div>
         <code class="site-config-code">import "@rascode/firehorse/icons.css"</code>
       </header>
@@ -448,7 +449,7 @@
         <div>
           <p class="site-chapter" data-tone="rose"><b>04</b> Tokens</p>
           <h2 id="tokens-title" class="fh-heading">{{TOKENS}} custom properties, three tiers</h2>
-          <p class="fh-lede">Primitives hold raw values. Semantic tokens name roles and switch with the scheme. Components read only semantic tokens; the build lint fails if one doesn't.</p>
+          <p class="fh-intro">Primitives hold raw values. Semantic tokens name roles and switch with the scheme. Components read only semantic tokens; the build lint fails if one doesn't.</p>
         </div>
         <a class="fh-action fh-action--lg" href="tokens.json">tokens.json</a>
       </header>

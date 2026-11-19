@@ -56,12 +56,26 @@
     letter-spacing: var(--fh-tracking-heading);
   }
 
+  /* Lede: the supporting line under a page title (.fh-title). */
   .fh-lede {
     margin: 0;
     max-inline-size: var(--fh-measure);
-    font-size: var(--fh-text-lede);
-    font-weight: var(--fh-weight-regular);
+    font-size: var(--fh-lede-size, var(--fh-text-subtitle));
+    font-weight: var(--fh-lede-weight, var(--fh-weight-medium));
+    line-height: var(--fh-leading-normal);
+    letter-spacing: var(--fh-tracking-body);
+    color: var(--fh-color-text-muted);
+    text-wrap: pretty;
+  }
+
+  /* Intro: the supporting line under a section title (.fh-heading), one level below the lede. */
+  .fh-intro {
+    margin: 0;
+    max-inline-size: var(--fh-measure);
+    font-size: var(--fh-intro-size, var(--fh-text-lede));
+    font-weight: var(--fh-intro-weight, var(--fh-weight-regular));
     line-height: var(--fh-leading-relaxed);
+    letter-spacing: var(--fh-tracking-body);
     color: var(--fh-color-text-muted);
     text-wrap: pretty;
   }

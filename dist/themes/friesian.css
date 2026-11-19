@@ -19,6 +19,10 @@
     --fh-heading-tracking: var(--fh-tracking-tight);
     --fh-display-weight: var(--fh-weight-heavy);
     --fh-title-weight: var(--fh-weight-heavy);
+    --fh-lede-size: var(--fh-text-subtitle);
+    --fh-lede-weight: var(--fh-weight-medium);
+    --fh-intro-size: var(--fh-text-lede);
+    --fh-intro-weight: var(--fh-weight-regular);
     --fh-subheading-weight: var(--fh-weight-bold);
     --fh-action-label-weight: var(--fh-weight-heavy);
     --fh-section-label-color: var(--fh-color-text);

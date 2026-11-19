@@ -37,6 +37,11 @@
     --fh-display-weight: var(--fh-weight-heavy);
     /* The page title: as heavy as the display and the heading above and below it (Rascode, 2026-11-19). */
     --fh-title-weight: var(--fh-weight-heavy);
+    /* Supporting lines: the lede pairs with a title, the intro pairs with a heading. */
+    --fh-lede-size: var(--fh-text-subtitle);
+    --fh-lede-weight: var(--fh-weight-medium);
+    --fh-intro-size: var(--fh-text-lede);
+    --fh-intro-weight: var(--fh-weight-regular);
     /* Card and block titles: one step under the heading, same face, so every title reads as one voice. */
     --fh-subheading-weight: var(--fh-weight-bold);
     /* Every mono caps action label (buttons, action links, a menu's pill actions) carries one weight, so

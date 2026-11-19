@@ -156,7 +156,11 @@
         "fh-display",
         "fh-title",
         "fh-heading",
+        "fh-stack",
+        "fh-stack--sm",
         "fh-lede",
+        "fh-stack--xs",
+        "fh-intro",
         "fh-meta",
         "fh-signature"
       ],
@@ -4008,11 +4012,11 @@
         "fh-dot",
         "fh-dot--live",
         "fh-heading",
-        "fh-lede",
+        "fh-intro",
         "fh-body",
         "fh-muted"
       ],
-      "markup": "<section class=\"fh-section fh-section--flush\" aria-labelledby=\"cinch-demo-heading\">\n  <div class=\"fh-etched-split fh-etched-split--roomy fh-bleed\" data-fh=\"CIN\">\n    <div class=\"fh-etched-split__pane fh-crosses\" data-fh=\"CTB\" data-fh-slot=\"body\">\n      <div class=\"fh-stack\">\n        <p class=\"fh-eyebrow-pill\" data-tone=\"rose\" data-fh=\"EYE-1.1\" data-fh-slot=\"eyebrow\"><span class=\"fh-dot fh-dot--live\" aria-hidden=\"true\"></span><span>Why it matters</span></p>\n        <h2 id=\"cinch-demo-heading\" class=\"fh-heading\">A design system that ships the layouts, not only the parts.</h2>\n      </div>\n    </div>\n    <div class=\"fh-etched-split__pane fh-crosses\" data-fh=\"CTB\" data-fh-slot=\"body\">\n      <div class=\"fh-stack\">\n        <p class=\"fh-eyebrow-pill\" data-tone=\"orange\" data-fh=\"EYE-1.1\" data-fh-slot=\"eyebrow\"><span class=\"fh-dot fh-dot--live\" aria-hidden=\"true\"></span><span>The design pattern</span></p>\n        <p class=\"fh-lede\">Every design pattern has an ID, a live demo and the rules that keep its fit, so a person or an agent can cut it again in any theme.</p>\n        <p class=\"fh-body fh-muted\">Design patterns at launch: <strong>2</strong>, plus 3 building blocks.</p>\n      </div>\n    </div>\n  </div>\n</section>",
+      "markup": "<section class=\"fh-section fh-section--flush\" aria-labelledby=\"cinch-demo-heading\">\n  <div class=\"fh-etched-split fh-etched-split--roomy fh-bleed\" data-fh=\"CIN\">\n    <div class=\"fh-etched-split__pane fh-crosses\" data-fh=\"CTB\" data-fh-slot=\"body\">\n      <div class=\"fh-stack\">\n        <p class=\"fh-eyebrow-pill\" data-tone=\"rose\" data-fh=\"EYE-1.1\" data-fh-slot=\"eyebrow\"><span class=\"fh-dot fh-dot--live\" aria-hidden=\"true\"></span><span>Why it matters</span></p>\n        <h2 id=\"cinch-demo-heading\" class=\"fh-heading\">A design system that ships the layouts, not only the parts.</h2>\n      </div>\n    </div>\n    <div class=\"fh-etched-split__pane fh-crosses\" data-fh=\"CTB\" data-fh-slot=\"body\">\n      <div class=\"fh-stack\">\n        <p class=\"fh-eyebrow-pill\" data-tone=\"orange\" data-fh=\"EYE-1.1\" data-fh-slot=\"eyebrow\"><span class=\"fh-dot fh-dot--live\" aria-hidden=\"true\"></span><span>The design pattern</span></p>\n        <p class=\"fh-intro\">Every design pattern has an ID, a live demo and the rules that keep its fit, so a person or an agent can cut it again in any theme.</p>\n        <p class=\"fh-body fh-muted\">Design patterns at launch: <strong>2</strong>, plus 3 building blocks.</p>\n      </div>\n    </div>\n  </div>\n</section>",
       "groups": [],
       "variants": [],
       "stageClasses": [
@@ -4028,7 +4032,7 @@
         "fh-dot",
         "fh-dot--live",
         "fh-heading",
-        "fh-lede",
+        "fh-intro",
         "fh-body",
         "fh-muted"
       ],
@@ -4151,10 +4155,10 @@
         "fh-dot",
         "fh-dot--live",
         "fh-heading",
-        "fh-lede",
+        "fh-intro",
         "fh-checklist"
       ],
-      "markup": "<div class=\"fh-etched-split fh-bleed\" data-fh=\"CIN\">\n  <div class=\"fh-etched-split__pane fh-crosses\" data-fh=\"CTB\" data-fh-slot=\"body\">\n    <div class=\"fh-stack fh-stack--lg\">\n      <p class=\"fh-eyebrow-pill\" data-tone=\"rose\" data-fh=\"EYE-1.1\" data-fh-slot=\"eyebrow\"><span class=\"fh-dot fh-dot--live\"></span>Why it matters</p>\n      <h3 class=\"fh-heading\">Most systems fail at the seams, not the center</h3>\n      <p class=\"fh-lede\">Each tool works on its own. The cost shows up where data crosses from one to the next: re-keyed orders, stale reports, follow-ups nobody owns.</p>\n    </div>\n  </div>\n  <div class=\"fh-etched-split__pane fh-crosses\" data-fh=\"CTB\" data-fh-slot=\"body\">\n    <div class=\"fh-stack fh-stack--lg\">\n      <p class=\"fh-eyebrow-pill\" data-tone=\"orange\" data-fh=\"EYE-1.1\" data-fh-slot=\"eyebrow\"><span class=\"fh-dot fh-dot--live\"></span>The approach</p>\n      <ul class=\"fh-checklist\" data-tone=\"orange\" data-fh=\"CKL\" data-fh-slot=\"body\">\n        <li>Map every hand-off between systems</li>\n        <li>Fix the model before adding automation</li>\n        <li>Instrument it so problems surface first</li>\n      </ul>\n    </div>\n  </div>\n</div>",
+      "markup": "<div class=\"fh-etched-split fh-bleed\" data-fh=\"CIN\">\n  <div class=\"fh-etched-split__pane fh-crosses\" data-fh=\"CTB\" data-fh-slot=\"body\">\n    <div class=\"fh-stack fh-stack--lg\">\n      <p class=\"fh-eyebrow-pill\" data-tone=\"rose\" data-fh=\"EYE-1.1\" data-fh-slot=\"eyebrow\"><span class=\"fh-dot fh-dot--live\"></span>Why it matters</p>\n      <h3 class=\"fh-heading\">Most systems fail at the seams, not the center</h3>\n      <p class=\"fh-intro\">Each tool works on its own. The cost shows up where data crosses from one to the next: re-keyed orders, stale reports, follow-ups nobody owns.</p>\n    </div>\n  </div>\n  <div class=\"fh-etched-split__pane fh-crosses\" data-fh=\"CTB\" data-fh-slot=\"body\">\n    <div class=\"fh-stack fh-stack--lg\">\n      <p class=\"fh-eyebrow-pill\" data-tone=\"orange\" data-fh=\"EYE-1.1\" data-fh-slot=\"eyebrow\"><span class=\"fh-dot fh-dot--live\"></span>The approach</p>\n      <ul class=\"fh-checklist\" data-tone=\"orange\" data-fh=\"CKL\" data-fh-slot=\"body\">\n        <li>Map every hand-off between systems</li>\n        <li>Fix the model before adding automation</li>\n        <li>Instrument it so problems surface first</li>\n      </ul>\n    </div>\n  </div>\n</div>",
       "groups": [],
       "variants": [],
       "stageClasses": [
@@ -4168,7 +4172,7 @@
         "fh-dot",
         "fh-dot--live",
         "fh-heading",
-        "fh-lede",
+        "fh-intro",
         "fh-checklist"
       ],
       "layer": "composite",
@@ -38921,6 +38925,7 @@
     "fh-hide-narrow",
     "fh-hide-wide",
     "fh-index",
+    "fh-intro",
     "fh-kbd",
     "fh-label",
     "fh-lede",

@@ -47,7 +47,7 @@ ${rs.map(card).join("\n")}
 }-->
 <!--@main-->
     <section id="by-chapter" class="fh-section fh-section--ruled site-anchor" data-tone="sky" aria-labelledby="by-chapter-title" data-fh-label="By chapter" data-fh-index="01">
-      <header class="fh-section-head"><div><p class="fh-eyebrow">Index</p><h2 id="by-chapter-title" class="fh-heading">By chapter</h2><p class="fh-lede">Each chapter of the HIG and the sources it draws on.</p></div></header>
+      <header class="fh-section-head"><div><p class="fh-eyebrow">Index</p><h2 id="by-chapter-title" class="fh-heading">By chapter</h2><p class="fh-intro">Each chapter of the HIG and the sources it draws on.</p></div></header>
       <dl class="fh-dl">
 ${index}
       </dl>

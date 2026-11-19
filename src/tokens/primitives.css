@@ -108,6 +108,7 @@
     --fh-avatar-entity-radius: var(--fh-radius-md);
     --fh-text-body: 1rem;
     --fh-text-lede: 1.05rem;
+    --fh-text-subtitle: clamp(1.15rem, 1rem + 0.8cqi, 1.4rem); /* the line under a page title */
     --fh-text-large: 1.15rem;
 
     /*

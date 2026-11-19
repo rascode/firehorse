@@ -62,6 +62,7 @@
     --fh-type-label-family: var(--fh-font-mono);
     --fh-text-body: 1rem;
     --fh-text-lede: 1.05rem;
+    --fh-text-subtitle: clamp(1.15rem, 1rem + .8cqi, 1.4rem);
     --fh-text-large: 1.15rem;
     --fh-text-h4: clamp(1.05rem, .95rem + .5cqi, 1.2rem);
     --fh-text-h3: clamp(1.25rem, 1rem + 1.2cqi, 1.6rem);
@@ -244,6 +245,10 @@
     --fh-color-surface: light-dark(var(--fh-gray-0), var(--fh-gray-925));
     --fh-color-surface-raised: light-dark(var(--fh-gray-0), var(--fh-gray-900));
     --fh-title-weight: var(--fh-weight-heavy);
+    --fh-lede-size: var(--fh-text-subtitle);
+    --fh-lede-weight: var(--fh-weight-medium);
+    --fh-intro-size: var(--fh-text-lede);
+    --fh-intro-weight: var(--fh-weight-regular);
     --fh-action-label-weight: var(--fh-weight-heavy);
     --fh-section-label-color: var(--fh-color-text);
     --fh-section-label-weight: var(--fh-weight-heavy);

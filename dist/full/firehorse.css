@@ -164,6 +164,7 @@
     --fh-avatar-entity-radius: var(--fh-radius-md);
     --fh-text-body: 1rem;
     --fh-text-lede: 1.05rem;
+    --fh-text-subtitle: clamp(1.15rem, 1rem + .8cqi, 1.4rem);
     --fh-text-large: 1.15rem;
     --fh-text-h4: clamp(1.05rem, .95rem + .5cqi, 1.2rem);
     --fh-text-h3: clamp(1.25rem, 1rem + 1.2cqi, 1.6rem);
@@ -367,6 +368,10 @@
     --fh-heading-tracking: var(--fh-tracking-tight);
     --fh-display-weight: var(--fh-weight-heavy);
     --fh-title-weight: var(--fh-weight-heavy);
+    --fh-lede-size: var(--fh-text-subtitle);
+    --fh-lede-weight: var(--fh-weight-medium);
+    --fh-intro-size: var(--fh-text-lede);
+    --fh-intro-weight: var(--fh-weight-regular);
     --fh-subheading-weight: var(--fh-weight-bold);
     --fh-action-label-weight: var(--fh-weight-heavy);
     --fh-section-label-color: var(--fh-color-text);
@@ -967,9 +972,21 @@
 
   .fh-lede {
     max-inline-size: var(--fh-measure);
-    font-size: var(--fh-text-lede);
-    font-weight: var(--fh-weight-regular);
+    font-size: var(--fh-lede-size, var(--fh-text-subtitle));
+    font-weight: var(--fh-lede-weight, var(--fh-weight-medium));
+    line-height: var(--fh-leading-normal);
+    letter-spacing: var(--fh-tracking-body);
+    color: var(--fh-color-text-muted);
+    text-wrap: pretty;
+    margin: 0;
+  }
+
+  .fh-intro {
+    max-inline-size: var(--fh-measure);
+    font-size: var(--fh-intro-size, var(--fh-text-lede));
+    font-weight: var(--fh-intro-weight, var(--fh-weight-regular));
     line-height: var(--fh-leading-relaxed);
+    letter-spacing: var(--fh-tracking-body);
     color: var(--fh-color-text-muted);
     text-wrap: pretty;
     margin: 0;

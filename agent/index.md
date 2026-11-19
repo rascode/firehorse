@@ -1232,7 +1232,7 @@ A page's opening argument, right under its sub-nav: the claim on the left, the s
 
 Layer: section. Slots: `body`.
 
-Classes: `fh-section` `fh-section--flush` `fh-etched-split` `fh-etched-split--roomy` `fh-bleed` `fh-etched-split__pane` `fh-crosses` `fh-stack` `fh-eyebrow-pill` `fh-dot` `fh-dot--live` `fh-heading` `fh-lede` `fh-body` `fh-muted`
+Classes: `fh-section` `fh-section--flush` `fh-etched-split` `fh-etched-split--roomy` `fh-bleed` `fh-etched-split__pane` `fh-crosses` `fh-stack` `fh-eyebrow-pill` `fh-dot` `fh-dot--live` `fh-heading` `fh-intro` `fh-body` `fh-muted`
 
 Markup: see [components.md](components.md) or copy from https://firehorse.rascode.dev/patterns/cinch/.
 
@@ -1252,7 +1252,7 @@ A full-bleed pair that breaks out of the content column while its copy still lin
 
 Layer: composite.
 
-Classes: `fh-etched-split` `fh-bleed` `fh-etched-split__pane` `fh-crosses` `fh-stack` `fh-stack--lg` `fh-eyebrow-pill` `fh-dot` `fh-dot--live` `fh-heading` `fh-lede` `fh-checklist`
+Classes: `fh-etched-split` `fh-bleed` `fh-etched-split__pane` `fh-crosses` `fh-stack` `fh-stack--lg` `fh-eyebrow-pill` `fh-dot` `fh-dot--live` `fh-heading` `fh-intro` `fh-checklist`
 
 Markup: see [components.md](components.md) or copy from https://firehorse.rascode.dev/patterns/etched-split/.
 
