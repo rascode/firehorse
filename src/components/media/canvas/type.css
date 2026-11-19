@@ -55,7 +55,7 @@
       inline-size: 0.6em;
       block-size: 0.6em;
       border-radius: var(--fh-radius-round);
-      background-color: var(--fh-tone);
+      background-color: var(--fh-tone-fill, var(--fh-tone));
     }
   }
 
@@ -82,7 +82,7 @@
     /* The Cube (CUB) at canvas scale. */
     padding: calc(var(--fh-canvas-cube-pad-block, 12) * var(--_u)) calc(var(--fh-canvas-cube-pad-inline, 17) * var(--_u));
     border-radius: var(--fh-radius-sm);
-    background-color: var(--fh-tone);
+    background-color: var(--fh-tone-fill, var(--fh-tone));
     color: var(--fh-color-on-tone);
     font-family: var(--fh-font-mono);
     font-size: calc(var(--fh-canvas-cube, 24) * var(--_u));
@@ -136,7 +136,7 @@
       min-inline-size: 2.2em;
       padding: calc(var(--fh-canvas-cube-pad-block, 12) * var(--_u)) calc(var(--fh-canvas-cube-pad-inline, 17) * var(--_u));
       border-radius: var(--fh-radius-sm);
-      background-color: var(--_cube, var(--fh-tone));
+      background-color: var(--_cube, var(--fh-tone-fill, var(--fh-tone)));
       color: var(--fh-color-on-tone);
       font-size: calc(var(--fh-canvas-cube, 24) * var(--_u));
       font-weight: var(--fh-weight-heavy);

@@ -117,7 +117,7 @@
     gap: var(--fh-gap-grouped);
     min-block-size: 0;
     padding-block: var(--fh-inset-tile);
-    --fh-tone: currentColor;
+    --fh-tone: currentColor; --fh-tone-fill: currentColor;
   }
 
   .fh-story__foot {

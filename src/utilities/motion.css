@@ -68,7 +68,7 @@
         inset: 0 0 auto;
         z-index: calc(var(--fh-z-sticky) + 2);
         block-size: 2px;
-        background-color: var(--fh-tone);
+        background-color: var(--fh-tone-fill, var(--fh-tone));
         transform-origin: 0 50%;
         animation: fh-progress-x linear both;
         animation-timeline: scroll(root block);

@@ -87,7 +87,7 @@
     transition: border-color var(--fh-duration-fast) var(--fh-ease-standard);
 
     block-size: var(--_ctl);
-    &:focus-within { border-color: color-mix(in oklab, var(--fh-tone) 60%, transparent); }
+    &:focus-within { border-color: color-mix(in oklab, var(--fh-tone-fill, var(--fh-tone)) 60%, transparent); }
     & input { block-size: 100%; padding-block: 0; font-size: inherit; }
   }
 
@@ -124,7 +124,7 @@
     & > .fh-icon { --_icon: calc(var(--fh-leading-snug) * 1em); inline-size: var(--_icon); block-size: var(--_icon); }
     &[aria-pressed="true"],
     &[data-active] {
-      background-color: color-mix(in oklab, var(--fh-tone) 10%, transparent);
+      background-color: color-mix(in oklab, var(--fh-tone-fill, var(--fh-tone)) 10%, transparent);
       color: var(--fh-color-text);
 
       & > .fh-icon { color: var(--fh-tone); }
@@ -141,11 +141,11 @@
 
   /* Primary action: an etched tone outline at control height. */
   .fh-dt__tool--action {
-    border: var(--fh-border-thin) var(--fh-card-border-style, dashed) color-mix(in oklab, var(--fh-tone) 55%, transparent);
+    border: var(--fh-border-thin) var(--fh-card-border-style, dashed) color-mix(in oklab, var(--fh-tone-fill, var(--fh-tone)) 55%, transparent);
     color: var(--fh-color-text);
 
     & > .fh-icon { color: var(--fh-tone); }
-    &:hover { border-style: var(--fh-card-border-style, solid); background-color: color-mix(in oklab, var(--fh-tone) 10%, transparent); }
+    &:hover { border-style: var(--fh-card-border-style, solid); background-color: color-mix(in oklab, var(--fh-tone-fill, var(--fh-tone)) 10%, transparent); }
   }
 
   /* —— Popover panels (filter, sort, group, fields) —— */

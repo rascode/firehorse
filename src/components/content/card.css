@@ -40,7 +40,7 @@
     transition: background-color var(--fh-duration-base) var(--fh-ease-standard), box-shadow var(--fh-duration-base) var(--fh-ease-standard);
 
     &:has(.fh-card__title a:hover, .fh-card__title a:focus-visible) {
-      background-color: color-mix(in oklab, var(--fh-tone) 9%, transparent);
+      background-color: color-mix(in oklab, var(--fh-tone-fill, var(--fh-tone)) 9%, transparent);
     }
 
     &:has(.fh-card__title a:focus-visible) {

@@ -68,7 +68,7 @@
     align-self: center;
     aspect-ratio: 1;
     block-size: auto;
-    border: calc(10 * var(--_u)) var(--fh-card-border-style, solid) var(--fh-tone);
+    border: calc(10 * var(--_u)) var(--fh-card-border-style, solid) var(--fh-tone-fill, var(--fh-tone));
     border-radius: var(--fh-radius-round);
   }
 

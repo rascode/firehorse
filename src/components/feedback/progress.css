@@ -16,7 +16,7 @@
     border-radius: var(--fh-radius-pill);
     background-color: color-mix(in oklab, var(--fh-color-text) 10%, transparent);
     color: var(--fh-tone);
-    accent-color: var(--fh-tone);
+    accent-color: var(--fh-tone-fill, var(--fh-tone));
 
     &::-webkit-progress-bar {
       background: transparent;
@@ -24,18 +24,18 @@
 
     &::-webkit-progress-value {
       border-radius: inherit;
-      background-color: var(--fh-tone);
+      background-color: var(--fh-tone-fill, var(--fh-tone));
       transition: inline-size var(--fh-duration-slow) var(--fh-ease-out);
     }
 
     &::-moz-progress-bar {
       border-radius: inherit;
-      background-color: var(--fh-tone);
+      background-color: var(--fh-tone-fill, var(--fh-tone));
     }
 
     /* Indeterminate: a sweeping segment */
     &:indeterminate {
-      background-image: linear-gradient(90deg, transparent, var(--fh-tone), transparent);
+      background-image: linear-gradient(90deg, transparent, var(--fh-tone-fill, var(--fh-tone)), transparent);
       background-size: 40% 100%;
       background-repeat: no-repeat;
       animation: fh-sweep var(--fh-progress-sweep, var(--fh-duration-scene)) var(--fh-ease-in-out) infinite;

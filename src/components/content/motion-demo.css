@@ -18,16 +18,16 @@
     block-size: 5.5rem;
     border: var(--fh-border-thin) var(--fh-card-border-style, dashed) var(--fh-color-etch, var(--fh-color-border-strong));
     border-radius: var(--fh-radius-md);
-    background: color-mix(in oklab, var(--fh-tone) 14%, var(--fh-color-surface, var(--fh-color-canvas)));
+    background: color-mix(in oklab, var(--fh-tone-fill, var(--fh-tone)) 14%, var(--fh-color-surface, var(--fh-color-canvas)));
     font: 600 var(--fh-type-label) / 1 var(--fh-font-mono);
     letter-spacing: var(--fh-tracking-wider);
     text-transform: uppercase;
     color: var(--fh-color-text);
     overflow: clip;
   }
-  .fh-motion-tile--line > span { position: absolute; inset: auto var(--fh-inset-tile) var(--fh-inset-tile); block-size: 2px; background: var(--fh-tone); }
-  .fh-motion-tile--art { background: radial-gradient(circle at 70% 30%, color-mix(in oklab, var(--fh-tone) 55%, transparent), transparent 70%), color-mix(in oklab, var(--fh-tone) 14%, var(--fh-color-canvas)); }
-  .fh-motion-tile--clip > span { display: grid; place-items: center; inline-size: 100%; block-size: 100%; background: color-mix(in oklab, var(--fh-tone) 30%, transparent); }
+  .fh-motion-tile--line > span { position: absolute; inset: auto var(--fh-inset-tile) var(--fh-inset-tile); block-size: 2px; background: var(--fh-tone-fill, var(--fh-tone)); }
+  .fh-motion-tile--art { background: radial-gradient(circle at 70% 30%, color-mix(in oklab, var(--fh-tone-fill, var(--fh-tone)) 55%, transparent), transparent 70%), color-mix(in oklab, var(--fh-tone) 14%, var(--fh-color-canvas)); }
+  .fh-motion-tile--clip > span { display: grid; place-items: center; inline-size: 100%; block-size: 100%; background: color-mix(in oklab, var(--fh-tone-fill, var(--fh-tone)) 30%, transparent); }
   .fh-motion-hero { display: grid; gap: var(--fh-gap-related); perspective: 40em; }
   .fh-motion-hero__mark { margin: 0; font: 800 2rem / 1 var(--fh-font-sans); letter-spacing: var(--fh-tracking-wordmark, -0.05em); transform-origin: 50% 100%; }
   .fh-motion-hero__mark > span { color: var(--fh-color-accent); }
@@ -36,9 +36,9 @@
   .fh-motion-hero__turn { color: var(--fh-color-text-muted); }
   .fh-motion-hero__chips { display: flex; flex-wrap: wrap; gap: var(--fh-gap-related); margin: var(--fh-gap-related) 0 0; padding: 0; list-style: none; }
   .fh-motion-hero__chips > li { padding: var(--fh-gap-bound) var(--fh-inset-control); border: var(--fh-border-thin) var(--fh-card-border-style, dashed) var(--fh-color-etch, var(--fh-color-border-strong)); border-radius: var(--fh-radius-pill); font: 600 var(--fh-type-label) / 1 var(--fh-font-mono); letter-spacing: var(--fh-tracking-wider); text-transform: uppercase; }
-  .fh-motion-art { background: var(--fh-motion-art, color-mix(in oklab, var(--fh-tone) 55%, var(--fh-color-canvas))) center 35% / cover; }
-  .fh-motion-art--c { background: color-mix(in oklab, var(--fh-tone) 40%, var(--fh-color-canvas)); }
-  .fh-motion-art--d { background: color-mix(in oklab, var(--fh-tone) 25%, var(--fh-color-canvas)); }
+  .fh-motion-art { background: var(--fh-motion-art, color-mix(in oklab, var(--fh-tone-fill, var(--fh-tone)) 55%, var(--fh-color-canvas))) center 35% / cover; }
+  .fh-motion-art--c { background: color-mix(in oklab, var(--fh-tone-fill, var(--fh-tone)) 40%, var(--fh-color-canvas)); }
+  .fh-motion-art--d { background: color-mix(in oklab, var(--fh-tone-fill, var(--fh-tone)) 25%, var(--fh-color-canvas)); }
   .fh-motion-note { margin: 0; padding: 0 var(--fh-inset-tile) var(--fh-inset-tile); font-size: var(--fh-type-body-sm); color: var(--fh-color-text-muted); }
   .fh-motion-card { display: grid; align-content: start; gap: var(--fh-gap-related); padding: var(--fh-inset-tile); border: var(--fh-border-thin) var(--fh-card-border-style, dashed) var(--fh-color-etch, var(--fh-color-border-strong)); border-radius: var(--fh-radius-md); }
   .fh-motion-card small { color: var(--fh-color-text-muted); }

@@ -56,7 +56,7 @@
       order: 1;
       flex: 1 1 calc(48 * var(--_u));
       align-self: center;
-      border-block-start: calc(2 * var(--_hair)) var(--fh-card-border-style, dashed) oklch(from var(--fh-canvas-root, var(--fh-root, var(--fh-tone))) clamp(0.62, l, 0.8) max(calc(c * 0.8), 0.12) calc(h + 150));
+      border-block-start: calc(2 * var(--_hair)) var(--fh-card-border-style, dashed) oklch(from var(--fh-canvas-root, var(--fh-root, var(--fh-tone-fill, var(--fh-tone)))) clamp(0.62, l, 0.8) max(calc(c * 0.8), 0.12) calc(h + 150));
     }
     & > :last-child:not(:first-child) { order: 2; }
   }

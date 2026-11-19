@@ -126,14 +126,14 @@
 
   polyline.fh-chart__series {
     fill: none;
-    stroke: var(--fh-tone);
+    stroke: var(--fh-tone-fill, var(--fh-tone));
     stroke-width: var(--fh-border-heavy);
     stroke-linecap: round;
     stroke-linejoin: round;
   }
 
   rect.fh-chart__series {
-    fill: var(--fh-tone);
+    fill: var(--fh-tone-fill, var(--fh-tone));
   }
 
   /* Values at the Value tier: under each bar, and after each series in the legend. */
@@ -166,7 +166,7 @@
       align-self: center;
       inline-size: 0.75em;
       block-size: var(--fh-border-heavy);
-      background-color: var(--fh-tone);
+      background-color: var(--fh-tone-fill, var(--fh-tone));
     }
   }
 

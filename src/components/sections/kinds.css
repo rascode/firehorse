@@ -370,7 +370,7 @@
     aspect-ratio: 1;
     margin-inline-start: var(--fh-section-kind-gap, 0.5em);
     border-radius: var(--fh-radius-round);
-    background-color: var(--fh-tone);
+    background-color: var(--fh-tone-fill, var(--fh-tone));
     vertical-align: middle;
   }
 

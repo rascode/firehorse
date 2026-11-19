@@ -12,8 +12,8 @@
     inline-size: var(--fh-dot-size, 0.4rem);
     aspect-ratio: 1;
     border-radius: var(--fh-radius-round);
-    background-color: var(--fh-tone);
-    box-shadow: 0 0 0 1px color-mix(in oklab, var(--fh-tone) 35%, transparent);
+    background-color: var(--fh-tone-fill, var(--fh-tone));
+    box-shadow: 0 0 0 1px color-mix(in oklab, var(--fh-tone-fill, var(--fh-tone)) 35%, transparent);
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -24,7 +24,7 @@
 
   @keyframes fh-doppler {
     0% {
-      box-shadow: 0 0 0 0 color-mix(in oklab, var(--fh-tone) 55%, transparent);
+      box-shadow: 0 0 0 0 color-mix(in oklab, var(--fh-tone-fill, var(--fh-tone)) 55%, transparent);
     }
     70% {
       box-shadow: 0 0 0 1.25rem transparent;

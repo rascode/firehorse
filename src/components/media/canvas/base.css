@@ -32,7 +32,7 @@
     --fh-canvas-art: none;
     /* The canvas's root colour: its glow and accents are built from it (root, two split
      * complements, a tint). Defaults to the page's harmony root, else the canvas tone. */
-    --fh-canvas-root: var(--fh-root, var(--fh-tone));
+    --fh-canvas-root: var(--fh-root, var(--fh-tone-fill, var(--fh-tone)));
     /* one native pixel at the drawn size (cqi resolves against this canvas) */
     --_u: calc(100cqi / var(--fh-canvas-w, 1200));
     --_hair: max(var(--fh-border-thin), var(--_u));
@@ -61,9 +61,9 @@
       pointer-events: none;
       background:
         var(--_guide),
-        radial-gradient(ellipse 70% 80% at 78% 108%, color-mix(in oklab, var(--fh-canvas-root, var(--fh-root, var(--fh-tone))) 30%, transparent), transparent 70%),
-        radial-gradient(ellipse 45% 60% at 8% 100%, color-mix(in oklab, oklch(from var(--fh-canvas-root, var(--fh-root, var(--fh-tone))) l calc(c * 0.8) calc(h + 150)) 18%, transparent), transparent 70%),
-        radial-gradient(ellipse 40% 55% at 100% 30%, color-mix(in oklab, oklch(from var(--fh-canvas-root, var(--fh-root, var(--fh-tone))) l calc(c * 0.8) calc(h + 210)) 14%, transparent), transparent 70%),
+        radial-gradient(ellipse 70% 80% at 78% 108%, color-mix(in oklab, var(--fh-canvas-root, var(--fh-root, var(--fh-tone-fill, var(--fh-tone)))) 30%, transparent), transparent 70%),
+        radial-gradient(ellipse 45% 60% at 8% 100%, color-mix(in oklab, oklch(from var(--fh-canvas-root, var(--fh-root, var(--fh-tone-fill, var(--fh-tone)))) l calc(c * 0.8) calc(h + 150)) 18%, transparent), transparent 70%),
+        radial-gradient(ellipse 40% 55% at 100% 30%, color-mix(in oklab, oklch(from var(--fh-canvas-root, var(--fh-root, var(--fh-tone-fill, var(--fh-tone)))) l calc(c * 0.8) calc(h + 210)) 14%, transparent), transparent 70%),
         linear-gradient(var(--fh-canvas-grid-color, color-mix(in oklab, var(--fh-color-scaffold) 12%, transparent)) var(--_hair), transparent 0) 0 0 / calc(var(--fh-canvas-grid, 32) * var(--_u)) calc(var(--fh-canvas-grid, 32) * var(--_u)),
         linear-gradient(90deg, var(--fh-canvas-grid-color, color-mix(in oklab, var(--fh-color-scaffold) 12%, transparent)) var(--_hair), transparent 0) 0 0 / calc(var(--fh-canvas-grid, 32) * var(--_u)) calc(var(--fh-canvas-grid, 32) * var(--_u)),
         var(--fh-canvas-art, none) center / cover no-repeat;

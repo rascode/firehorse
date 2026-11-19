@@ -21,10 +21,10 @@
     row-gap: var(--fh-gap-bound);
     align-items: start;
     padding: var(--fh-inset-tile) var(--fh-inset-card);
-    border: var(--fh-border-thin) var(--fh-card-border-style, dashed) color-mix(in oklab, var(--fh-tone) 55%, transparent);
-    border-inline-start: var(--fh-alert-edge, calc(var(--fh-border-heavy) + var(--fh-border-thin))) var(--fh-card-border-style, solid) var(--fh-tone);
+    border: var(--fh-border-thin) var(--fh-card-border-style, dashed) color-mix(in oklab, var(--fh-tone-fill, var(--fh-tone)) 55%, transparent);
+    border-inline-start: var(--fh-alert-edge, calc(var(--fh-border-heavy) + var(--fh-border-thin))) var(--fh-card-border-style, solid) var(--fh-tone-fill, var(--fh-tone));
     border-radius: var(--fh-radius-sm);
-    background-color: color-mix(in oklab, var(--fh-tone) 7%, transparent);
+    background-color: color-mix(in oklab, var(--fh-tone-fill, var(--fh-tone)) 7%, transparent);
     color: var(--fh-color-text-muted);
     font-size: var(--fh-type-body-sm);
     line-height: var(--fh-leading-normal);
@@ -37,7 +37,7 @@
       aspect-ratio: 1;
       margin-block-start: var(--fh-alert-dot-nudge, 0.45em);
       border-radius: var(--fh-radius-round);
-      background-color: var(--fh-tone);
+      background-color: var(--fh-tone-fill, var(--fh-tone));
     }
 
     & > :not(.fh-close, .fh-alert__actions) {

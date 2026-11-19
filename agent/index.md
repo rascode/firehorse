@@ -96,21 +96,21 @@
 
 ## NEU · Neutral ramp
 
---fh-gray-*
+The one gray ramp every surface, line and text colour is mixed from, darkest first. Click a value to copy it.
 
 Layer: token.
 
-Classes: `fh-swatches-ramp`
+Classes: `fh-swatch-cards` `fh-swatch-card` `fh-swatch-card__cube` `fh-swatch-card__body` `fh-swatch-card__name` `fh-swatch-card__role` `fh-swatch-card__values` `fh-swatch-card__value` `fh-badge` `fh-icon`
 
 Markup: see [components.md](components.md) or copy from https://firehorse.rascode.dev/foundations/neutral-ramp/.
 
 ## TON · Tones
 
-Category color. Set data-tone once; dots, marks, meta and links inside follow. Ratios are against the current canvas.
+Category colour. Set data-tone once; everything inside follows. Each tone is two colours: the fill (the cube: dots, cubes, bars and solid blocks), the same vivid colour on light and dark, and the ink (the name: text in the tone), held at 4.5:1 on the canvas. Click a value to copy it.
 
 Layer: token.
 
-Classes: `fh-tone-swatches`
+Classes: `fh-swatch-cards` `fh-swatch-card` `fh-swatch-card__cube` `fh-swatch-card__body` `fh-swatch-card__name` `fh-swatch-card__role` `fh-swatch-card__values` `fh-swatch-card__value` `fh-badge` `fh-icon`
 
 Markup: see [components.md](components.md) or copy from https://firehorse.rascode.dev/foundations/tones/.
 
@@ -4258,7 +4258,7 @@ Classes: `fh-invoice` `fh-invoice__cover` `fh-invoice__head` `fh-invoice__logo` 
 
 Layer: token.
 
-Classes: `fh-swatches-ramp`
+Classes: `fh-swatch-cards` `fh-swatch-card` `fh-swatch-card__cube` `fh-swatch-card__body` `fh-swatch-card__name` `fh-swatch-card__role` `fh-swatch-card__values` `fh-swatch-card__value` `fh-badge` `fh-icon`
 
 Markup: see [components.md](components.md) or copy from https://firehorse.rascode.dev/theming/brand-theme-file/.
 

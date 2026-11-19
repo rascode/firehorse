@@ -65,7 +65,7 @@
 
         &::before {
           border-style: var(--fh-card-border-style, solid);
-          border-color: var(--fh-tone);
+          border-color: var(--fh-tone-fill, var(--fh-tone));
           color: var(--fh-tone);
         }
       }
@@ -76,15 +76,15 @@
         &::before {
           content: "✓";
           border-style: var(--fh-card-border-style, solid);
-          border-color: var(--fh-tone);
-          background-color: var(--fh-tone);
+          border-color: var(--fh-tone-fill, var(--fh-tone));
+          background-color: var(--fh-tone-fill, var(--fh-tone));
           color: var(--fh-color-on-tone);
           font-weight: var(--fh-nav-weight, var(--fh-weight-bold));
         }
 
         &::after {
           border-block-start-style: var(--fh-card-border-style, solid);
-          border-color: color-mix(in oklab, var(--fh-tone) 60%, transparent);
+          border-color: color-mix(in oklab, var(--fh-tone-fill, var(--fh-tone)) 60%, transparent);
         }
       }
     }

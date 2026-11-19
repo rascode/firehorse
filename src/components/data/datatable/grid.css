@@ -59,7 +59,7 @@
     }
     & tbody tr:not(.fh-dt__group) { cursor: var(--fh-cursor); }
     & tbody tr:not(.fh-dt__group):hover > :is(td, th) { background-color: color-mix(in oklab, var(--fh-color-text) 4%, var(--fh-color-surface)); }
-    & tbody tr[aria-selected="true"] > :is(td, th) { background-color: color-mix(in oklab, var(--fh-tone) 10%, var(--fh-color-surface)); }
+    & tbody tr[aria-selected="true"] > :is(td, th) { background-color: color-mix(in oklab, var(--fh-tone-fill, var(--fh-tone)) 10%, var(--fh-color-surface)); }
     & tbody tr:focus-visible { outline: var(--fh-focus-width) solid var(--fh-color-focus); outline-offset: calc(var(--fh-focus-width) * -1); }
 
     /* Sticky leading columns: selection + primary field. */
@@ -150,7 +150,7 @@
       inset-inline-start: var(--fh-gap-bound);
       inline-size: var(--fh-border-heavy);
       border-radius: var(--fh-radius-pill);
-      background-color: var(--fh-tone);
+      background-color: var(--fh-tone-fill, var(--fh-tone));
       opacity: 0;
     }
     &:hover::after,
@@ -161,7 +161,7 @@
   .fh-dt__group > td {
     position: sticky;
     inset-inline-start: 0;
-    background-color: color-mix(in oklab, var(--fh-tone) 7%, var(--fh-color-surface));
+    background-color: color-mix(in oklab, var(--fh-tone-fill, var(--fh-tone)) 7%, var(--fh-color-surface));
     font-weight: var(--fh-weight-medium);
   }
   .fh-dt__group-toggle {

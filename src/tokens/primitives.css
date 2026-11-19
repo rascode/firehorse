@@ -39,21 +39,21 @@
 
     /* —— Tones: 400 = on dark, 700 = on light (all ≥ 4.5:1) —— */
     --fh-sky-400: #38bdf8;
-    --fh-sky-700: #0369a1;
+    --fh-sky-700: #0e7ca8;
     --fh-lime-400: #a3e635;
-    --fh-lime-700: #4d7c0f;
+    --fh-lime-700: #577f0c;
     --fh-orange-400: #fb923c;
-    --fh-orange-700: #c2410c;
+    --fh-orange-700: #b15e0c;
     --fh-teal-400: #2dd4bf;
-    --fh-teal-700: #0f766e;
+    --fh-teal-700: #0e8274;
     --fh-fuchsia-400: #e879f9;
-    --fh-fuchsia-700: #a21caf;
+    --fh-fuchsia-700: #c315db;
     --fh-violet-400: #a78bfa;
-    --fh-violet-700: #6d28d9;
+    --fh-violet-700: #894bfb;
     --fh-rose-400: #fb7185;
-    --fh-rose-700: #be123c;
+    --fh-rose-700: #e21353;
     --fh-amber-400: #fbbf24;
-    --fh-amber-700: #b45309;
+    --fh-amber-700: #936e0c;
     --fh-green-500: #22c55e;
     --fh-green-700: #15803d;
     --fh-red-500: #e5484d;

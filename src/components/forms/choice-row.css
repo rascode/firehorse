@@ -41,13 +41,13 @@
       inline-size: 0.5em;
       aspect-ratio: 1;
       border-radius: 50%;
-      background-color: var(--fh-tone);
+      background-color: var(--fh-tone-fill, var(--fh-tone));
     }
 
     &:is([aria-pressed="true"], [aria-checked="true"]) {
       border-style: solid;
-      border-color: color-mix(in oklab, var(--fh-tone) 70%, transparent);
-      background-color: color-mix(in oklab, var(--fh-tone) 14%, transparent);
+      border-color: color-mix(in oklab, var(--fh-tone-fill, var(--fh-tone)) 70%, transparent);
+      background-color: color-mix(in oklab, var(--fh-tone-fill, var(--fh-tone)) 14%, transparent);
       color: var(--fh-color-text);
     }
 

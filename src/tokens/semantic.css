@@ -107,6 +107,22 @@
     --fh-tone-rose: light-dark(var(--fh-rose-700), var(--fh-rose-400));
     --fh-tone-amber: light-dark(var(--fh-amber-700), var(--fh-amber-400));
     --fh-tone-accent: var(--fh-color-accent-text);
+    /* Tone fills: the vivid colour a dot, a cube, a bar or a solid chip is filled with, the same on light and dark
+     * (Rascode 2026-11-19: "I want both vibrant!"). Text in a tone reads --fh-tone-<name>, held at 4.5:1 on the canvas. */
+    --fh-fill-sky: oklch(0.754 0.139 232.7);
+    --fh-fill-lime: oklch(0.849 0.207 128.8);
+    --fh-fill-orange: oklch(0.758 0.159 55.9);
+    --fh-fill-teal: oklch(0.785 0.133 181.9);
+    --fh-fill-fuchsia: oklch(0.748 0.207 322.2);
+    --fh-fill-violet: oklch(0.709 0.159 293.5);
+    --fh-fill-rose: oklch(0.719 0.169 13.4);
+    --fh-fill-amber: oklch(0.837 0.164 84.4);
+    --fh-fill-accent: oklch(0.628 0.212 35.1);
+    --fh-fill-live: oklch(0.723 0.192 149.6);
+    --fh-fill-danger: oklch(0.626 0.193 23);
+    --fh-fill-success: oklch(0.849 0.207 128.8);
+    --fh-fill-warning: oklch(0.837 0.164 84.4);
+    --fh-fill-neutral: var(--fh-tone-neutral);
     /* Text on a tone-filled block (cubes, solid badges). */
     --fh-color-on-tone: light-dark(var(--fh-gray-0), var(--fh-gray-950));
 

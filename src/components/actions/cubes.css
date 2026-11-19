@@ -36,7 +36,7 @@
     overflow: hidden;
     border: var(--fh-border-thin) var(--fh-card-border-style, solid) transparent;
     border-radius: var(--fh-cube-radius, var(--fh-radius-sm));
-    background-color: var(--_cube, var(--fh-tone));
+    background-color: var(--_cube, var(--fh-tone-fill, var(--fh-tone)));
     color: var(--fh-color-on-tone);
     font-family: var(--fh-font-mono);
     font-size: var(--fh-cube-text, var(--fh-type-fine));
@@ -55,7 +55,7 @@
   .fh-cube--xl { font-size: var(--fh-type-body-lg); }
   .fh-cube > .fh-icon { font-size: var(--fh-cube-icon, 1em); }
   /* Outline cube: the tone as a dashed frame instead of a fill. */
-  .fh-cube--outline { border: var(--fh-border-thin) var(--fh-card-border-style, dashed) var(--_cube, var(--fh-tone)); background-color: color-mix(in oklab, var(--_cube, var(--fh-tone)) 8%, transparent); color: var(--_cube, var(--fh-tone)); }
+  .fh-cube--outline { border: var(--fh-border-thin) var(--fh-card-border-style, dashed) var(--_cube, var(--fh-tone)); background-color: color-mix(in oklab, var(--_cube, var(--fh-tone-fill, var(--fh-tone))) 8%, transparent); color: var(--_cube, var(--fh-tone)); }
 
   /* —— Icon cube (CUB-1.5) ——
    * A square tone block holding one icon: the sidebar's rows (SHL), the App bar's lead and summary chips (MST) and the

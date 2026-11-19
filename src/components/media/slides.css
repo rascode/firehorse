@@ -174,7 +174,7 @@
     tab-size: 2;
     white-space: pre;
 
-    & mark { border-radius: var(--fh-radius-sm); background-color: color-mix(in oklab, var(--fh-tone) 24%, transparent); color: inherit; }
+    & mark { border-radius: var(--fh-radius-sm); background-color: color-mix(in oklab, var(--fh-tone-fill, var(--fh-tone)) 24%, transparent); color: inherit; }
     & i { color: var(--fh-color-text-subtle); font-style: normal; }
   }
 

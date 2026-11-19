@@ -174,7 +174,7 @@ body:has(.site-hc) .fh-main { padding: 0; margin: 0; }
   inline-size: 100%;
 }
 .site-hc__meta {
-  --fh-tone: var(--fh-color-accent);
+  --fh-tone: var(--fh-color-accent); --fh-tone-fill: var(--fh-color-accent);
   margin: 0;
   inline-size: max-content; /* the chip keeps its own width, past the logo's */
   max-inline-size: none;
@@ -234,7 +234,7 @@ body:has(.site-hc) .fh-main { padding: 0; margin: 0; }
    deeper on hover. */
 .site-hc__meta-git { text-decoration: none; transition: background-color var(--fh-duration-fast) var(--fh-ease-standard); }
 .site-hc__meta-git .fh-icon { --fh-icon-size: 1.1em; color: inherit; }
-.site-hc__meta-git:is(:hover, :focus-visible) { background-color: oklch(from var(--fh-tone) calc(l - 0.06) c h); }
+.site-hc__meta-git:is(:hover, :focus-visible) { background-color: oklch(from var(--fh-tone-fill, var(--fh-tone)) calc(l - 0.06) c h); }
 .site-hc__meta-git:focus-visible { outline: var(--fh-focus-width) solid var(--fh-color-focus); outline-offset: 2px; }
 /* Download from Git in the eyebrow at the same weight as the Download from Git button
    (.fh-button: the action label weight, heavy). */
@@ -343,8 +343,10 @@ body:has(.site-hc) .site-kc-launch .site-kc-face { inline-size: 2rem; }
 .site-hc__vivid {
   --fh-tone: light-dark(
     oklch(from var(--fh-color-accent) min(calc(l + 0.02), 0.56) min(calc(c * 1.2), 0.26) calc(h + 40)),
+    oklch(from var(--fh-color-accent) max(calc(l + 0.06), 0.74) min(calc(c * 1.2), 0.24) calc(h + 40))); --fh-tone-fill: light-dark(
+    oklch(from var(--fh-color-accent) min(calc(l + 0.02), 0.56) min(calc(c * 1.2), 0.26) calc(h + 40)),
     oklch(from var(--fh-color-accent) max(calc(l + 0.06), 0.74) min(calc(c * 1.2), 0.24) calc(h + 40)));
-  border-color: color-mix(in oklab, var(--fh-tone) 55%, transparent);
+  border-color: color-mix(in oklab, var(--fh-tone-fill, var(--fh-tone)) 55%, transparent);
 }
 .site-hc__vivid :is(.fh-eyebrow-pill__seg, strong) { color: var(--fh-tone); }
 .site-hc__vivid .fh-eyebrow-pill__seg + .fh-eyebrow-pill__seg { border-inline-start-color: color-mix(in oklab, var(--fh-tone) 45%, transparent); }
@@ -1638,7 +1640,7 @@ body:has(.site-hc) .site-kc-launch .site-kc-face { inline-size: 2rem; }
    right: home-concept.js measures both and sets --hc-announce-y (from the marks' top). Without
    the script it rests just above the logo. */
 .site-hc__announce {
-  --fh-tone: var(--fh-color-accent);
+  --fh-tone: var(--fh-color-accent); --fh-tone-fill: var(--fh-color-accent);
   position: absolute;
   inset-inline-start: 0;
   inset-block: var(--hc-announce-y, auto) auto;

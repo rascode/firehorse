@@ -23,7 +23,7 @@
   padding: var(--fh-space-4); border: var(--fh-border-thin) solid transparent; border-radius: var(--fh-radius-md);
   background: none; color: var(--fh-color-text); font: inherit; font-size: var(--fh-type-body-sm); text-align: start; cursor: grab;
 }
-.pg-item:hover { border-color: var(--fh-color-border); background: color-mix(in oklab, var(--fh-tone) 8%, transparent); }
+.pg-item:hover { border-color: var(--fh-color-border); background: color-mix(in oklab, var(--fh-tone-fill, var(--fh-tone)) 8%, transparent); }
 .pg-item:focus-visible { outline: var(--fh-focus-width) solid var(--fh-color-focus); outline-offset: 1px; }
 .pg-item .fh-icon-tile { --fh-icon-tile: 1.9rem; }
 .pg-item[hidden] { display: none; }

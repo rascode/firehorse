@@ -190,7 +190,7 @@
         & > td:first-child { box-shadow: inset 3px 0 0 var(--_warn); }
         &:dir(rtl) > td:first-child { box-shadow: inset -3px 0 0 var(--_warn); }
         &:hover > td { background-color: var(--_warn-hover); }
-        &[aria-selected="true"] > td { background-color: color-mix(in oklab, var(--fh-tone) 10%, var(--_warn-tint)); }
+        &[aria-selected="true"] > td { background-color: color-mix(in oklab, var(--fh-tone-fill, var(--fh-tone)) 10%, var(--_warn-tint)); }
       }
     }
 
@@ -233,7 +233,7 @@
 
           &:dir(rtl) { box-shadow: inset -3px 0 0 var(--_warn); }
           &:hover { background-color: var(--_warn-hover); }
-          &[aria-selected="true"] { background-color: color-mix(in oklab, var(--fh-tone) 10%, var(--_warn-tint)); }
+          &[aria-selected="true"] { background-color: color-mix(in oklab, var(--fh-tone-fill, var(--fh-tone)) 10%, var(--_warn-tint)); }
 
           & > td,
           &:is(:hover, [aria-selected="true"]) > td { background: none; box-shadow: none; }

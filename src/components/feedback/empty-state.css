@@ -64,7 +64,7 @@
     place-items: center;
     inline-size: var(--fh-empty-icon-box, var(--fh-control-height));
     aspect-ratio: 1;
-    border: var(--fh-border-thin) var(--fh-card-border-style, dashed) color-mix(in oklab, var(--fh-tone) 55%, transparent);
+    border: var(--fh-border-thin) var(--fh-card-border-style, dashed) color-mix(in oklab, var(--fh-tone-fill, var(--fh-tone)) 55%, transparent);
     border-radius: var(--fh-radius-sm);
     background-color: var(--fh-color-canvas);
     color: var(--fh-tone);

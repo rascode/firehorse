@@ -25,7 +25,7 @@
       padding: var(--fh-inset-card) var(--fh-inset-card) var(--fh-inset-card);
       border-inline-end: var(--fh-border-thin) var(--fh-card-border-style, dashed) var(--fh-color-etch-soft);
       border-block-end: var(--fh-border-thin) var(--fh-card-border-style, dashed) var(--fh-color-etch-soft);
-      background-color: color-mix(in oklab, var(--fh-tone) 2.5%, transparent);
+      background-color: color-mix(in oklab, var(--fh-tone-fill, var(--fh-tone)) 2.5%, transparent);
     }
 
     & dt {

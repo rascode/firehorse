@@ -87,8 +87,8 @@
     --fh-card-bg: transparent; --fh-card-shadow: none; --fh-card-radius: var(--fh-radius-none);
   }
   [data-fh-card="tonal"] {
-    --fh-card-border-style: solid; --fh-card-border-color: color-mix(in oklab, var(--fh-tone) 30%, transparent);
-    --fh-card-bg: color-mix(in oklab, var(--fh-tone) 8%, transparent); --fh-card-shadow: none; --fh-card-radius: var(--fh-radius-md);
+    --fh-card-border-style: solid; --fh-card-border-color: color-mix(in oklab, var(--fh-tone-fill, var(--fh-tone)) 30%, transparent);
+    --fh-card-bg: color-mix(in oklab, var(--fh-tone-fill, var(--fh-tone)) 8%, transparent); --fh-card-shadow: none; --fh-card-radius: var(--fh-radius-md);
   }
 
   /* —— Shadows ——

@@ -155,7 +155,7 @@
    * no gradients). */
   .fh-avatar--generated {
     border-color: transparent;
-    background: var(--fh-tone);
+    background: var(--fh-tone-fill, var(--fh-tone));
     color: oklch(from var(--fh-tone) clamp(0.16, (0.64 - l) * 100, 0.99) calc(c * 0.25) h);
   }
 
@@ -167,7 +167,7 @@
    * Icon cube's fill (CUB-1.5), so an organization reads in its own colour until its logo arrives. */
   .fh-avatar:where([data-kind="org"], [data-kind="agent"], [data-kind="record"])[data-tone]:not(:has(> img)) {
     border-color: transparent;
-    background-color: var(--fh-tone);
+    background-color: var(--fh-tone-fill, var(--fh-tone));
     color: oklch(from var(--fh-tone) clamp(0.16, (0.64 - l) * 100, 0.99) calc(c * 0.25) h);
   }
 

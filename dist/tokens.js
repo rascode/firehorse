@@ -132,7 +132,7 @@ export const tokens = {
     "group": "sky"
   },
   "--fh-sky-700": {
-    "$value": "#0369a1",
+    "$value": "#0e7ca8",
     "$type": "color",
     "tier": "primitives",
     "group": "sky"
@@ -144,7 +144,7 @@ export const tokens = {
     "group": "lime"
   },
   "--fh-lime-700": {
-    "$value": "#4d7c0f",
+    "$value": "#577f0c",
     "$type": "color",
     "tier": "primitives",
     "group": "lime"
@@ -156,7 +156,7 @@ export const tokens = {
     "group": "orange"
   },
   "--fh-orange-700": {
-    "$value": "#c2410c",
+    "$value": "#b15e0c",
     "$type": "color",
     "tier": "primitives",
     "group": "orange"
@@ -168,7 +168,7 @@ export const tokens = {
     "group": "teal"
   },
   "--fh-teal-700": {
-    "$value": "#0f766e",
+    "$value": "#0e8274",
     "$type": "color",
     "tier": "primitives",
     "group": "teal"
@@ -180,7 +180,7 @@ export const tokens = {
     "group": "fuchsia"
   },
   "--fh-fuchsia-700": {
-    "$value": "#a21caf",
+    "$value": "#c315db",
     "$type": "color",
     "tier": "primitives",
     "group": "fuchsia"
@@ -192,7 +192,7 @@ export const tokens = {
     "group": "violet"
   },
   "--fh-violet-700": {
-    "$value": "#6d28d9",
+    "$value": "#894bfb",
     "$type": "color",
     "tier": "primitives",
     "group": "violet"
@@ -204,7 +204,7 @@ export const tokens = {
     "group": "rose"
   },
   "--fh-rose-700": {
-    "$value": "#be123c",
+    "$value": "#e21353",
     "$type": "color",
     "tier": "primitives",
     "group": "rose"
@@ -216,7 +216,7 @@ export const tokens = {
     "group": "amber"
   },
   "--fh-amber-700": {
-    "$value": "#b45309",
+    "$value": "#936e0c",
     "$type": "color",
     "tier": "primitives",
     "group": "amber"
@@ -1625,6 +1625,90 @@ export const tokens = {
     "tier": "semantic",
     "group": "tone"
   },
+  "--fh-fill-sky": {
+    "$value": "oklch(0.754 0.139 232.7)",
+    "$type": "color",
+    "tier": "semantic",
+    "group": "fill"
+  },
+  "--fh-fill-lime": {
+    "$value": "oklch(0.849 0.207 128.8)",
+    "$type": "color",
+    "tier": "semantic",
+    "group": "fill"
+  },
+  "--fh-fill-orange": {
+    "$value": "oklch(0.758 0.159 55.9)",
+    "$type": "color",
+    "tier": "semantic",
+    "group": "fill"
+  },
+  "--fh-fill-teal": {
+    "$value": "oklch(0.785 0.133 181.9)",
+    "$type": "color",
+    "tier": "semantic",
+    "group": "fill"
+  },
+  "--fh-fill-fuchsia": {
+    "$value": "oklch(0.748 0.207 322.2)",
+    "$type": "color",
+    "tier": "semantic",
+    "group": "fill"
+  },
+  "--fh-fill-violet": {
+    "$value": "oklch(0.709 0.159 293.5)",
+    "$type": "color",
+    "tier": "semantic",
+    "group": "fill"
+  },
+  "--fh-fill-rose": {
+    "$value": "oklch(0.719 0.169 13.4)",
+    "$type": "color",
+    "tier": "semantic",
+    "group": "fill"
+  },
+  "--fh-fill-amber": {
+    "$value": "oklch(0.837 0.164 84.4)",
+    "$type": "color",
+    "tier": "semantic",
+    "group": "fill"
+  },
+  "--fh-fill-accent": {
+    "$value": "oklch(0.628 0.212 35.1)",
+    "$type": "dimension",
+    "tier": "semantic",
+    "group": "fill"
+  },
+  "--fh-fill-live": {
+    "$value": "oklch(0.723 0.192 149.6)",
+    "$type": "dimension",
+    "tier": "semantic",
+    "group": "fill"
+  },
+  "--fh-fill-danger": {
+    "$value": "oklch(0.626 0.193 23)",
+    "$type": "dimension",
+    "tier": "semantic",
+    "group": "fill"
+  },
+  "--fh-fill-success": {
+    "$value": "oklch(0.849 0.207 128.8)",
+    "$type": "dimension",
+    "tier": "semantic",
+    "group": "fill"
+  },
+  "--fh-fill-warning": {
+    "$value": "oklch(0.837 0.164 84.4)",
+    "$type": "dimension",
+    "tier": "semantic",
+    "group": "fill"
+  },
+  "--fh-fill-neutral": {
+    "$value": "var(--fh-tone-neutral)",
+    "$type": "dimension",
+    "tier": "semantic",
+    "group": "fill"
+  },
   "--fh-color-on-tone": {
     "$value": "light-dark(var(--fh-gray-0), var(--fh-gray-950))",
     "$type": "color",
@@ -1872,13 +1956,13 @@ export const tokens = {
     "group": "card"
   },
   "--fh-card-border-color": {
-    "$value": "color-mix(in oklab, var(--fh-tone) 30%, transparent)",
+    "$value": "color-mix(in oklab, var(--fh-tone-fill, var(--fh-tone)) 30%, transparent)",
     "$type": "color",
     "tier": "config",
     "group": "card"
   },
   "--fh-card-bg": {
-    "$value": "color-mix(in oklab, var(--fh-tone) 8%, transparent)",
+    "$value": "color-mix(in oklab, var(--fh-tone-fill, var(--fh-tone)) 8%, transparent)",
     "$type": "dimension",
     "tier": "config",
     "group": "card"

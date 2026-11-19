@@ -42,7 +42,7 @@
         inline-size: 0.6rem;
         aspect-ratio: 1;
         border-radius: var(--fh-radius-round);
-        background-color: var(--fh-tone);
+        background-color: var(--fh-tone-fill, var(--fh-tone));
         box-shadow: 0 0 0 3px var(--fh-color-canvas);
       }
 

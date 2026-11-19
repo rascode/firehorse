@@ -18,7 +18,7 @@
    * Disabled: disabled on the input. The fill is the text colour; data-tone on the range (or
    * --fh-range-fill) colours it. Never the accent by default.
    */
-  .fh-range[data-tone] { --fh-range-fill: var(--fh-tone); }
+  .fh-range[data-tone] { --fh-range-fill: var(--fh-tone-fill, var(--fh-tone)); }
   .fh-range {
     --_track: color-mix(in oklab, var(--fh-color-text) 14%, transparent);
     --_bar: var(--fh-range-bar, var(--fh-gap-bound));

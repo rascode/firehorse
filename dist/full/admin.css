@@ -526,7 +526,7 @@
 
   .fh-app.fh-app--rail a.fh-sidenav__item[aria-current="page"]:before {
     content: "";
-    background-color: var(--fh-tone);
+    background-color: var(--fh-tone-fill, var(--fh-tone));
     pointer-events: none;
     inline-size: 2px;
     position: absolute;
@@ -1631,6 +1631,7 @@
 
   .fh-env-pill {
     --fh-tone: var(--_env-tone);
+    --fh-tone-fill: var(--_env-tone);
     border-style: var(--fh-card-border-style, dashed);
     border-color: color-mix(in oklab, var(--_env-tone) 60%, transparent);
     cursor: var(--fh-cursor-action);
@@ -2216,7 +2217,7 @@
     max-inline-size: 22rem;
     padding: 0 var(--fh-inset-control) 0 var(--fh-inset-control);
     border-radius: var(--fh-radius-pill);
-    background-color: color-mix(in oklab, var(--fh-tone) 12%, transparent);
+    background-color: color-mix(in oklab, var(--fh-tone-fill, var(--fh-tone)) 12%, transparent);
     color: var(--fh-color-text);
     font-size: var(--fh-type-body-sm);
     white-space: nowrap;
@@ -2228,7 +2229,7 @@
     }
 
     &:hover {
-      background-color: color-mix(in oklab, var(--fh-tone) 18%, transparent);
+      background-color: color-mix(in oklab, var(--fh-tone-fill, var(--fh-tone)) 18%, transparent);
     }
 
     &:focus-visible {

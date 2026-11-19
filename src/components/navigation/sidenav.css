@@ -68,14 +68,14 @@
 
       &[aria-current]:not([aria-current="false"]),
       &[data-active="true"] {
-        background-color: color-mix(in oklab, var(--fh-tone) 12%, transparent);
-        box-shadow: inset var(--fh-border-heavy) 0 0 var(--fh-tone);
+        background-color: color-mix(in oklab, var(--fh-tone-fill, var(--fh-tone)) 12%, transparent);
+        box-shadow: inset var(--fh-border-heavy) 0 0 var(--fh-tone-fill, var(--fh-tone));
         color: var(--fh-color-text);
       }
 
       /* Parent of the active child — lighter wash, no inset bar */
       &[data-contains-active="true"]:not([aria-current]):not([data-active="true"]) {
-        background-color: color-mix(in oklab, var(--fh-tone) 6%, transparent);
+        background-color: color-mix(in oklab, var(--fh-tone-fill, var(--fh-tone)) 6%, transparent);
         color: var(--fh-color-text);
       }
     }
@@ -233,8 +233,8 @@
   }
 
   .fh-sidenav-flyout__list a[aria-current]:not([aria-current="false"]) {
-    background-color: color-mix(in oklab, var(--fh-tone) 12%, transparent);
-    box-shadow: inset var(--fh-border-heavy) 0 0 var(--fh-tone);
+    background-color: color-mix(in oklab, var(--fh-tone-fill, var(--fh-tone)) 12%, transparent);
+    box-shadow: inset var(--fh-border-heavy) 0 0 var(--fh-tone-fill, var(--fh-tone));
     color: var(--fh-color-text);
   }
 }

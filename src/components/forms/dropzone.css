@@ -41,7 +41,7 @@
       content: "";
       inline-size: 1.5rem;
       aspect-ratio: 1;
-      background-color: var(--fh-tone);
+      background-color: var(--fh-tone-fill, var(--fh-tone));
       mask: var(--fh-icon-upload) center / contain no-repeat;
     }
 
@@ -54,8 +54,8 @@
 
     &:hover,
     &[data-dragging] {
-      border-color: color-mix(in oklab, var(--fh-tone) 70%, transparent);
-      background-color: color-mix(in oklab, var(--fh-tone) 8%, transparent);
+      border-color: color-mix(in oklab, var(--fh-tone-fill, var(--fh-tone)) 70%, transparent);
+      background-color: color-mix(in oklab, var(--fh-tone-fill, var(--fh-tone)) 8%, transparent);
     }
 
     &:has(:focus-visible) {

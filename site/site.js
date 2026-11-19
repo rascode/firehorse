@@ -105,6 +105,14 @@
     try { await navigator.clipboard.writeText(text); toast(label); }
     catch { toast("Select the text and copy it with your keyboard.", "danger"); }
   }
+  // Swatch cards: a value copies its own text (data-copy-text) and its icon turns green for a moment.
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-copy-text]");
+    if (!b) return;
+    copy(b.dataset.copyText, `Copied ${b.dataset.copyText}`);
+    b.setAttribute("data-copied", "");
+    setTimeout(() => b.removeAttribute("data-copied"), 1200);
+  });
   $$("[data-copy]").forEach((b) => b.addEventListener("click", () => {
     const el = $(b.dataset.copy);
     if (el) copy(el.textContent.trim(), "Copied to clipboard");
@@ -173,9 +181,9 @@
   }
   function paintContrast() {
     const bg = toRgb(getComputedStyle(document.body).backgroundColor);
-    // .site-tone: the older demo; .fh-tone-swatches > [data-tone]: the Tones specimen (TON, 1.1.1).
-    $$(".site-tone, .fh-tone-swatches > [data-tone]").forEach((el) => {
-      const chip = el.querySelector(".site-tone__chip") || el.firstElementChild;
+    // .site-tone: the older demo; .fh-swatch-card[data-tone]: the Tones specimen (TON), its ink on this canvas.
+    $$(".site-tone, .fh-swatch-card[data-tone]").forEach((el) => {
+      const chip = el.querySelector(".site-tone__chip") || el.querySelector(".fh-swatch-card__name") || el.firstElementChild;
       const c = toRgb(getComputedStyle(el).getPropertyValue("--fh-tone") || getComputedStyle(chip).backgroundColor);
       const [a, b] = [luminance(c), luminance(bg)].sort((x, y) => y - x);
       const ratio = (a + 0.05) / (b + 0.05);

@@ -105,21 +105,21 @@
     --fh-ember-500: #da3a00;
     --fh-ember-700: #b33000;
     --fh-sky-400: #38bdf8;
-    --fh-sky-700: #0369a1;
+    --fh-sky-700: #0e7ca8;
     --fh-lime-400: #a3e635;
-    --fh-lime-700: #4d7c0f;
+    --fh-lime-700: #577f0c;
     --fh-orange-400: #fb923c;
-    --fh-orange-700: #c2410c;
+    --fh-orange-700: #b15e0c;
     --fh-teal-400: #2dd4bf;
-    --fh-teal-700: #0f766e;
+    --fh-teal-700: #0e8274;
     --fh-fuchsia-400: #e879f9;
-    --fh-fuchsia-700: #a21caf;
+    --fh-fuchsia-700: #c315db;
     --fh-violet-400: #a78bfa;
-    --fh-violet-700: #6d28d9;
+    --fh-violet-700: #894bfb;
     --fh-rose-400: #fb7185;
-    --fh-rose-700: #be123c;
+    --fh-rose-700: #e21353;
     --fh-amber-400: #fbbf24;
-    --fh-amber-700: #b45309;
+    --fh-amber-700: #936e0c;
     --fh-green-500: #22c55e;
     --fh-green-700: #15803d;
     --fh-red-500: #e5484d;
@@ -381,6 +381,20 @@
     --fh-tone-rose: light-dark(var(--fh-rose-700), var(--fh-rose-400));
     --fh-tone-amber: light-dark(var(--fh-amber-700), var(--fh-amber-400));
     --fh-tone-accent: var(--fh-color-accent-text);
+    --fh-fill-sky: oklch(75.4% .139 232.7);
+    --fh-fill-lime: oklch(84.9% .207 128.8);
+    --fh-fill-orange: oklch(75.8% .159 55.9);
+    --fh-fill-teal: oklch(78.5% .133 181.9);
+    --fh-fill-fuchsia: oklch(74.8% .207 322.2);
+    --fh-fill-violet: oklch(70.9% .159 293.5);
+    --fh-fill-rose: oklch(71.9% .169 13.4);
+    --fh-fill-amber: oklch(83.7% .164 84.4);
+    --fh-fill-accent: oklch(62.8% .212 35.1);
+    --fh-fill-live: oklch(72.3% .192 149.6);
+    --fh-fill-danger: oklch(62.6% .193 23);
+    --fh-fill-success: oklch(84.9% .207 128.8);
+    --fh-fill-warning: oklch(83.7% .164 84.4);
+    --fh-fill-neutral: var(--fh-tone-neutral);
     --fh-color-on-tone: light-dark(var(--fh-gray-0), var(--fh-gray-950));
     --fh-focus-width: 2px;
     --fh-focus-offset: 2px;
@@ -431,81 +445,81 @@
     --fh-sky-dl: .754;
     --fh-sky-dc: .139;
     --fh-sky-dh: 232.7;
-    --fh-sky-ll: .5;
-    --fh-sky-lc: .119;
-    --fh-sky-lh: 242.7;
+    --fh-sky-ll: .552;
+    --fh-sky-lc: .11;
+    --fh-sky-lh: 232.7;
     --fh-lime-dl: .849;
     --fh-lime-dc: .207;
     --fh-lime-dh: 128.8;
-    --fh-lime-ll: .532;
-    --fh-lime-lc: .141;
-    --fh-lime-lh: 131.6;
+    --fh-lime-ll: .547;
+    --fh-lime-lc: .14;
+    --fh-lime-lh: 128.8;
     --fh-orange-dl: .758;
     --fh-orange-dc: .159;
     --fh-orange-dh: 55.9;
-    --fh-orange-ll: .553;
-    --fh-orange-lc: .174;
-    --fh-orange-lh: 38.4;
+    --fh-orange-ll: .568;
+    --fh-orange-lc: .135;
+    --fh-orange-lh: 55.9;
     --fh-teal-dl: .785;
     --fh-teal-dc: .133;
     --fh-teal-dh: 181.9;
-    --fh-teal-ll: .511;
-    --fh-teal-lc: .086;
-    --fh-teal-lh: 186.4;
+    --fh-teal-ll: .545;
+    --fh-teal-lc: .095;
+    --fh-teal-lh: 181.9;
     --fh-fuchsia-dl: .748;
     --fh-fuchsia-dc: .207;
     --fh-fuchsia-dh: 322.2;
-    --fh-fuchsia-ll: .518;
-    --fh-fuchsia-lc: .226;
-    --fh-fuchsia-lh: 323.9;
+    --fh-fuchsia-ll: .594;
+    --fh-fuchsia-lc: .273;
+    --fh-fuchsia-lh: 322.2;
     --fh-violet-dl: .709;
     --fh-violet-dc: .159;
     --fh-violet-dh: 293.5;
-    --fh-violet-ll: .491;
-    --fh-violet-lc: .241;
-    --fh-violet-lh: 292.6;
+    --fh-violet-ll: .585;
+    --fh-violet-lc: .245;
+    --fh-violet-lh: 293.5;
     --fh-rose-dl: .719;
     --fh-rose-dc: .169;
     --fh-rose-dh: 13.4;
-    --fh-rose-ll: .514;
-    --fh-rose-lc: .198;
-    --fh-rose-lh: 16.9;
+    --fh-rose-ll: .586;
+    --fh-rose-lc: .227;
+    --fh-rose-lh: 13.4;
     --fh-amber-dl: .837;
     --fh-amber-dc: .164;
     --fh-amber-dh: 84.4;
-    --fh-amber-ll: .555;
-    --fh-amber-lc: .146;
-    --fh-amber-lh: 49;
+    --fh-amber-ll: .56;
+    --fh-amber-lc: .112;
+    --fh-amber-lh: 84.4;
     --fh-ember-dl: .628;
     --fh-ember-dc: .212;
     --fh-ember-dh: 35.1;
-    --fh-ember-ll: .509;
-    --fh-ember-lc: .174;
-    --fh-ember-lh: 36.1;
+    --fh-ember-ll: .58;
+    --fh-ember-lc: .197;
+    --fh-ember-lh: 35.1;
     --fh-success-dl: .849;
     --fh-success-dc: .207;
     --fh-success-dh: 128.8;
-    --fh-success-ll: .527;
-    --fh-success-lc: .137;
-    --fh-success-lh: 150.1;
+    --fh-success-ll: .547;
+    --fh-success-lc: .14;
+    --fh-success-lh: 128.8;
     --fh-danger-dl: .626;
     --fh-danger-dc: .193;
     --fh-danger-dh: 23;
-    --fh-danger-ll: .541;
-    --fh-danger-lc: .192;
-    --fh-danger-lh: 25.1;
+    --fh-danger-ll: .586;
+    --fh-danger-lc: .23;
+    --fh-danger-lh: 23;
     --fh-warning-dl: .837;
     --fh-warning-dc: .164;
     --fh-warning-dh: 84.4;
-    --fh-warning-ll: .555;
-    --fh-warning-lc: .146;
-    --fh-warning-lh: 49;
+    --fh-warning-ll: .56;
+    --fh-warning-lc: .112;
+    --fh-warning-lh: 84.4;
     --fh-live-dl: .723;
     --fh-live-dc: .192;
     --fh-live-dh: 149.6;
-    --fh-live-ll: .527;
-    --fh-live-lc: .137;
-    --fh-live-lh: 150.1;
+    --fh-live-ll: .542;
+    --fh-live-lc: .146;
+    --fh-live-lh: 149.6;
   }
 
   [data-fh-surface="raised"] {
@@ -540,23 +554,23 @@
       --fh-color-text-subtle: oklch(from var(--fh-color-bg) calc(clamp(0, (.62 - l) * 999, 1) * clamp(.6, l + .433, .8) + (1 - clamp(0, (.62 - l) * 999, 1)) * max(l - .457, .34)) 0 h);
       --fh-color-text-placeholder: oklch(from var(--fh-color-field) calc(clamp(0, (.62 - l) * 999, 1) * min(l + .37, .82) + (1 - clamp(0, (.62 - l) * 999, 1)) * max(l - .44, .34)) 0 h);
       --fh-color-text-inverse: oklch(from var(--fh-color-bg) l 0 h);
-      --fh-tone-sky: oklch(from var(--fh-color-bg) calc(clamp(0, (.62 - l) * 999, 1) * max(l + .55, var(--fh-sky-dl)) + (1 - clamp(0, (.62 - l) * 999, 1)) * min(l - .47, var(--fh-sky-ll))) calc(clamp(0, (.62 - l) * 999, 1) * var(--fh-sky-dc) + (1 - clamp(0, (.62 - l) * 999, 1)) * var(--fh-sky-lc)) calc(clamp(0, (.62 - l) * 999, 1) * var(--fh-sky-dh) + (1 - clamp(0, (.62 - l) * 999, 1)) * var(--fh-sky-lh)));
-      --fh-tone-lime: oklch(from var(--fh-color-bg) calc(clamp(0, (.62 - l) * 999, 1) * max(l + .55, var(--fh-lime-dl)) + (1 - clamp(0, (.62 - l) * 999, 1)) * min(l - .47, var(--fh-lime-ll))) calc(clamp(0, (.62 - l) * 999, 1) * var(--fh-lime-dc) + (1 - clamp(0, (.62 - l) * 999, 1)) * var(--fh-lime-lc)) calc(clamp(0, (.62 - l) * 999, 1) * var(--fh-lime-dh) + (1 - clamp(0, (.62 - l) * 999, 1)) * var(--fh-lime-lh)));
-      --fh-tone-orange: oklch(from var(--fh-color-bg) calc(clamp(0, (.62 - l) * 999, 1) * max(l + .55, var(--fh-orange-dl)) + (1 - clamp(0, (.62 - l) * 999, 1)) * min(l - .47, var(--fh-orange-ll))) calc(clamp(0, (.62 - l) * 999, 1) * var(--fh-orange-dc) + (1 - clamp(0, (.62 - l) * 999, 1)) * var(--fh-orange-lc)) calc(clamp(0, (.62 - l) * 999, 1) * var(--fh-orange-dh) + (1 - clamp(0, (.62 - l) * 999, 1)) * var(--fh-orange-lh)));
-      --fh-tone-teal: oklch(from var(--fh-color-bg) calc(clamp(0, (.62 - l) * 999, 1) * max(l + .55, var(--fh-teal-dl)) + (1 - clamp(0, (.62 - l) * 999, 1)) * min(l - .47, var(--fh-teal-ll))) calc(clamp(0, (.62 - l) * 999, 1) * var(--fh-teal-dc) + (1 - clamp(0, (.62 - l) * 999, 1)) * var(--fh-teal-lc)) calc(clamp(0, (.62 - l) * 999, 1) * var(--fh-teal-dh) + (1 - clamp(0, (.62 - l) * 999, 1)) * var(--fh-teal-lh)));
-      --fh-tone-fuchsia: oklch(from var(--fh-color-bg) calc(clamp(0, (.62 - l) * 999, 1) * max(l + .55, var(--fh-fuchsia-dl)) + (1 - clamp(0, (.62 - l) * 999, 1)) * min(l - .47, var(--fh-fuchsia-ll))) calc(clamp(0, (.62 - l) * 999, 1) * var(--fh-fuchsia-dc) + (1 - clamp(0, (.62 - l) * 999, 1)) * var(--fh-fuchsia-lc)) calc(clamp(0, (.62 - l) * 999, 1) * var(--fh-fuchsia-dh) + (1 - clamp(0, (.62 - l) * 999, 1)) * var(--fh-fuchsia-lh)));
-      --fh-tone-violet: oklch(from var(--fh-color-bg) calc(clamp(0, (.62 - l) * 999, 1) * max(l + .55, var(--fh-violet-dl)) + (1 - clamp(0, (.62 - l) * 999, 1)) * min(l - .47, var(--fh-violet-ll))) calc(clamp(0, (.62 - l) * 999, 1) * var(--fh-violet-dc) + (1 - clamp(0, (.62 - l) * 999, 1)) * var(--fh-violet-lc)) calc(clamp(0, (.62 - l) * 999, 1) * var(--fh-violet-dh) + (1 - clamp(0, (.62 - l) * 999, 1)) * var(--fh-violet-lh)));
-      --fh-tone-rose: oklch(from var(--fh-color-bg) calc(clamp(0, (.62 - l) * 999, 1) * max(l + .55, var(--fh-rose-dl)) + (1 - clamp(0, (.62 - l) * 999, 1)) * min(l - .47, var(--fh-rose-ll))) calc(clamp(0, (.62 - l) * 999, 1) * var(--fh-rose-dc) + (1 - clamp(0, (.62 - l) * 999, 1)) * var(--fh-rose-lc)) calc(clamp(0, (.62 - l) * 999, 1) * var(--fh-rose-dh) + (1 - clamp(0, (.62 - l) * 999, 1)) * var(--fh-rose-lh)));
-      --fh-tone-amber: oklch(from var(--fh-color-bg) calc(clamp(0, (.62 - l) * 999, 1) * max(l + .55, var(--fh-amber-dl)) + (1 - clamp(0, (.62 - l) * 999, 1)) * min(l - .47, var(--fh-amber-ll))) calc(clamp(0, (.62 - l) * 999, 1) * var(--fh-amber-dc) + (1 - clamp(0, (.62 - l) * 999, 1)) * var(--fh-amber-lc)) calc(clamp(0, (.62 - l) * 999, 1) * var(--fh-amber-dh) + (1 - clamp(0, (.62 - l) * 999, 1)) * var(--fh-amber-lh)));
-      --fh-color-accent-text: oklch(from var(--fh-color-bg) calc(clamp(0, (.62 - l) * 999, 1) * max(l + .55, var(--fh-ember-dl)) + (1 - clamp(0, (.62 - l) * 999, 1)) * min(l - .47, var(--fh-ember-ll))) calc(clamp(0, (.62 - l) * 999, 1) * var(--fh-ember-dc) + (1 - clamp(0, (.62 - l) * 999, 1)) * var(--fh-ember-lc)) calc(clamp(0, (.62 - l) * 999, 1) * var(--fh-ember-dh) + (1 - clamp(0, (.62 - l) * 999, 1)) * var(--fh-ember-lh)));
-      --fh-color-success: oklch(from var(--fh-color-bg) calc(clamp(0, (.62 - l) * 999, 1) * max(l + .55, var(--fh-success-dl)) + (1 - clamp(0, (.62 - l) * 999, 1)) * min(l - .47, var(--fh-success-ll))) calc(clamp(0, (.62 - l) * 999, 1) * var(--fh-success-dc) + (1 - clamp(0, (.62 - l) * 999, 1)) * var(--fh-success-lc)) calc(clamp(0, (.62 - l) * 999, 1) * var(--fh-success-dh) + (1 - clamp(0, (.62 - l) * 999, 1)) * var(--fh-success-lh)));
-      --fh-color-danger: oklch(from var(--fh-color-bg) calc(clamp(0, (.62 - l) * 999, 1) * max(l + .55, var(--fh-danger-dl)) + (1 - clamp(0, (.62 - l) * 999, 1)) * min(l - .47, var(--fh-danger-ll))) calc(clamp(0, (.62 - l) * 999, 1) * var(--fh-danger-dc) + (1 - clamp(0, (.62 - l) * 999, 1)) * var(--fh-danger-lc)) calc(clamp(0, (.62 - l) * 999, 1) * var(--fh-danger-dh) + (1 - clamp(0, (.62 - l) * 999, 1)) * var(--fh-danger-lh)));
-      --fh-color-warning: oklch(from var(--fh-color-bg) calc(clamp(0, (.62 - l) * 999, 1) * max(l + .55, var(--fh-warning-dl)) + (1 - clamp(0, (.62 - l) * 999, 1)) * min(l - .47, var(--fh-warning-ll))) calc(clamp(0, (.62 - l) * 999, 1) * var(--fh-warning-dc) + (1 - clamp(0, (.62 - l) * 999, 1)) * var(--fh-warning-lc)) calc(clamp(0, (.62 - l) * 999, 1) * var(--fh-warning-dh) + (1 - clamp(0, (.62 - l) * 999, 1)) * var(--fh-warning-lh)));
-      --fh-color-live: oklch(from var(--fh-color-bg) calc(clamp(0, (.62 - l) * 999, 1) * max(l + .55, var(--fh-live-dl)) + (1 - clamp(0, (.62 - l) * 999, 1)) * min(l - .47, var(--fh-live-ll))) calc(clamp(0, (.62 - l) * 999, 1) * var(--fh-live-dc) + (1 - clamp(0, (.62 - l) * 999, 1)) * var(--fh-live-lc)) calc(clamp(0, (.62 - l) * 999, 1) * var(--fh-live-dh) + (1 - clamp(0, (.62 - l) * 999, 1)) * var(--fh-live-lh)));
+      --fh-tone-sky: oklch(from var(--fh-color-bg) calc(clamp(0, (.62 - l) * 999, 1) * max(l + .55, var(--fh-sky-dl)) + (1 - clamp(0, (.62 - l) * 999, 1)) * min(l - .43, var(--fh-sky-ll))) calc(clamp(0, (.62 - l) * 999, 1) * var(--fh-sky-dc) + (1 - clamp(0, (.62 - l) * 999, 1)) * var(--fh-sky-lc)) calc(clamp(0, (.62 - l) * 999, 1) * var(--fh-sky-dh) + (1 - clamp(0, (.62 - l) * 999, 1)) * var(--fh-sky-lh)));
+      --fh-tone-lime: oklch(from var(--fh-color-bg) calc(clamp(0, (.62 - l) * 999, 1) * max(l + .55, var(--fh-lime-dl)) + (1 - clamp(0, (.62 - l) * 999, 1)) * min(l - .43, var(--fh-lime-ll))) calc(clamp(0, (.62 - l) * 999, 1) * var(--fh-lime-dc) + (1 - clamp(0, (.62 - l) * 999, 1)) * var(--fh-lime-lc)) calc(clamp(0, (.62 - l) * 999, 1) * var(--fh-lime-dh) + (1 - clamp(0, (.62 - l) * 999, 1)) * var(--fh-lime-lh)));
+      --fh-tone-orange: oklch(from var(--fh-color-bg) calc(clamp(0, (.62 - l) * 999, 1) * max(l + .55, var(--fh-orange-dl)) + (1 - clamp(0, (.62 - l) * 999, 1)) * min(l - .43, var(--fh-orange-ll))) calc(clamp(0, (.62 - l) * 999, 1) * var(--fh-orange-dc) + (1 - clamp(0, (.62 - l) * 999, 1)) * var(--fh-orange-lc)) calc(clamp(0, (.62 - l) * 999, 1) * var(--fh-orange-dh) + (1 - clamp(0, (.62 - l) * 999, 1)) * var(--fh-orange-lh)));
+      --fh-tone-teal: oklch(from var(--fh-color-bg) calc(clamp(0, (.62 - l) * 999, 1) * max(l + .55, var(--fh-teal-dl)) + (1 - clamp(0, (.62 - l) * 999, 1)) * min(l - .43, var(--fh-teal-ll))) calc(clamp(0, (.62 - l) * 999, 1) * var(--fh-teal-dc) + (1 - clamp(0, (.62 - l) * 999, 1)) * var(--fh-teal-lc)) calc(clamp(0, (.62 - l) * 999, 1) * var(--fh-teal-dh) + (1 - clamp(0, (.62 - l) * 999, 1)) * var(--fh-teal-lh)));
+      --fh-tone-fuchsia: oklch(from var(--fh-color-bg) calc(clamp(0, (.62 - l) * 999, 1) * max(l + .55, var(--fh-fuchsia-dl)) + (1 - clamp(0, (.62 - l) * 999, 1)) * min(l - .43, var(--fh-fuchsia-ll))) calc(clamp(0, (.62 - l) * 999, 1) * var(--fh-fuchsia-dc) + (1 - clamp(0, (.62 - l) * 999, 1)) * var(--fh-fuchsia-lc)) calc(clamp(0, (.62 - l) * 999, 1) * var(--fh-fuchsia-dh) + (1 - clamp(0, (.62 - l) * 999, 1)) * var(--fh-fuchsia-lh)));
+      --fh-tone-violet: oklch(from var(--fh-color-bg) calc(clamp(0, (.62 - l) * 999, 1) * max(l + .55, var(--fh-violet-dl)) + (1 - clamp(0, (.62 - l) * 999, 1)) * min(l - .43, var(--fh-violet-ll))) calc(clamp(0, (.62 - l) * 999, 1) * var(--fh-violet-dc) + (1 - clamp(0, (.62 - l) * 999, 1)) * var(--fh-violet-lc)) calc(clamp(0, (.62 - l) * 999, 1) * var(--fh-violet-dh) + (1 - clamp(0, (.62 - l) * 999, 1)) * var(--fh-violet-lh)));
+      --fh-tone-rose: oklch(from var(--fh-color-bg) calc(clamp(0, (.62 - l) * 999, 1) * max(l + .55, var(--fh-rose-dl)) + (1 - clamp(0, (.62 - l) * 999, 1)) * min(l - .43, var(--fh-rose-ll))) calc(clamp(0, (.62 - l) * 999, 1) * var(--fh-rose-dc) + (1 - clamp(0, (.62 - l) * 999, 1)) * var(--fh-rose-lc)) calc(clamp(0, (.62 - l) * 999, 1) * var(--fh-rose-dh) + (1 - clamp(0, (.62 - l) * 999, 1)) * var(--fh-rose-lh)));
+      --fh-tone-amber: oklch(from var(--fh-color-bg) calc(clamp(0, (.62 - l) * 999, 1) * max(l + .55, var(--fh-amber-dl)) + (1 - clamp(0, (.62 - l) * 999, 1)) * min(l - .43, var(--fh-amber-ll))) calc(clamp(0, (.62 - l) * 999, 1) * var(--fh-amber-dc) + (1 - clamp(0, (.62 - l) * 999, 1)) * var(--fh-amber-lc)) calc(clamp(0, (.62 - l) * 999, 1) * var(--fh-amber-dh) + (1 - clamp(0, (.62 - l) * 999, 1)) * var(--fh-amber-lh)));
+      --fh-color-accent-text: oklch(from var(--fh-color-bg) calc(clamp(0, (.62 - l) * 999, 1) * max(l + .55, var(--fh-ember-dl)) + (1 - clamp(0, (.62 - l) * 999, 1)) * min(l - .43, var(--fh-ember-ll))) calc(clamp(0, (.62 - l) * 999, 1) * var(--fh-ember-dc) + (1 - clamp(0, (.62 - l) * 999, 1)) * var(--fh-ember-lc)) calc(clamp(0, (.62 - l) * 999, 1) * var(--fh-ember-dh) + (1 - clamp(0, (.62 - l) * 999, 1)) * var(--fh-ember-lh)));
+      --fh-color-success: oklch(from var(--fh-color-bg) calc(clamp(0, (.62 - l) * 999, 1) * max(l + .55, var(--fh-success-dl)) + (1 - clamp(0, (.62 - l) * 999, 1)) * min(l - .43, var(--fh-success-ll))) calc(clamp(0, (.62 - l) * 999, 1) * var(--fh-success-dc) + (1 - clamp(0, (.62 - l) * 999, 1)) * var(--fh-success-lc)) calc(clamp(0, (.62 - l) * 999, 1) * var(--fh-success-dh) + (1 - clamp(0, (.62 - l) * 999, 1)) * var(--fh-success-lh)));
+      --fh-color-danger: oklch(from var(--fh-color-bg) calc(clamp(0, (.62 - l) * 999, 1) * max(l + .55, var(--fh-danger-dl)) + (1 - clamp(0, (.62 - l) * 999, 1)) * min(l - .43, var(--fh-danger-ll))) calc(clamp(0, (.62 - l) * 999, 1) * var(--fh-danger-dc) + (1 - clamp(0, (.62 - l) * 999, 1)) * var(--fh-danger-lc)) calc(clamp(0, (.62 - l) * 999, 1) * var(--fh-danger-dh) + (1 - clamp(0, (.62 - l) * 999, 1)) * var(--fh-danger-lh)));
+      --fh-color-warning: oklch(from var(--fh-color-bg) calc(clamp(0, (.62 - l) * 999, 1) * max(l + .55, var(--fh-warning-dl)) + (1 - clamp(0, (.62 - l) * 999, 1)) * min(l - .43, var(--fh-warning-ll))) calc(clamp(0, (.62 - l) * 999, 1) * var(--fh-warning-dc) + (1 - clamp(0, (.62 - l) * 999, 1)) * var(--fh-warning-lc)) calc(clamp(0, (.62 - l) * 999, 1) * var(--fh-warning-dh) + (1 - clamp(0, (.62 - l) * 999, 1)) * var(--fh-warning-lh)));
+      --fh-color-live: oklch(from var(--fh-color-bg) calc(clamp(0, (.62 - l) * 999, 1) * max(l + .55, var(--fh-live-dl)) + (1 - clamp(0, (.62 - l) * 999, 1)) * min(l - .43, var(--fh-live-ll))) calc(clamp(0, (.62 - l) * 999, 1) * var(--fh-live-dc) + (1 - clamp(0, (.62 - l) * 999, 1)) * var(--fh-live-lc)) calc(clamp(0, (.62 - l) * 999, 1) * var(--fh-live-dh) + (1 - clamp(0, (.62 - l) * 999, 1)) * var(--fh-live-lh)));
     }
 
     :root, [data-fh-theme], [data-tone], [data-fh-surface] {
-      --fh-color-on-tone: oklch(from var(--fh-tone) clamp(.2, (.62 - l) * 999, 1) 0 h);
+      --fh-color-on-tone: oklch(from var(--fh-tone-fill, var(--fh-tone)) clamp(.2, (.62 - l) * 999, 1) 0 h);
     }
   }
 
@@ -2750,8 +2764,8 @@
     inline-size: var(--fh-dot-size, .4rem);
     aspect-ratio: 1;
     border-radius: var(--fh-radius-round);
-    background-color: var(--fh-tone);
-    box-shadow: 0 0 0 1px color-mix(in oklab, var(--fh-tone) 35%, transparent);
+    background-color: var(--fh-tone-fill, var(--fh-tone));
+    box-shadow: 0 0 0 1px color-mix(in oklab, var(--fh-tone-fill, var(--fh-tone)) 35%, transparent);
     flex: none;
     display: inline-block;
   }
@@ -2764,7 +2778,7 @@
 
   @keyframes fh-doppler {
     0% {
-      box-shadow: 0 0 0 0 color-mix(in oklab, var(--fh-tone) 55%, transparent);
+      box-shadow: 0 0 0 0 color-mix(in oklab, var(--fh-tone-fill, var(--fh-tone)) 55%, transparent);
     }
 
     70% {
@@ -2924,14 +2938,14 @@
   }
 
   .fh-eyebrow-pill--tone {
-    border-color: color-mix(in oklab, var(--fh-tone) 55%, transparent);
-    background-color: color-mix(in oklab, var(--fh-tone) 9%, transparent);
+    border-color: color-mix(in oklab, var(--fh-tone-fill, var(--fh-tone)) 55%, transparent);
+    background-color: color-mix(in oklab, var(--fh-tone-fill, var(--fh-tone)) 9%, transparent);
     color: color-mix(in oklab, var(--fh-tone) 60%, var(--fh-color-text));
   }
 
   .fh-eyebrow-pill--solid {
-    border-color: var(--fh-tone);
-    background-color: var(--fh-tone);
+    border-color: var(--fh-tone-fill, var(--fh-tone));
+    background-color: var(--fh-tone-fill, var(--fh-tone));
     color: var(--fh-color-on-tone);
 
     & .fh-dot {
@@ -2947,10 +2961,10 @@
   .fh-eyebrow-pill--gradient {
     background: linear-gradient(var(--fh-color-canvas), var(--fh-color-canvas)) padding-box,
       conic-gradient(from var(--fh-sweep, 0deg),
-        var(--fh-tone),
-        oklch(from var(--fh-tone) l c calc(h + 70)),
-        oklch(from var(--fh-tone) l c calc(h + 140)),
-        var(--fh-tone)) border-box;
+        var(--fh-tone-fill, var(--fh-tone)),
+        oklch(from var(--fh-tone-fill, var(--fh-tone)) l c calc(h + 70)),
+        oklch(from var(--fh-tone-fill, var(--fh-tone)) l c calc(h + 140)),
+        var(--fh-tone-fill, var(--fh-tone))) border-box;
     border-color: #0000;
     position: relative;
   }
@@ -3034,7 +3048,7 @@
   .fh-eyebrow-pill__count {
     padding-inline: var(--_frame);
     border-radius: var(--fh-radius-sm);
-    background-color: var(--fh-tone);
+    background-color: var(--fh-tone-fill, var(--fh-tone));
     color: var(--fh-color-on-tone);
     font-weight: var(--_strong);
     letter-spacing: var(--fh-tracking-none);
@@ -3076,7 +3090,7 @@
   }
 
   .fh-dot--ring {
-    box-shadow: inset 0 0 0 var(--fh-border-thick) var(--fh-tone);
+    box-shadow: inset 0 0 0 var(--fh-border-thick) var(--fh-tone-fill, var(--fh-tone));
     background-color: #0000;
   }
 
@@ -3211,7 +3225,7 @@
     display: inline-flex;
 
     &[data-tone] {
-      border-color: color-mix(in oklab, var(--fh-tone) 55%, transparent);
+      border-color: color-mix(in oklab, var(--fh-tone-fill, var(--fh-tone)) 55%, transparent);
       color: var(--fh-tone);
     }
   }
@@ -3339,7 +3353,7 @@
     container: fh-card / inline-size;
 
     &:has(.fh-card__title a:hover, .fh-card__title a:focus-visible) {
-      background-color: color-mix(in oklab, var(--fh-tone) 9%, transparent);
+      background-color: color-mix(in oklab, var(--fh-tone-fill, var(--fh-tone)) 9%, transparent);
     }
 
     &:has(.fh-card__title a:focus-visible) {
@@ -3947,7 +3961,7 @@
       padding: var(--fh-inset-card) var(--fh-inset-card) var(--fh-inset-card);
       border-inline-end: var(--fh-border-thin) var(--fh-card-border-style, dashed) var(--fh-color-etch-soft);
       border-block-end: var(--fh-border-thin) var(--fh-card-border-style, dashed) var(--fh-color-etch-soft);
-      background-color: color-mix(in oklab, var(--fh-tone) 2.5%, transparent);
+      background-color: color-mix(in oklab, var(--fh-tone-fill, var(--fh-tone)) 2.5%, transparent);
       flex-direction: column;
       display: flex;
     }
@@ -5958,7 +5972,7 @@
     &:before {
       content: "";
       aspect-ratio: 1;
-      background-color: var(--fh-tone);
+      background-color: var(--fh-tone-fill, var(--fh-tone));
       border-radius: 50%;
       flex: none;
       inline-size: .5em;
@@ -5966,8 +5980,8 @@
 
     &:is([aria-pressed="true"], [aria-checked="true"]) {
       border-style: solid;
-      border-color: color-mix(in oklab, var(--fh-tone) 70%, transparent);
-      background-color: color-mix(in oklab, var(--fh-tone) 14%, transparent);
+      border-color: color-mix(in oklab, var(--fh-tone-fill, var(--fh-tone)) 70%, transparent);
+      background-color: color-mix(in oklab, var(--fh-tone-fill, var(--fh-tone)) 14%, transparent);
       color: var(--fh-color-text);
     }
 
@@ -6527,7 +6541,7 @@
     &:before {
       content: "";
       aspect-ratio: 1;
-      background-color: var(--fh-tone);
+      background-color: var(--fh-tone-fill, var(--fh-tone));
       inline-size: 1.5rem;
       mask: var(--fh-icon-upload) center / contain no-repeat;
     }
@@ -6540,8 +6554,8 @@
     }
 
     &:hover, &[data-dragging] {
-      border-color: color-mix(in oklab, var(--fh-tone) 70%, transparent);
-      background-color: color-mix(in oklab, var(--fh-tone) 8%, transparent);
+      border-color: color-mix(in oklab, var(--fh-tone-fill, var(--fh-tone)) 70%, transparent);
+      background-color: color-mix(in oklab, var(--fh-tone-fill, var(--fh-tone)) 8%, transparent);
     }
 
     &:has(:focus-visible) {
@@ -6787,7 +6801,7 @@
   }
 
   .fh-range[data-tone] {
-    --fh-range-fill: var(--fh-tone);
+    --fh-range-fill: var(--fh-tone-fill, var(--fh-tone));
   }
 
   .fh-range {
@@ -10636,7 +10650,7 @@
     flex: 0 12rem;
 
     &:focus-within {
-      border-color: color-mix(in oklab, var(--fh-tone) 60%, transparent);
+      border-color: color-mix(in oklab, var(--fh-tone-fill, var(--fh-tone)) 60%, transparent);
     }
 
     & input {
@@ -10716,7 +10730,7 @@
     }
 
     &[aria-pressed="true"], &[data-active] {
-      background-color: color-mix(in oklab, var(--fh-tone) 10%, transparent);
+      background-color: color-mix(in oklab, var(--fh-tone-fill, var(--fh-tone)) 10%, transparent);
       color: var(--fh-color-text);
 
       & > .fh-icon {
@@ -10733,7 +10747,7 @@
   }
 
   .fh-dt__tool--action {
-    border: var(--fh-border-thin) var(--fh-card-border-style, dashed) color-mix(in oklab, var(--fh-tone) 55%, transparent);
+    border: var(--fh-border-thin) var(--fh-card-border-style, dashed) color-mix(in oklab, var(--fh-tone-fill, var(--fh-tone)) 55%, transparent);
     color: var(--fh-color-text);
 
     & > .fh-icon {
@@ -10742,7 +10756,7 @@
 
     &:hover {
       border-style: var(--fh-card-border-style, solid);
-      background-color: color-mix(in oklab, var(--fh-tone) 10%, transparent);
+      background-color: color-mix(in oklab, var(--fh-tone-fill, var(--fh-tone)) 10%, transparent);
     }
   }
 
@@ -10903,7 +10917,7 @@
     }
 
     & tbody tr[aria-selected="true"] > :is(td, th) {
-      background-color: color-mix(in oklab, var(--fh-tone) 10%, var(--fh-color-surface));
+      background-color: color-mix(in oklab, var(--fh-tone-fill, var(--fh-tone)) 10%, var(--fh-color-surface));
     }
 
     & tbody tr:focus-visible {
@@ -11038,7 +11052,7 @@
       content: "";
       inline-size: var(--fh-border-heavy);
       border-radius: var(--fh-radius-pill);
-      background-color: var(--fh-tone);
+      background-color: var(--fh-tone-fill, var(--fh-tone));
       opacity: 0;
       position: absolute;
       inset-block: 25%;
@@ -11051,7 +11065,7 @@
   }
 
   .fh-dt__group > td {
-    background-color: color-mix(in oklab, var(--fh-tone) 7%, var(--fh-color-surface));
+    background-color: color-mix(in oklab, var(--fh-tone-fill, var(--fh-tone)) 7%, var(--fh-color-surface));
     font-weight: var(--fh-weight-medium);
     position: sticky;
     inset-inline-start: 0;
@@ -11167,7 +11181,7 @@
   .fh-rating {
     --_star: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6-4.9-4.5 6.6-.8z'/%3E%3C/svg%3E");
     vertical-align: middle;
-    background: linear-gradient(90deg, var(--fh-tone) calc(var(--v, 0) * 20%), color-mix(in oklab, var(--fh-color-text) 16%, transparent) 0);
+    background: linear-gradient(90deg, var(--fh-tone-fill, var(--fh-tone)) calc(var(--v, 0) * 20%), color-mix(in oklab, var(--fh-color-text) 16%, transparent) 0);
     block-size: 1.1em;
     inline-size: 5.5em;
     mask: var(--_star) 0 50% / 1.1em 1.1em repeat-x;
@@ -11217,7 +11231,7 @@
     display: grid;
 
     &:hover {
-      border-color: color-mix(in oklab, var(--fh-tone) 45%, transparent);
+      border-color: color-mix(in oklab, var(--fh-tone-fill, var(--fh-tone)) 45%, transparent);
       box-shadow: var(--fh-shadow-lift, 0 0 transparent);
       translate: 0 -1px;
     }
@@ -11228,7 +11242,7 @@
     }
 
     &[aria-selected="true"] {
-      border-color: var(--fh-tone);
+      border-color: var(--fh-tone-fill, var(--fh-tone));
     }
 
     & h4 {
@@ -11270,8 +11284,8 @@
   .fh-dt__cover {
     margin: calc(var(--fh-gap-grouped) * -1) calc(var(--fh-gap-grouped) * -1) var(--fh-gap-bound);
     aspect-ratio: 16 / 7;
-    background: radial-gradient(120% 120% at 0% 0%, color-mix(in oklab, var(--fh-tone) 45%, transparent), transparent 60%),
-      radial-gradient(90% 100% at 100% 100%, color-mix(in oklab, var(--fh-tone) 25%, transparent), transparent 70%),
+    background: radial-gradient(120% 120% at 0% 0%, color-mix(in oklab, var(--fh-tone-fill, var(--fh-tone)) 45%, transparent), transparent 60%),
+      radial-gradient(90% 100% at 100% 100%, color-mix(in oklab, var(--fh-tone-fill, var(--fh-tone)) 25%, transparent), transparent 70%),
       var(--fh-color-surface-sunken);
     border-start-start-radius: inherit;
     border-start-end-radius: inherit;
@@ -11293,13 +11307,13 @@
     min-block-size: 12rem;
     padding: var(--fh-inset-tight);
     border-radius: var(--fh-radius-md);
-    background-color: color-mix(in oklab, var(--fh-tone) 7%, var(--fh-color-surface-raised));
+    background-color: color-mix(in oklab, var(--fh-tone-fill, var(--fh-tone)) 7%, var(--fh-color-surface-raised));
     transition: box-shadow var(--fh-duration-fast);
     grid-template-rows: auto 1fr;
     display: grid;
 
     &[data-drop] {
-      box-shadow: inset 0 0 0 2px var(--fh-tone);
+      box-shadow: inset 0 0 0 2px var(--fh-tone-fill, var(--fh-tone));
     }
 
     & > header {
@@ -11534,7 +11548,7 @@
         }
 
         &[aria-selected="true"] > td {
-          background-color: color-mix(in oklab, var(--fh-tone) 10%, var(--_warn-tint));
+          background-color: color-mix(in oklab, var(--fh-tone-fill, var(--fh-tone)) 10%, var(--_warn-tint));
         }
       }
     }
@@ -11602,7 +11616,7 @@
           }
 
           &[aria-selected="true"] {
-            background-color: color-mix(in oklab, var(--fh-tone) 10%, var(--_warn-tint));
+            background-color: color-mix(in oklab, var(--fh-tone-fill, var(--fh-tone)) 10%, var(--_warn-tint));
           }
 
           & > td, &:is(:hover, [aria-selected="true"]) > td {
@@ -12016,7 +12030,7 @@
         content: "";
         aspect-ratio: 1;
         border-radius: var(--fh-radius-round);
-        background-color: var(--fh-tone);
+        background-color: var(--fh-tone-fill, var(--fh-tone));
         inline-size: .4rem;
       }
 
@@ -12429,9 +12443,9 @@
         content: "";
         aspect-ratio: 1;
         border-radius: var(--fh-radius-round);
-        background-color: var(--fh-tone);
+        background-color: var(--fh-tone-fill, var(--fh-tone));
         inline-size: .4rem;
-        box-shadow: 0 0 0 1px color-mix(in oklab, var(--fh-tone) 35%, transparent);
+        box-shadow: 0 0 0 1px color-mix(in oklab, var(--fh-tone-fill, var(--fh-tone)) 35%, transparent);
       }
     }
 
@@ -12492,7 +12506,7 @@
     padding: var(--_cube-pad-b) var(--_cube-pad-i);
     border: var(--fh-border-thin) var(--fh-card-border-style, solid) transparent;
     border-radius: var(--fh-cube-radius, var(--fh-radius-sm));
-    background-color: var(--_cube, var(--fh-tone));
+    background-color: var(--_cube, var(--fh-tone-fill, var(--fh-tone)));
     color: var(--fh-color-on-tone);
     font-family: var(--fh-font-mono);
     font-size: var(--fh-cube-text, var(--fh-type-fine));
@@ -12523,7 +12537,7 @@
 
   .fh-cube--outline {
     border: var(--fh-border-thin) var(--fh-card-border-style, dashed) var(--_cube, var(--fh-tone));
-    background-color: color-mix(in oklab, var(--_cube, var(--fh-tone)) 8%, transparent);
+    background-color: color-mix(in oklab, var(--_cube, var(--fh-tone-fill, var(--fh-tone))) 8%, transparent);
     color: var(--_cube, var(--fh-tone));
   }
 
@@ -12613,7 +12627,7 @@
     border: var(--fh-border-thin) var(--fh-chip-border-style, dashed) color-mix(in oklab, var(--fh-color-text) 22%, transparent);
     border-radius: var(--fh-chip-radius, var(--fh-radius-pill));
     background: var(--fh-chip-bg, none);
-    box-shadow: inset 0 calc(-1 * var(--fh-chip-underline, 0px)) 0 color-mix(in oklab, var(--fh-tone) 70%, transparent);
+    box-shadow: inset 0 calc(-1 * var(--fh-chip-underline, 0px)) 0 color-mix(in oklab, var(--fh-tone-fill, var(--fh-tone)) 70%, transparent);
     color: var(--fh-color-text-muted);
     font-size: var(--fh-chip-text, var(--fh-type-caption));
     line-height: var(--fh-leading-snug);
@@ -12631,19 +12645,19 @@
       inline-size: var(--fh-chip-dot, .5em);
       aspect-ratio: 1;
       border-radius: var(--fh-radius-round);
-      background-color: var(--fh-tone);
+      background-color: var(--fh-tone-fill, var(--fh-tone));
       flex: none;
     }
 
     &:hover {
       color: var(--fh-color-text);
-      border-color: color-mix(in oklab, var(--fh-tone) 60%, transparent);
+      border-color: color-mix(in oklab, var(--fh-tone-fill, var(--fh-tone)) 60%, transparent);
     }
 
     &:is([aria-current]:not([aria-current="false"]), [aria-pressed="true"], :has(:checked)) {
       border-style: var(--fh-card-border-style, solid);
-      border-color: color-mix(in oklab, var(--fh-tone) 70%, transparent);
-      background-color: color-mix(in oklab, var(--fh-tone) 14%, transparent);
+      border-color: color-mix(in oklab, var(--fh-tone-fill, var(--fh-tone)) 70%, transparent);
+      background-color: color-mix(in oklab, var(--fh-tone-fill, var(--fh-tone)) 14%, transparent);
       color: var(--fh-color-text);
     }
 
@@ -12712,8 +12726,8 @@
 
   .fh-chip--solid {
     border-style: var(--fh-card-border-style, solid);
-    border-color: var(--fh-tone);
-    background-color: var(--fh-tone);
+    border-color: var(--fh-tone-fill, var(--fh-tone));
+    background-color: var(--fh-tone-fill, var(--fh-tone));
     color: var(--fh-color-on-tone);
 
     &:before {
@@ -12722,38 +12736,38 @@
 
     &:hover {
       color: var(--fh-color-on-tone);
-      border-color: var(--fh-tone);
+      border-color: var(--fh-tone-fill, var(--fh-tone));
     }
 
     &:is([aria-current]:not([aria-current="false"]), [aria-pressed="true"], :has(:checked)) {
-      background-color: var(--fh-tone);
+      background-color: var(--fh-tone-fill, var(--fh-tone));
       color: var(--fh-color-on-tone);
-      outline: var(--fh-border-heavy) solid var(--fh-tone);
+      outline: var(--fh-border-heavy) solid var(--fh-tone-fill, var(--fh-tone));
       outline-offset: var(--fh-border-heavy);
     }
   }
 
   .fh-chip--tone {
     border-style: var(--fh-card-border-style, solid);
-    border-color: color-mix(in oklab, var(--fh-tone) 45%, transparent);
-    background-color: color-mix(in oklab, var(--fh-tone) 12%, transparent);
+    border-color: color-mix(in oklab, var(--fh-tone-fill, var(--fh-tone)) 45%, transparent);
+    background-color: color-mix(in oklab, var(--fh-tone-fill, var(--fh-tone)) 12%, transparent);
     color: var(--fh-color-text);
   }
 
   .fh-chip--underline {
     padding-inline: var(--fh-inset-tight);
-    box-shadow: inset 0 calc(-1 * var(--fh-border-thin)) 0 color-mix(in oklab, var(--fh-tone) 45%, transparent);
+    box-shadow: inset 0 calc(-1 * var(--fh-border-thin)) 0 color-mix(in oklab, var(--fh-tone-fill, var(--fh-tone)) 45%, transparent);
     background: none;
     border-color: #0000;
     border-radius: 0;
 
     &:hover {
-      box-shadow: inset 0 calc(-1 * var(--fh-border-heavy)) 0 color-mix(in oklab, var(--fh-tone) 70%, transparent);
+      box-shadow: inset 0 calc(-1 * var(--fh-border-heavy)) 0 color-mix(in oklab, var(--fh-tone-fill, var(--fh-tone)) 70%, transparent);
     }
 
     &:is([aria-current]:not([aria-current="false"]), [aria-pressed="true"], :has(:checked)) {
       color: var(--fh-color-text);
-      box-shadow: inset 0 calc(-1 * var(--fh-border-heavy)) 0 var(--fh-tone);
+      box-shadow: inset 0 calc(-1 * var(--fh-border-heavy)) 0 var(--fh-tone-fill, var(--fh-tone));
       background: none;
       border-color: #0000;
     }
@@ -12851,22 +12865,27 @@
 
   .fh-chip[data-status] {
     --fh-tone: var(--fh-status-idle);
+    --fh-tone-fill: var(--fh-status-idle);
     cursor: default;
 
     &:is([data-status="merged" i], [data-status="done" i], [data-status="passed" i], [data-status="live" i], [data-status="active" i], [data-status="ok" i], [data-status="complete" i], [data-status="approved" i], [data-status="confirmed" i], [data-status="read" i]) {
       --fh-tone: var(--fh-status-done);
+      --fh-tone-fill: var(--fh-status-done);
     }
 
     &:is([data-status="running" i], [data-status="open" i], [data-status="review" i], [data-status="in-progress" i], [data-status="sent" i], [data-status="building" i], [data-status="medium" i]) {
       --fh-tone: var(--fh-status-moving);
+      --fh-tone-fill: var(--fh-status-moving);
     }
 
     &:is([data-status="queued" i], [data-status="pending" i], [data-status="draft" i], [data-status="waiting" i], [data-status="warn" i], [data-status="paused" i], [data-status="planned" i], [data-status="unread" i], [data-status="high" i]) {
       --fh-tone: var(--fh-status-waiting);
+      --fh-tone-fill: var(--fh-status-waiting);
     }
 
     &:is([data-status="failed" i], [data-status="error" i], [data-status="rejected" i], [data-status="blocked" i], [data-status="overdue" i], [data-status="revoked" i], [data-status="urgent" i]) {
       --fh-tone: var(--fh-status-failed);
+      --fh-tone-fill: var(--fh-status-failed);
     }
   }
 
@@ -12881,8 +12900,8 @@
       inline-size: var(--fh-status-dot, .7em);
       aspect-ratio: 1;
       border-radius: var(--fh-radius-round);
-      background-color: var(--fh-tone);
-      box-shadow: 0 0 0 var(--fh-status-halo, .25em) color-mix(in oklab, var(--fh-tone) 22%, transparent);
+      background-color: var(--fh-tone-fill, var(--fh-tone));
+      box-shadow: 0 0 0 var(--fh-status-halo, .25em) color-mix(in oklab, var(--fh-tone-fill, var(--fh-tone)) 22%, transparent);
     }
   }
 
@@ -12897,9 +12916,9 @@
     gap: var(--fh-gap-grouped);
     min-inline-size: 0;
     padding: var(--fh-inset-tight) var(--fh-inset-control) var(--fh-inset-tight) var(--fh-inset-tight);
-    border: var(--fh-border-thin) var(--fh-card-border-style, dashed) color-mix(in oklab, var(--fh-tone) 40%, transparent);
+    border: var(--fh-border-thin) var(--fh-card-border-style, dashed) color-mix(in oklab, var(--fh-tone-fill, var(--fh-tone)) 40%, transparent);
     border-radius: var(--fh-radius-sm);
-    background-color: color-mix(in oklab, var(--fh-tone) 5%, transparent);
+    background-color: color-mix(in oklab, var(--fh-tone-fill, var(--fh-tone)) 5%, transparent);
     color: var(--fh-color-text);
     transition: background-color var(--fh-duration-fast) var(--fh-ease-standard),
       border-color var(--fh-duration-fast) var(--fh-ease-standard);
@@ -12907,15 +12926,15 @@
     display: flex;
 
     &:is(a, button, label):hover {
-      border-color: color-mix(in oklab, var(--fh-tone) 70%, transparent);
-      background-color: color-mix(in oklab, var(--fh-tone) 10%, transparent);
+      border-color: color-mix(in oklab, var(--fh-tone-fill, var(--fh-tone)) 70%, transparent);
+      background-color: color-mix(in oklab, var(--fh-tone-fill, var(--fh-tone)) 10%, transparent);
     }
   }
 
   .fh-chip-card__block {
     aspect-ratio: 1;
     border-radius: var(--fh-radius-sm);
-    background-color: var(--fh-tone);
+    background-color: var(--fh-tone-fill, var(--fh-tone));
     inline-size: 2rem;
     color: var(--fh-color-on-tone);
     font-family: var(--fh-font-mono);
@@ -12980,8 +12999,8 @@
 
     & > .fh-chip-card[aria-current="true"] {
       border-style: solid;
-      border-color: color-mix(in oklab, var(--fh-tone) 70%, transparent);
-      background-color: color-mix(in oklab, var(--fh-tone) 12%, transparent);
+      border-color: color-mix(in oklab, var(--fh-tone-fill, var(--fh-tone)) 70%, transparent);
+      background-color: color-mix(in oklab, var(--fh-tone-fill, var(--fh-tone)) 12%, transparent);
     }
   }
 
@@ -13153,10 +13172,10 @@
     column-gap: var(--fh-gap-grouped);
     row-gap: var(--fh-gap-bound);
     padding: var(--fh-inset-tile) var(--fh-inset-card);
-    border: var(--fh-border-thin) var(--fh-card-border-style, dashed) color-mix(in oklab, var(--fh-tone) 55%, transparent);
-    border-inline-start: var(--fh-alert-edge, calc(var(--fh-border-heavy) + var(--fh-border-thin))) var(--fh-card-border-style, solid) var(--fh-tone);
+    border: var(--fh-border-thin) var(--fh-card-border-style, dashed) color-mix(in oklab, var(--fh-tone-fill, var(--fh-tone)) 55%, transparent);
+    border-inline-start: var(--fh-alert-edge, calc(var(--fh-border-heavy) + var(--fh-border-thin))) var(--fh-card-border-style, solid) var(--fh-tone-fill, var(--fh-tone));
     border-radius: var(--fh-radius-sm);
-    background-color: color-mix(in oklab, var(--fh-tone) 7%, transparent);
+    background-color: color-mix(in oklab, var(--fh-tone-fill, var(--fh-tone)) 7%, transparent);
     color: var(--fh-color-text-muted);
     font-size: var(--fh-type-body-sm);
     line-height: var(--fh-leading-normal);
@@ -13169,7 +13188,7 @@
       inline-size: var(--fh-alert-dot, .5rem);
       aspect-ratio: 1;
       border-radius: var(--fh-radius-round);
-      background-color: var(--fh-tone);
+      background-color: var(--fh-tone-fill, var(--fh-tone));
       grid-row: 1 / span 2;
       margin-block-start: var(--fh-alert-dot-nudge, .45em);
     }
@@ -13408,7 +13427,7 @@
     border-radius: var(--fh-radius-pill);
     background-color: color-mix(in oklab, var(--fh-color-text) 10%, transparent);
     color: var(--fh-tone);
-    accent-color: var(--fh-tone);
+    accent-color: var(--fh-tone-fill, var(--fh-tone));
     border: 0;
     display: block;
     overflow: hidden;
@@ -13419,17 +13438,17 @@
 
     &::-webkit-progress-value {
       border-radius: inherit;
-      background-color: var(--fh-tone);
+      background-color: var(--fh-tone-fill, var(--fh-tone));
       transition: inline-size var(--fh-duration-slow) var(--fh-ease-out);
     }
 
     &::-moz-progress-bar {
       border-radius: inherit;
-      background-color: var(--fh-tone);
+      background-color: var(--fh-tone-fill, var(--fh-tone));
     }
 
     &:indeterminate {
-      background-image: linear-gradient(90deg, transparent, var(--fh-tone), transparent);
+      background-image: linear-gradient(90deg, transparent, var(--fh-tone-fill, var(--fh-tone)), transparent);
       animation: fh-sweep var(--fh-progress-sweep, var(--fh-duration-scene)) var(--fh-ease-in-out) infinite;
       background-repeat: no-repeat;
       background-size: 40% 100%;
@@ -13526,7 +13545,7 @@
     aspect-ratio: 1;
     border-radius: var(--fh-radius-round);
     background: radial-gradient(closest-side, var(--fh-color-canvas) 78%, transparent 79%),
-      conic-gradient(var(--fh-tone) calc(var(--fh-value, 0) * 1%), color-mix(in oklab, var(--fh-color-text) 10%, transparent) 0);
+      conic-gradient(var(--fh-tone-fill, var(--fh-tone)) calc(var(--fh-value, 0) * 1%), color-mix(in oklab, var(--fh-color-text) 10%, transparent) 0);
     font-family: var(--fh-font-mono);
     font-size: calc(var(--_size) / 5);
     font-weight: var(--fh-weight-bold);
@@ -13635,7 +13654,7 @@
     --_icon: var(--fh-empty-icon, 1em);
     inline-size: var(--fh-empty-icon-box, var(--fh-control-height));
     aspect-ratio: 1;
-    border: var(--fh-border-thin) var(--fh-card-border-style, dashed) color-mix(in oklab, var(--fh-tone) 55%, transparent);
+    border: var(--fh-border-thin) var(--fh-card-border-style, dashed) color-mix(in oklab, var(--fh-tone-fill, var(--fh-tone)) 55%, transparent);
     border-radius: var(--fh-radius-sm);
     background-color: var(--fh-color-canvas);
     color: var(--fh-tone);
@@ -13786,7 +13805,7 @@
   }
 
   .fh-avatar--generated {
-    background: var(--fh-tone);
+    background: var(--fh-tone-fill, var(--fh-tone));
     color: oklch(from var(--fh-tone) clamp(.16, (.64 - l) * 100, .99) calc(c * .25) h);
     border-color: #0000;
   }
@@ -13801,7 +13820,7 @@
   }
 
   .fh-avatar:where([data-kind="org"], [data-kind="agent"], [data-kind="record"])[data-tone]:not(:has( > img)) {
-    background-color: var(--fh-tone);
+    background-color: var(--fh-tone-fill, var(--fh-tone));
     color: oklch(from var(--fh-tone) clamp(.16, (.64 - l) * 100, .99) calc(c * .25) h);
     border-color: #0000;
   }
@@ -14018,7 +14037,7 @@
         content: "";
         aspect-ratio: 1;
         border-radius: var(--fh-radius-round);
-        background-color: var(--fh-tone);
+        background-color: var(--fh-tone-fill, var(--fh-tone));
         inline-size: .6rem;
         box-shadow: 0 0 0 3px var(--fh-color-canvas);
         position: absolute;
@@ -15112,7 +15131,7 @@
 
         &:before {
           border-style: var(--fh-card-border-style, solid);
-          border-color: var(--fh-tone);
+          border-color: var(--fh-tone-fill, var(--fh-tone));
           color: var(--fh-tone);
         }
       }
@@ -15123,15 +15142,15 @@
         &:before {
           content: "✓";
           border-style: var(--fh-card-border-style, solid);
-          border-color: var(--fh-tone);
-          background-color: var(--fh-tone);
+          border-color: var(--fh-tone-fill, var(--fh-tone));
+          background-color: var(--fh-tone-fill, var(--fh-tone));
           color: var(--fh-color-on-tone);
           font-weight: var(--fh-nav-weight, var(--fh-weight-bold));
         }
 
         &:after {
           border-block-start-style: var(--fh-card-border-style, solid);
-          border-color: color-mix(in oklab, var(--fh-tone) 60%, transparent);
+          border-color: color-mix(in oklab, var(--fh-tone-fill, var(--fh-tone)) 60%, transparent);
         }
       }
     }
@@ -15281,13 +15300,13 @@
       }
 
       &[aria-current]:not([aria-current="false"]), &[data-active="true"] {
-        background-color: color-mix(in oklab, var(--fh-tone) 12%, transparent);
-        box-shadow: inset var(--fh-border-heavy) 0 0 var(--fh-tone);
+        background-color: color-mix(in oklab, var(--fh-tone-fill, var(--fh-tone)) 12%, transparent);
+        box-shadow: inset var(--fh-border-heavy) 0 0 var(--fh-tone-fill, var(--fh-tone));
         color: var(--fh-color-text);
       }
 
       &[data-contains-active="true"]:not([aria-current]):not([data-active="true"]) {
-        background-color: color-mix(in oklab, var(--fh-tone) 6%, transparent);
+        background-color: color-mix(in oklab, var(--fh-tone-fill, var(--fh-tone)) 6%, transparent);
         color: var(--fh-color-text);
       }
     }
@@ -15429,8 +15448,8 @@
   }
 
   .fh-sidenav-flyout__list a[aria-current]:not([aria-current="false"]) {
-    background-color: color-mix(in oklab, var(--fh-tone) 12%, transparent);
-    box-shadow: inset var(--fh-border-heavy) 0 0 var(--fh-tone);
+    background-color: color-mix(in oklab, var(--fh-tone-fill, var(--fh-tone)) 12%, transparent);
+    box-shadow: inset var(--fh-border-heavy) 0 0 var(--fh-tone-fill, var(--fh-tone));
     color: var(--fh-color-text);
   }
 
@@ -15682,9 +15701,9 @@
 
   .fh-feature__icon {
     aspect-ratio: 1;
-    border: var(--fh-border-thin) var(--fh-card-border-style, dashed) color-mix(in oklab, var(--fh-tone) 50%, transparent);
+    border: var(--fh-border-thin) var(--fh-card-border-style, dashed) color-mix(in oklab, var(--fh-tone-fill, var(--fh-tone)) 50%, transparent);
     border-radius: var(--fh-radius-md);
-    background-color: color-mix(in oklab, var(--fh-tone) 8%, transparent);
+    background-color: color-mix(in oklab, var(--fh-tone-fill, var(--fh-tone)) 8%, transparent);
     inline-size: 2.5rem;
     color: var(--fh-tone);
     place-items: center;
@@ -15957,81 +15976,98 @@
     }
   }
 
-  .fh-swatches-ramp {
-    border: var(--fh-border-thin) var(--fh-card-border-style, solid) var(--fh-color-border-strong);
-    border-radius: var(--fh-radius-md);
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    display: grid;
-    overflow: hidden;
-    container-type: inline-size;
-
-    & > div {
-      align-content: end;
-      gap: var(--fh-gap-bound);
-      aspect-ratio: 3 / 4;
-      padding: var(--fh-inset-tight);
-      background-color: var(--sw, var(--fh-color-surface));
-      color: var(--ink, var(--fh-color-on-ink));
-      font-family: var(--fh-font-mono);
-      font-size: var(--fh-type-fine);
-      letter-spacing: var(--fh-tracking-wide);
-      display: grid;
-    }
-
-    & b {
-      font-weight: var(--fh-weight-medium);
-      font-size: var(--fh-type-fine);
-    }
-  }
-
-  @container (inline-size >= 48rem) {
-    .fh-swatches-ramp {
-      grid-template-columns: repeat(auto-fit, minmax(5.5rem, 1fr));
-    }
-  }
-
-  .fh-tone-swatches {
+  .fh-swatch-cards {
     gap: var(--fh-gap-grouped);
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
     display: grid;
     container-type: inline-size;
+  }
 
-    & > div {
-      gap: var(--fh-gap-related);
-      padding: var(--fh-inset-tile);
-      border: var(--fh-border-thin) var(--fh-card-border-style, dashed) color-mix(in oklab, var(--fh-tone) 45%, transparent);
-      border-radius: var(--fh-radius-md);
-      background-color: color-mix(in oklab, var(--fh-tone) 5%, transparent);
-      display: grid;
+  .fh-swatch-card {
+    align-items: start;
+    gap: var(--fh-gap-grouped);
+    padding: var(--fh-inset-tile);
+    border: var(--fh-border-thin) var(--fh-card-border-style, dashed) var(--fh-color-etch-soft);
+    border-radius: var(--fh-radius-md);
+    grid-template-columns: auto minmax(0, 1fr);
+    margin: 0;
+    display: grid;
+  }
+
+  .fh-swatch-card__cube {
+    inline-size: var(--fh-size-lg-control);
+    aspect-ratio: 1;
+    border-radius: var(--fh-radius-md);
+    background-color: var(--sw, var(--fh-tone-fill, var(--fh-tone)));
+    box-shadow: inset 0 0 0 var(--fh-border-thin) var(--fh-color-border);
+    display: block;
+  }
+
+  .fh-swatch-card__body {
+    gap: var(--fh-gap-bound);
+    min-inline-size: 0;
+    display: grid;
+  }
+
+  .fh-swatch-card__name {
+    font-family: var(--fh-type-h6-family);
+    font-size: var(--fh-type-body-sm);
+    font-weight: var(--fh-type-h6-weight);
+    line-height: var(--fh-type-h6-leading);
+    color: var(--sw-ink, var(--fh-color-text));
+  }
+
+  .fh-swatch-card__role {
+    font-size: var(--fh-type-caption);
+    line-height: var(--fh-type-caption-leading);
+    color: var(--fh-color-text-muted);
+  }
+
+  .fh-swatch-card__values {
+    gap: var(--fh-gap-bound);
+    flex-wrap: wrap;
+    margin-block-start: var(--fh-gap-bound);
+    display: flex;
+  }
+
+  .fh-swatch-card__value {
+    align-items: center;
+    gap: var(--fh-gap-bound);
+    color: var(--fh-color-text-subtle);
+    font: inherit;
+    cursor: var(--fh-cursor-action);
+    background: none;
+    border: 0;
+    padding: 0;
+    display: inline-flex;
+
+    & .fh-badge {
+      text-transform: none;
+      letter-spacing: var(--fh-tracking-none);
     }
 
-    & > div > span {
-      aspect-ratio: 2.4;
-      border-radius: var(--fh-radius-sm);
-      background-color: var(--fh-tone);
-      display: block;
+    & .fh-icon {
+      --fh-icon-size: var(--fh-size-sm-icon);
+      opacity: .7;
+      transition: opacity var(--fh-duration-fast) var(--fh-ease-standard), color var(--fh-duration-fast) var(--fh-ease-standard);
     }
 
-    & > div > p {
-      justify-content: space-between;
-      gap: var(--fh-gap-related);
-      font-family: var(--fh-font-mono);
-      font-size: var(--fh-type-label);
-      letter-spacing: var(--fh-tracking-wider);
-      text-transform: uppercase;
-      color: var(--fh-tone);
-      margin: 0;
-      display: flex;
+    &:is(:hover, :focus-visible) {
+      color: var(--fh-color-text);
+
+      & .fh-icon {
+        opacity: 1;
+      }
     }
 
-    & [data-contrast] {
-      color: var(--fh-color-text-subtle);
+    &[data-copied] .fh-icon {
+      color: var(--fh-color-success);
     }
   }
 
-  @container (inline-size >= 48rem) {
-    .fh-tone-swatches {
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--fh-measure-title)), 1fr));
+  @media (pointer: coarse) {
+    .fh-swatch-card__value {
+      min-block-size: var(--fh-tap-target);
     }
   }
 
@@ -16287,7 +16323,7 @@
   .fh-motion-tile {
     border: var(--fh-border-thin) var(--fh-card-border-style, dashed) var(--fh-color-etch, var(--fh-color-border-strong));
     border-radius: var(--fh-radius-md);
-    background: color-mix(in oklab, var(--fh-tone) 14%, var(--fh-color-surface, var(--fh-color-canvas)));
+    background: color-mix(in oklab, var(--fh-tone-fill, var(--fh-tone)) 14%, var(--fh-color-surface, var(--fh-color-canvas)));
     block-size: 5.5rem;
     min-inline-size: min(8rem, 100%);
     font: 600 var(--fh-type-label) / 1 var(--fh-font-mono);
@@ -16302,17 +16338,17 @@
 
   .fh-motion-tile--line > span {
     inset: auto var(--fh-inset-tile) var(--fh-inset-tile);
-    background: var(--fh-tone);
+    background: var(--fh-tone-fill, var(--fh-tone));
     block-size: 2px;
     position: absolute;
   }
 
   .fh-motion-tile--art {
-    background: radial-gradient(circle at 70% 30%, color-mix(in oklab, var(--fh-tone) 55%, transparent), transparent 70%), color-mix(in oklab, var(--fh-tone) 14%, var(--fh-color-canvas));
+    background: radial-gradient(circle at 70% 30%, color-mix(in oklab, var(--fh-tone-fill, var(--fh-tone)) 55%, transparent), transparent 70%), color-mix(in oklab, var(--fh-tone) 14%, var(--fh-color-canvas));
   }
 
   .fh-motion-tile--clip > span {
-    background: color-mix(in oklab, var(--fh-tone) 30%, transparent);
+    background: color-mix(in oklab, var(--fh-tone-fill, var(--fh-tone)) 30%, transparent);
     place-items: center;
     block-size: 100%;
     inline-size: 100%;
@@ -16371,15 +16407,15 @@
   }
 
   .fh-motion-art {
-    background: var(--fh-motion-art, color-mix(in oklab, var(--fh-tone) 55%, var(--fh-color-canvas))) center 35% / cover;
+    background: var(--fh-motion-art, color-mix(in oklab, var(--fh-tone-fill, var(--fh-tone)) 55%, var(--fh-color-canvas))) center 35% / cover;
   }
 
   .fh-motion-art--c {
-    background: color-mix(in oklab, var(--fh-tone) 40%, var(--fh-color-canvas));
+    background: color-mix(in oklab, var(--fh-tone-fill, var(--fh-tone)) 40%, var(--fh-color-canvas));
   }
 
   .fh-motion-art--d {
-    background: color-mix(in oklab, var(--fh-tone) 25%, var(--fh-color-canvas));
+    background: color-mix(in oklab, var(--fh-tone-fill, var(--fh-tone)) 25%, var(--fh-color-canvas));
   }
 
   .fh-motion-note {
@@ -17097,6 +17133,7 @@
 
   .fh-account-row--danger {
     --fh-tone: var(--fh-color-danger);
+    --fh-tone-fill: var(--fh-color-danger);
     color: var(--fh-color-danger);
 
     &:is(a, button):hover {
@@ -18693,7 +18730,7 @@
 
     & > i {
       flex: 0 1 calc(var(--fh-value, 0) * 1%);
-      background-color: var(--fh-tone);
+      background-color: var(--fh-tone-fill, var(--fh-tone));
     }
   }
 
@@ -21279,8 +21316,8 @@
 
   [data-fh-card="tonal"] {
     --fh-card-border-style: solid;
-    --fh-card-border-color: color-mix(in oklab, var(--fh-tone) 30%, transparent);
-    --fh-card-bg: color-mix(in oklab, var(--fh-tone) 8%, transparent);
+    --fh-card-border-color: color-mix(in oklab, var(--fh-tone-fill, var(--fh-tone)) 30%, transparent);
+    --fh-card-bg: color-mix(in oklab, var(--fh-tone-fill, var(--fh-tone)) 8%, transparent);
     --fh-card-shadow: none;
     --fh-card-radius: var(--fh-radius-md);
   }
@@ -21562,94 +21599,117 @@
 @layer fh.utilities {
   :root, [data-tone="neutral"] {
     --fh-tone: var(--fh-tone-neutral);
+    --fh-tone-fill: var(--fh-fill-neutral);
   }
 
   [data-tone="sky"] {
     --fh-tone: var(--fh-tone-sky);
+    --fh-tone-fill: var(--fh-fill-sky);
   }
 
   [data-tone="lime"] {
     --fh-tone: var(--fh-tone-lime);
+    --fh-tone-fill: var(--fh-fill-lime);
   }
 
   [data-tone="orange"] {
     --fh-tone: var(--fh-tone-orange);
+    --fh-tone-fill: var(--fh-fill-orange);
   }
 
   [data-tone="teal"] {
     --fh-tone: var(--fh-tone-teal);
+    --fh-tone-fill: var(--fh-fill-teal);
   }
 
   [data-tone="fuchsia"] {
     --fh-tone: var(--fh-tone-fuchsia);
+    --fh-tone-fill: var(--fh-fill-fuchsia);
   }
 
   [data-tone="violet"] {
     --fh-tone: var(--fh-tone-violet);
+    --fh-tone-fill: var(--fh-fill-violet);
   }
 
   [data-tone="rose"] {
     --fh-tone: var(--fh-tone-rose);
+    --fh-tone-fill: var(--fh-fill-rose);
   }
 
   [data-tone="amber"] {
     --fh-tone: var(--fh-tone-amber);
+    --fh-tone-fill: var(--fh-fill-amber);
   }
 
   [data-tone="accent"] {
     --fh-tone: var(--fh-tone-accent);
+    --fh-tone-fill: var(--fh-fill-accent);
   }
 
   [data-tone="live"] {
     --fh-tone: var(--fh-color-live);
+    --fh-tone-fill: var(--fh-fill-live);
   }
 
   [data-tone="danger"] {
     --fh-tone: var(--fh-color-danger);
+    --fh-tone-fill: var(--fh-fill-danger);
   }
 
   [data-tone="option"], [data-tone="option"]:has(:checked[data-tone="neutral"]) {
     --fh-tone: var(--fh-tone-neutral);
+    --fh-tone-fill: var(--fh-fill-neutral);
   }
 
   [data-tone="option"]:has(:checked[data-tone="sky"]) {
     --fh-tone: var(--fh-tone-sky);
+    --fh-tone-fill: var(--fh-fill-sky);
   }
 
   [data-tone="option"]:has(:checked[data-tone="lime"]) {
     --fh-tone: var(--fh-tone-lime);
+    --fh-tone-fill: var(--fh-fill-lime);
   }
 
   [data-tone="option"]:has(:checked[data-tone="orange"]) {
     --fh-tone: var(--fh-tone-orange);
+    --fh-tone-fill: var(--fh-fill-orange);
   }
 
   [data-tone="option"]:has(:checked[data-tone="teal"]) {
     --fh-tone: var(--fh-tone-teal);
+    --fh-tone-fill: var(--fh-fill-teal);
   }
 
   [data-tone="option"]:has(:checked[data-tone="fuchsia"]) {
     --fh-tone: var(--fh-tone-fuchsia);
+    --fh-tone-fill: var(--fh-fill-fuchsia);
   }
 
   [data-tone="option"]:has(:checked[data-tone="violet"]) {
     --fh-tone: var(--fh-tone-violet);
+    --fh-tone-fill: var(--fh-fill-violet);
   }
 
   [data-tone="option"]:has(:checked[data-tone="rose"]) {
     --fh-tone: var(--fh-tone-rose);
+    --fh-tone-fill: var(--fh-fill-rose);
   }
 
   [data-tone="option"]:has(:checked[data-tone="amber"]) {
     --fh-tone: var(--fh-tone-amber);
+    --fh-tone-fill: var(--fh-fill-amber);
   }
 
   [data-tone="option"]:has(:checked[data-tone="accent"]) {
     --fh-tone: var(--fh-tone-accent);
+    --fh-tone-fill: var(--fh-fill-accent);
   }
 
   [data-ramp] {
     --fh-tone: color-mix(in oklab, var(--fh-ramp-hue, var(--fh-tone-orange)) var(--_ramp, 100%), var(--fh-tone-neutral));
+    --fh-tone-fill: color-mix(in oklab, var(--fh-ramp-fill, var(--fh-fill-orange)) var(--_ramp, 100%), var(--fh-fill-neutral));
   }
 
   [data-ramp="1"] {
@@ -21890,7 +21950,7 @@
 
       .fh-scroll-progress {
         z-index: calc(var(--fh-z-sticky) + 2);
-        background-color: var(--fh-tone);
+        background-color: var(--fh-tone-fill, var(--fh-tone));
         transform-origin: 0;
         block-size: 2px;
         animation: linear both fh-progress-x;

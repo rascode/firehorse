@@ -537,7 +537,7 @@
   .fh-account-row.fh-account-row--inline { grid-template-columns: auto minmax(0, 1fr) auto; }
 
   .fh-account-row--danger {
-    --fh-tone: var(--fh-color-danger);
+    --fh-tone: var(--fh-color-danger); --fh-tone-fill: var(--fh-color-danger);
 
     color: var(--fh-color-danger);
 
@@ -584,7 +584,7 @@
     & > b { font-size: var(--fh-type-body); font-weight: var(--fh-weight-bold); }
     & > small { color: var(--fh-color-text-muted); font-size: var(--fh-type-caption); }
     & .fh-account-fact { padding-inline: 0; }
-    & .fh-progress { --fh-tone: var(--_c); }
+    & .fh-progress { --fh-tone: var(--_c); --fh-tone-fill: var(--_c); }
   }
 
   .fh-account-option {

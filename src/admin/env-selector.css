@@ -116,7 +116,7 @@
    *   </button>
    */
   .fh-env-pill {
-    --fh-tone: var(--_env-tone);
+    --fh-tone: var(--_env-tone); --fh-tone-fill: var(--_env-tone);
     gap: 0;
     /* Etched: a dashed border in the environment's colour, no fill; the dot stays solid. */
     border-style: var(--fh-card-border-style, dashed);
