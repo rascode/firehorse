@@ -30212,10 +30212,7 @@
         "fh-money__currency",
         "fh-input",
         "fh-value--amount-delta",
-        "fh-value--figure-lg",
         "fh-value--figure",
-        "fh-value--figure-md",
-        "fh-value--figure-sm",
         "fh-value--figure-delta",
         "fh-value--text",
         "fh-value--bar",
@@ -30414,7 +30411,7 @@
             "VAL-4.12",
             "VAL-4.13"
           ],
-          "markup": "<div class=\"fh-stack fh-stack--lg\">\n<div class=\"fh-cluster\">\n  <span class=\"fh-value fh-value--amount fh-value--tabular fh-value--mono\" data-fh=\"VAL-4.1\"><data value=\"4800.00\">$4,800.00</data></span>\n  <span class=\"fh-value fh-value--amount fh-value--tabular fh-value--mono\" data-mode=\"edit\" data-fh=\"VAL-4.1\"><span class=\"fh-value__sub\">$</span><input class=\"fh-value__input\" type=\"text\" value=\"4,800.00\" aria-label=\"Amount, US dollars\" inputmode=\"decimal\"></span>\n  <span class=\"fh-value fh-value--amount fh-value--tabular fh-value--mono fh-value--lg\" data-fh=\"VAL-4.1\"><data value=\"4800.00\">$4,800.00</data></span>\n  <span class=\"fh-value\" data-empty data-fh=\"VAL-4.1\"><span aria-hidden=\"true\">—</span><span class=\"fh-sr-only\">Empty</span></span>\n</div>\n<div class=\"fh-cluster\">\n  <span class=\"fh-value fh-value--amount-code fh-value--tabular fh-value--mono\" data-fh=\"VAL-4.2\"><data value=\"4800.00\">$4,800.00</data><abbr class=\"fh-value__sub\" title=\"US dollar\">USD</abbr></span>\n  <span class=\"fh-value fh-value--amount-code fh-value--tabular fh-value--mono\" data-mode=\"edit\" data-fh=\"VAL-4.2\"><span class=\"fh-value__sub\">$</span><input class=\"fh-value__input\" type=\"text\" value=\"4,800.00\" aria-label=\"Amount, US dollars\" inputmode=\"decimal\"><abbr class=\"fh-value__sub\" title=\"US dollar\">USD</abbr></span>\n  <span class=\"fh-value fh-value--amount-code fh-value--tabular fh-value--mono fh-value--lg\" data-fh=\"VAL-4.2\"><data value=\"4800.00\">$4,800.00</data><abbr class=\"fh-value__sub\" title=\"US dollar\">USD</abbr></span>\n</div>\n<div class=\"fh-cluster\">\n  <span class=\"fh-value fh-value--compact fh-value--tabular fh-value--mono\" data-fh=\"VAL-4.3\"><data value=\"1240000\" title=\"$1,240,000.00 USD\">$1.2M</data></span>\n  <span class=\"fh-value fh-value--compact fh-value--tabular fh-value--mono\" data-mode=\"edit\" data-fh=\"VAL-4.3\"><span class=\"fh-value__sub\">$</span><input class=\"fh-value__input\" type=\"text\" value=\"1,240,000.00\" aria-label=\"Amount, US dollars\" inputmode=\"decimal\"></span>\n  <span class=\"fh-value fh-value--compact fh-value--tabular fh-value--mono fh-value--lg\" data-fh=\"VAL-4.3\"><data value=\"1240000\" title=\"$1,240,000.00 USD\">$1.2M</data></span>\n</div>\n<div class=\"fh-cluster\">\n  <span class=\"fh-value fh-value--delta fh-value--tabular fh-value--mono\" data-fh=\"VAL-4.4\"><span class=\"fh-metric__delta\" data-trend=\"up\" aria-label=\"Up $1,250.00\">$1,250.00</span></span>\n  <span class=\"fh-value fh-value--delta fh-value--tabular fh-value--mono\" data-mode=\"edit\" title=\"Computed: the change stays read-only while editing\" data-fh=\"VAL-4.4\"><span class=\"fh-metric__delta\" data-trend=\"up\" aria-label=\"Up $1,250.00\">$1,250.00</span></span>\n  <span class=\"fh-value fh-value--delta fh-value--tabular fh-value--mono fh-value--lg\" data-fh=\"VAL-4.4\"><span class=\"fh-metric__delta\" data-trend=\"up\" aria-label=\"Up $1,250.00\">$1,250.00</span></span>\n</div>\n<div class=\"fh-cluster\">\n  <span class=\"fh-value fh-value--compact-delta fh-value--tabular fh-value--mono\" data-fh=\"VAL-4.5\"><data value=\"1240000\" title=\"$1,240,000.00 USD\">$1.2M</data><span class=\"fh-metric__delta\" data-trend=\"up\" aria-label=\"Up $1,250.00\">$1,250.00</span></span>\n  <span class=\"fh-value fh-value--compact-delta fh-value--tabular fh-value--mono\" data-mode=\"edit\" data-fh=\"VAL-4.5\"><span class=\"fh-value__sub\">$</span><input class=\"fh-value__input\" type=\"text\" value=\"1,240,000.00\" aria-label=\"Amount, US dollars\" inputmode=\"decimal\"><span class=\"fh-metric__delta\" data-trend=\"up\" aria-label=\"Up $1,250.00\">$1,250.00</span></span>\n  <span class=\"fh-value fh-value--compact-delta fh-value--tabular fh-value--mono fh-value--lg\" data-fh=\"VAL-4.5\"><data value=\"1240000\" title=\"$1,240,000.00 USD\">$1.2M</data><span class=\"fh-metric__delta\" data-trend=\"up\" aria-label=\"Up $1,250.00\">$1,250.00</span></span>\n</div>\n<div class=\"fh-stack\">\n  <div class=\"fh-value fh-value--money-input fh-value--field\" data-mode=\"read\" data-fh=\"VAL-4.6\"><div class=\"fh-field fh-money\" data-fh-money data-currency=\"USD\" data-fh=\"FLD-4.1\"><div class=\"fh-input-group\" data-fh=\"FLD\"><span class=\"fh-money__currency\">USD</span><input class=\"fh-input\" name=\"amount\" inputmode=\"decimal\" autocomplete=\"off\" placeholder=\"0.00\" value=\"4800\" aria-label=\"Amount\" readonly data-fh=\"FLD\"><input type=\"hidden\" data-fh-money-value></div></div></div>\n  <div class=\"fh-value fh-value--money-input fh-value--field\" data-mode=\"edit\" data-fh=\"VAL-4.6\"><div class=\"fh-field fh-money\" data-fh-money data-currency=\"USD\" data-fh=\"FLD-4.1\"><div class=\"fh-input-group\" data-fh=\"FLD\"><span class=\"fh-money__currency\">USD</span><input class=\"fh-input\" name=\"amount\" inputmode=\"decimal\" autocomplete=\"off\" placeholder=\"0.00\" value=\"4800\" aria-label=\"Amount\" data-fh=\"FLD\"><input type=\"hidden\" data-fh-money-value></div></div></div>\n  <div class=\"fh-value fh-value--money-input fh-value--field fh-value--lg\" data-mode=\"edit\" data-fh=\"VAL-4.6\"><div class=\"fh-field fh-money\" data-fh-money data-currency=\"USD\" data-fh=\"FLD-4.1\"><div class=\"fh-input-group\" data-fh=\"FLD\"><span class=\"fh-money__currency\">USD</span><input class=\"fh-input\" name=\"amount\" inputmode=\"decimal\" autocomplete=\"off\" placeholder=\"0.00\" value=\"4800\" aria-label=\"Amount\" data-fh=\"FLD\"><input type=\"hidden\" data-fh-money-value></div></div></div>\n</div>\n<div class=\"fh-cluster\">\n  <span class=\"fh-value fh-value--cube\" data-fh=\"VAL-4.7\"><b class=\"fh-cube\" data-tone=\"teal\" title=\"$48,200.00 USD\" data-fh=\"CUB\">$48.2K</b></span>\n  <span class=\"fh-value fh-value--cube\" data-fh=\"VAL-4.7\"><b class=\"fh-cube\" data-tone=\"violet\" title=\"$1,250,000.00 USD\" data-fh=\"CUB\">$1.3M</b></span>\n  <span class=\"fh-value fh-value--cube fh-value--lg\" data-fh=\"VAL-4.7\"><b class=\"fh-cube\" data-tone=\"teal\" title=\"$48,200.00 USD\" data-fh=\"CUB\">$48.2K</b></span>\n</div>\n<div class=\"fh-cluster\">\n  <span class=\"fh-value fh-value--amount-delta fh-value--tabular fh-value--mono\" data-fh=\"VAL-4.8\"><data value=\"38200\">$38,200.00</data><span class=\"fh-metric__delta\" data-trend=\"up\" aria-label=\"Up $1,250.00\">$1,250.00</span></span>\n  <span class=\"fh-value fh-value--amount-delta fh-value--tabular fh-value--mono fh-value--lg\" data-fh=\"VAL-4.8\"><data value=\"38200\">$38,200.00</data><span class=\"fh-metric__delta\" data-trend=\"up\" aria-label=\"Up $1,250.00\">$1,250.00</span></span>\n</div>\n<div class=\"fh-cluster\">\n  <span class=\"fh-value fh-value--figure-lg fh-value--figure fh-value--tabular\" data-fh=\"VAL-4.9\"><data value=\"38200\" title=\"$38,200.00 USD\">$38,200</data></span>\n  <span class=\"fh-value fh-value--figure-lg fh-value--figure fh-value--tabular fh-value--lg\" data-fh=\"VAL-4.9\"><data value=\"38200\" title=\"$38,200.00 USD\">$38,200</data></span>\n</div>\n<div class=\"fh-cluster\">\n  <span class=\"fh-value fh-value--figure-md fh-value--figure fh-value--tabular\" data-fh=\"VAL-4.10\"><data value=\"38200\" title=\"$38,200.00 USD\">$38,200</data></span>\n  <span class=\"fh-value fh-value--figure-md fh-value--figure fh-value--tabular fh-value--lg\" data-fh=\"VAL-4.10\"><data value=\"38200\" title=\"$38,200.00 USD\">$38,200</data></span>\n</div>\n<div class=\"fh-cluster\">\n  <span class=\"fh-value fh-value--figure fh-value--tabular\" data-fh=\"VAL-4.11\"><data value=\"1250.5\" title=\"$1,250.50 USD\">$1,250.50</data></span>\n  <span class=\"fh-value fh-value--figure fh-value--tabular fh-value--lg\" data-fh=\"VAL-4.11\"><data value=\"1250.5\" title=\"$1,250.50 USD\">$1,250.50</data></span>\n</div>\n<div class=\"fh-cluster\">\n  <span class=\"fh-value fh-value--figure-sm fh-value--figure fh-value--tabular\" data-fh=\"VAL-4.12\"><data value=\"38200\" title=\"$38,200.00 USD\">$38,200</data></span>\n  <span class=\"fh-value fh-value--figure-sm fh-value--figure fh-value--tabular fh-value--lg\" data-fh=\"VAL-4.12\"><data value=\"38200\" title=\"$38,200.00 USD\">$38,200</data></span>\n</div>\n<div class=\"fh-cluster\">\n  <span class=\"fh-value fh-value--figure-delta fh-value--figure fh-value--tabular\" data-fh=\"VAL-4.13\"><data value=\"38200\" title=\"$38,200.00 USD\">$38,200</data><span class=\"fh-metric__delta\" data-trend=\"up\" aria-label=\"Up $1,250\">$1,250</span></span>\n  <span class=\"fh-value fh-value--figure-delta fh-value--figure fh-value--tabular fh-value--lg\" data-fh=\"VAL-4.13\"><data value=\"38200\" title=\"$38,200.00 USD\">$38,200</data><span class=\"fh-metric__delta\" data-trend=\"up\" aria-label=\"Up $1,250\">$1,250</span></span>\n</div>\n</div>",
+          "markup": "<div class=\"fh-stack fh-stack--lg\">\n<div class=\"fh-cluster\">\n  <span class=\"fh-value fh-value--amount fh-value--tabular fh-value--mono\" data-fh=\"VAL-4.1\"><data value=\"4800.00\">$4,800.00</data></span>\n  <span class=\"fh-value fh-value--amount fh-value--tabular fh-value--mono\" data-mode=\"edit\" data-fh=\"VAL-4.1\"><span class=\"fh-value__sub\">$</span><input class=\"fh-value__input\" type=\"text\" value=\"4,800.00\" aria-label=\"Amount, US dollars\" inputmode=\"decimal\"></span>\n  <span class=\"fh-value fh-value--amount fh-value--tabular fh-value--mono fh-value--lg\" data-fh=\"VAL-4.1\"><data value=\"4800.00\">$4,800.00</data></span>\n  <span class=\"fh-value\" data-empty data-fh=\"VAL-4.1\"><span aria-hidden=\"true\">—</span><span class=\"fh-sr-only\">Empty</span></span>\n</div>\n<div class=\"fh-cluster\">\n  <span class=\"fh-value fh-value--amount-code fh-value--tabular fh-value--mono\" data-fh=\"VAL-4.2\"><data value=\"4800.00\">$4,800.00</data><abbr class=\"fh-value__sub\" title=\"US dollar\">USD</abbr></span>\n  <span class=\"fh-value fh-value--amount-code fh-value--tabular fh-value--mono\" data-mode=\"edit\" data-fh=\"VAL-4.2\"><span class=\"fh-value__sub\">$</span><input class=\"fh-value__input\" type=\"text\" value=\"4,800.00\" aria-label=\"Amount, US dollars\" inputmode=\"decimal\"><abbr class=\"fh-value__sub\" title=\"US dollar\">USD</abbr></span>\n  <span class=\"fh-value fh-value--amount-code fh-value--tabular fh-value--mono fh-value--lg\" data-fh=\"VAL-4.2\"><data value=\"4800.00\">$4,800.00</data><abbr class=\"fh-value__sub\" title=\"US dollar\">USD</abbr></span>\n</div>\n<div class=\"fh-cluster\">\n  <span class=\"fh-value fh-value--compact fh-value--tabular fh-value--mono\" data-fh=\"VAL-4.3\"><data value=\"1240000\" title=\"$1,240,000.00 USD\">$1.2M</data></span>\n  <span class=\"fh-value fh-value--compact fh-value--tabular fh-value--mono\" data-mode=\"edit\" data-fh=\"VAL-4.3\"><span class=\"fh-value__sub\">$</span><input class=\"fh-value__input\" type=\"text\" value=\"1,240,000.00\" aria-label=\"Amount, US dollars\" inputmode=\"decimal\"></span>\n  <span class=\"fh-value fh-value--compact fh-value--tabular fh-value--mono fh-value--lg\" data-fh=\"VAL-4.3\"><data value=\"1240000\" title=\"$1,240,000.00 USD\">$1.2M</data></span>\n</div>\n<div class=\"fh-cluster\">\n  <span class=\"fh-value fh-value--delta fh-value--tabular fh-value--mono\" data-fh=\"VAL-4.4\"><span class=\"fh-metric__delta\" data-trend=\"up\" aria-label=\"Up $1,250.00\">$1,250.00</span></span>\n  <span class=\"fh-value fh-value--delta fh-value--tabular fh-value--mono\" data-mode=\"edit\" title=\"Computed: the change stays read-only while editing\" data-fh=\"VAL-4.4\"><span class=\"fh-metric__delta\" data-trend=\"up\" aria-label=\"Up $1,250.00\">$1,250.00</span></span>\n  <span class=\"fh-value fh-value--delta fh-value--tabular fh-value--mono fh-value--lg\" data-fh=\"VAL-4.4\"><span class=\"fh-metric__delta\" data-trend=\"up\" aria-label=\"Up $1,250.00\">$1,250.00</span></span>\n</div>\n<div class=\"fh-cluster\">\n  <span class=\"fh-value fh-value--compact-delta fh-value--tabular fh-value--mono\" data-fh=\"VAL-4.5\"><data value=\"1240000\" title=\"$1,240,000.00 USD\">$1.2M</data><span class=\"fh-metric__delta\" data-trend=\"up\" aria-label=\"Up $1,250.00\">$1,250.00</span></span>\n  <span class=\"fh-value fh-value--compact-delta fh-value--tabular fh-value--mono\" data-mode=\"edit\" data-fh=\"VAL-4.5\"><span class=\"fh-value__sub\">$</span><input class=\"fh-value__input\" type=\"text\" value=\"1,240,000.00\" aria-label=\"Amount, US dollars\" inputmode=\"decimal\"><span class=\"fh-metric__delta\" data-trend=\"up\" aria-label=\"Up $1,250.00\">$1,250.00</span></span>\n  <span class=\"fh-value fh-value--compact-delta fh-value--tabular fh-value--mono fh-value--lg\" data-fh=\"VAL-4.5\"><data value=\"1240000\" title=\"$1,240,000.00 USD\">$1.2M</data><span class=\"fh-metric__delta\" data-trend=\"up\" aria-label=\"Up $1,250.00\">$1,250.00</span></span>\n</div>\n<div class=\"fh-stack\">\n  <div class=\"fh-value fh-value--money-input fh-value--field\" data-mode=\"read\" data-fh=\"VAL-4.6\"><div class=\"fh-field fh-money\" data-fh-money data-currency=\"USD\" data-fh=\"FLD-4.1\"><div class=\"fh-input-group\" data-fh=\"FLD\"><span class=\"fh-money__currency\">USD</span><input class=\"fh-input\" name=\"amount\" inputmode=\"decimal\" autocomplete=\"off\" placeholder=\"0.00\" value=\"4800\" aria-label=\"Amount\" readonly data-fh=\"FLD\"><input type=\"hidden\" data-fh-money-value></div></div></div>\n  <div class=\"fh-value fh-value--money-input fh-value--field\" data-mode=\"edit\" data-fh=\"VAL-4.6\"><div class=\"fh-field fh-money\" data-fh-money data-currency=\"USD\" data-fh=\"FLD-4.1\"><div class=\"fh-input-group\" data-fh=\"FLD\"><span class=\"fh-money__currency\">USD</span><input class=\"fh-input\" name=\"amount\" inputmode=\"decimal\" autocomplete=\"off\" placeholder=\"0.00\" value=\"4800\" aria-label=\"Amount\" data-fh=\"FLD\"><input type=\"hidden\" data-fh-money-value></div></div></div>\n  <div class=\"fh-value fh-value--money-input fh-value--field fh-value--lg\" data-mode=\"edit\" data-fh=\"VAL-4.6\"><div class=\"fh-field fh-money\" data-fh-money data-currency=\"USD\" data-fh=\"FLD-4.1\"><div class=\"fh-input-group\" data-fh=\"FLD\"><span class=\"fh-money__currency\">USD</span><input class=\"fh-input\" name=\"amount\" inputmode=\"decimal\" autocomplete=\"off\" placeholder=\"0.00\" value=\"4800\" aria-label=\"Amount\" data-fh=\"FLD\"><input type=\"hidden\" data-fh-money-value></div></div></div>\n</div>\n<div class=\"fh-cluster\">\n  <span class=\"fh-value fh-value--cube\" data-fh=\"VAL-4.7\"><b class=\"fh-cube\" data-tone=\"teal\" title=\"$48,200.00 USD\" data-fh=\"CUB\">$48.2K</b></span>\n  <span class=\"fh-value fh-value--cube\" data-fh=\"VAL-4.7\"><b class=\"fh-cube\" data-tone=\"violet\" title=\"$1,250,000.00 USD\" data-fh=\"CUB\">$1.3M</b></span>\n  <span class=\"fh-value fh-value--cube fh-value--lg\" data-fh=\"VAL-4.7\"><b class=\"fh-cube\" data-tone=\"teal\" title=\"$48,200.00 USD\" data-fh=\"CUB\">$48.2K</b></span>\n</div>\n<div class=\"fh-cluster\">\n  <span class=\"fh-value fh-value--amount-delta fh-value--tabular fh-value--mono\" data-fh=\"VAL-4.8\"><data value=\"38200\">$38,200.00</data><span class=\"fh-metric__delta\" data-trend=\"up\" aria-label=\"Up $1,250.00\">$1,250.00</span></span>\n  <span class=\"fh-value fh-value--amount-delta fh-value--tabular fh-value--mono fh-value--lg\" data-fh=\"VAL-4.8\"><data value=\"38200\">$38,200.00</data><span class=\"fh-metric__delta\" data-trend=\"up\" aria-label=\"Up $1,250.00\">$1,250.00</span></span>\n</div>\n<div class=\"fh-cluster\">\n  <span class=\"fh-value fh-value--figure fh-value--tabular\" data-fh-size=\"sm\" data-fh=\"VAL-4.9\"><data value=\"38200\" title=\"$38,200.00 USD\">$38,200</data></span>\n  <span class=\"fh-value fh-value--figure fh-value--tabular fh-value--lg\" data-fh-size=\"sm\" data-fh=\"VAL-4.9\"><data value=\"38200\" title=\"$38,200.00 USD\">$38,200</data></span>\n</div>\n<div class=\"fh-cluster\">\n  <span class=\"fh-value fh-value--figure fh-value--tabular\" data-fh-size=\"xs\" data-fh=\"VAL-4.10\"><data value=\"38200\" title=\"$38,200.00 USD\">$38,200</data></span>\n  <span class=\"fh-value fh-value--figure fh-value--tabular fh-value--lg\" data-fh-size=\"xs\" data-fh=\"VAL-4.10\"><data value=\"38200\" title=\"$38,200.00 USD\">$38,200</data></span>\n</div>\n<div class=\"fh-cluster\">\n  <span class=\"fh-value fh-value--figure fh-value--tabular\" data-fh=\"VAL-4.11\"><data value=\"1250.5\" title=\"$1,250.50 USD\">$1,250.50</data></span>\n  <span class=\"fh-value fh-value--figure fh-value--tabular fh-value--lg\" data-fh=\"VAL-4.11\"><data value=\"1250.5\" title=\"$1,250.50 USD\">$1,250.50</data></span>\n</div>\n<div class=\"fh-cluster\">\n  <span class=\"fh-value fh-value--figure fh-value--tabular\" data-fh=\"VAL-4.12\"><data value=\"38200\" title=\"$38,200.00 USD\">$38,200</data></span>\n  <span class=\"fh-value fh-value--figure fh-value--tabular fh-value--lg\" data-fh=\"VAL-4.12\"><data value=\"38200\" title=\"$38,200.00 USD\">$38,200</data></span>\n</div>\n<div class=\"fh-cluster\">\n  <span class=\"fh-value fh-value--figure-delta fh-value--figure fh-value--tabular\" data-fh=\"VAL-4.13\"><data value=\"38200\" title=\"$38,200.00 USD\">$38,200</data><span class=\"fh-metric__delta\" data-trend=\"up\" aria-label=\"Up $1,250\">$1,250</span></span>\n  <span class=\"fh-value fh-value--figure-delta fh-value--figure fh-value--tabular fh-value--lg\" data-fh=\"VAL-4.13\"><data value=\"38200\" title=\"$38,200.00 USD\">$38,200</data><span class=\"fh-metric__delta\" data-trend=\"up\" aria-label=\"Up $1,250\">$1,250</span></span>\n</div>\n</div>",
           "markupFrom": "group",
           "anchor": "c-values-money",
           "demo": true
@@ -30454,7 +30451,7 @@
             "VAL-6.11",
             "VAL-6.12"
           ],
-          "markup": "<div class=\"fh-stack fh-stack--lg\">\n<div class=\"fh-cluster\">\n  <span class=\"fh-value fh-value--plain fh-value--tabular\" data-fh=\"VAL-6.1\">1,284</span>\n  <span class=\"fh-value fh-value--plain fh-value--tabular\" data-mode=\"edit\" data-fh=\"VAL-6.1\"><input class=\"fh-value__input\" type=\"number\" value=\"1284\" aria-label=\"Count\"></span>\n  <span class=\"fh-value fh-value--plain fh-value--tabular fh-value--lg\" data-fh=\"VAL-6.1\">1,284</span>\n  <span class=\"fh-value\" data-empty data-fh=\"VAL-6.1\"><span aria-hidden=\"true\">—</span><span class=\"fh-sr-only\">Empty</span></span>\n</div>\n<div class=\"fh-cluster\">\n  <span class=\"fh-value fh-value--unit fh-value--tabular\" data-fh=\"VAL-6.2\">12<span class=\"fh-value__sub\">min</span></span>\n  <span class=\"fh-value fh-value--unit fh-value--tabular\" data-mode=\"edit\" data-fh=\"VAL-6.2\"><input class=\"fh-value__input\" type=\"number\" value=\"12\" aria-label=\"Duration, minutes\" min=\"0\"><span class=\"fh-value__sub\">min</span></span>\n  <span class=\"fh-value fh-value--unit fh-value--tabular fh-value--lg\" data-fh=\"VAL-6.2\">12<span class=\"fh-value__sub\">min</span></span>\n</div>\n<div class=\"fh-cluster\">\n  <span class=\"fh-value fh-value--delta fh-value--tabular\" data-fh=\"VAL-6.3\"><span class=\"fh-metric__delta\" data-trend=\"down\" data-good=\"down\" aria-label=\"Down 3, down is good\">3</span></span>\n  <span class=\"fh-value fh-value--delta fh-value--tabular\" data-mode=\"edit\" title=\"Computed: the change stays read-only while editing\" data-fh=\"VAL-6.3\"><span class=\"fh-metric__delta\" data-trend=\"down\" data-good=\"down\" aria-label=\"Down 3, down is good\">3</span></span>\n  <span class=\"fh-value fh-value--delta fh-value--tabular fh-value--lg\" data-fh=\"VAL-6.3\"><span class=\"fh-metric__delta\" data-trend=\"down\" data-good=\"down\" aria-label=\"Down 3, down is good\">3</span></span>\n</div>\n<div class=\"fh-cluster\">\n  <span class=\"fh-value fh-value--plain-delta fh-value--tabular\" data-fh=\"VAL-6.4\">42<span class=\"fh-metric__delta\" data-trend=\"up\" aria-label=\"Up 8\">8</span></span>\n  <span class=\"fh-value fh-value--plain-delta fh-value--tabular\" data-mode=\"edit\" data-fh=\"VAL-6.4\"><input class=\"fh-value__input\" type=\"number\" value=\"42\" aria-label=\"Open relays\"><span class=\"fh-metric__delta\" data-trend=\"up\" aria-label=\"Up 8\">8</span></span>\n  <span class=\"fh-value fh-value--plain-delta fh-value--tabular fh-value--lg\" data-fh=\"VAL-6.4\">42<span class=\"fh-metric__delta\" data-trend=\"up\" aria-label=\"Up 8\">8</span></span>\n</div>\n<div class=\"fh-cluster\">\n  <span class=\"fh-value fh-value--sparkline fh-value--tabular\" data-tone=\"teal\" data-fh=\"VAL-6.5\"><svg class=\"fh-sparkline\" viewBox=\"0 0 120 32\" preserveAspectRatio=\"none\" aria-hidden=\"true\" data-fh=\"MET-4.1\"><path d=\"M0.0 30.0 L10.9 25.3 L21.8 27.7 L32.7 20.7 L43.6 23.0 L54.5 16.0 L65.5 18.3 L76.4 11.3 L87.3 12.5 L98.2 6.7 L109.1 9.0 L120.0 2.0 L120 32 L0 32Z\" fill=\"currentColor\" opacity=\".12\"></path><path d=\"M0.0 30.0 L10.9 25.3 L21.8 27.7 L32.7 20.7 L43.6 23.0 L54.5 16.0 L65.5 18.3 L76.4 11.3 L87.3 12.5 L98.2 6.7 L109.1 9.0 L120.0 2.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\" vector-effect=\"non-scaling-stroke\"></path></svg><b>42</b></span>\n  <span class=\"fh-value fh-value--sparkline fh-value--tabular\" data-mode=\"edit\" data-tone=\"teal\" title=\"A series is computed: it stays read-only while editing\" data-fh=\"VAL-6.5\"><svg class=\"fh-sparkline\" viewBox=\"0 0 120 32\" preserveAspectRatio=\"none\" aria-hidden=\"true\" data-fh=\"MET-4.1\"><path d=\"M0.0 30.0 L10.9 25.3 L21.8 27.7 L32.7 20.7 L43.6 23.0 L54.5 16.0 L65.5 18.3 L76.4 11.3 L87.3 12.5 L98.2 6.7 L109.1 9.0 L120.0 2.0 L120 32 L0 32Z\" fill=\"currentColor\" opacity=\".12\"></path><path d=\"M0.0 30.0 L10.9 25.3 L21.8 27.7 L32.7 20.7 L43.6 23.0 L54.5 16.0 L65.5 18.3 L76.4 11.3 L87.3 12.5 L98.2 6.7 L109.1 9.0 L120.0 2.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\" vector-effect=\"non-scaling-stroke\"></path></svg><b>42</b></span>\n  <span class=\"fh-value fh-value--sparkline fh-value--tabular fh-value--lg\" data-tone=\"teal\" data-fh=\"VAL-6.5\"><svg class=\"fh-sparkline\" viewBox=\"0 0 120 32\" preserveAspectRatio=\"none\" aria-hidden=\"true\" data-fh=\"MET-4.1\"><path d=\"M0.0 30.0 L10.9 25.3 L21.8 27.7 L32.7 20.7 L43.6 23.0 L54.5 16.0 L65.5 18.3 L76.4 11.3 L87.3 12.5 L98.2 6.7 L109.1 9.0 L120.0 2.0 L120 32 L0 32Z\" fill=\"currentColor\" opacity=\".12\"></path><path d=\"M0.0 30.0 L10.9 25.3 L21.8 27.7 L32.7 20.7 L43.6 23.0 L54.5 16.0 L65.5 18.3 L76.4 11.3 L87.3 12.5 L98.2 6.7 L109.1 9.0 L120.0 2.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\" vector-effect=\"non-scaling-stroke\"></path></svg><b>42</b></span>\n</div>\n<div class=\"fh-stack\">\n  <div class=\"fh-value fh-value--number-input fh-value--field\" data-mode=\"read\" data-fh=\"VAL-6.6\"><div class=\"fh-input-group\" data-fh=\"FLD\"><input class=\"fh-input\" type=\"number\" min=\"0\" value=\"12\" aria-label=\"Duration, minutes\" readonly data-fh=\"FLD\"><span>min</span></div></div>\n  <div class=\"fh-value fh-value--number-input fh-value--field\" data-mode=\"edit\" data-fh=\"VAL-6.6\"><div class=\"fh-input-group\" data-fh=\"FLD\"><input class=\"fh-input\" type=\"number\" min=\"0\" value=\"12\" aria-label=\"Duration, minutes\" data-fh=\"FLD\"><span>min</span></div></div>\n  <div class=\"fh-value fh-value--number-input fh-value--field fh-value--lg\" data-mode=\"edit\" data-fh=\"VAL-6.6\"><div class=\"fh-input-group\" data-fh=\"FLD\"><input class=\"fh-input\" type=\"number\" min=\"0\" value=\"12\" aria-label=\"Duration, minutes\" data-fh=\"FLD\"><span>min</span></div></div>\n</div>\n<div class=\"fh-cluster\">\n  <span class=\"fh-value fh-value--cube\" data-fh=\"VAL-6.7\"><b class=\"fh-cube\" data-tone=\"sky\" data-fh=\"CUB\">1,250</b></span>\n  <span class=\"fh-value fh-value--cube\" data-fh=\"VAL-6.7\"><b class=\"fh-cube\" data-tone=\"lime\" data-fh=\"CUB\">42</b></span>\n  <span class=\"fh-value fh-value--cube fh-value--lg\" data-fh=\"VAL-6.7\"><b class=\"fh-cube\" data-tone=\"sky\" data-fh=\"CUB\">1,250</b></span>\n</div>\n<div class=\"fh-cluster\">\n  <span class=\"fh-value fh-value--figure-lg fh-value--figure fh-value--tabular\" data-fh=\"VAL-6.8\"><data value=\"1284\">1,284</data></span>\n  <span class=\"fh-value fh-value--figure-lg fh-value--figure fh-value--tabular fh-value--lg\" data-fh=\"VAL-6.8\"><data value=\"1284\">1,284</data></span>\n</div>\n<div class=\"fh-cluster\">\n  <span class=\"fh-value fh-value--figure-md fh-value--figure fh-value--tabular\" data-fh=\"VAL-6.9\"><data value=\"1284\">1,284</data></span>\n  <span class=\"fh-value fh-value--figure-md fh-value--figure fh-value--tabular fh-value--lg\" data-fh=\"VAL-6.9\"><data value=\"1284\">1,284</data></span>\n</div>\n<div class=\"fh-cluster\">\n  <span class=\"fh-value fh-value--figure fh-value--tabular\" data-fh=\"VAL-6.10\"><data value=\"1284\">1,284</data></span>\n  <span class=\"fh-value fh-value--figure fh-value--tabular fh-value--lg\" data-fh=\"VAL-6.10\"><data value=\"1284\">1,284</data></span>\n</div>\n<div class=\"fh-cluster\">\n  <span class=\"fh-value fh-value--figure-sm fh-value--figure fh-value--tabular\" data-fh=\"VAL-6.11\"><data value=\"1284\">1,284</data></span>\n  <span class=\"fh-value fh-value--figure-sm fh-value--figure fh-value--tabular fh-value--lg\" data-fh=\"VAL-6.11\"><data value=\"1284\">1,284</data></span>\n</div>\n<div class=\"fh-cluster\">\n  <span class=\"fh-value fh-value--figure-delta fh-value--figure fh-value--tabular\" data-fh=\"VAL-6.12\"><data value=\"1284\">1,284</data><span class=\"fh-metric__delta\" data-trend=\"up\" aria-label=\"Up 94\">94</span></span>\n  <span class=\"fh-value fh-value--figure-delta fh-value--figure fh-value--tabular fh-value--lg\" data-fh=\"VAL-6.12\"><data value=\"1284\">1,284</data><span class=\"fh-metric__delta\" data-trend=\"up\" aria-label=\"Up 94\">94</span></span>\n</div>\n</div>",
+          "markup": "<div class=\"fh-stack fh-stack--lg\">\n<div class=\"fh-cluster\">\n  <span class=\"fh-value fh-value--plain fh-value--tabular\" data-fh=\"VAL-6.1\">1,284</span>\n  <span class=\"fh-value fh-value--plain fh-value--tabular\" data-mode=\"edit\" data-fh=\"VAL-6.1\"><input class=\"fh-value__input\" type=\"number\" value=\"1284\" aria-label=\"Count\"></span>\n  <span class=\"fh-value fh-value--plain fh-value--tabular fh-value--lg\" data-fh=\"VAL-6.1\">1,284</span>\n  <span class=\"fh-value\" data-empty data-fh=\"VAL-6.1\"><span aria-hidden=\"true\">—</span><span class=\"fh-sr-only\">Empty</span></span>\n</div>\n<div class=\"fh-cluster\">\n  <span class=\"fh-value fh-value--unit fh-value--tabular\" data-fh=\"VAL-6.2\">12<span class=\"fh-value__sub\">min</span></span>\n  <span class=\"fh-value fh-value--unit fh-value--tabular\" data-mode=\"edit\" data-fh=\"VAL-6.2\"><input class=\"fh-value__input\" type=\"number\" value=\"12\" aria-label=\"Duration, minutes\" min=\"0\"><span class=\"fh-value__sub\">min</span></span>\n  <span class=\"fh-value fh-value--unit fh-value--tabular fh-value--lg\" data-fh=\"VAL-6.2\">12<span class=\"fh-value__sub\">min</span></span>\n</div>\n<div class=\"fh-cluster\">\n  <span class=\"fh-value fh-value--delta fh-value--tabular\" data-fh=\"VAL-6.3\"><span class=\"fh-metric__delta\" data-trend=\"down\" data-good=\"down\" aria-label=\"Down 3, down is good\">3</span></span>\n  <span class=\"fh-value fh-value--delta fh-value--tabular\" data-mode=\"edit\" title=\"Computed: the change stays read-only while editing\" data-fh=\"VAL-6.3\"><span class=\"fh-metric__delta\" data-trend=\"down\" data-good=\"down\" aria-label=\"Down 3, down is good\">3</span></span>\n  <span class=\"fh-value fh-value--delta fh-value--tabular fh-value--lg\" data-fh=\"VAL-6.3\"><span class=\"fh-metric__delta\" data-trend=\"down\" data-good=\"down\" aria-label=\"Down 3, down is good\">3</span></span>\n</div>\n<div class=\"fh-cluster\">\n  <span class=\"fh-value fh-value--plain-delta fh-value--tabular\" data-fh=\"VAL-6.4\">42<span class=\"fh-metric__delta\" data-trend=\"up\" aria-label=\"Up 8\">8</span></span>\n  <span class=\"fh-value fh-value--plain-delta fh-value--tabular\" data-mode=\"edit\" data-fh=\"VAL-6.4\"><input class=\"fh-value__input\" type=\"number\" value=\"42\" aria-label=\"Open relays\"><span class=\"fh-metric__delta\" data-trend=\"up\" aria-label=\"Up 8\">8</span></span>\n  <span class=\"fh-value fh-value--plain-delta fh-value--tabular fh-value--lg\" data-fh=\"VAL-6.4\">42<span class=\"fh-metric__delta\" data-trend=\"up\" aria-label=\"Up 8\">8</span></span>\n</div>\n<div class=\"fh-cluster\">\n  <span class=\"fh-value fh-value--sparkline fh-value--tabular\" data-tone=\"teal\" data-fh=\"VAL-6.5\"><svg class=\"fh-sparkline\" viewBox=\"0 0 120 32\" preserveAspectRatio=\"none\" aria-hidden=\"true\" data-fh=\"MET-4.1\"><path d=\"M0.0 30.0 L10.9 25.3 L21.8 27.7 L32.7 20.7 L43.6 23.0 L54.5 16.0 L65.5 18.3 L76.4 11.3 L87.3 12.5 L98.2 6.7 L109.1 9.0 L120.0 2.0 L120 32 L0 32Z\" fill=\"currentColor\" opacity=\".12\"></path><path d=\"M0.0 30.0 L10.9 25.3 L21.8 27.7 L32.7 20.7 L43.6 23.0 L54.5 16.0 L65.5 18.3 L76.4 11.3 L87.3 12.5 L98.2 6.7 L109.1 9.0 L120.0 2.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\" vector-effect=\"non-scaling-stroke\"></path></svg><b>42</b></span>\n  <span class=\"fh-value fh-value--sparkline fh-value--tabular\" data-mode=\"edit\" data-tone=\"teal\" title=\"A series is computed: it stays read-only while editing\" data-fh=\"VAL-6.5\"><svg class=\"fh-sparkline\" viewBox=\"0 0 120 32\" preserveAspectRatio=\"none\" aria-hidden=\"true\" data-fh=\"MET-4.1\"><path d=\"M0.0 30.0 L10.9 25.3 L21.8 27.7 L32.7 20.7 L43.6 23.0 L54.5 16.0 L65.5 18.3 L76.4 11.3 L87.3 12.5 L98.2 6.7 L109.1 9.0 L120.0 2.0 L120 32 L0 32Z\" fill=\"currentColor\" opacity=\".12\"></path><path d=\"M0.0 30.0 L10.9 25.3 L21.8 27.7 L32.7 20.7 L43.6 23.0 L54.5 16.0 L65.5 18.3 L76.4 11.3 L87.3 12.5 L98.2 6.7 L109.1 9.0 L120.0 2.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\" vector-effect=\"non-scaling-stroke\"></path></svg><b>42</b></span>\n  <span class=\"fh-value fh-value--sparkline fh-value--tabular fh-value--lg\" data-tone=\"teal\" data-fh=\"VAL-6.5\"><svg class=\"fh-sparkline\" viewBox=\"0 0 120 32\" preserveAspectRatio=\"none\" aria-hidden=\"true\" data-fh=\"MET-4.1\"><path d=\"M0.0 30.0 L10.9 25.3 L21.8 27.7 L32.7 20.7 L43.6 23.0 L54.5 16.0 L65.5 18.3 L76.4 11.3 L87.3 12.5 L98.2 6.7 L109.1 9.0 L120.0 2.0 L120 32 L0 32Z\" fill=\"currentColor\" opacity=\".12\"></path><path d=\"M0.0 30.0 L10.9 25.3 L21.8 27.7 L32.7 20.7 L43.6 23.0 L54.5 16.0 L65.5 18.3 L76.4 11.3 L87.3 12.5 L98.2 6.7 L109.1 9.0 L120.0 2.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\" vector-effect=\"non-scaling-stroke\"></path></svg><b>42</b></span>\n</div>\n<div class=\"fh-stack\">\n  <div class=\"fh-value fh-value--number-input fh-value--field\" data-mode=\"read\" data-fh=\"VAL-6.6\"><div class=\"fh-input-group\" data-fh=\"FLD\"><input class=\"fh-input\" type=\"number\" min=\"0\" value=\"12\" aria-label=\"Duration, minutes\" readonly data-fh=\"FLD\"><span>min</span></div></div>\n  <div class=\"fh-value fh-value--number-input fh-value--field\" data-mode=\"edit\" data-fh=\"VAL-6.6\"><div class=\"fh-input-group\" data-fh=\"FLD\"><input class=\"fh-input\" type=\"number\" min=\"0\" value=\"12\" aria-label=\"Duration, minutes\" data-fh=\"FLD\"><span>min</span></div></div>\n  <div class=\"fh-value fh-value--number-input fh-value--field fh-value--lg\" data-mode=\"edit\" data-fh=\"VAL-6.6\"><div class=\"fh-input-group\" data-fh=\"FLD\"><input class=\"fh-input\" type=\"number\" min=\"0\" value=\"12\" aria-label=\"Duration, minutes\" data-fh=\"FLD\"><span>min</span></div></div>\n</div>\n<div class=\"fh-cluster\">\n  <span class=\"fh-value fh-value--cube\" data-fh=\"VAL-6.7\"><b class=\"fh-cube\" data-tone=\"sky\" data-fh=\"CUB\">1,250</b></span>\n  <span class=\"fh-value fh-value--cube\" data-fh=\"VAL-6.7\"><b class=\"fh-cube\" data-tone=\"lime\" data-fh=\"CUB\">42</b></span>\n  <span class=\"fh-value fh-value--cube fh-value--lg\" data-fh=\"VAL-6.7\"><b class=\"fh-cube\" data-tone=\"sky\" data-fh=\"CUB\">1,250</b></span>\n</div>\n<div class=\"fh-cluster\">\n  <span class=\"fh-value fh-value--figure fh-value--tabular\" data-fh-size=\"sm\" data-fh=\"VAL-6.8\"><data value=\"1284\">1,284</data></span>\n  <span class=\"fh-value fh-value--figure fh-value--tabular fh-value--lg\" data-fh-size=\"sm\" data-fh=\"VAL-6.8\"><data value=\"1284\">1,284</data></span>\n</div>\n<div class=\"fh-cluster\">\n  <span class=\"fh-value fh-value--figure fh-value--tabular\" data-fh-size=\"xs\" data-fh=\"VAL-6.9\"><data value=\"1284\">1,284</data></span>\n  <span class=\"fh-value fh-value--figure fh-value--tabular fh-value--lg\" data-fh-size=\"xs\" data-fh=\"VAL-6.9\"><data value=\"1284\">1,284</data></span>\n</div>\n<div class=\"fh-cluster\">\n  <span class=\"fh-value fh-value--figure fh-value--tabular\" data-fh=\"VAL-6.10\"><data value=\"1284\">1,284</data></span>\n  <span class=\"fh-value fh-value--figure fh-value--tabular fh-value--lg\" data-fh=\"VAL-6.10\"><data value=\"1284\">1,284</data></span>\n</div>\n<div class=\"fh-cluster\">\n  <span class=\"fh-value fh-value--figure fh-value--tabular\" data-fh=\"VAL-6.11\"><data value=\"1284\">1,284</data></span>\n  <span class=\"fh-value fh-value--figure fh-value--tabular fh-value--lg\" data-fh=\"VAL-6.11\"><data value=\"1284\">1,284</data></span>\n</div>\n<div class=\"fh-cluster\">\n  <span class=\"fh-value fh-value--figure-delta fh-value--figure fh-value--tabular\" data-fh=\"VAL-6.12\"><data value=\"1284\">1,284</data><span class=\"fh-metric__delta\" data-trend=\"up\" aria-label=\"Up 94\">94</span></span>\n  <span class=\"fh-value fh-value--figure-delta fh-value--figure fh-value--tabular fh-value--lg\" data-fh=\"VAL-6.12\"><data value=\"1284\">1,284</data><span class=\"fh-metric__delta\" data-trend=\"up\" aria-label=\"Up 94\">94</span></span>\n</div>\n</div>",
           "markupFrom": "group",
           "anchor": "c-values-number",
           "demo": true
@@ -31250,13 +31247,12 @@
           "classes": [
             "fh-cluster",
             "fh-value",
-            "fh-value--figure-lg",
             "fh-value--figure",
             "fh-value--tabular",
             "fh-value--lg"
           ],
           "config": {},
-          "markup": "<div class=\"fh-cluster\">\n  <span class=\"fh-value fh-value--figure-lg fh-value--figure fh-value--tabular\" data-fh=\"VAL-4.9\"><data value=\"38200\" title=\"$38,200.00 USD\">$38,200</data></span>\n  <span class=\"fh-value fh-value--figure-lg fh-value--figure fh-value--tabular fh-value--lg\" data-fh=\"VAL-4.9\"><data value=\"38200\" title=\"$38,200.00 USD\">$38,200</data></span>\n</div>",
+          "markup": "<div class=\"fh-cluster\">\n  <span class=\"fh-value fh-value--figure fh-value--tabular\" data-fh-size=\"sm\" data-fh=\"VAL-4.9\"><data value=\"38200\" title=\"$38,200.00 USD\">$38,200</data></span>\n  <span class=\"fh-value fh-value--figure fh-value--tabular fh-value--lg\" data-fh-size=\"sm\" data-fh=\"VAL-4.9\"><data value=\"38200\" title=\"$38,200.00 USD\">$38,200</data></span>\n</div>",
           "status": "hold",
           "tier": "free"
         },
@@ -31267,13 +31263,12 @@
           "classes": [
             "fh-cluster",
             "fh-value",
-            "fh-value--figure-md",
             "fh-value--figure",
             "fh-value--tabular",
             "fh-value--lg"
           ],
           "config": {},
-          "markup": "<div class=\"fh-cluster\">\n  <span class=\"fh-value fh-value--figure-md fh-value--figure fh-value--tabular\" data-fh=\"VAL-4.10\"><data value=\"38200\" title=\"$38,200.00 USD\">$38,200</data></span>\n  <span class=\"fh-value fh-value--figure-md fh-value--figure fh-value--tabular fh-value--lg\" data-fh=\"VAL-4.10\"><data value=\"38200\" title=\"$38,200.00 USD\">$38,200</data></span>\n</div>",
+          "markup": "<div class=\"fh-cluster\">\n  <span class=\"fh-value fh-value--figure fh-value--tabular\" data-fh-size=\"xs\" data-fh=\"VAL-4.10\"><data value=\"38200\" title=\"$38,200.00 USD\">$38,200</data></span>\n  <span class=\"fh-value fh-value--figure fh-value--tabular fh-value--lg\" data-fh-size=\"xs\" data-fh=\"VAL-4.10\"><data value=\"38200\" title=\"$38,200.00 USD\">$38,200</data></span>\n</div>",
           "status": "hold",
           "tier": "free"
         },
@@ -31300,13 +31295,12 @@
           "classes": [
             "fh-cluster",
             "fh-value",
-            "fh-value--figure-sm",
             "fh-value--figure",
             "fh-value--tabular",
             "fh-value--lg"
           ],
           "config": {},
-          "markup": "<div class=\"fh-cluster\">\n  <span class=\"fh-value fh-value--figure-sm fh-value--figure fh-value--tabular\" data-fh=\"VAL-4.12\"><data value=\"38200\" title=\"$38,200.00 USD\">$38,200</data></span>\n  <span class=\"fh-value fh-value--figure-sm fh-value--figure fh-value--tabular fh-value--lg\" data-fh=\"VAL-4.12\"><data value=\"38200\" title=\"$38,200.00 USD\">$38,200</data></span>\n</div>",
+          "markup": "<div class=\"fh-cluster\">\n  <span class=\"fh-value fh-value--figure fh-value--tabular\" data-fh=\"VAL-4.12\"><data value=\"38200\" title=\"$38,200.00 USD\">$38,200</data></span>\n  <span class=\"fh-value fh-value--figure fh-value--tabular fh-value--lg\" data-fh=\"VAL-4.12\"><data value=\"38200\" title=\"$38,200.00 USD\">$38,200</data></span>\n</div>",
           "status": "hold",
           "tier": "free"
         },
@@ -31566,13 +31560,12 @@
           "classes": [
             "fh-cluster",
             "fh-value",
-            "fh-value--figure-lg",
             "fh-value--figure",
             "fh-value--tabular",
             "fh-value--lg"
           ],
           "config": {},
-          "markup": "<div class=\"fh-cluster\">\n  <span class=\"fh-value fh-value--figure-lg fh-value--figure fh-value--tabular\" data-fh=\"VAL-6.8\"><data value=\"1284\">1,284</data></span>\n  <span class=\"fh-value fh-value--figure-lg fh-value--figure fh-value--tabular fh-value--lg\" data-fh=\"VAL-6.8\"><data value=\"1284\">1,284</data></span>\n</div>",
+          "markup": "<div class=\"fh-cluster\">\n  <span class=\"fh-value fh-value--figure fh-value--tabular\" data-fh-size=\"sm\" data-fh=\"VAL-6.8\"><data value=\"1284\">1,284</data></span>\n  <span class=\"fh-value fh-value--figure fh-value--tabular fh-value--lg\" data-fh-size=\"sm\" data-fh=\"VAL-6.8\"><data value=\"1284\">1,284</data></span>\n</div>",
           "status": "hold",
           "tier": "free"
         },
@@ -31583,13 +31576,12 @@
           "classes": [
             "fh-cluster",
             "fh-value",
-            "fh-value--figure-md",
             "fh-value--figure",
             "fh-value--tabular",
             "fh-value--lg"
           ],
           "config": {},
-          "markup": "<div class=\"fh-cluster\">\n  <span class=\"fh-value fh-value--figure-md fh-value--figure fh-value--tabular\" data-fh=\"VAL-6.9\"><data value=\"1284\">1,284</data></span>\n  <span class=\"fh-value fh-value--figure-md fh-value--figure fh-value--tabular fh-value--lg\" data-fh=\"VAL-6.9\"><data value=\"1284\">1,284</data></span>\n</div>",
+          "markup": "<div class=\"fh-cluster\">\n  <span class=\"fh-value fh-value--figure fh-value--tabular\" data-fh-size=\"xs\" data-fh=\"VAL-6.9\"><data value=\"1284\">1,284</data></span>\n  <span class=\"fh-value fh-value--figure fh-value--tabular fh-value--lg\" data-fh-size=\"xs\" data-fh=\"VAL-6.9\"><data value=\"1284\">1,284</data></span>\n</div>",
           "status": "hold",
           "tier": "free"
         },
@@ -31616,13 +31608,12 @@
           "classes": [
             "fh-cluster",
             "fh-value",
-            "fh-value--figure-sm",
             "fh-value--figure",
             "fh-value--tabular",
             "fh-value--lg"
           ],
           "config": {},
-          "markup": "<div class=\"fh-cluster\">\n  <span class=\"fh-value fh-value--figure-sm fh-value--figure fh-value--tabular\" data-fh=\"VAL-6.11\"><data value=\"1284\">1,284</data></span>\n  <span class=\"fh-value fh-value--figure-sm fh-value--figure fh-value--tabular fh-value--lg\" data-fh=\"VAL-6.11\"><data value=\"1284\">1,284</data></span>\n</div>",
+          "markup": "<div class=\"fh-cluster\">\n  <span class=\"fh-value fh-value--figure fh-value--tabular\" data-fh=\"VAL-6.11\"><data value=\"1284\">1,284</data></span>\n  <span class=\"fh-value fh-value--figure fh-value--tabular fh-value--lg\" data-fh=\"VAL-6.11\"><data value=\"1284\">1,284</data></span>\n</div>",
           "status": "hold",
           "tier": "free"
         },
@@ -32841,6 +32832,148 @@
         "fh-thumbs-row",
         "fh-thumb--more",
         "fh-thumb-gallery"
+      ],
+      "layer": "part",
+      "transparent": false,
+      "slots": [],
+      "compositions": [],
+      "status": "live",
+      "tier": "free"
+    },
+    {
+      "id": "STS",
+      "name": "Stat",
+      "section": "Values",
+      "anchor": "c-stat",
+      "page": "/data/",
+      "url": "https://firehorse.rascode.dev/data/stat/",
+      "summary": "A figure, its label and its change. The figure takes the title rail (H6 at XS to H1 at XL), the label the caps rail, the change the badge rail; data-fh-size sets it and density never does. Neutral: the ink, never the accent; up is the success colour, down the danger colour, flipped by data-good=\"down\". The metric tile, the stats strip and the Values figures draw their figures from it.",
+      "classes": [
+        "fh-cluster",
+        "fh-stat",
+        "fh-stat__label",
+        "fh-stat__figure",
+        "fh-stat__change",
+        "fh-stat--inline",
+        "fh-stat--end"
+      ],
+      "markup": "<div class=\"fh-cluster\"><span data-fh-size=\"xs\"><div class=\"fh-stat\" data-fh=\"STS\"><span class=\"fh-stat__label\">Revenue</span><span class=\"fh-stat__figure\">$12.4k</span></div></span><span data-fh-size=\"sm\"><div class=\"fh-stat\" data-fh=\"STS\"><span class=\"fh-stat__label\">Revenue</span><span class=\"fh-stat__figure\">$12.4k</span></div></span><span data-fh-size=\"md\"><div class=\"fh-stat\" data-fh=\"STS\"><span class=\"fh-stat__label\">Revenue</span><span class=\"fh-stat__figure\">$12.4k</span></div></span><span data-fh-size=\"lg\"><div class=\"fh-stat\" data-fh=\"STS\"><span class=\"fh-stat__label\">Revenue</span><span class=\"fh-stat__figure\">$12.4k</span></div></span><span data-fh-size=\"xl\"><div class=\"fh-stat\" data-fh=\"STS\"><span class=\"fh-stat__label\">Revenue</span><span class=\"fh-stat__figure\">$12.4k</span></div></span></div>",
+      "groups": [
+        {
+          "id": "STS-1",
+          "name": "Stat",
+          "summary": "",
+          "variants": [
+            "STS-1.1",
+            "STS-1.2",
+            "STS-1.3"
+          ],
+          "markup": "<div class=\"fh-cluster\"><span data-fh-size=\"xs\"><div class=\"fh-stat\" data-fh=\"STS\"><span class=\"fh-stat__label\">Revenue</span><span class=\"fh-stat__figure\">$12.4k</span></div></span><span data-fh-size=\"sm\"><div class=\"fh-stat\" data-fh=\"STS\"><span class=\"fh-stat__label\">Revenue</span><span class=\"fh-stat__figure\">$12.4k</span></div></span><span data-fh-size=\"md\"><div class=\"fh-stat\" data-fh=\"STS\"><span class=\"fh-stat__label\">Revenue</span><span class=\"fh-stat__figure\">$12.4k</span></div></span><span data-fh-size=\"lg\"><div class=\"fh-stat\" data-fh=\"STS\"><span class=\"fh-stat__label\">Revenue</span><span class=\"fh-stat__figure\">$12.4k</span></div></span><span data-fh-size=\"xl\"><div class=\"fh-stat\" data-fh=\"STS\"><span class=\"fh-stat__label\">Revenue</span><span class=\"fh-stat__figure\">$12.4k</span></div></span></div>",
+          "markupFrom": "variant"
+        },
+        {
+          "id": "STS-2",
+          "name": "Layout",
+          "summary": "",
+          "variants": [
+            "STS-2.1",
+            "STS-2.2"
+          ],
+          "markup": "<div class=\"fh-cluster\"><span data-fh-size=\"xs\"><div class=\"fh-stat fh-stat--inline\" data-fh=\"STS\"><span class=\"fh-stat__label\">day streak</span><span class=\"fh-stat__figure\">12</span></div></span><span data-fh-size=\"sm\"><div class=\"fh-stat fh-stat--inline\" data-fh=\"STS\"><span class=\"fh-stat__label\">day streak</span><span class=\"fh-stat__figure\">12</span></div></span><span data-fh-size=\"md\"><div class=\"fh-stat fh-stat--inline\" data-fh=\"STS\"><span class=\"fh-stat__label\">day streak</span><span class=\"fh-stat__figure\">12</span></div></span><span data-fh-size=\"lg\"><div class=\"fh-stat fh-stat--inline\" data-fh=\"STS\"><span class=\"fh-stat__label\">day streak</span><span class=\"fh-stat__figure\">12</span></div></span><span data-fh-size=\"xl\"><div class=\"fh-stat fh-stat--inline\" data-fh=\"STS\"><span class=\"fh-stat__label\">day streak</span><span class=\"fh-stat__figure\">12</span></div></span></div>",
+          "markupFrom": "variant"
+        }
+      ],
+      "variants": [
+        {
+          "id": "STS-1.1",
+          "group": "STS-1",
+          "name": "Stat",
+          "classes": [
+            "fh-cluster",
+            "fh-stat",
+            "fh-stat__label",
+            "fh-stat__figure"
+          ],
+          "config": {},
+          "markup": "<div class=\"fh-cluster\"><span data-fh-size=\"xs\"><div class=\"fh-stat\" data-fh=\"STS\"><span class=\"fh-stat__label\">Revenue</span><span class=\"fh-stat__figure\">$12.4k</span></div></span><span data-fh-size=\"sm\"><div class=\"fh-stat\" data-fh=\"STS\"><span class=\"fh-stat__label\">Revenue</span><span class=\"fh-stat__figure\">$12.4k</span></div></span><span data-fh-size=\"md\"><div class=\"fh-stat\" data-fh=\"STS\"><span class=\"fh-stat__label\">Revenue</span><span class=\"fh-stat__figure\">$12.4k</span></div></span><span data-fh-size=\"lg\"><div class=\"fh-stat\" data-fh=\"STS\"><span class=\"fh-stat__label\">Revenue</span><span class=\"fh-stat__figure\">$12.4k</span></div></span><span data-fh-size=\"xl\"><div class=\"fh-stat\" data-fh=\"STS\"><span class=\"fh-stat__label\">Revenue</span><span class=\"fh-stat__figure\">$12.4k</span></div></span></div>",
+          "status": "live",
+          "tier": "free"
+        },
+        {
+          "id": "STS-1.2",
+          "group": "STS-1",
+          "name": "With change",
+          "classes": [
+            "fh-cluster",
+            "fh-stat",
+            "fh-stat__label",
+            "fh-stat__figure",
+            "fh-stat__change"
+          ],
+          "config": {},
+          "markup": "<div class=\"fh-cluster\"><span data-fh-size=\"xs\"><div class=\"fh-stat\" data-fh=\"STS\"><span class=\"fh-stat__label\">Revenue</span><span class=\"fh-stat__figure\">$12.4k</span><span class=\"fh-stat__change\" data-trend=\"up\">8%</span></div></span><span data-fh-size=\"sm\"><div class=\"fh-stat\" data-fh=\"STS\"><span class=\"fh-stat__label\">Revenue</span><span class=\"fh-stat__figure\">$12.4k</span><span class=\"fh-stat__change\" data-trend=\"up\">8%</span></div></span><span data-fh-size=\"md\"><div class=\"fh-stat\" data-fh=\"STS\"><span class=\"fh-stat__label\">Revenue</span><span class=\"fh-stat__figure\">$12.4k</span><span class=\"fh-stat__change\" data-trend=\"up\">8%</span></div></span><span data-fh-size=\"lg\"><div class=\"fh-stat\" data-fh=\"STS\"><span class=\"fh-stat__label\">Revenue</span><span class=\"fh-stat__figure\">$12.4k</span><span class=\"fh-stat__change\" data-trend=\"up\">8%</span></div></span><span data-fh-size=\"xl\"><div class=\"fh-stat\" data-fh=\"STS\"><span class=\"fh-stat__label\">Revenue</span><span class=\"fh-stat__figure\">$12.4k</span><span class=\"fh-stat__change\" data-trend=\"up\">8%</span></div></span></div>",
+          "status": "live",
+          "tier": "free"
+        },
+        {
+          "id": "STS-1.3",
+          "group": "STS-1",
+          "name": "Change, down is good",
+          "classes": [
+            "fh-cluster",
+            "fh-stat",
+            "fh-stat__label",
+            "fh-stat__figure",
+            "fh-stat__change"
+          ],
+          "config": {},
+          "markup": "<div class=\"fh-cluster\"><span data-fh-size=\"xs\"><div class=\"fh-stat\" data-fh=\"STS\" data-good=\"down\"><span class=\"fh-stat__label\">Cost</span><span class=\"fh-stat__figure\">$3.1k</span><span class=\"fh-stat__change\" data-trend=\"down\">4%</span></div></span><span data-fh-size=\"sm\"><div class=\"fh-stat\" data-fh=\"STS\" data-good=\"down\"><span class=\"fh-stat__label\">Cost</span><span class=\"fh-stat__figure\">$3.1k</span><span class=\"fh-stat__change\" data-trend=\"down\">4%</span></div></span><span data-fh-size=\"md\"><div class=\"fh-stat\" data-fh=\"STS\" data-good=\"down\"><span class=\"fh-stat__label\">Cost</span><span class=\"fh-stat__figure\">$3.1k</span><span class=\"fh-stat__change\" data-trend=\"down\">4%</span></div></span><span data-fh-size=\"lg\"><div class=\"fh-stat\" data-fh=\"STS\" data-good=\"down\"><span class=\"fh-stat__label\">Cost</span><span class=\"fh-stat__figure\">$3.1k</span><span class=\"fh-stat__change\" data-trend=\"down\">4%</span></div></span><span data-fh-size=\"xl\"><div class=\"fh-stat\" data-fh=\"STS\" data-good=\"down\"><span class=\"fh-stat__label\">Cost</span><span class=\"fh-stat__figure\">$3.1k</span><span class=\"fh-stat__change\" data-trend=\"down\">4%</span></div></span></div>",
+          "status": "live",
+          "tier": "free"
+        },
+        {
+          "id": "STS-2.1",
+          "group": "STS-2",
+          "name": "Inline",
+          "classes": [
+            "fh-cluster",
+            "fh-stat",
+            "fh-stat--inline",
+            "fh-stat__label",
+            "fh-stat__figure"
+          ],
+          "config": {},
+          "markup": "<div class=\"fh-cluster\"><span data-fh-size=\"xs\"><div class=\"fh-stat fh-stat--inline\" data-fh=\"STS\"><span class=\"fh-stat__label\">day streak</span><span class=\"fh-stat__figure\">12</span></div></span><span data-fh-size=\"sm\"><div class=\"fh-stat fh-stat--inline\" data-fh=\"STS\"><span class=\"fh-stat__label\">day streak</span><span class=\"fh-stat__figure\">12</span></div></span><span data-fh-size=\"md\"><div class=\"fh-stat fh-stat--inline\" data-fh=\"STS\"><span class=\"fh-stat__label\">day streak</span><span class=\"fh-stat__figure\">12</span></div></span><span data-fh-size=\"lg\"><div class=\"fh-stat fh-stat--inline\" data-fh=\"STS\"><span class=\"fh-stat__label\">day streak</span><span class=\"fh-stat__figure\">12</span></div></span><span data-fh-size=\"xl\"><div class=\"fh-stat fh-stat--inline\" data-fh=\"STS\"><span class=\"fh-stat__label\">day streak</span><span class=\"fh-stat__figure\">12</span></div></span></div>",
+          "status": "live",
+          "tier": "free"
+        },
+        {
+          "id": "STS-2.2",
+          "group": "STS-2",
+          "name": "End",
+          "classes": [
+            "fh-cluster",
+            "fh-stat",
+            "fh-stat--end",
+            "fh-stat__label",
+            "fh-stat__figure",
+            "fh-stat__change"
+          ],
+          "config": {},
+          "markup": "<div class=\"fh-cluster\"><span data-fh-size=\"xs\"><div class=\"fh-stat fh-stat--end\" data-fh=\"STS\"><span class=\"fh-stat__label\">Balance</span><span class=\"fh-stat__figure\">$4,820</span><span class=\"fh-stat__change\" data-trend=\"flat\">0%</span></div></span><span data-fh-size=\"sm\"><div class=\"fh-stat fh-stat--end\" data-fh=\"STS\"><span class=\"fh-stat__label\">Balance</span><span class=\"fh-stat__figure\">$4,820</span><span class=\"fh-stat__change\" data-trend=\"flat\">0%</span></div></span><span data-fh-size=\"md\"><div class=\"fh-stat fh-stat--end\" data-fh=\"STS\"><span class=\"fh-stat__label\">Balance</span><span class=\"fh-stat__figure\">$4,820</span><span class=\"fh-stat__change\" data-trend=\"flat\">0%</span></div></span><span data-fh-size=\"lg\"><div class=\"fh-stat fh-stat--end\" data-fh=\"STS\"><span class=\"fh-stat__label\">Balance</span><span class=\"fh-stat__figure\">$4,820</span><span class=\"fh-stat__change\" data-trend=\"flat\">0%</span></div></span><span data-fh-size=\"xl\"><div class=\"fh-stat fh-stat--end\" data-fh=\"STS\"><span class=\"fh-stat__label\">Balance</span><span class=\"fh-stat__figure\">$4,820</span><span class=\"fh-stat__change\" data-trend=\"flat\">0%</span></div></span></div>",
+          "status": "live",
+          "tier": "free"
+        }
+      ],
+      "stageClasses": [
+        "fh-dl",
+        "fh-cluster",
+        "fh-stat",
+        "fh-stat__label",
+        "fh-stat__figure",
+        "fh-stat__change",
+        "fh-stat--inline",
+        "fh-stat--end"
       ],
       "layer": "part",
       "transparent": false,
@@ -40960,6 +41093,7 @@
     "fh-table": "TBL",
     "fh-value": "VAL",
     "fh-media": "MED",
+    "fh-stat": "STS",
     "fh-invoice": "INV",
     "fh-balance": "BAL",
     "fh-ledger": "LDG",
@@ -40975,7 +41109,6 @@
     "fh-timeline": "TML",
     "fh-rotator": "WRT",
     "fh-split": "ESP",
-    "fh-stat": "STA",
     "fh-deck": "DEK",
     "fh-member": "MBR",
     "fh-story": "STY",

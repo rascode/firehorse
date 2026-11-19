@@ -134,6 +134,10 @@ export function sparkline(values = []) {
 const CLASS = { range: "range-dates" };
 function rootOpen(tag, r, variant, opts, extra = {}) {
   // A place variant is fh-value--place-<variant> (its names, address or cell, are too general alone); its form is the prose textarea.
+  // Figures (VAL-4.9 to 4.13, 6.8 to 6.12): large and medium are Stat sizes on the title rail, standard and small
+  // the value text; one class, no size classes (Rascode 2026-11-19).
+  const FIGURE = { "figure-lg": "sm", "figure-md": "xs", "figure-sm": null };
+  if (variant in FIGURE) { extra = { ...extra, size: FIGURE[variant] }; variant = "figure"; }
   const name = r.shape === "temporal" && CLASS[variant] ? CLASS[variant] : r.shape === "place" && variant !== "textarea" ? `place-${variant}` : variant;
   const cls = ["fh-value", `fh-value--${name}`];
   if (extra.cls) cls.push(...[].concat(extra.cls));
@@ -142,7 +146,7 @@ function rootOpen(tag, r, variant, opts, extra = {}) {
   if ((r.shape === "money" && !String(variant).startsWith("figure")) || (r.shape === "code" && ["mono", "input-mono", "textarea-mono", "branch", "path", "path-copy"].includes(variant)) || (r.shape === "file" && variant === "type-chip")) if (!cls.includes("fh-value--mono")) cls.push("fh-value--mono");
   if (opts.align ?? r.align === "end") cls.push("fh-value--end");
   if (opts.size === "lg") cls.push("fh-value--lg");
-  return `<${tag} class="${cls.join(" ")}"${extra.mode ? ` data-mode="${extra.mode}"` : ""}${attr("data-tone", extra.tone)}${attr("data-ramp", extra.ramp)}${attr("title", extra.title)}${extra.empty ? " data-empty" : ""} data-fh="${esc(extra.id)}">`;
+  return `<${tag} class="${[...new Set(cls)].join(" ")}"${attr("data-fh-size", extra.size)}${extra.mode ? ` data-mode="${extra.mode}"` : ""}${attr("data-tone", extra.tone)}${attr("data-ramp", extra.ramp)}${attr("title", extra.title)}${extra.empty ? " data-empty" : ""} data-fh="${esc(extra.id)}">`;
 }
 
 /**
@@ -310,7 +314,7 @@ const money = {
   // Figures (Rascode, 2026-11-18): the amount in sans at a size step (large is the card's default), the cents
   // dropped when they are zero; figure-delta is the standard figure with its change beside it.
   "amount-delta": (o) => { const m = moneyParts(o.field, o.value, o.r, o.opts); const d = deltaOf(o.value, o.opts, o.field); return `${rootOpen("span", o.r, "amount-delta", o.opts, { id: o.id })}<data value="${m.amount}">${esc(m.fmt(m.amount))}</data>${d == null ? "" : deltaMarkup(d, m.fmt(Math.abs(d)), o.field, o.opts)}</span>`; },
-  ...Object.fromEntries(["figure-lg", "figure-md", "figure", "figure-sm"].map((v) => [v, (o) => { const m = moneyParts(o.field, o.value, o.r, o.opts); return `${rootOpen("span", o.r, v, o.opts, { id: o.id, cls: v === "figure" ? [] : "fh-value--figure" })}<data value="${m.amount}" title="${esc(m.full)}">${figureMoney(m)}</data></span>`; }])),
+  ...Object.fromEntries(["figure-lg", "figure-md", "figure", "figure-sm"].map((v) => [v, (o) => { const m = moneyParts(o.field, o.value, o.r, o.opts); return `${rootOpen("span", o.r, v, o.opts, { id: o.id })}<data value="${m.amount}" title="${esc(m.full)}">${figureMoney(m)}</data></span>`; }])),
   "figure-delta": (o) => { const m = moneyParts(o.field, o.value, o.r, o.opts); const d = deltaOf(o.value, o.opts, o.field); return `${rootOpen("span", o.r, "figure-delta", o.opts, { id: o.id, cls: "fh-value--figure" })}<data value="${m.amount}" title="${esc(m.full)}">${figureMoney(m)}</data>${d == null ? "" : deltaMarkup(d, m.fmt(Math.abs(d), { minimumFractionDigits: 0 }), o.field, o.opts)}</span>`; },
   "money-input": (o) => { const m = moneyParts(o.field, o.value, o.r, o.opts); return field(o, `<div class="fh-field fh-money" data-fh-money${attr("data-currency", m.code)}><div class="fh-input-group">${m.code ? `<span class="fh-money__currency">${esc(m.code)}</span>` : ""}<input class="fh-input" inputmode="decimal" autocomplete="off" placeholder="0.00"${isEmpty(o.value) ? "" : ` value="${esc(Number.isFinite(m.amount) ? m.amount : "")}"`}${inputAttrs(o, o.label)}><input type="hidden" data-fh-money-value></div></div>`); },
 };
@@ -343,7 +347,7 @@ const number = {
   "plain-delta": (o) => { const d = deltaOf(o.value, o.opts, o.field); return `${rootOpen("span", o.r, "plain-delta", o.opts, { id: o.id })}${esc(numText(o))}${d == null ? "" : deltaMarkup(d, numText(o, Math.abs(d)), o.field, o.opts)}</span>`; },
   sparkline: (o) => `${rootOpen("span", o.r, "sparkline", o.opts, { id: o.id, tone: o.field.tone ?? "teal" })}${sparkline(seriesOf(o.value))}</span>`,
   "sparkline-last": (o) => { const s = seriesOf(o.value); return `${rootOpen("span", o.r, "sparkline", o.opts, { id: o.id, tone: o.field.tone ?? "teal" })}${sparkline(s)}<b>${esc(s.length ? numText(o, s[s.length - 1]) : "")}</b></span>`; },
-  ...Object.fromEntries(["figure-lg", "figure-md", "figure", "figure-sm"].map((v) => [v, (o) => `${rootOpen("span", o.r, v, o.opts, { id: o.id, cls: v === "figure" ? [] : "fh-value--figure" })}<data value="${esc(Number(o.value?.value ?? o.value))}">${esc(numText(o))}</data>${o.r.unit ? `<span class="fh-value__sub">${esc(o.r.unit)}</span>` : ""}</span>`])),
+  ...Object.fromEntries(["figure-lg", "figure-md", "figure", "figure-sm"].map((v) => [v, (o) => `${rootOpen("span", o.r, v, o.opts, { id: o.id })}<data value="${esc(Number(o.value?.value ?? o.value))}">${esc(numText(o))}</data>${o.r.unit ? `<span class="fh-value__sub">${esc(o.r.unit)}</span>` : ""}</span>`])),
   "figure-delta": (o) => { const d = deltaOf(o.value, o.opts, o.field); return `${rootOpen("span", o.r, "figure-delta", o.opts, { id: o.id, cls: "fh-value--figure" })}<data value="${esc(Number(o.value?.value ?? o.value))}">${esc(numText(o))}</data>${d == null ? "" : deltaMarkup(d, numText(o, Math.abs(d)), o.field, o.opts)}</span>`; },
   "number-input": (o) => field(o, `<div class="fh-input-group"><input class="fh-input" type="number"${isEmpty(o.value) ? "" : ` value="${esc(o.value)}"`}${inputAttrs(o, o.label)}>${o.r.unit ? `<span>${esc(o.r.unit)}</span>` : ""}</div>`),
   duration: (o) => { const s = toSeconds(o.value, o.r.unit); return `${rootOpen("span", o.r, "duration", o.opts, { id: o.id })}<time datetime="${isoDuration(s)}">${esc(durationWords(s))}</time></span>`; },

@@ -645,8 +645,8 @@ Every part below shows read, edit and `--lg`, in that order (generated from the 
 
 ```html
 <div class="fh-cluster">
-  <span class="fh-value fh-value--figure-lg fh-value--figure fh-value--tabular" data-fh="VAL-4.9"><data value="38200" title="$38,200.00 USD">$38,200</data></span>
-  <span class="fh-value fh-value--figure-lg fh-value--figure fh-value--tabular fh-value--lg" data-fh="VAL-4.9"><data value="38200" title="$38,200.00 USD">$38,200</data></span>
+  <span class="fh-value fh-value--figure fh-value--tabular" data-fh-size="sm" data-fh="VAL-4.9"><data value="38200" title="$38,200.00 USD">$38,200</data></span>
+  <span class="fh-value fh-value--figure fh-value--tabular fh-value--lg" data-fh-size="sm" data-fh="VAL-4.9"><data value="38200" title="$38,200.00 USD">$38,200</data></span>
 </div>
 ```
 
@@ -654,8 +654,8 @@ Every part below shows read, edit and `--lg`, in that order (generated from the 
 
 ```html
 <div class="fh-cluster">
-  <span class="fh-value fh-value--figure-md fh-value--figure fh-value--tabular" data-fh="VAL-4.10"><data value="38200" title="$38,200.00 USD">$38,200</data></span>
-  <span class="fh-value fh-value--figure-md fh-value--figure fh-value--tabular fh-value--lg" data-fh="VAL-4.10"><data value="38200" title="$38,200.00 USD">$38,200</data></span>
+  <span class="fh-value fh-value--figure fh-value--tabular" data-fh-size="xs" data-fh="VAL-4.10"><data value="38200" title="$38,200.00 USD">$38,200</data></span>
+  <span class="fh-value fh-value--figure fh-value--tabular fh-value--lg" data-fh-size="xs" data-fh="VAL-4.10"><data value="38200" title="$38,200.00 USD">$38,200</data></span>
 </div>
 ```
 
@@ -672,8 +672,8 @@ Every part below shows read, edit and `--lg`, in that order (generated from the 
 
 ```html
 <div class="fh-cluster">
-  <span class="fh-value fh-value--figure-sm fh-value--figure fh-value--tabular" data-fh="VAL-4.12"><data value="38200" title="$38,200.00 USD">$38,200</data></span>
-  <span class="fh-value fh-value--figure-sm fh-value--figure fh-value--tabular fh-value--lg" data-fh="VAL-4.12"><data value="38200" title="$38,200.00 USD">$38,200</data></span>
+  <span class="fh-value fh-value--figure fh-value--tabular" data-fh="VAL-4.12"><data value="38200" title="$38,200.00 USD">$38,200</data></span>
+  <span class="fh-value fh-value--figure fh-value--tabular fh-value--lg" data-fh="VAL-4.12"><data value="38200" title="$38,200.00 USD">$38,200</data></span>
 </div>
 ```
 
@@ -846,8 +846,8 @@ Every part below shows read, edit and `--lg`, in that order (generated from the 
 
 ```html
 <div class="fh-cluster">
-  <span class="fh-value fh-value--figure-lg fh-value--figure fh-value--tabular" data-fh="VAL-6.8"><data value="1284">1,284</data></span>
-  <span class="fh-value fh-value--figure-lg fh-value--figure fh-value--tabular fh-value--lg" data-fh="VAL-6.8"><data value="1284">1,284</data></span>
+  <span class="fh-value fh-value--figure fh-value--tabular" data-fh-size="sm" data-fh="VAL-6.8"><data value="1284">1,284</data></span>
+  <span class="fh-value fh-value--figure fh-value--tabular fh-value--lg" data-fh-size="sm" data-fh="VAL-6.8"><data value="1284">1,284</data></span>
 </div>
 ```
 
@@ -855,8 +855,8 @@ Every part below shows read, edit and `--lg`, in that order (generated from the 
 
 ```html
 <div class="fh-cluster">
-  <span class="fh-value fh-value--figure-md fh-value--figure fh-value--tabular" data-fh="VAL-6.9"><data value="1284">1,284</data></span>
-  <span class="fh-value fh-value--figure-md fh-value--figure fh-value--tabular fh-value--lg" data-fh="VAL-6.9"><data value="1284">1,284</data></span>
+  <span class="fh-value fh-value--figure fh-value--tabular" data-fh-size="xs" data-fh="VAL-6.9"><data value="1284">1,284</data></span>
+  <span class="fh-value fh-value--figure fh-value--tabular fh-value--lg" data-fh-size="xs" data-fh="VAL-6.9"><data value="1284">1,284</data></span>
 </div>
 ```
 
@@ -873,8 +873,8 @@ Every part below shows read, edit and `--lg`, in that order (generated from the 
 
 ```html
 <div class="fh-cluster">
-  <span class="fh-value fh-value--figure-sm fh-value--figure fh-value--tabular" data-fh="VAL-6.11"><data value="1284">1,284</data></span>
-  <span class="fh-value fh-value--figure-sm fh-value--figure fh-value--tabular fh-value--lg" data-fh="VAL-6.11"><data value="1284">1,284</data></span>
+  <span class="fh-value fh-value--figure fh-value--tabular" data-fh="VAL-6.11"><data value="1284">1,284</data></span>
+  <span class="fh-value fh-value--figure fh-value--tabular fh-value--lg" data-fh="VAL-6.11"><data value="1284">1,284</data></span>
 </div>
 ```
 

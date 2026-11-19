@@ -28,26 +28,9 @@
       background-color: color-mix(in oklab, var(--fh-tone-fill, var(--fh-tone)) 2.5%, transparent);
     }
 
-    & dt {
-      order: -1;
-      font-family: var(--fh-font-mono);
-      font-size: var(--fh-type-label);
-      font-weight: var(--fh-weight-medium);
-      letter-spacing: var(--fh-tracking-wider);
-      text-transform: uppercase;
-      color: var(--fh-color-text-muted);
-    }
-
-    & dd {
-      margin: 0;
-      font-family: var(--fh-font-figure);
-      font-size: var(--fh-type-stat);
-      font-weight: var(--fh-type-display-weight);
-      letter-spacing: var(--fh-tracking-tightest);
-      line-height: var(--fh-leading-none);
-      font-variant-numeric: tabular-nums;
-      color: var(--fh-color-text);
-    }
+    /* The label (dt) and the figure (the first dd) are the Stat part's (STS); the strip sets its figure size. */
+    --fh-stat-figure: var(--fh-type-stat);
+    --fh-stat-weight: var(--fh-type-display-weight);
 
     & dd + dd {
       font-family: var(--fh-font-sans);

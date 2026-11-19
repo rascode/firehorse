@@ -694,19 +694,15 @@
   .fh-value > .fh-entity-picker__list { inline-size: var(--fh-value-list-width, var(--fh-measure-list)); }
 
   /* —— Figures (VAL-4.9 to 4.13, VAL-6.8 to 6.12; the Firehorse data tables relay, Rascode 2026-11-18) ——
-     The amount or number in sans at a size step: large is the card's default, medium a step down, standard the body
-     size, small the caption. Figure with change is the standard figure with its change beside it.
-     Knobs: --fh-value-figure-lg, --fh-value-figure-md, --fh-value-figure-sm. */
-  .fh-value:is(.fh-value--figure, .fh-value--figure-lg, .fh-value--figure-md, .fh-value--figure-sm, .fh-value--figure-delta) {
+     The amount or number in sans. Large and medium are Stat figures (STS): data-fh-size="sm" and "xs" on the title
+     rail (the Stat stylesheet sizes them); standard and small are the value text (Rascode 2026-11-19: "The title
+     rail"). Figure with change is the standard figure with its change beside it. */
+  .fh-value:is(.fh-value--figure, .fh-value--figure-delta) {
     align-items: baseline;
     font-family: var(--fh-font-sans);
     font-weight: var(--fh-weight-semibold, 600);
     letter-spacing: var(--fh-tracking-heading, -0.02em);
   }
-  .fh-value--figure-lg { font-size: var(--fh-value-figure-lg, 1.375rem); line-height: 1.1; }
-  .fh-value--figure-md { font-size: var(--fh-value-figure-md, 1.125rem); line-height: 1.15; }
-  .fh-value--figure-sm { font-size: var(--fh-value-figure-sm, var(--fh-type-caption)); font-weight: var(--fh-weight-medium); }
-  .fh-value--figure-delta > .fh-metric__delta { font-size: var(--fh-type-caption); letter-spacing: 0; }
   .fh-value--amount-delta { align-items: baseline; }
 
   /* —— Title and line (VAL-11.17 to 11.20, Rascode 2026-11-19): the title, a quieter line, a row of badges —— */

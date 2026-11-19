@@ -5030,6 +5030,10 @@
         "fh-tree"
       ]
     },
+    "STS": {
+      "layer": "part",
+      "transparent": false
+    },
     "STT": {
       "layer": "section",
       "transparent": false,

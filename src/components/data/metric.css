@@ -1,6 +1,7 @@
 /*
  * Firehorse — Metric tile (MET)
  * data · layer fh.components · docs /admin/#MET
+ * Its figure (fh-metric__value) and change (fh-metric__delta) are the Stat part (STS); this file lays out the tile.
  */
 
 @layer fh.components {
@@ -121,15 +122,6 @@
     & > .fh-cube--icon { --_cube: var(--fh-tone, var(--fh-color-text-muted)); --fh-cube-size: var(--fh-metric-cube, 1.5rem); }
   }
 
-  .fh-metric__value {
-    overflow-wrap: anywhere;
-    font-family: var(--fh-font-figure);
-    font-size: var(--fh-type-h4);
-    font-weight: var(--fh-weight-medium);
-    font-variant-numeric: tabular-nums;
-    line-height: var(--fh-leading-tight);
-  }
-
   .fh-metric__sub {
     color: var(--fh-color-text-muted);
     font-size: var(--fh-type-body-sm);
@@ -244,32 +236,7 @@
     .fh-metric__more > summary > .fh-icon { transition: rotate var(--fh-duration-fast) var(--fh-ease-out); }
   }
 
-  /* Delta: the change, with an arrow; up is good unless data-good="down". */
-  .fh-metric__delta {
-    --_good: var(--fh-color-success);
-    --_bad: var(--fh-color-danger);
-    display: inline-flex;
-    align-items: center;
-    gap: var(--fh-gap-bound);
-    inline-size: fit-content;
-    padding: var(--fh-metric-delta-pad, 0.1rem) var(--fh-inset-tight);
-    border-radius: var(--fh-radius-pill);
-    background-color: color-mix(in oklab, var(--_c, var(--fh-color-text-muted)) 14%, transparent);
-    color: var(--_c, var(--fh-color-text-muted));
-    font-family: var(--fh-font-mono);
-    font-size: var(--fh-type-label);
-    font-weight: var(--fh-weight-medium);
-    font-variant-numeric: tabular-nums;
-
-    &[data-trend="up"] { --_c: var(--_good); }
-    &[data-trend="down"] { --_c: var(--_bad); }
-    &[data-trend="up"]::before { content: "▲"; font-size: var(--fh-metric-arrow, 0.7em); }
-    &[data-trend="down"]::before { content: "▼"; font-size: var(--fh-metric-arrow, 0.7em); }
-    &[data-trend="flat"]::before { content: "■"; font-size: var(--fh-metric-flat, 0.6em); }
-  }
-
-  :is(.fh-metric[data-good="down"], .fh-metric__delta[data-good="down"]) .fh-metric__delta,
-  .fh-metric__delta[data-good="down"] { --_good: var(--fh-color-danger); --_bad: var(--fh-color-success); }
+  /* The delta (the change) and the value (the figure) are drawn by the Stat part (STS). */
 
   /* Value and delta on one line. */
   .fh-metric__figure {

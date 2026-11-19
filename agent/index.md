@@ -94,6 +94,7 @@
 | `TBL` | Table | composite | Table | 1 Table (1) · 2 Caption head (1) · 3 Record table (4) · 4 Row spacing (1) · 5 Table surface (12) | [open](https://firehorse.rascode.dev/data/table/) |
 | `MET` | Metric tiles | composite | Metrics | 1 Metric tile (11) · 2 Spread tiles (8) · 3 Icon looks (3) · 4 Parts (2) | [open](https://firehorse.rascode.dev/data/metric-tiles/) |
 | `MED` | Media | part | Values | 1 Thumbnail (3) · 2 Sets (2) | [open](https://firehorse.rascode.dev/data/media/) |
+| `STS` | Stat | part | Values | 1 Stat (3) · 2 Layout (2) | [open](https://firehorse.rascode.dev/data/stat/) |
 | `INV` | Invoice | composite | Invoice | 1 Sheet (3) · 2 Pay (1) | [open](https://firehorse.rascode.dev/commerce/invoice/) |
 | `THM` | Brand theme file | token | Theming | — | [open](https://firehorse.rascode.dev/theming/brand-theme-file/) |
 | `THS` | Theme select | part | Themes | 1 Select (1) · 2 Colour menu (1) | [open](https://firehorse.rascode.dev/theming/theme-select/) |
@@ -4543,6 +4544,48 @@ Classes: `fh-cluster` `fh-thumb` `fh-thumb--portrait` `fh-thumb--tile` `fh-thumb
 
 ```html
 <div class="fh-cluster" style="flex-wrap: nowrap; align-items: center"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><span class="fh-thumb-gallery" data-fh="MED-2.2"><span class="fh-thumb" data-fh="MED"><img src="img/shop/ceramic-jar.svg" alt></span><span class="fh-thumb" data-fh="MED"><img src="img/shop/candle.svg" alt></span><span class="fh-thumb" data-fh="MED"><img src="img/shop/soap.svg" alt></span><span class="fh-thumb" data-fh="MED"><img src="img/shop/dropper.svg" alt></span><span class="fh-thumb" data-fh="MED"><img src="img/shop/balm-tin.svg" alt></span><span class="fh-thumb" data-fh="MED"><img src="img/shop/amber-tincture.svg" alt></span></span></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><span class="fh-thumb-gallery" data-fh="MED-2.2"><span class="fh-thumb" data-fh="MED"><img src="img/shop/ceramic-jar.svg" alt></span><span class="fh-thumb" data-fh="MED"><img src="img/shop/candle.svg" alt></span><span class="fh-thumb" data-fh="MED"><img src="img/shop/soap.svg" alt></span><span class="fh-thumb" data-fh="MED"><img src="img/shop/dropper.svg" alt></span><span class="fh-thumb" data-fh="MED"><img src="img/shop/balm-tin.svg" alt></span><span class="fh-thumb" data-fh="MED"><img src="img/shop/amber-tincture.svg" alt></span></span></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><span class="fh-thumb-gallery" data-fh="MED-2.2"><span class="fh-thumb" data-fh="MED"><img src="img/shop/ceramic-jar.svg" alt></span><span class="fh-thumb" data-fh="MED"><img src="img/shop/candle.svg" alt></span><span class="fh-thumb" data-fh="MED"><img src="img/shop/soap.svg" alt></span><span class="fh-thumb" data-fh="MED"><img src="img/shop/dropper.svg" alt></span><span class="fh-thumb" data-fh="MED"><img src="img/shop/balm-tin.svg" alt></span><span class="fh-thumb" data-fh="MED"><img src="img/shop/amber-tincture.svg" alt></span></span></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><span class="fh-thumb-gallery" data-fh="MED-2.2"><span class="fh-thumb" data-fh="MED"><img src="img/shop/ceramic-jar.svg" alt></span><span class="fh-thumb" data-fh="MED"><img src="img/shop/candle.svg" alt></span><span class="fh-thumb" data-fh="MED"><img src="img/shop/soap.svg" alt></span><span class="fh-thumb" data-fh="MED"><img src="img/shop/dropper.svg" alt></span><span class="fh-thumb" data-fh="MED"><img src="img/shop/balm-tin.svg" alt></span><span class="fh-thumb" data-fh="MED"><img src="img/shop/amber-tincture.svg" alt></span></span></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><span class="fh-thumb-gallery" data-fh="MED-2.2"><span class="fh-thumb" data-fh="MED"><img src="img/shop/ceramic-jar.svg" alt></span><span class="fh-thumb" data-fh="MED"><img src="img/shop/candle.svg" alt></span><span class="fh-thumb" data-fh="MED"><img src="img/shop/soap.svg" alt></span><span class="fh-thumb" data-fh="MED"><img src="img/shop/dropper.svg" alt></span><span class="fh-thumb" data-fh="MED"><img src="img/shop/balm-tin.svg" alt></span><span class="fh-thumb" data-fh="MED"><img src="img/shop/amber-tincture.svg" alt></span></span></div></div>
+```
+
+## STS · Stat
+
+A figure, its label and its change. The figure takes the title rail (H6 at XS to H1 at XL), the label the caps rail, the change the badge rail; data-fh-size sets it and density never does. Neutral: the ink, never the accent; up is the success colour, down the danger colour, flipped by data-good="down". The metric tile, the stats strip and the Values figures draw their figures from it.
+
+Layer: part.
+
+Classes: `fh-cluster` `fh-stat` `fh-stat__label` `fh-stat__figure` `fh-stat__change` `fh-stat--inline` `fh-stat--end`
+
+### STS-1 · Stat
+
+#### STS-1.1 · Stat
+
+```html
+<div class="fh-cluster"><span data-fh-size="xs"><div class="fh-stat" data-fh="STS"><span class="fh-stat__label">Revenue</span><span class="fh-stat__figure">$12.4k</span></div></span><span data-fh-size="sm"><div class="fh-stat" data-fh="STS"><span class="fh-stat__label">Revenue</span><span class="fh-stat__figure">$12.4k</span></div></span><span data-fh-size="md"><div class="fh-stat" data-fh="STS"><span class="fh-stat__label">Revenue</span><span class="fh-stat__figure">$12.4k</span></div></span><span data-fh-size="lg"><div class="fh-stat" data-fh="STS"><span class="fh-stat__label">Revenue</span><span class="fh-stat__figure">$12.4k</span></div></span><span data-fh-size="xl"><div class="fh-stat" data-fh="STS"><span class="fh-stat__label">Revenue</span><span class="fh-stat__figure">$12.4k</span></div></span></div>
+```
+
+#### STS-1.2 · With change
+
+```html
+<div class="fh-cluster"><span data-fh-size="xs"><div class="fh-stat" data-fh="STS"><span class="fh-stat__label">Revenue</span><span class="fh-stat__figure">$12.4k</span><span class="fh-stat__change" data-trend="up">8%</span></div></span><span data-fh-size="sm"><div class="fh-stat" data-fh="STS"><span class="fh-stat__label">Revenue</span><span class="fh-stat__figure">$12.4k</span><span class="fh-stat__change" data-trend="up">8%</span></div></span><span data-fh-size="md"><div class="fh-stat" data-fh="STS"><span class="fh-stat__label">Revenue</span><span class="fh-stat__figure">$12.4k</span><span class="fh-stat__change" data-trend="up">8%</span></div></span><span data-fh-size="lg"><div class="fh-stat" data-fh="STS"><span class="fh-stat__label">Revenue</span><span class="fh-stat__figure">$12.4k</span><span class="fh-stat__change" data-trend="up">8%</span></div></span><span data-fh-size="xl"><div class="fh-stat" data-fh="STS"><span class="fh-stat__label">Revenue</span><span class="fh-stat__figure">$12.4k</span><span class="fh-stat__change" data-trend="up">8%</span></div></span></div>
+```
+
+#### STS-1.3 · Change, down is good
+
+```html
+<div class="fh-cluster"><span data-fh-size="xs"><div class="fh-stat" data-fh="STS" data-good="down"><span class="fh-stat__label">Cost</span><span class="fh-stat__figure">$3.1k</span><span class="fh-stat__change" data-trend="down">4%</span></div></span><span data-fh-size="sm"><div class="fh-stat" data-fh="STS" data-good="down"><span class="fh-stat__label">Cost</span><span class="fh-stat__figure">$3.1k</span><span class="fh-stat__change" data-trend="down">4%</span></div></span><span data-fh-size="md"><div class="fh-stat" data-fh="STS" data-good="down"><span class="fh-stat__label">Cost</span><span class="fh-stat__figure">$3.1k</span><span class="fh-stat__change" data-trend="down">4%</span></div></span><span data-fh-size="lg"><div class="fh-stat" data-fh="STS" data-good="down"><span class="fh-stat__label">Cost</span><span class="fh-stat__figure">$3.1k</span><span class="fh-stat__change" data-trend="down">4%</span></div></span><span data-fh-size="xl"><div class="fh-stat" data-fh="STS" data-good="down"><span class="fh-stat__label">Cost</span><span class="fh-stat__figure">$3.1k</span><span class="fh-stat__change" data-trend="down">4%</span></div></span></div>
+```
+
+### STS-2 · Layout
+
+#### STS-2.1 · Inline
+
+```html
+<div class="fh-cluster"><span data-fh-size="xs"><div class="fh-stat fh-stat--inline" data-fh="STS"><span class="fh-stat__label">day streak</span><span class="fh-stat__figure">12</span></div></span><span data-fh-size="sm"><div class="fh-stat fh-stat--inline" data-fh="STS"><span class="fh-stat__label">day streak</span><span class="fh-stat__figure">12</span></div></span><span data-fh-size="md"><div class="fh-stat fh-stat--inline" data-fh="STS"><span class="fh-stat__label">day streak</span><span class="fh-stat__figure">12</span></div></span><span data-fh-size="lg"><div class="fh-stat fh-stat--inline" data-fh="STS"><span class="fh-stat__label">day streak</span><span class="fh-stat__figure">12</span></div></span><span data-fh-size="xl"><div class="fh-stat fh-stat--inline" data-fh="STS"><span class="fh-stat__label">day streak</span><span class="fh-stat__figure">12</span></div></span></div>
+```
+
+#### STS-2.2 · End
+
+```html
+<div class="fh-cluster"><span data-fh-size="xs"><div class="fh-stat fh-stat--end" data-fh="STS"><span class="fh-stat__label">Balance</span><span class="fh-stat__figure">$4,820</span><span class="fh-stat__change" data-trend="flat">0%</span></div></span><span data-fh-size="sm"><div class="fh-stat fh-stat--end" data-fh="STS"><span class="fh-stat__label">Balance</span><span class="fh-stat__figure">$4,820</span><span class="fh-stat__change" data-trend="flat">0%</span></div></span><span data-fh-size="md"><div class="fh-stat fh-stat--end" data-fh="STS"><span class="fh-stat__label">Balance</span><span class="fh-stat__figure">$4,820</span><span class="fh-stat__change" data-trend="flat">0%</span></div></span><span data-fh-size="lg"><div class="fh-stat fh-stat--end" data-fh="STS"><span class="fh-stat__label">Balance</span><span class="fh-stat__figure">$4,820</span><span class="fh-stat__change" data-trend="flat">0%</span></div></span><span data-fh-size="xl"><div class="fh-stat fh-stat--end" data-fh="STS"><span class="fh-stat__label">Balance</span><span class="fh-stat__figure">$4,820</span><span class="fh-stat__change" data-trend="flat">0%</span></div></span></div>
 ```
 
 ## INV · Invoice
