@@ -80,7 +80,7 @@
 | `EMP` | Empty state & banner | composite | Overlays & feedback | 1 Banner (2) · 2 Empty (1) | [open](https://firehorse.rascode.dev/components/overlays/empty-state-and-banner/) |
 | `AVT` | Avatars | part | Avatars | 1 Shapes (5) · 2 Presence (5) · 3 Lines (3) · 4 Generated (8) · 5 Groups (6) · 6 Kinds (6) | [open](https://firehorse.rascode.dev/components/avatars/avatars/) |
 | `AUT` | Sign in & sign up | composite | Forms | 1 Layouts (4) · 2 Method (1) | [open](https://firehorse.rascode.dev/forms/sign-in-and-sign-up/) |
-| `FLD` | Fields | part | Fields & choices | 1 Fields (1) · 2 Dictation (2) · 3 Quiet (1) · 4 Password reveal (1) | [open](https://firehorse.rascode.dev/forms/fields/) |
+| `FLD` | Fields | part | Fields & choices | 1 Fields (1) · 2 Dictation (2) · 3 Quiet (3) · 4 Password reveal (1) · 6 Controls (10) | [open](https://firehorse.rascode.dev/forms/fields/) |
 | `SEG` | Segment switch | part | Fields & choices | 1 Switch (2) · 2 Toggle (3) | [open](https://firehorse.rascode.dev/forms/segment-switch/) |
 | `CHO` | Choices | part | Fields & choices | 1 Choice row (2) | [open](https://firehorse.rascode.dev/forms/choices/) |
 | `UPL` | Upload, range, tags, sheet | part | Fields & choices | — | [open](https://firehorse.rascode.dev/forms/upload-range-tags-sheet/) |
@@ -3438,7 +3438,7 @@ The "Required" chip comes from the input's own required attribute and settles to
 
 Layer: part. Slots: `label` `hint` `error` `currency` `input`.
 
-Classes: `fh-form` `fh-form__row` `fh-field` `fh-input` `fh-field__error` `fh-field--optional` `fh-input-group` `fh-select-wrap` `fh-select` `fh-textarea` `fh-field__hint` `fh-form__actions` `fh-button` `fh-field--dictate` `fh-segment` `fh-segment--mode` `fh-dictate` `fh-dictate__mode` `fh-dictate__live` `fh-dictate__wave` `fh-dictate__clock` `fh-dictate__interim` `fh-dictate__error` `fh-icon` `fh-field--quiet` `fh-input-reveal` `fh-money` `fh-money__currency` `fh-money__select`
+Classes: `fh-form` `fh-form__row` `fh-field` `fh-input` `fh-field__error` `fh-field--optional` `fh-input-group` `fh-select-wrap` `fh-select` `fh-textarea` `fh-field__hint` `fh-form__actions` `fh-button` `fh-field--dictate` `fh-segment` `fh-segment--mode` `fh-dictate` `fh-dictate__mode` `fh-dictate__live` `fh-dictate__wave` `fh-dictate__clock` `fh-dictate__interim` `fh-dictate__error` `fh-icon` `fh-cluster` `fh-textarea--quiet` `fh-input--quiet` `fh-select--quiet` `fh-input-reveal` `fh-money` `fh-money__currency` `fh-money__select`
 
 ### FLD-1 · Fields
 
@@ -3523,15 +3523,24 @@ Type or talk. The label and a Text | Transcribe switch share the first row, text
 
 ### FLD-3 · Quiet
 
-A barely-there lift off the canvas, no border. Default fields already use a light fill (--fh-color-field); quiet is fainter still. Use fh-field--quiet or fh-input--quiet.
+A barely-there lift off the canvas, no frame. Each control names its own look: fh-input--quiet, fh-textarea--quiet, fh-select--quiet; an input group with a quiet input is quiet as one field.
 
-#### FLD-3.1 · Quiet
+#### FLD-3.1 · Textarea, quiet
 
 ```html
-<div class="fh-field fh-field--quiet" data-fh="FLD-3.1">
-  <label for="f-quiet">Notes</label>
-  <textarea class="fh-textarea" id="f-quiet" placeholder="Optional detail" data-fh="FLD"></textarea>
-</div>
+<div class="fh-cluster" style="flex-wrap: nowrap"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><textarea class="fh-textarea fh-textarea--quiet" data-fh="FLD-3.1" aria-label="Notes" rows="2" placeholder="A few lines"></textarea></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><textarea class="fh-textarea fh-textarea--quiet" data-fh="FLD-3.1" aria-label="Notes" rows="2" placeholder="A few lines"></textarea></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><textarea class="fh-textarea fh-textarea--quiet" data-fh="FLD-3.1" aria-label="Notes" rows="2" placeholder="A few lines"></textarea></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><textarea class="fh-textarea fh-textarea--quiet" data-fh="FLD-3.1" aria-label="Notes" rows="2" placeholder="A few lines"></textarea></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><textarea class="fh-textarea fh-textarea--quiet" data-fh="FLD-3.1" aria-label="Notes" rows="2" placeholder="A few lines"></textarea></div></div>
+```
+
+#### FLD-3.2 · Text, quiet
+
+```html
+<div class="fh-cluster" style="flex-wrap: nowrap"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><input class="fh-input fh-input--quiet" data-fh="FLD-3.2" aria-label="Email" placeholder="you@company.com"></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><input class="fh-input fh-input--quiet" data-fh="FLD-3.2" aria-label="Email" placeholder="you@company.com"></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><input class="fh-input fh-input--quiet" data-fh="FLD-3.2" aria-label="Email" placeholder="you@company.com"></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><input class="fh-input fh-input--quiet" data-fh="FLD-3.2" aria-label="Email" placeholder="you@company.com"></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><input class="fh-input fh-input--quiet" data-fh="FLD-3.2" aria-label="Email" placeholder="you@company.com"></div></div>
+```
+
+#### FLD-3.3 · Select, quiet
+
+```html
+<div class="fh-cluster" style="flex-wrap: nowrap"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-select-wrap" data-fh="FLD-3.3"><select class="fh-select fh-select--quiet" data-fh="FLD" aria-label="Plan"><option>Studio</option><option>Team</option></select></div></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-select-wrap" data-fh="FLD-3.3"><select class="fh-select fh-select--quiet" data-fh="FLD" aria-label="Plan"><option>Studio</option><option>Team</option></select></div></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-select-wrap" data-fh="FLD-3.3"><select class="fh-select fh-select--quiet" data-fh="FLD" aria-label="Plan"><option>Studio</option><option>Team</option></select></div></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-select-wrap" data-fh="FLD-3.3"><select class="fh-select fh-select--quiet" data-fh="FLD" aria-label="Plan"><option>Studio</option><option>Team</option></select></div></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-select-wrap" data-fh="FLD-3.3"><select class="fh-select fh-select--quiet" data-fh="FLD" aria-label="Plan"><option>Studio</option><option>Team</option></select></div></div></div>
 ```
 
 ### FLD-4 · Password reveal
@@ -3541,13 +3550,71 @@ A show and hide toggle inside a password field. Put the input in an fh-input-gro
 #### FLD-4.1 · Password reveal
 
 ```html
-<div class="fh-field" data-fh="FLD-4.1">
-  <label for="f-reveal">Password</label>
-  <div class="fh-input-group" data-fh="FLD">
-    <input class="fh-input" id="f-reveal" name="password" type="password" autocomplete="off" value="correct horse battery" data-fh="FLD">
-    <button class="fh-input-reveal" type="button" aria-label="Show password" aria-pressed="false"></button>
-  </div>
-</div>
+<div class="fh-cluster" style="flex-wrap: nowrap"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-input-group" data-fh="FLD-4.1"><input class="fh-input" data-fh="FLD" type="password" aria-label="Password" autocomplete="off" value="correct horse"><button class="fh-input-reveal" type="button" aria-label="Show password" aria-pressed="false"></button></div></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-input-group" data-fh="FLD-4.1"><input class="fh-input" data-fh="FLD" type="password" aria-label="Password" autocomplete="off" value="correct horse"><button class="fh-input-reveal" type="button" aria-label="Show password" aria-pressed="false"></button></div></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-input-group" data-fh="FLD-4.1"><input class="fh-input" data-fh="FLD" type="password" aria-label="Password" autocomplete="off" value="correct horse"><button class="fh-input-reveal" type="button" aria-label="Show password" aria-pressed="false"></button></div></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-input-group" data-fh="FLD-4.1"><input class="fh-input" data-fh="FLD" type="password" aria-label="Password" autocomplete="off" value="correct horse"><button class="fh-input-reveal" type="button" aria-label="Show password" aria-pressed="false"></button></div></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-input-group" data-fh="FLD-4.1"><input class="fh-input" data-fh="FLD" type="password" aria-label="Password" autocomplete="off" value="correct horse"><button class="fh-input-reveal" type="button" aria-label="Show password" aria-pressed="false"></button></div></div></div>
+```
+
+### FLD-6 · Controls
+
+The Field part: the text input, the textarea, the select and the input group, each on the control rail, so a field is as tall as a button beside it at every size. Error (aria-invalid="true" or :user-invalid) and disabled are states. Each row runs extra small to extra large.
+
+#### FLD-6.1 · Text
+
+```html
+<div class="fh-cluster" style="flex-wrap: nowrap"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><input class="fh-input" data-fh="FLD-6.1" aria-label="Email" placeholder="you@company.com"></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><input class="fh-input" data-fh="FLD-6.1" aria-label="Email" placeholder="you@company.com"></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><input class="fh-input" data-fh="FLD-6.1" aria-label="Email" placeholder="you@company.com"></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><input class="fh-input" data-fh="FLD-6.1" aria-label="Email" placeholder="you@company.com"></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><input class="fh-input" data-fh="FLD-6.1" aria-label="Email" placeholder="you@company.com"></div></div>
+```
+
+#### FLD-6.2 · Text, error
+
+```html
+<div class="fh-cluster" style="flex-wrap: nowrap"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><input class="fh-input" data-fh="FLD-6.2" aria-label="Email" placeholder="you@company.com" aria-invalid="true"></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><input class="fh-input" data-fh="FLD-6.2" aria-label="Email" placeholder="you@company.com" aria-invalid="true"></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><input class="fh-input" data-fh="FLD-6.2" aria-label="Email" placeholder="you@company.com" aria-invalid="true"></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><input class="fh-input" data-fh="FLD-6.2" aria-label="Email" placeholder="you@company.com" aria-invalid="true"></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><input class="fh-input" data-fh="FLD-6.2" aria-label="Email" placeholder="you@company.com" aria-invalid="true"></div></div>
+```
+
+#### FLD-6.3 · Text, disabled
+
+```html
+<div class="fh-cluster" style="flex-wrap: nowrap"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><input class="fh-input" data-fh="FLD-6.3" aria-label="Email" placeholder="you@company.com" disabled></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><input class="fh-input" data-fh="FLD-6.3" aria-label="Email" placeholder="you@company.com" disabled></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><input class="fh-input" data-fh="FLD-6.3" aria-label="Email" placeholder="you@company.com" disabled></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><input class="fh-input" data-fh="FLD-6.3" aria-label="Email" placeholder="you@company.com" disabled></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><input class="fh-input" data-fh="FLD-6.3" aria-label="Email" placeholder="you@company.com" disabled></div></div>
+```
+
+#### FLD-6.4 · Textarea
+
+```html
+<div class="fh-cluster" style="flex-wrap: nowrap"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><textarea class="fh-textarea" data-fh="FLD-6.4" aria-label="Notes" rows="2" placeholder="A few lines"></textarea></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><textarea class="fh-textarea" data-fh="FLD-6.4" aria-label="Notes" rows="2" placeholder="A few lines"></textarea></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><textarea class="fh-textarea" data-fh="FLD-6.4" aria-label="Notes" rows="2" placeholder="A few lines"></textarea></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><textarea class="fh-textarea" data-fh="FLD-6.4" aria-label="Notes" rows="2" placeholder="A few lines"></textarea></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><textarea class="fh-textarea" data-fh="FLD-6.4" aria-label="Notes" rows="2" placeholder="A few lines"></textarea></div></div>
+```
+
+#### FLD-6.5 · Textarea, error
+
+```html
+<div class="fh-cluster" style="flex-wrap: nowrap"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><textarea class="fh-textarea" data-fh="FLD-6.5" aria-label="Notes" rows="2" placeholder="A few lines" aria-invalid="true"></textarea></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><textarea class="fh-textarea" data-fh="FLD-6.5" aria-label="Notes" rows="2" placeholder="A few lines" aria-invalid="true"></textarea></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><textarea class="fh-textarea" data-fh="FLD-6.5" aria-label="Notes" rows="2" placeholder="A few lines" aria-invalid="true"></textarea></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><textarea class="fh-textarea" data-fh="FLD-6.5" aria-label="Notes" rows="2" placeholder="A few lines" aria-invalid="true"></textarea></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><textarea class="fh-textarea" data-fh="FLD-6.5" aria-label="Notes" rows="2" placeholder="A few lines" aria-invalid="true"></textarea></div></div>
+```
+
+#### FLD-6.6 · Textarea, disabled
+
+```html
+<div class="fh-cluster" style="flex-wrap: nowrap"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><textarea class="fh-textarea" data-fh="FLD-6.6" aria-label="Notes" rows="2" placeholder="A few lines" disabled></textarea></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><textarea class="fh-textarea" data-fh="FLD-6.6" aria-label="Notes" rows="2" placeholder="A few lines" disabled></textarea></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><textarea class="fh-textarea" data-fh="FLD-6.6" aria-label="Notes" rows="2" placeholder="A few lines" disabled></textarea></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><textarea class="fh-textarea" data-fh="FLD-6.6" aria-label="Notes" rows="2" placeholder="A few lines" disabled></textarea></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><textarea class="fh-textarea" data-fh="FLD-6.6" aria-label="Notes" rows="2" placeholder="A few lines" disabled></textarea></div></div>
+```
+
+#### FLD-6.7 · Select
+
+```html
+<div class="fh-cluster" style="flex-wrap: nowrap"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-select-wrap" data-fh="FLD-6.7"><select class="fh-select" data-fh="FLD" aria-label="Plan"><option>Studio</option><option>Team</option></select></div></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-select-wrap" data-fh="FLD-6.7"><select class="fh-select" data-fh="FLD" aria-label="Plan"><option>Studio</option><option>Team</option></select></div></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-select-wrap" data-fh="FLD-6.7"><select class="fh-select" data-fh="FLD" aria-label="Plan"><option>Studio</option><option>Team</option></select></div></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-select-wrap" data-fh="FLD-6.7"><select class="fh-select" data-fh="FLD" aria-label="Plan"><option>Studio</option><option>Team</option></select></div></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-select-wrap" data-fh="FLD-6.7"><select class="fh-select" data-fh="FLD" aria-label="Plan"><option>Studio</option><option>Team</option></select></div></div></div>
+```
+
+#### FLD-6.8 · Select, error
+
+```html
+<div class="fh-cluster" style="flex-wrap: nowrap"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-select-wrap" data-fh="FLD-6.8"><select class="fh-select" data-fh="FLD" aria-label="Plan" aria-invalid="true"><option>Studio</option><option>Team</option></select></div></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-select-wrap" data-fh="FLD-6.8"><select class="fh-select" data-fh="FLD" aria-label="Plan" aria-invalid="true"><option>Studio</option><option>Team</option></select></div></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-select-wrap" data-fh="FLD-6.8"><select class="fh-select" data-fh="FLD" aria-label="Plan" aria-invalid="true"><option>Studio</option><option>Team</option></select></div></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-select-wrap" data-fh="FLD-6.8"><select class="fh-select" data-fh="FLD" aria-label="Plan" aria-invalid="true"><option>Studio</option><option>Team</option></select></div></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-select-wrap" data-fh="FLD-6.8"><select class="fh-select" data-fh="FLD" aria-label="Plan" aria-invalid="true"><option>Studio</option><option>Team</option></select></div></div></div>
+```
+
+#### FLD-6.9 · Select, disabled
+
+```html
+<div class="fh-cluster" style="flex-wrap: nowrap"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-select-wrap" data-fh="FLD-6.9"><select class="fh-select" data-fh="FLD" aria-label="Plan" disabled><option>Studio</option><option>Team</option></select></div></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-select-wrap" data-fh="FLD-6.9"><select class="fh-select" data-fh="FLD" aria-label="Plan" disabled><option>Studio</option><option>Team</option></select></div></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-select-wrap" data-fh="FLD-6.9"><select class="fh-select" data-fh="FLD" aria-label="Plan" disabled><option>Studio</option><option>Team</option></select></div></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-select-wrap" data-fh="FLD-6.9"><select class="fh-select" data-fh="FLD" aria-label="Plan" disabled><option>Studio</option><option>Team</option></select></div></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-select-wrap" data-fh="FLD-6.9"><select class="fh-select" data-fh="FLD" aria-label="Plan" disabled><option>Studio</option><option>Team</option></select></div></div></div>
+```
+
+#### FLD-6.10 · Input group
+
+```html
+<div class="fh-cluster" style="flex-wrap: nowrap"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-input-group" data-fh="FLD-6.10"><span>https://</span><input class="fh-input" data-fh="FLD" aria-label="Website" placeholder="company.com"></div></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-input-group" data-fh="FLD-6.10"><span>https://</span><input class="fh-input" data-fh="FLD" aria-label="Website" placeholder="company.com"></div></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-input-group" data-fh="FLD-6.10"><span>https://</span><input class="fh-input" data-fh="FLD" aria-label="Website" placeholder="company.com"></div></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-input-group" data-fh="FLD-6.10"><span>https://</span><input class="fh-input" data-fh="FLD" aria-label="Website" placeholder="company.com"></div></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-input-group" data-fh="FLD-6.10"><span>https://</span><input class="fh-input" data-fh="FLD" aria-label="Website" placeholder="company.com"></div></div></div>
 ```
 
 ## SEG · Segment switch

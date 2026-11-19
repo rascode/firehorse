@@ -46,17 +46,27 @@
     }
 
     /* Auto chips */
+    /* The Required, Optional and Done chips draw the label badge (BDG-1, actions/badge.css) from the input's own
+       required attribute: no markup, and the label can never disagree with the input. */
     &:has(:is(input, textarea, select)[required]) > label::after,
     &.fh-field--optional > label::after {
       content: "Required";
-      padding: 0 var(--fh-inset-tight);
-      border: var(--fh-border-thin) var(--fh-card-border-style, dashed) color-mix(in oklab, var(--fh-color-text) 32%, transparent);
+      box-sizing: border-box;
+      display: inline-flex;
+      align-items: center;
+      block-size: var(--fh-size-badge, 1.25rem);
+      padding-block: 0;
+      padding-inline: var(--fh-size-badge-pad, var(--fh-inset-tight));
+      border: var(--fh-border-thin) var(--fh-card-border-style, dashed) color-mix(in oklab, var(--fh-color-text-muted) 32%, transparent);
       border-radius: var(--fh-radius-pill);
-      font-size: var(--fh-type-fine);
-      line-height: var(--fh-leading-normal);
+      font-family: var(--fh-font-mono);
+      font-size: var(--fh-size-control-caps, var(--fh-type-fine));
+      font-weight: var(--fh-weight-medium);
+      letter-spacing: var(--fh-tracking-wider);
+      line-height: 1;
+      text-transform: uppercase;
       color: color-mix(in oklab, var(--fh-color-text-muted) 78%, var(--fh-color-text));
     }
-
     &.fh-field--optional > label::after {
       content: "Optional";
     }
@@ -64,8 +74,7 @@
     /* Valid + required: the chip settles to a check. */
     &:has(:is(input, textarea, select)[required]:valid:not(:placeholder-shown, [aria-invalid="true"])) > label::after {
       content: "Done";
-      border-style: solid;
-      border-color: color-mix(in oklab, var(--fh-color-success) 50%, transparent);
+      border-color: color-mix(in oklab, var(--fh-color-success) 55%, transparent);
       color: var(--fh-color-success);
     }
 

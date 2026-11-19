@@ -5687,12 +5687,21 @@
 
     &:has(:is(input, textarea, select)[required]) > label:after, &.fh-field--optional > label:after {
       content: "Required";
-      padding: 0 var(--fh-inset-tight);
-      border: var(--fh-border-thin) var(--fh-card-border-style, dashed) color-mix(in oklab, var(--fh-color-text) 32%, transparent);
+      box-sizing: border-box;
+      block-size: var(--fh-size-badge, 1.25rem);
+      padding-block: 0;
+      padding-inline: var(--fh-size-badge-pad, var(--fh-inset-tight));
+      border: var(--fh-border-thin) var(--fh-card-border-style, dashed) color-mix(in oklab, var(--fh-color-text-muted) 32%, transparent);
       border-radius: var(--fh-radius-pill);
-      font-size: var(--fh-type-fine);
-      line-height: var(--fh-leading-normal);
+      font-family: var(--fh-font-mono);
+      font-size: var(--fh-size-control-caps, var(--fh-type-fine));
+      font-weight: var(--fh-weight-medium);
+      letter-spacing: var(--fh-tracking-wider);
+      text-transform: uppercase;
       color: color-mix(in oklab, var(--fh-color-text-muted) 78%, var(--fh-color-text));
+      align-items: center;
+      line-height: 1;
+      display: inline-flex;
     }
 
     &.fh-field--optional > label:after {
@@ -5701,8 +5710,7 @@
 
     &:has(:is(input, textarea, select)[required]:valid:not(:placeholder-shown, [aria-invalid="true"])) > label:after {
       content: "Done";
-      border-style: solid;
-      border-color: color-mix(in oklab, var(--fh-color-success) 50%, transparent);
+      border-color: color-mix(in oklab, var(--fh-color-success) 55%, transparent);
       color: var(--fh-color-success);
     }
 
@@ -5779,7 +5787,8 @@
   .fh-input, .fh-textarea, .fh-select {
     inline-size: 100%;
     min-block-size: var(--fh-field-height, var(--fh-size-control, var(--fh-control-height)));
-    padding: var(--fh-gap-bound) var(--fh-size-control-pad, var(--fh-item-inline));
+    padding-block: 0;
+    padding-inline: var(--fh-size-control-pad, var(--fh-item-inline));
     border: var(--fh-border-thin) solid transparent;
     border-radius: var(--fh-radius-sm);
     color: var(--fh-color-text);
@@ -5831,27 +5840,27 @@
     font-variant-numeric: tabular-nums;
   }
 
-  .fh-field--quiet :is(.fh-input, .fh-textarea, .fh-select), .fh-input--quiet, .fh-textarea--quiet, .fh-select--quiet, .fh-field--quiet .fh-input-group {
+  :is(.fh-input--quiet, .fh-textarea--quiet, .fh-select--quiet), .fh-input-group:has( > .fh-input--quiet) {
     background-color: color-mix(in oklab, var(--fh-color-text) 3.5%, transparent);
     border-color: #0000;
+    outline-color: #0000;
   }
 
-  .fh-field--quiet .fh-input-group > .fh-input, .fh-input-group:has( > .fh-input--quiet) > .fh-input {
+  .fh-input-group:has( > .fh-input--quiet) > .fh-input {
     background-color: #0000;
   }
 
-  .fh-field--quiet :is(.fh-input, .fh-textarea, .fh-select):hover:not(:disabled, :focus), .fh-field--quiet .fh-input-group:hover:not(:focus-within), :is(.fh-input--quiet, .fh-textarea--quiet, .fh-select--quiet):hover:not(:disabled, :focus) {
+  :is(.fh-input--quiet, .fh-textarea--quiet, .fh-select--quiet):hover:not(:disabled, :focus), .fh-input-group:has( > .fh-input--quiet):hover:not(:focus-within) {
     background-color: color-mix(in oklab, var(--fh-color-text) 5%, transparent);
   }
 
-  .fh-field--quiet :is(.fh-input, .fh-textarea, .fh-select):focus, .fh-field--quiet .fh-input-group:focus-within, :is(.fh-input--quiet, .fh-textarea--quiet, .fh-select--quiet):focus {
+  :is(.fh-input--quiet, .fh-textarea--quiet, .fh-select--quiet):focus, .fh-input-group:has( > .fh-input--quiet):focus-within {
     background-color: color-mix(in oklab, var(--fh-color-text) 6%, transparent);
-    box-shadow: 0 0 0 1px color-mix(in oklab, var(--fh-color-text) 22%, transparent);
   }
 
   .fh-textarea {
-    min-block-size: 7.5rem;
-    padding-block: var(--fh-item-block);
+    min-block-size: calc(var(--fh-size-control, var(--fh-control-height)) * 3.33);
+    padding-block: calc(var(--fh-size-control-pad, var(--fh-item-inline)) / 2);
     resize: vertical;
     field-sizing: content;
   }
@@ -5868,15 +5877,15 @@
 
     &:after {
       content: "";
+      inline-size: var(--fh-size-icon, 1rem);
+      block-size: var(--fh-size-icon, 1rem);
       background-color: var(--fh-color-text-muted);
-      block-size: 1rem;
-      inline-size: 1rem;
       mask: var(--fh-icon-chevron-down) center / contain no-repeat;
       pointer-events: none;
       margin-block: auto;
       position: absolute;
       inset-block: 0;
-      inset-inline-end: var(--fh-gap-grouped);
+      inset-inline-end: var(--fh-size-control-pad, var(--fh-item-inline));
     }
   }
 
@@ -6007,16 +6016,16 @@
     }
 
     & > :not(.fh-input) {
-      padding-inline: var(--fh-inset-control);
+      padding-inline: var(--fh-size-control-pad, var(--fh-inset-control));
       color: var(--fh-color-text-subtle);
       font-family: var(--fh-font-mono);
-      font-size: var(--fh-type-caption);
+      font-size: var(--fh-size-control-text, var(--fh-type-caption));
       white-space: nowrap;
     }
   }
 
   .fh-input-group > .fh-input-reveal {
-    inline-size: var(--fh-field-height, var(--fh-control-height));
+    inline-size: var(--fh-field-height, var(--fh-size-control, var(--fh-control-height)));
     border-radius: var(--fh-radius-sm);
     color: var(--fh-color-text-subtle);
     cursor: var(--fh-cursor-action);
@@ -6031,8 +6040,8 @@
 
     &:before {
       content: "";
-      block-size: 1.125rem;
-      inline-size: 1.125rem;
+      inline-size: var(--fh-size-icon, 1.125rem);
+      block-size: var(--fh-size-icon, 1.125rem);
       mask: var(--fh-icon-eye) center / contain no-repeat;
       background-color: currentColor;
     }
@@ -7689,10 +7698,10 @@
 
   .fh-field--dictate[data-listening] .fh-dictate__mode[data-mode="voice"]:after {
     content: "";
+    inline-size: calc(var(--fh-size-badge, 1.25rem) / 3);
     aspect-ratio: 1;
     border-radius: var(--fh-radius-round);
     background-color: var(--fh-color-danger);
-    inline-size: .4rem;
     animation: fh-dictate-blink var(--fh-duration-pulse) var(--fh-ease-in-out) infinite;
   }
 
@@ -7732,7 +7741,7 @@
   .fh-dictate__wave {
     align-items: center;
     gap: var(--fh-border-heavy);
-    block-size: .9rem;
+    block-size: var(--fh-size-icon, .9rem);
     display: inline-flex;
 
     & > i {

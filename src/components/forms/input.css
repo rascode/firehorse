@@ -1,6 +1,20 @@
 /*
- * Firehorse — Input (FLD)
+ * Firehorse — Field (FLD): the controls
  * components/forms · layer fh.components · docs /forms/#FLD
+ * Rebuilt on the size scale (Rascode, 2026-11-19): the control is the part; the labelled field (fh-field) is a
+ * component, rebuilt on the Components list.
+ *
+ *   <input class="fh-input" type="email">                         Text (FLD-1)
+ *   <textarea class="fh-textarea"></textarea>                     Textarea
+ *   <div class="fh-select-wrap"><select class="fh-select">…</select></div>   Select
+ *   <input class="fh-input fh-input--quiet">                      Quiet: each control names its own look
+ *
+ * Looks: the field frame (field-frame.css) by default · fh-input--quiet, fh-textarea--quiet, fh-select--quiet (a
+ *   faint lift, no frame). States, not variants: :user-invalid or aria-invalid="true" (error), disabled.
+ * Size: data-fh-size (xs to xl) on the control or any ancestor; the control rail sets the height, the inset, the
+ *   text and the select's chevron, so a field is as tall as a button beside it. There are no size classes.
+ *   Density never changes a control.
+ * Spacing reads tokens only (scripts/lint.mjs, SPACING_STRICT).
  */
 
 @layer fh.components {
@@ -12,7 +26,8 @@
   .fh-select {
     inline-size: 100%;
     min-block-size: var(--fh-field-height, var(--fh-size-control, var(--fh-control-height)));
-    padding: var(--fh-gap-bound) var(--fh-size-control-pad, var(--fh-item-inline));
+    padding-block: 0;
+    padding-inline: var(--fh-size-control-pad, var(--fh-item-inline));
     border: var(--fh-border-thin) solid transparent;
     border-radius: var(--fh-radius-sm);
     color: var(--fh-color-text);
@@ -67,39 +82,32 @@
     font-variant-numeric: tabular-nums;
   }
 
-  /* Quiet field (FLD-3): faint fill, no border — a barely-there lift off
-   * the canvas. Pair with .fh-field--quiet on the field wrapper, or put
-   * .fh-input--quiet / .fh-textarea--quiet / .fh-select--quiet on the control. */
-  .fh-field--quiet :is(.fh-input, .fh-textarea, .fh-select),
-  .fh-input--quiet,
-  .fh-textarea--quiet,
-  .fh-select--quiet,
-  .fh-field--quiet .fh-input-group {
+  /* Quiet (FLD-3): a faint lift off the canvas, no frame. The control names it; a group with a quiet control
+   * takes the look as one field. */
+  :is(.fh-input--quiet, .fh-textarea--quiet, .fh-select--quiet),
+  .fh-input-group:has(> .fh-input--quiet) {
     border-color: transparent;
+    outline-color: transparent;
     background-color: color-mix(in oklab, var(--fh-color-text) 3.5%, transparent);
   }
 
-  .fh-field--quiet .fh-input-group > .fh-input,
   .fh-input-group:has(> .fh-input--quiet) > .fh-input {
     background-color: transparent;
   }
 
-  .fh-field--quiet :is(.fh-input, .fh-textarea, .fh-select):hover:not(:disabled, :focus),
-  .fh-field--quiet .fh-input-group:hover:not(:focus-within),
-  :is(.fh-input--quiet, .fh-textarea--quiet, .fh-select--quiet):hover:not(:disabled, :focus) {
+  :is(.fh-input--quiet, .fh-textarea--quiet, .fh-select--quiet):hover:not(:disabled, :focus),
+  .fh-input-group:has(> .fh-input--quiet):hover:not(:focus-within) {
     background-color: color-mix(in oklab, var(--fh-color-text) 5%, transparent);
   }
 
-  .fh-field--quiet :is(.fh-input, .fh-textarea, .fh-select):focus,
-  .fh-field--quiet .fh-input-group:focus-within,
-  :is(.fh-input--quiet, .fh-textarea--quiet, .fh-select--quiet):focus {
+  :is(.fh-input--quiet, .fh-textarea--quiet, .fh-select--quiet):focus,
+  .fh-input-group:has(> .fh-input--quiet):focus-within {
     background-color: color-mix(in oklab, var(--fh-color-text) 6%, transparent);
-    box-shadow: 0 0 0 1px color-mix(in oklab, var(--fh-color-text) 22%, transparent);
   }
 
   .fh-textarea {
-    min-block-size: 7.5rem;
-    padding-block: var(--fh-item-block);
+    min-block-size: calc(var(--fh-size-control, var(--fh-control-height)) * 3.33);
+    padding-block: calc(var(--fh-size-control-pad, var(--fh-item-inline)) / 2);
     resize: vertical;
     field-sizing: content;
   }
@@ -120,10 +128,10 @@
       content: "";
       position: absolute;
       inset-block: 0;
-      inset-inline-end: var(--fh-gap-grouped);
-      inline-size: 1rem;
+      inset-inline-end: var(--fh-size-control-pad, var(--fh-item-inline));
+      inline-size: var(--fh-size-icon, 1rem);
       margin-block: auto;
-      block-size: 1rem;
+      block-size: var(--fh-size-icon, 1rem);
       background-color: var(--fh-color-text-muted);
       mask: var(--fh-icon-chevron-down) center / contain no-repeat;
       pointer-events: none;

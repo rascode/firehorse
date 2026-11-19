@@ -60,7 +60,7 @@
   /* Recording: a red dot and the clock ride the Transcribe button. */
   .fh-field--dictate[data-listening] .fh-dictate__mode[data-mode="voice"]::after {
     content: "";
-    inline-size: 0.4rem;
+    inline-size: calc(var(--fh-size-badge, 1.25rem) / 3);
     aspect-ratio: 1;
     border-radius: var(--fh-radius-round);
     background-color: var(--fh-color-danger);
@@ -104,7 +104,7 @@
     display: inline-flex;
     align-items: center;
     gap: var(--fh-border-heavy);
-    block-size: 0.9rem;
+    block-size: var(--fh-size-icon, 0.9rem);
 
     & > i {
       inline-size: var(--fh-border-heavy);
