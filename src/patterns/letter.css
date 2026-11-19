@@ -26,7 +26,7 @@
     }
   }
 
-  @container (inline-size >= 52rem) {
+  @container (inline-size >= 48rem) {
     .fh-letter {
       grid-template-columns: minmax(0, 1.35fr) minmax(12rem, 0.65fr);
     }

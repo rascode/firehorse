@@ -109,7 +109,7 @@
     text-transform: uppercase;
   }
 
-  @container (inline-size >= 52rem) {
+  @container (inline-size >= 48rem) {
     .fh-cta-band {
       grid-template-columns: minmax(0, 1fr) auto;
       align-items: end;

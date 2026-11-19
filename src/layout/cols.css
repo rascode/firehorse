@@ -47,7 +47,7 @@
     column-gap: var(--fh-cols-gutter, var(--fh-space-6));
   }
 
-  @container fh-cols (inline-size >= 40rem) {
+  @container fh-cols (inline-size >= 48rem) {
     .fh-cols {
     & > [data-span-md="1"] { grid-column: auto / span min(1, var(--fh-cols, 12)); }
     & > [data-start-md="1"] { grid-column-start: 1; }
@@ -84,7 +84,7 @@
     }
   }
 
-  @container fh-cols (inline-size >= 60rem) {
+  @container fh-cols (inline-size >= 64rem) {
     .fh-cols {
       & > [data-span] { grid-column: auto / span var(--fh-cols, 12); }
     & > [data-span="1"] { grid-column-end: span min(1, var(--fh-cols, 12)); }

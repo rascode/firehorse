@@ -43,7 +43,7 @@
     align-items: center;
   }
 
-  @container (inline-size >= 60rem) {
+  @container (inline-size >= 64rem) {
     .fh-hero-split {
       grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       gap: var(--fh-gap-separated);

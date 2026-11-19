@@ -179,7 +179,7 @@
   /* When the sidebar wraps on top (work area under 34rem beside a 15rem
    * sidebar: 49rem) it scrolls away with the page instead of sticking,
    * so it never peeks out under the bar or a pinned dock. */
-  @container fh-app (inline-size < 49rem) {
+  @container fh-app (inline-size < 48rem) {
     .fh-app__side {
       position: static;
       max-block-size: none;
@@ -190,7 +190,7 @@
   }
 
   /* Sidebar wrapped on top (it is far wider than a sidebar): one row. */
-  @container fh-app-side (inline-size >= 18rem) {
+  @container fh-app-side (inline-size >= 30rem) {
     .fh-app__side-inner {
       flex-direction: row;
       flex-wrap: wrap;
@@ -249,7 +249,7 @@
   .fh-app[data-fh-side="rail"] > .fh-app__side { flex: 0 0 var(--fh-app-side, 15rem); }
 
   /* Only a rail is this narrow: icons only, centred. */
-  @container fh-app-side (inline-size < 8rem) {
+  @container fh-app-side (inline-size < 30rem) {
     .fh-app__side-inner { align-items: center; padding-inline: var(--fh-gap-related); }
     .fh-app__side-head { flex-direction: column; }
     .fh-app__brand { padding-inline: 0; & > :not(.fh-icon) { display: none; } }
@@ -266,7 +266,7 @@
   }
 
   /* Wrapped on top, the toggle has nothing to collapse. */
-  @container fh-app-side (inline-size >= 18rem) {
+  @container fh-app-side (inline-size >= 30rem) {
     .fh-app__side-toggle { display: none; }
   }
 
@@ -555,7 +555,7 @@
   }
 
   /* Rail, and only while the sidebar stands beside the work area. */
-  @container fh-app (inline-size >= 49rem) {
+  @container fh-app (inline-size >= 48rem) {
     .fh-app.fh-app--rail:is([data-fh-side="rail"], :has(.fh-app__side-state:checked)) > .fh-app__side {
       flex-basis: var(--fh-app-rail, 3.5rem);
       inline-size: var(--fh-app-rail, 3.5rem);
@@ -674,7 +674,7 @@
     background-color: transparent;
   }
 
-  @container fh-app (inline-size < 49rem) {
+  @container fh-app (inline-size < 48rem) {
     .fh-app.fh-app--rail > .fh-app__side,
     .fh-app.fh-app--rail:is([data-fh-side="rail"], :has(.fh-app__side-state:checked)) > .fh-app__side {
       position: fixed;
@@ -737,7 +737,7 @@
    sidebar is that popover and still has to sit in the flow. Under 49rem
    it stays hidden until the menu opens it. */
 @layer fh.utilities {
-  @container fh-app (inline-size >= 49rem) {
+  @container fh-app (inline-size >= 48rem) {
     .fh-app.fh-app--rail > .fh-app__side[popover]:not(:popover-open) {
       display: block;
     }

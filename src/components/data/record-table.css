@@ -81,7 +81,7 @@
     & dd:empty::before { content: "—"; color: var(--fh-color-text-subtle); }
 
     /* Restricted room: the value sits under its label, flush left. */
-    @container fh-kv-row (width < 18rem) {
+    @container fh-kv-row (width < 30rem) {
       & dt { flex: 0 1 auto; min-inline-size: 0; }
       & dd { flex-basis: 100%; text-align: start; }
       & dd > .fh-value { justify-content: flex-start; }
@@ -163,7 +163,7 @@
   .fh-review__muted { color: var(--fh-color-text-muted); }
   .fh-review__quote { color: var(--fh-color-text); white-space: pre-line; }
 
-  @container fh-review (inline-size >= 36rem) {
+  @container fh-review (inline-size >= 30rem) {
     :is(.fh-record-table--review, .fh-review) > div { grid-template-columns: 9rem minmax(0, 1fr) auto; }
     :is(.fh-record-table--review, .fh-review) > div > dt { padding-block-start: calc(var(--fh-gap-bound) / 2); }
     :is(.fh-record-table--review, .fh-review) > div > dd { grid-column: 2; }
@@ -201,7 +201,7 @@
     }
   }
 
-  @container fh-dl (inline-size >= 28rem) {
+  @container fh-dl (inline-size >= 30rem) {
     :is(.fh-record-table--stacked, .fh-dl) > div {
       grid-template-columns: var(--fh-record-table-label, 11rem) minmax(0, 1fr);
       gap: var(--fh-gap-grouped-wide);

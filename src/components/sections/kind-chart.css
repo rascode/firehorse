@@ -179,7 +179,7 @@
   }
 
   /* Narrow: a long line keeps every other x label. */
-  @container fh-chart (inline-size < 28rem) {
+  @container fh-chart (inline-size < 30rem) {
     .fh-chart--line .fh-chart__x > li:nth-child(even) {
       visibility: hidden;
     }

@@ -165,7 +165,7 @@
     & :is(.fh-input, .fh-select) { min-block-size: 2rem; padding-block: var(--fh-gap-bound); font-size: var(--fh-text-small); }
   }
 
-  @container fh-dialog (inline-size < 24rem) {
+  @container fh-dialog (inline-size < 30rem) {
     .fh-detail__fields > div { grid-template-columns: minmax(0, 1fr); gap: var(--fh-gap-bound); }
   }
 

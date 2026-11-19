@@ -198,7 +198,7 @@
     }
   }
 
-  @container fh-sidecar (max-inline-size: 22rem) {
+  @container fh-sidecar (max-inline-size: 30rem) {
     .fh-sidecar__resize {
       display: none;
     }

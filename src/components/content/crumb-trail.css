@@ -339,12 +339,12 @@
   }
 
   /* The steps reach the crumb buttons only: the menus' rows keep their name and meta. */
-  @container fh-masthead (inline-size < 56rem) {
+  @container fh-masthead (inline-size < 64rem) {
     /* Narrow bars: the name gives way (ellipsis) so the tools never cover it. */
     .fh-masthead--app-crumbs .fh-crumb__button > .fh-crumb__name { flex: 0 1 auto; min-inline-size: 0; }
   }
 
-  @container fh-masthead (inline-size < 40rem) {
+  @container fh-masthead (inline-size < 48rem) {
     .fh-masthead--app-crumbs {
       & .fh-crumb--area > .fh-crumb__button > .fh-crumb__name { display: none; }
     }

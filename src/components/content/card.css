@@ -222,7 +222,7 @@
   }
 
   /* On a narrow card, the footer stacks. */
-  @container fh-card (inline-size < 17rem) {
+  @container fh-card (inline-size < 30rem) {
     .fh-card__footer {
       flex-direction: column;
       align-items: flex-start;

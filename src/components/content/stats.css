@@ -61,7 +61,7 @@
 
   /* Two, three or four-plus figures: one row once there's room,
    * otherwise pairs. Never leaves an orphan cell for 2 or 3 items. */
-  @container (inline-size >= 34rem) {
+  @container (inline-size >= 30rem) {
     .fh-stats {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
@@ -71,7 +71,7 @@
     }
   }
 
-  @container (inline-size >= 56rem) {
+  @container (inline-size >= 64rem) {
     .fh-stats {
       grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
     }

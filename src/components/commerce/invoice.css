@@ -144,7 +144,7 @@
   .fh-invoice__items td:not(:first-child) { color: var(--fh-color-text-muted); }
   .fh-invoice__items td:last-child { color: var(--fh-color-text); font-weight: var(--fh-weight-bold); }
   .fh-invoice__items small { display: block; color: var(--fh-color-text-subtle); }
-  @container fh-invoice (inline-size < 26rem) {
+  @container fh-invoice (inline-size < 30rem) {
     .fh-invoice__items :is(th, td):nth-child(3) { display: none; }
   }
 

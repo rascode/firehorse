@@ -75,7 +75,7 @@
     }
   }
 
-  @container fh-list (inline-size < 22rem) {
+  @container fh-list (inline-size < 30rem) {
     .fh-list > li {
       grid-template-columns: auto minmax(0, 1fr);
 

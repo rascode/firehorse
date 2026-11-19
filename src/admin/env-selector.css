@@ -95,7 +95,7 @@
     white-space: nowrap;
   }
 
-  @container fh-app (inline-size < 40rem) {
+  @container fh-app (inline-size < 48rem) {
     .fh-env__host { display: none; }
     /* Phones: the bar keeps the environment and account; the scheme switch
        moves out (it stays on the sign-in screen). */

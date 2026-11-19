@@ -132,7 +132,7 @@
   .fh-diff__side[data-side="old"]:has(> [data-diff="ctx"]),
   .fh-diff__side:empty { display: none; }
 
-  @container (width >= 40rem) {
+  @container (width >= 48rem) {
     .fh-diff__row {
       display: grid;
       grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);

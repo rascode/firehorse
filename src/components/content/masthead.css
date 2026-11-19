@@ -442,12 +442,12 @@
     }
   }
 
-  @container fh-masthead (inline-size < 56rem) {
+  @container fh-masthead (inline-size < 64rem) {
     .fh-masthead__summary .fh-summary-chip__value { display: none; }
     .fh-masthead__summary .fh-summary-chip:has(.fh-summary-chip__short) .fh-summary-chip__short { display: inline; }
   }
 
-  @container fh-masthead (inline-size < 40rem) {
+  @container fh-masthead (inline-size < 48rem) {
     .fh-masthead__summary .fh-summary-chip:not(:first-child) { display: none; }
     .fh-masthead__summary .fh-summary-chip:first-child .fh-summary-chip__value { display: none; }
     .fh-masthead__summary .fh-summary-chip:first-child .fh-summary-chip__short { display: inline; }

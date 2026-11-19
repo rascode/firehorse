@@ -180,7 +180,7 @@
   @container (inline-size < 48rem) {
     .fh-banner--announce .fh-banner__text > span { display: none; }
   }
-  @container (inline-size < 32rem) {
+  @container (inline-size < 30rem) {
     .fh-banner--announce .fh-banner__tag { display: none; }
     .fh-banner--announce .fh-banner__text { padding-inline-start: var(--_inset); border: 0; }
   }

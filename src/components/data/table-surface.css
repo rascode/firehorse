@@ -430,7 +430,7 @@
     & .fh-tbl__card[data-open] dl > div:not([data-sum]) ~ div:not([data-sum]) { border-block-start: var(--_etch) color-mix(in oklab, var(--_soft) 55%, transparent); }
     &[data-inner="none"] .fh-tbl__card[data-open] dl > div:not([data-sum]) ~ div:not([data-sum]) { border-block-start-color: transparent; }
   }
-  @container fh-tbl (inline-size < 44rem) {
+  @container fh-tbl (inline-size < 48rem) {
     .fh-tbl__card { grid-template-columns: 1.25rem minmax(0, 1fr) 6.5rem 6rem 1.5rem 2rem; column-gap: var(--fh-gap-grouped); row-gap: 0; padding-block: var(--_row); cursor: var(--fh-cursor-action); }
     .fh-tbl__card > .fh-tbl__pick { grid-area: 1 / 1; }
     .fh-tbl__card-lead { grid-area: 1 / 2; font-size: inherit; overflow: hidden; }
@@ -445,7 +445,7 @@
     .fh-tbl__card[data-open] dl > div:not([data-sum]) ~ div:not([data-sum]) { border-block-start: var(--_etch) color-mix(in oklab, var(--_soft) 55%, transparent); }
     .fh-tbl[data-inner="none"] .fh-tbl__card[data-open] dl > div:not([data-sum]) ~ div:not([data-sum]) { border-block-start-color: transparent; }
   }
-  @container fh-tbl (inline-size < 26rem) {
+  @container fh-tbl (inline-size < 30rem) {
     .fh-tbl__card { grid-template-columns: 1.25rem minmax(0, 1fr) auto 1.5rem 2rem; }
     .fh-tbl__card dl > [data-sum="status"] { display: none; }
     .fh-tbl__card dl > [data-sum="figure"] { grid-column: 3; }
@@ -793,7 +793,7 @@
     &[data-frozen] { cursor: default; }
   }
   .fh-tbl__ghost { position: absolute; z-index: 10; padding: 0.4rem 0.75rem; border: var(--_etch) var(--fh-color-accent); border-radius: var(--fh-radius-md); background: var(--fh-color-canvas); pointer-events: none; rotate: -2deg; }
-  @container fh-tbl (inline-size < 40rem) { .fh-tbl__timeline { --fh-tbl-names: 11rem; } }
+  @container fh-tbl (inline-size < 48rem) { .fh-tbl__timeline { --fh-tbl-names: 11rem; } }
 
   /* —— Gallery: records as tiles (a cover, the lead, a few values on soft rules) —— */
   .fh-tbl__gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr)); gap: var(--fh-gap-sectioned, 1.25rem); padding: var(--fh-inset-card); }

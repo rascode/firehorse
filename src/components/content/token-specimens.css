@@ -45,7 +45,7 @@
     }
   }
 
-  @container (inline-size >= 40rem) {
+  @container (inline-size >= 48rem) {
     .fh-swatches-ramp {
       grid-template-columns: repeat(auto-fit, minmax(5.5rem, 1fr));
     }
@@ -93,7 +93,7 @@
     }
   }
 
-  @container (inline-size >= 40rem) {
+  @container (inline-size >= 48rem) {
     .fh-tone-swatches {
       grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--fh-measure-title)), 1fr));
     }
@@ -131,7 +131,7 @@
     }
   }
 
-  @container (inline-size >= 40rem) {
+  @container (inline-size >= 48rem) {
     .fh-type-scale > div:not(.fh-type-scale) {
       grid-template-columns: var(--fh-measure-title) minmax(0, 1fr);
     }
@@ -165,7 +165,7 @@
     }
   }
 
-  @container (inline-size >= 40rem) {
+  @container (inline-size >= 48rem) {
     .fh-space-scale > div {
       grid-template-columns: var(--fh-measure-title) auto minmax(0, 1fr);
     }
@@ -193,7 +193,7 @@
     }
   }
 
-  @container (inline-size >= 40rem) {
+  @container (inline-size >= 48rem) {
     .fh-radius-scale {
       grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--fh-measure-title)), 1fr));
     }

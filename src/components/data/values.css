@@ -250,7 +250,7 @@
 
   /* A narrow slot (a grid column, a sidecar at its smallest): the identity avatar steps down to the inline
    * size, and the stat keeps its figure and drops its label, so the name keeps the room. */
-  @container fh-entity (max-width: 14rem) {
+  @container fh-entity (max-width: 30rem) {
     .fh-value .fh-entity { --_avatar: var(--fh-value-avatar-inline, var(--fh-avatar-inline)); --fh-avatar-initials: var(--fh-type-label); }
     .fh-value .fh-entity { gap: var(--fh-gap-related); padding-inline-start: var(--fh-gap-bound); }
     .fh-value .fh-entity-picker > .fh-entity { padding-inline-end: var(--fh-gap-related); }

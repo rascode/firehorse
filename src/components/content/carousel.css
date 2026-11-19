@@ -80,7 +80,7 @@
   }
 
   /* Wider slots show a peek of the next panel. */
-  @container fh-carousel (inline-size >= 40rem) {
+  @container fh-carousel (inline-size >= 48rem) {
     .fh-carousel__track {
       --fh-carousel-slide: 86%;
     }

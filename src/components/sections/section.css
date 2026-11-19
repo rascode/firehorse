@@ -120,7 +120,7 @@
   }
 
   /* Narrow slot: the chips drop onto their own line under the title. */
-  @container fh-panel-section (inline-size < 26rem) {
+  @container fh-panel-section (inline-size < 30rem) {
     .fh-panel-section__chips {
       order: 3;
       flex: 1 1 100%;

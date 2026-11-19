@@ -13,9 +13,9 @@
 .pg-preset { min-inline-size: 12rem; }
 .pg-preset .fh-select { min-block-size: 2rem; padding-block: 0.25rem; font-size: var(--fh-text-small); }
 .pg-app { display: grid; grid-template-columns: minmax(0, 1fr); min-block-size: calc(100dvh - 3.5rem); }
-@container pg (inline-size >= 52rem) { .pg-app { grid-template-columns: 17rem minmax(0, 1fr); } }
+@container pg (inline-size >= 48rem) { .pg-app { grid-template-columns: 17rem minmax(0, 1fr); } }
 .pg-library { display: grid; align-content: start; gap: var(--fh-space-3); padding: var(--fh-space-4); border-inline-end: var(--fh-border-thin) solid var(--fh-color-border); background: var(--fh-color-surface); }
-@container pg (inline-size >= 52rem) { .pg-library { position: sticky; inset-block-start: 3.5rem; max-block-size: calc(100dvh - 3.5rem); overflow-y: auto; } }
+@container pg (inline-size >= 48rem) { .pg-library { position: sticky; inset-block-start: 3.5rem; max-block-size: calc(100dvh - 3.5rem); overflow-y: auto; } }
 .pg-group { display: grid; gap: var(--fh-space-1); }
 .pg-group > p { margin: var(--fh-space-3) 0 var(--fh-space-1); }
 .pg-item {

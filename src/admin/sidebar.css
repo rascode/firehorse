@@ -903,7 +903,7 @@
   }
 
   /* Sheet on a narrow host */
-  @container fh-sidebar-host (inline-size < 20rem) {
+  @container fh-sidebar-host (inline-size < 30rem) {
     .fh-sidebar {
       position: fixed;
       inset-block: 0;

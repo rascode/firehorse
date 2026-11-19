@@ -115,7 +115,7 @@
     animation: fh-dictate-blink var(--fh-duration-scene) var(--fh-ease-in-out) infinite;
   }
 
-  @container fh-app (inline-size < 40rem) {
+  @container fh-app (inline-size < 48rem) {
     .fh-app-composer { flex-wrap: wrap; }
     .fh-app-composer > .fh-field--dictate { flex-basis: 100%; }
   }

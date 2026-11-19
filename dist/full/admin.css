@@ -123,7 +123,7 @@
     margin-block-start: auto;
   }
 
-  @container fh-app (inline-size < 49rem) {
+  @container fh-app (inline-size < 48rem) {
     .fh-app__side {
       border-inline-end: 0;
       border-block-end: var(--fh-border-thin) var(--fh-card-border-style, dashed) var(--fh-color-etch);
@@ -133,7 +133,7 @@
     }
   }
 
-  @container fh-app-side (inline-size >= 18rem) {
+  @container fh-app-side (inline-size >= 30rem) {
     .fh-app__side-inner {
       min-block-size: 0;
       padding-block: var(--fh-inset-control);
@@ -200,7 +200,7 @@
     flex: 0 0 var(--fh-app-side, 15rem);
   }
 
-  @container fh-app-side (inline-size < 8rem) {
+  @container fh-app-side (inline-size < 30rem) {
     .fh-app__side-inner {
       padding-inline: var(--fh-gap-related);
       align-items: center;
@@ -246,7 +246,7 @@
     }
   }
 
-  @container fh-app-side (inline-size >= 18rem) {
+  @container fh-app-side (inline-size >= 30rem) {
     .fh-app__side-toggle {
       display: none;
     }
@@ -534,7 +534,7 @@
     inset-inline-start: 0;
   }
 
-  @container fh-app (inline-size >= 49rem) {
+  @container fh-app (inline-size >= 48rem) {
     .fh-app.fh-app--rail:is([data-fh-side="rail"], :has(.fh-app__side-state:checked)) > .fh-app__side {
       flex-basis: var(--fh-app-rail, 3.5rem);
       inline-size: var(--fh-app-rail, 3.5rem);
@@ -638,7 +638,7 @@
     background-color: #0000;
   }
 
-  @container fh-app (inline-size < 49rem) {
+  @container fh-app (inline-size < 48rem) {
     .fh-app.fh-app--rail > .fh-app__side, .fh-app.fh-app--rail:is([data-fh-side="rail"], :has(.fh-app__side-state:checked)) > .fh-app__side {
       inline-size: min(var(--fh-app-side, 15rem), 100%);
       max-inline-size: var(--fh-app-side, 15rem);
@@ -1536,7 +1536,7 @@
     }
   }
 
-  @container fh-sidebar-host (inline-size < 20rem) {
+  @container fh-sidebar-host (inline-size < 30rem) {
     .fh-sidebar {
       z-index: var(--fh-z-overlay);
       inline-size: min(var(--fh-sidebar-width, 15rem), 92vw);
@@ -1623,7 +1623,7 @@
     white-space: nowrap;
   }
 
-  @container fh-app (inline-size < 40rem) {
+  @container fh-app (inline-size < 48rem) {
     .fh-env__host, .fh-app__bar-end > .fh-segmented {
       display: none;
     }
@@ -1899,7 +1899,7 @@
     animation: fh-dictate-blink var(--fh-duration-scene) var(--fh-ease-in-out) infinite;
   }
 
-  @container fh-app (inline-size < 40rem) {
+  @container fh-app (inline-size < 48rem) {
     .fh-app-composer {
       flex-wrap: wrap;
     }
@@ -2849,7 +2849,7 @@
 }
 
 @layer fh.utilities {
-  @container fh-app (inline-size >= 49rem) {
+  @container fh-app (inline-size >= 48rem) {
     .fh-app.fh-app--rail > .fh-app__side[popover]:not(:popover-open) {
       display: block;
     }

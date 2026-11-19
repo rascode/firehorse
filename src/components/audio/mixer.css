@@ -53,7 +53,7 @@
     & small { overflow: hidden; color: var(--fh-color-text-subtle); font-family: var(--fh-font-mono); font-size: var(--fh-text-micro); letter-spacing: var(--fh-tracking-wider); text-overflow: ellipsis; text-transform: uppercase; white-space: nowrap; }
   }
   .fh-channel__value { min-inline-size: 3.5rem; color: var(--fh-color-text-subtle); font-family: var(--fh-font-mono); font-size: var(--fh-text-label); font-variant-numeric: tabular-nums; text-align: end; }
-  @container fh-mixer (inline-size < 36rem) {
+  @container fh-mixer (inline-size < 30rem) {
     .fh-channel { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "name buttons" "wave wave" "gain gain"; }
   }
 

@@ -177,7 +177,7 @@
     }
   }
 
-  @container fh-record (inline-size < 44rem) {
+  @container fh-record (inline-size < 48rem) {
     .fh-record {
       grid-template-columns: auto minmax(0, 1fr);
       grid-template-areas:

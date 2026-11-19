@@ -87,7 +87,7 @@
     & ol:has(a:hover) a:not(:hover) { color: color-mix(in oklab, var(--fh-color-text) 35%, transparent); }
   }
 
-  @container fh-overlay (inline-size >= 56rem) {
+  @container fh-overlay (inline-size >= 64rem) {
     .fh-overlay-nav:popover-open { grid-template-columns: minmax(0, 1.6fr) minmax(16rem, 1fr); align-items: end; }
   }
 

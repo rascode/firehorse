@@ -43,7 +43,7 @@
    *   </div> */
   .fh-dt--records .fh-dt__table td > :is(.fh-chip, .fh-value) { vertical-align: middle; }
 
-  @container fh-dt (inline-size < 36rem) {
+  @container fh-dt (inline-size < 30rem) {
     .fh-dt--records .fh-dt__scroll { max-block-size: none; overflow: visible; }
 
     .fh-dt--records .fh-dt__table {
@@ -195,7 +195,7 @@
     }
 
     /* Nested here, not a top level query, so the public build drops it whole. */
-    @container fh-dt (inline-size < 36rem) {
+    @container fh-dt (inline-size < 30rem) {
       &.fh-dt--records .fh-dt__table {
         /* Toggle and reference share the first line; the other cells follow under the reference. */
         & tbody tr:has(> td > .fh-dt__expand) {
@@ -293,7 +293,7 @@
     /* Columns size to their values: the tree column holds the indent and the name on one line and takes the
      * leftover width; the others keep only what their values need. Narrower than the content, the name ends in
      * an ellipsis (the link's text, its accessible name, stays whole). Under 36rem the rows stack as above. */
-    @container fh-dt (inline-size >= 36rem) {
+    @container fh-dt (inline-size >= 30rem) {
       & .fh-dt__table {
         inline-size: 100%;
         table-layout: auto;

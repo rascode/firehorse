@@ -91,7 +91,7 @@
     --fh-footer-panel-columns: 3;
   }
 
-  @container fh-frame (inline-size >= 78rem) {
+  @container fh-frame (inline-size >= 80rem) {
     .fh-footer--panel .fh-footer__columns {
       /* The grid's own left rule sits inside the panel's, so take it off the panel's width. */
       --_panel: calc(min(var(--fh-panel-size, 52rem), 100% - var(--fh-panel-gutter, 3rem)) - var(--fh-border-thin));

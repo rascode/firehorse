@@ -28,6 +28,8 @@ for (const f of new Set([...coreFiles, ...files])) for (const m of read(f).match
 // CSS custom functions: @function --name(--arg <type>, …) defines its arguments for its own body.
 for (const f of new Set([...coreFiles, ...files])) for (const m of read(f).matchAll(/@function\s+--[\w-]+\(([^)]*)\)/g)) for (const arg of m[1].matchAll(/(--[\w-]+)/g)) defined.add(arg[1]);
 
+const TIERS = new Set([30, 48, 64, 80]);
+const sizeClasses = [];
 const PRIMITIVE = /--fh-(gray|ember|sky|lime|orange|teal|fuchsia|violet|rose|amber|green|red)-\d+/;
 for (const f of files) {
   const rel = relative(target, f);
@@ -48,6 +50,12 @@ for (const f of files) {
     if (/!important/.test(line) && !/(reset\.css|document\.css)/.test(rel)) errors.push(`${at} !important outside reset/motion safety`);
     const mq = line.match(/@media\s+([^{]+)/);
     if (mq && /(min|max)-width|width\s*[<>]/.test(mq[1])) errors.push(`${at} viewport width media query — use @container`);
+    // Width tiers (the size scale plan, Rascode 2026-11-19): a container query may only use the four tier widths,
+    // Narrow 30rem, Regular 48rem, Wide 64rem, Expanded 80rem.
+    const cq = line.match(/@container\b([^{]*)/);
+    if (cq) for (const w of cq[1].matchAll(/(\d*\.?\d+)(rem|px|em|ch)\b/g)) if (!(w[2] === "rem" && TIERS.has(Number(w[1])))) errors.push(`${at} container width ${w[0]} is not a tier: use 30rem, 48rem, 64rem or 80rem`);
+    // One way to set a size: data-fh-size. Per-part size classes are gone (a clean slate, Rascode 2026-11-19).
+    for (const m of line.matchAll(/\.(fh-[\w-]+--(?:xs|sm|md|lg|xl|2xl))(?![\w-])/g)) sizeClasses.push(`${at} .${m[1]} — set a size with data-fh-size`);
     for (const m of line.matchAll(/var\((--[\w-]+)\s*(,)?/g)) {
       const [, name, hasFallback] = m;
       if (!defined.has(name) && !hasFallback && !name.startsWith("--font-rascode")) errors.push(`${at} ${name} is never defined and has no fallback`);
@@ -69,6 +77,10 @@ if (spacing.length) {
     const top = Object.entries(byFile).sort((a, b) => b[1] - a[1]).slice(0, 8).map(([f, n]) => `${n} ${f}`).join(", ");
     console.warn(`! spacing: ${spacing.length} raw --fh-space-* uses in ${Object.keys(byFile).length} component files (HIG · Spacing). Most: ${top}`);
   }
+}
+if (sizeClasses.length) {
+  if (process.argv.includes("--strict-size")) errors.push(...sizeClasses);
+  else console.warn(`! size: ${sizeClasses.length} per-part size class rules left to move onto data-fh-size`);
 }
 if (errors.length) { console.error(errors.join("\n")); console.error(`\n✗ ${errors.length} lint error(s)`); process.exit(1); }
 console.log(`✓ lint: ${files.length} files, ${defined.size} custom properties, 0 errors`);

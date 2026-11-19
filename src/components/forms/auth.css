@@ -308,7 +308,7 @@
     border-block-end: var(--fh-border-thin) var(--fh-card-border-style, dashed) var(--fh-color-etch);
   }
 
-  @container fh-auth (inline-size >= 46rem) {
+  @container fh-auth (inline-size >= 48rem) {
     .fh-auth__panel { min-block-size: 36rem; }
 
     .fh-auth:not(.fh-auth--card, .fh-auth--plain, .fh-auth--glass) .fh-auth__art {
@@ -350,7 +350,7 @@
     }
   }
 
-  @container fh-auth (inline-size >= 46rem) {
+  @container fh-auth (inline-size >= 48rem) {
     .fh-auth--glass > .fh-auth__art {
       grid-area: 1 / 1;
       min-block-size: 40rem;

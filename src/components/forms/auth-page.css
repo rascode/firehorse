@@ -31,7 +31,7 @@
     }
   }
 
-  @container fh-auth (inline-size >= 46rem) {
+  @container fh-auth (inline-size >= 48rem) {
     .fh-auth-page > .fh-auth--glass > .fh-auth__art { min-block-size: 100dvh; }
   }
 }

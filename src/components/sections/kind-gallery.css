@@ -80,11 +80,11 @@
     }
   }
 
-  @container fh-gallery (inline-size >= 24rem) {
+  @container fh-gallery (inline-size >= 30rem) {
     .fh-gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   }
 
-  @container fh-gallery (inline-size >= 36rem) {
+  @container fh-gallery (inline-size >= 30rem) {
     .fh-gallery { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   }
 

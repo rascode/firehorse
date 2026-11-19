@@ -60,7 +60,7 @@
   }
 
   /* Steps lay out as a grid when the slot is wide enough. */
-  @container (inline-size >= 52rem) {
+  @container (inline-size >= 48rem) {
     .fh-steps--grid {
       grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--fh-grid-min, 15rem)), 1fr));
       gap: var(--fh-gap-sectioned) var(--fh-gap-sectioned);

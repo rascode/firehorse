@@ -57,7 +57,7 @@
 
   /* Narrow slot: the table stacks by data-label (the fh-table reflow rule, table.css); the time
    * column gives up its 1% width, and the day mark stays one full-width row. */
-  @container fh-table (inline-size < 36rem) {
+  @container fh-table (inline-size < 30rem) {
     .fh-panel-section--timetable .fh-table {
       & :is(th, td):first-child { inline-size: auto; }
       & .fh-panel-section__day > th { display: block; }
@@ -139,7 +139,7 @@
     }
   }
 
-  @container fh-panel-section (inline-size < 24rem) {
+  @container fh-panel-section (inline-size < 30rem) {
     .fh-log > li {
       grid-template-columns: auto minmax(0, 1fr);
     }
@@ -375,7 +375,7 @@
   }
 
   /* Narrow slot: the actions stack, each button the full width. */
-  @container fh-panel-section (inline-size < 36rem) {
+  @container fh-panel-section (inline-size < 30rem) {
     .fh-panel-section__actions {
       flex-direction: column;
       align-items: stretch;

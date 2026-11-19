@@ -119,7 +119,7 @@
     & li[data-flow="owed"] b { color: var(--fh-color-danger); }
   }
 
-  @container (inline-size >= 40rem) {
+  @container (inline-size >= 48rem) {
     .fh-balance__legend { grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); column-gap: var(--fh-gap-sectioned); }
   }
 }

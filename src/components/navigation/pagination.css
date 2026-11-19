@@ -65,7 +65,7 @@
     }
   }
 
-  @container (inline-size < 26rem) {
+  @container (inline-size < 30rem) {
     .fh-pagination > :not([rel], [aria-current]) {
       display: none;
     }

@@ -597,6 +597,146 @@
       --fh-color-on-tone: oklch(from var(--fh-tone) clamp(.2, (.62 - l) * 999, 1) 0 h);
     }
   }
+
+  :root {
+    --fh-size-xs-control: 1.5rem;
+    --fh-size-sm-control: 1.875rem;
+    --fh-size-md-control: 2.25rem;
+    --fh-size-lg-control: 3rem;
+    --fh-size-xl-control: 3.75rem;
+    --fh-size-xs-control-pad: .5rem;
+    --fh-size-sm-control-pad: .75rem;
+    --fh-size-md-control-pad: 1rem;
+    --fh-size-lg-control-pad: 1.25rem;
+    --fh-size-xl-control-pad: 1.5rem;
+    --fh-size-xs-control-text: var(--fh-text-caption);
+    --fh-size-sm-control-text: var(--fh-text-small);
+    --fh-size-md-control-text: var(--fh-text-small);
+    --fh-size-lg-control-text: var(--fh-text-small);
+    --fh-size-xl-control-text: var(--fh-text-body);
+    --fh-size-xs-inline: 1.125rem;
+    --fh-size-sm-inline: 1.375rem;
+    --fh-size-md-inline: 1.75rem;
+    --fh-size-lg-inline: 2.25rem;
+    --fh-size-xl-inline: 2.75rem;
+    --fh-size-xs-inline-pad: .375rem;
+    --fh-size-sm-inline-pad: .5rem;
+    --fh-size-md-inline-pad: .625rem;
+    --fh-size-lg-inline-pad: .75rem;
+    --fh-size-xl-inline-pad: 1rem;
+    --fh-size-xs-inline-text: var(--fh-text-label);
+    --fh-size-sm-inline-text: var(--fh-text-caption);
+    --fh-size-md-inline-text: var(--fh-text-caption);
+    --fh-size-lg-inline-text: var(--fh-text-caption);
+    --fh-size-xl-inline-text: var(--fh-text-small);
+    --fh-size-xs-icon: .75rem;
+    --fh-size-sm-icon: .875rem;
+    --fh-size-md-icon: 1rem;
+    --fh-size-lg-icon: 1.125rem;
+    --fh-size-xl-icon: 1.25rem;
+    --fh-size-xs-gap: .25rem;
+    --fh-size-sm-gap: .375rem;
+    --fh-size-md-gap: .5rem;
+    --fh-size-lg-gap: .75rem;
+    --fh-size-xl-gap: 1rem;
+    --fh-size-xs-radius: 3px;
+    --fh-size-sm-radius: 5px;
+    --fh-size-md-radius: 7px;
+    --fh-size-lg-radius: 10px;
+    --fh-size-xl-radius: 14px;
+    --fh-size-xs-avatar: var(--fh-avatar-xs);
+    --fh-size-sm-avatar: var(--fh-avatar-sm);
+    --fh-size-md-avatar: var(--fh-avatar-md);
+    --fh-size-lg-avatar: var(--fh-avatar-lg);
+    --fh-size-xl-avatar: var(--fh-avatar-xl);
+    --fh-tier-narrow: 30rem;
+    --fh-tier-regular: 48rem;
+    --fh-tier-wide: 64rem;
+    --fh-tier-expanded: 80rem;
+  }
+
+  [data-fh-size="xs"] {
+    --fh-size-control: var(--fh-size-xs-control);
+    --fh-size-control-pad: var(--fh-size-xs-control-pad);
+    --fh-size-control-text: var(--fh-size-xs-control-text);
+    --fh-size-inline: var(--fh-size-xs-inline);
+    --fh-size-inline-pad: var(--fh-size-xs-inline-pad);
+    --fh-size-inline-text: var(--fh-size-xs-inline-text);
+    --fh-size-icon: var(--fh-size-xs-icon);
+    --fh-size-gap: var(--fh-size-xs-gap);
+    --fh-size-radius: var(--fh-size-xs-radius);
+    --fh-size-avatar: var(--fh-size-xs-avatar);
+  }
+
+  [data-fh-size="sm"] {
+    --fh-size-control: var(--fh-size-sm-control);
+    --fh-size-control-pad: var(--fh-size-sm-control-pad);
+    --fh-size-control-text: var(--fh-size-sm-control-text);
+    --fh-size-inline: var(--fh-size-sm-inline);
+    --fh-size-inline-pad: var(--fh-size-sm-inline-pad);
+    --fh-size-inline-text: var(--fh-size-sm-inline-text);
+    --fh-size-icon: var(--fh-size-sm-icon);
+    --fh-size-gap: var(--fh-size-sm-gap);
+    --fh-size-radius: var(--fh-size-sm-radius);
+    --fh-size-avatar: var(--fh-size-sm-avatar);
+  }
+
+  :root, [data-fh-size="md"] {
+    --fh-size-control: var(--fh-size-md-control);
+    --fh-size-control-pad: var(--fh-size-md-control-pad);
+    --fh-size-control-text: var(--fh-size-md-control-text);
+    --fh-size-inline: var(--fh-size-md-inline);
+    --fh-size-inline-pad: var(--fh-size-md-inline-pad);
+    --fh-size-inline-text: var(--fh-size-md-inline-text);
+    --fh-size-icon: var(--fh-size-md-icon);
+    --fh-size-gap: var(--fh-size-md-gap);
+    --fh-size-radius: var(--fh-size-md-radius);
+    --fh-size-avatar: var(--fh-size-md-avatar);
+  }
+
+  [data-fh-size="lg"] {
+    --fh-size-control: var(--fh-size-lg-control);
+    --fh-size-control-pad: var(--fh-size-lg-control-pad);
+    --fh-size-control-text: var(--fh-size-lg-control-text);
+    --fh-size-inline: var(--fh-size-lg-inline);
+    --fh-size-inline-pad: var(--fh-size-lg-inline-pad);
+    --fh-size-inline-text: var(--fh-size-lg-inline-text);
+    --fh-size-icon: var(--fh-size-lg-icon);
+    --fh-size-gap: var(--fh-size-lg-gap);
+    --fh-size-radius: var(--fh-size-lg-radius);
+    --fh-size-avatar: var(--fh-size-lg-avatar);
+  }
+
+  [data-fh-size="xl"] {
+    --fh-size-control: var(--fh-size-xl-control);
+    --fh-size-control-pad: var(--fh-size-xl-control-pad);
+    --fh-size-control-text: var(--fh-size-xl-control-text);
+    --fh-size-inline: var(--fh-size-xl-inline);
+    --fh-size-inline-pad: var(--fh-size-xl-inline-pad);
+    --fh-size-inline-text: var(--fh-size-xl-inline-text);
+    --fh-size-icon: var(--fh-size-xl-icon);
+    --fh-size-gap: var(--fh-size-xl-gap);
+    --fh-size-radius: var(--fh-size-xl-radius);
+    --fh-size-avatar: var(--fh-size-xl-avatar);
+  }
+
+  :root, [data-fh-density="standard"] {
+    --fh-density-pad-block: var(--fh-space-3);
+    --fh-density-pad-inline: var(--fh-space-6);
+    --fh-density-gap: var(--fh-space-3);
+  }
+
+  [data-fh-density="compress"] {
+    --fh-density-pad-block: var(--fh-space-2);
+    --fh-density-pad-inline: var(--fh-space-3);
+    --fh-density-gap: var(--fh-space-2);
+  }
+
+  [data-fh-density="spacious"] {
+    --fh-density-pad-block: var(--fh-space-6);
+    --fh-density-pad-inline: var(--fh-space-6);
+    --fh-density-gap: var(--fh-space-5);
+  }
 }
 
 @layer fh.base {
@@ -1284,7 +1424,7 @@
     column-gap: var(--fh-cols-gutter, var(--fh-space-6));
   }
 
-  @container fh-cols (inline-size >= 40rem) {
+  @container fh-cols (inline-size >= 48rem) {
     .fh-cols {
       & > [data-span-md="1"] {
         grid-column: auto / span min(1, var(--fh-cols, 12));
@@ -1416,7 +1556,7 @@
     }
   }
 
-  @container fh-cols (inline-size >= 60rem) {
+  @container fh-cols (inline-size >= 64rem) {
     .fh-cols {
       & > [data-span] {
         grid-column: auto / span var(--fh-cols, 12);
@@ -2773,7 +2913,7 @@
     }
   }
 
-  @container (inline-size >= 52rem) {
+  @container (inline-size >= 48rem) {
     .fh-steps--grid {
       grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--fh-grid-min, 15rem)), 1fr));
       gap: var(--fh-gap-sectioned) var(--fh-gap-sectioned);
@@ -2974,7 +3114,7 @@
     }
   }
 
-  @container fh-card (inline-size < 17rem) {
+  @container fh-card (inline-size < 30rem) {
     .fh-card__footer {
       flex-direction: column;
       align-items: flex-start;
@@ -3442,7 +3582,7 @@
     }
   }
 
-  @container (inline-size >= 34rem) {
+  @container (inline-size >= 30rem) {
     .fh-stats {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
@@ -3452,7 +3592,7 @@
     }
   }
 
-  @container (inline-size >= 56rem) {
+  @container (inline-size >= 64rem) {
     .fh-stats {
       grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
     }
@@ -5390,7 +5530,7 @@
     }
   }
 
-  @container (inline-size < 12rem) {
+  @container (inline-size < 30rem) {
     .fh-segmented {
       border-radius: var(--fh-radius-xl);
       flex-direction: column;
@@ -5773,7 +5913,7 @@
     display: grid;
   }
 
-  @container fh-form (inline-size >= 34rem) {
+  @container fh-form (inline-size >= 30rem) {
     .fh-form__row {
       grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
     }
@@ -5942,7 +6082,7 @@
     min-inline-size: 0;
     display: grid;
 
-    @container fh-image-field (inline-size < 26rem) {
+    @container fh-image-field (inline-size < 30rem) {
       grid-template-columns: minmax(0, 1fr);
     }
   }
@@ -6052,7 +6192,7 @@
     --_fg: var(--fh-color-danger);
   }
 
-  @container fh-image-field (width <= 26rem) {
+  @container fh-image-field (width <= 30rem) {
     .fh-image-field .fh-dropzone--compact {
       grid-template-columns: auto minmax(0, 1fr);
 
@@ -6950,7 +7090,7 @@
     display: grid;
   }
 
-  @container fh-form-steps (inline-size >= 52rem) {
+  @container fh-form-steps (inline-size >= 48rem) {
     .fh-form-step {
       column-gap: clamp(var(--fh-gap-separated), var(--fh-step-gap, 6cqi), var(--fh-step-gap-max, 6rem));
       grid-template-columns: minmax(12rem, 16rem) minmax(0, 1fr);
@@ -7306,7 +7446,7 @@
     border-block-end: var(--fh-border-thin) var(--fh-card-border-style, dashed) var(--fh-color-etch);
   }
 
-  @container fh-auth (inline-size >= 46rem) {
+  @container fh-auth (inline-size >= 48rem) {
     .fh-auth__panel {
       min-block-size: 36rem;
     }
@@ -7344,7 +7484,7 @@
     }
   }
 
-  @container fh-auth (inline-size >= 46rem) {
+  @container fh-auth (inline-size >= 48rem) {
     .fh-auth--glass > .fh-auth__art {
       border-block-end: 0;
       grid-area: 1 / 1;
@@ -7471,7 +7611,7 @@
     }
   }
 
-  @container fh-auth (inline-size >= 46rem) {
+  @container fh-auth (inline-size >= 48rem) {
     .fh-auth-page > .fh-auth--glass > .fh-auth__art {
       min-block-size: 100dvh;
     }
@@ -7575,7 +7715,7 @@
     }
   }
 
-  @container fh-table (inline-size < 36rem) {
+  @container fh-table (inline-size < 30rem) {
     :is(.fh-table.fh-table--reflow, .fh-panel-section--timetable .fh-table) {
       & thead {
         clip-path: inset(50%);
@@ -7681,7 +7821,7 @@
       color: var(--fh-color-text-subtle);
     }
 
-    @container fh-kv-row (width < 18rem) {
+    @container fh-kv-row (width < 30rem) {
       & dt {
         flex: 0 auto;
         min-inline-size: 0;
@@ -7807,7 +7947,7 @@
     white-space: pre-line;
   }
 
-  @container fh-review (inline-size >= 36rem) {
+  @container fh-review (inline-size >= 30rem) {
     :is(.fh-record-table--review, .fh-review) > div {
       grid-template-columns: 9rem minmax(0, 1fr) auto;
     }
@@ -7855,7 +7995,7 @@
     }
   }
 
-  @container fh-dl (inline-size >= 28rem) {
+  @container fh-dl (inline-size >= 30rem) {
     :is(.fh-record-table--stacked, .fh-dl) > div {
       grid-template-columns: var(--fh-record-table-label, 11rem) minmax(0, 1fr);
       gap: var(--fh-gap-grouped-wide);
@@ -8616,7 +8756,7 @@
     }
   }
 
-  @container fh-tbl (inline-size < 44rem) {
+  @container fh-tbl (inline-size < 48rem) {
     .fh-tbl__card {
       column-gap: var(--fh-gap-grouped);
       padding-block: var(--_row);
@@ -8688,7 +8828,7 @@
     }
   }
 
-  @container fh-tbl (inline-size < 26rem) {
+  @container fh-tbl (inline-size < 30rem) {
     .fh-tbl__card {
       grid-template-columns: 1.25rem minmax(0, 1fr) auto 1.5rem 2rem;
     }
@@ -9500,7 +9640,7 @@
     rotate: -2deg;
   }
 
-  @container fh-tbl (inline-size < 40rem) {
+  @container fh-tbl (inline-size < 48rem) {
     .fh-tbl__timeline {
       --fh-tbl-names: 11rem;
     }
@@ -9956,7 +10096,7 @@
     }
   }
 
-  @container fh-dt (inline-size < 36rem) {
+  @container fh-dt (inline-size < 30rem) {
     .fh-dt__toolbar {
       gap: var(--fh-gap-related);
     }
@@ -10137,7 +10277,7 @@
     }
   }
 
-  @container fh-dt (inline-size < 44rem) {
+  @container fh-dt (inline-size < 48rem) {
     .fh-dt__tool > span {
       display: none;
     }
@@ -10676,7 +10816,7 @@
     vertical-align: middle;
   }
 
-  @container fh-dt (inline-size < 36rem) {
+  @container fh-dt (inline-size < 30rem) {
     .fh-dt--records .fh-dt__scroll {
       max-block-size: none;
       overflow: visible;
@@ -10849,7 +10989,7 @@
       }
     }
 
-    @container fh-dt (inline-size < 36rem) {
+    @container fh-dt (inline-size < 30rem) {
       &.fh-dt--records .fh-dt__table {
         & tbody tr:has( > td > .fh-dt__expand) {
           grid-template-columns: auto minmax(0, 1fr);
@@ -10990,7 +11130,7 @@
       }
     }
 
-    @container fh-dt (inline-size >= 36rem) {
+    @container fh-dt (inline-size >= 30rem) {
       & .fh-dt__table {
         table-layout: auto;
         inline-size: 100%;
@@ -11185,7 +11325,7 @@
     }
   }
 
-  @container fh-frame (inline-size < 60rem) {
+  @container fh-frame (inline-size < 64rem) {
     .fh-header__bar {
       gap: var(--fh-gap-grouped);
       grid-template-columns: minmax(0, 1fr) auto auto;
@@ -11201,7 +11341,7 @@
     }
   }
 
-  @container fh-frame (inline-size < 26rem) {
+  @container fh-frame (inline-size < 30rem) {
     .fh-header__actions .fh-button:not(:first-child) {
       display: none;
     }
@@ -13152,7 +13292,7 @@
     }
   }
 
-  @container (inline-size < 32rem) {
+  @container (inline-size < 30rem) {
     .fh-banner--announce .fh-banner__tag {
       display: none;
     }
@@ -13720,7 +13860,7 @@
     }
   }
 
-  @container fh-list (inline-size < 22rem) {
+  @container fh-list (inline-size < 30rem) {
     .fh-list > li {
       grid-template-columns: auto minmax(0, 1fr);
 
@@ -15096,7 +15236,7 @@
     }
   }
 
-  @container (inline-size < 26rem) {
+  @container (inline-size < 30rem) {
     .fh-pagination > :not([rel], [aria-current]) {
       display: none;
     }
@@ -15851,7 +15991,7 @@
     }
   }
 
-  @container (inline-size >= 36rem) {
+  @container (inline-size >= 30rem) {
     .fh-bento {
       grid-template-columns: repeat(3, minmax(0, 1fr));
 
@@ -15953,7 +16093,7 @@
     }
   }
 
-  @container fh-carousel (inline-size >= 40rem) {
+  @container fh-carousel (inline-size >= 48rem) {
     .fh-carousel__track {
       --fh-carousel-slide: 86%;
     }
@@ -17101,7 +17241,7 @@
     }
   }
 
-  @container (inline-size >= 40rem) {
+  @container (inline-size >= 48rem) {
     .fh-swatches-ramp {
       grid-template-columns: repeat(auto-fit, minmax(5.5rem, 1fr));
     }
@@ -17146,7 +17286,7 @@
     }
   }
 
-  @container (inline-size >= 40rem) {
+  @container (inline-size >= 48rem) {
     .fh-tone-swatches {
       grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--fh-measure-title)), 1fr));
     }
@@ -17180,7 +17320,7 @@
     }
   }
 
-  @container (inline-size >= 40rem) {
+  @container (inline-size >= 48rem) {
     .fh-type-scale > div:not(.fh-type-scale) {
       grid-template-columns: var(--fh-measure-title) minmax(0, 1fr);
     }
@@ -17211,7 +17351,7 @@
     }
   }
 
-  @container (inline-size >= 40rem) {
+  @container (inline-size >= 48rem) {
     .fh-space-scale > div {
       grid-template-columns: var(--fh-measure-title) auto minmax(0, 1fr);
     }
@@ -17236,7 +17376,7 @@
     }
   }
 
-  @container (inline-size >= 40rem) {
+  @container (inline-size >= 48rem) {
     .fh-radius-scale {
       grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--fh-measure-title)), 1fr));
     }
@@ -17590,7 +17730,7 @@
     }
   }
 
-  @container fh-dialog (inline-size < 24rem) {
+  @container fh-dialog (inline-size < 30rem) {
     .fh-detail__fields > div {
       gap: var(--fh-gap-bound);
       grid-template-columns: minmax(0, 1fr);
@@ -17917,7 +18057,7 @@
     }
   }
 
-  @container fh-overlay (inline-size >= 56rem) {
+  @container fh-overlay (inline-size >= 64rem) {
     .fh-overlay-nav:popover-open {
       grid-template-columns: minmax(0, 1.6fr) minmax(16rem, 1fr);
       align-items: end;
@@ -18878,7 +19018,7 @@
     }
   }
 
-  @container (inline-size >= 40rem) {
+  @container (inline-size >= 48rem) {
     .fh-balance__legend {
       column-gap: var(--fh-gap-sectioned);
       grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
@@ -19156,7 +19296,7 @@
     }
   }
 
-  @container (inline-size >= 44rem) {
+  @container (inline-size >= 48rem) {
     .fh-ledger > li:not(.fh-ledger__day) {
       grid-template-columns: auto minmax(0, 1fr) 7rem 6rem 8rem;
       grid-template-areas: "mark what when status amount";
@@ -19475,7 +19615,7 @@
     display: block;
   }
 
-  @container fh-invoice (inline-size < 26rem) {
+  @container fh-invoice (inline-size < 30rem) {
     .fh-invoice__items :is(th, td):nth-child(3) {
       display: none;
     }
@@ -19901,7 +20041,7 @@
     }
   }
 
-  @container (inline-size >= 34rem) {
+  @container (inline-size >= 30rem) {
     .fh-player {
       grid-template-columns: auto auto minmax(0, 1fr) auto;
       grid-template-areas: "art meta meta meta"
@@ -20003,7 +20143,7 @@
     display: flex;
   }
 
-  @container (inline-size < 34rem) {
+  @container (inline-size < 30rem) {
     .fh-player:not(.fh-player--bar) {
       grid-template-areas: "art meta"
                            "play wave"
@@ -20017,7 +20157,7 @@
     }
   }
 
-  @container fh-player (inline-size >= 34rem) {
+  @container fh-player (inline-size >= 30rem) {
     .fh-player__tools {
       justify-content: end;
     }
@@ -20649,7 +20789,7 @@
     text-align: end;
   }
 
-  @container fh-mixer (inline-size < 36rem) {
+  @container fh-mixer (inline-size < 30rem) {
     .fh-channel {
       grid-template-columns: minmax(0, 1fr) auto;
       grid-template-areas: "name buttons"
@@ -22021,7 +22161,7 @@
     display: grid;
   }
 
-  @container fh-panel-section (inline-size < 26rem) {
+  @container fh-panel-section (inline-size < 30rem) {
     .fh-panel-section__chips {
       flex: 100%;
       order: 3;
@@ -22197,7 +22337,7 @@
     }
   }
 
-  @container fh-sidecar (inline-size <= 22rem) {
+  @container fh-sidecar (inline-size <= 30rem) {
     .fh-sidecar__resize {
       display: none;
     }
@@ -22226,7 +22366,7 @@
     text-transform: var(--fh-type-label-case);
   }
 
-  @container fh-table (inline-size < 36rem) {
+  @container fh-table (inline-size < 30rem) {
     .fh-panel-section--timetable .fh-table {
       & :is(th, td):first-child {
         inline-size: auto;
@@ -22306,7 +22446,7 @@
     }
   }
 
-  @container fh-panel-section (inline-size < 24rem) {
+  @container fh-panel-section (inline-size < 30rem) {
     .fh-log > li {
       grid-template-columns: auto minmax(0, 1fr);
     }
@@ -22486,7 +22626,7 @@
     display: inline-block;
   }
 
-  @container fh-panel-section (inline-size < 36rem) {
+  @container fh-panel-section (inline-size < 30rem) {
     .fh-panel-section__actions {
       flex-direction: column;
       align-items: stretch;
@@ -22793,13 +22933,7 @@
     }
   }
 
-  @container fh-gallery (inline-size >= 24rem) {
-    .fh-gallery {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-  }
-
-  @container fh-gallery (inline-size >= 36rem) {
+  @container fh-gallery (inline-size >= 30rem) {
     .fh-gallery {
       grid-template-columns: repeat(4, minmax(0, 1fr));
     }
@@ -23012,7 +23146,7 @@
     color: var(--fh-color-text-muted);
   }
 
-  @container fh-chart (inline-size < 28rem) {
+  @container fh-chart (inline-size < 30rem) {
     .fh-chart--line .fh-chart__x > li:nth-child(2n) {
       visibility: hidden;
     }
@@ -23136,7 +23270,7 @@
     display: none;
   }
 
-  @container (width >= 40rem) {
+  @container (width >= 48rem) {
     .fh-diff__row {
       grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       display: grid;
@@ -23763,7 +23897,7 @@
     flex: none;
   }
 
-  @container fh-entity (width <= 14rem) {
+  @container fh-entity (width <= 30rem) {
     .fh-value .fh-entity {
       --_avatar: var(--fh-value-avatar-inline, var(--fh-avatar-inline));
       --fh-avatar-initials: var(--fh-type-label);
@@ -24753,7 +24887,7 @@
     }
   }
 
-  @container fh-record (inline-size < 44rem) {
+  @container fh-record (inline-size < 48rem) {
     .fh-record {
       grid-template-columns: auto minmax(0, 1fr);
       grid-template-areas: "eyebrow eyebrow"
@@ -25347,14 +25481,14 @@
     box-shadow: none;
   }
 
-  @container fh-masthead (inline-size < 56rem) {
+  @container fh-masthead (inline-size < 64rem) {
     .fh-masthead--app-crumbs .fh-crumb__button > .fh-crumb__name {
       flex: 0 auto;
       min-inline-size: 0;
     }
   }
 
-  @container fh-masthead (inline-size < 40rem) {
+  @container fh-masthead (inline-size < 48rem) {
     .fh-masthead--app-crumbs {
       & .fh-crumb--area > .fh-crumb__button > .fh-crumb__name {
         display: none;
@@ -25839,7 +25973,7 @@
     }
   }
 
-  @container fh-masthead (inline-size < 56rem) {
+  @container fh-masthead (inline-size < 64rem) {
     .fh-masthead__summary .fh-summary-chip__value {
       display: none;
     }
@@ -25849,7 +25983,7 @@
     }
   }
 
-  @container fh-masthead (inline-size < 40rem) {
+  @container fh-masthead (inline-size < 48rem) {
     .fh-masthead__summary .fh-summary-chip:not(:first-child), .fh-masthead__summary .fh-summary-chip:first-child .fh-summary-chip__value {
       display: none;
     }
@@ -26010,7 +26144,7 @@
     overflow: hidden;
   }
 
-  @container fh-tpl (inline-size < 36rem) {
+  @container fh-tpl (inline-size < 30rem) {
     .fh-tpl__nav > .fh-tabs {
       overscroll-behavior-x: contain;
       max-inline-size: 100%;
@@ -26067,7 +26201,7 @@
     }
   }
 
-  @container fh-tpl (inline-size < 36rem) {
+  @container fh-tpl (inline-size < 30rem) {
     .fh-tpl__filters {
       & > .fh-search {
         flex-basis: 100%;
@@ -26118,7 +26252,7 @@
     display: grid;
   }
 
-  @container fh-tpl (inline-size >= 60rem) {
+  @container fh-tpl (inline-size >= 64rem) {
     .fh-tpl__cols {
       grid-template-columns: minmax(0, 1fr) minmax(16rem, var(--fh-tpl-side, 22rem));
     }
@@ -26146,7 +26280,7 @@
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
-  @container fh-tpl (inline-size < 36rem) {
+  @container fh-tpl (inline-size < 30rem) {
     .fh-metrics--four {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
@@ -26298,7 +26432,7 @@
     display: grid;
   }
 
-  @container (inline-size >= 60rem) {
+  @container (inline-size >= 64rem) {
     .fh-hero-split {
       gap: var(--fh-gap-separated);
       grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -26341,7 +26475,7 @@
     }
   }
 
-  @container (inline-size >= 56rem) {
+  @container (inline-size >= 64rem) {
     .fh-etched-split {
       grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     }
@@ -26450,7 +26584,7 @@
     margin: 0;
   }
 
-  @container (inline-size >= 52rem) {
+  @container (inline-size >= 48rem) {
     .fh-cta-band {
       align-items: end;
       column-gap: var(--fh-gap-separated);
@@ -26546,7 +26680,7 @@
     }
   }
 
-  @container (inline-size >= 52rem) {
+  @container (inline-size >= 48rem) {
     .fh-letter {
       grid-template-columns: minmax(0, 1.35fr) minmax(12rem, .65fr);
     }
@@ -26602,7 +26736,7 @@
     --fh-footer-panel-columns: 3;
   }
 
-  @container fh-frame (inline-size >= 78rem) {
+  @container fh-frame (inline-size >= 80rem) {
     .fh-footer--panel .fh-footer__columns {
       --_panel: calc(min(var(--fh-panel-size, 52rem), 100% - var(--fh-panel-gutter, 3rem)) - var(--fh-border-thin));
       --_cols: calc(var(--fh-footer-panel-columns, 3) + 1);
@@ -27268,13 +27402,13 @@
     }
   }
 
-  @container (inline-size < 40rem) {
+  @container (inline-size < 48rem) {
     .fh-hide-narrow {
       display: none;
     }
   }
 
-  @container (inline-size >= 40rem) {
+  @container (inline-size >= 48rem) {
     .fh-hide-wide {
       display: none;
     }

@@ -97,7 +97,7 @@
     }
   }
 
-  @container (inline-size < 12rem) {
+  @container (inline-size < 30rem) {
     .fh-segmented {
       flex-direction: column;
       border-radius: var(--fh-radius-xl);

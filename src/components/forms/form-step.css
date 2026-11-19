@@ -81,7 +81,7 @@
     gap: var(--fh-gap-grouped-wide);
   }
 
-  @container fh-form-steps (inline-size >= 52rem) {
+  @container fh-form-steps (inline-size >= 48rem) {
     .fh-form-step {
       grid-template-columns: minmax(12rem, 16rem) minmax(0, 1fr);
       column-gap: clamp(var(--fh-gap-separated), var(--fh-step-gap, 6cqi), var(--fh-step-gap-max, 6rem));

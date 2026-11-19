@@ -33,7 +33,7 @@
     }
   }
 
-  @container (inline-size >= 56rem) {
+  @container (inline-size >= 64rem) {
     .fh-etched-split {
       grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     }

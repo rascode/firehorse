@@ -99,7 +99,7 @@
   }
 
   /* Wide: one line per row. */
-  @container (inline-size >= 44rem) {
+  @container (inline-size >= 48rem) {
     .fh-ledger > li:not(.fh-ledger__day) {
       grid-template-columns: auto minmax(0, 1fr) 7rem 6rem 8rem;
       grid-template-areas: "mark what when status amount";

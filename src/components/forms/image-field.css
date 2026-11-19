@@ -38,7 +38,7 @@
     min-inline-size: 0;
 
     /* Narrow slot (a 375 page): the preview sits above the panes. */
-    @container fh-image-field (inline-size < 26rem) {
+    @container fh-image-field (inline-size < 30rem) {
       grid-template-columns: minmax(0, 1fr);
     }
   }
@@ -150,7 +150,7 @@
 
 @layer fh.components {
   /* 375: the compact dropzone's hint goes under the title instead of over it (PE1 review). */
-  @container fh-image-field (max-width: 26rem) {
+  @container fh-image-field (max-width: 30rem) {
     .fh-image-field .fh-dropzone--compact {
       grid-template-columns: auto minmax(0, 1fr);
       & > .fh-dropzone__hint { grid-column: 1 / -1; justify-self: start; white-space: normal; }

@@ -92,7 +92,7 @@
   }
 
   /* Narrow: title and count, then views, then a full-width search, then tools. */
-  @container fh-dt (inline-size < 36rem) {
+  @container fh-dt (inline-size < 30rem) {
     .fh-dt__toolbar { gap: var(--fh-gap-related); }
     .fh-dt__count { flex: 1; text-align: end; }
     .fh-dt__spacer { display: none; }
@@ -216,7 +216,7 @@
   }
 
   /* Narrow slot: hide the toolbar labels, keep the icons. */
-  @container fh-dt (inline-size < 44rem) {
+  @container fh-dt (inline-size < 48rem) {
     .fh-dt__tool > span { display: none; }
     .fh-dt__search { flex: 1 1 10rem; }
     .fh-dt__title { flex-basis: 100%; }
