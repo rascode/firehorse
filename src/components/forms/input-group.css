@@ -9,11 +9,7 @@
     display: flex;
     align-items: center;
     border-radius: var(--fh-radius-sm);
-    background-color: var(--fh-color-field);
 
-    &:focus-within {
-      box-shadow: 0 0 0 2px color-mix(in oklab, var(--fh-color-text) 18%, transparent);
-    }
 
     & > .fh-input {
       background: transparent;

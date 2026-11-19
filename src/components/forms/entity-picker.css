@@ -195,7 +195,6 @@
 
   /* —— Trigger —— */
   .fh-entity-picker > .fh-entity {
-    background-color: var(--fh-color-field);
 
     /* Chevron, like fh-profile and fh-select-wrap. */
     &::after {

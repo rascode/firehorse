@@ -4871,16 +4871,60 @@
     display: block;
   }
 
+  :is(.fh-input, .fh-textarea, .fh-select, .fh-input-group, .fh-tags, .fh-entity-picker > .fh-entity, .fh-search) {
+    --_ground: color-mix(in oklab, var(--fh-field-bg, var(--fh-color-field)) var(--fh-field-bg-opacity, 100%), transparent);
+    background-color: var(--_ground);
+    outline: var(--fh-field-etch-width, var(--fh-border-thin)) var(--fh-field-etch-style, dashed) var(--fh-field-etch-color, color-mix(in oklab, var(--fh-color-etch) 55%, transparent));
+    outline-offset: var(--fh-field-etch-offset, 3px);
+  }
+
+  :is(.fh-input, .fh-textarea, .fh-select, .fh-input-group, .fh-tags, .fh-entity-picker > .fh-entity, .fh-search):hover:not(:disabled, :focus, :focus-within) {
+    background-color: color-mix(in oklab, var(--fh-color-text) var(--fh-field-bg-hover, 6%), var(--_ground));
+  }
+
+  :is(.fh-input-group, .fh-tags, .fh-search, .fh-money) :is(.fh-input, input, select, .fh-select) {
+    background-color: #0000;
+    outline-color: #0000;
+  }
+
+  :is(.fh-input-group, .fh-tags, .fh-search, .fh-money) :is(.fh-input, input, select, .fh-select):is(:focus, :focus-visible) {
+    outline: none;
+  }
+
+  :is(.fh-input-group, .fh-tags, .fh-search):focus-within {
+    outline: var(--fh-focus-width) solid var(--fh-color-focus);
+    outline-offset: var(--fh-focus-offset);
+  }
+
+  [data-fh-field-etch="solid"] {
+    --fh-field-etch-style: solid;
+    --fh-field-etch-color: color-mix(in oklab, var(--fh-color-etch) 70%, transparent);
+  }
+
+  [data-fh-field-etch="off"] {
+    --fh-field-etch-color: transparent;
+  }
+
+  [data-fh-field-etch="soft"] {
+    --fh-field-etch-style: dashed;
+    --fh-field-etch-color: color-mix(in oklab, var(--fh-color-etch) 55%, transparent);
+  }
+
+  @media (forced-colors: active) {
+    :is(.fh-input, .fh-textarea, .fh-select, .fh-input-group, .fh-tags, .fh-entity-picker > .fh-entity, .fh-search) {
+      outline-color: #0000;
+    }
+  }
+
   .fh-input, .fh-textarea, .fh-select {
     inline-size: 100%;
-    min-block-size: var(--fh-field-height, var(--fh-control-height));
-    padding: var(--fh-gap-bound) var(--fh-item-inline);
+    min-block-size: var(--fh-field-height, var(--fh-size-control, var(--fh-control-height)));
+    padding: var(--fh-gap-bound) var(--fh-size-control-pad, var(--fh-item-inline));
     border: var(--fh-border-thin) solid transparent;
     border-radius: var(--fh-radius-sm);
-    background-color: var(--fh-color-field);
     color: var(--fh-color-text);
     font-family: var(--fh-type-value-family, var(--fh-font-sans));
-    font-size: var(--fh-type-value);
+    font-size: var(--fh-size-control-text, var(--fh-type-value));
     font-weight: var(--fh-type-value-weight);
     letter-spacing: var(--fh-type-value-tracking);
     line-height: var(--fh-leading-normal);
@@ -4913,8 +4957,7 @@
     }
 
     @media (pointer: coarse) {
-      min-block-size: var(--fh-tap-target);
-      font-size: max(var(--fh-type-field-floor), var(--fh-type-value));
+      font-size: max(var(--fh-type-field-floor), var(--fh-size-control-text, var(--fh-type-value)));
     }
 
     @media (forced-colors: active) {
@@ -4956,7 +4999,7 @@
   .fh-select {
     cursor: var(--fh-cursor-action);
     background-image: none;
-    padding-inline-end: var(--fh-control-height);
+    padding-inline-end: var(--fh-size-control, var(--fh-control-height));
   }
 
   .fh-select-wrap {
@@ -5095,13 +5138,8 @@
 
   .fh-input-group {
     border-radius: var(--fh-radius-sm);
-    background-color: var(--fh-color-field);
     align-items: center;
     display: flex;
-
-    &:focus-within {
-      box-shadow: 0 0 0 2px color-mix(in oklab, var(--fh-color-text) 18%, transparent);
-    }
 
     & > .fh-input {
       box-shadow: none;
@@ -6192,7 +6230,6 @@
     min-block-size: 2.5rem;
     padding: var(--fh-inset-tight);
     border-radius: calc(min(var(--fh-chip-radius, var(--fh-radius-pill)), var(--fh-radius-lg)) + var(--fh-gap-bound));
-    background-color: var(--fh-color-field);
     cursor: text;
     flex-wrap: wrap;
     display: flex;
@@ -6497,8 +6534,6 @@
   }
 
   .fh-entity-picker > .fh-entity {
-    background-color: var(--fh-color-field);
-
     &:after {
       content: "";
       aspect-ratio: 1;
@@ -14470,7 +14505,6 @@
     min-block-size: var(--fh-nav-height, var(--fh-control-height));
     padding-inline: var(--fh-inset-control);
     border-radius: var(--fh-radius-sm);
-    background-color: var(--fh-color-field);
     color: var(--fh-color-text-muted);
     display: flex;
 

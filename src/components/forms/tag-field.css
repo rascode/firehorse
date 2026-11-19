@@ -19,7 +19,6 @@
     /* Concentric with the chips inside: outer radius = chip radius + inset.
      * Chip radius is capped at half a compact chip's height (~1.7rem). */
     border-radius: calc(min(var(--fh-chip-radius, var(--fh-radius-pill)), var(--fh-radius-lg)) + var(--fh-gap-bound));
-    background-color: var(--fh-color-field);
     cursor: text;
 
     &:focus-within {

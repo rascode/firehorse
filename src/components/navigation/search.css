@@ -15,7 +15,6 @@
     min-block-size: var(--fh-nav-height, var(--fh-control-height));
     padding-inline: var(--fh-inset-control);
     border-radius: var(--fh-radius-sm);
-    background-color: var(--fh-color-field);
     color: var(--fh-color-text-muted);
 
     &::before {

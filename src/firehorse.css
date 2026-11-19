@@ -62,6 +62,7 @@
 
 /* components/forms */
 @import "./components/forms/field.css";
+@import "./components/forms/field-frame.css";
 @import "./components/forms/input.css";
 @import "./components/forms/input-group.css";
 @import "./components/forms/money.css";

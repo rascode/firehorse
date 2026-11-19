@@ -11,14 +11,13 @@
   .fh-textarea,
   .fh-select {
     inline-size: 100%;
-    min-block-size: var(--fh-field-height, var(--fh-control-height));
-    padding: var(--fh-gap-bound) var(--fh-item-inline);
+    min-block-size: var(--fh-field-height, var(--fh-size-control, var(--fh-control-height)));
+    padding: var(--fh-gap-bound) var(--fh-size-control-pad, var(--fh-item-inline));
     border: var(--fh-border-thin) solid transparent;
     border-radius: var(--fh-radius-sm);
-    background-color: var(--fh-color-field);
     color: var(--fh-color-text);
     font-family: var(--fh-type-value-family, var(--fh-font-sans));
-    font-size: var(--fh-type-value);
+    font-size: var(--fh-size-control-text, var(--fh-type-value));
     font-weight: var(--fh-type-value-weight);
     letter-spacing: var(--fh-type-value-tracking);
     line-height: var(--fh-leading-normal);
@@ -52,9 +51,9 @@
       opacity: 0.55;
     }
 
+    /* Touch: the look stays on the scale; only the text keeps the field floor (no zoom on focus). */
     @media (pointer: coarse) {
-      min-block-size: var(--fh-tap-target);
-      font-size: max(var(--fh-type-field-floor), var(--fh-type-value));
+      font-size: max(var(--fh-type-field-floor), var(--fh-size-control-text, var(--fh-type-value)));
     }
 
     @media (forced-colors: active) {
@@ -106,7 +105,7 @@
   }
 
   .fh-select {
-    padding-inline-end: var(--fh-control-height);
+    padding-inline-end: var(--fh-size-control, var(--fh-control-height));
     background-image: none;
     cursor: var(--fh-cursor-action);
   }
