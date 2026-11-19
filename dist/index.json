@@ -10442,7 +10442,7 @@
         {
           "id": "TBL-5",
           "name": "Table surface",
-          "summary": "One surface, many levels, the same fields and rows. table-surface.js draws data, grid, simple, compact, list, card and sidecar from what the datatable takes, and the viewer switches level on the fly from the level switcher. Table options (Display menu) set the background from clear to solid, where the filters sit (band, in the head, off), rules, row spacing, header and editing. The filter band's parts resize from their separators; a column drags to a new place; the pin handle pins columns after the primary field, which stays locked left (set any column as primary from its display menu); double-click the title to rename it, click a cell to edit it. Everything is kept in this browser and announced as fh:title-change, fh:change, fh:level-change, fh:options-change, fh:columns-change and fh:filters-change for the app to save. Built from parts: every value is a Values part, every menu the Display menu.",
+          "summary": "One surface, many levels, the same fields and rows. table-surface.js draws data, grid, simple, compact, list, card and sidecar, and tree, timeline, gallery, board and matrix when the data can fill them, from what the datatable takes, and the viewer switches level on the fly from the level switcher. Table options (Display menu) set the background from clear to solid, where the filters sit (band, in the head, off), rules, row spacing, header and editing. The filter band's parts resize from their separators; a column drags to a new place; the pin handle pins columns after the primary field, which stays locked left (set any column as primary from its display menu); double-click the title to rename it, click a cell to edit it. Everything is kept in this browser and announced as fh:title-change, fh:change, fh:level-change, fh:options-change, fh:columns-change and fh:filters-change for the app to save. Built from parts: every value is a Values part, every menu the Display menu.",
           "variants": [
             "TBL-5.1",
             "TBL-5.2",
@@ -10450,9 +10450,14 @@
             "TBL-5.4",
             "TBL-5.5",
             "TBL-5.6",
-            "TBL-5.7"
+            "TBL-5.7",
+            "TBL-5.8",
+            "TBL-5.9",
+            "TBL-5.10",
+            "TBL-5.11",
+            "TBL-5.12"
           ],
-          "markup": "<div class=\"fh-stack fh-stack--lg\">\n<section class=\"fh-tbl\" data-fh-surface-demo=\"data\" data-level=\"data\" aria-label=\"Client pipeline, Data level\" data-fh=\"TBL-5.1\"></section>\n<section class=\"fh-tbl\" data-fh-surface-demo=\"grid\" data-level=\"grid\" aria-label=\"Client pipeline, Grid level\" data-fh=\"TBL-5.2\"></section>\n<section class=\"fh-tbl\" data-fh-surface-demo=\"simple\" data-level=\"simple\" aria-label=\"Client pipeline, Simple level\" data-fh=\"TBL-5.3\"></section>\n<section class=\"fh-tbl\" data-fh-surface-demo=\"compact\" data-level=\"compact\" aria-label=\"Client pipeline, Compact level\" data-fh=\"TBL-5.4\"></section>\n<section class=\"fh-tbl\" data-fh-surface-demo=\"list\" data-level=\"list\" aria-label=\"Client pipeline, List level\" data-fh=\"TBL-5.5\"></section>\n<section class=\"fh-tbl\" data-fh-surface-demo=\"card\" data-level=\"card\" aria-label=\"Client pipeline, Card level\" data-fh=\"TBL-5.6\"></section>\n<section class=\"fh-tbl\" data-fh-surface-demo=\"sidecar\" data-level=\"sidecar\" aria-label=\"Client pipeline, Sidecar level\" data-fh=\"TBL-5.7\"></section>\n</div>",
+          "markup": "<div class=\"fh-stack fh-stack--lg\">\n<section class=\"fh-tbl\" data-fh-surface-demo=\"data\" data-level=\"data\" aria-label=\"Client pipeline, Data level\" data-fh=\"TBL-5.1\"></section>\n<section class=\"fh-tbl\" data-fh-surface-demo=\"grid\" data-level=\"grid\" aria-label=\"Client pipeline, Grid level\" data-fh=\"TBL-5.2\"></section>\n<section class=\"fh-tbl\" data-fh-surface-demo=\"simple\" data-level=\"simple\" aria-label=\"Client pipeline, Simple level\" data-fh=\"TBL-5.3\"></section>\n<section class=\"fh-tbl\" data-fh-surface-demo=\"compact\" data-level=\"compact\" aria-label=\"Client pipeline, Compact level\" data-fh=\"TBL-5.4\"></section>\n<section class=\"fh-tbl\" data-fh-surface-demo=\"list\" data-level=\"list\" aria-label=\"Client pipeline, List level\" data-fh=\"TBL-5.5\"></section>\n<section class=\"fh-tbl\" data-fh-surface-demo=\"card\" data-level=\"card\" aria-label=\"Client pipeline, Card level\" data-fh=\"TBL-5.6\"></section>\n<section class=\"fh-tbl\" data-fh-surface-demo=\"sidecar\" data-level=\"sidecar\" aria-label=\"Client pipeline, Sidecar level\" data-fh=\"TBL-5.7\"></section>\n<section class=\"fh-tbl\" data-fh-surface-demo=\"card\" data-surface-records=\"collapse\" data-level=\"card\" aria-label=\"Client pipeline, Card level, records collapsed\" data-fh=\"TBL-5.6\"></section>\n<section class=\"fh-tbl\" data-fh-surface-demo=\"tree\" data-level=\"tree\" aria-label=\"This week, Tree level\" data-fh=\"TBL-5.8\"></section>\n<section class=\"fh-tbl\" data-fh-surface-demo=\"timeline\" data-level=\"timeline\" aria-label=\"This week, Timeline level\" data-fh=\"TBL-5.9\"></section>\n<section class=\"fh-tbl\" data-fh-surface-demo=\"gallery\" data-level=\"gallery\" aria-label=\"Client pipeline, Gallery level\" data-fh=\"TBL-5.10\"></section>\n<section class=\"fh-tbl\" data-fh-surface-demo=\"board\" data-level=\"board\" aria-label=\"Client pipeline, Board level\" data-fh=\"TBL-5.11\"></section>\n<section class=\"fh-tbl\" data-fh-surface-demo=\"matrix\" data-level=\"matrix\" aria-label=\"Client pipeline, Matrix level\" data-fh=\"TBL-5.12\"></section>\n</div>",
           "markupFrom": "group",
           "anchor": "c-table-surface",
           "demo": true
@@ -10690,6 +10695,61 @@
           ],
           "config": {},
           "markup": "<section class=\"fh-tbl\" data-fh-surface-demo=\"sidecar\" data-level=\"sidecar\" aria-label=\"Client pipeline, Sidecar level\" data-fh=\"TBL-5.7\"></section>",
+          "tier": "free"
+        },
+        {
+          "id": "TBL-5.8",
+          "group": "TBL-5",
+          "name": "Tree",
+          "classes": [
+            "fh-tbl"
+          ],
+          "config": {},
+          "markup": "<section class=\"fh-tbl\" data-fh-surface-demo=\"tree\" data-level=\"tree\" aria-label=\"This week, Tree level\" data-fh=\"TBL-5.8\"></section>",
+          "tier": "free"
+        },
+        {
+          "id": "TBL-5.9",
+          "group": "TBL-5",
+          "name": "Timeline",
+          "classes": [
+            "fh-tbl"
+          ],
+          "config": {},
+          "markup": "<section class=\"fh-tbl\" data-fh-surface-demo=\"timeline\" data-level=\"timeline\" aria-label=\"This week, Timeline level\" data-fh=\"TBL-5.9\"></section>",
+          "tier": "free"
+        },
+        {
+          "id": "TBL-5.10",
+          "group": "TBL-5",
+          "name": "Gallery",
+          "classes": [
+            "fh-tbl"
+          ],
+          "config": {},
+          "markup": "<section class=\"fh-tbl\" data-fh-surface-demo=\"gallery\" data-level=\"gallery\" aria-label=\"Client pipeline, Gallery level\" data-fh=\"TBL-5.10\"></section>",
+          "tier": "free"
+        },
+        {
+          "id": "TBL-5.11",
+          "group": "TBL-5",
+          "name": "Board",
+          "classes": [
+            "fh-tbl"
+          ],
+          "config": {},
+          "markup": "<section class=\"fh-tbl\" data-fh-surface-demo=\"board\" data-level=\"board\" aria-label=\"Client pipeline, Board level\" data-fh=\"TBL-5.11\"></section>",
+          "tier": "free"
+        },
+        {
+          "id": "TBL-5.12",
+          "group": "TBL-5",
+          "name": "Matrix",
+          "classes": [
+            "fh-tbl"
+          ],
+          "config": {},
+          "markup": "<section class=\"fh-tbl\" data-fh-surface-demo=\"matrix\" data-level=\"matrix\" aria-label=\"Client pipeline, Matrix level\" data-fh=\"TBL-5.12\"></section>",
           "tier": "free"
         }
       ],
@@ -13818,6 +13878,7 @@
     "fh-form-step": "STP",
     "fh-tags": "TAG",
     "fh-dt": "DTB",
+    "fh-tbl": "TBL",
     "fh-metric": "MET",
     "fh-theme-menu": "THS",
     "fh-activity-log": "TML",

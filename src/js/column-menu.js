@@ -71,6 +71,8 @@ export function presentationStore(id, { store = true } = {}) {
  *   actions   (key) => [{ id, label, icon }]   optional buttons in the menu's rail (the table surface: Set as primary field, Pin up to here)
  *   act       (key, id) => void              runs one of those actions
  *   options   (key) => renderValue() opts for the previews (row, currency, now)
+ *   section   (key) => markup for a section between the tiles and the rail (the table surface: Tiers for Title and line)
+ *   sectionChange (key, name, value) => void   a select or radio in that section ([data-tier]) changed
  * Returns { close(), menu }.
  */
 export function bindColumnMenu(root, cfg) {
@@ -96,7 +98,7 @@ export function bindColumnMenu(root, cfg) {
     const name = field.label ?? field.key;
     menu.setAttribute("aria-label", `${name}, display`);
     // DRP-4.2 Display menu: a head, the choices as preview tiles, one rail of actions (Rascode, 2026-11-18).
-    menu.innerHTML = `<header class="fh-menu__head"><span class="fh-menu__title">${esc(name)}</span><span class="fh-menu__label">Display as</span><small class="fh-menu__hint">${list.length} options · saved in this browser</small></header><div class="fh-menu__grid">${list.map((v, i) => `<button class="fh-menu__item" type="button" role="menuitemradio" tabindex="-1" aria-checked="${v.variant === cur}" data-variant="${esc(v.variant)}" style="--_w: var(--fh-walk-${WALK[i % WALK.length]})"><span class="fh-menu__tile"><i class="fh-icon fh-icon--${ICON[v.variant] ?? "eye"}" aria-hidden="true"></i></span><span class="fh-menu__line" inert>${renderValue(field, sample, cfg.context, { ...opts, variant: v.variant })}</span><span class="fh-menu__name">${esc(v.label)}</span>${v.default ? `<small class="fh-menu__note">Default</small>` : ""}</button>`).join("")}</div><div class="fh-menu__rail">${(cfg.actions?.(key) ?? []).map((a) => `<button type="button" role="menuitem" tabindex="-1" data-action="${esc(a.id)}"><i class="fh-icon fh-icon--${esc(a.icon ?? "dot")}" aria-hidden="true"></i>${esc(a.label)}</button>`).join("")}<button type="button" role="menuitem" tabindex="-1" data-variant=""${cfg.current(key) == null ? ' aria-disabled="true"' : ""}><i class="fh-icon fh-icon--rotate-ccw" aria-hidden="true"></i>Reset to default</button></div>`;
+    menu.innerHTML = `<header class="fh-menu__head"><span class="fh-menu__title">${esc(name)}</span><span class="fh-menu__label">Display as</span><small class="fh-menu__hint">${list.length} options · saved in this browser</small></header><div class="fh-menu__grid">${list.map((v, i) => `<button class="fh-menu__item" type="button" role="menuitemradio" tabindex="-1" aria-checked="${v.variant === cur}" data-variant="${esc(v.variant)}" style="--_w: var(--fh-walk-${WALK[i % WALK.length]})"><span class="fh-menu__tile"><i class="fh-icon fh-icon--${ICON[v.variant] ?? "eye"}" aria-hidden="true"></i></span><span class="fh-menu__line" inert>${renderValue(field, sample, cfg.context, { ...opts, variant: v.variant })}</span><span class="fh-menu__name">${esc(v.label)}</span>${v.default ? `<small class="fh-menu__note">Default</small>` : ""}</button>`).join("")}</div>${cfg.section?.(key) ?? ""}<div class="fh-menu__rail">${(cfg.actions?.(key) ?? []).map((a) => `<button type="button" role="menuitem" tabindex="-1" data-action="${esc(a.id)}"><i class="fh-icon fh-icon--${esc(a.icon ?? "dot")}" aria-hidden="true"></i>${esc(a.label)}</button>`).join("")}<button type="button" role="menuitem" tabindex="-1" data-variant=""${cfg.current(key) == null ? ' aria-disabled="true"' : ""}><i class="fh-icon fh-icon--rotate-ccw" aria-hidden="true"></i>Reset to default</button></div>`;
   };
 
   const open = (b, { focus = true } = {}) => {
@@ -173,6 +175,17 @@ export function bindColumnMenu(root, cfg) {
     cfg.pick(key, picked === own ? null : picked);
     // The surface redraws its header: focus returns to the column's new button.
     root.querySelector(`[data-fh-colmenu="${CSS.escape(key)}"]`)?.focus();
+  });
+  menu.addEventListener("change", (e) => {
+    const t = e.target.closest?.("[data-tier]");
+    if (!t || !button || !cfg.sectionChange) return;
+    const key = button.dataset.fhColmenu;
+    cfg.sectionChange(key, t.dataset.tier, t.value);
+    // The surface redrew its header: the menu stays open on the column's new button.
+    const nb = root.querySelector(`[data-fh-colmenu="${CSS.escape(key)}"]`);
+    if (nb) { button = nb; nb.style.setProperty("anchor-name", anchor); nb.setAttribute("aria-expanded", "true"); }
+    fill(key);
+    menu.querySelector(`[data-tier="${CSS.escape(t.dataset.tier)}"]${t.type === "radio" ? ":checked" : ""}`)?.focus();
   });
   menu.addEventListener("keydown", (e) => {
     const list = items();

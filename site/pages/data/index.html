@@ -225,7 +225,7 @@ table.addEventListener(<span class="v">"fh:row-open"</span>, (e) =&gt; drawer.sh
 
 
         <div class="site-demo site-anchor" id="c-table-surface" data-fh-id="TBL-5">
-          <div class="site-demo__head"><h3>Table surface</h3><p>One surface, many levels, the same fields and rows. <code>table-surface.js</code> draws data, grid, simple, compact, list, card and sidecar from what the datatable takes, and the viewer switches level on the fly from the level switcher. Table options (Display menu) set the background from clear to solid, where the filters sit (band, in the head, off), rules, row spacing, header and editing. The filter band's parts resize from their separators; a column drags to a new place; the pin handle pins columns after the primary field, which stays locked left (set any column as primary from its display menu); double-click the title to rename it, click a cell to edit it. Everything is kept in this browser and announced as <code>fh:title-change</code>, <code>fh:change</code>, <code>fh:level-change</code>, <code>fh:options-change</code>, <code>fh:columns-change</code> and <code>fh:filters-change</code> for the app to save. Built from parts: every value is a Values part, every menu the Display menu.</p></div>
+          <div class="site-demo__head"><h3>Table surface</h3><p>One surface, many levels, the same fields and rows. <code>table-surface.js</code> draws data, grid, simple, compact, list, card and sidecar, and tree, timeline, gallery, board and matrix when the data can fill them, from what the datatable takes, and the viewer switches level on the fly from the level switcher. Table options (Display menu) set the background from clear to solid, where the filters sit (band, in the head, off), rules, row spacing, header and editing. The filter band's parts resize from their separators; a column drags to a new place; the pin handle pins columns after the primary field, which stays locked left (set any column as primary from its display menu); double-click the title to rename it, click a cell to edit it. Everything is kept in this browser and announced as <code>fh:title-change</code>, <code>fh:change</code>, <code>fh:level-change</code>, <code>fh:options-change</code>, <code>fh:columns-change</code> and <code>fh:filters-change</code> for the app to save. Built from parts: every value is a Values part, every menu the Display menu.</p></div>
           <div class="site-demo__stage" data-demo>
 <div class="fh-stack fh-stack--lg">
 <section class="fh-tbl" data-fh-surface-demo="data" data-level="data" aria-label="Client pipeline, Data level" data-fh-id="TBL-5.1" data-fh-name="Data"></section>
@@ -235,6 +235,12 @@ table.addEventListener(<span class="v">"fh:row-open"</span>, (e) =&gt; drawer.sh
 <section class="fh-tbl" data-fh-surface-demo="list" data-level="list" aria-label="Client pipeline, List level" data-fh-id="TBL-5.5" data-fh-name="List"></section>
 <section class="fh-tbl" data-fh-surface-demo="card" data-level="card" aria-label="Client pipeline, Card level" data-fh-id="TBL-5.6" data-fh-name="Card"></section>
 <section class="fh-tbl" data-fh-surface-demo="sidecar" data-level="sidecar" aria-label="Client pipeline, Sidecar level" data-fh-id="TBL-5.7" data-fh-name="Sidecar"></section>
+<section class="fh-tbl" data-fh-surface-demo="card" data-surface-records="collapse" data-level="card" aria-label="Client pipeline, Card level, records collapsed" data-fh="TBL-5.6"></section>
+<section class="fh-tbl" data-fh-surface-demo="tree" data-level="tree" aria-label="This week, Tree level" data-fh-id="TBL-5.8" data-fh-name="Tree"></section>
+<section class="fh-tbl" data-fh-surface-demo="timeline" data-level="timeline" aria-label="This week, Timeline level" data-fh-id="TBL-5.9" data-fh-name="Timeline"></section>
+<section class="fh-tbl" data-fh-surface-demo="gallery" data-level="gallery" aria-label="Client pipeline, Gallery level" data-fh-id="TBL-5.10" data-fh-name="Gallery"></section>
+<section class="fh-tbl" data-fh-surface-demo="board" data-level="board" aria-label="Client pipeline, Board level" data-fh-id="TBL-5.11" data-fh-name="Board"></section>
+<section class="fh-tbl" data-fh-surface-demo="matrix" data-level="matrix" aria-label="Client pipeline, Matrix level" data-fh-id="TBL-5.12" data-fh-name="Matrix"></section>
 </div>
           </div>
         </div>
