@@ -35,6 +35,7 @@
     --fh-heading-tracking: var(--fh-tracking-tight);
     --fh-display-weight: var(--fh-weight-heavy);
     --fh-subheading-weight: var(--fh-weight-bold);
+    --fh-action-label-weight: var(--fh-weight-heavy);
     --fh-menu-opacity: .86;
     --fh-color-surface-menu: color-mix(in oklab, var(--fh-color-surface-raised) calc(var(--fh-menu-opacity) * 100%), transparent);
     --fh-color-surface-chrome: light-dark(var(--fh-gray-150), var(--fh-gray-875));

@@ -1547,6 +1547,12 @@ export const tokens = {
     "tier": "semantic",
     "group": "subheading"
   },
+  "--fh-action-label-weight": {
+    "$value": "var(--fh-weight-heavy)",
+    "$type": "fontWeight",
+    "tier": "semantic",
+    "group": "action"
+  },
   "--fh-menu-opacity": {
     "$value": "0.86",
     "$type": "dimension",

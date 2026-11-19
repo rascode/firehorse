@@ -11,12 +11,12 @@
    * Mono caps link with a dashed underline and arrow. Used for
    * "View all", section CTAs and card actions. Takes the tone. */
   /* One set of measures for the family: every variant reads these, and only --lg changes one
-   * (the text size). Knobs: --fh-action-text (caption), --fh-action-weight (bold),
+   * (the text size). Knobs: --fh-action-text (caption), --fh-action-weight (the action label weight, heavy),
    * --fh-action-tracking (wide), --fh-action-arrow (0.8em), --fh-action-color. */
   .fh-action {
     --_color: var(--fh-action-color, var(--fh-color-text));
     --_text: var(--fh-action-text, var(--fh-text-caption));
-    --_weight: var(--fh-action-weight, var(--fh-weight-bold));
+    --_weight: var(--fh-action-weight, var(--fh-action-label-weight, var(--fh-weight-heavy)));
     --_arrow: var(--fh-action-arrow, 0.8em);
 
     display: inline-flex;

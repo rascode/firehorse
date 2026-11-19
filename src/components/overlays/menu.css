@@ -342,7 +342,7 @@
     color: var(--fh-color-text);
     font-family: var(--fh-font-mono);
     font-size: var(--_label);
-    font-weight: var(--_strong);
+    font-weight: var(--fh-action-label-weight, var(--fh-weight-heavy));
     letter-spacing: var(--fh-menu-tracking, var(--fh-tracking-caps));
     line-height: var(--_leading);
     text-decoration: none;
@@ -413,7 +413,7 @@
     color: var(--fh-color-text);
     font-family: var(--fh-font-mono);
     font-size: var(--fh-size-control-caps, var(--fh-text-micro));
-    font-weight: var(--fh-weight-bold);
+    font-weight: var(--fh-action-label-weight, var(--fh-weight-heavy));
     letter-spacing: var(--fh-tracking-widest);
     text-transform: uppercase;
     white-space: nowrap;

@@ -37,6 +37,9 @@
     --fh-display-weight: var(--fh-weight-heavy);
     /* Card and block titles: one step under the heading, same face, so every title reads as one voice. */
     --fh-subheading-weight: var(--fh-weight-bold);
+    /* Every mono caps action label (buttons, action links, a menu's pill actions) carries one weight, so
+       an action reads the same wherever it sits (Rascode, 2026-11-19: "a heavier weight, standardized"). */
+    --fh-action-label-weight: var(--fh-weight-heavy);
     /* Menus and dropdowns: the raised surface (white on light) at an opacity a theme sets. */
     --fh-menu-opacity: 0.86;
     --fh-color-surface-menu: color-mix(in oklab, var(--fh-color-surface-raised) calc(var(--fh-menu-opacity) * 100%), transparent);

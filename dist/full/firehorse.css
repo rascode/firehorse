@@ -368,6 +368,7 @@
     --fh-heading-tracking: var(--fh-tracking-tight);
     --fh-display-weight: var(--fh-weight-heavy);
     --fh-subheading-weight: var(--fh-weight-bold);
+    --fh-action-label-weight: var(--fh-weight-heavy);
     --fh-menu-opacity: .86;
     --fh-color-surface-menu: color-mix(in oklab, var(--fh-color-surface-raised) calc(var(--fh-menu-opacity) * 100%), transparent);
     --fh-color-surface-chrome: light-dark(var(--fh-gray-150), var(--fh-gray-875));
@@ -1789,7 +1790,7 @@
     color: var(--_fg);
     font-family: var(--fh-button-font, var(--fh-font-mono));
     font-size: var(--_text);
-    font-weight: var(--fh-button-weight, var(--fh-weight-bold));
+    font-weight: var(--fh-button-weight, var(--fh-action-label-weight, var(--fh-weight-heavy)));
     letter-spacing: var(--fh-button-tracking, var(--fh-tracking-widest));
     line-height: var(--fh-leading-snug);
     text-transform: uppercase;
@@ -2128,7 +2129,7 @@
   .fh-action {
     --_color: var(--fh-action-color, var(--fh-color-text));
     --_text: var(--fh-action-text, var(--fh-text-caption));
-    --_weight: var(--fh-action-weight, var(--fh-weight-bold));
+    --_weight: var(--fh-action-weight, var(--fh-action-label-weight, var(--fh-weight-heavy)));
     --_arrow: var(--fh-action-arrow, .8em);
     align-items: center;
     gap: var(--fh-gap-bound);
@@ -4470,7 +4471,7 @@
     color: var(--fh-color-text);
     font-family: var(--fh-font-mono);
     font-size: var(--_label);
-    font-weight: var(--_strong);
+    font-weight: var(--fh-action-label-weight, var(--fh-weight-heavy));
     letter-spacing: var(--fh-menu-tracking, var(--fh-tracking-caps));
     line-height: var(--_leading);
     text-transform: uppercase;
@@ -4576,7 +4577,7 @@
     color: var(--fh-color-text);
     font-family: var(--fh-font-mono);
     font-size: var(--fh-size-control-caps, var(--fh-text-micro));
-    font-weight: var(--fh-weight-bold);
+    font-weight: var(--fh-action-label-weight, var(--fh-weight-heavy));
     letter-spacing: var(--fh-tracking-widest);
     text-transform: uppercase;
     white-space: nowrap;
