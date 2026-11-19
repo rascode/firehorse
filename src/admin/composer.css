@@ -9,7 +9,7 @@
    *     <textarea class="fh-textarea">…</textarea>
    *     <button class="fh-button">Add</button>
    *   </form>
-   * The textarea can be a dictation field (fh-field--dictate) to type or talk.
+   * The textarea can be a dictation field (FLD-2, a labelled field with data-fh-dictate) to type or talk.
    * Group trailing controls on the right with __actions (the field's
    * Text | Transcribe switch, then the primary button):
    *   <div class="fh-app-composer__actions"><div class="fh-segment fh-segment--mode fh-dictate">…</div><button class="fh-button">…</button></div>
