@@ -80,9 +80,8 @@
   }
 
   /* Size: data-fh-size (xs to xl) on the avatar or any ancestor, on the avatar rail of the size scale
-   * (--fh-size-avatar: 1.375, 1.75, 2.25, 3 and 5.5rem). There are no size classes. A profile header and its
-   * photo take fh-avatar--profile (7rem), the one avatar larger than the scale (Rascode, 2026-11-15). */
-  .fh-avatar--profile { --fh-avatar-size: var(--fh-avatar-2xl); }
+   * (--fh-size-avatar: 1.375, 1.75, 2.25, 3 and 5.5rem): five sizes, no size classes, nothing larger (Rascode,
+   * 2026-11-19: a profile header takes XL). */
 
   /* Shape by kind. Low specificity, so a shape modifier still wins outside
    * a value; inside .fh-value the kind wins (components/data/values.css). */

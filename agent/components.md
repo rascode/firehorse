@@ -151,19 +151,27 @@ Inter, Geist Mono and Caveat in the Rascode theme; system stacks in core. Fluid 
 
 ### SPC · Space
 
---fh-space-*
+Every step of the space scale. Every inset, gap and margin in Firehorse reads one of these, or a size, density or spacer token built on them: never a raw length.
 
 ```html
 <div class="fh-space-scale" data-tone="lime" data-fh="SPC">
   <div><span>--fh-space-px</span><span>1px</span><i style="--s: var(--fh-space-px)"></i></div>
+  <div><span>--fh-space-0-5</span><span>2px</span><i style="--s: var(--fh-space-0-5)"></i></div>
   <div><span>--fh-space-1</span><span>4px</span><i style="--s: var(--fh-space-1)"></i></div>
+  <div><span>--fh-space-1-5</span><span>6px</span><i style="--s: var(--fh-space-1-5)"></i></div>
   <div><span>--fh-space-2</span><span>8px</span><i style="--s: var(--fh-space-2)"></i></div>
+  <div><span>--fh-space-2-5</span><span>10px</span><i style="--s: var(--fh-space-2-5)"></i></div>
   <div><span>--fh-space-3</span><span>12px</span><i style="--s: var(--fh-space-3)"></i></div>
+  <div><span>--fh-space-3-5</span><span>14px</span><i style="--s: var(--fh-space-3-5)"></i></div>
   <div><span>--fh-space-4</span><span>16px</span><i style="--s: var(--fh-space-4)"></i></div>
+  <div><span>--fh-space-5</span><span>20px</span><i style="--s: var(--fh-space-5)"></i></div>
   <div><span>--fh-space-6</span><span>24px</span><i style="--s: var(--fh-space-6)"></i></div>
+  <div><span>--fh-space-7</span><span>28px</span><i style="--s: var(--fh-space-7)"></i></div>
   <div><span>--fh-space-8</span><span>32px</span><i style="--s: var(--fh-space-8)"></i></div>
+  <div><span>--fh-space-10</span><span>40px</span><i style="--s: var(--fh-space-10)"></i></div>
   <div><span>--fh-space-12</span><span>48px</span><i style="--s: var(--fh-space-12)"></i></div>
   <div><span>--fh-space-16</span><span>64px</span><i style="--s: var(--fh-space-16)"></i></div>
+  <div><span>--fh-space-20</span><span>80px</span><i style="--s: var(--fh-space-20)"></i></div>
   <div><span>--fh-space-24</span><span>96px</span><i style="--s: var(--fh-space-24)"></i></div>
   <div><span>--fh-section-space</span><span>fluid</span><i style="--s: var(--fh-section-space)"></i></div>
 </div>
@@ -192,6 +200,99 @@ Drop shadows are a theme setting, data-fh-shadow (or "shadow" in a theme's confi
   <span class="fh-button" style="box-shadow: var(--fh-shadow-convex-hover)" data-fh="BTN">Hover</span>
   <span class="fh-button" style="translate: 0 2px; box-shadow: var(--fh-shadow-convex-active)" data-fh="BTN">Press</span>
 </div>
+```
+
+### SZS · Size scale
+
+Five steps, XS to XL, set with data-fh-size on any element. Every part reads its step's control height, inline height, inset, icon, gap, corner and avatar; the text changes only at the ends. Each row below is drawn by the scale itself.
+
+```html
+<!-- SZS-1.1 · Steps › XS -->
+<div class="fh-size-scale__row" data-fh-size="xs"><b>XS</b><span class="fh-size-scale__cell"><i class="fh-size-scale__box" style="--h: var(--fh-size-control)"></i><code>1.5rem</code></span><span class="fh-size-scale__cell"><i class="fh-size-scale__box" style="--w: var(--fh-size-control-pad); --h: var(--fh-gap-bound)"></i><code>0.5rem</code></span><span class="fh-size-scale__cell"><i class="fh-size-scale__box" style="--h: var(--fh-size-inline)"></i><code>1.125rem</code></span><span class="fh-size-scale__cell"><i class="fh-size-scale__box" style="--w: var(--fh-size-inline-pad); --h: var(--fh-gap-bound)"></i><code>0.375rem</code></span><span class="fh-size-scale__cell"><i class="fh-size-scale__box" style="--h: var(--fh-size-icon)"></i><code>0.75rem</code></span><span class="fh-size-scale__cell"><i class="fh-size-scale__box" style="--w: var(--fh-size-gap); --h: var(--fh-gap-bound)"></i><code>0.25rem</code></span><span class="fh-size-scale__cell"><i class="fh-size-scale__box" style="--h: var(--fh-size-control); --r: var(--fh-size-radius)"></i><code>3px</code></span><span class="fh-size-scale__cell"><i class="fh-size-scale__box" style="--h: var(--fh-size-avatar); --r: 50%"></i><code>1.375rem</code></span><span class="fh-size-scale__cell"><span class="fh-size-scale__text" style="font-size: var(--fh-size-control-text)">Aa</span><code>caption · micro</code></span></div>
+
+<!-- SZS-1.2 · Steps › S -->
+<div class="fh-size-scale__row" data-fh-size="sm"><b>S</b><span class="fh-size-scale__cell"><i class="fh-size-scale__box" style="--h: var(--fh-size-control)"></i><code>1.875rem</code></span><span class="fh-size-scale__cell"><i class="fh-size-scale__box" style="--w: var(--fh-size-control-pad); --h: var(--fh-gap-bound)"></i><code>0.75rem</code></span><span class="fh-size-scale__cell"><i class="fh-size-scale__box" style="--h: var(--fh-size-inline)"></i><code>1.375rem</code></span><span class="fh-size-scale__cell"><i class="fh-size-scale__box" style="--w: var(--fh-size-inline-pad); --h: var(--fh-gap-bound)"></i><code>0.5rem</code></span><span class="fh-size-scale__cell"><i class="fh-size-scale__box" style="--h: var(--fh-size-icon)"></i><code>0.875rem</code></span><span class="fh-size-scale__cell"><i class="fh-size-scale__box" style="--w: var(--fh-size-gap); --h: var(--fh-gap-bound)"></i><code>0.375rem</code></span><span class="fh-size-scale__cell"><i class="fh-size-scale__box" style="--h: var(--fh-size-control); --r: var(--fh-size-radius)"></i><code>5px</code></span><span class="fh-size-scale__cell"><i class="fh-size-scale__box" style="--h: var(--fh-size-avatar); --r: 50%"></i><code>1.75rem</code></span><span class="fh-size-scale__cell"><span class="fh-size-scale__text" style="font-size: var(--fh-size-control-text)">Aa</span><code>small · micro</code></span></div>
+
+<!-- SZS-1.3 · Steps › M -->
+<div class="fh-size-scale__row" data-fh-size="md"><b>M</b><span class="fh-size-scale__cell"><i class="fh-size-scale__box" style="--h: var(--fh-size-control)"></i><code>2.25rem</code></span><span class="fh-size-scale__cell"><i class="fh-size-scale__box" style="--w: var(--fh-size-control-pad); --h: var(--fh-gap-bound)"></i><code>1rem</code></span><span class="fh-size-scale__cell"><i class="fh-size-scale__box" style="--h: var(--fh-size-inline)"></i><code>1.75rem</code></span><span class="fh-size-scale__cell"><i class="fh-size-scale__box" style="--w: var(--fh-size-inline-pad); --h: var(--fh-gap-bound)"></i><code>0.625rem</code></span><span class="fh-size-scale__cell"><i class="fh-size-scale__box" style="--h: var(--fh-size-icon)"></i><code>1rem</code></span><span class="fh-size-scale__cell"><i class="fh-size-scale__box" style="--w: var(--fh-size-gap); --h: var(--fh-gap-bound)"></i><code>0.5rem</code></span><span class="fh-size-scale__cell"><i class="fh-size-scale__box" style="--h: var(--fh-size-control); --r: var(--fh-size-radius)"></i><code>7px</code></span><span class="fh-size-scale__cell"><i class="fh-size-scale__box" style="--h: var(--fh-size-avatar); --r: 50%"></i><code>2.25rem</code></span><span class="fh-size-scale__cell"><span class="fh-size-scale__text" style="font-size: var(--fh-size-control-text)">Aa</span><code>small · micro</code></span></div>
+
+<!-- SZS-1.4 · Steps › L -->
+<div class="fh-size-scale__row" data-fh-size="lg"><b>L</b><span class="fh-size-scale__cell"><i class="fh-size-scale__box" style="--h: var(--fh-size-control)"></i><code>3rem</code></span><span class="fh-size-scale__cell"><i class="fh-size-scale__box" style="--w: var(--fh-size-control-pad); --h: var(--fh-gap-bound)"></i><code>1.25rem</code></span><span class="fh-size-scale__cell"><i class="fh-size-scale__box" style="--h: var(--fh-size-inline)"></i><code>2.25rem</code></span><span class="fh-size-scale__cell"><i class="fh-size-scale__box" style="--w: var(--fh-size-inline-pad); --h: var(--fh-gap-bound)"></i><code>0.75rem</code></span><span class="fh-size-scale__cell"><i class="fh-size-scale__box" style="--h: var(--fh-size-icon)"></i><code>1.125rem</code></span><span class="fh-size-scale__cell"><i class="fh-size-scale__box" style="--w: var(--fh-size-gap); --h: var(--fh-gap-bound)"></i><code>0.75rem</code></span><span class="fh-size-scale__cell"><i class="fh-size-scale__box" style="--h: var(--fh-size-control); --r: var(--fh-size-radius)"></i><code>10px</code></span><span class="fh-size-scale__cell"><i class="fh-size-scale__box" style="--h: var(--fh-size-avatar); --r: 50%"></i><code>3rem</code></span><span class="fh-size-scale__cell"><span class="fh-size-scale__text" style="font-size: var(--fh-size-control-text)">Aa</span><code>small · micro</code></span></div>
+
+<!-- SZS-1.5 · Steps › XL -->
+<div class="fh-size-scale__row" data-fh-size="xl"><b>XL</b><span class="fh-size-scale__cell"><i class="fh-size-scale__box" style="--h: var(--fh-size-control)"></i><code>3.75rem</code></span><span class="fh-size-scale__cell"><i class="fh-size-scale__box" style="--w: var(--fh-size-control-pad); --h: var(--fh-gap-bound)"></i><code>1.5rem</code></span><span class="fh-size-scale__cell"><i class="fh-size-scale__box" style="--h: var(--fh-size-inline)"></i><code>2.75rem</code></span><span class="fh-size-scale__cell"><i class="fh-size-scale__box" style="--w: var(--fh-size-inline-pad); --h: var(--fh-gap-bound)"></i><code>1rem</code></span><span class="fh-size-scale__cell"><i class="fh-size-scale__box" style="--h: var(--fh-size-icon)"></i><code>1.25rem</code></span><span class="fh-size-scale__cell"><i class="fh-size-scale__box" style="--w: var(--fh-size-gap); --h: var(--fh-gap-bound)"></i><code>1rem</code></span><span class="fh-size-scale__cell"><i class="fh-size-scale__box" style="--h: var(--fh-size-control); --r: var(--fh-size-radius)"></i><code>14px</code></span><span class="fh-size-scale__cell"><i class="fh-size-scale__box" style="--h: var(--fh-size-avatar); --r: 50%"></i><code>5.5rem</code></span><span class="fh-size-scale__cell"><span class="fh-size-scale__text" style="font-size: var(--fh-size-control-text)">Aa</span><code>body · caption</code></span></div>
+```
+
+### DEN · Density and spacers
+
+Three densities, Compress, Standard and Spacious, set with data-fh-density: how tight a layout packs, apart from the size of its parts. The standard spacer is fifteen tokens, one for each size step and density, each a step of the space scale; --fh-spacer is the one in effect wherever it is read. Each square below is --fh-spacer in its own cell.
+
+```html
+<!-- DEN-1.1 · Spacers › XS · Compress -->
+<div data-fh-size="xs" data-fh-density="compress"><i></i><code>--fh-spacer-xs-compress · 0.25rem</code></div>
+
+<!-- DEN-1.2 · Spacers › XS · Standard -->
+<div data-fh-size="xs" data-fh-density="standard"><i></i><code>--fh-spacer-xs-standard · 0.5rem</code></div>
+
+<!-- DEN-1.3 · Spacers › XS · Spacious -->
+<div data-fh-size="xs" data-fh-density="spacious"><i></i><code>--fh-spacer-xs-spacious · 0.75rem</code></div>
+
+<!-- DEN-1.4 · Spacers › S · Compress -->
+<div data-fh-size="sm" data-fh-density="compress"><i></i><code>--fh-spacer-sm-compress · 0.375rem</code></div>
+
+<!-- DEN-1.5 · Spacers › S · Standard -->
+<div data-fh-size="sm" data-fh-density="standard"><i></i><code>--fh-spacer-sm-standard · 0.75rem</code></div>
+
+<!-- DEN-1.6 · Spacers › S · Spacious -->
+<div data-fh-size="sm" data-fh-density="spacious"><i></i><code>--fh-spacer-sm-spacious · 1rem</code></div>
+
+<!-- DEN-1.7 · Spacers › M · Compress -->
+<div data-fh-size="md" data-fh-density="compress"><i></i><code>--fh-spacer-md-compress · 0.5rem</code></div>
+
+<!-- DEN-1.8 · Spacers › M · Standard -->
+<div data-fh-size="md" data-fh-density="standard"><i></i><code>--fh-spacer-md-standard · 1rem</code></div>
+
+<!-- DEN-1.9 · Spacers › M · Spacious -->
+<div data-fh-size="md" data-fh-density="spacious"><i></i><code>--fh-spacer-md-spacious · 1.5rem</code></div>
+
+<!-- DEN-1.10 · Spacers › L · Compress -->
+<div data-fh-size="lg" data-fh-density="compress"><i></i><code>--fh-spacer-lg-compress · 0.75rem</code></div>
+
+<!-- DEN-1.11 · Spacers › L · Standard -->
+<div data-fh-size="lg" data-fh-density="standard"><i></i><code>--fh-spacer-lg-standard · 1.5rem</code></div>
+
+<!-- DEN-1.12 · Spacers › L · Spacious -->
+<div data-fh-size="lg" data-fh-density="spacious"><i></i><code>--fh-spacer-lg-spacious · 2rem</code></div>
+
+<!-- DEN-1.13 · Spacers › XL · Compress -->
+<div data-fh-size="xl" data-fh-density="compress"><i></i><code>--fh-spacer-xl-compress · 1rem</code></div>
+
+<!-- DEN-1.14 · Spacers › XL · Standard -->
+<div data-fh-size="xl" data-fh-density="standard"><i></i><code>--fh-spacer-xl-standard · 2rem</code></div>
+
+<!-- DEN-1.15 · Spacers › XL · Spacious -->
+<div data-fh-size="xl" data-fh-density="spacious"><i></i><code>--fh-spacer-xl-spacious · 3rem</code></div>
+```
+
+### WTR · Width tiers
+
+Five tiers, measured on containers, never the screen. A container query may only use 30rem, 48rem, 64rem or 80rem; tiers change layout, never the size of parts.
+
+```html
+<!-- WTR-1.1 · Tiers › Compact -->
+<div><b>Compact</b><code>under 30rem</code><i style="--w: 4rem"></i></div>
+
+<!-- WTR-1.2 · Tiers › Narrow -->
+<div><b>Narrow</b><code>30 to 48rem</code><i style="--w: 30rem"></i></div>
+
+<!-- WTR-1.3 · Tiers › Regular -->
+<div><b>Regular</b><code>48 to 64rem</code><i style="--w: 48rem"></i></div>
+
+<!-- WTR-1.4 · Tiers › Wide -->
+<div><b>Wide</b><code>64 to 80rem</code><i style="--w: 64rem"></i></div>
+
+<!-- WTR-1.5 · Tiers › Expanded -->
+<div><b>Expanded</b><code>from 80rem</code><i style="--w: 80rem"></i></div>
 ```
 
 ### TGT · Target floor
@@ -499,6 +600,21 @@ The rolling word, without the usual wiring: no library, no word array in a scrip
   <div class="fh-card fh-card--solid" data-fh="CRD">2</div>
   <div class="fh-card fh-card--solid" data-fh="CRD">3</div>
 </div>
+```
+
+### SPT · Spacer
+
+.fh-spacer · --fh-spacer
+
+```html
+<!-- SPT-1.1 · Spacer › In a row -->
+<div style="display: flex; align-items: center"><span class="fh-chip" data-tone="sky" data-fh="SPT-1.1">Before</span><div class="fh-spacer" aria-hidden="true" data-fh="SPT-1.1"></div><span class="fh-chip" data-tone="sky" data-fh="SPT-1.1">After</span></div>
+
+<!-- SPT-1.2 · Spacer › Large, spacious -->
+<div style="display: flex; align-items: center" data-fh-size="lg" data-fh-density="spacious"><span class="fh-chip" data-tone="lime" data-fh="SPT-1.2">Before</span><div class="fh-spacer" aria-hidden="true" data-fh="SPT-1.2"></div><span class="fh-chip" data-tone="lime" data-fh="SPT-1.2">After</span></div>
+
+<!-- SPT-1.3 · Spacer › Small, compress -->
+<div style="display: flex; align-items: center" data-fh-size="sm" data-fh-density="compress"><span class="fh-chip" data-tone="violet" data-fh="SPT-1.3">Before</span><div class="fh-spacer" aria-hidden="true" data-fh="SPT-1.3"></div><span class="fh-chip" data-tone="violet" data-fh="SPT-1.3">After</span></div>
 ```
 
 ### COL · Columns
@@ -2180,128 +2296,107 @@ Two banners on one recipe, the etched frost at one outer size: a plain line with
 
 ### AVT · Avatars
 
-Shapes, sizes and presence, lines, generated avatars, kinds (shape by what the avatar stands for) and groups.
+Five sizes, XS to XL, on the avatar rail: shapes, presence, lines, generated faces, groups and kinds (shape by what the avatar stands for).
 
 ```html
-<!-- AVT-1.1 · Shapes › Rounded rect -->
-<figure><span class="fh-avatar fh-avatar--profile" data-face data-fh="AVT-1.1"><img src="img/avatars/ava.webp" alt="Ava"></span><figcaption>Rounded rect</figcaption></figure>
+<!-- AVT-1.1 · Shapes › Rounded -->
+<figure><span class="fh-avatar" data-face data-fh="AVT-1.1"><img src="img/avatars/ava.webp" alt="Ava"></span><figcaption>Rounded</figcaption></figure>
 
 <!-- AVT-1.2 · Shapes › Circle -->
-<figure><span class="fh-avatar fh-avatar--profile fh-avatar--circle" data-face data-fh="AVT-1.2"><img src="img/avatars/mateo.webp" alt="Mateo"></span><figcaption>Circle</figcaption></figure>
+<figure><span class="fh-avatar fh-avatar--circle" data-face data-fh="AVT-1.2"><img src="img/avatars/mateo.webp" alt="Mateo"></span><figcaption>Circle</figcaption></figure>
 
 <!-- AVT-1.3 · Shapes › Oval -->
-<figure><span class="fh-avatar fh-avatar--profile fh-avatar--oval" data-face data-fh="AVT-1.3"><img src="img/avatars/eleanor.webp" alt="Eleanor"></span><figcaption>Oval</figcaption></figure>
+<figure><span class="fh-avatar fh-avatar--oval" data-face data-fh="AVT-1.3"><img src="img/avatars/eleanor.webp" alt="Eleanor"></span><figcaption>Oval</figcaption></figure>
 
 <!-- AVT-1.4 · Shapes › Squircle -->
-<figure><span class="fh-avatar fh-avatar--profile fh-avatar--squircle" data-face data-fh="AVT-1.4"><img src="img/avatars/ray.webp" alt="Ray"></span><figcaption>Squircle</figcaption></figure>
+<figure><span class="fh-avatar fh-avatar--squircle" data-face data-fh="AVT-1.4"><img src="img/avatars/ray.webp" alt="Ray"></span><figcaption>Squircle</figcaption></figure>
 
 <!-- AVT-1.5 · Shapes › Square -->
-<figure><span class="fh-avatar fh-avatar--profile fh-avatar--square" data-face data-fh="AVT-1.5"><img src="img/avatars/isla.webp" alt="Isla"></span><figcaption>Square</figcaption></figure>
+<figure><span class="fh-avatar fh-avatar--square" data-face data-fh="AVT-1.5"><img src="img/avatars/isla.webp" alt="Isla"></span><figcaption>Square</figcaption></figure>
+
+<!-- AVT-2.1 · Presence › Online -->
+<figure><span class="fh-avatar" data-status="online" data-face data-fh="AVT-2.1"><img src="img/avatars/maya.webp" alt="Maya"></span><figcaption>Online</figcaption></figure>
+
+<!-- AVT-2.2 · Presence › Away -->
+<figure><span class="fh-avatar" data-status="away" data-face data-fh="AVT-2.2"><img src="img/avatars/cole.webp" alt="Cole"></span><figcaption>Away</figcaption></figure>
+
+<!-- AVT-2.3 · Presence › Busy -->
+<figure><span class="fh-avatar" data-status="busy" data-face data-fh="AVT-2.3"><img src="img/avatars/ruth.webp" alt="Ruth"></span><figcaption>Busy</figcaption></figure>
+
+<!-- AVT-2.4 · Presence › Offline -->
+<figure><span class="fh-avatar" data-status="offline" data-face data-fh="AVT-2.4"><img src="img/avatars/reginald.webp" alt="Reginald"></span><figcaption>Offline</figcaption></figure>
+
+<!-- AVT-2.5 · Presence › No status -->
+<figure><span class="fh-avatar" data-face data-fh="AVT-2.5"><img src="img/avatars/sam.webp" alt="Sam"></span><figcaption>No status</figcaption></figure>
 
 <!-- AVT-3.1 · Lines › Etched -->
-<figure><span class="fh-avatar" data-fh-size="xl" data-face data-fh="AVT-3.1"><img src="img/avatars/isla.webp" alt="Isla"></span><figcaption>Etched</figcaption></figure>
+<figure><span class="fh-avatar" data-face data-fh="AVT-3.1"><img src="img/avatars/isla.webp" alt="Isla"></span><figcaption>Etched</figcaption></figure>
 
 <!-- AVT-3.2 · Lines › Solid -->
-<figure><span class="fh-avatar fh-avatar--solid" data-fh-size="xl" data-face data-fh="AVT-3.2"><img src="img/avatars/mateo.webp" alt="Mateo"></span><figcaption>Solid</figcaption></figure>
+<figure><span class="fh-avatar fh-avatar--solid" data-face data-fh="AVT-3.2"><img src="img/avatars/mateo.webp" alt="Mateo"></span><figcaption>Solid</figcaption></figure>
 
 <!-- AVT-3.3 · Lines › No line -->
-<figure><span class="fh-avatar fh-avatar--plain" data-fh-size="xl" data-face data-fh="AVT-3.3"><img src="img/avatars/ava.webp" alt="Ava"></span><figcaption>No line</figcaption></figure>
+<figure><span class="fh-avatar fh-avatar--plain" data-face data-fh="AVT-3.3"><img src="img/avatars/ava.webp" alt="Ava"></span><figcaption>No line</figcaption></figure>
 
-<!-- AVT-6.1 · Kinds › Kinds · light -->
-<div class="fh-stack">
-  <div class="fh-cluster" style="--fh-gap: var(--fh-space-4); --fh-align: center" role="group" aria-label="People are circles.">
-    <code>person</code>
-    <span class="fh-avatar" data-fh-size="xs" data-kind="person" data-face data-fh="AVT-6.1"><img src="img/avatars/ava.webp" alt="Ava Mendes"></span>
-    <span class="fh-avatar" data-fh-size="sm" data-kind="person" data-face data-fh="AVT-6.1"><img src="img/avatars/ava.webp" alt="Ava Mendes"></span>
-    <span class="fh-avatar" data-kind="person" data-face data-fh="AVT-6.1"><img src="img/avatars/ava.webp" alt="Ava Mendes"></span>
-    <span class="fh-avatar" data-fh-size="lg" data-kind="person" data-face data-fh="AVT-6.1"><img src="img/avatars/ava.webp" alt="Ava Mendes"></span>
-    <span class="fh-avatar" data-fh-size="xl" data-kind="person" data-face data-fh="AVT-6.1"><img src="img/avatars/ava.webp" alt="Ava Mendes"></span>
-    <span class="fh-avatar fh-avatar--profile" data-kind="person" data-face data-fh="AVT-6.1"><img src="img/avatars/ava.webp" alt="Ava Mendes"></span>
-    <span class="fh-avatars" role="group" aria-label="Mateo Ruiz, Eleanor Park, Ray Okafor and 2 more" data-fh="AVT-6.1"><span class="fh-avatar" data-kind="person" data-face data-fh="AVT"><img src="img/avatars/mateo.webp" alt="Mateo Ruiz"></span><span class="fh-avatar" data-kind="person" data-face data-fh="AVT"><img src="img/avatars/eleanor.webp" alt="Eleanor Park"></span><span class="fh-avatar" data-kind="person" data-face data-fh="AVT"><img src="img/avatars/ray.webp" alt="Ray Okafor"></span><span class="fh-avatar fh-avatars__more" data-kind="person" aria-hidden="true" data-fh="AVT">+2</span></span>
-    <button class="fh-avatar fh-avatar--add" data-kind="person" type="button" aria-label="Add a person" data-fh="AVT-6.1"><i class="fh-icon fh-icon--plus" aria-hidden="true"></i></button>
-  </div>
-  <div class="fh-cluster" style="--fh-gap: var(--fh-space-4); --fh-align: center" role="group" aria-label="Orgs are rounded squares.">
-    <code>org</code>
-    <span class="fh-avatar" data-fh-size="xs" data-kind="org" role="img" aria-label="Northwind Studio" data-fh="AVT-6.1">NS</span>
-    <span class="fh-avatar" data-fh-size="sm" data-kind="org" role="img" aria-label="Northwind Studio" data-fh="AVT-6.1">NS</span>
-    <span class="fh-avatar" data-kind="org" role="img" aria-label="Northwind Studio" data-fh="AVT-6.1">NS</span>
-    <span class="fh-avatar" data-fh-size="lg" data-kind="org" role="img" aria-label="Northwind Studio" data-fh="AVT-6.1">NS</span>
-    <span class="fh-avatar" data-fh-size="xl" data-kind="org" role="img" aria-label="Northwind Studio" data-fh="AVT-6.1">NS</span>
-    <span class="fh-avatar fh-avatar--profile" data-kind="org" role="img" aria-label="Northwind Studio" data-fh="AVT-6.1">NS</span>
-    <span class="fh-avatars" role="group" aria-label="Northwind Studio, Halcyon Health, Juniper Labs and 2 more" data-fh="AVT-6.1"><span class="fh-avatar" data-kind="org" role="img" aria-label="Northwind Studio" data-fh="AVT">NS</span><span class="fh-avatar" data-kind="org" role="img" aria-label="Halcyon Health" data-fh="AVT">HH</span><span class="fh-avatar" data-kind="org" role="img" aria-label="Juniper Labs" data-fh="AVT">JL</span><span class="fh-avatar fh-avatars__more" data-kind="org" aria-hidden="true" data-fh="AVT">+2</span></span>
-    <button class="fh-avatar fh-avatar--add" data-kind="org" type="button" aria-label="Add an org" data-fh="AVT-6.1"><i class="fh-icon fh-icon--plus" aria-hidden="true"></i></button>
-  </div>
-  <div class="fh-cluster" style="--fh-gap: var(--fh-space-4); --fh-align: center" role="group" aria-label="Agents are rounded squares.">
-    <code>agent</code>
-    <span class="fh-avatar" data-fh-size="xs" data-kind="agent" data-face data-fh="AVT-6.1"><img src="img/avatars/reginald.webp" alt="Reginald, support agent"></span>
-    <span class="fh-avatar" data-fh-size="sm" data-kind="agent" data-face data-fh="AVT-6.1"><img src="img/avatars/reginald.webp" alt="Reginald, support agent"></span>
-    <span class="fh-avatar" data-kind="agent" data-face data-fh="AVT-6.1"><img src="img/avatars/reginald.webp" alt="Reginald, support agent"></span>
-    <span class="fh-avatar" data-fh-size="lg" data-kind="agent" data-face data-fh="AVT-6.1"><img src="img/avatars/reginald.webp" alt="Reginald, support agent"></span>
-    <span class="fh-avatar" data-fh-size="xl" data-kind="agent" data-face data-fh="AVT-6.1"><img src="img/avatars/reginald.webp" alt="Reginald, support agent"></span>
-    <span class="fh-avatar fh-avatar--profile" data-kind="agent" data-face data-fh="AVT-6.1"><img src="img/avatars/reginald.webp" alt="Reginald, support agent"></span>
-    <span class="fh-avatars" role="group" aria-label="Reginald, Scout, Ledger and 2 more" data-fh="AVT-6.1"><span class="fh-avatar" data-kind="agent" data-face data-fh="AVT"><img src="img/avatars/reginald.webp" alt="Reginald"></span><span class="fh-avatar" data-kind="agent" role="img" aria-label="Scout" data-fh="AVT">SC</span><span class="fh-avatar" data-kind="agent" role="img" aria-label="Ledger" data-fh="AVT">LD</span><span class="fh-avatar fh-avatars__more" data-kind="agent" aria-hidden="true" data-fh="AVT">+2</span></span>
-    <button class="fh-avatar fh-avatar--add" data-kind="agent" type="button" aria-label="Add an agent" data-fh="AVT-6.1"><i class="fh-icon fh-icon--plus" aria-hidden="true"></i></button>
-  </div>
-  <div class="fh-cluster" style="--fh-gap: var(--fh-space-4); --fh-align: center" role="group" aria-label="Records are rounded squares.">
-    <code>record</code>
-    <span class="fh-avatar" data-fh-size="xs" data-kind="record" role="img" aria-label="Goal GL-014" data-fh="AVT-6.1">GL</span>
-    <span class="fh-avatar" data-fh-size="sm" data-kind="record" role="img" aria-label="Goal GL-014" data-fh="AVT-6.1">GL</span>
-    <span class="fh-avatar" data-kind="record" role="img" aria-label="Goal GL-014" data-fh="AVT-6.1">GL</span>
-    <span class="fh-avatar" data-fh-size="lg" data-kind="record" role="img" aria-label="Goal GL-014" data-fh="AVT-6.1">GL</span>
-    <span class="fh-avatar" data-fh-size="xl" data-kind="record" role="img" aria-label="Goal GL-014" data-fh="AVT-6.1">GL</span>
-    <span class="fh-avatar fh-avatar--profile" data-kind="record" role="img" aria-label="Goal GL-014" data-fh="AVT-6.1">GL</span>
-    <span class="fh-avatars" role="group" aria-label="Goal GL-014, Goal GL-015, Goal GL-016 and 1 more" data-fh="AVT-6.1"><span class="fh-avatar" data-kind="record" role="img" aria-label="Goal GL-014" data-fh="AVT">GL</span><span class="fh-avatar" data-kind="record" role="img" aria-label="Goal GL-015" data-fh="AVT">GL</span><span class="fh-avatar" data-kind="record" role="img" aria-label="Goal GL-016" data-fh="AVT">GL</span><span class="fh-avatar fh-avatars__more" data-kind="record" aria-hidden="true" data-fh="AVT">+1</span></span>
-    <button class="fh-avatar fh-avatar--add" data-kind="record" type="button" aria-label="Add a record" data-fh="AVT-6.1"><i class="fh-icon fh-icon--plus" aria-hidden="true"></i></button>
-  </div>
-</div>
+<!-- AVT-4.1 · Generated › Sky -->
+<figure><span class="fh-avatar fh-avatar--generated" data-tone="sky" role="img" aria-label="Sky initials" data-fh="AVT-4.1">AL</span><figcaption>Sky</figcaption></figure>
 
-<!-- AVT-6.2 · Kinds › Kinds · dark -->
-<div class="fh-stack">
-  <div class="fh-cluster" style="--fh-gap: var(--fh-space-4); --fh-align: center" role="group" aria-label="People are circles.">
-    <code>person</code>
-    <span class="fh-avatar" data-fh-size="xs" data-kind="person" data-face data-fh="AVT-6.2"><img src="img/avatars/ava.webp" alt="Ava Mendes"></span>
-    <span class="fh-avatar" data-fh-size="sm" data-kind="person" data-face data-fh="AVT-6.2"><img src="img/avatars/ava.webp" alt="Ava Mendes"></span>
-    <span class="fh-avatar" data-kind="person" data-face data-fh="AVT-6.2"><img src="img/avatars/ava.webp" alt="Ava Mendes"></span>
-    <span class="fh-avatar" data-fh-size="lg" data-kind="person" data-face data-fh="AVT-6.2"><img src="img/avatars/ava.webp" alt="Ava Mendes"></span>
-    <span class="fh-avatar" data-fh-size="xl" data-kind="person" data-face data-fh="AVT-6.2"><img src="img/avatars/ava.webp" alt="Ava Mendes"></span>
-    <span class="fh-avatar fh-avatar--profile" data-kind="person" data-face data-fh="AVT-6.2"><img src="img/avatars/ava.webp" alt="Ava Mendes"></span>
-    <span class="fh-avatars" role="group" aria-label="Mateo Ruiz, Eleanor Park, Ray Okafor and 2 more" data-fh="AVT-6.2"><span class="fh-avatar" data-kind="person" data-face data-fh="AVT"><img src="img/avatars/mateo.webp" alt="Mateo Ruiz"></span><span class="fh-avatar" data-kind="person" data-face data-fh="AVT"><img src="img/avatars/eleanor.webp" alt="Eleanor Park"></span><span class="fh-avatar" data-kind="person" data-face data-fh="AVT"><img src="img/avatars/ray.webp" alt="Ray Okafor"></span><span class="fh-avatar fh-avatars__more" data-kind="person" aria-hidden="true" data-fh="AVT">+2</span></span>
-    <button class="fh-avatar fh-avatar--add" data-kind="person" type="button" aria-label="Add a person" data-fh="AVT-6.2"><i class="fh-icon fh-icon--plus" aria-hidden="true"></i></button>
-  </div>
-  <div class="fh-cluster" style="--fh-gap: var(--fh-space-4); --fh-align: center" role="group" aria-label="Orgs are rounded squares.">
-    <code>org</code>
-    <span class="fh-avatar" data-fh-size="xs" data-kind="org" role="img" aria-label="Northwind Studio" data-fh="AVT-6.2">NS</span>
-    <span class="fh-avatar" data-fh-size="sm" data-kind="org" role="img" aria-label="Northwind Studio" data-fh="AVT-6.2">NS</span>
-    <span class="fh-avatar" data-kind="org" role="img" aria-label="Northwind Studio" data-fh="AVT-6.2">NS</span>
-    <span class="fh-avatar" data-fh-size="lg" data-kind="org" role="img" aria-label="Northwind Studio" data-fh="AVT-6.2">NS</span>
-    <span class="fh-avatar" data-fh-size="xl" data-kind="org" role="img" aria-label="Northwind Studio" data-fh="AVT-6.2">NS</span>
-    <span class="fh-avatar fh-avatar--profile" data-kind="org" role="img" aria-label="Northwind Studio" data-fh="AVT-6.2">NS</span>
-    <span class="fh-avatars" role="group" aria-label="Northwind Studio, Halcyon Health, Juniper Labs and 2 more" data-fh="AVT-6.2"><span class="fh-avatar" data-kind="org" role="img" aria-label="Northwind Studio" data-fh="AVT">NS</span><span class="fh-avatar" data-kind="org" role="img" aria-label="Halcyon Health" data-fh="AVT">HH</span><span class="fh-avatar" data-kind="org" role="img" aria-label="Juniper Labs" data-fh="AVT">JL</span><span class="fh-avatar fh-avatars__more" data-kind="org" aria-hidden="true" data-fh="AVT">+2</span></span>
-    <button class="fh-avatar fh-avatar--add" data-kind="org" type="button" aria-label="Add an org" data-fh="AVT-6.2"><i class="fh-icon fh-icon--plus" aria-hidden="true"></i></button>
-  </div>
-  <div class="fh-cluster" style="--fh-gap: var(--fh-space-4); --fh-align: center" role="group" aria-label="Agents are rounded squares.">
-    <code>agent</code>
-    <span class="fh-avatar" data-fh-size="xs" data-kind="agent" data-face data-fh="AVT-6.2"><img src="img/avatars/reginald.webp" alt="Reginald, support agent"></span>
-    <span class="fh-avatar" data-fh-size="sm" data-kind="agent" data-face data-fh="AVT-6.2"><img src="img/avatars/reginald.webp" alt="Reginald, support agent"></span>
-    <span class="fh-avatar" data-kind="agent" data-face data-fh="AVT-6.2"><img src="img/avatars/reginald.webp" alt="Reginald, support agent"></span>
-    <span class="fh-avatar" data-fh-size="lg" data-kind="agent" data-face data-fh="AVT-6.2"><img src="img/avatars/reginald.webp" alt="Reginald, support agent"></span>
-    <span class="fh-avatar" data-fh-size="xl" data-kind="agent" data-face data-fh="AVT-6.2"><img src="img/avatars/reginald.webp" alt="Reginald, support agent"></span>
-    <span class="fh-avatar fh-avatar--profile" data-kind="agent" data-face data-fh="AVT-6.2"><img src="img/avatars/reginald.webp" alt="Reginald, support agent"></span>
-    <span class="fh-avatars" role="group" aria-label="Reginald, Scout, Ledger and 2 more" data-fh="AVT-6.2"><span class="fh-avatar" data-kind="agent" data-face data-fh="AVT"><img src="img/avatars/reginald.webp" alt="Reginald"></span><span class="fh-avatar" data-kind="agent" role="img" aria-label="Scout" data-fh="AVT">SC</span><span class="fh-avatar" data-kind="agent" role="img" aria-label="Ledger" data-fh="AVT">LD</span><span class="fh-avatar fh-avatars__more" data-kind="agent" aria-hidden="true" data-fh="AVT">+2</span></span>
-    <button class="fh-avatar fh-avatar--add" data-kind="agent" type="button" aria-label="Add an agent" data-fh="AVT-6.2"><i class="fh-icon fh-icon--plus" aria-hidden="true"></i></button>
-  </div>
-  <div class="fh-cluster" style="--fh-gap: var(--fh-space-4); --fh-align: center" role="group" aria-label="Records are rounded squares.">
-    <code>record</code>
-    <span class="fh-avatar" data-fh-size="xs" data-kind="record" role="img" aria-label="Goal GL-014" data-fh="AVT-6.2">GL</span>
-    <span class="fh-avatar" data-fh-size="sm" data-kind="record" role="img" aria-label="Goal GL-014" data-fh="AVT-6.2">GL</span>
-    <span class="fh-avatar" data-kind="record" role="img" aria-label="Goal GL-014" data-fh="AVT-6.2">GL</span>
-    <span class="fh-avatar" data-fh-size="lg" data-kind="record" role="img" aria-label="Goal GL-014" data-fh="AVT-6.2">GL</span>
-    <span class="fh-avatar" data-fh-size="xl" data-kind="record" role="img" aria-label="Goal GL-014" data-fh="AVT-6.2">GL</span>
-    <span class="fh-avatar fh-avatar--profile" data-kind="record" role="img" aria-label="Goal GL-014" data-fh="AVT-6.2">GL</span>
-    <span class="fh-avatars" role="group" aria-label="Goal GL-014, Goal GL-015, Goal GL-016 and 1 more" data-fh="AVT-6.2"><span class="fh-avatar" data-kind="record" role="img" aria-label="Goal GL-014" data-fh="AVT">GL</span><span class="fh-avatar" data-kind="record" role="img" aria-label="Goal GL-015" data-fh="AVT">GL</span><span class="fh-avatar" data-kind="record" role="img" aria-label="Goal GL-016" data-fh="AVT">GL</span><span class="fh-avatar fh-avatars__more" data-kind="record" aria-hidden="true" data-fh="AVT">+1</span></span>
-    <button class="fh-avatar fh-avatar--add" data-kind="record" type="button" aria-label="Add a record" data-fh="AVT-6.2"><i class="fh-icon fh-icon--plus" aria-hidden="true"></i></button>
-  </div>
-</div>
+<!-- AVT-4.2 · Generated › Teal -->
+<figure><span class="fh-avatar fh-avatar--generated" data-tone="teal" role="img" aria-label="Teal initials" data-fh="AVT-4.2">GH</span><figcaption>Teal</figcaption></figure>
+
+<!-- AVT-4.3 · Generated › Lime -->
+<figure><span class="fh-avatar fh-avatar--generated" data-tone="lime" role="img" aria-label="Lime initials" data-fh="AVT-4.3">AT</span><figcaption>Lime</figcaption></figure>
+
+<!-- AVT-4.4 · Generated › Amber -->
+<figure><span class="fh-avatar fh-avatar--generated" data-tone="amber" role="img" aria-label="Amber initials" data-fh="AVT-4.4">KJ</span><figcaption>Amber</figcaption></figure>
+
+<!-- AVT-4.5 · Generated › Orange -->
+<figure><span class="fh-avatar fh-avatar--generated" data-tone="orange" role="img" aria-label="Orange initials" data-fh="AVT-4.5">DR</span><figcaption>Orange</figcaption></figure>
+
+<!-- AVT-4.6 · Generated › Rose -->
+<figure><span class="fh-avatar fh-avatar--generated" data-tone="rose" role="img" aria-label="Rose initials" data-fh="AVT-4.6">MH</span><figcaption>Rose</figcaption></figure>
+
+<!-- AVT-4.7 · Generated › Fuchsia -->
+<figure><span class="fh-avatar fh-avatar--generated" data-tone="fuchsia" role="img" aria-label="Fuchsia initials" data-fh="AVT-4.7">LT</span><figcaption>Fuchsia</figcaption></figure>
+
+<!-- AVT-4.8 · Generated › Violet -->
+<figure><span class="fh-avatar fh-avatar--generated" data-tone="violet" role="img" aria-label="Violet initials" data-fh="AVT-4.8">RP</span><figcaption>Violet</figcaption></figure>
+
+<!-- AVT-5.1 · Groups › Stack -->
+<figure><div class="fh-avatars" role="group" aria-label="Team: Ava, Cole and Maya" data-fh="AVT-5.1"><span class="fh-avatar" data-face><img src="img/avatars/ava.webp" alt="Ava"></span><span class="fh-avatar" data-face><img src="img/avatars/cole.webp" alt="Cole"></span><span class="fh-avatar" data-face><img src="img/avatars/maya.webp" alt="Maya"></span></div><figcaption>Stack</figcaption></figure>
+
+<!-- AVT-5.2 · Groups › Stack with count -->
+<figure><div class="fh-avatars" role="group" aria-label="Team: Ava, Cole, Maya and 7 more" data-fh="AVT-5.2"><span class="fh-avatar" data-face><img src="img/avatars/ava.webp" alt="Ava"></span><span class="fh-avatar" data-face><img src="img/avatars/cole.webp" alt="Cole"></span><span class="fh-avatar" data-face><img src="img/avatars/maya.webp" alt="Maya"></span><span class="fh-avatar fh-avatars__more" aria-hidden="true">+7</span></div><figcaption>Stack with count</figcaption></figure>
+
+<!-- AVT-5.3 · Groups › Spread -->
+<figure><div class="fh-avatars fh-avatars--spread" role="group" aria-label="On shift: Isla, Mateo and Eleanor" tabindex="0" data-fh="AVT-5.3"><span class="fh-avatar" data-kind="person" data-face><img src="img/avatars/isla.webp" alt="Isla"></span><span class="fh-avatar" data-kind="person" data-face><img src="img/avatars/mateo.webp" alt="Mateo"></span><span class="fh-avatar" data-kind="person" data-face><img src="img/avatars/eleanor.webp" alt="Eleanor"></span></div><figcaption>Spread</figcaption></figure>
+
+<!-- AVT-5.4 · Groups › Grid -->
+<figure><div class="fh-avatars fh-avatars--grid" role="group" aria-label="Clients" data-fh="AVT-5.4"><span class="fh-avatar" data-face><img src="img/avatars/ruth.webp" alt="Ruth"></span><span class="fh-avatar fh-avatar--generated" data-tone="teal">NW</span><span class="fh-avatar" data-face><img src="img/avatars/ray.webp" alt="Ray"></span><span class="fh-avatar fh-avatar--generated" data-tone="amber">HC</span><span class="fh-avatar" data-face><img src="img/avatars/maya.webp" alt="Maya"></span><span class="fh-avatar fh-avatar--generated" data-tone="violet">TJ</span></div><figcaption>Grid</figcaption></figure>
+
+<!-- AVT-5.5 · Groups › Row -->
+<figure><div class="fh-avatars fh-avatars--row" role="group" aria-label="Reviewers: Cole, Isla and Ava" data-fh="AVT-5.5"><span class="fh-avatar" data-face><img src="img/avatars/cole.webp" alt="Cole"></span><span class="fh-avatar" data-face><img src="img/avatars/isla.webp" alt="Isla"></span><span class="fh-avatar" data-face><img src="img/avatars/ava.webp" alt="Ava"></span></div><figcaption>Row</figcaption></figure>
+
+<!-- AVT-5.6 · Groups › Person -->
+<figure><a class="fh-person" href="#avatars" data-tone="sky" data-fh="AVT-5.6"><span class="fh-avatar" data-status="online" data-face><img src="img/avatars/reginald.webp" alt></span><span class="fh-person__text"><b>Reginald</b><small>Head of agent services</small></span></a><figcaption>Person</figcaption></figure>
+
+<!-- AVT-6.1 · Kinds › Person, photo -->
+<figure><span class="fh-avatar" data-kind="person" data-face data-fh="AVT-6.1"><img src="img/avatars/ava.webp" alt="Ava Mendes"></span><figcaption>Person, photo</figcaption></figure>
+
+<!-- AVT-6.2 · Kinds › Person, initials -->
+<figure><span class="fh-avatar" data-kind="person" role="img" aria-label="Ava Mendes" data-fh="AVT-6.2">AM</span><figcaption>Person, initials</figcaption></figure>
+
+<!-- AVT-6.3 · Kinds › Organisation -->
+<figure><span class="fh-avatar" data-kind="org" data-tone="sky" role="img" aria-label="Northwind Systems" data-fh="AVT-6.3">NS</span><figcaption>Organisation</figcaption></figure>
+
+<!-- AVT-6.4 · Kinds › Agent -->
+<figure><span class="fh-avatar" data-kind="agent" data-tone="violet" role="img" aria-label="Support agent" data-fh="AVT-6.4">SA</span><figcaption>Agent</figcaption></figure>
+
+<!-- AVT-6.5 · Kinds › Record -->
+<figure><span class="fh-avatar" data-kind="record" data-tone="amber" role="img" aria-label="Glacier lodge" data-fh="AVT-6.5">GL</span><figcaption>Record</figcaption></figure>
+
+<!-- AVT-6.6 · Kinds › Add slot -->
+<figure><button class="fh-avatar fh-avatar--add" type="button" aria-label="Add a person" data-fh="AVT-6.6"><i class="fh-icon fh-icon--plus" aria-hidden="true"></i></button><figcaption>Add slot</figcaption></figure>
 ```
 
 ### AUT · Sign in & sign up
@@ -3467,112 +3562,6 @@ New: `fh-stack--md` (the default gap, named), `fh-text-small`, `fh-text-micro`, 
 <div class="fh-stack fh-stack--md" style="max-inline-size: var(--fh-measure-narrow)">
   <p class="fh-text-small" style="margin:0">Small text, <code class="fh-font-mono">fh-font-mono</code> inline.</p>
   <p class="fh-text-micro fh-muted" style="margin:0">Micro text for a footnote or a source line.</p>
-</div>
-```
-
-### Light
-
-`xs · sm · md · lg · xl · 2xl · stack · add`
-
-```html
-<div class="fh-stack">
-  <div class="fh-cluster" style="--fh-gap: var(--fh-space-4); --fh-align: center" role="group" aria-label="People are circles.">
-    <code>person</code>
-    <span class="fh-avatar" data-fh-size="xs" data-kind="person" data-face><img src="img/avatars/ava.webp" alt="Ava Mendes"></span>
-    <span class="fh-avatar" data-fh-size="sm" data-kind="person" data-face><img src="img/avatars/ava.webp" alt="Ava Mendes"></span>
-    <span class="fh-avatar" data-kind="person" data-face><img src="img/avatars/ava.webp" alt="Ava Mendes"></span>
-    <span class="fh-avatar" data-fh-size="lg" data-kind="person" data-face><img src="img/avatars/ava.webp" alt="Ava Mendes"></span>
-    <span class="fh-avatar" data-fh-size="xl" data-kind="person" data-face><img src="img/avatars/ava.webp" alt="Ava Mendes"></span>
-    <span class="fh-avatar fh-avatar--profile" data-kind="person" data-face><img src="img/avatars/ava.webp" alt="Ava Mendes"></span>
-    <span class="fh-avatars" role="group" aria-label="Mateo Ruiz, Eleanor Park, Ray Okafor and 2 more"><span class="fh-avatar" data-kind="person" data-face data-fh="AVT"><img src="img/avatars/mateo.webp" alt="Mateo Ruiz"></span><span class="fh-avatar" data-kind="person" data-face data-fh="AVT"><img src="img/avatars/eleanor.webp" alt="Eleanor Park"></span><span class="fh-avatar" data-kind="person" data-face data-fh="AVT"><img src="img/avatars/ray.webp" alt="Ray Okafor"></span><span class="fh-avatar fh-avatars__more" data-kind="person" aria-hidden="true" data-fh="AVT">+2</span></span>
-    <button class="fh-avatar fh-avatar--add" data-kind="person" type="button" aria-label="Add a person"><i class="fh-icon fh-icon--plus" aria-hidden="true"></i></button>
-  </div>
-  <div class="fh-cluster" style="--fh-gap: var(--fh-space-4); --fh-align: center" role="group" aria-label="Orgs are rounded squares.">
-    <code>org</code>
-    <span class="fh-avatar" data-fh-size="xs" data-kind="org" role="img" aria-label="Northwind Studio">NS</span>
-    <span class="fh-avatar" data-fh-size="sm" data-kind="org" role="img" aria-label="Northwind Studio">NS</span>
-    <span class="fh-avatar" data-kind="org" role="img" aria-label="Northwind Studio">NS</span>
-    <span class="fh-avatar" data-fh-size="lg" data-kind="org" role="img" aria-label="Northwind Studio">NS</span>
-    <span class="fh-avatar" data-fh-size="xl" data-kind="org" role="img" aria-label="Northwind Studio">NS</span>
-    <span class="fh-avatar fh-avatar--profile" data-kind="org" role="img" aria-label="Northwind Studio">NS</span>
-    <span class="fh-avatars" role="group" aria-label="Northwind Studio, Halcyon Health, Juniper Labs and 2 more"><span class="fh-avatar" data-kind="org" role="img" aria-label="Northwind Studio" data-fh="AVT">NS</span><span class="fh-avatar" data-kind="org" role="img" aria-label="Halcyon Health" data-fh="AVT">HH</span><span class="fh-avatar" data-kind="org" role="img" aria-label="Juniper Labs" data-fh="AVT">JL</span><span class="fh-avatar fh-avatars__more" data-kind="org" aria-hidden="true" data-fh="AVT">+2</span></span>
-    <button class="fh-avatar fh-avatar--add" data-kind="org" type="button" aria-label="Add an org"><i class="fh-icon fh-icon--plus" aria-hidden="true"></i></button>
-  </div>
-  <div class="fh-cluster" style="--fh-gap: var(--fh-space-4); --fh-align: center" role="group" aria-label="Agents are rounded squares.">
-    <code>agent</code>
-    <span class="fh-avatar" data-fh-size="xs" data-kind="agent" data-face><img src="img/avatars/reginald.webp" alt="Reginald, support agent"></span>
-    <span class="fh-avatar" data-fh-size="sm" data-kind="agent" data-face><img src="img/avatars/reginald.webp" alt="Reginald, support agent"></span>
-    <span class="fh-avatar" data-kind="agent" data-face><img src="img/avatars/reginald.webp" alt="Reginald, support agent"></span>
-    <span class="fh-avatar" data-fh-size="lg" data-kind="agent" data-face><img src="img/avatars/reginald.webp" alt="Reginald, support agent"></span>
-    <span class="fh-avatar" data-fh-size="xl" data-kind="agent" data-face><img src="img/avatars/reginald.webp" alt="Reginald, support agent"></span>
-    <span class="fh-avatar fh-avatar--profile" data-kind="agent" data-face><img src="img/avatars/reginald.webp" alt="Reginald, support agent"></span>
-    <span class="fh-avatars" role="group" aria-label="Reginald, Scout, Ledger and 2 more"><span class="fh-avatar" data-kind="agent" data-face data-fh="AVT"><img src="img/avatars/reginald.webp" alt="Reginald"></span><span class="fh-avatar" data-kind="agent" role="img" aria-label="Scout" data-fh="AVT">SC</span><span class="fh-avatar" data-kind="agent" role="img" aria-label="Ledger" data-fh="AVT">LD</span><span class="fh-avatar fh-avatars__more" data-kind="agent" aria-hidden="true" data-fh="AVT">+2</span></span>
-    <button class="fh-avatar fh-avatar--add" data-kind="agent" type="button" aria-label="Add an agent"><i class="fh-icon fh-icon--plus" aria-hidden="true"></i></button>
-  </div>
-  <div class="fh-cluster" style="--fh-gap: var(--fh-space-4); --fh-align: center" role="group" aria-label="Records are rounded squares.">
-    <code>record</code>
-    <span class="fh-avatar" data-fh-size="xs" data-kind="record" role="img" aria-label="Goal GL-014">GL</span>
-    <span class="fh-avatar" data-fh-size="sm" data-kind="record" role="img" aria-label="Goal GL-014">GL</span>
-    <span class="fh-avatar" data-kind="record" role="img" aria-label="Goal GL-014">GL</span>
-    <span class="fh-avatar" data-fh-size="lg" data-kind="record" role="img" aria-label="Goal GL-014">GL</span>
-    <span class="fh-avatar" data-fh-size="xl" data-kind="record" role="img" aria-label="Goal GL-014">GL</span>
-    <span class="fh-avatar fh-avatar--profile" data-kind="record" role="img" aria-label="Goal GL-014">GL</span>
-    <span class="fh-avatars" role="group" aria-label="Goal GL-014, Goal GL-015, Goal GL-016 and 1 more"><span class="fh-avatar" data-kind="record" role="img" aria-label="Goal GL-014" data-fh="AVT">GL</span><span class="fh-avatar" data-kind="record" role="img" aria-label="Goal GL-015" data-fh="AVT">GL</span><span class="fh-avatar" data-kind="record" role="img" aria-label="Goal GL-016" data-fh="AVT">GL</span><span class="fh-avatar fh-avatars__more" data-kind="record" aria-hidden="true" data-fh="AVT">+1</span></span>
-    <button class="fh-avatar fh-avatar--add" data-kind="record" type="button" aria-label="Add a record"><i class="fh-icon fh-icon--plus" aria-hidden="true"></i></button>
-  </div>
-</div>
-```
-
-### Dark
-
-`xs · sm · md · lg · xl · 2xl · stack · add`
-
-```html
-<div class="fh-stack">
-  <div class="fh-cluster" style="--fh-gap: var(--fh-space-4); --fh-align: center" role="group" aria-label="People are circles.">
-    <code>person</code>
-    <span class="fh-avatar" data-fh-size="xs" data-kind="person" data-face><img src="img/avatars/ava.webp" alt="Ava Mendes"></span>
-    <span class="fh-avatar" data-fh-size="sm" data-kind="person" data-face><img src="img/avatars/ava.webp" alt="Ava Mendes"></span>
-    <span class="fh-avatar" data-kind="person" data-face><img src="img/avatars/ava.webp" alt="Ava Mendes"></span>
-    <span class="fh-avatar" data-fh-size="lg" data-kind="person" data-face><img src="img/avatars/ava.webp" alt="Ava Mendes"></span>
-    <span class="fh-avatar" data-fh-size="xl" data-kind="person" data-face><img src="img/avatars/ava.webp" alt="Ava Mendes"></span>
-    <span class="fh-avatar fh-avatar--profile" data-kind="person" data-face><img src="img/avatars/ava.webp" alt="Ava Mendes"></span>
-    <span class="fh-avatars" role="group" aria-label="Mateo Ruiz, Eleanor Park, Ray Okafor and 2 more"><span class="fh-avatar" data-kind="person" data-face data-fh="AVT"><img src="img/avatars/mateo.webp" alt="Mateo Ruiz"></span><span class="fh-avatar" data-kind="person" data-face data-fh="AVT"><img src="img/avatars/eleanor.webp" alt="Eleanor Park"></span><span class="fh-avatar" data-kind="person" data-face data-fh="AVT"><img src="img/avatars/ray.webp" alt="Ray Okafor"></span><span class="fh-avatar fh-avatars__more" data-kind="person" aria-hidden="true" data-fh="AVT">+2</span></span>
-    <button class="fh-avatar fh-avatar--add" data-kind="person" type="button" aria-label="Add a person"><i class="fh-icon fh-icon--plus" aria-hidden="true"></i></button>
-  </div>
-  <div class="fh-cluster" style="--fh-gap: var(--fh-space-4); --fh-align: center" role="group" aria-label="Orgs are rounded squares.">
-    <code>org</code>
-    <span class="fh-avatar" data-fh-size="xs" data-kind="org" role="img" aria-label="Northwind Studio">NS</span>
-    <span class="fh-avatar" data-fh-size="sm" data-kind="org" role="img" aria-label="Northwind Studio">NS</span>
-    <span class="fh-avatar" data-kind="org" role="img" aria-label="Northwind Studio">NS</span>
-    <span class="fh-avatar" data-fh-size="lg" data-kind="org" role="img" aria-label="Northwind Studio">NS</span>
-    <span class="fh-avatar" data-fh-size="xl" data-kind="org" role="img" aria-label="Northwind Studio">NS</span>
-    <span class="fh-avatar fh-avatar--profile" data-kind="org" role="img" aria-label="Northwind Studio">NS</span>
-    <span class="fh-avatars" role="group" aria-label="Northwind Studio, Halcyon Health, Juniper Labs and 2 more"><span class="fh-avatar" data-kind="org" role="img" aria-label="Northwind Studio" data-fh="AVT">NS</span><span class="fh-avatar" data-kind="org" role="img" aria-label="Halcyon Health" data-fh="AVT">HH</span><span class="fh-avatar" data-kind="org" role="img" aria-label="Juniper Labs" data-fh="AVT">JL</span><span class="fh-avatar fh-avatars__more" data-kind="org" aria-hidden="true" data-fh="AVT">+2</span></span>
-    <button class="fh-avatar fh-avatar--add" data-kind="org" type="button" aria-label="Add an org"><i class="fh-icon fh-icon--plus" aria-hidden="true"></i></button>
-  </div>
-  <div class="fh-cluster" style="--fh-gap: var(--fh-space-4); --fh-align: center" role="group" aria-label="Agents are rounded squares.">
-    <code>agent</code>
-    <span class="fh-avatar" data-fh-size="xs" data-kind="agent" data-face><img src="img/avatars/reginald.webp" alt="Reginald, support agent"></span>
-    <span class="fh-avatar" data-fh-size="sm" data-kind="agent" data-face><img src="img/avatars/reginald.webp" alt="Reginald, support agent"></span>
-    <span class="fh-avatar" data-kind="agent" data-face><img src="img/avatars/reginald.webp" alt="Reginald, support agent"></span>
-    <span class="fh-avatar" data-fh-size="lg" data-kind="agent" data-face><img src="img/avatars/reginald.webp" alt="Reginald, support agent"></span>
-    <span class="fh-avatar" data-fh-size="xl" data-kind="agent" data-face><img src="img/avatars/reginald.webp" alt="Reginald, support agent"></span>
-    <span class="fh-avatar fh-avatar--profile" data-kind="agent" data-face><img src="img/avatars/reginald.webp" alt="Reginald, support agent"></span>
-    <span class="fh-avatars" role="group" aria-label="Reginald, Scout, Ledger and 2 more"><span class="fh-avatar" data-kind="agent" data-face data-fh="AVT"><img src="img/avatars/reginald.webp" alt="Reginald"></span><span class="fh-avatar" data-kind="agent" role="img" aria-label="Scout" data-fh="AVT">SC</span><span class="fh-avatar" data-kind="agent" role="img" aria-label="Ledger" data-fh="AVT">LD</span><span class="fh-avatar fh-avatars__more" data-kind="agent" aria-hidden="true" data-fh="AVT">+2</span></span>
-    <button class="fh-avatar fh-avatar--add" data-kind="agent" type="button" aria-label="Add an agent"><i class="fh-icon fh-icon--plus" aria-hidden="true"></i></button>
-  </div>
-  <div class="fh-cluster" style="--fh-gap: var(--fh-space-4); --fh-align: center" role="group" aria-label="Records are rounded squares.">
-    <code>record</code>
-    <span class="fh-avatar" data-fh-size="xs" data-kind="record" role="img" aria-label="Goal GL-014">GL</span>
-    <span class="fh-avatar" data-fh-size="sm" data-kind="record" role="img" aria-label="Goal GL-014">GL</span>
-    <span class="fh-avatar" data-kind="record" role="img" aria-label="Goal GL-014">GL</span>
-    <span class="fh-avatar" data-fh-size="lg" data-kind="record" role="img" aria-label="Goal GL-014">GL</span>
-    <span class="fh-avatar" data-fh-size="xl" data-kind="record" role="img" aria-label="Goal GL-014">GL</span>
-    <span class="fh-avatar fh-avatar--profile" data-kind="record" role="img" aria-label="Goal GL-014">GL</span>
-    <span class="fh-avatars" role="group" aria-label="Goal GL-014, Goal GL-015, Goal GL-016 and 1 more"><span class="fh-avatar" data-kind="record" role="img" aria-label="Goal GL-014" data-fh="AVT">GL</span><span class="fh-avatar" data-kind="record" role="img" aria-label="Goal GL-015" data-fh="AVT">GL</span><span class="fh-avatar" data-kind="record" role="img" aria-label="Goal GL-016" data-fh="AVT">GL</span><span class="fh-avatar fh-avatars__more" data-kind="record" aria-hidden="true" data-fh="AVT">+1</span></span>
-    <button class="fh-avatar fh-avatar--add" data-kind="record" type="button" aria-label="Add a record"><i class="fh-icon fh-icon--plus" aria-hidden="true"></i></button>
-  </div>
 </div>
 ```
 

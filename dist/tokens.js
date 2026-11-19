@@ -1349,12 +1349,6 @@ export const tokens = {
     "tier": "primitives",
     "group": "avatar"
   },
-  "--fh-avatar-2xl": {
-    "$value": "7rem",
-    "$type": "dimension",
-    "tier": "primitives",
-    "group": "avatar"
-  },
   "--fh-avatar-inline": {
     "$value": "var(--fh-avatar-xs)",
     "$type": "dimension",

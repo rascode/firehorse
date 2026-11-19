@@ -309,7 +309,6 @@
     --fh-avatar-md: 2.25rem;
     --fh-avatar-lg: 3rem;
     --fh-avatar-xl: 5.5rem;
-    --fh-avatar-2xl: 7rem;
     --fh-avatar-inline: var(--fh-avatar-xs);
     --fh-avatar-identity: var(--fh-avatar-md);
     /* A value's small charts (VAL): the ring, the gauge, the sparkline, at the family size and at --lg. */

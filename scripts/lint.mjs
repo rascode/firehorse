@@ -30,6 +30,9 @@ for (const f of new Set([...coreFiles, ...files])) for (const m of read(f).match
 
 const TIERS = new Set([30, 48, 64, 80]);
 const sizeClasses = [];
+const rawSpacing = [];
+// Families rebuilt on the size scale: their stylesheets may not set a raw length in a spacing property.
+const SPACING_STRICT = ["components/actions/button.css", "components/people/avatar.css", "components/people/avatar-group.css", "components/overlays/menu.css", "components/content/kbd.css", "components/content/token-specimens.css", "tokens/size.css"];
 const PRIMITIVE = /--fh-(gray|ember|sky|lime|orange|teal|fuchsia|violet|rose|amber|green|red)-\d+/;
 for (const f of files) {
   const rel = relative(target, f);
@@ -54,6 +57,15 @@ for (const f of files) {
     // Narrow 30rem, Regular 48rem, Wide 64rem, Expanded 80rem.
     const cq = line.match(/@container\b([^{]*)/);
     if (cq) for (const w of cq[1].matchAll(/(\d*\.?\d+)(rem|px|em|ch)\b/g)) if (!(w[2] === "rem" && TIERS.has(Number(w[1])))) errors.push(`${at} container width ${w[0]} is not a tier: use 30rem, 48rem, 64rem or 80rem`);
+    // Every inset, gap and margin reads a token (Rascode, 2026-11-19: "make sure that they reference one of the spacing
+    // tokens every single time"): a raw length in a spacing property is counted; in a rebuilt family it is an error.
+    const sp = line.match(/^\s*(padding|margin|gap|row-gap|column-gap|inset|padding-[\w-]+|margin-[\w-]+|inset-[\w-]+)\s*:\s*([^;]+)/);
+    if (sp && !isSpacingExempt) {
+      let bare = sp[2];
+      for (let k = 0; k < 6 && /var\(/.test(bare); k++) bare = bare.replace(/var\([^()]*\)/g, "");
+      bare = bare.replace(/(^|[^\w.])-?0(px|rem|em)\b/g, "$1");
+      if (/(^|[^\w.-])-?\d*\.?\d+(px|rem|em)\b/.test(bare) && !/^\s*-?1px\s*$/.test(bare)) rawSpacing.push({ rel, at, text: `${at} ${sp[1]}: ${sp[2].trim()} — a raw length; use a gap, inset, size, density or spacer token` });
+    }
     // One way to set a size: data-fh-size. Per-part size classes are gone (a clean slate, Rascode 2026-11-19).
     for (const m of line.matchAll(/\.(fh-[\w-]+--(?:xs|sm|md|lg|xl|2xl))(?![\w-])/g)) sizeClasses.push(`${at} .${m[1]} — set a size with data-fh-size`);
     for (const m of line.matchAll(/var\((--[\w-]+)\s*(,)?/g)) {
@@ -77,6 +89,13 @@ if (spacing.length) {
     const top = Object.entries(byFile).sort((a, b) => b[1] - a[1]).slice(0, 8).map(([f, n]) => `${n} ${f}`).join(", ");
     console.warn(`! spacing: ${spacing.length} raw --fh-space-* uses in ${Object.keys(byFile).length} component files (HIG · Spacing). Most: ${top}`);
   }
+}
+if (rawSpacing.length) {
+  const strict = rawSpacing.filter((r) => SPACING_STRICT.includes(r.rel));
+  for (const r of strict) errors.push(r.text);
+  const rest = rawSpacing.length - strict.length;
+  if (process.argv.includes("--spacing")) for (const r of rawSpacing) console.log(r.text);
+  else if (rest) console.warn(`! spacing: ${rest} raw lengths in spacing properties left to move onto tokens (node scripts/lint.mjs --spacing lists them)`);
 }
 if (sizeClasses.length) {
   if (process.argv.includes("--strict-size")) errors.push(...sizeClasses);

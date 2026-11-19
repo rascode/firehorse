@@ -182,4 +182,16 @@
       scroll-snap-align: start;
     }
   }
+
+  /* —— Spacer (SPT) ——
+   * The standard space between two things that have no gap of their own: --fh-spacer, the spacer for the size
+   * step and the density in effect (tokens/size.css), so it is never a guess.
+   *   <div class="fh-spacer" aria-hidden="true"></div>
+   * In a row it is that wide; in a column, that tall. */
+  .fh-spacer {
+    display: block;
+    flex: none;
+    inline-size: var(--fh-spacer);
+    block-size: var(--fh-spacer);
+  }
 }

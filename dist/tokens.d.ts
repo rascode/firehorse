@@ -225,7 +225,6 @@ export type FirehorseToken =
   | "--fh-avatar-md"
   | "--fh-avatar-lg"
   | "--fh-avatar-xl"
-  | "--fh-avatar-2xl"
   | "--fh-avatar-inline"
   | "--fh-avatar-identity"
   | "--fh-ring-value"

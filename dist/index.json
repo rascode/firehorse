@@ -167,11 +167,11 @@
       "anchor": "foundations",
       "page": "/foundations/",
       "url": "https://firehorse.rascode.dev/foundations/space/",
-      "summary": "--fh-space-*",
+      "summary": "Every step of the space scale. Every inset, gap and margin in Firehorse reads one of these, or a size, density or spacer token built on them: never a raw length.",
       "classes": [
         "fh-space-scale"
       ],
-      "markup": "<div class=\"fh-space-scale\" data-tone=\"lime\" data-fh=\"SPC\">\n  <div><span>--fh-space-px</span><span>1px</span><i style=\"--s: var(--fh-space-px)\"></i></div>\n  <div><span>--fh-space-1</span><span>4px</span><i style=\"--s: var(--fh-space-1)\"></i></div>\n  <div><span>--fh-space-2</span><span>8px</span><i style=\"--s: var(--fh-space-2)\"></i></div>\n  <div><span>--fh-space-3</span><span>12px</span><i style=\"--s: var(--fh-space-3)\"></i></div>\n  <div><span>--fh-space-4</span><span>16px</span><i style=\"--s: var(--fh-space-4)\"></i></div>\n  <div><span>--fh-space-6</span><span>24px</span><i style=\"--s: var(--fh-space-6)\"></i></div>\n  <div><span>--fh-space-8</span><span>32px</span><i style=\"--s: var(--fh-space-8)\"></i></div>\n  <div><span>--fh-space-12</span><span>48px</span><i style=\"--s: var(--fh-space-12)\"></i></div>\n  <div><span>--fh-space-16</span><span>64px</span><i style=\"--s: var(--fh-space-16)\"></i></div>\n  <div><span>--fh-space-24</span><span>96px</span><i style=\"--s: var(--fh-space-24)\"></i></div>\n  <div><span>--fh-section-space</span><span>fluid</span><i style=\"--s: var(--fh-section-space)\"></i></div>\n</div>",
+      "markup": "<div class=\"fh-space-scale\" data-tone=\"lime\" data-fh=\"SPC\">\n  <div><span>--fh-space-px</span><span>1px</span><i style=\"--s: var(--fh-space-px)\"></i></div>\n  <div><span>--fh-space-0-5</span><span>2px</span><i style=\"--s: var(--fh-space-0-5)\"></i></div>\n  <div><span>--fh-space-1</span><span>4px</span><i style=\"--s: var(--fh-space-1)\"></i></div>\n  <div><span>--fh-space-1-5</span><span>6px</span><i style=\"--s: var(--fh-space-1-5)\"></i></div>\n  <div><span>--fh-space-2</span><span>8px</span><i style=\"--s: var(--fh-space-2)\"></i></div>\n  <div><span>--fh-space-2-5</span><span>10px</span><i style=\"--s: var(--fh-space-2-5)\"></i></div>\n  <div><span>--fh-space-3</span><span>12px</span><i style=\"--s: var(--fh-space-3)\"></i></div>\n  <div><span>--fh-space-3-5</span><span>14px</span><i style=\"--s: var(--fh-space-3-5)\"></i></div>\n  <div><span>--fh-space-4</span><span>16px</span><i style=\"--s: var(--fh-space-4)\"></i></div>\n  <div><span>--fh-space-5</span><span>20px</span><i style=\"--s: var(--fh-space-5)\"></i></div>\n  <div><span>--fh-space-6</span><span>24px</span><i style=\"--s: var(--fh-space-6)\"></i></div>\n  <div><span>--fh-space-7</span><span>28px</span><i style=\"--s: var(--fh-space-7)\"></i></div>\n  <div><span>--fh-space-8</span><span>32px</span><i style=\"--s: var(--fh-space-8)\"></i></div>\n  <div><span>--fh-space-10</span><span>40px</span><i style=\"--s: var(--fh-space-10)\"></i></div>\n  <div><span>--fh-space-12</span><span>48px</span><i style=\"--s: var(--fh-space-12)\"></i></div>\n  <div><span>--fh-space-16</span><span>64px</span><i style=\"--s: var(--fh-space-16)\"></i></div>\n  <div><span>--fh-space-20</span><span>80px</span><i style=\"--s: var(--fh-space-20)\"></i></div>\n  <div><span>--fh-space-24</span><span>96px</span><i style=\"--s: var(--fh-space-24)\"></i></div>\n  <div><span>--fh-section-space</span><span>fluid</span><i style=\"--s: var(--fh-section-space)\"></i></div>\n</div>",
       "groups": [],
       "variants": [],
       "stageClasses": [
@@ -224,6 +224,387 @@
       "stageClasses": [
         "fh-cluster",
         "fh-button"
+      ],
+      "layer": "token",
+      "transparent": false,
+      "slots": [],
+      "compositions": [],
+      "tier": "free"
+    },
+    {
+      "id": "SZS",
+      "name": "Size scale",
+      "section": "Foundations",
+      "anchor": "foundations",
+      "page": "/foundations/",
+      "url": "https://firehorse.rascode.dev/foundations/size-scale/",
+      "summary": "Five steps, XS to XL, set with data-fh-size on any element. Every part reads its step's control height, inline height, inset, icon, gap, corner and avatar; the text changes only at the ends. Each row below is drawn by the scale itself.",
+      "classes": [
+        "fh-size-scale__row",
+        "fh-size-scale__cell",
+        "fh-size-scale__box",
+        "fh-size-scale__text"
+      ],
+      "markup": "<div class=\"fh-size-scale__row\" data-fh-size=\"xs\"><b>XS</b><span class=\"fh-size-scale__cell\"><i class=\"fh-size-scale__box\" style=\"--h: var(--fh-size-control)\"></i><code>1.5rem</code></span><span class=\"fh-size-scale__cell\"><i class=\"fh-size-scale__box\" style=\"--w: var(--fh-size-control-pad); --h: var(--fh-gap-bound)\"></i><code>0.5rem</code></span><span class=\"fh-size-scale__cell\"><i class=\"fh-size-scale__box\" style=\"--h: var(--fh-size-inline)\"></i><code>1.125rem</code></span><span class=\"fh-size-scale__cell\"><i class=\"fh-size-scale__box\" style=\"--w: var(--fh-size-inline-pad); --h: var(--fh-gap-bound)\"></i><code>0.375rem</code></span><span class=\"fh-size-scale__cell\"><i class=\"fh-size-scale__box\" style=\"--h: var(--fh-size-icon)\"></i><code>0.75rem</code></span><span class=\"fh-size-scale__cell\"><i class=\"fh-size-scale__box\" style=\"--w: var(--fh-size-gap); --h: var(--fh-gap-bound)\"></i><code>0.25rem</code></span><span class=\"fh-size-scale__cell\"><i class=\"fh-size-scale__box\" style=\"--h: var(--fh-size-control); --r: var(--fh-size-radius)\"></i><code>3px</code></span><span class=\"fh-size-scale__cell\"><i class=\"fh-size-scale__box\" style=\"--h: var(--fh-size-avatar); --r: 50%\"></i><code>1.375rem</code></span><span class=\"fh-size-scale__cell\"><span class=\"fh-size-scale__text\" style=\"font-size: var(--fh-size-control-text)\">Aa</span><code>caption · micro</code></span></div>",
+      "groups": [
+        {
+          "id": "SZS-1",
+          "name": "Steps",
+          "summary": "",
+          "variants": [
+            "SZS-1.1",
+            "SZS-1.2",
+            "SZS-1.3",
+            "SZS-1.4",
+            "SZS-1.5"
+          ],
+          "markup": "<div class=\"fh-size-scale__row\" data-fh-size=\"xs\"><b>XS</b><span class=\"fh-size-scale__cell\"><i class=\"fh-size-scale__box\" style=\"--h: var(--fh-size-control)\"></i><code>1.5rem</code></span><span class=\"fh-size-scale__cell\"><i class=\"fh-size-scale__box\" style=\"--w: var(--fh-size-control-pad); --h: var(--fh-gap-bound)\"></i><code>0.5rem</code></span><span class=\"fh-size-scale__cell\"><i class=\"fh-size-scale__box\" style=\"--h: var(--fh-size-inline)\"></i><code>1.125rem</code></span><span class=\"fh-size-scale__cell\"><i class=\"fh-size-scale__box\" style=\"--w: var(--fh-size-inline-pad); --h: var(--fh-gap-bound)\"></i><code>0.375rem</code></span><span class=\"fh-size-scale__cell\"><i class=\"fh-size-scale__box\" style=\"--h: var(--fh-size-icon)\"></i><code>0.75rem</code></span><span class=\"fh-size-scale__cell\"><i class=\"fh-size-scale__box\" style=\"--w: var(--fh-size-gap); --h: var(--fh-gap-bound)\"></i><code>0.25rem</code></span><span class=\"fh-size-scale__cell\"><i class=\"fh-size-scale__box\" style=\"--h: var(--fh-size-control); --r: var(--fh-size-radius)\"></i><code>3px</code></span><span class=\"fh-size-scale__cell\"><i class=\"fh-size-scale__box\" style=\"--h: var(--fh-size-avatar); --r: 50%\"></i><code>1.375rem</code></span><span class=\"fh-size-scale__cell\"><span class=\"fh-size-scale__text\" style=\"font-size: var(--fh-size-control-text)\">Aa</span><code>caption · micro</code></span></div>",
+          "markupFrom": "variant"
+        }
+      ],
+      "variants": [
+        {
+          "id": "SZS-1.1",
+          "group": "SZS-1",
+          "name": "XS",
+          "classes": [
+            "fh-size-scale__row",
+            "fh-size-scale__cell",
+            "fh-size-scale__box",
+            "fh-size-scale__text"
+          ],
+          "config": {},
+          "markup": "<div class=\"fh-size-scale__row\" data-fh-size=\"xs\"><b>XS</b><span class=\"fh-size-scale__cell\"><i class=\"fh-size-scale__box\" style=\"--h: var(--fh-size-control)\"></i><code>1.5rem</code></span><span class=\"fh-size-scale__cell\"><i class=\"fh-size-scale__box\" style=\"--w: var(--fh-size-control-pad); --h: var(--fh-gap-bound)\"></i><code>0.5rem</code></span><span class=\"fh-size-scale__cell\"><i class=\"fh-size-scale__box\" style=\"--h: var(--fh-size-inline)\"></i><code>1.125rem</code></span><span class=\"fh-size-scale__cell\"><i class=\"fh-size-scale__box\" style=\"--w: var(--fh-size-inline-pad); --h: var(--fh-gap-bound)\"></i><code>0.375rem</code></span><span class=\"fh-size-scale__cell\"><i class=\"fh-size-scale__box\" style=\"--h: var(--fh-size-icon)\"></i><code>0.75rem</code></span><span class=\"fh-size-scale__cell\"><i class=\"fh-size-scale__box\" style=\"--w: var(--fh-size-gap); --h: var(--fh-gap-bound)\"></i><code>0.25rem</code></span><span class=\"fh-size-scale__cell\"><i class=\"fh-size-scale__box\" style=\"--h: var(--fh-size-control); --r: var(--fh-size-radius)\"></i><code>3px</code></span><span class=\"fh-size-scale__cell\"><i class=\"fh-size-scale__box\" style=\"--h: var(--fh-size-avatar); --r: 50%\"></i><code>1.375rem</code></span><span class=\"fh-size-scale__cell\"><span class=\"fh-size-scale__text\" style=\"font-size: var(--fh-size-control-text)\">Aa</span><code>caption · micro</code></span></div>",
+          "tier": "free"
+        },
+        {
+          "id": "SZS-1.2",
+          "group": "SZS-1",
+          "name": "S",
+          "classes": [
+            "fh-size-scale__row",
+            "fh-size-scale__cell",
+            "fh-size-scale__box",
+            "fh-size-scale__text"
+          ],
+          "config": {},
+          "markup": "<div class=\"fh-size-scale__row\" data-fh-size=\"sm\"><b>S</b><span class=\"fh-size-scale__cell\"><i class=\"fh-size-scale__box\" style=\"--h: var(--fh-size-control)\"></i><code>1.875rem</code></span><span class=\"fh-size-scale__cell\"><i class=\"fh-size-scale__box\" style=\"--w: var(--fh-size-control-pad); --h: var(--fh-gap-bound)\"></i><code>0.75rem</code></span><span class=\"fh-size-scale__cell\"><i class=\"fh-size-scale__box\" style=\"--h: var(--fh-size-inline)\"></i><code>1.375rem</code></span><span class=\"fh-size-scale__cell\"><i class=\"fh-size-scale__box\" style=\"--w: var(--fh-size-inline-pad); --h: var(--fh-gap-bound)\"></i><code>0.5rem</code></span><span class=\"fh-size-scale__cell\"><i class=\"fh-size-scale__box\" style=\"--h: var(--fh-size-icon)\"></i><code>0.875rem</code></span><span class=\"fh-size-scale__cell\"><i class=\"fh-size-scale__box\" style=\"--w: var(--fh-size-gap); --h: var(--fh-gap-bound)\"></i><code>0.375rem</code></span><span class=\"fh-size-scale__cell\"><i class=\"fh-size-scale__box\" style=\"--h: var(--fh-size-control); --r: var(--fh-size-radius)\"></i><code>5px</code></span><span class=\"fh-size-scale__cell\"><i class=\"fh-size-scale__box\" style=\"--h: var(--fh-size-avatar); --r: 50%\"></i><code>1.75rem</code></span><span class=\"fh-size-scale__cell\"><span class=\"fh-size-scale__text\" style=\"font-size: var(--fh-size-control-text)\">Aa</span><code>small · micro</code></span></div>",
+          "tier": "free"
+        },
+        {
+          "id": "SZS-1.3",
+          "group": "SZS-1",
+          "name": "M",
+          "classes": [
+            "fh-size-scale__row",
+            "fh-size-scale__cell",
+            "fh-size-scale__box",
+            "fh-size-scale__text"
+          ],
+          "config": {},
+          "markup": "<div class=\"fh-size-scale__row\" data-fh-size=\"md\"><b>M</b><span class=\"fh-size-scale__cell\"><i class=\"fh-size-scale__box\" style=\"--h: var(--fh-size-control)\"></i><code>2.25rem</code></span><span class=\"fh-size-scale__cell\"><i class=\"fh-size-scale__box\" style=\"--w: var(--fh-size-control-pad); --h: var(--fh-gap-bound)\"></i><code>1rem</code></span><span class=\"fh-size-scale__cell\"><i class=\"fh-size-scale__box\" style=\"--h: var(--fh-size-inline)\"></i><code>1.75rem</code></span><span class=\"fh-size-scale__cell\"><i class=\"fh-size-scale__box\" style=\"--w: var(--fh-size-inline-pad); --h: var(--fh-gap-bound)\"></i><code>0.625rem</code></span><span class=\"fh-size-scale__cell\"><i class=\"fh-size-scale__box\" style=\"--h: var(--fh-size-icon)\"></i><code>1rem</code></span><span class=\"fh-size-scale__cell\"><i class=\"fh-size-scale__box\" style=\"--w: var(--fh-size-gap); --h: var(--fh-gap-bound)\"></i><code>0.5rem</code></span><span class=\"fh-size-scale__cell\"><i class=\"fh-size-scale__box\" style=\"--h: var(--fh-size-control); --r: var(--fh-size-radius)\"></i><code>7px</code></span><span class=\"fh-size-scale__cell\"><i class=\"fh-size-scale__box\" style=\"--h: var(--fh-size-avatar); --r: 50%\"></i><code>2.25rem</code></span><span class=\"fh-size-scale__cell\"><span class=\"fh-size-scale__text\" style=\"font-size: var(--fh-size-control-text)\">Aa</span><code>small · micro</code></span></div>",
+          "tier": "free"
+        },
+        {
+          "id": "SZS-1.4",
+          "group": "SZS-1",
+          "name": "L",
+          "classes": [
+            "fh-size-scale__row",
+            "fh-size-scale__cell",
+            "fh-size-scale__box",
+            "fh-size-scale__text"
+          ],
+          "config": {},
+          "markup": "<div class=\"fh-size-scale__row\" data-fh-size=\"lg\"><b>L</b><span class=\"fh-size-scale__cell\"><i class=\"fh-size-scale__box\" style=\"--h: var(--fh-size-control)\"></i><code>3rem</code></span><span class=\"fh-size-scale__cell\"><i class=\"fh-size-scale__box\" style=\"--w: var(--fh-size-control-pad); --h: var(--fh-gap-bound)\"></i><code>1.25rem</code></span><span class=\"fh-size-scale__cell\"><i class=\"fh-size-scale__box\" style=\"--h: var(--fh-size-inline)\"></i><code>2.25rem</code></span><span class=\"fh-size-scale__cell\"><i class=\"fh-size-scale__box\" style=\"--w: var(--fh-size-inline-pad); --h: var(--fh-gap-bound)\"></i><code>0.75rem</code></span><span class=\"fh-size-scale__cell\"><i class=\"fh-size-scale__box\" style=\"--h: var(--fh-size-icon)\"></i><code>1.125rem</code></span><span class=\"fh-size-scale__cell\"><i class=\"fh-size-scale__box\" style=\"--w: var(--fh-size-gap); --h: var(--fh-gap-bound)\"></i><code>0.75rem</code></span><span class=\"fh-size-scale__cell\"><i class=\"fh-size-scale__box\" style=\"--h: var(--fh-size-control); --r: var(--fh-size-radius)\"></i><code>10px</code></span><span class=\"fh-size-scale__cell\"><i class=\"fh-size-scale__box\" style=\"--h: var(--fh-size-avatar); --r: 50%\"></i><code>3rem</code></span><span class=\"fh-size-scale__cell\"><span class=\"fh-size-scale__text\" style=\"font-size: var(--fh-size-control-text)\">Aa</span><code>small · micro</code></span></div>",
+          "tier": "free"
+        },
+        {
+          "id": "SZS-1.5",
+          "group": "SZS-1",
+          "name": "XL",
+          "classes": [
+            "fh-size-scale__row",
+            "fh-size-scale__cell",
+            "fh-size-scale__box",
+            "fh-size-scale__text"
+          ],
+          "config": {},
+          "markup": "<div class=\"fh-size-scale__row\" data-fh-size=\"xl\"><b>XL</b><span class=\"fh-size-scale__cell\"><i class=\"fh-size-scale__box\" style=\"--h: var(--fh-size-control)\"></i><code>3.75rem</code></span><span class=\"fh-size-scale__cell\"><i class=\"fh-size-scale__box\" style=\"--w: var(--fh-size-control-pad); --h: var(--fh-gap-bound)\"></i><code>1.5rem</code></span><span class=\"fh-size-scale__cell\"><i class=\"fh-size-scale__box\" style=\"--h: var(--fh-size-inline)\"></i><code>2.75rem</code></span><span class=\"fh-size-scale__cell\"><i class=\"fh-size-scale__box\" style=\"--w: var(--fh-size-inline-pad); --h: var(--fh-gap-bound)\"></i><code>1rem</code></span><span class=\"fh-size-scale__cell\"><i class=\"fh-size-scale__box\" style=\"--h: var(--fh-size-icon)\"></i><code>1.25rem</code></span><span class=\"fh-size-scale__cell\"><i class=\"fh-size-scale__box\" style=\"--w: var(--fh-size-gap); --h: var(--fh-gap-bound)\"></i><code>1rem</code></span><span class=\"fh-size-scale__cell\"><i class=\"fh-size-scale__box\" style=\"--h: var(--fh-size-control); --r: var(--fh-size-radius)\"></i><code>14px</code></span><span class=\"fh-size-scale__cell\"><i class=\"fh-size-scale__box\" style=\"--h: var(--fh-size-avatar); --r: 50%\"></i><code>5.5rem</code></span><span class=\"fh-size-scale__cell\"><span class=\"fh-size-scale__text\" style=\"font-size: var(--fh-size-control-text)\">Aa</span><code>body · caption</code></span></div>",
+          "tier": "free"
+        }
+      ],
+      "stageClasses": [
+        "fh-size-scale",
+        "fh-size-scale__row",
+        "fh-size-scale__head",
+        "fh-size-scale__cell",
+        "fh-size-scale__box",
+        "fh-size-scale__text"
+      ],
+      "layer": "token",
+      "transparent": false,
+      "slots": [],
+      "compositions": [],
+      "tier": "free"
+    },
+    {
+      "id": "DEN",
+      "name": "Density and spacers",
+      "section": "Foundations",
+      "anchor": "foundations",
+      "page": "/foundations/",
+      "url": "https://firehorse.rascode.dev/foundations/density-and-spacers/",
+      "summary": "Three densities, Compress, Standard and Spacious, set with data-fh-density: how tight a layout packs, apart from the size of its parts. The standard spacer is fifteen tokens, one for each size step and density, each a step of the space scale; --fh-spacer is the one in effect wherever it is read. Each square below is --fh-spacer in its own cell.",
+      "classes": [],
+      "markup": "<div data-fh-size=\"xs\" data-fh-density=\"compress\"><i></i><code>--fh-spacer-xs-compress · 0.25rem</code></div>",
+      "groups": [
+        {
+          "id": "DEN-1",
+          "name": "Spacers",
+          "summary": "",
+          "variants": [
+            "DEN-1.1",
+            "DEN-1.2",
+            "DEN-1.3",
+            "DEN-1.4",
+            "DEN-1.5",
+            "DEN-1.6",
+            "DEN-1.7",
+            "DEN-1.8",
+            "DEN-1.9",
+            "DEN-1.10",
+            "DEN-1.11",
+            "DEN-1.12",
+            "DEN-1.13",
+            "DEN-1.14",
+            "DEN-1.15"
+          ],
+          "markup": "<div data-fh-size=\"xs\" data-fh-density=\"compress\"><i></i><code>--fh-spacer-xs-compress · 0.25rem</code></div>",
+          "markupFrom": "variant"
+        }
+      ],
+      "variants": [
+        {
+          "id": "DEN-1.1",
+          "group": "DEN-1",
+          "name": "XS · Compress",
+          "classes": [],
+          "config": {},
+          "markup": "<div data-fh-size=\"xs\" data-fh-density=\"compress\"><i></i><code>--fh-spacer-xs-compress · 0.25rem</code></div>",
+          "tier": "free"
+        },
+        {
+          "id": "DEN-1.2",
+          "group": "DEN-1",
+          "name": "XS · Standard",
+          "classes": [],
+          "config": {},
+          "markup": "<div data-fh-size=\"xs\" data-fh-density=\"standard\"><i></i><code>--fh-spacer-xs-standard · 0.5rem</code></div>",
+          "tier": "free"
+        },
+        {
+          "id": "DEN-1.3",
+          "group": "DEN-1",
+          "name": "XS · Spacious",
+          "classes": [],
+          "config": {},
+          "markup": "<div data-fh-size=\"xs\" data-fh-density=\"spacious\"><i></i><code>--fh-spacer-xs-spacious · 0.75rem</code></div>",
+          "tier": "free"
+        },
+        {
+          "id": "DEN-1.4",
+          "group": "DEN-1",
+          "name": "S · Compress",
+          "classes": [],
+          "config": {},
+          "markup": "<div data-fh-size=\"sm\" data-fh-density=\"compress\"><i></i><code>--fh-spacer-sm-compress · 0.375rem</code></div>",
+          "tier": "free"
+        },
+        {
+          "id": "DEN-1.5",
+          "group": "DEN-1",
+          "name": "S · Standard",
+          "classes": [],
+          "config": {},
+          "markup": "<div data-fh-size=\"sm\" data-fh-density=\"standard\"><i></i><code>--fh-spacer-sm-standard · 0.75rem</code></div>",
+          "tier": "free"
+        },
+        {
+          "id": "DEN-1.6",
+          "group": "DEN-1",
+          "name": "S · Spacious",
+          "classes": [],
+          "config": {},
+          "markup": "<div data-fh-size=\"sm\" data-fh-density=\"spacious\"><i></i><code>--fh-spacer-sm-spacious · 1rem</code></div>",
+          "tier": "free"
+        },
+        {
+          "id": "DEN-1.7",
+          "group": "DEN-1",
+          "name": "M · Compress",
+          "classes": [],
+          "config": {},
+          "markup": "<div data-fh-size=\"md\" data-fh-density=\"compress\"><i></i><code>--fh-spacer-md-compress · 0.5rem</code></div>",
+          "tier": "free"
+        },
+        {
+          "id": "DEN-1.8",
+          "group": "DEN-1",
+          "name": "M · Standard",
+          "classes": [],
+          "config": {},
+          "markup": "<div data-fh-size=\"md\" data-fh-density=\"standard\"><i></i><code>--fh-spacer-md-standard · 1rem</code></div>",
+          "tier": "free"
+        },
+        {
+          "id": "DEN-1.9",
+          "group": "DEN-1",
+          "name": "M · Spacious",
+          "classes": [],
+          "config": {},
+          "markup": "<div data-fh-size=\"md\" data-fh-density=\"spacious\"><i></i><code>--fh-spacer-md-spacious · 1.5rem</code></div>",
+          "tier": "free"
+        },
+        {
+          "id": "DEN-1.10",
+          "group": "DEN-1",
+          "name": "L · Compress",
+          "classes": [],
+          "config": {},
+          "markup": "<div data-fh-size=\"lg\" data-fh-density=\"compress\"><i></i><code>--fh-spacer-lg-compress · 0.75rem</code></div>",
+          "tier": "free"
+        },
+        {
+          "id": "DEN-1.11",
+          "group": "DEN-1",
+          "name": "L · Standard",
+          "classes": [],
+          "config": {},
+          "markup": "<div data-fh-size=\"lg\" data-fh-density=\"standard\"><i></i><code>--fh-spacer-lg-standard · 1.5rem</code></div>",
+          "tier": "free"
+        },
+        {
+          "id": "DEN-1.12",
+          "group": "DEN-1",
+          "name": "L · Spacious",
+          "classes": [],
+          "config": {},
+          "markup": "<div data-fh-size=\"lg\" data-fh-density=\"spacious\"><i></i><code>--fh-spacer-lg-spacious · 2rem</code></div>",
+          "tier": "free"
+        },
+        {
+          "id": "DEN-1.13",
+          "group": "DEN-1",
+          "name": "XL · Compress",
+          "classes": [],
+          "config": {},
+          "markup": "<div data-fh-size=\"xl\" data-fh-density=\"compress\"><i></i><code>--fh-spacer-xl-compress · 1rem</code></div>",
+          "tier": "free"
+        },
+        {
+          "id": "DEN-1.14",
+          "group": "DEN-1",
+          "name": "XL · Standard",
+          "classes": [],
+          "config": {},
+          "markup": "<div data-fh-size=\"xl\" data-fh-density=\"standard\"><i></i><code>--fh-spacer-xl-standard · 2rem</code></div>",
+          "tier": "free"
+        },
+        {
+          "id": "DEN-1.15",
+          "group": "DEN-1",
+          "name": "XL · Spacious",
+          "classes": [],
+          "config": {},
+          "markup": "<div data-fh-size=\"xl\" data-fh-density=\"spacious\"><i></i><code>--fh-spacer-xl-spacious · 3rem</code></div>",
+          "tier": "free"
+        }
+      ],
+      "stageClasses": [
+        "fh-spacer-grid"
+      ],
+      "layer": "token",
+      "transparent": false,
+      "slots": [],
+      "compositions": [],
+      "tier": "free"
+    },
+    {
+      "id": "WTR",
+      "name": "Width tiers",
+      "section": "Foundations",
+      "anchor": "foundations",
+      "page": "/foundations/",
+      "url": "https://firehorse.rascode.dev/foundations/width-tiers/",
+      "summary": "Five tiers, measured on containers, never the screen. A container query may only use 30rem, 48rem, 64rem or 80rem; tiers change layout, never the size of parts.",
+      "classes": [],
+      "markup": "<div><b>Compact</b><code>under 30rem</code><i style=\"--w: 4rem\"></i></div>",
+      "groups": [
+        {
+          "id": "WTR-1",
+          "name": "Tiers",
+          "summary": "",
+          "variants": [
+            "WTR-1.1",
+            "WTR-1.2",
+            "WTR-1.3",
+            "WTR-1.4",
+            "WTR-1.5"
+          ],
+          "markup": "<div><b>Compact</b><code>under 30rem</code><i style=\"--w: 4rem\"></i></div>",
+          "markupFrom": "variant"
+        }
+      ],
+      "variants": [
+        {
+          "id": "WTR-1.1",
+          "group": "WTR-1",
+          "name": "Compact",
+          "classes": [],
+          "config": {},
+          "markup": "<div><b>Compact</b><code>under 30rem</code><i style=\"--w: 4rem\"></i></div>",
+          "tier": "free"
+        },
+        {
+          "id": "WTR-1.2",
+          "group": "WTR-1",
+          "name": "Narrow",
+          "classes": [],
+          "config": {},
+          "markup": "<div><b>Narrow</b><code>30 to 48rem</code><i style=\"--w: 30rem\"></i></div>",
+          "tier": "free"
+        },
+        {
+          "id": "WTR-1.3",
+          "group": "WTR-1",
+          "name": "Regular",
+          "classes": [],
+          "config": {},
+          "markup": "<div><b>Regular</b><code>48 to 64rem</code><i style=\"--w: 48rem\"></i></div>",
+          "tier": "free"
+        },
+        {
+          "id": "WTR-1.4",
+          "group": "WTR-1",
+          "name": "Wide",
+          "classes": [],
+          "config": {},
+          "markup": "<div><b>Wide</b><code>64 to 80rem</code><i style=\"--w: 64rem\"></i></div>",
+          "tier": "free"
+        },
+        {
+          "id": "WTR-1.5",
+          "group": "WTR-1",
+          "name": "Expanded",
+          "classes": [],
+          "config": {},
+          "markup": "<div><b>Expanded</b><code>from 80rem</code><i style=\"--w: 80rem\"></i></div>",
+          "tier": "free"
+        }
+      ],
+      "stageClasses": [
+        "fh-tier-scale"
       ],
       "layer": "token",
       "transparent": false,
@@ -1101,6 +1482,82 @@
         "fh-grid",
         "fh-card",
         "fh-card--solid"
+      ],
+      "layer": "part",
+      "transparent": true,
+      "slots": [],
+      "compositions": [],
+      "tier": "free"
+    },
+    {
+      "id": "SPT",
+      "name": "Spacer",
+      "section": "Columns",
+      "anchor": "columns",
+      "page": "/layout/",
+      "url": "https://firehorse.rascode.dev/layout/spacer/",
+      "summary": ".fh-spacer · --fh-spacer",
+      "classes": [
+        "fh-chip",
+        "fh-spacer"
+      ],
+      "markup": "<div style=\"display: flex; align-items: center\"><span class=\"fh-chip\" data-tone=\"sky\" data-fh=\"SPT-1.1\">Before</span><div class=\"fh-spacer\" aria-hidden=\"true\" data-fh=\"SPT-1.1\"></div><span class=\"fh-chip\" data-tone=\"sky\" data-fh=\"SPT-1.1\">After</span></div>",
+      "groups": [
+        {
+          "id": "SPT-1",
+          "name": "Spacer",
+          "summary": "",
+          "variants": [
+            "SPT-1.1",
+            "SPT-1.2",
+            "SPT-1.3"
+          ],
+          "markup": "<div style=\"display: flex; align-items: center\"><span class=\"fh-chip\" data-tone=\"sky\" data-fh=\"SPT-1.1\">Before</span><div class=\"fh-spacer\" aria-hidden=\"true\" data-fh=\"SPT-1.1\"></div><span class=\"fh-chip\" data-tone=\"sky\" data-fh=\"SPT-1.1\">After</span></div>",
+          "markupFrom": "variant"
+        }
+      ],
+      "variants": [
+        {
+          "id": "SPT-1.1",
+          "group": "SPT-1",
+          "name": "In a row",
+          "classes": [
+            "fh-chip",
+            "fh-spacer"
+          ],
+          "config": {},
+          "markup": "<div style=\"display: flex; align-items: center\"><span class=\"fh-chip\" data-tone=\"sky\" data-fh=\"SPT-1.1\">Before</span><div class=\"fh-spacer\" aria-hidden=\"true\" data-fh=\"SPT-1.1\"></div><span class=\"fh-chip\" data-tone=\"sky\" data-fh=\"SPT-1.1\">After</span></div>",
+          "tier": "free"
+        },
+        {
+          "id": "SPT-1.2",
+          "group": "SPT-1",
+          "name": "Large, spacious",
+          "classes": [
+            "fh-chip",
+            "fh-spacer"
+          ],
+          "config": {},
+          "markup": "<div style=\"display: flex; align-items: center\" data-fh-size=\"lg\" data-fh-density=\"spacious\"><span class=\"fh-chip\" data-tone=\"lime\" data-fh=\"SPT-1.2\">Before</span><div class=\"fh-spacer\" aria-hidden=\"true\" data-fh=\"SPT-1.2\"></div><span class=\"fh-chip\" data-tone=\"lime\" data-fh=\"SPT-1.2\">After</span></div>",
+          "tier": "free"
+        },
+        {
+          "id": "SPT-1.3",
+          "group": "SPT-1",
+          "name": "Small, compress",
+          "classes": [
+            "fh-chip",
+            "fh-spacer"
+          ],
+          "config": {},
+          "markup": "<div style=\"display: flex; align-items: center\" data-fh-size=\"sm\" data-fh-density=\"compress\"><span class=\"fh-chip\" data-tone=\"violet\" data-fh=\"SPT-1.3\">Before</span><div class=\"fh-spacer\" aria-hidden=\"true\" data-fh=\"SPT-1.3\"></div><span class=\"fh-chip\" data-tone=\"violet\" data-fh=\"SPT-1.3\">After</span></div>",
+          "tier": "free"
+        }
+      ],
+      "stageClasses": [
+        "fh-stack",
+        "fh-chip",
+        "fh-spacer"
       ],
       "layer": "part",
       "transparent": true,
@@ -8380,35 +8837,32 @@
       "anchor": "avatars",
       "page": "/components/avatars/",
       "url": "https://firehorse.rascode.dev/components/avatars/avatars/",
-      "summary": "Shapes, sizes and presence, lines, generated avatars, kinds (shape by what the avatar stands for) and groups.",
+      "summary": "Five sizes, XS to XL, on the avatar rail: shapes, presence, lines, generated faces, groups and kinds (shape by what the avatar stands for).",
       "classes": [
         "fh-avatar",
-        "fh-avatar--profile",
         "fh-avatar--circle",
         "fh-avatar--oval",
         "fh-avatar--squircle",
         "fh-avatar--square",
         "fh-avatar--solid",
         "fh-avatar--plain",
-        "fh-stack",
-        "fh-cluster",
+        "fh-avatar--generated",
         "fh-avatars",
         "fh-avatars__more",
-        "fh-avatar--add",
-        "fh-icon",
-        "fh-avatar--generated",
         "fh-avatars--spread",
         "fh-avatars--grid",
         "fh-avatars--row",
         "fh-person",
-        "fh-person__text"
+        "fh-person__text",
+        "fh-avatar--add",
+        "fh-icon"
       ],
-      "markup": "<figure><span class=\"fh-avatar fh-avatar--profile\" data-face data-fh=\"AVT-1.1\"><img src=\"img/avatars/ava.webp\" alt=\"Ava\"></span><figcaption>Rounded rect</figcaption></figure>",
+      "markup": "<figure><span class=\"fh-avatar\" data-face data-fh=\"AVT-1.1\"><img src=\"img/avatars/ava.webp\" alt=\"Ava\"></span><figcaption>Rounded</figcaption></figure>",
       "groups": [
         {
           "id": "AVT-1",
           "name": "Shapes",
-          "summary": "rounded (default) · --circle · --oval · --squircle · --square",
+          "summary": "The rounded plate is the default; --circle, --oval, --squircle and --square. The photo follows the plate's shape.",
           "variants": [
             "AVT-1.1",
             "AVT-1.2",
@@ -8416,36 +8870,37 @@
             "AVT-1.4",
             "AVT-1.5"
           ],
-          "markup": "<div class=\"site-avatar-row\">\n  <figure><span class=\"fh-avatar fh-avatar--profile\" data-face data-fh=\"AVT-1.1\"><img src=\"img/avatars/ava.webp\" alt=\"Ava\"></span><figcaption>Rounded rect</figcaption></figure>\n  <figure><span class=\"fh-avatar fh-avatar--profile fh-avatar--circle\" data-face data-fh=\"AVT-1.2\"><img src=\"img/avatars/mateo.webp\" alt=\"Mateo\"></span><figcaption>Circle</figcaption></figure>\n  <figure><span class=\"fh-avatar fh-avatar--profile fh-avatar--oval\" data-face data-fh=\"AVT-1.3\"><img src=\"img/avatars/eleanor.webp\" alt=\"Eleanor\"></span><figcaption>Oval</figcaption></figure>\n  <figure><span class=\"fh-avatar fh-avatar--profile fh-avatar--squircle\" data-face data-fh=\"AVT-1.4\"><img src=\"img/avatars/ray.webp\" alt=\"Ray\"></span><figcaption>Squircle</figcaption></figure>\n  <figure><span class=\"fh-avatar fh-avatar--profile fh-avatar--square\" data-face data-fh=\"AVT-1.5\"><img src=\"img/avatars/isla.webp\" alt=\"Isla\"></span><figcaption>Square</figcaption></figure>\n</div>",
+          "markup": "<div class=\"site-avatar-row\" data-fh-size=\"xl\">\n  <figure><span class=\"fh-avatar\" data-face data-fh=\"AVT-1.1\"><img src=\"img/avatars/ava.webp\" alt=\"Ava\"></span><figcaption>Rounded</figcaption></figure>\n  <figure><span class=\"fh-avatar fh-avatar--circle\" data-face data-fh=\"AVT-1.2\"><img src=\"img/avatars/mateo.webp\" alt=\"Mateo\"></span><figcaption>Circle</figcaption></figure>\n  <figure><span class=\"fh-avatar fh-avatar--oval\" data-face data-fh=\"AVT-1.3\"><img src=\"img/avatars/eleanor.webp\" alt=\"Eleanor\"></span><figcaption>Oval</figcaption></figure>\n  <figure><span class=\"fh-avatar fh-avatar--squircle\" data-face data-fh=\"AVT-1.4\"><img src=\"img/avatars/ray.webp\" alt=\"Ray\"></span><figcaption>Squircle</figcaption></figure>\n  <figure><span class=\"fh-avatar fh-avatar--square\" data-face data-fh=\"AVT-1.5\"><img src=\"img/avatars/isla.webp\" alt=\"Isla\"></span><figcaption>Square</figcaption></figure>\n</div>",
           "markupFrom": "group",
           "anchor": "c-avatar-shapes",
           "demo": true
         },
         {
           "id": "AVT-2",
-          "name": "Sizes & presence",
-          "summary": "data-fh-size xs 1.375 · sm 1.75 · md 2.25 · lg 3 · xl 5.5rem · --profile 7rem · data-status",
-          "variants": [],
-          "markup": "<div class=\"fh-cluster\" style=\"--fh-gap: var(--fh-space-4); --fh-align: flex-end\">\n  <span class=\"fh-avatar\" data-fh-size=\"xs\" data-face data-fh=\"AVT-2\"><img src=\"img/avatars/sam.webp\" alt=\"Sam\"></span>\n  <span class=\"fh-avatar\" data-fh-size=\"sm\" data-status=\"online\" data-face data-fh=\"AVT-2\"><img src=\"img/avatars/maya.webp\" alt=\"Maya\"></span>\n  <span class=\"fh-avatar\" data-status=\"away\" data-face data-fh=\"AVT-2\"><img src=\"img/avatars/cole.webp\" alt=\"Cole\"></span>\n  <span class=\"fh-avatar\" data-fh-size=\"lg\" data-status=\"busy\" data-face data-fh=\"AVT-2\"><img src=\"img/avatars/ruth.webp\" alt=\"Ruth\"></span>\n  <span class=\"fh-avatar\" data-fh-size=\"xl\" data-status=\"online\" data-face data-fh=\"AVT-2\"><img src=\"img/avatars/cole.webp\" alt=\"Wes\"></span>\n  <span class=\"fh-avatar fh-avatar--circle\" data-fh-size=\"xl\" data-status=\"offline\" data-face data-fh=\"AVT-2\"><img src=\"img/avatars/reginald.webp\" alt=\"Reginald\"></span>\n</div>",
-          "markupFrom": "group",
-          "classes": [
-            "fh-cluster",
-            "fh-avatar",
-            "fh-avatar--circle"
+          "name": "Presence",
+          "summary": "data-status: online, away, busy or offline puts a dot at the corner, sized with the plate; no status, no dot.",
+          "variants": [
+            "AVT-2.1",
+            "AVT-2.2",
+            "AVT-2.3",
+            "AVT-2.4",
+            "AVT-2.5"
           ],
+          "markup": "<div class=\"site-avatar-row\" data-fh-size=\"xl\">\n  <figure><span class=\"fh-avatar\" data-status=\"online\" data-face data-fh=\"AVT-2.1\"><img src=\"img/avatars/maya.webp\" alt=\"Maya\"></span><figcaption>Online</figcaption></figure>\n  <figure><span class=\"fh-avatar\" data-status=\"away\" data-face data-fh=\"AVT-2.2\"><img src=\"img/avatars/cole.webp\" alt=\"Cole\"></span><figcaption>Away</figcaption></figure>\n  <figure><span class=\"fh-avatar\" data-status=\"busy\" data-face data-fh=\"AVT-2.3\"><img src=\"img/avatars/ruth.webp\" alt=\"Ruth\"></span><figcaption>Busy</figcaption></figure>\n  <figure><span class=\"fh-avatar\" data-status=\"offline\" data-face data-fh=\"AVT-2.4\"><img src=\"img/avatars/reginald.webp\" alt=\"Reginald\"></span><figcaption>Offline</figcaption></figure>\n  <figure><span class=\"fh-avatar\" data-face data-fh=\"AVT-2.5\"><img src=\"img/avatars/sam.webp\" alt=\"Sam\"></span><figcaption>No status</figcaption></figure>\n</div>",
+          "markupFrom": "group",
           "anchor": "avatars",
           "demo": true
         },
         {
           "id": "AVT-3",
           "name": "Lines",
-          "summary": "etched (default) · --solid · --plain",
+          "summary": "A subtle etched line round the plate by default (--fh-avatar-line-* tokens); --solid draws it solid, --plain leaves it off.",
           "variants": [
             "AVT-3.1",
             "AVT-3.2",
             "AVT-3.3"
           ],
-          "markup": "<div class=\"site-avatar-row\">\n  <figure><span class=\"fh-avatar\" data-fh-size=\"xl\" data-face data-fh=\"AVT-3.1\"><img src=\"img/avatars/isla.webp\" alt=\"Isla\"></span><figcaption>Etched</figcaption></figure>\n  <figure><span class=\"fh-avatar fh-avatar--solid\" data-fh-size=\"xl\" data-face data-fh=\"AVT-3.2\"><img src=\"img/avatars/mateo.webp\" alt=\"Mateo\"></span><figcaption>Solid</figcaption></figure>\n  <figure><span class=\"fh-avatar fh-avatar--plain\" data-fh-size=\"xl\" data-face data-fh=\"AVT-3.3\"><img src=\"img/avatars/ava.webp\" alt=\"Ava\"></span><figcaption>No line</figcaption></figure>\n</div>",
+          "markup": "<div class=\"site-avatar-row\" data-fh-size=\"xl\">\n  <figure><span class=\"fh-avatar\" data-face data-fh=\"AVT-3.1\"><img src=\"img/avatars/isla.webp\" alt=\"Isla\"></span><figcaption>Etched</figcaption></figure>\n  <figure><span class=\"fh-avatar fh-avatar--solid\" data-face data-fh=\"AVT-3.2\"><img src=\"img/avatars/mateo.webp\" alt=\"Mateo\"></span><figcaption>Solid</figcaption></figure>\n  <figure><span class=\"fh-avatar fh-avatar--plain\" data-face data-fh=\"AVT-3.3\"><img src=\"img/avatars/ava.webp\" alt=\"Ava\"></span><figcaption>No line</figcaption></figure>\n</div>",
           "markupFrom": "group",
           "anchor": "avatars",
           "demo": true
@@ -8453,53 +8908,52 @@
         {
           "id": "AVT-4",
           "name": "Generated",
-          "summary": "No photo? Initials on a flat tone, their colour worked out to read. Give each person their own tone.",
-          "variants": [],
-          "markup": "<div class=\"fh-cluster\" style=\"--fh-gap: var(--fh-space-4)\" id=\"generated-avatars\">\n  <span class=\"fh-avatar fh-avatar--generated\" data-fh-size=\"xl\" data-tone=\"sky\" role=\"img\" aria-label=\"Ada Lovelace\" data-fh=\"AVT-4\">AL</span>\n  <span class=\"fh-avatar fh-avatar--generated fh-avatar--circle\" data-fh-size=\"xl\" data-tone=\"teal\" role=\"img\" aria-label=\"Grace Hopper\" data-fh=\"AVT-4\">GH</span>\n  <span class=\"fh-avatar fh-avatar--generated fh-avatar--oval\" data-fh-size=\"xl\" data-tone=\"lime\" role=\"img\" aria-label=\"Alan Turing\" data-fh=\"AVT-4\">AT</span>\n  <span class=\"fh-avatar fh-avatar--generated fh-avatar--squircle\" data-fh-size=\"xl\" data-tone=\"amber\" role=\"img\" aria-label=\"Katherine Johnson\" data-fh=\"AVT-4\">KJ</span>\n  <span class=\"fh-avatar fh-avatar--generated\" data-fh-size=\"xl\" data-tone=\"orange\" role=\"img\" aria-label=\"Dennis Ritchie\" data-fh=\"AVT-4\">DR</span>\n  <span class=\"fh-avatar fh-avatar--generated fh-avatar--circle\" data-fh-size=\"xl\" data-tone=\"rose\" role=\"img\" aria-label=\"Margaret Hamilton\" data-fh=\"AVT-4\">MH</span>\n  <span class=\"fh-avatar fh-avatar--generated\" data-fh-size=\"xl\" data-tone=\"fuchsia\" role=\"img\" aria-label=\"Linus Torvalds\" data-fh=\"AVT-4\">LT</span>\n  <span class=\"fh-avatar fh-avatar--generated fh-avatar--squircle\" data-fh-size=\"xl\" data-tone=\"violet\" role=\"img\" aria-label=\"Radia Perlman\" data-fh=\"AVT-4\">RP</span>\n</div>",
-          "markupFrom": "group",
-          "classes": [
-            "fh-cluster",
-            "fh-avatar",
-            "fh-avatar--generated",
-            "fh-avatar--circle",
-            "fh-avatar--oval",
-            "fh-avatar--squircle"
+          "summary": "No photo: two initials on a flat tone (--generated, data-tone), their colour worked out to read. One tone per person.",
+          "variants": [
+            "AVT-4.1",
+            "AVT-4.2",
+            "AVT-4.3",
+            "AVT-4.4",
+            "AVT-4.5",
+            "AVT-4.6",
+            "AVT-4.7",
+            "AVT-4.8"
           ],
+          "markup": "<div class=\"site-avatar-row\" data-fh-size=\"xl\">\n  <figure><span class=\"fh-avatar fh-avatar--generated\" data-tone=\"sky\" role=\"img\" aria-label=\"Sky initials\" data-fh=\"AVT-4.1\">AL</span><figcaption>Sky</figcaption></figure>\n  <figure><span class=\"fh-avatar fh-avatar--generated\" data-tone=\"teal\" role=\"img\" aria-label=\"Teal initials\" data-fh=\"AVT-4.2\">GH</span><figcaption>Teal</figcaption></figure>\n  <figure><span class=\"fh-avatar fh-avatar--generated\" data-tone=\"lime\" role=\"img\" aria-label=\"Lime initials\" data-fh=\"AVT-4.3\">AT</span><figcaption>Lime</figcaption></figure>\n  <figure><span class=\"fh-avatar fh-avatar--generated\" data-tone=\"amber\" role=\"img\" aria-label=\"Amber initials\" data-fh=\"AVT-4.4\">KJ</span><figcaption>Amber</figcaption></figure>\n  <figure><span class=\"fh-avatar fh-avatar--generated\" data-tone=\"orange\" role=\"img\" aria-label=\"Orange initials\" data-fh=\"AVT-4.5\">DR</span><figcaption>Orange</figcaption></figure>\n  <figure><span class=\"fh-avatar fh-avatar--generated\" data-tone=\"rose\" role=\"img\" aria-label=\"Rose initials\" data-fh=\"AVT-4.6\">MH</span><figcaption>Rose</figcaption></figure>\n  <figure><span class=\"fh-avatar fh-avatar--generated\" data-tone=\"fuchsia\" role=\"img\" aria-label=\"Fuchsia initials\" data-fh=\"AVT-4.7\">LT</span><figcaption>Fuchsia</figcaption></figure>\n  <figure><span class=\"fh-avatar fh-avatar--generated\" data-tone=\"violet\" role=\"img\" aria-label=\"Violet initials\" data-fh=\"AVT-4.8\">RP</span><figcaption>Violet</figcaption></figure>\n</div>",
+          "markupFrom": "group",
           "anchor": "avatars",
           "demo": true
         },
         {
           "id": "AVT-5",
           "name": "Groups",
-          "summary": "Overlapping stack: at most three faces, then a counter at the same size and shape. A stack that fans out on hover, a packed cluster, a plain row, and a person with name and role.",
-          "variants": [],
-          "markup": "<div class=\"fh-cluster\" style=\"--fh-gap: var(--fh-space-8) var(--fh-space-10)\">\n  <div class=\"fh-avatars\" role=\"group\" aria-label=\"Team: Ava, Cole, Maya and 7 more\" data-fh=\"AVT-5\">\n    <span class=\"fh-avatar\" data-face data-fh=\"AVT\"><img src=\"img/avatars/ava.webp\" alt=\"Ava\"></span>\n    <span class=\"fh-avatar\" data-face data-fh=\"AVT\"><img src=\"img/avatars/cole.webp\" alt=\"Cole\"></span>\n    <span class=\"fh-avatar\" data-face data-fh=\"AVT\"><img src=\"img/avatars/maya.webp\" alt=\"Maya\"></span>\n    <span class=\"fh-avatar fh-avatars__more\" aria-hidden=\"true\" data-fh=\"AVT\">+7</span>\n  </div>\n  <div class=\"fh-avatars fh-avatars--spread\" data-fh-size=\"lg\" role=\"group\" aria-label=\"On shift: Isla, Mateo, Eleanor and 2 more\" tabindex=\"0\" data-fh=\"AVT-5\">\n    <span class=\"fh-avatar\" data-kind=\"person\" data-face data-fh=\"AVT\"><img src=\"img/avatars/isla.webp\" alt=\"Isla\"></span>\n    <span class=\"fh-avatar\" data-kind=\"person\" data-face data-fh=\"AVT\"><img src=\"img/avatars/mateo.webp\" alt=\"Mateo\"></span>\n    <span class=\"fh-avatar\" data-kind=\"person\" data-face data-fh=\"AVT\"><img src=\"img/avatars/eleanor.webp\" alt=\"Eleanor\"></span>\n    <span class=\"fh-avatar fh-avatars__more\" data-kind=\"person\" aria-hidden=\"true\" data-fh=\"AVT\">+2</span>\n  </div>\n  <div class=\"fh-avatars fh-avatars--grid\" role=\"group\" aria-label=\"Clients\" data-fh=\"AVT-5\">\n    <span class=\"fh-avatar\" data-fh-size=\"sm\" data-face data-fh=\"AVT\"><img src=\"img/avatars/ruth.webp\" alt=\"Ruth\"></span>\n    <span class=\"fh-avatar fh-avatar--generated\" data-fh-size=\"sm\" data-tone=\"teal\" data-fh=\"AVT\">NW</span>\n    <span class=\"fh-avatar\" data-fh-size=\"sm\" data-face data-fh=\"AVT\"><img src=\"img/avatars/ray.webp\" alt=\"Ray\"></span>\n    <span class=\"fh-avatar fh-avatar--generated\" data-fh-size=\"sm\" data-tone=\"amber\" data-fh=\"AVT\">HC</span>\n    <span class=\"fh-avatar\" data-fh-size=\"sm\" data-face data-fh=\"AVT\"><img src=\"img/avatars/maya.webp\" alt=\"Maya\"></span>\n    <span class=\"fh-avatar fh-avatar--generated\" data-fh-size=\"sm\" data-tone=\"violet\" data-fh=\"AVT\">TJ</span>\n  </div>\n  <div class=\"fh-avatars fh-avatars--row\" role=\"group\" aria-label=\"Reviewers\" data-fh=\"AVT-5\">\n    <span class=\"fh-avatar fh-avatar--oval\" data-face data-fh=\"AVT\"><img src=\"img/avatars/cole.webp\" alt=\"Cole\"></span>\n    <span class=\"fh-avatar fh-avatar--oval\" data-face data-fh=\"AVT\"><img src=\"img/avatars/isla.webp\" alt=\"Isla\"></span>\n    <span class=\"fh-avatar fh-avatar--oval\" data-face data-fh=\"AVT\"><img src=\"img/avatars/ava.webp\" alt=\"Ava\"></span>\n  </div>\n  <a class=\"fh-person\" href=\"#avatars\" data-tone=\"sky\" data-fh=\"AVT-5\"><span class=\"fh-avatar\" data-fh-size=\"lg\" data-status=\"online\" data-face data-fh=\"AVT\"><img src=\"img/avatars/reginald.webp\" alt></span><span class=\"fh-person__text\"><b>Reginald</b><span>Head of agent services</span></span></a>\n</div>",
-          "markupFrom": "group",
-          "classes": [
-            "fh-cluster",
-            "fh-avatars",
-            "fh-avatar",
-            "fh-avatars__more",
-            "fh-avatars--spread",
-            "fh-avatars--grid",
-            "fh-avatar--generated",
-            "fh-avatars--row",
-            "fh-avatar--oval",
-            "fh-person",
-            "fh-person__text"
+          "summary": "A stack (at most three faces, then a count at the same size and shape), a stack that fans out on hover, a packed grid, a plain row, and a person with a name. Every group takes the size step from data-fh-size.",
+          "variants": [
+            "AVT-5.1",
+            "AVT-5.2",
+            "AVT-5.3",
+            "AVT-5.4",
+            "AVT-5.5",
+            "AVT-5.6"
           ],
+          "markup": "<div class=\"site-avatar-row\" data-fh-size=\"xl\">\n  <figure><div class=\"fh-avatars\" role=\"group\" aria-label=\"Team: Ava, Cole and Maya\" data-fh=\"AVT-5.1\"><span class=\"fh-avatar\" data-face><img src=\"img/avatars/ava.webp\" alt=\"Ava\"></span><span class=\"fh-avatar\" data-face><img src=\"img/avatars/cole.webp\" alt=\"Cole\"></span><span class=\"fh-avatar\" data-face><img src=\"img/avatars/maya.webp\" alt=\"Maya\"></span></div><figcaption>Stack</figcaption></figure>\n  <figure><div class=\"fh-avatars\" role=\"group\" aria-label=\"Team: Ava, Cole, Maya and 7 more\" data-fh=\"AVT-5.2\"><span class=\"fh-avatar\" data-face><img src=\"img/avatars/ava.webp\" alt=\"Ava\"></span><span class=\"fh-avatar\" data-face><img src=\"img/avatars/cole.webp\" alt=\"Cole\"></span><span class=\"fh-avatar\" data-face><img src=\"img/avatars/maya.webp\" alt=\"Maya\"></span><span class=\"fh-avatar fh-avatars__more\" aria-hidden=\"true\">+7</span></div><figcaption>Stack with count</figcaption></figure>\n  <figure><div class=\"fh-avatars fh-avatars--spread\" role=\"group\" aria-label=\"On shift: Isla, Mateo and Eleanor\" tabindex=\"0\" data-fh=\"AVT-5.3\"><span class=\"fh-avatar\" data-kind=\"person\" data-face><img src=\"img/avatars/isla.webp\" alt=\"Isla\"></span><span class=\"fh-avatar\" data-kind=\"person\" data-face><img src=\"img/avatars/mateo.webp\" alt=\"Mateo\"></span><span class=\"fh-avatar\" data-kind=\"person\" data-face><img src=\"img/avatars/eleanor.webp\" alt=\"Eleanor\"></span></div><figcaption>Spread</figcaption></figure>\n  <figure><div class=\"fh-avatars fh-avatars--grid\" role=\"group\" aria-label=\"Clients\" data-fh=\"AVT-5.4\"><span class=\"fh-avatar\" data-face><img src=\"img/avatars/ruth.webp\" alt=\"Ruth\"></span><span class=\"fh-avatar fh-avatar--generated\" data-tone=\"teal\">NW</span><span class=\"fh-avatar\" data-face><img src=\"img/avatars/ray.webp\" alt=\"Ray\"></span><span class=\"fh-avatar fh-avatar--generated\" data-tone=\"amber\">HC</span><span class=\"fh-avatar\" data-face><img src=\"img/avatars/maya.webp\" alt=\"Maya\"></span><span class=\"fh-avatar fh-avatar--generated\" data-tone=\"violet\">TJ</span></div><figcaption>Grid</figcaption></figure>\n  <figure><div class=\"fh-avatars fh-avatars--row\" role=\"group\" aria-label=\"Reviewers: Cole, Isla and Ava\" data-fh=\"AVT-5.5\"><span class=\"fh-avatar\" data-face><img src=\"img/avatars/cole.webp\" alt=\"Cole\"></span><span class=\"fh-avatar\" data-face><img src=\"img/avatars/isla.webp\" alt=\"Isla\"></span><span class=\"fh-avatar\" data-face><img src=\"img/avatars/ava.webp\" alt=\"Ava\"></span></div><figcaption>Row</figcaption></figure>\n  <figure><a class=\"fh-person\" href=\"#avatars\" data-tone=\"sky\" data-fh=\"AVT-5.6\"><span class=\"fh-avatar\" data-status=\"online\" data-face><img src=\"img/avatars/reginald.webp\" alt></span><span class=\"fh-person__text\"><b>Reginald</b><small>Head of agent services</small></span></a><figcaption>Person</figcaption></figure>\n</div>",
+          "markupFrom": "group",
           "anchor": "avatars",
           "demo": true
         },
         {
           "id": "AVT-6",
           "name": "Kinds",
-          "summary": "The shape says what the avatar stands for: data-kind=\"person\" is a circle; org, agent and record are rounded squares (smaller corners at xs). One hairline on every avatar; in a stack each face cuts a canvas ring out of the one before; dashed is the empty add slot only. Initials are two letters, in the label tier at xs and sm, the meta tier from md up.",
+          "summary": "data-kind sets the shape from what the avatar stands for: a person is a circle; an organisation, an agent and a record are rounded plates, their initials on their tone until a logo arrives. The add slot is the one dashed avatar.",
           "variants": [
             "AVT-6.1",
-            "AVT-6.2"
+            "AVT-6.2",
+            "AVT-6.3",
+            "AVT-6.4",
+            "AVT-6.5",
+            "AVT-6.6"
           ],
-          "markup": "<div class=\"site-demo\" id=\"c-avatar-kinds\">\n          <div class=\"site-demo__head\"><h3>Kinds</h3><p>The shape says what the avatar stands for: <code>data-kind=\"person\"</code> is a circle; <code>org</code>, <code>agent</code> and <code>record</code> are rounded squares (smaller corners at xs). One hairline on every avatar; in a stack each face cuts a canvas ring out of the one before; dashed is the empty add slot only. Initials are two letters, in the label tier at xs and sm, the meta tier from md up.</p></div>\n          <div class=\"site-demo__stage\">\n        <div class=\"fh-split\">\n          <div class=\"site-demo\" data-fh-scheme=\"light\" style=\"background: var(--fh-color-canvas); color: var(--fh-color-text)\">\n            <div class=\"site-demo__head\"><h3>Light</h3><code>xs · sm · md · lg · xl · 2xl · stack · add</code></div>\n            <div class=\"site-demo__stage\" data-demo>\n<div class=\"fh-stack\">\n  <div class=\"fh-cluster\" style=\"--fh-gap: var(--fh-space-4); --fh-align: center\" role=\"group\" aria-label=\"People are circles.\">\n    <code>person</code>\n    <span class=\"fh-avatar\" data-fh-size=\"xs\" data-kind=\"person\" data-face data-fh=\"AVT-6.1\"><img src=\"img/avatars/ava.webp\" alt=\"Ava Mendes\"></span>\n    <span class=\"fh-avatar\" data-fh-size=\"sm\" data-kind=\"person\" data-face data-fh=\"AVT-6.1\"><img src=\"img/avatars/ava.webp\" alt=\"Ava Mendes\"></span>\n    <span class=\"fh-avatar\" data-kind=\"person\" data-face data-fh=\"AVT-6.1\"><img src=\"img/avatars/ava.webp\" alt=\"Ava Mendes\"></span>\n    <span class=\"fh-avatar\" data-fh-size=\"lg\" data-kind=\"person\" data-face data-fh=\"AVT-6.1\"><img src=\"img/avatars/ava.webp\" alt=\"Ava Mendes\"></span>\n    <span class=\"fh-avatar\" data-fh-size=\"xl\" data-kind=\"person\" data-face data-fh=\"AVT-6.1\"><img src=\"img/avatars/ava.webp\" alt=\"Ava Mendes\"></span>\n    <span class=\"fh-avatar fh-avatar--profile\" data-kind=\"person\" data-face data-fh=\"AVT-6.1\"><img src=\"img/avatars/ava.webp\" alt=\"Ava Mendes\"></span>\n    <span class=\"fh-avatars\" role=\"group\" aria-label=\"Mateo Ruiz, Eleanor Park, Ray Okafor and 2 more\" data-fh=\"AVT-6.1\"><span class=\"fh-avatar\" data-kind=\"person\" data-face data-fh=\"AVT\"><img src=\"img/avatars/mateo.webp\" alt=\"Mateo Ruiz\"></span><span class=\"fh-avatar\" data-kind=\"person\" data-face data-fh=\"AVT\"><img src=\"img/avatars/eleanor.webp\" alt=\"Eleanor Park\"></span><span class=\"fh-avatar\" data-kind=\"person\" data-face data-fh=\"AVT\"><img src=\"img/avatars/ray.webp\" alt=\"Ray Okafor\"></span><span class=\"fh-avatar fh-avatars__more\" data-kind=\"person\" aria-hidden=\"true\" data-fh=\"AVT\">+2</span></span>\n    <button class=\"fh-avatar fh-avatar--add\" data-kind=\"person\" type=\"button\" aria-label=\"Add a person\" data-fh=\"AVT-6.1\"><i class=\"fh-icon fh-icon--plus\" aria-hidden=\"true\"></i></button>\n  </div>\n  <div class=\"fh-cluster\" style=\"--fh-gap: var(--fh-space-4); --fh-align: center\" role=\"group\" aria-label=\"Orgs are rounded squares.\">\n    <code>org</code>\n    <span class=\"fh-avatar\" data-fh-size=\"xs\" data-kind=\"org\" role=\"img\" aria-label=\"Northwind Studio\" data-fh=\"AVT-6.1\">NS</span>\n    <span class=\"fh-avatar\" data-fh-size=\"sm\" data-kind=\"org\" role=\"img\" aria-label=\"Northwind Studio\" data-fh=\"AVT-6.1\">NS</span>\n    <span class=\"fh-avatar\" data-kind=\"org\" role=\"img\" aria-label=\"Northwind Studio\" data-fh=\"AVT-6.1\">NS</span>\n    <span class=\"fh-avatar\" data-fh-size=\"lg\" data-kind=\"org\" role=\"img\" aria-label=\"Northwind Studio\" data-fh=\"AVT-6.1\">NS</span>\n    <span class=\"fh-avatar\" data-fh-size=\"xl\" data-kind=\"org\" role=\"img\" aria-label=\"Northwind Studio\" data-fh=\"AVT-6.1\">NS</span>\n    <span class=\"fh-avatar fh-avatar--profile\" data-kind=\"org\" role=\"img\" aria-label=\"Northwind Studio\" data-fh=\"AVT-6.1\">NS</span>\n    <span class=\"fh-avatars\" role=\"group\" aria-label=\"Northwind Studio, Halcyon Health, Juniper Labs and 2 more\" data-fh=\"AVT-6.1\"><span class=\"fh-avatar\" data-kind=\"org\" role=\"img\" aria-label=\"Northwind Studio\" data-fh=\"AVT\">NS</span><span class=\"fh-avatar\" data-kind=\"org\" role=\"img\" aria-label=\"Halcyon Health\" data-fh=\"AVT\">HH</span><span class=\"fh-avatar\" data-kind=\"org\" role=\"img\" aria-label=\"Juniper Labs\" data-fh=\"AVT\">JL</span><span class=\"fh-avatar fh-avatars__more\" data-kind=\"org\" aria-hidden=\"true\" data-fh=\"AVT\">+2</span></span>\n    <button class=\"fh-avatar fh-avatar--add\" data-kind=\"org\" type=\"button\" aria-label=\"Add an org\" data-fh=\"AVT-6.1\"><i class=\"fh-icon fh-icon--plus\" aria-hidden=\"true\"></i></button>\n  </div>\n  <div class=\"fh-cluster\" style=\"--fh-gap: var(--fh-space-4); --fh-align: center\" role=\"group\" aria-label=\"Agents are rounded squares.\">\n    <code>agent</code>\n    <span class=\"fh-avatar\" data-fh-size=\"xs\" data-kind=\"agent\" data-face data-fh=\"AVT-6.1\"><img src=\"img/avatars/reginald.webp\" alt=\"Reginald, support agent\"></span>\n    <span class=\"fh-avatar\" data-fh-size=\"sm\" data-kind=\"agent\" data-face data-fh=\"AVT-6.1\"><img src=\"img/avatars/reginald.webp\" alt=\"Reginald, support agent\"></span>\n    <span class=\"fh-avatar\" data-kind=\"agent\" data-face data-fh=\"AVT-6.1\"><img src=\"img/avatars/reginald.webp\" alt=\"Reginald, support agent\"></span>\n    <span class=\"fh-avatar\" data-fh-size=\"lg\" data-kind=\"agent\" data-face data-fh=\"AVT-6.1\"><img src=\"img/avatars/reginald.webp\" alt=\"Reginald, support agent\"></span>\n    <span class=\"fh-avatar\" data-fh-size=\"xl\" data-kind=\"agent\" data-face data-fh=\"AVT-6.1\"><img src=\"img/avatars/reginald.webp\" alt=\"Reginald, support agent\"></span>\n    <span class=\"fh-avatar fh-avatar--profile\" data-kind=\"agent\" data-face data-fh=\"AVT-6.1\"><img src=\"img/avatars/reginald.webp\" alt=\"Reginald, support agent\"></span>\n    <span class=\"fh-avatars\" role=\"group\" aria-label=\"Reginald, Scout, Ledger and 2 more\" data-fh=\"AVT-6.1\"><span class=\"fh-avatar\" data-kind=\"agent\" data-face data-fh=\"AVT\"><img src=\"img/avatars/reginald.webp\" alt=\"Reginald\"></span><span class=\"fh-avatar\" data-kind=\"agent\" role=\"img\" aria-label=\"Scout\" data-fh=\"AVT\">SC</span><span class=\"fh-avatar\" data-kind=\"agent\" role=\"img\" aria-label=\"Ledger\" data-fh=\"AVT\">LD</span><span class=\"fh-avatar fh-avatars__more\" data-kind=\"agent\" aria-hidden=\"true\" data-fh=\"AVT\">+2</span></span>\n    <button class=\"fh-avatar fh-avatar--add\" data-kind=\"agent\" type=\"button\" aria-label=\"Add an agent\" data-fh=\"AVT-6.1\"><i class=\"fh-icon fh-icon--plus\" aria-hidden=\"true\"></i></button>\n  </div>\n  <div class=\"fh-cluster\" style=\"--fh-gap: var(--fh-space-4); --fh-align: center\" role=\"group\" aria-label=\"Records are rounded squares.\">\n    <code>record</code>\n    <span class=\"fh-avatar\" data-fh-size=\"xs\" data-kind=\"record\" role=\"img\" aria-label=\"Goal GL-014\" data-fh=\"AVT-6.1\">GL</span>\n    <span class=\"fh-avatar\" data-fh-size=\"sm\" data-kind=\"record\" role=\"img\" aria-label=\"Goal GL-014\" data-fh=\"AVT-6.1\">GL</span>\n    <span class=\"fh-avatar\" data-kind=\"record\" role=\"img\" aria-label=\"Goal GL-014\" data-fh=\"AVT-6.1\">GL</span>\n    <span class=\"fh-avatar\" data-fh-size=\"lg\" data-kind=\"record\" role=\"img\" aria-label=\"Goal GL-014\" data-fh=\"AVT-6.1\">GL</span>\n    <span class=\"fh-avatar\" data-fh-size=\"xl\" data-kind=\"record\" role=\"img\" aria-label=\"Goal GL-014\" data-fh=\"AVT-6.1\">GL</span>\n    <span class=\"fh-avatar fh-avatar--profile\" data-kind=\"record\" role=\"img\" aria-label=\"Goal GL-014\" data-fh=\"AVT-6.1\">GL</span>\n    <span class=\"fh-avatars\" role=\"group\" aria-label=\"Goal GL-014, Goal GL-015, Goal GL-016 and 1 more\" data-fh=\"AVT-6.1\"><span class=\"fh-avatar\" data-kind=\"record\" role=\"img\" aria-label=\"Goal GL-014\" data-fh=\"AVT\">GL</span><span class=\"fh-avatar\" data-kind=\"record\" role=\"img\" aria-label=\"Goal GL-015\" data-fh=\"AVT\">GL</span><span class=\"fh-avatar\" data-kind=\"record\" role=\"img\" aria-label=\"Goal GL-016\" data-fh=\"AVT\">GL</span><span class=\"fh-avatar fh-avatars__more\" data-kind=\"record\" aria-hidden=\"true\" data-fh=\"AVT\">+1</span></span>\n    <button class=\"fh-avatar fh-avatar--add\" data-kind=\"record\" type=\"button\" aria-label=\"Add a record\" data-fh=\"AVT-6.1\"><i class=\"fh-icon fh-icon--plus\" aria-hidden=\"true\"></i></button>\n  </div>\n</div>\n            </div>\n          </div>\n          <div class=\"site-demo\" data-fh-scheme=\"dark\" style=\"background: var(--fh-color-canvas); color: var(--fh-color-text)\">\n            <div class=\"site-demo__head\"><h3>Dark</h3><code>xs · sm · md · lg · xl · 2xl · stack · add</code></div>\n            <div class=\"site-demo__stage\" data-demo>\n<div class=\"fh-stack\">\n  <div class=\"fh-cluster\" style=\"--fh-gap: var(--fh-space-4); --fh-align: center\" role=\"group\" aria-label=\"People are circles.\">\n    <code>person</code>\n    <span class=\"fh-avatar\" data-fh-size=\"xs\" data-kind=\"person\" data-face data-fh=\"AVT-6.2\"><img src=\"img/avatars/ava.webp\" alt=\"Ava Mendes\"></span>\n    <span class=\"fh-avatar\" data-fh-size=\"sm\" data-kind=\"person\" data-face data-fh=\"AVT-6.2\"><img src=\"img/avatars/ava.webp\" alt=\"Ava Mendes\"></span>\n    <span class=\"fh-avatar\" data-kind=\"person\" data-face data-fh=\"AVT-6.2\"><img src=\"img/avatars/ava.webp\" alt=\"Ava Mendes\"></span>\n    <span class=\"fh-avatar\" data-fh-size=\"lg\" data-kind=\"person\" data-face data-fh=\"AVT-6.2\"><img src=\"img/avatars/ava.webp\" alt=\"Ava Mendes\"></span>\n    <span class=\"fh-avatar\" data-fh-size=\"xl\" data-kind=\"person\" data-face data-fh=\"AVT-6.2\"><img src=\"img/avatars/ava.webp\" alt=\"Ava Mendes\"></span>\n    <span class=\"fh-avatar fh-avatar--profile\" data-kind=\"person\" data-face data-fh=\"AVT-6.2\"><img src=\"img/avatars/ava.webp\" alt=\"Ava Mendes\"></span>\n    <span class=\"fh-avatars\" role=\"group\" aria-label=\"Mateo Ruiz, Eleanor Park, Ray Okafor and 2 more\" data-fh=\"AVT-6.2\"><span class=\"fh-avatar\" data-kind=\"person\" data-face data-fh=\"AVT\"><img src=\"img/avatars/mateo.webp\" alt=\"Mateo Ruiz\"></span><span class=\"fh-avatar\" data-kind=\"person\" data-face data-fh=\"AVT\"><img src=\"img/avatars/eleanor.webp\" alt=\"Eleanor Park\"></span><span class=\"fh-avatar\" data-kind=\"person\" data-face data-fh=\"AVT\"><img src=\"img/avatars/ray.webp\" alt=\"Ray Okafor\"></span><span class=\"fh-avatar fh-avatars__more\" data-kind=\"person\" aria-hidden=\"true\" data-fh=\"AVT\">+2</span></span>\n    <button class=\"fh-avatar fh-avatar--add\" data-kind=\"person\" type=\"button\" aria-label=\"Add a person\" data-fh=\"AVT-6.2\"><i class=\"fh-icon fh-icon--plus\" aria-hidden=\"true\"></i></button>\n  </div>\n  <div class=\"fh-cluster\" style=\"--fh-gap: var(--fh-space-4); --fh-align: center\" role=\"group\" aria-label=\"Orgs are rounded squares.\">\n    <code>org</code>\n    <span class=\"fh-avatar\" data-fh-size=\"xs\" data-kind=\"org\" role=\"img\" aria-label=\"Northwind Studio\" data-fh=\"AVT-6.2\">NS</span>\n    <span class=\"fh-avatar\" data-fh-size=\"sm\" data-kind=\"org\" role=\"img\" aria-label=\"Northwind Studio\" data-fh=\"AVT-6.2\">NS</span>\n    <span class=\"fh-avatar\" data-kind=\"org\" role=\"img\" aria-label=\"Northwind Studio\" data-fh=\"AVT-6.2\">NS</span>\n    <span class=\"fh-avatar\" data-fh-size=\"lg\" data-kind=\"org\" role=\"img\" aria-label=\"Northwind Studio\" data-fh=\"AVT-6.2\">NS</span>\n    <span class=\"fh-avatar\" data-fh-size=\"xl\" data-kind=\"org\" role=\"img\" aria-label=\"Northwind Studio\" data-fh=\"AVT-6.2\">NS</span>\n    <span class=\"fh-avatar fh-avatar--profile\" data-kind=\"org\" role=\"img\" aria-label=\"Northwind Studio\" data-fh=\"AVT-6.2\">NS</span>\n    <span class=\"fh-avatars\" role=\"group\" aria-label=\"Northwind Studio, Halcyon Health, Juniper Labs and 2 more\" data-fh=\"AVT-6.2\"><span class=\"fh-avatar\" data-kind=\"org\" role=\"img\" aria-label=\"Northwind Studio\" data-fh=\"AVT\">NS</span><span class=\"fh-avatar\" data-kind=\"org\" role=\"img\" aria-label=\"Halcyon Health\" data-fh=\"AVT\">HH</span><span class=\"fh-avatar\" data-kind=\"org\" role=\"img\" aria-label=\"Juniper Labs\" data-fh=\"AVT\">JL</span><span class=\"fh-avatar fh-avatars__more\" data-kind=\"org\" aria-hidden=\"true\" data-fh=\"AVT\">+2</span></span>\n    <button class=\"fh-avatar fh-avatar--add\" data-kind=\"org\" type=\"button\" aria-label=\"Add an org\" data-fh=\"AVT-6.2\"><i class=\"fh-icon fh-icon--plus\" aria-hidden=\"true\"></i></button>\n  </div>\n  <div class=\"fh-cluster\" style=\"--fh-gap: var(--fh-space-4); --fh-align: center\" role=\"group\" aria-label=\"Agents are rounded squares.\">\n    <code>agent</code>\n    <span class=\"fh-avatar\" data-fh-size=\"xs\" data-kind=\"agent\" data-face data-fh=\"AVT-6.2\"><img src=\"img/avatars/reginald.webp\" alt=\"Reginald, support agent\"></span>\n    <span class=\"fh-avatar\" data-fh-size=\"sm\" data-kind=\"agent\" data-face data-fh=\"AVT-6.2\"><img src=\"img/avatars/reginald.webp\" alt=\"Reginald, support agent\"></span>\n    <span class=\"fh-avatar\" data-kind=\"agent\" data-face data-fh=\"AVT-6.2\"><img src=\"img/avatars/reginald.webp\" alt=\"Reginald, support agent\"></span>\n    <span class=\"fh-avatar\" data-fh-size=\"lg\" data-kind=\"agent\" data-face data-fh=\"AVT-6.2\"><img src=\"img/avatars/reginald.webp\" alt=\"Reginald, support agent\"></span>\n    <span class=\"fh-avatar\" data-fh-size=\"xl\" data-kind=\"agent\" data-face data-fh=\"AVT-6.2\"><img src=\"img/avatars/reginald.webp\" alt=\"Reginald, support agent\"></span>\n    <span class=\"fh-avatar fh-avatar--profile\" data-kind=\"agent\" data-face data-fh=\"AVT-6.2\"><img src=\"img/avatars/reginald.webp\" alt=\"Reginald, support agent\"></span>\n    <span class=\"fh-avatars\" role=\"group\" aria-label=\"Reginald, Scout, Ledger and 2 more\" data-fh=\"AVT-6.2\"><span class=\"fh-avatar\" data-kind=\"agent\" data-face data-fh=\"AVT\"><img src=\"img/avatars/reginald.webp\" alt=\"Reginald\"></span><span class=\"fh-avatar\" data-kind=\"agent\" role=\"img\" aria-label=\"Scout\" data-fh=\"AVT\">SC</span><span class=\"fh-avatar\" data-kind=\"agent\" role=\"img\" aria-label=\"Ledger\" data-fh=\"AVT\">LD</span><span class=\"fh-avatar fh-avatars__more\" data-kind=\"agent\" aria-hidden=\"true\" data-fh=\"AVT\">+2</span></span>\n    <button class=\"fh-avatar fh-avatar--add\" data-kind=\"agent\" type=\"button\" aria-label=\"Add an agent\" data-fh=\"AVT-6.2\"><i class=\"fh-icon fh-icon--plus\" aria-hidden=\"true\"></i></button>\n  </div>\n  <div class=\"fh-cluster\" style=\"--fh-gap: var(--fh-space-4); --fh-align: center\" role=\"group\" aria-label=\"Records are rounded squares.\">\n    <code>record</code>\n    <span class=\"fh-avatar\" data-fh-size=\"xs\" data-kind=\"record\" role=\"img\" aria-label=\"Goal GL-014\" data-fh=\"AVT-6.2\">GL</span>\n    <span class=\"fh-avatar\" data-fh-size=\"sm\" data-kind=\"record\" role=\"img\" aria-label=\"Goal GL-014\" data-fh=\"AVT-6.2\">GL</span>\n    <span class=\"fh-avatar\" data-kind=\"record\" role=\"img\" aria-label=\"Goal GL-014\" data-fh=\"AVT-6.2\">GL</span>\n    <span class=\"fh-avatar\" data-fh-size=\"lg\" data-kind=\"record\" role=\"img\" aria-label=\"Goal GL-014\" data-fh=\"AVT-6.2\">GL</span>\n    <span class=\"fh-avatar\" data-fh-size=\"xl\" data-kind=\"record\" role=\"img\" aria-label=\"Goal GL-014\" data-fh=\"AVT-6.2\">GL</span>\n    <span class=\"fh-avatar fh-avatar--profile\" data-kind=\"record\" role=\"img\" aria-label=\"Goal GL-014\" data-fh=\"AVT-6.2\">GL</span>\n    <span class=\"fh-avatars\" role=\"group\" aria-label=\"Goal GL-014, Goal GL-015, Goal GL-016 and 1 more\" data-fh=\"AVT-6.2\"><span class=\"fh-avatar\" data-kind=\"record\" role=\"img\" aria-label=\"Goal GL-014\" data-fh=\"AVT\">GL</span><span class=\"fh-avatar\" data-kind=\"record\" role=\"img\" aria-label=\"Goal GL-015\" data-fh=\"AVT\">GL</span><span class=\"fh-avatar\" data-kind=\"record\" role=\"img\" aria-label=\"Goal GL-016\" data-fh=\"AVT\">GL</span><span class=\"fh-avatar fh-avatars__more\" data-kind=\"record\" aria-hidden=\"true\" data-fh=\"AVT\">+1</span></span>\n    <button class=\"fh-avatar fh-avatar--add\" data-kind=\"record\" type=\"button\" aria-label=\"Add a record\" data-fh=\"AVT-6.2\"><i class=\"fh-icon fh-icon--plus\" aria-hidden=\"true\"></i></button>\n  </div>\n</div>\n            </div>\n          </div>\n        </div>\n          </div>\n        </div>",
+          "markup": "<div class=\"site-avatar-row\" data-fh-size=\"xl\">\n  <figure><span class=\"fh-avatar\" data-kind=\"person\" data-face data-fh=\"AVT-6.1\"><img src=\"img/avatars/ava.webp\" alt=\"Ava Mendes\"></span><figcaption>Person, photo</figcaption></figure>\n  <figure><span class=\"fh-avatar\" data-kind=\"person\" role=\"img\" aria-label=\"Ava Mendes\" data-fh=\"AVT-6.2\">AM</span><figcaption>Person, initials</figcaption></figure>\n  <figure><span class=\"fh-avatar\" data-kind=\"org\" data-tone=\"sky\" role=\"img\" aria-label=\"Northwind Systems\" data-fh=\"AVT-6.3\">NS</span><figcaption>Organisation</figcaption></figure>\n  <figure><span class=\"fh-avatar\" data-kind=\"agent\" data-tone=\"violet\" role=\"img\" aria-label=\"Support agent\" data-fh=\"AVT-6.4\">SA</span><figcaption>Agent</figcaption></figure>\n  <figure><span class=\"fh-avatar\" data-kind=\"record\" data-tone=\"amber\" role=\"img\" aria-label=\"Glacier lodge\" data-fh=\"AVT-6.5\">GL</span><figcaption>Record</figcaption></figure>\n  <figure><button class=\"fh-avatar fh-avatar--add\" type=\"button\" aria-label=\"Add a person\" data-fh=\"AVT-6.6\"><i class=\"fh-icon fh-icon--plus\" aria-hidden=\"true\"></i></button><figcaption>Add slot</figcaption></figure>\n</div>",
           "markupFrom": "group",
           "anchor": "c-avatar-kinds",
           "demo": true
@@ -8509,13 +8963,12 @@
         {
           "id": "AVT-1.1",
           "group": "AVT-1",
-          "name": "Rounded rect",
+          "name": "Rounded",
           "classes": [
-            "fh-avatar",
-            "fh-avatar--profile"
+            "fh-avatar"
           ],
           "config": {},
-          "markup": "<figure><span class=\"fh-avatar fh-avatar--profile\" data-face data-fh=\"AVT-1.1\"><img src=\"img/avatars/ava.webp\" alt=\"Ava\"></span><figcaption>Rounded rect</figcaption></figure>",
+          "markup": "<figure><span class=\"fh-avatar\" data-face data-fh=\"AVT-1.1\"><img src=\"img/avatars/ava.webp\" alt=\"Ava\"></span><figcaption>Rounded</figcaption></figure>",
           "tier": "free"
         },
         {
@@ -8524,11 +8977,10 @@
           "name": "Circle",
           "classes": [
             "fh-avatar",
-            "fh-avatar--profile",
             "fh-avatar--circle"
           ],
           "config": {},
-          "markup": "<figure><span class=\"fh-avatar fh-avatar--profile fh-avatar--circle\" data-face data-fh=\"AVT-1.2\"><img src=\"img/avatars/mateo.webp\" alt=\"Mateo\"></span><figcaption>Circle</figcaption></figure>",
+          "markup": "<figure><span class=\"fh-avatar fh-avatar--circle\" data-face data-fh=\"AVT-1.2\"><img src=\"img/avatars/mateo.webp\" alt=\"Mateo\"></span><figcaption>Circle</figcaption></figure>",
           "tier": "free"
         },
         {
@@ -8537,11 +8989,10 @@
           "name": "Oval",
           "classes": [
             "fh-avatar",
-            "fh-avatar--profile",
             "fh-avatar--oval"
           ],
           "config": {},
-          "markup": "<figure><span class=\"fh-avatar fh-avatar--profile fh-avatar--oval\" data-face data-fh=\"AVT-1.3\"><img src=\"img/avatars/eleanor.webp\" alt=\"Eleanor\"></span><figcaption>Oval</figcaption></figure>",
+          "markup": "<figure><span class=\"fh-avatar fh-avatar--oval\" data-face data-fh=\"AVT-1.3\"><img src=\"img/avatars/eleanor.webp\" alt=\"Eleanor\"></span><figcaption>Oval</figcaption></figure>",
           "tier": "free"
         },
         {
@@ -8550,11 +9001,10 @@
           "name": "Squircle",
           "classes": [
             "fh-avatar",
-            "fh-avatar--profile",
             "fh-avatar--squircle"
           ],
           "config": {},
-          "markup": "<figure><span class=\"fh-avatar fh-avatar--profile fh-avatar--squircle\" data-face data-fh=\"AVT-1.4\"><img src=\"img/avatars/ray.webp\" alt=\"Ray\"></span><figcaption>Squircle</figcaption></figure>",
+          "markup": "<figure><span class=\"fh-avatar fh-avatar--squircle\" data-face data-fh=\"AVT-1.4\"><img src=\"img/avatars/ray.webp\" alt=\"Ray\"></span><figcaption>Squircle</figcaption></figure>",
           "tier": "free"
         },
         {
@@ -8563,11 +9013,65 @@
           "name": "Square",
           "classes": [
             "fh-avatar",
-            "fh-avatar--profile",
             "fh-avatar--square"
           ],
           "config": {},
-          "markup": "<figure><span class=\"fh-avatar fh-avatar--profile fh-avatar--square\" data-face data-fh=\"AVT-1.5\"><img src=\"img/avatars/isla.webp\" alt=\"Isla\"></span><figcaption>Square</figcaption></figure>",
+          "markup": "<figure><span class=\"fh-avatar fh-avatar--square\" data-face data-fh=\"AVT-1.5\"><img src=\"img/avatars/isla.webp\" alt=\"Isla\"></span><figcaption>Square</figcaption></figure>",
+          "tier": "free"
+        },
+        {
+          "id": "AVT-2.1",
+          "group": "AVT-2",
+          "name": "Online",
+          "classes": [
+            "fh-avatar"
+          ],
+          "config": {},
+          "markup": "<figure><span class=\"fh-avatar\" data-status=\"online\" data-face data-fh=\"AVT-2.1\"><img src=\"img/avatars/maya.webp\" alt=\"Maya\"></span><figcaption>Online</figcaption></figure>",
+          "tier": "free"
+        },
+        {
+          "id": "AVT-2.2",
+          "group": "AVT-2",
+          "name": "Away",
+          "classes": [
+            "fh-avatar"
+          ],
+          "config": {},
+          "markup": "<figure><span class=\"fh-avatar\" data-status=\"away\" data-face data-fh=\"AVT-2.2\"><img src=\"img/avatars/cole.webp\" alt=\"Cole\"></span><figcaption>Away</figcaption></figure>",
+          "tier": "free"
+        },
+        {
+          "id": "AVT-2.3",
+          "group": "AVT-2",
+          "name": "Busy",
+          "classes": [
+            "fh-avatar"
+          ],
+          "config": {},
+          "markup": "<figure><span class=\"fh-avatar\" data-status=\"busy\" data-face data-fh=\"AVT-2.3\"><img src=\"img/avatars/ruth.webp\" alt=\"Ruth\"></span><figcaption>Busy</figcaption></figure>",
+          "tier": "free"
+        },
+        {
+          "id": "AVT-2.4",
+          "group": "AVT-2",
+          "name": "Offline",
+          "classes": [
+            "fh-avatar"
+          ],
+          "config": {},
+          "markup": "<figure><span class=\"fh-avatar\" data-status=\"offline\" data-face data-fh=\"AVT-2.4\"><img src=\"img/avatars/reginald.webp\" alt=\"Reginald\"></span><figcaption>Offline</figcaption></figure>",
+          "tier": "free"
+        },
+        {
+          "id": "AVT-2.5",
+          "group": "AVT-2",
+          "name": "No status",
+          "classes": [
+            "fh-avatar"
+          ],
+          "config": {},
+          "markup": "<figure><span class=\"fh-avatar\" data-face data-fh=\"AVT-2.5\"><img src=\"img/avatars/sam.webp\" alt=\"Sam\"></span><figcaption>No status</figcaption></figure>",
           "tier": "free"
         },
         {
@@ -8578,7 +9082,7 @@
             "fh-avatar"
           ],
           "config": {},
-          "markup": "<figure><span class=\"fh-avatar\" data-fh-size=\"xl\" data-face data-fh=\"AVT-3.1\"><img src=\"img/avatars/isla.webp\" alt=\"Isla\"></span><figcaption>Etched</figcaption></figure>",
+          "markup": "<figure><span class=\"fh-avatar\" data-face data-fh=\"AVT-3.1\"><img src=\"img/avatars/isla.webp\" alt=\"Isla\"></span><figcaption>Etched</figcaption></figure>",
           "tier": "free"
         },
         {
@@ -8590,7 +9094,7 @@
             "fh-avatar--solid"
           ],
           "config": {},
-          "markup": "<figure><span class=\"fh-avatar fh-avatar--solid\" data-fh-size=\"xl\" data-face data-fh=\"AVT-3.2\"><img src=\"img/avatars/mateo.webp\" alt=\"Mateo\"></span><figcaption>Solid</figcaption></figure>",
+          "markup": "<figure><span class=\"fh-avatar fh-avatar--solid\" data-face data-fh=\"AVT-3.2\"><img src=\"img/avatars/mateo.webp\" alt=\"Mateo\"></span><figcaption>Solid</figcaption></figure>",
           "tier": "free"
         },
         {
@@ -8602,43 +9106,249 @@
             "fh-avatar--plain"
           ],
           "config": {},
-          "markup": "<figure><span class=\"fh-avatar fh-avatar--plain\" data-fh-size=\"xl\" data-face data-fh=\"AVT-3.3\"><img src=\"img/avatars/ava.webp\" alt=\"Ava\"></span><figcaption>No line</figcaption></figure>",
+          "markup": "<figure><span class=\"fh-avatar fh-avatar--plain\" data-face data-fh=\"AVT-3.3\"><img src=\"img/avatars/ava.webp\" alt=\"Ava\"></span><figcaption>No line</figcaption></figure>",
+          "tier": "free"
+        },
+        {
+          "id": "AVT-4.1",
+          "group": "AVT-4",
+          "name": "Sky",
+          "classes": [
+            "fh-avatar",
+            "fh-avatar--generated"
+          ],
+          "config": {},
+          "markup": "<figure><span class=\"fh-avatar fh-avatar--generated\" data-tone=\"sky\" role=\"img\" aria-label=\"Sky initials\" data-fh=\"AVT-4.1\">AL</span><figcaption>Sky</figcaption></figure>",
+          "tier": "free"
+        },
+        {
+          "id": "AVT-4.2",
+          "group": "AVT-4",
+          "name": "Teal",
+          "classes": [
+            "fh-avatar",
+            "fh-avatar--generated"
+          ],
+          "config": {},
+          "markup": "<figure><span class=\"fh-avatar fh-avatar--generated\" data-tone=\"teal\" role=\"img\" aria-label=\"Teal initials\" data-fh=\"AVT-4.2\">GH</span><figcaption>Teal</figcaption></figure>",
+          "tier": "free"
+        },
+        {
+          "id": "AVT-4.3",
+          "group": "AVT-4",
+          "name": "Lime",
+          "classes": [
+            "fh-avatar",
+            "fh-avatar--generated"
+          ],
+          "config": {},
+          "markup": "<figure><span class=\"fh-avatar fh-avatar--generated\" data-tone=\"lime\" role=\"img\" aria-label=\"Lime initials\" data-fh=\"AVT-4.3\">AT</span><figcaption>Lime</figcaption></figure>",
+          "tier": "free"
+        },
+        {
+          "id": "AVT-4.4",
+          "group": "AVT-4",
+          "name": "Amber",
+          "classes": [
+            "fh-avatar",
+            "fh-avatar--generated"
+          ],
+          "config": {},
+          "markup": "<figure><span class=\"fh-avatar fh-avatar--generated\" data-tone=\"amber\" role=\"img\" aria-label=\"Amber initials\" data-fh=\"AVT-4.4\">KJ</span><figcaption>Amber</figcaption></figure>",
+          "tier": "free"
+        },
+        {
+          "id": "AVT-4.5",
+          "group": "AVT-4",
+          "name": "Orange",
+          "classes": [
+            "fh-avatar",
+            "fh-avatar--generated"
+          ],
+          "config": {},
+          "markup": "<figure><span class=\"fh-avatar fh-avatar--generated\" data-tone=\"orange\" role=\"img\" aria-label=\"Orange initials\" data-fh=\"AVT-4.5\">DR</span><figcaption>Orange</figcaption></figure>",
+          "tier": "free"
+        },
+        {
+          "id": "AVT-4.6",
+          "group": "AVT-4",
+          "name": "Rose",
+          "classes": [
+            "fh-avatar",
+            "fh-avatar--generated"
+          ],
+          "config": {},
+          "markup": "<figure><span class=\"fh-avatar fh-avatar--generated\" data-tone=\"rose\" role=\"img\" aria-label=\"Rose initials\" data-fh=\"AVT-4.6\">MH</span><figcaption>Rose</figcaption></figure>",
+          "tier": "free"
+        },
+        {
+          "id": "AVT-4.7",
+          "group": "AVT-4",
+          "name": "Fuchsia",
+          "classes": [
+            "fh-avatar",
+            "fh-avatar--generated"
+          ],
+          "config": {},
+          "markup": "<figure><span class=\"fh-avatar fh-avatar--generated\" data-tone=\"fuchsia\" role=\"img\" aria-label=\"Fuchsia initials\" data-fh=\"AVT-4.7\">LT</span><figcaption>Fuchsia</figcaption></figure>",
+          "tier": "free"
+        },
+        {
+          "id": "AVT-4.8",
+          "group": "AVT-4",
+          "name": "Violet",
+          "classes": [
+            "fh-avatar",
+            "fh-avatar--generated"
+          ],
+          "config": {},
+          "markup": "<figure><span class=\"fh-avatar fh-avatar--generated\" data-tone=\"violet\" role=\"img\" aria-label=\"Violet initials\" data-fh=\"AVT-4.8\">RP</span><figcaption>Violet</figcaption></figure>",
+          "tier": "free"
+        },
+        {
+          "id": "AVT-5.1",
+          "group": "AVT-5",
+          "name": "Stack",
+          "classes": [
+            "fh-avatars",
+            "fh-avatar"
+          ],
+          "config": {},
+          "markup": "<figure><div class=\"fh-avatars\" role=\"group\" aria-label=\"Team: Ava, Cole and Maya\" data-fh=\"AVT-5.1\"><span class=\"fh-avatar\" data-face><img src=\"img/avatars/ava.webp\" alt=\"Ava\"></span><span class=\"fh-avatar\" data-face><img src=\"img/avatars/cole.webp\" alt=\"Cole\"></span><span class=\"fh-avatar\" data-face><img src=\"img/avatars/maya.webp\" alt=\"Maya\"></span></div><figcaption>Stack</figcaption></figure>",
+          "tier": "free"
+        },
+        {
+          "id": "AVT-5.2",
+          "group": "AVT-5",
+          "name": "Stack with count",
+          "classes": [
+            "fh-avatars",
+            "fh-avatar",
+            "fh-avatars__more"
+          ],
+          "config": {},
+          "markup": "<figure><div class=\"fh-avatars\" role=\"group\" aria-label=\"Team: Ava, Cole, Maya and 7 more\" data-fh=\"AVT-5.2\"><span class=\"fh-avatar\" data-face><img src=\"img/avatars/ava.webp\" alt=\"Ava\"></span><span class=\"fh-avatar\" data-face><img src=\"img/avatars/cole.webp\" alt=\"Cole\"></span><span class=\"fh-avatar\" data-face><img src=\"img/avatars/maya.webp\" alt=\"Maya\"></span><span class=\"fh-avatar fh-avatars__more\" aria-hidden=\"true\">+7</span></div><figcaption>Stack with count</figcaption></figure>",
+          "tier": "free"
+        },
+        {
+          "id": "AVT-5.3",
+          "group": "AVT-5",
+          "name": "Spread",
+          "classes": [
+            "fh-avatars",
+            "fh-avatars--spread",
+            "fh-avatar"
+          ],
+          "config": {},
+          "markup": "<figure><div class=\"fh-avatars fh-avatars--spread\" role=\"group\" aria-label=\"On shift: Isla, Mateo and Eleanor\" tabindex=\"0\" data-fh=\"AVT-5.3\"><span class=\"fh-avatar\" data-kind=\"person\" data-face><img src=\"img/avatars/isla.webp\" alt=\"Isla\"></span><span class=\"fh-avatar\" data-kind=\"person\" data-face><img src=\"img/avatars/mateo.webp\" alt=\"Mateo\"></span><span class=\"fh-avatar\" data-kind=\"person\" data-face><img src=\"img/avatars/eleanor.webp\" alt=\"Eleanor\"></span></div><figcaption>Spread</figcaption></figure>",
+          "tier": "free"
+        },
+        {
+          "id": "AVT-5.4",
+          "group": "AVT-5",
+          "name": "Grid",
+          "classes": [
+            "fh-avatars",
+            "fh-avatars--grid",
+            "fh-avatar",
+            "fh-avatar--generated"
+          ],
+          "config": {},
+          "markup": "<figure><div class=\"fh-avatars fh-avatars--grid\" role=\"group\" aria-label=\"Clients\" data-fh=\"AVT-5.4\"><span class=\"fh-avatar\" data-face><img src=\"img/avatars/ruth.webp\" alt=\"Ruth\"></span><span class=\"fh-avatar fh-avatar--generated\" data-tone=\"teal\">NW</span><span class=\"fh-avatar\" data-face><img src=\"img/avatars/ray.webp\" alt=\"Ray\"></span><span class=\"fh-avatar fh-avatar--generated\" data-tone=\"amber\">HC</span><span class=\"fh-avatar\" data-face><img src=\"img/avatars/maya.webp\" alt=\"Maya\"></span><span class=\"fh-avatar fh-avatar--generated\" data-tone=\"violet\">TJ</span></div><figcaption>Grid</figcaption></figure>",
+          "tier": "free"
+        },
+        {
+          "id": "AVT-5.5",
+          "group": "AVT-5",
+          "name": "Row",
+          "classes": [
+            "fh-avatars",
+            "fh-avatars--row",
+            "fh-avatar"
+          ],
+          "config": {},
+          "markup": "<figure><div class=\"fh-avatars fh-avatars--row\" role=\"group\" aria-label=\"Reviewers: Cole, Isla and Ava\" data-fh=\"AVT-5.5\"><span class=\"fh-avatar\" data-face><img src=\"img/avatars/cole.webp\" alt=\"Cole\"></span><span class=\"fh-avatar\" data-face><img src=\"img/avatars/isla.webp\" alt=\"Isla\"></span><span class=\"fh-avatar\" data-face><img src=\"img/avatars/ava.webp\" alt=\"Ava\"></span></div><figcaption>Row</figcaption></figure>",
+          "tier": "free"
+        },
+        {
+          "id": "AVT-5.6",
+          "group": "AVT-5",
+          "name": "Person",
+          "classes": [
+            "fh-person",
+            "fh-avatar",
+            "fh-person__text"
+          ],
+          "config": {},
+          "markup": "<figure><a class=\"fh-person\" href=\"#avatars\" data-tone=\"sky\" data-fh=\"AVT-5.6\"><span class=\"fh-avatar\" data-status=\"online\" data-face><img src=\"img/avatars/reginald.webp\" alt></span><span class=\"fh-person__text\"><b>Reginald</b><small>Head of agent services</small></span></a><figcaption>Person</figcaption></figure>",
           "tier": "free"
         },
         {
           "id": "AVT-6.1",
           "group": "AVT-6",
-          "name": "Kinds · light",
+          "name": "Person, photo",
           "classes": [
-            "fh-stack",
-            "fh-cluster",
-            "fh-avatar",
-            "fh-avatar--profile",
-            "fh-avatars",
-            "fh-avatars__more",
-            "fh-avatar--add",
-            "fh-icon"
+            "fh-avatar"
           ],
           "config": {},
-          "markup": "<div class=\"fh-stack\">\n  <div class=\"fh-cluster\" style=\"--fh-gap: var(--fh-space-4); --fh-align: center\" role=\"group\" aria-label=\"People are circles.\">\n    <code>person</code>\n    <span class=\"fh-avatar\" data-fh-size=\"xs\" data-kind=\"person\" data-face data-fh=\"AVT-6.1\"><img src=\"img/avatars/ava.webp\" alt=\"Ava Mendes\"></span>\n    <span class=\"fh-avatar\" data-fh-size=\"sm\" data-kind=\"person\" data-face data-fh=\"AVT-6.1\"><img src=\"img/avatars/ava.webp\" alt=\"Ava Mendes\"></span>\n    <span class=\"fh-avatar\" data-kind=\"person\" data-face data-fh=\"AVT-6.1\"><img src=\"img/avatars/ava.webp\" alt=\"Ava Mendes\"></span>\n    <span class=\"fh-avatar\" data-fh-size=\"lg\" data-kind=\"person\" data-face data-fh=\"AVT-6.1\"><img src=\"img/avatars/ava.webp\" alt=\"Ava Mendes\"></span>\n    <span class=\"fh-avatar\" data-fh-size=\"xl\" data-kind=\"person\" data-face data-fh=\"AVT-6.1\"><img src=\"img/avatars/ava.webp\" alt=\"Ava Mendes\"></span>\n    <span class=\"fh-avatar fh-avatar--profile\" data-kind=\"person\" data-face data-fh=\"AVT-6.1\"><img src=\"img/avatars/ava.webp\" alt=\"Ava Mendes\"></span>\n    <span class=\"fh-avatars\" role=\"group\" aria-label=\"Mateo Ruiz, Eleanor Park, Ray Okafor and 2 more\" data-fh=\"AVT-6.1\"><span class=\"fh-avatar\" data-kind=\"person\" data-face data-fh=\"AVT\"><img src=\"img/avatars/mateo.webp\" alt=\"Mateo Ruiz\"></span><span class=\"fh-avatar\" data-kind=\"person\" data-face data-fh=\"AVT\"><img src=\"img/avatars/eleanor.webp\" alt=\"Eleanor Park\"></span><span class=\"fh-avatar\" data-kind=\"person\" data-face data-fh=\"AVT\"><img src=\"img/avatars/ray.webp\" alt=\"Ray Okafor\"></span><span class=\"fh-avatar fh-avatars__more\" data-kind=\"person\" aria-hidden=\"true\" data-fh=\"AVT\">+2</span></span>\n    <button class=\"fh-avatar fh-avatar--add\" data-kind=\"person\" type=\"button\" aria-label=\"Add a person\" data-fh=\"AVT-6.1\"><i class=\"fh-icon fh-icon--plus\" aria-hidden=\"true\"></i></button>\n  </div>\n  <div class=\"fh-cluster\" style=\"--fh-gap: var(--fh-space-4); --fh-align: center\" role=\"group\" aria-label=\"Orgs are rounded squares.\">\n    <code>org</code>\n    <span class=\"fh-avatar\" data-fh-size=\"xs\" data-kind=\"org\" role=\"img\" aria-label=\"Northwind Studio\" data-fh=\"AVT-6.1\">NS</span>\n    <span class=\"fh-avatar\" data-fh-size=\"sm\" data-kind=\"org\" role=\"img\" aria-label=\"Northwind Studio\" data-fh=\"AVT-6.1\">NS</span>\n    <span class=\"fh-avatar\" data-kind=\"org\" role=\"img\" aria-label=\"Northwind Studio\" data-fh=\"AVT-6.1\">NS</span>\n    <span class=\"fh-avatar\" data-fh-size=\"lg\" data-kind=\"org\" role=\"img\" aria-label=\"Northwind Studio\" data-fh=\"AVT-6.1\">NS</span>\n    <span class=\"fh-avatar\" data-fh-size=\"xl\" data-kind=\"org\" role=\"img\" aria-label=\"Northwind Studio\" data-fh=\"AVT-6.1\">NS</span>\n    <span class=\"fh-avatar fh-avatar--profile\" data-kind=\"org\" role=\"img\" aria-label=\"Northwind Studio\" data-fh=\"AVT-6.1\">NS</span>\n    <span class=\"fh-avatars\" role=\"group\" aria-label=\"Northwind Studio, Halcyon Health, Juniper Labs and 2 more\" data-fh=\"AVT-6.1\"><span class=\"fh-avatar\" data-kind=\"org\" role=\"img\" aria-label=\"Northwind Studio\" data-fh=\"AVT\">NS</span><span class=\"fh-avatar\" data-kind=\"org\" role=\"img\" aria-label=\"Halcyon Health\" data-fh=\"AVT\">HH</span><span class=\"fh-avatar\" data-kind=\"org\" role=\"img\" aria-label=\"Juniper Labs\" data-fh=\"AVT\">JL</span><span class=\"fh-avatar fh-avatars__more\" data-kind=\"org\" aria-hidden=\"true\" data-fh=\"AVT\">+2</span></span>\n    <button class=\"fh-avatar fh-avatar--add\" data-kind=\"org\" type=\"button\" aria-label=\"Add an org\" data-fh=\"AVT-6.1\"><i class=\"fh-icon fh-icon--plus\" aria-hidden=\"true\"></i></button>\n  </div>\n  <div class=\"fh-cluster\" style=\"--fh-gap: var(--fh-space-4); --fh-align: center\" role=\"group\" aria-label=\"Agents are rounded squares.\">\n    <code>agent</code>\n    <span class=\"fh-avatar\" data-fh-size=\"xs\" data-kind=\"agent\" data-face data-fh=\"AVT-6.1\"><img src=\"img/avatars/reginald.webp\" alt=\"Reginald, support agent\"></span>\n    <span class=\"fh-avatar\" data-fh-size=\"sm\" data-kind=\"agent\" data-face data-fh=\"AVT-6.1\"><img src=\"img/avatars/reginald.webp\" alt=\"Reginald, support agent\"></span>\n    <span class=\"fh-avatar\" data-kind=\"agent\" data-face data-fh=\"AVT-6.1\"><img src=\"img/avatars/reginald.webp\" alt=\"Reginald, support agent\"></span>\n    <span class=\"fh-avatar\" data-fh-size=\"lg\" data-kind=\"agent\" data-face data-fh=\"AVT-6.1\"><img src=\"img/avatars/reginald.webp\" alt=\"Reginald, support agent\"></span>\n    <span class=\"fh-avatar\" data-fh-size=\"xl\" data-kind=\"agent\" data-face data-fh=\"AVT-6.1\"><img src=\"img/avatars/reginald.webp\" alt=\"Reginald, support agent\"></span>\n    <span class=\"fh-avatar fh-avatar--profile\" data-kind=\"agent\" data-face data-fh=\"AVT-6.1\"><img src=\"img/avatars/reginald.webp\" alt=\"Reginald, support agent\"></span>\n    <span class=\"fh-avatars\" role=\"group\" aria-label=\"Reginald, Scout, Ledger and 2 more\" data-fh=\"AVT-6.1\"><span class=\"fh-avatar\" data-kind=\"agent\" data-face data-fh=\"AVT\"><img src=\"img/avatars/reginald.webp\" alt=\"Reginald\"></span><span class=\"fh-avatar\" data-kind=\"agent\" role=\"img\" aria-label=\"Scout\" data-fh=\"AVT\">SC</span><span class=\"fh-avatar\" data-kind=\"agent\" role=\"img\" aria-label=\"Ledger\" data-fh=\"AVT\">LD</span><span class=\"fh-avatar fh-avatars__more\" data-kind=\"agent\" aria-hidden=\"true\" data-fh=\"AVT\">+2</span></span>\n    <button class=\"fh-avatar fh-avatar--add\" data-kind=\"agent\" type=\"button\" aria-label=\"Add an agent\" data-fh=\"AVT-6.1\"><i class=\"fh-icon fh-icon--plus\" aria-hidden=\"true\"></i></button>\n  </div>\n  <div class=\"fh-cluster\" style=\"--fh-gap: var(--fh-space-4); --fh-align: center\" role=\"group\" aria-label=\"Records are rounded squares.\">\n    <code>record</code>\n    <span class=\"fh-avatar\" data-fh-size=\"xs\" data-kind=\"record\" role=\"img\" aria-label=\"Goal GL-014\" data-fh=\"AVT-6.1\">GL</span>\n    <span class=\"fh-avatar\" data-fh-size=\"sm\" data-kind=\"record\" role=\"img\" aria-label=\"Goal GL-014\" data-fh=\"AVT-6.1\">GL</span>\n    <span class=\"fh-avatar\" data-kind=\"record\" role=\"img\" aria-label=\"Goal GL-014\" data-fh=\"AVT-6.1\">GL</span>\n    <span class=\"fh-avatar\" data-fh-size=\"lg\" data-kind=\"record\" role=\"img\" aria-label=\"Goal GL-014\" data-fh=\"AVT-6.1\">GL</span>\n    <span class=\"fh-avatar\" data-fh-size=\"xl\" data-kind=\"record\" role=\"img\" aria-label=\"Goal GL-014\" data-fh=\"AVT-6.1\">GL</span>\n    <span class=\"fh-avatar fh-avatar--profile\" data-kind=\"record\" role=\"img\" aria-label=\"Goal GL-014\" data-fh=\"AVT-6.1\">GL</span>\n    <span class=\"fh-avatars\" role=\"group\" aria-label=\"Goal GL-014, Goal GL-015, Goal GL-016 and 1 more\" data-fh=\"AVT-6.1\"><span class=\"fh-avatar\" data-kind=\"record\" role=\"img\" aria-label=\"Goal GL-014\" data-fh=\"AVT\">GL</span><span class=\"fh-avatar\" data-kind=\"record\" role=\"img\" aria-label=\"Goal GL-015\" data-fh=\"AVT\">GL</span><span class=\"fh-avatar\" data-kind=\"record\" role=\"img\" aria-label=\"Goal GL-016\" data-fh=\"AVT\">GL</span><span class=\"fh-avatar fh-avatars__more\" data-kind=\"record\" aria-hidden=\"true\" data-fh=\"AVT\">+1</span></span>\n    <button class=\"fh-avatar fh-avatar--add\" data-kind=\"record\" type=\"button\" aria-label=\"Add a record\" data-fh=\"AVT-6.1\"><i class=\"fh-icon fh-icon--plus\" aria-hidden=\"true\"></i></button>\n  </div>\n</div>",
+          "markup": "<figure><span class=\"fh-avatar\" data-kind=\"person\" data-face data-fh=\"AVT-6.1\"><img src=\"img/avatars/ava.webp\" alt=\"Ava Mendes\"></span><figcaption>Person, photo</figcaption></figure>",
           "tier": "free"
         },
         {
           "id": "AVT-6.2",
           "group": "AVT-6",
-          "name": "Kinds · dark",
+          "name": "Person, initials",
           "classes": [
-            "fh-stack",
-            "fh-cluster",
+            "fh-avatar"
+          ],
+          "config": {},
+          "markup": "<figure><span class=\"fh-avatar\" data-kind=\"person\" role=\"img\" aria-label=\"Ava Mendes\" data-fh=\"AVT-6.2\">AM</span><figcaption>Person, initials</figcaption></figure>",
+          "tier": "free"
+        },
+        {
+          "id": "AVT-6.3",
+          "group": "AVT-6",
+          "name": "Organisation",
+          "classes": [
+            "fh-avatar"
+          ],
+          "config": {},
+          "markup": "<figure><span class=\"fh-avatar\" data-kind=\"org\" data-tone=\"sky\" role=\"img\" aria-label=\"Northwind Systems\" data-fh=\"AVT-6.3\">NS</span><figcaption>Organisation</figcaption></figure>",
+          "tier": "free"
+        },
+        {
+          "id": "AVT-6.4",
+          "group": "AVT-6",
+          "name": "Agent",
+          "classes": [
+            "fh-avatar"
+          ],
+          "config": {},
+          "markup": "<figure><span class=\"fh-avatar\" data-kind=\"agent\" data-tone=\"violet\" role=\"img\" aria-label=\"Support agent\" data-fh=\"AVT-6.4\">SA</span><figcaption>Agent</figcaption></figure>",
+          "tier": "free"
+        },
+        {
+          "id": "AVT-6.5",
+          "group": "AVT-6",
+          "name": "Record",
+          "classes": [
+            "fh-avatar"
+          ],
+          "config": {},
+          "markup": "<figure><span class=\"fh-avatar\" data-kind=\"record\" data-tone=\"amber\" role=\"img\" aria-label=\"Glacier lodge\" data-fh=\"AVT-6.5\">GL</span><figcaption>Record</figcaption></figure>",
+          "tier": "free"
+        },
+        {
+          "id": "AVT-6.6",
+          "group": "AVT-6",
+          "name": "Add slot",
+          "classes": [
             "fh-avatar",
-            "fh-avatar--profile",
-            "fh-avatars",
-            "fh-avatars__more",
             "fh-avatar--add",
             "fh-icon"
           ],
           "config": {},
-          "markup": "<div class=\"fh-stack\">\n  <div class=\"fh-cluster\" style=\"--fh-gap: var(--fh-space-4); --fh-align: center\" role=\"group\" aria-label=\"People are circles.\">\n    <code>person</code>\n    <span class=\"fh-avatar\" data-fh-size=\"xs\" data-kind=\"person\" data-face data-fh=\"AVT-6.2\"><img src=\"img/avatars/ava.webp\" alt=\"Ava Mendes\"></span>\n    <span class=\"fh-avatar\" data-fh-size=\"sm\" data-kind=\"person\" data-face data-fh=\"AVT-6.2\"><img src=\"img/avatars/ava.webp\" alt=\"Ava Mendes\"></span>\n    <span class=\"fh-avatar\" data-kind=\"person\" data-face data-fh=\"AVT-6.2\"><img src=\"img/avatars/ava.webp\" alt=\"Ava Mendes\"></span>\n    <span class=\"fh-avatar\" data-fh-size=\"lg\" data-kind=\"person\" data-face data-fh=\"AVT-6.2\"><img src=\"img/avatars/ava.webp\" alt=\"Ava Mendes\"></span>\n    <span class=\"fh-avatar\" data-fh-size=\"xl\" data-kind=\"person\" data-face data-fh=\"AVT-6.2\"><img src=\"img/avatars/ava.webp\" alt=\"Ava Mendes\"></span>\n    <span class=\"fh-avatar fh-avatar--profile\" data-kind=\"person\" data-face data-fh=\"AVT-6.2\"><img src=\"img/avatars/ava.webp\" alt=\"Ava Mendes\"></span>\n    <span class=\"fh-avatars\" role=\"group\" aria-label=\"Mateo Ruiz, Eleanor Park, Ray Okafor and 2 more\" data-fh=\"AVT-6.2\"><span class=\"fh-avatar\" data-kind=\"person\" data-face data-fh=\"AVT\"><img src=\"img/avatars/mateo.webp\" alt=\"Mateo Ruiz\"></span><span class=\"fh-avatar\" data-kind=\"person\" data-face data-fh=\"AVT\"><img src=\"img/avatars/eleanor.webp\" alt=\"Eleanor Park\"></span><span class=\"fh-avatar\" data-kind=\"person\" data-face data-fh=\"AVT\"><img src=\"img/avatars/ray.webp\" alt=\"Ray Okafor\"></span><span class=\"fh-avatar fh-avatars__more\" data-kind=\"person\" aria-hidden=\"true\" data-fh=\"AVT\">+2</span></span>\n    <button class=\"fh-avatar fh-avatar--add\" data-kind=\"person\" type=\"button\" aria-label=\"Add a person\" data-fh=\"AVT-6.2\"><i class=\"fh-icon fh-icon--plus\" aria-hidden=\"true\"></i></button>\n  </div>\n  <div class=\"fh-cluster\" style=\"--fh-gap: var(--fh-space-4); --fh-align: center\" role=\"group\" aria-label=\"Orgs are rounded squares.\">\n    <code>org</code>\n    <span class=\"fh-avatar\" data-fh-size=\"xs\" data-kind=\"org\" role=\"img\" aria-label=\"Northwind Studio\" data-fh=\"AVT-6.2\">NS</span>\n    <span class=\"fh-avatar\" data-fh-size=\"sm\" data-kind=\"org\" role=\"img\" aria-label=\"Northwind Studio\" data-fh=\"AVT-6.2\">NS</span>\n    <span class=\"fh-avatar\" data-kind=\"org\" role=\"img\" aria-label=\"Northwind Studio\" data-fh=\"AVT-6.2\">NS</span>\n    <span class=\"fh-avatar\" data-fh-size=\"lg\" data-kind=\"org\" role=\"img\" aria-label=\"Northwind Studio\" data-fh=\"AVT-6.2\">NS</span>\n    <span class=\"fh-avatar\" data-fh-size=\"xl\" data-kind=\"org\" role=\"img\" aria-label=\"Northwind Studio\" data-fh=\"AVT-6.2\">NS</span>\n    <span class=\"fh-avatar fh-avatar--profile\" data-kind=\"org\" role=\"img\" aria-label=\"Northwind Studio\" data-fh=\"AVT-6.2\">NS</span>\n    <span class=\"fh-avatars\" role=\"group\" aria-label=\"Northwind Studio, Halcyon Health, Juniper Labs and 2 more\" data-fh=\"AVT-6.2\"><span class=\"fh-avatar\" data-kind=\"org\" role=\"img\" aria-label=\"Northwind Studio\" data-fh=\"AVT\">NS</span><span class=\"fh-avatar\" data-kind=\"org\" role=\"img\" aria-label=\"Halcyon Health\" data-fh=\"AVT\">HH</span><span class=\"fh-avatar\" data-kind=\"org\" role=\"img\" aria-label=\"Juniper Labs\" data-fh=\"AVT\">JL</span><span class=\"fh-avatar fh-avatars__more\" data-kind=\"org\" aria-hidden=\"true\" data-fh=\"AVT\">+2</span></span>\n    <button class=\"fh-avatar fh-avatar--add\" data-kind=\"org\" type=\"button\" aria-label=\"Add an org\" data-fh=\"AVT-6.2\"><i class=\"fh-icon fh-icon--plus\" aria-hidden=\"true\"></i></button>\n  </div>\n  <div class=\"fh-cluster\" style=\"--fh-gap: var(--fh-space-4); --fh-align: center\" role=\"group\" aria-label=\"Agents are rounded squares.\">\n    <code>agent</code>\n    <span class=\"fh-avatar\" data-fh-size=\"xs\" data-kind=\"agent\" data-face data-fh=\"AVT-6.2\"><img src=\"img/avatars/reginald.webp\" alt=\"Reginald, support agent\"></span>\n    <span class=\"fh-avatar\" data-fh-size=\"sm\" data-kind=\"agent\" data-face data-fh=\"AVT-6.2\"><img src=\"img/avatars/reginald.webp\" alt=\"Reginald, support agent\"></span>\n    <span class=\"fh-avatar\" data-kind=\"agent\" data-face data-fh=\"AVT-6.2\"><img src=\"img/avatars/reginald.webp\" alt=\"Reginald, support agent\"></span>\n    <span class=\"fh-avatar\" data-fh-size=\"lg\" data-kind=\"agent\" data-face data-fh=\"AVT-6.2\"><img src=\"img/avatars/reginald.webp\" alt=\"Reginald, support agent\"></span>\n    <span class=\"fh-avatar\" data-fh-size=\"xl\" data-kind=\"agent\" data-face data-fh=\"AVT-6.2\"><img src=\"img/avatars/reginald.webp\" alt=\"Reginald, support agent\"></span>\n    <span class=\"fh-avatar fh-avatar--profile\" data-kind=\"agent\" data-face data-fh=\"AVT-6.2\"><img src=\"img/avatars/reginald.webp\" alt=\"Reginald, support agent\"></span>\n    <span class=\"fh-avatars\" role=\"group\" aria-label=\"Reginald, Scout, Ledger and 2 more\" data-fh=\"AVT-6.2\"><span class=\"fh-avatar\" data-kind=\"agent\" data-face data-fh=\"AVT\"><img src=\"img/avatars/reginald.webp\" alt=\"Reginald\"></span><span class=\"fh-avatar\" data-kind=\"agent\" role=\"img\" aria-label=\"Scout\" data-fh=\"AVT\">SC</span><span class=\"fh-avatar\" data-kind=\"agent\" role=\"img\" aria-label=\"Ledger\" data-fh=\"AVT\">LD</span><span class=\"fh-avatar fh-avatars__more\" data-kind=\"agent\" aria-hidden=\"true\" data-fh=\"AVT\">+2</span></span>\n    <button class=\"fh-avatar fh-avatar--add\" data-kind=\"agent\" type=\"button\" aria-label=\"Add an agent\" data-fh=\"AVT-6.2\"><i class=\"fh-icon fh-icon--plus\" aria-hidden=\"true\"></i></button>\n  </div>\n  <div class=\"fh-cluster\" style=\"--fh-gap: var(--fh-space-4); --fh-align: center\" role=\"group\" aria-label=\"Records are rounded squares.\">\n    <code>record</code>\n    <span class=\"fh-avatar\" data-fh-size=\"xs\" data-kind=\"record\" role=\"img\" aria-label=\"Goal GL-014\" data-fh=\"AVT-6.2\">GL</span>\n    <span class=\"fh-avatar\" data-fh-size=\"sm\" data-kind=\"record\" role=\"img\" aria-label=\"Goal GL-014\" data-fh=\"AVT-6.2\">GL</span>\n    <span class=\"fh-avatar\" data-kind=\"record\" role=\"img\" aria-label=\"Goal GL-014\" data-fh=\"AVT-6.2\">GL</span>\n    <span class=\"fh-avatar\" data-fh-size=\"lg\" data-kind=\"record\" role=\"img\" aria-label=\"Goal GL-014\" data-fh=\"AVT-6.2\">GL</span>\n    <span class=\"fh-avatar\" data-fh-size=\"xl\" data-kind=\"record\" role=\"img\" aria-label=\"Goal GL-014\" data-fh=\"AVT-6.2\">GL</span>\n    <span class=\"fh-avatar fh-avatar--profile\" data-kind=\"record\" role=\"img\" aria-label=\"Goal GL-014\" data-fh=\"AVT-6.2\">GL</span>\n    <span class=\"fh-avatars\" role=\"group\" aria-label=\"Goal GL-014, Goal GL-015, Goal GL-016 and 1 more\" data-fh=\"AVT-6.2\"><span class=\"fh-avatar\" data-kind=\"record\" role=\"img\" aria-label=\"Goal GL-014\" data-fh=\"AVT\">GL</span><span class=\"fh-avatar\" data-kind=\"record\" role=\"img\" aria-label=\"Goal GL-015\" data-fh=\"AVT\">GL</span><span class=\"fh-avatar\" data-kind=\"record\" role=\"img\" aria-label=\"Goal GL-016\" data-fh=\"AVT\">GL</span><span class=\"fh-avatar fh-avatars__more\" data-kind=\"record\" aria-hidden=\"true\" data-fh=\"AVT\">+1</span></span>\n    <button class=\"fh-avatar fh-avatar--add\" data-kind=\"record\" type=\"button\" aria-label=\"Add a record\" data-fh=\"AVT-6.2\"><i class=\"fh-icon fh-icon--plus\" aria-hidden=\"true\"></i></button>\n  </div>\n</div>",
+          "markup": "<figure><button class=\"fh-avatar fh-avatar--add\" type=\"button\" aria-label=\"Add a person\" data-fh=\"AVT-6.6\"><i class=\"fh-icon fh-icon--plus\" aria-hidden=\"true\"></i></button><figcaption>Add slot</figcaption></figure>",
           "tier": "free"
         }
       ],
@@ -13957,6 +14667,7 @@
     "fh-motion": "MOT",
     "fh-stack": "STK",
     "fh-cluster": "CLS",
+    "fh-spacer": "SPT",
     "fh-column": "COL",
     "fh-masthead": "MST",
     "fh-backdrop": "BKD",
@@ -13990,7 +14701,6 @@
     "fh-list": "LST",
     "fh-fold": "FOL",
     "fh-divider": "DET",
-    "fh-tier": "TIR",
     "fh-mega": "MEG",
     "fh-dialog": "DLG",
     "fh-toast": "DLG",
@@ -14152,8 +14862,10 @@
     "fh-select-wrap",
     "fh-sidenav",
     "fh-sidenav-flyout",
+    "fh-size-scale",
     "fh-skeleton",
     "fh-space-scale",
+    "fh-spacer-grid",
     "fh-sparkline",
     "fh-stats",
     "fh-status",
@@ -14175,6 +14887,7 @@
     "fh-thumb-gallery",
     "fh-thumbs-row",
     "fh-tier",
+    "fh-tier-scale",
     "fh-tiers",
     "fh-tile",
     "fh-tiles",

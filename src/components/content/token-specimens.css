@@ -1,5 +1,5 @@
 /*
- * Firehorse — Token specimens (NEU, TON, TYP, SPC, RAD, THM)
+ * Firehorse — Token specimens (NEU, TON, TYP, SPC, SZS, DEN, WTR, RAD, THM)
  * components/content · layer fh.components · docs /foundations/ and /theming/
  *
  * Colour, type, space and radius drawn from tokens. Schemes come from the
@@ -169,6 +169,95 @@
     .fh-space-scale > div {
       grid-template-columns: var(--fh-measure-title) auto minmax(0, 1fr);
     }
+  }
+
+  /* —— Size scale (SZS) ——
+   * A row per step (XS to XL), each row a data-fh-size, so every sample in it is drawn by the scale itself: the
+   * control and inline heights, the icon, the gap, the corner, the avatar and the text. A cell holds a sample
+   * (fh-size-scale__box, sized by --w and --h) over its token and value.
+   *   <div class="fh-size-scale"><div class="fh-size-scale__row" data-fh-size="md"><b>M</b>
+   *     <span class="fh-size-scale__cell"><i class="fh-size-scale__box" style="--h: var(--fh-size-control)"></i>
+   *     <code>2.25rem</code></span>…</div></div> */
+  .fh-size-scale {
+    container-type: inline-size;
+    display: grid;
+    gap: var(--fh-gap-related);
+    font-family: var(--fh-font-mono);
+    font-size: var(--fh-text-micro);
+    color: var(--fh-color-text-muted);
+  }
+  .fh-size-scale__row {
+    display: grid;
+    grid-template-columns: 2rem repeat(var(--fh-size-scale-cols, 8), minmax(0, 1fr));
+    align-items: end;
+    gap: var(--fh-gap-grouped);
+    padding-block: var(--fh-inset-control);
+    border-block-end: var(--fh-border-thin) var(--fh-card-border-style, dashed) var(--fh-color-etch-soft);
+
+    & > b { align-self: center; color: var(--fh-color-text); font-weight: var(--fh-section-label-weight, var(--fh-weight-heavy)); }
+  }
+  .fh-size-scale__head { align-items: center; padding-block: 0 var(--fh-inset-tight); color: var(--fh-color-text-subtle); text-transform: uppercase; letter-spacing: var(--fh-tracking-wider); }
+  .fh-size-scale__cell {
+    display: grid;
+    justify-items: start;
+    gap: var(--fh-gap-bound);
+    min-inline-size: 0;
+
+    & > code { font: inherit; white-space: nowrap; }
+  }
+  .fh-size-scale__box {
+    display: block;
+    box-sizing: border-box;
+    inline-size: var(--w, var(--h, var(--fh-inset-tile)));
+    block-size: var(--h, var(--fh-gap-bound));
+    border: var(--fh-border-thin) var(--fh-card-border-style, dashed) var(--fh-color-etch);
+    border-radius: var(--r, 0);
+    background-color: color-mix(in oklab, var(--fh-tone, var(--fh-color-text)) 14%, transparent);
+  }
+  .fh-size-scale__text { color: var(--fh-color-text); line-height: var(--fh-leading-none); }
+
+  /* —— Density and spacers (DEN) ——
+   * The fifteen standard spacers: a row per size step, a column per density, each cell a data-fh-size and a
+   * data-fh-density so its bar is --fh-spacer, the spacer in effect, resolved by the scale itself.
+   *   <div class="fh-spacer-grid"><div data-fh-size="md" data-fh-density="standard"><i></i><code>…</code></div></div> */
+  .fh-spacer-grid {
+    container-type: inline-size;
+    display: grid;
+    grid-template-columns: 2rem repeat(3, minmax(0, 1fr));
+    gap: var(--fh-gap-related) var(--fh-gap-grouped);
+    align-items: center;
+    font-family: var(--fh-font-mono);
+    font-size: var(--fh-text-micro);
+    color: var(--fh-color-text-muted);
+
+    & > b { color: var(--fh-color-text); font-weight: var(--fh-section-label-weight, var(--fh-weight-heavy)); }
+    & > span { color: var(--fh-color-text-subtle); text-transform: uppercase; letter-spacing: var(--fh-tracking-wider); }
+    & > div { display: grid; gap: var(--fh-gap-bound); min-inline-size: 0; }
+    & > div > i {
+      display: block;
+      inline-size: var(--fh-spacer);
+      block-size: var(--fh-spacer);
+      border: var(--fh-border-thin) var(--fh-card-border-style, dashed) var(--fh-color-etch);
+      background-color: color-mix(in oklab, var(--fh-tone, var(--fh-color-text)) 14%, transparent);
+    }
+    & > div > code { font: inherit; white-space: nowrap; }
+  }
+
+  /* —— Width tiers (WTR) ——
+   * A bar per tier, as wide as the tier starts (capped at the demo), named and measured.
+   *   <div class="fh-tier-scale"><div><b>Narrow</b><code>30rem</code><i style="--w: 30rem"></i></div></div> */
+  .fh-tier-scale {
+    container-type: inline-size;
+    display: grid;
+    gap: var(--fh-gap-grouped);
+    font-family: var(--fh-font-mono);
+    font-size: var(--fh-text-micro);
+    color: var(--fh-color-text-muted);
+
+    & > div { display: grid; grid-template-columns: 6rem 6rem minmax(0, 1fr); align-items: center; gap: var(--fh-gap-grouped); }
+    & b { color: var(--fh-color-text); font-weight: var(--fh-section-label-weight, var(--fh-weight-heavy)); }
+    & code { font: inherit; }
+    & i { display: block; block-size: var(--fh-gap-related); inline-size: min(100%, calc(var(--w, 4rem) / 2)); border-radius: var(--fh-radius-sm); background-color: var(--fh-tone, var(--fh-color-text)); }
   }
 
   /* —— Radius (RAD) ——
