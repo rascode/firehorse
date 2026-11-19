@@ -1284,11 +1284,6 @@ body::before {
 .site-type span { color: var(--fh-color-text-subtle); font-size: 0.78rem; }
 
 /* Burgers */
-.site-burgers { display: grid; gap: var(--fh-space-5); }
-.site-burger-row { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--fh-space-4) var(--fh-space-5); }
-.site-burger-row figure { display: grid; justify-items: center; gap: var(--fh-space-2); margin: 0; min-inline-size: 4.5rem; }
-.site-burger-row figcaption { color: var(--fh-color-text-subtle); font-family: var(--fh-font-mono); font-size: 0.62rem; letter-spacing: var(--fh-tracking-wider); text-transform: uppercase; text-align: center; }
-.site-burger-name { inline-size: 5.5rem; padding-block-start: 0.7rem; color: var(--fh-color-text-muted); font-family: var(--fh-font-mono); font-size: var(--fh-text-label); letter-spacing: var(--fh-tracking-wider); text-transform: uppercase; }
 .fh-burger.site-hover { background-color: color-mix(in oklab, var(--fh-color-text) 7%, transparent); }
 .fh-burger.site-hover > span::after { inline-size: 70%; }
 .fh-burger.site-focus { outline: var(--fh-focus-width) solid var(--fh-color-focus); outline-offset: var(--fh-focus-offset); }

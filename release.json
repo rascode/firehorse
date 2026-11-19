@@ -720,7 +720,14 @@
       "status": "live",
       "tier": "free",
       "versions": {
-        "BRG": 3
+        "BRG": 4,
+        "BRG-1.1": 1,
+        "BRG-1.2": 1,
+        "BRG-1.3": 1,
+        "BRG-2.1": 1,
+        "BRG-2.2": 1,
+        "BRG-3.1": 1,
+        "BRG-3.2": 1
       }
     },
     {

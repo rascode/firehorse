@@ -36,8 +36,8 @@
     .fh-dialog--float,
     .fh-overlay-nav,
     .fh-overlay-nav li,
-    .fh-burger > span,
-    .fh-burger > span::before,
-    .fh-burger > span::after { transition-duration: 0.01ms; }
+    .fh-burger__glyph,
+    .fh-burger__glyph::before,
+    .fh-burger__glyph::after { transition-duration: 0.01ms; }
   }
 }

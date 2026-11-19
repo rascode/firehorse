@@ -9372,35 +9372,169 @@
       "anchor": "c-burger",
       "page": "/components/navigation/",
       "url": "https://firehorse.rascode.dev/components/navigation/hamburger/",
-      "summary": "Three bars, seven morphs, every state. Open comes from aria-expanded, a sibling :popover-open, or fh-burger--open. Click any of them.",
+      "summary": "The button that opens a menu, on the size scale's control rail: bare, etched or toned, with or without a mono label behind a short etched separator (Menu, then Close). Open turns it to the accent; the bars cross, or fold into a back arrow. Each row shows closed, open and disabled; click to toggle. Size with data-fh-size.",
       "classes": [
+        "fh-cluster",
         "fh-burger",
-        "fh-burger--boxed",
-        "fh-burger--open",
-        "fh-burger--label",
-        "fh-burger--arrow",
-        "fh-burger--spin",
-        "fh-burger--squeeze",
-        "fh-burger--minus",
-        "fh-burger--plus",
-        "fh-burger--dots",
-        "fh-burger--tone"
+        "fh-burger__glyph",
+        "fh-burger--etched",
+        "fh-burger--toned",
+        "fh-burger__label"
       ],
-      "markup": "States\n  <figure><button class=\"fh-burger fh-burger--boxed\" type=\"button\" aria-label=\"Menu\" data-fh=\"BRG\"><span></span></button><figcaption>Closed</figcaption></figure>\n  <figure><button class=\"fh-burger fh-burger--boxed\" type=\"button\" aria-label=\"Menu\" data-fh=\"BRG\"><span></span></button><figcaption>Hover</figcaption></figure>\n  <figure><button class=\"fh-burger fh-burger--boxed\" type=\"button\" aria-label=\"Menu\" data-fh=\"BRG\"><span></span></button><figcaption>Focus</figcaption></figure>\n  <figure><button class=\"fh-burger fh-burger--boxed fh-burger--open\" type=\"button\" aria-label=\"Close\" data-fh=\"BRG\"><span></span></button><figcaption>Open</figcaption></figure>\n  <figure><button class=\"fh-burger fh-burger--boxed\" type=\"button\" aria-label=\"Menu\" disabled data-fh=\"BRG\"><span></span></button><figcaption>Disabled</figcaption></figure>\n  <figure><button class=\"fh-burger fh-burger--boxed fh-burger--label\" type=\"button\" aria-label=\"Menu\" data-toggle data-fh=\"BRG\"><span></span></button><figcaption>With label</figcaption></figure>\n\nMorphs\n  <figure><button class=\"fh-burger fh-burger--boxed\" type=\"button\" aria-label=\"Menu\" aria-expanded=\"false\" data-toggle data-fh=\"BRG\"><span></span></button><figcaption>Cross</figcaption></figure>\n  <figure><button class=\"fh-burger fh-burger--boxed fh-burger--arrow\" type=\"button\" aria-label=\"Menu\" aria-expanded=\"false\" data-toggle data-fh=\"BRG\"><span></span></button><figcaption>Arrow</figcaption></figure>\n  <figure><button class=\"fh-burger fh-burger--boxed fh-burger--spin\" type=\"button\" aria-label=\"Menu\" aria-expanded=\"false\" data-toggle data-fh=\"BRG\"><span></span></button><figcaption>Spin</figcaption></figure>\n  <figure><button class=\"fh-burger fh-burger--boxed fh-burger--squeeze\" type=\"button\" aria-label=\"Menu\" aria-expanded=\"false\" data-toggle data-fh=\"BRG\"><span></span></button><figcaption>Squeeze</figcaption></figure>\n  <figure><button class=\"fh-burger fh-burger--boxed fh-burger--minus\" type=\"button\" aria-label=\"Menu\" aria-expanded=\"false\" data-toggle data-fh=\"BRG\"><span></span></button><figcaption>Minus</figcaption></figure>\n  <figure><button class=\"fh-burger fh-burger--boxed fh-burger--plus\" type=\"button\" aria-label=\"Add\" aria-expanded=\"false\" data-toggle data-fh=\"BRG\"><span></span></button><figcaption>Plus</figcaption></figure>\n  <figure><button class=\"fh-burger fh-burger--boxed fh-burger--dots\" type=\"button\" aria-label=\"More\" aria-expanded=\"false\" data-toggle data-fh=\"BRG\"><span></span></button><figcaption>Dots</figcaption></figure>\n\nOpens\n  <figure><button class=\"fh-burger fh-burger--boxed fh-burger--tone fh-burger--label\" type=\"button\" popovertarget=\"overlay-nav\" aria-label=\"Open the overlay menu\" style=\"--fh-burger-label: 'Overlay'\" data-fh=\"BRG\"><span></span></button><figcaption>Full-screen menu</figcaption></figure>\n  <figure><button class=\"fh-burger fh-burger--boxed fh-burger--arrow fh-burger--label\" type=\"button\" popovertarget=\"site-drawer\" aria-label=\"Open the side drawer\" style=\"--fh-burger-label: 'Drawer'\" data-fh=\"BRG\"><span></span></button><figcaption>Side drawer</figcaption></figure>\n  <figure><button class=\"fh-burger fh-burger--boxed fh-burger--dots\" type=\"button\" popovertarget=\"actions-menu\" aria-label=\"Actions\" style=\"anchor-name: --actions-menu\" data-fh=\"BRG\"><span></span></button><figcaption>Dropdown</figcaption></figure>",
-      "groups": [],
-      "variants": [],
+      "markup": "<div class=\"fh-cluster\">\n  <button class=\"fh-burger\" type=\"button\" aria-label=\"Menu\" aria-expanded=\"false\" data-toggle data-fh=\"BRG-1.1\"><span class=\"fh-burger__glyph\" aria-hidden=\"true\"></span></button>\n  <button class=\"fh-burger\" type=\"button\" aria-label=\"Close\" aria-expanded=\"true\" data-toggle data-fh=\"BRG-1.1\"><span class=\"fh-burger__glyph\" aria-hidden=\"true\"></span></button>\n  <button class=\"fh-burger\" type=\"button\" aria-label=\"Menu\" aria-expanded=\"false\" disabled data-toggle data-fh=\"BRG-1.1\"><span class=\"fh-burger__glyph\" aria-hidden=\"true\"></span></button>\n</div>",
+      "groups": [
+        {
+          "id": "BRG-1",
+          "name": "Frame",
+          "summary": "",
+          "variants": [
+            "BRG-1.1",
+            "BRG-1.2",
+            "BRG-1.3"
+          ],
+          "markup": "<div class=\"fh-cluster\">\n  <button class=\"fh-burger\" type=\"button\" aria-label=\"Menu\" aria-expanded=\"false\" data-toggle data-fh=\"BRG-1.1\"><span class=\"fh-burger__glyph\" aria-hidden=\"true\"></span></button>\n  <button class=\"fh-burger\" type=\"button\" aria-label=\"Close\" aria-expanded=\"true\" data-toggle data-fh=\"BRG-1.1\"><span class=\"fh-burger__glyph\" aria-hidden=\"true\"></span></button>\n  <button class=\"fh-burger\" type=\"button\" aria-label=\"Menu\" aria-expanded=\"false\" disabled data-toggle data-fh=\"BRG-1.1\"><span class=\"fh-burger__glyph\" aria-hidden=\"true\"></span></button>\n</div>",
+          "markupFrom": "variant"
+        },
+        {
+          "id": "BRG-2",
+          "name": "Labelled",
+          "summary": "",
+          "variants": [
+            "BRG-2.1",
+            "BRG-2.2"
+          ],
+          "markup": "<div class=\"fh-cluster\">\n  <button class=\"fh-burger fh-burger--etched\" type=\"button\" aria-label=\"Menu\" aria-expanded=\"false\" data-toggle data-fh=\"BRG-2.1\"><span class=\"fh-burger__glyph\" aria-hidden=\"true\"></span><span class=\"fh-burger__label\" data-closed=\"Menu\" data-open=\"Close\" aria-hidden=\"true\"></span></button>\n  <button class=\"fh-burger fh-burger--etched\" type=\"button\" aria-label=\"Close\" aria-expanded=\"true\" data-toggle data-fh=\"BRG-2.1\"><span class=\"fh-burger__glyph\" aria-hidden=\"true\"></span><span class=\"fh-burger__label\" data-closed=\"Menu\" data-open=\"Close\" aria-hidden=\"true\"></span></button>\n  <button class=\"fh-burger fh-burger--etched\" type=\"button\" aria-label=\"Menu\" aria-expanded=\"false\" disabled data-toggle data-fh=\"BRG-2.1\"><span class=\"fh-burger__glyph\" aria-hidden=\"true\"></span><span class=\"fh-burger__label\" data-closed=\"Menu\" data-open=\"Close\" aria-hidden=\"true\"></span></button>\n</div>",
+          "markupFrom": "variant"
+        },
+        {
+          "id": "BRG-3",
+          "name": "Morph",
+          "summary": "",
+          "variants": [
+            "BRG-3.1",
+            "BRG-3.2"
+          ],
+          "markup": "<div class=\"fh-cluster\">\n  <button class=\"fh-burger fh-burger--etched\" type=\"button\" aria-label=\"Menu\" aria-expanded=\"false\" data-toggle data-fh=\"BRG-3.1\"><span class=\"fh-burger__glyph\" aria-hidden=\"true\"></span></button>\n  <button class=\"fh-burger fh-burger--etched\" type=\"button\" aria-label=\"Close\" aria-expanded=\"true\" data-toggle data-fh=\"BRG-3.1\"><span class=\"fh-burger__glyph\" aria-hidden=\"true\"></span></button>\n  <button class=\"fh-burger fh-burger--etched\" type=\"button\" aria-label=\"Menu\" aria-expanded=\"false\" disabled data-toggle data-fh=\"BRG-3.1\"><span class=\"fh-burger__glyph\" aria-hidden=\"true\"></span></button>\n</div>",
+          "markupFrom": "variant"
+        }
+      ],
+      "variants": [
+        {
+          "id": "BRG-1.1",
+          "group": "BRG-1",
+          "name": "Bare",
+          "classes": [
+            "fh-cluster",
+            "fh-burger",
+            "fh-burger__glyph"
+          ],
+          "config": {},
+          "markup": "<div class=\"fh-cluster\">\n  <button class=\"fh-burger\" type=\"button\" aria-label=\"Menu\" aria-expanded=\"false\" data-toggle data-fh=\"BRG-1.1\"><span class=\"fh-burger__glyph\" aria-hidden=\"true\"></span></button>\n  <button class=\"fh-burger\" type=\"button\" aria-label=\"Close\" aria-expanded=\"true\" data-toggle data-fh=\"BRG-1.1\"><span class=\"fh-burger__glyph\" aria-hidden=\"true\"></span></button>\n  <button class=\"fh-burger\" type=\"button\" aria-label=\"Menu\" aria-expanded=\"false\" disabled data-toggle data-fh=\"BRG-1.1\"><span class=\"fh-burger__glyph\" aria-hidden=\"true\"></span></button>\n</div>",
+          "status": "live",
+          "tier": "free"
+        },
+        {
+          "id": "BRG-1.2",
+          "group": "BRG-1",
+          "name": "Etched",
+          "classes": [
+            "fh-cluster",
+            "fh-burger",
+            "fh-burger--etched",
+            "fh-burger__glyph"
+          ],
+          "config": {},
+          "markup": "<div class=\"fh-cluster\">\n  <button class=\"fh-burger fh-burger--etched\" type=\"button\" aria-label=\"Menu\" aria-expanded=\"false\" data-toggle data-fh=\"BRG-1.2\"><span class=\"fh-burger__glyph\" aria-hidden=\"true\"></span></button>\n  <button class=\"fh-burger fh-burger--etched\" type=\"button\" aria-label=\"Close\" aria-expanded=\"true\" data-toggle data-fh=\"BRG-1.2\"><span class=\"fh-burger__glyph\" aria-hidden=\"true\"></span></button>\n  <button class=\"fh-burger fh-burger--etched\" type=\"button\" aria-label=\"Menu\" aria-expanded=\"false\" disabled data-toggle data-fh=\"BRG-1.2\"><span class=\"fh-burger__glyph\" aria-hidden=\"true\"></span></button>\n</div>",
+          "status": "live",
+          "tier": "free"
+        },
+        {
+          "id": "BRG-1.3",
+          "group": "BRG-1",
+          "name": "Toned",
+          "classes": [
+            "fh-cluster",
+            "fh-burger",
+            "fh-burger--toned",
+            "fh-burger__glyph"
+          ],
+          "config": {},
+          "markup": "<div class=\"fh-cluster\">\n  <button class=\"fh-burger fh-burger--toned\" type=\"button\" aria-label=\"Menu\" aria-expanded=\"false\" data-toggle data-fh=\"BRG-1.3\"><span class=\"fh-burger__glyph\" aria-hidden=\"true\"></span></button>\n  <button class=\"fh-burger fh-burger--toned\" type=\"button\" aria-label=\"Close\" aria-expanded=\"true\" data-toggle data-fh=\"BRG-1.3\"><span class=\"fh-burger__glyph\" aria-hidden=\"true\"></span></button>\n  <button class=\"fh-burger fh-burger--toned\" type=\"button\" aria-label=\"Menu\" aria-expanded=\"false\" disabled data-toggle data-fh=\"BRG-1.3\"><span class=\"fh-burger__glyph\" aria-hidden=\"true\"></span></button>\n</div>",
+          "status": "live",
+          "tier": "free"
+        },
+        {
+          "id": "BRG-2.1",
+          "group": "BRG-2",
+          "name": "Etched with label",
+          "classes": [
+            "fh-cluster",
+            "fh-burger",
+            "fh-burger--etched",
+            "fh-burger__glyph",
+            "fh-burger__label"
+          ],
+          "config": {},
+          "markup": "<div class=\"fh-cluster\">\n  <button class=\"fh-burger fh-burger--etched\" type=\"button\" aria-label=\"Menu\" aria-expanded=\"false\" data-toggle data-fh=\"BRG-2.1\"><span class=\"fh-burger__glyph\" aria-hidden=\"true\"></span><span class=\"fh-burger__label\" data-closed=\"Menu\" data-open=\"Close\" aria-hidden=\"true\"></span></button>\n  <button class=\"fh-burger fh-burger--etched\" type=\"button\" aria-label=\"Close\" aria-expanded=\"true\" data-toggle data-fh=\"BRG-2.1\"><span class=\"fh-burger__glyph\" aria-hidden=\"true\"></span><span class=\"fh-burger__label\" data-closed=\"Menu\" data-open=\"Close\" aria-hidden=\"true\"></span></button>\n  <button class=\"fh-burger fh-burger--etched\" type=\"button\" aria-label=\"Menu\" aria-expanded=\"false\" disabled data-toggle data-fh=\"BRG-2.1\"><span class=\"fh-burger__glyph\" aria-hidden=\"true\"></span><span class=\"fh-burger__label\" data-closed=\"Menu\" data-open=\"Close\" aria-hidden=\"true\"></span></button>\n</div>",
+          "status": "live",
+          "tier": "free"
+        },
+        {
+          "id": "BRG-2.2",
+          "group": "BRG-2",
+          "name": "Toned with label",
+          "classes": [
+            "fh-cluster",
+            "fh-burger",
+            "fh-burger--toned",
+            "fh-burger__glyph",
+            "fh-burger__label"
+          ],
+          "config": {},
+          "markup": "<div class=\"fh-cluster\">\n  <button class=\"fh-burger fh-burger--toned\" type=\"button\" aria-label=\"Menu\" aria-expanded=\"false\" data-toggle data-fh=\"BRG-2.2\"><span class=\"fh-burger__glyph\" aria-hidden=\"true\"></span><span class=\"fh-burger__label\" data-closed=\"Menu\" data-open=\"Close\" aria-hidden=\"true\"></span></button>\n  <button class=\"fh-burger fh-burger--toned\" type=\"button\" aria-label=\"Close\" aria-expanded=\"true\" data-toggle data-fh=\"BRG-2.2\"><span class=\"fh-burger__glyph\" aria-hidden=\"true\"></span><span class=\"fh-burger__label\" data-closed=\"Menu\" data-open=\"Close\" aria-hidden=\"true\"></span></button>\n  <button class=\"fh-burger fh-burger--toned\" type=\"button\" aria-label=\"Menu\" aria-expanded=\"false\" disabled data-toggle data-fh=\"BRG-2.2\"><span class=\"fh-burger__glyph\" aria-hidden=\"true\"></span><span class=\"fh-burger__label\" data-closed=\"Menu\" data-open=\"Close\" aria-hidden=\"true\"></span></button>\n</div>",
+          "status": "live",
+          "tier": "free"
+        },
+        {
+          "id": "BRG-3.1",
+          "group": "BRG-3",
+          "name": "Cross",
+          "classes": [
+            "fh-cluster",
+            "fh-burger",
+            "fh-burger--etched",
+            "fh-burger__glyph"
+          ],
+          "config": {},
+          "markup": "<div class=\"fh-cluster\">\n  <button class=\"fh-burger fh-burger--etched\" type=\"button\" aria-label=\"Menu\" aria-expanded=\"false\" data-toggle data-fh=\"BRG-3.1\"><span class=\"fh-burger__glyph\" aria-hidden=\"true\"></span></button>\n  <button class=\"fh-burger fh-burger--etched\" type=\"button\" aria-label=\"Close\" aria-expanded=\"true\" data-toggle data-fh=\"BRG-3.1\"><span class=\"fh-burger__glyph\" aria-hidden=\"true\"></span></button>\n  <button class=\"fh-burger fh-burger--etched\" type=\"button\" aria-label=\"Menu\" aria-expanded=\"false\" disabled data-toggle data-fh=\"BRG-3.1\"><span class=\"fh-burger__glyph\" aria-hidden=\"true\"></span></button>\n</div>",
+          "status": "live",
+          "tier": "free"
+        },
+        {
+          "id": "BRG-3.2",
+          "group": "BRG-3",
+          "name": "Back arrow",
+          "classes": [
+            "fh-cluster",
+            "fh-burger",
+            "fh-burger--etched",
+            "fh-burger__glyph"
+          ],
+          "config": {},
+          "markup": "<div class=\"fh-cluster\">\n  <button class=\"fh-burger fh-burger--etched\" type=\"button\" aria-label=\"Menu\" aria-expanded=\"false\" data-fh-morph=\"arrow\" data-toggle data-fh=\"BRG-3.2\"><span class=\"fh-burger__glyph\" aria-hidden=\"true\"></span></button>\n  <button class=\"fh-burger fh-burger--etched\" type=\"button\" aria-label=\"Close\" aria-expanded=\"true\" data-fh-morph=\"arrow\" data-toggle data-fh=\"BRG-3.2\"><span class=\"fh-burger__glyph\" aria-hidden=\"true\"></span></button>\n  <button class=\"fh-burger fh-burger--etched\" type=\"button\" aria-label=\"Menu\" aria-expanded=\"false\" data-fh-morph=\"arrow\" disabled data-toggle data-fh=\"BRG-3.2\"><span class=\"fh-burger__glyph\" aria-hidden=\"true\"></span></button>\n</div>",
+          "status": "live",
+          "tier": "free"
+        }
+      ],
       "stageClasses": [
+        "fh-stack",
+        "fh-stack--lg",
+        "fh-cluster",
         "fh-burger",
-        "fh-burger--boxed",
-        "fh-burger--open",
-        "fh-burger--label",
-        "fh-burger--arrow",
-        "fh-burger--spin",
-        "fh-burger--squeeze",
-        "fh-burger--minus",
-        "fh-burger--plus",
-        "fh-burger--dots",
-        "fh-burger--tone"
+        "fh-burger__glyph",
+        "fh-burger--etched",
+        "fh-burger--toned",
+        "fh-burger__label"
       ],
       "layer": "part",
       "transparent": false,
@@ -9709,8 +9843,9 @@
       "stageClasses": [
         "fh-stack",
         "fh-burger",
-        "fh-burger--boxed",
-        "fh-burger--label",
+        "fh-burger--etched",
+        "fh-burger__glyph",
+        "fh-burger__label",
         "fh-drawer",
         "fh-drawer__group",
         "fh-label"
@@ -38254,6 +38389,7 @@
     "fh-steps": "STP",
     "fh-row": "LST",
     "fh-image-stack": "IMS",
+    "fh-burger": "BRG",
     "fh-account-menu": "PRF",
     "fh-sidecar": "SDC",
     "fh-tpl": "TPL",

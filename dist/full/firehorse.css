@@ -17755,64 +17755,34 @@
   }
 
   .fh-burger {
-    --_w: var(--fh-burger-size, 1.25rem);
-    --_t: var(--fh-border-heavy);
-    --_gap: calc(var(--_w) * .3);
+    --_h: var(--fh-size-control, var(--fh-control-height));
+    --_w: var(--fh-burger-glyph, calc(var(--fh-size-icon, 1rem) * 1.125));
+    --_bar: var(--fh-burger-bar, max(1.5px, calc(var(--fh-size-icon, 1rem) * .125)));
+    --_gap: calc(var(--_w) * .32);
     --_dur: var(--fh-duration-base);
-    justify-content: center;
-    align-items: center;
-    gap: var(--fh-gap-related);
-    min-block-size: 2.5rem;
-    min-inline-size: 2.5rem;
-    padding: 0 var(--fh-inset-tight);
-    border: var(--fh-border-thin) var(--fh-card-border-style, solid) transparent;
-    border-radius: var(--fh-radius-sm);
-    color: var(--fh-color-text);
-    font-family: var(--fh-font-mono);
-    font-size: var(--fh-text-label);
-    letter-spacing: var(--fh-tracking-wider);
-    text-transform: uppercase;
+    --_etch: var(--fh-border-thin) var(--fh-card-border-style, dashed);
+    --_ink: var(--fh-color-text);
+    min-inline-size: var(--_h);
+    block-size: var(--_h);
+    border: var(--_etch) transparent;
+    border-radius: var(--fh-radius-pill);
+    color: var(--_ink);
+    font: inherit;
     cursor: var(--fh-cursor-action);
     -webkit-tap-highlight-color: transparent;
+    transition: background-color var(--fh-duration-fast) var(--fh-ease-out), border-color var(--_dur) var(--fh-ease-out), color var(--_dur) var(--fh-ease-out);
     background: none;
+    flex: none;
+    justify-content: center;
+    align-items: center;
+    gap: 0;
+    margin: 0;
+    padding: 0;
     display: inline-flex;
     position: relative;
 
-    & > span {
-      inline-size: var(--_w);
-      block-size: var(--_t);
-      border-radius: var(--_t);
-      transition: background-color var(--_dur), rotate var(--_dur) var(--fh-ease-out), translate var(--_dur) var(--fh-ease-out), inline-size var(--_dur);
-      background-color: currentColor;
-      display: block;
-      position: relative;
-
-      &:before, &:after {
-        content: "";
-        border-radius: inherit;
-        block-size: 100%;
-        inline-size: 100%;
-        transition: rotate var(--_dur) var(--fh-ease-out), translate var(--_dur) var(--fh-ease-out), inline-size var(--_dur), opacity var(--_dur);
-        background-color: currentColor;
-        position: absolute;
-        inset-inline-start: 0;
-      }
-
-      &:before {
-        translate: 0 calc(var(--_gap) * -1);
-      }
-
-      &:after {
-        translate: 0 var(--_gap);
-      }
-    }
-
-    &:hover > span:after {
-      inline-size: 70%;
-    }
-
     &:hover {
-      background-color: color-mix(in oklab, var(--fh-color-text) 7%, transparent);
+      background-color: var(--fh-color-field-hover);
     }
 
     &:focus-visible {
@@ -17823,129 +17793,160 @@
     &:disabled {
       opacity: .4;
       cursor: not-allowed;
+      background: none;
     }
   }
 
-  .fh-burger--boxed {
-    border-color: var(--fh-color-border-strong);
+  .fh-burger--etched {
+    border-color: var(--fh-color-etch);
   }
 
-  .fh-burger--tone {
-    color: var(--fh-tone);
+  .fh-burger--toned {
+    background-color: color-mix(in oklab, var(--fh-color-text) 6%, var(--fh-color-canvas));
   }
 
-  :is(.fh-burger[aria-expanded="true"], .fh-burger:has( + :popover-open), .fh-burger--open) {
-    & > span {
+  .fh-burger--toned:hover {
+    background-color: color-mix(in oklab, var(--fh-color-text) 10%, var(--fh-color-canvas));
+  }
+
+  .fh-burger__glyph {
+    inline-size: var(--_w);
+    block-size: var(--_bar);
+    margin-inline: calc((var(--_h) - var(--_w)) / 2 - var(--fh-border-thin));
+    border-radius: var(--_bar);
+    transition: background-color var(--_dur), rotate var(--_dur) var(--fh-ease-out), inline-size var(--_dur) var(--fh-ease-out);
+    background-color: currentColor;
+    flex: none;
+    display: block;
+    position: relative;
+
+    &:before, &:after {
+      content: "";
+      border-radius: inherit;
+      block-size: 100%;
+      inline-size: 100%;
+      transition: rotate var(--_dur) var(--fh-ease-out), translate var(--_dur) var(--fh-ease-out), inline-size var(--_dur) var(--fh-ease-out);
+      background-color: currentColor;
+      position: absolute;
+      inset-inline-start: 0;
+    }
+
+    &:before {
+      translate: 0 calc(-1 * var(--_gap));
+    }
+
+    &:after {
+      translate: 0 var(--_gap);
+    }
+  }
+
+  .fh-burger:hover:not(:disabled) .fh-burger__glyph:after {
+    inline-size: 62%;
+  }
+
+  .fh-burger__label {
+    padding-inline: var(--fh-size-control-pad, var(--fh-inset-tile)) var(--fh-size-control-pad, var(--fh-inset-tile));
+    color: var(--fh-color-text-muted);
+    font-family: var(--fh-font-mono);
+    font-size: var(--fh-size-inline-text, var(--fh-text-label));
+    font-weight: var(--fh-weight-medium);
+    letter-spacing: var(--fh-tracking-wider);
+    text-transform: uppercase;
+    white-space: nowrap;
+    align-self: stretch;
+    align-items: center;
+    margin-inline-start: calc(-1 * (var(--_h) - var(--_w)) / 2 + var(--fh-size-gap, .5rem));
+    line-height: 1;
+    display: inline-flex;
+    position: relative;
+
+    &:before {
+      content: "";
+      border-inline-start: var(--_etch) var(--fh-color-etch);
+      position: absolute;
+      inset-block: 30%;
+      inset-inline-start: 0;
+    }
+
+    &:after {
+      content: attr(data-closed);
+    }
+  }
+
+  .fh-burger:has(.fh-burger__label) {
+    padding-inline-end: 0;
+  }
+
+  :is(.fh-burger[aria-expanded="true"], .fh-burger:has( + :popover-open)) {
+    --_ink: var(--fh-color-accent);
+
+    &.fh-burger--etched {
+      border-color: color-mix(in oklab, var(--fh-color-accent) 60%, transparent);
+    }
+
+    & .fh-burger__label {
+      color: var(--fh-color-accent);
+    }
+
+    & .fh-burger__label:after {
+      content: attr(data-open);
+    }
+
+    & .fh-burger__glyph {
       background-color: #0000;
     }
 
-    & > span:before {
+    & .fh-burger__glyph:before {
       inline-size: 100%;
       translate: 0;
       rotate: 45deg;
     }
 
-    & > span:after {
+    & .fh-burger__glyph:after {
       inline-size: 100%;
       translate: 0;
       rotate: -45deg;
     }
   }
 
-  :is(.fh-burger[aria-expanded="true"], .fh-burger:has( + :popover-open), .fh-burger--open).fh-burger--arrow {
-    & > span {
-      background-color: currentColor;
-    }
+  :is(.fh-burger[aria-expanded="true"], .fh-burger:has( + :popover-open))[data-fh-morph="arrow"] .fh-burger__glyph {
+    background-color: currentColor;
 
-    & > span:before {
+    &:before {
       inline-size: 55%;
       translate: -1px calc(var(--_w) * -.17);
       rotate: -40deg;
     }
 
-    & > span:after {
+    &:after {
       inline-size: 55%;
       translate: -1px calc(var(--_w) * .17);
       rotate: 40deg;
     }
   }
 
-  :is(.fh-burger[aria-expanded="true"], .fh-burger:has( + :popover-open), .fh-burger--open).fh-burger--minus {
-    & > span {
-      background-color: currentColor;
-    }
-
-    & > span:before, & > span:after {
-      opacity: 0;
-      translate: 0;
-      rotate: 0deg;
+  @media (pointer: coarse) {
+    .fh-burger:before {
+      content: "";
+      inset: min(0px, calc((var(--_h) - var(--fh-tap-target, 2.75rem)) / 2));
+      position: absolute;
     }
   }
 
-  :is(.fh-burger[aria-expanded="true"], .fh-burger:has( + :popover-open), .fh-burger--open).fh-burger--spin > span {
-    rotate: 180deg;
-  }
-
-  .fh-burger--squeeze > span:before, .fh-burger--squeeze > span:after {
-    transition-delay: 0s, var(--_dur);
-    transition-property: rotate, translate;
-  }
-
-  :is(.fh-burger[aria-expanded="true"], .fh-burger:has( + :popover-open), .fh-burger--open).fh-burger--squeeze > span:before, :is(.fh-burger[aria-expanded="true"], .fh-burger:has( + :popover-open), .fh-burger--open).fh-burger--squeeze > span:after {
-    transition-delay: var(--_dur), 0s;
-  }
-
-  .fh-burger--plus > span:before {
-    translate: 0;
-    rotate: 90deg;
-  }
-
-  .fh-burger--plus > span:after {
-    opacity: 0;
-  }
-
-  :is(.fh-burger[aria-expanded="true"], .fh-burger:has( + :popover-open), .fh-burger--open).fh-burger--plus > span {
-    background-color: currentColor;
-    rotate: 45deg;
-  }
-
-  :is(.fh-burger[aria-expanded="true"], .fh-burger:has( + :popover-open), .fh-burger--open).fh-burger--plus > span:after {
-    opacity: 0;
-  }
-
-  :is(.fh-burger[aria-expanded="true"], .fh-burger:has( + :popover-open), .fh-burger--open).fh-burger--plus > span:before {
-    rotate: 90deg;
-  }
-
-  .fh-burger--dots > span {
-    block-size: 4px;
-    inline-size: 4px;
-
-    &:before, &:after {
-      block-size: 4px;
-      inline-size: 4px;
-      translate: 0 calc(var(--_gap) * -1.2);
-    }
-
-    &:after {
-      translate: 0 calc(var(--_gap) * 1.2);
+  @media (prefers-reduced-motion: reduce) {
+    .fh-burger, .fh-burger__glyph, .fh-burger__glyph:before, .fh-burger__glyph:after {
+      transition: none;
     }
   }
 
-  :is(.fh-burger[aria-expanded="true"], .fh-burger:has( + :popover-open), .fh-burger--open).fh-burger--dots > span {
-    &:before, &:after {
-      inline-size: var(--_w);
-      block-size: var(--_t);
-      inset-inline-start: calc((var(--_w) - var(--fh-gap-bound)) / -2);
+  @media (forced-colors: active) {
+    .fh-burger__glyph, .fh-burger__glyph:before, .fh-burger__glyph:after {
+      background-color: buttontext;
     }
-  }
 
-  .fh-burger--label:after {
-    content: var(--fh-burger-label, "Menu");
-  }
-
-  :is(.fh-burger[aria-expanded="true"], .fh-burger:has( + :popover-open), .fh-burger--open).fh-burger--label:after {
-    content: var(--fh-burger-label-open, "Close");
+    :is(.fh-burger[aria-expanded="true"], .fh-burger:has( + :popover-open)) .fh-burger__glyph {
+      background-color: #0000;
+    }
   }
 
   .fh-overlay-nav {
@@ -18891,7 +18892,7 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .fh-dialog--float, .fh-overlay-nav, .fh-overlay-nav li, .fh-burger > span, .fh-burger > span:before, .fh-burger > span:after {
+    .fh-dialog--float, .fh-overlay-nav, .fh-overlay-nav li, .fh-burger__glyph, .fh-burger__glyph:before, .fh-burger__glyph:after {
       transition-duration: .01ms;
     }
   }

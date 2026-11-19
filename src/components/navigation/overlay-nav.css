@@ -6,7 +6,7 @@
 @layer fh.components {
   /* —— Overlay navigation ————————————————————————————————————
    * A full-screen menu with big links that cascade in.
-   *   <button class="fh-burger" popovertarget="site-nav" aria-label="Menu"><span></span></button>
+   *   <button class="fh-burger" popovertarget="site-nav" aria-label="Menu"><span class="fh-burger__glyph" aria-hidden="true"></span></button>
    *   <nav class="fh-overlay-nav" id="site-nav" popover>
    *     <ol><li><a href="/work">Work</a></li>…</ol>
    *     <div class="fh-overlay-nav__aside">…</div>
