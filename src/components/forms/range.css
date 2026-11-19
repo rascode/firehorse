@@ -3,17 +3,17 @@
  * components/forms · layer fh.components · docs /forms/#FLD
  * Moved out of Upload into Field (Rascode, 2026-11-19: the choice "Dropzone only"). On the size scale: data-fh-size
  * (xs to xl) sets the thumb on the icon rail (12 to 20px), the bar a quarter of it (3 to 5px) and the slider's height
- * on the badge rail; density never changes it. The labelled range field waits for the Components list.
+ * on the badge rail; density never changes it. The range field (FLD-7) is a labelled field (FLD-1) with the live value in its
+ * end slot (Rascode, 2026-11-19: "One field, an end slot"): fh-range-field is gone.
  */
 
 @layer fh.components {
   /* —— Range ——
    *   <input class="fh-range" type="range" min="0" max="100" value="40">
    *
-   * Range field: the label and a live output share one line (the output at
-   * the end, muted, tabular). The range sits on the next line. The host
+   * Range field (FLD-7): a labelled field; the live output sits in the end slot, the range on the next line. The host
    * writes the output; there is no script.
-   *   <div class="fh-range-field">
+   *   <div class="fh-field">
    *     <label for="ink">Ink coverage</label>
    *     <output for="ink">40</output>
    *     <input class="fh-range" id="ink" type="range" min="0" max="100" value="40">
@@ -85,46 +85,6 @@
     &:disabled {
       cursor: not-allowed;
       opacity: 0.45;
-    }
-  }
-
-  .fh-range-field {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: baseline;
-    gap: calc(var(--fh-size-gap, 0.5rem) / 2) var(--fh-size-gap, 0.5rem);
-
-    & > label {
-      min-inline-size: 0;
-      color: var(--fh-color-text-muted);
-      font-family: var(--fh-type-label-family, var(--fh-font-mono));
-      font-size: var(--fh-type-label);
-      font-weight: var(--fh-type-label-weight);
-      letter-spacing: var(--fh-type-label-tracking);
-      line-height: var(--fh-leading-snug);
-      text-transform: var(--fh-type-label-case);
-    }
-
-    & > output {
-      justify-self: end;
-      margin: 0;
-      padding: 0;
-      border: 0;
-      background: none;
-      color: var(--fh-color-text-muted);
-      font-family: var(--fh-type-figure-family, var(--fh-font-mono));
-      font-size: var(--fh-type-value);
-      font-weight: var(--fh-type-value-weight);
-      letter-spacing: var(--fh-type-figure-tracking);
-      font-variant-numeric: tabular-nums;
-    }
-
-    & > .fh-range {
-      grid-column: 1 / -1;
-    }
-
-    &:has(:disabled) > :is(label, output) {
-      color: var(--fh-color-text-subtle);
     }
   }
 

@@ -24362,9 +24362,7 @@
         "fh-money",
         "fh-money__currency",
         "fh-money__select",
-        "fh-range",
-        "fh-stack",
-        "fh-range-field"
+        "fh-range"
       ],
       "markup": "<div class=\"fh-cluster\" style=\"flex-wrap: nowrap; align-items: flex-start\"><div data-fh-size=\"xs\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-field\" data-fh=\"FLD-1.1\"><label for=\"f11-xs\">Work email</label><input class=\"fh-input\" id=\"f11-xs\" type=\"email\" required placeholder=\"you@company.com\" data-fh=\"FLD\"></div></div><div data-fh-size=\"sm\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-field\" data-fh=\"FLD-1.1\"><label for=\"f11-sm\">Work email</label><input class=\"fh-input\" id=\"f11-sm\" type=\"email\" required placeholder=\"you@company.com\" data-fh=\"FLD\"></div></div><div data-fh-size=\"md\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-field\" data-fh=\"FLD-1.1\"><label for=\"f11-md\">Work email</label><input class=\"fh-input\" id=\"f11-md\" type=\"email\" required placeholder=\"you@company.com\" data-fh=\"FLD\"></div></div><div data-fh-size=\"lg\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-field\" data-fh=\"FLD-1.1\"><label for=\"f11-lg\">Work email</label><input class=\"fh-input\" id=\"f11-lg\" type=\"email\" required placeholder=\"you@company.com\" data-fh=\"FLD\"></div></div><div data-fh-size=\"xl\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-field\" data-fh=\"FLD-1.1\"><label for=\"f11-xl\">Work email</label><input class=\"fh-input\" id=\"f11-xl\" type=\"email\" required placeholder=\"you@company.com\" data-fh=\"FLD\"></div></div></div>",
       "groups": [
@@ -24468,15 +24466,14 @@
         {
           "id": "FLD-7",
           "name": "Range field",
-          "summary": "The label and the live value share the first line. The range sits below. The host writes the output; there is no script. A disabled field mutes the label and the value.",
-          "variants": [],
-          "markup": "<div class=\"fh-stack\">\n  <div class=\"fh-range-field\" data-tone=\"sky\" data-fh=\"FLD-7\">\n    <label for=\"ink-coverage\">Ink coverage</label>\n    <output for=\"ink-coverage\">40</output>\n    <input class=\"fh-range\" id=\"ink-coverage\" type=\"range\" min=\"0\" max=\"100\" value=\"40\" data-fh=\"FLD\">\n  </div>\n  <div class=\"fh-range-field\" data-fh=\"FLD-7\">\n    <label for=\"print-size\">Print size</label>\n    <output for=\"print-size\">12</output>\n    <input class=\"fh-range\" id=\"print-size\" type=\"range\" min=\"8\" max=\"16\" value=\"12\" disabled data-fh=\"FLD\">\n  </div>\n</div>",
-          "markupFrom": "group",
-          "classes": [
-            "fh-stack",
-            "fh-range-field",
-            "fh-range"
+          "summary": "A labelled field holding a range: the label and the live value share the first line (the value in the end slot, mono with tabular figures), the slider sits below. The host writes the output; there is no script. One data-fh-size sets the label, the value and the slider together. Neutral: the fill is the ink, data-tone on the range colours it. A disabled range mutes the label and the value. Each row runs extra small to extra large.",
+          "variants": [
+            "FLD-7.1",
+            "FLD-7.2",
+            "FLD-7.3"
           ],
+          "markup": "<dl class=\"fh-dl site-rows\">\n  <div><dt>Range field</dt><dd><div class=\"fh-cluster\" style=\"flex-wrap: nowrap; align-items: flex-start\"><div data-fh-size=\"xs\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-field\" data-fh=\"FLD-7.1\"><label for=\"f71-xs\">Ink coverage</label><output for=\"f71-xs\">40</output><input class=\"fh-range\" id=\"f71-xs\" type=\"range\" min=\"0\" max=\"100\" value=\"40\" data-fh=\"FLD\"></div></div><div data-fh-size=\"sm\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-field\" data-fh=\"FLD-7.1\"><label for=\"f71-sm\">Ink coverage</label><output for=\"f71-sm\">40</output><input class=\"fh-range\" id=\"f71-sm\" type=\"range\" min=\"0\" max=\"100\" value=\"40\" data-fh=\"FLD\"></div></div><div data-fh-size=\"md\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-field\" data-fh=\"FLD-7.1\"><label for=\"f71-md\">Ink coverage</label><output for=\"f71-md\">40</output><input class=\"fh-range\" id=\"f71-md\" type=\"range\" min=\"0\" max=\"100\" value=\"40\" data-fh=\"FLD\"></div></div><div data-fh-size=\"lg\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-field\" data-fh=\"FLD-7.1\"><label for=\"f71-lg\">Ink coverage</label><output for=\"f71-lg\">40</output><input class=\"fh-range\" id=\"f71-lg\" type=\"range\" min=\"0\" max=\"100\" value=\"40\" data-fh=\"FLD\"></div></div><div data-fh-size=\"xl\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-field\" data-fh=\"FLD-7.1\"><label for=\"f71-xl\">Ink coverage</label><output for=\"f71-xl\">40</output><input class=\"fh-range\" id=\"f71-xl\" type=\"range\" min=\"0\" max=\"100\" value=\"40\" data-fh=\"FLD\"></div></div></div></dd></div>\n  <div><dt>Range field, toned</dt><dd><div class=\"fh-cluster\" style=\"flex-wrap: nowrap; align-items: flex-start\"><div data-fh-size=\"xs\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-field\" data-fh=\"FLD-7.2\"><label for=\"f72-xs\">Volume</label><output for=\"f72-xs\">72%</output><input class=\"fh-range\" id=\"f72-xs\" type=\"range\" min=\"0\" max=\"100\" value=\"72\" data-tone=\"sky\" data-fh=\"FLD\"></div></div><div data-fh-size=\"sm\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-field\" data-fh=\"FLD-7.2\"><label for=\"f72-sm\">Volume</label><output for=\"f72-sm\">72%</output><input class=\"fh-range\" id=\"f72-sm\" type=\"range\" min=\"0\" max=\"100\" value=\"72\" data-tone=\"sky\" data-fh=\"FLD\"></div></div><div data-fh-size=\"md\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-field\" data-fh=\"FLD-7.2\"><label for=\"f72-md\">Volume</label><output for=\"f72-md\">72%</output><input class=\"fh-range\" id=\"f72-md\" type=\"range\" min=\"0\" max=\"100\" value=\"72\" data-tone=\"sky\" data-fh=\"FLD\"></div></div><div data-fh-size=\"lg\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-field\" data-fh=\"FLD-7.2\"><label for=\"f72-lg\">Volume</label><output for=\"f72-lg\">72%</output><input class=\"fh-range\" id=\"f72-lg\" type=\"range\" min=\"0\" max=\"100\" value=\"72\" data-tone=\"sky\" data-fh=\"FLD\"></div></div><div data-fh-size=\"xl\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-field\" data-fh=\"FLD-7.2\"><label for=\"f72-xl\">Volume</label><output for=\"f72-xl\">72%</output><input class=\"fh-range\" id=\"f72-xl\" type=\"range\" min=\"0\" max=\"100\" value=\"72\" data-tone=\"sky\" data-fh=\"FLD\"></div></div></div></dd></div>\n  <div><dt>Range field, disabled</dt><dd><div class=\"fh-cluster\" style=\"flex-wrap: nowrap; align-items: flex-start\"><div data-fh-size=\"xs\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-field\" data-fh=\"FLD-7.3\"><label for=\"f73-xs\">Print size</label><output for=\"f73-xs\">12</output><input class=\"fh-range\" id=\"f73-xs\" type=\"range\" min=\"8\" max=\"16\" value=\"12\" disabled data-fh=\"FLD\"></div></div><div data-fh-size=\"sm\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-field\" data-fh=\"FLD-7.3\"><label for=\"f73-sm\">Print size</label><output for=\"f73-sm\">12</output><input class=\"fh-range\" id=\"f73-sm\" type=\"range\" min=\"8\" max=\"16\" value=\"12\" disabled data-fh=\"FLD\"></div></div><div data-fh-size=\"md\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-field\" data-fh=\"FLD-7.3\"><label for=\"f73-md\">Print size</label><output for=\"f73-md\">12</output><input class=\"fh-range\" id=\"f73-md\" type=\"range\" min=\"8\" max=\"16\" value=\"12\" disabled data-fh=\"FLD\"></div></div><div data-fh-size=\"lg\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-field\" data-fh=\"FLD-7.3\"><label for=\"f73-lg\">Print size</label><output for=\"f73-lg\">12</output><input class=\"fh-range\" id=\"f73-lg\" type=\"range\" min=\"8\" max=\"16\" value=\"12\" disabled data-fh=\"FLD\"></div></div><div data-fh-size=\"xl\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-field\" data-fh=\"FLD-7.3\"><label for=\"f73-xl\">Print size</label><output for=\"f73-xl\">12</output><input class=\"fh-range\" id=\"f73-xl\" type=\"range\" min=\"8\" max=\"16\" value=\"12\" disabled data-fh=\"FLD\"></div></div></div></dd></div>\n</dl>",
+          "markupFrom": "group",
           "anchor": "c-range-field",
           "demo": true
         }
@@ -24954,6 +24951,48 @@
           ],
           "config": {},
           "markup": "<div class=\"fh-cluster\" style=\"flex-wrap: nowrap; align-items: center\"><div data-fh-size=\"xs\" style=\"flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center\"><input class=\"fh-range\" type=\"range\" min=\"0\" max=\"100\" value=\"40\" aria-label=\"Ink coverage\" data-fh=\"FLD-6.13\" disabled></div><div data-fh-size=\"sm\" style=\"flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center\"><input class=\"fh-range\" type=\"range\" min=\"0\" max=\"100\" value=\"40\" aria-label=\"Ink coverage\" data-fh=\"FLD-6.13\" disabled></div><div data-fh-size=\"md\" style=\"flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center\"><input class=\"fh-range\" type=\"range\" min=\"0\" max=\"100\" value=\"40\" aria-label=\"Ink coverage\" data-fh=\"FLD-6.13\" disabled></div><div data-fh-size=\"lg\" style=\"flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center\"><input class=\"fh-range\" type=\"range\" min=\"0\" max=\"100\" value=\"40\" aria-label=\"Ink coverage\" data-fh=\"FLD-6.13\" disabled></div><div data-fh-size=\"xl\" style=\"flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center\"><input class=\"fh-range\" type=\"range\" min=\"0\" max=\"100\" value=\"40\" aria-label=\"Ink coverage\" data-fh=\"FLD-6.13\" disabled></div></div>",
+          "status": "live",
+          "tier": "free"
+        },
+        {
+          "id": "FLD-7.1",
+          "group": "FLD-7",
+          "name": "Range field",
+          "classes": [
+            "fh-cluster",
+            "fh-field",
+            "fh-range"
+          ],
+          "config": {},
+          "markup": "<div class=\"fh-cluster\" style=\"flex-wrap: nowrap; align-items: flex-start\"><div data-fh-size=\"xs\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-field\" data-fh=\"FLD-7.1\"><label for=\"f71-xs\">Ink coverage</label><output for=\"f71-xs\">40</output><input class=\"fh-range\" id=\"f71-xs\" type=\"range\" min=\"0\" max=\"100\" value=\"40\" data-fh=\"FLD\"></div></div><div data-fh-size=\"sm\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-field\" data-fh=\"FLD-7.1\"><label for=\"f71-sm\">Ink coverage</label><output for=\"f71-sm\">40</output><input class=\"fh-range\" id=\"f71-sm\" type=\"range\" min=\"0\" max=\"100\" value=\"40\" data-fh=\"FLD\"></div></div><div data-fh-size=\"md\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-field\" data-fh=\"FLD-7.1\"><label for=\"f71-md\">Ink coverage</label><output for=\"f71-md\">40</output><input class=\"fh-range\" id=\"f71-md\" type=\"range\" min=\"0\" max=\"100\" value=\"40\" data-fh=\"FLD\"></div></div><div data-fh-size=\"lg\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-field\" data-fh=\"FLD-7.1\"><label for=\"f71-lg\">Ink coverage</label><output for=\"f71-lg\">40</output><input class=\"fh-range\" id=\"f71-lg\" type=\"range\" min=\"0\" max=\"100\" value=\"40\" data-fh=\"FLD\"></div></div><div data-fh-size=\"xl\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-field\" data-fh=\"FLD-7.1\"><label for=\"f71-xl\">Ink coverage</label><output for=\"f71-xl\">40</output><input class=\"fh-range\" id=\"f71-xl\" type=\"range\" min=\"0\" max=\"100\" value=\"40\" data-fh=\"FLD\"></div></div></div>",
+          "status": "live",
+          "tier": "free"
+        },
+        {
+          "id": "FLD-7.2",
+          "group": "FLD-7",
+          "name": "Range field, toned",
+          "classes": [
+            "fh-cluster",
+            "fh-field",
+            "fh-range"
+          ],
+          "config": {},
+          "markup": "<div class=\"fh-cluster\" style=\"flex-wrap: nowrap; align-items: flex-start\"><div data-fh-size=\"xs\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-field\" data-fh=\"FLD-7.2\"><label for=\"f72-xs\">Volume</label><output for=\"f72-xs\">72%</output><input class=\"fh-range\" id=\"f72-xs\" type=\"range\" min=\"0\" max=\"100\" value=\"72\" data-tone=\"sky\" data-fh=\"FLD\"></div></div><div data-fh-size=\"sm\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-field\" data-fh=\"FLD-7.2\"><label for=\"f72-sm\">Volume</label><output for=\"f72-sm\">72%</output><input class=\"fh-range\" id=\"f72-sm\" type=\"range\" min=\"0\" max=\"100\" value=\"72\" data-tone=\"sky\" data-fh=\"FLD\"></div></div><div data-fh-size=\"md\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-field\" data-fh=\"FLD-7.2\"><label for=\"f72-md\">Volume</label><output for=\"f72-md\">72%</output><input class=\"fh-range\" id=\"f72-md\" type=\"range\" min=\"0\" max=\"100\" value=\"72\" data-tone=\"sky\" data-fh=\"FLD\"></div></div><div data-fh-size=\"lg\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-field\" data-fh=\"FLD-7.2\"><label for=\"f72-lg\">Volume</label><output for=\"f72-lg\">72%</output><input class=\"fh-range\" id=\"f72-lg\" type=\"range\" min=\"0\" max=\"100\" value=\"72\" data-tone=\"sky\" data-fh=\"FLD\"></div></div><div data-fh-size=\"xl\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-field\" data-fh=\"FLD-7.2\"><label for=\"f72-xl\">Volume</label><output for=\"f72-xl\">72%</output><input class=\"fh-range\" id=\"f72-xl\" type=\"range\" min=\"0\" max=\"100\" value=\"72\" data-tone=\"sky\" data-fh=\"FLD\"></div></div></div>",
+          "status": "live",
+          "tier": "free"
+        },
+        {
+          "id": "FLD-7.3",
+          "group": "FLD-7",
+          "name": "Range field, disabled",
+          "classes": [
+            "fh-cluster",
+            "fh-field",
+            "fh-range"
+          ],
+          "config": {},
+          "markup": "<div class=\"fh-cluster\" style=\"flex-wrap: nowrap; align-items: flex-start\"><div data-fh-size=\"xs\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-field\" data-fh=\"FLD-7.3\"><label for=\"f73-xs\">Print size</label><output for=\"f73-xs\">12</output><input class=\"fh-range\" id=\"f73-xs\" type=\"range\" min=\"8\" max=\"16\" value=\"12\" disabled data-fh=\"FLD\"></div></div><div data-fh-size=\"sm\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-field\" data-fh=\"FLD-7.3\"><label for=\"f73-sm\">Print size</label><output for=\"f73-sm\">12</output><input class=\"fh-range\" id=\"f73-sm\" type=\"range\" min=\"8\" max=\"16\" value=\"12\" disabled data-fh=\"FLD\"></div></div><div data-fh-size=\"md\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-field\" data-fh=\"FLD-7.3\"><label for=\"f73-md\">Print size</label><output for=\"f73-md\">12</output><input class=\"fh-range\" id=\"f73-md\" type=\"range\" min=\"8\" max=\"16\" value=\"12\" disabled data-fh=\"FLD\"></div></div><div data-fh-size=\"lg\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-field\" data-fh=\"FLD-7.3\"><label for=\"f73-lg\">Print size</label><output for=\"f73-lg\">12</output><input class=\"fh-range\" id=\"f73-lg\" type=\"range\" min=\"8\" max=\"16\" value=\"12\" disabled data-fh=\"FLD\"></div></div><div data-fh-size=\"xl\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-field\" data-fh=\"FLD-7.3\"><label for=\"f73-xl\">Print size</label><output for=\"f73-xl\">12</output><input class=\"fh-range\" id=\"f73-xl\" type=\"range\" min=\"8\" max=\"16\" value=\"12\" disabled data-fh=\"FLD\"></div></div></div>",
           "status": "live",
           "tier": "free"
         }
@@ -41602,7 +41641,6 @@
     "fh-radius-scale",
     "fh-rail",
     "fh-range",
-    "fh-range-field",
     "fh-rating",
     "fh-record",
     "fh-record-table",

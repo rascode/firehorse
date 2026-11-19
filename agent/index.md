@@ -85,7 +85,7 @@
 | `EMP` | Empty state & banner | composite | Overlays & feedback | 1 Banner (2) · 2 Empty (1) | [open](https://firehorse.rascode.dev/components/overlays/empty-state-and-banner/) |
 | `AVT` | Avatars | part | Avatars | 1 Shapes (5) · 2 Presence (5) · 3 Lines (3) · 4 Generated (8) · 5 Groups (6) · 6 Kinds (6) | [open](https://firehorse.rascode.dev/components/avatars/avatars/) |
 | `AUT` | Sign in & sign up | composite | Forms | 1 Layouts (4) · 2 Method (1) | [open](https://firehorse.rascode.dev/forms/sign-in-and-sign-up/) |
-| `FLD` | Fields | part | Fields & choices | 1 Labelled field (7) · 2 Dictation (3) · 3 Quiet (3) · 4 Password reveal (1) · 6 Controls (13) · 7 Range field | [open](https://firehorse.rascode.dev/forms/fields/) |
+| `FLD` | Fields | part | Fields & choices | 1 Labelled field (7) · 2 Dictation (3) · 3 Quiet (3) · 4 Password reveal (1) · 6 Controls (13) · 7 Range field (3) | [open](https://firehorse.rascode.dev/forms/fields/) |
 | `SEG` | Segment switch | part | Fields & choices | 1 Switch (3) · 2 Toggle (5) | [open](https://firehorse.rascode.dev/forms/segment-switch/) |
 | `CHO` | Choices | part | Fields & choices | 1 Choice row (2) | [open](https://firehorse.rascode.dev/forms/choices/) |
 | `UPD` | Upload | part | Fields & choices | 1 Compact dropzone (4) · 2 Dropzone (4) | [open](https://firehorse.rascode.dev/forms/upload/) |
@@ -3665,7 +3665,7 @@ The "Required" chip comes from the input's own required attribute and settles to
 
 Layer: part. Slots: `label` `hint` `error` `currency` `input`.
 
-Classes: `fh-cluster` `fh-field` `fh-input` `fh-field--optional` `fh-input-group` `fh-textarea` `fh-field__hint` `fh-field__error` `fh-field__value` `fh-select-wrap` `fh-select` `fh-field--beside` `fh-segment` `fh-segment--mode` `fh-dictate` `fh-dictate__mode` `fh-dictate__live` `fh-dictate__wave` `fh-dictate__clock` `fh-dictate__interim` `fh-dictate__error` `fh-icon` `fh-textarea--quiet` `fh-input--quiet` `fh-select--quiet` `fh-input-reveal` `fh-money` `fh-money__currency` `fh-money__select` `fh-range` `fh-stack` `fh-range-field`
+Classes: `fh-cluster` `fh-field` `fh-input` `fh-field--optional` `fh-input-group` `fh-textarea` `fh-field__hint` `fh-field__error` `fh-field__value` `fh-select-wrap` `fh-select` `fh-field--beside` `fh-segment` `fh-segment--mode` `fh-dictate` `fh-dictate__mode` `fh-dictate__live` `fh-dictate__wave` `fh-dictate__clock` `fh-dictate__interim` `fh-dictate__error` `fh-icon` `fh-textarea--quiet` `fh-input--quiet` `fh-select--quiet` `fh-input-reveal` `fh-money` `fh-money__currency` `fh-money__select` `fh-range`
 
 ### FLD-1 · Labelled field
 
@@ -3851,21 +3851,24 @@ The Field part: the text input, the textarea, the select and the input group, ea
 
 ### FLD-7 · Range field
 
-The label and the live value share the first line. The range sits below. The host writes the output; there is no script. A disabled field mutes the label and the value.
+A labelled field holding a range: the label and the live value share the first line (the value in the end slot, mono with tabular figures), the slider sits below. The host writes the output; there is no script. One data-fh-size sets the label, the value and the slider together. Neutral: the fill is the ink, data-tone on the range colours it. A disabled range mutes the label and the value. Each row runs extra small to extra large.
+
+#### FLD-7.1 · Range field
 
 ```html
-<div class="fh-stack">
-  <div class="fh-range-field" data-tone="sky" data-fh="FLD-7">
-    <label for="ink-coverage">Ink coverage</label>
-    <output for="ink-coverage">40</output>
-    <input class="fh-range" id="ink-coverage" type="range" min="0" max="100" value="40" data-fh="FLD">
-  </div>
-  <div class="fh-range-field" data-fh="FLD-7">
-    <label for="print-size">Print size</label>
-    <output for="print-size">12</output>
-    <input class="fh-range" id="print-size" type="range" min="8" max="16" value="12" disabled data-fh="FLD">
-  </div>
-</div>
+<div class="fh-cluster" style="flex-wrap: nowrap; align-items: flex-start"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-7.1"><label for="f71-xs">Ink coverage</label><output for="f71-xs">40</output><input class="fh-range" id="f71-xs" type="range" min="0" max="100" value="40" data-fh="FLD"></div></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-7.1"><label for="f71-sm">Ink coverage</label><output for="f71-sm">40</output><input class="fh-range" id="f71-sm" type="range" min="0" max="100" value="40" data-fh="FLD"></div></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-7.1"><label for="f71-md">Ink coverage</label><output for="f71-md">40</output><input class="fh-range" id="f71-md" type="range" min="0" max="100" value="40" data-fh="FLD"></div></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-7.1"><label for="f71-lg">Ink coverage</label><output for="f71-lg">40</output><input class="fh-range" id="f71-lg" type="range" min="0" max="100" value="40" data-fh="FLD"></div></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-7.1"><label for="f71-xl">Ink coverage</label><output for="f71-xl">40</output><input class="fh-range" id="f71-xl" type="range" min="0" max="100" value="40" data-fh="FLD"></div></div></div>
+```
+
+#### FLD-7.2 · Range field, toned
+
+```html
+<div class="fh-cluster" style="flex-wrap: nowrap; align-items: flex-start"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-7.2"><label for="f72-xs">Volume</label><output for="f72-xs">72%</output><input class="fh-range" id="f72-xs" type="range" min="0" max="100" value="72" data-tone="sky" data-fh="FLD"></div></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-7.2"><label for="f72-sm">Volume</label><output for="f72-sm">72%</output><input class="fh-range" id="f72-sm" type="range" min="0" max="100" value="72" data-tone="sky" data-fh="FLD"></div></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-7.2"><label for="f72-md">Volume</label><output for="f72-md">72%</output><input class="fh-range" id="f72-md" type="range" min="0" max="100" value="72" data-tone="sky" data-fh="FLD"></div></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-7.2"><label for="f72-lg">Volume</label><output for="f72-lg">72%</output><input class="fh-range" id="f72-lg" type="range" min="0" max="100" value="72" data-tone="sky" data-fh="FLD"></div></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-7.2"><label for="f72-xl">Volume</label><output for="f72-xl">72%</output><input class="fh-range" id="f72-xl" type="range" min="0" max="100" value="72" data-tone="sky" data-fh="FLD"></div></div></div>
+```
+
+#### FLD-7.3 · Range field, disabled
+
+```html
+<div class="fh-cluster" style="flex-wrap: nowrap; align-items: flex-start"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-7.3"><label for="f73-xs">Print size</label><output for="f73-xs">12</output><input class="fh-range" id="f73-xs" type="range" min="8" max="16" value="12" disabled data-fh="FLD"></div></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-7.3"><label for="f73-sm">Print size</label><output for="f73-sm">12</output><input class="fh-range" id="f73-sm" type="range" min="8" max="16" value="12" disabled data-fh="FLD"></div></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-7.3"><label for="f73-md">Print size</label><output for="f73-md">12</output><input class="fh-range" id="f73-md" type="range" min="8" max="16" value="12" disabled data-fh="FLD"></div></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-7.3"><label for="f73-lg">Print size</label><output for="f73-lg">12</output><input class="fh-range" id="f73-lg" type="range" min="8" max="16" value="12" disabled data-fh="FLD"></div></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-7.3"><label for="f73-xl">Print size</label><output for="f73-xl">12</output><input class="fh-range" id="f73-xl" type="range" min="8" max="16" value="12" disabled data-fh="FLD"></div></div></div>
 ```
 
 ## SEG · Segment switch

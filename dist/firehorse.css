@@ -7064,46 +7064,6 @@
     }
   }
 
-  .fh-range-field {
-    align-items: baseline;
-    gap: calc(var(--fh-size-gap, .5rem) / 2) var(--fh-size-gap, .5rem);
-    grid-template-columns: minmax(0, 1fr) auto;
-    display: grid;
-
-    & > label {
-      min-inline-size: 0;
-      color: var(--fh-color-text-muted);
-      font-family: var(--fh-type-label-family, var(--fh-font-mono));
-      font-size: var(--fh-type-label);
-      font-weight: var(--fh-type-label-weight);
-      letter-spacing: var(--fh-type-label-tracking);
-      line-height: var(--fh-leading-snug);
-      text-transform: var(--fh-type-label-case);
-    }
-
-    & > output {
-      color: var(--fh-color-text-muted);
-      font-family: var(--fh-type-figure-family, var(--fh-font-mono));
-      font-size: var(--fh-type-value);
-      font-weight: var(--fh-type-value-weight);
-      letter-spacing: var(--fh-type-figure-tracking);
-      font-variant-numeric: tabular-nums;
-      background: none;
-      border: 0;
-      justify-self: end;
-      margin: 0;
-      padding: 0;
-    }
-
-    & > .fh-range {
-      grid-column: 1 / -1;
-    }
-
-    &:has(:disabled) > :is(label, output) {
-      color: var(--fh-color-text-subtle);
-    }
-  }
-
   .fh-tags {
     align-items: center;
     gap: var(--fh-gap-bound);
