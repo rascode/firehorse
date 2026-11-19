@@ -17,7 +17,8 @@
  * the hue wheel (+28 degrees a card). With no tone it is neutral, never the accent.
  *
  *   CUB-2.1 Row: the cube, then the title and its note.
- *   CUB-2.2 Trend: a Stat change (fh-stat__change, data-trend="up | down | flat") at the end.
+ *   CUB-2.2 Trend: a Stat change (fh-stat__change, data-trend="up | down | flat") at the end; in a narrow card it drops
+ *     to its own line rather than cutting the title short.
  *   CUB-2.3 Stacked (fh-cube-card--stack): the cube on top, the title, then a facts list (fh-cubes) under a rule.
  *   CUB-2.4 Strip (fh-cube-cards--strip): the cards joined into one etched strip, no grounds; the cubes are Outline
  *     cubes (fh-cube--outline, named on the cube: the strip implies no part's look).
@@ -45,6 +46,7 @@
 
     position: relative;
     display: flex;
+    flex-wrap: wrap;
     align-items: flex-start;
     gap: var(--_cc-gap);
     min-inline-size: 0;
@@ -62,7 +64,10 @@
     &:is(a, button, label):focus-visible { outline: var(--fh-focus-width) solid var(--fh-color-focus); outline-offset: var(--fh-focus-offset); }
   }
 
+  /* The text keeps room for its title (about six characters at the card's size); when a change can't fit beside it,
+     the change drops to its own line, at the end. */
   .fh-cube-card__text {
+    flex: 1 1 6em;
     display: grid;
     gap: var(--fh-cube-card-line-gap, var(--fh-gap-bound));
     min-inline-size: 0;
@@ -105,7 +110,10 @@
   /* Stacked: the cube on top, the title, then a row of facts under a rule. */
   .fh-cube-card--stack {
     flex-direction: column;
+    flex-wrap: nowrap;
     align-items: start;
+
+    & > .fh-cube-card__text { flex: none; }
 
     & > .fh-cubes {
       inline-size: 100%;

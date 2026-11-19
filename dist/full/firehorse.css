@@ -13381,6 +13381,7 @@
     background-color: color-mix(in oklab, var(--_c) 5%, transparent);
     color: var(--fh-color-text);
     transition: background-color var(--fh-duration-fast) var(--fh-ease-standard), border-color var(--fh-duration-fast) var(--fh-ease-standard);
+    flex-wrap: wrap;
     text-decoration: none;
     display: flex;
     position: relative;
@@ -13408,6 +13409,7 @@
 
   .fh-cube-card__text {
     gap: var(--fh-cube-card-line-gap, var(--fh-gap-bound));
+    flex: 6em;
     min-inline-size: 0;
     display: grid;
 
@@ -13450,8 +13452,12 @@
   }
 
   .fh-cube-card--stack {
-    flex-direction: column;
+    flex-flow: column;
     align-items: start;
+
+    & > .fh-cube-card__text {
+      flex: none;
+    }
 
     & > .fh-cubes {
       inline-size: 100%;
