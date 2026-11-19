@@ -1,0 +1,111 @@
+// Two builds (relay L2): the public CSS and package hold public families only, the full build is everything.
+// Reads what npm run build wrote (and the site release.test.mjs built), stages the public package the way
+// pack-site.mjs does and lists it with npm pack --dry-run. No browser. Run: node test/builds.test.mjs   (part of npm test)
+import { execFileSync } from "node:child_process";
+import { createHash } from "node:crypto";
+import { existsSync, readFileSync, readdirSync, rmSync } from "node:fs";
+import { join, dirname, relative } from "node:path";
+import { fileURLToPath } from "node:url";
+import { plan, classesIn, markupClasses, heldPackagePath } from "../scripts/builds.mjs";
+import { stage } from "../scripts/pack-site.mjs";
+
+const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+const errors = [];
+const expect = (ok, msg) => { if (!ok) errors.push(msg); };
+const read = (f) => readFileSync(join(root, f), "utf8");
+const sha = (f) => createHash("sha256").update(readFileSync(join(root, f))).digest("hex");
+
+// The full build is what dist/firehorse.css was before the split (base 633c585), plus the fh-tpl dialog fix and
+// the record parts of relay L8a (stage section, expandable record rows, warning row state), plus the
+// a.fh-sidenav__item rule of SHL-1.2 (relay SB1, 1.1.1), plus the token specimens of M1 (token-specimens.css), the sidecar resize handle (G2), W3 merged with DR1–DR4 (file variants drawn by renderValue), the Icon cube (CUB-1.5, sidebar and metric tiles), the Motion demo parts (G4), the quieter sidecar heads (G3), the Tiles family (TIL, tiles.css), its option tiles (TIL-3.1 to TIL-3.3, new look), the tile panel (MEG-3.1, new look), the tile menu (DRP-2.1, new look), the announcement banner (EMP-1.3, new look), the colour menu (THS-2.1, new look), the colour option tile (TIL-3.4, new look), the nav links (NAV-2.1, new look), the round icon buttons (BTN-4, new look), the etched pill (BTN-5.1, new look, with the --fh-icon-arrow-up token) and the design language fixes (DL2), and Segment switch moved to Forms with its Toggle group (SEG-2.1 rolling toggle, SEG-2.2 mode toggle, which the dictation switch now shares, and SEG-2.3 its icons; SEG-1.2 at the switch size with --lg; one family text size), and the masthead (MST, out of admin, with the MST-2.1 lockup) and Word rotator trimmed to its walk (WRT-1.1, WRT-1.2), and Segment switch on one set of measures, and the scroll cue (ACT-3.1, with the --fh-icon-arrow-down and --fh-weight-black tokens), and Action & link on one set of measures (the quiet link on the text link's recipe), and Backdrop out of admin with the BKD-2.1 frost line. Tiles family values (TIL, one set of --fh-tile-* values, fh-tiles--lg and --sm, uniform-values pass). Mega panel family values (MEG, the Tile panel as the model for Default and Headed). The Status chip (SCR) learns the semantic types' status words for the data display contract tone map (W1). Dropdown menu family values (DRP, the frost frame for every menu, DRP-1.2 Inset). The Tile menu closes each tile section on a soft rule. The context menu (DRP-3.1) and submenus. The sidebar build (relay/sb-firehorse-2: SBR, React Sidebar, BKD Blueprint) joined into the design-language branch. The Sidebar floats with no etched edge; its scrollbar fades. The tone ramp for ordinal option sets (data-ramp 1 to 4 in utilities/tone.css, data display contract W2b). Button family values (BTN, --lg the one step, Large and Large toned added, --sm retired; inner divisions on the family gap). Navigation family values (NAV, one set of --fh-nav-* values across nav links, search, stepper, pagination and sidenav; the new-look nav link is the base; Toned and Large added; the sidenav child fixed; the family frame between nav links). The surfaces on the data display contract (W3): the Rich menu (DRP-4.1) and the walk tokens, the column display menu, the datatable cells on Values with the records table folded in (DTB-2), the table fields mode, the Record table (TBL-3, with KVL, RVW and the description list moved in), metric tiles on the metric context, Avatar and reference (VAL-3.12), and fh-status moved to the Status chip. A select's open list is the Menu (customizable select on the menu's values, relay fh-select-menu). Entity values fit their slot (VAL-3, the avatar chip). Eyebrow pill family values (EYE, the Segment recipe and the new look, --lg the one step, Large and Large toned added, --sm retired), the Masthead family values (MST, new look, --fh-text-hero), the shadow preset (data-fh-shadow, hint by default). Then the Backdrop family values pass (BKD: --fh-backdrop-* knobs, wash and blueprint tokens, --fh-blur-backdrop, --fh-blur-frost, --fh-opacity-faint), and Word rotator's (WRT: type and scale knobs retired, --fh-duration-roll and -dwell). The Timetable section's day mark (STT-1.3, fh-panel-section__day, RS1). The Timetable table stacks by data-label under 36rem (the fh-table reflow rule reaches STT) and the Segment mode toggle scrolls inside itself (RS1 dispatch 2). The Text fold (FOL, fold.css, RS1b). Commerce cut to Invoice (PRD, PDP, CKO, EXP, CCH, PAY, CRT, SUM, CNF, PRC removed; INV published). Wave 3: Fields (FLD at control height through --fh-field-height), Chips (CHP one chip size, parts fit, chip cards new look) and App shell (SHL bar at 46px, env band on tokens, no layout transitions). Wave 4: Stacking deck cut to one prototype (DEK-1.1, tile look) and Story card cut to one core card with six variants (STY). Liquid glass (LQG) removed. Wave 5: typography roles (prose rhythm as --fh-prose-* knobs in em), Upload, range, tags, sheet (UPL: range focus ring, compact dropzone at field height) and Audio player (PLY tokens). Wave 6 (language only, 43 families). Wave 7 (ENV, CUB, AUT family values; the spectrum tokens). Wave 8 (SLD slide pieces on the canvas tiers, AVT family values; the halo is a breathing ring, the spread snaps open). Wave 9 (EYE, MST, CHP/SCR language; the status tokens). Wave 10 (SPD, FBK, ENT language; --fh-z-deep). Wave 11 (SCD name on h3, shadcn charts on the spectrum, window dots on the semantic colours). Wave 12 (REC title on h2, TRK and MOT language). Wave 13 (TIR new-look cards with Icon cube heads; MET, CHO language). Wave 14 (DCK, TST quote h3, BAL, TAG, MEG, overlay nav on hero; the pass's last wave). Pricing tiers reimagined on the Tile panel (TIR foot cells, tile heads). Hidden raw values, cheap ones (token fallbacks, guides, border tokens). The Image stack (IMS, image-stack.css: stack, float-over fan, viewer). The Image field (IMF, image-field.css, PE1). The Crumb trail (MST-5, MST-4.4, crumb-trail.css, HC1; two levels, cube marks, chevrons on hover). The Account menu (PRF-2, profile-picker.css, HC4; frost with one etched edge, identity row, sidebar-recipe rows, sub-panels). The target floor (TGT, --fh-target-floor, G10) and the Now section (PRF-2.7 to PRF-2.9, G11). Checkbox and radio drawn at the target floor (Gate V1). AccountRow choice rows (HC3 verify). The Now panel facts at the rows' inset. The Code, Document and Tree sections (SCO kind-code.css, SDO kind-document.css, STR kind-tree.css; G1 to G3). The Gallery, Matrix and Chart sections (SGA kind-gallery.css with its IMS-2.1 opener in image-stack.js, SMX kind-matrix.css, SCV kind-chart.css; G4 to G6). The Place value (VAL-12 in values.css, G7) and the Diff section (SDF kind-diff.css, G9). FC3: the List row (LST-1, list-row.css), the meta role (fh-meta), the Chip cards list (CHP-3.5), the Choice row (CHO-1, choice-row.css) and the text-light, note and glass tokens; the Tree table (DTB-2.5, records.css) and the Split bar (VAL-5.6, values.css); the Tree table's columns sized to content (DTB-2.5, records.css). Toast body, description and action, and a neutral edge (DLG, relay fh-f1-toast); reduced motion does not translate.
+const BASE_FULL = "320a742ba0610b2d1015812629a9b43dc07015aaa4ec3748ded22c380992135d";
+expect(sha("dist/full/firehorse.css") === BASE_FULL, "dist/full/firehorse.css differs from the recorded full build (633c585 dist/firehorse.css plus the fh-tpl dialog fix and the L8a record parts); a source change to a held or live family means recording the new hash here");
+for (const f of ["firehorse.min.css", "firehorse.compat.min.css", "admin.css", "admin.min.css", "index.json"]) expect(existsSync(join(root, "dist/full", f)), `missing dist/full/${f}`);
+
+// No held class is a selector in any public sheet: every dist/*.css the public package ships (staged below) and
+// every dist/*.css the build writes that the package does not leave out. No exception.
+const p = plan();
+const leaks = (where, css) => {
+  const leaked = classesIn(css).filter((c) => p.heldClasses.has(c));
+  expect(!leaked.length, `${where}: ${leaked.length} held class(es) as selectors: ${leaked.slice(0, 8).join(" ")}`);
+};
+for (const f of readdirSync(join(root, "dist")).filter((f) => f.endsWith(".css") && !heldPackagePath(`dist/${f}`, p))) leaks(`dist/${f}`, read(`dist/${f}`));
+// Integration sheets: each one in the full build; a held one (reveal.css: fh-canvas, Media) nowhere public.
+for (const i of p.integrations) {
+  expect(existsSync(join(root, "dist/full", i.name)), `missing dist/full/${i.name}`);
+  if (i.out) expect(heldPackagePath(`dist/${i.name}`, p) && heldPackagePath(i.path, p), `${i.name} is held but the public package keeps it`);
+}
+expect(p.integrations.some((i) => i.name === "reveal.css" && i.out), "reveal.css should be in the full build only (Media is held)");
+
+// Every class in the markup of a public family, group or variant that the full CSS defines, the public CSS defines.
+const fullClasses = new Set(classesIn(read("dist/full/firehorse.css")));
+const pubClasses = new Set(classesIn(read("dist/firehorse.css")));
+const index = JSON.parse(read("dist/index.json"));
+let checked = 0;
+for (const f of index.families) for (const x of [f, ...f.groups, ...f.variants]) for (const c of markupClasses(x.markup)) {
+  if (!fullClasses.has(c)) continue;
+  checked++;
+  expect(pubClasses.has(c), `${x.id}: ${c} is in the full CSS but not the public CSS`);
+}
+for (const [min, full] of [["dist/firehorse.min.css", "dist/full/firehorse.min.css"], ["dist/firehorse.compat.min.css", "dist/full/firehorse.compat.min.css"]])
+  expect(read(min).length < read(full).length, `${min} is not smaller than ${full}`);
+
+// The tarball: the staged public package, listed by npm pack --dry-run.
+const dir = join(root, "site/dist/.builds-test-stage");
+const pkg = stage(dir);
+const packed = JSON.parse(execFileSync("npm", ["pack", "--dry-run", "--json"], { cwd: dir, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }));
+// npm 11 prints an array of results, later npm one object keyed by package name.
+const { files } = Array.isArray(packed) ? packed[0] : Object.values(packed)[0];
+const listed = files.map((f) => f.path);
+for (const f of listed) {
+  expect(!f.startsWith("dist/full/"), `tarball has ${f}`);
+  expect(!/(^|\/)admin(\.min)?\.css$/.test(f) && !f.startsWith("src/admin/"), `tarball has admin CSS: ${f}`);
+  expect(!heldPackagePath(f, p), `tarball has held source ${f}`);
+}
+for (const f of p.left) expect(!listed.includes(f.path), `tarball has held source ${f.path}`);
+expect(!listed.some((f) => f.startsWith("templates/")), `tarball has templates/: ${listed.filter((f) => f.startsWith("templates/")).join(" ")}`);
+expect(JSON.parse(read("package.json")).files.includes("templates") && existsSync(join(root, "templates/media.html")), "the full package (git installs) should keep templates/");
+// The built sheets the tarball ships (src/ is source: a kept file can still name a class stripped at bundle time).
+for (const f of listed.filter((f) => /^dist\/.+\.css$/.test(f))) leaks(`tarball ${f}`, readFileSync(join(dir, f), "utf8"));
+for (const i of p.integrations.filter((i) => i.out)) expect(!listed.includes(`dist/${i.name}`) && !listed.includes(i.path), `tarball has held integration ${i.name}`);
+expect(listed.includes("dist/firehorse.css") && listed.includes("dist/index.json"), "tarball has no dist/firehorse.css or dist/index.json");
+expect(sha("dist/firehorse.css") === createHash("sha256").update(readFileSync(join(dir, "dist/firehorse.css"))).digest("hex"), "tarball dist/firehorse.css is not the public build");
+const keys = Object.keys(pkg.exports);
+expect(!keys.some((k) => /^\.\/(full|admin)/.test(k)), `tarball package.json exports ${keys.filter((k) => /^\.\/(full|admin)/.test(k)).join(" ")}`);
+
+// Every exports target exists, in the repo (git installs) and in the tarball.
+const targets = (exports) => Object.entries(exports).flatMap(([k, v]) => (typeof v === "string" ? [[k, v]] : Object.values(v).map((t) => [k, t])));
+const exists = (base, t) => existsSync(join(base, t.includes("*") ? dirname(t) : t));
+for (const [k, t] of targets(JSON.parse(read("package.json")).exports)) expect(exists(root, t), `export ${k}: ${t} does not exist`);
+// Every relative url() in a built sheet points at a file beside it (Helm failed to compile when the full
+// build's sheets named art/etch-contours.svg and dist/full/art did not exist).
+for (const sheet of ["dist/firehorse.css", "dist/full/firehorse.css", "dist/full/admin.css"]) for (const m of read(sheet).matchAll(/url\(["']?(?!data:|https?:|#)([^"')]+)["']?\)/g)) expect(exists(root, sheet.replace(/[^/]+$/, "") + m[1]), `${sheet}: url(${m[1]}) does not exist`);
+for (const [k, t] of targets(pkg.exports)) expect(t.includes("*") ? exists(dir, t) : listed.includes(t.replace(/^\.\//, "")), `tarball export ${k}: ${t} is not in the tarball`);
+rmSync(dir, { recursive: true, force: true });
+
+// The public site (release.test.mjs builds it into site/dist) serves the public CSS and the chrome sheet.
+const site = join(root, "site/dist");
+let served = 0;
+if (existsSync(join(site, "firehorse.css"))) {
+  expect(readFileSync(join(site, "firehorse.css"), "utf8") === read("dist/firehorse.css"), "site/dist/firehorse.css is not the public build");
+  expect(existsSync(join(site, "site-chrome.css")), "site/dist has no site-chrome.css");
+  for (const i of p.integrations.filter((i) => i.out)) expect(!existsSync(join(site, i.name)), `site/dist serves held integration ${i.name}`);
+  expect(!existsSync(join(site, "templates")), "site/dist serves templates/ (full build only)");
+  // The developer portal serves (site/dist/src) and links only the source the public package keeps.
+  const walk = (d) => readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(join(d, e.name)) : [join(d, e.name)]));
+  const srcDir = join(site, "src");
+  const servedFiles = existsSync(srcDir) ? walk(srcDir).map((f) => relative(site, f)) : [];
+  served = servedFiles.length;
+  for (const f of servedFiles) expect(!heldPackagePath(f, p), `site/dist serves left-out source ${f}`);
+  for (const f of [...p.left, ...p.integrations.filter((i) => i.out)]) expect(!existsSync(join(site, f.path)), `site/dist serves left-out source ${f.path}`);
+  for (const f of walk(site).filter((f) => f.endsWith(".html"))) {
+    for (const m of readFileSync(f, "utf8").matchAll(/\s(href|src|data-dev-src)="([^"#?]+)/g)) {
+      const path = m[1] === "data-dev-src" ? `src/${m[2].replace(/^\/+/, "")}` : m[2].replace(/^(https:\/\/firehorse\.rascode\.dev)?\//, "");
+      if (path.startsWith("src/") && heldPackagePath(path, p)) errors.push(`${relative(root, f)}: ${m[1]}="${m[2]}" points at left-out source`);
+    }
+  }
+}
+
+if (errors.length) { console.error(`✗ builds: ${errors.length} problem(s)\n  ` + errors.slice(0, 60).join("\n  ")); process.exit(1); }
+const kb = (f) => (readFileSync(join(root, f)).length / 1024).toFixed(1);
+console.log(`✓ builds: full build matches the base; public CSS ${kb("dist/firehorse.min.css")} KB min (full ${kb("dist/full/firehorse.min.css")} KB), ${p.heldClasses.size} held classes in no public sheet, ${checked} public markup classes defined, ${p.left.length} source files left out, full build only: ${p.integrations.filter((i) => i.out).map((i) => i.name).join(" ") || "none"}; tarball ${listed.length} files, no full build, admin, held integration or held source; every export exists; the portal serves ${served} source files, none left out`);

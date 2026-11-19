@@ -1,0 +1,51 @@
+/*
+ * Firehorse — Testimonial (TST)
+ * components/content · layer fh.components · docs /components/content/#TST
+ */
+
+@layer fh.components {
+  /* —— Testimonial —— */
+  .fh-testimonial {
+    display: grid;
+    gap: var(--fh-gap-sectioned);
+    margin: 0;
+    padding: var(--fh-testimonial-pad, var(--fh-inset-card));
+    border: var(--fh-border-thin) var(--fh-card-border-style, dashed) var(--fh-color-etch-soft);
+    border-radius: var(--fh-radius-md);
+
+    & > blockquote {
+      margin: 0;
+      color: var(--fh-color-text);
+      font-size: var(--fh-testimonial-quote, var(--fh-text-h3));
+      font-weight: var(--fh-weight-regular);
+      letter-spacing: var(--fh-tracking-heading);
+      line-height: var(--fh-leading-normal);
+      text-wrap: pretty;
+
+      &::before {
+        content: "“";
+        display: block;
+        margin-block-end: var(--fh-gap-related);
+        color: var(--fh-tone);
+        font-family: var(--fh-font-mono);
+        font-size: var(--fh-testimonial-mark, 2.5rem);
+        line-height: var(--fh-testimonial-mark-leading, 0.6);
+      }
+    }
+
+    & > figcaption {
+      display: flex;
+      align-items: center;
+      gap: var(--fh-gap-grouped);
+      color: var(--fh-color-text-muted);
+      font-size: var(--fh-text-small);
+
+      & b {
+        display: block;
+        color: var(--fh-color-text);
+        font-weight: var(--fh-weight-semibold);
+      }
+    }
+  }
+
+}

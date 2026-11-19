@@ -1,0 +1,131 @@
+/*
+ * Firehorse — Record page (ADM-REC) and overview panels (ADM-OVR)
+ * admin · layer fh.components
+ */
+
+@layer fh.components {
+  /* —— Overview panels (ADM-OVR) ———————————————————————————————
+   * A record's front page: one etched panel per area, side by side, each
+   * with a headline figure, its latest rows and a way in.
+   *   <div class="fh-overview">
+   *     <section class="fh-overview__panel" data-tone="teal">
+   *       <h2 class="fh-overview__title"><i class="fh-icon fh-icon--globe"></i>Domains</h2>
+   *       <p class="fh-overview__lede">Where it answers.</p>
+   *       <p class="fh-overview__figure"><b>7</b> <span>on record</span></p>
+   *       <ul class="fh-overview__rows">
+   *         <li><span class="fh-overview__kind">Primary</span><a href="…">rascode.dev</a><span class="fh-overview__at">Live</span></li>
+   *       </ul>
+   *       <a class="fh-overview__more" href="…">All domains</a>
+   *     </section>
+   *   </div>
+   * As many across as fit at 15rem each (--fh-overview-min), down to one. Panels share
+   * their edges, so the grid reads as one etched surface. */
+  .fh-overview {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--fh-overview-min, 15rem)), 1fr));
+    overflow: hidden;
+    border: var(--fh-border-thin) var(--fh-card-border-style, dashed) var(--fh-color-etch-soft);
+    border-radius: var(--fh-radius-md);
+  }
+
+  .fh-overview__panel {
+    display: grid;
+    grid-template-rows: auto auto auto 1fr auto;
+    min-inline-size: 0;
+    margin: 0;
+    outline: var(--fh-border-thin) dashed var(--fh-color-etch-soft);
+    outline-offset: calc(var(--fh-border-thin) * -0.5);
+  }
+
+  .fh-overview__title {
+    display: flex;
+    align-items: center;
+    gap: var(--fh-gap-related);
+    margin: 0;
+    padding: var(--fh-inset-tile) var(--fh-inset-card) 0;
+    color: var(--fh-color-text-muted);
+    font-size: var(--fh-text-small);
+    font-weight: var(--fh-weight-medium);
+
+    & > .fh-icon { color: var(--fh-tone, var(--fh-color-text-muted)); }
+  }
+
+  .fh-overview__lede {
+    margin: var(--fh-gap-bound) 0 0;
+    padding-inline: var(--fh-inset-card);
+    color: var(--fh-color-text-subtle);
+    font-size: var(--fh-text-caption);
+  }
+
+  .fh-overview__figure {
+    display: grid;
+    gap: var(--fh-gap-bound);
+    margin: var(--fh-gap-grouped) var(--fh-gap-sectioned) 0;
+    padding-block: 0 var(--fh-inset-tile);
+
+    & > b { font-family: var(--fh-font-figure); font-size: var(--fh-text-h4); font-weight: var(--fh-weight-regular); line-height: var(--fh-leading-tight); }
+    & > span { color: var(--fh-color-text-subtle); font-family: var(--fh-font-mono); font-size: var(--fh-text-micro); letter-spacing: var(--fh-tracking-wider); text-transform: uppercase; }
+  }
+
+  .fh-overview__rows {
+    display: grid;
+    align-content: start;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-block-start: var(--fh-border-thin) var(--fh-card-border-style, dashed) var(--fh-color-etch-soft);
+
+    & > li {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      align-items: baseline;
+      gap: var(--fh-gap-grouped);
+      padding: var(--fh-inset-tight) var(--fh-inset-card);
+      font-size: var(--fh-text-small);
+    }
+
+    & > li > :nth-child(2) { overflow: hidden; color: var(--fh-color-text-muted); text-overflow: ellipsis; white-space: nowrap; }
+    & > li > a:nth-child(2) { text-decoration: none; }
+    & > li > a:nth-child(2):hover { text-decoration: underline; }
+  }
+
+  .fh-overview__kind,
+  .fh-overview__at {
+    color: var(--fh-color-text-subtle);
+    font-family: var(--fh-font-mono);
+    font-size: var(--fh-text-micro);
+    letter-spacing: var(--fh-tracking-wider);
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .fh-overview__empty {
+    margin: 0;
+    padding: var(--fh-inset-control) var(--fh-inset-card);
+    color: var(--fh-color-text-subtle);
+    font-size: var(--fh-text-small);
+  }
+
+  .fh-overview__more {
+    justify-self: start;
+    margin: var(--fh-gap-grouped) var(--fh-gap-sectioned) var(--fh-gap-grouped-wide);
+    color: var(--fh-color-text-muted);
+    font-size: var(--fh-text-small);
+    text-underline-offset: 0.2em;
+
+    &::after { content: " ↗"; color: var(--fh-color-text-subtle); font-size: var(--fh-record-back-arrow, 0.8em); }
+  }
+
+  /* —— A tab panel's own heading: title, a line on it, then its tools —— */
+  .fh-record-section {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: var(--fh-gap-grouped) var(--fh-gap-sectioned);
+
+    & > div { display: grid; gap: var(--fh-gap-bound); min-inline-size: 0; }
+    & h2 { margin: 0; font-size: var(--fh-text-h4); font-weight: var(--fh-weight-medium); }
+    & p { margin: 0; max-inline-size: 72ch; color: var(--fh-color-text-muted); font-size: var(--fh-text-small); }
+  }
+}

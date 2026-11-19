@@ -1,0 +1,122 @@
+/*
+ * Firehorse — Range (UPL)
+ * components/forms · layer fh.components · docs /forms/#UPL
+ */
+
+@layer fh.components {
+  /* —— Range ——
+   *   <input class="fh-range" type="range" min="0" max="100" value="40">
+   *
+   * Range field: the label and a live output share one line (the output at
+   * the end, muted, tabular). The range sits on the next line. The host
+   * writes the output; there is no script.
+   *   <div class="fh-range-field">
+   *     <label for="ink">Ink coverage</label>
+   *     <output for="ink">40</output>
+   *     <input class="fh-range" id="ink" type="range" min="0" max="100" value="40">
+   *   </div>
+   * Disabled: disabled on the input. */
+  .fh-range {
+    --_track: color-mix(in oklab, var(--fh-color-text) 14%, transparent);
+    --_bar: var(--fh-range-bar, var(--fh-gap-bound));
+    --_thumb: var(--fh-range-thumb, calc(var(--fh-inset-tile) + var(--fh-border-heavy)));
+    --_cut: var(--fh-range-cut, calc(var(--fh-border-heavy) + var(--fh-border-thin)));
+
+    inline-size: 100%;
+    block-size: 1.25rem;
+    margin: 0;
+    background: transparent;
+    accent-color: var(--fh-tone);
+    appearance: none;
+    cursor: var(--fh-cursor-action);
+
+    &::-webkit-slider-runnable-track {
+      block-size: var(--_bar);
+      border-radius: var(--fh-radius-pill);
+      background: var(--_track);
+    }
+
+    &::-moz-range-track {
+      block-size: var(--_bar);
+      border-radius: var(--fh-radius-pill);
+      background: var(--_track);
+    }
+
+    &::-moz-range-progress {
+      block-size: var(--_bar);
+      border-radius: var(--fh-radius-pill);
+      background: var(--fh-tone);
+    }
+
+    &::-webkit-slider-thumb {
+      appearance: none;
+      inline-size: var(--_thumb);
+      aspect-ratio: 1;
+      margin-block-start: calc((var(--_bar) - var(--_thumb)) / 2);
+      border: var(--_cut) solid var(--fh-color-canvas);
+      border-radius: var(--fh-radius-round);
+      background: var(--fh-color-text);
+      box-shadow: 0 0 0 var(--fh-border-thin) var(--fh-color-border-strong);
+    }
+
+    &::-moz-range-thumb {
+      inline-size: var(--_thumb);
+      block-size: var(--_thumb);
+      border: var(--_cut) solid var(--fh-color-canvas);
+      border-radius: var(--fh-radius-round);
+      background: var(--fh-color-text);
+    }
+
+    /* The standard focus ring, around the whole slider, as on every control. */
+    &:focus-visible {
+      outline: var(--fh-focus-width) solid var(--fh-color-focus);
+      outline-offset: var(--fh-focus-offset);
+    }
+
+    &:disabled {
+      cursor: not-allowed;
+      opacity: 0.45;
+    }
+  }
+
+  .fh-range-field {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: baseline;
+    gap: var(--fh-gap-bound) var(--fh-gap-related);
+
+    & > label {
+      min-inline-size: 0;
+      color: var(--fh-color-text-muted);
+      font-family: var(--fh-type-label-family, var(--fh-font-mono));
+      font-size: var(--fh-type-label);
+      font-weight: var(--fh-type-label-weight);
+      letter-spacing: var(--fh-type-label-tracking);
+      line-height: var(--fh-leading-snug);
+      text-transform: var(--fh-type-label-case);
+    }
+
+    & > output {
+      justify-self: end;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      background: none;
+      color: var(--fh-color-text-muted);
+      font-family: var(--fh-type-figure-family, var(--fh-font-mono));
+      font-size: var(--fh-type-value);
+      font-weight: var(--fh-type-value-weight);
+      letter-spacing: var(--fh-type-figure-tracking);
+      font-variant-numeric: tabular-nums;
+    }
+
+    & > .fh-range {
+      grid-column: 1 / -1;
+    }
+
+    &:has(:disabled) > :is(label, output) {
+      color: var(--fh-color-text-subtle);
+    }
+  }
+
+}

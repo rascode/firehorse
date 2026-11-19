@@ -1,0 +1,247 @@
+/*
+ * Firehorse — Chips (CHP)
+ * components/actions · layer fh.components · docs /components/actions/#CHP
+ */
+
+@layer fh.components {
+  /* —— Chips ——
+   * Dashed pill with a tone dot. Use as filters, section jumps or
+   * tags. `aria-current` / `aria-pressed` / a checked radio inside
+   * mark the selected chip, which fills with the tone.
+   * One chip size: a line plus the block padding and the thin line each side (28.3px; --sm 24.3px,
+   * --lg a step up in text). What sits in a chip (the remove button, an icon, an index) is one line
+   * tall, so it never makes the chip taller. Family values, each a public knob:
+   *   --fh-chip-text (caption) · --fh-chip-pad-block (bound gap + heavy line) · --fh-chip-pad-inline
+   *   (inset-control) · --fh-chip-gap (related) · --fh-chip-frame (the track's ring, item-frame)
+   *   --fh-chip-dot (0.5em) · --fh-chip-index (label) */
+  .fh-chip {
+    --_pad-b: var(--fh-chip-pad-block, calc(var(--fh-gap-bound) + var(--fh-border-heavy)));
+    --_pad-i: var(--fh-chip-pad-inline, var(--fh-inset-control));
+    display: inline-flex;
+    align-items: center;
+    gap: var(--fh-chip-gap, var(--fh-gap-related));
+    flex: none;
+    /* Its own width wherever it sits: a column or grid parent never stretches it. */
+    inline-size: fit-content;
+    max-inline-size: 100%;
+    padding: var(--_pad-b) var(--_pad-i);
+    border: var(--fh-border-thin) var(--fh-chip-border-style, dashed) color-mix(in oklab, var(--fh-color-text) 22%, transparent);
+    border-radius: var(--fh-chip-radius, var(--fh-radius-pill));
+    background: var(--fh-chip-bg, none);
+    box-shadow: inset 0 calc(-1 * var(--fh-chip-underline, 0px)) 0 color-mix(in oklab, var(--fh-tone) 70%, transparent);
+    color: var(--fh-color-text-muted);
+    font-size: var(--fh-chip-text, var(--fh-text-caption));
+    line-height: var(--fh-leading-snug);
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: var(--fh-cursor-action);
+    transition:
+      color var(--fh-duration-fast) var(--fh-ease-standard),
+      border-color var(--fh-duration-fast) var(--fh-ease-standard),
+      background-color var(--fh-duration-fast) var(--fh-ease-standard);
+
+    &::before {
+      content: "";
+      inline-size: var(--fh-chip-dot, 0.5em);
+      aspect-ratio: 1;
+      flex: none;
+      border-radius: var(--fh-radius-round);
+      background-color: var(--fh-tone);
+    }
+
+    &:hover {
+      color: var(--fh-color-text);
+      border-color: color-mix(in oklab, var(--fh-tone) 60%, transparent);
+    }
+
+    &:is([aria-current]:not([aria-current="false"]), [aria-pressed="true"], :has(:checked)) {
+      border-style: var(--fh-card-border-style, solid);
+      border-color: color-mix(in oklab, var(--fh-tone) 70%, transparent);
+      background-color: color-mix(in oklab, var(--fh-tone) 14%, transparent);
+      color: var(--fh-color-text);
+    }
+
+    &:has(:focus-visible) {
+      outline: var(--fh-focus-width) solid var(--fh-color-focus);
+      outline-offset: var(--fh-focus-offset);
+    }
+
+    & > input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* Removable chip: <button class="fh-chip__remove" aria-label="Remove …">
+       The drawn control stays one line tall. ::before is only the hit area (the disc recipe,
+       clamped so it never shrinks the box). ::after is the close glyph, still 0.75em. */
+    & .fh-chip__remove {
+      position: relative;
+      display: inline-grid;
+      place-items: center;
+      flex: none;
+      inline-size: 1lh;
+      aspect-ratio: 1;
+      margin-inline-end: calc(-1 * var(--fh-gap-bound));
+      padding: 0;
+      border: 0;
+      border-radius: var(--fh-radius-round);
+      background: none;
+      color: inherit;
+
+      &::before {
+        content: "";
+        position: absolute;
+        inset-block: min(0px, calc((100% - var(--_hit, var(--fh-target-floor))) / 2));
+        inset-inline: min(0px, calc((100% - var(--_hit, var(--fh-target-floor))) / 2));
+        border-radius: inherit;
+      }
+
+      &::after {
+        content: "";
+        inline-size: 0.75em;
+        aspect-ratio: 1;
+        background-color: currentColor;
+        mask: var(--fh-icon-close) center / contain no-repeat;
+      }
+
+      &:hover {
+        background-color: color-mix(in oklab, var(--fh-color-text) 12%, transparent);
+      }
+
+      @media (pointer: coarse) { --_hit: var(--fh-tap-target); }
+    }
+  }
+
+  .fh-chip--plain::before {
+    content: none;
+  }
+
+  /* --avatar: the chip leads with a face (VAL-3.6). The face is the marker, so no tone dot,
+   * and the name reads in the text colour. */
+  .fh-chip--avatar { color: var(--fh-color-text); }
+  .fh-chip--avatar::before { content: none; }
+
+  /* A track of chips: scrolls sideways instead of wrapping when it
+   * runs out of room. */
+
+  /* —— Chip variants ——
+   *   fh-chip--solid      filled with the tone, text in on-tone
+   *   fh-chip--tone       soft tone wash with a solid tone border
+   *   fh-chip--underline  no box; a tone underline that thickens when selected
+   *   fh-chip--indexed    a mono index in place of the dot:
+   *                       <span class="fh-chip fh-chip--indexed"><b class="fh-chip__index">01</b>Discovery</span>
+   *                       or number a whole group with fh-chips--indexed
+   *   Icons: put <i class="fh-icon fh-icon--…"> first and it replaces the dot. */
+  .fh-chip--solid {
+    border-style: var(--fh-card-border-style, solid);
+    border-color: var(--fh-tone);
+    background-color: var(--fh-tone);
+    color: var(--fh-color-on-tone);
+
+    &::before { background-color: currentColor; }
+    &:hover { color: var(--fh-color-on-tone); border-color: var(--fh-tone); }
+    &:is([aria-current]:not([aria-current="false"]), [aria-pressed="true"], :has(:checked)) {
+      background-color: var(--fh-tone);
+      color: var(--fh-color-on-tone);
+      outline: var(--fh-border-heavy) solid var(--fh-tone);
+      outline-offset: var(--fh-border-heavy);
+    }
+  }
+
+  .fh-chip--tone {
+    border-style: var(--fh-card-border-style, solid);
+    border-color: color-mix(in oklab, var(--fh-tone) 45%, transparent);
+    background-color: color-mix(in oklab, var(--fh-tone) 12%, transparent);
+    color: var(--fh-color-text);
+  }
+
+  /* The tab chip keeps the chip's height: a clear thin line in place of the dashed one. */
+  .fh-chip--underline {
+    padding-inline: var(--fh-inset-tight);
+    border-color: transparent;
+    border-radius: 0;
+    background: none;
+    box-shadow: inset 0 calc(-1 * var(--fh-border-thin)) 0 color-mix(in oklab, var(--fh-tone) 45%, transparent);
+
+    &:hover { box-shadow: inset 0 calc(-1 * var(--fh-border-heavy)) 0 color-mix(in oklab, var(--fh-tone) 70%, transparent); }
+    &:is([aria-current]:not([aria-current="false"]), [aria-pressed="true"], :has(:checked)) {
+      border-color: transparent;
+      background: none;
+      color: var(--fh-color-text);
+      box-shadow: inset 0 calc(-1 * var(--fh-border-heavy)) 0 var(--fh-tone);
+    }
+  }
+
+  .fh-chip--indexed::before,
+  .fh-chips--indexed > .fh-chip::before,
+  .fh-chip:has(> .fh-icon)::before {
+    display: none;
+  }
+
+  .fh-chip__index,
+  .fh-chips--indexed > .fh-chip::after {
+    order: -1;
+    color: var(--fh-tone);
+    font-family: var(--fh-font-mono);
+    font-size: var(--fh-chip-index, var(--fh-text-label));
+    font-weight: var(--fh-weight-medium);
+    line-height: inherit;
+    letter-spacing: var(--fh-tracking-wide);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .fh-chip--solid .fh-chip__index { color: inherit; opacity: 0.75; }
+
+  .fh-chips--indexed {
+    counter-reset: fh-chip;
+
+    & > .fh-chip {
+      counter-increment: fh-chip;
+
+      &::after { content: counter(fh-chip, decimal-leading-zero); }
+    }
+  }
+
+  .fh-chip > .fh-icon { flex: none; inline-size: 1lh; block-size: 1lh; color: var(--fh-tone); }
+  .fh-chip--solid > .fh-icon { color: inherit; }
+
+  /* Live chip: its dot pulses (the dot's Doppler), for something in progress. */
+  @media (prefers-reduced-motion: no-preference) {
+    .fh-chip--live::before { animation: fh-doppler var(--fh-duration-pulse) var(--fh-ease-out) infinite; }
+  }
+
+  .fh-chip--sm { --_pad-b: var(--fh-chip-pad-block-sm, var(--fh-gap-bound)); --_pad-i: var(--fh-chip-pad-inline-sm, var(--fh-inset-tight)); font-size: var(--fh-text-label); }
+  .fh-chip--lg { --_pad-b: var(--fh-chip-pad-block-lg, var(--fh-inset-tight)); --_pad-i: var(--fh-chip-pad-inline-lg, var(--fh-inset-tile)); font-size: var(--fh-text-small); }
+
+  .fh-chips {
+    display: flex;
+    align-items: center;
+    gap: var(--fh-gap-bound);
+    max-inline-size: 100%;
+    margin: 0;
+    padding: 0;
+    overflow-x: auto;
+    list-style: none;
+    scrollbar-width: none;
+  }
+
+  .fh-chips--wrap {
+    flex-wrap: wrap;
+    overflow: visible;
+  }
+
+  /* Pill track: chips inside one dashed capsule (contact-task tabs). */
+  .fh-chips--track {
+    inline-size: fit-content;
+    padding: var(--fh-chip-frame, var(--fh-item-frame));
+    border: var(--fh-border-thin) var(--fh-card-border-style, dashed) color-mix(in oklab, var(--fh-color-text) 22%, transparent);
+    border-radius: var(--fh-radius-pill);
+    background-color: color-mix(in oklab, var(--fh-color-surface-raised) 40%, transparent);
+
+    & .fh-chip {
+      border-color: transparent;
+    }
+  }
+
+}

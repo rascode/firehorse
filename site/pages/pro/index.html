@@ -1,0 +1,248 @@
+<!--@meta {
+  "path": "/pro/",
+  "order": 100,
+  "name": "Pro",
+  "tone": "fuchsia",
+  "title": "Pro · Firehorse",
+  "description": "Firehorse Pro: the builder skill, profile finder and more for teams shipping with Firehorse.",
+  "headline": "AI fields that go and get the answer",
+  "lede": "Firehorse Pro is the paid layer on top of the open system: five AI fields that search, enrich and fill themselves in, plus the builder skill that turns any site into a Firehorse theme. Results land in native Firehorse components, so they look like the rest of your product. Plans start at $29 a month per project, on your API key or ours, under a budget you set.",
+  "scripts": [],
+  "icon": "sparkles",
+  "summary": [
+    {
+      "value": "$29",
+      "label": "Per month",
+      "blurb": "One project, every Pro field and the builder. Cancel anytime."
+    },
+    {
+      "value": "5",
+      "label": "AI fields",
+      "blurb": "Company enrich, address autocomplete, scheduler, lead score and alt text."
+    },
+    {
+      "value": "1",
+      "label": "Builder skill",
+      "blurb": "Hand it a URL and get a design system back."
+    }
+  ],
+  "heroCta": "<div class=\"site-hero-cta\"><button class=\"fh-button fh-button--lg\" type=\"button\" data-lead=\"pro\" data-plan=\"pro\" data-lead-placement=\"hero\">Request early access<span class=\"site-hero-cta__price\">from $24/mo</span></button></div>",
+  "dockCta": "<button class=\"fh-button fh-button--sm site-dock-cta\" type=\"button\" data-lead=\"pro\" data-plan=\"pro\" data-lead-placement=\"dock\"><span class=\"site-dock-cta__label\"><span class=\"site-dock-cta__verb\">Request </span>early access</span><span class=\"site-hero-cta__price\">from $24/mo</span></button>",
+  "dockBadge": "<button class=\"site-dock-link\" type=\"button\" data-lead=\"pro\" data-plan=\"pro\" data-lead-placement=\"dock-pill\">Early access now<i class=\"fh-icon fh-icon--arrow-up-right\" aria-hidden=\"true\"></i></button>"
+}-->
+<!--@main-->
+    <!-- ═══════════════ PRO ═══════════════ -->
+    <section id="pro" class="fh-section fh-section--ruled site-anchor" style="--site-h: 4300px; --site-hn: 8600px" data-tone="fuchsia" aria-labelledby="pro-title" data-fh-label="Firehorse Pro" data-fh-index="20">
+
+      <div class="fh-split fh-split--wide-start">
+        <div class="site-demo site-pro-finder" id="c-profile-finder" data-tone="fuchsia">
+          <div class="site-demo__head"><h3><span class="fh-badge fh-badge--solid" data-tone="fuchsia">Pro</span> Profile finder</h3><p>Type a name or a company. The field searches the networks you pick and returns profiles as Firehorse list items.</p></div>
+          <div class="site-demo__stage fh-stack">
+            <label class="fh-search"><span class="fh-sr-only">Find a profile</span><input type="search" value="Maya Chen" data-finder-q placeholder="Name, company or handle"></label>
+            <div class="fh-chips fh-chips--wrap" role="group" aria-label="Networks">
+              <label class="fh-chip fh-chip--tone" data-tone="rose"><input type="checkbox" value="youtube" checked><i class="fh-icon fh-icon--youtube" aria-hidden="true"></i>YouTube</label>
+              <label class="fh-chip fh-chip--tone" data-tone="sky"><input type="checkbox" value="linkedin" checked><i class="fh-icon fh-icon--linkedin" aria-hidden="true"></i>LinkedIn</label>
+              <label class="fh-chip fh-chip--tone" data-tone="neutral"><input type="checkbox" value="x" checked><b aria-hidden="true" style="font-weight:800">𝕏</b> X</label>
+              <label class="fh-chip fh-chip--tone" data-tone="violet"><input type="checkbox" value="facebook"><i class="fh-icon fh-icon--facebook" aria-hidden="true"></i>Facebook</label>
+              <label class="fh-chip fh-chip--tone" data-tone="fuchsia"><input type="checkbox" value="instagram"><i class="fh-icon fh-icon--instagram" aria-hidden="true"></i>Instagram</label>
+              <label class="fh-chip fh-chip--tone" data-tone="teal"><input type="checkbox" value="github"><i class="fh-icon fh-icon--github" aria-hidden="true"></i>GitHub</label>
+            </div>
+            <div class="fh-cluster site-pro-finder__status" data-finder-status role="status"></div>
+            <ul class="fh-list" data-finder-results aria-label="Profiles found"></ul>
+            <p class="site-note">Demo with sample results: no network is searched and these people aren't real. In production each network is reached through its official API or a licensed data provider, under that network's terms.</p>
+          </div>
+        </div>
+
+        <div class="fh-stack">
+          <p class="fh-label">More Pro fields</p>
+          <div class="fh-grid fh-grid--ruled fh-grid--etched" style="--fh-grid-min: 12rem; --fh-grid-max-cols: 2">
+            <article class="fh-card" data-tone="sky"><span class="fh-icon-tile" data-tone="sky"><i class="fh-icon fh-icon--building-2" aria-hidden="true"></i></span><h3 class="fh-card__title" style="margin-top:var(--fh-space-3)">Company enrich</h3><p class="fh-card__body">Type a domain; get logo, size, industry and location.</p></article>
+            <article class="fh-card" data-tone="teal"><span class="fh-icon-tile" data-tone="teal"><i class="fh-icon fh-icon--map-pin" aria-hidden="true"></i></span><h3 class="fh-card__title" style="margin-top:var(--fh-space-3)">Address autocomplete</h3><p class="fh-card__body">Validated addresses with the right fields filled in.</p></article>
+            <article class="fh-card" data-tone="amber"><span class="fh-icon-tile" data-tone="amber"><i class="fh-icon fh-icon--calendar-days" aria-hidden="true"></i></span><h3 class="fh-card__title" style="margin-top:var(--fh-space-3)">Smart scheduler</h3><p class="fh-card__body">Natural-language times that turn into real slots.</p></article>
+            <article class="fh-card" data-tone="lime"><span class="fh-icon-tile" data-tone="lime"><i class="fh-icon fh-icon--target" aria-hidden="true"></i></span><h3 class="fh-card__title" style="margin-top:var(--fh-space-3)">Lead score</h3><p class="fh-card__body">A score and a reason, written into a datatable field.</p></article>
+            <article class="fh-card" data-tone="violet"><span class="fh-icon-tile" data-tone="violet"><i class="fh-icon fh-icon--image" aria-hidden="true"></i></span><h3 class="fh-card__title" style="margin-top:var(--fh-space-3)">Alt-text writer</h3><p class="fh-card__body">Describes uploads so every image ships accessible.</p></article>
+            <article class="fh-card" data-tone="fuchsia"><span class="fh-icon-tile fh-icon-tile--solid" data-tone="fuchsia"><i class="fh-icon fh-icon--wand-sparkles" aria-hidden="true"></i></span><h3 class="fh-card__title" style="margin-top:var(--fh-space-3)">Design system from a URL</h3><p class="fh-card__body">The builder skill, below.</p></article>
+          </div>
+        </div>
+      </div>
+
+      <div class="fh-split" id="builder">
+        <div class="fh-stack">
+          <p class="fh-label">Pro skill · firehorse-builder</p>
+          <h3 class="fh-subheading">Hand it a URL. Get a design system back.</h3>
+          <p class="fh-muted" style="margin:0">The builder is an agent skill. Give it one reference site and it reads the sitemap, visits the key pages, screenshots them at three widths in light and dark, measures the real colors, type, spacing, radii and shadows, maps them onto Firehorse roles, checks contrast, and writes a theme, a config and a preview page you can open.</p>
+          <ol class="fh-steps" data-tone="fuchsia">
+            <li data-tone="sky"><span class="fh-steps__mark"></span><div><h3>Crawl</h3><p>robots.txt and sitemap.xml, then a sample of each page type.</p></div></li>
+            <li data-tone="teal"><span class="fh-steps__mark"></span><div><h3>Capture</h3><p>Screenshots at 390, 768 and 1440 px; computed styles from the live DOM.</p></div></li>
+            <li data-tone="lime"><span class="fh-steps__mark"></span><div><h3>Extract</h3><p>Clusters colors, type scale, spacing, radii and shadows into tokens.</p></div></li>
+            <li data-tone="amber"><span class="fh-steps__mark"></span><div><h3>Map</h3><p>Fits the tokens to Firehorse roles, tones and config presets.</p></div></li>
+            <li data-tone="rose"><span class="fh-steps__mark"></span><div><h3>Verify &amp; ship</h3><p>Runs the contrast and schema checks, then writes theme, config and a preview.</p></div></li>
+          </ol>
+        </div>
+        <figure class="site-window site-terminal">
+          <div class="site-window__bar"><span>claude · firehorse-builder</span></div>
+          <div class="site-window__body"><pre class="site-pre"><code><span class="c">&gt;</span> /firehorse-builder https://example-brand.com
+
+<span class="v">✓</span> sitemap.xml · 48 urls · 6 page types
+<span class="v">✓</span> 18 screenshots (3 widths × light/dark × 3 pages)
+<span class="v">✓</span> 214 colors → 11 roles · 2 families · 9 type steps
+<span class="v">✓</span> radius 6px/12px · shadow ×2 · density comfortable
+<span class="v">✓</span> mapped → data-fh-card="elevated" data-fh-avatar="circle"
+<span class="v">✓</span> contrast 432/432 AA · schema 0 errors
+
+<span class="a">wrote</span> themes/example-brand.css
+<span class="a">wrote</span> config.html · preview.html · report.md</code></pre></div>
+        </figure>
+      </div>
+
+
+      <!-- Pricing -->
+      <div class="site-pricing" id="pricing" data-lead-sheet>
+        <header class="site-pricing__head">
+          <div class="fh-stack fh-stack--xs">
+            <p class="fh-label">Pricing</p>
+            <h3 class="fh-subheading">Start free. Add Pro when your forms should do more.</h3>
+            <p style="margin:0"><span class="fh-badge fh-badge--solid" data-tone="fuchsia">Early access</span> <span class="fh-muted">Pro is opening to early-access teams first. Pick a plan and we'll be in touch to set it up.</span></p>
+            <p class="fh-muted" style="margin:0">The open system stays free and MIT licensed. Pro is priced per project, with model usage kept separate and capped by you.</p>
+          </div>
+          <div class="site-pricing__billing">
+            <fieldset class="fh-segmented" aria-label="Billing period">
+              <label><input type="radio" name="billing" value="monthly"> Monthly</label>
+              <label><input type="radio" name="billing" value="annual" checked> Annual</label>
+            </fieldset>
+            <span class="fh-badge" data-tone="lime">2 months free on annual</span>
+          </div>
+        </header>
+
+        <div class="fh-tiers site-pricing__tiers">
+          <article class="fh-tier" data-tone="neutral">
+            <header class="fh-tier__head">
+              <span class="fh-tier__cube"><i class="fh-icon fh-icon--book-open" aria-hidden="true"></i></span>
+              <h3 class="fh-tier__name">Open</h3>
+              <p class="fh-tier__pitch">The full design system for any project, personal or commercial.</p>
+            </header>
+            <div class="fh-tier__price"><b>$0</b><span>forever</span><small class="fh-tier__note">MIT licensed</small></div>
+            <ul class="fh-checklist" data-tone>
+              <li>Every component, design pattern and theme</li>
+              <li>Tokens, light and dark, container-native</li>
+              <li>Agent files and schema checks</li>
+              <li>Community support on GitHub</li>
+            </ul>
+            <a class="fh-tier__foot" href="/">Read the docs<i class="fh-icon fh-icon--arrow-right" aria-hidden="true"></i></a>
+          </article>
+
+          <article class="fh-tier" data-tone="fuchsia" data-featured="Most picked">
+            <header class="fh-tier__head">
+              <span class="fh-tier__cube"><i class="fh-icon fh-icon--sparkles" aria-hidden="true"></i></span>
+              <h3 class="fh-tier__name">Pro</h3>
+              <p class="fh-tier__pitch">For a product or site that should fill its own forms.</p>
+            </header>
+            <div class="fh-tier__price"><b data-price-monthly>$29</b><b data-price-annual>$24</b><span>/mo per project</span><small class="fh-tier__note" data-price-annual>Billed $290 yearly</small><small class="fh-tier__note" data-price-monthly>Billed monthly · cancel anytime</small></div>
+            <ul class="fh-checklist" data-tone>
+              <li>All five Pro fields, including profile finder</li>
+              <li>The firehorse-builder skill</li>
+              <li>Your API key at no markup, or 1,000 hosted calls a month</li>
+              <li>Monthly budget cap per field</li>
+              <li>Email support, reply within one business day</li>
+            </ul>
+            <button class="fh-tier__foot" type="button" data-lead="pro" data-plan="pro">Request early access<i class="fh-icon fh-icon--arrow-right" aria-hidden="true"></i></button>
+          </article>
+
+          <article class="fh-tier" data-tone="violet">
+            <header class="fh-tier__head">
+              <span class="fh-tier__cube"><i class="fh-icon fh-icon--users" aria-hidden="true"></i></span>
+              <h3 class="fh-tier__name">Team</h3>
+              <p class="fh-tier__pitch">For studios and product teams running several sites.</p>
+            </header>
+            <div class="fh-tier__price"><b data-price-monthly>$99</b><b data-price-annual>$82</b><span>/mo</span><small class="fh-tier__note" data-price-annual>Billed $990 yearly</small><small class="fh-tier__note" data-price-monthly>Billed monthly · cancel anytime</small></div>
+            <ul class="fh-checklist" data-tone>
+              <li>Everything in Pro, on up to 5 projects</li>
+              <li>10 seats, 10,000 hosted calls a month</li>
+              <li>Budgets and usage per project</li>
+              <li>Private themes shared across the team</li>
+              <li>Priority support and an onboarding call</li>
+            </ul>
+            <button class="fh-tier__foot" type="button" data-lead="pro" data-plan="team">Request early access<i class="fh-icon fh-icon--arrow-right" aria-hidden="true"></i></button>
+          </article>
+
+          <article class="fh-tier" data-tone="amber">
+            <header class="fh-tier__head">
+              <span class="fh-tier__cube"><i class="fh-icon fh-icon--building-2" aria-hidden="true"></i></span>
+              <h3 class="fh-tier__name">Custom build</h3>
+              <p class="fh-tier__pitch">Rascode builds your design system on Firehorse, end to end.</p>
+              <a class="fh-chip fh-chip--tone site-pricing__brief" data-tone="amber" href="#brief"><i class="fh-icon fh-icon--file-text" aria-hidden="true"></i>See our own brief<i class="fh-icon fh-icon--chevron-down site-pricing__brief-go" aria-hidden="true"></i></a>
+            </header>
+            <div class="fh-tier__price"><b>$7,500</b><span>and up</span><small class="fh-tier__note">Fixed scope, quoted up front</small></div>
+            <ul class="fh-checklist" data-tone>
+              <li>Audit, theme, components and docs</li>
+              <li>A written brief before any work starts</li>
+              <li>A year of Team included</li>
+              <li>You own everything we make</li>
+            </ul>
+            <button class="fh-tier__foot" type="button" data-lead="pro-build" data-plan="custom-build">Scope a build<i class="fh-icon fh-icon--arrow-right" aria-hidden="true"></i></button>
+          </article>
+        </div>
+
+        <ul class="site-pricing__fine" role="list">
+          <li><i class="fh-icon fh-icon--wallet" aria-hidden="true"></i>Bring your own model key and pay the provider directly, at cost.</li>
+          <li><i class="fh-icon fh-icon--gauge" aria-hidden="true"></i>Hosted calls past your allowance stop at the budget you set. No surprise bills.</li>
+          <li><i class="fh-icon fh-icon--rotate-ccw" aria-hidden="true"></i>Cancel anytime. Fields fall back to plain Firehorse inputs, so nothing breaks.</li>
+        </ul>
+
+        <div class="fh-split site-pricing__faq">
+          <div class="fh-stack fh-stack--xs">
+            <p class="fh-label">Questions before you buy</p>
+            <h3 class="fh-subheading">The short answers</h3>
+            <p class="fh-muted" style="margin:0">Anything else, ask. We reply within one business day.</p>
+            <p style="margin:var(--fh-space-3) 0 0"><button class="fh-button fh-button--secondary" type="button" data-lead="pro" data-plan="question">Ask a question</button></p>
+          </div>
+          <div class="fh-accordion">
+            <details name="pro-faq" open>
+              <summary>What counts as a project?</summary>
+              <p>One site or app on one production domain. Staging and local development are included and don't count.</p>
+            </details>
+            <details name="pro-faq">
+              <summary>What's a hosted call?</summary>
+              <p>One request from a Pro field to a model through our key, such as one enrichment or one profile search. On your own key there's no allowance to track.</p>
+            </details>
+            <details name="pro-faq">
+              <summary>Is the builder skill a one-off?</summary>
+              <p>No. Run it as often as you like on any plan with Pro, for your own sites or for clients.</p>
+            </details>
+            <details name="pro-faq">
+              <summary>Does it work with Tailwind or shadcn/ui?</summary>
+              <p>Yes. One import puts Firehorse's layers in order with Tailwind CSS v4 and gives it the Firehorse tokens; another puts shadcn's components on your Firehorse theme. <a class="fh-link" href="/guidelines/other-systems/">How to set it up</a>.</p>
+            </details>
+            <details name="pro-faq">
+              <summary>If you update a component, do my sites get it on their own?</summary>
+              <p>No. Your site or app pins a release of Firehorse and of Pro, so an update reaches it only when you move the pin, reinstall, rebuild and deploy. Your markup, theme and settings carry over, and the changelog names every variant that changed.</p>
+            </details>
+            <details name="pro-faq">
+              <summary>Can I switch plans later?</summary>
+              <p>Yes, up or down at any time. We prorate the difference.</p>
+            </details>
+          </div>
+        </div>
+      </div>
+
+      <!-- The brief: Rascode's own, for building Firehorse with Firehorse -->
+      <article class="site-brief" id="brief" aria-labelledby="brief-title" data-tone="fuchsia">
+        <header class="site-brief__head">
+          <div>
+            <p class="fh-label">Our own brief · design system build</p>
+            <h3 id="brief-title" class="fh-heading">Firehorse, built with Firehorse</h3>
+          </div>
+          <span class="fh-badge fh-badge--solid" data-tone="lime">Client: Rascode</span>
+        </header>
+        <p class="site-brief__note"><i class="fh-icon fh-icon--info" aria-hidden="true"></i>This is the real brief Rascode worked from to turn its own design system into Firehorse. The site you're reading is the result: every page, demo and email here is built with the package it documents.</p>
+        <div class="site-brief__grid">
+          <section><h4>The ask</h4><p>rascode.dev ran on an in-house design system. Turn it into an open package that any team, and their AI agents, can build on, with a documentation site built on the package itself, so every demo is the real component.</p></section>
+          <section><h4>Goals</h4><ul class="fh-checklist" data-tone><li>One package behind rascode.dev and this site</li><li>Components size to their box: no viewport breakpoints</li><li>Light and dark in every theme, AA contrast checked in the test suite</li><li>Agents build on-system from llms.txt, an agent contract and Index IDs</li></ul></section>
+          <section><h4>Scope</h4><dl class="fh-dl"><div><dt>Tokens</dt><dd>{{TOKENS}} tokens, primitive → semantic → component</dd></div><div><dt>Cascade</dt><dd>Layered CSS, so overrides never need <code>!important</code></dd></div><div><dt>Themes</dt><dd>Firehorse, Mustang, Friesian and Akhal-Teke, each light and dark</dd></div><div><dt>Components</dt><dd>82 families, 106 variants, each with an Index ID</dd></div><div><dt>Agents</dt><dd>llms.txt, agent contract, index.json and schema checks</dd></div><div><dt>Email</dt><dd>Lead and welcome emails built from the same tokens</dd></div></dl></section>
+          <section><h4>Deliverables</h4><ul class="fh-checklist" data-tone><li>The <code>firehorse</code> package, v1.1.0, MIT licensed</li><li>This documentation site, built with Firehorse</li><li>The playground for building pages from the library</li><li>Agent files and the Firehorse Index</li><li>The Stable newsletter, wired into Rascode admin</li></ul></section>
+          <section><h4>Milestones</h4><ol class="fh-timeline"><li data-tone="sky"><time>Phase 1</time><p>Extract tokens and components from rascode.dev</p></li><li data-tone="teal"><time>Phase 2</time><p>Package, themes and agent files</p></li><li data-tone="lime"><time>Phase 3</time><p>Docs site, playground and emails, all on Firehorse</p></li><li data-tone="amber"><time>Nov 4, 2026</time><p>Public launch at firehorse.rascode.dev</p></li></ol></section>
+          <section><h4>Not included</h4><ul class="site-brief__out"><li>Pro fields: shipping separately, in early access</li><li>The wider Rascode design library (design.rascode.dev, coming soon)</li></ul><p class="fh-muted" style="margin:var(--fh-space-3) 0 0">Every engagement starts with a 20-minute call and a written, fixed-scope proposal like this one. You know the deliverables and the price before anything begins.</p></section>
+        </div>
+        <footer class="site-brief__foot"><button class="fh-button" type="button" data-lead="pro-build" data-plan="custom-build">Get a brief like this for your project</button><span class="fh-muted">Reply within one business day.</span></footer>
+      </article>
+    </section>

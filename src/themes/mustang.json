@@ -1,0 +1,29 @@
+{
+  "name": "mustang",
+  "label": "Mustang",
+  "breed": "Mustang",
+  "tagline": "Bred on open range. Built for work.",
+  "description": "Cool slate neutrals with a denim accent: a working palette for data-heavy products.",
+  "color": {
+    "neutral": {
+      "hue": 250,
+      "chroma": 0.014
+    },
+    "accent": {
+      "light": "#2b579a",
+      "dark": "#6f9fe8"
+    },
+    "accentHover": {
+      "light": "#1f437a",
+      "dark": "#93b8f0"
+    },
+    "accentText": {
+      "light": "#2b579a",
+      "dark": "#8cb2ef"
+    },
+    "onAccent": {
+      "light": "#ffffff",
+      "dark": "#0d1626"
+    }
+  }
+}

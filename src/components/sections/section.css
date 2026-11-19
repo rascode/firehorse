@@ -1,0 +1,148 @@
+/*
+ * Firehorse — Section shell (SCT)
+ * components/sections · layer fh.components · docs /components/sections/#SCT
+ */
+
+@layer fh.components {
+  /* —— Section shell ——
+   * Every section starts with an icon, then a title larger than the body
+   * text in the strongest text role, then a collapse control. Collapsed,
+   * the header shows summary chips for what the section holds; open, the
+   * chips are gone (chips live only here and in the sidecar header).
+   *   <details class="fh-panel-section fh-panel-section--timetable" data-tone="sky" open>
+   *     <summary class="fh-panel-section__head">
+   *       <i class="fh-icon fh-icon--clock fh-panel-section__icon" aria-hidden="true"></i>
+   *       <h3 class="fh-panel-section__title">Timetable</h3>
+   *       <span class="fh-panel-section__chips"><span class="fh-chip">9 steps</span></span>
+   *     </summary>
+   *     <div class="fh-panel-section__body">…</div>
+   *   </details>
+   * The class fh-panel-section--<kind> names the data kind (see sections.json).
+   * The tone colours the icon and the chip dots. Knobs: --fh-panel-section-title
+   * (title size, 1.3em of the section's own text), --fh-panel-section-icon (icon
+   * size, 1.125rem). */
+  .fh-panel-section {
+    display: block;
+    min-inline-size: 0;
+    border-block-end: var(--fh-border-thin) var(--fh-card-border-style, dashed) var(--fh-color-etch-soft);
+    container: fh-panel-section / inline-size;
+
+    &:last-child {
+      border-block-end: 0;
+    }
+  }
+
+  .fh-panel-section__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--fh-gap-related) var(--fh-gap-grouped);
+    min-block-size: 2.75rem;
+    padding-block: var(--fh-inset-tile);
+    list-style: none;
+    cursor: var(--fh-cursor-action);
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    /* The collapse control: a chevron at the far end that turns when open. */
+    &::after {
+      content: "";
+      flex: none;
+      order: 2;
+      inline-size: 1rem;
+      aspect-ratio: 1;
+      background-color: var(--fh-color-text-muted);
+      mask: var(--fh-icon-chevron-down) center / contain no-repeat;
+      transition: rotate var(--fh-duration-base) var(--fh-ease-standard);
+    }
+
+    &:hover::after {
+      background-color: var(--fh-color-text-strong);
+    }
+
+    &:focus-visible {
+      outline: var(--fh-focus-width) solid var(--fh-color-focus, currentColor);
+      outline-offset: 2px;
+      border-radius: var(--fh-radius-sm);
+    }
+  }
+
+  .fh-panel-section[open] > .fh-panel-section__head::after {
+    rotate: 180deg;
+  }
+
+  .fh-panel-section__icon {
+    flex: none;
+    inline-size: var(--fh-panel-section-icon, 1.125rem);
+    block-size: var(--fh-panel-section-icon, 1.125rem);
+    color: var(--fh-tone, var(--fh-color-text-muted));
+  }
+
+  .fh-panel-section__title {
+    flex: 1 1 auto;
+    min-inline-size: 0;
+    margin: 0;
+    color: var(--fh-color-text-strong);
+    font-family: var(--fh-font-body, inherit);
+    font-size: var(--fh-panel-section-title, 1.3em);
+    font-weight: var(--fh-weight-medium);
+    letter-spacing: var(--fh-tracking-heading);
+    line-height: var(--fh-leading-snug);
+    text-transform: none;
+  }
+
+  /* Summary chips: shown only while the section is collapsed. */
+  .fh-panel-section__chips {
+    display: none;
+    order: 1;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: var(--fh-gap-related);
+    min-inline-size: 0;
+
+    & > .fh-chip {
+      padding: var(--fh-gap-bound) var(--fh-inset-tight);
+      font-size: var(--fh-text-caption);
+    }
+  }
+
+  .fh-panel-section:not([open]) > .fh-panel-section__head > .fh-panel-section__chips {
+    display: flex;
+  }
+
+  .fh-panel-section__body {
+    display: grid;
+    gap: var(--fh-gap-grouped);
+    min-inline-size: 0;
+    padding-block: 0 var(--fh-inset-card);
+  }
+
+  /* Narrow slot: the chips drop onto their own line under the title. */
+  @container fh-panel-section (inline-size < 26rem) {
+    .fh-panel-section__chips {
+      order: 3;
+      flex: 1 1 100%;
+      justify-content: flex-start;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .fh-panel-section {
+      interpolate-size: allow-keywords;
+    }
+
+    .fh-panel-section::details-content {
+      block-size: 0;
+      overflow: clip;
+      transition:
+        block-size var(--fh-duration-fast) var(--fh-ease-out),
+        content-visibility var(--fh-duration-fast) allow-discrete;
+    }
+
+    .fh-panel-section[open]::details-content {
+      block-size: auto;
+    }
+  }
+}

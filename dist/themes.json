@@ -1,0 +1,195 @@
+{
+  "themes": [
+    {
+      "name": "akhal-teke",
+      "base": false,
+      "label": "Akhal-Teke",
+      "tagline": "The golden horse of the desert.",
+      "description": "Warm sand neutrals with a burnished gold accent, quietly luxurious.",
+      "breed": "Akhal-Teke",
+      "config": {},
+      "swatches": {
+        "light": {
+          "canvas": "#fafaf9",
+          "surface": "#ffffff",
+          "text": "#191510",
+          "muted": "#5c5c5c",
+          "accent": "#7a5200",
+          "onAccent": "#ffffff"
+        },
+        "dark": {
+          "canvas": "#191510",
+          "surface": "#1f1b16",
+          "text": "#f1f0ee",
+          "muted": "#9d9790",
+          "accent": "#d6a640",
+          "onAccent": "#1a1306"
+        }
+      },
+      "fonts": {
+        "sans": "",
+        "display": "",
+        "mono": ""
+      },
+      "radius": 7,
+      "css": "themes/akhal-teke.css"
+    },
+    {
+      "name": "firehorse",
+      "base": true,
+      "label": "Firehorse",
+      "tagline": "The base system. Etched lines, ember on charcoal.",
+      "description": "Firehorse as it ships: etched dashed cards, flat buttons, rounded avatars and dashed chips on a charcoal canvas with the ember accent. Use data-fh-theme=\"firehorse\" to restore the defaults inside a themed page.",
+      "breed": "Firehorse",
+      "config": {
+        "avatar": "rounded",
+        "avatarPerson": "circle",
+        "avatarEntity": "rounded",
+        "card": "etched",
+        "cardMedia": "wide",
+        "button": "flat",
+        "chip": "dashed",
+        "radius": "default",
+        "density": "comfortable",
+        "table": "lined",
+        "rows": "md"
+      },
+      "swatches": {
+        "light": {
+          "canvas": "#fafaf9",
+          "surface": "#ffffff",
+          "text": "#161616",
+          "muted": "#5c5c5c",
+          "accent": "#b33000",
+          "onAccent": "#ffffff"
+        },
+        "dark": {
+          "canvas": "#161616",
+          "surface": "#1c1c1c",
+          "text": "#f0f0f0",
+          "muted": "#989898",
+          "accent": "#da3a00",
+          "onAccent": "#ffffff"
+        }
+      },
+      "fonts": {
+        "sans": "",
+        "display": "",
+        "mono": ""
+      },
+      "radius": 7,
+      "css": "themes/firehorse.css"
+    },
+    {
+      "name": "friesian",
+      "base": false,
+      "label": "Friesian",
+      "tagline": "Jet black, feathered, formal.",
+      "description": "An editorial monochrome. The accent is ink on light and ivory on dark.",
+      "breed": "Friesian",
+      "config": {},
+      "swatches": {
+        "light": {
+          "canvas": "#fafaf9",
+          "surface": "#ffffff",
+          "text": "#161616",
+          "muted": "#5c5c5c",
+          "accent": "#161616",
+          "onAccent": "#fafaf9"
+        },
+        "dark": {
+          "canvas": "#161616",
+          "surface": "#1c1c1c",
+          "text": "#f0f0f0",
+          "muted": "#989898",
+          "accent": "#ece8df",
+          "onAccent": "#161616"
+        }
+      },
+      "fonts": {
+        "sans": "",
+        "display": "",
+        "mono": ""
+      },
+      "radius": 7,
+      "css": "themes/friesian.css"
+    },
+    {
+      "name": "lipizzaner",
+      "base": false,
+      "label": "Lipizzaner",
+      "tagline": "Imperial, unhurried, and entirely aware of it.",
+      "description": "Porcelain and midnight, imperial claret on light and champagne gold on dark. Its horse, Maestoso, would like you to know he was bred for this.",
+      "breed": "Lipizzaner",
+      "horse": {
+        "name": "Maestoso",
+        "line": "Descended, he’ll remind you, from one of the six founding stallion lines of the Spanish Riding School.",
+        "voice": [
+          "One doesn’t click. One selects.",
+          "Spacing is not empty. It is room for me.",
+          "Gold on dark, naturally. Claret by day. I don’t do primary colours."
+        ]
+      },
+      "config": {},
+      "swatches": {
+        "light": {
+          "canvas": "#fafafa",
+          "surface": "#ffffff",
+          "text": "#181611",
+          "muted": "#5c5c5c",
+          "accent": "#6b1d2a",
+          "onAccent": "#fbf8f1"
+        },
+        "dark": {
+          "canvas": "#181611",
+          "surface": "#1e1c17",
+          "text": "#f1f0ef",
+          "muted": "#9b9892",
+          "accent": "#d4bc85",
+          "onAccent": "#17130c"
+        }
+      },
+      "fonts": {
+        "sans": "",
+        "display": "",
+        "mono": ""
+      },
+      "radius": 7,
+      "css": "themes/lipizzaner.css"
+    },
+    {
+      "name": "mustang",
+      "base": false,
+      "label": "Mustang",
+      "tagline": "Bred on open range. Built for work.",
+      "description": "Cool slate neutrals with a denim accent: a working palette for data-heavy products.",
+      "breed": "Mustang",
+      "config": {},
+      "swatches": {
+        "light": {
+          "canvas": "#fafafa",
+          "surface": "#ffffff",
+          "text": "#11171c",
+          "muted": "#5c5c5c",
+          "accent": "#2b579a",
+          "onAccent": "#ffffff"
+        },
+        "dark": {
+          "canvas": "#11171c",
+          "surface": "#171d23",
+          "text": "#eff0f2",
+          "muted": "#9299a1",
+          "accent": "#6f9fe8",
+          "onAccent": "#0d1626"
+        }
+      },
+      "fonts": {
+        "sans": "",
+        "display": "",
+        "mono": ""
+      },
+      "radius": 7,
+      "css": "themes/mustang.css"
+    }
+  ]
+}

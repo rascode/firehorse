@@ -1,0 +1,918 @@
+/*
+ * Firehorse — Sidebar (SBR)
+ * admin · layer fh.components
+ * Tiles and etch in one admin sidebar: three levels, window and rail.
+ */
+
+@layer fh.components {
+  /* —— Sidebar (SBR) ——
+   * App navigation with tile rows on a floating frosted panel: inset from the window's edges,
+   * rounded on every corner, a soft shadow and no etched edge (--fh-sidebar-edge brings one back,
+   * --fh-sidebar-shadow sets the shadow). The scrollbar stays hidden at rest and fades in on hover,
+   * focus or while scrolling (data-scrolling, set by firehorse.js and the React Sidebar).
+   *   <nav class="fh-sidebar" aria-label="Helm" data-fh-side="open|rail">
+   *     <div class="fh-sidebar__head">…brand… <button class="fh-sidebar__toggle" type="button" aria-expanded="true">…</button></div>
+   *     <div class="fh-sidebar__body">
+   *       <section class="fh-sidebar__group">…</section>
+   *       <div class="fh-sidebar__window" data-open>…</div>
+   *     </div>
+   *     <div class="fh-sidebar__foot">…</div>
+   *     <div class="fh-sidebar__resize" role="separator" aria-orientation="vertical" tabindex="0"
+   *       aria-valuemin aria-valuemax aria-valuenow></div>
+   *   </nav>
+   * Wrap the nav in a host with container fh-sidebar-host for the sheet at narrow width. */
+  .fh-sidebar {
+    --_f: var(--fh-frost-panel-f);
+    --_fill: var(--fh-frost-panel-fill);
+    --_filter: var(--fh-frost-panel-filter);
+    --fh-sidebar-width: 15rem;
+    --fh-sidebar-width-min: 13rem;
+    --fh-sidebar-width-max: 24rem;
+    --fh-sidebar-snap: 9rem;
+    --fh-sidebar-rail: 3.5rem;
+    --fh-sidebar-cube: var(--fh-tile-cube-size);
+
+    position: relative;
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    gap: 0;
+    inline-size: var(--fh-sidebar-width, 15rem);
+    max-inline-size: 100%;
+    min-block-size: 18rem;
+    /* The panel's top meets the app bar's (--fh-gap-grouped) and the head is its first 46px with no inset above,
+     * so the head band and the app bar are one height on one line. */
+    margin: var(--fh-gap-grouped) var(--fh-inset-tight) var(--fh-inset-tight);
+    padding: 0 var(--fh-inset-tight) var(--fh-inset-tight);
+    border: var(--fh-sidebar-edge, 0);
+    border-radius: var(--fh-radius-lg);
+    background-color: var(--_fill);
+    box-shadow: var(--fh-sidebar-shadow, var(--fh-shadow-panel));
+    backdrop-filter: var(--_filter);
+    color: var(--fh-color-text);
+    list-style: none;
+  }
+
+  /* The head is the masthead bar's outer size (46px): a control-height row in the frame ring and
+     a clear thin line each side, so it lines up with the app bar beside it. */
+  .fh-sidebar__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--fh-gap-related);
+    box-sizing: border-box;
+    block-size: calc(var(--fh-control-height) + 2 * (var(--fh-item-frame) + var(--fh-border-thin)));
+    padding: calc(var(--fh-item-frame) + var(--fh-border-thin)) var(--fh-inset-control);
+    min-inline-size: 0;
+  }
+
+  /* The brand in the head reads like the app bar's crumbs beside it: the same face and size as a crumb's name,
+   * the app's name heavier (bold), no icon, no mono caps. */
+  .fh-sidebar__head .fh-app__brand {
+    font-family: var(--fh-type-value-family, var(--fh-font-sans));
+    font-size: var(--fh-masthead-value-text, var(--fh-type-value));
+    letter-spacing: normal;
+    text-transform: none;
+
+    & span { color: var(--fh-color-text); font-weight: var(--fh-weight-bold); }
+  }
+
+  .fh-sidebar__toggle {
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    inline-size: var(--fh-control-height);
+    aspect-ratio: 1;
+    padding: 0;
+    border: 0;
+    border-radius: var(--fh-radius-sm);
+    background: none;
+    color: var(--fh-color-text-subtle);
+    cursor: var(--fh-cursor-action);
+  }
+
+  .fh-sidebar__toggle:hover {
+    background-color: color-mix(in oklab, var(--fh-color-text) 6%, transparent);
+    color: var(--fh-color-text);
+  }
+
+  .fh-sidebar__toggle:focus-visible {
+    outline: var(--fh-focus-width) solid var(--fh-color-focus);
+    outline-offset: 1px;
+  }
+
+  .fh-sidebar__body {
+    position: relative;
+    display: grid;
+    align-content: start;
+    gap: var(--fh-gap-bound);
+    min-block-size: 0;
+    overflow: clip;
+    padding-inline: var(--fh-inset-tight);
+  }
+
+  .fh-sidebar__foot {
+    display: flex;
+    align-items: center;
+    gap: var(--fh-gap-related);
+    padding: var(--fh-inset-control);
+    border-block-start: var(--fh-border-thin) var(--fh-card-border-style, dashed) var(--fh-color-etch-soft);
+    min-inline-size: 0;
+  }
+
+  .fh-sidebar__who {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--fh-gap-related);
+    min-inline-size: 0;
+  }
+
+  .fh-sidebar__person {
+    color: var(--fh-color-text);
+    font-size: var(--fh-text-small);
+    line-height: var(--fh-leading-snug);
+  }
+
+  .fh-sidebar__foot .fh-env-pill {
+    padding-block: var(--fh-inset-tight);
+    padding-inline: var(--fh-inset-control);
+    font-size: var(--fh-text-caption);
+  }
+
+  .fh-sidebar__group {
+    display: grid;
+    gap: var(--fh-gap-grouped);
+    min-inline-size: 0;
+  }
+
+  .fh-sidebar__group-head {
+    display: flex;
+    align-items: center;
+    gap: var(--fh-gap-related);
+    inline-size: 100%;
+    padding: var(--fh-inset-tight) var(--fh-inset-control);
+    border: 0;
+    border-radius: var(--fh-radius-sm);
+    background: none;
+    color: var(--fh-color-text-subtle);
+    font: inherit;
+    text-align: start;
+    cursor: var(--fh-cursor-action);
+  }
+
+  .fh-sidebar__group-head:hover {
+    background-color: color-mix(in oklab, var(--fh-color-text) 5%, transparent);
+    color: var(--fh-color-text);
+  }
+
+  .fh-sidebar__group-head:focus-visible {
+    outline: var(--fh-focus-width) solid var(--fh-color-focus);
+    outline-offset: -1px;
+  }
+
+  .fh-sidebar__index {
+    font-family: var(--fh-font-mono);
+    font-size: var(--fh-text-label);
+    letter-spacing: var(--fh-tracking-caps);
+    text-transform: uppercase;
+  }
+
+  .fh-sidebar__group-head > :not(.fh-sidebar__index):not(.fh-sidebar__chevron) {
+    flex: 1;
+    min-inline-size: 0;
+    font-family: var(--fh-font-mono);
+    font-size: var(--fh-text-label);
+    letter-spacing: var(--fh-tracking-caps);
+    text-transform: uppercase;
+  }
+
+  .fh-sidebar__chevron {
+    flex: none;
+    color: var(--fh-color-text-subtle);
+    font-size: var(--fh-text-caption);
+    transition: rotate var(--fh-duration-fast) var(--fh-ease-standard);
+  }
+
+  .fh-sidebar__group-head[aria-expanded="false"] + .fh-sidebar__list,
+  .fh-sidebar__group-head[aria-expanded="false"] ~ .fh-sidebar__list {
+    display: none;
+  }
+
+  .fh-sidebar__group-head[aria-expanded="false"] .fh-sidebar__chevron {
+    rotate: -90deg;
+  }
+
+  .fh-sidebar__list {
+    display: grid;
+    gap: var(--fh-item-frame);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .fh-sidebar__item {
+    --_c: var(--fh-tone, var(--fh-color-accent));
+
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--fh-gap-grouped-wide);
+    inline-size: 100%;
+    padding: var(--fh-inset-control);
+    border: 0;
+    border-radius: var(--fh-radius-sm);
+    background: transparent;
+    color: var(--fh-color-text-muted);
+    font: inherit;
+    font-size: var(--fh-text-small);
+    text-align: start;
+    text-decoration: none;
+    cursor: var(--fh-cursor-action);
+    transition:
+      background-color var(--fh-duration-fast) var(--fh-ease-standard),
+      color var(--fh-duration-fast) var(--fh-ease-standard);
+  }
+
+  .fh-sidebar__item[data-tone] {
+    --_c: var(--fh-tone);
+  }
+
+  .fh-sidebar__item:is(a, button):hover {
+    background-color: color-mix(in oklab, var(--fh-color-text) 6%, transparent);
+    color: var(--fh-color-text);
+  }
+
+  .fh-sidebar__item:is(a, button):focus-visible {
+    outline: var(--fh-focus-width) solid var(--fh-color-focus);
+    outline-offset: -1px;
+  }
+
+  .fh-sidebar__item[aria-current="page"] {
+    background-color: color-mix(in oklab, var(--_c) 12%, transparent);
+    box-shadow: inset var(--fh-border-heavy) 0 0 var(--_c);
+    color: var(--fh-color-text);
+  }
+
+  /* Only where you are carries the full colour block: the current row's cube, or its area's when the current page
+   * is a subpage. Every other cube is a soft tint of its tone (the icon in the tone, a faint fill), so colour
+   * supports finding things without competing with the current page. */
+  .fh-sidebar__item:not([aria-current="page"], [data-contains-active="true"]) .fh-sidebar__cube {
+    background-color: color-mix(in oklab, var(--_ic) 14%, transparent);
+    color: var(--_ic);
+    transition: background-color var(--fh-duration-fast) var(--fh-ease-standard), color var(--fh-duration-fast) var(--fh-ease-standard);
+  }
+
+  .fh-sidebar__item[data-contains-active="true"]:not([aria-current="page"]) {
+    background-color: color-mix(in oklab, var(--_c) 6%, transparent);
+    color: var(--fh-color-text);
+  }
+
+  .fh-sidebar__item--soon {
+    opacity: 0.55;
+    cursor: default;
+    pointer-events: none;
+  }
+
+  /* The row's icon block is the Icon cube (CUB-1.5): fh-cube fh-cube--icon fh-sidebar__cube. The sidebar sets
+   * only its size and colour, so the cube's looks (soft, outline, data-fh-cube) reach the sidebar too. */
+  .fh-sidebar__cube {
+    --fh-cube-size: var(--fh-sidebar-cube, var(--fh-tile-cube-size));
+    --_cube: var(--_c);
+  }
+
+  .fh-sidebar__label {
+    min-inline-size: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .fh-sidebar__metric {
+    font-family: var(--fh-font-mono);
+    font-size: var(--fh-text-label);
+    font-variant-numeric: tabular-nums;
+    color: var(--fh-color-text-subtle);
+  }
+
+  .fh-sidebar__metric[data-display="bubble"] {
+    flex: none;
+    padding-block: var(--fh-gap-bound);
+    padding-inline: var(--fh-inset-control);
+    border-radius: var(--fh-radius-pill);
+    background-color: color-mix(in oklab, var(--_c) 10%, transparent);
+    color: var(--fh-color-text);
+    min-inline-size: calc(1lh + 2 * var(--fh-gap-bound));
+    text-align: center;
+    line-height: var(--fh-leading-snug);
+  }
+
+  .fh-sidebar__metric[data-display="bubble"][data-tone="warn"] {
+    background-color: color-mix(in oklab, var(--fh-color-warning) 22%, transparent);
+    color: var(--fh-color-text);
+  }
+
+  .fh-sidebar__metric[data-display="bubble"][data-tone="danger"] {
+    background-color: color-mix(in oklab, var(--fh-color-danger) 22%, transparent);
+    color: var(--fh-color-text);
+  }
+
+  .fh-sidebar__metric[data-display="bubble"][data-kind="ratio"] .fh-sidebar__metric-denom {
+    color: var(--fh-color-text-subtle);
+  }
+
+  .fh-sidebar__item:has(> .fh-sidebar__metric[data-display="bar"]) {
+    grid-template-rows: auto auto;
+    align-items: center;
+  }
+
+  .fh-sidebar__item:has(> .fh-sidebar__metric[data-display="bar"]) .fh-sidebar__cube {
+    grid-row: 1 / -1;
+  }
+
+  .fh-sidebar__item:has(> .fh-sidebar__metric[data-display="bar"]) .fh-sidebar__label {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .fh-sidebar__metric[data-display="bar"] {
+    grid-column: 2 / -1;
+    grid-row: 2;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--fh-gap-related);
+    color: var(--fh-color-text);
+  }
+
+  .fh-sidebar__metric-track {
+    display: block;
+    block-size: calc(var(--fh-border-heavy) + var(--fh-border-thin));
+    border-radius: var(--fh-radius-sm);
+    background: color-mix(in oklab, var(--fh-color-etch) 55%, transparent);
+    overflow: hidden;
+    grid-column: 1;
+  }
+
+  .fh-sidebar__metric-fill {
+    display: block;
+    block-size: 100%;
+    inline-size: var(--fh-metric-value, 0%);
+    border-radius: inherit;
+    background: var(--fh-color-text-subtle);
+  }
+
+  .fh-sidebar__metric[data-display="bar"][data-tone="warn"] .fh-sidebar__metric-fill {
+    background: var(--fh-color-warning);
+  }
+
+  .fh-sidebar__metric[data-display="bar"][data-tone="danger"] .fh-sidebar__metric-fill {
+    background: var(--fh-color-danger);
+  }
+
+  .fh-sidebar__metric[data-display="bar"] .fh-sidebar__metric-bubble {
+    flex: none;
+    padding-block: var(--fh-gap-bound);
+    padding-inline: var(--fh-inset-control);
+    border-radius: var(--fh-radius-pill);
+    background-color: color-mix(in oklab, var(--_c) 10%, transparent);
+    color: var(--fh-color-text);
+    min-inline-size: calc(1lh + 2 * var(--fh-gap-bound));
+    text-align: center;
+    line-height: var(--fh-leading-snug);
+    grid-column: 2;
+  }
+
+  .fh-sidebar__metric[data-display="bar"][data-tone="warn"] .fh-sidebar__metric-bubble {
+    background-color: color-mix(in oklab, var(--fh-color-warning) 22%, transparent);
+  }
+
+  .fh-sidebar__metric[data-display="bar"][data-tone="danger"] .fh-sidebar__metric-bubble {
+    background-color: color-mix(in oklab, var(--fh-color-danger) 22%, transparent);
+  }
+
+  .fh-sidebar__metric[data-tone="warn"]:not([data-display]) {
+    color: var(--fh-color-warning);
+  }
+
+  .fh-sidebar__metric[data-tone="danger"]:not([data-display]) {
+    color: var(--fh-color-danger);
+  }
+
+  .fh-sidebar__metric[data-kind="dot"]::before {
+    content: "";
+    display: inline-block;
+    inline-size: 0.65em;
+    block-size: 0.65em;
+    margin-inline-end: var(--fh-gap-bound);
+    border-radius: var(--fh-radius-sm);
+    background: currentColor;
+    vertical-align: 0.05em;
+  }
+
+  .fh-sidebar__metric[data-kind="ratio"] .fh-sidebar__metric-denom {
+    color: var(--fh-color-text-subtle);
+  }
+
+  .fh-sidebar__item[aria-expanded="false"] + .fh-sidebar__pages {
+    display: none;
+  }
+
+  .fh-sidebar__pages {
+    display: grid;
+    gap: var(--fh-item-frame);
+    margin: 0;
+    padding: 0 0 0 calc(var(--fh-inset-control) + var(--fh-sidebar-cube, var(--fh-tile-cube-size)) / 2);
+    list-style: none;
+    border-inline-start: var(--fh-border-thin) var(--fh-card-border-style, solid) var(--fh-color-etch-soft);
+  }
+
+  .fh-sidebar__page {
+    display: block;
+    padding: var(--fh-inset-tight) var(--fh-inset-control);
+    border-radius: var(--fh-radius-sm);
+    color: var(--fh-color-text-muted);
+    font-size: var(--fh-text-caption);
+    text-decoration: none;
+    transition:
+      background-color var(--fh-duration-fast) var(--fh-ease-standard),
+      color var(--fh-duration-fast) var(--fh-ease-standard);
+  }
+
+  .fh-sidebar__page:hover {
+    background-color: color-mix(in oklab, var(--fh-color-text) 6%, transparent);
+    color: var(--fh-color-text);
+  }
+
+  .fh-sidebar__page:focus-visible {
+    outline: var(--fh-focus-width) solid var(--fh-color-focus);
+    outline-offset: -1px;
+  }
+
+  .fh-sidebar__page[aria-current="page"] {
+    color: var(--fh-color-text);
+    font-weight: var(--fh-weight-medium);
+  }
+
+  /* An open window takes the list's place in the flow, so the body grows to fit the window's own groups. */
+  .fh-sidebar__body:has(> .fh-sidebar__window[data-open]) > :not(.fh-sidebar__window) {
+    display: none;
+  }
+
+  .fh-sidebar__window {
+    position: absolute;
+    inset: 0;
+    z-index: var(--fh-z-raised);
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: var(--fh-gap-bound);
+    padding: var(--fh-inset-tight);
+    border-radius: calc(var(--fh-radius-lg) - var(--fh-inset-tight));
+    border: 0;
+    background-color: color-mix(in oklab, var(--fh-color-surface) 88%, var(--_fill));
+    backdrop-filter: var(--_filter);
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .fh-sidebar__window {
+      transform: translateX(12%);
+      transition:
+        transform var(--fh-duration-base) var(--fh-ease-out),
+        opacity var(--fh-duration-fast) var(--fh-ease-standard),
+        visibility var(--fh-duration-fast);
+    }
+  }
+
+  .fh-sidebar__window[data-open] {
+    position: relative;
+    inset: auto;
+    min-block-size: 100%;
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateX(0);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .fh-sidebar__window[data-open] {
+      transform: none;
+    }
+  }
+
+  .fh-sidebar__window-head {
+    display: flex;
+    align-items: center;
+    gap: var(--fh-gap-grouped);
+    min-inline-size: 0;
+  }
+
+  .fh-sidebar__window-back {
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    inline-size: 1.75rem;
+    aspect-ratio: 1;
+    padding: 0;
+    border: 0;
+    border-radius: var(--fh-radius-sm);
+    background: none;
+    color: var(--fh-color-text-subtle);
+    cursor: var(--fh-cursor-action);
+  }
+
+  .fh-sidebar__window-back:hover {
+    background-color: color-mix(in oklab, var(--fh-color-text) 6%, transparent);
+    color: var(--fh-color-text);
+  }
+
+  .fh-sidebar__window-back:focus-visible {
+    outline: var(--fh-focus-width) solid var(--fh-color-focus);
+    outline-offset: 1px;
+  }
+
+  .fh-sidebar__window-title {
+    display: flex;
+    align-items: center;
+    gap: var(--fh-gap-grouped);
+    min-inline-size: 0;
+    flex: 1;
+    font-size: var(--fh-text-small);
+    font-weight: var(--fh-weight-medium);
+  }
+
+  .fh-sidebar__window-body {
+    display: grid;
+    align-content: start;
+    gap: var(--fh-gap-sectioned);
+    overflow: auto;
+    min-block-size: 0;
+  }
+
+  .fh-sidebar__window-group {
+    display: grid;
+    gap: var(--fh-gap-bound);
+  }
+
+  .fh-sidebar__window-group .fh-sidebar__pages {
+    margin: 0;
+    padding: 0 0 0 var(--fh-inset-control);
+  }
+
+  .fh-sidebar__window-label {
+    margin: 0;
+    padding: var(--fh-inset-tight) var(--fh-inset-control);
+    color: var(--fh-color-text-subtle);
+    font-family: var(--fh-font-mono);
+    font-size: var(--fh-text-label);
+    letter-spacing: var(--fh-tracking-caps);
+    text-transform: uppercase;
+  }
+
+  .fh-sidebar__resize {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-end: calc(-1 * var(--fh-inset-tight) / 2);
+    z-index: calc(var(--fh-z-raised) + 1);
+    inline-size: var(--fh-gap-related);
+    padding: 0;
+    margin: 0;
+    border: 0;
+    background: none;
+    cursor: col-resize;
+    touch-action: none;
+  }
+
+  .fh-sidebar__resize::before {
+    content: "";
+    position: absolute;
+    inset-block: var(--fh-inset-tight);
+    inset-inline-start: 50%;
+    inline-size: var(--fh-border-thin);
+    transform: translateX(-50%);
+    background: transparent;
+    transition: background-color var(--fh-duration-fast) var(--fh-ease-standard);
+  }
+
+  .fh-sidebar__resize:is(:hover, :focus-visible)::before,
+  .fh-sidebar[data-fh-snap] .fh-sidebar__resize::before {
+    background: var(--fh-color-etch);
+  }
+
+  .fh-sidebar[data-fh-snap] .fh-sidebar__resize::before {
+    background: var(--fh-color-accent);
+  }
+
+  .fh-sidebar__resize:focus-visible {
+    outline: var(--fh-focus-width) solid var(--fh-color-focus);
+    outline-offset: 0;
+  }
+
+  .fh-sidebar[data-fh-resizing] {
+    transition: none;
+    user-select: none;
+  }
+
+  .fh-sidebar[data-fh-resizing] :is(.fh-sidebar__label, .fh-sidebar__metric, .fh-sidebar__page) {
+    user-select: none;
+  }
+
+  .fh-sidebar[data-fh-side="open"][data-fh-snap] {
+    inline-size: var(--fh-sidebar-rail, 3.5rem);
+  }
+
+  /* Rail */
+  @media (prefers-reduced-motion: no-preference) {
+    .fh-sidebar:not([data-fh-resizing]) {
+      transition: inline-size var(--fh-duration-base) var(--fh-ease-out);
+    }
+
+    .fh-sidebar[data-fh-side="rail"] .fh-sidebar__toggle .fh-icon {
+      transition: rotate var(--fh-duration-base) var(--fh-ease-out);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .fh-sidebar {
+      transition: none;
+    }
+  }
+
+  .fh-sidebar[data-fh-side="rail"] {
+    inline-size: var(--fh-sidebar-rail, 3.5rem);
+  }
+
+  /* Rail: the column of cubes owns the whole width. No side padding, no horizontal overflow,
+     and no scroll bar at all (the list still scrolls), so a cube is never clipped or crowded. */
+  .fh-sidebar[data-fh-side="rail"] :is(.fh-sidebar__body, .fh-sidebar__window-body) {
+    padding-inline: 0;
+    overflow-x: clip;
+    overflow-clip-margin: var(--fh-gap-grouped);
+    scrollbar-width: none;
+  }
+
+  .fh-sidebar[data-fh-side="rail"] :is(.fh-sidebar__body, .fh-sidebar__window-body)::-webkit-scrollbar {
+    display: none;
+  }
+
+  .fh-sidebar[data-fh-side="rail"] .fh-sidebar__head {
+    justify-content: center;
+    padding-inline: 0;
+  }
+
+  .fh-sidebar[data-fh-side="rail"] .fh-sidebar__toggle .fh-icon {
+    rotate: 180deg;
+  }
+
+  .fh-sidebar[data-fh-side="rail"] .fh-sidebar__head > :not(.fh-sidebar__toggle) {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    margin: calc(-1 * var(--fh-border-thin));
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .fh-sidebar[data-fh-side="rail"] .fh-sidebar__label,
+  .fh-sidebar[data-fh-side="rail"] .fh-sidebar__metric:not([data-display="bubble"], [data-display="bar"], [data-kind="dot"]) {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    margin: calc(-1 * var(--fh-border-thin));
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .fh-sidebar[data-fh-side="rail"] .fh-sidebar__list {
+    gap: var(--fh-gap-grouped);
+    overflow: visible;
+  }
+
+  .fh-sidebar[data-fh-side="rail"] .fh-sidebar__item {
+    position: relative;
+    grid-template-columns: 1fr;
+    justify-items: center;
+    inline-size: 100%;
+    min-block-size: calc(var(--fh-sidebar-cube, var(--fh-tile-cube-size)) + 2 * var(--fh-inset-tight));
+    padding-inline: 0;
+    padding-block: var(--fh-inset-tight);
+    overflow: visible;
+  }
+
+  .fh-sidebar[data-fh-side="rail"] .fh-sidebar__item .fh-badge {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    margin: calc(-1 * var(--fh-border-thin));
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .fh-sidebar[data-fh-side="rail"] .fh-sidebar__cube {
+    position: relative;
+    overflow: visible;
+  }
+
+  .fh-sidebar[data-fh-side="rail"] .fh-sidebar__metric[data-display="bubble"],
+  .fh-sidebar[data-fh-side="rail"] .fh-sidebar__metric[data-kind="count"]:not([data-display]),
+  .fh-sidebar[data-fh-side="rail"] .fh-sidebar__metric[data-kind="dot"]:not([data-display]) {
+    position: absolute;
+    z-index: var(--fh-z-raised);
+    inset-block-start: calc(50% - var(--fh-sidebar-cube, var(--fh-tile-cube-size)) / 2 - var(--fh-border-thin));
+    inset-inline-start: calc(50% + var(--fh-sidebar-cube, var(--fh-tile-cube-size)) / 2 - var(--fh-gap-grouped));
+    inset-inline-end: auto;
+    translate: 0 0;
+    clip-path: none;
+    inline-size: auto;
+    block-size: calc(1em + 2 * var(--fh-gap-bound));
+    min-inline-size: calc(1em + 2 * var(--fh-gap-bound));
+    margin: 0;
+    padding-inline: var(--fh-gap-bound);
+    padding-block: 0;
+    display: inline-grid;
+    place-items: center;
+    border-radius: var(--fh-radius-pill);
+    background-color: color-mix(in oklab, var(--_c) 22%, var(--fh-color-surface));
+    outline: var(--fh-border-heavy) solid var(--fh-color-surface);
+    border: 0;
+    font-size: var(--fh-text-micro);
+    line-height: var(--fh-leading-none);
+    overflow: visible;
+    white-space: nowrap;
+    color: var(--fh-color-text);
+  }
+
+  .fh-sidebar[data-fh-side="rail"] .fh-sidebar__metric[data-display="bubble"][data-tone="warn"],
+  .fh-sidebar[data-fh-side="rail"] .fh-sidebar__metric[data-kind="count"][data-tone="warn"]:not([data-display]) {
+    background-color: color-mix(in oklab, var(--fh-color-warning) 30%, var(--fh-color-surface));
+  }
+
+  .fh-sidebar[data-fh-side="rail"] .fh-sidebar__metric[data-display="bubble"][data-tone="danger"],
+  .fh-sidebar[data-fh-side="rail"] .fh-sidebar__metric[data-kind="count"][data-tone="danger"]:not([data-display]) {
+    background-color: color-mix(in oklab, var(--fh-color-danger) 30%, var(--fh-color-surface));
+  }
+
+  .fh-sidebar[data-fh-side="rail"] .fh-sidebar__metric[data-display="bubble"] .fh-sidebar__metric-denom,
+  .fh-sidebar[data-fh-side="rail"] .fh-sidebar__metric[data-display="bubble"][data-kind="ratio"] .fh-sidebar__metric-denom {
+    display: none;
+  }
+
+  /* Rail bar: the open layout puts the bar in grid column 2, row 2. An absolutely placed grid child takes its
+     grid area as the containing block, so the placement is reset here and the line hangs under the cube. */
+  .fh-sidebar[data-fh-side="rail"] .fh-sidebar__item:has(> .fh-sidebar__metric[data-display="bar"]) {
+    grid-template-rows: none;
+  }
+
+  .fh-sidebar[data-fh-side="rail"] .fh-sidebar__item:has(> .fh-sidebar__metric[data-display="bar"]) .fh-sidebar__cube {
+    grid-row: auto;
+  }
+
+  .fh-sidebar[data-fh-side="rail"] .fh-sidebar__metric[data-display="bar"] {
+    position: absolute;
+    grid-area: auto;
+    inset: auto 0 calc(var(--fh-inset-tight) / 2 - var(--fh-border-heavy) / 2) 0;
+    margin-inline: auto;
+    translate: none;
+    clip-path: none;
+    inline-size: var(--fh-sidebar-cube, var(--fh-tile-cube-size));
+    block-size: var(--fh-border-heavy);
+    margin-block: 0;
+    padding: 0;
+    display: block;
+    grid-template-columns: unset;
+    overflow: visible;
+  }
+
+  .fh-sidebar[data-fh-side="rail"] .fh-sidebar__metric[data-display="bar"] .fh-sidebar__metric-bubble,
+  .fh-sidebar[data-fh-side="rail"] .fh-sidebar__metric[data-display="bar"] .fh-sidebar__metric-track {
+    display: none;
+  }
+
+  .fh-sidebar[data-fh-side="rail"] .fh-sidebar__metric[data-display="bar"]::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: var(--fh-radius-sm);
+    background: color-mix(in oklab, var(--fh-color-etch) 55%, transparent);
+  }
+
+  .fh-sidebar[data-fh-side="rail"] .fh-sidebar__metric[data-display="bar"]::after {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    inline-size: var(--fh-metric-value, 0%);
+    block-size: 100%;
+    border-radius: var(--fh-radius-sm);
+    background: var(--_c);
+  }
+
+  .fh-sidebar[data-fh-side="rail"] .fh-sidebar__metric[data-display="bar"][data-tone="warn"]::after {
+    background: var(--fh-color-warning);
+  }
+
+  .fh-sidebar[data-fh-side="rail"] .fh-sidebar__metric[data-display="bar"][data-tone="danger"]::after {
+    background: var(--fh-color-danger);
+  }
+
+  .fh-sidebar[data-fh-side="rail"] .fh-sidebar__metric[data-kind="dot"] {
+    padding: var(--fh-border-heavy);
+    font-size: 0;
+    line-height: 0;
+  }
+
+  .fh-sidebar[data-fh-side="rail"] .fh-sidebar__metric[data-kind="dot"]::before {
+    margin: 0;
+    inline-size: 0.5em;
+    block-size: 0.5em;
+  }
+
+  .fh-sidebar[data-fh-side="rail"] .fh-sidebar__group-head {
+    justify-content: center;
+    padding-inline: 0;
+    min-block-size: var(--fh-gap-grouped);
+    pointer-events: none;
+  }
+
+  .fh-sidebar[data-fh-side="rail"] .fh-sidebar__index,
+  .fh-sidebar[data-fh-side="rail"] .fh-sidebar__group-head > :not(.fh-sidebar__chevron) {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    margin: calc(-1 * var(--fh-border-thin));
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .fh-sidebar[data-fh-side="rail"] .fh-sidebar__chevron {
+    display: none;
+  }
+
+  .fh-sidebar[data-fh-side="rail"] .fh-sidebar__group-head::after {
+    content: "";
+    inline-size: 1.25rem;
+    border-block-start: var(--fh-border-thin) var(--fh-card-border-style, dashed) var(--fh-color-etch);
+  }
+
+  .fh-sidebar[data-fh-side="rail"] .fh-sidebar__pages,
+  .fh-sidebar[data-fh-side="rail"] .fh-sidebar__window {
+    display: none;
+  }
+
+  .fh-sidebar[data-fh-side="rail"] .fh-sidebar__foot > :not(.fh-avatar) {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    margin: calc(-1 * var(--fh-border-thin));
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  /* The scrollbar: hidden at rest, fading in on hover, focus or while scrolling (only where there is
+     something to scroll; with reduced motion it shows and hides without the fade). */
+  @property --fh-sidebar-thumb {
+    syntax: "<percentage>";
+    inherits: true;
+    initial-value: 0%;
+  }
+  :is(.fh-sidebar__body, .fh-sidebar__window-body) {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in oklab, var(--fh-color-text) var(--fh-sidebar-thumb, 0%), transparent) transparent;
+    transition: --fh-sidebar-thumb var(--fh-duration-slow) var(--fh-ease-standard);
+
+    &:is(:hover, :focus-within, [data-scrolling]) { --fh-sidebar-thumb: 32%; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :is(.fh-sidebar__body, .fh-sidebar__window-body) { transition: none; }
+  }
+
+  /* Sheet on a narrow host */
+  @container fh-sidebar-host (inline-size < 20rem) {
+    .fh-sidebar {
+      position: fixed;
+      inset-block: 0;
+      inset-inline-start: 0;
+      z-index: var(--fh-z-overlay);
+      inline-size: min(var(--fh-sidebar-width, 15rem), 92vw);
+      margin: 0;
+      border-radius: 0 var(--fh-radius-lg) var(--fh-radius-lg) 0;
+      box-shadow: var(--fh-shadow-overlay);
+    }
+  }
+}

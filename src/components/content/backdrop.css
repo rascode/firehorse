@@ -1,0 +1,157 @@
+/*
+ * Firehorse — Backdrop (BKD)
+ * components/content · layer fh.components · docs /layout/#BKD
+ * BKD-1 Backdrop: BKD-1.1 Backdrop, BKD-1.2 Frost slider ([data-fh-frost-select], firehorse.js).
+ * BKD-2 Frost: BKD-2.1 Frost line.
+ * BKD-3 Blueprint: BKD-3.1 Blueprint.
+ * BKD-4 Chooser: BKD-4.1 Background chooser ([data-fh-backdrop-select], firehorse.js).
+ * An app shell's glass over a backdrop (fh-app) is in admin.css.
+ */
+
+@layer fh.components {
+  /* —— Backdrop (BKD-1.1) ——
+   * A quiet abstract picture behind a whole page or app, edge to edge: soft
+   * tone fields under the etched contour art from the sign-in page, faint
+   * enough to read text over. It is fixed to the viewport and sits under
+   * everything; put it first in the page or the app.
+   *   <div class="fh-backdrop" aria-hidden="true"></div>
+   * One set of values for every backdrop, set once on .fh-backdrop:
+   * --fh-backdrop-strength (how much tone or grid shows, 1), --fh-backdrop-tone-1..4
+   * (the four tone fields, top left, top right, bottom right, bottom left; --fh-wash-tone-1..4:
+   * sky, violet, teal, amber), --fh-backdrop-blur (how soft the fields are, --fh-blur-backdrop),
+   * --fh-backdrop-art (the line art; none to drop it), --fh-backdrop-art-opacity (how faint,
+   * --fh-opacity-faint), --fh-backdrop-ink (the Blueprint's lines, --fh-blueprint-ink),
+   * --fh-backdrop-grid and --fh-backdrop-grid-minor (the Blueprint's cells, --fh-blueprint-major
+   * and --fh-blueprint-minor), --fh-backdrop-line (the Blueprint's line width, border-thin). */
+  .fh-backdrop {
+    --_k: var(--fh-backdrop-strength, 1);
+    --_t1: var(--fh-backdrop-tone-1, var(--fh-wash-tone-1));
+    --_t2: var(--fh-backdrop-tone-2, var(--fh-wash-tone-2));
+    --_t3: var(--fh-backdrop-tone-3, var(--fh-wash-tone-3));
+    --_t4: var(--fh-backdrop-tone-4, var(--fh-wash-tone-4));
+    --_blur: var(--fh-backdrop-blur, var(--fh-blur-backdrop));
+    --_art-op: var(--fh-backdrop-art-opacity, var(--fh-opacity-faint));
+    --_ink: var(--fh-backdrop-ink, var(--fh-blueprint-ink));
+    --_cell: var(--fh-backdrop-grid, var(--fh-blueprint-major));
+    --_cell-min: var(--fh-backdrop-grid-minor, var(--fh-blueprint-minor));
+    --_line: var(--fh-backdrop-line, var(--fh-border-thin));
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+    background-color: var(--fh-color-canvas);
+
+    &::before,
+    &::after {
+      content: "";
+      position: absolute;
+      inset: -10%;
+    }
+
+    /* Tone fields, blurred so they read as light, not shapes. */
+    &::before {
+      background:
+        radial-gradient(40% 45% at 12% 18%, color-mix(in oklab, var(--_t1) calc(var(--_k) * 22%), transparent), transparent 70%),
+        radial-gradient(35% 40% at 88% 12%, color-mix(in oklab, var(--_t2) calc(var(--_k) * 18%), transparent), transparent 70%),
+        radial-gradient(45% 40% at 78% 86%, color-mix(in oklab, var(--_t3) calc(var(--_k) * 16%), transparent), transparent 70%),
+        radial-gradient(30% 35% at 22% 92%, color-mix(in oklab, var(--_t4) calc(var(--_k) * 12%), transparent), transparent 70%);
+      filter: blur(var(--_blur));
+    }
+
+    /* The etched contours, very faint. */
+    &::after {
+      background-color: var(--fh-color-text);
+      mask: var(--fh-backdrop-art, url("art/etch-contours.svg")) center / cover no-repeat;
+      opacity: var(--_art-op);
+    }
+  }
+
+  /* Frost: how much glass over a backdrop clouds and blurs, from one number
+     (--fh-frost, 0–1, a theme token). 0 is clear, 1 nearly solid. A range input
+     with data-fh-frost-select dials it live (BKD-1.2). --fh-frost-fill and
+     --fh-frost-filter are ready-made for pieces of your own. */
+  .fh-frost {
+    --_f: clamp(0, var(--fh-frost, 0.6), 1);
+    --fh-frost-fill: color-mix(in oklab, var(--fh-color-surface) calc(15% + var(--_f) * 75%), transparent);
+    --fh-frost-filter: blur(calc(var(--_f) * var(--fh-blur-frost))) saturate(calc(1 + var(--_f) * 0.4));
+  }
+
+  .fh-frost {
+    background-color: var(--fh-frost-fill, color-mix(in oklab, var(--fh-color-surface) calc(15% + var(--fh-frost, 0.6) * 75%), transparent));
+    backdrop-filter: var(--fh-frost-filter, blur(calc(var(--fh-frost, 0.6) * var(--fh-blur-frost))) saturate(calc(1 + var(--fh-frost, 0.6) * 0.4)));
+  }
+
+  /* —— Frost line (BKD-2.1) ——
+   * The art behind a hero, frosted from a line down: a flat wash of the
+   * canvas and a light blur, with a hard edge on the line (no gradient), so
+   * what sits above the line stays sharp and what sits below reads clearly.
+   * Put it in a positioned box over the art, under the content.
+   *   <section style="position: relative">…the art…
+   *     <div class="fh-backdrop fh-backdrop--frost" style="--fh-backdrop-frost-from: 55%" aria-hidden="true"></div>
+   *     …content…</section>
+   * Knobs: --fh-backdrop-frost-from (the line, from the top, 50%),
+   * --fh-backdrop-frost-wash (how much canvas, 45%), --fh-backdrop-frost-blur
+   * (half the chrome blur). */
+  .fh-backdrop--frost {
+    position: absolute;
+    inset-inline: 0;
+    inset-block: var(--fh-backdrop-frost-from, 50%) 0;
+    overflow: visible;
+    background-color: color-mix(in oklab, var(--fh-color-canvas) var(--fh-backdrop-frost-wash, 45%), transparent);
+    backdrop-filter: blur(var(--fh-backdrop-frost-blur, calc(var(--fh-blur-chrome) / 2)));
+
+    &::before,
+    &::after { content: none; }
+  }
+
+  /* —— Blueprint (BKD-3.1) ——
+   * A drafting sheet behind the page: major and minor grid, faint registration marks
+   * at the centre of each major cell, and a soft vignette. Light: pale paper and
+   * ink-blue lines; dark: deep blueprint ground and pale lines.
+   *   <div class="fh-backdrop" data-fh-backdrop="blueprint" aria-hidden="true"></div>
+   * Knobs: --fh-backdrop-strength (line contrast, 1), --fh-backdrop-ink, --fh-backdrop-grid,
+   * --fh-backdrop-grid-minor and --fh-backdrop-line, on .fh-backdrop.
+   * An image backdrop uses data-fh-backdrop="image" and --fh-backdrop-image. */
+  .fh-backdrop[data-fh-backdrop="blueprint"] {
+    --_maj: color-mix(in oklab, var(--_ink) calc(26% * var(--_k)), transparent);
+    --_min: color-mix(in oklab, var(--_ink) calc(11% * var(--_k)), transparent);
+    --_reg: color-mix(in oklab, var(--_ink) calc(18% * var(--_k)), transparent);
+    background-color: var(--fh-blueprint-ground);
+    /* Each layer's place and size go in their own lists: background-image takes images only. */
+    background-image:
+      linear-gradient(var(--_reg) var(--_line), transparent var(--_line)),
+      linear-gradient(90deg, var(--_reg) var(--_line), transparent var(--_line)),
+      linear-gradient(var(--_maj) var(--_line), transparent var(--_line)),
+      linear-gradient(90deg, var(--_maj) var(--_line), transparent var(--_line)),
+      linear-gradient(var(--_min) var(--_line), transparent var(--_line)),
+      linear-gradient(90deg, var(--_min) var(--_line), transparent var(--_line));
+    /* Registration marks on the centre line of each major cell. */
+    background-position: 0 calc(var(--_cell) / 2 - var(--_line) / 2), calc(var(--_cell) / 2 - var(--_line) / 2) 0, 0 0, 0 0, 0 0, 0 0;
+    background-size: var(--_cell) var(--_cell), var(--_cell) var(--_cell), var(--_cell) var(--_cell), var(--_cell) var(--_cell), var(--_cell-min) var(--_cell-min), var(--_cell-min) var(--_cell-min);
+    mask-image: radial-gradient(130% 120% at 50% 45%, black 58%, transparent 100%);
+
+    &::before,
+    &::after { content: none; }
+  }
+
+  .fh-backdrop[data-fh-backdrop="image"] {
+    background-color: var(--fh-color-canvas);
+    background-image: var(--fh-backdrop-image, none);
+    background-position: center;
+    background-size: cover;
+    mask-image: radial-gradient(130% 120% at 50% 45%, black 58%, transparent 100%);
+
+    &::before,
+    &::after { content: none; }
+  }
+
+  @media (forced-colors: active) {
+    .fh-backdrop:is([data-fh-backdrop="blueprint"], [data-fh-backdrop="image"]) {
+      forced-color-adjust: none;
+      background-image: none;
+      background-color: Canvas;
+      mask-image: none;
+    }
+  }
+}

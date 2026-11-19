@@ -1,0 +1,268 @@
+<!--@meta {
+  "path": "/",
+  "title": "Firehorse Design System",
+  "description": "Firehorse is a dark-first, container-native CSS design system from Rascode: cascade layers, container queries, light-dark() theming and no JavaScript required.",
+  "ogTitle": "Firehorse Design System",
+  "ogDescription": "The design system that scales. Dark-first, container-native CSS from Rascode, with zero viewport breakpoints.",
+  "scripts": []
+}-->
+<!--@jsonld-->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://rascode.dev/#org",
+      "name": "Rascode and Company",
+      "url": "https://rascode.dev"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://firehorse.rascode.dev/#website",
+      "name": "Firehorse Design System",
+      "url": "https://firehorse.rascode.dev/",
+      "publisher": { "@id": "https://rascode.dev/#org" }
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "https://firehorse.rascode.dev/#software",
+      "name": "Firehorse",
+      "description": "A dark-first, container-native CSS design system with cascade layers, container queries, light-dark() theming and Schema.org structured data tooling.",
+      "url": "https://firehorse.rascode.dev/",
+      "codeRepository": "https://github.com/rascode/firehorse",
+      "programmingLanguage": "CSS",
+      "license": "https://opensource.org/licenses/MIT",
+      "version": "1.1.0",
+      "author": { "@id": "https://rascode.dev/#org" }
+    }
+  ]
+}
+</script>
+<!--@main-->
+
+    <!-- ═══════════════ HERO ═══════════════ -->
+    <section id="top" class="fh-section fh-section--flush site-hero">
+      <div class="site-hero__grid">
+        <div class="fh-hero">
+          <p class="fh-eyebrow-pill site-hero__meta" data-tone="accent"><span class="fh-dot fh-dot--live"></span><span class="fh-eyebrow-pill__seg">v1.1</span><span class="fh-eyebrow-pill__seg">MIT</span><span class="fh-eyebrow-pill__seg"><span class="site-hero__meta-long">No JavaScript required</span><span class="site-hero__meta-short">No JS</span></span><span class="fh-eyebrow-pill__seg"><strong>{{GZIP}} KB</strong> gzipped</span></p>
+          <h1 class="fh-display">The design system <span class="site-hero__turn">that <em><span class="fh-rotator fh-rotator--walk"><span>scales</span><span aria-hidden="true">adapts</span><span aria-hidden="true">fits</span><span aria-hidden="true">flexes</span><span aria-hidden="true">grows</span><span aria-hidden="true">adjusts</span><span aria-hidden="true">bends</span><span aria-hidden="true">shifts</span><span aria-hidden="true">responds</span></span>.</em></span></h1>
+          <p class="fh-lede">Firehorse is the design system behind rascode.dev, rebuilt as an open package. Every component sizes itself to the box it's in, not the screen. Drop a card into a sidebar, a modal or a full-width grid and it lays itself out. You don't write breakpoints.</p>
+          <div class="fh-hero__actions">
+            <a class="fh-button fh-button--lg fh-button--plain site-git" href="https://github.com/rascode/firehorse"><span class="fh-roll">Download from Git</span></a>
+            <span class="site-agents" data-agent-menu="hero"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════ DOCK (floating bar) ═══════════════ -->
+    <span class="site-dock-lock" id="site-dock-lock" aria-hidden="true"></span>
+    <div class="fh-dock fh-frame" data-tone="accent" data-follow data-engage="#site-dock-lock">
+      <div class="fh-dock__bar">
+        <a class="site-mark site-dock-home" href="#top" aria-label="Back to the top"><span class="site-mark__word" aria-hidden="true"><span class="site-mark__bar">_</span>f<span class="site-dock-fold site-dock-fold--ire">ire</span>h<span class="site-dock-fold site-dock-fold--orse">orse</span></span></a>
+        <div class="fh-dock__identity">
+          <p class="fh-eyebrow-pill fh-dock__heading" data-tone="accent"><span class="fh-dot fh-dot--live"></span><span class="fh-eyebrow-pill__seg"><span class="fh-rollover" data-fh-rollover="sections" data-fh-default="Firehorse" aria-live="polite"><span class="fh-rollover__item">Firehorse</span></span></span><span class="fh-eyebrow-pill__seg"><strong><span class="fh-rollover" data-fh-rollover="sections" data-fh-part="index" data-fh-default="v1.1" aria-hidden="true"><span class="fh-rollover__item">v1.1</span></span></strong></span></p>
+        </div>
+        <nav class="fh-chips" aria-label="On this page">
+          <a class="fh-chip fh-chip--indexed" data-tone="sky" href="#principles"><b class="fh-chip__index">01</b><span class="fh-roll">Principles</span></a>
+          <a class="fh-chip fh-chip--indexed" data-tone="accent" href="#explore"><b class="fh-chip__index">02</b><span class="fh-roll">Explore</span></a>
+          <a class="fh-chip fh-chip--indexed" data-tone="neutral" href="#systems"><b class="fh-chip__index">03</b><span class="fh-roll">Start here</span></a>
+          <a class="fh-chip fh-chip--indexed" data-tone="accent" href="#services"><b class="fh-chip__index">04</b><span class="fh-roll">Work with Rascode</span></a>
+          <a class="fh-chip fh-chip--indexed" data-tone="accent" href="#questions"><b class="fh-chip__index">05</b><span class="fh-roll">Questions</span></a>
+        </nav>
+        <div class="fh-dock__actions">
+          <a class="fh-button fh-button--sm fh-button--plain site-git" href="https://github.com/rascode/firehorse" rel="noopener"><span class="fh-roll">Download from Git</span></a>
+        </div>
+        <button class="fh-header__toggle site-dock-menu" type="button" popovertarget="site-drawer" aria-label="Open menu"></button>
+      </div>
+      <span class="fh-dock__progress" aria-hidden="true"></span>
+    </div>
+
+    <div class="site-spectrum fh-bleed" aria-hidden="true">
+      <i data-tone="sky"></i><i data-tone="teal"></i><i data-tone="lime"></i><i data-tone="amber"></i><i data-tone="orange"></i><i data-tone="accent"></i><i data-tone="rose"></i><i data-tone="fuchsia"></i><i data-tone="violet"></i>
+    </div>
+
+    <!-- ═══════════════ BY THE NUMBERS: its own screen ═══════════════ -->
+    <section id="numbers" class="fh-section site-open site-numbers" data-tone="accent" aria-labelledby="numbers-title">
+      <hr class="site-open__rule" aria-hidden="true">
+      <header class="site-numbers__head">
+        <p class="site-open__eyebrow"><span class="fh-dot fh-dot--live" aria-hidden="true"></span> Firehorse v1.1</p>
+        <h2 id="numbers-title" class="site-open__display">By the numbers</h2>
+        <p class="site-open__lede">What ships in the package, counted. Every figure is checked by the build, so it changes when the system does.</p>
+      </header>
+      <dl class="site-numbers__row">
+        <div style="--_w: var(--site-walk-0)"><dt>Design tokens</dt><dd>{{TOKENS}}</dd><dd>Primitive → semantic → component</dd></div>
+        <div style="--_w: var(--site-walk-3)"><dt>Cascade layers</dt><dd>9</dd><dd>Override anything without !important</dd></div>
+        <div style="--_w: var(--site-walk-1)"><dt>Viewport breakpoints</dt><dd>0</dd><dd>Layout responds to containers</dd></div>
+        <div style="--_w: var(--site-walk-5)"><dt>Runtime</dt><dd>0<small>KB JS</small></dd><dd>Native details, dialog, popover</dd></div>
+        <div style="--_w: var(--site-walk-6)"><dt>Component families</dt><dd>82</dd><dd>106 variants, each with an Index ID</dd></div>
+        <div style="--_w: var(--site-walk-2)"><dt>Themes</dt><dd>4</dd><dd>Light and dark in every one</dd></div>
+      </dl>
+      <hr class="site-open__rule" aria-hidden="true">
+    </section>
+
+
+    <!-- ═══════════════ PRINCIPLES ═══════════════ -->
+    <section id="principles" class="fh-section site-anchor site-open site-principles" style="--site-h: 973px; --site-hn: 1500px" aria-labelledby="principles-title" data-fh-label="Principles" data-fh-index="01">
+      <hr class="site-open__rule" aria-hidden="true">
+      <header class="site-adapt__head">
+        <p class="site-chapter" data-tone="sky"><b>01</b> Principles</p>
+        <h2 id="principles-title" class="site-open__display">Six rules.<br><em>No exceptions.</em></h2>
+      </header>
+      <ol class="site-rules">
+        <li style="--_w: var(--site-walk-0)"><b class="site-open__cube">01</b><h3>Container-native</h3><p>Components query the slot they sit in. No viewport breakpoints. Media queries only ask what the browser alone knows: reduced motion, high contrast, touch and print.</p><code>@container</code></li>
+        <li style="--_w: var(--site-walk-1)"><b class="site-open__cube">02</b><h3>Layered</h3><p>Nine cascade layers. Your unlayered CSS always wins, so overrides never need <code>!important</code>.</p><code>@layer</code></li>
+        <li style="--_w: var(--site-walk-3)"><b class="site-open__cube">03</b><h3>Scheme-aware</h3><p>Every color role is a <code>light-dark()</code> pair. One attribute flips a page, or a single card.</p><code>light-dark()</code></li>
+        <li style="--_w: var(--site-walk-4)"><b class="site-open__cube">04</b><h3>Native first</h3><p><code>&lt;details&gt;</code>, <code>&lt;dialog&gt;</code> and popovers do the work. Keyboard and screen-reader behavior come from the browser.</p><code>&lt;dialog&gt;</code></li>
+        <li style="--_w: var(--site-walk-5)"><b class="site-open__cube">05</b><h3>Accessible by default</h3><p>Every text token clears WCAG AA on its canvas. Focus is always visible. Motion is opt-in.</p><code>WCAG AA</code></li>
+        <li style="--_w: var(--site-walk-2)"><b class="site-open__cube">06</b><h3>Agent-ready</h3><p>Ships with an agent contract, <code>llms.txt</code> and a token manifest, so a coding agent builds on-system the first time.</p><code>llms.txt</code></li>
+      </ol>
+    </section>
+
+
+    <!-- ═══════════════ HOW THE PIECES CONNECT: the rules, wired together ═══════════════ -->
+    <section class="fh-section site-open site-open--pairs site-connect" data-tone="accent" aria-labelledby="pairs-title">
+      <header class="site-adapt__head site-connect__head">
+        <p class="site-open__eyebrow">The rules, wired together</p>
+        <h2 id="pairs-title" class="site-open__heading">How the pieces connect</h2>
+      </header>
+      <ol class="site-open__pairs">
+        <li style="--_w: var(--site-walk-0)"><b>Tokens</b><i aria-hidden="true"></i><b>Components</b><small>Primitives, then semantic roles</small><small>Every value comes from one of them</small></li>
+        <li style="--_w: var(--site-walk-3)"><b>Container</b><i aria-hidden="true"></i><b>Layout</b><small>Components ask the slot they sit in</small><small>Not the viewport, never a breakpoint</small></li>
+        <li style="--_w: var(--site-walk-5)"><b>Theme</b><i aria-hidden="true"></i><b>Colour</b><small>A theme is a colour set</small><small>Type, space and shape never move</small></li>
+      </ol>
+      <hr class="site-open__rule" aria-hidden="true">
+    </section>
+
+
+
+{{CATEGORY_CARDS}}
+
+    <!-- ═══════════════ CLONE IT: the quote, then clone to shipped ═══════════════ -->
+    <section id="clone" class="fh-section site-open site-take" data-tone="accent" aria-labelledby="take-title">
+      <figure class="site-open__body site-take__quote">
+        <blockquote id="take-title" class="site-open__display site-open__display--quote">Good artists copy. <em>Great artists clone <a class="site-mark site-take__mark" href="https://github.com/rascode/firehorse"><span class="site-mark__word"><span class="site-mark__bar">_</span>firehorse</span></a> and make it theirs.</em></blockquote>
+        <figcaption class="site-open__cite"><span class="fh-dot fh-dot--live" aria-hidden="true"></span> MIT licensed · Pull requests welcome</figcaption>
+      </figure>
+      <h3 class="site-open__heading site-open__heading--centre">From clone to shipped</h3>
+      <ol class="site-open__steps">
+        <li style="--_w: var(--site-walk-0)"><b class="site-open__cube">1</b><h4>Clone</h4><p>Copy the repo or add the package.</p></li>
+        <li style="--_w: var(--site-walk-1)"><b class="site-open__cube">2</b><h4>Pick a root</h4><p>One colour sets the theme.</p></li>
+        <li style="--_w: var(--site-walk-3)"><b class="site-open__cube">3</b><h4>Compose</h4><p>Drop components into containers.</p></li>
+        <li style="--_w: var(--site-walk-5)"><b class="site-open__cube">4</b><h4>Ship</h4><p>Static HTML, no runtime required.</p></li>
+      </ol>
+      <div class="fh-hero__actions site-take__actions">
+        <a class="fh-button fh-button--lg fh-button--plain site-git" href="https://github.com/rascode/firehorse"><span class="fh-roll">Download from Git</span></a>
+        <a class="site-open__link" href="https://github.com/rascode/firehorse/archive/refs/heads/main.zip">Download ZIP <i class="fh-icon fh-icon--arrow-right" aria-hidden="true"></i></a>
+      </div>
+      <hr class="site-open__rule" aria-hidden="true">
+    </section>
+
+    <!-- ═══════════════ START HERE: where to go next ═══════════════ -->
+    <section id="systems" class="fh-section site-anchor site-open site-start" data-tone="accent" aria-labelledby="systems-title" data-fh-label="Start here" data-fh-index="03">
+      <header class="site-adapt__head">
+        <p class="site-chapter" data-tone="accent"><b>03</b> Start here</p>
+        <h2 id="systems-title" class="site-open__heading">Where to go next</h2>
+      </header>
+      <ul class="site-open__index">
+        <li style="--_w: var(--site-walk-0)"><a href="/forms/"><small>01</small><b>Forms</b><span>Sign in, fields, choices and checkout.</span><i class="fh-icon fh-icon--arrow-right" aria-hidden="true"></i></a></li>
+        <li style="--_w: var(--site-walk-3)"><a href="/theming/"><small>02</small><b>Theming</b><span>The root, the walk and the colour of the day.</span><i class="fh-icon fh-icon--arrow-right" aria-hidden="true"></i></a></li>
+        <li style="--_w: var(--site-walk-5)"><a href="/pro/"><small>03</small><b>Pro</b><span>Templates, design patterns and the full horse sheet.</span><i class="fh-icon fh-icon--arrow-right" aria-hidden="true"></i></a></li>
+        <li style="--_w: var(--site-walk-1)"><a href="https://design.rascode.dev" aria-disabled="true" class="site-start__soon"><small>04</small><b>Library</b><span>Firehorse is system No. 01 of the Rascode design library. design.rascode.dev, coming soon.</span><i class="fh-icon fh-icon--arrow-right" aria-hidden="true"></i></a></li>
+      </ul>
+    </section>
+
+
+
+
+
+    <!-- ═══════════════ WORK WITH RASCODE ═══════════════ -->
+    <section id="services" class="fh-section fh-section--ruled site-anchor site-services" style="--site-h: 789px; --site-hn: 1826px" data-tone="accent" aria-labelledby="services-title" data-fh-label="Work with Rascode" data-fh-index="04">
+      <header class="fh-section-head">
+        <div>
+          <span class="site-rascode-wordmark site-services__logo" role="img" aria-label="Rascode"></span>
+          <p class="site-chapter" data-tone="accent"><b>04</b> Work with Rascode</p>
+          <h2 id="services-title" class="fh-heading">Want a custom design system, site or agent? Hire the studio that built Firehorse.</h2>
+          <p class="fh-lede">Firehorse came out of real client work at Rascode and Company. We design systems and sites, build AI agents and automation, and help teams make the call before they write the code.</p>
+        </div>
+        <button class="fh-button fh-button--lg" type="button" data-lead>Start a project</button>
+      </header>
+
+      <div class="fh-grid fh-grid--ruled fh-grid--etched site-services__grid" style="--fh-grid-min: 18rem; --fh-grid-max-cols: 3">
+        <article class="fh-card site-service" data-tone="fuchsia" data-schema="service">
+          <p class="fh-eyebrow-pill fh-eyebrow-pill--etched" data-tone="fuchsia"><span class="fh-eyebrow-pill__index">01</span>Design</p>
+          <h3 class="fh-card__title">Design systems &amp; sites</h3>
+          <p class="fh-card__body">Your brand as tokens, components and pages that stay consistent, whoever builds the next screen.</p>
+          <ul class="fh-checklist" data-tone>
+            <li>Design systems on Firehorse or from scratch</li>
+            <li>Marketing sites and landing pages</li>
+            <li>Product UI and dashboards</li>
+          </ul>
+          <footer class="fh-card__footer"><p class="fh-card__price">Scoped <b>in one call</b></p><button class="fh-button fh-button--sm fh-button--secondary site-service__go" type="button" data-lead="design">Start design<i class="fh-icon fh-icon--arrow-right" aria-hidden="true"></i></button></footer>
+        </article>
+        <article class="fh-card site-service" data-tone="violet" data-schema="service">
+          <p class="fh-eyebrow-pill fh-eyebrow-pill--etched" data-tone="violet"><span class="fh-eyebrow-pill__index">02</span>AI</p>
+          <h3 class="fh-card__title">Agents &amp; automation</h3>
+          <p class="fh-card__body">Agents that answer, book and follow up on your channels, plus the pipelines that keep your data moving.</p>
+          <ul class="fh-checklist" data-tone>
+            <li>Voice and text agents for your business</li>
+            <li>Workflow and data automation</li>
+            <li>AI visibility audits</li>
+          </ul>
+          <footer class="fh-card__footer"><p class="fh-card__price">Live <b>in days</b></p><button class="fh-button fh-button--sm fh-button--secondary site-service__go" type="button" data-lead="ai">Start AI<i class="fh-icon fh-icon--arrow-right" aria-hidden="true"></i></button></footer>
+        </article>
+        <article class="fh-card site-service" data-tone="teal" data-schema="service">
+          <p class="fh-eyebrow-pill fh-eyebrow-pill--etched" data-tone="teal"><span class="fh-eyebrow-pill__index">03</span>Consulting</p>
+          <h3 class="fh-card__title">Architecture &amp; advisory</h3>
+          <p class="fh-card__body">A senior second opinion on data, APIs and platform choices, written up so your team can act on it.</p>
+          <ul class="fh-checklist" data-tone>
+            <li>Backend and API reviews</li>
+            <li>Data modeling and schema design</li>
+            <li>Design system adoption plans</li>
+          </ul>
+          <footer class="fh-card__footer"><p class="fh-card__price">Fixed <b>scope</b></p><button class="fh-button fh-button--sm fh-button--secondary site-service__go" type="button" data-lead="consulting">Start consulting<i class="fh-icon fh-icon--arrow-right" aria-hidden="true"></i></button></footer>
+        </article>
+      </div>
+
+      <div class="site-services__strip">
+        <ol class="fh-steps site-services__steps">
+          <li data-tone="sky"><span class="fh-steps__mark"></span><div><p class="fh-eyebrow-pill fh-eyebrow-pill--etched" data-tone="sky"><span class="fh-eyebrow-pill__index">01</span>Step</p><h3>Tell us the job</h3><p>Two minutes in the form.</p></div></li>
+          <li data-tone="lime"><span class="fh-steps__mark"></span><div><p class="fh-eyebrow-pill fh-eyebrow-pill--etched" data-tone="lime"><span class="fh-eyebrow-pill__index">02</span>Step</p><h3>Get a reply</h3><p>Within one business day.</p></div></li>
+          <li data-tone="amber"><span class="fh-steps__mark"></span><div><p class="fh-eyebrow-pill fh-eyebrow-pill--etched" data-tone="amber"><span class="fh-eyebrow-pill__index">03</span>Step</p><h3>Get a fixed scope</h3><p>Price and dates before any work starts.</p></div></li>
+        </ol>
+        <div class="site-services__go"><button class="fh-button fh-button--lg fh-button--block" type="button" data-lead data-lead-side="end">Tell us what you're building</button></div>
+      </div>
+    </section>
+    <!-- ═══════════════ QUESTIONS ═══════════════ -->
+    <section id="questions" class="fh-section fh-section--ruled site-anchor" data-tone="accent" aria-labelledby="questions-title" data-fh-label="Questions" data-fh-index="05">
+      <div class="fh-split">
+        <header class="fh-stack fh-stack--sm">
+          <p class="site-chapter" data-tone="accent"><b>05</b> Questions</p>
+          <h2 id="questions-title" class="site-open__heading">The short answers</h2>
+        </header>
+        <div class="fh-accordion" data-schema="faq">
+          <details name="home-faq" open>
+            <summary>Does it work with Tailwind or shadcn/ui?</summary>
+            <p>Yes. Firehorse is plain CSS with its own <code>fh-</code> names, so it sits next to either. Import <code>@rascode/firehorse/tailwind.css</code> before Tailwind CSS v4 and utilities win over Firehorse parts and get the Firehorse tokens; add <code>@rascode/firehorse/shadcn.css</code> and shadcn's components wear the Firehorse theme. <a class="fh-link" href="/guidelines/other-systems/">How to set it up</a>.</p>
+          </details>
+          <details name="home-faq">
+            <summary>If you update a component, do my sites get it on their own?</summary>
+            <p>No, and that is on purpose. Your site or app pins a Firehorse release (a Git tag such as <code>v1.1.0</code>, or a version number once it is on npm), so nothing we change reaches your product until you choose to take it. To update, move the pin to the new release, reinstall, rebuild and deploy, as with any other dependency; if you copied the files in from the ZIP, replace them with the new release's. Firehorse is CSS and tokens, so your markup, your theme and your knob settings carry over. Every variant has its own version, and the changelog names the ones that changed.</p>
+          </details>
+          <details name="home-faq">
+            <summary>Do I need JavaScript?</summary>
+            <p>No. Every component works with HTML and CSS alone. The optional firehorse.js adds the floating bar's engage timing, carousel controls, scroll spy and the aria wiring for form errors.</p>
+          </details>
+          <details name="home-faq">
+            <summary>Which browsers does it support?</summary>
+            <p>The main build targets current browsers: Chrome 123, Firefox 128 and Safari 17.5 and newer. A compat build covers Chrome 108 and Safari 16.4 with simpler fallbacks.</p>
+          </details>
+          <details name="home-faq">
+            <summary>How do I hand it to an AI agent?</summary>
+            <p>Point the agent at firehorse.rascode.dev/llms.txt and tell it to use only fh-* classes and --fh-* tokens. The agent contract covers the rest, including structured data.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+<!--@after-->

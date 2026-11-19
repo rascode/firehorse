@@ -1,0 +1,296 @@
+{
+  "name": "@rascode/firehorse",
+  "version": "1.1.3",
+  "description": "Firehorse — a dark-first, container-native CSS design system. Cascade layers, container queries, light-dark() theming, no JavaScript required.",
+  "license": "MIT",
+  "author": "Rascode (https://rascode.dev)",
+  "homepage": "https://firehorse.rascode.dev",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rascode/firehorse.git"
+  },
+  "bugs": "https://github.com/rascode/firehorse/issues",
+  "keywords": [
+    "design-system",
+    "css",
+    "container-queries",
+    "cascade-layers",
+    "dark-mode",
+    "light-dark",
+    "design-tokens",
+    "firehorse",
+    "schema-org",
+    "structured-data",
+    "json-ld",
+    "themes",
+    "social-media",
+    "slides",
+    "reveal.js"
+  ],
+  "type": "module",
+  "sideEffects": [
+    "*.css",
+    "./dist/firehorse.js",
+    "./dist/sidecar.js",
+    "./dist/records.js",
+    "./dist/money.js",
+    "./dist/tabs-nav.js",
+    "./dist/fold.js",
+    "./dist/account-menu.js",
+    "./dist/crumb-menu.js",
+    "./dist/image-stack.js",
+    "./dist/activity-log.js",
+    "./dist/image-field.js"
+  ],
+  "style": "./dist/firehorse.css",
+  "main": "./dist/tokens.js",
+  "types": "./dist/tokens.d.ts",
+  "exports": {
+    ".": "./dist/firehorse.css",
+    "./css": "./dist/firehorse.css",
+    "./min.css": "./dist/firehorse.min.css",
+    "./compat.css": "./dist/firehorse.compat.min.css",
+    "./tailwind.css": "./src/integrations/tailwind/firehorse.css",
+    "./shadcn.css": "./src/integrations/shadcn/firehorse.css",
+    "./themes/*": {
+      "development": "./src/themes/*",
+      "default": "./dist/themes/*"
+    },
+    "./themes.css": "./dist/themes.css",
+    "./themes.json": "./dist/themes.json",
+    "./email": "./src/email/email.js",
+    "./index.json": "./dist/index.json",
+    "./src/*": "./src/*",
+    "./tokens": {
+      "types": "./dist/tokens.d.ts",
+      "default": "./dist/tokens.js"
+    },
+    "./tokens.json": "./dist/tokens.json",
+    "./agent/*": "./agent/*",
+    "./package.json": "./package.json",
+    "./js": {
+      "development": "./src/js/firehorse.js",
+      "default": "./dist/firehorse.js"
+    },
+    "./firehorse.js": {
+      "development": "./src/js/firehorse.js",
+      "default": "./dist/firehorse.js"
+    },
+    "./schema/mappings.json": "./schema/mappings.json",
+    "./admin.css": {
+      "development": "./src/admin/admin.css",
+      "default": "./dist/full/admin.css"
+    },
+    "./admin.min.css": "./dist/full/admin.min.css",
+    "./full.css": {
+      "development": "./src/firehorse.css",
+      "default": "./dist/full/firehorse.css"
+    },
+    "./full.min.css": "./dist/full/firehorse.min.css",
+    "./full.compat.css": "./dist/full/firehorse.compat.min.css",
+    "./full/index.json": "./dist/full/index.json",
+    "./full/admin.css": {
+      "development": "./src/admin/admin.css",
+      "default": "./dist/full/admin.css"
+    },
+    "./full/admin.min.css": "./dist/full/admin.min.css",
+    "./icons.css": {
+      "development": "./src/icons/icons.css",
+      "default": "./dist/icons.css"
+    },
+    "./icons.json": "./dist/icons.json",
+    "./full/reveal.css": "./dist/full/reveal.css",
+    "./datatable": {
+      "types": "./dist/datatable.d.ts",
+      "development": "./src/js/datatable.js",
+      "default": "./dist/datatable.js"
+    },
+    "./datatable.js": {
+      "types": "./dist/datatable.d.ts",
+      "development": "./src/js/datatable.js",
+      "default": "./dist/datatable.js"
+    },
+    "./audio": {
+      "development": "./src/js/audio.js",
+      "default": "./dist/audio.js"
+    },
+    "./audio.js": {
+      "development": "./src/js/audio.js",
+      "default": "./dist/audio.js"
+    },
+    "./sidecar": {
+      "types": "./dist/sidecar.d.ts",
+      "development": "./src/js/sidecar.js",
+      "default": "./dist/sidecar.js"
+    },
+    "./sidecar.js": {
+      "types": "./dist/sidecar.d.ts",
+      "development": "./src/js/sidecar.js",
+      "default": "./dist/sidecar.js"
+    },
+    "./records": {
+      "types": "./dist/records.d.ts",
+      "development": "./src/js/records.js",
+      "default": "./dist/records.js"
+    },
+    "./records.js": {
+      "types": "./dist/records.d.ts",
+      "development": "./src/js/records.js",
+      "default": "./dist/records.js"
+    },
+    "./money": {
+      "types": "./dist/money.d.ts",
+      "development": "./src/js/money.js",
+      "default": "./dist/money.js"
+    },
+    "./money.js": {
+      "types": "./dist/money.d.ts",
+      "development": "./src/js/money.js",
+      "default": "./dist/money.js"
+    },
+    "./tabs-nav": {
+      "types": "./dist/tabs-nav.d.ts",
+      "development": "./src/js/tabs-nav.js",
+      "default": "./dist/tabs-nav.js"
+    },
+    "./tabs-nav.js": {
+      "types": "./dist/tabs-nav.d.ts",
+      "development": "./src/js/tabs-nav.js",
+      "default": "./dist/tabs-nav.js"
+    },
+    "./fold": {
+      "types": "./dist/fold.d.ts",
+      "development": "./src/js/fold.js",
+      "default": "./dist/fold.js"
+    },
+    "./fold.js": {
+      "types": "./dist/fold.d.ts",
+      "development": "./src/js/fold.js",
+      "default": "./dist/fold.js"
+    },
+    "./account-menu": {
+      "types": "./dist/account-menu.d.ts",
+      "development": "./src/js/account-menu.js",
+      "default": "./dist/account-menu.js"
+    },
+    "./account-menu.js": {
+      "types": "./dist/account-menu.d.ts",
+      "development": "./src/js/account-menu.js",
+      "default": "./dist/account-menu.js"
+    },
+    "./crumb-menu": {
+      "types": "./dist/crumb-menu.d.ts",
+      "development": "./src/js/crumb-menu.js",
+      "default": "./dist/crumb-menu.js"
+    },
+    "./crumb-menu.js": {
+      "types": "./dist/crumb-menu.d.ts",
+      "development": "./src/js/crumb-menu.js",
+      "default": "./dist/crumb-menu.js"
+    },
+    "./image-stack": {
+      "types": "./dist/image-stack.d.ts",
+      "development": "./src/js/image-stack.js",
+      "default": "./dist/image-stack.js"
+    },
+    "./image-stack.js": {
+      "types": "./dist/image-stack.d.ts",
+      "development": "./src/js/image-stack.js",
+      "default": "./dist/image-stack.js"
+    },
+    "./activity-log": {
+      "types": "./dist/activity-log.d.ts",
+      "development": "./src/js/activity-log.js",
+      "default": "./dist/activity-log.js"
+    },
+    "./activity-log.js": {
+      "types": "./dist/activity-log.d.ts",
+      "development": "./src/js/activity-log.js",
+      "default": "./dist/activity-log.js"
+    },
+    "./image-field": {
+      "types": "./dist/image-field.d.ts",
+      "development": "./src/js/image-field.js",
+      "default": "./dist/image-field.js"
+    },
+    "./image-field.js": {
+      "types": "./dist/image-field.d.ts",
+      "development": "./src/js/image-field.js",
+      "default": "./dist/image-field.js"
+    },
+    "./values": {
+      "types": "./dist/values.d.ts",
+      "development": "./src/js/values.js",
+      "default": "./dist/values.js"
+    },
+    "./values.js": {
+      "types": "./dist/values.d.ts",
+      "development": "./src/js/values.js",
+      "default": "./dist/values.js"
+    },
+    "./schema/display-rules.json": "./schema/display-rules.json",
+    "./schema/option-set.schema.json": "./schema/option-set.schema.json",
+    "./schema/option-sets.json": "./schema/option-sets.json",
+    "./schema/option-sets.schema.json": "./schema/option-sets.schema.json",
+    "./schema/semantic-types.schema.json": "./schema/semantic-types.schema.json",
+    "./schema/entity.schema.json": "./schema/entity.schema.json",
+    "./sections.json": "./sections.json"
+  },
+  "files": [
+    "dist",
+    "src",
+    "agent",
+    "mcp",
+    "index-ledger.json",
+    "sections.json",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md",
+    "schema",
+    "scripts/schema.mjs",
+    "scripts/audit.mjs",
+    "scripts/gen-themes.mjs",
+    "scripts/export-media.mjs",
+    "templates"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev": "node scripts/watch-index.mjs",
+    "site:dev": "node scripts/site-dev.mjs",
+    "lint": "node scripts/lint.mjs",
+    "test": "npm run lint && npm run build && node scripts/verify.mjs && node scripts/verify-adaptive.mjs && node scripts/schema-test.mjs && node scripts/release.mjs --check && node scripts/gen-index.mjs --check && node test/composition.test.mjs && node scripts/audit-test.mjs && node test/mcp.test.mjs && node test/release.test.mjs && node test/sections.test.mjs && node scripts/lint-site.mjs && node test/specimen.test.mjs && node test/builds.test.mjs && node scripts/value-rules.mjs --check && node test/values.test.mjs",
+    "prepublishOnly": "npm test && node scripts/gen-index.mjs",
+    "site": "node scripts/gen-horse.mjs && node scripts/gen-index.mjs && node scripts/agent-docs.mjs && node scripts/patterns-docs.mjs && node scripts/templates.mjs && node scripts/site.mjs --check && node scripts/stable.mjs && node scripts/email-previews.mjs && node scripts/pack-site.mjs && node scripts/not-found.mjs && node scripts/schema.mjs $(node scripts/pages.mjs --dist) --write && node scripts/release.mjs --links",
+    "deploy:site": "npm test && npm run site && npx wrangler@4 deploy",
+    "schema": "node scripts/schema.mjs $(node scripts/pages.mjs --dist)",
+    "audit": "node scripts/audit.mjs",
+    "tokens:adaptive": "node scripts/gen-adaptive.mjs",
+    "private-check": "node scripts/private-check.mjs"
+  },
+  "devDependencies": {
+    "ajv": "^8.20.0",
+    "browserslist": "4.29.5",
+    "lightningcss": "1.33.0",
+    "lucide-static": "^0.469.0",
+    "marked": "^14.1.4",
+    "playwright": "^1.56.1"
+  },
+  "browserslist": [
+    "chrome >= 123",
+    "edge >= 123",
+    "firefox >= 128",
+    "safari >= 17.5"
+  ],
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "node-html-parser": "^7.0.1",
+    "zod": "^3.25.76"
+  },
+  "bin": {
+    "firehorse-schema": "scripts/schema.mjs",
+    "firehorse-audit": "scripts/audit.mjs",
+    "firehorse-theme": "scripts/gen-themes.mjs",
+    "firehorse-export": "scripts/export-media.mjs",
+    "firehorse-mcp": "mcp/server.mjs"
+  }
+}

@@ -1,0 +1,31 @@
+/* Motion docs page (/motion/): the demo stages. Page-only. */
+.site-motion-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); gap: var(--fh-space-3); }
+
+.site-motion-bar { display: flex; justify-content: flex-end; padding: 0 var(--fh-space-4) var(--fh-space-4); }
+
+.site-motion-scroll { display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); gap: var(--fh-space-3); }
+.site-motion-frame { position: relative; display: grid; gap: var(--fh-space-2); }
+.site-motion-frame > div { aspect-ratio: 4 / 3; border-radius: var(--fh-radius-md, 10px); overflow: clip; }
+/* On the Motion specimen page a scroll-linked variant sits alone in the stage, without its frame; it takes the
+   frame's shape there so the art has a size to move. */
+.site-stage[data-stage] > .fh-motion-art { max-inline-size: 28rem; inline-size: 100%; justify-self: center; aspect-ratio: 4 / 3; border-radius: var(--fh-radius-md, 10px); overflow: clip; }
+.site-motion-frame > span { font: 600 var(--fh-text-label) / 1 var(--fh-font-mono); color: var(--fh-color-text-muted); }
+
+.site-motion-choreo { display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); gap: var(--fh-space-3); }
+
+.site-motion-drift { position: relative; display: grid; gap: var(--fh-space-3); }
+.site-motion-drift__canvas { inline-size: 100%; aspect-ratio: 16 / 9; border-radius: var(--fh-radius-md, 10px); background: var(--fh-color-surface, var(--fh-color-canvas)); }
+.site-motion-drift__bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--fh-space-3); }
+.site-motion-drift__styles { display: flex; flex-wrap: wrap; gap: var(--fh-space-1-5, 0.375rem); }
+.site-motion-drift__styles > button { display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.4rem 0.7rem; border: var(--fh-border-thin) dashed var(--fh-color-etch, var(--fh-color-border-strong)); border-radius: 999px; background: none; color: inherit; font: 600 0.62rem / 1.2 var(--fh-font-mono); letter-spacing: 0.04em; text-transform: uppercase; cursor: pointer; }
+.site-motion-drift__styles > button[aria-pressed="true"] { border-style: solid; border-color: var(--fh-color-accent); color: var(--fh-color-accent); }
+.site-motion-drift__styles > button:focus-visible { outline: var(--fh-focus-width) solid var(--fh-color-focus); outline-offset: 2px; }
+.site-motion-drift__amt { display: inline-flex; align-items: center; gap: var(--fh-space-2); font: 600 var(--fh-text-label) / 1 var(--fh-font-mono); text-transform: uppercase; letter-spacing: var(--fh-tracking-wider); }
+.site-motion-drift__amt input { inline-size: 9rem; accent-color: var(--fh-color-accent); }
+.site-motion-ease { --site-ease-cols: 1; }
+.site-motion-rules { display: grid; gap: var(--fh-space-2); margin: 0; padding-inline-start: 1.25rem; }
+.site-motion-rules li { line-height: 1.5; }
+
+/* The site's photos for the scroll-linked art (MOT-3.1, MOT-3.2); the component reads --fh-motion-art. */
+.fh-motion-art { --fh-motion-art: url("/img/backdrop/hv-hat.webp"); }
+.fh-motion-art--b { --fh-motion-art: url("/img/backdrop/hv-rider.webp"); }

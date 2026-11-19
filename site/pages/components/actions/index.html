@@ -1,0 +1,301 @@
+<!--@meta {
+  "path": "/components/actions/",
+  "order": 31,
+  "parent": "/components/",
+  "name": "Actions",
+  "tone": "sky",
+  "title": "Actions · Firehorse",
+  "description": "Firehorse actions: buttons, action links, markers, breadcrumbs, eyebrow pills, chips and chip cards.",
+  "headline": "Buttons, links and the marks people click first",
+  "lede": "Buttons, action links, markers and breadcrumbs, eyebrow pills and chips. Small parts that tell people where to go next.",
+  "scripts": [],
+  "icon": "mouse-pointer-click",
+  "summary": [
+    {
+      "value": "9",
+      "label": "Tones",
+      "blurb": "Every variant takes its color from data-tone."
+    }
+  ]
+}-->
+<!--@main-->
+    <section id="actions" class="fh-section fh-section--ruled site-anchor" data-tone="sky" data-fh-label="Actions" aria-label="Actions">
+      <div class="fh-stack fh-stack--xl">
+
+        <div class="site-demo site-anchor" id="c-button" data-fh-id="BTN" data-fh-groups="Solid|Line|States|Round icon|Etched pill">
+          <div class="site-demo__head"><h3>Button</h3><p>Flat 3px rect, mono caps, solid fill (<code>data-fh-button="convex"</code> for the bevelled one). Primary buttons get an arrow; <code>data-tone</code> lights the top edge; <code>--lg</code> is the one size step (the text, nothing else). <code>--flat</code> is solid black with white text in every scheme. <code>--disc</code> is one glyph on a round disc, in the text colour or, with <code>data-tone</code>, in a tone. <code>--etched</code> is a frosted pill with a dashed etch edge and an ↑, for a trigger that opens something over art.</p></div>
+          <div class="site-demo__stage" data-demo>
+<dl class="fh-dl site-variants">
+  <div><dt>Primary<code>.fh-button</code></dt><dd>
+    <a class="fh-button" href="#c-button" data-fh-id="BTN-1.1" data-fh-name="Primary"><span class="fh-roll">Discuss a project</span></a></dd></div>
+  <div><dt>Tone edge<code>.fh-button · data-tone</code></dt><dd>
+    <a class="fh-button" href="#c-button" data-tone="sky" data-fh-id="BTN-1.2" data-fh-name="Tone edge">Tone edge</a></dd></div>
+  <div><dt>Large<code>--lg</code></dt><dd>
+    <a class="fh-button fh-button--lg" href="#c-button" data-fh-id="BTN-1.3" data-fh-name="Large">Discuss a project</a></dd></div>
+  <div><dt>Large, toned<code>--lg · data-tone</code></dt><dd>
+    <a class="fh-button fh-button--lg" href="#c-button" data-tone="sky" data-fh-id="BTN-1.4" data-fh-name="Large, toned">Tone edge</a></dd></div>
+  <div><dt>Secondary<code>--secondary</code></dt><dd>
+    <button class="fh-button fh-button--secondary" type="button" data-fh-id="BTN-1.5" data-fh-name="Secondary">Secondary</button></dd></div>
+  <div><dt>Accent<code>--accent</code></dt><dd>
+    <button class="fh-button fh-button--accent" type="button" data-fh-id="BTN-1.6" data-fh-name="Accent">Accent</button></dd></div>
+  <div><dt>Flat<code>--flat</code></dt><dd>
+    <button class="fh-button fh-button--flat" type="button" data-fh-id="BTN-1.7" data-fh-name="Flat">Flat</button></dd></div>
+  <div><dt>Outline<code>--outline</code></dt><dd>
+    <button class="fh-button fh-button--outline" type="button" data-fh-id="BTN-2.1" data-fh-name="Outline">Outline</button></dd></div>
+  <div><dt>Ghost<code>--ghost</code></dt><dd>
+    <button class="fh-button fh-button--ghost" type="button" data-fh-id="BTN-2.2" data-fh-name="Ghost">Ghost</button></dd></div>
+  <div><dt>Busy<code>aria-busy="true"</code></dt><dd>
+    <button class="fh-button" type="button" aria-busy="true" data-fh-id="BTN-3.1" data-fh-name="Busy">Saving</button></dd></div>
+  <div><dt>Disabled<code>disabled</code></dt><dd>
+    <button class="fh-button" type="button" disabled data-fh-id="BTN-3.2" data-fh-name="Disabled">Disabled</button></dd></div>
+  <div><dt>Disc<code>--disc</code></dt><dd>
+    <button class="fh-button fh-button--disc" type="button" aria-label="Typeface" data-fh-id="BTN-4.1" data-fh-name="Disc"><i class="fh-icon fh-icon--type" aria-hidden="true"></i></button></dd></div>
+  <div><dt>Disc, tone<code>--disc · data-tone</code></dt><dd>
+    <button class="fh-button fh-button--disc" type="button" data-tone="accent" aria-label="Theme colour" data-fh-id="BTN-4.2" data-fh-name="Disc, tone"><i class="fh-icon fh-icon--palette" aria-hidden="true"></i></button></dd></div>
+  <div><dt>Etched pill<code>--etched</code></dt><dd>
+    <button class="fh-button fh-button--etched" type="button" data-fh-id="BTN-5.1" data-fh-name="Etched pill">Send to an agent</button></dd></div>
+</dl>
+          </div>
+        </div>
+
+        <div class="fh-split">
+          <div class="site-demo site-anchor" id="c-action" data-fh-id="ACT" data-fh-name="Action &amp; link" data-fh-groups="Action|Link|Cue">
+            <div class="site-demo__head"><h3>Action &amp; link</h3><p>Section CTAs and card actions: mono caps with a dashed underline and an arrow, at the caption size or one step larger (<code>--lg</code>), each in the ink or a tone (<code>data-tone</code>). Text links for running copy. A scroll cue is a line of heavy mono caps that ends in a down arrow, for under a hero; underline a phrase in it with <code>fh-action__phrase</code>.</p></div>
+            <div class="site-demo__stage" data-demo>
+<dl class="fh-dl site-rows">
+  <div><dt>Action</dt><dd><a class="fh-action" href="#c-action" data-fh-id="ACT-1.1" data-fh-name="Action">View all</a></dd></div>
+  <div><dt>Action, toned</dt><dd><a class="fh-action" data-tone="teal" href="#c-action" data-fh-id="ACT-1.2" data-fh-name="Toned">Explore data architecture</a></dd></div>
+  <div><dt>Large</dt><dd><a class="fh-action fh-action--lg" href="#c-action" data-fh-id="ACT-1.3" data-fh-name="Large">View all services</a></dd></div>
+  <div><dt>Large, toned</dt><dd><a class="fh-action fh-action--lg" data-tone="teal" href="#c-action" data-fh-id="ACT-1.4" data-fh-name="Large, toned">Explore every service</a></dd></div>
+  <div><dt>Text link</dt><dd><a class="fh-link" href="#c-action" data-fh-id="ACT-2.1" data-fh-name="Text link">Read the case study</a></dd></div>
+  <div><dt>Quiet link</dt><dd><a class="fh-link fh-link--quiet" href="#c-action" data-fh-id="ACT-2.2" data-fh-name="Quiet link">Read the case study</a></dd></div>
+  <div><dt>Scroll cue</dt><dd><p class="fh-action fh-action--cue" data-fh-id="ACT-3.1" data-fh-name="Scroll cue">The design system built for <u class="fh-action__phrase">modern workflows</u></p></dd></div>
+  <div><dt>Scroll cue, toned</dt><dd><p class="fh-action fh-action--cue" data-tone="teal" data-fh-id="ACT-3.2" data-fh-name="Scroll cue, toned">The design system built for <u class="fh-action__phrase">modern workflows</u></p></dd></div>
+  <div><dt>Scroll cue, large</dt><dd><p class="fh-action fh-action--cue fh-action--lg" data-fh-id="ACT-3.3" data-fh-name="Scroll cue, large">The design system built for <u class="fh-action__phrase">modern workflows</u></p></dd></div>
+  <div><dt>Scroll cue, large, toned</dt><dd><p class="fh-action fh-action--cue fh-action--lg" data-tone="teal" data-fh-id="ACT-3.4" data-fh-name="Scroll cue, large, toned">The design system built for <u class="fh-action__phrase">modern workflows</u></p></dd></div>
+</dl>
+            </div>
+          </div>
+          <div class="site-demo site-anchor" id="c-markers" data-fh-id="MRK">
+            <div class="site-demo__head"><h3>Markers</h3><p>Dots, eyebrow pills, breadcrumbs and badges. A badge is for counts only; a status is an <code>fh-chip</code> with <code>data-status</code>, or inline <code>fh-status</code> text.</p></div>
+            <div class="site-demo__stage" data-demo>
+<dl class="fh-dl site-rows">
+  <div><dt>Breadcrumb</dt><dd>
+    <nav class="fh-breadcrumb" aria-label="Breadcrumb" data-tone="teal" data-fh-id="MRK-1.1" data-fh-name="Breadcrumb">
+      <a class="fh-breadcrumb__back" href="#c-markers" aria-label="Back"><span class="fh-dot fh-dot--live"></span></a>
+      <ol>
+        <li><a href="#c-markers">Services</a></li>
+        <li><a href="#c-markers">Data</a></li>
+        <li><span aria-current="page">Schema design</span></li>
+      </ol>
+    </nav></dd></div>
+  <div><dt>Badges</dt><dd>
+    <div class="fh-cluster" data-fh-id="MRK-1.2" data-fh-name="Badges">
+      <span class="fh-badge">Required</span>
+      <span class="fh-badge" data-tone="lime">Live</span>
+      <span class="fh-badge fh-badge--solid" data-tone="amber">Beta</span>
+    </div></dd></div>
+</dl>
+            </div>
+          </div>
+        </div>
+
+        <div class="site-demo site-anchor" id="c-eyebrow" data-fh-id="EYE" data-fh-groups="Lines|Shapes|Fills|Edges|Parts|Sentences">
+          <div class="site-demo__head"><h3>Eyebrow pill</h3><p>The Doppler pill as a full component: a dot and a short label that sit above a heading. Combine a shape, a line and any of the parts. Every variant takes the tone from <code>data-tone</code>.</p></div>
+          <div class="site-demo__stage" data-demo>
+<dl class="fh-dl site-variants site-variants--grouped">
+  <div data-fh-id="EYE-1" data-fh-name="Lines"><dt>Lines<code>.fh-eyebrow-pill · --tone · --lg · --etched · --dotted · --double</code></dt><dd>
+    <p class="fh-eyebrow-pill" data-tone="sky" data-fh-id="EYE-1.1"><span class="fh-dot fh-dot--live"></span>Solid line</p>
+    <p class="fh-eyebrow-pill fh-eyebrow-pill--tone" data-tone="violet" data-fh-id="EYE-1.2"><span class="fh-dot fh-dot--live"></span>Tone tinted</p>
+    <p class="fh-eyebrow-pill fh-eyebrow-pill--lg" data-tone="accent" data-fh-id="EYE-1.3"><span class="fh-dot fh-dot--live"></span>Large</p>
+    <p class="fh-eyebrow-pill fh-eyebrow-pill--lg fh-eyebrow-pill--tone" data-tone="amber" data-fh-id="EYE-1.4" data-fh-name="Large, toned"><span class="fh-dot fh-dot--live"></span>Large, toned</p>
+    <p class="fh-eyebrow-pill fh-eyebrow-pill--etched" data-tone="teal" data-fh-id="EYE-1.5"><span class="fh-dot fh-dot--live"></span>Etched line</p>
+    <p class="fh-eyebrow-pill fh-eyebrow-pill--dotted" data-tone="lime" data-fh-id="EYE-1.6"><span class="fh-dot"></span>Dotted line</p>
+    <p class="fh-eyebrow-pill fh-eyebrow-pill--double" data-tone="amber" data-fh-id="EYE-1.7"><span class="fh-dot fh-dot--square"></span>Double line</p></dd></div>
+  <div data-fh-id="EYE-2" data-fh-name="Shapes"><dt>Shapes<code>--rounded · --sharp · --oval · --tab</code></dt><dd>
+    <p class="fh-eyebrow-pill fh-eyebrow-pill--rounded" data-tone="orange" data-fh-id="EYE-2.1"><span class="fh-dot"></span>Rounded</p>
+    <p class="fh-eyebrow-pill fh-eyebrow-pill--sharp fh-eyebrow-pill--etched" data-tone="rose" data-fh-id="EYE-2.2"><span class="fh-dot fh-dot--diamond"></span>Sharp</p>
+    <p class="fh-eyebrow-pill fh-eyebrow-pill--oval fh-eyebrow-pill--etched" data-tone="fuchsia" data-fh-id="EYE-2.3"><span class="fh-dot fh-dot--live"></span>Oval</p>
+    <p class="fh-eyebrow-pill fh-eyebrow-pill--tab fh-eyebrow-pill--etched" data-tone="sky" data-fh-id="EYE-2.4"><span class="fh-dot"></span>Tab</p></dd></div>
+  <div data-fh-id="EYE-3" data-fh-name="Fills"><dt>Fills<code>--solid · --gradient · --glass · --ghost</code></dt><dd>
+    <p class="fh-eyebrow-pill fh-eyebrow-pill--solid" data-tone="sky" data-fh-id="EYE-3.1"><span class="fh-dot fh-dot--blink"></span>Solid tone</p>
+    <p class="fh-eyebrow-pill fh-eyebrow-pill--gradient" data-tone="fuchsia" data-fh-id="EYE-3.2"><span class="fh-dot fh-dot--live"></span>Gradient sweep</p>
+    <p class="fh-eyebrow-pill fh-eyebrow-pill--glass" data-tone="teal" data-fh-id="EYE-3.3"><span class="fh-dot fh-dot--ring"></span>Glass</p>
+    <p class="fh-eyebrow-pill fh-eyebrow-pill--ghost" data-tone="lime" data-fh-id="EYE-3.4"><span class="fh-dot fh-dot--live"></span>Ghost</p></dd></div>
+  <div data-fh-id="EYE-4" data-fh-name="Edges"><dt>Edges<code>--bracket · --underline</code></dt><dd>
+    <p class="fh-eyebrow-pill fh-eyebrow-pill--bracket" data-tone="amber" data-fh-id="EYE-4.1"><span class="fh-dot fh-dot--bar"></span>Bracketed</p>
+    <p class="fh-eyebrow-pill fh-eyebrow-pill--underline" data-tone="orange" data-fh-id="EYE-4.2"><span class="fh-dot"></span>Underline</p></dd></div>
+  <div data-fh-id="EYE-5" data-fh-name="Parts"><dt>Parts<code>__index · __seg · __count · --filled-end</code></dt><dd>
+    <p class="fh-eyebrow-pill fh-eyebrow-pill--etched" data-tone="teal" data-fh-id="EYE-5.1" data-fh-name="Indexed"><span class="fh-eyebrow-pill__index">02</span>Indexed section</p>
+    <p class="fh-eyebrow-pill" data-tone="orange" data-fh-id="EYE-5.2" data-fh-name="Segmented"><span class="fh-dot fh-dot--live"></span><span class="fh-eyebrow-pill__seg">Automation</span><span class="fh-eyebrow-pill__seg"><strong>4 services</strong></span></p>
+    <p class="fh-eyebrow-pill fh-eyebrow-pill--rounded" data-tone="rose" data-fh-id="EYE-5.3" data-fh-name="Counted"><span class="fh-dot fh-dot--live"></span>Open roles <span class="fh-eyebrow-pill__count">3</span></p>
+    <p class="fh-eyebrow-pill fh-eyebrow-pill--filled-end" data-tone="orange" data-fh-id="EYE-5.4" data-fh-name="Filled end"><span class="fh-dot"></span><span class="fh-eyebrow-pill__seg">Automation</span><span class="fh-eyebrow-pill__seg"><strong>4 services</strong></span></p></dd></div>
+  <div data-fh-id="EYE-6" data-fh-name="Sentences"><dt>Sentences<code>--sentence · __action · .fh-kbd</code></dt><dd>
+    <p class="fh-eyebrow-pill fh-eyebrow-pill--sentence" data-tone="live" data-fh-id="EYE-6.1" data-fh-name="Accepting · action"><span class="fh-dot fh-dot--live"></span><span>Now accepting proposals · <strong>Book a call</strong></span></p>
+    <p class="fh-eyebrow-pill fh-eyebrow-pill--sentence" data-tone="sky" data-fh-id="EYE-6.2" data-fh-name="Agent · avatar"><span class="fh-avatar fh-avatar--circle" data-fh="AVT"><img src="img/avatars/reginald.webp" alt=""></span><span>Reginald is online</span><a class="fh-eyebrow-pill__action" href="#c-eyebrow">Talk</a></p>
+    <p class="fh-eyebrow-pill fh-eyebrow-pill--etched fh-eyebrow-pill--sentence" data-tone="neutral" data-fh-id="EYE-6.3" data-fh-name="Search · shortcut"><span>Search the docs</span><kbd class="fh-kbd">⌘K</kbd></p></dd></div>
+</dl>
+          </div>
+        </div>
+
+        <div class="site-demo site-anchor" id="c-chips" data-fh-id="CHP" data-fh-groups="Kinds|Parts|Chip cards|Toggle chip set">
+          <div class="site-demo__head"><h3>Chips</h3><p>Chips filter or jump; the selected one fills with its tone. Icons replace the dot. Every variant takes the tone from <code>data-tone</code>. For the status of a record use <code>data-status</code> instead (merged, running, queued, failed, archived): the tone follows the value. A chip is for status, and sits only in a record's head, a collapsed section's summary and once per row; counts are an <code>fh-badge</code>; inline status text is an <code>fh-status</code>.</p><p data-fh-release-for="/components/sections/">See <a class="fh-link" href="/components/sections/#c-chip-rules">Chip rules</a>.</p></div>
+          <div class="site-demo__stage" data-demo>
+<dl class="fh-dl site-variants">
+  <div><dt>Filter<code>.fh-chip · aria-current</code></dt><dd>
+    <div class="fh-chips fh-chips--wrap" data-fh-id="CHP-1.1" data-fh-name="Filter">
+      <a class="fh-chip" data-tone="sky" href="#c-chips" aria-current="true" data-fh="CHP">Agents</a>
+      <a class="fh-chip" data-tone="teal" href="#c-chips" data-fh="CHP">Data</a>
+      <a class="fh-chip" data-tone="orange" href="#c-chips" data-fh="CHP">Automation</a>
+      <a class="fh-chip" data-tone="fuchsia" href="#c-chips" data-fh="CHP">AI</a>
+    </div></dd></div>
+  <div><dt>Choice<code>.fh-chips--track · radio</code></dt><dd>
+    <div class="fh-chips fh-chips--track" role="group" aria-label="Contact task" data-fh-id="CHP-1.2" data-fh-name="Choice">
+      <label class="fh-chip" data-tone="lime" data-fh="CHP"><input type="radio" name="task" checked> Start a project</label>
+      <label class="fh-chip" data-tone="sky" data-fh="CHP"><input type="radio" name="task"> Book a call</label>
+      <label class="fh-chip" data-tone="rose" data-fh="CHP"><input type="radio" name="task"> Support</label>
+    </div></dd></div>
+  <div><dt>Fill<code>--solid · --tone · --plain</code></dt><dd>
+    <div class="fh-chips fh-chips--wrap" data-fh-id="CHP-1.3" data-fh-name="Fill">
+      <span class="fh-chip fh-chip--solid" data-tone="sky" data-fh="CHP"><i class="fh-icon fh-icon--bot" aria-hidden="true"></i>Solid tone</span>
+      <span class="fh-chip fh-chip--tone" data-tone="orange" data-fh="CHP"><i class="fh-icon fh-icon--workflow" aria-hidden="true"></i>Soft tone</span>
+      <span class="fh-chip fh-chip--plain" data-fh="CHP">Plain</span>
+    </div></dd></div>
+  <div><dt>Tabs<code>.fh-chip--underline</code></dt><dd>
+    <div class="fh-chips fh-chips--wrap" data-fh-id="CHP-1.4" data-fh-name="Tabs">
+      <a class="fh-chip fh-chip--underline" data-tone="lime" href="#c-chips" aria-current="true" data-fh="CHP">Overview</a>
+      <a class="fh-chip fh-chip--underline" data-tone="lime" href="#c-chips" data-fh="CHP">Pricing</a>
+      <a class="fh-chip fh-chip--underline" data-tone="lime" href="#c-chips" data-fh="CHP">FAQ</a>
+    </div></dd></div>
+  <div><dt>Indexed<code>.fh-chip--indexed · __index</code></dt><dd>
+    <div class="fh-chips fh-chips--wrap" data-fh-id="CHP-2.1" data-fh-name="Indexed">
+      <span class="fh-chip fh-chip--indexed" data-tone="violet" data-fh="CHP"><b class="fh-chip__index">01</b>Foundations</span>
+      <span class="fh-chip fh-chip--indexed" data-tone="amber" data-fh="CHP"><b class="fh-chip__index">03</b>Components</span>
+      <span class="fh-chip fh-chip--indexed" data-tone="sky" data-fh="CHP"><b class="fh-chip__index">04</b>Data</span>
+    </div></dd></div>
+  <div><dt>Counted<code>.fh-chips--indexed</code></dt><dd>
+    <div class="fh-chips fh-chips--indexed fh-chips--wrap" aria-label="Open roles" data-fh-id="CHP-2.2" data-fh-name="Counted">
+      <a class="fh-chip fh-chip--tone" data-tone="fuchsia" href="#services" data-fh="CHP">Design engineer</a>
+      <a class="fh-chip fh-chip--tone" data-tone="sky" href="#services" data-fh="CHP">AI agent builder</a>
+      <a class="fh-chip fh-chip--tone" data-tone="orange" href="#services" data-fh="CHP">Automation lead</a>
+    </div></dd></div>
+  <div><dt>Removable<code>.fh-chip__remove</code></dt><dd>
+    <div class="fh-chips fh-chips--wrap" data-fh-id="CHP-2.3" data-fh-name="Removable">
+      <span class="fh-chip fh-chip--plain" data-fh="CHP">Website <button class="fh-chip__remove" type="button" aria-label="Remove Website"></button></span>
+      <span class="fh-chip fh-chip--plain" data-fh="CHP">Email <button class="fh-chip__remove" type="button" aria-label="Remove Email"></button></span>
+    </div></dd></div>
+</dl>
+          </div>
+        </div>
+
+        <div class="site-demo site-anchor" id="c-chip-cards" data-fh-id="CHP-3">
+          <div class="site-demo__head"><h3>Chip cards</h3><p>Compact cards led by a tone block: categories, people, files. <code>fh-chip-cards</code> lines them up in one strip that scrolls along; <code>aria-current="true"</code> marks the one in view.</p></div>
+          <div class="site-demo__stage" data-demo>
+<dl class="fh-dl site-variants">
+  <div><dt>Category<code>.fh-chip-card · __block</code></dt><dd>
+    <a class="fh-chip-card" data-tone="teal" href="#c-chip-cards" data-fh-id="CHP-3.1" data-fh-name="Data architecture"><span class="fh-chip-card__block">DA</span><span class="fh-chip-card__text"><b>Data architecture</b><small>4 services</small></span></a></dd></div>
+  <div><dt>Category, other tone<code>data-tone</code></dt><dd>
+    <a class="fh-chip-card" data-tone="orange" href="#c-chip-cards" data-fh-id="CHP-3.2" data-fh-name="Automation"><span class="fh-chip-card__block">AU</span><span class="fh-chip-card__text"><b>Automation</b><small>6 services</small></span></a></dd></div>
+  <div><dt>Person<code>__block img</code></dt><dd>
+    <a class="fh-chip-card" data-tone="sky" href="#c-chip-cards" data-fh-id="CHP-3.3" data-fh-name="Maya"><span class="fh-chip-card__block"><img src="img/avatars/maya.webp" alt=""></span><span class="fh-chip-card__text"><b>Maya</b><small>Dental agent</small></span></a></dd></div>
+  <div><dt>File<code>__text small</code></dt><dd>
+    <a class="fh-chip-card" data-tone="rose" href="#c-chip-cards" data-fh-id="CHP-3.4" data-fh-name="Scope-of-work.pdf"><span class="fh-chip-card__block">PDF</span><span class="fh-chip-card__text"><b>Scope-of-work.pdf</b><small>212 KB · signed</small></span></a></dd></div>
+  <div><dt>Cards list<code>.fh-chip-cards</code></dt><dd>
+    <nav class="fh-chip-cards" aria-label="Goals" style="max-inline-size: 26rem" data-fh-id="CHP-3.5" data-fh-name="Cards list">
+      <a class="fh-chip-card" data-tone="lime" href="#c-chip-cards" aria-current="true" data-fh="CHP-3.1"><span class="fh-chip-card__block">HE</span><span class="fh-chip-card__text"><b>Health</b><small>3 goals</small></span></a>
+      <a class="fh-chip-card" data-tone="sky" href="#c-chip-cards" data-fh="CHP-3.1"><span class="fh-chip-card__block">WO</span><span class="fh-chip-card__text"><b>Work</b><small>5 goals</small></span></a>
+      <a class="fh-chip-card" data-tone="amber" href="#c-chip-cards" data-fh="CHP-3.1"><span class="fh-chip-card__block">MO</span><span class="fh-chip-card__text"><b>Money</b><small>2 goals</small></span></a>
+      <a class="fh-chip-card" data-tone="violet" href="#c-chip-cards" data-fh="CHP-3.1"><span class="fh-chip-card__block">HO</span><span class="fh-chip-card__text"><b>Home</b><small>4 goals</small></span></a>
+    </nav></dd></div>
+</dl>
+          </div>
+        </div>
+
+        <div class="site-demo site-anchor" id="c-toggle-chips" data-fh-id="CHP-4">
+          <div class="site-demo__head"><h3>Toggle chip set</h3><p>Several can be on at once. Each one is a <code>button</code> with <code>aria-pressed</code>, in a <code>role="group"</code> that has a label. <code>fh-chips--wrap</code> lets them wrap. A pressed <code>fh-chip--sm</code> uses the same on state as any other chip, in dark and in light.</p></div>
+          <div class="site-demo__stage" data-demo>
+<div class="fh-chips fh-chips--wrap" role="group" aria-label="Finishes">
+  <button type="button" class="fh-chip fh-chip--sm" data-tone="sky" aria-pressed="true" data-fh="CHP">Soft hand</button>
+  <button type="button" class="fh-chip fh-chip--sm" data-tone="amber" aria-pressed="true" data-fh="CHP">Discharge</button>
+  <button type="button" class="fh-chip fh-chip--sm" data-tone="violet" aria-pressed="false" data-fh="CHP">Puff</button>
+  <button type="button" class="fh-chip fh-chip--sm" data-tone="rose" aria-pressed="false" data-fh="CHP">Foil</button>
+</div>
+          </div>
+        </div>
+
+        <div class="site-demo site-anchor" id="c-cubes" data-fh-id="CUB" data-fh-groups="Cubes|Cube cards">
+          <div class="site-demo__head"><h3>Cubes</h3><p>Tone blocks that carry one value. In a row they walk the hue wheel by 28°, so three facts read as one family.</p></div>
+          <div class="site-demo__stage" data-demo>
+<dl class="fh-dl site-variants">
+  <div><dt>Facts<code>.fh-cubes > li > .fh-cube</code></dt><dd>
+    <ul class="fh-cubes" data-tone="teal" data-fh-id="CUB-1.1" data-fh-name="Facts">
+      <li><b class="fh-cube" data-fh="CUB">$1,250</b> fixed</li>
+      <li><b class="fh-cube" data-fh="CUB">14</b> days</li>
+      <li><b class="fh-cube" data-fh="CUB">4</b> deliverables</li>
+    </ul></dd></div>
+  <div><dt>Large<code>.fh-cube--lg</code></dt><dd>
+    <ul class="fh-cubes" data-tone="fuchsia" data-fh-id="CUB-1.2" data-fh-name="Large">
+      <li><b class="fh-cube fh-cube--lg" data-fh="CUB">98</b> score</li>
+      <li><b class="fh-cube fh-cube--lg" data-fh="CUB">A+</b> grade</li>
+      <li><b class="fh-cube fh-cube--lg" data-fh="CUB">12</b> fixes</li>
+    </ul></dd></div>
+  <div><dt>Icons<code>.fh-cube--sm · .fh-icon</code></dt><dd>
+    <ul class="fh-cubes" data-tone="sky" data-fh-id="CUB-1.3" data-fh-name="Icons">
+      <li><b class="fh-cube fh-cube--sm" data-fh="CUB"><i class="fh-icon fh-icon--clock" aria-hidden="true"></i></b> 30 min</li>
+      <li><b class="fh-cube fh-cube--sm" data-fh="CUB"><i class="fh-icon fh-icon--video" aria-hidden="true"></i></b> Video call</li>
+      <li><b class="fh-cube fh-cube--sm" data-fh="CUB"><i class="fh-icon fh-icon--calendar" aria-hidden="true"></i></b> This week</li>
+    </ul></dd></div>
+  <div><dt>Outline<code>.fh-cube--outline</code></dt><dd>
+    <ul class="fh-cubes" data-tone="amber" data-fh-id="CUB-1.4" data-fh-name="Outline">
+      <li><b class="fh-cube fh-cube--outline" data-fh="CUB">v1.1</b> release</li>
+      <li><b class="fh-cube fh-cube--outline" data-fh="CUB">MIT</b> license</li>
+      <li><b class="fh-cube fh-cube--outline" data-fh="CUB">183</b> icons</li>
+    </ul></dd></div>
+  <div><dt>Icon<code>.fh-cube--icon</code></dt><dd>
+    <ul class="fh-cubes" data-tone="sky" data-fh-id="CUB-1.5" data-fh-name="Icon">
+      <li><span class="fh-cube fh-cube--icon" data-fh="CUB"><i class="fh-icon fh-icon--layout-grid" aria-hidden="true"></i></span> Overview</li>
+      <li><span class="fh-cube fh-cube--icon" data-fh="CUB"><i class="fh-icon fh-icon--calendar" aria-hidden="true"></i></span> Today</li>
+      <li><span class="fh-cube fh-cube--icon" data-fh="CUB"><i class="fh-icon fh-icon--target" aria-hidden="true"></i></span> Goals</li>
+    </ul></dd></div>
+  <div><dt>Soft<code>.fh-cube--soft</code></dt><dd>
+    <ul class="fh-cubes" data-tone="violet" data-fh-id="CUB-1.6" data-fh-name="Soft">
+      <li><span class="fh-cube fh-cube--icon fh-cube--soft" data-fh="CUB"><i class="fh-icon fh-icon--layers" aria-hidden="true"></i></span> Relays</li>
+      <li><span class="fh-cube fh-cube--icon fh-cube--soft" data-fh="CUB"><i class="fh-icon fh-icon--users" aria-hidden="true"></i></span> People</li>
+      <li><span class="fh-cube fh-cube--icon fh-cube--outline" data-fh="CUB"><i class="fh-icon fh-icon--shield-check" aria-hidden="true"></i></span> Outline</li>
+    </ul></dd></div>
+</dl>
+          </div>
+        </div>
+
+        <div class="site-demo site-anchor" id="c-cube-cards" data-fh-id="CUB-2">
+          <div class="site-demo__head"><h3>Cube cards</h3><p>Cards led by a cube: the value is the headline, the text says what it measures.</p></div>
+          <div class="site-demo__stage" data-demo>
+<dl class="fh-dl site-variants">
+  <div><dt>Row<code>.fh-cube-cards > .fh-cube-card</code></dt><dd>
+    <div class="fh-cube-cards" data-tone="lime" style="--fh-cube-card-min: 12rem" data-fh-id="CUB-2.1" data-fh-name="Row">
+      <article class="fh-cube-card" data-fh="CUB"><b class="fh-cube fh-cube--xl" data-fh="CUB">14</b><div class="fh-cube-card__text"><b>Days</b><small>Kickoff to handoff</small></div></article>
+      <article class="fh-cube-card" data-fh="CUB"><b class="fh-cube fh-cube--xl" data-fh="CUB">4</b><div class="fh-cube-card__text"><b>Deliverables</b><small>Docs you keep</small></div></article>
+      <a class="fh-cube-card" href="#c-cube-cards" data-fh="CUB"><b class="fh-cube fh-cube--xl" data-fh="CUB"><i class="fh-icon fh-icon--calendar" aria-hidden="true"></i></b><div class="fh-cube-card__text"><b>Book a call</b><small>30 min, this week</small></div></a>
+    </div></dd></div>
+  <div><dt>Trend<code>.fh-cube-card__trend · data-dir</code></dt><dd>
+    <div class="fh-cube-cards" data-tone="orange" style="--fh-cube-card-min: 12rem" data-fh-id="CUB-2.2" data-fh-name="Trend">
+      <article class="fh-cube-card" data-fh="CUB"><b class="fh-cube fh-cube--lg" data-fh="CUB">$184k</b><div class="fh-cube-card__text"><b>Pipeline</b><small>Open deals · sample</small></div><span class="fh-cube-card__trend" data-dir="up">▲ 12%</span></article>
+      <article class="fh-cube-card" data-fh="CUB"><b class="fh-cube fh-cube--lg" data-fh="CUB">2.4h</b><div class="fh-cube-card__text"><b>First reply</b><small>Median · sample</small></div><span class="fh-cube-card__trend" data-dir="down">▼ 8%</span></article>
+    </div></dd></div>
+  <div><dt>Stacked<code>.fh-cube-card--stack</code></dt><dd>
+    <div class="fh-cube-cards" data-tone="violet" style="--fh-cube-card-min: 14rem" data-fh-id="CUB-2.3" data-fh-name="Stacked">
+      <article class="fh-cube-card fh-cube-card--stack" data-fh="CUB"><b class="fh-cube fh-cube--xl" data-fh="CUB">$1,695</b><div class="fh-cube-card__text"><b>AI agent</b><small>Per month, after setup</small></div><ul class="fh-cubes" data-fh="CUB-1"><li><b class="fh-cube fh-cube--sm" data-fh="CUB">24/7</b> coverage</li><li><b class="fh-cube fh-cube--sm" data-fh="CUB">3</b> channels</li></ul></article>
+      <article class="fh-cube-card fh-cube-card--stack" data-fh="CUB"><b class="fh-cube fh-cube--xl" data-fh="CUB">1,284</b><div class="fh-cube-card__text"><b>Inquiries</b><small>Last 30 days · sample</small></div><ul class="fh-cubes" data-fh="CUB-1"><li><b class="fh-cube fh-cube--sm" data-fh="CUB">+12%</b> vs last</li><li><b class="fh-cube fh-cube--sm" data-fh="CUB">64%</b> booked</li></ul></article>
+    </div></dd></div>
+  <div><dt>Strip<code>.fh-cube-cards--strip</code></dt><dd>
+    <ul class="fh-cube-cards fh-cube-cards--strip" data-tone="sky" data-fh-id="CUB-2.4" data-fh-name="Strip">
+      <li class="fh-cube-card" data-tone="amber" data-fh="CUB"><b class="fh-cube fh-cube--xl" data-fh="CUB">3</b><div class="fh-cube-card__text"><b>Tasks today</b><small>2 overdue</small></div></li>
+      <li class="fh-cube-card" data-tone="lime" data-fh="CUB"><b class="fh-cube fh-cube--xl" data-fh="CUB">5/8</b><div class="fh-cube-card__text"><b>Habits</b><small>Done so far</small></div></li>
+      <li class="fh-cube-card" data-tone="sky" data-fh="CUB"><b class="fh-cube fh-cube--xl" data-fh="CUB">2</b><div class="fh-cube-card__text"><b>Meetings</b><small>Next at 2:30 PM</small></div></li>
+    </ul></dd></div>
+</dl>
+          </div>
+        </div>
+
+      </div>
+    </section>

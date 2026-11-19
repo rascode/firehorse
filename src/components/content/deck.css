@@ -1,0 +1,203 @@
+/*
+ * Firehorse — Stacking deck (DEK)
+ * components/content · layer fh.components · docs /components/content/#DEK
+ */
+
+@layer fh.components {
+  /* —— Stacking deck (DEK-1.1) ——
+   * Cards that pin as you scroll: each next card slides up over the last, and the ones behind
+   * shrink and dim into a deck, their top edges peeking out above the card in front. Each card is
+   * a tile in the new look: the etched raised surface, a solid cube in its tone, a numbered mono caps
+   * eyebrow and an arrow on top, a picture (optional) in the middle, and a big title with a quiet
+   * note at the foot. Pure CSS: position: sticky for the stack, a scroll-driven animation for the
+   * recede. Works in the page or in any scroll box.
+   *   <ol class="fh-deck">
+   *     <li class="fh-deck__card" data-tone="orange">
+   *       <div class="fh-deck__head">
+   *         <span class="fh-deck__cube"><i class="fh-icon fh-icon--palette" aria-hidden="true"></i></span>
+   *         <small class="fh-deck__eyebrow">01 · Practice</small>
+   *         <i class="fh-icon fh-icon--arrow-right fh-deck__go" aria-hidden="true"></i>
+   *       </div>
+   *       <img class="fh-deck__media" src="…" alt="">
+   *       <div class="fh-deck__foot"><b class="fh-deck__title">Branding</b><span class="fh-deck__note">Identities that hold up.</span></div>
+   *     </li>
+   *     …
+   *   </ol>
+   * Two to eight cards. Without scroll-driven animations, or under reduced motion, the cards still
+   * pin and stack; they just don't recede.
+   * Family values, each a public knob (the tile's values where a tile has one):
+   *   --fh-deck-height (each card, min(78svh, measure)) · --fh-deck-top (where the stack pins: under
+   *   the header) · --fh-deck-peek (inset-control) · --fh-deck-gap (scroll between cards, 30svh)
+   *   --fh-deck-shrink (scale lost per card behind, 0.05) · --fh-deck-dim (0.18)
+   *   --fh-deck-pad (inset-card) · --fh-deck-gap-parts (gap-grouped) · --fh-deck-title (h3)
+   *   --fh-deck-note (small) · --fh-deck-mono (label) · --fh-deck-tracking (caps)
+   *   --fh-deck-cube (control height)
+   *   --fh-deck-arrow (body) · --fh-deck-nudge (gap-bound) · --fh-deck-fill (raised surface)
+   *   --fh-deck-etch · --fh-deck-radius (radius-sm) */
+  .fh-deck {
+    --_top: var(--fh-deck-top, calc(var(--fh-header-height, 0px) + var(--fh-gap-grouped-wide)));
+    --_peek: var(--fh-deck-peek, var(--fh-inset-control));
+    --_h: var(--fh-deck-height, min(78svh, var(--fh-measure)));
+    --_gap: var(--fh-deck-gap, 30svh);
+    --_shrink: var(--fh-deck-shrink, 0.05);
+    --_dim: var(--fh-deck-dim, 0.18);
+    --_n: 1;
+
+    display: flex;
+    flex-direction: column;
+    gap: var(--_gap);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    container: fh-deck-list / inline-size;
+    view-timeline: --fh-deck block;
+  }
+
+  /* One more gap after the last card, so the full deck holds a moment before it scrolls away. */
+  .fh-deck::after { content: ""; }
+
+  .fh-deck:has(> :nth-child(2):last-child) { --_n: 2; }
+  .fh-deck:has(> :nth-child(3):last-child) { --_n: 3; }
+  .fh-deck:has(> :nth-child(4):last-child) { --_n: 4; }
+  .fh-deck:has(> :nth-child(5):last-child) { --_n: 5; }
+  .fh-deck:has(> :nth-child(6):last-child) { --_n: 6; }
+  .fh-deck:has(> :nth-child(7):last-child) { --_n: 7; }
+  .fh-deck:has(> :nth-child(8):last-child) { --_n: 8; }
+
+  .fh-deck > :nth-child(1) { --_i: 0; }
+  .fh-deck > :nth-child(2) { --_i: 1; }
+  .fh-deck > :nth-child(3) { --_i: 2; }
+  .fh-deck > :nth-child(4) { --_i: 3; }
+  .fh-deck > :nth-child(5) { --_i: 4; }
+  .fh-deck > :nth-child(6) { --_i: 5; }
+  .fh-deck > :nth-child(7) { --_i: 6; }
+  .fh-deck > :nth-child(8) { --_i: 7; }
+
+  .fh-deck__card {
+    --_k: calc(var(--_n) - 1 - var(--_i, 0));
+    --_c: var(--fh-tone, var(--fh-color-accent));
+    --_ink: light-dark(oklch(from var(--_c) min(l, 0.5) c h), oklch(from var(--_c) max(l, 0.74) c h));
+    --_on: oklch(from var(--_c) clamp(0.16, (0.64 - l) * 100, 0.99) calc(c * 0.25) h);
+    --_pad: var(--fh-deck-pad, var(--fh-inset-card));
+    --_parts: var(--fh-deck-gap-parts, var(--fh-gap-grouped));
+    --_mono: var(--fh-deck-mono, var(--fh-text-label));
+    --_arrow: var(--fh-deck-arrow, var(--fh-text-body));
+    --_nudge: var(--fh-deck-nudge, var(--fh-gap-bound));
+
+    position: sticky;
+    inset-block-start: calc(var(--_top) + var(--_i, 0) * var(--_peek));
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    gap: var(--_parts);
+    flex: none;
+    block-size: var(--_h);
+    padding: var(--_pad);
+    overflow: clip;
+    isolation: isolate;
+    container: fh-deck / inline-size;
+    border: var(--fh-border-thin) var(--fh-card-border-style, dashed) var(--fh-deck-etch, var(--fh-color-etch));
+    border-radius: var(--fh-deck-radius, var(--fh-radius-sm));
+    /* Solid, so a card in front hides the one behind (frost would show it through). */
+    background-color: var(--fh-deck-fill, var(--fh-color-surface-raised));
+    color: var(--fh-color-text);
+    transform-origin: 50% 0;
+  }
+
+  /* Head: the cube, the numbered eyebrow, the arrow at the end. */
+  .fh-deck__head {
+    display: flex;
+    align-items: center;
+    gap: var(--fh-gap-grouped);
+    min-inline-size: 0;
+  }
+  .fh-deck__cube {
+    display: grid;
+    flex: none;
+    place-items: center;
+    inline-size: var(--fh-deck-cube, var(--fh-control-height));
+    aspect-ratio: 1;
+    border-radius: var(--fh-radius-sm);
+    background-color: var(--_c);
+    color: var(--_on);
+    font-family: var(--fh-font-mono);
+    font-size: var(--_mono);
+    font-weight: var(--fh-weight-bold);
+
+    & > .fh-icon { inline-size: 1lh; block-size: 1lh; font-size: var(--fh-text-body); }
+  }
+  .fh-deck__eyebrow {
+    flex: 1;
+    min-inline-size: 0;
+    color: var(--fh-color-text-muted);
+    font-family: var(--fh-font-mono);
+    font-size: var(--_mono);
+    font-weight: var(--fh-weight-regular);
+    letter-spacing: var(--fh-deck-tracking, var(--fh-tracking-caps));
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .fh-deck__go {
+    flex: none;
+    inline-size: var(--_arrow);
+    block-size: var(--_arrow);
+    color: var(--fh-color-text-subtle);
+    transition: translate var(--fh-duration-fast) var(--fh-ease-out), color var(--fh-duration-fast) var(--fh-ease-standard);
+  }
+  .fh-deck__card:is(:hover, :focus-within) .fh-deck__go { translate: var(--_nudge) 0; color: var(--_ink); }
+
+  /* Middle: a picture (optional), in its own etched frame; otherwise open space. */
+  .fh-deck__media {
+    grid-row: 2;
+    inline-size: 100%;
+    block-size: 100%;
+    min-block-size: 0;
+    border: var(--fh-border-thin) var(--fh-card-border-style, dashed) var(--fh-color-etch-soft);
+    border-radius: var(--fh-radius-sm);
+    /* the tone sunk toward ink behind the picture, so line art reads on it in dark and light */
+    background-color: color-mix(in oklab, var(--_c) 52%, var(--fh-color-ink));
+    object-fit: cover;
+  }
+  .fh-deck__media > :is(img, video) { inline-size: 100%; block-size: 100%; object-fit: cover; }
+
+  /* Foot: the big title and a quiet note, on a soft rule. */
+  .fh-deck__foot {
+    grid-row: 3;
+    display: grid;
+    gap: var(--fh-gap-related);
+    padding-block-start: var(--_parts);
+    border-block-start: var(--fh-border-thin) var(--fh-card-border-style, dashed) var(--fh-color-etch-soft);
+  }
+  .fh-deck__title {
+    font-family: var(--fh-font-display);
+    font-size: var(--fh-deck-title, var(--fh-text-h3));
+    font-weight: var(--fh-heading-weight, var(--fh-weight-bold));
+    line-height: var(--fh-leading-snug);
+    letter-spacing: var(--fh-heading-tracking, var(--fh-tracking-heading));
+  }
+  .fh-deck__note {
+    color: var(--fh-color-text-muted);
+    font-size: var(--fh-deck-note, var(--fh-text-small));
+    line-height: var(--fh-leading-normal);
+  }
+
+  /* —— The motion ——
+   * Card i shrinks and dims from the moment it pins until the last card lands, so the deck behind
+   * grows deeper with every card. */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .fh-deck__card:not(:last-child) {
+        animation: fh-deck-recede linear both;
+        animation-timeline: --fh-deck;
+        animation-range:
+          exit-crossing calc(var(--_i) / var(--_n) * 100%)
+          exit-crossing calc((var(--_n) - 1) / var(--_n) * 100%);
+      }
+    }
+  }
+  @keyframes fh-deck-recede {
+    to {
+      scale: calc(1 - var(--_k) * var(--_shrink));
+      filter: brightness(calc(1 - var(--_k) * var(--_dim)));
+    }
+  }
+}

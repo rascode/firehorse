@@ -1,0 +1,275 @@
+/*
+ * Firehorse — Page templates (TPL) and landing metric row (TMR)
+ * components/sections · layer fh.components · docs /components/sections/#TPL
+ */
+
+@layer fh.components {
+  /* —— Page templates ——
+   * Five fixed layouts for the content of a page, placed in the fh-main of
+   * the page shell. A template is the order and spacing of its regions;
+   * the regions hold Firehorse parts (fh-record, fh-metrics, fh-dt,
+   * fh-section-card, fh-panel-section, fh-empty). A page picks one
+   * template and fills its regions; it never sets its own layout.
+   *   <div class="fh-tpl fh-tpl--landing">
+   *     <header class="fh-tpl__header"><div class="fh-record">…</div></header>
+   *     <div class="fh-tpl__metrics"><div class="fh-metrics fh-metrics--four">…four fh-metric…</div></div>
+   *     <div class="fh-tpl__body">…fh-section-card, one per detail section…</div>
+   *   </div>
+   * Regions, in order:
+   *   landing  header · nav · metrics (exactly four tiles) · body
+   *   list     header · nav · filters (search, selects, checkbox, chips) · body (the datatable)
+   *   detail   header · nav · facts · cols (main sections + side panel)
+   *   form     header · nav · body (fields in section cards) · actions
+   *   empty    header · nav · body (one fh-empty)
+   * The nav region is optional and the same on all five: the pages of one
+   * area as sub tabs (see "Area navigation" below).
+   * Spacing between regions is one step (--fh-gap-sectioned) on every
+   * template. Everything responds to the template's own width: the metric
+   * row goes two by two under 36rem, the detail side panel drops under the
+   * main column under 60rem. Knobs: --fh-tpl-gap (between regions),
+   * --fh-tpl-form (form width, 44rem), --fh-tpl-side (side panel, 22rem). */
+  .fh-tpl {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--fh-tpl-gap, var(--fh-gap-sectioned));
+    align-content: start;
+    min-inline-size: 0;
+    container: fh-tpl / inline-size;
+
+    /* Top-layer children (a sidecar dialog, a popover) keep their own margins:
+     * the margin is what places them at the edge of the page. */
+    & > :where(:not(dialog, [popover])) { margin: 0; min-inline-size: 0; }
+  }
+
+  .fh-tpl__header,
+  .fh-tpl__nav,
+  .fh-tpl__filters,
+  .fh-tpl__body,
+  .fh-tpl__facts,
+  .fh-tpl__main,
+  .fh-tpl__side {
+    min-inline-size: 0;
+  }
+
+  .fh-tpl__body,
+  .fh-tpl__main,
+  .fh-tpl__side {
+    display: grid;
+    gap: var(--fh-tpl-gap, var(--fh-gap-sectioned));
+    align-content: start;
+  }
+
+  /* The record's status chips, in the record header under the name (at
+   * most four). Chips sit here, in collapsed sections and once per row. */
+  .fh-record__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--fh-gap-related);
+    margin: var(--fh-gap-related) 0 0;
+  }
+
+  /* —— Area navigation (fh-tpl__nav) ——
+   * Optional region directly under the header: one sub tabs nav of links,
+   * one per page of the area, the landing page first, the current page's
+   * link marked aria-current="page" (Tabs styles that as the selected tab).
+   * When an area has more than one page every page carries the same tabs in
+   * the same order; ten tabs at most, labels of one or two words. A count is
+   * one fh-badge after the label.
+   *   <div class="fh-tpl__nav">
+   *     <nav class="fh-tabs fh-tabs--sub" aria-label="Goals pages">
+   *       <a href="…" aria-current="page">Overview</a>
+   *       <a href="…">Open <span class="fh-badge">14</span></a> …
+   *     </nav>
+   *   </div>
+   * Under 36rem the tabs stay on one line and scroll sideways inside the
+   * region; the current tab is the only snap target, so the browser can
+   * bring it into view. Browsers do not always snap on first layout, so the
+   * optional tabs-nav.js centres the current tab by scrollLeft. No fade. */
+  .fh-tpl__nav {
+    overflow: hidden;
+  }
+
+  @container fh-tpl (inline-size < 36rem) {
+    .fh-tpl__nav > .fh-tabs {
+      flex-wrap: nowrap;
+      max-inline-size: 100%;
+      overscroll-behavior-x: contain;
+      scroll-padding-inline: var(--fh-inset-tile);
+      scroll-snap-type: x proximity;
+
+      & > [aria-current="page"] { scroll-snap-align: center; }
+    }
+  }
+
+  /* —— List: the filter row ——
+   * Search, select filters, a checkbox and filter chips on one row; it
+   * wraps instead of overflowing. A select (fh-select, or fh-select-wrap
+   * around one) sizes to its content between 9rem and 16rem and takes the
+   * quiet look, so it names its filter in its first option ("All owners")
+   * and no label sits above it. The search takes the space left, at least
+   * 14rem. A fh-check with its label sits in the row at its own width.
+   *   <div class="fh-tpl__filters">
+   *     <label class="fh-search">…</label>
+   *     <div class="fh-select-wrap"><select class="fh-select" aria-label="Owner">
+   *       <option value="">All owners</option>…</select></div>
+   *     <label class="fh-check"><input type="checkbox"> Mine only</label>
+   *   </div>
+   * Under 36rem of the template's width the search takes a full row and
+   * the selects sit two per row. */
+  .fh-tpl__filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--fh-gap-related) var(--fh-gap-grouped);
+
+    & > .fh-search {
+      flex: 1 1 14rem;
+      min-inline-size: 14rem;
+    }
+
+    & > .fh-check { flex: none; }
+
+    & > :is(.fh-select, .fh-select-wrap) {
+      flex: 0 1 auto;
+      inline-size: auto;
+      min-inline-size: 9rem;
+      max-inline-size: 16rem;
+    }
+
+    & > .fh-select-wrap > .fh-select { inline-size: 100%; }
+
+    & > .fh-select,
+    & > .fh-select-wrap > .fh-select {
+      border-color: transparent;
+      background-color: color-mix(in oklab, var(--fh-color-text) 3.5%, transparent);
+      /* The chosen option stays on one line at any width. */
+      white-space: nowrap;
+      text-overflow: ellipsis;
+
+      &:hover:not(:disabled, :focus) {
+        background-color: color-mix(in oklab, var(--fh-color-text) 5%, transparent);
+      }
+
+      &:focus {
+        background-color: color-mix(in oklab, var(--fh-color-text) 6%, transparent);
+        box-shadow: 0 0 0 1px color-mix(in oklab, var(--fh-color-text) 22%, transparent);
+      }
+    }
+  }
+
+  @container fh-tpl (inline-size < 36rem) {
+    .fh-tpl__filters {
+      & > .fh-search {
+        flex-basis: 100%;
+        min-inline-size: 0;
+      }
+
+      & > :is(.fh-select, .fh-select-wrap) {
+        flex: 1 1 calc(50% - var(--fh-gap-grouped) / 2);
+        min-inline-size: 0;
+        max-inline-size: none;
+      }
+    }
+  }
+
+  /* —— Detail: facts, then main and side ——
+   * Facts are the few values that identify the record, as a row of
+   * key and value pairs. */
+  .fh-tpl__facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+    gap: var(--fh-gap-grouped) var(--fh-gap-sectioned);
+    margin: 0;
+    padding-block: var(--fh-inset-tile);
+    border-block: var(--fh-border-thin) var(--fh-card-border-style, dashed) var(--fh-color-etch-soft);
+
+    & > div { display: grid; gap: var(--fh-gap-bound); min-inline-size: 0; }
+    & dt {
+      color: var(--fh-color-text-subtle);
+      font-family: var(--fh-font-mono);
+      font-size: var(--fh-text-label);
+      letter-spacing: var(--fh-tracking-wider);
+      text-transform: uppercase;
+    }
+    & dd { margin: 0; overflow-wrap: anywhere; }
+  }
+
+  .fh-tpl__cols {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--fh-tpl-gap, var(--fh-gap-sectioned));
+    align-items: start;
+    min-inline-size: 0;
+  }
+
+  @container fh-tpl (inline-size >= 60rem) {
+    .fh-tpl__cols {
+      grid-template-columns: minmax(0, 1fr) minmax(16rem, var(--fh-tpl-side, 22rem));
+    }
+  }
+
+  /* —— Form: one narrow column, actions at the foot —— */
+  .fh-tpl--form > :is(.fh-tpl__body, .fh-tpl__actions) {
+    inline-size: min(100%, var(--fh-tpl-form, 44rem));
+  }
+
+  .fh-tpl__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: end;
+    gap: var(--fh-gap-related);
+    padding-block-start: var(--fh-gap-grouped);
+    border-block-start: var(--fh-border-thin) var(--fh-card-border-style, dashed) var(--fh-color-etch-soft);
+  }
+
+  /* —— Empty: the state centred under the header —— */
+  .fh-tpl--empty > .fh-tpl__body {
+    place-content: center;
+    min-block-size: 16rem;
+  }
+
+  /* —— Landing metric row (TMR) ——
+   * Exactly four fh-metric tiles, one row. Each tile carries a label, a
+   * value, a line and a source. Two by two when the template is under
+   * 36rem wide. The tiles share their rows (fh-metrics subgrid), so the
+   * figures line up.
+   *   <div class="fh-metrics fh-metrics--four">
+   *     <article class="fh-metric" data-tone="sky">
+   *       <p class="fh-metric__label"><span class="fh-cube fh-cube--icon"><i class="fh-icon fh-icon--target"></i></span>Open goals</p>
+   *       <p class="fh-metric__value">14</p>
+   *       <p class="fh-metric__sub">3 due this week</p>
+   *       <p class="fh-metric__source">Goals</p>
+   *     </article>
+   *     …three more…
+   *   </div> */
+  .fh-metrics--four {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  @container fh-tpl (inline-size < 36rem) {
+    .fh-metrics--four {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    /* Narrow: the mark shrinks and sits above the title, so the title and its line use the full width. */
+    .fh-record {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas:
+        "eyebrow"
+        "mark"
+        "id"
+        "actions";
+      align-items: start;
+    }
+
+    .fh-record__mark { --_size: var(--fh-record-mark-narrow, 2.5rem); }
+
+    .fh-record--cover {
+      grid-template-areas:
+        "cover"
+        "mark"
+        "id"
+        "actions";
+    }
+  }
+}

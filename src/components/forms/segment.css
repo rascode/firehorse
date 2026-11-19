@@ -1,0 +1,196 @@
+/*
+ * Firehorse — Segment switch (SEG)
+ * components/forms · layer fh.components · docs /forms/#SEG
+ *
+ * SEG-1 Switch: a row of links or buttons in one etched pill, one of them current.
+ *   SEG-1.1 Switch: All / Business / Personal.
+ *     <nav class="fh-segment" aria-label="Segment">
+ *       <a href="?s=all" aria-current="true">All</a>
+ *       <a href="?s=business" data-tone="amber">Business <b>3</b></a>
+ *       <a href="?s=personal" data-tone="sky">Personal <b>4</b></a>
+ *     </nav>
+ *   SEG-1.2 Entities: chips under a switch, the same size and type as the switch, each in
+ *   its own etch. Add fh-segment--lg for larger, sentence-case chips.
+ *     <nav class="fh-segment fh-segment--entities" aria-label="Business"> <a …>Rascode</a> … </nav>
+ *
+ * SEG-2 Toggle: two states of one thing.
+ *   SEG-2.1 Rolling toggle: one solid pill that names the state you're in; the word rolls
+ *   to the other when pressed. Its script flips aria-pressed (and does the switching).
+ *     <button class="fh-segment fh-segment--roll" type="button" aria-pressed="false" aria-label="Dark mode">
+ *       <span class="fh-segment__roll" aria-hidden="true"><span>Light</span><span>Dark</span></span>
+ *     </button>
+ *   Knobs: --fh-segment-bg, --fh-segment-fg, --fh-segment-roll-width.
+ *
+ * One set of measures for the whole family, so every variant's outer pill is the same height:
+ *   --fh-segment-text          the text (the label size)
+ *   --fh-segment-pad-block     an item's padding, top and bottom (gap-bound)
+ *   --fh-segment-pad-inline    an item's padding, sides (inset-control)
+ *   --fh-segment-frame         the ring between the etch and the items, and between items (item-frame)
+ * A pill that stands alone (an entity chip, the rolling toggle) adds the frame to its padding,
+ * so it matches a switch's outer size. Add fh-segment--lg to any variant for a step up in text
+ * (the caption size; entities also go sans).
+ *
+ *   SEG-2.2 Mode toggle: a small pill of two or three buttons, the pressed one filled.
+ *   The dictation field's Text | Transcribe switch (FLD-2) is one.
+ *     <div class="fh-segment fh-segment--mode" role="group" aria-label="Input">
+ *       <button type="button" aria-pressed="true">Text</button>
+ *       <button type="button" aria-pressed="false">Transcribe</button>
+ *     </div>
+ *   .fh-dictate (the dictation field's own name for it) gets the same look.
+ *
+ *   SEG-2.3 Mode toggle, icons: the same, with an icon before each label.
+ *     <div class="fh-segment fh-segment--mode" role="group" aria-label="Input">
+ *       <button type="button" aria-pressed="true"><i class="fh-icon fh-icon--keyboard" aria-hidden="true"></i>Text</button>
+ *       <button type="button" aria-pressed="false"><i class="fh-icon fh-icon--mic" aria-hidden="true"></i>Transcribe</button>
+ *     </div>
+ */
+@layer fh.components {
+  /* The family's measures (see above). .fh-dictate is the dictation field's own name for the mode toggle. */
+  :is(.fh-segment, .fh-dictate) {
+    --_text: var(--fh-segment-text, var(--fh-text-label));
+    --_pad-b: var(--fh-segment-pad-block, var(--fh-gap-bound));
+    --_pad-i: var(--fh-segment-pad-inline, var(--fh-inset-control));
+    --_frame: var(--fh-segment-frame, var(--fh-item-frame));
+    --_etch: var(--fh-border-thin) var(--fh-card-border-style, dashed) var(--fh-color-etch);
+  }
+  .fh-segment--lg { --_text: var(--fh-segment-text, var(--fh-text-caption)); }
+
+  /* SEG-1.1 Switch, and the frame every grouped variant shares. */
+  :is(.fh-segment, .fh-dictate) {
+    display: inline-flex;
+    inline-size: fit-content;
+    max-inline-size: 100%;
+    flex-wrap: wrap;
+    gap: var(--_frame);
+    padding: var(--_frame);
+    border: var(--_etch);
+    border-radius: var(--fh-radius-pill);
+
+    &[hidden] { display: none; }
+
+    & > a, & > button {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--fh-gap-bound);
+      padding: var(--_pad-b) var(--_pad-i);
+      border: 0;
+      border-radius: var(--fh-radius-pill);
+      background: none;
+      /* Segment options are values, so they take the meta tier (Rascode 2026-11-14: uppercase only on labels). */
+      font-family: var(--fh-type-meta-family, var(--fh-font-sans));
+      font-size: var(--fh-type-meta);
+      font-weight: var(--fh-type-meta-weight);
+      line-height: var(--fh-leading-snug);
+      letter-spacing: var(--fh-type-meta-tracking);
+      text-transform: none;
+      text-decoration: none;
+      white-space: nowrap;
+      color: var(--fh-color-text-muted);
+      cursor: var(--fh-cursor-action);
+    }
+    & > :is(a, button):hover { color: var(--fh-color-text); }
+    & > :is(a, button):focus-visible { outline: var(--fh-focus-width) solid var(--fh-color-focus); outline-offset: var(--fh-focus-offset); }
+    & > :is([aria-current="true"], [aria-pressed="true"]) {
+      background-color: color-mix(in oklab, var(--fh-tone, var(--fh-color-text)) 14%, transparent);
+      color: var(--fh-color-text);
+    }
+    & b {
+      font-weight: var(--fh-weight-medium);
+      font-variant-numeric: tabular-nums;
+      color: var(--fh-color-text-muted);
+    }
+    & > :is(a, button) > :is(svg, .fh-icon) { --_icon: calc(var(--fh-leading-snug) * 1em); --fh-icon-size: var(--_icon); inline-size: var(--_icon); block-size: var(--_icon); vertical-align: 0; }
+  }
+
+  /* SEG-1.2 Entities: no outer pill; each chip carries the etch and the frame in its own
+     padding, so it is as tall as a switch. --lg: sans, sentence case, the small text size. */
+  .fh-segment--entities {
+    padding: 0;
+    border: 0;
+    & > :is(a, button) {
+      padding: calc(var(--_pad-b) + var(--_frame)) calc(var(--_pad-i) + var(--_frame));
+      border: var(--_etch);
+    }
+  }
+  .fh-segment--entities.fh-segment--lg > :is(a, button) {
+    text-transform: none;
+    letter-spacing: normal;
+    font-family: var(--fh-font-sans);
+    font-size: var(--fh-text-small);
+  }
+
+  /* SEG-2.1 Rolling toggle: the whole pill is the button, as tall as a switch (its padding is an
+     item's, plus the frame and the etch's width). Solid ink: black on light, white on dark; the
+     label is a two-line strip in a one-line window that slides up when pressed. */
+  .fh-segment--roll {
+    --_bg: var(--fh-segment-bg, var(--fh-color-text));
+    --_fg: var(--fh-segment-fg, var(--fh-color-canvas));
+
+    flex-wrap: nowrap;
+    align-items: center;
+    padding:
+      calc(var(--_pad-b) + var(--_frame) + var(--fh-border-thin))
+      calc(var(--_pad-i) + var(--_frame) + var(--fh-border-thin));
+    border: 0;
+    background-color: var(--_bg);
+    color: var(--_fg);
+    font-family: var(--fh-font-mono);
+    font-size: var(--_text);
+    font-weight: var(--fh-weight-bold);
+    line-height: var(--fh-leading-snug);
+    letter-spacing: var(--fh-tracking-wider);
+    text-transform: uppercase;
+    cursor: var(--fh-cursor-action);
+    transition:
+      scale var(--fh-duration-fast) var(--fh-ease-out),
+      background-color var(--fh-duration-base) var(--fh-ease-standard),
+      color var(--fh-duration-base) var(--fh-ease-standard);
+
+    &:hover { scale: 1.04; }
+    &:active { scale: 0.97; }
+    &:focus-visible { outline: var(--fh-focus-width) solid var(--fh-color-focus); outline-offset: 2px; }
+  }
+  .fh-segment__roll {
+    display: inline-grid;
+    justify-items: center;
+    inline-size: var(--fh-segment-roll-width, 5.6ch);
+    block-size: calc(var(--fh-leading-snug) * 1em); /* one line of the family's leading */
+    line-height: var(--fh-leading-snug);
+    overflow: clip;
+
+    & > span { transition: translate var(--fh-duration-slow) var(--fh-ease-out); }
+  }
+  .fh-segment--roll[aria-pressed="true"] .fh-segment__roll > span { translate: 0 -100%; }
+
+  /* SEG-2.2 Mode toggle (and SEG-2.3 with icons): the switch's frame and items, bold, the
+     pressed one filled with the primary. One line: when its slot is narrower than the options,
+     it scrolls inside itself the way fh-tabs does, never clipped. */
+  :is(.fh-segment--mode, .fh-dictate) {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+
+    & > button {
+      flex: none;
+      font-weight: var(--fh-weight-bold);
+      &:focus-visible { outline-offset: calc(-1 * var(--fh-focus-width)); }
+      transition:
+        background-color var(--fh-duration-base) var(--fh-ease-standard),
+        color var(--fh-duration-base) var(--fh-ease-standard);
+
+      &[aria-pressed="true"] {
+        background-color: var(--fh-color-primary);
+        color: var(--fh-color-on-primary);
+      }
+      &:disabled { opacity: 0.5; cursor: not-allowed; }
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .fh-segment--roll, .fh-segment__roll > span { transition: none; }
+    .fh-segment--roll:is(:hover, :active) { scale: none; }
+  }
+  @media (forced-colors: active) {
+    .fh-segment--roll { border: var(--fh-border-thin) solid ButtonText; }
+  }
+}

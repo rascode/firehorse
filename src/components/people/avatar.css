@@ -1,0 +1,190 @@
+/*
+ * Firehorse — Avatar (AVS)
+ * components/people · layer fh.components · docs /components/avatars/#AVS
+ */
+
+@layer fh.components {
+  /* Scale (DR2).
+   * Six steps, and every avatar in the system sits on one of them. The
+   * data display contract uses two: inline (cell, card, chip, stack,
+   * metric) and identity (a record's full row, a form's picker). */
+  /* The six steps (--fh-avatar-xs … -2xl, -inline, -identity) are tokens: src/tokens/primitives.css. */
+
+  /* —— Avatar ——
+   * Rounded plate by default (the Firehorse portrait). data-kind sets the
+   * shape from what the avatar stands for: a person is a circle; an org,
+   * an agent and a record are rounded squares. Initials fall back when
+   * there is no image, at most two letters.
+   *   <span class="fh-avatar" data-kind="person"><img src="…" alt=""></span>
+   *   <span class="fh-avatar" data-kind="org">NS</span>
+   * One set of values for every avatar: --fh-avatar-size (the plate, a DR2 step),
+   * --fh-avatar-initials (the initials' type tier), --fh-avatar-radius and --fh-avatar-ratio
+   * (the shape), --fh-avatar-plate-radius (the rounded square of a non-person kind),
+   * --fh-avatar-squircle-radius (32%), --fh-avatar-dot (0.75em, the presence dot, scaling with
+   * the initials), --fh-avatar-ring (border-heavy, the canvas gap of a ring, a halo and a stack
+   * cut-out) and --fh-avatar-tracking (mono, the uppercase initials). A stack reads
+   * --fh-avatars-overlap (0.3 of a face). Size steps set the plate and the initials' tier: the
+   * plate is what an avatar is. */
+  .fh-avatar {
+    --_size: var(--fh-avatar-size, var(--fh-avatar-md));
+    --_avt-ring: var(--fh-avatar-ring, var(--fh-border-heavy));
+
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    inline-size: var(--_size);
+    aspect-ratio: var(--fh-avatar-ratio, 1);
+    /* One hairline for every avatar; dashed is the empty add slot only. */
+    border: var(--fh-border-thin) var(--fh-card-border-style, solid) var(--fh-color-etch);
+    /* Shape comes from config tokens (see tokens/config.css) so one
+     * data-fh-avatar on <html> reshapes every avatar on the site. */
+    border-radius: var(--fh-avatar-radius, var(--fh-radius-md));
+    background-color: var(--fh-color-surface-raised);
+    color: var(--fh-color-text);
+    font-family: var(--fh-font-mono);
+    font-size: var(--fh-avatar-initials, var(--fh-type-meta));
+    font-weight: var(--fh-weight-medium);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: var(--fh-avatar-tracking, var(--fh-tracking-mono));
+    line-height: var(--fh-leading-none);
+    text-transform: uppercase;
+
+    & > img {
+      inline-size: 100%;
+      block-size: 100%;
+      border-radius: inherit;
+      object-fit: cover;
+    }
+
+    /* Presence dot: data-status="online|away|busy" */
+    &[data-status]::after {
+      content: "";
+      position: absolute;
+      inset-block-end: calc(var(--fh-border-heavy) * -1);
+      inset-inline-end: calc(var(--fh-border-heavy) * -1);
+      inline-size: var(--fh-avatar-dot, 0.75em);
+      aspect-ratio: 1;
+      border: var(--fh-border-heavy) var(--fh-card-border-style, solid) var(--fh-color-canvas);
+      border-radius: var(--fh-radius-round);
+      background-color: var(--fh-color-live);
+    }
+
+    &[data-status="away"]::after { background-color: var(--fh-color-warning); }
+    &[data-status="busy"]::after { background-color: var(--fh-color-danger); }
+  }
+
+  /* Sizes: xs and sm set their initials in the label tier, md and up in meta. */
+  .fh-avatar--xs { --fh-avatar-size: var(--fh-avatar-xs); --fh-avatar-initials: var(--fh-type-label); --fh-avatar-plate-radius: var(--fh-radius-sm); }
+  .fh-avatar--sm { --fh-avatar-size: var(--fh-avatar-sm); --fh-avatar-initials: var(--fh-type-label); }
+  .fh-avatar--md { --fh-avatar-size: var(--fh-avatar-md); --fh-avatar-initials: var(--fh-type-meta); }
+  .fh-avatar--lg { --fh-avatar-size: var(--fh-avatar-lg); --fh-avatar-initials: var(--fh-type-meta); }
+  .fh-avatar--xl { --fh-avatar-size: var(--fh-avatar-xl); --fh-avatar-initials: var(--fh-type-meta); }
+
+  /* Shape by kind. Low specificity, so a shape modifier still wins outside
+   * a value; inside .fh-value the kind wins (components/data/values.css). */
+  .fh-avatar:where([data-kind="person"]) { --fh-avatar-radius: var(--fh-avatar-person-radius, var(--fh-radius-pill)); --fh-avatar-ratio: 1; }
+  .fh-avatar:where([data-kind="org"], [data-kind="agent"], [data-kind="record"]) { --fh-avatar-radius: var(--fh-avatar-entity-radius, var(--fh-avatar-plate-radius, var(--fh-radius-md))); --fh-avatar-ratio: 1; }
+
+  /* Overlapping stack: at most three faces, then "+N" (avatar-group.css).
+   *   <div class="fh-avatars">…avatars… <span class="fh-avatar fh-avatars__more">+4</span></div>
+   * Each face after the first cuts a canvas ring (--fh-avatar-ring) out of the one before. */
+  .fh-avatars {
+    display: flex;
+    align-items: center;
+
+    & > .fh-avatar + .fh-avatar {
+      margin-inline-start: calc(var(--_size) * var(--fh-avatars-overlap, 0.3) * -1);
+    }
+
+    & > .fh-avatar + .fh-avatar:not(.fh-avatar--ring, .fh-avatar--halo) {
+      box-shadow: 0 0 0 var(--_avt-ring) var(--fh-color-canvas);
+    }
+  }
+
+  /* The empty add slot: the one dashed avatar. */
+  .fh-avatar--add {
+    padding: 0;
+    border-style: var(--fh-avatar-add-border-style, dashed);
+    background-color: transparent;
+    color: var(--fh-color-text-muted);
+    cursor: var(--fh-cursor-action);
+
+    &:hover { border-color: var(--fh-color-border-strong); color: var(--fh-color-text); }
+
+    &:focus-visible {
+      outline: var(--fh-focus-width) solid var(--fh-color-focus);
+      outline-offset: var(--fh-focus-offset);
+    }
+  }
+
+}
+
+@layer fh.components {
+  /* —— Avatar shapes, sizes, rings ——
+   * Rounded rect is the Firehorse plate; every other shape is one
+   * modifier away. */
+  .fh-avatar--2xl { --fh-avatar-size: var(--fh-avatar-2xl); --fh-avatar-initials: var(--fh-type-meta); }
+  .fh-avatar--circle { --fh-avatar-radius: var(--fh-radius-pill); --fh-avatar-ratio: 1; }
+  .fh-avatar--square { --fh-avatar-radius: var(--fh-radius-sm); --fh-avatar-ratio: 1; }
+  .fh-avatar--rounded { --fh-avatar-radius: var(--fh-radius-md); --fh-avatar-ratio: 1; }
+  /* Oval: a portrait rectangle capped with a half circle top and bottom. */
+  .fh-avatar--oval { --fh-avatar-radius: var(--fh-radius-pill); --fh-avatar-ratio: 3 / 4; }
+  .fh-avatar--squircle { --fh-avatar-radius: var(--fh-avatar-squircle-radius, 32%); --fh-avatar-ratio: 1; --fh-avatar-corner-shape: squircle; }
+
+  @supports (corner-shape: squircle) {
+    .fh-avatar {
+      corner-shape: var(--fh-avatar-corner-shape, round);
+    }
+  }
+
+  .fh-avatar[data-status="offline"]::after {
+    background-color: var(--fh-color-text-subtle);
+  }
+
+  /* Ring: a tone outline with a canvas gap. */
+  .fh-avatar--ring {
+    border: 0;
+    box-shadow:
+      0 0 0 var(--_avt-ring) var(--fh-color-canvas),
+      0 0 0 calc(var(--_avt-ring) * 2) var(--fh-tone);
+  }
+
+  /* Halo: a tone ring with no blur that breathes from one ring to two (no drop shadow). */
+  .fh-avatar--halo {
+    border: 0;
+    box-shadow: 0 0 0 var(--_avt-ring) color-mix(in oklab, var(--fh-tone) 45%, transparent);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .fh-avatar--halo {
+      animation: fh-halo var(--fh-duration-dwell) var(--fh-ease-in-out) infinite alternate;
+    }
+  }
+
+  @keyframes fh-halo {
+    to {
+      box-shadow: 0 0 0 calc(var(--_avt-ring) * 2) color-mix(in oklab, var(--fh-tone) 25%, transparent);
+    }
+  }
+
+  /* Generated: initials on a tone mesh built from the tone and its
+   * neighbours on the wheel. */
+  .fh-avatar--generated {
+    border: 0;
+    background:
+      radial-gradient(circle at 20% 15%, oklch(from var(--fh-tone) l c calc(h + 40)) 0, transparent 55%),
+      radial-gradient(circle at 85% 90%, oklch(from var(--fh-tone) calc(l - 0.12) c calc(h - 30)) 0, transparent 60%),
+      var(--fh-tone);
+    color: var(--fh-color-on-tone);
+  }
+
+  /* A record with no logo yet (data-kind org, agent or record, with its tone): its initials on the tone, the
+   * Icon cube's fill (CUB-1.5), so an organization reads in its own colour until its logo arrives. */
+  .fh-avatar:where([data-kind="org"], [data-kind="agent"], [data-kind="record"])[data-tone]:not(:has(> img)) {
+    border-color: transparent;
+    background-color: var(--fh-tone);
+    color: oklch(from var(--fh-tone) clamp(0.16, (0.64 - l) * 100, 0.99) calc(c * 0.25) h);
+  }
+
+}

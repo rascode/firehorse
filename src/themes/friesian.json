@@ -1,0 +1,21 @@
+{
+  "name": "friesian",
+  "label": "Friesian",
+  "breed": "Friesian",
+  "tagline": "Jet black, feathered, formal.",
+  "description": "An editorial monochrome. The accent is ink on light and ivory on dark.",
+  "color": {
+    "accent": {
+      "light": "#161616",
+      "dark": "#ece8df"
+    },
+    "accentHover": {
+      "light": "#000000",
+      "dark": "#ffffff"
+    },
+    "onAccent": {
+      "light": "#fafaf9",
+      "dark": "#161616"
+    }
+  }
+}

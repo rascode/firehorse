@@ -1,0 +1,130 @@
+/* The Stable — the Firehorse blog. Page styles only; every component is
+ * Firehorse (dock, eyebrow pill, breadcrumb, cubes, chips, toc, prose,
+ * choice cards, form). */
+.stable-hero { padding-block: clamp(3rem, 8cqi, 6rem) var(--fh-space-10); }
+.stable-hero .fh-display { font-size: clamp(3rem, 1.4rem + 7cqi, 6.5rem); letter-spacing: -0.05em; line-height: 0.95; }
+.stable-hero .fh-lede { max-inline-size: 38ch; }
+
+/* Lead post: media beside text, one etched shell. */
+.stable-lead {
+  display: grid; gap: 0; overflow: clip; container-type: inline-size;
+  border: var(--fh-border-thin) dashed var(--fh-color-etch); border-radius: var(--fh-radius-lg);
+  background: color-mix(in oklab, var(--fh-color-surface) 70%, transparent); color: inherit; text-decoration: none;
+  transition: border-color var(--fh-duration-base) var(--fh-ease-standard);
+}
+.stable-lead:hover { border-color: color-mix(in oklab, var(--fh-tone) 60%, transparent); }
+.stable-lead:focus-visible { outline: var(--fh-focus-width) solid var(--fh-color-focus); outline-offset: 3px; }
+.stable-lead__media { margin: 0; aspect-ratio: 5 / 2; overflow: hidden; border-block-end: var(--fh-border-thin) dashed var(--fh-color-etch); }
+.stable-lead__media img { inline-size: 100%; block-size: 100%; object-fit: cover; transition: scale 1.2s var(--fh-ease-out); }
+.stable-lead:hover .stable-lead__media img { scale: 1.02; }
+.stable-lead__text { padding: clamp(var(--fh-space-5), 4cqi, var(--fh-space-8)); }
+.stable-lead__text .fh-heading { max-inline-size: 26ch; }
+.stable-lead__text .fh-muted { max-inline-size: 62ch; margin: 0; }
+.stable-meta { display: flex; align-items: center; gap: var(--fh-space-2); margin: 0; }
+.stable-topics { margin: 0; padding: 0; list-style: none; }
+
+.stable-list { display: grid; margin: 0; padding: 0; list-style: none; }
+.stable-list a { display: grid; gap: var(--fh-space-1); padding-block: var(--fh-space-5); border-block-end: var(--fh-border-thin) dashed var(--fh-color-etch-soft); color: inherit; text-decoration: none; }
+.stable-list time { color: var(--fh-color-text-subtle); font: var(--fh-text-label) var(--fh-font-mono); letter-spacing: var(--fh-tracking-wider); text-transform: uppercase; }
+.stable-list b { font-size: var(--fh-text-h4); font-weight: var(--fh-weight-medium); }
+.stable-list span { color: var(--fh-color-text-muted); }
+.stable-empty { justify-items: start; text-align: start; }
+
+/* Post */
+/* The article spans the frame so the floating bar (and its etch and
+ * progress line) run edge to edge like the header. Its sections are
+ * frames themselves, so their content column doesn't move. */
+.stable-post { grid-column: full; }
+/* Progress follows the "% read" cube, not the whole page. */
+.stable-dock .site-dock__progress { grid-column: full; animation: none; scale: var(--stable-read, 0) 1; }
+.stable-dock .fh-eyebrow-pill a { color: inherit; text-decoration: none; }
+/* The floating bar overlays the head (no reserved row) and stays out of
+ * sight until the reader scrolls; the header keeps its CTA meanwhile. */
+.stable-dock {
+  margin-block-end: calc(-1 * var(--fh-dock-height, 0px));
+  transition: background-color var(--fh-duration-base) var(--fh-ease-standard), border-color var(--fh-duration-base) var(--fh-ease-standard), opacity var(--fh-duration-base) var(--fh-ease-standard), translate var(--fh-duration-base) var(--fh-ease-out), visibility 0s linear 0s;
+}
+:root[data-stable-top] .stable-dock { opacity: 0; translate: 0 -0.75rem; visibility: hidden; pointer-events: none; transition-delay: 0s, 0s, 0s, 0s, var(--fh-duration-base); }
+:root[data-stable-top] .fh-header__actions > .fh-button { translate: none; visibility: visible; pointer-events: auto; }
+/* The whole title shows: it wraps (balanced) instead of truncating. */
+.stable-dock .stable-dock__title { flex: 1 1 auto; min-inline-size: 0; max-inline-size: 46rem; overflow: visible; white-space: normal; text-wrap: balance; font-size: var(--fh-text-body); line-height: 1.3; }
+@container fh-frame (inline-size < 48rem) { .stable-dock .stable-dock__title { font-size: var(--fh-text-small); } }
+/* The reading column: 40rem (640px), the measure of the Claude blog. */
+:root { --stable-measure: 40rem; }
+.stable-head { display: grid; row-gap: var(--fh-space-6); padding-block: var(--fh-space-10) var(--fh-space-8); }
+/* The head (pill, title, byline, summary) starts on the same line as the
+ * article column: the measure repeats .stable-layout's tracks. */
+.stable-measure { display: grid; grid-template-columns: minmax(0, 1fr); }
+.stable-measure > * { grid-column: 1; }
+@container fh-frame (inline-size >= 64rem) {
+  .stable-measure { grid-template-columns: minmax(0, var(--stable-measure)) 15rem; justify-content: center; column-gap: var(--fh-space-12); }
+  .stable-head__top > .stable-title { grid-column: 1 / -1; }
+}
+.stable-head__top { row-gap: var(--fh-space-6); }
+.stable-head__top > .fh-eyebrow-pill { justify-self: start; }
+.stable-title { max-inline-size: 26ch; font-size: clamp(1.9rem, 1.1rem + 2.4cqi, 3rem); letter-spacing: -0.035em; line-height: 1.06; }
+/* The head sets its own tight rhythm instead of the site's section rhythm. */
+.stable-head.fh-section > * + * { margin-block-start: 0; }
+.stable-head .stable-byline-strip { margin-block-start: var(--fh-space-2); }
+.stable-deck { max-inline-size: 60ch; margin: 0; }
+/* Authorship strip: a nested frame, so its etched rules run edge to edge
+ * while the byline stays on the content column. */
+.stable-byline-strip { padding-block: var(--fh-space-5); border-block: var(--fh-border-thin) dashed var(--fh-color-etch); }
+.stable-byline { display: flex; flex-wrap: wrap; align-items: center; gap: var(--fh-space-4) var(--fh-space-6); }
+.stable-author { display: inline-flex; align-items: center; gap: var(--fh-space-3); }
+.stable-author > span:last-child { display: grid; gap: 0.1rem; }
+.stable-author b { font-weight: var(--fh-weight-medium); }
+.stable-author small { color: var(--fh-color-text-subtle); font-size: var(--fh-text-caption); }
+.stable-author__mark { display: inline-grid; place-items: center; background: color-mix(in oklab, var(--fh-tone) 18%, var(--fh-color-surface)); color: var(--fh-color-text); font: var(--fh-weight-semibold) var(--fh-text-label) var(--fh-font-mono); letter-spacing: var(--fh-tracking-wide); }
+.stable-author--lg .stable-author__mark { inline-size: 3rem; block-size: 3rem; }
+
+
+.stable-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--fh-space-8); }
+@container fh-frame (inline-size >= 64rem) {
+  .stable-layout { grid-template-columns: minmax(0, var(--stable-measure)) 15rem; justify-content: center; gap: var(--fh-space-12); }
+  .stable-prose { grid-column: 1; grid-row: 1; }
+  .stable-toc { grid-column: 2; grid-row: 1; }
+}
+@container fh-frame (inline-size < 64rem) { .stable-toc { display: none; } }
+.stable-toc { inset-block-start: calc(var(--fh-header-height) + var(--fh-dock-height) + var(--fh-space-6)); max-block-size: calc(100dvh - var(--fh-header-height) - var(--fh-dock-height) - var(--fh-space-10)); overflow: auto; }
+/* Where you are: the current section's link takes the tone, and a tone
+ * line rides on the list's etch beside it. stable.js places it. */
+.stable-toc ol { position: relative; }
+.stable-toc a[aria-current] { border-inline-start-color: transparent; color: var(--fh-color-text-muted); }
+.stable-toc a[data-reading] { color: var(--fh-tone); }
+.stable-toc__marker {
+  position: absolute; inset-inline-start: 0; inset-block-start: 0; inline-size: 2px; block-size: 0;
+  background: var(--fh-tone); opacity: 0; pointer-events: none;
+  translate: 0 var(--_y, 0);
+  transition: translate var(--fh-duration-base) var(--fh-ease-standard), block-size var(--fh-duration-base) var(--fh-ease-standard), opacity var(--fh-duration-fast) linear;
+}
+.stable-toc__marker[data-on] { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .stable-toc__marker { transition: none; } }
+.stable-prose { min-inline-size: 0; max-inline-size: var(--stable-measure); overflow-wrap: anywhere; }
+.stable-prose h2 { scroll-margin-block-start: calc(var(--fh-header-height) + var(--fh-dock-height) + var(--fh-space-6)); }
+.stable-prose ul { padding-inline-start: 1.1em; }
+.stable-prose ul li::marker { color: var(--fh-tone); }
+.stable-rule { margin-block: 2.6em 0 !important; border: 0; border-block-start: var(--fh-border-thin) dashed var(--fh-color-etch); }
+/* In short: a ruled table, no fill. Numbered square chips, then an icon. */
+.stable-tldr { border-block: var(--fh-border-thin) solid var(--fh-color-etch); }
+.stable-tldr__head { display: flex; align-items: center; justify-content: space-between; gap: var(--fh-space-4); padding-block: var(--fh-space-3); border-block-end: var(--fh-border-thin) solid var(--fh-color-etch); }
+.stable-tldr__head .fh-label { margin: 0; color: var(--fh-color-text); }
+.stable-tldr__head .stable-tldr__count { color: var(--fh-color-text-subtle); }
+.stable-prose .stable-tldr__rows { margin: 0; padding: 0; list-style: none; font-size: var(--fh-text-body); }
+.stable-tldr__rows > li { display: grid; grid-template-columns: auto auto minmax(0, 1fr); align-items: center; gap: var(--fh-space-4); padding-block: var(--fh-space-3); margin: 0; }
+.stable-tldr__rows > li + li { border-block-start: var(--fh-border-thin) dashed var(--fh-color-etch-soft); }
+.stable-tldr__n { inline-size: 2rem; min-inline-size: 2rem; aspect-ratio: 1; padding: 0; }
+.stable-tldr__icon { color: var(--fh-tone); --fh-icon-size: 1.1rem; }
+.stable-tldr__text { color: var(--fh-color-text-muted); line-height: 1.5; }
+.stable-tldr__text a { color: var(--fh-color-text); }
+.stable-figure { margin: 1.6em 0; }
+.stable-figure img { inline-size: 100%; border: var(--fh-border-thin) solid var(--fh-color-border); border-radius: var(--fh-radius-md); }
+.stable-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--fh-space-5); max-inline-size: var(--stable-measure); margin: var(--fh-space-12) auto 0; padding-block-start: var(--fh-space-6); border-block-start: var(--fh-border-thin) dashed var(--fh-color-etch); }
+@container fh-frame (inline-size >= 64rem) { .stable-foot { max-inline-size: calc(15rem + var(--stable-measure) + var(--fh-space-12)); } }
+
+.stable-subscribe .fh-split { align-items: start; }
+.stable-form { padding: clamp(var(--fh-space-5), 3cqi, var(--fh-space-7)); border: var(--fh-border-thin) dashed var(--fh-color-etch); border-radius: var(--fh-radius-lg); background: color-mix(in oklab, var(--fh-color-surface) 70%, transparent); }
+.stable-lists { margin: 0; padding: 0; border: 0; }
+.stable-lists legend { margin-block-end: var(--fh-space-2); }
+.stable-form__status:empty { display: none; }
+.stable-form__status { margin: 0; }
