@@ -7776,29 +7776,15 @@
     }
   }
 
-  .fh-field--dictate {
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: center;
-
-    & > label {
-      grid-column: 1;
-    }
-
-    & > .fh-dictate {
-      grid-column: 2;
-      justify-self: end;
-    }
-
-    & > :not(label, .fh-dictate) {
-      grid-column: 1 / -1;
-    }
-
-    &[data-listening] .fh-textarea {
-      border-color: color-mix(in oklab, var(--fh-color-danger) 55%, transparent);
-    }
+  .fh-field > .fh-dictate {
+    justify-self: end;
   }
 
-  .fh-field--dictate[data-listening] .fh-dictate__mode[data-mode="voice"]:after {
+  .fh-field[data-listening] .fh-textarea {
+    border-color: color-mix(in oklab, var(--fh-color-danger) 55%, transparent);
+  }
+
+  .fh-field[data-listening] .fh-dictate__mode[data-mode="voice"]:after {
     content: "";
     inline-size: calc(var(--fh-size-badge, 1.25rem) / 3);
     aspect-ratio: 1;
@@ -7812,8 +7798,9 @@
     gap: var(--fh-gap-bound) var(--fh-gap-grouped);
     color: var(--fh-color-text-muted);
     font-family: var(--fh-font-mono);
-    font-size: var(--fh-type-label);
+    font-size: var(--fh-size-control-caps, var(--fh-type-fine));
     letter-spacing: var(--fh-tracking-wide);
+    text-transform: uppercase;
     flex-wrap: wrap;
     margin: 0;
     display: flex;
@@ -7831,11 +7818,12 @@
     min-inline-size: 0;
     color: var(--fh-color-text-subtle);
     font-family: var(--fh-font-sans);
-    font-size: var(--fh-type-caption);
+    font-size: var(--fh-size-inline-text, var(--fh-type-caption));
     letter-spacing: normal;
+    text-transform: none;
     text-overflow: ellipsis;
     white-space: nowrap;
-    flex: 12rem;
+    flex: 1 1 0;
     font-style: italic;
     overflow: hidden;
   }
@@ -7873,7 +7861,7 @@
 
   .fh-dictate__error {
     color: var(--fh-color-danger);
-    font-size: var(--fh-type-caption);
+    font-size: var(--fh-size-inline-text, var(--fh-type-caption));
     margin: 0;
 
     &[hidden] {
@@ -7898,7 +7886,7 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .fh-dictate__wave > i, .fh-field--dictate[data-listening] .fh-dictate__mode[data-mode="voice"]:after {
+    .fh-dictate__wave > i, .fh-field[data-listening] .fh-dictate__mode[data-mode="voice"]:after {
       animation: none;
     }
 

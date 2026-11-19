@@ -25,10 +25,10 @@
     background-color: color-mix(in oklab, var(--fh-color-surface) 86%, transparent);
     backdrop-filter: blur(var(--fh-blur-chrome)) saturate(1.2);
 
-    & > .fh-field--dictate { flex: 1; min-inline-size: 0; gap: var(--fh-gap-bound); }
+    & > .fh-field { flex: 1; min-inline-size: 0; gap: var(--fh-gap-bound); }
 
     & > .fh-textarea,
-    & > .fh-field--dictate > .fh-textarea {
+    & > .fh-field > .fh-textarea {
       flex: 1;
       min-block-size: 2.75rem;
       max-block-size: 12rem;
@@ -39,7 +39,7 @@
     }
 
     & > .fh-textarea:focus-visible,
-    & > .fh-field--dictate > .fh-textarea:focus-visible { box-shadow: none; outline: none; }
+    & > .fh-field > .fh-textarea:focus-visible { box-shadow: none; outline: none; }
     &:focus-within { border-color: var(--fh-color-border-strong); }
     &:has(:focus-visible) {
       outline: var(--fh-focus-width) solid var(--fh-color-focus);
@@ -53,7 +53,7 @@
     flex-wrap: wrap;
     row-gap: var(--fh-gap-bound);
 
-    & > .fh-field--dictate { flex: 1 1 20rem; }
+    & > .fh-field { flex: 1 1 20rem; }
   }
 
   /* A details field under the title (__details): same quiet textarea, a full row. */
@@ -117,6 +117,6 @@
 
   @container fh-app (inline-size < 48rem) {
     .fh-app-composer { flex-wrap: wrap; }
-    .fh-app-composer > .fh-field--dictate { flex-basis: 100%; }
+    .fh-app-composer > .fh-field { flex-basis: 100%; }
   }
 }

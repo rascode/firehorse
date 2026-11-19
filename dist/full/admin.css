@@ -1785,13 +1785,13 @@
     backdrop-filter: blur(var(--fh-blur-chrome)) saturate(1.2);
     display: flex;
 
-    & > .fh-field--dictate {
+    & > .fh-field {
       gap: var(--fh-gap-bound);
       flex: 1;
       min-inline-size: 0;
     }
 
-    & > .fh-textarea, & > .fh-field--dictate > .fh-textarea {
+    & > .fh-textarea, & > .fh-field > .fh-textarea {
       resize: none;
       field-sizing: content;
       background-color: #0000;
@@ -1801,7 +1801,7 @@
       max-block-size: 12rem;
     }
 
-    & > .fh-textarea:focus-visible, & > .fh-field--dictate > .fh-textarea:focus-visible {
+    & > .fh-textarea:focus-visible, & > .fh-field > .fh-textarea:focus-visible {
       box-shadow: none;
       outline: none;
     }
@@ -1820,7 +1820,7 @@
     row-gap: var(--fh-gap-bound);
     flex-wrap: wrap;
 
-    & > .fh-field--dictate {
+    & > .fh-field {
       flex: 20rem;
     }
   }
@@ -1905,7 +1905,7 @@
       flex-wrap: wrap;
     }
 
-    .fh-app-composer > .fh-field--dictate {
+    .fh-app-composer > .fh-field {
       flex-basis: 100%;
     }
   }
