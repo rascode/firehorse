@@ -32,7 +32,8 @@
  * Size: data-fh-size (xs to xl) on the badge or any ancestor. The badge rail (the icon rail × 1.25: 15, 17.5,
  *   20, 22.5 and 25px) sets the height; --fh-size-badge-pad the inset; the text is the mono caps rail. A dot is
  *   a third of the rail. There are no size classes.
- * Spacing reads tokens only (scripts/lint.mjs, SPACING_STRICT).
+ * Spacing reads tokens only (scripts/lint.mjs, SPACING_STRICT). The inset and the gaps inside a badge follow its
+ *   rail (--fh-size-badge-pad), so density never changes a badge; it moves the space around it.
  *
  * Knobs: --fh-badge-height, --fh-badge-pad, --fh-badge-text, --fh-badge-dot (a dot's diameter),
  *   --fh-badge-dot-corner (the square, diamond and bar), --fh-badge-dot-bar (the bar's width),
@@ -56,7 +57,7 @@
     flex: none;
     align-items: center;
     justify-content: center;
-    gap: var(--fh-gap-bound);
+    gap: var(--_pad);
     inline-size: fit-content;
     max-inline-size: 100%;
     min-inline-size: var(--_h);
@@ -108,7 +109,7 @@
   :is(.fh-badge--key, .fh-menu kbd):has(> kbd) {
     display: inline-flex;
     align-items: center;
-    gap: var(--fh-badge-key-gap, var(--fh-gap-bound));
+    gap: var(--fh-badge-key-gap, var(--_pad));
     margin: 0;
     padding: 0;
     border: 0;

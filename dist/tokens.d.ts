@@ -356,7 +356,6 @@ export type FirehorseToken =
   | "--fh-row-pad"
   | "--fh-row-media"
   | "--fh-media-lg"
-  | "--fh-density"
   | "--fh-table-zebra"
   | "--fh-table-rule";
 

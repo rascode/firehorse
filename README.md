@@ -228,7 +228,7 @@ Direct children sit in `content` and become `fh-slot` query containers. `.fh-ble
 
 ## Themes
 
-A theme is every design decision in one file: type, color in light and dark, radius, density, and how avatars, cards, card media, buttons, chips and tables look. It replaces the old per-decision configuration attributes: pick a theme instead of seven settings.
+A theme is every design decision in one file: type, color in light and dark, radius, and how avatars, cards, card media, buttons, chips and tables look. It replaces the old per-decision configuration attributes: pick a theme instead of seven settings.
 
 ```html
 <link rel="stylesheet" href="firehorse.css">
@@ -270,7 +270,7 @@ React: `<ThemeSelect />` and `useFirehorseTheme()` in `@rascode/firehorse-react`
 {
   "name": "appaloosa",
   "label": "Appaloosa",
-  "config": { "avatar": "circle", "card": "outline", "button": "flat", "chip": "solid", "radius": "soft", "density": "compact", "table": "zebra" },
+  "config": { "avatar": "circle", "card": "outline", "button": "flat", "chip": "solid", "radius": "soft", "table": "zebra" },
   "color": {
     "neutral": { "hue": 250, "chroma": 0.012 },
     "accent": { "light": "#1d4ed8", "dark": "#60a5fa" },

@@ -423,16 +423,16 @@
   }
 
   :root, [data-fh-density] {
-    --fh-gap-bound: var(--fh-space-2);
-    --fh-gap-related: var(--fh-space-4);
-    --fh-gap-grouped: var(--fh-space-5);
-    --fh-gap-grouped-wide: var(--fh-space-6);
-    --fh-gap-sectioned: var(--fh-space-8);
-    --fh-gap-separated: var(--fh-space-11);
-    --fh-inset-tight: var(--fh-space-4);
-    --fh-inset-control: var(--fh-space-5);
-    --fh-inset-tile: var(--fh-space-6);
-    --fh-inset-card: var(--fh-space-8);
+    --fh-gap-bound: calc(var(--fh-space-1) * var(--fh-density-compress, 0) + var(--fh-space-2) * var(--fh-density-standard, 1) + var(--fh-space-3) * var(--fh-density-spacious, 0));
+    --fh-gap-related: calc(var(--fh-space-3) * var(--fh-density-compress, 0) + var(--fh-space-4) * var(--fh-density-standard, 1) + var(--fh-space-5) * var(--fh-density-spacious, 0));
+    --fh-gap-grouped: calc(var(--fh-space-4) * var(--fh-density-compress, 0) + var(--fh-space-5) * var(--fh-density-standard, 1) + var(--fh-space-6) * var(--fh-density-spacious, 0));
+    --fh-gap-grouped-wide: calc(var(--fh-space-5) * var(--fh-density-compress, 0) + var(--fh-space-6) * var(--fh-density-standard, 1) + var(--fh-space-7) * var(--fh-density-spacious, 0));
+    --fh-gap-sectioned: calc(var(--fh-space-7) * var(--fh-density-compress, 0) + var(--fh-space-8) * var(--fh-density-standard, 1) + var(--fh-space-9) * var(--fh-density-spacious, 0));
+    --fh-gap-separated: calc(var(--fh-space-10) * var(--fh-density-compress, 0) + var(--fh-space-11) * var(--fh-density-standard, 1) + var(--fh-space-12) * var(--fh-density-spacious, 0));
+    --fh-inset-tight: calc(var(--fh-space-3) * var(--fh-density-compress, 0) + var(--fh-space-4) * var(--fh-density-standard, 1) + var(--fh-space-5) * var(--fh-density-spacious, 0));
+    --fh-inset-control: calc(var(--fh-space-4) * var(--fh-density-compress, 0) + var(--fh-space-5) * var(--fh-density-standard, 1) + var(--fh-space-6) * var(--fh-density-spacious, 0));
+    --fh-inset-tile: calc(var(--fh-space-5) * var(--fh-density-compress, 0) + var(--fh-space-6) * var(--fh-density-standard, 1) + var(--fh-space-7) * var(--fh-density-spacious, 0));
+    --fh-inset-card: calc(var(--fh-space-7) * var(--fh-density-compress, 0) + var(--fh-space-8) * var(--fh-density-standard, 1) + var(--fh-space-9) * var(--fh-density-spacious, 0));
     --fh-inset-page: var(--fh-page-margin);
     --fh-item-block: var(--fh-inset-tight);
     --fh-item-inline: var(--fh-inset-control);
@@ -3269,7 +3269,7 @@
     box-sizing: border-box;
     justify-content: center;
     align-items: center;
-    gap: var(--fh-gap-bound);
+    gap: var(--_pad);
     inline-size: fit-content;
     max-inline-size: 100%;
     min-inline-size: var(--_h);
@@ -3320,7 +3320,7 @@
 
   :is(.fh-badge--key, .fh-menu kbd):has( > kbd) {
     align-items: center;
-    gap: var(--fh-badge-key-gap, var(--fh-gap-bound));
+    gap: var(--fh-badge-key-gap, var(--_pad));
     font: inherit;
     background: none;
     border: 0;
@@ -27838,31 +27838,6 @@
 
   :root {
     --fh-media-lg: 5rem;
-  }
-
-  [data-fh-density] {
-    --fh-space-2: calc(.25rem * var(--fh-density));
-    --fh-space-3: calc(.375rem * var(--fh-density));
-    --fh-space-4: calc(.5rem * var(--fh-density));
-    --fh-space-5: calc(.75rem * var(--fh-density));
-    --fh-space-6: calc(1rem * var(--fh-density));
-    --fh-space-7: calc(1.25rem * var(--fh-density));
-    --fh-space-8: calc(1.5rem * var(--fh-density));
-    --fh-space-9: calc(2rem * var(--fh-density));
-    --fh-space-10: calc(2.5rem * var(--fh-density));
-    --fh-space-11: calc(3rem * var(--fh-density));
-  }
-
-  [data-fh-density="compact"] {
-    --fh-density: .78;
-  }
-
-  [data-fh-density="comfortable"] {
-    --fh-density: 1;
-  }
-
-  [data-fh-density="spacious"] {
-    --fh-density: 1.25;
   }
 
   [data-fh-table="lined"] {

@@ -39,7 +39,6 @@
     "button": "flat",
     "chip": "dashed",
     "radius": "default",
-    "density": "comfortable",
     "table": "lined",
     "rows": "md"
   },

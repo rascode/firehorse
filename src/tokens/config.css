@@ -30,7 +30,7 @@
  *                        bars, cards and rows, a barely visible one under menus and overlays)
  *   data-fh-chip         dashed · solid · soft · underline
  *   data-fh-radius       sharp · soft · round
- *   data-fh-density      compact · comfortable · spacious
+ *   data-fh-density      compress · standard · spacious (tokens/size.css: the space between, never a part's size)
  *   data-fh-table        lined · zebra · borderless
  *   data-fh-rows         sm · md · lg · xl   (row spacing in tables and key value lists)
  *   data-fh-cursor       dot · system   (dot is the default: a white circle with an etch)
@@ -168,23 +168,6 @@
   :root {
     --fh-media-lg: 5rem;
   }
-
-  /* —— Density: rescales the spacing ramp —— */
-  [data-fh-density] {
-    --fh-space-2: calc(0.25rem * var(--fh-density));
-    --fh-space-3: calc(0.375rem * var(--fh-density));
-    --fh-space-4: calc(0.5rem * var(--fh-density));
-    --fh-space-5: calc(0.75rem * var(--fh-density));
-    --fh-space-6: calc(1rem * var(--fh-density));
-    --fh-space-7: calc(1.25rem * var(--fh-density));
-    --fh-space-8: calc(1.5rem * var(--fh-density));
-    --fh-space-9: calc(2rem * var(--fh-density));
-    --fh-space-10: calc(2.5rem * var(--fh-density));
-    --fh-space-11: calc(3rem * var(--fh-density));
-  }
-  [data-fh-density="compact"] { --fh-density: 0.78; }
-  [data-fh-density="comfortable"] { --fh-density: 1; }
-  [data-fh-density="spacious"] { --fh-density: 1.25; }
 
   /* —— Tables —— */
   [data-fh-table="lined"] { --fh-table-zebra: transparent; --fh-table-rule: var(--fh-color-rule); }

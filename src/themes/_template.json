@@ -13,7 +13,6 @@
     "shadow": "none | hint | soft | full",
     "chip": "dashed | solid | soft | underline",
     "radius": "default | sharp | soft | round",
-    "density": "compact | comfortable | spacious",
     "table": "lined | zebra | borderless",
     "type": "default | geist | inter | hanken | archivo",
     "avatarPerson": "circle | rounded | square | squircle",

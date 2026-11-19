@@ -201,21 +201,25 @@
    *   sectioned   24px   parts of a card or panel
    *   separated   48px   sections on a page
    * Insets follow the same steps. Items (menu items, options, segmented
-   * options) pad 8 by 12 with an 8px gap inside a 4px frame. Re-resolved under data-fh-density so a
-   * dense section tightens every relationship together. */
+   * options) pad 8 by 12 with an 8px gap inside a 4px frame.
+   * Density (Rascode, 2026-11-19: "the space between, not the size"): every gap and inset steps down one step of
+   * the space scale under data-fh-density="compress" and up one under "spacious" (bound 2 · 4 · 6px, related
+   * 6 · 8 · 12, grouped 8 · 12 · 16, grouped-wide 12 · 16 · 20, sectioned 20 · 24 · 32, separated 40 · 48 · 64;
+   * insets tight 6 · 8 · 12, control 8 · 12 · 16, tile 12 · 16 · 20, card 20 · 24 · 32), read from the density
+   * weights in tokens/size.css. A part's own height and padding follow its size rail only, never density. */
   :root,
   [data-fh-density] {
-    --fh-gap-bound: var(--fh-space-2);
-    --fh-gap-related: var(--fh-space-4);
-    --fh-gap-grouped: var(--fh-space-5);
-    --fh-gap-grouped-wide: var(--fh-space-6);
-    --fh-gap-sectioned: var(--fh-space-8);
-    --fh-gap-separated: var(--fh-space-11);
+    --fh-gap-bound: calc(var(--fh-space-1) * var(--fh-density-compress, 0) + var(--fh-space-2) * var(--fh-density-standard, 1) + var(--fh-space-3) * var(--fh-density-spacious, 0));
+    --fh-gap-related: calc(var(--fh-space-3) * var(--fh-density-compress, 0) + var(--fh-space-4) * var(--fh-density-standard, 1) + var(--fh-space-5) * var(--fh-density-spacious, 0));
+    --fh-gap-grouped: calc(var(--fh-space-4) * var(--fh-density-compress, 0) + var(--fh-space-5) * var(--fh-density-standard, 1) + var(--fh-space-6) * var(--fh-density-spacious, 0));
+    --fh-gap-grouped-wide: calc(var(--fh-space-5) * var(--fh-density-compress, 0) + var(--fh-space-6) * var(--fh-density-standard, 1) + var(--fh-space-7) * var(--fh-density-spacious, 0));
+    --fh-gap-sectioned: calc(var(--fh-space-7) * var(--fh-density-compress, 0) + var(--fh-space-8) * var(--fh-density-standard, 1) + var(--fh-space-9) * var(--fh-density-spacious, 0));
+    --fh-gap-separated: calc(var(--fh-space-10) * var(--fh-density-compress, 0) + var(--fh-space-11) * var(--fh-density-standard, 1) + var(--fh-space-12) * var(--fh-density-spacious, 0));
 
-    --fh-inset-tight: var(--fh-space-4);
-    --fh-inset-control: var(--fh-space-5);
-    --fh-inset-tile: var(--fh-space-6);
-    --fh-inset-card: var(--fh-space-8);
+    --fh-inset-tight: calc(var(--fh-space-3) * var(--fh-density-compress, 0) + var(--fh-space-4) * var(--fh-density-standard, 1) + var(--fh-space-5) * var(--fh-density-spacious, 0));
+    --fh-inset-control: calc(var(--fh-space-4) * var(--fh-density-compress, 0) + var(--fh-space-5) * var(--fh-density-standard, 1) + var(--fh-space-6) * var(--fh-density-spacious, 0));
+    --fh-inset-tile: calc(var(--fh-space-5) * var(--fh-density-compress, 0) + var(--fh-space-6) * var(--fh-density-standard, 1) + var(--fh-space-7) * var(--fh-density-spacious, 0));
+    --fh-inset-card: calc(var(--fh-space-7) * var(--fh-density-compress, 0) + var(--fh-space-8) * var(--fh-density-standard, 1) + var(--fh-space-9) * var(--fh-density-spacious, 0));
     --fh-inset-page: var(--fh-page-margin);
 
     /* Items: every menu item, select option, picker option and segmented

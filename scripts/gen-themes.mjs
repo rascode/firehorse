@@ -46,7 +46,6 @@ const adaptive = new Set(decls(adaptiveSupports).map(([n]) => n));
 // Config presets, parsed from config.css so a theme and an attribute can never drift.
 const presets = {};
 for (const m of configCss.matchAll(/\[data-fh-([\w-]+)="([\w-]+)"\]\s*\{([^}]*)\}/g)) (presets[m[1]] ??= {})[m[2]] = decls(m[3]);
-const densityRamp = decls(configCss.match(/\[data-fh-density\]\s*\{([^}]*)\}/)[1]);
 const CONFIG_KEYS = {
   avatar: "avatar",
   avatarPerson: "avatar-person",
@@ -58,7 +57,6 @@ const CONFIG_KEYS = {
   shadow: "shadow",
   chip: "chip",
   radius: "radius",
-  density: "density",
   table: "table",
   rows: "rows",
   type: "type",
@@ -204,7 +202,6 @@ export function compile(def, { source = "" } = {}) {
     if (value === "default") continue;
     const set = presets[attr]?.[value];
     if (!set) { errors.push(`config.${key}: "${value}" is not a preset (use ${Object.keys(presets[attr] ?? {}).join(", ")})`); continue; }
-    if (attr === "density") for (const d of densityRamp) add(...d);
     for (const d of set) add(...d);
   }
 
