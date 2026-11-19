@@ -2180,7 +2180,7 @@ Two banners on one recipe, the etched frost at one outer size: a plain line with
 
 ### AVT · Avatars
 
-Shapes, sizes and presence, rings and halos, generated avatars, kinds (shape by what the avatar stands for) and groups.
+Shapes, sizes and presence, lines, generated avatars, kinds (shape by what the avatar stands for) and groups.
 
 ```html
 <!-- AVT-1.1 · Shapes › Rounded rect -->
@@ -2197,6 +2197,15 @@ Shapes, sizes and presence, rings and halos, generated avatars, kinds (shape by 
 
 <!-- AVT-1.5 · Shapes › Square -->
 <figure><span class="fh-avatar fh-avatar--profile fh-avatar--square" data-face data-fh="AVT-1.5"><img src="img/avatars/isla.webp" alt="Isla"></span><figcaption>Square</figcaption></figure>
+
+<!-- AVT-3.1 · Lines › Etched -->
+<figure><span class="fh-avatar" data-fh-size="xl" data-face data-fh="AVT-3.1"><img src="img/avatars/isla.webp" alt="Isla"></span><figcaption>Etched</figcaption></figure>
+
+<!-- AVT-3.2 · Lines › Solid -->
+<figure><span class="fh-avatar fh-avatar--solid" data-fh-size="xl" data-face data-fh="AVT-3.2"><img src="img/avatars/mateo.webp" alt="Mateo"></span><figcaption>Solid</figcaption></figure>
+
+<!-- AVT-3.3 · Lines › No line -->
+<figure><span class="fh-avatar fh-avatar--plain" data-fh-size="xl" data-face data-fh="AVT-3.3"><img src="img/avatars/ava.webp" alt="Ava"></span><figcaption>No line</figcaption></figure>
 
 <!-- AVT-6.1 · Kinds › Kinds · light -->
 <div class="fh-stack">

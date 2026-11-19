@@ -21,7 +21,7 @@
    * --fh-avatar-initials (the initials' type tier), --fh-avatar-radius and --fh-avatar-ratio
    * (the shape), --fh-avatar-plate-radius (the rounded square of a non-person kind),
    * --fh-avatar-squircle-radius (32%), --fh-avatar-dot (0.75em, the presence dot, scaling with
-   * the initials), --fh-avatar-ring (border-heavy, the canvas gap of a ring, a halo and a stack
+   * the initials), --fh-avatar-ring (border-heavy, the canvas gap of a stack
    * cut-out) and --fh-avatar-tracking (mono, the uppercase initials). A stack reads
    * --fh-avatars-overlap (0.3 of a face). The size step sets the plate, and the corner, initials and dot follow it: the
    * plate is what an avatar is. */
@@ -37,8 +37,9 @@
     flex: none;
     inline-size: var(--_size);
     aspect-ratio: var(--fh-avatar-ratio, 1);
-    /* One hairline for every avatar; dashed is the empty add slot only. */
-    border: var(--fh-border-thin) var(--fh-card-border-style, solid) var(--fh-color-etch);
+    /* The line: a subtle etch round the plate by default (Rascode, 2026-11-19); fh-avatar--solid draws it solid and
+       fh-avatar--plain leaves it off. Tokens: --fh-avatar-line-color, --fh-avatar-line-style, --fh-avatar-line-width. */
+    border: var(--fh-avatar-line-width, var(--fh-border-thin)) var(--fh-avatar-line-style, var(--fh-card-border-style, dashed)) var(--fh-avatar-line-color, var(--fh-color-etch));
     /* Shape comes from config tokens (see tokens/config.css) so one
      * data-fh-avatar on <html> reshapes every avatar on the site. */
     border-radius: var(--fh-avatar-radius, var(--_plate));
@@ -58,6 +59,8 @@
       border-radius: inherit;
       object-fit: cover;
     }
+
+    /* The empty add slot keeps its dashed line whatever the line style. */
 
     /* Presence dot: data-status="online|away|busy" */
     &[data-status]::after {
@@ -97,7 +100,7 @@
       margin-inline-start: calc(var(--_size) * var(--fh-avatars-overlap, 0.3) * -1);
     }
 
-    & > .fh-avatar + .fh-avatar:not(.fh-avatar--ring, .fh-avatar--halo) {
+    & > .fh-avatar + .fh-avatar {
       box-shadow: 0 0 0 var(--_avt-ring) var(--fh-color-canvas);
     }
   }
@@ -126,7 +129,7 @@
 }
 
 @layer fh.components {
-  /* —— Avatar shapes, sizes, rings ——
+  /* —— Avatar shapes, lines and generated faces ——
    * Rounded rect is the Firehorse plate; every other shape is one
    * modifier away. */
   .fh-avatar--circle { --fh-avatar-radius: var(--fh-radius-pill); --fh-avatar-ratio: 1; }
@@ -136,51 +139,30 @@
   .fh-avatar--squircle { --fh-avatar-radius: var(--fh-avatar-squircle-radius, 32%); --fh-avatar-ratio: 1; --fh-avatar-corner-shape: squircle; }
 
   @supports (corner-shape: squircle) {
-    .fh-avatar {
+    .fh-avatar,
+    .fh-avatar > img {
       corner-shape: var(--fh-avatar-corner-shape, round);
     }
   }
+  /* The image's corner sits just inside the plate's line, so the photo follows the plate's curve exactly. */
+  .fh-avatar > img { border-radius: calc(var(--fh-avatar-radius, var(--_plate)) - var(--fh-avatar-line-width, var(--fh-border-thin))); }
+  .fh-avatar:is(.fh-avatar--circle, .fh-avatar--oval, [data-kind="person"]) > img { border-radius: inherit; }
 
   .fh-avatar[data-status="offline"]::after {
     background-color: var(--fh-color-text-subtle);
   }
 
-  /* Ring: a tone outline with a canvas gap. */
-  .fh-avatar--ring {
-    border: 0;
-    box-shadow:
-      0 0 0 var(--_avt-ring) var(--fh-color-canvas),
-      0 0 0 calc(var(--_avt-ring) * 2) var(--fh-tone);
-  }
-
-  /* Halo: a tone ring with no blur that breathes from one ring to two (no drop shadow). */
-  .fh-avatar--halo {
-    border: 0;
-    box-shadow: 0 0 0 var(--_avt-ring) color-mix(in oklab, var(--fh-tone) 45%, transparent);
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    .fh-avatar--halo {
-      animation: fh-halo var(--fh-duration-dwell) var(--fh-ease-in-out) infinite alternate;
-    }
-  }
-
-  @keyframes fh-halo {
-    to {
-      box-shadow: 0 0 0 calc(var(--_avt-ring) * 2) color-mix(in oklab, var(--fh-tone) 25%, transparent);
-    }
-  }
-
-  /* Generated: initials on a tone mesh built from the tone and its
-   * neighbours on the wheel. */
+  /* Generated: initials on a flat tone, their colour worked out to read on it (Rascode, 2026-11-19: flat colours,
+   * no gradients). */
   .fh-avatar--generated {
-    border: 0;
-    background:
-      radial-gradient(circle at 20% 15%, oklch(from var(--fh-tone) l c calc(h + 40)) 0, transparent 55%),
-      radial-gradient(circle at 85% 90%, oklch(from var(--fh-tone) calc(l - 0.12) c calc(h - 30)) 0, transparent 60%),
-      var(--fh-tone);
-    color: var(--fh-color-on-tone);
+    border-color: transparent;
+    background: var(--fh-tone);
+    color: oklch(from var(--fh-tone) clamp(0.16, (0.64 - l) * 100, 0.99) calc(c * 0.25) h);
   }
+
+  /* Lines: solid, or none. */
+  .fh-avatar--solid { --fh-avatar-line-style: solid; --fh-avatar-line-color: var(--fh-color-border-strong); }
+  .fh-avatar--plain { border-color: transparent; }
 
   /* A record with no logo yet (data-kind org, agent or record, with its tone): its initials on the tone, the
    * Icon cube's fill (CUB-1.5), so an organization reads in its own colour until its logo arrives. */

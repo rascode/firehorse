@@ -72,7 +72,7 @@
 | `DLG` | Dialog, menu, toast | composite | Overlays & feedback | — | [open](https://firehorse.rascode.dev/components/overlays/dialog-menu-toast/) |
 | `FBK` | Feedback | part | Overlays & feedback | 1 Feedback (1) | [open](https://firehorse.rascode.dev/components/overlays/feedback/) |
 | `EMP` | Empty state & banner | composite | Overlays & feedback | 1 Banner (2) · 2 Empty (1) | [open](https://firehorse.rascode.dev/components/overlays/empty-state-and-banner/) |
-| `AVT` | Avatars | part | Avatars | 1 Shapes (5) · 2 Sizes & presence · 3 Rings & halos · 4 Generated · 5 Groups · 6 Kinds (2) | [open](https://firehorse.rascode.dev/components/avatars/avatars/) |
+| `AVT` | Avatars | part | Avatars | 1 Shapes (5) · 2 Sizes & presence · 3 Lines (3) · 4 Generated · 5 Groups · 6 Kinds (2) | [open](https://firehorse.rascode.dev/components/avatars/avatars/) |
 | `AUT` | Sign in & sign up | composite | Forms | 1 Layouts (4) · 2 Method (1) | [open](https://firehorse.rascode.dev/forms/sign-in-and-sign-up/) |
 | `FLD` | Fields | part | Fields & choices | 1 Fields (1) · 2 Dictation (2) · 3 Quiet (1) · 4 Password reveal (1) | [open](https://firehorse.rascode.dev/forms/fields/) |
 | `SEG` | Segment switch | part | Fields & choices | 1 Switch (2) · 2 Toggle (3) | [open](https://firehorse.rascode.dev/forms/segment-switch/) |
@@ -2600,15 +2600,15 @@ Classes: `fh-banner` `fh-banner--announce` `fh-banner__tag` `fh-banner__text` `f
 
 ## AVT · Avatars
 
-Shapes, sizes and presence, rings and halos, generated avatars, kinds (shape by what the avatar stands for) and groups.
+Shapes, sizes and presence, lines, generated avatars, kinds (shape by what the avatar stands for) and groups.
 
 Layer: part.
 
-Classes: `fh-avatar` `fh-avatar--profile` `fh-avatar--circle` `fh-avatar--oval` `fh-avatar--squircle` `fh-avatar--square` `fh-stack` `fh-cluster` `fh-avatars` `fh-avatars__more` `fh-avatar--add` `fh-icon` `fh-avatar--ring` `fh-avatar--halo` `fh-avatar--generated` `fh-avatars--spread` `fh-avatars--grid` `fh-avatars--row` `fh-person` `fh-person__text`
+Classes: `fh-avatar` `fh-avatar--profile` `fh-avatar--circle` `fh-avatar--oval` `fh-avatar--squircle` `fh-avatar--square` `fh-avatar--solid` `fh-avatar--plain` `fh-stack` `fh-cluster` `fh-avatars` `fh-avatars__more` `fh-avatar--add` `fh-icon` `fh-avatar--generated` `fh-avatars--spread` `fh-avatars--grid` `fh-avatars--row` `fh-person` `fh-person__text`
 
 ### AVT-1 · Shapes
 
---rounded (default) · --circle · --oval · --squircle · --square
+rounded (default) · --circle · --oval · --squircle · --square
 
 #### AVT-1.1 · Rounded rect
 
@@ -2642,7 +2642,7 @@ Classes: `fh-avatar` `fh-avatar--profile` `fh-avatar--circle` `fh-avatar--oval` 
 
 ### AVT-2 · Sizes & presence
 
---xs 1.375 · --sm 1.75 · md 2.25 · --lg 3 · --xl 5.5 · --2xl 7rem · data-status
+data-fh-size xs 1.375 · sm 1.75 · md 2.25 · lg 3 · xl 5.5rem · --profile 7rem · data-status
 
 ```html
 <div class="fh-cluster" style="--fh-gap: var(--fh-space-4); --fh-align: flex-end">
@@ -2655,22 +2655,31 @@ Classes: `fh-avatar` `fh-avatar--profile` `fh-avatar--circle` `fh-avatar--oval` 
 </div>
 ```
 
-### AVT-3 · Rings & halos
+### AVT-3 · Lines
 
---ring · --halo · data-tone
+etched (default) · --solid · --plain
+
+#### AVT-3.1 · Etched
 
 ```html
-<div class="fh-cluster" style="--fh-gap: var(--fh-space-6)">
-  <span class="fh-avatar fh-avatar--ring" data-fh-size="xl" data-tone="sky" data-face data-fh="AVT-3"><img src="img/avatars/isla.webp" alt="Isla"></span>
-  <span class="fh-avatar fh-avatar--circle fh-avatar--ring" data-fh-size="xl" data-tone="lime" data-face data-fh="AVT-3"><img src="img/avatars/mateo.webp" alt="Mateo"></span>
-  <span class="fh-avatar fh-avatar--circle fh-avatar--halo" data-fh-size="xl" data-tone="fuchsia" data-face data-fh="AVT-3"><img src="img/avatars/ava.webp" alt="Ava"></span>
-  <span class="fh-avatar fh-avatar--halo" data-fh-size="xl" data-tone="orange" data-face data-fh="AVT-3"><img src="img/avatars/cole.webp" alt="Wes"></span>
-</div>
+<figure><span class="fh-avatar" data-fh-size="xl" data-face data-fh="AVT-3.1"><img src="img/avatars/isla.webp" alt="Isla"></span><figcaption>Etched</figcaption></figure>
+```
+
+#### AVT-3.2 · Solid
+
+```html
+<figure><span class="fh-avatar fh-avatar--solid" data-fh-size="xl" data-face data-fh="AVT-3.2"><img src="img/avatars/mateo.webp" alt="Mateo"></span><figcaption>Solid</figcaption></figure>
+```
+
+#### AVT-3.3 · No line
+
+```html
+<figure><span class="fh-avatar fh-avatar--plain" data-fh-size="xl" data-face data-fh="AVT-3.3"><img src="img/avatars/ava.webp" alt="Ava"></span><figcaption>No line</figcaption></figure>
 ```
 
 ### AVT-4 · Generated
 
-No photo? A tone mesh behind initials. Each tone walks its own neighbours on the wheel, so a team reads as a family.
+No photo? Initials on a flat tone, their colour worked out to read. Give each person their own tone.
 
 ```html
 <div class="fh-cluster" style="--fh-gap: var(--fh-space-4)" id="generated-avatars">
@@ -4333,7 +4342,7 @@ IDs retired before or since release, and what replaced them. Use the new ID.
 | `AUT-04` | `AUT-2.1` |
 | `AVG` | `AVT-4` |
 | `AVK` | `AVT-5` |
-| `AVR` | `AVT-3` |
+| `AVR` | `AVT` |
 | `AVS` | `AVT-1` |
 | `AVS-01` | `AVT-1.1` |
 | `AVS-02` | `AVT-1.2` |

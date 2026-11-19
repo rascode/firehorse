@@ -13802,7 +13802,7 @@
     --_plate: var(--fh-avatar-plate-radius, max(var(--fh-radius-sm), round(calc(var(--_size) * .2), 1px)));
     inline-size: var(--_size);
     aspect-ratio: var(--fh-avatar-ratio, 1);
-    border: var(--fh-border-thin) var(--fh-card-border-style, solid) var(--fh-color-etch);
+    border: var(--fh-avatar-line-width, var(--fh-border-thin)) var(--fh-avatar-line-style, var(--fh-card-border-style, dashed)) var(--fh-avatar-line-color, var(--fh-color-etch));
     border-radius: var(--fh-avatar-radius, var(--_plate));
     background-color: var(--fh-color-surface-raised);
     color: var(--fh-color-text);
@@ -13865,11 +13865,8 @@
     display: flex;
 
     & > .fh-avatar + .fh-avatar {
-      margin-inline-start: calc(var(--_size) * var(--fh-avatars-overlap, .3) * -1);
-    }
-
-    & > .fh-avatar + .fh-avatar:not(.fh-avatar--ring, .fh-avatar--halo) {
       box-shadow: 0 0 0 var(--_avt-ring) var(--fh-color-canvas);
+      margin-inline-start: calc(var(--_size) * var(--fh-avatars-overlap, .3) * -1);
     }
   }
 
@@ -13922,44 +13919,36 @@
   }
 
   @supports (corner-shape: squircle) {
-    .fh-avatar {
+    .fh-avatar, .fh-avatar > img {
       corner-shape: var(--fh-avatar-corner-shape, round);
     }
+  }
+
+  .fh-avatar > img {
+    border-radius: calc(var(--fh-avatar-radius, var(--_plate)) - var(--fh-avatar-line-width, var(--fh-border-thin)));
+  }
+
+  .fh-avatar:is(.fh-avatar--circle, .fh-avatar--oval, [data-kind="person"]) > img {
+    border-radius: inherit;
   }
 
   .fh-avatar[data-status="offline"]:after {
     background-color: var(--fh-color-text-subtle);
   }
 
-  .fh-avatar--ring {
-    box-shadow: 0 0 0 var(--_avt-ring) var(--fh-color-canvas),
-      0 0 0 calc(var(--_avt-ring) * 2) var(--fh-tone);
-    border: 0;
-  }
-
-  .fh-avatar--halo {
-    box-shadow: 0 0 0 var(--_avt-ring) color-mix(in oklab, var(--fh-tone) 45%, transparent);
-    border: 0;
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    .fh-avatar--halo {
-      animation: fh-halo var(--fh-duration-dwell) var(--fh-ease-in-out) infinite alternate;
-    }
-  }
-
-  @keyframes fh-halo {
-    to {
-      box-shadow: 0 0 0 calc(var(--_avt-ring) * 2) color-mix(in oklab, var(--fh-tone) 25%, transparent);
-    }
-  }
-
   .fh-avatar--generated {
-    background: radial-gradient(circle at 20% 15%, oklch(from var(--fh-tone) l c calc(h + 40)) 0, transparent 55%),
-      radial-gradient(circle at 85% 90%, oklch(from var(--fh-tone) calc(l - .12) c calc(h - 30)) 0, transparent 60%),
-      var(--fh-tone);
-    color: var(--fh-color-on-tone);
-    border: 0;
+    background: var(--fh-tone);
+    color: oklch(from var(--fh-tone) clamp(.16, (.64 - l) * 100, .99) calc(c * .25) h);
+    border-color: #0000;
+  }
+
+  .fh-avatar--solid {
+    --fh-avatar-line-style: solid;
+    --fh-avatar-line-color: var(--fh-color-border-strong);
+  }
+
+  .fh-avatar--plain {
+    border-color: #0000;
   }
 
   .fh-avatar:where([data-kind="org"], [data-kind="agent"], [data-kind="record"])[data-tone]:not(:has( > img)) {

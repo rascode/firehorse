@@ -8380,7 +8380,7 @@
       "anchor": "avatars",
       "page": "/components/avatars/",
       "url": "https://firehorse.rascode.dev/components/avatars/avatars/",
-      "summary": "Shapes, sizes and presence, rings and halos, generated avatars, kinds (shape by what the avatar stands for) and groups.",
+      "summary": "Shapes, sizes and presence, lines, generated avatars, kinds (shape by what the avatar stands for) and groups.",
       "classes": [
         "fh-avatar",
         "fh-avatar--profile",
@@ -8388,14 +8388,14 @@
         "fh-avatar--oval",
         "fh-avatar--squircle",
         "fh-avatar--square",
+        "fh-avatar--solid",
+        "fh-avatar--plain",
         "fh-stack",
         "fh-cluster",
         "fh-avatars",
         "fh-avatars__more",
         "fh-avatar--add",
         "fh-icon",
-        "fh-avatar--ring",
-        "fh-avatar--halo",
         "fh-avatar--generated",
         "fh-avatars--spread",
         "fh-avatars--grid",
@@ -8408,7 +8408,7 @@
         {
           "id": "AVT-1",
           "name": "Shapes",
-          "summary": "--rounded (default) · --circle · --oval · --squircle · --square",
+          "summary": "rounded (default) · --circle · --oval · --squircle · --square",
           "variants": [
             "AVT-1.1",
             "AVT-1.2",
@@ -8424,7 +8424,7 @@
         {
           "id": "AVT-2",
           "name": "Sizes & presence",
-          "summary": "--xs 1.375 · --sm 1.75 · md 2.25 · --lg 3 · --xl 5.5 · --2xl 7rem · data-status",
+          "summary": "data-fh-size xs 1.375 · sm 1.75 · md 2.25 · lg 3 · xl 5.5rem · --profile 7rem · data-status",
           "variants": [],
           "markup": "<div class=\"fh-cluster\" style=\"--fh-gap: var(--fh-space-4); --fh-align: flex-end\">\n  <span class=\"fh-avatar\" data-fh-size=\"xs\" data-face data-fh=\"AVT-2\"><img src=\"img/avatars/sam.webp\" alt=\"Sam\"></span>\n  <span class=\"fh-avatar\" data-fh-size=\"sm\" data-status=\"online\" data-face data-fh=\"AVT-2\"><img src=\"img/avatars/maya.webp\" alt=\"Maya\"></span>\n  <span class=\"fh-avatar\" data-status=\"away\" data-face data-fh=\"AVT-2\"><img src=\"img/avatars/cole.webp\" alt=\"Cole\"></span>\n  <span class=\"fh-avatar\" data-fh-size=\"lg\" data-status=\"busy\" data-face data-fh=\"AVT-2\"><img src=\"img/avatars/ruth.webp\" alt=\"Ruth\"></span>\n  <span class=\"fh-avatar\" data-fh-size=\"xl\" data-status=\"online\" data-face data-fh=\"AVT-2\"><img src=\"img/avatars/cole.webp\" alt=\"Wes\"></span>\n  <span class=\"fh-avatar fh-avatar--circle\" data-fh-size=\"xl\" data-status=\"offline\" data-face data-fh=\"AVT-2\"><img src=\"img/avatars/reginald.webp\" alt=\"Reginald\"></span>\n</div>",
           "markupFrom": "group",
@@ -8438,25 +8438,22 @@
         },
         {
           "id": "AVT-3",
-          "name": "Rings & halos",
-          "summary": "--ring · --halo · data-tone",
-          "variants": [],
-          "markup": "<div class=\"fh-cluster\" style=\"--fh-gap: var(--fh-space-6)\">\n  <span class=\"fh-avatar fh-avatar--ring\" data-fh-size=\"xl\" data-tone=\"sky\" data-face data-fh=\"AVT-3\"><img src=\"img/avatars/isla.webp\" alt=\"Isla\"></span>\n  <span class=\"fh-avatar fh-avatar--circle fh-avatar--ring\" data-fh-size=\"xl\" data-tone=\"lime\" data-face data-fh=\"AVT-3\"><img src=\"img/avatars/mateo.webp\" alt=\"Mateo\"></span>\n  <span class=\"fh-avatar fh-avatar--circle fh-avatar--halo\" data-fh-size=\"xl\" data-tone=\"fuchsia\" data-face data-fh=\"AVT-3\"><img src=\"img/avatars/ava.webp\" alt=\"Ava\"></span>\n  <span class=\"fh-avatar fh-avatar--halo\" data-fh-size=\"xl\" data-tone=\"orange\" data-face data-fh=\"AVT-3\"><img src=\"img/avatars/cole.webp\" alt=\"Wes\"></span>\n</div>",
-          "markupFrom": "group",
-          "classes": [
-            "fh-cluster",
-            "fh-avatar",
-            "fh-avatar--ring",
-            "fh-avatar--circle",
-            "fh-avatar--halo"
+          "name": "Lines",
+          "summary": "etched (default) · --solid · --plain",
+          "variants": [
+            "AVT-3.1",
+            "AVT-3.2",
+            "AVT-3.3"
           ],
+          "markup": "<div class=\"site-avatar-row\">\n  <figure><span class=\"fh-avatar\" data-fh-size=\"xl\" data-face data-fh=\"AVT-3.1\"><img src=\"img/avatars/isla.webp\" alt=\"Isla\"></span><figcaption>Etched</figcaption></figure>\n  <figure><span class=\"fh-avatar fh-avatar--solid\" data-fh-size=\"xl\" data-face data-fh=\"AVT-3.2\"><img src=\"img/avatars/mateo.webp\" alt=\"Mateo\"></span><figcaption>Solid</figcaption></figure>\n  <figure><span class=\"fh-avatar fh-avatar--plain\" data-fh-size=\"xl\" data-face data-fh=\"AVT-3.3\"><img src=\"img/avatars/ava.webp\" alt=\"Ava\"></span><figcaption>No line</figcaption></figure>\n</div>",
+          "markupFrom": "group",
           "anchor": "avatars",
           "demo": true
         },
         {
           "id": "AVT-4",
           "name": "Generated",
-          "summary": "No photo? A tone mesh behind initials. Each tone walks its own neighbours on the wheel, so a team reads as a family.",
+          "summary": "No photo? Initials on a flat tone, their colour worked out to read. Give each person their own tone.",
           "variants": [],
           "markup": "<div class=\"fh-cluster\" style=\"--fh-gap: var(--fh-space-4)\" id=\"generated-avatars\">\n  <span class=\"fh-avatar fh-avatar--generated\" data-fh-size=\"xl\" data-tone=\"sky\" role=\"img\" aria-label=\"Ada Lovelace\" data-fh=\"AVT-4\">AL</span>\n  <span class=\"fh-avatar fh-avatar--generated fh-avatar--circle\" data-fh-size=\"xl\" data-tone=\"teal\" role=\"img\" aria-label=\"Grace Hopper\" data-fh=\"AVT-4\">GH</span>\n  <span class=\"fh-avatar fh-avatar--generated fh-avatar--oval\" data-fh-size=\"xl\" data-tone=\"lime\" role=\"img\" aria-label=\"Alan Turing\" data-fh=\"AVT-4\">AT</span>\n  <span class=\"fh-avatar fh-avatar--generated fh-avatar--squircle\" data-fh-size=\"xl\" data-tone=\"amber\" role=\"img\" aria-label=\"Katherine Johnson\" data-fh=\"AVT-4\">KJ</span>\n  <span class=\"fh-avatar fh-avatar--generated\" data-fh-size=\"xl\" data-tone=\"orange\" role=\"img\" aria-label=\"Dennis Ritchie\" data-fh=\"AVT-4\">DR</span>\n  <span class=\"fh-avatar fh-avatar--generated fh-avatar--circle\" data-fh-size=\"xl\" data-tone=\"rose\" role=\"img\" aria-label=\"Margaret Hamilton\" data-fh=\"AVT-4\">MH</span>\n  <span class=\"fh-avatar fh-avatar--generated\" data-fh-size=\"xl\" data-tone=\"fuchsia\" role=\"img\" aria-label=\"Linus Torvalds\" data-fh=\"AVT-4\">LT</span>\n  <span class=\"fh-avatar fh-avatar--generated fh-avatar--squircle\" data-fh-size=\"xl\" data-tone=\"violet\" role=\"img\" aria-label=\"Radia Perlman\" data-fh=\"AVT-4\">RP</span>\n</div>",
           "markupFrom": "group",
@@ -8571,6 +8568,41 @@
           ],
           "config": {},
           "markup": "<figure><span class=\"fh-avatar fh-avatar--profile fh-avatar--square\" data-face data-fh=\"AVT-1.5\"><img src=\"img/avatars/isla.webp\" alt=\"Isla\"></span><figcaption>Square</figcaption></figure>",
+          "tier": "free"
+        },
+        {
+          "id": "AVT-3.1",
+          "group": "AVT-3",
+          "name": "Etched",
+          "classes": [
+            "fh-avatar"
+          ],
+          "config": {},
+          "markup": "<figure><span class=\"fh-avatar\" data-fh-size=\"xl\" data-face data-fh=\"AVT-3.1\"><img src=\"img/avatars/isla.webp\" alt=\"Isla\"></span><figcaption>Etched</figcaption></figure>",
+          "tier": "free"
+        },
+        {
+          "id": "AVT-3.2",
+          "group": "AVT-3",
+          "name": "Solid",
+          "classes": [
+            "fh-avatar",
+            "fh-avatar--solid"
+          ],
+          "config": {},
+          "markup": "<figure><span class=\"fh-avatar fh-avatar--solid\" data-fh-size=\"xl\" data-face data-fh=\"AVT-3.2\"><img src=\"img/avatars/mateo.webp\" alt=\"Mateo\"></span><figcaption>Solid</figcaption></figure>",
+          "tier": "free"
+        },
+        {
+          "id": "AVT-3.3",
+          "group": "AVT-3",
+          "name": "No line",
+          "classes": [
+            "fh-avatar",
+            "fh-avatar--plain"
+          ],
+          "config": {},
+          "markup": "<figure><span class=\"fh-avatar fh-avatar--plain\" data-fh-size=\"xl\" data-face data-fh=\"AVT-3.3\"><img src=\"img/avatars/ava.webp\" alt=\"Ava\"></span><figcaption>No line</figcaption></figure>",
           "tier": "free"
         },
         {
@@ -13767,7 +13799,7 @@
     "AUT-04": "AUT-2.1",
     "AVG": "AVT-4",
     "AVK": "AVT-5",
-    "AVR": "AVT-3",
+    "AVR": "AVT",
     "AVS": "AVT-1",
     "AVS-01": "AVT-1.1",
     "AVS-02": "AVT-1.2",
