@@ -7702,6 +7702,19 @@
     border-block-end: 0;
   }
 
+  .fh-sidecar__body :is(.fh-record-table--read, .fh-record-table--review, .fh-record-table--stacked, .fh-kv--single) {
+    margin-inline: calc(-1 * var(--fh-record-table-bleed, var(--fh-inset-card)));
+
+    & > div {
+      padding-inline: var(--fh-record-table-bleed, var(--fh-inset-card));
+    }
+  }
+
+  .fh-sidecar .fh-colmenu__menu {
+    --fh-menu-display-columns: 2;
+    --fh-menu-display-width: 26rem;
+  }
+
   :is(.fh-record-table--mixed, .fh-kv) > :is(.fh-record-table__full, .fh-kv__full) {
     grid-column: 1 / -1;
   }

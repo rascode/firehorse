@@ -18,6 +18,9 @@
  * The column display menu sits on each row's label (Read, Mixed, Review, Stacked): any viewer re-displays that
  * field with the variants the grid allows in the record context. Saved per viewer under fh:presentation:<id>, or
  * handed in by the app (presentation: { initial, store: false, choose: false }); fh:presentation-change fires.
+ * presentation.shareWith names a table (its id): that table's picks seed this record's, so a value shown one way in
+ * the table shows the same way in its sidecar unless the viewer changes it here (the Firehorse data tables relay,
+ * Rascode 2026-11-18). The table surface also hands its picks over in fh:row-open { choice }.
  * Review's Edit fires fh:record-edit { key }.
  */
 import { renderValue, resolveValue, describeField, isEmpty } from "./values.js";
@@ -94,7 +97,8 @@ export class RecordTable {
     this.choose = pres.choose !== false;
     this.id = config.id ?? (el.id || null);
     this.store = presentationStore(this.id ?? "record", { store: pres.store !== false && Boolean(this.id ?? true) });
-    this.choice = { ...(pres.initial ?? {}), ...this.store.load() };
+    const shared = pres.shareWith ? presentationStore(pres.shareWith).load() : {};
+    this.choice = { ...shared, ...(pres.initial ?? {}), ...this.store.load() };
     if (!this.fields.length) return;
     this.render();
     if (this.cfg.variant !== "fields") {
