@@ -799,7 +799,7 @@ export class TableSurface {
   optionsMenu() {
     const o = this.state.options, level = this.state.level;
     const word = o.frost < 15 ? "Clear" : o.frost < 70 ? "Frost" : o.frost < 100 ? "Frost, heavy" : "Solid";
-    const frost = `<div class="fh-menu__item" role="group" aria-label="Background"><span class="fh-menu__line"><input type="range" min="0" max="100" step="5" value="${o.frost}" aria-label="Background frost" data-opt="frost"></span><span class="fh-menu__name">Background</span><small class="fh-menu__note">${word} · ${o.frost}% · default ${LEVEL_DEFAULTS[level].frost}%</small></div>`;
+    const frost = `<div class="fh-menu__item" role="group" aria-label="Background"><span class="fh-menu__line"><input class="fh-range" type="range" min="0" max="100" step="5" value="${o.frost}" aria-label="Background frost" data-opt="frost"></span><span class="fh-menu__name">Background</span><small class="fh-menu__note">${word} · ${o.frost}% · default ${LEVEL_DEFAULTS[level].frost}%</small></div>`;
     const choices = this.fields.filter((f) => isChoice(f) || isSingleEntity(f));
     const tile = (name) => {
       if (!name.startsWith("@")) return this.segTile(name);

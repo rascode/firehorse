@@ -340,8 +340,8 @@
     cursor: var(--fh-cursor-action);
     transition: border-color var(--fh-duration-fast) var(--fh-ease-standard), background-color var(--fh-duration-fast) var(--fh-ease-standard);
 
-    & > .fh-icon { color: var(--fh-color-accent); }
-    &:is(:hover, :focus-visible) { border-color: var(--fh-color-accent); background-color: color-mix(in oklab, var(--fh-color-accent) 8%, transparent); }
+    & > .fh-icon { color: var(--fh-color-text-subtle); }
+    &:is(:hover, :focus-visible) { border-color: var(--fh-color-text-subtle); background-color: color-mix(in oklab, var(--fh-color-text) 6%, transparent); }
     &:focus-visible { outline: var(--fh-focus-width) solid var(--fh-color-focus); outline-offset: 2px; }
   }
 
@@ -361,7 +361,7 @@
     & > summary::-webkit-details-marker { display: none; }
     & > summary:is(:hover, :focus-visible) { background-color: color-mix(in oklab, var(--fh-color-text) 5%, transparent); }
     & > summary:focus-visible { outline: var(--fh-focus-width) solid var(--fh-color-focus); outline-offset: -2px; }
-    & > summary > .fh-icon { color: var(--fh-color-accent); transition: rotate var(--fh-duration-fast) var(--fh-ease-standard); }
+    & > summary > .fh-icon { color: var(--fh-color-text-subtle); transition: rotate var(--fh-duration-fast) var(--fh-ease-standard); }
     &[open] > summary > .fh-icon { rotate: 180deg; }
     & > :not(summary) { display: grid; gap: var(--_gap); padding: 0 var(--_pad-i) var(--_pad-i); }
   }
@@ -491,7 +491,7 @@
    * The wide Rich menu for picking how a value is shown: every table's column display menu (DTB, TBL,
    * the record table) and any "show as" pick. A head with the field name and "Display as", the choices as
    * rows in one column (a lead icon, the name, a quiet note, then a preview or a control, the picked row
-   * checked in the accent), then one rail of actions along the bottom with short etched separators.
+   * checked in the text colour), then one rail of actions along the bottom with short etched separators.
    * About 30rem wide, never wider than the window. It sits on a
    * solid ground, so the rows under it never show through.
    *   <div popover class="fh-menu fh-menu--rich fh-menu--display" role="menu" aria-label="Stage, display">
@@ -537,7 +537,7 @@
     /* The choices: one row each, in a single column (Rascode, 2026-11-19: "a horizontal row selector,
        not a grid of cards"). Left to right: the lead (an icon or icon tile), the name, a quiet note, the
        trail (a preview of the value, or a control such as a segment switch, a select or a slider), then the
-       check. A soft etch runs between rows; the picked row's name is at full ink with the check in the accent. */
+       check. A soft etch runs between rows; the picked row's name is bold with the check in the text colour (or the row's tone). */
     & > .fh-menu__grid {
       display: grid;
       grid-template-columns: [lead] auto [name] minmax(0, 1fr) [note] auto [trail] auto [check] auto;
@@ -576,7 +576,7 @@
         grid-column: check;
         inline-size: var(--_icon);
         aspect-ratio: 1;
-        background-color: var(--fh-color-accent);
+        background-color: var(--fh-tone, currentColor);
         mask: var(--fh-icon-check) center / contain no-repeat;
         opacity: 0;
       }
@@ -589,9 +589,31 @@
       /* A line is the lead when it holds an icon alone, the trail when it holds a preview or a control. */
       & > .fh-menu__line { grid-column: trail; grid-row: 1; justify-self: end; min-block-size: 0; max-inline-size: 18rem; }
       & > .fh-menu__line:has(> :is(.fh-icon, .fh-icon-tile):only-child) { grid-column: lead; justify-self: start; color: var(--fh-color-text-subtle); }
-      & > .fh-menu__line > input[type="range"] { inline-size: 10rem; accent-color: var(--fh-color-accent); }
+      & > .fh-menu__line > .fh-range { inline-size: 10rem; }
       & > .fh-menu__line > .fh-select-wrap { inline-size: 11rem; }
-      &[aria-checked="true"] > .fh-menu__line:has(> .fh-icon:only-child) { color: var(--fh-color-accent); }
+
+      /* A setting (role="group": a control, not a pick) is a Label and value row, the same as a record's rows
+         in a sidecar or a record table (TBL-3.1): the name as the mono caps label in its own column, the control
+         just after it, flush left, then the note, quiet. One look for a label and its value, whatever holds it. */
+      &[role="group"] {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: var(--fh-gap-bound) var(--fh-gap-grouped-wide);
+        & > .fh-menu__name {
+          flex: 0 0 var(--fh-record-table-label, 8rem);
+          order: 0;
+          color: var(--fh-color-text-muted);
+          font-family: var(--fh-font-mono);
+          font-size: var(--fh-text-label);
+          font-weight: var(--fh-weight-regular);
+          letter-spacing: var(--fh-tracking-wider);
+          text-transform: uppercase;
+        }
+        & > .fh-menu__line { order: 1; justify-self: auto; max-inline-size: none; }
+        & > .fh-menu__note { order: 2; justify-self: auto; }
+      }
+      &[aria-checked="true"] > .fh-menu__line:has(> .fh-icon:only-child) { color: var(--fh-color-text); }
       & .fh-icon-tile { --fh-icon-tile: calc(var(--_row) - 2 * var(--_item-b) - 0.25rem); }
     }
 
