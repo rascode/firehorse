@@ -2016,7 +2016,7 @@ Every menu is rows on the size scale's control rail, one anatomy left to right: 
             <div class="fh-menu fh-menu--context" role="menu" aria-label="Sample context menu (static)" style="position: static; display: block; margin: 0; opacity: 1; translate: none; max-inline-size: 16rem" data-fh="DRP-3.1">
               <p class="fh-menu__label" data-fh-slot="label">File</p>
               <button type="button" role="menuitem"><i class="fh-icon fh-icon--pencil" aria-hidden="true"></i>Rename<kbd>F2</kbd></button>
-              <button type="button" role="menuitem"><i class="fh-icon fh-icon--copy" aria-hidden="true"></i>Duplicate<kbd>D</kbd></button>
+              <button type="button" role="menuitem"><i class="fh-icon fh-icon--copy" aria-hidden="true"></i>Duplicate<kbd><kbd>CMD</kbd><kbd>D</kbd></kbd></button>
               <button type="button" role="menuitem"><i class="fh-icon fh-icon--share-2" aria-hidden="true"></i>Share<span class="fh-menu__note">3 people</span></button>
               <button type="button" role="menuitem" aria-disabled="true"><i class="fh-icon fh-icon--download" aria-hidden="true"></i>Download<span class="fh-menu__note">Offline</span></button>
               <div class="fh-menu__sub">
@@ -2036,7 +2036,7 @@ Every menu is rows on the size scale's control rail, one anatomy left to right: 
             <div id="drp-context-live" popover class="fh-menu fh-menu--context" role="menu" aria-label="Q3 report" data-fh="DRP-3.1">
               <p class="fh-menu__label" data-fh-slot="label">File</p>
               <button type="button" role="menuitem"><i class="fh-icon fh-icon--pencil" aria-hidden="true"></i>Rename<kbd>F2</kbd></button>
-              <button type="button" role="menuitem"><i class="fh-icon fh-icon--copy" aria-hidden="true"></i>Duplicate<kbd>D</kbd></button>
+              <button type="button" role="menuitem"><i class="fh-icon fh-icon--copy" aria-hidden="true"></i>Duplicate<kbd><kbd>CMD</kbd><kbd>D</kbd></kbd></button>
               <button type="button" role="menuitem"><i class="fh-icon fh-icon--share-2" aria-hidden="true"></i>Share<span class="fh-menu__note">3 people</span></button>
               <button type="button" role="menuitem" aria-disabled="true"><i class="fh-icon fh-icon--download" aria-hidden="true"></i>Download<span class="fh-menu__note">Offline</span></button>
               <div class="fh-menu__sub">

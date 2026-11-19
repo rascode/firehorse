@@ -201,8 +201,9 @@
 
 @layer fh.components {
   /* —— Menu extras: labels, icons, shortcuts, checks, danger —— */
-  /* The mono caps lines: quiet for labels and shortcuts, bold and full ink for the head's title. */
-  :is(.fh-menu__label, .fh-menu__title, .fh-menu__kbd, .fh-menu > :is(a, button, [role^="menuitem"]) > kbd) {
+  /* The mono caps lines: quiet for labels, bold and full ink for the head's title. A shortcut is the Kbd part
+     (content/kbd.css): a box per key. */
+  :is(.fh-menu__label, .fh-menu__title) {
     margin: 0;
     color: var(--fh-color-text-subtle);
     font-family: var(--fh-font-mono);
@@ -215,8 +216,7 @@
   .fh-menu__label { padding: var(--_pad-b) calc(var(--_pad-i) - var(--_frame)) var(--_gap); }
   .fh-menu__head .fh-menu__title { color: var(--fh-color-text); font-weight: var(--_strong); }
   :is(.fh-menu, .fh-menu__sub) > :is(a, button, [role^="menuitem"]) > .fh-icon { --fh-icon-size: var(--_icon); color: var(--fh-color-text-subtle); }
-  .fh-menu > :is(a, button, [role^="menuitem"]) > kbd,
-  .fh-menu__kbd { margin-inline-start: auto; }
+  :is(.fh-menu, .fh-menu__sub) > :is(a, button, [role^="menuitem"]) > kbd { margin-inline-start: auto; }
   /* The note: a quiet word or two at the end of the row (a count, a state, where it goes). */
   :is(.fh-menu, .fh-menu__sub) > :is(a, button, [role^="menuitem"]) > .fh-menu__note {
     margin-inline-start: auto;

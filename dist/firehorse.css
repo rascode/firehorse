@@ -4178,7 +4178,7 @@
     }
   }
 
-  :is(.fh-menu__label, .fh-menu__title, .fh-menu__kbd, .fh-menu > :is(a, button, [role^="menuitem"]) > kbd) {
+  :is(.fh-menu__label, .fh-menu__title) {
     color: var(--fh-color-text-subtle);
     font-family: var(--fh-font-mono);
     font-size: var(--_label);
@@ -4203,7 +4203,7 @@
     color: var(--fh-color-text-subtle);
   }
 
-  .fh-menu > :is(a, button, [role^="menuitem"]) > kbd, .fh-menu__kbd {
+  :is(.fh-menu, .fh-menu__sub) > :is(a, button, [role^="menuitem"]) > kbd {
     margin-inline-start: auto;
   }
 
@@ -14317,19 +14317,43 @@
     }
   }
 
-  .fh-kbd {
-    min-inline-size: 1.5em;
-    padding: var(--fh-kbd-pad-block, .05rem) var(--fh-gap-bound);
-    border: var(--fh-border-thin) var(--fh-card-border-style, solid) var(--fh-color-border-strong);
-    border-block-end-width: var(--fh-border-heavy);
+  :is(.fh-kbd, .fh-menu kbd, .fh-kbd kbd):not(:has( > kbd)) {
+    --_h: var(--fh-kbd-size, calc(var(--fh-size-icon, 1rem) * 1.25));
+    box-sizing: border-box;
+    min-inline-size: var(--_h);
+    block-size: var(--_h);
+    padding: 0 calc(var(--_h) * .25);
+    border: var(--fh-border-thin) var(--fh-card-border-style, dashed) var(--fh-color-etch);
     border-radius: var(--fh-radius-sm);
-    background-color: var(--fh-color-surface-raised);
-    color: var(--fh-color-text);
+    color: var(--fh-color-text-muted);
     font-family: var(--fh-font-mono);
-    font-size: var(--fh-kbd-size, .72em);
-    text-align: center;
-    line-height: 1.5;
-    display: inline-block;
+    font-size: var(--fh-kbd-text, calc(var(--_h) * .55));
+    font-weight: var(--fh-weight-medium);
+    letter-spacing: var(--fh-tracking-wide);
+    text-transform: uppercase;
+    white-space: nowrap;
+    background: none;
+    place-items: center;
+    margin: 0;
+    line-height: 1;
+    display: inline-grid;
+  }
+
+  :is(.fh-kbd, .fh-menu kbd):has( > kbd) {
+    align-items: center;
+    gap: var(--fh-kbd-gap, 3px);
+    font: inherit;
+    background: none;
+    border: 0;
+    margin: 0;
+    padding: 0;
+    display: inline-flex;
+  }
+
+  @media (forced-colors: active) {
+    :is(.fh-kbd, .fh-menu kbd, .fh-kbd kbd):not(:has( > kbd)) {
+      border-color: buttontext;
+    }
   }
 
   .fh-divider {
