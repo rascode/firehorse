@@ -3265,7 +3265,7 @@
     --_hue: var(--fh-tone-fill, var(--fh-tone, var(--fh-color-text)));
   }
 
-  :is(.fh-badge--label, .fh-badge--count, .fh-badge--key, .fh-badge--key kbd, .fh-menu kbd):not(:has( > kbd)) {
+  :where(.fh-badge--label, .fh-badge--count, .fh-badge--key, .fh-badge--key kbd, .fh-menu kbd):not(:has( > kbd)) {
     box-sizing: border-box;
     justify-content: center;
     align-items: center;

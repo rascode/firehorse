@@ -49,8 +49,8 @@
     --_hue: var(--fh-tone-fill, var(--fh-tone, var(--fh-color-text)));
   }
 
-  /* The box every text badge shares: label, count and key. */
-  :is(.fh-badge--label, .fh-badge--count, .fh-badge--key, .fh-badge--key kbd, .fh-menu kbd):not(:has(> kbd)) {
+  /* The box every text badge shares: label, count and key. :where() keeps it under each variant's own rule. */
+  :where(.fh-badge--label, .fh-badge--count, .fh-badge--key, .fh-badge--key kbd, .fh-menu kbd):not(:has(> kbd)) {
     box-sizing: border-box;
     display: inline-flex;
     flex: none;
