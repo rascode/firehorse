@@ -16,6 +16,7 @@
 @import "./tokens/semantic.css";
 @import "./tokens/adaptive.css";
 @import "./tokens/config.css";
+@import "./tokens/size.css";
 
 /* base */
 @import "./base/reset.css";
