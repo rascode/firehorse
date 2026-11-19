@@ -12,7 +12,8 @@
  *
  * The end slot: whatever comes straight after the label sits at the end of the label's line. An <output> or
  * .fh-field__value (a live value: the range's number, the progress percentage), a Segment switch (Dictation's Text |
- * Transcribe) or .fh-field__end (anything else). Everything after it takes the full width.
+ * Transcribe) or .fh-field__end (anything else); when the line is too narrow for both, it drops under the label.
+ * Everything after it takes the full width.
  *
  * Size: one data-fh-size on the field sets every part inside it (the control on the control rail, the label and the
  * value on the caps rail, the hint and error on the inline text rail, the Required chip on the badge rail). The field
@@ -31,24 +32,23 @@
 
 @layer fh.components {
   .fh-field {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
+    display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: var(--fh-gap-bound) var(--fh-gap-related);
     min-inline-size: 0;
 
     & > * {
-      grid-column: 1 / -1;
+      flex: 1 1 100%;
       min-inline-size: 0;
     }
 
     & > :is(label, .fh-field__label, legend) {
-      grid-column: 1;
+      flex: 1 0 auto;
       display: inline-flex;
       align-items: center;
       flex-wrap: wrap;
       gap: var(--fh-gap-related);
-      justify-self: start;
       padding: 0;
       font-family: var(--fh-type-label-family, var(--fh-font-mono));
       font-size: var(--fh-size-control-caps, var(--fh-type-fine));
@@ -59,13 +59,14 @@
       color: var(--fh-color-text-muted);
     }
 
-    /* The end slot. */
+    /* The end slot: on the label's line, at its end; when the line is full it drops under the label. */
     & > :is(label, .fh-field__label, legend) + :is(output, .fh-field__value, .fh-field__end, .fh-segment) {
-      grid-column: 2;
-      justify-self: end;
+      flex: 0 1 auto;
+      margin-inline-start: auto;
     }
     & > :is(label, .fh-field__label, legend) + :is(output, .fh-field__value) {
-      margin: 0;
+      margin-block: 0;
+      margin-inline-end: 0;
       padding: 0;
       border: 0;
       background: none;
@@ -141,6 +142,7 @@
 
   /* Beside: the label in the label and value row's column. */
   .fh-field--beside {
+    display: grid;
     grid-template-columns: var(--fh-field-label-width, var(--fh-record-table-label, 11rem)) minmax(0, 1fr) auto;
     align-items: start;
 

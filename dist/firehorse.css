@@ -5667,12 +5667,12 @@
   .fh-field {
     align-items: center;
     gap: var(--fh-gap-bound) var(--fh-gap-related);
-    grid-template-columns: minmax(0, 1fr) auto;
+    flex-wrap: wrap;
     min-inline-size: 0;
-    display: grid;
+    display: flex;
 
     & > * {
-      grid-column: 1 / -1;
+      flex: 100%;
       min-inline-size: 0;
     }
 
@@ -5687,15 +5687,14 @@
       text-transform: var(--fh-type-label-case);
       color: var(--fh-color-text-muted);
       flex-wrap: wrap;
-      grid-column: 1;
-      justify-self: start;
+      flex: 1 0 auto;
       padding: 0;
       display: inline-flex;
     }
 
     & > :is(label, .fh-field__label, legend) + :is(output, .fh-field__value, .fh-field__end, .fh-segment) {
-      grid-column: 2;
-      justify-self: end;
+      flex: 0 auto;
+      margin-inline-start: auto;
     }
 
     & > :is(label, .fh-field__label, legend) + :is(output, .fh-field__value) {
@@ -5708,7 +5707,8 @@
       color: var(--fh-color-text);
       background: none;
       border: 0;
-      margin: 0;
+      margin-block: 0;
+      margin-inline-end: 0;
       padding: 0;
     }
 
@@ -5773,6 +5773,7 @@
   .fh-field--beside {
     grid-template-columns: var(--fh-field-label-width, var(--fh-record-table-label, 11rem)) minmax(0, 1fr) auto;
     align-items: start;
+    display: grid;
 
     & > * {
       grid-column: 2 / -1;
@@ -7641,7 +7642,8 @@
   }
 
   .fh-field > .fh-dictate {
-    justify-self: end;
+    flex: 0 auto;
+    margin-inline-start: auto;
   }
 
   .fh-field[data-listening] .fh-textarea {

@@ -31,7 +31,8 @@
    *     <p class="fh-dictate__error" role="alert" hidden></p>
    *   </div> */
   .fh-field > .fh-dictate {
-    justify-self: end;
+    flex: 0 1 auto;
+    margin-inline-start: auto;
   }
 
   .fh-field[data-listening] .fh-textarea {
