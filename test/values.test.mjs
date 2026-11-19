@@ -244,7 +244,10 @@ t("every variant is a Values part: its ID is in the Index, with the same name, i
   // Shared variants (`of`) are the same part as their home shape's, so they are left out of the count.
   const ids = Object.values(rules.variants).flatMap((f) => Object.values(f.variants).filter((v) => !v.of).map((v) => v.id));
   assert.equal(new Set(ids).size, ids.length, "variant IDs are unique");
-  assert.deepEqual(val.variants.map((v) => v.id), ids, "the Index has one part per variant, in display-rules.json order");
+  // The Index lists a group in ID order; a shape that grows inside a shared group (text's title variants, VAL-11.17
+  // on, after code's VAL-11.16) keeps its issued IDs, so the comparison is by ID order, not file order.
+  const byNumber = (a, b) => a.localeCompare(b, "en", { numeric: true });
+  assert.deepEqual(val.variants.map((v) => v.id), [...ids].sort(byNumber), "the Index has one part per variant, in ID order");
   for (const f of Object.values(rules.variants)) for (const v of Object.values(f.variants).filter((x) => !x.of)) {
     assert.ok(v.id.startsWith(f.group + "."), `${v.id} is in ${f.group}`);
     assert.equal(val.variants.find((x) => x.id === v.id).name, v.label, `${v.id} is named ${v.label}`);

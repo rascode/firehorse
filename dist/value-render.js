@@ -139,7 +139,7 @@ function rootOpen(tag, r, variant, opts, extra = {}) {
   if (extra.cls) cls.push(...[].concat(extra.cls));
   const numeric = ["number", "money", "series"].includes(r.shape) || (r.shape === "ratio" && variant === "text") || ["time", "duration", "count", "phone"].includes(variant);
   if (numeric) cls.push("fh-value--tabular");
-  if (r.shape === "money" || (r.shape === "code" && ["mono", "input-mono", "textarea-mono", "branch", "path", "path-copy"].includes(variant)) || (r.shape === "file" && variant === "type-chip")) if (!cls.includes("fh-value--mono")) cls.push("fh-value--mono");
+  if ((r.shape === "money" && !String(variant).startsWith("figure")) || (r.shape === "code" && ["mono", "input-mono", "textarea-mono", "branch", "path", "path-copy"].includes(variant)) || (r.shape === "file" && variant === "type-chip")) if (!cls.includes("fh-value--mono")) cls.push("fh-value--mono");
   if (opts.align ?? r.align === "end") cls.push("fh-value--end");
   if (opts.size === "lg") cls.push("fh-value--lg");
   return `<${tag} class="${cls.join(" ")}"${extra.mode ? ` data-mode="${extra.mode}"` : ""}${attr("data-tone", extra.tone)}${attr("data-ramp", extra.ramp)}${attr("title", extra.title)}${extra.empty ? " data-empty" : ""} data-fh="${esc(extra.id)}">`;
@@ -307,8 +307,16 @@ const money = {
     const m = moneyParts(o.field, o.value, o.r, o.opts); const d = deltaOf(o.value, o.opts, o.field);
     return `${rootOpen("span", o.r, "compact-delta", o.opts, { id: o.id })}<data value="${m.amount}" title="${esc(m.full)}">${esc(m.fmt(m.amount, { notation: "compact", minimumFractionDigits: 0, maximumFractionDigits: 1 }))}</data>${d == null ? "" : deltaMarkup(d, m.fmt(Math.abs(d), { notation: "compact", minimumFractionDigits: 0, maximumFractionDigits: 1 }), o.field, o.opts)}</span>`;
   },
+  // Figures (Rascode, 2026-11-18): the amount in sans at a size step (large is the card's default), the cents
+  // dropped when they are zero; figure-delta is the standard figure with its change beside it.
+  "amount-delta": (o) => { const m = moneyParts(o.field, o.value, o.r, o.opts); const d = deltaOf(o.value, o.opts, o.field); return `${rootOpen("span", o.r, "amount-delta", o.opts, { id: o.id })}<data value="${m.amount}">${esc(m.fmt(m.amount))}</data>${d == null ? "" : deltaMarkup(d, m.fmt(Math.abs(d)), o.field, o.opts)}</span>`; },
+  ...Object.fromEntries(["figure-lg", "figure-md", "figure", "figure-sm"].map((v) => [v, (o) => { const m = moneyParts(o.field, o.value, o.r, o.opts); return `${rootOpen("span", o.r, v, o.opts, { id: o.id, cls: v === "figure" ? [] : "fh-value--figure" })}<data value="${m.amount}" title="${esc(m.full)}">${figureMoney(m)}</data></span>`; }])),
+  "figure-delta": (o) => { const m = moneyParts(o.field, o.value, o.r, o.opts); const d = deltaOf(o.value, o.opts, o.field); return `${rootOpen("span", o.r, "figure-delta", o.opts, { id: o.id, cls: "fh-value--figure" })}<data value="${m.amount}" title="${esc(m.full)}">${figureMoney(m)}</data>${d == null ? "" : deltaMarkup(d, m.fmt(Math.abs(d), { minimumFractionDigits: 0 }), o.field, o.opts)}</span>`; },
   "money-input": (o) => { const m = moneyParts(o.field, o.value, o.r, o.opts); return field(o, `<div class="fh-field fh-money" data-fh-money${attr("data-currency", m.code)}><div class="fh-input-group">${m.code ? `<span class="fh-money__currency">${esc(m.code)}</span>` : ""}<input class="fh-input" inputmode="decimal" autocomplete="off" placeholder="0.00"${isEmpty(o.value) ? "" : ` value="${esc(Number.isFinite(m.amount) ? m.amount : "")}"`}${inputAttrs(o, o.label)}><input type="hidden" data-fh-money-value></div></div>`); },
 };
+
+// A figure keeps its cents only when it has some: $38,200, $1,250.50.
+function figureMoney(m) { const whole = Number.isInteger(m.amount); return esc(m.fmt(m.amount, whole ? { minimumFractionDigits: 0, maximumFractionDigits: 0 } : {})); }
 
 const pctOf = (o) => {
   const n = Number(o.value && typeof o.value === "object" ? o.value.value : o.value);
@@ -335,6 +343,8 @@ const number = {
   "plain-delta": (o) => { const d = deltaOf(o.value, o.opts, o.field); return `${rootOpen("span", o.r, "plain-delta", o.opts, { id: o.id })}${esc(numText(o))}${d == null ? "" : deltaMarkup(d, numText(o, Math.abs(d)), o.field, o.opts)}</span>`; },
   sparkline: (o) => `${rootOpen("span", o.r, "sparkline", o.opts, { id: o.id, tone: o.field.tone ?? "teal" })}${sparkline(seriesOf(o.value))}</span>`,
   "sparkline-last": (o) => { const s = seriesOf(o.value); return `${rootOpen("span", o.r, "sparkline", o.opts, { id: o.id, tone: o.field.tone ?? "teal" })}${sparkline(s)}<b>${esc(s.length ? numText(o, s[s.length - 1]) : "")}</b></span>`; },
+  ...Object.fromEntries(["figure-lg", "figure-md", "figure", "figure-sm"].map((v) => [v, (o) => `${rootOpen("span", o.r, v, o.opts, { id: o.id, cls: v === "figure" ? [] : "fh-value--figure" })}<data value="${esc(Number(o.value?.value ?? o.value))}">${esc(numText(o))}</data>${o.r.unit ? `<span class="fh-value__sub">${esc(o.r.unit)}</span>` : ""}</span>`])),
+  "figure-delta": (o) => { const d = deltaOf(o.value, o.opts, o.field); return `${rootOpen("span", o.r, "figure-delta", o.opts, { id: o.id, cls: "fh-value--figure" })}<data value="${esc(Number(o.value?.value ?? o.value))}">${esc(numText(o))}</data>${d == null ? "" : deltaMarkup(d, numText(o, Math.abs(d)), o.field, o.opts)}</span>`; },
   "number-input": (o) => field(o, `<div class="fh-input-group"><input class="fh-input" type="number"${isEmpty(o.value) ? "" : ` value="${esc(o.value)}"`}${inputAttrs(o, o.label)}>${o.r.unit ? `<span>${esc(o.r.unit)}</span>` : ""}</div>`),
   duration: (o) => { const s = toSeconds(o.value, o.r.unit); return `${rootOpen("span", o.r, "duration", o.opts, { id: o.id })}<time datetime="${isoDuration(s)}">${esc(durationWords(s))}</time></span>`; },
   "duration-input": (o) => {
@@ -403,12 +413,18 @@ const file = {
 const trimUrl = (u) => String(u).replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
 const hrefOf = (v, kind) => (kind === "email" ? `mailto:${v}` : kind === "phone" ? `tel:${String(v).replace(/[^\d+]/g, "")}` : /^[a-z][a-z0-9+.-]*:/i.test(v) ? v : `https://${v}`);
 const linkOf = (o) => { const v = o.value && typeof o.value === "object" ? o.value.href ?? o.value.url : o.value; return { href: hrefOf(v, o.r.kind), text: o.value?.label ?? (o.r.kind === "email" || o.r.kind === "phone" ? String(v) : trimUrl(v)), raw: String(v) }; };
+const urlParts = (href) => { const m = /^([a-z][a-z0-9+.-]*:\/\/)(?:www\.)?([^/?#]+)([^#]*)/i.exec(String(href)); return m ? { scheme: m[1], host: m[2], path: m[3] === "/" ? "" : m[3] } : { scheme: "", host: "", path: "" }; };
 const link = {
   link: (o) => { const l = linkOf(o); return `${rootOpen("span", o.r, "link", o.opts, { id: o.id })}<a class="fh-link" href="${esc(l.href)}" title="${esc(l.raw)}">${esc(l.text)}</a></span>`; },
   email: (o) => { const l = linkOf(o); return `${rootOpen("span", o.r, "email", o.opts, { id: o.id })}<a class="fh-link" href="${esc(l.href)}">${esc(l.text)}</a></span>`; },
   phone: (o) => { const l = linkOf(o); return `${rootOpen("span", o.r, "phone", o.opts, { id: o.id })}<a class="fh-link" href="${esc(l.href)}">${esc(l.text)}</a></span>`; },
   "link-chip": (o) => { const l = linkOf(o); return `${rootOpen("span", o.r, "link-chip", o.opts, { id: o.id })}<a class="fh-chip fh-chip--sm" data-tone="sky" href="${esc(l.href)}">${icon(o.r.kind === "email" ? "at-sign" : o.r.kind === "phone" ? "phone" : "link")}${esc(l.text)}</a></span>`; },
   action: (o) => { const v = o.value && typeof o.value === "object" ? o.value : { label: o.value }; return `${rootOpen("span", o.r, "action", o.opts, { id: o.id })}${v.href ? `<a class="fh-action" href="${esc(v.href)}">${esc(v.label)}</a>` : `<button class="fh-action" type="button"${attr("data-action", v.action ?? o.field.key)}>${esc(v.label)}</button>`}</span>`; },
+  // The address pill (Rascode, 2026-11-18): the segmented eyebrow pill (EYE-5.2) placed as is, so a change to the
+  // pill reaches every table. Full: the website icon, then the scheme, the domain in bold and the path. Short (narrow
+  // slots): the icon and the domain, which ends in an ellipsis if it still does not fit.
+  "link-pill": (o) => { const l = linkOf(o), u = urlParts(l.href); return `${rootOpen("span", o.r, "link-pill", o.opts, { id: o.id })}<a class="fh-eyebrow-pill" data-tone="sky" data-fh="EYE-5.2" href="${esc(l.href)}" title="${esc(l.raw)}"><span class="fh-eyebrow-pill__seg">${icon(o.r.kind === "email" ? "at-sign" : o.r.kind === "phone" ? "phone" : "globe")}</span><span class="fh-eyebrow-pill__seg fh-value__address">${u.host ? `<span class="fh-value__sub">${esc(u.scheme)}</span><strong>${esc(u.host)}</strong>${u.path ? `<span class="fh-value__sub">${esc(u.path)}</span>` : ""}` : `<strong>${esc(l.text)}</strong>`}</span></a></span>`; },
+  "link-pill-short": (o) => { const l = linkOf(o), u = urlParts(l.href); return `${rootOpen("span", o.r, "link-pill-short", o.opts, { id: o.id })}<a class="fh-eyebrow-pill" data-tone="sky" data-fh="EYE-5.2" href="${esc(l.href)}" title="${esc(l.raw)}"><span class="fh-eyebrow-pill__seg">${icon(o.r.kind === "email" ? "at-sign" : o.r.kind === "phone" ? "phone" : "globe")}</span><span class="fh-eyebrow-pill__seg fh-value__address"><strong>${esc(u.host || l.text)}</strong></span></a></span>`; },
   "url-input": (o) => field(o, `<input class="fh-input" type="url"${isEmpty(o.value) ? "" : ` value="${esc(o.value)}"`}${inputAttrs(o, o.label)}>`),
   "email-input": (o) => field(o, `<input class="fh-input" type="email"${isEmpty(o.value) ? "" : ` value="${esc(o.value)}"`}${inputAttrs(o, o.label)}>`),
   "phone-input": (o) => field(o, `<input class="fh-input" type="tel"${isEmpty(o.value) ? "" : ` value="${esc(o.value)}"`}${inputAttrs(o, o.label)}>`),
@@ -431,9 +447,38 @@ const prose = {
 
 const text = {
   line: (o) => `${rootOpen("span", o.r, "line", o.opts, { id: o.id })}<span class="fh-value__name">${esc(plainText(o.value))}</span></span>`,
+  // Title and line (VAL-11.17 to 11.20, Rascode 2026-11-19): the title, a quieter line from another field
+  // (opts.line: { field, value, as: "quiet" | "two" | "mono" }), and in three tiers a row of badges
+  // (opts.badges: { field, value, as: "chips" | "outline" | "dots" | "count" }). The line is plain text.
+  title: (o) => titleLine(o, "title"),
+  "title-line": (o) => titleLine(o, "title-line"),
+  "title-lines": (o) => titleLine(o, "title-lines"),
+  "title-tiers": (o) => titleLine(o, "title-tiers"),
   input: (o) => field(o, `<input class="fh-input" type="text"${isEmpty(o.value) ? "" : ` value="${esc(plainText(o.value))}"`}${inputAttrs(o, o.label)}>`),
   action: (o) => link.action(o),
 };
+
+function titleLine(o, variant) {
+  const title = plainText(o.value);
+  const ln = variant === "title" ? null : o.opts.line;
+  const lineText = ln && !isEmpty(ln.value) ? textOf(ln.field ?? {}, ln.value, o.opts) : "";
+  const two = variant === "title-lines" || ln?.as === "two";
+  const line = lineText ? `<span class="fh-value__line"${attr("data-as", two ? "two" : ln?.as === "mono" ? "mono" : null)} title="${esc(lineText)}">${esc(lineText)}</span>` : "";
+  const b = variant === "title-tiers" ? o.opts.badges : null;
+  const tier = b && !isEmpty(b.value) ? `<span class="fh-value__tier">${badgesOf(b, o.opts)}</span>` : "";
+  return `${rootOpen("span", o.r, variant, o.opts, { id: o.id, cls: variant === "title" ? [] : "fh-value--title" })}<b class="fh-value__title" title="${esc(title)}">${esc(title)}</b>${line}${tier}</span>`;
+}
+// The third tier: each value of a choices field as a toned chip, an outlined chip, a dot and word, or a count.
+function badgesOf(b, opts) {
+  const f = b.field ?? {}, r = resolveValue(f, "cell", "read", opts), set = r.optionSet, vals = list(b.value);
+  if (b.as === "count") return `<span class="fh-value__sub">${esc(`${vals.length} ${nounOf(f, vals.length)}`)}</span>`;
+  if (r.shape === "entity") return vals.map(entityOf).filter(Boolean).map((e) => `<span class="fh-chip fh-chip--sm fh-chip--avatar">${avatar(e, { kind: r.avatar?.kind ?? "person" })}${esc(e.label)}</span>`).join("");
+  return vals.map((v) => {
+    const tone = toneOf(set, optValue(v)), ramp = rampOf(set, optValue(v)), label = optLabel(set, v);
+    if (b.as === "dots") return `<span class="fh-value fh-value--dot"${attr("data-tone", ramp ? null : tone)}${attr("data-ramp", ramp)}><span class="fh-dot"></span>${esc(label)}</span>`;
+    return b.as === "outline" ? `<span class="fh-chip fh-chip--sm"${attr("data-tone", ramp ? null : tone)}${attr("data-ramp", ramp)}>${esc(label)}</span>` : chip(label, tone, { ramp });
+  }).join("");
+}
 
 const shortCode = (s) => (s.length > 14 ? `${s.slice(0, 6)}…${s.slice(-4)}` : s);
 const code = {

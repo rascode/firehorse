@@ -92,7 +92,7 @@ Read `warnings`: an unknown semantic type, money without a currency, a refused o
 | entity, person or org (One person is one face: avatar and name in a metric, never a stack (DR2)) | `avatar-name` | `full` | `chip` | `avatar-name` | `picker` | `name` | VAL-3 |
 | entity, rich record (application, organization, brand, AI model, agent) (A record with its own logo or icon (an application, an organization such as Claude's maker, a brand, an AI model) draws its avatar (or initials) beside its reference in every context, summary tiles included (decision 10, Rascode 2026-11-14)) | `avatar-ref` | `avatar-ref` | `avatar-ref` | `avatar-ref` | `picker` | `name` | VAL-3 |
 | entity, record (The form picker row shows name and description) | `ref` | `ref-key` | `name` | · | `picker` | `name` | VAL-3 |
-| money | `amount` | `amount-code` | `compact` | `compact-delta` | `money-input` | `amount-code` | VAL-4 |
+| money (Figure sizes (Rascode, 2026-11-18): figure large is the card's default; figure medium, standard and small step down; figure with change sets the standard figure in sans with its change beside it. Amount, compact and amount with change stay mono) | `amount` | `amount-code` | `figure-lg` | `compact-delta` | `money-input` | `amount-code` | VAL-4 |
 | ratio (Metric uses meter instead of ring when the field has a target) | `bar` | `text` | `ring` | `ring` | `range` | `percent` | VAL-5 |
 | series (Series is the 14th shape: a sparkline, and with its last value in record and metric (decision 4)) | `sparkline` | `sparkline-last` | `sparkline` | `sparkline-last` | · | `last` | VAL-6 |
 | number, duration (Durations are numbers drawn 8h 34m; duration_iso8601 is read as seconds (decision 4)) | `duration` | `duration` | `duration` | `duration` | `duration-input` | `iso-duration` | VAL-6 |
@@ -107,7 +107,7 @@ Read `warnings`: an unknown semantic type, money without a currency, a refused o
 | file | `type-chip` +N after 3 | `file-row` | `thumb` | `count` | `dropzone` | `file-names` | VAL-8 |
 | link, email | `email` | `email` | `link-chip` | · | `email-input` | `value` | VAL-9 |
 | link, phone | `phone` | `phone` | `link-chip` | · | `phone-input` | `value` | VAL-9 |
-| link, URL | `link` | `link` | `link-chip` | · | `url-input` | `value` | VAL-9 |
+| link, URL (The address pill is the segmented eyebrow pill (EYE-5.2) placed as is: the website icon, then the full address with the domain in bold. Its short form (the icon and the domain, ending in an ellipsis) is for narrow slots: a surface picks it by the slot's width) | `link` | `link` | `link-chip` | · | `url-input` | `value` | VAL-9 |
 | flag | `check` | `yes-no` | `yes-no` | `count` | `switch` | `yes-no` | VAL-10 |
 | prose | `clamp-2` | `full` | `clamp-3` | · | `textarea` | `plain` | VAL-11 |
 | code, secret (vault reference) (Not in the approved grid: credential types store a vault reference, never the value) | `masked` | `masked` | `masked` | · | `key-field` | · | VAL-11 |
@@ -117,7 +117,7 @@ Read `warnings`: an unknown semantic type, money without a currency, a refused o
 | code | `mono` | `copyable` | `mono` | · | `input-mono` | `value` | VAL-11 |
 | place (The address on one or two lines; hours today, the map link (href from the host) and the Places lookup state when the value carries them) | `cell` | `address` | `hours` | · | `textarea` | `place` | VAL-12 |
 | text, action (computed button) (computed_button is text / action: an action renderer, left out of sort, filter and export (decision 4)) | `action` | `action` | `action` | · | · | `label` | VAL-11 |
-| text (Not in the approved grid (the plan's grid had no text row)) | `line` | `line` | `line` | · | `input` | `value` | VAL-11 |
+| text (Title and line (Rascode, 2026-11-19): the title, a quieter second line from whichever field the viewer picks (opts.line), and in three tiers a row of badges (opts.badges). The surface names the fields; each tier keeps its own display) | `line` | `line` | `line` | · | `input` | `value` | VAL-11 |
 
 `·` = not shown in that context. Variants and the parts each is built from:
 
@@ -126,16 +126,16 @@ Read `warnings`: an unknown semantic type, money without a currency, a refused o
 | VAL-1 Option | option | `dot` MRK · `chip` CHP, SCR · `chip-solid` CHP · `select` (edit) CHP, FLD · `segmented` (edit) SEG · `select-search` (edit) CHP, FLD · `cube` CUB |
 | VAL-2 Options | options | `chips` CHP · `chips-inline` CHP · `count` · `tag-field` (edit) TAG |
 | VAL-3 Entity | entity | `name` · `name-key` DET · `avatar-name` AVT · `avatar-name-description` AVT, ENT · `full` AVT, ENT · `chip` CHP, AVT · `stack` AVT · `ref` REF · `ref-key` REF · `picker` (edit) ENT · `picker-multi` (edit) ENT · `avatar-ref` AVT, REF · `cube` CUB |
-| VAL-4 Money | money | `amount` · `amount-code` · `compact` · `delta` · `compact-delta` · `money-input` (edit) FLD · `cube` CUB |
+| VAL-4 Money | money | `amount` · `amount-code` · `compact` · `delta` · `compact-delta` · `money-input` (edit) FLD · `cube` CUB · `amount-delta` · `figure-lg` · `figure-md` · `figure` · `figure-sm` · `figure-delta` |
 | VAL-5 Ratio | ratio | `text` · `bar` MET · `ring` FBK · `meter` MET, GAU · `range` (edit) UPL · `split` |
-| VAL-6 Number | number | `plain` · `unit` · `delta` · `plain-delta` · `sparkline` MET · `number-input` (edit) FLD · `duration` · `duration-input` (edit) FLD · `cube` CUB |
+| VAL-6 Number | number | `plain` · `unit` · `delta` · `plain-delta` · `sparkline` MET · `number-input` (edit) FLD · `duration` · `duration-input` (edit) FLD · `cube` CUB · `figure-lg` · `figure-md` · `figure` · `figure-sm` · `figure-delta` |
 | VAL-6 Number | series | `sparkline` MET · `sparkline-last` MET |
 | VAL-7 Temporal | temporal | `date` · `date-relative` · `relative` · `datetime` · `range` · `overdue` · `time` · `duration` · `date-picker` (edit) FLD · `time-input` (edit) FLD · `duration-input` (edit) FLD |
 | VAL-8 File | file | `type-chip` CHP · `thumb` THB · `thumbs` THB · `file-row` SFL · `count` · `dropzone` (edit) UPL · `image-field` (edit) IMF · `preview` THB, SFL · `gallery` THB · `media` THB · `media-badge` THB · `doc-cell` CHP, THB · `doc-portrait` THB |
-| VAL-9 Link | link | `link` ACT · `email` ACT · `phone` ACT · `link-chip` CHP · `action` ACT · `url-input` (edit) FLD · `email-input` (edit) FLD · `phone-input` (edit) FLD |
+| VAL-9 Link | link | `link` ACT · `email` ACT · `phone` ACT · `link-chip` CHP · `action` ACT · `url-input` (edit) FLD · `email-input` (edit) FLD · `phone-input` (edit) FLD · `link-pill` EYE · `link-pill-short` EYE |
 | VAL-10 Flag | flag | `check` CHO · `yes-no` · `count` · `switch` (edit) CHO |
 | VAL-11 Prose, text and code | prose | `clamp-2` · `clamp-3` · `full` · `textarea` (edit) FLD |
-| VAL-11 Prose, text and code | text | `line` · `input` (edit) FLD · `action` ACT |
+| VAL-11 Prose, text and code | text | `line` · `input` (edit) FLD · `action` ACT · `title` · `title-line` · `title-lines` · `title-tiers` CHP |
 | VAL-11 Prose, text and code | code | `mono` DET · `copyable` DET · `masked` DET · `code-block` DET · `input-mono` (edit) FLD · `textarea-mono` (edit) FLD · `key-field` (edit) KEY · `branch` DET · `path` DET · `path-copy` DET |
 | VAL-12 Place | place | `address` ACT, CHP · `hours` ACT · `match` CHP · `cell` CHP · `textarea` (edit) FLD |
 <!-- grid:end -->
@@ -632,6 +632,60 @@ Every part below shows read, edit and `--lg`, in that order (generated from the 
 </div>
 ```
 
+`VAL-4.8` Amount with change · `money` `amount-delta`
+
+```html
+<div class="fh-cluster">
+  <span class="fh-value fh-value--amount-delta fh-value--tabular fh-value--mono" data-fh="VAL-4.8"><data value="38200">$38,200.00</data><span class="fh-metric__delta" data-trend="up" aria-label="Up $1,250.00">$1,250.00</span></span>
+  <span class="fh-value fh-value--amount-delta fh-value--tabular fh-value--mono fh-value--lg" data-fh="VAL-4.8"><data value="38200">$38,200.00</data><span class="fh-metric__delta" data-trend="up" aria-label="Up $1,250.00">$1,250.00</span></span>
+</div>
+```
+
+`VAL-4.9` Figure, large · `money` `figure-lg`
+
+```html
+<div class="fh-cluster">
+  <span class="fh-value fh-value--figure-lg fh-value--figure fh-value--tabular" data-fh="VAL-4.9"><data value="38200" title="$38,200.00 USD">$38,200</data></span>
+  <span class="fh-value fh-value--figure-lg fh-value--figure fh-value--tabular fh-value--lg" data-fh="VAL-4.9"><data value="38200" title="$38,200.00 USD">$38,200</data></span>
+</div>
+```
+
+`VAL-4.10` Figure, medium · `money` `figure-md`
+
+```html
+<div class="fh-cluster">
+  <span class="fh-value fh-value--figure-md fh-value--figure fh-value--tabular" data-fh="VAL-4.10"><data value="38200" title="$38,200.00 USD">$38,200</data></span>
+  <span class="fh-value fh-value--figure-md fh-value--figure fh-value--tabular fh-value--lg" data-fh="VAL-4.10"><data value="38200" title="$38,200.00 USD">$38,200</data></span>
+</div>
+```
+
+`VAL-4.11` Figure, standard · `money` `figure`
+
+```html
+<div class="fh-cluster">
+  <span class="fh-value fh-value--figure fh-value--tabular" data-fh="VAL-4.11"><data value="1250.5" title="$1,250.50 USD">$1,250.50</data></span>
+  <span class="fh-value fh-value--figure fh-value--tabular fh-value--lg" data-fh="VAL-4.11"><data value="1250.5" title="$1,250.50 USD">$1,250.50</data></span>
+</div>
+```
+
+`VAL-4.12` Figure, small · `money` `figure-sm`
+
+```html
+<div class="fh-cluster">
+  <span class="fh-value fh-value--figure-sm fh-value--figure fh-value--tabular" data-fh="VAL-4.12"><data value="38200" title="$38,200.00 USD">$38,200</data></span>
+  <span class="fh-value fh-value--figure-sm fh-value--figure fh-value--tabular fh-value--lg" data-fh="VAL-4.12"><data value="38200" title="$38,200.00 USD">$38,200</data></span>
+</div>
+```
+
+`VAL-4.13` Figure with change · `money` `figure-delta`
+
+```html
+<div class="fh-cluster">
+  <span class="fh-value fh-value--figure-delta fh-value--figure fh-value--tabular" data-fh="VAL-4.13"><data value="38200" title="$38,200.00 USD">$38,200</data><span class="fh-metric__delta" data-trend="up" aria-label="Up $1,250">$1,250</span></span>
+  <span class="fh-value fh-value--figure-delta fh-value--figure fh-value--tabular fh-value--lg" data-fh="VAL-4.13"><data value="38200" title="$38,200.00 USD">$38,200</data><span class="fh-metric__delta" data-trend="up" aria-label="Up $1,250">$1,250</span></span>
+</div>
+```
+
 #### VAL-5 Ratio
 
 `VAL-5.1` Percent · `ratio` `text`
@@ -785,6 +839,51 @@ Every part below shows read, edit and `--lg`, in that order (generated from the 
   <span class="fh-value fh-value--cube" data-fh="VAL-6.7"><b class="fh-cube" data-tone="sky" data-fh="CUB">1,250</b></span>
   <span class="fh-value fh-value--cube" data-fh="VAL-6.7"><b class="fh-cube" data-tone="lime" data-fh="CUB">42</b></span>
   <span class="fh-value fh-value--cube fh-value--lg" data-fh="VAL-6.7"><b class="fh-cube" data-tone="sky" data-fh="CUB">1,250</b></span>
+</div>
+```
+
+`VAL-6.8` Figure, large · `number` `figure-lg`
+
+```html
+<div class="fh-cluster">
+  <span class="fh-value fh-value--figure-lg fh-value--figure fh-value--tabular" data-fh="VAL-6.8"><data value="1284">1,284</data></span>
+  <span class="fh-value fh-value--figure-lg fh-value--figure fh-value--tabular fh-value--lg" data-fh="VAL-6.8"><data value="1284">1,284</data></span>
+</div>
+```
+
+`VAL-6.9` Figure, medium · `number` `figure-md`
+
+```html
+<div class="fh-cluster">
+  <span class="fh-value fh-value--figure-md fh-value--figure fh-value--tabular" data-fh="VAL-6.9"><data value="1284">1,284</data></span>
+  <span class="fh-value fh-value--figure-md fh-value--figure fh-value--tabular fh-value--lg" data-fh="VAL-6.9"><data value="1284">1,284</data></span>
+</div>
+```
+
+`VAL-6.10` Figure, standard · `number` `figure`
+
+```html
+<div class="fh-cluster">
+  <span class="fh-value fh-value--figure fh-value--tabular" data-fh="VAL-6.10"><data value="1284">1,284</data></span>
+  <span class="fh-value fh-value--figure fh-value--tabular fh-value--lg" data-fh="VAL-6.10"><data value="1284">1,284</data></span>
+</div>
+```
+
+`VAL-6.11` Figure, small · `number` `figure-sm`
+
+```html
+<div class="fh-cluster">
+  <span class="fh-value fh-value--figure-sm fh-value--figure fh-value--tabular" data-fh="VAL-6.11"><data value="1284">1,284</data></span>
+  <span class="fh-value fh-value--figure-sm fh-value--figure fh-value--tabular fh-value--lg" data-fh="VAL-6.11"><data value="1284">1,284</data></span>
+</div>
+```
+
+`VAL-6.12` Figure with change · `number` `figure-delta`
+
+```html
+<div class="fh-cluster">
+  <span class="fh-value fh-value--figure-delta fh-value--figure fh-value--tabular" data-fh="VAL-6.12"><data value="1284">1,284</data><span class="fh-metric__delta" data-trend="up" aria-label="Up 94">94</span></span>
+  <span class="fh-value fh-value--figure-delta fh-value--figure fh-value--tabular fh-value--lg" data-fh="VAL-6.12"><data value="1284">1,284</data><span class="fh-metric__delta" data-trend="up" aria-label="Up 94">94</span></span>
 </div>
 ```
 
@@ -1137,6 +1236,24 @@ Every part below shows read, edit and `--lg`, in that order (generated from the 
 </div>
 ```
 
+`VAL-9.9` Address pill · `link` `link-pill` · built from EYE
+
+```html
+<div class="fh-cluster">
+  <span class="fh-value fh-value--link-pill" data-fh="VAL-9.9"><a class="fh-eyebrow-pill" data-tone="sky" data-fh="EYE-5.2" href="https://northwind.example/work/pipeline" title="https://northwind.example/work/pipeline"><span class="fh-eyebrow-pill__seg"><i class="fh-icon fh-icon--globe" aria-hidden="true"></i></span><span class="fh-eyebrow-pill__seg fh-value__address"><span class="fh-value__sub">https://</span><strong>northwind.example</strong><span class="fh-value__sub">/work/pipeline</span></span></a></span>
+  <span class="fh-value fh-value--link-pill fh-value--lg" data-fh="VAL-9.9"><a class="fh-eyebrow-pill" data-tone="sky" data-fh="EYE-5.2" href="https://northwind.example/work/pipeline" title="https://northwind.example/work/pipeline"><span class="fh-eyebrow-pill__seg"><i class="fh-icon fh-icon--globe" aria-hidden="true"></i></span><span class="fh-eyebrow-pill__seg fh-value__address"><span class="fh-value__sub">https://</span><strong>northwind.example</strong><span class="fh-value__sub">/work/pipeline</span></span></a></span>
+</div>
+```
+
+`VAL-9.10` Address pill, short · `link` `link-pill-short` · built from EYE
+
+```html
+<div class="fh-cluster">
+  <span class="fh-value fh-value--link-pill-short" data-fh="VAL-9.10"><a class="fh-eyebrow-pill" data-tone="sky" data-fh="EYE-5.2" href="https://northwind.example/work/pipeline" title="https://northwind.example/work/pipeline"><span class="fh-eyebrow-pill__seg"><i class="fh-icon fh-icon--globe" aria-hidden="true"></i></span><span class="fh-eyebrow-pill__seg fh-value__address"><strong>northwind.example</strong></span></a></span>
+  <span class="fh-value fh-value--link-pill-short fh-value--lg" data-fh="VAL-9.10"><a class="fh-eyebrow-pill" data-tone="sky" data-fh="EYE-5.2" href="https://northwind.example/work/pipeline" title="https://northwind.example/work/pipeline"><span class="fh-eyebrow-pill__seg"><i class="fh-icon fh-icon--globe" aria-hidden="true"></i></span><span class="fh-eyebrow-pill__seg fh-value__address"><strong>northwind.example</strong></span></a></span>
+</div>
+```
+
 #### VAL-10 Flag
 
 `VAL-10.1` Check · `flag` `check` · built from CHO
@@ -1252,6 +1369,42 @@ Owners see the breach in their next relay readout.</textarea></div>
   <span class="fh-value fh-value--action" data-fh="VAL-9.5"><a class="fh-action" href="#c-values-link" data-fh="ACT-1">Open invoice</a></span>
   <span class="fh-value fh-value--action" data-mode="edit" title="An action is computed: it stays as it is while editing" data-fh="VAL-9.5"><a class="fh-action" href="#c-values-link" data-fh="ACT-1">Open invoice</a></span>
   <span class="fh-value fh-value--action fh-value--lg" data-fh="VAL-9.5"><a class="fh-action fh-action--lg" href="#c-values-link" data-fh="ACT-1">Open invoice</a></span>
+</div>
+```
+
+`VAL-11.17` Title only · `text` `title`
+
+```html
+<div class="fh-cluster">
+  <span class="fh-value fh-value--title" data-fh="VAL-11.17"><b class="fh-value__title" title="Helm sweep">Helm sweep</b></span>
+  <span class="fh-value fh-value--title fh-value--lg" data-fh="VAL-11.17"><b class="fh-value__title" title="Helm sweep">Helm sweep</b></span>
+</div>
+```
+
+`VAL-11.18` Title and line · `text` `title-line`
+
+```html
+<div class="fh-cluster">
+  <span class="fh-value fh-value--title-line fh-value--title" data-fh="VAL-11.18"><b class="fh-value__title" title="Helm sweep">Helm sweep</b><span class="fh-value__line" title="Every Helm table names its level and moves onto the surface.">Every Helm table names its level and moves onto the surface.</span></span>
+  <span class="fh-value fh-value--title-line fh-value--title fh-value--lg" data-fh="VAL-11.18"><b class="fh-value__title" title="Helm sweep">Helm sweep</b><span class="fh-value__line" title="Every Helm table names its level and moves onto the surface.">Every Helm table names its level and moves onto the surface.</span></span>
+</div>
+```
+
+`VAL-11.19` Title and two lines · `text` `title-lines`
+
+```html
+<div class="fh-cluster">
+  <span class="fh-value fh-value--title-lines fh-value--title" data-fh="VAL-11.19"><b class="fh-value__title" title="Helm sweep">Helm sweep</b><span class="fh-value__line" data-as="two" title="Every Helm table names its level and moves onto the surface.">Every Helm table names its level and moves onto the surface.</span></span>
+  <span class="fh-value fh-value--title-lines fh-value--title fh-value--lg" data-fh="VAL-11.19"><b class="fh-value__title" title="Helm sweep">Helm sweep</b><span class="fh-value__line" data-as="two" title="Every Helm table names its level and moves onto the surface.">Every Helm table names its level and moves onto the surface.</span></span>
+</div>
+```
+
+`VAL-11.20` Three tiers · `text` `title-tiers` · built from CHP
+
+```html
+<div class="fh-cluster">
+  <span class="fh-value fh-value--title-tiers fh-value--title" data-fh="VAL-11.20"><b class="fh-value__title" title="Helm sweep">Helm sweep</b><span class="fh-value__line" title="Every Helm table names its level and moves onto the surface.">Every Helm table names its level and moves onto the surface.</span><span class="fh-value__tier"><span class="fh-chip fh-chip--tone fh-chip--sm" data-tone="sky" data-fh="CHP">Helm</span><span class="fh-chip fh-chip--tone fh-chip--sm" data-tone="teal" data-fh="CHP">Code</span></span></span>
+  <span class="fh-value fh-value--title-tiers fh-value--title fh-value--lg" data-fh="VAL-11.20"><b class="fh-value__title" title="Helm sweep">Helm sweep</b><span class="fh-value__line" title="Every Helm table names its level and moves onto the surface.">Every Helm table names its level and moves onto the surface.</span><span class="fh-value__tier"><span class="fh-chip fh-chip--tone fh-chip--sm" data-tone="sky" data-fh="CHP">Helm</span><span class="fh-chip fh-chip--tone fh-chip--sm" data-tone="teal" data-fh="CHP">Code</span></span></span>
 </div>
 ```
 

@@ -468,7 +468,7 @@
       "shape": "money",
       "cell": "amount",
       "record": "amount-code",
-      "card": "compact",
+      "card": "figure-lg",
       "metric": "compact-delta",
       "form": "money-input",
       "mono": true,
@@ -478,21 +478,40 @@
           "amount",
           "amount-code",
           "compact",
+          "amount-delta",
+          "figure-lg",
+          "figure-md",
+          "figure",
+          "figure-sm",
+          "figure-delta",
           "cube"
         ],
         "record": [
           "amount-code",
           "amount",
           "compact",
+          "amount-delta",
+          "figure-lg",
+          "figure-md",
+          "figure",
+          "figure-sm",
+          "figure-delta",
           "cube"
         ],
         "card": [
+          "figure-lg",
+          "figure-md",
+          "figure",
+          "figure-sm",
+          "figure-delta",
           "compact",
           "amount",
           "amount-code",
+          "amount-delta",
           "cube"
         ]
-      }
+      },
+      "note": "Figure sizes (Rascode, 2026-11-18): figure large is the card's default; figure medium, standard and small step down; figure with change sets the standard figure in sans with its change beside it. Amount, compact and amount with change stay mono."
     },
     {
       "row": "ratio",
@@ -620,16 +639,31 @@
         "cell": [
           "plain",
           "unit",
+          "figure-lg",
+          "figure-md",
+          "figure",
+          "figure-sm",
+          "figure-delta",
           "cube"
         ],
         "record": [
           "unit",
           "plain",
+          "figure-lg",
+          "figure-md",
+          "figure",
+          "figure-sm",
+          "figure-delta",
           "cube"
         ],
         "card": [
           "plain",
           "unit",
+          "figure-lg",
+          "figure-md",
+          "figure",
+          "figure-sm",
+          "figure-delta",
           "cube"
         ]
       }
@@ -940,17 +974,24 @@
       "choices": {
         "cell": [
           "link",
-          "link-chip"
+          "link-chip",
+          "link-pill",
+          "link-pill-short"
         ],
         "record": [
           "link",
-          "link-chip"
+          "link-chip",
+          "link-pill",
+          "link-pill-short"
         ],
         "card": [
           "link-chip",
-          "link"
+          "link",
+          "link-pill",
+          "link-pill-short"
         ]
-      }
+      },
+      "note": "The address pill is the segmented eyebrow pill (EYE-5.2) placed as is: the website icon, then the full address with the domain in bold. Its short form (the icon and the domain, ending in an ellipsis) is for narrow slots: a surface picks it by the slot's width."
     },
     {
       "row": "flag",
@@ -1214,17 +1255,29 @@
       "card": "line",
       "metric": null,
       "form": "input",
-      "note": "Not in the approved grid (the plan's grid had no text row).",
+      "note": "Title and line (Rascode, 2026-11-19): the title, a quieter second line from whichever field the viewer picks (opts.line), and in three tiers a row of badges (opts.badges). The surface names the fields; each tier keeps its own display.",
       "text": "value",
       "choices": {
         "cell": [
-          "line"
+          "line",
+          "title",
+          "title-line",
+          "title-lines",
+          "title-tiers"
         ],
         "record": [
-          "line"
+          "line",
+          "title",
+          "title-line",
+          "title-lines",
+          "title-tiers"
         ],
         "card": [
-          "line"
+          "line",
+          "title",
+          "title-line",
+          "title-lines",
+          "title-tiers"
         ]
       }
     }
@@ -1468,6 +1521,36 @@
           "parts": [
             "CUB"
           ]
+        },
+        "amount-delta": {
+          "id": "VAL-4.8",
+          "label": "Amount with change",
+          "parts": []
+        },
+        "figure-lg": {
+          "id": "VAL-4.9",
+          "label": "Figure, large",
+          "parts": []
+        },
+        "figure-md": {
+          "id": "VAL-4.10",
+          "label": "Figure, medium",
+          "parts": []
+        },
+        "figure": {
+          "id": "VAL-4.11",
+          "label": "Figure, standard",
+          "parts": []
+        },
+        "figure-sm": {
+          "id": "VAL-4.12",
+          "label": "Figure, small",
+          "parts": []
+        },
+        "figure-delta": {
+          "id": "VAL-4.13",
+          "label": "Figure with change",
+          "parts": []
         }
       }
     },
@@ -1577,6 +1660,31 @@
           "parts": [
             "CUB"
           ]
+        },
+        "figure-lg": {
+          "id": "VAL-6.8",
+          "label": "Figure, large",
+          "parts": []
+        },
+        "figure-md": {
+          "id": "VAL-6.9",
+          "label": "Figure, medium",
+          "parts": []
+        },
+        "figure": {
+          "id": "VAL-6.10",
+          "label": "Figure, standard",
+          "parts": []
+        },
+        "figure-sm": {
+          "id": "VAL-6.11",
+          "label": "Figure, small",
+          "parts": []
+        },
+        "figure-delta": {
+          "id": "VAL-6.12",
+          "label": "Figure with change",
+          "parts": []
         }
       }
     },
@@ -1841,6 +1949,20 @@
             "FLD"
           ],
           "editable": true
+        },
+        "link-pill": {
+          "id": "VAL-9.9",
+          "label": "Address pill",
+          "parts": [
+            "EYE"
+          ]
+        },
+        "link-pill-short": {
+          "id": "VAL-9.10",
+          "label": "Address pill, short",
+          "parts": [
+            "EYE"
+          ]
         }
       }
     },
@@ -1928,6 +2050,28 @@
             "ACT"
           ],
           "of": "link"
+        },
+        "title": {
+          "id": "VAL-11.17",
+          "label": "Title only",
+          "parts": []
+        },
+        "title-line": {
+          "id": "VAL-11.18",
+          "label": "Title and line",
+          "parts": []
+        },
+        "title-lines": {
+          "id": "VAL-11.19",
+          "label": "Title and two lines",
+          "parts": []
+        },
+        "title-tiers": {
+          "id": "VAL-11.20",
+          "label": "Three tiers",
+          "parts": [
+            "CHP"
+          ]
         }
       }
     },

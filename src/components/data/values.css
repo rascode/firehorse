@@ -693,6 +693,52 @@
   /* The list an entity or file trigger opens is the entity picker's list, as it is. */
   .fh-value > .fh-entity-picker__list { inline-size: var(--fh-value-list-width, var(--fh-measure-list)); }
 
+  /* —— Figures (VAL-4.9 to 4.13, VAL-6.8 to 6.12; the Firehorse data tables relay, Rascode 2026-11-18) ——
+     The amount or number in sans at a size step: large is the card's default, medium a step down, standard the body
+     size, small the caption. Figure with change is the standard figure with its change beside it.
+     Knobs: --fh-value-figure-lg, --fh-value-figure-md, --fh-value-figure-sm. */
+  .fh-value:is(.fh-value--figure, .fh-value--figure-lg, .fh-value--figure-md, .fh-value--figure-sm, .fh-value--figure-delta) {
+    align-items: baseline;
+    font-family: var(--fh-font-sans);
+    font-weight: var(--fh-weight-semibold, 600);
+    letter-spacing: var(--fh-tracking-heading, -0.02em);
+  }
+  .fh-value--figure-lg { font-size: var(--fh-value-figure-lg, 1.375rem); line-height: 1.1; }
+  .fh-value--figure-md { font-size: var(--fh-value-figure-md, 1.125rem); line-height: 1.15; }
+  .fh-value--figure-sm { font-size: var(--fh-value-figure-sm, var(--fh-text-caption)); font-weight: var(--fh-weight-medium); }
+  .fh-value--figure-delta > .fh-metric__delta { font-size: var(--fh-text-caption); letter-spacing: 0; }
+  .fh-value--amount-delta { align-items: baseline; }
+
+  /* —— Title and line (VAL-11.17 to 11.20, Rascode 2026-11-19): the title, a quieter line, a row of badges —— */
+  .fh-value--title { display: inline-flex; flex-direction: column; align-items: stretch; gap: 0.2rem; min-inline-size: 0; max-inline-size: 100%; }
+  .fh-value__title {
+    overflow: hidden;
+    font-weight: var(--fh-weight-semibold, 600);
+    letter-spacing: var(--fh-tracking-tight, -0.01em);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .fh-value--title .fh-value__line {
+    overflow: hidden;
+    color: var(--fh-color-text-muted);
+    font-size: var(--fh-text-caption);
+    font-weight: var(--fh-weight-regular);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .fh-value--title .fh-value__line[data-as="two"] { display: -webkit-box; white-space: normal; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; }
+  .fh-value--title .fh-value__line[data-as="mono"] { font-family: var(--fh-font-mono); font-size: var(--fh-text-label); letter-spacing: var(--fh-tracking-wide, 0.04em); }
+  .fh-value__tier { display: flex; flex-wrap: wrap; gap: var(--fh-gap-bound, 0.375rem); margin-block-start: 0.2rem; }
+
+  /* —— Address pill (VAL-9.9, 9.10): the segmented eyebrow pill as is; the address segment may shrink and ends in
+     an ellipsis, so text never leaves the pill —— */
+  .fh-value:is(.fh-value--link-pill, .fh-value--link-pill-short) { max-inline-size: 100%; min-inline-size: 0; }
+  .fh-value:is(.fh-value--link-pill, .fh-value--link-pill-short) > .fh-eyebrow-pill { max-inline-size: 100%; text-decoration: none; }
+  .fh-value__address { display: flex; align-items: baseline; gap: 0; min-inline-size: 0; overflow: hidden; white-space: nowrap; }
+  .fh-value__address > strong { overflow: hidden; text-overflow: ellipsis; }
+  .fh-value__address > .fh-value__sub { flex: none; font-family: var(--fh-font-mono); }
+  .fh-value__address > .fh-value__sub:last-child { flex: 0 1 auto; overflow: hidden; text-overflow: ellipsis; }
+
   @media (forced-colors: active) {
     :is(.fh-value--chevron, .fh-value__trigger)::after,
     .fh-value--chevron > .fh-chip::after { background-color: ButtonText; }
