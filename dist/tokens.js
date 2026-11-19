@@ -1553,6 +1553,18 @@ export const tokens = {
     "tier": "semantic",
     "group": "action"
   },
+  "--fh-section-label-color": {
+    "$value": "var(--fh-color-text)",
+    "$type": "color",
+    "tier": "semantic",
+    "group": "section"
+  },
+  "--fh-section-label-weight": {
+    "$value": "var(--fh-weight-heavy)",
+    "$type": "fontWeight",
+    "tier": "semantic",
+    "group": "section"
+  },
   "--fh-menu-opacity": {
     "$value": "0.86",
     "$type": "dimension",

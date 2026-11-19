@@ -201,20 +201,19 @@
 
 @layer fh.components {
   /* —— Menu extras: labels, icons, shortcuts, checks, danger —— */
-  /* The mono caps lines: quiet for labels, bold and full ink for the head's title. A shortcut is the Kbd part
+  /* The section labels: the head's title and every group label, one pattern (--fh-section-label-color, -weight). A shortcut is the Kbd part
      (content/kbd.css): a box per key. */
   :is(.fh-menu__label, .fh-menu__title) {
     margin: 0;
-    color: var(--fh-color-text-subtle);
+    color: var(--fh-section-label-color, var(--fh-color-text));
     font-family: var(--fh-font-mono);
     font-size: var(--_label);
-    font-weight: var(--fh-weight-regular);
+    font-weight: var(--fh-section-label-weight, var(--fh-weight-heavy));
     letter-spacing: var(--fh-menu-tracking, var(--fh-tracking-caps));
     line-height: var(--_leading);
     text-transform: uppercase;
   }
   .fh-menu__label { padding: var(--_pad-b) calc(var(--_pad-i) - var(--_frame)) var(--_gap); }
-  .fh-menu__head .fh-menu__title { color: var(--fh-color-text); font-weight: var(--_strong); }
   :is(.fh-menu, .fh-menu__sub) > :is(a, button, [role^="menuitem"]) > .fh-icon { --fh-icon-size: var(--_icon); color: var(--fh-color-text-subtle); }
   :is(.fh-menu, .fh-menu__sub) > :is(a, button, [role^="menuitem"]) > kbd { margin-inline-start: auto; }
   /* The note: a quiet word or two at the end of the row (a count, a state, where it goes). */

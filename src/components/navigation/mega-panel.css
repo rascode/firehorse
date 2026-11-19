@@ -113,7 +113,7 @@
     border-block-end: var(--_etch);
   }
 
-  /* The mono caps lines: quiet for labels and the count, full ink and bold for the title. */
+  /* The mono caps lines: the title and the group labels are section labels (full ink, heavy); the count stays quiet. */
   :is(.fh-mega__title, .fh-mega__count, .fh-mega__label, :where(.fh-mega) .fh-mega__grid h3) {
     margin: 0;
     color: var(--fh-color-text-subtle);
@@ -124,7 +124,7 @@
     line-height: var(--_leading);
     text-transform: uppercase;
   }
-  .fh-mega__head .fh-mega__title { color: var(--fh-color-text); font-weight: var(--_strong); }
+  :is(.fh-mega__title, .fh-mega__label, :where(.fh-mega) .fh-mega__grid h3) { color: var(--fh-section-label-color, var(--fh-color-text)); font-weight: var(--fh-section-label-weight, var(--fh-weight-heavy)); }
   :is(.fh-mega__label, .fh-mega .fh-mega__grid h3) { padding: var(--_pad-b) var(--_pad-i) var(--_gap); }
   .fh-mega .fh-mega__grid h3 a {
     color: inherit;

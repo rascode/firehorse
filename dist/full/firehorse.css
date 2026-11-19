@@ -369,6 +369,8 @@
     --fh-display-weight: var(--fh-weight-heavy);
     --fh-subheading-weight: var(--fh-weight-bold);
     --fh-action-label-weight: var(--fh-weight-heavy);
+    --fh-section-label-color: var(--fh-color-text);
+    --fh-section-label-weight: var(--fh-weight-heavy);
     --fh-menu-opacity: .86;
     --fh-color-surface-menu: color-mix(in oklab, var(--fh-color-surface-raised) calc(var(--fh-menu-opacity) * 100%), transparent);
     --fh-color-surface-chrome: light-dark(var(--fh-gray-150), var(--fh-gray-875));
@@ -4298,10 +4300,10 @@
   }
 
   :is(.fh-menu__label, .fh-menu__title) {
-    color: var(--fh-color-text-subtle);
+    color: var(--fh-section-label-color, var(--fh-color-text));
     font-family: var(--fh-font-mono);
     font-size: var(--_label);
-    font-weight: var(--fh-weight-regular);
+    font-weight: var(--fh-section-label-weight, var(--fh-weight-heavy));
     letter-spacing: var(--fh-menu-tracking, var(--fh-tracking-caps));
     line-height: var(--_leading);
     text-transform: uppercase;
@@ -4310,11 +4312,6 @@
 
   .fh-menu__label {
     padding: var(--_pad-b) calc(var(--_pad-i) - var(--_frame)) var(--_gap);
-  }
-
-  .fh-menu__head .fh-menu__title {
-    color: var(--fh-color-text);
-    font-weight: var(--_strong);
   }
 
   :is(.fh-menu, .fh-menu__sub) > :is(a, button, [role^="menuitem"]) > .fh-icon {
@@ -11881,9 +11878,9 @@
     margin: 0;
   }
 
-  .fh-mega__head .fh-mega__title {
-    color: var(--fh-color-text);
-    font-weight: var(--_strong);
+  :is(.fh-mega__title, .fh-mega__label, :where(.fh-mega) .fh-mega__grid h3) {
+    color: var(--fh-section-label-color, var(--fh-color-text));
+    font-weight: var(--fh-section-label-weight, var(--fh-weight-heavy));
   }
 
   :is(.fh-mega__label, .fh-mega .fh-mega__grid h3) {

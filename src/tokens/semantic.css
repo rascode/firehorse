@@ -40,6 +40,11 @@
     /* Every mono caps action label (buttons, action links, a menu's pill actions) carries one weight, so
        an action reads the same wherever it sits (Rascode, 2026-11-19: "a heavier weight, standardized"). */
     --fh-action-label-weight: var(--fh-weight-heavy);
+    /* Section labels: the mono caps line that names a group inside a menu or a panel (Send to an agent, Open with
+       the prompt, From your terminal, File, Show). Full ink and heavy, the same wherever one appears (Rascode,
+       2026-11-19: "make this a pattern"). */
+    --fh-section-label-color: var(--fh-color-text);
+    --fh-section-label-weight: var(--fh-weight-heavy);
     /* Menus and dropdowns: the raised surface (white on light) at an opacity a theme sets. */
     --fh-menu-opacity: 0.86;
     --fh-color-surface-menu: color-mix(in oklab, var(--fh-color-surface-raised) calc(var(--fh-menu-opacity) * 100%), transparent);
