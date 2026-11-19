@@ -4513,14 +4513,15 @@
       "url": "https://firehorse.rascode.dev/components/actions/action-and-link/",
       "summary": "Section CTAs and card actions: mono caps with a dashed underline and an arrow, at the caption size or one step larger (--lg), each in the ink or a tone (data-tone). Text links for running copy. A scroll cue is a line of heavy mono caps that ends in a down arrow, for under a hero; underline a phrase in it with fh-action__phrase.",
       "classes": [
+        "fh-cluster",
         "fh-action",
-        "fh-action--lg",
+        "fh-body-sm",
         "fh-link",
         "fh-link--quiet",
         "fh-action--cue",
         "fh-action__phrase"
       ],
-      "markup": "<a class=\"fh-action\" href=\"#c-action\" data-fh=\"ACT-1.1\">View all</a>",
+      "markup": "<div class=\"fh-cluster\"><span data-fh-size=\"xs\"><a class=\"fh-action\" data-fh=\"ACT-1.1\" href=\"#c-action\">View all</a></span><span data-fh-size=\"sm\"><a class=\"fh-action\" data-fh=\"ACT-1.1\" href=\"#c-action\">View all</a></span><span data-fh-size=\"md\"><a class=\"fh-action\" data-fh=\"ACT-1.1\" href=\"#c-action\">View all</a></span><span data-fh-size=\"lg\"><a class=\"fh-action\" data-fh=\"ACT-1.1\" href=\"#c-action\">View all</a></span><span data-fh-size=\"xl\"><a class=\"fh-action\" data-fh=\"ACT-1.1\" href=\"#c-action\">View all</a></span></div>",
       "groups": [
         {
           "id": "ACT-1",
@@ -4528,11 +4529,9 @@
           "summary": "",
           "variants": [
             "ACT-1.1",
-            "ACT-1.2",
-            "ACT-1.3",
-            "ACT-1.4"
+            "ACT-1.2"
           ],
-          "markup": "<a class=\"fh-action\" href=\"#c-action\" data-fh=\"ACT-1.1\">View all</a>",
+          "markup": "<div class=\"fh-cluster\"><span data-fh-size=\"xs\"><a class=\"fh-action\" data-fh=\"ACT-1.1\" href=\"#c-action\">View all</a></span><span data-fh-size=\"sm\"><a class=\"fh-action\" data-fh=\"ACT-1.1\" href=\"#c-action\">View all</a></span><span data-fh-size=\"md\"><a class=\"fh-action\" data-fh=\"ACT-1.1\" href=\"#c-action\">View all</a></span><span data-fh-size=\"lg\"><a class=\"fh-action\" data-fh=\"ACT-1.1\" href=\"#c-action\">View all</a></span><span data-fh-size=\"xl\"><a class=\"fh-action\" data-fh=\"ACT-1.1\" href=\"#c-action\">View all</a></span></div>",
           "markupFrom": "variant"
         },
         {
@@ -4543,7 +4542,7 @@
             "ACT-2.1",
             "ACT-2.2"
           ],
-          "markup": "<a class=\"fh-link\" href=\"#c-action\" data-fh=\"ACT-2.1\">Read the case study</a>",
+          "markup": "<div class=\"fh-cluster\"><span data-fh-size=\"xs\"><p class=\"fh-body-sm\">Read the <a class=\"fh-link\" data-fh=\"ACT-2.1\" href=\"#c-action\">size scale plan</a>.</p></span><span data-fh-size=\"sm\"><p class=\"fh-body-sm\">Read the <a class=\"fh-link\" data-fh=\"ACT-2.1\" href=\"#c-action\">size scale plan</a>.</p></span><span data-fh-size=\"md\"><p class=\"fh-body-sm\">Read the <a class=\"fh-link\" data-fh=\"ACT-2.1\" href=\"#c-action\">size scale plan</a>.</p></span><span data-fh-size=\"lg\"><p class=\"fh-body-sm\">Read the <a class=\"fh-link\" data-fh=\"ACT-2.1\" href=\"#c-action\">size scale plan</a>.</p></span><span data-fh-size=\"xl\"><p class=\"fh-body-sm\">Read the <a class=\"fh-link\" data-fh=\"ACT-2.1\" href=\"#c-action\">size scale plan</a>.</p></span></div>",
           "markupFrom": "variant"
         },
         {
@@ -4552,11 +4551,9 @@
           "summary": "",
           "variants": [
             "ACT-3.1",
-            "ACT-3.2",
-            "ACT-3.3",
-            "ACT-3.4"
+            "ACT-3.2"
           ],
-          "markup": "<p class=\"fh-action fh-action--cue\" data-fh=\"ACT-3.1\">The design system built for <u class=\"fh-action__phrase\">modern workflows</u></p>",
+          "markup": "<div class=\"fh-cluster\"><span data-fh-size=\"xs\"><p class=\"fh-action fh-action--cue\" data-fh=\"ACT-3.1\">Built for <u class=\"fh-action__phrase\">modern workflows</u></p></span><span data-fh-size=\"sm\"><p class=\"fh-action fh-action--cue\" data-fh=\"ACT-3.1\">Built for <u class=\"fh-action__phrase\">modern workflows</u></p></span><span data-fh-size=\"md\"><p class=\"fh-action fh-action--cue\" data-fh=\"ACT-3.1\">Built for <u class=\"fh-action__phrase\">modern workflows</u></p></span><span data-fh-size=\"lg\"><p class=\"fh-action fh-action--cue\" data-fh=\"ACT-3.1\">Built for <u class=\"fh-action__phrase\">modern workflows</u></p></span><span data-fh-size=\"xl\"><p class=\"fh-action fh-action--cue\" data-fh=\"ACT-3.1\">Built for <u class=\"fh-action__phrase\">modern workflows</u></p></span></div>",
           "markupFrom": "variant"
         }
       ],
@@ -4566,10 +4563,11 @@
           "group": "ACT-1",
           "name": "Action",
           "classes": [
+            "fh-cluster",
             "fh-action"
           ],
           "config": {},
-          "markup": "<a class=\"fh-action\" href=\"#c-action\" data-fh=\"ACT-1.1\">View all</a>",
+          "markup": "<div class=\"fh-cluster\"><span data-fh-size=\"xs\"><a class=\"fh-action\" data-fh=\"ACT-1.1\" href=\"#c-action\">View all</a></span><span data-fh-size=\"sm\"><a class=\"fh-action\" data-fh=\"ACT-1.1\" href=\"#c-action\">View all</a></span><span data-fh-size=\"md\"><a class=\"fh-action\" data-fh=\"ACT-1.1\" href=\"#c-action\">View all</a></span><span data-fh-size=\"lg\"><a class=\"fh-action\" data-fh=\"ACT-1.1\" href=\"#c-action\">View all</a></span><span data-fh-size=\"xl\"><a class=\"fh-action\" data-fh=\"ACT-1.1\" href=\"#c-action\">View all</a></span></div>",
           "tier": "free"
         },
         {
@@ -4577,34 +4575,11 @@
           "group": "ACT-1",
           "name": "Toned",
           "classes": [
+            "fh-cluster",
             "fh-action"
           ],
           "config": {},
-          "markup": "<a class=\"fh-action\" data-tone=\"teal\" href=\"#c-action\" data-fh=\"ACT-1.2\">Explore data architecture</a>",
-          "tier": "free"
-        },
-        {
-          "id": "ACT-1.3",
-          "group": "ACT-1",
-          "name": "Large",
-          "classes": [
-            "fh-action",
-            "fh-action--lg"
-          ],
-          "config": {},
-          "markup": "<a class=\"fh-action fh-action--lg\" href=\"#c-action\" data-fh=\"ACT-1.3\">View all services</a>",
-          "tier": "free"
-        },
-        {
-          "id": "ACT-1.4",
-          "group": "ACT-1",
-          "name": "Large, toned",
-          "classes": [
-            "fh-action",
-            "fh-action--lg"
-          ],
-          "config": {},
-          "markup": "<a class=\"fh-action fh-action--lg\" data-tone=\"teal\" href=\"#c-action\" data-fh=\"ACT-1.4\">Explore every service</a>",
+          "markup": "<div class=\"fh-cluster\"><span data-fh-size=\"xs\"><a class=\"fh-action\" data-fh=\"ACT-1.2\" data-tone=\"teal\" href=\"#c-action\">View all</a></span><span data-fh-size=\"sm\"><a class=\"fh-action\" data-fh=\"ACT-1.2\" data-tone=\"teal\" href=\"#c-action\">View all</a></span><span data-fh-size=\"md\"><a class=\"fh-action\" data-fh=\"ACT-1.2\" data-tone=\"teal\" href=\"#c-action\">View all</a></span><span data-fh-size=\"lg\"><a class=\"fh-action\" data-fh=\"ACT-1.2\" data-tone=\"teal\" href=\"#c-action\">View all</a></span><span data-fh-size=\"xl\"><a class=\"fh-action\" data-fh=\"ACT-1.2\" data-tone=\"teal\" href=\"#c-action\">View all</a></span></div>",
           "tier": "free"
         },
         {
@@ -4612,10 +4587,12 @@
           "group": "ACT-2",
           "name": "Text link",
           "classes": [
+            "fh-cluster",
+            "fh-body-sm",
             "fh-link"
           ],
           "config": {},
-          "markup": "<a class=\"fh-link\" href=\"#c-action\" data-fh=\"ACT-2.1\">Read the case study</a>",
+          "markup": "<div class=\"fh-cluster\"><span data-fh-size=\"xs\"><p class=\"fh-body-sm\">Read the <a class=\"fh-link\" data-fh=\"ACT-2.1\" href=\"#c-action\">size scale plan</a>.</p></span><span data-fh-size=\"sm\"><p class=\"fh-body-sm\">Read the <a class=\"fh-link\" data-fh=\"ACT-2.1\" href=\"#c-action\">size scale plan</a>.</p></span><span data-fh-size=\"md\"><p class=\"fh-body-sm\">Read the <a class=\"fh-link\" data-fh=\"ACT-2.1\" href=\"#c-action\">size scale plan</a>.</p></span><span data-fh-size=\"lg\"><p class=\"fh-body-sm\">Read the <a class=\"fh-link\" data-fh=\"ACT-2.1\" href=\"#c-action\">size scale plan</a>.</p></span><span data-fh-size=\"xl\"><p class=\"fh-body-sm\">Read the <a class=\"fh-link\" data-fh=\"ACT-2.1\" href=\"#c-action\">size scale plan</a>.</p></span></div>",
           "tier": "free"
         },
         {
@@ -4623,11 +4600,13 @@
           "group": "ACT-2",
           "name": "Quiet link",
           "classes": [
+            "fh-cluster",
+            "fh-body-sm",
             "fh-link",
             "fh-link--quiet"
           ],
           "config": {},
-          "markup": "<a class=\"fh-link fh-link--quiet\" href=\"#c-action\" data-fh=\"ACT-2.2\">Read the case study</a>",
+          "markup": "<div class=\"fh-cluster\"><span data-fh-size=\"xs\"><p class=\"fh-body-sm\">Read the <a class=\"fh-link fh-link--quiet\" data-fh=\"ACT-2.2\" href=\"#c-action\">size scale plan</a>.</p></span><span data-fh-size=\"sm\"><p class=\"fh-body-sm\">Read the <a class=\"fh-link fh-link--quiet\" data-fh=\"ACT-2.2\" href=\"#c-action\">size scale plan</a>.</p></span><span data-fh-size=\"md\"><p class=\"fh-body-sm\">Read the <a class=\"fh-link fh-link--quiet\" data-fh=\"ACT-2.2\" href=\"#c-action\">size scale plan</a>.</p></span><span data-fh-size=\"lg\"><p class=\"fh-body-sm\">Read the <a class=\"fh-link fh-link--quiet\" data-fh=\"ACT-2.2\" href=\"#c-action\">size scale plan</a>.</p></span><span data-fh-size=\"xl\"><p class=\"fh-body-sm\">Read the <a class=\"fh-link fh-link--quiet\" data-fh=\"ACT-2.2\" href=\"#c-action\">size scale plan</a>.</p></span></div>",
           "tier": "free"
         },
         {
@@ -4635,12 +4614,13 @@
           "group": "ACT-3",
           "name": "Scroll cue",
           "classes": [
+            "fh-cluster",
             "fh-action",
             "fh-action--cue",
             "fh-action__phrase"
           ],
           "config": {},
-          "markup": "<p class=\"fh-action fh-action--cue\" data-fh=\"ACT-3.1\">The design system built for <u class=\"fh-action__phrase\">modern workflows</u></p>",
+          "markup": "<div class=\"fh-cluster\"><span data-fh-size=\"xs\"><p class=\"fh-action fh-action--cue\" data-fh=\"ACT-3.1\">Built for <u class=\"fh-action__phrase\">modern workflows</u></p></span><span data-fh-size=\"sm\"><p class=\"fh-action fh-action--cue\" data-fh=\"ACT-3.1\">Built for <u class=\"fh-action__phrase\">modern workflows</u></p></span><span data-fh-size=\"md\"><p class=\"fh-action fh-action--cue\" data-fh=\"ACT-3.1\">Built for <u class=\"fh-action__phrase\">modern workflows</u></p></span><span data-fh-size=\"lg\"><p class=\"fh-action fh-action--cue\" data-fh=\"ACT-3.1\">Built for <u class=\"fh-action__phrase\">modern workflows</u></p></span><span data-fh-size=\"xl\"><p class=\"fh-action fh-action--cue\" data-fh=\"ACT-3.1\">Built for <u class=\"fh-action__phrase\">modern workflows</u></p></span></div>",
           "tier": "free"
         },
         {
@@ -4648,47 +4628,21 @@
           "group": "ACT-3",
           "name": "Scroll cue, toned",
           "classes": [
+            "fh-cluster",
             "fh-action",
             "fh-action--cue",
             "fh-action__phrase"
           ],
           "config": {},
-          "markup": "<p class=\"fh-action fh-action--cue\" data-tone=\"teal\" data-fh=\"ACT-3.2\">The design system built for <u class=\"fh-action__phrase\">modern workflows</u></p>",
-          "tier": "free"
-        },
-        {
-          "id": "ACT-3.3",
-          "group": "ACT-3",
-          "name": "Scroll cue, large",
-          "classes": [
-            "fh-action",
-            "fh-action--cue",
-            "fh-action--lg",
-            "fh-action__phrase"
-          ],
-          "config": {},
-          "markup": "<p class=\"fh-action fh-action--cue fh-action--lg\" data-fh=\"ACT-3.3\">The design system built for <u class=\"fh-action__phrase\">modern workflows</u></p>",
-          "tier": "free"
-        },
-        {
-          "id": "ACT-3.4",
-          "group": "ACT-3",
-          "name": "Scroll cue, large, toned",
-          "classes": [
-            "fh-action",
-            "fh-action--cue",
-            "fh-action--lg",
-            "fh-action__phrase"
-          ],
-          "config": {},
-          "markup": "<p class=\"fh-action fh-action--cue fh-action--lg\" data-tone=\"teal\" data-fh=\"ACT-3.4\">The design system built for <u class=\"fh-action__phrase\">modern workflows</u></p>",
+          "markup": "<div class=\"fh-cluster\"><span data-fh-size=\"xs\"><p class=\"fh-action fh-action--cue\" data-fh=\"ACT-3.2\" data-tone=\"teal\">Built for <u class=\"fh-action__phrase\">modern workflows</u></p></span><span data-fh-size=\"sm\"><p class=\"fh-action fh-action--cue\" data-fh=\"ACT-3.2\" data-tone=\"teal\">Built for <u class=\"fh-action__phrase\">modern workflows</u></p></span><span data-fh-size=\"md\"><p class=\"fh-action fh-action--cue\" data-fh=\"ACT-3.2\" data-tone=\"teal\">Built for <u class=\"fh-action__phrase\">modern workflows</u></p></span><span data-fh-size=\"lg\"><p class=\"fh-action fh-action--cue\" data-fh=\"ACT-3.2\" data-tone=\"teal\">Built for <u class=\"fh-action__phrase\">modern workflows</u></p></span><span data-fh-size=\"xl\"><p class=\"fh-action fh-action--cue\" data-fh=\"ACT-3.2\" data-tone=\"teal\">Built for <u class=\"fh-action__phrase\">modern workflows</u></p></span></div>",
           "tier": "free"
         }
       ],
       "stageClasses": [
         "fh-dl",
+        "fh-cluster",
         "fh-action",
-        "fh-action--lg",
+        "fh-body-sm",
         "fh-link",
         "fh-link--quiet",
         "fh-action--cue",
@@ -15792,6 +15746,10 @@
     }
   ],
   "moved": {
+    "ACT-1.3": "ACT-1.1",
+    "ACT-1.4": "ACT-1.2",
+    "ACT-3.3": "ACT-3.1",
+    "ACT-3.4": "ACT-3.2",
     "AUT-01": "AUT-1.1",
     "AUT-02": "AUT-1.2",
     "AUT-03": "AUT-1.3",

@@ -1202,7 +1202,7 @@ Every part below shows read, edit and `--lg`, in that order (generated from the 
 <div class="fh-cluster">
   <span class="fh-value fh-value--action" data-fh="VAL-9.5"><a class="fh-action" href="#c-values-link" data-fh="ACT-1">Open invoice</a></span>
   <span class="fh-value fh-value--action" data-mode="edit" title="An action is computed: it stays as it is while editing" data-fh="VAL-9.5"><a class="fh-action" href="#c-values-link" data-fh="ACT-1">Open invoice</a></span>
-  <span class="fh-value fh-value--action fh-value--lg" data-fh="VAL-9.5"><a class="fh-action fh-action--lg" href="#c-values-link" data-fh="ACT-1">Open invoice</a></span>
+  <span class="fh-value fh-value--action fh-value--lg" data-fh="VAL-9.5"><a class="fh-action" data-fh-size="lg" href="#c-values-link" data-fh="ACT-1">Open invoice</a></span>
 </div>
 ```
 
@@ -1368,7 +1368,7 @@ Owners see the breach in their next relay readout.</textarea></div>
 <div class="fh-cluster">
   <span class="fh-value fh-value--action" data-fh="VAL-9.5"><a class="fh-action" href="#c-values-link" data-fh="ACT-1">Open invoice</a></span>
   <span class="fh-value fh-value--action" data-mode="edit" title="An action is computed: it stays as it is while editing" data-fh="VAL-9.5"><a class="fh-action" href="#c-values-link" data-fh="ACT-1">Open invoice</a></span>
-  <span class="fh-value fh-value--action fh-value--lg" data-fh="VAL-9.5"><a class="fh-action fh-action--lg" href="#c-values-link" data-fh="ACT-1">Open invoice</a></span>
+  <span class="fh-value fh-value--action fh-value--lg" data-fh="VAL-9.5"><a class="fh-action" data-fh-size="lg" href="#c-values-link" data-fh="ACT-1">Open invoice</a></span>
 </div>
 ```
 

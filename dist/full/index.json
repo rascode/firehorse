@@ -5146,14 +5146,15 @@
       "url": "https://firehorse.rascode.dev/components/actions/action-and-link/",
       "summary": "Section CTAs and card actions: mono caps with a dashed underline and an arrow, at the caption size or one step larger (--lg), each in the ink or a tone (data-tone). Text links for running copy. A scroll cue is a line of heavy mono caps that ends in a down arrow, for under a hero; underline a phrase in it with fh-action__phrase.",
       "classes": [
+        "fh-cluster",
         "fh-action",
-        "fh-action--lg",
+        "fh-body-sm",
         "fh-link",
         "fh-link--quiet",
         "fh-action--cue",
         "fh-action__phrase"
       ],
-      "markup": "<a class=\"fh-action\" href=\"#c-action\" data-fh=\"ACT-1.1\">View all</a>",
+      "markup": "<div class=\"fh-cluster\"><span data-fh-size=\"xs\"><a class=\"fh-action\" data-fh=\"ACT-1.1\" href=\"#c-action\">View all</a></span><span data-fh-size=\"sm\"><a class=\"fh-action\" data-fh=\"ACT-1.1\" href=\"#c-action\">View all</a></span><span data-fh-size=\"md\"><a class=\"fh-action\" data-fh=\"ACT-1.1\" href=\"#c-action\">View all</a></span><span data-fh-size=\"lg\"><a class=\"fh-action\" data-fh=\"ACT-1.1\" href=\"#c-action\">View all</a></span><span data-fh-size=\"xl\"><a class=\"fh-action\" data-fh=\"ACT-1.1\" href=\"#c-action\">View all</a></span></div>",
       "groups": [
         {
           "id": "ACT-1",
@@ -5161,11 +5162,9 @@
           "summary": "",
           "variants": [
             "ACT-1.1",
-            "ACT-1.2",
-            "ACT-1.3",
-            "ACT-1.4"
+            "ACT-1.2"
           ],
-          "markup": "<a class=\"fh-action\" href=\"#c-action\" data-fh=\"ACT-1.1\">View all</a>",
+          "markup": "<div class=\"fh-cluster\"><span data-fh-size=\"xs\"><a class=\"fh-action\" data-fh=\"ACT-1.1\" href=\"#c-action\">View all</a></span><span data-fh-size=\"sm\"><a class=\"fh-action\" data-fh=\"ACT-1.1\" href=\"#c-action\">View all</a></span><span data-fh-size=\"md\"><a class=\"fh-action\" data-fh=\"ACT-1.1\" href=\"#c-action\">View all</a></span><span data-fh-size=\"lg\"><a class=\"fh-action\" data-fh=\"ACT-1.1\" href=\"#c-action\">View all</a></span><span data-fh-size=\"xl\"><a class=\"fh-action\" data-fh=\"ACT-1.1\" href=\"#c-action\">View all</a></span></div>",
           "markupFrom": "variant"
         },
         {
@@ -5176,7 +5175,7 @@
             "ACT-2.1",
             "ACT-2.2"
           ],
-          "markup": "<a class=\"fh-link\" href=\"#c-action\" data-fh=\"ACT-2.1\">Read the case study</a>",
+          "markup": "<div class=\"fh-cluster\"><span data-fh-size=\"xs\"><p class=\"fh-body-sm\">Read the <a class=\"fh-link\" data-fh=\"ACT-2.1\" href=\"#c-action\">size scale plan</a>.</p></span><span data-fh-size=\"sm\"><p class=\"fh-body-sm\">Read the <a class=\"fh-link\" data-fh=\"ACT-2.1\" href=\"#c-action\">size scale plan</a>.</p></span><span data-fh-size=\"md\"><p class=\"fh-body-sm\">Read the <a class=\"fh-link\" data-fh=\"ACT-2.1\" href=\"#c-action\">size scale plan</a>.</p></span><span data-fh-size=\"lg\"><p class=\"fh-body-sm\">Read the <a class=\"fh-link\" data-fh=\"ACT-2.1\" href=\"#c-action\">size scale plan</a>.</p></span><span data-fh-size=\"xl\"><p class=\"fh-body-sm\">Read the <a class=\"fh-link\" data-fh=\"ACT-2.1\" href=\"#c-action\">size scale plan</a>.</p></span></div>",
           "markupFrom": "variant"
         },
         {
@@ -5185,11 +5184,9 @@
           "summary": "",
           "variants": [
             "ACT-3.1",
-            "ACT-3.2",
-            "ACT-3.3",
-            "ACT-3.4"
+            "ACT-3.2"
           ],
-          "markup": "<p class=\"fh-action fh-action--cue\" data-fh=\"ACT-3.1\">The design system built for <u class=\"fh-action__phrase\">modern workflows</u></p>",
+          "markup": "<div class=\"fh-cluster\"><span data-fh-size=\"xs\"><p class=\"fh-action fh-action--cue\" data-fh=\"ACT-3.1\">Built for <u class=\"fh-action__phrase\">modern workflows</u></p></span><span data-fh-size=\"sm\"><p class=\"fh-action fh-action--cue\" data-fh=\"ACT-3.1\">Built for <u class=\"fh-action__phrase\">modern workflows</u></p></span><span data-fh-size=\"md\"><p class=\"fh-action fh-action--cue\" data-fh=\"ACT-3.1\">Built for <u class=\"fh-action__phrase\">modern workflows</u></p></span><span data-fh-size=\"lg\"><p class=\"fh-action fh-action--cue\" data-fh=\"ACT-3.1\">Built for <u class=\"fh-action__phrase\">modern workflows</u></p></span><span data-fh-size=\"xl\"><p class=\"fh-action fh-action--cue\" data-fh=\"ACT-3.1\">Built for <u class=\"fh-action__phrase\">modern workflows</u></p></span></div>",
           "markupFrom": "variant"
         }
       ],
@@ -5199,10 +5196,11 @@
           "group": "ACT-1",
           "name": "Action",
           "classes": [
+            "fh-cluster",
             "fh-action"
           ],
           "config": {},
-          "markup": "<a class=\"fh-action\" href=\"#c-action\" data-fh=\"ACT-1.1\">View all</a>",
+          "markup": "<div class=\"fh-cluster\"><span data-fh-size=\"xs\"><a class=\"fh-action\" data-fh=\"ACT-1.1\" href=\"#c-action\">View all</a></span><span data-fh-size=\"sm\"><a class=\"fh-action\" data-fh=\"ACT-1.1\" href=\"#c-action\">View all</a></span><span data-fh-size=\"md\"><a class=\"fh-action\" data-fh=\"ACT-1.1\" href=\"#c-action\">View all</a></span><span data-fh-size=\"lg\"><a class=\"fh-action\" data-fh=\"ACT-1.1\" href=\"#c-action\">View all</a></span><span data-fh-size=\"xl\"><a class=\"fh-action\" data-fh=\"ACT-1.1\" href=\"#c-action\">View all</a></span></div>",
           "status": "live",
           "tier": "free"
         },
@@ -5211,36 +5209,11 @@
           "group": "ACT-1",
           "name": "Toned",
           "classes": [
+            "fh-cluster",
             "fh-action"
           ],
           "config": {},
-          "markup": "<a class=\"fh-action\" data-tone=\"teal\" href=\"#c-action\" data-fh=\"ACT-1.2\">Explore data architecture</a>",
-          "status": "live",
-          "tier": "free"
-        },
-        {
-          "id": "ACT-1.3",
-          "group": "ACT-1",
-          "name": "Large",
-          "classes": [
-            "fh-action",
-            "fh-action--lg"
-          ],
-          "config": {},
-          "markup": "<a class=\"fh-action fh-action--lg\" href=\"#c-action\" data-fh=\"ACT-1.3\">View all services</a>",
-          "status": "live",
-          "tier": "free"
-        },
-        {
-          "id": "ACT-1.4",
-          "group": "ACT-1",
-          "name": "Large, toned",
-          "classes": [
-            "fh-action",
-            "fh-action--lg"
-          ],
-          "config": {},
-          "markup": "<a class=\"fh-action fh-action--lg\" data-tone=\"teal\" href=\"#c-action\" data-fh=\"ACT-1.4\">Explore every service</a>",
+          "markup": "<div class=\"fh-cluster\"><span data-fh-size=\"xs\"><a class=\"fh-action\" data-fh=\"ACT-1.2\" data-tone=\"teal\" href=\"#c-action\">View all</a></span><span data-fh-size=\"sm\"><a class=\"fh-action\" data-fh=\"ACT-1.2\" data-tone=\"teal\" href=\"#c-action\">View all</a></span><span data-fh-size=\"md\"><a class=\"fh-action\" data-fh=\"ACT-1.2\" data-tone=\"teal\" href=\"#c-action\">View all</a></span><span data-fh-size=\"lg\"><a class=\"fh-action\" data-fh=\"ACT-1.2\" data-tone=\"teal\" href=\"#c-action\">View all</a></span><span data-fh-size=\"xl\"><a class=\"fh-action\" data-fh=\"ACT-1.2\" data-tone=\"teal\" href=\"#c-action\">View all</a></span></div>",
           "status": "live",
           "tier": "free"
         },
@@ -5249,10 +5222,12 @@
           "group": "ACT-2",
           "name": "Text link",
           "classes": [
+            "fh-cluster",
+            "fh-body-sm",
             "fh-link"
           ],
           "config": {},
-          "markup": "<a class=\"fh-link\" href=\"#c-action\" data-fh=\"ACT-2.1\">Read the case study</a>",
+          "markup": "<div class=\"fh-cluster\"><span data-fh-size=\"xs\"><p class=\"fh-body-sm\">Read the <a class=\"fh-link\" data-fh=\"ACT-2.1\" href=\"#c-action\">size scale plan</a>.</p></span><span data-fh-size=\"sm\"><p class=\"fh-body-sm\">Read the <a class=\"fh-link\" data-fh=\"ACT-2.1\" href=\"#c-action\">size scale plan</a>.</p></span><span data-fh-size=\"md\"><p class=\"fh-body-sm\">Read the <a class=\"fh-link\" data-fh=\"ACT-2.1\" href=\"#c-action\">size scale plan</a>.</p></span><span data-fh-size=\"lg\"><p class=\"fh-body-sm\">Read the <a class=\"fh-link\" data-fh=\"ACT-2.1\" href=\"#c-action\">size scale plan</a>.</p></span><span data-fh-size=\"xl\"><p class=\"fh-body-sm\">Read the <a class=\"fh-link\" data-fh=\"ACT-2.1\" href=\"#c-action\">size scale plan</a>.</p></span></div>",
           "status": "live",
           "tier": "free"
         },
@@ -5261,11 +5236,13 @@
           "group": "ACT-2",
           "name": "Quiet link",
           "classes": [
+            "fh-cluster",
+            "fh-body-sm",
             "fh-link",
             "fh-link--quiet"
           ],
           "config": {},
-          "markup": "<a class=\"fh-link fh-link--quiet\" href=\"#c-action\" data-fh=\"ACT-2.2\">Read the case study</a>",
+          "markup": "<div class=\"fh-cluster\"><span data-fh-size=\"xs\"><p class=\"fh-body-sm\">Read the <a class=\"fh-link fh-link--quiet\" data-fh=\"ACT-2.2\" href=\"#c-action\">size scale plan</a>.</p></span><span data-fh-size=\"sm\"><p class=\"fh-body-sm\">Read the <a class=\"fh-link fh-link--quiet\" data-fh=\"ACT-2.2\" href=\"#c-action\">size scale plan</a>.</p></span><span data-fh-size=\"md\"><p class=\"fh-body-sm\">Read the <a class=\"fh-link fh-link--quiet\" data-fh=\"ACT-2.2\" href=\"#c-action\">size scale plan</a>.</p></span><span data-fh-size=\"lg\"><p class=\"fh-body-sm\">Read the <a class=\"fh-link fh-link--quiet\" data-fh=\"ACT-2.2\" href=\"#c-action\">size scale plan</a>.</p></span><span data-fh-size=\"xl\"><p class=\"fh-body-sm\">Read the <a class=\"fh-link fh-link--quiet\" data-fh=\"ACT-2.2\" href=\"#c-action\">size scale plan</a>.</p></span></div>",
           "status": "live",
           "tier": "free"
         },
@@ -5274,12 +5251,13 @@
           "group": "ACT-3",
           "name": "Scroll cue",
           "classes": [
+            "fh-cluster",
             "fh-action",
             "fh-action--cue",
             "fh-action__phrase"
           ],
           "config": {},
-          "markup": "<p class=\"fh-action fh-action--cue\" data-fh=\"ACT-3.1\">The design system built for <u class=\"fh-action__phrase\">modern workflows</u></p>",
+          "markup": "<div class=\"fh-cluster\"><span data-fh-size=\"xs\"><p class=\"fh-action fh-action--cue\" data-fh=\"ACT-3.1\">Built for <u class=\"fh-action__phrase\">modern workflows</u></p></span><span data-fh-size=\"sm\"><p class=\"fh-action fh-action--cue\" data-fh=\"ACT-3.1\">Built for <u class=\"fh-action__phrase\">modern workflows</u></p></span><span data-fh-size=\"md\"><p class=\"fh-action fh-action--cue\" data-fh=\"ACT-3.1\">Built for <u class=\"fh-action__phrase\">modern workflows</u></p></span><span data-fh-size=\"lg\"><p class=\"fh-action fh-action--cue\" data-fh=\"ACT-3.1\">Built for <u class=\"fh-action__phrase\">modern workflows</u></p></span><span data-fh-size=\"xl\"><p class=\"fh-action fh-action--cue\" data-fh=\"ACT-3.1\">Built for <u class=\"fh-action__phrase\">modern workflows</u></p></span></div>",
           "status": "live",
           "tier": "free"
         },
@@ -5288,50 +5266,22 @@
           "group": "ACT-3",
           "name": "Scroll cue, toned",
           "classes": [
+            "fh-cluster",
             "fh-action",
             "fh-action--cue",
             "fh-action__phrase"
           ],
           "config": {},
-          "markup": "<p class=\"fh-action fh-action--cue\" data-tone=\"teal\" data-fh=\"ACT-3.2\">The design system built for <u class=\"fh-action__phrase\">modern workflows</u></p>",
-          "status": "live",
-          "tier": "free"
-        },
-        {
-          "id": "ACT-3.3",
-          "group": "ACT-3",
-          "name": "Scroll cue, large",
-          "classes": [
-            "fh-action",
-            "fh-action--cue",
-            "fh-action--lg",
-            "fh-action__phrase"
-          ],
-          "config": {},
-          "markup": "<p class=\"fh-action fh-action--cue fh-action--lg\" data-fh=\"ACT-3.3\">The design system built for <u class=\"fh-action__phrase\">modern workflows</u></p>",
-          "status": "live",
-          "tier": "free"
-        },
-        {
-          "id": "ACT-3.4",
-          "group": "ACT-3",
-          "name": "Scroll cue, large, toned",
-          "classes": [
-            "fh-action",
-            "fh-action--cue",
-            "fh-action--lg",
-            "fh-action__phrase"
-          ],
-          "config": {},
-          "markup": "<p class=\"fh-action fh-action--cue fh-action--lg\" data-tone=\"teal\" data-fh=\"ACT-3.4\">The design system built for <u class=\"fh-action__phrase\">modern workflows</u></p>",
+          "markup": "<div class=\"fh-cluster\"><span data-fh-size=\"xs\"><p class=\"fh-action fh-action--cue\" data-fh=\"ACT-3.2\" data-tone=\"teal\">Built for <u class=\"fh-action__phrase\">modern workflows</u></p></span><span data-fh-size=\"sm\"><p class=\"fh-action fh-action--cue\" data-fh=\"ACT-3.2\" data-tone=\"teal\">Built for <u class=\"fh-action__phrase\">modern workflows</u></p></span><span data-fh-size=\"md\"><p class=\"fh-action fh-action--cue\" data-fh=\"ACT-3.2\" data-tone=\"teal\">Built for <u class=\"fh-action__phrase\">modern workflows</u></p></span><span data-fh-size=\"lg\"><p class=\"fh-action fh-action--cue\" data-fh=\"ACT-3.2\" data-tone=\"teal\">Built for <u class=\"fh-action__phrase\">modern workflows</u></p></span><span data-fh-size=\"xl\"><p class=\"fh-action fh-action--cue\" data-fh=\"ACT-3.2\" data-tone=\"teal\">Built for <u class=\"fh-action__phrase\">modern workflows</u></p></span></div>",
           "status": "live",
           "tier": "free"
         }
       ],
       "stageClasses": [
         "fh-dl",
+        "fh-cluster",
         "fh-action",
-        "fh-action--lg",
+        "fh-body-sm",
         "fh-link",
         "fh-link--quiet",
         "fh-action--cue",
@@ -29855,7 +29805,6 @@
         "fh-value--link-chip",
         "fh-value--action",
         "fh-action",
-        "fh-action--lg",
         "fh-value--url-input",
         "fh-value--email-input",
         "fh-value--phone-input",
@@ -30094,7 +30043,7 @@
             "VAL-9.9",
             "VAL-9.10"
           ],
-          "markup": "<div class=\"fh-stack fh-stack--lg\">\n<div class=\"fh-cluster\">\n  <span class=\"fh-value fh-value--link\" data-fh=\"VAL-9.1\"><a class=\"fh-link\" href=\"https://firehorse.rascode.dev/data/\" title=\"https://firehorse.rascode.dev/data/\" data-fh=\"ACT-2.1\">firehorse.rascode.dev/data</a></span>\n  <span class=\"fh-value fh-value--link\" data-mode=\"edit\" data-fh=\"VAL-9.1\"><input class=\"fh-value__input\" type=\"url\" value=\"https://firehorse.rascode.dev/data/\" aria-label=\"Website\"></span>\n  <span class=\"fh-value fh-value--link fh-value--lg\" data-fh=\"VAL-9.1\"><a class=\"fh-link\" href=\"https://firehorse.rascode.dev/data/\" title=\"https://firehorse.rascode.dev/data/\" data-fh=\"ACT-2.1\">firehorse.rascode.dev/data</a></span>\n  <span class=\"fh-value\" data-empty data-fh=\"VAL-9.1\"><span aria-hidden=\"true\">—</span><span class=\"fh-sr-only\">Empty</span></span>\n</div>\n<div class=\"fh-cluster\">\n  <span class=\"fh-value fh-value--email\" data-fh=\"VAL-9.2\"><a class=\"fh-link\" href=\"mailto:ava@northwind.example\" data-fh=\"ACT-2.1\">ava@northwind.example</a></span>\n  <span class=\"fh-value fh-value--email\" data-mode=\"edit\" data-fh=\"VAL-9.2\"><input class=\"fh-value__input\" type=\"email\" value=\"ava@northwind.example\" aria-label=\"Email\"></span>\n  <span class=\"fh-value fh-value--email fh-value--lg\" data-fh=\"VAL-9.2\"><a class=\"fh-link\" href=\"mailto:ava@northwind.example\" data-fh=\"ACT-2.1\">ava@northwind.example</a></span>\n</div>\n<div class=\"fh-cluster\">\n  <span class=\"fh-value fh-value--phone fh-value--tabular\" data-fh=\"VAL-9.3\"><a class=\"fh-link\" href=\"tel:+17045550142\" data-fh=\"ACT-2.1\">+1 704 555 0142</a></span>\n  <span class=\"fh-value fh-value--phone fh-value--tabular\" data-mode=\"edit\" data-fh=\"VAL-9.3\"><input class=\"fh-value__input\" type=\"tel\" value=\"+1 704 555 0142\" aria-label=\"Phone\"></span>\n  <span class=\"fh-value fh-value--phone fh-value--tabular fh-value--lg\" data-fh=\"VAL-9.3\"><a class=\"fh-link\" href=\"tel:+17045550142\" data-fh=\"ACT-2.1\">+1 704 555 0142</a></span>\n</div>\n<div class=\"fh-cluster\">\n  <span class=\"fh-value fh-value--link-chip\" data-fh=\"VAL-9.4\"><a class=\"fh-chip fh-chip--sm\" data-tone=\"sky\" href=\"https://firehorse.rascode.dev/\" data-fh=\"CHP\"><i class=\"fh-icon fh-icon--link\" aria-hidden=\"true\"></i>firehorse.rascode.dev</a></span>\n  <span class=\"fh-value fh-value--link-chip\" data-mode=\"edit\" data-fh=\"VAL-9.4\"><span class=\"fh-chip fh-chip--sm\" data-tone=\"sky\" data-fh=\"CHP\"><i class=\"fh-icon fh-icon--link\" aria-hidden=\"true\"></i><input class=\"fh-value__input\" type=\"url\" value=\"firehorse.rascode.dev\" aria-label=\"Website\"></span></span>\n  <span class=\"fh-value fh-value--link-chip fh-value--lg\" data-fh=\"VAL-9.4\"><a class=\"fh-chip\" data-tone=\"sky\" href=\"https://firehorse.rascode.dev/\" data-fh=\"CHP\"><i class=\"fh-icon fh-icon--link\" aria-hidden=\"true\"></i>firehorse.rascode.dev</a></span>\n</div>\n<div class=\"fh-cluster\">\n  <span class=\"fh-value fh-value--action\" data-fh=\"VAL-9.5\"><a class=\"fh-action\" href=\"#c-values-link\" data-fh=\"ACT-1\">Open invoice</a></span>\n  <span class=\"fh-value fh-value--action\" data-mode=\"edit\" title=\"An action is computed: it stays as it is while editing\" data-fh=\"VAL-9.5\"><a class=\"fh-action\" href=\"#c-values-link\" data-fh=\"ACT-1\">Open invoice</a></span>\n  <span class=\"fh-value fh-value--action fh-value--lg\" data-fh=\"VAL-9.5\"><a class=\"fh-action fh-action--lg\" href=\"#c-values-link\" data-fh=\"ACT-1\">Open invoice</a></span>\n</div>\n<div class=\"fh-stack\">\n  <div class=\"fh-value fh-value--url-input fh-value--field\" data-mode=\"read\" data-fh=\"VAL-9.6\"><div class=\"fh-input-group\" data-fh=\"FLD\"><span>https://</span><input class=\"fh-input\" type=\"url\" value=\"firehorse.rascode.dev/data\" aria-label=\"Website\" readonly data-fh=\"FLD\"></div></div>\n  <div class=\"fh-value fh-value--url-input fh-value--field\" data-mode=\"edit\" data-fh=\"VAL-9.6\"><div class=\"fh-input-group\" data-fh=\"FLD\"><span>https://</span><input class=\"fh-input\" type=\"url\" value=\"firehorse.rascode.dev/data\" aria-label=\"Website\" data-fh=\"FLD\"></div></div>\n  <div class=\"fh-value fh-value--url-input fh-value--field fh-value--lg\" data-mode=\"edit\" data-fh=\"VAL-9.6\"><div class=\"fh-input-group\" data-fh=\"FLD\"><span>https://</span><input class=\"fh-input\" type=\"url\" value=\"firehorse.rascode.dev/data\" aria-label=\"Website\" data-fh=\"FLD\"></div></div>\n</div>\n<div class=\"fh-stack\">\n  <div class=\"fh-value fh-value--email-input fh-value--field\" data-mode=\"read\" data-fh=\"VAL-9.7\"><input class=\"fh-input\" type=\"email\" value=\"ava@northwind.example\" aria-label=\"Email\" readonly data-fh=\"FLD\"></div>\n  <div class=\"fh-value fh-value--email-input fh-value--field\" data-mode=\"edit\" data-fh=\"VAL-9.7\"><input class=\"fh-input\" type=\"email\" value=\"ava@northwind.example\" aria-label=\"Email\" data-fh=\"FLD\"></div>\n  <div class=\"fh-value fh-value--email-input fh-value--field fh-value--lg\" data-mode=\"edit\" data-fh=\"VAL-9.7\"><input class=\"fh-input\" type=\"email\" value=\"ava@northwind.example\" aria-label=\"Email\" data-fh=\"FLD\"></div>\n</div>\n<div class=\"fh-stack\">\n  <div class=\"fh-value fh-value--phone-input fh-value--field\" data-mode=\"read\" data-fh=\"VAL-9.8\"><input class=\"fh-input\" type=\"tel\" value=\"+1 704 555 0142\" aria-label=\"Phone\" readonly data-fh=\"FLD\"></div>\n  <div class=\"fh-value fh-value--phone-input fh-value--field\" data-mode=\"edit\" data-fh=\"VAL-9.8\"><input class=\"fh-input\" type=\"tel\" value=\"+1 704 555 0142\" aria-label=\"Phone\" data-fh=\"FLD\"></div>\n  <div class=\"fh-value fh-value--phone-input fh-value--field fh-value--lg\" data-mode=\"edit\" data-fh=\"VAL-9.8\"><input class=\"fh-input\" type=\"tel\" value=\"+1 704 555 0142\" aria-label=\"Phone\" data-fh=\"FLD\"></div>\n</div>\n<div class=\"fh-cluster\">\n  <span class=\"fh-value fh-value--link-pill\" data-fh=\"VAL-9.9\"><a class=\"fh-eyebrow-pill\" data-tone=\"sky\" data-fh=\"EYE-5.2\" href=\"https://northwind.example/work/pipeline\" title=\"https://northwind.example/work/pipeline\"><span class=\"fh-eyebrow-pill__seg\"><i class=\"fh-icon fh-icon--globe\" aria-hidden=\"true\"></i></span><span class=\"fh-eyebrow-pill__seg fh-value__address\"><span class=\"fh-value__sub\">https://</span><strong>northwind.example</strong><span class=\"fh-value__sub\">/work/pipeline</span></span></a></span>\n  <span class=\"fh-value fh-value--link-pill fh-value--lg\" data-fh=\"VAL-9.9\"><a class=\"fh-eyebrow-pill\" data-tone=\"sky\" data-fh=\"EYE-5.2\" href=\"https://northwind.example/work/pipeline\" title=\"https://northwind.example/work/pipeline\"><span class=\"fh-eyebrow-pill__seg\"><i class=\"fh-icon fh-icon--globe\" aria-hidden=\"true\"></i></span><span class=\"fh-eyebrow-pill__seg fh-value__address\"><span class=\"fh-value__sub\">https://</span><strong>northwind.example</strong><span class=\"fh-value__sub\">/work/pipeline</span></span></a></span>\n</div>\n<div class=\"fh-cluster\">\n  <span class=\"fh-value fh-value--link-pill-short\" data-fh=\"VAL-9.10\"><a class=\"fh-eyebrow-pill\" data-tone=\"sky\" data-fh=\"EYE-5.2\" href=\"https://northwind.example/work/pipeline\" title=\"https://northwind.example/work/pipeline\"><span class=\"fh-eyebrow-pill__seg\"><i class=\"fh-icon fh-icon--globe\" aria-hidden=\"true\"></i></span><span class=\"fh-eyebrow-pill__seg fh-value__address\"><strong>northwind.example</strong></span></a></span>\n  <span class=\"fh-value fh-value--link-pill-short fh-value--lg\" data-fh=\"VAL-9.10\"><a class=\"fh-eyebrow-pill\" data-tone=\"sky\" data-fh=\"EYE-5.2\" href=\"https://northwind.example/work/pipeline\" title=\"https://northwind.example/work/pipeline\"><span class=\"fh-eyebrow-pill__seg\"><i class=\"fh-icon fh-icon--globe\" aria-hidden=\"true\"></i></span><span class=\"fh-eyebrow-pill__seg fh-value__address\"><strong>northwind.example</strong></span></a></span>\n</div>\n</div>",
+          "markup": "<div class=\"fh-stack fh-stack--lg\">\n<div class=\"fh-cluster\">\n  <span class=\"fh-value fh-value--link\" data-fh=\"VAL-9.1\"><a class=\"fh-link\" href=\"https://firehorse.rascode.dev/data/\" title=\"https://firehorse.rascode.dev/data/\" data-fh=\"ACT-2.1\">firehorse.rascode.dev/data</a></span>\n  <span class=\"fh-value fh-value--link\" data-mode=\"edit\" data-fh=\"VAL-9.1\"><input class=\"fh-value__input\" type=\"url\" value=\"https://firehorse.rascode.dev/data/\" aria-label=\"Website\"></span>\n  <span class=\"fh-value fh-value--link fh-value--lg\" data-fh=\"VAL-9.1\"><a class=\"fh-link\" href=\"https://firehorse.rascode.dev/data/\" title=\"https://firehorse.rascode.dev/data/\" data-fh=\"ACT-2.1\">firehorse.rascode.dev/data</a></span>\n  <span class=\"fh-value\" data-empty data-fh=\"VAL-9.1\"><span aria-hidden=\"true\">—</span><span class=\"fh-sr-only\">Empty</span></span>\n</div>\n<div class=\"fh-cluster\">\n  <span class=\"fh-value fh-value--email\" data-fh=\"VAL-9.2\"><a class=\"fh-link\" href=\"mailto:ava@northwind.example\" data-fh=\"ACT-2.1\">ava@northwind.example</a></span>\n  <span class=\"fh-value fh-value--email\" data-mode=\"edit\" data-fh=\"VAL-9.2\"><input class=\"fh-value__input\" type=\"email\" value=\"ava@northwind.example\" aria-label=\"Email\"></span>\n  <span class=\"fh-value fh-value--email fh-value--lg\" data-fh=\"VAL-9.2\"><a class=\"fh-link\" href=\"mailto:ava@northwind.example\" data-fh=\"ACT-2.1\">ava@northwind.example</a></span>\n</div>\n<div class=\"fh-cluster\">\n  <span class=\"fh-value fh-value--phone fh-value--tabular\" data-fh=\"VAL-9.3\"><a class=\"fh-link\" href=\"tel:+17045550142\" data-fh=\"ACT-2.1\">+1 704 555 0142</a></span>\n  <span class=\"fh-value fh-value--phone fh-value--tabular\" data-mode=\"edit\" data-fh=\"VAL-9.3\"><input class=\"fh-value__input\" type=\"tel\" value=\"+1 704 555 0142\" aria-label=\"Phone\"></span>\n  <span class=\"fh-value fh-value--phone fh-value--tabular fh-value--lg\" data-fh=\"VAL-9.3\"><a class=\"fh-link\" href=\"tel:+17045550142\" data-fh=\"ACT-2.1\">+1 704 555 0142</a></span>\n</div>\n<div class=\"fh-cluster\">\n  <span class=\"fh-value fh-value--link-chip\" data-fh=\"VAL-9.4\"><a class=\"fh-chip fh-chip--sm\" data-tone=\"sky\" href=\"https://firehorse.rascode.dev/\" data-fh=\"CHP\"><i class=\"fh-icon fh-icon--link\" aria-hidden=\"true\"></i>firehorse.rascode.dev</a></span>\n  <span class=\"fh-value fh-value--link-chip\" data-mode=\"edit\" data-fh=\"VAL-9.4\"><span class=\"fh-chip fh-chip--sm\" data-tone=\"sky\" data-fh=\"CHP\"><i class=\"fh-icon fh-icon--link\" aria-hidden=\"true\"></i><input class=\"fh-value__input\" type=\"url\" value=\"firehorse.rascode.dev\" aria-label=\"Website\"></span></span>\n  <span class=\"fh-value fh-value--link-chip fh-value--lg\" data-fh=\"VAL-9.4\"><a class=\"fh-chip\" data-tone=\"sky\" href=\"https://firehorse.rascode.dev/\" data-fh=\"CHP\"><i class=\"fh-icon fh-icon--link\" aria-hidden=\"true\"></i>firehorse.rascode.dev</a></span>\n</div>\n<div class=\"fh-cluster\">\n  <span class=\"fh-value fh-value--action\" data-fh=\"VAL-9.5\"><a class=\"fh-action\" href=\"#c-values-link\" data-fh=\"ACT-1\">Open invoice</a></span>\n  <span class=\"fh-value fh-value--action\" data-mode=\"edit\" title=\"An action is computed: it stays as it is while editing\" data-fh=\"VAL-9.5\"><a class=\"fh-action\" href=\"#c-values-link\" data-fh=\"ACT-1\">Open invoice</a></span>\n  <span class=\"fh-value fh-value--action fh-value--lg\" data-fh=\"VAL-9.5\"><a class=\"fh-action\" data-fh-size=\"lg\" href=\"#c-values-link\" data-fh=\"ACT-1\">Open invoice</a></span>\n</div>\n<div class=\"fh-stack\">\n  <div class=\"fh-value fh-value--url-input fh-value--field\" data-mode=\"read\" data-fh=\"VAL-9.6\"><div class=\"fh-input-group\" data-fh=\"FLD\"><span>https://</span><input class=\"fh-input\" type=\"url\" value=\"firehorse.rascode.dev/data\" aria-label=\"Website\" readonly data-fh=\"FLD\"></div></div>\n  <div class=\"fh-value fh-value--url-input fh-value--field\" data-mode=\"edit\" data-fh=\"VAL-9.6\"><div class=\"fh-input-group\" data-fh=\"FLD\"><span>https://</span><input class=\"fh-input\" type=\"url\" value=\"firehorse.rascode.dev/data\" aria-label=\"Website\" data-fh=\"FLD\"></div></div>\n  <div class=\"fh-value fh-value--url-input fh-value--field fh-value--lg\" data-mode=\"edit\" data-fh=\"VAL-9.6\"><div class=\"fh-input-group\" data-fh=\"FLD\"><span>https://</span><input class=\"fh-input\" type=\"url\" value=\"firehorse.rascode.dev/data\" aria-label=\"Website\" data-fh=\"FLD\"></div></div>\n</div>\n<div class=\"fh-stack\">\n  <div class=\"fh-value fh-value--email-input fh-value--field\" data-mode=\"read\" data-fh=\"VAL-9.7\"><input class=\"fh-input\" type=\"email\" value=\"ava@northwind.example\" aria-label=\"Email\" readonly data-fh=\"FLD\"></div>\n  <div class=\"fh-value fh-value--email-input fh-value--field\" data-mode=\"edit\" data-fh=\"VAL-9.7\"><input class=\"fh-input\" type=\"email\" value=\"ava@northwind.example\" aria-label=\"Email\" data-fh=\"FLD\"></div>\n  <div class=\"fh-value fh-value--email-input fh-value--field fh-value--lg\" data-mode=\"edit\" data-fh=\"VAL-9.7\"><input class=\"fh-input\" type=\"email\" value=\"ava@northwind.example\" aria-label=\"Email\" data-fh=\"FLD\"></div>\n</div>\n<div class=\"fh-stack\">\n  <div class=\"fh-value fh-value--phone-input fh-value--field\" data-mode=\"read\" data-fh=\"VAL-9.8\"><input class=\"fh-input\" type=\"tel\" value=\"+1 704 555 0142\" aria-label=\"Phone\" readonly data-fh=\"FLD\"></div>\n  <div class=\"fh-value fh-value--phone-input fh-value--field\" data-mode=\"edit\" data-fh=\"VAL-9.8\"><input class=\"fh-input\" type=\"tel\" value=\"+1 704 555 0142\" aria-label=\"Phone\" data-fh=\"FLD\"></div>\n  <div class=\"fh-value fh-value--phone-input fh-value--field fh-value--lg\" data-mode=\"edit\" data-fh=\"VAL-9.8\"><input class=\"fh-input\" type=\"tel\" value=\"+1 704 555 0142\" aria-label=\"Phone\" data-fh=\"FLD\"></div>\n</div>\n<div class=\"fh-cluster\">\n  <span class=\"fh-value fh-value--link-pill\" data-fh=\"VAL-9.9\"><a class=\"fh-eyebrow-pill\" data-tone=\"sky\" data-fh=\"EYE-5.2\" href=\"https://northwind.example/work/pipeline\" title=\"https://northwind.example/work/pipeline\"><span class=\"fh-eyebrow-pill__seg\"><i class=\"fh-icon fh-icon--globe\" aria-hidden=\"true\"></i></span><span class=\"fh-eyebrow-pill__seg fh-value__address\"><span class=\"fh-value__sub\">https://</span><strong>northwind.example</strong><span class=\"fh-value__sub\">/work/pipeline</span></span></a></span>\n  <span class=\"fh-value fh-value--link-pill fh-value--lg\" data-fh=\"VAL-9.9\"><a class=\"fh-eyebrow-pill\" data-tone=\"sky\" data-fh=\"EYE-5.2\" href=\"https://northwind.example/work/pipeline\" title=\"https://northwind.example/work/pipeline\"><span class=\"fh-eyebrow-pill__seg\"><i class=\"fh-icon fh-icon--globe\" aria-hidden=\"true\"></i></span><span class=\"fh-eyebrow-pill__seg fh-value__address\"><span class=\"fh-value__sub\">https://</span><strong>northwind.example</strong><span class=\"fh-value__sub\">/work/pipeline</span></span></a></span>\n</div>\n<div class=\"fh-cluster\">\n  <span class=\"fh-value fh-value--link-pill-short\" data-fh=\"VAL-9.10\"><a class=\"fh-eyebrow-pill\" data-tone=\"sky\" data-fh=\"EYE-5.2\" href=\"https://northwind.example/work/pipeline\" title=\"https://northwind.example/work/pipeline\"><span class=\"fh-eyebrow-pill__seg\"><i class=\"fh-icon fh-icon--globe\" aria-hidden=\"true\"></i></span><span class=\"fh-eyebrow-pill__seg fh-value__address\"><strong>northwind.example</strong></span></a></span>\n  <span class=\"fh-value fh-value--link-pill-short fh-value--lg\" data-fh=\"VAL-9.10\"><a class=\"fh-eyebrow-pill\" data-tone=\"sky\" data-fh=\"EYE-5.2\" href=\"https://northwind.example/work/pipeline\" title=\"https://northwind.example/work/pipeline\"><span class=\"fh-eyebrow-pill__seg\"><i class=\"fh-icon fh-icon--globe\" aria-hidden=\"true\"></i></span><span class=\"fh-eyebrow-pill__seg fh-value__address\"><strong>northwind.example</strong></span></a></span>\n</div>\n</div>",
           "markupFrom": "group",
           "anchor": "c-values-link",
           "demo": true
@@ -31646,11 +31595,10 @@
             "fh-value",
             "fh-value--action",
             "fh-action",
-            "fh-value--lg",
-            "fh-action--lg"
+            "fh-value--lg"
           ],
           "config": {},
-          "markup": "<div class=\"fh-cluster\">\n  <span class=\"fh-value fh-value--action\" data-fh=\"VAL-9.5\"><a class=\"fh-action\" href=\"#c-values-link\" data-fh=\"ACT-1\">Open invoice</a></span>\n  <span class=\"fh-value fh-value--action\" data-mode=\"edit\" title=\"An action is computed: it stays as it is while editing\" data-fh=\"VAL-9.5\"><a class=\"fh-action\" href=\"#c-values-link\" data-fh=\"ACT-1\">Open invoice</a></span>\n  <span class=\"fh-value fh-value--action fh-value--lg\" data-fh=\"VAL-9.5\"><a class=\"fh-action fh-action--lg\" href=\"#c-values-link\" data-fh=\"ACT-1\">Open invoice</a></span>\n</div>",
+          "markup": "<div class=\"fh-cluster\">\n  <span class=\"fh-value fh-value--action\" data-fh=\"VAL-9.5\"><a class=\"fh-action\" href=\"#c-values-link\" data-fh=\"ACT-1\">Open invoice</a></span>\n  <span class=\"fh-value fh-value--action\" data-mode=\"edit\" title=\"An action is computed: it stays as it is while editing\" data-fh=\"VAL-9.5\"><a class=\"fh-action\" href=\"#c-values-link\" data-fh=\"ACT-1\">Open invoice</a></span>\n  <span class=\"fh-value fh-value--action fh-value--lg\" data-fh=\"VAL-9.5\"><a class=\"fh-action\" data-fh-size=\"lg\" href=\"#c-values-link\" data-fh=\"ACT-1\">Open invoice</a></span>\n</div>",
           "status": "hold",
           "tier": "free"
         },
@@ -40132,6 +40080,10 @@
     }
   ],
   "moved": {
+    "ACT-1.3": "ACT-1.1",
+    "ACT-1.4": "ACT-1.2",
+    "ACT-3.3": "ACT-3.1",
+    "ACT-3.4": "ACT-3.2",
     "AUT-01": "AUT-1.1",
     "AUT-02": "AUT-1.2",
     "AUT-03": "AUT-1.3",

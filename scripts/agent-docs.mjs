@@ -110,7 +110,7 @@ Attributes: \`data-tone\` (tone), \`data-fh-scheme\` (light | dark | auto),
     <section class="fh-section fh-section--ruled" aria-labelledby="s1">
       <header class="fh-section-head">
         <div><p class="fh-eyebrow-pill" data-tone="teal"><span class="fh-badge fh-badge--dot"></span>Label</p><h2 id="s1" class="fh-h2">Section title</h2></div>
-        <a class="fh-action fh-action--lg" href="#">View all</a>
+        <a class="fh-action" data-fh-size="lg" href="#">View all</a>
       </header>
       <!-- components -->
     </section>

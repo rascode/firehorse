@@ -48,7 +48,7 @@
 | `ESP` | Etched split | composite | Building blocks | — | [open](https://firehorse.rascode.dev/patterns/etched-split/) |
 | `CTB` | CTA band | composite | Building blocks | — | [open](https://firehorse.rascode.dev/patterns/cta-band/) |
 | `BTN` | Button | part | Actions | 1 Solid (7) · 2 Quiet (6) · 3 States (3) · 4 Icon (4) · 5 Pill (2) · 6 Menu (5) | [open](https://firehorse.rascode.dev/components/actions/button/) |
-| `ACT` | Action & link | part | Actions | 1 Action (4) · 2 Link (2) · 3 Cue (4) | [open](https://firehorse.rascode.dev/components/actions/action-and-link/) |
+| `ACT` | Action & link | part | Actions | 1 Action (2) · 2 Link (2) · 3 Cue (2) | [open](https://firehorse.rascode.dev/components/actions/action-and-link/) |
 | `MRK` | Markers | part | Actions | 1 Markers (1) | [open](https://firehorse.rascode.dev/components/actions/markers/) |
 | `BDG` | Badge | part | Actions | 1 Label (4) · 2 Count (4) · 3 Dot (6) · 4 Key (3) | [open](https://firehorse.rascode.dev/components/actions/badge/) |
 | `HDL` | Handle | part | Actions | 1 Handle (2) | [open](https://firehorse.rascode.dev/components/actions/handle/) |
@@ -1458,32 +1458,20 @@ Section CTAs and card actions: mono caps with a dashed underline and an arrow, a
 
 Layer: part.
 
-Classes: `fh-action` `fh-action--lg` `fh-link` `fh-link--quiet` `fh-action--cue` `fh-action__phrase`
+Classes: `fh-cluster` `fh-action` `fh-body-sm` `fh-link` `fh-link--quiet` `fh-action--cue` `fh-action__phrase`
 
 ### ACT-1 · Action
 
 #### ACT-1.1 · Action
 
 ```html
-<a class="fh-action" href="#c-action" data-fh="ACT-1.1">View all</a>
+<div class="fh-cluster"><span data-fh-size="xs"><a class="fh-action" data-fh="ACT-1.1" href="#c-action">View all</a></span><span data-fh-size="sm"><a class="fh-action" data-fh="ACT-1.1" href="#c-action">View all</a></span><span data-fh-size="md"><a class="fh-action" data-fh="ACT-1.1" href="#c-action">View all</a></span><span data-fh-size="lg"><a class="fh-action" data-fh="ACT-1.1" href="#c-action">View all</a></span><span data-fh-size="xl"><a class="fh-action" data-fh="ACT-1.1" href="#c-action">View all</a></span></div>
 ```
 
 #### ACT-1.2 · Toned
 
 ```html
-<a class="fh-action" data-tone="teal" href="#c-action" data-fh="ACT-1.2">Explore data architecture</a>
-```
-
-#### ACT-1.3 · Large
-
-```html
-<a class="fh-action fh-action--lg" href="#c-action" data-fh="ACT-1.3">View all services</a>
-```
-
-#### ACT-1.4 · Large, toned
-
-```html
-<a class="fh-action fh-action--lg" data-tone="teal" href="#c-action" data-fh="ACT-1.4">Explore every service</a>
+<div class="fh-cluster"><span data-fh-size="xs"><a class="fh-action" data-fh="ACT-1.2" data-tone="teal" href="#c-action">View all</a></span><span data-fh-size="sm"><a class="fh-action" data-fh="ACT-1.2" data-tone="teal" href="#c-action">View all</a></span><span data-fh-size="md"><a class="fh-action" data-fh="ACT-1.2" data-tone="teal" href="#c-action">View all</a></span><span data-fh-size="lg"><a class="fh-action" data-fh="ACT-1.2" data-tone="teal" href="#c-action">View all</a></span><span data-fh-size="xl"><a class="fh-action" data-fh="ACT-1.2" data-tone="teal" href="#c-action">View all</a></span></div>
 ```
 
 ### ACT-2 · Link
@@ -1491,13 +1479,13 @@ Classes: `fh-action` `fh-action--lg` `fh-link` `fh-link--quiet` `fh-action--cue`
 #### ACT-2.1 · Text link
 
 ```html
-<a class="fh-link" href="#c-action" data-fh="ACT-2.1">Read the case study</a>
+<div class="fh-cluster"><span data-fh-size="xs"><p class="fh-body-sm">Read the <a class="fh-link" data-fh="ACT-2.1" href="#c-action">size scale plan</a>.</p></span><span data-fh-size="sm"><p class="fh-body-sm">Read the <a class="fh-link" data-fh="ACT-2.1" href="#c-action">size scale plan</a>.</p></span><span data-fh-size="md"><p class="fh-body-sm">Read the <a class="fh-link" data-fh="ACT-2.1" href="#c-action">size scale plan</a>.</p></span><span data-fh-size="lg"><p class="fh-body-sm">Read the <a class="fh-link" data-fh="ACT-2.1" href="#c-action">size scale plan</a>.</p></span><span data-fh-size="xl"><p class="fh-body-sm">Read the <a class="fh-link" data-fh="ACT-2.1" href="#c-action">size scale plan</a>.</p></span></div>
 ```
 
 #### ACT-2.2 · Quiet link
 
 ```html
-<a class="fh-link fh-link--quiet" href="#c-action" data-fh="ACT-2.2">Read the case study</a>
+<div class="fh-cluster"><span data-fh-size="xs"><p class="fh-body-sm">Read the <a class="fh-link fh-link--quiet" data-fh="ACT-2.2" href="#c-action">size scale plan</a>.</p></span><span data-fh-size="sm"><p class="fh-body-sm">Read the <a class="fh-link fh-link--quiet" data-fh="ACT-2.2" href="#c-action">size scale plan</a>.</p></span><span data-fh-size="md"><p class="fh-body-sm">Read the <a class="fh-link fh-link--quiet" data-fh="ACT-2.2" href="#c-action">size scale plan</a>.</p></span><span data-fh-size="lg"><p class="fh-body-sm">Read the <a class="fh-link fh-link--quiet" data-fh="ACT-2.2" href="#c-action">size scale plan</a>.</p></span><span data-fh-size="xl"><p class="fh-body-sm">Read the <a class="fh-link fh-link--quiet" data-fh="ACT-2.2" href="#c-action">size scale plan</a>.</p></span></div>
 ```
 
 ### ACT-3 · Cue
@@ -1505,25 +1493,13 @@ Classes: `fh-action` `fh-action--lg` `fh-link` `fh-link--quiet` `fh-action--cue`
 #### ACT-3.1 · Scroll cue
 
 ```html
-<p class="fh-action fh-action--cue" data-fh="ACT-3.1">The design system built for <u class="fh-action__phrase">modern workflows</u></p>
+<div class="fh-cluster"><span data-fh-size="xs"><p class="fh-action fh-action--cue" data-fh="ACT-3.1">Built for <u class="fh-action__phrase">modern workflows</u></p></span><span data-fh-size="sm"><p class="fh-action fh-action--cue" data-fh="ACT-3.1">Built for <u class="fh-action__phrase">modern workflows</u></p></span><span data-fh-size="md"><p class="fh-action fh-action--cue" data-fh="ACT-3.1">Built for <u class="fh-action__phrase">modern workflows</u></p></span><span data-fh-size="lg"><p class="fh-action fh-action--cue" data-fh="ACT-3.1">Built for <u class="fh-action__phrase">modern workflows</u></p></span><span data-fh-size="xl"><p class="fh-action fh-action--cue" data-fh="ACT-3.1">Built for <u class="fh-action__phrase">modern workflows</u></p></span></div>
 ```
 
 #### ACT-3.2 · Scroll cue, toned
 
 ```html
-<p class="fh-action fh-action--cue" data-tone="teal" data-fh="ACT-3.2">The design system built for <u class="fh-action__phrase">modern workflows</u></p>
-```
-
-#### ACT-3.3 · Scroll cue, large
-
-```html
-<p class="fh-action fh-action--cue fh-action--lg" data-fh="ACT-3.3">The design system built for <u class="fh-action__phrase">modern workflows</u></p>
-```
-
-#### ACT-3.4 · Scroll cue, large, toned
-
-```html
-<p class="fh-action fh-action--cue fh-action--lg" data-tone="teal" data-fh="ACT-3.4">The design system built for <u class="fh-action__phrase">modern workflows</u></p>
+<div class="fh-cluster"><span data-fh-size="xs"><p class="fh-action fh-action--cue" data-fh="ACT-3.2" data-tone="teal">Built for <u class="fh-action__phrase">modern workflows</u></p></span><span data-fh-size="sm"><p class="fh-action fh-action--cue" data-fh="ACT-3.2" data-tone="teal">Built for <u class="fh-action__phrase">modern workflows</u></p></span><span data-fh-size="md"><p class="fh-action fh-action--cue" data-fh="ACT-3.2" data-tone="teal">Built for <u class="fh-action__phrase">modern workflows</u></p></span><span data-fh-size="lg"><p class="fh-action fh-action--cue" data-fh="ACT-3.2" data-tone="teal">Built for <u class="fh-action__phrase">modern workflows</u></p></span><span data-fh-size="xl"><p class="fh-action fh-action--cue" data-fh="ACT-3.2" data-tone="teal">Built for <u class="fh-action__phrase">modern workflows</u></p></span></div>
 ```
 
 ## MRK · Markers
@@ -4856,6 +4832,10 @@ IDs retired before or since release, and what replaced them. Use the new ID.
 
 | Was | Now |
 |---|---|
+| `ACT-1.3` | `ACT-1.1` |
+| `ACT-1.4` | `ACT-1.2` |
+| `ACT-3.3` | `ACT-3.1` |
+| `ACT-3.4` | `ACT-3.2` |
 | `AUT-01` | `AUT-1.1` |
 | `AUT-02` | `AUT-1.2` |
 | `AUT-03` | `AUT-1.3` |

@@ -1,9 +1,11 @@
 /*
  * Firehorse — Action link (ACT)
  * components/actions · layer fh.components · docs /components/actions/#ACT
- * ACT-1 Action: ACT-1.1 Action, ACT-1.2 Large, ACT-1.3 Toned (this file).
+ * ACT-1 Action: ACT-1.1 Action, ACT-1.2 Toned (this file).
  * ACT-2 Link: ACT-2.1 Text link, ACT-2.2 Quiet link (text-link.css).
- * ACT-3 Cue: ACT-3.1 Scroll cue (this file).
+ * ACT-3 Cue: ACT-3.1 Scroll cue, ACT-3.2 Toned (this file).
+ * Link rebuilt on the size scale (Rascode, 2026-11-19): data-fh-size steps the action and the cue (the inline rail's
+ * text); the text link takes the size of the copy it sits in. Hover never turns the accent. No size classes.
  */
 
 @layer fh.components {
@@ -11,19 +13,19 @@
    * Mono caps link with a dashed underline and arrow. Used for
    * "View all", section CTAs and card actions. Takes the tone. */
   /* One set of measures for the family: every variant reads these, and only --lg changes one
-   * (the text size). Knobs: --fh-action-text (caption), --fh-action-weight (the action label weight, heavy),
+   * (the text size; now data-fh-size). Knobs: --fh-action-text (caption), --fh-action-weight (the action label weight, heavy),
    * --fh-action-tracking (wide), --fh-action-arrow (0.8em), --fh-action-color. */
   .fh-action {
     --_color: var(--fh-action-color, var(--fh-color-text));
-    --_text: var(--fh-action-text, var(--fh-type-caption));
+    --_text: var(--fh-action-text, var(--fh-size-inline-text, var(--fh-type-caption)));
     --_weight: var(--fh-action-weight, var(--fh-action-label-weight, var(--fh-weight-heavy)));
     --_arrow: var(--fh-action-arrow, 0.8em);
 
     display: inline-flex;
     align-items: center;
-    gap: var(--fh-gap-bound);
+    gap: calc(var(--fh-size-gap, var(--fh-gap-related)) / 2);
     padding: 0;
-    padding-block-end: var(--fh-action-underline-gap, 0.2em);
+    padding-block-end: var(--fh-action-underline-gap, calc(var(--fh-size-gap, var(--fh-gap-related)) / 4));
     border: 0;
     border-block-end: var(--fh-border-thin) var(--fh-card-border-style, dashed) color-mix(in oklab, var(--_color) 45%, transparent);
     background: none;
@@ -52,7 +54,8 @@
     }
 
     &:hover {
-      --_color: var(--fh-color-accent-text);
+      border-block-end-style: solid;
+      border-block-end-color: currentColor;
     }
 
     &:hover::after {
@@ -71,8 +74,6 @@
     appearance: none;
   }
 
-  /* Large: a step up in text size, nothing else. */
-  .fh-action--lg { --_text: var(--fh-action-text, var(--fh-type-body-sm)); }
 
   /* —— Scroll cue (ACT-3.1) ——
    * A line of heavy mono caps that ends in a down arrow: "there's more below".
@@ -89,7 +90,7 @@
 
     &::after {
       display: inline-block;
-      margin-inline-start: var(--fh-gap-bound);
+      margin-inline-start: calc(var(--fh-size-gap, var(--fh-gap-related)) / 2);
       vertical-align: -0.1em;
       mask-image: var(--fh-icon-arrow-down);
     }

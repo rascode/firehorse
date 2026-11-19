@@ -2639,11 +2639,11 @@
 
   .fh-action {
     --_color: var(--fh-action-color, var(--fh-color-text));
-    --_text: var(--fh-action-text, var(--fh-type-caption));
+    --_text: var(--fh-action-text, var(--fh-size-inline-text, var(--fh-type-caption)));
     --_weight: var(--fh-action-weight, var(--fh-action-label-weight, var(--fh-weight-heavy)));
     --_arrow: var(--fh-action-arrow, .8em);
     align-items: center;
-    gap: var(--fh-gap-bound);
+    gap: calc(var(--fh-size-gap, var(--fh-gap-related)) / 2);
     border: 0;
     border-block-end: var(--fh-border-thin) var(--fh-card-border-style, dashed) color-mix(in oklab, var(--_color) 45%, transparent);
     color: var(--_color);
@@ -2659,7 +2659,7 @@
       border-color var(--fh-duration-fast) var(--fh-ease-standard);
     background: none;
     padding: 0;
-    padding-block-end: var(--fh-action-underline-gap, .2em);
+    padding-block-end: var(--fh-action-underline-gap, calc(var(--fh-size-gap, var(--fh-gap-related)) / 4));
     text-decoration: none;
     display: inline-flex;
 
@@ -2674,7 +2674,8 @@
     }
 
     &:hover {
-      --_color: var(--fh-color-accent-text);
+      border-block-end-style: solid;
+      border-block-end-color: currentColor;
     }
 
     &:hover:after {
@@ -2690,10 +2691,6 @@
     appearance: none;
   }
 
-  .fh-action--lg {
-    --_text: var(--fh-action-text, var(--fh-type-body-sm));
-  }
-
   .fh-action--cue {
     border-block-end: 0;
     inline-size: fit-content;
@@ -2703,7 +2700,7 @@
     &:after {
       vertical-align: -.1em;
       mask-image: var(--fh-icon-arrow-down);
-      margin-inline-start: var(--fh-gap-bound);
+      margin-inline-start: calc(var(--fh-size-gap, var(--fh-gap-related)) / 2);
       display: inline-block;
     }
 
