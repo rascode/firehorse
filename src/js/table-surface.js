@@ -790,16 +790,16 @@ export class TableSurface {
   }
   segTile(name) {
     const o = this.state.options;
-    return `<div class="fh-menu__item" role="group" aria-label="${OPTION_NAMES[name]}"><span class="fh-menu__line" style="inline-size: 100%"><fieldset class="fh-segmented fh-segmented--sm" data-fh="SEG"><legend class="fh-sr-only">${OPTION_NAMES[name]}</legend>${OPTIONS[name].map(([v, l]) => `<label><input type="radio" name="${esc(this.id)}-${name}" value="${v}" data-opt="${name}"${o[name] === v ? " checked" : ""}> ${l}</label>`).join("")}</fieldset></span><span class="fh-menu__name">${OPTION_NAMES[name]}</span></div>`;
+    return `<div class="fh-menu__item" role="group" aria-label="${OPTION_NAMES[name]}"><span class="fh-menu__line"><fieldset class="fh-segmented fh-segmented--sm" data-fh="SEG"><legend class="fh-sr-only">${OPTION_NAMES[name]}</legend>${OPTIONS[name].map(([v, l]) => `<label><input type="radio" name="${esc(this.id)}-${name}" value="${v}" data-opt="${name}"${o[name] === v ? " checked" : ""}> ${l}</label>`).join("")}</fieldset></span><span class="fh-menu__name">${OPTION_NAMES[name]}</span></div>`;
   }
   /** A field picker tile: a select of the fields that fit, writing to a state path (group, board, timeline.start…). */
   selectTile(path, name, list, current, { none = "None", note = "" } = {}) {
-    return `<div class="fh-menu__item" role="group" aria-label="${esc(name)}"><span class="fh-menu__line" style="inline-size: 100%"><span class="fh-select-wrap" style="inline-size: 100%"><select class="fh-select" data-set="${esc(path)}" aria-label="${esc(name)}">${none ? `<option value="">${esc(none)}</option>` : ""}${list.map((f) => `<option value="${esc(f.key)}"${f.key === current ? " selected" : ""}>${esc(labelOf(f))}</option>`).join("")}</select></span></span><span class="fh-menu__name">${esc(name)}</span>${note ? `<small class="fh-menu__note">${esc(note)}</small>` : ""}</div>`;
+    return `<div class="fh-menu__item" role="group" aria-label="${esc(name)}"><span class="fh-menu__line"><span class="fh-select-wrap"><select class="fh-select" data-set="${esc(path)}" aria-label="${esc(name)}">${none ? `<option value="">${esc(none)}</option>` : ""}${list.map((f) => `<option value="${esc(f.key)}"${f.key === current ? " selected" : ""}>${esc(labelOf(f))}</option>`).join("")}</select></span></span><span class="fh-menu__name">${esc(name)}</span>${note ? `<small class="fh-menu__note">${esc(note)}</small>` : ""}</div>`;
   }
   optionsMenu() {
     const o = this.state.options, level = this.state.level;
     const word = o.frost < 15 ? "Clear" : o.frost < 70 ? "Frost" : o.frost < 100 ? "Frost, heavy" : "Solid";
-    const frost = `<div class="fh-menu__item" role="group" aria-label="Background" style="grid-column: span 2"><span class="fh-menu__line" style="inline-size: 100%; flex-direction: column; align-items: stretch"><input type="range" min="0" max="100" step="5" value="${o.frost}" aria-label="Background frost" data-opt="frost" style="accent-color: var(--fh-color-accent)"></span><span class="fh-menu__name">Background</span><small class="fh-menu__note">${word} · ${o.frost}% · default ${LEVEL_DEFAULTS[level].frost}%</small></div>`;
+    const frost = `<div class="fh-menu__item" role="group" aria-label="Background"><span class="fh-menu__line"><input type="range" min="0" max="100" step="5" value="${o.frost}" aria-label="Background frost" data-opt="frost"></span><span class="fh-menu__name">Background</span><small class="fh-menu__note">${word} · ${o.frost}% · default ${LEVEL_DEFAULTS[level].frost}%</small></div>`;
     const choices = this.fields.filter((f) => isChoice(f) || isSingleEntity(f));
     const tile = (name) => {
       if (!name.startsWith("@")) return this.segTile(name);

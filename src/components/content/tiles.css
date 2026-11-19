@@ -168,7 +168,7 @@
 
   /* —— TIL-1.2 Row (and TIL-2.2 Compact): cube left, title and note beside it ——
    * For lists of pages in a menu or panel. The eyebrow becomes the number, before the arrow. */
-  :is(.fh-tile--row, .fh-tile--compact) {
+  :is(.fh-tile--row, .fh-tile--compact, .fh-menu--tiles .fh-tile) {
     grid-template-columns: auto minmax(0, 1fr) auto;
     grid-template-rows: auto auto;
     align-items: center;
