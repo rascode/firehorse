@@ -4389,6 +4389,24 @@
       border-block: var(--_etch-soft);
       grid-template-columns: minmax(0, 1fr);
     }
+
+    & .fh-tile--command {
+      grid-template-columns: minmax(0, 1fr) auto;
+
+      & > .fh-tile__title {
+        grid-area: 1 / 1;
+      }
+
+      & > code {
+        grid-area: 2 / 1;
+      }
+
+      & > .fh-tile__go {
+        grid-area: 1 / 2 / 3 / 3;
+        align-self: center;
+        position: static;
+      }
+    }
   }
 
   .fh-menu__head {
@@ -4399,9 +4417,14 @@
     padding: var(--_pad-b) var(--_pad-i);
     border-block-end: var(--_etch);
     background-color: inherit;
+    flex-wrap: wrap;
     display: flex;
     position: sticky;
     inset-block-start: 0;
+
+    & > :is(.fh-menu__title, .fh-menu__status, .fh-menu__label) {
+      white-space: nowrap;
+    }
   }
 
   .fh-menu__status {
@@ -4475,10 +4498,12 @@
 
   .fh-menu__ask {
     border-block-start: var(--_etch);
+    background-color: color-mix(in oklab, var(--fh-color-text) 5%, transparent);
 
     & > summary {
       align-items: center;
-      gap: var(--_gap);
+      gap: var(--fh-gap-grouped);
+      min-block-size: calc(var(--_row) + 2 * var(--_pad-b));
       padding: var(--_pad-b) var(--_pad-i);
       cursor: var(--fh-cursor-action);
       transition: background-color var(--fh-duration-fast) var(--fh-ease-standard);
@@ -4491,7 +4516,7 @@
     }
 
     & > summary:is(:hover, :focus-visible) {
-      background-color: color-mix(in oklab, var(--fh-color-text) 5%, transparent);
+      background-color: color-mix(in oklab, var(--fh-color-text) 4%, transparent);
     }
 
     & > summary:focus-visible {
@@ -4499,19 +4524,25 @@
       outline-offset: -2px;
     }
 
-    & > summary > .fh-icon {
-      color: var(--fh-color-text-subtle);
-      transition: rotate var(--fh-duration-fast) var(--fh-ease-standard);
-    }
-
-    &[open] > summary > .fh-icon {
-      rotate: 180deg;
-    }
-
     & > :not(summary) {
       gap: var(--_gap);
       padding: 0 var(--_pad-i) var(--_pad-i);
       display: grid;
+    }
+  }
+
+  .fh-menu__ask-cube {
+    inline-size: var(--fh-tile-cube, 2em);
+    aspect-ratio: 1;
+    border: var(--_etch);
+    border-radius: var(--fh-radius-md);
+    color: var(--fh-color-text);
+    flex: none;
+    place-items: center;
+    display: grid;
+
+    & > .fh-icon {
+      --fh-icon-size: var(--_icon);
     }
   }
 
@@ -4522,18 +4553,48 @@
     display: grid;
 
     & > b {
-      font-size: var(--fh-text-lede);
+      font-size: var(--fh-text-body);
       font-weight: var(--fh-weight-bold);
       letter-spacing: var(--fh-tracking-heading);
     }
 
     & > small {
-      color: var(--fh-color-text-subtle);
-      font-family: var(--fh-font-mono);
-      font-size: var(--_label);
-      letter-spacing: var(--fh-menu-tracking, var(--fh-tracking-caps));
+      color: var(--fh-color-text-muted);
+      font-size: var(--fh-text-caption);
       line-height: var(--_leading);
-      text-transform: uppercase;
+    }
+  }
+
+  .fh-menu__ask-go {
+    align-items: center;
+    gap: var(--fh-gap-bound);
+    min-block-size: var(--fh-size-control, var(--fh-control-height));
+    padding: 0 var(--fh-size-control-pad, var(--fh-inset-tile));
+    border: var(--_etch);
+    border-radius: var(--fh-radius-pill);
+    background-color: color-mix(in oklab, var(--fh-color-canvas) 90%, transparent);
+    color: var(--fh-color-text);
+    font-family: var(--fh-font-mono);
+    font-size: var(--fh-size-control-caps, var(--fh-text-micro));
+    font-weight: var(--fh-weight-bold);
+    letter-spacing: var(--fh-tracking-widest);
+    text-transform: uppercase;
+    white-space: nowrap;
+    transition: border-color var(--fh-duration-fast) var(--fh-ease-standard);
+    flex: none;
+    display: inline-flex;
+
+    & > .fh-icon {
+      --fh-icon-size: var(--_icon);
+      transition: rotate var(--fh-duration-fast) var(--fh-ease-standard);
+    }
+
+    summary:hover > & {
+      border-color: var(--fh-color-text-subtle);
+    }
+
+    details[open] > summary > & > .fh-icon {
+      rotate: 180deg;
     }
   }
 
@@ -4671,10 +4732,12 @@
     padding: 0;
 
     & > .fh-menu__head {
+      justify-content: flex-start;
       align-items: baseline;
-      gap: var(--fh-gap-grouped);
+      gap: var(--fh-gap-bound) var(--fh-gap-grouped);
       padding: var(--fh-inset-control) var(--fh-inset-card);
       border-block-end: var(--fh-border-thin) var(--fh-card-border-style, dashed) var(--fh-color-etch);
+      flex-wrap: wrap;
       display: flex;
     }
 
@@ -4687,7 +4750,8 @@
       letter-spacing: var(--fh-tracking-heading);
     }
 
-    & > .fh-menu__head .fh-menu__label {
+    & > .fh-menu__head :is(.fh-menu__title, .fh-menu__label, .fh-menu__hint) {
+      white-space: nowrap;
       margin: 0;
     }
 
