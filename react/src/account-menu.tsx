@@ -243,8 +243,8 @@ function AccountNowPanel({ now, period, label = "Now", onNavigate }: AccountNowP
         </dl>
       ) : null}
       {bar !== null ? (
-        <div className="fh-progress-field">
-          <span>{barLabel}</span>
+        <div className="fh-field">
+          <span className="fh-field__label">{barLabel}</span>
           <output>{nowPercent(bar)}</output>
           <progress className="fh-progress" value={bar} max={1} aria-label={barLabel}>{nowPercent(bar)}</progress>
         </div>

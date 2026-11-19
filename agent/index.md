@@ -85,7 +85,7 @@
 | `EMP` | Empty state & banner | composite | Overlays & feedback | 1 Banner (2) · 2 Empty (1) | [open](https://firehorse.rascode.dev/components/overlays/empty-state-and-banner/) |
 | `AVT` | Avatars | part | Avatars | 1 Shapes (5) · 2 Presence (5) · 3 Lines (3) · 4 Generated (8) · 5 Groups (6) · 6 Kinds (6) | [open](https://firehorse.rascode.dev/components/avatars/avatars/) |
 | `AUT` | Sign in & sign up | composite | Forms | 1 Layouts (4) · 2 Method (1) | [open](https://firehorse.rascode.dev/forms/sign-in-and-sign-up/) |
-| `FLD` | Fields | part | Fields & choices | 1 Labelled field (7) · 2 Dictation (3) · 3 Quiet (3) · 4 Password reveal (1) · 6 Controls (13) · 7 Range field (3) | [open](https://firehorse.rascode.dev/forms/fields/) |
+| `FLD` | Fields | part | Fields & choices | 1 Labelled field (7) · 2 Dictation (3) · 3 Quiet (3) · 4 Password reveal (1) · 6 Controls (13) · 7 Range field (3) · 8 Progress field (4) | [open](https://firehorse.rascode.dev/forms/fields/) |
 | `SEG` | Segment switch | part | Fields & choices | 1 Switch (3) · 2 Toggle (5) | [open](https://firehorse.rascode.dev/forms/segment-switch/) |
 | `CHO` | Choices | part | Fields & choices | 1 Choice row (2) | [open](https://firehorse.rascode.dev/forms/choices/) |
 | `UPD` | Upload | part | Fields & choices | 1 Compact dropzone (4) · 2 Dropzone (4) | [open](https://firehorse.rascode.dev/forms/upload/) |
@@ -3140,7 +3140,7 @@ Alerts, progress, meters, rings, spinners, skeletons, empty states and tooltips.
 
 Layer: part.
 
-Classes: `fh-grid` `fh-stack` `fh-alert` `fh-alert__title` `fh-alert__actions` `fh-button` `fh-close` `fh-stack--lg` `fh-progress-field` `fh-progress-field__value` `fh-progress` `fh-meter` `fh-cluster` `fh-ring` `fh-spinner` `fh-button--icon` `fh-button--etched` `fh-skeleton` `fh-skeleton--circle` `fh-skeleton--block`
+Classes: `fh-grid` `fh-stack` `fh-alert` `fh-alert__title` `fh-alert__actions` `fh-button` `fh-close` `fh-stack--lg` `fh-field` `fh-field__label` `fh-field__value` `fh-progress` `fh-meter` `fh-cluster` `fh-ring` `fh-spinner` `fh-button--icon` `fh-button--etched` `fh-skeleton` `fh-skeleton--circle` `fh-skeleton--block`
 
 Markup: see [components.md](components.md) or copy from https://firehorse.rascode.dev/components/overlays/feedback/.
 
@@ -3665,7 +3665,7 @@ The "Required" chip comes from the input's own required attribute and settles to
 
 Layer: part. Slots: `label` `hint` `error` `currency` `input`.
 
-Classes: `fh-cluster` `fh-field` `fh-input` `fh-field--optional` `fh-input-group` `fh-textarea` `fh-field__hint` `fh-field__error` `fh-field__value` `fh-select-wrap` `fh-select` `fh-field--beside` `fh-segment` `fh-segment--mode` `fh-dictate` `fh-dictate__mode` `fh-dictate__live` `fh-dictate__wave` `fh-dictate__clock` `fh-dictate__interim` `fh-dictate__error` `fh-icon` `fh-textarea--quiet` `fh-input--quiet` `fh-select--quiet` `fh-input-reveal` `fh-money` `fh-money__currency` `fh-money__select` `fh-range`
+Classes: `fh-cluster` `fh-field` `fh-input` `fh-field--optional` `fh-input-group` `fh-textarea` `fh-field__hint` `fh-field__error` `fh-field__value` `fh-select-wrap` `fh-select` `fh-field--beside` `fh-segment` `fh-segment--mode` `fh-dictate` `fh-dictate__mode` `fh-dictate__live` `fh-dictate__wave` `fh-dictate__clock` `fh-dictate__interim` `fh-dictate__error` `fh-icon` `fh-textarea--quiet` `fh-input--quiet` `fh-select--quiet` `fh-input-reveal` `fh-money` `fh-money__currency` `fh-money__select` `fh-range` `fh-progress` `fh-meter`
 
 ### FLD-1 · Labelled field
 
@@ -3869,6 +3869,34 @@ A labelled field holding a range: the label and the live value share the first l
 
 ```html
 <div class="fh-cluster" style="flex-wrap: nowrap; align-items: flex-start"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-7.3"><label for="f73-xs">Print size</label><output for="f73-xs">12</output><input class="fh-range" id="f73-xs" type="range" min="8" max="16" value="12" disabled data-fh="FLD"></div></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-7.3"><label for="f73-sm">Print size</label><output for="f73-sm">12</output><input class="fh-range" id="f73-sm" type="range" min="8" max="16" value="12" disabled data-fh="FLD"></div></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-7.3"><label for="f73-md">Print size</label><output for="f73-md">12</output><input class="fh-range" id="f73-md" type="range" min="8" max="16" value="12" disabled data-fh="FLD"></div></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-7.3"><label for="f73-lg">Print size</label><output for="f73-lg">12</output><input class="fh-range" id="f73-lg" type="range" min="8" max="16" value="12" disabled data-fh="FLD"></div></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-7.3"><label for="f73-xl">Print size</label><output for="f73-xl">12</output><input class="fh-range" id="f73-xl" type="range" min="8" max="16" value="12" disabled data-fh="FLD"></div></div></div>
+```
+
+### FLD-8 · Progress field
+
+A labelled field holding a progress bar or a meter (Indicator, IND): the label and the value share the first line (the value in the end slot), the bar sits below. One data-fh-size sets the label, the value and the bar (a quarter of the icon rail, 3 to 5px). Neutral: the fill is the ink; data-tone on the bar colours it. Each row runs extra small to extra large.
+
+#### FLD-8.1 · Progress field
+
+```html
+<div class="fh-cluster" style="flex-wrap: nowrap; align-items: flex-start"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-8.1"><label for="f81-xs">Scope complete</label><span class="fh-field__value">64%</span><progress class="fh-progress" id="f81-xs" value="64" max="100" data-fh="IND">64%</progress></div></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-8.1"><label for="f81-sm">Scope complete</label><span class="fh-field__value">64%</span><progress class="fh-progress" id="f81-sm" value="64" max="100" data-fh="IND">64%</progress></div></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-8.1"><label for="f81-md">Scope complete</label><span class="fh-field__value">64%</span><progress class="fh-progress" id="f81-md" value="64" max="100" data-fh="IND">64%</progress></div></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-8.1"><label for="f81-lg">Scope complete</label><span class="fh-field__value">64%</span><progress class="fh-progress" id="f81-lg" value="64" max="100" data-fh="IND">64%</progress></div></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-8.1"><label for="f81-xl">Scope complete</label><span class="fh-field__value">64%</span><progress class="fh-progress" id="f81-xl" value="64" max="100" data-fh="IND">64%</progress></div></div></div>
+```
+
+#### FLD-8.2 · Progress field, toned
+
+```html
+<div class="fh-cluster" style="flex-wrap: nowrap; align-items: flex-start"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-8.2"><label for="f82-xs">Habits done</label><span class="fh-field__value">5 / 8</span><progress class="fh-progress" id="f82-xs" value="5" max="8" data-tone="lime" data-fh="IND">5 of 8</progress></div></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-8.2"><label for="f82-sm">Habits done</label><span class="fh-field__value">5 / 8</span><progress class="fh-progress" id="f82-sm" value="5" max="8" data-tone="lime" data-fh="IND">5 of 8</progress></div></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-8.2"><label for="f82-md">Habits done</label><span class="fh-field__value">5 / 8</span><progress class="fh-progress" id="f82-md" value="5" max="8" data-tone="lime" data-fh="IND">5 of 8</progress></div></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-8.2"><label for="f82-lg">Habits done</label><span class="fh-field__value">5 / 8</span><progress class="fh-progress" id="f82-lg" value="5" max="8" data-tone="lime" data-fh="IND">5 of 8</progress></div></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-8.2"><label for="f82-xl">Habits done</label><span class="fh-field__value">5 / 8</span><progress class="fh-progress" id="f82-xl" value="5" max="8" data-tone="lime" data-fh="IND">5 of 8</progress></div></div></div>
+```
+
+#### FLD-8.3 · Progress field, indeterminate
+
+```html
+<div class="fh-cluster" style="flex-wrap: nowrap; align-items: flex-start"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-8.3"><label for="f83-xs">Uploading</label><span class="fh-field__value">…</span><progress class="fh-progress" id="f83-xs" data-fh="IND"></progress></div></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-8.3"><label for="f83-sm">Uploading</label><span class="fh-field__value">…</span><progress class="fh-progress" id="f83-sm" data-fh="IND"></progress></div></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-8.3"><label for="f83-md">Uploading</label><span class="fh-field__value">…</span><progress class="fh-progress" id="f83-md" data-fh="IND"></progress></div></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-8.3"><label for="f83-lg">Uploading</label><span class="fh-field__value">…</span><progress class="fh-progress" id="f83-lg" data-fh="IND"></progress></div></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-8.3"><label for="f83-xl">Uploading</label><span class="fh-field__value">…</span><progress class="fh-progress" id="f83-xl" data-fh="IND"></progress></div></div></div>
+```
+
+#### FLD-8.4 · Meter field
+
+```html
+<div class="fh-cluster" style="flex-wrap: nowrap; align-items: flex-start"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-8.4"><label for="f84-xs">Message quota</label><span class="fh-field__value">820 / 1,000</span><meter class="fh-meter" id="f84-xs" min="0" max="1000" low="700" high="900" optimum="200" value="820" data-fh="IND"></meter></div></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-8.4"><label for="f84-sm">Message quota</label><span class="fh-field__value">820 / 1,000</span><meter class="fh-meter" id="f84-sm" min="0" max="1000" low="700" high="900" optimum="200" value="820" data-fh="IND"></meter></div></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-8.4"><label for="f84-md">Message quota</label><span class="fh-field__value">820 / 1,000</span><meter class="fh-meter" id="f84-md" min="0" max="1000" low="700" high="900" optimum="200" value="820" data-fh="IND"></meter></div></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-8.4"><label for="f84-lg">Message quota</label><span class="fh-field__value">820 / 1,000</span><meter class="fh-meter" id="f84-lg" min="0" max="1000" low="700" high="900" optimum="200" value="820" data-fh="IND"></meter></div></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-8.4"><label for="f84-xl">Message quota</label><span class="fh-field__value">820 / 1,000</span><meter class="fh-meter" id="f84-xl" min="0" max="1000" low="700" high="900" optimum="200" value="820" data-fh="IND"></meter></div></div></div>
 ```
 
 ## SEG · Segment switch

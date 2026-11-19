@@ -13574,26 +13574,6 @@
     }
   }
 
-  .fh-progress-field {
-    gap: var(--fh-gap-related);
-    font-family: var(--fh-font-mono);
-    font-size: var(--fh-type-label);
-    letter-spacing: var(--fh-tracking-wider);
-    text-transform: uppercase;
-    color: var(--fh-color-text-muted);
-    grid-template-columns: minmax(0, 1fr) auto;
-    display: grid;
-
-    & > output, & > .fh-progress-field__value {
-      color: var(--fh-color-text);
-      font-variant-numeric: tabular-nums;
-    }
-
-    & > .fh-progress {
-      grid-column: 1 / -1;
-    }
-  }
-
   .fh-meter {
     appearance: none;
     inline-size: 100%;
@@ -17370,7 +17350,7 @@
     --_pad-i: var(--fh-inset-control);
   }
 
-  .fh-account-menu__panel > :is(.fh-kv, .fh-progress-field) {
+  .fh-account-menu__panel > :is(.fh-kv, .fh-field) {
     padding-inline: var(--fh-inset-control);
   }
 

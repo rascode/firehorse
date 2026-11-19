@@ -52,26 +52,7 @@
     to { background-position: 140% 0; }
   }
 
-  /* Labelled progress: label left, value right, bar below. */
-  .fh-progress-field {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: var(--fh-gap-related);
-    font-family: var(--fh-font-mono);
-    font-size: var(--fh-type-label);
-    letter-spacing: var(--fh-tracking-wider);
-    text-transform: uppercase;
-    color: var(--fh-color-text-muted);
-
-    & > output,
-    & > .fh-progress-field__value {
-      color: var(--fh-color-text);
-      font-variant-numeric: tabular-nums;
-    }
-
-    & > .fh-progress {
-      grid-column: 1 / -1;
-    }
-  }
+  /* The labelled progress row is the progress field (FLD-8): a labelled field (fh-field) with the value in its end
+     slot (Rascode, 2026-11-19: "One field, an end slot"). */
 
 }
