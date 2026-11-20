@@ -378,3 +378,7 @@ a.sx-tile:hover .sx-go{color:var(--lv-ink);border-color:var(--lv)}
 .vx-grid--token > :nth-child(6n+1){border-left:1px dashed var(--fh-color-etch-soft)}
 .vx-grid--token > :nth-child(2n+1){border-left:0}
 .vx-wide{padding:24px;overflow:auto;background-image:radial-gradient(color-mix(in oklab,var(--fh-color-text) 5%,transparent) 1px,transparent 1.4px);background-size:14px 14px}
+.vx-ga{display:inline-flex;align-items:center;gap:6px;text-decoration:none}
+.vx-ga .fh-icon{inline-size:12px;block-size:12px;color:var(--fh-color-text-subtle)}
+.vx-ga:hover,.vx-ga:hover .fh-icon{color:var(--lv-ink)}
+.sx-kv-row b a{color:inherit}
