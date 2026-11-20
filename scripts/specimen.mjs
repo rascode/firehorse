@@ -220,14 +220,16 @@ const crumbsOf = (list, path) => {
 // suffixed, so it never collides with the stage. exploded-view.js joins those pages' scripts (withSpecimens).
 export const EXPLODED_LAYERS = new Set(["part", "field"]);
 const VOID = new Set(["area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"]);
-/** A size row (the part five times, XS to XL, in a layout row) gives its M copy; any other markup is itself. */
+/** A size row (the part five times, XS to XL, each in a data-fh-size wrapper of any tag, inside a layout row) gives
+ *  its M copy; any other markup is itself. */
 export const oneSize = (markup) => {
   const m = String(markup);
-  const at = m.search(/<div data-fh-size="md"[^>]*>/);
-  if (at < 0 || !/^\s*<div class="fh-cluster"/.test(m)) return m;
-  const start = m.indexOf(">", at) + 1;
+  if (!/^\s*<div class="fh-cluster"/.test(m)) return m;
+  const open = /<([a-z][a-z0-9-]*)\b[^>]*\sdata-fh-size="md"[^>]*>/.exec(m);
+  if (!open) return m;
+  const tag = open[1], start = open.index + open[0].length;
   let depth = 1, i = start;
-  for (const t of m.slice(start).matchAll(/<(\/?)div\b[^>]*>/g)) { depth += t[1] ? -1 : 1; if (!depth) { i = start + t.index; break; } }
+  for (const t of m.slice(start).matchAll(new RegExp(`<(\\/?)${tag}\\b[^>]*>`, "g"))) { depth += t[1] ? -1 : 1; if (!depth) { i = start + t.index; break; } }
   return depth ? m : m.slice(start, i);
 };
 const classesIn = (markup) => [...String(markup).matchAll(/\sclass="([^"]*)"/g)].flatMap((m) => m[1].split(/\s+/)).filter(Boolean);
