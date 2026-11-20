@@ -18,7 +18,7 @@
  * Size: data-fh-size (xs to xl) on the node or any ancestor. The lane is the inline rail (18, 22, 28, 36 and 44px);
  * the dot is a little over a third of it, the icon the icon rail. Neutral: with no tone the ink is the muted text,
  * never the accent; data-tone gives it a status colour.
- * The timeline (LST), milestones and phases (TML) draw their nodes from this stylesheet: their own
+ * Entries (TML-3) place it in their lane; milestones and phases (TML-1) draw their nodes from this stylesheet: their own
  * markup only places the node (Rascode 2026-11-19: "Parts and adoption now").
  * Knobs: --fh-node-size (the lane), --fh-node-dot, --fh-node-halo (the colour behind it, the canvas by default).
  */
@@ -35,7 +35,6 @@
 
   /* The mark: the node's own, and the ones the timeline patterns draw on their entries. */
   .fh-node:not(.fh-node--icon)::before,
-  .fh-timeline > li::after,
   .fh-milestones__item::before,
   .fh-phases__stop::before {
     --_lane: var(--fh-node-size, var(--fh-size-inline, 1.75rem));

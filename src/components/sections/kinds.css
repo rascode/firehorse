@@ -11,7 +11,7 @@
    *   properties  fh-panel-section--properties   fh-kv
    *   records     fh-panel-section--records      fh-table
    *   timetable   fh-panel-section--timetable    fh-table (time, step, detail; a day mark row per day)
-   *   timeline    fh-panel-section--timeline     fh-timeline
+   *   timeline    fh-panel-section--timeline     fh-entries (When entries, TML-3.3)
    *   chat        fh-panel-section--chat         fh-chat + fh-message__time
    *   activity    fh-panel-section--activity     fh-activity-log (TML-2.1), images in fh-image-stack
    *   log         fh-panel-section--log          fh-log

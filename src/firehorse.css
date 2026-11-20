@@ -115,6 +115,7 @@
 @import "./components/actions/chip-status.css";
 @import "./components/actions/chip-cards.css";
 @import "./components/actions/cube-cards.css";
+@import "./components/actions/action-rail.css";
 
 /* components/navigation */
 @import "./components/navigation/dock.css";
@@ -137,10 +138,10 @@
 /* components/content */
 @import "./components/content/list.css";
 @import "./components/content/list-row.css";
-@import "./components/content/timeline.css";
 @import "./components/content/node.css";
 @import "./components/content/rail.css";
 @import "./components/content/stamp.css";
+@import "./components/content/entry.css";
 @import "./components/content/chat.css";
 @import "./components/content/fold.css";
 @import "./components/content/image-stack.css";

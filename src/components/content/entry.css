@@ -1,0 +1,136 @@
+/*
+ * Firehorse — Entry (TML-3) · component · layer fh.components · docs /components/content/#TML-3
+ * One step in a story told top to bottom: a lane with the mark (a Node, or the Avatar of who did it) and the Rail
+ * down to the next entry, then the row (who, what kind, when), the summary, the body and any media. Built from parts:
+ * Node (NOD), Avatar (AVT), Rail (RAL), Stamp (STM) and a Badge (BDG) for the kind. Replaces the activity log's
+ * entries, the timeline's items and their own rails, nodes and times; the activity log (TML-2) and the timeline
+ * (LST) only list entries.
+ *
+ *   <ol class="fh-entries">
+ *     <li class="fh-entry" data-fh="TML-3.1">
+ *       <div class="fh-entry__lane"><span class="fh-node" data-tone="lime" aria-hidden="true"></span>
+ *         <span class="fh-rail" aria-hidden="true"></span></div>
+ *       <div class="fh-entry__main">
+ *         <p class="fh-entry__row"><b>Wes</b><span class="fh-badge fh-badge--label" data-tone="sky">Action</span>
+ *           <time class="fh-stamp" datetime="2026-11-19T09:41">9:41 AM</time></p>
+ *         <p class="fh-entry__summary">Booked an estimate for 14 Oak Lane</p>
+ *         <div class="fh-entry__body">…</div>
+ *       </div>
+ *     </li>
+ *   </ol>
+ *
+ *   TML-3.1 Node: the lane holds a Node (a dot, a status tone, live, an icon).
+ *   TML-3.2 Who: the lane holds the Avatar of who did it (an agent's tile, a person's circle).
+ *   TML-3.3 When (fh-entry--when): a Stamp in a column of its own before the lane, as the timeline reads.
+ *
+ * Size (Rascode, 2026-11-19: "if it doesn't exist on paper, it doesn't exist"): one data-fh-size on an entry or its
+ * list sets every part inside at that step: the node on the inline rail, the avatar on the avatar rail, the rail's
+ * gap on the gap rail, the stamp and the badge on their rails, the row and the summary on the control text rail, the
+ * body on the inline text rail. The entry sets no lengths of its own; density moves the space between entries
+ * (--fh-inset-tile) and between its lines (--fh-gap-bound, --fh-gap-related, --fh-gap-grouped). The last entry in a
+ * list draws no rail. Neutral with no tone, never the accent.
+ *
+ * Knobs: --fh-entry-gap (lane to text), --fh-entry-space (below an entry), --fh-entry-when (the When column).
+ */
+
+@layer fh.components {
+  .fh-entries {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .fh-entry {
+    --_lane: var(--fh-size-inline);
+    --_line: calc(var(--fh-leading-snug) * 1em);  /* one line of the row: the text centres on the mark */
+
+    display: grid;
+    grid-template-columns: [lane] auto [main] minmax(0, 1fr);
+    column-gap: var(--fh-entry-gap, var(--fh-gap-grouped));
+    align-items: start;
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0;
+
+    &:has(> .fh-entry__lane .fh-avatar) { --_lane: var(--fh-size-avatar); }
+  }
+
+  /* The lane: the mark, then the Rail down to the next entry (the Rail stops short of each mark by the gap rail). */
+  .fh-entry__lane {
+    display: flex;
+    flex-direction: column;
+    grid-column: lane;
+    grid-row: 1 / span 3;
+    align-items: center;
+    align-self: stretch;
+    min-inline-size: var(--_lane);
+
+    & > :is(.fh-node, .fh-avatar) { flex: none; }
+    & > .fh-rail { flex: 1 1 auto; }
+  }
+  :is(ol, ul, .fh-entries) > .fh-entry:last-child > .fh-entry__lane > .fh-rail { visibility: hidden; }
+
+  .fh-entry__main {
+    display: grid;
+    grid-column: main;
+    gap: var(--fh-gap-bound);
+    align-content: start;
+    min-inline-size: 0;
+    padding-block: calc((var(--_lane) - var(--_line)) / 2) var(--fh-entry-space, var(--fh-inset-tile));
+    font-size: var(--fh-size-control-text);
+  }
+
+  /* The row: who, what kind, when. */
+  .fh-entry__row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--fh-gap-bound) var(--fh-gap-related);
+    margin: 0;
+    color: var(--fh-color-text-muted);
+    line-height: var(--fh-leading-snug);
+
+    & > :is(b, strong) { color: var(--fh-color-text); font-weight: var(--fh-weight-bold); }
+  }
+
+  .fh-entry__summary {
+    margin: 0;
+    color: var(--fh-color-text);
+    font-weight: var(--fh-weight-medium);
+    line-height: var(--fh-leading-snug);
+
+    & :is(b, strong) { font-weight: var(--fh-weight-bold); }
+  }
+
+  .fh-entry__body {
+    margin: 0;
+    color: var(--fh-color-text-muted);
+    font-size: var(--fh-size-inline-text);
+    line-height: var(--fh-leading-normal);
+
+    & :is(b, strong) { color: var(--fh-color-text); font-weight: var(--fh-weight-semibold); }
+  }
+
+  /* Media sits under the text, in the text's column; the space below the entry moves under it. */
+  .fh-entry__media {
+    grid-column: main;
+    min-inline-size: 0;
+    padding-block-end: var(--fh-entry-space, var(--fh-inset-tile));
+  }
+  .fh-entry:has(> .fh-entry__media) > .fh-entry__main { padding-block-end: var(--fh-gap-related); }
+
+  /* —— TML-3.3 When ———————————————————————————————————————————————————————————————————————————————————————————— */
+  .fh-entry--when {
+    grid-template-columns: [when] var(--fh-entry-when, 5.25rem) [lane] auto [main] minmax(0, 1fr);
+
+    & > .fh-stamp {
+      grid-column: when;
+      grid-row: 1;
+      justify-self: end;
+      padding-block-start: calc((var(--_lane) - var(--_line)) / 2);
+      line-height: var(--fh-leading-snug);
+      text-align: end;
+    }
+  }
+}

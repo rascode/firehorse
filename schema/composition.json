@@ -36,6 +36,13 @@
         "CUB"
       ]
     },
+    "rail": {
+      "meaning": "the line down to the next entry",
+      "cardinality": "one",
+      "accepts": [
+        "RAL"
+      ]
+    },
     "icon": {
       "meaning": "the icon of a section, link or file",
       "cardinality": "one"
@@ -1367,7 +1374,8 @@
           "required": false,
           "accepts": [
             "ACT",
-            "BTN"
+            "BTN",
+            "ACR"
           ],
           "default": "BTN"
         },
@@ -1407,7 +1415,8 @@
           "required": false,
           "accepts": [
             "ACT",
-            "BTN"
+            "BTN",
+            "ACR"
           ]
         },
         {
@@ -1698,6 +1707,44 @@
     "HDL": {
       "layer": "part",
       "transparent": false
+    },
+    "ACR": {
+      "layer": "composite",
+      "transparent": false,
+      "slots": [
+        {
+          "key": "count",
+          "order": 1,
+          "cardinality": "one",
+          "required": false
+        },
+        {
+          "key": "actions",
+          "element": [
+            "button"
+          ],
+          "order": 2,
+          "cardinality": "many",
+          "required": true,
+          "accepts": [
+            "BTN"
+          ],
+          "default": "BTN"
+        },
+        {
+          "key": "close",
+          "order": 3,
+          "cardinality": "one",
+          "required": false,
+          "accepts": [
+            "BTN"
+          ],
+          "default": "BTN"
+        }
+      ],
+      "pieces": [
+        "fh-action-rail"
+      ]
     },
     "HDR": {
       "layer": "composite",
@@ -5566,7 +5613,8 @@
           "fieldType": "status",
           "context": "cell",
           "accepts": [
-            "CHP"
+            "CHP",
+            "BDG"
           ],
           "default": "CHP"
         },
@@ -5576,7 +5624,10 @@
           "cardinality": "many",
           "required": false,
           "fieldType": "timestamp",
-          "context": "cell"
+          "context": "cell",
+          "accepts": [
+            "STM"
+          ]
         },
         {
           "key": "summary",
@@ -5627,7 +5678,40 @@
             "BTN"
           ],
           "default": "BTN"
+        },
+        {
+          "key": "mark",
+          "order": 15,
+          "cardinality": "one",
+          "required": false,
+          "accepts": [
+            "NOD"
+          ],
+          "default": "NOD"
+        },
+        {
+          "key": "rail",
+          "order": 16,
+          "cardinality": "one",
+          "required": false,
+          "accepts": [
+            "RAL"
+          ],
+          "default": "RAL"
+        },
+        {
+          "key": "items",
+          "order": 17,
+          "cardinality": "many",
+          "required": false,
+          "accepts": [
+            "TML"
+          ],
+          "default": "TML"
         }
+      ],
+      "pieces": [
+        "fh-entries"
       ]
     },
     "TMR": {

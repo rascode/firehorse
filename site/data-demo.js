@@ -151,7 +151,7 @@ if (el) {
       ["lime", "Today · 9:41", `<strong>${row.owner.name}</strong> moved the deal to ${row.stage}.`],
       ["sky", "Yesterday", `<strong>${row.contact.name}</strong> opened the proposal.`],
       ["amber", "3 days ago", `Discovery call booked from ${row.source}.`],
-    ].map(([t, w, p]) => `<li data-tone="${t}"><time>${w}</time><p>${p}</p></li>`).join("");
+    ].map(([t, w, p]) => `<li class="fh-entry fh-entry--when" data-fh="TML-3.3" data-fh-slot="items"><time class="fh-stamp fh-stamp--caps" data-fh="STM" data-fh-slot="time">${w}</time><div class="fh-entry__lane"><span class="fh-node" data-tone="${t}" aria-hidden="true" data-fh="NOD" data-fh-slot="mark"></span><span class="fh-rail" aria-hidden="true" data-fh="RAL" data-fh-slot="rail"></span></div><div class="fh-entry__main"><p class="fh-entry__body">${p}</p></div></li>`).join("");
     $("[data-r='files']").innerHTML = row.files.length
       ? row.files.map((f) => `<div class="fh-chip-card" data-tone="${f.name.endsWith(".pdf") ? "rose" : f.name.endsWith(".png") ? "violet" : "sky"}"><span class="fh-chip-card__block">${f.name.split(".").pop().toUpperCase()}</span><span class="fh-chip-card__text"><b>${f.name}</b><small>Sample file</small></span></div>`).join("")
       : `<p class="fh-muted" style="margin:0">No files yet.</p>`;

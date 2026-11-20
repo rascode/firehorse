@@ -15,14 +15,12 @@
  *
  * Size: data-fh-size (xs to xl) on the stamp or any ancestor: it takes the caps rail's text (the fine size, the
  * caption at XL), like a badge. Neutral: the subtle ink, never the accent; data-tone gives it a status colour.
- * The timeline (LST), the activity log (TML-2), chat messages, and Firehorse Pro's activity feed, milestones and
+ * Entries (TML-3: the timeline and the activity log), chat messages, and Firehorse Pro's activity feed, milestones and
  * phases (TML-1) draw their times from this stylesheet; their own markup only places them.
  */
 
 @layer fh.components {
   .fh-stamp,
-  .fh-timeline > li > :is(time, .fh-timeline__when),
-  .fh-activity-log__time,
   .fh-message__time,
   .fh-activity__time,
   .fh-milestones__date,
@@ -48,7 +46,6 @@
 
   /* Caps: a date that heads an entry on a timeline. */
   .fh-stamp--caps,
-  .fh-timeline > li > :is(time, .fh-timeline__when),
   .fh-milestones__date,
   .fh-phases__date {
     letter-spacing: var(--fh-tracking-wider);

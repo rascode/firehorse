@@ -527,7 +527,7 @@
    * The wide Rich menu for picking how a value is shown: every table's column display menu (DTB, TBL,
    * the record table) and any "show as" pick. A head with the field name and "Display as", the choices as
    * rows in one column (a lead icon, the name, a quiet note, then a preview or a control, the picked row
-   * checked in the text colour), then one rail of actions along the bottom with short etched separators.
+   * checked in the text colour), then a Fill action rail (ACR-1.1) along the bottom.
    * About 30rem wide, never wider than the window. It sits on a
    * solid ground, so the rows under it never show through.
    *   <div popover class="fh-menu fh-menu--rich fh-menu--display" role="menu" aria-label="Stage, display">
@@ -538,7 +538,7 @@
    *         <span class="fh-menu__line">…preview…</span><span class="fh-menu__name">Toned chip</span>
    *         <small class="fh-menu__note">Default</small></button>
    *     </div>
-   *     <div class="fh-menu__rail"><button type="button" role="menuitem">…Reset</button></div>
+   *     <div class="fh-action-rail fh-action-rail--fill"><button class="fh-button fh-button--ghost" data-fh="BTN" data-fh-slot="actions" type="button" role="menuitem">…Reset</button></div>
    *   </div>
    * Knobs: --fh-menu-display-width (30rem), --fh-menu-display-ground
    * (the canvas). */
@@ -665,38 +665,6 @@
       white-space: nowrap;
     }
 
-    & > .fh-menu__rail {
-      display: flex;
-      align-items: stretch;
-      min-block-size: 2.75rem;
-      border-block-start: var(--fh-border-thin) var(--fh-card-border-style, dashed) var(--fh-color-etch);
-    }
-    & .fh-menu__rail > :is(button, a) {
-      position: relative;
-      display: inline-flex;
-      flex: 1;
-      align-items: center;
-      justify-content: center;
-      gap: var(--fh-gap-related);
-      padding: 0 var(--fh-inset-control);
-      border: 0;
-      background: none;
-      color: var(--fh-color-text-muted);
-      font: inherit;
-      font-size: var(--fh-type-caption);
-      cursor: var(--fh-cursor-action);
-
-      &:is(:hover, :focus-visible) { color: var(--fh-color-text); background-color: color-mix(in oklab, var(--fh-color-text) 4%, transparent); }
-      &:focus-visible { outline: var(--fh-focus-width) solid var(--fh-color-focus); outline-offset: -2px; }
-      &[aria-disabled="true"] { opacity: 0.5; cursor: default; }
-    }
-    & .fh-menu__rail > * + *::before {
-      content: "";
-      position: absolute;
-      inset-block: 30%;
-      inset-inline-start: 0;
-      border-inline-start: var(--fh-border-thin) var(--fh-card-border-style, dashed) var(--fh-color-etch);
-    }
   }
 
 

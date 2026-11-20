@@ -159,7 +159,7 @@
       "class": "fh-panel-section fh-panel-section--timeline",
       "icon": "activity",
       "tone": "violet",
-      "body": "fh-timeline",
+      "body": "fh-entries (When entries, TML-3.3)",
       "slots": {"ref": "schema/composition.json#/families/STL/slots", "keys": ["time", "title", "sub"], "prose": {"time": "time", "title": "event (bold lead)", "sub": "event detail; tone per event"}},
       "chips": { "rule": "The event count and the time of the last event.", "max": 2 }
     },
@@ -179,7 +179,7 @@
       "class": "fh-panel-section fh-panel-section--activity",
       "icon": "activity",
       "tone": "violet",
-      "body": "fh-activity-log (TML-2.1 Thread log): fh-activity-log__bar with the Rendered | Plain text switch; fh-activity-log__list > fh-activity-log__entry (actor avatar; fh-activity-log__head: actor, kind chip, time; fh-activity-log__summary; markdown body in fh-fold; fh-activity-log__links; images in fh-activity-log__media > fh-image-stack). activity-log.js, fold.js, image-stack.js",
+      "body": "fh-activity-log (TML-2.1 Thread log): fh-activity-log__bar with the Rendered | Plain text switch; fh-entries > fh-entry (TML-3.2 Who: the actor's avatar and a rail in fh-entry__lane; fh-entry__row: actor, kind badge, stamp; fh-entry__summary; markdown body in fh-fold; fh-activity-log__links; images in fh-entry__media > fh-image-stack). activity-log.js, fold.js, image-stack.js",
       "slots": {"ref": "schema/composition.json#/families/SAC/slots", "keys": ["who", "kind", "time", "summary", "body", "links", "images"], "prose": {"who": "actor (an agent: data-kind=agent avatar, its logo or tone; a person: a circle)", "kind": "kind (action, update, note, verify, commit, fix, error: the work log's event kinds)", "time": "time", "summary": "summary", "body": "body (markdown, folded)", "links": "links", "images": "images (Image stack)"}},
       "chips": { "rule": "The entry count and the span of time it covers.", "max": 2 }
     },

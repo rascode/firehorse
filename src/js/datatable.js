@@ -330,7 +330,7 @@ export class FirehorseTable {
   mount() {
     const id = this.id;
     const c = this.cfg;
-    const tool = (name, label, ic) => `<button class="fh-dt__tool" type="button" popovertarget="${id}-${name}" style="anchor-name: --${id}-${name}" data-tool="${name}">${icon(ic)}<span>${label}</span><b hidden></b></button>`;
+    const tool = (name, label, ic) => `<button class="fh-dt__tool" data-fh-slot="actions" type="button" popovertarget="${id}-${name}" style="anchor-name: --${id}-${name}" data-tool="${name}">${icon(ic)}<span>${label}</span><b hidden></b></button>`;
     this.el.innerHTML = `
       <div class="fh-dt__toolbar">
         <h3 class="fh-dt__title">${c.icon ? `<span class="fh-icon-tile" data-tone="${c.tone ?? "accent"}" style="--fh-icon-tile: 1.75rem">${icon(c.icon)}</span>` : ""}${esc(c.title ?? "Records")}</h3>
@@ -340,7 +340,7 @@ export class FirehorseTable {
         </fieldset>
         <span class="fh-dt__spacer"></span>
         <label class="fh-search fh-dt__search"><span class="fh-sr-only">Search records</span><input type="search" placeholder="Search" data-search></label>
-        <span class="fh-dt__tools">${tool("filter", "Filter", "filter")}${tool("sort", "Sort", "arrow-up-down")}${tool("group", "Group", "rows-3")}${tool("fields", "Fields", "eye-off")}</span>
+        <span class="fh-action-rail" data-fh="ACR-1.2" data-fh-slot="actions">${tool("filter", "Filter", "filter")}${tool("sort", "Sort", "arrow-up-down")}${tool("group", "Group", "rows-3")}${tool("fields", "Fields", "eye-off")}</span>
         <fieldset class="fh-segment fh-dt__density" data-fh-size="sm" aria-label="Row height">
           ${["compact", "comfortable", "spacious"].map((d) => `<label title="${d[0].toUpperCase() + d.slice(1)}"><input type="radio" name="${id}-density" value="${d}" ${this.state.density === d ? "checked" : ""}> ${{ compact: "S", comfortable: "M", spacious: "L" }[d]}</label>`).join("")}
         </fieldset>
@@ -722,13 +722,15 @@ export class FirehorseTable {
     const n = this.state.selected.size;
     if (!bar) {
       bar = document.createElement("div");
-      bar.className = "fh-dt__bulk";
+      bar.className = "fh-action-rail fh-action-rail--float fh-dt__bulk";
+      bar.dataset.fh = "ACR-1.3";
+      bar.dataset.fhSlot = "actions";
       bar.setAttribute("role", "region");
       bar.setAttribute("aria-label", "Bulk actions");
       this.el.querySelector("[data-body]").after(bar);
     }
     bar.hidden = !n;
-    bar.innerHTML = `<b>${n} selected</b>${(this.cfg.bulk ?? [["csv", "Export CSV", "download"], ["copy", "Copy", "copy"]]).map(([a, l, ic]) => `<button class="fh-button fh-button--etched" type="button" data-bulk="${a}">${icon(ic)} ${esc(l)}</button>`).join("")}<button class="fh-close" type="button" data-bulk="clear" aria-label="Clear selection"></button>`;
+    bar.innerHTML = `<b data-fh-slot="count">${n} selected</b>${(this.cfg.bulk ?? [["csv", "Export CSV", "download"], ["copy", "Copy", "copy"]]).map(([a, l, ic]) => `<button class="fh-button fh-button--etched" data-fh="BTN" data-fh-slot="actions" type="button" data-bulk="${a}">${icon(ic)} ${esc(l)}</button>`).join("")}<button class="fh-close" data-fh-slot="close" type="button" data-bulk="clear" aria-label="Clear selection"></button>`;
     this.renderFooter();
   }
 

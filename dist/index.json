@@ -5116,6 +5116,174 @@
       "tier": "free"
     },
     {
+      "id": "ACR",
+      "name": "Action rail",
+      "section": "Actions",
+      "anchor": "c-action-rail",
+      "page": "/components/actions/",
+      "url": "https://firehorse.rascode.dev/components/actions/action-rail/",
+      "summary": "A row of actions with short etched separators between them, built from Ghost buttons (Etched on a floating rail). Fill shares the width under an etched rule: the bottom of a menu or a card. Inline keeps each action its own width: a toolbar's tools. Floating is a raised pill with what is selected, the actions and a Close: the bulk bar. Neutral, never the accent. Each row runs extra small to extra large.",
+      "classes": [
+        "fh-cluster",
+        "fh-action-rail",
+        "fh-action-rail--fill",
+        "fh-button",
+        "fh-button--ghost",
+        "fh-icon",
+        "fh-action-rail--float",
+        "fh-button--etched",
+        "fh-close"
+      ],
+      "markup": "<div class=\"fh-cluster\" style=\"flex-wrap: nowrap; align-items: flex-start\"><div data-fh-size=\"xs\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-action-rail fh-action-rail--fill\" data-fh=\"ACR-1.1\"><button class=\"fh-button fh-button--ghost\" type=\"button\" data-fh=\"BTN\" data-fh-slot=\"actions\"><i class=\"fh-icon fh-icon--rotate-ccw\" aria-hidden=\"true\"></i>Reset</button><button class=\"fh-button fh-button--ghost\" type=\"button\" data-fh=\"BTN\" data-fh-slot=\"actions\"><i class=\"fh-icon fh-icon--check\" aria-hidden=\"true\"></i>Done</button></div></div><div data-fh-size=\"sm\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-action-rail fh-action-rail--fill\" data-fh=\"ACR-1.1\"><button class=\"fh-button fh-button--ghost\" type=\"button\" data-fh=\"BTN\" data-fh-slot=\"actions\"><i class=\"fh-icon fh-icon--rotate-ccw\" aria-hidden=\"true\"></i>Reset</button><button class=\"fh-button fh-button--ghost\" type=\"button\" data-fh=\"BTN\" data-fh-slot=\"actions\"><i class=\"fh-icon fh-icon--check\" aria-hidden=\"true\"></i>Done</button></div></div><div data-fh-size=\"md\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-action-rail fh-action-rail--fill\" data-fh=\"ACR-1.1\"><button class=\"fh-button fh-button--ghost\" type=\"button\" data-fh=\"BTN\" data-fh-slot=\"actions\"><i class=\"fh-icon fh-icon--rotate-ccw\" aria-hidden=\"true\"></i>Reset</button><button class=\"fh-button fh-button--ghost\" type=\"button\" data-fh=\"BTN\" data-fh-slot=\"actions\"><i class=\"fh-icon fh-icon--check\" aria-hidden=\"true\"></i>Done</button></div></div><div data-fh-size=\"lg\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-action-rail fh-action-rail--fill\" data-fh=\"ACR-1.1\"><button class=\"fh-button fh-button--ghost\" type=\"button\" data-fh=\"BTN\" data-fh-slot=\"actions\"><i class=\"fh-icon fh-icon--rotate-ccw\" aria-hidden=\"true\"></i>Reset</button><button class=\"fh-button fh-button--ghost\" type=\"button\" data-fh=\"BTN\" data-fh-slot=\"actions\"><i class=\"fh-icon fh-icon--check\" aria-hidden=\"true\"></i>Done</button></div></div><div data-fh-size=\"xl\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-action-rail fh-action-rail--fill\" data-fh=\"ACR-1.1\"><button class=\"fh-button fh-button--ghost\" type=\"button\" data-fh=\"BTN\" data-fh-slot=\"actions\"><i class=\"fh-icon fh-icon--rotate-ccw\" aria-hidden=\"true\"></i>Reset</button><button class=\"fh-button fh-button--ghost\" type=\"button\" data-fh=\"BTN\" data-fh-slot=\"actions\"><i class=\"fh-icon fh-icon--check\" aria-hidden=\"true\"></i>Done</button></div></div></div>",
+      "groups": [
+        {
+          "id": "ACR-1",
+          "name": "Action rail",
+          "summary": "",
+          "variants": [
+            "ACR-1.1",
+            "ACR-1.2",
+            "ACR-1.3"
+          ],
+          "markup": "<div class=\"fh-cluster\" style=\"flex-wrap: nowrap; align-items: flex-start\"><div data-fh-size=\"xs\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-action-rail fh-action-rail--fill\" data-fh=\"ACR-1.1\"><button class=\"fh-button fh-button--ghost\" type=\"button\" data-fh=\"BTN\" data-fh-slot=\"actions\"><i class=\"fh-icon fh-icon--rotate-ccw\" aria-hidden=\"true\"></i>Reset</button><button class=\"fh-button fh-button--ghost\" type=\"button\" data-fh=\"BTN\" data-fh-slot=\"actions\"><i class=\"fh-icon fh-icon--check\" aria-hidden=\"true\"></i>Done</button></div></div><div data-fh-size=\"sm\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-action-rail fh-action-rail--fill\" data-fh=\"ACR-1.1\"><button class=\"fh-button fh-button--ghost\" type=\"button\" data-fh=\"BTN\" data-fh-slot=\"actions\"><i class=\"fh-icon fh-icon--rotate-ccw\" aria-hidden=\"true\"></i>Reset</button><button class=\"fh-button fh-button--ghost\" type=\"button\" data-fh=\"BTN\" data-fh-slot=\"actions\"><i class=\"fh-icon fh-icon--check\" aria-hidden=\"true\"></i>Done</button></div></div><div data-fh-size=\"md\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-action-rail fh-action-rail--fill\" data-fh=\"ACR-1.1\"><button class=\"fh-button fh-button--ghost\" type=\"button\" data-fh=\"BTN\" data-fh-slot=\"actions\"><i class=\"fh-icon fh-icon--rotate-ccw\" aria-hidden=\"true\"></i>Reset</button><button class=\"fh-button fh-button--ghost\" type=\"button\" data-fh=\"BTN\" data-fh-slot=\"actions\"><i class=\"fh-icon fh-icon--check\" aria-hidden=\"true\"></i>Done</button></div></div><div data-fh-size=\"lg\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-action-rail fh-action-rail--fill\" data-fh=\"ACR-1.1\"><button class=\"fh-button fh-button--ghost\" type=\"button\" data-fh=\"BTN\" data-fh-slot=\"actions\"><i class=\"fh-icon fh-icon--rotate-ccw\" aria-hidden=\"true\"></i>Reset</button><button class=\"fh-button fh-button--ghost\" type=\"button\" data-fh=\"BTN\" data-fh-slot=\"actions\"><i class=\"fh-icon fh-icon--check\" aria-hidden=\"true\"></i>Done</button></div></div><div data-fh-size=\"xl\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-action-rail fh-action-rail--fill\" data-fh=\"ACR-1.1\"><button class=\"fh-button fh-button--ghost\" type=\"button\" data-fh=\"BTN\" data-fh-slot=\"actions\"><i class=\"fh-icon fh-icon--rotate-ccw\" aria-hidden=\"true\"></i>Reset</button><button class=\"fh-button fh-button--ghost\" type=\"button\" data-fh=\"BTN\" data-fh-slot=\"actions\"><i class=\"fh-icon fh-icon--check\" aria-hidden=\"true\"></i>Done</button></div></div></div>",
+          "markupFrom": "variant"
+        }
+      ],
+      "variants": [
+        {
+          "id": "ACR-1.1",
+          "group": "ACR-1",
+          "name": "Fill",
+          "classes": [
+            "fh-cluster",
+            "fh-action-rail",
+            "fh-action-rail--fill",
+            "fh-button",
+            "fh-button--ghost",
+            "fh-icon"
+          ],
+          "config": {},
+          "markup": "<div class=\"fh-cluster\" style=\"flex-wrap: nowrap; align-items: flex-start\"><div data-fh-size=\"xs\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-action-rail fh-action-rail--fill\" data-fh=\"ACR-1.1\"><button class=\"fh-button fh-button--ghost\" type=\"button\" data-fh=\"BTN\" data-fh-slot=\"actions\"><i class=\"fh-icon fh-icon--rotate-ccw\" aria-hidden=\"true\"></i>Reset</button><button class=\"fh-button fh-button--ghost\" type=\"button\" data-fh=\"BTN\" data-fh-slot=\"actions\"><i class=\"fh-icon fh-icon--check\" aria-hidden=\"true\"></i>Done</button></div></div><div data-fh-size=\"sm\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-action-rail fh-action-rail--fill\" data-fh=\"ACR-1.1\"><button class=\"fh-button fh-button--ghost\" type=\"button\" data-fh=\"BTN\" data-fh-slot=\"actions\"><i class=\"fh-icon fh-icon--rotate-ccw\" aria-hidden=\"true\"></i>Reset</button><button class=\"fh-button fh-button--ghost\" type=\"button\" data-fh=\"BTN\" data-fh-slot=\"actions\"><i class=\"fh-icon fh-icon--check\" aria-hidden=\"true\"></i>Done</button></div></div><div data-fh-size=\"md\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-action-rail fh-action-rail--fill\" data-fh=\"ACR-1.1\"><button class=\"fh-button fh-button--ghost\" type=\"button\" data-fh=\"BTN\" data-fh-slot=\"actions\"><i class=\"fh-icon fh-icon--rotate-ccw\" aria-hidden=\"true\"></i>Reset</button><button class=\"fh-button fh-button--ghost\" type=\"button\" data-fh=\"BTN\" data-fh-slot=\"actions\"><i class=\"fh-icon fh-icon--check\" aria-hidden=\"true\"></i>Done</button></div></div><div data-fh-size=\"lg\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-action-rail fh-action-rail--fill\" data-fh=\"ACR-1.1\"><button class=\"fh-button fh-button--ghost\" type=\"button\" data-fh=\"BTN\" data-fh-slot=\"actions\"><i class=\"fh-icon fh-icon--rotate-ccw\" aria-hidden=\"true\"></i>Reset</button><button class=\"fh-button fh-button--ghost\" type=\"button\" data-fh=\"BTN\" data-fh-slot=\"actions\"><i class=\"fh-icon fh-icon--check\" aria-hidden=\"true\"></i>Done</button></div></div><div data-fh-size=\"xl\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-action-rail fh-action-rail--fill\" data-fh=\"ACR-1.1\"><button class=\"fh-button fh-button--ghost\" type=\"button\" data-fh=\"BTN\" data-fh-slot=\"actions\"><i class=\"fh-icon fh-icon--rotate-ccw\" aria-hidden=\"true\"></i>Reset</button><button class=\"fh-button fh-button--ghost\" type=\"button\" data-fh=\"BTN\" data-fh-slot=\"actions\"><i class=\"fh-icon fh-icon--check\" aria-hidden=\"true\"></i>Done</button></div></div></div>",
+          "tier": "free"
+        },
+        {
+          "id": "ACR-1.2",
+          "group": "ACR-1",
+          "name": "Inline",
+          "classes": [
+            "fh-cluster",
+            "fh-action-rail",
+            "fh-button",
+            "fh-button--ghost",
+            "fh-icon"
+          ],
+          "config": {},
+          "markup": "<div class=\"fh-cluster\" style=\"flex-wrap: nowrap; align-items: flex-start\"><div data-fh-size=\"xs\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-action-rail\" data-fh=\"ACR-1.2\"><button class=\"fh-button fh-button--ghost\" type=\"button\" data-fh=\"BTN\" data-fh-slot=\"actions\"><i class=\"fh-icon fh-icon--filter\" aria-hidden=\"true\"></i>Filter</button><button class=\"fh-button fh-button--ghost\" type=\"button\" data-fh=\"BTN\" data-fh-slot=\"actions\"><i class=\"fh-icon fh-icon--arrow-up-down\" aria-hidden=\"true\"></i>Sort</button></div></div><div data-fh-size=\"sm\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-action-rail\" data-fh=\"ACR-1.2\"><button class=\"fh-button fh-button--ghost\" type=\"button\" data-fh=\"BTN\" data-fh-slot=\"actions\"><i class=\"fh-icon fh-icon--filter\" aria-hidden=\"true\"></i>Filter</button><button class=\"fh-button fh-button--ghost\" type=\"button\" data-fh=\"BTN\" data-fh-slot=\"actions\"><i class=\"fh-icon fh-icon--arrow-up-down\" aria-hidden=\"true\"></i>Sort</button></div></div><div data-fh-size=\"md\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-action-rail\" data-fh=\"ACR-1.2\"><button class=\"fh-button fh-button--ghost\" type=\"button\" data-fh=\"BTN\" data-fh-slot=\"actions\"><i class=\"fh-icon fh-icon--filter\" aria-hidden=\"true\"></i>Filter</button><button class=\"fh-button fh-button--ghost\" type=\"button\" data-fh=\"BTN\" data-fh-slot=\"actions\"><i class=\"fh-icon fh-icon--arrow-up-down\" aria-hidden=\"true\"></i>Sort</button></div></div><div data-fh-size=\"lg\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-action-rail\" data-fh=\"ACR-1.2\"><button class=\"fh-button fh-button--ghost\" type=\"button\" data-fh=\"BTN\" data-fh-slot=\"actions\"><i class=\"fh-icon fh-icon--filter\" aria-hidden=\"true\"></i>Filter</button><button class=\"fh-button fh-button--ghost\" type=\"button\" data-fh=\"BTN\" data-fh-slot=\"actions\"><i class=\"fh-icon fh-icon--arrow-up-down\" aria-hidden=\"true\"></i>Sort</button></div></div><div data-fh-size=\"xl\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-action-rail\" data-fh=\"ACR-1.2\"><button class=\"fh-button fh-button--ghost\" type=\"button\" data-fh=\"BTN\" data-fh-slot=\"actions\"><i class=\"fh-icon fh-icon--filter\" aria-hidden=\"true\"></i>Filter</button><button class=\"fh-button fh-button--ghost\" type=\"button\" data-fh=\"BTN\" data-fh-slot=\"actions\"><i class=\"fh-icon fh-icon--arrow-up-down\" aria-hidden=\"true\"></i>Sort</button></div></div></div>",
+          "tier": "free"
+        },
+        {
+          "id": "ACR-1.3",
+          "group": "ACR-1",
+          "name": "Floating",
+          "classes": [
+            "fh-cluster",
+            "fh-action-rail",
+            "fh-action-rail--float",
+            "fh-button",
+            "fh-button--etched",
+            "fh-icon",
+            "fh-close"
+          ],
+          "config": {},
+          "markup": "<div class=\"fh-cluster\" style=\"flex-wrap: nowrap; align-items: flex-start\"><div data-fh-size=\"xs\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-action-rail fh-action-rail--float\" data-fh=\"ACR-1.3\"><b data-fh-slot=\"count\">3 selected</b><button class=\"fh-button fh-button--etched\" type=\"button\" data-fh=\"BTN\" data-fh-slot=\"actions\"><i class=\"fh-icon fh-icon--copy\" aria-hidden=\"true\"></i>Copy</button><button class=\"fh-close\" data-fh-slot=\"close\" type=\"button\" aria-label=\"Clear selection\"></button></div></div><div data-fh-size=\"sm\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-action-rail fh-action-rail--float\" data-fh=\"ACR-1.3\"><b data-fh-slot=\"count\">3 selected</b><button class=\"fh-button fh-button--etched\" type=\"button\" data-fh=\"BTN\" data-fh-slot=\"actions\"><i class=\"fh-icon fh-icon--copy\" aria-hidden=\"true\"></i>Copy</button><button class=\"fh-close\" data-fh-slot=\"close\" type=\"button\" aria-label=\"Clear selection\"></button></div></div><div data-fh-size=\"md\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-action-rail fh-action-rail--float\" data-fh=\"ACR-1.3\"><b data-fh-slot=\"count\">3 selected</b><button class=\"fh-button fh-button--etched\" type=\"button\" data-fh=\"BTN\" data-fh-slot=\"actions\"><i class=\"fh-icon fh-icon--copy\" aria-hidden=\"true\"></i>Copy</button><button class=\"fh-close\" data-fh-slot=\"close\" type=\"button\" aria-label=\"Clear selection\"></button></div></div><div data-fh-size=\"lg\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-action-rail fh-action-rail--float\" data-fh=\"ACR-1.3\"><b data-fh-slot=\"count\">3 selected</b><button class=\"fh-button fh-button--etched\" type=\"button\" data-fh=\"BTN\" data-fh-slot=\"actions\"><i class=\"fh-icon fh-icon--copy\" aria-hidden=\"true\"></i>Copy</button><button class=\"fh-close\" data-fh-slot=\"close\" type=\"button\" aria-label=\"Clear selection\"></button></div></div><div data-fh-size=\"xl\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-action-rail fh-action-rail--float\" data-fh=\"ACR-1.3\"><b data-fh-slot=\"count\">3 selected</b><button class=\"fh-button fh-button--etched\" type=\"button\" data-fh=\"BTN\" data-fh-slot=\"actions\"><i class=\"fh-icon fh-icon--copy\" aria-hidden=\"true\"></i>Copy</button><button class=\"fh-close\" data-fh-slot=\"close\" type=\"button\" aria-label=\"Clear selection\"></button></div></div></div>",
+          "tier": "free"
+        }
+      ],
+      "stageClasses": [
+        "fh-dl",
+        "fh-cluster",
+        "fh-action-rail",
+        "fh-action-rail--fill",
+        "fh-button",
+        "fh-button--ghost",
+        "fh-icon",
+        "fh-action-rail--float",
+        "fh-button--etched",
+        "fh-close"
+      ],
+      "layer": "composite",
+      "transparent": false,
+      "slots": [
+        {
+          "key": "count",
+          "order": 1,
+          "cardinality": "one",
+          "required": false
+        },
+        {
+          "key": "actions",
+          "element": [
+            "button"
+          ],
+          "order": 2,
+          "cardinality": "many",
+          "required": true,
+          "accepts": [
+            "BTN"
+          ],
+          "default": "BTN"
+        },
+        {
+          "key": "close",
+          "order": 3,
+          "cardinality": "one",
+          "required": false,
+          "accepts": [
+            "BTN"
+          ],
+          "default": "BTN"
+        }
+      ],
+      "compositions": [
+        {
+          "parent": "ACR-1.1",
+          "child": "BTN",
+          "slot": "actions",
+          "order": 1,
+          "source": "specimen"
+        },
+        {
+          "parent": "ACR-1.1",
+          "child": "BTN",
+          "slot": "actions",
+          "order": 2,
+          "source": "specimen"
+        },
+        {
+          "parent": "ACR-1.2",
+          "child": "BTN",
+          "slot": "actions",
+          "order": 1,
+          "source": "specimen"
+        },
+        {
+          "parent": "ACR-1.2",
+          "child": "BTN",
+          "slot": "actions",
+          "order": 2,
+          "source": "specimen"
+        },
+        {
+          "parent": "ACR-1.3",
+          "child": "BTN",
+          "slot": "actions",
+          "order": 1,
+          "source": "specimen"
+        }
+      ],
+      "tier": "free"
+    },
+    {
       "id": "EYE",
       "name": "Eyebrow pill",
       "section": "Actions",
@@ -7829,7 +7997,16 @@
         "fh-badge",
         "fh-badge--label",
         "fh-avatar--generated",
-        "fh-timeline"
+        "fh-entries",
+        "fh-entry",
+        "fh-entry--when",
+        "fh-stamp",
+        "fh-stamp--caps",
+        "fh-entry__lane",
+        "fh-node",
+        "fh-rail",
+        "fh-entry__main",
+        "fh-entry__body"
       ],
       "layer": "composite",
       "transparent": false,
@@ -9322,7 +9499,9 @@
         "fh-chip",
         "fh-chip--tone",
         "fh-chip--sm",
-        "fh-menu__rail"
+        "fh-action-rail",
+        "fh-action-rail--fill",
+        "fh-button--ghost"
       ],
       "markup": "<div class=\"fh-menu\" role=\"menu\" aria-label=\"Sample menu (static)\" style=\"position: static; display: block; margin: 0; opacity: 1; translate: none; max-inline-size: 16rem\" data-fh=\"DRP-1.1\">\n  <p class=\"fh-menu__label\" data-fh-slot=\"label\">View</p>\n  <button type=\"button\" role=\"menuitemradio\" aria-checked=\"true\"><i class=\"fh-icon fh-icon--table-2\" aria-hidden=\"true\"></i>Grid<kbd>G</kbd></button>\n  <button type=\"button\" role=\"menuitemradio\" aria-checked=\"false\"><i class=\"fh-icon fh-icon--kanban\" aria-hidden=\"true\"></i>Board<kbd>B</kbd></button>\n  <hr>\n  <p class=\"fh-menu__label\" data-fh-slot=\"label\">Show</p>\n  <button type=\"button\" role=\"menuitemcheckbox\" aria-checked=\"true\"><i class=\"fh-icon fh-icon--users\" aria-hidden=\"true\"></i>Owners</button>\n  <button type=\"button\" role=\"menuitemcheckbox\" aria-checked=\"false\"><i class=\"fh-icon fh-icon--chart-line\" aria-hidden=\"true\"></i>Health</button>\n  <hr>\n  <button type=\"button\" class=\"fh-menu__danger\"><i class=\"fh-icon fh-icon--trash-2\" aria-hidden=\"true\"></i>Delete view</button>\n</div>",
       "groups": [
@@ -9478,11 +9657,14 @@
             "fh-chip",
             "fh-chip--tone",
             "fh-chip--sm",
-            "fh-menu__rail",
+            "fh-action-rail",
+            "fh-action-rail--fill",
+            "fh-button",
+            "fh-button--ghost",
             "fh-icon"
           ],
           "config": {},
-          "markup": "<div class=\"fh-menu fh-menu--rich fh-menu--display\" role=\"menu\" aria-label=\"Stage, display (static)\" style=\"position: static; display: block; margin: 0; opacity: 1; translate: none; max-block-size: none\" data-fh=\"DRP-4.2\">\n  <header class=\"fh-menu__head\"><span class=\"fh-menu__title\" data-fh-slot=\"title\">Stage</span><span class=\"fh-menu__label\" data-fh-slot=\"label\">Display as</span><small class=\"fh-menu__hint\">2 options · saved in this browser</small></header>\n  <div class=\"fh-menu__grid\">\n    <button class=\"fh-menu__item\" type=\"button\" role=\"menuitemradio\" aria-checked=\"false\"><span class=\"fh-menu__line\"><span class=\"fh-value fh-value--dot\" data-tone=\"amber\" data-fh=\"VAL-1.1\" data-fh-slot=\"body\"><span class=\"fh-badge fh-badge--dot\"></span>Proposal</span></span><span class=\"fh-menu__name\">Dot and word</span><small class=\"fh-menu__note\">Default</small></button>\n    <button class=\"fh-menu__item\" type=\"button\" role=\"menuitemradio\" aria-checked=\"true\"><span class=\"fh-menu__line\"><span class=\"fh-value fh-value--chip\" data-fh=\"VAL-1.2\" data-fh-slot=\"body\"><span class=\"fh-chip fh-chip--tone fh-chip--sm\" data-tone=\"amber\" data-fh=\"CHP\">Proposal</span></span></span><span class=\"fh-menu__name\">Toned chip</span></button>\n      </div>\n  <div class=\"fh-menu__rail\"><button type=\"button\" role=\"menuitem\"><i class=\"fh-icon fh-icon--rotate-ccw\" aria-hidden=\"true\"></i>Reset to default</button></div>\n</div>",
+          "markup": "<div class=\"fh-menu fh-menu--rich fh-menu--display\" role=\"menu\" aria-label=\"Stage, display (static)\" style=\"position: static; display: block; margin: 0; opacity: 1; translate: none; max-block-size: none\" data-fh=\"DRP-4.2\">\n  <header class=\"fh-menu__head\"><span class=\"fh-menu__title\" data-fh-slot=\"title\">Stage</span><span class=\"fh-menu__label\" data-fh-slot=\"label\">Display as</span><small class=\"fh-menu__hint\">2 options · saved in this browser</small></header>\n  <div class=\"fh-menu__grid\">\n    <button class=\"fh-menu__item\" type=\"button\" role=\"menuitemradio\" aria-checked=\"false\"><span class=\"fh-menu__line\"><span class=\"fh-value fh-value--dot\" data-tone=\"amber\" data-fh=\"VAL-1.1\" data-fh-slot=\"body\"><span class=\"fh-badge fh-badge--dot\"></span>Proposal</span></span><span class=\"fh-menu__name\">Dot and word</span><small class=\"fh-menu__note\">Default</small></button>\n    <button class=\"fh-menu__item\" type=\"button\" role=\"menuitemradio\" aria-checked=\"true\"><span class=\"fh-menu__line\"><span class=\"fh-value fh-value--chip\" data-fh=\"VAL-1.2\" data-fh-slot=\"body\"><span class=\"fh-chip fh-chip--tone fh-chip--sm\" data-tone=\"amber\" data-fh=\"CHP\">Proposal</span></span></span><span class=\"fh-menu__name\">Toned chip</span></button>\n      </div>\n  <div class=\"fh-action-rail fh-action-rail--fill\" data-fh=\"ACR-1.1\" data-fh-slot=\"actions\"><button class=\"fh-button fh-button--ghost\" data-fh=\"BTN\" data-fh-slot=\"actions\" type=\"button\" role=\"menuitem\"><i class=\"fh-icon fh-icon--rotate-ccw\" aria-hidden=\"true\"></i>Reset to default</button></div>\n</div>",
           "tier": "free"
         }
       ],
@@ -9541,7 +9723,9 @@
         "fh-menu__hint",
         "fh-menu__grid",
         "fh-menu__name",
-        "fh-menu__rail"
+        "fh-action-rail",
+        "fh-action-rail--fill",
+        "fh-button--ghost"
       ],
       "layer": "composite",
       "transparent": false,
@@ -9608,7 +9792,8 @@
           "required": false,
           "accepts": [
             "ACT",
-            "BTN"
+            "BTN",
+            "ACR"
           ],
           "default": "BTN"
         },
@@ -9663,6 +9848,13 @@
           "parent": "DRP-3.1",
           "child": "DRP-1.1",
           "slot": "body",
+          "order": 1,
+          "source": "specimen"
+        },
+        {
+          "parent": "DRP-4.2",
+          "child": "ACR-1.1",
+          "slot": "actions",
           "order": 1,
           "source": "specimen"
         }
@@ -13051,7 +13243,8 @@
           "required": false,
           "accepts": [
             "ACT",
-            "BTN"
+            "BTN",
+            "ACR"
           ]
         },
         {
@@ -13127,6 +13320,13 @@
         }
       ],
       "compositions": [
+        {
+          "parent": "DTB-1.1",
+          "child": "ACR-1.2",
+          "slot": "actions",
+          "order": 1,
+          "source": "specimen"
+        },
         {
           "parent": "DTB-1.1",
           "child": "CHP",
@@ -15764,18 +15964,16 @@
         "fh-segment",
         "fh-segment--mode",
         "fh-activity-log__render",
-        "fh-activity-log__list",
-        "fh-activity-log__entry",
+        "fh-entries",
+        "fh-entry",
+        "fh-entry__lane",
         "fh-icon",
-        "fh-activity-log__main",
-        "fh-activity-log__head",
-        "fh-activity-log__actor",
-        "fh-chip",
-        "fh-chip--tone",
-        "fh-chip--sm",
-        "fh-activity-log__kind",
-        "fh-activity-log__time",
-        "fh-activity-log__summary",
+        "fh-rail",
+        "fh-entry__main",
+        "fh-entry__row",
+        "fh-badge--label",
+        "fh-stamp",
+        "fh-entry__summary",
         "fh-fold",
         "fh-fold__body",
         "fh-activity-log__text",
@@ -15783,10 +15981,12 @@
         "fh-button--ghost",
         "fh-fold__toggle",
         "fh-activity-log__links",
+        "fh-chip",
+        "fh-chip--sm",
         "fh-avatar--circle",
         "fh-avatar--generated",
         "fh-activity-log--media",
-        "fh-activity-log__media",
+        "fh-entry__media",
         "fh-image-stack",
         "fh-image-stack__list",
         "fh-image-stack__item",
@@ -15797,11 +15997,18 @@
         "fh-image-stack__count",
         "fh-activity-log--compact",
         "fh-activity-log__more",
+        "fh-activity-log__body",
         "fh-activity-log--grouped",
         "fh-activity-log__groups",
         "fh-activity-log__group",
         "fh-activity-log__group-title",
-        "fh-activity-log__count"
+        "fh-chip--tone",
+        "fh-activity-log__count",
+        "fh-cluster",
+        "fh-node",
+        "fh-entry__body",
+        "fh-entry--when",
+        "fh-stamp--caps"
       ],
       "markup": "<div>\n<ol class=\"fh-milestones\" data-tone=\"sky\" data-fh=\"TML-1.1\">\n  <li class=\"fh-milestones__item\" data-state=\"done\"><time class=\"fh-milestones__date\" datetime=\"2026-11-01\" data-fh-slot=\"date\">Nov 1</time><div class=\"fh-milestones__body\"><p class=\"fh-milestones__title\" data-fh-slot=\"title\">Shell</p><p>Side navigation, environment band and selector.</p></div></li>\n  <li class=\"fh-milestones__item\" data-state=\"done\"><time class=\"fh-milestones__date\" datetime=\"2026-11-01\" data-fh-slot=\"date\">Nov 1</time><div class=\"fh-milestones__body\"><p class=\"fh-milestones__title\" data-fh-slot=\"title\">Sign-in</p><p>Glass sign-in with username or email.</p></div></li>\n  <li class=\"fh-milestones__item\" data-state=\"now\"><time class=\"fh-milestones__date\" datetime=\"2026-11-15\" data-fh-slot=\"date\">Nov 15</time><div class=\"fh-milestones__body\"><p class=\"fh-milestones__title\" data-fh-slot=\"title\">Applications</p><p>The registry everything maps back to.</p></div></li>\n  <li class=\"fh-milestones__item\" data-state=\"next\"><time class=\"fh-milestones__date\" datetime=\"2026-12-01\" data-fh-slot=\"date\">Dec 1</time><div class=\"fh-milestones__body\"><p class=\"fh-milestones__title\" data-fh-slot=\"title\">Enterprise</p><p>Organisations, their people and sites.</p></div></li>\n  <li class=\"fh-milestones__item\" data-state=\"next\"><time class=\"fh-milestones__date\" datetime=\"2026-12-15\" data-fh-slot=\"date\">Dec 15</time><div class=\"fh-milestones__body\"><p class=\"fh-milestones__title\" data-fh-slot=\"title\">Identity &amp; access</p><p>People, accounts and roles.</p></div></li>\n</ol>\n</div>",
       "groups": [
@@ -15825,8 +16032,22 @@
           "variants": [
             "TML-2.1"
           ],
-          "markup": "<div style=\"max-inline-size: 52rem\">\n<section class=\"fh-activity-log\" data-fh=\"TML-2.1\" aria-label=\"Relay #696 · Button tokens\"><header class=\"fh-activity-log__bar\"><p class=\"fh-activity-log__title\" data-fh-slot=\"title\">Relay #696 · Button tokens</p><div class=\"fh-segment fh-segment--mode fh-activity-log__render\" role=\"group\" aria-label=\"Show text as\" hidden data-fh=\"SEG-2\" data-fh-slot=\"stage\"><button type=\"button\" data-render=\"rendered\" aria-pressed=\"true\">Rendered</button><button type=\"button\" data-render=\"plain\" aria-pressed=\"false\">Plain text</button></div></header><ol class=\"fh-activity-log__list\"><li class=\"fh-activity-log__entry\"><span class=\"fh-avatar\" data-kind=\"agent\" data-tone=\"violet\" role=\"img\" aria-label=\"Claude\" data-fh=\"AVT\" data-fh-slot=\"media\"><i class=\"fh-icon fh-icon--sparkles\" aria-hidden=\"true\"></i></span><div class=\"fh-activity-log__main\"><p class=\"fh-activity-log__head\"><b class=\"fh-activity-log__actor\" data-fh-slot=\"who\">Claude</b><span class=\"fh-chip fh-chip--tone fh-chip--sm fh-activity-log__kind\" data-tone=\"sky\" data-fh=\"CHP\" data-fh-slot=\"kind\">Action</span><time class=\"fh-activity-log__time\" datetime=\"2026-11-15T20:12\" title=\"Sun 15 Nov 2026, 8:12 PM EST\" data-fh-slot=\"time\">8:12 PM</time></p><p class=\"fh-activity-log__summary\" data-fh-slot=\"summary\">Dispatched the relay to Grok CLI</p><div class=\"fh-fold\" style=\"--fh-fold-lines: 6\" data-fh=\"FOL-1\"><div class=\"fh-fold__body fh-activity-log__text\" id=\"tml21-0\" data-fh-slot=\"body\">Sent **L6 · Button tokens** to Grok CLI.\n\n- Spec: `relay/2026-11-15-button-tokens.md`\n- Model: `grok-code-fast-1`\n- Tier: screen</div><button class=\"fh-button fh-button--ghost fh-fold__toggle\" type=\"button\" aria-expanded=\"false\" aria-controls=\"tml21-0\" hidden data-fh=\"BTN-2.2\" data-fh-slot=\"actions\">Show all</button></div><ul class=\"fh-activity-log__links\"><li><a class=\"fh-chip fh-chip--sm\" href=\"#activity-log\" data-fh=\"CHP\" data-fh-slot=\"links\"><i class=\"fh-icon fh-icon--link\" aria-hidden=\"true\"></i>Spec</a></li></ul></div></li><li class=\"fh-activity-log__entry\"><span class=\"fh-avatar\" data-kind=\"agent\" data-tone=\"teal\" role=\"img\" aria-label=\"Grok\" data-fh=\"AVT\" data-fh-slot=\"media\"><i class=\"fh-icon fh-icon--bot\" aria-hidden=\"true\"></i></span><div class=\"fh-activity-log__main\"><p class=\"fh-activity-log__head\"><b class=\"fh-activity-log__actor\" data-fh-slot=\"who\">Grok</b><span class=\"fh-chip fh-chip--tone fh-chip--sm fh-activity-log__kind\" data-tone=\"violet\" data-fh=\"CHP\" data-fh-slot=\"kind\">Update</span><time class=\"fh-activity-log__time\" datetime=\"2026-11-15T20:19\" title=\"Sun 15 Nov 2026, 8:19 PM EST\" data-fh-slot=\"time\">8:19 PM</time></p><p class=\"fh-activity-log__summary\" data-fh-slot=\"summary\">Update from Grok: three files changed, checks passed</p><div class=\"fh-fold\" style=\"--fh-fold-lines: 6\" data-fh=\"FOL-1\"><div class=\"fh-fold__body fh-activity-log__text\" id=\"tml21-1\" data-fh-slot=\"body\">## Changes\n\n1. `src/components/actions/button.css`: padding and gap now read the family values.\n2. `src/components/actions/button-group.css`: the joined edge uses `--fh-border-thin`.\n3. `site/pages/components/actions/index.html`: demo updated to the new sizes.\n\n```css\n- padding: 0.5rem 0.875rem;\n+ padding: var(--fh-inset-tight) var(--fh-inset-control);\n```\n\nEvery check in `relay:verify -- --tier screen` passed:\n\n- typecheck: ok\n- lint:css: ok\n- leak scan: ok\n\n&gt; No JavaScript added; the change is CSS only.</div><button class=\"fh-button fh-button--ghost fh-fold__toggle\" type=\"button\" aria-expanded=\"false\" aria-controls=\"tml21-1\" hidden data-fh=\"BTN-2.2\" data-fh-slot=\"actions\">Show all</button></div></div></li><li class=\"fh-activity-log__entry\"><span class=\"fh-avatar\" data-kind=\"agent\" data-tone=\"violet\" role=\"img\" aria-label=\"Claude\" data-fh=\"AVT\" data-fh-slot=\"media\"><i class=\"fh-icon fh-icon--sparkles\" aria-hidden=\"true\"></i></span><div class=\"fh-activity-log__main\"><p class=\"fh-activity-log__head\"><b class=\"fh-activity-log__actor\" data-fh-slot=\"who\">Claude</b><span class=\"fh-chip fh-chip--tone fh-chip--sm fh-activity-log__kind\" data-tone=\"teal\" data-fh=\"CHP\" data-fh-slot=\"kind\">Verify</span><time class=\"fh-activity-log__time\" datetime=\"2026-11-15T20:24\" title=\"Sun 15 Nov 2026, 8:24 PM EST\" data-fh-slot=\"time\">8:24 PM</time></p><p class=\"fh-activity-log__summary\" data-fh-slot=\"summary\">Checked the button pages in light and dark</p><div class=\"fh-fold\" style=\"--fh-fold-lines: 6\" data-fh=\"FOL-1\"><div class=\"fh-fold__body fh-activity-log__text\" id=\"tml21-2\" data-fh-slot=\"body\">Both modes look right on the *Actions* and *Forms* pages. One thing for Rascode: the ghost button reads heavier in light.</div><button class=\"fh-button fh-button--ghost fh-fold__toggle\" type=\"button\" aria-expanded=\"false\" aria-controls=\"tml21-2\" hidden data-fh=\"BTN-2.2\" data-fh-slot=\"actions\">Show all</button></div></div></li><li class=\"fh-activity-log__entry\"><span class=\"fh-avatar fh-avatar--circle fh-avatar--generated\" data-kind=\"person\" data-tone=\"sky\" role=\"img\" aria-label=\"Rascode\" data-fh=\"AVT\" data-fh-slot=\"media\">JR</span><div class=\"fh-activity-log__main\"><p class=\"fh-activity-log__head\"><b class=\"fh-activity-log__actor\" data-fh-slot=\"who\">Rascode</b><span class=\"fh-chip fh-chip--tone fh-chip--sm fh-activity-log__kind\" data-tone=\"amber\" data-fh=\"CHP\" data-fh-slot=\"kind\">Note</span><time class=\"fh-activity-log__time\" datetime=\"2026-11-15T20:27\" title=\"Sun 15 Nov 2026, 8:27 PM EST\" data-fh-slot=\"time\">8:27 PM</time></p><p class=\"fh-activity-log__summary\" data-fh-slot=\"summary\">Ghost button is too heavy in light</p><div class=\"fh-fold\" style=\"--fh-fold-lines: 6\" data-fh=\"FOL-1\"><div class=\"fh-fold__body fh-activity-log__text\" id=\"tml21-3\" data-fh-slot=\"body\">Take its border through the **preset**, like every other card edge. No one-off colour.</div><button class=\"fh-button fh-button--ghost fh-fold__toggle\" type=\"button\" aria-expanded=\"false\" aria-controls=\"tml21-3\" hidden data-fh=\"BTN-2.2\" data-fh-slot=\"actions\">Show all</button></div></div></li><li class=\"fh-activity-log__entry\"><span class=\"fh-avatar\" data-kind=\"agent\" data-tone=\"violet\" role=\"img\" aria-label=\"Claude\" data-fh=\"AVT\" data-fh-slot=\"media\"><i class=\"fh-icon fh-icon--sparkles\" aria-hidden=\"true\"></i></span><div class=\"fh-activity-log__main\"><p class=\"fh-activity-log__head\"><b class=\"fh-activity-log__actor\" data-fh-slot=\"who\">Claude</b><span class=\"fh-chip fh-chip--tone fh-chip--sm fh-activity-log__kind\" data-tone=\"orange\" data-fh=\"CHP\" data-fh-slot=\"kind\">Fix</span><time class=\"fh-activity-log__time\" datetime=\"2026-11-15T20:31\" title=\"Sun 15 Nov 2026, 8:31 PM EST\" data-fh-slot=\"time\">8:31 PM</time></p><p class=\"fh-activity-log__summary\" data-fh-slot=\"summary\">Ghost border now follows the preset</p><div class=\"fh-fold\" style=\"--fh-fold-lines: 6\" data-fh=\"FOL-1\"><div class=\"fh-fold__body fh-activity-log__text\" id=\"tml21-4\" data-fh-slot=\"body\">Changed `fh-button--ghost` to read `--fh-card-border-style` and `--fh-card-border-color`. Rechecked light and dark.</div><button class=\"fh-button fh-button--ghost fh-fold__toggle\" type=\"button\" aria-expanded=\"false\" aria-controls=\"tml21-4\" hidden data-fh=\"BTN-2.2\" data-fh-slot=\"actions\">Show all</button></div></div></li><li class=\"fh-activity-log__entry\"><span class=\"fh-avatar\" data-kind=\"agent\" data-tone=\"violet\" role=\"img\" aria-label=\"Claude\" data-fh=\"AVT\" data-fh-slot=\"media\"><i class=\"fh-icon fh-icon--sparkles\" aria-hidden=\"true\"></i></span><div class=\"fh-activity-log__main\"><p class=\"fh-activity-log__head\"><b class=\"fh-activity-log__actor\" data-fh-slot=\"who\">Claude</b><span class=\"fh-chip fh-chip--tone fh-chip--sm fh-activity-log__kind\" data-tone=\"lime\" data-fh=\"CHP\" data-fh-slot=\"kind\">Commit</span><time class=\"fh-activity-log__time\" datetime=\"2026-11-15T20:33\" title=\"Sun 15 Nov 2026, 8:33 PM EST\" data-fh-slot=\"time\">8:33 PM</time></p><p class=\"fh-activity-log__summary\" data-fh-slot=\"summary\">Landed in the main checkout</p><div class=\"fh-fold\" style=\"--fh-fold-lines: 6\" data-fh=\"FOL-1\"><div class=\"fh-fold__body fh-activity-log__text\" id=\"tml21-5\" data-fh-slot=\"body\">One commit for the part, one for the demo. Logged on the work log.</div><button class=\"fh-button fh-button--ghost fh-fold__toggle\" type=\"button\" aria-expanded=\"false\" aria-controls=\"tml21-5\" hidden data-fh=\"BTN-2.2\" data-fh-slot=\"actions\">Show all</button></div><ul class=\"fh-activity-log__links\"><li><a class=\"fh-chip fh-chip--sm\" href=\"#activity-log\" data-fh=\"CHP\" data-fh-slot=\"links\"><i class=\"fh-icon fh-icon--link\" aria-hidden=\"true\"></i>Commit</a></li><li><a class=\"fh-chip fh-chip--sm\" href=\"#activity-log\" data-fh=\"CHP\" data-fh-slot=\"links\"><i class=\"fh-icon fh-icon--link\" aria-hidden=\"true\"></i>Work log</a></li></ul></div></li></ol></section>\n</div>",
+          "markup": "<div style=\"max-inline-size: 52rem\">\n<section class=\"fh-activity-log\" data-fh=\"TML-2.1\" aria-label=\"Relay #696 · Button tokens\"><header class=\"fh-activity-log__bar\"><p class=\"fh-activity-log__title\" data-fh-slot=\"title\">Relay #696 · Button tokens</p><div class=\"fh-segment fh-segment--mode fh-activity-log__render\" role=\"group\" aria-label=\"Show text as\" hidden data-fh=\"SEG-2\" data-fh-slot=\"stage\"><button type=\"button\" data-render=\"rendered\" aria-pressed=\"true\">Rendered</button><button type=\"button\" data-render=\"plain\" aria-pressed=\"false\">Plain text</button></div></header><ol class=\"fh-entries\"><li class=\"fh-entry\" data-fh=\"TML-3.2\" data-fh-slot=\"items\"><div class=\"fh-entry__lane\"><span class=\"fh-avatar\" data-kind=\"agent\" data-tone=\"violet\" role=\"img\" aria-label=\"Claude\" data-fh=\"AVT\" data-fh-slot=\"media\"><i class=\"fh-icon fh-icon--sparkles\" aria-hidden=\"true\"></i></span><span class=\"fh-rail\" aria-hidden=\"true\" data-fh=\"RAL\" data-fh-slot=\"rail\"></span></div><div class=\"fh-entry__main\"><p class=\"fh-entry__row\"><b data-fh-slot=\"who\">Claude</b><span class=\"fh-badge fh-badge--label\" data-tone=\"sky\" data-fh=\"BDG\" data-fh-slot=\"kind\">Action</span><time class=\"fh-stamp\" data-fh=\"STM\" datetime=\"2026-11-15T20:12\" title=\"Sun 15 Nov 2026, 8:12 PM EST\" data-fh-slot=\"time\">8:12 PM</time></p><p class=\"fh-entry__summary\" data-fh-slot=\"summary\">Dispatched the relay to Grok CLI</p><div class=\"fh-fold\" style=\"--fh-fold-lines: 6\" data-fh=\"FOL-1\"><div class=\"fh-fold__body fh-activity-log__text\" id=\"tml21-0\" data-fh-slot=\"body\">Sent **L6 · Button tokens** to Grok CLI.\n\n- Spec: `relay/2026-11-15-button-tokens.md`\n- Model: `grok-code-fast-1`\n- Tier: screen</div><button class=\"fh-button fh-button--ghost fh-fold__toggle\" type=\"button\" aria-expanded=\"false\" aria-controls=\"tml21-0\" hidden data-fh=\"BTN-2.2\" data-fh-slot=\"actions\">Show all</button></div><ul class=\"fh-activity-log__links\"><li><a class=\"fh-chip fh-chip--sm\" href=\"#activity-log\" data-fh=\"CHP\" data-fh-slot=\"links\"><i class=\"fh-icon fh-icon--link\" aria-hidden=\"true\"></i>Spec</a></li></ul></div></li><li class=\"fh-entry\" data-fh=\"TML-3.2\" data-fh-slot=\"items\"><div class=\"fh-entry__lane\"><span class=\"fh-avatar\" data-kind=\"agent\" data-tone=\"teal\" role=\"img\" aria-label=\"Grok\" data-fh=\"AVT\" data-fh-slot=\"media\"><i class=\"fh-icon fh-icon--bot\" aria-hidden=\"true\"></i></span><span class=\"fh-rail\" aria-hidden=\"true\" data-fh=\"RAL\" data-fh-slot=\"rail\"></span></div><div class=\"fh-entry__main\"><p class=\"fh-entry__row\"><b data-fh-slot=\"who\">Grok</b><span class=\"fh-badge fh-badge--label\" data-tone=\"violet\" data-fh=\"BDG\" data-fh-slot=\"kind\">Update</span><time class=\"fh-stamp\" data-fh=\"STM\" datetime=\"2026-11-15T20:19\" title=\"Sun 15 Nov 2026, 8:19 PM EST\" data-fh-slot=\"time\">8:19 PM</time></p><p class=\"fh-entry__summary\" data-fh-slot=\"summary\">Update from Grok: three files changed, checks passed</p><div class=\"fh-fold\" style=\"--fh-fold-lines: 6\" data-fh=\"FOL-1\"><div class=\"fh-fold__body fh-activity-log__text\" id=\"tml21-1\" data-fh-slot=\"body\">## Changes\n\n1. `src/components/actions/button.css`: padding and gap now read the family values.\n2. `src/components/actions/button-group.css`: the joined edge uses `--fh-border-thin`.\n3. `site/pages/components/actions/index.html`: demo updated to the new sizes.\n\n```css\n- padding: 0.5rem 0.875rem;\n+ padding: var(--fh-inset-tight) var(--fh-inset-control);\n```\n\nEvery check in `relay:verify -- --tier screen` passed:\n\n- typecheck: ok\n- lint:css: ok\n- leak scan: ok\n\n&gt; No JavaScript added; the change is CSS only.</div><button class=\"fh-button fh-button--ghost fh-fold__toggle\" type=\"button\" aria-expanded=\"false\" aria-controls=\"tml21-1\" hidden data-fh=\"BTN-2.2\" data-fh-slot=\"actions\">Show all</button></div></div></li><li class=\"fh-entry\" data-fh=\"TML-3.2\" data-fh-slot=\"items\"><div class=\"fh-entry__lane\"><span class=\"fh-avatar\" data-kind=\"agent\" data-tone=\"violet\" role=\"img\" aria-label=\"Claude\" data-fh=\"AVT\" data-fh-slot=\"media\"><i class=\"fh-icon fh-icon--sparkles\" aria-hidden=\"true\"></i></span><span class=\"fh-rail\" aria-hidden=\"true\" data-fh=\"RAL\" data-fh-slot=\"rail\"></span></div><div class=\"fh-entry__main\"><p class=\"fh-entry__row\"><b data-fh-slot=\"who\">Claude</b><span class=\"fh-badge fh-badge--label\" data-tone=\"teal\" data-fh=\"BDG\" data-fh-slot=\"kind\">Verify</span><time class=\"fh-stamp\" data-fh=\"STM\" datetime=\"2026-11-15T20:24\" title=\"Sun 15 Nov 2026, 8:24 PM EST\" data-fh-slot=\"time\">8:24 PM</time></p><p class=\"fh-entry__summary\" data-fh-slot=\"summary\">Checked the button pages in light and dark</p><div class=\"fh-fold\" style=\"--fh-fold-lines: 6\" data-fh=\"FOL-1\"><div class=\"fh-fold__body fh-activity-log__text\" id=\"tml21-2\" data-fh-slot=\"body\">Both modes look right on the *Actions* and *Forms* pages. One thing for Rascode: the ghost button reads heavier in light.</div><button class=\"fh-button fh-button--ghost fh-fold__toggle\" type=\"button\" aria-expanded=\"false\" aria-controls=\"tml21-2\" hidden data-fh=\"BTN-2.2\" data-fh-slot=\"actions\">Show all</button></div></div></li><li class=\"fh-entry\" data-fh=\"TML-3.2\" data-fh-slot=\"items\"><div class=\"fh-entry__lane\"><span class=\"fh-avatar fh-avatar--circle fh-avatar--generated\" data-kind=\"person\" data-tone=\"sky\" role=\"img\" aria-label=\"Rascode\" data-fh=\"AVT\" data-fh-slot=\"media\">JR</span><span class=\"fh-rail\" aria-hidden=\"true\" data-fh=\"RAL\" data-fh-slot=\"rail\"></span></div><div class=\"fh-entry__main\"><p class=\"fh-entry__row\"><b data-fh-slot=\"who\">Rascode</b><span class=\"fh-badge fh-badge--label\" data-tone=\"amber\" data-fh=\"BDG\" data-fh-slot=\"kind\">Note</span><time class=\"fh-stamp\" data-fh=\"STM\" datetime=\"2026-11-15T20:27\" title=\"Sun 15 Nov 2026, 8:27 PM EST\" data-fh-slot=\"time\">8:27 PM</time></p><p class=\"fh-entry__summary\" data-fh-slot=\"summary\">Ghost button is too heavy in light</p><div class=\"fh-fold\" style=\"--fh-fold-lines: 6\" data-fh=\"FOL-1\"><div class=\"fh-fold__body fh-activity-log__text\" id=\"tml21-3\" data-fh-slot=\"body\">Take its border through the **preset**, like every other card edge. No one-off colour.</div><button class=\"fh-button fh-button--ghost fh-fold__toggle\" type=\"button\" aria-expanded=\"false\" aria-controls=\"tml21-3\" hidden data-fh=\"BTN-2.2\" data-fh-slot=\"actions\">Show all</button></div></div></li><li class=\"fh-entry\" data-fh=\"TML-3.2\" data-fh-slot=\"items\"><div class=\"fh-entry__lane\"><span class=\"fh-avatar\" data-kind=\"agent\" data-tone=\"violet\" role=\"img\" aria-label=\"Claude\" data-fh=\"AVT\" data-fh-slot=\"media\"><i class=\"fh-icon fh-icon--sparkles\" aria-hidden=\"true\"></i></span><span class=\"fh-rail\" aria-hidden=\"true\" data-fh=\"RAL\" data-fh-slot=\"rail\"></span></div><div class=\"fh-entry__main\"><p class=\"fh-entry__row\"><b data-fh-slot=\"who\">Claude</b><span class=\"fh-badge fh-badge--label\" data-tone=\"orange\" data-fh=\"BDG\" data-fh-slot=\"kind\">Fix</span><time class=\"fh-stamp\" data-fh=\"STM\" datetime=\"2026-11-15T20:31\" title=\"Sun 15 Nov 2026, 8:31 PM EST\" data-fh-slot=\"time\">8:31 PM</time></p><p class=\"fh-entry__summary\" data-fh-slot=\"summary\">Ghost border now follows the preset</p><div class=\"fh-fold\" style=\"--fh-fold-lines: 6\" data-fh=\"FOL-1\"><div class=\"fh-fold__body fh-activity-log__text\" id=\"tml21-4\" data-fh-slot=\"body\">Changed `fh-button--ghost` to read `--fh-card-border-style` and `--fh-card-border-color`. Rechecked light and dark.</div><button class=\"fh-button fh-button--ghost fh-fold__toggle\" type=\"button\" aria-expanded=\"false\" aria-controls=\"tml21-4\" hidden data-fh=\"BTN-2.2\" data-fh-slot=\"actions\">Show all</button></div></div></li><li class=\"fh-entry\" data-fh=\"TML-3.2\" data-fh-slot=\"items\"><div class=\"fh-entry__lane\"><span class=\"fh-avatar\" data-kind=\"agent\" data-tone=\"violet\" role=\"img\" aria-label=\"Claude\" data-fh=\"AVT\" data-fh-slot=\"media\"><i class=\"fh-icon fh-icon--sparkles\" aria-hidden=\"true\"></i></span><span class=\"fh-rail\" aria-hidden=\"true\" data-fh=\"RAL\" data-fh-slot=\"rail\"></span></div><div class=\"fh-entry__main\"><p class=\"fh-entry__row\"><b data-fh-slot=\"who\">Claude</b><span class=\"fh-badge fh-badge--label\" data-tone=\"lime\" data-fh=\"BDG\" data-fh-slot=\"kind\">Commit</span><time class=\"fh-stamp\" data-fh=\"STM\" datetime=\"2026-11-15T20:33\" title=\"Sun 15 Nov 2026, 8:33 PM EST\" data-fh-slot=\"time\">8:33 PM</time></p><p class=\"fh-entry__summary\" data-fh-slot=\"summary\">Landed in the main checkout</p><div class=\"fh-fold\" style=\"--fh-fold-lines: 6\" data-fh=\"FOL-1\"><div class=\"fh-fold__body fh-activity-log__text\" id=\"tml21-5\" data-fh-slot=\"body\">One commit for the part, one for the demo. Logged on the work log.</div><button class=\"fh-button fh-button--ghost fh-fold__toggle\" type=\"button\" aria-expanded=\"false\" aria-controls=\"tml21-5\" hidden data-fh=\"BTN-2.2\" data-fh-slot=\"actions\">Show all</button></div><ul class=\"fh-activity-log__links\"><li><a class=\"fh-chip fh-chip--sm\" href=\"#activity-log\" data-fh=\"CHP\" data-fh-slot=\"links\"><i class=\"fh-icon fh-icon--link\" aria-hidden=\"true\"></i>Commit</a></li><li><a class=\"fh-chip fh-chip--sm\" href=\"#activity-log\" data-fh=\"CHP\" data-fh-slot=\"links\"><i class=\"fh-icon fh-icon--link\" aria-hidden=\"true\"></i>Work log</a></li></ul></div></li></ol></section>\n</div>",
           "markupFrom": "variant"
+        },
+        {
+          "id": "TML-3",
+          "name": "Entry",
+          "summary": "One step in a story told top to bottom: a lane with the mark and the rail down to the next entry, then who, what kind and when, the summary and the body. Built from parts: a Node or the Avatar of who did it, a Rail, a Stamp and a Badge for the kind. The timeline and the activity log only list entries. One size on the entry or its list sets every part; density moves the space between entries. Neutral, never the accent. Each row runs extra small to extra large.",
+          "variants": [
+            "TML-3.1",
+            "TML-3.2",
+            "TML-3.3"
+          ],
+          "markup": "<dl class=\"fh-dl site-rows\">\n  <div><dt>Node</dt><dd><div class=\"fh-cluster\" style=\"flex-wrap: nowrap; align-items: flex-start\"><div data-fh-size=\"xs\" style=\"flex: 1 1 0; min-inline-size: 0\"><div><div class=\"fh-entry\" data-fh=\"TML-3.1\"><div class=\"fh-entry__lane\"><span class=\"fh-node\" data-tone=\"lime\" aria-hidden=\"true\" data-fh=\"NOD\" data-fh-slot=\"mark\"></span><span class=\"fh-rail\" aria-hidden=\"true\" data-fh=\"RAL\" data-fh-slot=\"rail\"></span></div><div class=\"fh-entry__main\"><p class=\"fh-entry__row\"><b data-fh-slot=\"who\">Wes</b><span class=\"fh-badge fh-badge--label\" data-tone=\"lime\" data-fh=\"BDG\" data-fh-slot=\"kind\">Booked</span><time class=\"fh-stamp\" datetime=\"2026-11-19T09:41\" data-fh=\"STM\" data-fh-slot=\"time\">9:41 AM</time></p><p class=\"fh-entry__summary\" data-fh-slot=\"summary\">An estimate for 14 Oak Lane</p></div></div></div></div><div data-fh-size=\"sm\" style=\"flex: 1 1 0; min-inline-size: 0\"><div><div class=\"fh-entry\" data-fh=\"TML-3.1\"><div class=\"fh-entry__lane\"><span class=\"fh-node\" data-tone=\"lime\" aria-hidden=\"true\" data-fh=\"NOD\" data-fh-slot=\"mark\"></span><span class=\"fh-rail\" aria-hidden=\"true\" data-fh=\"RAL\" data-fh-slot=\"rail\"></span></div><div class=\"fh-entry__main\"><p class=\"fh-entry__row\"><b data-fh-slot=\"who\">Wes</b><span class=\"fh-badge fh-badge--label\" data-tone=\"lime\" data-fh=\"BDG\" data-fh-slot=\"kind\">Booked</span><time class=\"fh-stamp\" datetime=\"2026-11-19T09:41\" data-fh=\"STM\" data-fh-slot=\"time\">9:41 AM</time></p><p class=\"fh-entry__summary\" data-fh-slot=\"summary\">An estimate for 14 Oak Lane</p></div></div></div></div><div data-fh-size=\"md\" style=\"flex: 1 1 0; min-inline-size: 0\"><div><div class=\"fh-entry\" data-fh=\"TML-3.1\"><div class=\"fh-entry__lane\"><span class=\"fh-node\" data-tone=\"lime\" aria-hidden=\"true\" data-fh=\"NOD\" data-fh-slot=\"mark\"></span><span class=\"fh-rail\" aria-hidden=\"true\" data-fh=\"RAL\" data-fh-slot=\"rail\"></span></div><div class=\"fh-entry__main\"><p class=\"fh-entry__row\"><b data-fh-slot=\"who\">Wes</b><span class=\"fh-badge fh-badge--label\" data-tone=\"lime\" data-fh=\"BDG\" data-fh-slot=\"kind\">Booked</span><time class=\"fh-stamp\" datetime=\"2026-11-19T09:41\" data-fh=\"STM\" data-fh-slot=\"time\">9:41 AM</time></p><p class=\"fh-entry__summary\" data-fh-slot=\"summary\">An estimate for 14 Oak Lane</p></div></div></div></div><div data-fh-size=\"lg\" style=\"flex: 1 1 0; min-inline-size: 0\"><div><div class=\"fh-entry\" data-fh=\"TML-3.1\"><div class=\"fh-entry__lane\"><span class=\"fh-node\" data-tone=\"lime\" aria-hidden=\"true\" data-fh=\"NOD\" data-fh-slot=\"mark\"></span><span class=\"fh-rail\" aria-hidden=\"true\" data-fh=\"RAL\" data-fh-slot=\"rail\"></span></div><div class=\"fh-entry__main\"><p class=\"fh-entry__row\"><b data-fh-slot=\"who\">Wes</b><span class=\"fh-badge fh-badge--label\" data-tone=\"lime\" data-fh=\"BDG\" data-fh-slot=\"kind\">Booked</span><time class=\"fh-stamp\" datetime=\"2026-11-19T09:41\" data-fh=\"STM\" data-fh-slot=\"time\">9:41 AM</time></p><p class=\"fh-entry__summary\" data-fh-slot=\"summary\">An estimate for 14 Oak Lane</p></div></div></div></div><div data-fh-size=\"xl\" style=\"flex: 1 1 0; min-inline-size: 0\"><div><div class=\"fh-entry\" data-fh=\"TML-3.1\"><div class=\"fh-entry__lane\"><span class=\"fh-node\" data-tone=\"lime\" aria-hidden=\"true\" data-fh=\"NOD\" data-fh-slot=\"mark\"></span><span class=\"fh-rail\" aria-hidden=\"true\" data-fh=\"RAL\" data-fh-slot=\"rail\"></span></div><div class=\"fh-entry__main\"><p class=\"fh-entry__row\"><b data-fh-slot=\"who\">Wes</b><span class=\"fh-badge fh-badge--label\" data-tone=\"lime\" data-fh=\"BDG\" data-fh-slot=\"kind\">Booked</span><time class=\"fh-stamp\" datetime=\"2026-11-19T09:41\" data-fh=\"STM\" data-fh-slot=\"time\">9:41 AM</time></p><p class=\"fh-entry__summary\" data-fh-slot=\"summary\">An estimate for 14 Oak Lane</p></div></div></div></div></div></dd></div>\n  <div><dt>Who</dt><dd><div class=\"fh-cluster\" style=\"flex-wrap: nowrap; align-items: flex-start\"><div data-fh-size=\"xs\" style=\"flex: 1 1 0; min-inline-size: 0\"><div><div class=\"fh-entry\" data-fh=\"TML-3.2\"><div class=\"fh-entry__lane\"><span class=\"fh-avatar\" data-kind=\"agent\" data-tone=\"violet\" role=\"img\" aria-label=\"Claude\" data-fh=\"AVT\" data-fh-slot=\"media\"><i class=\"fh-icon fh-icon--sparkles\" aria-hidden=\"true\"></i></span><span class=\"fh-rail\" aria-hidden=\"true\" data-fh=\"RAL\" data-fh-slot=\"rail\"></span></div><div class=\"fh-entry__main\"><p class=\"fh-entry__row\"><b data-fh-slot=\"who\">Claude</b><span class=\"fh-badge fh-badge--label\" data-tone=\"sky\" data-fh=\"BDG\" data-fh-slot=\"kind\">Action</span><time class=\"fh-stamp\" datetime=\"2026-11-19T09:41\" data-fh=\"STM\" data-fh-slot=\"time\">8:12 PM</time></p><p class=\"fh-entry__summary\" data-fh-slot=\"summary\">Dispatched the relay</p><p class=\"fh-entry__body\">Sent the spec and the checks.</p></div></div></div></div><div data-fh-size=\"sm\" style=\"flex: 1 1 0; min-inline-size: 0\"><div><div class=\"fh-entry\" data-fh=\"TML-3.2\"><div class=\"fh-entry__lane\"><span class=\"fh-avatar\" data-kind=\"agent\" data-tone=\"violet\" role=\"img\" aria-label=\"Claude\" data-fh=\"AVT\" data-fh-slot=\"media\"><i class=\"fh-icon fh-icon--sparkles\" aria-hidden=\"true\"></i></span><span class=\"fh-rail\" aria-hidden=\"true\" data-fh=\"RAL\" data-fh-slot=\"rail\"></span></div><div class=\"fh-entry__main\"><p class=\"fh-entry__row\"><b data-fh-slot=\"who\">Claude</b><span class=\"fh-badge fh-badge--label\" data-tone=\"sky\" data-fh=\"BDG\" data-fh-slot=\"kind\">Action</span><time class=\"fh-stamp\" datetime=\"2026-11-19T09:41\" data-fh=\"STM\" data-fh-slot=\"time\">8:12 PM</time></p><p class=\"fh-entry__summary\" data-fh-slot=\"summary\">Dispatched the relay</p><p class=\"fh-entry__body\">Sent the spec and the checks.</p></div></div></div></div><div data-fh-size=\"md\" style=\"flex: 1 1 0; min-inline-size: 0\"><div><div class=\"fh-entry\" data-fh=\"TML-3.2\"><div class=\"fh-entry__lane\"><span class=\"fh-avatar\" data-kind=\"agent\" data-tone=\"violet\" role=\"img\" aria-label=\"Claude\" data-fh=\"AVT\" data-fh-slot=\"media\"><i class=\"fh-icon fh-icon--sparkles\" aria-hidden=\"true\"></i></span><span class=\"fh-rail\" aria-hidden=\"true\" data-fh=\"RAL\" data-fh-slot=\"rail\"></span></div><div class=\"fh-entry__main\"><p class=\"fh-entry__row\"><b data-fh-slot=\"who\">Claude</b><span class=\"fh-badge fh-badge--label\" data-tone=\"sky\" data-fh=\"BDG\" data-fh-slot=\"kind\">Action</span><time class=\"fh-stamp\" datetime=\"2026-11-19T09:41\" data-fh=\"STM\" data-fh-slot=\"time\">8:12 PM</time></p><p class=\"fh-entry__summary\" data-fh-slot=\"summary\">Dispatched the relay</p><p class=\"fh-entry__body\">Sent the spec and the checks.</p></div></div></div></div><div data-fh-size=\"lg\" style=\"flex: 1 1 0; min-inline-size: 0\"><div><div class=\"fh-entry\" data-fh=\"TML-3.2\"><div class=\"fh-entry__lane\"><span class=\"fh-avatar\" data-kind=\"agent\" data-tone=\"violet\" role=\"img\" aria-label=\"Claude\" data-fh=\"AVT\" data-fh-slot=\"media\"><i class=\"fh-icon fh-icon--sparkles\" aria-hidden=\"true\"></i></span><span class=\"fh-rail\" aria-hidden=\"true\" data-fh=\"RAL\" data-fh-slot=\"rail\"></span></div><div class=\"fh-entry__main\"><p class=\"fh-entry__row\"><b data-fh-slot=\"who\">Claude</b><span class=\"fh-badge fh-badge--label\" data-tone=\"sky\" data-fh=\"BDG\" data-fh-slot=\"kind\">Action</span><time class=\"fh-stamp\" datetime=\"2026-11-19T09:41\" data-fh=\"STM\" data-fh-slot=\"time\">8:12 PM</time></p><p class=\"fh-entry__summary\" data-fh-slot=\"summary\">Dispatched the relay</p><p class=\"fh-entry__body\">Sent the spec and the checks.</p></div></div></div></div><div data-fh-size=\"xl\" style=\"flex: 1 1 0; min-inline-size: 0\"><div><div class=\"fh-entry\" data-fh=\"TML-3.2\"><div class=\"fh-entry__lane\"><span class=\"fh-avatar\" data-kind=\"agent\" data-tone=\"violet\" role=\"img\" aria-label=\"Claude\" data-fh=\"AVT\" data-fh-slot=\"media\"><i class=\"fh-icon fh-icon--sparkles\" aria-hidden=\"true\"></i></span><span class=\"fh-rail\" aria-hidden=\"true\" data-fh=\"RAL\" data-fh-slot=\"rail\"></span></div><div class=\"fh-entry__main\"><p class=\"fh-entry__row\"><b data-fh-slot=\"who\">Claude</b><span class=\"fh-badge fh-badge--label\" data-tone=\"sky\" data-fh=\"BDG\" data-fh-slot=\"kind\">Action</span><time class=\"fh-stamp\" datetime=\"2026-11-19T09:41\" data-fh=\"STM\" data-fh-slot=\"time\">8:12 PM</time></p><p class=\"fh-entry__summary\" data-fh-slot=\"summary\">Dispatched the relay</p><p class=\"fh-entry__body\">Sent the spec and the checks.</p></div></div></div></div></div></dd></div>\n  <div><dt>When</dt><dd><div class=\"fh-cluster\" style=\"flex-wrap: nowrap; align-items: flex-start\"><div data-fh-size=\"xs\" style=\"flex: 1 1 0; min-inline-size: 0\"><div><div class=\"fh-entry fh-entry--when\" data-fh=\"TML-3.3\"><time class=\"fh-stamp fh-stamp--caps\" data-fh=\"STM\" data-fh-slot=\"time\">Today</time><div class=\"fh-entry__lane\"><span class=\"fh-node\" data-tone=\"lime\" aria-hidden=\"true\" data-fh=\"NOD\" data-fh-slot=\"mark\"></span><span class=\"fh-rail\" aria-hidden=\"true\" data-fh=\"RAL\" data-fh-slot=\"rail\"></span></div><div class=\"fh-entry__main\"><p class=\"fh-entry__body\"><strong>Wes</strong> booked an estimate.</p></div></div></div></div><div data-fh-size=\"sm\" style=\"flex: 1 1 0; min-inline-size: 0\"><div><div class=\"fh-entry fh-entry--when\" data-fh=\"TML-3.3\"><time class=\"fh-stamp fh-stamp--caps\" data-fh=\"STM\" data-fh-slot=\"time\">Today</time><div class=\"fh-entry__lane\"><span class=\"fh-node\" data-tone=\"lime\" aria-hidden=\"true\" data-fh=\"NOD\" data-fh-slot=\"mark\"></span><span class=\"fh-rail\" aria-hidden=\"true\" data-fh=\"RAL\" data-fh-slot=\"rail\"></span></div><div class=\"fh-entry__main\"><p class=\"fh-entry__body\"><strong>Wes</strong> booked an estimate.</p></div></div></div></div><div data-fh-size=\"md\" style=\"flex: 1 1 0; min-inline-size: 0\"><div><div class=\"fh-entry fh-entry--when\" data-fh=\"TML-3.3\"><time class=\"fh-stamp fh-stamp--caps\" data-fh=\"STM\" data-fh-slot=\"time\">Today</time><div class=\"fh-entry__lane\"><span class=\"fh-node\" data-tone=\"lime\" aria-hidden=\"true\" data-fh=\"NOD\" data-fh-slot=\"mark\"></span><span class=\"fh-rail\" aria-hidden=\"true\" data-fh=\"RAL\" data-fh-slot=\"rail\"></span></div><div class=\"fh-entry__main\"><p class=\"fh-entry__body\"><strong>Wes</strong> booked an estimate.</p></div></div></div></div><div data-fh-size=\"lg\" style=\"flex: 1 1 0; min-inline-size: 0\"><div><div class=\"fh-entry fh-entry--when\" data-fh=\"TML-3.3\"><time class=\"fh-stamp fh-stamp--caps\" data-fh=\"STM\" data-fh-slot=\"time\">Today</time><div class=\"fh-entry__lane\"><span class=\"fh-node\" data-tone=\"lime\" aria-hidden=\"true\" data-fh=\"NOD\" data-fh-slot=\"mark\"></span><span class=\"fh-rail\" aria-hidden=\"true\" data-fh=\"RAL\" data-fh-slot=\"rail\"></span></div><div class=\"fh-entry__main\"><p class=\"fh-entry__body\"><strong>Wes</strong> booked an estimate.</p></div></div></div></div><div data-fh-size=\"xl\" style=\"flex: 1 1 0; min-inline-size: 0\"><div><div class=\"fh-entry fh-entry--when\" data-fh=\"TML-3.3\"><time class=\"fh-stamp fh-stamp--caps\" data-fh=\"STM\" data-fh-slot=\"time\">Today</time><div class=\"fh-entry__lane\"><span class=\"fh-node\" data-tone=\"lime\" aria-hidden=\"true\" data-fh=\"NOD\" data-fh-slot=\"mark\"></span><span class=\"fh-rail\" aria-hidden=\"true\" data-fh=\"RAL\" data-fh-slot=\"rail\"></span></div><div class=\"fh-entry__main\"><p class=\"fh-entry__body\"><strong>Wes</strong> booked an estimate.</p></div></div></div></div></div></dd></div>\n</dl>",
+          "markupFrom": "group",
+          "anchor": "c-entry",
+          "demo": true
         }
       ],
       "variants": [
@@ -15910,19 +16131,18 @@
             "fh-segment",
             "fh-segment--mode",
             "fh-activity-log__render",
-            "fh-activity-log__list",
-            "fh-activity-log__entry",
+            "fh-entries",
+            "fh-entry",
+            "fh-entry__lane",
             "fh-avatar",
             "fh-icon",
-            "fh-activity-log__main",
-            "fh-activity-log__head",
-            "fh-activity-log__actor",
-            "fh-chip",
-            "fh-chip--tone",
-            "fh-chip--sm",
-            "fh-activity-log__kind",
-            "fh-activity-log__time",
-            "fh-activity-log__summary",
+            "fh-rail",
+            "fh-entry__main",
+            "fh-entry__row",
+            "fh-badge",
+            "fh-badge--label",
+            "fh-stamp",
+            "fh-entry__summary",
             "fh-fold",
             "fh-fold__body",
             "fh-activity-log__text",
@@ -15930,11 +16150,77 @@
             "fh-button--ghost",
             "fh-fold__toggle",
             "fh-activity-log__links",
+            "fh-chip",
+            "fh-chip--sm",
             "fh-avatar--circle",
             "fh-avatar--generated"
           ],
           "config": {},
-          "markup": "<div style=\"max-inline-size: 52rem\">\n<section class=\"fh-activity-log\" data-fh=\"TML-2.1\" aria-label=\"Relay #696 · Button tokens\"><header class=\"fh-activity-log__bar\"><p class=\"fh-activity-log__title\" data-fh-slot=\"title\">Relay #696 · Button tokens</p><div class=\"fh-segment fh-segment--mode fh-activity-log__render\" role=\"group\" aria-label=\"Show text as\" hidden data-fh=\"SEG-2\" data-fh-slot=\"stage\"><button type=\"button\" data-render=\"rendered\" aria-pressed=\"true\">Rendered</button><button type=\"button\" data-render=\"plain\" aria-pressed=\"false\">Plain text</button></div></header><ol class=\"fh-activity-log__list\"><li class=\"fh-activity-log__entry\"><span class=\"fh-avatar\" data-kind=\"agent\" data-tone=\"violet\" role=\"img\" aria-label=\"Claude\" data-fh=\"AVT\" data-fh-slot=\"media\"><i class=\"fh-icon fh-icon--sparkles\" aria-hidden=\"true\"></i></span><div class=\"fh-activity-log__main\"><p class=\"fh-activity-log__head\"><b class=\"fh-activity-log__actor\" data-fh-slot=\"who\">Claude</b><span class=\"fh-chip fh-chip--tone fh-chip--sm fh-activity-log__kind\" data-tone=\"sky\" data-fh=\"CHP\" data-fh-slot=\"kind\">Action</span><time class=\"fh-activity-log__time\" datetime=\"2026-11-15T20:12\" title=\"Sun 15 Nov 2026, 8:12 PM EST\" data-fh-slot=\"time\">8:12 PM</time></p><p class=\"fh-activity-log__summary\" data-fh-slot=\"summary\">Dispatched the relay to Grok CLI</p><div class=\"fh-fold\" style=\"--fh-fold-lines: 6\" data-fh=\"FOL-1\"><div class=\"fh-fold__body fh-activity-log__text\" id=\"tml21-0\" data-fh-slot=\"body\">Sent **L6 · Button tokens** to Grok CLI.\n\n- Spec: `relay/2026-11-15-button-tokens.md`\n- Model: `grok-code-fast-1`\n- Tier: screen</div><button class=\"fh-button fh-button--ghost fh-fold__toggle\" type=\"button\" aria-expanded=\"false\" aria-controls=\"tml21-0\" hidden data-fh=\"BTN-2.2\" data-fh-slot=\"actions\">Show all</button></div><ul class=\"fh-activity-log__links\"><li><a class=\"fh-chip fh-chip--sm\" href=\"#activity-log\" data-fh=\"CHP\" data-fh-slot=\"links\"><i class=\"fh-icon fh-icon--link\" aria-hidden=\"true\"></i>Spec</a></li></ul></div></li><li class=\"fh-activity-log__entry\"><span class=\"fh-avatar\" data-kind=\"agent\" data-tone=\"teal\" role=\"img\" aria-label=\"Grok\" data-fh=\"AVT\" data-fh-slot=\"media\"><i class=\"fh-icon fh-icon--bot\" aria-hidden=\"true\"></i></span><div class=\"fh-activity-log__main\"><p class=\"fh-activity-log__head\"><b class=\"fh-activity-log__actor\" data-fh-slot=\"who\">Grok</b><span class=\"fh-chip fh-chip--tone fh-chip--sm fh-activity-log__kind\" data-tone=\"violet\" data-fh=\"CHP\" data-fh-slot=\"kind\">Update</span><time class=\"fh-activity-log__time\" datetime=\"2026-11-15T20:19\" title=\"Sun 15 Nov 2026, 8:19 PM EST\" data-fh-slot=\"time\">8:19 PM</time></p><p class=\"fh-activity-log__summary\" data-fh-slot=\"summary\">Update from Grok: three files changed, checks passed</p><div class=\"fh-fold\" style=\"--fh-fold-lines: 6\" data-fh=\"FOL-1\"><div class=\"fh-fold__body fh-activity-log__text\" id=\"tml21-1\" data-fh-slot=\"body\">## Changes\n\n1. `src/components/actions/button.css`: padding and gap now read the family values.\n2. `src/components/actions/button-group.css`: the joined edge uses `--fh-border-thin`.\n3. `site/pages/components/actions/index.html`: demo updated to the new sizes.\n\n```css\n- padding: 0.5rem 0.875rem;\n+ padding: var(--fh-inset-tight) var(--fh-inset-control);\n```\n\nEvery check in `relay:verify -- --tier screen` passed:\n\n- typecheck: ok\n- lint:css: ok\n- leak scan: ok\n\n&gt; No JavaScript added; the change is CSS only.</div><button class=\"fh-button fh-button--ghost fh-fold__toggle\" type=\"button\" aria-expanded=\"false\" aria-controls=\"tml21-1\" hidden data-fh=\"BTN-2.2\" data-fh-slot=\"actions\">Show all</button></div></div></li><li class=\"fh-activity-log__entry\"><span class=\"fh-avatar\" data-kind=\"agent\" data-tone=\"violet\" role=\"img\" aria-label=\"Claude\" data-fh=\"AVT\" data-fh-slot=\"media\"><i class=\"fh-icon fh-icon--sparkles\" aria-hidden=\"true\"></i></span><div class=\"fh-activity-log__main\"><p class=\"fh-activity-log__head\"><b class=\"fh-activity-log__actor\" data-fh-slot=\"who\">Claude</b><span class=\"fh-chip fh-chip--tone fh-chip--sm fh-activity-log__kind\" data-tone=\"teal\" data-fh=\"CHP\" data-fh-slot=\"kind\">Verify</span><time class=\"fh-activity-log__time\" datetime=\"2026-11-15T20:24\" title=\"Sun 15 Nov 2026, 8:24 PM EST\" data-fh-slot=\"time\">8:24 PM</time></p><p class=\"fh-activity-log__summary\" data-fh-slot=\"summary\">Checked the button pages in light and dark</p><div class=\"fh-fold\" style=\"--fh-fold-lines: 6\" data-fh=\"FOL-1\"><div class=\"fh-fold__body fh-activity-log__text\" id=\"tml21-2\" data-fh-slot=\"body\">Both modes look right on the *Actions* and *Forms* pages. One thing for Rascode: the ghost button reads heavier in light.</div><button class=\"fh-button fh-button--ghost fh-fold__toggle\" type=\"button\" aria-expanded=\"false\" aria-controls=\"tml21-2\" hidden data-fh=\"BTN-2.2\" data-fh-slot=\"actions\">Show all</button></div></div></li><li class=\"fh-activity-log__entry\"><span class=\"fh-avatar fh-avatar--circle fh-avatar--generated\" data-kind=\"person\" data-tone=\"sky\" role=\"img\" aria-label=\"Rascode\" data-fh=\"AVT\" data-fh-slot=\"media\">JR</span><div class=\"fh-activity-log__main\"><p class=\"fh-activity-log__head\"><b class=\"fh-activity-log__actor\" data-fh-slot=\"who\">Rascode</b><span class=\"fh-chip fh-chip--tone fh-chip--sm fh-activity-log__kind\" data-tone=\"amber\" data-fh=\"CHP\" data-fh-slot=\"kind\">Note</span><time class=\"fh-activity-log__time\" datetime=\"2026-11-15T20:27\" title=\"Sun 15 Nov 2026, 8:27 PM EST\" data-fh-slot=\"time\">8:27 PM</time></p><p class=\"fh-activity-log__summary\" data-fh-slot=\"summary\">Ghost button is too heavy in light</p><div class=\"fh-fold\" style=\"--fh-fold-lines: 6\" data-fh=\"FOL-1\"><div class=\"fh-fold__body fh-activity-log__text\" id=\"tml21-3\" data-fh-slot=\"body\">Take its border through the **preset**, like every other card edge. No one-off colour.</div><button class=\"fh-button fh-button--ghost fh-fold__toggle\" type=\"button\" aria-expanded=\"false\" aria-controls=\"tml21-3\" hidden data-fh=\"BTN-2.2\" data-fh-slot=\"actions\">Show all</button></div></div></li><li class=\"fh-activity-log__entry\"><span class=\"fh-avatar\" data-kind=\"agent\" data-tone=\"violet\" role=\"img\" aria-label=\"Claude\" data-fh=\"AVT\" data-fh-slot=\"media\"><i class=\"fh-icon fh-icon--sparkles\" aria-hidden=\"true\"></i></span><div class=\"fh-activity-log__main\"><p class=\"fh-activity-log__head\"><b class=\"fh-activity-log__actor\" data-fh-slot=\"who\">Claude</b><span class=\"fh-chip fh-chip--tone fh-chip--sm fh-activity-log__kind\" data-tone=\"orange\" data-fh=\"CHP\" data-fh-slot=\"kind\">Fix</span><time class=\"fh-activity-log__time\" datetime=\"2026-11-15T20:31\" title=\"Sun 15 Nov 2026, 8:31 PM EST\" data-fh-slot=\"time\">8:31 PM</time></p><p class=\"fh-activity-log__summary\" data-fh-slot=\"summary\">Ghost border now follows the preset</p><div class=\"fh-fold\" style=\"--fh-fold-lines: 6\" data-fh=\"FOL-1\"><div class=\"fh-fold__body fh-activity-log__text\" id=\"tml21-4\" data-fh-slot=\"body\">Changed `fh-button--ghost` to read `--fh-card-border-style` and `--fh-card-border-color`. Rechecked light and dark.</div><button class=\"fh-button fh-button--ghost fh-fold__toggle\" type=\"button\" aria-expanded=\"false\" aria-controls=\"tml21-4\" hidden data-fh=\"BTN-2.2\" data-fh-slot=\"actions\">Show all</button></div></div></li><li class=\"fh-activity-log__entry\"><span class=\"fh-avatar\" data-kind=\"agent\" data-tone=\"violet\" role=\"img\" aria-label=\"Claude\" data-fh=\"AVT\" data-fh-slot=\"media\"><i class=\"fh-icon fh-icon--sparkles\" aria-hidden=\"true\"></i></span><div class=\"fh-activity-log__main\"><p class=\"fh-activity-log__head\"><b class=\"fh-activity-log__actor\" data-fh-slot=\"who\">Claude</b><span class=\"fh-chip fh-chip--tone fh-chip--sm fh-activity-log__kind\" data-tone=\"lime\" data-fh=\"CHP\" data-fh-slot=\"kind\">Commit</span><time class=\"fh-activity-log__time\" datetime=\"2026-11-15T20:33\" title=\"Sun 15 Nov 2026, 8:33 PM EST\" data-fh-slot=\"time\">8:33 PM</time></p><p class=\"fh-activity-log__summary\" data-fh-slot=\"summary\">Landed in the main checkout</p><div class=\"fh-fold\" style=\"--fh-fold-lines: 6\" data-fh=\"FOL-1\"><div class=\"fh-fold__body fh-activity-log__text\" id=\"tml21-5\" data-fh-slot=\"body\">One commit for the part, one for the demo. Logged on the work log.</div><button class=\"fh-button fh-button--ghost fh-fold__toggle\" type=\"button\" aria-expanded=\"false\" aria-controls=\"tml21-5\" hidden data-fh=\"BTN-2.2\" data-fh-slot=\"actions\">Show all</button></div><ul class=\"fh-activity-log__links\"><li><a class=\"fh-chip fh-chip--sm\" href=\"#activity-log\" data-fh=\"CHP\" data-fh-slot=\"links\"><i class=\"fh-icon fh-icon--link\" aria-hidden=\"true\"></i>Commit</a></li><li><a class=\"fh-chip fh-chip--sm\" href=\"#activity-log\" data-fh=\"CHP\" data-fh-slot=\"links\"><i class=\"fh-icon fh-icon--link\" aria-hidden=\"true\"></i>Work log</a></li></ul></div></li></ol></section>\n</div>",
+          "markup": "<div style=\"max-inline-size: 52rem\">\n<section class=\"fh-activity-log\" data-fh=\"TML-2.1\" aria-label=\"Relay #696 · Button tokens\"><header class=\"fh-activity-log__bar\"><p class=\"fh-activity-log__title\" data-fh-slot=\"title\">Relay #696 · Button tokens</p><div class=\"fh-segment fh-segment--mode fh-activity-log__render\" role=\"group\" aria-label=\"Show text as\" hidden data-fh=\"SEG-2\" data-fh-slot=\"stage\"><button type=\"button\" data-render=\"rendered\" aria-pressed=\"true\">Rendered</button><button type=\"button\" data-render=\"plain\" aria-pressed=\"false\">Plain text</button></div></header><ol class=\"fh-entries\"><li class=\"fh-entry\" data-fh=\"TML-3.2\" data-fh-slot=\"items\"><div class=\"fh-entry__lane\"><span class=\"fh-avatar\" data-kind=\"agent\" data-tone=\"violet\" role=\"img\" aria-label=\"Claude\" data-fh=\"AVT\" data-fh-slot=\"media\"><i class=\"fh-icon fh-icon--sparkles\" aria-hidden=\"true\"></i></span><span class=\"fh-rail\" aria-hidden=\"true\" data-fh=\"RAL\" data-fh-slot=\"rail\"></span></div><div class=\"fh-entry__main\"><p class=\"fh-entry__row\"><b data-fh-slot=\"who\">Claude</b><span class=\"fh-badge fh-badge--label\" data-tone=\"sky\" data-fh=\"BDG\" data-fh-slot=\"kind\">Action</span><time class=\"fh-stamp\" data-fh=\"STM\" datetime=\"2026-11-15T20:12\" title=\"Sun 15 Nov 2026, 8:12 PM EST\" data-fh-slot=\"time\">8:12 PM</time></p><p class=\"fh-entry__summary\" data-fh-slot=\"summary\">Dispatched the relay to Grok CLI</p><div class=\"fh-fold\" style=\"--fh-fold-lines: 6\" data-fh=\"FOL-1\"><div class=\"fh-fold__body fh-activity-log__text\" id=\"tml21-0\" data-fh-slot=\"body\">Sent **L6 · Button tokens** to Grok CLI.\n\n- Spec: `relay/2026-11-15-button-tokens.md`\n- Model: `grok-code-fast-1`\n- Tier: screen</div><button class=\"fh-button fh-button--ghost fh-fold__toggle\" type=\"button\" aria-expanded=\"false\" aria-controls=\"tml21-0\" hidden data-fh=\"BTN-2.2\" data-fh-slot=\"actions\">Show all</button></div><ul class=\"fh-activity-log__links\"><li><a class=\"fh-chip fh-chip--sm\" href=\"#activity-log\" data-fh=\"CHP\" data-fh-slot=\"links\"><i class=\"fh-icon fh-icon--link\" aria-hidden=\"true\"></i>Spec</a></li></ul></div></li><li class=\"fh-entry\" data-fh=\"TML-3.2\" data-fh-slot=\"items\"><div class=\"fh-entry__lane\"><span class=\"fh-avatar\" data-kind=\"agent\" data-tone=\"teal\" role=\"img\" aria-label=\"Grok\" data-fh=\"AVT\" data-fh-slot=\"media\"><i class=\"fh-icon fh-icon--bot\" aria-hidden=\"true\"></i></span><span class=\"fh-rail\" aria-hidden=\"true\" data-fh=\"RAL\" data-fh-slot=\"rail\"></span></div><div class=\"fh-entry__main\"><p class=\"fh-entry__row\"><b data-fh-slot=\"who\">Grok</b><span class=\"fh-badge fh-badge--label\" data-tone=\"violet\" data-fh=\"BDG\" data-fh-slot=\"kind\">Update</span><time class=\"fh-stamp\" data-fh=\"STM\" datetime=\"2026-11-15T20:19\" title=\"Sun 15 Nov 2026, 8:19 PM EST\" data-fh-slot=\"time\">8:19 PM</time></p><p class=\"fh-entry__summary\" data-fh-slot=\"summary\">Update from Grok: three files changed, checks passed</p><div class=\"fh-fold\" style=\"--fh-fold-lines: 6\" data-fh=\"FOL-1\"><div class=\"fh-fold__body fh-activity-log__text\" id=\"tml21-1\" data-fh-slot=\"body\">## Changes\n\n1. `src/components/actions/button.css`: padding and gap now read the family values.\n2. `src/components/actions/button-group.css`: the joined edge uses `--fh-border-thin`.\n3. `site/pages/components/actions/index.html`: demo updated to the new sizes.\n\n```css\n- padding: 0.5rem 0.875rem;\n+ padding: var(--fh-inset-tight) var(--fh-inset-control);\n```\n\nEvery check in `relay:verify -- --tier screen` passed:\n\n- typecheck: ok\n- lint:css: ok\n- leak scan: ok\n\n&gt; No JavaScript added; the change is CSS only.</div><button class=\"fh-button fh-button--ghost fh-fold__toggle\" type=\"button\" aria-expanded=\"false\" aria-controls=\"tml21-1\" hidden data-fh=\"BTN-2.2\" data-fh-slot=\"actions\">Show all</button></div></div></li><li class=\"fh-entry\" data-fh=\"TML-3.2\" data-fh-slot=\"items\"><div class=\"fh-entry__lane\"><span class=\"fh-avatar\" data-kind=\"agent\" data-tone=\"violet\" role=\"img\" aria-label=\"Claude\" data-fh=\"AVT\" data-fh-slot=\"media\"><i class=\"fh-icon fh-icon--sparkles\" aria-hidden=\"true\"></i></span><span class=\"fh-rail\" aria-hidden=\"true\" data-fh=\"RAL\" data-fh-slot=\"rail\"></span></div><div class=\"fh-entry__main\"><p class=\"fh-entry__row\"><b data-fh-slot=\"who\">Claude</b><span class=\"fh-badge fh-badge--label\" data-tone=\"teal\" data-fh=\"BDG\" data-fh-slot=\"kind\">Verify</span><time class=\"fh-stamp\" data-fh=\"STM\" datetime=\"2026-11-15T20:24\" title=\"Sun 15 Nov 2026, 8:24 PM EST\" data-fh-slot=\"time\">8:24 PM</time></p><p class=\"fh-entry__summary\" data-fh-slot=\"summary\">Checked the button pages in light and dark</p><div class=\"fh-fold\" style=\"--fh-fold-lines: 6\" data-fh=\"FOL-1\"><div class=\"fh-fold__body fh-activity-log__text\" id=\"tml21-2\" data-fh-slot=\"body\">Both modes look right on the *Actions* and *Forms* pages. One thing for Rascode: the ghost button reads heavier in light.</div><button class=\"fh-button fh-button--ghost fh-fold__toggle\" type=\"button\" aria-expanded=\"false\" aria-controls=\"tml21-2\" hidden data-fh=\"BTN-2.2\" data-fh-slot=\"actions\">Show all</button></div></div></li><li class=\"fh-entry\" data-fh=\"TML-3.2\" data-fh-slot=\"items\"><div class=\"fh-entry__lane\"><span class=\"fh-avatar fh-avatar--circle fh-avatar--generated\" data-kind=\"person\" data-tone=\"sky\" role=\"img\" aria-label=\"Rascode\" data-fh=\"AVT\" data-fh-slot=\"media\">JR</span><span class=\"fh-rail\" aria-hidden=\"true\" data-fh=\"RAL\" data-fh-slot=\"rail\"></span></div><div class=\"fh-entry__main\"><p class=\"fh-entry__row\"><b data-fh-slot=\"who\">Rascode</b><span class=\"fh-badge fh-badge--label\" data-tone=\"amber\" data-fh=\"BDG\" data-fh-slot=\"kind\">Note</span><time class=\"fh-stamp\" data-fh=\"STM\" datetime=\"2026-11-15T20:27\" title=\"Sun 15 Nov 2026, 8:27 PM EST\" data-fh-slot=\"time\">8:27 PM</time></p><p class=\"fh-entry__summary\" data-fh-slot=\"summary\">Ghost button is too heavy in light</p><div class=\"fh-fold\" style=\"--fh-fold-lines: 6\" data-fh=\"FOL-1\"><div class=\"fh-fold__body fh-activity-log__text\" id=\"tml21-3\" data-fh-slot=\"body\">Take its border through the **preset**, like every other card edge. No one-off colour.</div><button class=\"fh-button fh-button--ghost fh-fold__toggle\" type=\"button\" aria-expanded=\"false\" aria-controls=\"tml21-3\" hidden data-fh=\"BTN-2.2\" data-fh-slot=\"actions\">Show all</button></div></div></li><li class=\"fh-entry\" data-fh=\"TML-3.2\" data-fh-slot=\"items\"><div class=\"fh-entry__lane\"><span class=\"fh-avatar\" data-kind=\"agent\" data-tone=\"violet\" role=\"img\" aria-label=\"Claude\" data-fh=\"AVT\" data-fh-slot=\"media\"><i class=\"fh-icon fh-icon--sparkles\" aria-hidden=\"true\"></i></span><span class=\"fh-rail\" aria-hidden=\"true\" data-fh=\"RAL\" data-fh-slot=\"rail\"></span></div><div class=\"fh-entry__main\"><p class=\"fh-entry__row\"><b data-fh-slot=\"who\">Claude</b><span class=\"fh-badge fh-badge--label\" data-tone=\"orange\" data-fh=\"BDG\" data-fh-slot=\"kind\">Fix</span><time class=\"fh-stamp\" data-fh=\"STM\" datetime=\"2026-11-15T20:31\" title=\"Sun 15 Nov 2026, 8:31 PM EST\" data-fh-slot=\"time\">8:31 PM</time></p><p class=\"fh-entry__summary\" data-fh-slot=\"summary\">Ghost border now follows the preset</p><div class=\"fh-fold\" style=\"--fh-fold-lines: 6\" data-fh=\"FOL-1\"><div class=\"fh-fold__body fh-activity-log__text\" id=\"tml21-4\" data-fh-slot=\"body\">Changed `fh-button--ghost` to read `--fh-card-border-style` and `--fh-card-border-color`. Rechecked light and dark.</div><button class=\"fh-button fh-button--ghost fh-fold__toggle\" type=\"button\" aria-expanded=\"false\" aria-controls=\"tml21-4\" hidden data-fh=\"BTN-2.2\" data-fh-slot=\"actions\">Show all</button></div></div></li><li class=\"fh-entry\" data-fh=\"TML-3.2\" data-fh-slot=\"items\"><div class=\"fh-entry__lane\"><span class=\"fh-avatar\" data-kind=\"agent\" data-tone=\"violet\" role=\"img\" aria-label=\"Claude\" data-fh=\"AVT\" data-fh-slot=\"media\"><i class=\"fh-icon fh-icon--sparkles\" aria-hidden=\"true\"></i></span><span class=\"fh-rail\" aria-hidden=\"true\" data-fh=\"RAL\" data-fh-slot=\"rail\"></span></div><div class=\"fh-entry__main\"><p class=\"fh-entry__row\"><b data-fh-slot=\"who\">Claude</b><span class=\"fh-badge fh-badge--label\" data-tone=\"lime\" data-fh=\"BDG\" data-fh-slot=\"kind\">Commit</span><time class=\"fh-stamp\" data-fh=\"STM\" datetime=\"2026-11-15T20:33\" title=\"Sun 15 Nov 2026, 8:33 PM EST\" data-fh-slot=\"time\">8:33 PM</time></p><p class=\"fh-entry__summary\" data-fh-slot=\"summary\">Landed in the main checkout</p><div class=\"fh-fold\" style=\"--fh-fold-lines: 6\" data-fh=\"FOL-1\"><div class=\"fh-fold__body fh-activity-log__text\" id=\"tml21-5\" data-fh-slot=\"body\">One commit for the part, one for the demo. Logged on the work log.</div><button class=\"fh-button fh-button--ghost fh-fold__toggle\" type=\"button\" aria-expanded=\"false\" aria-controls=\"tml21-5\" hidden data-fh=\"BTN-2.2\" data-fh-slot=\"actions\">Show all</button></div><ul class=\"fh-activity-log__links\"><li><a class=\"fh-chip fh-chip--sm\" href=\"#activity-log\" data-fh=\"CHP\" data-fh-slot=\"links\"><i class=\"fh-icon fh-icon--link\" aria-hidden=\"true\"></i>Commit</a></li><li><a class=\"fh-chip fh-chip--sm\" href=\"#activity-log\" data-fh=\"CHP\" data-fh-slot=\"links\"><i class=\"fh-icon fh-icon--link\" aria-hidden=\"true\"></i>Work log</a></li></ul></div></li></ol></section>\n</div>",
+          "tier": "free"
+        },
+        {
+          "id": "TML-3.1",
+          "group": "TML-3",
+          "name": "Node",
+          "classes": [
+            "fh-cluster",
+            "fh-entry",
+            "fh-entry__lane",
+            "fh-node",
+            "fh-rail",
+            "fh-entry__main",
+            "fh-entry__row",
+            "fh-badge",
+            "fh-badge--label",
+            "fh-stamp",
+            "fh-entry__summary"
+          ],
+          "config": {},
+          "markup": "<div class=\"fh-cluster\" style=\"flex-wrap: nowrap; align-items: flex-start\"><div data-fh-size=\"xs\" style=\"flex: 1 1 0; min-inline-size: 0\"><div><div class=\"fh-entry\" data-fh=\"TML-3.1\"><div class=\"fh-entry__lane\"><span class=\"fh-node\" data-tone=\"lime\" aria-hidden=\"true\" data-fh=\"NOD\" data-fh-slot=\"mark\"></span><span class=\"fh-rail\" aria-hidden=\"true\" data-fh=\"RAL\" data-fh-slot=\"rail\"></span></div><div class=\"fh-entry__main\"><p class=\"fh-entry__row\"><b data-fh-slot=\"who\">Wes</b><span class=\"fh-badge fh-badge--label\" data-tone=\"lime\" data-fh=\"BDG\" data-fh-slot=\"kind\">Booked</span><time class=\"fh-stamp\" datetime=\"2026-11-19T09:41\" data-fh=\"STM\" data-fh-slot=\"time\">9:41 AM</time></p><p class=\"fh-entry__summary\" data-fh-slot=\"summary\">An estimate for 14 Oak Lane</p></div></div></div></div><div data-fh-size=\"sm\" style=\"flex: 1 1 0; min-inline-size: 0\"><div><div class=\"fh-entry\" data-fh=\"TML-3.1\"><div class=\"fh-entry__lane\"><span class=\"fh-node\" data-tone=\"lime\" aria-hidden=\"true\" data-fh=\"NOD\" data-fh-slot=\"mark\"></span><span class=\"fh-rail\" aria-hidden=\"true\" data-fh=\"RAL\" data-fh-slot=\"rail\"></span></div><div class=\"fh-entry__main\"><p class=\"fh-entry__row\"><b data-fh-slot=\"who\">Wes</b><span class=\"fh-badge fh-badge--label\" data-tone=\"lime\" data-fh=\"BDG\" data-fh-slot=\"kind\">Booked</span><time class=\"fh-stamp\" datetime=\"2026-11-19T09:41\" data-fh=\"STM\" data-fh-slot=\"time\">9:41 AM</time></p><p class=\"fh-entry__summary\" data-fh-slot=\"summary\">An estimate for 14 Oak Lane</p></div></div></div></div><div data-fh-size=\"md\" style=\"flex: 1 1 0; min-inline-size: 0\"><div><div class=\"fh-entry\" data-fh=\"TML-3.1\"><div class=\"fh-entry__lane\"><span class=\"fh-node\" data-tone=\"lime\" aria-hidden=\"true\" data-fh=\"NOD\" data-fh-slot=\"mark\"></span><span class=\"fh-rail\" aria-hidden=\"true\" data-fh=\"RAL\" data-fh-slot=\"rail\"></span></div><div class=\"fh-entry__main\"><p class=\"fh-entry__row\"><b data-fh-slot=\"who\">Wes</b><span class=\"fh-badge fh-badge--label\" data-tone=\"lime\" data-fh=\"BDG\" data-fh-slot=\"kind\">Booked</span><time class=\"fh-stamp\" datetime=\"2026-11-19T09:41\" data-fh=\"STM\" data-fh-slot=\"time\">9:41 AM</time></p><p class=\"fh-entry__summary\" data-fh-slot=\"summary\">An estimate for 14 Oak Lane</p></div></div></div></div><div data-fh-size=\"lg\" style=\"flex: 1 1 0; min-inline-size: 0\"><div><div class=\"fh-entry\" data-fh=\"TML-3.1\"><div class=\"fh-entry__lane\"><span class=\"fh-node\" data-tone=\"lime\" aria-hidden=\"true\" data-fh=\"NOD\" data-fh-slot=\"mark\"></span><span class=\"fh-rail\" aria-hidden=\"true\" data-fh=\"RAL\" data-fh-slot=\"rail\"></span></div><div class=\"fh-entry__main\"><p class=\"fh-entry__row\"><b data-fh-slot=\"who\">Wes</b><span class=\"fh-badge fh-badge--label\" data-tone=\"lime\" data-fh=\"BDG\" data-fh-slot=\"kind\">Booked</span><time class=\"fh-stamp\" datetime=\"2026-11-19T09:41\" data-fh=\"STM\" data-fh-slot=\"time\">9:41 AM</time></p><p class=\"fh-entry__summary\" data-fh-slot=\"summary\">An estimate for 14 Oak Lane</p></div></div></div></div><div data-fh-size=\"xl\" style=\"flex: 1 1 0; min-inline-size: 0\"><div><div class=\"fh-entry\" data-fh=\"TML-3.1\"><div class=\"fh-entry__lane\"><span class=\"fh-node\" data-tone=\"lime\" aria-hidden=\"true\" data-fh=\"NOD\" data-fh-slot=\"mark\"></span><span class=\"fh-rail\" aria-hidden=\"true\" data-fh=\"RAL\" data-fh-slot=\"rail\"></span></div><div class=\"fh-entry__main\"><p class=\"fh-entry__row\"><b data-fh-slot=\"who\">Wes</b><span class=\"fh-badge fh-badge--label\" data-tone=\"lime\" data-fh=\"BDG\" data-fh-slot=\"kind\">Booked</span><time class=\"fh-stamp\" datetime=\"2026-11-19T09:41\" data-fh=\"STM\" data-fh-slot=\"time\">9:41 AM</time></p><p class=\"fh-entry__summary\" data-fh-slot=\"summary\">An estimate for 14 Oak Lane</p></div></div></div></div></div>",
+          "tier": "free"
+        },
+        {
+          "id": "TML-3.2",
+          "group": "TML-3",
+          "name": "Who",
+          "classes": [
+            "fh-cluster",
+            "fh-entry",
+            "fh-entry__lane",
+            "fh-avatar",
+            "fh-icon",
+            "fh-rail",
+            "fh-entry__main",
+            "fh-entry__row",
+            "fh-badge",
+            "fh-badge--label",
+            "fh-stamp",
+            "fh-entry__summary",
+            "fh-entry__body"
+          ],
+          "config": {},
+          "markup": "<div class=\"fh-cluster\" style=\"flex-wrap: nowrap; align-items: flex-start\"><div data-fh-size=\"xs\" style=\"flex: 1 1 0; min-inline-size: 0\"><div><div class=\"fh-entry\" data-fh=\"TML-3.2\"><div class=\"fh-entry__lane\"><span class=\"fh-avatar\" data-kind=\"agent\" data-tone=\"violet\" role=\"img\" aria-label=\"Claude\" data-fh=\"AVT\" data-fh-slot=\"media\"><i class=\"fh-icon fh-icon--sparkles\" aria-hidden=\"true\"></i></span><span class=\"fh-rail\" aria-hidden=\"true\" data-fh=\"RAL\" data-fh-slot=\"rail\"></span></div><div class=\"fh-entry__main\"><p class=\"fh-entry__row\"><b data-fh-slot=\"who\">Claude</b><span class=\"fh-badge fh-badge--label\" data-tone=\"sky\" data-fh=\"BDG\" data-fh-slot=\"kind\">Action</span><time class=\"fh-stamp\" datetime=\"2026-11-19T09:41\" data-fh=\"STM\" data-fh-slot=\"time\">8:12 PM</time></p><p class=\"fh-entry__summary\" data-fh-slot=\"summary\">Dispatched the relay</p><p class=\"fh-entry__body\">Sent the spec and the checks.</p></div></div></div></div><div data-fh-size=\"sm\" style=\"flex: 1 1 0; min-inline-size: 0\"><div><div class=\"fh-entry\" data-fh=\"TML-3.2\"><div class=\"fh-entry__lane\"><span class=\"fh-avatar\" data-kind=\"agent\" data-tone=\"violet\" role=\"img\" aria-label=\"Claude\" data-fh=\"AVT\" data-fh-slot=\"media\"><i class=\"fh-icon fh-icon--sparkles\" aria-hidden=\"true\"></i></span><span class=\"fh-rail\" aria-hidden=\"true\" data-fh=\"RAL\" data-fh-slot=\"rail\"></span></div><div class=\"fh-entry__main\"><p class=\"fh-entry__row\"><b data-fh-slot=\"who\">Claude</b><span class=\"fh-badge fh-badge--label\" data-tone=\"sky\" data-fh=\"BDG\" data-fh-slot=\"kind\">Action</span><time class=\"fh-stamp\" datetime=\"2026-11-19T09:41\" data-fh=\"STM\" data-fh-slot=\"time\">8:12 PM</time></p><p class=\"fh-entry__summary\" data-fh-slot=\"summary\">Dispatched the relay</p><p class=\"fh-entry__body\">Sent the spec and the checks.</p></div></div></div></div><div data-fh-size=\"md\" style=\"flex: 1 1 0; min-inline-size: 0\"><div><div class=\"fh-entry\" data-fh=\"TML-3.2\"><div class=\"fh-entry__lane\"><span class=\"fh-avatar\" data-kind=\"agent\" data-tone=\"violet\" role=\"img\" aria-label=\"Claude\" data-fh=\"AVT\" data-fh-slot=\"media\"><i class=\"fh-icon fh-icon--sparkles\" aria-hidden=\"true\"></i></span><span class=\"fh-rail\" aria-hidden=\"true\" data-fh=\"RAL\" data-fh-slot=\"rail\"></span></div><div class=\"fh-entry__main\"><p class=\"fh-entry__row\"><b data-fh-slot=\"who\">Claude</b><span class=\"fh-badge fh-badge--label\" data-tone=\"sky\" data-fh=\"BDG\" data-fh-slot=\"kind\">Action</span><time class=\"fh-stamp\" datetime=\"2026-11-19T09:41\" data-fh=\"STM\" data-fh-slot=\"time\">8:12 PM</time></p><p class=\"fh-entry__summary\" data-fh-slot=\"summary\">Dispatched the relay</p><p class=\"fh-entry__body\">Sent the spec and the checks.</p></div></div></div></div><div data-fh-size=\"lg\" style=\"flex: 1 1 0; min-inline-size: 0\"><div><div class=\"fh-entry\" data-fh=\"TML-3.2\"><div class=\"fh-entry__lane\"><span class=\"fh-avatar\" data-kind=\"agent\" data-tone=\"violet\" role=\"img\" aria-label=\"Claude\" data-fh=\"AVT\" data-fh-slot=\"media\"><i class=\"fh-icon fh-icon--sparkles\" aria-hidden=\"true\"></i></span><span class=\"fh-rail\" aria-hidden=\"true\" data-fh=\"RAL\" data-fh-slot=\"rail\"></span></div><div class=\"fh-entry__main\"><p class=\"fh-entry__row\"><b data-fh-slot=\"who\">Claude</b><span class=\"fh-badge fh-badge--label\" data-tone=\"sky\" data-fh=\"BDG\" data-fh-slot=\"kind\">Action</span><time class=\"fh-stamp\" datetime=\"2026-11-19T09:41\" data-fh=\"STM\" data-fh-slot=\"time\">8:12 PM</time></p><p class=\"fh-entry__summary\" data-fh-slot=\"summary\">Dispatched the relay</p><p class=\"fh-entry__body\">Sent the spec and the checks.</p></div></div></div></div><div data-fh-size=\"xl\" style=\"flex: 1 1 0; min-inline-size: 0\"><div><div class=\"fh-entry\" data-fh=\"TML-3.2\"><div class=\"fh-entry__lane\"><span class=\"fh-avatar\" data-kind=\"agent\" data-tone=\"violet\" role=\"img\" aria-label=\"Claude\" data-fh=\"AVT\" data-fh-slot=\"media\"><i class=\"fh-icon fh-icon--sparkles\" aria-hidden=\"true\"></i></span><span class=\"fh-rail\" aria-hidden=\"true\" data-fh=\"RAL\" data-fh-slot=\"rail\"></span></div><div class=\"fh-entry__main\"><p class=\"fh-entry__row\"><b data-fh-slot=\"who\">Claude</b><span class=\"fh-badge fh-badge--label\" data-tone=\"sky\" data-fh=\"BDG\" data-fh-slot=\"kind\">Action</span><time class=\"fh-stamp\" datetime=\"2026-11-19T09:41\" data-fh=\"STM\" data-fh-slot=\"time\">8:12 PM</time></p><p class=\"fh-entry__summary\" data-fh-slot=\"summary\">Dispatched the relay</p><p class=\"fh-entry__body\">Sent the spec and the checks.</p></div></div></div></div></div>",
+          "tier": "free"
+        },
+        {
+          "id": "TML-3.3",
+          "group": "TML-3",
+          "name": "When",
+          "classes": [
+            "fh-cluster",
+            "fh-entry",
+            "fh-entry--when",
+            "fh-stamp",
+            "fh-stamp--caps",
+            "fh-entry__lane",
+            "fh-node",
+            "fh-rail",
+            "fh-entry__main",
+            "fh-entry__body"
+          ],
+          "config": {},
+          "markup": "<div class=\"fh-cluster\" style=\"flex-wrap: nowrap; align-items: flex-start\"><div data-fh-size=\"xs\" style=\"flex: 1 1 0; min-inline-size: 0\"><div><div class=\"fh-entry fh-entry--when\" data-fh=\"TML-3.3\"><time class=\"fh-stamp fh-stamp--caps\" data-fh=\"STM\" data-fh-slot=\"time\">Today</time><div class=\"fh-entry__lane\"><span class=\"fh-node\" data-tone=\"lime\" aria-hidden=\"true\" data-fh=\"NOD\" data-fh-slot=\"mark\"></span><span class=\"fh-rail\" aria-hidden=\"true\" data-fh=\"RAL\" data-fh-slot=\"rail\"></span></div><div class=\"fh-entry__main\"><p class=\"fh-entry__body\"><strong>Wes</strong> booked an estimate.</p></div></div></div></div><div data-fh-size=\"sm\" style=\"flex: 1 1 0; min-inline-size: 0\"><div><div class=\"fh-entry fh-entry--when\" data-fh=\"TML-3.3\"><time class=\"fh-stamp fh-stamp--caps\" data-fh=\"STM\" data-fh-slot=\"time\">Today</time><div class=\"fh-entry__lane\"><span class=\"fh-node\" data-tone=\"lime\" aria-hidden=\"true\" data-fh=\"NOD\" data-fh-slot=\"mark\"></span><span class=\"fh-rail\" aria-hidden=\"true\" data-fh=\"RAL\" data-fh-slot=\"rail\"></span></div><div class=\"fh-entry__main\"><p class=\"fh-entry__body\"><strong>Wes</strong> booked an estimate.</p></div></div></div></div><div data-fh-size=\"md\" style=\"flex: 1 1 0; min-inline-size: 0\"><div><div class=\"fh-entry fh-entry--when\" data-fh=\"TML-3.3\"><time class=\"fh-stamp fh-stamp--caps\" data-fh=\"STM\" data-fh-slot=\"time\">Today</time><div class=\"fh-entry__lane\"><span class=\"fh-node\" data-tone=\"lime\" aria-hidden=\"true\" data-fh=\"NOD\" data-fh-slot=\"mark\"></span><span class=\"fh-rail\" aria-hidden=\"true\" data-fh=\"RAL\" data-fh-slot=\"rail\"></span></div><div class=\"fh-entry__main\"><p class=\"fh-entry__body\"><strong>Wes</strong> booked an estimate.</p></div></div></div></div><div data-fh-size=\"lg\" style=\"flex: 1 1 0; min-inline-size: 0\"><div><div class=\"fh-entry fh-entry--when\" data-fh=\"TML-3.3\"><time class=\"fh-stamp fh-stamp--caps\" data-fh=\"STM\" data-fh-slot=\"time\">Today</time><div class=\"fh-entry__lane\"><span class=\"fh-node\" data-tone=\"lime\" aria-hidden=\"true\" data-fh=\"NOD\" data-fh-slot=\"mark\"></span><span class=\"fh-rail\" aria-hidden=\"true\" data-fh=\"RAL\" data-fh-slot=\"rail\"></span></div><div class=\"fh-entry__main\"><p class=\"fh-entry__body\"><strong>Wes</strong> booked an estimate.</p></div></div></div></div><div data-fh-size=\"xl\" style=\"flex: 1 1 0; min-inline-size: 0\"><div><div class=\"fh-entry fh-entry--when\" data-fh=\"TML-3.3\"><time class=\"fh-stamp fh-stamp--caps\" data-fh=\"STM\" data-fh-slot=\"time\">Today</time><div class=\"fh-entry__lane\"><span class=\"fh-node\" data-tone=\"lime\" aria-hidden=\"true\" data-fh=\"NOD\" data-fh-slot=\"mark\"></span><span class=\"fh-rail\" aria-hidden=\"true\" data-fh=\"RAL\" data-fh-slot=\"rail\"></span></div><div class=\"fh-entry__main\"><p class=\"fh-entry__body\"><strong>Wes</strong> booked an estimate.</p></div></div></div></div></div>",
           "tier": "free"
         }
       ],
@@ -15981,17 +16267,15 @@
         "fh-activity-log__bar",
         "fh-activity-log__title",
         "fh-activity-log__render",
-        "fh-activity-log__list",
-        "fh-activity-log__entry",
-        "fh-activity-log__main",
-        "fh-activity-log__head",
-        "fh-activity-log__actor",
-        "fh-chip",
-        "fh-chip--tone",
-        "fh-chip--sm",
-        "fh-activity-log__kind",
-        "fh-activity-log__time",
-        "fh-activity-log__summary",
+        "fh-entries",
+        "fh-entry",
+        "fh-entry__lane",
+        "fh-rail",
+        "fh-entry__main",
+        "fh-entry__row",
+        "fh-badge--label",
+        "fh-stamp",
+        "fh-entry__summary",
         "fh-fold",
         "fh-fold__body",
         "fh-activity-log__text",
@@ -15999,10 +16283,12 @@
         "fh-button--ghost",
         "fh-fold__toggle",
         "fh-activity-log__links",
+        "fh-chip",
+        "fh-chip--sm",
         "fh-avatar--circle",
         "fh-avatar--generated",
         "fh-activity-log--media",
-        "fh-activity-log__media",
+        "fh-entry__media",
         "fh-image-stack",
         "fh-image-stack__list",
         "fh-image-stack__item",
@@ -16013,10 +16299,12 @@
         "fh-image-stack__count",
         "fh-activity-log--compact",
         "fh-activity-log__more",
+        "fh-activity-log__body",
         "fh-activity-log--grouped",
         "fh-activity-log__groups",
         "fh-activity-log__group",
         "fh-activity-log__group-title",
+        "fh-chip--tone",
         "fh-activity-log__count"
       ],
       "layer": "composite",
@@ -16114,7 +16402,8 @@
           "fieldType": "status",
           "context": "cell",
           "accepts": [
-            "CHP"
+            "CHP",
+            "BDG"
           ],
           "default": "CHP"
         },
@@ -16124,7 +16413,10 @@
           "cardinality": "many",
           "required": false,
           "fieldType": "timestamp",
-          "context": "cell"
+          "context": "cell",
+          "accepts": [
+            "STM"
+          ]
         },
         {
           "key": "summary",
@@ -16175,9 +16467,60 @@
             "BTN"
           ],
           "default": "BTN"
+        },
+        {
+          "key": "mark",
+          "order": 15,
+          "cardinality": "one",
+          "required": false,
+          "accepts": [
+            "NOD"
+          ],
+          "default": "NOD"
+        },
+        {
+          "key": "rail",
+          "order": 16,
+          "cardinality": "one",
+          "required": false,
+          "accepts": [
+            "RAL"
+          ],
+          "default": "RAL"
+        },
+        {
+          "key": "items",
+          "order": 17,
+          "cardinality": "many",
+          "required": false,
+          "accepts": [
+            "TML"
+          ],
+          "default": "TML"
         }
       ],
       "compositions": [
+        {
+          "parent": "TML",
+          "child": "TML-3.3",
+          "slot": "items",
+          "order": 1,
+          "source": "specimen"
+        },
+        {
+          "parent": "TML",
+          "child": "TML-3.3",
+          "slot": "items",
+          "order": 2,
+          "source": "specimen"
+        },
+        {
+          "parent": "TML",
+          "child": "TML-3.3",
+          "slot": "items",
+          "order": 3,
+          "source": "specimen"
+        },
         {
           "parent": "TML-1.4",
           "child": "FBK",
@@ -16215,148 +16558,43 @@
         },
         {
           "parent": "TML-2.1",
-          "child": "BTN-2.2",
-          "slot": "actions",
+          "child": "TML-3.2",
+          "slot": "items",
           "order": 1,
           "source": "specimen"
         },
         {
           "parent": "TML-2.1",
-          "child": "BTN-2.2",
-          "slot": "actions",
+          "child": "TML-3.2",
+          "slot": "items",
           "order": 2,
           "source": "specimen"
         },
         {
           "parent": "TML-2.1",
-          "child": "BTN-2.2",
-          "slot": "actions",
+          "child": "TML-3.2",
+          "slot": "items",
           "order": 3,
           "source": "specimen"
         },
         {
           "parent": "TML-2.1",
-          "child": "BTN-2.2",
-          "slot": "actions",
+          "child": "TML-3.2",
+          "slot": "items",
           "order": 4,
           "source": "specimen"
         },
         {
           "parent": "TML-2.1",
-          "child": "BTN-2.2",
-          "slot": "actions",
+          "child": "TML-3.2",
+          "slot": "items",
           "order": 5,
           "source": "specimen"
         },
         {
           "parent": "TML-2.1",
-          "child": "BTN-2.2",
-          "slot": "actions",
-          "order": 6,
-          "source": "specimen"
-        },
-        {
-          "parent": "TML-2.1",
-          "child": "CHP",
-          "slot": "kind",
-          "order": 1,
-          "source": "specimen"
-        },
-        {
-          "parent": "TML-2.1",
-          "child": "CHP",
-          "slot": "kind",
-          "order": 2,
-          "source": "specimen"
-        },
-        {
-          "parent": "TML-2.1",
-          "child": "CHP",
-          "slot": "kind",
-          "order": 3,
-          "source": "specimen"
-        },
-        {
-          "parent": "TML-2.1",
-          "child": "CHP",
-          "slot": "kind",
-          "order": 4,
-          "source": "specimen"
-        },
-        {
-          "parent": "TML-2.1",
-          "child": "CHP",
-          "slot": "kind",
-          "order": 5,
-          "source": "specimen"
-        },
-        {
-          "parent": "TML-2.1",
-          "child": "CHP",
-          "slot": "kind",
-          "order": 6,
-          "source": "specimen"
-        },
-        {
-          "parent": "TML-2.1",
-          "child": "CHP",
-          "slot": "links",
-          "order": 1,
-          "source": "specimen"
-        },
-        {
-          "parent": "TML-2.1",
-          "child": "CHP",
-          "slot": "links",
-          "order": 2,
-          "source": "specimen"
-        },
-        {
-          "parent": "TML-2.1",
-          "child": "CHP",
-          "slot": "links",
-          "order": 3,
-          "source": "specimen"
-        },
-        {
-          "parent": "TML-2.1",
-          "child": "AVT",
-          "slot": "media",
-          "order": 1,
-          "source": "specimen"
-        },
-        {
-          "parent": "TML-2.1",
-          "child": "AVT",
-          "slot": "media",
-          "order": 2,
-          "source": "specimen"
-        },
-        {
-          "parent": "TML-2.1",
-          "child": "AVT",
-          "slot": "media",
-          "order": 3,
-          "source": "specimen"
-        },
-        {
-          "parent": "TML-2.1",
-          "child": "AVT",
-          "slot": "media",
-          "order": 4,
-          "source": "specimen"
-        },
-        {
-          "parent": "TML-2.1",
-          "child": "AVT",
-          "slot": "media",
-          "order": 5,
-          "source": "specimen"
-        },
-        {
-          "parent": "TML-2.1",
-          "child": "AVT",
-          "slot": "media",
+          "child": "TML-3.2",
+          "slot": "items",
           "order": 6,
           "source": "specimen"
         },
@@ -16364,6 +16602,111 @@
           "parent": "TML-2.1",
           "child": "SEG-2",
           "slot": "stage",
+          "order": 1,
+          "source": "specimen"
+        },
+        {
+          "parent": "TML-3.1",
+          "child": "BDG",
+          "slot": "kind",
+          "order": 1,
+          "source": "specimen"
+        },
+        {
+          "parent": "TML-3.1",
+          "child": "NOD",
+          "slot": "mark",
+          "order": 1,
+          "source": "specimen"
+        },
+        {
+          "parent": "TML-3.1",
+          "child": "RAL",
+          "slot": "rail",
+          "order": 1,
+          "source": "specimen"
+        },
+        {
+          "parent": "TML-3.1",
+          "child": "STM",
+          "slot": "time",
+          "order": 1,
+          "source": "specimen"
+        },
+        {
+          "parent": "TML-3.2",
+          "child": "BTN-2.2",
+          "slot": "actions",
+          "order": 1,
+          "source": "specimen"
+        },
+        {
+          "parent": "TML-3.2",
+          "child": "BDG",
+          "slot": "kind",
+          "order": 1,
+          "source": "specimen"
+        },
+        {
+          "parent": "TML-3.2",
+          "child": "CHP",
+          "slot": "links",
+          "order": 1,
+          "source": "specimen"
+        },
+        {
+          "parent": "TML-3.2",
+          "child": "CHP",
+          "slot": "links",
+          "order": 2,
+          "source": "specimen"
+        },
+        {
+          "parent": "TML-3.2",
+          "child": "AVT",
+          "slot": "media",
+          "order": 1,
+          "source": "specimen"
+        },
+        {
+          "parent": "TML-3.2",
+          "child": "IMS-1.1",
+          "slot": "media",
+          "order": 2,
+          "source": "specimen"
+        },
+        {
+          "parent": "TML-3.2",
+          "child": "RAL",
+          "slot": "rail",
+          "order": 1,
+          "source": "specimen"
+        },
+        {
+          "parent": "TML-3.2",
+          "child": "STM",
+          "slot": "time",
+          "order": 1,
+          "source": "specimen"
+        },
+        {
+          "parent": "TML-3.3",
+          "child": "NOD",
+          "slot": "mark",
+          "order": 1,
+          "source": "specimen"
+        },
+        {
+          "parent": "TML-3.3",
+          "child": "RAL",
+          "slot": "rail",
+          "order": 1,
+          "source": "specimen"
+        },
+        {
+          "parent": "TML-3.3",
+          "child": "STM",
+          "slot": "time",
           "order": 1,
           "source": "specimen"
         }
@@ -17067,6 +17410,7 @@
     "fh-media": "MED",
     "fh-stat": "STS",
     "fh-invoice": "INV",
+    "fh-timeline": "TML",
     "fh-rotator": "WRT",
     "fh-split": "ESP",
     "fh-list": "LST",
@@ -17085,6 +17429,7 @@
     "fh-cols": "COL",
     "fh-tiles": "TIL",
     "fh-breadcrumb": "MRK",
+    "fh-action-rail": "ACR",
     "fh-eyebrow-pill": "EYE",
     "fh-chips": "CHP",
     "fh-heading-group": "HGR",
@@ -17102,25 +17447,27 @@
     "fh-metric": "MET",
     "fh-thumb": "MED",
     "fh-theme-menu": "THS",
-    "fh-activity-log": "TML",
     "fh-keyfield": "KEY",
     "fh-etched-split": "CIN",
     "fh-bleed": "CIN",
     "fh-cta-band": "CTB",
     "fh-crosses": "CTB",
     "fh-stats": "STA",
+    "fh-entries": "LST",
     "fh-tiers": "TIR",
     "fh-tabs": "TAB",
     "fh-check": "CHO",
     "fh-col": "COL",
     "fh-logo": "LGS",
     "fh-tag": "TAG",
-    "fh-crosse": "CTB"
+    "fh-crosse": "CTB",
+    "fh-entrie": "LST"
   },
   "components": [
     "fh-accordion",
     "fh-account-row",
     "fh-action",
+    "fh-action-rail",
     "fh-activity-log",
     "fh-alert",
     "fh-auth",
@@ -17160,6 +17507,8 @@
     "fh-dropzone",
     "fh-dt",
     "fh-empty",
+    "fh-entries",
+    "fh-entry",
     "fh-etched-split",
     "fh-eyebrow-pill",
     "fh-feature",

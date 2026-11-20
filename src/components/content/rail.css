@@ -16,7 +16,7 @@
  * Size: data-fh-size (xs to xl) moves the space between the rail and its nodes (the gap rail: 4, 6, 8, 12 and
  * 16px); the line itself stays a hairline (Dashed, a heavy one). Neutral: the etch, or with data-tone the tone
  * for Done. Density never moves it.
- * The timeline (LST), the activity log (TML-2) and the activity feed and milestones (TML-1) draw their rails from
+ * Entries (TML-3, the timeline and the activity log) place it in their lane; the activity feed and milestones (TML-1) draw their rails from
  * this stylesheet; their own markup only places the line.
  * Knobs: --fh-rail-width, --fh-rail-style, --fh-rail-color, --fh-rail-gap.
  */
@@ -45,8 +45,6 @@
 
   /* The line: the rail's own, and the ones the timeline patterns draw between entries. */
   .fh-rail,
-  .fh-timeline > li:not(:last-child)::before,
-  .fh-activity-log__entry:not(:last-child)::before,
   .fh-activity__item:not(:last-child)::before,
   .fh-milestones__item:not(:last-child)::after,
   .fh-phases__stop:not(:last-child)::after {

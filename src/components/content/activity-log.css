@@ -10,35 +10,31 @@
  * TML-1.4 (Activity feed) stays the one-line feed; TML-2 is the full log.
  *
  *   TML-2.1 Thread log      .fh-activity-log
- *   TML-2.2 Media log       .fh-activity-log .fh-activity-log--media     images in a right-hand gutter
+ *   TML-2.2 Media log       .fh-activity-log .fh-activity-log--media     images in a right-hand gutter (Pro)
  *   TML-2.3 Compact log     .fh-activity-log .fh-activity-log--compact   one line per entry, opens in place
  *   TML-2.4 Grouped by run  .fh-activity-log .fh-activity-log--grouped   entries under collapsible run headers
- *   Size step              .fh-activity-log--lg                the only difference allowed between variants
+ *   Size: data-fh-size (xs to xl) on the log or any ancestor; its entries (TML-3) and every part in them follow.
+ *
+ * The log only lists Entries (TML-3.2 Who, components/content/entry.css): it draws no row, rail, node or time of
+ * its own. It keeps its bar, the markdown body, the links, the compact fold and the run groups.
  *
  *   <section class="fh-activity-log" data-fh="TML-2.1" aria-label="Relay activity">
- *     <header class="fh-activity-log__bar">
- *       <p class="fh-activity-log__title">Relay #696</p>
- *       <div class="fh-segment fh-segment--mode fh-activity-log__render" role="group" aria-label="Show text as" hidden>
- *         <button type="button" data-render="rendered" aria-pressed="true">Rendered</button>
- *         <button type="button" data-render="plain" aria-pressed="false">Plain text</button>
- *       </div>
- *     </header>
- *     <ol class="fh-activity-log__list">
- *       <li class="fh-activity-log__entry">
- *         <span class="fh-avatar" data-kind="agent" data-tone="violet" role="img" aria-label="Claude">…</span>
- *         <div class="fh-activity-log__main">
- *           <p class="fh-activity-log__head"><b class="fh-activity-log__actor">Claude</b>
- *             <span class="fh-chip fh-chip--tone fh-chip--sm fh-activity-log__kind" data-tone="sky">Action</span>
- *             <time class="fh-activity-log__time" datetime="2026-11-15T20:41">8:41 PM</time></p>
- *           <p class="fh-activity-log__summary">Dispatched the relay to Grok CLI</p>
+ *     <header class="fh-activity-log__bar"><p class="fh-activity-log__title">Relay #696</p>…Rendered | Plain text…</header>
+ *     <ol class="fh-entries">
+ *       <li class="fh-entry" data-fh="TML-3.2">
+ *         <div class="fh-entry__lane"><span class="fh-avatar" data-kind="agent" data-tone="violet" role="img"
+ *           aria-label="Claude">…</span><span class="fh-rail" aria-hidden="true"></span></div>
+ *         <div class="fh-entry__main">
+ *           <p class="fh-entry__row"><b>Claude</b><span class="fh-badge fh-badge--label" data-tone="sky">Action</span>
+ *             <time class="fh-stamp" datetime="2026-11-15T20:41">8:41 PM</time></p>
+ *           <p class="fh-entry__summary">Dispatched the relay to Grok CLI</p>
  *           <div class="fh-fold" style="--fh-fold-lines: 6">
  *             <div class="fh-fold__body fh-activity-log__text" id="e1">Raw **markdown**, shown as typed until activity-log.js renders it.</div>
- *             <button class="fh-button fh-button--ghost fh-fold__toggle" type="button"
- *               aria-expanded="false" aria-controls="e1" hidden>Show all</button>
+ *             <button class="fh-button fh-button--ghost fh-fold__toggle" type="button" aria-expanded="false" aria-controls="e1" hidden>Show all</button>
  *           </div>
- *           <ul class="fh-activity-log__links"><li><a class="fh-chip fh-chip--sm" href="…">Commit</a></li></ul>
+ *           <ul class="fh-activity-log__links"><li><a class="fh-chip" href="…">Commit</a></li></ul>
  *         </div>
- *         <div class="fh-activity-log__media"><div class="fh-image-stack">…</div></div>   (Media log, IMS)
+ *         <div class="fh-entry__media"><div class="fh-image-stack">…</div></div>   (IMS)
  *       </li>
  *     </ol>
  *   </section>
@@ -52,23 +48,14 @@
 
 @layer fh.components {
   .fh-activity-log {
-    /* Family values: one set for every variant. --lg is the only step. */
-    --_av: var(--fh-activity-log-avatar, 2rem);
     --_media: var(--fh-activity-log-media, 14rem);
-    --_text: var(--fh-activity-log-text, var(--fh-type-body-sm));
-    --_gap: var(--fh-activity-log-gap, var(--fh-inset-card));
+    --_text: var(--fh-size-control-text);
     --_rail: var(--fh-border-thin) var(--fh-card-border-style, dashed) var(--fh-color-etch);
 
     container-type: inline-size;
     display: grid;
     gap: var(--fh-gap-related);
     min-inline-size: 0;
-  }
-
-  .fh-activity-log--lg {
-    --_av: var(--fh-activity-log-avatar-lg, 2.5rem);
-    --_media: var(--fh-activity-log-media-lg, 16.5rem);
-    --_text: var(--fh-activity-log-text-lg, var(--fh-type-body));
   }
 
   /* —— Bar: title and the Rendered | Plain text switch ———————— */
@@ -91,72 +78,8 @@
 
   .fh-activity-log__render[hidden] { display: none; }
 
-  /* —— Entries ————————————————————————————————————————————— */
-  .fh-activity-log__list {
-    display: grid;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .fh-activity-log__entry {
-    position: relative;
-    display: grid;
-    grid-template-columns: var(--_av) minmax(0, 1fr);
-    column-gap: var(--fh-gap-grouped-wide);
-    row-gap: var(--fh-gap-related);
-    padding-block-end: var(--_gap);
-
-    /* The actor's avatar is the rail's node. */
-    & > .fh-avatar {
-      --fh-avatar-size: var(--_av);
-      z-index: 1;
-      grid-column: 1;
-      grid-row: 1 / span 2;
-      align-self: start;
-    }
-
-    & > .fh-avatar > .fh-icon { inline-size: 55%; block-size: 55%; }
-
-    /* Rail (the Rail part draws it): from under the avatar to the next one. */
-    &:not(:last-child)::before {
-      content: "";
-      position: absolute;
-      inset-block: calc(var(--_av) + var(--fh-gap-bound)) var(--fh-gap-bound);
-      inset-inline-start: calc(var(--_av) / 2 - 0.5px);
-    }
-  }
-
-  .fh-activity-log__main {
-    display: grid;
-    grid-column: 2;
-    gap: var(--fh-gap-bound);
-    align-content: start;
-    min-inline-size: 0;
-    padding-block-start: calc((var(--_av) - 1.5em) / 2);
-    font-size: var(--_text);
-  }
-
-  .fh-activity-log__head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--fh-gap-bound) var(--fh-gap-related);
-    margin: 0;
-    line-height: var(--fh-leading-snug);
-  }
-
-  .fh-activity-log__actor {
-    color: var(--fh-color-text);
-    font-weight: var(--fh-weight-bold);
-  }
-
-  .fh-activity-log__summary {
-    margin: 0;
-    color: var(--fh-color-text);
-    font-weight: var(--fh-weight-medium);
-    line-height: var(--fh-leading-snug);
-  }
+  /* An entry's images (an Image stack, IMS) under its text, no wider than the media column. */
+  .fh-activity-log .fh-entry__media { max-inline-size: var(--_media); }
 
   /* —— Body: markdown source, or rendered markdown ————————————— */
   .fh-activity-log__text {
@@ -221,40 +144,20 @@
     list-style: none;
   }
 
-  /* —— Images: an Image stack (IMS) per entry ———————————————————
-   *   <div class="fh-activity-log__media"><div class="fh-image-stack">…</div></div>
-   * The stack peeks, fans out over the entries below on hover, and opens the viewer (image-stack.js). */
-  .fh-activity-log__media {
-    grid-column: 2;
-    min-inline-size: 0;
-    max-inline-size: var(--_media);
-  }
-
   /* —— TML-2.3 Compact log: one line, opens in place ———————————— */
-  .fh-activity-log--compact {
-    --_av: var(--fh-activity-log-avatar-compact, 1.5rem);
-    --_gap: var(--fh-gap-related);
-  }
-
   .fh-activity-log__more {
-    display: grid;
-    grid-column: 2;
-    min-inline-size: 0;
-
     & > summary {
-      display: flex;
-      align-items: center;
-      gap: var(--fh-gap-related);
-      min-block-size: var(--_av);
+      flex-wrap: nowrap;
       border-radius: var(--fh-radius-sm);
       cursor: pointer;
       list-style: none;
 
       &::-webkit-details-marker { display: none; }
-      &:hover .fh-activity-log__summary { text-decoration: underline; text-underline-offset: 0.2em; }
+      &:hover .fh-entry__summary { text-decoration: underline; text-underline-offset: 0.2em; }
       &:focus-visible { outline: 2px solid var(--fh-color-focus, currentColor); outline-offset: 2px; }
 
-      & > .fh-activity-log__summary {
+      & > :is(b, .fh-badge, .fh-stamp) { flex: none; }
+      & > .fh-entry__summary {
         flex: 1;
         min-inline-size: 0;
         overflow: hidden;
@@ -270,16 +173,12 @@
     }
 
     &[open] > summary > .fh-icon--chevron-down { rotate: 180deg; }
-
-    & > .fh-activity-log__main { grid-column: auto; padding-block: var(--fh-gap-related) 0; }
   }
 
-  .fh-activity-log--compact .fh-activity-log__entry > .fh-avatar { grid-row: 1; }
-
-  .fh-activity-log--compact .fh-activity-log__more > summary > :is(.fh-activity-log__actor, .fh-activity-log__kind, .fh-activity-log__time) { flex: none; }
+  .fh-activity-log__body { display: grid; gap: var(--fh-gap-bound); min-inline-size: 0; padding-block-start: var(--fh-gap-related); }
 
   @container (inline-size < 30rem) {
-    .fh-activity-log--compact .fh-activity-log__more > summary > .fh-activity-log__kind { display: none; }
+    .fh-activity-log__more > summary > .fh-badge { display: none; }
   }
 
   /* —— TML-2.4 Grouped by run: entries under collapsible headers ——— */
@@ -328,7 +227,6 @@
     font-variant-numeric: tabular-nums;
   }
 
-  .fh-activity-log__group > details > .fh-activity-log__list { padding-inline-start: 0; }
 
   @media (prefers-reduced-motion: reduce) {
     .fh-activity-log :is(.fh-icon--chevron-down) { transition: none; }

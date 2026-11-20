@@ -17,12 +17,6 @@
     border-block-end: var(--fh-border-thin) var(--fh-card-border-style, dashed) var(--fh-color-etch);
   }
 
-  .fh-dt__tools {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--fh-item-frame);
-  }
-
   /* Toolbar switches: the Segment switch (SEG-1.3, the tinted look) at the toolbar's control height. */
   .fh-dt__toolbar .fh-segment { --fh-segment-height: var(--_ctl); }
   .fh-dt__density > label { min-inline-size: var(--_item); font-family: var(--fh-font-mono); }
@@ -69,7 +63,7 @@
     .fh-dt__spacer { display: none; }
     .fh-dt__views { flex: 1 1 100%; }
     .fh-dt .fh-dt__search { flex: 1 1 100%; order: 1; }
-    .fh-dt__tools, .fh-dt__density, .fh-dt__tool--action { order: 2; }
+    .fh-dt__toolbar > .fh-action-rail, .fh-dt__density, .fh-dt__tool--action { order: 2; }
     .fh-dt__tool--action { margin-inline-start: auto; }
   }
 

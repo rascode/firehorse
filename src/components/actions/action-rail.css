@@ -1,0 +1,87 @@
+/*
+ * Firehorse — Action rail (ACR) · component · layer fh.components · docs /components/actions/#ACR
+ * A row of actions with short etched separators between them. Built from parts: Buttons (BTN, each names its own
+ * look: Ghost in a rail, Etched on a floating rail), an optional lead (a Badge or a count) and the Close button.
+ * Replaces the menu rails (fh-menu__rail), the data table's tool group (fh-dt__tools) and its bulk bar (fh-dt__bulk).
+ *
+ *   <div class="fh-action-rail fh-action-rail--fill" data-fh="ACR-1.1">
+ *     <button class="fh-button fh-button--ghost" type="button" role="menuitem"><i class="fh-icon fh-icon--rotate-ccw"
+ *       aria-hidden="true"></i>Reset</button>
+ *     <button class="fh-button fh-button--ghost" type="button" role="menuitem">…Done</button>
+ *   </div>
+ *
+ *   ACR-1.1 Fill (fh-action-rail--fill): the actions share the width, edge to edge, under an etched rule; the
+ *     bottom of a menu, a card or a sheet.
+ *   ACR-1.2 Inline (fh-action-rail, no modifier): the actions at their own widths, side by side; a toolbar's tools.
+ *   ACR-1.3 Floating (fh-action-rail--float): a raised pill with a lead (what is selected), the actions and a Close
+ *     at the end; the bulk bar. Where it floats is the host's job (the data table pins it to the bottom of its rows).
+ *
+ * Size (Rascode, 2026-11-19: "if it doesn't exist on paper, it doesn't exist"): data-fh-size on the rail or an
+ * ancestor sets every action at that step on the control rail; the rail sets no lengths of its own. Density moves
+ * the gaps and the floating rail's inset (--fh-gap-related, --fh-inset-tight, --fh-inset-tile).
+ * Separators: short etched lines centred in the gap, a third of the control high at each end. With no tone the rail
+ * is neutral, never the accent.
+ *
+ * Knobs: --fh-action-rail-gap (the space between actions), --fh-action-rail-sep (the separator's colour).
+ */
+
+@layer fh.components {
+  .fh-action-rail {
+    --_gap: var(--fh-action-rail-gap, var(--fh-gap-related));
+    --_sep: var(--fh-action-rail-sep, var(--fh-color-etch));
+
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--_gap);
+    min-inline-size: 0;
+
+    & > * { position: relative; }
+
+    /* The separator: drawn on every action after the first, centred in the gap before it. */
+    & > * + :not(.fh-close)::after {
+      content: "";
+      position: absolute;
+      inset-block: 30%;
+      inset-inline-start: calc(var(--_gap) / -2);
+      border-inline-start: var(--fh-border-thin) var(--fh-card-border-style, dashed) var(--_sep);
+      pointer-events: none;
+    }
+  }
+
+  /* —— ACR-1.1 Fill ——————————————————————————————————————————————————————————————————————————————————————————— */
+  .fh-action-rail--fill {
+    --_gap: var(--fh-action-rail-gap, 0px);
+
+    flex-wrap: nowrap;
+    align-items: stretch;
+    border-block-start: var(--fh-border-thin) var(--fh-card-border-style, dashed) var(--fh-color-etch);
+
+    & > * { flex: 1 1 0; min-inline-size: 0; border-radius: 0; }
+  }
+
+  /* —— ACR-1.3 Floating ——————————————————————————————————————————————————————————————————————————————————————— */
+  .fh-action-rail--float {
+    flex-wrap: nowrap;
+    inline-size: max-content;
+    max-inline-size: 100%;
+    padding: var(--fh-inset-tight) var(--fh-inset-tight) var(--fh-inset-tight) var(--fh-inset-tile);
+    border: var(--fh-border-thin) var(--fh-card-border-style, solid) var(--fh-color-border-strong);
+    border-radius: var(--fh-radius-pill);
+    background-color: var(--fh-color-surface-raised);
+    box-shadow: var(--fh-shadow-overlay);
+
+    /* The lead: what the actions act on ("3 selected"), in the control's text, no separator after it. */
+    & > :is(b, strong, .fh-action-rail__lead) {
+      margin-inline-end: var(--_gap);
+      font-size: var(--fh-size-control-text);
+      font-weight: var(--fh-weight-medium);
+      white-space: nowrap;
+    }
+    & > :is(b, strong, .fh-action-rail__lead) + *::after { content: none; }
+  }
+
+  @media (forced-colors: active) {
+    .fh-action-rail > * + :not(.fh-close)::after { border-color: CanvasText; }
+  }
+}

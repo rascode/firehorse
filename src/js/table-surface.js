@@ -810,7 +810,7 @@ export class TableSurface {
       if (name === "@matrix") return `<button class="fh-menu__item" type="button" data-open-menu="matrix"><span class="fh-menu__line">${icon("panels-top-left")}</span><span class="fh-menu__name">Matrix setup</span><small class="fh-menu__note">${esc(labelOf(this.matrixSetup().rows))} by ${esc(labelOf(this.matrixSetup().cols))}</small></button>`;
       return "";
     };
-    return `${this.head("Table options", LEVELS.find((l) => l.id === level).label, "Saved in this browser")}<div class="fh-menu__grid">${frost}${(OPTION_TILES[level] ?? []).map(tile).join("")}</div><div class="fh-menu__rail"><button type="button" role="menuitem" data-reset="options">${icon("rotate-ccw")}Reset options</button><button type="button" role="menuitem" data-reset="columns">${icon("columns-3")}Reset columns</button><button type="button" role="menuitem" data-open-menu="fields">${icon("eye")}Fields</button></div>`;
+    return `${this.head("Table options", LEVELS.find((l) => l.id === level).label, "Saved in this browser")}<div class="fh-menu__grid">${frost}${(OPTION_TILES[level] ?? []).map(tile).join("")}</div><div class="fh-action-rail fh-action-rail--fill" data-fh="ACR-1.1" data-fh-slot="actions"><button class="fh-button fh-button--ghost" data-fh="BTN" data-fh-slot="actions" type="button" role="menuitem" data-reset="options">${icon("rotate-ccw")}Reset options</button><button class="fh-button fh-button--ghost" data-fh="BTN" data-fh-slot="actions" type="button" role="menuitem" data-reset="columns">${icon("columns-3")}Reset columns</button><button class="fh-button fh-button--ghost" data-fh="BTN" data-fh-slot="actions" type="button" role="menuitem" data-open-menu="fields">${icon("eye")}Fields</button></div>`;
   }
   /** Show and hide fields: the table's columns, or (card, list, gallery, board) the fields each card shows, in order. */
   fieldsMenu() {
@@ -820,7 +820,7 @@ export class TableSurface {
     const order = cardish ? this.cardColumns().map((f) => f.key) : [];
     const tiles = all.map((f) => `<button class="fh-menu__item" type="button" role="menuitemcheckbox" aria-checked="${on(f)}" data-field="${esc(f.key)}"><span class="fh-menu__line">${icon(on(f) ? "eye" : "eye-off")}</span><span class="fh-menu__name">${esc(labelOf(f))}</span><small class="fh-menu__note">${cardish && on(f) ? `${order.indexOf(f.key) + 1} in the card` : esc(shapeOf(f))}</small></button>`).join("");
     const n = all.filter(on).length;
-    return `${this.head("Fields", cardish ? `In each ${this.state.level === "list" ? "row" : "card"}` : "Show and hide", `${n} of ${all.length} shown${cardish ? " · in the order picked" : ""}`)}<div class="fh-menu__grid">${tiles}</div><div class="fh-menu__rail"><button type="button" role="menuitem" data-fields="all">${icon("eye")}Show all</button><button type="button" role="menuitem" data-fields="none">${icon("eye-off")}Hide all</button><button type="button" role="menuitem" data-fields="reset">${icon("rotate-ccw")}Reset</button></div>`;
+    return `${this.head("Fields", cardish ? `In each ${this.state.level === "list" ? "row" : "card"}` : "Show and hide", `${n} of ${all.length} shown${cardish ? " · in the order picked" : ""}`)}<div class="fh-menu__grid">${tiles}</div><div class="fh-action-rail fh-action-rail--fill" data-fh="ACR-1.1" data-fh-slot="actions"><button class="fh-button fh-button--ghost" data-fh="BTN" data-fh-slot="actions" type="button" role="menuitem" data-fields="all">${icon("eye")}Show all</button><button class="fh-button fh-button--ghost" data-fh="BTN" data-fh-slot="actions" type="button" role="menuitem" data-fields="none">${icon("eye-off")}Hide all</button><button class="fh-button fh-button--ghost" data-fh="BTN" data-fh-slot="actions" type="button" role="menuitem" data-fields="reset">${icon("rotate-ccw")}Reset</button></div>`;
   }
   timelineMenu() {
     const t = this.timelineSetup();
@@ -834,7 +834,7 @@ export class TableSurface {
       ${pick("milestone", "Milestones", this.fields.filter((f) => shapeOf(f) === "flag"), t.milestone, { note: "Or start equal to end" })}
       ${pick("depends", "Depends on", this.fields.filter((f) => shapeOf(f) === "entity"), t.depends, { note: "Drawn as etched links" })}
       ${pick("owner", "Owner", this.fields.filter((f) => shapeOf(f) === "entity"), t.owner, { note: "The bar's block" })}
-    </div><div class="fh-menu__rail"><button type="button" role="menuitem" data-reset="timeline">${icon("rotate-ccw")}From the field types</button><button type="button" role="menuitem" data-done>${icon("check")}Done</button></div>`;
+    </div><div class="fh-action-rail fh-action-rail--fill" data-fh="ACR-1.1" data-fh-slot="actions"><button class="fh-button fh-button--ghost" data-fh="BTN" data-fh-slot="actions" type="button" role="menuitem" data-reset="timeline">${icon("rotate-ccw")}From the field types</button><button class="fh-button fh-button--ghost" data-fh="BTN" data-fh-slot="actions" type="button" role="menuitem" data-done>${icon("check")}Done</button></div>`;
   }
   matrixMenu() {
     const m = this.matrixSetup();
@@ -843,7 +843,7 @@ export class TableSurface {
       ${this.selectTile("matrix.rows", "Rows by", crossable, m.rows?.key, { none: "" })}
       ${this.selectTile("matrix.cols", "Columns by", this.fields.filter((f) => isChoice(f) && f.options?.length), m.cols?.key, { none: "" })}
       ${this.selectTile("matrix.figure", "Figure", this.fields.filter(isFigure), m.figure?.key, { none: "Count records" })}
-    </div><div class="fh-menu__rail"><button type="button" role="menuitem" data-done>${icon("check")}Done</button></div>`;
+    </div><div class="fh-action-rail fh-action-rail--fill" data-fh="ACR-1.1" data-fh-slot="actions"><button class="fh-button fh-button--ghost" data-fh="BTN" data-fh-slot="actions" type="button" role="menuitem" data-done>${icon("check")}Done</button></div>`;
   }
   rowMenu(id) {
     const row = this.rowById(id);
@@ -861,14 +861,14 @@ export class TableSurface {
   sortMenu() {
     const s = this.state.sort;
     const tiles = this.columns().map((f) => `<button class="fh-menu__item" type="button" role="menuitemradio" aria-checked="${s?.key === f.key}" data-sort="${esc(f.key)}"><span class="fh-menu__line">${icon(s?.key === f.key && s.dir === "desc" ? "chevron-down" : "chevron-up")}</span><span class="fh-menu__name">${esc(labelOf(f))}</span>${s?.key === f.key ? `<small class="fh-menu__note">${s.dir === "desc" ? "High to low" : "Low to high"} · again to flip</small>` : ""}</button>`).join("");
-    return `${this.head("Sort", "By one field", "")}<div class="fh-menu__grid">${tiles}</div><div class="fh-menu__rail"><button type="button" role="menuitem" data-sort="">${icon("x")}No sort</button></div>`;
+    return `${this.head("Sort", "By one field", "")}<div class="fh-menu__grid">${tiles}</div><div class="fh-action-rail fh-action-rail--fill" data-fh="ACR-1.1" data-fh-slot="actions"><button class="fh-button fh-button--ghost" data-fh="BTN" data-fh-slot="actions" type="button" role="menuitem" data-sort="">${icon("x")}No sort</button></div>`;
   }
   filterMenu(key) {
     const f = this.field(key);
     const picked = this.state.filters[key] ?? [];
     const values = f.options?.length ? f.options : [...new Map(this.rows.flatMap((r) => [].concat(r[key] ?? [])).map((v) => [textOf(f, v), v])).values()];
     const tiles = values.map((o) => { const v = optValue(o) ?? textOf(f, o); const sample = f.options?.length ? (shapeOf(f) === "options" ? [v] : v) : o; return `<button class="fh-menu__item" type="button" role="menuitemcheckbox" aria-checked="${picked.includes(v)}" data-pick="${esc(v)}"><span class="fh-menu__line">${renderValue(f, sample, "cell", { variant: this.choice[key] })}</span><span class="fh-menu__name">${esc(textOf(f, sample) ?? v)}</span><small class="fh-menu__note">${this.rows.filter((r) => [].concat(r[key]).some((x) => (optValue(x) ?? textOf(f, x)) === v)).length} records</small></button>`; }).join("");
-    return `${this.head(labelOf(f), "Filter", `${picked.length || "No"} picked`)}<div class="fh-menu__grid">${tiles}</div><div class="fh-menu__rail"><button type="button" role="menuitem" data-clear="${esc(key)}">${icon("x")}Clear</button><button type="button" role="menuitem" data-done>${icon("check")}Done</button></div>`;
+    return `${this.head(labelOf(f), "Filter", `${picked.length || "No"} picked`)}<div class="fh-menu__grid">${tiles}</div><div class="fh-action-rail fh-action-rail--fill" data-fh="ACR-1.1" data-fh-slot="actions"><button class="fh-button fh-button--ghost" data-fh="BTN" data-fh-slot="actions" type="button" role="menuitem" data-clear="${esc(key)}">${icon("x")}Clear</button><button class="fh-button fh-button--ghost" data-fh="BTN" data-fh-slot="actions" type="button" role="menuitem" data-done>${icon("check")}Done</button></div>`;
   }
 
   /* —— interaction —— */
