@@ -25,5 +25,8 @@
       "light": "#ffffff",
       "dark": "#0d1626"
     }
+  },
+  "tokens": {
+    "--fh-theme-root": "var(--fh-color-accent)"
   }
 }

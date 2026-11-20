@@ -34,5 +34,8 @@
       "light": "#fbf8f1",
       "dark": "#17130c"
     }
+  },
+  "tokens": {
+    "--fh-theme-root": "var(--fh-color-accent)"
   }
 }

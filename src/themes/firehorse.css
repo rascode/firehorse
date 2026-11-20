@@ -483,6 +483,7 @@
     --fh-type-h2-tracking: var(--fh-tracking-tight);
     --fh-type-display-weight: var(--fh-weight-heavy);
     --fh-type-h5-weight: var(--fh-weight-bold);
+    --fh-theme-root: #ff5a1f;
   }
 
   @supports not (color: oklch(from red l c h)) {

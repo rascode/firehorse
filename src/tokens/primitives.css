@@ -35,6 +35,9 @@
     /* —— Ember (brand accent) —— */
     --fh-ember-400: #ec4412;
     --fh-ember-500: #da3a00;
+    /* The theme root: the colour the harmony family and the walk derive from. Firehorse's is the
+     * bright house orange; text and links keep the deeper accent so they stay readable. */
+    --fh-theme-root: #ff5a1f;
     --fh-ember-700: #b33000; /* accent on light canvases (6.0:1) */
 
     /* —— Tones: 400 = on dark, 700 = on light (all ≥ 4.5:1) —— */

@@ -35,7 +35,7 @@
 }
 
 @layer fh.utilities {
-  :root { --fh-root: var(--fh-color-accent); }
+  :root { --fh-root: var(--fh-theme-root, var(--fh-color-accent)); }
   /* The family is re-derived wherever a root is set (inline --fh-root: … or data-fh-root), so
    * descendants inherit colours from their own root, not the page's. */
   :root,
