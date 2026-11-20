@@ -157,6 +157,12 @@
 
   /* The select box and the more button, at the start and the end of a record (a row, a card, a list row, a tile). */
   .fh-tbl__pick { display: inline-grid; place-items: center; }
+  .fh-tbl__pick > input[type="checkbox"] {
+    inline-size: var(--fh-size-icon);
+    block-size: var(--fh-size-icon);
+    margin: 0;
+    accent-color: var(--fh-color-primary);
+  }
   .fh-tbl__more,
   .fh-tbl__plus {
     display: inline-grid;

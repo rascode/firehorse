@@ -188,6 +188,7 @@
       font-size: var(--fh-size-control-caps);
       letter-spacing: var(--fh-tracking-caps);
       text-transform: uppercase;
+      white-space: normal;
     }
     &:is(a, button, label):is(:hover, :focus-visible) { background-color: color-mix(in oklab, var(--fh-color-text) 5%, transparent); }
     &:is(a, button, label):is(:hover, :focus-visible) .fh-option__media { scale: 1.02; }

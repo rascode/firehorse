@@ -14,7 +14,7 @@
  * rail); the space between a cube and its word is the size rail's gap. Density moves the space between facts
  * (--fh-gap-related, --fh-gap-grouped-wide). The list sets no lengths of its own. Tone: data-tone on the list starts
  * the walk; with no tone the cubes stay neutral.
- * Knobs: --fh-cubes-gap (between facts), --fh-cubes-walk (the hue step from one fact to the next, 28deg).
+ * Knobs: --fh-cubes-gap (between facts), --fh-cubes-walk (the hue step from one fact to the next, in degrees without a unit, 28).
  */
 
 @layer fh.patterns {
@@ -41,7 +41,7 @@
     }
 
     /* The walk: each fact steps the hue on from the list's tone. */
-    &[data-tone] > li:nth-child(3n + 2) .fh-cube { --_cube: oklch(from var(--fh-tone) l c calc(h + var(--fh-cubes-walk, 28deg))); }
-    &[data-tone] > li:nth-child(3n + 3) .fh-cube { --_cube: oklch(from var(--fh-tone) l c calc(h + 2 * var(--fh-cubes-walk, 28deg))); }
+    &[data-tone] > li:nth-child(3n + 2) .fh-cube { --_cube: oklch(from var(--fh-tone) l c calc(h + var(--fh-cubes-walk, 28))); }
+    &[data-tone] > li:nth-child(3n + 3) .fh-cube { --_cube: oklch(from var(--fh-tone) l c calc(h + 2 * var(--fh-cubes-walk, 28))); }
   }
 }

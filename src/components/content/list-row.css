@@ -69,7 +69,14 @@
       block-size: var(--fh-size-icon);
       color: var(--fh-tone, var(--fh-color-text-muted));
     }
+    /* The select box: the Field checkbox on the icon rail, in the primary colour (never the accent). */
     & > :is(input[type="checkbox"], label:has(> input[type="checkbox"])) { margin: 0; }
+    & > input[type="checkbox"], & > label > input[type="checkbox"] {
+      inline-size: var(--fh-size-icon);
+      block-size: var(--fh-size-icon);
+      margin: 0;
+      accent-color: var(--fh-color-primary);
+    }
 
     &:is(a) {
       cursor: var(--fh-cursor-action);

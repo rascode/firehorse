@@ -6336,6 +6336,7 @@
       font-size: var(--fh-size-control-caps);
       letter-spacing: var(--fh-tracking-caps);
       text-transform: uppercase;
+      white-space: normal;
       justify-self: start;
     }
 
@@ -9186,6 +9187,13 @@
   .fh-tbl__pick {
     place-items: center;
     display: inline-grid;
+  }
+
+  .fh-tbl__pick > input[type="checkbox"] {
+    inline-size: var(--fh-size-icon);
+    block-size: var(--fh-size-icon);
+    accent-color: var(--fh-color-primary);
+    margin: 0;
   }
 
   .fh-tbl__more, .fh-tbl__plus {
@@ -14610,6 +14618,13 @@
     }
 
     & > :is(input[type="checkbox"], label:has( > input[type="checkbox"])) {
+      margin: 0;
+    }
+
+    & > input[type="checkbox"], & > label > input[type="checkbox"] {
+      inline-size: var(--fh-size-icon);
+      block-size: var(--fh-size-icon);
+      accent-color: var(--fh-color-primary);
       margin: 0;
     }
 
@@ -27592,11 +27607,11 @@
     }
 
     &[data-tone] > li:nth-child(3n+2) .fh-cube {
-      --_cube: oklch(from var(--fh-tone) l c calc(h + var(--fh-cubes-walk, 28deg)));
+      --_cube: oklch(from var(--fh-tone) l c calc(h + var(--fh-cubes-walk, 28)));
     }
 
     &[data-tone] > li:nth-child(3n+3) .fh-cube {
-      --_cube: oklch(from var(--fh-tone) l c calc(h + 2 * var(--fh-cubes-walk, 28deg)));
+      --_cube: oklch(from var(--fh-tone) l c calc(h + 2 * var(--fh-cubes-walk, 28)));
     }
   }
 }
