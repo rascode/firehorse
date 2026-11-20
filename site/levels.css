@@ -501,3 +501,22 @@ a.sx-tile:hover .sx-go{color:var(--lv-ink);border-color:var(--lv)}
 .fam-stage{max-inline-size:240px}
 .fam-stage > *{max-inline-size:100%}
 .fam-stage{max-inline-size:280px}
+.fam-edges path{stroke:var(--fh-color-etch);stroke-dasharray:3 3}
+
+/* ── One colour per page (Rascode, 2026-11-20) ──────────────────────────────────────────────────────────
+   The only colour outside the component renderings is the level the visitor is in, all the way down the tree:
+   every toned piece of page chrome takes the level's colour; other levels read grey. Renderings keep theirs. */
+.lv [data-tone]:not(:is(.sx-stage, .vx-c, .vx-wide, .vc-stage, .vc-size, .fam-stage, .cx-cell, .fh-exploded, .sx-plate, .lv-keep) *):not(.sx-sw, .lv-sw){--fh-tone:var(--lv-ink);--fh-tone-fill:var(--lv)}
+.sx-logo b i,.sx-mark i{background:var(--lv)}
+.hx-meter a{color:var(--fh-color-text-subtle)}
+.hx-meter a::before,.hx-meter a.done::before{background:color-mix(in oklab,var(--fh-color-text) 14%,transparent)}
+.hx-meter a.done::before{background:color-mix(in oklab,var(--fh-color-text) 26%,transparent)}
+.hx-meter a b{font-weight:500}
+.hx-meter a[aria-current]{color:var(--lv-ink)}
+.hx-meter a[aria-current]::before{background:var(--lv)}
+.hx-meter a[aria-current] b{font-weight:700}
+.hx-meter a[aria-current] .hx-n{font-weight:400;opacity:.8}
+.up-l h2{color:var(--fh-color-text-strong)}
+.cs-lv a{color:var(--fh-color-text-strong)}
+.wr-live i{background:var(--lv)}
+.sx-crumb i.sx-dot--live{background:var(--lv)}
