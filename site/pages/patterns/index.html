@@ -1,257 +1,89 @@
 <!--@meta {
   "path": "/patterns/",
-  "order": 25,
-  "name": "Design patterns",
-  "tone": "orange",
-  "title": "Design patterns · Firehorse",
-  "description": "Firehorse design patterns: page layouts with Index IDs, live demos, anatomy, rules and full markup. Fender, Cinch, the offset panel, the etched split and the CTA band.",
-  "headline": "Design patterns, <em>the tree under every saddle</em>",
-  "lede": "Every saddle is built on a tree: the rigid frame inside it that sets how it fits the horse. The saddler covers it in your leather, your tooling and your rigging, and the tree stays true. Firehorse is the horse; themes are the saddles you swap. These are the trees: page layouts with an ID, a live demo, their anatomy, the rules that keep the fit, and the markup in one piece. Each is named for a part of the saddle.",
-  "scripts": [],
-  "icon": "layers",
-  "panel": true,
-  "summary": [
-    { "value": "∞", "label": "Configuration options", "blurb": "Any theme, tone and content. The tree stays." }
+  "order": 7.5,
+  "name": "Patterns",
+  "tone": "amber",
+  "title": "Patterns · Firehorse Design System",
+  "description": "The Firehorse patterns: ready-made answers to common needs, built only from the levels below.",
+  "headline": "Patterns",
+  "lede": "Components put to work. Two patterns in V1, each a ready-made answer to a common need: a menu, a list of facts. Built only from the levels below.",
+  "styles": [
+    "/levels.css"
   ],
-  "aliases": ["patterns", "offset-panel"]
+  "scripts": [
+    "/levels.js"
+  ],
+  "icon": "layers"
 }-->
 <!--@main-->
-    <!-- ═══════════════ PAGE PATTERNS ═══════════════ -->
-    <section id="page-patterns" class="fh-section fh-section--ruled site-anchor" data-tone="orange" aria-labelledby="page-patterns-title" data-fh-label="Page design patterns" data-fh-index="01">
-      <header class="fh-section-head">
-        <div>
-          <p class="site-chapter" data-tone="orange"><b>01</b> Page design patterns</p>
-          <h2 id="page-patterns-title" class="fh-h2">Whole compositions, taken from pages that work</h2>
-          <p class="fh-subtitle-2">Each one was recorded from a real page before it was rebuilt, so the proportions are measured, not remembered. Keep what the rules say to keep; change the rest.</p>
-        </div>
-      </header>
-
-      <div class="fh-stack fh-stack--xl">
-
-        <div class="site-demo" id="fender" data-fh-id="FND" data-fh-name="Fender">
-          <div class="site-demo__head"><h3>Fender</h3><p>A long page that changes gear partway. A note closes the first chapter and opens a tinted band that hangs down the rest of the page, the way a fender hangs down the side of a saddle: through the next section, under its full-width content and through a tall footer to the bottom.</p></div>
-          <div class="site-pattern">
-            <figure class="site-anatomy" aria-label="Fender anatomy">
-              <svg viewBox="0 0 320 236" role="img" aria-labelledby="fnd-svg-t"><title id="fnd-svg-t">A page with a tinted band starting at a note and running to the bottom, crossed by a section rule, with an inset heading, a wide gallery and a tall footer</title>
-                <rect class="a-page" x="4" y="4" width="312" height="228"/>
-                <g class="a-block"><rect x="20" y="18" width="84" height="40"/><rect x="118" y="18" width="84" height="40"/><rect x="216" y="18" width="84" height="40"/></g>
-                <rect class="a-panel" x="20" y="72" width="176" height="160"/>
-                <g class="a-text"><rect x="30" y="80" width="70" height="4"/><rect x="30" y="88" width="120" height="3"/></g>
-                <line class="a-rule" x1="4" y1="104" x2="316" y2="104"/>
-                <g class="a-text"><rect x="36" y="114" width="40" height="3"/><rect x="36" y="121" width="110" height="7"/><rect x="36" y="132" width="96" height="3"/></g>
-                <g class="a-block"><rect x="20" y="146" width="136" height="30"/><rect x="164" y="146" width="136" height="30"/></g>
-                <line class="a-rule" x1="20" y1="196" x2="300" y2="196"/>
-                <g class="a-text"><rect x="28" y="203" width="30" height="3"/><rect x="98" y="203" width="30" height="3"/><rect x="168" y="203" width="30" height="3"/><rect x="238" y="203" width="30" height="3"/></g>
-                <g class="a-mark"><circle cx="198" cy="72" r="7"/><text x="198" y="75">1</text><circle cx="306" cy="104" r="7"/><text x="306" y="107">2</text><circle cx="152" cy="124" r="7"/><text x="152" y="127">3</text><circle cx="306" cy="161" r="7"/><text x="306" y="164">4</text><circle cx="198" cy="224" r="7"/><text x="198" y="227">5</text></g>
-              </svg>
-              <figcaption>
-                <ol class="site-anatomy__legend">
-                  <li>A note ends the first chapter and opens the panel: <code>data-fh-panel-start</code>.</li>
-                  <li>The next section's rule crosses the panel.</li>
-                  <li>That section's head steps onto it: <code>.fh-panel-inset</code>.</li>
-                  <li>Wide content keeps its width and runs across both tones.</li>
-                  <li>A tall footer: a large gap above its columns, open room below, the panel's edge running to the bottom.</li>
-                </ol>
-              </figcaption>
-            </figure>
-            <dl class="fh-dl site-spec" data-spec>
-              <div><dt>Use it for</dt><dd>Docs, product and service pages that move from showing to explaining: a gallery, then a second chapter; a feature tour, then pricing.</dd></div>
-              <div><dt>Built from</dt><dd><a class="fh-link" href="#offset-panel"><code>PNL</code> offset panel</a>, ruled sections, <code>.fh-footer--tall</code>. On a docs page, <code>"panel": true</code> in the page meta.</dd></div>
-              <div><dt>Keep</dt><dd>One panel per page. Width 52rem from the content edge. The fill is the canvas at 62%, so art behind the page shows only on the open side. Dashed edges, no bottom edge. Nothing sits under the edge line: content is either inset inside the panel or full width across it.</dd></div>
-              <div><dt>Change freely</dt><dd>Where it starts. The theme, tones and content. The footer's tail (<code>--fh-footer-tail</code>). The panel's width (<code>--fh-panel-size</code>), if it still leaves a clear open side.</dd></div>
-              <div><dt>Phones</dt><dd>The panel stops 3rem short of the right edge (<code>--fh-panel-gutter</code>), so the split still shows; inset content stays inside it.</dd></div>
-              <div><dt>Recorded</dt><dd>Media page, 2026-10-29. <code>design/records/2026-10-29-offset-panel</code></dd></div>
-            </dl>
-          </div>
-          <div class="site-demo__stage" data-demo>
-<div class="fh-page site-panel-demo">
-  <main class="fh-main">
-    <section class="fh-section">
-      <div class="fh-grid" data-cols="3" style="--fh-grid-min: 6rem">
-        <div class="fh-card fh-card--solid" data-fh-slot="items" data-fh="CRD">Example</div>
-        <div class="fh-card fh-card--solid" data-fh-slot="items" data-fh="CRD">Example</div>
-        <div class="fh-card fh-card--solid" data-fh-slot="items" data-fh="CRD">Example</div>
-      </div>
-      <aside class="site-panel-demo__start" data-fh-panel-start>
-        <p class="fh-label">Closing note</p>
-        <p class="fh-body-sm fh-muted">Ends the first chapter and opens the panel.</p>
-      </aside>
-    </section>
-    <section class="fh-section fh-section--ruled">
-      <header class="fh-section-head fh-panel-inset" data-fh="PNL" data-fh-slot="body">
-        <div><p class="site-chapter" data-tone="violet"><b>02</b> Next chapter</p><h3 class="fh-h5">Stepped onto the panel</h3></div>
-      </header>
-      <div class="fh-grid" data-cols="2" style="--fh-grid-min: 8rem">
-        <div class="fh-card" data-fh-slot="items" data-fh="CRD">Wide content runs across both tones</div>
-        <div class="fh-card" data-fh-slot="items" data-fh="CRD">and keeps its own width</div>
-      </div>
-    </section>
-  </main>
-  <footer class="fh-footer fh-footer--tall">
-    <nav class="fh-footer__columns" aria-label="Sample footer">
-      <div class="fh-footer__column" data-tone="teal"><h2>Docs</h2><ul><li><a href="#fender">Design patterns</a></li></ul></div>
-      <div class="fh-footer__column" data-tone="violet"><h2>Agents</h2><ul><li><a href="#fender">Index</a></li></ul></div>
-      <div class="fh-footer__column" data-tone="accent"><h2>Studio</h2><ul><li><a href="#fender">Contact</a></li></ul></div>
-    </nav>
-  </footer>
-  <div class="fh-panel" aria-hidden="true"></div>
+<!-- Generated by scripts/levels.mjs from site/levels.json; edit those, not this file. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&amp;family=Geist+Mono:wght@400;500;600;700;800&amp;display=swap">
+<div class="sx lv" data-fh-type="geist" data-lv="amber">
+<header class="hx-bar">
+<a class="sx-logo" href="/home/v3/" aria-label="Firehorse home"><b><i aria-hidden="true"></i>firehorse</b><span class="sx-ver">V1.1</span></a>
+<nav class="sx-nav" aria-label="Main"><a href="/guidelines/" aria-current="page">Docs</a><a href="/pro/">Pro</a><a href="/stable/">The Stable</a><a href="https://rascode.dev">Rascode</a></nav>
+<div class="hx-end" data-fh-size="sm">
+<div class="fh-segment fh-segment--mode" data-fh="SEG-2.2" role="group" aria-label="Colour scheme"><button type="button" data-lv-scheme="light" aria-pressed="false">Light</button><button type="button" data-lv-scheme="dark" aria-pressed="false">Dark</button></div>
+<a class="fh-button fh-button--pill fh-button--plain" href="https://github.com/rascode/firehorse" rel="noopener"><i class="fh-icon fh-icon--github" aria-hidden="true"></i>Download from GitHub</a>
 </div>
-          </div>
-        </div>
-
-        <div class="site-demo" id="cinch" data-fh-id="CIN" data-fh-name="Cinch">
-          <div class="site-demo__head"><h3>Cinch</h3><p>A page's opening argument, right under its sub-nav: the claim on the left, the substance on the right, held together by one line the way a cinch holds both sides of a saddle. Two panes, two tones, one number to end on.</p></div>
-          <div class="site-pattern">
-            <figure class="site-anatomy" aria-label="Cinch anatomy">
-              <svg viewBox="0 0 320 150" role="img" aria-labelledby="cin-svg-t"><title id="cin-svg-t">Two equal panes edge to edge, joined by a dashed seam, a pill and heading on the left, a pill, lede and bold fact on the right</title>
-                <line class="a-rule" x1="0" y1="14" x2="320" y2="14"/><line class="a-rule" x1="0" y1="136" x2="320" y2="136"/><line class="a-rule" x1="160" y1="14" x2="160" y2="136"/>
-                <g class="a-cross"><path d="M156 14h8M160 10v8M156 136h8M160 132v8"/></g>
-                <g class="a-pill a-pill--a"><rect x="20" y="34" width="44" height="10" rx="5"/></g>
-                <g class="a-text"><rect x="20" y="54" width="120" height="9"/><rect x="20" y="67" width="112" height="9"/><rect x="20" y="80" width="96" height="9"/></g>
-                <g class="a-pill a-pill--b"><rect x="174" y="34" width="44" height="10" rx="5"/></g>
-                <g class="a-text"><rect x="174" y="54" width="124" height="5"/><rect x="174" y="63" width="118" height="5"/><rect x="174" y="72" width="80" height="5"/><rect x="174" y="88" width="60" height="4"/></g>
-                <rect class="a-num" x="236" y="87" width="26" height="6"/>
-                <g class="a-mark"><circle cx="12" cy="58" r="7"/><text x="12" y="61">1</text><circle cx="306" cy="58" r="7"/><text x="306" y="61">2</text><circle cx="160" cy="118" r="7"/><text x="160" y="121">3</text><circle cx="272" cy="90" r="7"/><text x="272" y="93">4</text></g>
-              </svg>
-              <figcaption>
-                <ol class="site-anatomy__legend">
-                  <li>The claim: a pill in one tone, then one <code>fh-h2</code>, four lines at most.</li>
-                  <li>The substance: a pill in a second tone, an <code>fh-subtitle-1</code> that explains it.</li>
-                  <li>The cinch: one dashed line between two equal panes, rules above and below, crosses at the joints.</li>
-                  <li>One muted fact that ends on a bold number.</li>
-                </ol>
-              </figcaption>
-            </figure>
-            <dl class="fh-dl site-spec" data-spec>
-              <div><dt>Use it for</dt><dd>The top of a service, product or assessment page, under the sub-nav: why it matters, and what you get.</dd></div>
-              <div><dt>Built from</dt><dd><a class="fh-link" href="#etched-split"><code>ESP</code> etched split</a> with <code>--roomy</code>, eyebrow pills, <code>fh-h2</code>, <code>fh-subtitle-1</code>. In a flush section, full bleed.</dd></div>
-              <div><dt>Keep</dt><dd>Full bleed, split exactly in half. Copy lines up with the content edge (the panes' outer padding is the page margin). Each pane gets the full section rhythm top and bottom. Two different tones. Claim on the left, facts on the right. One number.</dd></div>
-              <div><dt>Change freely</dt><dd>The words, the tones, the fact. A checklist on the right instead of the lede, as long as one fact still closes it.</dd></div>
-              <div><dt>Phones</dt><dd>The panes stack; the line becomes a dashed rule between them.</dd></div>
-              <div><dt>Recorded</dt><dd>rascode.dev, AI Visibility Audit, 2026-10-29. <code>design/records/2026-10-29-cinch</code></dd></div>
-            </dl>
-          </div>
-          <div class="site-demo__stage site-demo__stage--flush" data-demo>
-<section class="fh-section fh-section--flush" aria-labelledby="cinch-demo-heading">
-  <div class="fh-etched-split fh-etched-split--roomy fh-bleed">
-    <div class="fh-etched-split__pane fh-crosses" data-fh="CTB" data-fh-slot="body">
-      <div class="fh-stack">
-        <p class="fh-eyebrow-pill" data-tone="rose" data-fh="EYE-1.1" data-fh-slot="eyebrow"><span class="fh-badge fh-badge--dot fh-badge--live" aria-hidden="true"></span><span>Why it matters</span></p>
-        <h2 id="cinch-demo-heading" class="fh-h2">A design system that ships the layouts, not only the parts.</h2>
-      </div>
-    </div>
-    <div class="fh-etched-split__pane fh-crosses" data-fh="CTB" data-fh-slot="body">
-      <div class="fh-stack">
-        <p class="fh-eyebrow-pill" data-tone="orange" data-fh="EYE-1.1" data-fh-slot="eyebrow"><span class="fh-badge fh-badge--dot fh-badge--live" aria-hidden="true"></span><span>The design pattern</span></p>
-        <p class="fh-subtitle-2">Every design pattern has an ID, a live demo and the rules that keep its fit, so a person or an agent can cut it again in any theme.</p>
-        <p class="fh-body fh-muted">Design patterns at launch: <strong>2</strong>, plus 3 building blocks.</p>
-      </div>
-    </div>
-  </div>
+</header>
+<nav class="hx-meter" aria-label="Firehorse levels"><a href="/tokens/" class="done" data-tone="sky">01 Tokens</a><a href="/parts/" class="done" data-tone="violet">02 Parts</a><a href="/components/" class="done" data-tone="teal">03 Components</a><a href="/patterns/" aria-current="page" data-tone="amber">04 Patterns</a><a href="/sections/" data-tone="accent">05 Sections · soon</a><a href="/layouts/" data-tone="lime">06 Layouts · soon</a></nav>
+<section class="sx-hero sx-bp" aria-labelledby="lv-title">
+<span class="sx-cross" style="inset-inline-start: 45px; inset-block-start: 45px"></span><span class="sx-cross" style="inset-inline-end: 45px; inset-block-start: 45px"></span><span class="sx-cross" style="inset-inline-start: 45px; inset-block-end: 45px"></span><span class="sx-cross" style="inset-inline-end: 45px; inset-block-end: 45px"></span>
+<div class="sx-hero__copy">
+<div><span class="sx-crumb"><i class="sx-dot" aria-hidden="true"></i><a href="/home/v3/">Firehorse</a><i class="fh-icon fh-icon--chevron-right" aria-hidden="true"></i><b>Patterns</b></span></div>
+<h1 class="sx-display" id="lv-title" style="--lv-display: 150px">Patterns<span>.</span></h1>
+<p class="sx-lede">Components put to work. <b>Two patterns</b> in V1, each a ready-made answer to a common need: a menu, a list of facts. Built only from the levels below.</p>
+<div class="sx-acts" data-fh-size="md"><a class="fh-button fh-button--etched fh-button--pill" href="/agents/">Send to an agent</a><a class="fh-button fh-button--ghost" href="/agent/index.md">Open the Index</a></div>
+</div>
+<div class="sx-iso" aria-hidden="true">
+<div class="sx-plate" style="inset-block-start: -90px"><span class="sx-ghost" style="inline-size: 100%; block-size: 30%"></span><span class="sx-ghost" style="inline-size: 46%; block-size: 50%"></span><span class="sx-ghost" style="inline-size: 46%; block-size: 50%"></span></div>
+<div class="sx-plate" style="inset-block-start: -10px"><span class="sx-ghost" style="inline-size: 100%; block-size: 30%"></span><span class="sx-ghost" style="inline-size: 46%; block-size: 50%"></span><span class="sx-ghost" style="inline-size: 46%; block-size: 50%"></span></div>
+<div class="sx-plate sx-plate--on" style="inset-block-start: 70px" data-fh-size="sm"><span class="lv-col lv-fill"><span class="sx-ghost" style="inline-size: 100%; block-size: 30px"></span><span class="sx-ghost" style="inline-size: 100%; block-size: 30px"></span><span class="sx-ghost" style="inline-size: 100%; block-size: 30px"></span></span></div>
+<div class="sx-plate" style="inset-block-start: 150px"><span class="sx-ghost" style="inline-size: 100%; block-size: 30%"></span><span class="sx-ghost" style="inline-size: 46%; block-size: 50%"></span><span class="sx-ghost" style="inline-size: 46%; block-size: 50%"></span></div>
+<div class="sx-plate" style="inset-block-start: 230px"><span class="sx-ghost" style="inline-size: 100%; block-size: 30%"></span><span class="sx-ghost" style="inline-size: 46%; block-size: 50%"></span><span class="sx-ghost" style="inline-size: 46%; block-size: 50%"></span></div>
+<div class="sx-plate" style="inset-block-start: 310px"><span class="sx-ghost" style="inline-size: 100%; block-size: 30%"></span><span class="sx-ghost" style="inline-size: 46%; block-size: 50%"></span><span class="sx-ghost" style="inline-size: 46%; block-size: 50%"></span></div>
+<span class="sx-lead" style="inset-block-start: 60px"></span><span class="sx-lab" style="inset-block-start: 60px"><i class="sx-lab__dot"></i><span>06</span><b>Layouts · soon</b></span>
+<span class="sx-lead" style="inset-block-start: 140px"></span><span class="sx-lab" style="inset-block-start: 140px"><i class="sx-lab__dot"></i><span>05</span><b>Sections · soon</b></span>
+<span class="sx-lead" style="inset-block-start: 220px"></span><span class="sx-lab sx-lab--on" style="inset-block-start: 220px"><span data-fh-size="sm"><span class="fh-node fh-node--live" data-fh="NOD-1.4" data-tone="amber"></span></span><span>04</span><b>Patterns · you are here</b></span>
+<span class="sx-lead" style="inset-block-start: 300px"></span><span class="sx-lab" style="inset-block-start: 300px"><i class="sx-lab__dot"></i><span>03</span><b>Components</b></span>
+<span class="sx-lead" style="inset-block-start: 380px"></span><span class="sx-lab" style="inset-block-start: 380px"><i class="sx-lab__dot"></i><span>02</span><b>Parts</b></span>
+<span class="sx-lead" style="inset-block-start: 460px"></span><span class="sx-lab" style="inset-block-start: 460px"><i class="sx-lab__dot"></i><span>01</span><b>Tokens</b></span>
+</div>
 </section>
-          </div>
-        </div>
-
-        <aside class="site-media__export site-patterns__note" data-fh-panel-start>
-          <p class="fh-label">Reading a design pattern</p>
-          <p class="fh-body">Every design pattern lists what it's <b>built from</b>, what to <b>keep</b> (that's the tree), what to <b>change freely</b> (that's the leather, the tooling and the rigging), and how it behaves on <b>phones</b>. Agents get the same spec in <a class="fh-link" href="agent/patterns.md">agent/patterns.md</a>: name a design pattern by its ID and they follow it. This page is a Fender itself: the panel opens here.</p>
-        </aside>
-
-      </div>
-    </section>
-
-    <!-- ═══════════════ BUILDING BLOCKS ═══════════════ -->
-    <section id="building-blocks" class="fh-section fh-section--ruled site-anchor" data-tone="lime" aria-labelledby="blocks-title" data-fh-label="Building blocks" data-fh-index="02">
-      <header class="fh-section-head fh-panel-inset">
-        <div>
-          <p class="site-chapter" data-tone="lime"><b>02</b> Building blocks</p>
-          <h2 id="blocks-title" class="fh-h2">The pieces design patterns are cut from</h2>
-          <p class="fh-subtitle-2">Section-sized layouts you can use on their own. Design patterns combine them with the frame and fix their proportions.</p>
-        </div>
-      </header>
-
-      <div class="fh-stack fh-stack--xl">
-        <div class="site-demo" id="offset-panel" data-fh-id="PNL">
-          <div class="site-demo__head"><h3>Offset panel</h3><p>A tinted column that begins where you mark it and runs to the bottom of the page, through every section below and the footer. Its fill against the open canvas splits the page in two tones; its dashed edges run the full height. Content stepping onto it takes <code>.fh-panel-inset</code>. Fender is built on it.</p></div>
-          <div class="site-demo__stage" data-demo>
-<div class="fh-page site-panel-demo">
-  <main class="fh-main">
-    <section class="fh-section">
-      <p class="fh-label">Section</p>
-      <aside class="site-panel-demo__start" data-fh-panel-start>
-        <p class="fh-label">The panel starts here</p>
-        <p class="fh-body-sm fh-muted">data-fh-panel-start on any element.</p>
-      </aside>
-    </section>
-    <section class="fh-section fh-section--ruled">
-      <header class="fh-section-head fh-panel-inset" data-fh-slot="body">
-        <div><h3 class="fh-h5">Next section</h3><p class="fh-body-sm fh-muted">On the panel, stepped off its edge.</p></div>
-      </header>
-    </section>
-  </main>
-  <footer class="fh-footer fh-footer--tall">
-    <nav class="fh-footer__columns" aria-label="Sample footer">
-      <div class="fh-footer__column" data-tone="teal"><h2>Docs</h2><ul><li><a href="#offset-panel">Layout</a></li></ul></div>
-      <div class="fh-footer__column" data-tone="violet"><h2>Agents</h2><ul><li><a href="#offset-panel">Index</a></li></ul></div>
-    </nav>
-  </footer>
-  <div class="fh-panel" aria-hidden="true"></div>
+<div class="sx-facts" data-fh-size="lg"><div class="sx-fact"><b class="fh-cube lv-num" data-tone="amber">2</b><div><h2 class="sx-fact__h">Patterns</h2><p>In V1</p></div></div><div class="sx-fact"><b class="fh-cube lv-num" data-tone="teal">14</b><div><h2 class="sx-fact__h">Components</h2><p>To build from</p></div></div><div class="sx-fact"><b class="fh-cube lv-num" data-tone="sky">1</b><div><h2 class="sx-fact__h">Rule</h2><p>Built only from below</p></div></div><div class="sx-fact"><b class="fh-cube lv-num" data-tone="lime">0</b><div><h2 class="sx-fact__h">JavaScript</h2><p>Markup and CSS only</p></div></div></div>
+<main class="sx-body">
+<div class="sx-tools"><div data-fh-size="md"><div class="fh-segment" role="group" aria-label="Filter patterns" data-lv-filter><button type="button" aria-pressed="true" data-lv-group="">All <b>2</b></button><button type="button" aria-pressed="false" data-lv-group="menus">Menus <b>1</b></button><button type="button" aria-pressed="false" data-lv-group="facts">Facts <b>1</b></button></div></div><div class="sx-tools-r"><label class="sx-search" data-fh-size="sm"><span class="lv-sr">Search patterns</span><input class="fh-input" type="search" placeholder="Search patterns" data-lv-search></label></div></div>
+<div class="sx-grid sx-grid--wide" data-lv-grid>
+<article class="sx-tile" data-lv-group="menus" data-lv-name="menus as rows drp menus-as-rows">
+<div class="sx-stage" data-fh-size="md"><span class="sx-mono sx-stage__id">DRP</span><span class="lv-col lv-menu lv-menu--card"><span class="lv-opt lv-opt--tint"><i class="fh-icon fh-icon--pencil" aria-hidden="true"></i>Edit<span class="lv-mono lv-push">E</span></span><span class="lv-opt"><i class="fh-icon fh-icon--copy" aria-hidden="true"></i>Duplicate<span class="lv-mono lv-push">D</span></span><span class="lv-opt"><i class="fh-icon fh-icon--archive" aria-hidden="true"></i>Archive<span class="lv-mono lv-push">A</span></span></span></div>
+<div class="sx-blk"><span class="fh-cube fh-cube--icon" data-tone="amber"><i class="fh-icon fh-icon--list" aria-hidden="true"></i></span><div><h3>Menus as rows</h3><p>Every menu in Firehorse is a list of option rows: the button menu, the ⌘K palette and the row actions.</p></div></div>
+<div class="sx-meta"><span class="sx-mono">Made of Option, Row, Button</span><span data-fh-size="sm"><span class="fh-badge fh-badge--label" data-tone="lime">Live</span></span></div>
+</article>
+<article class="sx-tile" data-lv-group="facts" data-lv-name="facts list cub-3 facts-lists">
+<div class="sx-stage" data-fh-size="lg"><span class="sx-mono sx-stage__id">CUB-3</span><span class="lv-facts3"><span class="lv-fig"><b class="fh-cube lv-num" data-tone="sky">9</b><span><b>Tokens</b><span class="lv-mono">sets</span></span></span><span class="lv-fig"><b class="fh-cube lv-num" data-tone="violet">17</b><span><b>Parts</b><span class="lv-mono">live</span></span></span><span class="lv-fig"><b class="fh-cube lv-num" data-tone="teal">14</b><span><b>Components</b><span class="lv-mono">live</span></span></span></span></div>
+<div class="sx-blk"><span class="fh-cube fh-cube--icon" data-tone="amber"><i class="fh-icon fh-icon--list-checks" aria-hidden="true"></i></span><div><h3>Facts list</h3><p>Figures with their labels, in a row or a grid. The fact strip on every level page is one.</p></div></div>
+<div class="sx-meta"><span class="sx-mono">Made of Cube cards</span><span data-fh-size="sm"><span class="fh-badge fh-badge--label" data-tone="lime">Live</span></span></div>
+</article>
 </div>
-          </div>
-        </div>
+<p class="sx-empty" data-lv-empty hidden>Nothing matches. Clear the search or pick All.</p>
+</main>
+<section class="up sx-bp" aria-label="Up one level: Sections" data-lv-up="accent"><div class="up-l"><div><span class="sx-mono">Up one level · 05 · Coming soon</span><h2>Sections</h2><p>Full strips of a page, built from patterns: a welcome banner, a contact area, a footer. Sections and Layouts land after V1.</p></div></div>
+<div class="up-r up-r--one"><a class="up-card up-all sx-bp" href="/sections/"><span class="sx-mono">05 · Sections · soon</span><div><h3>Coming after V1</h3><p>V1 ships tokens, parts, components and patterns. Sections and Layouts are next.</p></div><span data-fh-size="sm"><span class="fh-button fh-button--pill">See what is coming</span></span></a></div></section>
+<section class="sx-band"><div><span class="sx-mono">Built from components</span><h2 class="sx-h2">One need. One pattern.</h2><p class="sx-p">A pattern answers a common need with components you already have, so every menu and every fact strip on the site looks and behaves the same.</p></div>
+<div class="sx-chains"><div class="sx-chain"><span class="sx-step"><span data-fh-size="sm"><span class="fh-cube fh-cube--icon" data-tone="rose"><i class="fh-icon fh-icon--list-checks" aria-hidden="true"></i></span></span><span><b>Option</b><small class="sx-mono">Component · OPT</small></span></span><span class="sx-link" aria-hidden="true"></span><span class="sx-step"><span data-fh-size="sm"><span class="fh-cube fh-cube--icon" data-tone="lime"><i class="fh-icon fh-icon--list" aria-hidden="true"></i></span></span><span><b>Row</b><small class="sx-mono">Component · LST-1</small></span></span><span class="sx-link" aria-hidden="true"></span><span class="sx-step"><span data-fh-size="sm"><span class="fh-cube fh-cube--icon" data-tone="amber"><i class="fh-icon fh-icon--list" aria-hidden="true"></i></span></span><span><b>Menus as rows</b><small class="sx-mono">Pattern · DRP</small></span></span></div><div class="sx-chain"><span class="sx-step"><span data-fh-size="sm"><span class="fh-cube fh-cube--icon" data-tone="teal"><i class="fh-icon fh-icon--layout-grid" aria-hidden="true"></i></span></span><span><b>Cube cards</b><small class="sx-mono">Component · CUB-2</small></span></span><span class="sx-link" aria-hidden="true"></span><span class="sx-step"><span data-fh-size="sm"><span class="fh-cube fh-cube--icon" data-tone="amber"><i class="fh-icon fh-icon--list-checks" aria-hidden="true"></i></span></span><span><b>Facts list</b><small class="sx-mono">Pattern · CUB-3</small></span></span></div></div></section>
+<section class="wr" aria-label="Work with Rascode">
+<div class="wr-head"><div><span class="sx-crumb"><i class="sx-dot sx-dot--live" aria-hidden="true"></i><b>Work with Rascode</b></span>
+<h2>Want a custom design system, site or agent? <span>Hire the studio that built Firehorse.</span></h2>
+<p>Firehorse came out of real client work at Rascode and Company. We design systems and sites, build AI agents and automation, and help teams make the call before they write the code.</p></div>
+<div class="wr-go"><span class="sx-mono wr-live"><i aria-hidden="true"></i>Taking projects</span><p>A reply within one business day, a fixed scope and price before work starts, and you own everything we make.</p><span data-fh-size="lg"><a class="fh-button" href="https://rascode.dev">Start a project</a></span></div></div>
 
-        <div class="site-demo" id="etched-split" data-fh-id="ESP">
-          <div class="site-demo__head"><h3>Etched split</h3><p>A full-bleed pair that breaks out of the content column while its copy still lines up with the content edge on both sides. Stacks when the page is narrow. <code>--roomy</code> gives each pane the full section rhythm. Cinch is built on it.</p></div>
-          <div class="site-demo__stage site-demo__stage--flush" data-demo>
-<div class="fh-etched-split fh-bleed" data-fh="CIN">
-  <div class="fh-etched-split__pane fh-crosses" data-fh="CTB" data-fh-slot="body">
-    <div class="fh-stack fh-stack--lg">
-      <p class="fh-eyebrow-pill" data-tone="rose" data-fh="EYE-1.1" data-fh-slot="eyebrow"><span class="fh-badge fh-badge--dot fh-badge--live"></span>Why it matters</p>
-      <h3 class="fh-h2">Most systems fail at the seams, not the center</h3>
-      <p class="fh-subtitle-2">Each tool works on its own. The cost shows up where data crosses from one to the next: re-keyed orders, stale reports, follow-ups nobody owns.</p>
-    </div>
-  </div>
-  <div class="fh-etched-split__pane fh-crosses" data-fh="CTB" data-fh-slot="body">
-    <div class="fh-stack fh-stack--lg">
-      <p class="fh-eyebrow-pill" data-tone="orange" data-fh="EYE-1.1" data-fh-slot="eyebrow"><span class="fh-badge fh-badge--dot fh-badge--live"></span>The approach</p>
-      <ul class="fh-checklist" data-tone="orange" data-fh="CKL" data-fh-slot="body">
-        <li>Map every hand-off between systems</li>
-        <li>Fix the model before adding automation</li>
-        <li>Instrument it so problems surface first</li>
-      </ul>
-    </div>
-  </div>
+</section>
+<footer class="sx-foot">
+<div><div class="sx-mark"><i aria-hidden="true"></i>firehorse</div><p class="sx-p">Firehorse isn't just a site. Firehorse is a system.</p></div>
+<nav aria-label="The system"><h2 class="sx-mono">The system</h2><ul><li><a href="/tokens/">Tokens</a></li><li><a href="/parts/">Parts</a></li><li><a href="/components/">Components</a></li><li><a href="/patterns/">Patterns</a></li><li><a href="/sections/">Sections · soon</a></li><li><a href="/layouts/">Layouts · soon</a></li></ul></nav>
+<nav aria-label="Build"><h2 class="sx-mono">Build</h2><ul><li><a href="/agents/">Agents</a></li><li><a href="/agent/index.md">The Firehorse Index</a></li><li><a href="/theming/">Theming</a></li><li><a href="/developer/">Developer portal</a></li></ul></nav>
+<nav aria-label="Rascode"><h2 class="sx-mono">Rascode</h2><ul><li><a href="/stable/">The Stable</a></li><li><a href="/pro/">Pro</a></li><li><a href="https://rascode.dev">rascode.dev</a></li><li><a href="https://github.com/rascode/firehorse" rel="noopener">GitHub</a></li></ul></nav>
+</footer>
+<div class="sx-base"><span class="sx-mono">Firehorse V1.1 · Rascode and Company</span><span class="sx-mono" data-lv-scheme-name></span></div>
 </div>
-          </div>
-        </div>
-
-        <div class="site-demo" id="cta-band" data-fh-id="CTB">
-          <div class="site-demo__head"><h3>CTA band</h3><p>The closing ask. A display-size title and the actions on the left; the proof on the right behind a dashed seam: what it costs and takes, who you'll talk to, one line of fine print. A short tone bar rides the top edge. Stacks when the slot is narrow; label, heading, lede and actions on their own still make the simple band.</p></div>
-          <div class="site-demo__stage" data-demo>
-<div class="fh-cta-band fh-crosses" data-tone="accent">
-  <div class="fh-cta-band__main">
-    <p class="fh-eyebrow-pill" data-tone="live" data-fh="EYE-1.1" data-fh-slot="eyebrow"><span class="fh-badge fh-badge--dot fh-badge--live" aria-hidden="true"></span>Booking November</p>
-    <h2 class="fh-cta-band__title" data-fh-slot="title">Ready when <em>the path is clear.</em></h2>
-    <p class="fh-subtitle-1">Two weeks from kickoff to a site your team can run. Fixed price, no retainer, and everything we build is yours.</p>
-    <div class="fh-hero__actions">
-      <a class="fh-button" href="#cta-band" data-fh="BTN" data-fh-slot="actions">Book a call</a>
-      <a class="fh-button fh-button--etched" href="#cta-band" data-fh="BTN-2.1" data-fh-slot="actions">See pricing</a>
-    </div>
-  </div>
-  <aside class="fh-cta-band__aside" aria-label="What to expect">
-    <ul class="fh-cubes" data-fh="CUB-3" data-fh-slot="media">
-      <li><b class="fh-cube" data-fh-size="lg" data-fh="CUB">$1,250</b> fixed</li>
-      <li><b class="fh-cube" data-fh-size="lg" data-fh="CUB">14</b> days</li>
-      <li><b class="fh-cube" data-fh-size="lg" data-fh="CUB">4</b> deliverables</li>
-    </ul>
-    <div class="fh-cta-band__people">
-      <div class="fh-avatars" role="group" aria-label="Your team" data-fh="AVT" data-fh-slot="who"><span class="fh-avatar" data-face data-fh="AVT"><img src="img/avatars/ava.webp" alt="Ava"></span><span class="fh-avatar" data-face data-fh="AVT"><img src="img/avatars/cole.webp" alt="Cole"></span><span class="fh-avatar" data-face data-fh="AVT"><img src="img/avatars/maya.webp" alt="Maya"></span></div>
-      <span>Talk to <b>Ava, Cole or Maya</b>. Replies within a day.</span>
-    </div>
-    <p class="fh-cta-band__fine" data-fh-slot="note">30-minute call · No prep needed</p>
-  </aside>
-</div>
-          </div>
-        </div>
-      </div>
-    </section>

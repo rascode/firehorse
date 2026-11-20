@@ -2669,6 +2669,26 @@
     {
       "path": "/helm-concept.html",
       "status": "hold"
+    },
+    {
+      "path": "/tokens/",
+      "status": "live"
+    },
+    {
+      "path": "/parts/",
+      "status": "live"
+    },
+    {
+      "path": "/patterns/",
+      "status": "live"
+    },
+    {
+      "path": "/sections/",
+      "status": "live"
+    },
+    {
+      "path": "/layouts/",
+      "status": "live"
     }
   ]
 }
