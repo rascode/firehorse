@@ -395,7 +395,7 @@ export class TableSurface {
       ? `<label class="fh-tbl__filter fh-tbl__filter--search" style="grid-column: span 1"><span class="fh-sr-only">Search records</span><input class="fh-tbl__search" type="search" value="${esc(query)}" placeholder="Search" data-search></label>`
       : `<button class="fh-tbl__filter fh-tbl__filter--search" type="button" aria-label="Search records" data-open="search">${icon("search")}</button>`);
     const grips = parts.slice(0, -1).map((_, i) => `<span class="fh-handle fh-handle--resize fh-tbl__grip" data-grip="${i}" aria-hidden="true"></span>`).join("");
-    return `<div class="fh-tbl__filters" role="toolbar" aria-label="Filter records">${parts.join("")}${grips}</div>`;
+    return `<div class="fh-tbl__filters" data-fh="TBL-6.1" role="toolbar" aria-label="Filter records">${parts.join("")}${grips}</div>`;
   }
   /** Selected records act together: a quiet bar over the records (cards bulk-act like data rows). */
   bulkMarkup() {
@@ -408,13 +408,13 @@ export class TableSurface {
     return `<div class="fh-tbl__state"><div class="fh-notice fh-notice--hatched" data-tone="${esc(this.cfg.tone ?? "sky")}" data-fh="EMP-2.1"><span class="fh-cube fh-cube--icon fh-cube--outline" data-fh="CUB">${icon(filtered ? "filter" : "mailbox")}</span><h4 class="fh-notice__title">${filtered ? "No records match these filters" : "No records yet"}</h4><p class="fh-notice__text">${filtered ? "Clear a filter or the search to see more." : "Records appear here as they are added."}</p>${filtered ? `<button class="fh-button fh-button--etched" type="button" data-clear-all>Clear filters</button>` : ""}</div></div>`;
   }
   loadingMarkup() {
-    const line = `<div class="fh-tbl__skeleton"><span class="fh-skeleton fh-skeleton--block" data-fh="FBK-1.1"></span><span class="fh-skeleton" style="--fh-lines: 1" data-fh="FBK-1.1"></span><span class="fh-skeleton" style="--fh-lines: 1" data-fh="FBK-1.1"></span></div>`;
-    return `<div class="fh-tbl__loading" role="status" aria-label="Loading records">${line.repeat(5)}</div>`;
+    const line = `<div class="fh-tbl__skeleton"><span class="fh-skeleton fh-skeleton--block" data-fh="IND"></span><span class="fh-skeleton" style="--fh-lines: 1" data-fh="IND"></span><span class="fh-skeleton" style="--fh-lines: 1" data-fh="IND"></span></div>`;
+    return `<div class="fh-tbl__loading" data-fh="TBL-6.6" role="status" aria-label="Loading records">${line.repeat(5)}</div>`;
   }
 
   thMarkup(f, i) {
     const primary = f.key === this.state.primary;
-    return `<th scope="col" data-key="${esc(f.key)}" data-fh-colmenu-host data-col="${i}"><span class="fh-tbl__th">${primary ? "" : `<span class="fh-handle fh-handle--grip fh-tbl__drag" data-drag="${esc(f.key)}">${icon("grip-vertical")}</span>`}<span class="fh-roll">${esc(labelOf(f))}</span>${primary ? `<span class="fh-tbl__primary" title="Primary field: locked left">${icon("lock")}Primary</span>` : ""}${menuTrigger(f, "cell")}</span></th>`;
+    return `<th scope="col" data-key="${esc(f.key)}" data-fh-colmenu-host data-col="${i}"><span class="fh-tbl__th">${primary ? "" : `<span class="fh-handle fh-handle--grip fh-tbl__drag" data-drag="${esc(f.key)}">${icon("grip-vertical")}</span>`}<span class="fh-roll">${esc(labelOf(f))}</span>${primary ? `<span class="fh-badge fh-badge--label" data-fh="BDG" title="Primary field: locked left">${icon("lock")}Primary</span>` : ""}${menuTrigger(f, "cell")}</span></th>`;
   }
   /** The end column: the quiet plus in the header (show a hidden field), a more-actions button per row. */
   endTh() { return `<th class="fh-tbl__end" scope="col"><button class="fh-tbl__plus" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="Show a hidden field" data-open="fields">${icon("plus")}</button></th>`; }
@@ -615,7 +615,7 @@ export class TableSurface {
     const today = daysBetween(from, now) >= 0 && daysBetween(now, to) > 0 ? `<span class="fh-tbl__today" style="inset-inline-start: calc(${at(now)} + var(--_day) / 2)" aria-label="Today"><i></i><i></i><i></i></span>` : "";
     const trayMarkup = tray.length ? `<section class="fh-tbl__tray" aria-label="Unscheduled"><h4 class="fh-tbl__tray-head">Unscheduled <span class="fh-tbl__group-count">${tray.length}</span><small>Drag a record onto a date</small></h4><div class="fh-tbl__tray-items">${tray.map(({ r, why, flag }) => `<button class="fh-tbl__tray-item" type="button" data-unscheduled="${esc(this.rid(r))}"${flag ? " data-flag" : ""}${this.isFrozen(r) ? " data-frozen" : ""}>${icon("grip-vertical")}<span>${esc(textOf(lead, r[lead.key]) ?? "")}</span>${status && !isEmpty(r[status.key]) ? this.cell(status, r) : ""}<small>${esc(why)}</small></button>`).join("")}</div></section>` : "";
     return `<div class="fh-tbl__timeline" style="--_day: ${zoom.w}rem; --_days: ${days}; --_lanes: ${placed.length}" data-zoom="${esc(this.state.options.zoom)}">
-      <div class="fh-tbl__tl-names"><div class="fh-tbl__tl-corner"><span>${esc(labelOf(lead))}</span><span class="fh-tbl__primary">${icon("lock")}Primary</span></div>${names || `<div class="fh-tbl__lane-name"><span class="fh-value" data-empty>Nothing scheduled</span></div>`}</div>
+      <div class="fh-tbl__tl-names"><div class="fh-tbl__tl-corner"><span>${esc(labelOf(lead))}</span><span class="fh-badge fh-badge--label" data-fh="BDG">${icon("lock")}Primary</span></div>${names || `<div class="fh-tbl__lane-name"><span class="fh-value" data-empty>Nothing scheduled</span></div>`}</div>
       <div class="fh-tbl__tl-scroll"><div class="fh-tbl__tl-track">
         <div class="fh-tbl__axis"><div class="fh-tbl__axis-top" style="grid-template-columns: repeat(${days}, var(--_day))">${top}</div><div class="fh-tbl__axis-bottom" style="grid-template-columns: repeat(${days}, var(--_day))">${bottom}</div></div>
         <div class="fh-tbl__tl-body" data-tl-body><div class="fh-tbl__tl-cols" style="grid-template-columns: repeat(${days}, var(--_day))">${cols}</div>${today}${lanes || `<div class="fh-tbl__lane"></div>`}</div>
@@ -713,7 +713,7 @@ export class TableSurface {
       const sum = rows.reduce((s, r) => s + (Number(r[f.key]?.amount ?? r[f.key]) || 0), 0);
       return `<span>${esc(labelOf(f))} <b>${renderValue(f, sum, "text", { currency: this.cfg.currency })}</b></span>`;
     }).join("");
-    return `<footer class="fh-tbl__foot"><span><b>${rows.length}</b> of ${this.rows.length} records</span>${totals}<span class="fh-tbl__spacer"></span>${this.state.selected.size ? `<span><b>${this.state.selected.size}</b> selected</span>` : ""}</footer>`;
+    return `<footer class="fh-tbl__foot" data-fh="TBL-6.4"><span><b>${rows.length}</b> of ${this.rows.length} records</span>${totals}<span class="fh-tbl__spacer"></span>${this.state.selected.size ? `<span><b>${this.state.selected.size}</b> selected</span>` : ""}</footer>`;
   }
 
   /* —— pinning and filter widths, applied after layout —— */

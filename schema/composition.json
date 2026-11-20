@@ -1408,8 +1408,17 @@
       "transparent": false,
       "slots": [
         {
-          "key": "title",
+          "key": "head",
           "order": 1,
+          "cardinality": "one",
+          "required": false,
+          "accepts": [
+            "HGR"
+          ]
+        },
+        {
+          "key": "title",
+          "order": 2,
           "cardinality": "one",
           "required": false,
           "fieldType": "title",
@@ -1418,7 +1427,7 @@
         {
           "key": "actions",
           "element": "expand",
-          "order": 2,
+          "order": 3,
           "cardinality": "many",
           "required": false,
           "accepts": [
@@ -1429,7 +1438,7 @@
         },
         {
           "key": "count",
-          "order": 3,
+          "order": 4,
           "cardinality": "one",
           "required": false,
           "fieldType": "number_(whole)",
@@ -1437,7 +1446,7 @@
         },
         {
           "key": "value",
-          "order": 4,
+          "order": 5,
           "cardinality": "many",
           "required": false,
           "accepts": [
@@ -1447,7 +1456,7 @@
         },
         {
           "key": "chips",
-          "order": 5,
+          "order": 6,
           "cardinality": "many",
           "required": false,
           "fieldType": "status",
@@ -1459,7 +1468,7 @@
         },
         {
           "key": "body",
-          "order": 6,
+          "order": 7,
           "cardinality": "many",
           "required": false,
           "fieldType": "long_text",
@@ -1472,7 +1481,7 @@
         },
         {
           "key": "stage",
-          "order": 7,
+          "order": 8,
           "cardinality": "many",
           "required": false,
           "accepts": [
@@ -1483,7 +1492,7 @@
         },
         {
           "key": "caption",
-          "order": 8,
+          "order": 9,
           "cardinality": "many",
           "required": false,
           "fieldType": "short_text",
@@ -1491,7 +1500,7 @@
         },
         {
           "key": "link",
-          "order": 9,
+          "order": 10,
           "cardinality": "many",
           "required": false,
           "accepts": [
@@ -5664,7 +5673,8 @@
           "context": "cell",
           "accepts": [
             "REF",
-            "TBL"
+            "TBL",
+            "IND"
           ],
           "default": "TBL"
         },
@@ -5743,6 +5753,24 @@
           "required": false,
           "fieldType": "short_text",
           "context": "cell"
+        },
+        {
+          "key": "kind",
+          "order": 9,
+          "cardinality": "many",
+          "required": false,
+          "accepts": [
+            "BDG"
+          ]
+        },
+        {
+          "key": "input",
+          "order": 10,
+          "cardinality": "many",
+          "required": false,
+          "accepts": [
+            "FLD"
+          ]
         }
       ],
       "pieces": [

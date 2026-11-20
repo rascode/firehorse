@@ -37,11 +37,11 @@ function wrap(id) {
   el.dataset.block = id;
   el.dataset.key = `b${++uid}`;
   el.innerHTML = `<div class="pg-tools" role="toolbar" aria-label="${b.name} block"><b>${b.name}</b>
-    <button class="fh-dt__tool" type="button" data-act="drag" draggable="true" aria-label="Drag to move"><i class="fh-icon fh-icon--grip-vertical" aria-hidden="true"></i></button>
-    <button class="fh-dt__tool" type="button" data-act="up" aria-label="Move up"><i class="fh-icon fh-icon--chevron-up" aria-hidden="true"></i></button>
-    <button class="fh-dt__tool" type="button" data-act="down" aria-label="Move down"><i class="fh-icon fh-icon--chevron-down" aria-hidden="true"></i></button>
-    <button class="fh-dt__tool" type="button" data-act="dup" aria-label="Duplicate"><i class="fh-icon fh-icon--copy" aria-hidden="true"></i></button>
-    <button class="fh-dt__tool" type="button" data-act="del" aria-label="Delete"><i class="fh-icon fh-icon--trash-2" aria-hidden="true"></i></button></div>${b.html}`;
+    <button class="fh-button fh-button--ghost fh-button--icon" data-fh="BTN" type="button" data-act="drag" draggable="true" aria-label="Drag to move"><i class="fh-icon fh-icon--grip-vertical" aria-hidden="true"></i></button>
+    <button class="fh-button fh-button--ghost fh-button--icon" data-fh="BTN" type="button" data-act="up" aria-label="Move up"><i class="fh-icon fh-icon--chevron-up" aria-hidden="true"></i></button>
+    <button class="fh-button fh-button--ghost fh-button--icon" data-fh="BTN" type="button" data-act="down" aria-label="Move down"><i class="fh-icon fh-icon--chevron-down" aria-hidden="true"></i></button>
+    <button class="fh-button fh-button--ghost fh-button--icon" data-fh="BTN" type="button" data-act="dup" aria-label="Duplicate"><i class="fh-icon fh-icon--copy" aria-hidden="true"></i></button>
+    <button class="fh-button fh-button--ghost fh-button--icon" data-fh="BTN" type="button" data-act="del" aria-label="Delete"><i class="fh-icon fh-icon--trash-2" aria-hidden="true"></i></button></div>${b.html}`;
   return el;
 }
 const hydrate = () => {

@@ -89,6 +89,7 @@
 /* components/data */
 @import "./components/data/table.css";
 @import "./components/data/record-table.css";
+@import "./components/data/table-components.css";
 @import "./components/data/table-surface.css";
 @import "./components/data/comparison-matrix.css";
 

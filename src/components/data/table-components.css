@@ -1,0 +1,264 @@
+/*
+ * Firehorse — Table components (TBL-6) · component · layer fh.components · docs /data/table/#TBL-6
+ * The pieces a table surface is built from, each its own component on the size scale (the size scale plan, decision 9:
+ * "one ID each, component layer, its sizes and slots"). Built from parts: Values (VAL) in every cell, Field (the
+ * checkbox), Handle (HDL, the grips), Button (BTN, the more button), Badge (BDG), Indicator (IND, the skeleton). The
+ * table surface (TBL-5) places them for each level and never restyles them; the other pieces it uses are components of
+ * their own: Head (HGR-2.4), Row (LST-1.5, the List level), Label and value row, Notice (EMP-2, empty).
+ *
+ *   TBL-6.1 Filter band (fh-tbl__filters > fh-tbl__filter): one toned band of two-line parts (a mono caps label over
+ *     its value), short etched separators between them, each resizable; a search part at the end.
+ *   TBL-6.2 Header row (fh-tbl__table thead th > fh-tbl__th): mono caps column names, a grip before each, the primary
+ *     field marked.
+ *   TBL-6.3 Table row (fh-tbl__table tbody tr > td): one record, a cell per field, a select box first and the more
+ *     button last; hover and selected wash in the text colour.
+ *   TBL-6.4 Footer (fh-tbl__foot): the count and the totals in mono caps under the rows.
+ *   TBL-6.5 Card (fh-tbl__cards > fh-tbl__card): one record per line with its labels moved in, the lead first.
+ *   TBL-6.6 Loading (fh-tbl__loading > fh-tbl__skeleton): skeleton rows while the records load. Give it role="status".
+ *
+ * Size and density (the size scale plan: "pieces with rows take density; pieces with controls take the size steps"):
+ * data-fh-size (xs to xl) on a piece or any ancestor sets its text (the control text, the caps on the caps rail), its
+ * icons, the select box, the more button and the band's height (the control rail). Density moves the space inside a
+ * row of records and between rows (--fh-inset-*, --fh-gap-*); the surface's levels set it through --fh-tbl-row. The
+ * pieces set no lengths of their own. Neutral: no accent on any piece; hover and selected use the text colour.
+ * Inside a surface they read its rule, soft etch and gray (--_rule, --_soft, --_tone); on their own, the same from the
+ * theme.
+ */
+
+@layer fh.components {
+  :is(.fh-tbl__filters, .fh-tbl__table, .fh-tbl__foot, .fh-tbl__cards, .fh-tbl__loading) {
+    --_e: var(--fh-border-thin) var(--fh-card-border-style, dashed);
+    --_r: var(--_row, var(--fh-tbl-row, var(--fh-inset-control)));
+    --_s: var(--_soft, var(--fh-color-etch-soft));
+    --_g: var(--_tone, var(--fh-tbl-tone, color-mix(in oklab, var(--fh-color-text) 6%, var(--fh-color-canvas))));
+
+    font-size: var(--fh-size-control-text);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* The mono caps line every piece shares: a filter's label, a column name, the footer, a card's labels. */
+  :is(.fh-tbl__filter > b, .fh-tbl__table th, .fh-tbl__foot, .fh-tbl__card dt) {
+    color: var(--fh-color-text-subtle);
+    font-family: var(--fh-font-mono);
+    font-size: var(--fh-size-control-caps);
+    font-weight: var(--fh-weight-regular);
+    letter-spacing: var(--fh-tracking-wider);
+    text-transform: uppercase;
+  }
+
+  /* —— TBL-6.1 Filter band ——————————————————————————————————————————————————————————————————————————————————— */
+  .fh-tbl__filters {
+    position: relative;
+    display: grid;
+    grid-template-columns: var(--fh-tbl-filter-cols, repeat(auto-fit, minmax(calc(4 * var(--fh-size-control)), 1fr)));
+    min-block-size: calc(var(--fh-size-control) + 2 * var(--fh-size-gap));
+    border-radius: var(--fh-size-radius);
+    background: var(--_g);
+  }
+
+  .fh-tbl__filter {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto auto;
+    align-content: center;
+    column-gap: var(--fh-size-gap);
+    row-gap: var(--fh-gap-bound);
+    min-inline-size: 0;
+    padding: 0 var(--fh-size-control-pad) 0 var(--fh-inset-card);
+    border: 0;
+    background: none;
+    color: var(--fh-color-text);
+    font: inherit;
+    text-align: start;
+    cursor: var(--fh-cursor-action);
+
+    & + &::before {
+      content: "";
+      position: absolute;
+      inset-block: 30%;
+      inset-inline-start: 0;
+      border-inline-start: var(--_e) var(--fh-color-etch);
+    }
+    &:hover { background-color: color-mix(in oklab, var(--fh-color-text) 4%, transparent); }
+    &:focus-visible { outline: var(--fh-focus-width) solid var(--fh-color-focus); outline-offset: calc(-1 * var(--fh-focus-width)); }
+    & > b { grid-row: 1; }
+    & > span { grid-row: 2; overflow: hidden; font-weight: var(--fh-weight-medium); text-overflow: ellipsis; white-space: nowrap; }
+    & > .fh-icon {
+      --fh-icon-size: var(--fh-size-icon);
+      grid-column: 2;
+      grid-row: 1 / span 2;
+      align-self: center;
+      inline-size: var(--fh-size-icon);
+      block-size: var(--fh-size-icon);
+      opacity: 0.7;
+    }
+    /* A part that filters shows its value in the text colour, bold: never the accent. */
+    &[data-active] > span { font-weight: var(--fh-weight-bold); }
+  }
+  .fh-tbl__filter--search { display: grid; place-items: center; padding: 0; }
+  .fh-tbl__filter--search > .fh-icon { grid-row: auto; grid-column: auto; }
+  .fh-tbl__search {
+    grid-column: 1 / -1;
+    margin: 0;
+    padding: 0 var(--fh-inset-card);
+    border: 0;
+    background: none;
+    color: var(--fh-color-text);
+    font: inherit;
+    outline: none;
+  }
+  /* A separator is the resize handle (HDL-1.2): it resizes the part on its left. */
+  .fh-tbl__grip {
+    position: absolute;
+    inset-block: 0;
+    margin-inline-start: calc(-0.5 * var(--fh-size-icon));
+    z-index: 1;
+  }
+
+  /* —— TBL-6.2 Header row and TBL-6.3 Table row ————————————————————————————————————————————————————————————— */
+  .fh-tbl__table {
+    inline-size: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    table-layout: fixed;
+
+    & th {
+      position: relative;
+      padding: calc(var(--_r) * 0.8) var(--fh-inset-card);
+      border-block-end: var(--_e) var(--fh-color-etch);
+      background-color: var(--fh-color-canvas);
+      text-align: start;
+      white-space: nowrap;
+      user-select: none;
+    }
+    & td {
+      padding: var(--_r) var(--fh-inset-card);
+      border-block-end: var(--_e) var(--_s);
+      background-clip: padding-box;
+      vertical-align: middle;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    & tbody tr:last-child td { border-block-end: 0; }
+    & tbody tr:hover td { background-color: color-mix(in oklab, var(--fh-color-text) 3%, transparent); }
+    & tbody tr[aria-selected="true"] td { background-color: color-mix(in oklab, var(--fh-color-text) 7%, transparent); }
+    & .fh-tbl__check { inline-size: calc(var(--fh-size-control) + var(--fh-inset-tight)); padding-inline-end: 0; }
+    & td > .fh-value { max-inline-size: 100%; vertical-align: middle; }
+    & :is(th, td).fh-tbl__end { inline-size: calc(var(--fh-size-control) + var(--fh-inset-tight)); padding-inline: var(--fh-gap-bound); text-align: center; }
+  }
+
+  .fh-tbl__th { display: flex; align-items: center; gap: var(--fh-gap-bound); min-inline-size: 0; }
+  .fh-tbl__th > span:first-of-type { overflow: hidden; text-overflow: ellipsis; }
+  /* A column's grip (HDL-1.1) sits before its name. */
+  .fh-tbl__drag { margin-inline-start: calc(-1 * var(--fh-size-icon)); }
+  /* The primary field's mark: a Badge label beside its name. */
+  .fh-tbl__th > .fh-badge { flex: none; }
+
+  /* The select box and the more button, at the start and the end of a record (a row, a card, a list row, a tile). */
+  .fh-tbl__pick { display: inline-grid; place-items: center; }
+  .fh-tbl__more,
+  .fh-tbl__plus {
+    display: inline-grid;
+    flex: none;
+    place-items: center;
+    inline-size: var(--fh-size-control);
+    block-size: var(--fh-size-control);
+    padding: 0;
+    border: 0;
+    border-radius: var(--fh-radius-pill);
+    background: none;
+    color: var(--fh-color-text-subtle);
+    cursor: var(--fh-cursor-action);
+
+    & > .fh-icon { --fh-icon-size: var(--fh-size-icon); inline-size: var(--fh-size-icon); block-size: var(--fh-size-icon); }
+    &:hover, &[aria-expanded="true"] { background-color: var(--fh-color-field-hover); color: var(--fh-color-text); }
+    &:focus-visible { outline: var(--fh-focus-width) solid var(--fh-color-focus); outline-offset: var(--fh-focus-offset); }
+  }
+  .fh-tbl__plus { inline-size: var(--fh-size-inline); block-size: var(--fh-size-inline); }
+  .fh-tbl__frozen {
+    display: inline-flex;
+    flex: none;
+    margin-inline-end: var(--fh-gap-bound);
+    color: var(--fh-color-text-subtle);
+    vertical-align: middle;
+
+    & > .fh-icon { --fh-icon-size: var(--fh-size-icon); inline-size: var(--fh-size-icon); block-size: var(--fh-size-icon); }
+  }
+
+  /* —— TBL-6.4 Footer —————————————————————————————————————————————————————————————————————————————————————— */
+  .fh-tbl__foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--fh-gap-bound) var(--fh-gap-sectioned);
+    padding: var(--fh-inset-control) var(--fh-inset-card);
+    border-block-start: var(--_e) var(--fh-color-etch);
+
+    & b { color: var(--fh-color-text); font-weight: var(--fh-weight-medium); }
+  }
+
+  /* —— TBL-6.5 Card ————————————————————————————————————————————————————————————————————————————————————————— */
+  .fh-tbl__cards { display: flex; flex-direction: column; }
+  .fh-tbl__card {
+    position: relative;
+    display: grid;
+    grid-template-columns: var(--fh-size-control) minmax(12rem, 1.4fr) repeat(var(--_n, 4), minmax(0, 1fr)) var(--fh-size-control);
+    gap: var(--fh-gap-sectioned);
+    align-items: center;
+    padding: var(--fh-inset-card) var(--fh-inset-control) var(--fh-inset-card) var(--fh-inset-tight);
+    border-block-start: var(--_e) var(--_s);
+
+    &:first-child { border-block-start: 0; }
+    &[aria-selected="true"] { background-color: color-mix(in oklab, var(--fh-color-text) 7%, transparent); }
+  }
+  .fh-tbl__card-lead {
+    display: flex;
+    align-items: center;
+    gap: var(--fh-gap-grouped);
+    min-inline-size: 0;
+    font-size: var(--fh-size-subtitle);
+    font-weight: var(--fh-weight-medium);
+
+    & > .fh-value { min-inline-size: 0; max-inline-size: 100%; }
+  }
+  .fh-tbl__card dl { display: contents; }
+  .fh-tbl__card dl > div { display: flex; flex-direction: column; gap: var(--fh-gap-bound); min-inline-size: 0; }
+  .fh-tbl__card dl > [data-only] { display: none; }
+  .fh-tbl__card dt { display: flex; align-items: center; gap: var(--fh-gap-bound); }
+  .fh-tbl__card dd { margin: 0; min-inline-size: 0; }
+  .fh-tbl__toggle {
+    display: none;
+    place-items: center;
+    inline-size: var(--fh-size-inline);
+    block-size: var(--fh-size-inline);
+    padding: 0;
+    border: 0;
+    border-radius: var(--fh-size-radius);
+    background: none;
+    color: var(--fh-color-text-subtle);
+    cursor: var(--fh-cursor-action);
+
+    & .fh-icon { --fh-icon-size: var(--fh-size-icon); transition: rotate var(--fh-duration-fast) var(--fh-ease-out); }
+    &[aria-expanded="true"] .fh-icon { rotate: 180deg; }
+    &:focus-visible { outline: var(--fh-focus-width) solid var(--fh-color-focus); outline-offset: var(--fh-focus-offset); }
+  }
+
+  /* —— TBL-6.6 Loading ————————————————————————————————————————————————————————————————————————————————————— */
+  .fh-tbl__loading { display: flex; flex-direction: column; }
+  .fh-tbl__skeleton {
+    display: grid;
+    grid-template-columns: var(--fh-size-control) 2fr 1fr;
+    gap: var(--fh-gap-grouped);
+    align-items: center;
+    padding: var(--_r) var(--fh-inset-card);
+    border-block-start: var(--_e) var(--_s);
+
+    &:first-child { border-block-start: 0; }
+    & > .fh-skeleton--block { inline-size: var(--fh-size-control); block-size: var(--fh-size-control); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .fh-tbl__toggle .fh-icon { transition: none; }
+  }
+}

@@ -45,7 +45,7 @@
 }
 .pg-block:hover > .pg-tools, .pg-block:focus-within > .pg-tools { opacity: 1; pointer-events: auto; }
 .pg-tools > b { padding: 0 var(--fh-space-4); align-self: center; color: var(--fh-color-text-subtle); font-family: var(--fh-font-mono); font-size: 0.62rem; letter-spacing: var(--fh-tracking-wider); text-transform: uppercase; font-weight: 500; }
-.pg-tools .fh-dt__tool { min-block-size: 1.75rem; padding-inline: 0.4rem; }
+
 .pg-tools [data-act="drag"] { cursor: grab; }
 .pg-drop { block-size: 4px; margin: -2px 0; border-radius: 2px; background: var(--fh-tone-lime); box-shadow: 0 0 0 3px color-mix(in oklab, var(--fh-tone-lime) 25%, transparent); }
 .pg-library { min-inline-size: 0; }

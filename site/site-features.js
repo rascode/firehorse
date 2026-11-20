@@ -164,7 +164,7 @@ drawer.innerHTML = `<header class="fh-detail__header"><div class="fh-detail__bar
     <section class="fh-detail__section"><h3>What <span data-theme-name></span> decides</h3><dl class="fh-detail__fields" data-theme-decisions></dl></section>
     <pre class="site-pre site-config-code" data-theme-code></pre>
   </div>
-  <footer class="fh-detail__footer"><span class="fh-dt__count">Saved in this browser</span><a class="fh-button fh-button--etched" href="#themes">Make your own</a></footer>`;
+  <footer class="fh-detail__footer"><p class="fh-meta-line fh-meta-line--caps" data-fh="MLN-1.2"><span>Saved in this browser</span></p><a class="fh-button fh-button--etched" href="#themes">Make your own</a></footer>`;
 document.body.append(drawer);
 drawer.addEventListener("click", (e) => { if (e.target.closest('a[href^="#"]')) drawer.close(); });
 $$("[data-opens='themes']").forEach((b) => b.addEventListener("click", () => drawer.showModal()));

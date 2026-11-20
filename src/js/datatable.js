@@ -330,11 +330,10 @@ export class FirehorseTable {
   mount() {
     const id = this.id;
     const c = this.cfg;
-    const tool = (name, label, ic) => `<button class="fh-dt__tool" data-fh-slot="actions" type="button" popovertarget="${id}-${name}" style="anchor-name: --${id}-${name}" data-tool="${name}">${icon(ic)}<span>${label}</span><b hidden></b></button>`;
+    const tool = (name, label, ic) => `<button class="fh-button fh-button--ghost" data-fh="BTN" data-fh-slot="actions" type="button" popovertarget="${id}-${name}" style="anchor-name: --${id}-${name}" data-tool="${name}">${icon(ic)}${label}<span class="fh-badge fh-badge--count" data-fh="BDG" hidden></span></button>`;
     this.el.innerHTML = `
       <div class="fh-dt__toolbar">
-        <h3 class="fh-dt__title">${c.icon ? `<span class="fh-icon-tile" data-tone="${c.tone ?? "accent"}" style="--fh-icon-tile: 1.75rem">${icon(c.icon)}</span>` : ""}${esc(c.title ?? "Records")}</h3>
-        <span class="fh-dt__count" data-count aria-live="polite"></span>
+        <header class="fh-head" data-fh="HGR-2.${c.icon ? 2 : 1}" data-fh-slot="head">${c.icon ? `<span class="fh-cube fh-cube--icon" data-fh="CUB" data-fh-slot="mark"${c.tone ? ` data-tone="${esc(c.tone)}"` : ""}>${icon(c.icon)}</span>` : ""}<div class="fh-head__text"><h3 class="fh-head__title" data-fh-slot="title">${esc(c.title ?? "Records")}<span class="fh-badge fh-badge--count" data-fh="BDG" data-fh-slot="count" data-count aria-live="polite"></span></h3></div></header>
         <fieldset class="fh-segment fh-dt__views" data-fh-size="sm" aria-label="View">
           ${(c.views ?? ["grid", "gallery", "board"]).map((v) => `<label><input type="radio" name="${id}-view" value="${v}" ${this.state.view === v ? "checked" : ""}> ${icon({ grid: "table-2", gallery: "layout-grid", board: "kanban" }[v])} ${v[0].toUpperCase() + v.slice(1)}</label>`).join("")}
         </fieldset>
@@ -344,7 +343,7 @@ export class FirehorseTable {
         <fieldset class="fh-segment fh-dt__density" data-fh-size="sm" aria-label="Row height">
           ${["compact", "comfortable", "spacious"].map((d) => `<label title="${d[0].toUpperCase() + d.slice(1)}"><input type="radio" name="${id}-density" value="${d}" ${this.state.density === d ? "checked" : ""}> ${{ compact: "S", comfortable: "M", spacious: "L" }[d]}</label>`).join("")}
         </fieldset>
-        ${c.action ? `<button class="fh-dt__tool fh-dt__tool--action" type="button" data-action>${icon("plus")}<span>${esc(c.action)}</span></button>` : ""}
+        ${c.action ? `<button class="fh-button fh-button--etched" data-fh="BTN" type="button" data-action>${icon("plus")}${esc(c.action)}</button>` : ""}
       </div>
       ${["filter", "sort", "group", "fields"].map((n) => `<div class="fh-dt__panel" id="${id}-${n}" popover style="position-anchor: --${id}-${n}" data-panel="${n}"></div>`).join("")}
       <div class="fh-dt__filters" data-filters></div>
@@ -550,9 +549,9 @@ export class FirehorseTable {
   renderTools() {
     const set = (n, count) => {
       const b = this.el.querySelector(`[data-tool="${n}"]`);
-      const badge = b.querySelector("b");
+      const badge = b.querySelector(".fh-badge");
       badge.hidden = !count; badge.textContent = count || "";
-      count ? b.setAttribute("data-active", "") : b.removeAttribute("data-active");
+      b.setAttribute("aria-pressed", count ? "true" : "false");
     };
     set("filter", this.state.filters.length);
     set("sort", this.state.sort.length);
@@ -569,7 +568,7 @@ export class FirehorseTable {
     });
     if (this.state.group) chips.push(`<span class="fh-chip fh-chip--underline fh-chip--sm">${icon("rows-3")} Grouped by ${esc(this.field(this.state.group).label)}</span>`);
     this.state.sort.forEach((s, i) => chips.push(`<span class="fh-chip fh-chip--underline fh-chip--sm">${icon("arrow-up-down")} ${i ? "then" : "Sorted by"} ${esc(this.field(s.key).label)} ${s.dir === "asc" ? "↑" : "↓"}</span>`));
-    el.innerHTML = chips.length ? `${chips.join("")}${this.state.filters.length ? `<button class="fh-dt__tool" type="button" data-clear-filters>Clear filters</button>` : ""}` : "";
+    el.innerHTML = chips.length ? `${chips.join("")}${this.state.filters.length ? `<button class="fh-button fh-button--ghost" data-fh="BTN" type="button" data-clear-filters>Clear filters</button>` : ""}` : "";
   }
 
   get pageRows() {
@@ -583,7 +582,9 @@ export class FirehorseTable {
     const body = this.el.querySelector("[data-body]");
     const rows = this.pageRows;
     const total = this.result.length;
-    this.el.querySelector("[data-count]").textContent = `${total} of ${this.rows.length} records`;
+    const count = this.el.querySelector("[data-count]");
+    count.textContent = total === this.rows.length ? `${total}` : `${total} of ${this.rows.length}`;
+    count.setAttribute("aria-label", `${total} of ${this.rows.length} records`);
     if (!total) {
       body.innerHTML = `<div class="fh-notice" data-fh="EMP-2.1"><span class="fh-cube fh-cube--icon fh-cube--outline" data-fh="CUB">${icon("search")}</span><h4 class="fh-notice__title">No records match</h4><p class="fh-notice__text">Try a different search or remove a filter.</p><button class="fh-button fh-button--etched" type="button" data-fh="BTN" data-clear-filters>Clear filters</button></div>`;
       return this.renderBulk();
@@ -702,7 +703,7 @@ export class FirehorseTable {
       const tone = this.toneOf(f, lane);
       const sum = sumField ? list.reduce((n, r) => n + (Number(r[sumField.key]?.amount ?? r[sumField.key]) || 0), 0) : null;
       // The lane's status is a chip, as on every card and board (decision 5).
-      return `<section class="fh-dt__lane" data-tone="${tone}" data-lane="${esc(lane)}"><header>${this.custom(f) ? esc(lane) : renderValue(this.vf(f), lane, "card")}<span class="fh-dt__count">${list.length}${sumField ? ` · ${renderValue(this.vf(sumField), sum, "card", { locale: this.locale })}` : ""}</span></header>
+      return `<section class="fh-dt__lane" data-tone="${tone}" data-lane="${esc(lane)}"><header>${this.custom(f) ? esc(lane) : renderValue(this.vf(f), lane, "card")}<span class="fh-badge fh-badge--count" data-fh="BDG">${list.length}</span>${sumField ? `<span class="fh-meta-line" data-fh="MLN-1.1">${renderValue(this.vf(sumField), sum, "card", { locale: this.locale })}</span>` : ""}</header>
         <div>${list.map((r) => `<article class="fh-dt__card" tabindex="0" draggable="true" data-id="${esc(r.id)}" data-tone="${tone}"><h4>${this.draw(p, r[p.key], "card", r)}</h4><dl>${this.cardValues(r, 3, this.boardField)}</dl></article>`).join("")}</div></section>`;
     }).join("")}</div>`;
   }
@@ -714,7 +715,7 @@ export class FirehorseTable {
     const pages = Math.ceil(total / this.pageSize);
     this.state.page = Math.min(this.state.page, pages - 1);
     const a = this.state.page * this.pageSize + 1, b = Math.min(total, a + this.pageSize - 1);
-    el.innerHTML = `<span>${a}–${b} of ${total}</span><span class="fh-cluster" style="--fh-gap: var(--fh-space-2)"><button class="fh-dt__tool" type="button" data-page="-1" ${this.state.page ? "" : "disabled"}>${icon("chevron-left")}<span>Previous</span></button><span class="fh-dt__count">Page ${this.state.page + 1} of ${pages}</span><button class="fh-dt__tool" type="button" data-page="1" ${this.state.page < pages - 1 ? "" : "disabled"}><span>Next</span>${icon("chevron-right")}</button></span>`;
+    el.innerHTML = `<span>${a}–${b} of ${total}</span><span class="fh-cluster" style="--fh-gap: var(--fh-space-2)"><button class="fh-button fh-button--ghost" data-fh="BTN" type="button" data-page="-1" ${this.state.page ? "" : "disabled"}>${icon("chevron-left")}Previous</button><span class="fh-meta-line fh-meta-line--caps" data-fh="MLN-1.2"><span>Page ${this.state.page + 1} of ${pages}</span></span><button class="fh-button fh-button--ghost" data-fh="BTN" type="button" data-page="1" ${this.state.page < pages - 1 ? "" : "disabled"}>Next${icon("chevron-right")}</button></span>`;
   }
 
   renderBulk() {
@@ -753,7 +754,7 @@ export class FirehorseTable {
         }
         return `<div class="fh-dt__rule"><select class="fh-select" data-i="${i}" data-part="key">${fieldOpts(fl.key)}</select><select class="fh-select" data-i="${i}" data-part="op">${ops}</select>${value || "<span></span>"}<button class="fh-close" type="button" data-i="${i}" data-part="remove" aria-label="Remove filter"></button></div>`;
       }).join("");
-      p.innerHTML = `<h3>Filters</h3>${rows || `<p class="fh-muted" style="margin:0">No filters yet. Add one to narrow the records.</p>`}<div class="fh-cluster" style="--fh-gap: var(--fh-space-4)"><button class="fh-button fh-button--etched" type="button" data-part="add">${icon("plus")} Add filter</button>${rows ? `<button class="fh-dt__tool" type="button" data-part="clear">Clear all</button>` : ""}</div>`;
+      p.innerHTML = `<h3>Filters</h3>${rows || `<p class="fh-muted" style="margin:0">No filters yet. Add one to narrow the records.</p>`}<div class="fh-cluster" style="--fh-gap: var(--fh-space-4)"><button class="fh-button fh-button--etched" type="button" data-part="add">${icon("plus")} Add filter</button>${rows ? `<button class="fh-button fh-button--ghost" data-fh="BTN" type="button" data-part="clear">Clear all</button>` : ""}</div>`;
     }
     if (name === "sort") {
       const rows = this.state.sort.map((s, i) => `<div class="fh-dt__rule" style="grid-template-columns: minmax(0,1fr) auto auto"><select class="fh-select" data-i="${i}" data-part="key">${fieldOpts(s.key)}</select><fieldset class="fh-segment fh-segment--mode" data-fh-size="sm"><label><input type="radio" name="${this.id}-dir-${i}" value="asc" data-i="${i}" data-part="dir" ${s.dir === "asc" ? "checked" : ""}> A→Z</label><label><input type="radio" name="${this.id}-dir-${i}" value="desc" data-i="${i}" data-part="dir" ${s.dir === "desc" ? "checked" : ""}> Z→A</label></fieldset><button class="fh-close" type="button" data-i="${i}" data-part="remove" aria-label="Remove sort"></button></div>`).join("");
@@ -761,10 +762,10 @@ export class FirehorseTable {
     }
     if (name === "group") {
       const groupable = (f) => ["option", "options", "bool"].includes(this.type(f).kind) || ["user", "users", "rating", "link"].includes(f.type) || this.shape(f) === "entity";
-      p.innerHTML = `<h3>Group by</h3><select class="fh-select" data-part="group"><option value="">None</option>${fieldOpts(this.state.group, groupable)}</select>${this.state.group ? `<div class="fh-cluster" style="--fh-gap: var(--fh-space-4)"><button class="fh-dt__tool" type="button" data-part="collapse">Collapse all</button><button class="fh-dt__tool" type="button" data-part="expand">Expand all</button></div>` : ""}`;
+      p.innerHTML = `<h3>Group by</h3><select class="fh-select" data-part="group"><option value="">None</option>${fieldOpts(this.state.group, groupable)}</select>${this.state.group ? `<div class="fh-cluster" style="--fh-gap: var(--fh-space-4)"><button class="fh-button fh-button--ghost" data-fh="BTN" type="button" data-part="collapse">Collapse all</button><button class="fh-button fh-button--ghost" data-fh="BTN" type="button" data-part="expand">Expand all</button></div>` : ""}`;
     }
     if (name === "fields") {
-      p.innerHTML = `<h3>Fields</h3>${this.fields.map((f) => `<label class="fh-dt__field-row"><span>${icon(this.type(f).icon)} ${esc(f.label)}</span><input class="fh-switch" type="checkbox" role="switch" data-part="field" value="${esc(f.key)}" ${this.state.hidden.has(f.key) ? "" : "checked"} ${f.key === this.primary ? "disabled" : ""}></label>`).join("")}<div class="fh-cluster" style="--fh-gap: var(--fh-space-4)"><button class="fh-dt__tool" type="button" data-part="show-all">Show all</button><button class="fh-dt__tool" type="button" data-part="hide-all">Hide all</button></div>`;
+      p.innerHTML = `<h3>Fields</h3>${this.fields.map((f) => `<label class="fh-dt__field-row"><span>${icon(this.type(f).icon)} ${esc(f.label)}</span><input class="fh-switch" type="checkbox" role="switch" data-part="field" value="${esc(f.key)}" ${this.state.hidden.has(f.key) ? "" : "checked"} ${f.key === this.primary ? "disabled" : ""}></label>`).join("")}<div class="fh-cluster" style="--fh-gap: var(--fh-space-4)"><button class="fh-button fh-button--ghost" data-fh="BTN" type="button" data-part="show-all">Show all</button><button class="fh-button fh-button--ghost" data-fh="BTN" type="button" data-part="hide-all">Hide all</button></div>`;
     }
   }
 

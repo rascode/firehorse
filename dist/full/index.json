@@ -27721,8 +27721,17 @@
       "transparent": false,
       "slots": [
         {
-          "key": "title",
+          "key": "head",
           "order": 1,
+          "cardinality": "one",
+          "required": false,
+          "accepts": [
+            "HGR"
+          ]
+        },
+        {
+          "key": "title",
+          "order": 2,
           "cardinality": "one",
           "required": false,
           "fieldType": "title",
@@ -27731,7 +27740,7 @@
         {
           "key": "actions",
           "element": "expand",
-          "order": 2,
+          "order": 3,
           "cardinality": "many",
           "required": false,
           "accepts": [
@@ -27742,7 +27751,7 @@
         },
         {
           "key": "count",
-          "order": 3,
+          "order": 4,
           "cardinality": "one",
           "required": false,
           "fieldType": "number_(whole)",
@@ -27750,7 +27759,7 @@
         },
         {
           "key": "value",
-          "order": 4,
+          "order": 5,
           "cardinality": "many",
           "required": false,
           "accepts": [
@@ -27760,7 +27769,7 @@
         },
         {
           "key": "chips",
-          "order": 5,
+          "order": 6,
           "cardinality": "many",
           "required": false,
           "fieldType": "status",
@@ -27772,7 +27781,7 @@
         },
         {
           "key": "body",
-          "order": 6,
+          "order": 7,
           "cardinality": "many",
           "required": false,
           "fieldType": "long_text",
@@ -27785,7 +27794,7 @@
         },
         {
           "key": "stage",
-          "order": 7,
+          "order": 8,
           "cardinality": "many",
           "required": false,
           "accepts": [
@@ -27796,7 +27805,7 @@
         },
         {
           "key": "caption",
-          "order": 8,
+          "order": 9,
           "cardinality": "many",
           "required": false,
           "fieldType": "short_text",
@@ -27804,7 +27813,7 @@
         },
         {
           "key": "link",
-          "order": 9,
+          "order": 10,
           "cardinality": "many",
           "required": false,
           "accepts": [
@@ -27818,6 +27827,13 @@
           "child": "ACR-1.2",
           "slot": "actions",
           "order": 1,
+          "source": "specimen"
+        },
+        {
+          "parent": "DTB-1.1",
+          "child": "BTN",
+          "slot": "actions",
+          "order": 2,
           "source": "specimen"
         },
         {
@@ -28077,6 +28093,13 @@
           "child": "CHP",
           "slot": "chips",
           "order": 12,
+          "source": "specimen"
+        },
+        {
+          "parent": "DTB-1.1",
+          "child": "HGR-2.2",
+          "slot": "head",
+          "order": 1,
           "source": "specimen"
         },
         {
@@ -28695,7 +28718,25 @@
         "fh-value--date",
         "fh-value--chips-inline",
         "fh-chips",
-        "fh-tbl"
+        "fh-tbl",
+        "fh-cluster",
+        "fh-tbl__filters",
+        "fh-tbl__filter",
+        "fh-tbl__filter--search",
+        "fh-tbl__table",
+        "fh-tbl__th",
+        "fh-tbl__check",
+        "fh-tbl__pick",
+        "fh-tbl__end",
+        "fh-tbl__more",
+        "fh-tbl__foot",
+        "fh-tbl__cards",
+        "fh-tbl__card",
+        "fh-tbl__card-lead",
+        "fh-tbl__loading",
+        "fh-tbl__skeleton",
+        "fh-skeleton",
+        "fh-skeleton--block"
       ],
       "markup": "<div class=\"fh-table-wrap\" data-fh=\"TBL-1.1\">\n  <table class=\"fh-table fh-table--reflow\" data-fh=\"TBL-1\" data-fh-slot=\"body\">\n    <thead><tr><th>Invoice</th><th>Client</th><th>Status</th><th class=\"fh-num\">Amount</th></tr></thead>\n    <tbody>\n      <tr><td data-label=\"Invoice\">RC-0142</td><td data-label=\"Client\">Northwind</td><td data-label=\"Status\"><span class=\"fh-badge fh-badge--label\" data-tone=\"lime\" data-fh=\"CLS-1\">Paid</span></td><td data-label=\"Amount\" class=\"fh-num\">$4,800.00</td></tr>\n      <tr><td data-label=\"Invoice\">RC-0143</td><td data-label=\"Client\">Tastin</td><td data-label=\"Status\"><span class=\"fh-badge fh-badge--label\" data-tone=\"amber\" data-fh=\"CLS-1\">Sent</span></td><td data-label=\"Amount\" class=\"fh-num\">$1,250.00</td></tr>\n      <tr><td data-label=\"Invoice\">RC-0144</td><td data-label=\"Client\">Halcyon</td><td data-label=\"Status\"><span class=\"fh-badge fh-badge--label\" data-fh=\"CLS-1\">Draft</span></td><td data-label=\"Amount\" class=\"fh-num\">$750.00</td></tr>\n    </tbody>\n  </table>\n</div>",
       "groups": [
@@ -28767,6 +28808,23 @@
           "markup": "<div class=\"fh-stack fh-stack--lg\">\n<section class=\"fh-tbl\" data-fh-surface-demo=\"data\" data-level=\"data\" aria-label=\"Client pipeline, Data level\" data-fh=\"TBL-5.1\"></section>\n<section class=\"fh-tbl\" data-fh-surface-demo=\"grid\" data-level=\"grid\" aria-label=\"Client pipeline, Grid level\" data-fh=\"TBL-5.2\"></section>\n<section class=\"fh-tbl\" data-fh-surface-demo=\"simple\" data-level=\"simple\" aria-label=\"Client pipeline, Simple level\" data-fh=\"TBL-5.3\"></section>\n<section class=\"fh-tbl\" data-fh-surface-demo=\"compact\" data-level=\"compact\" aria-label=\"Client pipeline, Compact level\" data-fh=\"TBL-5.4\"></section>\n<section class=\"fh-tbl\" data-fh-surface-demo=\"list\" data-level=\"list\" aria-label=\"Client pipeline, List level\" data-fh=\"TBL-5.5\"></section>\n<section class=\"fh-tbl\" data-fh-surface-demo=\"card\" data-level=\"card\" aria-label=\"Client pipeline, Card level\" data-fh=\"TBL-5.6\"></section>\n<section class=\"fh-tbl\" data-fh-surface-demo=\"sidecar\" data-level=\"sidecar\" aria-label=\"Client pipeline, Sidecar level\" data-fh=\"TBL-5.7\"></section>\n<section class=\"fh-tbl\" data-fh-surface-demo=\"card\" data-surface-records=\"collapse\" data-level=\"card\" aria-label=\"Client pipeline, Card level, records collapsed\" data-fh=\"TBL-5.6\"></section>\n<section class=\"fh-tbl\" data-fh-surface-demo=\"tree\" data-level=\"tree\" aria-label=\"This week, Tree level\" data-fh=\"TBL-5.8\"></section>\n<section class=\"fh-tbl\" data-fh-surface-demo=\"timeline\" data-level=\"timeline\" aria-label=\"This week, Timeline level\" data-fh=\"TBL-5.9\"></section>\n<section class=\"fh-tbl\" data-fh-surface-demo=\"gallery\" data-level=\"gallery\" aria-label=\"Client pipeline, Gallery level\" data-fh=\"TBL-5.10\"></section>\n<section class=\"fh-tbl\" data-fh-surface-demo=\"board\" data-level=\"board\" aria-label=\"Client pipeline, Board level\" data-fh=\"TBL-5.11\"></section>\n<section class=\"fh-tbl\" data-fh-surface-demo=\"matrix\" data-level=\"matrix\" aria-label=\"Client pipeline, Matrix level\" data-fh=\"TBL-5.12\"></section>\n</div>",
           "markupFrom": "group",
           "anchor": "c-table-surface",
+          "demo": true
+        },
+        {
+          "id": "TBL-6",
+          "name": "Table components",
+          "summary": "The pieces a table surface is built from, one component each: the filter band, the header row, a table row with its cells, the footer, a card and the loading rows. One size sets each piece's text, icons, select box and more button; density moves the space inside and between rows. Neutral: hover and selected wash in the text colour, never the accent. The surface also uses Head, Row, Label and value row and Notice. Each row runs extra small to extra large.",
+          "variants": [
+            "TBL-6.1",
+            "TBL-6.2",
+            "TBL-6.3",
+            "TBL-6.4",
+            "TBL-6.5",
+            "TBL-6.6"
+          ],
+          "markup": "<dl class=\"fh-dl site-rows\">\n  <div><dt>Filter band</dt><dd><div class=\"fh-cluster\" style=\"flex-wrap: nowrap; align-items: flex-start\"><div data-fh-size=\"xs\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-tbl__filters\" data-fh=\"TBL-6.1\" role=\"toolbar\" aria-label=\"Filter records\"><button class=\"fh-tbl__filter\" type=\"button\"><b>Stage</b><span>All stages</span><i class=\"fh-icon fh-icon--chevron-down\" aria-hidden=\"true\"></i></button><button class=\"fh-tbl__filter\" type=\"button\" data-active><b>Owner</b><span>Rascode</span><i class=\"fh-icon fh-icon--chevron-down\" aria-hidden=\"true\"></i></button><button class=\"fh-tbl__filter fh-tbl__filter--search\" type=\"button\" aria-label=\"Search records\"><i class=\"fh-icon fh-icon--search\" aria-hidden=\"true\"></i></button></div></div><div data-fh-size=\"sm\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-tbl__filters\" data-fh=\"TBL-6.1\" role=\"toolbar\" aria-label=\"Filter records\"><button class=\"fh-tbl__filter\" type=\"button\"><b>Stage</b><span>All stages</span><i class=\"fh-icon fh-icon--chevron-down\" aria-hidden=\"true\"></i></button><button class=\"fh-tbl__filter\" type=\"button\" data-active><b>Owner</b><span>Rascode</span><i class=\"fh-icon fh-icon--chevron-down\" aria-hidden=\"true\"></i></button><button class=\"fh-tbl__filter fh-tbl__filter--search\" type=\"button\" aria-label=\"Search records\"><i class=\"fh-icon fh-icon--search\" aria-hidden=\"true\"></i></button></div></div><div data-fh-size=\"md\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-tbl__filters\" data-fh=\"TBL-6.1\" role=\"toolbar\" aria-label=\"Filter records\"><button class=\"fh-tbl__filter\" type=\"button\"><b>Stage</b><span>All stages</span><i class=\"fh-icon fh-icon--chevron-down\" aria-hidden=\"true\"></i></button><button class=\"fh-tbl__filter\" type=\"button\" data-active><b>Owner</b><span>Rascode</span><i class=\"fh-icon fh-icon--chevron-down\" aria-hidden=\"true\"></i></button><button class=\"fh-tbl__filter fh-tbl__filter--search\" type=\"button\" aria-label=\"Search records\"><i class=\"fh-icon fh-icon--search\" aria-hidden=\"true\"></i></button></div></div><div data-fh-size=\"lg\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-tbl__filters\" data-fh=\"TBL-6.1\" role=\"toolbar\" aria-label=\"Filter records\"><button class=\"fh-tbl__filter\" type=\"button\"><b>Stage</b><span>All stages</span><i class=\"fh-icon fh-icon--chevron-down\" aria-hidden=\"true\"></i></button><button class=\"fh-tbl__filter\" type=\"button\" data-active><b>Owner</b><span>Rascode</span><i class=\"fh-icon fh-icon--chevron-down\" aria-hidden=\"true\"></i></button><button class=\"fh-tbl__filter fh-tbl__filter--search\" type=\"button\" aria-label=\"Search records\"><i class=\"fh-icon fh-icon--search\" aria-hidden=\"true\"></i></button></div></div><div data-fh-size=\"xl\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-tbl__filters\" data-fh=\"TBL-6.1\" role=\"toolbar\" aria-label=\"Filter records\"><button class=\"fh-tbl__filter\" type=\"button\"><b>Stage</b><span>All stages</span><i class=\"fh-icon fh-icon--chevron-down\" aria-hidden=\"true\"></i></button><button class=\"fh-tbl__filter\" type=\"button\" data-active><b>Owner</b><span>Rascode</span><i class=\"fh-icon fh-icon--chevron-down\" aria-hidden=\"true\"></i></button><button class=\"fh-tbl__filter fh-tbl__filter--search\" type=\"button\" aria-label=\"Search records\"><i class=\"fh-icon fh-icon--search\" aria-hidden=\"true\"></i></button></div></div></div></dd></div>\n  <div><dt>Header row</dt><dd><div class=\"fh-cluster\" style=\"flex-wrap: nowrap; align-items: flex-start\"><div data-fh-size=\"xs\" style=\"flex: 1 1 0; min-inline-size: 0\"><table class=\"fh-tbl__table\" data-fh=\"TBL-6.2\"><thead><tr><th scope=\"col\"><span class=\"fh-tbl__th\"><span>Client</span><span class=\"fh-badge fh-badge--label\" data-fh=\"BDG\" data-fh-slot=\"kind\"><i class=\"fh-icon fh-icon--lock\" aria-hidden=\"true\"></i>Primary</span></span></th><th scope=\"col\"><span class=\"fh-tbl__th\"><span>Stage</span></span></th><th scope=\"col\"><span class=\"fh-tbl__th\"><span>Value</span></span></th></tr></thead></table></div><div data-fh-size=\"sm\" style=\"flex: 1 1 0; min-inline-size: 0\"><table class=\"fh-tbl__table\" data-fh=\"TBL-6.2\"><thead><tr><th scope=\"col\"><span class=\"fh-tbl__th\"><span>Client</span><span class=\"fh-badge fh-badge--label\" data-fh=\"BDG\" data-fh-slot=\"kind\"><i class=\"fh-icon fh-icon--lock\" aria-hidden=\"true\"></i>Primary</span></span></th><th scope=\"col\"><span class=\"fh-tbl__th\"><span>Stage</span></span></th><th scope=\"col\"><span class=\"fh-tbl__th\"><span>Value</span></span></th></tr></thead></table></div><div data-fh-size=\"md\" style=\"flex: 1 1 0; min-inline-size: 0\"><table class=\"fh-tbl__table\" data-fh=\"TBL-6.2\"><thead><tr><th scope=\"col\"><span class=\"fh-tbl__th\"><span>Client</span><span class=\"fh-badge fh-badge--label\" data-fh=\"BDG\" data-fh-slot=\"kind\"><i class=\"fh-icon fh-icon--lock\" aria-hidden=\"true\"></i>Primary</span></span></th><th scope=\"col\"><span class=\"fh-tbl__th\"><span>Stage</span></span></th><th scope=\"col\"><span class=\"fh-tbl__th\"><span>Value</span></span></th></tr></thead></table></div><div data-fh-size=\"lg\" style=\"flex: 1 1 0; min-inline-size: 0\"><table class=\"fh-tbl__table\" data-fh=\"TBL-6.2\"><thead><tr><th scope=\"col\"><span class=\"fh-tbl__th\"><span>Client</span><span class=\"fh-badge fh-badge--label\" data-fh=\"BDG\" data-fh-slot=\"kind\"><i class=\"fh-icon fh-icon--lock\" aria-hidden=\"true\"></i>Primary</span></span></th><th scope=\"col\"><span class=\"fh-tbl__th\"><span>Stage</span></span></th><th scope=\"col\"><span class=\"fh-tbl__th\"><span>Value</span></span></th></tr></thead></table></div><div data-fh-size=\"xl\" style=\"flex: 1 1 0; min-inline-size: 0\"><table class=\"fh-tbl__table\" data-fh=\"TBL-6.2\"><thead><tr><th scope=\"col\"><span class=\"fh-tbl__th\"><span>Client</span><span class=\"fh-badge fh-badge--label\" data-fh=\"BDG\" data-fh-slot=\"kind\"><i class=\"fh-icon fh-icon--lock\" aria-hidden=\"true\"></i>Primary</span></span></th><th scope=\"col\"><span class=\"fh-tbl__th\"><span>Stage</span></span></th><th scope=\"col\"><span class=\"fh-tbl__th\"><span>Value</span></span></th></tr></thead></table></div></div></dd></div>\n  <div><dt>Table row</dt><dd><div class=\"fh-cluster\" style=\"flex-wrap: nowrap; align-items: flex-start\"><div data-fh-size=\"xs\" style=\"flex: 1 1 0; min-inline-size: 0\"><table class=\"fh-tbl__table\" data-fh=\"TBL-6.3\"><tbody><tr aria-selected=\"true\"><td class=\"fh-tbl__check\"><label class=\"fh-tbl__pick\"><input type=\"checkbox\" aria-label=\"Select record\" data-fh=\"FLD\" data-fh-slot=\"input\"></label></td><td>Northwind Studio</td><td><span class=\"fh-badge fh-badge--label\" data-tone=\"amber\" data-fh=\"BDG\" data-fh-slot=\"kind\">Proposal</span></td><td>$12,480</td><td class=\"fh-tbl__end\"><button class=\"fh-tbl__more\" type=\"button\" aria-label=\"More actions\" data-fh=\"BTN\" data-fh-slot=\"actions\"><i class=\"fh-icon fh-icon--ellipsis\" aria-hidden=\"true\"></i></button></td></tr><tr><td class=\"fh-tbl__check\"><label class=\"fh-tbl__pick\"><input type=\"checkbox\" aria-label=\"Select record\" data-fh=\"FLD\" data-fh-slot=\"input\"></label></td><td>Halcyon Health</td><td><span class=\"fh-badge fh-badge--label\" data-tone=\"lime\" data-fh=\"BDG\" data-fh-slot=\"kind\">Won</span></td><td>$8,900</td><td class=\"fh-tbl__end\"><button class=\"fh-tbl__more\" type=\"button\" aria-label=\"More actions\" data-fh=\"BTN\" data-fh-slot=\"actions\"><i class=\"fh-icon fh-icon--ellipsis\" aria-hidden=\"true\"></i></button></td></tr></tbody></table></div><div data-fh-size=\"sm\" style=\"flex: 1 1 0; min-inline-size: 0\"><table class=\"fh-tbl__table\" data-fh=\"TBL-6.3\"><tbody><tr aria-selected=\"true\"><td class=\"fh-tbl__check\"><label class=\"fh-tbl__pick\"><input type=\"checkbox\" aria-label=\"Select record\" data-fh=\"FLD\" data-fh-slot=\"input\"></label></td><td>Northwind Studio</td><td><span class=\"fh-badge fh-badge--label\" data-tone=\"amber\" data-fh=\"BDG\" data-fh-slot=\"kind\">Proposal</span></td><td>$12,480</td><td class=\"fh-tbl__end\"><button class=\"fh-tbl__more\" type=\"button\" aria-label=\"More actions\" data-fh=\"BTN\" data-fh-slot=\"actions\"><i class=\"fh-icon fh-icon--ellipsis\" aria-hidden=\"true\"></i></button></td></tr><tr><td class=\"fh-tbl__check\"><label class=\"fh-tbl__pick\"><input type=\"checkbox\" aria-label=\"Select record\" data-fh=\"FLD\" data-fh-slot=\"input\"></label></td><td>Halcyon Health</td><td><span class=\"fh-badge fh-badge--label\" data-tone=\"lime\" data-fh=\"BDG\" data-fh-slot=\"kind\">Won</span></td><td>$8,900</td><td class=\"fh-tbl__end\"><button class=\"fh-tbl__more\" type=\"button\" aria-label=\"More actions\" data-fh=\"BTN\" data-fh-slot=\"actions\"><i class=\"fh-icon fh-icon--ellipsis\" aria-hidden=\"true\"></i></button></td></tr></tbody></table></div><div data-fh-size=\"md\" style=\"flex: 1 1 0; min-inline-size: 0\"><table class=\"fh-tbl__table\" data-fh=\"TBL-6.3\"><tbody><tr aria-selected=\"true\"><td class=\"fh-tbl__check\"><label class=\"fh-tbl__pick\"><input type=\"checkbox\" aria-label=\"Select record\" data-fh=\"FLD\" data-fh-slot=\"input\"></label></td><td>Northwind Studio</td><td><span class=\"fh-badge fh-badge--label\" data-tone=\"amber\" data-fh=\"BDG\" data-fh-slot=\"kind\">Proposal</span></td><td>$12,480</td><td class=\"fh-tbl__end\"><button class=\"fh-tbl__more\" type=\"button\" aria-label=\"More actions\" data-fh=\"BTN\" data-fh-slot=\"actions\"><i class=\"fh-icon fh-icon--ellipsis\" aria-hidden=\"true\"></i></button></td></tr><tr><td class=\"fh-tbl__check\"><label class=\"fh-tbl__pick\"><input type=\"checkbox\" aria-label=\"Select record\" data-fh=\"FLD\" data-fh-slot=\"input\"></label></td><td>Halcyon Health</td><td><span class=\"fh-badge fh-badge--label\" data-tone=\"lime\" data-fh=\"BDG\" data-fh-slot=\"kind\">Won</span></td><td>$8,900</td><td class=\"fh-tbl__end\"><button class=\"fh-tbl__more\" type=\"button\" aria-label=\"More actions\" data-fh=\"BTN\" data-fh-slot=\"actions\"><i class=\"fh-icon fh-icon--ellipsis\" aria-hidden=\"true\"></i></button></td></tr></tbody></table></div><div data-fh-size=\"lg\" style=\"flex: 1 1 0; min-inline-size: 0\"><table class=\"fh-tbl__table\" data-fh=\"TBL-6.3\"><tbody><tr aria-selected=\"true\"><td class=\"fh-tbl__check\"><label class=\"fh-tbl__pick\"><input type=\"checkbox\" aria-label=\"Select record\" data-fh=\"FLD\" data-fh-slot=\"input\"></label></td><td>Northwind Studio</td><td><span class=\"fh-badge fh-badge--label\" data-tone=\"amber\" data-fh=\"BDG\" data-fh-slot=\"kind\">Proposal</span></td><td>$12,480</td><td class=\"fh-tbl__end\"><button class=\"fh-tbl__more\" type=\"button\" aria-label=\"More actions\" data-fh=\"BTN\" data-fh-slot=\"actions\"><i class=\"fh-icon fh-icon--ellipsis\" aria-hidden=\"true\"></i></button></td></tr><tr><td class=\"fh-tbl__check\"><label class=\"fh-tbl__pick\"><input type=\"checkbox\" aria-label=\"Select record\" data-fh=\"FLD\" data-fh-slot=\"input\"></label></td><td>Halcyon Health</td><td><span class=\"fh-badge fh-badge--label\" data-tone=\"lime\" data-fh=\"BDG\" data-fh-slot=\"kind\">Won</span></td><td>$8,900</td><td class=\"fh-tbl__end\"><button class=\"fh-tbl__more\" type=\"button\" aria-label=\"More actions\" data-fh=\"BTN\" data-fh-slot=\"actions\"><i class=\"fh-icon fh-icon--ellipsis\" aria-hidden=\"true\"></i></button></td></tr></tbody></table></div><div data-fh-size=\"xl\" style=\"flex: 1 1 0; min-inline-size: 0\"><table class=\"fh-tbl__table\" data-fh=\"TBL-6.3\"><tbody><tr aria-selected=\"true\"><td class=\"fh-tbl__check\"><label class=\"fh-tbl__pick\"><input type=\"checkbox\" aria-label=\"Select record\" data-fh=\"FLD\" data-fh-slot=\"input\"></label></td><td>Northwind Studio</td><td><span class=\"fh-badge fh-badge--label\" data-tone=\"amber\" data-fh=\"BDG\" data-fh-slot=\"kind\">Proposal</span></td><td>$12,480</td><td class=\"fh-tbl__end\"><button class=\"fh-tbl__more\" type=\"button\" aria-label=\"More actions\" data-fh=\"BTN\" data-fh-slot=\"actions\"><i class=\"fh-icon fh-icon--ellipsis\" aria-hidden=\"true\"></i></button></td></tr><tr><td class=\"fh-tbl__check\"><label class=\"fh-tbl__pick\"><input type=\"checkbox\" aria-label=\"Select record\" data-fh=\"FLD\" data-fh-slot=\"input\"></label></td><td>Halcyon Health</td><td><span class=\"fh-badge fh-badge--label\" data-tone=\"lime\" data-fh=\"BDG\" data-fh-slot=\"kind\">Won</span></td><td>$8,900</td><td class=\"fh-tbl__end\"><button class=\"fh-tbl__more\" type=\"button\" aria-label=\"More actions\" data-fh=\"BTN\" data-fh-slot=\"actions\"><i class=\"fh-icon fh-icon--ellipsis\" aria-hidden=\"true\"></i></button></td></tr></tbody></table></div></div></dd></div>\n  <div><dt>Footer</dt><dd><div class=\"fh-cluster\" style=\"flex-wrap: nowrap; align-items: flex-start\"><div data-fh-size=\"xs\" style=\"flex: 1 1 0; min-inline-size: 0\"><footer class=\"fh-tbl__foot\" data-fh=\"TBL-6.4\"><span><b>24</b> of 40 records</span><span>Value <b>$184,200</b></span><span><b>2</b> selected</span></footer></div><div data-fh-size=\"sm\" style=\"flex: 1 1 0; min-inline-size: 0\"><footer class=\"fh-tbl__foot\" data-fh=\"TBL-6.4\"><span><b>24</b> of 40 records</span><span>Value <b>$184,200</b></span><span><b>2</b> selected</span></footer></div><div data-fh-size=\"md\" style=\"flex: 1 1 0; min-inline-size: 0\"><footer class=\"fh-tbl__foot\" data-fh=\"TBL-6.4\"><span><b>24</b> of 40 records</span><span>Value <b>$184,200</b></span><span><b>2</b> selected</span></footer></div><div data-fh-size=\"lg\" style=\"flex: 1 1 0; min-inline-size: 0\"><footer class=\"fh-tbl__foot\" data-fh=\"TBL-6.4\"><span><b>24</b> of 40 records</span><span>Value <b>$184,200</b></span><span><b>2</b> selected</span></footer></div><div data-fh-size=\"xl\" style=\"flex: 1 1 0; min-inline-size: 0\"><footer class=\"fh-tbl__foot\" data-fh=\"TBL-6.4\"><span><b>24</b> of 40 records</span><span>Value <b>$184,200</b></span><span><b>2</b> selected</span></footer></div></div></dd></div>\n  <div><dt>Card</dt><dd><div class=\"fh-cluster\" style=\"flex-wrap: nowrap; align-items: flex-start\"><div data-fh-size=\"xs\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-tbl__cards\" data-fh=\"TBL-6.5\"><article class=\"fh-tbl__card\" style=\"--_n: 2\"><label class=\"fh-tbl__pick\"><input type=\"checkbox\" aria-label=\"Select record\" data-fh=\"FLD\" data-fh-slot=\"input\"></label><div class=\"fh-tbl__card-lead\">Northwind Studio</div><dl><div><dt>Stage</dt><dd><span class=\"fh-badge fh-badge--label\" data-tone=\"amber\" data-fh=\"BDG\" data-fh-slot=\"kind\">Proposal</span></dd></div><div><dt>Value</dt><dd>$12,480</dd></div></dl><button class=\"fh-tbl__more\" type=\"button\" aria-label=\"More actions\" data-fh=\"BTN\" data-fh-slot=\"actions\"><i class=\"fh-icon fh-icon--ellipsis\" aria-hidden=\"true\"></i></button></article></div></div><div data-fh-size=\"sm\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-tbl__cards\" data-fh=\"TBL-6.5\"><article class=\"fh-tbl__card\" style=\"--_n: 2\"><label class=\"fh-tbl__pick\"><input type=\"checkbox\" aria-label=\"Select record\" data-fh=\"FLD\" data-fh-slot=\"input\"></label><div class=\"fh-tbl__card-lead\">Northwind Studio</div><dl><div><dt>Stage</dt><dd><span class=\"fh-badge fh-badge--label\" data-tone=\"amber\" data-fh=\"BDG\" data-fh-slot=\"kind\">Proposal</span></dd></div><div><dt>Value</dt><dd>$12,480</dd></div></dl><button class=\"fh-tbl__more\" type=\"button\" aria-label=\"More actions\" data-fh=\"BTN\" data-fh-slot=\"actions\"><i class=\"fh-icon fh-icon--ellipsis\" aria-hidden=\"true\"></i></button></article></div></div><div data-fh-size=\"md\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-tbl__cards\" data-fh=\"TBL-6.5\"><article class=\"fh-tbl__card\" style=\"--_n: 2\"><label class=\"fh-tbl__pick\"><input type=\"checkbox\" aria-label=\"Select record\" data-fh=\"FLD\" data-fh-slot=\"input\"></label><div class=\"fh-tbl__card-lead\">Northwind Studio</div><dl><div><dt>Stage</dt><dd><span class=\"fh-badge fh-badge--label\" data-tone=\"amber\" data-fh=\"BDG\" data-fh-slot=\"kind\">Proposal</span></dd></div><div><dt>Value</dt><dd>$12,480</dd></div></dl><button class=\"fh-tbl__more\" type=\"button\" aria-label=\"More actions\" data-fh=\"BTN\" data-fh-slot=\"actions\"><i class=\"fh-icon fh-icon--ellipsis\" aria-hidden=\"true\"></i></button></article></div></div><div data-fh-size=\"lg\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-tbl__cards\" data-fh=\"TBL-6.5\"><article class=\"fh-tbl__card\" style=\"--_n: 2\"><label class=\"fh-tbl__pick\"><input type=\"checkbox\" aria-label=\"Select record\" data-fh=\"FLD\" data-fh-slot=\"input\"></label><div class=\"fh-tbl__card-lead\">Northwind Studio</div><dl><div><dt>Stage</dt><dd><span class=\"fh-badge fh-badge--label\" data-tone=\"amber\" data-fh=\"BDG\" data-fh-slot=\"kind\">Proposal</span></dd></div><div><dt>Value</dt><dd>$12,480</dd></div></dl><button class=\"fh-tbl__more\" type=\"button\" aria-label=\"More actions\" data-fh=\"BTN\" data-fh-slot=\"actions\"><i class=\"fh-icon fh-icon--ellipsis\" aria-hidden=\"true\"></i></button></article></div></div><div data-fh-size=\"xl\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-tbl__cards\" data-fh=\"TBL-6.5\"><article class=\"fh-tbl__card\" style=\"--_n: 2\"><label class=\"fh-tbl__pick\"><input type=\"checkbox\" aria-label=\"Select record\" data-fh=\"FLD\" data-fh-slot=\"input\"></label><div class=\"fh-tbl__card-lead\">Northwind Studio</div><dl><div><dt>Stage</dt><dd><span class=\"fh-badge fh-badge--label\" data-tone=\"amber\" data-fh=\"BDG\" data-fh-slot=\"kind\">Proposal</span></dd></div><div><dt>Value</dt><dd>$12,480</dd></div></dl><button class=\"fh-tbl__more\" type=\"button\" aria-label=\"More actions\" data-fh=\"BTN\" data-fh-slot=\"actions\"><i class=\"fh-icon fh-icon--ellipsis\" aria-hidden=\"true\"></i></button></article></div></div></div></dd></div>\n  <div><dt>Loading</dt><dd><div class=\"fh-cluster\" style=\"flex-wrap: nowrap; align-items: flex-start\"><div data-fh-size=\"xs\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-tbl__loading\" data-fh=\"TBL-6.6\" role=\"status\" aria-label=\"Loading records\"><div class=\"fh-tbl__skeleton\"><span class=\"fh-skeleton fh-skeleton--block\" data-fh=\"IND\" data-fh-slot=\"body\"></span><span class=\"fh-skeleton\" style=\"--fh-lines: 1\" data-fh=\"IND\" data-fh-slot=\"body\"></span><span class=\"fh-skeleton\" style=\"--fh-lines: 1\" data-fh=\"IND\" data-fh-slot=\"body\"></span></div><div class=\"fh-tbl__skeleton\"><span class=\"fh-skeleton fh-skeleton--block\" data-fh=\"IND\" data-fh-slot=\"body\"></span><span class=\"fh-skeleton\" style=\"--fh-lines: 1\" data-fh=\"IND\" data-fh-slot=\"body\"></span><span class=\"fh-skeleton\" style=\"--fh-lines: 1\" data-fh=\"IND\" data-fh-slot=\"body\"></span></div></div></div><div data-fh-size=\"sm\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-tbl__loading\" data-fh=\"TBL-6.6\" role=\"status\" aria-label=\"Loading records\"><div class=\"fh-tbl__skeleton\"><span class=\"fh-skeleton fh-skeleton--block\" data-fh=\"IND\" data-fh-slot=\"body\"></span><span class=\"fh-skeleton\" style=\"--fh-lines: 1\" data-fh=\"IND\" data-fh-slot=\"body\"></span><span class=\"fh-skeleton\" style=\"--fh-lines: 1\" data-fh=\"IND\" data-fh-slot=\"body\"></span></div><div class=\"fh-tbl__skeleton\"><span class=\"fh-skeleton fh-skeleton--block\" data-fh=\"IND\" data-fh-slot=\"body\"></span><span class=\"fh-skeleton\" style=\"--fh-lines: 1\" data-fh=\"IND\" data-fh-slot=\"body\"></span><span class=\"fh-skeleton\" style=\"--fh-lines: 1\" data-fh=\"IND\" data-fh-slot=\"body\"></span></div></div></div><div data-fh-size=\"md\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-tbl__loading\" data-fh=\"TBL-6.6\" role=\"status\" aria-label=\"Loading records\"><div class=\"fh-tbl__skeleton\"><span class=\"fh-skeleton fh-skeleton--block\" data-fh=\"IND\" data-fh-slot=\"body\"></span><span class=\"fh-skeleton\" style=\"--fh-lines: 1\" data-fh=\"IND\" data-fh-slot=\"body\"></span><span class=\"fh-skeleton\" style=\"--fh-lines: 1\" data-fh=\"IND\" data-fh-slot=\"body\"></span></div><div class=\"fh-tbl__skeleton\"><span class=\"fh-skeleton fh-skeleton--block\" data-fh=\"IND\" data-fh-slot=\"body\"></span><span class=\"fh-skeleton\" style=\"--fh-lines: 1\" data-fh=\"IND\" data-fh-slot=\"body\"></span><span class=\"fh-skeleton\" style=\"--fh-lines: 1\" data-fh=\"IND\" data-fh-slot=\"body\"></span></div></div></div><div data-fh-size=\"lg\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-tbl__loading\" data-fh=\"TBL-6.6\" role=\"status\" aria-label=\"Loading records\"><div class=\"fh-tbl__skeleton\"><span class=\"fh-skeleton fh-skeleton--block\" data-fh=\"IND\" data-fh-slot=\"body\"></span><span class=\"fh-skeleton\" style=\"--fh-lines: 1\" data-fh=\"IND\" data-fh-slot=\"body\"></span><span class=\"fh-skeleton\" style=\"--fh-lines: 1\" data-fh=\"IND\" data-fh-slot=\"body\"></span></div><div class=\"fh-tbl__skeleton\"><span class=\"fh-skeleton fh-skeleton--block\" data-fh=\"IND\" data-fh-slot=\"body\"></span><span class=\"fh-skeleton\" style=\"--fh-lines: 1\" data-fh=\"IND\" data-fh-slot=\"body\"></span><span class=\"fh-skeleton\" style=\"--fh-lines: 1\" data-fh=\"IND\" data-fh-slot=\"body\"></span></div></div></div><div data-fh-size=\"xl\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-tbl__loading\" data-fh=\"TBL-6.6\" role=\"status\" aria-label=\"Loading records\"><div class=\"fh-tbl__skeleton\"><span class=\"fh-skeleton fh-skeleton--block\" data-fh=\"IND\" data-fh-slot=\"body\"></span><span class=\"fh-skeleton\" style=\"--fh-lines: 1\" data-fh=\"IND\" data-fh-slot=\"body\"></span><span class=\"fh-skeleton\" style=\"--fh-lines: 1\" data-fh=\"IND\" data-fh-slot=\"body\"></span></div><div class=\"fh-tbl__skeleton\"><span class=\"fh-skeleton fh-skeleton--block\" data-fh=\"IND\" data-fh-slot=\"body\"></span><span class=\"fh-skeleton\" style=\"--fh-lines: 1\" data-fh=\"IND\" data-fh-slot=\"body\"></span><span class=\"fh-skeleton\" style=\"--fh-lines: 1\" data-fh=\"IND\" data-fh-slot=\"body\"></span></div></div></div></div></dd></div>\n</dl>",
+          "markupFrom": "group",
+          "anchor": "c-table-components",
           "demo": true
         }
       ],
@@ -29138,6 +29196,108 @@
           "markup": "<section class=\"fh-tbl\" data-fh-surface-demo=\"matrix\" data-level=\"matrix\" aria-label=\"Client pipeline, Matrix level\" data-fh=\"TBL-5.12\"></section>",
           "status": "live",
           "tier": "free"
+        },
+        {
+          "id": "TBL-6.1",
+          "group": "TBL-6",
+          "name": "Filter band",
+          "classes": [
+            "fh-cluster",
+            "fh-tbl__filters",
+            "fh-tbl__filter",
+            "fh-icon",
+            "fh-tbl__filter--search"
+          ],
+          "config": {},
+          "markup": "<div class=\"fh-cluster\" style=\"flex-wrap: nowrap; align-items: flex-start\"><div data-fh-size=\"xs\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-tbl__filters\" data-fh=\"TBL-6.1\" role=\"toolbar\" aria-label=\"Filter records\"><button class=\"fh-tbl__filter\" type=\"button\"><b>Stage</b><span>All stages</span><i class=\"fh-icon fh-icon--chevron-down\" aria-hidden=\"true\"></i></button><button class=\"fh-tbl__filter\" type=\"button\" data-active><b>Owner</b><span>Rascode</span><i class=\"fh-icon fh-icon--chevron-down\" aria-hidden=\"true\"></i></button><button class=\"fh-tbl__filter fh-tbl__filter--search\" type=\"button\" aria-label=\"Search records\"><i class=\"fh-icon fh-icon--search\" aria-hidden=\"true\"></i></button></div></div><div data-fh-size=\"sm\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-tbl__filters\" data-fh=\"TBL-6.1\" role=\"toolbar\" aria-label=\"Filter records\"><button class=\"fh-tbl__filter\" type=\"button\"><b>Stage</b><span>All stages</span><i class=\"fh-icon fh-icon--chevron-down\" aria-hidden=\"true\"></i></button><button class=\"fh-tbl__filter\" type=\"button\" data-active><b>Owner</b><span>Rascode</span><i class=\"fh-icon fh-icon--chevron-down\" aria-hidden=\"true\"></i></button><button class=\"fh-tbl__filter fh-tbl__filter--search\" type=\"button\" aria-label=\"Search records\"><i class=\"fh-icon fh-icon--search\" aria-hidden=\"true\"></i></button></div></div><div data-fh-size=\"md\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-tbl__filters\" data-fh=\"TBL-6.1\" role=\"toolbar\" aria-label=\"Filter records\"><button class=\"fh-tbl__filter\" type=\"button\"><b>Stage</b><span>All stages</span><i class=\"fh-icon fh-icon--chevron-down\" aria-hidden=\"true\"></i></button><button class=\"fh-tbl__filter\" type=\"button\" data-active><b>Owner</b><span>Rascode</span><i class=\"fh-icon fh-icon--chevron-down\" aria-hidden=\"true\"></i></button><button class=\"fh-tbl__filter fh-tbl__filter--search\" type=\"button\" aria-label=\"Search records\"><i class=\"fh-icon fh-icon--search\" aria-hidden=\"true\"></i></button></div></div><div data-fh-size=\"lg\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-tbl__filters\" data-fh=\"TBL-6.1\" role=\"toolbar\" aria-label=\"Filter records\"><button class=\"fh-tbl__filter\" type=\"button\"><b>Stage</b><span>All stages</span><i class=\"fh-icon fh-icon--chevron-down\" aria-hidden=\"true\"></i></button><button class=\"fh-tbl__filter\" type=\"button\" data-active><b>Owner</b><span>Rascode</span><i class=\"fh-icon fh-icon--chevron-down\" aria-hidden=\"true\"></i></button><button class=\"fh-tbl__filter fh-tbl__filter--search\" type=\"button\" aria-label=\"Search records\"><i class=\"fh-icon fh-icon--search\" aria-hidden=\"true\"></i></button></div></div><div data-fh-size=\"xl\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-tbl__filters\" data-fh=\"TBL-6.1\" role=\"toolbar\" aria-label=\"Filter records\"><button class=\"fh-tbl__filter\" type=\"button\"><b>Stage</b><span>All stages</span><i class=\"fh-icon fh-icon--chevron-down\" aria-hidden=\"true\"></i></button><button class=\"fh-tbl__filter\" type=\"button\" data-active><b>Owner</b><span>Rascode</span><i class=\"fh-icon fh-icon--chevron-down\" aria-hidden=\"true\"></i></button><button class=\"fh-tbl__filter fh-tbl__filter--search\" type=\"button\" aria-label=\"Search records\"><i class=\"fh-icon fh-icon--search\" aria-hidden=\"true\"></i></button></div></div></div>",
+          "status": "live",
+          "tier": "free"
+        },
+        {
+          "id": "TBL-6.2",
+          "group": "TBL-6",
+          "name": "Header row",
+          "classes": [
+            "fh-cluster",
+            "fh-tbl__table",
+            "fh-tbl__th",
+            "fh-badge",
+            "fh-badge--label",
+            "fh-icon"
+          ],
+          "config": {},
+          "markup": "<div class=\"fh-cluster\" style=\"flex-wrap: nowrap; align-items: flex-start\"><div data-fh-size=\"xs\" style=\"flex: 1 1 0; min-inline-size: 0\"><table class=\"fh-tbl__table\" data-fh=\"TBL-6.2\"><thead><tr><th scope=\"col\"><span class=\"fh-tbl__th\"><span>Client</span><span class=\"fh-badge fh-badge--label\" data-fh=\"BDG\" data-fh-slot=\"kind\"><i class=\"fh-icon fh-icon--lock\" aria-hidden=\"true\"></i>Primary</span></span></th><th scope=\"col\"><span class=\"fh-tbl__th\"><span>Stage</span></span></th><th scope=\"col\"><span class=\"fh-tbl__th\"><span>Value</span></span></th></tr></thead></table></div><div data-fh-size=\"sm\" style=\"flex: 1 1 0; min-inline-size: 0\"><table class=\"fh-tbl__table\" data-fh=\"TBL-6.2\"><thead><tr><th scope=\"col\"><span class=\"fh-tbl__th\"><span>Client</span><span class=\"fh-badge fh-badge--label\" data-fh=\"BDG\" data-fh-slot=\"kind\"><i class=\"fh-icon fh-icon--lock\" aria-hidden=\"true\"></i>Primary</span></span></th><th scope=\"col\"><span class=\"fh-tbl__th\"><span>Stage</span></span></th><th scope=\"col\"><span class=\"fh-tbl__th\"><span>Value</span></span></th></tr></thead></table></div><div data-fh-size=\"md\" style=\"flex: 1 1 0; min-inline-size: 0\"><table class=\"fh-tbl__table\" data-fh=\"TBL-6.2\"><thead><tr><th scope=\"col\"><span class=\"fh-tbl__th\"><span>Client</span><span class=\"fh-badge fh-badge--label\" data-fh=\"BDG\" data-fh-slot=\"kind\"><i class=\"fh-icon fh-icon--lock\" aria-hidden=\"true\"></i>Primary</span></span></th><th scope=\"col\"><span class=\"fh-tbl__th\"><span>Stage</span></span></th><th scope=\"col\"><span class=\"fh-tbl__th\"><span>Value</span></span></th></tr></thead></table></div><div data-fh-size=\"lg\" style=\"flex: 1 1 0; min-inline-size: 0\"><table class=\"fh-tbl__table\" data-fh=\"TBL-6.2\"><thead><tr><th scope=\"col\"><span class=\"fh-tbl__th\"><span>Client</span><span class=\"fh-badge fh-badge--label\" data-fh=\"BDG\" data-fh-slot=\"kind\"><i class=\"fh-icon fh-icon--lock\" aria-hidden=\"true\"></i>Primary</span></span></th><th scope=\"col\"><span class=\"fh-tbl__th\"><span>Stage</span></span></th><th scope=\"col\"><span class=\"fh-tbl__th\"><span>Value</span></span></th></tr></thead></table></div><div data-fh-size=\"xl\" style=\"flex: 1 1 0; min-inline-size: 0\"><table class=\"fh-tbl__table\" data-fh=\"TBL-6.2\"><thead><tr><th scope=\"col\"><span class=\"fh-tbl__th\"><span>Client</span><span class=\"fh-badge fh-badge--label\" data-fh=\"BDG\" data-fh-slot=\"kind\"><i class=\"fh-icon fh-icon--lock\" aria-hidden=\"true\"></i>Primary</span></span></th><th scope=\"col\"><span class=\"fh-tbl__th\"><span>Stage</span></span></th><th scope=\"col\"><span class=\"fh-tbl__th\"><span>Value</span></span></th></tr></thead></table></div></div>",
+          "status": "live",
+          "tier": "free"
+        },
+        {
+          "id": "TBL-6.3",
+          "group": "TBL-6",
+          "name": "Table row",
+          "classes": [
+            "fh-cluster",
+            "fh-tbl__table",
+            "fh-tbl__check",
+            "fh-tbl__pick",
+            "fh-badge",
+            "fh-badge--label",
+            "fh-tbl__end",
+            "fh-tbl__more",
+            "fh-icon"
+          ],
+          "config": {},
+          "markup": "<div class=\"fh-cluster\" style=\"flex-wrap: nowrap; align-items: flex-start\"><div data-fh-size=\"xs\" style=\"flex: 1 1 0; min-inline-size: 0\"><table class=\"fh-tbl__table\" data-fh=\"TBL-6.3\"><tbody><tr aria-selected=\"true\"><td class=\"fh-tbl__check\"><label class=\"fh-tbl__pick\"><input type=\"checkbox\" aria-label=\"Select record\" data-fh=\"FLD\" data-fh-slot=\"input\"></label></td><td>Northwind Studio</td><td><span class=\"fh-badge fh-badge--label\" data-tone=\"amber\" data-fh=\"BDG\" data-fh-slot=\"kind\">Proposal</span></td><td>$12,480</td><td class=\"fh-tbl__end\"><button class=\"fh-tbl__more\" type=\"button\" aria-label=\"More actions\" data-fh=\"BTN\" data-fh-slot=\"actions\"><i class=\"fh-icon fh-icon--ellipsis\" aria-hidden=\"true\"></i></button></td></tr><tr><td class=\"fh-tbl__check\"><label class=\"fh-tbl__pick\"><input type=\"checkbox\" aria-label=\"Select record\" data-fh=\"FLD\" data-fh-slot=\"input\"></label></td><td>Halcyon Health</td><td><span class=\"fh-badge fh-badge--label\" data-tone=\"lime\" data-fh=\"BDG\" data-fh-slot=\"kind\">Won</span></td><td>$8,900</td><td class=\"fh-tbl__end\"><button class=\"fh-tbl__more\" type=\"button\" aria-label=\"More actions\" data-fh=\"BTN\" data-fh-slot=\"actions\"><i class=\"fh-icon fh-icon--ellipsis\" aria-hidden=\"true\"></i></button></td></tr></tbody></table></div><div data-fh-size=\"sm\" style=\"flex: 1 1 0; min-inline-size: 0\"><table class=\"fh-tbl__table\" data-fh=\"TBL-6.3\"><tbody><tr aria-selected=\"true\"><td class=\"fh-tbl__check\"><label class=\"fh-tbl__pick\"><input type=\"checkbox\" aria-label=\"Select record\" data-fh=\"FLD\" data-fh-slot=\"input\"></label></td><td>Northwind Studio</td><td><span class=\"fh-badge fh-badge--label\" data-tone=\"amber\" data-fh=\"BDG\" data-fh-slot=\"kind\">Proposal</span></td><td>$12,480</td><td class=\"fh-tbl__end\"><button class=\"fh-tbl__more\" type=\"button\" aria-label=\"More actions\" data-fh=\"BTN\" data-fh-slot=\"actions\"><i class=\"fh-icon fh-icon--ellipsis\" aria-hidden=\"true\"></i></button></td></tr><tr><td class=\"fh-tbl__check\"><label class=\"fh-tbl__pick\"><input type=\"checkbox\" aria-label=\"Select record\" data-fh=\"FLD\" data-fh-slot=\"input\"></label></td><td>Halcyon Health</td><td><span class=\"fh-badge fh-badge--label\" data-tone=\"lime\" data-fh=\"BDG\" data-fh-slot=\"kind\">Won</span></td><td>$8,900</td><td class=\"fh-tbl__end\"><button class=\"fh-tbl__more\" type=\"button\" aria-label=\"More actions\" data-fh=\"BTN\" data-fh-slot=\"actions\"><i class=\"fh-icon fh-icon--ellipsis\" aria-hidden=\"true\"></i></button></td></tr></tbody></table></div><div data-fh-size=\"md\" style=\"flex: 1 1 0; min-inline-size: 0\"><table class=\"fh-tbl__table\" data-fh=\"TBL-6.3\"><tbody><tr aria-selected=\"true\"><td class=\"fh-tbl__check\"><label class=\"fh-tbl__pick\"><input type=\"checkbox\" aria-label=\"Select record\" data-fh=\"FLD\" data-fh-slot=\"input\"></label></td><td>Northwind Studio</td><td><span class=\"fh-badge fh-badge--label\" data-tone=\"amber\" data-fh=\"BDG\" data-fh-slot=\"kind\">Proposal</span></td><td>$12,480</td><td class=\"fh-tbl__end\"><button class=\"fh-tbl__more\" type=\"button\" aria-label=\"More actions\" data-fh=\"BTN\" data-fh-slot=\"actions\"><i class=\"fh-icon fh-icon--ellipsis\" aria-hidden=\"true\"></i></button></td></tr><tr><td class=\"fh-tbl__check\"><label class=\"fh-tbl__pick\"><input type=\"checkbox\" aria-label=\"Select record\" data-fh=\"FLD\" data-fh-slot=\"input\"></label></td><td>Halcyon Health</td><td><span class=\"fh-badge fh-badge--label\" data-tone=\"lime\" data-fh=\"BDG\" data-fh-slot=\"kind\">Won</span></td><td>$8,900</td><td class=\"fh-tbl__end\"><button class=\"fh-tbl__more\" type=\"button\" aria-label=\"More actions\" data-fh=\"BTN\" data-fh-slot=\"actions\"><i class=\"fh-icon fh-icon--ellipsis\" aria-hidden=\"true\"></i></button></td></tr></tbody></table></div><div data-fh-size=\"lg\" style=\"flex: 1 1 0; min-inline-size: 0\"><table class=\"fh-tbl__table\" data-fh=\"TBL-6.3\"><tbody><tr aria-selected=\"true\"><td class=\"fh-tbl__check\"><label class=\"fh-tbl__pick\"><input type=\"checkbox\" aria-label=\"Select record\" data-fh=\"FLD\" data-fh-slot=\"input\"></label></td><td>Northwind Studio</td><td><span class=\"fh-badge fh-badge--label\" data-tone=\"amber\" data-fh=\"BDG\" data-fh-slot=\"kind\">Proposal</span></td><td>$12,480</td><td class=\"fh-tbl__end\"><button class=\"fh-tbl__more\" type=\"button\" aria-label=\"More actions\" data-fh=\"BTN\" data-fh-slot=\"actions\"><i class=\"fh-icon fh-icon--ellipsis\" aria-hidden=\"true\"></i></button></td></tr><tr><td class=\"fh-tbl__check\"><label class=\"fh-tbl__pick\"><input type=\"checkbox\" aria-label=\"Select record\" data-fh=\"FLD\" data-fh-slot=\"input\"></label></td><td>Halcyon Health</td><td><span class=\"fh-badge fh-badge--label\" data-tone=\"lime\" data-fh=\"BDG\" data-fh-slot=\"kind\">Won</span></td><td>$8,900</td><td class=\"fh-tbl__end\"><button class=\"fh-tbl__more\" type=\"button\" aria-label=\"More actions\" data-fh=\"BTN\" data-fh-slot=\"actions\"><i class=\"fh-icon fh-icon--ellipsis\" aria-hidden=\"true\"></i></button></td></tr></tbody></table></div><div data-fh-size=\"xl\" style=\"flex: 1 1 0; min-inline-size: 0\"><table class=\"fh-tbl__table\" data-fh=\"TBL-6.3\"><tbody><tr aria-selected=\"true\"><td class=\"fh-tbl__check\"><label class=\"fh-tbl__pick\"><input type=\"checkbox\" aria-label=\"Select record\" data-fh=\"FLD\" data-fh-slot=\"input\"></label></td><td>Northwind Studio</td><td><span class=\"fh-badge fh-badge--label\" data-tone=\"amber\" data-fh=\"BDG\" data-fh-slot=\"kind\">Proposal</span></td><td>$12,480</td><td class=\"fh-tbl__end\"><button class=\"fh-tbl__more\" type=\"button\" aria-label=\"More actions\" data-fh=\"BTN\" data-fh-slot=\"actions\"><i class=\"fh-icon fh-icon--ellipsis\" aria-hidden=\"true\"></i></button></td></tr><tr><td class=\"fh-tbl__check\"><label class=\"fh-tbl__pick\"><input type=\"checkbox\" aria-label=\"Select record\" data-fh=\"FLD\" data-fh-slot=\"input\"></label></td><td>Halcyon Health</td><td><span class=\"fh-badge fh-badge--label\" data-tone=\"lime\" data-fh=\"BDG\" data-fh-slot=\"kind\">Won</span></td><td>$8,900</td><td class=\"fh-tbl__end\"><button class=\"fh-tbl__more\" type=\"button\" aria-label=\"More actions\" data-fh=\"BTN\" data-fh-slot=\"actions\"><i class=\"fh-icon fh-icon--ellipsis\" aria-hidden=\"true\"></i></button></td></tr></tbody></table></div></div>",
+          "status": "live",
+          "tier": "free"
+        },
+        {
+          "id": "TBL-6.4",
+          "group": "TBL-6",
+          "name": "Footer",
+          "classes": [
+            "fh-cluster",
+            "fh-tbl__foot"
+          ],
+          "config": {},
+          "markup": "<div class=\"fh-cluster\" style=\"flex-wrap: nowrap; align-items: flex-start\"><div data-fh-size=\"xs\" style=\"flex: 1 1 0; min-inline-size: 0\"><footer class=\"fh-tbl__foot\" data-fh=\"TBL-6.4\"><span><b>24</b> of 40 records</span><span>Value <b>$184,200</b></span><span><b>2</b> selected</span></footer></div><div data-fh-size=\"sm\" style=\"flex: 1 1 0; min-inline-size: 0\"><footer class=\"fh-tbl__foot\" data-fh=\"TBL-6.4\"><span><b>24</b> of 40 records</span><span>Value <b>$184,200</b></span><span><b>2</b> selected</span></footer></div><div data-fh-size=\"md\" style=\"flex: 1 1 0; min-inline-size: 0\"><footer class=\"fh-tbl__foot\" data-fh=\"TBL-6.4\"><span><b>24</b> of 40 records</span><span>Value <b>$184,200</b></span><span><b>2</b> selected</span></footer></div><div data-fh-size=\"lg\" style=\"flex: 1 1 0; min-inline-size: 0\"><footer class=\"fh-tbl__foot\" data-fh=\"TBL-6.4\"><span><b>24</b> of 40 records</span><span>Value <b>$184,200</b></span><span><b>2</b> selected</span></footer></div><div data-fh-size=\"xl\" style=\"flex: 1 1 0; min-inline-size: 0\"><footer class=\"fh-tbl__foot\" data-fh=\"TBL-6.4\"><span><b>24</b> of 40 records</span><span>Value <b>$184,200</b></span><span><b>2</b> selected</span></footer></div></div>",
+          "status": "live",
+          "tier": "free"
+        },
+        {
+          "id": "TBL-6.5",
+          "group": "TBL-6",
+          "name": "Card",
+          "classes": [
+            "fh-cluster",
+            "fh-tbl__cards",
+            "fh-tbl__card",
+            "fh-tbl__pick",
+            "fh-tbl__card-lead",
+            "fh-badge",
+            "fh-badge--label",
+            "fh-tbl__more",
+            "fh-icon"
+          ],
+          "config": {},
+          "markup": "<div class=\"fh-cluster\" style=\"flex-wrap: nowrap; align-items: flex-start\"><div data-fh-size=\"xs\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-tbl__cards\" data-fh=\"TBL-6.5\"><article class=\"fh-tbl__card\" style=\"--_n: 2\"><label class=\"fh-tbl__pick\"><input type=\"checkbox\" aria-label=\"Select record\" data-fh=\"FLD\" data-fh-slot=\"input\"></label><div class=\"fh-tbl__card-lead\">Northwind Studio</div><dl><div><dt>Stage</dt><dd><span class=\"fh-badge fh-badge--label\" data-tone=\"amber\" data-fh=\"BDG\" data-fh-slot=\"kind\">Proposal</span></dd></div><div><dt>Value</dt><dd>$12,480</dd></div></dl><button class=\"fh-tbl__more\" type=\"button\" aria-label=\"More actions\" data-fh=\"BTN\" data-fh-slot=\"actions\"><i class=\"fh-icon fh-icon--ellipsis\" aria-hidden=\"true\"></i></button></article></div></div><div data-fh-size=\"sm\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-tbl__cards\" data-fh=\"TBL-6.5\"><article class=\"fh-tbl__card\" style=\"--_n: 2\"><label class=\"fh-tbl__pick\"><input type=\"checkbox\" aria-label=\"Select record\" data-fh=\"FLD\" data-fh-slot=\"input\"></label><div class=\"fh-tbl__card-lead\">Northwind Studio</div><dl><div><dt>Stage</dt><dd><span class=\"fh-badge fh-badge--label\" data-tone=\"amber\" data-fh=\"BDG\" data-fh-slot=\"kind\">Proposal</span></dd></div><div><dt>Value</dt><dd>$12,480</dd></div></dl><button class=\"fh-tbl__more\" type=\"button\" aria-label=\"More actions\" data-fh=\"BTN\" data-fh-slot=\"actions\"><i class=\"fh-icon fh-icon--ellipsis\" aria-hidden=\"true\"></i></button></article></div></div><div data-fh-size=\"md\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-tbl__cards\" data-fh=\"TBL-6.5\"><article class=\"fh-tbl__card\" style=\"--_n: 2\"><label class=\"fh-tbl__pick\"><input type=\"checkbox\" aria-label=\"Select record\" data-fh=\"FLD\" data-fh-slot=\"input\"></label><div class=\"fh-tbl__card-lead\">Northwind Studio</div><dl><div><dt>Stage</dt><dd><span class=\"fh-badge fh-badge--label\" data-tone=\"amber\" data-fh=\"BDG\" data-fh-slot=\"kind\">Proposal</span></dd></div><div><dt>Value</dt><dd>$12,480</dd></div></dl><button class=\"fh-tbl__more\" type=\"button\" aria-label=\"More actions\" data-fh=\"BTN\" data-fh-slot=\"actions\"><i class=\"fh-icon fh-icon--ellipsis\" aria-hidden=\"true\"></i></button></article></div></div><div data-fh-size=\"lg\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-tbl__cards\" data-fh=\"TBL-6.5\"><article class=\"fh-tbl__card\" style=\"--_n: 2\"><label class=\"fh-tbl__pick\"><input type=\"checkbox\" aria-label=\"Select record\" data-fh=\"FLD\" data-fh-slot=\"input\"></label><div class=\"fh-tbl__card-lead\">Northwind Studio</div><dl><div><dt>Stage</dt><dd><span class=\"fh-badge fh-badge--label\" data-tone=\"amber\" data-fh=\"BDG\" data-fh-slot=\"kind\">Proposal</span></dd></div><div><dt>Value</dt><dd>$12,480</dd></div></dl><button class=\"fh-tbl__more\" type=\"button\" aria-label=\"More actions\" data-fh=\"BTN\" data-fh-slot=\"actions\"><i class=\"fh-icon fh-icon--ellipsis\" aria-hidden=\"true\"></i></button></article></div></div><div data-fh-size=\"xl\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-tbl__cards\" data-fh=\"TBL-6.5\"><article class=\"fh-tbl__card\" style=\"--_n: 2\"><label class=\"fh-tbl__pick\"><input type=\"checkbox\" aria-label=\"Select record\" data-fh=\"FLD\" data-fh-slot=\"input\"></label><div class=\"fh-tbl__card-lead\">Northwind Studio</div><dl><div><dt>Stage</dt><dd><span class=\"fh-badge fh-badge--label\" data-tone=\"amber\" data-fh=\"BDG\" data-fh-slot=\"kind\">Proposal</span></dd></div><div><dt>Value</dt><dd>$12,480</dd></div></dl><button class=\"fh-tbl__more\" type=\"button\" aria-label=\"More actions\" data-fh=\"BTN\" data-fh-slot=\"actions\"><i class=\"fh-icon fh-icon--ellipsis\" aria-hidden=\"true\"></i></button></article></div></div></div>",
+          "status": "live",
+          "tier": "free"
+        },
+        {
+          "id": "TBL-6.6",
+          "group": "TBL-6",
+          "name": "Loading",
+          "classes": [
+            "fh-cluster",
+            "fh-tbl__loading",
+            "fh-tbl__skeleton",
+            "fh-skeleton",
+            "fh-skeleton--block"
+          ],
+          "config": {},
+          "markup": "<div class=\"fh-cluster\" style=\"flex-wrap: nowrap; align-items: flex-start\"><div data-fh-size=\"xs\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-tbl__loading\" data-fh=\"TBL-6.6\" role=\"status\" aria-label=\"Loading records\"><div class=\"fh-tbl__skeleton\"><span class=\"fh-skeleton fh-skeleton--block\" data-fh=\"IND\" data-fh-slot=\"body\"></span><span class=\"fh-skeleton\" style=\"--fh-lines: 1\" data-fh=\"IND\" data-fh-slot=\"body\"></span><span class=\"fh-skeleton\" style=\"--fh-lines: 1\" data-fh=\"IND\" data-fh-slot=\"body\"></span></div><div class=\"fh-tbl__skeleton\"><span class=\"fh-skeleton fh-skeleton--block\" data-fh=\"IND\" data-fh-slot=\"body\"></span><span class=\"fh-skeleton\" style=\"--fh-lines: 1\" data-fh=\"IND\" data-fh-slot=\"body\"></span><span class=\"fh-skeleton\" style=\"--fh-lines: 1\" data-fh=\"IND\" data-fh-slot=\"body\"></span></div></div></div><div data-fh-size=\"sm\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-tbl__loading\" data-fh=\"TBL-6.6\" role=\"status\" aria-label=\"Loading records\"><div class=\"fh-tbl__skeleton\"><span class=\"fh-skeleton fh-skeleton--block\" data-fh=\"IND\" data-fh-slot=\"body\"></span><span class=\"fh-skeleton\" style=\"--fh-lines: 1\" data-fh=\"IND\" data-fh-slot=\"body\"></span><span class=\"fh-skeleton\" style=\"--fh-lines: 1\" data-fh=\"IND\" data-fh-slot=\"body\"></span></div><div class=\"fh-tbl__skeleton\"><span class=\"fh-skeleton fh-skeleton--block\" data-fh=\"IND\" data-fh-slot=\"body\"></span><span class=\"fh-skeleton\" style=\"--fh-lines: 1\" data-fh=\"IND\" data-fh-slot=\"body\"></span><span class=\"fh-skeleton\" style=\"--fh-lines: 1\" data-fh=\"IND\" data-fh-slot=\"body\"></span></div></div></div><div data-fh-size=\"md\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-tbl__loading\" data-fh=\"TBL-6.6\" role=\"status\" aria-label=\"Loading records\"><div class=\"fh-tbl__skeleton\"><span class=\"fh-skeleton fh-skeleton--block\" data-fh=\"IND\" data-fh-slot=\"body\"></span><span class=\"fh-skeleton\" style=\"--fh-lines: 1\" data-fh=\"IND\" data-fh-slot=\"body\"></span><span class=\"fh-skeleton\" style=\"--fh-lines: 1\" data-fh=\"IND\" data-fh-slot=\"body\"></span></div><div class=\"fh-tbl__skeleton\"><span class=\"fh-skeleton fh-skeleton--block\" data-fh=\"IND\" data-fh-slot=\"body\"></span><span class=\"fh-skeleton\" style=\"--fh-lines: 1\" data-fh=\"IND\" data-fh-slot=\"body\"></span><span class=\"fh-skeleton\" style=\"--fh-lines: 1\" data-fh=\"IND\" data-fh-slot=\"body\"></span></div></div></div><div data-fh-size=\"lg\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-tbl__loading\" data-fh=\"TBL-6.6\" role=\"status\" aria-label=\"Loading records\"><div class=\"fh-tbl__skeleton\"><span class=\"fh-skeleton fh-skeleton--block\" data-fh=\"IND\" data-fh-slot=\"body\"></span><span class=\"fh-skeleton\" style=\"--fh-lines: 1\" data-fh=\"IND\" data-fh-slot=\"body\"></span><span class=\"fh-skeleton\" style=\"--fh-lines: 1\" data-fh=\"IND\" data-fh-slot=\"body\"></span></div><div class=\"fh-tbl__skeleton\"><span class=\"fh-skeleton fh-skeleton--block\" data-fh=\"IND\" data-fh-slot=\"body\"></span><span class=\"fh-skeleton\" style=\"--fh-lines: 1\" data-fh=\"IND\" data-fh-slot=\"body\"></span><span class=\"fh-skeleton\" style=\"--fh-lines: 1\" data-fh=\"IND\" data-fh-slot=\"body\"></span></div></div></div><div data-fh-size=\"xl\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-tbl__loading\" data-fh=\"TBL-6.6\" role=\"status\" aria-label=\"Loading records\"><div class=\"fh-tbl__skeleton\"><span class=\"fh-skeleton fh-skeleton--block\" data-fh=\"IND\" data-fh-slot=\"body\"></span><span class=\"fh-skeleton\" style=\"--fh-lines: 1\" data-fh=\"IND\" data-fh-slot=\"body\"></span><span class=\"fh-skeleton\" style=\"--fh-lines: 1\" data-fh=\"IND\" data-fh-slot=\"body\"></span></div><div class=\"fh-tbl__skeleton\"><span class=\"fh-skeleton fh-skeleton--block\" data-fh=\"IND\" data-fh-slot=\"body\"></span><span class=\"fh-skeleton\" style=\"--fh-lines: 1\" data-fh=\"IND\" data-fh-slot=\"body\"></span><span class=\"fh-skeleton\" style=\"--fh-lines: 1\" data-fh=\"IND\" data-fh-slot=\"body\"></span></div></div></div></div>",
+          "status": "live",
+          "tier": "free"
         }
       ],
       "stageClasses": [
@@ -29186,7 +29346,8 @@
           "context": "cell",
           "accepts": [
             "REF",
-            "TBL"
+            "TBL",
+            "IND"
           ],
           "default": "TBL"
         },
@@ -29265,6 +29426,24 @@
           "required": false,
           "fieldType": "short_text",
           "context": "cell"
+        },
+        {
+          "key": "kind",
+          "order": 9,
+          "cardinality": "many",
+          "required": false,
+          "accepts": [
+            "BDG"
+          ]
+        },
+        {
+          "key": "input",
+          "order": 10,
+          "cardinality": "many",
+          "required": false,
+          "accepts": [
+            "FLD"
+          ]
         }
       ],
       "compositions": [
@@ -30386,6 +30565,118 @@
           "child": "VAL-2.2",
           "slot": "value",
           "order": 3,
+          "source": "specimen"
+        },
+        {
+          "parent": "TBL-6.2",
+          "child": "BDG",
+          "slot": "kind",
+          "order": 1,
+          "source": "specimen"
+        },
+        {
+          "parent": "TBL-6.3",
+          "child": "BTN",
+          "slot": "actions",
+          "order": 1,
+          "source": "specimen"
+        },
+        {
+          "parent": "TBL-6.3",
+          "child": "BTN",
+          "slot": "actions",
+          "order": 2,
+          "source": "specimen"
+        },
+        {
+          "parent": "TBL-6.3",
+          "child": "FLD",
+          "slot": "input",
+          "order": 1,
+          "source": "specimen"
+        },
+        {
+          "parent": "TBL-6.3",
+          "child": "FLD",
+          "slot": "input",
+          "order": 2,
+          "source": "specimen"
+        },
+        {
+          "parent": "TBL-6.3",
+          "child": "BDG",
+          "slot": "kind",
+          "order": 1,
+          "source": "specimen"
+        },
+        {
+          "parent": "TBL-6.3",
+          "child": "BDG",
+          "slot": "kind",
+          "order": 2,
+          "source": "specimen"
+        },
+        {
+          "parent": "TBL-6.5",
+          "child": "BTN",
+          "slot": "actions",
+          "order": 1,
+          "source": "specimen"
+        },
+        {
+          "parent": "TBL-6.5",
+          "child": "FLD",
+          "slot": "input",
+          "order": 1,
+          "source": "specimen"
+        },
+        {
+          "parent": "TBL-6.5",
+          "child": "BDG",
+          "slot": "kind",
+          "order": 1,
+          "source": "specimen"
+        },
+        {
+          "parent": "TBL-6.6",
+          "child": "IND",
+          "slot": "body",
+          "order": 1,
+          "source": "specimen"
+        },
+        {
+          "parent": "TBL-6.6",
+          "child": "IND",
+          "slot": "body",
+          "order": 2,
+          "source": "specimen"
+        },
+        {
+          "parent": "TBL-6.6",
+          "child": "IND",
+          "slot": "body",
+          "order": 3,
+          "source": "specimen"
+        },
+        {
+          "parent": "TBL-6.6",
+          "child": "IND",
+          "slot": "body",
+          "order": 4,
+          "source": "specimen"
+        },
+        {
+          "parent": "TBL-6.6",
+          "child": "IND",
+          "slot": "body",
+          "order": 5,
+          "source": "specimen"
+        },
+        {
+          "parent": "TBL-6.6",
+          "child": "IND",
+          "slot": "body",
+          "order": 6,
           "source": "specimen"
         }
       ],
@@ -39301,14 +39592,18 @@
         "fh-button",
         "fh-dt",
         "fh-dt__toolbar",
-        "fh-dt__title",
-        "fh-icon-tile",
+        "fh-head",
+        "fh-cube",
+        "fh-cube--icon",
         "fh-icon",
-        "fh-dt__count",
+        "fh-head__text",
+        "fh-head__title",
+        "fh-badge",
+        "fh-badge--count",
         "fh-dt__spacer",
         "fh-action-rail",
-        "fh-dt__tool",
-        "fh-dt__tool--action",
+        "fh-button--ghost",
+        "fh-button--etched",
         "fh-dt__filters",
         "fh-chip--tone",
         "fh-chip--sm",
@@ -39324,7 +39619,6 @@
         "fh-value__name",
         "fh-cell--status",
         "fh-value--dot",
-        "fh-badge",
         "fh-badge--dot",
         "fh-cell--currency",
         "fh-cell--end",
@@ -39343,8 +39637,7 @@
         "fh-avatar--generated",
         "fh-canvas--center",
         "fh-eyebrow-pill",
-        "fh-badge--live",
-        "fh-button--etched"
+        "fh-badge--live"
       ],
       "markup": "<section class=\"fh-canvas fh-slide fh-slide--title\" data-tone=\"violet\" data-fh=\"SLD-1.1\">\n  <div class=\"fh-canvas__body\">\n    <div class=\"fh-canvas__top\"><span class=\"fh-canvas__mark\" data-fh-slot=\"mark\"><i>_</i>firehorse</span><p class=\"fh-canvas__eyebrow\" data-fh-slot=\"eyebrow\">Talk · 2026</p></div>\n    <div class=\"fh-canvas__main\"><h2 class=\"fh-canvas__title\" data-fh-slot=\"title\">Media, <em>at the size it ships</em></h2><p class=\"fh-canvas__sub\" data-fh-slot=\"sub\">Designing the things you post outside the app.</p></div>\n    <div class=\"fh-canvas__foot\">\n      <div class=\"fh-canvas__ui\" style=\"--fh-canvas-ui-scale: 1.4\">\n        <div class=\"fh-cluster\">\n          <div class=\"fh-avatars\" role=\"group\" aria-label=\"Speakers\" data-fh=\"AVT\" data-fh-slot=\"body\"><span class=\"fh-avatar\" data-face data-fh=\"AVT\"><img src=\"img/avatars/ava.webp\" alt=\"Ava\"></span><span class=\"fh-avatar\" data-face data-fh=\"AVT\"><img src=\"img/avatars/cole.webp\" alt=\"Cole\"></span><span class=\"fh-avatar\" data-face data-fh=\"AVT\"><img src=\"img/avatars/maya.webp\" alt=\"Maya\"></span></div>\n          <span class=\"fh-body-sm fh-muted\">Ava, Cole &amp; Maya · Rascode Studio</span>\n        </div>\n      </div>\n      <span>01 / 10</span>\n    </div>\n  </div>\n</section>",
       "groups": [
@@ -39570,14 +39863,18 @@
             "fh-button",
             "fh-dt",
             "fh-dt__toolbar",
-            "fh-dt__title",
-            "fh-icon-tile",
+            "fh-head",
+            "fh-cube",
+            "fh-cube--icon",
             "fh-icon",
-            "fh-dt__count",
+            "fh-head__text",
+            "fh-head__title",
+            "fh-badge",
+            "fh-badge--count",
             "fh-dt__spacer",
             "fh-action-rail",
-            "fh-dt__tool",
-            "fh-dt__tool--action",
+            "fh-button--ghost",
+            "fh-button--etched",
             "fh-dt__filters",
             "fh-chip",
             "fh-chip--tone",
@@ -39594,7 +39891,6 @@
             "fh-value__name",
             "fh-cell--status",
             "fh-value--dot",
-            "fh-badge",
             "fh-badge--dot",
             "fh-cell--currency",
             "fh-cell--end",
@@ -39610,7 +39906,7 @@
             "fh-canvas__foot"
           ],
           "config": {},
-          "markup": "<section class=\"fh-canvas fh-slide\" data-tone=\"sky\" data-fh=\"SLD-2.5\">\n  <div class=\"fh-canvas__body\">\n    <div class=\"fh-canvas__top\"><p class=\"fh-canvas__eyebrow\" data-fh-slot=\"eyebrow\">Live markup, not a screenshot</p><span class=\"fh-canvas__mark\" data-fh-slot=\"mark\"><i>_</i>firehorse</span></div>\n    <div class=\"fh-canvas__ui fh-canvas__ui--crop\" style=\"--fh-canvas-ui-scale: 1.05\">\n      <figure class=\"fh-window\" data-fh=\"SLD\" data-fh-slot=\"body\">\n        <div class=\"fh-window__bar\">app.example.com/pipeline</div>\n        <header class=\"fh-header\" data-fh=\"NAV\" data-fh-slot=\"body\">\n          <div class=\"fh-header__bar\">\n            <a class=\"fh-header__brand\" href=\"#slide-layouts\" data-fh-slot=\"media\">Northwind</a>\n            <nav class=\"fh-nav\" aria-label=\"App\" data-fh-slot=\"body\"><a class=\"fh-nav__link\" href=\"#slide-layouts\" aria-current=\"page\" data-fh-slot=\"link\">Pipeline</a><a class=\"fh-nav__link\" href=\"#slide-layouts\" data-fh-slot=\"link\">Clients</a><a class=\"fh-nav__link\" href=\"#slide-layouts\" data-fh-slot=\"link\">Invoices</a></nav>\n            <div class=\"fh-header__actions\"><div class=\"fh-avatars\" role=\"group\" aria-label=\"Team\" data-fh=\"AVT\" data-fh-slot=\"actions\"><span class=\"fh-avatar\" data-fh-size=\"sm\" data-face data-fh=\"AVT\"><img src=\"img/avatars/ava.webp\" alt=\"Ava\"></span><span class=\"fh-avatar\" data-fh-size=\"sm\" data-face data-fh=\"AVT\"><img src=\"img/avatars/sam.webp\" alt=\"Sam\"></span><span class=\"fh-avatar\" data-fh-size=\"sm\" data-face data-fh=\"AVT\"><img src=\"img/avatars/mateo.webp\" alt=\"Mateo\"></span></div><a class=\"fh-button\" href=\"#slide-layouts\" data-fh=\"BTN\" data-fh-slot=\"actions\">New deal</a></div>\n          </div>\n        </header>\n        <div class=\"fh-dt\" data-tone=\"sky\" data-view=\"grid\" data-density=\"compact\" aria-label=\"Client pipeline (sample data)\" data-fh=\"DTB-1.1\" data-fh-slot=\"body\">\n          <div class=\"fh-dt__toolbar\">\n            <h3 class=\"fh-dt__title\" data-fh-slot=\"title\"><span class=\"fh-icon-tile\" data-tone=\"sky\" style=\"--fh-icon-tile: 1.75rem\"><i class=\"fh-icon fh-icon--briefcase\" aria-hidden=\"true\"></i></span>Client pipeline</h3>\n            <span class=\"fh-dt__count\" data-fh-slot=\"count\">42 records</span>\n            <span class=\"fh-dt__spacer\"></span>\n            <span class=\"fh-action-rail\" data-fh=\"ACR-1.2\" data-fh-slot=\"actions\"><button class=\"fh-dt__tool\" data-fh-slot=\"actions\" type=\"button\"><i class=\"fh-icon fh-icon--filter\" aria-hidden=\"true\"></i><span>Filter</span></button><button class=\"fh-dt__tool\" type=\"button\" data-active><i class=\"fh-icon fh-icon--arrow-up-down\" aria-hidden=\"true\"></i><span>Sort</span><b>1</b></button></span>\n            <button class=\"fh-dt__tool fh-dt__tool--action\" type=\"button\"><i class=\"fh-icon fh-icon--plus\" aria-hidden=\"true\"></i><span>New record</span></button>\n          </div>\n          <div class=\"fh-dt__filters\"><span class=\"fh-chip fh-chip--tone fh-chip--sm\" data-tone=\"amber\" data-fh=\"CHP\" data-fh-slot=\"chips\">Proposal</span><span class=\"fh-chip fh-chip--tone fh-chip--sm\" data-tone=\"lime\" data-fh=\"CHP\" data-fh-slot=\"chips\">Won</span><span class=\"fh-chip fh-chip--underline fh-chip--sm\" data-fh=\"CHP\" data-fh-slot=\"chips\"><i class=\"fh-icon fh-icon--arrow-up-down\" aria-hidden=\"true\"></i> Sorted by Value ↓</span></div>\n          <div class=\"fh-dt__body\"><div class=\"fh-dt__scroll\"><table class=\"fh-dt__table\" aria-label=\"Client pipeline\">\n            <thead><tr><th scope=\"col\"><span class=\"fh-dt__th\"><i class=\"fh-icon fh-icon--type\" aria-hidden=\"true\"></i><span>Company</span></span></th><th scope=\"col\"><span class=\"fh-dt__th\"><i class=\"fh-icon fh-icon--activity\" aria-hidden=\"true\"></i><span>Stage</span></span></th><th scope=\"col\" aria-sort=\"descending\"><span class=\"fh-dt__th\"><i class=\"fh-icon fh-icon--dollar-sign\" aria-hidden=\"true\"></i><span>Value</span></span></th><th scope=\"col\"><span class=\"fh-dt__th\"><i class=\"fh-icon fh-icon--percent\" aria-hidden=\"true\"></i><span>Probability</span></span></th><th scope=\"col\"><span class=\"fh-dt__th\"><i class=\"fh-icon fh-icon--user\" aria-hidden=\"true\"></i><span>Owner</span></span></th></tr></thead>\n            <tbody>\n                <tr><th scope=\"row\" class=\"fh-cell fh-cell--text\" data-fh=\"REF\" data-fh-slot=\"body\"><span class=\"fh-value fh-value--line\" data-fh=\"VAL-11.5\" data-fh-slot=\"value\"><span class=\"fh-value__name\">Meridian Clinic</span></span></th><td class=\"fh-cell fh-cell--status\" data-fh=\"REF\" data-fh-slot=\"body\"><span class=\"fh-value fh-value--dot\" data-tone=\"amber\" data-fh=\"VAL-1.1\" data-fh-slot=\"value\"><span class=\"fh-badge fh-badge--dot\"></span>Proposal</span></td><td class=\"fh-cell fh-cell--currency fh-cell--end\" data-fh=\"REF\" data-fh-slot=\"body\"><span class=\"fh-value fh-value--amount fh-value--tabular fh-value--mono\" data-fh=\"VAL-4.1\" data-fh-slot=\"value\"><data value=\"39150.00\">$39,150</data></span></td><td class=\"fh-cell fh-cell--percent fh-cell--end\" data-fh=\"REF\" data-fh-slot=\"body\"><span class=\"fh-value fh-value--bar\" data-tone=\"teal\" data-fh=\"VAL-5.2\" data-fh-slot=\"value\"><progress class=\"fh-progress\" value=\"69\" max=\"100\" data-fh=\"IND\">69%</progress><b>69%</b></span></td><td class=\"fh-cell fh-cell--user\" data-fh=\"REF\" data-fh-slot=\"body\"><span class=\"fh-value fh-value--avatar-name\" data-fh=\"VAL-3.3\" data-fh-slot=\"value\"><span class=\"fh-avatar fh-avatar--circle\" data-fh=\"AVT\"><img src=\"img/avatars/ava.webp\" alt></span><span class=\"fh-value__name\">Ava</span></span></td></tr>\n                <tr><th scope=\"row\" class=\"fh-cell fh-cell--text\" data-fh=\"REF\" data-fh-slot=\"body\"><span class=\"fh-value fh-value--line\" data-fh=\"VAL-11.5\" data-fh-slot=\"value\"><span class=\"fh-value__name\">Brennan Landscapes</span></span></th><td class=\"fh-cell fh-cell--status\" data-fh=\"REF\" data-fh-slot=\"body\"><span class=\"fh-value fh-value--dot\" data-tone=\"lime\" data-fh=\"VAL-1.1\" data-fh-slot=\"value\"><span class=\"fh-badge fh-badge--dot\"></span>Won</span></td><td class=\"fh-cell fh-cell--currency fh-cell--end\" data-fh=\"REF\" data-fh-slot=\"body\"><span class=\"fh-value fh-value--amount fh-value--tabular fh-value--mono\" data-fh=\"VAL-4.1\" data-fh-slot=\"value\"><data value=\"34800.00\">$34,800</data></span></td><td class=\"fh-cell fh-cell--percent fh-cell--end\" data-fh=\"REF\" data-fh-slot=\"body\"><span class=\"fh-value fh-value--bar\" data-tone=\"teal\" data-fh=\"VAL-5.2\" data-fh-slot=\"value\"><progress class=\"fh-progress\" value=\"100\" max=\"100\" data-fh=\"IND\">100%</progress><b>100%</b></span></td><td class=\"fh-cell fh-cell--user\" data-fh=\"REF\" data-fh-slot=\"body\"><span class=\"fh-value fh-value--avatar-name\" data-fh=\"VAL-3.3\" data-fh-slot=\"value\"><span class=\"fh-avatar fh-avatar--circle\" data-fh=\"AVT\"><img src=\"img/avatars/sam.webp\" alt></span><span class=\"fh-value__name\">Sam</span></span></td></tr>\n                <tr><th scope=\"row\" class=\"fh-cell fh-cell--text\" data-fh=\"REF\" data-fh-slot=\"body\"><span class=\"fh-value fh-value--line\" data-fh=\"VAL-11.5\" data-fh-slot=\"value\"><span class=\"fh-value__name\">Nimbus Air</span></span></th><td class=\"fh-cell fh-cell--status\" data-fh=\"REF\" data-fh-slot=\"body\"><span class=\"fh-value fh-value--dot\" data-tone=\"amber\" data-fh=\"VAL-1.1\" data-fh-slot=\"value\"><span class=\"fh-badge fh-badge--dot\"></span>Proposal</span></td><td class=\"fh-cell fh-cell--currency fh-cell--end\" data-fh=\"REF\" data-fh-slot=\"body\"><span class=\"fh-value fh-value--amount fh-value--tabular fh-value--mono\" data-fh=\"VAL-4.1\" data-fh-slot=\"value\"><data value=\"34450.00\">$34,450</data></span></td><td class=\"fh-cell fh-cell--percent fh-cell--end\" data-fh=\"REF\" data-fh-slot=\"body\"><span class=\"fh-value fh-value--bar\" data-tone=\"teal\" data-fh=\"VAL-5.2\" data-fh-slot=\"value\"><progress class=\"fh-progress\" value=\"70\" max=\"100\" data-fh=\"IND\">70%</progress><b>70%</b></span></td><td class=\"fh-cell fh-cell--user\" data-fh=\"REF\" data-fh-slot=\"body\"><span class=\"fh-value fh-value--avatar-name\" data-fh=\"VAL-3.3\" data-fh-slot=\"value\"><span class=\"fh-avatar fh-avatar--circle\" data-fh=\"AVT\"><img src=\"img/avatars/mateo.webp\" alt></span><span class=\"fh-value__name\">Mateo</span></span></td></tr>\n                <tr><th scope=\"row\" class=\"fh-cell fh-cell--text\" data-fh=\"REF\" data-fh-slot=\"body\"><span class=\"fh-value fh-value--line\" data-fh=\"VAL-11.5\" data-fh-slot=\"value\"><span class=\"fh-value__name\">Halcyon Dental</span></span></th><td class=\"fh-cell fh-cell--status\" data-fh=\"REF\" data-fh-slot=\"body\"><span class=\"fh-value fh-value--dot\" data-tone=\"sky\" data-fh=\"VAL-1.1\" data-fh-slot=\"value\"><span class=\"fh-badge fh-badge--dot\"></span>Qualified</span></td><td class=\"fh-cell fh-cell--currency fh-cell--end\" data-fh=\"REF\" data-fh-slot=\"body\"><span class=\"fh-value fh-value--amount fh-value--tabular fh-value--mono\" data-fh=\"VAL-4.1\" data-fh-slot=\"value\"><data value=\"31200.00\">$31,200</data></span></td><td class=\"fh-cell fh-cell--percent fh-cell--end\" data-fh=\"REF\" data-fh-slot=\"body\"><span class=\"fh-value fh-value--bar\" data-tone=\"teal\" data-fh=\"VAL-5.2\" data-fh-slot=\"value\"><progress class=\"fh-progress\" value=\"45\" max=\"100\" data-fh=\"IND\">45%</progress><b>45%</b></span></td><td class=\"fh-cell fh-cell--user\" data-fh=\"REF\" data-fh-slot=\"body\"><span class=\"fh-value fh-value--avatar-name\" data-fh=\"VAL-3.3\" data-fh-slot=\"value\"><span class=\"fh-avatar fh-avatar--circle\" data-fh=\"AVT\"><img src=\"img/avatars/isla.webp\" alt></span><span class=\"fh-value__name\">Isla</span></span></td></tr>\n                <tr><th scope=\"row\" class=\"fh-cell fh-cell--text\" data-fh=\"REF\" data-fh-slot=\"body\"><span class=\"fh-value fh-value--line\" data-fh=\"VAL-11.5\" data-fh-slot=\"value\"><span class=\"fh-value__name\">Oak &amp; Ember</span></span></th><td class=\"fh-cell fh-cell--status\" data-fh=\"REF\" data-fh-slot=\"body\"><span class=\"fh-value fh-value--dot\" data-tone=\"rose\" data-fh=\"VAL-1.1\" data-fh-slot=\"value\"><span class=\"fh-badge fh-badge--dot\"></span>Lost</span></td><td class=\"fh-cell fh-cell--currency fh-cell--end\" data-fh=\"REF\" data-fh-slot=\"body\"><span class=\"fh-value fh-value--amount fh-value--tabular fh-value--mono\" data-fh=\"VAL-4.1\" data-fh-slot=\"value\"><data value=\"28000.00\">$28,000</data></span></td><td class=\"fh-cell fh-cell--percent fh-cell--end\" data-fh=\"REF\" data-fh-slot=\"body\"><span class=\"fh-value fh-value--bar\" data-tone=\"teal\" data-fh=\"VAL-5.2\" data-fh-slot=\"value\"><progress class=\"fh-progress\" value=\"0\" max=\"100\" data-fh=\"IND\">0%</progress><b>0%</b></span></td><td class=\"fh-cell fh-cell--user\" data-fh=\"REF\" data-fh-slot=\"body\"><span class=\"fh-value fh-value--avatar-name\" data-fh=\"VAL-3.3\" data-fh-slot=\"value\"><span class=\"fh-avatar fh-avatar--circle\" data-fh=\"AVT\"><img src=\"img/avatars/ruth.webp\" alt></span><span class=\"fh-value__name\">Ruth</span></span></td></tr>\n            </tbody>\n          </table></div></div>\n        </div>\n      </figure>\n    </div>\n    <div class=\"fh-canvas__foot\"><span>Media, at the size it ships</span><span>08 / 10</span></div>\n  </div>\n</section>",
+          "markup": "<section class=\"fh-canvas fh-slide\" data-tone=\"sky\" data-fh=\"SLD-2.5\">\n  <div class=\"fh-canvas__body\">\n    <div class=\"fh-canvas__top\"><p class=\"fh-canvas__eyebrow\" data-fh-slot=\"eyebrow\">Live markup, not a screenshot</p><span class=\"fh-canvas__mark\" data-fh-slot=\"mark\"><i>_</i>firehorse</span></div>\n    <div class=\"fh-canvas__ui fh-canvas__ui--crop\" style=\"--fh-canvas-ui-scale: 1.05\">\n      <figure class=\"fh-window\" data-fh=\"SLD\" data-fh-slot=\"body\">\n        <div class=\"fh-window__bar\">app.example.com/pipeline</div>\n        <header class=\"fh-header\" data-fh=\"NAV\" data-fh-slot=\"body\">\n          <div class=\"fh-header__bar\">\n            <a class=\"fh-header__brand\" href=\"#slide-layouts\" data-fh-slot=\"media\">Northwind</a>\n            <nav class=\"fh-nav\" aria-label=\"App\" data-fh-slot=\"body\"><a class=\"fh-nav__link\" href=\"#slide-layouts\" aria-current=\"page\" data-fh-slot=\"link\">Pipeline</a><a class=\"fh-nav__link\" href=\"#slide-layouts\" data-fh-slot=\"link\">Clients</a><a class=\"fh-nav__link\" href=\"#slide-layouts\" data-fh-slot=\"link\">Invoices</a></nav>\n            <div class=\"fh-header__actions\"><div class=\"fh-avatars\" role=\"group\" aria-label=\"Team\" data-fh=\"AVT\" data-fh-slot=\"actions\"><span class=\"fh-avatar\" data-fh-size=\"sm\" data-face data-fh=\"AVT\"><img src=\"img/avatars/ava.webp\" alt=\"Ava\"></span><span class=\"fh-avatar\" data-fh-size=\"sm\" data-face data-fh=\"AVT\"><img src=\"img/avatars/sam.webp\" alt=\"Sam\"></span><span class=\"fh-avatar\" data-fh-size=\"sm\" data-face data-fh=\"AVT\"><img src=\"img/avatars/mateo.webp\" alt=\"Mateo\"></span></div><a class=\"fh-button\" href=\"#slide-layouts\" data-fh=\"BTN\" data-fh-slot=\"actions\">New deal</a></div>\n          </div>\n        </header>\n        <div class=\"fh-dt\" data-tone=\"sky\" data-view=\"grid\" data-density=\"compact\" aria-label=\"Client pipeline (sample data)\" data-fh=\"DTB-1.1\" data-fh-slot=\"body\">\n          <div class=\"fh-dt__toolbar\">\n            <header class=\"fh-head\" data-fh=\"HGR-2.2\" data-fh-slot=\"head\"><span class=\"fh-cube fh-cube--icon\" data-tone=\"sky\" data-fh=\"CUB\" data-fh-slot=\"mark\"><i class=\"fh-icon fh-icon--briefcase\" aria-hidden=\"true\"></i></span><div class=\"fh-head__text\"><h3 class=\"fh-head__title\" data-fh-slot=\"title\">Client pipeline<span class=\"fh-badge fh-badge--count\" data-fh=\"BDG\" data-fh-slot=\"count\">42</span></h3></div></header>\n            <span class=\"fh-dt__spacer\"></span>\n            <span class=\"fh-action-rail\" data-fh=\"ACR-1.2\" data-fh-slot=\"actions\"><button class=\"fh-button fh-button--ghost\" data-fh=\"BTN\" data-fh-slot=\"actions\" type=\"button\"><i class=\"fh-icon fh-icon--filter\" aria-hidden=\"true\"></i>Filter</button><button class=\"fh-button fh-button--ghost\" data-fh=\"BTN\" data-fh-slot=\"actions\" type=\"button\" aria-pressed=\"true\"><i class=\"fh-icon fh-icon--arrow-up-down\" aria-hidden=\"true\"></i>Sort<span class=\"fh-badge fh-badge--count\" data-fh=\"BDG\">1</span></button></span>\n            <button class=\"fh-button fh-button--etched\" data-fh=\"BTN\" data-fh-slot=\"actions\" type=\"button\"><i class=\"fh-icon fh-icon--plus\" aria-hidden=\"true\"></i>New record</button>\n          </div>\n          <div class=\"fh-dt__filters\"><span class=\"fh-chip fh-chip--tone fh-chip--sm\" data-tone=\"amber\" data-fh=\"CHP\" data-fh-slot=\"chips\">Proposal</span><span class=\"fh-chip fh-chip--tone fh-chip--sm\" data-tone=\"lime\" data-fh=\"CHP\" data-fh-slot=\"chips\">Won</span><span class=\"fh-chip fh-chip--underline fh-chip--sm\" data-fh=\"CHP\" data-fh-slot=\"chips\"><i class=\"fh-icon fh-icon--arrow-up-down\" aria-hidden=\"true\"></i> Sorted by Value ↓</span></div>\n          <div class=\"fh-dt__body\"><div class=\"fh-dt__scroll\"><table class=\"fh-dt__table\" aria-label=\"Client pipeline\">\n            <thead><tr><th scope=\"col\"><span class=\"fh-dt__th\"><i class=\"fh-icon fh-icon--type\" aria-hidden=\"true\"></i><span>Company</span></span></th><th scope=\"col\"><span class=\"fh-dt__th\"><i class=\"fh-icon fh-icon--activity\" aria-hidden=\"true\"></i><span>Stage</span></span></th><th scope=\"col\" aria-sort=\"descending\"><span class=\"fh-dt__th\"><i class=\"fh-icon fh-icon--dollar-sign\" aria-hidden=\"true\"></i><span>Value</span></span></th><th scope=\"col\"><span class=\"fh-dt__th\"><i class=\"fh-icon fh-icon--percent\" aria-hidden=\"true\"></i><span>Probability</span></span></th><th scope=\"col\"><span class=\"fh-dt__th\"><i class=\"fh-icon fh-icon--user\" aria-hidden=\"true\"></i><span>Owner</span></span></th></tr></thead>\n            <tbody>\n                <tr><th scope=\"row\" class=\"fh-cell fh-cell--text\" data-fh=\"REF\" data-fh-slot=\"body\"><span class=\"fh-value fh-value--line\" data-fh=\"VAL-11.5\" data-fh-slot=\"value\"><span class=\"fh-value__name\">Meridian Clinic</span></span></th><td class=\"fh-cell fh-cell--status\" data-fh=\"REF\" data-fh-slot=\"body\"><span class=\"fh-value fh-value--dot\" data-tone=\"amber\" data-fh=\"VAL-1.1\" data-fh-slot=\"value\"><span class=\"fh-badge fh-badge--dot\"></span>Proposal</span></td><td class=\"fh-cell fh-cell--currency fh-cell--end\" data-fh=\"REF\" data-fh-slot=\"body\"><span class=\"fh-value fh-value--amount fh-value--tabular fh-value--mono\" data-fh=\"VAL-4.1\" data-fh-slot=\"value\"><data value=\"39150.00\">$39,150</data></span></td><td class=\"fh-cell fh-cell--percent fh-cell--end\" data-fh=\"REF\" data-fh-slot=\"body\"><span class=\"fh-value fh-value--bar\" data-tone=\"teal\" data-fh=\"VAL-5.2\" data-fh-slot=\"value\"><progress class=\"fh-progress\" value=\"69\" max=\"100\" data-fh=\"IND\">69%</progress><b>69%</b></span></td><td class=\"fh-cell fh-cell--user\" data-fh=\"REF\" data-fh-slot=\"body\"><span class=\"fh-value fh-value--avatar-name\" data-fh=\"VAL-3.3\" data-fh-slot=\"value\"><span class=\"fh-avatar fh-avatar--circle\" data-fh=\"AVT\"><img src=\"img/avatars/ava.webp\" alt></span><span class=\"fh-value__name\">Ava</span></span></td></tr>\n                <tr><th scope=\"row\" class=\"fh-cell fh-cell--text\" data-fh=\"REF\" data-fh-slot=\"body\"><span class=\"fh-value fh-value--line\" data-fh=\"VAL-11.5\" data-fh-slot=\"value\"><span class=\"fh-value__name\">Brennan Landscapes</span></span></th><td class=\"fh-cell fh-cell--status\" data-fh=\"REF\" data-fh-slot=\"body\"><span class=\"fh-value fh-value--dot\" data-tone=\"lime\" data-fh=\"VAL-1.1\" data-fh-slot=\"value\"><span class=\"fh-badge fh-badge--dot\"></span>Won</span></td><td class=\"fh-cell fh-cell--currency fh-cell--end\" data-fh=\"REF\" data-fh-slot=\"body\"><span class=\"fh-value fh-value--amount fh-value--tabular fh-value--mono\" data-fh=\"VAL-4.1\" data-fh-slot=\"value\"><data value=\"34800.00\">$34,800</data></span></td><td class=\"fh-cell fh-cell--percent fh-cell--end\" data-fh=\"REF\" data-fh-slot=\"body\"><span class=\"fh-value fh-value--bar\" data-tone=\"teal\" data-fh=\"VAL-5.2\" data-fh-slot=\"value\"><progress class=\"fh-progress\" value=\"100\" max=\"100\" data-fh=\"IND\">100%</progress><b>100%</b></span></td><td class=\"fh-cell fh-cell--user\" data-fh=\"REF\" data-fh-slot=\"body\"><span class=\"fh-value fh-value--avatar-name\" data-fh=\"VAL-3.3\" data-fh-slot=\"value\"><span class=\"fh-avatar fh-avatar--circle\" data-fh=\"AVT\"><img src=\"img/avatars/sam.webp\" alt></span><span class=\"fh-value__name\">Sam</span></span></td></tr>\n                <tr><th scope=\"row\" class=\"fh-cell fh-cell--text\" data-fh=\"REF\" data-fh-slot=\"body\"><span class=\"fh-value fh-value--line\" data-fh=\"VAL-11.5\" data-fh-slot=\"value\"><span class=\"fh-value__name\">Nimbus Air</span></span></th><td class=\"fh-cell fh-cell--status\" data-fh=\"REF\" data-fh-slot=\"body\"><span class=\"fh-value fh-value--dot\" data-tone=\"amber\" data-fh=\"VAL-1.1\" data-fh-slot=\"value\"><span class=\"fh-badge fh-badge--dot\"></span>Proposal</span></td><td class=\"fh-cell fh-cell--currency fh-cell--end\" data-fh=\"REF\" data-fh-slot=\"body\"><span class=\"fh-value fh-value--amount fh-value--tabular fh-value--mono\" data-fh=\"VAL-4.1\" data-fh-slot=\"value\"><data value=\"34450.00\">$34,450</data></span></td><td class=\"fh-cell fh-cell--percent fh-cell--end\" data-fh=\"REF\" data-fh-slot=\"body\"><span class=\"fh-value fh-value--bar\" data-tone=\"teal\" data-fh=\"VAL-5.2\" data-fh-slot=\"value\"><progress class=\"fh-progress\" value=\"70\" max=\"100\" data-fh=\"IND\">70%</progress><b>70%</b></span></td><td class=\"fh-cell fh-cell--user\" data-fh=\"REF\" data-fh-slot=\"body\"><span class=\"fh-value fh-value--avatar-name\" data-fh=\"VAL-3.3\" data-fh-slot=\"value\"><span class=\"fh-avatar fh-avatar--circle\" data-fh=\"AVT\"><img src=\"img/avatars/mateo.webp\" alt></span><span class=\"fh-value__name\">Mateo</span></span></td></tr>\n                <tr><th scope=\"row\" class=\"fh-cell fh-cell--text\" data-fh=\"REF\" data-fh-slot=\"body\"><span class=\"fh-value fh-value--line\" data-fh=\"VAL-11.5\" data-fh-slot=\"value\"><span class=\"fh-value__name\">Halcyon Dental</span></span></th><td class=\"fh-cell fh-cell--status\" data-fh=\"REF\" data-fh-slot=\"body\"><span class=\"fh-value fh-value--dot\" data-tone=\"sky\" data-fh=\"VAL-1.1\" data-fh-slot=\"value\"><span class=\"fh-badge fh-badge--dot\"></span>Qualified</span></td><td class=\"fh-cell fh-cell--currency fh-cell--end\" data-fh=\"REF\" data-fh-slot=\"body\"><span class=\"fh-value fh-value--amount fh-value--tabular fh-value--mono\" data-fh=\"VAL-4.1\" data-fh-slot=\"value\"><data value=\"31200.00\">$31,200</data></span></td><td class=\"fh-cell fh-cell--percent fh-cell--end\" data-fh=\"REF\" data-fh-slot=\"body\"><span class=\"fh-value fh-value--bar\" data-tone=\"teal\" data-fh=\"VAL-5.2\" data-fh-slot=\"value\"><progress class=\"fh-progress\" value=\"45\" max=\"100\" data-fh=\"IND\">45%</progress><b>45%</b></span></td><td class=\"fh-cell fh-cell--user\" data-fh=\"REF\" data-fh-slot=\"body\"><span class=\"fh-value fh-value--avatar-name\" data-fh=\"VAL-3.3\" data-fh-slot=\"value\"><span class=\"fh-avatar fh-avatar--circle\" data-fh=\"AVT\"><img src=\"img/avatars/isla.webp\" alt></span><span class=\"fh-value__name\">Isla</span></span></td></tr>\n                <tr><th scope=\"row\" class=\"fh-cell fh-cell--text\" data-fh=\"REF\" data-fh-slot=\"body\"><span class=\"fh-value fh-value--line\" data-fh=\"VAL-11.5\" data-fh-slot=\"value\"><span class=\"fh-value__name\">Oak &amp; Ember</span></span></th><td class=\"fh-cell fh-cell--status\" data-fh=\"REF\" data-fh-slot=\"body\"><span class=\"fh-value fh-value--dot\" data-tone=\"rose\" data-fh=\"VAL-1.1\" data-fh-slot=\"value\"><span class=\"fh-badge fh-badge--dot\"></span>Lost</span></td><td class=\"fh-cell fh-cell--currency fh-cell--end\" data-fh=\"REF\" data-fh-slot=\"body\"><span class=\"fh-value fh-value--amount fh-value--tabular fh-value--mono\" data-fh=\"VAL-4.1\" data-fh-slot=\"value\"><data value=\"28000.00\">$28,000</data></span></td><td class=\"fh-cell fh-cell--percent fh-cell--end\" data-fh=\"REF\" data-fh-slot=\"body\"><span class=\"fh-value fh-value--bar\" data-tone=\"teal\" data-fh=\"VAL-5.2\" data-fh-slot=\"value\"><progress class=\"fh-progress\" value=\"0\" max=\"100\" data-fh=\"IND\">0%</progress><b>0%</b></span></td><td class=\"fh-cell fh-cell--user\" data-fh=\"REF\" data-fh-slot=\"body\"><span class=\"fh-value fh-value--avatar-name\" data-fh=\"VAL-3.3\" data-fh-slot=\"value\"><span class=\"fh-avatar fh-avatar--circle\" data-fh=\"AVT\"><img src=\"img/avatars/ruth.webp\" alt></span><span class=\"fh-value__name\">Ruth</span></span></td></tr>\n            </tbody>\n          </table></div></div>\n        </div>\n      </figure>\n    </div>\n    <div class=\"fh-canvas__foot\"><span>Media, at the size it ships</span><span>08 / 10</span></div>\n  </div>\n</section>",
           "status": "hold",
           "tier": "free"
         },
@@ -39718,14 +40014,18 @@
         "fh-button",
         "fh-dt",
         "fh-dt__toolbar",
-        "fh-dt__title",
-        "fh-icon-tile",
+        "fh-head",
+        "fh-cube",
+        "fh-cube--icon",
         "fh-icon",
-        "fh-dt__count",
+        "fh-head__text",
+        "fh-head__title",
+        "fh-badge",
+        "fh-badge--count",
         "fh-dt__spacer",
         "fh-action-rail",
-        "fh-dt__tool",
-        "fh-dt__tool--action",
+        "fh-button--ghost",
+        "fh-button--etched",
         "fh-dt__filters",
         "fh-chip--tone",
         "fh-chip--sm",
@@ -39741,7 +40041,6 @@
         "fh-value__name",
         "fh-cell--status",
         "fh-value--dot",
-        "fh-badge",
         "fh-badge--dot",
         "fh-cell--currency",
         "fh-cell--end",
@@ -39760,8 +40059,7 @@
         "fh-avatar--generated",
         "fh-canvas--center",
         "fh-eyebrow-pill",
-        "fh-badge--live",
-        "fh-button--etched"
+        "fh-badge--live"
       ],
       "layer": "composite",
       "transparent": false,
@@ -42564,7 +42862,6 @@
     "fh-image-field": "IMF",
     "fh-tags": "TAG",
     "fh-dt": "DTB",
-    "fh-tbl": "TBL",
     "fh-metric": "MET",
     "fh-thumb": "MED",
     "fh-record": "REC",
