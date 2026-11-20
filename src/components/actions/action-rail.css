@@ -73,14 +73,14 @@
     background-color: var(--fh-color-surface-raised);
     box-shadow: var(--fh-shadow-overlay);
 
-    /* The lead: what the actions act on ("3 selected"), in the control's text, no separator after it. */
-    & > :is(b, strong, .fh-action-rail__lead) {
+    /* The lead: what the actions act on ("3 selected", or a count Badge), in the control's text, no separator after it. */
+    & > :is(b, strong, .fh-badge, .fh-action-rail__lead) {
       margin-inline-end: var(--_gap);
       font-size: var(--fh-size-control-text);
       font-weight: var(--fh-weight-medium);
       white-space: nowrap;
     }
-    & > :is(b, strong, .fh-action-rail__lead) + *::after { content: none; }
+    & > :is(b, strong, .fh-badge, .fh-action-rail__lead) + *::after { content: none; }
   }
 
   @media (forced-colors: active) {
