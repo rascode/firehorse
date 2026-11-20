@@ -2639,6 +2639,18 @@
     {
       "path": "/layouts/",
       "status": "live"
+    },
+    {
+      "path": "/home/v3/",
+      "status": "live"
+    },
+    {
+      "path": "/licensing/",
+      "status": "live"
+    },
+    {
+      "path": "/legal/",
+      "status": "live"
     }
   ]
 }
