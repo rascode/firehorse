@@ -594,3 +594,35 @@ a.sx-tile:hover .sx-go{color:var(--lv-ink);border-color:var(--lv)}
 /* Blueprint backgrounds become the cards' dot matrix: same dot, spacing and weight (Rascode, 2026-11-20) */
 .lv .sx-bp{background-color:var(--fh-color-canvas);background-image:radial-gradient(color-mix(in oklab,var(--fh-color-text) 5%,transparent) 1px,transparent 1.4px);background-size:14px 14px;background-position:0 0}
 .fam-fact__v > .fam-g--ticks{gap:2px;overflow:hidden}.fam-g--ticks > i{margin:0;inline-size:2px}
+
+/* ── Variant pages (wave 4) ─────────────────────────────────────────────────────────────────────────────── */
+.vp-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border:1px dashed var(--fh-color-etch);border-radius:16px;overflow:hidden;background:var(--fh-color-surface)}
+.vp-row--tones{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.vp-cell{display:flex;flex-direction:column;border-left:1px dashed var(--fh-color-etch-soft);margin-left:-1px}
+.vp-cell-stage{display:grid;place-items:center;min-block-size:140px;padding:20px 12px;background-image:radial-gradient(color-mix(in oklab,var(--fh-color-text) 5%,transparent) 1px,transparent 1.4px);background-size:14px 14px;background-color:var(--fh-color-canvas);overflow:hidden}
+.vp-cell-stage > *{max-inline-size:100%}
+.vp-cell-h{display:flex;flex-direction:column;gap:3px;padding:12px 14px;border-top:1px dashed var(--fh-color-etch-soft)}
+.vp-cell-h b{font-size:14px;font-weight:600;color:var(--fh-color-text-strong)}
+.vp-cell-h code{font-family:var(--fh-font-mono);font-size:11px;color:var(--fh-color-text-muted)}
+.vc--link{text-decoration:none;color:inherit}
+.vc--link:hover{border-color:var(--fh-color-text-subtle)}
+.vc--here{border-color:var(--lv)}
+.vc--link .vc-k small{margin-inline-start:auto;font-size:9.5px;color:var(--lv-ink)}
+.sx-p code{font-family:var(--fh-font-mono);font-size:.9em;color:var(--fh-color-text-strong)}
+@media (max-width: 1180px) { .vp-row{grid-template-columns:repeat(3,minmax(0,1fr))} }
+@media (max-width: 720px) { .vp-row{grid-template-columns:repeat(2,minmax(0,1fr))} }
+.sx-display--fam{overflow-wrap:normal;word-break:normal;hyphens:manual;font-size:clamp(64px,8.5vw,150px);line-height:.88}
+.vp-row--one{grid-template-columns:1fr}
+.vp-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.vp-li{display:flex;align-items:baseline;gap:10px;padding:14px 16px;border:1px dashed var(--fh-color-etch);border-radius:12px;text-decoration:none;color:inherit;background:var(--fh-color-surface)}
+.vp-li:hover{border-color:var(--fh-color-text-subtle)}
+.vp-li code{font-family:var(--fh-font-mono);font-size:11px;color:var(--fh-color-text-subtle)}
+.vp-li b{font-size:15px;font-weight:600;color:var(--fh-color-text-strong)}
+.vp-li small{margin-inline-start:auto;font-size:9.5px;color:var(--lv-ink)}
+.vx-kc{display:flex;flex-direction:column;justify-content:center;border-top:1px dashed var(--fh-color-etch-soft);min-inline-size:0}
+.vx-kc .vx-k{border-top:0}
+.vx-grid > .vx-kc{border-left:0}
+.vx-open{display:inline-flex;align-items:center;gap:5px;margin:0 16px 10px;font-family:var(--fh-font-mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--fh-color-text-subtle);text-decoration:none}
+.vx-open .fh-icon{inline-size:11px;block-size:11px}
+.vx-open:hover{color:var(--lv-ink)}
+.vc-open{order:2;margin:0}

@@ -4,7 +4,8 @@
 const root = document.querySelector(".lv--fam");
 if (root) {
   const picks = [...root.querySelectorAll("[data-fam-pick]")];
-  const shown = () => root.querySelector("[data-fam-pick][aria-pressed='true']")?.dataset.famPick;
+  // The picked variant; a variant page has nothing to pick, so it shows its own (the first tagged one).
+  const shown = () => root.querySelector("[data-fam-pick][aria-pressed='true']")?.dataset.famPick ?? root.querySelector("[data-specimen-for]")?.dataset.specimenFor;
   let format = "html";
   const sync = () => {
     const id = shown();
