@@ -534,9 +534,9 @@
    *     <header class="fh-menu__head"><span class="fh-menu__title">Stage</span>
    *       <span class="fh-menu__label">Display as</span><small class="fh-menu__hint">Saved in this browser</small></header>
    *     <div class="fh-menu__grid">
-   *       <button class="fh-menu__item" type="button" role="menuitemradio" aria-checked="true">
-   *         <span class="fh-menu__line">…preview…</span><span class="fh-menu__name">Toned chip</span>
-   *         <small class="fh-menu__note">Default</small></button>
+   *       <button class="fh-option" type="button" role="menuitemradio" aria-checked="true" data-fh="OPT-1.1">
+   *         <span class="fh-option__name">Toned chip</span><small class="fh-option__note">Default</small>
+   *         <span class="fh-option__preview">…preview…</span></button>
    *     </div>
    *     <div class="fh-action-rail fh-action-rail--fill"><button class="fh-button fh-button--ghost" data-fh="BTN" data-fh-slot="actions" type="button" role="menuitem">…Reset</button></div>
    *   </div>
@@ -584,6 +584,24 @@
       padding: var(--_frame);
     }
 
+    /* The choices are Options (OPT-1.1, forms/option.css): each spans the menu's columns, so names, notes and
+       previews line up. Settings (role="group") are Label and value rows; actions (role="menuitem") are menu rows. */
+    & .fh-menu__grid > .fh-option {
+      grid-column: 1 / -1;
+      grid-template-columns: subgrid;
+      padding-inline: calc(var(--_pad-i) - var(--_frame));
+      border-radius: var(--_row-radius, var(--fh-size-radius));
+    }
+    & .fh-menu__grid > :is(.fh-option, .fh-menu__item) + :is(.fh-option, .fh-menu__item)::before {
+      content: "";
+      position: absolute;
+      inset-block-start: 0;
+      inset-inline: calc(var(--_pad-i) - var(--_frame));
+      border-block-start: var(--_etch-soft);
+    }
+    & .fh-menu__grid > .fh-option:is(:hover, :focus-visible)::before,
+    & .fh-menu__grid > :is(.fh-option, .fh-menu__item):is(:hover, :focus-visible) + :is(.fh-option, .fh-menu__item)::before { border-color: transparent; }
+
     & .fh-menu__grid > .fh-menu__item {
       position: relative;
       display: grid;
@@ -597,31 +615,10 @@
       border-radius: var(--_row-radius, var(--fh-radius-md));
       background: none;
 
-      & + .fh-menu__item::before {
-        content: "";
-        position: absolute;
-        inset-block-start: 0;
-        inset-inline: calc(var(--_pad-i) - var(--_frame));
-        border-block-start: var(--_etch-soft);
-      }
       &::after { content: none; }
       &:is(button, a):is(:hover, :focus-visible) { background-color: color-mix(in oklab, var(--fh-color-text) 6%, transparent); }
-      &:is(:hover, :focus-visible) + .fh-menu__item::before,
       &:is(:hover, :focus-visible)::before { border-color: transparent; }
       &:is(:disabled, [aria-disabled="true"]) { opacity: 0.45; cursor: default; background: none; }
-
-      /* The check: in its own column, so the names and the trails line up whether a row is picked or not. */
-      &:is([role="menuitemradio"], [role="menuitemcheckbox"])::after {
-        content: "";
-        grid-column: check;
-        inline-size: var(--_icon);
-        aspect-ratio: 1;
-        background-color: var(--fh-tone, currentColor);
-        mask: var(--fh-icon-check) center / contain no-repeat;
-        opacity: 0;
-      }
-      &[aria-checked="true"]::after { opacity: 1; }
-      &[aria-checked="true"] > .fh-menu__name { font-weight: var(--fh-weight-bold); }
 
       & > .fh-menu__tile { grid-column: lead; grid-row: 1; --_tile: var(--fh-menu-tile, calc(var(--_row) - 2 * var(--_item-b))); inline-size: var(--_tile); block-size: var(--_tile); }
       & > .fh-menu__name { grid-column: name; grid-row: 1; min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -653,7 +650,6 @@
         & > .fh-menu__note { order: 1; justify-self: auto; }
         & > .fh-menu__line { order: 2; justify-self: auto; max-inline-size: none; margin-inline-start: auto; }
       }
-      &[aria-checked="true"] > .fh-menu__line:has(> .fh-icon:only-child) { color: var(--fh-color-text); }
       & .fh-icon-tile { --fh-icon-tile: calc(var(--_row) - 2 * var(--_item-b) - 0.25rem); }
     }
 

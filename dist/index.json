@@ -3327,15 +3327,13 @@
         "fh-range",
         "fh-backdrop--frost",
         "fh-grid",
-        "fh-tiles",
-        "fh-tiles--options",
-        "fh-tile",
-        "fh-tile--option",
-        "fh-tile__media",
-        "fh-tile__title",
-        "fh-tile__note",
-        "fh-icon",
-        "fh-tile__go",
+        "fh-options",
+        "fh-options--tiles",
+        "fh-option",
+        "fh-option--tile",
+        "fh-option__media",
+        "fh-option__name",
+        "fh-option__note",
         "fh-sr-only"
       ],
       "markup": "<div class=\"fh-backdrop\" aria-hidden=\"true\" style=\"position: absolute\" data-fh=\"BKD-1.1\"></div>",
@@ -3378,7 +3376,7 @@
           "variants": [
             "BKD-4.1"
           ],
-          "markup": "<ul class=\"fh-tiles fh-tiles--options\" aria-label=\"Backdrop\" style=\"position: relative; z-index: 1; max-inline-size: 40rem; margin-block-start: var(--fh-space-8)\" data-fh=\"BKD-4.1\">\n  <li><button class=\"fh-tile fh-tile--option\" type=\"button\" data-fh-backdrop-select data-backdrop=\"default\" aria-pressed=\"true\" data-fh=\"TIL\" data-fh-slot=\"items\"><span class=\"fh-tile__media\" style=\"background-color: var(--fh-color-canvas); background-image: radial-gradient(42% 48% at 16% 22%, color-mix(in oklab, var(--fh-tone-violet) 22%, transparent), transparent 72%), radial-gradient(38% 42% at 82% 78%, color-mix(in oklab, var(--fh-tone-teal) 16%, transparent), transparent 72%)\" data-fh-slot=\"media\"></span><b class=\"fh-tile__title\" data-fh-slot=\"title\">Default</b><span class=\"fh-tile__note\" data-fh-slot=\"note\">Tone · etched art</span><i class=\"fh-icon fh-icon--check fh-tile__go\" aria-hidden=\"true\" data-fh-slot=\"link\"></i></button></li>\n  <li><button class=\"fh-tile fh-tile--option\" type=\"button\" data-fh-backdrop-select data-backdrop=\"blueprint\" aria-pressed=\"false\" data-fh=\"TIL\" data-fh-slot=\"items\"><span class=\"fh-tile__media\" style=\"background-color: light-dark(color-mix(in oklab, var(--fh-color-canvas) 94%, var(--fh-tone-sky)), color-mix(in oklab, var(--fh-color-canvas) 72%, var(--fh-tone-sky))); background-image: linear-gradient(light-dark(color-mix(in oklab, var(--fh-tone-sky) 26%, transparent), var(--fh-color-etch)) 1px, transparent 1px), linear-gradient(90deg, light-dark(color-mix(in oklab, var(--fh-tone-sky) 26%, transparent), var(--fh-color-etch)) 1px, transparent 1px); background-size: 16px 16px\" data-fh-slot=\"media\"></span><b class=\"fh-tile__title\" data-fh-slot=\"title\">Blueprint</b><span class=\"fh-tile__note\" data-fh-slot=\"note\">Grid · drafting sheet</span><i class=\"fh-icon fh-icon--check fh-tile__go\" aria-hidden=\"true\" data-fh-slot=\"link\"></i></button></li>\n  <li><button class=\"fh-tile fh-tile--option\" type=\"button\" data-fh-backdrop-select data-backdrop=\"image\" data-image=\"/img/backdrop/hv-hat-thumb.webp\" aria-pressed=\"false\" data-fh=\"TIL\" data-fh-slot=\"items\"><span class=\"fh-tile__media\" data-fh-slot=\"media\"><img src=\"/img/backdrop/hv-hat-thumb.webp\" alt loading=\"lazy\"></span><b class=\"fh-tile__title\" data-fh-slot=\"title\">Photo</b><span class=\"fh-tile__note\" data-fh-slot=\"note\">Image · still</span><i class=\"fh-icon fh-icon--check fh-tile__go\" aria-hidden=\"true\" data-fh-slot=\"link\"></i></button></li>\n  <li><label class=\"fh-tile fh-tile--option\" data-fh=\"TIL\" data-fh-slot=\"items\"><input type=\"file\" accept=\"image/*\" class=\"fh-sr-only\" data-fh-backdrop-select data-backdrop=\"image\"><span class=\"fh-tile__media\" style=\"display: grid; place-items: center; border: var(--fh-border-thin) dashed var(--fh-color-etch); color: var(--fh-color-text-muted); font-family: var(--fh-font-mono); font-size: var(--fh-type-body-lg)\" data-fh-slot=\"media\">+</span><b class=\"fh-tile__title\" data-fh-slot=\"title\">Add an image</b><span class=\"fh-tile__note\" data-fh-slot=\"note\">Your file</span><i class=\"fh-icon fh-icon--check fh-tile__go\" aria-hidden=\"true\" data-fh-slot=\"link\"></i></label></li>\n</ul>",
+          "markup": "<ul class=\"fh-options fh-options--tiles\" aria-label=\"Backdrop\" style=\"position: relative; z-index: 1; max-inline-size: 40rem; margin-block-start: var(--fh-space-8)\" data-fh=\"BKD-4.1\">\n  <li><button class=\"fh-option fh-option--tile\" type=\"button\" data-fh-backdrop-select data-backdrop=\"default\" aria-pressed=\"true\" data-fh=\"OPT\" data-fh-slot=\"items\"><span class=\"fh-option__media\" style=\"background-color: var(--fh-color-canvas); background-image: radial-gradient(42% 48% at 16% 22%, color-mix(in oklab, var(--fh-tone-violet) 22%, transparent), transparent 72%), radial-gradient(38% 42% at 82% 78%, color-mix(in oklab, var(--fh-tone-teal) 16%, transparent), transparent 72%)\" data-fh-slot=\"media\"></span><b class=\"fh-option__name\" data-fh-slot=\"name\">Default</b><span class=\"fh-option__note\" data-fh-slot=\"note\">Tone · etched art</span></button></li>\n  <li><button class=\"fh-option fh-option--tile\" type=\"button\" data-fh-backdrop-select data-backdrop=\"blueprint\" aria-pressed=\"false\" data-fh=\"OPT\" data-fh-slot=\"items\"><span class=\"fh-option__media\" style=\"background-color: light-dark(color-mix(in oklab, var(--fh-color-canvas) 94%, var(--fh-tone-sky)), color-mix(in oklab, var(--fh-color-canvas) 72%, var(--fh-tone-sky))); background-image: linear-gradient(light-dark(color-mix(in oklab, var(--fh-tone-sky) 26%, transparent), var(--fh-color-etch)) 1px, transparent 1px), linear-gradient(90deg, light-dark(color-mix(in oklab, var(--fh-tone-sky) 26%, transparent), var(--fh-color-etch)) 1px, transparent 1px); background-size: 16px 16px\" data-fh-slot=\"media\"></span><b class=\"fh-option__name\" data-fh-slot=\"name\">Blueprint</b><span class=\"fh-option__note\" data-fh-slot=\"note\">Grid · drafting sheet</span></button></li>\n  <li><button class=\"fh-option fh-option--tile\" type=\"button\" data-fh-backdrop-select data-backdrop=\"image\" data-image=\"/img/backdrop/hv-hat-thumb.webp\" aria-pressed=\"false\" data-fh=\"OPT\" data-fh-slot=\"items\"><span class=\"fh-option__media\" data-fh-slot=\"media\"><img src=\"/img/backdrop/hv-hat-thumb.webp\" alt loading=\"lazy\"></span><b class=\"fh-option__name\" data-fh-slot=\"name\">Photo</b><span class=\"fh-option__note\" data-fh-slot=\"note\">Image · still</span></button></li>\n  <li><label class=\"fh-option fh-option--tile\" data-fh=\"OPT\" data-fh-slot=\"items\"><input type=\"file\" accept=\"image/*\" class=\"fh-sr-only\" data-fh-backdrop-select data-backdrop=\"image\"><span class=\"fh-option__media\" style=\"display: grid; place-items: center; border: var(--fh-border-thin) dashed var(--fh-color-etch); color: var(--fh-color-text-muted); font-family: var(--fh-font-mono); font-size: var(--fh-type-body-lg)\" data-fh-slot=\"media\">+</span><b class=\"fh-option__name\" data-fh-slot=\"name\">Add an image</b><span class=\"fh-option__note\" data-fh-slot=\"note\">Your file</span></label></li>\n</ul>",
           "markupFrom": "variant"
         }
       ],
@@ -3436,19 +3434,17 @@
           "group": "BKD-4",
           "name": "Background chooser",
           "classes": [
-            "fh-tiles",
-            "fh-tiles--options",
-            "fh-tile",
-            "fh-tile--option",
-            "fh-tile__media",
-            "fh-tile__title",
-            "fh-tile__note",
-            "fh-icon",
-            "fh-tile__go",
+            "fh-options",
+            "fh-options--tiles",
+            "fh-option",
+            "fh-option--tile",
+            "fh-option__media",
+            "fh-option__name",
+            "fh-option__note",
             "fh-sr-only"
           ],
           "config": {},
-          "markup": "<ul class=\"fh-tiles fh-tiles--options\" aria-label=\"Backdrop\" style=\"position: relative; z-index: 1; max-inline-size: 40rem; margin-block-start: var(--fh-space-8)\" data-fh=\"BKD-4.1\">\n  <li><button class=\"fh-tile fh-tile--option\" type=\"button\" data-fh-backdrop-select data-backdrop=\"default\" aria-pressed=\"true\" data-fh=\"TIL\" data-fh-slot=\"items\"><span class=\"fh-tile__media\" style=\"background-color: var(--fh-color-canvas); background-image: radial-gradient(42% 48% at 16% 22%, color-mix(in oklab, var(--fh-tone-violet) 22%, transparent), transparent 72%), radial-gradient(38% 42% at 82% 78%, color-mix(in oklab, var(--fh-tone-teal) 16%, transparent), transparent 72%)\" data-fh-slot=\"media\"></span><b class=\"fh-tile__title\" data-fh-slot=\"title\">Default</b><span class=\"fh-tile__note\" data-fh-slot=\"note\">Tone · etched art</span><i class=\"fh-icon fh-icon--check fh-tile__go\" aria-hidden=\"true\" data-fh-slot=\"link\"></i></button></li>\n  <li><button class=\"fh-tile fh-tile--option\" type=\"button\" data-fh-backdrop-select data-backdrop=\"blueprint\" aria-pressed=\"false\" data-fh=\"TIL\" data-fh-slot=\"items\"><span class=\"fh-tile__media\" style=\"background-color: light-dark(color-mix(in oklab, var(--fh-color-canvas) 94%, var(--fh-tone-sky)), color-mix(in oklab, var(--fh-color-canvas) 72%, var(--fh-tone-sky))); background-image: linear-gradient(light-dark(color-mix(in oklab, var(--fh-tone-sky) 26%, transparent), var(--fh-color-etch)) 1px, transparent 1px), linear-gradient(90deg, light-dark(color-mix(in oklab, var(--fh-tone-sky) 26%, transparent), var(--fh-color-etch)) 1px, transparent 1px); background-size: 16px 16px\" data-fh-slot=\"media\"></span><b class=\"fh-tile__title\" data-fh-slot=\"title\">Blueprint</b><span class=\"fh-tile__note\" data-fh-slot=\"note\">Grid · drafting sheet</span><i class=\"fh-icon fh-icon--check fh-tile__go\" aria-hidden=\"true\" data-fh-slot=\"link\"></i></button></li>\n  <li><button class=\"fh-tile fh-tile--option\" type=\"button\" data-fh-backdrop-select data-backdrop=\"image\" data-image=\"/img/backdrop/hv-hat-thumb.webp\" aria-pressed=\"false\" data-fh=\"TIL\" data-fh-slot=\"items\"><span class=\"fh-tile__media\" data-fh-slot=\"media\"><img src=\"/img/backdrop/hv-hat-thumb.webp\" alt loading=\"lazy\"></span><b class=\"fh-tile__title\" data-fh-slot=\"title\">Photo</b><span class=\"fh-tile__note\" data-fh-slot=\"note\">Image · still</span><i class=\"fh-icon fh-icon--check fh-tile__go\" aria-hidden=\"true\" data-fh-slot=\"link\"></i></button></li>\n  <li><label class=\"fh-tile fh-tile--option\" data-fh=\"TIL\" data-fh-slot=\"items\"><input type=\"file\" accept=\"image/*\" class=\"fh-sr-only\" data-fh-backdrop-select data-backdrop=\"image\"><span class=\"fh-tile__media\" style=\"display: grid; place-items: center; border: var(--fh-border-thin) dashed var(--fh-color-etch); color: var(--fh-color-text-muted); font-family: var(--fh-font-mono); font-size: var(--fh-type-body-lg)\" data-fh-slot=\"media\">+</span><b class=\"fh-tile__title\" data-fh-slot=\"title\">Add an image</b><span class=\"fh-tile__note\" data-fh-slot=\"note\">Your file</span><i class=\"fh-icon fh-icon--check fh-tile__go\" aria-hidden=\"true\" data-fh-slot=\"link\"></i></label></li>\n</ul>",
+          "markup": "<ul class=\"fh-options fh-options--tiles\" aria-label=\"Backdrop\" style=\"position: relative; z-index: 1; max-inline-size: 40rem; margin-block-start: var(--fh-space-8)\" data-fh=\"BKD-4.1\">\n  <li><button class=\"fh-option fh-option--tile\" type=\"button\" data-fh-backdrop-select data-backdrop=\"default\" aria-pressed=\"true\" data-fh=\"OPT\" data-fh-slot=\"items\"><span class=\"fh-option__media\" style=\"background-color: var(--fh-color-canvas); background-image: radial-gradient(42% 48% at 16% 22%, color-mix(in oklab, var(--fh-tone-violet) 22%, transparent), transparent 72%), radial-gradient(38% 42% at 82% 78%, color-mix(in oklab, var(--fh-tone-teal) 16%, transparent), transparent 72%)\" data-fh-slot=\"media\"></span><b class=\"fh-option__name\" data-fh-slot=\"name\">Default</b><span class=\"fh-option__note\" data-fh-slot=\"note\">Tone · etched art</span></button></li>\n  <li><button class=\"fh-option fh-option--tile\" type=\"button\" data-fh-backdrop-select data-backdrop=\"blueprint\" aria-pressed=\"false\" data-fh=\"OPT\" data-fh-slot=\"items\"><span class=\"fh-option__media\" style=\"background-color: light-dark(color-mix(in oklab, var(--fh-color-canvas) 94%, var(--fh-tone-sky)), color-mix(in oklab, var(--fh-color-canvas) 72%, var(--fh-tone-sky))); background-image: linear-gradient(light-dark(color-mix(in oklab, var(--fh-tone-sky) 26%, transparent), var(--fh-color-etch)) 1px, transparent 1px), linear-gradient(90deg, light-dark(color-mix(in oklab, var(--fh-tone-sky) 26%, transparent), var(--fh-color-etch)) 1px, transparent 1px); background-size: 16px 16px\" data-fh-slot=\"media\"></span><b class=\"fh-option__name\" data-fh-slot=\"name\">Blueprint</b><span class=\"fh-option__note\" data-fh-slot=\"note\">Grid · drafting sheet</span></button></li>\n  <li><button class=\"fh-option fh-option--tile\" type=\"button\" data-fh-backdrop-select data-backdrop=\"image\" data-image=\"/img/backdrop/hv-hat-thumb.webp\" aria-pressed=\"false\" data-fh=\"OPT\" data-fh-slot=\"items\"><span class=\"fh-option__media\" data-fh-slot=\"media\"><img src=\"/img/backdrop/hv-hat-thumb.webp\" alt loading=\"lazy\"></span><b class=\"fh-option__name\" data-fh-slot=\"name\">Photo</b><span class=\"fh-option__note\" data-fh-slot=\"note\">Image · still</span></button></li>\n  <li><label class=\"fh-option fh-option--tile\" data-fh=\"OPT\" data-fh-slot=\"items\"><input type=\"file\" accept=\"image/*\" class=\"fh-sr-only\" data-fh-backdrop-select data-backdrop=\"image\"><span class=\"fh-option__media\" style=\"display: grid; place-items: center; border: var(--fh-border-thin) dashed var(--fh-color-etch); color: var(--fh-color-text-muted); font-family: var(--fh-font-mono); font-size: var(--fh-type-body-lg)\" data-fh-slot=\"media\">+</span><b class=\"fh-option__name\" data-fh-slot=\"name\">Add an image</b><span class=\"fh-option__note\" data-fh-slot=\"note\">Your file</span></label></li>\n</ul>",
           "tier": "free"
         }
       ],
@@ -3473,15 +3469,13 @@
         "fh-chip",
         "fh-backdrop--frost",
         "fh-grid",
-        "fh-tiles",
-        "fh-tiles--options",
-        "fh-tile",
-        "fh-tile--option",
-        "fh-tile__media",
-        "fh-tile__title",
-        "fh-tile__note",
-        "fh-icon",
-        "fh-tile__go",
+        "fh-options",
+        "fh-options--tiles",
+        "fh-option",
+        "fh-option--tile",
+        "fh-option__media",
+        "fh-option__name",
+        "fh-option__note",
         "fh-sr-only"
       ],
       "layer": "composite",
@@ -3519,7 +3513,7 @@
           "cardinality": "many",
           "required": false,
           "accepts": [
-            "TIL"
+            "OPT"
           ],
           "default": "TIL"
         }
@@ -3534,28 +3528,28 @@
         },
         {
           "parent": "BKD-4.1",
-          "child": "TIL",
+          "child": "OPT",
           "slot": "items",
           "order": 1,
           "source": "specimen"
         },
         {
           "parent": "BKD-4.1",
-          "child": "TIL",
+          "child": "OPT",
           "slot": "items",
           "order": 2,
           "source": "specimen"
         },
         {
           "parent": "BKD-4.1",
-          "child": "TIL",
+          "child": "OPT",
           "slot": "items",
           "order": 3,
           "source": "specimen"
         },
         {
           "parent": "BKD-4.1",
-          "child": "TIL",
+          "child": "OPT",
           "slot": "items",
           "order": 4,
           "source": "specimen"
@@ -7194,7 +7188,7 @@
       "anchor": "c-tiles",
       "page": "/components/content/",
       "url": "https://firehorse.rascode.dev/components/content/tiles/",
-      "summary": "Open tiles on one ruled grid: a solid icon block in the tile's tone, a numbered mono eyebrow, a large title and a muted note, the arrow top right. Index tiles go somewhere; launch tiles do something; option tiles pick one, with a large preview, a specimen, a small swatch or the colour itself, and the picked tile marked.",
+      "summary": "Open tiles on one ruled grid: a solid icon block in the tile's tone, a numbered mono eyebrow, a large title and a muted note, the arrow top right. Index tiles go somewhere; launch tiles do something. A tile that picks one is an Option (OPT, on the Forms page).",
       "classes": [
         "fh-tiles",
         "fh-tiles--lg",
@@ -7208,16 +7202,7 @@
         "fh-tile--row",
         "fh-tiles--launch",
         "fh-tile--compact",
-        "fh-tile--command",
-        "fh-tiles--options",
-        "fh-tile--option",
-        "fh-tile__media",
-        "fh-tile__specimen",
-        "fh-tiles--swatches",
-        "fh-tile--swatch",
-        "fh-tile--colour",
-        "fh-tile__media--auto",
-        "fh-tile__code"
+        "fh-tile--command"
       ],
       "markup": "<ul class=\"fh-tiles fh-tiles--lg\" data-fh=\"TIL-1.1\">\n  <li><a class=\"fh-tile\" href=\"#c-tiles\" data-tone=\"teal\" data-fh=\"TIL\" data-fh-slot=\"items\"><span class=\"fh-tile__cube\" data-fh-slot=\"media\"><i class=\"fh-icon fh-icon--book-open\" aria-hidden=\"true\"></i></span><small class=\"fh-tile__eyebrow\" data-fh-slot=\"eyebrow\">01 · Guide</small><b class=\"fh-tile__title\" data-fh-slot=\"title\">Guidelines</b><span class=\"fh-tile__note\" data-fh-slot=\"note\">The rules every Rascode design system follows.</span><i class=\"fh-icon fh-icon--arrow-right fh-tile__go\" aria-hidden=\"true\" data-fh-slot=\"link\"></i></a></li>\n  <li><a class=\"fh-tile\" href=\"#c-tiles\" data-tone=\"violet\" data-fh=\"TIL\" data-fh-slot=\"items\"><span class=\"fh-tile__cube\" data-fh-slot=\"media\"><i class=\"fh-icon fh-icon--layers\" aria-hidden=\"true\"></i></span><small class=\"fh-tile__eyebrow\" data-fh-slot=\"eyebrow\">02 · 6 families</small><b class=\"fh-tile__title\" data-fh-slot=\"title\">Foundations</b><span class=\"fh-tile__note\" data-fh-slot=\"note\">Tones, type, space, radius and every token.</span><i class=\"fh-icon fh-icon--arrow-right fh-tile__go\" aria-hidden=\"true\" data-fh-slot=\"link\"></i></a></li>\n  <li><a class=\"fh-tile\" href=\"#c-tiles\" data-tone=\"rose\" data-fh=\"TIL\" data-fh-slot=\"items\"><span class=\"fh-tile__cube\" data-fh-slot=\"media\"><i class=\"fh-icon fh-icon--layout-grid\" aria-hidden=\"true\"></i></span><small class=\"fh-tile__eyebrow\" data-fh-slot=\"eyebrow\">03 · 4 families</small><b class=\"fh-tile__title\" data-fh-slot=\"title\">Layout</b><span class=\"fh-tile__note\" data-fh-slot=\"note\">The frame, container queries and the auto grid.</span><i class=\"fh-icon fh-icon--arrow-right fh-tile__go\" aria-hidden=\"true\" data-fh-slot=\"link\"></i></a></li>\n</ul>",
       "groups": [
@@ -7242,19 +7227,6 @@
             "TIL-2.3"
           ],
           "markup": "<div class=\"fh-tiles fh-tiles--launch\" data-fh=\"TIL-2.1\">\n  <button class=\"fh-tile\" type=\"button\" data-tone=\"violet\" data-fh=\"TIL\" data-fh-slot=\"items\"><span class=\"fh-tile__cube\" data-fh-slot=\"media\"><i class=\"fh-icon fh-icon--sparkles\" aria-hidden=\"true\"></i></span><small class=\"fh-tile__eyebrow\" data-fh-slot=\"eyebrow\">01</small><b class=\"fh-tile__title\" data-fh-slot=\"title\">Claude</b><span class=\"fh-tile__note\" data-fh-slot=\"note\">Anthropic</span><i class=\"fh-icon fh-icon--arrow-up-right fh-tile__go\" aria-hidden=\"true\" data-fh-slot=\"link\"></i></button>\n  <button class=\"fh-tile\" type=\"button\" data-tone=\"fuchsia\" data-fh=\"TIL\" data-fh-slot=\"items\"><span class=\"fh-tile__cube\" data-fh-slot=\"media\"><i class=\"fh-icon fh-icon--bot\" aria-hidden=\"true\"></i></span><small class=\"fh-tile__eyebrow\" data-fh-slot=\"eyebrow\">02</small><b class=\"fh-tile__title\" data-fh-slot=\"title\">ChatGPT</b><span class=\"fh-tile__note\" data-fh-slot=\"note\">OpenAI</span><i class=\"fh-icon fh-icon--arrow-up-right fh-tile__go\" aria-hidden=\"true\" data-fh-slot=\"link\"></i></button>\n  <button class=\"fh-tile\" type=\"button\" data-tone=\"neutral\" data-fh=\"TIL\" data-fh-slot=\"items\"><span class=\"fh-tile__cube\" data-fh-slot=\"media\"><i class=\"fh-icon fh-icon--terminal\" aria-hidden=\"true\"></i></span><small class=\"fh-tile__eyebrow\" data-fh-slot=\"eyebrow\">03</small><b class=\"fh-tile__title\" data-fh-slot=\"title\">Cursor</b><span class=\"fh-tile__note\" data-fh-slot=\"note\">Agent in your editor</span><i class=\"fh-icon fh-icon--arrow-up-right fh-tile__go\" aria-hidden=\"true\" data-fh-slot=\"link\"></i></button>\n  <button class=\"fh-tile\" type=\"button\" data-tone=\"lime\" data-fh=\"TIL\" data-fh-slot=\"items\"><span class=\"fh-tile__cube\" data-fh-slot=\"media\"><i class=\"fh-icon fh-icon--heart\" aria-hidden=\"true\"></i></span><small class=\"fh-tile__eyebrow\" data-fh-slot=\"eyebrow\">04</small><b class=\"fh-tile__title\" data-fh-slot=\"title\">Lovable</b><span class=\"fh-tile__note\" data-fh-slot=\"note\">Builds the app</span><i class=\"fh-icon fh-icon--arrow-up-right fh-tile__go\" aria-hidden=\"true\" data-fh-slot=\"link\"></i></button>\n</div>",
-          "markupFrom": "variant"
-        },
-        {
-          "id": "TIL-3",
-          "name": "Option tiles",
-          "summary": "",
-          "variants": [
-            "TIL-3.1",
-            "TIL-3.2",
-            "TIL-3.3",
-            "TIL-3.4"
-          ],
-          "markup": "<ul class=\"fh-tiles fh-tiles--options\" aria-label=\"Backdrop\" data-fh=\"TIL-3.1\">\n  <li><button class=\"fh-tile fh-tile--option\" type=\"button\" aria-pressed=\"true\" data-fh=\"TIL\" data-fh-slot=\"items\"><span class=\"fh-tile__media\" data-fh-slot=\"media\"><img src=\"/img/backdrop/hv-hat-thumb.webp\" alt loading=\"lazy\"></span><b class=\"fh-tile__title\" data-fh-slot=\"title\">Straw hat</b><span class=\"fh-tile__note\" data-fh-slot=\"note\">Warm · still</span><i class=\"fh-icon fh-icon--check fh-tile__go\" aria-hidden=\"true\" data-fh-slot=\"link\"></i></button></li>\n  <li><button class=\"fh-tile fh-tile--option\" type=\"button\" aria-pressed=\"false\" data-fh=\"TIL\" data-fh-slot=\"items\"><span class=\"fh-tile__media\" data-fh-slot=\"media\"><img src=\"/img/backdrop/hv-rider-thumb.webp\" alt loading=\"lazy\"></span><b class=\"fh-tile__title\" data-fh-slot=\"title\">Rider</b><span class=\"fh-tile__note\" data-fh-slot=\"note\">Open · bright</span><i class=\"fh-icon fh-icon--check fh-tile__go\" aria-hidden=\"true\" data-fh-slot=\"link\"></i></button></li>\n  <li><button class=\"fh-tile fh-tile--option\" type=\"button\" aria-pressed=\"false\" data-fh=\"TIL\" data-fh-slot=\"items\"><span class=\"fh-tile__media\" style=\"background-image: radial-gradient(60% 70% at 30% 35%, var(--fh-color-accent), transparent 70%), radial-gradient(55% 60% at 75% 70%, oklch(from var(--fh-color-accent) l c calc(h + 120)), transparent 70%)\" data-fh-slot=\"media\"></span><b class=\"fh-tile__title\" data-fh-slot=\"title\">Glow</b><span class=\"fh-tile__note\" data-fh-slot=\"note\">Soft · radiating</span><i class=\"fh-icon fh-icon--check fh-tile__go\" aria-hidden=\"true\" data-fh-slot=\"link\"></i></button></li>\n  <li><button class=\"fh-tile fh-tile--option\" type=\"button\" aria-pressed=\"false\" data-fh=\"TIL\" data-fh-slot=\"items\"><span class=\"fh-tile__media\" style=\"background-image: linear-gradient(var(--fh-color-etch) 1px, transparent 1px), linear-gradient(90deg, var(--fh-color-etch) 1px, transparent 1px); background-size: 12px 12px; background-repeat: repeat\" data-fh-slot=\"media\"></span><b class=\"fh-tile__title\" data-fh-slot=\"title\">Grid</b><span class=\"fh-tile__note\" data-fh-slot=\"note\">The grid alone</span><i class=\"fh-icon fh-icon--check fh-tile__go\" aria-hidden=\"true\" data-fh-slot=\"link\"></i></button></li>\n</ul>",
           "markupFrom": "variant"
         }
       ],
@@ -7351,86 +7323,6 @@
           "config": {},
           "markup": "<div class=\"fh-tiles fh-tiles--launch\" style=\"--fh-tiles-min: 12rem\" data-fh=\"TIL-2.3\">\n  <button class=\"fh-tile fh-tile--command\" type=\"button\" data-tone=\"violet\" data-fh=\"TIL\" data-fh-slot=\"items\"><b class=\"fh-tile__title\" data-fh-slot=\"title\">Claude Code</b><code>claude \"…\"</code><i class=\"fh-icon fh-icon--copy fh-tile__go\" aria-hidden=\"true\" data-fh-slot=\"link\"></i></button>\n  <button class=\"fh-tile fh-tile--command\" type=\"button\" data-tone=\"teal\" data-fh=\"TIL\" data-fh-slot=\"items\"><b class=\"fh-tile__title\" data-fh-slot=\"title\">Codex CLI</b><code>codex \"…\"</code><i class=\"fh-icon fh-icon--copy fh-tile__go\" aria-hidden=\"true\" data-fh-slot=\"link\"></i></button>\n  <button class=\"fh-tile fh-tile--command\" type=\"button\" data-tone=\"sky\" data-fh=\"TIL\" data-fh-slot=\"items\"><b class=\"fh-tile__title\" data-fh-slot=\"title\">Gemini CLI</b><code>gemini -p \"…\"</code><i class=\"fh-icon fh-icon--copy fh-tile__go\" aria-hidden=\"true\" data-fh-slot=\"link\"></i></button>\n</div>",
           "tier": "free"
-        },
-        {
-          "id": "TIL-3.1",
-          "group": "TIL-3",
-          "name": "Option tile, media",
-          "classes": [
-            "fh-tiles",
-            "fh-tiles--options",
-            "fh-tile",
-            "fh-tile--option",
-            "fh-tile__media",
-            "fh-tile__title",
-            "fh-tile__note",
-            "fh-icon",
-            "fh-tile__go"
-          ],
-          "config": {},
-          "markup": "<ul class=\"fh-tiles fh-tiles--options\" aria-label=\"Backdrop\" data-fh=\"TIL-3.1\">\n  <li><button class=\"fh-tile fh-tile--option\" type=\"button\" aria-pressed=\"true\" data-fh=\"TIL\" data-fh-slot=\"items\"><span class=\"fh-tile__media\" data-fh-slot=\"media\"><img src=\"/img/backdrop/hv-hat-thumb.webp\" alt loading=\"lazy\"></span><b class=\"fh-tile__title\" data-fh-slot=\"title\">Straw hat</b><span class=\"fh-tile__note\" data-fh-slot=\"note\">Warm · still</span><i class=\"fh-icon fh-icon--check fh-tile__go\" aria-hidden=\"true\" data-fh-slot=\"link\"></i></button></li>\n  <li><button class=\"fh-tile fh-tile--option\" type=\"button\" aria-pressed=\"false\" data-fh=\"TIL\" data-fh-slot=\"items\"><span class=\"fh-tile__media\" data-fh-slot=\"media\"><img src=\"/img/backdrop/hv-rider-thumb.webp\" alt loading=\"lazy\"></span><b class=\"fh-tile__title\" data-fh-slot=\"title\">Rider</b><span class=\"fh-tile__note\" data-fh-slot=\"note\">Open · bright</span><i class=\"fh-icon fh-icon--check fh-tile__go\" aria-hidden=\"true\" data-fh-slot=\"link\"></i></button></li>\n  <li><button class=\"fh-tile fh-tile--option\" type=\"button\" aria-pressed=\"false\" data-fh=\"TIL\" data-fh-slot=\"items\"><span class=\"fh-tile__media\" style=\"background-image: radial-gradient(60% 70% at 30% 35%, var(--fh-color-accent), transparent 70%), radial-gradient(55% 60% at 75% 70%, oklch(from var(--fh-color-accent) l c calc(h + 120)), transparent 70%)\" data-fh-slot=\"media\"></span><b class=\"fh-tile__title\" data-fh-slot=\"title\">Glow</b><span class=\"fh-tile__note\" data-fh-slot=\"note\">Soft · radiating</span><i class=\"fh-icon fh-icon--check fh-tile__go\" aria-hidden=\"true\" data-fh-slot=\"link\"></i></button></li>\n  <li><button class=\"fh-tile fh-tile--option\" type=\"button\" aria-pressed=\"false\" data-fh=\"TIL\" data-fh-slot=\"items\"><span class=\"fh-tile__media\" style=\"background-image: linear-gradient(var(--fh-color-etch) 1px, transparent 1px), linear-gradient(90deg, var(--fh-color-etch) 1px, transparent 1px); background-size: 12px 12px; background-repeat: repeat\" data-fh-slot=\"media\"></span><b class=\"fh-tile__title\" data-fh-slot=\"title\">Grid</b><span class=\"fh-tile__note\" data-fh-slot=\"note\">The grid alone</span><i class=\"fh-icon fh-icon--check fh-tile__go\" aria-hidden=\"true\" data-fh-slot=\"link\"></i></button></li>\n</ul>",
-          "tier": "free"
-        },
-        {
-          "id": "TIL-3.2",
-          "group": "TIL-3",
-          "name": "Option tile, specimen",
-          "classes": [
-            "fh-tiles",
-            "fh-tiles--options",
-            "fh-tile",
-            "fh-tile--option",
-            "fh-tile__specimen",
-            "fh-tile__title",
-            "fh-tile__note",
-            "fh-icon",
-            "fh-tile__go"
-          ],
-          "config": {},
-          "markup": "<ul class=\"fh-tiles fh-tiles--options\" aria-label=\"Typeface\" data-fh=\"TIL-3.2\">\n  <li><button class=\"fh-tile fh-tile--option\" type=\"button\" aria-pressed=\"true\" data-fh=\"TIL\" data-fh-slot=\"items\"><span class=\"fh-tile__specimen\" style=\"font-family: 'Inter', sans-serif\" data-fh-slot=\"stage\">Aa</span><b class=\"fh-tile__title\" data-fh-slot=\"title\">Inter</b><span class=\"fh-tile__note\" data-fh-slot=\"note\">Default · neutral</span><i class=\"fh-icon fh-icon--check fh-tile__go\" aria-hidden=\"true\" data-fh-slot=\"link\"></i></button></li>\n  <li><button class=\"fh-tile fh-tile--option\" type=\"button\" aria-pressed=\"false\" data-fh=\"TIL\" data-fh-slot=\"items\"><span class=\"fh-tile__specimen\" style=\"font-family: 'Geist', sans-serif\" data-fh-slot=\"stage\">Aa</span><b class=\"fh-tile__title\" data-fh-slot=\"title\">Geist</b><span class=\"fh-tile__note\" data-fh-slot=\"note\">Crisp · technical</span><i class=\"fh-icon fh-icon--check fh-tile__go\" aria-hidden=\"true\" data-fh-slot=\"link\"></i></button></li>\n  <li><button class=\"fh-tile fh-tile--option\" type=\"button\" aria-pressed=\"false\" data-fh=\"TIL\" data-fh-slot=\"items\"><span class=\"fh-tile__specimen\" style=\"font-family: 'Hanken Grotesk', sans-serif\" data-fh-slot=\"stage\">Aa</span><b class=\"fh-tile__title\" data-fh-slot=\"title\">Hanken Grotesk</b><span class=\"fh-tile__note\" data-fh-slot=\"note\">Warm · rounded</span><i class=\"fh-icon fh-icon--check fh-tile__go\" aria-hidden=\"true\" data-fh-slot=\"link\"></i></button></li>\n  <li><button class=\"fh-tile fh-tile--option\" type=\"button\" aria-pressed=\"false\" data-fh=\"TIL\" data-fh-slot=\"items\"><span class=\"fh-tile__specimen\" style=\"font-family: 'Archivo', sans-serif\" data-fh-slot=\"stage\">Aa</span><b class=\"fh-tile__title\" data-fh-slot=\"title\">Archivo</b><span class=\"fh-tile__note\" data-fh-slot=\"note\">Sturdy · editorial</span><i class=\"fh-icon fh-icon--check fh-tile__go\" aria-hidden=\"true\" data-fh-slot=\"link\"></i></button></li>\n</ul>",
-          "tier": "free"
-        },
-        {
-          "id": "TIL-3.3",
-          "group": "TIL-3",
-          "name": "Option tile, swatch",
-          "classes": [
-            "fh-tiles",
-            "fh-tiles--options",
-            "fh-tiles--swatches",
-            "fh-tile",
-            "fh-tile--option",
-            "fh-tile--swatch",
-            "fh-tile__media",
-            "fh-tile__title",
-            "fh-icon",
-            "fh-tile__go"
-          ],
-          "config": {},
-          "markup": "<ul class=\"fh-tiles fh-tiles--options fh-tiles--swatches\" aria-label=\"Photos\" style=\"max-inline-size: 44rem\" data-fh=\"TIL-3.3\">\n  <li><button class=\"fh-tile fh-tile--option fh-tile--swatch\" type=\"button\" aria-pressed=\"true\" title=\"Straw hat\" data-fh=\"TIL\" data-fh-slot=\"items\"><span class=\"fh-tile__media\" data-fh-slot=\"media\"><img src=\"/img/backdrop/hv-hat-thumb.webp\" alt loading=\"lazy\"></span><b class=\"fh-tile__title\" data-fh-slot=\"title\">Straw hat</b><i class=\"fh-icon fh-icon--check fh-tile__go\" aria-hidden=\"true\" data-fh-slot=\"link\"></i></button></li>\n  <li><button class=\"fh-tile fh-tile--option fh-tile--swatch\" type=\"button\" aria-pressed=\"false\" title=\"Rider\" data-fh=\"TIL\" data-fh-slot=\"items\"><span class=\"fh-tile__media\" data-fh-slot=\"media\"><img src=\"/img/backdrop/hv-rider-thumb.webp\" alt loading=\"lazy\"></span><b class=\"fh-tile__title\" data-fh-slot=\"title\">Rider</b><i class=\"fh-icon fh-icon--check fh-tile__go\" aria-hidden=\"true\" data-fh-slot=\"link\"></i></button></li>\n  <li><button class=\"fh-tile fh-tile--option fh-tile--swatch\" type=\"button\" aria-pressed=\"false\" title=\"Dusk\" data-fh=\"TIL\" data-fh-slot=\"items\"><span class=\"fh-tile__media\" style=\"background-image: linear-gradient(160deg, oklch(from var(--fh-color-accent) 0.7 c h), oklch(0.25 0.05 280))\" data-fh-slot=\"media\"></span><b class=\"fh-tile__title\" data-fh-slot=\"title\">Dusk</b><i class=\"fh-icon fh-icon--check fh-tile__go\" aria-hidden=\"true\" data-fh-slot=\"link\"></i></button></li>\n  <li><button class=\"fh-tile fh-tile--option fh-tile--swatch\" type=\"button\" aria-pressed=\"false\" title=\"Meadow\" data-fh=\"TIL\" data-fh-slot=\"items\"><span class=\"fh-tile__media\" style=\"background-image: linear-gradient(160deg, oklch(0.85 0.12 130), oklch(0.45 0.1 150))\" data-fh-slot=\"media\"></span><b class=\"fh-tile__title\" data-fh-slot=\"title\">Meadow</b><i class=\"fh-icon fh-icon--check fh-tile__go\" aria-hidden=\"true\" data-fh-slot=\"link\"></i></button></li>\n  <li><button class=\"fh-tile fh-tile--option fh-tile--swatch\" type=\"button\" aria-pressed=\"false\" title=\"Dune\" data-fh=\"TIL\" data-fh-slot=\"items\"><span class=\"fh-tile__media\" style=\"background-image: linear-gradient(170deg, oklch(0.9 0.05 80), oklch(0.65 0.09 60))\" data-fh-slot=\"media\"></span><b class=\"fh-tile__title\" data-fh-slot=\"title\">Dune</b><i class=\"fh-icon fh-icon--check fh-tile__go\" aria-hidden=\"true\" data-fh-slot=\"link\"></i></button></li>\n  <li><button class=\"fh-tile fh-tile--option fh-tile--swatch\" type=\"button\" aria-pressed=\"false\" title=\"Ink\" data-fh=\"TIL\" data-fh-slot=\"items\"><span class=\"fh-tile__media\" style=\"background-image: radial-gradient(70% 70% at 30% 30%, oklch(0.45 0 0), oklch(0.15 0 0))\" data-fh-slot=\"media\"></span><b class=\"fh-tile__title\" data-fh-slot=\"title\">Ink</b><i class=\"fh-icon fh-icon--check fh-tile__go\" aria-hidden=\"true\" data-fh-slot=\"link\"></i></button></li>\n</ul>",
-          "tier": "free"
-        },
-        {
-          "id": "TIL-3.4",
-          "group": "TIL-3",
-          "name": "Option tile, colour",
-          "classes": [
-            "fh-tiles",
-            "fh-tiles--options",
-            "fh-tile",
-            "fh-tile--option",
-            "fh-tile--colour",
-            "fh-tile__media",
-            "fh-tile__media--auto",
-            "fh-tile__code",
-            "fh-tile__title",
-            "fh-tile__note",
-            "fh-icon",
-            "fh-tile__go"
-          ],
-          "config": {},
-          "markup": "<ul class=\"fh-tiles fh-tiles--options\" aria-label=\"Theme colour\" data-fh=\"TIL-3.4\">\n  <li><button class=\"fh-tile fh-tile--option fh-tile--colour\" type=\"button\" aria-pressed=\"false\" style=\"--fh-tile-tone: var(--fh-color-accent)\" data-fh=\"TIL\" data-fh-slot=\"items\"><span class=\"fh-tile__media fh-tile__media--auto\"><span class=\"fh-tile__code\" data-fh-slot=\"key\">Auto</span></span><b class=\"fh-tile__title\" data-fh-slot=\"title\">From backdrop</b><span class=\"fh-tile__note\" data-fh-slot=\"note\">Follows the photo</span><i class=\"fh-icon fh-icon--check fh-tile__go\" aria-hidden=\"true\" data-fh-slot=\"link\"></i></button></li>\n  <li><button class=\"fh-tile fh-tile--option fh-tile--colour\" type=\"button\" aria-pressed=\"false\" style=\"--fh-tile-tone: #ff5a1f\" data-fh=\"TIL\" data-fh-slot=\"items\"><span class=\"fh-tile__media\"><span class=\"fh-tile__code\" data-fh-slot=\"key\">#FF5A1F</span></span><b class=\"fh-tile__title\" data-fh-slot=\"title\">Firehorse</b><span class=\"fh-tile__note\" data-fh-slot=\"note\">The house colour</span><i class=\"fh-icon fh-icon--check fh-tile__go\" aria-hidden=\"true\" data-fh-slot=\"link\"></i></button></li>\n  <li><button class=\"fh-tile fh-tile--option fh-tile--colour\" type=\"button\" aria-pressed=\"false\" style=\"--fh-tile-tone: #f59e0b\" data-fh=\"TIL\" data-fh-slot=\"items\"><span class=\"fh-tile__media\"><span class=\"fh-tile__code\" data-fh-slot=\"key\">#F59E0B</span></span><b class=\"fh-tile__title\" data-fh-slot=\"title\">Amber</b><span class=\"fh-tile__note\" data-fh-slot=\"note\">Warm · golden</span><i class=\"fh-icon fh-icon--check fh-tile__go\" aria-hidden=\"true\" data-fh-slot=\"link\"></i></button></li>\n  <li><button class=\"fh-tile fh-tile--option fh-tile--colour\" type=\"button\" aria-pressed=\"true\" style=\"--fh-tile-tone: #10b981\" data-fh=\"TIL\" data-fh-slot=\"items\"><span class=\"fh-tile__media\"><span class=\"fh-tile__code\" data-fh-slot=\"key\">#10B981</span></span><b class=\"fh-tile__title\" data-fh-slot=\"title\">Emerald</b><span class=\"fh-tile__note\" data-fh-slot=\"note\">Fresh · calm</span><i class=\"fh-icon fh-icon--check fh-tile__go\" aria-hidden=\"true\" data-fh-slot=\"link\"></i></button></li>\n  <li><button class=\"fh-tile fh-tile--option fh-tile--colour\" type=\"button\" aria-pressed=\"false\" style=\"--fh-tile-tone: #3b82f6\" data-fh=\"TIL\" data-fh-slot=\"items\"><span class=\"fh-tile__media\"><span class=\"fh-tile__code\" data-fh-slot=\"key\">#3B82F6</span></span><b class=\"fh-tile__title\" data-fh-slot=\"title\">Blue</b><span class=\"fh-tile__note\" data-fh-slot=\"note\">Clear · steady</span><i class=\"fh-icon fh-icon--check fh-tile__go\" aria-hidden=\"true\" data-fh-slot=\"link\"></i></button></li>\n</ul>",
-          "tier": "free"
         }
       ],
       "stageClasses": [
@@ -7447,16 +7339,7 @@
         "fh-tile--row",
         "fh-tiles--launch",
         "fh-tile--compact",
-        "fh-tile--command",
-        "fh-tiles--options",
-        "fh-tile--option",
-        "fh-tile__media",
-        "fh-tile__specimen",
-        "fh-tiles--swatches",
-        "fh-tile--swatch",
-        "fh-tile--colour",
-        "fh-tile__media--auto",
-        "fh-tile__code"
+        "fh-tile--command"
       ],
       "layer": "composite",
       "transparent": false,
@@ -7666,139 +7549,6 @@
           "child": "TIL",
           "slot": "items",
           "order": 3,
-          "source": "specimen"
-        },
-        {
-          "parent": "TIL-3.1",
-          "child": "TIL",
-          "slot": "items",
-          "order": 1,
-          "source": "specimen"
-        },
-        {
-          "parent": "TIL-3.1",
-          "child": "TIL",
-          "slot": "items",
-          "order": 2,
-          "source": "specimen"
-        },
-        {
-          "parent": "TIL-3.1",
-          "child": "TIL",
-          "slot": "items",
-          "order": 3,
-          "source": "specimen"
-        },
-        {
-          "parent": "TIL-3.1",
-          "child": "TIL",
-          "slot": "items",
-          "order": 4,
-          "source": "specimen"
-        },
-        {
-          "parent": "TIL-3.2",
-          "child": "TIL",
-          "slot": "items",
-          "order": 1,
-          "source": "specimen"
-        },
-        {
-          "parent": "TIL-3.2",
-          "child": "TIL",
-          "slot": "items",
-          "order": 2,
-          "source": "specimen"
-        },
-        {
-          "parent": "TIL-3.2",
-          "child": "TIL",
-          "slot": "items",
-          "order": 3,
-          "source": "specimen"
-        },
-        {
-          "parent": "TIL-3.2",
-          "child": "TIL",
-          "slot": "items",
-          "order": 4,
-          "source": "specimen"
-        },
-        {
-          "parent": "TIL-3.3",
-          "child": "TIL",
-          "slot": "items",
-          "order": 1,
-          "source": "specimen"
-        },
-        {
-          "parent": "TIL-3.3",
-          "child": "TIL",
-          "slot": "items",
-          "order": 2,
-          "source": "specimen"
-        },
-        {
-          "parent": "TIL-3.3",
-          "child": "TIL",
-          "slot": "items",
-          "order": 3,
-          "source": "specimen"
-        },
-        {
-          "parent": "TIL-3.3",
-          "child": "TIL",
-          "slot": "items",
-          "order": 4,
-          "source": "specimen"
-        },
-        {
-          "parent": "TIL-3.3",
-          "child": "TIL",
-          "slot": "items",
-          "order": 5,
-          "source": "specimen"
-        },
-        {
-          "parent": "TIL-3.3",
-          "child": "TIL",
-          "slot": "items",
-          "order": 6,
-          "source": "specimen"
-        },
-        {
-          "parent": "TIL-3.4",
-          "child": "TIL",
-          "slot": "items",
-          "order": 1,
-          "source": "specimen"
-        },
-        {
-          "parent": "TIL-3.4",
-          "child": "TIL",
-          "slot": "items",
-          "order": 2,
-          "source": "specimen"
-        },
-        {
-          "parent": "TIL-3.4",
-          "child": "TIL",
-          "slot": "items",
-          "order": 3,
-          "source": "specimen"
-        },
-        {
-          "parent": "TIL-3.4",
-          "child": "TIL",
-          "slot": "items",
-          "order": 4,
-          "source": "specimen"
-        },
-        {
-          "parent": "TIL-3.4",
-          "child": "TIL",
-          "slot": "items",
-          "order": 5,
           "source": "specimen"
         }
       ],
@@ -10061,12 +9811,14 @@
         "fh-menu--display",
         "fh-menu__hint",
         "fh-menu__grid",
-        "fh-menu__line",
+        "fh-option",
+        "fh-option__preview",
         "fh-value",
         "fh-value--dot",
         "fh-badge",
         "fh-badge--dot",
-        "fh-menu__name",
+        "fh-option__name",
+        "fh-option__note",
         "fh-value--chip",
         "fh-chip",
         "fh-chip--tone",
@@ -10217,14 +9969,14 @@
             "fh-menu__label",
             "fh-menu__hint",
             "fh-menu__grid",
-            "fh-menu__item",
-            "fh-menu__line",
+            "fh-option",
+            "fh-option__preview",
             "fh-value",
             "fh-value--dot",
             "fh-badge",
             "fh-badge--dot",
-            "fh-menu__name",
-            "fh-menu__note",
+            "fh-option__name",
+            "fh-option__note",
             "fh-value--chip",
             "fh-chip",
             "fh-chip--tone",
@@ -10236,7 +9988,7 @@
             "fh-icon"
           ],
           "config": {},
-          "markup": "<div class=\"fh-menu fh-menu--rich fh-menu--display\" role=\"menu\" aria-label=\"Stage, display (static)\" style=\"position: static; display: block; margin: 0; opacity: 1; translate: none; max-block-size: none\" data-fh=\"DRP-4.2\">\n  <header class=\"fh-menu__head\"><span class=\"fh-menu__title\" data-fh-slot=\"title\">Stage</span><span class=\"fh-menu__label\" data-fh-slot=\"label\">Display as</span><small class=\"fh-menu__hint\">2 options · saved in this browser</small></header>\n  <div class=\"fh-menu__grid\">\n    <button class=\"fh-menu__item\" type=\"button\" role=\"menuitemradio\" aria-checked=\"false\"><span class=\"fh-menu__line\"><span class=\"fh-value fh-value--dot\" data-tone=\"amber\" data-fh=\"VAL-1.1\" data-fh-slot=\"body\"><span class=\"fh-badge fh-badge--dot\"></span>Proposal</span></span><span class=\"fh-menu__name\">Dot and word</span><small class=\"fh-menu__note\">Default</small></button>\n    <button class=\"fh-menu__item\" type=\"button\" role=\"menuitemradio\" aria-checked=\"true\"><span class=\"fh-menu__line\"><span class=\"fh-value fh-value--chip\" data-fh=\"VAL-1.2\" data-fh-slot=\"body\"><span class=\"fh-chip fh-chip--tone fh-chip--sm\" data-tone=\"amber\" data-fh=\"CHP\">Proposal</span></span></span><span class=\"fh-menu__name\">Toned chip</span></button>\n      </div>\n  <div class=\"fh-action-rail fh-action-rail--fill\" data-fh=\"ACR-1.1\" data-fh-slot=\"actions\"><button class=\"fh-button fh-button--ghost\" data-fh=\"BTN\" data-fh-slot=\"actions\" type=\"button\" role=\"menuitem\"><i class=\"fh-icon fh-icon--rotate-ccw\" aria-hidden=\"true\"></i>Reset to default</button></div>\n</div>",
+          "markup": "<div class=\"fh-menu fh-menu--rich fh-menu--display\" role=\"menu\" aria-label=\"Stage, display (static)\" style=\"position: static; display: block; margin: 0; opacity: 1; translate: none; max-block-size: none\" data-fh=\"DRP-4.2\">\n  <header class=\"fh-menu__head\"><span class=\"fh-menu__title\" data-fh-slot=\"title\">Stage</span><span class=\"fh-menu__label\" data-fh-slot=\"label\">Display as</span><small class=\"fh-menu__hint\">2 options · saved in this browser</small></header>\n  <div class=\"fh-menu__grid\">\n    <button class=\"fh-option\" type=\"button\" data-fh=\"OPT\" data-fh-slot=\"items\" role=\"menuitemradio\" aria-checked=\"false\"><span class=\"fh-option__preview\"><span class=\"fh-value fh-value--dot\" data-tone=\"amber\" data-fh=\"VAL-1.1\" data-fh-slot=\"body\"><span class=\"fh-badge fh-badge--dot\"></span>Proposal</span></span><span class=\"fh-option__name\">Dot and word</span><small class=\"fh-option__note\">Default</small></button>\n    <button class=\"fh-option\" type=\"button\" data-fh=\"OPT\" data-fh-slot=\"items\" role=\"menuitemradio\" aria-checked=\"true\"><span class=\"fh-option__preview\"><span class=\"fh-value fh-value--chip\" data-fh=\"VAL-1.2\" data-fh-slot=\"body\"><span class=\"fh-chip fh-chip--tone fh-chip--sm\" data-tone=\"amber\" data-fh=\"CHP\">Proposal</span></span></span><span class=\"fh-option__name\">Toned chip</span></button>\n      </div>\n  <div class=\"fh-action-rail fh-action-rail--fill\" data-fh=\"ACR-1.1\" data-fh-slot=\"actions\"><button class=\"fh-button fh-button--ghost\" data-fh=\"BTN\" data-fh-slot=\"actions\" type=\"button\" role=\"menuitem\"><i class=\"fh-icon fh-icon--rotate-ccw\" aria-hidden=\"true\"></i>Reset to default</button></div>\n</div>",
           "tier": "free"
         }
       ],
@@ -10294,7 +10046,10 @@
         "fh-menu--display",
         "fh-menu__hint",
         "fh-menu__grid",
-        "fh-menu__name",
+        "fh-option",
+        "fh-option__preview",
+        "fh-option__name",
+        "fh-option__note",
         "fh-action-rail",
         "fh-action-rail--fill",
         "fh-button--ghost"
@@ -10375,7 +10130,8 @@
           "cardinality": "many",
           "required": false,
           "accepts": [
-            "TIL"
+            "TIL",
+            "OPT"
           ],
           "default": "TIL"
         }
@@ -10428,6 +10184,20 @@
           "child": "ACR-1.1",
           "slot": "actions",
           "order": 1,
+          "source": "specimen"
+        },
+        {
+          "parent": "DRP-4.2",
+          "child": "OPT",
+          "slot": "items",
+          "order": 1,
+          "source": "specimen"
+        },
+        {
+          "parent": "DRP-4.2",
+          "child": "OPT",
+          "slot": "items",
+          "order": 2,
           "source": "specimen"
         }
       ],
@@ -13502,6 +13272,325 @@
       "transparent": false,
       "slots": [],
       "compositions": [],
+      "tier": "free"
+    },
+    {
+      "id": "OPT",
+      "name": "Option",
+      "section": "Fields & choices",
+      "anchor": "c-option",
+      "page": "/forms/",
+      "url": "https://firehorse.rascode.dev/forms/option/",
+      "summary": "A pick: a preview, a name, a quiet note and a check when it is the one picked. A row (the Display menu, the level switcher, sort, fields and filters: in a list the rows share their columns) or a tile (a backdrop, a typeface, a photo, a colour). Neutral unless it takes a tone; hover never turns the accent. Each row runs extra small to extra large.",
+      "classes": [
+        "fh-cluster",
+        "fh-options",
+        "fh-option",
+        "fh-cube",
+        "fh-cube--icon",
+        "fh-cube--soft",
+        "fh-icon",
+        "fh-option__name",
+        "fh-option__note",
+        "fh-options--tiles",
+        "fh-option--tile",
+        "fh-option__media",
+        "fh-option__specimen",
+        "fh-options--swatches",
+        "fh-option--swatch",
+        "fh-option--colour",
+        "fh-option__code"
+      ],
+      "markup": "<div class=\"fh-cluster\" style=\"flex-wrap: nowrap; align-items: flex-start\"><div data-fh-size=\"xs\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-options\" data-fh=\"OPT-1.1\" role=\"menu\" aria-label=\"Show as\"><button class=\"fh-option\" type=\"button\" role=\"menuitemradio\" aria-checked=\"true\" data-fh=\"OPT\" data-fh-slot=\"items\"><span class=\"fh-cube fh-cube--icon fh-cube--soft\" data-fh=\"CUB\" data-fh-slot=\"mark\"><i class=\"fh-icon fh-icon--table-2\" aria-hidden=\"true\"></i></span><span class=\"fh-option__name\" data-fh-slot=\"name\">Data</span><small class=\"fh-option__note\" data-fh-slot=\"note\">Every field</small></button><button class=\"fh-option\" type=\"button\" role=\"menuitemradio\" aria-checked=\"false\" data-fh=\"OPT\" data-fh-slot=\"items\"><span class=\"fh-cube fh-cube--icon fh-cube--soft\" data-fh=\"CUB\" data-fh-slot=\"mark\"><i class=\"fh-icon fh-icon--list\" aria-hidden=\"true\"></i></span><span class=\"fh-option__name\" data-fh-slot=\"name\">List</span><small class=\"fh-option__note\" data-fh-slot=\"note\">A title and a line</small></button><button class=\"fh-option\" type=\"button\" role=\"menuitemradio\" aria-checked=\"false\" data-fh=\"OPT\" data-fh-slot=\"items\"><span class=\"fh-cube fh-cube--icon fh-cube--soft\" data-fh=\"CUB\" data-fh-slot=\"mark\"><i class=\"fh-icon fh-icon--layout-grid\" aria-hidden=\"true\"></i></span><span class=\"fh-option__name\" data-fh-slot=\"name\">Gallery</span><small class=\"fh-option__note\" data-fh-slot=\"note\">Records as tiles</small></button></div></div><div data-fh-size=\"sm\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-options\" data-fh=\"OPT-1.1\" role=\"menu\" aria-label=\"Show as\"><button class=\"fh-option\" type=\"button\" role=\"menuitemradio\" aria-checked=\"true\" data-fh=\"OPT\" data-fh-slot=\"items\"><span class=\"fh-cube fh-cube--icon fh-cube--soft\" data-fh=\"CUB\" data-fh-slot=\"mark\"><i class=\"fh-icon fh-icon--table-2\" aria-hidden=\"true\"></i></span><span class=\"fh-option__name\" data-fh-slot=\"name\">Data</span><small class=\"fh-option__note\" data-fh-slot=\"note\">Every field</small></button><button class=\"fh-option\" type=\"button\" role=\"menuitemradio\" aria-checked=\"false\" data-fh=\"OPT\" data-fh-slot=\"items\"><span class=\"fh-cube fh-cube--icon fh-cube--soft\" data-fh=\"CUB\" data-fh-slot=\"mark\"><i class=\"fh-icon fh-icon--list\" aria-hidden=\"true\"></i></span><span class=\"fh-option__name\" data-fh-slot=\"name\">List</span><small class=\"fh-option__note\" data-fh-slot=\"note\">A title and a line</small></button><button class=\"fh-option\" type=\"button\" role=\"menuitemradio\" aria-checked=\"false\" data-fh=\"OPT\" data-fh-slot=\"items\"><span class=\"fh-cube fh-cube--icon fh-cube--soft\" data-fh=\"CUB\" data-fh-slot=\"mark\"><i class=\"fh-icon fh-icon--layout-grid\" aria-hidden=\"true\"></i></span><span class=\"fh-option__name\" data-fh-slot=\"name\">Gallery</span><small class=\"fh-option__note\" data-fh-slot=\"note\">Records as tiles</small></button></div></div><div data-fh-size=\"md\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-options\" data-fh=\"OPT-1.1\" role=\"menu\" aria-label=\"Show as\"><button class=\"fh-option\" type=\"button\" role=\"menuitemradio\" aria-checked=\"true\" data-fh=\"OPT\" data-fh-slot=\"items\"><span class=\"fh-cube fh-cube--icon fh-cube--soft\" data-fh=\"CUB\" data-fh-slot=\"mark\"><i class=\"fh-icon fh-icon--table-2\" aria-hidden=\"true\"></i></span><span class=\"fh-option__name\" data-fh-slot=\"name\">Data</span><small class=\"fh-option__note\" data-fh-slot=\"note\">Every field</small></button><button class=\"fh-option\" type=\"button\" role=\"menuitemradio\" aria-checked=\"false\" data-fh=\"OPT\" data-fh-slot=\"items\"><span class=\"fh-cube fh-cube--icon fh-cube--soft\" data-fh=\"CUB\" data-fh-slot=\"mark\"><i class=\"fh-icon fh-icon--list\" aria-hidden=\"true\"></i></span><span class=\"fh-option__name\" data-fh-slot=\"name\">List</span><small class=\"fh-option__note\" data-fh-slot=\"note\">A title and a line</small></button><button class=\"fh-option\" type=\"button\" role=\"menuitemradio\" aria-checked=\"false\" data-fh=\"OPT\" data-fh-slot=\"items\"><span class=\"fh-cube fh-cube--icon fh-cube--soft\" data-fh=\"CUB\" data-fh-slot=\"mark\"><i class=\"fh-icon fh-icon--layout-grid\" aria-hidden=\"true\"></i></span><span class=\"fh-option__name\" data-fh-slot=\"name\">Gallery</span><small class=\"fh-option__note\" data-fh-slot=\"note\">Records as tiles</small></button></div></div><div data-fh-size=\"lg\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-options\" data-fh=\"OPT-1.1\" role=\"menu\" aria-label=\"Show as\"><button class=\"fh-option\" type=\"button\" role=\"menuitemradio\" aria-checked=\"true\" data-fh=\"OPT\" data-fh-slot=\"items\"><span class=\"fh-cube fh-cube--icon fh-cube--soft\" data-fh=\"CUB\" data-fh-slot=\"mark\"><i class=\"fh-icon fh-icon--table-2\" aria-hidden=\"true\"></i></span><span class=\"fh-option__name\" data-fh-slot=\"name\">Data</span><small class=\"fh-option__note\" data-fh-slot=\"note\">Every field</small></button><button class=\"fh-option\" type=\"button\" role=\"menuitemradio\" aria-checked=\"false\" data-fh=\"OPT\" data-fh-slot=\"items\"><span class=\"fh-cube fh-cube--icon fh-cube--soft\" data-fh=\"CUB\" data-fh-slot=\"mark\"><i class=\"fh-icon fh-icon--list\" aria-hidden=\"true\"></i></span><span class=\"fh-option__name\" data-fh-slot=\"name\">List</span><small class=\"fh-option__note\" data-fh-slot=\"note\">A title and a line</small></button><button class=\"fh-option\" type=\"button\" role=\"menuitemradio\" aria-checked=\"false\" data-fh=\"OPT\" data-fh-slot=\"items\"><span class=\"fh-cube fh-cube--icon fh-cube--soft\" data-fh=\"CUB\" data-fh-slot=\"mark\"><i class=\"fh-icon fh-icon--layout-grid\" aria-hidden=\"true\"></i></span><span class=\"fh-option__name\" data-fh-slot=\"name\">Gallery</span><small class=\"fh-option__note\" data-fh-slot=\"note\">Records as tiles</small></button></div></div><div data-fh-size=\"xl\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-options\" data-fh=\"OPT-1.1\" role=\"menu\" aria-label=\"Show as\"><button class=\"fh-option\" type=\"button\" role=\"menuitemradio\" aria-checked=\"true\" data-fh=\"OPT\" data-fh-slot=\"items\"><span class=\"fh-cube fh-cube--icon fh-cube--soft\" data-fh=\"CUB\" data-fh-slot=\"mark\"><i class=\"fh-icon fh-icon--table-2\" aria-hidden=\"true\"></i></span><span class=\"fh-option__name\" data-fh-slot=\"name\">Data</span><small class=\"fh-option__note\" data-fh-slot=\"note\">Every field</small></button><button class=\"fh-option\" type=\"button\" role=\"menuitemradio\" aria-checked=\"false\" data-fh=\"OPT\" data-fh-slot=\"items\"><span class=\"fh-cube fh-cube--icon fh-cube--soft\" data-fh=\"CUB\" data-fh-slot=\"mark\"><i class=\"fh-icon fh-icon--list\" aria-hidden=\"true\"></i></span><span class=\"fh-option__name\" data-fh-slot=\"name\">List</span><small class=\"fh-option__note\" data-fh-slot=\"note\">A title and a line</small></button><button class=\"fh-option\" type=\"button\" role=\"menuitemradio\" aria-checked=\"false\" data-fh=\"OPT\" data-fh-slot=\"items\"><span class=\"fh-cube fh-cube--icon fh-cube--soft\" data-fh=\"CUB\" data-fh-slot=\"mark\"><i class=\"fh-icon fh-icon--layout-grid\" aria-hidden=\"true\"></i></span><span class=\"fh-option__name\" data-fh-slot=\"name\">Gallery</span><small class=\"fh-option__note\" data-fh-slot=\"note\">Records as tiles</small></button></div></div></div>",
+      "groups": [
+        {
+          "id": "OPT-1",
+          "name": "Option",
+          "summary": "",
+          "variants": [
+            "OPT-1.1",
+            "OPT-1.2",
+            "OPT-1.3",
+            "OPT-1.4",
+            "OPT-1.5"
+          ],
+          "markup": "<div class=\"fh-cluster\" style=\"flex-wrap: nowrap; align-items: flex-start\"><div data-fh-size=\"xs\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-options\" data-fh=\"OPT-1.1\" role=\"menu\" aria-label=\"Show as\"><button class=\"fh-option\" type=\"button\" role=\"menuitemradio\" aria-checked=\"true\" data-fh=\"OPT\" data-fh-slot=\"items\"><span class=\"fh-cube fh-cube--icon fh-cube--soft\" data-fh=\"CUB\" data-fh-slot=\"mark\"><i class=\"fh-icon fh-icon--table-2\" aria-hidden=\"true\"></i></span><span class=\"fh-option__name\" data-fh-slot=\"name\">Data</span><small class=\"fh-option__note\" data-fh-slot=\"note\">Every field</small></button><button class=\"fh-option\" type=\"button\" role=\"menuitemradio\" aria-checked=\"false\" data-fh=\"OPT\" data-fh-slot=\"items\"><span class=\"fh-cube fh-cube--icon fh-cube--soft\" data-fh=\"CUB\" data-fh-slot=\"mark\"><i class=\"fh-icon fh-icon--list\" aria-hidden=\"true\"></i></span><span class=\"fh-option__name\" data-fh-slot=\"name\">List</span><small class=\"fh-option__note\" data-fh-slot=\"note\">A title and a line</small></button><button class=\"fh-option\" type=\"button\" role=\"menuitemradio\" aria-checked=\"false\" data-fh=\"OPT\" data-fh-slot=\"items\"><span class=\"fh-cube fh-cube--icon fh-cube--soft\" data-fh=\"CUB\" data-fh-slot=\"mark\"><i class=\"fh-icon fh-icon--layout-grid\" aria-hidden=\"true\"></i></span><span class=\"fh-option__name\" data-fh-slot=\"name\">Gallery</span><small class=\"fh-option__note\" data-fh-slot=\"note\">Records as tiles</small></button></div></div><div data-fh-size=\"sm\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-options\" data-fh=\"OPT-1.1\" role=\"menu\" aria-label=\"Show as\"><button class=\"fh-option\" type=\"button\" role=\"menuitemradio\" aria-checked=\"true\" data-fh=\"OPT\" data-fh-slot=\"items\"><span class=\"fh-cube fh-cube--icon fh-cube--soft\" data-fh=\"CUB\" data-fh-slot=\"mark\"><i class=\"fh-icon fh-icon--table-2\" aria-hidden=\"true\"></i></span><span class=\"fh-option__name\" data-fh-slot=\"name\">Data</span><small class=\"fh-option__note\" data-fh-slot=\"note\">Every field</small></button><button class=\"fh-option\" type=\"button\" role=\"menuitemradio\" aria-checked=\"false\" data-fh=\"OPT\" data-fh-slot=\"items\"><span class=\"fh-cube fh-cube--icon fh-cube--soft\" data-fh=\"CUB\" data-fh-slot=\"mark\"><i class=\"fh-icon fh-icon--list\" aria-hidden=\"true\"></i></span><span class=\"fh-option__name\" data-fh-slot=\"name\">List</span><small class=\"fh-option__note\" data-fh-slot=\"note\">A title and a line</small></button><button class=\"fh-option\" type=\"button\" role=\"menuitemradio\" aria-checked=\"false\" data-fh=\"OPT\" data-fh-slot=\"items\"><span class=\"fh-cube fh-cube--icon fh-cube--soft\" data-fh=\"CUB\" data-fh-slot=\"mark\"><i class=\"fh-icon fh-icon--layout-grid\" aria-hidden=\"true\"></i></span><span class=\"fh-option__name\" data-fh-slot=\"name\">Gallery</span><small class=\"fh-option__note\" data-fh-slot=\"note\">Records as tiles</small></button></div></div><div data-fh-size=\"md\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-options\" data-fh=\"OPT-1.1\" role=\"menu\" aria-label=\"Show as\"><button class=\"fh-option\" type=\"button\" role=\"menuitemradio\" aria-checked=\"true\" data-fh=\"OPT\" data-fh-slot=\"items\"><span class=\"fh-cube fh-cube--icon fh-cube--soft\" data-fh=\"CUB\" data-fh-slot=\"mark\"><i class=\"fh-icon fh-icon--table-2\" aria-hidden=\"true\"></i></span><span class=\"fh-option__name\" data-fh-slot=\"name\">Data</span><small class=\"fh-option__note\" data-fh-slot=\"note\">Every field</small></button><button class=\"fh-option\" type=\"button\" role=\"menuitemradio\" aria-checked=\"false\" data-fh=\"OPT\" data-fh-slot=\"items\"><span class=\"fh-cube fh-cube--icon fh-cube--soft\" data-fh=\"CUB\" data-fh-slot=\"mark\"><i class=\"fh-icon fh-icon--list\" aria-hidden=\"true\"></i></span><span class=\"fh-option__name\" data-fh-slot=\"name\">List</span><small class=\"fh-option__note\" data-fh-slot=\"note\">A title and a line</small></button><button class=\"fh-option\" type=\"button\" role=\"menuitemradio\" aria-checked=\"false\" data-fh=\"OPT\" data-fh-slot=\"items\"><span class=\"fh-cube fh-cube--icon fh-cube--soft\" data-fh=\"CUB\" data-fh-slot=\"mark\"><i class=\"fh-icon fh-icon--layout-grid\" aria-hidden=\"true\"></i></span><span class=\"fh-option__name\" data-fh-slot=\"name\">Gallery</span><small class=\"fh-option__note\" data-fh-slot=\"note\">Records as tiles</small></button></div></div><div data-fh-size=\"lg\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-options\" data-fh=\"OPT-1.1\" role=\"menu\" aria-label=\"Show as\"><button class=\"fh-option\" type=\"button\" role=\"menuitemradio\" aria-checked=\"true\" data-fh=\"OPT\" data-fh-slot=\"items\"><span class=\"fh-cube fh-cube--icon fh-cube--soft\" data-fh=\"CUB\" data-fh-slot=\"mark\"><i class=\"fh-icon fh-icon--table-2\" aria-hidden=\"true\"></i></span><span class=\"fh-option__name\" data-fh-slot=\"name\">Data</span><small class=\"fh-option__note\" data-fh-slot=\"note\">Every field</small></button><button class=\"fh-option\" type=\"button\" role=\"menuitemradio\" aria-checked=\"false\" data-fh=\"OPT\" data-fh-slot=\"items\"><span class=\"fh-cube fh-cube--icon fh-cube--soft\" data-fh=\"CUB\" data-fh-slot=\"mark\"><i class=\"fh-icon fh-icon--list\" aria-hidden=\"true\"></i></span><span class=\"fh-option__name\" data-fh-slot=\"name\">List</span><small class=\"fh-option__note\" data-fh-slot=\"note\">A title and a line</small></button><button class=\"fh-option\" type=\"button\" role=\"menuitemradio\" aria-checked=\"false\" data-fh=\"OPT\" data-fh-slot=\"items\"><span class=\"fh-cube fh-cube--icon fh-cube--soft\" data-fh=\"CUB\" data-fh-slot=\"mark\"><i class=\"fh-icon fh-icon--layout-grid\" aria-hidden=\"true\"></i></span><span class=\"fh-option__name\" data-fh-slot=\"name\">Gallery</span><small class=\"fh-option__note\" data-fh-slot=\"note\">Records as tiles</small></button></div></div><div data-fh-size=\"xl\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-options\" data-fh=\"OPT-1.1\" role=\"menu\" aria-label=\"Show as\"><button class=\"fh-option\" type=\"button\" role=\"menuitemradio\" aria-checked=\"true\" data-fh=\"OPT\" data-fh-slot=\"items\"><span class=\"fh-cube fh-cube--icon fh-cube--soft\" data-fh=\"CUB\" data-fh-slot=\"mark\"><i class=\"fh-icon fh-icon--table-2\" aria-hidden=\"true\"></i></span><span class=\"fh-option__name\" data-fh-slot=\"name\">Data</span><small class=\"fh-option__note\" data-fh-slot=\"note\">Every field</small></button><button class=\"fh-option\" type=\"button\" role=\"menuitemradio\" aria-checked=\"false\" data-fh=\"OPT\" data-fh-slot=\"items\"><span class=\"fh-cube fh-cube--icon fh-cube--soft\" data-fh=\"CUB\" data-fh-slot=\"mark\"><i class=\"fh-icon fh-icon--list\" aria-hidden=\"true\"></i></span><span class=\"fh-option__name\" data-fh-slot=\"name\">List</span><small class=\"fh-option__note\" data-fh-slot=\"note\">A title and a line</small></button><button class=\"fh-option\" type=\"button\" role=\"menuitemradio\" aria-checked=\"false\" data-fh=\"OPT\" data-fh-slot=\"items\"><span class=\"fh-cube fh-cube--icon fh-cube--soft\" data-fh=\"CUB\" data-fh-slot=\"mark\"><i class=\"fh-icon fh-icon--layout-grid\" aria-hidden=\"true\"></i></span><span class=\"fh-option__name\" data-fh-slot=\"name\">Gallery</span><small class=\"fh-option__note\" data-fh-slot=\"note\">Records as tiles</small></button></div></div></div>",
+          "markupFrom": "variant"
+        }
+      ],
+      "variants": [
+        {
+          "id": "OPT-1.1",
+          "group": "OPT-1",
+          "name": "Row",
+          "classes": [
+            "fh-cluster",
+            "fh-options",
+            "fh-option",
+            "fh-cube",
+            "fh-cube--icon",
+            "fh-cube--soft",
+            "fh-icon",
+            "fh-option__name",
+            "fh-option__note"
+          ],
+          "config": {},
+          "markup": "<div class=\"fh-cluster\" style=\"flex-wrap: nowrap; align-items: flex-start\"><div data-fh-size=\"xs\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-options\" data-fh=\"OPT-1.1\" role=\"menu\" aria-label=\"Show as\"><button class=\"fh-option\" type=\"button\" role=\"menuitemradio\" aria-checked=\"true\" data-fh=\"OPT\" data-fh-slot=\"items\"><span class=\"fh-cube fh-cube--icon fh-cube--soft\" data-fh=\"CUB\" data-fh-slot=\"mark\"><i class=\"fh-icon fh-icon--table-2\" aria-hidden=\"true\"></i></span><span class=\"fh-option__name\" data-fh-slot=\"name\">Data</span><small class=\"fh-option__note\" data-fh-slot=\"note\">Every field</small></button><button class=\"fh-option\" type=\"button\" role=\"menuitemradio\" aria-checked=\"false\" data-fh=\"OPT\" data-fh-slot=\"items\"><span class=\"fh-cube fh-cube--icon fh-cube--soft\" data-fh=\"CUB\" data-fh-slot=\"mark\"><i class=\"fh-icon fh-icon--list\" aria-hidden=\"true\"></i></span><span class=\"fh-option__name\" data-fh-slot=\"name\">List</span><small class=\"fh-option__note\" data-fh-slot=\"note\">A title and a line</small></button><button class=\"fh-option\" type=\"button\" role=\"menuitemradio\" aria-checked=\"false\" data-fh=\"OPT\" data-fh-slot=\"items\"><span class=\"fh-cube fh-cube--icon fh-cube--soft\" data-fh=\"CUB\" data-fh-slot=\"mark\"><i class=\"fh-icon fh-icon--layout-grid\" aria-hidden=\"true\"></i></span><span class=\"fh-option__name\" data-fh-slot=\"name\">Gallery</span><small class=\"fh-option__note\" data-fh-slot=\"note\">Records as tiles</small></button></div></div><div data-fh-size=\"sm\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-options\" data-fh=\"OPT-1.1\" role=\"menu\" aria-label=\"Show as\"><button class=\"fh-option\" type=\"button\" role=\"menuitemradio\" aria-checked=\"true\" data-fh=\"OPT\" data-fh-slot=\"items\"><span class=\"fh-cube fh-cube--icon fh-cube--soft\" data-fh=\"CUB\" data-fh-slot=\"mark\"><i class=\"fh-icon fh-icon--table-2\" aria-hidden=\"true\"></i></span><span class=\"fh-option__name\" data-fh-slot=\"name\">Data</span><small class=\"fh-option__note\" data-fh-slot=\"note\">Every field</small></button><button class=\"fh-option\" type=\"button\" role=\"menuitemradio\" aria-checked=\"false\" data-fh=\"OPT\" data-fh-slot=\"items\"><span class=\"fh-cube fh-cube--icon fh-cube--soft\" data-fh=\"CUB\" data-fh-slot=\"mark\"><i class=\"fh-icon fh-icon--list\" aria-hidden=\"true\"></i></span><span class=\"fh-option__name\" data-fh-slot=\"name\">List</span><small class=\"fh-option__note\" data-fh-slot=\"note\">A title and a line</small></button><button class=\"fh-option\" type=\"button\" role=\"menuitemradio\" aria-checked=\"false\" data-fh=\"OPT\" data-fh-slot=\"items\"><span class=\"fh-cube fh-cube--icon fh-cube--soft\" data-fh=\"CUB\" data-fh-slot=\"mark\"><i class=\"fh-icon fh-icon--layout-grid\" aria-hidden=\"true\"></i></span><span class=\"fh-option__name\" data-fh-slot=\"name\">Gallery</span><small class=\"fh-option__note\" data-fh-slot=\"note\">Records as tiles</small></button></div></div><div data-fh-size=\"md\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-options\" data-fh=\"OPT-1.1\" role=\"menu\" aria-label=\"Show as\"><button class=\"fh-option\" type=\"button\" role=\"menuitemradio\" aria-checked=\"true\" data-fh=\"OPT\" data-fh-slot=\"items\"><span class=\"fh-cube fh-cube--icon fh-cube--soft\" data-fh=\"CUB\" data-fh-slot=\"mark\"><i class=\"fh-icon fh-icon--table-2\" aria-hidden=\"true\"></i></span><span class=\"fh-option__name\" data-fh-slot=\"name\">Data</span><small class=\"fh-option__note\" data-fh-slot=\"note\">Every field</small></button><button class=\"fh-option\" type=\"button\" role=\"menuitemradio\" aria-checked=\"false\" data-fh=\"OPT\" data-fh-slot=\"items\"><span class=\"fh-cube fh-cube--icon fh-cube--soft\" data-fh=\"CUB\" data-fh-slot=\"mark\"><i class=\"fh-icon fh-icon--list\" aria-hidden=\"true\"></i></span><span class=\"fh-option__name\" data-fh-slot=\"name\">List</span><small class=\"fh-option__note\" data-fh-slot=\"note\">A title and a line</small></button><button class=\"fh-option\" type=\"button\" role=\"menuitemradio\" aria-checked=\"false\" data-fh=\"OPT\" data-fh-slot=\"items\"><span class=\"fh-cube fh-cube--icon fh-cube--soft\" data-fh=\"CUB\" data-fh-slot=\"mark\"><i class=\"fh-icon fh-icon--layout-grid\" aria-hidden=\"true\"></i></span><span class=\"fh-option__name\" data-fh-slot=\"name\">Gallery</span><small class=\"fh-option__note\" data-fh-slot=\"note\">Records as tiles</small></button></div></div><div data-fh-size=\"lg\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-options\" data-fh=\"OPT-1.1\" role=\"menu\" aria-label=\"Show as\"><button class=\"fh-option\" type=\"button\" role=\"menuitemradio\" aria-checked=\"true\" data-fh=\"OPT\" data-fh-slot=\"items\"><span class=\"fh-cube fh-cube--icon fh-cube--soft\" data-fh=\"CUB\" data-fh-slot=\"mark\"><i class=\"fh-icon fh-icon--table-2\" aria-hidden=\"true\"></i></span><span class=\"fh-option__name\" data-fh-slot=\"name\">Data</span><small class=\"fh-option__note\" data-fh-slot=\"note\">Every field</small></button><button class=\"fh-option\" type=\"button\" role=\"menuitemradio\" aria-checked=\"false\" data-fh=\"OPT\" data-fh-slot=\"items\"><span class=\"fh-cube fh-cube--icon fh-cube--soft\" data-fh=\"CUB\" data-fh-slot=\"mark\"><i class=\"fh-icon fh-icon--list\" aria-hidden=\"true\"></i></span><span class=\"fh-option__name\" data-fh-slot=\"name\">List</span><small class=\"fh-option__note\" data-fh-slot=\"note\">A title and a line</small></button><button class=\"fh-option\" type=\"button\" role=\"menuitemradio\" aria-checked=\"false\" data-fh=\"OPT\" data-fh-slot=\"items\"><span class=\"fh-cube fh-cube--icon fh-cube--soft\" data-fh=\"CUB\" data-fh-slot=\"mark\"><i class=\"fh-icon fh-icon--layout-grid\" aria-hidden=\"true\"></i></span><span class=\"fh-option__name\" data-fh-slot=\"name\">Gallery</span><small class=\"fh-option__note\" data-fh-slot=\"note\">Records as tiles</small></button></div></div><div data-fh-size=\"xl\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-options\" data-fh=\"OPT-1.1\" role=\"menu\" aria-label=\"Show as\"><button class=\"fh-option\" type=\"button\" role=\"menuitemradio\" aria-checked=\"true\" data-fh=\"OPT\" data-fh-slot=\"items\"><span class=\"fh-cube fh-cube--icon fh-cube--soft\" data-fh=\"CUB\" data-fh-slot=\"mark\"><i class=\"fh-icon fh-icon--table-2\" aria-hidden=\"true\"></i></span><span class=\"fh-option__name\" data-fh-slot=\"name\">Data</span><small class=\"fh-option__note\" data-fh-slot=\"note\">Every field</small></button><button class=\"fh-option\" type=\"button\" role=\"menuitemradio\" aria-checked=\"false\" data-fh=\"OPT\" data-fh-slot=\"items\"><span class=\"fh-cube fh-cube--icon fh-cube--soft\" data-fh=\"CUB\" data-fh-slot=\"mark\"><i class=\"fh-icon fh-icon--list\" aria-hidden=\"true\"></i></span><span class=\"fh-option__name\" data-fh-slot=\"name\">List</span><small class=\"fh-option__note\" data-fh-slot=\"note\">A title and a line</small></button><button class=\"fh-option\" type=\"button\" role=\"menuitemradio\" aria-checked=\"false\" data-fh=\"OPT\" data-fh-slot=\"items\"><span class=\"fh-cube fh-cube--icon fh-cube--soft\" data-fh=\"CUB\" data-fh-slot=\"mark\"><i class=\"fh-icon fh-icon--layout-grid\" aria-hidden=\"true\"></i></span><span class=\"fh-option__name\" data-fh-slot=\"name\">Gallery</span><small class=\"fh-option__note\" data-fh-slot=\"note\">Records as tiles</small></button></div></div></div>",
+          "tier": "free"
+        },
+        {
+          "id": "OPT-1.2",
+          "group": "OPT-1",
+          "name": "Tile",
+          "classes": [
+            "fh-cluster",
+            "fh-options",
+            "fh-options--tiles",
+            "fh-option",
+            "fh-option--tile",
+            "fh-option__media",
+            "fh-option__name",
+            "fh-option__note"
+          ],
+          "config": {},
+          "markup": "<div class=\"fh-cluster\" style=\"flex-wrap: nowrap; align-items: flex-start\"><div data-fh-size=\"xs\" style=\"flex: 1 1 0; min-inline-size: 0\"><ul class=\"fh-options fh-options--tiles\" data-fh=\"OPT-1.2\" aria-label=\"Backdrop\"><li><button class=\"fh-option fh-option--tile\" type=\"button\" aria-pressed=\"true\" data-fh=\"OPT\" data-fh-slot=\"items\"><span class=\"fh-option__media\" style=\"background-image: radial-gradient(60% 70% at 30% 35%, oklch(0.72 0.12 300), transparent 70%), radial-gradient(55% 60% at 75% 70%, oklch(0.72 0.1 200), transparent 70%)\" data-fh-slot=\"media\"></span><b class=\"fh-option__name\" data-fh-slot=\"name\">Glow</b><span class=\"fh-option__note\" data-fh-slot=\"note\">Soft · radiating</span></button></li><li><button class=\"fh-option fh-option--tile\" type=\"button\" aria-pressed=\"false\" data-fh=\"OPT\" data-fh-slot=\"items\"><span class=\"fh-option__media\" style=\"background-image: linear-gradient(var(--fh-color-etch) 1px, transparent 1px), linear-gradient(90deg, var(--fh-color-etch) 1px, transparent 1px); background-size: 12px 12px; background-repeat: repeat\" data-fh-slot=\"media\"></span><b class=\"fh-option__name\" data-fh-slot=\"name\">Grid</b><span class=\"fh-option__note\" data-fh-slot=\"note\">The grid alone</span></button></li></ul></div><div data-fh-size=\"sm\" style=\"flex: 1 1 0; min-inline-size: 0\"><ul class=\"fh-options fh-options--tiles\" data-fh=\"OPT-1.2\" aria-label=\"Backdrop\"><li><button class=\"fh-option fh-option--tile\" type=\"button\" aria-pressed=\"true\" data-fh=\"OPT\" data-fh-slot=\"items\"><span class=\"fh-option__media\" style=\"background-image: radial-gradient(60% 70% at 30% 35%, oklch(0.72 0.12 300), transparent 70%), radial-gradient(55% 60% at 75% 70%, oklch(0.72 0.1 200), transparent 70%)\" data-fh-slot=\"media\"></span><b class=\"fh-option__name\" data-fh-slot=\"name\">Glow</b><span class=\"fh-option__note\" data-fh-slot=\"note\">Soft · radiating</span></button></li><li><button class=\"fh-option fh-option--tile\" type=\"button\" aria-pressed=\"false\" data-fh=\"OPT\" data-fh-slot=\"items\"><span class=\"fh-option__media\" style=\"background-image: linear-gradient(var(--fh-color-etch) 1px, transparent 1px), linear-gradient(90deg, var(--fh-color-etch) 1px, transparent 1px); background-size: 12px 12px; background-repeat: repeat\" data-fh-slot=\"media\"></span><b class=\"fh-option__name\" data-fh-slot=\"name\">Grid</b><span class=\"fh-option__note\" data-fh-slot=\"note\">The grid alone</span></button></li></ul></div><div data-fh-size=\"md\" style=\"flex: 1 1 0; min-inline-size: 0\"><ul class=\"fh-options fh-options--tiles\" data-fh=\"OPT-1.2\" aria-label=\"Backdrop\"><li><button class=\"fh-option fh-option--tile\" type=\"button\" aria-pressed=\"true\" data-fh=\"OPT\" data-fh-slot=\"items\"><span class=\"fh-option__media\" style=\"background-image: radial-gradient(60% 70% at 30% 35%, oklch(0.72 0.12 300), transparent 70%), radial-gradient(55% 60% at 75% 70%, oklch(0.72 0.1 200), transparent 70%)\" data-fh-slot=\"media\"></span><b class=\"fh-option__name\" data-fh-slot=\"name\">Glow</b><span class=\"fh-option__note\" data-fh-slot=\"note\">Soft · radiating</span></button></li><li><button class=\"fh-option fh-option--tile\" type=\"button\" aria-pressed=\"false\" data-fh=\"OPT\" data-fh-slot=\"items\"><span class=\"fh-option__media\" style=\"background-image: linear-gradient(var(--fh-color-etch) 1px, transparent 1px), linear-gradient(90deg, var(--fh-color-etch) 1px, transparent 1px); background-size: 12px 12px; background-repeat: repeat\" data-fh-slot=\"media\"></span><b class=\"fh-option__name\" data-fh-slot=\"name\">Grid</b><span class=\"fh-option__note\" data-fh-slot=\"note\">The grid alone</span></button></li></ul></div><div data-fh-size=\"lg\" style=\"flex: 1 1 0; min-inline-size: 0\"><ul class=\"fh-options fh-options--tiles\" data-fh=\"OPT-1.2\" aria-label=\"Backdrop\"><li><button class=\"fh-option fh-option--tile\" type=\"button\" aria-pressed=\"true\" data-fh=\"OPT\" data-fh-slot=\"items\"><span class=\"fh-option__media\" style=\"background-image: radial-gradient(60% 70% at 30% 35%, oklch(0.72 0.12 300), transparent 70%), radial-gradient(55% 60% at 75% 70%, oklch(0.72 0.1 200), transparent 70%)\" data-fh-slot=\"media\"></span><b class=\"fh-option__name\" data-fh-slot=\"name\">Glow</b><span class=\"fh-option__note\" data-fh-slot=\"note\">Soft · radiating</span></button></li><li><button class=\"fh-option fh-option--tile\" type=\"button\" aria-pressed=\"false\" data-fh=\"OPT\" data-fh-slot=\"items\"><span class=\"fh-option__media\" style=\"background-image: linear-gradient(var(--fh-color-etch) 1px, transparent 1px), linear-gradient(90deg, var(--fh-color-etch) 1px, transparent 1px); background-size: 12px 12px; background-repeat: repeat\" data-fh-slot=\"media\"></span><b class=\"fh-option__name\" data-fh-slot=\"name\">Grid</b><span class=\"fh-option__note\" data-fh-slot=\"note\">The grid alone</span></button></li></ul></div><div data-fh-size=\"xl\" style=\"flex: 1 1 0; min-inline-size: 0\"><ul class=\"fh-options fh-options--tiles\" data-fh=\"OPT-1.2\" aria-label=\"Backdrop\"><li><button class=\"fh-option fh-option--tile\" type=\"button\" aria-pressed=\"true\" data-fh=\"OPT\" data-fh-slot=\"items\"><span class=\"fh-option__media\" style=\"background-image: radial-gradient(60% 70% at 30% 35%, oklch(0.72 0.12 300), transparent 70%), radial-gradient(55% 60% at 75% 70%, oklch(0.72 0.1 200), transparent 70%)\" data-fh-slot=\"media\"></span><b class=\"fh-option__name\" data-fh-slot=\"name\">Glow</b><span class=\"fh-option__note\" data-fh-slot=\"note\">Soft · radiating</span></button></li><li><button class=\"fh-option fh-option--tile\" type=\"button\" aria-pressed=\"false\" data-fh=\"OPT\" data-fh-slot=\"items\"><span class=\"fh-option__media\" style=\"background-image: linear-gradient(var(--fh-color-etch) 1px, transparent 1px), linear-gradient(90deg, var(--fh-color-etch) 1px, transparent 1px); background-size: 12px 12px; background-repeat: repeat\" data-fh-slot=\"media\"></span><b class=\"fh-option__name\" data-fh-slot=\"name\">Grid</b><span class=\"fh-option__note\" data-fh-slot=\"note\">The grid alone</span></button></li></ul></div></div>",
+          "tier": "free"
+        },
+        {
+          "id": "OPT-1.3",
+          "group": "OPT-1",
+          "name": "Specimen",
+          "classes": [
+            "fh-cluster",
+            "fh-options",
+            "fh-options--tiles",
+            "fh-option",
+            "fh-option--tile",
+            "fh-option__specimen",
+            "fh-option__name",
+            "fh-option__note"
+          ],
+          "config": {},
+          "markup": "<div class=\"fh-cluster\" style=\"flex-wrap: nowrap; align-items: flex-start\"><div data-fh-size=\"xs\" style=\"flex: 1 1 0; min-inline-size: 0\"><ul class=\"fh-options fh-options--tiles\" data-fh=\"OPT-1.3\" aria-label=\"Typeface\"><li><button class=\"fh-option fh-option--tile\" type=\"button\" aria-pressed=\"true\" data-fh=\"OPT\" data-fh-slot=\"items\"><span class=\"fh-option__specimen\" style=\"font-family: 'Inter', sans-serif\" data-fh-slot=\"stage\">Aa</span><b class=\"fh-option__name\" data-fh-slot=\"name\">Inter</b><span class=\"fh-option__note\" data-fh-slot=\"note\">Default · neutral</span></button></li><li><button class=\"fh-option fh-option--tile\" type=\"button\" aria-pressed=\"false\" data-fh=\"OPT\" data-fh-slot=\"items\"><span class=\"fh-option__specimen\" style=\"font-family: 'Geist', sans-serif\" data-fh-slot=\"stage\">Aa</span><b class=\"fh-option__name\" data-fh-slot=\"name\">Geist</b><span class=\"fh-option__note\" data-fh-slot=\"note\">Crisp · technical</span></button></li></ul></div><div data-fh-size=\"sm\" style=\"flex: 1 1 0; min-inline-size: 0\"><ul class=\"fh-options fh-options--tiles\" data-fh=\"OPT-1.3\" aria-label=\"Typeface\"><li><button class=\"fh-option fh-option--tile\" type=\"button\" aria-pressed=\"true\" data-fh=\"OPT\" data-fh-slot=\"items\"><span class=\"fh-option__specimen\" style=\"font-family: 'Inter', sans-serif\" data-fh-slot=\"stage\">Aa</span><b class=\"fh-option__name\" data-fh-slot=\"name\">Inter</b><span class=\"fh-option__note\" data-fh-slot=\"note\">Default · neutral</span></button></li><li><button class=\"fh-option fh-option--tile\" type=\"button\" aria-pressed=\"false\" data-fh=\"OPT\" data-fh-slot=\"items\"><span class=\"fh-option__specimen\" style=\"font-family: 'Geist', sans-serif\" data-fh-slot=\"stage\">Aa</span><b class=\"fh-option__name\" data-fh-slot=\"name\">Geist</b><span class=\"fh-option__note\" data-fh-slot=\"note\">Crisp · technical</span></button></li></ul></div><div data-fh-size=\"md\" style=\"flex: 1 1 0; min-inline-size: 0\"><ul class=\"fh-options fh-options--tiles\" data-fh=\"OPT-1.3\" aria-label=\"Typeface\"><li><button class=\"fh-option fh-option--tile\" type=\"button\" aria-pressed=\"true\" data-fh=\"OPT\" data-fh-slot=\"items\"><span class=\"fh-option__specimen\" style=\"font-family: 'Inter', sans-serif\" data-fh-slot=\"stage\">Aa</span><b class=\"fh-option__name\" data-fh-slot=\"name\">Inter</b><span class=\"fh-option__note\" data-fh-slot=\"note\">Default · neutral</span></button></li><li><button class=\"fh-option fh-option--tile\" type=\"button\" aria-pressed=\"false\" data-fh=\"OPT\" data-fh-slot=\"items\"><span class=\"fh-option__specimen\" style=\"font-family: 'Geist', sans-serif\" data-fh-slot=\"stage\">Aa</span><b class=\"fh-option__name\" data-fh-slot=\"name\">Geist</b><span class=\"fh-option__note\" data-fh-slot=\"note\">Crisp · technical</span></button></li></ul></div><div data-fh-size=\"lg\" style=\"flex: 1 1 0; min-inline-size: 0\"><ul class=\"fh-options fh-options--tiles\" data-fh=\"OPT-1.3\" aria-label=\"Typeface\"><li><button class=\"fh-option fh-option--tile\" type=\"button\" aria-pressed=\"true\" data-fh=\"OPT\" data-fh-slot=\"items\"><span class=\"fh-option__specimen\" style=\"font-family: 'Inter', sans-serif\" data-fh-slot=\"stage\">Aa</span><b class=\"fh-option__name\" data-fh-slot=\"name\">Inter</b><span class=\"fh-option__note\" data-fh-slot=\"note\">Default · neutral</span></button></li><li><button class=\"fh-option fh-option--tile\" type=\"button\" aria-pressed=\"false\" data-fh=\"OPT\" data-fh-slot=\"items\"><span class=\"fh-option__specimen\" style=\"font-family: 'Geist', sans-serif\" data-fh-slot=\"stage\">Aa</span><b class=\"fh-option__name\" data-fh-slot=\"name\">Geist</b><span class=\"fh-option__note\" data-fh-slot=\"note\">Crisp · technical</span></button></li></ul></div><div data-fh-size=\"xl\" style=\"flex: 1 1 0; min-inline-size: 0\"><ul class=\"fh-options fh-options--tiles\" data-fh=\"OPT-1.3\" aria-label=\"Typeface\"><li><button class=\"fh-option fh-option--tile\" type=\"button\" aria-pressed=\"true\" data-fh=\"OPT\" data-fh-slot=\"items\"><span class=\"fh-option__specimen\" style=\"font-family: 'Inter', sans-serif\" data-fh-slot=\"stage\">Aa</span><b class=\"fh-option__name\" data-fh-slot=\"name\">Inter</b><span class=\"fh-option__note\" data-fh-slot=\"note\">Default · neutral</span></button></li><li><button class=\"fh-option fh-option--tile\" type=\"button\" aria-pressed=\"false\" data-fh=\"OPT\" data-fh-slot=\"items\"><span class=\"fh-option__specimen\" style=\"font-family: 'Geist', sans-serif\" data-fh-slot=\"stage\">Aa</span><b class=\"fh-option__name\" data-fh-slot=\"name\">Geist</b><span class=\"fh-option__note\" data-fh-slot=\"note\">Crisp · technical</span></button></li></ul></div></div>",
+          "tier": "free"
+        },
+        {
+          "id": "OPT-1.4",
+          "group": "OPT-1",
+          "name": "Swatch",
+          "classes": [
+            "fh-cluster",
+            "fh-options",
+            "fh-options--tiles",
+            "fh-options--swatches",
+            "fh-option",
+            "fh-option--tile",
+            "fh-option--swatch",
+            "fh-option__media",
+            "fh-option__name"
+          ],
+          "config": {},
+          "markup": "<div class=\"fh-cluster\" style=\"flex-wrap: nowrap; align-items: flex-start\"><div data-fh-size=\"xs\" style=\"flex: 1 1 0; min-inline-size: 0\"><ul class=\"fh-options fh-options--tiles fh-options--swatches\" data-fh=\"OPT-1.4\" aria-label=\"Photos\"><li><button class=\"fh-option fh-option--tile fh-option--swatch\" type=\"button\" aria-pressed=\"true\" data-fh=\"OPT\" data-fh-slot=\"items\"><span class=\"fh-option__media\" style=\"background-image: linear-gradient(160deg, oklch(0.7 0.12 300), oklch(0.25 0.05 280))\" data-fh-slot=\"media\"></span><b class=\"fh-option__name\" data-fh-slot=\"name\">Dusk</b></button></li><li><button class=\"fh-option fh-option--tile fh-option--swatch\" type=\"button\" aria-pressed=\"false\" data-fh=\"OPT\" data-fh-slot=\"items\"><span class=\"fh-option__media\" style=\"background-image: linear-gradient(160deg, oklch(0.85 0.12 130), oklch(0.45 0.1 150))\" data-fh-slot=\"media\"></span><b class=\"fh-option__name\" data-fh-slot=\"name\">Meadow</b></button></li><li><button class=\"fh-option fh-option--tile fh-option--swatch\" type=\"button\" aria-pressed=\"false\" data-fh=\"OPT\" data-fh-slot=\"items\"><span class=\"fh-option__media\" style=\"background-image: linear-gradient(170deg, oklch(0.9 0.05 80), oklch(0.65 0.09 60))\" data-fh-slot=\"media\"></span><b class=\"fh-option__name\" data-fh-slot=\"name\">Dune</b></button></li></ul></div><div data-fh-size=\"sm\" style=\"flex: 1 1 0; min-inline-size: 0\"><ul class=\"fh-options fh-options--tiles fh-options--swatches\" data-fh=\"OPT-1.4\" aria-label=\"Photos\"><li><button class=\"fh-option fh-option--tile fh-option--swatch\" type=\"button\" aria-pressed=\"true\" data-fh=\"OPT\" data-fh-slot=\"items\"><span class=\"fh-option__media\" style=\"background-image: linear-gradient(160deg, oklch(0.7 0.12 300), oklch(0.25 0.05 280))\" data-fh-slot=\"media\"></span><b class=\"fh-option__name\" data-fh-slot=\"name\">Dusk</b></button></li><li><button class=\"fh-option fh-option--tile fh-option--swatch\" type=\"button\" aria-pressed=\"false\" data-fh=\"OPT\" data-fh-slot=\"items\"><span class=\"fh-option__media\" style=\"background-image: linear-gradient(160deg, oklch(0.85 0.12 130), oklch(0.45 0.1 150))\" data-fh-slot=\"media\"></span><b class=\"fh-option__name\" data-fh-slot=\"name\">Meadow</b></button></li><li><button class=\"fh-option fh-option--tile fh-option--swatch\" type=\"button\" aria-pressed=\"false\" data-fh=\"OPT\" data-fh-slot=\"items\"><span class=\"fh-option__media\" style=\"background-image: linear-gradient(170deg, oklch(0.9 0.05 80), oklch(0.65 0.09 60))\" data-fh-slot=\"media\"></span><b class=\"fh-option__name\" data-fh-slot=\"name\">Dune</b></button></li></ul></div><div data-fh-size=\"md\" style=\"flex: 1 1 0; min-inline-size: 0\"><ul class=\"fh-options fh-options--tiles fh-options--swatches\" data-fh=\"OPT-1.4\" aria-label=\"Photos\"><li><button class=\"fh-option fh-option--tile fh-option--swatch\" type=\"button\" aria-pressed=\"true\" data-fh=\"OPT\" data-fh-slot=\"items\"><span class=\"fh-option__media\" style=\"background-image: linear-gradient(160deg, oklch(0.7 0.12 300), oklch(0.25 0.05 280))\" data-fh-slot=\"media\"></span><b class=\"fh-option__name\" data-fh-slot=\"name\">Dusk</b></button></li><li><button class=\"fh-option fh-option--tile fh-option--swatch\" type=\"button\" aria-pressed=\"false\" data-fh=\"OPT\" data-fh-slot=\"items\"><span class=\"fh-option__media\" style=\"background-image: linear-gradient(160deg, oklch(0.85 0.12 130), oklch(0.45 0.1 150))\" data-fh-slot=\"media\"></span><b class=\"fh-option__name\" data-fh-slot=\"name\">Meadow</b></button></li><li><button class=\"fh-option fh-option--tile fh-option--swatch\" type=\"button\" aria-pressed=\"false\" data-fh=\"OPT\" data-fh-slot=\"items\"><span class=\"fh-option__media\" style=\"background-image: linear-gradient(170deg, oklch(0.9 0.05 80), oklch(0.65 0.09 60))\" data-fh-slot=\"media\"></span><b class=\"fh-option__name\" data-fh-slot=\"name\">Dune</b></button></li></ul></div><div data-fh-size=\"lg\" style=\"flex: 1 1 0; min-inline-size: 0\"><ul class=\"fh-options fh-options--tiles fh-options--swatches\" data-fh=\"OPT-1.4\" aria-label=\"Photos\"><li><button class=\"fh-option fh-option--tile fh-option--swatch\" type=\"button\" aria-pressed=\"true\" data-fh=\"OPT\" data-fh-slot=\"items\"><span class=\"fh-option__media\" style=\"background-image: linear-gradient(160deg, oklch(0.7 0.12 300), oklch(0.25 0.05 280))\" data-fh-slot=\"media\"></span><b class=\"fh-option__name\" data-fh-slot=\"name\">Dusk</b></button></li><li><button class=\"fh-option fh-option--tile fh-option--swatch\" type=\"button\" aria-pressed=\"false\" data-fh=\"OPT\" data-fh-slot=\"items\"><span class=\"fh-option__media\" style=\"background-image: linear-gradient(160deg, oklch(0.85 0.12 130), oklch(0.45 0.1 150))\" data-fh-slot=\"media\"></span><b class=\"fh-option__name\" data-fh-slot=\"name\">Meadow</b></button></li><li><button class=\"fh-option fh-option--tile fh-option--swatch\" type=\"button\" aria-pressed=\"false\" data-fh=\"OPT\" data-fh-slot=\"items\"><span class=\"fh-option__media\" style=\"background-image: linear-gradient(170deg, oklch(0.9 0.05 80), oklch(0.65 0.09 60))\" data-fh-slot=\"media\"></span><b class=\"fh-option__name\" data-fh-slot=\"name\">Dune</b></button></li></ul></div><div data-fh-size=\"xl\" style=\"flex: 1 1 0; min-inline-size: 0\"><ul class=\"fh-options fh-options--tiles fh-options--swatches\" data-fh=\"OPT-1.4\" aria-label=\"Photos\"><li><button class=\"fh-option fh-option--tile fh-option--swatch\" type=\"button\" aria-pressed=\"true\" data-fh=\"OPT\" data-fh-slot=\"items\"><span class=\"fh-option__media\" style=\"background-image: linear-gradient(160deg, oklch(0.7 0.12 300), oklch(0.25 0.05 280))\" data-fh-slot=\"media\"></span><b class=\"fh-option__name\" data-fh-slot=\"name\">Dusk</b></button></li><li><button class=\"fh-option fh-option--tile fh-option--swatch\" type=\"button\" aria-pressed=\"false\" data-fh=\"OPT\" data-fh-slot=\"items\"><span class=\"fh-option__media\" style=\"background-image: linear-gradient(160deg, oklch(0.85 0.12 130), oklch(0.45 0.1 150))\" data-fh-slot=\"media\"></span><b class=\"fh-option__name\" data-fh-slot=\"name\">Meadow</b></button></li><li><button class=\"fh-option fh-option--tile fh-option--swatch\" type=\"button\" aria-pressed=\"false\" data-fh=\"OPT\" data-fh-slot=\"items\"><span class=\"fh-option__media\" style=\"background-image: linear-gradient(170deg, oklch(0.9 0.05 80), oklch(0.65 0.09 60))\" data-fh-slot=\"media\"></span><b class=\"fh-option__name\" data-fh-slot=\"name\">Dune</b></button></li></ul></div></div>",
+          "tier": "free"
+        },
+        {
+          "id": "OPT-1.5",
+          "group": "OPT-1",
+          "name": "Colour",
+          "classes": [
+            "fh-cluster",
+            "fh-options",
+            "fh-options--tiles",
+            "fh-option",
+            "fh-option--tile",
+            "fh-option--colour",
+            "fh-option__media",
+            "fh-option__code",
+            "fh-option__name",
+            "fh-option__note"
+          ],
+          "config": {},
+          "markup": "<div class=\"fh-cluster\" style=\"flex-wrap: nowrap; align-items: flex-start\"><div data-fh-size=\"xs\" style=\"flex: 1 1 0; min-inline-size: 0\"><ul class=\"fh-options fh-options--tiles\" data-fh=\"OPT-1.5\" aria-label=\"Theme colour\"><li><button class=\"fh-option fh-option--tile fh-option--colour\" type=\"button\" aria-pressed=\"true\" style=\"--fh-option-tone: #10b981\" data-fh=\"OPT\" data-fh-slot=\"items\"><span class=\"fh-option__media\" data-fh-slot=\"media\"><span class=\"fh-option__code\" data-fh-slot=\"key\">#10B981</span></span><b class=\"fh-option__name\" data-fh-slot=\"name\">Emerald</b><span class=\"fh-option__note\" data-fh-slot=\"note\">Fresh · calm</span></button></li><li><button class=\"fh-option fh-option--tile fh-option--colour\" type=\"button\" aria-pressed=\"false\" style=\"--fh-option-tone: #3b82f6\" data-fh=\"OPT\" data-fh-slot=\"items\"><span class=\"fh-option__media\" data-fh-slot=\"media\"><span class=\"fh-option__code\" data-fh-slot=\"key\">#3B82F6</span></span><b class=\"fh-option__name\" data-fh-slot=\"name\">Blue</b><span class=\"fh-option__note\" data-fh-slot=\"note\">Clear · steady</span></button></li></ul></div><div data-fh-size=\"sm\" style=\"flex: 1 1 0; min-inline-size: 0\"><ul class=\"fh-options fh-options--tiles\" data-fh=\"OPT-1.5\" aria-label=\"Theme colour\"><li><button class=\"fh-option fh-option--tile fh-option--colour\" type=\"button\" aria-pressed=\"true\" style=\"--fh-option-tone: #10b981\" data-fh=\"OPT\" data-fh-slot=\"items\"><span class=\"fh-option__media\" data-fh-slot=\"media\"><span class=\"fh-option__code\" data-fh-slot=\"key\">#10B981</span></span><b class=\"fh-option__name\" data-fh-slot=\"name\">Emerald</b><span class=\"fh-option__note\" data-fh-slot=\"note\">Fresh · calm</span></button></li><li><button class=\"fh-option fh-option--tile fh-option--colour\" type=\"button\" aria-pressed=\"false\" style=\"--fh-option-tone: #3b82f6\" data-fh=\"OPT\" data-fh-slot=\"items\"><span class=\"fh-option__media\" data-fh-slot=\"media\"><span class=\"fh-option__code\" data-fh-slot=\"key\">#3B82F6</span></span><b class=\"fh-option__name\" data-fh-slot=\"name\">Blue</b><span class=\"fh-option__note\" data-fh-slot=\"note\">Clear · steady</span></button></li></ul></div><div data-fh-size=\"md\" style=\"flex: 1 1 0; min-inline-size: 0\"><ul class=\"fh-options fh-options--tiles\" data-fh=\"OPT-1.5\" aria-label=\"Theme colour\"><li><button class=\"fh-option fh-option--tile fh-option--colour\" type=\"button\" aria-pressed=\"true\" style=\"--fh-option-tone: #10b981\" data-fh=\"OPT\" data-fh-slot=\"items\"><span class=\"fh-option__media\" data-fh-slot=\"media\"><span class=\"fh-option__code\" data-fh-slot=\"key\">#10B981</span></span><b class=\"fh-option__name\" data-fh-slot=\"name\">Emerald</b><span class=\"fh-option__note\" data-fh-slot=\"note\">Fresh · calm</span></button></li><li><button class=\"fh-option fh-option--tile fh-option--colour\" type=\"button\" aria-pressed=\"false\" style=\"--fh-option-tone: #3b82f6\" data-fh=\"OPT\" data-fh-slot=\"items\"><span class=\"fh-option__media\" data-fh-slot=\"media\"><span class=\"fh-option__code\" data-fh-slot=\"key\">#3B82F6</span></span><b class=\"fh-option__name\" data-fh-slot=\"name\">Blue</b><span class=\"fh-option__note\" data-fh-slot=\"note\">Clear · steady</span></button></li></ul></div><div data-fh-size=\"lg\" style=\"flex: 1 1 0; min-inline-size: 0\"><ul class=\"fh-options fh-options--tiles\" data-fh=\"OPT-1.5\" aria-label=\"Theme colour\"><li><button class=\"fh-option fh-option--tile fh-option--colour\" type=\"button\" aria-pressed=\"true\" style=\"--fh-option-tone: #10b981\" data-fh=\"OPT\" data-fh-slot=\"items\"><span class=\"fh-option__media\" data-fh-slot=\"media\"><span class=\"fh-option__code\" data-fh-slot=\"key\">#10B981</span></span><b class=\"fh-option__name\" data-fh-slot=\"name\">Emerald</b><span class=\"fh-option__note\" data-fh-slot=\"note\">Fresh · calm</span></button></li><li><button class=\"fh-option fh-option--tile fh-option--colour\" type=\"button\" aria-pressed=\"false\" style=\"--fh-option-tone: #3b82f6\" data-fh=\"OPT\" data-fh-slot=\"items\"><span class=\"fh-option__media\" data-fh-slot=\"media\"><span class=\"fh-option__code\" data-fh-slot=\"key\">#3B82F6</span></span><b class=\"fh-option__name\" data-fh-slot=\"name\">Blue</b><span class=\"fh-option__note\" data-fh-slot=\"note\">Clear · steady</span></button></li></ul></div><div data-fh-size=\"xl\" style=\"flex: 1 1 0; min-inline-size: 0\"><ul class=\"fh-options fh-options--tiles\" data-fh=\"OPT-1.5\" aria-label=\"Theme colour\"><li><button class=\"fh-option fh-option--tile fh-option--colour\" type=\"button\" aria-pressed=\"true\" style=\"--fh-option-tone: #10b981\" data-fh=\"OPT\" data-fh-slot=\"items\"><span class=\"fh-option__media\" data-fh-slot=\"media\"><span class=\"fh-option__code\" data-fh-slot=\"key\">#10B981</span></span><b class=\"fh-option__name\" data-fh-slot=\"name\">Emerald</b><span class=\"fh-option__note\" data-fh-slot=\"note\">Fresh · calm</span></button></li><li><button class=\"fh-option fh-option--tile fh-option--colour\" type=\"button\" aria-pressed=\"false\" style=\"--fh-option-tone: #3b82f6\" data-fh=\"OPT\" data-fh-slot=\"items\"><span class=\"fh-option__media\" data-fh-slot=\"media\"><span class=\"fh-option__code\" data-fh-slot=\"key\">#3B82F6</span></span><b class=\"fh-option__name\" data-fh-slot=\"name\">Blue</b><span class=\"fh-option__note\" data-fh-slot=\"note\">Clear · steady</span></button></li></ul></div></div>",
+          "tier": "free"
+        }
+      ],
+      "stageClasses": [
+        "fh-dl",
+        "fh-cluster",
+        "fh-options",
+        "fh-option",
+        "fh-cube",
+        "fh-cube--icon",
+        "fh-cube--soft",
+        "fh-icon",
+        "fh-option__name",
+        "fh-option__note",
+        "fh-options--tiles",
+        "fh-option--tile",
+        "fh-option__media",
+        "fh-option__specimen",
+        "fh-options--swatches",
+        "fh-option--swatch",
+        "fh-option--colour",
+        "fh-option__code"
+      ],
+      "layer": "composite",
+      "transparent": false,
+      "slots": [
+        {
+          "key": "items",
+          "order": 1,
+          "cardinality": "many",
+          "required": false,
+          "accepts": [
+            "OPT"
+          ],
+          "default": "OPT"
+        },
+        {
+          "key": "mark",
+          "order": 2,
+          "cardinality": "one",
+          "required": false,
+          "accepts": [
+            "CUB",
+            "AVT"
+          ],
+          "default": "CUB"
+        },
+        {
+          "key": "media",
+          "order": 3,
+          "cardinality": "one",
+          "required": false
+        },
+        {
+          "key": "stage",
+          "order": 4,
+          "cardinality": "one",
+          "required": false
+        },
+        {
+          "key": "name",
+          "order": 5,
+          "cardinality": "one",
+          "required": false
+        },
+        {
+          "key": "note",
+          "order": 6,
+          "cardinality": "one",
+          "required": false
+        },
+        {
+          "key": "key",
+          "order": 7,
+          "cardinality": "one",
+          "required": false
+        },
+        {
+          "key": "body",
+          "order": 8,
+          "cardinality": "many",
+          "required": false,
+          "accepts": [
+            "VAL"
+          ]
+        }
+      ],
+      "compositions": [
+        {
+          "parent": "OPT",
+          "child": "CUB",
+          "slot": "mark",
+          "order": 1,
+          "source": "specimen"
+        },
+        {
+          "parent": "OPT-1.1",
+          "child": "OPT",
+          "slot": "items",
+          "order": 1,
+          "source": "specimen"
+        },
+        {
+          "parent": "OPT-1.1",
+          "child": "OPT",
+          "slot": "items",
+          "order": 2,
+          "source": "specimen"
+        },
+        {
+          "parent": "OPT-1.1",
+          "child": "OPT",
+          "slot": "items",
+          "order": 3,
+          "source": "specimen"
+        },
+        {
+          "parent": "OPT-1.2",
+          "child": "OPT",
+          "slot": "items",
+          "order": 1,
+          "source": "specimen"
+        },
+        {
+          "parent": "OPT-1.2",
+          "child": "OPT",
+          "slot": "items",
+          "order": 2,
+          "source": "specimen"
+        },
+        {
+          "parent": "OPT-1.3",
+          "child": "OPT",
+          "slot": "items",
+          "order": 1,
+          "source": "specimen"
+        },
+        {
+          "parent": "OPT-1.3",
+          "child": "OPT",
+          "slot": "items",
+          "order": 2,
+          "source": "specimen"
+        },
+        {
+          "parent": "OPT-1.4",
+          "child": "OPT",
+          "slot": "items",
+          "order": 1,
+          "source": "specimen"
+        },
+        {
+          "parent": "OPT-1.4",
+          "child": "OPT",
+          "slot": "items",
+          "order": 2,
+          "source": "specimen"
+        },
+        {
+          "parent": "OPT-1.4",
+          "child": "OPT",
+          "slot": "items",
+          "order": 3,
+          "source": "specimen"
+        },
+        {
+          "parent": "OPT-1.5",
+          "child": "OPT",
+          "slot": "items",
+          "order": 1,
+          "source": "specimen"
+        },
+        {
+          "parent": "OPT-1.5",
+          "child": "OPT",
+          "slot": "items",
+          "order": 2,
+          "source": "specimen"
+        }
+      ],
       "tier": "free"
     },
     {
@@ -17972,6 +18061,11 @@
     "TAG-03": "TAG-2.2",
     "TAG-04": "TAG-2.3",
     "TAG-05": "TAG-2.4",
+    "TIL-3": "OPT-1",
+    "TIL-3.1": "OPT-1.2",
+    "TIL-3.2": "OPT-1.3",
+    "TIL-3.3": "OPT-1.4",
+    "TIL-3.4": "OPT-1.5",
     "TML-01": "TML-1.1",
     "TML-02": "TML-1.3",
     "TML-03": "TML-1.4",
@@ -18080,6 +18174,7 @@
     "fh-avatar": "AVT",
     "fh-field": "FLD",
     "fh-choice": "CHO",
+    "fh-option": "OPT",
     "fh-upload": "UPD",
     "fh-datatable": "DTB",
     "fh-table": "TBL",
@@ -18103,7 +18198,7 @@
     "fh-type-scale": "TYP",
     "fh-action": "ACT",
     "fh-cols": "COL",
-    "fh-tiles": "TIL",
+    "fh-options": "OPT",
     "fh-breadcrumb": "MRK",
     "fh-action-rail": "ACR",
     "fh-eyebrow-pill": "EYE",
@@ -18111,6 +18206,7 @@
     "fh-head": "HGR",
     "fh-meta-line": "MLN",
     "fh-logos": "LGS",
+    "fh-tiles": "TIL",
     "fh-steps": "STP",
     "fh-row": "LST",
     "fh-image-stack": "IMS",
@@ -18231,6 +18327,8 @@
     "fh-node",
     "fh-notice",
     "fh-num",
+    "fh-option",
+    "fh-options",
     "fh-overlay-nav",
     "fh-pagination",
     "fh-panel",

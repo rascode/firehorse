@@ -619,7 +619,7 @@
           "cardinality": "many",
           "required": false,
           "accepts": [
-            "TIL"
+            "OPT"
           ],
           "default": "TIL"
         }
@@ -1392,7 +1392,8 @@
           "cardinality": "many",
           "required": false,
           "accepts": [
-            "TIL"
+            "TIL",
+            "OPT"
           ],
           "default": "TIL"
         }
@@ -6485,6 +6486,76 @@
     "WTR": {
       "layer": "token",
       "transparent": false
+    },
+    "OPT": {
+      "layer": "composite",
+      "transparent": false,
+      "slots": [
+        {
+          "key": "items",
+          "order": 1,
+          "cardinality": "many",
+          "required": false,
+          "accepts": [
+            "OPT"
+          ],
+          "default": "OPT"
+        },
+        {
+          "key": "mark",
+          "order": 2,
+          "cardinality": "one",
+          "required": false,
+          "accepts": [
+            "CUB",
+            "AVT"
+          ],
+          "default": "CUB"
+        },
+        {
+          "key": "media",
+          "order": 3,
+          "cardinality": "one",
+          "required": false
+        },
+        {
+          "key": "stage",
+          "order": 4,
+          "cardinality": "one",
+          "required": false
+        },
+        {
+          "key": "name",
+          "order": 5,
+          "cardinality": "one",
+          "required": false
+        },
+        {
+          "key": "note",
+          "order": 6,
+          "cardinality": "one",
+          "required": false
+        },
+        {
+          "key": "key",
+          "order": 7,
+          "cardinality": "one",
+          "required": false
+        },
+        {
+          "key": "body",
+          "order": 8,
+          "cardinality": "many",
+          "required": false,
+          "accepts": [
+            "VAL"
+          ]
+        }
+      ],
+      "pieces": [
+        "fh-option",
+        "fh-options"
+      ]
     }
   },
   "layerExceptions": [

@@ -70,6 +70,7 @@
 @import "./components/forms/money.css";
 @import "./components/forms/checkbox-radio.css";
 @import "./components/forms/choice-row.css";
+@import "./components/forms/option.css";
 @import "./components/forms/switch.css";
 @import "./components/forms/segment.css";
 @import "./components/forms/theme-select.css";
