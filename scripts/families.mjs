@@ -100,16 +100,26 @@ ${pointer("l", "04", "Classes <small>in your HTML</small>", `${root ? `<code cla
 ${pointer("r", "03", "Index ID <small>in your HTML</small>", `<code class="fam-pt__line">data-fh="${e.id}"</code><span class="fam-pt__how">Its name in Firehorse. Give it to a teammate or an agent to get this exact ${esc(lf.name.toLowerCase())}.</span>`, 1)}
 ${pointer("r", "02", "Size <small>in your HTML</small>", `<code class="fam-pt__line">data-fh-size="md"</code><span class="fam-pt__how">On the element or any parent: xs, sm, md, lg or xl. Leave it out for md.</span>`, 2)}
 <figcaption class="sx-mono">${e.id} · ${esc(e.name)} · L</figcaption><svg class="fam-edges" aria-hidden="true"></svg></figure>`).join("")}</div>`;
-  const ladder = `<span class="fam-lv">${levels.map((x) => `<i${x === l ? " data-on" : ""}></i>`).join("")}</span><span><b>${l.name}</b> <small>level ${Number(l.n)} of ${levels.length}</small></span>`;
-  const facts = [["hash", "Index ID", `<code>${f.id}</code>`], ...(scope ? [["layers", "Family", `<a href="${familyPath(l, lf)}">${lf.name} · ${lf.id}</a>`]] : []),
-    ["layout-grid", "Variants", items.length ? `${items.length}${scope ? "" : ` in ${groups.length} group${groups.length > 1 ? "s" : ""}`}` : "One"], ["ruler", "Sizes", "XS · S · M · L · XL"], ["maximize-2", "Default size", "M"],
-    ["git-branch", "Level", ladder], isToken ? ["palette", "Tokens", setTokens.length] : ["sliders-horizontal", "Knobs", values.length || "None"]];
+  // Facts strip (Rascode, 2026-11-20): every fact the same shape, icon and label, then a small graphic with the value
+  // and a line under it, on one common grid. The level ladder set the pattern.
+  const marks = (n, on = () => true, cls = "") => `<span class="fam-g${cls}">${Array.from({ length: n }, (_, k) => `<i${on(k) ? " data-on" : ""}></i>`).join("")}</span>`;
+  const depth = f.id.includes(".") ? 3 : f.id.includes("-") ? 2 : 1;
+  const nKnobs = isToken ? setTokens.length : values.length;
+  const facts = [
+    ["hash", "Index ID", marks(3, (k) => k < depth, " fam-g--steps"), `<code>${f.id}</code>`, ["family", "group", "variant"][depth - 1]],
+    ...(scope ? [["layers", "Family", marks(scope.groups.length, (k) => k === scope.gi, " fam-g--cells"), `<a href="${familyPath(l, lf)}">${lf.name}</a>`, `group ${scope.gi + 1} of ${scope.groups.length}`]] : []),
+    ["layout-grid", "Variants", marks(Math.min(Math.max(items.length, 1), 12), () => true, " fam-g--cells"), items.length || 1, scope ? "in this group" : `in ${Math.max(groups.length, 1)} group${groups.length > 1 ? "s" : ""}`],
+    ["ruler", "Sizes", marks(5, () => true, " fam-g--bars"), "XS–XL", "five sizes"],
+    ["maximize-2", "Default size", marks(5, (k) => k === 2, " fam-g--bars"), "M", "medium"],
+    ["git-branch", "Level", marks(levels.length, (k) => levels[k] === l, " fam-g--ladder"), l.name, `level ${Number(l.n)} of ${levels.length}`],
+    [isToken ? "palette" : "sliders-horizontal", isToken ? "Tokens" : "Knobs", marks(Math.min(Math.max(nKnobs, 1), 10), () => nKnobs > 0, " fam-g--ticks"), nKnobs || "None", isToken ? "in the set" : nKnobs ? "settings to theme" : "reads the tokens"],
+  ];
   const ttl = `<section class="sx-ttl" aria-labelledby="fam-title"><div>
 <h1 class="sx-display sx-display--fam" id="fam-title">${name}<span>.</span></h1>
 <div class="sx-badges" data-fh-size="md"><span class="fh-badge fh-badge--label">${f.id}</span><span class="fh-badge fh-badge--label">${scope ? `${kind} · ${lf.name}` : kind}</span><span class="fh-badge fh-badge--label">${esc(plain(lf.meta).split(" · ")[0])}</span><span class="fh-badge fh-badge--label" data-tone="${tier === "pro" ? "fuchsia" : "sky"}">${tier === "pro" ? "Pro" : "Free"}</span>${status === "live" ? `<span class="fh-badge fh-badge--label" data-tone="lime">Live</span>` : `<span class="fh-badge fh-badge--label">${status === "hold" ? "On hold" : "Draft"}</span>`}</div>
 <p class="sx-lede sx-lede--fam">${esc(f.summary || plain(lf.blurb))}</p></div>
 ${feature}</section>
-<div class="fam-facts" data-fh-size="sm">${facts.map(([ic, k, v]) => `<div class="fam-fact"><span class="sx-mono">${icon(ic)}${k}</span><b>${v}</b></div>`).join("")}<div class="fam-fact fam-fact--acts"><button class="fh-button fh-button--etched" type="button" data-fam-copy>${icon("copy")}Copy markup</button>${agentButton()}</div></div>
+<div class="fam-facts" data-fh-size="sm" style="--fam-n: ${facts.length}">${facts.map(([ic, k, g, v, sub]) => `<div class="fam-fact"><span class="sx-mono">${icon(ic)}${k}</span><div class="fam-fact__v">${g}<span><b>${v}</b><small>${sub}</small></span></div></div>`).join("")}<div class="fam-fact fam-fact--acts"><button class="fh-button fh-button--etched" type="button" data-fam-copy>${icon("copy")}Copy markup</button>${agentButton()}</div></div>
 <p id="agent-prompt" hidden>${esc(askLine(f.id, scope ? `${lf.name} › ${scope.g.name}` : name))} Read https://firehorse.rascode.dev/llms.txt first and use only fh-* classes and --fh-* tokens.</p>`;
 
   const exploded = EXPLODED_LAYERS.has(f.layer) ? explodedView(f, entries, items, tokens, values) : "";

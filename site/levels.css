@@ -550,3 +550,47 @@ a.sx-tile:hover .sx-go{color:var(--lv-ink);border-color:var(--lv)}
 .lv-agents .ag-go{margin-top:auto;display:flex;align-items:center;justify-content:space-between;padding-top:12px;border-top:1px dashed var(--fh-color-etch-soft);font-family:var(--fh-font-mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--fh-color-text-strong)}
 .lv-agents .ag-go .fh-icon{inline-size:13px;block-size:13px;color:var(--_c)}
 .lv-agents .ag-card code{font-family:var(--fh-font-mono);font-size:11.5px;color:var(--fh-color-text-strong);text-transform:none;letter-spacing:0}
+
+/* ── Facts strip v2: one common grid, every fact a graphic beside its value (Rascode, 2026-11-20) ───────── */
+.fam-facts{display:grid;grid-template-columns:repeat(var(--fam-n),minmax(0,1fr)) auto;align-items:stretch;gap:0;padding-inline:var(--lv-pad)}
+.fam-fact{display:flex;flex-direction:column;gap:12px;padding:20px 20px 22px;margin:0;border-right:1px dashed var(--fh-color-etch-soft);min-inline-size:0}
+.fam-fact:first-child{padding-inline-start:0}
+.fam-fact--acts{flex-direction:column;align-items:stretch;justify-content:center;gap:8px;padding-inline-end:0;border-right:0}
+.fam-fact__v{display:flex;align-items:center;gap:12px;min-block-size:34px}
+.fam-fact__v > span{display:flex;flex-direction:column;justify-content:center;gap:2px;min-inline-size:0}
+.fam-fact__v b{display:block;font-size:16px;font-weight:600;line-height:1.15;color:var(--fh-color-text-strong);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fam-fact__v b code{font-family:var(--fh-font-mono);font-size:14px;font-weight:600}
+.fam-fact__v b a{color:inherit;text-decoration:none}
+.fam-fact__v b a:hover{text-decoration:underline}
+.fam-fact__v small{display:block;font-size:12px;line-height:1.2;color:var(--fh-color-text-muted);white-space:nowrap}
+/* The graphics: one box size, marks in grey, the ones that matter in the level colour */
+.fam-g{flex:none;display:inline-flex;align-items:flex-end;gap:3px;inline-size:44px;block-size:22px}
+.fam-g i{display:block;flex:1;border-radius:2px;background:color-mix(in oklab,var(--fh-color-text) 16%,transparent)}
+.fam-g i[data-on]{background:var(--lv)}
+.fam-g--ladder i{block-size:22px}
+.fam-g--steps i{block-size:22px;border-radius:3px}
+.fam-g--bars i:nth-child(1){block-size:30%}.fam-g--bars i:nth-child(2){block-size:45%}.fam-g--bars i:nth-child(3){block-size:62%}.fam-g--bars i:nth-child(4){block-size:80%}.fam-g--bars i:nth-child(5){block-size:100%}
+.fam-g--cells{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:6px;align-content:end;gap:2px}
+.fam-g--cells i{block-size:6px}
+.fam-g--ticks{align-items:center}
+.fam-g--ticks i{flex:none;inline-size:2px;block-size:16px;margin-inline:1px}
+.fam-lv{display:none}
+@media (max-width: 1180px) {
+  .fam-facts{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .fam-fact{border-bottom:1px dashed var(--fh-color-etch-soft)}
+  .fam-fact:first-child{padding-inline-start:20px}
+  .fam-fact--acts{grid-column:1 / -1;flex-direction:row;justify-content:flex-start;padding:16px 20px}
+}
+@media (max-width: 720px) { .fam-facts{grid-template-columns:repeat(2,minmax(0,1fr))} }
+.fam-facts > .fam-fact{flex:none}
+.fam-facts > .fam-fact--acts{grid-column:auto;min-inline-size:max-content;padding-inline-start:20px}
+.fam-g > i{flex:1 1 0;min-inline-size:3px}
+.fam-g--bars > i:nth-child(1){block-size:7px}.fam-g--bars > i:nth-child(2){block-size:10px}.fam-g--bars > i:nth-child(3){block-size:14px}.fam-g--bars > i:nth-child(4){block-size:18px}.fam-g--bars > i:nth-child(5){block-size:22px}
+.fam-g--ticks > i{flex:none;min-inline-size:0}
+.fam-g--cells > i{min-inline-size:0}
+.fam-fact__v > .fam-g{display:inline-flex;flex-direction:row;justify-content:flex-start;gap:3px}
+.fam-fact__v > .fam-g--cells{display:grid}
+
+/* Blueprint backgrounds become the cards' dot matrix: same dot, spacing and weight (Rascode, 2026-11-20) */
+.lv .sx-bp{background-color:var(--fh-color-canvas);background-image:radial-gradient(color-mix(in oklab,var(--fh-color-text) 5%,transparent) 1px,transparent 1.4px);background-size:14px 14px;background-position:0 0}
+.fam-fact__v > .fam-g--ticks{gap:2px;overflow:hidden}.fam-g--ticks > i{margin:0;inline-size:2px}
