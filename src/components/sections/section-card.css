@@ -9,9 +9,9 @@
    * right), a lede, the body, and a foot for its actions. Cards sit in a
    * stack, or side by side in an fh-grid for small areas.
    *   <section class="fh-section-card" data-tone="teal" aria-labelledby="id">
-   *     <header class="fh-section-card__head">
-   *       <h2 class="fh-section-card__title" id="id"><i class="fh-icon fh-icon--building"></i>Identity</h2>
-   *       <div class="fh-section-card__tools">…chips or buttons…</div>
+   *     <header class="fh-head" data-fh="HGR-2.1" data-fh-size="sm">
+   *       <div class="fh-head__text"><h2 class="fh-head__title" id="id"><i class="fh-icon fh-icon--building"></i>Identity</h2></div>
+   *       <div class="fh-head__end">…chips or buttons…</div>
    *     </header>
    *     <p class="fh-section-card__lede">What this area holds.</p>
    *     …metric tiles, property list, table…
@@ -20,8 +20,8 @@
    *     <footer class="fh-section-card__foot">…buttons…</footer>
    *   </section>
    * Modifiers: fh-section-card--inset (a sunken sub-card inside another,
-   * e.g. one address role; frosted), fh-section-card--aside (the lede sits on the
-   * right of the title on wide slots). The tone tints the title icon.
+   * e.g. one address role; frosted; its head names it with an eyebrow, fh-head__eyebrow), fh-section-card--aside (the lede sits on the
+   * right of the title on wide slots). The tone tints the head's icon.
    * Knobs: --fh-section-card-pad, --fh-section-card-gap. */
   .fh-section-card {
     --_pad: var(--fh-section-card-pad, var(--fh-inset-card));
@@ -36,36 +36,6 @@
     container: fh-section-card / inline-size;
 
     & > * { margin: 0; min-inline-size: 0; }
-  }
-
-  .fh-section-card__head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--fh-gap-related) var(--fh-gap-grouped-wide);
-  }
-
-  .fh-section-card__title {
-    display: flex;
-    align-items: center;
-    gap: var(--fh-gap-related);
-    margin: 0;
-    font-size: var(--fh-type-h5);
-    font-weight: var(--fh-weight-medium);
-    letter-spacing: var(--fh-tracking-body);
-    line-height: var(--fh-leading-tight);
-
-    & > .fh-icon { color: var(--fh-tone, var(--fh-color-text-muted)); }
-  }
-
-  .fh-section-card__tools {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: end;
-    gap: var(--fh-gap-related);
-    margin-inline-start: auto;
   }
 
   .fh-section-card__lede {
@@ -116,12 +86,6 @@
     background-color: color-mix(in oklab, var(--fh-color-text) calc(3% + clamp(0, var(--fh-frost, 0.6), 1) * 4%), transparent);
     backdrop-filter: blur(calc(clamp(0, var(--fh-frost, 0.6), 1) * 16px));
 
-    & .fh-section-card__title {
-      font-family: var(--fh-font-mono);
-      font-size: var(--fh-type-label);
-      letter-spacing: var(--fh-tracking-wider);
-      text-transform: uppercase;
-    }
   }
 
   /* Aside: the lede sits on the right of the title once both fit at 20rem. */
@@ -129,7 +93,7 @@
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
     column-gap: var(--fh-gap-sectioned);
 
-    & > :not(.fh-section-card__head, .fh-section-card__lede) { grid-column: 1 / -1; }
-    & > .fh-section-card__head { align-self: start; }
+    & > :not(.fh-head, .fh-section-card__lede) { grid-column: 1 / -1; }
+    & > .fh-head { align-self: start; }
   }
 }

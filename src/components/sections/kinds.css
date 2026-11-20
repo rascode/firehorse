@@ -274,7 +274,7 @@
    * A section where a person edits the record in place. The body is one form:
    * an optional one line note, one fieldset of fields, then the actions row.
    *   <details class="fh-panel-section fh-panel-section--form" data-tone="sky" open>
-   *     <summary class="fh-panel-section__head">…</summary>
+   *     <summary class="fh-head fh-head--toggle">…</summary>
    *     <div class="fh-panel-section__body">
    *       <form>
    *         <fieldset>
@@ -355,7 +355,7 @@
   }
 
   /* Changed: a dot after the title, in the section's tone. */
-  .fh-panel-section--form[data-dirty] .fh-panel-section__title::after {
+  .fh-panel-section--form[data-dirty] .fh-head__title::after {
     content: "";
     display: inline-block;
     inline-size: 0.45em;
@@ -386,7 +386,7 @@
    * The record itself, rendered live: one plain box that holds only one
    * component's markup, then an optional caption with its code.
    *   <details class="fh-panel-section fh-panel-section--stage" data-tone="violet" open>
-   *     <summary class="fh-panel-section__head">…</summary>
+   *     <summary class="fh-head fh-head--toggle">…</summary>
    *     <div class="fh-panel-section__body">
    *       <div class="fh-panel-section__stage"><button class="fh-button" type="button">Save</button></div>
    *       <p class="fh-panel-section__caption"><code>BTN-1.2</code></p>

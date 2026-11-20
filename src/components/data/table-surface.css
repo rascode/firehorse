@@ -14,7 +14,7 @@
  * icon tile; this file places them and never restyles them, so a change to a part reaches every level.
  *
  *   <section class="fh-tbl" data-level="data" data-frost="85">
- *     <header class="fh-tbl__head">…cube · eyebrow · title (double-click to rename) · count · switcher · options</header>
+ *     <header class="fh-head fh-head--ruled">…cube · eyebrow · title (double-click to rename) · count · switcher · options</header>
  *     <div class="fh-tbl__filters">…two-line parts, short etched separators, each resizable</div>
  *     <div class="fh-tbl__scroll"><table class="fh-tbl__table">…</table></div>
  *     <footer class="fh-tbl__foot">…</footer>
@@ -56,42 +56,15 @@
   }
 
   /* —— Head: block, eyebrow, title, count; switcher and options at the end —— */
-  .fh-tbl__head {
-    display: flex;
-    align-items: center;
-    gap: var(--fh-gap-grouped);
-    padding: var(--fh-tbl-head-pad, calc(var(--fh-inset-card) * 1.4)) var(--fh-inset-card);
-    border-block-end: var(--_etch) var(--_rule);
-  }
-  .fh-tbl__id { display: flex; flex-direction: column; gap: 0.2rem; min-inline-size: 0; }
-  .fh-tbl__eyebrow {
-    color: var(--fh-color-text-subtle);
-    font-family: var(--fh-font-mono);
-    font-size: var(--fh-type-label);
-    letter-spacing: var(--fh-tracking-wider);
-    text-transform: uppercase;
-  }
-  .fh-tbl__title {
-    display: flex;
-    align-items: center;
-    gap: var(--fh-gap-related);
-    margin: 0;
-    font-size: var(--fh-type-h5, 1.375rem);
-    font-weight: var(--fh-weight-bold);
-    letter-spacing: var(--fh-tracking-heading);
-    line-height: 1.1;
+  /* The head is a Ruled Head (HGR-2.4); the table only lines it up with the frame and boosts its rule. */
+  .fh-tbl > .fh-head {
+    --fh-head-rule: var(--_rule);
+    --fh-head-pad-block: calc(var(--fh-inset-card) * 1.4);
+    flex-wrap: nowrap;
+    padding-inline: var(--fh-inset-card);
   }
   .fh-tbl__name { cursor: text; border-radius: var(--fh-radius-sm); }
   .fh-tbl__name:hover { outline: var(--_etch) var(--fh-color-etch); outline-offset: 3px; }
-  .fh-tbl__count {
-    padding: 0.1rem 0.5rem;
-    border: var(--_etch) var(--fh-color-etch);
-    border-radius: var(--fh-radius-pill);
-    color: var(--fh-color-text-muted);
-    font-family: var(--fh-font-mono);
-    font-size: var(--fh-type-label);
-    font-weight: var(--fh-weight-medium);
-  }
   .fh-tbl__spacer { flex: 1; }
 
   /* Rename in place, and edit a cell in place: an etched field in the accent. */
@@ -856,12 +829,11 @@
 
   /* —— Sidecar: the table at a sidecar's width —— */
   .fh-tbl[data-level="sidecar"] { --_row: var(--fh-inset-tight); font-size: var(--fh-type-caption); }
-  .fh-tbl[data-level="sidecar"] .fh-tbl__head { padding: var(--fh-inset-control); }
-  .fh-tbl[data-level="sidecar"] .fh-tbl__title { font-size: var(--fh-type-body); }
+  .fh-tbl[data-level="sidecar"] > .fh-head { --fh-head-pad-block: var(--fh-inset-control); padding-inline: var(--fh-inset-control); }
 
   /* Narrow slots: a wide level steps down to list on its own. */
   @container fh-tbl (inline-size < 30rem) {
-    .fh-tbl__head { flex-wrap: wrap; }
+    .fh-tbl > .fh-head { flex-wrap: wrap; }
     .fh-tbl__filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
 

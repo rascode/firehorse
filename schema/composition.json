@@ -55,6 +55,13 @@
         "EYE"
       ]
     },
+    "head": {
+      "meaning": "the head of a surface: its mark, title, count, meta and what sits at the end",
+      "cardinality": "one",
+      "accepts": [
+        "HGR"
+      ]
+    },
     "title": {
       "meaning": "the main line",
       "cardinality": "one",
@@ -1816,7 +1823,83 @@
     },
     "HGR": {
       "layer": "composite",
-      "transparent": false
+      "transparent": false,
+      "slots": [
+        {
+          "key": "mark",
+          "order": 1,
+          "cardinality": "one",
+          "required": false,
+          "accepts": [
+            "CUB",
+            "BDG",
+            "AVT"
+          ],
+          "default": "CUB"
+        },
+        {
+          "key": "icon",
+          "order": 2,
+          "cardinality": "one",
+          "required": false
+        },
+        {
+          "key": "eyebrow",
+          "order": 3,
+          "cardinality": "one",
+          "required": false,
+          "accepts": [
+            "EYE"
+          ]
+        },
+        {
+          "key": "title",
+          "order": 4,
+          "cardinality": "one",
+          "required": false
+        },
+        {
+          "key": "count",
+          "order": 5,
+          "cardinality": "one",
+          "required": false,
+          "accepts": [
+            "BDG"
+          ],
+          "default": "BDG"
+        },
+        {
+          "key": "meta",
+          "order": 6,
+          "cardinality": "many",
+          "required": false
+        },
+        {
+          "key": "chips",
+          "order": 7,
+          "cardinality": "many",
+          "required": false,
+          "accepts": [
+            "CHP"
+          ],
+          "default": "CHP"
+        },
+        {
+          "key": "end",
+          "order": 8,
+          "cardinality": "many",
+          "required": false,
+          "accepts": [
+            "BTN",
+            "ACR",
+            "CHO",
+            "CHP",
+            "SEG",
+            "BDG"
+          ],
+          "default": "BTN"
+        }
+      ]
     },
     "HLP": {
       "layer": "token",
@@ -3144,24 +3227,34 @@
       "transparent": false,
       "slots": [
         {
-          "key": "icon",
+          "key": "head",
           "order": 1,
           "cardinality": "one",
-          "required": true
+          "required": false,
+          "accepts": [
+            "HGR"
+          ],
+          "default": "HGR"
+        },
+        {
+          "key": "icon",
+          "order": 2,
+          "cardinality": "one",
+          "required": false
         },
         {
           "key": "title",
-          "order": 2,
+          "order": 3,
           "cardinality": "one",
-          "required": true,
+          "required": false,
           "fieldType": "title",
           "context": "record"
         },
         {
           "key": "chips",
-          "order": 3,
+          "order": 4,
           "cardinality": "many",
-          "required": true,
+          "required": false,
           "fieldType": "status",
           "context": "record",
           "accepts": [
@@ -3171,7 +3264,7 @@
         },
         {
           "key": "body",
-          "order": 4,
+          "order": 5,
           "cardinality": "one",
           "required": true,
           "fieldType": "long_text",
@@ -3183,7 +3276,7 @@
         },
         {
           "key": "who",
-          "order": 5,
+          "order": 6,
           "cardinality": "one",
           "required": false,
           "fieldType": "owner_reference",
@@ -3194,7 +3287,7 @@
         },
         {
           "key": "time",
-          "order": 6,
+          "order": 7,
           "cardinality": "one",
           "required": false,
           "fieldType": "timestamp",
@@ -3202,7 +3295,7 @@
         },
         {
           "key": "kind",
-          "order": 7,
+          "order": 8,
           "cardinality": "one",
           "required": false,
           "fieldType": "status",
@@ -3210,7 +3303,7 @@
         },
         {
           "key": "summary",
-          "order": 8,
+          "order": 9,
           "cardinality": "one",
           "required": false,
           "fieldType": "long_text",
@@ -3218,7 +3311,7 @@
         },
         {
           "key": "images",
-          "order": 9,
+          "order": 10,
           "cardinality": "many",
           "required": false,
           "fieldType": "image_asset",
@@ -3229,7 +3322,7 @@
         },
         {
           "key": "links",
-          "order": 10,
+          "order": 11,
           "cardinality": "many",
           "required": false,
           "fieldType": "url",
@@ -3242,14 +3335,24 @@
       "transparent": false,
       "slots": [
         {
-          "key": "icon",
+          "key": "head",
           "order": 1,
+          "cardinality": "one",
+          "required": false,
+          "accepts": [
+            "HGR"
+          ],
+          "default": "HGR"
+        },
+        {
+          "key": "icon",
+          "order": 2,
           "cardinality": "one",
           "required": false
         },
         {
           "key": "chips",
-          "order": 2,
+          "order": 3,
           "cardinality": "many",
           "required": false,
           "fieldType": "status",
@@ -3261,7 +3364,7 @@
         },
         {
           "key": "title",
-          "order": 3,
+          "order": 4,
           "cardinality": "one",
           "required": false,
           "fieldType": "title",
@@ -3269,7 +3372,7 @@
         },
         {
           "key": "body",
-          "order": 4,
+          "order": 5,
           "cardinality": "one",
           "required": false,
           "fieldType": "long_text",
@@ -3282,7 +3385,7 @@
         },
         {
           "key": "time",
-          "order": 5,
+          "order": 6,
           "cardinality": "one",
           "required": false,
           "fieldType": "timestamp",
@@ -3290,7 +3393,7 @@
         },
         {
           "key": "who",
-          "order": 6,
+          "order": 7,
           "cardinality": "many",
           "required": false,
           "accepts": [
@@ -3352,24 +3455,34 @@
       "transparent": false,
       "slots": [
         {
-          "key": "icon",
+          "key": "head",
           "order": 1,
           "cardinality": "one",
-          "required": true
+          "required": false,
+          "accepts": [
+            "HGR"
+          ],
+          "default": "HGR"
+        },
+        {
+          "key": "icon",
+          "order": 2,
+          "cardinality": "one",
+          "required": false
         },
         {
           "key": "title",
-          "order": 2,
+          "order": 3,
           "cardinality": "one",
-          "required": true,
+          "required": false,
           "fieldType": "title",
           "context": "record"
         },
         {
           "key": "chips",
-          "order": 3,
+          "order": 4,
           "cardinality": "many",
-          "required": true,
+          "required": false,
           "fieldType": "status",
           "context": "record",
           "accepts": [
@@ -3379,7 +3492,7 @@
         },
         {
           "key": "body",
-          "order": 4,
+          "order": 5,
           "cardinality": "one",
           "required": true,
           "fieldType": "long_text",
@@ -3391,7 +3504,7 @@
         },
         {
           "key": "who",
-          "order": 5,
+          "order": 6,
           "cardinality": "one",
           "required": false,
           "fieldType": "owner_reference",
@@ -3402,7 +3515,7 @@
         },
         {
           "key": "time",
-          "order": 6,
+          "order": 7,
           "cardinality": "one",
           "required": false,
           "fieldType": "timestamp",
@@ -3415,14 +3528,24 @@
       "transparent": false,
       "slots": [
         {
-          "key": "icon",
+          "key": "head",
           "order": 1,
+          "cardinality": "one",
+          "required": false,
+          "accepts": [
+            "HGR"
+          ],
+          "default": "HGR"
+        },
+        {
+          "key": "icon",
+          "order": 2,
           "cardinality": "one",
           "required": false
         },
         {
           "key": "chips",
-          "order": 2,
+          "order": 3,
           "cardinality": "many",
           "required": false,
           "fieldType": "status",
@@ -3434,7 +3557,7 @@
         },
         {
           "key": "title",
-          "order": 3,
+          "order": 4,
           "cardinality": "one",
           "required": false,
           "fieldType": "title",
@@ -3442,7 +3565,7 @@
         },
         {
           "key": "body",
-          "order": 4,
+          "order": 5,
           "cardinality": "many",
           "required": false,
           "fieldType": "long_text",
@@ -3455,7 +3578,7 @@
         },
         {
           "key": "time",
-          "order": 5,
+          "order": 6,
           "cardinality": "one",
           "required": false,
           "fieldType": "timestamp",
@@ -3472,22 +3595,32 @@
       "transparent": false,
       "slots": [
         {
-          "key": "icon",
+          "key": "head",
           "order": 1,
           "cardinality": "one",
-          "required": true
+          "required": false,
+          "accepts": [
+            "HGR"
+          ],
+          "default": "HGR"
+        },
+        {
+          "key": "icon",
+          "order": 2,
+          "cardinality": "one",
+          "required": false
         },
         {
           "key": "title",
-          "order": 2,
+          "order": 3,
           "cardinality": "one",
-          "required": true,
+          "required": false,
           "fieldType": "title",
           "context": "record"
         },
         {
           "key": "chips",
-          "order": 3,
+          "order": 4,
           "cardinality": "many",
           "required": false,
           "fieldType": "status",
@@ -3500,13 +3633,13 @@
         {
           "key": "fields",
           "element": "slot",
-          "order": 4,
+          "order": 5,
           "cardinality": "many",
           "required": false
         },
         {
           "key": "stage",
-          "order": 5,
+          "order": 6,
           "cardinality": "many",
           "required": false,
           "accepts": [
@@ -3517,7 +3650,7 @@
         },
         {
           "key": "actions",
-          "order": 6,
+          "order": 7,
           "cardinality": "many",
           "required": false,
           "accepts": [
@@ -3529,7 +3662,7 @@
         },
         {
           "key": "body",
-          "order": 7,
+          "order": 8,
           "cardinality": "many",
           "required": false,
           "fieldType": "long_text",
@@ -3547,7 +3680,7 @@
         },
         {
           "key": "caption",
-          "order": 8,
+          "order": 9,
           "cardinality": "one",
           "required": false,
           "fieldType": "short_text",
@@ -3560,14 +3693,24 @@
       "transparent": false,
       "slots": [
         {
-          "key": "icon",
+          "key": "head",
           "order": 1,
+          "cardinality": "one",
+          "required": false,
+          "accepts": [
+            "HGR"
+          ],
+          "default": "HGR"
+        },
+        {
+          "key": "icon",
+          "order": 2,
           "cardinality": "one",
           "required": false
         },
         {
           "key": "chips",
-          "order": 2,
+          "order": 3,
           "cardinality": "many",
           "required": false,
           "fieldType": "status",
@@ -3579,7 +3722,7 @@
         },
         {
           "key": "title",
-          "order": 3,
+          "order": 4,
           "cardinality": "one",
           "required": false,
           "fieldType": "title",
@@ -3587,7 +3730,7 @@
         },
         {
           "key": "body",
-          "order": 4,
+          "order": 5,
           "cardinality": "one",
           "required": false,
           "fieldType": "long_text",
@@ -3599,7 +3742,7 @@
         },
         {
           "key": "time",
-          "order": 5,
+          "order": 6,
           "cardinality": "one",
           "required": false,
           "fieldType": "timestamp",
@@ -3751,14 +3894,24 @@
       "transparent": false,
       "slots": [
         {
-          "key": "icon",
+          "key": "head",
           "order": 1,
+          "cardinality": "one",
+          "required": false,
+          "accepts": [
+            "HGR"
+          ],
+          "default": "HGR"
+        },
+        {
+          "key": "icon",
+          "order": 2,
           "cardinality": "one",
           "required": false
         },
         {
           "key": "chips",
-          "order": 2,
+          "order": 3,
           "cardinality": "many",
           "required": false,
           "fieldType": "status",
@@ -3770,7 +3923,7 @@
         },
         {
           "key": "title",
-          "order": 3,
+          "order": 4,
           "cardinality": "one",
           "required": false,
           "fieldType": "title",
@@ -3778,7 +3931,7 @@
         },
         {
           "key": "body",
-          "order": 4,
+          "order": 5,
           "cardinality": "one",
           "required": false,
           "fieldType": "long_text",
@@ -3791,7 +3944,7 @@
         },
         {
           "key": "time",
-          "order": 5,
+          "order": 6,
           "cardinality": "one",
           "required": false,
           "fieldType": "timestamp",
@@ -3804,14 +3957,24 @@
       "transparent": false,
       "slots": [
         {
-          "key": "icon",
+          "key": "head",
           "order": 1,
+          "cardinality": "one",
+          "required": false,
+          "accepts": [
+            "HGR"
+          ],
+          "default": "HGR"
+        },
+        {
+          "key": "icon",
+          "order": 2,
           "cardinality": "one",
           "required": false
         },
         {
           "key": "chips",
-          "order": 2,
+          "order": 3,
           "cardinality": "many",
           "required": false,
           "fieldType": "status",
@@ -3823,7 +3986,7 @@
         },
         {
           "key": "title",
-          "order": 3,
+          "order": 4,
           "cardinality": "one",
           "required": false,
           "fieldType": "title",
@@ -3831,7 +3994,7 @@
         },
         {
           "key": "body",
-          "order": 4,
+          "order": 5,
           "cardinality": "many",
           "required": false,
           "fieldType": "long_text",
@@ -3845,7 +4008,7 @@
         },
         {
           "key": "time",
-          "order": 5,
+          "order": 6,
           "cardinality": "one",
           "required": false,
           "fieldType": "timestamp",
@@ -3853,7 +4016,7 @@
         },
         {
           "key": "actions",
-          "order": 6,
+          "order": 7,
           "cardinality": "one",
           "required": false,
           "accepts": [
@@ -3867,16 +4030,26 @@
       "transparent": false,
       "slots": [
         {
-          "key": "title",
+          "key": "head",
           "order": 1,
+          "cardinality": "one",
+          "required": false,
+          "accepts": [
+            "HGR"
+          ],
+          "default": "HGR"
+        },
+        {
+          "key": "title",
+          "order": 2,
           "cardinality": "many",
-          "required": true,
+          "required": false,
           "fieldType": "title",
           "context": "record"
         },
         {
           "key": "chips",
-          "order": 2,
+          "order": 3,
           "cardinality": "many",
           "required": false,
           "fieldType": "status",
@@ -3888,7 +4061,7 @@
         },
         {
           "key": "fields",
-          "order": 3,
+          "order": 4,
           "cardinality": "many",
           "required": false,
           "accepts": [
@@ -3898,7 +4071,7 @@
         },
         {
           "key": "body",
-          "order": 4,
+          "order": 5,
           "cardinality": "many",
           "required": false,
           "fieldType": "long_text",
@@ -3917,7 +4090,7 @@
             "lede",
             "subhead"
           ],
-          "order": 5,
+          "order": 6,
           "cardinality": "many",
           "required": false,
           "fieldType": "description",
@@ -3925,7 +4098,7 @@
         },
         {
           "key": "note",
-          "order": 6,
+          "order": 7,
           "cardinality": "many",
           "required": false,
           "fieldType": "short_text",
@@ -3933,7 +4106,7 @@
         },
         {
           "key": "actions",
-          "order": 7,
+          "order": 8,
           "cardinality": "many",
           "required": false,
           "accepts": [
@@ -3953,14 +4126,24 @@
       "transparent": false,
       "slots": [
         {
-          "key": "icon",
+          "key": "head",
           "order": 1,
+          "cardinality": "one",
+          "required": false,
+          "accepts": [
+            "HGR"
+          ],
+          "default": "HGR"
+        },
+        {
+          "key": "icon",
+          "order": 2,
           "cardinality": "one",
           "required": false
         },
         {
           "key": "title",
-          "order": 2,
+          "order": 3,
           "cardinality": "one",
           "required": false,
           "fieldType": "title",
@@ -3968,7 +4151,7 @@
         },
         {
           "key": "chips",
-          "order": 3,
+          "order": 4,
           "cardinality": "many",
           "required": false,
           "fieldType": "status",
@@ -3980,7 +4163,7 @@
         },
         {
           "key": "body",
-          "order": 4,
+          "order": 5,
           "cardinality": "one",
           "required": false,
           "fieldType": "long_text",
@@ -3992,13 +4175,13 @@
         },
         {
           "key": "value",
-          "order": 5,
+          "order": 6,
           "cardinality": "one",
           "required": false
         },
         {
           "key": "name",
-          "order": 6,
+          "order": 7,
           "cardinality": "one",
           "required": false,
           "fieldType": "display_name",
@@ -4006,7 +4189,7 @@
         },
         {
           "key": "date",
-          "order": 7,
+          "order": 8,
           "cardinality": "one",
           "required": false,
           "fieldType": "date",
@@ -4022,14 +4205,24 @@
       "transparent": false,
       "slots": [
         {
-          "key": "icon",
+          "key": "head",
           "order": 1,
+          "cardinality": "one",
+          "required": false,
+          "accepts": [
+            "HGR"
+          ],
+          "default": "HGR"
+        },
+        {
+          "key": "icon",
+          "order": 2,
           "cardinality": "one",
           "required": false
         },
         {
           "key": "title",
-          "order": 2,
+          "order": 3,
           "cardinality": "one",
           "required": false,
           "fieldType": "title",
@@ -4037,7 +4230,7 @@
         },
         {
           "key": "chips",
-          "order": 3,
+          "order": 4,
           "cardinality": "many",
           "required": false,
           "fieldType": "status",
@@ -4049,7 +4242,7 @@
         },
         {
           "key": "body",
-          "order": 4,
+          "order": 5,
           "cardinality": "many",
           "required": false,
           "fieldType": "long_text",
@@ -4062,7 +4255,7 @@
         },
         {
           "key": "note",
-          "order": 5,
+          "order": 6,
           "cardinality": "one",
           "required": false,
           "fieldType": "short_text",
@@ -4071,7 +4264,7 @@
         {
           "key": "fields",
           "element": "slot",
-          "order": 6,
+          "order": 7,
           "cardinality": "many",
           "required": false,
           "accepts": [
@@ -4081,7 +4274,7 @@
         },
         {
           "key": "actions",
-          "order": 7,
+          "order": 8,
           "cardinality": "many",
           "required": false,
           "accepts": [
@@ -4098,14 +4291,24 @@
       "transparent": false,
       "slots": [
         {
-          "key": "icon",
+          "key": "head",
           "order": 1,
+          "cardinality": "one",
+          "required": false,
+          "accepts": [
+            "HGR"
+          ],
+          "default": "HGR"
+        },
+        {
+          "key": "icon",
+          "order": 2,
           "cardinality": "one",
           "required": false
         },
         {
           "key": "chips",
-          "order": 2,
+          "order": 3,
           "cardinality": "many",
           "required": false,
           "fieldType": "status",
@@ -4117,7 +4320,7 @@
         },
         {
           "key": "title",
-          "order": 3,
+          "order": 4,
           "cardinality": "one",
           "required": false,
           "fieldType": "title",
@@ -4125,7 +4328,7 @@
         },
         {
           "key": "body",
-          "order": 4,
+          "order": 5,
           "cardinality": "one",
           "required": false,
           "fieldType": "long_text",
@@ -4137,7 +4340,7 @@
         },
         {
           "key": "time",
-          "order": 5,
+          "order": 6,
           "cardinality": "one",
           "required": false,
           "fieldType": "timestamp",
@@ -4297,16 +4500,26 @@
       "transparent": false,
       "slots": [
         {
-          "key": "icon",
+          "key": "head",
           "order": 1,
+          "cardinality": "one",
+          "required": false,
+          "accepts": [
+            "HGR"
+          ],
+          "default": "HGR"
+        },
+        {
+          "key": "icon",
+          "order": 2,
           "cardinality": "one",
           "required": false
         },
         {
           "key": "chips",
-          "order": 2,
+          "order": 3,
           "cardinality": "many",
-          "required": true,
+          "required": false,
           "fieldType": "status",
           "context": "record",
           "accepts": [
@@ -4316,7 +4529,7 @@
         },
         {
           "key": "title",
-          "order": 3,
+          "order": 4,
           "cardinality": "one",
           "required": false,
           "fieldType": "title",
@@ -4324,7 +4537,7 @@
         },
         {
           "key": "body",
-          "order": 4,
+          "order": 5,
           "cardinality": "one",
           "required": false,
           "fieldType": "long_text",
@@ -4336,7 +4549,7 @@
         },
         {
           "key": "time",
-          "order": 5,
+          "order": 6,
           "cardinality": "one",
           "required": false,
           "fieldType": "timestamp",
@@ -4349,14 +4562,24 @@
       "transparent": false,
       "slots": [
         {
-          "key": "icon",
+          "key": "head",
           "order": 1,
+          "cardinality": "one",
+          "required": false,
+          "accepts": [
+            "HGR"
+          ],
+          "default": "HGR"
+        },
+        {
+          "key": "icon",
+          "order": 2,
           "cardinality": "one",
           "required": false
         },
         {
           "key": "title",
-          "order": 2,
+          "order": 3,
           "cardinality": "one",
           "required": false,
           "fieldType": "title",
@@ -4364,7 +4587,7 @@
         },
         {
           "key": "chips",
-          "order": 3,
+          "order": 4,
           "cardinality": "many",
           "required": false,
           "fieldType": "status",
@@ -4376,7 +4599,7 @@
         },
         {
           "key": "body",
-          "order": 4,
+          "order": 5,
           "cardinality": "one",
           "required": false,
           "fieldType": "long_text",
@@ -4388,7 +4611,7 @@
         },
         {
           "key": "label",
-          "order": 5,
+          "order": 6,
           "cardinality": "one",
           "required": false,
           "fieldType": "short_text",
@@ -4396,7 +4619,7 @@
         },
         {
           "key": "kind",
-          "order": 6,
+          "order": 7,
           "cardinality": "one",
           "required": false,
           "fieldType": "status",
@@ -4404,7 +4627,7 @@
         },
         {
           "key": "link",
-          "order": 7,
+          "order": 8,
           "cardinality": "one",
           "required": false,
           "fieldType": "url",
@@ -4423,24 +4646,34 @@
       "transparent": false,
       "slots": [
         {
-          "key": "icon",
+          "key": "head",
           "order": 1,
           "cardinality": "one",
-          "required": true
+          "required": false,
+          "accepts": [
+            "HGR"
+          ],
+          "default": "HGR"
+        },
+        {
+          "key": "icon",
+          "order": 2,
+          "cardinality": "one",
+          "required": false
         },
         {
           "key": "title",
-          "order": 2,
+          "order": 3,
           "cardinality": "one",
-          "required": true,
+          "required": false,
           "fieldType": "title",
           "context": "metric"
         },
         {
           "key": "chips",
-          "order": 3,
+          "order": 4,
           "cardinality": "many",
-          "required": true,
+          "required": false,
           "fieldType": "status",
           "context": "metric",
           "accepts": [
@@ -4450,7 +4683,7 @@
         },
         {
           "key": "body",
-          "order": 4,
+          "order": 5,
           "cardinality": "one",
           "required": true,
           "fieldType": "long_text",
@@ -4462,7 +4695,7 @@
         },
         {
           "key": "sub",
-          "order": 5,
+          "order": 6,
           "cardinality": "one",
           "required": false,
           "fieldType": "description",
@@ -4470,7 +4703,7 @@
         },
         {
           "key": "label",
-          "order": 6,
+          "order": 7,
           "cardinality": "one",
           "required": false,
           "fieldType": "short_text",
@@ -4478,13 +4711,13 @@
         },
         {
           "key": "value",
-          "order": 7,
+          "order": 8,
           "cardinality": "one",
           "required": false
         },
         {
           "key": "source",
-          "order": 8,
+          "order": 9,
           "cardinality": "one",
           "required": false,
           "fieldType": "short_text",
@@ -4497,14 +4730,24 @@
       "transparent": false,
       "slots": [
         {
-          "key": "icon",
+          "key": "head",
           "order": 1,
+          "cardinality": "one",
+          "required": false,
+          "accepts": [
+            "HGR"
+          ],
+          "default": "HGR"
+        },
+        {
+          "key": "icon",
+          "order": 2,
           "cardinality": "one",
           "required": false
         },
         {
           "key": "chips",
-          "order": 2,
+          "order": 3,
           "cardinality": "many",
           "required": false,
           "fieldType": "status",
@@ -4516,7 +4759,7 @@
         },
         {
           "key": "title",
-          "order": 3,
+          "order": 4,
           "cardinality": "one",
           "required": false,
           "fieldType": "title",
@@ -4524,7 +4767,7 @@
         },
         {
           "key": "body",
-          "order": 4,
+          "order": 5,
           "cardinality": "one",
           "required": false,
           "fieldType": "long_text",
@@ -4537,7 +4780,7 @@
         },
         {
           "key": "time",
-          "order": 5,
+          "order": 6,
           "cardinality": "one",
           "required": false,
           "fieldType": "timestamp",
@@ -4639,14 +4882,24 @@
       "transparent": false,
       "slots": [
         {
-          "key": "icon",
+          "key": "head",
           "order": 1,
+          "cardinality": "one",
+          "required": false,
+          "accepts": [
+            "HGR"
+          ],
+          "default": "HGR"
+        },
+        {
+          "key": "icon",
+          "order": 2,
           "cardinality": "one",
           "required": false
         },
         {
           "key": "key",
-          "order": 2,
+          "order": 3,
           "cardinality": "one",
           "required": false,
           "fieldType": "short_code",
@@ -4654,7 +4907,7 @@
         },
         {
           "key": "title",
-          "order": 3,
+          "order": 4,
           "cardinality": "one",
           "required": false,
           "fieldType": "title",
@@ -4662,7 +4915,7 @@
         },
         {
           "key": "body",
-          "order": 4,
+          "order": 5,
           "cardinality": "many",
           "required": false,
           "fieldType": "long_text",
@@ -4674,7 +4927,7 @@
         },
         {
           "key": "items",
-          "order": 5,
+          "order": 6,
           "cardinality": "many",
           "required": false,
           "accepts": [
@@ -4684,7 +4937,7 @@
         },
         {
           "key": "version",
-          "order": 6,
+          "order": 7,
           "cardinality": "one",
           "required": false,
           "fieldType": "number_(whole)",
@@ -4692,7 +4945,7 @@
         },
         {
           "key": "chips",
-          "order": 7,
+          "order": 8,
           "cardinality": "many",
           "required": false,
           "fieldType": "status",
@@ -4704,7 +4957,7 @@
         },
         {
           "key": "meta",
-          "order": 8,
+          "order": 9,
           "cardinality": "many",
           "required": false,
           "fieldType": "short_text",
@@ -4712,7 +4965,7 @@
         },
         {
           "key": "link",
-          "order": 9,
+          "order": 10,
           "cardinality": "one",
           "required": false,
           "fieldType": "url",
@@ -4731,24 +4984,34 @@
       "transparent": false,
       "slots": [
         {
-          "key": "icon",
+          "key": "head",
           "order": 1,
           "cardinality": "one",
-          "required": true
+          "required": false,
+          "accepts": [
+            "HGR"
+          ],
+          "default": "HGR"
+        },
+        {
+          "key": "icon",
+          "order": 2,
+          "cardinality": "one",
+          "required": false
         },
         {
           "key": "title",
-          "order": 2,
+          "order": 3,
           "cardinality": "one",
-          "required": true,
+          "required": false,
           "fieldType": "title",
           "context": "record"
         },
         {
           "key": "chips",
-          "order": 3,
+          "order": 4,
           "cardinality": "many",
-          "required": true,
+          "required": false,
           "fieldType": "status",
           "context": "record",
           "accepts": [
@@ -4758,7 +5021,7 @@
         },
         {
           "key": "body",
-          "order": 4,
+          "order": 5,
           "cardinality": "one",
           "required": true,
           "fieldType": "long_text",
@@ -4770,7 +5033,7 @@
         },
         {
           "key": "label",
-          "order": 5,
+          "order": 6,
           "cardinality": "one",
           "required": false,
           "fieldType": "short_text",
@@ -4778,7 +5041,7 @@
         },
         {
           "key": "value",
-          "order": 6,
+          "order": 7,
           "cardinality": "one",
           "required": false
         }
@@ -4793,24 +5056,34 @@
       "transparent": false,
       "slots": [
         {
-          "key": "icon",
+          "key": "head",
           "order": 1,
           "cardinality": "one",
-          "required": true
+          "required": false,
+          "accepts": [
+            "HGR"
+          ],
+          "default": "HGR"
+        },
+        {
+          "key": "icon",
+          "order": 2,
+          "cardinality": "one",
+          "required": false
         },
         {
           "key": "title",
-          "order": 2,
+          "order": 3,
           "cardinality": "one",
-          "required": true,
+          "required": false,
           "fieldType": "title",
           "context": "record"
         },
         {
           "key": "chips",
-          "order": 3,
+          "order": 4,
           "cardinality": "many",
-          "required": true,
+          "required": false,
           "fieldType": "status",
           "context": "record",
           "accepts": [
@@ -4820,7 +5093,7 @@
         },
         {
           "key": "body",
-          "order": 4,
+          "order": 5,
           "cardinality": "one",
           "required": true,
           "fieldType": "long_text",
@@ -4837,14 +5110,24 @@
       "transparent": false,
       "slots": [
         {
-          "key": "icon",
+          "key": "head",
           "order": 1,
+          "cardinality": "one",
+          "required": false,
+          "accepts": [
+            "HGR"
+          ],
+          "default": "HGR"
+        },
+        {
+          "key": "icon",
+          "order": 2,
           "cardinality": "one",
           "required": false
         },
         {
           "key": "eyebrow",
-          "order": 2,
+          "order": 3,
           "cardinality": "one",
           "required": false,
           "fieldType": "short_text",
@@ -4855,7 +5138,7 @@
         },
         {
           "key": "actions",
-          "order": 3,
+          "order": 4,
           "cardinality": "many",
           "required": false,
           "accepts": [
@@ -4865,15 +5148,15 @@
         },
         {
           "key": "title",
-          "order": 4,
+          "order": 5,
           "cardinality": "one",
-          "required": true,
+          "required": false,
           "fieldType": "title",
           "context": "record"
         },
         {
           "key": "mark",
-          "order": 5,
+          "order": 6,
           "cardinality": "one",
           "required": false,
           "accepts": [
@@ -4883,7 +5166,7 @@
         },
         {
           "key": "chips",
-          "order": 6,
+          "order": 7,
           "cardinality": "many",
           "required": false,
           "fieldType": "status",
@@ -4895,7 +5178,7 @@
         },
         {
           "key": "stage",
-          "order": 7,
+          "order": 8,
           "cardinality": "one",
           "required": false,
           "accepts": [
@@ -4905,7 +5188,7 @@
         },
         {
           "key": "sub",
-          "order": 8,
+          "order": 9,
           "cardinality": "one",
           "required": false,
           "fieldType": "description",
@@ -4913,7 +5196,7 @@
         },
         {
           "key": "body",
-          "order": 9,
+          "order": 10,
           "cardinality": "one",
           "required": false,
           "fieldType": "long_text",
@@ -4925,7 +5208,7 @@
         },
         {
           "key": "caption",
-          "order": 10,
+          "order": 11,
           "cardinality": "one",
           "required": false,
           "fieldType": "short_text",
@@ -4960,24 +5243,34 @@
       "transparent": false,
       "slots": [
         {
-          "key": "icon",
+          "key": "head",
           "order": 1,
           "cardinality": "one",
-          "required": true
+          "required": false,
+          "accepts": [
+            "HGR"
+          ],
+          "default": "HGR"
+        },
+        {
+          "key": "icon",
+          "order": 2,
+          "cardinality": "one",
+          "required": false
         },
         {
           "key": "title",
-          "order": 2,
+          "order": 3,
           "cardinality": "one",
-          "required": true,
+          "required": false,
           "fieldType": "title",
           "context": "record"
         },
         {
           "key": "chips",
-          "order": 3,
+          "order": 4,
           "cardinality": "many",
-          "required": true,
+          "required": false,
           "fieldType": "status",
           "context": "record",
           "accepts": [
@@ -4987,7 +5280,7 @@
         },
         {
           "key": "body",
-          "order": 4,
+          "order": 5,
           "cardinality": "one",
           "required": true,
           "fieldType": "long_text",
@@ -4999,7 +5292,7 @@
         },
         {
           "key": "sub",
-          "order": 5,
+          "order": 6,
           "cardinality": "one",
           "required": false,
           "fieldType": "description",
@@ -5007,7 +5300,7 @@
         },
         {
           "key": "time",
-          "order": 6,
+          "order": 7,
           "cardinality": "one",
           "required": false,
           "fieldType": "timestamp",
@@ -5028,14 +5321,24 @@
       "transparent": false,
       "slots": [
         {
-          "key": "icon",
+          "key": "head",
           "order": 1,
+          "cardinality": "one",
+          "required": false,
+          "accepts": [
+            "HGR"
+          ],
+          "default": "HGR"
+        },
+        {
+          "key": "icon",
+          "order": 2,
           "cardinality": "one",
           "required": false
         },
         {
           "key": "chips",
-          "order": 2,
+          "order": 3,
           "cardinality": "many",
           "required": false,
           "fieldType": "status",
@@ -5047,7 +5350,7 @@
         },
         {
           "key": "title",
-          "order": 3,
+          "order": 4,
           "cardinality": "one",
           "required": false,
           "fieldType": "title",
@@ -5055,7 +5358,7 @@
         },
         {
           "key": "body",
-          "order": 4,
+          "order": 5,
           "cardinality": "one",
           "required": false,
           "fieldType": "long_text",
@@ -5067,7 +5370,7 @@
         },
         {
           "key": "time",
-          "order": 5,
+          "order": 6,
           "cardinality": "one",
           "required": false,
           "fieldType": "timestamp",
@@ -5087,24 +5390,34 @@
       "transparent": false,
       "slots": [
         {
-          "key": "icon",
+          "key": "head",
           "order": 1,
           "cardinality": "one",
-          "required": true
+          "required": false,
+          "accepts": [
+            "HGR"
+          ],
+          "default": "HGR"
+        },
+        {
+          "key": "icon",
+          "order": 2,
+          "cardinality": "one",
+          "required": false
         },
         {
           "key": "title",
-          "order": 2,
+          "order": 3,
           "cardinality": "one",
-          "required": true,
+          "required": false,
           "fieldType": "title",
           "context": "record"
         },
         {
           "key": "chips",
-          "order": 3,
+          "order": 4,
           "cardinality": "many",
-          "required": true,
+          "required": false,
           "fieldType": "status",
           "context": "record",
           "accepts": [
@@ -5114,7 +5427,7 @@
         },
         {
           "key": "body",
-          "order": 4,
+          "order": 5,
           "cardinality": "one",
           "required": true,
           "fieldType": "long_text",
@@ -5126,7 +5439,7 @@
         },
         {
           "key": "sub",
-          "order": 5,
+          "order": 6,
           "cardinality": "one",
           "required": false,
           "fieldType": "description",
@@ -5134,7 +5447,7 @@
         },
         {
           "key": "time",
-          "order": 6,
+          "order": 7,
           "cardinality": "one",
           "required": false,
           "fieldType": "timestamp",
@@ -5142,7 +5455,7 @@
         },
         {
           "key": "date",
-          "order": 7,
+          "order": 8,
           "cardinality": "one",
           "required": false,
           "fieldType": "date",

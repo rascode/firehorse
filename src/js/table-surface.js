@@ -370,10 +370,10 @@ export class TableSurface {
     const all = this.fields.filter((f) => f.key !== this.state.primary && !isParent(f));
     const shown = CARDISH.has(level) && this.state.cardFields ? this.cardColumns().length : all.filter((f) => !this.state.hidden.includes(f.key)).length;
     const zoom = level === "timeline" ? `<fieldset class="fh-segment fh-segment--mode" data-fh-size="sm" data-fh="SEG"><legend class="fh-sr-only">Zoom</legend>${OPTIONS.zoom.map(([v, l]) => `<label><input type="radio" name="${esc(this.id)}-zoom-head" value="${v}" data-zoom${options.zoom === v ? " checked" : ""}> ${l}</label>`).join("")}</fieldset><button class="fh-tbl__switch" type="button" data-today>${icon("target")}<span>Today</span></button>` : "";
-    return `<header class="fh-tbl__head">
+    return `<header class="fh-head fh-head--ruled" data-fh="HGR-2.4" data-fh-size="sm">
       <span class="fh-icon-tile" data-tone="${tone}" data-fh="CUB">${icon(this.cfg.icon ?? "table-2")}</span>
-      <div class="fh-tbl__id">${this.cfg.eyebrow ? `<span class="fh-tbl__eyebrow">${esc(this.cfg.eyebrow)}</span>` : ""}
-        <h3 class="fh-tbl__title"><span class="fh-tbl__name" tabindex="0" title="Double-click to rename" data-rename>${esc(this.title)}</span><span class="fh-tbl__count">${this.visibleRows().length}</span></h3></div>
+      <div class="fh-head__text">${this.cfg.eyebrow ? `<p class="fh-head__eyebrow">${esc(this.cfg.eyebrow)}</p>` : ""}
+        <h3 class="fh-head__title"><span class="fh-tbl__name" tabindex="0" title="Double-click to rename" data-rename>${esc(this.title)}</span><span class="fh-badge fh-badge--count" data-fh="BDG">${this.visibleRows().length}</span></h3></div>
       ${options.filters === "head" ? this.filtersMarkup() : `<span class="fh-tbl__spacer"></span>`}
       ${zoom}
       ${["timeline", "matrix"].includes(level) ? "" : `<button class="fh-tbl__switch" type="button" aria-haspopup="menu" aria-expanded="false" data-open="fields">${icon("eye")}<span><small>Fields</small> ${shown} of ${all.length}</span>${icon("chevron-down")}</button>`}

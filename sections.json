@@ -23,10 +23,10 @@
     "element": "details",
     "class": "fh-panel-section",
     "slots": {"ref": "schema/composition.json#/families/SCT/slots", "keys": ["icon", "title", "chips", "body"]},
-    "icon": "Required, first. An fh-icon with class fh-panel-section__icon; the section's tone colours it.",
-    "title": "An h3 with class fh-panel-section__title. Larger than body text, in the strongest text role.",
+    "icon": "Required, first. An fh-icon with class; the section's tone colours it.",
+    "title": "An h3 with class fh-head__title in the section's Head (HGR-2.5 Toggle): the title on the title rail at the section's size.",
     "collapse": "The summary is the control. Open by default unless the kind says otherwise.",
-    "chips": "In fh-panel-section__chips inside the summary. Shown only while collapsed. A row in the body may carry one status chip (fh-chip fh-chip--tone fh-chip--sm with a status tone), for status only: a log line level, a prompt state. No other chips in rows."
+    "chips": "In fh-head__end inside the summary. Shown only while collapsed. A row in the body may carry one status chip (fh-chip fh-chip--tone fh-chip--sm with a status tone), for status only: a log line level, a prompt state. No other chips in rows."
   },
   "templates": {
     "note": "A page picks one template, places it in fh-main, and fills its regions with Firehorse parts. It never sets its own layout. Templates use fh-record and fh-section-card, which are in the core bundle: firehorse.css is all a page needs. Docs: /components/sections/#TPL",

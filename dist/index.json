@@ -3438,8 +3438,9 @@
         "fh-range",
         "fh-section-card",
         "fh-frost",
-        "fh-section-card__head",
-        "fh-section-card__title",
+        "fh-head",
+        "fh-head__text",
+        "fh-head__title",
         "fh-section-card__lede",
         "fh-masthead",
         "fh-masthead--bar",
@@ -6377,7 +6378,23 @@
         "fh-heading-group__title",
         "fh-heading-group__subtitle",
         "fh-heading-group__overline",
-        "fh-heading-group__meta"
+        "fh-heading-group__meta",
+        "fh-cluster",
+        "fh-head",
+        "fh-head__text",
+        "fh-head__title",
+        "fh-badge",
+        "fh-badge--count",
+        "fh-head__end",
+        "fh-button",
+        "fh-button--ghost",
+        "fh-icon-tile",
+        "fh-icon",
+        "fh-head__eyebrow",
+        "fh-head__meta",
+        "fh-head--ruled",
+        "fh-head--toggle",
+        "fh-badge--label"
       ],
       "markup": "<hgroup class=\"fh-heading-group\" data-fh=\"HGR-1.1\"><h3 class=\"fh-heading-group__title\">Data architecture</h3><p class=\"fh-heading-group__subtitle\">Assess when you need the map. Build when the path is clear.</p></hgroup>",
       "groups": [
@@ -6393,6 +6410,22 @@
           ],
           "markup": "<hgroup class=\"fh-heading-group\" data-fh=\"HGR-1.1\"><h3 class=\"fh-heading-group__title\">Data architecture</h3><p class=\"fh-heading-group__subtitle\">Assess when you need the map. Build when the path is clear.</p></hgroup>",
           "markupFrom": "variant"
+        },
+        {
+          "id": "HGR-2",
+          "name": "Head",
+          "summary": "The head of anything that holds content: a mark, then the text (an eyebrow, the title with its count, a meta line), then what sits at the end. One shape at every size: the title takes the title rail (H6 at extra small to H1 at extra large), the count is a Badge, the mark a Cube. Ruled draws an etched rule under it; Toggle sits on a summary and turns a chevron. Neutral: a tone only colours the mark. Each row runs extra small to extra large.",
+          "variants": [
+            "HGR-2.1",
+            "HGR-2.2",
+            "HGR-2.3",
+            "HGR-2.4",
+            "HGR-2.5"
+          ],
+          "markup": "<dl class=\"fh-dl site-rows\">\n  <div><dt>Head</dt><dd><div class=\"fh-cluster\" style=\"flex-wrap: nowrap; align-items: flex-start\"><div data-fh-size=\"xs\" style=\"flex: 1 1 0; min-inline-size: 0\"><header class=\"fh-head\" data-fh=\"HGR-2.1\"><div class=\"fh-head__text\"><h3 class=\"fh-head__title\" data-fh-slot=\"title\">Deals<span class=\"fh-badge fh-badge--count\" data-fh=\"BDG\" data-fh-slot=\"count\">24</span></h3></div><div class=\"fh-head__end\"><button class=\"fh-button fh-button--ghost\" type=\"button\" data-fh=\"BTN\" data-fh-slot=\"end\">Add</button></div></header></div><div data-fh-size=\"sm\" style=\"flex: 1 1 0; min-inline-size: 0\"><header class=\"fh-head\" data-fh=\"HGR-2.1\"><div class=\"fh-head__text\"><h3 class=\"fh-head__title\" data-fh-slot=\"title\">Deals<span class=\"fh-badge fh-badge--count\" data-fh=\"BDG\" data-fh-slot=\"count\">24</span></h3></div><div class=\"fh-head__end\"><button class=\"fh-button fh-button--ghost\" type=\"button\" data-fh=\"BTN\" data-fh-slot=\"end\">Add</button></div></header></div><div data-fh-size=\"md\" style=\"flex: 1 1 0; min-inline-size: 0\"><header class=\"fh-head\" data-fh=\"HGR-2.1\"><div class=\"fh-head__text\"><h3 class=\"fh-head__title\" data-fh-slot=\"title\">Deals<span class=\"fh-badge fh-badge--count\" data-fh=\"BDG\" data-fh-slot=\"count\">24</span></h3></div><div class=\"fh-head__end\"><button class=\"fh-button fh-button--ghost\" type=\"button\" data-fh=\"BTN\" data-fh-slot=\"end\">Add</button></div></header></div><div data-fh-size=\"lg\" style=\"flex: 1 1 0; min-inline-size: 0\"><header class=\"fh-head\" data-fh=\"HGR-2.1\"><div class=\"fh-head__text\"><h3 class=\"fh-head__title\" data-fh-slot=\"title\">Deals<span class=\"fh-badge fh-badge--count\" data-fh=\"BDG\" data-fh-slot=\"count\">24</span></h3></div><div class=\"fh-head__end\"><button class=\"fh-button fh-button--ghost\" type=\"button\" data-fh=\"BTN\" data-fh-slot=\"end\">Add</button></div></header></div><div data-fh-size=\"xl\" style=\"flex: 1 1 0; min-inline-size: 0\"><header class=\"fh-head\" data-fh=\"HGR-2.1\"><div class=\"fh-head__text\"><h3 class=\"fh-head__title\" data-fh-slot=\"title\">Deals<span class=\"fh-badge fh-badge--count\" data-fh=\"BDG\" data-fh-slot=\"count\">24</span></h3></div><div class=\"fh-head__end\"><button class=\"fh-button fh-button--ghost\" type=\"button\" data-fh=\"BTN\" data-fh-slot=\"end\">Add</button></div></header></div></div></dd></div>\n  <div><dt>Marked</dt><dd><div class=\"fh-cluster\" style=\"flex-wrap: nowrap; align-items: flex-start\"><div data-fh-size=\"xs\" style=\"flex: 1 1 0; min-inline-size: 0\"><header class=\"fh-head\" data-fh=\"HGR-2.2\"><span class=\"fh-icon-tile\" data-tone=\"sky\" data-fh=\"CUB\" data-fh-slot=\"mark\"><i class=\"fh-icon fh-icon--table-2\" aria-hidden=\"true\"></i></span><div class=\"fh-head__text\"><h3 class=\"fh-head__title\" data-fh-slot=\"title\">Deals<span class=\"fh-badge fh-badge--count\" data-fh=\"BDG\" data-fh-slot=\"count\">24</span></h3></div></header></div><div data-fh-size=\"sm\" style=\"flex: 1 1 0; min-inline-size: 0\"><header class=\"fh-head\" data-fh=\"HGR-2.2\"><span class=\"fh-icon-tile\" data-tone=\"sky\" data-fh=\"CUB\" data-fh-slot=\"mark\"><i class=\"fh-icon fh-icon--table-2\" aria-hidden=\"true\"></i></span><div class=\"fh-head__text\"><h3 class=\"fh-head__title\" data-fh-slot=\"title\">Deals<span class=\"fh-badge fh-badge--count\" data-fh=\"BDG\" data-fh-slot=\"count\">24</span></h3></div></header></div><div data-fh-size=\"md\" style=\"flex: 1 1 0; min-inline-size: 0\"><header class=\"fh-head\" data-fh=\"HGR-2.2\"><span class=\"fh-icon-tile\" data-tone=\"sky\" data-fh=\"CUB\" data-fh-slot=\"mark\"><i class=\"fh-icon fh-icon--table-2\" aria-hidden=\"true\"></i></span><div class=\"fh-head__text\"><h3 class=\"fh-head__title\" data-fh-slot=\"title\">Deals<span class=\"fh-badge fh-badge--count\" data-fh=\"BDG\" data-fh-slot=\"count\">24</span></h3></div></header></div><div data-fh-size=\"lg\" style=\"flex: 1 1 0; min-inline-size: 0\"><header class=\"fh-head\" data-fh=\"HGR-2.2\"><span class=\"fh-icon-tile\" data-tone=\"sky\" data-fh=\"CUB\" data-fh-slot=\"mark\"><i class=\"fh-icon fh-icon--table-2\" aria-hidden=\"true\"></i></span><div class=\"fh-head__text\"><h3 class=\"fh-head__title\" data-fh-slot=\"title\">Deals<span class=\"fh-badge fh-badge--count\" data-fh=\"BDG\" data-fh-slot=\"count\">24</span></h3></div></header></div><div data-fh-size=\"xl\" style=\"flex: 1 1 0; min-inline-size: 0\"><header class=\"fh-head\" data-fh=\"HGR-2.2\"><span class=\"fh-icon-tile\" data-tone=\"sky\" data-fh=\"CUB\" data-fh-slot=\"mark\"><i class=\"fh-icon fh-icon--table-2\" aria-hidden=\"true\"></i></span><div class=\"fh-head__text\"><h3 class=\"fh-head__title\" data-fh-slot=\"title\">Deals<span class=\"fh-badge fh-badge--count\" data-fh=\"BDG\" data-fh-slot=\"count\">24</span></h3></div></header></div></div></dd></div>\n  <div><dt>Full</dt><dd><div class=\"fh-cluster\" style=\"flex-wrap: nowrap; align-items: flex-start\"><div data-fh-size=\"xs\" style=\"flex: 1 1 0; min-inline-size: 0\"><header class=\"fh-head\" data-fh=\"HGR-2.3\"><span class=\"fh-icon-tile\" data-tone=\"sky\" data-fh=\"CUB\" data-fh-slot=\"mark\"><i class=\"fh-icon fh-icon--table-2\" aria-hidden=\"true\"></i></span><div class=\"fh-head__text\"><p class=\"fh-head__eyebrow\">Pipeline</p><h3 class=\"fh-head__title\" data-fh-slot=\"title\">Deals<span class=\"fh-badge fh-badge--count\" data-fh=\"BDG\" data-fh-slot=\"count\">24</span></h3><p class=\"fh-head__meta\" data-fh-slot=\"meta\">Updated 2 minutes ago</p></div><div class=\"fh-head__end\"><button class=\"fh-button fh-button--ghost\" type=\"button\" data-fh=\"BTN\" data-fh-slot=\"end\">Add</button></div></header></div><div data-fh-size=\"sm\" style=\"flex: 1 1 0; min-inline-size: 0\"><header class=\"fh-head\" data-fh=\"HGR-2.3\"><span class=\"fh-icon-tile\" data-tone=\"sky\" data-fh=\"CUB\" data-fh-slot=\"mark\"><i class=\"fh-icon fh-icon--table-2\" aria-hidden=\"true\"></i></span><div class=\"fh-head__text\"><p class=\"fh-head__eyebrow\">Pipeline</p><h3 class=\"fh-head__title\" data-fh-slot=\"title\">Deals<span class=\"fh-badge fh-badge--count\" data-fh=\"BDG\" data-fh-slot=\"count\">24</span></h3><p class=\"fh-head__meta\" data-fh-slot=\"meta\">Updated 2 minutes ago</p></div><div class=\"fh-head__end\"><button class=\"fh-button fh-button--ghost\" type=\"button\" data-fh=\"BTN\" data-fh-slot=\"end\">Add</button></div></header></div><div data-fh-size=\"md\" style=\"flex: 1 1 0; min-inline-size: 0\"><header class=\"fh-head\" data-fh=\"HGR-2.3\"><span class=\"fh-icon-tile\" data-tone=\"sky\" data-fh=\"CUB\" data-fh-slot=\"mark\"><i class=\"fh-icon fh-icon--table-2\" aria-hidden=\"true\"></i></span><div class=\"fh-head__text\"><p class=\"fh-head__eyebrow\">Pipeline</p><h3 class=\"fh-head__title\" data-fh-slot=\"title\">Deals<span class=\"fh-badge fh-badge--count\" data-fh=\"BDG\" data-fh-slot=\"count\">24</span></h3><p class=\"fh-head__meta\" data-fh-slot=\"meta\">Updated 2 minutes ago</p></div><div class=\"fh-head__end\"><button class=\"fh-button fh-button--ghost\" type=\"button\" data-fh=\"BTN\" data-fh-slot=\"end\">Add</button></div></header></div><div data-fh-size=\"lg\" style=\"flex: 1 1 0; min-inline-size: 0\"><header class=\"fh-head\" data-fh=\"HGR-2.3\"><span class=\"fh-icon-tile\" data-tone=\"sky\" data-fh=\"CUB\" data-fh-slot=\"mark\"><i class=\"fh-icon fh-icon--table-2\" aria-hidden=\"true\"></i></span><div class=\"fh-head__text\"><p class=\"fh-head__eyebrow\">Pipeline</p><h3 class=\"fh-head__title\" data-fh-slot=\"title\">Deals<span class=\"fh-badge fh-badge--count\" data-fh=\"BDG\" data-fh-slot=\"count\">24</span></h3><p class=\"fh-head__meta\" data-fh-slot=\"meta\">Updated 2 minutes ago</p></div><div class=\"fh-head__end\"><button class=\"fh-button fh-button--ghost\" type=\"button\" data-fh=\"BTN\" data-fh-slot=\"end\">Add</button></div></header></div><div data-fh-size=\"xl\" style=\"flex: 1 1 0; min-inline-size: 0\"><header class=\"fh-head\" data-fh=\"HGR-2.3\"><span class=\"fh-icon-tile\" data-tone=\"sky\" data-fh=\"CUB\" data-fh-slot=\"mark\"><i class=\"fh-icon fh-icon--table-2\" aria-hidden=\"true\"></i></span><div class=\"fh-head__text\"><p class=\"fh-head__eyebrow\">Pipeline</p><h3 class=\"fh-head__title\" data-fh-slot=\"title\">Deals<span class=\"fh-badge fh-badge--count\" data-fh=\"BDG\" data-fh-slot=\"count\">24</span></h3><p class=\"fh-head__meta\" data-fh-slot=\"meta\">Updated 2 minutes ago</p></div><div class=\"fh-head__end\"><button class=\"fh-button fh-button--ghost\" type=\"button\" data-fh=\"BTN\" data-fh-slot=\"end\">Add</button></div></header></div></div></dd></div>\n  <div><dt>Ruled</dt><dd><div class=\"fh-cluster\" style=\"flex-wrap: nowrap; align-items: flex-start\"><div data-fh-size=\"xs\" style=\"flex: 1 1 0; min-inline-size: 0\"><header class=\"fh-head fh-head--ruled\" data-fh=\"HGR-2.4\"><span class=\"fh-icon-tile\" data-tone=\"sky\" data-fh=\"CUB\" data-fh-slot=\"mark\"><i class=\"fh-icon fh-icon--table-2\" aria-hidden=\"true\"></i></span><div class=\"fh-head__text\"><h3 class=\"fh-head__title\" data-fh-slot=\"title\">Deals<span class=\"fh-badge fh-badge--count\" data-fh=\"BDG\" data-fh-slot=\"count\">24</span></h3></div><div class=\"fh-head__end\"><button class=\"fh-button fh-button--ghost\" type=\"button\" data-fh=\"BTN\" data-fh-slot=\"end\">Fields</button></div></header></div><div data-fh-size=\"sm\" style=\"flex: 1 1 0; min-inline-size: 0\"><header class=\"fh-head fh-head--ruled\" data-fh=\"HGR-2.4\"><span class=\"fh-icon-tile\" data-tone=\"sky\" data-fh=\"CUB\" data-fh-slot=\"mark\"><i class=\"fh-icon fh-icon--table-2\" aria-hidden=\"true\"></i></span><div class=\"fh-head__text\"><h3 class=\"fh-head__title\" data-fh-slot=\"title\">Deals<span class=\"fh-badge fh-badge--count\" data-fh=\"BDG\" data-fh-slot=\"count\">24</span></h3></div><div class=\"fh-head__end\"><button class=\"fh-button fh-button--ghost\" type=\"button\" data-fh=\"BTN\" data-fh-slot=\"end\">Fields</button></div></header></div><div data-fh-size=\"md\" style=\"flex: 1 1 0; min-inline-size: 0\"><header class=\"fh-head fh-head--ruled\" data-fh=\"HGR-2.4\"><span class=\"fh-icon-tile\" data-tone=\"sky\" data-fh=\"CUB\" data-fh-slot=\"mark\"><i class=\"fh-icon fh-icon--table-2\" aria-hidden=\"true\"></i></span><div class=\"fh-head__text\"><h3 class=\"fh-head__title\" data-fh-slot=\"title\">Deals<span class=\"fh-badge fh-badge--count\" data-fh=\"BDG\" data-fh-slot=\"count\">24</span></h3></div><div class=\"fh-head__end\"><button class=\"fh-button fh-button--ghost\" type=\"button\" data-fh=\"BTN\" data-fh-slot=\"end\">Fields</button></div></header></div><div data-fh-size=\"lg\" style=\"flex: 1 1 0; min-inline-size: 0\"><header class=\"fh-head fh-head--ruled\" data-fh=\"HGR-2.4\"><span class=\"fh-icon-tile\" data-tone=\"sky\" data-fh=\"CUB\" data-fh-slot=\"mark\"><i class=\"fh-icon fh-icon--table-2\" aria-hidden=\"true\"></i></span><div class=\"fh-head__text\"><h3 class=\"fh-head__title\" data-fh-slot=\"title\">Deals<span class=\"fh-badge fh-badge--count\" data-fh=\"BDG\" data-fh-slot=\"count\">24</span></h3></div><div class=\"fh-head__end\"><button class=\"fh-button fh-button--ghost\" type=\"button\" data-fh=\"BTN\" data-fh-slot=\"end\">Fields</button></div></header></div><div data-fh-size=\"xl\" style=\"flex: 1 1 0; min-inline-size: 0\"><header class=\"fh-head fh-head--ruled\" data-fh=\"HGR-2.4\"><span class=\"fh-icon-tile\" data-tone=\"sky\" data-fh=\"CUB\" data-fh-slot=\"mark\"><i class=\"fh-icon fh-icon--table-2\" aria-hidden=\"true\"></i></span><div class=\"fh-head__text\"><h3 class=\"fh-head__title\" data-fh-slot=\"title\">Deals<span class=\"fh-badge fh-badge--count\" data-fh=\"BDG\" data-fh-slot=\"count\">24</span></h3></div><div class=\"fh-head__end\"><button class=\"fh-button fh-button--ghost\" type=\"button\" data-fh=\"BTN\" data-fh-slot=\"end\">Fields</button></div></header></div></div></dd></div>\n  <div><dt>Toggle</dt><dd><div class=\"fh-cluster\" style=\"flex-wrap: nowrap; align-items: flex-start\"><div data-fh-size=\"xs\" style=\"flex: 1 1 0; min-inline-size: 0\"><details open><summary class=\"fh-head fh-head--toggle\" data-fh=\"HGR-2.5\"><i class=\"fh-icon fh-icon--clock\" aria-hidden=\"true\" data-fh-slot=\"icon\"></i><div class=\"fh-head__text\"><h3 class=\"fh-head__title\" data-fh-slot=\"title\">Timetable</h3></div><span class=\"fh-head__end\"><span class=\"fh-badge fh-badge--label\" data-fh=\"BDG\" data-fh-slot=\"end\">9 steps</span></span></summary></details></div><div data-fh-size=\"sm\" style=\"flex: 1 1 0; min-inline-size: 0\"><details open><summary class=\"fh-head fh-head--toggle\" data-fh=\"HGR-2.5\"><i class=\"fh-icon fh-icon--clock\" aria-hidden=\"true\" data-fh-slot=\"icon\"></i><div class=\"fh-head__text\"><h3 class=\"fh-head__title\" data-fh-slot=\"title\">Timetable</h3></div><span class=\"fh-head__end\"><span class=\"fh-badge fh-badge--label\" data-fh=\"BDG\" data-fh-slot=\"end\">9 steps</span></span></summary></details></div><div data-fh-size=\"md\" style=\"flex: 1 1 0; min-inline-size: 0\"><details open><summary class=\"fh-head fh-head--toggle\" data-fh=\"HGR-2.5\"><i class=\"fh-icon fh-icon--clock\" aria-hidden=\"true\" data-fh-slot=\"icon\"></i><div class=\"fh-head__text\"><h3 class=\"fh-head__title\" data-fh-slot=\"title\">Timetable</h3></div><span class=\"fh-head__end\"><span class=\"fh-badge fh-badge--label\" data-fh=\"BDG\" data-fh-slot=\"end\">9 steps</span></span></summary></details></div><div data-fh-size=\"lg\" style=\"flex: 1 1 0; min-inline-size: 0\"><details open><summary class=\"fh-head fh-head--toggle\" data-fh=\"HGR-2.5\"><i class=\"fh-icon fh-icon--clock\" aria-hidden=\"true\" data-fh-slot=\"icon\"></i><div class=\"fh-head__text\"><h3 class=\"fh-head__title\" data-fh-slot=\"title\">Timetable</h3></div><span class=\"fh-head__end\"><span class=\"fh-badge fh-badge--label\" data-fh=\"BDG\" data-fh-slot=\"end\">9 steps</span></span></summary></details></div><div data-fh-size=\"xl\" style=\"flex: 1 1 0; min-inline-size: 0\"><details open><summary class=\"fh-head fh-head--toggle\" data-fh=\"HGR-2.5\"><i class=\"fh-icon fh-icon--clock\" aria-hidden=\"true\" data-fh-slot=\"icon\"></i><div class=\"fh-head__text\"><h3 class=\"fh-head__title\" data-fh-slot=\"title\">Timetable</h3></div><span class=\"fh-head__end\"><span class=\"fh-badge fh-badge--label\" data-fh=\"BDG\" data-fh-slot=\"end\">9 steps</span></span></summary></details></div></div></dd></div>\n</dl>",
+          "markupFrom": "group",
+          "anchor": "c-head",
+          "demo": true
         }
       ],
       "variants": [
@@ -6448,6 +6481,107 @@
           "config": {},
           "markup": "<hgroup class=\"fh-heading-group\" data-fh=\"HGR-1.4\"><h3 class=\"fh-heading-group__title\">Recent changes</h3></hgroup>",
           "tier": "free"
+        },
+        {
+          "id": "HGR-2.1",
+          "group": "HGR-2",
+          "name": "Head",
+          "classes": [
+            "fh-cluster",
+            "fh-head",
+            "fh-head__text",
+            "fh-head__title",
+            "fh-badge",
+            "fh-badge--count",
+            "fh-head__end",
+            "fh-button",
+            "fh-button--ghost"
+          ],
+          "config": {},
+          "markup": "<div class=\"fh-cluster\" style=\"flex-wrap: nowrap; align-items: flex-start\"><div data-fh-size=\"xs\" style=\"flex: 1 1 0; min-inline-size: 0\"><header class=\"fh-head\" data-fh=\"HGR-2.1\"><div class=\"fh-head__text\"><h3 class=\"fh-head__title\" data-fh-slot=\"title\">Deals<span class=\"fh-badge fh-badge--count\" data-fh=\"BDG\" data-fh-slot=\"count\">24</span></h3></div><div class=\"fh-head__end\"><button class=\"fh-button fh-button--ghost\" type=\"button\" data-fh=\"BTN\" data-fh-slot=\"end\">Add</button></div></header></div><div data-fh-size=\"sm\" style=\"flex: 1 1 0; min-inline-size: 0\"><header class=\"fh-head\" data-fh=\"HGR-2.1\"><div class=\"fh-head__text\"><h3 class=\"fh-head__title\" data-fh-slot=\"title\">Deals<span class=\"fh-badge fh-badge--count\" data-fh=\"BDG\" data-fh-slot=\"count\">24</span></h3></div><div class=\"fh-head__end\"><button class=\"fh-button fh-button--ghost\" type=\"button\" data-fh=\"BTN\" data-fh-slot=\"end\">Add</button></div></header></div><div data-fh-size=\"md\" style=\"flex: 1 1 0; min-inline-size: 0\"><header class=\"fh-head\" data-fh=\"HGR-2.1\"><div class=\"fh-head__text\"><h3 class=\"fh-head__title\" data-fh-slot=\"title\">Deals<span class=\"fh-badge fh-badge--count\" data-fh=\"BDG\" data-fh-slot=\"count\">24</span></h3></div><div class=\"fh-head__end\"><button class=\"fh-button fh-button--ghost\" type=\"button\" data-fh=\"BTN\" data-fh-slot=\"end\">Add</button></div></header></div><div data-fh-size=\"lg\" style=\"flex: 1 1 0; min-inline-size: 0\"><header class=\"fh-head\" data-fh=\"HGR-2.1\"><div class=\"fh-head__text\"><h3 class=\"fh-head__title\" data-fh-slot=\"title\">Deals<span class=\"fh-badge fh-badge--count\" data-fh=\"BDG\" data-fh-slot=\"count\">24</span></h3></div><div class=\"fh-head__end\"><button class=\"fh-button fh-button--ghost\" type=\"button\" data-fh=\"BTN\" data-fh-slot=\"end\">Add</button></div></header></div><div data-fh-size=\"xl\" style=\"flex: 1 1 0; min-inline-size: 0\"><header class=\"fh-head\" data-fh=\"HGR-2.1\"><div class=\"fh-head__text\"><h3 class=\"fh-head__title\" data-fh-slot=\"title\">Deals<span class=\"fh-badge fh-badge--count\" data-fh=\"BDG\" data-fh-slot=\"count\">24</span></h3></div><div class=\"fh-head__end\"><button class=\"fh-button fh-button--ghost\" type=\"button\" data-fh=\"BTN\" data-fh-slot=\"end\">Add</button></div></header></div></div>",
+          "tier": "free"
+        },
+        {
+          "id": "HGR-2.2",
+          "group": "HGR-2",
+          "name": "Marked",
+          "classes": [
+            "fh-cluster",
+            "fh-head",
+            "fh-icon-tile",
+            "fh-icon",
+            "fh-head__text",
+            "fh-head__title",
+            "fh-badge",
+            "fh-badge--count"
+          ],
+          "config": {},
+          "markup": "<div class=\"fh-cluster\" style=\"flex-wrap: nowrap; align-items: flex-start\"><div data-fh-size=\"xs\" style=\"flex: 1 1 0; min-inline-size: 0\"><header class=\"fh-head\" data-fh=\"HGR-2.2\"><span class=\"fh-icon-tile\" data-tone=\"sky\" data-fh=\"CUB\" data-fh-slot=\"mark\"><i class=\"fh-icon fh-icon--table-2\" aria-hidden=\"true\"></i></span><div class=\"fh-head__text\"><h3 class=\"fh-head__title\" data-fh-slot=\"title\">Deals<span class=\"fh-badge fh-badge--count\" data-fh=\"BDG\" data-fh-slot=\"count\">24</span></h3></div></header></div><div data-fh-size=\"sm\" style=\"flex: 1 1 0; min-inline-size: 0\"><header class=\"fh-head\" data-fh=\"HGR-2.2\"><span class=\"fh-icon-tile\" data-tone=\"sky\" data-fh=\"CUB\" data-fh-slot=\"mark\"><i class=\"fh-icon fh-icon--table-2\" aria-hidden=\"true\"></i></span><div class=\"fh-head__text\"><h3 class=\"fh-head__title\" data-fh-slot=\"title\">Deals<span class=\"fh-badge fh-badge--count\" data-fh=\"BDG\" data-fh-slot=\"count\">24</span></h3></div></header></div><div data-fh-size=\"md\" style=\"flex: 1 1 0; min-inline-size: 0\"><header class=\"fh-head\" data-fh=\"HGR-2.2\"><span class=\"fh-icon-tile\" data-tone=\"sky\" data-fh=\"CUB\" data-fh-slot=\"mark\"><i class=\"fh-icon fh-icon--table-2\" aria-hidden=\"true\"></i></span><div class=\"fh-head__text\"><h3 class=\"fh-head__title\" data-fh-slot=\"title\">Deals<span class=\"fh-badge fh-badge--count\" data-fh=\"BDG\" data-fh-slot=\"count\">24</span></h3></div></header></div><div data-fh-size=\"lg\" style=\"flex: 1 1 0; min-inline-size: 0\"><header class=\"fh-head\" data-fh=\"HGR-2.2\"><span class=\"fh-icon-tile\" data-tone=\"sky\" data-fh=\"CUB\" data-fh-slot=\"mark\"><i class=\"fh-icon fh-icon--table-2\" aria-hidden=\"true\"></i></span><div class=\"fh-head__text\"><h3 class=\"fh-head__title\" data-fh-slot=\"title\">Deals<span class=\"fh-badge fh-badge--count\" data-fh=\"BDG\" data-fh-slot=\"count\">24</span></h3></div></header></div><div data-fh-size=\"xl\" style=\"flex: 1 1 0; min-inline-size: 0\"><header class=\"fh-head\" data-fh=\"HGR-2.2\"><span class=\"fh-icon-tile\" data-tone=\"sky\" data-fh=\"CUB\" data-fh-slot=\"mark\"><i class=\"fh-icon fh-icon--table-2\" aria-hidden=\"true\"></i></span><div class=\"fh-head__text\"><h3 class=\"fh-head__title\" data-fh-slot=\"title\">Deals<span class=\"fh-badge fh-badge--count\" data-fh=\"BDG\" data-fh-slot=\"count\">24</span></h3></div></header></div></div>",
+          "tier": "free"
+        },
+        {
+          "id": "HGR-2.3",
+          "group": "HGR-2",
+          "name": "Full",
+          "classes": [
+            "fh-cluster",
+            "fh-head",
+            "fh-icon-tile",
+            "fh-icon",
+            "fh-head__text",
+            "fh-head__eyebrow",
+            "fh-head__title",
+            "fh-badge",
+            "fh-badge--count",
+            "fh-head__meta",
+            "fh-head__end",
+            "fh-button",
+            "fh-button--ghost"
+          ],
+          "config": {},
+          "markup": "<div class=\"fh-cluster\" style=\"flex-wrap: nowrap; align-items: flex-start\"><div data-fh-size=\"xs\" style=\"flex: 1 1 0; min-inline-size: 0\"><header class=\"fh-head\" data-fh=\"HGR-2.3\"><span class=\"fh-icon-tile\" data-tone=\"sky\" data-fh=\"CUB\" data-fh-slot=\"mark\"><i class=\"fh-icon fh-icon--table-2\" aria-hidden=\"true\"></i></span><div class=\"fh-head__text\"><p class=\"fh-head__eyebrow\">Pipeline</p><h3 class=\"fh-head__title\" data-fh-slot=\"title\">Deals<span class=\"fh-badge fh-badge--count\" data-fh=\"BDG\" data-fh-slot=\"count\">24</span></h3><p class=\"fh-head__meta\" data-fh-slot=\"meta\">Updated 2 minutes ago</p></div><div class=\"fh-head__end\"><button class=\"fh-button fh-button--ghost\" type=\"button\" data-fh=\"BTN\" data-fh-slot=\"end\">Add</button></div></header></div><div data-fh-size=\"sm\" style=\"flex: 1 1 0; min-inline-size: 0\"><header class=\"fh-head\" data-fh=\"HGR-2.3\"><span class=\"fh-icon-tile\" data-tone=\"sky\" data-fh=\"CUB\" data-fh-slot=\"mark\"><i class=\"fh-icon fh-icon--table-2\" aria-hidden=\"true\"></i></span><div class=\"fh-head__text\"><p class=\"fh-head__eyebrow\">Pipeline</p><h3 class=\"fh-head__title\" data-fh-slot=\"title\">Deals<span class=\"fh-badge fh-badge--count\" data-fh=\"BDG\" data-fh-slot=\"count\">24</span></h3><p class=\"fh-head__meta\" data-fh-slot=\"meta\">Updated 2 minutes ago</p></div><div class=\"fh-head__end\"><button class=\"fh-button fh-button--ghost\" type=\"button\" data-fh=\"BTN\" data-fh-slot=\"end\">Add</button></div></header></div><div data-fh-size=\"md\" style=\"flex: 1 1 0; min-inline-size: 0\"><header class=\"fh-head\" data-fh=\"HGR-2.3\"><span class=\"fh-icon-tile\" data-tone=\"sky\" data-fh=\"CUB\" data-fh-slot=\"mark\"><i class=\"fh-icon fh-icon--table-2\" aria-hidden=\"true\"></i></span><div class=\"fh-head__text\"><p class=\"fh-head__eyebrow\">Pipeline</p><h3 class=\"fh-head__title\" data-fh-slot=\"title\">Deals<span class=\"fh-badge fh-badge--count\" data-fh=\"BDG\" data-fh-slot=\"count\">24</span></h3><p class=\"fh-head__meta\" data-fh-slot=\"meta\">Updated 2 minutes ago</p></div><div class=\"fh-head__end\"><button class=\"fh-button fh-button--ghost\" type=\"button\" data-fh=\"BTN\" data-fh-slot=\"end\">Add</button></div></header></div><div data-fh-size=\"lg\" style=\"flex: 1 1 0; min-inline-size: 0\"><header class=\"fh-head\" data-fh=\"HGR-2.3\"><span class=\"fh-icon-tile\" data-tone=\"sky\" data-fh=\"CUB\" data-fh-slot=\"mark\"><i class=\"fh-icon fh-icon--table-2\" aria-hidden=\"true\"></i></span><div class=\"fh-head__text\"><p class=\"fh-head__eyebrow\">Pipeline</p><h3 class=\"fh-head__title\" data-fh-slot=\"title\">Deals<span class=\"fh-badge fh-badge--count\" data-fh=\"BDG\" data-fh-slot=\"count\">24</span></h3><p class=\"fh-head__meta\" data-fh-slot=\"meta\">Updated 2 minutes ago</p></div><div class=\"fh-head__end\"><button class=\"fh-button fh-button--ghost\" type=\"button\" data-fh=\"BTN\" data-fh-slot=\"end\">Add</button></div></header></div><div data-fh-size=\"xl\" style=\"flex: 1 1 0; min-inline-size: 0\"><header class=\"fh-head\" data-fh=\"HGR-2.3\"><span class=\"fh-icon-tile\" data-tone=\"sky\" data-fh=\"CUB\" data-fh-slot=\"mark\"><i class=\"fh-icon fh-icon--table-2\" aria-hidden=\"true\"></i></span><div class=\"fh-head__text\"><p class=\"fh-head__eyebrow\">Pipeline</p><h3 class=\"fh-head__title\" data-fh-slot=\"title\">Deals<span class=\"fh-badge fh-badge--count\" data-fh=\"BDG\" data-fh-slot=\"count\">24</span></h3><p class=\"fh-head__meta\" data-fh-slot=\"meta\">Updated 2 minutes ago</p></div><div class=\"fh-head__end\"><button class=\"fh-button fh-button--ghost\" type=\"button\" data-fh=\"BTN\" data-fh-slot=\"end\">Add</button></div></header></div></div>",
+          "tier": "free"
+        },
+        {
+          "id": "HGR-2.4",
+          "group": "HGR-2",
+          "name": "Ruled",
+          "classes": [
+            "fh-cluster",
+            "fh-head",
+            "fh-head--ruled",
+            "fh-icon-tile",
+            "fh-icon",
+            "fh-head__text",
+            "fh-head__title",
+            "fh-badge",
+            "fh-badge--count",
+            "fh-head__end",
+            "fh-button",
+            "fh-button--ghost"
+          ],
+          "config": {},
+          "markup": "<div class=\"fh-cluster\" style=\"flex-wrap: nowrap; align-items: flex-start\"><div data-fh-size=\"xs\" style=\"flex: 1 1 0; min-inline-size: 0\"><header class=\"fh-head fh-head--ruled\" data-fh=\"HGR-2.4\"><span class=\"fh-icon-tile\" data-tone=\"sky\" data-fh=\"CUB\" data-fh-slot=\"mark\"><i class=\"fh-icon fh-icon--table-2\" aria-hidden=\"true\"></i></span><div class=\"fh-head__text\"><h3 class=\"fh-head__title\" data-fh-slot=\"title\">Deals<span class=\"fh-badge fh-badge--count\" data-fh=\"BDG\" data-fh-slot=\"count\">24</span></h3></div><div class=\"fh-head__end\"><button class=\"fh-button fh-button--ghost\" type=\"button\" data-fh=\"BTN\" data-fh-slot=\"end\">Fields</button></div></header></div><div data-fh-size=\"sm\" style=\"flex: 1 1 0; min-inline-size: 0\"><header class=\"fh-head fh-head--ruled\" data-fh=\"HGR-2.4\"><span class=\"fh-icon-tile\" data-tone=\"sky\" data-fh=\"CUB\" data-fh-slot=\"mark\"><i class=\"fh-icon fh-icon--table-2\" aria-hidden=\"true\"></i></span><div class=\"fh-head__text\"><h3 class=\"fh-head__title\" data-fh-slot=\"title\">Deals<span class=\"fh-badge fh-badge--count\" data-fh=\"BDG\" data-fh-slot=\"count\">24</span></h3></div><div class=\"fh-head__end\"><button class=\"fh-button fh-button--ghost\" type=\"button\" data-fh=\"BTN\" data-fh-slot=\"end\">Fields</button></div></header></div><div data-fh-size=\"md\" style=\"flex: 1 1 0; min-inline-size: 0\"><header class=\"fh-head fh-head--ruled\" data-fh=\"HGR-2.4\"><span class=\"fh-icon-tile\" data-tone=\"sky\" data-fh=\"CUB\" data-fh-slot=\"mark\"><i class=\"fh-icon fh-icon--table-2\" aria-hidden=\"true\"></i></span><div class=\"fh-head__text\"><h3 class=\"fh-head__title\" data-fh-slot=\"title\">Deals<span class=\"fh-badge fh-badge--count\" data-fh=\"BDG\" data-fh-slot=\"count\">24</span></h3></div><div class=\"fh-head__end\"><button class=\"fh-button fh-button--ghost\" type=\"button\" data-fh=\"BTN\" data-fh-slot=\"end\">Fields</button></div></header></div><div data-fh-size=\"lg\" style=\"flex: 1 1 0; min-inline-size: 0\"><header class=\"fh-head fh-head--ruled\" data-fh=\"HGR-2.4\"><span class=\"fh-icon-tile\" data-tone=\"sky\" data-fh=\"CUB\" data-fh-slot=\"mark\"><i class=\"fh-icon fh-icon--table-2\" aria-hidden=\"true\"></i></span><div class=\"fh-head__text\"><h3 class=\"fh-head__title\" data-fh-slot=\"title\">Deals<span class=\"fh-badge fh-badge--count\" data-fh=\"BDG\" data-fh-slot=\"count\">24</span></h3></div><div class=\"fh-head__end\"><button class=\"fh-button fh-button--ghost\" type=\"button\" data-fh=\"BTN\" data-fh-slot=\"end\">Fields</button></div></header></div><div data-fh-size=\"xl\" style=\"flex: 1 1 0; min-inline-size: 0\"><header class=\"fh-head fh-head--ruled\" data-fh=\"HGR-2.4\"><span class=\"fh-icon-tile\" data-tone=\"sky\" data-fh=\"CUB\" data-fh-slot=\"mark\"><i class=\"fh-icon fh-icon--table-2\" aria-hidden=\"true\"></i></span><div class=\"fh-head__text\"><h3 class=\"fh-head__title\" data-fh-slot=\"title\">Deals<span class=\"fh-badge fh-badge--count\" data-fh=\"BDG\" data-fh-slot=\"count\">24</span></h3></div><div class=\"fh-head__end\"><button class=\"fh-button fh-button--ghost\" type=\"button\" data-fh=\"BTN\" data-fh-slot=\"end\">Fields</button></div></header></div></div>",
+          "tier": "free"
+        },
+        {
+          "id": "HGR-2.5",
+          "group": "HGR-2",
+          "name": "Toggle",
+          "classes": [
+            "fh-cluster",
+            "fh-head",
+            "fh-head--toggle",
+            "fh-icon",
+            "fh-head__text",
+            "fh-head__title",
+            "fh-head__end",
+            "fh-badge",
+            "fh-badge--label"
+          ],
+          "config": {},
+          "markup": "<div class=\"fh-cluster\" style=\"flex-wrap: nowrap; align-items: flex-start\"><div data-fh-size=\"xs\" style=\"flex: 1 1 0; min-inline-size: 0\"><details open><summary class=\"fh-head fh-head--toggle\" data-fh=\"HGR-2.5\"><i class=\"fh-icon fh-icon--clock\" aria-hidden=\"true\" data-fh-slot=\"icon\"></i><div class=\"fh-head__text\"><h3 class=\"fh-head__title\" data-fh-slot=\"title\">Timetable</h3></div><span class=\"fh-head__end\"><span class=\"fh-badge fh-badge--label\" data-fh=\"BDG\" data-fh-slot=\"end\">9 steps</span></span></summary></details></div><div data-fh-size=\"sm\" style=\"flex: 1 1 0; min-inline-size: 0\"><details open><summary class=\"fh-head fh-head--toggle\" data-fh=\"HGR-2.5\"><i class=\"fh-icon fh-icon--clock\" aria-hidden=\"true\" data-fh-slot=\"icon\"></i><div class=\"fh-head__text\"><h3 class=\"fh-head__title\" data-fh-slot=\"title\">Timetable</h3></div><span class=\"fh-head__end\"><span class=\"fh-badge fh-badge--label\" data-fh=\"BDG\" data-fh-slot=\"end\">9 steps</span></span></summary></details></div><div data-fh-size=\"md\" style=\"flex: 1 1 0; min-inline-size: 0\"><details open><summary class=\"fh-head fh-head--toggle\" data-fh=\"HGR-2.5\"><i class=\"fh-icon fh-icon--clock\" aria-hidden=\"true\" data-fh-slot=\"icon\"></i><div class=\"fh-head__text\"><h3 class=\"fh-head__title\" data-fh-slot=\"title\">Timetable</h3></div><span class=\"fh-head__end\"><span class=\"fh-badge fh-badge--label\" data-fh=\"BDG\" data-fh-slot=\"end\">9 steps</span></span></summary></details></div><div data-fh-size=\"lg\" style=\"flex: 1 1 0; min-inline-size: 0\"><details open><summary class=\"fh-head fh-head--toggle\" data-fh=\"HGR-2.5\"><i class=\"fh-icon fh-icon--clock\" aria-hidden=\"true\" data-fh-slot=\"icon\"></i><div class=\"fh-head__text\"><h3 class=\"fh-head__title\" data-fh-slot=\"title\">Timetable</h3></div><span class=\"fh-head__end\"><span class=\"fh-badge fh-badge--label\" data-fh=\"BDG\" data-fh-slot=\"end\">9 steps</span></span></summary></details></div><div data-fh-size=\"xl\" style=\"flex: 1 1 0; min-inline-size: 0\"><details open><summary class=\"fh-head fh-head--toggle\" data-fh=\"HGR-2.5\"><i class=\"fh-icon fh-icon--clock\" aria-hidden=\"true\" data-fh-slot=\"icon\"></i><div class=\"fh-head__text\"><h3 class=\"fh-head__title\" data-fh-slot=\"title\">Timetable</h3></div><span class=\"fh-head__end\"><span class=\"fh-badge fh-badge--label\" data-fh=\"BDG\" data-fh-slot=\"end\">9 steps</span></span></summary></details></div></div>",
+          "tier": "free"
         }
       ],
       "stageClasses": [
@@ -6461,8 +6595,196 @@
       ],
       "layer": "composite",
       "transparent": false,
-      "slots": [],
-      "compositions": [],
+      "slots": [
+        {
+          "key": "mark",
+          "order": 1,
+          "cardinality": "one",
+          "required": false,
+          "accepts": [
+            "CUB",
+            "BDG",
+            "AVT"
+          ],
+          "default": "CUB"
+        },
+        {
+          "key": "icon",
+          "order": 2,
+          "cardinality": "one",
+          "required": false
+        },
+        {
+          "key": "eyebrow",
+          "order": 3,
+          "cardinality": "one",
+          "required": false,
+          "accepts": [
+            "EYE"
+          ]
+        },
+        {
+          "key": "title",
+          "order": 4,
+          "cardinality": "one",
+          "required": false
+        },
+        {
+          "key": "count",
+          "order": 5,
+          "cardinality": "one",
+          "required": false,
+          "accepts": [
+            "BDG"
+          ],
+          "default": "BDG"
+        },
+        {
+          "key": "meta",
+          "order": 6,
+          "cardinality": "many",
+          "required": false
+        },
+        {
+          "key": "chips",
+          "order": 7,
+          "cardinality": "many",
+          "required": false,
+          "accepts": [
+            "CHP"
+          ],
+          "default": "CHP"
+        },
+        {
+          "key": "end",
+          "order": 8,
+          "cardinality": "many",
+          "required": false,
+          "accepts": [
+            "BTN",
+            "ACR",
+            "CHO",
+            "CHP",
+            "SEG",
+            "BDG"
+          ],
+          "default": "BTN"
+        }
+      ],
+      "compositions": [
+        {
+          "parent": "HGR-2.1",
+          "child": "CHP",
+          "slot": "chips",
+          "order": 1,
+          "source": "specimen"
+        },
+        {
+          "parent": "HGR-2.1",
+          "child": "CHP",
+          "slot": "chips",
+          "order": 2,
+          "source": "specimen"
+        },
+        {
+          "parent": "HGR-2.1",
+          "child": "BDG",
+          "slot": "count",
+          "order": 1,
+          "source": "specimen"
+        },
+        {
+          "parent": "HGR-2.1",
+          "child": "BTN",
+          "slot": "end",
+          "order": 1,
+          "source": "specimen"
+        },
+        {
+          "parent": "HGR-2.2",
+          "child": "BDG",
+          "slot": "count",
+          "order": 1,
+          "source": "specimen"
+        },
+        {
+          "parent": "HGR-2.2",
+          "child": "CUB",
+          "slot": "mark",
+          "order": 1,
+          "source": "specimen"
+        },
+        {
+          "parent": "HGR-2.3",
+          "child": "BDG",
+          "slot": "count",
+          "order": 1,
+          "source": "specimen"
+        },
+        {
+          "parent": "HGR-2.3",
+          "child": "BTN",
+          "slot": "end",
+          "order": 1,
+          "source": "specimen"
+        },
+        {
+          "parent": "HGR-2.3",
+          "child": "CUB",
+          "slot": "mark",
+          "order": 1,
+          "source": "specimen"
+        },
+        {
+          "parent": "HGR-2.4",
+          "child": "BDG",
+          "slot": "count",
+          "order": 1,
+          "source": "specimen"
+        },
+        {
+          "parent": "HGR-2.4",
+          "child": "BTN",
+          "slot": "end",
+          "order": 1,
+          "source": "specimen"
+        },
+        {
+          "parent": "HGR-2.4",
+          "child": "CUB",
+          "slot": "mark",
+          "order": 1,
+          "source": "specimen"
+        },
+        {
+          "parent": "HGR-2.5",
+          "child": "CHP",
+          "slot": "chips",
+          "order": 1,
+          "source": "specimen"
+        },
+        {
+          "parent": "HGR-2.5",
+          "child": "CHP",
+          "slot": "chips",
+          "order": 2,
+          "source": "specimen"
+        },
+        {
+          "parent": "HGR-2.5",
+          "child": "CHP",
+          "slot": "chips",
+          "order": 3,
+          "source": "specimen"
+        },
+        {
+          "parent": "HGR-2.5",
+          "child": "BDG",
+          "slot": "end",
+          "order": 1,
+          "source": "specimen"
+        }
+      ],
       "tier": "free"
     },
     {
@@ -17432,7 +17754,7 @@
     "fh-action-rail": "ACR",
     "fh-eyebrow-pill": "EYE",
     "fh-chips": "CHP",
-    "fh-heading-group": "HGR",
+    "fh-head": "HGR",
     "fh-logos": "LGS",
     "fh-steps": "STP",
     "fh-row": "LST",
@@ -17520,6 +17842,7 @@
     "fh-form-steps",
     "fh-frost",
     "fh-handle",
+    "fh-head",
     "fh-heading-group",
     "fh-hero",
     "fh-hero-split",
