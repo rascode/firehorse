@@ -8,7 +8,7 @@
    * Five fixed layouts for the content of a page, placed in the fh-main of
    * the page shell. A template is the order and spacing of its regions;
    * the regions hold Firehorse parts (fh-record, fh-metrics, fh-dt,
-   * fh-section-card, fh-panel-section, fh-empty). A page picks one
+   * fh-section-card, fh-panel-section, fh-notice). A page picks one
    * template and fills its regions; it never sets its own layout.
    *   <div class="fh-tpl fh-tpl--landing">
    *     <header class="fh-tpl__header"><div class="fh-record">…</div></header>
@@ -20,7 +20,7 @@
    *   list     header · nav · filters (search, selects, checkbox, chips) · body (the datatable)
    *   detail   header · nav · facts · cols (main sections + side panel)
    *   form     header · nav · body (fields in section cards) · actions
-   *   empty    header · nav · body (one fh-empty)
+   *   empty    header · nav · body (one fh-notice)
    * The nav region is optional and the same on all five: the pages of one
    * area as sub tabs (see "Area navigation" below).
    * Spacing between regions is one step (--fh-gap-sectioned) on every

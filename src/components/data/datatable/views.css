@@ -82,16 +82,6 @@
   .fh-dt__lane .fh-dt__card { cursor: grab; }
   .fh-dt__lane .fh-dt__card[data-dragging] { opacity: 0.4; }
 
-  /* —— Empty + loading —— */
-  .fh-dt__empty {
-    display: grid;
-    place-items: center;
-    gap: var(--fh-gap-related);
-    padding: var(--fh-inset-card) var(--fh-inset-tile);
-    color: var(--fh-color-text-muted);
-    text-align: center;
-  }
-
   @media (prefers-reduced-motion: reduce) {
     .fh-dt__bulk,
     .fh-dt__card { transition: none; }

@@ -1,0 +1,94 @@
+/*
+ * Firehorse — Notice (EMP-2) · component · layer fh.components · docs /components/overlays/#EMP
+ * What a place says when it has nothing to show yet: empty, an error, a quiet line, or loading. One shape at every
+ * size: a mark, a title, the text and an action. Built from parts: Cube (CUB, the icon cube) or an icon for the mark,
+ * Indicator (IND, the spinner) while loading, Button (BTN) for the action. Replaces fh-empty (EMP-2.1 keeps its ID),
+ * the data table's fh-dt__empty and the table surface's empty boxes.
+ *
+ *   <div class="fh-notice fh-notice--hatched" data-fh="EMP-2.1">
+ *     <span class="fh-cube fh-cube--icon fh-cube--outline" data-tone="violet" data-fh="CUB" data-fh-slot="icon"><i class="fh-icon fh-icon--mailbox" aria-hidden="true"></i></span>
+ *     <h4 class="fh-notice__title">No leads yet</h4>
+ *     <p class="fh-notice__text">When your agent answers its first inquiry, it shows up here.</p>
+ *     <a class="fh-button fh-button--etched" href="…" data-fh="BTN" data-fh-slot="actions">Send a test lead</a>
+ *   </div>
+ *
+ *   EMP-2.1 Empty: the hatched look, an icon cube, a title, the text and an action, centred.
+ *   EMP-2.2 Error: the same in the danger tone (data-tone="danger" on the cube), with a way to try again.
+ *   EMP-2.3 Quiet (fh-notice--quiet): one line, no frame: an icon and the text, to the start.
+ *   EMP-2.4 Loading: no frame; a Spinner (IND-1) for the mark, a title and the text. Give it role="status".
+ *
+ * Looks (Rascode, 2026-11-19: "Four, frame as a look"): plain is the default (no frame); fh-notice--hatched draws the
+ * etched frame over the hatch. Each part names its own look: the cube's look is on the cube, the button's on the
+ * button. No tone means neutral: a stock notice is never the accent.
+ * Size: data-fh-size (xs to xl) on the notice or any ancestor sets the mark (the control rail's square), the title
+ * (the title rail), the text and the action. The notice sets no lengths of its own; density moves its gap and inset.
+ * Knobs: --fh-notice-gap, --fh-notice-pad, --fh-notice-etch, --fh-notice-hatch, --fh-notice-hatch-step,
+ *   --fh-notice-measure (the text's longest line, 42ch).
+ */
+
+@layer fh.components {
+  .fh-notice {
+    display: grid;
+    justify-items: center;
+    gap: var(--fh-notice-gap, var(--fh-gap-related));
+    min-inline-size: 0;
+    margin: 0;
+    padding: var(--fh-notice-pad, var(--fh-inset-tile));
+    color: var(--fh-color-text);
+    font-size: var(--fh-size-control-text);
+    text-align: center;
+
+    /* The mark: an icon cube on the control rail's square, so it stands as tall as the action under it. */
+    & > .fh-cube { --fh-cube-size: var(--fh-size-control); }
+    & > .fh-spinner { --fh-spinner-size: var(--fh-size-icon); margin-block: var(--fh-gap-bound); }
+    & > .fh-button { margin-block-start: var(--fh-gap-bound); }
+  }
+
+  .fh-notice__title {
+    margin: 0;
+    color: var(--fh-color-text);
+    font-family: var(--fh-type-h1-family);
+    font-size: var(--fh-size-title);
+    font-weight: var(--fh-size-title-weight);
+    line-height: var(--fh-size-title-leading);
+    letter-spacing: var(--fh-size-title-tracking);
+  }
+
+  .fh-notice__text {
+    max-inline-size: var(--fh-notice-measure, 42ch);
+    margin: 0;
+    color: var(--fh-color-text-muted);
+    font-size: var(--fh-size-control-text);
+    line-height: var(--fh-leading-normal);
+  }
+
+  /* —— The hatched look: the etched frame over the hatch ———————————————————————————————————————————————————————— */
+  .fh-notice--hatched {
+    --_hatch: var(--fh-notice-hatch, var(--fh-color-border));
+    --_step: var(--fh-notice-hatch-step, var(--fh-hatch-step));
+
+    border: var(--fh-border-thin) var(--fh-card-border-style, dashed) var(--fh-notice-etch, var(--fh-color-etch));
+    border-radius: var(--fh-size-radius);
+    background-image: repeating-linear-gradient(-45deg, var(--_hatch) 0 var(--fh-border-thin), transparent var(--fh-border-thin) var(--_step));
+  }
+
+  /* —— EMP-2.3 Quiet: one line, to the start ——————————————————————————————————————————————————————————————————— */
+  .fh-notice--quiet {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-start;
+    gap: var(--fh-notice-gap, var(--fh-gap-related));
+    padding: var(--fh-notice-pad, var(--fh-inset-control));
+    text-align: start;
+
+    & > .fh-icon {
+      --fh-icon-size: var(--fh-size-icon);
+      flex: none;
+      inline-size: var(--fh-size-icon);
+      block-size: var(--fh-size-icon);
+      color: var(--fh-tone, var(--fh-color-text-subtle));
+    }
+    & > .fh-notice__text { max-inline-size: none; }
+  }
+}

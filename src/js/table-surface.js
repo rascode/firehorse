@@ -405,7 +405,7 @@ export class TableSurface {
   }
   emptyMarkup() {
     const filtered = this.filtering();
-    return `<div class="fh-tbl__state"><div class="fh-empty" data-tone="${esc(this.cfg.tone ?? "sky")}" data-fh="EMP-2.1"><span class="fh-empty__icon">${icon(filtered ? "filter" : "mailbox")}</span><h4>${filtered ? "No records match these filters" : "No records yet"}</h4><p>${filtered ? "Clear a filter or the search to see more." : "Records appear here as they are added."}</p>${filtered ? `<button class="fh-button fh-button--etched" type="button" data-clear-all>Clear filters</button>` : ""}</div></div>`;
+    return `<div class="fh-tbl__state"><div class="fh-notice fh-notice--hatched" data-tone="${esc(this.cfg.tone ?? "sky")}" data-fh="EMP-2.1"><span class="fh-cube fh-cube--icon fh-cube--outline" data-fh="CUB">${icon(filtered ? "filter" : "mailbox")}</span><h4 class="fh-notice__title">${filtered ? "No records match these filters" : "No records yet"}</h4><p class="fh-notice__text">${filtered ? "Clear a filter or the search to see more." : "Records appear here as they are added."}</p>${filtered ? `<button class="fh-button fh-button--etched" type="button" data-clear-all>Clear filters</button>` : ""}</div></div>`;
   }
   loadingMarkup() {
     const line = `<div class="fh-tbl__skeleton"><span class="fh-skeleton fh-skeleton--block" data-fh="FBK-1.1"></span><span class="fh-skeleton" style="--fh-lines: 1" data-fh="FBK-1.1"></span><span class="fh-skeleton" style="--fh-lines: 1" data-fh="FBK-1.1"></span></div>`;
@@ -547,7 +547,7 @@ export class TableSurface {
   }
   timelineMarkup(rows) {
     const t = this.timelineSetup();
-    if (!t.ready) return `<div class="fh-tbl__state"><div class="fh-empty" data-tone="sky" data-fh="EMP-2.1"><span class="fh-empty__icon">${icon("calendar-days")}</span><h4>Where do the dates come from?</h4><p>Pick the field each bar starts on and the one it ends on (or a duration).</p><button class="fh-button fh-button--etched" type="button" data-open="timeline">Timeline setup</button></div></div>`;
+    if (!t.ready) return `<div class="fh-tbl__state"><div class="fh-notice fh-notice--hatched" data-tone="sky" data-fh="EMP-2.1"><span class="fh-cube fh-cube--icon fh-cube--outline" data-fh="CUB">${icon("calendar-days")}</span><h4 class="fh-notice__title">Where do the dates come from?</h4><p class="fh-notice__text">Pick the field each bar starts on and the one it ends on (or a duration).</p><button class="fh-button fh-button--etched" type="button" data-open="timeline">Timeline setup</button></div></div>`;
     const lead = this.columns()[0];
     const { status } = this.summary();
     const owner = this.field(t.owner);

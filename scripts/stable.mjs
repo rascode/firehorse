@@ -264,7 +264,7 @@ ${lead ? `<section class="fh-section fh-section--ruled" aria-labelledby="latest-
 </section>` : ""}
 <section class="fh-section fh-section--ruled" aria-labelledby="archive-title">
   <header class="fh-section-head"><div><p class="fh-label">Archive</p><h2 class="fh-h2" id="archive-title">Earlier posts</h2></div></header>
-  ${rest.length ? `<ul class="stable-list">${rest.map((p) => `<li><a href="/stable/${p.slug}/"><time datetime="${p.date}">${fmtDate(p.date)}</time><b>${esc(p.title)}</b><span>${esc(p.description)}</span></a></li>`).join("")}</ul>` : `<div class="fh-empty stable-empty"><p class="fh-h5">More are on the way</p><p class="fh-muted">The next posts cover the Firehorse Index in depth, and how KC turns a description into an ID. Subscribe and they'll come to you.</p></div>`}
+  ${rest.length ? `<ul class="stable-list">${rest.map((p) => `<li><a href="/stable/${p.slug}/"><time datetime="${p.date}">${fmtDate(p.date)}</time><b>${esc(p.title)}</b><span>${esc(p.description)}</span></a></li>`).join("")}</ul>` : `<div class="fh-notice fh-notice--hatched stable-empty" data-fh="EMP-2.1"><p class="fh-notice__title">More are on the way</p><p class="fh-notice__text">The next posts cover the Firehorse Index in depth, and how KC turns a description into an ID. Subscribe and they'll come to you.</p></div>`}
 </section>
 ` + subscribe("stable:index", "stable-index-footer") + foot();
 writeFileSync(join(out, "index.html"), index);

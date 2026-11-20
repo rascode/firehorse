@@ -75,7 +75,7 @@
       "id": "TPL-1.5",
       "members": ["REC", "EMP", "BTN"],
       "class": "fh-tpl fh-tpl--empty",
-      "regions": ["header (fh-record)", "nav (fh-tpl__nav, optional)", "body (one fh-empty with an action)"],
+      "regions": ["header (fh-record)", "nav (fh-tpl__nav, optional)", "body (one fh-notice with an action)"],
       "use": "An area with nothing in it yet."
     }
   },
@@ -307,8 +307,8 @@
       "class": "fh-panel-section fh-panel-section--gallery",
       "icon": "image",
       "tone": "amber",
-      "body": "ul.fh-gallery of square thumbnails (li > button > img with its alt), each with an optional caption and kind chip; the grid fills by the section's width (container query); a thumbnail opens the Image stack viewer (IMS-2.1) at that image and the arrow keys walk the set; fh-empty when there are none",
-      "slots": ["thumbnail (button holding the img, alt text required)", "caption (fh-gallery__caption, Meta tier)", "kind (fh-chip)", "viewer (IMS-2.1)", "empty (fh-empty)"],
+      "body": "ul.fh-gallery of square thumbnails (li > button > img with its alt), each with an optional caption and kind chip; the grid fills by the section's width (container query); a thumbnail opens the Image stack viewer (IMS-2.1) at that image and the arrow keys walk the set; a Notice (fh-notice) when there are none",
+      "slots": ["thumbnail (button holding the img, alt text required)", "caption (fh-gallery__caption, Meta tier)", "kind (fh-chip)", "viewer (IMS-2.1)", "empty (fh-notice)"],
       "chips": { "rule": "The image count and the newest date.", "max": 2 }
     },
     "matrix": {

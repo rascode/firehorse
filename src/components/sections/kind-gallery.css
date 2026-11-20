@@ -10,7 +10,7 @@
    * grid fills by the section's width, not the window's: two columns in a
    * narrow slot, up to five in a wide one. A thumbnail opens the Image stack
    * viewer (IMS-2.1, image-stack.js) at that image, and the arrow keys walk
-   * the set. With no images the body holds an fh-empty (EMP) instead.
+   * the set. With no images the body holds a Notice (fh-notice, EMP-2) instead.
    *   <ul class="fh-gallery" aria-label="9 images">
    *     <li>
    *       <button type="button" aria-haspopup="dialog"><img src="…" alt="…" width="960" height="600" loading="lazy"></button>

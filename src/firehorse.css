@@ -129,7 +129,7 @@
 @import "./components/feedback/ring.css";
 @import "./components/feedback/spinner.css";
 @import "./components/feedback/skeleton.css";
-@import "./components/feedback/empty-state.css";
+@import "./components/feedback/notice.css";
 @import "./components/feedback/tooltip.css";
 
 /* components/people */

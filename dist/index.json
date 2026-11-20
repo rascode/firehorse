@@ -10918,7 +10918,7 @@
       "anchor": "overlays",
       "page": "/components/overlays/",
       "url": "https://firehorse.rascode.dev/components/overlays/empty-state-and-banner/",
-      "summary": "Two banners on one recipe, the etched frost at one outer size: a plain line with a link, and the announcement with a tag, the news in bold and its links as ruled cells down the end, the last filled in the tone. Then an empty state on the hatch.",
+      "summary": "Two banners on one recipe, the etched frost at one outer size: a plain line with a link, and the announcement with a tag, the news in bold and its links as ruled cells down the end, the last filled in the tone. The Notice, for a place with nothing to show yet, has its own demo below.",
       "classes": [
         "fh-banner",
         "fh-banner--announce",
@@ -10927,10 +10927,18 @@
         "fh-banner__actions",
         "fh-icon",
         "fh-banner__cta",
-        "fh-empty",
-        "fh-empty__icon",
+        "fh-cluster",
+        "fh-notice",
+        "fh-notice--hatched",
+        "fh-cube",
+        "fh-cube--icon",
+        "fh-cube--outline",
+        "fh-notice__title",
+        "fh-notice__text",
         "fh-button",
         "fh-button--etched",
+        "fh-notice--quiet",
+        "fh-spinner",
         "fh-app-empty"
       ],
       "markup": "<div class=\"fh-banner\" data-tone=\"accent\" data-fh=\"EMP-1.1\"><span>Themes now switch with one attribute.</span><a href=\"#top\">Read the notes</a></div>",
@@ -10949,14 +10957,18 @@
         },
         {
           "id": "EMP-2",
-          "name": "Empty",
-          "summary": ".fh-empty · __icon",
+          "name": "Notice",
+          "summary": "What a place says when it has nothing to show yet: empty, an error, a quiet line, or loading. One shape at every size, a mark, a title, the text and an action, built from an icon Cube (or a Spinner while loading) and a Button. Plain by default; the hatched look draws the etched frame over the hatch. Neutral unless the cube takes a tone. Each row runs extra small to extra large.",
           "variants": [
-            "EMP-2.1"
+            "EMP-2.1",
+            "EMP-2.2",
+            "EMP-2.3",
+            "EMP-2.4"
           ],
-          "markup": "<div><dt>Empty<code>.fh-empty · __icon</code></dt><dd>\n<div class=\"fh-empty\" data-tone=\"violet\" data-fh=\"EMP-2.1\">\n  <span class=\"fh-empty__icon\" data-fh-slot=\"icon\">∅</span>\n  <h4>No leads yet</h4>\n  <p>When your agent answers its first inquiry, it will show up here with the transcript and the next step.</p>\n  <a class=\"fh-button fh-button--etched\" href=\"#c-feedback\" data-fh=\"BTN-2.1\" data-fh-slot=\"actions\">Send a test lead</a>\n</div></dd></div>",
+          "markup": "<dl class=\"fh-dl site-rows\">\n  <div><dt>Empty</dt><dd><div class=\"fh-cluster\" style=\"flex-wrap: nowrap; align-items: flex-start\"><div data-fh-size=\"xs\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-notice fh-notice--hatched\" data-fh=\"EMP-2.1\"><span class=\"fh-cube fh-cube--icon fh-cube--outline\" data-tone=\"violet\" data-fh=\"CUB\" data-fh-slot=\"icon\"><i class=\"fh-icon fh-icon--mailbox\" aria-hidden=\"true\"></i></span><h4 class=\"fh-notice__title\" data-fh-slot=\"title\">No leads yet</h4><p class=\"fh-notice__text\" data-fh-slot=\"note\">When your agent answers its first inquiry, it shows up here with the transcript and the next step.</p><a class=\"fh-button fh-button--etched\" href=\"#c-notice\" data-fh=\"BTN\" data-fh-slot=\"actions\">Send a test lead</a></div></div><div data-fh-size=\"sm\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-notice fh-notice--hatched\" data-fh=\"EMP-2.1\"><span class=\"fh-cube fh-cube--icon fh-cube--outline\" data-tone=\"violet\" data-fh=\"CUB\" data-fh-slot=\"icon\"><i class=\"fh-icon fh-icon--mailbox\" aria-hidden=\"true\"></i></span><h4 class=\"fh-notice__title\" data-fh-slot=\"title\">No leads yet</h4><p class=\"fh-notice__text\" data-fh-slot=\"note\">When your agent answers its first inquiry, it shows up here with the transcript and the next step.</p><a class=\"fh-button fh-button--etched\" href=\"#c-notice\" data-fh=\"BTN\" data-fh-slot=\"actions\">Send a test lead</a></div></div><div data-fh-size=\"md\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-notice fh-notice--hatched\" data-fh=\"EMP-2.1\"><span class=\"fh-cube fh-cube--icon fh-cube--outline\" data-tone=\"violet\" data-fh=\"CUB\" data-fh-slot=\"icon\"><i class=\"fh-icon fh-icon--mailbox\" aria-hidden=\"true\"></i></span><h4 class=\"fh-notice__title\" data-fh-slot=\"title\">No leads yet</h4><p class=\"fh-notice__text\" data-fh-slot=\"note\">When your agent answers its first inquiry, it shows up here with the transcript and the next step.</p><a class=\"fh-button fh-button--etched\" href=\"#c-notice\" data-fh=\"BTN\" data-fh-slot=\"actions\">Send a test lead</a></div></div><div data-fh-size=\"lg\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-notice fh-notice--hatched\" data-fh=\"EMP-2.1\"><span class=\"fh-cube fh-cube--icon fh-cube--outline\" data-tone=\"violet\" data-fh=\"CUB\" data-fh-slot=\"icon\"><i class=\"fh-icon fh-icon--mailbox\" aria-hidden=\"true\"></i></span><h4 class=\"fh-notice__title\" data-fh-slot=\"title\">No leads yet</h4><p class=\"fh-notice__text\" data-fh-slot=\"note\">When your agent answers its first inquiry, it shows up here with the transcript and the next step.</p><a class=\"fh-button fh-button--etched\" href=\"#c-notice\" data-fh=\"BTN\" data-fh-slot=\"actions\">Send a test lead</a></div></div><div data-fh-size=\"xl\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-notice fh-notice--hatched\" data-fh=\"EMP-2.1\"><span class=\"fh-cube fh-cube--icon fh-cube--outline\" data-tone=\"violet\" data-fh=\"CUB\" data-fh-slot=\"icon\"><i class=\"fh-icon fh-icon--mailbox\" aria-hidden=\"true\"></i></span><h4 class=\"fh-notice__title\" data-fh-slot=\"title\">No leads yet</h4><p class=\"fh-notice__text\" data-fh-slot=\"note\">When your agent answers its first inquiry, it shows up here with the transcript and the next step.</p><a class=\"fh-button fh-button--etched\" href=\"#c-notice\" data-fh=\"BTN\" data-fh-slot=\"actions\">Send a test lead</a></div></div></div></dd></div>\n  <div><dt>Error</dt><dd><div class=\"fh-cluster\" style=\"flex-wrap: nowrap; align-items: flex-start\"><div data-fh-size=\"xs\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-notice fh-notice--hatched\" role=\"alert\" data-fh=\"EMP-2.2\"><span class=\"fh-cube fh-cube--icon fh-cube--outline\" data-tone=\"danger\" data-fh=\"CUB\" data-fh-slot=\"icon\"><i class=\"fh-icon fh-icon--triangle-alert\" aria-hidden=\"true\"></i></span><h4 class=\"fh-notice__title\" data-fh-slot=\"title\">The leads did not load</h4><p class=\"fh-notice__text\" data-fh-slot=\"note\">The connection dropped before the list arrived. Nothing was lost.</p><button class=\"fh-button fh-button--etched\" type=\"button\" data-fh=\"BTN\" data-fh-slot=\"actions\">Try again</button></div></div><div data-fh-size=\"sm\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-notice fh-notice--hatched\" role=\"alert\" data-fh=\"EMP-2.2\"><span class=\"fh-cube fh-cube--icon fh-cube--outline\" data-tone=\"danger\" data-fh=\"CUB\" data-fh-slot=\"icon\"><i class=\"fh-icon fh-icon--triangle-alert\" aria-hidden=\"true\"></i></span><h4 class=\"fh-notice__title\" data-fh-slot=\"title\">The leads did not load</h4><p class=\"fh-notice__text\" data-fh-slot=\"note\">The connection dropped before the list arrived. Nothing was lost.</p><button class=\"fh-button fh-button--etched\" type=\"button\" data-fh=\"BTN\" data-fh-slot=\"actions\">Try again</button></div></div><div data-fh-size=\"md\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-notice fh-notice--hatched\" role=\"alert\" data-fh=\"EMP-2.2\"><span class=\"fh-cube fh-cube--icon fh-cube--outline\" data-tone=\"danger\" data-fh=\"CUB\" data-fh-slot=\"icon\"><i class=\"fh-icon fh-icon--triangle-alert\" aria-hidden=\"true\"></i></span><h4 class=\"fh-notice__title\" data-fh-slot=\"title\">The leads did not load</h4><p class=\"fh-notice__text\" data-fh-slot=\"note\">The connection dropped before the list arrived. Nothing was lost.</p><button class=\"fh-button fh-button--etched\" type=\"button\" data-fh=\"BTN\" data-fh-slot=\"actions\">Try again</button></div></div><div data-fh-size=\"lg\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-notice fh-notice--hatched\" role=\"alert\" data-fh=\"EMP-2.2\"><span class=\"fh-cube fh-cube--icon fh-cube--outline\" data-tone=\"danger\" data-fh=\"CUB\" data-fh-slot=\"icon\"><i class=\"fh-icon fh-icon--triangle-alert\" aria-hidden=\"true\"></i></span><h4 class=\"fh-notice__title\" data-fh-slot=\"title\">The leads did not load</h4><p class=\"fh-notice__text\" data-fh-slot=\"note\">The connection dropped before the list arrived. Nothing was lost.</p><button class=\"fh-button fh-button--etched\" type=\"button\" data-fh=\"BTN\" data-fh-slot=\"actions\">Try again</button></div></div><div data-fh-size=\"xl\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-notice fh-notice--hatched\" role=\"alert\" data-fh=\"EMP-2.2\"><span class=\"fh-cube fh-cube--icon fh-cube--outline\" data-tone=\"danger\" data-fh=\"CUB\" data-fh-slot=\"icon\"><i class=\"fh-icon fh-icon--triangle-alert\" aria-hidden=\"true\"></i></span><h4 class=\"fh-notice__title\" data-fh-slot=\"title\">The leads did not load</h4><p class=\"fh-notice__text\" data-fh-slot=\"note\">The connection dropped before the list arrived. Nothing was lost.</p><button class=\"fh-button fh-button--etched\" type=\"button\" data-fh=\"BTN\" data-fh-slot=\"actions\">Try again</button></div></div></div></dd></div>\n  <div><dt>Quiet</dt><dd><div class=\"fh-cluster\" style=\"flex-wrap: nowrap; align-items: flex-start\"><div data-fh-size=\"xs\" style=\"flex: 1 1 0; min-inline-size: 0\"><p class=\"fh-notice fh-notice--quiet\" data-fh=\"EMP-2.3\"><i class=\"fh-icon fh-icon--mailbox\" aria-hidden=\"true\" data-fh-slot=\"icon\"></i><span class=\"fh-notice__text\" data-fh-slot=\"note\">No replies on this thread yet.</span></p></div><div data-fh-size=\"sm\" style=\"flex: 1 1 0; min-inline-size: 0\"><p class=\"fh-notice fh-notice--quiet\" data-fh=\"EMP-2.3\"><i class=\"fh-icon fh-icon--mailbox\" aria-hidden=\"true\" data-fh-slot=\"icon\"></i><span class=\"fh-notice__text\" data-fh-slot=\"note\">No replies on this thread yet.</span></p></div><div data-fh-size=\"md\" style=\"flex: 1 1 0; min-inline-size: 0\"><p class=\"fh-notice fh-notice--quiet\" data-fh=\"EMP-2.3\"><i class=\"fh-icon fh-icon--mailbox\" aria-hidden=\"true\" data-fh-slot=\"icon\"></i><span class=\"fh-notice__text\" data-fh-slot=\"note\">No replies on this thread yet.</span></p></div><div data-fh-size=\"lg\" style=\"flex: 1 1 0; min-inline-size: 0\"><p class=\"fh-notice fh-notice--quiet\" data-fh=\"EMP-2.3\"><i class=\"fh-icon fh-icon--mailbox\" aria-hidden=\"true\" data-fh-slot=\"icon\"></i><span class=\"fh-notice__text\" data-fh-slot=\"note\">No replies on this thread yet.</span></p></div><div data-fh-size=\"xl\" style=\"flex: 1 1 0; min-inline-size: 0\"><p class=\"fh-notice fh-notice--quiet\" data-fh=\"EMP-2.3\"><i class=\"fh-icon fh-icon--mailbox\" aria-hidden=\"true\" data-fh-slot=\"icon\"></i><span class=\"fh-notice__text\" data-fh-slot=\"note\">No replies on this thread yet.</span></p></div></div></dd></div>\n  <div><dt>Loading</dt><dd><div class=\"fh-cluster\" style=\"flex-wrap: nowrap; align-items: flex-start\"><div data-fh-size=\"xs\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-notice\" role=\"status\" data-fh=\"EMP-2.4\"><span class=\"fh-spinner\" data-fh=\"IND\" data-fh-slot=\"icon\"></span><h4 class=\"fh-notice__title\" data-fh-slot=\"title\">Loading records</h4><p class=\"fh-notice__text\" data-fh-slot=\"note\">This takes a moment on a first visit.</p></div></div><div data-fh-size=\"sm\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-notice\" role=\"status\" data-fh=\"EMP-2.4\"><span class=\"fh-spinner\" data-fh=\"IND\" data-fh-slot=\"icon\"></span><h4 class=\"fh-notice__title\" data-fh-slot=\"title\">Loading records</h4><p class=\"fh-notice__text\" data-fh-slot=\"note\">This takes a moment on a first visit.</p></div></div><div data-fh-size=\"md\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-notice\" role=\"status\" data-fh=\"EMP-2.4\"><span class=\"fh-spinner\" data-fh=\"IND\" data-fh-slot=\"icon\"></span><h4 class=\"fh-notice__title\" data-fh-slot=\"title\">Loading records</h4><p class=\"fh-notice__text\" data-fh-slot=\"note\">This takes a moment on a first visit.</p></div></div><div data-fh-size=\"lg\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-notice\" role=\"status\" data-fh=\"EMP-2.4\"><span class=\"fh-spinner\" data-fh=\"IND\" data-fh-slot=\"icon\"></span><h4 class=\"fh-notice__title\" data-fh-slot=\"title\">Loading records</h4><p class=\"fh-notice__text\" data-fh-slot=\"note\">This takes a moment on a first visit.</p></div></div><div data-fh-size=\"xl\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-notice\" role=\"status\" data-fh=\"EMP-2.4\"><span class=\"fh-spinner\" data-fh=\"IND\" data-fh-slot=\"icon\"></span><h4 class=\"fh-notice__title\" data-fh-slot=\"title\">Loading records</h4><p class=\"fh-notice__text\" data-fh-slot=\"note\">This takes a moment on a first visit.</p></div></div></div></dd></div>\n</dl>",
           "markupFrom": "group",
-          "anchor": "overlays"
+          "anchor": "c-notice",
+          "demo": true
         }
       ],
       "variants": [
@@ -10993,13 +11005,71 @@
           "group": "EMP-2",
           "name": "Empty",
           "classes": [
-            "fh-empty",
-            "fh-empty__icon",
+            "fh-cluster",
+            "fh-notice",
+            "fh-notice--hatched",
+            "fh-cube",
+            "fh-cube--icon",
+            "fh-cube--outline",
+            "fh-icon",
+            "fh-notice__title",
+            "fh-notice__text",
             "fh-button",
             "fh-button--etched"
           ],
           "config": {},
-          "markup": "<div class=\"fh-empty\" data-tone=\"violet\" data-fh=\"EMP-2.1\">\n  <span class=\"fh-empty__icon\" data-fh-slot=\"icon\">∅</span>\n  <h4>No leads yet</h4>\n  <p>When your agent answers its first inquiry, it will show up here with the transcript and the next step.</p>\n  <a class=\"fh-button fh-button--etched\" href=\"#c-feedback\" data-fh=\"BTN-2.1\" data-fh-slot=\"actions\">Send a test lead</a>\n</div>",
+          "markup": "<div class=\"fh-cluster\" style=\"flex-wrap: nowrap; align-items: flex-start\"><div data-fh-size=\"xs\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-notice fh-notice--hatched\" data-fh=\"EMP-2.1\"><span class=\"fh-cube fh-cube--icon fh-cube--outline\" data-tone=\"violet\" data-fh=\"CUB\" data-fh-slot=\"icon\"><i class=\"fh-icon fh-icon--mailbox\" aria-hidden=\"true\"></i></span><h4 class=\"fh-notice__title\" data-fh-slot=\"title\">No leads yet</h4><p class=\"fh-notice__text\" data-fh-slot=\"note\">When your agent answers its first inquiry, it shows up here with the transcript and the next step.</p><a class=\"fh-button fh-button--etched\" href=\"#c-notice\" data-fh=\"BTN\" data-fh-slot=\"actions\">Send a test lead</a></div></div><div data-fh-size=\"sm\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-notice fh-notice--hatched\" data-fh=\"EMP-2.1\"><span class=\"fh-cube fh-cube--icon fh-cube--outline\" data-tone=\"violet\" data-fh=\"CUB\" data-fh-slot=\"icon\"><i class=\"fh-icon fh-icon--mailbox\" aria-hidden=\"true\"></i></span><h4 class=\"fh-notice__title\" data-fh-slot=\"title\">No leads yet</h4><p class=\"fh-notice__text\" data-fh-slot=\"note\">When your agent answers its first inquiry, it shows up here with the transcript and the next step.</p><a class=\"fh-button fh-button--etched\" href=\"#c-notice\" data-fh=\"BTN\" data-fh-slot=\"actions\">Send a test lead</a></div></div><div data-fh-size=\"md\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-notice fh-notice--hatched\" data-fh=\"EMP-2.1\"><span class=\"fh-cube fh-cube--icon fh-cube--outline\" data-tone=\"violet\" data-fh=\"CUB\" data-fh-slot=\"icon\"><i class=\"fh-icon fh-icon--mailbox\" aria-hidden=\"true\"></i></span><h4 class=\"fh-notice__title\" data-fh-slot=\"title\">No leads yet</h4><p class=\"fh-notice__text\" data-fh-slot=\"note\">When your agent answers its first inquiry, it shows up here with the transcript and the next step.</p><a class=\"fh-button fh-button--etched\" href=\"#c-notice\" data-fh=\"BTN\" data-fh-slot=\"actions\">Send a test lead</a></div></div><div data-fh-size=\"lg\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-notice fh-notice--hatched\" data-fh=\"EMP-2.1\"><span class=\"fh-cube fh-cube--icon fh-cube--outline\" data-tone=\"violet\" data-fh=\"CUB\" data-fh-slot=\"icon\"><i class=\"fh-icon fh-icon--mailbox\" aria-hidden=\"true\"></i></span><h4 class=\"fh-notice__title\" data-fh-slot=\"title\">No leads yet</h4><p class=\"fh-notice__text\" data-fh-slot=\"note\">When your agent answers its first inquiry, it shows up here with the transcript and the next step.</p><a class=\"fh-button fh-button--etched\" href=\"#c-notice\" data-fh=\"BTN\" data-fh-slot=\"actions\">Send a test lead</a></div></div><div data-fh-size=\"xl\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-notice fh-notice--hatched\" data-fh=\"EMP-2.1\"><span class=\"fh-cube fh-cube--icon fh-cube--outline\" data-tone=\"violet\" data-fh=\"CUB\" data-fh-slot=\"icon\"><i class=\"fh-icon fh-icon--mailbox\" aria-hidden=\"true\"></i></span><h4 class=\"fh-notice__title\" data-fh-slot=\"title\">No leads yet</h4><p class=\"fh-notice__text\" data-fh-slot=\"note\">When your agent answers its first inquiry, it shows up here with the transcript and the next step.</p><a class=\"fh-button fh-button--etched\" href=\"#c-notice\" data-fh=\"BTN\" data-fh-slot=\"actions\">Send a test lead</a></div></div></div>",
+          "tier": "free"
+        },
+        {
+          "id": "EMP-2.2",
+          "group": "EMP-2",
+          "name": "Error",
+          "classes": [
+            "fh-cluster",
+            "fh-notice",
+            "fh-notice--hatched",
+            "fh-cube",
+            "fh-cube--icon",
+            "fh-cube--outline",
+            "fh-icon",
+            "fh-notice__title",
+            "fh-notice__text",
+            "fh-button",
+            "fh-button--etched"
+          ],
+          "config": {},
+          "markup": "<div class=\"fh-cluster\" style=\"flex-wrap: nowrap; align-items: flex-start\"><div data-fh-size=\"xs\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-notice fh-notice--hatched\" role=\"alert\" data-fh=\"EMP-2.2\"><span class=\"fh-cube fh-cube--icon fh-cube--outline\" data-tone=\"danger\" data-fh=\"CUB\" data-fh-slot=\"icon\"><i class=\"fh-icon fh-icon--triangle-alert\" aria-hidden=\"true\"></i></span><h4 class=\"fh-notice__title\" data-fh-slot=\"title\">The leads did not load</h4><p class=\"fh-notice__text\" data-fh-slot=\"note\">The connection dropped before the list arrived. Nothing was lost.</p><button class=\"fh-button fh-button--etched\" type=\"button\" data-fh=\"BTN\" data-fh-slot=\"actions\">Try again</button></div></div><div data-fh-size=\"sm\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-notice fh-notice--hatched\" role=\"alert\" data-fh=\"EMP-2.2\"><span class=\"fh-cube fh-cube--icon fh-cube--outline\" data-tone=\"danger\" data-fh=\"CUB\" data-fh-slot=\"icon\"><i class=\"fh-icon fh-icon--triangle-alert\" aria-hidden=\"true\"></i></span><h4 class=\"fh-notice__title\" data-fh-slot=\"title\">The leads did not load</h4><p class=\"fh-notice__text\" data-fh-slot=\"note\">The connection dropped before the list arrived. Nothing was lost.</p><button class=\"fh-button fh-button--etched\" type=\"button\" data-fh=\"BTN\" data-fh-slot=\"actions\">Try again</button></div></div><div data-fh-size=\"md\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-notice fh-notice--hatched\" role=\"alert\" data-fh=\"EMP-2.2\"><span class=\"fh-cube fh-cube--icon fh-cube--outline\" data-tone=\"danger\" data-fh=\"CUB\" data-fh-slot=\"icon\"><i class=\"fh-icon fh-icon--triangle-alert\" aria-hidden=\"true\"></i></span><h4 class=\"fh-notice__title\" data-fh-slot=\"title\">The leads did not load</h4><p class=\"fh-notice__text\" data-fh-slot=\"note\">The connection dropped before the list arrived. Nothing was lost.</p><button class=\"fh-button fh-button--etched\" type=\"button\" data-fh=\"BTN\" data-fh-slot=\"actions\">Try again</button></div></div><div data-fh-size=\"lg\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-notice fh-notice--hatched\" role=\"alert\" data-fh=\"EMP-2.2\"><span class=\"fh-cube fh-cube--icon fh-cube--outline\" data-tone=\"danger\" data-fh=\"CUB\" data-fh-slot=\"icon\"><i class=\"fh-icon fh-icon--triangle-alert\" aria-hidden=\"true\"></i></span><h4 class=\"fh-notice__title\" data-fh-slot=\"title\">The leads did not load</h4><p class=\"fh-notice__text\" data-fh-slot=\"note\">The connection dropped before the list arrived. Nothing was lost.</p><button class=\"fh-button fh-button--etched\" type=\"button\" data-fh=\"BTN\" data-fh-slot=\"actions\">Try again</button></div></div><div data-fh-size=\"xl\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-notice fh-notice--hatched\" role=\"alert\" data-fh=\"EMP-2.2\"><span class=\"fh-cube fh-cube--icon fh-cube--outline\" data-tone=\"danger\" data-fh=\"CUB\" data-fh-slot=\"icon\"><i class=\"fh-icon fh-icon--triangle-alert\" aria-hidden=\"true\"></i></span><h4 class=\"fh-notice__title\" data-fh-slot=\"title\">The leads did not load</h4><p class=\"fh-notice__text\" data-fh-slot=\"note\">The connection dropped before the list arrived. Nothing was lost.</p><button class=\"fh-button fh-button--etched\" type=\"button\" data-fh=\"BTN\" data-fh-slot=\"actions\">Try again</button></div></div></div>",
+          "tier": "free"
+        },
+        {
+          "id": "EMP-2.3",
+          "group": "EMP-2",
+          "name": "Quiet",
+          "classes": [
+            "fh-cluster",
+            "fh-notice",
+            "fh-notice--quiet",
+            "fh-icon",
+            "fh-notice__text"
+          ],
+          "config": {},
+          "markup": "<div class=\"fh-cluster\" style=\"flex-wrap: nowrap; align-items: flex-start\"><div data-fh-size=\"xs\" style=\"flex: 1 1 0; min-inline-size: 0\"><p class=\"fh-notice fh-notice--quiet\" data-fh=\"EMP-2.3\"><i class=\"fh-icon fh-icon--mailbox\" aria-hidden=\"true\" data-fh-slot=\"icon\"></i><span class=\"fh-notice__text\" data-fh-slot=\"note\">No replies on this thread yet.</span></p></div><div data-fh-size=\"sm\" style=\"flex: 1 1 0; min-inline-size: 0\"><p class=\"fh-notice fh-notice--quiet\" data-fh=\"EMP-2.3\"><i class=\"fh-icon fh-icon--mailbox\" aria-hidden=\"true\" data-fh-slot=\"icon\"></i><span class=\"fh-notice__text\" data-fh-slot=\"note\">No replies on this thread yet.</span></p></div><div data-fh-size=\"md\" style=\"flex: 1 1 0; min-inline-size: 0\"><p class=\"fh-notice fh-notice--quiet\" data-fh=\"EMP-2.3\"><i class=\"fh-icon fh-icon--mailbox\" aria-hidden=\"true\" data-fh-slot=\"icon\"></i><span class=\"fh-notice__text\" data-fh-slot=\"note\">No replies on this thread yet.</span></p></div><div data-fh-size=\"lg\" style=\"flex: 1 1 0; min-inline-size: 0\"><p class=\"fh-notice fh-notice--quiet\" data-fh=\"EMP-2.3\"><i class=\"fh-icon fh-icon--mailbox\" aria-hidden=\"true\" data-fh-slot=\"icon\"></i><span class=\"fh-notice__text\" data-fh-slot=\"note\">No replies on this thread yet.</span></p></div><div data-fh-size=\"xl\" style=\"flex: 1 1 0; min-inline-size: 0\"><p class=\"fh-notice fh-notice--quiet\" data-fh=\"EMP-2.3\"><i class=\"fh-icon fh-icon--mailbox\" aria-hidden=\"true\" data-fh-slot=\"icon\"></i><span class=\"fh-notice__text\" data-fh-slot=\"note\">No replies on this thread yet.</span></p></div></div>",
+          "tier": "free"
+        },
+        {
+          "id": "EMP-2.4",
+          "group": "EMP-2",
+          "name": "Loading",
+          "classes": [
+            "fh-cluster",
+            "fh-notice",
+            "fh-spinner",
+            "fh-notice__title",
+            "fh-notice__text"
+          ],
+          "config": {},
+          "markup": "<div class=\"fh-cluster\" style=\"flex-wrap: nowrap; align-items: flex-start\"><div data-fh-size=\"xs\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-notice\" role=\"status\" data-fh=\"EMP-2.4\"><span class=\"fh-spinner\" data-fh=\"IND\" data-fh-slot=\"icon\"></span><h4 class=\"fh-notice__title\" data-fh-slot=\"title\">Loading records</h4><p class=\"fh-notice__text\" data-fh-slot=\"note\">This takes a moment on a first visit.</p></div></div><div data-fh-size=\"sm\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-notice\" role=\"status\" data-fh=\"EMP-2.4\"><span class=\"fh-spinner\" data-fh=\"IND\" data-fh-slot=\"icon\"></span><h4 class=\"fh-notice__title\" data-fh-slot=\"title\">Loading records</h4><p class=\"fh-notice__text\" data-fh-slot=\"note\">This takes a moment on a first visit.</p></div></div><div data-fh-size=\"md\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-notice\" role=\"status\" data-fh=\"EMP-2.4\"><span class=\"fh-spinner\" data-fh=\"IND\" data-fh-slot=\"icon\"></span><h4 class=\"fh-notice__title\" data-fh-slot=\"title\">Loading records</h4><p class=\"fh-notice__text\" data-fh-slot=\"note\">This takes a moment on a first visit.</p></div></div><div data-fh-size=\"lg\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-notice\" role=\"status\" data-fh=\"EMP-2.4\"><span class=\"fh-spinner\" data-fh=\"IND\" data-fh-slot=\"icon\"></span><h4 class=\"fh-notice__title\" data-fh-slot=\"title\">Loading records</h4><p class=\"fh-notice__text\" data-fh-slot=\"note\">This takes a moment on a first visit.</p></div></div><div data-fh-size=\"xl\" style=\"flex: 1 1 0; min-inline-size: 0\"><div class=\"fh-notice\" role=\"status\" data-fh=\"EMP-2.4\"><span class=\"fh-spinner\" data-fh=\"IND\" data-fh-slot=\"icon\"></span><h4 class=\"fh-notice__title\" data-fh-slot=\"title\">Loading records</h4><p class=\"fh-notice__text\" data-fh-slot=\"note\">This takes a moment on a first visit.</p></div></div></div>",
           "tier": "free"
         }
       ],
@@ -11011,11 +11081,7 @@
         "fh-banner__text",
         "fh-banner__actions",
         "fh-icon",
-        "fh-banner__cta",
-        "fh-empty",
-        "fh-empty__icon",
-        "fh-button",
-        "fh-button--etched"
+        "fh-banner__cta"
       ],
       "layer": "composite",
       "transparent": false,
@@ -11024,12 +11090,29 @@
           "key": "icon",
           "order": 1,
           "cardinality": "one",
+          "required": false,
+          "accepts": [
+            "CUB",
+            "IND"
+          ],
+          "default": "CUB"
+        },
+        {
+          "key": "title",
+          "order": 2,
+          "cardinality": "one",
+          "required": false
+        },
+        {
+          "key": "note",
+          "order": 3,
+          "cardinality": "one",
           "required": false
         },
         {
           "key": "chips",
           "element": "tag",
-          "order": 2,
+          "order": 4,
           "cardinality": "many",
           "required": false,
           "fieldType": "status",
@@ -11041,7 +11124,7 @@
         {
           "key": "actions",
           "element": "cta",
-          "order": 3,
+          "order": 5,
           "cardinality": "many",
           "required": false,
           "accepts": [
@@ -11061,8 +11144,29 @@
         },
         {
           "parent": "EMP-2.1",
-          "child": "BTN-2.1",
+          "child": "CUB",
+          "slot": "icon",
+          "order": 1,
+          "source": "specimen"
+        },
+        {
+          "parent": "EMP-2.2",
+          "child": "BTN",
           "slot": "actions",
+          "order": 1,
+          "source": "specimen"
+        },
+        {
+          "parent": "EMP-2.2",
+          "child": "CUB",
+          "slot": "icon",
+          "order": 1,
+          "source": "specimen"
+        },
+        {
+          "parent": "EMP-2.4",
+          "child": "IND",
+          "slot": "icon",
           "order": 1,
           "source": "specimen"
         }
@@ -17992,7 +18096,6 @@
     "fh-mega": "MEG",
     "fh-dialog": "DLG",
     "fh-toast": "DLG",
-    "fh-empty": "EMP",
     "fh-banner": "EMP",
     "fh-segment": "SEG",
     "fh-switch": "SEG",
@@ -18011,6 +18114,7 @@
     "fh-steps": "STP",
     "fh-row": "LST",
     "fh-image-stack": "IMS",
+    "fh-notice": "EMP",
     "fh-auth": "AUT",
     "fh-choice-row": "CHO",
     "fh-form-step": "STP",
@@ -18080,7 +18184,6 @@
     "fh-drawer",
     "fh-dropzone",
     "fh-dt",
-    "fh-empty",
     "fh-entries",
     "fh-entry",
     "fh-etched-split",
@@ -18126,6 +18229,7 @@
     "fh-motion-tile",
     "fh-nav",
     "fh-node",
+    "fh-notice",
     "fh-num",
     "fh-overlay-nav",
     "fh-pagination",

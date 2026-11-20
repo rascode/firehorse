@@ -2837,7 +2837,7 @@
       position: relative;
     }
 
-    & :is(.fh-app__side, .fh-section-card, .fh-table-wrap, .fh-dt, .fh-card, .fh-accordion, .fh-empty, .fh-stats, .fh-overview, .fh-code, .fh-metric, .fh-cube-card, .fh-quick, .fh-check-card, .fh-tracker__log, .fh-entity-picker > .fh-entity, .fh-cube-cards--strip) {
+    & :is(.fh-app__side, .fh-section-card, .fh-table-wrap, .fh-dt, .fh-card, .fh-accordion, .fh-notice--hatched, .fh-stats, .fh-overview, .fh-code, .fh-metric, .fh-cube-card, .fh-quick, .fh-check-card, .fh-tracker__log, .fh-entity-picker > .fh-entity, .fh-cube-cards--strip) {
       background-color: var(--fh-frost-fill, color-mix(in oklab, var(--fh-color-surface) calc(15% + var(--fh-frost, .6) * 75%), transparent));
       -webkit-backdrop-filter: var(--fh-frost-filter, blur(calc(var(--fh-frost, .6) * var(--fh-blur-frost))) saturate(calc(1 + var(--fh-frost, .6) * .4)));
       backdrop-filter: var(--fh-frost-filter, blur(calc(var(--fh-frost, .6) * var(--fh-blur-frost))) saturate(calc(1 + var(--fh-frost, .6) * .4)));

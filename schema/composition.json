@@ -1515,12 +1515,29 @@
           "key": "icon",
           "order": 1,
           "cardinality": "one",
+          "required": false,
+          "accepts": [
+            "CUB",
+            "IND"
+          ],
+          "default": "CUB"
+        },
+        {
+          "key": "title",
+          "order": 2,
+          "cardinality": "one",
+          "required": false
+        },
+        {
+          "key": "note",
+          "order": 3,
+          "cardinality": "one",
           "required": false
         },
         {
           "key": "chips",
           "element": "tag",
-          "order": 2,
+          "order": 4,
           "cardinality": "many",
           "required": false,
           "fieldType": "status",
@@ -1532,7 +1549,7 @@
         {
           "key": "actions",
           "element": "cta",
-          "order": 3,
+          "order": 5,
           "cardinality": "many",
           "required": false,
           "accepts": [
@@ -1541,6 +1558,9 @@
           ],
           "default": "BTN"
         }
+      ],
+      "pieces": [
+        "fh-notice"
       ]
     },
     "ENT": {

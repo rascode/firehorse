@@ -585,7 +585,7 @@ export class FirehorseTable {
     const total = this.result.length;
     this.el.querySelector("[data-count]").textContent = `${total} of ${this.rows.length} records`;
     if (!total) {
-      body.innerHTML = `<div class="fh-dt__empty">${icon("search", "fh-icon--lg")}<p><b>No records match.</b><br>Try a different search or remove a filter.</p><button class="fh-button fh-button--etched" type="button" data-clear-filters>Clear filters</button></div>`;
+      body.innerHTML = `<div class="fh-notice" data-fh="EMP-2.1"><span class="fh-cube fh-cube--icon fh-cube--outline" data-fh="CUB">${icon("search")}</span><h4 class="fh-notice__title">No records match</h4><p class="fh-notice__text">Try a different search or remove a filter.</p><button class="fh-button fh-button--etched" type="button" data-fh="BTN" data-clear-filters>Clear filters</button></div>`;
       return this.renderBulk();
     }
     body.innerHTML = this.state.view === "gallery" ? this.gallery(rows) : this.state.view === "board" ? this.board(rows) : this.grid(rows);
