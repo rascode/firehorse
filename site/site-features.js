@@ -320,12 +320,12 @@ if (finder) {
         return [{ n, label, tone, icon, unit, count, handle: `@${handle}${i ? i : ""}`, face: faces[(name.length + i) % faces.length], role: roles[(i + name.length) % roles.length], match: 98 - i * 7 }];
       });
       status.innerHTML = `<span class="fh-badge fh-badge--count" data-tone="lime">${items.length} profiles</span><span class="fh-muted">Sample results · ranked by match</span>`;
-      out.innerHTML = items.map((it) => `<li data-tone="${it.tone}">
+      out.innerHTML = items.map((it) => `<li class="fh-row" data-fh="LST-1.8" data-tone="${it.tone}">
         <span class="fh-avatar fh-avatar--circle"><img src="/img/avatars/${it.face}.webp" alt=""></span>
-        <div style="flex:1;min-inline-size:0"><p class="fh-list__title">${name.replace(/[<>&]/g, "")} <span class="fh-icon-tile" style="--fh-icon-tile:1.3rem;vertical-align:middle"><i class="fh-icon fh-icon--${it.icon}" aria-hidden="true"></i></span></p>
+        <div class="fh-row__text"><p class="fh-row__title">${name.replace(/[<>&]/g, "")} <span class="fh-cube fh-cube--icon fh-cube--soft" data-fh="CUB"><i class="fh-icon fh-icon--${it.icon}" aria-hidden="true"></i></span></p>
         <p class="fh-meta-line"><span>${it.handle}</span><span>${it.label}</span><span>${it.role}</span><span>${it.count.toLocaleString()} ${it.unit}</span></p></div>
         <span class="fh-badge fh-badge--count" data-tone="${it.match > 90 ? "lime" : "amber"}">${it.match}% match</span>
-        <button class="fh-button fh-button--etched" type="button" data-finder-add>Add</button></li>`).join("");
+        <div class="fh-row__end"><button class="fh-button fh-button--etched" type="button" data-finder-add>Add</button></div></li>`).join("");
     }, 650);
   };
   q.addEventListener("input", run);

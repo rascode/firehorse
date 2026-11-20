@@ -459,7 +459,7 @@ export class TableSurface {
     const [lead, ...rest] = this.columns();
     const end = rest.find((f) => shapeOf(f) === "option");
     const subs = (this.state.cardFields ? this.cardColumns() : rest).filter((f) => f !== end).slice(0, 2);
-    return `<ul class="fh-tbl__list">${rows.map((r) => `<li class="fh-tbl__item" data-row="${esc(this.rid(r))}"${this.isFrozen(r) ? " data-frozen" : ""}${this.state.selected.has(this.rid(r)) ? ' aria-selected="true"' : ""}>${this.pickBox(r)}${this.cell(lead, r)}<span style="min-inline-size: 0">${subs.length ? `<span class="fh-tbl__item-sub">${subs.map((f) => esc(textOf(f, r[f.key]) ?? "")).join(" · ")}</span>` : ""}</span>${this.frozenMark(r)}${end ? this.cell(end, r) : ""}${this.moreButton(r)}</li>`).join("")}</ul>`;
+    return `<ul class="fh-rows fh-tbl__list">${rows.map((r) => `<li class="fh-row" data-fh="LST-1.5" data-row="${esc(this.rid(r))}"${this.isFrozen(r) ? " data-frozen" : ""}${this.state.selected.has(this.rid(r)) ? ' aria-selected="true"' : ""}>${this.pickBox(r)}<div class="fh-row__text"><span class="fh-row__title">${this.cell(lead, r)}</span>${subs.length ? `<span class="fh-row__sub">${subs.map((f) => esc(textOf(f, r[f.key]) ?? "")).join(" · ")}</span>` : ""}</div><div class="fh-row__end">${this.frozenMark(r)}${end ? this.cell(end, r) : ""}${this.moreButton(r)}</div></li>`).join("")}</ul>`;
   }
   /** Card: one record per row. It collapses to its summary line (the primary field, the status and the key figure,
    *  aligned as a grid from one record to the next) when Records is Collapsed, and always on a phone; it opens to its

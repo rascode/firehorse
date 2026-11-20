@@ -305,21 +305,12 @@
   }
   .fh-tbl:is([data-level="simple"], [data-level="compact"], [data-level="sidecar"], [data-level="list"], [data-level="card"]) .fh-tbl__foot { display: none; }
 
-  /* —— List: a title line and a quiet description line, the status at the end —— */
-  .fh-tbl__list { margin: 0; padding: 0 var(--fh-inset-control) 0 var(--fh-inset-tight); list-style: none; }
-  .fh-tbl__item {
-    display: grid;
-    grid-template-columns: 1.25rem auto minmax(0, 1fr);
-    grid-auto-columns: auto;
-    grid-auto-flow: column;
-    gap: var(--fh-gap-grouped);
-    align-items: center;
-    padding: var(--_row) 0;
-    border-block-end: var(--_etch) var(--_soft);
-    &:last-child { border-block-end: 0; }
+  /* —— List: each record is a Row (LST-1.5): the select box, the title and its line, the status and more at the end —— */
+  .fh-tbl__list {
+    --fh-row-inset: var(--_row);
+    padding: 0 var(--fh-inset-control) 0 var(--fh-inset-tight);
+    border-block: 0;
   }
-  .fh-tbl__item-title { overflow: hidden; font-weight: var(--fh-weight-medium); text-overflow: ellipsis; white-space: nowrap; }
-  .fh-tbl__item-sub { overflow: hidden; color: var(--fh-color-text-muted); font-size: var(--fh-type-caption); text-overflow: ellipsis; white-space: nowrap; }
 
   /* —— Card: one record per row, labels move into the card —— */
   /* Flush rows by default (Rascode, 2026-11-18): no frames, each record edge to edge between soft etched rules,
@@ -414,10 +405,10 @@
      a quiet more-actions button sits at each record's end (open, copy link, freeze, archive). A frozen row shows a
      lock and refuses in-place edits. */
   .fh-tbl__pick { display: inline-grid; place-items: center; opacity: 0; }
-  :is(.fh-tbl__card, .fh-tbl__item, .fh-tbl__tile, .fh-tbl__bcard):is(:hover, :focus-within) .fh-tbl__pick,
+  :is(.fh-tbl__card, .fh-tbl__list > .fh-row, .fh-tbl__tile, .fh-tbl__bcard):is(:hover, :focus-within) .fh-tbl__pick,
   .fh-tbl[data-selecting] .fh-tbl__pick,
   .fh-tbl__pick:has(:checked) { opacity: 1; }
-  :is(.fh-tbl__card, .fh-tbl__item, .fh-tbl__tile, .fh-tbl__bcard)[aria-selected="true"] { background-color: color-mix(in oklab, var(--fh-color-accent) 7%, transparent); }
+  :is(.fh-tbl__card, .fh-tbl__list > .fh-row, .fh-tbl__tile, .fh-tbl__bcard)[aria-selected="true"] { background-color: color-mix(in oklab, var(--fh-color-accent) 7%, transparent); }
   .fh-tbl__more,
   .fh-tbl__plus {
     display: inline-grid;

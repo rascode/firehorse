@@ -137,7 +137,6 @@
 @import "./components/people/avatar.css";
 
 /* components/content */
-@import "./components/content/list.css";
 @import "./components/content/list-row.css";
 @import "./components/content/node.css";
 @import "./components/content/rail.css";

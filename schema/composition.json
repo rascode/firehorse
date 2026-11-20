@@ -2238,8 +2238,18 @@
       "transparent": false,
       "slots": [
         {
-          "key": "media",
+          "key": "input",
           "order": 1,
+          "cardinality": "one",
+          "required": false,
+          "accepts": [
+            "FLD",
+            "SEG"
+          ]
+        },
+        {
+          "key": "media",
+          "order": 2,
           "cardinality": "many",
           "required": false,
           "fieldType": "image_asset",
@@ -2253,7 +2263,7 @@
         },
         {
           "key": "title",
-          "order": 2,
+          "order": 3,
           "cardinality": "one",
           "required": false,
           "fieldType": "title",
@@ -2261,7 +2271,7 @@
         },
         {
           "key": "sub",
-          "order": 3,
+          "order": 4,
           "cardinality": "one",
           "required": false,
           "fieldType": "description",
@@ -2269,7 +2279,7 @@
         },
         {
           "key": "link",
-          "order": 4,
+          "order": 5,
           "cardinality": "many",
           "required": false,
           "fieldType": "url",
@@ -2280,7 +2290,7 @@
         },
         {
           "key": "meta",
-          "order": 5,
+          "order": 6,
           "cardinality": "many",
           "required": false,
           "fieldType": "short_text",
@@ -2291,11 +2301,12 @@
         },
         {
           "key": "end",
-          "order": 6,
+          "order": 7,
           "cardinality": "many",
           "required": false,
           "accepts": [
             "BTN",
+            "BDG",
             "CHO",
             "CHP",
             "FBK",
@@ -2305,14 +2316,24 @@
         },
         {
           "key": "items",
-          "order": 7,
+          "order": 8,
           "cardinality": "many",
           "required": false,
           "accepts": [
             "LST"
           ],
           "default": "LST"
+        },
+        {
+          "key": "value",
+          "order": 9,
+          "cardinality": "one",
+          "required": false
         }
+      ],
+      "pieces": [
+        "fh-row",
+        "fh-rows"
       ]
     },
     "MBR": {

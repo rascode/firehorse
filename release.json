@@ -750,7 +750,15 @@
       "status": "live",
       "tier": "free",
       "versions": {
-        "LST": 1
+        "LST": 1,
+        "LST-1.1": 2,
+        "LST-1.2": 2,
+        "LST-1.3": 2,
+        "LST-1.4": 2,
+        "LST-1.5": 1,
+        "LST-1.6": 1,
+        "LST-1.7": 1,
+        "LST-1.8": 1
       }
     },
     {
