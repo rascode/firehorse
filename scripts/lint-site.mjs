@@ -73,8 +73,8 @@ export const heldFrameClasses = (html, held) => {
 
 /** The home page and admin are left out of the held-class frame rule (home is being redone; admin is held).
  *  artifact.html is the home page again, body only (scripts/site.mjs). */
-// home-concept/ is the next home page (the hero it will become), so it follows the home page's rule.
-const frameRuleSkips = (rel) => rel === "index.html" || rel === "home-concept/index.html" || rel === "artifact.html" || rel.startsWith("admin/");
+// home-concept/ and home-v3/ are the next home page, so they follow the home page's rule.
+const frameRuleSkips = (rel) => rel === "index.html" || rel === "home-concept/index.html" || rel === "home-v3/index.html" || rel === "artifact.html" || rel.startsWith("admin/");
 
 /** Every stage-rule error in a built site: "path: <tag class="site-x"> inside a specimen stage". */
 export const lintSite = (dir = join(root, "site/dist"), held = plan().heldClasses) => {
