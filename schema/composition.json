@@ -1723,7 +1723,11 @@
           "key": "count",
           "order": 1,
           "cardinality": "one",
-          "required": false
+          "required": false,
+          "accepts": [
+            "BDG"
+          ],
+          "default": "BDG"
         },
         {
           "key": "actions",

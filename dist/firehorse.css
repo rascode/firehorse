@@ -13171,14 +13171,14 @@
     box-shadow: var(--fh-shadow-overlay);
     flex-wrap: nowrap;
 
-    & > :is(b, strong, .fh-action-rail__lead) {
+    & > :is(b, strong, .fh-badge, .fh-action-rail__lead) {
       font-size: var(--fh-size-control-text);
       font-weight: var(--fh-weight-medium);
       white-space: nowrap;
       margin-inline-end: var(--_gap);
     }
 
-    & > :is(b, strong, .fh-action-rail__lead) + :after {
+    & > :is(b, strong, .fh-badge, .fh-action-rail__lead) + :after {
       content: none;
     }
   }
