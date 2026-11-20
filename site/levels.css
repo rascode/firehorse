@@ -470,3 +470,34 @@ a.sx-tile:hover .sx-go{color:var(--lv-ink);border-color:var(--lv)}
 .fam-fig{grid-template-rows:150px 150px auto;min-block-size:0}
 .fam-pt{align-self:start;padding-block-start:65px}
 .fam-pt::after{inset-block-start:75px}
+/* Hero v4 (Rascode, 2026-11-20): number and title, tags below, a node and one edge line to the item. No brackets, no enlarging. */
+.fam-fig{position:relative}
+.fam-stage::before,.fam-stage::after,.fam-pt::after{display:none}
+.fam-stage > *{zoom:1}
+.fam-pt{display:flex;align-items:flex-start;gap:12px;padding-block-start:66px}
+.fam-pt--l{flex-direction:row;justify-content:flex-end;text-align:end}
+.fam-pt--r{flex-direction:row-reverse;justify-content:flex-end}
+.fam-pt__text{min-inline-size:0}
+.fam-pt__text b{display:flex;align-items:baseline;gap:8px;font-size:14px}
+.fam-pt--l .fam-pt__text b{justify-content:flex-end}
+.fam-pt__n{font-family:var(--fh-font-mono);font-size:11px;font-weight:500;letter-spacing:.08em;color:var(--lv-ink)}
+.fam-pt__node{flex:none;inline-size:7px;block-size:7px;margin-block-start:6px;border-radius:50%;border:1.5px solid var(--lv);background:var(--fh-color-canvas)}
+.fam-edges{position:absolute;inset:0;inline-size:100%;block-size:100%;pointer-events:none;overflow:visible}
+.fam-edges line{stroke:var(--fh-color-text-subtle);stroke-width:1;stroke-dasharray:3 3}
+@media (max-width: 720px) { .fam-edges{display:none} .fam-pt{padding-block-start:0} }
+/* Bands inside a variant group: Plain, Toned, Fixed size */
+.vx-band{grid-column:1 / -1;display:flex;align-items:baseline;gap:14px;padding:14px 16px 10px;border-left:0!important;background:var(--fh-color-canvas)}
+.vx-band .sx-mono{color:var(--lv-ink)}
+.vx-band span:last-child{font-size:13px;color:var(--fh-color-text-muted)}
+.vx-grid > .vx-band + *{border-left:0}
+.vx-c--off{background-image:none;background:repeating-linear-gradient(135deg,transparent 0 6px,color-mix(in oklab,var(--fh-color-text) 4%,transparent) 6px 7px)}
+.vx-grid:not(.vx-grid--token) > :nth-child(6n+1){border-left:1px dashed var(--fh-color-etch-soft)}
+.vx-grid > .vx-k,.vx-grid > .vx-h:first-child,.vx-grid > .vx-band{border-left:0}
+/* Hero v5 (Rascode, 2026-11-20): UML connectors (solid, orthogonal), solid dot nodes, text never cut off */
+.fam-pt__node{inline-size:7px;block-size:7px;border:0;background:var(--lv)}
+.fam-edges path{fill:none;stroke:var(--fh-color-text-subtle);stroke-width:1;stroke-linejoin:miter}
+.fam-pt__line{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
+.fam-fig{grid-template-columns:minmax(150px,1fr) auto minmax(150px,1fr);column-gap:56px}
+.fam-stage{max-inline-size:240px}
+.fam-stage > *{max-inline-size:100%}
+.fam-stage{max-inline-size:280px}

@@ -32,3 +32,25 @@ if (root) {
   });
   sync();
 }
+
+// Hero edges: an orthogonal connector from each callout's node to the nearest side of the item (redrawn on pick and resize).
+const drawEdges = () => document.querySelectorAll(".fam-fig:not([hidden])").forEach((fig) => {
+  const svg = fig.querySelector(".fam-edges"), item = fig.querySelector(".fam-stage > *");
+  if (!svg || !item) return;
+  const f = fig.getBoundingClientRect(), r = item.getBoundingClientRect();
+  svg.innerHTML = [...fig.querySelectorAll(".fam-pt")].map((pt) => {
+    const n = pt.querySelector(".fam-pt__node").getBoundingClientRect();
+    const left = pt.classList.contains("fam-pt--l");
+    const x1 = (left ? n.right : n.left) - f.left, y1 = n.top + n.height / 2 - f.top;
+    const x2 = (left ? r.left - 6 : r.right + 6) - f.left;
+    const y2 = Math.min(Math.max(y1, r.top + r.height * 0.25), r.top + r.height * 0.75 - 0) - f.top;
+    const yy = pt.classList.contains("fam-pt--row1") ? r.top + r.height * 0.3 - f.top : r.top + r.height * 0.7 - f.top;
+    // UML style: out of the node, across, one turn, then into the item's side.
+    const ty = Math.abs(y2 - yy) < 1 ? y2 : yy, xm = x1 + (x2 - x1) / 2;
+    return `<path d="M${x1} ${y1}H${xm}V${ty}H${x2}"/>`;
+  }).join("");
+});
+addEventListener("resize", drawEdges);
+document.addEventListener("click", (e) => { if (e.target.closest("[data-fam-pick]")) requestAnimationFrame(drawEdges); });
+document.fonts?.ready.then(drawEdges);
+drawEdges();

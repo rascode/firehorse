@@ -92,14 +92,14 @@ function familyMain(index, l, lf, i, scope) {
     const attrs = [...new Set([...String(m).matchAll(/\s(data-tone="[^"]*"|disabled|aria-busy="true"|aria-pressed="true"|aria-expanded="true")/g)].map((x) => x[1]))];
     return [...mods, ...attrs];
   };
-  const pointer = (side, n, label, body, row) => `<div class="fam-pt fam-pt--${side} fam-pt--row${row}"><span class="fam-pt__n">${n}</span><div><b>${label}</b><span>${body}</span></div></div>`;
+  const pointer = (side, n, label, body, row) => `<div class="fam-pt fam-pt--${side} fam-pt--row${row}"><div class="fam-pt__text"><b><span class="fam-pt__n">${n}</span>${label}</b><span>${body}</span></div><i class="fam-pt__node" aria-hidden="true"></i></div>`;
   const feature = isToken ? "" : `<div class="fam-feature sx-bp" aria-label="${esc(name)}, rendered">${entries.map((e, k) => `<figure class="fam-fig"${forAttr(e, k)}>
 ${pointer("l", "05", "Tokens", `${tokens.length} it reads${topTokens.length ? topTokens.map((t) => `<code class="fam-pt__line">${esc(t)}</code>`).join("") : ""}`, 1)}
 ${pointer("l", "04", "Classes and attributes", root ? `<code class="fam-pt__line">.${root}</code>${madeOf(e.markup).map((x) => `<code class="fam-pt__line">${esc(x)}</code>`).join("")}` : "Markup only", 2)}
-<div class="fam-stage" data-fh-size="xl">${inert(suffix(oneSize(e.markup), `h-${e.id.replace(/\./g, "-")}`))}</div>
+<div class="fam-stage" data-fh-size="lg">${inert(suffix(oneSize(e.markup), `h-${e.id.replace(/\./g, "-")}`))}</div>
 ${pointer("r", "03", "Index ID", `<code>data-fh="${e.id}"</code>, so the audit can trace it`, 1)}
-${pointer("r", "02", "Size", "<code>data-fh-size</code>, XS to XL; shown at XL, M by default", 2)}
-<figcaption class="sx-mono">${e.id} · ${esc(e.name)} · XL</figcaption></figure>`).join("")}</div>`;
+${pointer("r", "02", "Size", "<code>data-fh-size</code>, XS to XL; shown at L, M by default", 2)}
+<figcaption class="sx-mono">${e.id} · ${esc(e.name)} · L</figcaption><svg class="fam-edges" aria-hidden="true"></svg></figure>`).join("")}</div>`;
   const facts = [["Index ID", `<code>${f.id}</code>`], ...(scope ? [["Family", `<a href="${familyPath(l, lf)}">${lf.name} · ${lf.id}</a>`]] : []),
     ["Variants", items.length ? `${items.length}${scope ? "" : ` in ${groups.length} group${groups.length > 1 ? "s" : ""}`}` : "One"], ["Sizes", "XS · S · M · L · XL"], ["Default size", "M"],
     ["Level", `${l.n} · ${l.name}`], isToken ? ["Tokens", setTokens.length] : ["Knobs", values.length || "None"]];
@@ -112,13 +112,23 @@ ${feature}</section>
 
   const exploded = EXPLODED_LAYERS.has(f.layer) ? explodedView(f, entries, items, tokens, values) : "";
 
+  // Bands inside a group (Rascode, 2026-11-20): plain variants, then toned ones, then the ones whose size is pinned
+  // on the element itself; a pinned variant shows only in its own size column.
+  const kindOf = (e) => { const m = oneSize(e.markup); const fx = /^\s*<[a-z][^>]*\sdata-fh-size="(\w+)"/.exec(m); return fx ? { band: "fixed", size: fx[1] } : /^\s*<[a-z][^>]*\sdata-tone="/.test(m) ? { band: "toned" } : { band: "plain" }; };
+  const BANDS = [["plain", "Plain", "The variant as it comes, on the size scale."], ["toned", "Toned", "Any style takes a colour from data-tone."], ["fixed", "Fixed size", "The size is pinned with data-fh-size on the element itself, so it shows in its own column."]];
+  const SIZE_ORDER = ["xs", "sm", "md", "lg", "xl"];
+  const banded = (list) => {
+    const by = BANDS.map(([b, t, d]) => ({ b, t, d, items: list.filter((e) => kindOf(e).band === b).sort((x, y) => b === "fixed" ? SIZE_ORDER.indexOf(kindOf(x).size) - SIZE_ORDER.indexOf(kindOf(y).size) : 0) })).filter((x) => x.items.length);
+    return by.length > 1 ? by : [{ b: "", items: list }];
+  };
+  const cellsOf = (e) => { const k = kindOf(e); return SIZES.map(([sz]) => k.band === "fixed" && sz !== k.size ? `<div class="vx-c vx-c--off" aria-hidden="true"></div>` : `<div class="vx-c" data-fh-size="${sz}">${inert(suffix(oneSize(e.markup), `${sz}-${e.id.replace(/\./g, "-")}`))}</div>`).join(""); };
   const row = (e, k) => `<button type="button" class="vx-k${k ? "" : " vx-k--on"}" data-fam-pick="${e.id}" aria-pressed="${!k}"><code>${e.id}</code><b>${esc(e.name)}</b></button>`
-    + (isToken ? `<div class="vx-wide">${inert(suffix(e.markup, `w-${e.id.replace(/\./g, "-")}`))}</div>` : SIZES.map(([s]) => `<div class="vx-c" data-fh-size="${s}">${inert(suffix(oneSize(e.markup), `${s}-${e.id.replace(/\./g, "-")}`))}</div>`).join(""));
+    + (isToken ? `<div class="vx-wide">${inert(suffix(e.markup, `w-${e.id.replace(/\./g, "-")}`))}</div>` : cellsOf(e));
   let n = 0;
   const vgroups = (groups.length ? groups : [{ id: f.id, name, items: entries }]).map((g) => `<div class="vx-g" id="vx-${g.id}"><div class="vx-gh">${pages.includes(g) || ownPage.has(g.id) ? `<a class="sx-mono lv-strong vx-ga" href="${ownPage.get(g.id) ?? idPath(l, lf, g)}">${g.id} · ${esc(g.name)}${icon("arrow-up-right")}</a>` : `<span class="sx-mono lv-strong">${g.id} · ${esc(g.name)}</span>`}<span class="sx-mono">${g.items.length} variant${g.items.length > 1 ? "s" : ""}</span></div>
-<div class="vx-grid${isToken ? " vx-grid--token" : ""}"><div class="vx-h sx-mono">Variant</div>${isToken ? `<div class="vx-h sx-mono">The set, live</div>` : SIZES.map(([, t]) => `<div class="vx-h sx-mono">${t}</div>`).join("")}${g.items.map((e) => row(e, n++)).join("")}</div></div>`).join("\n");
+<div class="vx-grid${isToken ? " vx-grid--token" : ""}"><div class="vx-h sx-mono">Variant</div>${isToken ? `<div class="vx-h sx-mono">The set, live</div>` : SIZES.map(([, t]) => `<div class="vx-h sx-mono">${t}</div>`).join("")}${banded(g.items).map((bd) => (bd.b ? `<div class="vx-band"><span class="sx-mono">${bd.t} · ${bd.items.length}</span><span>${bd.d}</span></div>` : "") + bd.items.map((e) => row(e, n++)).join("")).join("")}</div></div>`).join("\n");
   // ID pages (scope): each variant as a card, large, with its sizes and what makes it that variant.
-  const cards = `<div class="vc-grid">${items.map((e, k) => `<article class="vc"><div class="vc-stage" data-fh-size="lg">${inert(suffix(oneSize(e.markup), `c-${e.id.replace(/\./g, "-")}`))}</div>
+  const cards = `<div class="vc-grid">${items.map((e, k) => `<article class="vc"><div class="vc-stage" data-fh-size="md">${inert(suffix(oneSize(e.markup), `c-${e.id.replace(/\./g, "-")}`))}</div>
 <div class="vc-sizes">${SIZES.map(([sz, t]) => `<div class="vc-size"><div data-fh-size="${sz}">${inert(suffix(oneSize(e.markup), `${sz}c-${e.id.replace(/\./g, "-")}`))}</div><span class="sx-mono">${t.split(" ")[0]}</span></div>`).join("")}</div>
 <div class="vc-foot"><button type="button" class="vc-k${k ? "" : " vx-k--on"}" data-fam-pick="${e.id}" aria-pressed="${!k}"><code>${e.id}</code><b>${esc(e.name)}</b></button>
 <div class="vc-made">${madeOf(e.markup).length ? madeOf(e.markup).map((x) => `<code>${esc(x)}</code>`).join("") : root ? `<code>.${root}</code><span>the default</span>` : ""}</div></div></article>`).join("")}</div>`;
