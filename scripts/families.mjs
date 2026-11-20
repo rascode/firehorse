@@ -6,6 +6,7 @@
 // so the Index never reads them as a source.
 import { isPublic, shownStatus, tierOf } from "./release.mjs";
 import { readIndex, entriesOf, tokensOf, familyValues, agentEntry, oneSize, renderedCopy, codeHtml, explodedView, highlight, askLine, EXPLODED_LAYERS } from "./specimen.mjs";
+import { LAYOUT } from "./fh-tag.mjs";
 import { levels, esc, icon, cube, header, footer, work, familyPath, hasFamilyPage } from "./levels.mjs";
 
 const SIZES = [["xs", "XS"], ["sm", "S"], ["md", "M · default"], ["lg", "L"], ["xl", "XL"]];
@@ -66,7 +67,7 @@ function familyMain(index, l, lf, i, scope) {
   const { files, tokens } = tokensOf(f.classes);
   const values = familyValues(files, f.id.split("-")[0]);
   const notes = agentEntry(f.id) || agentEntry(f.id.split("-")[0]);
-  const root = (f.classes ?? []).find((c) => /^fh-/.test(c) && !/^fh-icon/.test(c));
+  const root = (f.classes ?? []).find((c) => /^fh-/.test(c) && !/^fh-icon/.test(c) && !LAYOUT.has(c));
   const status = shownStatus(lf.id), tier = tierOf(lf.id);
   const asLink = (x) => x && { id: x.id, name: x.name, blurb: x.blurb ?? "", path: familyPath(l, x) };
   const asGroup = (g) => g && { id: g.id, name: g.name, blurb: `${entriesOf({ ...whole, groups: [g] }).flatMap((x) => x.items).length} variants of the ${lf.name}`, path: idPath(l, lf, g) };
@@ -82,19 +83,32 @@ function familyMain(index, l, lf, i, scope) {
   const top = `<div class="sx-ttl-top"><span class="sx-crumb"><i class="sx-dot" aria-hidden="true"></i><a href="/">Firehorse</a>${icon("chevron-right")}<a href="/${l.key}/">${l.name}</a>${icon("chevron-right")}${scope ? `<a href="${familyPath(l, lf)}">${lf.name}</a>${icon("chevron-right")}<b>${f.id}</b>` : `<b>${name}</b>`}</span>
 <nav class="sx-pn" aria-label="Previous and next ${scope ? "group" : KIND[l.key].toLowerCase()}">${prev ? `<a href="${prev.path}" rel="prev">${icon("arrow-left")}${prev.name}</a>` : ""}${next ? `<a href="${next.path}" rel="next">${next.name}${icon("arrow-right")}</a>` : ""}</nav></div>`;
 
+  // The hero's right side: the picked variant, large, with pointers to what makes it (Rascode, 2026-11-20).
+  const own = new Set(values.map((v) => v.name));
+  const topTokens = [...tokens].sort((a, b) => (own.has(b) - own.has(a)) || (/-(color|tone|fill)-/.test(b) - /-(color|tone|fill)-/.test(a))).slice(0, 2);
+  const madeOf = (m) => {
+    const cls = [...String(m).matchAll(/\sclass="([^"]*)"/g)].flatMap((x) => x[1].split(/\s+/));
+    const mods = [...new Set(cls.filter((c) => root && c.startsWith(root + "--")))].map((c) => "." + c);
+    const attrs = [...new Set([...String(m).matchAll(/\s(data-tone="[^"]*"|disabled|aria-busy="true"|aria-pressed="true"|aria-expanded="true")/g)].map((x) => x[1]))];
+    return [...mods, ...attrs];
+  };
+  const pointer = (side, n, label, body, row) => `<div class="fam-pt fam-pt--${side} fam-pt--row${row}"><span class="fam-pt__n">${n}</span><div><b>${label}</b><span>${body}</span></div></div>`;
+  const feature = isToken ? "" : `<div class="fam-feature sx-bp" aria-label="${esc(name)}, rendered">${entries.map((e, k) => `<figure class="fam-fig"${forAttr(e, k)}>
+${pointer("l", "05", "Tokens", `${tokens.length} it reads${topTokens.length ? topTokens.map((t) => `<code class="fam-pt__line">${esc(t)}</code>`).join("") : ""}`, 1)}
+${pointer("l", "04", "Classes and attributes", root ? `<code class="fam-pt__line">.${root}</code>${madeOf(e.markup).map((x) => `<code class="fam-pt__line">${esc(x)}</code>`).join("")}` : "Markup only", 2)}
+<div class="fam-stage" data-fh-size="xl">${inert(suffix(oneSize(e.markup), `h-${e.id.replace(/\./g, "-")}`))}</div>
+${pointer("r", "03", "Index ID", `<code>data-fh="${e.id}"</code>, so the audit can trace it`, 1)}
+${pointer("r", "02", "Size", "<code>data-fh-size</code>, XS to XL; shown at XL, M by default", 2)}
+<figcaption class="sx-mono">${e.id} · ${esc(e.name)} · XL</figcaption></figure>`).join("")}</div>`;
+  const facts = [["Index ID", `<code>${f.id}</code>`], ...(scope ? [["Family", `<a href="${familyPath(l, lf)}">${lf.name} · ${lf.id}</a>`]] : []),
+    ["Variants", items.length ? `${items.length}${scope ? "" : ` in ${groups.length} group${groups.length > 1 ? "s" : ""}`}` : "One"], ["Sizes", "XS · S · M · L · XL"], ["Default size", "M"],
+    ["Level", `${l.n} · ${l.name}`], isToken ? ["Tokens", setTokens.length] : ["Knobs", values.length || "None"]];
   const ttl = `<section class="sx-ttl" aria-labelledby="fam-title"><div>
 <h1 class="sx-display sx-display--fam" id="fam-title">${name}<span>.</span></h1>
 <div class="sx-badges" data-fh-size="md"><span class="fh-badge fh-badge--label">${f.id}</span><span class="fh-badge fh-badge--label">${scope ? `${kind} · ${lf.name}` : kind}</span><span class="fh-badge fh-badge--label">${esc(plain(lf.meta).split(" · ")[0])}</span><span class="fh-badge fh-badge--label" data-tone="${tier === "pro" ? "fuchsia" : "sky"}">${tier === "pro" ? "Pro" : "Free"}</span>${status === "live" ? `<span class="fh-badge fh-badge--label" data-tone="lime">Live</span>` : `<span class="fh-badge fh-badge--label">${status === "hold" ? "On hold" : "Draft"}</span>`}</div>
 <p class="sx-lede sx-lede--fam">${esc(f.summary || plain(lf.blurb))}</p></div>
-<aside class="sx-kv" aria-label="${name} at a glance">
-<div class="sx-kv-row"><span>Index ID</span><code>${f.id}</code></div>${scope ? `<div class="sx-kv-row"><span>Family</span><b><a href="${familyPath(l, lf)}">${lf.name} · ${lf.id}</a></b></div>` : ""}
-<div class="sx-kv-row"><span>Variants</span><b>${items.length ? `${items.length} in ${groups.length} group${groups.length > 1 ? "s" : ""}` : "One"}</b></div>
-<div class="sx-kv-row"><span>Sizes</span><b>XS · S · M · L · XL</b></div>
-<div class="sx-kv-row"><span>Default size</span><b>M</b></div>
-<div class="sx-kv-row"><span>Level</span><b>${l.n} · ${l.name}</b></div>
-${isToken ? `<div class="sx-kv-row"><span>Tokens</span><b>${setTokens.length}</b></div>` : `<div class="sx-kv-row"><span>Knobs</span><b>${values.length || "None, reads the tokens"}</b></div>`}
-<div class="sx-kv-acts" data-fh-size="sm"><button class="fh-button fh-button--etched" type="button" data-fam-copy>${icon("copy")}Copy markup</button><a class="fh-button fh-button--etched fh-button--pill" href="/agents/">Send to an agent</a></div>
-</aside></section>`;
+${feature}</section>
+<div class="fam-facts" data-fh-size="sm">${facts.map(([k, v]) => `<div class="fam-fact"><span class="sx-mono">${k}</span><b>${v}</b></div>`).join("")}<div class="fam-fact fam-fact--acts"><button class="fh-button fh-button--etched" type="button" data-fam-copy>${icon("copy")}Copy markup</button><a class="fh-button fh-button--etched fh-button--pill" href="/agents/">Send to an agent</a></div></div>`;
 
   const exploded = EXPLODED_LAYERS.has(f.layer) ? explodedView(f, entries, items, tokens, values) : "";
 
@@ -103,9 +117,14 @@ ${isToken ? `<div class="sx-kv-row"><span>Tokens</span><b>${setTokens.length}</b
   let n = 0;
   const vgroups = (groups.length ? groups : [{ id: f.id, name, items: entries }]).map((g) => `<div class="vx-g" id="vx-${g.id}"><div class="vx-gh">${pages.includes(g) || ownPage.has(g.id) ? `<a class="sx-mono lv-strong vx-ga" href="${ownPage.get(g.id) ?? idPath(l, lf, g)}">${g.id} · ${esc(g.name)}${icon("arrow-up-right")}</a>` : `<span class="sx-mono lv-strong">${g.id} · ${esc(g.name)}</span>`}<span class="sx-mono">${g.items.length} variant${g.items.length > 1 ? "s" : ""}</span></div>
 <div class="vx-grid${isToken ? " vx-grid--token" : ""}"><div class="vx-h sx-mono">Variant</div>${isToken ? `<div class="vx-h sx-mono">The set, live</div>` : SIZES.map(([, t]) => `<div class="vx-h sx-mono">${t}</div>`).join("")}${g.items.map((e) => row(e, n++)).join("")}</div></div>`).join("\n");
-  const variants = `<section class="sx-sec" aria-labelledby="fam-variants"><div class="sx-sec-h"><div><span class="sx-mono">Variants</span><h2 class="sx-h3" id="fam-variants">${items.length ? `${items.length} variant${items.length > 1 ? "s" : ""}${scope ? "" : `, ${groups.length} group${groups.length > 1 ? "s" : ""}`}` : "One variant"}</h2><p class="sx-p">${isToken ? "Each variant shows the whole set, live in this theme." : "Every variant on the size scale, XS to XL."} Pick one to load it into the exploded view and the markup.</p></div>
+  // ID pages (scope): each variant as a card, large, with its sizes and what makes it that variant.
+  const cards = `<div class="vc-grid">${items.map((e, k) => `<article class="vc"><div class="vc-stage" data-fh-size="lg">${inert(suffix(oneSize(e.markup), `c-${e.id.replace(/\./g, "-")}`))}</div>
+<div class="vc-sizes">${SIZES.map(([sz, t]) => `<div class="vc-size"><div data-fh-size="${sz}">${inert(suffix(oneSize(e.markup), `${sz}c-${e.id.replace(/\./g, "-")}`))}</div><span class="sx-mono">${t.split(" ")[0]}</span></div>`).join("")}</div>
+<div class="vc-foot"><button type="button" class="vc-k${k ? "" : " vx-k--on"}" data-fam-pick="${e.id}" aria-pressed="${!k}"><code>${e.id}</code><b>${esc(e.name)}</b></button>
+<div class="vc-made">${madeOf(e.markup).length ? madeOf(e.markup).map((x) => `<code>${esc(x)}</code>`).join("") : root ? `<code>.${root}</code><span>the default</span>` : ""}</div></div></article>`).join("")}</div>`;
+  const variants = `<section class="sx-sec" aria-labelledby="fam-variants"><div class="sx-sec-h"><div><span class="sx-mono">Variants</span><h2 class="sx-h3" id="fam-variants">${items.length ? `${items.length} variant${items.length > 1 ? "s" : ""}${scope ? "" : `, ${groups.length} group${groups.length > 1 ? "s" : ""}`}` : "One variant"}</h2><p class="sx-p">${isToken ? "Each variant shows the whole set, live in this theme." : "Every variant on the size scale, XS to XL."} Pick one to load it into the hero, the exploded view and the markup.</p></div>
 ${groups.length > 1 ? `<nav class="fh-segment" aria-label="Jump to a group" data-fh-size="sm">${groups.map((g) => `<a href="#vx-${g.id}">${esc(g.name)} <b>${g.items.length}</b></a>`).join("")}</nav>` : ""}</div>
-<div class="vx">${vgroups}</div></section>`;
+${scope && !isToken ? cards : `<div class="vx">${vgroups}</div>`}</section>`;
 
   // Notes: the agent entry's prose paragraphs (no code, no markup), less the summary the lede already shows.
   const lead = plain(f.summary).slice(0, 40);
