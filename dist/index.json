@@ -1795,7 +1795,8 @@
         "fh-masthead__index",
         "fh-masthead__title",
         "fh-masthead__foot",
-        "fh-masthead__meta",
+        "fh-meta-line",
+        "fh-meta-line--caps",
         "fh-masthead__tools",
         "fh-segment",
         "fh-segment--mode",
@@ -1884,7 +1885,7 @@
         "fh-crumb__meta",
         "fh-crumbs__sheet"
       ],
-      "markup": "<header class=\"fh-masthead fh-masthead--bar\" data-tone=\"amber\" data-fh=\"MST-1.1\">\n  <span class=\"fh-avatar fh-avatar--circle fh-masthead__mark\" role=\"img\" aria-label=\"Acme Supply\" data-fh=\"AVT\" data-fh-slot=\"mark\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 19 12 5l7 14\"></path><path d=\"M8.5 13h7\"></path><circle cx=\"12\" cy=\"5\" r=\"1.3\" fill=\"currentColor\"></circle></svg></span>\n  <p class=\"fh-masthead__caption\"><span class=\"fh-masthead__index\">07</span><span class=\"fh-masthead__title\" data-fh-slot=\"title\">Business</span></p>\n  <div class=\"fh-masthead__foot\">\n    <p class=\"fh-masthead__meta\" data-fh-slot=\"meta\">7 businesses</p>\n    <div class=\"fh-masthead__tools\">\n      <fieldset class=\"fh-segment fh-segment--mode\" data-fh-size=\"sm\" data-fh=\"TBL-4.1\" data-fh-slot=\"body\"><legend class=\"fh-sr-only\">Row spacing</legend><label><input type=\"radio\" name=\"mst-rows\" value=\"sm\" data-fh-rows-select> S</label><label><input type=\"radio\" name=\"mst-rows\" value=\"md\" data-fh-rows-select checked> M</label><label><input type=\"radio\" name=\"mst-rows\" value=\"lg\" data-fh-rows-select> L</label><label><input type=\"radio\" name=\"mst-rows\" value=\"xl\" data-fh-rows-select> XL</label></fieldset>\n    </div>\n  </div>\n</header>",
+      "markup": "<header class=\"fh-masthead fh-masthead--bar\" data-tone=\"amber\" data-fh=\"MST-1.1\">\n  <span class=\"fh-avatar fh-avatar--circle fh-masthead__mark\" role=\"img\" aria-label=\"Acme Supply\" data-fh=\"AVT\" data-fh-slot=\"mark\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 19 12 5l7 14\"></path><path d=\"M8.5 13h7\"></path><circle cx=\"12\" cy=\"5\" r=\"1.3\" fill=\"currentColor\"></circle></svg></span>\n  <p class=\"fh-masthead__caption\"><span class=\"fh-masthead__index\">07</span><span class=\"fh-masthead__title\" data-fh-slot=\"title\">Business</span></p>\n  <div class=\"fh-masthead__foot\">\n    <p class=\"fh-meta-line fh-meta-line--caps\" data-fh=\"MLN-1.2\" data-fh-slot=\"meta\"><span>7 businesses</span></p>\n    <div class=\"fh-masthead__tools\">\n      <fieldset class=\"fh-segment fh-segment--mode\" data-fh-size=\"sm\" data-fh=\"TBL-4.1\" data-fh-slot=\"body\"><legend class=\"fh-sr-only\">Row spacing</legend><label><input type=\"radio\" name=\"mst-rows\" value=\"sm\" data-fh-rows-select> S</label><label><input type=\"radio\" name=\"mst-rows\" value=\"md\" data-fh-rows-select checked> M</label><label><input type=\"radio\" name=\"mst-rows\" value=\"lg\" data-fh-rows-select> L</label><label><input type=\"radio\" name=\"mst-rows\" value=\"xl\" data-fh-rows-select> XL</label></fieldset>\n    </div>\n  </div>\n</header>",
       "groups": [
         {
           "id": "MST-1",
@@ -1895,7 +1896,7 @@
             "MST-1.2",
             "MST-1.3"
           ],
-          "markup": "<header class=\"fh-masthead fh-masthead--bar\" data-tone=\"amber\" data-fh=\"MST-1.1\">\n  <span class=\"fh-avatar fh-avatar--circle fh-masthead__mark\" role=\"img\" aria-label=\"Acme Supply\" data-fh=\"AVT\" data-fh-slot=\"mark\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 19 12 5l7 14\"></path><path d=\"M8.5 13h7\"></path><circle cx=\"12\" cy=\"5\" r=\"1.3\" fill=\"currentColor\"></circle></svg></span>\n  <p class=\"fh-masthead__caption\"><span class=\"fh-masthead__index\">07</span><span class=\"fh-masthead__title\" data-fh-slot=\"title\">Business</span></p>\n  <div class=\"fh-masthead__foot\">\n    <p class=\"fh-masthead__meta\" data-fh-slot=\"meta\">7 businesses</p>\n    <div class=\"fh-masthead__tools\">\n      <fieldset class=\"fh-segment fh-segment--mode\" data-fh-size=\"sm\" data-fh=\"TBL-4.1\" data-fh-slot=\"body\"><legend class=\"fh-sr-only\">Row spacing</legend><label><input type=\"radio\" name=\"mst-rows\" value=\"sm\" data-fh-rows-select> S</label><label><input type=\"radio\" name=\"mst-rows\" value=\"md\" data-fh-rows-select checked> M</label><label><input type=\"radio\" name=\"mst-rows\" value=\"lg\" data-fh-rows-select> L</label><label><input type=\"radio\" name=\"mst-rows\" value=\"xl\" data-fh-rows-select> XL</label></fieldset>\n    </div>\n  </div>\n</header>",
+          "markup": "<header class=\"fh-masthead fh-masthead--bar\" data-tone=\"amber\" data-fh=\"MST-1.1\">\n  <span class=\"fh-avatar fh-avatar--circle fh-masthead__mark\" role=\"img\" aria-label=\"Acme Supply\" data-fh=\"AVT\" data-fh-slot=\"mark\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 19 12 5l7 14\"></path><path d=\"M8.5 13h7\"></path><circle cx=\"12\" cy=\"5\" r=\"1.3\" fill=\"currentColor\"></circle></svg></span>\n  <p class=\"fh-masthead__caption\"><span class=\"fh-masthead__index\">07</span><span class=\"fh-masthead__title\" data-fh-slot=\"title\">Business</span></p>\n  <div class=\"fh-masthead__foot\">\n    <p class=\"fh-meta-line fh-meta-line--caps\" data-fh=\"MLN-1.2\" data-fh-slot=\"meta\"><span>7 businesses</span></p>\n    <div class=\"fh-masthead__tools\">\n      <fieldset class=\"fh-segment fh-segment--mode\" data-fh-size=\"sm\" data-fh=\"TBL-4.1\" data-fh-slot=\"body\"><legend class=\"fh-sr-only\">Row spacing</legend><label><input type=\"radio\" name=\"mst-rows\" value=\"sm\" data-fh-rows-select> S</label><label><input type=\"radio\" name=\"mst-rows\" value=\"md\" data-fh-rows-select checked> M</label><label><input type=\"radio\" name=\"mst-rows\" value=\"lg\" data-fh-rows-select> L</label><label><input type=\"radio\" name=\"mst-rows\" value=\"xl\" data-fh-rows-select> XL</label></fieldset>\n    </div>\n  </div>\n</header>",
           "markupFrom": "variant"
         },
         {
@@ -1962,14 +1963,15 @@
             "fh-masthead__index",
             "fh-masthead__title",
             "fh-masthead__foot",
-            "fh-masthead__meta",
+            "fh-meta-line",
+            "fh-meta-line--caps",
             "fh-masthead__tools",
             "fh-segment",
             "fh-segment--mode",
             "fh-sr-only"
           ],
           "config": {},
-          "markup": "<header class=\"fh-masthead fh-masthead--bar\" data-tone=\"amber\" data-fh=\"MST-1.1\">\n  <span class=\"fh-avatar fh-avatar--circle fh-masthead__mark\" role=\"img\" aria-label=\"Acme Supply\" data-fh=\"AVT\" data-fh-slot=\"mark\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 19 12 5l7 14\"></path><path d=\"M8.5 13h7\"></path><circle cx=\"12\" cy=\"5\" r=\"1.3\" fill=\"currentColor\"></circle></svg></span>\n  <p class=\"fh-masthead__caption\"><span class=\"fh-masthead__index\">07</span><span class=\"fh-masthead__title\" data-fh-slot=\"title\">Business</span></p>\n  <div class=\"fh-masthead__foot\">\n    <p class=\"fh-masthead__meta\" data-fh-slot=\"meta\">7 businesses</p>\n    <div class=\"fh-masthead__tools\">\n      <fieldset class=\"fh-segment fh-segment--mode\" data-fh-size=\"sm\" data-fh=\"TBL-4.1\" data-fh-slot=\"body\"><legend class=\"fh-sr-only\">Row spacing</legend><label><input type=\"radio\" name=\"mst-rows\" value=\"sm\" data-fh-rows-select> S</label><label><input type=\"radio\" name=\"mst-rows\" value=\"md\" data-fh-rows-select checked> M</label><label><input type=\"radio\" name=\"mst-rows\" value=\"lg\" data-fh-rows-select> L</label><label><input type=\"radio\" name=\"mst-rows\" value=\"xl\" data-fh-rows-select> XL</label></fieldset>\n    </div>\n  </div>\n</header>",
+          "markup": "<header class=\"fh-masthead fh-masthead--bar\" data-tone=\"amber\" data-fh=\"MST-1.1\">\n  <span class=\"fh-avatar fh-avatar--circle fh-masthead__mark\" role=\"img\" aria-label=\"Acme Supply\" data-fh=\"AVT\" data-fh-slot=\"mark\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 19 12 5l7 14\"></path><path d=\"M8.5 13h7\"></path><circle cx=\"12\" cy=\"5\" r=\"1.3\" fill=\"currentColor\"></circle></svg></span>\n  <p class=\"fh-masthead__caption\"><span class=\"fh-masthead__index\">07</span><span class=\"fh-masthead__title\" data-fh-slot=\"title\">Business</span></p>\n  <div class=\"fh-masthead__foot\">\n    <p class=\"fh-meta-line fh-meta-line--caps\" data-fh=\"MLN-1.2\" data-fh-slot=\"meta\"><span>7 businesses</span></p>\n    <div class=\"fh-masthead__tools\">\n      <fieldset class=\"fh-segment fh-segment--mode\" data-fh-size=\"sm\" data-fh=\"TBL-4.1\" data-fh-slot=\"body\"><legend class=\"fh-sr-only\">Row spacing</legend><label><input type=\"radio\" name=\"mst-rows\" value=\"sm\" data-fh-rows-select> S</label><label><input type=\"radio\" name=\"mst-rows\" value=\"md\" data-fh-rows-select checked> M</label><label><input type=\"radio\" name=\"mst-rows\" value=\"lg\" data-fh-rows-select> L</label><label><input type=\"radio\" name=\"mst-rows\" value=\"xl\" data-fh-rows-select> XL</label></fieldset>\n    </div>\n  </div>\n</header>",
           "tier": "free"
         },
         {
@@ -1982,13 +1984,14 @@
             "fh-masthead__index",
             "fh-masthead__title",
             "fh-masthead__foot",
-            "fh-masthead__meta",
+            "fh-meta-line",
+            "fh-meta-line--caps",
             "fh-masthead__tools",
             "fh-chip",
             "fh-button"
           ],
           "config": {},
-          "markup": "<header class=\"fh-masthead\" data-tone=\"amber\" data-fh=\"MST-1.2\">\n  <p class=\"fh-masthead__caption\"><span class=\"fh-masthead__index\">07</span><span class=\"fh-masthead__title\" data-fh-slot=\"title\">Business</span></p>\n  <div class=\"fh-masthead__foot\">\n    <p class=\"fh-masthead__meta\" data-fh-slot=\"meta\">7 businesses · 5 owned · 2 client</p>\n    <div class=\"fh-masthead__tools\"><span class=\"fh-chip\" data-tone=\"lime\" data-fh=\"CHP\" data-fh-slot=\"chips\">All synced</span><a class=\"fh-button\" href=\"#l-masthead\" data-fh=\"BTN\" data-fh-slot=\"actions\">New business</a></div>\n  </div>\n</header>",
+          "markup": "<header class=\"fh-masthead\" data-tone=\"amber\" data-fh=\"MST-1.2\">\n  <p class=\"fh-masthead__caption\"><span class=\"fh-masthead__index\">07</span><span class=\"fh-masthead__title\" data-fh-slot=\"title\">Business</span></p>\n  <div class=\"fh-masthead__foot\">\n    <p class=\"fh-meta-line fh-meta-line--caps\" data-fh=\"MLN-1.2\" data-fh-slot=\"meta\"><span>7 businesses</span><span>5 owned</span><span>2 client</span></p>\n    <div class=\"fh-masthead__tools\"><span class=\"fh-chip\" data-tone=\"lime\" data-fh=\"CHP\" data-fh-slot=\"chips\">All synced</span><a class=\"fh-button\" href=\"#l-masthead\" data-fh=\"BTN\" data-fh-slot=\"actions\">New business</a></div>\n  </div>\n</header>",
           "tier": "free"
         },
         {
@@ -2512,7 +2515,8 @@
         "fh-masthead__index",
         "fh-masthead__title",
         "fh-masthead__foot",
-        "fh-masthead__meta",
+        "fh-meta-line",
+        "fh-meta-line--caps",
         "fh-masthead__tools",
         "fh-segment",
         "fh-segment--mode",
@@ -2696,7 +2700,10 @@
           "cardinality": "many",
           "required": false,
           "fieldType": "short_text",
-          "context": "card"
+          "context": "card",
+          "accepts": [
+            "MLN"
+          ]
         },
         {
           "key": "link",
@@ -2778,6 +2785,13 @@
           "source": "specimen"
         },
         {
+          "parent": "MST-1.1",
+          "child": "MLN-1.2",
+          "slot": "meta",
+          "order": 1,
+          "source": "specimen"
+        },
+        {
           "parent": "MST-1.2",
           "child": "BTN",
           "slot": "actions",
@@ -2788,6 +2802,13 @@
           "parent": "MST-1.2",
           "child": "CHP",
           "slot": "chips",
+          "order": 1,
+          "source": "specimen"
+        },
+        {
+          "parent": "MST-1.2",
+          "child": "MLN-1.2",
+          "slot": "meta",
           "order": 1,
           "source": "specimen"
         },
@@ -6378,7 +6399,7 @@
         "fh-heading-group__title",
         "fh-heading-group__subtitle",
         "fh-heading-group__overline",
-        "fh-heading-group__meta",
+        "fh-meta-line",
         "fh-cluster",
         "fh-head",
         "fh-head__text",
@@ -6391,7 +6412,6 @@
         "fh-icon-tile",
         "fh-icon",
         "fh-head__eyebrow",
-        "fh-head__meta",
         "fh-head--ruled",
         "fh-head--toggle",
         "fh-badge--label"
@@ -6422,7 +6442,7 @@
             "HGR-2.4",
             "HGR-2.5"
           ],
-          "markup": "<dl class=\"fh-dl site-rows\">\n  <div><dt>Head</dt><dd><div class=\"fh-cluster\" style=\"flex-wrap: nowrap; align-items: flex-start\"><div data-fh-size=\"xs\" style=\"flex: 1 1 0; min-inline-size: 0\"><header class=\"fh-head\" data-fh=\"HGR-2.1\"><div class=\"fh-head__text\"><h3 class=\"fh-head__title\" data-fh-slot=\"title\">Deals<span class=\"fh-badge fh-badge--count\" data-fh=\"BDG\" data-fh-slot=\"count\">24</span></h3></div><div class=\"fh-head__end\"><button class=\"fh-button fh-button--ghost\" type=\"button\" data-fh=\"BTN\" data-fh-slot=\"end\">Add</button></div></header></div><div data-fh-size=\"sm\" style=\"flex: 1 1 0; min-inline-size: 0\"><header class=\"fh-head\" data-fh=\"HGR-2.1\"><div class=\"fh-head__text\"><h3 class=\"fh-head__title\" data-fh-slot=\"title\">Deals<span class=\"fh-badge fh-badge--count\" data-fh=\"BDG\" data-fh-slot=\"count\">24</span></h3></div><div class=\"fh-head__end\"><button class=\"fh-button fh-button--ghost\" type=\"button\" data-fh=\"BTN\" data-fh-slot=\"end\">Add</button></div></header></div><div data-fh-size=\"md\" style=\"flex: 1 1 0; min-inline-size: 0\"><header class=\"fh-head\" data-fh=\"HGR-2.1\"><div class=\"fh-head__text\"><h3 class=\"fh-head__title\" data-fh-slot=\"title\">Deals<span class=\"fh-badge fh-badge--count\" data-fh=\"BDG\" data-fh-slot=\"count\">24</span></h3></div><div class=\"fh-head__end\"><button class=\"fh-button fh-button--ghost\" type=\"button\" data-fh=\"BTN\" data-fh-slot=\"end\">Add</button></div></header></div><div data-fh-size=\"lg\" style=\"flex: 1 1 0; min-inline-size: 0\"><header class=\"fh-head\" data-fh=\"HGR-2.1\"><div class=\"fh-head__text\"><h3 class=\"fh-head__title\" data-fh-slot=\"title\">Deals<span class=\"fh-badge fh-badge--count\" data-fh=\"BDG\" data-fh-slot=\"count\">24</span></h3></div><div class=\"fh-head__end\"><button class=\"fh-button fh-button--ghost\" type=\"button\" data-fh=\"BTN\" data-fh-slot=\"end\">Add</button></div></header></div><div data-fh-size=\"xl\" style=\"flex: 1 1 0; min-inline-size: 0\"><header class=\"fh-head\" data-fh=\"HGR-2.1\"><div class=\"fh-head__text\"><h3 class=\"fh-head__title\" data-fh-slot=\"title\">Deals<span class=\"fh-badge fh-badge--count\" data-fh=\"BDG\" data-fh-slot=\"count\">24</span></h3></div><div class=\"fh-head__end\"><button class=\"fh-button fh-button--ghost\" type=\"button\" data-fh=\"BTN\" data-fh-slot=\"end\">Add</button></div></header></div></div></dd></div>\n  <div><dt>Marked</dt><dd><div class=\"fh-cluster\" style=\"flex-wrap: nowrap; align-items: flex-start\"><div data-fh-size=\"xs\" style=\"flex: 1 1 0; min-inline-size: 0\"><header class=\"fh-head\" data-fh=\"HGR-2.2\"><span class=\"fh-icon-tile\" data-tone=\"sky\" data-fh=\"CUB\" data-fh-slot=\"mark\"><i class=\"fh-icon fh-icon--table-2\" aria-hidden=\"true\"></i></span><div class=\"fh-head__text\"><h3 class=\"fh-head__title\" data-fh-slot=\"title\">Deals<span class=\"fh-badge fh-badge--count\" data-fh=\"BDG\" data-fh-slot=\"count\">24</span></h3></div></header></div><div data-fh-size=\"sm\" style=\"flex: 1 1 0; min-inline-size: 0\"><header class=\"fh-head\" data-fh=\"HGR-2.2\"><span class=\"fh-icon-tile\" data-tone=\"sky\" data-fh=\"CUB\" data-fh-slot=\"mark\"><i class=\"fh-icon fh-icon--table-2\" aria-hidden=\"true\"></i></span><div class=\"fh-head__text\"><h3 class=\"fh-head__title\" data-fh-slot=\"title\">Deals<span class=\"fh-badge fh-badge--count\" data-fh=\"BDG\" data-fh-slot=\"count\">24</span></h3></div></header></div><div data-fh-size=\"md\" style=\"flex: 1 1 0; min-inline-size: 0\"><header class=\"fh-head\" data-fh=\"HGR-2.2\"><span class=\"fh-icon-tile\" data-tone=\"sky\" data-fh=\"CUB\" data-fh-slot=\"mark\"><i class=\"fh-icon fh-icon--table-2\" aria-hidden=\"true\"></i></span><div class=\"fh-head__text\"><h3 class=\"fh-head__title\" data-fh-slot=\"title\">Deals<span class=\"fh-badge fh-badge--count\" data-fh=\"BDG\" data-fh-slot=\"count\">24</span></h3></div></header></div><div data-fh-size=\"lg\" style=\"flex: 1 1 0; min-inline-size: 0\"><header class=\"fh-head\" data-fh=\"HGR-2.2\"><span class=\"fh-icon-tile\" data-tone=\"sky\" data-fh=\"CUB\" data-fh-slot=\"mark\"><i class=\"fh-icon fh-icon--table-2\" aria-hidden=\"true\"></i></span><div class=\"fh-head__text\"><h3 class=\"fh-head__title\" data-fh-slot=\"title\">Deals<span class=\"fh-badge fh-badge--count\" data-fh=\"BDG\" data-fh-slot=\"count\">24</span></h3></div></header></div><div data-fh-size=\"xl\" style=\"flex: 1 1 0; min-inline-size: 0\"><header class=\"fh-head\" data-fh=\"HGR-2.2\"><span class=\"fh-icon-tile\" data-tone=\"sky\" data-fh=\"CUB\" data-fh-slot=\"mark\"><i class=\"fh-icon fh-icon--table-2\" aria-hidden=\"true\"></i></span><div class=\"fh-head__text\"><h3 class=\"fh-head__title\" data-fh-slot=\"title\">Deals<span class=\"fh-badge fh-badge--count\" data-fh=\"BDG\" data-fh-slot=\"count\">24</span></h3></div></header></div></div></dd></div>\n  <div><dt>Full</dt><dd><div class=\"fh-cluster\" style=\"flex-wrap: nowrap; align-items: flex-start\"><div data-fh-size=\"xs\" style=\"flex: 1 1 0; min-inline-size: 0\"><header class=\"fh-head\" data-fh=\"HGR-2.3\"><span class=\"fh-icon-tile\" data-tone=\"sky\" data-fh=\"CUB\" data-fh-slot=\"mark\"><i class=\"fh-icon fh-icon--table-2\" aria-hidden=\"true\"></i></span><div class=\"fh-head__text\"><p class=\"fh-head__eyebrow\">Pipeline</p><h3 class=\"fh-head__title\" data-fh-slot=\"title\">Deals<span class=\"fh-badge fh-badge--count\" data-fh=\"BDG\" data-fh-slot=\"count\">24</span></h3><p class=\"fh-head__meta\" data-fh-slot=\"meta\">Updated 2 minutes ago</p></div><div class=\"fh-head__end\"><button class=\"fh-button fh-button--ghost\" type=\"button\" data-fh=\"BTN\" data-fh-slot=\"end\">Add</button></div></header></div><div data-fh-size=\"sm\" style=\"flex: 1 1 0; min-inline-size: 0\"><header class=\"fh-head\" data-fh=\"HGR-2.3\"><span class=\"fh-icon-tile\" data-tone=\"sky\" data-fh=\"CUB\" data-fh-slot=\"mark\"><i class=\"fh-icon fh-icon--table-2\" aria-hidden=\"true\"></i></span><div class=\"fh-head__text\"><p class=\"fh-head__eyebrow\">Pipeline</p><h3 class=\"fh-head__title\" data-fh-slot=\"title\">Deals<span class=\"fh-badge fh-badge--count\" data-fh=\"BDG\" data-fh-slot=\"count\">24</span></h3><p class=\"fh-head__meta\" data-fh-slot=\"meta\">Updated 2 minutes ago</p></div><div class=\"fh-head__end\"><button class=\"fh-button fh-button--ghost\" type=\"button\" data-fh=\"BTN\" data-fh-slot=\"end\">Add</button></div></header></div><div data-fh-size=\"md\" style=\"flex: 1 1 0; min-inline-size: 0\"><header class=\"fh-head\" data-fh=\"HGR-2.3\"><span class=\"fh-icon-tile\" data-tone=\"sky\" data-fh=\"CUB\" data-fh-slot=\"mark\"><i class=\"fh-icon fh-icon--table-2\" aria-hidden=\"true\"></i></span><div class=\"fh-head__text\"><p class=\"fh-head__eyebrow\">Pipeline</p><h3 class=\"fh-head__title\" data-fh-slot=\"title\">Deals<span class=\"fh-badge fh-badge--count\" data-fh=\"BDG\" data-fh-slot=\"count\">24</span></h3><p class=\"fh-head__meta\" data-fh-slot=\"meta\">Updated 2 minutes ago</p></div><div class=\"fh-head__end\"><button class=\"fh-button fh-button--ghost\" type=\"button\" data-fh=\"BTN\" data-fh-slot=\"end\">Add</button></div></header></div><div data-fh-size=\"lg\" style=\"flex: 1 1 0; min-inline-size: 0\"><header class=\"fh-head\" data-fh=\"HGR-2.3\"><span class=\"fh-icon-tile\" data-tone=\"sky\" data-fh=\"CUB\" data-fh-slot=\"mark\"><i class=\"fh-icon fh-icon--table-2\" aria-hidden=\"true\"></i></span><div class=\"fh-head__text\"><p class=\"fh-head__eyebrow\">Pipeline</p><h3 class=\"fh-head__title\" data-fh-slot=\"title\">Deals<span class=\"fh-badge fh-badge--count\" data-fh=\"BDG\" data-fh-slot=\"count\">24</span></h3><p class=\"fh-head__meta\" data-fh-slot=\"meta\">Updated 2 minutes ago</p></div><div class=\"fh-head__end\"><button class=\"fh-button fh-button--ghost\" type=\"button\" data-fh=\"BTN\" data-fh-slot=\"end\">Add</button></div></header></div><div data-fh-size=\"xl\" style=\"flex: 1 1 0; min-inline-size: 0\"><header class=\"fh-head\" data-fh=\"HGR-2.3\"><span class=\"fh-icon-tile\" data-tone=\"sky\" data-fh=\"CUB\" data-fh-slot=\"mark\"><i class=\"fh-icon fh-icon--table-2\" aria-hidden=\"true\"></i></span><div class=\"fh-head__text\"><p class=\"fh-head__eyebrow\">Pipeline</p><h3 class=\"fh-head__title\" data-fh-slot=\"title\">Deals<span class=\"fh-badge fh-badge--count\" data-fh=\"BDG\" data-fh-slot=\"count\">24</span></h3><p class=\"fh-head__meta\" data-fh-slot=\"meta\">Updated 2 minutes ago</p></div><div class=\"fh-head__end\"><button class=\"fh-button fh-button--ghost\" type=\"button\" data-fh=\"BTN\" data-fh-slot=\"end\">Add</button></div></header></div></div></dd></div>\n  <div><dt>Ruled</dt><dd><div class=\"fh-cluster\" style=\"flex-wrap: nowrap; align-items: flex-start\"><div data-fh-size=\"xs\" style=\"flex: 1 1 0; min-inline-size: 0\"><header class=\"fh-head fh-head--ruled\" data-fh=\"HGR-2.4\"><span class=\"fh-icon-tile\" data-tone=\"sky\" data-fh=\"CUB\" data-fh-slot=\"mark\"><i class=\"fh-icon fh-icon--table-2\" aria-hidden=\"true\"></i></span><div class=\"fh-head__text\"><h3 class=\"fh-head__title\" data-fh-slot=\"title\">Deals<span class=\"fh-badge fh-badge--count\" data-fh=\"BDG\" data-fh-slot=\"count\">24</span></h3></div><div class=\"fh-head__end\"><button class=\"fh-button fh-button--ghost\" type=\"button\" data-fh=\"BTN\" data-fh-slot=\"end\">Fields</button></div></header></div><div data-fh-size=\"sm\" style=\"flex: 1 1 0; min-inline-size: 0\"><header class=\"fh-head fh-head--ruled\" data-fh=\"HGR-2.4\"><span class=\"fh-icon-tile\" data-tone=\"sky\" data-fh=\"CUB\" data-fh-slot=\"mark\"><i class=\"fh-icon fh-icon--table-2\" aria-hidden=\"true\"></i></span><div class=\"fh-head__text\"><h3 class=\"fh-head__title\" data-fh-slot=\"title\">Deals<span class=\"fh-badge fh-badge--count\" data-fh=\"BDG\" data-fh-slot=\"count\">24</span></h3></div><div class=\"fh-head__end\"><button class=\"fh-button fh-button--ghost\" type=\"button\" data-fh=\"BTN\" data-fh-slot=\"end\">Fields</button></div></header></div><div data-fh-size=\"md\" style=\"flex: 1 1 0; min-inline-size: 0\"><header class=\"fh-head fh-head--ruled\" data-fh=\"HGR-2.4\"><span class=\"fh-icon-tile\" data-tone=\"sky\" data-fh=\"CUB\" data-fh-slot=\"mark\"><i class=\"fh-icon fh-icon--table-2\" aria-hidden=\"true\"></i></span><div class=\"fh-head__text\"><h3 class=\"fh-head__title\" data-fh-slot=\"title\">Deals<span class=\"fh-badge fh-badge--count\" data-fh=\"BDG\" data-fh-slot=\"count\">24</span></h3></div><div class=\"fh-head__end\"><button class=\"fh-button fh-button--ghost\" type=\"button\" data-fh=\"BTN\" data-fh-slot=\"end\">Fields</button></div></header></div><div data-fh-size=\"lg\" style=\"flex: 1 1 0; min-inline-size: 0\"><header class=\"fh-head fh-head--ruled\" data-fh=\"HGR-2.4\"><span class=\"fh-icon-tile\" data-tone=\"sky\" data-fh=\"CUB\" data-fh-slot=\"mark\"><i class=\"fh-icon fh-icon--table-2\" aria-hidden=\"true\"></i></span><div class=\"fh-head__text\"><h3 class=\"fh-head__title\" data-fh-slot=\"title\">Deals<span class=\"fh-badge fh-badge--count\" data-fh=\"BDG\" data-fh-slot=\"count\">24</span></h3></div><div class=\"fh-head__end\"><button class=\"fh-button fh-button--ghost\" type=\"button\" data-fh=\"BTN\" data-fh-slot=\"end\">Fields</button></div></header></div><div data-fh-size=\"xl\" style=\"flex: 1 1 0; min-inline-size: 0\"><header class=\"fh-head fh-head--ruled\" data-fh=\"HGR-2.4\"><span class=\"fh-icon-tile\" data-tone=\"sky\" data-fh=\"CUB\" data-fh-slot=\"mark\"><i class=\"fh-icon fh-icon--table-2\" aria-hidden=\"true\"></i></span><div class=\"fh-head__text\"><h3 class=\"fh-head__title\" data-fh-slot=\"title\">Deals<span class=\"fh-badge fh-badge--count\" data-fh=\"BDG\" data-fh-slot=\"count\">24</span></h3></div><div class=\"fh-head__end\"><button class=\"fh-button fh-button--ghost\" type=\"button\" data-fh=\"BTN\" data-fh-slot=\"end\">Fields</button></div></header></div></div></dd></div>\n  <div><dt>Toggle</dt><dd><div class=\"fh-cluster\" style=\"flex-wrap: nowrap; align-items: flex-start\"><div data-fh-size=\"xs\" style=\"flex: 1 1 0; min-inline-size: 0\"><details open><summary class=\"fh-head fh-head--toggle\" data-fh=\"HGR-2.5\"><i class=\"fh-icon fh-icon--clock\" aria-hidden=\"true\" data-fh-slot=\"icon\"></i><div class=\"fh-head__text\"><h3 class=\"fh-head__title\" data-fh-slot=\"title\">Timetable</h3></div><span class=\"fh-head__end\"><span class=\"fh-badge fh-badge--label\" data-fh=\"BDG\" data-fh-slot=\"end\">9 steps</span></span></summary></details></div><div data-fh-size=\"sm\" style=\"flex: 1 1 0; min-inline-size: 0\"><details open><summary class=\"fh-head fh-head--toggle\" data-fh=\"HGR-2.5\"><i class=\"fh-icon fh-icon--clock\" aria-hidden=\"true\" data-fh-slot=\"icon\"></i><div class=\"fh-head__text\"><h3 class=\"fh-head__title\" data-fh-slot=\"title\">Timetable</h3></div><span class=\"fh-head__end\"><span class=\"fh-badge fh-badge--label\" data-fh=\"BDG\" data-fh-slot=\"end\">9 steps</span></span></summary></details></div><div data-fh-size=\"md\" style=\"flex: 1 1 0; min-inline-size: 0\"><details open><summary class=\"fh-head fh-head--toggle\" data-fh=\"HGR-2.5\"><i class=\"fh-icon fh-icon--clock\" aria-hidden=\"true\" data-fh-slot=\"icon\"></i><div class=\"fh-head__text\"><h3 class=\"fh-head__title\" data-fh-slot=\"title\">Timetable</h3></div><span class=\"fh-head__end\"><span class=\"fh-badge fh-badge--label\" data-fh=\"BDG\" data-fh-slot=\"end\">9 steps</span></span></summary></details></div><div data-fh-size=\"lg\" style=\"flex: 1 1 0; min-inline-size: 0\"><details open><summary class=\"fh-head fh-head--toggle\" data-fh=\"HGR-2.5\"><i class=\"fh-icon fh-icon--clock\" aria-hidden=\"true\" data-fh-slot=\"icon\"></i><div class=\"fh-head__text\"><h3 class=\"fh-head__title\" data-fh-slot=\"title\">Timetable</h3></div><span class=\"fh-head__end\"><span class=\"fh-badge fh-badge--label\" data-fh=\"BDG\" data-fh-slot=\"end\">9 steps</span></span></summary></details></div><div data-fh-size=\"xl\" style=\"flex: 1 1 0; min-inline-size: 0\"><details open><summary class=\"fh-head fh-head--toggle\" data-fh=\"HGR-2.5\"><i class=\"fh-icon fh-icon--clock\" aria-hidden=\"true\" data-fh-slot=\"icon\"></i><div class=\"fh-head__text\"><h3 class=\"fh-head__title\" data-fh-slot=\"title\">Timetable</h3></div><span class=\"fh-head__end\"><span class=\"fh-badge fh-badge--label\" data-fh=\"BDG\" data-fh-slot=\"end\">9 steps</span></span></summary></details></div></div></dd></div>\n</dl>",
+          "markup": "<dl class=\"fh-dl site-rows\">\n  <div><dt>Head</dt><dd><div class=\"fh-cluster\" style=\"flex-wrap: nowrap; align-items: flex-start\"><div data-fh-size=\"xs\" style=\"flex: 1 1 0; min-inline-size: 0\"><header class=\"fh-head\" data-fh=\"HGR-2.1\"><div class=\"fh-head__text\"><h3 class=\"fh-head__title\" data-fh-slot=\"title\">Deals<span class=\"fh-badge fh-badge--count\" data-fh=\"BDG\" data-fh-slot=\"count\">24</span></h3></div><div class=\"fh-head__end\"><button class=\"fh-button fh-button--ghost\" type=\"button\" data-fh=\"BTN\" data-fh-slot=\"end\">Add</button></div></header></div><div data-fh-size=\"sm\" style=\"flex: 1 1 0; min-inline-size: 0\"><header class=\"fh-head\" data-fh=\"HGR-2.1\"><div class=\"fh-head__text\"><h3 class=\"fh-head__title\" data-fh-slot=\"title\">Deals<span class=\"fh-badge fh-badge--count\" data-fh=\"BDG\" data-fh-slot=\"count\">24</span></h3></div><div class=\"fh-head__end\"><button class=\"fh-button fh-button--ghost\" type=\"button\" data-fh=\"BTN\" data-fh-slot=\"end\">Add</button></div></header></div><div data-fh-size=\"md\" style=\"flex: 1 1 0; min-inline-size: 0\"><header class=\"fh-head\" data-fh=\"HGR-2.1\"><div class=\"fh-head__text\"><h3 class=\"fh-head__title\" data-fh-slot=\"title\">Deals<span class=\"fh-badge fh-badge--count\" data-fh=\"BDG\" data-fh-slot=\"count\">24</span></h3></div><div class=\"fh-head__end\"><button class=\"fh-button fh-button--ghost\" type=\"button\" data-fh=\"BTN\" data-fh-slot=\"end\">Add</button></div></header></div><div data-fh-size=\"lg\" style=\"flex: 1 1 0; min-inline-size: 0\"><header class=\"fh-head\" data-fh=\"HGR-2.1\"><div class=\"fh-head__text\"><h3 class=\"fh-head__title\" data-fh-slot=\"title\">Deals<span class=\"fh-badge fh-badge--count\" data-fh=\"BDG\" data-fh-slot=\"count\">24</span></h3></div><div class=\"fh-head__end\"><button class=\"fh-button fh-button--ghost\" type=\"button\" data-fh=\"BTN\" data-fh-slot=\"end\">Add</button></div></header></div><div data-fh-size=\"xl\" style=\"flex: 1 1 0; min-inline-size: 0\"><header class=\"fh-head\" data-fh=\"HGR-2.1\"><div class=\"fh-head__text\"><h3 class=\"fh-head__title\" data-fh-slot=\"title\">Deals<span class=\"fh-badge fh-badge--count\" data-fh=\"BDG\" data-fh-slot=\"count\">24</span></h3></div><div class=\"fh-head__end\"><button class=\"fh-button fh-button--ghost\" type=\"button\" data-fh=\"BTN\" data-fh-slot=\"end\">Add</button></div></header></div></div></dd></div>\n  <div><dt>Marked</dt><dd><div class=\"fh-cluster\" style=\"flex-wrap: nowrap; align-items: flex-start\"><div data-fh-size=\"xs\" style=\"flex: 1 1 0; min-inline-size: 0\"><header class=\"fh-head\" data-fh=\"HGR-2.2\"><span class=\"fh-icon-tile\" data-tone=\"sky\" data-fh=\"CUB\" data-fh-slot=\"mark\"><i class=\"fh-icon fh-icon--table-2\" aria-hidden=\"true\"></i></span><div class=\"fh-head__text\"><h3 class=\"fh-head__title\" data-fh-slot=\"title\">Deals<span class=\"fh-badge fh-badge--count\" data-fh=\"BDG\" data-fh-slot=\"count\">24</span></h3></div></header></div><div data-fh-size=\"sm\" style=\"flex: 1 1 0; min-inline-size: 0\"><header class=\"fh-head\" data-fh=\"HGR-2.2\"><span class=\"fh-icon-tile\" data-tone=\"sky\" data-fh=\"CUB\" data-fh-slot=\"mark\"><i class=\"fh-icon fh-icon--table-2\" aria-hidden=\"true\"></i></span><div class=\"fh-head__text\"><h3 class=\"fh-head__title\" data-fh-slot=\"title\">Deals<span class=\"fh-badge fh-badge--count\" data-fh=\"BDG\" data-fh-slot=\"count\">24</span></h3></div></header></div><div data-fh-size=\"md\" style=\"flex: 1 1 0; min-inline-size: 0\"><header class=\"fh-head\" data-fh=\"HGR-2.2\"><span class=\"fh-icon-tile\" data-tone=\"sky\" data-fh=\"CUB\" data-fh-slot=\"mark\"><i class=\"fh-icon fh-icon--table-2\" aria-hidden=\"true\"></i></span><div class=\"fh-head__text\"><h3 class=\"fh-head__title\" data-fh-slot=\"title\">Deals<span class=\"fh-badge fh-badge--count\" data-fh=\"BDG\" data-fh-slot=\"count\">24</span></h3></div></header></div><div data-fh-size=\"lg\" style=\"flex: 1 1 0; min-inline-size: 0\"><header class=\"fh-head\" data-fh=\"HGR-2.2\"><span class=\"fh-icon-tile\" data-tone=\"sky\" data-fh=\"CUB\" data-fh-slot=\"mark\"><i class=\"fh-icon fh-icon--table-2\" aria-hidden=\"true\"></i></span><div class=\"fh-head__text\"><h3 class=\"fh-head__title\" data-fh-slot=\"title\">Deals<span class=\"fh-badge fh-badge--count\" data-fh=\"BDG\" data-fh-slot=\"count\">24</span></h3></div></header></div><div data-fh-size=\"xl\" style=\"flex: 1 1 0; min-inline-size: 0\"><header class=\"fh-head\" data-fh=\"HGR-2.2\"><span class=\"fh-icon-tile\" data-tone=\"sky\" data-fh=\"CUB\" data-fh-slot=\"mark\"><i class=\"fh-icon fh-icon--table-2\" aria-hidden=\"true\"></i></span><div class=\"fh-head__text\"><h3 class=\"fh-head__title\" data-fh-slot=\"title\">Deals<span class=\"fh-badge fh-badge--count\" data-fh=\"BDG\" data-fh-slot=\"count\">24</span></h3></div></header></div></div></dd></div>\n  <div><dt>Full</dt><dd><div class=\"fh-cluster\" style=\"flex-wrap: nowrap; align-items: flex-start\"><div data-fh-size=\"xs\" style=\"flex: 1 1 0; min-inline-size: 0\"><header class=\"fh-head\" data-fh=\"HGR-2.3\"><span class=\"fh-icon-tile\" data-tone=\"sky\" data-fh=\"CUB\" data-fh-slot=\"mark\"><i class=\"fh-icon fh-icon--table-2\" aria-hidden=\"true\"></i></span><div class=\"fh-head__text\"><p class=\"fh-head__eyebrow\">Pipeline</p><h3 class=\"fh-head__title\" data-fh-slot=\"title\">Deals<span class=\"fh-badge fh-badge--count\" data-fh=\"BDG\" data-fh-slot=\"count\">24</span></h3><p class=\"fh-meta-line\" data-fh=\"MLN-1.1\" data-fh-slot=\"meta\"><span>Updated 2 minutes ago</span></p></div><div class=\"fh-head__end\"><button class=\"fh-button fh-button--ghost\" type=\"button\" data-fh=\"BTN\" data-fh-slot=\"end\">Add</button></div></header></div><div data-fh-size=\"sm\" style=\"flex: 1 1 0; min-inline-size: 0\"><header class=\"fh-head\" data-fh=\"HGR-2.3\"><span class=\"fh-icon-tile\" data-tone=\"sky\" data-fh=\"CUB\" data-fh-slot=\"mark\"><i class=\"fh-icon fh-icon--table-2\" aria-hidden=\"true\"></i></span><div class=\"fh-head__text\"><p class=\"fh-head__eyebrow\">Pipeline</p><h3 class=\"fh-head__title\" data-fh-slot=\"title\">Deals<span class=\"fh-badge fh-badge--count\" data-fh=\"BDG\" data-fh-slot=\"count\">24</span></h3><p class=\"fh-meta-line\" data-fh=\"MLN-1.1\" data-fh-slot=\"meta\"><span>Updated 2 minutes ago</span></p></div><div class=\"fh-head__end\"><button class=\"fh-button fh-button--ghost\" type=\"button\" data-fh=\"BTN\" data-fh-slot=\"end\">Add</button></div></header></div><div data-fh-size=\"md\" style=\"flex: 1 1 0; min-inline-size: 0\"><header class=\"fh-head\" data-fh=\"HGR-2.3\"><span class=\"fh-icon-tile\" data-tone=\"sky\" data-fh=\"CUB\" data-fh-slot=\"mark\"><i class=\"fh-icon fh-icon--table-2\" aria-hidden=\"true\"></i></span><div class=\"fh-head__text\"><p class=\"fh-head__eyebrow\">Pipeline</p><h3 class=\"fh-head__title\" data-fh-slot=\"title\">Deals<span class=\"fh-badge fh-badge--count\" data-fh=\"BDG\" data-fh-slot=\"count\">24</span></h3><p class=\"fh-meta-line\" data-fh=\"MLN-1.1\" data-fh-slot=\"meta\"><span>Updated 2 minutes ago</span></p></div><div class=\"fh-head__end\"><button class=\"fh-button fh-button--ghost\" type=\"button\" data-fh=\"BTN\" data-fh-slot=\"end\">Add</button></div></header></div><div data-fh-size=\"lg\" style=\"flex: 1 1 0; min-inline-size: 0\"><header class=\"fh-head\" data-fh=\"HGR-2.3\"><span class=\"fh-icon-tile\" data-tone=\"sky\" data-fh=\"CUB\" data-fh-slot=\"mark\"><i class=\"fh-icon fh-icon--table-2\" aria-hidden=\"true\"></i></span><div class=\"fh-head__text\"><p class=\"fh-head__eyebrow\">Pipeline</p><h3 class=\"fh-head__title\" data-fh-slot=\"title\">Deals<span class=\"fh-badge fh-badge--count\" data-fh=\"BDG\" data-fh-slot=\"count\">24</span></h3><p class=\"fh-meta-line\" data-fh=\"MLN-1.1\" data-fh-slot=\"meta\"><span>Updated 2 minutes ago</span></p></div><div class=\"fh-head__end\"><button class=\"fh-button fh-button--ghost\" type=\"button\" data-fh=\"BTN\" data-fh-slot=\"end\">Add</button></div></header></div><div data-fh-size=\"xl\" style=\"flex: 1 1 0; min-inline-size: 0\"><header class=\"fh-head\" data-fh=\"HGR-2.3\"><span class=\"fh-icon-tile\" data-tone=\"sky\" data-fh=\"CUB\" data-fh-slot=\"mark\"><i class=\"fh-icon fh-icon--table-2\" aria-hidden=\"true\"></i></span><div class=\"fh-head__text\"><p class=\"fh-head__eyebrow\">Pipeline</p><h3 class=\"fh-head__title\" data-fh-slot=\"title\">Deals<span class=\"fh-badge fh-badge--count\" data-fh=\"BDG\" data-fh-slot=\"count\">24</span></h3><p class=\"fh-meta-line\" data-fh=\"MLN-1.1\" data-fh-slot=\"meta\"><span>Updated 2 minutes ago</span></p></div><div class=\"fh-head__end\"><button class=\"fh-button fh-button--ghost\" type=\"button\" data-fh=\"BTN\" data-fh-slot=\"end\">Add</button></div></header></div></div></dd></div>\n  <div><dt>Ruled</dt><dd><div class=\"fh-cluster\" style=\"flex-wrap: nowrap; align-items: flex-start\"><div data-fh-size=\"xs\" style=\"flex: 1 1 0; min-inline-size: 0\"><header class=\"fh-head fh-head--ruled\" data-fh=\"HGR-2.4\"><span class=\"fh-icon-tile\" data-tone=\"sky\" data-fh=\"CUB\" data-fh-slot=\"mark\"><i class=\"fh-icon fh-icon--table-2\" aria-hidden=\"true\"></i></span><div class=\"fh-head__text\"><h3 class=\"fh-head__title\" data-fh-slot=\"title\">Deals<span class=\"fh-badge fh-badge--count\" data-fh=\"BDG\" data-fh-slot=\"count\">24</span></h3></div><div class=\"fh-head__end\"><button class=\"fh-button fh-button--ghost\" type=\"button\" data-fh=\"BTN\" data-fh-slot=\"end\">Fields</button></div></header></div><div data-fh-size=\"sm\" style=\"flex: 1 1 0; min-inline-size: 0\"><header class=\"fh-head fh-head--ruled\" data-fh=\"HGR-2.4\"><span class=\"fh-icon-tile\" data-tone=\"sky\" data-fh=\"CUB\" data-fh-slot=\"mark\"><i class=\"fh-icon fh-icon--table-2\" aria-hidden=\"true\"></i></span><div class=\"fh-head__text\"><h3 class=\"fh-head__title\" data-fh-slot=\"title\">Deals<span class=\"fh-badge fh-badge--count\" data-fh=\"BDG\" data-fh-slot=\"count\">24</span></h3></div><div class=\"fh-head__end\"><button class=\"fh-button fh-button--ghost\" type=\"button\" data-fh=\"BTN\" data-fh-slot=\"end\">Fields</button></div></header></div><div data-fh-size=\"md\" style=\"flex: 1 1 0; min-inline-size: 0\"><header class=\"fh-head fh-head--ruled\" data-fh=\"HGR-2.4\"><span class=\"fh-icon-tile\" data-tone=\"sky\" data-fh=\"CUB\" data-fh-slot=\"mark\"><i class=\"fh-icon fh-icon--table-2\" aria-hidden=\"true\"></i></span><div class=\"fh-head__text\"><h3 class=\"fh-head__title\" data-fh-slot=\"title\">Deals<span class=\"fh-badge fh-badge--count\" data-fh=\"BDG\" data-fh-slot=\"count\">24</span></h3></div><div class=\"fh-head__end\"><button class=\"fh-button fh-button--ghost\" type=\"button\" data-fh=\"BTN\" data-fh-slot=\"end\">Fields</button></div></header></div><div data-fh-size=\"lg\" style=\"flex: 1 1 0; min-inline-size: 0\"><header class=\"fh-head fh-head--ruled\" data-fh=\"HGR-2.4\"><span class=\"fh-icon-tile\" data-tone=\"sky\" data-fh=\"CUB\" data-fh-slot=\"mark\"><i class=\"fh-icon fh-icon--table-2\" aria-hidden=\"true\"></i></span><div class=\"fh-head__text\"><h3 class=\"fh-head__title\" data-fh-slot=\"title\">Deals<span class=\"fh-badge fh-badge--count\" data-fh=\"BDG\" data-fh-slot=\"count\">24</span></h3></div><div class=\"fh-head__end\"><button class=\"fh-button fh-button--ghost\" type=\"button\" data-fh=\"BTN\" data-fh-slot=\"end\">Fields</button></div></header></div><div data-fh-size=\"xl\" style=\"flex: 1 1 0; min-inline-size: 0\"><header class=\"fh-head fh-head--ruled\" data-fh=\"HGR-2.4\"><span class=\"fh-icon-tile\" data-tone=\"sky\" data-fh=\"CUB\" data-fh-slot=\"mark\"><i class=\"fh-icon fh-icon--table-2\" aria-hidden=\"true\"></i></span><div class=\"fh-head__text\"><h3 class=\"fh-head__title\" data-fh-slot=\"title\">Deals<span class=\"fh-badge fh-badge--count\" data-fh=\"BDG\" data-fh-slot=\"count\">24</span></h3></div><div class=\"fh-head__end\"><button class=\"fh-button fh-button--ghost\" type=\"button\" data-fh=\"BTN\" data-fh-slot=\"end\">Fields</button></div></header></div></div></dd></div>\n  <div><dt>Toggle</dt><dd><div class=\"fh-cluster\" style=\"flex-wrap: nowrap; align-items: flex-start\"><div data-fh-size=\"xs\" style=\"flex: 1 1 0; min-inline-size: 0\"><details open><summary class=\"fh-head fh-head--toggle\" data-fh=\"HGR-2.5\"><i class=\"fh-icon fh-icon--clock\" aria-hidden=\"true\" data-fh-slot=\"icon\"></i><div class=\"fh-head__text\"><h3 class=\"fh-head__title\" data-fh-slot=\"title\">Timetable</h3></div><span class=\"fh-head__end\"><span class=\"fh-badge fh-badge--label\" data-fh=\"BDG\" data-fh-slot=\"end\">9 steps</span></span></summary></details></div><div data-fh-size=\"sm\" style=\"flex: 1 1 0; min-inline-size: 0\"><details open><summary class=\"fh-head fh-head--toggle\" data-fh=\"HGR-2.5\"><i class=\"fh-icon fh-icon--clock\" aria-hidden=\"true\" data-fh-slot=\"icon\"></i><div class=\"fh-head__text\"><h3 class=\"fh-head__title\" data-fh-slot=\"title\">Timetable</h3></div><span class=\"fh-head__end\"><span class=\"fh-badge fh-badge--label\" data-fh=\"BDG\" data-fh-slot=\"end\">9 steps</span></span></summary></details></div><div data-fh-size=\"md\" style=\"flex: 1 1 0; min-inline-size: 0\"><details open><summary class=\"fh-head fh-head--toggle\" data-fh=\"HGR-2.5\"><i class=\"fh-icon fh-icon--clock\" aria-hidden=\"true\" data-fh-slot=\"icon\"></i><div class=\"fh-head__text\"><h3 class=\"fh-head__title\" data-fh-slot=\"title\">Timetable</h3></div><span class=\"fh-head__end\"><span class=\"fh-badge fh-badge--label\" data-fh=\"BDG\" data-fh-slot=\"end\">9 steps</span></span></summary></details></div><div data-fh-size=\"lg\" style=\"flex: 1 1 0; min-inline-size: 0\"><details open><summary class=\"fh-head fh-head--toggle\" data-fh=\"HGR-2.5\"><i class=\"fh-icon fh-icon--clock\" aria-hidden=\"true\" data-fh-slot=\"icon\"></i><div class=\"fh-head__text\"><h3 class=\"fh-head__title\" data-fh-slot=\"title\">Timetable</h3></div><span class=\"fh-head__end\"><span class=\"fh-badge fh-badge--label\" data-fh=\"BDG\" data-fh-slot=\"end\">9 steps</span></span></summary></details></div><div data-fh-size=\"xl\" style=\"flex: 1 1 0; min-inline-size: 0\"><details open><summary class=\"fh-head fh-head--toggle\" data-fh=\"HGR-2.5\"><i class=\"fh-icon fh-icon--clock\" aria-hidden=\"true\" data-fh-slot=\"icon\"></i><div class=\"fh-head__text\"><h3 class=\"fh-head__title\" data-fh-slot=\"title\">Timetable</h3></div><span class=\"fh-head__end\"><span class=\"fh-badge fh-badge--label\" data-fh=\"BDG\" data-fh-slot=\"end\">9 steps</span></span></summary></details></div></div></dd></div>\n</dl>",
           "markupFrom": "group",
           "anchor": "c-head",
           "demo": true
@@ -6464,10 +6484,10 @@
             "fh-heading-group",
             "fh-heading-group__title",
             "fh-heading-group__subtitle",
-            "fh-heading-group__meta"
+            "fh-meta-line"
           ],
           "config": {},
-          "markup": "<hgroup class=\"fh-heading-group\" data-fh=\"HGR-1.3\"><h3 class=\"fh-heading-group__title\">Quarterly close</h3><p class=\"fh-heading-group__subtitle\">Reconcile the ledgers before the board pack goes out.</p><p class=\"fh-heading-group__meta\">Due 31 Dec · 46 days left · 3 goals</p></hgroup>",
+          "markup": "<hgroup class=\"fh-heading-group\" data-fh=\"HGR-1.3\"><h3 class=\"fh-heading-group__title\">Quarterly close</h3><p class=\"fh-heading-group__subtitle\">Reconcile the ledgers before the board pack goes out.</p><p class=\"fh-meta-line\" data-fh=\"MLN-1.1\" data-fh-slot=\"meta\"><span>Due 31 Dec</span><span>46 days left</span><span>3 goals</span></p></hgroup>",
           "tier": "free"
         },
         {
@@ -6533,13 +6553,13 @@
             "fh-head__title",
             "fh-badge",
             "fh-badge--count",
-            "fh-head__meta",
+            "fh-meta-line",
             "fh-head__end",
             "fh-button",
             "fh-button--ghost"
           ],
           "config": {},
-          "markup": "<div class=\"fh-cluster\" style=\"flex-wrap: nowrap; align-items: flex-start\"><div data-fh-size=\"xs\" style=\"flex: 1 1 0; min-inline-size: 0\"><header class=\"fh-head\" data-fh=\"HGR-2.3\"><span class=\"fh-icon-tile\" data-tone=\"sky\" data-fh=\"CUB\" data-fh-slot=\"mark\"><i class=\"fh-icon fh-icon--table-2\" aria-hidden=\"true\"></i></span><div class=\"fh-head__text\"><p class=\"fh-head__eyebrow\">Pipeline</p><h3 class=\"fh-head__title\" data-fh-slot=\"title\">Deals<span class=\"fh-badge fh-badge--count\" data-fh=\"BDG\" data-fh-slot=\"count\">24</span></h3><p class=\"fh-head__meta\" data-fh-slot=\"meta\">Updated 2 minutes ago</p></div><div class=\"fh-head__end\"><button class=\"fh-button fh-button--ghost\" type=\"button\" data-fh=\"BTN\" data-fh-slot=\"end\">Add</button></div></header></div><div data-fh-size=\"sm\" style=\"flex: 1 1 0; min-inline-size: 0\"><header class=\"fh-head\" data-fh=\"HGR-2.3\"><span class=\"fh-icon-tile\" data-tone=\"sky\" data-fh=\"CUB\" data-fh-slot=\"mark\"><i class=\"fh-icon fh-icon--table-2\" aria-hidden=\"true\"></i></span><div class=\"fh-head__text\"><p class=\"fh-head__eyebrow\">Pipeline</p><h3 class=\"fh-head__title\" data-fh-slot=\"title\">Deals<span class=\"fh-badge fh-badge--count\" data-fh=\"BDG\" data-fh-slot=\"count\">24</span></h3><p class=\"fh-head__meta\" data-fh-slot=\"meta\">Updated 2 minutes ago</p></div><div class=\"fh-head__end\"><button class=\"fh-button fh-button--ghost\" type=\"button\" data-fh=\"BTN\" data-fh-slot=\"end\">Add</button></div></header></div><div data-fh-size=\"md\" style=\"flex: 1 1 0; min-inline-size: 0\"><header class=\"fh-head\" data-fh=\"HGR-2.3\"><span class=\"fh-icon-tile\" data-tone=\"sky\" data-fh=\"CUB\" data-fh-slot=\"mark\"><i class=\"fh-icon fh-icon--table-2\" aria-hidden=\"true\"></i></span><div class=\"fh-head__text\"><p class=\"fh-head__eyebrow\">Pipeline</p><h3 class=\"fh-head__title\" data-fh-slot=\"title\">Deals<span class=\"fh-badge fh-badge--count\" data-fh=\"BDG\" data-fh-slot=\"count\">24</span></h3><p class=\"fh-head__meta\" data-fh-slot=\"meta\">Updated 2 minutes ago</p></div><div class=\"fh-head__end\"><button class=\"fh-button fh-button--ghost\" type=\"button\" data-fh=\"BTN\" data-fh-slot=\"end\">Add</button></div></header></div><div data-fh-size=\"lg\" style=\"flex: 1 1 0; min-inline-size: 0\"><header class=\"fh-head\" data-fh=\"HGR-2.3\"><span class=\"fh-icon-tile\" data-tone=\"sky\" data-fh=\"CUB\" data-fh-slot=\"mark\"><i class=\"fh-icon fh-icon--table-2\" aria-hidden=\"true\"></i></span><div class=\"fh-head__text\"><p class=\"fh-head__eyebrow\">Pipeline</p><h3 class=\"fh-head__title\" data-fh-slot=\"title\">Deals<span class=\"fh-badge fh-badge--count\" data-fh=\"BDG\" data-fh-slot=\"count\">24</span></h3><p class=\"fh-head__meta\" data-fh-slot=\"meta\">Updated 2 minutes ago</p></div><div class=\"fh-head__end\"><button class=\"fh-button fh-button--ghost\" type=\"button\" data-fh=\"BTN\" data-fh-slot=\"end\">Add</button></div></header></div><div data-fh-size=\"xl\" style=\"flex: 1 1 0; min-inline-size: 0\"><header class=\"fh-head\" data-fh=\"HGR-2.3\"><span class=\"fh-icon-tile\" data-tone=\"sky\" data-fh=\"CUB\" data-fh-slot=\"mark\"><i class=\"fh-icon fh-icon--table-2\" aria-hidden=\"true\"></i></span><div class=\"fh-head__text\"><p class=\"fh-head__eyebrow\">Pipeline</p><h3 class=\"fh-head__title\" data-fh-slot=\"title\">Deals<span class=\"fh-badge fh-badge--count\" data-fh=\"BDG\" data-fh-slot=\"count\">24</span></h3><p class=\"fh-head__meta\" data-fh-slot=\"meta\">Updated 2 minutes ago</p></div><div class=\"fh-head__end\"><button class=\"fh-button fh-button--ghost\" type=\"button\" data-fh=\"BTN\" data-fh-slot=\"end\">Add</button></div></header></div></div>",
+          "markup": "<div class=\"fh-cluster\" style=\"flex-wrap: nowrap; align-items: flex-start\"><div data-fh-size=\"xs\" style=\"flex: 1 1 0; min-inline-size: 0\"><header class=\"fh-head\" data-fh=\"HGR-2.3\"><span class=\"fh-icon-tile\" data-tone=\"sky\" data-fh=\"CUB\" data-fh-slot=\"mark\"><i class=\"fh-icon fh-icon--table-2\" aria-hidden=\"true\"></i></span><div class=\"fh-head__text\"><p class=\"fh-head__eyebrow\">Pipeline</p><h3 class=\"fh-head__title\" data-fh-slot=\"title\">Deals<span class=\"fh-badge fh-badge--count\" data-fh=\"BDG\" data-fh-slot=\"count\">24</span></h3><p class=\"fh-meta-line\" data-fh=\"MLN-1.1\" data-fh-slot=\"meta\"><span>Updated 2 minutes ago</span></p></div><div class=\"fh-head__end\"><button class=\"fh-button fh-button--ghost\" type=\"button\" data-fh=\"BTN\" data-fh-slot=\"end\">Add</button></div></header></div><div data-fh-size=\"sm\" style=\"flex: 1 1 0; min-inline-size: 0\"><header class=\"fh-head\" data-fh=\"HGR-2.3\"><span class=\"fh-icon-tile\" data-tone=\"sky\" data-fh=\"CUB\" data-fh-slot=\"mark\"><i class=\"fh-icon fh-icon--table-2\" aria-hidden=\"true\"></i></span><div class=\"fh-head__text\"><p class=\"fh-head__eyebrow\">Pipeline</p><h3 class=\"fh-head__title\" data-fh-slot=\"title\">Deals<span class=\"fh-badge fh-badge--count\" data-fh=\"BDG\" data-fh-slot=\"count\">24</span></h3><p class=\"fh-meta-line\" data-fh=\"MLN-1.1\" data-fh-slot=\"meta\"><span>Updated 2 minutes ago</span></p></div><div class=\"fh-head__end\"><button class=\"fh-button fh-button--ghost\" type=\"button\" data-fh=\"BTN\" data-fh-slot=\"end\">Add</button></div></header></div><div data-fh-size=\"md\" style=\"flex: 1 1 0; min-inline-size: 0\"><header class=\"fh-head\" data-fh=\"HGR-2.3\"><span class=\"fh-icon-tile\" data-tone=\"sky\" data-fh=\"CUB\" data-fh-slot=\"mark\"><i class=\"fh-icon fh-icon--table-2\" aria-hidden=\"true\"></i></span><div class=\"fh-head__text\"><p class=\"fh-head__eyebrow\">Pipeline</p><h3 class=\"fh-head__title\" data-fh-slot=\"title\">Deals<span class=\"fh-badge fh-badge--count\" data-fh=\"BDG\" data-fh-slot=\"count\">24</span></h3><p class=\"fh-meta-line\" data-fh=\"MLN-1.1\" data-fh-slot=\"meta\"><span>Updated 2 minutes ago</span></p></div><div class=\"fh-head__end\"><button class=\"fh-button fh-button--ghost\" type=\"button\" data-fh=\"BTN\" data-fh-slot=\"end\">Add</button></div></header></div><div data-fh-size=\"lg\" style=\"flex: 1 1 0; min-inline-size: 0\"><header class=\"fh-head\" data-fh=\"HGR-2.3\"><span class=\"fh-icon-tile\" data-tone=\"sky\" data-fh=\"CUB\" data-fh-slot=\"mark\"><i class=\"fh-icon fh-icon--table-2\" aria-hidden=\"true\"></i></span><div class=\"fh-head__text\"><p class=\"fh-head__eyebrow\">Pipeline</p><h3 class=\"fh-head__title\" data-fh-slot=\"title\">Deals<span class=\"fh-badge fh-badge--count\" data-fh=\"BDG\" data-fh-slot=\"count\">24</span></h3><p class=\"fh-meta-line\" data-fh=\"MLN-1.1\" data-fh-slot=\"meta\"><span>Updated 2 minutes ago</span></p></div><div class=\"fh-head__end\"><button class=\"fh-button fh-button--ghost\" type=\"button\" data-fh=\"BTN\" data-fh-slot=\"end\">Add</button></div></header></div><div data-fh-size=\"xl\" style=\"flex: 1 1 0; min-inline-size: 0\"><header class=\"fh-head\" data-fh=\"HGR-2.3\"><span class=\"fh-icon-tile\" data-tone=\"sky\" data-fh=\"CUB\" data-fh-slot=\"mark\"><i class=\"fh-icon fh-icon--table-2\" aria-hidden=\"true\"></i></span><div class=\"fh-head__text\"><p class=\"fh-head__eyebrow\">Pipeline</p><h3 class=\"fh-head__title\" data-fh-slot=\"title\">Deals<span class=\"fh-badge fh-badge--count\" data-fh=\"BDG\" data-fh-slot=\"count\">24</span></h3><p class=\"fh-meta-line\" data-fh=\"MLN-1.1\" data-fh-slot=\"meta\"><span>Updated 2 minutes ago</span></p></div><div class=\"fh-head__end\"><button class=\"fh-button fh-button--ghost\" type=\"button\" data-fh=\"BTN\" data-fh-slot=\"end\">Add</button></div></header></div></div>",
           "tier": "free"
         },
         {
@@ -6591,7 +6611,7 @@
         "fh-heading-group__title",
         "fh-heading-group__subtitle",
         "fh-heading-group__overline",
-        "fh-heading-group__meta"
+        "fh-meta-line"
       ],
       "layer": "composite",
       "transparent": false,
@@ -6643,7 +6663,10 @@
           "key": "meta",
           "order": 6,
           "cardinality": "many",
-          "required": false
+          "required": false,
+          "accepts": [
+            "MLN"
+          ]
         },
         {
           "key": "chips",
@@ -6672,6 +6695,13 @@
         }
       ],
       "compositions": [
+        {
+          "parent": "HGR-1.3",
+          "child": "MLN-1.1",
+          "slot": "meta",
+          "order": 1,
+          "source": "specimen"
+        },
         {
           "parent": "HGR-2.1",
           "child": "CHP",
@@ -6732,6 +6762,13 @@
           "parent": "HGR-2.3",
           "child": "CUB",
           "slot": "mark",
+          "order": 1,
+          "source": "specimen"
+        },
+        {
+          "parent": "HGR-2.3",
+          "child": "MLN-1.1",
+          "slot": "meta",
           "order": 1,
           "source": "specimen"
         },
@@ -6781,6 +6818,172 @@
           "parent": "HGR-2.5",
           "child": "BDG",
           "slot": "end",
+          "order": 1,
+          "source": "specimen"
+        }
+      ],
+      "tier": "free"
+    },
+    {
+      "id": "MLN",
+      "name": "Meta line",
+      "section": "Content",
+      "anchor": "c-meta-line",
+      "page": "/components/content/",
+      "url": "https://firehorse.rascode.dev/components/content/meta-line/",
+      "summary": "The quiet line of facts beside or under a title: a time, a count, a state, who. Each fact is its own item and the line draws the dots, so nobody types them. Built from parts: a Stamp for a time, an Avatar and a name for who, a Badge for a state (parts get the gap, not a dot). One size sets the text and every part; a face never stands taller than the line. Neutral, never the accent. Each row runs extra small to extra large.",
+      "classes": [
+        "fh-cluster",
+        "fh-meta-line",
+        "fh-meta-line--caps",
+        "fh-meta-line__who",
+        "fh-avatar",
+        "fh-avatar--circle",
+        "fh-avatar--generated",
+        "fh-stamp",
+        "fh-badge",
+        "fh-badge--label"
+      ],
+      "markup": "<div class=\"fh-cluster\" style=\"flex-wrap: nowrap; align-items: flex-start\"><div data-fh-size=\"xs\" style=\"flex: 1 1 0; min-inline-size: 0\"><p class=\"fh-meta-line\" data-fh=\"MLN-1.1\"><span>Legal intake</span><span>14 leads today</span><span>2 open</span></p></div><div data-fh-size=\"sm\" style=\"flex: 1 1 0; min-inline-size: 0\"><p class=\"fh-meta-line\" data-fh=\"MLN-1.1\"><span>Legal intake</span><span>14 leads today</span><span>2 open</span></p></div><div data-fh-size=\"md\" style=\"flex: 1 1 0; min-inline-size: 0\"><p class=\"fh-meta-line\" data-fh=\"MLN-1.1\"><span>Legal intake</span><span>14 leads today</span><span>2 open</span></p></div><div data-fh-size=\"lg\" style=\"flex: 1 1 0; min-inline-size: 0\"><p class=\"fh-meta-line\" data-fh=\"MLN-1.1\"><span>Legal intake</span><span>14 leads today</span><span>2 open</span></p></div><div data-fh-size=\"xl\" style=\"flex: 1 1 0; min-inline-size: 0\"><p class=\"fh-meta-line\" data-fh=\"MLN-1.1\"><span>Legal intake</span><span>14 leads today</span><span>2 open</span></p></div></div>",
+      "groups": [
+        {
+          "id": "MLN-1",
+          "name": "Meta line",
+          "summary": "",
+          "variants": [
+            "MLN-1.1",
+            "MLN-1.2",
+            "MLN-1.3",
+            "MLN-1.4"
+          ],
+          "markup": "<div class=\"fh-cluster\" style=\"flex-wrap: nowrap; align-items: flex-start\"><div data-fh-size=\"xs\" style=\"flex: 1 1 0; min-inline-size: 0\"><p class=\"fh-meta-line\" data-fh=\"MLN-1.1\"><span>Legal intake</span><span>14 leads today</span><span>2 open</span></p></div><div data-fh-size=\"sm\" style=\"flex: 1 1 0; min-inline-size: 0\"><p class=\"fh-meta-line\" data-fh=\"MLN-1.1\"><span>Legal intake</span><span>14 leads today</span><span>2 open</span></p></div><div data-fh-size=\"md\" style=\"flex: 1 1 0; min-inline-size: 0\"><p class=\"fh-meta-line\" data-fh=\"MLN-1.1\"><span>Legal intake</span><span>14 leads today</span><span>2 open</span></p></div><div data-fh-size=\"lg\" style=\"flex: 1 1 0; min-inline-size: 0\"><p class=\"fh-meta-line\" data-fh=\"MLN-1.1\"><span>Legal intake</span><span>14 leads today</span><span>2 open</span></p></div><div data-fh-size=\"xl\" style=\"flex: 1 1 0; min-inline-size: 0\"><p class=\"fh-meta-line\" data-fh=\"MLN-1.1\"><span>Legal intake</span><span>14 leads today</span><span>2 open</span></p></div></div>",
+          "markupFrom": "variant"
+        }
+      ],
+      "variants": [
+        {
+          "id": "MLN-1.1",
+          "group": "MLN-1",
+          "name": "Line",
+          "classes": [
+            "fh-cluster",
+            "fh-meta-line"
+          ],
+          "config": {},
+          "markup": "<div class=\"fh-cluster\" style=\"flex-wrap: nowrap; align-items: flex-start\"><div data-fh-size=\"xs\" style=\"flex: 1 1 0; min-inline-size: 0\"><p class=\"fh-meta-line\" data-fh=\"MLN-1.1\"><span>Legal intake</span><span>14 leads today</span><span>2 open</span></p></div><div data-fh-size=\"sm\" style=\"flex: 1 1 0; min-inline-size: 0\"><p class=\"fh-meta-line\" data-fh=\"MLN-1.1\"><span>Legal intake</span><span>14 leads today</span><span>2 open</span></p></div><div data-fh-size=\"md\" style=\"flex: 1 1 0; min-inline-size: 0\"><p class=\"fh-meta-line\" data-fh=\"MLN-1.1\"><span>Legal intake</span><span>14 leads today</span><span>2 open</span></p></div><div data-fh-size=\"lg\" style=\"flex: 1 1 0; min-inline-size: 0\"><p class=\"fh-meta-line\" data-fh=\"MLN-1.1\"><span>Legal intake</span><span>14 leads today</span><span>2 open</span></p></div><div data-fh-size=\"xl\" style=\"flex: 1 1 0; min-inline-size: 0\"><p class=\"fh-meta-line\" data-fh=\"MLN-1.1\"><span>Legal intake</span><span>14 leads today</span><span>2 open</span></p></div></div>",
+          "tier": "free"
+        },
+        {
+          "id": "MLN-1.2",
+          "group": "MLN-1",
+          "name": "Caps",
+          "classes": [
+            "fh-cluster",
+            "fh-meta-line",
+            "fh-meta-line--caps"
+          ],
+          "config": {},
+          "markup": "<div class=\"fh-cluster\" style=\"flex-wrap: nowrap; align-items: flex-start\"><div data-fh-size=\"xs\" style=\"flex: 1 1 0; min-inline-size: 0\"><p class=\"fh-meta-line fh-meta-line--caps\" data-fh=\"MLN-1.2\"><span>7 businesses</span><span>5 owned</span></p></div><div data-fh-size=\"sm\" style=\"flex: 1 1 0; min-inline-size: 0\"><p class=\"fh-meta-line fh-meta-line--caps\" data-fh=\"MLN-1.2\"><span>7 businesses</span><span>5 owned</span></p></div><div data-fh-size=\"md\" style=\"flex: 1 1 0; min-inline-size: 0\"><p class=\"fh-meta-line fh-meta-line--caps\" data-fh=\"MLN-1.2\"><span>7 businesses</span><span>5 owned</span></p></div><div data-fh-size=\"lg\" style=\"flex: 1 1 0; min-inline-size: 0\"><p class=\"fh-meta-line fh-meta-line--caps\" data-fh=\"MLN-1.2\"><span>7 businesses</span><span>5 owned</span></p></div><div data-fh-size=\"xl\" style=\"flex: 1 1 0; min-inline-size: 0\"><p class=\"fh-meta-line fh-meta-line--caps\" data-fh=\"MLN-1.2\"><span>7 businesses</span><span>5 owned</span></p></div></div>",
+          "tier": "free"
+        },
+        {
+          "id": "MLN-1.3",
+          "group": "MLN-1",
+          "name": "People",
+          "classes": [
+            "fh-cluster",
+            "fh-meta-line",
+            "fh-meta-line__who",
+            "fh-avatar",
+            "fh-avatar--circle",
+            "fh-avatar--generated",
+            "fh-stamp"
+          ],
+          "config": {},
+          "markup": "<div class=\"fh-cluster\" style=\"flex-wrap: nowrap; align-items: flex-start\"><div data-fh-size=\"xs\" style=\"flex: 1 1 0; min-inline-size: 0\"><p class=\"fh-meta-line\" data-fh=\"MLN-1.3\"><span class=\"fh-meta-line__who\"><span class=\"fh-avatar fh-avatar--circle fh-avatar--generated\" data-kind=\"person\" data-tone=\"sky\" role=\"img\" aria-label=\"Rascode\" data-fh=\"AVT\" data-fh-slot=\"who\">JR</span>Rascode</span><time class=\"fh-stamp\" datetime=\"2026-11-19T16:40\" data-fh=\"STM\" data-fh-slot=\"time\">2h ago</time></p></div><div data-fh-size=\"sm\" style=\"flex: 1 1 0; min-inline-size: 0\"><p class=\"fh-meta-line\" data-fh=\"MLN-1.3\"><span class=\"fh-meta-line__who\"><span class=\"fh-avatar fh-avatar--circle fh-avatar--generated\" data-kind=\"person\" data-tone=\"sky\" role=\"img\" aria-label=\"Rascode\" data-fh=\"AVT\" data-fh-slot=\"who\">JR</span>Rascode</span><time class=\"fh-stamp\" datetime=\"2026-11-19T16:40\" data-fh=\"STM\" data-fh-slot=\"time\">2h ago</time></p></div><div data-fh-size=\"md\" style=\"flex: 1 1 0; min-inline-size: 0\"><p class=\"fh-meta-line\" data-fh=\"MLN-1.3\"><span class=\"fh-meta-line__who\"><span class=\"fh-avatar fh-avatar--circle fh-avatar--generated\" data-kind=\"person\" data-tone=\"sky\" role=\"img\" aria-label=\"Rascode\" data-fh=\"AVT\" data-fh-slot=\"who\">JR</span>Rascode</span><time class=\"fh-stamp\" datetime=\"2026-11-19T16:40\" data-fh=\"STM\" data-fh-slot=\"time\">2h ago</time></p></div><div data-fh-size=\"lg\" style=\"flex: 1 1 0; min-inline-size: 0\"><p class=\"fh-meta-line\" data-fh=\"MLN-1.3\"><span class=\"fh-meta-line__who\"><span class=\"fh-avatar fh-avatar--circle fh-avatar--generated\" data-kind=\"person\" data-tone=\"sky\" role=\"img\" aria-label=\"Rascode\" data-fh=\"AVT\" data-fh-slot=\"who\">JR</span>Rascode</span><time class=\"fh-stamp\" datetime=\"2026-11-19T16:40\" data-fh=\"STM\" data-fh-slot=\"time\">2h ago</time></p></div><div data-fh-size=\"xl\" style=\"flex: 1 1 0; min-inline-size: 0\"><p class=\"fh-meta-line\" data-fh=\"MLN-1.3\"><span class=\"fh-meta-line__who\"><span class=\"fh-avatar fh-avatar--circle fh-avatar--generated\" data-kind=\"person\" data-tone=\"sky\" role=\"img\" aria-label=\"Rascode\" data-fh=\"AVT\" data-fh-slot=\"who\">JR</span>Rascode</span><time class=\"fh-stamp\" datetime=\"2026-11-19T16:40\" data-fh=\"STM\" data-fh-slot=\"time\">2h ago</time></p></div></div>",
+          "tier": "free"
+        },
+        {
+          "id": "MLN-1.4",
+          "group": "MLN-1",
+          "name": "State",
+          "classes": [
+            "fh-cluster",
+            "fh-meta-line",
+            "fh-badge",
+            "fh-badge--label"
+          ],
+          "config": {},
+          "markup": "<div class=\"fh-cluster\" style=\"flex-wrap: nowrap; align-items: flex-start\"><div data-fh-size=\"xs\" style=\"flex: 1 1 0; min-inline-size: 0\"><p class=\"fh-meta-line\" data-fh=\"MLN-1.4\"><span>Due 31 Dec</span><span>3 goals</span><span class=\"fh-badge fh-badge--label\" data-tone=\"lime\" data-fh=\"BDG\" data-fh-slot=\"kind\">Live</span></p></div><div data-fh-size=\"sm\" style=\"flex: 1 1 0; min-inline-size: 0\"><p class=\"fh-meta-line\" data-fh=\"MLN-1.4\"><span>Due 31 Dec</span><span>3 goals</span><span class=\"fh-badge fh-badge--label\" data-tone=\"lime\" data-fh=\"BDG\" data-fh-slot=\"kind\">Live</span></p></div><div data-fh-size=\"md\" style=\"flex: 1 1 0; min-inline-size: 0\"><p class=\"fh-meta-line\" data-fh=\"MLN-1.4\"><span>Due 31 Dec</span><span>3 goals</span><span class=\"fh-badge fh-badge--label\" data-tone=\"lime\" data-fh=\"BDG\" data-fh-slot=\"kind\">Live</span></p></div><div data-fh-size=\"lg\" style=\"flex: 1 1 0; min-inline-size: 0\"><p class=\"fh-meta-line\" data-fh=\"MLN-1.4\"><span>Due 31 Dec</span><span>3 goals</span><span class=\"fh-badge fh-badge--label\" data-tone=\"lime\" data-fh=\"BDG\" data-fh-slot=\"kind\">Live</span></p></div><div data-fh-size=\"xl\" style=\"flex: 1 1 0; min-inline-size: 0\"><p class=\"fh-meta-line\" data-fh=\"MLN-1.4\"><span>Due 31 Dec</span><span>3 goals</span><span class=\"fh-badge fh-badge--label\" data-tone=\"lime\" data-fh=\"BDG\" data-fh-slot=\"kind\">Live</span></p></div></div>",
+          "tier": "free"
+        }
+      ],
+      "stageClasses": [
+        "fh-dl",
+        "fh-cluster",
+        "fh-meta-line",
+        "fh-meta-line--caps",
+        "fh-meta-line__who",
+        "fh-avatar",
+        "fh-avatar--circle",
+        "fh-avatar--generated",
+        "fh-stamp",
+        "fh-badge",
+        "fh-badge--label"
+      ],
+      "layer": "composite",
+      "transparent": false,
+      "slots": [
+        {
+          "key": "who",
+          "order": 1,
+          "cardinality": "one",
+          "required": false,
+          "accepts": [
+            "AVT"
+          ],
+          "default": "AVT"
+        },
+        {
+          "key": "time",
+          "order": 2,
+          "cardinality": "one",
+          "required": false,
+          "accepts": [
+            "STM"
+          ],
+          "default": "STM"
+        },
+        {
+          "key": "kind",
+          "order": 3,
+          "cardinality": "many",
+          "required": false,
+          "accepts": [
+            "BDG"
+          ],
+          "default": "BDG"
+        }
+      ],
+      "compositions": [
+        {
+          "parent": "MLN-1.3",
+          "child": "STM",
+          "slot": "time",
+          "order": 1,
+          "source": "specimen"
+        },
+        {
+          "parent": "MLN-1.3",
+          "child": "AVT",
+          "slot": "who",
+          "order": 1,
+          "source": "specimen"
+        },
+        {
+          "parent": "MLN-1.4",
+          "child": "BDG",
+          "slot": "kind",
           "order": 1,
           "source": "specimen"
         }
@@ -8315,7 +8518,7 @@
         "fh-avatar",
         "fh-list__title",
         "fh-list__link",
-        "fh-list__meta",
+        "fh-meta-line",
         "fh-badge",
         "fh-badge--label",
         "fh-avatar--generated",
@@ -8380,7 +8583,10 @@
           "cardinality": "many",
           "required": false,
           "fieldType": "short_text",
-          "context": "cell"
+          "context": "cell",
+          "accepts": [
+            "MLN"
+          ]
         },
         {
           "key": "end",
@@ -8426,6 +8632,27 @@
           "parent": "LST",
           "child": "AVT",
           "slot": "media",
+          "order": 3,
+          "source": "specimen"
+        },
+        {
+          "parent": "LST",
+          "child": "MLN-1.1",
+          "slot": "meta",
+          "order": 1,
+          "source": "specimen"
+        },
+        {
+          "parent": "LST",
+          "child": "MLN-1.1",
+          "slot": "meta",
+          "order": 2,
+          "source": "specimen"
+        },
+        {
+          "parent": "LST",
+          "child": "MLN-1.1",
+          "slot": "meta",
           "order": 3,
           "source": "specimen"
         },
@@ -17735,6 +17962,7 @@
     "fh-timeline": "TML",
     "fh-rotator": "WRT",
     "fh-split": "ESP",
+    "fh-meta": "MLN",
     "fh-list": "LST",
     "fh-fold": "FOL",
     "fh-divider": "DET",
@@ -17755,6 +17983,7 @@
     "fh-eyebrow-pill": "EYE",
     "fh-chips": "CHP",
     "fh-head": "HGR",
+    "fh-meta-line": "MLN",
     "fh-logos": "LGS",
     "fh-steps": "STP",
     "fh-row": "LST",
@@ -17861,6 +18090,7 @@
     "fh-media-view",
     "fh-mega",
     "fh-menu",
+    "fh-meta-line",
     "fh-meter",
     "fh-metric",
     "fh-money",

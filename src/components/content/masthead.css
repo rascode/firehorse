@@ -25,7 +25,7 @@
    *   <header class="fh-masthead" data-tone="amber">
    *     <p class="fh-masthead__caption"><span class="fh-masthead__index">07</span><span class="fh-masthead__title">Business</span></p>
    *     <div class="fh-masthead__foot">
-   *       <p class="fh-masthead__meta">7 businesses · 5 owned</p>
+   *       <p class="fh-meta-line fh-meta-line--caps"><span>7 businesses</span><span>5 owned</span></p>
    *       <div class="fh-masthead__tools">…chips, switches, buttons…</div>
    *     </div>
    *   </header>
@@ -118,17 +118,6 @@
     gap: var(--_gap);
   }
 
-  .fh-masthead__meta {
-    margin: 0;
-    color: var(--fh-color-text-muted);
-    font-family: var(--fh-font-mono);
-    font-size: var(--_label);
-    font-weight: var(--fh-masthead-label-weight, var(--fh-weight-regular));
-    letter-spacing: var(--fh-masthead-label-tracking, var(--fh-tracking-caps));
-    line-height: var(--_leading);
-    text-transform: uppercase;
-  }
-
   .fh-masthead__tools {
     display: flex;
     flex-wrap: wrap;
@@ -166,7 +155,7 @@
     /* A qualifier after the title (a date, a count), smaller and quieter. */
     & .fh-masthead__title > small { margin-inline-start: var(--_gap); color: var(--fh-color-text-muted); font-size: var(--fh-masthead-small-text, var(--fh-type-caption)); font-variant-numeric: tabular-nums; }
     & .fh-masthead__foot { display: contents; }
-    & .fh-masthead__meta { display: none; }
+    & .fh-meta-line { display: none; }
   }
 
   /* Split bar: the caption and the tools each in their own pill, with the page showing between

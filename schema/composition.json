@@ -1872,7 +1872,10 @@
           "key": "meta",
           "order": 6,
           "cardinality": "many",
-          "required": false
+          "required": false,
+          "accepts": [
+            "MLN"
+          ]
         },
         {
           "key": "chips",
@@ -1899,6 +1902,45 @@
           ],
           "default": "BTN"
         }
+      ]
+    },
+    "MLN": {
+      "layer": "composite",
+      "transparent": false,
+      "slots": [
+        {
+          "key": "who",
+          "order": 1,
+          "cardinality": "one",
+          "required": false,
+          "accepts": [
+            "AVT"
+          ],
+          "default": "AVT"
+        },
+        {
+          "key": "time",
+          "order": 2,
+          "cardinality": "one",
+          "required": false,
+          "accepts": [
+            "STM"
+          ],
+          "default": "STM"
+        },
+        {
+          "key": "kind",
+          "order": 3,
+          "cardinality": "many",
+          "required": false,
+          "accepts": [
+            "BDG"
+          ],
+          "default": "BDG"
+        }
+      ],
+      "pieces": [
+        "fh-meta-line"
       ]
     },
     "HLP": {
@@ -2217,7 +2259,10 @@
           "cardinality": "many",
           "required": false,
           "fieldType": "short_text",
-          "context": "cell"
+          "context": "cell",
+          "accepts": [
+            "MLN"
+          ]
         },
         {
           "key": "end",
@@ -2655,7 +2700,10 @@
           "cardinality": "many",
           "required": false,
           "fieldType": "short_text",
-          "context": "card"
+          "context": "card",
+          "accepts": [
+            "MLN"
+          ]
         },
         {
           "key": "link",

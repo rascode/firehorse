@@ -323,7 +323,7 @@ if (finder) {
       out.innerHTML = items.map((it) => `<li data-tone="${it.tone}">
         <span class="fh-avatar fh-avatar--circle"><img src="/img/avatars/${it.face}.webp" alt=""></span>
         <div style="flex:1;min-inline-size:0"><p class="fh-list__title">${name.replace(/[<>&]/g, "")} <span class="fh-icon-tile" style="--fh-icon-tile:1.3rem;vertical-align:middle"><i class="fh-icon fh-icon--${it.icon}" aria-hidden="true"></i></span></p>
-        <p class="fh-list__meta">${it.handle} · ${it.label} · ${it.role} · ${it.count.toLocaleString()} ${it.unit}</p></div>
+        <p class="fh-meta-line"><span>${it.handle}</span><span>${it.label}</span><span>${it.role}</span><span>${it.count.toLocaleString()} ${it.unit}</span></p></div>
         <span class="fh-badge fh-badge--count" data-tone="${it.match > 90 ? "lime" : "amber"}">${it.match}% match</span>
         <button class="fh-button fh-button--etched" type="button" data-finder-add>Add</button></li>`).join("");
     }, 650);

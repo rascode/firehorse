@@ -100,10 +100,4 @@
     white-space: nowrap;
   }
 
-  .fh-list__meta {
-    margin: 0;
-    color: var(--fh-color-text-muted);
-    font-size: var(--fh-type-caption);
-  }
-
 }

@@ -1,13 +1,13 @@
 /*
  * Firehorse — Heading group (HGR) · component · layer fh.components
- * Two type roles pulled together: a title and the line under it, with an optional overline above and meta
+ * Two type roles pulled together: a title and the line under it, with an optional overline above and a Meta line (MLN)
  * below. The pair follows the size scale, so one attribute sets both lines in step:
  *   XS  H6 and body small    S  H5 and body    M  H4 and subtitle 2 (default)    L  H2 and subtitle 2    XL  H1 and subtitle 1
  *   <hgroup class="fh-heading-group" data-fh-size="xl">
  *     <p class="fh-heading-group__overline">Case study</p>
  *     <h1 class="fh-heading-group__title">Data architecture</h1>
  *     <p class="fh-heading-group__subtitle">Assess when you need the map.</p>
- *     <p class="fh-heading-group__meta">Updated 2 days ago</p>
+ *     <p class="fh-meta-line"><span>Updated 2 days ago</span></p>   (a Meta line, MLN)
  *   </hgroup>
  * Knobs: --fh-heading-group-gap (default the size gap), --fh-heading-group-measure.
  */
@@ -53,13 +53,4 @@
     text-wrap: pretty;
   }
 
-  .fh-heading-group__meta {
-    margin: 0;
-    font-family: var(--fh-type-meta-family);
-    font-size: var(--fh-type-meta);
-    font-weight: var(--fh-type-meta-weight);
-    line-height: var(--fh-type-meta-leading);
-    letter-spacing: var(--fh-type-meta-tracking);
-    color: var(--fh-type-meta-color);
-  }
 }

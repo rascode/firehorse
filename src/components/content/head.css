@@ -1,7 +1,7 @@
 /*
  * Firehorse — Head (HGR-2) · component · layer fh.components · docs /components/content/#c-heading-group
  * The head of anything that holds content: a table, a panel section, a section card, a data table. One shape at
- * every size: a mark (a Cube or an icon tile), then the text (an eyebrow, the title with its count, a meta line),
+ * every size: a mark (a Cube or an icon tile), then the text (an eyebrow, the title with its count, a Meta line),
  * then whatever sits at the end (actions, switches, chips). Built from parts: Cube (CUB), Badge (BDG, the count),
  * Button and Action rail (BTN, ACR) at the end. Replaces fh-tbl__head, fh-panel-section__head, fh-section-card__head
  * and the data table's title and count.
@@ -11,7 +11,7 @@
  *     <div class="fh-head__text">
  *       <p class="fh-head__eyebrow">Pipeline</p>
  *       <h3 class="fh-head__title">Deals <span class="fh-badge fh-badge--count">24</span></h3>
- *       <p class="fh-head__meta">Updated 2 minutes ago</p>
+ *       <p class="fh-meta-line"><span>Updated 2 minutes ago</span></p>   (a Meta line, MLN)
  *     </div>
  *     <div class="fh-head__end">…buttons, a segment switch, chips…</div>
  *   </header>
@@ -62,24 +62,18 @@
     min-inline-size: 0;
   }
 
-  .fh-head__eyebrow,
-  .fh-head__meta {
+  .fh-head__eyebrow {
     display: flex;
     align-items: center;
     gap: var(--fh-gap-bound);
     margin: 0;
     font-size: var(--fh-size-control-caps);
     line-height: var(--fh-leading-snug);
-  }
-
-  .fh-head__eyebrow {
     color: var(--fh-color-text-subtle);
     font-family: var(--fh-font-mono);
     letter-spacing: var(--fh-tracking-wider);
     text-transform: uppercase;
   }
-
-  .fh-head__meta { color: var(--fh-color-text-muted); font-size: var(--fh-size-inline-text); }
 
   .fh-head__title {
     display: flex;
