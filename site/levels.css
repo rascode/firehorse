@@ -520,3 +520,33 @@ a.sx-tile:hover .sx-go{color:var(--lv-ink);border-color:var(--lv)}
 .cs-lv a{color:var(--fh-color-text-strong)}
 .wr-live i{background:var(--lv)}
 .sx-crumb i.sx-dot--live{background:var(--lv)}
+/* Callouts in plain words; facts strip with icons and a level ladder (Rascode, 2026-11-20) */
+.fam-pt__text b small{font-family:var(--fh-font-mono);font-size:9.5px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--fh-color-text-subtle)}
+.fam-pt__how{display:block;margin-top:5px;font-size:12.5px;line-height:1.45;color:var(--fh-color-text-muted)}
+.fam-fact .sx-mono{display:inline-flex;align-items:center;gap:7px}
+.fam-fact .sx-mono .fh-icon{inline-size:13px;block-size:13px;color:var(--fh-color-text-muted)}
+.fam-fact b{display:flex;align-items:center;gap:10px}
+.fam-lv{display:inline-flex;gap:3px}
+.fam-lv i{inline-size:6px;block-size:14px;border-radius:2px;background:color-mix(in oklab,var(--fh-color-text) 16%,transparent)}
+.fam-lv i[data-on]{background:var(--lv)}
+.fam-fact b small{font-size:12px;font-weight:400;color:var(--fh-color-text-muted)}
+.fam-fact--acts .site-agents{display:inline-flex}
+
+/* ── Send to an agent: the Home V3 agent cards, edge to edge over the theme's scrim ───────────────────── */
+.lv-agents{position:fixed;inset:0;margin:auto 0;inline-size:100vw;max-inline-size:100vw;block-size:fit-content;max-block-size:100vh;padding:0;border:0;border-block:1px dashed var(--fh-color-etch);background:var(--fh-color-canvas);color:var(--fh-color-text);overflow:auto}
+.lv-agents::backdrop{background:var(--fh-color-scrim)}
+.lv-agents__head{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:24px var(--lv-pad, 56px) 20px;border-bottom:1px dashed var(--fh-color-etch)}
+.lv-agents__head h2{margin:8px 0 0;font-size:28px;font-weight:700;letter-spacing:-.04em;color:var(--fh-color-text-strong)}
+.lv-agents__grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.lv-agents .ag-card{all:unset;box-sizing:border-box;display:flex;flex-direction:column;gap:14px;min-block-size:248px;padding:22px;border-right:1px dashed var(--fh-color-etch);border-bottom:1px dashed var(--fh-color-etch);background:var(--fh-color-surface);cursor:pointer}
+.lv-agents .ag-card:hover{background:color-mix(in oklab,var(--_c) 7%,var(--fh-color-surface))}
+.lv-agents .ag-card:focus-visible{outline:2px solid var(--fh-color-text-strong);outline-offset:-4px}
+.lv-agents .ag-top{display:flex;align-items:flex-start;justify-content:space-between}
+.lv-agents .ag-block{display:grid;place-items:center;inline-size:64px;block-size:64px;border-radius:14px;background:var(--_c);color:var(--fh-color-on-tone)}
+.lv-agents .ag-block .fh-icon{inline-size:28px;block-size:28px}
+.lv-agents .ag-top .sx-mono{font-size:9.5px}
+.lv-agents .ag-card b{display:block;font-size:24px;line-height:1;font-weight:700;letter-spacing:-.04em;color:var(--fh-color-text-strong)}
+.lv-agents .ag-card small{display:block;margin-top:5px;font-size:13px;color:var(--fh-color-text-muted)}
+.lv-agents .ag-go{margin-top:auto;display:flex;align-items:center;justify-content:space-between;padding-top:12px;border-top:1px dashed var(--fh-color-etch-soft);font-family:var(--fh-font-mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--fh-color-text-strong)}
+.lv-agents .ag-go .fh-icon{inline-size:13px;block-size:13px;color:var(--_c)}
+.lv-agents .ag-card code{font-family:var(--fh-font-mono);font-size:11.5px;color:var(--fh-color-text-strong);text-transform:none;letter-spacing:0}

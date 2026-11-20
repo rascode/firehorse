@@ -7,7 +7,7 @@
 import { isPublic, shownStatus, tierOf } from "./release.mjs";
 import { readIndex, entriesOf, tokensOf, familyValues, agentEntry, oneSize, renderedCopy, codeHtml, explodedView, highlight, askLine, EXPLODED_LAYERS } from "./specimen.mjs";
 import { LAYOUT } from "./fh-tag.mjs";
-import { levels, esc, icon, cube, header, footer, work, familyPath, hasFamilyPage } from "./levels.mjs";
+import { levels, esc, icon, cube, header, footer, work, familyPath, hasFamilyPage, agentButton, agentDialog } from "./levels.mjs";
 
 const SIZES = [["xs", "XS"], ["sm", "S"], ["md", "M · default"], ["lg", "L"], ["xl", "XL"]];
 const KIND = { tokens: "Token", parts: "Part", components: "Component", patterns: "Pattern" };
@@ -94,21 +94,23 @@ function familyMain(index, l, lf, i, scope) {
   };
   const pointer = (side, n, label, body, row) => `<div class="fam-pt fam-pt--${side} fam-pt--row${row}"><div class="fam-pt__text"><b><span class="fam-pt__n">${n}</span>${label}</b><span>${body}</span></div><i class="fam-pt__node" aria-hidden="true"></i></div>`;
   const feature = isToken ? "" : `<div class="fam-feature sx-bp" aria-label="${esc(name)}, rendered">${entries.map((e, k) => `<figure class="fam-fig"${forAttr(e, k)}>
-${pointer("l", "05", "Tokens", `${tokens.length} it reads${topTokens.length ? topTokens.map((t) => `<code class="fam-pt__line">${esc(t)}</code>`).join("") : ""}`, 1)}
-${pointer("l", "04", "Classes and attributes", root ? `<code class="fam-pt__line">.${root}</code>${madeOf(e.markup).map((x) => `<code class="fam-pt__line">${esc(x)}</code>`).join("")}` : "Markup only", 2)}
+${pointer("l", "05", "Tokens <small>in your CSS</small>", `${topTokens.map((t) => `<code class="fam-pt__line">${esc(t)}</code>`).join("")}<span class="fam-pt__how">Set them in your theme's CSS file to restyle every ${esc(lf.name)}.</span>`, 1)}
+${pointer("l", "04", "Classes <small>in your HTML</small>", `${root ? `<code class="fam-pt__line">.${root}</code>${madeOf(e.markup).map((x) => `<code class="fam-pt__line">${esc(x)}</code>`).join("")}` : ""}<span class="fam-pt__how">Put these on the element in your page's HTML.</span>`, 2)}
 <div class="fam-stage" data-fh-size="lg">${inert(suffix(oneSize(e.markup), `h-${e.id.replace(/\./g, "-")}`))}</div>
-${pointer("r", "03", "Index ID", `<code>data-fh="${e.id}"</code>, so the audit can trace it`, 1)}
-${pointer("r", "02", "Size", "<code>data-fh-size</code>, XS to XL; shown at L, M by default", 2)}
+${pointer("r", "03", "Index ID <small>in your HTML</small>", `<code class="fam-pt__line">data-fh="${e.id}"</code><span class="fam-pt__how">Its name in Firehorse. Give it to a teammate or an agent to get this exact ${esc(lf.name.toLowerCase())}.</span>`, 1)}
+${pointer("r", "02", "Size <small>in your HTML</small>", `<code class="fam-pt__line">data-fh-size="md"</code><span class="fam-pt__how">On the element or any parent: xs, sm, md, lg or xl. Leave it out for md.</span>`, 2)}
 <figcaption class="sx-mono">${e.id} · ${esc(e.name)} · L</figcaption><svg class="fam-edges" aria-hidden="true"></svg></figure>`).join("")}</div>`;
-  const facts = [["Index ID", `<code>${f.id}</code>`], ...(scope ? [["Family", `<a href="${familyPath(l, lf)}">${lf.name} · ${lf.id}</a>`]] : []),
-    ["Variants", items.length ? `${items.length}${scope ? "" : ` in ${groups.length} group${groups.length > 1 ? "s" : ""}`}` : "One"], ["Sizes", "XS · S · M · L · XL"], ["Default size", "M"],
-    ["Level", `${l.n} · ${l.name}`], isToken ? ["Tokens", setTokens.length] : ["Knobs", values.length || "None"]];
+  const ladder = `<span class="fam-lv">${levels.map((x) => `<i${x === l ? " data-on" : ""}></i>`).join("")}</span><span><b>${l.name}</b> <small>level ${Number(l.n)} of ${levels.length}</small></span>`;
+  const facts = [["hash", "Index ID", `<code>${f.id}</code>`], ...(scope ? [["layers", "Family", `<a href="${familyPath(l, lf)}">${lf.name} · ${lf.id}</a>`]] : []),
+    ["layout-grid", "Variants", items.length ? `${items.length}${scope ? "" : ` in ${groups.length} group${groups.length > 1 ? "s" : ""}`}` : "One"], ["ruler", "Sizes", "XS · S · M · L · XL"], ["maximize-2", "Default size", "M"],
+    ["git-branch", "Level", ladder], isToken ? ["palette", "Tokens", setTokens.length] : ["sliders-horizontal", "Knobs", values.length || "None"]];
   const ttl = `<section class="sx-ttl" aria-labelledby="fam-title"><div>
 <h1 class="sx-display sx-display--fam" id="fam-title">${name}<span>.</span></h1>
 <div class="sx-badges" data-fh-size="md"><span class="fh-badge fh-badge--label">${f.id}</span><span class="fh-badge fh-badge--label">${scope ? `${kind} · ${lf.name}` : kind}</span><span class="fh-badge fh-badge--label">${esc(plain(lf.meta).split(" · ")[0])}</span><span class="fh-badge fh-badge--label" data-tone="${tier === "pro" ? "fuchsia" : "sky"}">${tier === "pro" ? "Pro" : "Free"}</span>${status === "live" ? `<span class="fh-badge fh-badge--label" data-tone="lime">Live</span>` : `<span class="fh-badge fh-badge--label">${status === "hold" ? "On hold" : "Draft"}</span>`}</div>
 <p class="sx-lede sx-lede--fam">${esc(f.summary || plain(lf.blurb))}</p></div>
 ${feature}</section>
-<div class="fam-facts" data-fh-size="sm">${facts.map(([k, v]) => `<div class="fam-fact"><span class="sx-mono">${k}</span><b>${v}</b></div>`).join("")}<div class="fam-fact fam-fact--acts"><button class="fh-button fh-button--etched" type="button" data-fam-copy>${icon("copy")}Copy markup</button><a class="fh-button fh-button--etched fh-button--pill" href="/agents/">Send to an agent</a></div></div>`;
+<div class="fam-facts" data-fh-size="sm">${facts.map(([ic, k, v]) => `<div class="fam-fact"><span class="sx-mono">${icon(ic)}${k}</span><b>${v}</b></div>`).join("")}<div class="fam-fact fam-fact--acts"><button class="fh-button fh-button--etched" type="button" data-fam-copy>${icon("copy")}Copy markup</button>${agentButton()}</div></div>
+<p id="agent-prompt" hidden>${esc(askLine(f.id, scope ? `${lf.name} › ${scope.g.name}` : name))} Read https://firehorse.rascode.dev/llms.txt first and use only fh-* classes and --fh-* tokens.</p>`;
 
   const exploded = EXPLODED_LAYERS.has(f.layer) ? explodedView(f, entries, items, tokens, values) : "";
 
@@ -173,6 +175,7 @@ ${cascade}
 ${pn}
 ${work(l)}
 ${footer()}
+${agentDialog()}
 </div>`;
 }
 

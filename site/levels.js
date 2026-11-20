@@ -58,3 +58,15 @@ if (root) {
     stages.forEach((s) => { s.dataset.fhSize = on ? b.dataset.lvSize : s.dataset.lvOwn; });
   }));
 }
+
+// Send to an agent: the cards panel. Open from any [data-lv-agents-open]; a card sends (site-features.js
+// handles data-agent-send) and the panel closes; Escape, the close button or a click outside the cards close it.
+const agents = document.querySelector("[data-lv-agents]");
+if (agents) {
+  document.querySelectorAll("[data-lv-agents-open]").forEach((b) => b.addEventListener("click", () => agents.showModal()));
+  agents.querySelector("[data-lv-agents-close]")?.addEventListener("click", () => agents.close());
+  agents.addEventListener("click", (e) => {
+    if (e.target === agents) agents.close();
+    else if (e.target.closest("[data-agent-send]")) setTimeout(() => agents.close(), 50);
+  });
+}

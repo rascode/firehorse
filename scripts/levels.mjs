@@ -58,6 +58,24 @@ const statusBadge = (s) => s === "live"
   ? `<span class="fh-badge fh-badge--label" data-tone="lime">Live</span>`
   : `<span class="fh-badge fh-badge--label">${s === "hold" ? "On hold" : "To do"}</span>`;
 
+// Send to an agent (Rascode, 2026-11-20): the Home V3 agent cards in a grid, edge to edge over the theme's scrim.
+// A card sends the page's prompt (#agent-prompt) through site-features.js (data-agent-send), then the panel closes.
+export const AGENT_CARDS = [
+  `<button class="ag-card" type="button" data-agent-send="claude" style="--_c: #D97757"><span class="ag-top"><span class="ag-block"><i class="fh-icon fh-icon--sparkles" aria-hidden="true"></i></span><span class="sx-mono">Chat app</span></span><span><b>Claude</b><small>Anthropic</small></span><span class="ag-go"><span>Send to Claude</span><i class="fh-icon fh-icon--arrow-up-right" aria-hidden="true"></i></span></button>`,
+  `<button class="ag-card" type="button" data-agent-send="chatgpt" style="--_c: #10A37F"><span class="ag-top"><span class="ag-block"><i class="fh-icon fh-icon--bot" aria-hidden="true"></i></span><span class="sx-mono">Chat app</span></span><span><b>ChatGPT</b><small>OpenAI</small></span><span class="ag-go"><span>Send to ChatGPT</span><i class="fh-icon fh-icon--arrow-up-right" aria-hidden="true"></i></span></button>`,
+  `<button class="ag-card" type="button" data-agent-send="cursor" style="--_c: #6B7280"><span class="ag-top"><span class="ag-block"><i class="fh-icon fh-icon--mouse-pointer-2" aria-hidden="true"></i></span><span class="sx-mono">Chat app</span></span><span><b>Cursor</b><small>In your editor</small></span><span class="ag-go"><span>Send to Cursor</span><i class="fh-icon fh-icon--arrow-up-right" aria-hidden="true"></i></span></button>`,
+  `<button class="ag-card" type="button" data-agent-send="lovable" style="--_c: #F2557E"><span class="ag-top"><span class="ag-block"><i class="fh-icon fh-icon--heart" aria-hidden="true"></i></span><span class="sx-mono">Chat app</span></span><span><b>Lovable</b><small>Builds the app</small></span><span class="ag-go"><span>Send to Lovable</span><i class="fh-icon fh-icon--arrow-up-right" aria-hidden="true"></i></span></button>`,
+  `<button class="ag-card" type="button" data-agent-send="bolt" style="--_c: #1389FD"><span class="ag-top"><span class="ag-block"><i class="fh-icon fh-icon--zap" aria-hidden="true"></i></span><span class="sx-mono">Chat app</span></span><span><b>Bolt</b><small>StackBlitz</small></span><span class="ag-go"><span>Send to Bolt</span><i class="fh-icon fh-icon--arrow-up-right" aria-hidden="true"></i></span></button>`,
+  `<button class="ag-card" type="button" data-agent-send="claude-code" style="--_c: #C15F3C"><span class="ag-top"><span class="ag-block"><i class="fh-icon fh-icon--terminal" aria-hidden="true"></i></span><span class="sx-mono">Command line</span></span><span><b>Claude Code</b><small>Anthropic</small></span><span class="ag-go"><code>claude "…"</code><i class="fh-icon fh-icon--copy" aria-hidden="true"></i></span></button>`,
+  `<button class="ag-card" type="button" data-agent-send="codex" style="--_c: #0E8A6B"><span class="ag-top"><span class="ag-block"><i class="fh-icon fh-icon--code" aria-hidden="true"></i></span><span class="sx-mono">Command line</span></span><span><b>Codex CLI</b><small>OpenAI</small></span><span class="ag-go"><code>codex "…"</code><i class="fh-icon fh-icon--copy" aria-hidden="true"></i></span></button>`,
+  `<button class="ag-card" type="button" data-agent-send="gemini-cli" style="--_c: #7B6CF6"><span class="ag-top"><span class="ag-block"><i class="fh-icon fh-icon--sparkle" aria-hidden="true"></i></span><span class="sx-mono">Command line</span></span><span><b>Gemini CLI</b><small>Google</small></span><span class="ag-go"><code>gemini -p "…"</code><i class="fh-icon fh-icon--copy" aria-hidden="true"></i></span></button>`
+];
+export const agentButton = () => `<button class="fh-button fh-button--etched" type="button" data-lv-agents-open aria-haspopup="dialog">${icon("send")}Send to an agent</button>`;
+export const agentDialog = () => `<dialog class="lv-agents" data-lv-agents aria-labelledby="lv-agents-title">
+<div class="lv-agents__head"><div><span class="sx-mono">Send to an agent</span><h2 id="lv-agents-title">Build with Firehorse in the agent you already use.</h2></div>
+<button class="fh-button fh-button--ghost fh-button--icon" type="button" data-lv-agents-close aria-label="Close">${icon("x")}</button></div>
+<div class="lv-agents__grid">${AGENT_CARDS.join("")}</div></dialog>`;
+
 const GHOST = `<span class="sx-ghost" style="inline-size: 100%; block-size: 30%"></span><span class="sx-ghost" style="inline-size: 46%; block-size: 50%"></span><span class="sx-ghost" style="inline-size: 46%; block-size: 50%"></span>`;
 const ghosts = (...rows) => rows.map(([w, h]) => `<span class="sx-ghost" style="inline-size: ${w}%; block-size: ${h}"></span>`).join("");
 const swatches = (tones) => tones.map((t) => `<span class="sx-sw" data-tone="${t}"></span>`).join("") + `<span class="sx-sw sx-sw--ink"></span>`;
@@ -86,7 +104,7 @@ function hero(l) {
     return `<span class="sx-lead" style="inset-block-start: ${top}px"></span><span class="sx-lab${on ? " sx-lab--on" : ""}" style="inset-block-start: ${top}px">${dot}<span>${x.n}</span><b>${text}</b></span>`;
   }).join("\n");
   const acts = l.v1
-    ? `<div class="sx-acts" data-fh-size="md"><a class="fh-button fh-button--etched fh-button--pill" href="/agents/">Send to an agent</a><a class="fh-button fh-button--ghost" href="/agent/index.md">Open the Index</a></div>`
+    ? `<div class="sx-acts" data-fh-size="md">${agentButton()}<a class="fh-button fh-button--ghost" href="/agent/index.md">Open the Index</a></div><p id="agent-prompt" hidden>Build with the Firehorse ${l.name.toLowerCase()} (${l.families?.map((f) => f.id).join(", ")}). Read https://firehorse.rascode.dev/llms.txt first and use only fh-* classes and --fh-* tokens.</p>`
     : `<div class="sx-acts"><span data-fh-size="md"><span class="fh-badge fh-badge--label">Coming soon</span></span></div>`;
   return `<section class="sx-hero sx-bp" aria-labelledby="lv-title">
 <span class="sx-cross" style="inset-inline-start: 45px; inset-block-start: 45px"></span><span class="sx-cross" style="inset-inline-end: 45px; inset-block-start: 45px"></span><span class="sx-cross" style="inset-inline-start: 45px; inset-block-end: 45px"></span><span class="sx-cross" style="inset-inline-end: 45px; inset-block-end: 45px"></span>
@@ -201,6 +219,7 @@ ${header(l)}
 ${inner.join("\n")}
 ${work(l)}
 ${footer()}
+${agentDialog()}
 </div>
 `;
 }
