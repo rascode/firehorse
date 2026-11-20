@@ -2092,14 +2092,12 @@ Cards led by a cube: the value is the headline, the text says what it measures. 
 
 ### CUB-3 · Facts list
 
+A short row of facts, each a value Cube and the word for what it counts. Built from parts only: the Cube draws the value; the list places the facts and walks the hue from the list's tone, so the facts read as one family. One size sets every cube and word; density moves the space between facts. Each row runs extra small to extra large.
+
 #### CUB-3.1 · Facts list
 
 ```html
-<ul class="fh-cubes" data-tone="teal">
-  <li><b class="fh-cube" data-fh="CUB-3.1">$1,250</b> fixed</li>
-  <li><b class="fh-cube" data-fh="CUB-3.1">14</b> days</li>
-  <li><b class="fh-cube" data-fh="CUB-3.1">4</b> deliverables</li>
-</ul>
+<div class="fh-cluster" style="flex-wrap: nowrap; align-items: flex-start"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><ul class="fh-cubes" data-tone="teal" data-fh="CUB-3.1"><li><b class="fh-cube" data-fh="CUB-3.1">$1,250</b>fixed</li><li><b class="fh-cube" data-fh="CUB-3.1">14</b>days</li><li><b class="fh-cube" data-fh="CUB-3.1">4</b>deliverables</li></ul></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><ul class="fh-cubes" data-tone="teal" data-fh="CUB-3.1"><li><b class="fh-cube" data-fh="CUB-3.1">$1,250</b>fixed</li><li><b class="fh-cube" data-fh="CUB-3.1">14</b>days</li><li><b class="fh-cube" data-fh="CUB-3.1">4</b>deliverables</li></ul></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><ul class="fh-cubes" data-tone="teal" data-fh="CUB-3.1"><li><b class="fh-cube" data-fh="CUB-3.1">$1,250</b>fixed</li><li><b class="fh-cube" data-fh="CUB-3.1">14</b>days</li><li><b class="fh-cube" data-fh="CUB-3.1">4</b>deliverables</li></ul></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><ul class="fh-cubes" data-tone="teal" data-fh="CUB-3.1"><li><b class="fh-cube" data-fh="CUB-3.1">$1,250</b>fixed</li><li><b class="fh-cube" data-fh="CUB-3.1">14</b>days</li><li><b class="fh-cube" data-fh="CUB-3.1">4</b>deliverables</li></ul></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><ul class="fh-cubes" data-tone="teal" data-fh="CUB-3.1"><li><b class="fh-cube" data-fh="CUB-3.1">$1,250</b>fixed</li><li><b class="fh-cube" data-fh="CUB-3.1">14</b>days</li><li><b class="fh-cube" data-fh="CUB-3.1">4</b>deliverables</li></ul></div></div>
 ```
 
 ## HGR · Heading group

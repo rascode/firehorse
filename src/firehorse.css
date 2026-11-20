@@ -281,6 +281,7 @@
 @import "./patterns/window-frame.css";
 @import "./patterns/letter.css";
 @import "./patterns/panel.css";
+@import "./patterns/facts-list.css";
 
 /* utilities */
 @import "./utilities/tone.css";

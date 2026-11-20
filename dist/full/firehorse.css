@@ -12842,37 +12842,6 @@
     }
   }
 
-  .fh-cubes {
-    align-items: center;
-    gap: var(--fh-gap-related) var(--fh-gap-grouped-wide);
-    flex-wrap: wrap;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    display: flex;
-
-    & > li {
-      align-items: center;
-      gap: var(--fh-gap-related);
-      color: var(--fh-color-text-muted);
-      font-family: var(--fh-font-mono);
-      font-size: var(--fh-type-fine);
-      font-weight: var(--fh-weight-medium);
-      letter-spacing: var(--fh-tracking-wider);
-      text-transform: uppercase;
-      white-space: nowrap;
-      display: inline-flex;
-    }
-
-    & > li:nth-child(3n+2) .fh-cube {
-      --_cube: oklch(from var(--fh-tone) l c calc(h + 28));
-    }
-
-    & > li:nth-child(3n+3) .fh-cube {
-      --_cube: oklch(from var(--fh-tone) l c calc(h + 56));
-    }
-  }
-
   .fh-handle {
     --_c: var(--fh-handle-color, var(--fh-color-etch));
     --_on: var(--fh-handle-color-active, var(--fh-tone, var(--fh-color-text)));
@@ -27597,6 +27566,37 @@
       border-inline-start: var(--fh-border-thin) var(--fh-card-border-style, dashed) var(--fh-color-etch);
       grid-column: -2;
       margin-inline-start: calc(-1 * var(--fh-border-thin));
+    }
+  }
+
+  .fh-cubes {
+    align-items: center;
+    gap: var(--fh-gap-related) var(--fh-cubes-gap, var(--fh-gap-grouped-wide));
+    flex-wrap: wrap;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+
+    & > li {
+      align-items: center;
+      gap: var(--fh-size-gap);
+      color: var(--fh-color-text-muted);
+      font-family: var(--fh-font-mono);
+      font-size: var(--fh-size-control-caps);
+      font-weight: var(--fh-weight-medium);
+      letter-spacing: var(--fh-tracking-wider);
+      text-transform: uppercase;
+      white-space: nowrap;
+      display: inline-flex;
+    }
+
+    &[data-tone] > li:nth-child(3n+2) .fh-cube {
+      --_cube: oklch(from var(--fh-tone) l c calc(h + var(--fh-cubes-walk, 28deg)));
+    }
+
+    &[data-tone] > li:nth-child(3n+3) .fh-cube {
+      --_cube: oklch(from var(--fh-tone) l c calc(h + 2 * var(--fh-cubes-walk, 28deg)));
     }
   }
 }
