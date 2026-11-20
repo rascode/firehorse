@@ -38,7 +38,7 @@
  * selected layer is marked by its frame and fill, nothing lifts, slides, sweeps or draws.
  * Widths: from the Wide tier (64rem) the pill lane shows; under the Regular tier (48rem) the plates lie flat in a
  * list with each callout under its plate. Neutral, never the accent; light and dark both read from the etch tokens.
- * Knobs: --fh-exploded-pitch (a layer's row, 10rem), --fh-exploded-plate (a plate's width, 32.5rem),
+ * Knobs: --fh-exploded-pitch (a layer's row, 8rem), --fh-exploded-plate (a plate's width, 32.5rem),
  *   --fh-exploded-tilt-x (58deg), --fh-exploded-tilt-z (-34deg), --fh-exploded-lift (-1.875rem),
  *   --fh-exploded-shift (-1.375rem), --fh-exploded-callout (the callout column's widest, 31.25rem).
  */
@@ -50,7 +50,7 @@
     --_strong: var(--fh-border-thick) solid var(--fh-color-text-strong);
     --_grid: color-mix(in oklab, var(--fh-color-scaffold) 50%, transparent);
     --_grid-fine: color-mix(in oklab, var(--fh-color-scaffold) 20%, transparent);
-    --_pitch: var(--fh-exploded-pitch, 10rem);
+    --_pitch: var(--fh-exploded-pitch, 8rem);
     --_plate: var(--fh-exploded-plate, 32.5rem);
     --_tilt: rotateX(var(--fh-exploded-tilt-x, 58deg)) rotateZ(var(--fh-exploded-tilt-z, -34deg));
     --_motion-lift: var(--fh-duration-enter) var(--fh-ease-spring);
@@ -113,7 +113,7 @@
     grid-template-columns: [pill] auto [plate] minmax(0, 1fr) [lead] minmax(3rem, 6rem) [callout] minmax(0, var(--fh-exploded-callout, 31.25rem));
     column-gap: var(--fh-gap-related);
     margin: 0;
-    padding: var(--fh-gap-sectioned) 0 calc(var(--_pitch) * 0.5);
+    padding: var(--fh-gap-sectioned) 0 calc(var(--_plate) * 0.2);
     list-style: none;
   }
   .fh-exploded__layer {
