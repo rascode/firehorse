@@ -368,56 +368,6 @@
       "tier": "free"
     },
     {
-      "id": "FND",
-      "name": "Fender",
-      "category": "design-patterns",
-      "status": "live",
-      "tier": "free",
-      "versions": {
-        "FND": 2
-      }
-    },
-    {
-      "id": "CIN",
-      "name": "Cinch",
-      "category": "design-patterns",
-      "status": "live",
-      "tier": "free",
-      "versions": {
-        "CIN": 1
-      }
-    },
-    {
-      "id": "PNL",
-      "name": "Offset panel",
-      "category": "design-patterns",
-      "status": "live",
-      "tier": "free",
-      "versions": {
-        "PNL": 2
-      }
-    },
-    {
-      "id": "ESP",
-      "name": "Etched split",
-      "category": "design-patterns",
-      "status": "live",
-      "tier": "free",
-      "versions": {
-        "ESP": 1
-      }
-    },
-    {
-      "id": "CTB",
-      "name": "CTA band",
-      "category": "design-patterns",
-      "status": "live",
-      "tier": "free",
-      "versions": {
-        "CTB": 1
-      }
-    },
-    {
       "id": "BTN",
       "name": "Button",
       "category": "actions",

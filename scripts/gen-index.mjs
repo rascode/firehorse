@@ -14,7 +14,9 @@ import { readFileSync, writeFileSync, mkdirSync, readdirSync, statSync } from "n
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parse } from "node-html-parser";
-import { allMain, pageOf } from "./pages.mjs";
+import { allMain, pageOf, inSource } from "./pages.mjs";
+// A family that lives only in an Index-only source links to its level landing (site/levels.json), else /components/.
+const levelOf = Object.fromEntries(JSON.parse(readFileSync(new URL("../site/levels.json", import.meta.url), "utf8")).levels.flatMap((l) => (l.families ?? []).map((f) => [f.id, `/${l.key}/`])));
 import { snippet as snip, ownersOf, NON_ROOT } from "./fh-tag.mjs";
 import { isPublic, shownStatus, tierOf, releaseIds } from "./release.mjs";
 import { hasSpecimen, specimenPath } from "./specimen.mjs";
@@ -85,7 +87,7 @@ for (const el of all) {
   const markup = el.tagName === "SECTION" ? "" : clean(snippet(el, stage ? "stage" : "outer"));
   const groupNames = (el.getAttribute("data-fh-groups") || "").split("|").map((s) => s.trim()).filter(Boolean);
   const page = pageOf(el);
-  families.set(id, { id, name, section: sectionOf(el), anchor: anchorOf(el), page, url: hasSpecimen(id) ? base + specimenPath({ id, name, page }) : `${base}${page}#${id}`, summary, classes: classesOf(markup), markup, groups: [], variants: [], el, groupNames, groupEls: new Map() });
+  families.set(id, { id, name, section: sectionOf(el), anchor: anchorOf(el), page, url: inSource(el) ? `${base}${levelOf[id] ?? "/components/"}` : hasSpecimen(id) ? base + specimenPath({ id, name, page }) : `${base}${page}#${id}`, summary, classes: classesOf(markup), markup, groups: [], variants: [], el, groupNames, groupEls: new Map() });
 }
 const inside = (el, host) => { for (let e = el.parentNode; e; e = e.parentNode) if (e === host) return true; return false; };
 // Group elements: a demo (has its own head and stage) or a row that names a set of variants.

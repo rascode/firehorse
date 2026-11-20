@@ -999,1642 +999,6 @@ A quiet abstract picture behind a whole page or app: soft tone fields under the 
 </ul>
 ```
 
-### FND · Fender
-
-A long page that changes gear partway. A note closes the first chapter and opens a tinted band that hangs down the rest of the page, the way a fender hangs down the side of a saddle: through the next section, under its full-width content and through a tall footer to the bottom.
-
-```html
-<div class="fh-page">
-  <main class="fh-main" data-fh="FND">
-    <section class="fh-section">
-      <div class="fh-grid" data-cols="3" style="--fh-grid-min: 6rem">
-        <div class="fh-card fh-card--solid" data-fh-slot="items" data-fh="CRD">Example</div>
-        <div class="fh-card fh-card--solid" data-fh-slot="items" data-fh="CRD">Example</div>
-        <div class="fh-card fh-card--solid" data-fh-slot="items" data-fh="CRD">Example</div>
-      </div>
-      
-        <p class="fh-label">Closing note</p>
-        <p class="fh-body-sm fh-muted">Ends the first chapter and opens the panel.</p>
-      
-    </section>
-    <section class="fh-section fh-section--ruled">
-      <header class="fh-section-head fh-panel-inset" data-fh="PNL" data-fh-slot="body">
-        <div><b>02</b> Next chapter<h3 class="fh-h5">Stepped onto the panel</h3></div>
-      </header>
-      <div class="fh-grid" data-cols="2" style="--fh-grid-min: 8rem">
-        <div class="fh-card" data-fh-slot="items" data-fh="CRD">Wide content runs across both tones</div>
-        <div class="fh-card" data-fh-slot="items" data-fh="CRD">and keeps its own width</div>
-      </div>
-    </section>
-  </main>
-  <footer class="fh-footer fh-footer--tall" data-fh="FND">
-    <nav class="fh-footer__columns" aria-label="Sample footer">
-      <div class="fh-footer__column" data-tone="teal"><h2>Docs</h2><ul><li><a href="#fender">Design patterns</a></li></ul></div>
-      <div class="fh-footer__column" data-tone="violet"><h2>Agents</h2><ul><li><a href="#fender">Index</a></li></ul></div>
-      <div class="fh-footer__column" data-tone="accent"><h2>Studio</h2><ul><li><a href="#fender">Contact</a></li></ul></div>
-    </nav>
-  </footer>
-  <div class="fh-panel" aria-hidden="true" data-fh="FND"></div>
-</div>
-```
-
-### CIN · Cinch
-
-A page's opening argument, right under its sub-nav: the claim on the left, the substance on the right, held together by one line the way a cinch holds both sides of a saddle. Two panes, two tones, one number to end on.
-
-```html
-<section class="fh-section fh-section--flush" aria-labelledby="cinch-demo-heading">
-  <div class="fh-etched-split fh-etched-split--roomy fh-bleed" data-fh="CIN">
-    <div class="fh-etched-split__pane fh-crosses" data-fh="CTB" data-fh-slot="body">
-      <div class="fh-stack">
-        <p class="fh-eyebrow-pill" data-tone="rose" data-fh="EYE-1.1" data-fh-slot="eyebrow"><span class="fh-badge fh-badge--dot fh-badge--live" aria-hidden="true"></span><span>Why it matters</span></p>
-        <h2 id="cinch-demo-heading" class="fh-h2">A design system that ships the layouts, not only the parts.</h2>
-      </div>
-    </div>
-    <div class="fh-etched-split__pane fh-crosses" data-fh="CTB" data-fh-slot="body">
-      <div class="fh-stack">
-        <p class="fh-eyebrow-pill" data-tone="orange" data-fh="EYE-1.1" data-fh-slot="eyebrow"><span class="fh-badge fh-badge--dot fh-badge--live" aria-hidden="true"></span><span>The design pattern</span></p>
-        <p class="fh-subtitle-2">Every design pattern has an ID, a live demo and the rules that keep its fit, so a person or an agent can cut it again in any theme.</p>
-        <p class="fh-body fh-muted">Design patterns at launch: <strong>2</strong>, plus 3 building blocks.</p>
-      </div>
-    </div>
-  </div>
-</section>
-```
-
-### PNL · Offset panel
-
-A tinted column that begins where you mark it and runs to the bottom of the page, through every section below and the footer. Its fill against the open canvas splits the page in two tones; its dashed edges run the full height. Content stepping onto it takes `.fh-panel-inset`. Fender is built on it.
-
-```html
-<div class="fh-page">
-  <main class="fh-main" data-fh="PNL">
-    <section class="fh-section">
-      <p class="fh-label">Section</p>
-      
-        <p class="fh-label">The panel starts here</p>
-        <p class="fh-body-sm fh-muted">data-fh-panel-start on any element.</p>
-      
-    </section>
-    <section class="fh-section fh-section--ruled">
-      <header class="fh-section-head fh-panel-inset" data-fh-slot="body">
-        <div><h3 class="fh-h5">Next section</h3><p class="fh-body-sm fh-muted">On the panel, stepped off its edge.</p></div>
-      </header>
-    </section>
-  </main>
-  <footer class="fh-footer fh-footer--tall" data-fh="PNL">
-    <nav class="fh-footer__columns" aria-label="Sample footer">
-      <div class="fh-footer__column" data-tone="teal"><h2>Docs</h2><ul><li><a href="#offset-panel">Layout</a></li></ul></div>
-      <div class="fh-footer__column" data-tone="violet"><h2>Agents</h2><ul><li><a href="#offset-panel">Index</a></li></ul></div>
-    </nav>
-  </footer>
-  <div class="fh-panel" aria-hidden="true" data-fh="PNL"></div>
-</div>
-```
-
-### ESP · Etched split
-
-A full-bleed pair that breaks out of the content column while its copy still lines up with the content edge on both sides. Stacks when the page is narrow. `--roomy` gives each pane the full section rhythm. Cinch is built on it.
-
-```html
-<div class="fh-etched-split fh-bleed" data-fh="CIN">
-  <div class="fh-etched-split__pane fh-crosses" data-fh="CTB" data-fh-slot="body">
-    <div class="fh-stack fh-stack--lg">
-      <p class="fh-eyebrow-pill" data-tone="rose" data-fh="EYE-1.1" data-fh-slot="eyebrow"><span class="fh-badge fh-badge--dot fh-badge--live"></span>Why it matters</p>
-      <h3 class="fh-h2">Most systems fail at the seams, not the center</h3>
-      <p class="fh-subtitle-2">Each tool works on its own. The cost shows up where data crosses from one to the next: re-keyed orders, stale reports, follow-ups nobody owns.</p>
-    </div>
-  </div>
-  <div class="fh-etched-split__pane fh-crosses" data-fh="CTB" data-fh-slot="body">
-    <div class="fh-stack fh-stack--lg">
-      <p class="fh-eyebrow-pill" data-tone="orange" data-fh="EYE-1.1" data-fh-slot="eyebrow"><span class="fh-badge fh-badge--dot fh-badge--live"></span>The approach</p>
-      <ul class="fh-checklist" data-tone="orange" data-fh="CKL" data-fh-slot="body">
-        <li>Map every hand-off between systems</li>
-        <li>Fix the model before adding automation</li>
-        <li>Instrument it so problems surface first</li>
-      </ul>
-    </div>
-  </div>
-</div>
-```
-
-### CTB · CTA band
-
-The closing ask. A display-size title and the actions on the left; the proof on the right behind a dashed seam: what it costs and takes, who you'll talk to, one line of fine print. A short tone bar rides the top edge. Stacks when the slot is narrow; label, heading, lede and actions on their own still make the simple band.
-
-```html
-<div class="fh-cta-band fh-crosses" data-tone="accent" data-fh="CTB">
-  <div class="fh-cta-band__main">
-    <p class="fh-eyebrow-pill" data-tone="live" data-fh="EYE-1.1" data-fh-slot="eyebrow"><span class="fh-badge fh-badge--dot fh-badge--live" aria-hidden="true"></span>Booking November</p>
-    <h2 class="fh-cta-band__title" data-fh-slot="title">Ready when <em>the path is clear.</em></h2>
-    <p class="fh-subtitle-1">Two weeks from kickoff to a site your team can run. Fixed price, no retainer, and everything we build is yours.</p>
-    <div class="fh-hero__actions">
-      <a class="fh-button" href="#cta-band" data-fh="BTN" data-fh-slot="actions">Book a call</a>
-      <a class="fh-button fh-button--etched" href="#cta-band" data-fh="BTN-2.1" data-fh-slot="actions">See pricing</a>
-    </div>
-  </div>
-  <aside class="fh-cta-band__aside" aria-label="What to expect">
-    <ul class="fh-cubes" data-fh="CUB-3" data-fh-slot="media">
-      <li><b class="fh-cube" data-fh-size="lg" data-fh="CUB">$1,250</b> fixed</li>
-      <li><b class="fh-cube" data-fh-size="lg" data-fh="CUB">14</b> days</li>
-      <li><b class="fh-cube" data-fh-size="lg" data-fh="CUB">4</b> deliverables</li>
-    </ul>
-    <div class="fh-cta-band__people">
-      <div class="fh-avatars" role="group" aria-label="Your team" data-fh="AVT" data-fh-slot="who"><span class="fh-avatar" data-face data-fh="AVT"><img src="img/avatars/ava.webp" alt="Ava"></span><span class="fh-avatar" data-face data-fh="AVT"><img src="img/avatars/cole.webp" alt="Cole"></span><span class="fh-avatar" data-face data-fh="AVT"><img src="img/avatars/maya.webp" alt="Maya"></span></div>
-      <span>Talk to <b>Ava, Cole or Maya</b>. Replies within a day.</span>
-    </div>
-    <p class="fh-cta-band__fine" data-fh-slot="note">30-minute call · No prep needed</p>
-  </aside>
-</div>
-```
-
-### BTN · Button
-
-One button on the size scale's control rail. Four styles: Solid (the default, the text colour as the fill), `--soft` (the one gray), `--etched` (a frost inside the dashed etch) and `--ghost`. Three shapes: the flat 3px rect, `--pill` and `--icon` (with `--pill`, a disc). `data-tone` colours any style, held legible on light and dark. Size is `data-fh-size` on the button or any ancestor, XS to XL; there are no size classes. Busy, disabled and pressed are states. A `fh-button__menu` glyph makes it the menu button: three bars that cross while open.
-
-```html
-<!-- BTN-1.1 · Solid › Solid -->
-<a class="fh-button" href="#c-button" data-fh="BTN-1.1"><span class="fh-roll">Discuss a project</span></a>
-
-<!-- BTN-1.2 · Solid › Solid, toned -->
-<a class="fh-button" href="#c-button" data-tone="sky" data-fh="BTN-1.2">Start a trial</a>
-
-<!-- BTN-1.3 · Solid › Large -->
-<a class="fh-button" data-fh-size="lg" href="#c-button" data-fh="BTN-1.3">Discuss a project</a>
-
-<!-- BTN-1.4 · Solid › Large, toned -->
-<a class="fh-button" data-fh-size="lg" href="#c-button" data-tone="sky" data-fh="BTN-1.4">Start a trial</a>
-
-<!-- BTN-1.5 · Solid › Small -->
-<button class="fh-button" data-fh-size="sm" type="button" data-fh="BTN-1.5">Log</button>
-
-<!-- BTN-1.6 · Solid › Accent -->
-<button class="fh-button" data-tone="accent" type="button" data-fh="BTN-1.6">Book the call</button>
-
-<!-- BTN-1.7 · Solid › Extra large -->
-<a class="fh-button" data-fh-size="xl" href="#c-button" data-fh="BTN-1.7">Get Firehorse</a>
-
-<!-- BTN-2.1 · Quiet › Etched -->
-<button class="fh-button fh-button--etched" type="button" data-fh="BTN-2.1">Cancel</button>
-
-<!-- BTN-2.2 · Quiet › Ghost -->
-<button class="fh-button fh-button--ghost" type="button" data-fh="BTN-2.2">Skip</button>
-
-<!-- BTN-2.3 · Quiet › Soft -->
-<button class="fh-button fh-button--soft" type="button" data-fh="BTN-2.3">Save draft</button>
-
-<!-- BTN-2.4 · Quiet › Soft, toned -->
-<button class="fh-button fh-button--soft" type="button" data-tone="lime" data-fh="BTN-2.4">Approve</button>
-
-<!-- BTN-2.5 · Quiet › Etched, toned -->
-<button class="fh-button fh-button--etched" type="button" data-tone="violet" data-fh="BTN-2.5">Preview</button>
-
-<!-- BTN-2.6 · Quiet › Ghost, toned -->
-<button class="fh-button fh-button--ghost" type="button" data-tone="danger" data-fh="BTN-2.6">Delete</button>
-
-<!-- BTN-3.1 · States › Busy -->
-<button class="fh-button" type="button" aria-busy="true" data-fh="BTN-3.1">Saving</button>
-
-<!-- BTN-3.2 · States › Disabled -->
-<button class="fh-button" type="button" disabled data-fh="BTN-3.2">Disabled</button>
-
-<!-- BTN-3.3 · States › Pressed -->
-<button class="fh-button fh-button--soft" type="button" aria-pressed="true" data-fh="BTN-3.3">Following</button>
-
-<!-- BTN-4.1 · Icon › Disc -->
-<button class="fh-button fh-button--icon fh-button--pill" type="button" aria-label="Typeface" data-fh="BTN-4.1"><i class="fh-icon fh-icon--type" aria-hidden="true"></i></button>
-
-<!-- BTN-4.2 · Icon › Disc, tone -->
-<button class="fh-button fh-button--icon fh-button--pill" type="button" data-tone="accent" aria-label="Theme colour" data-fh="BTN-4.2"><i class="fh-icon fh-icon--palette" aria-hidden="true"></i></button>
-
-<!-- BTN-4.3 · Icon › Icon, ghost -->
-<button class="fh-button fh-button--ghost fh-button--icon" type="button" aria-label="Copy link" data-fh="BTN-4.3"><i class="fh-icon fh-icon--copy" aria-hidden="true"></i></button>
-
-<!-- BTN-4.4 · Icon › Icon, etched -->
-<button class="fh-button fh-button--etched fh-button--icon" type="button" aria-label="Search" data-fh="BTN-4.4"><i class="fh-icon fh-icon--search" aria-hidden="true"></i></button>
-
-<!-- BTN-5.1 · Pill › Etched pill -->
-<button class="fh-button fh-button--etched fh-button--pill" type="button" data-fh="BTN-5.1">Send to an agent</button>
-
-<!-- BTN-5.2 · Pill › Solid pill -->
-<a class="fh-button fh-button--pill" href="#c-button" data-fh="BTN-5.2">Get Firehorse</a>
-
-<!-- BTN-6.1 · Menu › Menu -->
-<button class="fh-button fh-button--ghost fh-button--icon" type="button" aria-label="Menu" aria-expanded="false" data-toggle data-fh="BTN-6.1"><span class="fh-button__menu" aria-hidden="true"></span></button>
-
-<!-- BTN-6.2 · Menu › Menu with label -->
-<button class="fh-button fh-button--etched fh-button--pill" type="button" aria-expanded="false" data-toggle data-fh="BTN-6.2"><span class="fh-button__menu" aria-hidden="true"></span><span class="fh-button__label" data-closed="Menu" data-open="Close"></span></button>
-
-<!-- BTN-6.3 · Menu › Back arrow -->
-<button class="fh-button fh-button--etched fh-button--icon fh-button--pill" type="button" aria-label="Menu" aria-expanded="false" data-fh-morph="arrow" data-toggle data-fh="BTN-6.3"><span class="fh-button__menu" aria-hidden="true"></span></button>
-
-<!-- BTN-6.4 · Menu › Etched menu -->
-<button class="fh-button fh-button--etched fh-button--icon fh-button--pill" type="button" aria-label="Menu" aria-expanded="false" data-toggle data-fh="BTN-6.4"><span class="fh-button__menu" aria-hidden="true"></span></button>
-
-<!-- BTN-6.5 · Menu › Soft menu -->
-<button class="fh-button fh-button--soft fh-button--icon" type="button" aria-label="Menu" aria-expanded="false" data-toggle data-fh="BTN-6.5"><span class="fh-button__menu" aria-hidden="true"></span></button>
-```
-
-### ACT · Action & link
-
-Section CTAs and card actions: mono caps with a dashed underline and an arrow, at the caption size or one step larger (`--lg`), each in the ink or a tone (`data-tone`). Text links for running copy. A scroll cue is a line of heavy mono caps that ends in a down arrow, for under a hero; underline a phrase in it with `fh-action__phrase`.
-
-```html
-<!-- ACT-1.1 · Action › Action -->
-<div class="fh-cluster"><span data-fh-size="xs"><a class="fh-action" data-fh="ACT-1.1" href="#c-action">View all</a></span><span data-fh-size="sm"><a class="fh-action" data-fh="ACT-1.1" href="#c-action">View all</a></span><span data-fh-size="md"><a class="fh-action" data-fh="ACT-1.1" href="#c-action">View all</a></span><span data-fh-size="lg"><a class="fh-action" data-fh="ACT-1.1" href="#c-action">View all</a></span><span data-fh-size="xl"><a class="fh-action" data-fh="ACT-1.1" href="#c-action">View all</a></span></div>
-
-<!-- ACT-1.2 · Action › Toned -->
-<div class="fh-cluster"><span data-fh-size="xs"><a class="fh-action" data-fh="ACT-1.2" data-tone="teal" href="#c-action">View all</a></span><span data-fh-size="sm"><a class="fh-action" data-fh="ACT-1.2" data-tone="teal" href="#c-action">View all</a></span><span data-fh-size="md"><a class="fh-action" data-fh="ACT-1.2" data-tone="teal" href="#c-action">View all</a></span><span data-fh-size="lg"><a class="fh-action" data-fh="ACT-1.2" data-tone="teal" href="#c-action">View all</a></span><span data-fh-size="xl"><a class="fh-action" data-fh="ACT-1.2" data-tone="teal" href="#c-action">View all</a></span></div>
-
-<!-- ACT-2.1 · Link › Text link -->
-<div class="fh-cluster"><span data-fh-size="xs"><p class="fh-body-sm">Read the <a class="fh-link" data-fh="ACT-2.1" href="#c-action">size scale plan</a>.</p></span><span data-fh-size="sm"><p class="fh-body-sm">Read the <a class="fh-link" data-fh="ACT-2.1" href="#c-action">size scale plan</a>.</p></span><span data-fh-size="md"><p class="fh-body-sm">Read the <a class="fh-link" data-fh="ACT-2.1" href="#c-action">size scale plan</a>.</p></span><span data-fh-size="lg"><p class="fh-body-sm">Read the <a class="fh-link" data-fh="ACT-2.1" href="#c-action">size scale plan</a>.</p></span><span data-fh-size="xl"><p class="fh-body-sm">Read the <a class="fh-link" data-fh="ACT-2.1" href="#c-action">size scale plan</a>.</p></span></div>
-
-<!-- ACT-2.2 · Link › Quiet link -->
-<div class="fh-cluster"><span data-fh-size="xs"><p class="fh-body-sm">Read the <a class="fh-link fh-link--quiet" data-fh="ACT-2.2" href="#c-action">size scale plan</a>.</p></span><span data-fh-size="sm"><p class="fh-body-sm">Read the <a class="fh-link fh-link--quiet" data-fh="ACT-2.2" href="#c-action">size scale plan</a>.</p></span><span data-fh-size="md"><p class="fh-body-sm">Read the <a class="fh-link fh-link--quiet" data-fh="ACT-2.2" href="#c-action">size scale plan</a>.</p></span><span data-fh-size="lg"><p class="fh-body-sm">Read the <a class="fh-link fh-link--quiet" data-fh="ACT-2.2" href="#c-action">size scale plan</a>.</p></span><span data-fh-size="xl"><p class="fh-body-sm">Read the <a class="fh-link fh-link--quiet" data-fh="ACT-2.2" href="#c-action">size scale plan</a>.</p></span></div>
-
-<!-- ACT-3.1 · Cue › Scroll cue -->
-<div class="fh-cluster"><span data-fh-size="xs"><p class="fh-action fh-action--cue" data-fh="ACT-3.1">Built for <u class="fh-action__phrase">modern workflows</u></p></span><span data-fh-size="sm"><p class="fh-action fh-action--cue" data-fh="ACT-3.1">Built for <u class="fh-action__phrase">modern workflows</u></p></span><span data-fh-size="md"><p class="fh-action fh-action--cue" data-fh="ACT-3.1">Built for <u class="fh-action__phrase">modern workflows</u></p></span><span data-fh-size="lg"><p class="fh-action fh-action--cue" data-fh="ACT-3.1">Built for <u class="fh-action__phrase">modern workflows</u></p></span><span data-fh-size="xl"><p class="fh-action fh-action--cue" data-fh="ACT-3.1">Built for <u class="fh-action__phrase">modern workflows</u></p></span></div>
-
-<!-- ACT-3.2 · Cue › Scroll cue, toned -->
-<div class="fh-cluster"><span data-fh-size="xs"><p class="fh-action fh-action--cue" data-fh="ACT-3.2" data-tone="teal">Built for <u class="fh-action__phrase">modern workflows</u></p></span><span data-fh-size="sm"><p class="fh-action fh-action--cue" data-fh="ACT-3.2" data-tone="teal">Built for <u class="fh-action__phrase">modern workflows</u></p></span><span data-fh-size="md"><p class="fh-action fh-action--cue" data-fh="ACT-3.2" data-tone="teal">Built for <u class="fh-action__phrase">modern workflows</u></p></span><span data-fh-size="lg"><p class="fh-action fh-action--cue" data-fh="ACT-3.2" data-tone="teal">Built for <u class="fh-action__phrase">modern workflows</u></p></span><span data-fh-size="xl"><p class="fh-action fh-action--cue" data-fh="ACT-3.2" data-tone="teal">Built for <u class="fh-action__phrase">modern workflows</u></p></span></div>
-```
-
-### MRK · Markers
-
-The breadcrumb. Dots, counts, labels and keyboard keys are the Badge.
-
-```html
-<!-- MRK-1.1 · Markers › Breadcrumb -->
-<nav class="fh-breadcrumb" aria-label="Breadcrumb" data-tone="teal" data-fh="MRK-1.1">
-  <a class="fh-breadcrumb__back" href="#c-markers" aria-label="Back"><span class="fh-badge fh-badge--dot fh-badge--live"></span></a>
-  <ol>
-    <li><a href="#c-markers">Services</a></li>
-    <li><a href="#c-markers">Data</a></li>
-    <li><span aria-current="page">Schema design</span></li>
-  </ol>
-</nav>
-```
-
-### BDG · Badge
-
-One part, four variants. A label holds a short metadata word, a count a number, a dot a tone and a key one keyboard key. `fh-badge--fill` fills any of them one step, and `data-tone` sets the tone. The status of a record is an `fh-chip` with `data-status`, never a badge. Each row runs extra small to extra large.
-
-```html
-<!-- BDG-1.1 · Label › Label -->
-<div class="fh-cluster"><span data-fh-size="xs"><span class="fh-badge fh-badge--label">Required</span></span><span data-fh-size="sm"><span class="fh-badge fh-badge--label">Required</span></span><span data-fh-size="md"><span class="fh-badge fh-badge--label">Required</span></span><span data-fh-size="lg"><span class="fh-badge fh-badge--label">Required</span></span><span data-fh-size="xl"><span class="fh-badge fh-badge--label">Required</span></span></div>
-
-<!-- BDG-1.2 · Label › Label, toned -->
-<div class="fh-cluster"><span data-fh-size="xs"><span class="fh-badge fh-badge--label" data-tone="lime">Live</span></span><span data-fh-size="sm"><span class="fh-badge fh-badge--label" data-tone="lime">Live</span></span><span data-fh-size="md"><span class="fh-badge fh-badge--label" data-tone="lime">Live</span></span><span data-fh-size="lg"><span class="fh-badge fh-badge--label" data-tone="lime">Live</span></span><span data-fh-size="xl"><span class="fh-badge fh-badge--label" data-tone="lime">Live</span></span></div>
-
-<!-- BDG-1.3 · Label › Label, filled -->
-<div class="fh-cluster"><span data-fh-size="xs"><span class="fh-badge fh-badge--label fh-badge--fill">Beta</span></span><span data-fh-size="sm"><span class="fh-badge fh-badge--label fh-badge--fill">Beta</span></span><span data-fh-size="md"><span class="fh-badge fh-badge--label fh-badge--fill">Beta</span></span><span data-fh-size="lg"><span class="fh-badge fh-badge--label fh-badge--fill">Beta</span></span><span data-fh-size="xl"><span class="fh-badge fh-badge--label fh-badge--fill">Beta</span></span></div>
-
-<!-- BDG-1.4 · Label › Label, filled, toned -->
-<div class="fh-cluster"><span data-fh-size="xs"><span class="fh-badge fh-badge--label fh-badge--fill" data-tone="amber">Beta</span></span><span data-fh-size="sm"><span class="fh-badge fh-badge--label fh-badge--fill" data-tone="amber">Beta</span></span><span data-fh-size="md"><span class="fh-badge fh-badge--label fh-badge--fill" data-tone="amber">Beta</span></span><span data-fh-size="lg"><span class="fh-badge fh-badge--label fh-badge--fill" data-tone="amber">Beta</span></span><span data-fh-size="xl"><span class="fh-badge fh-badge--label fh-badge--fill" data-tone="amber">Beta</span></span></div>
-
-<!-- BDG-2.1 · Count › Count -->
-<div class="fh-cluster"><span data-fh-size="xs"><span class="fh-badge fh-badge--count">14</span></span><span data-fh-size="sm"><span class="fh-badge fh-badge--count">14</span></span><span data-fh-size="md"><span class="fh-badge fh-badge--count">14</span></span><span data-fh-size="lg"><span class="fh-badge fh-badge--count">14</span></span><span data-fh-size="xl"><span class="fh-badge fh-badge--count">14</span></span></div>
-
-<!-- BDG-2.2 · Count › Count, toned -->
-<div class="fh-cluster"><span data-fh-size="xs"><span class="fh-badge fh-badge--count" data-tone="sky">3 new</span></span><span data-fh-size="sm"><span class="fh-badge fh-badge--count" data-tone="sky">3 new</span></span><span data-fh-size="md"><span class="fh-badge fh-badge--count" data-tone="sky">3 new</span></span><span data-fh-size="lg"><span class="fh-badge fh-badge--count" data-tone="sky">3 new</span></span><span data-fh-size="xl"><span class="fh-badge fh-badge--count" data-tone="sky">3 new</span></span></div>
-
-<!-- BDG-2.3 · Count › Count, filled -->
-<div class="fh-cluster"><span data-fh-size="xs"><span class="fh-badge fh-badge--count fh-badge--fill">8</span></span><span data-fh-size="sm"><span class="fh-badge fh-badge--count fh-badge--fill">8</span></span><span data-fh-size="md"><span class="fh-badge fh-badge--count fh-badge--fill">8</span></span><span data-fh-size="lg"><span class="fh-badge fh-badge--count fh-badge--fill">8</span></span><span data-fh-size="xl"><span class="fh-badge fh-badge--count fh-badge--fill">8</span></span></div>
-
-<!-- BDG-2.4 · Count › Count, filled, toned -->
-<div class="fh-cluster"><span data-fh-size="xs"><span class="fh-badge fh-badge--count fh-badge--fill" data-tone="danger">2</span></span><span data-fh-size="sm"><span class="fh-badge fh-badge--count fh-badge--fill" data-tone="danger">2</span></span><span data-fh-size="md"><span class="fh-badge fh-badge--count fh-badge--fill" data-tone="danger">2</span></span><span data-fh-size="lg"><span class="fh-badge fh-badge--count fh-badge--fill" data-tone="danger">2</span></span><span data-fh-size="xl"><span class="fh-badge fh-badge--count fh-badge--fill" data-tone="danger">2</span></span></div>
-
-<!-- BDG-3.1 · Dot › Dot -->
-<div class="fh-cluster"><span data-fh-size="xs"><span class="fh-badge fh-badge--dot" data-tone="lime"></span></span><span data-fh-size="sm"><span class="fh-badge fh-badge--dot" data-tone="lime"></span></span><span data-fh-size="md"><span class="fh-badge fh-badge--dot" data-tone="lime"></span></span><span data-fh-size="lg"><span class="fh-badge fh-badge--dot" data-tone="lime"></span></span><span data-fh-size="xl"><span class="fh-badge fh-badge--dot" data-tone="lime"></span></span></div>
-
-<!-- BDG-3.2 · Dot › Dot, ring -->
-<div class="fh-cluster"><span data-fh-size="xs"><span class="fh-badge fh-badge--dot fh-badge--ring" data-tone="sky"></span></span><span data-fh-size="sm"><span class="fh-badge fh-badge--dot fh-badge--ring" data-tone="sky"></span></span><span data-fh-size="md"><span class="fh-badge fh-badge--dot fh-badge--ring" data-tone="sky"></span></span><span data-fh-size="lg"><span class="fh-badge fh-badge--dot fh-badge--ring" data-tone="sky"></span></span><span data-fh-size="xl"><span class="fh-badge fh-badge--dot fh-badge--ring" data-tone="sky"></span></span></div>
-
-<!-- BDG-3.3 · Dot › Dot, square -->
-<div class="fh-cluster"><span data-fh-size="xs"><span class="fh-badge fh-badge--dot fh-badge--square" data-tone="violet"></span></span><span data-fh-size="sm"><span class="fh-badge fh-badge--dot fh-badge--square" data-tone="violet"></span></span><span data-fh-size="md"><span class="fh-badge fh-badge--dot fh-badge--square" data-tone="violet"></span></span><span data-fh-size="lg"><span class="fh-badge fh-badge--dot fh-badge--square" data-tone="violet"></span></span><span data-fh-size="xl"><span class="fh-badge fh-badge--dot fh-badge--square" data-tone="violet"></span></span></div>
-
-<!-- BDG-3.4 · Dot › Dot, diamond -->
-<div class="fh-cluster"><span data-fh-size="xs"><span class="fh-badge fh-badge--dot fh-badge--diamond" data-tone="amber"></span></span><span data-fh-size="sm"><span class="fh-badge fh-badge--dot fh-badge--diamond" data-tone="amber"></span></span><span data-fh-size="md"><span class="fh-badge fh-badge--dot fh-badge--diamond" data-tone="amber"></span></span><span data-fh-size="lg"><span class="fh-badge fh-badge--dot fh-badge--diamond" data-tone="amber"></span></span><span data-fh-size="xl"><span class="fh-badge fh-badge--dot fh-badge--diamond" data-tone="amber"></span></span></div>
-
-<!-- BDG-3.5 · Dot › Dot, bar -->
-<div class="fh-cluster"><span data-fh-size="xs"><span class="fh-badge fh-badge--dot fh-badge--bar" data-tone="teal"></span></span><span data-fh-size="sm"><span class="fh-badge fh-badge--dot fh-badge--bar" data-tone="teal"></span></span><span data-fh-size="md"><span class="fh-badge fh-badge--dot fh-badge--bar" data-tone="teal"></span></span><span data-fh-size="lg"><span class="fh-badge fh-badge--dot fh-badge--bar" data-tone="teal"></span></span><span data-fh-size="xl"><span class="fh-badge fh-badge--dot fh-badge--bar" data-tone="teal"></span></span></div>
-
-<!-- BDG-3.6 · Dot › Dot, live -->
-<div class="fh-cluster"><span data-fh-size="xs"><span class="fh-badge fh-badge--dot fh-badge--live" data-tone="lime"></span></span><span data-fh-size="sm"><span class="fh-badge fh-badge--dot fh-badge--live" data-tone="lime"></span></span><span data-fh-size="md"><span class="fh-badge fh-badge--dot fh-badge--live" data-tone="lime"></span></span><span data-fh-size="lg"><span class="fh-badge fh-badge--dot fh-badge--live" data-tone="lime"></span></span><span data-fh-size="xl"><span class="fh-badge fh-badge--dot fh-badge--live" data-tone="lime"></span></span></div>
-
-<!-- BDG-4.1 · Key › Key -->
-<div class="fh-cluster"><span data-fh-size="xs"><kbd class="fh-badge fh-badge--key">K</kbd></span><span data-fh-size="sm"><kbd class="fh-badge fh-badge--key">K</kbd></span><span data-fh-size="md"><kbd class="fh-badge fh-badge--key">K</kbd></span><span data-fh-size="lg"><kbd class="fh-badge fh-badge--key">K</kbd></span><span data-fh-size="xl"><kbd class="fh-badge fh-badge--key">K</kbd></span></div>
-
-<!-- BDG-4.2 · Key › Key, filled -->
-<div class="fh-cluster"><span data-fh-size="xs"><kbd class="fh-badge fh-badge--key fh-badge--fill">Esc</kbd></span><span data-fh-size="sm"><kbd class="fh-badge fh-badge--key fh-badge--fill">Esc</kbd></span><span data-fh-size="md"><kbd class="fh-badge fh-badge--key fh-badge--fill">Esc</kbd></span><span data-fh-size="lg"><kbd class="fh-badge fh-badge--key fh-badge--fill">Esc</kbd></span><span data-fh-size="xl"><kbd class="fh-badge fh-badge--key fh-badge--fill">Esc</kbd></span></div>
-
-<!-- BDG-4.3 · Key › Shortcut -->
-<div class="fh-cluster"><span data-fh-size="xs"><kbd class="fh-badge fh-badge--key"><kbd>CMD</kbd><kbd>K</kbd></kbd></span><span data-fh-size="sm"><kbd class="fh-badge fh-badge--key"><kbd>CMD</kbd><kbd>K</kbd></kbd></span><span data-fh-size="md"><kbd class="fh-badge fh-badge--key"><kbd>CMD</kbd><kbd>K</kbd></kbd></span><span data-fh-size="lg"><kbd class="fh-badge fh-badge--key"><kbd>CMD</kbd><kbd>K</kbd></kbd></span><span data-fh-size="xl"><kbd class="fh-badge fh-badge--key"><kbd>CMD</kbd><kbd>K</kbd></kbd></span></div>
-```
-
-### HDL · Handle
-
-What you drag. A grip moves or reorders; a resize bar changes a width. Faint until hovered, focused or dragged, then full ink; neutral, never the accent. The component places it: the sidecar's edge, a column's edge, a header's start. Each row runs extra small to extra large.
-
-```html
-<!-- HDL-1.1 · Handle › Grip -->
-<div class="fh-cluster"><span data-fh-size="xs"><span class="fh-handle fh-handle--grip" data-fh="HDL-1.1" aria-hidden="true"><i class="fh-icon fh-icon--grip-vertical"></i></span></span><span data-fh-size="sm"><span class="fh-handle fh-handle--grip" data-fh="HDL-1.1" aria-hidden="true"><i class="fh-icon fh-icon--grip-vertical"></i></span></span><span data-fh-size="md"><span class="fh-handle fh-handle--grip" data-fh="HDL-1.1" aria-hidden="true"><i class="fh-icon fh-icon--grip-vertical"></i></span></span><span data-fh-size="lg"><span class="fh-handle fh-handle--grip" data-fh="HDL-1.1" aria-hidden="true"><i class="fh-icon fh-icon--grip-vertical"></i></span></span><span data-fh-size="xl"><span class="fh-handle fh-handle--grip" data-fh="HDL-1.1" aria-hidden="true"><i class="fh-icon fh-icon--grip-vertical"></i></span></span></div>
-
-<!-- HDL-1.2 · Handle › Resize -->
-<div class="fh-cluster"><span data-fh-size="xs"><span class="fh-handle fh-handle--resize" data-fh="HDL-1.2" role="separator" aria-orientation="vertical" aria-label="Drag to resize" tabindex="0"></span></span><span data-fh-size="sm"><span class="fh-handle fh-handle--resize" data-fh="HDL-1.2" role="separator" aria-orientation="vertical" aria-label="Drag to resize" tabindex="0"></span></span><span data-fh-size="md"><span class="fh-handle fh-handle--resize" data-fh="HDL-1.2" role="separator" aria-orientation="vertical" aria-label="Drag to resize" tabindex="0"></span></span><span data-fh-size="lg"><span class="fh-handle fh-handle--resize" data-fh="HDL-1.2" role="separator" aria-orientation="vertical" aria-label="Drag to resize" tabindex="0"></span></span><span data-fh-size="xl"><span class="fh-handle fh-handle--resize" data-fh="HDL-1.2" role="separator" aria-orientation="vertical" aria-label="Drag to resize" tabindex="0"></span></span></div>
-```
-
-### ACR · Action rail
-
-A row of actions with short etched separators between them, built from Ghost buttons (Etched on a floating rail). Fill shares the width under an etched rule: the bottom of a menu or a card. Inline keeps each action its own width: a toolbar's tools. Floating is a raised pill with what is selected, the actions and a Close: the bulk bar. Neutral, never the accent. Each row runs extra small to extra large.
-
-```html
-<!-- ACR-1.1 · Action rail › Fill -->
-<div class="fh-cluster" style="flex-wrap: nowrap; align-items: flex-start"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-action-rail fh-action-rail--fill" data-fh="ACR-1.1"><button class="fh-button fh-button--ghost" type="button" data-fh="BTN" data-fh-slot="actions"><i class="fh-icon fh-icon--rotate-ccw" aria-hidden="true"></i>Reset</button><button class="fh-button fh-button--ghost" type="button" data-fh="BTN" data-fh-slot="actions"><i class="fh-icon fh-icon--check" aria-hidden="true"></i>Done</button></div></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-action-rail fh-action-rail--fill" data-fh="ACR-1.1"><button class="fh-button fh-button--ghost" type="button" data-fh="BTN" data-fh-slot="actions"><i class="fh-icon fh-icon--rotate-ccw" aria-hidden="true"></i>Reset</button><button class="fh-button fh-button--ghost" type="button" data-fh="BTN" data-fh-slot="actions"><i class="fh-icon fh-icon--check" aria-hidden="true"></i>Done</button></div></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-action-rail fh-action-rail--fill" data-fh="ACR-1.1"><button class="fh-button fh-button--ghost" type="button" data-fh="BTN" data-fh-slot="actions"><i class="fh-icon fh-icon--rotate-ccw" aria-hidden="true"></i>Reset</button><button class="fh-button fh-button--ghost" type="button" data-fh="BTN" data-fh-slot="actions"><i class="fh-icon fh-icon--check" aria-hidden="true"></i>Done</button></div></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-action-rail fh-action-rail--fill" data-fh="ACR-1.1"><button class="fh-button fh-button--ghost" type="button" data-fh="BTN" data-fh-slot="actions"><i class="fh-icon fh-icon--rotate-ccw" aria-hidden="true"></i>Reset</button><button class="fh-button fh-button--ghost" type="button" data-fh="BTN" data-fh-slot="actions"><i class="fh-icon fh-icon--check" aria-hidden="true"></i>Done</button></div></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-action-rail fh-action-rail--fill" data-fh="ACR-1.1"><button class="fh-button fh-button--ghost" type="button" data-fh="BTN" data-fh-slot="actions"><i class="fh-icon fh-icon--rotate-ccw" aria-hidden="true"></i>Reset</button><button class="fh-button fh-button--ghost" type="button" data-fh="BTN" data-fh-slot="actions"><i class="fh-icon fh-icon--check" aria-hidden="true"></i>Done</button></div></div></div>
-
-<!-- ACR-1.2 · Action rail › Inline -->
-<div class="fh-cluster" style="flex-wrap: nowrap; align-items: flex-start"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-action-rail" data-fh="ACR-1.2"><button class="fh-button fh-button--ghost" type="button" data-fh="BTN" data-fh-slot="actions"><i class="fh-icon fh-icon--filter" aria-hidden="true"></i>Filter</button><button class="fh-button fh-button--ghost" type="button" data-fh="BTN" data-fh-slot="actions"><i class="fh-icon fh-icon--arrow-up-down" aria-hidden="true"></i>Sort</button></div></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-action-rail" data-fh="ACR-1.2"><button class="fh-button fh-button--ghost" type="button" data-fh="BTN" data-fh-slot="actions"><i class="fh-icon fh-icon--filter" aria-hidden="true"></i>Filter</button><button class="fh-button fh-button--ghost" type="button" data-fh="BTN" data-fh-slot="actions"><i class="fh-icon fh-icon--arrow-up-down" aria-hidden="true"></i>Sort</button></div></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-action-rail" data-fh="ACR-1.2"><button class="fh-button fh-button--ghost" type="button" data-fh="BTN" data-fh-slot="actions"><i class="fh-icon fh-icon--filter" aria-hidden="true"></i>Filter</button><button class="fh-button fh-button--ghost" type="button" data-fh="BTN" data-fh-slot="actions"><i class="fh-icon fh-icon--arrow-up-down" aria-hidden="true"></i>Sort</button></div></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-action-rail" data-fh="ACR-1.2"><button class="fh-button fh-button--ghost" type="button" data-fh="BTN" data-fh-slot="actions"><i class="fh-icon fh-icon--filter" aria-hidden="true"></i>Filter</button><button class="fh-button fh-button--ghost" type="button" data-fh="BTN" data-fh-slot="actions"><i class="fh-icon fh-icon--arrow-up-down" aria-hidden="true"></i>Sort</button></div></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-action-rail" data-fh="ACR-1.2"><button class="fh-button fh-button--ghost" type="button" data-fh="BTN" data-fh-slot="actions"><i class="fh-icon fh-icon--filter" aria-hidden="true"></i>Filter</button><button class="fh-button fh-button--ghost" type="button" data-fh="BTN" data-fh-slot="actions"><i class="fh-icon fh-icon--arrow-up-down" aria-hidden="true"></i>Sort</button></div></div></div>
-
-<!-- ACR-1.3 · Action rail › Floating -->
-<div class="fh-cluster" style="flex-wrap: nowrap; align-items: flex-start"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-action-rail fh-action-rail--float" data-fh="ACR-1.3"><span data-fh="BDG" data-fh-slot="count" class="fh-badge fh-badge--count fh-badge--fill" aria-label="3 selected">3</span><button class="fh-button fh-button--etched fh-button--icon" type="button" aria-label="Copy" data-fh="BTN" data-fh-slot="actions"><i class="fh-icon fh-icon--copy" aria-hidden="true"></i></button><button class="fh-close" data-fh-slot="close" type="button" aria-label="Clear selection"></button></div></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-action-rail fh-action-rail--float" data-fh="ACR-1.3"><span data-fh="BDG" data-fh-slot="count" class="fh-badge fh-badge--count fh-badge--fill" aria-label="3 selected">3</span><button class="fh-button fh-button--etched fh-button--icon" type="button" aria-label="Copy" data-fh="BTN" data-fh-slot="actions"><i class="fh-icon fh-icon--copy" aria-hidden="true"></i></button><button class="fh-close" data-fh-slot="close" type="button" aria-label="Clear selection"></button></div></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-action-rail fh-action-rail--float" data-fh="ACR-1.3"><span data-fh="BDG" data-fh-slot="count" class="fh-badge fh-badge--count fh-badge--fill" aria-label="3 selected">3</span><button class="fh-button fh-button--etched fh-button--icon" type="button" aria-label="Copy" data-fh="BTN" data-fh-slot="actions"><i class="fh-icon fh-icon--copy" aria-hidden="true"></i></button><button class="fh-close" data-fh-slot="close" type="button" aria-label="Clear selection"></button></div></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-action-rail fh-action-rail--float" data-fh="ACR-1.3"><span data-fh="BDG" data-fh-slot="count" class="fh-badge fh-badge--count fh-badge--fill" aria-label="3 selected">3</span><button class="fh-button fh-button--etched fh-button--icon" type="button" aria-label="Copy" data-fh="BTN" data-fh-slot="actions"><i class="fh-icon fh-icon--copy" aria-hidden="true"></i></button><button class="fh-close" data-fh-slot="close" type="button" aria-label="Clear selection"></button></div></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-action-rail fh-action-rail--float" data-fh="ACR-1.3"><span data-fh="BDG" data-fh-slot="count" class="fh-badge fh-badge--count fh-badge--fill" aria-label="3 selected">3</span><button class="fh-button fh-button--etched fh-button--icon" type="button" aria-label="Copy" data-fh="BTN" data-fh-slot="actions"><i class="fh-icon fh-icon--copy" aria-hidden="true"></i></button><button class="fh-close" data-fh-slot="close" type="button" aria-label="Clear selection"></button></div></div></div>
-```
-
-### EYE · Eyebrow pill
-
-The Doppler pill as a full component: a dot and a short label that sit above a heading. Combine a shape, a line and any of the parts. Every variant takes the tone from `data-tone`.
-
-```html
-<!-- EYE-1.1 · Lines › Solid line -->
-<p class="fh-eyebrow-pill" data-tone="sky" data-fh="EYE-1.1"><span class="fh-badge fh-badge--dot fh-badge--live"></span>Solid line</p>
-
-<!-- EYE-1.2 · Lines › Tone tinted -->
-<p class="fh-eyebrow-pill fh-eyebrow-pill--tone" data-tone="violet" data-fh="EYE-1.2"><span class="fh-badge fh-badge--dot fh-badge--live"></span>Tone tinted</p>
-
-<!-- EYE-1.3 · Lines › Large -->
-<p class="fh-eyebrow-pill fh-eyebrow-pill--lg" data-tone="accent" data-fh="EYE-1.3"><span class="fh-badge fh-badge--dot fh-badge--live"></span>Large</p>
-
-<!-- EYE-1.4 · Lines › Large, toned -->
-<p class="fh-eyebrow-pill fh-eyebrow-pill--lg fh-eyebrow-pill--tone" data-tone="amber" data-fh="EYE-1.4"><span class="fh-badge fh-badge--dot fh-badge--live"></span>Large, toned</p>
-
-<!-- EYE-1.5 · Lines › Etched line -->
-<p class="fh-eyebrow-pill fh-eyebrow-pill--etched" data-tone="teal" data-fh="EYE-1.5"><span class="fh-badge fh-badge--dot fh-badge--live"></span>Etched line</p>
-
-<!-- EYE-1.6 · Lines › Dotted line -->
-<p class="fh-eyebrow-pill fh-eyebrow-pill--dotted" data-tone="lime" data-fh="EYE-1.6"><span class="fh-badge fh-badge--dot"></span>Dotted line</p>
-
-<!-- EYE-1.7 · Lines › Double line -->
-<p class="fh-eyebrow-pill fh-eyebrow-pill--double" data-tone="amber" data-fh="EYE-1.7"><span class="fh-badge fh-badge--dot fh-badge--square"></span>Double line</p>
-
-<!-- EYE-2.1 · Shapes › Rounded -->
-<p class="fh-eyebrow-pill fh-eyebrow-pill--rounded" data-tone="orange" data-fh="EYE-2.1"><span class="fh-badge fh-badge--dot"></span>Rounded</p>
-
-<!-- EYE-2.2 · Shapes › Sharp -->
-<p class="fh-eyebrow-pill fh-eyebrow-pill--sharp fh-eyebrow-pill--etched" data-tone="rose" data-fh="EYE-2.2"><span class="fh-badge fh-badge--dot fh-badge--diamond"></span>Sharp</p>
-
-<!-- EYE-2.3 · Shapes › Oval -->
-<p class="fh-eyebrow-pill fh-eyebrow-pill--oval fh-eyebrow-pill--etched" data-tone="fuchsia" data-fh="EYE-2.3"><span class="fh-badge fh-badge--dot fh-badge--live"></span>Oval</p>
-
-<!-- EYE-2.4 · Shapes › Tab -->
-<p class="fh-eyebrow-pill fh-eyebrow-pill--tab fh-eyebrow-pill--etched" data-tone="sky" data-fh="EYE-2.4"><span class="fh-badge fh-badge--dot"></span>Tab</p>
-
-<!-- EYE-3.1 · Fills › Solid tone -->
-<p class="fh-eyebrow-pill fh-eyebrow-pill--solid" data-tone="sky" data-fh="EYE-3.1"><span class="fh-badge fh-badge--dot fh-badge--blink"></span>Solid tone</p>
-
-<!-- EYE-3.2 · Fills › Gradient sweep -->
-<p class="fh-eyebrow-pill fh-eyebrow-pill--gradient" data-tone="fuchsia" data-fh="EYE-3.2"><span class="fh-badge fh-badge--dot fh-badge--live"></span>Gradient sweep</p>
-
-<!-- EYE-3.3 · Fills › Glass -->
-<p class="fh-eyebrow-pill fh-eyebrow-pill--glass" data-tone="teal" data-fh="EYE-3.3"><span class="fh-badge fh-badge--dot fh-badge--ring"></span>Glass</p>
-
-<!-- EYE-3.4 · Fills › Ghost -->
-<p class="fh-eyebrow-pill fh-eyebrow-pill--ghost" data-tone="lime" data-fh="EYE-3.4"><span class="fh-badge fh-badge--dot fh-badge--live"></span>Ghost</p>
-
-<!-- EYE-4.1 · Edges › Bracketed -->
-<p class="fh-eyebrow-pill fh-eyebrow-pill--bracket" data-tone="amber" data-fh="EYE-4.1"><span class="fh-badge fh-badge--dot fh-badge--bar"></span>Bracketed</p>
-
-<!-- EYE-4.2 · Edges › Underline -->
-<p class="fh-eyebrow-pill fh-eyebrow-pill--underline" data-tone="orange" data-fh="EYE-4.2"><span class="fh-badge fh-badge--dot"></span>Underline</p>
-
-<!-- EYE-5.1 · Parts › Indexed -->
-<p class="fh-eyebrow-pill fh-eyebrow-pill--etched" data-tone="teal" data-fh="EYE-5.1"><span class="fh-eyebrow-pill__index">02</span>Indexed section</p>
-
-<!-- EYE-5.2 · Parts › Segmented -->
-<p class="fh-eyebrow-pill" data-tone="orange" data-fh="EYE-5.2"><span class="fh-badge fh-badge--dot fh-badge--live"></span><span class="fh-eyebrow-pill__seg">Automation</span><span class="fh-eyebrow-pill__seg"><strong>4 services</strong></span></p>
-
-<!-- EYE-5.3 · Parts › Counted -->
-<p class="fh-eyebrow-pill fh-eyebrow-pill--rounded" data-tone="rose" data-fh="EYE-5.3"><span class="fh-badge fh-badge--dot fh-badge--live"></span>Open roles <span class="fh-eyebrow-pill__count">3</span></p>
-
-<!-- EYE-5.4 · Parts › Filled end -->
-<p class="fh-eyebrow-pill fh-eyebrow-pill--filled-end" data-tone="orange" data-fh="EYE-5.4"><span class="fh-badge fh-badge--dot"></span><span class="fh-eyebrow-pill__seg">Automation</span><span class="fh-eyebrow-pill__seg"><strong>4 services</strong></span></p>
-
-<!-- EYE-6.1 · Sentences › Accepting · action -->
-<p class="fh-eyebrow-pill fh-eyebrow-pill--sentence" data-tone="live" data-fh="EYE-6.1"><span class="fh-badge fh-badge--dot fh-badge--live"></span><span>Now accepting proposals · <strong>Book a call</strong></span></p>
-
-<!-- EYE-6.2 · Sentences › Agent · avatar -->
-<p class="fh-eyebrow-pill fh-eyebrow-pill--sentence" data-tone="sky" data-fh="EYE-6.2"><span class="fh-avatar fh-avatar--circle" data-fh="AVT"><img src="img/avatars/reginald.webp" alt></span><span>Reginald is online</span><a class="fh-eyebrow-pill__action" href="#c-eyebrow">Talk</a></p>
-
-<!-- EYE-6.3 · Sentences › Search · shortcut -->
-<p class="fh-eyebrow-pill fh-eyebrow-pill--etched fh-eyebrow-pill--sentence" data-tone="neutral" data-fh="EYE-6.3"><span>Search the docs</span><kbd class="fh-badge fh-badge--key">⌘K</kbd></p>
-```
-
-### CHP · Chips
-
-Chips filter or jump; the selected one fills with its tone. Icons replace the dot. Every variant takes the tone from `data-tone`. For the status of a record use `data-status` instead (merged, running, queued, failed, archived): the tone follows the value. A chip is for status, and sits only in a record's head, a collapsed section's summary and once per row; counts are an `fh-badge--count` and metadata words an `fh-badge--label`; inline status text is an `fh-status`.
-
-```html
-<!-- CHP-1.1 · Kinds › Filter -->
-<div class="fh-chips fh-chips--wrap" data-fh="CHP-1.1">
-  <a class="fh-chip" data-tone="sky" href="#c-chips" aria-current="true" data-fh="CHP">Agents</a>
-  <a class="fh-chip" data-tone="teal" href="#c-chips" data-fh="CHP">Data</a>
-  <a class="fh-chip" data-tone="orange" href="#c-chips" data-fh="CHP">Automation</a>
-  <a class="fh-chip" data-tone="fuchsia" href="#c-chips" data-fh="CHP">AI</a>
-</div>
-
-<!-- CHP-1.2 · Kinds › Choice -->
-<div class="fh-chips fh-chips--track" role="group" aria-label="Contact task" data-fh="CHP-1.2">
-  <label class="fh-chip" data-tone="lime" data-fh="CHP"><input type="radio" name="task" checked> Start a project</label>
-  <label class="fh-chip" data-tone="sky" data-fh="CHP"><input type="radio" name="task"> Book a call</label>
-  <label class="fh-chip" data-tone="rose" data-fh="CHP"><input type="radio" name="task"> Support</label>
-</div>
-
-<!-- CHP-1.3 · Kinds › Fill -->
-<div class="fh-chips fh-chips--wrap" data-fh="CHP-1.3">
-  <span class="fh-chip fh-chip--solid" data-tone="sky" data-fh="CHP"><i class="fh-icon fh-icon--bot" aria-hidden="true"></i>Solid tone</span>
-  <span class="fh-chip fh-chip--tone" data-tone="orange" data-fh="CHP"><i class="fh-icon fh-icon--workflow" aria-hidden="true"></i>Soft tone</span>
-  <span class="fh-chip fh-chip--plain" data-fh="CHP">Plain</span>
-</div>
-
-<!-- CHP-1.4 · Kinds › Tabs -->
-<div class="fh-chips fh-chips--wrap" data-fh="CHP-1.4">
-  <a class="fh-chip fh-chip--underline" data-tone="lime" href="#c-chips" aria-current="true" data-fh="CHP">Overview</a>
-  <a class="fh-chip fh-chip--underline" data-tone="lime" href="#c-chips" data-fh="CHP">Pricing</a>
-  <a class="fh-chip fh-chip--underline" data-tone="lime" href="#c-chips" data-fh="CHP">FAQ</a>
-</div>
-
-<!-- CHP-2.1 · Parts › Indexed -->
-<div class="fh-chips fh-chips--wrap" data-fh="CHP-2.1">
-  <span class="fh-chip fh-chip--indexed" data-tone="violet" data-fh="CHP"><b class="fh-chip__index">01</b>Foundations</span>
-  <span class="fh-chip fh-chip--indexed" data-tone="amber" data-fh="CHP"><b class="fh-chip__index">03</b>Components</span>
-  <span class="fh-chip fh-chip--indexed" data-tone="sky" data-fh="CHP"><b class="fh-chip__index">04</b>Data</span>
-</div>
-
-<!-- CHP-2.2 · Parts › Counted -->
-<div class="fh-chips fh-chips--indexed fh-chips--wrap" aria-label="Open roles" data-fh="CHP-2.2">
-  <a class="fh-chip fh-chip--tone" data-tone="fuchsia" href="#services" data-fh="CHP">Design engineer</a>
-  <a class="fh-chip fh-chip--tone" data-tone="sky" href="#services" data-fh="CHP">AI agent builder</a>
-  <a class="fh-chip fh-chip--tone" data-tone="orange" href="#services" data-fh="CHP">Automation lead</a>
-</div>
-
-<!-- CHP-2.3 · Parts › Removable -->
-<div class="fh-chips fh-chips--wrap" data-fh="CHP-2.3">
-  <span class="fh-chip fh-chip--plain" data-fh="CHP">Website <button class="fh-chip__remove" type="button" aria-label="Remove Website"></button></span>
-  <span class="fh-chip fh-chip--plain" data-fh="CHP">Email <button class="fh-chip__remove" type="button" aria-label="Remove Email"></button></span>
-</div>
-
-<!-- CHP-3.1 · Chip cards › Data architecture -->
-<a class="fh-chip-card" data-tone="teal" href="#c-chip-cards" data-fh="CHP-3.1"><span class="fh-chip-card__block">DA</span><span class="fh-chip-card__text"><b>Data architecture</b><small>4 services</small></span></a>
-
-<!-- CHP-3.2 · Chip cards › Automation -->
-<a class="fh-chip-card" data-tone="orange" href="#c-chip-cards" data-fh="CHP-3.2"><span class="fh-chip-card__block">AU</span><span class="fh-chip-card__text"><b>Automation</b><small>6 services</small></span></a>
-
-<!-- CHP-3.3 · Chip cards › Maya -->
-<a class="fh-chip-card" data-tone="sky" href="#c-chip-cards" data-fh="CHP-3.3"><span class="fh-chip-card__block"><img src="img/avatars/maya.webp" alt></span><span class="fh-chip-card__text"><b>Maya</b><small>Dental agent</small></span></a>
-
-<!-- CHP-3.4 · Chip cards › Scope-of-work.pdf -->
-<a class="fh-chip-card" data-tone="rose" href="#c-chip-cards" data-fh="CHP-3.4"><span class="fh-chip-card__block">PDF</span><span class="fh-chip-card__text"><b>Scope-of-work.pdf</b><small>212 KB · signed</small></span></a>
-
-<!-- CHP-3.5 · Chip cards › Cards list -->
-<nav class="fh-chip-cards" aria-label="Goals" style="max-inline-size: 26rem" data-fh="CHP-3.5">
-  <a class="fh-chip-card" data-tone="lime" href="#c-chip-cards" aria-current="true" data-fh="CHP-3.1"><span class="fh-chip-card__block">HE</span><span class="fh-chip-card__text"><b>Health</b><small>3 goals</small></span></a>
-  <a class="fh-chip-card" data-tone="sky" href="#c-chip-cards" data-fh="CHP-3.1"><span class="fh-chip-card__block">WO</span><span class="fh-chip-card__text"><b>Work</b><small>5 goals</small></span></a>
-  <a class="fh-chip-card" data-tone="amber" href="#c-chip-cards" data-fh="CHP-3.1"><span class="fh-chip-card__block">MO</span><span class="fh-chip-card__text"><b>Money</b><small>2 goals</small></span></a>
-  <a class="fh-chip-card" data-tone="violet" href="#c-chip-cards" data-fh="CHP-3.1"><span class="fh-chip-card__block">HO</span><span class="fh-chip-card__text"><b>Home</b><small>4 goals</small></span></a>
-</nav>
-```
-
-### CUB · Cubes
-
-Tone blocks. The value cube carries a short mono value, the icon cube (`fh-cube--icon`) one icon in a square. Solid is the default; `fh-cube--soft` is a tint, `fh-cube--outline` a dashed frame. No tone means neutral, never the accent. Both sit on the inline rail; each row runs extra small to extra large.
-
-```html
-<!-- CUB-1.1 · Cubes › Value, Solid -->
-<div class="fh-cluster"><span data-fh-size="xs"><b data-fh="CUB-1.1" class="fh-cube">14</b></span><span data-fh-size="sm"><b data-fh="CUB-1.1" class="fh-cube">14</b></span><span data-fh-size="md"><b data-fh="CUB-1.1" class="fh-cube">14</b></span><span data-fh-size="lg"><b data-fh="CUB-1.1" class="fh-cube">14</b></span><span data-fh-size="xl"><b data-fh="CUB-1.1" class="fh-cube">14</b></span></div>
-
-<!-- CUB-1.2 · Cubes › Value, Solid, toned -->
-<div class="fh-cluster"><span data-fh-size="xs"><b data-fh="CUB-1.2" class="fh-cube" data-tone="fuchsia">98</b></span><span data-fh-size="sm"><b data-fh="CUB-1.2" class="fh-cube" data-tone="fuchsia">98</b></span><span data-fh-size="md"><b data-fh="CUB-1.2" class="fh-cube" data-tone="fuchsia">98</b></span><span data-fh-size="lg"><b data-fh="CUB-1.2" class="fh-cube" data-tone="fuchsia">98</b></span><span data-fh-size="xl"><b data-fh="CUB-1.2" class="fh-cube" data-tone="fuchsia">98</b></span></div>
-
-<!-- CUB-1.3 · Cubes › Value with an icon -->
-<div class="fh-cluster"><span data-fh-size="xs"><b data-fh="CUB-1.3" class="fh-cube" data-tone="sky"><i class="fh-icon fh-icon--clock" aria-hidden="true"></i>30</b></span><span data-fh-size="sm"><b data-fh="CUB-1.3" class="fh-cube" data-tone="sky"><i class="fh-icon fh-icon--clock" aria-hidden="true"></i>30</b></span><span data-fh-size="md"><b data-fh="CUB-1.3" class="fh-cube" data-tone="sky"><i class="fh-icon fh-icon--clock" aria-hidden="true"></i>30</b></span><span data-fh-size="lg"><b data-fh="CUB-1.3" class="fh-cube" data-tone="sky"><i class="fh-icon fh-icon--clock" aria-hidden="true"></i>30</b></span><span data-fh-size="xl"><b data-fh="CUB-1.3" class="fh-cube" data-tone="sky"><i class="fh-icon fh-icon--clock" aria-hidden="true"></i>30</b></span></div>
-
-<!-- CUB-1.4 · Cubes › Value, Outline -->
-<div class="fh-cluster"><span data-fh-size="xs"><b data-fh="CUB-1.4" class="fh-cube fh-cube--outline" data-tone="amber">MIT</b></span><span data-fh-size="sm"><b data-fh="CUB-1.4" class="fh-cube fh-cube--outline" data-tone="amber">MIT</b></span><span data-fh-size="md"><b data-fh="CUB-1.4" class="fh-cube fh-cube--outline" data-tone="amber">MIT</b></span><span data-fh-size="lg"><b data-fh="CUB-1.4" class="fh-cube fh-cube--outline" data-tone="amber">MIT</b></span><span data-fh-size="xl"><b data-fh="CUB-1.4" class="fh-cube fh-cube--outline" data-tone="amber">MIT</b></span></div>
-
-<!-- CUB-1.5 · Cubes › Icon, Solid -->
-<div class="fh-cluster"><span data-fh-size="xs"><span data-fh="CUB-1.5" class="fh-cube fh-cube--icon" data-tone="sky"><i class="fh-icon fh-icon--calendar" aria-hidden="true"></i></span></span><span data-fh-size="sm"><span data-fh="CUB-1.5" class="fh-cube fh-cube--icon" data-tone="sky"><i class="fh-icon fh-icon--calendar" aria-hidden="true"></i></span></span><span data-fh-size="md"><span data-fh="CUB-1.5" class="fh-cube fh-cube--icon" data-tone="sky"><i class="fh-icon fh-icon--calendar" aria-hidden="true"></i></span></span><span data-fh-size="lg"><span data-fh="CUB-1.5" class="fh-cube fh-cube--icon" data-tone="sky"><i class="fh-icon fh-icon--calendar" aria-hidden="true"></i></span></span><span data-fh-size="xl"><span data-fh="CUB-1.5" class="fh-cube fh-cube--icon" data-tone="sky"><i class="fh-icon fh-icon--calendar" aria-hidden="true"></i></span></span></div>
-
-<!-- CUB-1.6 · Cubes › Icon, Soft -->
-<div class="fh-cluster"><span data-fh-size="xs"><span data-fh="CUB-1.6" class="fh-cube fh-cube--icon fh-cube--soft" data-tone="violet"><i class="fh-icon fh-icon--layers" aria-hidden="true"></i></span></span><span data-fh-size="sm"><span data-fh="CUB-1.6" class="fh-cube fh-cube--icon fh-cube--soft" data-tone="violet"><i class="fh-icon fh-icon--layers" aria-hidden="true"></i></span></span><span data-fh-size="md"><span data-fh="CUB-1.6" class="fh-cube fh-cube--icon fh-cube--soft" data-tone="violet"><i class="fh-icon fh-icon--layers" aria-hidden="true"></i></span></span><span data-fh-size="lg"><span data-fh="CUB-1.6" class="fh-cube fh-cube--icon fh-cube--soft" data-tone="violet"><i class="fh-icon fh-icon--layers" aria-hidden="true"></i></span></span><span data-fh-size="xl"><span data-fh="CUB-1.6" class="fh-cube fh-cube--icon fh-cube--soft" data-tone="violet"><i class="fh-icon fh-icon--layers" aria-hidden="true"></i></span></span></div>
-
-<!-- CUB-1.7 · Cubes › Icon, Outline -->
-<div class="fh-cluster"><span data-fh-size="xs"><span data-fh="CUB-1.7" class="fh-cube fh-cube--icon fh-cube--outline" data-tone="teal"><i class="fh-icon fh-icon--shield-check" aria-hidden="true"></i></span></span><span data-fh-size="sm"><span data-fh="CUB-1.7" class="fh-cube fh-cube--icon fh-cube--outline" data-tone="teal"><i class="fh-icon fh-icon--shield-check" aria-hidden="true"></i></span></span><span data-fh-size="md"><span data-fh="CUB-1.7" class="fh-cube fh-cube--icon fh-cube--outline" data-tone="teal"><i class="fh-icon fh-icon--shield-check" aria-hidden="true"></i></span></span><span data-fh-size="lg"><span data-fh="CUB-1.7" class="fh-cube fh-cube--icon fh-cube--outline" data-tone="teal"><i class="fh-icon fh-icon--shield-check" aria-hidden="true"></i></span></span><span data-fh-size="xl"><span data-fh="CUB-1.7" class="fh-cube fh-cube--icon fh-cube--outline" data-tone="teal"><i class="fh-icon fh-icon--shield-check" aria-hidden="true"></i></span></span></div>
-
-<!-- CUB-1.8 · Cubes › Value, Soft -->
-<div class="fh-cluster"><span data-fh-size="xs"><b data-fh="CUB-1.8" class="fh-cube fh-cube--soft" data-tone="lime">v1.1</b></span><span data-fh-size="sm"><b data-fh="CUB-1.8" class="fh-cube fh-cube--soft" data-tone="lime">v1.1</b></span><span data-fh-size="md"><b data-fh="CUB-1.8" class="fh-cube fh-cube--soft" data-tone="lime">v1.1</b></span><span data-fh-size="lg"><b data-fh="CUB-1.8" class="fh-cube fh-cube--soft" data-tone="lime">v1.1</b></span><span data-fh-size="xl"><b data-fh="CUB-1.8" class="fh-cube fh-cube--soft" data-tone="lime">v1.1</b></span></div>
-
-<!-- CUB-1.9 · Cubes › Icon, Solid, neutral -->
-<div class="fh-cluster"><span data-fh-size="xs"><span data-fh="CUB-1.9" class="fh-cube fh-cube--icon"><i class="fh-icon fh-icon--layout-grid" aria-hidden="true"></i></span></span><span data-fh-size="sm"><span data-fh="CUB-1.9" class="fh-cube fh-cube--icon"><i class="fh-icon fh-icon--layout-grid" aria-hidden="true"></i></span></span><span data-fh-size="md"><span data-fh="CUB-1.9" class="fh-cube fh-cube--icon"><i class="fh-icon fh-icon--layout-grid" aria-hidden="true"></i></span></span><span data-fh-size="lg"><span data-fh="CUB-1.9" class="fh-cube fh-cube--icon"><i class="fh-icon fh-icon--layout-grid" aria-hidden="true"></i></span></span><span data-fh-size="xl"><span data-fh="CUB-1.9" class="fh-cube fh-cube--icon"><i class="fh-icon fh-icon--layout-grid" aria-hidden="true"></i></span></span></div>
-
-<!-- CUB-2.1 · Cube cards › Row -->
-<div class="fh-cluster" style="flex-wrap: nowrap; align-items: flex-start"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-cube-cards" data-tone="lime" data-fh="CUB-2.1"><article class="fh-cube-card" data-fh="CUB"><b class="fh-cube" data-fh="CUB">14</b><div class="fh-cube-card__text"><b>Days</b><small>Kickoff to handoff</small></div></article></div></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-cube-cards" data-tone="lime" data-fh="CUB-2.1"><article class="fh-cube-card" data-fh="CUB"><b class="fh-cube" data-fh="CUB">14</b><div class="fh-cube-card__text"><b>Days</b><small>Kickoff to handoff</small></div></article></div></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-cube-cards" data-tone="lime" data-fh="CUB-2.1"><article class="fh-cube-card" data-fh="CUB"><b class="fh-cube" data-fh="CUB">14</b><div class="fh-cube-card__text"><b>Days</b><small>Kickoff to handoff</small></div></article></div></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-cube-cards" data-tone="lime" data-fh="CUB-2.1"><article class="fh-cube-card" data-fh="CUB"><b class="fh-cube" data-fh="CUB">14</b><div class="fh-cube-card__text"><b>Days</b><small>Kickoff to handoff</small></div></article></div></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-cube-cards" data-tone="lime" data-fh="CUB-2.1"><article class="fh-cube-card" data-fh="CUB"><b class="fh-cube" data-fh="CUB">14</b><div class="fh-cube-card__text"><b>Days</b><small>Kickoff to handoff</small></div></article></div></div></div>
-
-<!-- CUB-2.2 · Cube cards › Trend -->
-<div class="fh-cluster" style="flex-wrap: nowrap; align-items: flex-start"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-cube-cards" data-tone="teal" data-fh="CUB-2.2"><article class="fh-cube-card" data-fh="CUB"><b class="fh-cube" data-fh="CUB">$184k</b><div class="fh-cube-card__text"><b>Pipeline</b><small>Open deals · sample</small></div><span class="fh-stat__change" data-trend="up" data-fh="STS">12%</span></article></div></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-cube-cards" data-tone="teal" data-fh="CUB-2.2"><article class="fh-cube-card" data-fh="CUB"><b class="fh-cube" data-fh="CUB">$184k</b><div class="fh-cube-card__text"><b>Pipeline</b><small>Open deals · sample</small></div><span class="fh-stat__change" data-trend="up" data-fh="STS">12%</span></article></div></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-cube-cards" data-tone="teal" data-fh="CUB-2.2"><article class="fh-cube-card" data-fh="CUB"><b class="fh-cube" data-fh="CUB">$184k</b><div class="fh-cube-card__text"><b>Pipeline</b><small>Open deals · sample</small></div><span class="fh-stat__change" data-trend="up" data-fh="STS">12%</span></article></div></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-cube-cards" data-tone="teal" data-fh="CUB-2.2"><article class="fh-cube-card" data-fh="CUB"><b class="fh-cube" data-fh="CUB">$184k</b><div class="fh-cube-card__text"><b>Pipeline</b><small>Open deals · sample</small></div><span class="fh-stat__change" data-trend="up" data-fh="STS">12%</span></article></div></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-cube-cards" data-tone="teal" data-fh="CUB-2.2"><article class="fh-cube-card" data-fh="CUB"><b class="fh-cube" data-fh="CUB">$184k</b><div class="fh-cube-card__text"><b>Pipeline</b><small>Open deals · sample</small></div><span class="fh-stat__change" data-trend="up" data-fh="STS">12%</span></article></div></div></div>
-
-<!-- CUB-2.3 · Cube cards › Stacked -->
-<div class="fh-cluster" style="flex-wrap: nowrap; align-items: flex-start"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-cube-cards" data-tone="violet" data-fh="CUB-2.3"><article class="fh-cube-card fh-cube-card--stack" data-fh="CUB"><b class="fh-cube" data-fh="CUB">$1,695</b><div class="fh-cube-card__text"><b>AI agent</b><small>Per month, after setup</small></div><ul class="fh-cubes" data-fh="CUB-3"><li><b class="fh-cube" data-fh="CUB">24/7</b> coverage</li><li><b class="fh-cube" data-fh="CUB">3</b> channels</li></ul></article></div></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-cube-cards" data-tone="violet" data-fh="CUB-2.3"><article class="fh-cube-card fh-cube-card--stack" data-fh="CUB"><b class="fh-cube" data-fh="CUB">$1,695</b><div class="fh-cube-card__text"><b>AI agent</b><small>Per month, after setup</small></div><ul class="fh-cubes" data-fh="CUB-3"><li><b class="fh-cube" data-fh="CUB">24/7</b> coverage</li><li><b class="fh-cube" data-fh="CUB">3</b> channels</li></ul></article></div></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-cube-cards" data-tone="violet" data-fh="CUB-2.3"><article class="fh-cube-card fh-cube-card--stack" data-fh="CUB"><b class="fh-cube" data-fh="CUB">$1,695</b><div class="fh-cube-card__text"><b>AI agent</b><small>Per month, after setup</small></div><ul class="fh-cubes" data-fh="CUB-3"><li><b class="fh-cube" data-fh="CUB">24/7</b> coverage</li><li><b class="fh-cube" data-fh="CUB">3</b> channels</li></ul></article></div></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-cube-cards" data-tone="violet" data-fh="CUB-2.3"><article class="fh-cube-card fh-cube-card--stack" data-fh="CUB"><b class="fh-cube" data-fh="CUB">$1,695</b><div class="fh-cube-card__text"><b>AI agent</b><small>Per month, after setup</small></div><ul class="fh-cubes" data-fh="CUB-3"><li><b class="fh-cube" data-fh="CUB">24/7</b> coverage</li><li><b class="fh-cube" data-fh="CUB">3</b> channels</li></ul></article></div></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-cube-cards" data-tone="violet" data-fh="CUB-2.3"><article class="fh-cube-card fh-cube-card--stack" data-fh="CUB"><b class="fh-cube" data-fh="CUB">$1,695</b><div class="fh-cube-card__text"><b>AI agent</b><small>Per month, after setup</small></div><ul class="fh-cubes" data-fh="CUB-3"><li><b class="fh-cube" data-fh="CUB">24/7</b> coverage</li><li><b class="fh-cube" data-fh="CUB">3</b> channels</li></ul></article></div></div></div>
-
-<!-- CUB-2.4 · Cube cards › Strip -->
-<div class="fh-cluster" style="flex-wrap: nowrap; align-items: flex-start"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><ul class="fh-cube-cards fh-cube-cards--strip" style="--fh-cube-card-min: 8rem" data-fh="CUB-2.4"><li class="fh-cube-card" data-tone="amber" data-fh="CUB"><b class="fh-cube fh-cube--outline" data-fh="CUB">3</b><div class="fh-cube-card__text"><b>Tasks today</b><small>2 overdue</small></div></li><li class="fh-cube-card" data-tone="sky" data-fh="CUB"><b class="fh-cube fh-cube--outline" data-fh="CUB">2</b><div class="fh-cube-card__text"><b>Meetings</b><small>Next at 2:30 PM</small></div></li></ul></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><ul class="fh-cube-cards fh-cube-cards--strip" style="--fh-cube-card-min: 8rem" data-fh="CUB-2.4"><li class="fh-cube-card" data-tone="amber" data-fh="CUB"><b class="fh-cube fh-cube--outline" data-fh="CUB">3</b><div class="fh-cube-card__text"><b>Tasks today</b><small>2 overdue</small></div></li><li class="fh-cube-card" data-tone="sky" data-fh="CUB"><b class="fh-cube fh-cube--outline" data-fh="CUB">2</b><div class="fh-cube-card__text"><b>Meetings</b><small>Next at 2:30 PM</small></div></li></ul></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><ul class="fh-cube-cards fh-cube-cards--strip" style="--fh-cube-card-min: 8rem" data-fh="CUB-2.4"><li class="fh-cube-card" data-tone="amber" data-fh="CUB"><b class="fh-cube fh-cube--outline" data-fh="CUB">3</b><div class="fh-cube-card__text"><b>Tasks today</b><small>2 overdue</small></div></li><li class="fh-cube-card" data-tone="sky" data-fh="CUB"><b class="fh-cube fh-cube--outline" data-fh="CUB">2</b><div class="fh-cube-card__text"><b>Meetings</b><small>Next at 2:30 PM</small></div></li></ul></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><ul class="fh-cube-cards fh-cube-cards--strip" style="--fh-cube-card-min: 8rem" data-fh="CUB-2.4"><li class="fh-cube-card" data-tone="amber" data-fh="CUB"><b class="fh-cube fh-cube--outline" data-fh="CUB">3</b><div class="fh-cube-card__text"><b>Tasks today</b><small>2 overdue</small></div></li><li class="fh-cube-card" data-tone="sky" data-fh="CUB"><b class="fh-cube fh-cube--outline" data-fh="CUB">2</b><div class="fh-cube-card__text"><b>Meetings</b><small>Next at 2:30 PM</small></div></li></ul></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><ul class="fh-cube-cards fh-cube-cards--strip" style="--fh-cube-card-min: 8rem" data-fh="CUB-2.4"><li class="fh-cube-card" data-tone="amber" data-fh="CUB"><b class="fh-cube fh-cube--outline" data-fh="CUB">3</b><div class="fh-cube-card__text"><b>Tasks today</b><small>2 overdue</small></div></li><li class="fh-cube-card" data-tone="sky" data-fh="CUB"><b class="fh-cube fh-cube--outline" data-fh="CUB">2</b><div class="fh-cube-card__text"><b>Meetings</b><small>Next at 2:30 PM</small></div></li></ul></div></div>
-
-<!-- CUB-3.1 · Facts list › Facts list -->
-<div class="fh-cluster" style="flex-wrap: nowrap; align-items: flex-start"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><ul class="fh-cubes" data-tone="teal" data-fh="CUB-3.1"><li><b class="fh-cube" data-fh="CUB-3.1">$1,250</b>fixed</li><li><b class="fh-cube" data-fh="CUB-3.1">14</b>days</li><li><b class="fh-cube" data-fh="CUB-3.1">4</b>deliverables</li></ul></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><ul class="fh-cubes" data-tone="teal" data-fh="CUB-3.1"><li><b class="fh-cube" data-fh="CUB-3.1">$1,250</b>fixed</li><li><b class="fh-cube" data-fh="CUB-3.1">14</b>days</li><li><b class="fh-cube" data-fh="CUB-3.1">4</b>deliverables</li></ul></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><ul class="fh-cubes" data-tone="teal" data-fh="CUB-3.1"><li><b class="fh-cube" data-fh="CUB-3.1">$1,250</b>fixed</li><li><b class="fh-cube" data-fh="CUB-3.1">14</b>days</li><li><b class="fh-cube" data-fh="CUB-3.1">4</b>deliverables</li></ul></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><ul class="fh-cubes" data-tone="teal" data-fh="CUB-3.1"><li><b class="fh-cube" data-fh="CUB-3.1">$1,250</b>fixed</li><li><b class="fh-cube" data-fh="CUB-3.1">14</b>days</li><li><b class="fh-cube" data-fh="CUB-3.1">4</b>deliverables</li></ul></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><ul class="fh-cubes" data-tone="teal" data-fh="CUB-3.1"><li><b class="fh-cube" data-fh="CUB-3.1">$1,250</b>fixed</li><li><b class="fh-cube" data-fh="CUB-3.1">14</b>days</li><li><b class="fh-cube" data-fh="CUB-3.1">4</b>deliverables</li></ul></div></div>
-```
-
-### HGR · Heading group
-
-A title and the line under it, pulled together, with an optional overline above and meta below. One `data-fh-size` sets both lines in step: H6 and body small at XS, H5 and body at S, H4 and subtitle 2 at M (the default), H2 and subtitle 2 at L, H1 and subtitle 1 at XL.
-
-```html
-<!-- HGR-1.1 · Heading group › Title and subtitle -->
-<hgroup class="fh-heading-group" data-fh="HGR-1.1"><h3 class="fh-heading-group__title">Data architecture</h3><p class="fh-heading-group__subtitle">Assess when you need the map. Build when the path is clear.</p></hgroup>
-
-<!-- HGR-1.2 · Heading group › Overline, title and subtitle -->
-<hgroup class="fh-heading-group" data-fh="HGR-1.2"><p class="fh-heading-group__overline">Case study</p><h3 class="fh-heading-group__title">Connect the systems</h3><p class="fh-heading-group__subtitle">Every source reports to one ledger, so the numbers agree.</p></hgroup>
-
-<!-- HGR-1.3 · Heading group › Title, subtitle and meta -->
-<hgroup class="fh-heading-group" data-fh="HGR-1.3"><h3 class="fh-heading-group__title">Quarterly close</h3><p class="fh-heading-group__subtitle">Reconcile the ledgers before the board pack goes out.</p><p class="fh-meta-line" data-fh="MLN-1.1" data-fh-slot="meta"><span>Due 31 Dec</span><span>46 days left</span><span>3 goals</span></p></hgroup>
-
-<!-- HGR-1.4 · Heading group › Title only -->
-<hgroup class="fh-heading-group" data-fh="HGR-1.4"><h3 class="fh-heading-group__title">Recent changes</h3></hgroup>
-
-<!-- HGR-2.1 · Head › Head -->
-<div class="fh-cluster" style="flex-wrap: nowrap; align-items: flex-start"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><header class="fh-head" data-fh="HGR-2.1"><div class="fh-head__text"><h3 class="fh-head__title" data-fh-slot="title">Deals<span class="fh-badge fh-badge--count" data-fh="BDG" data-fh-slot="count">24</span></h3></div><div class="fh-head__end"><button class="fh-button fh-button--ghost" type="button" data-fh="BTN" data-fh-slot="end">Add</button></div></header></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><header class="fh-head" data-fh="HGR-2.1"><div class="fh-head__text"><h3 class="fh-head__title" data-fh-slot="title">Deals<span class="fh-badge fh-badge--count" data-fh="BDG" data-fh-slot="count">24</span></h3></div><div class="fh-head__end"><button class="fh-button fh-button--ghost" type="button" data-fh="BTN" data-fh-slot="end">Add</button></div></header></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><header class="fh-head" data-fh="HGR-2.1"><div class="fh-head__text"><h3 class="fh-head__title" data-fh-slot="title">Deals<span class="fh-badge fh-badge--count" data-fh="BDG" data-fh-slot="count">24</span></h3></div><div class="fh-head__end"><button class="fh-button fh-button--ghost" type="button" data-fh="BTN" data-fh-slot="end">Add</button></div></header></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><header class="fh-head" data-fh="HGR-2.1"><div class="fh-head__text"><h3 class="fh-head__title" data-fh-slot="title">Deals<span class="fh-badge fh-badge--count" data-fh="BDG" data-fh-slot="count">24</span></h3></div><div class="fh-head__end"><button class="fh-button fh-button--ghost" type="button" data-fh="BTN" data-fh-slot="end">Add</button></div></header></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><header class="fh-head" data-fh="HGR-2.1"><div class="fh-head__text"><h3 class="fh-head__title" data-fh-slot="title">Deals<span class="fh-badge fh-badge--count" data-fh="BDG" data-fh-slot="count">24</span></h3></div><div class="fh-head__end"><button class="fh-button fh-button--ghost" type="button" data-fh="BTN" data-fh-slot="end">Add</button></div></header></div></div>
-
-<!-- HGR-2.2 · Head › Marked -->
-<div class="fh-cluster" style="flex-wrap: nowrap; align-items: flex-start"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><header class="fh-head" data-fh="HGR-2.2"><span class="fh-icon-tile" data-tone="sky" data-fh="CUB" data-fh-slot="mark"><i class="fh-icon fh-icon--table-2" aria-hidden="true"></i></span><div class="fh-head__text"><h3 class="fh-head__title" data-fh-slot="title">Deals<span class="fh-badge fh-badge--count" data-fh="BDG" data-fh-slot="count">24</span></h3></div></header></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><header class="fh-head" data-fh="HGR-2.2"><span class="fh-icon-tile" data-tone="sky" data-fh="CUB" data-fh-slot="mark"><i class="fh-icon fh-icon--table-2" aria-hidden="true"></i></span><div class="fh-head__text"><h3 class="fh-head__title" data-fh-slot="title">Deals<span class="fh-badge fh-badge--count" data-fh="BDG" data-fh-slot="count">24</span></h3></div></header></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><header class="fh-head" data-fh="HGR-2.2"><span class="fh-icon-tile" data-tone="sky" data-fh="CUB" data-fh-slot="mark"><i class="fh-icon fh-icon--table-2" aria-hidden="true"></i></span><div class="fh-head__text"><h3 class="fh-head__title" data-fh-slot="title">Deals<span class="fh-badge fh-badge--count" data-fh="BDG" data-fh-slot="count">24</span></h3></div></header></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><header class="fh-head" data-fh="HGR-2.2"><span class="fh-icon-tile" data-tone="sky" data-fh="CUB" data-fh-slot="mark"><i class="fh-icon fh-icon--table-2" aria-hidden="true"></i></span><div class="fh-head__text"><h3 class="fh-head__title" data-fh-slot="title">Deals<span class="fh-badge fh-badge--count" data-fh="BDG" data-fh-slot="count">24</span></h3></div></header></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><header class="fh-head" data-fh="HGR-2.2"><span class="fh-icon-tile" data-tone="sky" data-fh="CUB" data-fh-slot="mark"><i class="fh-icon fh-icon--table-2" aria-hidden="true"></i></span><div class="fh-head__text"><h3 class="fh-head__title" data-fh-slot="title">Deals<span class="fh-badge fh-badge--count" data-fh="BDG" data-fh-slot="count">24</span></h3></div></header></div></div>
-
-<!-- HGR-2.3 · Head › Full -->
-<div class="fh-cluster" style="flex-wrap: nowrap; align-items: flex-start"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><header class="fh-head" data-fh="HGR-2.3"><span class="fh-icon-tile" data-tone="sky" data-fh="CUB" data-fh-slot="mark"><i class="fh-icon fh-icon--table-2" aria-hidden="true"></i></span><div class="fh-head__text"><p class="fh-head__eyebrow">Pipeline</p><h3 class="fh-head__title" data-fh-slot="title">Deals<span class="fh-badge fh-badge--count" data-fh="BDG" data-fh-slot="count">24</span></h3><p class="fh-meta-line" data-fh="MLN-1.1" data-fh-slot="meta"><span>Updated 2 minutes ago</span></p></div><div class="fh-head__end"><button class="fh-button fh-button--ghost" type="button" data-fh="BTN" data-fh-slot="end">Add</button></div></header></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><header class="fh-head" data-fh="HGR-2.3"><span class="fh-icon-tile" data-tone="sky" data-fh="CUB" data-fh-slot="mark"><i class="fh-icon fh-icon--table-2" aria-hidden="true"></i></span><div class="fh-head__text"><p class="fh-head__eyebrow">Pipeline</p><h3 class="fh-head__title" data-fh-slot="title">Deals<span class="fh-badge fh-badge--count" data-fh="BDG" data-fh-slot="count">24</span></h3><p class="fh-meta-line" data-fh="MLN-1.1" data-fh-slot="meta"><span>Updated 2 minutes ago</span></p></div><div class="fh-head__end"><button class="fh-button fh-button--ghost" type="button" data-fh="BTN" data-fh-slot="end">Add</button></div></header></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><header class="fh-head" data-fh="HGR-2.3"><span class="fh-icon-tile" data-tone="sky" data-fh="CUB" data-fh-slot="mark"><i class="fh-icon fh-icon--table-2" aria-hidden="true"></i></span><div class="fh-head__text"><p class="fh-head__eyebrow">Pipeline</p><h3 class="fh-head__title" data-fh-slot="title">Deals<span class="fh-badge fh-badge--count" data-fh="BDG" data-fh-slot="count">24</span></h3><p class="fh-meta-line" data-fh="MLN-1.1" data-fh-slot="meta"><span>Updated 2 minutes ago</span></p></div><div class="fh-head__end"><button class="fh-button fh-button--ghost" type="button" data-fh="BTN" data-fh-slot="end">Add</button></div></header></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><header class="fh-head" data-fh="HGR-2.3"><span class="fh-icon-tile" data-tone="sky" data-fh="CUB" data-fh-slot="mark"><i class="fh-icon fh-icon--table-2" aria-hidden="true"></i></span><div class="fh-head__text"><p class="fh-head__eyebrow">Pipeline</p><h3 class="fh-head__title" data-fh-slot="title">Deals<span class="fh-badge fh-badge--count" data-fh="BDG" data-fh-slot="count">24</span></h3><p class="fh-meta-line" data-fh="MLN-1.1" data-fh-slot="meta"><span>Updated 2 minutes ago</span></p></div><div class="fh-head__end"><button class="fh-button fh-button--ghost" type="button" data-fh="BTN" data-fh-slot="end">Add</button></div></header></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><header class="fh-head" data-fh="HGR-2.3"><span class="fh-icon-tile" data-tone="sky" data-fh="CUB" data-fh-slot="mark"><i class="fh-icon fh-icon--table-2" aria-hidden="true"></i></span><div class="fh-head__text"><p class="fh-head__eyebrow">Pipeline</p><h3 class="fh-head__title" data-fh-slot="title">Deals<span class="fh-badge fh-badge--count" data-fh="BDG" data-fh-slot="count">24</span></h3><p class="fh-meta-line" data-fh="MLN-1.1" data-fh-slot="meta"><span>Updated 2 minutes ago</span></p></div><div class="fh-head__end"><button class="fh-button fh-button--ghost" type="button" data-fh="BTN" data-fh-slot="end">Add</button></div></header></div></div>
-
-<!-- HGR-2.4 · Head › Ruled -->
-<div class="fh-cluster" style="flex-wrap: nowrap; align-items: flex-start"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><header class="fh-head fh-head--ruled" data-fh="HGR-2.4"><span class="fh-icon-tile" data-tone="sky" data-fh="CUB" data-fh-slot="mark"><i class="fh-icon fh-icon--table-2" aria-hidden="true"></i></span><div class="fh-head__text"><h3 class="fh-head__title" data-fh-slot="title">Deals<span class="fh-badge fh-badge--count" data-fh="BDG" data-fh-slot="count">24</span></h3></div><div class="fh-head__end"><button class="fh-button fh-button--ghost" type="button" data-fh="BTN" data-fh-slot="end">Fields</button></div></header></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><header class="fh-head fh-head--ruled" data-fh="HGR-2.4"><span class="fh-icon-tile" data-tone="sky" data-fh="CUB" data-fh-slot="mark"><i class="fh-icon fh-icon--table-2" aria-hidden="true"></i></span><div class="fh-head__text"><h3 class="fh-head__title" data-fh-slot="title">Deals<span class="fh-badge fh-badge--count" data-fh="BDG" data-fh-slot="count">24</span></h3></div><div class="fh-head__end"><button class="fh-button fh-button--ghost" type="button" data-fh="BTN" data-fh-slot="end">Fields</button></div></header></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><header class="fh-head fh-head--ruled" data-fh="HGR-2.4"><span class="fh-icon-tile" data-tone="sky" data-fh="CUB" data-fh-slot="mark"><i class="fh-icon fh-icon--table-2" aria-hidden="true"></i></span><div class="fh-head__text"><h3 class="fh-head__title" data-fh-slot="title">Deals<span class="fh-badge fh-badge--count" data-fh="BDG" data-fh-slot="count">24</span></h3></div><div class="fh-head__end"><button class="fh-button fh-button--ghost" type="button" data-fh="BTN" data-fh-slot="end">Fields</button></div></header></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><header class="fh-head fh-head--ruled" data-fh="HGR-2.4"><span class="fh-icon-tile" data-tone="sky" data-fh="CUB" data-fh-slot="mark"><i class="fh-icon fh-icon--table-2" aria-hidden="true"></i></span><div class="fh-head__text"><h3 class="fh-head__title" data-fh-slot="title">Deals<span class="fh-badge fh-badge--count" data-fh="BDG" data-fh-slot="count">24</span></h3></div><div class="fh-head__end"><button class="fh-button fh-button--ghost" type="button" data-fh="BTN" data-fh-slot="end">Fields</button></div></header></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><header class="fh-head fh-head--ruled" data-fh="HGR-2.4"><span class="fh-icon-tile" data-tone="sky" data-fh="CUB" data-fh-slot="mark"><i class="fh-icon fh-icon--table-2" aria-hidden="true"></i></span><div class="fh-head__text"><h3 class="fh-head__title" data-fh-slot="title">Deals<span class="fh-badge fh-badge--count" data-fh="BDG" data-fh-slot="count">24</span></h3></div><div class="fh-head__end"><button class="fh-button fh-button--ghost" type="button" data-fh="BTN" data-fh-slot="end">Fields</button></div></header></div></div>
-
-<!-- HGR-2.5 · Head › Toggle -->
-<div class="fh-cluster" style="flex-wrap: nowrap; align-items: flex-start"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><details open><summary class="fh-head fh-head--toggle" data-fh="HGR-2.5"><i class="fh-icon fh-icon--clock" aria-hidden="true" data-fh-slot="icon"></i><div class="fh-head__text"><h3 class="fh-head__title" data-fh-slot="title">Runs</h3></div><span class="fh-head__end"><span class="fh-badge fh-badge--label" data-fh="BDG" data-fh-slot="end">9 steps</span></span></summary></details></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><details open><summary class="fh-head fh-head--toggle" data-fh="HGR-2.5"><i class="fh-icon fh-icon--clock" aria-hidden="true" data-fh-slot="icon"></i><div class="fh-head__text"><h3 class="fh-head__title" data-fh-slot="title">Runs</h3></div><span class="fh-head__end"><span class="fh-badge fh-badge--label" data-fh="BDG" data-fh-slot="end">9 steps</span></span></summary></details></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><details open><summary class="fh-head fh-head--toggle" data-fh="HGR-2.5"><i class="fh-icon fh-icon--clock" aria-hidden="true" data-fh-slot="icon"></i><div class="fh-head__text"><h3 class="fh-head__title" data-fh-slot="title">Runs</h3></div><span class="fh-head__end"><span class="fh-badge fh-badge--label" data-fh="BDG" data-fh-slot="end">9 steps</span></span></summary></details></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><details open><summary class="fh-head fh-head--toggle" data-fh="HGR-2.5"><i class="fh-icon fh-icon--clock" aria-hidden="true" data-fh-slot="icon"></i><div class="fh-head__text"><h3 class="fh-head__title" data-fh-slot="title">Runs</h3></div><span class="fh-head__end"><span class="fh-badge fh-badge--label" data-fh="BDG" data-fh-slot="end">9 steps</span></span></summary></details></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><details open><summary class="fh-head fh-head--toggle" data-fh="HGR-2.5"><i class="fh-icon fh-icon--clock" aria-hidden="true" data-fh-slot="icon"></i><div class="fh-head__text"><h3 class="fh-head__title" data-fh-slot="title">Runs</h3></div><span class="fh-head__end"><span class="fh-badge fh-badge--label" data-fh="BDG" data-fh-slot="end">9 steps</span></span></summary></details></div></div>
-```
-
-### MLN · Meta line
-
-The quiet line of facts beside or under a title: a time, a count, a state, who. Each fact is its own item and the line draws the dots, so nobody types them. Built from parts: a Stamp for a time, an Avatar and a name for who, a Badge for a state (parts get the gap, not a dot). One size sets the text and every part; a face never stands taller than the line. Neutral, never the accent. Each row runs extra small to extra large.
-
-```html
-<!-- MLN-1.1 · Meta line › Line -->
-<div class="fh-cluster" style="flex-wrap: nowrap; align-items: flex-start"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><p class="fh-meta-line" data-fh="MLN-1.1"><span>Legal intake</span><span>14 leads today</span><span>2 open</span></p></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><p class="fh-meta-line" data-fh="MLN-1.1"><span>Legal intake</span><span>14 leads today</span><span>2 open</span></p></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><p class="fh-meta-line" data-fh="MLN-1.1"><span>Legal intake</span><span>14 leads today</span><span>2 open</span></p></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><p class="fh-meta-line" data-fh="MLN-1.1"><span>Legal intake</span><span>14 leads today</span><span>2 open</span></p></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><p class="fh-meta-line" data-fh="MLN-1.1"><span>Legal intake</span><span>14 leads today</span><span>2 open</span></p></div></div>
-
-<!-- MLN-1.2 · Meta line › Caps -->
-<div class="fh-cluster" style="flex-wrap: nowrap; align-items: flex-start"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><p class="fh-meta-line fh-meta-line--caps" data-fh="MLN-1.2"><span>7 businesses</span><span>5 owned</span></p></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><p class="fh-meta-line fh-meta-line--caps" data-fh="MLN-1.2"><span>7 businesses</span><span>5 owned</span></p></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><p class="fh-meta-line fh-meta-line--caps" data-fh="MLN-1.2"><span>7 businesses</span><span>5 owned</span></p></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><p class="fh-meta-line fh-meta-line--caps" data-fh="MLN-1.2"><span>7 businesses</span><span>5 owned</span></p></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><p class="fh-meta-line fh-meta-line--caps" data-fh="MLN-1.2"><span>7 businesses</span><span>5 owned</span></p></div></div>
-
-<!-- MLN-1.3 · Meta line › People -->
-<div class="fh-cluster" style="flex-wrap: nowrap; align-items: flex-start"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><p class="fh-meta-line" data-fh="MLN-1.3"><span class="fh-meta-line__who"><span class="fh-avatar fh-avatar--circle fh-avatar--generated" data-kind="person" data-tone="sky" role="img" aria-label="Rascode" data-fh="AVT" data-fh-slot="who">JR</span>Rascode</span><time class="fh-stamp" datetime="2026-11-19T16:40" data-fh="STM" data-fh-slot="time">2h ago</time></p></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><p class="fh-meta-line" data-fh="MLN-1.3"><span class="fh-meta-line__who"><span class="fh-avatar fh-avatar--circle fh-avatar--generated" data-kind="person" data-tone="sky" role="img" aria-label="Rascode" data-fh="AVT" data-fh-slot="who">JR</span>Rascode</span><time class="fh-stamp" datetime="2026-11-19T16:40" data-fh="STM" data-fh-slot="time">2h ago</time></p></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><p class="fh-meta-line" data-fh="MLN-1.3"><span class="fh-meta-line__who"><span class="fh-avatar fh-avatar--circle fh-avatar--generated" data-kind="person" data-tone="sky" role="img" aria-label="Rascode" data-fh="AVT" data-fh-slot="who">JR</span>Rascode</span><time class="fh-stamp" datetime="2026-11-19T16:40" data-fh="STM" data-fh-slot="time">2h ago</time></p></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><p class="fh-meta-line" data-fh="MLN-1.3"><span class="fh-meta-line__who"><span class="fh-avatar fh-avatar--circle fh-avatar--generated" data-kind="person" data-tone="sky" role="img" aria-label="Rascode" data-fh="AVT" data-fh-slot="who">JR</span>Rascode</span><time class="fh-stamp" datetime="2026-11-19T16:40" data-fh="STM" data-fh-slot="time">2h ago</time></p></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><p class="fh-meta-line" data-fh="MLN-1.3"><span class="fh-meta-line__who"><span class="fh-avatar fh-avatar--circle fh-avatar--generated" data-kind="person" data-tone="sky" role="img" aria-label="Rascode" data-fh="AVT" data-fh-slot="who">JR</span>Rascode</span><time class="fh-stamp" datetime="2026-11-19T16:40" data-fh="STM" data-fh-slot="time">2h ago</time></p></div></div>
-
-<!-- MLN-1.4 · Meta line › State -->
-<div class="fh-cluster" style="flex-wrap: nowrap; align-items: flex-start"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><p class="fh-meta-line" data-fh="MLN-1.4"><span>Due 31 Dec</span><span>3 goals</span><span class="fh-badge fh-badge--label" data-tone="lime" data-fh="BDG" data-fh-slot="kind">Live</span></p></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><p class="fh-meta-line" data-fh="MLN-1.4"><span>Due 31 Dec</span><span>3 goals</span><span class="fh-badge fh-badge--label" data-tone="lime" data-fh="BDG" data-fh-slot="kind">Live</span></p></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><p class="fh-meta-line" data-fh="MLN-1.4"><span>Due 31 Dec</span><span>3 goals</span><span class="fh-badge fh-badge--label" data-tone="lime" data-fh="BDG" data-fh-slot="kind">Live</span></p></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><p class="fh-meta-line" data-fh="MLN-1.4"><span>Due 31 Dec</span><span>3 goals</span><span class="fh-badge fh-badge--label" data-tone="lime" data-fh="BDG" data-fh-slot="kind">Live</span></p></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><p class="fh-meta-line" data-fh="MLN-1.4"><span>Due 31 Dec</span><span>3 goals</span><span class="fh-badge fh-badge--label" data-tone="lime" data-fh="BDG" data-fh-slot="kind">Live</span></p></div></div>
-```
-
-### XPL · Exploded view
-
-A part taken apart into its layers, tilted and stacked top to bottom: Tokens, Classes and attributes, Markup, Anatomy, and the Rendered part, solid, at the bottom, with the ghosted layers above it. Each layer has a dot-and-line callout. Pick a callout or a plate and that layer lifts and slides left, a line sweeps across it once, its callout line draws in, a pill on the left names it, and the other layers dim. Every part page draws one. Motion is the motion contract only, and it is still under reduced motion. `exploded-view.js` (`@rascode/firehorse/exploded-view`) adds click-to-select and the arrow keys; without it the pressed callout's layer is shown.
-
-```html
-<!-- XPL-1.1 · Exploded view › Exploded view -->
-<section class="fh-exploded" aria-label="Exploded view of the Button" data-fh="XPL-1.1">
-  <header class="fh-exploded__head"><p class="fh-exploded__title">Exploded view</p><p class="fh-exploded__meta">BTN-1.1 Solid · M · 1 : 1</p><p class="fh-exploded__count">5 layers · top to bottom</p></header>
-  <ol class="fh-exploded__layers">
-    <li class="fh-exploded__layer" data-layer="tokens">
-      <span class="fh-exploded__pill" aria-hidden="true">05 · Tokens</span>
-      <div class="fh-exploded__plate"><span class="fh-exploded__plate-name">05 · Tokens</span><ul class="fh-exploded__chips"><li class="fh-exploded__chip"><i style="background: var(--fh-color-primary)"></i>--fh-color-primary</li><li class="fh-exploded__chip"><i style="background: var(--fh-color-on-primary)"></i>--fh-color-on-primary</li><li class="fh-exploded__chip">--fh-size-control</li><li class="fh-exploded__chip">--fh-size-control-pad</li><li class="fh-exploded__chip">--fh-size-control-caps</li><li class="fh-exploded__chip">--fh-radius-sm</li><li class="fh-exploded__chip">--fh-border-thin</li></ul></div>
-      <span class="fh-exploded__lead" aria-hidden="true"></span>
-      <button class="fh-exploded__callout" type="button" aria-pressed="false"><span class="fh-exploded__num">05</span><span class="fh-exploded__text"><b class="fh-exploded__name">Tokens <small>What it reads</small></b><span class="fh-exploded__note">Fill <code>--fh-color-primary</code>, text <code>--fh-color-on-primary</code>, height <code>--fh-size-control</code>, corner <code>--fh-radius-sm</code>. Theme it with the --fh-button-* knobs.</span></span></button>
-    </li>
-    <li class="fh-exploded__layer" data-layer="classes">
-      <span class="fh-exploded__pill" aria-hidden="true">04 · Classes</span>
-      <div class="fh-exploded__plate"><span class="fh-exploded__plate-name">04 · Classes and attributes</span><ul class="fh-exploded__chips"><li class="fh-exploded__chip" data-on>.fh-button</li><li class="fh-exploded__chip">--soft</li><li class="fh-exploded__chip">--etched</li><li class="fh-exploded__chip">--ghost</li><li class="fh-exploded__chip">--pill</li><li class="fh-exploded__chip">--icon</li><li class="fh-exploded__chip">[data-tone]</li><li class="fh-exploded__chip" data-on>[data-fh-size]</li></ul></div>
-      <span class="fh-exploded__lead" aria-hidden="true"></span>
-      <button class="fh-exploded__callout" type="button" aria-pressed="false"><span class="fh-exploded__num">04</span><span class="fh-exploded__text"><b class="fh-exploded__name">Classes and attributes <small>How you pick it</small></b><span class="fh-exploded__note">One class, <code>.fh-button</code>. Style --soft, --etched, --ghost; shape --pill, --icon. Tone by <code>data-tone</code>, size by <code>data-fh-size</code>. No size classes.</span></span></button>
-    </li>
-    <li class="fh-exploded__layer" data-layer="markup">
-      <span class="fh-exploded__pill" aria-hidden="true">03 · Markup</span>
-      <div class="fh-exploded__plate"><span class="fh-exploded__plate-name">03 · Markup</span><pre class="fh-exploded__code">&lt;a <b>class</b>=<em>"fh-button"</em> <b>href</b>=<em>"/contact"</em>
-   <b>data-fh</b>=<em>"BTN-1.1"</em>&gt;
-  &lt;span <b>class</b>=<em>"fh-roll"</em>&gt;Discuss a project&lt;/span&gt;
-&lt;/a&gt;</pre></div>
-      <span class="fh-exploded__lead" aria-hidden="true"></span>
-      <button class="fh-exploded__callout" type="button" aria-pressed="true"><span class="fh-exploded__num">03</span><span class="fh-exploded__text"><b class="fh-exploded__name">Markup <small>What you write</small></b><span class="fh-exploded__note">An <code>a</code> or a <code>button</code> with the class and its Index ID in <code>data-fh</code>, so the audit can trace it. The label sits in <code>fh-roll</code>.</span></span></button>
-    </li>
-    <li class="fh-exploded__layer" data-layer="anatomy">
-      <span class="fh-exploded__pill" aria-hidden="true">02 · Anatomy</span>
-      <div class="fh-exploded__plate"><span class="fh-exploded__plate-name">02 · Anatomy</span><div class="fh-exploded__anatomy" data-label="Frame · .fh-button" data-note="Radius · --fh-radius-sm"><span class="fh-exploded__rail">Control rail</span><span class="fh-exploded__part">Label · .fh-roll</span></div></div>
-      <span class="fh-exploded__lead" aria-hidden="true"></span>
-      <button class="fh-exploded__callout" type="button" aria-pressed="false"><span class="fh-exploded__num">02</span><span class="fh-exploded__text"><b class="fh-exploded__name">Anatomy <small>What it is made of</small></b><span class="fh-exploded__note">A frame on the control rail and a label in mono caps. Solid text buttons add the up-right arrow on their own.</span></span></button>
-    </li>
-    <li class="fh-exploded__layer fh-exploded__layer--base" data-layer="rendered">
-      <span class="fh-exploded__pill" aria-hidden="true">01 · Rendered</span>
-      <div class="fh-exploded__plate"><span class="fh-exploded__plate-name">01 · Rendered</span><a class="fh-button" href="#c-exploded-view" tabindex="-1" data-fh="BTN-1.1" data-fh-slot="stage"><span class="fh-roll">Discuss a project</span></a></div>
-      <span class="fh-exploded__lead" aria-hidden="true"></span>
-      <button class="fh-exploded__callout" type="button" aria-pressed="false"><span class="fh-exploded__num">01</span><span class="fh-exploded__text"><b class="fh-exploded__name">Rendered <small>What people see</small></b><span class="fh-exploded__note">BTN-1.1 Solid at M, live, in the page's scheme.</span></span></button>
-    </li>
-  </ol>
-</section>
-```
-
-### LGS · Logo strip
-
-Grayscale marks that come to full colour on hover. Add `fh-logos--marquee` for an endless scroll (duplicate the list once). Only show logos you have permission to use.
-
-```html
-<!-- LGS-1.1 · Logo strip › Logo strip -->
-<ul class="fh-logos" data-fh="LGS-1.1">
-  <li><svg viewBox="0 0 120 24" width="120" height="24" aria-label="Northwind"><text x="0" y="18" font-size="16" font-family="system-ui,sans-serif" fill="currentColor">Northwind</text></svg></li>
-  <li><svg viewBox="0 0 100 24" width="100" height="24" aria-label="Halcyon"><text x="0" y="18" font-size="16" font-family="system-ui,sans-serif" fill="currentColor">Halcyon</text></svg></li>
-  <li><svg viewBox="0 0 90 24" width="90" height="24" aria-label="Voltline"><text x="0" y="18" font-size="16" font-family="system-ui,sans-serif" fill="currentColor">Voltline</text></svg></li>
-  <li><svg viewBox="0 0 80 24" width="80" height="24" aria-label="Lumen"><text x="0" y="18" font-size="16" font-family="system-ui,sans-serif" fill="currentColor">Lumen</text></svg></li>
-</ul>
-```
-
-### CRD · Card in a ruled grid
-
-Dashed cells that share their rules, a tone-colored meta line, and a title link that covers the whole card. Narrow cards stack their footer.
-
-```html
-<div class="fh-grid fh-grid--ruled fh-grid--etched" data-cols="3">
-  <article class="fh-card" data-tone="sky" data-fh="CRD">
-    <p class="fh-card__meta" data-fh-slot="meta">Agents</p>
-    <h3 class="fh-card__title" data-fh-slot="title"><a href="#c-card">Lead follow-up agent</a></h3>
-    <p class="fh-card__body" data-fh-slot="body">Answers, books and follows up on your own channels, around the clock.</p>
-    <footer class="fh-card__footer">
-      <p class="fh-card__price" data-fh-slot="value">Monthly <b>$1,700</b></p>
-      <span class="fh-action" data-tone data-fh="ACT-1" data-fh-slot="link">Meet Wes</span>
-    </footer>
-  </article>
-  <article class="fh-card" data-tone="teal" data-fh="CRD">
-    <p class="fh-card__meta" data-fh-slot="meta">Data architecture</p>
-    <h3 class="fh-card__title" data-fh-slot="title"><a href="#c-card">Schema design</a></h3>
-    <p class="fh-card__body" data-fh-slot="body">Data models that match how the business actually runs.</p>
-    <footer class="fh-card__footer">
-      <p class="fh-card__price" data-fh-slot="value">From <b>$1,250</b></p>
-      <span class="fh-action" data-tone data-fh="ACT-1" data-fh-slot="link">View</span>
-    </footer>
-  </article>
-  <article class="fh-card" data-tone="orange" data-fh="CRD">
-    <p class="fh-card__meta" data-fh-slot="meta">Automation</p>
-    <h3 class="fh-card__title" data-fh-slot="title"><a href="#c-card">Process automation</a></h3>
-    <p class="fh-card__body" data-fh-slot="body">Hand-offs that happen on their own, with an audit trail.</p>
-    <footer class="fh-card__footer">
-      <p class="fh-card__price" data-fh-slot="value">From <b>$2,400</b></p>
-      <span class="fh-action" data-tone data-fh="ACT-1" data-fh-slot="link">View</span>
-    </footer>
-  </article>
-</div>
-```
-
-### TIL · Tiles
-
-Open tiles on one ruled grid: a solid icon block in the tile's tone, a numbered mono eyebrow, a large title and a muted note, the arrow top right. Index tiles go somewhere; launch tiles do something. A tile that picks one is an Option (OPT, on the Forms page).
-
-```html
-<!-- TIL-1.1 · Index tiles › Index tile -->
-<ul class="fh-tiles fh-tiles--lg" data-fh="TIL-1.1">
-  <li><a class="fh-tile" href="#c-tiles" data-tone="teal" data-fh="TIL" data-fh-slot="items"><span class="fh-tile__cube" data-fh-slot="media"><i class="fh-icon fh-icon--book-open" aria-hidden="true"></i></span><small class="fh-tile__eyebrow" data-fh-slot="eyebrow">01 · Guide</small><b class="fh-tile__title" data-fh-slot="title">Guidelines</b><span class="fh-tile__note" data-fh-slot="note">The rules every Rascode design system follows.</span><i class="fh-icon fh-icon--arrow-right fh-tile__go" aria-hidden="true" data-fh-slot="link"></i></a></li>
-  <li><a class="fh-tile" href="#c-tiles" data-tone="violet" data-fh="TIL" data-fh-slot="items"><span class="fh-tile__cube" data-fh-slot="media"><i class="fh-icon fh-icon--layers" aria-hidden="true"></i></span><small class="fh-tile__eyebrow" data-fh-slot="eyebrow">02 · 6 families</small><b class="fh-tile__title" data-fh-slot="title">Foundations</b><span class="fh-tile__note" data-fh-slot="note">Tones, type, space, radius and every token.</span><i class="fh-icon fh-icon--arrow-right fh-tile__go" aria-hidden="true" data-fh-slot="link"></i></a></li>
-  <li><a class="fh-tile" href="#c-tiles" data-tone="rose" data-fh="TIL" data-fh-slot="items"><span class="fh-tile__cube" data-fh-slot="media"><i class="fh-icon fh-icon--layout-grid" aria-hidden="true"></i></span><small class="fh-tile__eyebrow" data-fh-slot="eyebrow">03 · 4 families</small><b class="fh-tile__title" data-fh-slot="title">Layout</b><span class="fh-tile__note" data-fh-slot="note">The frame, container queries and the auto grid.</span><i class="fh-icon fh-icon--arrow-right fh-tile__go" aria-hidden="true" data-fh-slot="link"></i></a></li>
-</ul>
-
-<!-- TIL-1.2 · Index tiles › Row -->
-<ul class="fh-tiles" style="--fh-tiles-min: 16rem" data-fh="TIL-1.2">
-  <li><a class="fh-tile fh-tile--row" href="#c-tiles" data-tone="neutral" data-fh="TIL" data-fh-slot="items"><span class="fh-tile__cube" data-fh-slot="media"><i class="fh-icon fh-icon--book-open" aria-hidden="true"></i></span><b class="fh-tile__title" data-fh-slot="title">Guidelines</b><span class="fh-tile__note" data-fh-slot="note">How to use it well</span><small class="fh-tile__eyebrow" data-fh-slot="eyebrow">01</small><i class="fh-icon fh-icon--arrow-up-right fh-tile__go" aria-hidden="true" data-fh-slot="link"></i></a></li>
-  <li><a class="fh-tile fh-tile--row" href="#c-tiles" data-tone="accent" data-fh="TIL" data-fh-slot="items"><span class="fh-tile__cube" data-fh-slot="media"><i class="fh-icon fh-icon--box" aria-hidden="true"></i></span><b class="fh-tile__title" data-fh-slot="title">Components</b><span class="fh-tile__note" data-fh-slot="note">Every fh-* part</span><small class="fh-tile__eyebrow" data-fh-slot="eyebrow">02</small><i class="fh-icon fh-icon--arrow-up-right fh-tile__go" aria-hidden="true" data-fh-slot="link"></i></a></li>
-  <li><a class="fh-tile fh-tile--row" href="#c-tiles" data-tone="teal" data-fh="TIL" data-fh-slot="items"><span class="fh-tile__cube" data-fh-slot="media"><i class="fh-icon fh-icon--pen-line" aria-hidden="true"></i></span><b class="fh-tile__title" data-fh-slot="title">Forms</b><span class="fh-tile__note" data-fh-slot="note">Inputs and flows</span><small class="fh-tile__eyebrow" data-fh-slot="eyebrow">03</small><i class="fh-icon fh-icon--arrow-up-right fh-tile__go" aria-hidden="true" data-fh-slot="link"></i></a></li>
-</ul>
-
-<!-- TIL-2.1 · Launch tiles › Launch tile -->
-<div class="fh-tiles fh-tiles--launch" data-fh="TIL-2.1">
-  <button class="fh-tile" type="button" data-tone="violet" data-fh="TIL" data-fh-slot="items"><span class="fh-tile__cube" data-fh-slot="media"><i class="fh-icon fh-icon--sparkles" aria-hidden="true"></i></span><small class="fh-tile__eyebrow" data-fh-slot="eyebrow">01</small><b class="fh-tile__title" data-fh-slot="title">Claude</b><span class="fh-tile__note" data-fh-slot="note">Anthropic</span><i class="fh-icon fh-icon--arrow-up-right fh-tile__go" aria-hidden="true" data-fh-slot="link"></i></button>
-  <button class="fh-tile" type="button" data-tone="fuchsia" data-fh="TIL" data-fh-slot="items"><span class="fh-tile__cube" data-fh-slot="media"><i class="fh-icon fh-icon--bot" aria-hidden="true"></i></span><small class="fh-tile__eyebrow" data-fh-slot="eyebrow">02</small><b class="fh-tile__title" data-fh-slot="title">ChatGPT</b><span class="fh-tile__note" data-fh-slot="note">OpenAI</span><i class="fh-icon fh-icon--arrow-up-right fh-tile__go" aria-hidden="true" data-fh-slot="link"></i></button>
-  <button class="fh-tile" type="button" data-tone="neutral" data-fh="TIL" data-fh-slot="items"><span class="fh-tile__cube" data-fh-slot="media"><i class="fh-icon fh-icon--terminal" aria-hidden="true"></i></span><small class="fh-tile__eyebrow" data-fh-slot="eyebrow">03</small><b class="fh-tile__title" data-fh-slot="title">Cursor</b><span class="fh-tile__note" data-fh-slot="note">Agent in your editor</span><i class="fh-icon fh-icon--arrow-up-right fh-tile__go" aria-hidden="true" data-fh-slot="link"></i></button>
-  <button class="fh-tile" type="button" data-tone="lime" data-fh="TIL" data-fh-slot="items"><span class="fh-tile__cube" data-fh-slot="media"><i class="fh-icon fh-icon--heart" aria-hidden="true"></i></span><small class="fh-tile__eyebrow" data-fh-slot="eyebrow">04</small><b class="fh-tile__title" data-fh-slot="title">Lovable</b><span class="fh-tile__note" data-fh-slot="note">Builds the app</span><i class="fh-icon fh-icon--arrow-up-right fh-tile__go" aria-hidden="true" data-fh-slot="link"></i></button>
-</div>
-
-<!-- TIL-2.2 · Launch tiles › Compact -->
-<div class="fh-tiles fh-tiles--launch" data-fh="TIL-2.2">
-  <button class="fh-tile fh-tile--compact" type="button" data-tone="violet" data-fh="TIL" data-fh-slot="items"><span class="fh-tile__cube" data-fh-slot="media"><i class="fh-icon fh-icon--sparkles" aria-hidden="true"></i></span><b class="fh-tile__title" data-fh-slot="title">Claude</b><span class="fh-tile__note" data-fh-slot="note">Anthropic</span><i class="fh-icon fh-icon--arrow-up-right fh-tile__go" aria-hidden="true" data-fh-slot="link"></i></button>
-  <button class="fh-tile fh-tile--compact" type="button" data-tone="teal" data-fh="TIL" data-fh-slot="items"><span class="fh-tile__cube" data-fh-slot="media"><i class="fh-icon fh-icon--bot" aria-hidden="true"></i></span><b class="fh-tile__title" data-fh-slot="title">ChatGPT</b><span class="fh-tile__note" data-fh-slot="note">OpenAI</span><i class="fh-icon fh-icon--arrow-up-right fh-tile__go" aria-hidden="true" data-fh-slot="link"></i></button>
-  <button class="fh-tile fh-tile--compact" type="button" data-tone="rose" data-fh="TIL" data-fh-slot="items"><span class="fh-tile__cube" data-fh-slot="media"><i class="fh-icon fh-icon--heart" aria-hidden="true"></i></span><b class="fh-tile__title" data-fh-slot="title">Lovable</b><span class="fh-tile__note" data-fh-slot="note">Builds the app</span><i class="fh-icon fh-icon--arrow-up-right fh-tile__go" aria-hidden="true" data-fh-slot="link"></i></button>
-  <button class="fh-tile fh-tile--compact" type="button" data-tone="sky" data-fh="TIL" data-fh-slot="items"><span class="fh-tile__cube" data-fh-slot="media"><i class="fh-icon fh-icon--search" aria-hidden="true"></i></span><b class="fh-tile__title" data-fh-slot="title">Perplexity</b><span class="fh-tile__note" data-fh-slot="note">Research the brief</span><i class="fh-icon fh-icon--arrow-up-right fh-tile__go" aria-hidden="true" data-fh-slot="link"></i></button>
-</div>
-
-<!-- TIL-2.3 · Launch tiles › Command -->
-<div class="fh-tiles fh-tiles--launch" style="--fh-tiles-min: 12rem" data-fh="TIL-2.3">
-  <button class="fh-tile fh-tile--command" type="button" data-tone="violet" data-fh="TIL" data-fh-slot="items"><b class="fh-tile__title" data-fh-slot="title">Claude Code</b><code>claude "…"</code><i class="fh-icon fh-icon--copy fh-tile__go" aria-hidden="true" data-fh-slot="link"></i></button>
-  <button class="fh-tile fh-tile--command" type="button" data-tone="teal" data-fh="TIL" data-fh-slot="items"><b class="fh-tile__title" data-fh-slot="title">Codex CLI</b><code>codex "…"</code><i class="fh-icon fh-icon--copy fh-tile__go" aria-hidden="true" data-fh-slot="link"></i></button>
-  <button class="fh-tile fh-tile--command" type="button" data-tone="sky" data-fh="TIL" data-fh-slot="items"><b class="fh-tile__title" data-fh-slot="title">Gemini CLI</b><code>gemini -p "…"</code><i class="fh-icon fh-icon--copy fh-tile__go" aria-hidden="true" data-fh-slot="link"></i></button>
-</div>
-```
-
-### NOD · Node
-
-The mark on a timeline, one per entry, joined by a rail: a dot (a status with data-tone), a ring for what is still to come, a live pulse for what is happening now, or an icon. A square lane on the inline rail with a halo of the canvas, so a rail behind it stops short. Neutral. Each row runs extra small to extra large.
-
-```html
-<!-- NOD-1.1 · Dot › Dot -->
-<div class="fh-cluster"><span data-fh-size="xs"><span class="fh-node" data-fh="NOD-1.1" aria-hidden="true"></span></span><span data-fh-size="sm"><span class="fh-node" data-fh="NOD-1.1" aria-hidden="true"></span></span><span data-fh-size="md"><span class="fh-node" data-fh="NOD-1.1" aria-hidden="true"></span></span><span data-fh-size="lg"><span class="fh-node" data-fh="NOD-1.1" aria-hidden="true"></span></span><span data-fh-size="xl"><span class="fh-node" data-fh="NOD-1.1" aria-hidden="true"></span></span></div>
-
-<!-- NOD-1.2 · Dot › Dot, toned -->
-<div class="fh-cluster"><span data-fh-size="xs"><span class="fh-node" data-fh="NOD-1.2" data-tone="lime" aria-hidden="true"></span></span><span data-fh-size="sm"><span class="fh-node" data-fh="NOD-1.2" data-tone="lime" aria-hidden="true"></span></span><span data-fh-size="md"><span class="fh-node" data-fh="NOD-1.2" data-tone="lime" aria-hidden="true"></span></span><span data-fh-size="lg"><span class="fh-node" data-fh="NOD-1.2" data-tone="lime" aria-hidden="true"></span></span><span data-fh-size="xl"><span class="fh-node" data-fh="NOD-1.2" data-tone="lime" aria-hidden="true"></span></span></div>
-
-<!-- NOD-1.3 · Dot › Ring -->
-<div class="fh-cluster"><span data-fh-size="xs"><span class="fh-node fh-node--ring" data-fh="NOD-1.3" aria-hidden="true"></span></span><span data-fh-size="sm"><span class="fh-node fh-node--ring" data-fh="NOD-1.3" aria-hidden="true"></span></span><span data-fh-size="md"><span class="fh-node fh-node--ring" data-fh="NOD-1.3" aria-hidden="true"></span></span><span data-fh-size="lg"><span class="fh-node fh-node--ring" data-fh="NOD-1.3" aria-hidden="true"></span></span><span data-fh-size="xl"><span class="fh-node fh-node--ring" data-fh="NOD-1.3" aria-hidden="true"></span></span></div>
-
-<!-- NOD-1.4 · Dot › Live -->
-<div class="fh-cluster"><span data-fh-size="xs"><span class="fh-node fh-node--live" data-fh="NOD-1.4" aria-hidden="true"></span></span><span data-fh-size="sm"><span class="fh-node fh-node--live" data-fh="NOD-1.4" aria-hidden="true"></span></span><span data-fh-size="md"><span class="fh-node fh-node--live" data-fh="NOD-1.4" aria-hidden="true"></span></span><span data-fh-size="lg"><span class="fh-node fh-node--live" data-fh="NOD-1.4" aria-hidden="true"></span></span><span data-fh-size="xl"><span class="fh-node fh-node--live" data-fh="NOD-1.4" aria-hidden="true"></span></span></div>
-
-<!-- NOD-2.1 · Icon › Icon -->
-<div class="fh-cluster"><span data-fh-size="xs"><span class="fh-node fh-node--icon" data-fh="NOD-2.1"><i class="fh-icon fh-icon--check" aria-hidden="true"></i></span></span><span data-fh-size="sm"><span class="fh-node fh-node--icon" data-fh="NOD-2.1"><i class="fh-icon fh-icon--check" aria-hidden="true"></i></span></span><span data-fh-size="md"><span class="fh-node fh-node--icon" data-fh="NOD-2.1"><i class="fh-icon fh-icon--check" aria-hidden="true"></i></span></span><span data-fh-size="lg"><span class="fh-node fh-node--icon" data-fh="NOD-2.1"><i class="fh-icon fh-icon--check" aria-hidden="true"></i></span></span><span data-fh-size="xl"><span class="fh-node fh-node--icon" data-fh="NOD-2.1"><i class="fh-icon fh-icon--check" aria-hidden="true"></i></span></span></div>
-
-<!-- NOD-2.2 · Icon › Icon, solid -->
-<div class="fh-cluster"><span data-fh-size="xs"><span class="fh-node fh-node--icon fh-node--solid" data-fh="NOD-2.2"><i class="fh-icon fh-icon--check" aria-hidden="true"></i></span></span><span data-fh-size="sm"><span class="fh-node fh-node--icon fh-node--solid" data-fh="NOD-2.2"><i class="fh-icon fh-icon--check" aria-hidden="true"></i></span></span><span data-fh-size="md"><span class="fh-node fh-node--icon fh-node--solid" data-fh="NOD-2.2"><i class="fh-icon fh-icon--check" aria-hidden="true"></i></span></span><span data-fh-size="lg"><span class="fh-node fh-node--icon fh-node--solid" data-fh="NOD-2.2"><i class="fh-icon fh-icon--check" aria-hidden="true"></i></span></span><span data-fh-size="xl"><span class="fh-node fh-node--icon fh-node--solid" data-fh="NOD-2.2"><i class="fh-icon fh-icon--check" aria-hidden="true"></i></span></span></div>
-```
-
-### RAL · Rail
-
-The line that joins two nodes: Etched (the default hairline dash), Solid, Dashed (heavier), Done (solid in the ink, or the tone) and Remaining (dotted and faint). It fills its track and stops short of each node by the gap rail, so the space steps with the size; the line stays a hairline. fh-rail--across turns it horizontal. Neutral. Each row runs extra small to extra large.
-
-```html
-<!-- RAL-1.1 · Line › Etched -->
-<div class="fh-cluster"><span data-fh-size="xs"><span class="fh-stack" style="--fh-gap: 0; align-items: center"><span class="fh-node" data-fh="NOD" aria-hidden="true"></span><span class="fh-rail" data-fh="RAL-1.1" aria-hidden="true"></span><span class="fh-node" data-fh="NOD" aria-hidden="true"></span></span></span><span data-fh-size="sm"><span class="fh-stack" style="--fh-gap: 0; align-items: center"><span class="fh-node" data-fh="NOD" aria-hidden="true"></span><span class="fh-rail" data-fh="RAL-1.1" aria-hidden="true"></span><span class="fh-node" data-fh="NOD" aria-hidden="true"></span></span></span><span data-fh-size="md"><span class="fh-stack" style="--fh-gap: 0; align-items: center"><span class="fh-node" data-fh="NOD" aria-hidden="true"></span><span class="fh-rail" data-fh="RAL-1.1" aria-hidden="true"></span><span class="fh-node" data-fh="NOD" aria-hidden="true"></span></span></span><span data-fh-size="lg"><span class="fh-stack" style="--fh-gap: 0; align-items: center"><span class="fh-node" data-fh="NOD" aria-hidden="true"></span><span class="fh-rail" data-fh="RAL-1.1" aria-hidden="true"></span><span class="fh-node" data-fh="NOD" aria-hidden="true"></span></span></span><span data-fh-size="xl"><span class="fh-stack" style="--fh-gap: 0; align-items: center"><span class="fh-node" data-fh="NOD" aria-hidden="true"></span><span class="fh-rail" data-fh="RAL-1.1" aria-hidden="true"></span><span class="fh-node" data-fh="NOD" aria-hidden="true"></span></span></span></div>
-
-<!-- RAL-1.2 · Line › Solid -->
-<div class="fh-cluster"><span data-fh-size="xs"><span class="fh-stack" style="--fh-gap: 0; align-items: center"><span class="fh-node" data-fh="NOD" aria-hidden="true"></span><span class="fh-rail fh-rail--solid" data-fh="RAL-1.2" aria-hidden="true"></span><span class="fh-node" data-fh="NOD" aria-hidden="true"></span></span></span><span data-fh-size="sm"><span class="fh-stack" style="--fh-gap: 0; align-items: center"><span class="fh-node" data-fh="NOD" aria-hidden="true"></span><span class="fh-rail fh-rail--solid" data-fh="RAL-1.2" aria-hidden="true"></span><span class="fh-node" data-fh="NOD" aria-hidden="true"></span></span></span><span data-fh-size="md"><span class="fh-stack" style="--fh-gap: 0; align-items: center"><span class="fh-node" data-fh="NOD" aria-hidden="true"></span><span class="fh-rail fh-rail--solid" data-fh="RAL-1.2" aria-hidden="true"></span><span class="fh-node" data-fh="NOD" aria-hidden="true"></span></span></span><span data-fh-size="lg"><span class="fh-stack" style="--fh-gap: 0; align-items: center"><span class="fh-node" data-fh="NOD" aria-hidden="true"></span><span class="fh-rail fh-rail--solid" data-fh="RAL-1.2" aria-hidden="true"></span><span class="fh-node" data-fh="NOD" aria-hidden="true"></span></span></span><span data-fh-size="xl"><span class="fh-stack" style="--fh-gap: 0; align-items: center"><span class="fh-node" data-fh="NOD" aria-hidden="true"></span><span class="fh-rail fh-rail--solid" data-fh="RAL-1.2" aria-hidden="true"></span><span class="fh-node" data-fh="NOD" aria-hidden="true"></span></span></span></div>
-
-<!-- RAL-1.3 · Line › Dashed -->
-<div class="fh-cluster"><span data-fh-size="xs"><span class="fh-stack" style="--fh-gap: 0; align-items: center"><span class="fh-node" data-fh="NOD" aria-hidden="true"></span><span class="fh-rail fh-rail--dashed" data-fh="RAL-1.3" aria-hidden="true"></span><span class="fh-node" data-fh="NOD" aria-hidden="true"></span></span></span><span data-fh-size="sm"><span class="fh-stack" style="--fh-gap: 0; align-items: center"><span class="fh-node" data-fh="NOD" aria-hidden="true"></span><span class="fh-rail fh-rail--dashed" data-fh="RAL-1.3" aria-hidden="true"></span><span class="fh-node" data-fh="NOD" aria-hidden="true"></span></span></span><span data-fh-size="md"><span class="fh-stack" style="--fh-gap: 0; align-items: center"><span class="fh-node" data-fh="NOD" aria-hidden="true"></span><span class="fh-rail fh-rail--dashed" data-fh="RAL-1.3" aria-hidden="true"></span><span class="fh-node" data-fh="NOD" aria-hidden="true"></span></span></span><span data-fh-size="lg"><span class="fh-stack" style="--fh-gap: 0; align-items: center"><span class="fh-node" data-fh="NOD" aria-hidden="true"></span><span class="fh-rail fh-rail--dashed" data-fh="RAL-1.3" aria-hidden="true"></span><span class="fh-node" data-fh="NOD" aria-hidden="true"></span></span></span><span data-fh-size="xl"><span class="fh-stack" style="--fh-gap: 0; align-items: center"><span class="fh-node" data-fh="NOD" aria-hidden="true"></span><span class="fh-rail fh-rail--dashed" data-fh="RAL-1.3" aria-hidden="true"></span><span class="fh-node" data-fh="NOD" aria-hidden="true"></span></span></span></div>
-
-<!-- RAL-2.1 · State › Done -->
-<div class="fh-cluster"><span data-fh-size="xs"><span class="fh-stack" style="--fh-gap: 0; align-items: center"><span class="fh-node" data-fh="NOD" aria-hidden="true"></span><span class="fh-rail fh-rail--done" data-fh="RAL-2.1" aria-hidden="true"></span><span class="fh-node" data-fh="NOD" aria-hidden="true"></span></span></span><span data-fh-size="sm"><span class="fh-stack" style="--fh-gap: 0; align-items: center"><span class="fh-node" data-fh="NOD" aria-hidden="true"></span><span class="fh-rail fh-rail--done" data-fh="RAL-2.1" aria-hidden="true"></span><span class="fh-node" data-fh="NOD" aria-hidden="true"></span></span></span><span data-fh-size="md"><span class="fh-stack" style="--fh-gap: 0; align-items: center"><span class="fh-node" data-fh="NOD" aria-hidden="true"></span><span class="fh-rail fh-rail--done" data-fh="RAL-2.1" aria-hidden="true"></span><span class="fh-node" data-fh="NOD" aria-hidden="true"></span></span></span><span data-fh-size="lg"><span class="fh-stack" style="--fh-gap: 0; align-items: center"><span class="fh-node" data-fh="NOD" aria-hidden="true"></span><span class="fh-rail fh-rail--done" data-fh="RAL-2.1" aria-hidden="true"></span><span class="fh-node" data-fh="NOD" aria-hidden="true"></span></span></span><span data-fh-size="xl"><span class="fh-stack" style="--fh-gap: 0; align-items: center"><span class="fh-node" data-fh="NOD" aria-hidden="true"></span><span class="fh-rail fh-rail--done" data-fh="RAL-2.1" aria-hidden="true"></span><span class="fh-node" data-fh="NOD" aria-hidden="true"></span></span></span></div>
-
-<!-- RAL-2.2 · State › Remaining -->
-<div class="fh-cluster"><span data-fh-size="xs"><span class="fh-stack" style="--fh-gap: 0; align-items: center"><span class="fh-node" data-fh="NOD" aria-hidden="true"></span><span class="fh-rail fh-rail--remaining" data-fh="RAL-2.2" aria-hidden="true"></span><span class="fh-node" data-fh="NOD" aria-hidden="true"></span></span></span><span data-fh-size="sm"><span class="fh-stack" style="--fh-gap: 0; align-items: center"><span class="fh-node" data-fh="NOD" aria-hidden="true"></span><span class="fh-rail fh-rail--remaining" data-fh="RAL-2.2" aria-hidden="true"></span><span class="fh-node" data-fh="NOD" aria-hidden="true"></span></span></span><span data-fh-size="md"><span class="fh-stack" style="--fh-gap: 0; align-items: center"><span class="fh-node" data-fh="NOD" aria-hidden="true"></span><span class="fh-rail fh-rail--remaining" data-fh="RAL-2.2" aria-hidden="true"></span><span class="fh-node" data-fh="NOD" aria-hidden="true"></span></span></span><span data-fh-size="lg"><span class="fh-stack" style="--fh-gap: 0; align-items: center"><span class="fh-node" data-fh="NOD" aria-hidden="true"></span><span class="fh-rail fh-rail--remaining" data-fh="RAL-2.2" aria-hidden="true"></span><span class="fh-node" data-fh="NOD" aria-hidden="true"></span></span></span><span data-fh-size="xl"><span class="fh-stack" style="--fh-gap: 0; align-items: center"><span class="fh-node" data-fh="NOD" aria-hidden="true"></span><span class="fh-rail fh-rail--remaining" data-fh="RAL-2.2" aria-hidden="true"></span><span class="fh-node" data-fh="NOD" aria-hidden="true"></span></span></span></div>
-```
-
-### STM · Stamp
-
-A time or a date in mono with tabular figures, in the subtle ink: absolute, relative or a range; caps for a date that heads a timeline entry; toned for now, due or late. It takes the caps rail's text, like a badge. Neutral. Each row runs extra small to extra large.
-
-```html
-<!-- STM-1.1 · Time › Absolute -->
-<div class="fh-cluster"><span data-fh-size="xs"><time class="fh-stamp" data-fh="STM-1.1" datetime="2026-11-19T20:41">8:41 PM</time></span><span data-fh-size="sm"><time class="fh-stamp" data-fh="STM-1.1" datetime="2026-11-19T20:41">8:41 PM</time></span><span data-fh-size="md"><time class="fh-stamp" data-fh="STM-1.1" datetime="2026-11-19T20:41">8:41 PM</time></span><span data-fh-size="lg"><time class="fh-stamp" data-fh="STM-1.1" datetime="2026-11-19T20:41">8:41 PM</time></span><span data-fh-size="xl"><time class="fh-stamp" data-fh="STM-1.1" datetime="2026-11-19T20:41">8:41 PM</time></span></div>
-
-<!-- STM-1.2 · Time › Relative -->
-<div class="fh-cluster"><span data-fh-size="xs"><time class="fh-stamp" data-fh="STM-1.2" datetime="2026-11-19T18:41">2h ago</time></span><span data-fh-size="sm"><time class="fh-stamp" data-fh="STM-1.2" datetime="2026-11-19T18:41">2h ago</time></span><span data-fh-size="md"><time class="fh-stamp" data-fh="STM-1.2" datetime="2026-11-19T18:41">2h ago</time></span><span data-fh-size="lg"><time class="fh-stamp" data-fh="STM-1.2" datetime="2026-11-19T18:41">2h ago</time></span><span data-fh-size="xl"><time class="fh-stamp" data-fh="STM-1.2" datetime="2026-11-19T18:41">2h ago</time></span></div>
-
-<!-- STM-1.3 · Time › Range -->
-<div class="fh-cluster"><span data-fh-size="xs"><span class="fh-stamp" data-fh="STM-1.3"><time datetime="2026-11-01">Nov 1</time><span class="fh-stamp__sep">–</span><time datetime="2026-11-09">Nov 9</time></span></span><span data-fh-size="sm"><span class="fh-stamp" data-fh="STM-1.3"><time datetime="2026-11-01">Nov 1</time><span class="fh-stamp__sep">–</span><time datetime="2026-11-09">Nov 9</time></span></span><span data-fh-size="md"><span class="fh-stamp" data-fh="STM-1.3"><time datetime="2026-11-01">Nov 1</time><span class="fh-stamp__sep">–</span><time datetime="2026-11-09">Nov 9</time></span></span><span data-fh-size="lg"><span class="fh-stamp" data-fh="STM-1.3"><time datetime="2026-11-01">Nov 1</time><span class="fh-stamp__sep">–</span><time datetime="2026-11-09">Nov 9</time></span></span><span data-fh-size="xl"><span class="fh-stamp" data-fh="STM-1.3"><time datetime="2026-11-01">Nov 1</time><span class="fh-stamp__sep">–</span><time datetime="2026-11-09">Nov 9</time></span></span></div>
-
-<!-- STM-2.1 · Look › Caps -->
-<div class="fh-cluster"><span data-fh-size="xs"><time class="fh-stamp fh-stamp--caps" data-fh="STM-2.1" datetime="2026-11-01">Nov 1</time></span><span data-fh-size="sm"><time class="fh-stamp fh-stamp--caps" data-fh="STM-2.1" datetime="2026-11-01">Nov 1</time></span><span data-fh-size="md"><time class="fh-stamp fh-stamp--caps" data-fh="STM-2.1" datetime="2026-11-01">Nov 1</time></span><span data-fh-size="lg"><time class="fh-stamp fh-stamp--caps" data-fh="STM-2.1" datetime="2026-11-01">Nov 1</time></span><span data-fh-size="xl"><time class="fh-stamp fh-stamp--caps" data-fh="STM-2.1" datetime="2026-11-01">Nov 1</time></span></div>
-
-<!-- STM-2.2 · Look › Toned -->
-<div class="fh-cluster"><span data-fh-size="xs"><time class="fh-stamp" data-fh="STM-2.2" data-tone="lime" datetime="2026-11-19">Today</time></span><span data-fh-size="sm"><time class="fh-stamp" data-fh="STM-2.2" data-tone="lime" datetime="2026-11-19">Today</time></span><span data-fh-size="md"><time class="fh-stamp" data-fh="STM-2.2" data-tone="lime" datetime="2026-11-19">Today</time></span><span data-fh-size="lg"><time class="fh-stamp" data-fh="STM-2.2" data-tone="lime" datetime="2026-11-19">Today</time></span><span data-fh-size="xl"><time class="fh-stamp" data-fh="STM-2.2" data-tone="lime" datetime="2026-11-19">Today</time></span></div>
-```
-
-### STA · Stats strip
-
-One column, two, or a row, depending on the slot.
-
-```html
-<dl class="fh-stats" data-tone="teal" data-fh="STA">
-  <div><dt>Timeline</dt><dd>2–3 wk</dd><dd>From kickoff to handover</dd></div>
-  <div><dt>Investment</dt><dd>$1,250</dd><dd>Fixed scope</dd></div>
-  <div><dt>Deliverables</dt><dd>4</dd><dd>Docs, diagrams, migration plan</dd></div>
-  <div><dt>Follow-up</dt><dd>30 d</dd><dd>Questions answered</dd></div>
-</dl>
-```
-
-### CKL · Checklist
-
-```html
-<ul class="fh-checklist" data-tone="lime" data-fh="CKL">
-  <li>Current-state schema review</li>
-  <li>Risk register with severity</li>
-  <li>Migration plan you can hand to any team</li>
-</ul>
-```
-
-### STP · Steps
-
-Numbered because order matters. Form steps live on Forms.
-
-```html
-<!-- STP-1.1 · Steps › Steps -->
-<ol class="fh-steps" data-fh="STP-1.1">
-  <li data-tone="sky"><span class="fh-steps__mark"></span><div><h3>Assess</h3><p>Understand the current state and its risks.</p></div></li>
-  <li data-tone="teal"><span class="fh-steps__mark"></span><div><h3>Build</h3><p>Ship the foundation, then connect the systems.</p></div></li>
-  <li data-tone="orange"><span class="fh-steps__mark"></span><div><h3>Operate</h3><p>Keep it healthy as you grow.</p></div></li>
-</ol>
-
-<!-- STP-2.1 · Form steps › Form step -->
-<section class="fh-form-step" data-fh="STP-2.1">
-  <header class="fh-form-step__head">
-    <div class="fh-form-step__text">
-      <ul class="fh-cubes fh-form-step__cube" data-tone="sky" data-fh="CUB-3"><li><b class="fh-cube fh-cube--outline" data-fh="CUB">01</b></li></ul>
-      <h3 class="fh-form-step__title">About you</h3>
-      <p class="fh-muted" style="margin:0">Who we are talking to.</p>
-    </div>
-  </header>
-  <div class="fh-form-step__body fh-form" data-fh="SFM">
-    <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="fields"><label for="fs-name">Name</label><input class="fh-input" id="fs-name" value="Ada Lovelace" data-fh="FLD"></div>
-    <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="fields"><label for="fs-email">Email</label><input class="fh-input" id="fs-email" type="email" value="ada@analytical.engine" data-fh="FLD"></div>
-  </div>
-</section>
-```
-
-### CAR · Carousel
-
-Multi-panel slider modelled on X media posts: swipe or scroll, panels snap, and the current dot stretches into a longer bubble. Native CSS dots in Chromium; the enhancer draws the same dots elsewhere.
-
-```html
-<section class="fh-carousel" aria-roledescription="carousel" aria-label="Firehorse in four panels" data-fh="CAR">
-  <div class="fh-carousel__track" tabindex="0">
-    <figure class="fh-carousel__slide" aria-label="1 of 4">
-      <img src="img/avatars/ava.webp" alt="Ava"><img src="img/avatars/cole.webp" alt="Cole"><img src="img/avatars/maya.webp" alt="Maya"><img src="img/avatars/mateo.webp" alt="Mateo"><img src="img/avatars/isla.webp" alt="Isla"><img src="img/avatars/ray.webp" alt="Ray">
-      <figcaption>Ten agents, one system. Every portrait sits in the same plate.</figcaption>
-    </figure>
-    <figure class="fh-carousel__slide" data-tone="accent" aria-label="2 of 4">
-      <p class="fh-label">Firehorse · 01</p>
-      Ink, etch<br>&amp; ember.
-    </figure>
-    <figure class="fh-carousel__slide" data-tone="teal" aria-label="3 of 4">
-      <dl class="fh-stats" data-fh="STA" data-fh-slot="body"><div><dt>Tokens</dt><dd>{{TOKENS}}</dd></div><div><dt>Layers</dt><dd>9</dd></div><div><dt>Breakpoints</dt><dd>0</dd></div></dl>
-    </figure>
-    <figure class="fh-carousel__slide" aria-label="4 of 4">
-      <i data-tone="sky"></i><i data-tone="teal"></i><i data-tone="lime"></i><i data-tone="amber"></i><i data-tone="orange"></i><i data-tone="accent"></i><i data-tone="rose"></i><i data-tone="fuchsia"></i><i data-tone="violet"></i>
-      <figcaption>Nine tones. One attribute.</figcaption>
-    </figure>
-  </div>
-  <span class="fh-carousel__count" data-fh-slot="count"></span>
-</section>
-```
-
-### LST · List & timeline
-
-Rows with a visual, text and a trailing slot. A dashed timeline for activity.
-
-```html
-<!-- LST-1.1 · Row › Row -->
-<div class="fh-cluster" style="flex-wrap: nowrap; align-items: flex-start"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-row" data-fh="LST-1.1"><span class="fh-cube fh-cube--icon" data-tone="violet" data-fh="CUB" data-fh-slot="media"><i class="fh-icon fh-icon--flame" aria-hidden="true"></i></span><div class="fh-row__text"><p class="fh-row__title" data-fh-slot="title">Push-ups</p><p class="fh-row__sub" data-fh-slot="sub">50 of 100 reps</p></div><div class="fh-row__end"><button class="fh-button fh-button--etched" type="button" data-fh="BTN" data-fh-slot="end"><i class="fh-icon fh-icon--plus" aria-hidden="true"></i>25</button></div></div></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-row" data-fh="LST-1.1"><span class="fh-cube fh-cube--icon" data-tone="violet" data-fh="CUB" data-fh-slot="media"><i class="fh-icon fh-icon--flame" aria-hidden="true"></i></span><div class="fh-row__text"><p class="fh-row__title" data-fh-slot="title">Push-ups</p><p class="fh-row__sub" data-fh-slot="sub">50 of 100 reps</p></div><div class="fh-row__end"><button class="fh-button fh-button--etched" type="button" data-fh="BTN" data-fh-slot="end"><i class="fh-icon fh-icon--plus" aria-hidden="true"></i>25</button></div></div></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-row" data-fh="LST-1.1"><span class="fh-cube fh-cube--icon" data-tone="violet" data-fh="CUB" data-fh-slot="media"><i class="fh-icon fh-icon--flame" aria-hidden="true"></i></span><div class="fh-row__text"><p class="fh-row__title" data-fh-slot="title">Push-ups</p><p class="fh-row__sub" data-fh-slot="sub">50 of 100 reps</p></div><div class="fh-row__end"><button class="fh-button fh-button--etched" type="button" data-fh="BTN" data-fh-slot="end"><i class="fh-icon fh-icon--plus" aria-hidden="true"></i>25</button></div></div></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-row" data-fh="LST-1.1"><span class="fh-cube fh-cube--icon" data-tone="violet" data-fh="CUB" data-fh-slot="media"><i class="fh-icon fh-icon--flame" aria-hidden="true"></i></span><div class="fh-row__text"><p class="fh-row__title" data-fh-slot="title">Push-ups</p><p class="fh-row__sub" data-fh-slot="sub">50 of 100 reps</p></div><div class="fh-row__end"><button class="fh-button fh-button--etched" type="button" data-fh="BTN" data-fh-slot="end"><i class="fh-icon fh-icon--plus" aria-hidden="true"></i>25</button></div></div></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-row" data-fh="LST-1.1"><span class="fh-cube fh-cube--icon" data-tone="violet" data-fh="CUB" data-fh-slot="media"><i class="fh-icon fh-icon--flame" aria-hidden="true"></i></span><div class="fh-row__text"><p class="fh-row__title" data-fh-slot="title">Push-ups</p><p class="fh-row__sub" data-fh-slot="sub">50 of 100 reps</p></div><div class="fh-row__end"><button class="fh-button fh-button--etched" type="button" data-fh="BTN" data-fh-slot="end"><i class="fh-icon fh-icon--plus" aria-hidden="true"></i>25</button></div></div></div></div>
-
-<!-- LST-1.2 · Row › Done -->
-<div class="fh-cluster" style="flex-wrap: nowrap; align-items: flex-start"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-row fh-row--done" data-fh="LST-1.2"><span class="fh-cube fh-cube--icon" data-tone="lime" data-fh="CUB" data-fh-slot="media"><i class="fh-icon fh-icon--droplet" aria-hidden="true"></i></span><div class="fh-row__text"><p class="fh-row__title" data-fh-slot="title">Water</p><p class="fh-row__sub" data-fh-slot="sub">8 of 8 glasses</p></div><div class="fh-row__end"><span class="fh-badge fh-badge--label" data-tone="lime" data-fh="BDG" data-fh-slot="end">Done</span></div></div></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-row fh-row--done" data-fh="LST-1.2"><span class="fh-cube fh-cube--icon" data-tone="lime" data-fh="CUB" data-fh-slot="media"><i class="fh-icon fh-icon--droplet" aria-hidden="true"></i></span><div class="fh-row__text"><p class="fh-row__title" data-fh-slot="title">Water</p><p class="fh-row__sub" data-fh-slot="sub">8 of 8 glasses</p></div><div class="fh-row__end"><span class="fh-badge fh-badge--label" data-tone="lime" data-fh="BDG" data-fh-slot="end">Done</span></div></div></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-row fh-row--done" data-fh="LST-1.2"><span class="fh-cube fh-cube--icon" data-tone="lime" data-fh="CUB" data-fh-slot="media"><i class="fh-icon fh-icon--droplet" aria-hidden="true"></i></span><div class="fh-row__text"><p class="fh-row__title" data-fh-slot="title">Water</p><p class="fh-row__sub" data-fh-slot="sub">8 of 8 glasses</p></div><div class="fh-row__end"><span class="fh-badge fh-badge--label" data-tone="lime" data-fh="BDG" data-fh-slot="end">Done</span></div></div></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-row fh-row--done" data-fh="LST-1.2"><span class="fh-cube fh-cube--icon" data-tone="lime" data-fh="CUB" data-fh-slot="media"><i class="fh-icon fh-icon--droplet" aria-hidden="true"></i></span><div class="fh-row__text"><p class="fh-row__title" data-fh-slot="title">Water</p><p class="fh-row__sub" data-fh-slot="sub">8 of 8 glasses</p></div><div class="fh-row__end"><span class="fh-badge fh-badge--label" data-tone="lime" data-fh="BDG" data-fh-slot="end">Done</span></div></div></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-row fh-row--done" data-fh="LST-1.2"><span class="fh-cube fh-cube--icon" data-tone="lime" data-fh="CUB" data-fh-slot="media"><i class="fh-icon fh-icon--droplet" aria-hidden="true"></i></span><div class="fh-row__text"><p class="fh-row__title" data-fh-slot="title">Water</p><p class="fh-row__sub" data-fh-slot="sub">8 of 8 glasses</p></div><div class="fh-row__end"><span class="fh-badge fh-badge--label" data-tone="lime" data-fh="BDG" data-fh-slot="end">Done</span></div></div></div></div>
-
-<!-- LST-1.3 · Row › End bar -->
-<div class="fh-cluster" style="flex-wrap: nowrap; align-items: flex-start"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-row" data-fh="LST-1.3"><span class="fh-cube fh-cube--icon" data-tone="sky" data-fh="CUB" data-fh-slot="media"><i class="fh-icon fh-icon--target" aria-hidden="true"></i></span><div class="fh-row__text"><p class="fh-row__title" data-fh-slot="title">Ship the kit</p><p class="fh-row__sub" data-fh-slot="sub">46 days left</p></div><div class="fh-row__end"><span class="fh-row__bar"><b>58%</b><progress class="fh-progress" value="58" max="100" data-fh="IND" data-fh-slot="end">58%</progress></span></div></div></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-row" data-fh="LST-1.3"><span class="fh-cube fh-cube--icon" data-tone="sky" data-fh="CUB" data-fh-slot="media"><i class="fh-icon fh-icon--target" aria-hidden="true"></i></span><div class="fh-row__text"><p class="fh-row__title" data-fh-slot="title">Ship the kit</p><p class="fh-row__sub" data-fh-slot="sub">46 days left</p></div><div class="fh-row__end"><span class="fh-row__bar"><b>58%</b><progress class="fh-progress" value="58" max="100" data-fh="IND" data-fh-slot="end">58%</progress></span></div></div></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-row" data-fh="LST-1.3"><span class="fh-cube fh-cube--icon" data-tone="sky" data-fh="CUB" data-fh-slot="media"><i class="fh-icon fh-icon--target" aria-hidden="true"></i></span><div class="fh-row__text"><p class="fh-row__title" data-fh-slot="title">Ship the kit</p><p class="fh-row__sub" data-fh-slot="sub">46 days left</p></div><div class="fh-row__end"><span class="fh-row__bar"><b>58%</b><progress class="fh-progress" value="58" max="100" data-fh="IND" data-fh-slot="end">58%</progress></span></div></div></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-row" data-fh="LST-1.3"><span class="fh-cube fh-cube--icon" data-tone="sky" data-fh="CUB" data-fh-slot="media"><i class="fh-icon fh-icon--target" aria-hidden="true"></i></span><div class="fh-row__text"><p class="fh-row__title" data-fh-slot="title">Ship the kit</p><p class="fh-row__sub" data-fh-slot="sub">46 days left</p></div><div class="fh-row__end"><span class="fh-row__bar"><b>58%</b><progress class="fh-progress" value="58" max="100" data-fh="IND" data-fh-slot="end">58%</progress></span></div></div></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-row" data-fh="LST-1.3"><span class="fh-cube fh-cube--icon" data-tone="sky" data-fh="CUB" data-fh-slot="media"><i class="fh-icon fh-icon--target" aria-hidden="true"></i></span><div class="fh-row__text"><p class="fh-row__title" data-fh-slot="title">Ship the kit</p><p class="fh-row__sub" data-fh-slot="sub">46 days left</p></div><div class="fh-row__end"><span class="fh-row__bar"><b>58%</b><progress class="fh-progress" value="58" max="100" data-fh="IND" data-fh-slot="end">58%</progress></span></div></div></div></div>
-
-<!-- LST-1.4 · Row › Rows -->
-<div class="fh-cluster" style="flex-wrap: nowrap; align-items: flex-start"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><ul class="fh-rows" data-fh="LST-1.4"><li class="fh-row" data-fh-slot="items" data-fh="LST-1.1"><span class="fh-cube fh-cube--icon" data-tone="violet" data-fh="CUB" data-fh-slot="media"><i class="fh-icon fh-icon--flame" aria-hidden="true"></i></span><div class="fh-row__text"><p class="fh-row__title" data-fh-slot="title">Push-ups</p><p class="fh-row__sub" data-fh-slot="sub">50 of 100 reps</p></div><div class="fh-row__end"><button class="fh-button fh-button--etched" type="button" data-fh="BTN" data-fh-slot="end"><i class="fh-icon fh-icon--plus" aria-hidden="true"></i>25</button></div></li><li class="fh-row fh-row--done" data-fh-slot="items" data-fh="LST-1.2"><span class="fh-cube fh-cube--icon" data-tone="lime" data-fh="CUB" data-fh-slot="media"><i class="fh-icon fh-icon--droplet" aria-hidden="true"></i></span><div class="fh-row__text"><p class="fh-row__title" data-fh-slot="title">Water</p><p class="fh-row__sub" data-fh-slot="sub">8 of 8 glasses</p></div><div class="fh-row__end"><span class="fh-badge fh-badge--label" data-tone="lime" data-fh="BDG" data-fh-slot="end">Done</span></div></li><li class="fh-row" data-fh-slot="items" data-fh="LST-1.3"><span class="fh-cube fh-cube--icon" data-tone="sky" data-fh="CUB" data-fh-slot="media"><i class="fh-icon fh-icon--target" aria-hidden="true"></i></span><div class="fh-row__text"><p class="fh-row__title" data-fh-slot="title">Ship the kit</p><p class="fh-row__sub" data-fh-slot="sub">46 days left</p></div><div class="fh-row__end"><span class="fh-row__bar"><b>58%</b><progress class="fh-progress" value="58" max="100" data-fh="IND" data-fh-slot="end">58%</progress></span></div></li></ul></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><ul class="fh-rows" data-fh="LST-1.4"><li class="fh-row" data-fh-slot="items" data-fh="LST-1.1"><span class="fh-cube fh-cube--icon" data-tone="violet" data-fh="CUB" data-fh-slot="media"><i class="fh-icon fh-icon--flame" aria-hidden="true"></i></span><div class="fh-row__text"><p class="fh-row__title" data-fh-slot="title">Push-ups</p><p class="fh-row__sub" data-fh-slot="sub">50 of 100 reps</p></div><div class="fh-row__end"><button class="fh-button fh-button--etched" type="button" data-fh="BTN" data-fh-slot="end"><i class="fh-icon fh-icon--plus" aria-hidden="true"></i>25</button></div></li><li class="fh-row fh-row--done" data-fh-slot="items" data-fh="LST-1.2"><span class="fh-cube fh-cube--icon" data-tone="lime" data-fh="CUB" data-fh-slot="media"><i class="fh-icon fh-icon--droplet" aria-hidden="true"></i></span><div class="fh-row__text"><p class="fh-row__title" data-fh-slot="title">Water</p><p class="fh-row__sub" data-fh-slot="sub">8 of 8 glasses</p></div><div class="fh-row__end"><span class="fh-badge fh-badge--label" data-tone="lime" data-fh="BDG" data-fh-slot="end">Done</span></div></li><li class="fh-row" data-fh-slot="items" data-fh="LST-1.3"><span class="fh-cube fh-cube--icon" data-tone="sky" data-fh="CUB" data-fh-slot="media"><i class="fh-icon fh-icon--target" aria-hidden="true"></i></span><div class="fh-row__text"><p class="fh-row__title" data-fh-slot="title">Ship the kit</p><p class="fh-row__sub" data-fh-slot="sub">46 days left</p></div><div class="fh-row__end"><span class="fh-row__bar"><b>58%</b><progress class="fh-progress" value="58" max="100" data-fh="IND" data-fh-slot="end">58%</progress></span></div></li></ul></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><ul class="fh-rows" data-fh="LST-1.4"><li class="fh-row" data-fh-slot="items" data-fh="LST-1.1"><span class="fh-cube fh-cube--icon" data-tone="violet" data-fh="CUB" data-fh-slot="media"><i class="fh-icon fh-icon--flame" aria-hidden="true"></i></span><div class="fh-row__text"><p class="fh-row__title" data-fh-slot="title">Push-ups</p><p class="fh-row__sub" data-fh-slot="sub">50 of 100 reps</p></div><div class="fh-row__end"><button class="fh-button fh-button--etched" type="button" data-fh="BTN" data-fh-slot="end"><i class="fh-icon fh-icon--plus" aria-hidden="true"></i>25</button></div></li><li class="fh-row fh-row--done" data-fh-slot="items" data-fh="LST-1.2"><span class="fh-cube fh-cube--icon" data-tone="lime" data-fh="CUB" data-fh-slot="media"><i class="fh-icon fh-icon--droplet" aria-hidden="true"></i></span><div class="fh-row__text"><p class="fh-row__title" data-fh-slot="title">Water</p><p class="fh-row__sub" data-fh-slot="sub">8 of 8 glasses</p></div><div class="fh-row__end"><span class="fh-badge fh-badge--label" data-tone="lime" data-fh="BDG" data-fh-slot="end">Done</span></div></li><li class="fh-row" data-fh-slot="items" data-fh="LST-1.3"><span class="fh-cube fh-cube--icon" data-tone="sky" data-fh="CUB" data-fh-slot="media"><i class="fh-icon fh-icon--target" aria-hidden="true"></i></span><div class="fh-row__text"><p class="fh-row__title" data-fh-slot="title">Ship the kit</p><p class="fh-row__sub" data-fh-slot="sub">46 days left</p></div><div class="fh-row__end"><span class="fh-row__bar"><b>58%</b><progress class="fh-progress" value="58" max="100" data-fh="IND" data-fh-slot="end">58%</progress></span></div></li></ul></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><ul class="fh-rows" data-fh="LST-1.4"><li class="fh-row" data-fh-slot="items" data-fh="LST-1.1"><span class="fh-cube fh-cube--icon" data-tone="violet" data-fh="CUB" data-fh-slot="media"><i class="fh-icon fh-icon--flame" aria-hidden="true"></i></span><div class="fh-row__text"><p class="fh-row__title" data-fh-slot="title">Push-ups</p><p class="fh-row__sub" data-fh-slot="sub">50 of 100 reps</p></div><div class="fh-row__end"><button class="fh-button fh-button--etched" type="button" data-fh="BTN" data-fh-slot="end"><i class="fh-icon fh-icon--plus" aria-hidden="true"></i>25</button></div></li><li class="fh-row fh-row--done" data-fh-slot="items" data-fh="LST-1.2"><span class="fh-cube fh-cube--icon" data-tone="lime" data-fh="CUB" data-fh-slot="media"><i class="fh-icon fh-icon--droplet" aria-hidden="true"></i></span><div class="fh-row__text"><p class="fh-row__title" data-fh-slot="title">Water</p><p class="fh-row__sub" data-fh-slot="sub">8 of 8 glasses</p></div><div class="fh-row__end"><span class="fh-badge fh-badge--label" data-tone="lime" data-fh="BDG" data-fh-slot="end">Done</span></div></li><li class="fh-row" data-fh-slot="items" data-fh="LST-1.3"><span class="fh-cube fh-cube--icon" data-tone="sky" data-fh="CUB" data-fh-slot="media"><i class="fh-icon fh-icon--target" aria-hidden="true"></i></span><div class="fh-row__text"><p class="fh-row__title" data-fh-slot="title">Ship the kit</p><p class="fh-row__sub" data-fh-slot="sub">46 days left</p></div><div class="fh-row__end"><span class="fh-row__bar"><b>58%</b><progress class="fh-progress" value="58" max="100" data-fh="IND" data-fh-slot="end">58%</progress></span></div></li></ul></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><ul class="fh-rows" data-fh="LST-1.4"><li class="fh-row" data-fh-slot="items" data-fh="LST-1.1"><span class="fh-cube fh-cube--icon" data-tone="violet" data-fh="CUB" data-fh-slot="media"><i class="fh-icon fh-icon--flame" aria-hidden="true"></i></span><div class="fh-row__text"><p class="fh-row__title" data-fh-slot="title">Push-ups</p><p class="fh-row__sub" data-fh-slot="sub">50 of 100 reps</p></div><div class="fh-row__end"><button class="fh-button fh-button--etched" type="button" data-fh="BTN" data-fh-slot="end"><i class="fh-icon fh-icon--plus" aria-hidden="true"></i>25</button></div></li><li class="fh-row fh-row--done" data-fh-slot="items" data-fh="LST-1.2"><span class="fh-cube fh-cube--icon" data-tone="lime" data-fh="CUB" data-fh-slot="media"><i class="fh-icon fh-icon--droplet" aria-hidden="true"></i></span><div class="fh-row__text"><p class="fh-row__title" data-fh-slot="title">Water</p><p class="fh-row__sub" data-fh-slot="sub">8 of 8 glasses</p></div><div class="fh-row__end"><span class="fh-badge fh-badge--label" data-tone="lime" data-fh="BDG" data-fh-slot="end">Done</span></div></li><li class="fh-row" data-fh-slot="items" data-fh="LST-1.3"><span class="fh-cube fh-cube--icon" data-tone="sky" data-fh="CUB" data-fh-slot="media"><i class="fh-icon fh-icon--target" aria-hidden="true"></i></span><div class="fh-row__text"><p class="fh-row__title" data-fh-slot="title">Ship the kit</p><p class="fh-row__sub" data-fh-slot="sub">46 days left</p></div><div class="fh-row__end"><span class="fh-row__bar"><b>58%</b><progress class="fh-progress" value="58" max="100" data-fh="IND" data-fh-slot="end">58%</progress></span></div></li></ul></div></div>
-
-<!-- LST-1.5 · Row › Select -->
-<div class="fh-cluster" style="flex-wrap: nowrap; align-items: flex-start"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-row" data-fh="LST-1.5"><input type="checkbox" checked aria-label="Select Northwind" data-fh="FLD" data-fh-slot="input"><span class="fh-avatar fh-avatar--generated" data-kind="org" data-tone="teal" role="img" aria-label="Northwind" data-fh="AVT" data-fh-slot="media">NW</span><div class="fh-row__text"><p class="fh-row__title" data-fh-slot="title">Northwind Studio</p><p class="fh-row__sub" data-fh-slot="sub">Proposal · Due 31 Dec</p></div><div class="fh-row__end"><span class="fh-badge fh-badge--label" data-tone="amber" data-fh="BDG" data-fh-slot="end">Proposal</span></div></div></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-row" data-fh="LST-1.5"><input type="checkbox" checked aria-label="Select Northwind" data-fh="FLD" data-fh-slot="input"><span class="fh-avatar fh-avatar--generated" data-kind="org" data-tone="teal" role="img" aria-label="Northwind" data-fh="AVT" data-fh-slot="media">NW</span><div class="fh-row__text"><p class="fh-row__title" data-fh-slot="title">Northwind Studio</p><p class="fh-row__sub" data-fh-slot="sub">Proposal · Due 31 Dec</p></div><div class="fh-row__end"><span class="fh-badge fh-badge--label" data-tone="amber" data-fh="BDG" data-fh-slot="end">Proposal</span></div></div></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-row" data-fh="LST-1.5"><input type="checkbox" checked aria-label="Select Northwind" data-fh="FLD" data-fh-slot="input"><span class="fh-avatar fh-avatar--generated" data-kind="org" data-tone="teal" role="img" aria-label="Northwind" data-fh="AVT" data-fh-slot="media">NW</span><div class="fh-row__text"><p class="fh-row__title" data-fh-slot="title">Northwind Studio</p><p class="fh-row__sub" data-fh-slot="sub">Proposal · Due 31 Dec</p></div><div class="fh-row__end"><span class="fh-badge fh-badge--label" data-tone="amber" data-fh="BDG" data-fh-slot="end">Proposal</span></div></div></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-row" data-fh="LST-1.5"><input type="checkbox" checked aria-label="Select Northwind" data-fh="FLD" data-fh-slot="input"><span class="fh-avatar fh-avatar--generated" data-kind="org" data-tone="teal" role="img" aria-label="Northwind" data-fh="AVT" data-fh-slot="media">NW</span><div class="fh-row__text"><p class="fh-row__title" data-fh-slot="title">Northwind Studio</p><p class="fh-row__sub" data-fh-slot="sub">Proposal · Due 31 Dec</p></div><div class="fh-row__end"><span class="fh-badge fh-badge--label" data-tone="amber" data-fh="BDG" data-fh-slot="end">Proposal</span></div></div></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-row" data-fh="LST-1.5"><input type="checkbox" checked aria-label="Select Northwind" data-fh="FLD" data-fh-slot="input"><span class="fh-avatar fh-avatar--generated" data-kind="org" data-tone="teal" role="img" aria-label="Northwind" data-fh="AVT" data-fh-slot="media">NW</span><div class="fh-row__text"><p class="fh-row__title" data-fh-slot="title">Northwind Studio</p><p class="fh-row__sub" data-fh-slot="sub">Proposal · Due 31 Dec</p></div><div class="fh-row__end"><span class="fh-badge fh-badge--label" data-tone="amber" data-fh="BDG" data-fh-slot="end">Proposal</span></div></div></div></div>
-
-<!-- LST-1.6 · Row › Link -->
-<div class="fh-cluster" style="flex-wrap: nowrap; align-items: flex-start"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><a class="fh-row" href="#c-list-row" data-fh="LST-1.6"><span class="fh-cube fh-cube--icon" data-tone="teal" data-fh="CUB" data-fh-slot="media"><i class="fh-icon fh-icon--wallet" aria-hidden="true"></i></span><div class="fh-row__text"><p class="fh-row__title" data-fh-slot="title">Invoices</p><p class="fh-row__sub" data-fh-slot="sub">Paid in the last 30 days</p></div><div class="fh-row__end"><b class="fh-row__value" data-fh-slot="value">$12,480</b><i class="fh-icon fh-icon--chevron-right" aria-hidden="true"></i></div></a></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><a class="fh-row" href="#c-list-row" data-fh="LST-1.6"><span class="fh-cube fh-cube--icon" data-tone="teal" data-fh="CUB" data-fh-slot="media"><i class="fh-icon fh-icon--wallet" aria-hidden="true"></i></span><div class="fh-row__text"><p class="fh-row__title" data-fh-slot="title">Invoices</p><p class="fh-row__sub" data-fh-slot="sub">Paid in the last 30 days</p></div><div class="fh-row__end"><b class="fh-row__value" data-fh-slot="value">$12,480</b><i class="fh-icon fh-icon--chevron-right" aria-hidden="true"></i></div></a></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><a class="fh-row" href="#c-list-row" data-fh="LST-1.6"><span class="fh-cube fh-cube--icon" data-tone="teal" data-fh="CUB" data-fh-slot="media"><i class="fh-icon fh-icon--wallet" aria-hidden="true"></i></span><div class="fh-row__text"><p class="fh-row__title" data-fh-slot="title">Invoices</p><p class="fh-row__sub" data-fh-slot="sub">Paid in the last 30 days</p></div><div class="fh-row__end"><b class="fh-row__value" data-fh-slot="value">$12,480</b><i class="fh-icon fh-icon--chevron-right" aria-hidden="true"></i></div></a></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><a class="fh-row" href="#c-list-row" data-fh="LST-1.6"><span class="fh-cube fh-cube--icon" data-tone="teal" data-fh="CUB" data-fh-slot="media"><i class="fh-icon fh-icon--wallet" aria-hidden="true"></i></span><div class="fh-row__text"><p class="fh-row__title" data-fh-slot="title">Invoices</p><p class="fh-row__sub" data-fh-slot="sub">Paid in the last 30 days</p></div><div class="fh-row__end"><b class="fh-row__value" data-fh-slot="value">$12,480</b><i class="fh-icon fh-icon--chevron-right" aria-hidden="true"></i></div></a></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><a class="fh-row" href="#c-list-row" data-fh="LST-1.6"><span class="fh-cube fh-cube--icon" data-tone="teal" data-fh="CUB" data-fh-slot="media"><i class="fh-icon fh-icon--wallet" aria-hidden="true"></i></span><div class="fh-row__text"><p class="fh-row__title" data-fh-slot="title">Invoices</p><p class="fh-row__sub" data-fh-slot="sub">Paid in the last 30 days</p></div><div class="fh-row__end"><b class="fh-row__value" data-fh-slot="value">$12,480</b><i class="fh-icon fh-icon--chevron-right" aria-hidden="true"></i></div></a></div></div>
-
-<!-- LST-1.7 · Row › Switch -->
-<div class="fh-cluster" style="flex-wrap: nowrap; align-items: flex-start"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><label class="fh-row" data-fh="LST-1.7"><div class="fh-row__text"><p class="fh-row__title" data-fh-slot="title">Send me a copy</p><p class="fh-row__sub" data-fh-slot="sub">Each reply goes to your inbox too</p></div><div class="fh-row__end"><input class="fh-switch" type="checkbox" role="switch" checked data-fh="SEG" data-fh-slot="input"></div></label></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><label class="fh-row" data-fh="LST-1.7"><div class="fh-row__text"><p class="fh-row__title" data-fh-slot="title">Send me a copy</p><p class="fh-row__sub" data-fh-slot="sub">Each reply goes to your inbox too</p></div><div class="fh-row__end"><input class="fh-switch" type="checkbox" role="switch" checked data-fh="SEG" data-fh-slot="input"></div></label></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><label class="fh-row" data-fh="LST-1.7"><div class="fh-row__text"><p class="fh-row__title" data-fh-slot="title">Send me a copy</p><p class="fh-row__sub" data-fh-slot="sub">Each reply goes to your inbox too</p></div><div class="fh-row__end"><input class="fh-switch" type="checkbox" role="switch" checked data-fh="SEG" data-fh-slot="input"></div></label></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><label class="fh-row" data-fh="LST-1.7"><div class="fh-row__text"><p class="fh-row__title" data-fh-slot="title">Send me a copy</p><p class="fh-row__sub" data-fh-slot="sub">Each reply goes to your inbox too</p></div><div class="fh-row__end"><input class="fh-switch" type="checkbox" role="switch" checked data-fh="SEG" data-fh-slot="input"></div></label></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><label class="fh-row" data-fh="LST-1.7"><div class="fh-row__text"><p class="fh-row__title" data-fh-slot="title">Send me a copy</p><p class="fh-row__sub" data-fh-slot="sub">Each reply goes to your inbox too</p></div><div class="fh-row__end"><input class="fh-switch" type="checkbox" role="switch" checked data-fh="SEG" data-fh-slot="input"></div></label></div></div>
-
-<!-- LST-1.8 · Row › Meta -->
-<div class="fh-cluster" style="flex-wrap: nowrap; align-items: flex-start"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-row" data-fh="LST-1.8"><span class="fh-avatar fh-avatar--generated" data-kind="person" data-tone="violet" role="img" aria-label="Ruth" data-fh="AVT" data-fh-slot="media">RT</span><div class="fh-row__text"><p class="fh-row__title" data-fh-slot="title"><a class="fh-row__link" href="#c-list-row">Ruth</a></p><p class="fh-meta-line" data-fh="MLN-1.1" data-fh-slot="meta"><span>Property management</span><span>Setup</span></p></div><div class="fh-row__end"><span class="fh-badge fh-badge--label" data-fh="BDG" data-fh-slot="end">Draft</span></div></div></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-row" data-fh="LST-1.8"><span class="fh-avatar fh-avatar--generated" data-kind="person" data-tone="violet" role="img" aria-label="Ruth" data-fh="AVT" data-fh-slot="media">RT</span><div class="fh-row__text"><p class="fh-row__title" data-fh-slot="title"><a class="fh-row__link" href="#c-list-row">Ruth</a></p><p class="fh-meta-line" data-fh="MLN-1.1" data-fh-slot="meta"><span>Property management</span><span>Setup</span></p></div><div class="fh-row__end"><span class="fh-badge fh-badge--label" data-fh="BDG" data-fh-slot="end">Draft</span></div></div></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-row" data-fh="LST-1.8"><span class="fh-avatar fh-avatar--generated" data-kind="person" data-tone="violet" role="img" aria-label="Ruth" data-fh="AVT" data-fh-slot="media">RT</span><div class="fh-row__text"><p class="fh-row__title" data-fh-slot="title"><a class="fh-row__link" href="#c-list-row">Ruth</a></p><p class="fh-meta-line" data-fh="MLN-1.1" data-fh-slot="meta"><span>Property management</span><span>Setup</span></p></div><div class="fh-row__end"><span class="fh-badge fh-badge--label" data-fh="BDG" data-fh-slot="end">Draft</span></div></div></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-row" data-fh="LST-1.8"><span class="fh-avatar fh-avatar--generated" data-kind="person" data-tone="violet" role="img" aria-label="Ruth" data-fh="AVT" data-fh-slot="media">RT</span><div class="fh-row__text"><p class="fh-row__title" data-fh-slot="title"><a class="fh-row__link" href="#c-list-row">Ruth</a></p><p class="fh-meta-line" data-fh="MLN-1.1" data-fh-slot="meta"><span>Property management</span><span>Setup</span></p></div><div class="fh-row__end"><span class="fh-badge fh-badge--label" data-fh="BDG" data-fh-slot="end">Draft</span></div></div></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-row" data-fh="LST-1.8"><span class="fh-avatar fh-avatar--generated" data-kind="person" data-tone="violet" role="img" aria-label="Ruth" data-fh="AVT" data-fh-slot="media">RT</span><div class="fh-row__text"><p class="fh-row__title" data-fh-slot="title"><a class="fh-row__link" href="#c-list-row">Ruth</a></p><p class="fh-meta-line" data-fh="MLN-1.1" data-fh-slot="meta"><span>Property management</span><span>Setup</span></p></div><div class="fh-row__end"><span class="fh-badge fh-badge--label" data-fh="BDG" data-fh-slot="end">Draft</span></div></div></div></div>
-```
-
-### FOL · Text fold
-
-Long text (an agent's reply, an update, a note) folds to `--fh-fold-lines` lines (6 by default), the last line fading into whatever surface it sits on, with a ghost Show all / Show less button. `fold.js` (`@rascode/firehorse/fold`) sets the clamp and shows the button only when the text is taller than it, measured on load and when the width changes. Without the script it is plain full text.
-
-```html
-<!-- FOL-1.1 · Text fold › Short text -->
-<div class="fh-fold" style="max-inline-size: 34rem" data-fh="FOL-1.1">
-  <div class="fh-fold__body fh-body" id="fold-short"><p>Round 2 is in. The index check passes now.</p></div>
-  <button class="fh-button fh-button--ghost fh-fold__toggle" type="button" aria-expanded="false" aria-controls="fold-short" hidden data-fh="BTN-2.2">Show all</button>
-</div>
-
-<!-- FOL-1.2 · Text fold › Long text -->
-<div class="fh-fold" style="max-inline-size: 34rem; --fh-fold-lines: 4" data-fh="FOL-1.2">
-  <div class="fh-fold__body fh-body" id="fold-long">
-    <p>Round 2 is in. The index check passes now: the three new code variants were missing from the ledger, and the day mark had no slot in sections.json. I took the 375 shot again; the Tokens table scrolls inside its frame and the page no longer scrolls sideways.</p>
-    <p>Three commits on the relay branch, none pushed. The report is at platform/docs/relays/runs/rs1-fh-relay-sidecar-parts.report.md, with the timetable and the last lines of every check. The full build hash changed, so it is recorded in test/builds.test.mjs, as the last relay did.</p>
-  </div>
-  <button class="fh-button fh-button--ghost fh-fold__toggle" type="button" aria-expanded="false" aria-controls="fold-long" hidden data-fh="BTN-2.2">Show all</button>
-</div>
-
-<!-- FOL-1.3 · Text fold › Open -->
-<div class="fh-fold" style="max-inline-size: 34rem; --fh-fold-lines: 4" data-open data-fh="FOL-1.3">
-  <div class="fh-fold__body fh-body" id="fold-open">
-    <p>Round 2 is in. The index check passes now: the three new code variants were missing from the ledger, and the day mark had no slot in sections.json. I took the 375 shot again; the Tokens table scrolls inside its frame and the page no longer scrolls sideways.</p>
-    <p>Three commits on the relay branch, none pushed. The report is at platform/docs/relays/runs/rs1-fh-relay-sidecar-parts.report.md, with the timetable and the last lines of every check. The full build hash changed, so it is recorded in test/builds.test.mjs, as the last relay did.</p>
-  </div>
-  <button class="fh-button fh-button--ghost fh-fold__toggle" type="button" aria-expanded="true" aria-controls="fold-open" hidden data-fh="BTN-2.2">Show less</button>
-</div>
-```
-
-### IMS · Image stack
-
-Images that belong together sit as one card with the next two peeking out behind it and a count on its corner. Point at the stack, tab into it, or tap it once on a phone, and the cards fan out in a row to the right, floating over what sits there so nothing moves. Click a card to open the viewer: the full image, its details, a count and previous / next (arrow keys too). `image-stack.js` (`@rascode/firehorse/image-stack`) adds the tap and the viewer; without it the stack still opens on hover and focus and each card links to its image.
-
-```html
-<!-- IMS-1.1 · Image stack › Stack -->
-<div class="fh-image-stack" style="max-inline-size: 15rem" data-fh="IMS-1.1"><ul class="fh-image-stack__list" aria-label="3 images"><li class="fh-image-stack__item"><figure class="fh-image-stack__shot"><a class="fh-image-stack__open" href="/img/samples/tml2-actions-dark.webp"><img src="/img/samples/tml2-actions-dark.webp" alt="Screenshot: Actions page, dark mode" width="960" height="600" loading="lazy"></a><figcaption><span class="fh-image-stack__file">actions-dark.webp</span><span class="fh-image-stack__meta">960 × 600 · 52 KB</span><span class="fh-image-stack__meta">Screenshot · Claude · 8:24 PM</span></figcaption></figure></li><li class="fh-image-stack__item"><figure class="fh-image-stack__shot"><a class="fh-image-stack__open" href="/img/samples/tml2-actions-light.webp"><img src="/img/samples/tml2-actions-light.webp" alt="Screenshot: Actions page, light mode" width="960" height="600" loading="lazy"></a><figcaption><span class="fh-image-stack__file">actions-light.webp</span><span class="fh-image-stack__meta">960 × 600 · 54 KB</span><span class="fh-image-stack__meta">Screenshot · Claude · 8:24 PM</span></figcaption></figure></li><li class="fh-image-stack__item"><figure class="fh-image-stack__shot"><a class="fh-image-stack__open" href="/img/samples/ims-forms-dark.webp"><img src="/img/samples/ims-forms-dark.webp" alt="Screenshot: Forms page, dark mode" width="960" height="600" loading="lazy"></a><figcaption><span class="fh-image-stack__file">forms-dark.webp</span><span class="fh-image-stack__meta">960 × 600 · 52 KB</span><span class="fh-image-stack__meta">Screenshot · Grok · 8:19 PM</span></figcaption></figure></li></ul><span class="fh-image-stack__count" aria-hidden="true" data-fh-slot="count">+2</span></div>
-
-<!-- IMS-1.2 · Image stack › Bare -->
-<div class="fh-image-stack fh-image-stack--bare" style="max-inline-size: 15rem" data-fh="IMS-1.2"><ul class="fh-image-stack__list" aria-label="3 images"><li class="fh-image-stack__item"><figure class="fh-image-stack__shot" data-fh-slot="media"><a class="fh-image-stack__open" href="/img/samples/tml2-actions-dark.webp"><img src="/img/samples/tml2-actions-dark.webp" alt="Screenshot: Actions page, dark mode" width="960" height="600" loading="lazy"></a></figure></li><li class="fh-image-stack__item"><figure class="fh-image-stack__shot" data-fh-slot="media"><a class="fh-image-stack__open" href="/img/samples/tml2-actions-light.webp"><img src="/img/samples/tml2-actions-light.webp" alt="Screenshot: Actions page, light mode" width="960" height="600" loading="lazy"></a></figure></li><li class="fh-image-stack__item"><figure class="fh-image-stack__shot" data-fh-slot="media"><a class="fh-image-stack__open" href="/img/samples/ims-forms-dark.webp"><img src="/img/samples/ims-forms-dark.webp" alt="Screenshot: Forms page, dark mode" width="960" height="600" loading="lazy"></a></figure></li></ul><span class="fh-image-stack__count" aria-hidden="true" data-fh-slot="count">+2</span></div>
-
-<!-- IMS-2.1 · Viewer › Viewer -->
-<dialog class="fh-image-viewer" open aria-label="Image viewer" style="position: static; inset: auto; margin: 0; inline-size: 100%" data-fh="IMS-2.1"><p class="fh-image-viewer__count" data-fh-slot="count">2 / 3</p><button type="button" class="fh-button fh-button--icon fh-button--pill fh-image-viewer__close" aria-label="Close" data-fh="BTN-4" data-fh-slot="close"><i class="fh-icon fh-icon--x" aria-hidden="true"></i></button><button type="button" class="fh-button fh-button--icon fh-button--pill fh-image-viewer__prev" aria-label="Previous image" data-fh="BTN-4" data-fh-slot="actions"><i class="fh-icon fh-icon--chevron-left" aria-hidden="true"></i></button><figure class="fh-image-viewer__figure"><img class="fh-image-viewer__img" src="/img/samples/tml2-actions-light.webp" alt="Screenshot: Actions page, light mode" width="960" height="600" style="max-block-size: 22rem" data-fh-slot="media"><figcaption class="fh-image-viewer__caption"><span class="fh-image-viewer__file">actions-light.webp</span><span class="fh-image-viewer__meta">960 × 600 · 54 KB</span><span class="fh-image-viewer__meta">Screenshot · Claude · 8:24 PM</span></figcaption></figure><button type="button" class="fh-button fh-button--icon fh-button--pill fh-image-viewer__next" aria-label="Next image" data-fh="BTN-4" data-fh-slot="actions"><i class="fh-icon fh-icon--chevron-right" aria-hidden="true"></i></button></dialog>
-```
-
-### DET · Code and divider
-
-A code block with its copy button, a divider with a word in it, and keyboard keys (the key Badge). The description list that sat here moved to the Record table (TBL-3.5, Stacked).
-
-```html
-<div class="fh-stack fh-stack--lg">
-  <p class="fh-divider" data-fh="DET">or install</p>
-  <figure class="fh-code">
-    <figcaption>terminal <button class="fh-button fh-button--ghost" type="button">Copy</button></figcaption>
-    <pre><code>npm i https://firehorse.rascode.dev/npm/firehorse-1.1.0.tgz</code></pre>
-  </figure>
-  <p class="fh-body-sm fh-muted">Open the command menu with <kbd class="fh-badge fh-badge--key">⌘</kbd> <kbd class="fh-badge fh-badge--key">K</kbd>.</p>
-</div>
-```
-
-### TIR · Pricing tiers
-
-Each tier is a card in the new look: an Icon cube in its tone, a numbered name and the price on the stat tier. The featured tier takes a tone wash and its tag; the cards stack or sit side by side by container.
-
-```html
-<div class="fh-tiers" data-fh="TIR">
-  <article class="fh-tier" data-tone="sky" data-fh-slot="items">
-    <header class="fh-tier__head">
-      <span class="fh-tier__cube" data-fh-slot="media"><i class="fh-icon fh-icon--search" aria-hidden="true"></i></span>
-      <h4 class="fh-tier__name" data-fh-slot="name">Assessment</h4>
-      <p class="fh-tier__pitch" data-fh-slot="sub">Find the risks before they find you.</p>
-    </header>
-    <div class="fh-tier__price"><b>$750</b><span>one time</span><small class="fh-tier__note" data-fh-slot="note">Readout in a week</small></div>
-    <ul class="fh-checklist" data-tone data-fh="CKL" data-fh-slot="body"><li>Backend review</li><li>Risk register</li><li>30-minute readout</li></ul>
-    <a class="fh-tier__foot" href="#c-pricing">Book assessment<i class="fh-icon fh-icon--arrow-right" aria-hidden="true"></i></a>
-  </article>
-  <article class="fh-tier" data-tone="accent" data-featured="Most chosen" data-fh-slot="items">
-    <header class="fh-tier__head">
-      <span class="fh-tier__cube" data-fh-slot="media"><i class="fh-icon fh-icon--bot" aria-hidden="true"></i></span>
-      <h4 class="fh-tier__name" data-fh-slot="name">Agent</h4>
-      <p class="fh-tier__pitch" data-fh-slot="sub">A trained agent on your channels, live in days.</p>
-    </header>
-    <div class="fh-tier__price"><b>$1,695</b><span>per month</span><small class="fh-tier__note" data-fh-slot="note">3-day free trial</small></div>
-    <ul class="fh-checklist" data-tone data-fh="CKL" data-fh-slot="body"><li>Voice and text</li><li>5 channels wired</li><li>Weekly tuning</li></ul>
-    <a class="fh-tier__foot" href="#c-pricing">Add an agent<i class="fh-icon fh-icon--arrow-right" aria-hidden="true"></i></a>
-  </article>
-  <article class="fh-tier" data-tone="lime" data-fh-slot="items">
-    <header class="fh-tier__head">
-      <span class="fh-tier__cube" data-fh-slot="media"><i class="fh-icon fh-icon--shield-check" aria-hidden="true"></i></span>
-      <h4 class="fh-tier__name" data-fh-slot="name">Managed</h4>
-      <p class="fh-tier__pitch" data-fh-slot="sub">A steady hand on the systems you already run.</p>
-    </header>
-    <div class="fh-tier__price"><b>$400</b><span>per month</span><small class="fh-tier__note" data-fh-slot="note">Cancel anytime</small></div>
-    <ul class="fh-checklist" data-tone data-fh="CKL" data-fh-slot="body"><li>Monitoring</li><li>Monthly report</li><li>Priority fixes</li></ul>
-    <a class="fh-tier__foot" href="#c-pricing">Talk to us<i class="fh-icon fh-icon--arrow-right" aria-hidden="true"></i></a>
-  </article>
-</div>
-```
-
-### FEA · Features
-
-```html
-<div class="fh-grid" data-cols="2" style="--fh-grid-min: 12rem; --fh-gap: var(--fh-space-9)">
-  <div class="fh-feature" data-tone="teal" data-fh="FEA"><span class="fh-feature__icon" data-fh-slot="icon">CQ</span><h3>Container queries</h3><p>Every slot is a query container.</p></div>
-  <div class="fh-feature" data-tone="amber" data-fh="FEA"><span class="fh-feature__icon" data-fh-slot="icon">L8</span><h3>Eight layers</h3><p>Override without !important.</p></div>
-  <div class="fh-feature" data-tone="fuchsia" data-fh="FEA"><span class="fh-feature__icon" data-fh-slot="icon">◐</span><h3>Two schemes</h3><p>light-dark() on every role.</p></div>
-  <div class="fh-feature" data-tone="violet" data-fh="FEA"><span class="fh-feature__icon" data-fh-slot="icon">AI</span><h3>Agent-ready</h3><p>Contract, markup and tokens.</p></div>
-</div>
-```
-
-### TST · Testimonial
-
-```html
-<figure class="fh-testimonial" data-tone="orange" data-fh="TST">
-  <blockquote>We stopped losing quotes in the follow-up. Wes answers at 9pm, books the estimate, and I wake up to a full route.</blockquote>
-  <figcaption class="fh-person"><span class="fh-avatar fh-avatar--circle"><img src="img/avatars/cole.webp" alt></span><span class="fh-person__text"><b>Cole Brennan</b><span>Owner · Brennan Landscapes (sample)</span></span></figcaption>
-</figure>
-```
-
-### TAB · Tabs
-
-Underline tabs that scroll sideways when they run out of room. `fh-tabs--mono` for chrome.
-
-```html
-<div class="fh-stack fh-stack--lg">
-  <div class="fh-tabs" role="tablist" aria-label="Portal" data-fh="TAB">
-    <button role="tab" aria-selected="true" type="button">Overview</button>
-    <button role="tab" aria-selected="false" type="button">Invoices</button>
-    <button role="tab" aria-selected="false" type="button">Proposals</button>
-    <button role="tab" aria-selected="false" type="button">Activity</button>
-  </div>
-  <nav class="fh-tabs fh-tabs--mono" aria-label="Sections" data-fh="TAB">
-    <a href="#c-tabs" aria-current="page">Scope</a>
-    <a href="#c-tabs">Pricing</a>
-    <a href="#c-tabs">FAQ</a>
-  </nav>
-</div>
-```
-
-### NAV · Navigation
-
-Pagination, a wizard stepper, search and a side nav. Nav links are a site's top links in mono caps: a pill wash on hover, a rolling label and an accent chevron on a link that opens a panel; `--tone` washes the current link in the nav's tone and `--lg` is the one size step. Every part reads one set of `--fh-nav-*` values.
-
-```html
-<!-- NAV-1.1 · Nav links › Nav links -->
-<nav class="fh-nav fh-nav--links" aria-label="Site (sample 1)" data-fh="NAV-1.1">
-  <button class="fh-nav__link" type="button" popovertarget="nav-links-demo-1" data-fh-slot="link"><span class="fh-roll">Docs</span><i class="fh-icon fh-icon--chevron-down" aria-hidden="true"></i></button>
-  <a class="fh-nav__link" href="#c-nav" data-fh-slot="link"><span class="fh-roll">Build with Firehorse</span></a>
-  <a class="fh-nav__link" href="#c-nav" aria-current="page" data-fh-slot="link"><span class="fh-roll">Design patterns</span></a>
-  <div class="fh-menu" id="nav-links-demo-1" popover data-fh="DRP-1.1" data-fh-slot="body"><a href="#c-nav">Guidelines</a><a href="#c-nav">Foundations</a><a href="#c-nav">Components</a></div>
-</nav>
-
-<!-- NAV-1.2 · Nav links › Toned -->
-<nav class="fh-nav fh-nav--links fh-nav--tone" aria-label="Site (sample 2)" data-tone="violet" data-fh="NAV-1.2">
-  <button class="fh-nav__link" type="button" popovertarget="nav-links-demo-2" data-fh-slot="link"><span class="fh-roll">Docs</span><i class="fh-icon fh-icon--chevron-down" aria-hidden="true"></i></button>
-  <a class="fh-nav__link" href="#c-nav" data-fh-slot="link"><span class="fh-roll">Build with Firehorse</span></a>
-  <a class="fh-nav__link" href="#c-nav" aria-current="page" data-fh-slot="link"><span class="fh-roll">Design patterns</span></a>
-  <div class="fh-menu" id="nav-links-demo-2" popover data-fh="DRP-1.1" data-fh-slot="body"><a href="#c-nav">Guidelines</a><a href="#c-nav">Foundations</a><a href="#c-nav">Components</a></div>
-</nav>
-
-<!-- NAV-1.3 · Nav links › Large -->
-<nav class="fh-nav fh-nav--links fh-nav--lg" aria-label="Site (sample 3)" data-fh="NAV-1.3">
-  <button class="fh-nav__link" type="button" popovertarget="nav-links-demo-3" data-fh-slot="link"><span class="fh-roll">Docs</span><i class="fh-icon fh-icon--chevron-down" aria-hidden="true"></i></button>
-  <a class="fh-nav__link" href="#c-nav" data-fh-slot="link"><span class="fh-roll">Build with Firehorse</span></a>
-  <a class="fh-nav__link" href="#c-nav" aria-current="page" data-fh-slot="link"><span class="fh-roll">Design patterns</span></a>
-  <div class="fh-menu" id="nav-links-demo-3" popover data-fh="DRP-1.1" data-fh-slot="body"><a href="#c-nav">Guidelines</a><a href="#c-nav">Foundations</a><a href="#c-nav">Components</a></div>
-</nav>
-
-<!-- NAV-1.4 · Nav links › Large, toned -->
-<nav class="fh-nav fh-nav--links fh-nav--lg fh-nav--tone" aria-label="Site (sample 4)" data-tone="amber" data-fh="NAV-1.4">
-  <button class="fh-nav__link" type="button" popovertarget="nav-links-demo-4" data-fh-slot="link"><span class="fh-roll">Docs</span><i class="fh-icon fh-icon--chevron-down" aria-hidden="true"></i></button>
-  <a class="fh-nav__link" href="#c-nav" data-fh-slot="link"><span class="fh-roll">Build with Firehorse</span></a>
-  <a class="fh-nav__link" href="#c-nav" aria-current="page" data-fh-slot="link"><span class="fh-roll">Design patterns</span></a>
-  <div class="fh-menu" id="nav-links-demo-4" popover data-fh="DRP-1.1" data-fh-slot="body"><a href="#c-nav">Guidelines</a><a href="#c-nav">Foundations</a><a href="#c-nav">Components</a></div>
-</nav>
-
-<!-- NAV-2.1 · Search › Search field -->
-<label class="fh-search" data-fh="NAV-2.1"><span class="fh-sr-only">Search</span><input type="search" placeholder="Search components"><kbd class="fh-badge fh-badge--key">⌘K</kbd></label>
-
-<!-- NAV-3.1 · Stepper › Stepper -->
-<ol class="fh-stepper" data-tone="lime" data-fh="NAV-3.1">
-  <li data-state="done">Details</li>
-  <li data-state="current" aria-current="step">Scope</li>
-  <li>Review</li>
-  <li>Sign</li>
-</ol>
-
-<!-- NAV-4.1 · Pagination › Pagination -->
-<nav class="fh-pagination" aria-label="Pages" data-fh="NAV-4.1">
-  <a href="#c-nav" rel="prev">Prev</a><a href="#c-nav">1</a><a href="#c-nav" aria-current="page">2</a><a href="#c-nav">3</a><span>…</span><a href="#c-nav">9</a><a href="#c-nav" rel="next">Next</a>
-</nav>
-
-<!-- NAV-5.1 · Sidenav › Grouped links -->
-<nav class="fh-sidenav" aria-label="Portal" data-tone="sky" data-fh="NAV-5.1">
-  <section><p class="fh-label">Portal</p>
-    <a href="#c-nav" aria-current="page">Overview</a>
-    <a href="#c-nav">Invoices <span class="fh-badge fh-badge--count" data-tone="amber" data-fh="CLS-1">2</span></a>
-    <a href="#c-nav">Agents</a>
-  </section>
-</nav>
-
-<!-- NAV-5.2 · Sidenav › Collapsible areas -->
-<nav class="fh-sidenav" aria-label="Collapsible demo" data-tone="violet" data-fh="NAV-5.2">
-  <div class="fh-sidenav__area" data-open="true">
-    <div class="fh-sidenav__area-head">
-      <a href="#c-nav" class="fh-sidenav__row" data-contains-active="true">
-        <span class="fh-cluster" style="--fh-gap: var(--fh-space-4)"><i class="fh-icon fh-icon--database" aria-hidden="true"></i><span class="fh-sidenav__label" data-fh-slot="label">Schemas</span></span>
-        <span class="fh-badge fh-badge--count fh-sidenav__badge" data-tone="rose" data-alert="true" data-fh="CLS-1">3</span>
-      </a>
-      <button type="button" class="fh-sidenav__chevron" aria-expanded="true" aria-controls="demo-schemas" aria-label="Collapse Schemas"><i class="fh-icon fh-icon--chevron-right" aria-hidden="true"></i></button>
-    </div>
-    <div id="demo-schemas" class="fh-sidenav__children" data-state="open" role="region" aria-label="Schemas">
-      <a href="#c-nav" class="fh-sidenav__child">Overview</a>
-      <a href="#c-nav" class="fh-sidenav__child" aria-current="page">Codex</a>
-    </div>
-  </div>
-  <div class="fh-sidenav__area" data-open="false">
-    <div class="fh-sidenav__area-head">
-      <a href="#c-nav" class="fh-sidenav__row">
-        <span class="fh-cluster" style="--fh-gap: var(--fh-space-4)"><i class="fh-icon fh-icon--store" aria-hidden="true"></i><span class="fh-sidenav__label" data-fh-slot="label">Store</span></span>
-      </a>
-      <button type="button" class="fh-sidenav__chevron" aria-expanded="false" aria-controls="demo-store" aria-label="Expand Store"><i class="fh-icon fh-icon--chevron-right" aria-hidden="true"></i></button>
-    </div>
-    <div id="demo-store" class="fh-sidenav__children" data-state="closed" hidden role="region" aria-label="Store">
-      <a href="#c-nav" class="fh-sidenav__child">Overview</a>
-      <a href="#c-nav" class="fh-sidenav__child">Studio</a>
-      <a href="#c-nav" class="fh-sidenav__child">Products</a>
-    </div>
-  </div>
-</nav>
-```
-
-### MEG · Mega panel
-
-Grouped links under the header, on a frost ruled with the dashed etch: a quiet mono label over each group, a soft rule between groups and a rail of link cells along the foot. Default holds plain links; `--headed` lines the labels up on one row and pairs with `fh-mega__link` for rich rows; `--tiles` adds a mono title and count head and holds groups of tiles.
-
-```html
-<!-- MEG-1.1 · Default › Default -->
-<div class="fh-mega" style="position: relative; inset: auto; display: block; opacity: 1; translate: none; max-block-size: none; box-shadow: none" data-fh="MEG-1.1">
-  <div class="fh-mega__grid">
-    <section data-tone="sky"><h3>Agents</h3><ul><li><a href="#c-mega">Lead follow-up</a></li><li><a href="#c-mega">Inbox triage</a></li></ul></section>
-    <section data-tone="teal"><h3>Data</h3><ul><li><a href="#c-mega">Warehouses</a></li><li><a href="#c-mega">Pipelines</a></li></ul></section>
-    <section data-tone="orange"><h3>Automation</h3><ul><li><a href="#c-mega">Workflows</a></li><li><a href="#c-mega">Webhooks</a></li></ul></section>
-  </div>
-  <nav class="fh-mega__rail" aria-label="More"><a href="#c-mega"><span class="fh-roll">All services</span><i class="fh-icon fh-icon--arrow-right" aria-hidden="true"></i></a><a href="#c-mega"><span class="fh-roll">Talk to us</span><i class="fh-icon fh-icon--arrow-up-right" aria-hidden="true"></i></a></nav>
-</div>
-
-<!-- MEG-2.1 · Headed › Headed -->
-<div class="fh-mega fh-mega--headed" style="position: relative; inset: auto; display: block; opacity: 1; translate: none; max-block-size: none; box-shadow: none" data-fh="MEG-2.1">
-  <div class="fh-mega__grid">
-    <section data-tone="sky">
-      <h3><a href="#c-mega">Agents</a></h3>
-      <ul>
-        <li><a class="fh-mega__link" href="#c-mega"><span class="fh-mega__link-media" data-fh-slot="media"><i class="fh-icon fh-icon--bot" aria-hidden="true"></i></span><span class="fh-mega__link-title" data-fh-slot="title">Lead follow-up</span><span class="fh-mega__link-desc" data-fh-slot="sub">Answers and books on your channels.</span></a></li>
-        <li><a class="fh-mega__link" href="#c-mega"><span class="fh-mega__link-media" data-fh-slot="media"><i class="fh-icon fh-icon--mail" aria-hidden="true"></i></span><span class="fh-mega__link-title" data-fh-slot="title">Inbox triage</span><span class="fh-mega__link-desc" data-fh-slot="sub">Sorts and tags every message.</span></a></li>
-      </ul>
-    </section>
-    <section data-tone="teal">
-      <h3><a href="#c-mega">Data</a></h3>
-      <ul>
-        <li><a class="fh-mega__link" href="#c-mega"><span class="fh-mega__link-media" data-fh-slot="media"><i class="fh-icon fh-icon--database" aria-hidden="true"></i></span><span class="fh-mega__link-title" data-fh-slot="title">Warehouses</span><span class="fh-mega__link-desc" data-fh-slot="sub">One place for every table.</span></a></li>
-      </ul>
-    </section>
-  </div>
-  <nav class="fh-mega__rail" aria-label="More"><a href="#c-mega"><span class="fh-roll">Browse the catalog</span><i class="fh-icon fh-icon--arrow-right" aria-hidden="true"></i></a><a href="#c-mega"><span class="fh-roll">Book a call</span><i class="fh-icon fh-icon--arrow-up-right" aria-hidden="true"></i></a></nav>
-</div>
-
-<!-- MEG-3.1 · Tile panel › Tile panel -->
-<div class="fh-mega fh-mega--tiles" style="position: relative; inset: auto; opacity: 1; translate: none; max-block-size: none; box-shadow: none" data-fh="MEG-3.1">
-  <header class="fh-mega__head"><span class="fh-mega__title" data-fh-slot="title">Docs</span><span class="fh-mega__count" data-fh-slot="count">6 pages</span></header>
-  <div class="fh-mega__groups">
-    <section class="fh-mega__group" aria-label="Basics"><p class="fh-mega__label" data-fh-slot="label">Basics</p><ul class="fh-tiles" style="--fh-tiles-min: 100%" data-fh="TIL-1.2" data-fh-slot="items"><li><a class="fh-tile fh-tile--row" href="#c-mega" data-tone="neutral" data-fh="TIL" data-fh-slot="items"><span class="fh-tile__cube" data-fh-slot="media"><i class="fh-icon fh-icon--book-open" aria-hidden="true"></i></span><b class="fh-tile__title" data-fh-slot="title">Guidelines</b><span class="fh-tile__note" data-fh-slot="note">How to use it well</span><i class="fh-icon fh-icon--arrow-up-right fh-tile__go" aria-hidden="true" data-fh-slot="link"></i></a></li><li><a class="fh-tile fh-tile--row" href="#c-mega" data-tone="accent" data-fh="TIL" data-fh-slot="items"><span class="fh-tile__cube" data-fh-slot="media"><i class="fh-icon fh-icon--layers" aria-hidden="true"></i></span><b class="fh-tile__title" data-fh-slot="title">Foundations</b><span class="fh-tile__note" data-fh-slot="note">Tokens, type, colour</span><i class="fh-icon fh-icon--arrow-up-right fh-tile__go" aria-hidden="true" data-fh-slot="link"></i></a></li><li><a class="fh-tile fh-tile--row" href="#c-mega" data-tone="sky" data-fh="TIL" data-fh-slot="items"><span class="fh-tile__cube" data-fh-slot="media"><i class="fh-icon fh-icon--panels-top-left" aria-hidden="true"></i></span><b class="fh-tile__title" data-fh-slot="title">Layout</b><span class="fh-tile__note" data-fh-slot="note">Grids, spacing, shells</span><i class="fh-icon fh-icon--arrow-up-right fh-tile__go" aria-hidden="true" data-fh-slot="link"></i></a></li></ul></section>
-    <section class="fh-mega__group" aria-label="Build"><p class="fh-mega__label" data-fh-slot="label">Build</p><ul class="fh-tiles" style="--fh-tiles-min: 100%" data-fh="TIL-1.2" data-fh-slot="items"><li><a class="fh-tile fh-tile--row" href="#c-mega" data-tone="accent" data-fh="TIL" data-fh-slot="items"><span class="fh-tile__cube" data-fh-slot="media"><i class="fh-icon fh-icon--box" aria-hidden="true"></i></span><b class="fh-tile__title" data-fh-slot="title">Components</b><span class="fh-tile__note" data-fh-slot="note">Every fh-* part</span><i class="fh-icon fh-icon--arrow-up-right fh-tile__go" aria-hidden="true" data-fh-slot="link"></i></a></li><li><a class="fh-tile fh-tile--row" href="#c-mega" data-tone="teal" data-fh="TIL" data-fh-slot="items"><span class="fh-tile__cube" data-fh-slot="media"><i class="fh-icon fh-icon--pen-line" aria-hidden="true"></i></span><b class="fh-tile__title" data-fh-slot="title">Forms</b><span class="fh-tile__note" data-fh-slot="note">Inputs and flows</span><i class="fh-icon fh-icon--arrow-up-right fh-tile__go" aria-hidden="true" data-fh-slot="link"></i></a></li><li><a class="fh-tile fh-tile--row" href="#c-mega" data-tone="rose" data-fh="TIL" data-fh-slot="items"><span class="fh-tile__cube" data-fh-slot="media"><i class="fh-icon fh-icon--chart-bar" aria-hidden="true"></i></span><b class="fh-tile__title" data-fh-slot="title">Data</b><span class="fh-tile__note" data-fh-slot="note">Tables and charts</span><i class="fh-icon fh-icon--arrow-up-right fh-tile__go" aria-hidden="true" data-fh-slot="link"></i></a></li></ul></section>
-  </div>
-  <nav class="fh-mega__rail" aria-label="More"><a href="#c-mega"><span class="fh-roll">Start here</span><i class="fh-icon fh-icon--arrow-right" aria-hidden="true"></i></a><a href="#c-mega"><span class="fh-roll">All categories</span><i class="fh-icon fh-icon--arrow-right" aria-hidden="true"></i></a><a href="#c-mega"><span class="fh-roll">llms.txt for agents</span><i class="fh-icon fh-icon--arrow-up-right" aria-hidden="true"></i></a></nav>
-</div>
-```
-
-### DRW · Drawer
-
-The mobile menu: a full-width popover under the header with grouped links. Open it from the menu button below, or use the site header's drawer on a narrow viewport.
-
-```html
-<!-- DRW-1.1 · Drawer › Drawer -->
-<div id="demo-drawer" popover class="fh-drawer" data-fh="DRW-1.1">
-  <div class="fh-drawer__group">
-    <p class="fh-label">Docs</p>
-    <ul>
-      <li><a href="#c-drawer">Foundations</a></li>
-      <li><a href="#c-drawer">Components</a></li>
-      <li><a href="#c-drawer">Forms</a></li>
-    </ul>
-  </div>
-  <div class="fh-drawer__group">
-    <p class="fh-label">Pro</p>
-    <ul>
-      <li><a href="#c-drawer">Overview</a></li>
-      <li><a href="#c-drawer">Key fields</a></li>
-    </ul>
-  </div>
-</div>
-```
-
-### DRP · Menu
-
-Every menu is rows on the size scale's control rail, one anatomy left to right: an icon, the name, a quiet note (`fh-menu__note`), a shortcut, then a check or a submenu's chevron. The context menu (`--context`, opened at the pointer by right-click, a long press or Shift+F10) is the basic menu; `data-fh-size` on any menu sets its rows. The Display menu and the Tile menu run their choices as rows too, one per line. `--rich` is the site header's short menus and every table's column display menu: a tinted tile per row, walking the root's colours (`--fh-walk-0` … `8`). On the etched frost: quiet mono labels, sans items in rows that run the menu's width, shortcuts, checkable items, soft rules between groups and a danger zone. `--inset` sets the rows in from the frame, each rounded. Positioned with CSS anchor positioning. `--context` is the same menu opened at the pointer (right-click, long press, Shift+F10) on whatever names it with `data-fh-context`, with submenus. `--tiles` is a wide menu of tiles: a mono caps head with a status pill, labelled tile grids run edge to edge, an etched pill action and an ask row that opens into a short form.
-
-```html
-<!-- DRP-1.1 · Default › Default -->
-<div class="fh-menu" role="menu" aria-label="Sample menu (static)" style="position: static; display: block; margin: 0; opacity: 1; translate: none; max-inline-size: 16rem" data-fh="DRP-1.1">
-  <p class="fh-menu__label" data-fh-slot="label">View</p>
-  <button type="button" role="menuitemradio" aria-checked="true"><i class="fh-icon fh-icon--table-2" aria-hidden="true"></i>Grid<kbd>G</kbd></button>
-  <button type="button" role="menuitemradio" aria-checked="false"><i class="fh-icon fh-icon--kanban" aria-hidden="true"></i>Board<kbd>B</kbd></button>
-  <hr>
-  <p class="fh-menu__label" data-fh-slot="label">Show</p>
-  <button type="button" role="menuitemcheckbox" aria-checked="true"><i class="fh-icon fh-icon--users" aria-hidden="true"></i>Owners</button>
-  <button type="button" role="menuitemcheckbox" aria-checked="false"><i class="fh-icon fh-icon--chart-line" aria-hidden="true"></i>Health</button>
-  <hr>
-  <button type="button" class="fh-menu__danger"><i class="fh-icon fh-icon--trash-2" aria-hidden="true"></i>Delete view</button>
-</div>
-
-<!-- DRP-1.2 · Default › Inset -->
-<div class="fh-menu fh-menu--inset" role="menu" aria-label="Sample inset menu (static)" style="position: static; display: block; margin: 0; opacity: 1; translate: none; max-inline-size: 16rem" data-fh="DRP-1.2">
-  <p class="fh-menu__label" data-fh-slot="label">View</p>
-  <button type="button" role="menuitemradio" aria-checked="true"><i class="fh-icon fh-icon--table-2" aria-hidden="true"></i>Grid<kbd>G</kbd></button>
-  <button type="button" role="menuitemradio" aria-checked="false"><i class="fh-icon fh-icon--kanban" aria-hidden="true"></i>Board<kbd>B</kbd></button>
-  <hr>
-  <p class="fh-menu__label" data-fh-slot="label">Show</p>
-  <button type="button" role="menuitemcheckbox" aria-checked="true"><i class="fh-icon fh-icon--users" aria-hidden="true"></i>Owners</button>
-  <button type="button" role="menuitemcheckbox" aria-checked="false"><i class="fh-icon fh-icon--chart-line" aria-hidden="true"></i>Health</button>
-  <hr>
-  <button type="button" class="fh-menu__danger"><i class="fh-icon fh-icon--trash-2" aria-hidden="true"></i>Delete view</button>
-</div>
-
-<!-- DRP-2.1 · Tile menu › Tile menu -->
-<div class="fh-menu fh-menu--tiles" role="dialog" aria-label="Send to an agent (static)" style="position: relative; inset: auto; margin: 0; opacity: 1; translate: none; max-block-size: none;" data-fh="DRP-2.1">
-  <header class="fh-menu__head"><span class="fh-menu__title" data-fh-slot="title">Send to an agent</span><span class="fh-menu__status" data-tone="lime" data-fh-slot="chips"><i class="fh-icon fh-icon--check" aria-hidden="true"></i>Prompt copied on every pick</span></header>
-  <p class="fh-menu__label" data-fh-slot="label">Open with the prompt</p>
-  <div class="fh-tiles fh-tiles--launch" data-fh="TIL-2.1" data-fh-slot="items"><button class="fh-tile" type="button" data-tone="accent" style="--_i: 0" data-fh="TIL" data-fh-slot="items"><span class="fh-tile__cube" data-fh-slot="media"><i class="fh-icon fh-icon--sparkles" aria-hidden="true"></i></span><b class="fh-tile__title" data-fh-slot="title">Claude</b><span class="fh-tile__note" data-fh-slot="note">Anthropic</span><i class="fh-icon fh-icon--arrow-up-right fh-tile__go" aria-hidden="true" data-fh-slot="link"></i></button><button class="fh-tile" type="button" data-tone="teal" style="--_i: 1" data-fh="TIL" data-fh-slot="items"><span class="fh-tile__cube" data-fh-slot="media"><i class="fh-icon fh-icon--bot" aria-hidden="true"></i></span><b class="fh-tile__title" data-fh-slot="title">ChatGPT</b><span class="fh-tile__note" data-fh-slot="note">OpenAI</span><i class="fh-icon fh-icon--arrow-up-right fh-tile__go" aria-hidden="true" data-fh-slot="link"></i></button><button class="fh-tile" type="button" data-tone="neutral" style="--_i: 2" data-fh="TIL" data-fh-slot="items"><span class="fh-tile__cube" data-fh-slot="media"><i class="fh-icon fh-icon--terminal" aria-hidden="true"></i></span><b class="fh-tile__title" data-fh-slot="title">Cursor</b><span class="fh-tile__note" data-fh-slot="note">In your editor</span><i class="fh-icon fh-icon--arrow-up-right fh-tile__go" aria-hidden="true" data-fh-slot="link"></i></button><button class="fh-tile" type="button" data-tone="rose" style="--_i: 3" data-fh="TIL" data-fh-slot="items"><span class="fh-tile__cube" data-fh-slot="media"><i class="fh-icon fh-icon--heart" aria-hidden="true"></i></span><b class="fh-tile__title" data-fh-slot="title">Lovable</b><span class="fh-tile__note" data-fh-slot="note">Builds the app</span><i class="fh-icon fh-icon--arrow-up-right fh-tile__go" aria-hidden="true" data-fh-slot="link"></i></button><button class="fh-tile" type="button" data-tone="sky" style="--_i: 4" data-fh="TIL" data-fh-slot="items"><span class="fh-tile__cube" data-fh-slot="media"><i class="fh-icon fh-icon--zap" aria-hidden="true"></i></span><b class="fh-tile__title" data-fh-slot="title">Bolt</b><span class="fh-tile__note" data-fh-slot="note">StackBlitz</span><i class="fh-icon fh-icon--arrow-up-right fh-tile__go" aria-hidden="true" data-fh-slot="link"></i></button></div>
-  <p class="fh-menu__label" data-fh-slot="label">From your terminal</p>
-  <div class="fh-tiles fh-tiles--launch" data-fh="TIL-2.3" data-fh-slot="items"><button class="fh-tile fh-tile--command" type="button" data-tone="accent" style="--_i: 5" data-fh="TIL" data-fh-slot="items"><b class="fh-tile__title" data-fh-slot="title">Claude Code</b><code>claude "…"</code><i class="fh-icon fh-icon--copy fh-tile__go" aria-hidden="true" data-fh-slot="link"></i></button><button class="fh-tile fh-tile--command" type="button" data-tone="teal" style="--_i: 6" data-fh="TIL" data-fh-slot="items"><b class="fh-tile__title" data-fh-slot="title">Codex CLI</b><code>codex "…"</code><i class="fh-icon fh-icon--copy fh-tile__go" aria-hidden="true" data-fh-slot="link"></i></button><button class="fh-tile fh-tile--command" type="button" data-tone="sky" style="--_i: 7" data-fh="TIL" data-fh-slot="items"><b class="fh-tile__title" data-fh-slot="title">Gemini CLI</b><code>gemini -p "…"</code><i class="fh-icon fh-icon--copy fh-tile__go" aria-hidden="true" data-fh-slot="link"></i></button></div>
-  <div class="fh-menu__foot"><button class="fh-menu__pill" type="button" data-fh-slot="chips"><i class="fh-icon fh-icon--copy" aria-hidden="true"></i>Copy the prompt only</button></div>
-  <details class="fh-menu__ask">
-    <summary><span class="fh-menu__ask-q"><b>Don't see your agent?</b><small>Tell us and we'll add it</small></span><span class="fh-menu__ask-go">Request it<i class="fh-icon fh-icon--chevron-down" aria-hidden="true"></i></span></summary>
-    <form novalidate>
-      <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="fields"><label for="drp-ask-agent">Agent</label><input class="fh-input" id="drp-ask-agent" name="agent" required placeholder="Its name" autocomplete="off" data-fh="FLD"></div>
-      <div class="fh-field fh-field--optional" data-fh="FLD-4.1" data-fh-slot="fields"><label for="drp-ask-email">Your email</label><input class="fh-input" id="drp-ask-email" name="email" type="email" placeholder="you@company.com" data-fh="FLD"></div>
-      <button class="fh-button" type="submit" data-fh="BTN" data-fh-slot="actions">Send request</button>
-    </form>
-  </details>
-</div>
-
-<!-- DRP-3.1 · Context menu › Context menu -->
-<div class="fh-cluster" style="align-items: start">
-            <div class="fh-card" tabindex="0" data-fh-context="drp-context-live" aria-label="Q3 report: right-click, long press or Shift+F10 for its menu" style="inline-size: min(20rem, 100%)" data-fh="DRP-3.1">
-              <p class="fh-label">Q3 report.pdf</p>
-              <p class="fh-muted">Right-click, long press or Shift+F10 here.</p>
-            </div>
-            <div class="fh-menu fh-menu--context" role="menu" aria-label="Sample context menu (static)" style="position: static; display: block; margin: 0; opacity: 1; translate: none; max-inline-size: 16rem" data-fh="DRP-3.1">
-              <p class="fh-menu__label" data-fh-slot="label">File</p>
-              <button type="button" role="menuitem"><i class="fh-icon fh-icon--pencil" aria-hidden="true"></i>Rename<kbd>F2</kbd></button>
-              <button type="button" role="menuitem"><i class="fh-icon fh-icon--copy" aria-hidden="true"></i>Duplicate<kbd><kbd>CMD</kbd><kbd>D</kbd></kbd></button>
-              <button type="button" role="menuitem"><i class="fh-icon fh-icon--share-2" aria-hidden="true"></i>Share<span class="fh-menu__note">3 people</span></button>
-              <button type="button" role="menuitem" aria-disabled="true"><i class="fh-icon fh-icon--download" aria-hidden="true"></i>Download<span class="fh-menu__note">Offline</span></button>
-              <div class="fh-menu__sub">
-                <button type="button" role="menuitem" aria-haspopup="menu" aria-expanded="false"><i class="fh-icon fh-icon--folder" aria-hidden="true"></i>Move to</button>
-                <div popover class="fh-menu" role="menu" aria-label="Move to" data-fh="DRP-1.1" data-fh-slot="body">
-                  <button type="button" role="menuitem"><i class="fh-icon fh-icon--folder" aria-hidden="true"></i>Drafts</button>
-                  <button type="button" role="menuitem"><i class="fh-icon fh-icon--folder" aria-hidden="true"></i>Shared</button>
-                  <button type="button" role="menuitem"><i class="fh-icon fh-icon--folder" aria-hidden="true"></i>Archive</button>
-                </div>
-              </div>
-              <hr>
-              <p class="fh-menu__label" data-fh-slot="label">Show</p>
-              <button type="button" role="menuitemcheckbox" aria-checked="true"><i class="fh-icon fh-icon--eye" aria-hidden="true"></i>Preview</button>
-              <hr>
-              <button type="button" role="menuitem" class="fh-menu__danger"><i class="fh-icon fh-icon--trash-2" aria-hidden="true"></i>Delete<kbd>⌫</kbd></button>
-            </div>
-            <div id="drp-context-live" popover class="fh-menu fh-menu--context" role="menu" aria-label="Q3 report" data-fh="DRP-3.1">
-              <p class="fh-menu__label" data-fh-slot="label">File</p>
-              <button type="button" role="menuitem"><i class="fh-icon fh-icon--pencil" aria-hidden="true"></i>Rename<kbd>F2</kbd></button>
-              <button type="button" role="menuitem"><i class="fh-icon fh-icon--copy" aria-hidden="true"></i>Duplicate<kbd><kbd>CMD</kbd><kbd>D</kbd></kbd></button>
-              <button type="button" role="menuitem"><i class="fh-icon fh-icon--share-2" aria-hidden="true"></i>Share<span class="fh-menu__note">3 people</span></button>
-              <button type="button" role="menuitem" aria-disabled="true"><i class="fh-icon fh-icon--download" aria-hidden="true"></i>Download<span class="fh-menu__note">Offline</span></button>
-              <div class="fh-menu__sub">
-                <button type="button" role="menuitem" aria-haspopup="menu" aria-expanded="false"><i class="fh-icon fh-icon--folder" aria-hidden="true"></i>Move to</button>
-                <div popover class="fh-menu" role="menu" aria-label="Move to" data-fh="DRP-1.1" data-fh-slot="body">
-                  <button type="button" role="menuitem"><i class="fh-icon fh-icon--folder" aria-hidden="true"></i>Drafts</button>
-                  <button type="button" role="menuitem"><i class="fh-icon fh-icon--folder" aria-hidden="true"></i>Shared</button>
-                  <button type="button" role="menuitem"><i class="fh-icon fh-icon--folder" aria-hidden="true"></i>Archive</button>
-                </div>
-              </div>
-              <hr>
-              <p class="fh-menu__label" data-fh-slot="label">Show</p>
-              <button type="button" role="menuitemcheckbox" aria-checked="true"><i class="fh-icon fh-icon--eye" aria-hidden="true"></i>Preview</button>
-              <hr>
-              <button type="button" role="menuitem" class="fh-menu__danger"><i class="fh-icon fh-icon--trash-2" aria-hidden="true"></i>Delete<kbd>⌫</kbd></button>
-            </div>
-</div>
-
-<!-- DRP-4.2 · Rich menu › Display menu -->
-<div class="fh-menu fh-menu--rich fh-menu--display" role="menu" aria-label="Stage, display (static)" style="position: static; display: block; margin: 0; opacity: 1; translate: none; max-block-size: none" data-fh="DRP-4.2">
-  <header class="fh-menu__head"><span class="fh-menu__title" data-fh-slot="title">Stage</span><span class="fh-menu__label" data-fh-slot="label">Display as</span><small class="fh-menu__hint">2 options · saved in this browser</small></header>
-  <div class="fh-menu__grid">
-    <button class="fh-option" type="button" data-fh="OPT" data-fh-slot="items" role="menuitemradio" aria-checked="false"><span class="fh-option__preview"><span class="fh-value fh-value--dot" data-tone="amber" data-fh="VAL-1.1" data-fh-slot="body"><span class="fh-badge fh-badge--dot"></span>Proposal</span></span><span class="fh-option__name">Dot and word</span><small class="fh-option__note">Default</small></button>
-    <button class="fh-option" type="button" data-fh="OPT" data-fh-slot="items" role="menuitemradio" aria-checked="true"><span class="fh-option__preview"><span class="fh-value fh-value--chip" data-fh="VAL-1.2" data-fh-slot="body"><span class="fh-chip fh-chip--tone fh-chip--sm" data-tone="amber" data-fh="CHP">Proposal</span></span></span><span class="fh-option__name">Toned chip</span></button>
-      </div>
-  <div class="fh-action-rail fh-action-rail--fill" data-fh="ACR-1.1" data-fh-slot="actions"><button class="fh-button fh-button--ghost" data-fh="BTN" data-fh-slot="actions" type="button" role="menuitem"><i class="fh-icon fh-icon--rotate-ccw" aria-hidden="true"></i>Reset to default</button></div>
-</div>
-```
-
-### ACC · Accordion
-
-Native `<details>` with a shared `name`, so only one stays open. The height animates where the browser supports it.
-
-```html
-<div class="fh-accordion" data-fh="ACC">
-  <details name="faq" open>
-    <summary>How long does an assessment take?</summary>
-    <p>Two to three weeks from kickoff. You get the findings, a risk register and a migration plan.</p>
-  </details>
-  <details name="faq">
-    <summary>Do you work with our existing team?</summary>
-    <p>Yes. Most engagements pair with an in-house engineer so the knowledge stays with you.</p>
-  </details>
-  <details name="faq">
-    <summary>What happens after the 30-day follow-up?</summary>
-    <p>Nothing automatic. If you want ongoing help, managed services is a separate monthly plan.</p>
-  </details>
-</div>
-```
-
-### DLG · Dialog, menu, toast
-
-Native `<dialog>` and popovers, with enter and exit animations from `@starting-style`. A toast is neutral, success or danger: a title, an optional muted description, and an optional action that is the text link.
-
-```html
-<div class="fh-cluster" style="--fh-gap: var(--fh-space-6)">
-  <button class="fh-button" type="button" data-open-dialog="demo-dialog" data-fh="BTN">Open dialog</button>
-  <button class="fh-button fh-button--etched" type="button" popovertarget="demo-menu" style="anchor-name: --demo-menu" data-fh="BTN-2.1">Open menu</button>
-  <button class="fh-button fh-button--ghost" type="button" data-toast="Saved. We'll be in touch within a day." data-fh="BTN-2.2">Show toast</button>
-</div>
-<div class="fh-stack" style="--fh-gap: var(--fh-gap-grouped)">
-  <div class="fh-toast" data-tone="neutral" role="status" data-fh="DLG">
-    <div class="fh-toast__body" data-fh-slot="body">
-      <p>Saved.</p>
-    </div>
-    <button class="fh-close" type="button" aria-label="Dismiss" data-fh-slot="actions"></button>
-  </div>
-  <div class="fh-toast" data-tone="success" role="status" data-fh="DLG">
-    <div class="fh-toast__body" data-fh-slot="body">
-      <p>Published to X</p>
-      <a class="fh-link fh-toast__action" data-fh="ACT-2.1" data-fh-slot="actions" href="https://x.com" target="_blank" rel="noreferrer">View on X</a>
-    </div>
-    <button class="fh-close" type="button" aria-label="Dismiss" data-fh-slot="actions"></button>
-  </div>
-  <div class="fh-toast" data-tone="danger" role="alert" data-fh="DLG">
-    <div class="fh-toast__body" data-fh-slot="body">
-      <p>Could not publish</p>
-      <p class="fh-toast__description">The post did not go out. Try again in a moment.</p>
-    </div>
-    <button class="fh-close" type="button" aria-label="Dismiss" data-fh-slot="actions"></button>
-  </div>
-</div>
-<div id="demo-menu" popover class="fh-menu" style="position-anchor: --demo-menu" data-fh="DRP-1.1">
-  <a href="#c-overlay">Duplicate</a>
-  <a href="#c-overlay">Share link</a>
-  <hr>
-  <button type="button">Archive</button>
-</div>
-<dialog class="fh-dialog" id="demo-dialog" aria-labelledby="demo-dialog-title" data-fh="DLG">
-  <form method="dialog">
-    <div class="fh-dialog__header">
-      <div class="fh-stack fh-stack--xs">
-        <p class="fh-label">Book a call</p>
-        <h3 class="fh-h5" id="demo-dialog-title">15 minutes, no slides</h3>
-      </div>
-      <button class="fh-close" value="cancel" aria-label="Close"></button>
-    </div>
-    <div class="fh-dialog__body" data-fh-slot="body">
-      <p class="fh-body">Tell us where it hurts and we'll tell you if we can help. If we can't, we'll say so.</p>
-    </div>
-    <div class="fh-dialog__footer">
-      <button class="fh-button fh-button--etched" value="cancel" data-fh="BTN-2.1" data-fh-slot="actions">Not now</button>
-      <button class="fh-button" value="ok" data-fh="BTN" data-fh-slot="actions">Pick a time</button>
-    </div>
-  </form>
-</dialog>
-<button class="fh-button fh-button--etched" type="button" data-open-dialog="demo-sheet" data-fh="BTN-2.1">Open side sheet</button>
-<dialog class="fh-dialog fh-dialog--sheet" id="demo-sheet" aria-labelledby="demo-sheet-title" data-fh="DLG">
-  <form method="dialog">
-    <div class="fh-dialog__header"><h3 class="fh-h5" id="demo-sheet-title">Agent settings</h3><button class="fh-close" value="cancel" aria-label="Close"></button></div>
-    <div class="fh-dialog__body fh-stack">
-      <label class="fh-check" data-fh="CHO" data-fh-slot="body"><input class="fh-switch" type="checkbox" role="switch" checked data-fh="SEG"> Answer after hours</label>
-      <label class="fh-check" data-fh="CHO" data-fh-slot="body"><input class="fh-switch" type="checkbox" role="switch" data-fh="SEG"> Voice replies</label>
-      <dl class="fh-dl"><div><dt>Agent</dt><dd>Wes</dd></div><div><dt>Plan</dt><dd>Monthly</dd></div></dl>
-    </div>
-    <div class="fh-dialog__footer"><button class="fh-button" value="ok" data-fh="BTN" data-fh-slot="actions">Save</button></div>
-  </form>
-</dialog>
-```
-
-### IND · Indicator
-
-What shows that something is loading, filling or full: the spinner, the skeleton, the progress bar, the meter and the ring. With no tone an indicator is neutral, never the accent; `data-tone` colours it, and the meter colours itself by its value. On the icon rail (the ring on the avatar rail). Each row runs extra small to extra large.
-
-```html
-<!-- IND-1.1 · Spinner › Spinner -->
-<div class="fh-cluster" style="flex-wrap: nowrap; align-items: center"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><span class="fh-spinner" data-fh="IND-1.1" role="status" aria-label="Loading"></span></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><span class="fh-spinner" data-fh="IND-1.1" role="status" aria-label="Loading"></span></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><span class="fh-spinner" data-fh="IND-1.1" role="status" aria-label="Loading"></span></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><span class="fh-spinner" data-fh="IND-1.1" role="status" aria-label="Loading"></span></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><span class="fh-spinner" data-fh="IND-1.1" role="status" aria-label="Loading"></span></div></div>
-
-<!-- IND-1.2 · Spinner › Spinner, toned -->
-<div class="fh-cluster" style="flex-wrap: nowrap; align-items: center"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><span class="fh-spinner" data-fh="IND-1.2" data-tone="sky" role="status" aria-label="Loading"></span></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><span class="fh-spinner" data-fh="IND-1.2" data-tone="sky" role="status" aria-label="Loading"></span></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><span class="fh-spinner" data-fh="IND-1.2" data-tone="sky" role="status" aria-label="Loading"></span></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><span class="fh-spinner" data-fh="IND-1.2" data-tone="sky" role="status" aria-label="Loading"></span></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><span class="fh-spinner" data-fh="IND-1.2" data-tone="sky" role="status" aria-label="Loading"></span></div></div>
-
-<!-- IND-2.1 · Skeleton › Skeleton, lines -->
-<div class="fh-cluster" style="flex-wrap: nowrap; align-items: center"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><div class="fh-skeleton" data-fh="IND-2.1" style="--fh-lines: 3; inline-size: 100%" aria-hidden="true"></div></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><div class="fh-skeleton" data-fh="IND-2.1" style="--fh-lines: 3; inline-size: 100%" aria-hidden="true"></div></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><div class="fh-skeleton" data-fh="IND-2.1" style="--fh-lines: 3; inline-size: 100%" aria-hidden="true"></div></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><div class="fh-skeleton" data-fh="IND-2.1" style="--fh-lines: 3; inline-size: 100%" aria-hidden="true"></div></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><div class="fh-skeleton" data-fh="IND-2.1" style="--fh-lines: 3; inline-size: 100%" aria-hidden="true"></div></div></div>
-
-<!-- IND-2.2 · Skeleton › Skeleton, block -->
-<div class="fh-cluster" style="flex-wrap: nowrap; align-items: center"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><span class="fh-skeleton fh-skeleton--block" data-fh="IND-2.2" style="inline-size: 100%" aria-hidden="true"></span></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><span class="fh-skeleton fh-skeleton--block" data-fh="IND-2.2" style="inline-size: 100%" aria-hidden="true"></span></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><span class="fh-skeleton fh-skeleton--block" data-fh="IND-2.2" style="inline-size: 100%" aria-hidden="true"></span></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><span class="fh-skeleton fh-skeleton--block" data-fh="IND-2.2" style="inline-size: 100%" aria-hidden="true"></span></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><span class="fh-skeleton fh-skeleton--block" data-fh="IND-2.2" style="inline-size: 100%" aria-hidden="true"></span></div></div>
-
-<!-- IND-2.3 · Skeleton › Skeleton, circle -->
-<div class="fh-cluster" style="flex-wrap: nowrap; align-items: center"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><span class="fh-skeleton fh-skeleton--circle" data-fh="IND-2.3" aria-hidden="true"></span></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><span class="fh-skeleton fh-skeleton--circle" data-fh="IND-2.3" aria-hidden="true"></span></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><span class="fh-skeleton fh-skeleton--circle" data-fh="IND-2.3" aria-hidden="true"></span></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><span class="fh-skeleton fh-skeleton--circle" data-fh="IND-2.3" aria-hidden="true"></span></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><span class="fh-skeleton fh-skeleton--circle" data-fh="IND-2.3" aria-hidden="true"></span></div></div>
-
-<!-- IND-3.1 · Progress › Progress -->
-<div class="fh-cluster" style="flex-wrap: nowrap; align-items: center"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><progress class="fh-progress" data-fh="IND-3.1" value="64" max="100">64%</progress></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><progress class="fh-progress" data-fh="IND-3.1" value="64" max="100">64%</progress></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><progress class="fh-progress" data-fh="IND-3.1" value="64" max="100">64%</progress></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><progress class="fh-progress" data-fh="IND-3.1" value="64" max="100">64%</progress></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><progress class="fh-progress" data-fh="IND-3.1" value="64" max="100">64%</progress></div></div>
-
-<!-- IND-3.2 · Progress › Progress, toned -->
-<div class="fh-cluster" style="flex-wrap: nowrap; align-items: center"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><progress class="fh-progress" data-fh="IND-3.2" data-tone="lime" value="64" max="100">64%</progress></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><progress class="fh-progress" data-fh="IND-3.2" data-tone="lime" value="64" max="100">64%</progress></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><progress class="fh-progress" data-fh="IND-3.2" data-tone="lime" value="64" max="100">64%</progress></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><progress class="fh-progress" data-fh="IND-3.2" data-tone="lime" value="64" max="100">64%</progress></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><progress class="fh-progress" data-fh="IND-3.2" data-tone="lime" value="64" max="100">64%</progress></div></div>
-
-<!-- IND-3.3 · Progress › Progress, indeterminate -->
-<div class="fh-cluster" style="flex-wrap: nowrap; align-items: center"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><progress class="fh-progress" data-fh="IND-3.3" data-tone="sky">Loading</progress></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><progress class="fh-progress" data-fh="IND-3.3" data-tone="sky">Loading</progress></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><progress class="fh-progress" data-fh="IND-3.3" data-tone="sky">Loading</progress></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><progress class="fh-progress" data-fh="IND-3.3" data-tone="sky">Loading</progress></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><progress class="fh-progress" data-fh="IND-3.3" data-tone="sky">Loading</progress></div></div>
-
-<!-- IND-4.1 · Meter › Meter, good -->
-<div class="fh-cluster" style="flex-wrap: nowrap; align-items: center"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><meter class="fh-meter" data-fh="IND-4.1" min="0" max="100" low="70" high="90" optimum="10" value="40">40</meter></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><meter class="fh-meter" data-fh="IND-4.1" min="0" max="100" low="70" high="90" optimum="10" value="40">40</meter></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><meter class="fh-meter" data-fh="IND-4.1" min="0" max="100" low="70" high="90" optimum="10" value="40">40</meter></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><meter class="fh-meter" data-fh="IND-4.1" min="0" max="100" low="70" high="90" optimum="10" value="40">40</meter></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><meter class="fh-meter" data-fh="IND-4.1" min="0" max="100" low="70" high="90" optimum="10" value="40">40</meter></div></div>
-
-<!-- IND-4.2 · Meter › Meter, high -->
-<div class="fh-cluster" style="flex-wrap: nowrap; align-items: center"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><meter class="fh-meter" data-fh="IND-4.2" min="0" max="100" low="70" high="90" optimum="10" value="80">80</meter></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><meter class="fh-meter" data-fh="IND-4.2" min="0" max="100" low="70" high="90" optimum="10" value="80">80</meter></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><meter class="fh-meter" data-fh="IND-4.2" min="0" max="100" low="70" high="90" optimum="10" value="80">80</meter></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><meter class="fh-meter" data-fh="IND-4.2" min="0" max="100" low="70" high="90" optimum="10" value="80">80</meter></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><meter class="fh-meter" data-fh="IND-4.2" min="0" max="100" low="70" high="90" optimum="10" value="80">80</meter></div></div>
-
-<!-- IND-4.3 · Meter › Meter, over -->
-<div class="fh-cluster" style="flex-wrap: nowrap; align-items: center"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><meter class="fh-meter" data-fh="IND-4.3" min="0" max="100" low="70" high="90" optimum="10" value="96">96</meter></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><meter class="fh-meter" data-fh="IND-4.3" min="0" max="100" low="70" high="90" optimum="10" value="96">96</meter></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><meter class="fh-meter" data-fh="IND-4.3" min="0" max="100" low="70" high="90" optimum="10" value="96">96</meter></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><meter class="fh-meter" data-fh="IND-4.3" min="0" max="100" low="70" high="90" optimum="10" value="96">96</meter></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><meter class="fh-meter" data-fh="IND-4.3" min="0" max="100" low="70" high="90" optimum="10" value="96">96</meter></div></div>
-
-<!-- IND-5.1 · Ring › Ring -->
-<div class="fh-cluster" style="flex-wrap: nowrap; align-items: center"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><div class="fh-ring" data-fh="IND-5.1" style="--fh-value: 72" role="img" aria-label="72 percent">72</div></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><div class="fh-ring" data-fh="IND-5.1" style="--fh-value: 72" role="img" aria-label="72 percent">72</div></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><div class="fh-ring" data-fh="IND-5.1" style="--fh-value: 72" role="img" aria-label="72 percent">72</div></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><div class="fh-ring" data-fh="IND-5.1" style="--fh-value: 72" role="img" aria-label="72 percent">72</div></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><div class="fh-ring" data-fh="IND-5.1" style="--fh-value: 72" role="img" aria-label="72 percent">72</div></div></div>
-
-<!-- IND-5.2 · Ring › Ring, toned -->
-<div class="fh-cluster" style="flex-wrap: nowrap; align-items: center"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><div class="fh-ring" data-fh="IND-5.2" data-tone="teal" style="--fh-value: 38" role="img" aria-label="38 percent">38</div></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><div class="fh-ring" data-fh="IND-5.2" data-tone="teal" style="--fh-value: 38" role="img" aria-label="38 percent">38</div></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><div class="fh-ring" data-fh="IND-5.2" data-tone="teal" style="--fh-value: 38" role="img" aria-label="38 percent">38</div></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><div class="fh-ring" data-fh="IND-5.2" data-tone="teal" style="--fh-value: 38" role="img" aria-label="38 percent">38</div></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><div class="fh-ring" data-fh="IND-5.2" data-tone="teal" style="--fh-value: 38" role="img" aria-label="38 percent">38</div></div></div>
-```
-
-### FBK · Feedback
-
-Alerts, progress, meters, rings, spinners, skeletons, empty states and tooltips.
-
-```html
-<div class="fh-grid" data-cols="2" style="--fh-grid-min: 18rem; --fh-gap: var(--fh-space-8)">
-  <div class="fh-stack">
-    <div class="fh-alert" data-tone="sky" role="status" data-fh="FBK"><p class="fh-alert__title">Your agent goes live Monday</p><p>We'll text you when Wes answers his first lead.</p></div>
-    <div class="fh-alert" data-tone="live" role="status" data-fh="FBK"><p class="fh-alert__title">Payment received</p><p>Invoice RC-0142 is paid in full.</p></div>
-    <div class="fh-alert" data-tone="amber" role="status" data-fh="FBK"><p class="fh-alert__title">Trial ends in 2 days</p><p>Add a card to keep Maya on shift.</p><div class="fh-alert__actions"><a class="fh-button" href="#c-feedback" data-fh="BTN">Add card</a></div></div>
-    <div class="fh-alert" data-tone="danger" role="alert" data-fh="FBK"><p class="fh-alert__title">Messenger disconnected</p><p>Reconnect your Facebook page to resume replies.</p><button class="fh-close" type="button" aria-label="Dismiss"></button></div>
-  </div>
-  <div class="fh-stack fh-stack--lg">
-    <div class="fh-field" data-fh="FLD-8"><span class="fh-field__label">Scope complete</span><span class="fh-field__value">64%</span><progress class="fh-progress" data-tone="lime" value="64" max="100" data-fh="IND">64%</progress></div>
-    <div class="fh-field" data-fh="FLD-8"><span class="fh-field__label">Uploading</span><span class="fh-field__value">…</span><progress class="fh-progress" data-tone="sky" data-fh="IND"></progress></div>
-    <div class="fh-field" data-fh="FLD-8"><span class="fh-field__label">Message quota</span><span class="fh-field__value">820 / 1,000</span><meter class="fh-meter" min="0" max="1000" low="700" high="900" optimum="200" value="820" data-fh="IND"></meter></div>
-    <div class="fh-cluster" style="--fh-gap: var(--fh-space-7)">
-      <div class="fh-ring" data-tone="teal" style="--fh-value: 72" role="img" aria-label="72 percent" data-fh="MET-4.2">72%</div>
-      <div class="fh-ring" data-tone="fuchsia" style="--fh-value: 38; --fh-ring-size: 3.5rem" role="img" aria-label="38 percent" data-fh="MET-4.2">38</div>
-      <span class="fh-spinner" aria-label="Loading" role="status" data-fh="IND"></span>
-      <button class="fh-button fh-button--icon fh-button--etched" type="button" aria-label="Copy" data-tooltip="Copy link" data-fh="BTN-2.1">⧉</button>
-    </div>
-    <div class="fh-cluster" style="--fh-align: flex-start; --fh-gap: var(--fh-space-5)">
-      <span class="fh-skeleton fh-skeleton--circle" data-fh="IND"></span>
-      <div class="fh-skeleton" style="--fh-lines: 3; flex: 1" data-fh="IND"></div>
-    </div>
-    <span class="fh-skeleton fh-skeleton--block" style="block-size: 6rem; inline-size: 100%" aria-hidden="true" data-fh="IND"></span>
-  </div>
-</div>
-```
-
-### EMP · Empty state & banner
-
-Two banners on one recipe, the etched frost at one outer size: a plain line with a link, and the announcement with a tag, the news in bold and its links as ruled cells down the end, the last filled in the tone. The Notice, for a place with nothing to show yet, has its own demo below.
-
-```html
-<!-- EMP-1.1 · Banner › Banner -->
-<div class="fh-banner" data-tone="accent" data-fh="EMP-1.1"><span>Themes now switch with one attribute.</span><a href="#top">Read the notes</a></div>
-
-<!-- EMP-1.2 · Banner › Announcement banner -->
-<aside class="fh-banner fh-banner--announce" data-tone="accent" aria-label="Announcement" data-fh="EMP-1.2">
-  <span class="fh-banner__tag" data-fh-slot="chips">Announcing</span>
-  <p class="fh-banner__text"><b>Firehorse v1.1</b><span>The flagship design system from Rascode and Company</span></p>
-  <nav class="fh-banner__actions" aria-label="Announcement links"><a href="#top">Read more<i class="fh-icon fh-icon--arrow-right" aria-hidden="true"></i></a><a class="fh-banner__cta" href="#top" data-fh-slot="actions">Become a Pro<i class="fh-icon fh-icon--arrow-up-right" aria-hidden="true"></i></a></nav>
-</aside>
-
-<!-- EMP-2.1 · Notice › Empty -->
-<div class="fh-cluster" style="flex-wrap: nowrap; align-items: flex-start"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-notice fh-notice--hatched" data-fh="EMP-2.1"><span class="fh-cube fh-cube--icon fh-cube--outline" data-tone="violet" data-fh="CUB" data-fh-slot="icon"><i class="fh-icon fh-icon--mailbox" aria-hidden="true"></i></span><h4 class="fh-notice__title" data-fh-slot="title">No leads yet</h4><p class="fh-notice__text" data-fh-slot="note">When your agent answers its first inquiry, it shows up here with the transcript and the next step.</p><a class="fh-button fh-button--etched" href="#c-notice" data-fh="BTN" data-fh-slot="actions">Send a test lead</a></div></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-notice fh-notice--hatched" data-fh="EMP-2.1"><span class="fh-cube fh-cube--icon fh-cube--outline" data-tone="violet" data-fh="CUB" data-fh-slot="icon"><i class="fh-icon fh-icon--mailbox" aria-hidden="true"></i></span><h4 class="fh-notice__title" data-fh-slot="title">No leads yet</h4><p class="fh-notice__text" data-fh-slot="note">When your agent answers its first inquiry, it shows up here with the transcript and the next step.</p><a class="fh-button fh-button--etched" href="#c-notice" data-fh="BTN" data-fh-slot="actions">Send a test lead</a></div></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-notice fh-notice--hatched" data-fh="EMP-2.1"><span class="fh-cube fh-cube--icon fh-cube--outline" data-tone="violet" data-fh="CUB" data-fh-slot="icon"><i class="fh-icon fh-icon--mailbox" aria-hidden="true"></i></span><h4 class="fh-notice__title" data-fh-slot="title">No leads yet</h4><p class="fh-notice__text" data-fh-slot="note">When your agent answers its first inquiry, it shows up here with the transcript and the next step.</p><a class="fh-button fh-button--etched" href="#c-notice" data-fh="BTN" data-fh-slot="actions">Send a test lead</a></div></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-notice fh-notice--hatched" data-fh="EMP-2.1"><span class="fh-cube fh-cube--icon fh-cube--outline" data-tone="violet" data-fh="CUB" data-fh-slot="icon"><i class="fh-icon fh-icon--mailbox" aria-hidden="true"></i></span><h4 class="fh-notice__title" data-fh-slot="title">No leads yet</h4><p class="fh-notice__text" data-fh-slot="note">When your agent answers its first inquiry, it shows up here with the transcript and the next step.</p><a class="fh-button fh-button--etched" href="#c-notice" data-fh="BTN" data-fh-slot="actions">Send a test lead</a></div></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-notice fh-notice--hatched" data-fh="EMP-2.1"><span class="fh-cube fh-cube--icon fh-cube--outline" data-tone="violet" data-fh="CUB" data-fh-slot="icon"><i class="fh-icon fh-icon--mailbox" aria-hidden="true"></i></span><h4 class="fh-notice__title" data-fh-slot="title">No leads yet</h4><p class="fh-notice__text" data-fh-slot="note">When your agent answers its first inquiry, it shows up here with the transcript and the next step.</p><a class="fh-button fh-button--etched" href="#c-notice" data-fh="BTN" data-fh-slot="actions">Send a test lead</a></div></div></div>
-
-<!-- EMP-2.2 · Notice › Error -->
-<div class="fh-cluster" style="flex-wrap: nowrap; align-items: flex-start"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-notice fh-notice--hatched" role="alert" data-fh="EMP-2.2"><span class="fh-cube fh-cube--icon fh-cube--outline" data-tone="danger" data-fh="CUB" data-fh-slot="icon"><i class="fh-icon fh-icon--triangle-alert" aria-hidden="true"></i></span><h4 class="fh-notice__title" data-fh-slot="title">The leads did not load</h4><p class="fh-notice__text" data-fh-slot="note">The connection dropped before the list arrived. Nothing was lost.</p><button class="fh-button fh-button--etched" type="button" data-fh="BTN" data-fh-slot="actions">Try again</button></div></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-notice fh-notice--hatched" role="alert" data-fh="EMP-2.2"><span class="fh-cube fh-cube--icon fh-cube--outline" data-tone="danger" data-fh="CUB" data-fh-slot="icon"><i class="fh-icon fh-icon--triangle-alert" aria-hidden="true"></i></span><h4 class="fh-notice__title" data-fh-slot="title">The leads did not load</h4><p class="fh-notice__text" data-fh-slot="note">The connection dropped before the list arrived. Nothing was lost.</p><button class="fh-button fh-button--etched" type="button" data-fh="BTN" data-fh-slot="actions">Try again</button></div></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-notice fh-notice--hatched" role="alert" data-fh="EMP-2.2"><span class="fh-cube fh-cube--icon fh-cube--outline" data-tone="danger" data-fh="CUB" data-fh-slot="icon"><i class="fh-icon fh-icon--triangle-alert" aria-hidden="true"></i></span><h4 class="fh-notice__title" data-fh-slot="title">The leads did not load</h4><p class="fh-notice__text" data-fh-slot="note">The connection dropped before the list arrived. Nothing was lost.</p><button class="fh-button fh-button--etched" type="button" data-fh="BTN" data-fh-slot="actions">Try again</button></div></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-notice fh-notice--hatched" role="alert" data-fh="EMP-2.2"><span class="fh-cube fh-cube--icon fh-cube--outline" data-tone="danger" data-fh="CUB" data-fh-slot="icon"><i class="fh-icon fh-icon--triangle-alert" aria-hidden="true"></i></span><h4 class="fh-notice__title" data-fh-slot="title">The leads did not load</h4><p class="fh-notice__text" data-fh-slot="note">The connection dropped before the list arrived. Nothing was lost.</p><button class="fh-button fh-button--etched" type="button" data-fh="BTN" data-fh-slot="actions">Try again</button></div></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-notice fh-notice--hatched" role="alert" data-fh="EMP-2.2"><span class="fh-cube fh-cube--icon fh-cube--outline" data-tone="danger" data-fh="CUB" data-fh-slot="icon"><i class="fh-icon fh-icon--triangle-alert" aria-hidden="true"></i></span><h4 class="fh-notice__title" data-fh-slot="title">The leads did not load</h4><p class="fh-notice__text" data-fh-slot="note">The connection dropped before the list arrived. Nothing was lost.</p><button class="fh-button fh-button--etched" type="button" data-fh="BTN" data-fh-slot="actions">Try again</button></div></div></div>
-
-<!-- EMP-2.3 · Notice › Quiet -->
-<div class="fh-cluster" style="flex-wrap: nowrap; align-items: flex-start"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><p class="fh-notice fh-notice--quiet" data-fh="EMP-2.3"><i class="fh-icon fh-icon--mailbox" aria-hidden="true" data-fh-slot="icon"></i><span class="fh-notice__text" data-fh-slot="note">No replies on this thread yet.</span></p></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><p class="fh-notice fh-notice--quiet" data-fh="EMP-2.3"><i class="fh-icon fh-icon--mailbox" aria-hidden="true" data-fh-slot="icon"></i><span class="fh-notice__text" data-fh-slot="note">No replies on this thread yet.</span></p></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><p class="fh-notice fh-notice--quiet" data-fh="EMP-2.3"><i class="fh-icon fh-icon--mailbox" aria-hidden="true" data-fh-slot="icon"></i><span class="fh-notice__text" data-fh-slot="note">No replies on this thread yet.</span></p></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><p class="fh-notice fh-notice--quiet" data-fh="EMP-2.3"><i class="fh-icon fh-icon--mailbox" aria-hidden="true" data-fh-slot="icon"></i><span class="fh-notice__text" data-fh-slot="note">No replies on this thread yet.</span></p></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><p class="fh-notice fh-notice--quiet" data-fh="EMP-2.3"><i class="fh-icon fh-icon--mailbox" aria-hidden="true" data-fh-slot="icon"></i><span class="fh-notice__text" data-fh-slot="note">No replies on this thread yet.</span></p></div></div>
-
-<!-- EMP-2.4 · Notice › Loading -->
-<div class="fh-cluster" style="flex-wrap: nowrap; align-items: flex-start"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-notice" role="status" data-fh="EMP-2.4"><span class="fh-spinner" data-fh="IND" data-fh-slot="icon"></span><h4 class="fh-notice__title" data-fh-slot="title">Loading records</h4><p class="fh-notice__text" data-fh-slot="note">This takes a moment on a first visit.</p></div></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-notice" role="status" data-fh="EMP-2.4"><span class="fh-spinner" data-fh="IND" data-fh-slot="icon"></span><h4 class="fh-notice__title" data-fh-slot="title">Loading records</h4><p class="fh-notice__text" data-fh-slot="note">This takes a moment on a first visit.</p></div></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-notice" role="status" data-fh="EMP-2.4"><span class="fh-spinner" data-fh="IND" data-fh-slot="icon"></span><h4 class="fh-notice__title" data-fh-slot="title">Loading records</h4><p class="fh-notice__text" data-fh-slot="note">This takes a moment on a first visit.</p></div></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-notice" role="status" data-fh="EMP-2.4"><span class="fh-spinner" data-fh="IND" data-fh-slot="icon"></span><h4 class="fh-notice__title" data-fh-slot="title">Loading records</h4><p class="fh-notice__text" data-fh-slot="note">This takes a moment on a first visit.</p></div></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-notice" role="status" data-fh="EMP-2.4"><span class="fh-spinner" data-fh="IND" data-fh-slot="icon"></span><h4 class="fh-notice__title" data-fh-slot="title">Loading records</h4><p class="fh-notice__text" data-fh-slot="note">This takes a moment on a first visit.</p></div></div></div>
-```
-
-### AVT · Avatars
-
-Five sizes, XS to XL, on the avatar rail: shapes, presence, lines, generated faces, groups and kinds (shape by what the avatar stands for).
-
-```html
-<!-- AVT-1.1 · Shapes › Rounded -->
-<figure><span class="fh-avatar" data-face data-fh="AVT-1.1"><img src="img/avatars/ava.webp" alt="Ava"></span><figcaption>Rounded</figcaption></figure>
-
-<!-- AVT-1.2 · Shapes › Circle -->
-<figure><span class="fh-avatar fh-avatar--circle" data-face data-fh="AVT-1.2"><img src="img/avatars/mateo.webp" alt="Mateo"></span><figcaption>Circle</figcaption></figure>
-
-<!-- AVT-1.3 · Shapes › Oval -->
-<figure><span class="fh-avatar fh-avatar--oval" data-face data-fh="AVT-1.3"><img src="img/avatars/eleanor.webp" alt="Eleanor"></span><figcaption>Oval</figcaption></figure>
-
-<!-- AVT-1.4 · Shapes › Squircle -->
-<figure><span class="fh-avatar fh-avatar--squircle" data-face data-fh="AVT-1.4"><img src="img/avatars/ray.webp" alt="Ray"></span><figcaption>Squircle</figcaption></figure>
-
-<!-- AVT-1.5 · Shapes › Square -->
-<figure><span class="fh-avatar fh-avatar--square" data-face data-fh="AVT-1.5"><img src="img/avatars/isla.webp" alt="Isla"></span><figcaption>Square</figcaption></figure>
-
-<!-- AVT-2.1 · Presence › Online -->
-<figure><span class="fh-avatar" data-status="online" data-face data-fh="AVT-2.1"><img src="img/avatars/maya.webp" alt="Maya"></span><figcaption>Online</figcaption></figure>
-
-<!-- AVT-2.2 · Presence › Away -->
-<figure><span class="fh-avatar" data-status="away" data-face data-fh="AVT-2.2"><img src="img/avatars/cole.webp" alt="Cole"></span><figcaption>Away</figcaption></figure>
-
-<!-- AVT-2.3 · Presence › Busy -->
-<figure><span class="fh-avatar" data-status="busy" data-face data-fh="AVT-2.3"><img src="img/avatars/ruth.webp" alt="Ruth"></span><figcaption>Busy</figcaption></figure>
-
-<!-- AVT-2.4 · Presence › Offline -->
-<figure><span class="fh-avatar" data-status="offline" data-face data-fh="AVT-2.4"><img src="img/avatars/reginald.webp" alt="Reginald"></span><figcaption>Offline</figcaption></figure>
-
-<!-- AVT-2.5 · Presence › No status -->
-<figure><span class="fh-avatar" data-face data-fh="AVT-2.5"><img src="img/avatars/sam.webp" alt="Sam"></span><figcaption>No status</figcaption></figure>
-
-<!-- AVT-3.1 · Lines › Etched -->
-<figure><span class="fh-avatar" data-face data-fh="AVT-3.1"><img src="img/avatars/isla.webp" alt="Isla"></span><figcaption>Etched</figcaption></figure>
-
-<!-- AVT-3.2 · Lines › Solid -->
-<figure><span class="fh-avatar fh-avatar--solid" data-face data-fh="AVT-3.2"><img src="img/avatars/mateo.webp" alt="Mateo"></span><figcaption>Solid</figcaption></figure>
-
-<!-- AVT-3.3 · Lines › No line -->
-<figure><span class="fh-avatar fh-avatar--plain" data-face data-fh="AVT-3.3"><img src="img/avatars/ava.webp" alt="Ava"></span><figcaption>No line</figcaption></figure>
-
-<!-- AVT-4.1 · Generated › Sky -->
-<figure><span class="fh-avatar fh-avatar--generated" data-tone="sky" role="img" aria-label="Sky initials" data-fh="AVT-4.1">AL</span><figcaption>Sky</figcaption></figure>
-
-<!-- AVT-4.2 · Generated › Teal -->
-<figure><span class="fh-avatar fh-avatar--generated" data-tone="teal" role="img" aria-label="Teal initials" data-fh="AVT-4.2">GH</span><figcaption>Teal</figcaption></figure>
-
-<!-- AVT-4.3 · Generated › Lime -->
-<figure><span class="fh-avatar fh-avatar--generated" data-tone="lime" role="img" aria-label="Lime initials" data-fh="AVT-4.3">AT</span><figcaption>Lime</figcaption></figure>
-
-<!-- AVT-4.4 · Generated › Amber -->
-<figure><span class="fh-avatar fh-avatar--generated" data-tone="amber" role="img" aria-label="Amber initials" data-fh="AVT-4.4">KJ</span><figcaption>Amber</figcaption></figure>
-
-<!-- AVT-4.5 · Generated › Orange -->
-<figure><span class="fh-avatar fh-avatar--generated" data-tone="orange" role="img" aria-label="Orange initials" data-fh="AVT-4.5">DR</span><figcaption>Orange</figcaption></figure>
-
-<!-- AVT-4.6 · Generated › Rose -->
-<figure><span class="fh-avatar fh-avatar--generated" data-tone="rose" role="img" aria-label="Rose initials" data-fh="AVT-4.6">MH</span><figcaption>Rose</figcaption></figure>
-
-<!-- AVT-4.7 · Generated › Fuchsia -->
-<figure><span class="fh-avatar fh-avatar--generated" data-tone="fuchsia" role="img" aria-label="Fuchsia initials" data-fh="AVT-4.7">LT</span><figcaption>Fuchsia</figcaption></figure>
-
-<!-- AVT-4.8 · Generated › Violet -->
-<figure><span class="fh-avatar fh-avatar--generated" data-tone="violet" role="img" aria-label="Violet initials" data-fh="AVT-4.8">RP</span><figcaption>Violet</figcaption></figure>
-
-<!-- AVT-5.1 · Groups › Stack -->
-<figure><div class="fh-avatars" role="group" aria-label="Team: Ava, Cole and Maya" data-fh="AVT-5.1"><span class="fh-avatar" data-face><img src="img/avatars/ava.webp" alt="Ava"></span><span class="fh-avatar" data-face><img src="img/avatars/cole.webp" alt="Cole"></span><span class="fh-avatar" data-face><img src="img/avatars/maya.webp" alt="Maya"></span></div><figcaption>Stack</figcaption></figure>
-
-<!-- AVT-5.2 · Groups › Stack with count -->
-<figure><div class="fh-avatars" role="group" aria-label="Team: Ava, Cole, Maya and 7 more" data-fh="AVT-5.2"><span class="fh-avatar" data-face><img src="img/avatars/ava.webp" alt="Ava"></span><span class="fh-avatar" data-face><img src="img/avatars/cole.webp" alt="Cole"></span><span class="fh-avatar" data-face><img src="img/avatars/maya.webp" alt="Maya"></span><span class="fh-avatar fh-avatars__more" aria-hidden="true">+7</span></div><figcaption>Stack with count</figcaption></figure>
-
-<!-- AVT-5.3 · Groups › Spread -->
-<figure><div class="fh-avatars fh-avatars--spread" role="group" aria-label="On shift: Isla, Mateo and Eleanor" tabindex="0" data-fh="AVT-5.3"><span class="fh-avatar" data-kind="person" data-face><img src="img/avatars/isla.webp" alt="Isla"></span><span class="fh-avatar" data-kind="person" data-face><img src="img/avatars/mateo.webp" alt="Mateo"></span><span class="fh-avatar" data-kind="person" data-face><img src="img/avatars/eleanor.webp" alt="Eleanor"></span></div><figcaption>Spread</figcaption></figure>
-
-<!-- AVT-5.4 · Groups › Grid -->
-<figure><div class="fh-avatars fh-avatars--grid" role="group" aria-label="Clients" data-fh="AVT-5.4"><span class="fh-avatar" data-face><img src="img/avatars/ruth.webp" alt="Ruth"></span><span class="fh-avatar fh-avatar--generated" data-tone="teal">NW</span><span class="fh-avatar" data-face><img src="img/avatars/ray.webp" alt="Ray"></span><span class="fh-avatar fh-avatar--generated" data-tone="amber">HC</span><span class="fh-avatar" data-face><img src="img/avatars/maya.webp" alt="Maya"></span><span class="fh-avatar fh-avatar--generated" data-tone="violet">TJ</span></div><figcaption>Grid</figcaption></figure>
-
-<!-- AVT-5.5 · Groups › Row -->
-<figure><div class="fh-avatars fh-avatars--row" role="group" aria-label="Reviewers: Cole, Isla and Ava" data-fh="AVT-5.5"><span class="fh-avatar" data-face><img src="img/avatars/cole.webp" alt="Cole"></span><span class="fh-avatar" data-face><img src="img/avatars/isla.webp" alt="Isla"></span><span class="fh-avatar" data-face><img src="img/avatars/ava.webp" alt="Ava"></span></div><figcaption>Row</figcaption></figure>
-
-<!-- AVT-5.6 · Groups › Person -->
-<figure><a class="fh-person" href="#avatars" data-tone="sky" data-fh="AVT-5.6"><span class="fh-avatar" data-status="online" data-face><img src="img/avatars/reginald.webp" alt></span><span class="fh-person__text"><b>Reginald</b><small>Head of agent services</small></span></a><figcaption>Person</figcaption></figure>
-
-<!-- AVT-6.1 · Kinds › Person, photo -->
-<figure><span class="fh-avatar" data-kind="person" data-face data-fh="AVT-6.1"><img src="img/avatars/ava.webp" alt="Ava Mendes"></span><figcaption>Person, photo</figcaption></figure>
-
-<!-- AVT-6.2 · Kinds › Person, initials -->
-<figure><span class="fh-avatar" data-kind="person" role="img" aria-label="Ava Mendes" data-fh="AVT-6.2">AM</span><figcaption>Person, initials</figcaption></figure>
-
-<!-- AVT-6.3 · Kinds › Organisation -->
-<figure><span class="fh-avatar" data-kind="org" data-tone="sky" role="img" aria-label="Northwind Systems" data-fh="AVT-6.3">NS</span><figcaption>Organisation</figcaption></figure>
-
-<!-- AVT-6.4 · Kinds › Agent -->
-<figure><span class="fh-avatar" data-kind="agent" data-tone="violet" role="img" aria-label="Support agent" data-fh="AVT-6.4">SA</span><figcaption>Agent</figcaption></figure>
-
-<!-- AVT-6.5 · Kinds › Record -->
-<figure><span class="fh-avatar" data-kind="record" data-tone="amber" role="img" aria-label="Glacier lodge" data-fh="AVT-6.5">GL</span><figcaption>Record</figcaption></figure>
-
-<!-- AVT-6.6 · Kinds › Add slot -->
-<figure><button class="fh-avatar fh-avatar--add" type="button" aria-label="Add a person" data-fh="AVT-6.6"><i class="fh-icon fh-icon--plus" aria-hidden="true"></i></button><figcaption>Add slot</figcaption></figure>
-```
-
 ### AUT · Sign in & sign up
 
 Four layouts, all container-sized. Split puts the art beside the form and moves it on top in narrow slots; Card floats the form over full-bleed art; Glass frosts the form over the art; Plain is the form alone.
@@ -3865,6 +2229,1493 @@ Every check in `relay:verify -- --tier screen` passed:
     <div class="fh-keyfield__value"><output class="fh-keyfield__mask" aria-labelledby="kf-6">Not set</output></div>
   </div>
 </section>
+```
+
+### BTN · Button
+
+One button on the size scale's control rail. Four styles: Solid (the default, the text colour as the fill), `--soft` (the one gray), `--etched` (a frost inside the dashed etch) and `--ghost`. Three shapes: the flat 3px rect, `--pill` and `--icon` (with `--pill`, a disc). `data-tone` colours any style, held legible on light and dark. Size is `data-fh-size` on the button or any ancestor, XS to XL; there are no size classes. Busy, disabled and pressed are states. A `fh-button__menu` glyph makes it the menu button: three bars that cross while open.
+
+```html
+<!-- BTN-1.1 · Solid › Solid -->
+<a class="fh-button" href="#c-button" data-fh="BTN-1.1"><span class="fh-roll">Discuss a project</span></a>
+
+<!-- BTN-1.2 · Solid › Solid, toned -->
+<a class="fh-button" href="#c-button" data-tone="sky" data-fh="BTN-1.2">Start a trial</a>
+
+<!-- BTN-1.3 · Solid › Large -->
+<a class="fh-button" data-fh-size="lg" href="#c-button" data-fh="BTN-1.3">Discuss a project</a>
+
+<!-- BTN-1.4 · Solid › Large, toned -->
+<a class="fh-button" data-fh-size="lg" href="#c-button" data-tone="sky" data-fh="BTN-1.4">Start a trial</a>
+
+<!-- BTN-1.5 · Solid › Small -->
+<button class="fh-button" data-fh-size="sm" type="button" data-fh="BTN-1.5">Log</button>
+
+<!-- BTN-1.6 · Solid › Accent -->
+<button class="fh-button" data-tone="accent" type="button" data-fh="BTN-1.6">Book the call</button>
+
+<!-- BTN-1.7 · Solid › Extra large -->
+<a class="fh-button" data-fh-size="xl" href="#c-button" data-fh="BTN-1.7">Get Firehorse</a>
+
+<!-- BTN-2.1 · Quiet › Etched -->
+<button class="fh-button fh-button--etched" type="button" data-fh="BTN-2.1">Cancel</button>
+
+<!-- BTN-2.2 · Quiet › Ghost -->
+<button class="fh-button fh-button--ghost" type="button" data-fh="BTN-2.2">Skip</button>
+
+<!-- BTN-2.3 · Quiet › Soft -->
+<button class="fh-button fh-button--soft" type="button" data-fh="BTN-2.3">Save draft</button>
+
+<!-- BTN-2.4 · Quiet › Soft, toned -->
+<button class="fh-button fh-button--soft" type="button" data-tone="lime" data-fh="BTN-2.4">Approve</button>
+
+<!-- BTN-2.5 · Quiet › Etched, toned -->
+<button class="fh-button fh-button--etched" type="button" data-tone="violet" data-fh="BTN-2.5">Preview</button>
+
+<!-- BTN-2.6 · Quiet › Ghost, toned -->
+<button class="fh-button fh-button--ghost" type="button" data-tone="danger" data-fh="BTN-2.6">Delete</button>
+
+<!-- BTN-3.1 · States › Busy -->
+<button class="fh-button" type="button" aria-busy="true" data-fh="BTN-3.1">Saving</button>
+
+<!-- BTN-3.2 · States › Disabled -->
+<button class="fh-button" type="button" disabled data-fh="BTN-3.2">Disabled</button>
+
+<!-- BTN-3.3 · States › Pressed -->
+<button class="fh-button fh-button--soft" type="button" aria-pressed="true" data-fh="BTN-3.3">Following</button>
+
+<!-- BTN-4.1 · Icon › Disc -->
+<button class="fh-button fh-button--icon fh-button--pill" type="button" aria-label="Typeface" data-fh="BTN-4.1"><i class="fh-icon fh-icon--type" aria-hidden="true"></i></button>
+
+<!-- BTN-4.2 · Icon › Disc, tone -->
+<button class="fh-button fh-button--icon fh-button--pill" type="button" data-tone="accent" aria-label="Theme colour" data-fh="BTN-4.2"><i class="fh-icon fh-icon--palette" aria-hidden="true"></i></button>
+
+<!-- BTN-4.3 · Icon › Icon, ghost -->
+<button class="fh-button fh-button--ghost fh-button--icon" type="button" aria-label="Copy link" data-fh="BTN-4.3"><i class="fh-icon fh-icon--copy" aria-hidden="true"></i></button>
+
+<!-- BTN-4.4 · Icon › Icon, etched -->
+<button class="fh-button fh-button--etched fh-button--icon" type="button" aria-label="Search" data-fh="BTN-4.4"><i class="fh-icon fh-icon--search" aria-hidden="true"></i></button>
+
+<!-- BTN-5.1 · Pill › Etched pill -->
+<button class="fh-button fh-button--etched fh-button--pill" type="button" data-fh="BTN-5.1">Send to an agent</button>
+
+<!-- BTN-5.2 · Pill › Solid pill -->
+<a class="fh-button fh-button--pill" href="#c-button" data-fh="BTN-5.2">Get Firehorse</a>
+
+<!-- BTN-6.1 · Menu › Menu -->
+<button class="fh-button fh-button--ghost fh-button--icon" type="button" aria-label="Menu" aria-expanded="false" data-toggle data-fh="BTN-6.1"><span class="fh-button__menu" aria-hidden="true"></span></button>
+
+<!-- BTN-6.2 · Menu › Menu with label -->
+<button class="fh-button fh-button--etched fh-button--pill" type="button" aria-expanded="false" data-toggle data-fh="BTN-6.2"><span class="fh-button__menu" aria-hidden="true"></span><span class="fh-button__label" data-closed="Menu" data-open="Close"></span></button>
+
+<!-- BTN-6.3 · Menu › Back arrow -->
+<button class="fh-button fh-button--etched fh-button--icon fh-button--pill" type="button" aria-label="Menu" aria-expanded="false" data-fh-morph="arrow" data-toggle data-fh="BTN-6.3"><span class="fh-button__menu" aria-hidden="true"></span></button>
+
+<!-- BTN-6.4 · Menu › Etched menu -->
+<button class="fh-button fh-button--etched fh-button--icon fh-button--pill" type="button" aria-label="Menu" aria-expanded="false" data-toggle data-fh="BTN-6.4"><span class="fh-button__menu" aria-hidden="true"></span></button>
+
+<!-- BTN-6.5 · Menu › Soft menu -->
+<button class="fh-button fh-button--soft fh-button--icon" type="button" aria-label="Menu" aria-expanded="false" data-toggle data-fh="BTN-6.5"><span class="fh-button__menu" aria-hidden="true"></span></button>
+```
+
+### ACT · Action & link
+
+Section CTAs and card actions: mono caps with a dashed underline and an arrow, at the caption size or one step larger (`--lg`), each in the ink or a tone (`data-tone`). Text links for running copy. A scroll cue is a line of heavy mono caps that ends in a down arrow, for under a hero; underline a phrase in it with `fh-action__phrase`.
+
+```html
+<!-- ACT-1.1 · Action › Action -->
+<div class="fh-cluster"><span data-fh-size="xs"><a class="fh-action" data-fh="ACT-1.1" href="#c-action">View all</a></span><span data-fh-size="sm"><a class="fh-action" data-fh="ACT-1.1" href="#c-action">View all</a></span><span data-fh-size="md"><a class="fh-action" data-fh="ACT-1.1" href="#c-action">View all</a></span><span data-fh-size="lg"><a class="fh-action" data-fh="ACT-1.1" href="#c-action">View all</a></span><span data-fh-size="xl"><a class="fh-action" data-fh="ACT-1.1" href="#c-action">View all</a></span></div>
+
+<!-- ACT-1.2 · Action › Toned -->
+<div class="fh-cluster"><span data-fh-size="xs"><a class="fh-action" data-fh="ACT-1.2" data-tone="teal" href="#c-action">View all</a></span><span data-fh-size="sm"><a class="fh-action" data-fh="ACT-1.2" data-tone="teal" href="#c-action">View all</a></span><span data-fh-size="md"><a class="fh-action" data-fh="ACT-1.2" data-tone="teal" href="#c-action">View all</a></span><span data-fh-size="lg"><a class="fh-action" data-fh="ACT-1.2" data-tone="teal" href="#c-action">View all</a></span><span data-fh-size="xl"><a class="fh-action" data-fh="ACT-1.2" data-tone="teal" href="#c-action">View all</a></span></div>
+
+<!-- ACT-2.1 · Link › Text link -->
+<div class="fh-cluster"><span data-fh-size="xs"><p class="fh-body-sm">Read the <a class="fh-link" data-fh="ACT-2.1" href="#c-action">size scale plan</a>.</p></span><span data-fh-size="sm"><p class="fh-body-sm">Read the <a class="fh-link" data-fh="ACT-2.1" href="#c-action">size scale plan</a>.</p></span><span data-fh-size="md"><p class="fh-body-sm">Read the <a class="fh-link" data-fh="ACT-2.1" href="#c-action">size scale plan</a>.</p></span><span data-fh-size="lg"><p class="fh-body-sm">Read the <a class="fh-link" data-fh="ACT-2.1" href="#c-action">size scale plan</a>.</p></span><span data-fh-size="xl"><p class="fh-body-sm">Read the <a class="fh-link" data-fh="ACT-2.1" href="#c-action">size scale plan</a>.</p></span></div>
+
+<!-- ACT-2.2 · Link › Quiet link -->
+<div class="fh-cluster"><span data-fh-size="xs"><p class="fh-body-sm">Read the <a class="fh-link fh-link--quiet" data-fh="ACT-2.2" href="#c-action">size scale plan</a>.</p></span><span data-fh-size="sm"><p class="fh-body-sm">Read the <a class="fh-link fh-link--quiet" data-fh="ACT-2.2" href="#c-action">size scale plan</a>.</p></span><span data-fh-size="md"><p class="fh-body-sm">Read the <a class="fh-link fh-link--quiet" data-fh="ACT-2.2" href="#c-action">size scale plan</a>.</p></span><span data-fh-size="lg"><p class="fh-body-sm">Read the <a class="fh-link fh-link--quiet" data-fh="ACT-2.2" href="#c-action">size scale plan</a>.</p></span><span data-fh-size="xl"><p class="fh-body-sm">Read the <a class="fh-link fh-link--quiet" data-fh="ACT-2.2" href="#c-action">size scale plan</a>.</p></span></div>
+
+<!-- ACT-3.1 · Cue › Scroll cue -->
+<div class="fh-cluster"><span data-fh-size="xs"><p class="fh-action fh-action--cue" data-fh="ACT-3.1">Built for <u class="fh-action__phrase">modern workflows</u></p></span><span data-fh-size="sm"><p class="fh-action fh-action--cue" data-fh="ACT-3.1">Built for <u class="fh-action__phrase">modern workflows</u></p></span><span data-fh-size="md"><p class="fh-action fh-action--cue" data-fh="ACT-3.1">Built for <u class="fh-action__phrase">modern workflows</u></p></span><span data-fh-size="lg"><p class="fh-action fh-action--cue" data-fh="ACT-3.1">Built for <u class="fh-action__phrase">modern workflows</u></p></span><span data-fh-size="xl"><p class="fh-action fh-action--cue" data-fh="ACT-3.1">Built for <u class="fh-action__phrase">modern workflows</u></p></span></div>
+
+<!-- ACT-3.2 · Cue › Scroll cue, toned -->
+<div class="fh-cluster"><span data-fh-size="xs"><p class="fh-action fh-action--cue" data-fh="ACT-3.2" data-tone="teal">Built for <u class="fh-action__phrase">modern workflows</u></p></span><span data-fh-size="sm"><p class="fh-action fh-action--cue" data-fh="ACT-3.2" data-tone="teal">Built for <u class="fh-action__phrase">modern workflows</u></p></span><span data-fh-size="md"><p class="fh-action fh-action--cue" data-fh="ACT-3.2" data-tone="teal">Built for <u class="fh-action__phrase">modern workflows</u></p></span><span data-fh-size="lg"><p class="fh-action fh-action--cue" data-fh="ACT-3.2" data-tone="teal">Built for <u class="fh-action__phrase">modern workflows</u></p></span><span data-fh-size="xl"><p class="fh-action fh-action--cue" data-fh="ACT-3.2" data-tone="teal">Built for <u class="fh-action__phrase">modern workflows</u></p></span></div>
+```
+
+### MRK · Markers
+
+The breadcrumb. Dots, counts, labels and keyboard keys are the Badge.
+
+```html
+<!-- MRK-1.1 · Markers › Breadcrumb -->
+<nav class="fh-breadcrumb" aria-label="Breadcrumb" data-tone="teal" data-fh="MRK-1.1">
+  <a class="fh-breadcrumb__back" href="#c-markers" aria-label="Back"><span class="fh-badge fh-badge--dot fh-badge--live"></span></a>
+  <ol>
+    <li><a href="#c-markers">Services</a></li>
+    <li><a href="#c-markers">Data</a></li>
+    <li><span aria-current="page">Schema design</span></li>
+  </ol>
+</nav>
+```
+
+### BDG · Badge
+
+One part, four variants. A label holds a short metadata word, a count a number, a dot a tone and a key one keyboard key. `fh-badge--fill` fills any of them one step, and `data-tone` sets the tone. The status of a record is an `fh-chip` with `data-status`, never a badge. Each row runs extra small to extra large.
+
+```html
+<!-- BDG-1.1 · Label › Label -->
+<div class="fh-cluster"><span data-fh-size="xs"><span class="fh-badge fh-badge--label">Required</span></span><span data-fh-size="sm"><span class="fh-badge fh-badge--label">Required</span></span><span data-fh-size="md"><span class="fh-badge fh-badge--label">Required</span></span><span data-fh-size="lg"><span class="fh-badge fh-badge--label">Required</span></span><span data-fh-size="xl"><span class="fh-badge fh-badge--label">Required</span></span></div>
+
+<!-- BDG-1.2 · Label › Label, toned -->
+<div class="fh-cluster"><span data-fh-size="xs"><span class="fh-badge fh-badge--label" data-tone="lime">Live</span></span><span data-fh-size="sm"><span class="fh-badge fh-badge--label" data-tone="lime">Live</span></span><span data-fh-size="md"><span class="fh-badge fh-badge--label" data-tone="lime">Live</span></span><span data-fh-size="lg"><span class="fh-badge fh-badge--label" data-tone="lime">Live</span></span><span data-fh-size="xl"><span class="fh-badge fh-badge--label" data-tone="lime">Live</span></span></div>
+
+<!-- BDG-1.3 · Label › Label, filled -->
+<div class="fh-cluster"><span data-fh-size="xs"><span class="fh-badge fh-badge--label fh-badge--fill">Beta</span></span><span data-fh-size="sm"><span class="fh-badge fh-badge--label fh-badge--fill">Beta</span></span><span data-fh-size="md"><span class="fh-badge fh-badge--label fh-badge--fill">Beta</span></span><span data-fh-size="lg"><span class="fh-badge fh-badge--label fh-badge--fill">Beta</span></span><span data-fh-size="xl"><span class="fh-badge fh-badge--label fh-badge--fill">Beta</span></span></div>
+
+<!-- BDG-1.4 · Label › Label, filled, toned -->
+<div class="fh-cluster"><span data-fh-size="xs"><span class="fh-badge fh-badge--label fh-badge--fill" data-tone="amber">Beta</span></span><span data-fh-size="sm"><span class="fh-badge fh-badge--label fh-badge--fill" data-tone="amber">Beta</span></span><span data-fh-size="md"><span class="fh-badge fh-badge--label fh-badge--fill" data-tone="amber">Beta</span></span><span data-fh-size="lg"><span class="fh-badge fh-badge--label fh-badge--fill" data-tone="amber">Beta</span></span><span data-fh-size="xl"><span class="fh-badge fh-badge--label fh-badge--fill" data-tone="amber">Beta</span></span></div>
+
+<!-- BDG-2.1 · Count › Count -->
+<div class="fh-cluster"><span data-fh-size="xs"><span class="fh-badge fh-badge--count">14</span></span><span data-fh-size="sm"><span class="fh-badge fh-badge--count">14</span></span><span data-fh-size="md"><span class="fh-badge fh-badge--count">14</span></span><span data-fh-size="lg"><span class="fh-badge fh-badge--count">14</span></span><span data-fh-size="xl"><span class="fh-badge fh-badge--count">14</span></span></div>
+
+<!-- BDG-2.2 · Count › Count, toned -->
+<div class="fh-cluster"><span data-fh-size="xs"><span class="fh-badge fh-badge--count" data-tone="sky">3 new</span></span><span data-fh-size="sm"><span class="fh-badge fh-badge--count" data-tone="sky">3 new</span></span><span data-fh-size="md"><span class="fh-badge fh-badge--count" data-tone="sky">3 new</span></span><span data-fh-size="lg"><span class="fh-badge fh-badge--count" data-tone="sky">3 new</span></span><span data-fh-size="xl"><span class="fh-badge fh-badge--count" data-tone="sky">3 new</span></span></div>
+
+<!-- BDG-2.3 · Count › Count, filled -->
+<div class="fh-cluster"><span data-fh-size="xs"><span class="fh-badge fh-badge--count fh-badge--fill">8</span></span><span data-fh-size="sm"><span class="fh-badge fh-badge--count fh-badge--fill">8</span></span><span data-fh-size="md"><span class="fh-badge fh-badge--count fh-badge--fill">8</span></span><span data-fh-size="lg"><span class="fh-badge fh-badge--count fh-badge--fill">8</span></span><span data-fh-size="xl"><span class="fh-badge fh-badge--count fh-badge--fill">8</span></span></div>
+
+<!-- BDG-2.4 · Count › Count, filled, toned -->
+<div class="fh-cluster"><span data-fh-size="xs"><span class="fh-badge fh-badge--count fh-badge--fill" data-tone="danger">2</span></span><span data-fh-size="sm"><span class="fh-badge fh-badge--count fh-badge--fill" data-tone="danger">2</span></span><span data-fh-size="md"><span class="fh-badge fh-badge--count fh-badge--fill" data-tone="danger">2</span></span><span data-fh-size="lg"><span class="fh-badge fh-badge--count fh-badge--fill" data-tone="danger">2</span></span><span data-fh-size="xl"><span class="fh-badge fh-badge--count fh-badge--fill" data-tone="danger">2</span></span></div>
+
+<!-- BDG-3.1 · Dot › Dot -->
+<div class="fh-cluster"><span data-fh-size="xs"><span class="fh-badge fh-badge--dot" data-tone="lime"></span></span><span data-fh-size="sm"><span class="fh-badge fh-badge--dot" data-tone="lime"></span></span><span data-fh-size="md"><span class="fh-badge fh-badge--dot" data-tone="lime"></span></span><span data-fh-size="lg"><span class="fh-badge fh-badge--dot" data-tone="lime"></span></span><span data-fh-size="xl"><span class="fh-badge fh-badge--dot" data-tone="lime"></span></span></div>
+
+<!-- BDG-3.2 · Dot › Dot, ring -->
+<div class="fh-cluster"><span data-fh-size="xs"><span class="fh-badge fh-badge--dot fh-badge--ring" data-tone="sky"></span></span><span data-fh-size="sm"><span class="fh-badge fh-badge--dot fh-badge--ring" data-tone="sky"></span></span><span data-fh-size="md"><span class="fh-badge fh-badge--dot fh-badge--ring" data-tone="sky"></span></span><span data-fh-size="lg"><span class="fh-badge fh-badge--dot fh-badge--ring" data-tone="sky"></span></span><span data-fh-size="xl"><span class="fh-badge fh-badge--dot fh-badge--ring" data-tone="sky"></span></span></div>
+
+<!-- BDG-3.3 · Dot › Dot, square -->
+<div class="fh-cluster"><span data-fh-size="xs"><span class="fh-badge fh-badge--dot fh-badge--square" data-tone="violet"></span></span><span data-fh-size="sm"><span class="fh-badge fh-badge--dot fh-badge--square" data-tone="violet"></span></span><span data-fh-size="md"><span class="fh-badge fh-badge--dot fh-badge--square" data-tone="violet"></span></span><span data-fh-size="lg"><span class="fh-badge fh-badge--dot fh-badge--square" data-tone="violet"></span></span><span data-fh-size="xl"><span class="fh-badge fh-badge--dot fh-badge--square" data-tone="violet"></span></span></div>
+
+<!-- BDG-3.4 · Dot › Dot, diamond -->
+<div class="fh-cluster"><span data-fh-size="xs"><span class="fh-badge fh-badge--dot fh-badge--diamond" data-tone="amber"></span></span><span data-fh-size="sm"><span class="fh-badge fh-badge--dot fh-badge--diamond" data-tone="amber"></span></span><span data-fh-size="md"><span class="fh-badge fh-badge--dot fh-badge--diamond" data-tone="amber"></span></span><span data-fh-size="lg"><span class="fh-badge fh-badge--dot fh-badge--diamond" data-tone="amber"></span></span><span data-fh-size="xl"><span class="fh-badge fh-badge--dot fh-badge--diamond" data-tone="amber"></span></span></div>
+
+<!-- BDG-3.5 · Dot › Dot, bar -->
+<div class="fh-cluster"><span data-fh-size="xs"><span class="fh-badge fh-badge--dot fh-badge--bar" data-tone="teal"></span></span><span data-fh-size="sm"><span class="fh-badge fh-badge--dot fh-badge--bar" data-tone="teal"></span></span><span data-fh-size="md"><span class="fh-badge fh-badge--dot fh-badge--bar" data-tone="teal"></span></span><span data-fh-size="lg"><span class="fh-badge fh-badge--dot fh-badge--bar" data-tone="teal"></span></span><span data-fh-size="xl"><span class="fh-badge fh-badge--dot fh-badge--bar" data-tone="teal"></span></span></div>
+
+<!-- BDG-3.6 · Dot › Dot, live -->
+<div class="fh-cluster"><span data-fh-size="xs"><span class="fh-badge fh-badge--dot fh-badge--live" data-tone="lime"></span></span><span data-fh-size="sm"><span class="fh-badge fh-badge--dot fh-badge--live" data-tone="lime"></span></span><span data-fh-size="md"><span class="fh-badge fh-badge--dot fh-badge--live" data-tone="lime"></span></span><span data-fh-size="lg"><span class="fh-badge fh-badge--dot fh-badge--live" data-tone="lime"></span></span><span data-fh-size="xl"><span class="fh-badge fh-badge--dot fh-badge--live" data-tone="lime"></span></span></div>
+
+<!-- BDG-4.1 · Key › Key -->
+<div class="fh-cluster"><span data-fh-size="xs"><kbd class="fh-badge fh-badge--key">K</kbd></span><span data-fh-size="sm"><kbd class="fh-badge fh-badge--key">K</kbd></span><span data-fh-size="md"><kbd class="fh-badge fh-badge--key">K</kbd></span><span data-fh-size="lg"><kbd class="fh-badge fh-badge--key">K</kbd></span><span data-fh-size="xl"><kbd class="fh-badge fh-badge--key">K</kbd></span></div>
+
+<!-- BDG-4.2 · Key › Key, filled -->
+<div class="fh-cluster"><span data-fh-size="xs"><kbd class="fh-badge fh-badge--key fh-badge--fill">Esc</kbd></span><span data-fh-size="sm"><kbd class="fh-badge fh-badge--key fh-badge--fill">Esc</kbd></span><span data-fh-size="md"><kbd class="fh-badge fh-badge--key fh-badge--fill">Esc</kbd></span><span data-fh-size="lg"><kbd class="fh-badge fh-badge--key fh-badge--fill">Esc</kbd></span><span data-fh-size="xl"><kbd class="fh-badge fh-badge--key fh-badge--fill">Esc</kbd></span></div>
+
+<!-- BDG-4.3 · Key › Shortcut -->
+<div class="fh-cluster"><span data-fh-size="xs"><kbd class="fh-badge fh-badge--key"><kbd>CMD</kbd><kbd>K</kbd></kbd></span><span data-fh-size="sm"><kbd class="fh-badge fh-badge--key"><kbd>CMD</kbd><kbd>K</kbd></kbd></span><span data-fh-size="md"><kbd class="fh-badge fh-badge--key"><kbd>CMD</kbd><kbd>K</kbd></kbd></span><span data-fh-size="lg"><kbd class="fh-badge fh-badge--key"><kbd>CMD</kbd><kbd>K</kbd></kbd></span><span data-fh-size="xl"><kbd class="fh-badge fh-badge--key"><kbd>CMD</kbd><kbd>K</kbd></kbd></span></div>
+```
+
+### HDL · Handle
+
+What you drag. A grip moves or reorders; a resize bar changes a width. Faint until hovered, focused or dragged, then full ink; neutral, never the accent. The component places it: the sidecar's edge, a column's edge, a header's start. Each row runs extra small to extra large.
+
+```html
+<!-- HDL-1.1 · Handle › Grip -->
+<div class="fh-cluster"><span data-fh-size="xs"><span class="fh-handle fh-handle--grip" data-fh="HDL-1.1" aria-hidden="true"><i class="fh-icon fh-icon--grip-vertical"></i></span></span><span data-fh-size="sm"><span class="fh-handle fh-handle--grip" data-fh="HDL-1.1" aria-hidden="true"><i class="fh-icon fh-icon--grip-vertical"></i></span></span><span data-fh-size="md"><span class="fh-handle fh-handle--grip" data-fh="HDL-1.1" aria-hidden="true"><i class="fh-icon fh-icon--grip-vertical"></i></span></span><span data-fh-size="lg"><span class="fh-handle fh-handle--grip" data-fh="HDL-1.1" aria-hidden="true"><i class="fh-icon fh-icon--grip-vertical"></i></span></span><span data-fh-size="xl"><span class="fh-handle fh-handle--grip" data-fh="HDL-1.1" aria-hidden="true"><i class="fh-icon fh-icon--grip-vertical"></i></span></span></div>
+
+<!-- HDL-1.2 · Handle › Resize -->
+<div class="fh-cluster"><span data-fh-size="xs"><span class="fh-handle fh-handle--resize" data-fh="HDL-1.2" role="separator" aria-orientation="vertical" aria-label="Drag to resize" tabindex="0"></span></span><span data-fh-size="sm"><span class="fh-handle fh-handle--resize" data-fh="HDL-1.2" role="separator" aria-orientation="vertical" aria-label="Drag to resize" tabindex="0"></span></span><span data-fh-size="md"><span class="fh-handle fh-handle--resize" data-fh="HDL-1.2" role="separator" aria-orientation="vertical" aria-label="Drag to resize" tabindex="0"></span></span><span data-fh-size="lg"><span class="fh-handle fh-handle--resize" data-fh="HDL-1.2" role="separator" aria-orientation="vertical" aria-label="Drag to resize" tabindex="0"></span></span><span data-fh-size="xl"><span class="fh-handle fh-handle--resize" data-fh="HDL-1.2" role="separator" aria-orientation="vertical" aria-label="Drag to resize" tabindex="0"></span></span></div>
+```
+
+### ACR · Action rail
+
+A row of actions with short etched separators between them, built from Ghost buttons (Etched on a floating rail). Fill shares the width under an etched rule: the bottom of a menu or a card. Inline keeps each action its own width: a toolbar's tools. Floating is a raised pill with what is selected, the actions and a Close: the bulk bar. Neutral, never the accent. Each row runs extra small to extra large.
+
+```html
+<!-- ACR-1.1 · Action rail › Fill -->
+<div class="fh-cluster" style="flex-wrap: nowrap; align-items: flex-start"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-action-rail fh-action-rail--fill" data-fh="ACR-1.1"><button class="fh-button fh-button--ghost" type="button" data-fh="BTN" data-fh-slot="actions"><i class="fh-icon fh-icon--rotate-ccw" aria-hidden="true"></i>Reset</button><button class="fh-button fh-button--ghost" type="button" data-fh="BTN" data-fh-slot="actions"><i class="fh-icon fh-icon--check" aria-hidden="true"></i>Done</button></div></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-action-rail fh-action-rail--fill" data-fh="ACR-1.1"><button class="fh-button fh-button--ghost" type="button" data-fh="BTN" data-fh-slot="actions"><i class="fh-icon fh-icon--rotate-ccw" aria-hidden="true"></i>Reset</button><button class="fh-button fh-button--ghost" type="button" data-fh="BTN" data-fh-slot="actions"><i class="fh-icon fh-icon--check" aria-hidden="true"></i>Done</button></div></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-action-rail fh-action-rail--fill" data-fh="ACR-1.1"><button class="fh-button fh-button--ghost" type="button" data-fh="BTN" data-fh-slot="actions"><i class="fh-icon fh-icon--rotate-ccw" aria-hidden="true"></i>Reset</button><button class="fh-button fh-button--ghost" type="button" data-fh="BTN" data-fh-slot="actions"><i class="fh-icon fh-icon--check" aria-hidden="true"></i>Done</button></div></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-action-rail fh-action-rail--fill" data-fh="ACR-1.1"><button class="fh-button fh-button--ghost" type="button" data-fh="BTN" data-fh-slot="actions"><i class="fh-icon fh-icon--rotate-ccw" aria-hidden="true"></i>Reset</button><button class="fh-button fh-button--ghost" type="button" data-fh="BTN" data-fh-slot="actions"><i class="fh-icon fh-icon--check" aria-hidden="true"></i>Done</button></div></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-action-rail fh-action-rail--fill" data-fh="ACR-1.1"><button class="fh-button fh-button--ghost" type="button" data-fh="BTN" data-fh-slot="actions"><i class="fh-icon fh-icon--rotate-ccw" aria-hidden="true"></i>Reset</button><button class="fh-button fh-button--ghost" type="button" data-fh="BTN" data-fh-slot="actions"><i class="fh-icon fh-icon--check" aria-hidden="true"></i>Done</button></div></div></div>
+
+<!-- ACR-1.2 · Action rail › Inline -->
+<div class="fh-cluster" style="flex-wrap: nowrap; align-items: flex-start"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-action-rail" data-fh="ACR-1.2"><button class="fh-button fh-button--ghost" type="button" data-fh="BTN" data-fh-slot="actions"><i class="fh-icon fh-icon--filter" aria-hidden="true"></i>Filter</button><button class="fh-button fh-button--ghost" type="button" data-fh="BTN" data-fh-slot="actions"><i class="fh-icon fh-icon--arrow-up-down" aria-hidden="true"></i>Sort</button></div></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-action-rail" data-fh="ACR-1.2"><button class="fh-button fh-button--ghost" type="button" data-fh="BTN" data-fh-slot="actions"><i class="fh-icon fh-icon--filter" aria-hidden="true"></i>Filter</button><button class="fh-button fh-button--ghost" type="button" data-fh="BTN" data-fh-slot="actions"><i class="fh-icon fh-icon--arrow-up-down" aria-hidden="true"></i>Sort</button></div></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-action-rail" data-fh="ACR-1.2"><button class="fh-button fh-button--ghost" type="button" data-fh="BTN" data-fh-slot="actions"><i class="fh-icon fh-icon--filter" aria-hidden="true"></i>Filter</button><button class="fh-button fh-button--ghost" type="button" data-fh="BTN" data-fh-slot="actions"><i class="fh-icon fh-icon--arrow-up-down" aria-hidden="true"></i>Sort</button></div></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-action-rail" data-fh="ACR-1.2"><button class="fh-button fh-button--ghost" type="button" data-fh="BTN" data-fh-slot="actions"><i class="fh-icon fh-icon--filter" aria-hidden="true"></i>Filter</button><button class="fh-button fh-button--ghost" type="button" data-fh="BTN" data-fh-slot="actions"><i class="fh-icon fh-icon--arrow-up-down" aria-hidden="true"></i>Sort</button></div></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-action-rail" data-fh="ACR-1.2"><button class="fh-button fh-button--ghost" type="button" data-fh="BTN" data-fh-slot="actions"><i class="fh-icon fh-icon--filter" aria-hidden="true"></i>Filter</button><button class="fh-button fh-button--ghost" type="button" data-fh="BTN" data-fh-slot="actions"><i class="fh-icon fh-icon--arrow-up-down" aria-hidden="true"></i>Sort</button></div></div></div>
+
+<!-- ACR-1.3 · Action rail › Floating -->
+<div class="fh-cluster" style="flex-wrap: nowrap; align-items: flex-start"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-action-rail fh-action-rail--float" data-fh="ACR-1.3"><span data-fh="BDG" data-fh-slot="count" class="fh-badge fh-badge--count fh-badge--fill" aria-label="3 selected">3</span><button class="fh-button fh-button--etched fh-button--icon" type="button" aria-label="Copy" data-fh="BTN" data-fh-slot="actions"><i class="fh-icon fh-icon--copy" aria-hidden="true"></i></button><button class="fh-close" data-fh-slot="close" type="button" aria-label="Clear selection"></button></div></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-action-rail fh-action-rail--float" data-fh="ACR-1.3"><span data-fh="BDG" data-fh-slot="count" class="fh-badge fh-badge--count fh-badge--fill" aria-label="3 selected">3</span><button class="fh-button fh-button--etched fh-button--icon" type="button" aria-label="Copy" data-fh="BTN" data-fh-slot="actions"><i class="fh-icon fh-icon--copy" aria-hidden="true"></i></button><button class="fh-close" data-fh-slot="close" type="button" aria-label="Clear selection"></button></div></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-action-rail fh-action-rail--float" data-fh="ACR-1.3"><span data-fh="BDG" data-fh-slot="count" class="fh-badge fh-badge--count fh-badge--fill" aria-label="3 selected">3</span><button class="fh-button fh-button--etched fh-button--icon" type="button" aria-label="Copy" data-fh="BTN" data-fh-slot="actions"><i class="fh-icon fh-icon--copy" aria-hidden="true"></i></button><button class="fh-close" data-fh-slot="close" type="button" aria-label="Clear selection"></button></div></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-action-rail fh-action-rail--float" data-fh="ACR-1.3"><span data-fh="BDG" data-fh-slot="count" class="fh-badge fh-badge--count fh-badge--fill" aria-label="3 selected">3</span><button class="fh-button fh-button--etched fh-button--icon" type="button" aria-label="Copy" data-fh="BTN" data-fh-slot="actions"><i class="fh-icon fh-icon--copy" aria-hidden="true"></i></button><button class="fh-close" data-fh-slot="close" type="button" aria-label="Clear selection"></button></div></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-action-rail fh-action-rail--float" data-fh="ACR-1.3"><span data-fh="BDG" data-fh-slot="count" class="fh-badge fh-badge--count fh-badge--fill" aria-label="3 selected">3</span><button class="fh-button fh-button--etched fh-button--icon" type="button" aria-label="Copy" data-fh="BTN" data-fh-slot="actions"><i class="fh-icon fh-icon--copy" aria-hidden="true"></i></button><button class="fh-close" data-fh-slot="close" type="button" aria-label="Clear selection"></button></div></div></div>
+```
+
+### EYE · Eyebrow pill
+
+The Doppler pill as a full component: a dot and a short label that sit above a heading. Combine a shape, a line and any of the parts. Every variant takes the tone from `data-tone`.
+
+```html
+<!-- EYE-1.1 · Lines › Solid line -->
+<p class="fh-eyebrow-pill" data-tone="sky" data-fh="EYE-1.1"><span class="fh-badge fh-badge--dot fh-badge--live"></span>Solid line</p>
+
+<!-- EYE-1.2 · Lines › Tone tinted -->
+<p class="fh-eyebrow-pill fh-eyebrow-pill--tone" data-tone="violet" data-fh="EYE-1.2"><span class="fh-badge fh-badge--dot fh-badge--live"></span>Tone tinted</p>
+
+<!-- EYE-1.3 · Lines › Large -->
+<p class="fh-eyebrow-pill fh-eyebrow-pill--lg" data-tone="accent" data-fh="EYE-1.3"><span class="fh-badge fh-badge--dot fh-badge--live"></span>Large</p>
+
+<!-- EYE-1.4 · Lines › Large, toned -->
+<p class="fh-eyebrow-pill fh-eyebrow-pill--lg fh-eyebrow-pill--tone" data-tone="amber" data-fh="EYE-1.4"><span class="fh-badge fh-badge--dot fh-badge--live"></span>Large, toned</p>
+
+<!-- EYE-1.5 · Lines › Etched line -->
+<p class="fh-eyebrow-pill fh-eyebrow-pill--etched" data-tone="teal" data-fh="EYE-1.5"><span class="fh-badge fh-badge--dot fh-badge--live"></span>Etched line</p>
+
+<!-- EYE-1.6 · Lines › Dotted line -->
+<p class="fh-eyebrow-pill fh-eyebrow-pill--dotted" data-tone="lime" data-fh="EYE-1.6"><span class="fh-badge fh-badge--dot"></span>Dotted line</p>
+
+<!-- EYE-1.7 · Lines › Double line -->
+<p class="fh-eyebrow-pill fh-eyebrow-pill--double" data-tone="amber" data-fh="EYE-1.7"><span class="fh-badge fh-badge--dot fh-badge--square"></span>Double line</p>
+
+<!-- EYE-2.1 · Shapes › Rounded -->
+<p class="fh-eyebrow-pill fh-eyebrow-pill--rounded" data-tone="orange" data-fh="EYE-2.1"><span class="fh-badge fh-badge--dot"></span>Rounded</p>
+
+<!-- EYE-2.2 · Shapes › Sharp -->
+<p class="fh-eyebrow-pill fh-eyebrow-pill--sharp fh-eyebrow-pill--etched" data-tone="rose" data-fh="EYE-2.2"><span class="fh-badge fh-badge--dot fh-badge--diamond"></span>Sharp</p>
+
+<!-- EYE-2.3 · Shapes › Oval -->
+<p class="fh-eyebrow-pill fh-eyebrow-pill--oval fh-eyebrow-pill--etched" data-tone="fuchsia" data-fh="EYE-2.3"><span class="fh-badge fh-badge--dot fh-badge--live"></span>Oval</p>
+
+<!-- EYE-2.4 · Shapes › Tab -->
+<p class="fh-eyebrow-pill fh-eyebrow-pill--tab fh-eyebrow-pill--etched" data-tone="sky" data-fh="EYE-2.4"><span class="fh-badge fh-badge--dot"></span>Tab</p>
+
+<!-- EYE-3.1 · Fills › Solid tone -->
+<p class="fh-eyebrow-pill fh-eyebrow-pill--solid" data-tone="sky" data-fh="EYE-3.1"><span class="fh-badge fh-badge--dot fh-badge--blink"></span>Solid tone</p>
+
+<!-- EYE-3.2 · Fills › Gradient sweep -->
+<p class="fh-eyebrow-pill fh-eyebrow-pill--gradient" data-tone="fuchsia" data-fh="EYE-3.2"><span class="fh-badge fh-badge--dot fh-badge--live"></span>Gradient sweep</p>
+
+<!-- EYE-3.3 · Fills › Glass -->
+<p class="fh-eyebrow-pill fh-eyebrow-pill--glass" data-tone="teal" data-fh="EYE-3.3"><span class="fh-badge fh-badge--dot fh-badge--ring"></span>Glass</p>
+
+<!-- EYE-3.4 · Fills › Ghost -->
+<p class="fh-eyebrow-pill fh-eyebrow-pill--ghost" data-tone="lime" data-fh="EYE-3.4"><span class="fh-badge fh-badge--dot fh-badge--live"></span>Ghost</p>
+
+<!-- EYE-4.1 · Edges › Bracketed -->
+<p class="fh-eyebrow-pill fh-eyebrow-pill--bracket" data-tone="amber" data-fh="EYE-4.1"><span class="fh-badge fh-badge--dot fh-badge--bar"></span>Bracketed</p>
+
+<!-- EYE-4.2 · Edges › Underline -->
+<p class="fh-eyebrow-pill fh-eyebrow-pill--underline" data-tone="orange" data-fh="EYE-4.2"><span class="fh-badge fh-badge--dot"></span>Underline</p>
+
+<!-- EYE-5.1 · Parts › Indexed -->
+<p class="fh-eyebrow-pill fh-eyebrow-pill--etched" data-tone="teal" data-fh="EYE-5.1"><span class="fh-eyebrow-pill__index">02</span>Indexed section</p>
+
+<!-- EYE-5.2 · Parts › Segmented -->
+<p class="fh-eyebrow-pill" data-tone="orange" data-fh="EYE-5.2"><span class="fh-badge fh-badge--dot fh-badge--live"></span><span class="fh-eyebrow-pill__seg">Automation</span><span class="fh-eyebrow-pill__seg"><strong>4 services</strong></span></p>
+
+<!-- EYE-5.3 · Parts › Counted -->
+<p class="fh-eyebrow-pill fh-eyebrow-pill--rounded" data-tone="rose" data-fh="EYE-5.3"><span class="fh-badge fh-badge--dot fh-badge--live"></span>Open roles <span class="fh-eyebrow-pill__count">3</span></p>
+
+<!-- EYE-5.4 · Parts › Filled end -->
+<p class="fh-eyebrow-pill fh-eyebrow-pill--filled-end" data-tone="orange" data-fh="EYE-5.4"><span class="fh-badge fh-badge--dot"></span><span class="fh-eyebrow-pill__seg">Automation</span><span class="fh-eyebrow-pill__seg"><strong>4 services</strong></span></p>
+
+<!-- EYE-6.1 · Sentences › Accepting · action -->
+<p class="fh-eyebrow-pill fh-eyebrow-pill--sentence" data-tone="live" data-fh="EYE-6.1"><span class="fh-badge fh-badge--dot fh-badge--live"></span><span>Now accepting proposals · <strong>Book a call</strong></span></p>
+
+<!-- EYE-6.2 · Sentences › Agent · avatar -->
+<p class="fh-eyebrow-pill fh-eyebrow-pill--sentence" data-tone="sky" data-fh="EYE-6.2"><span class="fh-avatar fh-avatar--circle" data-fh="AVT"><img src="img/avatars/reginald.webp" alt></span><span>Reginald is online</span><a class="fh-eyebrow-pill__action" href="#c-eyebrow">Talk</a></p>
+
+<!-- EYE-6.3 · Sentences › Search · shortcut -->
+<p class="fh-eyebrow-pill fh-eyebrow-pill--etched fh-eyebrow-pill--sentence" data-tone="neutral" data-fh="EYE-6.3"><span>Search the docs</span><kbd class="fh-badge fh-badge--key">⌘K</kbd></p>
+```
+
+### CHP · Chips
+
+Chips filter or jump; the selected one fills with its tone. Icons replace the dot. Every variant takes the tone from `data-tone`. For the status of a record use `data-status` instead (merged, running, queued, failed, archived): the tone follows the value. A chip is for status, and sits only in a record's head, a collapsed section's summary and once per row; counts are an `fh-badge--count` and metadata words an `fh-badge--label`; inline status text is an `fh-status`.
+
+```html
+<!-- CHP-1.1 · Kinds › Filter -->
+<div class="fh-chips fh-chips--wrap" data-fh="CHP-1.1">
+  <a class="fh-chip" data-tone="sky" href="#c-chips" aria-current="true" data-fh="CHP">Agents</a>
+  <a class="fh-chip" data-tone="teal" href="#c-chips" data-fh="CHP">Data</a>
+  <a class="fh-chip" data-tone="orange" href="#c-chips" data-fh="CHP">Automation</a>
+  <a class="fh-chip" data-tone="fuchsia" href="#c-chips" data-fh="CHP">AI</a>
+</div>
+
+<!-- CHP-1.2 · Kinds › Choice -->
+<div class="fh-chips fh-chips--track" role="group" aria-label="Contact task" data-fh="CHP-1.2">
+  <label class="fh-chip" data-tone="lime" data-fh="CHP"><input type="radio" name="task" checked> Start a project</label>
+  <label class="fh-chip" data-tone="sky" data-fh="CHP"><input type="radio" name="task"> Book a call</label>
+  <label class="fh-chip" data-tone="rose" data-fh="CHP"><input type="radio" name="task"> Support</label>
+</div>
+
+<!-- CHP-1.3 · Kinds › Fill -->
+<div class="fh-chips fh-chips--wrap" data-fh="CHP-1.3">
+  <span class="fh-chip fh-chip--solid" data-tone="sky" data-fh="CHP"><i class="fh-icon fh-icon--bot" aria-hidden="true"></i>Solid tone</span>
+  <span class="fh-chip fh-chip--tone" data-tone="orange" data-fh="CHP"><i class="fh-icon fh-icon--workflow" aria-hidden="true"></i>Soft tone</span>
+  <span class="fh-chip fh-chip--plain" data-fh="CHP">Plain</span>
+</div>
+
+<!-- CHP-1.4 · Kinds › Tabs -->
+<div class="fh-chips fh-chips--wrap" data-fh="CHP-1.4">
+  <a class="fh-chip fh-chip--underline" data-tone="lime" href="#c-chips" aria-current="true" data-fh="CHP">Overview</a>
+  <a class="fh-chip fh-chip--underline" data-tone="lime" href="#c-chips" data-fh="CHP">Pricing</a>
+  <a class="fh-chip fh-chip--underline" data-tone="lime" href="#c-chips" data-fh="CHP">FAQ</a>
+</div>
+
+<!-- CHP-2.1 · Parts › Indexed -->
+<div class="fh-chips fh-chips--wrap" data-fh="CHP-2.1">
+  <span class="fh-chip fh-chip--indexed" data-tone="violet" data-fh="CHP"><b class="fh-chip__index">01</b>Foundations</span>
+  <span class="fh-chip fh-chip--indexed" data-tone="amber" data-fh="CHP"><b class="fh-chip__index">03</b>Components</span>
+  <span class="fh-chip fh-chip--indexed" data-tone="sky" data-fh="CHP"><b class="fh-chip__index">04</b>Data</span>
+</div>
+
+<!-- CHP-2.2 · Parts › Counted -->
+<div class="fh-chips fh-chips--indexed fh-chips--wrap" aria-label="Open roles" data-fh="CHP-2.2">
+  <a class="fh-chip fh-chip--tone" data-tone="fuchsia" href="#services" data-fh="CHP">Design engineer</a>
+  <a class="fh-chip fh-chip--tone" data-tone="sky" href="#services" data-fh="CHP">AI agent builder</a>
+  <a class="fh-chip fh-chip--tone" data-tone="orange" href="#services" data-fh="CHP">Automation lead</a>
+</div>
+
+<!-- CHP-2.3 · Parts › Removable -->
+<div class="fh-chips fh-chips--wrap" data-fh="CHP-2.3">
+  <span class="fh-chip fh-chip--plain" data-fh="CHP">Website <button class="fh-chip__remove" type="button" aria-label="Remove Website"></button></span>
+  <span class="fh-chip fh-chip--plain" data-fh="CHP">Email <button class="fh-chip__remove" type="button" aria-label="Remove Email"></button></span>
+</div>
+
+<!-- CHP-3.1 · Chip cards › Data architecture -->
+<a class="fh-chip-card" data-tone="teal" href="#c-chip-cards" data-fh="CHP-3.1"><span class="fh-chip-card__block">DA</span><span class="fh-chip-card__text"><b>Data architecture</b><small>4 services</small></span></a>
+
+<!-- CHP-3.2 · Chip cards › Automation -->
+<a class="fh-chip-card" data-tone="orange" href="#c-chip-cards" data-fh="CHP-3.2"><span class="fh-chip-card__block">AU</span><span class="fh-chip-card__text"><b>Automation</b><small>6 services</small></span></a>
+
+<!-- CHP-3.3 · Chip cards › Maya -->
+<a class="fh-chip-card" data-tone="sky" href="#c-chip-cards" data-fh="CHP-3.3"><span class="fh-chip-card__block"><img src="img/avatars/maya.webp" alt></span><span class="fh-chip-card__text"><b>Maya</b><small>Dental agent</small></span></a>
+
+<!-- CHP-3.4 · Chip cards › Scope-of-work.pdf -->
+<a class="fh-chip-card" data-tone="rose" href="#c-chip-cards" data-fh="CHP-3.4"><span class="fh-chip-card__block">PDF</span><span class="fh-chip-card__text"><b>Scope-of-work.pdf</b><small>212 KB · signed</small></span></a>
+
+<!-- CHP-3.5 · Chip cards › Cards list -->
+<nav class="fh-chip-cards" aria-label="Goals" style="max-inline-size: 26rem" data-fh="CHP-3.5">
+  <a class="fh-chip-card" data-tone="lime" href="#c-chip-cards" aria-current="true" data-fh="CHP-3.1"><span class="fh-chip-card__block">HE</span><span class="fh-chip-card__text"><b>Health</b><small>3 goals</small></span></a>
+  <a class="fh-chip-card" data-tone="sky" href="#c-chip-cards" data-fh="CHP-3.1"><span class="fh-chip-card__block">WO</span><span class="fh-chip-card__text"><b>Work</b><small>5 goals</small></span></a>
+  <a class="fh-chip-card" data-tone="amber" href="#c-chip-cards" data-fh="CHP-3.1"><span class="fh-chip-card__block">MO</span><span class="fh-chip-card__text"><b>Money</b><small>2 goals</small></span></a>
+  <a class="fh-chip-card" data-tone="violet" href="#c-chip-cards" data-fh="CHP-3.1"><span class="fh-chip-card__block">HO</span><span class="fh-chip-card__text"><b>Home</b><small>4 goals</small></span></a>
+</nav>
+```
+
+### CUB · Cubes
+
+Tone blocks. The value cube carries a short mono value, the icon cube (`fh-cube--icon`) one icon in a square. Solid is the default; `fh-cube--soft` is a tint, `fh-cube--outline` a dashed frame. No tone means neutral, never the accent. Both sit on the inline rail; each row runs extra small to extra large.
+
+```html
+<!-- CUB-1.1 · Cubes › Value, Solid -->
+<div class="fh-cluster"><span data-fh-size="xs"><b data-fh="CUB-1.1" class="fh-cube">14</b></span><span data-fh-size="sm"><b data-fh="CUB-1.1" class="fh-cube">14</b></span><span data-fh-size="md"><b data-fh="CUB-1.1" class="fh-cube">14</b></span><span data-fh-size="lg"><b data-fh="CUB-1.1" class="fh-cube">14</b></span><span data-fh-size="xl"><b data-fh="CUB-1.1" class="fh-cube">14</b></span></div>
+
+<!-- CUB-1.2 · Cubes › Value, Solid, toned -->
+<div class="fh-cluster"><span data-fh-size="xs"><b data-fh="CUB-1.2" class="fh-cube" data-tone="fuchsia">98</b></span><span data-fh-size="sm"><b data-fh="CUB-1.2" class="fh-cube" data-tone="fuchsia">98</b></span><span data-fh-size="md"><b data-fh="CUB-1.2" class="fh-cube" data-tone="fuchsia">98</b></span><span data-fh-size="lg"><b data-fh="CUB-1.2" class="fh-cube" data-tone="fuchsia">98</b></span><span data-fh-size="xl"><b data-fh="CUB-1.2" class="fh-cube" data-tone="fuchsia">98</b></span></div>
+
+<!-- CUB-1.3 · Cubes › Value with an icon -->
+<div class="fh-cluster"><span data-fh-size="xs"><b data-fh="CUB-1.3" class="fh-cube" data-tone="sky"><i class="fh-icon fh-icon--clock" aria-hidden="true"></i>30</b></span><span data-fh-size="sm"><b data-fh="CUB-1.3" class="fh-cube" data-tone="sky"><i class="fh-icon fh-icon--clock" aria-hidden="true"></i>30</b></span><span data-fh-size="md"><b data-fh="CUB-1.3" class="fh-cube" data-tone="sky"><i class="fh-icon fh-icon--clock" aria-hidden="true"></i>30</b></span><span data-fh-size="lg"><b data-fh="CUB-1.3" class="fh-cube" data-tone="sky"><i class="fh-icon fh-icon--clock" aria-hidden="true"></i>30</b></span><span data-fh-size="xl"><b data-fh="CUB-1.3" class="fh-cube" data-tone="sky"><i class="fh-icon fh-icon--clock" aria-hidden="true"></i>30</b></span></div>
+
+<!-- CUB-1.4 · Cubes › Value, Outline -->
+<div class="fh-cluster"><span data-fh-size="xs"><b data-fh="CUB-1.4" class="fh-cube fh-cube--outline" data-tone="amber">MIT</b></span><span data-fh-size="sm"><b data-fh="CUB-1.4" class="fh-cube fh-cube--outline" data-tone="amber">MIT</b></span><span data-fh-size="md"><b data-fh="CUB-1.4" class="fh-cube fh-cube--outline" data-tone="amber">MIT</b></span><span data-fh-size="lg"><b data-fh="CUB-1.4" class="fh-cube fh-cube--outline" data-tone="amber">MIT</b></span><span data-fh-size="xl"><b data-fh="CUB-1.4" class="fh-cube fh-cube--outline" data-tone="amber">MIT</b></span></div>
+
+<!-- CUB-1.5 · Cubes › Icon, Solid -->
+<div class="fh-cluster"><span data-fh-size="xs"><span data-fh="CUB-1.5" class="fh-cube fh-cube--icon" data-tone="sky"><i class="fh-icon fh-icon--calendar" aria-hidden="true"></i></span></span><span data-fh-size="sm"><span data-fh="CUB-1.5" class="fh-cube fh-cube--icon" data-tone="sky"><i class="fh-icon fh-icon--calendar" aria-hidden="true"></i></span></span><span data-fh-size="md"><span data-fh="CUB-1.5" class="fh-cube fh-cube--icon" data-tone="sky"><i class="fh-icon fh-icon--calendar" aria-hidden="true"></i></span></span><span data-fh-size="lg"><span data-fh="CUB-1.5" class="fh-cube fh-cube--icon" data-tone="sky"><i class="fh-icon fh-icon--calendar" aria-hidden="true"></i></span></span><span data-fh-size="xl"><span data-fh="CUB-1.5" class="fh-cube fh-cube--icon" data-tone="sky"><i class="fh-icon fh-icon--calendar" aria-hidden="true"></i></span></span></div>
+
+<!-- CUB-1.6 · Cubes › Icon, Soft -->
+<div class="fh-cluster"><span data-fh-size="xs"><span data-fh="CUB-1.6" class="fh-cube fh-cube--icon fh-cube--soft" data-tone="violet"><i class="fh-icon fh-icon--layers" aria-hidden="true"></i></span></span><span data-fh-size="sm"><span data-fh="CUB-1.6" class="fh-cube fh-cube--icon fh-cube--soft" data-tone="violet"><i class="fh-icon fh-icon--layers" aria-hidden="true"></i></span></span><span data-fh-size="md"><span data-fh="CUB-1.6" class="fh-cube fh-cube--icon fh-cube--soft" data-tone="violet"><i class="fh-icon fh-icon--layers" aria-hidden="true"></i></span></span><span data-fh-size="lg"><span data-fh="CUB-1.6" class="fh-cube fh-cube--icon fh-cube--soft" data-tone="violet"><i class="fh-icon fh-icon--layers" aria-hidden="true"></i></span></span><span data-fh-size="xl"><span data-fh="CUB-1.6" class="fh-cube fh-cube--icon fh-cube--soft" data-tone="violet"><i class="fh-icon fh-icon--layers" aria-hidden="true"></i></span></span></div>
+
+<!-- CUB-1.7 · Cubes › Icon, Outline -->
+<div class="fh-cluster"><span data-fh-size="xs"><span data-fh="CUB-1.7" class="fh-cube fh-cube--icon fh-cube--outline" data-tone="teal"><i class="fh-icon fh-icon--shield-check" aria-hidden="true"></i></span></span><span data-fh-size="sm"><span data-fh="CUB-1.7" class="fh-cube fh-cube--icon fh-cube--outline" data-tone="teal"><i class="fh-icon fh-icon--shield-check" aria-hidden="true"></i></span></span><span data-fh-size="md"><span data-fh="CUB-1.7" class="fh-cube fh-cube--icon fh-cube--outline" data-tone="teal"><i class="fh-icon fh-icon--shield-check" aria-hidden="true"></i></span></span><span data-fh-size="lg"><span data-fh="CUB-1.7" class="fh-cube fh-cube--icon fh-cube--outline" data-tone="teal"><i class="fh-icon fh-icon--shield-check" aria-hidden="true"></i></span></span><span data-fh-size="xl"><span data-fh="CUB-1.7" class="fh-cube fh-cube--icon fh-cube--outline" data-tone="teal"><i class="fh-icon fh-icon--shield-check" aria-hidden="true"></i></span></span></div>
+
+<!-- CUB-1.8 · Cubes › Value, Soft -->
+<div class="fh-cluster"><span data-fh-size="xs"><b data-fh="CUB-1.8" class="fh-cube fh-cube--soft" data-tone="lime">v1.1</b></span><span data-fh-size="sm"><b data-fh="CUB-1.8" class="fh-cube fh-cube--soft" data-tone="lime">v1.1</b></span><span data-fh-size="md"><b data-fh="CUB-1.8" class="fh-cube fh-cube--soft" data-tone="lime">v1.1</b></span><span data-fh-size="lg"><b data-fh="CUB-1.8" class="fh-cube fh-cube--soft" data-tone="lime">v1.1</b></span><span data-fh-size="xl"><b data-fh="CUB-1.8" class="fh-cube fh-cube--soft" data-tone="lime">v1.1</b></span></div>
+
+<!-- CUB-1.9 · Cubes › Icon, Solid, neutral -->
+<div class="fh-cluster"><span data-fh-size="xs"><span data-fh="CUB-1.9" class="fh-cube fh-cube--icon"><i class="fh-icon fh-icon--layout-grid" aria-hidden="true"></i></span></span><span data-fh-size="sm"><span data-fh="CUB-1.9" class="fh-cube fh-cube--icon"><i class="fh-icon fh-icon--layout-grid" aria-hidden="true"></i></span></span><span data-fh-size="md"><span data-fh="CUB-1.9" class="fh-cube fh-cube--icon"><i class="fh-icon fh-icon--layout-grid" aria-hidden="true"></i></span></span><span data-fh-size="lg"><span data-fh="CUB-1.9" class="fh-cube fh-cube--icon"><i class="fh-icon fh-icon--layout-grid" aria-hidden="true"></i></span></span><span data-fh-size="xl"><span data-fh="CUB-1.9" class="fh-cube fh-cube--icon"><i class="fh-icon fh-icon--layout-grid" aria-hidden="true"></i></span></span></div>
+
+<!-- CUB-2.1 · Cube cards › Row -->
+<div class="fh-cluster" style="flex-wrap: nowrap; align-items: flex-start"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-cube-cards" data-tone="lime" data-fh="CUB-2.1"><article class="fh-cube-card" data-fh="CUB"><b class="fh-cube" data-fh="CUB">14</b><div class="fh-cube-card__text"><b>Days</b><small>Kickoff to handoff</small></div></article></div></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-cube-cards" data-tone="lime" data-fh="CUB-2.1"><article class="fh-cube-card" data-fh="CUB"><b class="fh-cube" data-fh="CUB">14</b><div class="fh-cube-card__text"><b>Days</b><small>Kickoff to handoff</small></div></article></div></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-cube-cards" data-tone="lime" data-fh="CUB-2.1"><article class="fh-cube-card" data-fh="CUB"><b class="fh-cube" data-fh="CUB">14</b><div class="fh-cube-card__text"><b>Days</b><small>Kickoff to handoff</small></div></article></div></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-cube-cards" data-tone="lime" data-fh="CUB-2.1"><article class="fh-cube-card" data-fh="CUB"><b class="fh-cube" data-fh="CUB">14</b><div class="fh-cube-card__text"><b>Days</b><small>Kickoff to handoff</small></div></article></div></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-cube-cards" data-tone="lime" data-fh="CUB-2.1"><article class="fh-cube-card" data-fh="CUB"><b class="fh-cube" data-fh="CUB">14</b><div class="fh-cube-card__text"><b>Days</b><small>Kickoff to handoff</small></div></article></div></div></div>
+
+<!-- CUB-2.2 · Cube cards › Trend -->
+<div class="fh-cluster" style="flex-wrap: nowrap; align-items: flex-start"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-cube-cards" data-tone="teal" data-fh="CUB-2.2"><article class="fh-cube-card" data-fh="CUB"><b class="fh-cube" data-fh="CUB">$184k</b><div class="fh-cube-card__text"><b>Pipeline</b><small>Open deals · sample</small></div><span class="fh-stat__change" data-trend="up" data-fh="STS">12%</span></article></div></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-cube-cards" data-tone="teal" data-fh="CUB-2.2"><article class="fh-cube-card" data-fh="CUB"><b class="fh-cube" data-fh="CUB">$184k</b><div class="fh-cube-card__text"><b>Pipeline</b><small>Open deals · sample</small></div><span class="fh-stat__change" data-trend="up" data-fh="STS">12%</span></article></div></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-cube-cards" data-tone="teal" data-fh="CUB-2.2"><article class="fh-cube-card" data-fh="CUB"><b class="fh-cube" data-fh="CUB">$184k</b><div class="fh-cube-card__text"><b>Pipeline</b><small>Open deals · sample</small></div><span class="fh-stat__change" data-trend="up" data-fh="STS">12%</span></article></div></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-cube-cards" data-tone="teal" data-fh="CUB-2.2"><article class="fh-cube-card" data-fh="CUB"><b class="fh-cube" data-fh="CUB">$184k</b><div class="fh-cube-card__text"><b>Pipeline</b><small>Open deals · sample</small></div><span class="fh-stat__change" data-trend="up" data-fh="STS">12%</span></article></div></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-cube-cards" data-tone="teal" data-fh="CUB-2.2"><article class="fh-cube-card" data-fh="CUB"><b class="fh-cube" data-fh="CUB">$184k</b><div class="fh-cube-card__text"><b>Pipeline</b><small>Open deals · sample</small></div><span class="fh-stat__change" data-trend="up" data-fh="STS">12%</span></article></div></div></div>
+
+<!-- CUB-2.3 · Cube cards › Stacked -->
+<div class="fh-cluster" style="flex-wrap: nowrap; align-items: flex-start"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-cube-cards" data-tone="violet" data-fh="CUB-2.3"><article class="fh-cube-card fh-cube-card--stack" data-fh="CUB"><b class="fh-cube" data-fh="CUB">$1,695</b><div class="fh-cube-card__text"><b>AI agent</b><small>Per month, after setup</small></div><ul class="fh-cubes" data-fh="CUB-3"><li><b class="fh-cube" data-fh="CUB">24/7</b> coverage</li><li><b class="fh-cube" data-fh="CUB">3</b> channels</li></ul></article></div></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-cube-cards" data-tone="violet" data-fh="CUB-2.3"><article class="fh-cube-card fh-cube-card--stack" data-fh="CUB"><b class="fh-cube" data-fh="CUB">$1,695</b><div class="fh-cube-card__text"><b>AI agent</b><small>Per month, after setup</small></div><ul class="fh-cubes" data-fh="CUB-3"><li><b class="fh-cube" data-fh="CUB">24/7</b> coverage</li><li><b class="fh-cube" data-fh="CUB">3</b> channels</li></ul></article></div></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-cube-cards" data-tone="violet" data-fh="CUB-2.3"><article class="fh-cube-card fh-cube-card--stack" data-fh="CUB"><b class="fh-cube" data-fh="CUB">$1,695</b><div class="fh-cube-card__text"><b>AI agent</b><small>Per month, after setup</small></div><ul class="fh-cubes" data-fh="CUB-3"><li><b class="fh-cube" data-fh="CUB">24/7</b> coverage</li><li><b class="fh-cube" data-fh="CUB">3</b> channels</li></ul></article></div></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-cube-cards" data-tone="violet" data-fh="CUB-2.3"><article class="fh-cube-card fh-cube-card--stack" data-fh="CUB"><b class="fh-cube" data-fh="CUB">$1,695</b><div class="fh-cube-card__text"><b>AI agent</b><small>Per month, after setup</small></div><ul class="fh-cubes" data-fh="CUB-3"><li><b class="fh-cube" data-fh="CUB">24/7</b> coverage</li><li><b class="fh-cube" data-fh="CUB">3</b> channels</li></ul></article></div></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-cube-cards" data-tone="violet" data-fh="CUB-2.3"><article class="fh-cube-card fh-cube-card--stack" data-fh="CUB"><b class="fh-cube" data-fh="CUB">$1,695</b><div class="fh-cube-card__text"><b>AI agent</b><small>Per month, after setup</small></div><ul class="fh-cubes" data-fh="CUB-3"><li><b class="fh-cube" data-fh="CUB">24/7</b> coverage</li><li><b class="fh-cube" data-fh="CUB">3</b> channels</li></ul></article></div></div></div>
+
+<!-- CUB-2.4 · Cube cards › Strip -->
+<div class="fh-cluster" style="flex-wrap: nowrap; align-items: flex-start"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><ul class="fh-cube-cards fh-cube-cards--strip" style="--fh-cube-card-min: 8rem" data-fh="CUB-2.4"><li class="fh-cube-card" data-tone="amber" data-fh="CUB"><b class="fh-cube fh-cube--outline" data-fh="CUB">3</b><div class="fh-cube-card__text"><b>Tasks today</b><small>2 overdue</small></div></li><li class="fh-cube-card" data-tone="sky" data-fh="CUB"><b class="fh-cube fh-cube--outline" data-fh="CUB">2</b><div class="fh-cube-card__text"><b>Meetings</b><small>Next at 2:30 PM</small></div></li></ul></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><ul class="fh-cube-cards fh-cube-cards--strip" style="--fh-cube-card-min: 8rem" data-fh="CUB-2.4"><li class="fh-cube-card" data-tone="amber" data-fh="CUB"><b class="fh-cube fh-cube--outline" data-fh="CUB">3</b><div class="fh-cube-card__text"><b>Tasks today</b><small>2 overdue</small></div></li><li class="fh-cube-card" data-tone="sky" data-fh="CUB"><b class="fh-cube fh-cube--outline" data-fh="CUB">2</b><div class="fh-cube-card__text"><b>Meetings</b><small>Next at 2:30 PM</small></div></li></ul></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><ul class="fh-cube-cards fh-cube-cards--strip" style="--fh-cube-card-min: 8rem" data-fh="CUB-2.4"><li class="fh-cube-card" data-tone="amber" data-fh="CUB"><b class="fh-cube fh-cube--outline" data-fh="CUB">3</b><div class="fh-cube-card__text"><b>Tasks today</b><small>2 overdue</small></div></li><li class="fh-cube-card" data-tone="sky" data-fh="CUB"><b class="fh-cube fh-cube--outline" data-fh="CUB">2</b><div class="fh-cube-card__text"><b>Meetings</b><small>Next at 2:30 PM</small></div></li></ul></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><ul class="fh-cube-cards fh-cube-cards--strip" style="--fh-cube-card-min: 8rem" data-fh="CUB-2.4"><li class="fh-cube-card" data-tone="amber" data-fh="CUB"><b class="fh-cube fh-cube--outline" data-fh="CUB">3</b><div class="fh-cube-card__text"><b>Tasks today</b><small>2 overdue</small></div></li><li class="fh-cube-card" data-tone="sky" data-fh="CUB"><b class="fh-cube fh-cube--outline" data-fh="CUB">2</b><div class="fh-cube-card__text"><b>Meetings</b><small>Next at 2:30 PM</small></div></li></ul></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><ul class="fh-cube-cards fh-cube-cards--strip" style="--fh-cube-card-min: 8rem" data-fh="CUB-2.4"><li class="fh-cube-card" data-tone="amber" data-fh="CUB"><b class="fh-cube fh-cube--outline" data-fh="CUB">3</b><div class="fh-cube-card__text"><b>Tasks today</b><small>2 overdue</small></div></li><li class="fh-cube-card" data-tone="sky" data-fh="CUB"><b class="fh-cube fh-cube--outline" data-fh="CUB">2</b><div class="fh-cube-card__text"><b>Meetings</b><small>Next at 2:30 PM</small></div></li></ul></div></div>
+
+<!-- CUB-3.1 · Facts list › Facts list -->
+<div class="fh-cluster" style="flex-wrap: nowrap; align-items: flex-start"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><ul class="fh-cubes" data-tone="teal" data-fh="CUB-3.1"><li><b class="fh-cube" data-fh="CUB-3.1">$1,250</b>fixed</li><li><b class="fh-cube" data-fh="CUB-3.1">14</b>days</li><li><b class="fh-cube" data-fh="CUB-3.1">4</b>deliverables</li></ul></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><ul class="fh-cubes" data-tone="teal" data-fh="CUB-3.1"><li><b class="fh-cube" data-fh="CUB-3.1">$1,250</b>fixed</li><li><b class="fh-cube" data-fh="CUB-3.1">14</b>days</li><li><b class="fh-cube" data-fh="CUB-3.1">4</b>deliverables</li></ul></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><ul class="fh-cubes" data-tone="teal" data-fh="CUB-3.1"><li><b class="fh-cube" data-fh="CUB-3.1">$1,250</b>fixed</li><li><b class="fh-cube" data-fh="CUB-3.1">14</b>days</li><li><b class="fh-cube" data-fh="CUB-3.1">4</b>deliverables</li></ul></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><ul class="fh-cubes" data-tone="teal" data-fh="CUB-3.1"><li><b class="fh-cube" data-fh="CUB-3.1">$1,250</b>fixed</li><li><b class="fh-cube" data-fh="CUB-3.1">14</b>days</li><li><b class="fh-cube" data-fh="CUB-3.1">4</b>deliverables</li></ul></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><ul class="fh-cubes" data-tone="teal" data-fh="CUB-3.1"><li><b class="fh-cube" data-fh="CUB-3.1">$1,250</b>fixed</li><li><b class="fh-cube" data-fh="CUB-3.1">14</b>days</li><li><b class="fh-cube" data-fh="CUB-3.1">4</b>deliverables</li></ul></div></div>
+```
+
+### AVT · Avatars
+
+Five sizes, XS to XL, on the avatar rail: shapes, presence, lines, generated faces, groups and kinds (shape by what the avatar stands for).
+
+```html
+<!-- AVT-1.1 · Shapes › Rounded -->
+<figure><span class="fh-avatar" data-face data-fh="AVT-1.1"><img src="img/avatars/ava.webp" alt="Ava"></span><figcaption>Rounded</figcaption></figure>
+
+<!-- AVT-1.2 · Shapes › Circle -->
+<figure><span class="fh-avatar fh-avatar--circle" data-face data-fh="AVT-1.2"><img src="img/avatars/mateo.webp" alt="Mateo"></span><figcaption>Circle</figcaption></figure>
+
+<!-- AVT-1.3 · Shapes › Oval -->
+<figure><span class="fh-avatar fh-avatar--oval" data-face data-fh="AVT-1.3"><img src="img/avatars/eleanor.webp" alt="Eleanor"></span><figcaption>Oval</figcaption></figure>
+
+<!-- AVT-1.4 · Shapes › Squircle -->
+<figure><span class="fh-avatar fh-avatar--squircle" data-face data-fh="AVT-1.4"><img src="img/avatars/ray.webp" alt="Ray"></span><figcaption>Squircle</figcaption></figure>
+
+<!-- AVT-1.5 · Shapes › Square -->
+<figure><span class="fh-avatar fh-avatar--square" data-face data-fh="AVT-1.5"><img src="img/avatars/isla.webp" alt="Isla"></span><figcaption>Square</figcaption></figure>
+
+<!-- AVT-2.1 · Presence › Online -->
+<figure><span class="fh-avatar" data-status="online" data-face data-fh="AVT-2.1"><img src="img/avatars/maya.webp" alt="Maya"></span><figcaption>Online</figcaption></figure>
+
+<!-- AVT-2.2 · Presence › Away -->
+<figure><span class="fh-avatar" data-status="away" data-face data-fh="AVT-2.2"><img src="img/avatars/cole.webp" alt="Cole"></span><figcaption>Away</figcaption></figure>
+
+<!-- AVT-2.3 · Presence › Busy -->
+<figure><span class="fh-avatar" data-status="busy" data-face data-fh="AVT-2.3"><img src="img/avatars/ruth.webp" alt="Ruth"></span><figcaption>Busy</figcaption></figure>
+
+<!-- AVT-2.4 · Presence › Offline -->
+<figure><span class="fh-avatar" data-status="offline" data-face data-fh="AVT-2.4"><img src="img/avatars/reginald.webp" alt="Reginald"></span><figcaption>Offline</figcaption></figure>
+
+<!-- AVT-2.5 · Presence › No status -->
+<figure><span class="fh-avatar" data-face data-fh="AVT-2.5"><img src="img/avatars/sam.webp" alt="Sam"></span><figcaption>No status</figcaption></figure>
+
+<!-- AVT-3.1 · Lines › Etched -->
+<figure><span class="fh-avatar" data-face data-fh="AVT-3.1"><img src="img/avatars/isla.webp" alt="Isla"></span><figcaption>Etched</figcaption></figure>
+
+<!-- AVT-3.2 · Lines › Solid -->
+<figure><span class="fh-avatar fh-avatar--solid" data-face data-fh="AVT-3.2"><img src="img/avatars/mateo.webp" alt="Mateo"></span><figcaption>Solid</figcaption></figure>
+
+<!-- AVT-3.3 · Lines › No line -->
+<figure><span class="fh-avatar fh-avatar--plain" data-face data-fh="AVT-3.3"><img src="img/avatars/ava.webp" alt="Ava"></span><figcaption>No line</figcaption></figure>
+
+<!-- AVT-4.1 · Generated › Sky -->
+<figure><span class="fh-avatar fh-avatar--generated" data-tone="sky" role="img" aria-label="Sky initials" data-fh="AVT-4.1">AL</span><figcaption>Sky</figcaption></figure>
+
+<!-- AVT-4.2 · Generated › Teal -->
+<figure><span class="fh-avatar fh-avatar--generated" data-tone="teal" role="img" aria-label="Teal initials" data-fh="AVT-4.2">GH</span><figcaption>Teal</figcaption></figure>
+
+<!-- AVT-4.3 · Generated › Lime -->
+<figure><span class="fh-avatar fh-avatar--generated" data-tone="lime" role="img" aria-label="Lime initials" data-fh="AVT-4.3">AT</span><figcaption>Lime</figcaption></figure>
+
+<!-- AVT-4.4 · Generated › Amber -->
+<figure><span class="fh-avatar fh-avatar--generated" data-tone="amber" role="img" aria-label="Amber initials" data-fh="AVT-4.4">KJ</span><figcaption>Amber</figcaption></figure>
+
+<!-- AVT-4.5 · Generated › Orange -->
+<figure><span class="fh-avatar fh-avatar--generated" data-tone="orange" role="img" aria-label="Orange initials" data-fh="AVT-4.5">DR</span><figcaption>Orange</figcaption></figure>
+
+<!-- AVT-4.6 · Generated › Rose -->
+<figure><span class="fh-avatar fh-avatar--generated" data-tone="rose" role="img" aria-label="Rose initials" data-fh="AVT-4.6">MH</span><figcaption>Rose</figcaption></figure>
+
+<!-- AVT-4.7 · Generated › Fuchsia -->
+<figure><span class="fh-avatar fh-avatar--generated" data-tone="fuchsia" role="img" aria-label="Fuchsia initials" data-fh="AVT-4.7">LT</span><figcaption>Fuchsia</figcaption></figure>
+
+<!-- AVT-4.8 · Generated › Violet -->
+<figure><span class="fh-avatar fh-avatar--generated" data-tone="violet" role="img" aria-label="Violet initials" data-fh="AVT-4.8">RP</span><figcaption>Violet</figcaption></figure>
+
+<!-- AVT-5.1 · Groups › Stack -->
+<figure><div class="fh-avatars" role="group" aria-label="Team: Ava, Cole and Maya" data-fh="AVT-5.1"><span class="fh-avatar" data-face><img src="img/avatars/ava.webp" alt="Ava"></span><span class="fh-avatar" data-face><img src="img/avatars/cole.webp" alt="Cole"></span><span class="fh-avatar" data-face><img src="img/avatars/maya.webp" alt="Maya"></span></div><figcaption>Stack</figcaption></figure>
+
+<!-- AVT-5.2 · Groups › Stack with count -->
+<figure><div class="fh-avatars" role="group" aria-label="Team: Ava, Cole, Maya and 7 more" data-fh="AVT-5.2"><span class="fh-avatar" data-face><img src="img/avatars/ava.webp" alt="Ava"></span><span class="fh-avatar" data-face><img src="img/avatars/cole.webp" alt="Cole"></span><span class="fh-avatar" data-face><img src="img/avatars/maya.webp" alt="Maya"></span><span class="fh-avatar fh-avatars__more" aria-hidden="true">+7</span></div><figcaption>Stack with count</figcaption></figure>
+
+<!-- AVT-5.3 · Groups › Spread -->
+<figure><div class="fh-avatars fh-avatars--spread" role="group" aria-label="On shift: Isla, Mateo and Eleanor" tabindex="0" data-fh="AVT-5.3"><span class="fh-avatar" data-kind="person" data-face><img src="img/avatars/isla.webp" alt="Isla"></span><span class="fh-avatar" data-kind="person" data-face><img src="img/avatars/mateo.webp" alt="Mateo"></span><span class="fh-avatar" data-kind="person" data-face><img src="img/avatars/eleanor.webp" alt="Eleanor"></span></div><figcaption>Spread</figcaption></figure>
+
+<!-- AVT-5.4 · Groups › Grid -->
+<figure><div class="fh-avatars fh-avatars--grid" role="group" aria-label="Clients" data-fh="AVT-5.4"><span class="fh-avatar" data-face><img src="img/avatars/ruth.webp" alt="Ruth"></span><span class="fh-avatar fh-avatar--generated" data-tone="teal">NW</span><span class="fh-avatar" data-face><img src="img/avatars/ray.webp" alt="Ray"></span><span class="fh-avatar fh-avatar--generated" data-tone="amber">HC</span><span class="fh-avatar" data-face><img src="img/avatars/maya.webp" alt="Maya"></span><span class="fh-avatar fh-avatar--generated" data-tone="violet">TJ</span></div><figcaption>Grid</figcaption></figure>
+
+<!-- AVT-5.5 · Groups › Row -->
+<figure><div class="fh-avatars fh-avatars--row" role="group" aria-label="Reviewers: Cole, Isla and Ava" data-fh="AVT-5.5"><span class="fh-avatar" data-face><img src="img/avatars/cole.webp" alt="Cole"></span><span class="fh-avatar" data-face><img src="img/avatars/isla.webp" alt="Isla"></span><span class="fh-avatar" data-face><img src="img/avatars/ava.webp" alt="Ava"></span></div><figcaption>Row</figcaption></figure>
+
+<!-- AVT-5.6 · Groups › Person -->
+<figure><a class="fh-person" href="#avatars" data-tone="sky" data-fh="AVT-5.6"><span class="fh-avatar" data-status="online" data-face><img src="img/avatars/reginald.webp" alt></span><span class="fh-person__text"><b>Reginald</b><small>Head of agent services</small></span></a><figcaption>Person</figcaption></figure>
+
+<!-- AVT-6.1 · Kinds › Person, photo -->
+<figure><span class="fh-avatar" data-kind="person" data-face data-fh="AVT-6.1"><img src="img/avatars/ava.webp" alt="Ava Mendes"></span><figcaption>Person, photo</figcaption></figure>
+
+<!-- AVT-6.2 · Kinds › Person, initials -->
+<figure><span class="fh-avatar" data-kind="person" role="img" aria-label="Ava Mendes" data-fh="AVT-6.2">AM</span><figcaption>Person, initials</figcaption></figure>
+
+<!-- AVT-6.3 · Kinds › Organisation -->
+<figure><span class="fh-avatar" data-kind="org" data-tone="sky" role="img" aria-label="Northwind Systems" data-fh="AVT-6.3">NS</span><figcaption>Organisation</figcaption></figure>
+
+<!-- AVT-6.4 · Kinds › Agent -->
+<figure><span class="fh-avatar" data-kind="agent" data-tone="violet" role="img" aria-label="Support agent" data-fh="AVT-6.4">SA</span><figcaption>Agent</figcaption></figure>
+
+<!-- AVT-6.5 · Kinds › Record -->
+<figure><span class="fh-avatar" data-kind="record" data-tone="amber" role="img" aria-label="Glacier lodge" data-fh="AVT-6.5">GL</span><figcaption>Record</figcaption></figure>
+
+<!-- AVT-6.6 · Kinds › Add slot -->
+<figure><button class="fh-avatar fh-avatar--add" type="button" aria-label="Add a person" data-fh="AVT-6.6"><i class="fh-icon fh-icon--plus" aria-hidden="true"></i></button><figcaption>Add slot</figcaption></figure>
+```
+
+### HGR · Heading group
+
+A title and the line under it, pulled together, with an optional overline above and meta below. One `data-fh-size` sets both lines in step: H6 and body small at XS, H5 and body at S, H4 and subtitle 2 at M (the default), H2 and subtitle 2 at L, H1 and subtitle 1 at XL.
+
+```html
+<!-- HGR-1.1 · Heading group › Title and subtitle -->
+<hgroup class="fh-heading-group" data-fh="HGR-1.1"><h3 class="fh-heading-group__title">Data architecture</h3><p class="fh-heading-group__subtitle">Assess when you need the map. Build when the path is clear.</p></hgroup>
+
+<!-- HGR-1.2 · Heading group › Overline, title and subtitle -->
+<hgroup class="fh-heading-group" data-fh="HGR-1.2"><p class="fh-heading-group__overline">Case study</p><h3 class="fh-heading-group__title">Connect the systems</h3><p class="fh-heading-group__subtitle">Every source reports to one ledger, so the numbers agree.</p></hgroup>
+
+<!-- HGR-1.3 · Heading group › Title, subtitle and meta -->
+<hgroup class="fh-heading-group" data-fh="HGR-1.3"><h3 class="fh-heading-group__title">Quarterly close</h3><p class="fh-heading-group__subtitle">Reconcile the ledgers before the board pack goes out.</p><p class="fh-meta-line" data-fh="MLN-1.1" data-fh-slot="meta"><span>Due 31 Dec</span><span>46 days left</span><span>3 goals</span></p></hgroup>
+
+<!-- HGR-1.4 · Heading group › Title only -->
+<hgroup class="fh-heading-group" data-fh="HGR-1.4"><h3 class="fh-heading-group__title">Recent changes</h3></hgroup>
+
+<!-- HGR-2.1 · Head › Head -->
+<div class="fh-cluster" style="flex-wrap: nowrap; align-items: flex-start"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><header class="fh-head" data-fh="HGR-2.1"><div class="fh-head__text"><h3 class="fh-head__title" data-fh-slot="title">Deals<span class="fh-badge fh-badge--count" data-fh="BDG" data-fh-slot="count">24</span></h3></div><div class="fh-head__end"><button class="fh-button fh-button--ghost" type="button" data-fh="BTN" data-fh-slot="end">Add</button></div></header></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><header class="fh-head" data-fh="HGR-2.1"><div class="fh-head__text"><h3 class="fh-head__title" data-fh-slot="title">Deals<span class="fh-badge fh-badge--count" data-fh="BDG" data-fh-slot="count">24</span></h3></div><div class="fh-head__end"><button class="fh-button fh-button--ghost" type="button" data-fh="BTN" data-fh-slot="end">Add</button></div></header></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><header class="fh-head" data-fh="HGR-2.1"><div class="fh-head__text"><h3 class="fh-head__title" data-fh-slot="title">Deals<span class="fh-badge fh-badge--count" data-fh="BDG" data-fh-slot="count">24</span></h3></div><div class="fh-head__end"><button class="fh-button fh-button--ghost" type="button" data-fh="BTN" data-fh-slot="end">Add</button></div></header></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><header class="fh-head" data-fh="HGR-2.1"><div class="fh-head__text"><h3 class="fh-head__title" data-fh-slot="title">Deals<span class="fh-badge fh-badge--count" data-fh="BDG" data-fh-slot="count">24</span></h3></div><div class="fh-head__end"><button class="fh-button fh-button--ghost" type="button" data-fh="BTN" data-fh-slot="end">Add</button></div></header></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><header class="fh-head" data-fh="HGR-2.1"><div class="fh-head__text"><h3 class="fh-head__title" data-fh-slot="title">Deals<span class="fh-badge fh-badge--count" data-fh="BDG" data-fh-slot="count">24</span></h3></div><div class="fh-head__end"><button class="fh-button fh-button--ghost" type="button" data-fh="BTN" data-fh-slot="end">Add</button></div></header></div></div>
+
+<!-- HGR-2.2 · Head › Marked -->
+<div class="fh-cluster" style="flex-wrap: nowrap; align-items: flex-start"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><header class="fh-head" data-fh="HGR-2.2"><span class="fh-icon-tile" data-tone="sky" data-fh="CUB" data-fh-slot="mark"><i class="fh-icon fh-icon--table-2" aria-hidden="true"></i></span><div class="fh-head__text"><h3 class="fh-head__title" data-fh-slot="title">Deals<span class="fh-badge fh-badge--count" data-fh="BDG" data-fh-slot="count">24</span></h3></div></header></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><header class="fh-head" data-fh="HGR-2.2"><span class="fh-icon-tile" data-tone="sky" data-fh="CUB" data-fh-slot="mark"><i class="fh-icon fh-icon--table-2" aria-hidden="true"></i></span><div class="fh-head__text"><h3 class="fh-head__title" data-fh-slot="title">Deals<span class="fh-badge fh-badge--count" data-fh="BDG" data-fh-slot="count">24</span></h3></div></header></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><header class="fh-head" data-fh="HGR-2.2"><span class="fh-icon-tile" data-tone="sky" data-fh="CUB" data-fh-slot="mark"><i class="fh-icon fh-icon--table-2" aria-hidden="true"></i></span><div class="fh-head__text"><h3 class="fh-head__title" data-fh-slot="title">Deals<span class="fh-badge fh-badge--count" data-fh="BDG" data-fh-slot="count">24</span></h3></div></header></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><header class="fh-head" data-fh="HGR-2.2"><span class="fh-icon-tile" data-tone="sky" data-fh="CUB" data-fh-slot="mark"><i class="fh-icon fh-icon--table-2" aria-hidden="true"></i></span><div class="fh-head__text"><h3 class="fh-head__title" data-fh-slot="title">Deals<span class="fh-badge fh-badge--count" data-fh="BDG" data-fh-slot="count">24</span></h3></div></header></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><header class="fh-head" data-fh="HGR-2.2"><span class="fh-icon-tile" data-tone="sky" data-fh="CUB" data-fh-slot="mark"><i class="fh-icon fh-icon--table-2" aria-hidden="true"></i></span><div class="fh-head__text"><h3 class="fh-head__title" data-fh-slot="title">Deals<span class="fh-badge fh-badge--count" data-fh="BDG" data-fh-slot="count">24</span></h3></div></header></div></div>
+
+<!-- HGR-2.3 · Head › Full -->
+<div class="fh-cluster" style="flex-wrap: nowrap; align-items: flex-start"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><header class="fh-head" data-fh="HGR-2.3"><span class="fh-icon-tile" data-tone="sky" data-fh="CUB" data-fh-slot="mark"><i class="fh-icon fh-icon--table-2" aria-hidden="true"></i></span><div class="fh-head__text"><p class="fh-head__eyebrow">Pipeline</p><h3 class="fh-head__title" data-fh-slot="title">Deals<span class="fh-badge fh-badge--count" data-fh="BDG" data-fh-slot="count">24</span></h3><p class="fh-meta-line" data-fh="MLN-1.1" data-fh-slot="meta"><span>Updated 2 minutes ago</span></p></div><div class="fh-head__end"><button class="fh-button fh-button--ghost" type="button" data-fh="BTN" data-fh-slot="end">Add</button></div></header></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><header class="fh-head" data-fh="HGR-2.3"><span class="fh-icon-tile" data-tone="sky" data-fh="CUB" data-fh-slot="mark"><i class="fh-icon fh-icon--table-2" aria-hidden="true"></i></span><div class="fh-head__text"><p class="fh-head__eyebrow">Pipeline</p><h3 class="fh-head__title" data-fh-slot="title">Deals<span class="fh-badge fh-badge--count" data-fh="BDG" data-fh-slot="count">24</span></h3><p class="fh-meta-line" data-fh="MLN-1.1" data-fh-slot="meta"><span>Updated 2 minutes ago</span></p></div><div class="fh-head__end"><button class="fh-button fh-button--ghost" type="button" data-fh="BTN" data-fh-slot="end">Add</button></div></header></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><header class="fh-head" data-fh="HGR-2.3"><span class="fh-icon-tile" data-tone="sky" data-fh="CUB" data-fh-slot="mark"><i class="fh-icon fh-icon--table-2" aria-hidden="true"></i></span><div class="fh-head__text"><p class="fh-head__eyebrow">Pipeline</p><h3 class="fh-head__title" data-fh-slot="title">Deals<span class="fh-badge fh-badge--count" data-fh="BDG" data-fh-slot="count">24</span></h3><p class="fh-meta-line" data-fh="MLN-1.1" data-fh-slot="meta"><span>Updated 2 minutes ago</span></p></div><div class="fh-head__end"><button class="fh-button fh-button--ghost" type="button" data-fh="BTN" data-fh-slot="end">Add</button></div></header></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><header class="fh-head" data-fh="HGR-2.3"><span class="fh-icon-tile" data-tone="sky" data-fh="CUB" data-fh-slot="mark"><i class="fh-icon fh-icon--table-2" aria-hidden="true"></i></span><div class="fh-head__text"><p class="fh-head__eyebrow">Pipeline</p><h3 class="fh-head__title" data-fh-slot="title">Deals<span class="fh-badge fh-badge--count" data-fh="BDG" data-fh-slot="count">24</span></h3><p class="fh-meta-line" data-fh="MLN-1.1" data-fh-slot="meta"><span>Updated 2 minutes ago</span></p></div><div class="fh-head__end"><button class="fh-button fh-button--ghost" type="button" data-fh="BTN" data-fh-slot="end">Add</button></div></header></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><header class="fh-head" data-fh="HGR-2.3"><span class="fh-icon-tile" data-tone="sky" data-fh="CUB" data-fh-slot="mark"><i class="fh-icon fh-icon--table-2" aria-hidden="true"></i></span><div class="fh-head__text"><p class="fh-head__eyebrow">Pipeline</p><h3 class="fh-head__title" data-fh-slot="title">Deals<span class="fh-badge fh-badge--count" data-fh="BDG" data-fh-slot="count">24</span></h3><p class="fh-meta-line" data-fh="MLN-1.1" data-fh-slot="meta"><span>Updated 2 minutes ago</span></p></div><div class="fh-head__end"><button class="fh-button fh-button--ghost" type="button" data-fh="BTN" data-fh-slot="end">Add</button></div></header></div></div>
+
+<!-- HGR-2.4 · Head › Ruled -->
+<div class="fh-cluster" style="flex-wrap: nowrap; align-items: flex-start"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><header class="fh-head fh-head--ruled" data-fh="HGR-2.4"><span class="fh-icon-tile" data-tone="sky" data-fh="CUB" data-fh-slot="mark"><i class="fh-icon fh-icon--table-2" aria-hidden="true"></i></span><div class="fh-head__text"><h3 class="fh-head__title" data-fh-slot="title">Deals<span class="fh-badge fh-badge--count" data-fh="BDG" data-fh-slot="count">24</span></h3></div><div class="fh-head__end"><button class="fh-button fh-button--ghost" type="button" data-fh="BTN" data-fh-slot="end">Fields</button></div></header></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><header class="fh-head fh-head--ruled" data-fh="HGR-2.4"><span class="fh-icon-tile" data-tone="sky" data-fh="CUB" data-fh-slot="mark"><i class="fh-icon fh-icon--table-2" aria-hidden="true"></i></span><div class="fh-head__text"><h3 class="fh-head__title" data-fh-slot="title">Deals<span class="fh-badge fh-badge--count" data-fh="BDG" data-fh-slot="count">24</span></h3></div><div class="fh-head__end"><button class="fh-button fh-button--ghost" type="button" data-fh="BTN" data-fh-slot="end">Fields</button></div></header></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><header class="fh-head fh-head--ruled" data-fh="HGR-2.4"><span class="fh-icon-tile" data-tone="sky" data-fh="CUB" data-fh-slot="mark"><i class="fh-icon fh-icon--table-2" aria-hidden="true"></i></span><div class="fh-head__text"><h3 class="fh-head__title" data-fh-slot="title">Deals<span class="fh-badge fh-badge--count" data-fh="BDG" data-fh-slot="count">24</span></h3></div><div class="fh-head__end"><button class="fh-button fh-button--ghost" type="button" data-fh="BTN" data-fh-slot="end">Fields</button></div></header></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><header class="fh-head fh-head--ruled" data-fh="HGR-2.4"><span class="fh-icon-tile" data-tone="sky" data-fh="CUB" data-fh-slot="mark"><i class="fh-icon fh-icon--table-2" aria-hidden="true"></i></span><div class="fh-head__text"><h3 class="fh-head__title" data-fh-slot="title">Deals<span class="fh-badge fh-badge--count" data-fh="BDG" data-fh-slot="count">24</span></h3></div><div class="fh-head__end"><button class="fh-button fh-button--ghost" type="button" data-fh="BTN" data-fh-slot="end">Fields</button></div></header></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><header class="fh-head fh-head--ruled" data-fh="HGR-2.4"><span class="fh-icon-tile" data-tone="sky" data-fh="CUB" data-fh-slot="mark"><i class="fh-icon fh-icon--table-2" aria-hidden="true"></i></span><div class="fh-head__text"><h3 class="fh-head__title" data-fh-slot="title">Deals<span class="fh-badge fh-badge--count" data-fh="BDG" data-fh-slot="count">24</span></h3></div><div class="fh-head__end"><button class="fh-button fh-button--ghost" type="button" data-fh="BTN" data-fh-slot="end">Fields</button></div></header></div></div>
+
+<!-- HGR-2.5 · Head › Toggle -->
+<div class="fh-cluster" style="flex-wrap: nowrap; align-items: flex-start"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><details open><summary class="fh-head fh-head--toggle" data-fh="HGR-2.5"><i class="fh-icon fh-icon--clock" aria-hidden="true" data-fh-slot="icon"></i><div class="fh-head__text"><h3 class="fh-head__title" data-fh-slot="title">Runs</h3></div><span class="fh-head__end"><span class="fh-badge fh-badge--label" data-fh="BDG" data-fh-slot="end">9 steps</span></span></summary></details></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><details open><summary class="fh-head fh-head--toggle" data-fh="HGR-2.5"><i class="fh-icon fh-icon--clock" aria-hidden="true" data-fh-slot="icon"></i><div class="fh-head__text"><h3 class="fh-head__title" data-fh-slot="title">Runs</h3></div><span class="fh-head__end"><span class="fh-badge fh-badge--label" data-fh="BDG" data-fh-slot="end">9 steps</span></span></summary></details></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><details open><summary class="fh-head fh-head--toggle" data-fh="HGR-2.5"><i class="fh-icon fh-icon--clock" aria-hidden="true" data-fh-slot="icon"></i><div class="fh-head__text"><h3 class="fh-head__title" data-fh-slot="title">Runs</h3></div><span class="fh-head__end"><span class="fh-badge fh-badge--label" data-fh="BDG" data-fh-slot="end">9 steps</span></span></summary></details></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><details open><summary class="fh-head fh-head--toggle" data-fh="HGR-2.5"><i class="fh-icon fh-icon--clock" aria-hidden="true" data-fh-slot="icon"></i><div class="fh-head__text"><h3 class="fh-head__title" data-fh-slot="title">Runs</h3></div><span class="fh-head__end"><span class="fh-badge fh-badge--label" data-fh="BDG" data-fh-slot="end">9 steps</span></span></summary></details></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><details open><summary class="fh-head fh-head--toggle" data-fh="HGR-2.5"><i class="fh-icon fh-icon--clock" aria-hidden="true" data-fh-slot="icon"></i><div class="fh-head__text"><h3 class="fh-head__title" data-fh-slot="title">Runs</h3></div><span class="fh-head__end"><span class="fh-badge fh-badge--label" data-fh="BDG" data-fh-slot="end">9 steps</span></span></summary></details></div></div>
+```
+
+### MLN · Meta line
+
+The quiet line of facts beside or under a title: a time, a count, a state, who. Each fact is its own item and the line draws the dots, so nobody types them. Built from parts: a Stamp for a time, an Avatar and a name for who, a Badge for a state (parts get the gap, not a dot). One size sets the text and every part; a face never stands taller than the line. Neutral, never the accent. Each row runs extra small to extra large.
+
+```html
+<!-- MLN-1.1 · Meta line › Line -->
+<div class="fh-cluster" style="flex-wrap: nowrap; align-items: flex-start"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><p class="fh-meta-line" data-fh="MLN-1.1"><span>Legal intake</span><span>14 leads today</span><span>2 open</span></p></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><p class="fh-meta-line" data-fh="MLN-1.1"><span>Legal intake</span><span>14 leads today</span><span>2 open</span></p></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><p class="fh-meta-line" data-fh="MLN-1.1"><span>Legal intake</span><span>14 leads today</span><span>2 open</span></p></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><p class="fh-meta-line" data-fh="MLN-1.1"><span>Legal intake</span><span>14 leads today</span><span>2 open</span></p></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><p class="fh-meta-line" data-fh="MLN-1.1"><span>Legal intake</span><span>14 leads today</span><span>2 open</span></p></div></div>
+
+<!-- MLN-1.2 · Meta line › Caps -->
+<div class="fh-cluster" style="flex-wrap: nowrap; align-items: flex-start"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><p class="fh-meta-line fh-meta-line--caps" data-fh="MLN-1.2"><span>7 businesses</span><span>5 owned</span></p></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><p class="fh-meta-line fh-meta-line--caps" data-fh="MLN-1.2"><span>7 businesses</span><span>5 owned</span></p></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><p class="fh-meta-line fh-meta-line--caps" data-fh="MLN-1.2"><span>7 businesses</span><span>5 owned</span></p></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><p class="fh-meta-line fh-meta-line--caps" data-fh="MLN-1.2"><span>7 businesses</span><span>5 owned</span></p></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><p class="fh-meta-line fh-meta-line--caps" data-fh="MLN-1.2"><span>7 businesses</span><span>5 owned</span></p></div></div>
+
+<!-- MLN-1.3 · Meta line › People -->
+<div class="fh-cluster" style="flex-wrap: nowrap; align-items: flex-start"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><p class="fh-meta-line" data-fh="MLN-1.3"><span class="fh-meta-line__who"><span class="fh-avatar fh-avatar--circle fh-avatar--generated" data-kind="person" data-tone="sky" role="img" aria-label="Rascode" data-fh="AVT" data-fh-slot="who">JR</span>Rascode</span><time class="fh-stamp" datetime="2026-11-19T16:40" data-fh="STM" data-fh-slot="time">2h ago</time></p></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><p class="fh-meta-line" data-fh="MLN-1.3"><span class="fh-meta-line__who"><span class="fh-avatar fh-avatar--circle fh-avatar--generated" data-kind="person" data-tone="sky" role="img" aria-label="Rascode" data-fh="AVT" data-fh-slot="who">JR</span>Rascode</span><time class="fh-stamp" datetime="2026-11-19T16:40" data-fh="STM" data-fh-slot="time">2h ago</time></p></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><p class="fh-meta-line" data-fh="MLN-1.3"><span class="fh-meta-line__who"><span class="fh-avatar fh-avatar--circle fh-avatar--generated" data-kind="person" data-tone="sky" role="img" aria-label="Rascode" data-fh="AVT" data-fh-slot="who">JR</span>Rascode</span><time class="fh-stamp" datetime="2026-11-19T16:40" data-fh="STM" data-fh-slot="time">2h ago</time></p></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><p class="fh-meta-line" data-fh="MLN-1.3"><span class="fh-meta-line__who"><span class="fh-avatar fh-avatar--circle fh-avatar--generated" data-kind="person" data-tone="sky" role="img" aria-label="Rascode" data-fh="AVT" data-fh-slot="who">JR</span>Rascode</span><time class="fh-stamp" datetime="2026-11-19T16:40" data-fh="STM" data-fh-slot="time">2h ago</time></p></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><p class="fh-meta-line" data-fh="MLN-1.3"><span class="fh-meta-line__who"><span class="fh-avatar fh-avatar--circle fh-avatar--generated" data-kind="person" data-tone="sky" role="img" aria-label="Rascode" data-fh="AVT" data-fh-slot="who">JR</span>Rascode</span><time class="fh-stamp" datetime="2026-11-19T16:40" data-fh="STM" data-fh-slot="time">2h ago</time></p></div></div>
+
+<!-- MLN-1.4 · Meta line › State -->
+<div class="fh-cluster" style="flex-wrap: nowrap; align-items: flex-start"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><p class="fh-meta-line" data-fh="MLN-1.4"><span>Due 31 Dec</span><span>3 goals</span><span class="fh-badge fh-badge--label" data-tone="lime" data-fh="BDG" data-fh-slot="kind">Live</span></p></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><p class="fh-meta-line" data-fh="MLN-1.4"><span>Due 31 Dec</span><span>3 goals</span><span class="fh-badge fh-badge--label" data-tone="lime" data-fh="BDG" data-fh-slot="kind">Live</span></p></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><p class="fh-meta-line" data-fh="MLN-1.4"><span>Due 31 Dec</span><span>3 goals</span><span class="fh-badge fh-badge--label" data-tone="lime" data-fh="BDG" data-fh-slot="kind">Live</span></p></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><p class="fh-meta-line" data-fh="MLN-1.4"><span>Due 31 Dec</span><span>3 goals</span><span class="fh-badge fh-badge--label" data-tone="lime" data-fh="BDG" data-fh-slot="kind">Live</span></p></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><p class="fh-meta-line" data-fh="MLN-1.4"><span>Due 31 Dec</span><span>3 goals</span><span class="fh-badge fh-badge--label" data-tone="lime" data-fh="BDG" data-fh-slot="kind">Live</span></p></div></div>
+```
+
+### XPL · Exploded view
+
+A part taken apart into its layers, tilted and stacked top to bottom: Tokens, Classes and attributes, Markup, Anatomy, and the Rendered part, solid, at the bottom, with the ghosted layers above it. Each layer has a dot-and-line callout. Pick a callout or a plate and that layer lifts and slides left, a line sweeps across it once, its callout line draws in, a pill on the left names it, and the other layers dim. Every part page draws one. Motion is the motion contract only, and it is still under reduced motion. `exploded-view.js` (`@rascode/firehorse/exploded-view`) adds click-to-select and the arrow keys; without it the pressed callout's layer is shown.
+
+```html
+<!-- XPL-1.1 · Exploded view › Exploded view -->
+<section class="fh-exploded" aria-label="Exploded view of the Button" data-fh="XPL-1.1">
+  <header class="fh-exploded__head"><p class="fh-exploded__title">Exploded view</p><p class="fh-exploded__meta">BTN-1.1 Solid · M · 1 : 1</p><p class="fh-exploded__count">5 layers · top to bottom</p></header>
+  <ol class="fh-exploded__layers">
+    <li class="fh-exploded__layer" data-layer="tokens">
+      <span class="fh-exploded__pill" aria-hidden="true">05 · Tokens</span>
+      <div class="fh-exploded__plate"><span class="fh-exploded__plate-name">05 · Tokens</span><ul class="fh-exploded__chips"><li class="fh-exploded__chip"><i style="background: var(--fh-color-primary)"></i>--fh-color-primary</li><li class="fh-exploded__chip"><i style="background: var(--fh-color-on-primary)"></i>--fh-color-on-primary</li><li class="fh-exploded__chip">--fh-size-control</li><li class="fh-exploded__chip">--fh-size-control-pad</li><li class="fh-exploded__chip">--fh-size-control-caps</li><li class="fh-exploded__chip">--fh-radius-sm</li><li class="fh-exploded__chip">--fh-border-thin</li></ul></div>
+      <span class="fh-exploded__lead" aria-hidden="true"></span>
+      <button class="fh-exploded__callout" type="button" aria-pressed="false"><span class="fh-exploded__num">05</span><span class="fh-exploded__text"><b class="fh-exploded__name">Tokens <small>What it reads</small></b><span class="fh-exploded__note">Fill <code>--fh-color-primary</code>, text <code>--fh-color-on-primary</code>, height <code>--fh-size-control</code>, corner <code>--fh-radius-sm</code>. Theme it with the --fh-button-* knobs.</span></span></button>
+    </li>
+    <li class="fh-exploded__layer" data-layer="classes">
+      <span class="fh-exploded__pill" aria-hidden="true">04 · Classes</span>
+      <div class="fh-exploded__plate"><span class="fh-exploded__plate-name">04 · Classes and attributes</span><ul class="fh-exploded__chips"><li class="fh-exploded__chip" data-on>.fh-button</li><li class="fh-exploded__chip">--soft</li><li class="fh-exploded__chip">--etched</li><li class="fh-exploded__chip">--ghost</li><li class="fh-exploded__chip">--pill</li><li class="fh-exploded__chip">--icon</li><li class="fh-exploded__chip">[data-tone]</li><li class="fh-exploded__chip" data-on>[data-fh-size]</li></ul></div>
+      <span class="fh-exploded__lead" aria-hidden="true"></span>
+      <button class="fh-exploded__callout" type="button" aria-pressed="false"><span class="fh-exploded__num">04</span><span class="fh-exploded__text"><b class="fh-exploded__name">Classes and attributes <small>How you pick it</small></b><span class="fh-exploded__note">One class, <code>.fh-button</code>. Style --soft, --etched, --ghost; shape --pill, --icon. Tone by <code>data-tone</code>, size by <code>data-fh-size</code>. No size classes.</span></span></button>
+    </li>
+    <li class="fh-exploded__layer" data-layer="markup">
+      <span class="fh-exploded__pill" aria-hidden="true">03 · Markup</span>
+      <div class="fh-exploded__plate"><span class="fh-exploded__plate-name">03 · Markup</span><pre class="fh-exploded__code">&lt;a <b>class</b>=<em>"fh-button"</em> <b>href</b>=<em>"/contact"</em>
+   <b>data-fh</b>=<em>"BTN-1.1"</em>&gt;
+  &lt;span <b>class</b>=<em>"fh-roll"</em>&gt;Discuss a project&lt;/span&gt;
+&lt;/a&gt;</pre></div>
+      <span class="fh-exploded__lead" aria-hidden="true"></span>
+      <button class="fh-exploded__callout" type="button" aria-pressed="true"><span class="fh-exploded__num">03</span><span class="fh-exploded__text"><b class="fh-exploded__name">Markup <small>What you write</small></b><span class="fh-exploded__note">An <code>a</code> or a <code>button</code> with the class and its Index ID in <code>data-fh</code>, so the audit can trace it. The label sits in <code>fh-roll</code>.</span></span></button>
+    </li>
+    <li class="fh-exploded__layer" data-layer="anatomy">
+      <span class="fh-exploded__pill" aria-hidden="true">02 · Anatomy</span>
+      <div class="fh-exploded__plate"><span class="fh-exploded__plate-name">02 · Anatomy</span><div class="fh-exploded__anatomy" data-label="Frame · .fh-button" data-note="Radius · --fh-radius-sm"><span class="fh-exploded__rail">Control rail</span><span class="fh-exploded__part">Label · .fh-roll</span></div></div>
+      <span class="fh-exploded__lead" aria-hidden="true"></span>
+      <button class="fh-exploded__callout" type="button" aria-pressed="false"><span class="fh-exploded__num">02</span><span class="fh-exploded__text"><b class="fh-exploded__name">Anatomy <small>What it is made of</small></b><span class="fh-exploded__note">A frame on the control rail and a label in mono caps. Solid text buttons add the up-right arrow on their own.</span></span></button>
+    </li>
+    <li class="fh-exploded__layer fh-exploded__layer--base" data-layer="rendered">
+      <span class="fh-exploded__pill" aria-hidden="true">01 · Rendered</span>
+      <div class="fh-exploded__plate"><span class="fh-exploded__plate-name">01 · Rendered</span><a class="fh-button" href="#c-exploded-view" tabindex="-1" data-fh="BTN-1.1" data-fh-slot="stage"><span class="fh-roll">Discuss a project</span></a></div>
+      <span class="fh-exploded__lead" aria-hidden="true"></span>
+      <button class="fh-exploded__callout" type="button" aria-pressed="false"><span class="fh-exploded__num">01</span><span class="fh-exploded__text"><b class="fh-exploded__name">Rendered <small>What people see</small></b><span class="fh-exploded__note">BTN-1.1 Solid at M, live, in the page's scheme.</span></span></button>
+    </li>
+  </ol>
+</section>
+```
+
+### LGS · Logo strip
+
+Grayscale marks that come to full colour on hover. Add `fh-logos--marquee` for an endless scroll (duplicate the list once). Only show logos you have permission to use.
+
+```html
+<!-- LGS-1.1 · Logo strip › Logo strip -->
+<ul class="fh-logos" data-fh="LGS-1.1">
+  <li><svg viewBox="0 0 120 24" width="120" height="24" aria-label="Northwind"><text x="0" y="18" font-size="16" font-family="system-ui,sans-serif" fill="currentColor">Northwind</text></svg></li>
+  <li><svg viewBox="0 0 100 24" width="100" height="24" aria-label="Halcyon"><text x="0" y="18" font-size="16" font-family="system-ui,sans-serif" fill="currentColor">Halcyon</text></svg></li>
+  <li><svg viewBox="0 0 90 24" width="90" height="24" aria-label="Voltline"><text x="0" y="18" font-size="16" font-family="system-ui,sans-serif" fill="currentColor">Voltline</text></svg></li>
+  <li><svg viewBox="0 0 80 24" width="80" height="24" aria-label="Lumen"><text x="0" y="18" font-size="16" font-family="system-ui,sans-serif" fill="currentColor">Lumen</text></svg></li>
+</ul>
+```
+
+### CRD · Card in a ruled grid
+
+Dashed cells that share their rules, a tone-colored meta line, and a title link that covers the whole card. Narrow cards stack their footer.
+
+```html
+<div class="fh-grid fh-grid--ruled fh-grid--etched" data-cols="3">
+  <article class="fh-card" data-tone="sky" data-fh="CRD">
+    <p class="fh-card__meta" data-fh-slot="meta">Agents</p>
+    <h3 class="fh-card__title" data-fh-slot="title"><a href="#c-card">Lead follow-up agent</a></h3>
+    <p class="fh-card__body" data-fh-slot="body">Answers, books and follows up on your own channels, around the clock.</p>
+    <footer class="fh-card__footer">
+      <p class="fh-card__price" data-fh-slot="value">Monthly <b>$1,700</b></p>
+      <span class="fh-action" data-tone data-fh="ACT-1" data-fh-slot="link">Meet Wes</span>
+    </footer>
+  </article>
+  <article class="fh-card" data-tone="teal" data-fh="CRD">
+    <p class="fh-card__meta" data-fh-slot="meta">Data architecture</p>
+    <h3 class="fh-card__title" data-fh-slot="title"><a href="#c-card">Schema design</a></h3>
+    <p class="fh-card__body" data-fh-slot="body">Data models that match how the business actually runs.</p>
+    <footer class="fh-card__footer">
+      <p class="fh-card__price" data-fh-slot="value">From <b>$1,250</b></p>
+      <span class="fh-action" data-tone data-fh="ACT-1" data-fh-slot="link">View</span>
+    </footer>
+  </article>
+  <article class="fh-card" data-tone="orange" data-fh="CRD">
+    <p class="fh-card__meta" data-fh-slot="meta">Automation</p>
+    <h3 class="fh-card__title" data-fh-slot="title"><a href="#c-card">Process automation</a></h3>
+    <p class="fh-card__body" data-fh-slot="body">Hand-offs that happen on their own, with an audit trail.</p>
+    <footer class="fh-card__footer">
+      <p class="fh-card__price" data-fh-slot="value">From <b>$2,400</b></p>
+      <span class="fh-action" data-tone data-fh="ACT-1" data-fh-slot="link">View</span>
+    </footer>
+  </article>
+</div>
+```
+
+### TIL · Tiles
+
+Open tiles on one ruled grid: a solid icon block in the tile's tone, a numbered mono eyebrow, a large title and a muted note, the arrow top right. Index tiles go somewhere; launch tiles do something. A tile that picks one is an Option (OPT, on the Forms page).
+
+```html
+<!-- TIL-1.1 · Index tiles › Index tile -->
+<ul class="fh-tiles fh-tiles--lg" data-fh="TIL-1.1">
+  <li><a class="fh-tile" href="#c-tiles" data-tone="teal" data-fh="TIL" data-fh-slot="items"><span class="fh-tile__cube" data-fh-slot="media"><i class="fh-icon fh-icon--book-open" aria-hidden="true"></i></span><small class="fh-tile__eyebrow" data-fh-slot="eyebrow">01 · Guide</small><b class="fh-tile__title" data-fh-slot="title">Guidelines</b><span class="fh-tile__note" data-fh-slot="note">The rules every Rascode design system follows.</span><i class="fh-icon fh-icon--arrow-right fh-tile__go" aria-hidden="true" data-fh-slot="link"></i></a></li>
+  <li><a class="fh-tile" href="#c-tiles" data-tone="violet" data-fh="TIL" data-fh-slot="items"><span class="fh-tile__cube" data-fh-slot="media"><i class="fh-icon fh-icon--layers" aria-hidden="true"></i></span><small class="fh-tile__eyebrow" data-fh-slot="eyebrow">02 · 6 families</small><b class="fh-tile__title" data-fh-slot="title">Foundations</b><span class="fh-tile__note" data-fh-slot="note">Tones, type, space, radius and every token.</span><i class="fh-icon fh-icon--arrow-right fh-tile__go" aria-hidden="true" data-fh-slot="link"></i></a></li>
+  <li><a class="fh-tile" href="#c-tiles" data-tone="rose" data-fh="TIL" data-fh-slot="items"><span class="fh-tile__cube" data-fh-slot="media"><i class="fh-icon fh-icon--layout-grid" aria-hidden="true"></i></span><small class="fh-tile__eyebrow" data-fh-slot="eyebrow">03 · 4 families</small><b class="fh-tile__title" data-fh-slot="title">Layout</b><span class="fh-tile__note" data-fh-slot="note">The frame, container queries and the auto grid.</span><i class="fh-icon fh-icon--arrow-right fh-tile__go" aria-hidden="true" data-fh-slot="link"></i></a></li>
+</ul>
+
+<!-- TIL-1.2 · Index tiles › Row -->
+<ul class="fh-tiles" style="--fh-tiles-min: 16rem" data-fh="TIL-1.2">
+  <li><a class="fh-tile fh-tile--row" href="#c-tiles" data-tone="neutral" data-fh="TIL" data-fh-slot="items"><span class="fh-tile__cube" data-fh-slot="media"><i class="fh-icon fh-icon--book-open" aria-hidden="true"></i></span><b class="fh-tile__title" data-fh-slot="title">Guidelines</b><span class="fh-tile__note" data-fh-slot="note">How to use it well</span><small class="fh-tile__eyebrow" data-fh-slot="eyebrow">01</small><i class="fh-icon fh-icon--arrow-up-right fh-tile__go" aria-hidden="true" data-fh-slot="link"></i></a></li>
+  <li><a class="fh-tile fh-tile--row" href="#c-tiles" data-tone="accent" data-fh="TIL" data-fh-slot="items"><span class="fh-tile__cube" data-fh-slot="media"><i class="fh-icon fh-icon--box" aria-hidden="true"></i></span><b class="fh-tile__title" data-fh-slot="title">Components</b><span class="fh-tile__note" data-fh-slot="note">Every fh-* part</span><small class="fh-tile__eyebrow" data-fh-slot="eyebrow">02</small><i class="fh-icon fh-icon--arrow-up-right fh-tile__go" aria-hidden="true" data-fh-slot="link"></i></a></li>
+  <li><a class="fh-tile fh-tile--row" href="#c-tiles" data-tone="teal" data-fh="TIL" data-fh-slot="items"><span class="fh-tile__cube" data-fh-slot="media"><i class="fh-icon fh-icon--pen-line" aria-hidden="true"></i></span><b class="fh-tile__title" data-fh-slot="title">Forms</b><span class="fh-tile__note" data-fh-slot="note">Inputs and flows</span><small class="fh-tile__eyebrow" data-fh-slot="eyebrow">03</small><i class="fh-icon fh-icon--arrow-up-right fh-tile__go" aria-hidden="true" data-fh-slot="link"></i></a></li>
+</ul>
+
+<!-- TIL-2.1 · Launch tiles › Launch tile -->
+<div class="fh-tiles fh-tiles--launch" data-fh="TIL-2.1">
+  <button class="fh-tile" type="button" data-tone="violet" data-fh="TIL" data-fh-slot="items"><span class="fh-tile__cube" data-fh-slot="media"><i class="fh-icon fh-icon--sparkles" aria-hidden="true"></i></span><small class="fh-tile__eyebrow" data-fh-slot="eyebrow">01</small><b class="fh-tile__title" data-fh-slot="title">Claude</b><span class="fh-tile__note" data-fh-slot="note">Anthropic</span><i class="fh-icon fh-icon--arrow-up-right fh-tile__go" aria-hidden="true" data-fh-slot="link"></i></button>
+  <button class="fh-tile" type="button" data-tone="fuchsia" data-fh="TIL" data-fh-slot="items"><span class="fh-tile__cube" data-fh-slot="media"><i class="fh-icon fh-icon--bot" aria-hidden="true"></i></span><small class="fh-tile__eyebrow" data-fh-slot="eyebrow">02</small><b class="fh-tile__title" data-fh-slot="title">ChatGPT</b><span class="fh-tile__note" data-fh-slot="note">OpenAI</span><i class="fh-icon fh-icon--arrow-up-right fh-tile__go" aria-hidden="true" data-fh-slot="link"></i></button>
+  <button class="fh-tile" type="button" data-tone="neutral" data-fh="TIL" data-fh-slot="items"><span class="fh-tile__cube" data-fh-slot="media"><i class="fh-icon fh-icon--terminal" aria-hidden="true"></i></span><small class="fh-tile__eyebrow" data-fh-slot="eyebrow">03</small><b class="fh-tile__title" data-fh-slot="title">Cursor</b><span class="fh-tile__note" data-fh-slot="note">Agent in your editor</span><i class="fh-icon fh-icon--arrow-up-right fh-tile__go" aria-hidden="true" data-fh-slot="link"></i></button>
+  <button class="fh-tile" type="button" data-tone="lime" data-fh="TIL" data-fh-slot="items"><span class="fh-tile__cube" data-fh-slot="media"><i class="fh-icon fh-icon--heart" aria-hidden="true"></i></span><small class="fh-tile__eyebrow" data-fh-slot="eyebrow">04</small><b class="fh-tile__title" data-fh-slot="title">Lovable</b><span class="fh-tile__note" data-fh-slot="note">Builds the app</span><i class="fh-icon fh-icon--arrow-up-right fh-tile__go" aria-hidden="true" data-fh-slot="link"></i></button>
+</div>
+
+<!-- TIL-2.2 · Launch tiles › Compact -->
+<div class="fh-tiles fh-tiles--launch" data-fh="TIL-2.2">
+  <button class="fh-tile fh-tile--compact" type="button" data-tone="violet" data-fh="TIL" data-fh-slot="items"><span class="fh-tile__cube" data-fh-slot="media"><i class="fh-icon fh-icon--sparkles" aria-hidden="true"></i></span><b class="fh-tile__title" data-fh-slot="title">Claude</b><span class="fh-tile__note" data-fh-slot="note">Anthropic</span><i class="fh-icon fh-icon--arrow-up-right fh-tile__go" aria-hidden="true" data-fh-slot="link"></i></button>
+  <button class="fh-tile fh-tile--compact" type="button" data-tone="teal" data-fh="TIL" data-fh-slot="items"><span class="fh-tile__cube" data-fh-slot="media"><i class="fh-icon fh-icon--bot" aria-hidden="true"></i></span><b class="fh-tile__title" data-fh-slot="title">ChatGPT</b><span class="fh-tile__note" data-fh-slot="note">OpenAI</span><i class="fh-icon fh-icon--arrow-up-right fh-tile__go" aria-hidden="true" data-fh-slot="link"></i></button>
+  <button class="fh-tile fh-tile--compact" type="button" data-tone="rose" data-fh="TIL" data-fh-slot="items"><span class="fh-tile__cube" data-fh-slot="media"><i class="fh-icon fh-icon--heart" aria-hidden="true"></i></span><b class="fh-tile__title" data-fh-slot="title">Lovable</b><span class="fh-tile__note" data-fh-slot="note">Builds the app</span><i class="fh-icon fh-icon--arrow-up-right fh-tile__go" aria-hidden="true" data-fh-slot="link"></i></button>
+  <button class="fh-tile fh-tile--compact" type="button" data-tone="sky" data-fh="TIL" data-fh-slot="items"><span class="fh-tile__cube" data-fh-slot="media"><i class="fh-icon fh-icon--search" aria-hidden="true"></i></span><b class="fh-tile__title" data-fh-slot="title">Perplexity</b><span class="fh-tile__note" data-fh-slot="note">Research the brief</span><i class="fh-icon fh-icon--arrow-up-right fh-tile__go" aria-hidden="true" data-fh-slot="link"></i></button>
+</div>
+
+<!-- TIL-2.3 · Launch tiles › Command -->
+<div class="fh-tiles fh-tiles--launch" style="--fh-tiles-min: 12rem" data-fh="TIL-2.3">
+  <button class="fh-tile fh-tile--command" type="button" data-tone="violet" data-fh="TIL" data-fh-slot="items"><b class="fh-tile__title" data-fh-slot="title">Claude Code</b><code>claude "…"</code><i class="fh-icon fh-icon--copy fh-tile__go" aria-hidden="true" data-fh-slot="link"></i></button>
+  <button class="fh-tile fh-tile--command" type="button" data-tone="teal" data-fh="TIL" data-fh-slot="items"><b class="fh-tile__title" data-fh-slot="title">Codex CLI</b><code>codex "…"</code><i class="fh-icon fh-icon--copy fh-tile__go" aria-hidden="true" data-fh-slot="link"></i></button>
+  <button class="fh-tile fh-tile--command" type="button" data-tone="sky" data-fh="TIL" data-fh-slot="items"><b class="fh-tile__title" data-fh-slot="title">Gemini CLI</b><code>gemini -p "…"</code><i class="fh-icon fh-icon--copy fh-tile__go" aria-hidden="true" data-fh-slot="link"></i></button>
+</div>
+```
+
+### NOD · Node
+
+The mark on a timeline, one per entry, joined by a rail: a dot (a status with data-tone), a ring for what is still to come, a live pulse for what is happening now, or an icon. A square lane on the inline rail with a halo of the canvas, so a rail behind it stops short. Neutral. Each row runs extra small to extra large.
+
+```html
+<!-- NOD-1.1 · Dot › Dot -->
+<div class="fh-cluster"><span data-fh-size="xs"><span class="fh-node" data-fh="NOD-1.1" aria-hidden="true"></span></span><span data-fh-size="sm"><span class="fh-node" data-fh="NOD-1.1" aria-hidden="true"></span></span><span data-fh-size="md"><span class="fh-node" data-fh="NOD-1.1" aria-hidden="true"></span></span><span data-fh-size="lg"><span class="fh-node" data-fh="NOD-1.1" aria-hidden="true"></span></span><span data-fh-size="xl"><span class="fh-node" data-fh="NOD-1.1" aria-hidden="true"></span></span></div>
+
+<!-- NOD-1.2 · Dot › Dot, toned -->
+<div class="fh-cluster"><span data-fh-size="xs"><span class="fh-node" data-fh="NOD-1.2" data-tone="lime" aria-hidden="true"></span></span><span data-fh-size="sm"><span class="fh-node" data-fh="NOD-1.2" data-tone="lime" aria-hidden="true"></span></span><span data-fh-size="md"><span class="fh-node" data-fh="NOD-1.2" data-tone="lime" aria-hidden="true"></span></span><span data-fh-size="lg"><span class="fh-node" data-fh="NOD-1.2" data-tone="lime" aria-hidden="true"></span></span><span data-fh-size="xl"><span class="fh-node" data-fh="NOD-1.2" data-tone="lime" aria-hidden="true"></span></span></div>
+
+<!-- NOD-1.3 · Dot › Ring -->
+<div class="fh-cluster"><span data-fh-size="xs"><span class="fh-node fh-node--ring" data-fh="NOD-1.3" aria-hidden="true"></span></span><span data-fh-size="sm"><span class="fh-node fh-node--ring" data-fh="NOD-1.3" aria-hidden="true"></span></span><span data-fh-size="md"><span class="fh-node fh-node--ring" data-fh="NOD-1.3" aria-hidden="true"></span></span><span data-fh-size="lg"><span class="fh-node fh-node--ring" data-fh="NOD-1.3" aria-hidden="true"></span></span><span data-fh-size="xl"><span class="fh-node fh-node--ring" data-fh="NOD-1.3" aria-hidden="true"></span></span></div>
+
+<!-- NOD-1.4 · Dot › Live -->
+<div class="fh-cluster"><span data-fh-size="xs"><span class="fh-node fh-node--live" data-fh="NOD-1.4" aria-hidden="true"></span></span><span data-fh-size="sm"><span class="fh-node fh-node--live" data-fh="NOD-1.4" aria-hidden="true"></span></span><span data-fh-size="md"><span class="fh-node fh-node--live" data-fh="NOD-1.4" aria-hidden="true"></span></span><span data-fh-size="lg"><span class="fh-node fh-node--live" data-fh="NOD-1.4" aria-hidden="true"></span></span><span data-fh-size="xl"><span class="fh-node fh-node--live" data-fh="NOD-1.4" aria-hidden="true"></span></span></div>
+
+<!-- NOD-2.1 · Icon › Icon -->
+<div class="fh-cluster"><span data-fh-size="xs"><span class="fh-node fh-node--icon" data-fh="NOD-2.1"><i class="fh-icon fh-icon--check" aria-hidden="true"></i></span></span><span data-fh-size="sm"><span class="fh-node fh-node--icon" data-fh="NOD-2.1"><i class="fh-icon fh-icon--check" aria-hidden="true"></i></span></span><span data-fh-size="md"><span class="fh-node fh-node--icon" data-fh="NOD-2.1"><i class="fh-icon fh-icon--check" aria-hidden="true"></i></span></span><span data-fh-size="lg"><span class="fh-node fh-node--icon" data-fh="NOD-2.1"><i class="fh-icon fh-icon--check" aria-hidden="true"></i></span></span><span data-fh-size="xl"><span class="fh-node fh-node--icon" data-fh="NOD-2.1"><i class="fh-icon fh-icon--check" aria-hidden="true"></i></span></span></div>
+
+<!-- NOD-2.2 · Icon › Icon, solid -->
+<div class="fh-cluster"><span data-fh-size="xs"><span class="fh-node fh-node--icon fh-node--solid" data-fh="NOD-2.2"><i class="fh-icon fh-icon--check" aria-hidden="true"></i></span></span><span data-fh-size="sm"><span class="fh-node fh-node--icon fh-node--solid" data-fh="NOD-2.2"><i class="fh-icon fh-icon--check" aria-hidden="true"></i></span></span><span data-fh-size="md"><span class="fh-node fh-node--icon fh-node--solid" data-fh="NOD-2.2"><i class="fh-icon fh-icon--check" aria-hidden="true"></i></span></span><span data-fh-size="lg"><span class="fh-node fh-node--icon fh-node--solid" data-fh="NOD-2.2"><i class="fh-icon fh-icon--check" aria-hidden="true"></i></span></span><span data-fh-size="xl"><span class="fh-node fh-node--icon fh-node--solid" data-fh="NOD-2.2"><i class="fh-icon fh-icon--check" aria-hidden="true"></i></span></span></div>
+```
+
+### RAL · Rail
+
+The line that joins two nodes: Etched (the default hairline dash), Solid, Dashed (heavier), Done (solid in the ink, or the tone) and Remaining (dotted and faint). It fills its track and stops short of each node by the gap rail, so the space steps with the size; the line stays a hairline. fh-rail--across turns it horizontal. Neutral. Each row runs extra small to extra large.
+
+```html
+<!-- RAL-1.1 · Line › Etched -->
+<div class="fh-cluster"><span data-fh-size="xs"><span class="fh-stack" style="--fh-gap: 0; align-items: center"><span class="fh-node" data-fh="NOD" aria-hidden="true"></span><span class="fh-rail" data-fh="RAL-1.1" aria-hidden="true"></span><span class="fh-node" data-fh="NOD" aria-hidden="true"></span></span></span><span data-fh-size="sm"><span class="fh-stack" style="--fh-gap: 0; align-items: center"><span class="fh-node" data-fh="NOD" aria-hidden="true"></span><span class="fh-rail" data-fh="RAL-1.1" aria-hidden="true"></span><span class="fh-node" data-fh="NOD" aria-hidden="true"></span></span></span><span data-fh-size="md"><span class="fh-stack" style="--fh-gap: 0; align-items: center"><span class="fh-node" data-fh="NOD" aria-hidden="true"></span><span class="fh-rail" data-fh="RAL-1.1" aria-hidden="true"></span><span class="fh-node" data-fh="NOD" aria-hidden="true"></span></span></span><span data-fh-size="lg"><span class="fh-stack" style="--fh-gap: 0; align-items: center"><span class="fh-node" data-fh="NOD" aria-hidden="true"></span><span class="fh-rail" data-fh="RAL-1.1" aria-hidden="true"></span><span class="fh-node" data-fh="NOD" aria-hidden="true"></span></span></span><span data-fh-size="xl"><span class="fh-stack" style="--fh-gap: 0; align-items: center"><span class="fh-node" data-fh="NOD" aria-hidden="true"></span><span class="fh-rail" data-fh="RAL-1.1" aria-hidden="true"></span><span class="fh-node" data-fh="NOD" aria-hidden="true"></span></span></span></div>
+
+<!-- RAL-1.2 · Line › Solid -->
+<div class="fh-cluster"><span data-fh-size="xs"><span class="fh-stack" style="--fh-gap: 0; align-items: center"><span class="fh-node" data-fh="NOD" aria-hidden="true"></span><span class="fh-rail fh-rail--solid" data-fh="RAL-1.2" aria-hidden="true"></span><span class="fh-node" data-fh="NOD" aria-hidden="true"></span></span></span><span data-fh-size="sm"><span class="fh-stack" style="--fh-gap: 0; align-items: center"><span class="fh-node" data-fh="NOD" aria-hidden="true"></span><span class="fh-rail fh-rail--solid" data-fh="RAL-1.2" aria-hidden="true"></span><span class="fh-node" data-fh="NOD" aria-hidden="true"></span></span></span><span data-fh-size="md"><span class="fh-stack" style="--fh-gap: 0; align-items: center"><span class="fh-node" data-fh="NOD" aria-hidden="true"></span><span class="fh-rail fh-rail--solid" data-fh="RAL-1.2" aria-hidden="true"></span><span class="fh-node" data-fh="NOD" aria-hidden="true"></span></span></span><span data-fh-size="lg"><span class="fh-stack" style="--fh-gap: 0; align-items: center"><span class="fh-node" data-fh="NOD" aria-hidden="true"></span><span class="fh-rail fh-rail--solid" data-fh="RAL-1.2" aria-hidden="true"></span><span class="fh-node" data-fh="NOD" aria-hidden="true"></span></span></span><span data-fh-size="xl"><span class="fh-stack" style="--fh-gap: 0; align-items: center"><span class="fh-node" data-fh="NOD" aria-hidden="true"></span><span class="fh-rail fh-rail--solid" data-fh="RAL-1.2" aria-hidden="true"></span><span class="fh-node" data-fh="NOD" aria-hidden="true"></span></span></span></div>
+
+<!-- RAL-1.3 · Line › Dashed -->
+<div class="fh-cluster"><span data-fh-size="xs"><span class="fh-stack" style="--fh-gap: 0; align-items: center"><span class="fh-node" data-fh="NOD" aria-hidden="true"></span><span class="fh-rail fh-rail--dashed" data-fh="RAL-1.3" aria-hidden="true"></span><span class="fh-node" data-fh="NOD" aria-hidden="true"></span></span></span><span data-fh-size="sm"><span class="fh-stack" style="--fh-gap: 0; align-items: center"><span class="fh-node" data-fh="NOD" aria-hidden="true"></span><span class="fh-rail fh-rail--dashed" data-fh="RAL-1.3" aria-hidden="true"></span><span class="fh-node" data-fh="NOD" aria-hidden="true"></span></span></span><span data-fh-size="md"><span class="fh-stack" style="--fh-gap: 0; align-items: center"><span class="fh-node" data-fh="NOD" aria-hidden="true"></span><span class="fh-rail fh-rail--dashed" data-fh="RAL-1.3" aria-hidden="true"></span><span class="fh-node" data-fh="NOD" aria-hidden="true"></span></span></span><span data-fh-size="lg"><span class="fh-stack" style="--fh-gap: 0; align-items: center"><span class="fh-node" data-fh="NOD" aria-hidden="true"></span><span class="fh-rail fh-rail--dashed" data-fh="RAL-1.3" aria-hidden="true"></span><span class="fh-node" data-fh="NOD" aria-hidden="true"></span></span></span><span data-fh-size="xl"><span class="fh-stack" style="--fh-gap: 0; align-items: center"><span class="fh-node" data-fh="NOD" aria-hidden="true"></span><span class="fh-rail fh-rail--dashed" data-fh="RAL-1.3" aria-hidden="true"></span><span class="fh-node" data-fh="NOD" aria-hidden="true"></span></span></span></div>
+
+<!-- RAL-2.1 · State › Done -->
+<div class="fh-cluster"><span data-fh-size="xs"><span class="fh-stack" style="--fh-gap: 0; align-items: center"><span class="fh-node" data-fh="NOD" aria-hidden="true"></span><span class="fh-rail fh-rail--done" data-fh="RAL-2.1" aria-hidden="true"></span><span class="fh-node" data-fh="NOD" aria-hidden="true"></span></span></span><span data-fh-size="sm"><span class="fh-stack" style="--fh-gap: 0; align-items: center"><span class="fh-node" data-fh="NOD" aria-hidden="true"></span><span class="fh-rail fh-rail--done" data-fh="RAL-2.1" aria-hidden="true"></span><span class="fh-node" data-fh="NOD" aria-hidden="true"></span></span></span><span data-fh-size="md"><span class="fh-stack" style="--fh-gap: 0; align-items: center"><span class="fh-node" data-fh="NOD" aria-hidden="true"></span><span class="fh-rail fh-rail--done" data-fh="RAL-2.1" aria-hidden="true"></span><span class="fh-node" data-fh="NOD" aria-hidden="true"></span></span></span><span data-fh-size="lg"><span class="fh-stack" style="--fh-gap: 0; align-items: center"><span class="fh-node" data-fh="NOD" aria-hidden="true"></span><span class="fh-rail fh-rail--done" data-fh="RAL-2.1" aria-hidden="true"></span><span class="fh-node" data-fh="NOD" aria-hidden="true"></span></span></span><span data-fh-size="xl"><span class="fh-stack" style="--fh-gap: 0; align-items: center"><span class="fh-node" data-fh="NOD" aria-hidden="true"></span><span class="fh-rail fh-rail--done" data-fh="RAL-2.1" aria-hidden="true"></span><span class="fh-node" data-fh="NOD" aria-hidden="true"></span></span></span></div>
+
+<!-- RAL-2.2 · State › Remaining -->
+<div class="fh-cluster"><span data-fh-size="xs"><span class="fh-stack" style="--fh-gap: 0; align-items: center"><span class="fh-node" data-fh="NOD" aria-hidden="true"></span><span class="fh-rail fh-rail--remaining" data-fh="RAL-2.2" aria-hidden="true"></span><span class="fh-node" data-fh="NOD" aria-hidden="true"></span></span></span><span data-fh-size="sm"><span class="fh-stack" style="--fh-gap: 0; align-items: center"><span class="fh-node" data-fh="NOD" aria-hidden="true"></span><span class="fh-rail fh-rail--remaining" data-fh="RAL-2.2" aria-hidden="true"></span><span class="fh-node" data-fh="NOD" aria-hidden="true"></span></span></span><span data-fh-size="md"><span class="fh-stack" style="--fh-gap: 0; align-items: center"><span class="fh-node" data-fh="NOD" aria-hidden="true"></span><span class="fh-rail fh-rail--remaining" data-fh="RAL-2.2" aria-hidden="true"></span><span class="fh-node" data-fh="NOD" aria-hidden="true"></span></span></span><span data-fh-size="lg"><span class="fh-stack" style="--fh-gap: 0; align-items: center"><span class="fh-node" data-fh="NOD" aria-hidden="true"></span><span class="fh-rail fh-rail--remaining" data-fh="RAL-2.2" aria-hidden="true"></span><span class="fh-node" data-fh="NOD" aria-hidden="true"></span></span></span><span data-fh-size="xl"><span class="fh-stack" style="--fh-gap: 0; align-items: center"><span class="fh-node" data-fh="NOD" aria-hidden="true"></span><span class="fh-rail fh-rail--remaining" data-fh="RAL-2.2" aria-hidden="true"></span><span class="fh-node" data-fh="NOD" aria-hidden="true"></span></span></span></div>
+```
+
+### STM · Stamp
+
+A time or a date in mono with tabular figures, in the subtle ink: absolute, relative or a range; caps for a date that heads a timeline entry; toned for now, due or late. It takes the caps rail's text, like a badge. Neutral. Each row runs extra small to extra large.
+
+```html
+<!-- STM-1.1 · Time › Absolute -->
+<div class="fh-cluster"><span data-fh-size="xs"><time class="fh-stamp" data-fh="STM-1.1" datetime="2026-11-19T20:41">8:41 PM</time></span><span data-fh-size="sm"><time class="fh-stamp" data-fh="STM-1.1" datetime="2026-11-19T20:41">8:41 PM</time></span><span data-fh-size="md"><time class="fh-stamp" data-fh="STM-1.1" datetime="2026-11-19T20:41">8:41 PM</time></span><span data-fh-size="lg"><time class="fh-stamp" data-fh="STM-1.1" datetime="2026-11-19T20:41">8:41 PM</time></span><span data-fh-size="xl"><time class="fh-stamp" data-fh="STM-1.1" datetime="2026-11-19T20:41">8:41 PM</time></span></div>
+
+<!-- STM-1.2 · Time › Relative -->
+<div class="fh-cluster"><span data-fh-size="xs"><time class="fh-stamp" data-fh="STM-1.2" datetime="2026-11-19T18:41">2h ago</time></span><span data-fh-size="sm"><time class="fh-stamp" data-fh="STM-1.2" datetime="2026-11-19T18:41">2h ago</time></span><span data-fh-size="md"><time class="fh-stamp" data-fh="STM-1.2" datetime="2026-11-19T18:41">2h ago</time></span><span data-fh-size="lg"><time class="fh-stamp" data-fh="STM-1.2" datetime="2026-11-19T18:41">2h ago</time></span><span data-fh-size="xl"><time class="fh-stamp" data-fh="STM-1.2" datetime="2026-11-19T18:41">2h ago</time></span></div>
+
+<!-- STM-1.3 · Time › Range -->
+<div class="fh-cluster"><span data-fh-size="xs"><span class="fh-stamp" data-fh="STM-1.3"><time datetime="2026-11-01">Nov 1</time><span class="fh-stamp__sep">–</span><time datetime="2026-11-09">Nov 9</time></span></span><span data-fh-size="sm"><span class="fh-stamp" data-fh="STM-1.3"><time datetime="2026-11-01">Nov 1</time><span class="fh-stamp__sep">–</span><time datetime="2026-11-09">Nov 9</time></span></span><span data-fh-size="md"><span class="fh-stamp" data-fh="STM-1.3"><time datetime="2026-11-01">Nov 1</time><span class="fh-stamp__sep">–</span><time datetime="2026-11-09">Nov 9</time></span></span><span data-fh-size="lg"><span class="fh-stamp" data-fh="STM-1.3"><time datetime="2026-11-01">Nov 1</time><span class="fh-stamp__sep">–</span><time datetime="2026-11-09">Nov 9</time></span></span><span data-fh-size="xl"><span class="fh-stamp" data-fh="STM-1.3"><time datetime="2026-11-01">Nov 1</time><span class="fh-stamp__sep">–</span><time datetime="2026-11-09">Nov 9</time></span></span></div>
+
+<!-- STM-2.1 · Look › Caps -->
+<div class="fh-cluster"><span data-fh-size="xs"><time class="fh-stamp fh-stamp--caps" data-fh="STM-2.1" datetime="2026-11-01">Nov 1</time></span><span data-fh-size="sm"><time class="fh-stamp fh-stamp--caps" data-fh="STM-2.1" datetime="2026-11-01">Nov 1</time></span><span data-fh-size="md"><time class="fh-stamp fh-stamp--caps" data-fh="STM-2.1" datetime="2026-11-01">Nov 1</time></span><span data-fh-size="lg"><time class="fh-stamp fh-stamp--caps" data-fh="STM-2.1" datetime="2026-11-01">Nov 1</time></span><span data-fh-size="xl"><time class="fh-stamp fh-stamp--caps" data-fh="STM-2.1" datetime="2026-11-01">Nov 1</time></span></div>
+
+<!-- STM-2.2 · Look › Toned -->
+<div class="fh-cluster"><span data-fh-size="xs"><time class="fh-stamp" data-fh="STM-2.2" data-tone="lime" datetime="2026-11-19">Today</time></span><span data-fh-size="sm"><time class="fh-stamp" data-fh="STM-2.2" data-tone="lime" datetime="2026-11-19">Today</time></span><span data-fh-size="md"><time class="fh-stamp" data-fh="STM-2.2" data-tone="lime" datetime="2026-11-19">Today</time></span><span data-fh-size="lg"><time class="fh-stamp" data-fh="STM-2.2" data-tone="lime" datetime="2026-11-19">Today</time></span><span data-fh-size="xl"><time class="fh-stamp" data-fh="STM-2.2" data-tone="lime" datetime="2026-11-19">Today</time></span></div>
+```
+
+### STA · Stats strip
+
+One column, two, or a row, depending on the slot.
+
+```html
+<dl class="fh-stats" data-tone="teal" data-fh="STA">
+  <div><dt>Timeline</dt><dd>2–3 wk</dd><dd>From kickoff to handover</dd></div>
+  <div><dt>Investment</dt><dd>$1,250</dd><dd>Fixed scope</dd></div>
+  <div><dt>Deliverables</dt><dd>4</dd><dd>Docs, diagrams, migration plan</dd></div>
+  <div><dt>Follow-up</dt><dd>30 d</dd><dd>Questions answered</dd></div>
+</dl>
+```
+
+### CKL · Checklist
+
+```html
+<ul class="fh-checklist" data-tone="lime" data-fh="CKL">
+  <li>Current-state schema review</li>
+  <li>Risk register with severity</li>
+  <li>Migration plan you can hand to any team</li>
+</ul>
+```
+
+### STP · Steps
+
+Numbered because order matters. Form steps live on Forms.
+
+```html
+<!-- STP-1.1 · Steps › Steps -->
+<ol class="fh-steps" data-fh="STP-1.1">
+  <li data-tone="sky"><span class="fh-steps__mark"></span><div><h3>Assess</h3><p>Understand the current state and its risks.</p></div></li>
+  <li data-tone="teal"><span class="fh-steps__mark"></span><div><h3>Build</h3><p>Ship the foundation, then connect the systems.</p></div></li>
+  <li data-tone="orange"><span class="fh-steps__mark"></span><div><h3>Operate</h3><p>Keep it healthy as you grow.</p></div></li>
+</ol>
+
+<!-- STP-2.1 · Form steps › Form step -->
+<section class="fh-form-step" data-fh="STP-2.1">
+  <header class="fh-form-step__head">
+    <div class="fh-form-step__text">
+      <ul class="fh-cubes fh-form-step__cube" data-tone="sky" data-fh="CUB-3"><li><b class="fh-cube fh-cube--outline" data-fh="CUB">01</b></li></ul>
+      <h3 class="fh-form-step__title">About you</h3>
+      <p class="fh-muted" style="margin:0">Who we are talking to.</p>
+    </div>
+  </header>
+  <div class="fh-form-step__body fh-form" data-fh="SFM">
+    <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="fields"><label for="fs-name">Name</label><input class="fh-input" id="fs-name" value="Ada Lovelace" data-fh="FLD"></div>
+    <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="fields"><label for="fs-email">Email</label><input class="fh-input" id="fs-email" type="email" value="ada@analytical.engine" data-fh="FLD"></div>
+  </div>
+</section>
+```
+
+### CAR · Carousel
+
+Multi-panel slider modelled on X media posts: swipe or scroll, panels snap, and the current dot stretches into a longer bubble. Native CSS dots in Chromium; the enhancer draws the same dots elsewhere.
+
+```html
+<section class="fh-carousel" aria-roledescription="carousel" aria-label="Firehorse in four panels" data-fh="CAR">
+  <div class="fh-carousel__track" tabindex="0">
+    <figure class="fh-carousel__slide" aria-label="1 of 4">
+      <img src="img/avatars/ava.webp" alt="Ava"><img src="img/avatars/cole.webp" alt="Cole"><img src="img/avatars/maya.webp" alt="Maya"><img src="img/avatars/mateo.webp" alt="Mateo"><img src="img/avatars/isla.webp" alt="Isla"><img src="img/avatars/ray.webp" alt="Ray">
+      <figcaption>Ten agents, one system. Every portrait sits in the same plate.</figcaption>
+    </figure>
+    <figure class="fh-carousel__slide" data-tone="accent" aria-label="2 of 4">
+      <p class="fh-label">Firehorse · 01</p>
+      Ink, etch<br>&amp; ember.
+    </figure>
+    <figure class="fh-carousel__slide" data-tone="teal" aria-label="3 of 4">
+      <dl class="fh-stats" data-fh="STA" data-fh-slot="body"><div><dt>Tokens</dt><dd>{{TOKENS}}</dd></div><div><dt>Layers</dt><dd>9</dd></div><div><dt>Breakpoints</dt><dd>0</dd></div></dl>
+    </figure>
+    <figure class="fh-carousel__slide" aria-label="4 of 4">
+      <i data-tone="sky"></i><i data-tone="teal"></i><i data-tone="lime"></i><i data-tone="amber"></i><i data-tone="orange"></i><i data-tone="accent"></i><i data-tone="rose"></i><i data-tone="fuchsia"></i><i data-tone="violet"></i>
+      <figcaption>Nine tones. One attribute.</figcaption>
+    </figure>
+  </div>
+  <span class="fh-carousel__count" data-fh-slot="count"></span>
+</section>
+```
+
+### LST · List & timeline
+
+Rows with a visual, text and a trailing slot. A dashed timeline for activity.
+
+```html
+<!-- LST-1.1 · Row › Row -->
+<div class="fh-cluster" style="flex-wrap: nowrap; align-items: flex-start"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-row" data-fh="LST-1.1"><span class="fh-cube fh-cube--icon" data-tone="violet" data-fh="CUB" data-fh-slot="media"><i class="fh-icon fh-icon--flame" aria-hidden="true"></i></span><div class="fh-row__text"><p class="fh-row__title" data-fh-slot="title">Push-ups</p><p class="fh-row__sub" data-fh-slot="sub">50 of 100 reps</p></div><div class="fh-row__end"><button class="fh-button fh-button--etched" type="button" data-fh="BTN" data-fh-slot="end"><i class="fh-icon fh-icon--plus" aria-hidden="true"></i>25</button></div></div></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-row" data-fh="LST-1.1"><span class="fh-cube fh-cube--icon" data-tone="violet" data-fh="CUB" data-fh-slot="media"><i class="fh-icon fh-icon--flame" aria-hidden="true"></i></span><div class="fh-row__text"><p class="fh-row__title" data-fh-slot="title">Push-ups</p><p class="fh-row__sub" data-fh-slot="sub">50 of 100 reps</p></div><div class="fh-row__end"><button class="fh-button fh-button--etched" type="button" data-fh="BTN" data-fh-slot="end"><i class="fh-icon fh-icon--plus" aria-hidden="true"></i>25</button></div></div></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-row" data-fh="LST-1.1"><span class="fh-cube fh-cube--icon" data-tone="violet" data-fh="CUB" data-fh-slot="media"><i class="fh-icon fh-icon--flame" aria-hidden="true"></i></span><div class="fh-row__text"><p class="fh-row__title" data-fh-slot="title">Push-ups</p><p class="fh-row__sub" data-fh-slot="sub">50 of 100 reps</p></div><div class="fh-row__end"><button class="fh-button fh-button--etched" type="button" data-fh="BTN" data-fh-slot="end"><i class="fh-icon fh-icon--plus" aria-hidden="true"></i>25</button></div></div></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-row" data-fh="LST-1.1"><span class="fh-cube fh-cube--icon" data-tone="violet" data-fh="CUB" data-fh-slot="media"><i class="fh-icon fh-icon--flame" aria-hidden="true"></i></span><div class="fh-row__text"><p class="fh-row__title" data-fh-slot="title">Push-ups</p><p class="fh-row__sub" data-fh-slot="sub">50 of 100 reps</p></div><div class="fh-row__end"><button class="fh-button fh-button--etched" type="button" data-fh="BTN" data-fh-slot="end"><i class="fh-icon fh-icon--plus" aria-hidden="true"></i>25</button></div></div></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-row" data-fh="LST-1.1"><span class="fh-cube fh-cube--icon" data-tone="violet" data-fh="CUB" data-fh-slot="media"><i class="fh-icon fh-icon--flame" aria-hidden="true"></i></span><div class="fh-row__text"><p class="fh-row__title" data-fh-slot="title">Push-ups</p><p class="fh-row__sub" data-fh-slot="sub">50 of 100 reps</p></div><div class="fh-row__end"><button class="fh-button fh-button--etched" type="button" data-fh="BTN" data-fh-slot="end"><i class="fh-icon fh-icon--plus" aria-hidden="true"></i>25</button></div></div></div></div>
+
+<!-- LST-1.2 · Row › Done -->
+<div class="fh-cluster" style="flex-wrap: nowrap; align-items: flex-start"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-row fh-row--done" data-fh="LST-1.2"><span class="fh-cube fh-cube--icon" data-tone="lime" data-fh="CUB" data-fh-slot="media"><i class="fh-icon fh-icon--droplet" aria-hidden="true"></i></span><div class="fh-row__text"><p class="fh-row__title" data-fh-slot="title">Water</p><p class="fh-row__sub" data-fh-slot="sub">8 of 8 glasses</p></div><div class="fh-row__end"><span class="fh-badge fh-badge--label" data-tone="lime" data-fh="BDG" data-fh-slot="end">Done</span></div></div></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-row fh-row--done" data-fh="LST-1.2"><span class="fh-cube fh-cube--icon" data-tone="lime" data-fh="CUB" data-fh-slot="media"><i class="fh-icon fh-icon--droplet" aria-hidden="true"></i></span><div class="fh-row__text"><p class="fh-row__title" data-fh-slot="title">Water</p><p class="fh-row__sub" data-fh-slot="sub">8 of 8 glasses</p></div><div class="fh-row__end"><span class="fh-badge fh-badge--label" data-tone="lime" data-fh="BDG" data-fh-slot="end">Done</span></div></div></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-row fh-row--done" data-fh="LST-1.2"><span class="fh-cube fh-cube--icon" data-tone="lime" data-fh="CUB" data-fh-slot="media"><i class="fh-icon fh-icon--droplet" aria-hidden="true"></i></span><div class="fh-row__text"><p class="fh-row__title" data-fh-slot="title">Water</p><p class="fh-row__sub" data-fh-slot="sub">8 of 8 glasses</p></div><div class="fh-row__end"><span class="fh-badge fh-badge--label" data-tone="lime" data-fh="BDG" data-fh-slot="end">Done</span></div></div></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-row fh-row--done" data-fh="LST-1.2"><span class="fh-cube fh-cube--icon" data-tone="lime" data-fh="CUB" data-fh-slot="media"><i class="fh-icon fh-icon--droplet" aria-hidden="true"></i></span><div class="fh-row__text"><p class="fh-row__title" data-fh-slot="title">Water</p><p class="fh-row__sub" data-fh-slot="sub">8 of 8 glasses</p></div><div class="fh-row__end"><span class="fh-badge fh-badge--label" data-tone="lime" data-fh="BDG" data-fh-slot="end">Done</span></div></div></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-row fh-row--done" data-fh="LST-1.2"><span class="fh-cube fh-cube--icon" data-tone="lime" data-fh="CUB" data-fh-slot="media"><i class="fh-icon fh-icon--droplet" aria-hidden="true"></i></span><div class="fh-row__text"><p class="fh-row__title" data-fh-slot="title">Water</p><p class="fh-row__sub" data-fh-slot="sub">8 of 8 glasses</p></div><div class="fh-row__end"><span class="fh-badge fh-badge--label" data-tone="lime" data-fh="BDG" data-fh-slot="end">Done</span></div></div></div></div>
+
+<!-- LST-1.3 · Row › End bar -->
+<div class="fh-cluster" style="flex-wrap: nowrap; align-items: flex-start"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-row" data-fh="LST-1.3"><span class="fh-cube fh-cube--icon" data-tone="sky" data-fh="CUB" data-fh-slot="media"><i class="fh-icon fh-icon--target" aria-hidden="true"></i></span><div class="fh-row__text"><p class="fh-row__title" data-fh-slot="title">Ship the kit</p><p class="fh-row__sub" data-fh-slot="sub">46 days left</p></div><div class="fh-row__end"><span class="fh-row__bar"><b>58%</b><progress class="fh-progress" value="58" max="100" data-fh="IND" data-fh-slot="end">58%</progress></span></div></div></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-row" data-fh="LST-1.3"><span class="fh-cube fh-cube--icon" data-tone="sky" data-fh="CUB" data-fh-slot="media"><i class="fh-icon fh-icon--target" aria-hidden="true"></i></span><div class="fh-row__text"><p class="fh-row__title" data-fh-slot="title">Ship the kit</p><p class="fh-row__sub" data-fh-slot="sub">46 days left</p></div><div class="fh-row__end"><span class="fh-row__bar"><b>58%</b><progress class="fh-progress" value="58" max="100" data-fh="IND" data-fh-slot="end">58%</progress></span></div></div></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-row" data-fh="LST-1.3"><span class="fh-cube fh-cube--icon" data-tone="sky" data-fh="CUB" data-fh-slot="media"><i class="fh-icon fh-icon--target" aria-hidden="true"></i></span><div class="fh-row__text"><p class="fh-row__title" data-fh-slot="title">Ship the kit</p><p class="fh-row__sub" data-fh-slot="sub">46 days left</p></div><div class="fh-row__end"><span class="fh-row__bar"><b>58%</b><progress class="fh-progress" value="58" max="100" data-fh="IND" data-fh-slot="end">58%</progress></span></div></div></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-row" data-fh="LST-1.3"><span class="fh-cube fh-cube--icon" data-tone="sky" data-fh="CUB" data-fh-slot="media"><i class="fh-icon fh-icon--target" aria-hidden="true"></i></span><div class="fh-row__text"><p class="fh-row__title" data-fh-slot="title">Ship the kit</p><p class="fh-row__sub" data-fh-slot="sub">46 days left</p></div><div class="fh-row__end"><span class="fh-row__bar"><b>58%</b><progress class="fh-progress" value="58" max="100" data-fh="IND" data-fh-slot="end">58%</progress></span></div></div></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-row" data-fh="LST-1.3"><span class="fh-cube fh-cube--icon" data-tone="sky" data-fh="CUB" data-fh-slot="media"><i class="fh-icon fh-icon--target" aria-hidden="true"></i></span><div class="fh-row__text"><p class="fh-row__title" data-fh-slot="title">Ship the kit</p><p class="fh-row__sub" data-fh-slot="sub">46 days left</p></div><div class="fh-row__end"><span class="fh-row__bar"><b>58%</b><progress class="fh-progress" value="58" max="100" data-fh="IND" data-fh-slot="end">58%</progress></span></div></div></div></div>
+
+<!-- LST-1.4 · Row › Rows -->
+<div class="fh-cluster" style="flex-wrap: nowrap; align-items: flex-start"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><ul class="fh-rows" data-fh="LST-1.4"><li class="fh-row" data-fh-slot="items" data-fh="LST-1.1"><span class="fh-cube fh-cube--icon" data-tone="violet" data-fh="CUB" data-fh-slot="media"><i class="fh-icon fh-icon--flame" aria-hidden="true"></i></span><div class="fh-row__text"><p class="fh-row__title" data-fh-slot="title">Push-ups</p><p class="fh-row__sub" data-fh-slot="sub">50 of 100 reps</p></div><div class="fh-row__end"><button class="fh-button fh-button--etched" type="button" data-fh="BTN" data-fh-slot="end"><i class="fh-icon fh-icon--plus" aria-hidden="true"></i>25</button></div></li><li class="fh-row fh-row--done" data-fh-slot="items" data-fh="LST-1.2"><span class="fh-cube fh-cube--icon" data-tone="lime" data-fh="CUB" data-fh-slot="media"><i class="fh-icon fh-icon--droplet" aria-hidden="true"></i></span><div class="fh-row__text"><p class="fh-row__title" data-fh-slot="title">Water</p><p class="fh-row__sub" data-fh-slot="sub">8 of 8 glasses</p></div><div class="fh-row__end"><span class="fh-badge fh-badge--label" data-tone="lime" data-fh="BDG" data-fh-slot="end">Done</span></div></li><li class="fh-row" data-fh-slot="items" data-fh="LST-1.3"><span class="fh-cube fh-cube--icon" data-tone="sky" data-fh="CUB" data-fh-slot="media"><i class="fh-icon fh-icon--target" aria-hidden="true"></i></span><div class="fh-row__text"><p class="fh-row__title" data-fh-slot="title">Ship the kit</p><p class="fh-row__sub" data-fh-slot="sub">46 days left</p></div><div class="fh-row__end"><span class="fh-row__bar"><b>58%</b><progress class="fh-progress" value="58" max="100" data-fh="IND" data-fh-slot="end">58%</progress></span></div></li></ul></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><ul class="fh-rows" data-fh="LST-1.4"><li class="fh-row" data-fh-slot="items" data-fh="LST-1.1"><span class="fh-cube fh-cube--icon" data-tone="violet" data-fh="CUB" data-fh-slot="media"><i class="fh-icon fh-icon--flame" aria-hidden="true"></i></span><div class="fh-row__text"><p class="fh-row__title" data-fh-slot="title">Push-ups</p><p class="fh-row__sub" data-fh-slot="sub">50 of 100 reps</p></div><div class="fh-row__end"><button class="fh-button fh-button--etched" type="button" data-fh="BTN" data-fh-slot="end"><i class="fh-icon fh-icon--plus" aria-hidden="true"></i>25</button></div></li><li class="fh-row fh-row--done" data-fh-slot="items" data-fh="LST-1.2"><span class="fh-cube fh-cube--icon" data-tone="lime" data-fh="CUB" data-fh-slot="media"><i class="fh-icon fh-icon--droplet" aria-hidden="true"></i></span><div class="fh-row__text"><p class="fh-row__title" data-fh-slot="title">Water</p><p class="fh-row__sub" data-fh-slot="sub">8 of 8 glasses</p></div><div class="fh-row__end"><span class="fh-badge fh-badge--label" data-tone="lime" data-fh="BDG" data-fh-slot="end">Done</span></div></li><li class="fh-row" data-fh-slot="items" data-fh="LST-1.3"><span class="fh-cube fh-cube--icon" data-tone="sky" data-fh="CUB" data-fh-slot="media"><i class="fh-icon fh-icon--target" aria-hidden="true"></i></span><div class="fh-row__text"><p class="fh-row__title" data-fh-slot="title">Ship the kit</p><p class="fh-row__sub" data-fh-slot="sub">46 days left</p></div><div class="fh-row__end"><span class="fh-row__bar"><b>58%</b><progress class="fh-progress" value="58" max="100" data-fh="IND" data-fh-slot="end">58%</progress></span></div></li></ul></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><ul class="fh-rows" data-fh="LST-1.4"><li class="fh-row" data-fh-slot="items" data-fh="LST-1.1"><span class="fh-cube fh-cube--icon" data-tone="violet" data-fh="CUB" data-fh-slot="media"><i class="fh-icon fh-icon--flame" aria-hidden="true"></i></span><div class="fh-row__text"><p class="fh-row__title" data-fh-slot="title">Push-ups</p><p class="fh-row__sub" data-fh-slot="sub">50 of 100 reps</p></div><div class="fh-row__end"><button class="fh-button fh-button--etched" type="button" data-fh="BTN" data-fh-slot="end"><i class="fh-icon fh-icon--plus" aria-hidden="true"></i>25</button></div></li><li class="fh-row fh-row--done" data-fh-slot="items" data-fh="LST-1.2"><span class="fh-cube fh-cube--icon" data-tone="lime" data-fh="CUB" data-fh-slot="media"><i class="fh-icon fh-icon--droplet" aria-hidden="true"></i></span><div class="fh-row__text"><p class="fh-row__title" data-fh-slot="title">Water</p><p class="fh-row__sub" data-fh-slot="sub">8 of 8 glasses</p></div><div class="fh-row__end"><span class="fh-badge fh-badge--label" data-tone="lime" data-fh="BDG" data-fh-slot="end">Done</span></div></li><li class="fh-row" data-fh-slot="items" data-fh="LST-1.3"><span class="fh-cube fh-cube--icon" data-tone="sky" data-fh="CUB" data-fh-slot="media"><i class="fh-icon fh-icon--target" aria-hidden="true"></i></span><div class="fh-row__text"><p class="fh-row__title" data-fh-slot="title">Ship the kit</p><p class="fh-row__sub" data-fh-slot="sub">46 days left</p></div><div class="fh-row__end"><span class="fh-row__bar"><b>58%</b><progress class="fh-progress" value="58" max="100" data-fh="IND" data-fh-slot="end">58%</progress></span></div></li></ul></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><ul class="fh-rows" data-fh="LST-1.4"><li class="fh-row" data-fh-slot="items" data-fh="LST-1.1"><span class="fh-cube fh-cube--icon" data-tone="violet" data-fh="CUB" data-fh-slot="media"><i class="fh-icon fh-icon--flame" aria-hidden="true"></i></span><div class="fh-row__text"><p class="fh-row__title" data-fh-slot="title">Push-ups</p><p class="fh-row__sub" data-fh-slot="sub">50 of 100 reps</p></div><div class="fh-row__end"><button class="fh-button fh-button--etched" type="button" data-fh="BTN" data-fh-slot="end"><i class="fh-icon fh-icon--plus" aria-hidden="true"></i>25</button></div></li><li class="fh-row fh-row--done" data-fh-slot="items" data-fh="LST-1.2"><span class="fh-cube fh-cube--icon" data-tone="lime" data-fh="CUB" data-fh-slot="media"><i class="fh-icon fh-icon--droplet" aria-hidden="true"></i></span><div class="fh-row__text"><p class="fh-row__title" data-fh-slot="title">Water</p><p class="fh-row__sub" data-fh-slot="sub">8 of 8 glasses</p></div><div class="fh-row__end"><span class="fh-badge fh-badge--label" data-tone="lime" data-fh="BDG" data-fh-slot="end">Done</span></div></li><li class="fh-row" data-fh-slot="items" data-fh="LST-1.3"><span class="fh-cube fh-cube--icon" data-tone="sky" data-fh="CUB" data-fh-slot="media"><i class="fh-icon fh-icon--target" aria-hidden="true"></i></span><div class="fh-row__text"><p class="fh-row__title" data-fh-slot="title">Ship the kit</p><p class="fh-row__sub" data-fh-slot="sub">46 days left</p></div><div class="fh-row__end"><span class="fh-row__bar"><b>58%</b><progress class="fh-progress" value="58" max="100" data-fh="IND" data-fh-slot="end">58%</progress></span></div></li></ul></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><ul class="fh-rows" data-fh="LST-1.4"><li class="fh-row" data-fh-slot="items" data-fh="LST-1.1"><span class="fh-cube fh-cube--icon" data-tone="violet" data-fh="CUB" data-fh-slot="media"><i class="fh-icon fh-icon--flame" aria-hidden="true"></i></span><div class="fh-row__text"><p class="fh-row__title" data-fh-slot="title">Push-ups</p><p class="fh-row__sub" data-fh-slot="sub">50 of 100 reps</p></div><div class="fh-row__end"><button class="fh-button fh-button--etched" type="button" data-fh="BTN" data-fh-slot="end"><i class="fh-icon fh-icon--plus" aria-hidden="true"></i>25</button></div></li><li class="fh-row fh-row--done" data-fh-slot="items" data-fh="LST-1.2"><span class="fh-cube fh-cube--icon" data-tone="lime" data-fh="CUB" data-fh-slot="media"><i class="fh-icon fh-icon--droplet" aria-hidden="true"></i></span><div class="fh-row__text"><p class="fh-row__title" data-fh-slot="title">Water</p><p class="fh-row__sub" data-fh-slot="sub">8 of 8 glasses</p></div><div class="fh-row__end"><span class="fh-badge fh-badge--label" data-tone="lime" data-fh="BDG" data-fh-slot="end">Done</span></div></li><li class="fh-row" data-fh-slot="items" data-fh="LST-1.3"><span class="fh-cube fh-cube--icon" data-tone="sky" data-fh="CUB" data-fh-slot="media"><i class="fh-icon fh-icon--target" aria-hidden="true"></i></span><div class="fh-row__text"><p class="fh-row__title" data-fh-slot="title">Ship the kit</p><p class="fh-row__sub" data-fh-slot="sub">46 days left</p></div><div class="fh-row__end"><span class="fh-row__bar"><b>58%</b><progress class="fh-progress" value="58" max="100" data-fh="IND" data-fh-slot="end">58%</progress></span></div></li></ul></div></div>
+
+<!-- LST-1.5 · Row › Select -->
+<div class="fh-cluster" style="flex-wrap: nowrap; align-items: flex-start"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-row" data-fh="LST-1.5"><input type="checkbox" checked aria-label="Select Northwind" data-fh="FLD" data-fh-slot="input"><span class="fh-avatar fh-avatar--generated" data-kind="org" data-tone="teal" role="img" aria-label="Northwind" data-fh="AVT" data-fh-slot="media">NW</span><div class="fh-row__text"><p class="fh-row__title" data-fh-slot="title">Northwind Studio</p><p class="fh-row__sub" data-fh-slot="sub">Proposal · Due 31 Dec</p></div><div class="fh-row__end"><span class="fh-badge fh-badge--label" data-tone="amber" data-fh="BDG" data-fh-slot="end">Proposal</span></div></div></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-row" data-fh="LST-1.5"><input type="checkbox" checked aria-label="Select Northwind" data-fh="FLD" data-fh-slot="input"><span class="fh-avatar fh-avatar--generated" data-kind="org" data-tone="teal" role="img" aria-label="Northwind" data-fh="AVT" data-fh-slot="media">NW</span><div class="fh-row__text"><p class="fh-row__title" data-fh-slot="title">Northwind Studio</p><p class="fh-row__sub" data-fh-slot="sub">Proposal · Due 31 Dec</p></div><div class="fh-row__end"><span class="fh-badge fh-badge--label" data-tone="amber" data-fh="BDG" data-fh-slot="end">Proposal</span></div></div></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-row" data-fh="LST-1.5"><input type="checkbox" checked aria-label="Select Northwind" data-fh="FLD" data-fh-slot="input"><span class="fh-avatar fh-avatar--generated" data-kind="org" data-tone="teal" role="img" aria-label="Northwind" data-fh="AVT" data-fh-slot="media">NW</span><div class="fh-row__text"><p class="fh-row__title" data-fh-slot="title">Northwind Studio</p><p class="fh-row__sub" data-fh-slot="sub">Proposal · Due 31 Dec</p></div><div class="fh-row__end"><span class="fh-badge fh-badge--label" data-tone="amber" data-fh="BDG" data-fh-slot="end">Proposal</span></div></div></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-row" data-fh="LST-1.5"><input type="checkbox" checked aria-label="Select Northwind" data-fh="FLD" data-fh-slot="input"><span class="fh-avatar fh-avatar--generated" data-kind="org" data-tone="teal" role="img" aria-label="Northwind" data-fh="AVT" data-fh-slot="media">NW</span><div class="fh-row__text"><p class="fh-row__title" data-fh-slot="title">Northwind Studio</p><p class="fh-row__sub" data-fh-slot="sub">Proposal · Due 31 Dec</p></div><div class="fh-row__end"><span class="fh-badge fh-badge--label" data-tone="amber" data-fh="BDG" data-fh-slot="end">Proposal</span></div></div></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-row" data-fh="LST-1.5"><input type="checkbox" checked aria-label="Select Northwind" data-fh="FLD" data-fh-slot="input"><span class="fh-avatar fh-avatar--generated" data-kind="org" data-tone="teal" role="img" aria-label="Northwind" data-fh="AVT" data-fh-slot="media">NW</span><div class="fh-row__text"><p class="fh-row__title" data-fh-slot="title">Northwind Studio</p><p class="fh-row__sub" data-fh-slot="sub">Proposal · Due 31 Dec</p></div><div class="fh-row__end"><span class="fh-badge fh-badge--label" data-tone="amber" data-fh="BDG" data-fh-slot="end">Proposal</span></div></div></div></div>
+
+<!-- LST-1.6 · Row › Link -->
+<div class="fh-cluster" style="flex-wrap: nowrap; align-items: flex-start"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><a class="fh-row" href="#c-list-row" data-fh="LST-1.6"><span class="fh-cube fh-cube--icon" data-tone="teal" data-fh="CUB" data-fh-slot="media"><i class="fh-icon fh-icon--wallet" aria-hidden="true"></i></span><div class="fh-row__text"><p class="fh-row__title" data-fh-slot="title">Invoices</p><p class="fh-row__sub" data-fh-slot="sub">Paid in the last 30 days</p></div><div class="fh-row__end"><b class="fh-row__value" data-fh-slot="value">$12,480</b><i class="fh-icon fh-icon--chevron-right" aria-hidden="true"></i></div></a></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><a class="fh-row" href="#c-list-row" data-fh="LST-1.6"><span class="fh-cube fh-cube--icon" data-tone="teal" data-fh="CUB" data-fh-slot="media"><i class="fh-icon fh-icon--wallet" aria-hidden="true"></i></span><div class="fh-row__text"><p class="fh-row__title" data-fh-slot="title">Invoices</p><p class="fh-row__sub" data-fh-slot="sub">Paid in the last 30 days</p></div><div class="fh-row__end"><b class="fh-row__value" data-fh-slot="value">$12,480</b><i class="fh-icon fh-icon--chevron-right" aria-hidden="true"></i></div></a></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><a class="fh-row" href="#c-list-row" data-fh="LST-1.6"><span class="fh-cube fh-cube--icon" data-tone="teal" data-fh="CUB" data-fh-slot="media"><i class="fh-icon fh-icon--wallet" aria-hidden="true"></i></span><div class="fh-row__text"><p class="fh-row__title" data-fh-slot="title">Invoices</p><p class="fh-row__sub" data-fh-slot="sub">Paid in the last 30 days</p></div><div class="fh-row__end"><b class="fh-row__value" data-fh-slot="value">$12,480</b><i class="fh-icon fh-icon--chevron-right" aria-hidden="true"></i></div></a></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><a class="fh-row" href="#c-list-row" data-fh="LST-1.6"><span class="fh-cube fh-cube--icon" data-tone="teal" data-fh="CUB" data-fh-slot="media"><i class="fh-icon fh-icon--wallet" aria-hidden="true"></i></span><div class="fh-row__text"><p class="fh-row__title" data-fh-slot="title">Invoices</p><p class="fh-row__sub" data-fh-slot="sub">Paid in the last 30 days</p></div><div class="fh-row__end"><b class="fh-row__value" data-fh-slot="value">$12,480</b><i class="fh-icon fh-icon--chevron-right" aria-hidden="true"></i></div></a></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><a class="fh-row" href="#c-list-row" data-fh="LST-1.6"><span class="fh-cube fh-cube--icon" data-tone="teal" data-fh="CUB" data-fh-slot="media"><i class="fh-icon fh-icon--wallet" aria-hidden="true"></i></span><div class="fh-row__text"><p class="fh-row__title" data-fh-slot="title">Invoices</p><p class="fh-row__sub" data-fh-slot="sub">Paid in the last 30 days</p></div><div class="fh-row__end"><b class="fh-row__value" data-fh-slot="value">$12,480</b><i class="fh-icon fh-icon--chevron-right" aria-hidden="true"></i></div></a></div></div>
+
+<!-- LST-1.7 · Row › Switch -->
+<div class="fh-cluster" style="flex-wrap: nowrap; align-items: flex-start"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><label class="fh-row" data-fh="LST-1.7"><div class="fh-row__text"><p class="fh-row__title" data-fh-slot="title">Send me a copy</p><p class="fh-row__sub" data-fh-slot="sub">Each reply goes to your inbox too</p></div><div class="fh-row__end"><input class="fh-switch" type="checkbox" role="switch" checked data-fh="SEG" data-fh-slot="input"></div></label></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><label class="fh-row" data-fh="LST-1.7"><div class="fh-row__text"><p class="fh-row__title" data-fh-slot="title">Send me a copy</p><p class="fh-row__sub" data-fh-slot="sub">Each reply goes to your inbox too</p></div><div class="fh-row__end"><input class="fh-switch" type="checkbox" role="switch" checked data-fh="SEG" data-fh-slot="input"></div></label></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><label class="fh-row" data-fh="LST-1.7"><div class="fh-row__text"><p class="fh-row__title" data-fh-slot="title">Send me a copy</p><p class="fh-row__sub" data-fh-slot="sub">Each reply goes to your inbox too</p></div><div class="fh-row__end"><input class="fh-switch" type="checkbox" role="switch" checked data-fh="SEG" data-fh-slot="input"></div></label></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><label class="fh-row" data-fh="LST-1.7"><div class="fh-row__text"><p class="fh-row__title" data-fh-slot="title">Send me a copy</p><p class="fh-row__sub" data-fh-slot="sub">Each reply goes to your inbox too</p></div><div class="fh-row__end"><input class="fh-switch" type="checkbox" role="switch" checked data-fh="SEG" data-fh-slot="input"></div></label></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><label class="fh-row" data-fh="LST-1.7"><div class="fh-row__text"><p class="fh-row__title" data-fh-slot="title">Send me a copy</p><p class="fh-row__sub" data-fh-slot="sub">Each reply goes to your inbox too</p></div><div class="fh-row__end"><input class="fh-switch" type="checkbox" role="switch" checked data-fh="SEG" data-fh-slot="input"></div></label></div></div>
+
+<!-- LST-1.8 · Row › Meta -->
+<div class="fh-cluster" style="flex-wrap: nowrap; align-items: flex-start"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-row" data-fh="LST-1.8"><span class="fh-avatar fh-avatar--generated" data-kind="person" data-tone="violet" role="img" aria-label="Ruth" data-fh="AVT" data-fh-slot="media">RT</span><div class="fh-row__text"><p class="fh-row__title" data-fh-slot="title"><a class="fh-row__link" href="#c-list-row">Ruth</a></p><p class="fh-meta-line" data-fh="MLN-1.1" data-fh-slot="meta"><span>Property management</span><span>Setup</span></p></div><div class="fh-row__end"><span class="fh-badge fh-badge--label" data-fh="BDG" data-fh-slot="end">Draft</span></div></div></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-row" data-fh="LST-1.8"><span class="fh-avatar fh-avatar--generated" data-kind="person" data-tone="violet" role="img" aria-label="Ruth" data-fh="AVT" data-fh-slot="media">RT</span><div class="fh-row__text"><p class="fh-row__title" data-fh-slot="title"><a class="fh-row__link" href="#c-list-row">Ruth</a></p><p class="fh-meta-line" data-fh="MLN-1.1" data-fh-slot="meta"><span>Property management</span><span>Setup</span></p></div><div class="fh-row__end"><span class="fh-badge fh-badge--label" data-fh="BDG" data-fh-slot="end">Draft</span></div></div></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-row" data-fh="LST-1.8"><span class="fh-avatar fh-avatar--generated" data-kind="person" data-tone="violet" role="img" aria-label="Ruth" data-fh="AVT" data-fh-slot="media">RT</span><div class="fh-row__text"><p class="fh-row__title" data-fh-slot="title"><a class="fh-row__link" href="#c-list-row">Ruth</a></p><p class="fh-meta-line" data-fh="MLN-1.1" data-fh-slot="meta"><span>Property management</span><span>Setup</span></p></div><div class="fh-row__end"><span class="fh-badge fh-badge--label" data-fh="BDG" data-fh-slot="end">Draft</span></div></div></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-row" data-fh="LST-1.8"><span class="fh-avatar fh-avatar--generated" data-kind="person" data-tone="violet" role="img" aria-label="Ruth" data-fh="AVT" data-fh-slot="media">RT</span><div class="fh-row__text"><p class="fh-row__title" data-fh-slot="title"><a class="fh-row__link" href="#c-list-row">Ruth</a></p><p class="fh-meta-line" data-fh="MLN-1.1" data-fh-slot="meta"><span>Property management</span><span>Setup</span></p></div><div class="fh-row__end"><span class="fh-badge fh-badge--label" data-fh="BDG" data-fh-slot="end">Draft</span></div></div></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-row" data-fh="LST-1.8"><span class="fh-avatar fh-avatar--generated" data-kind="person" data-tone="violet" role="img" aria-label="Ruth" data-fh="AVT" data-fh-slot="media">RT</span><div class="fh-row__text"><p class="fh-row__title" data-fh-slot="title"><a class="fh-row__link" href="#c-list-row">Ruth</a></p><p class="fh-meta-line" data-fh="MLN-1.1" data-fh-slot="meta"><span>Property management</span><span>Setup</span></p></div><div class="fh-row__end"><span class="fh-badge fh-badge--label" data-fh="BDG" data-fh-slot="end">Draft</span></div></div></div></div>
+```
+
+### FOL · Text fold
+
+Long text (an agent's reply, an update, a note) folds to `--fh-fold-lines` lines (6 by default), the last line fading into whatever surface it sits on, with a ghost Show all / Show less button. `fold.js` (`@rascode/firehorse/fold`) sets the clamp and shows the button only when the text is taller than it, measured on load and when the width changes. Without the script it is plain full text.
+
+```html
+<!-- FOL-1.1 · Text fold › Short text -->
+<div class="fh-fold" style="max-inline-size: 34rem" data-fh="FOL-1.1">
+  <div class="fh-fold__body fh-body" id="fold-short"><p>Round 2 is in. The index check passes now.</p></div>
+  <button class="fh-button fh-button--ghost fh-fold__toggle" type="button" aria-expanded="false" aria-controls="fold-short" hidden data-fh="BTN-2.2">Show all</button>
+</div>
+
+<!-- FOL-1.2 · Text fold › Long text -->
+<div class="fh-fold" style="max-inline-size: 34rem; --fh-fold-lines: 4" data-fh="FOL-1.2">
+  <div class="fh-fold__body fh-body" id="fold-long">
+    <p>Round 2 is in. The index check passes now: the three new code variants were missing from the ledger, and the day mark had no slot in sections.json. I took the 375 shot again; the Tokens table scrolls inside its frame and the page no longer scrolls sideways.</p>
+    <p>Three commits on the relay branch, none pushed. The report is at platform/docs/relays/runs/rs1-fh-relay-sidecar-parts.report.md, with the timetable and the last lines of every check. The full build hash changed, so it is recorded in test/builds.test.mjs, as the last relay did.</p>
+  </div>
+  <button class="fh-button fh-button--ghost fh-fold__toggle" type="button" aria-expanded="false" aria-controls="fold-long" hidden data-fh="BTN-2.2">Show all</button>
+</div>
+
+<!-- FOL-1.3 · Text fold › Open -->
+<div class="fh-fold" style="max-inline-size: 34rem; --fh-fold-lines: 4" data-open data-fh="FOL-1.3">
+  <div class="fh-fold__body fh-body" id="fold-open">
+    <p>Round 2 is in. The index check passes now: the three new code variants were missing from the ledger, and the day mark had no slot in sections.json. I took the 375 shot again; the Tokens table scrolls inside its frame and the page no longer scrolls sideways.</p>
+    <p>Three commits on the relay branch, none pushed. The report is at platform/docs/relays/runs/rs1-fh-relay-sidecar-parts.report.md, with the timetable and the last lines of every check. The full build hash changed, so it is recorded in test/builds.test.mjs, as the last relay did.</p>
+  </div>
+  <button class="fh-button fh-button--ghost fh-fold__toggle" type="button" aria-expanded="true" aria-controls="fold-open" hidden data-fh="BTN-2.2">Show less</button>
+</div>
+```
+
+### IMS · Image stack
+
+Images that belong together sit as one card with the next two peeking out behind it and a count on its corner. Point at the stack, tab into it, or tap it once on a phone, and the cards fan out in a row to the right, floating over what sits there so nothing moves. Click a card to open the viewer: the full image, its details, a count and previous / next (arrow keys too). `image-stack.js` (`@rascode/firehorse/image-stack`) adds the tap and the viewer; without it the stack still opens on hover and focus and each card links to its image.
+
+```html
+<!-- IMS-1.1 · Image stack › Stack -->
+<div class="fh-image-stack" style="max-inline-size: 15rem" data-fh="IMS-1.1"><ul class="fh-image-stack__list" aria-label="3 images"><li class="fh-image-stack__item"><figure class="fh-image-stack__shot"><a class="fh-image-stack__open" href="/img/samples/tml2-actions-dark.webp"><img src="/img/samples/tml2-actions-dark.webp" alt="Screenshot: Actions page, dark mode" width="960" height="600" loading="lazy"></a><figcaption><span class="fh-image-stack__file">actions-dark.webp</span><span class="fh-image-stack__meta">960 × 600 · 52 KB</span><span class="fh-image-stack__meta">Screenshot · Claude · 8:24 PM</span></figcaption></figure></li><li class="fh-image-stack__item"><figure class="fh-image-stack__shot"><a class="fh-image-stack__open" href="/img/samples/tml2-actions-light.webp"><img src="/img/samples/tml2-actions-light.webp" alt="Screenshot: Actions page, light mode" width="960" height="600" loading="lazy"></a><figcaption><span class="fh-image-stack__file">actions-light.webp</span><span class="fh-image-stack__meta">960 × 600 · 54 KB</span><span class="fh-image-stack__meta">Screenshot · Claude · 8:24 PM</span></figcaption></figure></li><li class="fh-image-stack__item"><figure class="fh-image-stack__shot"><a class="fh-image-stack__open" href="/img/samples/ims-forms-dark.webp"><img src="/img/samples/ims-forms-dark.webp" alt="Screenshot: Forms page, dark mode" width="960" height="600" loading="lazy"></a><figcaption><span class="fh-image-stack__file">forms-dark.webp</span><span class="fh-image-stack__meta">960 × 600 · 52 KB</span><span class="fh-image-stack__meta">Screenshot · Grok · 8:19 PM</span></figcaption></figure></li></ul><span class="fh-image-stack__count" aria-hidden="true" data-fh-slot="count">+2</span></div>
+
+<!-- IMS-1.2 · Image stack › Bare -->
+<div class="fh-image-stack fh-image-stack--bare" style="max-inline-size: 15rem" data-fh="IMS-1.2"><ul class="fh-image-stack__list" aria-label="3 images"><li class="fh-image-stack__item"><figure class="fh-image-stack__shot" data-fh-slot="media"><a class="fh-image-stack__open" href="/img/samples/tml2-actions-dark.webp"><img src="/img/samples/tml2-actions-dark.webp" alt="Screenshot: Actions page, dark mode" width="960" height="600" loading="lazy"></a></figure></li><li class="fh-image-stack__item"><figure class="fh-image-stack__shot" data-fh-slot="media"><a class="fh-image-stack__open" href="/img/samples/tml2-actions-light.webp"><img src="/img/samples/tml2-actions-light.webp" alt="Screenshot: Actions page, light mode" width="960" height="600" loading="lazy"></a></figure></li><li class="fh-image-stack__item"><figure class="fh-image-stack__shot" data-fh-slot="media"><a class="fh-image-stack__open" href="/img/samples/ims-forms-dark.webp"><img src="/img/samples/ims-forms-dark.webp" alt="Screenshot: Forms page, dark mode" width="960" height="600" loading="lazy"></a></figure></li></ul><span class="fh-image-stack__count" aria-hidden="true" data-fh-slot="count">+2</span></div>
+
+<!-- IMS-2.1 · Viewer › Viewer -->
+<dialog class="fh-image-viewer" open aria-label="Image viewer" style="position: static; inset: auto; margin: 0; inline-size: 100%" data-fh="IMS-2.1"><p class="fh-image-viewer__count" data-fh-slot="count">2 / 3</p><button type="button" class="fh-button fh-button--icon fh-button--pill fh-image-viewer__close" aria-label="Close" data-fh="BTN-4" data-fh-slot="close"><i class="fh-icon fh-icon--x" aria-hidden="true"></i></button><button type="button" class="fh-button fh-button--icon fh-button--pill fh-image-viewer__prev" aria-label="Previous image" data-fh="BTN-4" data-fh-slot="actions"><i class="fh-icon fh-icon--chevron-left" aria-hidden="true"></i></button><figure class="fh-image-viewer__figure"><img class="fh-image-viewer__img" src="/img/samples/tml2-actions-light.webp" alt="Screenshot: Actions page, light mode" width="960" height="600" style="max-block-size: 22rem" data-fh-slot="media"><figcaption class="fh-image-viewer__caption"><span class="fh-image-viewer__file">actions-light.webp</span><span class="fh-image-viewer__meta">960 × 600 · 54 KB</span><span class="fh-image-viewer__meta">Screenshot · Claude · 8:24 PM</span></figcaption></figure><button type="button" class="fh-button fh-button--icon fh-button--pill fh-image-viewer__next" aria-label="Next image" data-fh="BTN-4" data-fh-slot="actions"><i class="fh-icon fh-icon--chevron-right" aria-hidden="true"></i></button></dialog>
+```
+
+### DET · Code and divider
+
+A code block with its copy button, a divider with a word in it, and keyboard keys (the key Badge). The description list that sat here moved to the Record table (TBL-3.5, Stacked).
+
+```html
+<div class="fh-stack fh-stack--lg">
+  <p class="fh-divider" data-fh="DET">or install</p>
+  <figure class="fh-code">
+    <figcaption>terminal <button class="fh-button fh-button--ghost" type="button">Copy</button></figcaption>
+    <pre><code>npm i https://firehorse.rascode.dev/npm/firehorse-1.1.0.tgz</code></pre>
+  </figure>
+  <p class="fh-body-sm fh-muted">Open the command menu with <kbd class="fh-badge fh-badge--key">⌘</kbd> <kbd class="fh-badge fh-badge--key">K</kbd>.</p>
+</div>
+```
+
+### TIR · Pricing tiers
+
+Each tier is a card in the new look: an Icon cube in its tone, a numbered name and the price on the stat tier. The featured tier takes a tone wash and its tag; the cards stack or sit side by side by container.
+
+```html
+<div class="fh-tiers" data-fh="TIR">
+  <article class="fh-tier" data-tone="sky" data-fh-slot="items">
+    <header class="fh-tier__head">
+      <span class="fh-tier__cube" data-fh-slot="media"><i class="fh-icon fh-icon--search" aria-hidden="true"></i></span>
+      <h4 class="fh-tier__name" data-fh-slot="name">Assessment</h4>
+      <p class="fh-tier__pitch" data-fh-slot="sub">Find the risks before they find you.</p>
+    </header>
+    <div class="fh-tier__price"><b>$750</b><span>one time</span><small class="fh-tier__note" data-fh-slot="note">Readout in a week</small></div>
+    <ul class="fh-checklist" data-tone data-fh="CKL" data-fh-slot="body"><li>Backend review</li><li>Risk register</li><li>30-minute readout</li></ul>
+    <a class="fh-tier__foot" href="#c-pricing">Book assessment<i class="fh-icon fh-icon--arrow-right" aria-hidden="true"></i></a>
+  </article>
+  <article class="fh-tier" data-tone="accent" data-featured="Most chosen" data-fh-slot="items">
+    <header class="fh-tier__head">
+      <span class="fh-tier__cube" data-fh-slot="media"><i class="fh-icon fh-icon--bot" aria-hidden="true"></i></span>
+      <h4 class="fh-tier__name" data-fh-slot="name">Agent</h4>
+      <p class="fh-tier__pitch" data-fh-slot="sub">A trained agent on your channels, live in days.</p>
+    </header>
+    <div class="fh-tier__price"><b>$1,695</b><span>per month</span><small class="fh-tier__note" data-fh-slot="note">3-day free trial</small></div>
+    <ul class="fh-checklist" data-tone data-fh="CKL" data-fh-slot="body"><li>Voice and text</li><li>5 channels wired</li><li>Weekly tuning</li></ul>
+    <a class="fh-tier__foot" href="#c-pricing">Add an agent<i class="fh-icon fh-icon--arrow-right" aria-hidden="true"></i></a>
+  </article>
+  <article class="fh-tier" data-tone="lime" data-fh-slot="items">
+    <header class="fh-tier__head">
+      <span class="fh-tier__cube" data-fh-slot="media"><i class="fh-icon fh-icon--shield-check" aria-hidden="true"></i></span>
+      <h4 class="fh-tier__name" data-fh-slot="name">Managed</h4>
+      <p class="fh-tier__pitch" data-fh-slot="sub">A steady hand on the systems you already run.</p>
+    </header>
+    <div class="fh-tier__price"><b>$400</b><span>per month</span><small class="fh-tier__note" data-fh-slot="note">Cancel anytime</small></div>
+    <ul class="fh-checklist" data-tone data-fh="CKL" data-fh-slot="body"><li>Monitoring</li><li>Monthly report</li><li>Priority fixes</li></ul>
+    <a class="fh-tier__foot" href="#c-pricing">Talk to us<i class="fh-icon fh-icon--arrow-right" aria-hidden="true"></i></a>
+  </article>
+</div>
+```
+
+### FEA · Features
+
+```html
+<div class="fh-grid" data-cols="2" style="--fh-grid-min: 12rem; --fh-gap: var(--fh-space-9)">
+  <div class="fh-feature" data-tone="teal" data-fh="FEA"><span class="fh-feature__icon" data-fh-slot="icon">CQ</span><h3>Container queries</h3><p>Every slot is a query container.</p></div>
+  <div class="fh-feature" data-tone="amber" data-fh="FEA"><span class="fh-feature__icon" data-fh-slot="icon">L8</span><h3>Eight layers</h3><p>Override without !important.</p></div>
+  <div class="fh-feature" data-tone="fuchsia" data-fh="FEA"><span class="fh-feature__icon" data-fh-slot="icon">◐</span><h3>Two schemes</h3><p>light-dark() on every role.</p></div>
+  <div class="fh-feature" data-tone="violet" data-fh="FEA"><span class="fh-feature__icon" data-fh-slot="icon">AI</span><h3>Agent-ready</h3><p>Contract, markup and tokens.</p></div>
+</div>
+```
+
+### TST · Testimonial
+
+```html
+<figure class="fh-testimonial" data-tone="orange" data-fh="TST">
+  <blockquote>We stopped losing quotes in the follow-up. Wes answers at 9pm, books the estimate, and I wake up to a full route.</blockquote>
+  <figcaption class="fh-person"><span class="fh-avatar fh-avatar--circle"><img src="img/avatars/cole.webp" alt></span><span class="fh-person__text"><b>Cole Brennan</b><span>Owner · Brennan Landscapes (sample)</span></span></figcaption>
+</figure>
+```
+
+### TAB · Tabs
+
+Underline tabs that scroll sideways when they run out of room. `fh-tabs--mono` for chrome.
+
+```html
+<div class="fh-stack fh-stack--lg">
+  <div class="fh-tabs" role="tablist" aria-label="Portal" data-fh="TAB">
+    <button role="tab" aria-selected="true" type="button">Overview</button>
+    <button role="tab" aria-selected="false" type="button">Invoices</button>
+    <button role="tab" aria-selected="false" type="button">Proposals</button>
+    <button role="tab" aria-selected="false" type="button">Activity</button>
+  </div>
+  <nav class="fh-tabs fh-tabs--mono" aria-label="Sections" data-fh="TAB">
+    <a href="#c-tabs" aria-current="page">Scope</a>
+    <a href="#c-tabs">Pricing</a>
+    <a href="#c-tabs">FAQ</a>
+  </nav>
+</div>
+```
+
+### NAV · Navigation
+
+Pagination, a wizard stepper, search and a side nav. Nav links are a site's top links in mono caps: a pill wash on hover, a rolling label and an accent chevron on a link that opens a panel; `--tone` washes the current link in the nav's tone and `--lg` is the one size step. Every part reads one set of `--fh-nav-*` values.
+
+```html
+<!-- NAV-1.1 · Nav links › Nav links -->
+<nav class="fh-nav fh-nav--links" aria-label="Site (sample 1)" data-fh="NAV-1.1">
+  <button class="fh-nav__link" type="button" popovertarget="nav-links-demo-1" data-fh-slot="link"><span class="fh-roll">Docs</span><i class="fh-icon fh-icon--chevron-down" aria-hidden="true"></i></button>
+  <a class="fh-nav__link" href="#c-nav" data-fh-slot="link"><span class="fh-roll">Build with Firehorse</span></a>
+  <a class="fh-nav__link" href="#c-nav" aria-current="page" data-fh-slot="link"><span class="fh-roll">Design patterns</span></a>
+  <div class="fh-menu" id="nav-links-demo-1" popover data-fh="DRP-1.1" data-fh-slot="body"><a href="#c-nav">Guidelines</a><a href="#c-nav">Foundations</a><a href="#c-nav">Components</a></div>
+</nav>
+
+<!-- NAV-1.2 · Nav links › Toned -->
+<nav class="fh-nav fh-nav--links fh-nav--tone" aria-label="Site (sample 2)" data-tone="violet" data-fh="NAV-1.2">
+  <button class="fh-nav__link" type="button" popovertarget="nav-links-demo-2" data-fh-slot="link"><span class="fh-roll">Docs</span><i class="fh-icon fh-icon--chevron-down" aria-hidden="true"></i></button>
+  <a class="fh-nav__link" href="#c-nav" data-fh-slot="link"><span class="fh-roll">Build with Firehorse</span></a>
+  <a class="fh-nav__link" href="#c-nav" aria-current="page" data-fh-slot="link"><span class="fh-roll">Design patterns</span></a>
+  <div class="fh-menu" id="nav-links-demo-2" popover data-fh="DRP-1.1" data-fh-slot="body"><a href="#c-nav">Guidelines</a><a href="#c-nav">Foundations</a><a href="#c-nav">Components</a></div>
+</nav>
+
+<!-- NAV-1.3 · Nav links › Large -->
+<nav class="fh-nav fh-nav--links fh-nav--lg" aria-label="Site (sample 3)" data-fh="NAV-1.3">
+  <button class="fh-nav__link" type="button" popovertarget="nav-links-demo-3" data-fh-slot="link"><span class="fh-roll">Docs</span><i class="fh-icon fh-icon--chevron-down" aria-hidden="true"></i></button>
+  <a class="fh-nav__link" href="#c-nav" data-fh-slot="link"><span class="fh-roll">Build with Firehorse</span></a>
+  <a class="fh-nav__link" href="#c-nav" aria-current="page" data-fh-slot="link"><span class="fh-roll">Design patterns</span></a>
+  <div class="fh-menu" id="nav-links-demo-3" popover data-fh="DRP-1.1" data-fh-slot="body"><a href="#c-nav">Guidelines</a><a href="#c-nav">Foundations</a><a href="#c-nav">Components</a></div>
+</nav>
+
+<!-- NAV-1.4 · Nav links › Large, toned -->
+<nav class="fh-nav fh-nav--links fh-nav--lg fh-nav--tone" aria-label="Site (sample 4)" data-tone="amber" data-fh="NAV-1.4">
+  <button class="fh-nav__link" type="button" popovertarget="nav-links-demo-4" data-fh-slot="link"><span class="fh-roll">Docs</span><i class="fh-icon fh-icon--chevron-down" aria-hidden="true"></i></button>
+  <a class="fh-nav__link" href="#c-nav" data-fh-slot="link"><span class="fh-roll">Build with Firehorse</span></a>
+  <a class="fh-nav__link" href="#c-nav" aria-current="page" data-fh-slot="link"><span class="fh-roll">Design patterns</span></a>
+  <div class="fh-menu" id="nav-links-demo-4" popover data-fh="DRP-1.1" data-fh-slot="body"><a href="#c-nav">Guidelines</a><a href="#c-nav">Foundations</a><a href="#c-nav">Components</a></div>
+</nav>
+
+<!-- NAV-2.1 · Search › Search field -->
+<label class="fh-search" data-fh="NAV-2.1"><span class="fh-sr-only">Search</span><input type="search" placeholder="Search components"><kbd class="fh-badge fh-badge--key">⌘K</kbd></label>
+
+<!-- NAV-3.1 · Stepper › Stepper -->
+<ol class="fh-stepper" data-tone="lime" data-fh="NAV-3.1">
+  <li data-state="done">Details</li>
+  <li data-state="current" aria-current="step">Scope</li>
+  <li>Review</li>
+  <li>Sign</li>
+</ol>
+
+<!-- NAV-4.1 · Pagination › Pagination -->
+<nav class="fh-pagination" aria-label="Pages" data-fh="NAV-4.1">
+  <a href="#c-nav" rel="prev">Prev</a><a href="#c-nav">1</a><a href="#c-nav" aria-current="page">2</a><a href="#c-nav">3</a><span>…</span><a href="#c-nav">9</a><a href="#c-nav" rel="next">Next</a>
+</nav>
+
+<!-- NAV-5.1 · Sidenav › Grouped links -->
+<nav class="fh-sidenav" aria-label="Portal" data-tone="sky" data-fh="NAV-5.1">
+  <section><p class="fh-label">Portal</p>
+    <a href="#c-nav" aria-current="page">Overview</a>
+    <a href="#c-nav">Invoices <span class="fh-badge fh-badge--count" data-tone="amber" data-fh="CLS-1">2</span></a>
+    <a href="#c-nav">Agents</a>
+  </section>
+</nav>
+
+<!-- NAV-5.2 · Sidenav › Collapsible areas -->
+<nav class="fh-sidenav" aria-label="Collapsible demo" data-tone="violet" data-fh="NAV-5.2">
+  <div class="fh-sidenav__area" data-open="true">
+    <div class="fh-sidenav__area-head">
+      <a href="#c-nav" class="fh-sidenav__row" data-contains-active="true">
+        <span class="fh-cluster" style="--fh-gap: var(--fh-space-4)"><i class="fh-icon fh-icon--database" aria-hidden="true"></i><span class="fh-sidenav__label" data-fh-slot="label">Schemas</span></span>
+        <span class="fh-badge fh-badge--count fh-sidenav__badge" data-tone="rose" data-alert="true" data-fh="CLS-1">3</span>
+      </a>
+      <button type="button" class="fh-sidenav__chevron" aria-expanded="true" aria-controls="demo-schemas" aria-label="Collapse Schemas"><i class="fh-icon fh-icon--chevron-right" aria-hidden="true"></i></button>
+    </div>
+    <div id="demo-schemas" class="fh-sidenav__children" data-state="open" role="region" aria-label="Schemas">
+      <a href="#c-nav" class="fh-sidenav__child">Overview</a>
+      <a href="#c-nav" class="fh-sidenav__child" aria-current="page">Codex</a>
+    </div>
+  </div>
+  <div class="fh-sidenav__area" data-open="false">
+    <div class="fh-sidenav__area-head">
+      <a href="#c-nav" class="fh-sidenav__row">
+        <span class="fh-cluster" style="--fh-gap: var(--fh-space-4)"><i class="fh-icon fh-icon--store" aria-hidden="true"></i><span class="fh-sidenav__label" data-fh-slot="label">Store</span></span>
+      </a>
+      <button type="button" class="fh-sidenav__chevron" aria-expanded="false" aria-controls="demo-store" aria-label="Expand Store"><i class="fh-icon fh-icon--chevron-right" aria-hidden="true"></i></button>
+    </div>
+    <div id="demo-store" class="fh-sidenav__children" data-state="closed" hidden role="region" aria-label="Store">
+      <a href="#c-nav" class="fh-sidenav__child">Overview</a>
+      <a href="#c-nav" class="fh-sidenav__child">Studio</a>
+      <a href="#c-nav" class="fh-sidenav__child">Products</a>
+    </div>
+  </div>
+</nav>
+```
+
+### MEG · Mega panel
+
+Grouped links under the header, on a frost ruled with the dashed etch: a quiet mono label over each group, a soft rule between groups and a rail of link cells along the foot. Default holds plain links; `--headed` lines the labels up on one row and pairs with `fh-mega__link` for rich rows; `--tiles` adds a mono title and count head and holds groups of tiles.
+
+```html
+<!-- MEG-1.1 · Default › Default -->
+<div class="fh-mega" style="position: relative; inset: auto; display: block; opacity: 1; translate: none; max-block-size: none; box-shadow: none" data-fh="MEG-1.1">
+  <div class="fh-mega__grid">
+    <section data-tone="sky"><h3>Agents</h3><ul><li><a href="#c-mega">Lead follow-up</a></li><li><a href="#c-mega">Inbox triage</a></li></ul></section>
+    <section data-tone="teal"><h3>Data</h3><ul><li><a href="#c-mega">Warehouses</a></li><li><a href="#c-mega">Pipelines</a></li></ul></section>
+    <section data-tone="orange"><h3>Automation</h3><ul><li><a href="#c-mega">Workflows</a></li><li><a href="#c-mega">Webhooks</a></li></ul></section>
+  </div>
+  <nav class="fh-mega__rail" aria-label="More"><a href="#c-mega"><span class="fh-roll">All services</span><i class="fh-icon fh-icon--arrow-right" aria-hidden="true"></i></a><a href="#c-mega"><span class="fh-roll">Talk to us</span><i class="fh-icon fh-icon--arrow-up-right" aria-hidden="true"></i></a></nav>
+</div>
+
+<!-- MEG-2.1 · Headed › Headed -->
+<div class="fh-mega fh-mega--headed" style="position: relative; inset: auto; display: block; opacity: 1; translate: none; max-block-size: none; box-shadow: none" data-fh="MEG-2.1">
+  <div class="fh-mega__grid">
+    <section data-tone="sky">
+      <h3><a href="#c-mega">Agents</a></h3>
+      <ul>
+        <li><a class="fh-mega__link" href="#c-mega"><span class="fh-mega__link-media" data-fh-slot="media"><i class="fh-icon fh-icon--bot" aria-hidden="true"></i></span><span class="fh-mega__link-title" data-fh-slot="title">Lead follow-up</span><span class="fh-mega__link-desc" data-fh-slot="sub">Answers and books on your channels.</span></a></li>
+        <li><a class="fh-mega__link" href="#c-mega"><span class="fh-mega__link-media" data-fh-slot="media"><i class="fh-icon fh-icon--mail" aria-hidden="true"></i></span><span class="fh-mega__link-title" data-fh-slot="title">Inbox triage</span><span class="fh-mega__link-desc" data-fh-slot="sub">Sorts and tags every message.</span></a></li>
+      </ul>
+    </section>
+    <section data-tone="teal">
+      <h3><a href="#c-mega">Data</a></h3>
+      <ul>
+        <li><a class="fh-mega__link" href="#c-mega"><span class="fh-mega__link-media" data-fh-slot="media"><i class="fh-icon fh-icon--database" aria-hidden="true"></i></span><span class="fh-mega__link-title" data-fh-slot="title">Warehouses</span><span class="fh-mega__link-desc" data-fh-slot="sub">One place for every table.</span></a></li>
+      </ul>
+    </section>
+  </div>
+  <nav class="fh-mega__rail" aria-label="More"><a href="#c-mega"><span class="fh-roll">Browse the catalog</span><i class="fh-icon fh-icon--arrow-right" aria-hidden="true"></i></a><a href="#c-mega"><span class="fh-roll">Book a call</span><i class="fh-icon fh-icon--arrow-up-right" aria-hidden="true"></i></a></nav>
+</div>
+
+<!-- MEG-3.1 · Tile panel › Tile panel -->
+<div class="fh-mega fh-mega--tiles" style="position: relative; inset: auto; opacity: 1; translate: none; max-block-size: none; box-shadow: none" data-fh="MEG-3.1">
+  <header class="fh-mega__head"><span class="fh-mega__title" data-fh-slot="title">Docs</span><span class="fh-mega__count" data-fh-slot="count">6 pages</span></header>
+  <div class="fh-mega__groups">
+    <section class="fh-mega__group" aria-label="Basics"><p class="fh-mega__label" data-fh-slot="label">Basics</p><ul class="fh-tiles" style="--fh-tiles-min: 100%" data-fh="TIL-1.2" data-fh-slot="items"><li><a class="fh-tile fh-tile--row" href="#c-mega" data-tone="neutral" data-fh="TIL" data-fh-slot="items"><span class="fh-tile__cube" data-fh-slot="media"><i class="fh-icon fh-icon--book-open" aria-hidden="true"></i></span><b class="fh-tile__title" data-fh-slot="title">Guidelines</b><span class="fh-tile__note" data-fh-slot="note">How to use it well</span><i class="fh-icon fh-icon--arrow-up-right fh-tile__go" aria-hidden="true" data-fh-slot="link"></i></a></li><li><a class="fh-tile fh-tile--row" href="#c-mega" data-tone="accent" data-fh="TIL" data-fh-slot="items"><span class="fh-tile__cube" data-fh-slot="media"><i class="fh-icon fh-icon--layers" aria-hidden="true"></i></span><b class="fh-tile__title" data-fh-slot="title">Foundations</b><span class="fh-tile__note" data-fh-slot="note">Tokens, type, colour</span><i class="fh-icon fh-icon--arrow-up-right fh-tile__go" aria-hidden="true" data-fh-slot="link"></i></a></li><li><a class="fh-tile fh-tile--row" href="#c-mega" data-tone="sky" data-fh="TIL" data-fh-slot="items"><span class="fh-tile__cube" data-fh-slot="media"><i class="fh-icon fh-icon--panels-top-left" aria-hidden="true"></i></span><b class="fh-tile__title" data-fh-slot="title">Layout</b><span class="fh-tile__note" data-fh-slot="note">Grids, spacing, shells</span><i class="fh-icon fh-icon--arrow-up-right fh-tile__go" aria-hidden="true" data-fh-slot="link"></i></a></li></ul></section>
+    <section class="fh-mega__group" aria-label="Build"><p class="fh-mega__label" data-fh-slot="label">Build</p><ul class="fh-tiles" style="--fh-tiles-min: 100%" data-fh="TIL-1.2" data-fh-slot="items"><li><a class="fh-tile fh-tile--row" href="#c-mega" data-tone="accent" data-fh="TIL" data-fh-slot="items"><span class="fh-tile__cube" data-fh-slot="media"><i class="fh-icon fh-icon--box" aria-hidden="true"></i></span><b class="fh-tile__title" data-fh-slot="title">Components</b><span class="fh-tile__note" data-fh-slot="note">Every fh-* part</span><i class="fh-icon fh-icon--arrow-up-right fh-tile__go" aria-hidden="true" data-fh-slot="link"></i></a></li><li><a class="fh-tile fh-tile--row" href="#c-mega" data-tone="teal" data-fh="TIL" data-fh-slot="items"><span class="fh-tile__cube" data-fh-slot="media"><i class="fh-icon fh-icon--pen-line" aria-hidden="true"></i></span><b class="fh-tile__title" data-fh-slot="title">Forms</b><span class="fh-tile__note" data-fh-slot="note">Inputs and flows</span><i class="fh-icon fh-icon--arrow-up-right fh-tile__go" aria-hidden="true" data-fh-slot="link"></i></a></li><li><a class="fh-tile fh-tile--row" href="#c-mega" data-tone="rose" data-fh="TIL" data-fh-slot="items"><span class="fh-tile__cube" data-fh-slot="media"><i class="fh-icon fh-icon--chart-bar" aria-hidden="true"></i></span><b class="fh-tile__title" data-fh-slot="title">Data</b><span class="fh-tile__note" data-fh-slot="note">Tables and charts</span><i class="fh-icon fh-icon--arrow-up-right fh-tile__go" aria-hidden="true" data-fh-slot="link"></i></a></li></ul></section>
+  </div>
+  <nav class="fh-mega__rail" aria-label="More"><a href="#c-mega"><span class="fh-roll">Start here</span><i class="fh-icon fh-icon--arrow-right" aria-hidden="true"></i></a><a href="#c-mega"><span class="fh-roll">All categories</span><i class="fh-icon fh-icon--arrow-right" aria-hidden="true"></i></a><a href="#c-mega"><span class="fh-roll">llms.txt for agents</span><i class="fh-icon fh-icon--arrow-up-right" aria-hidden="true"></i></a></nav>
+</div>
+```
+
+### DRW · Drawer
+
+The mobile menu: a full-width popover under the header with grouped links. Open it from the menu button below, or use the site header's drawer on a narrow viewport.
+
+```html
+<!-- DRW-1.1 · Drawer › Drawer -->
+<div id="demo-drawer" popover class="fh-drawer" data-fh="DRW-1.1">
+  <div class="fh-drawer__group">
+    <p class="fh-label">Docs</p>
+    <ul>
+      <li><a href="#c-drawer">Foundations</a></li>
+      <li><a href="#c-drawer">Components</a></li>
+      <li><a href="#c-drawer">Forms</a></li>
+    </ul>
+  </div>
+  <div class="fh-drawer__group">
+    <p class="fh-label">Pro</p>
+    <ul>
+      <li><a href="#c-drawer">Overview</a></li>
+      <li><a href="#c-drawer">Key fields</a></li>
+    </ul>
+  </div>
+</div>
+```
+
+### DRP · Menu
+
+Every menu is rows on the size scale's control rail, one anatomy left to right: an icon, the name, a quiet note (`fh-menu__note`), a shortcut, then a check or a submenu's chevron. The context menu (`--context`, opened at the pointer by right-click, a long press or Shift+F10) is the basic menu; `data-fh-size` on any menu sets its rows. The Display menu and the Tile menu run their choices as rows too, one per line. `--rich` is the site header's short menus and every table's column display menu: a tinted tile per row, walking the root's colours (`--fh-walk-0` … `8`). On the etched frost: quiet mono labels, sans items in rows that run the menu's width, shortcuts, checkable items, soft rules between groups and a danger zone. `--inset` sets the rows in from the frame, each rounded. Positioned with CSS anchor positioning. `--context` is the same menu opened at the pointer (right-click, long press, Shift+F10) on whatever names it with `data-fh-context`, with submenus. `--tiles` is a wide menu of tiles: a mono caps head with a status pill, labelled tile grids run edge to edge, an etched pill action and an ask row that opens into a short form.
+
+```html
+<!-- DRP-1.1 · Default › Default -->
+<div class="fh-menu" role="menu" aria-label="Sample menu (static)" style="position: static; display: block; margin: 0; opacity: 1; translate: none; max-inline-size: 16rem" data-fh="DRP-1.1">
+  <p class="fh-menu__label" data-fh-slot="label">View</p>
+  <button type="button" role="menuitemradio" aria-checked="true"><i class="fh-icon fh-icon--table-2" aria-hidden="true"></i>Grid<kbd>G</kbd></button>
+  <button type="button" role="menuitemradio" aria-checked="false"><i class="fh-icon fh-icon--kanban" aria-hidden="true"></i>Board<kbd>B</kbd></button>
+  <hr>
+  <p class="fh-menu__label" data-fh-slot="label">Show</p>
+  <button type="button" role="menuitemcheckbox" aria-checked="true"><i class="fh-icon fh-icon--users" aria-hidden="true"></i>Owners</button>
+  <button type="button" role="menuitemcheckbox" aria-checked="false"><i class="fh-icon fh-icon--chart-line" aria-hidden="true"></i>Health</button>
+  <hr>
+  <button type="button" class="fh-menu__danger"><i class="fh-icon fh-icon--trash-2" aria-hidden="true"></i>Delete view</button>
+</div>
+
+<!-- DRP-1.2 · Default › Inset -->
+<div class="fh-menu fh-menu--inset" role="menu" aria-label="Sample inset menu (static)" style="position: static; display: block; margin: 0; opacity: 1; translate: none; max-inline-size: 16rem" data-fh="DRP-1.2">
+  <p class="fh-menu__label" data-fh-slot="label">View</p>
+  <button type="button" role="menuitemradio" aria-checked="true"><i class="fh-icon fh-icon--table-2" aria-hidden="true"></i>Grid<kbd>G</kbd></button>
+  <button type="button" role="menuitemradio" aria-checked="false"><i class="fh-icon fh-icon--kanban" aria-hidden="true"></i>Board<kbd>B</kbd></button>
+  <hr>
+  <p class="fh-menu__label" data-fh-slot="label">Show</p>
+  <button type="button" role="menuitemcheckbox" aria-checked="true"><i class="fh-icon fh-icon--users" aria-hidden="true"></i>Owners</button>
+  <button type="button" role="menuitemcheckbox" aria-checked="false"><i class="fh-icon fh-icon--chart-line" aria-hidden="true"></i>Health</button>
+  <hr>
+  <button type="button" class="fh-menu__danger"><i class="fh-icon fh-icon--trash-2" aria-hidden="true"></i>Delete view</button>
+</div>
+
+<!-- DRP-2.1 · Tile menu › Tile menu -->
+<div class="fh-menu fh-menu--tiles" role="dialog" aria-label="Send to an agent (static)" style="position: relative; inset: auto; margin: 0; opacity: 1; translate: none; max-block-size: none;" data-fh="DRP-2.1">
+  <header class="fh-menu__head"><span class="fh-menu__title" data-fh-slot="title">Send to an agent</span><span class="fh-menu__status" data-tone="lime" data-fh-slot="chips"><i class="fh-icon fh-icon--check" aria-hidden="true"></i>Prompt copied on every pick</span></header>
+  <p class="fh-menu__label" data-fh-slot="label">Open with the prompt</p>
+  <div class="fh-tiles fh-tiles--launch" data-fh="TIL-2.1" data-fh-slot="items"><button class="fh-tile" type="button" data-tone="accent" style="--_i: 0" data-fh="TIL" data-fh-slot="items"><span class="fh-tile__cube" data-fh-slot="media"><i class="fh-icon fh-icon--sparkles" aria-hidden="true"></i></span><b class="fh-tile__title" data-fh-slot="title">Claude</b><span class="fh-tile__note" data-fh-slot="note">Anthropic</span><i class="fh-icon fh-icon--arrow-up-right fh-tile__go" aria-hidden="true" data-fh-slot="link"></i></button><button class="fh-tile" type="button" data-tone="teal" style="--_i: 1" data-fh="TIL" data-fh-slot="items"><span class="fh-tile__cube" data-fh-slot="media"><i class="fh-icon fh-icon--bot" aria-hidden="true"></i></span><b class="fh-tile__title" data-fh-slot="title">ChatGPT</b><span class="fh-tile__note" data-fh-slot="note">OpenAI</span><i class="fh-icon fh-icon--arrow-up-right fh-tile__go" aria-hidden="true" data-fh-slot="link"></i></button><button class="fh-tile" type="button" data-tone="neutral" style="--_i: 2" data-fh="TIL" data-fh-slot="items"><span class="fh-tile__cube" data-fh-slot="media"><i class="fh-icon fh-icon--terminal" aria-hidden="true"></i></span><b class="fh-tile__title" data-fh-slot="title">Cursor</b><span class="fh-tile__note" data-fh-slot="note">In your editor</span><i class="fh-icon fh-icon--arrow-up-right fh-tile__go" aria-hidden="true" data-fh-slot="link"></i></button><button class="fh-tile" type="button" data-tone="rose" style="--_i: 3" data-fh="TIL" data-fh-slot="items"><span class="fh-tile__cube" data-fh-slot="media"><i class="fh-icon fh-icon--heart" aria-hidden="true"></i></span><b class="fh-tile__title" data-fh-slot="title">Lovable</b><span class="fh-tile__note" data-fh-slot="note">Builds the app</span><i class="fh-icon fh-icon--arrow-up-right fh-tile__go" aria-hidden="true" data-fh-slot="link"></i></button><button class="fh-tile" type="button" data-tone="sky" style="--_i: 4" data-fh="TIL" data-fh-slot="items"><span class="fh-tile__cube" data-fh-slot="media"><i class="fh-icon fh-icon--zap" aria-hidden="true"></i></span><b class="fh-tile__title" data-fh-slot="title">Bolt</b><span class="fh-tile__note" data-fh-slot="note">StackBlitz</span><i class="fh-icon fh-icon--arrow-up-right fh-tile__go" aria-hidden="true" data-fh-slot="link"></i></button></div>
+  <p class="fh-menu__label" data-fh-slot="label">From your terminal</p>
+  <div class="fh-tiles fh-tiles--launch" data-fh="TIL-2.3" data-fh-slot="items"><button class="fh-tile fh-tile--command" type="button" data-tone="accent" style="--_i: 5" data-fh="TIL" data-fh-slot="items"><b class="fh-tile__title" data-fh-slot="title">Claude Code</b><code>claude "…"</code><i class="fh-icon fh-icon--copy fh-tile__go" aria-hidden="true" data-fh-slot="link"></i></button><button class="fh-tile fh-tile--command" type="button" data-tone="teal" style="--_i: 6" data-fh="TIL" data-fh-slot="items"><b class="fh-tile__title" data-fh-slot="title">Codex CLI</b><code>codex "…"</code><i class="fh-icon fh-icon--copy fh-tile__go" aria-hidden="true" data-fh-slot="link"></i></button><button class="fh-tile fh-tile--command" type="button" data-tone="sky" style="--_i: 7" data-fh="TIL" data-fh-slot="items"><b class="fh-tile__title" data-fh-slot="title">Gemini CLI</b><code>gemini -p "…"</code><i class="fh-icon fh-icon--copy fh-tile__go" aria-hidden="true" data-fh-slot="link"></i></button></div>
+  <div class="fh-menu__foot"><button class="fh-menu__pill" type="button" data-fh-slot="chips"><i class="fh-icon fh-icon--copy" aria-hidden="true"></i>Copy the prompt only</button></div>
+  <details class="fh-menu__ask">
+    <summary><span class="fh-menu__ask-q"><b>Don't see your agent?</b><small>Tell us and we'll add it</small></span><span class="fh-menu__ask-go">Request it<i class="fh-icon fh-icon--chevron-down" aria-hidden="true"></i></span></summary>
+    <form novalidate>
+      <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="fields"><label for="drp-ask-agent">Agent</label><input class="fh-input" id="drp-ask-agent" name="agent" required placeholder="Its name" autocomplete="off" data-fh="FLD"></div>
+      <div class="fh-field fh-field--optional" data-fh="FLD-4.1" data-fh-slot="fields"><label for="drp-ask-email">Your email</label><input class="fh-input" id="drp-ask-email" name="email" type="email" placeholder="you@company.com" data-fh="FLD"></div>
+      <button class="fh-button" type="submit" data-fh="BTN" data-fh-slot="actions">Send request</button>
+    </form>
+  </details>
+</div>
+
+<!-- DRP-3.1 · Context menu › Context menu -->
+<div class="fh-cluster" style="align-items: start">
+            <div class="fh-card" tabindex="0" data-fh-context="drp-context-live" aria-label="Q3 report: right-click, long press or Shift+F10 for its menu" style="inline-size: min(20rem, 100%)" data-fh="DRP-3.1">
+              <p class="fh-label">Q3 report.pdf</p>
+              <p class="fh-muted">Right-click, long press or Shift+F10 here.</p>
+            </div>
+            <div class="fh-menu fh-menu--context" role="menu" aria-label="Sample context menu (static)" style="position: static; display: block; margin: 0; opacity: 1; translate: none; max-inline-size: 16rem" data-fh="DRP-3.1">
+              <p class="fh-menu__label" data-fh-slot="label">File</p>
+              <button type="button" role="menuitem"><i class="fh-icon fh-icon--pencil" aria-hidden="true"></i>Rename<kbd>F2</kbd></button>
+              <button type="button" role="menuitem"><i class="fh-icon fh-icon--copy" aria-hidden="true"></i>Duplicate<kbd><kbd>CMD</kbd><kbd>D</kbd></kbd></button>
+              <button type="button" role="menuitem"><i class="fh-icon fh-icon--share-2" aria-hidden="true"></i>Share<span class="fh-menu__note">3 people</span></button>
+              <button type="button" role="menuitem" aria-disabled="true"><i class="fh-icon fh-icon--download" aria-hidden="true"></i>Download<span class="fh-menu__note">Offline</span></button>
+              <div class="fh-menu__sub">
+                <button type="button" role="menuitem" aria-haspopup="menu" aria-expanded="false"><i class="fh-icon fh-icon--folder" aria-hidden="true"></i>Move to</button>
+                <div popover class="fh-menu" role="menu" aria-label="Move to" data-fh="DRP-1.1" data-fh-slot="body">
+                  <button type="button" role="menuitem"><i class="fh-icon fh-icon--folder" aria-hidden="true"></i>Drafts</button>
+                  <button type="button" role="menuitem"><i class="fh-icon fh-icon--folder" aria-hidden="true"></i>Shared</button>
+                  <button type="button" role="menuitem"><i class="fh-icon fh-icon--folder" aria-hidden="true"></i>Archive</button>
+                </div>
+              </div>
+              <hr>
+              <p class="fh-menu__label" data-fh-slot="label">Show</p>
+              <button type="button" role="menuitemcheckbox" aria-checked="true"><i class="fh-icon fh-icon--eye" aria-hidden="true"></i>Preview</button>
+              <hr>
+              <button type="button" role="menuitem" class="fh-menu__danger"><i class="fh-icon fh-icon--trash-2" aria-hidden="true"></i>Delete<kbd>⌫</kbd></button>
+            </div>
+            <div id="drp-context-live" popover class="fh-menu fh-menu--context" role="menu" aria-label="Q3 report" data-fh="DRP-3.1">
+              <p class="fh-menu__label" data-fh-slot="label">File</p>
+              <button type="button" role="menuitem"><i class="fh-icon fh-icon--pencil" aria-hidden="true"></i>Rename<kbd>F2</kbd></button>
+              <button type="button" role="menuitem"><i class="fh-icon fh-icon--copy" aria-hidden="true"></i>Duplicate<kbd><kbd>CMD</kbd><kbd>D</kbd></kbd></button>
+              <button type="button" role="menuitem"><i class="fh-icon fh-icon--share-2" aria-hidden="true"></i>Share<span class="fh-menu__note">3 people</span></button>
+              <button type="button" role="menuitem" aria-disabled="true"><i class="fh-icon fh-icon--download" aria-hidden="true"></i>Download<span class="fh-menu__note">Offline</span></button>
+              <div class="fh-menu__sub">
+                <button type="button" role="menuitem" aria-haspopup="menu" aria-expanded="false"><i class="fh-icon fh-icon--folder" aria-hidden="true"></i>Move to</button>
+                <div popover class="fh-menu" role="menu" aria-label="Move to" data-fh="DRP-1.1" data-fh-slot="body">
+                  <button type="button" role="menuitem"><i class="fh-icon fh-icon--folder" aria-hidden="true"></i>Drafts</button>
+                  <button type="button" role="menuitem"><i class="fh-icon fh-icon--folder" aria-hidden="true"></i>Shared</button>
+                  <button type="button" role="menuitem"><i class="fh-icon fh-icon--folder" aria-hidden="true"></i>Archive</button>
+                </div>
+              </div>
+              <hr>
+              <p class="fh-menu__label" data-fh-slot="label">Show</p>
+              <button type="button" role="menuitemcheckbox" aria-checked="true"><i class="fh-icon fh-icon--eye" aria-hidden="true"></i>Preview</button>
+              <hr>
+              <button type="button" role="menuitem" class="fh-menu__danger"><i class="fh-icon fh-icon--trash-2" aria-hidden="true"></i>Delete<kbd>⌫</kbd></button>
+            </div>
+</div>
+
+<!-- DRP-4.2 · Rich menu › Display menu -->
+<div class="fh-menu fh-menu--rich fh-menu--display" role="menu" aria-label="Stage, display (static)" style="position: static; display: block; margin: 0; opacity: 1; translate: none; max-block-size: none" data-fh="DRP-4.2">
+  <header class="fh-menu__head"><span class="fh-menu__title" data-fh-slot="title">Stage</span><span class="fh-menu__label" data-fh-slot="label">Display as</span><small class="fh-menu__hint">2 options · saved in this browser</small></header>
+  <div class="fh-menu__grid">
+    <button class="fh-option" type="button" data-fh="OPT" data-fh-slot="items" role="menuitemradio" aria-checked="false"><span class="fh-option__preview"><span class="fh-value fh-value--dot" data-tone="amber" data-fh="VAL-1.1" data-fh-slot="body"><span class="fh-badge fh-badge--dot"></span>Proposal</span></span><span class="fh-option__name">Dot and word</span><small class="fh-option__note">Default</small></button>
+    <button class="fh-option" type="button" data-fh="OPT" data-fh-slot="items" role="menuitemradio" aria-checked="true"><span class="fh-option__preview"><span class="fh-value fh-value--chip" data-fh="VAL-1.2" data-fh-slot="body"><span class="fh-chip fh-chip--tone fh-chip--sm" data-tone="amber" data-fh="CHP">Proposal</span></span></span><span class="fh-option__name">Toned chip</span></button>
+      </div>
+  <div class="fh-action-rail fh-action-rail--fill" data-fh="ACR-1.1" data-fh-slot="actions"><button class="fh-button fh-button--ghost" data-fh="BTN" data-fh-slot="actions" type="button" role="menuitem"><i class="fh-icon fh-icon--rotate-ccw" aria-hidden="true"></i>Reset to default</button></div>
+</div>
+```
+
+### ACC · Accordion
+
+Native `<details>` with a shared `name`, so only one stays open. The height animates where the browser supports it.
+
+```html
+<div class="fh-accordion" data-fh="ACC">
+  <details name="faq" open>
+    <summary>How long does an assessment take?</summary>
+    <p>Two to three weeks from kickoff. You get the findings, a risk register and a migration plan.</p>
+  </details>
+  <details name="faq">
+    <summary>Do you work with our existing team?</summary>
+    <p>Yes. Most engagements pair with an in-house engineer so the knowledge stays with you.</p>
+  </details>
+  <details name="faq">
+    <summary>What happens after the 30-day follow-up?</summary>
+    <p>Nothing automatic. If you want ongoing help, managed services is a separate monthly plan.</p>
+  </details>
+</div>
+```
+
+### DLG · Dialog, menu, toast
+
+Native `<dialog>` and popovers, with enter and exit animations from `@starting-style`. A toast is neutral, success or danger: a title, an optional muted description, and an optional action that is the text link.
+
+```html
+<div class="fh-cluster" style="--fh-gap: var(--fh-space-6)">
+  <button class="fh-button" type="button" data-open-dialog="demo-dialog" data-fh="BTN">Open dialog</button>
+  <button class="fh-button fh-button--etched" type="button" popovertarget="demo-menu" style="anchor-name: --demo-menu" data-fh="BTN-2.1">Open menu</button>
+  <button class="fh-button fh-button--ghost" type="button" data-toast="Saved. We'll be in touch within a day." data-fh="BTN-2.2">Show toast</button>
+</div>
+<div class="fh-stack" style="--fh-gap: var(--fh-gap-grouped)">
+  <div class="fh-toast" data-tone="neutral" role="status" data-fh="DLG">
+    <div class="fh-toast__body" data-fh-slot="body">
+      <p>Saved.</p>
+    </div>
+    <button class="fh-close" type="button" aria-label="Dismiss" data-fh-slot="actions"></button>
+  </div>
+  <div class="fh-toast" data-tone="success" role="status" data-fh="DLG">
+    <div class="fh-toast__body" data-fh-slot="body">
+      <p>Published to X</p>
+      <a class="fh-link fh-toast__action" data-fh="ACT-2.1" data-fh-slot="actions" href="https://x.com" target="_blank" rel="noreferrer">View on X</a>
+    </div>
+    <button class="fh-close" type="button" aria-label="Dismiss" data-fh-slot="actions"></button>
+  </div>
+  <div class="fh-toast" data-tone="danger" role="alert" data-fh="DLG">
+    <div class="fh-toast__body" data-fh-slot="body">
+      <p>Could not publish</p>
+      <p class="fh-toast__description">The post did not go out. Try again in a moment.</p>
+    </div>
+    <button class="fh-close" type="button" aria-label="Dismiss" data-fh-slot="actions"></button>
+  </div>
+</div>
+<div id="demo-menu" popover class="fh-menu" style="position-anchor: --demo-menu" data-fh="DRP-1.1">
+  <a href="#c-overlay">Duplicate</a>
+  <a href="#c-overlay">Share link</a>
+  <hr>
+  <button type="button">Archive</button>
+</div>
+<dialog class="fh-dialog" id="demo-dialog" aria-labelledby="demo-dialog-title" data-fh="DLG">
+  <form method="dialog">
+    <div class="fh-dialog__header">
+      <div class="fh-stack fh-stack--xs">
+        <p class="fh-label">Book a call</p>
+        <h3 class="fh-h5" id="demo-dialog-title">15 minutes, no slides</h3>
+      </div>
+      <button class="fh-close" value="cancel" aria-label="Close"></button>
+    </div>
+    <div class="fh-dialog__body" data-fh-slot="body">
+      <p class="fh-body">Tell us where it hurts and we'll tell you if we can help. If we can't, we'll say so.</p>
+    </div>
+    <div class="fh-dialog__footer">
+      <button class="fh-button fh-button--etched" value="cancel" data-fh="BTN-2.1" data-fh-slot="actions">Not now</button>
+      <button class="fh-button" value="ok" data-fh="BTN" data-fh-slot="actions">Pick a time</button>
+    </div>
+  </form>
+</dialog>
+<button class="fh-button fh-button--etched" type="button" data-open-dialog="demo-sheet" data-fh="BTN-2.1">Open side sheet</button>
+<dialog class="fh-dialog fh-dialog--sheet" id="demo-sheet" aria-labelledby="demo-sheet-title" data-fh="DLG">
+  <form method="dialog">
+    <div class="fh-dialog__header"><h3 class="fh-h5" id="demo-sheet-title">Agent settings</h3><button class="fh-close" value="cancel" aria-label="Close"></button></div>
+    <div class="fh-dialog__body fh-stack">
+      <label class="fh-check" data-fh="CHO" data-fh-slot="body"><input class="fh-switch" type="checkbox" role="switch" checked data-fh="SEG"> Answer after hours</label>
+      <label class="fh-check" data-fh="CHO" data-fh-slot="body"><input class="fh-switch" type="checkbox" role="switch" data-fh="SEG"> Voice replies</label>
+      <dl class="fh-dl"><div><dt>Agent</dt><dd>Wes</dd></div><div><dt>Plan</dt><dd>Monthly</dd></div></dl>
+    </div>
+    <div class="fh-dialog__footer"><button class="fh-button" value="ok" data-fh="BTN" data-fh-slot="actions">Save</button></div>
+  </form>
+</dialog>
+```
+
+### IND · Indicator
+
+What shows that something is loading, filling or full: the spinner, the skeleton, the progress bar, the meter and the ring. With no tone an indicator is neutral, never the accent; `data-tone` colours it, and the meter colours itself by its value. On the icon rail (the ring on the avatar rail). Each row runs extra small to extra large.
+
+```html
+<!-- IND-1.1 · Spinner › Spinner -->
+<div class="fh-cluster" style="flex-wrap: nowrap; align-items: center"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><span class="fh-spinner" data-fh="IND-1.1" role="status" aria-label="Loading"></span></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><span class="fh-spinner" data-fh="IND-1.1" role="status" aria-label="Loading"></span></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><span class="fh-spinner" data-fh="IND-1.1" role="status" aria-label="Loading"></span></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><span class="fh-spinner" data-fh="IND-1.1" role="status" aria-label="Loading"></span></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><span class="fh-spinner" data-fh="IND-1.1" role="status" aria-label="Loading"></span></div></div>
+
+<!-- IND-1.2 · Spinner › Spinner, toned -->
+<div class="fh-cluster" style="flex-wrap: nowrap; align-items: center"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><span class="fh-spinner" data-fh="IND-1.2" data-tone="sky" role="status" aria-label="Loading"></span></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><span class="fh-spinner" data-fh="IND-1.2" data-tone="sky" role="status" aria-label="Loading"></span></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><span class="fh-spinner" data-fh="IND-1.2" data-tone="sky" role="status" aria-label="Loading"></span></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><span class="fh-spinner" data-fh="IND-1.2" data-tone="sky" role="status" aria-label="Loading"></span></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><span class="fh-spinner" data-fh="IND-1.2" data-tone="sky" role="status" aria-label="Loading"></span></div></div>
+
+<!-- IND-2.1 · Skeleton › Skeleton, lines -->
+<div class="fh-cluster" style="flex-wrap: nowrap; align-items: center"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><div class="fh-skeleton" data-fh="IND-2.1" style="--fh-lines: 3; inline-size: 100%" aria-hidden="true"></div></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><div class="fh-skeleton" data-fh="IND-2.1" style="--fh-lines: 3; inline-size: 100%" aria-hidden="true"></div></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><div class="fh-skeleton" data-fh="IND-2.1" style="--fh-lines: 3; inline-size: 100%" aria-hidden="true"></div></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><div class="fh-skeleton" data-fh="IND-2.1" style="--fh-lines: 3; inline-size: 100%" aria-hidden="true"></div></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><div class="fh-skeleton" data-fh="IND-2.1" style="--fh-lines: 3; inline-size: 100%" aria-hidden="true"></div></div></div>
+
+<!-- IND-2.2 · Skeleton › Skeleton, block -->
+<div class="fh-cluster" style="flex-wrap: nowrap; align-items: center"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><span class="fh-skeleton fh-skeleton--block" data-fh="IND-2.2" style="inline-size: 100%" aria-hidden="true"></span></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><span class="fh-skeleton fh-skeleton--block" data-fh="IND-2.2" style="inline-size: 100%" aria-hidden="true"></span></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><span class="fh-skeleton fh-skeleton--block" data-fh="IND-2.2" style="inline-size: 100%" aria-hidden="true"></span></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><span class="fh-skeleton fh-skeleton--block" data-fh="IND-2.2" style="inline-size: 100%" aria-hidden="true"></span></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><span class="fh-skeleton fh-skeleton--block" data-fh="IND-2.2" style="inline-size: 100%" aria-hidden="true"></span></div></div>
+
+<!-- IND-2.3 · Skeleton › Skeleton, circle -->
+<div class="fh-cluster" style="flex-wrap: nowrap; align-items: center"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><span class="fh-skeleton fh-skeleton--circle" data-fh="IND-2.3" aria-hidden="true"></span></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><span class="fh-skeleton fh-skeleton--circle" data-fh="IND-2.3" aria-hidden="true"></span></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><span class="fh-skeleton fh-skeleton--circle" data-fh="IND-2.3" aria-hidden="true"></span></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><span class="fh-skeleton fh-skeleton--circle" data-fh="IND-2.3" aria-hidden="true"></span></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><span class="fh-skeleton fh-skeleton--circle" data-fh="IND-2.3" aria-hidden="true"></span></div></div>
+
+<!-- IND-3.1 · Progress › Progress -->
+<div class="fh-cluster" style="flex-wrap: nowrap; align-items: center"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><progress class="fh-progress" data-fh="IND-3.1" value="64" max="100">64%</progress></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><progress class="fh-progress" data-fh="IND-3.1" value="64" max="100">64%</progress></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><progress class="fh-progress" data-fh="IND-3.1" value="64" max="100">64%</progress></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><progress class="fh-progress" data-fh="IND-3.1" value="64" max="100">64%</progress></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><progress class="fh-progress" data-fh="IND-3.1" value="64" max="100">64%</progress></div></div>
+
+<!-- IND-3.2 · Progress › Progress, toned -->
+<div class="fh-cluster" style="flex-wrap: nowrap; align-items: center"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><progress class="fh-progress" data-fh="IND-3.2" data-tone="lime" value="64" max="100">64%</progress></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><progress class="fh-progress" data-fh="IND-3.2" data-tone="lime" value="64" max="100">64%</progress></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><progress class="fh-progress" data-fh="IND-3.2" data-tone="lime" value="64" max="100">64%</progress></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><progress class="fh-progress" data-fh="IND-3.2" data-tone="lime" value="64" max="100">64%</progress></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><progress class="fh-progress" data-fh="IND-3.2" data-tone="lime" value="64" max="100">64%</progress></div></div>
+
+<!-- IND-3.3 · Progress › Progress, indeterminate -->
+<div class="fh-cluster" style="flex-wrap: nowrap; align-items: center"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><progress class="fh-progress" data-fh="IND-3.3" data-tone="sky">Loading</progress></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><progress class="fh-progress" data-fh="IND-3.3" data-tone="sky">Loading</progress></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><progress class="fh-progress" data-fh="IND-3.3" data-tone="sky">Loading</progress></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><progress class="fh-progress" data-fh="IND-3.3" data-tone="sky">Loading</progress></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><progress class="fh-progress" data-fh="IND-3.3" data-tone="sky">Loading</progress></div></div>
+
+<!-- IND-4.1 · Meter › Meter, good -->
+<div class="fh-cluster" style="flex-wrap: nowrap; align-items: center"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><meter class="fh-meter" data-fh="IND-4.1" min="0" max="100" low="70" high="90" optimum="10" value="40">40</meter></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><meter class="fh-meter" data-fh="IND-4.1" min="0" max="100" low="70" high="90" optimum="10" value="40">40</meter></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><meter class="fh-meter" data-fh="IND-4.1" min="0" max="100" low="70" high="90" optimum="10" value="40">40</meter></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><meter class="fh-meter" data-fh="IND-4.1" min="0" max="100" low="70" high="90" optimum="10" value="40">40</meter></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><meter class="fh-meter" data-fh="IND-4.1" min="0" max="100" low="70" high="90" optimum="10" value="40">40</meter></div></div>
+
+<!-- IND-4.2 · Meter › Meter, high -->
+<div class="fh-cluster" style="flex-wrap: nowrap; align-items: center"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><meter class="fh-meter" data-fh="IND-4.2" min="0" max="100" low="70" high="90" optimum="10" value="80">80</meter></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><meter class="fh-meter" data-fh="IND-4.2" min="0" max="100" low="70" high="90" optimum="10" value="80">80</meter></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><meter class="fh-meter" data-fh="IND-4.2" min="0" max="100" low="70" high="90" optimum="10" value="80">80</meter></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><meter class="fh-meter" data-fh="IND-4.2" min="0" max="100" low="70" high="90" optimum="10" value="80">80</meter></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><meter class="fh-meter" data-fh="IND-4.2" min="0" max="100" low="70" high="90" optimum="10" value="80">80</meter></div></div>
+
+<!-- IND-4.3 · Meter › Meter, over -->
+<div class="fh-cluster" style="flex-wrap: nowrap; align-items: center"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><meter class="fh-meter" data-fh="IND-4.3" min="0" max="100" low="70" high="90" optimum="10" value="96">96</meter></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><meter class="fh-meter" data-fh="IND-4.3" min="0" max="100" low="70" high="90" optimum="10" value="96">96</meter></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><meter class="fh-meter" data-fh="IND-4.3" min="0" max="100" low="70" high="90" optimum="10" value="96">96</meter></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><meter class="fh-meter" data-fh="IND-4.3" min="0" max="100" low="70" high="90" optimum="10" value="96">96</meter></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><meter class="fh-meter" data-fh="IND-4.3" min="0" max="100" low="70" high="90" optimum="10" value="96">96</meter></div></div>
+
+<!-- IND-5.1 · Ring › Ring -->
+<div class="fh-cluster" style="flex-wrap: nowrap; align-items: center"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><div class="fh-ring" data-fh="IND-5.1" style="--fh-value: 72" role="img" aria-label="72 percent">72</div></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><div class="fh-ring" data-fh="IND-5.1" style="--fh-value: 72" role="img" aria-label="72 percent">72</div></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><div class="fh-ring" data-fh="IND-5.1" style="--fh-value: 72" role="img" aria-label="72 percent">72</div></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><div class="fh-ring" data-fh="IND-5.1" style="--fh-value: 72" role="img" aria-label="72 percent">72</div></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><div class="fh-ring" data-fh="IND-5.1" style="--fh-value: 72" role="img" aria-label="72 percent">72</div></div></div>
+
+<!-- IND-5.2 · Ring › Ring, toned -->
+<div class="fh-cluster" style="flex-wrap: nowrap; align-items: center"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><div class="fh-ring" data-fh="IND-5.2" data-tone="teal" style="--fh-value: 38" role="img" aria-label="38 percent">38</div></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><div class="fh-ring" data-fh="IND-5.2" data-tone="teal" style="--fh-value: 38" role="img" aria-label="38 percent">38</div></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><div class="fh-ring" data-fh="IND-5.2" data-tone="teal" style="--fh-value: 38" role="img" aria-label="38 percent">38</div></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><div class="fh-ring" data-fh="IND-5.2" data-tone="teal" style="--fh-value: 38" role="img" aria-label="38 percent">38</div></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center"><div class="fh-ring" data-fh="IND-5.2" data-tone="teal" style="--fh-value: 38" role="img" aria-label="38 percent">38</div></div></div>
+```
+
+### FBK · Feedback
+
+Alerts, progress, meters, rings, spinners, skeletons, empty states and tooltips.
+
+```html
+<div class="fh-grid" data-cols="2" style="--fh-grid-min: 18rem; --fh-gap: var(--fh-space-8)">
+  <div class="fh-stack">
+    <div class="fh-alert" data-tone="sky" role="status" data-fh="FBK"><p class="fh-alert__title">Your agent goes live Monday</p><p>We'll text you when Wes answers his first lead.</p></div>
+    <div class="fh-alert" data-tone="live" role="status" data-fh="FBK"><p class="fh-alert__title">Payment received</p><p>Invoice RC-0142 is paid in full.</p></div>
+    <div class="fh-alert" data-tone="amber" role="status" data-fh="FBK"><p class="fh-alert__title">Trial ends in 2 days</p><p>Add a card to keep Maya on shift.</p><div class="fh-alert__actions"><a class="fh-button" href="#c-feedback" data-fh="BTN">Add card</a></div></div>
+    <div class="fh-alert" data-tone="danger" role="alert" data-fh="FBK"><p class="fh-alert__title">Messenger disconnected</p><p>Reconnect your Facebook page to resume replies.</p><button class="fh-close" type="button" aria-label="Dismiss"></button></div>
+  </div>
+  <div class="fh-stack fh-stack--lg">
+    <div class="fh-field" data-fh="FLD-8"><span class="fh-field__label">Scope complete</span><span class="fh-field__value">64%</span><progress class="fh-progress" data-tone="lime" value="64" max="100" data-fh="IND">64%</progress></div>
+    <div class="fh-field" data-fh="FLD-8"><span class="fh-field__label">Uploading</span><span class="fh-field__value">…</span><progress class="fh-progress" data-tone="sky" data-fh="IND"></progress></div>
+    <div class="fh-field" data-fh="FLD-8"><span class="fh-field__label">Message quota</span><span class="fh-field__value">820 / 1,000</span><meter class="fh-meter" min="0" max="1000" low="700" high="900" optimum="200" value="820" data-fh="IND"></meter></div>
+    <div class="fh-cluster" style="--fh-gap: var(--fh-space-7)">
+      <div class="fh-ring" data-tone="teal" style="--fh-value: 72" role="img" aria-label="72 percent" data-fh="MET-4.2">72%</div>
+      <div class="fh-ring" data-tone="fuchsia" style="--fh-value: 38; --fh-ring-size: 3.5rem" role="img" aria-label="38 percent" data-fh="MET-4.2">38</div>
+      <span class="fh-spinner" aria-label="Loading" role="status" data-fh="IND"></span>
+      <button class="fh-button fh-button--icon fh-button--etched" type="button" aria-label="Copy" data-tooltip="Copy link" data-fh="BTN-2.1">⧉</button>
+    </div>
+    <div class="fh-cluster" style="--fh-align: flex-start; --fh-gap: var(--fh-space-5)">
+      <span class="fh-skeleton fh-skeleton--circle" data-fh="IND"></span>
+      <div class="fh-skeleton" style="--fh-lines: 3; flex: 1" data-fh="IND"></div>
+    </div>
+    <span class="fh-skeleton fh-skeleton--block" style="block-size: 6rem; inline-size: 100%" aria-hidden="true" data-fh="IND"></span>
+  </div>
+</div>
+```
+
+### EMP · Empty state & banner
+
+Two banners on one recipe, the etched frost at one outer size: a plain line with a link, and the announcement with a tag, the news in bold and its links as ruled cells down the end, the last filled in the tone. The Notice, for a place with nothing to show yet, has its own demo below.
+
+```html
+<!-- EMP-1.1 · Banner › Banner -->
+<div class="fh-banner" data-tone="accent" data-fh="EMP-1.1"><span>Themes now switch with one attribute.</span><a href="#top">Read the notes</a></div>
+
+<!-- EMP-1.2 · Banner › Announcement banner -->
+<aside class="fh-banner fh-banner--announce" data-tone="accent" aria-label="Announcement" data-fh="EMP-1.2">
+  <span class="fh-banner__tag" data-fh-slot="chips">Announcing</span>
+  <p class="fh-banner__text"><b>Firehorse v1.1</b><span>The flagship design system from Rascode and Company</span></p>
+  <nav class="fh-banner__actions" aria-label="Announcement links"><a href="#top">Read more<i class="fh-icon fh-icon--arrow-right" aria-hidden="true"></i></a><a class="fh-banner__cta" href="#top" data-fh-slot="actions">Become a Pro<i class="fh-icon fh-icon--arrow-up-right" aria-hidden="true"></i></a></nav>
+</aside>
+
+<!-- EMP-2.1 · Notice › Empty -->
+<div class="fh-cluster" style="flex-wrap: nowrap; align-items: flex-start"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-notice fh-notice--hatched" data-fh="EMP-2.1"><span class="fh-cube fh-cube--icon fh-cube--outline" data-tone="violet" data-fh="CUB" data-fh-slot="icon"><i class="fh-icon fh-icon--mailbox" aria-hidden="true"></i></span><h4 class="fh-notice__title" data-fh-slot="title">No leads yet</h4><p class="fh-notice__text" data-fh-slot="note">When your agent answers its first inquiry, it shows up here with the transcript and the next step.</p><a class="fh-button fh-button--etched" href="#c-notice" data-fh="BTN" data-fh-slot="actions">Send a test lead</a></div></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-notice fh-notice--hatched" data-fh="EMP-2.1"><span class="fh-cube fh-cube--icon fh-cube--outline" data-tone="violet" data-fh="CUB" data-fh-slot="icon"><i class="fh-icon fh-icon--mailbox" aria-hidden="true"></i></span><h4 class="fh-notice__title" data-fh-slot="title">No leads yet</h4><p class="fh-notice__text" data-fh-slot="note">When your agent answers its first inquiry, it shows up here with the transcript and the next step.</p><a class="fh-button fh-button--etched" href="#c-notice" data-fh="BTN" data-fh-slot="actions">Send a test lead</a></div></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-notice fh-notice--hatched" data-fh="EMP-2.1"><span class="fh-cube fh-cube--icon fh-cube--outline" data-tone="violet" data-fh="CUB" data-fh-slot="icon"><i class="fh-icon fh-icon--mailbox" aria-hidden="true"></i></span><h4 class="fh-notice__title" data-fh-slot="title">No leads yet</h4><p class="fh-notice__text" data-fh-slot="note">When your agent answers its first inquiry, it shows up here with the transcript and the next step.</p><a class="fh-button fh-button--etched" href="#c-notice" data-fh="BTN" data-fh-slot="actions">Send a test lead</a></div></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-notice fh-notice--hatched" data-fh="EMP-2.1"><span class="fh-cube fh-cube--icon fh-cube--outline" data-tone="violet" data-fh="CUB" data-fh-slot="icon"><i class="fh-icon fh-icon--mailbox" aria-hidden="true"></i></span><h4 class="fh-notice__title" data-fh-slot="title">No leads yet</h4><p class="fh-notice__text" data-fh-slot="note">When your agent answers its first inquiry, it shows up here with the transcript and the next step.</p><a class="fh-button fh-button--etched" href="#c-notice" data-fh="BTN" data-fh-slot="actions">Send a test lead</a></div></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-notice fh-notice--hatched" data-fh="EMP-2.1"><span class="fh-cube fh-cube--icon fh-cube--outline" data-tone="violet" data-fh="CUB" data-fh-slot="icon"><i class="fh-icon fh-icon--mailbox" aria-hidden="true"></i></span><h4 class="fh-notice__title" data-fh-slot="title">No leads yet</h4><p class="fh-notice__text" data-fh-slot="note">When your agent answers its first inquiry, it shows up here with the transcript and the next step.</p><a class="fh-button fh-button--etched" href="#c-notice" data-fh="BTN" data-fh-slot="actions">Send a test lead</a></div></div></div>
+
+<!-- EMP-2.2 · Notice › Error -->
+<div class="fh-cluster" style="flex-wrap: nowrap; align-items: flex-start"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-notice fh-notice--hatched" role="alert" data-fh="EMP-2.2"><span class="fh-cube fh-cube--icon fh-cube--outline" data-tone="danger" data-fh="CUB" data-fh-slot="icon"><i class="fh-icon fh-icon--triangle-alert" aria-hidden="true"></i></span><h4 class="fh-notice__title" data-fh-slot="title">The leads did not load</h4><p class="fh-notice__text" data-fh-slot="note">The connection dropped before the list arrived. Nothing was lost.</p><button class="fh-button fh-button--etched" type="button" data-fh="BTN" data-fh-slot="actions">Try again</button></div></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-notice fh-notice--hatched" role="alert" data-fh="EMP-2.2"><span class="fh-cube fh-cube--icon fh-cube--outline" data-tone="danger" data-fh="CUB" data-fh-slot="icon"><i class="fh-icon fh-icon--triangle-alert" aria-hidden="true"></i></span><h4 class="fh-notice__title" data-fh-slot="title">The leads did not load</h4><p class="fh-notice__text" data-fh-slot="note">The connection dropped before the list arrived. Nothing was lost.</p><button class="fh-button fh-button--etched" type="button" data-fh="BTN" data-fh-slot="actions">Try again</button></div></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-notice fh-notice--hatched" role="alert" data-fh="EMP-2.2"><span class="fh-cube fh-cube--icon fh-cube--outline" data-tone="danger" data-fh="CUB" data-fh-slot="icon"><i class="fh-icon fh-icon--triangle-alert" aria-hidden="true"></i></span><h4 class="fh-notice__title" data-fh-slot="title">The leads did not load</h4><p class="fh-notice__text" data-fh-slot="note">The connection dropped before the list arrived. Nothing was lost.</p><button class="fh-button fh-button--etched" type="button" data-fh="BTN" data-fh-slot="actions">Try again</button></div></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-notice fh-notice--hatched" role="alert" data-fh="EMP-2.2"><span class="fh-cube fh-cube--icon fh-cube--outline" data-tone="danger" data-fh="CUB" data-fh-slot="icon"><i class="fh-icon fh-icon--triangle-alert" aria-hidden="true"></i></span><h4 class="fh-notice__title" data-fh-slot="title">The leads did not load</h4><p class="fh-notice__text" data-fh-slot="note">The connection dropped before the list arrived. Nothing was lost.</p><button class="fh-button fh-button--etched" type="button" data-fh="BTN" data-fh-slot="actions">Try again</button></div></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-notice fh-notice--hatched" role="alert" data-fh="EMP-2.2"><span class="fh-cube fh-cube--icon fh-cube--outline" data-tone="danger" data-fh="CUB" data-fh-slot="icon"><i class="fh-icon fh-icon--triangle-alert" aria-hidden="true"></i></span><h4 class="fh-notice__title" data-fh-slot="title">The leads did not load</h4><p class="fh-notice__text" data-fh-slot="note">The connection dropped before the list arrived. Nothing was lost.</p><button class="fh-button fh-button--etched" type="button" data-fh="BTN" data-fh-slot="actions">Try again</button></div></div></div>
+
+<!-- EMP-2.3 · Notice › Quiet -->
+<div class="fh-cluster" style="flex-wrap: nowrap; align-items: flex-start"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><p class="fh-notice fh-notice--quiet" data-fh="EMP-2.3"><i class="fh-icon fh-icon--mailbox" aria-hidden="true" data-fh-slot="icon"></i><span class="fh-notice__text" data-fh-slot="note">No replies on this thread yet.</span></p></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><p class="fh-notice fh-notice--quiet" data-fh="EMP-2.3"><i class="fh-icon fh-icon--mailbox" aria-hidden="true" data-fh-slot="icon"></i><span class="fh-notice__text" data-fh-slot="note">No replies on this thread yet.</span></p></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><p class="fh-notice fh-notice--quiet" data-fh="EMP-2.3"><i class="fh-icon fh-icon--mailbox" aria-hidden="true" data-fh-slot="icon"></i><span class="fh-notice__text" data-fh-slot="note">No replies on this thread yet.</span></p></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><p class="fh-notice fh-notice--quiet" data-fh="EMP-2.3"><i class="fh-icon fh-icon--mailbox" aria-hidden="true" data-fh-slot="icon"></i><span class="fh-notice__text" data-fh-slot="note">No replies on this thread yet.</span></p></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><p class="fh-notice fh-notice--quiet" data-fh="EMP-2.3"><i class="fh-icon fh-icon--mailbox" aria-hidden="true" data-fh-slot="icon"></i><span class="fh-notice__text" data-fh-slot="note">No replies on this thread yet.</span></p></div></div>
+
+<!-- EMP-2.4 · Notice › Loading -->
+<div class="fh-cluster" style="flex-wrap: nowrap; align-items: flex-start"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-notice" role="status" data-fh="EMP-2.4"><span class="fh-spinner" data-fh="IND" data-fh-slot="icon"></span><h4 class="fh-notice__title" data-fh-slot="title">Loading records</h4><p class="fh-notice__text" data-fh-slot="note">This takes a moment on a first visit.</p></div></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-notice" role="status" data-fh="EMP-2.4"><span class="fh-spinner" data-fh="IND" data-fh-slot="icon"></span><h4 class="fh-notice__title" data-fh-slot="title">Loading records</h4><p class="fh-notice__text" data-fh-slot="note">This takes a moment on a first visit.</p></div></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-notice" role="status" data-fh="EMP-2.4"><span class="fh-spinner" data-fh="IND" data-fh-slot="icon"></span><h4 class="fh-notice__title" data-fh-slot="title">Loading records</h4><p class="fh-notice__text" data-fh-slot="note">This takes a moment on a first visit.</p></div></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-notice" role="status" data-fh="EMP-2.4"><span class="fh-spinner" data-fh="IND" data-fh-slot="icon"></span><h4 class="fh-notice__title" data-fh-slot="title">Loading records</h4><p class="fh-notice__text" data-fh-slot="note">This takes a moment on a first visit.</p></div></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-notice" role="status" data-fh="EMP-2.4"><span class="fh-spinner" data-fh="IND" data-fh-slot="icon"></span><h4 class="fh-notice__title" data-fh-slot="title">Loading records</h4><p class="fh-notice__text" data-fh-slot="note">This takes a moment on a first visit.</p></div></div></div>
 ```
 
 ## More markup

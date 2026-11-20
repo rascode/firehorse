@@ -1,6 +1,6 @@
 {
   "note": "The Firehorse levels: one manifest every level page reads (wave 1: the six landings; waves 2 to 4: family, ID and variant pages). Authored from the canvas 'Firehorse Site V2 Pages'. scripts/levels.mjs checks it against index-ledger.json and writes the pages. Family slugs are plain English words, never an Index code. Later this folds into Helm (firehorse.components gains a level).",
-  "home": "/home/v3/",
+  "home": "/",
   "levels": [
     {
       "key": "tokens", "n": "01", "name": "Tokens", "tone": "sky", "up": "parts", "v1": true,

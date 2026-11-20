@@ -218,7 +218,7 @@ Use it by linking ${base}/firehorse.css (or \`npm i ${base}/npm/firehorse-${pkg.
 
 - [Agent contract](${base}/agent/system.md): imports, mental model, MUST / NEVER rules, theming, self-check
 - [Component markup](${base}/agent/components.md): canonical HTML for every component and the page skeleton
-- [Design patterns](${base}/agent/patterns.md): page layouts by ID (Fender, Cinch, …): anatomy, what to keep, what to change, phones, markup
+- [Design patterns](${base}/agent/patterns.md): patterns by ID (Menus as rows, Facts list): what each is made of, and its markup
 - [Firehorse Index](${base}/agent/index.md): a stable ID for every component, group and variant (CHP, CHP-1, CHP-1.2…). When a person names an ID, look it up here and use that markup
 - [KC](${base}/agent/kc.md): who KC is (the Firehorse guide) and how he speaks, for agents that answer as him
 - [Structured data](${base}/agent/schema.md): which components map to which Schema.org types, and how to generate and check the JSON-LD

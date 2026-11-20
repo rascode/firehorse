@@ -48,11 +48,20 @@ export const pages = () => [...walk(pagesDir), ...(existsSync(proPagesDir) ? wal
  *  (or FH_RELEASE=all) every page, held and draft demos marked. Each page carries .release (its status).
  *  Generated specimen pages (scripts/specimen.mjs) follow their category page; they are not in pages(), so the
  *  Index and the release checks never read them as sources. */
+// Index-only sources (level pages, wave 1): the old component pages' markup. The Index and the agent docs read
+// it; the site never publishes it (it is not in pages(), and its /index-only/ paths match no page, so no specimens).
+// Each family links to its level landing. Waves 2 to 4 delete these files family by family as each family gets its new page.
+const sourcesDir = join(root, "site/index-sources");
+export const indexSources = () => (existsSync(sourcesDir) ? walk(sourcesDir) : []).map((f) => { const p = parse(f); return { ...p, path: `/index-only${p.path}`, source: true }; });
+
 export const sitePages = () => withSpecimens(releasePages(pages()));
 
 /** All pages' <main> content in one document, each wrapped in <div data-fh-page="/path/">, for the generators.
  *  Pass sitePages() for the public set (the agent files); the Index reads every page. */
-export const allMain = (list = pages()) => list.map((p) => `<div data-fh-page="${p.path}">\n${p.main}\n</div>`).join("\n");
+export const allMain = (list = [...pages(), ...indexSources()]) => list.map((p) => `<div data-fh-page="${p.path}"${p.source ? " data-fh-source" : ""}>\n${p.main}\n</div>`).join("\n");
+
+/** Is an element in an Index-only source (see indexSources)? */
+export const inSource = (el) => { for (let e = el; e; e = e.parentNode) if (e.getAttribute?.("data-fh-page")) return e.hasAttribute("data-fh-source"); return false; };
 
 /** The page an element sits on (walks up to its data-fh-page wrapper). */
 export const pageOf = (el) => { for (let e = el; e; e = e.parentNode) if (e.getAttribute?.("data-fh-page")) return e.getAttribute("data-fh-page"); return "/"; };
@@ -74,7 +83,7 @@ const counts = (h) => {
 
 /** Pages that keep the tall head. Home never uses this head. Posts are built by scripts/stable.mjs.
  *  Every other generated head is short, so the first card or demo sits higher. */
-const TALL_HEAD = new Set(["/developer/", "/agents/", "/components/"]);
+const TALL_HEAD = new Set(["/developer/", "/agents/"]);
 
 /** Every demo stage uses the one frame. A source that already set data-stage keeps that value.
  *  stageMode is the specimen rule (inline when every root is an inline tag, otherwise fill). */
@@ -275,8 +284,8 @@ ${tiles}
 /** Site navigation, generated from the pages so it can't drift: the Docs mega, the drawer list,
  *  the footer Docs column, ⌘K pages and the home dock's category chips. */
 const MEGA = [
-  { title: "System", tone: "teal", paths: ["/foundations/", "/layout/", "/patterns/", "/theming/", "/agents/", "/developer/"] },
-  { title: "Components", tone: "amber", parent: "/components/" },
+  { title: "System", tone: "teal", paths: ["/foundations/", "/layout/", "/theming/", "/agents/", "/developer/"] },
+  { title: "Levels", tone: "amber", paths: ["/tokens/", "/parts/", "/components/", "/patterns/", "/sections/", "/layouts/"] },
   { title: "Product UI", tone: "orange", paths: ["/forms/", "/data/", "/finance/", "/commerce/", "/audio/"] },
   // Links can point into a page: { path, name } (the target id must exist; site.mjs --check fails on a dead #link).
   { title: "Media", tone: "fuchsia", paths: [{ path: "/media/", name: "Social & print", icon: "image", description: "Posts, stories and print sizes" }, { path: "/media/#slide-layouts", name: "Slides", icon: "panels-top-left", description: "Slide layouts for decks" }] },
