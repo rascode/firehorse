@@ -19,7 +19,7 @@
       "section": "Foundations",
       "anchor": "foundations",
       "page": "/foundations/",
-      "url": "https://firehorse.rascode.dev/foundations/neutral-ramp/",
+      "url": "https://firehorse.rascode.dev/tokens/neutrals/",
       "summary": "The one gray ramp every surface, line and text colour is mixed from, darkest first. Click a value to copy it.",
       "classes": [
         "fh-swatch-cards",
@@ -62,7 +62,7 @@
       "section": "Foundations",
       "anchor": "foundations",
       "page": "/foundations/",
-      "url": "https://firehorse.rascode.dev/foundations/tones/",
+      "url": "https://firehorse.rascode.dev/tokens/tones/",
       "summary": "Category colour. Set data-tone once; everything inside follows. Each tone is two colours: the fill (the cube: dots, cubes, bars and solid blocks), the same vivid colour on light and dark, and the ink (the name: text in the tone), held at 4.5:1 on the canvas. Click a value to copy it.",
       "classes": [
         "fh-swatch-cards",
@@ -105,7 +105,7 @@
       "section": "Foundations",
       "anchor": "foundations",
       "page": "/foundations/",
-      "url": "https://firehorse.rascode.dev/foundations/type/",
+      "url": "https://firehorse.rascode.dev/tokens/type/",
       "summary": "One ladder of 13 steps and a role for every kind of text, generated from src/tokens/type.config.json. Steps 1 to 5 are fixed text sizes; steps 6 to 13 grow with the container they sit in. Every role names a step, a family, a weight, a leading, a tracking and a colour, as --fh-type-<role> tokens; parts read roles, never steps.",
       "classes": [
         "fh-type-scale",
@@ -228,7 +228,7 @@
       "section": "Foundations",
       "anchor": "foundations",
       "page": "/foundations/",
-      "url": "https://firehorse.rascode.dev/foundations/space/",
+      "url": "https://firehorse.rascode.dev/tokens/spacing/",
       "summary": "Fourteen steps, numbered in order: --fh-space-1 is the smallest (2px), --fh-space-14 the largest (96px). A hairline is --fh-border-thin, not a space. Every inset, gap and margin in Firehorse reads one of these, or a size, density or spacer token built on them: never a raw length.",
       "classes": [
         "fh-space-scale"
@@ -251,7 +251,7 @@
       "section": "Foundations",
       "anchor": "foundations",
       "page": "/foundations/",
-      "url": "https://firehorse.rascode.dev/foundations/radius/",
+      "url": "https://firehorse.rascode.dev/tokens/radius/",
       "summary": "--fh-radius-*",
       "classes": [
         "fh-radius-scale"
@@ -274,7 +274,7 @@
       "section": "Foundations",
       "anchor": "foundations",
       "page": "/foundations/",
-      "url": "https://firehorse.rascode.dev/foundations/elevation/",
+      "url": "https://firehorse.rascode.dev/tokens/elevation/",
       "summary": "Drop shadows are a theme setting, data-fh-shadow (or \"shadow\" in a theme's config): none, hint (the default: no shadow on panels, bars, cards and rows, a barely visible one under menus and overlays), soft or full. A style that asks for a shadow keeps it, like the convex button (data-fh-button=\"convex\"): bends out at rest, the shadow inverts on hover, it sinks on press.",
       "classes": [
         "fh-cluster",
@@ -299,7 +299,7 @@
       "section": "Foundations",
       "anchor": "foundations",
       "page": "/foundations/",
-      "url": "https://firehorse.rascode.dev/foundations/size-scale/",
+      "url": "https://firehorse.rascode.dev/tokens/size-scale/",
       "summary": "Five steps, XS to XL, set with data-fh-size on any element. Every part reads its step's control height, inline height, inset, icon, gap, corner and avatar; the text changes only at the ends. Each row below is drawn by the scale itself.",
       "classes": [
         "fh-size-scale__row",
@@ -416,7 +416,7 @@
       "section": "Foundations",
       "anchor": "foundations",
       "page": "/foundations/",
-      "url": "https://firehorse.rascode.dev/foundations/density-and-spacers/",
+      "url": "https://firehorse.rascode.dev/tokens/density/",
       "summary": "Three densities, Compress, Standard and Spacious, set with data-fh-density: how tight a layout packs, apart from the size of its parts. The standard spacer is fifteen tokens, one for each size step and density, each a step of the space scale; --fh-spacer is the one in effect wherever it is read. Each square below is --fh-spacer in its own cell.",
       "classes": [],
       "markup": "<div data-fh-size=\"xs\" data-fh-density=\"compress\"><i></i><code>--fh-spacer-xs-compress · 0.25rem</code></div>",
@@ -598,7 +598,7 @@
       "section": "Foundations",
       "anchor": "foundations",
       "page": "/foundations/",
-      "url": "https://firehorse.rascode.dev/foundations/width-tiers/",
+      "url": "https://firehorse.rascode.dev/tokens/widths/",
       "summary": "Five tiers, measured on containers, never the screen. A container query may only use 30rem, 48rem, 64rem or 80rem; tiers change layout, never the size of parts.",
       "classes": [],
       "markup": "<div><b>Compact</b><code>under 30rem</code><i style=\"--w: 4rem\"></i></div>",
@@ -4425,7 +4425,7 @@
       "section": "Fields & choices",
       "anchor": "c-form",
       "page": "/forms/",
-      "url": "https://firehorse.rascode.dev/forms/fields/",
+      "url": "https://firehorse.rascode.dev/parts/fields/",
       "summary": "The \"Required\" chip comes from the input's own required attribute and settles to \"Done\" once the field is valid. Errors only show after the visitor has interacted, or at once with aria-invalid=\"true\" (for errors the server sends back).",
       "classes": [
         "fh-cluster",
@@ -5121,7 +5121,7 @@
       "section": "Fields & choices",
       "anchor": "c-segment",
       "page": "/forms/",
-      "url": "https://firehorse.rascode.dev/forms/segment-switch/",
+      "url": "https://firehorse.rascode.dev/parts/segment-switches/",
       "summary": "One etched pill of choices, or a toggle between states. The switch is links, buttons or real radios with one current, tinted; its entity chips match it. The rolling toggle is one solid pill whose word rolls; the mode toggle fills the pressed one, with buttons, icons or radios, and stacks only when told to. On the control rail: as tall as a button or a field beside it. It never wraps or stacks on its own; it scrolls inside itself. Neutral. Each row runs extra small to extra large.",
       "classes": [
         "fh-cluster",
@@ -5297,7 +5297,7 @@
       "section": "Fields & choices",
       "anchor": "c-choice",
       "page": "/forms/",
-      "url": "https://firehorse.rascode.dev/forms/choices/",
+      "url": "https://firehorse.rascode.dev/parts/choices/",
       "summary": "Real radios and checkboxes under the styling, so they submit with the form and work with the keyboard. The radio switch is the Segment switch (SEG-1.3, SEG-2.4).",
       "classes": [
         "fh-choice-row",
@@ -5366,7 +5366,7 @@
       "section": "Fields & choices",
       "anchor": "c-option",
       "page": "/forms/",
-      "url": "https://firehorse.rascode.dev/forms/option/",
+      "url": "https://firehorse.rascode.dev/components/options/",
       "summary": "A pick: a preview, a name, a quiet note and a check when it is the one picked. A row (the Display menu, the level switcher, sort, fields and filters: in a list the rows share their columns) or a tile (a backdrop, a typeface, a photo, a colour). Neutral unless it takes a tone; hover never turns the accent. Each row runs extra small to extra large.",
       "classes": [
         "fh-cluster",
@@ -5685,7 +5685,7 @@
       "section": "Fields & choices",
       "anchor": "c-upload",
       "page": "/forms/",
-      "url": "https://firehorse.rascode.dev/forms/upload/",
+      "url": "https://firehorse.rascode.dev/parts/uploads/",
       "summary": "A dropzone over a real file input. Compact is one control tall, as tall as a field beside it; the full dropzone takes its inset from twice the control inset and its icon at twice the icon rail. data-fh-size sets both, density never does. Neutral: with no tone the icon is the muted ink and hover deepens the etch in the ink, never the accent; data-tone colours it. No ground unless data-fh-field-bg sets one. Busy turns the icon into the spinner; invalid draws a solid danger edge and the error line.",
       "classes": [
         "fh-cluster",
@@ -8310,7 +8310,7 @@
       "section": "Values",
       "anchor": "c-thumbnail",
       "page": "/data/",
-      "url": "https://firehorse.rascode.dev/data/media/",
+      "url": "https://firehorse.rascode.dev/parts/media/",
       "summary": "A small framed picture of a file: the image, a portrait page, or a tile that names its kind; a row with +N after the limit, and a gallery that wraps. On the inline rail: side, corner and the tile's mono caps step together. Neutral. Each row runs extra small to extra large.",
       "classes": [
         "fh-cluster",
@@ -8437,7 +8437,7 @@
       "section": "Values",
       "anchor": "c-stat",
       "page": "/data/",
-      "url": "https://firehorse.rascode.dev/data/stat/",
+      "url": "https://firehorse.rascode.dev/parts/stats/",
       "summary": "A figure, its label and its change. The figure takes the title rail (H6 at XS to H1 at XL), the label the caps rail, the change the badge rail; data-fh-size sets it and density never does. Neutral: the ink, never the accent; up is the success colour, down the danger colour, flipped by data-good=\"down\". The metric tile, the stats strip and the Values figures draw their figures from it.",
       "classes": [
         "fh-cluster",
@@ -10325,7 +10325,7 @@
       "section": "Actions",
       "anchor": "c-button",
       "page": "/index-only/components/actions/",
-      "url": "https://firehorse.rascode.dev/parts/",
+      "url": "https://firehorse.rascode.dev/parts/buttons/",
       "summary": "One button on the size scale's control rail. Four styles: Solid (the default, the text colour as the fill), --soft (the one gray), --etched (a frost inside the dashed etch) and --ghost. Three shapes: the flat 3px rect, --pill and --icon (with --pill, a disc). data-tone colours any style, held legible on light and dark. Size is data-fh-size on the button or any ancestor, XS to XL; there are no size classes. Busy, disabled and pressed are states. A fh-button__menu glyph makes it the menu button: three bars that cross while open.",
       "classes": [
         "fh-button",
@@ -10789,7 +10789,7 @@
       "section": "Actions",
       "anchor": "c-action",
       "page": "/index-only/components/actions/",
-      "url": "https://firehorse.rascode.dev/parts/",
+      "url": "https://firehorse.rascode.dev/parts/links/",
       "summary": "Section CTAs and card actions: mono caps with a dashed underline and an arrow, at the caption size or one step larger (--lg), each in the ink or a tone (data-tone). Text links for running copy. A scroll cue is a line of heavy mono caps that ends in a down arrow, for under a hero; underline a phrase in it with fh-action__phrase.",
       "classes": [
         "fh-cluster",
@@ -10998,7 +10998,7 @@
       "section": "Actions",
       "anchor": "c-badge",
       "page": "/index-only/components/actions/",
-      "url": "https://firehorse.rascode.dev/parts/",
+      "url": "https://firehorse.rascode.dev/parts/badges/",
       "summary": "One part, four variants. A label holds a short metadata word, a count a number, a dot a tone and a key one keyboard key. fh-badge--fill fills any of them one step, and data-tone sets the tone. The status of a record is an fh-chip with data-status, never a badge. Each row runs extra small to extra large.",
       "classes": [
         "fh-cluster",
@@ -11330,7 +11330,7 @@
       "section": "Actions",
       "anchor": "c-handle",
       "page": "/index-only/components/actions/",
-      "url": "https://firehorse.rascode.dev/parts/",
+      "url": "https://firehorse.rascode.dev/parts/handles/",
       "summary": "What you drag. A grip moves or reorders; a resize bar changes a width. Faint until hovered, focused or dragged, then full ink; neutral, never the accent. The component places it: the sidecar's edge, a column's edge, a header's start. Each row runs extra small to extra large.",
       "classes": [
         "fh-cluster",
@@ -11402,7 +11402,7 @@
       "section": "Actions",
       "anchor": "c-action-rail",
       "page": "/index-only/components/actions/",
-      "url": "https://firehorse.rascode.dev/components/",
+      "url": "https://firehorse.rascode.dev/components/action-rails/",
       "summary": "A row of actions with short etched separators between them, built from Ghost buttons (Etched on a floating rail). Fill shares the width under an etched rule: the bottom of a menu or a card. Inline keeps each action its own width: a toolbar's tools. Floating is a raised pill with what is selected, the actions and a Close: the bulk bar. Neutral, never the accent. Each row runs extra small to extra large.",
       "classes": [
         "fh-cluster",
@@ -12125,7 +12125,7 @@
       "section": "Actions",
       "anchor": "c-chips",
       "page": "/index-only/components/actions/",
-      "url": "https://firehorse.rascode.dev/parts/",
+      "url": "https://firehorse.rascode.dev/parts/chips/",
       "summary": "Chips filter or jump; the selected one fills with its tone. Icons replace the dot. Every variant takes the tone from data-tone. For the status of a record use data-status instead (merged, running, queued, failed, archived): the tone follows the value. A chip is for status, and sits only in a record's head, a collapsed section's summary and once per row; counts are an fh-badge--count and metadata words an fh-badge--label; inline status text is an fh-status.",
       "classes": [
         "fh-chips",
@@ -12389,7 +12389,7 @@
       "section": "Actions",
       "anchor": "c-cubes",
       "page": "/index-only/components/actions/",
-      "url": "https://firehorse.rascode.dev/parts/",
+      "url": "https://firehorse.rascode.dev/parts/cubes/",
       "summary": "Tone blocks. The value cube carries a short mono value, the icon cube (fh-cube--icon) one icon in a square. Solid is the default; fh-cube--soft is a tint, fh-cube--outline a dashed frame. No tone means neutral, never the accent. Both sit on the inline rail; each row runs extra small to extra large.",
       "classes": [
         "fh-cluster",
@@ -12676,7 +12676,7 @@
       "section": "Avatars",
       "anchor": "avatars",
       "page": "/index-only/components/avatars/",
-      "url": "https://firehorse.rascode.dev/parts/",
+      "url": "https://firehorse.rascode.dev/parts/avatars/",
       "summary": "Five sizes, XS to XL, on the avatar rail: shapes, presence, lines, generated faces, groups and kinds (shape by what the avatar stands for).",
       "classes": [
         "fh-avatar",
@@ -13204,7 +13204,7 @@
       "section": "Content",
       "anchor": "c-heading-group",
       "page": "/index-only/components/content/",
-      "url": "https://firehorse.rascode.dev/components/",
+      "url": "https://firehorse.rascode.dev/components/heading-groups/",
       "summary": "A title and the line under it, pulled together, with an optional overline above and meta below. One data-fh-size sets both lines in step: H6 and body small at XS, H5 and body at S, H4 and subtitle 2 at M (the default), H2 and subtitle 2 at L, H1 and subtitle 1 at XL.",
       "classes": [
         "fh-heading-group",
@@ -13642,7 +13642,7 @@
       "section": "Content",
       "anchor": "c-meta-line",
       "page": "/index-only/components/content/",
-      "url": "https://firehorse.rascode.dev/components/",
+      "url": "https://firehorse.rascode.dev/components/meta-lines/",
       "summary": "The quiet line of facts beside or under a title: a time, a count, a state, who. Each fact is its own item and the line draws the dots, so nobody types them. Built from parts: a Stamp for a time, an Avatar and a name for who, a Badge for a state (parts get the gap, not a dot). One size sets the text and every part; a face never stands taller than the line. Neutral, never the accent. Each row runs extra small to extra large.",
       "classes": [
         "fh-cluster",
@@ -14615,7 +14615,7 @@
       "section": "Content",
       "anchor": "c-node",
       "page": "/index-only/components/content/",
-      "url": "https://firehorse.rascode.dev/parts/",
+      "url": "https://firehorse.rascode.dev/parts/nodes/",
       "summary": "The mark on a timeline, one per entry, joined by a rail: a dot (a status with data-tone), a ring for what is still to come, a live pulse for what is happening now, or an icon. A square lane on the inline rail with a halo of the canvas, so a rail behind it stops short. Neutral. Each row runs extra small to extra large.",
       "classes": [
         "fh-cluster",
@@ -14756,7 +14756,7 @@
       "section": "Content",
       "anchor": "c-rail",
       "page": "/index-only/components/content/",
-      "url": "https://firehorse.rascode.dev/parts/",
+      "url": "https://firehorse.rascode.dev/parts/rails/",
       "summary": "The line that joins two nodes: Etched (the default hairline dash), Solid, Dashed (heavier), Done (solid in the ink, or the tone) and Remaining (dotted and faint). It fills its track and stops short of each node by the gap rail, so the space steps with the size; the line stays a hairline. fh-rail--across turns it horizontal. Neutral. Each row runs extra small to extra large.",
       "classes": [
         "fh-cluster",
@@ -14893,7 +14893,7 @@
       "section": "Content",
       "anchor": "c-stamp",
       "page": "/index-only/components/content/",
-      "url": "https://firehorse.rascode.dev/parts/",
+      "url": "https://firehorse.rascode.dev/parts/stamps/",
       "summary": "A time or a date in mono with tabular figures, in the subtle ink: absolute, relative or a range; caps for a date that heads a timeline entry; toned for now, due or late. It takes the caps rail's text, like a badge. Neutral. Each row runs extra small to extra large.",
       "classes": [
         "fh-cluster",
@@ -16973,7 +16973,7 @@
       "section": "Drawers & menus",
       "anchor": "c-dropdown",
       "page": "/index-only/components/navigation/",
-      "url": "https://firehorse.rascode.dev/patterns/",
+      "url": "https://firehorse.rascode.dev/patterns/menus-as-rows/",
       "summary": "Every menu is rows on the size scale's control rail, one anatomy left to right: an icon, the name, a quiet note (fh-menu__note), a shortcut, then a check or a submenu's chevron. The context menu (--context, opened at the pointer by right-click, a long press or Shift+F10) is the basic menu; data-fh-size on any menu sets its rows. The Display menu and the Tile menu run their choices as rows too, one per line. --rich is the site header's short menus and every table's column display menu: a tinted tile per row, walking the root's colours (--fh-walk-0 … 8). On the etched frost: quiet mono labels, sans items in rows that run the menu's width, shortcuts, checkable items, soft rules between groups and a danger zone. --inset sets the rows in from the frame, each rounded. Positioned with CSS anchor positioning. --context is the same menu opened at the pointer (right-click, long press, Shift+F10) on whatever names it with data-fh-context, with submenus. --tiles is a wide menu of tiles: a mono caps head with a status pill, labelled tile grids run edge to edge, an etched pill action and an ask row that opens into a short form.",
       "classes": [
         "fh-menu",
@@ -17573,7 +17573,7 @@
       "section": "Overlays & feedback",
       "anchor": "c-indicator",
       "page": "/index-only/components/overlays/",
-      "url": "https://firehorse.rascode.dev/parts/",
+      "url": "https://firehorse.rascode.dev/parts/indicators/",
       "summary": "What shows that something is loading, filling or full: the spinner, the skeleton, the progress bar, the meter and the ring. With no tone an indicator is neutral, never the accent; data-tone colours it, and the meter colours itself by its value. On the icon rail (the ring on the avatar rail). Each row runs extra small to extra large.",
       "classes": [
         "fh-cluster",

@@ -11,6 +11,7 @@ import { join, relative, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { expandGenerated, summaryCells } from "./developer.mjs";
 import { releasePages, dropHeldLinks, chip, elements, cut, previewChip } from "./release.mjs";
+import { withFamilies } from "./families.mjs";
 import { withSpecimens, categoryGrid, redirectsFor, stageMode } from "./specimen.mjs";
 
 export const root = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -54,7 +55,7 @@ export const pages = () => [...walk(pagesDir), ...(existsSync(proPagesDir) ? wal
 const sourcesDir = join(root, "site/index-sources");
 export const indexSources = () => (existsSync(sourcesDir) ? walk(sourcesDir) : []).map((f) => { const p = parse(f); return { ...p, path: `/index-only${p.path}`, source: true }; });
 
-export const sitePages = () => withSpecimens(releasePages(pages()));
+export const sitePages = () => withFamilies(withSpecimens(releasePages(pages())));
 
 /** All pages' <main> content in one document, each wrapped in <div data-fh-page="/path/">, for the generators.
  *  Pass sitePages() for the public set (the agent files); the Index reads every page. */

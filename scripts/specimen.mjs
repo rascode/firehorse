@@ -118,7 +118,7 @@ export const stageMode = (markup) => {
   return tags.length > 0 && tags.every((tag) => INLINE_ROOTS.has(tag)) ? "inline" : "fill";
 };
 // The same highlighter the demo Markup panels use (site/site.js), run at build time.
-const highlight = (html) => esc(html).replace(/&quot;/g, '"')
+export const highlight = (html) => esc(html).replace(/&quot;/g, '"')
   .replace(/([a-z][a-z0-9-:]*)="([^"]*)"/g, '<span class="a">$1</span>=<span class="v">"$2"</span>')
   .replace(/(&lt;\/?)([a-z0-9-]+)/g, '$1<span class="t">$2</span>');
 /** An ID as an element id fragment safe in a CSS selector: BTN-1.2 → BTN-1-2. */
@@ -126,7 +126,7 @@ const key = (id) => id.replace(/\./g, "-");
 const firstSentence = (t = "") => t.split(/(?<=\.)\s/)[0];
 
 /** The Index the specimens read: every family with status and tier (gen-index.mjs). */
-const readIndex = () => {
+export const readIndex = () => {
   const file = join(root, "dist/full/index.json");
   if (!existsSync(file)) return null;
   return JSON.parse(readFileSync(file, "utf8"));
@@ -193,19 +193,19 @@ let agentCache;
 // A family with its own agent doc (agent/components/<name>.md, such as values.md for VAL) is read there too, under the same
 // heading, so a held family's specimen still has its notes (agent/components.md lists public families only).
 let ownDocs;
-const agentEntry = (id) => {
+export const agentEntry = (id) => {
   agentCache ??= existsSync(join(root, "agent/components.md")) ? readFileSync(join(root, "agent/components.md"), "utf8") : "";
   ownDocs ??= existsSync(join(root, "agent/components")) ? readdirSync(join(root, "agent/components")).filter((n) => n.endsWith(".md")).map((n) => readFileSync(join(root, "agent/components", n), "utf8")) : [];
   const re = new RegExp(`^### ${id} · [^\\n]*\\n([\\s\\S]*?)(?=^##+ |(?![\\s\\S]))`, "m");
   for (const text of [agentCache, ...ownDocs]) { const m = text.match(re); if (m) return m[1].trim(); }
   return "";
 };
-const mdToHtml = (md) => md.split(/(```html\n[\s\S]*?\n```)/).filter((s) => s.trim()).map((s) => {
+export const mdToHtml = (md) => md.split(/(```html\n[\s\S]*?\n```)/).filter((s) => s.trim()).map((s) => {
   const code = s.match(/^```html\n([\s\S]*?)\n```$/);
   if (code) return `<pre class="site-pre"><code>${highlight(code[1])}</code></pre>`;
   return s.trim().split(/\n{2,}/).map((p) => `<p>${esc(p).replace(/`([^`]+)`/g, "<code>$1</code>")}</p>`).join("\n");
 }).join("\n");
-const askLine = (id, label) => `Use Firehorse ${id} (${label}). Look it up in ${base}/agent/index.md and copy its markup as is.`;
+export const askLine = (id, label) => `Use Firehorse ${id} (${label}). Look it up in ${base}/agent/index.md and copy its markup as is.`;
 
 const crumbsOf = (list, path) => {
   const out = [];
@@ -221,7 +221,7 @@ const crumbsOf = (list, path) => {
 export const EXPLODED_LAYERS = new Set(["part", "field"]);
 const VOID = new Set(["area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"]);
 /** A size row (the part five times, XS to XL, in a layout row) gives its M copy; any other markup is itself. */
-const oneSize = (markup) => {
+export const oneSize = (markup) => {
   const m = String(markup);
   const at = m.search(/<div data-fh-size="md"[^>]*>/);
   if (at < 0 || !/^\s*<div class="fh-cluster"/.test(m)) return m;
@@ -256,7 +256,7 @@ const prettyMarkup = (markup) => {
   const all = out.join("\n").split("\n");
   return (all.length > 12 ? [...all.slice(0, 11), "…"] : all).join("\n");
 };
-const codeHtml = (markup) => esc(prettyMarkup(markup)).replace(/&quot;/g, '"').replace(/([a-z][a-z0-9-:]*)="([^"]*)"/g, '<b>$1</b>=<em>"$2"</em>');
+export const codeHtml = (markup) => esc(prettyMarkup(markup)).replace(/&quot;/g, '"').replace(/([a-z][a-z0-9-:]*)="([^"]*)"/g, '<b>$1</b>=<em>"$2"</em>');
 /** The Anatomy plate: the root's class as the frame, the pieces inside it (by first fh- class) as parts. */
 const anatomyHtml = (markup, layer) => {
   const firsts = [...String(markup).matchAll(/<([a-z0-9-]+)\b[^>]*\sclass="([^"]*)"/gi)].map((m) => ({ tag: m[1].toLowerCase(), cls: m[2].split(/\s+/).find((c) => /^fh-/.test(c) && !/^fh-icon/.test(c) && !LAYOUT.has(c)) })).filter((x) => x.cls);
@@ -269,13 +269,13 @@ const anatomyHtml = (markup, layer) => {
   return `<div class="fh-exploded__anatomy" data-label="Frame · .${esc(root.cls)}" data-note="Size · data-fh-size">${rail}${inner}</div>`;
 };
 /** The base plate's copy of the part: ids and names suffixed so they never collide with the stage's copy. */
-const renderedCopy = (markup) => {
+export const renderedCopy = (markup) => {
   const ids = new Set([...String(markup).matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]));
   return String(markup)
     .replace(/\s(id|for|name|aria-controls|aria-labelledby|aria-describedby|popovertarget|list|form)="([^"]+)"/g, (m, a, v) => ` ${a}="${v.split(/\s+/).map((x) => `${x}-xpl`).join(" ")}"`)
     .replace(/\shref="#([^"]+)"/g, (m, v) => ids.has(v) ? ` href="#${v}-xpl"` : m);
 };
-const explodedView = (f, all, items, tokens, values) => {
+export const explodedView = (f, all, items, tokens, values) => {
   const entries = all.map((e) => ({ ...e, markup: oneSize(e.markup) }));
   const forAttr = (e, i) => items.length ? ` data-specimen-for="${e.id}"${i ? " hidden" : ""}` : "";
   const each = (fn) => entries.map((e, i) => fn(e, i)).join("");
@@ -434,7 +434,9 @@ ${values.map((v) => `            <tr><td><code>${esc(v.name)}</code></td><td><co
 };
 
 /** The families of one docs page that get specimens in this build, in Index order. */
-const familiesFor = (index, path) => index.families.filter((f) => f.page === path && hasSpecimen(f.id) && shown(f.id));
+// A family with a level family page (scripts/families.mjs: /tokens/spacing/, /parts/buttons/ …) has no old specimen page.
+const levelIds = new Set(JSON.parse(readFileSync(join(root, "site/levels.json"), "utf8")).levels.flatMap((l) => (l.families ?? []).map((f) => f.id)));
+const familiesFor = (index, path) => index.families.filter((f) => f.page === path && hasSpecimen(f.id) && shown(f.id) && !levelIds.has(f.id));
 
 /** A category asset path, root-relative. A path with no leading slash gets one (`data-demo.js` → `/data-demo.js`). */
 const rootRel = (href) => {
