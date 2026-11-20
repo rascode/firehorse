@@ -39,6 +39,7 @@
     "./dist/account-menu.js",
     "./dist/crumb-menu.js",
     "./dist/image-stack.js",
+    "./dist/exploded-view.js",
     "./dist/activity-log.js",
     "./dist/image-field.js"
   ],
@@ -195,6 +196,16 @@
       "types": "./dist/crumb-menu.d.ts",
       "development": "./src/js/crumb-menu.js",
       "default": "./dist/crumb-menu.js"
+    },
+    "./exploded-view": {
+      "types": "./dist/exploded-view.d.ts",
+      "development": "./src/js/exploded-view.js",
+      "default": "./dist/exploded-view.js"
+    },
+    "./exploded-view.js": {
+      "types": "./dist/exploded-view.d.ts",
+      "development": "./src/js/exploded-view.js",
+      "default": "./dist/exploded-view.js"
     },
     "./image-stack": {
       "types": "./dist/image-stack.d.ts",

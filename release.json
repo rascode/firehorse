@@ -1890,6 +1890,16 @@
         "OPT-1.4": 1,
         "OPT-1.5": 1
       }
+    },
+    {
+      "id": "XPL",
+      "name": "Exploded view",
+      "category": "content",
+      "status": "live",
+      "tier": "free",
+      "versions": {
+        "XPL-1.1": 1
+      }
     }
   ],
   "fieldGroups": [
