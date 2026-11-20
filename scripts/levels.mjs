@@ -7,12 +7,15 @@
 // (buttons, not btn); slugs are unique within a level. The landings are written to site/pages/<level>/index.html.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
+import { isPublic } from "./release.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const manifest = JSON.parse(readFileSync(join(root, "site/levels.json"), "utf8"));
 const issued = JSON.parse(readFileSync(join(root, "index-ledger.json"), "utf8")).issued;
 const args = new Set(process.argv.slice(2));
+// Run directly, it checks and writes; imported (scripts/families.mjs), it only lends the manifest and the page chrome.
+const isMain = import.meta.url === pathToFileURL(process.argv[1] ?? "").href;
 const { levels, home } = manifest;
 const byKey = Object.fromEntries(levels.map((l) => [l.key, l]));
 
@@ -37,7 +40,7 @@ if (problems.length) {
   process.exit(1);
 }
 
-if (args.has("--report")) {
+if (isMain && args.has("--report")) {
   const placed = new Set(levels.flatMap((l) => (l.families ?? []).map((f) => f.id.split("-")[0])));
   const families = Object.keys(issued).filter((id) => !id.includes("-"));
   const left = families.filter((id) => !placed.has(id));
@@ -117,12 +120,14 @@ const header = (l) => `<header class="hx-bar">
 const facts = (l) => `<div class="sx-facts" data-fh-size="lg">${l.facts.map(([n, tone, h, p]) =>
   `<div class="sx-fact"><b class="fh-cube lv-num" data-tone="${tone}">${n}</b><div><h2 class="sx-fact__h">${h}</h2><p>${p}</p></div></div>`).join("")}</div>`;
 
-// Wave 1: family pages (wave 2) are not built yet, so a tile is not a link; wave 2 turns tiles into links.
-const tile = (f) => `<article class="sx-tile${f.status === "live" ? "" : " sx-tile--held"}" data-lv-group="${f.group}" data-lv-name="${esc(`${f.name} ${f.id} ${f.slug}`.toLowerCase())}">
-<div class="sx-stage" data-fh-size="${f.size ?? "md"}"><span class="sx-mono sx-stage__id">${f.id}</span>${f.stage}</div>
+// A family page (scripts/families.mjs, wave 2) is in the build when the family is public; its tile links there.
+export const familyPath = (l, f) => `/${l.key}/${f.slug}/`;
+export const hasFamilyPage = (f) => isPublic(f.id);
+const tile = (f, l) => `<${hasFamilyPage(f) ? `a href="${familyPath(l, f)}"` : "article"} class="sx-tile${f.status === "live" ? "" : " sx-tile--held"}" data-lv-group="${f.group}" data-lv-name="${esc(`${f.name} ${f.id} ${f.slug}`.toLowerCase())}">
+<div class="sx-stage" data-fh-size="${f.size ?? "md"}"><span class="sx-mono sx-stage__id">${f.id}</span>${hasFamilyPage(f) ? `<span class="sx-go" aria-hidden="true">${icon("arrow-up-right")}</span>` : ""}${f.stage}</div>
 <div class="sx-blk">${cube(f.icon, f.tone)}<div><h3>${f.name}</h3><p>${f.blurb}</p></div></div>
 <div class="sx-meta"><span class="sx-mono">${f.meta}</span><span data-fh-size="sm">${statusBadge(f.status)}</span></div>
-</article>`;
+</${hasFamilyPage(f) ? "a" : "article"}>`;
 
 function body(l) {
   const count = (g) => l.families.filter((f) => f.group === g).length;
@@ -131,7 +136,7 @@ function body(l) {
   return `<main class="sx-body">
 <div class="sx-tools"><div data-fh-size="md">${filters}</div><div class="sx-tools-r">${size}<label class="sx-search" data-fh-size="sm"><span class="lv-sr">Search ${l.noun}</span><input class="fh-input" type="search" placeholder="Search ${l.noun}" data-lv-search></label></div></div>
 <div class="sx-grid${l.wide ? " sx-grid--wide" : ""}" data-lv-grid>
-${l.families.map(tile).join("\n")}
+${l.families.map((f) => tile(f, l)).join("\n")}
 </div>
 <p class="sx-empty" data-lv-empty hidden>Nothing matches. Clear the search or pick All.</p>
 </main>`;
@@ -201,7 +206,7 @@ ${footer()}
 }
 
 let stale = 0;
-if (args.has("--write") || args.has("--check")) levels.forEach((l, i) => {
+if (isMain && (args.has("--write") || args.has("--check"))) levels.forEach((l, i) => {
   const file = join(root, "site/pages", l.key, "index.html");
   const html = page(l, 6 + i * 0.5); // between Guidelines (5) and Foundations (10)
   const now = existsSync(file) ? readFileSync(file, "utf8") : "";
@@ -212,4 +217,6 @@ if (args.has("--write") || args.has("--check")) levels.forEach((l, i) => {
   console.log(`  wrote site/pages/${l.key}/index.html`);
 });
 if (stale) process.exit(1);
-console.log(`✓ levels: ${levels.length} levels, ${levels.reduce((n, l) => n + (l.families?.length ?? 0), 0)} families, every ID issued and every slug a plain word`);
+if (isMain) console.log(`✓ levels: ${levels.length} levels, ${levels.reduce((n, l) => n + (l.families?.length ?? 0), 0)} families, every ID issued and every slug a plain word`);
+
+export { levels, home, byKey, esc, icon, cube, label, href, statusBadge, header, footer, work };
