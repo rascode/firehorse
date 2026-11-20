@@ -1,5 +1,6 @@
 // Specimen pages: one generated page per public component family, all with one anatomy, nothing written by hand.
 //   1. Head      breadcrumb, then the name with the ID and tier beside it, then the summary (head)
+//   1b. Exploded the Exploded view (XPL-1.1) on part pages: the picked variant in five layers (explodedView)
 //   2. Stage     one .site-stage per variant, holding only the component's markup       (stages)
 //   3. Switcher  the family's groups as labelled rows of its public variants              (switcher)
 //   4. Panels    Markup, Classes & tokens, Agent notes                                     (panels)
@@ -212,6 +213,107 @@ const crumbsOf = (list, path) => {
   return out;
 };
 
+// Exploded view (XPL): every part page draws its part taken apart into five layers, top to bottom (Tokens, Classes
+// and attributes, Markup, Anatomy, Rendered). The plates that change with the variant carry data-specimen-for, so
+// site/specimen.js shows the picked variant's plates the same way it shows its stage. Part and field families only
+// (Rascode 2026-11-19: "used by every part page"); the copy of the part on the base plate has its ids and names
+// suffixed, so it never collides with the stage. exploded-view.js joins those pages' scripts (withSpecimens).
+export const EXPLODED_LAYERS = new Set(["part", "field"]);
+const VOID = new Set(["area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"]);
+/** A size row (the part five times, XS to XL, in a layout row) gives its M copy; any other markup is itself. */
+const oneSize = (markup) => {
+  const m = String(markup);
+  const at = m.search(/<div data-fh-size="md"[^>]*>/);
+  if (at < 0 || !/^\s*<div class="fh-cluster"/.test(m)) return m;
+  const start = m.indexOf(">", at) + 1;
+  let depth = 1, i = start;
+  for (const t of m.slice(start).matchAll(/<(\/?)div\b[^>]*>/g)) { depth += t[1] ? -1 : 1; if (!depth) { i = start + t.index; break; } }
+  return depth ? m : m.slice(start, i);
+};
+const classesIn = (markup) => [...String(markup).matchAll(/\sclass="([^"]*)"/g)].flatMap((m) => m[1].split(/\s+/)).filter(Boolean);
+/** Markup broken one element per line and indented, at most 12 lines, for the Markup plate. */
+const prettyMarkup = (markup) => {
+  const lines = []; // { depth, text, tag, inline }: inline lines hold an open tag and only text after it
+  let depth = 0;
+  for (const piece of String(markup).replace(/>\s+</g, "><").split(/(<[^>]+>)/).map((x) => x.trim()).filter(Boolean)) {
+    const last = lines[lines.length - 1];
+    if (!piece.startsWith("<")) { if (last?.inline) last.text += piece; else lines.push({ depth, text: piece }); continue; }
+    const tag = (/^<\/?([a-z0-9-]+)/i.exec(piece) ?? [])[1]?.toLowerCase();
+    if (piece.startsWith("</")) {
+      depth = Math.max(0, depth - 1);
+      if (last?.inline && last.tag === tag) { last.text += piece; last.inline = false; } else lines.push({ depth, text: piece });
+      continue;
+    }
+    const selfClosing = piece.endsWith("/>") || VOID.has(tag);
+    // A long tag breaks after its name, one attribute per line, so it stays on the plate.
+    const attrs = piece.length > 48 ? piece.slice(1 + tag.length).replace(/\/?>$/, "").match(/[^\s=]+(?:="[^"]*")?/g) ?? [] : [];
+    const text = attrs.length > 1 ? `<${tag} ${attrs[0]}\n${attrs.slice(1).map((a) => "  ".repeat(depth + 1) + a).join("\n")}${piece.endsWith("/>") ? " />" : ">"}` : piece;
+    lines.push({ depth, text, tag, inline: !selfClosing });
+    if (!selfClosing) depth++;
+    if (last?.inline) last.inline = false;
+  }
+  const out = lines.map((l) => "  ".repeat(l.depth) + l.text);
+  const all = out.join("\n").split("\n");
+  return (all.length > 12 ? [...all.slice(0, 11), "…"] : all).join("\n");
+};
+const codeHtml = (markup) => esc(prettyMarkup(markup)).replace(/&quot;/g, '"').replace(/([a-z][a-z0-9-:]*)="([^"]*)"/g, '<b>$1</b>=<em>"$2"</em>');
+/** The Anatomy plate: the root's class as the frame, the pieces inside it (by first fh- class) as parts. */
+const anatomyHtml = (markup, layer) => {
+  const firsts = [...String(markup).matchAll(/<([a-z0-9-]+)\b[^>]*\sclass="([^"]*)"/gi)].map((m) => ({ tag: m[1].toLowerCase(), cls: m[2].split(/\s+/).find((c) => /^fh-/.test(c) && !/^fh-icon/.test(c) && !LAYOUT.has(c)) })).filter((x) => x.cls);
+  const root = firsts[0];
+  if (!root) return `<div class="fh-exploded__anatomy" data-label="Frame"><span class="fh-exploded__part">${esc(String(markup).replace(/<[^>]+>/g, "").trim().slice(0, 32) || "Content")}</span></div>`;
+  const parts = [...new Set(firsts.slice(1).map((x) => x.cls).filter((c) => c !== root.cls && !c.startsWith(root.cls + "--")))].slice(0, 4);
+  const name = (c) => (/__([\w-]+)$/.exec(c)?.[1] ?? c.replace(/^fh-/, "")).replace(/-/g, " ");
+  const rail = layer ? `<span class="fh-exploded__rail">${esc(layer[0].toUpperCase() + layer.slice(1))}</span>` : "";
+  const inner = parts.length ? parts.map((c) => `<span class="fh-exploded__part">${esc(name(c))} · .${esc(c)}</span>`).join("") : `<span class="fh-exploded__part">${esc(root.tag)}</span>`;
+  return `<div class="fh-exploded__anatomy" data-label="Frame · .${esc(root.cls)}" data-note="Size · data-fh-size">${rail}${inner}</div>`;
+};
+/** The base plate's copy of the part: ids and names suffixed so they never collide with the stage's copy. */
+const renderedCopy = (markup) => {
+  const ids = new Set([...String(markup).matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]));
+  return String(markup)
+    .replace(/\s(id|for|name|aria-controls|aria-labelledby|aria-describedby|popovertarget|list|form)="([^"]+)"/g, (m, a, v) => ` ${a}="${v.split(/\s+/).map((x) => `${x}-xpl`).join(" ")}"`)
+    .replace(/\shref="#([^"]+)"/g, (m, v) => ids.has(v) ? ` href="#${v}-xpl"` : m);
+};
+const explodedView = (f, all, items, tokens, values) => {
+  const entries = all.map((e) => ({ ...e, markup: oneSize(e.markup) }));
+  const forAttr = (e, i) => items.length ? ` data-specimen-for="${e.id}"${i ? " hidden" : ""}` : "";
+  const each = (fn) => entries.map((e, i) => fn(e, i)).join("");
+  const own = new Set(values.map((v) => v.name));
+  const ranked = [...tokens].sort((a, b) => (own.has(b) - own.has(a)) || (/-(color|tone)-/.test(b) - /-(color|tone)-/.test(a)));
+  const shownTokens = ranked.slice(0, 9);
+  const tokenChips = shownTokens.map((t) => `<li class="fh-exploded__chip">${/-(color|tone)-/.test(t) ? `<i style="background: var(${t})"></i>` : ""}${esc(t)}</li>`).join("") + (tokens.length > 9 ? `<li class="fh-exploded__chip">+${tokens.length - 9} more</li>` : "");
+  const familyClasses = (f.classes ?? []).filter((c) => !/^fh-icon/.test(c) && !LAYOUT.has(c)).slice(0, 10);
+  const root = familyClasses[0] ?? "";
+  const attrs = ["data-tone", "data-fh-size"].filter((a) => a === "data-fh-size" || entries.some((e) => e.markup?.includes(`${a}=`)));
+  const classChips = (e) => {
+    const on = new Set(classesIn(e.markup));
+    return familyClasses.map((c) => `<li class="fh-exploded__chip"${on.has(c) ? " data-on" : ""}>${c === root || !c.startsWith(root + "--") ? "." + esc(c) : esc(c.slice(root.length))}</li>`).join("")
+      + attrs.map((a) => `<li class="fh-exploded__chip"${String(e.markup).includes(`${a}=`) ? " data-on" : ""}>[${a}]</li>`).join("");
+  };
+  const name = (e) => e.id === f.id ? f.name : e.name;
+  const layer = (key, n, label, plate, note, sub) => `      <li class="fh-exploded__layer${key === "rendered" ? " fh-exploded__layer--base" : ""}" data-layer="${key}">
+        <span class="fh-exploded__pill" aria-hidden="true">${n} · ${label.split(" ")[0]}</span>
+${plate}
+        <span class="fh-exploded__lead" aria-hidden="true"></span>
+        <button class="fh-exploded__callout" type="button" aria-pressed="${key === "markup"}"><span class="fh-exploded__num">${n}</span><span class="fh-exploded__text"><b class="fh-exploded__name">${label} <small>${sub}</small></b><span class="fh-exploded__note">${note}</span></span></button>
+      </li>`;
+  const plate = (n, label, inner, e, i) => `        <div class="fh-exploded__plate"${e ? forAttr(e, i) : ""}><span class="fh-exploded__plate-name">${n} · ${label}</span>${inner}</div>`;
+  return `    <section class="fh-section site-specimen site-specimen__exploded" aria-label="Exploded view of the ${esc(f.name)}">
+    <section class="fh-exploded" data-fh="XPL-1.1" aria-label="${esc(f.name)}, layer by layer">
+      <header class="fh-exploded__head"><p class="fh-exploded__title">Exploded view</p><p class="fh-exploded__meta">${each((e, i) => `<span${forAttr(e, i)}>${esc(e.id)} ${esc(name(e))} · 1 : 1</span>`)}</p><p class="fh-exploded__count">5 layers · top to bottom</p></header>
+      <ol class="fh-exploded__layers">
+${layer("tokens", "05", "Tokens", plate("05", "Tokens", `<ul class="fh-exploded__chips">${tokenChips}</ul>`), `${tokens.length} custom properties its CSS reads${values.length ? `, ${values.length} of them its own knobs` : ""}. Change one and every variant follows.`, "What it reads")}
+${layer("classes", "04", "Classes and attributes", each((e, i) => plate("04", "Classes and attributes", `<ul class="fh-exploded__chips">${classChips(e)}</ul>`, e, i) + "\n"), `${root ? `<code>.${esc(root)}</code> and its modifiers; the marked ones are this variant's.` : "The marked classes are this variant's."} Size by <code>data-fh-size</code>; there are no size classes.`, "How you pick it")}
+${layer("markup", "03", "Markup", each((e, i) => plate("03", "Markup", `<pre class="fh-exploded__code">${codeHtml(e.markup)}</pre>`, e, i) + "\n"), `Copy it as is. <code>data-fh</code> carries the Index ID, so the audit can trace it.`, "What you write")}
+${layer("anatomy", "02", "Anatomy", each((e, i) => plate("02", "Anatomy", anatomyHtml(e.markup, f.layer), e, i) + "\n"), `The root and the pieces inside it, by class.`, "What it is made of")}
+${layer("rendered", "01", "Rendered", each((e, i) => plate("01", "Rendered", renderedCopy(e.markup), e, i) + "\n"), each((e, i) => `<span${forAttr(e, i)}>${esc(e.id)} ${esc(name(e))}, live, in the page's scheme.</span>`), "What people see")}
+      </ol>
+    </section>
+    </section>
+`;
+};
+
 /** One specimen page's <main>. f: the family from the full Index; ctx: { list, prev, next, category }. */
 export const specimenMain = (f, { list, prev, next, category }) => {
   const tone = category.meta.tone ?? "accent";
@@ -260,6 +362,7 @@ ${g.items.map((e) => `            <a class="site-variant" href="#${e.id}" data-s
   const values = familyValues(files, f.id);
   const list_ = (xs) => `<ul class="site-specimen__codes">${xs.map((x) => `<li><code>${esc(x)}</code></li>`).join("")}</ul>`;
   const notes = agentEntry(f.id);
+  const exploded = EXPLODED_LAYERS.has(f.layer) && f.id !== "XPL" ? explodedView(f, entries, items, tokens, values) : "";
   const asks = [`<p class="site-specimen__ask"><code>${esc(askLine(f.id, f.name))}</code></p>`, ...items.map((e) => `<p class="site-specimen__ask"${forAttr(e)}><code>${esc(askLine(e.id, label(e)))}</code></p>`)].join("\n            ");
 
   // 5. Foot.
@@ -289,7 +392,7 @@ ${g.items.map((e) => `            <a class="site-variant" href="#${e.id}" data-s
       </div>
     </section>
 
-    <section class="fh-section site-specimen site-specimen__body" data-tone="${tone}" aria-label="${esc(f.name)} specimen" data-specimen="${f.id}">
+${exploded}    <section class="fh-section site-specimen site-specimen__body" data-tone="${tone}" aria-label="${esc(f.name)} specimen" data-specimen="${f.id}">
       <div class="site-specimen__stages">
 ${stages}
       </div>
@@ -366,7 +469,7 @@ export const withSpecimens = (list) => {
           title: `${f.name} (${f.id}) · ${p.meta.name} · Firehorse`,
           description: firstSentence(f.summary) || `${f.name}, a Firehorse ${p.meta.name.toLowerCase()} component (${f.id}).`,
           styles: [...styles],
-          scripts: [...scripts] },
+          scripts: EXPLODED_LAYERS.has(f.layer) && f.id !== "XPL" ? [...scripts.filter((x) => x !== "/exploded-view.js"), "/exploded-view.js"] : [...scripts] },
         jsonld: "", after: "", release: shownStatus(f.id), specimen: f,
       };
     });

@@ -15479,6 +15479,7 @@
     visibility: hidden;
     opacity: 0;
     grid-area: 1 / pill;
+    margin-inline-end: var(--fh-gap-sectioned);
     display: inline-flex;
 
     &:before {
