@@ -40,10 +40,11 @@
     line-height: var(--fh-type-meta-leading);
     letter-spacing: var(--fh-type-meta-tracking);
 
-    /* The dot: before every text fact after the first (parts such as a Badge get the gap alone). */
-    & > :not(:first-child):is(span:not([class]), time, b, strong, a, .fh-stamp, .fh-meta-line__who)::before {
+    /* The dot: after a text fact that another text fact follows, so a wrapped line never starts with one (parts
+       such as a Badge get the gap alone). */
+    & > :is(span:not([class]), time, b, strong, a, .fh-stamp, .fh-meta-line__who):has(+ :is(span:not([class]), time, b, strong, a, .fh-stamp, .fh-meta-line__who))::after {
       content: var(--fh-meta-line-dot, "\00B7");
-      margin-inline-end: var(--_gap);
+      margin-inline-start: var(--_gap);
       color: var(--fh-color-text-subtle);
     }
 

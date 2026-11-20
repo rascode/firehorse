@@ -37,6 +37,8 @@
     min-inline-size: 0;
 
     & > * { position: relative; }
+    /* The Close sits in the row (the dialog places it in a corner). */
+    & > .fh-close { position: relative; inset: auto; flex: none; }
 
     /* The separator: drawn on every action after the first, centred in the gap before it. */
     & > * + :not(.fh-close)::after {

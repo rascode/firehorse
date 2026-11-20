@@ -24,7 +24,7 @@
  *   TML-3.3 When (fh-entry--when): a Stamp in a column of its own before the lane, as the timeline reads.
  *
  * Size (Rascode, 2026-11-19: "if it doesn't exist on paper, it doesn't exist"): one data-fh-size on an entry or its
- * list sets every part inside at that step: the node on the inline rail, the avatar on the avatar rail, the rail's
+ * list sets every part inside at that step: the node and the avatar on the inline rail, the rail's
  * gap on the gap rail, the stamp and the badge on their rails, the row and the summary on the control text rail, the
  * body on the inline text rail. The entry sets no lengths of its own; density moves the space between entries
  * (--fh-inset-tile) and between its lines (--fh-gap-bound, --fh-gap-related, --fh-gap-grouped). The last entry in a
@@ -53,7 +53,6 @@
     margin: 0;
     padding: 0;
 
-    &:has(> .fh-entry__lane .fh-avatar) { --_lane: var(--fh-size-avatar); }
   }
 
   /* The lane: the mark, then the Rail down to the next entry (the Rail stops short of each mark by the gap rail). */
@@ -67,6 +66,8 @@
     min-inline-size: var(--_lane);
 
     & > :is(.fh-node, .fh-avatar) { flex: none; }
+    /* Who: the Avatar takes the lane the Node takes (the inline rail, 18 to 44px), so a face never outgrows its entry. */
+    & .fh-avatar { --fh-avatar-size: var(--_lane); }
     & > .fh-rail { flex: 1 1 auto; }
   }
   :is(ol, ul, .fh-entries) > .fh-entry:last-child > .fh-entry__lane > .fh-rail { visibility: hidden; }

@@ -13132,6 +13132,12 @@
       position: relative;
     }
 
+    & > .fh-close {
+      flex: none;
+      position: relative;
+      inset: auto;
+    }
+
     & > * + :not(.fh-close):after {
       content: "";
       border-inline-start: var(--fh-border-thin) var(--fh-card-border-style, dashed) var(--_sep);
@@ -14218,10 +14224,6 @@
     margin: 0;
     padding: 0;
     display: grid;
-
-    &:has( > .fh-entry__lane .fh-avatar) {
-      --_lane: var(--fh-size-avatar);
-    }
   }
 
   .fh-entry__lane {
@@ -14234,6 +14236,10 @@
 
     & > :is(.fh-node, .fh-avatar) {
       flex: none;
+    }
+
+    & .fh-avatar {
+      --fh-avatar-size: var(--_lane);
     }
 
     & > .fh-rail {
@@ -15126,10 +15132,10 @@
     margin: 0;
     display: flex;
 
-    & > :not(:first-child):is(span:not([class]), time, b, strong, a, .fh-stamp, .fh-meta-line__who):before {
+    & > :is(span:not([class]), time, b, strong, a, .fh-stamp, .fh-meta-line__who):has( + :is(span:not([class]), time, b, strong, a, .fh-stamp, .fh-meta-line__who)):after {
       content: var(--fh-meta-line-dot, "·");
       color: var(--fh-color-text-subtle);
-      margin-inline-end: var(--_gap);
+      margin-inline-start: var(--_gap);
     }
 
     & :is(b, strong) {
