@@ -38,3 +38,38 @@ if (root) {
   opts.forEach((o) => o.addEventListener("click", () => apply(o.dataset.root)));
   mark(saved);
 }
+
+// Tagline loop (wave 6C): the last word rolls up to the next every few seconds; reduced motion keeps the first word.
+const loop = document.querySelector("[data-hc-loop]");
+if (loop && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const words = [...loop.querySelectorAll(".hc-loop__w")];
+  let i = 0;
+  const fit = (w) => { loop.style.inlineSize = `${w.getBoundingClientRect().width}px`; };
+  words[0].setAttribute("data-on", "");
+  (document.fonts?.ready ?? Promise.resolve()).then(() => fit(words[0]));
+  setInterval(() => {
+    const cur = words[i], next = words[(i = (i + 1) % words.length)];
+    words.forEach((w) => w.removeAttribute("data-off"));
+    cur.removeAttribute("data-on"); cur.setAttribute("data-off", "");
+    next.setAttribute("data-on", "");
+    fit(next);
+  }, 2600);
+}
+
+// Send to an agent (wave 6C): an etched line from the end of the wordmark (its last e) to just before the button.
+const lock = document.querySelector(".hc-lock"), link = document.querySelector(".hc-link"), mark = document.querySelector(".hc-mark");
+if (lock && link && mark) {
+  const place = () => {
+    const btn = lock.querySelector(".site-agents button, .site-agents a");
+    if (!btn || innerWidth <= 760) { link.removeAttribute("style"); return; }
+    const L = lock.getBoundingClientRect(), m = mark.getBoundingClientRect(), b = btn.getBoundingClientRect();
+    const range = document.createRange(); range.selectNodeContents(mark.lastChild);
+    const e = range.getBoundingClientRect();
+    const x0 = e.right + 10, x1 = b.left - 12, y = b.top + b.height / 2;
+    if (x1 - x0 < 24) { link.removeAttribute("style"); return; }
+    link.style.cssText = `left:${x0 - L.left}px;top:${y - L.top}px;inline-size:${x1 - x0}px`;
+  };
+  (document.fonts?.ready ?? Promise.resolve()).then(() => setTimeout(place, 50));
+  addEventListener("resize", place, { passive: true });
+  new MutationObserver(place).observe(lock, { childList: true, subtree: true });
+}
