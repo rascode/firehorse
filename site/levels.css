@@ -709,3 +709,6 @@ body:has(.lv) .site-bar{background:var(--fh-color-canvas)}
   .fam-fig > .fam-pt .fam-pt__text b{justify-content:flex-start}
   .fam-fig > .fam-pt .fam-pt__node{display:none}
 }
+/* Level ladder, current level (Rascode, 2026-11-20 22:54): a rounded rectangle filling its whole tab, with room to breathe. */
+.hx-meter a{justify-self:stretch;padding:11px 16px 11px 14px;border-radius:10px}
+@media (max-width: 720px) { .hx-meter a{padding:8px 10px;border-radius:8px} }
