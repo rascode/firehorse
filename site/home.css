@@ -568,3 +568,25 @@ body:has(.hv3) .fh-main { padding: 0; margin: 0; }
 @media (min-width: 761px){ .lyx{margin-top:-64px} }
 .hm-bar{top:-1px;background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;border-bottom-color:transparent;transition:background-color var(--fh-duration-base,220ms) var(--fh-ease-out,ease),border-color var(--fh-duration-base,220ms) var(--fh-ease-out,ease)}
 .hm-bar[data-stuck]{background:color-mix(in oklab,var(--fh-color-canvas) 82%,transparent);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border-bottom-color:var(--fh-color-etch-soft)}
+/* Rascode, 23:13 (desktop): the hero grows so the level cards' heads end on the bottom edge of the first screen, and the
+   horses grow with it (same place, scaled by the hero's height over its old 600px). Each card is one piece: no etch
+   between the head, the picture and the title; the dot matrix and the layer stack fill the whole card behind the
+   words; the titles size so Components stops 100px under the top of its card. */
+@media (min-width: 761px){
+.hc{height:max(600px,calc(100svh - 90px))}
+.hc-art{width:calc(max(600px,100svh - 90px) * 1120 / 600);height:calc(max(600px,100svh - 90px) * 709 / 600);right:calc(max(600px,100svh - 90px) * -150 / 600);bottom:calc(max(600px,100svh - 90px) * -150 / 600)}
+.lyx .ly-head{position:relative;z-index:1;background:none}
+.lyx .ly-viz{position:absolute;inset:0;height:auto;border:0;z-index:0;background-size:14px 14px}
+.lyx .ly-viz .ly-plate{zoom:1.15;top:auto!important}
+.lyx .ly-viz .ly-plate:nth-of-type(1){bottom:46%}.lyx .ly-viz .ly-plate:nth-of-type(2){bottom:calc(46% + 26px)}.lyx .ly-viz .ly-plate:nth-of-type(3){bottom:calc(46% + 52px)}.lyx .ly-viz .ly-plate:nth-of-type(4){bottom:calc(46% + 78px)}.lyx .ly-viz .ly-plate:nth-of-type(5){bottom:calc(46% + 104px)}.lyx .ly-viz .ly-plate:nth-of-type(6){bottom:calc(46% + 130px)}
+.lyx .ly-viz .ly-guide{inset-block:0}
+.lyx .ly-title .ly-name{position:relative;z-index:1}
+.lyx .ly-col .ly-go{z-index:1}
+.lyx .ly-name{font-size:clamp(56px,calc((100cqh - 120px) / 5.74),150px)}
+}
+/* Top nav (Rascode, 23:13): Docs wears the active state, the rounded background of the site header's current item. */
+.hc-nav .fh-nav__link[aria-current]{border-radius:999px;color:var(--fh-color-text-strong);background:color-mix(in oklab,var(--fh-color-text) 10%,transparent)}
+/* Level card arrows (Rascode, 23:15): the system's subtle text grey (--fh-color-text-subtle, as on captions and icons
+   across the site); hovering a card still turns its arrow to the level colour. */
+.lyx .ly-go{color:var(--fh-color-text-subtle)}
+.lyx .ly-card:is(:hover,:focus-visible) .ly-go{color:var(--_t)}
