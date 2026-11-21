@@ -4817,3 +4817,12 @@ main > .fh-section[id] { scroll-margin-block-start: 0; }
   .site-bar__end { gap: 6px; }
   .site-bar__menu { display: inline-flex; }
 }
+
+/* Site header layout (Rascode, 2026-11-20 23:43): the nav (Docs, Pro, The Stable, Rascode) on the left, the
+   firehorse mark in the centre, scheme and Download on the right. Phones keep the mark on the left and the menu. */
+@media (min-width: 721px) {
+  .site-bar { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); }
+  .site-bar .sx-nav { grid-column: 1; grid-row: 1; justify-self: start; margin-inline-start: -13px; }
+  .site-bar .sx-logo { grid-column: 2; grid-row: 1; justify-self: center; }
+  .site-bar__end { grid-column: 3; grid-row: 1; justify-self: end; }
+}
