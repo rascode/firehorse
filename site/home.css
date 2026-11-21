@@ -698,6 +698,8 @@ body:has(.hv3) .site-footer{position:relative;background-color:var(--fh-color-ca
    child would leave with the hero; fixed keeps these two in view at the bottom of the page. */
 .hc-right{position:fixed;z-index:40;inset-block-start:30px;inset-inline-end:56px}
 .hc-nav{box-sizing:border-box;max-inline-size:calc(100% - 14rem);overflow-x:auto}
+.hc-nav{scrollbar-width:none}
+.hc-nav::-webkit-scrollbar{display:none}
 @media (max-width: 760px){
 .hc-right{inset-block-start:20px;inset-inline-end:20px}
 }
@@ -723,3 +725,34 @@ body:has(.hv3) .site-footer{position:relative;background-color:var(--fh-color-ca
 /* Wordmark: 0.9 once the page has travelled more than one viewport, 1 above that. */
 .hc-mark{transition:opacity 200ms ease}
 .hc-mark[data-site-dim]{opacity:.9}
+
+/* Home section headers: one shape on every headed section. The cube is CUB-1, forced square
+   (the value cube's height, with the inline pad removed). The frost is the only opacity. */
+.hv3{--site-section-head-frost:0.6}
+.site-section-head{display:grid;grid-template-columns:auto auto minmax(0,1fr);align-items:center;justify-items:start;column-gap:var(--fh-space-6);row-gap:var(--fh-space-3);align-self:stretch;box-sizing:border-box;margin:0;padding-block:var(--fh-space-6);padding-inline:56px;text-align:start;background-color:oklab(from var(--fh-color-canvas) l a b / var(--site-section-head-frost))}
+.site-section-head .fh-cube{--fh-size-inline-pad:0;inline-size:var(--fh-cube-size,var(--fh-size-inline,1.75rem));min-inline-size:var(--fh-cube-size,var(--fh-size-inline,1.75rem));max-inline-size:var(--fh-cube-size,var(--fh-size-inline,1.75rem));padding-inline:0}
+.site-section-head__title{margin:0;min-inline-size:0;font-family:var(--fh-font-sans);font-size:1.75rem;font-weight:700;letter-spacing:-.04em;line-height:1.15;color:var(--fh-color-text-strong)}
+.site-section-head__desc{margin:0;min-inline-size:0;font-family:var(--fh-font-mono);font-size:.8125rem;font-weight:500;line-height:1.45;letter-spacing:0;text-transform:none;color:var(--fh-color-text-muted)}
+/* Header to the next block: --fh-space-8 everywhere. .hm and .cq already gap their children,
+   so the header's end margin gives that gap back. 48px and 56px are those sections' gaps. */
+.lyx > .site-section-head,.ag > .site-section-head{margin-block-end:var(--fh-space-8)}
+.hm > .site-section-head{margin-inline:-56px;margin-block-end:calc(var(--fh-space-8) - 48px)}
+.cq > .site-section-head{margin-inline:-56px;margin-block-end:calc(var(--fh-space-8) - 56px)}
+/* Twice the top and bottom padding these sections already had (96px, and 120px / 112px).
+   Build with Firehorse and Send to an Agent had none. */
+.hm{padding-block:192px}
+.cq{padding-block:240px 224px}
+/* The six tall level tiles: canvas at 0.55, so the page behind shows through. */
+.lyx .ly-card,.lyx .ly-card--on{background-color:color-mix(in oklab,var(--fh-color-canvas) 55%,transparent)}
+/* Agent cards: surface at 0.85. Hover keeps that surface and adds the card's own tint. */
+.ag-card{background-color:color-mix(in oklab,var(--fh-color-surface) 85%,transparent)}
+.ag-card:hover{background-color:color-mix(in oklab,var(--_c) 7%,color-mix(in oklab,var(--fh-color-surface) 85%,transparent))}
+@media (max-width: 760px){
+.site-section-head{grid-template-columns:auto minmax(0,1fr);padding-inline:20px}
+.site-section-head__title{font-size:clamp(1.125rem,6.4vw,1.5rem)}
+.site-section-head__desc{grid-column:1 / -1}
+.hm > .site-section-head{margin-inline:-20px;margin-block-end:calc(var(--fh-space-8) - 32px)}
+.cq > .site-section-head{margin-inline:-20px;margin-block-end:calc(var(--fh-space-8) - 28px)}
+.hm{padding-block:128px}
+.cq{padding-block:144px 128px}
+}
