@@ -561,3 +561,5 @@ body:has(.hv3) .fh-main { padding: 0; margin: 0; }
 /* Folded, the chip is one rounded button: no flat left edge. */
 .hc-chip:not(:is(:hover,:focus-within,:focus-visible)){padding-inline-start:0;border-color:transparent}
 .hc-chip:not(:is(:hover,:focus-within,:focus-visible)) > .fh-eyebrow-pill__seg:last-child{border-radius:999px}
+/* Level cards without their notes (Rascode, 23:10): the head names each level, so the room goes to the titles. */
+@media (min-width: 761px){ .lyx .ly-col .ly-desc{display:none} .lyx > .ly{grid-template-rows:minmax(0,1fr)} }
