@@ -578,7 +578,7 @@ body:has(.hv3) .fh-main { padding: 0; margin: 0; }
 .lyx .ly-head{position:relative;z-index:1;background:none}
 .lyx .ly-viz{position:absolute;inset:0;height:auto;border:0;z-index:0;background-size:14px 14px}
 .lyx .ly-viz .ly-plate{zoom:1.15;top:auto!important}
-.lyx .ly-viz .ly-plate:nth-of-type(1){bottom:46%}.lyx .ly-viz .ly-plate:nth-of-type(2){bottom:calc(46% + 26px)}.lyx .ly-viz .ly-plate:nth-of-type(3){bottom:calc(46% + 52px)}.lyx .ly-viz .ly-plate:nth-of-type(4){bottom:calc(46% + 78px)}.lyx .ly-viz .ly-plate:nth-of-type(5){bottom:calc(46% + 104px)}.lyx .ly-viz .ly-plate:nth-of-type(6){bottom:calc(46% + 130px)}
+.lyx .ly-viz .ly-plate:nth-of-type(2){bottom:46%}.lyx .ly-viz .ly-plate:nth-of-type(3){bottom:calc(46% + 26px)}.lyx .ly-viz .ly-plate:nth-of-type(4){bottom:calc(46% + 52px)}.lyx .ly-viz .ly-plate:nth-of-type(5){bottom:calc(46% + 78px)}.lyx .ly-viz .ly-plate:nth-of-type(6){bottom:calc(46% + 104px)}.lyx .ly-viz .ly-plate:nth-of-type(7){bottom:calc(46% + 130px)}
 .lyx .ly-viz .ly-guide{inset-block:0}
 .lyx .ly-title .ly-name{position:relative;z-index:1}
 .lyx .ly-col .ly-go{z-index:1}
@@ -590,3 +590,9 @@ body:has(.hv3) .fh-main { padding: 0; margin: 0; }
    across the site); hovering a card still turns its arrow to the level colour. */
 .lyx .ly-go{color:var(--fh-color-text-subtle)}
 .lyx .ly-card:is(:hover,:focus-visible) .ly-go{color:var(--_t)}
+/* Rascode, 23:20: the dot matrix a hair stronger (5% to 7%); no centre etch down the level cards; each card's colour
+   bar back on top of it (the picture now covering the card had hidden it). The layer stack counts from the first
+   plate (the centre etch is a span before them, which had left Layouts' sixth plate unplaced, up in the head). */
+.hv3 .sx-bp,.hv3 .ly-viz{background-image:radial-gradient(color-mix(in oklab,var(--fh-color-text) 7%,transparent) 1px,transparent 1.4px)}
+.hv3 .ly-guide{display:none}
+.lyx .ly-card::before{z-index:2}
