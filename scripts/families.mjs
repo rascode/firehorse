@@ -98,13 +98,14 @@ function familyMain(index, l, lf, i, scope) {
     const attrs = [...new Set([...String(m).matchAll(/\s(data-tone="[^"]*"|disabled|aria-busy="true"|aria-pressed="true"|aria-expanded="true")/g)].map((x) => x[1]))];
     return [...mods, ...attrs];
   };
-  const pointer = (side, n, label, body, row) => `<div class="fam-pt fam-pt--${side} fam-pt--row${row}"><div class="fam-pt__text"><b><span class="fam-pt__n">${n}</span>${label}</b><span>${body}</span></div><i class="fam-pt__node" aria-hidden="true"></i></div>`;
-  const feature = isToken ? "" : `<div class="fam-feature sx-bp" aria-label="${esc(name)}, rendered">${entries.map((e, k) => `<figure class="fam-fig"${forAttr(e, k)}>
-${pointer("l", "05", "Tokens <small>in your CSS</small>", `${topTokens.map((t) => `<code class="fam-pt__line">${esc(t)}</code>`).join("")}<span class="fam-pt__how">Set them in your theme's CSS file to restyle every ${esc(lf.name)}.</span>`, 1)}
-${pointer("l", "04", "Classes <small>in your HTML</small>", `${root ? `<code class="fam-pt__line">.${root}</code>${madeOf(e.markup).map((x) => `<code class="fam-pt__line">${esc(x)}</code>`).join("")}` : ""}<span class="fam-pt__how">Put these on the element in your page's HTML.</span>`, 2)}
+  // Hero callouts (wave 6B, Rascode 2026-11-20): far less text, a number, a plain name and the one value to use.
+  const pointer = (side, n, label, value, row) => `<div class="fam-pt fam-pt--${side} fam-pt--row${row}"><div class="fam-pt__text"><b><span class="fam-pt__n">${n}</span>${label}</b><code class="fam-pt__line">${value}</code></div><i class="fam-pt__node" aria-hidden="true"></i></div>`;
+  const feature = isToken ? "" : `<div class="fam-feature" aria-label="${esc(name)}, rendered">${entries.map((e, k) => `<figure class="fam-fig"${forAttr(e, k)}>
+${pointer("l", "05", "Token", esc(topTokens[0] ?? "--fh-color-text"), 1)}
+${pointer("l", "04", "Class", root ? `.${root}` : "none", 2)}
 <div class="fam-stage" data-fh-size="lg">${inert(suffix(oneSize(e.markup), `h-${e.id.replace(/\./g, "-")}`))}</div>
-${pointer("r", "03", "Index ID <small>in your HTML</small>", `<code class="fam-pt__line">data-fh="${e.id}"</code><span class="fam-pt__how">Its name in Firehorse. Give it to a teammate or an agent to get this exact ${esc(lf.name.toLowerCase())}.</span>`, 1)}
-${pointer("r", "02", "Size <small>in your HTML</small>", `<code class="fam-pt__line">data-fh-size="md"</code><span class="fam-pt__how">On the element or any parent: xs, sm, md, lg or xl. Leave it out for md.</span>`, 2)}
+${pointer("r", "03", "Index ID", e.id, 1)}
+${pointer("r", "02", "Size", "xs to xl", 2)}
 <figcaption class="sx-mono">${e.id} · ${esc(e.name)} · L</figcaption><svg class="fam-edges" aria-hidden="true"></svg></figure>`).join("")}</div>`;
   // Facts strip (Rascode, 2026-11-20): every fact the same shape, icon and label, then a small graphic with the value
   // and a line under it, on one common grid. The level ladder set the pattern.
@@ -210,8 +211,10 @@ ${rows.map((r, k) => `<div class="cx-where"><span><b>${esc(r.name)}</b><small cl
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&amp;family=Geist+Mono:wght@400;500;600;700;800&amp;display=swap">
 <div class="sx lv lv--fam" data-fh-type="geist" data-lv="${l.tone}" data-fam="${lf.id}">
 ${header(l)}
+<div class="fam-hero sx-bp">
 ${top}
 ${ttl}
+</div>
 ${exploded ? `<div class="fam-x">${exploded}</div>` : ""}
 ${v ? vsections : variants}
 ${use}

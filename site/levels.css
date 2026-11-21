@@ -618,3 +618,25 @@ body:has(.lv) .site-bar{background:var(--fh-color-canvas)}
 .vx-open .fh-icon{inline-size:11px;block-size:11px}
 .vx-open:hover{color:var(--lv-ink)}
 .vc-open{order:2;margin:0}
+
+/* ── Wave 6B: family page refinements (Rascode, 2026-11-20, handoff 1076) ─────────────────────────────────
+   Applies to every family, ID and variant page. Shades of the level colour mix --lv with the canvas (lighter) or
+   the strong text (deeper, so the canvas-coloured numbers on them keep their contrast) at fixed steps; no new tokens. */
+/* 1. The whole hero sits on the dot matrix, through the facts cards; the asset's box keeps only its outline. */
+.fam-hero{display:flex;flex-direction:column}
+.fam-hero .fam-feature{background:none}
+/* 2. The facts graphics in shades of the level colour: the light shade for marks that are off, deeper steps up. */
+.fam-fact__v .fam-g > i{background:color-mix(in oklab,var(--lv) 22%,var(--fh-color-canvas))}
+.fam-fact__v .fam-g > i[data-on]{background:var(--lv)}
+.fam-fact__v .fam-g--bars > i[data-on]:nth-child(1){background:color-mix(in oklab,var(--lv) 40%,var(--fh-color-canvas))}
+.fam-fact__v .fam-g--bars > i[data-on]:nth-child(2){background:color-mix(in oklab,var(--lv) 55%,var(--fh-color-canvas))}
+.fam-fact__v .fam-g--bars > i[data-on]:nth-child(3){background:color-mix(in oklab,var(--lv) 72%,var(--fh-color-canvas))}
+.fam-fact__v .fam-g--bars > i[data-on]:nth-child(4){background:color-mix(in oklab,var(--lv) 86%,var(--fh-color-canvas))}
+.fam-fact__v .fam-g--cells > i[data-on]:nth-child(4n+2){background:color-mix(in oklab,var(--lv) 78%,var(--fh-color-canvas))}
+.fam-fact__v .fam-g--cells > i[data-on]:nth-child(4n+3){background:color-mix(in oklab,var(--lv) 58%,var(--fh-color-canvas))}
+.fam-fact__v .fam-g--cells > i[data-on]:nth-child(4n){background:color-mix(in oklab,var(--lv) 40%,var(--fh-color-canvas))}
+.fam-fact__v .fam-g--steps > i[data-on]:nth-child(2){background:color-mix(in oklab,var(--lv) 70%,var(--fh-color-canvas))}
+.fam-fact__v .fam-g--steps > i[data-on]:nth-child(3){background:color-mix(in oklab,var(--lv) 45%,var(--fh-color-canvas))}
+/* 3. Hero callouts: a number, a plain name, one value. */
+.fam-pt__text b{margin-block-end:4px}
+.fam-pt__line{font-size:12px}
