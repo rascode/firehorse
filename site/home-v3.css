@@ -16,7 +16,7 @@ body:has(.hv3) .fh-main { padding: 0; margin: 0; }
 }
 .hv3 .sx-x { inline-size: min(100vw, 1440px); max-width: none; margin-inline: 0; align-self: center; }
 .hv3 .ag-card { width: calc(100vw / 6); }
-.hv3 .ag-card:focus-visible, .hv3 .ly-card:focus-visible { outline: 2px solid var(--fh-color-text-strong); outline-offset: -4px; }
+
 
 .sx{--fh-font-mono:"Geist Mono",ui-monospace,monospace;inline-size:100vw;margin-inline:calc(50% - 50vw);background:var(--fh-color-canvas);color:var(--fh-color-text);font-family:var(--fh-font-sans);display:flex;flex-direction:column;position:relative;overflow:hidden}
 .sx *{box-sizing:border-box}
@@ -93,7 +93,7 @@ body:has(.hv3) .fh-main { padding: 0; margin: 0; }
 .hm-side{display:flex;flex-direction:column;align-items:flex-start;gap:20px}
 
 /* Six levels: the exploded view (the Button page's rendering) and six tall numbered cards */
-.ly-sec{padding-block:120px 104px;gap:56px}
+
 .sx-x{position:relative;height:1140px;margin-inline:-56px;border-block:1px dashed var(--fh-color-etch-soft);overflow:hidden}
 .sx-x-tag{position:absolute;top:26px;left:56px;display:flex;gap:16px;align-items:center}
 .sx-x-num{position:absolute;font-family:var(--fh-font-mono);font-size:22px;letter-spacing:.06em;color:var(--fh-color-text-ghost)}
@@ -123,112 +123,112 @@ body:has(.hv3) .fh-main { padding: 0; margin: 0; }
 .sx-xsel b i{width:7px;height:7px;border-radius:50%;background:color-mix(in oklab,var(--sx-tone) 70%,transparent)}
 .sx-xsel span{position:relative;width:50px;height:0;border-top:1.5px solid color-mix(in oklab,var(--sx-tone) 60%,transparent)}
 .sx-xsel span::after{content:"";position:absolute;right:-4px;top:-5px;width:8px;height:8px;border-radius:50%;background:color-mix(in oklab,var(--sx-tone) 70%,transparent)}
-.lyt{display:flex;flex-direction:column;gap:5px;width:300px}
-.lyt span{display:flex;align-items:center;height:22px;padding:0 8px;border:1px dashed var(--fh-color-etch);border-radius:4px;font-family:var(--fh-font-mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--fh-color-text-muted)}
-.lyt span:first-child{height:38px}
-.ly{display:flex;align-items:flex-end;margin-inline:-56px;border-bottom:1px dashed var(--fh-color-etch)}
-.ly-card{--_t:var(--fh-tone-sky);position:relative;flex:1 1 0;min-width:0;display:flex;flex-direction:column;border-top:1px dashed var(--fh-color-etch);border-left:1px dashed var(--fh-color-etch);background:var(--fh-color-surface);color:inherit;text-decoration:none;overflow:hidden}
-.ly-card:first-child{border-left:0}
-.ly-head{display:flex;align-items:center;gap:10px;padding:18px 20px}
-.ly-head .ly-num{font-family:var(--fh-font-mono);font-size:22px;font-weight:600;letter-spacing:-.02em;line-height:1;color:var(--fh-color-text-ghost)}
-.ly-head .sx-mono{font-size:10px}
-.ly-head .fh-icon{margin-left:auto;width:14px;height:14px;color:var(--fh-color-text-subtle)}
-.ly-viz{position:relative;height:220px;flex:none;border-block:1px dashed var(--fh-color-etch-soft);background-image:radial-gradient(color-mix(in oklab,var(--fh-color-text) 5%,transparent) 1px,transparent 1.4px);background-size:14px 14px;background-color:var(--fh-color-canvas);overflow:hidden}
-.ly-guide{position:absolute;left:50%;top:20px;bottom:20px;border-left:1px dashed var(--fh-color-etch-soft)}
-.ly-plate{position:absolute;left:50%;width:130px;height:56px;margin-left:-65px;transform:rotateX(58deg) rotateZ(-34deg);border:1px dashed var(--fh-color-etch);border-radius:7px;background:color-mix(in oklab,var(--fh-color-surface) 35%,transparent)}
-.ly-plate--on{border:1.5px solid color-mix(in oklab,var(--fh-color-text) 55%,transparent);background:color-mix(in oklab,var(--fh-color-text) 8%,var(--fh-color-surface))}
-.ly-card--on .ly-plate--on{border-color:color-mix(in oklab,var(--_t) 55%,transparent);background:color-mix(in oklab,var(--_t) 12%,var(--fh-color-surface));outline:1px dashed color-mix(in oklab,var(--_t) 40%,transparent);outline-offset:6px}
-.ly-name{margin-top:auto;align-self:flex-start;padding:0 0 26px 18px;writing-mode:vertical-rl;transform:rotate(180deg);font-size:92px;line-height:.82;font-weight:700;letter-spacing:-.06em;color:var(--fh-color-text-strong);white-space:nowrap}
 
-.ly-card--on .ly-num{color:var(--_t)}
-.ly-card--on .ly-name{color:color-mix(in oklab,var(--_t) 75%,var(--fh-color-text-strong))}
-.ly-rail{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;padding-top:30px}
-.ly-rail::before{content:"";position:absolute;left:calc((100% - 80px) / 12);right:calc((100% - 80px) / 12);top:37px;border-top:1px dashed var(--fh-color-etch)}
-.ly-rail span{position:relative;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
-.ly-rail span::before{content:"";width:13px;height:13px;border-radius:50%;border:1.5px solid var(--fh-color-text-subtle);background:var(--fh-color-canvas)}
-.ly-rail span:first-child{color:var(--fh-color-text-strong)}
-.ly-rail span:first-child::before{border-color:color-mix(in oklab,var(--fh-tone-sky) 60%,transparent);background:color-mix(in oklab,var(--fh-tone-sky) 70%,transparent);box-shadow:0 0 0 5px color-mix(in oklab,var(--fh-tone-sky) 16%,transparent)}
-.ly-cascade{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:22px 26px;border:1px dashed var(--fh-color-etch);border-radius:16px;background:var(--fh-color-canvas)}
-.ly-cascade b{font-size:22px;font-weight:700;letter-spacing:-.03em;color:var(--fh-color-text-strong)}
-.ly-cascade p{margin:4px 0 0;font-size:14.5px;color:var(--fh-color-text-muted)}
-.ly-cascade code{font-family:var(--fh-font-mono);font-size:13px;color:var(--fh-color-text-strong)}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 /* Colour: each level carries its own Firehorse tone, in the exploded view, the cards and the rail */
 .sx-xp{border-color:color-mix(in oklab,var(--sx-tone) 45%,transparent);background:color-mix(in oklab,var(--sx-tone) 7%,color-mix(in oklab,var(--fh-color-surface) 35%,transparent))}
 .sx-xp .sx-xp-n{color:var(--sx-tone);font-weight:600}
 .sx-xp .sx-tok{border-color:color-mix(in oklab,var(--sx-tone) 35%,transparent)}
-.sx-xp .lyt span{border-color:color-mix(in oklab,var(--sx-tone) 45%,transparent);color:color-mix(in oklab,var(--sx-tone) 70%,var(--fh-color-text-muted))}
+
 .sx-xl{border-top-color:color-mix(in oklab,var(--sx-tone) 45%,transparent)}
 .sx-xl::before{background:var(--sx-tone)}
 .sx-xc{border-color:color-mix(in oklab,var(--sx-tone) 35%,transparent)}
 .sx-xc .sx-xc-n{color:var(--sx-tone)}
 .sx-xc h4 .sx-mono{color:color-mix(in oklab,var(--sx-tone) 75%,var(--fh-color-text-subtle))}
-.ly-card,.ly-card--on{background:var(--fh-color-surface)}
-.ly-head{background:color-mix(in oklab,var(--_t) 10%,var(--fh-color-surface))}
-.ly-card::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--_t)}
-.ly-head .ly-num,.ly-card .ly-num{color:var(--_t)}
-.ly-head .sx-mono{color:color-mix(in oklab,var(--_t) 70%,var(--fh-color-text-subtle))}
-.ly-head .fh-icon{color:var(--_t)}
-.ly-name,.ly-card--on .ly-name{color:var(--_t)}
-.ly-plate--on,.ly-card--on .ly-plate--on{border-color:color-mix(in oklab,var(--_t) 60%,transparent);background:color-mix(in oklab,var(--_t) 16%,var(--fh-color-surface));outline:1px dashed color-mix(in oklab,var(--_t) 40%,transparent);outline-offset:6px}
-.ly-plate{border-color:color-mix(in oklab,var(--_t) 25%,var(--fh-color-etch))}
-.ly-guide{border-left-color:color-mix(in oklab,var(--_t) 30%,transparent)}
-.ly-rail span{color:color-mix(in oklab,var(--_t) 75%,var(--fh-color-text-subtle))}
-.ly-rail span::before,.ly-rail span:first-child::before{border-color:var(--_t);background:color-mix(in oklab,var(--_t) 70%,transparent);box-shadow:0 0 0 5px color-mix(in oklab,var(--_t) 14%,transparent)}
+
+
+
+
+
+
+
+
+
+
+
+
 
 /* No background colour: exploded layers are etched grey edges on the blueprint, only their contents carry the tone; the six cards sit on the page colour */
 .sx-xp,.sx-xp--sel{background:transparent;border:1px dashed var(--fh-color-etch);outline:0}
 .sx-xp--sel{border:1.5px solid var(--fh-color-text-muted);outline:1px dashed var(--fh-color-etch);outline-offset:12px}
 .sx-xp .sx-xp-n{color:var(--sx-tone)}
 .sx-xp .sx-tok,.sx-xp--sel .sx-tok{background:transparent;border-color:color-mix(in oklab,var(--sx-tone) 45%,transparent);color:color-mix(in oklab,var(--sx-tone) 80%,var(--fh-color-text-strong))}
-.sx-xp .lyt span{background:transparent}
+
 .sx-xc,.sx-xc--on{background:var(--fh-color-canvas)}
-.ly-card,.ly-card--on,.ly-head{background:var(--fh-color-canvas)}
-.ly-plate,.ly-plate--on,.ly-card--on .ly-plate--on{background:transparent}
-.ly-plate{border-color:var(--fh-color-etch)}
+
+
+
 
 /* The arrow above the last letter of each vertical name: flush left, the strong text colour, the level's tone on hover */
-.ly-title{margin-top:auto;align-self:flex-start;display:flex;flex-direction:column;align-items:flex-start;gap:14px;padding:0 0 26px 18px}
-.ly-title .ly-name{margin-top:0;padding:0}
-.ly-go{width:calc(92px * .82);height:calc(92px * .82);color:var(--fh-color-text-strong);transition:color var(--fh-duration-base,220ms) var(--fh-ease-out,ease)}
-.ly-card:hover .ly-go,.ly-card:focus-visible .ly-go{color:var(--_t)}
+
+
+
+
 
 /* Hero: the headline sits on the etched line; the top bar carries the scheme toggle */
 .hc-right{display:flex;align-items:center;gap:12px}
 /* Six cards: the arrow springs out on hover; the block shows the level's own thing in white */
-.ly-go{transition:color var(--fh-duration-base,220ms) var(--fh-ease-out,ease),transform var(--fh-duration-enter,600ms) var(--fh-ease-spring,cubic-bezier(.34,1.56,.64,1))}
-.ly-card:hover .ly-go,.ly-card:focus-visible .ly-go{transform:translate(10px,-10px)}
-.ly-plate{transition:opacity var(--fh-duration-slow,420ms) var(--fh-ease-out,ease)}
-.ly-card:hover .ly-plate{opacity:.12}
-.ly-rev{position:absolute;inset:22px 18px 22px;display:flex;flex-direction:column;justify-content:center;gap:10px;color:var(--fh-color-text-strong);opacity:0;transform:translateY(10px);transition:opacity var(--fh-duration-slow,420ms) var(--fh-ease-out,ease),transform var(--fh-duration-enter,600ms) var(--fh-ease-spring,ease)}
-.ly-card:hover .ly-rev,.ly-card:focus-visible .ly-rev{opacity:1;transform:none}
+
+
+
+
+
+
 @media (prefers-reduced-motion: reduce){.ly-go,.ly-rev,.ly-plate{transition:none}.ly-card:hover .ly-go{transform:none}}
-.rv-row{display:flex;align-items:center;gap:10px;padding-bottom:7px;border-bottom:1px dashed color-mix(in oklab,var(--fh-color-text-strong) 35%,transparent);font-family:var(--fh-font-mono);font-size:11px}
-.rv-row i{flex:none;display:inline-grid;place-items:center;width:20px;height:20px;font-style:normal}
-.rv-sw{border-radius:4px;background:var(--fh-color-text-strong)}
-.rv-steps{display:inline-flex!important;align-items:flex-end;gap:2px}
-.rv-steps b{display:block;width:3px;background:var(--fh-color-text-strong)}
-.rv-steps b:nth-child(1){height:5px}.rv-steps b:nth-child(2){height:9px}.rv-steps b:nth-child(3){height:13px}.rv-steps b:nth-child(4){height:18px}
-.rv-corner{border-top:2px solid var(--fh-color-text-strong);border-left:2px solid var(--fh-color-text-strong);border-top-left-radius:8px}
-.rv-aa{font-family:var(--fh-font-sans);font-weight:700;font-size:14px}
-.rv-btn{display:inline-flex;align-items:center;height:40px;padding:0 20px;border:1.5px solid var(--fh-color-text-strong);border-radius:8px;font-family:var(--fh-font-mono);font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
-.rv-inline{display:flex;align-items:center;gap:10px}
-.rv-cube{display:grid;place-items:center;width:30px;height:30px;border:1.5px solid var(--fh-color-text-strong);border-radius:6px;font-family:var(--fh-font-mono);font-size:12px;font-weight:700}
-.rv-badge{padding:3px 8px;border:1.5px solid var(--fh-color-text-strong);border-radius:999px;font-family:var(--fh-font-mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase}
-.rv-dot{width:12px;height:12px;border-radius:50%;background:var(--fh-color-text-strong)}
-.rv-cap{font-family:var(--fh-font-mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--fh-color-text-strong);opacity:.8}
-.rv-label{font-size:13px;font-weight:600}
-.rv-input{display:flex;align-items:center;height:38px;padding:0 12px;border:1.5px solid var(--fh-color-text-strong);border-radius:8px;font-family:var(--fh-font-mono);font-size:11px;opacity:.9}
-.rv-menu{display:flex;align-items:center;gap:10px;height:30px;padding:0 10px;border:1.5px solid var(--fh-color-text-strong);border-radius:7px}
-.rv-menu i{width:14px;height:14px;border-radius:4px;background:var(--fh-color-text-strong)}
-.rv-menu b{display:block;width:52%;height:3px;border-radius:2px;background:var(--fh-color-text-strong)}
-.rv-menu em{margin-left:auto;width:6px;height:6px;border-top:1.5px solid var(--fh-color-text-strong);border-right:1.5px solid var(--fh-color-text-strong);transform:rotate(45deg)}
-.rv-bar{display:block;height:8px;border-radius:2px;background:var(--fh-color-text-strong)}
-.rv-cols{display:flex;gap:8px;height:70px}
-.rv-cols b{flex:1;border:1.5px solid var(--fh-color-text-strong);border-radius:6px}
-.rv-page{display:flex;flex-direction:column;gap:6px;padding:10px;border:1.5px solid var(--fh-color-text-strong);border-radius:8px}
-.rv-page > b{display:block;border:1.5px solid var(--fh-color-text-strong);border-radius:4px}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /* Above the fold: a shorter hero, then the six levels hanging from its edge */
 .hc{height:600px}
@@ -237,12 +237,12 @@ body:has(.hv3) .fh-main { padding: 0; margin: 0; }
 .hc-foot{position:absolute;left:56px;right:56px;bottom:24px;display:flex;align-items:flex-end;justify-content:space-between}
 .hc-foot > div{display:flex;align-items:center;gap:16px}
 .hc-foot h2{margin:0;font-size:28px;font-weight:700;letter-spacing:-.04em;color:var(--fh-color-text-strong)}
-.lyx{position:relative}
-.lyx .ly{margin-inline:0;align-items:flex-start;border-bottom:0}
-.lyx .ly-card:first-child{border-left:0}
-.lyx .ly-card{border-top:0;border-bottom:1px dashed var(--fh-color-etch)}
-.lyx .ly-viz{height:200px}
-.lyx .ly-rail{padding:30px 56px 40px;border-bottom:1px dashed var(--fh-color-etch-soft)}
+
+
+
+
+
+
 .ag-head{position:static;display:flex;align-items:center;justify-content:space-between;padding:30px 56px 24px}
 .ag-view{border-top:1px dashed var(--fh-color-etch)}
 
@@ -266,22 +266,22 @@ body:has(.hv3) .fh-main { padding: 0; margin: 0; }
 .hc-lock,.hc-row{max-width:100%;overflow:visible}
 
 /* Each level: the vertical name with a short white description beside it, clamped to 60% of the card */
-.ly-low{margin-top:auto;display:flex;align-items:flex-end;gap:14px;padding:0 18px 26px}
-.ly-low .ly-title{margin:0;padding:0;flex:none}
-.ly-name{font-size:80px}
-.ly-go{width:calc(80px * .82);height:calc(80px * .82)}
-.ly-desc{flex:1;max-width:60%;margin:0 0 4px auto;font-size:13.5px;line-height:1.45;color:var(--fh-color-text-strong)}
+
+
+
+
+
 
 /* Descriptions sit outside each card, under its bottom border; the dividers run through */
-.lyx .ly-col{flex:1 1 0;min-width:0;display:flex;flex-direction:column;border-left:1px dashed var(--fh-color-etch)}
-.lyx .ly-col:first-child{border-left:0}
-.lyx .ly-col .ly-card{flex:none;width:100%;border-left:0}
-.lyx .ly-col .ly-title{margin-top:auto;padding:0 0 26px 18px}
-.lyx .ly-col .ly-desc{max-width:60%;margin:0;padding:18px 0 28px 18px;box-sizing:content-box;font-size:13.5px;line-height:1.45;color:var(--fh-color-text-strong)}
 
-.lyx .ly-col .ly-desc{max-width:none;width:100%;box-sizing:border-box;padding:18px 40% 24px 18px;font-size:15.5px;line-height:1.45;font-weight:500;border-bottom:1px dashed var(--fh-color-etch)}
 
-.lyx .ly-col .ly-desc{flex:none;height:196px;overflow:hidden}
+
+
+
+
+
+
+
 
 /* Footer: the large wordmark and one etched link grid */
 .ft{position:relative;margin-top:auto;border-top:1px dashed var(--fh-color-etch);overflow:hidden}
@@ -377,3 +377,123 @@ body:has(.hv3) .fh-main { padding: 0; margin: 0; }
 .sx-base{display:flex;justify-content:space-between;padding:18px 56px 26px;border-top:1px dashed var(--fh-color-etch-soft)}
 /* Dot matrix, as on the level pages (wave 5) */
 .hv3 .sx-bp{background-color:var(--fh-color-canvas);background-image:radial-gradient(color-mix(in oklab,var(--fh-color-text) 5%,transparent) 1px,transparent 1.4px);background-size:14px 14px;background-position:0 0}
+/* Level cards, as on the Site2-Home board (wave 5) */
+/* Six levels: the exploded view (the Button page's rendering) and six tall numbered cards */
+.ly-sec{padding-block:120px 104px;gap:56px}
+.lyt{display:flex;flex-direction:column;gap:5px;width:300px}
+.lyt span{display:flex;align-items:center;height:22px;padding:0 8px;border:1px dashed var(--fh-color-etch);border-radius:4px;font-family:var(--fh-font-mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--fh-color-text-muted)}
+.lyt span:first-child{height:38px}
+.ly{display:flex;align-items:flex-end;margin-inline:-56px;border-bottom:1px dashed var(--fh-color-etch)}
+.ly-card{--_t:var(--fh-tone-sky);position:relative;flex:1 1 0;min-width:0;display:flex;flex-direction:column;border-top:1px dashed var(--fh-color-etch);border-left:1px dashed var(--fh-color-etch);background:var(--fh-color-surface);color:inherit;text-decoration:none;overflow:hidden}
+.ly-card:first-child{border-left:0}
+.ly-head{display:flex;align-items:center;gap:10px;padding:18px 20px}
+.ly-head .ly-num{font-family:var(--fh-font-mono);font-size:22px;font-weight:600;letter-spacing:-.02em;line-height:1;color:var(--fh-color-text-ghost)}
+.ly-head .sx-mono{font-size:10px}
+.ly-head .fh-icon{margin-left:auto;width:14px;height:14px;color:var(--fh-color-text-subtle)}
+.ly-viz{position:relative;height:220px;flex:none;border-block:1px dashed var(--fh-color-etch-soft);background-image:radial-gradient(color-mix(in oklab,var(--fh-color-text) 5%,transparent) 1px,transparent 1.4px);background-size:14px 14px;background-color:var(--fh-color-canvas);overflow:hidden}
+.ly-guide{position:absolute;left:50%;top:20px;bottom:20px;border-left:1px dashed var(--fh-color-etch-soft)}
+.ly-plate{position:absolute;left:50%;width:130px;height:56px;margin-left:-65px;transform:rotateX(58deg) rotateZ(-34deg);border:1px dashed var(--fh-color-etch);border-radius:7px;background:color-mix(in oklab,var(--fh-color-surface) 35%,transparent)}
+.ly-plate--on{border:1.5px solid color-mix(in oklab,var(--fh-color-text) 55%,transparent);background:color-mix(in oklab,var(--fh-color-text) 8%,var(--fh-color-surface))}
+.ly-card--on .ly-plate--on{border-color:color-mix(in oklab,var(--_t) 55%,transparent);background:color-mix(in oklab,var(--_t) 12%,var(--fh-color-surface));outline:1px dashed color-mix(in oklab,var(--_t) 40%,transparent);outline-offset:6px}
+.ly-name{margin-top:auto;align-self:flex-start;padding:0 0 26px 18px;writing-mode:vertical-rl;transform:rotate(180deg);font-size:92px;line-height:.82;font-weight:700;letter-spacing:-.06em;color:var(--fh-color-text-strong);white-space:nowrap}
+.ly-card--on .ly-num{color:var(--_t)}
+.ly-card--on .ly-name{color:color-mix(in oklab,var(--_t) 75%,var(--fh-color-text-strong))}
+.ly-rail{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;padding-top:30px}
+.ly-rail::before{content:"";position:absolute;left:calc((100% - 80px) / 12);right:calc((100% - 80px) / 12);top:37px;border-top:1px dashed var(--fh-color-etch)}
+.ly-rail span{position:relative;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
+.ly-rail span::before{content:"";width:13px;height:13px;border-radius:50%;border:1.5px solid var(--fh-color-text-subtle);background:var(--fh-color-canvas)}
+.ly-rail span:first-child{color:var(--fh-color-text-strong)}
+.ly-rail span:first-child::before{border-color:color-mix(in oklab,var(--fh-tone-sky) 60%,transparent);background:color-mix(in oklab,var(--fh-tone-sky) 70%,transparent);box-shadow:0 0 0 5px color-mix(in oklab,var(--fh-tone-sky) 16%,transparent)}
+.ly-cascade{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:22px 26px;border:1px dashed var(--fh-color-etch);border-radius:16px;background:var(--fh-color-canvas)}
+.ly-cascade b{font-size:22px;font-weight:700;letter-spacing:-.03em;color:var(--fh-color-text-strong)}
+.ly-cascade p{margin:4px 0 0;font-size:14.5px;color:var(--fh-color-text-muted)}
+.ly-cascade code{font-family:var(--fh-font-mono);font-size:13px;color:var(--fh-color-text-strong)}
+.sx-xp .lyt span{border-color:color-mix(in oklab,var(--sx-tone) 45%,transparent);color:color-mix(in oklab,var(--sx-tone) 70%,var(--fh-color-text-muted))}
+.ly-card,.ly-card--on{background:var(--fh-color-surface)}
+.ly-head{background:color-mix(in oklab,var(--_t) 10%,var(--fh-color-surface))}
+.ly-card::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--_t)}
+.ly-head .ly-num,.ly-card .ly-num{color:var(--_t)}
+.ly-head .sx-mono{color:color-mix(in oklab,var(--_t) 70%,var(--fh-color-text-subtle))}
+.ly-head .fh-icon{color:var(--_t)}
+.ly-name,.ly-card--on .ly-name{color:var(--_t)}
+.ly-plate--on,.ly-card--on .ly-plate--on{border-color:color-mix(in oklab,var(--_t) 60%,transparent);background:color-mix(in oklab,var(--_t) 16%,var(--fh-color-surface));outline:1px dashed color-mix(in oklab,var(--_t) 40%,transparent);outline-offset:6px}
+.ly-plate{border-color:color-mix(in oklab,var(--_t) 25%,var(--fh-color-etch))}
+.ly-guide{border-left-color:color-mix(in oklab,var(--_t) 30%,transparent)}
+.ly-rail span{color:color-mix(in oklab,var(--_t) 75%,var(--fh-color-text-subtle))}
+.ly-rail span::before,.ly-rail span:first-child::before{border-color:var(--_t);background:color-mix(in oklab,var(--_t) 70%,transparent);box-shadow:0 0 0 5px color-mix(in oklab,var(--_t) 14%,transparent)}
+.sx-xp .lyt span{background:transparent}
+.ly-card,.ly-card--on,.ly-head{background:var(--fh-color-canvas)}
+.ly-plate,.ly-plate--on,.ly-card--on .ly-plate--on{background:transparent}
+.ly-plate{border-color:var(--fh-color-etch)}
+/* The arrow above the last letter of each vertical name: flush left, the strong text colour, the level's tone on hover */
+.ly-title{margin-top:auto;align-self:flex-start;display:flex;flex-direction:column;align-items:flex-start;gap:14px;padding:0 0 26px 18px}
+.ly-title .ly-name{margin-top:0;padding:0}
+.ly-go{width:calc(92px * .82);height:calc(92px * .82);color:var(--fh-color-text-strong);transition:color var(--fh-duration-base,220ms) var(--fh-ease-out,ease)}
+.ly-card:hover .ly-go,.ly-card:focus-visible .ly-go{color:var(--_t)}
+/* Six cards: the arrow springs out on hover; the block shows the level's own thing in white */
+.ly-go{transition:color var(--fh-duration-base,220ms) var(--fh-ease-out,ease),transform var(--fh-duration-enter,600ms) var(--fh-ease-spring,cubic-bezier(.34,1.56,.64,1))}
+.ly-card:hover .ly-go,.ly-card:focus-visible .ly-go{transform:translate(10px,-10px)}
+.ly-plate{transition:opacity var(--fh-duration-slow,420ms) var(--fh-ease-out,ease)}
+.ly-card:hover .ly-plate{opacity:.12}
+.ly-rev{position:absolute;inset:22px 18px 22px;display:flex;flex-direction:column;justify-content:center;gap:10px;color:var(--fh-color-text-strong);opacity:0;transform:translateY(10px);transition:opacity var(--fh-duration-slow,420ms) var(--fh-ease-out,ease),transform var(--fh-duration-enter,600ms) var(--fh-ease-spring,ease)}
+.ly-card:hover .ly-rev,.ly-card:focus-visible .ly-rev{opacity:1;transform:none}
+.rv-row{display:flex;align-items:center;gap:10px;padding-bottom:7px;border-bottom:1px dashed color-mix(in oklab,var(--fh-color-text-strong) 35%,transparent);font-family:var(--fh-font-mono);font-size:11px}
+.rv-row i{flex:none;display:inline-grid;place-items:center;width:20px;height:20px;font-style:normal}
+.rv-sw{border-radius:4px;background:var(--fh-color-text-strong)}
+.rv-steps{display:inline-flex!important;align-items:flex-end;gap:2px}
+.rv-steps b{display:block;width:3px;background:var(--fh-color-text-strong)}
+.rv-steps b:nth-child(1){height:5px}
+.rv-steps b:nth-child(2){height:9px}
+.rv-steps b:nth-child(3){height:13px}
+.rv-steps b:nth-child(4){height:18px}
+.rv-corner{border-top:2px solid var(--fh-color-text-strong);border-left:2px solid var(--fh-color-text-strong);border-top-left-radius:8px}
+.rv-aa{font-family:var(--fh-font-sans);font-weight:700;font-size:14px}
+.rv-btn{display:inline-flex;align-items:center;height:40px;padding:0 20px;border:1.5px solid var(--fh-color-text-strong);border-radius:8px;font-family:var(--fh-font-mono);font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+.rv-inline{display:flex;align-items:center;gap:10px}
+.rv-cube{display:grid;place-items:center;width:30px;height:30px;border:1.5px solid var(--fh-color-text-strong);border-radius:6px;font-family:var(--fh-font-mono);font-size:12px;font-weight:700}
+.rv-badge{padding:3px 8px;border:1.5px solid var(--fh-color-text-strong);border-radius:999px;font-family:var(--fh-font-mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase}
+.rv-dot{width:12px;height:12px;border-radius:50%;background:var(--fh-color-text-strong)}
+.rv-cap{font-family:var(--fh-font-mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--fh-color-text-strong);opacity:.8}
+.rv-label{font-size:13px;font-weight:600}
+.rv-input{display:flex;align-items:center;height:38px;padding:0 12px;border:1.5px solid var(--fh-color-text-strong);border-radius:8px;font-family:var(--fh-font-mono);font-size:11px;opacity:.9}
+.rv-menu{display:flex;align-items:center;gap:10px;height:30px;padding:0 10px;border:1.5px solid var(--fh-color-text-strong);border-radius:7px}
+.rv-menu i{width:14px;height:14px;border-radius:4px;background:var(--fh-color-text-strong)}
+.rv-menu b{display:block;width:52%;height:3px;border-radius:2px;background:var(--fh-color-text-strong)}
+.rv-menu em{margin-left:auto;width:6px;height:6px;border-top:1.5px solid var(--fh-color-text-strong);border-right:1.5px solid var(--fh-color-text-strong);transform:rotate(45deg)}
+.rv-bar{display:block;height:8px;border-radius:2px;background:var(--fh-color-text-strong)}
+.rv-cols{display:flex;gap:8px;height:70px}
+.rv-cols b{flex:1;border:1.5px solid var(--fh-color-text-strong);border-radius:6px}
+.rv-page{display:flex;flex-direction:column;gap:6px;padding:10px;border:1.5px solid var(--fh-color-text-strong);border-radius:8px}
+.rv-page > b{display:block;border:1.5px solid var(--fh-color-text-strong);border-radius:4px}
+.lyx{position:relative}
+.lyx .ly{margin-inline:0;align-items:flex-start;border-bottom:0}
+.lyx .ly-card:first-child{border-left:0}
+.lyx .ly-card{border-top:0;border-bottom:1px dashed var(--fh-color-etch)}
+.lyx .ly-viz{height:200px}
+.lyx .ly-rail{padding:30px 56px 40px;border-bottom:1px dashed var(--fh-color-etch-soft)}
+/* Each level: the vertical name with a short white description beside it, clamped to 60% of the card */
+.ly-low{margin-top:auto;display:flex;align-items:flex-end;gap:14px;padding:0 18px 26px}
+.ly-low .ly-title{margin:0;padding:0;flex:none}
+.ly-name{font-size:80px}
+.ly-go{width:calc(80px * .82);height:calc(80px * .82)}
+.ly-desc{flex:1;max-width:60%;margin:0 0 4px auto;font-size:13.5px;line-height:1.45;color:var(--fh-color-text-strong)}
+/* Descriptions sit outside each card, under its bottom border; the dividers run through */
+.lyx .ly-col{flex:1 1 0;min-width:0;display:flex;flex-direction:column;border-left:1px dashed var(--fh-color-etch)}
+.lyx .ly-col:first-child{border-left:0}
+.lyx .ly-col .ly-card{flex:none;width:100%;border-left:0}
+.lyx .ly-col .ly-title{margin-top:auto;padding:0 0 26px 18px}
+.lyx .ly-col .ly-desc{max-width:60%;margin:0;padding:18px 0 28px 18px;box-sizing:content-box;font-size:13.5px;line-height:1.45;color:var(--fh-color-text-strong)}
+.lyx .ly-col .ly-desc{max-width:none;width:100%;box-sizing:border-box;padding:18px 40% 24px 18px;font-size:15.5px;line-height:1.45;font-weight:500;border-bottom:1px dashed var(--fh-color-etch)}
+.lyx .ly-col .ly-desc{flex:none;height:196px;overflow:hidden}
+/* Six levels, aligned: equal cards, numbered grey descriptions of equal height, rail under each column */
+.lyx .ly{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:auto auto;grid-auto-flow:column;align-items:stretch}
+.lyx .ly-col{display:contents}
+.lyx .ly-col .ly-card,.lyx .ly-col .ly-desc{border-left:1px dashed var(--fh-color-etch)}
+.lyx .ly-col:first-child .ly-card,.lyx .ly-col:first-child .ly-desc{border-left:0}
+.lyx .ly-col .ly-desc{display:flex;align-items:flex-start;gap:12px;height:auto;overflow:visible;padding:20px 16% 26px 18px;font-size:16.5px;line-height:1.45;font-weight:500;color:var(--fh-color-text-muted)}
+.lyx .ly-col .ly-desc b{font-weight:600;color:var(--fh-color-text-strong)}
+.ly-dn{flex:none;font-family:var(--fh-font-mono);font-size:22px;font-weight:600;letter-spacing:-.02em;line-height:1.05;color:var(--_t)}
+.lyx .ly-rail{grid-template-columns:repeat(6,minmax(0,1fr));gap:0;padding:0 0 40px}
+.lyx .ly-rail::before{display:none}
+.lyx .ly-rail span{align-items:flex-start;text-align:left;padding:0 18px;gap:14px}
+.lyx .ly-rail span::before{margin-top:-8.5px;margin-left:4px}
