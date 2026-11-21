@@ -497,3 +497,86 @@ body:has(.hv3) .fh-main { padding: 0; margin: 0; }
 .lyx .ly-rail::before{display:none}
 .lyx .ly-rail span{align-items:flex-start;text-align:left;padding:0 18px;gap:14px}
 .lyx .ly-rail span::before{margin-top:-8.5px;margin-left:4px}
+
+/* ═══ Phones (wave 5b, handoff 1074) ═══ */
+@media (max-width: 760px){
+/* Hero: the wordmark fits, the chapter line is one line */
+.hc{height:auto;display:flex;flex-direction:column;gap:40px;padding-bottom:20px}
+.hc-top{flex-wrap:wrap;gap:12px;padding:20px 20px 0}
+.hc-nav{max-width:100%;overflow-x:auto}
+.hc-art{width:640px;height:405px;right:-220px;bottom:40px}
+.hc-lock{position:relative;left:auto;right:auto;top:auto;padding:24px 20px 0;display:flex;flex-direction:column;align-items:flex-start}
+.hc-right{max-width:100%}
+.hc-right .fh-eyebrow-pill > span:nth-of-type(3),.hc-right .fh-eyebrow-pill > span:nth-of-type(4){display:none}
+.hc-row{flex-direction:column;align-items:flex-start;gap:18px}
+.hc-tag{margin:0;gap:6px}
+.hc-tag-top,.hc-tag-turn{font-size:30px;white-space:normal}
+.hc-etch{display:none}
+.hc-mark{font-size:19vw;letter-spacing:-.07em}
+.hc-below{width:100%;margin-top:20px;justify-content:flex-start}
+.hc-foot{position:relative;left:auto;right:auto;bottom:auto;padding:0 20px}
+.hc-foot > div{flex-wrap:nowrap;gap:10px;min-width:0}
+.hc-foot .hm-chap{font-size:0;gap:0}
+.hc-foot .hm-chap b{font-size:11px}
+.hc-foot h2{font-size:clamp(18px,6.4vw,26px);white-space:nowrap}
+.hc-foot > .sx-mono{display:none}
+/* Level cards: number only, no picture strip, no descriptions, titles cut off */
+.lyx .ly-head{justify-content:center;padding:14px 4px 12px}
+.lyx .ly-head .sx-mono{display:none}
+.lyx .ly-viz,.lyx .ly-col .ly-desc{display:none}
+.lyx .ly{grid-template-rows:auto}
+.lyx .ly-card{height:600px!important}
+.lyx .ly-col .ly-title{padding:0 0 22px 8px}
+/* Rail: the dot, then its label running top to bottom under it */
+.lyx .ly-rail{padding:18px 0 28px}
+.lyx .ly-rail span{writing-mode:vertical-rl;flex-direction:row;align-items:center;justify-self:center;padding:0;gap:12px;font-size:10px;letter-spacing:.16em;white-space:nowrap}
+.lyx .ly-rail span::before{margin:0;flex:none}
+/* Clone it */
+.cq{padding:72px 20px 64px;gap:28px}
+.cq-quote{font-size:13vw;line-height:1}
+.cq-mark{border-width:1.5px}
+.cq-h3{margin:0;font-size:24px}
+.cq-steps{grid-template-columns:minmax(0,1fr)}
+.cq-step{border-left:0;border-top:1px dashed var(--fh-color-etch-soft);padding:18px 20px}
+.cq-step:first-child{border-top:0}
+.cq-acts{flex-wrap:wrap;justify-content:center}
+/* Send to an agent: the heading fits, cards full width and stacked */
+.ag-head{flex-direction:column;align-items:flex-start;gap:10px;padding:28px 20px 20px}
+.ag-head > div{flex-direction:column;align-items:flex-start;gap:10px}
+.ag-head h2{font-size:24px;line-height:1.15}
+.ag-head > .sx-mono{display:none}
+.ag-track{flex-direction:column;width:100%;animation:none}
+.hv3 .ag-card{width:100%;height:auto;min-height:0;padding:18px 20px;border-left:0;border-top:1px dashed var(--fh-color-etch)}
+.ag-card:nth-child(n+9){display:none}
+.ag-card:first-child{border-top:0}
+/* Chapters */
+.hm{padding:64px 20px;gap:32px}
+.hm-head{grid-template-columns:minmax(0,1fr);gap:24px}
+.hm-h2{font-size:15vw}
+/* The system, exploded: no drawing; the six level notes stack */
+.hv3 .sx-x{position:relative;height:auto;inline-size:auto;margin-inline:0;border:0;overflow:visible;display:flex;flex-direction:column-reverse;gap:12px}
+.sx-x > :not(.sx-xc){display:none}
+.sx-xc,.sx-xc--on{position:static;left:auto;width:auto;transform:none}
+.ly-cascade{flex-direction:column;align-items:flex-start;gap:16px;padding:20px}
+/* Explore: one tile per row, edge to edge */
+.ex-tiles{grid-template-columns:minmax(0,1fr);margin-inline:-20px}
+/* Work with Rascode */
+.wr{padding:64px 20px;gap:28px}
+.wr-head{grid-template-columns:minmax(0,1fr);gap:24px}
+.wr-head h2{font-size:38px}
+.wr-cards{grid-template-columns:minmax(0,1fr)}
+.wr-steps{grid-template-columns:minmax(0,1fr)}
+.wr-step{border-left:0;border-top:1px dashed var(--fh-color-etch-soft)}
+.wr-step:first-child{border-top:0}
+/* Footer */
+.ft-head{padding:56px 20px 32px;gap:18px}
+.ft-mark{font-size:21vw}
+.ft-say{font-size:22px}
+.ft-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ft-cell,.ft-cell:first-child{padding:22px 20px 26px;border-left:0;border-top:1px dashed var(--fh-color-etch)}
+.ft-cell:nth-child(-n+2){border-top:0}
+.ft-cell:nth-child(even){border-left:1px dashed var(--fh-color-etch)}
+.ft-contact{grid-column:1 / -1;padding-right:20px;border-left:0!important}
+.ft-base{flex-direction:column;align-items:flex-start;gap:14px;padding:20px}
+.ft-legal{flex-wrap:wrap;gap:16px}
+}
