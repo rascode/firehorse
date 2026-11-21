@@ -121,15 +121,9 @@ ${labs}
 </section>`;
 }
 
-const header = (l) => `<header class="hx-bar">
-<a class="sx-logo" href="${home}" aria-label="Firehorse home"><b><i aria-hidden="true"></i>firehorse</b><span class="sx-ver">V1.1</span></a>
-<nav class="sx-nav" aria-label="Main"><a href="/guidelines/" aria-current="page">Docs</a><a href="/pro/">Pro</a><a href="/stable/">The Stable</a><a href="https://rascode.dev">Rascode</a></nav>
-<div class="hx-end" data-fh-size="sm">
-<div class="fh-segment fh-segment--mode" data-fh="SEG-2.2" role="group" aria-label="Colour scheme"><button type="button" data-lv-scheme="light" aria-pressed="false">Light</button><button type="button" data-lv-scheme="dark" aria-pressed="false">Dark</button></div>
-<a class="fh-button fh-button--pill fh-button--plain" href="https://github.com/rascode/firehorse" rel="noopener">${icon("github")}Download from GitHub</a>
-</div>
-</header>
-<nav class="hx-meter" aria-label="Firehorse levels">${levels.map((x, j) => {
+// The site header (site/parts/header.html) is drawn by the page layout on every page, levels included (wave 6);
+// a level, family, ID or variant page adds only the level ladder under it.
+const header = (l) => `<nav class="hx-meter" aria-label="Firehorse levels">${levels.map((x, j) => {
   const cur = x === l;
   const done = j < levels.indexOf(l);
   return `<a href="${href(x)}"${cur ? ` aria-current="page"` : ""}${done ? ` class="done"` : ""} data-tone="${x.tone}"><span><span class="hx-n">${x.n}</span> <b>${label(x)}</b></span></a>`;

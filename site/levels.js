@@ -1,30 +1,7 @@
-// Firehorse level landings: the Light / Dark Mode toggle (SEG-2.2), the family filter, search and the preview size.
-// The scheme goes through the site's own (hidden) header scheme radios, so the choice is remembered site-wide,
-// as on Home V3. Without this script the page still reads: every family shows, in the visitor's own scheme.
-const html = document.documentElement;
+// Firehorse level landings: the family filter, search and the preview size. The Light / Dark segment lives in the
+// site header now (site.js, wave 6). Without this script the page still reads: every family shows.
 const root = document.querySelector(".lv");
 if (root) {
-  const btns = [...root.querySelectorAll("[data-lv-scheme]")];
-  const name = root.querySelector("[data-lv-scheme-name]");
-  const mq = matchMedia("(prefers-color-scheme: dark)");
-  const current = () => {
-    const v = document.querySelector('input[name="scheme"]:checked')?.value || html.style.colorScheme || "auto";
-    return v === "auto" || v === "" ? (mq.matches ? "dark" : "light") : v;
-  };
-  const sync = () => {
-    const c = current();
-    btns.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lvScheme === c)));
-    if (name) name.textContent = `${c === "dark" ? "Dark" : "Light"} scheme`;
-  };
-  btns.forEach((b) => b.addEventListener("click", () => {
-    const r = document.querySelector(`input[name="scheme"][value="${b.dataset.lvScheme}"]`);
-    if (r) { r.checked = true; r.dispatchEvent(new Event("change", { bubbles: true })); }
-    else html.style.colorScheme = b.dataset.lvScheme;
-    sync();
-  }));
-  mq.addEventListener?.("change", sync);
-  sync();
-
   // Filter and search: a tile shows when it is in the chosen group and its name, ID or slug holds the query.
   const tiles = [...root.querySelectorAll("[data-lv-grid] > [data-lv-group]")];
   const groups = [...root.querySelectorAll("[data-lv-filter] [data-lv-group]")];
@@ -50,7 +27,7 @@ if (root) {
 
   // Preview size (Parts): every stage takes the size picked, XS to XL; none picked keeps each stage's own.
   const sizes = [...root.querySelectorAll("[data-lv-size] [data-lv-size]")];
-  const stages = tiles.map((t) => t.querySelector(".sx-stage"));
+  const stages = tiles.map((t) => t.querySelector(".sx-stage")).filter(Boolean);
   stages.forEach((s) => { s.dataset.lvOwn = s.dataset.fhSize; });
   sizes.forEach((b) => b.addEventListener("click", () => {
     const on = b.getAttribute("aria-pressed") !== "true";

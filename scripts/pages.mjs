@@ -432,7 +432,9 @@ ${JSON.stringify({ "@context": "https://schema.org", "@type": "CollectionPage", 
     .replace("{{MAIN}}", () => p.built ?? p.main)
     .replace("{{AFTER}}", () => p.after)
     .replace("{{SCRIPTS}}", () => scripts)
-    .replace("{{STYLES}}", () => styles);
+    .replace("{{STYLES}}", () => styles)
+    // Site header (wave 6): the section this page is in wears the current nav item; Docs is every page but Pro and The Stable.
+    .replace(/(<a href="([^"]+)") data-site-nav="(\w+)"/g, (_, a, to, k) => (k === (p.path.startsWith("/pro/") ? "pro" : p.path.startsWith("/stable/") ? "stable" : "docs") ? `${a} aria-current="${to === p.path ? "page" : "true"}"` : a));
   if (ctx) {
     for (const [k, v] of Object.entries(ctx.nav)) html = html.replaceAll(k, () => v);
     // mark where we are in the nav lists

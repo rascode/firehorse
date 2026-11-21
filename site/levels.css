@@ -1,6 +1,6 @@
 /* Firehorse level landings (/tokens/, /parts/, /components/, /patterns/, /sections/, /layouts/): the canvas design
    "Firehorse Site V2 Pages" (Site2-Tokens … Site2-Layouts), written by scripts/levels.mjs from site/levels.json.
-   Page-only, like home.css: the site's own header, dock and footer stay off; this page draws its own.
+   Page-only, like home.css: the site's dock stays off; the site header and footer draw as on every page.
    Colour stream: each level wears its home-page card colour. Titles, dots, bars and the active layer use the vivid
    fill (--fh-fill-<tone>); small coloured text keeps --fh-tone-<tone> (4.5:1). No new tokens. */
 body:has(.lv) :is(.site-header, .site-dock, .fh-header, .fh-dock, .site-page-hero, .fh-panel) { display: none; }
@@ -18,12 +18,12 @@ body:has(.lv) .fh-main { padding: 0; margin: 0; }
   --fh-tone-fuchsia: light-dark(var(--fh-fuchsia-700), var(--fh-fuchsia-400));
   --fh-tone-orange: light-dark(var(--fh-orange-700), var(--fh-orange-400));
 }
-.lv[data-lv="sky"] { --lv: var(--fh-fill-sky); --lv-ink: var(--fh-tone-sky); }
-.lv[data-lv="violet"] { --lv: var(--fh-fill-violet); --lv-ink: var(--fh-tone-violet); }
-.lv[data-lv="teal"] { --lv: var(--fh-fill-teal); --lv-ink: var(--fh-tone-teal); }
-.lv[data-lv="amber"] { --lv: var(--fh-fill-amber); --lv-ink: var(--fh-tone-amber); }
-.lv[data-lv="accent"] { --lv: var(--fh-fill-accent); --lv-ink: var(--fh-tone-accent); }
-.lv[data-lv="lime"] { --lv: var(--fh-fill-lime); --lv-ink: var(--fh-tone-lime); }
+.lv[data-lv="sky"], body:has(.lv[data-lv="sky"]) .site-bar { --lv: var(--fh-fill-sky); --lv-ink: var(--fh-tone-sky); }
+.lv[data-lv="violet"], body:has(.lv[data-lv="violet"]) .site-bar { --lv: var(--fh-fill-violet); --lv-ink: var(--fh-tone-violet); }
+.lv[data-lv="teal"], body:has(.lv[data-lv="teal"]) .site-bar { --lv: var(--fh-fill-teal); --lv-ink: var(--fh-tone-teal); }
+.lv[data-lv="amber"], body:has(.lv[data-lv="amber"]) .site-bar { --lv: var(--fh-fill-amber); --lv-ink: var(--fh-tone-amber); }
+.lv[data-lv="accent"], body:has(.lv[data-lv="accent"]) .site-bar { --lv: var(--fh-fill-accent); --lv-ink: var(--fh-tone-accent); }
+.lv[data-lv="lime"], body:has(.lv[data-lv="lime"]) .site-bar { --lv: var(--fh-fill-lime); --lv-ink: var(--fh-tone-lime); }
 .lv .up[data-lv-up="violet"] { --up: var(--fh-fill-violet); }
 .lv .up[data-lv-up="teal"] { --up: var(--fh-fill-teal); }
 .lv .up[data-lv-up="amber"] { --up: var(--fh-fill-amber); }
@@ -43,16 +43,8 @@ body:has(.lv) .fh-main { padding: 0; margin: 0; }
 .sx-cross::after{top:10px;left:0;height:1px;width:22px}
 
 /* ── Header and the level meter ─────────────────────────────────────────────────────────────────────────── */
-.hx-bar{display:flex;align-items:center;justify-content:space-between;gap:24px;min-block-size:76px;padding:12px var(--lv-pad);flex-wrap:wrap}
-.hx-end{display:flex;align-items:center;gap:10px}
-.sx-logo{display:inline-flex;align-items:center;gap:12px;text-decoration:none;color:var(--fh-color-text-strong)}
-.sx-logo b{font-size:26px;font-weight:700;letter-spacing:-.045em;line-height:1;display:inline-flex;align-items:flex-end}
-.sx-logo b i,.sx-mark i{display:inline-block;inline-size:.42em;block-size:.13em;margin:0 .05em .08em 0;background:var(--fh-fill-accent)}
-.sx-ver{padding:3px 9px;border:1px dashed var(--fh-color-etch);border-radius:999px;font-family:var(--fh-font-mono);font-size:10.5px;letter-spacing:.1em;color:var(--fh-color-text-muted)}
-.sx-nav{display:flex;align-items:center;gap:2px;padding:5px 8px;border:1px dashed var(--fh-color-etch);border-radius:999px}
-.sx-nav a{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:999px;font-family:var(--fh-font-mono);font-size:11.5px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;color:var(--fh-color-text-muted)}
-.sx-nav a:hover{color:var(--fh-color-text-strong)}
-.sx-nav a[aria-current]{color:var(--fh-color-text-strong);background:color-mix(in oklab,var(--fh-color-text) 8%,transparent)}
+/* The bar itself is the site header now (site/parts/header.html, styles in site.css "Site header", wave 6). */
+.sx-mark i{display:inline-block;inline-size:.42em;block-size:.13em;margin:0 .05em .08em 0;background:var(--fh-fill-accent)}
 .hx-meter{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;padding:10px var(--lv-pad) 12px;border-bottom:1px dashed var(--fh-color-etch-soft)}
 .hx-meter a{display:flex;flex-direction:column;gap:7px;text-decoration:none;font-family:var(--fh-font-mono);font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--fh-color-text-subtle)}
 .hx-meter a::before{content:"";block-size:3px;border-radius:2px;background:color-mix(in oklab,var(--fh-tone-fill) 30%,transparent)}
@@ -260,7 +252,6 @@ body:has(.lv) .fh-main { padding: 0; margin: 0; }
 }
 @media (max-width: 720px) {
   .sx{--lv-pad:20px}
-  .sx-nav{display:none}
   .sx-grid,.sx-grid--wide,.sx-facts,.up-r,.wr-steps,.sx-foot{grid-template-columns:1fr}
   .sx-search{inline-size:100%}
   .sx-lede{font-size:18px}
@@ -507,7 +498,8 @@ a.sx-tile:hover .sx-go{color:var(--lv-ink);border-color:var(--lv)}
    The only colour outside the component renderings is the level the visitor is in, all the way down the tree:
    every toned piece of page chrome takes the level's colour; other levels read grey. Renderings keep theirs. */
 .lv [data-tone]:not(:is(.sx-stage, .vx-c, .vx-wide, .vc-stage, .vc-size, .fam-stage, .cx-cell, .fh-exploded, .sx-plate, .lv-keep) *):not(.sx-sw, .lv-sw){--fh-tone:var(--lv-ink);--fh-tone-fill:var(--lv)}
-.sx-logo b i,.sx-mark i{background:var(--lv)}
+.sx-mark i{background:var(--lv)}
+body:has(.lv) .site-bar{background:var(--fh-color-canvas)}
 .hx-meter a{color:var(--fh-color-text-subtle)}
 .hx-meter a::before,.hx-meter a.done::before{background:color-mix(in oklab,var(--fh-color-text) 14%,transparent)}
 .hx-meter a.done::before{background:color-mix(in oklab,var(--fh-color-text) 26%,transparent)}

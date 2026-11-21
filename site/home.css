@@ -1,6 +1,6 @@
 /* Home page (/): the approved design from the canvas ("Firehorse Site V2 Pages" · Home).
    Page-only: the site's own header, dock and footer stay off; this page draws its own. */
-body:has(.hv3) :is(.site-header, .site-dock, .fh-header, .fh-dock, .site-page-hero, .fh-panel) { display: none; }
+body:has(.hv3) :is(.site-bar, .site-header, .site-dock, .fh-header, .fh-dock, .site-page-hero, .fh-panel) { display: none; }
 body:has(.hv3) .site-backdrop__art { display: none; }
 body:has(.hv3) .fh-main { padding: 0; margin: 0; }
 /* The site walks the tone names round its root; this page keeps the library's own palette, so each

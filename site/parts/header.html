@@ -1,107 +1,25 @@
-  <!-- ═══════════════ HEADER ═══════════════ -->
-  <header class="site-header fh-frame site-header-oval">
-    <div class="site-header__bar">
-      <a class="site-mark site-mark--tagged site-header__brand" href="/" aria-label="Firehorse home, version 1.1"><span class="site-mark__word"><span class="site-mark__bar">_</span>firehorse</span><span class="fh-eyebrow-pill fh-eyebrow-pill--etched fh-eyebrow-pill--sm site-mark__tag" data-tone="neutral">v1.1</span></a>
 
-      <nav class="site-nav" aria-label="Site">
-        <button class="site-nav__link" type="button" popovertarget="mega-docs"><span class="fh-roll">Docs</span></button>
-        <button class="site-nav__link site-nav-menu" type="button" popovertarget="nav-pro" data-fh-release-for="/pro/"><span class="fh-roll">Pro</span></button>
-        <a class="site-nav__link" data-fh-release-for="/stable/" href="/stable/"><span class="fh-roll">The Stable</span></a>
-        <button class="site-nav__link site-nav-menu" type="button" popovertarget="nav-rascode"><span class="fh-roll">Rascode</span></button>
-      </nav>
-
-      <div class="site-header__actions">
-        <button class="site-theme-btn" type="button" popovertarget="theme-picker" aria-label="Choose a theme" title="Theme"><i class="fh-icon fh-icon--palette" aria-hidden="true"></i></button>
-        <fieldset class="site-scheme-pill" aria-label="Colour scheme"><legend class="fh-sr-only">Colour scheme</legend><span class="site-scheme-pill__track"><label title="Light"><input type="radio" name="scheme" value="light"><i class="fh-icon fh-icon--sun" aria-hidden="true"></i><span class="fh-sr-only">Light</span></label><label title="Dark"><input type="radio" name="scheme" value="dark"><i class="fh-icon fh-icon--moon" aria-hidden="true"></i><span class="fh-sr-only">Dark</span></label><label title="Match system"><input type="radio" name="scheme" value="auto"><i class="fh-icon fh-icon--monitor" aria-hidden="true"></i><span class="fh-sr-only">Match system</span></label></span></fieldset>
-        <a class="fh-button fh-button--plain site-git" href="https://github.com/rascode/firehorse" rel="noopener"><span class="fh-roll">Download from Git</span></a>
-      </div>
-
-      <button class="site-header__toggle" type="button" popovertarget="site-drawer" aria-label="Open menu"></button>
+  <!-- ═══════════════ SITE HEADER ═══════════════
+       One bar on every page but the home page (wave 6, Rascode 2026-11-20): the Site V2 bar from the level pages,
+       with search kept. Styles: site.css "Site header". scripts/pages.mjs marks the current nav item.
+       The scheme radios stay (hidden): site.css reads them for light and dark, site.js remembers the choice,
+       and the Light / Dark segment and the command menu drive them. -->
+  <header class="site-bar" data-fh-type="geist">
+    <a class="sx-logo" href="/" aria-label="Firehorse home, version 1.1"><b><i aria-hidden="true"></i>firehorse</b><span class="sx-ver">V1.1</span></a>
+    <nav class="sx-nav" aria-label="Main">
+      <a href="/guidelines/" data-site-nav="docs">Docs</a>
+      <a href="/pro/" data-site-nav="pro" data-fh-release-for="/pro/">Pro</a>
+      <a href="/stable/" data-site-nav="stable" data-fh-release-for="/stable/">The Stable</a>
+      <a href="https://rascode.dev">Rascode</a>
+    </nav>
+    <div class="site-bar__end" data-fh-size="sm">
+      <button class="fh-button fh-button--pill fh-button--ghost site-bar__search" type="button" data-site-search aria-keyshortcuts="Meta+K Control+K"><i class="fh-icon fh-icon--search" aria-hidden="true"></i><span class="site-bar__label">Search</span><kbd aria-hidden="true">⌘K</kbd></button>
+      <div class="fh-segment fh-segment--mode site-bar__scheme" data-fh="SEG-2.2" role="group" aria-label="Colour scheme"><button type="button" data-site-scheme="light" aria-pressed="false">Light</button><button type="button" data-site-scheme="dark" aria-pressed="false">Dark</button></div>
+      <fieldset class="site-bar__radios" hidden><legend>Colour scheme</legend><input type="radio" name="scheme" value="light" id="scheme-light" aria-label="Light"><input type="radio" name="scheme" value="dark" id="scheme-dark" aria-label="Dark"><input type="radio" name="scheme" value="auto" id="scheme-auto" aria-label="Match system"></fieldset>
+      <a class="fh-button fh-button--pill fh-button--plain site-bar__git" href="https://github.com/rascode/firehorse" rel="noopener" aria-label="Download from GitHub"><i class="fh-icon fh-icon--github" aria-hidden="true"></i><span class="site-bar__label">Download</span></a>
+      <button class="fh-button fh-button--pill fh-button--ghost fh-button--icon site-bar__menu" type="button" popovertarget="site-drawer" aria-label="Open menu"><i class="fh-icon fh-icon--menu" aria-hidden="true"></i></button>
     </div>
   </header>
-
-  <!-- Easter egg: hover the mark to repaint the site from a new root colour (site.js). -->
-  <div id="site-root-pick" popover="manual" class="site-root-pick" aria-label="Pick the root colour">
-    <p class="site-root-pick__title">Paint the herd<small>A new colour every day. Pick your own and the whole site follows.</small></p>
-    <div class="site-root-pick__grid">
-      <button type="button" style="--_c: #ef4444" data-root="#ef4444" aria-label="Red" title="Red"></button>
-      <button type="button" style="--_c: #f43f5e" data-root="#f43f5e" aria-label="Rose" title="Rose"></button>
-      <button type="button" style="--_c: #ff5a1f" data-root="#ff5a1f" aria-label="Firehorse" title="Firehorse"></button>
-      <button type="button" style="--_c: #f97316" data-root="#f97316" aria-label="Orange" title="Orange"></button>
-      <button type="button" style="--_c: #f59e0b" data-root="#f59e0b" aria-label="Amber" title="Amber"></button>
-      <button type="button" style="--_c: #facc15" data-root="#facc15" aria-label="Yellow" title="Yellow"></button>
-      <button type="button" style="--_c: #ffd700" data-root="#ffd700" aria-label="Gold" title="Gold"></button>
-      <button type="button" style="--_c: #ffb347" data-root="#ffb347" aria-label="Tangerine" title="Tangerine"></button>
-      <button type="button" style="--_c: #84cc16" data-root="#84cc16" aria-label="Lime" title="Lime"></button>
-      <button type="button" style="--_c: #7fff00" data-root="#7fff00" aria-label="Chartreuse" title="Chartreuse"></button>
-      <button type="button" style="--_c: #22c55e" data-root="#22c55e" aria-label="Green" title="Green"></button>
-      <button type="button" style="--_c: #10b981" data-root="#10b981" aria-label="Emerald" title="Emerald"></button>
-      <button type="button" style="--_c: #14b8a6" data-root="#14b8a6" aria-label="Teal" title="Teal"></button>
-      <button type="button" style="--_c: #40e0d0" data-root="#40e0d0" aria-label="Turquoise" title="Turquoise"></button>
-      <button type="button" style="--_c: #06b6d4" data-root="#06b6d4" aria-label="Cyan" title="Cyan"></button>
-      <button type="button" style="--_c: #0ea5e9" data-root="#0ea5e9" aria-label="Sky" title="Sky"></button>
-      <button type="button" style="--_c: #00bfff" data-root="#00bfff" aria-label="Deep sky" title="Deep sky"></button>
-      <button type="button" style="--_c: #3b82f6" data-root="#3b82f6" aria-label="Blue" title="Blue"></button>
-      <button type="button" style="--_c: #4169e1" data-root="#4169e1" aria-label="Royal" title="Royal"></button>
-      <button type="button" style="--_c: #6366f1" data-root="#6366f1" aria-label="Indigo" title="Indigo"></button>
-      <button type="button" style="--_c: #8b5cf6" data-root="#8b5cf6" aria-label="Violet" title="Violet"></button>
-      <button type="button" style="--_c: #a855f7" data-root="#a855f7" aria-label="Purple" title="Purple"></button>
-      <button type="button" style="--_c: #b19cd9" data-root="#b19cd9" aria-label="Lavender" title="Lavender"></button>
-      <button type="button" style="--_c: #d946ef" data-root="#d946ef" aria-label="Fuchsia" title="Fuchsia"></button>
-      <button type="button" style="--_c: #ff00ff" data-root="#ff00ff" aria-label="Magenta" title="Magenta"></button>
-      <button type="button" style="--_c: #ec4899" data-root="#ec4899" aria-label="Pink" title="Pink"></button>
-      <button type="button" style="--_c: #ff1493" data-root="#ff1493" aria-label="Deep pink" title="Deep pink"></button>
-      <button type="button" style="--_c: #ff6b9d" data-root="#ff6b9d" aria-label="Bubblegum" title="Bubblegum"></button>
-      <button type="button" style="--_c: #ff7f50" data-root="#ff7f50" aria-label="Coral" title="Coral"></button>
-      <button type="button" style="--_c: #e11d48" data-root="#e11d48" aria-label="Crimson" title="Crimson"></button>
-      <button type="button" style="--_c: #be123c" data-root="#be123c" aria-label="Raspberry" title="Raspberry"></button>
-      <button type="button" style="--_c: #ff2400" data-root="#ff2400" aria-label="Scarlet" title="Scarlet"></button>
-    </div>
-    <div class="site-root-pick__foot">
-      <label class="site-root-pick__any"><input type="color" value="#ff5a1f" aria-label="Any colour"><span>Any colour</span></label>
-      <span class="site-root-pick__today">Today&rsquo;s colour</span>
-      <button type="button" class="fh-button fh-button--plain" data-root-reset title="Back to today&rsquo;s colour">Reset</button>
-    </div>
-  </div>
-
-  <!-- Header dropdowns (native popovers, anchored to their buttons). -->
-  <div id="nav-pro" popover class="fh-menu fh-menu--rich site-nav-panel" data-fh-release-for="/pro/">
-    <p class="fh-menu__label">Firehorse Pro</p>
-    <a class="fh-menu__item" data-fh-release-for="/pro/" href="/pro/" style="--_w: var(--fh-walk-0)"><span class="fh-menu__tile"><i class="fh-icon fh-icon--sparkles" aria-hidden="true"></i></span><span class="fh-roll">Pro overview</span><small>What Pro adds on top of the free core</small></a>
-    <a class="fh-menu__item" data-fh-release-for="pro KEY" href="/pro/keys/" style="--_w: var(--fh-walk-3)"><span class="fh-menu__tile"><i class="fh-icon fh-icon--vault" aria-hidden="true"></i></span><span class="fh-roll">Key fields</span><small>Copy-only secrets, reveal, rotation</small></a>
-    <a class="fh-menu__item" data-fh-release-for="pro TML" href="/pro/project-management/" style="--_w: var(--fh-walk-2)"><span class="fh-menu__tile"><i class="fh-icon fh-icon--kanban" aria-hidden="true"></i></span><span class="fh-roll">Project management</span><small>Milestones, schedules, date pickers</small></a>
-    <a class="fh-menu__item" data-fh-release-for="forms" href="/forms/#c-field-types" style="--_w: var(--fh-walk-5)"><span class="fh-menu__tile"><i class="fh-icon fh-icon--wand-sparkles" aria-hidden="true"></i></span><span class="fh-roll">Sample data</span><small>Generate values from any field type</small></a>
-    <hr>
-    <a class="fh-menu__item" data-fh-release-for="/pro/" href="/pro/#pricing" style="--_w: var(--fh-walk-8)"><span class="fh-menu__tile"><i class="fh-icon fh-icon--badge-percent" aria-hidden="true"></i></span><span class="fh-roll">Pricing &amp; early access</span></a>
-  </div>
-  <div id="nav-rascode" popover class="fh-menu fh-menu--rich site-nav-panel">
-    <p class="fh-menu__label site-nav-panel__brand"><span class="site-rascode-wordmark" role="img" aria-label="Rascode"></span></p>
-    <a class="fh-menu__item" href="#services" style="--_w: var(--fh-walk-0)"><span class="fh-menu__tile site-nav-ico--rascode" aria-hidden="true"></span><span class="fh-roll">Work with us</span><small>Design, AI and data, built on Firehorse</small></a>
-    <a class="fh-menu__item" data-fh-release-for="/playground.html" href="/playground.html" style="--_w: var(--fh-walk-2)"><span class="fh-menu__tile"><i class="fh-icon fh-icon--layout-grid" aria-hidden="true"></i></span><span class="fh-roll">Playground</span><small>Build a page from the library</small></a>
-    <hr>
-    <a class="fh-menu__item" href="/llms.txt" style="--_w: var(--fh-walk-7)"><span class="fh-menu__tile"><i class="fh-icon fh-icon--bot" aria-hidden="true"></i></span><span class="fh-roll">llms.txt</span><small>The site, written for agents</small></a>
-  </div>
-
-  <!-- Mega panel: the docs map (native popover). The grid is generated from site/pages by scripts/pages.mjs. -->
-  <div id="mega-docs" popover class="fh-mega site-docs-mega">
-{{DOCS_MEGA}}
-    <div class="site-docs-mega__foot">
-      <a class="fh-menu__item" data-fh-release-for="/components/" href="/components/" style="--_w: var(--fh-walk-4)"><span class="fh-menu__tile"><i class="fh-icon fh-icon--layers" aria-hidden="true"></i></span><span class="fh-roll">The Firehorse Index</span><small>Every component, by ID</small></a>
-      <a class="fh-menu__item" data-fh-release-for="/playground.html" href="/playground.html" style="--_w: var(--fh-walk-6)"><span class="fh-menu__tile"><i class="fh-icon fh-icon--layout-grid" aria-hidden="true"></i></span><span class="fh-roll">Open the playground</span><small>Build a page from the library</small></a>
-      <section class="site-mega-new" style="--_w: var(--fh-walk-5)">
-        <h3><i class="fh-icon fh-icon--sparkles" aria-hidden="true"></i>New</h3>
-        <ul>
-          <li data-fh-release-for="/media/"><a href="/media/"><span class="fh-roll">Media &amp; slides</span></a></li>
-          <li data-fh-release-for="motion"><a href="#motion"><span class="fh-roll">Motion layer</span></a></li>
-          <li data-fh-release-for="data"><a href="#data"><span class="fh-roll">Datatables</span></a></li>
-          <li data-fh-release-for="forms"><a href="#forms"><span class="fh-roll">Sign-in forms</span></a></li>
-          <li data-fh-release-for="CAT"><a href="#catalog"><span class="fh-roll">Card catalog</span></a></li>
-          <li data-fh-release-for="foundations"><a href="#icons"><span class="fh-roll">Icons</span></a></li>
-          <li data-fh-release-for="theming"><a href="#themes"><span class="fh-roll">Themes</span></a></li>
-        </ul>
-      </section>
-    </div>
-  </div>
 
   <!-- Drawer (narrow header) -->
   <div id="site-drawer" popover class="fh-drawer">
@@ -182,10 +100,6 @@
         <li><a href="https://github.com/rascode/firehorse/archive/refs/heads/main.zip"><span class="fh-roll">Download ZIP</span></a></li>
         <li><a href="/llms.txt"><span class="fh-roll">llms.txt</span></a></li>
       </ul>
-    </div>
-    <div class="fh-drawer__group">
-      <p class="fh-label">Theme</p>
-      <select class="fh-select" data-fh-theme-select aria-label="Theme" style="margin-block-start: var(--fh-space-5)"><option value="">Firehorse</option><option value="mustang">Mustang</option><option value="friesian">Friesian</option><option value="akhal-teke">Akhal-Teke</option><option value="lipizzaner">Lipizzaner</option></select>
     </div>
   </div>
 

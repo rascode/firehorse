@@ -35,6 +35,25 @@
     r.focus({ preventScroll: true });
   }));
 
+  /* —— Site header (wave 6): the Light / Dark segment (SEG-2.2) drives the hidden scheme radios, so the choice
+   * is remembered site-wide; Match system shows the scheme the visitor's device uses. Search opens the command menu. */
+  const segBtns = $$("[data-site-scheme]");
+  if (segBtns.length) {
+    const mq = matchMedia("(prefers-color-scheme: dark)");
+    const shown = () => { const v = $('input[name="scheme"]:checked')?.value || "auto"; return v === "auto" ? (mq.matches ? "dark" : "light") : v; };
+    const sync = () => { const c = shown(); segBtns.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.siteScheme === c))); };
+    segBtns.forEach((b) => b.addEventListener("click", () => {
+      const r = $(`input[name="scheme"][value="${b.dataset.siteScheme}"]`);
+      if (r && !r.checked) { r.checked = true; r.dispatchEvent(new Event("change", { bubbles: true })); }
+      sync();
+    }));
+    $$('input[name="scheme"]').forEach((r) => r.addEventListener("change", sync));
+    mq.addEventListener?.("change", sync);
+    sync();
+  }
+  $$("[data-site-search]").forEach((b) => b.addEventListener("click", () => $(".fh-command[data-hotkey]")?.showModal()));
+  if (/Mac|iPhone|iPad/.test(navigator.platform) === false) $$("[data-site-search] kbd").forEach((k) => (k.textContent = "Ctrl K"));
+
   /* —— Dock call to action: as wide as the header's actions ——
    * The dock's CTA (.site-dock-cta) spans from the left edge of the header's
    * scheme switch to the right edge of its Download button, so the two line up. */
