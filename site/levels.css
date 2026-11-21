@@ -723,3 +723,6 @@ body:has(.lv) .site-bar{background:var(--fh-color-canvas)}
    otherwise just the number, muted, in the same place (no shift when the cube appears). */
 .hx-meter a:not([aria-current]):not(:hover):not(:focus-visible) .hx-cube .fh-cube{background:transparent;color:var(--fh-color-text-muted);border-color:transparent;box-shadow:none}
 .hx-meter .hx-cube .fh-cube{transition:background-color var(--fh-duration-base,220ms) var(--fh-ease-out,ease),color var(--fh-duration-base,220ms) var(--fh-ease-out,ease)}
+/* Ladder, first tab (Rascode, 23:48): its rounded background starts where the header's Docs highlight starts (13px
+   outside the content edge), the number staying where it was; the last tab already ends on Download's edge. */
+@media (min-width: 721px) { .hx-meter a:first-child{margin-inline-start:-13px;padding-inline-start:27px} }
