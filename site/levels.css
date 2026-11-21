@@ -685,3 +685,17 @@ body:has(.lv) .site-bar{background:var(--fh-color-canvas)}
 .fam-use__n{display:grid;place-items:center;inline-size:24px;block-size:24px;border-radius:999px;font-family:var(--fh-font-mono);font-size:12px;font-weight:600;background:color-mix(in oklab,var(--lv) 18%,var(--fh-color-canvas));color:var(--lv-ink)}
 .fam-use__p{margin:0 0 6px;max-inline-size:44em;font-size:14px;line-height:1.5;color:var(--fh-color-text-muted)}
 .fam-use .sx-pre{white-space:pre-wrap;overflow-wrap:anywhere}
+/* 11. Cascade: the second line sits right under the first; "Reads from" chips roomier, each with a dot in a shade
+   of the level colour; the 1, 2, 3 markers step through shades of it. */
+.cx-then{display:block}
+.cx-reads .fh-badge{display:inline-flex;align-items:center;gap:7px;padding:5px 12px}
+.cx-dot{flex:none;inline-size:7px;block-size:7px;border-radius:50%;background:var(--lv)}
+.cx-reads .fh-badge:nth-of-type(5n+2) .cx-dot{background:color-mix(in oklab,var(--lv) 74%,var(--fh-color-text-strong))}
+.cx-reads .fh-badge:nth-of-type(5n+3) .cx-dot{background:color-mix(in oklab,var(--lv) 60%,var(--fh-color-canvas))}
+.cx-reads .fh-badge:nth-of-type(5n+4) .cx-dot{background:color-mix(in oklab,var(--lv) 50%,var(--fh-color-text-strong))}
+.cx-reads .fh-badge:nth-of-type(5n) .cx-dot{background:color-mix(in oklab,var(--lv) 40%,var(--fh-color-canvas))}
+.cx-steps > .cx-step:nth-child(2) [data-lv-cube]{background:color-mix(in oklab,var(--lv) 74%,var(--fh-color-text-strong))}
+.cx-steps > .cx-step:nth-child(3) [data-lv-cube]{background:color-mix(in oklab,var(--lv) 50%,var(--fh-color-text-strong))}
+/* 12. Work with Rascode: the three steps and the three card icons step through the same shades. */
+.lv .wr-steps > .wr-step:nth-child(2) .fh-cube[data-tone],.lv .wr-cards > .wr-card:nth-child(2) .fh-cube[data-tone]{--fh-tone-fill:color-mix(in oklab,var(--lv) 74%,var(--fh-color-text-strong));--fh-tone:color-mix(in oklab,var(--lv-ink) 74%,var(--fh-color-text-strong))}
+.lv .wr-steps > .wr-step:nth-child(3) .fh-cube[data-tone],.lv .wr-cards > .wr-card:nth-child(3) .fh-cube[data-tone]{--fh-tone-fill:color-mix(in oklab,var(--lv) 50%,var(--fh-color-text-strong));--fh-tone:color-mix(in oklab,var(--lv-ink) 50%,var(--fh-color-text-strong))}
