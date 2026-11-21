@@ -208,12 +208,6 @@ body:has(.hv3) .fh-main { padding: 0; margin: 0; }
 .cq-mark{display:inline-flex;align-items:flex-end;vertical-align:baseline;padding:0 .14em .02em;border:2px dashed var(--fh-color-etch);border-radius:.18em;color:var(--fh-color-text-strong);text-decoration:none}
 .cq-mark i{display:inline-block;width:.4em;height:.1em;margin:0 .05em .1em 0;background:var(--fh-root)}
 .cq-cite{margin:22px 0 0;display:inline-flex;align-items:center;gap:10px}
-.cq-steps{width:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px dashed var(--fh-color-etch);border-radius:16px;overflow:hidden;background:var(--fh-color-canvas);text-align:left}
-.cq-step{display:flex;gap:16px;padding:24px 26px;border-left:1px dashed var(--fh-color-etch-soft)}
-.cq-step:first-child{border-left:0}
-.cq-step h4{margin:0;font-size:20px;font-weight:700;letter-spacing:-.025em;color:var(--fh-color-text-strong)}
-.cq-step p{margin:4px 0 0;font-size:14px;line-height:1.5;color:var(--fh-color-text-muted)}
-.cq-h3{margin:0 0 -28px;font-size:30px;font-weight:700;letter-spacing:-.035em;color:var(--fh-color-text-strong)}
 .cq-acts{display:flex;align-items:center;gap:20px}
 
 /* Work with Rascode (as on the Parts landing) */
@@ -413,10 +407,6 @@ body:has(.hv3) .fh-main { padding: 0; margin: 0; }
 .cq{padding:72px 20px 64px;gap:28px}
 .cq-quote{font-size:13vw;line-height:1}
 .cq-mark{border-width:1.5px}
-.cq-h3{margin:0;font-size:24px}
-.cq-steps{grid-template-columns:minmax(0,1fr)}
-.cq-step{border-left:0;border-top:1px dashed var(--fh-color-etch-soft);padding:18px 20px}
-.cq-step:first-child{border-top:0}
 .cq-acts{flex-wrap:wrap;justify-content:center}
 /* Send to an agent: the heading fits, cards full width and stacked */
 .ag-head{flex-direction:column;align-items:flex-start;gap:10px;padding:28px 20px 20px}
@@ -610,10 +600,14 @@ body:has(.hv3) .fh-main { padding: 0; margin: 0; }
 .cq-quote{inline-size:100%;margin-inline:auto}
 @container (max-width: 700px){.cq-mark.cq-cmd{font-size:min(1em,calc(100cqw / 12.8))}}
 /* Under the quote (Rascode, 23:25): one etched segmented pill: the live dot in the theme colour and "MIT licensed",
-   then the all-caps action link "Pull requests welcome →" to the repository's pull requests. */
+   then the all-caps action link "Pull requests welcome" to the repository's pull requests. */
 .cq-live{--fh-tone:var(--fh-root);--fh-tone-fill:var(--fh-root);background:var(--fh-root)}
-.cq-pill .sx-mono{font-size:11px}
-.cq-pr{text-decoration:none}
+/* The rule between the halves sits on the link. The pill's flex gap is the space on the MIT side of that rule, and the
+   link's start padding is the space on its own side. Put the same gap into the MIT segment's end padding and cancel
+   the flex gap, so the two measured paddings are one length. */
+.cq-pill .sx-mono{font-size:11px;padding-inline-end:var(--_gap);margin-inline-end:calc(-1 * var(--_gap))}
+.cq-pr{padding-inline-start:var(--_gap);padding-block-end:0;border-block-end:0;text-decoration:none;color:var(--fh-color-text-strong)}
+.cq-pr:is(:hover,:focus-visible){border-block-end:0;text-decoration:none;color:var(--fh-color-text-strong)}
 /* The action link's own arrow (--fh-icon-arrow-up-right) turned to point right. */
 .cq-pr::after{rotate:45deg}
 .cq-pr:hover::after{translate:.15em 0}
