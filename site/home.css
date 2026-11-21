@@ -648,3 +648,7 @@ body:has(.hv3) .site-footer{position:relative;background-color:var(--fh-color-ca
 /* The wordmark sits on the tagline's last line (Rascode, 23:58): its baseline drops onto "that scales." (38px on desktop,
    where the tagline hangs 38px under the wordmark's foot); its leader line comes down with it. */
 @media (min-width: 761px){ .hc-row > .hc-mark,.hc-row > .hc-etch{translate:0 38px} }
+/* A healthy gap above every section under the level cards (Rascode, 00:08): a third of the screen by default,
+   --fh-chapter-space, set per theme. Drawn as an opaque top band so the fixed horses stay hidden and each chapter
+   bar still sits on its section's top edge. */
+.hv3 > section:not(.hc,.lyx){border-top:var(--fh-chapter-space,33svh) solid var(--fh-color-canvas)!important}

@@ -255,6 +255,7 @@
     --fh-page-margin: clamp(1.25rem, 3.5vw, 3.5rem);
     --fh-page-top: clamp(2.5rem, 6vw, 4rem);
     --fh-section-space: clamp(4.5rem, 2.5rem + 6cqi, 8rem);
+    --fh-chapter-space: 33svh; /* the gap above each chapter of a long page (the site home); set per theme */
     --fh-scaffold-outdent: 1.75rem;
     --fh-scaffold-tick: 3px;
     --fh-header-height: 4.25rem;
