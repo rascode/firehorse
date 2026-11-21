@@ -196,13 +196,8 @@ ${l.work === "full" ? `<div class="wr-cards">${WORK_CARDS.map(([n, ic, tone, h, 
 <div class="wr-steps">${[["01", "lime", "Tell us the job", "Two minutes in the form."], ["02", "sky", "Get a reply", "Within one business day."], ["03", "amber", "Get a fixed scope", "Price and dates before any work starts."]].map(([n, tone, b, s]) => `<div class="wr-step"><span data-fh-size="lg"><b class="fh-cube lv-num" data-tone="${tone}" data-fh="CUB-1.2">${n}</b></span><div><b>${b}</b><small>${s}</small></div></div>`).join("")}<div class="wr-step wr-step--go"><span data-fh-size="md"><a class="fh-button fh-button--etched fh-button--pill" href="https://rascode.dev">Tell us what you're building</a></span></div></div>` : ""}
 </section>`;
 
-const footer = () => `<footer class="sx-foot">
-<div><div class="sx-mark"><i aria-hidden="true"></i>firehorse</div><p class="sx-p">Firehorse isn't just a site. Firehorse is a system.</p></div>
-<nav aria-label="The system"><h2 class="sx-mono">The system</h2><ul>${levels.map((x) => `<li><a href="${href(x)}">${label(x)}</a></li>`).join("")}</ul></nav>
-<nav aria-label="Build"><h2 class="sx-mono">Build</h2><ul><li><a href="/agents/">Agents</a></li><li><a href="/agent/index.md">The Firehorse Index</a></li><li><a href="/theming/">Theming</a></li><li><a href="/developer/">Developer portal</a></li></ul></nav>
-<nav aria-label="Rascode"><h2 class="sx-mono">Rascode</h2><ul><li><a href="/stable/">The Stable</a></li><li><a href="/pro/">Pro</a></li><li><a href="https://rascode.dev">rascode.dev</a></li><li><a href="https://github.com/rascode/firehorse" rel="noopener">GitHub</a></li></ul></nav>
-</footer>
-<div class="sx-base"><span class="sx-mono">Firehorse V1.1 · Rascode and Company</span><span class="sx-mono" data-lv-scheme-name></span></div>`;
+// The site footer (site/parts/footer.html) is drawn by the page layout on every page, levels included.
+const footer = () => "";
 
 function page(l, order) {
   const meta = {

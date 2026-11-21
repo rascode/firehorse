@@ -3,7 +3,7 @@
    Page-only, like home.css: the site's own header, dock and footer stay off; this page draws its own.
    Colour stream: each level wears its home-page card colour. Titles, dots, bars and the active layer use the vivid
    fill (--fh-fill-<tone>); small coloured text keeps --fh-tone-<tone> (4.5:1). No new tokens. */
-body:has(.lv) :is(.site-header, .site-dock, .fh-header, .fh-dock, .site-page-hero, .site-footer, .fh-panel) { display: none; }
+body:has(.lv) :is(.site-header, .site-dock, .fh-header, .fh-dock, .site-page-hero, .fh-panel) { display: none; }
 body:has(.lv) .site-backdrop__art { display: none; }
 body:has(.lv) .fh-main { padding: 0; margin: 0; }
 

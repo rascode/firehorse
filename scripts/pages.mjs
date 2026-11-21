@@ -421,9 +421,8 @@ ${JSON.stringify({ "@context": "https://schema.org", "@type": "CollectionPage", 
     // and the footer runs tall under it.
     // Every other page gets the same footer: tall, with the panel starting at the footer itself.
     .replace("{{PANEL}}", () => `  <div class="fh-panel" aria-hidden="true"></div>\n`)
-    // Match the footer part's class list whatever modifiers it carries (it gained fh-footer--panel;
-    // an exact-string match silently stopped matching and the panel ran the full page height).
-    .replace(/<footer class="fh-footer fh-frame site-footer([^"]*)"/, (_, more) => (m.panel ? `<footer class="fh-footer fh-footer--tall fh-frame site-footer${more}"` : `<footer class="fh-footer fh-footer--tall fh-frame site-footer${more}" data-fh-panel-start`))
+    // The footer part (site/parts/footer.html) is the home page footer; the panel starts at it unless meta.panel.
+    .replace(/<footer class="(ft[^"]*site-footer[^"]*)"/, (_, cls) => (m.panel ? `<footer class="${cls}"` : `<footer class="${cls}" data-fh-panel-start`))
     .replaceAll("{{TITLE}}", m.title)
     .replaceAll("{{DESCRIPTION}}", escHtml(m.description))
     .replaceAll("{{OG_TITLE}}", m.ogTitle ?? m.title)
