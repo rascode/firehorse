@@ -467,15 +467,14 @@ body:has(.hv3) .fh-main { padding: 0; margin: 0; }
 /* Top nav: the same space either side of the links, no etched outline, a light blur behind it. */
 .hc-nav{padding:5px 6px;border:0;background:color-mix(in oklab,var(--fh-color-canvas) 55%,transparent);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .hc-nav .fh-nav--links{margin-inline-start:0}
-/* The Download chip: one heavier word until hovered; hovering opens v1.1, No JS and the size, and turns the arrow down. */
+/* The Download chip: one heavier word until hovered; hovering opens v1.1, No JS and the size. The arrow points down. */
 .hc-dl{font-weight:800}
 .hc-chip > .fh-badge--dot,.hc-chip > .fh-eyebrow-pill__seg:not(:last-child){max-inline-size:0;padding-inline:0;margin-inline:0;border-inline-width:0;opacity:0;overflow:hidden;transition:max-inline-size var(--fh-duration-enter,600ms) var(--fh-ease-out,ease),opacity var(--fh-duration-base,220ms) var(--fh-ease-out,ease),padding var(--fh-duration-enter,600ms) var(--fh-ease-out,ease)}
 .hc-chip:is(:hover,:focus-within,:focus-visible) > .fh-badge--dot{max-inline-size:2em;margin-inline:revert-layer;opacity:1}
 .hc-chip:is(:hover,:focus-within,:focus-visible) > .fh-eyebrow-pill__seg:not(:last-child){max-inline-size:12em;padding-inline:revert-layer;border-inline-width:revert-layer;opacity:1}
 .hc-chip{gap:0}
 .hc-chip:is(:hover,:focus-within,:focus-visible){gap:revert-layer}
-.hc-dl-go{transition:transform var(--fh-duration-enter,600ms) var(--fh-ease-spring,cubic-bezier(.34,1.56,.64,1))}
-.hc-chip:is(:hover,:focus-within,:focus-visible) .hc-dl-go{transform:rotate(90deg)}
+.hc-dl-go{color:var(--fh-root);transform:rotate(90deg)}
 /* Tagline: one case throughout; the last word loops through a few words, each a harmony step off the root colour. */
 .hc-tag-turn{color:var(--fh-color-text-strong)}
 .hc-loop{position:relative;display:inline-grid;vertical-align:bottom;overflow:hidden;padding-block-end:.08em;transition:inline-size var(--fh-duration-base,220ms) var(--fh-ease-out,ease)}
@@ -584,8 +583,8 @@ body:has(.hv3) .fh-main { padding: 0; margin: 0; }
 .lyx .ly-col .ly-go{z-index:1}
 .lyx .ly-name{font-size:clamp(56px,calc((100cqh - 120px) / 5.74),150px)}
 }
-/* Top nav (Rascode, 23:13): Docs wears the active state, the rounded background of the site header's current item. */
-.hc-nav .fh-nav__link[aria-current]{border-radius:999px;color:var(--fh-color-text-strong);background:color-mix(in oklab,var(--fh-color-text) 10%,transparent)}
+/* Top nav (Rascode, 23:13): Docs wears the active state, the same token as the global nav's current item. */
+.hc-nav .fh-nav__link[aria-current]{border-radius:999px;color:var(--fh-color-text-strong);background:var(--site-nav-current)}
 /* Level card arrows (Rascode, 23:15): the system's subtle text grey (--fh-color-text-subtle, as on captions and icons
    across the site); hovering a card still turns its arrow to the level colour. */
 .lyx .ly-go{color:var(--fh-color-text-subtle)}
@@ -686,3 +685,19 @@ body:has(.hv3) .site-footer{position:relative;background-color:var(--fh-color-ca
 .hv3 .sx-bp,.hv3 .ly-viz{background-image:radial-gradient(color-mix(in oklab,var(--fh-color-text) 6%,transparent) 1px,transparent 1.4px)}
 /* Dot matrix (Rascode, 00:30): subtler still, 4%, below the original 5%. */
 .hv3 .sx-bp,.hv3 .ly-viz{background-image:radial-gradient(color-mix(in oklab,var(--fh-color-text) 4%,transparent) 1px,transparent 1.4px)}
+/* Download (the chip's end): white in light and in dark, label and icon in the theme colour, arrow down. */
+.hc-chip.fh-eyebrow-pill--filled-end > .fh-eyebrow-pill__seg:last-child{background-color:#fff;color:var(--fh-root)}
+.hc-chip.fh-eyebrow-pill--filled-end > .fh-eyebrow-pill__seg:last-child :is(strong,.hc-dl,.fh-icon){color:var(--fh-root)}
+/* Mode toggle: one button, as wide as its widest label (the three states share one grid cell).
+   Fill is the global nav's current-item token, not a copy of its mix. */
+.site-mode{display:inline-grid;align-items:center;justify-items:start;box-sizing:border-box;margin:0;padding:0 .9rem;min-block-size:var(--fh-size-control,2.25rem);border:0;border-radius:var(--fh-radius-pill,999px);background:var(--site-nav-current);color:var(--fh-color-text-strong);font-family:var(--fh-type-meta-family,var(--fh-font-sans));font-size:var(--fh-type-meta,.8125rem);font-weight:var(--fh-weight-bold,700);line-height:var(--fh-leading-snug,1.3);letter-spacing:var(--fh-type-meta-tracking,0);cursor:pointer}
+.site-mode__opt{grid-area:1 / 1;visibility:hidden}
+.site-mode[data-mode="dark"] .site-mode__opt[data-mode="dark"],.site-mode[data-mode="light"] .site-mode__opt[data-mode="light"],.site-mode[data-mode="auto"] .site-mode__opt[data-mode="auto"]{visibility:visible}
+.site-mode:focus-visible{outline:var(--fh-focus-width,2px) solid var(--fh-color-focus,var(--fh-color-text-strong));outline-offset:2px}
+/* Download and the mode toggle stay at the top of the window. The hero clips overflow, so a sticky
+   child would leave with the hero; fixed keeps these two in view at the bottom of the page. */
+.hc-right{position:fixed;z-index:40;inset-block-start:30px;inset-inline-end:56px}
+.hc-nav{box-sizing:border-box;max-inline-size:calc(100% - 14rem);overflow-x:auto}
+@media (max-width: 760px){
+.hc-right{inset-block-start:20px;inset-inline-end:20px}
+}

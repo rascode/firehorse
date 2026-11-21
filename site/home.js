@@ -5,22 +5,36 @@
 const html = document.documentElement;
 const root = document.querySelector(".hv3");
 if (root) {
-  // Scheme: Light / Dark, the Mode toggle (SEG-2.2).
-  const btns = [...root.querySelectorAll("[data-hv3-scheme]")];
-  const mq = matchMedia("(prefers-color-scheme: dark)");
-  const current = () => {
-    const v = document.querySelector('input[name="scheme"]:checked')?.value || "auto";
-    return v === "auto" ? (mq.matches ? "dark" : "light") : v;
+  // Scheme: one button cycles dark → light → auto. The label names the choice ("Theme: dark").
+  // Width is fixed in CSS to the widest label, so the button's left edge stays put.
+  const modeBtn = root.querySelector("[data-site-mode]");
+  const modes = ["dark", "light", "auto"];
+  const storedMode = () => { try { return localStorage.getItem("fh-scheme"); } catch { return null; } };
+  const chosenMode = () => {
+    const v = document.querySelector('input[name="scheme"]:checked')?.value || storedMode();
+    return modes.includes(v) ? v : "dark";
   };
-  const sync = () => btns.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.hv3Scheme === current())));
-  btns.forEach((b) => b.addEventListener("click", () => {
-    const r = document.querySelector(`input[name="scheme"][value="${b.dataset.hv3Scheme}"]`);
-    if (r) { r.checked = true; r.dispatchEvent(new Event("change", { bubbles: true })); }
-    else html.style.colorScheme = b.dataset.hv3Scheme;
-    sync();
-  }));
-  mq.addEventListener?.("change", sync);
-  sync();
+  const paintMode = (v) => {
+    if (!modeBtn) return;
+    modeBtn.dataset.mode = v;
+    modeBtn.setAttribute("aria-label", "Theme: " + v);
+  };
+  const applyMode = (v) => {
+    const r = document.querySelector(`input[name="scheme"][value="${v}"]`);
+    if (r) {
+      if (!r.checked) { r.checked = true; r.dispatchEvent(new Event("change", { bubbles: true })); }
+    } else html.style.colorScheme = v === "auto" ? "light dark" : v;
+    try { localStorage.setItem("fh-scheme", v); } catch {}
+    paintMode(v);
+  };
+  if (modeBtn) {
+    modeBtn.addEventListener("click", () => {
+      const cur = modes.includes(modeBtn.dataset.mode) ? modeBtn.dataset.mode : chosenMode();
+      applyMode(modes[(modes.indexOf(cur) + 1) % modes.length]);
+    });
+    document.querySelectorAll('input[name="scheme"]').forEach((r) => r.addEventListener("change", () => paintMode(chosenMode())));
+    paintMode(chosenMode());
+  }
 
   // Theme colour: the underscore opens bars of the root colours; a pick re-tints the page.
   const opts = [...root.querySelectorAll(".hc-opt[data-root]")];

@@ -3581,6 +3581,8 @@ main > .fh-section[id] { scroll-margin-block-start: 0; }
   --site-nav-radius: 3px;
   --site-nav-fill: light-dark(rgb(255 255 255 / 0.72), rgb(0 0 0 / 0.55));
   --site-nav-etch: var(--fh-border-thin) dashed var(--fh-color-accent);
+  /* Current item in the global nav (Docs onward). The home mode toggle reads this token. */
+  --site-nav-current: color-mix(in oklab, var(--fh-color-text) 8%, transparent);
 }
 .site-header-oval { --_pill-fill: var(--site-nav-fill); --_pill-etch: var(--site-nav-etch); }
 .site-header-oval :is(.site-nav, .site-git, .site-header__toggle) { border-radius: var(--site-nav-radius); }
@@ -4804,7 +4806,7 @@ main > .fh-section[id] { scroll-margin-block-start: 0; }
 .site-bar .sx-nav { display: flex; align-items: center; gap: 2px; }
 .site-bar .sx-nav a { display: inline-flex; align-items: center; gap: 6px; padding: 7px 13px; border-radius: 999px; font-family: var(--fh-font-mono); font-size: 11.5px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; text-decoration: none; color: var(--fh-color-text-muted); }
 .site-bar .sx-nav a:hover { color: var(--fh-color-text-strong); }
-.site-bar .sx-nav a[aria-current] { color: var(--fh-color-text-strong); background: color-mix(in oklab, var(--fh-color-text) 8%, transparent); }
+.site-bar .sx-nav a[aria-current] { color: var(--fh-color-text-strong); background: var(--site-nav-current); }
 .site-bar .sx-nav a:focus-visible, .site-bar .sx-logo:focus-visible { outline: 2px solid var(--fh-color-text-strong); outline-offset: 2px; }
 .site-bar__end { display: flex; align-items: center; gap: 10px; }
 .site-bar__search kbd { margin-inline-start: 4px; padding: 1px 6px; border: 1px solid var(--fh-color-etch); border-radius: 6px; font-family: var(--fh-font-mono); font-size: 10px; letter-spacing: .06em; color: var(--fh-color-text-subtle); }
