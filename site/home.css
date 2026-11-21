@@ -684,3 +684,5 @@ body:has(.hv3) .site-footer{position:relative;background-color:var(--fh-color-ca
 @media (min-width: 761px){ .hv3 .wr-go{margin-block-start:52px} } /* the crumb (34px) and the heading's 18px top margin: the button's top on the heading's first line */
 /* Dot matrix (Rascode, 00:23): a touch more subtle again, 7% to 6%, everywhere on the home page. */
 .hv3 .sx-bp,.hv3 .ly-viz{background-image:radial-gradient(color-mix(in oklab,var(--fh-color-text) 6%,transparent) 1px,transparent 1.4px)}
+/* Dot matrix (Rascode, 00:30): subtler still, 4%, below the original 5%. */
+.hv3 .sx-bp,.hv3 .ly-viz{background-image:radial-gradient(color-mix(in oklab,var(--fh-color-text) 4%,transparent) 1px,transparent 1.4px)}
