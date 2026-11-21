@@ -137,7 +137,7 @@ function sitePlaceJoin() {
   const a = siteGlyphRect(siteStop);
   const b = siteBar.getBoundingClientRect();
   if (siteOff(a) || siteOff(b)) {
-    siteJoin.hidden = true;
+    siteJoin.toggleAttribute("hidden", true);
     siteDrawn = false;
     siteDrawing = false;
     return;
@@ -148,11 +148,11 @@ function sitePlaceJoin() {
   const x2 = b.left - host.left;
   const y2 = b.top + b.height / 2 - host.top;
   const len = Math.hypot(x2 - x1, y2 - y1);
-  if (len < 1) { siteJoin.hidden = true; return; }
+  if (len < 1) { siteJoin.toggleAttribute("hidden", true); return; }
   const pad = 2;
   const left = Math.min(x1, x2) - pad;
   const top = Math.min(y1, y2) - pad;
-  siteJoin.hidden = false;
+  siteJoin.toggleAttribute("hidden", false);
   siteJoin.style.left = left + "px";
   siteJoin.style.top = top + "px";
   siteJoin.style.inlineSize = (Math.abs(x2 - x1) + pad * 2) + "px";
@@ -162,7 +162,7 @@ function sitePlaceJoin() {
   siteLine.setAttribute("x2", (x2 - left).toFixed(2));
   siteLine.setAttribute("y2", (y2 - top).toFixed(2));
   if (siteReduce) {
-    siteLine.style.strokeDasharray = "3 3";
+    siteLine.style.strokeDasharray = "none";
     siteLine.style.strokeDashoffset = "0";
     return;
   }
@@ -179,7 +179,7 @@ function sitePlaceJoin() {
     return;
   }
   if (!siteDrawing) {
-    siteLine.style.strokeDasharray = "3 3";
+    siteLine.style.strokeDasharray = "none";
     siteLine.style.strokeDashoffset = "0";
   }
 }
@@ -187,7 +187,7 @@ function sitePlaceJoin() {
 if (siteLine) siteLine.addEventListener("transitionend", (e) => {
   if (e.propertyName !== "stroke-dashoffset" || siteReduce) return;
   siteDrawing = false;
-  siteLine.style.strokeDasharray = "3 3";
+  siteLine.style.strokeDasharray = "none";
   siteLine.style.strokeDashoffset = "0";
 });
 

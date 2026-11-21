@@ -636,7 +636,7 @@ body:has(.hv3) .site-footer{position:relative;background-color:var(--fh-color-ca
 }
 /* Tagline loop, take two (Rascode, 23:58): the word sits on the line's baseline (in flow, the others laid over it),
    the full stop follows the word's own width, and the colours come from the six level cards' library. */
-.hc-loop{display:inline-block;position:relative;vertical-align:baseline;overflow:visible;padding:0;inline-size:auto!important;clip-path:inset(-.2em -.65em -.45em -.15em)}
+.hc-loop{display:inline-block;position:relative;vertical-align:baseline;overflow:visible;padding:0;inline-size:auto!important;clip-path:inset(-.08em -.6em -.22em -.1em)}
 .hc-loop__w{position:absolute;left:0;top:0}
 .hc-loop__w[data-on],.hc-loop:not(:has([data-on])) .hc-loop__w:nth-of-type(2){position:relative}
 .hc-loop__w:nth-of-type(2){color:var(--fh-root)}
@@ -704,14 +704,16 @@ body:has(.hv3) .site-footer{position:relative;background-color:var(--fh-color-ca
 /* Hero title (Rascode, 2026-11-21): the two lines sit on a line-height of 1. The loop's clip keeps the
    sliding word out of sight and still leaves room under the line box for descenders (g, p, y). */
 .hc-tag-top,.hc-tag-turn{line-height:1;overflow:visible}
+/* The lines were held apart by the column gap, not the line height: no gap, so the two lines sit as one block. */
+.hv3 .hc-tag{gap:0}
 /* Etched join: one SVG line from the period to the underscore. The old flex rule stays as a spacer and draws nothing.
-   The stroke is the etch token. Reduced motion shows the dashes at once; otherwise the line draws in once. */
+   The stroke is the etch token. Reduced motion shows the line at once; otherwise the line draws in once. */
 .hc-row{position:relative}
 .hc-row > .hc-etch{border-top-color:transparent}
 .hc-row > .hc-etch::after{content:none}
 .site-join{position:absolute;z-index:0;overflow:visible;pointer-events:none}
-.hc-row > .hc-tag,.hc-row > .hc-mark{position:relative;z-index:1}
-.site-join line{stroke:var(--fh-color-etch);stroke-width:1px;fill:none;vector-effect:non-scaling-stroke;stroke-dasharray:3 3}
+.hc-row > .hc-tag,.hc-row > .hc-mark{z-index:1}
+.site-join line{stroke:var(--fh-color-etch);stroke-width:1px;fill:none;vector-effect:non-scaling-stroke;stroke-dasharray:none}
 @media (prefers-reduced-motion: no-preference){
 .site-join line{transition:stroke-dashoffset var(--fh-duration-reveal,720ms) var(--fh-ease-expo-out,cubic-bezier(.16,1,.3,1))}
 }
