@@ -715,7 +715,7 @@ body:has(.hv3) .site-footer{position:relative;background-color:var(--fh-color-ca
 .hc-row > .hc-etch::after{content:none}
 .site-join{position:absolute;z-index:0;overflow:visible;pointer-events:none}
 .hc-row > .hc-tag,.hc-row > .hc-mark{z-index:1}
-.site-join line{stroke:var(--fh-color-etch);stroke-width:1px;fill:none;vector-effect:non-scaling-stroke;stroke-dasharray:none}
+.site-join line{stroke:var(--fh-color-etch-strong);stroke-width:1px;fill:none;vector-effect:non-scaling-stroke;stroke-dasharray:none}
 @media (prefers-reduced-motion: no-preference){
 .site-join line{transition:stroke-dashoffset var(--fh-duration-reveal,720ms) var(--fh-ease-expo-out,cubic-bezier(.16,1,.3,1))}
 }
