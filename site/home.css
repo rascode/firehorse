@@ -652,3 +652,6 @@ body:has(.hv3) .site-footer{position:relative;background-color:var(--fh-color-ca
    --fh-chapter-space, set per theme. Drawn as an opaque top band so the fixed horses stay hidden and each chapter
    bar still sits on its section's top edge. */
 .hv3 > section:not(.hc,.lyx){border-top:var(--fh-chapter-space,33svh) solid var(--fh-color-canvas)!important}
+/* The gaps between chapters are see-through (Rascode, 00:14): the band takes no colour and the section's own
+   background stops at its padding edge, so the page behind (and the fixed horses) shows in each gap. */
+.hv3 > section:not(.hc,.lyx){border-top-color:transparent!important;background-clip:padding-box}
