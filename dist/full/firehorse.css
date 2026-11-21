@@ -103,6 +103,7 @@
     --fh-gray-0: #fff;
     --fh-ember-400: #ec4412;
     --fh-ember-500: #da3a00;
+    --fh-theme-root: #ff5a1f;
     --fh-ember-700: #b33000;
     --fh-sky-400: #38bdf8;
     --fh-sky-700: #0e7ca8;
@@ -272,6 +273,7 @@
     --fh-page-margin: clamp(1.25rem, 3.5vw, 3.5rem);
     --fh-page-top: clamp(2.5rem, 6vw, 4rem);
     --fh-section-space: clamp(4.5rem, 2.5rem + 6cqi, 8rem);
+    --fh-chapter-space: 33svh;
     --fh-scaffold-outdent: 1.75rem;
     --fh-scaffold-tick: 3px;
     --fh-header-height: 4.25rem;
@@ -28695,7 +28697,7 @@
   }
 
   :root {
-    --fh-root: var(--fh-color-accent);
+    --fh-root: var(--fh-theme-root, var(--fh-color-accent));
   }
 
   :root, [style*="--fh-root:"], [data-fh-root] {

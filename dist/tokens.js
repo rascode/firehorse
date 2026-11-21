@@ -119,6 +119,12 @@ export const tokens = {
     "tier": "primitives",
     "group": "ember"
   },
+  "--fh-theme-root": {
+    "$value": "#ff5a1f",
+    "$type": "dimension",
+    "tier": "primitives",
+    "group": "theme"
+  },
   "--fh-ember-700": {
     "$value": "#b33000",
     "$type": "color",
@@ -1060,6 +1066,12 @@ export const tokens = {
     "$type": "dimension",
     "tier": "primitives",
     "group": "section"
+  },
+  "--fh-chapter-space": {
+    "$value": "33svh",
+    "$type": "dimension",
+    "tier": "primitives",
+    "group": "chapter"
   },
   "--fh-scaffold-outdent": {
     "$value": "1.75rem",

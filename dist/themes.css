@@ -82,6 +82,7 @@
     --fh-color-accent-hover: light-dark(#5e3f00, #e6bd62);
     --fh-color-on-accent: light-dark(#fff, #1a1306);
     --fh-color-bg: var(--fh-color-canvas);
+    --fh-theme-root: var(--fh-color-accent);
   }
 
   @supports not (color: oklch(from red l c h)) {
@@ -285,6 +286,7 @@
     --fh-page-margin: clamp(1.25rem, 3.5vw, 3.5rem);
     --fh-page-top: clamp(2.5rem, 6vw, 4rem);
     --fh-section-space: clamp(4.5rem, 2.5rem + 6cqi, 8rem);
+    --fh-chapter-space: 33svh;
     --fh-scaffold-outdent: 1.75rem;
     --fh-scaffold-tick: 3px;
     --fh-header-height: 4.25rem;
@@ -581,6 +583,7 @@
     --fh-type-h2-tracking: var(--fh-tracking-tight);
     --fh-type-display-weight: var(--fh-weight-heavy);
     --fh-type-h5-weight: var(--fh-weight-bold);
+    --fh-theme-root: #ff5a1f;
   }
 
   @supports not (color: oklch(from red l c h)) {
@@ -677,6 +680,7 @@
     --fh-color-accent-hover: light-dark(#000, #fff);
     --fh-color-on-accent: light-dark(#fafaf9, #161616);
     --fh-color-bg: var(--fh-color-canvas);
+    --fh-theme-root: var(--fh-color-accent);
   }
 
   @supports not (color: oklch(from red l c h)) {
@@ -789,6 +793,7 @@
     --fh-color-accent-hover: light-dark(#531421, #e4d0a0);
     --fh-color-on-accent: light-dark(#fbf8f1, #17130c);
     --fh-color-bg: var(--fh-color-canvas);
+    --fh-theme-root: var(--fh-color-accent);
   }
 
   @supports not (color: oklch(from red l c h)) {
@@ -901,6 +906,7 @@
     --fh-color-accent-hover: light-dark(#1f437a, #93b8f0);
     --fh-color-on-accent: light-dark(#fff, #0d1626);
     --fh-color-bg: var(--fh-color-canvas);
+    --fh-theme-root: var(--fh-color-accent);
   }
 
   @supports not (color: oklch(from red l c h)) {

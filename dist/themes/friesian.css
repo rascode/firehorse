@@ -66,6 +66,7 @@
     --fh-color-accent-hover: light-dark(#000, #fff);
     --fh-color-on-accent: light-dark(#fafaf9, #161616);
     --fh-color-bg: var(--fh-color-canvas);
+    --fh-theme-root: var(--fh-color-accent);
   }
 
   @supports not (color: oklch(from red l c h)) {
