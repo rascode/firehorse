@@ -635,3 +635,16 @@ body:has(.hv3) .fh-main { padding: 0; margin: 0; }
 .hv3 > :not(.hc){position:relative;background-color:var(--fh-color-canvas)}
 body:has(.hv3) .site-footer{position:relative;background-color:var(--fh-color-canvas)}
 }
+/* Tagline loop, take two (Rascode, 23:58): the word sits on the line's baseline (in flow, the others laid over it),
+   the full stop follows the word's own width, and the colours come from the six level cards' library. */
+.hc-loop{display:inline-block;position:relative;vertical-align:baseline;overflow:visible;padding:0;inline-size:auto!important;clip-path:inset(-.08em -.6em -.22em -.1em)}
+.hc-loop__w{position:absolute;left:0;top:0}
+.hc-loop__w[data-on],.hc-loop:not(:has([data-on])) .hc-loop__w:nth-of-type(2){position:relative}
+.hc-loop__w:nth-of-type(2){color:var(--fh-root)}
+.hc-loop__w:nth-of-type(3){color:var(--fh-tone-sky)}
+.hc-loop__w:nth-of-type(4){color:var(--fh-tone-violet)}
+.hc-loop__w:nth-of-type(5){color:var(--fh-tone-teal)}
+.hc-loop__w:nth-of-type(6){color:var(--fh-tone-amber)}
+/* The wordmark sits on the tagline's last line (Rascode, 23:58): its baseline drops onto "that scales." (38px on desktop,
+   where the tagline hangs 38px under the wordmark's foot); its leader line comes down with it. */
+@media (min-width: 761px){ .hc-row > .hc-mark,.hc-row > .hc-etch{translate:0 38px} }

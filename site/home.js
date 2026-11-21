@@ -44,7 +44,7 @@ const loop = document.querySelector("[data-hc-loop]");
 if (loop && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
   const words = [...loop.querySelectorAll(".hc-loop__w")];
   let i = 0;
-  const fit = (w) => { loop.style.inlineSize = `${w.getBoundingClientRect().width}px`; };
+  const fit = () => {}; // the word in flow sizes the loop (home.css), so the full stop follows it
   words[0].setAttribute("data-on", "");
   (document.fonts?.ready ?? Promise.resolve()).then(() => fit(words[0]));
   setInterval(() => {
