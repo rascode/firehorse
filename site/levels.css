@@ -731,3 +731,8 @@ body:has(.lv) .site-bar{background:var(--fh-color-canvas)}
 .hx-meter{border-top:1px dashed var(--fh-color-etch-soft);padding-block:0;align-items:stretch;row-gap:0}
 .hx-meter a{border-radius:0;padding-block:16px;align-items:center}
 @media (max-width: 720px) { .hx-meter a{border-radius:0;padding-block:12px} }
+/* Ladder (Rascode, 00:13): the current tab inset from the strip's top and bottom edges by the same step
+   (--fh-space-4, 8px), with the system's subtle corner (--fh-radius-sm, 3px). */
+.hx-meter{padding-block:var(--fh-space-4)}
+.hx-meter a{padding-block:var(--fh-space-4);border-radius:var(--fh-radius-sm)}
+@media (max-width: 720px) { .hx-meter{padding-block:var(--fh-space-3)} .hx-meter a{padding-block:var(--fh-space-3);border-radius:var(--fh-radius-sm)} }
