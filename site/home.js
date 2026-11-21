@@ -73,3 +73,10 @@ if (lock && link && mark) {
   addEventListener("resize", place, { passive: true });
   new MutationObserver(place).observe(lock, { childList: true, subtree: true });
 }
+
+// Chapter bars (wave 6C): mark a bar stuck once it pins to the top (it sits at top:-1px, so pinned means cut by 1px).
+const bars = document.querySelectorAll(".hm-bar");
+if (bars.length && "IntersectionObserver" in window) {
+  const io = new IntersectionObserver((es) => es.forEach((e) => e.target.toggleAttribute("data-stuck", e.intersectionRatio < 1 && e.boundingClientRect.top < 1)), { threshold: [1] });
+  bars.forEach((b) => io.observe(b));
+}

@@ -523,10 +523,9 @@ body:has(.hv3) .fh-main { padding: 0; margin: 0; }
 .cq > .hm-bar{margin:-72px -20px 0}
 .hm > .hm-bar{margin:-64px -20px 0}
 }
-/* Desktop: the hero fills the first screen, so 01 starts at the fold; the 01 section (its bar, the six cards and their
+/* Desktop: the hero keeps its height and the horses their place; the 01 section (its bar, the six cards and their
    notes) fits one screen too, and the titles size themselves to the room the cards have (80 to 100px on most screens). */
 @media (min-width: 761px){
-.hc{height:max(600px,100svh)}
 .lyx{display:flex;flex-direction:column;height:100svh;min-height:640px}
 .lyx > .ly{flex:1 1 auto;min-height:0;grid-template-rows:minmax(0,1fr) auto}
 .lyx .ly-card{height:auto!important;min-height:0;container-type:size}
@@ -563,3 +562,9 @@ body:has(.hv3) .fh-main { padding: 0; margin: 0; }
 .hc-chip:not(:is(:hover,:focus-within,:focus-visible)) > .fh-eyebrow-pill__seg:last-child{border-radius:999px}
 /* Level cards without their notes (Rascode, 23:10): the head names each level, so the room goes to the titles. */
 @media (min-width: 761px){ .lyx .ly-col .ly-desc{display:none} .lyx > .ly{grid-template-rows:minmax(0,1fr)} }
+/* The hero keeps its 600px and the horses their place (Rascode, 23:09): the 01 bar rides up over the hero's foot,
+   where the chapter line used to sit, so the six levels are back above the fold. The bars are clear until they stick;
+   stuck (home.js sets data-stuck), they take the canvas and the blur. */
+@media (min-width: 761px){ .lyx{margin-top:-64px} }
+.hm-bar{top:-1px;background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;border-bottom-color:transparent;transition:background-color var(--fh-duration-base,220ms) var(--fh-ease-out,ease),border-color var(--fh-duration-base,220ms) var(--fh-ease-out,ease)}
+.hm-bar[data-stuck]{background:color-mix(in oklab,var(--fh-color-canvas) 82%,transparent);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border-bottom-color:var(--fh-color-etch-soft)}
