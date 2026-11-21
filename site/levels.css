@@ -726,3 +726,8 @@ body:has(.lv) .site-bar{background:var(--fh-color-canvas)}
 /* Ladder, first tab (Rascode, 23:48): its rounded background starts where the header's Docs highlight starts (13px
    outside the content edge), the number staying where it was; the last tab already ends on Download's edge. */
 @media (min-width: 721px) { .hx-meter a:first-child{margin-inline-start:-13px;padding-inline-start:27px} }
+/* Ladder (Rascode, 00:03): an etched edge above it as below; the current level's grey fills its tab from the top
+   edge to the bottom edge, square, with no gap. */
+.hx-meter{border-top:1px dashed var(--fh-color-etch-soft);padding-block:0;align-items:stretch;row-gap:0}
+.hx-meter a{border-radius:0;padding-block:16px;align-items:center}
+@media (max-width: 720px) { .hx-meter a{border-radius:0;padding-block:12px} }
