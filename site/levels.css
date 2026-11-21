@@ -679,3 +679,9 @@ body:has(.lv) .site-bar{background:var(--fh-color-canvas)}
 .fam-vars .vx-c{justify-content:flex-start;padding-inline:16px}
 .fam-vars .vx-grid:not(.vx-grid--token){grid-template-columns:180px repeat(4,minmax(0,1fr)) minmax(0,1.5fr)}
 @media (max-width: 1180px) { .fam-vars .vx-g{overflow-x:auto} .fam-vars .vx-grid:not(.vx-grid--token){grid-template-columns:150px repeat(4,minmax(120px,1fr)) minmax(200px,1.5fr)} }
+/* 10. Use it: three numbered steps, each a plain heading and one line saying what it is for. */
+.fam-use__col{display:flex;flex-direction:column;gap:10px;min-inline-size:0}
+.fam-use__h{display:flex;align-items:center;gap:10px;margin:0;font-size:20px;font-weight:600;letter-spacing:-.02em;color:var(--fh-color-text-strong)}
+.fam-use__n{display:grid;place-items:center;inline-size:24px;block-size:24px;border-radius:999px;font-family:var(--fh-font-mono);font-size:12px;font-weight:600;background:color-mix(in oklab,var(--lv) 18%,var(--fh-color-canvas));color:var(--lv-ink)}
+.fam-use__p{margin:0 0 6px;max-inline-size:44em;font-size:14px;line-height:1.5;color:var(--fh-color-text-muted)}
+.fam-use .sx-pre{white-space:pre-wrap;overflow-wrap:anywhere}
