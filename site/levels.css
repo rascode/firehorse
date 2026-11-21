@@ -640,3 +640,17 @@ body:has(.lv) .site-bar{background:var(--fh-color-canvas)}
 /* 3. Hero callouts: a number, a plain name, one value. */
 .fam-pt__text b{margin-block-end:4px}
 .fam-pt__line{font-size:12px}
+/* 4. Level ladder: the coloured bar stands to the left of the number, same thickness, rounded ends.
+   5. The current level wears a rounded background like the current item in the site header's nav. */
+.hx-meter{align-items:center;gap:6px;padding-block:10px}
+.hx-meter a{flex-direction:row;align-items:center;gap:10px;justify-self:start;padding:7px 13px 7px 10px;border-radius:999px}
+.hx-meter a::before{flex:none;align-self:stretch;inline-size:3px;block-size:auto;min-block-size:14px;border-radius:2px}
+.hx-meter a[aria-current]{color:var(--fh-color-text-strong);background:color-mix(in oklab,var(--fh-color-text) 8%,transparent)}
+.hx-meter a[aria-current] .hx-n{color:var(--lv-ink);opacity:1}
+.hx-meter a:focus-visible{outline:2px solid var(--fh-color-text-strong);outline-offset:2px}
+@media (max-width: 720px) {
+  .hx-meter{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 2px;padding-inline:14px}
+  .hx-meter a{padding:6px 8px;gap:7px;font-size:9.5px;letter-spacing:.1em}
+  .hx-meter a > span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .hx-meter a > span .hx-n{display:block}
+}
