@@ -624,3 +624,14 @@ body:has(.hv3) .fh-main { padding: 0; margin: 0; }
 .cq-cmd{appearance:none;margin:0;cursor:pointer;text-align:start}
 .cq-cmd:hover{border-color:var(--fh-color-text-subtle)}
 .cq-cmd:focus-visible{outline:3px solid var(--fh-color-text-strong);outline-offset:4px}
+/* Home (Rascode, 23:49): the horses stay put while the page scrolls over them: the drawing is fixed to the window,
+   at the place it had at the top of the page (same size and offsets as the hero gives it). Sections with a canvas
+   background slide over it. */
+@media (min-width: 761px){
+.hc-art{position:fixed;top:calc(max(600px,100svh - 90px) * 41 / 600);bottom:auto}
+}
+/* Every section after the hero is positioned and opaque, so it slides over the fixed horses instead of showing them. */
+@media (min-width: 761px){
+.hv3 > :not(.hc){position:relative;background-color:var(--fh-color-canvas)}
+body:has(.hv3) .site-footer{position:relative;background-color:var(--fh-color-canvas)}
+}
