@@ -699,3 +699,13 @@ body:has(.lv) .site-bar{background:var(--fh-color-canvas)}
 /* 12. Work with Rascode: the three steps and the three card icons step through the same shades. */
 .lv .wr-steps > .wr-step:nth-child(2) .fh-cube[data-tone],.lv .wr-cards > .wr-card:nth-child(2) .fh-cube[data-tone]{--fh-tone-fill:color-mix(in oklab,var(--lv) 74%,var(--fh-color-text-strong));--fh-tone:color-mix(in oklab,var(--lv-ink) 74%,var(--fh-color-text-strong))}
 .lv .wr-steps > .wr-step:nth-child(3) .fh-cube[data-tone],.lv .wr-cards > .wr-card:nth-child(3) .fh-cube[data-tone]{--fh-tone-fill:color-mix(in oklab,var(--lv) 50%,var(--fh-color-text-strong));--fh-tone:color-mix(in oklab,var(--lv-ink) 50%,var(--fh-color-text-strong))}
+/* Narrow screens: the hero stacks (a later rule had put the two columns back, squeezing the title column on phones). */
+@media (max-width: 1180px) { .sx-ttl,.sx-ttl:not(:has(.fam-feature)){grid-template-columns:minmax(0,1fr)} }
+/* Phones: the asset on top, the four short callouts in two columns under it (they had piled onto one row). */
+@media (max-width: 720px) {
+  .fam-fig{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;gap:18px 16px}
+  .fam-fig > .fam-stage{grid-column:1 / -1;grid-row:auto;order:-1;min-block-size:160px}
+  .fam-fig > .fam-pt{grid-column:auto;grid-row:auto;padding-block-start:0;flex-direction:row;justify-content:flex-start;text-align:start}
+  .fam-fig > .fam-pt .fam-pt__text b{justify-content:flex-start}
+  .fam-fig > .fam-pt .fam-pt__node{display:none}
+}
