@@ -1,4 +1,4 @@
-// Home page V3 (/home/v3/): the scheme toggle and the theme colour picker in the logo's underscore.
+// Home page (/): the scheme toggle and the theme colour picker in the logo's underscore.
 // Both go through the site's own mechanisms, so the choice is remembered site-wide:
 //   scheme → the (hidden) header scheme radios that site.js stores as "fh-scheme";
 //   colour → --site-pick and data-site-root on <html>, stored as "fh-root" (as the header's root picker).

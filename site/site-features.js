@@ -109,7 +109,7 @@ export function agentMenu(host, getPrompt = basePrompt, { label = "Send to an ag
 }
 $$("[data-agent-menu]:not([data-agent-menu=\"manual\"])").forEach((h) => agentMenu(h));
 // Any element with data-agent-send="<agent id>" sends the page's prompt to that agent, outside a
-// menu: the home page's agent cards use it (/home/v3/).
+// menu: the home page's agent cards use it (/).
 document.addEventListener("click", (e) => {
   const b = e.target.closest("[data-agent-send]");
   if (!b) return;

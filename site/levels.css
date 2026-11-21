@@ -1,6 +1,6 @@
 /* Firehorse level landings (/tokens/, /parts/, /components/, /patterns/, /sections/, /layouts/): the canvas design
    "Firehorse Site V2 Pages" (Site2-Tokens … Site2-Layouts), written by scripts/levels.mjs from site/levels.json.
-   Page-only, like home-v3.css: the site's own header, dock and footer stay off; this page draws its own.
+   Page-only, like home.css: the site's own header, dock and footer stay off; this page draws its own.
    Colour stream: each level wears its home-page card colour. Titles, dots, bars and the active layer use the vivid
    fill (--fh-fill-<tone>); small coloured text keeps --fh-tone-<tone> (4.5:1). No new tokens. */
 body:has(.lv) :is(.site-header, .site-dock, .fh-header, .fh-dock, .site-page-hero, .site-footer, .fh-panel) { display: none; }

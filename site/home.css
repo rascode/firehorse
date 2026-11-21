@@ -1,4 +1,4 @@
-/* Home page V3 (/home/v3/): the approved design from the canvas ("Firehorse Site V2 Pages" · Home).
+/* Home page (/): the approved design from the canvas ("Firehorse Site V2 Pages" · Home).
    Page-only: the site's own header, dock and footer stay off; this page draws its own. */
 body:has(.hv3) :is(.site-header, .site-dock, .fh-header, .fh-dock, .site-page-hero, .site-footer, .fh-panel) { display: none; }
 body:has(.hv3) .site-backdrop__art { display: none; }
