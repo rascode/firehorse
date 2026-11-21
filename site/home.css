@@ -618,3 +618,9 @@ body:has(.hv3) .fh-main { padding: 0; margin: 0; }
 /* The action link's own arrow (--fh-icon-arrow-up-right) turned to point right. */
 .cq-pr::after{rotate:45deg}
 .cq-pr:hover::after{translate:.15em 0}
+/* Clone it (Rascode, 23:31): "Good artists copy." on the first line, "Great artists" on the next with Great in the strong
+   colour; the command is a button that copies it (home.js) and says so in a toast. */
+.cq-great{color:var(--fh-color-text-strong)}
+.cq-cmd{appearance:none;margin:0;cursor:pointer;text-align:start}
+.cq-cmd:hover{border-color:var(--fh-color-text-subtle)}
+.cq-cmd:focus-visible{outline:3px solid var(--fh-color-text-strong);outline-offset:4px}

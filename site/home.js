@@ -80,3 +80,14 @@ if (bars.length && "IntersectionObserver" in window) {
   const io = new IntersectionObserver((es) => es.forEach((e) => e.target.toggleAttribute("data-stuck", e.intersectionRatio < 1 && e.boundingClientRect.top < 1)), { threshold: [1] });
   bars.forEach((b) => io.observe(b));
 }
+
+// Clone it (wave 6C): the command copies to the clipboard, and a toast says so (site.js's toaster, window.fhToast).
+document.querySelectorAll("[data-cq-copy]").forEach((b) => b.addEventListener("click", async () => {
+  const say = (msg, tone) => (window.fhToast ? window.fhToast(msg, tone) : null);
+  const text = b.dataset.cqCopy;
+  // The clipboard API needs a secure page (https); on a plain-http local site fall back to a hidden text box.
+  const fallback = () => { const t = document.createElement("textarea"); t.value = text; t.setAttribute("readonly", ""); t.style.cssText = "position:fixed;opacity:0;pointer-events:none"; document.body.append(t); t.select(); const ok = document.execCommand("copy"); t.remove(); return ok; };
+  let ok = false;
+  try { if (navigator.clipboard?.writeText) { await navigator.clipboard.writeText(text); ok = true; } else ok = fallback(); } catch { ok = fallback(); }
+  say(ok ? "Copied to the clipboard: " + text : "Couldn't copy. Select the command and copy it with your keyboard.", ok ? "success" : "danger");
+}));
