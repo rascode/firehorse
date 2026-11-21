@@ -654,3 +654,28 @@ body:has(.lv) .site-bar{background:var(--fh-color-canvas)}
   .hx-meter a > span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .hx-meter a > span .hx-n{display:block}
 }
+/* 6. Exploded view: its dot matrix runs edge to edge, and its top edge meets the bottom of the facts cards. */
+.fam-x{padding:0}
+.fam-x .fh-exploded{background:none;border-block-start:0;padding:32px var(--lv-pad) 48px}
+/* 7. The whole variants section sits on the dot matrix (on a variant page: its sizes, tones and the rest of the group). */
+.fam-vars{padding-block-end:72px}
+.fam-vars > .sx-sec:last-child{padding-block-end:0}
+/* 8. Variant matrix: no dots inside the cells; gaps between cells and rows, so each reads as its own item. */
+.fam-vars .vx-gh{background:none;border:0;padding:0 4px 12px}
+.fam-vars .vx-grid{gap:8px}
+.fam-vars .vx-grid > *{border:1px dashed var(--fh-color-etch)!important;border-radius:12px;background:var(--fh-color-surface)}
+.fam-vars .vx-grid > .vx-h,.fam-vars .vx-grid > .vx-band{border:0!important;background:none}
+.fam-vars .vx-grid > .vx-h{block-size:auto;padding:4px 16px 0}
+.fam-vars .vx-grid > .vx-band{padding:12px 4px 0}
+.fam-vars .vx-grid > .vx-c--off{background:repeating-linear-gradient(135deg,transparent 0 6px,color-mix(in oklab,var(--fh-color-text) 5%,transparent) 6px 7px)}
+.fam-vars .vx-kc{overflow:hidden}
+.fam-vars .vx-kc:has(.vx-k--on){border:1px solid var(--lv)!important}
+.fam-vars .vx-k,.fam-vars .vx-k:hover,.fam-vars .vx-k--on{box-shadow:none}
+.fam-vars :is(.vx-c,.vx-wide,.vc-stage,.vp-cell-stage){background-image:none}
+.fam-vars .vc-stage,.fam-vars .vp-cell-stage{background-color:var(--fh-color-surface)}
+.fam-vars .vx-g{border:0;border-radius:0;background:none}
+/* 9. Every cell left-aligned, so items line up down each column; the XL column is half as wide again as the
+   others, so the extra-large avatar stack is no longer cut off (and no cell that fitted before is cut now). */
+.fam-vars .vx-c{justify-content:flex-start;padding-inline:16px}
+.fam-vars .vx-grid:not(.vx-grid--token){grid-template-columns:180px repeat(4,minmax(0,1fr)) minmax(0,1.5fr)}
+@media (max-width: 1180px) { .fam-vars .vx-g{overflow-x:auto} .fam-vars .vx-grid:not(.vx-grid--token){grid-template-columns:150px repeat(4,minmax(120px,1fr)) minmax(200px,1.5fr)} }

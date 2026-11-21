@@ -178,7 +178,7 @@ ${feature}</section>
     return `<section class="sx-sec" aria-labelledby="vp-sizes"><div class="sx-sec-h"><div><span class="sx-mono">Every size</span><h2 class="sx-h3" id="vp-sizes">Five sizes, one rail</h2><p class="sx-p">Set <code>data-fh-size</code> in your HTML, on the element or anything around it: xs, sm, md, lg or xl. There are no size classes.</p></div></div>${sizes}</section>
 ${tones}${rest}`;
   }
-  const variants = `<section class="sx-sec" aria-labelledby="fam-variants"><div class="sx-sec-h"><div><span class="sx-mono">Variants</span><h2 class="sx-h3" id="fam-variants">${items.length ? `${items.length} variant${items.length > 1 ? "s" : ""}${scope ? "" : `, ${groups.length} group${groups.length > 1 ? "s" : ""}`}` : "One variant"}</h2><p class="sx-p">${isToken ? "Each variant shows the whole set, live in this theme." : "Every variant on the size scale, XS to XL."} Pick one to load it into the hero, the exploded view and the markup.</p></div>
+  const variants = `<section class="sx-sec fam-vars sx-bp" aria-labelledby="fam-variants"><div class="sx-sec-h"><div><span class="sx-mono">Variants</span><h2 class="sx-h3" id="fam-variants">${items.length ? `${items.length} variant${items.length > 1 ? "s" : ""}${scope ? "" : `, ${groups.length} group${groups.length > 1 ? "s" : ""}`}` : "One variant"}</h2><p class="sx-p">${isToken ? "Each variant shows the whole set, live in this theme." : "Every variant on the size scale, XS to XL."} Pick one to load it into the hero, the exploded view and the markup.</p></div>
 ${groups.length > 1 ? `<nav class="fh-segment" aria-label="Jump to a group" data-fh-size="sm">${groups.map((g) => `<a href="#vx-${g.id}">${esc(g.name)} <b>${g.items.length}</b></a>`).join("")}</nav>` : ""}</div>
 ${scope && !isToken ? cards : `<div class="vx">${vgroups}</div>`}</section>`;
   const vsections = v ? variantSections() : "";
@@ -215,8 +215,8 @@ ${header(l)}
 ${top}
 ${ttl}
 </div>
-${exploded ? `<div class="fam-x">${exploded}</div>` : ""}
-${v ? vsections : variants}
+${exploded ? `<div class="fam-x sx-bp">${exploded}</div>` : ""}
+${v ? `<div class="fam-vars sx-bp">${vsections}</div>` : variants}
 ${use}
 ${cascade}
 ${pn}
