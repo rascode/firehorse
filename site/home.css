@@ -655,3 +655,30 @@ body:has(.hv3) .site-footer{position:relative;background-color:var(--fh-color-ca
 /* The gaps between chapters are see-through (Rascode, 00:14): the band takes no colour and the section's own
    background stops at its padding edge, so the page behind (and the fixed horses) shows in each gap. */
 .hv3 > section:not(.hc,.lyx){border-top-color:transparent!important;background-clip:padding-box}
+/* Rascode, 00:16. Level cards frosted: the page behind (the fixed horses) shows through slightly. Clone it frosted
+   very lightly. */
+@media (min-width: 761px){
+.hv3 > .lyx{background-color:color-mix(in oklab,var(--fh-color-canvas) 78%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.lyx .ly-card,.lyx .ly-card--on,.lyx .ly-head{background-color:transparent}
+.hv3 > .cq{background-color:color-mix(in oklab,var(--fh-color-canvas) 92%,transparent);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+}
+/* 03 The system: the six levels as six linked cards (the interactive exploded view is retired here for now). */
+.sx6{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.sx6-i{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px;align-items:start;padding:22px 24px 24px;border:1px dashed var(--fh-color-etch);border-radius:var(--fh-radius-md);background:var(--fh-color-surface);color:inherit;text-decoration:none;height:100%;box-sizing:border-box;transition:border-color var(--fh-duration-base,220ms) var(--fh-ease-out,ease)}
+.sx6-i:hover,.sx6-i:focus-visible{border-color:var(--_t)}
+.sx6-i:focus-visible{outline:2px solid var(--fh-color-text-strong);outline-offset:2px}
+.sx6-h{display:flex;flex-direction:column;gap:4px;padding-inline-end:28px}
+.sx6-h b{font-size:22px;line-height:1.1;font-weight:700;letter-spacing:-.03em;color:var(--fh-color-text-strong)}
+.sx6-i p{grid-column:2;margin:0;font-size:14.5px;line-height:1.5;color:var(--fh-color-text-muted)}
+.sx6-i p code{font-family:var(--fh-font-mono);font-size:.9em;color:var(--fh-color-text-strong)}
+.sx6-go{position:absolute;top:22px;right:22px;inline-size:16px;block-size:16px;color:var(--fh-color-text-subtle);transition:color var(--fh-duration-base,220ms) var(--fh-ease-out,ease),translate var(--fh-duration-base,220ms) var(--fh-ease-out,ease)}
+.sx6-i:hover .sx6-go{color:var(--_t);translate:2px -2px}
+@media (max-width: 1180px){.sx6{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width: 760px){.sx6{grid-template-columns:minmax(0,1fr)}}
+/* Work with Rascode (home): only Start a project on the right, its top on the heading's first line. */
+.hv3 .wr-head{align-items:start}
+.hv3 .wr-go{padding:0;border:0;background:none;align-self:start;justify-self:end}
+/* The wordmark stays put too (Rascode, 00:18): the lockup (tagline, firehorse, Send to an agent) is fixed to the window
+   at its place at the top of the page, like the horses; the sections slide over it. */
+@media (min-width: 761px){ .hc-lock{position:fixed;top:190px;left:56px;right:56px;z-index:0} }
+@media (min-width: 761px){ .hv3 .wr-go{margin-block-start:52px} } /* the crumb (34px) and the heading's 18px top margin: the button's top on the heading's first line */
