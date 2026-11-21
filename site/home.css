@@ -596,3 +596,25 @@ body:has(.hv3) .fh-main { padding: 0; margin: 0; }
 .hv3 .sx-bp,.hv3 .ly-viz{background-image:radial-gradient(color-mix(in oklab,var(--fh-color-text) 7%,transparent) 1px,transparent 1.4px)}
 .hv3 .ly-guide{display:none}
 .lyx .ly-card::before{z-index:2}
+/* Clone it (Rascode, 23:22): "Great artists git clone _firehorse": the command set like a terminal line, in the
+   system's code panel (sunken surface, strong border, mono), the prompt and the caret in the root colour. It keeps the
+   quote's size while it fits the line and shrinks only as much as it must. */
+.cq-quote{container-type:inline-size}
+.cq-mark.cq-cmd{display:inline-flex;align-items:baseline;gap:.26em;padding:.08em .24em .12em;border:2px solid var(--fh-color-border-strong);border-radius:.14em;background:var(--fh-color-surface-sunken);font-family:var(--fh-font-mono);font-size:min(1em,calc(100cqw / 11.6));font-weight:600;letter-spacing:-.075em;line-height:1;white-space:nowrap;color:var(--fh-color-text-strong);vertical-align:baseline}
+.cq-ps{color:var(--fh-root)}
+.cq-git{color:var(--fh-color-text-strong)}
+.cq-repo{display:inline-flex;align-items:flex-end}
+.cq-caret{align-self:center;inline-size:.42em;block-size:.78em;margin-inline-start:-.1em;background:var(--fh-root);opacity:.75;animation:cq-blink 1.1s steps(1) infinite}
+@keyframes cq-blink{50%{opacity:0}}
+@media (prefers-reduced-motion: reduce){.cq-caret{animation:none}}
+.cq > figure{align-self:stretch}
+.cq-quote{inline-size:100%;margin-inline:auto}
+@container (max-width: 700px){.cq-mark.cq-cmd{font-size:min(1em,calc(100cqw / 12.8))}}
+/* Under the quote (Rascode, 23:25): one etched segmented pill: the live dot in the theme colour and "MIT licensed",
+   then the all-caps action link "Pull requests welcome →" to the repository's pull requests. */
+.cq-live{--fh-tone:var(--fh-root);--fh-tone-fill:var(--fh-root);background:var(--fh-root)}
+.cq-pill .sx-mono{font-size:11px}
+.cq-pr{text-decoration:none}
+/* The action link's own arrow (--fh-icon-arrow-up-right) turned to point right. */
+.cq-pr::after{rotate:45deg}
+.cq-pr:hover::after{translate:.15em 0}
