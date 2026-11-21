@@ -580,3 +580,18 @@ body:has(.hv3) .fh-main { padding: 0; margin: 0; }
 .ft-base{flex-direction:column;align-items:flex-start;gap:14px;padding:20px}
 .ft-legal{flex-wrap:wrap;gap:16px}
 }
+
+/* ═══ Level titles on desktop: tucked behind the right edge as on phones; hover slides the word out to the left
+   and turns the arrow to point right, a little larger (wave 5b, handoff 1074) ═══ */
+@media (min-width: 761px){
+.lyx .ly-col .ly-title{align-self:stretch;align-items:flex-end;padding:0 0 26px 0}
+.lyx .ly-col .ly-go{margin-right:22px}
+.lyx .ly-col .ly-title .ly-name{align-self:flex-end}
+.lyx .ly-name{translate:calc(92px * .2) 0;transition:translate var(--fh-duration-enter,600ms) var(--fh-ease-spring,cubic-bezier(.34,1.56,.64,1))}
+.lyx .ly-card:hover .ly-name,.lyx .ly-card:focus-visible .ly-name{translate:-18px 0}
+.lyx .ly-go{transition:color var(--fh-duration-base,220ms) var(--fh-ease-out,ease),transform var(--fh-duration-enter,600ms) var(--fh-ease-spring,cubic-bezier(.34,1.56,.64,1))}
+.lyx .ly-card:hover .ly-go,.lyx .ly-card:focus-visible .ly-go{color:var(--_t);transform:rotate(45deg) scale(1.12)}
+}
+@media (min-width: 761px) and (prefers-reduced-motion: reduce){
+.lyx .ly-name,.lyx .ly-go{transition:none}
+}
