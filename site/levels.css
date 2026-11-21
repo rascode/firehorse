@@ -719,3 +719,7 @@ body:has(.lv) .site-bar{background:var(--fh-color-canvas)}
 .hx-meter a > b{font-weight:500}
 .hx-meter a[aria-current] > b{font-weight:700}
 @media (max-width: 720px) { .hx-meter a > b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-inline-size:0} }
+/* Ladder cubes (Rascode, 23:38): the level colour only on hover or for the current level; otherwise the grey of the
+   site header's current nav item, with muted numbers. */
+.hx-meter a:not([aria-current]):not(:hover):not(:focus-visible) .hx-cube .fh-cube{background:color-mix(in oklab,var(--fh-color-text) 8%,transparent);color:var(--fh-color-text-muted);border-color:transparent}
+.hx-meter .hx-cube .fh-cube{transition:background-color var(--fh-duration-base,220ms) var(--fh-ease-out,ease),color var(--fh-duration-base,220ms) var(--fh-ease-out,ease)}
