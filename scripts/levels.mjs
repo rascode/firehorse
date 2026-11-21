@@ -126,7 +126,8 @@ ${labs}
 const header = (l) => `<nav class="hx-meter" aria-label="Firehorse levels">${levels.map((x, j) => {
   const cur = x === l;
   const done = j < levels.indexOf(l);
-  return `<a href="${href(x)}"${cur ? ` aria-current="page"` : ""}${done ? ` class="done"` : ""} data-tone="${x.tone}"><span><span class="hx-n">${x.n}</span> <b>${label(x)}</b></span></a>`;
+  // Wave 6 (Rascode, 23:36): the number in a cube, in its own level's colour (lv-keep keeps it out of the page's one colour).
+  return `<a href="${href(x)}"${cur ? ` aria-current="page"` : ""}${done ? ` class="done"` : ""}><span class="lv-keep hx-cube" data-fh-size="sm"><b class="fh-cube" data-tone="${x.tone}" data-fh="CUB-1.2">${x.n}</b></span><b>${label(x)}</b></a>`;
 }).join("")}</nav>`;
 
 const facts = (l) => `<div class="sx-facts" data-fh-size="lg">${l.facts.map(([n, tone, h, p]) =>

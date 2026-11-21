@@ -1,7 +1,7 @@
 
   <!-- ═══════════════ SITE HEADER ═══════════════
        One bar on every page but the home page (wave 6, Rascode 2026-11-20): the Site V2 bar from the level pages,
-       with search kept. Styles: site.css "Site header". scripts/pages.mjs marks the current nav item.
+       search taken out for now (Rascode, 23:36; ⌘K still opens it). Styles: site.css "Site header". scripts/pages.mjs marks the current nav item.
        The scheme radios stay (hidden): site.css reads them for light and dark, site.js remembers the choice,
        and the Light / Dark segment and the command menu drive them. -->
   <header class="site-bar" data-fh-type="geist">
@@ -13,7 +13,6 @@
       <a href="https://rascode.dev">Rascode</a>
     </nav>
     <div class="site-bar__end" data-fh-size="sm">
-      <button class="fh-button fh-button--pill fh-button--ghost site-bar__search" type="button" data-site-search aria-keyshortcuts="Meta+K Control+K"><i class="fh-icon fh-icon--search" aria-hidden="true"></i><span class="site-bar__label">Search</span><kbd aria-hidden="true">⌘K</kbd></button>
       <div class="fh-segment fh-segment--mode site-bar__scheme" data-fh="SEG-2.2" role="group" aria-label="Colour scheme"><button type="button" data-site-scheme="light" aria-pressed="false">Light</button><button type="button" data-site-scheme="dark" aria-pressed="false">Dark</button></div>
       <fieldset class="site-bar__radios" hidden><legend>Colour scheme</legend><input type="radio" name="scheme" value="light" id="scheme-light" aria-label="Light"><input type="radio" name="scheme" value="dark" id="scheme-dark" aria-label="Dark"><input type="radio" name="scheme" value="auto" id="scheme-auto" aria-label="Match system"></fieldset>
       <a class="fh-button fh-button--pill fh-button--plain site-bar__git" href="https://github.com/rascode/firehorse" rel="noopener" aria-label="Download from GitHub"><i class="fh-icon fh-icon--github" aria-hidden="true"></i><span class="site-bar__label">Download</span></a>

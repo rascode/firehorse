@@ -712,3 +712,10 @@ body:has(.lv) .site-bar{background:var(--fh-color-canvas)}
 /* Level ladder, current level (Rascode, 2026-11-20 22:54): a rounded rectangle filling its whole tab, with room to breathe. */
 .hx-meter a{justify-self:stretch;padding:11px 16px 11px 14px;border-radius:10px}
 @media (max-width: 720px) { .hx-meter a{padding:8px 10px;border-radius:8px} }
+/* Level ladder (Rascode, 23:36): no bar beside the number; the number sits in a cube in its own level's colour. */
+.hx-meter a::before{display:none}
+.hx-meter a{gap:10px}
+.hx-cube{display:inline-flex;flex:none}
+.hx-meter a > b{font-weight:500}
+.hx-meter a[aria-current] > b{font-weight:700}
+@media (max-width: 720px) { .hx-meter a > b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-inline-size:0} }
