@@ -772,3 +772,15 @@ body:has(.hv3) :is(.site-backdrop__horse,.site-backdrop__sweep),.hc-art{display:
 /* 01 Build with Firehorse: no section header on mobile; the six level tiles follow the hero directly. */
 .lyx > .site-section-head{display:none}
 }
+/* Mobile level cards (Rascode, 2026-11-21 20:34): six full-width rows instead of six tall columns: the level name
+   reads left to right on the left, its number on the right. One text size for all six, set so the longest name
+   (Components) fills the row; colours, arrow and etching unchanged. More room under Send to an Agent. */
+@media (max-width: 760px){
+.lyx .ly{display:flex;flex-direction:column}
+.lyx .ly-col .ly-card,.lyx .ly-card{height:auto!important;flex-direction:row;align-items:center;justify-content:space-between;gap:var(--fh-space-4);padding:var(--fh-space-5) 20px;border-left:0!important;border-bottom:1px dashed var(--fh-color-etch)}
+.lyx .ly-card > .ly-head{order:2;padding:0;background:none}
+.lyx .ly-col .ly-title,.lyx .ly-title{order:1;flex-direction:row;align-items:center;gap:var(--fh-space-3);margin:0;padding:0;min-width:0}
+.lyx .ly-title .ly-go{order:2;flex:none}
+.lyx .ly-name,.lyx .ly-title .ly-name{writing-mode:horizontal-tb;transform:none;padding:0;white-space:nowrap;font-size:var(--site-ly-row-size,calc((100vw - 142px) / 5.65));line-height:1}
+.hc-below{margin-block-end:calc(var(--fh-space-8) * 2)}
+}
