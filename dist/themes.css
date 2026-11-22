@@ -49,6 +49,7 @@
     --fh-color-rule: light-dark(#d9d9d5, var(--fh-gray-800));
     --fh-color-etch: color-mix(in oklab, var(--fh-color-text) 22%, transparent);
     --fh-color-etch-soft: color-mix(in oklab, var(--fh-color-text) 18%, transparent);
+    --fh-color-etch-strong: color-mix(in oklab, var(--fh-color-text) 45%, transparent);
     --fh-color-cross: color-mix(in oklab, var(--fh-color-text) 32%, transparent);
     --fh-color-scaffold: light-dark(#00000014, #ffffff1a);
     --fh-color-scaffold-tick: light-dark(#0003, #fff3);
@@ -523,6 +524,7 @@
     --fh-color-rule: light-dark(#d9d9d5, var(--fh-gray-800));
     --fh-color-etch: color-mix(in oklab, var(--fh-color-text) 22%, transparent);
     --fh-color-etch-soft: color-mix(in oklab, var(--fh-color-text) 18%, transparent);
+    --fh-color-etch-strong: color-mix(in oklab, var(--fh-color-text) 45%, transparent);
     --fh-color-cross: color-mix(in oklab, var(--fh-color-text) 32%, transparent);
     --fh-color-scaffold: light-dark(#00000014, #ffffff1a);
     --fh-color-scaffold-tick: light-dark(#0003, #fff3);
@@ -647,6 +649,7 @@
     --fh-color-rule: light-dark(#d9d9d5, var(--fh-gray-800));
     --fh-color-etch: color-mix(in oklab, var(--fh-color-text) 22%, transparent);
     --fh-color-etch-soft: color-mix(in oklab, var(--fh-color-text) 18%, transparent);
+    --fh-color-etch-strong: color-mix(in oklab, var(--fh-color-text) 45%, transparent);
     --fh-color-cross: color-mix(in oklab, var(--fh-color-text) 32%, transparent);
     --fh-color-scaffold: light-dark(#00000014, #ffffff1a);
     --fh-color-scaffold-tick: light-dark(#0003, #fff3);
@@ -760,6 +763,7 @@
     --fh-color-rule: light-dark(#d9d9d5, var(--fh-gray-800));
     --fh-color-etch: color-mix(in oklab, var(--fh-color-text) 22%, transparent);
     --fh-color-etch-soft: color-mix(in oklab, var(--fh-color-text) 18%, transparent);
+    --fh-color-etch-strong: color-mix(in oklab, var(--fh-color-text) 45%, transparent);
     --fh-color-cross: color-mix(in oklab, var(--fh-color-text) 32%, transparent);
     --fh-color-scaffold: light-dark(#00000014, #ffffff1a);
     --fh-color-scaffold-tick: light-dark(#0003, #fff3);
@@ -873,6 +877,7 @@
     --fh-color-rule: light-dark(#d9d9d5, var(--fh-gray-800));
     --fh-color-etch: color-mix(in oklab, var(--fh-color-text) 22%, transparent);
     --fh-color-etch-soft: color-mix(in oklab, var(--fh-color-text) 18%, transparent);
+    --fh-color-etch-strong: color-mix(in oklab, var(--fh-color-text) 45%, transparent);
     --fh-color-cross: color-mix(in oklab, var(--fh-color-text) 32%, transparent);
     --fh-color-scaffold: light-dark(#00000014, #ffffff1a);
     --fh-color-scaffold-tick: light-dark(#0003, #fff3);

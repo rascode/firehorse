@@ -244,6 +244,7 @@ export type FirehorseToken =
   | "--fh-color-rule"
   | "--fh-color-etch"
   | "--fh-color-etch-soft"
+  | "--fh-color-etch-strong"
   | "--fh-color-cross"
   | "--fh-color-scaffold"
   | "--fh-color-scaffold-tick"

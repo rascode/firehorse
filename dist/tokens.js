@@ -1463,6 +1463,12 @@ export const tokens = {
     "tier": "semantic",
     "group": "color"
   },
+  "--fh-color-etch-strong": {
+    "$value": "color-mix(in oklab, var(--fh-color-text) 45%, transparent)",
+    "$type": "color",
+    "tier": "semantic",
+    "group": "color"
+  },
   "--fh-color-cross": {
     "$value": "color-mix(in oklab, var(--fh-color-text) 32%, transparent)",
     "$type": "color",
