@@ -760,3 +760,13 @@ body:has(.hv3) .site-footer{border-top:var(--fh-chapter-space,33svh) solid trans
 .hm{padding-block:0 128px}
 .cq{padding-block:0 128px}
 }
+/* Mobile hero (Rascode, 2026-11-21 20:29): the wordmark first, then the tagline and Send to an Agent, both starting
+   under the F (the F sits .45 of the wordmark's font size in from its left edge; the wordmark is 19vw here).
+   No horses behind the page and no hero art on mobile; the etched join has nothing to join in this stack. */
+@media (max-width: 760px){
+.hc-row > .hc-mark{order:-1}
+.hc-row > .hc-tag,.hc-below{padding-inline-start:calc(19vw * .45)}
+.hc-below{box-sizing:border-box}
+.hc-row > .site-join{display:none}
+body:has(.hv3) :is(.site-backdrop__horse,.site-backdrop__sweep),.hc-art{display:none}
+}
