@@ -618,11 +618,16 @@ body:has(.hv3) .fh-main { padding: 0; margin: 0; }
 @media (min-width: 761px){
 .hc-art{position:fixed;top:calc(max(600px,100svh - 90px) * 41 / 600);bottom:auto}
 }
-/* Every section after the hero is positioned and opaque, so it slides over the fixed horses instead of showing them. */
+/* Every section after the hero is positioned and opaque, so it slides over the fixed horses instead of showing them.
+   The home footer is positioned here too. Its top is the clear chapter band below, not a solid canvas. */
 @media (min-width: 761px){
 .hv3 > :not(.hc){position:relative;background-color:var(--fh-color-canvas)}
-body:has(.hv3) .site-footer{position:relative;background-color:var(--fh-color-canvas)}
+body:has(.hv3) .site-footer{position:relative}
 }
+/* Home footer: the mark and the line hide. The top is the clear chapter band the .hm sections use
+   (border-top of --fh-chapter-space), so the fixed wordmark shows through. */
+body:has(.hv3) .ft-head{display:none}
+body:has(.hv3) .site-footer{border-top:var(--fh-chapter-space,33svh) solid transparent;background-color:transparent;background-image:none;background-clip:padding-box}
 /* Tagline loop, take two (Rascode, 23:58): the word sits on the line's baseline (in flow, the others laid over it),
    the full stop follows the word's own width, and the colours come from the six level cards' library. */
 .hc-loop{display:inline-block;position:relative;vertical-align:baseline;overflow:visible;padding:0;inline-size:auto!important;clip-path:inset(-.08em -.6em -.22em -.1em)}
