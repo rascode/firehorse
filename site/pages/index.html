@@ -188,65 +188,39 @@
 
 
 
-<!-- 04 · The system -->
+<!-- 04 · The system: six levels, then the rest, on Index tiles (TIL-1.1) -->
 <section id="build" class="hm ly-sec" aria-labelledby="lv-title">
 <header class="site-section-head">
 <b class="fh-cube" data-fh="CUB-1" data-tone="amber" data-fh-size="md">04</b>
 <h2 class="site-section-head__title">The system</h2>
-<p class="site-section-head__desc">Change something once at the bottom and every level above it follows.</p>
+<p class="site-section-head__desc">Six levels, from tokens to layouts.</p>
 </header>
 <div class="hm-head">
 <div>
-<h2 id="lv-title" class="hm-h2">Six levels.<br><em>One system.</em></h2>
+<h2 id="lv-title" class="hm-h2">Every part.<br><em>One click to copy.</em></h2>
 </div>
 <div class="hm-side">
-<p class="hm-lede">Tokens feed parts, parts build components, and components stack into patterns, sections and whole layouts. Change something once at the bottom and every level above it follows.</p>
-<div data-fh-size="md"><a class="fh-button fh-button--etched fh-button--pill" href="/tokens/">Start with Tokens<i class="fh-icon fh-icon--arrow-right" aria-hidden="true"></i></a></div>
+<p class="hm-lede">Open any level to see its live parts and components, copy any one's markup with its Index ID in a click, or clone the whole system and make it yours.</p>
+<span class="fh-action">42 families · six levels</span>
+<button class="cq-mark cq-cmd" type="button" data-cq-copy="git clone https://github.com/rascode/firehorse.git" aria-label="Copy the command: git clone firehorse"><span class="cq-ps" aria-hidden="true">$</span><span class="cq-git">git clone</span><span class="cq-repo"><i aria-hidden="true"></i>firehorse</span><span class="cq-caret" aria-hidden="true"></span></button>
 </div>
 </div>
-
-<!-- The six levels, one card each, linking to their pages (wave 6C, Rascode 00:16: the interactive exploded view is retired here until it is ready) -->
-<ol class="sx6" role="list">
-<li><a class="sx6-i" href="/tokens/" style="--_t: var(--fh-tone-sky)"><span data-fh-size="md"><b class="fh-cube" data-tone="sky" data-fh="CUB-1.2">01</b></span><span class="sx6-h"><b>Tokens</b><small class="sx-mono">What everything reads</small></span><p>Colour, space, size, radius and type as custom properties. Change <code>--fh-tone-sky</code> once and every level above follows.</p><i class="fh-icon fh-icon--arrow-up-right sx6-go" aria-hidden="true"></i></a></li>
-<li><a class="sx6-i" href="/parts/" style="--_t: var(--fh-tone-violet)"><span data-fh-size="md"><b class="fh-cube" data-tone="violet" data-fh="CUB-1.2">02</b></span><span class="sx6-h"><b>Parts</b><small class="sx-mono">The atoms</small></span><p>Button, Cube, Badge, Node and Stamp among 17 parts, each on one rail of the size scale, set with <code>data-fh-size</code>.</p><i class="fh-icon fh-icon--arrow-up-right sx6-go" aria-hidden="true"></i></a></li>
-<li><a class="sx6-i" href="/components/" style="--_t: var(--fh-tone-teal)"><span data-fh-size="md"><b class="fh-cube" data-tone="teal" data-fh="CUB-1.2">03</b></span><span class="sx6-h"><b>Components</b><small class="sx-mono">Parts, combined</small></span><p>A labelled field is <code>fh-field</code> holding a label and an <code>fh-input</code>, with its Index ID in <code>data-fh</code>.</p><i class="fh-icon fh-icon--arrow-up-right sx6-go" aria-hidden="true"></i></a></li>
-<li><a class="sx6-i" href="/patterns/" style="--_t: var(--fh-tone-amber)"><span data-fh-size="md"><b class="fh-cube" data-tone="amber" data-fh="CUB-1.2">04</b></span><span class="sx6-h"><b>Patterns</b><small class="sx-mono">Arrangements</small></span><p>Components arranged so a common task looks the same everywhere: menus as rows, the facts list.</p><i class="fh-icon fh-icon--arrow-up-right sx6-go" aria-hidden="true"></i></a></li>
-<li><a class="sx6-i" href="/sections/" style="--_t: var(--fh-root)"><span data-fh-size="md"><b class="fh-cube" data-tone="accent" data-fh="CUB-1.2">05</b></span><span class="sx6-h"><b>Sections</b><small class="sx-mono">Bands of a page</small></span><p>Patterns grouped into one band of a page, with its own heading and one job, like <code>Work with Rascode</code>.</p><i class="fh-icon fh-icon--arrow-up-right sx6-go" aria-hidden="true"></i></a></li>
-<li><a class="sx6-i" href="/layouts/" style="--_t: var(--fh-tone-lime)"><span data-fh-size="md"><b class="fh-cube" data-tone="lime" data-fh="CUB-1.2">06</b></span><span class="sx6-h"><b>Layouts</b><small class="sx-mono">What ships</small></span><p>Sections stacked into a whole page. This home page is one: the hero, the levels, Explore, Clone it, Start here and Work with Rascode.</p><i class="fh-icon fh-icon--arrow-up-right sx6-go" aria-hidden="true"></i></a></li>
-</ol>
-
-</section>
-
-<!-- 05 · Explore: Index tiles (TIL-1.1) -->
-<section class="hm" aria-labelledby="ex-title">
-<header class="site-section-head">
-<b class="fh-cube" data-fh="CUB-1" data-tone="accent" data-fh-size="md">05</b>
-<h2 class="site-section-head__title">Explore</h2>
-<p class="site-section-head__desc">42 families, six levels</p>
-</header>
-<div class="hm-head">
-<div>
-<h2 id="ex-title" class="hm-h2">Every part.<br><em>One click to copy.</em></h2>
-</div>
-<div class="hm-side">
-<p class="hm-lede">Each level opens on live parts and components. Every one copies its markup, with its Index ID, in a click; or <code>git clone</code> the whole system and make it yours.</p>
-<span class="fh-action">42 families, six levels<i class="fh-icon fh-icon--arrow-right" aria-hidden="true"></i></span>
-</div>
-</div>
-<ul class="fh-tiles fh-tiles--lg ex-tiles" data-fh="TIL-1.1">
-<li><a class="fh-tile" href="/guidelines/" data-tone="teal" data-fh="TIL"><span class="fh-tile__cube"><i class="fh-icon fh-icon--list-checks" aria-hidden="true"></i></span><small class="fh-tile__eyebrow">01 · Guide</small><b class="fh-tile__title">Guidelines</b><span class="fh-tile__note">The rules Firehorse and every Rascode design system follow.</span></a></li>
-<li><a class="fh-tile" href="/tokens/" data-tone="sky" data-fh="TIL"><span class="fh-tile__cube"><i class="fh-icon fh-icon--layers" aria-hidden="true"></i></span><small class="fh-tile__eyebrow">02 · 9 token sets</small><b class="fh-tile__title">Tokens</b><span class="fh-tile__note">Space, colour, type, radius and elevation as custom properties.</span></a></li>
-<li><a class="fh-tile" href="/parts/" data-tone="violet" data-fh="TIL"><span class="fh-tile__cube"><i class="fh-icon fh-icon--box" aria-hidden="true"></i></span><small class="fh-tile__eyebrow">03 · 17 parts</small><b class="fh-tile__title">Parts</b><span class="fh-tile__note">Button, Cube, Badge, Field and the other atoms, each on one size rail.</span></a></li>
-<li><a class="fh-tile" href="/components/" data-tone="teal" data-fh="TIL"><span class="fh-tile__cube"><i class="fh-icon fh-icon--panels-top-left" aria-hidden="true"></i></span><small class="fh-tile__eyebrow">04 · 14 components</small><b class="fh-tile__title">Components</b><span class="fh-tile__note">Parts combined, from the labelled field to the table.</span></a></li>
-<li><a class="fh-tile" href="/patterns/" data-tone="amber" data-fh="TIL"><span class="fh-tile__cube"><i class="fh-icon fh-icon--layout-grid" aria-hidden="true"></i></span><small class="fh-tile__eyebrow">05 · 2 patterns</small><b class="fh-tile__title">Patterns</b><span class="fh-tile__note">Menus as rows and the facts list, so common tasks look the same.</span></a></li>
-<li><a class="fh-tile" href="/components/labelled-fields/" data-tone="teal" data-fh="TIL"><span class="fh-tile__cube"><i class="fh-icon fh-icon--square-pen" aria-hidden="true"></i></span><small class="fh-tile__eyebrow">06 · 4 components</small><b class="fh-tile__title">Fields</b><span class="fh-tile__note">Labelled, range, progress and dictation fields.</span></a></li>
-<li><a class="fh-tile" href="/components/table-components/" data-tone="violet" data-fh="TIL"><span class="fh-tile__cube"><i class="fh-icon fh-icon--table-2" aria-hidden="true"></i></span><small class="fh-tile__eyebrow">07 · 4 components</small><b class="fh-tile__title">Data</b><span class="fh-tile__note">Tables, rows, options and action rails.</span></a></li>
-<li><a class="fh-tile" href="/tokens/tones/" data-tone="fuchsia" data-fh="TIL"><span class="fh-tile__cube"><i class="fh-icon fh-icon--palette" aria-hidden="true"></i></span><small class="fh-tile__eyebrow">08 · Tokens</small><b class="fh-tile__title">Theming</b><span class="fh-tile__note">Nine tones and the neutral ramp; switch themes with data-fh-theme.</span></a></li>
-<li><a class="fh-tile" href="/agents/" data-tone="sky" data-fh="TIL"><span class="fh-tile__cube"><i class="fh-icon fh-icon--bot" aria-hidden="true"></i></span><small class="fh-tile__eyebrow">09 · Guide</small><b class="fh-tile__title">Agents</b><span class="fh-tile__note">The agent contract, the Index, llms.txt and Schema.org data from your components.</span></a></li>
-<li><a class="fh-tile" href="/developer/" data-tone="rose" data-fh="TIL"><span class="fh-tile__cube"><i class="fh-icon fh-icon--code" aria-hidden="true"></i></span><small class="fh-tile__eyebrow">10 · Guide</small><b class="fh-tile__title">Developer portal</b><span class="fh-tile__note">How the source is organised, every CSS module and the cascade order.</span></a></li>
-<li><a class="fh-tile" href="/pro/" data-tone="lime" data-fh="TIL"><span class="fh-tile__cube"><i class="fh-icon fh-icon--sparkles" aria-hidden="true"></i></span><small class="fh-tile__eyebrow">11 · Plans</small><b class="fh-tile__title">Pro</b><span class="fh-tile__note">Firehorse Pro, priced per project, with model usage kept separate.</span></a></li>
-<li><a class="fh-tile" href="/stable/" data-tone="rose" data-fh="TIL"><span class="fh-tile__cube"><i class="fh-icon fh-icon--file-text" aria-hidden="true"></i></span><small class="fh-tile__eyebrow">12 · Articles</small><b class="fh-tile__title">The Stable</b><span class="fh-tile__note">Articles on how Firehorse is built and used.</span></a></li>
+<div class="site-system-grids">
+<ul class="fh-tiles fh-tiles--lg site-system-levels" data-fh="TIL-1.1">
+<li><a class="fh-tile" href="/tokens/" data-tone="sky" data-fh="TIL"><span class="fh-tile__cube"><i class="fh-icon fh-icon--layers" aria-hidden="true"></i></span><small class="fh-tile__eyebrow">01 · 9 token sets</small><b class="fh-tile__title">Tokens</b><span class="fh-tile__note">Colour, space, size, radius and type as custom properties.</span></a></li>
+<li><a class="fh-tile" href="/parts/" data-tone="violet" data-fh="TIL"><span class="fh-tile__cube"><i class="fh-icon fh-icon--box" aria-hidden="true"></i></span><small class="fh-tile__eyebrow">02 · 17 parts</small><b class="fh-tile__title">Parts</b><span class="fh-tile__note">Button, Cube, Badge, Node and Stamp among 17 parts, each on one rail of the size scale, set with data-fh-size.</span></a></li>
+<li><a class="fh-tile" href="/components/" data-tone="teal" data-fh="TIL"><span class="fh-tile__cube"><i class="fh-icon fh-icon--panels-top-left" aria-hidden="true"></i></span><small class="fh-tile__eyebrow">03 · 14 components</small><b class="fh-tile__title">Components</b><span class="fh-tile__note">A labelled field is fh-field holding a label and an fh-input, with its Index ID in data-fh.</span></a></li>
+<li><a class="fh-tile" href="/patterns/" data-tone="amber" data-fh="TIL"><span class="fh-tile__cube"><i class="fh-icon fh-icon--layout-grid" aria-hidden="true"></i></span><small class="fh-tile__eyebrow">04 · 2 patterns</small><b class="fh-tile__title">Patterns</b><span class="fh-tile__note">Components arranged so a common task looks the same everywhere: menus as rows, the facts list.</span></a></li>
+<li><a class="fh-tile" href="/sections/" data-tone="accent" data-fh="TIL"><span class="fh-tile__cube"><i class="fh-icon fh-icon--rows-3" aria-hidden="true"></i></span><small class="fh-tile__eyebrow">05 · Coming soon</small><b class="fh-tile__title">Sections</b><span class="fh-tile__note">Patterns grouped into one band of a page, with its own heading and one job, like Work with Rascode.</span></a></li>
+<li><a class="fh-tile" href="/layouts/" data-tone="lime" data-fh="TIL"><span class="fh-tile__cube"><i class="fh-icon fh-icon--columns-3" aria-hidden="true"></i></span><small class="fh-tile__eyebrow">06 · Coming soon</small><b class="fh-tile__title">Layouts</b><span class="fh-tile__note">Sections stacked into a whole page.</span></a></li>
 </ul>
+<ul class="fh-tiles fh-tiles--lg site-system-more" data-fh="TIL-1.1">
+<li><a class="fh-tile" href="/agents/" data-tone="sky" data-fh="TIL"><span class="fh-tile__cube"><i class="fh-icon fh-icon--bot" aria-hidden="true"></i></span><small class="fh-tile__eyebrow">07 · Guide</small><b class="fh-tile__title">Agents</b><span class="fh-tile__note">The agent contract, the Index, llms.txt and Schema.org data from your components.</span></a></li>
+<li><a class="fh-tile" href="/developer/" data-tone="rose" data-fh="TIL"><span class="fh-tile__cube"><i class="fh-icon fh-icon--code" aria-hidden="true"></i></span><small class="fh-tile__eyebrow">08 · Coming soon</small><b class="fh-tile__title">Developer portal</b><span class="fh-tile__note">How the source is organised, every CSS module and the cascade order.</span></a></li>
+<li><a class="fh-tile" href="/pro/" data-tone="lime" data-fh="TIL"><span class="fh-tile__cube"><i class="fh-icon fh-icon--sparkles" aria-hidden="true"></i></span><small class="fh-tile__eyebrow">09 · Accepting early access requests</small><b class="fh-tile__title">Pro</b><span class="fh-tile__note">Firehorse Pro, priced per project, with model usage kept separate.</span></a></li>
+<li><a class="fh-tile" href="/stable/" data-tone="rose" data-fh="TIL"><span class="fh-tile__cube"><i class="fh-icon fh-icon--file-text" aria-hidden="true"></i></span><small class="fh-tile__eyebrow">10 · Articles</small><b class="fh-tile__title">The Stable</b><span class="fh-tile__note">Articles on how Firehorse is built and used.</span></a></li>
+</ul>
+</div>
 </section>
 
 
