@@ -1,16 +1,16 @@
 {
   "name": "Firehorse Index",
   "version": "1.1.3",
-  "url": "https://firehorse.rascode.dev/agent/index.md",
+  "url": "https://firehorse.design/agent/index.md",
   "system": {
     "key": "firehorse",
     "name": "Firehorse",
     "version": "1.1.3",
     "prefix": "fh-",
     "attribute": "data-fh",
-    "site": "https://firehorse.rascode.dev",
-    "index": "https://firehorse.rascode.dev/index.json",
-    "reference": "<meta name=\"design-system\" content=\"firehorse@1.1.3\">\n<link rel=\"design-system\" href=\"https://firehorse.rascode.dev/index.json\">"
+    "site": "https://firehorse.design",
+    "index": "https://firehorse.design/index.json",
+    "reference": "<meta name=\"design-system\" content=\"firehorse@1.1.3\">\n<link rel=\"design-system\" href=\"https://firehorse.design/index.json\">"
   },
   "families": [
     {
@@ -19,7 +19,7 @@
       "section": "Foundations",
       "anchor": "foundations",
       "page": "/foundations/",
-      "url": "https://firehorse.rascode.dev/tokens/neutrals/",
+      "url": "https://firehorse.design/tokens/neutrals/",
       "summary": "The one gray ramp every surface, line and text colour is mixed from, darkest first. Click a value to copy it.",
       "classes": [
         "fh-swatch-cards",
@@ -63,7 +63,7 @@
       "section": "Foundations",
       "anchor": "foundations",
       "page": "/foundations/",
-      "url": "https://firehorse.rascode.dev/tokens/tones/",
+      "url": "https://firehorse.design/tokens/tones/",
       "summary": "Category colour. Set data-tone once; everything inside follows. Each tone is two colours: the fill (the cube: dots, cubes, bars and solid blocks), the same vivid colour on light and dark, and the ink (the name: text in the tone), held at 4.5:1 on the canvas. Click a value to copy it.",
       "classes": [
         "fh-swatch-cards",
@@ -107,7 +107,7 @@
       "section": "Foundations",
       "anchor": "foundations",
       "page": "/foundations/",
-      "url": "https://firehorse.rascode.dev/tokens/type/",
+      "url": "https://firehorse.design/tokens/type/",
       "summary": "One ladder of 13 steps and a role for every kind of text, generated from src/tokens/type.config.json. Steps 1 to 5 are fixed text sizes; steps 6 to 13 grow with the container they sit in. Every role names a step, a family, a weight, a leading, a tracking and a colour, as --fh-type-<role> tokens; parts read roles, never steps.",
       "classes": [
         "fh-type-scale",
@@ -235,7 +235,7 @@
       "section": "Foundations",
       "anchor": "foundations",
       "page": "/foundations/",
-      "url": "https://firehorse.rascode.dev/tokens/spacing/",
+      "url": "https://firehorse.design/tokens/spacing/",
       "summary": "Fourteen steps, numbered in order: --fh-space-1 is the smallest (2px), --fh-space-14 the largest (96px). A hairline is --fh-border-thin, not a space. Every inset, gap and margin in Firehorse reads one of these, or a size, density or spacer token built on them: never a raw length.",
       "classes": [
         "fh-space-scale"
@@ -259,7 +259,7 @@
       "section": "Foundations",
       "anchor": "foundations",
       "page": "/foundations/",
-      "url": "https://firehorse.rascode.dev/tokens/radius/",
+      "url": "https://firehorse.design/tokens/radius/",
       "summary": "--fh-radius-*",
       "classes": [
         "fh-radius-scale"
@@ -283,7 +283,7 @@
       "section": "Foundations",
       "anchor": "foundations",
       "page": "/foundations/",
-      "url": "https://firehorse.rascode.dev/tokens/elevation/",
+      "url": "https://firehorse.design/tokens/elevation/",
       "summary": "Drop shadows are a theme setting, data-fh-shadow (or \"shadow\" in a theme's config): none, hint (the default: no shadow on panels, bars, cards and rows, a barely visible one under menus and overlays), soft or full. A style that asks for a shadow keeps it, like the convex button (data-fh-button=\"convex\"): bends out at rest, the shadow inverts on hover, it sinks on press.",
       "classes": [
         "fh-cluster",
@@ -309,7 +309,7 @@
       "section": "Foundations",
       "anchor": "foundations",
       "page": "/foundations/",
-      "url": "https://firehorse.rascode.dev/tokens/size-scale/",
+      "url": "https://firehorse.design/tokens/size-scale/",
       "summary": "Five steps, XS to XL, set with data-fh-size on any element. Every part reads its step's control height, inline height, inset, icon, gap, corner and avatar; the text changes only at the ends. Each row below is drawn by the scale itself.",
       "classes": [
         "fh-size-scale__row",
@@ -432,7 +432,7 @@
       "section": "Foundations",
       "anchor": "foundations",
       "page": "/foundations/",
-      "url": "https://firehorse.rascode.dev/tokens/density/",
+      "url": "https://firehorse.design/tokens/density/",
       "summary": "Three densities, Compress, Standard and Spacious, set with data-fh-density: how tight a layout packs, apart from the size of its parts. The standard spacer is fifteen tokens, one for each size step and density, each a step of the space scale; --fh-spacer is the one in effect wherever it is read. Each square below is --fh-spacer in its own cell.",
       "classes": [],
       "markup": "<div data-fh-size=\"xs\" data-fh-density=\"compress\"><i></i><code>--fh-spacer-xs-compress · 0.25rem</code></div>",
@@ -630,7 +630,7 @@
       "section": "Foundations",
       "anchor": "foundations",
       "page": "/foundations/",
-      "url": "https://firehorse.rascode.dev/tokens/widths/",
+      "url": "https://firehorse.design/tokens/widths/",
       "summary": "Five tiers, measured on containers, never the screen. A container query may only use 30rem, 48rem, 64rem or 80rem; tiers change layout, never the size of parts.",
       "classes": [],
       "markup": "<div><b>Compact</b><code>under 30rem</code><i style=\"--w: 4rem\"></i></div>",
@@ -718,7 +718,7 @@
       "section": "Foundations",
       "anchor": "foundations",
       "page": "/foundations/",
-      "url": "https://firehorse.rascode.dev/foundations/text-align-helpers/",
+      "url": "https://firehorse.design/foundations/text-align-helpers/",
       "summary": "fh-text-start, fh-text-center, fh-text-end. Also z and measure tokens: --fh-z-raised, --fh-z-drawer, --fh-measure-narrow.",
       "classes": [
         "fh-text-start",
@@ -800,7 +800,7 @@
       "section": "Foundations",
       "anchor": "foundations",
       "page": "/foundations/",
-      "url": "https://firehorse.rascode.dev/foundations/target-floor/",
+      "url": "https://firehorse.design/foundations/target-floor/",
       "summary": "The smallest hit area on a fine pointer is --fh-target-floor (1rem), in both directions. A control drawn smaller keeps its size and grows the hit area around it. Coarse pointers keep --fh-tap-target. Each family is at its smallest size.",
       "classes": [
         "fh-target-floor",
@@ -906,7 +906,7 @@
       "section": "Foundations",
       "anchor": "motion",
       "page": "/foundations/",
-      "url": "https://firehorse.rascode.dev/foundations/the-motion-layer/",
+      "url": "https://firehorse.design/foundations/the-motion-layer/",
       "summary": "Motion you opt into, not a library you load. It runs on the platform (transitions, @starting-style, scroll-driven animations), stays inside prefers-reduced-motion, and stops when nobody can see it.",
       "classes": [
         "fh-card",
@@ -1071,7 +1071,7 @@
       "section": "Foundations",
       "anchor": "rotator",
       "page": "/foundations/",
-      "url": "https://firehorse.rascode.dev/foundations/word-rotator/",
+      "url": "https://firehorse.design/foundations/word-rotator/",
       "summary": "The rolling word, without the usual wiring: no library, no word array in a script, no timers. Write the words in the markup and they take turns; change them by editing the HTML. --walk gives each word a step of the root colour's own family, held to a lightness that reads on each scheme. In a headline, or inside a paragraph.",
       "classes": [
         "fh-display-2",
@@ -1143,7 +1143,7 @@
       "section": "Motion",
       "anchor": "motion",
       "page": "/motion/",
-      "url": "https://firehorse.rascode.dev/motion/motion/",
+      "url": "https://firehorse.design/motion/motion/",
       "summary": "",
       "classes": [
         "fh-motion-tile",
@@ -1662,7 +1662,7 @@
       "section": "Layout",
       "anchor": "layout",
       "page": "/layout/",
-      "url": "https://firehorse.rascode.dev/layout/stack/",
+      "url": "https://firehorse.design/layout/stack/",
       "summary": ".fh-stack · --2xs … --2xl",
       "classes": [
         "fh-stack",
@@ -1765,7 +1765,7 @@
       "section": "Layout",
       "anchor": "layout",
       "page": "/layout/",
-      "url": "https://firehorse.rascode.dev/layout/cluster/",
+      "url": "https://firehorse.design/layout/cluster/",
       "summary": ".fh-cluster · --between · --end",
       "classes": [
         "fh-cluster",
@@ -1860,7 +1860,7 @@
       "section": "Layout",
       "anchor": "layout",
       "page": "/layout/",
-      "url": "https://firehorse.rascode.dev/layout/auto-grid/",
+      "url": "https://firehorse.design/layout/auto-grid/",
       "summary": ".fh-grid[data-cols]",
       "classes": [
         "fh-grid",
@@ -1888,7 +1888,7 @@
       "section": "Columns",
       "anchor": "columns",
       "page": "/layout/",
-      "url": "https://firehorse.rascode.dev/layout/spacer/",
+      "url": "https://firehorse.design/layout/spacer/",
       "summary": ".fh-spacer · --fh-spacer",
       "classes": [
         "fh-chip",
@@ -1968,7 +1968,7 @@
       "section": "Columns",
       "anchor": "c-cols",
       "page": "/layout/",
-      "url": "https://firehorse.rascode.dev/layout/columns/",
+      "url": "https://firehorse.design/layout/columns/",
       "summary": "The grid itself. data-cols=\"16\" for the finer one; a child .fh-cols[data-subgrid] keeps nested content on the parent's lines.",
       "classes": [
         "fh-cols",
@@ -2122,7 +2122,7 @@
       "section": "Columns",
       "anchor": "c-guides",
       "page": "/layout/",
-      "url": "https://firehorse.rascode.dev/layout/guides/",
+      "url": "https://firehorse.design/layout/guides/",
       "summary": "Designer overlays over the whole page, in CSS. Put any mix of the words in data-fh-guides on <html>; on this site, turn them on from the theme panel. They never take clicks.",
       "classes": [
         "fh-chip"
@@ -2249,7 +2249,7 @@
       "section": "",
       "anchor": "l-masthead",
       "page": "/layout/",
-      "url": "https://firehorse.rascode.dev/layout/masthead/",
+      "url": "https://firehorse.design/layout/masthead/",
       "summary": "The head of a page or app. The header is a glass panel with a large caption: number left in the tone, title right, an etched rule under both. --bar is the one-line top bar, the client's round logo first (__mark); --split puts the caption and the tools in two pills with the page between them. The lockup is a hero's sign-off: the wordmark, an etched line from it to the edge, and the headline split by the line, its rolling word in the root colour's family. --app is the app bar on the sidebar's frost panel: a lead with the sidebar cube, summary chips with cards, and tools. Three layouts of it share that panel and content: centred (as is), --app-inline (a one-line readout after the lead, etched rules between items) and --app-tiles (each item a sidebar row tile with its cube, the tools past an etched rule). --app-crumbs puts a crumb trail where the lead was, with no summary: an area crumb that opens the areas and one record crumb (its cube and name) that opens a switcher; two levels at most, a soft progress arrow between them, the drop-down chevron on hover only. Shown over a picture so the frost reads.",
       "classes": [
         "fh-masthead",
@@ -3912,7 +3912,7 @@
       "section": "Backdrop",
       "anchor": "l-backdrop",
       "page": "/layout/",
-      "url": "https://firehorse.rascode.dev/layout/backdrop/",
+      "url": "https://firehorse.design/layout/backdrop/",
       "summary": "A quiet abstract picture behind a whole page or app: soft tone fields under the sign-in page's etched contours, fixed to the viewport, or a blueprint sheet with data-fh-backdrop=\"blueprint\". --fh-backdrop-strength sets how much tone or grid shows. A grid of option tiles with data-fh-backdrop-select picks the backdrop and remembers it. Glass over it frosts by --fh-frost (0–1), a theme token; a range with data-fh-frost-select dials it live and remembers it. The frost line frosts the art behind a hero from a line down, with a hard edge: --fh-backdrop-frost-from places the line.",
       "classes": [
         "fh-backdrop",
@@ -4163,7 +4163,7 @@
       "section": "Forms",
       "anchor": "forms",
       "page": "/forms/",
-      "url": "https://firehorse.rascode.dev/forms/sign-in-and-sign-up/",
+      "url": "https://firehorse.design/forms/sign-in-and-sign-up/",
       "summary": "Four layouts, all container-sized. Split puts the art beside the form and moves it on top in narrow slots; Card floats the form over full-bleed art; Glass frosts the form over the art; Plain is the form alone.",
       "classes": [
         "fh-auth",
@@ -5031,7 +5031,7 @@
       "section": "Fields & choices",
       "anchor": "c-form",
       "page": "/forms/",
-      "url": "https://firehorse.rascode.dev/parts/fields/",
+      "url": "https://firehorse.design/parts/fields/",
       "summary": "The \"Required\" chip comes from the input's own required attribute and settles to \"Done\" once the field is valid. Errors only show after the visitor has interacted, or at once with aria-invalid=\"true\" (for errors the server sends back).",
       "classes": [
         "fh-cluster",
@@ -5845,7 +5845,7 @@
       "section": "Fields & choices",
       "anchor": "c-segment",
       "page": "/forms/",
-      "url": "https://firehorse.rascode.dev/parts/segment-switches/",
+      "url": "https://firehorse.design/parts/segment-switches/",
       "summary": "One etched pill of choices, or a toggle between states. The switch is links, buttons or real radios with one current, tinted; its entity chips match it. The rolling toggle is one solid pill whose word rolls; the mode toggle fills the pressed one, with buttons, icons or radios, and stacks only when told to. On the control rail: as tall as a button or a field beside it. It never wraps or stacks on its own; it scrolls inside itself. Neutral. Each row runs extra small to extra large.",
       "classes": [
         "fh-cluster",
@@ -6030,7 +6030,7 @@
       "section": "Fields & choices",
       "anchor": "c-choice",
       "page": "/forms/",
-      "url": "https://firehorse.rascode.dev/parts/choices/",
+      "url": "https://firehorse.design/parts/choices/",
       "summary": "Real radios and checkboxes under the styling, so they submit with the form and work with the keyboard. The radio switch is the Segment switch (SEG-1.3, SEG-2.4).",
       "classes": [
         "fh-choice-row",
@@ -6102,7 +6102,7 @@
       "section": "Fields & choices",
       "anchor": "c-option",
       "page": "/forms/",
-      "url": "https://firehorse.rascode.dev/components/options/",
+      "url": "https://firehorse.design/components/options/",
       "summary": "A pick: a preview, a name, a quiet note and a check when it is the one picked. A row (the Display menu, the level switcher, sort, fields and filters: in a list the rows share their columns) or a tile (a backdrop, a typeface, a photo, a colour). Neutral unless it takes a tone; hover never turns the accent. Each row runs extra small to extra large.",
       "classes": [
         "fh-cluster",
@@ -6441,7 +6441,7 @@
       "section": "Fields & choices",
       "anchor": "c-upload",
       "page": "/forms/",
-      "url": "https://firehorse.rascode.dev/parts/uploads/",
+      "url": "https://firehorse.design/parts/uploads/",
       "summary": "A dropzone over a real file input. Compact is one control tall, as tall as a field beside it; the full dropzone takes its inset from twice the control inset and its icon at twice the icon rail. data-fh-size sets both, density never does. Neutral: with no tone the icon is the muted ink and hover deepens the etch in the ink, never the accent; data-tone colours it. No ground unless data-fh-field-bg sets one. Busy turns the icon into the spinner; invalid draws a solid danger edge and the error line.",
       "classes": [
         "fh-cluster",
@@ -6630,7 +6630,7 @@
       "section": "Fields & choices",
       "anchor": "c-image-field",
       "page": "/forms/",
-      "url": "https://firehorse.rascode.dev/forms/image-field/",
+      "url": "https://firehorse.design/forms/image-field/",
       "summary": "One image: the avatar preview (person is a circle; org, agent, record and goal are rounded squares), then a Segmented control with Upload (the compact dropzone: drop, paste, browse), From a URL (the host fetches; the pane shows idle, loading, error and ready through data-state) and, with data-icons, Icon (a search over the icon set, a scrolling grid and a tone). An inherited value shows its source and Reset. dist/image-field.js switches panes, previews the file and dispatches fh-image-field:change. Several images stay on the dropzone.",
       "classes": [
         "fh-image-field",
@@ -6966,7 +6966,7 @@
       "section": "Fields & choices",
       "anchor": "c-tags",
       "page": "/forms/",
-      "url": "https://firehorse.rascode.dev/forms/tag-field/",
+      "url": "https://firehorse.design/forms/tag-field/",
       "summary": "Toned chips with a remove button and an input in one field. The inline variant adds no chrome until it is used: a text link with no tags, then a small round plus that opens room for one more.",
       "classes": [
         "fh-field",
@@ -7118,7 +7118,7 @@
       "section": "Fields & choices",
       "anchor": "c-entity",
       "page": "/forms/",
-      "url": "https://firehorse.rascode.dev/forms/entity-picker/",
+      "url": "https://firehorse.design/forms/entity-picker/",
       "summary": "Choose an account, person or client by its identity: avatar, an etch line, the name and a second line, a figure for the use case, then the chevron. The open list groups its options, and each option is the same row as the selection. Real radios underneath, so it submits and takes arrow keys with no script; firehorse.js mirrors the pick into the trigger and fires fh:entity.",
       "classes": [
         "fh-field",
@@ -7330,7 +7330,7 @@
       "section": "Data",
       "anchor": "c-datatable",
       "page": "/data/",
-      "url": "https://firehorse.rascode.dev/data/datatable/",
+      "url": "https://firehorse.design/data/datatable/",
       "summary": "Fields and rows in, a database out: search, filters, multi-sort, grouping with totals, three views and expandable rows. Every value is drawn by the data display contract (renderValue(), the Values parts): status as dot and word in a cell and a chip on a card or lane, money with its currency, people as avatars. Rest on a header, or press its Display as button, to show that column another way the contract allows; your pick stays in this browser. expand: true opens a row's other fields under it as a record table.",
       "classes": [
         "fh-dt",
@@ -8484,7 +8484,7 @@
       "section": "Table",
       "anchor": "c-table",
       "page": "/data/",
-      "url": "https://firehorse.rascode.dev/data/table/",
+      "url": "https://firehorse.design/data/table/",
       "summary": "Static markup, or table.js from the same fields and rows the datatable takes (fields mode, no toolbar): every cell a Values part, each header naming its field and each cell its raw value, so any viewer can re-display a column from its Display as button. With fh-table--reflow, rows turn into labelled cards when the slot is under 36rem. fh-table__head in the caption is a title with a count chip.",
       "classes": [
         "fh-table-wrap",
@@ -10529,7 +10529,7 @@
       "section": "Metrics",
       "anchor": "a-metric",
       "page": "/data/",
-      "url": "https://firehorse.rascode.dev/data/metric-tiles/",
+      "url": "https://firehorse.design/data/metric-tiles/",
       "summary": "Drawn from data by metrics.js: the figure, its delta, a ratio and the people come from the data display contract's metric context, so an amount reads $48.2K with its change, a share is a ring, a bar or a meter against its target, and a team is a count beside its avatars. One fact per tile: label with an icon, the value, a line under it and where it came from. As many across as fit. Add an fh-progress for a share done, --needed for a fact still to fill in, or make the tile an <a> to open its area. --spread puts the label and description at the top and the value at the bottom, with a wide gap. __row holds avatars, counts and chips. __more is an etched line with a chevron: open, the tile grows in place and shows its detail, so the chevron stays under the pointer; use --full when the detail needs room. __delta shows the change (data-trend; data-good=\"down\" where down is good), and a sparkline, ring or meter drops in as it is.",
       "classes": [
         "fh-metric",
@@ -11836,7 +11836,7 @@
       "section": "Values",
       "anchor": "values",
       "page": "/data/",
-      "url": "https://firehorse.rascode.dev/data/values/",
+      "url": "https://firehorse.design/data/values/",
       "summary": "One part per way of drawing a value: option, options, entity, money, ratio, number, temporal, file, link, flag, prose, text and code. Each variant shows read, edit and --lg.",
       "classes": [
         "fh-cluster",
@@ -12217,7 +12217,7 @@
             "VAL-9.9",
             "VAL-9.10"
           ],
-          "markup": "<div class=\"fh-stack fh-stack--lg\">\n<div class=\"fh-cluster\">\n  <span class=\"fh-value fh-value--link\" data-fh=\"VAL-9.1\"><a class=\"fh-link\" href=\"https://firehorse.rascode.dev/data/\" title=\"https://firehorse.rascode.dev/data/\" data-fh=\"ACT-2.1\">firehorse.rascode.dev/data</a></span>\n  <span class=\"fh-value fh-value--link\" data-mode=\"edit\" data-fh=\"VAL-9.1\"><input class=\"fh-value__input\" type=\"url\" value=\"https://firehorse.rascode.dev/data/\" aria-label=\"Website\"></span>\n  <span class=\"fh-value fh-value--link fh-value--lg\" data-fh=\"VAL-9.1\"><a class=\"fh-link\" href=\"https://firehorse.rascode.dev/data/\" title=\"https://firehorse.rascode.dev/data/\" data-fh=\"ACT-2.1\">firehorse.rascode.dev/data</a></span>\n  <span class=\"fh-value\" data-empty data-fh=\"VAL-9.1\"><span aria-hidden=\"true\">—</span><span class=\"fh-sr-only\">Empty</span></span>\n</div>\n<div class=\"fh-cluster\">\n  <span class=\"fh-value fh-value--email\" data-fh=\"VAL-9.2\"><a class=\"fh-link\" href=\"mailto:ava@northwind.example\" data-fh=\"ACT-2.1\">ava@northwind.example</a></span>\n  <span class=\"fh-value fh-value--email\" data-mode=\"edit\" data-fh=\"VAL-9.2\"><input class=\"fh-value__input\" type=\"email\" value=\"ava@northwind.example\" aria-label=\"Email\"></span>\n  <span class=\"fh-value fh-value--email fh-value--lg\" data-fh=\"VAL-9.2\"><a class=\"fh-link\" href=\"mailto:ava@northwind.example\" data-fh=\"ACT-2.1\">ava@northwind.example</a></span>\n</div>\n<div class=\"fh-cluster\">\n  <span class=\"fh-value fh-value--phone fh-value--tabular\" data-fh=\"VAL-9.3\"><a class=\"fh-link\" href=\"tel:+17045550142\" data-fh=\"ACT-2.1\">+1 704 555 0142</a></span>\n  <span class=\"fh-value fh-value--phone fh-value--tabular\" data-mode=\"edit\" data-fh=\"VAL-9.3\"><input class=\"fh-value__input\" type=\"tel\" value=\"+1 704 555 0142\" aria-label=\"Phone\"></span>\n  <span class=\"fh-value fh-value--phone fh-value--tabular fh-value--lg\" data-fh=\"VAL-9.3\"><a class=\"fh-link\" href=\"tel:+17045550142\" data-fh=\"ACT-2.1\">+1 704 555 0142</a></span>\n</div>\n<div class=\"fh-cluster\">\n  <span class=\"fh-value fh-value--link-chip\" data-fh=\"VAL-9.4\"><a class=\"fh-chip fh-chip--sm\" data-tone=\"sky\" href=\"https://firehorse.rascode.dev/\" data-fh=\"CHP\"><i class=\"fh-icon fh-icon--link\" aria-hidden=\"true\"></i>firehorse.rascode.dev</a></span>\n  <span class=\"fh-value fh-value--link-chip\" data-mode=\"edit\" data-fh=\"VAL-9.4\"><span class=\"fh-chip fh-chip--sm\" data-tone=\"sky\" data-fh=\"CHP\"><i class=\"fh-icon fh-icon--link\" aria-hidden=\"true\"></i><input class=\"fh-value__input\" type=\"url\" value=\"firehorse.rascode.dev\" aria-label=\"Website\"></span></span>\n  <span class=\"fh-value fh-value--link-chip fh-value--lg\" data-fh=\"VAL-9.4\"><a class=\"fh-chip\" data-tone=\"sky\" href=\"https://firehorse.rascode.dev/\" data-fh=\"CHP\"><i class=\"fh-icon fh-icon--link\" aria-hidden=\"true\"></i>firehorse.rascode.dev</a></span>\n</div>\n<div class=\"fh-cluster\">\n  <span class=\"fh-value fh-value--action\" data-fh=\"VAL-9.5\"><a class=\"fh-action\" href=\"#c-values-link\" data-fh=\"ACT-1\">Open invoice</a></span>\n  <span class=\"fh-value fh-value--action\" data-mode=\"edit\" title=\"An action is computed: it stays as it is while editing\" data-fh=\"VAL-9.5\"><a class=\"fh-action\" href=\"#c-values-link\" data-fh=\"ACT-1\">Open invoice</a></span>\n  <span class=\"fh-value fh-value--action fh-value--lg\" data-fh=\"VAL-9.5\"><a class=\"fh-action\" data-fh-size=\"lg\" href=\"#c-values-link\" data-fh=\"ACT-1\">Open invoice</a></span>\n</div>\n<div class=\"fh-stack\">\n  <div class=\"fh-value fh-value--url-input fh-value--field\" data-mode=\"read\" data-fh=\"VAL-9.6\"><div class=\"fh-input-group\" data-fh=\"FLD\"><span>https://</span><input class=\"fh-input\" type=\"url\" value=\"firehorse.rascode.dev/data\" aria-label=\"Website\" readonly data-fh=\"FLD\"></div></div>\n  <div class=\"fh-value fh-value--url-input fh-value--field\" data-mode=\"edit\" data-fh=\"VAL-9.6\"><div class=\"fh-input-group\" data-fh=\"FLD\"><span>https://</span><input class=\"fh-input\" type=\"url\" value=\"firehorse.rascode.dev/data\" aria-label=\"Website\" data-fh=\"FLD\"></div></div>\n  <div class=\"fh-value fh-value--url-input fh-value--field fh-value--lg\" data-mode=\"edit\" data-fh=\"VAL-9.6\"><div class=\"fh-input-group\" data-fh=\"FLD\"><span>https://</span><input class=\"fh-input\" type=\"url\" value=\"firehorse.rascode.dev/data\" aria-label=\"Website\" data-fh=\"FLD\"></div></div>\n</div>\n<div class=\"fh-stack\">\n  <div class=\"fh-value fh-value--email-input fh-value--field\" data-mode=\"read\" data-fh=\"VAL-9.7\"><input class=\"fh-input\" type=\"email\" value=\"ava@northwind.example\" aria-label=\"Email\" readonly data-fh=\"FLD\"></div>\n  <div class=\"fh-value fh-value--email-input fh-value--field\" data-mode=\"edit\" data-fh=\"VAL-9.7\"><input class=\"fh-input\" type=\"email\" value=\"ava@northwind.example\" aria-label=\"Email\" data-fh=\"FLD\"></div>\n  <div class=\"fh-value fh-value--email-input fh-value--field fh-value--lg\" data-mode=\"edit\" data-fh=\"VAL-9.7\"><input class=\"fh-input\" type=\"email\" value=\"ava@northwind.example\" aria-label=\"Email\" data-fh=\"FLD\"></div>\n</div>\n<div class=\"fh-stack\">\n  <div class=\"fh-value fh-value--phone-input fh-value--field\" data-mode=\"read\" data-fh=\"VAL-9.8\"><input class=\"fh-input\" type=\"tel\" value=\"+1 704 555 0142\" aria-label=\"Phone\" readonly data-fh=\"FLD\"></div>\n  <div class=\"fh-value fh-value--phone-input fh-value--field\" data-mode=\"edit\" data-fh=\"VAL-9.8\"><input class=\"fh-input\" type=\"tel\" value=\"+1 704 555 0142\" aria-label=\"Phone\" data-fh=\"FLD\"></div>\n  <div class=\"fh-value fh-value--phone-input fh-value--field fh-value--lg\" data-mode=\"edit\" data-fh=\"VAL-9.8\"><input class=\"fh-input\" type=\"tel\" value=\"+1 704 555 0142\" aria-label=\"Phone\" data-fh=\"FLD\"></div>\n</div>\n<div class=\"fh-cluster\">\n  <span class=\"fh-value fh-value--link-pill\" data-fh=\"VAL-9.9\"><a class=\"fh-eyebrow-pill\" data-tone=\"sky\" data-fh=\"EYE-5.2\" href=\"https://northwind.example/work/pipeline\" title=\"https://northwind.example/work/pipeline\"><span class=\"fh-eyebrow-pill__seg\"><i class=\"fh-icon fh-icon--globe\" aria-hidden=\"true\"></i></span><span class=\"fh-eyebrow-pill__seg fh-value__address\"><span class=\"fh-value__sub\">https://</span><strong>northwind.example</strong><span class=\"fh-value__sub\">/work/pipeline</span></span></a></span>\n  <span class=\"fh-value fh-value--link-pill fh-value--lg\" data-fh=\"VAL-9.9\"><a class=\"fh-eyebrow-pill\" data-tone=\"sky\" data-fh=\"EYE-5.2\" href=\"https://northwind.example/work/pipeline\" title=\"https://northwind.example/work/pipeline\"><span class=\"fh-eyebrow-pill__seg\"><i class=\"fh-icon fh-icon--globe\" aria-hidden=\"true\"></i></span><span class=\"fh-eyebrow-pill__seg fh-value__address\"><span class=\"fh-value__sub\">https://</span><strong>northwind.example</strong><span class=\"fh-value__sub\">/work/pipeline</span></span></a></span>\n</div>\n<div class=\"fh-cluster\">\n  <span class=\"fh-value fh-value--link-pill-short\" data-fh=\"VAL-9.10\"><a class=\"fh-eyebrow-pill\" data-tone=\"sky\" data-fh=\"EYE-5.2\" href=\"https://northwind.example/work/pipeline\" title=\"https://northwind.example/work/pipeline\"><span class=\"fh-eyebrow-pill__seg\"><i class=\"fh-icon fh-icon--globe\" aria-hidden=\"true\"></i></span><span class=\"fh-eyebrow-pill__seg fh-value__address\"><strong>northwind.example</strong></span></a></span>\n  <span class=\"fh-value fh-value--link-pill-short fh-value--lg\" data-fh=\"VAL-9.10\"><a class=\"fh-eyebrow-pill\" data-tone=\"sky\" data-fh=\"EYE-5.2\" href=\"https://northwind.example/work/pipeline\" title=\"https://northwind.example/work/pipeline\"><span class=\"fh-eyebrow-pill__seg\"><i class=\"fh-icon fh-icon--globe\" aria-hidden=\"true\"></i></span><span class=\"fh-eyebrow-pill__seg fh-value__address\"><strong>northwind.example</strong></span></a></span>\n</div>\n</div>",
+          "markup": "<div class=\"fh-stack fh-stack--lg\">\n<div class=\"fh-cluster\">\n  <span class=\"fh-value fh-value--link\" data-fh=\"VAL-9.1\"><a class=\"fh-link\" href=\"https://firehorse.design/data/\" title=\"https://firehorse.design/data/\" data-fh=\"ACT-2.1\">firehorse.design/data</a></span>\n  <span class=\"fh-value fh-value--link\" data-mode=\"edit\" data-fh=\"VAL-9.1\"><input class=\"fh-value__input\" type=\"url\" value=\"https://firehorse.design/data/\" aria-label=\"Website\"></span>\n  <span class=\"fh-value fh-value--link fh-value--lg\" data-fh=\"VAL-9.1\"><a class=\"fh-link\" href=\"https://firehorse.design/data/\" title=\"https://firehorse.design/data/\" data-fh=\"ACT-2.1\">firehorse.design/data</a></span>\n  <span class=\"fh-value\" data-empty data-fh=\"VAL-9.1\"><span aria-hidden=\"true\">—</span><span class=\"fh-sr-only\">Empty</span></span>\n</div>\n<div class=\"fh-cluster\">\n  <span class=\"fh-value fh-value--email\" data-fh=\"VAL-9.2\"><a class=\"fh-link\" href=\"mailto:ava@northwind.example\" data-fh=\"ACT-2.1\">ava@northwind.example</a></span>\n  <span class=\"fh-value fh-value--email\" data-mode=\"edit\" data-fh=\"VAL-9.2\"><input class=\"fh-value__input\" type=\"email\" value=\"ava@northwind.example\" aria-label=\"Email\"></span>\n  <span class=\"fh-value fh-value--email fh-value--lg\" data-fh=\"VAL-9.2\"><a class=\"fh-link\" href=\"mailto:ava@northwind.example\" data-fh=\"ACT-2.1\">ava@northwind.example</a></span>\n</div>\n<div class=\"fh-cluster\">\n  <span class=\"fh-value fh-value--phone fh-value--tabular\" data-fh=\"VAL-9.3\"><a class=\"fh-link\" href=\"tel:+17045550142\" data-fh=\"ACT-2.1\">+1 704 555 0142</a></span>\n  <span class=\"fh-value fh-value--phone fh-value--tabular\" data-mode=\"edit\" data-fh=\"VAL-9.3\"><input class=\"fh-value__input\" type=\"tel\" value=\"+1 704 555 0142\" aria-label=\"Phone\"></span>\n  <span class=\"fh-value fh-value--phone fh-value--tabular fh-value--lg\" data-fh=\"VAL-9.3\"><a class=\"fh-link\" href=\"tel:+17045550142\" data-fh=\"ACT-2.1\">+1 704 555 0142</a></span>\n</div>\n<div class=\"fh-cluster\">\n  <span class=\"fh-value fh-value--link-chip\" data-fh=\"VAL-9.4\"><a class=\"fh-chip fh-chip--sm\" data-tone=\"sky\" href=\"https://firehorse.design/\" data-fh=\"CHP\"><i class=\"fh-icon fh-icon--link\" aria-hidden=\"true\"></i>firehorse.design</a></span>\n  <span class=\"fh-value fh-value--link-chip\" data-mode=\"edit\" data-fh=\"VAL-9.4\"><span class=\"fh-chip fh-chip--sm\" data-tone=\"sky\" data-fh=\"CHP\"><i class=\"fh-icon fh-icon--link\" aria-hidden=\"true\"></i><input class=\"fh-value__input\" type=\"url\" value=\"firehorse.design\" aria-label=\"Website\"></span></span>\n  <span class=\"fh-value fh-value--link-chip fh-value--lg\" data-fh=\"VAL-9.4\"><a class=\"fh-chip\" data-tone=\"sky\" href=\"https://firehorse.design/\" data-fh=\"CHP\"><i class=\"fh-icon fh-icon--link\" aria-hidden=\"true\"></i>firehorse.design</a></span>\n</div>\n<div class=\"fh-cluster\">\n  <span class=\"fh-value fh-value--action\" data-fh=\"VAL-9.5\"><a class=\"fh-action\" href=\"#c-values-link\" data-fh=\"ACT-1\">Open invoice</a></span>\n  <span class=\"fh-value fh-value--action\" data-mode=\"edit\" title=\"An action is computed: it stays as it is while editing\" data-fh=\"VAL-9.5\"><a class=\"fh-action\" href=\"#c-values-link\" data-fh=\"ACT-1\">Open invoice</a></span>\n  <span class=\"fh-value fh-value--action fh-value--lg\" data-fh=\"VAL-9.5\"><a class=\"fh-action\" data-fh-size=\"lg\" href=\"#c-values-link\" data-fh=\"ACT-1\">Open invoice</a></span>\n</div>\n<div class=\"fh-stack\">\n  <div class=\"fh-value fh-value--url-input fh-value--field\" data-mode=\"read\" data-fh=\"VAL-9.6\"><div class=\"fh-input-group\" data-fh=\"FLD\"><span>https://</span><input class=\"fh-input\" type=\"url\" value=\"firehorse.design/data\" aria-label=\"Website\" readonly data-fh=\"FLD\"></div></div>\n  <div class=\"fh-value fh-value--url-input fh-value--field\" data-mode=\"edit\" data-fh=\"VAL-9.6\"><div class=\"fh-input-group\" data-fh=\"FLD\"><span>https://</span><input class=\"fh-input\" type=\"url\" value=\"firehorse.design/data\" aria-label=\"Website\" data-fh=\"FLD\"></div></div>\n  <div class=\"fh-value fh-value--url-input fh-value--field fh-value--lg\" data-mode=\"edit\" data-fh=\"VAL-9.6\"><div class=\"fh-input-group\" data-fh=\"FLD\"><span>https://</span><input class=\"fh-input\" type=\"url\" value=\"firehorse.design/data\" aria-label=\"Website\" data-fh=\"FLD\"></div></div>\n</div>\n<div class=\"fh-stack\">\n  <div class=\"fh-value fh-value--email-input fh-value--field\" data-mode=\"read\" data-fh=\"VAL-9.7\"><input class=\"fh-input\" type=\"email\" value=\"ava@northwind.example\" aria-label=\"Email\" readonly data-fh=\"FLD\"></div>\n  <div class=\"fh-value fh-value--email-input fh-value--field\" data-mode=\"edit\" data-fh=\"VAL-9.7\"><input class=\"fh-input\" type=\"email\" value=\"ava@northwind.example\" aria-label=\"Email\" data-fh=\"FLD\"></div>\n  <div class=\"fh-value fh-value--email-input fh-value--field fh-value--lg\" data-mode=\"edit\" data-fh=\"VAL-9.7\"><input class=\"fh-input\" type=\"email\" value=\"ava@northwind.example\" aria-label=\"Email\" data-fh=\"FLD\"></div>\n</div>\n<div class=\"fh-stack\">\n  <div class=\"fh-value fh-value--phone-input fh-value--field\" data-mode=\"read\" data-fh=\"VAL-9.8\"><input class=\"fh-input\" type=\"tel\" value=\"+1 704 555 0142\" aria-label=\"Phone\" readonly data-fh=\"FLD\"></div>\n  <div class=\"fh-value fh-value--phone-input fh-value--field\" data-mode=\"edit\" data-fh=\"VAL-9.8\"><input class=\"fh-input\" type=\"tel\" value=\"+1 704 555 0142\" aria-label=\"Phone\" data-fh=\"FLD\"></div>\n  <div class=\"fh-value fh-value--phone-input fh-value--field fh-value--lg\" data-mode=\"edit\" data-fh=\"VAL-9.8\"><input class=\"fh-input\" type=\"tel\" value=\"+1 704 555 0142\" aria-label=\"Phone\" data-fh=\"FLD\"></div>\n</div>\n<div class=\"fh-cluster\">\n  <span class=\"fh-value fh-value--link-pill\" data-fh=\"VAL-9.9\"><a class=\"fh-eyebrow-pill\" data-tone=\"sky\" data-fh=\"EYE-5.2\" href=\"https://northwind.example/work/pipeline\" title=\"https://northwind.example/work/pipeline\"><span class=\"fh-eyebrow-pill__seg\"><i class=\"fh-icon fh-icon--globe\" aria-hidden=\"true\"></i></span><span class=\"fh-eyebrow-pill__seg fh-value__address\"><span class=\"fh-value__sub\">https://</span><strong>northwind.example</strong><span class=\"fh-value__sub\">/work/pipeline</span></span></a></span>\n  <span class=\"fh-value fh-value--link-pill fh-value--lg\" data-fh=\"VAL-9.9\"><a class=\"fh-eyebrow-pill\" data-tone=\"sky\" data-fh=\"EYE-5.2\" href=\"https://northwind.example/work/pipeline\" title=\"https://northwind.example/work/pipeline\"><span class=\"fh-eyebrow-pill__seg\"><i class=\"fh-icon fh-icon--globe\" aria-hidden=\"true\"></i></span><span class=\"fh-eyebrow-pill__seg fh-value__address\"><span class=\"fh-value__sub\">https://</span><strong>northwind.example</strong><span class=\"fh-value__sub\">/work/pipeline</span></span></a></span>\n</div>\n<div class=\"fh-cluster\">\n  <span class=\"fh-value fh-value--link-pill-short\" data-fh=\"VAL-9.10\"><a class=\"fh-eyebrow-pill\" data-tone=\"sky\" data-fh=\"EYE-5.2\" href=\"https://northwind.example/work/pipeline\" title=\"https://northwind.example/work/pipeline\"><span class=\"fh-eyebrow-pill__seg\"><i class=\"fh-icon fh-icon--globe\" aria-hidden=\"true\"></i></span><span class=\"fh-eyebrow-pill__seg fh-value__address\"><strong>northwind.example</strong></span></a></span>\n  <span class=\"fh-value fh-value--link-pill-short fh-value--lg\" data-fh=\"VAL-9.10\"><a class=\"fh-eyebrow-pill\" data-tone=\"sky\" data-fh=\"EYE-5.2\" href=\"https://northwind.example/work/pipeline\" title=\"https://northwind.example/work/pipeline\"><span class=\"fh-eyebrow-pill__seg\"><i class=\"fh-icon fh-icon--globe\" aria-hidden=\"true\"></i></span><span class=\"fh-eyebrow-pill__seg fh-value__address\"><strong>northwind.example</strong></span></a></span>\n</div>\n</div>",
           "markupFrom": "group",
           "anchor": "c-values-link",
           "demo": true
@@ -13695,7 +13695,7 @@
             "fh-sr-only"
           ],
           "config": {},
-          "markup": "<div class=\"fh-cluster\">\n  <span class=\"fh-value fh-value--link\" data-fh=\"VAL-9.1\"><a class=\"fh-link\" href=\"https://firehorse.rascode.dev/data/\" title=\"https://firehorse.rascode.dev/data/\" data-fh=\"ACT-2.1\">firehorse.rascode.dev/data</a></span>\n  <span class=\"fh-value fh-value--link\" data-mode=\"edit\" data-fh=\"VAL-9.1\"><input class=\"fh-value__input\" type=\"url\" value=\"https://firehorse.rascode.dev/data/\" aria-label=\"Website\"></span>\n  <span class=\"fh-value fh-value--link fh-value--lg\" data-fh=\"VAL-9.1\"><a class=\"fh-link\" href=\"https://firehorse.rascode.dev/data/\" title=\"https://firehorse.rascode.dev/data/\" data-fh=\"ACT-2.1\">firehorse.rascode.dev/data</a></span>\n  <span class=\"fh-value\" data-empty data-fh=\"VAL-9.1\"><span aria-hidden=\"true\">—</span><span class=\"fh-sr-only\">Empty</span></span>\n</div>",
+          "markup": "<div class=\"fh-cluster\">\n  <span class=\"fh-value fh-value--link\" data-fh=\"VAL-9.1\"><a class=\"fh-link\" href=\"https://firehorse.design/data/\" title=\"https://firehorse.design/data/\" data-fh=\"ACT-2.1\">firehorse.design/data</a></span>\n  <span class=\"fh-value fh-value--link\" data-mode=\"edit\" data-fh=\"VAL-9.1\"><input class=\"fh-value__input\" type=\"url\" value=\"https://firehorse.design/data/\" aria-label=\"Website\"></span>\n  <span class=\"fh-value fh-value--link fh-value--lg\" data-fh=\"VAL-9.1\"><a class=\"fh-link\" href=\"https://firehorse.design/data/\" title=\"https://firehorse.design/data/\" data-fh=\"ACT-2.1\">firehorse.design/data</a></span>\n  <span class=\"fh-value\" data-empty data-fh=\"VAL-9.1\"><span aria-hidden=\"true\">—</span><span class=\"fh-sr-only\">Empty</span></span>\n</div>",
           "status": "hold",
           "tier": "free"
         },
@@ -13749,7 +13749,7 @@
             "fh-value--lg"
           ],
           "config": {},
-          "markup": "<div class=\"fh-cluster\">\n  <span class=\"fh-value fh-value--link-chip\" data-fh=\"VAL-9.4\"><a class=\"fh-chip fh-chip--sm\" data-tone=\"sky\" href=\"https://firehorse.rascode.dev/\" data-fh=\"CHP\"><i class=\"fh-icon fh-icon--link\" aria-hidden=\"true\"></i>firehorse.rascode.dev</a></span>\n  <span class=\"fh-value fh-value--link-chip\" data-mode=\"edit\" data-fh=\"VAL-9.4\"><span class=\"fh-chip fh-chip--sm\" data-tone=\"sky\" data-fh=\"CHP\"><i class=\"fh-icon fh-icon--link\" aria-hidden=\"true\"></i><input class=\"fh-value__input\" type=\"url\" value=\"firehorse.rascode.dev\" aria-label=\"Website\"></span></span>\n  <span class=\"fh-value fh-value--link-chip fh-value--lg\" data-fh=\"VAL-9.4\"><a class=\"fh-chip\" data-tone=\"sky\" href=\"https://firehorse.rascode.dev/\" data-fh=\"CHP\"><i class=\"fh-icon fh-icon--link\" aria-hidden=\"true\"></i>firehorse.rascode.dev</a></span>\n</div>",
+          "markup": "<div class=\"fh-cluster\">\n  <span class=\"fh-value fh-value--link-chip\" data-fh=\"VAL-9.4\"><a class=\"fh-chip fh-chip--sm\" data-tone=\"sky\" href=\"https://firehorse.design/\" data-fh=\"CHP\"><i class=\"fh-icon fh-icon--link\" aria-hidden=\"true\"></i>firehorse.design</a></span>\n  <span class=\"fh-value fh-value--link-chip\" data-mode=\"edit\" data-fh=\"VAL-9.4\"><span class=\"fh-chip fh-chip--sm\" data-tone=\"sky\" data-fh=\"CHP\"><i class=\"fh-icon fh-icon--link\" aria-hidden=\"true\"></i><input class=\"fh-value__input\" type=\"url\" value=\"firehorse.design\" aria-label=\"Website\"></span></span>\n  <span class=\"fh-value fh-value--link-chip fh-value--lg\" data-fh=\"VAL-9.4\"><a class=\"fh-chip\" data-tone=\"sky\" href=\"https://firehorse.design/\" data-fh=\"CHP\"><i class=\"fh-icon fh-icon--link\" aria-hidden=\"true\"></i>firehorse.design</a></span>\n</div>",
           "status": "hold",
           "tier": "free"
         },
@@ -13783,7 +13783,7 @@
             "fh-value--lg"
           ],
           "config": {},
-          "markup": "<div class=\"fh-stack\">\n  <div class=\"fh-value fh-value--url-input fh-value--field\" data-mode=\"read\" data-fh=\"VAL-9.6\"><div class=\"fh-input-group\" data-fh=\"FLD\"><span>https://</span><input class=\"fh-input\" type=\"url\" value=\"firehorse.rascode.dev/data\" aria-label=\"Website\" readonly data-fh=\"FLD\"></div></div>\n  <div class=\"fh-value fh-value--url-input fh-value--field\" data-mode=\"edit\" data-fh=\"VAL-9.6\"><div class=\"fh-input-group\" data-fh=\"FLD\"><span>https://</span><input class=\"fh-input\" type=\"url\" value=\"firehorse.rascode.dev/data\" aria-label=\"Website\" data-fh=\"FLD\"></div></div>\n  <div class=\"fh-value fh-value--url-input fh-value--field fh-value--lg\" data-mode=\"edit\" data-fh=\"VAL-9.6\"><div class=\"fh-input-group\" data-fh=\"FLD\"><span>https://</span><input class=\"fh-input\" type=\"url\" value=\"firehorse.rascode.dev/data\" aria-label=\"Website\" data-fh=\"FLD\"></div></div>\n</div>",
+          "markup": "<div class=\"fh-stack\">\n  <div class=\"fh-value fh-value--url-input fh-value--field\" data-mode=\"read\" data-fh=\"VAL-9.6\"><div class=\"fh-input-group\" data-fh=\"FLD\"><span>https://</span><input class=\"fh-input\" type=\"url\" value=\"firehorse.design/data\" aria-label=\"Website\" readonly data-fh=\"FLD\"></div></div>\n  <div class=\"fh-value fh-value--url-input fh-value--field\" data-mode=\"edit\" data-fh=\"VAL-9.6\"><div class=\"fh-input-group\" data-fh=\"FLD\"><span>https://</span><input class=\"fh-input\" type=\"url\" value=\"firehorse.design/data\" aria-label=\"Website\" data-fh=\"FLD\"></div></div>\n  <div class=\"fh-value fh-value--url-input fh-value--field fh-value--lg\" data-mode=\"edit\" data-fh=\"VAL-9.6\"><div class=\"fh-input-group\" data-fh=\"FLD\"><span>https://</span><input class=\"fh-input\" type=\"url\" value=\"firehorse.design/data\" aria-label=\"Website\" data-fh=\"FLD\"></div></div>\n</div>",
           "status": "hold",
           "tier": "free"
         },
@@ -14418,7 +14418,7 @@
       "section": "Values",
       "anchor": "c-thumbnail",
       "page": "/data/",
-      "url": "https://firehorse.rascode.dev/parts/media/",
+      "url": "https://firehorse.design/parts/media/",
       "summary": "A small framed picture of a file: the image, a portrait page, or a tile that names its kind; a row with +N after the limit, and a gallery that wraps. On the inline rail: side, corner and the tile's mono caps step together. Neutral. Each row runs extra small to extra large.",
       "classes": [
         "fh-cluster",
@@ -14551,7 +14551,7 @@
       "section": "Values",
       "anchor": "c-stat",
       "page": "/data/",
-      "url": "https://firehorse.rascode.dev/parts/stats/",
+      "url": "https://firehorse.design/parts/stats/",
       "summary": "A figure, its label and its change. The figure takes the title rail (H6 at XS to H1 at XL), the label the caps rail, the change the badge rail; data-fh-size sets it and density never does. Neutral: the ink, never the accent; up is the success colour, down the danger colour, flipped by data-good=\"down\". The metric tile, the stats strip and the Values figures draw their figures from it.",
       "classes": [
         "fh-cluster",
@@ -14693,7 +14693,7 @@
       "section": "Invoice",
       "anchor": "c-invoice",
       "page": "/commerce/",
-      "url": "https://firehorse.rascode.dev/commerce/invoice/",
+      "url": "https://firehorse.design/commerce/invoice/",
       "summary": "The sheet: logo and number, title, from and bill-to with the dates, line items, totals, a signature, payment details and notes. __cover adds a picture band; --classic centres the logo and sets a small-caps title. data-fh-scheme=\"light\" keeps it paper on a dark page, and it prints on its own. The pay bar (fh-pay --float) sticks to the bottom; Pay opens the payment panel up out of it.",
       "classes": [
         "fh-invoice",
@@ -15052,7 +15052,7 @@
       "section": "Finance",
       "anchor": "f-balance",
       "page": "/finance/",
-      "url": "https://firehorse.rascode.dev/finance/#BAL",
+      "url": "https://firehorse.design/finance/#BAL",
       "summary": "The total, what is available, what is pending and declined, and the split by segment or entity.",
       "classes": [
         "fh-balance",
@@ -15124,7 +15124,7 @@
       "section": "Finance",
       "anchor": "f-account",
       "page": "/finance/",
-      "url": "https://firehorse.rascode.dev/finance/#ACN",
+      "url": "https://firehorse.design/finance/#ACN",
       "summary": "Name, institution and last four, the entity tag, balance and sync health. Owed balances read red.",
       "classes": [
         "fh-accounts",
@@ -15223,7 +15223,7 @@
       "section": "Finance",
       "anchor": "f-ledger",
       "page": "/finance/",
-      "url": "https://firehorse.rascode.dev/finance/#LDG",
+      "url": "https://firehorse.design/finance/#LDG",
       "summary": "Pending first and labelled; declined and reversed struck through; money in reads green with a plus.",
       "classes": [
         "fh-ledger",
@@ -15316,7 +15316,7 @@
       "section": "Finance",
       "anchor": "f-vcard",
       "page": "/finance/",
-      "url": "https://firehorse.rascode.dev/finance/#VCD",
+      "url": "https://firehorse.design/finance/#VCD",
       "summary": "A card face for issued cards: last four only, spend against its limit, lock and declines.",
       "classes": [
         "fh-vcards",
@@ -15383,7 +15383,7 @@
       "section": "Finance",
       "anchor": "f-connections",
       "page": "/finance/",
-      "url": "https://firehorse.rascode.dev/finance/#CNX",
+      "url": "https://firehorse.design/finance/#CNX",
       "summary": "One row per provider: health, last sync and the one action it needs.",
       "classes": [
         "fh-connections",
@@ -15411,7 +15411,7 @@
       "section": "Admin",
       "anchor": "a-record",
       "page": "/admin/",
-      "url": "https://firehorse.rascode.dev/admin/#REC",
+      "url": "https://firehorse.design/admin/#REC",
       "summary": "The top of a record page: eyebrow, mark, name, what it does, identifying facts and actions. fh-record--cover adds a band across the top, a picture or etched tone art, with the mark overlapping its edge.",
       "classes": [
         "fh-record",
@@ -15673,7 +15673,7 @@
       "section": "Admin",
       "anchor": "a-section-card",
       "page": "/admin/",
-      "url": "https://firehorse.rascode.dev/admin/#SEC",
+      "url": "https://firehorse.design/admin/#SEC",
       "summary": "One area of a record page: title with chips on the right, a lede, the body, and a foot for its actions. --inset is a sunken sub-card inside another; --aside puts the lede beside the title on wide slots.",
       "classes": [
         "fh-section-card",
@@ -16029,7 +16029,7 @@
       "section": "Admin",
       "anchor": "a-gauge",
       "page": "/admin/",
-      "url": "https://firehorse.rascode.dev/admin/#GAU",
+      "url": "https://firehorse.design/admin/#GAU",
       "summary": "A full-circle meter from --fh-value (0–100): the figure in the middle, the caption under it, and an indicator with rounded ends running clockwise from the top. The indicator takes the tone; set it from the value. Sizes with --fh-gauge-size; thickness with --fh-gauge-width.",
       "classes": [
         "fh-gauge"
@@ -16091,7 +16091,7 @@
       "section": "Admin",
       "anchor": "a-tracker",
       "page": "/admin/",
-      "url": "https://firehorse.rascode.dev/admin/#TRA",
+      "url": "https://firehorse.design/admin/#TRA",
       "summary": "A day's check-offs as one section, as on Helm's Today: the title with the day's bar and the done items as chips flush right; a quick-add bar across the page; check-off cards (one height per row, text flush left, the action's icon large on the left, an etched check top right, a bar with a line above and below); the day's log beside them. Each card is a button that opens a check-off dialog.",
       "classes": [
         "fh-tracker",
@@ -16359,7 +16359,7 @@
       "section": "Admin",
       "anchor": "a-shell",
       "page": "/admin/",
-      "url": "https://firehorse.rascode.dev/admin/#SHL",
+      "url": "https://firehorse.design/admin/#SHL",
       "summary": "Sidebar beside the work area: brand, focus, sidenav and foot on the left; sticky bar and content on the right. data-fh-env paints the environment band; data-fh-side=\"rail\" collapses the sidebar to icons. fh-app--rail (SHL-1.2) is the collapsible sidebar: open at 15rem, rail at 3.5rem, and a sheet when the shell is under 49rem. Shown open, then in the rail. Each frame is 56rem wide so those two states sit beside the work area.",
       "classes": [
         "fh-app",
@@ -16624,7 +16624,7 @@
       "section": "Admin",
       "anchor": "c-sidebar",
       "page": "/admin/",
-      "url": "https://firehorse.rascode.dev/admin/#SBR",
+      "url": "https://firehorse.design/admin/#SBR",
       "summary": "The app shell sidebar with tile rows, etched panel and frost: three levels, a sliding area window, a drag handle with snap-to-rail, and a rail of cubes. data-fh-side is open or rail. Metrics use fh-sidebar__metric with data-kind count, ratio, dot or percent and data-display bubble, bar or dot.",
       "classes": [
         "fh-sidebar",
@@ -17004,7 +17004,7 @@
       "section": "Admin",
       "anchor": "a-env",
       "page": "/admin/",
-      "url": "https://firehorse.rascode.dev/admin/#ENV",
+      "url": "https://firehorse.design/admin/#ENV",
       "summary": "Where the app is running: a mono pill with a live dot (fh-env), or the quieter eyebrow pill (fh-env-pill) that expands the host on hover. The menu reopens the same page in another environment.",
       "classes": [
         "fh-env",
@@ -17115,7 +17115,7 @@
       "section": "Admin",
       "anchor": "a-working",
       "page": "/admin/",
-      "url": "https://firehorse.rascode.dev/admin/#WRK",
+      "url": "https://firehorse.design/admin/#WRK",
       "summary": "An agent is on it: a thinking mark beside who is working and what on. The pill for a top bar; __mark alone for a row or cell.",
       "classes": [
         "fh-working",
@@ -17207,7 +17207,7 @@
       "section": "Admin",
       "anchor": "a-composer",
       "page": "/admin/",
-      "url": "https://firehorse.rascode.dev/admin/#CPS",
+      "url": "https://firehorse.design/admin/#CPS",
       "summary": "A chat-style input for quick capture. Frosted like the chrome; grows with its text. --attach adds a row under the text for filing chips. Pair with the admin dock to keep it in reach.",
       "classes": [
         "fh-app-composer",
@@ -17367,7 +17367,7 @@
       "section": "Admin",
       "anchor": "a-dock",
       "page": "/admin/",
-      "url": "https://firehorse.rascode.dev/admin/#ADK",
+      "url": "https://firehorse.design/admin/#ADK",
       "summary": "A page's working bar that rides under the top bar. At rest it sits in the page; once it pins it engages: frosted surface edge to edge with a dashed rule under it. Force the engaged look with data-active=\"true\".",
       "classes": [
         "fh-app-dock",
@@ -17523,7 +17523,7 @@
       "section": "Audio",
       "anchor": "audio-player",
       "page": "/audio/",
-      "url": "https://firehorse.rascode.dev/audio/#PLY",
+      "url": "https://firehorse.design/audio/#PLY",
       "summary": "",
       "classes": [
         "fh-player",
@@ -17684,7 +17684,7 @@
       "section": "Audio",
       "anchor": "audio",
       "page": "/audio/",
-      "url": "https://firehorse.rascode.dev/audio/#CAP",
+      "url": "https://firehorse.design/audio/#CAP",
       "summary": "",
       "classes": [
         "fh-captions",
@@ -17720,7 +17720,7 @@
       "section": "Audio",
       "anchor": "audio",
       "page": "/audio/",
-      "url": "https://firehorse.rascode.dev/audio/#TRK",
+      "url": "https://firehorse.design/audio/#TRK",
       "summary": "",
       "classes": [
         "fh-tracks",
@@ -17787,7 +17787,7 @@
       "section": "Audio",
       "anchor": "audio",
       "page": "/audio/",
-      "url": "https://firehorse.rascode.dev/audio/#REL",
+      "url": "https://firehorse.design/audio/#REL",
       "summary": "",
       "classes": [
         "fh-line-reel"
@@ -17811,7 +17811,7 @@
       "section": "Audio",
       "anchor": "audio",
       "page": "/audio/",
-      "url": "https://firehorse.rascode.dev/audio/#MIX",
+      "url": "https://firehorse.design/audio/#MIX",
       "summary": "",
       "classes": [
         "fh-meter-level",
@@ -18069,7 +18069,7 @@
       "section": "Audio",
       "anchor": "audio",
       "page": "/audio/",
-      "url": "https://firehorse.rascode.dev/audio/#PRM",
+      "url": "https://firehorse.design/audio/#PRM",
       "summary": "",
       "classes": [
         "fh-params",
@@ -18148,7 +18148,7 @@
       "section": "Audio",
       "anchor": "audio-render",
       "page": "/audio/",
-      "url": "https://firehorse.rascode.dev/audio/#STG",
+      "url": "https://firehorse.design/audio/#STG",
       "summary": "",
       "classes": [
         "fh-stages",
@@ -18189,7 +18189,7 @@
       "section": "Social",
       "anchor": "social-formats",
       "page": "/media/",
-      "url": "https://firehorse.rascode.dev/media/#THB",
+      "url": "https://firehorse.design/media/#THB",
       "summary": "A YouTube thumbnail with the host in a tone ring (the timestamp covers the bottom right), and the Open Graph card every link preview uses: X, LinkedIn, Slack, iMessage.",
       "classes": [
         "fh-canvas",
@@ -18262,7 +18262,7 @@
             "fh-canvas__foot"
           ],
           "config": {},
-          "markup": "<article class=\"fh-canvas fh-canvas--og\" data-tone=\"sky\" data-fh=\"THB-1.2\">\n  <div class=\"fh-canvas__body\">\n    <div class=\"fh-canvas__top\"><span class=\"fh-canvas__mark\"><i>_</i>firehorse</span><p class=\"fh-canvas__eyebrow\">Docs · Media</p></div>\n    <div class=\"fh-canvas__main\"><h2 class=\"fh-canvas__title\">Media, <em>at the size it ships</em></h2><p class=\"fh-canvas__sub\">Posts, headers, thumbnails, covers and slides from one set of tokens.</p></div>\n    <div class=\"fh-canvas__foot\"><span>firehorse.rascode.dev</span><span>v1.1</span></div>\n  </div>\n</article>",
+          "markup": "<article class=\"fh-canvas fh-canvas--og\" data-tone=\"sky\" data-fh=\"THB-1.2\">\n  <div class=\"fh-canvas__body\">\n    <div class=\"fh-canvas__top\"><span class=\"fh-canvas__mark\"><i>_</i>firehorse</span><p class=\"fh-canvas__eyebrow\">Docs · Media</p></div>\n    <div class=\"fh-canvas__main\"><h2 class=\"fh-canvas__title\">Media, <em>at the size it ships</em></h2><p class=\"fh-canvas__sub\">Posts, headers, thumbnails, covers and slides from one set of tokens.</p></div>\n    <div class=\"fh-canvas__foot\"><span>firehorse.design</span><span>v1.1</span></div>\n  </div>\n</article>",
           "status": "hold",
           "tier": "free"
         }
@@ -18297,7 +18297,7 @@
       "section": "Social",
       "anchor": "social",
       "page": "/media/",
-      "url": "https://firehorse.rascode.dev/media/#SOC",
+      "url": "https://firehorse.design/media/#SOC",
       "summary": "A 4:5 feed post (Instagram, Threads, LinkedIn; the profile grid trims it to 3:4), a square carousel card, a 9:16 story for Stories, Reels, Shorts and TikTok with the app's top and bottom bands kept clear, and a type specimen (--specimen with data-fh-type): the headline big at the top, the face named at the foot.",
       "classes": [
         "fh-canvas",
@@ -18573,7 +18573,7 @@
       "section": "Social",
       "anchor": "wallpapers",
       "page": "/media/",
-      "url": "https://firehorse.rascode.dev/media/#WAL",
+      "url": "https://firehorse.design/media/#WAL",
       "summary": "A wallpaper drawn on the phone's own icon grid: the brand on icon row 1, the page title on row 2, an etched rule with a tone tick, then a dashed cell where each icon lands, and the dock. Leave rows 1 and 2 empty on that home page and the icons fill the cells. iOS uses one wallpaper for every home page, so make one per Focus (each Focus gets its own page and wallpaper), and turn off Perspective Zoom so it isn't scaled. --wall-clean drops the cells; --wall-5x5 is the denser Android grid. Grid positions are estimates until measured on each device: correct a preset with its --fh-wall-* numbers.",
       "classes": [
         "fh-canvas",
@@ -18868,7 +18868,7 @@
       "section": "Social",
       "anchor": "social",
       "page": "/media/",
-      "url": "https://firehorse.rascode.dev/media/#HDR",
+      "url": "https://firehorse.design/media/#HDR",
       "summary": "Channel and profile banners in one row: the copy sits inside the part every device shows. YouTube shows only the centre 1546 × 423 of its banner on phones; X and LinkedIn put the profile photo over the lower left.",
       "classes": [
         "fh-canvas",
@@ -19077,7 +19077,7 @@
       "section": "Social",
       "anchor": "social",
       "page": "/media/",
-      "url": "https://firehorse.rascode.dev/media/#CVR",
+      "url": "https://firehorse.design/media/#CVR",
       "summary": "3000 × 3000, the size Spotify, Apple Music and Apple Podcasts ask for. An album or single over etched art, and a podcast cover led by an outlined episode number.",
       "classes": [
         "fh-canvas",
@@ -19240,7 +19240,7 @@
       "section": "Social",
       "anchor": "social",
       "page": "/media/",
-      "url": "https://firehorse.rascode.dev/media/#BIZ",
+      "url": "https://firehorse.design/media/#BIZ",
       "summary": "3.5 × 2 in at 300 dpi (1050 × 600, the trim size), with text kept an eighth of an inch inside the trim. Export both sides and send them to any printer; ask yours whether they want bleed added.",
       "classes": [
         "fh-canvas",
@@ -19380,7 +19380,7 @@
       "section": "Slides",
       "anchor": "slide-layouts",
       "page": "/media/",
-      "url": "https://firehorse.rascode.dev/media/#SLD",
+      "url": "https://firehorse.design/media/#SLD",
       "summary": "Ten layouts cover most talks: title, section, agenda, text and live UI, numbers, quote, code, product screen, team and close. The avatars, chips, chat, header and datatable on them are the real components inside .fh-canvas__ui, zoomed with the slide. Each slide is a <section>, so it drops straight into reveal's .slides.",
       "classes": [
         "fh-canvas",
@@ -19515,7 +19515,7 @@
           "variants": [
             "SLD-3.1"
           ],
-          "markup": "<section class=\"fh-canvas fh-slide fh-slide--middle fh-canvas--center\" data-tone=\"violet\" data-fh=\"SLD-3.1\">\n  <div class=\"fh-canvas__body\">\n    <div class=\"fh-canvas__top\"><span class=\"fh-canvas__mark\" data-fh-slot=\"mark\"><i>_</i>firehorse</span></div>\n    <div class=\"fh-canvas__main\">\n      <div class=\"fh-canvas__ui\" style=\"--fh-canvas-ui-scale: 1.4\"><p class=\"fh-eyebrow-pill\" data-tone=\"live\" data-fh=\"EYE-1.1\" data-fh-slot=\"body\"><span class=\"fh-badge fh-badge--dot fh-badge--live\"></span>Questions welcome</p></div>\n      <h2 class=\"fh-canvas__title\" data-fh-slot=\"title\">Thank you</h2>\n      <p class=\"fh-canvas__sub\" data-fh-slot=\"sub\">firehorse.rascode.dev/media</p>\n      <div class=\"fh-canvas__ui\" style=\"--fh-canvas-ui-scale: 1.4\"><div class=\"fh-cluster\"><a class=\"fh-button\" href=\"https://firehorse.rascode.dev/media/\" data-fh=\"BTN\" data-fh-slot=\"body\">Read the docs</a><a class=\"fh-button fh-button--etched\" href=\"https://github.com/rascode/firehorse\" data-fh=\"BTN-2.1\" data-fh-slot=\"body\">Download from Git</a></div></div>\n    </div>\n    <div class=\"fh-canvas__foot\"><span>Rascode Studio</span><span>10 / 10</span></div>\n  </div>\n</section>",
+          "markup": "<section class=\"fh-canvas fh-slide fh-slide--middle fh-canvas--center\" data-tone=\"violet\" data-fh=\"SLD-3.1\">\n  <div class=\"fh-canvas__body\">\n    <div class=\"fh-canvas__top\"><span class=\"fh-canvas__mark\" data-fh-slot=\"mark\"><i>_</i>firehorse</span></div>\n    <div class=\"fh-canvas__main\">\n      <div class=\"fh-canvas__ui\" style=\"--fh-canvas-ui-scale: 1.4\"><p class=\"fh-eyebrow-pill\" data-tone=\"live\" data-fh=\"EYE-1.1\" data-fh-slot=\"body\"><span class=\"fh-badge fh-badge--dot fh-badge--live\"></span>Questions welcome</p></div>\n      <h2 class=\"fh-canvas__title\" data-fh-slot=\"title\">Thank you</h2>\n      <p class=\"fh-canvas__sub\" data-fh-slot=\"sub\">firehorse.design/media</p>\n      <div class=\"fh-canvas__ui\" style=\"--fh-canvas-ui-scale: 1.4\"><div class=\"fh-cluster\"><a class=\"fh-button\" href=\"https://firehorse.design/media/\" data-fh=\"BTN\" data-fh-slot=\"body\">Read the docs</a><a class=\"fh-button fh-button--etched\" href=\"https://github.com/rascode/firehorse\" data-fh=\"BTN-2.1\" data-fh-slot=\"body\">Download from Git</a></div></div>\n    </div>\n    <div class=\"fh-canvas__foot\"><span>Rascode Studio</span><span>10 / 10</span></div>\n  </div>\n</section>",
           "markupFrom": "variant"
         }
       ],
@@ -19799,7 +19799,7 @@
             "fh-canvas__foot"
           ],
           "config": {},
-          "markup": "<section class=\"fh-canvas fh-slide fh-slide--middle fh-canvas--center\" data-tone=\"violet\" data-fh=\"SLD-3.1\">\n  <div class=\"fh-canvas__body\">\n    <div class=\"fh-canvas__top\"><span class=\"fh-canvas__mark\" data-fh-slot=\"mark\"><i>_</i>firehorse</span></div>\n    <div class=\"fh-canvas__main\">\n      <div class=\"fh-canvas__ui\" style=\"--fh-canvas-ui-scale: 1.4\"><p class=\"fh-eyebrow-pill\" data-tone=\"live\" data-fh=\"EYE-1.1\" data-fh-slot=\"body\"><span class=\"fh-badge fh-badge--dot fh-badge--live\"></span>Questions welcome</p></div>\n      <h2 class=\"fh-canvas__title\" data-fh-slot=\"title\">Thank you</h2>\n      <p class=\"fh-canvas__sub\" data-fh-slot=\"sub\">firehorse.rascode.dev/media</p>\n      <div class=\"fh-canvas__ui\" style=\"--fh-canvas-ui-scale: 1.4\"><div class=\"fh-cluster\"><a class=\"fh-button\" href=\"https://firehorse.rascode.dev/media/\" data-fh=\"BTN\" data-fh-slot=\"body\">Read the docs</a><a class=\"fh-button fh-button--etched\" href=\"https://github.com/rascode/firehorse\" data-fh=\"BTN-2.1\" data-fh-slot=\"body\">Download from Git</a></div></div>\n    </div>\n    <div class=\"fh-canvas__foot\"><span>Rascode Studio</span><span>10 / 10</span></div>\n  </div>\n</section>",
+          "markup": "<section class=\"fh-canvas fh-slide fh-slide--middle fh-canvas--center\" data-tone=\"violet\" data-fh=\"SLD-3.1\">\n  <div class=\"fh-canvas__body\">\n    <div class=\"fh-canvas__top\"><span class=\"fh-canvas__mark\" data-fh-slot=\"mark\"><i>_</i>firehorse</span></div>\n    <div class=\"fh-canvas__main\">\n      <div class=\"fh-canvas__ui\" style=\"--fh-canvas-ui-scale: 1.4\"><p class=\"fh-eyebrow-pill\" data-tone=\"live\" data-fh=\"EYE-1.1\" data-fh-slot=\"body\"><span class=\"fh-badge fh-badge--dot fh-badge--live\"></span>Questions welcome</p></div>\n      <h2 class=\"fh-canvas__title\" data-fh-slot=\"title\">Thank you</h2>\n      <p class=\"fh-canvas__sub\" data-fh-slot=\"sub\">firehorse.design/media</p>\n      <div class=\"fh-canvas__ui\" style=\"--fh-canvas-ui-scale: 1.4\"><div class=\"fh-cluster\"><a class=\"fh-button\" href=\"https://firehorse.design/media/\" data-fh=\"BTN\" data-fh-slot=\"body\">Read the docs</a><a class=\"fh-button fh-button--etched\" href=\"https://github.com/rascode/firehorse\" data-fh=\"BTN-2.1\" data-fh-slot=\"body\">Download from Git</a></div></div>\n    </div>\n    <div class=\"fh-canvas__foot\"><span>Rascode Studio</span><span>10 / 10</span></div>\n  </div>\n</section>",
           "status": "hold",
           "tier": "free"
         }
@@ -20106,7 +20106,7 @@
       "section": "Theming",
       "anchor": "theming",
       "page": "/theming/",
-      "url": "https://firehorse.rascode.dev/theming/brand-theme-file/",
+      "url": "https://firehorse.design/theming/brand-theme-file/",
       "summary": "@layer fh.themes",
       "classes": [
         "fh-swatch-cards",
@@ -20150,7 +20150,7 @@
       "section": "Themes",
       "anchor": "themes",
       "page": "/theming/",
-      "url": "https://firehorse.rascode.dev/theming/theme-select/",
+      "url": "https://firehorse.design/theming/theme-select/",
       "summary": "A native select, or a small colour menu: a dot and a mono caps label per colour, the picked dot ringed, a check in the accent. firehorse.js sets data-fh-theme (on <html>, or on data-fh-theme-target) and remembers it.",
       "classes": [
         "fh-field",
@@ -20245,7 +20245,7 @@
       "section": "Timelines",
       "anchor": "timelines",
       "page": "/pro/project-management/",
-      "url": "https://firehorse.rascode.dev/pro/project-management/#TML",
+      "url": "https://firehorse.design/pro/project-management/#TML",
       "summary": "",
       "classes": [
         "fh-milestones",
@@ -21366,7 +21366,7 @@
       "section": "Calendar",
       "anchor": "calendar",
       "page": "/pro/project-management/",
-      "url": "https://firehorse.rascode.dev/pro/project-management/#CAL",
+      "url": "https://firehorse.design/pro/project-management/#CAL",
       "summary": "",
       "classes": [
         "fh-field",
@@ -21645,7 +21645,7 @@
       "section": "Board",
       "anchor": "c-sec-board",
       "page": "/pro/project-management/",
-      "url": "https://firehorse.rascode.dev/pro/project-management/#SBD",
+      "url": "https://firehorse.design/pro/project-management/#SBD",
       "summary": "fh-panel-section--board. One column per status, each with its status chip and a count badge, then the record cards. A card is a reference with data-sidecar: the title at the Value tier, the id and due date at the Meta tier, the owner avatar and one chip. From 40rem of the section the columns sit side by side and scroll sideways inside it; under 40rem they stack and each one folds, its count in the summary.",
       "classes": [
         "fh-panel-section",
@@ -22136,7 +22136,7 @@
       "section": "Key fields",
       "anchor": "key-fields",
       "page": "/pro/keys/",
-      "url": "https://firehorse.rascode.dev/pro/keys/#KEY",
+      "url": "https://firehorse.design/pro/keys/#KEY",
       "summary": "",
       "classes": [
         "fh-keyfield",
@@ -22339,7 +22339,7 @@
       "section": "Actions",
       "anchor": "c-button",
       "page": "/index-only/components/actions/",
-      "url": "https://firehorse.rascode.dev/parts/buttons/",
+      "url": "https://firehorse.design/parts/buttons/",
       "summary": "One button on the size scale's control rail. Four styles: Solid (the default, the text colour as the fill), --soft (the one gray), --etched (a frost inside the dashed etch) and --ghost. Three shapes: the flat 3px rect, --pill and --icon (with --pill, a disc). data-tone colours any style, held legible on light and dark. Size is data-fh-size on the button or any ancestor, XS to XL; there are no size classes. Busy, disabled and pressed are states. A fh-button__menu glyph makes it the menu button: three bars that cross while open.",
       "classes": [
         "fh-button",
@@ -22831,7 +22831,7 @@
       "section": "Actions",
       "anchor": "c-action",
       "page": "/index-only/components/actions/",
-      "url": "https://firehorse.rascode.dev/parts/links/",
+      "url": "https://firehorse.design/parts/links/",
       "summary": "Section CTAs and card actions: mono caps with a dashed underline and an arrow, at the caption size or one step larger (--lg), each in the ink or a tone (data-tone). Text links for running copy. A scroll cue is a line of heavy mono caps that ends in a down arrow, for under a hero; underline a phrase in it with fh-action__phrase.",
       "classes": [
         "fh-cluster",
@@ -22988,7 +22988,7 @@
       "section": "Actions",
       "anchor": "c-markers",
       "page": "/index-only/components/actions/",
-      "url": "https://firehorse.rascode.dev/components/",
+      "url": "https://firehorse.design/components/",
       "summary": "The breadcrumb. Dots, counts, labels and keyboard keys are the Badge.",
       "classes": [
         "fh-breadcrumb",
@@ -23049,7 +23049,7 @@
       "section": "Actions",
       "anchor": "c-badge",
       "page": "/index-only/components/actions/",
-      "url": "https://firehorse.rascode.dev/parts/badges/",
+      "url": "https://firehorse.design/parts/badges/",
       "summary": "One part, four variants. A label holds a short metadata word, a count a number, a dot a tone and a key one keyboard key. fh-badge--fill fills any of them one step, and data-tone sets the tone. The status of a record is an fh-chip with data-status, never a badge. Each row runs extra small to extra large.",
       "classes": [
         "fh-cluster",
@@ -23399,7 +23399,7 @@
       "section": "Actions",
       "anchor": "c-handle",
       "page": "/index-only/components/actions/",
-      "url": "https://firehorse.rascode.dev/parts/handles/",
+      "url": "https://firehorse.design/parts/handles/",
       "summary": "What you drag. A grip moves or reorders; a resize bar changes a width. Faint until hovered, focused or dragged, then full ink; neutral, never the accent. The component places it: the sidecar's edge, a column's edge, a header's start. Each row runs extra small to extra large.",
       "classes": [
         "fh-cluster",
@@ -23474,7 +23474,7 @@
       "section": "Actions",
       "anchor": "c-action-rail",
       "page": "/index-only/components/actions/",
-      "url": "https://firehorse.rascode.dev/components/action-rails/",
+      "url": "https://firehorse.design/components/action-rails/",
       "summary": "A row of actions with short etched separators between them, built from Ghost buttons (Etched on a floating rail). Fill shares the width under an etched rule: the bottom of a menu or a card. Inline keeps each action its own width: a toolbar's tools. Floating is a raised pill with what is selected, the actions and a Close: the bulk bar. Neutral, never the accent. Each row runs extra small to extra large.",
       "classes": [
         "fh-cluster",
@@ -23669,7 +23669,7 @@
       "section": "Actions",
       "anchor": "c-eyebrow",
       "page": "/index-only/components/actions/",
-      "url": "https://firehorse.rascode.dev/components/",
+      "url": "https://firehorse.design/components/",
       "summary": "The Doppler pill as a full component: a dot and a short label that sit above a heading. Combine a shape, a line and any of the parts. Every variant takes the tone from data-tone.",
       "classes": [
         "fh-eyebrow-pill",
@@ -24226,7 +24226,7 @@
       "section": "Actions",
       "anchor": "c-chips",
       "page": "/index-only/components/actions/",
-      "url": "https://firehorse.rascode.dev/parts/chips/",
+      "url": "https://firehorse.design/parts/chips/",
       "summary": "Chips filter or jump; the selected one fills with its tone. Icons replace the dot. Every variant takes the tone from data-tone. For the status of a record use data-status instead (merged, running, queued, failed, archived): the tone follows the value. A chip is for status, and sits only in a record's head, a collapsed section's summary and once per row; counts are an fh-badge--count and metadata words an fh-badge--label; inline status text is an fh-status.",
       "classes": [
         "fh-chips",
@@ -24519,7 +24519,7 @@
       "section": "Actions",
       "anchor": "c-cubes",
       "page": "/index-only/components/actions/",
-      "url": "https://firehorse.rascode.dev/parts/cubes/",
+      "url": "https://firehorse.design/parts/cubes/",
       "summary": "Tone blocks. The value cube carries a short mono value, the icon cube (fh-cube--icon) one icon in a square. Solid is the default; fh-cube--soft is a tint, fh-cube--outline a dashed frame. No tone means neutral, never the accent. Both sit on the inline rail; each row runs extra small to extra large.",
       "classes": [
         "fh-cluster",
@@ -24821,7 +24821,7 @@
       "section": "Avatars",
       "anchor": "avatars",
       "page": "/index-only/components/avatars/",
-      "url": "https://firehorse.rascode.dev/parts/avatars/",
+      "url": "https://firehorse.design/parts/avatars/",
       "summary": "Five sizes, XS to XL, on the avatar rail: shapes, presence, lines, generated faces, groups and kinds (shape by what the avatar stands for).",
       "classes": [
         "fh-avatar",
@@ -25383,7 +25383,7 @@
       "section": "Profile cards",
       "anchor": "c-social",
       "page": "/index-only/components/avatars/",
-      "url": "https://firehorse.rascode.dev/components/",
+      "url": "https://firehorse.design/components/",
       "summary": "A portrait, the name with a verified mark, a short bio, two counts and Follow. The same markup three ways (the first two set data-fh-scheme=\"light\" here): the portrait framed above a plain body; --fade runs it the full card into a frosted body (a blur that grows toward the bottom); --dark fades it into ink with an inverted Follow.",
       "classes": [
         "fh-social",
@@ -25572,7 +25572,7 @@
       "section": "Content",
       "anchor": "c-heading-group",
       "page": "/index-only/components/content/",
-      "url": "https://firehorse.rascode.dev/components/heading-groups/",
+      "url": "https://firehorse.design/components/heading-groups/",
       "summary": "A title and the line under it, pulled together, with an optional overline above and meta below. One data-fh-size sets both lines in step: H6 and body small at XS, H5 and body at S, H4 and subtitle 2 at M (the default), H2 and subtitle 2 at L, H1 and subtitle 1 at XL.",
       "classes": [
         "fh-heading-group",
@@ -26020,7 +26020,7 @@
       "section": "Content",
       "anchor": "c-meta-line",
       "page": "/index-only/components/content/",
-      "url": "https://firehorse.rascode.dev/components/meta-lines/",
+      "url": "https://firehorse.design/components/meta-lines/",
       "summary": "The quiet line of facts beside or under a title: a time, a count, a state, who. Each fact is its own item and the line draws the dots, so nobody types them. Built from parts: a Stamp for a time, an Avatar and a name for who, a Badge for a state (parts get the gap, not a dot). One size sets the text and every part; a face never stands taller than the line. Neutral, never the accent. Each row runs extra small to extra large.",
       "classes": [
         "fh-cluster",
@@ -26191,7 +26191,7 @@
       "section": "Content",
       "anchor": "c-exploded-view",
       "page": "/index-only/components/content/",
-      "url": "https://firehorse.rascode.dev/components/",
+      "url": "https://firehorse.design/components/",
       "summary": "A part taken apart into its layers, tilted and stacked top to bottom: Tokens, Classes and attributes, Markup, Anatomy, and the Rendered part, solid, at the bottom, with the ghosted layers above it. Each layer has a dot-and-line callout. Pick a callout or a plate and that layer lifts and slides left, a line sweeps across it once, its callout line draws in, a pill on the left names it, and the other layers dim. Every part page draws one. Motion is the motion contract only, and it is still under reduced motion. exploded-view.js (@rascode/firehorse/exploded-view) adds click-to-select and the arrow keys; without it the pressed callout's layer is shown.",
       "classes": [
         "fh-exploded",
@@ -26453,7 +26453,7 @@
       "section": "Content",
       "anchor": "c-logos",
       "page": "/index-only/components/content/",
-      "url": "https://firehorse.rascode.dev/components/",
+      "url": "https://firehorse.design/components/",
       "summary": "Grayscale marks that come to full colour on hover. Add fh-logos--marquee for an endless scroll (duplicate the list once). Only show logos you have permission to use.",
       "classes": [
         "fh-logos"
@@ -26501,7 +26501,7 @@
       "section": "Content",
       "anchor": "c-card",
       "page": "/index-only/components/content/",
-      "url": "https://firehorse.rascode.dev/components/",
+      "url": "https://firehorse.design/components/",
       "summary": "Dashed cells that share their rules, a tone-colored meta line, and a title link that covers the whole card. Narrow cards stack their footer.",
       "classes": [
         "fh-grid",
@@ -26637,7 +26637,7 @@
       "section": "Content",
       "anchor": "c-tiles",
       "page": "/index-only/components/content/",
-      "url": "https://firehorse.rascode.dev/components/",
+      "url": "https://firehorse.design/components/",
       "summary": "Open tiles on one ruled grid: a solid icon block in the tile's tone, a numbered mono eyebrow, a large title and a muted note, the arrow top right. Index tiles go somewhere; launch tiles do something. A tile that picks one is an Option (OPT, on the Forms page).",
       "classes": [
         "fh-tiles",
@@ -27016,7 +27016,7 @@
       "section": "Content",
       "anchor": "c-node",
       "page": "/index-only/components/content/",
-      "url": "https://firehorse.rascode.dev/parts/nodes/",
+      "url": "https://firehorse.design/parts/nodes/",
       "summary": "The mark on a timeline, one per entry, joined by a rail: a dot (a status with data-tone), a ring for what is still to come, a live pulse for what is happening now, or an icon. A square lane on the inline rail with a halo of the canvas, so a rail behind it stops short. Neutral. Each row runs extra small to extra large.",
       "classes": [
         "fh-cluster",
@@ -27164,7 +27164,7 @@
       "section": "Content",
       "anchor": "c-rail",
       "page": "/index-only/components/content/",
-      "url": "https://firehorse.rascode.dev/parts/rails/",
+      "url": "https://firehorse.design/parts/rails/",
       "summary": "The line that joins two nodes: Etched (the default hairline dash), Solid, Dashed (heavier), Done (solid in the ink, or the tone) and Remaining (dotted and faint). It fills its track and stops short of each node by the gap rail, so the space steps with the size; the line stays a hairline. fh-rail--across turns it horizontal. Neutral. Each row runs extra small to extra large.",
       "classes": [
         "fh-cluster",
@@ -27307,7 +27307,7 @@
       "section": "Content",
       "anchor": "c-stamp",
       "page": "/index-only/components/content/",
-      "url": "https://firehorse.rascode.dev/parts/stamps/",
+      "url": "https://firehorse.design/parts/stamps/",
       "summary": "A time or a date in mono with tabular figures, in the subtle ink: absolute, relative or a range; caps for a date that heads a timeline entry; toned for now, due or late. It takes the caps rail's text, like a badge. Neutral. Each row runs extra small to extra large.",
       "classes": [
         "fh-cluster",
@@ -27430,7 +27430,7 @@
       "section": "Content",
       "anchor": "c-stats",
       "page": "/index-only/components/content/",
-      "url": "https://firehorse.rascode.dev/components/",
+      "url": "https://firehorse.design/components/",
       "summary": "One column, two, or a row, depending on the slot.",
       "classes": [
         "fh-stats"
@@ -27454,7 +27454,7 @@
       "section": "Content",
       "anchor": "c-lists",
       "page": "/index-only/components/content/",
-      "url": "https://firehorse.rascode.dev/components/",
+      "url": "https://firehorse.design/components/",
       "summary": "",
       "classes": [
         "fh-checklist"
@@ -27478,7 +27478,7 @@
       "section": "Content",
       "anchor": "c-lists",
       "page": "/index-only/components/content/",
-      "url": "https://firehorse.rascode.dev/components/",
+      "url": "https://firehorse.design/components/",
       "summary": "Numbered because order matters. Form steps live on Forms.",
       "classes": [
         "fh-steps",
@@ -27578,7 +27578,7 @@
       "section": "Content",
       "anchor": "c-carousel",
       "page": "/index-only/components/content/",
-      "url": "https://firehorse.rascode.dev/components/",
+      "url": "https://firehorse.design/components/",
       "summary": "Multi-panel slider modelled on X media posts: swipe or scroll, panels snap, and the current dot stretches into a longer bubble. Native CSS dots in Chromium; the enhancer draws the same dots elsewhere.",
       "classes": [
         "fh-carousel",
@@ -27641,7 +27641,7 @@
       "section": "Content",
       "anchor": "c-deck",
       "page": "/index-only/components/content/",
-      "url": "https://firehorse.rascode.dev/components/",
+      "url": "https://firehorse.design/components/",
       "summary": "Cards that pin as you scroll: each next one slides up over the last, and the ones behind shrink and dim into a deck with their top edges showing. Each card is a tile in the new look: the etched frost, a cube in its tone, a numbered mono eyebrow and an arrow, a picture if it has one, and a big title with a quiet note.",
       "classes": [
         "fh-deck",
@@ -27773,7 +27773,7 @@
       "section": "Content",
       "anchor": "c-member",
       "page": "/index-only/components/content/",
-      "url": "https://firehorse.rascode.dev/components/",
+      "url": "https://firehorse.design/components/",
       "summary": "A pass for one person: art on top, a big name with an ID number, a dotted rule, mono facts and a round \"made by\" stamp; --plates splits art and body into two pieces with a tagline, a quiet ID row and a holographic __badge. The art glitches (--smear drags it sideways) (blocks of the picture shift colour, ASCII glyphs flicker) and the stamp turns slowly; all still under reduced motion. data-fh-scheme=\"light\" gives the paper look on a dark page; data-tone colours the stamp and the --glow.",
       "classes": [
         "fh-member",
@@ -28038,7 +28038,7 @@
       "section": "Content",
       "anchor": "c-story",
       "page": "/index-only/components/content/",
-      "url": "https://firehorse.rascode.dev/components/",
+      "url": "https://firehorse.design/components/",
       "summary": "One card in three parts: a logo on top, a line and a link at the bottom, and an open field between them that carries the story. Each variant changes one thing: the surface (tone, ink or paper; the tone is data-tone, any tone on any surface) or what the field holds (a picture, a big figure, a meter).",
       "classes": [
         "fh-story",
@@ -28322,7 +28322,7 @@
       "section": "Content",
       "anchor": "c-speed",
       "page": "/index-only/components/content/",
-      "url": "https://firehorse.rascode.dev/components/",
+      "url": "https://firehorse.design/components/",
       "summary": "A picture caught at speed: a sideways motion blur with the subject kept sharp at --fh-speed-focus, fine scanline grain, and a slow drift. Pure CSS: the streaked copy is squeezed, blurred and stretched back, so it blurs along one axis only. --orbit adds a dashed ring.",
       "classes": [
         "fh-speed",
@@ -28421,7 +28421,7 @@
       "section": "Content",
       "anchor": "c-dither",
       "page": "/index-only/components/content/",
-      "url": "https://firehorse.rascode.dev/components/",
+      "url": "https://firehorse.design/components/",
       "summary": "A picture as a halftone: dots that grow where it's light, on a dark ground. A tone colours the dots; --paper flips to dark dots on light, --lines uses a line screen, --fine and --coarse set the pitch. Pure CSS: blend with a dot screen, then contrast.",
       "classes": [
         "fh-dither",
@@ -28527,7 +28527,7 @@
       "section": "Content",
       "anchor": "c-list",
       "page": "/index-only/components/content/",
-      "url": "https://firehorse.rascode.dev/components/",
+      "url": "https://firehorse.design/components/",
       "summary": "Rows with a visual, text and a trailing slot. A dashed timeline for activity.",
       "classes": [
         "fh-cluster",
@@ -29027,7 +29027,7 @@
       "section": "Content",
       "anchor": "c-chat",
       "page": "/index-only/components/content/",
-      "url": "https://firehorse.rascode.dev/components/",
+      "url": "https://firehorse.design/components/",
       "summary": "Message bubbles, names in tone, a typing indicator.",
       "classes": [
         "fh-chat",
@@ -29156,7 +29156,7 @@
       "section": "Content",
       "anchor": "c-fold",
       "page": "/index-only/components/content/",
-      "url": "https://firehorse.rascode.dev/components/",
+      "url": "https://firehorse.design/components/",
       "summary": "Long text (an agent's reply, an update, a note) folds to --fh-fold-lines lines (6 by default), the last line fading into whatever surface it sits on, with a ghost Show all / Show less button. fold.js (@rascode/firehorse/fold) sets the clamp and shows the button only when the text is taller than it, measured on load and when the width changes. Without the script it is plain full text.",
       "classes": [
         "fh-fold",
@@ -29256,7 +29256,7 @@
       "section": "Content",
       "anchor": "c-image-stack",
       "page": "/index-only/components/content/",
-      "url": "https://firehorse.rascode.dev/components/",
+      "url": "https://firehorse.design/components/",
       "summary": "Images that belong together sit as one card with the next two peeking out behind it and a count on its corner. Point at the stack, tab into it, or tap it once on a phone, and the cards fan out in a row to the right, floating over what sits there so nothing moves. Click a card to open the viewer: the full image, its details, a count and previous / next (arrow keys too). image-stack.js (@rascode/firehorse/image-stack) adds the tap and the viewer; without it the stack still opens on hover and focus and each card links to its image.",
       "classes": [
         "fh-image-stack",
@@ -29484,7 +29484,7 @@
       "section": "Content",
       "anchor": "c-dl",
       "page": "/index-only/components/content/",
-      "url": "https://firehorse.rascode.dev/components/",
+      "url": "https://firehorse.design/components/",
       "summary": "A code block with its copy button, a divider with a word in it, and keyboard keys (the key Badge). The description list that sat here moved to the Record table (TBL-3.5, Stacked).",
       "classes": [
         "fh-stack",
@@ -29498,7 +29498,7 @@
         "fh-badge",
         "fh-badge--key"
       ],
-      "markup": "<div class=\"fh-stack fh-stack--lg\">\n  <p class=\"fh-divider\" data-fh=\"DET\">or install</p>\n  <figure class=\"fh-code\">\n    <figcaption>terminal <button class=\"fh-button fh-button--ghost\" type=\"button\">Copy</button></figcaption>\n    <pre><code>npm i https://firehorse.rascode.dev/npm/firehorse-1.1.0.tgz</code></pre>\n  </figure>\n  <p class=\"fh-body-sm fh-muted\">Open the command menu with <kbd class=\"fh-badge fh-badge--key\">⌘</kbd> <kbd class=\"fh-badge fh-badge--key\">K</kbd>.</p>\n</div>",
+      "markup": "<div class=\"fh-stack fh-stack--lg\">\n  <p class=\"fh-divider\" data-fh=\"DET\">or install</p>\n  <figure class=\"fh-code\">\n    <figcaption>terminal <button class=\"fh-button fh-button--ghost\" type=\"button\">Copy</button></figcaption>\n    <pre><code>npm i https://firehorse.design/npm/firehorse-1.1.0.tgz</code></pre>\n  </figure>\n  <p class=\"fh-body-sm fh-muted\">Open the command menu with <kbd class=\"fh-badge fh-badge--key\">⌘</kbd> <kbd class=\"fh-badge fh-badge--key\">K</kbd>.</p>\n</div>",
       "groups": [],
       "variants": [],
       "stageClasses": [
@@ -29526,7 +29526,7 @@
       "section": "Content",
       "anchor": "c-pricing",
       "page": "/index-only/components/content/",
-      "url": "https://firehorse.rascode.dev/components/",
+      "url": "https://firehorse.design/components/",
       "summary": "Each tier is a card in the new look: an Icon cube in its tone, a numbered name and the price on the stat tier. The featured tier takes a tone wash and its tag; the cards stack or sit side by side by container.",
       "classes": [
         "fh-tiers",
@@ -29654,7 +29654,7 @@
       "section": "Content",
       "anchor": "c-feature",
       "page": "/index-only/components/content/",
-      "url": "https://firehorse.rascode.dev/components/",
+      "url": "https://firehorse.design/components/",
       "summary": "",
       "classes": [
         "fh-grid",
@@ -29689,7 +29689,7 @@
       "section": "Content",
       "anchor": "c-testimonial",
       "page": "/index-only/components/content/",
-      "url": "https://firehorse.rascode.dev/components/",
+      "url": "https://firehorse.design/components/",
       "summary": "",
       "classes": [
         "fh-testimonial",
@@ -29721,7 +29721,7 @@
       "section": "Card catalog",
       "anchor": "catalog",
       "page": "/index-only/components/content/",
-      "url": "https://firehorse.rascode.dev/components/",
+      "url": "https://firehorse.design/components/",
       "summary": "",
       "classes": [
         "fh-card",
@@ -30097,7 +30097,7 @@
       "section": "Bars & tabs",
       "anchor": "c-dock",
       "page": "/index-only/components/navigation/",
-      "url": "https://firehorse.rascode.dev/components/",
+      "url": "https://firehorse.design/components/",
       "summary": "The masthead from rascode.dev. It rides quietly under the header, then engages when it pins: the small title slides in, the cubes and chips appear in the section's tone, and the outline CTA fills. Scroll this page to watch the real one change color by section.",
       "classes": [
         "fh-dock",
@@ -30153,7 +30153,7 @@
       "section": "Bars & tabs",
       "anchor": "c-float",
       "page": "/index-only/components/navigation/",
-      "url": "https://firehorse.rascode.dev/components/",
+      "url": "https://firehorse.design/components/",
       "summary": "A pill that surfaces after the first screen, using a scroll-driven animation. Shown here inside a phone frame.",
       "classes": [
         "fh-label",
@@ -30239,7 +30239,7 @@
       "section": "Bars & tabs",
       "anchor": "c-tabs",
       "page": "/index-only/components/navigation/",
-      "url": "https://firehorse.rascode.dev/components/",
+      "url": "https://firehorse.design/components/",
       "summary": "Underline tabs that scroll sideways when they run out of room. fh-tabs--mono for chrome.",
       "classes": [
         "fh-stack",
@@ -30269,7 +30269,7 @@
       "section": "Bars & tabs",
       "anchor": "c-nav",
       "page": "/index-only/components/navigation/",
-      "url": "https://firehorse.rascode.dev/components/",
+      "url": "https://firehorse.design/components/",
       "summary": "Pagination, a wizard stepper, search and a side nav. Nav links are a site's top links in mono caps: a pill wash on hover, a rolling label and an accent chevron on a link that opens a panel; --tone washes the current link in the nav's tone and --lg is the one size step. Every part reads one set of --fh-nav-* values.",
       "classes": [
         "fh-nav",
@@ -30658,7 +30658,7 @@
       "section": "Drawers & menus",
       "anchor": "c-mega",
       "page": "/index-only/components/navigation/",
-      "url": "https://firehorse.rascode.dev/components/",
+      "url": "https://firehorse.design/components/",
       "summary": "Grouped links under the header, on a frost ruled with the dashed etch: a quiet mono label over each group, a soft rule between groups and a rail of link cells along the foot. Default holds plain links; --headed lines the labels up on one row and pairs with fh-mega__link for rich rows; --tiles adds a mono title and count head and holds groups of tiles.",
       "classes": [
         "fh-mega",
@@ -30910,7 +30910,7 @@
       "section": "Drawers & menus",
       "anchor": "c-drawer",
       "page": "/index-only/components/navigation/",
-      "url": "https://firehorse.rascode.dev/components/",
+      "url": "https://firehorse.design/components/",
       "summary": "The mobile menu: a full-width popover under the header with grouped links. Open it from the menu button below, or use the site header's drawer on a narrow viewport.",
       "classes": [
         "fh-drawer",
@@ -30970,7 +30970,7 @@
       "section": "Drawers & menus",
       "anchor": "c-profile",
       "page": "/index-only/components/navigation/",
-      "url": "https://firehorse.rascode.dev/components/",
+      "url": "https://firehorse.design/components/",
       "summary": "Who's signed in and everything about their session: an identity card, a few facts, account links, a setting row, a profile switcher and sign out. A popover anchored to an etched pill; no JavaScript.",
       "classes": [
         "fh-profile",
@@ -31990,7 +31990,7 @@
       "section": "Drawers & menus",
       "anchor": "c-dropdown",
       "page": "/index-only/components/navigation/",
-      "url": "https://firehorse.rascode.dev/patterns/menus-as-rows/",
+      "url": "https://firehorse.design/patterns/menus-as-rows/",
       "summary": "Every menu is rows on the size scale's control rail, one anatomy left to right: an icon, the name, a quiet note (fh-menu__note), a shortcut, then a check or a submenu's chevron. The context menu (--context, opened at the pointer by right-click, a long press or Shift+F10) is the basic menu; data-fh-size on any menu sets its rows. The Display menu and the Tile menu run their choices as rows too, one per line. --rich is the site header's short menus and every table's column display menu: a tinted tile per row, walking the root's colours (--fh-walk-0 … 8). On the etched frost: quiet mono labels, sans items in rows that run the menu's width, shortcuts, checkable items, soft rules between groups and a danger zone. --inset sets the rows in from the frame, each rounded. Positioned with CSS anchor positioning. --context is the same menu opened at the pointer (right-click, long press, Shift+F10) on whatever names it with data-fh-context, with submenus. --tiles is a wide menu of tiles: a mono caps head with a status pill, labelled tile grids run edge to edge, an etched pill action and an ask row that opens into a short form.",
       "classes": [
         "fh-menu",
@@ -32470,7 +32470,7 @@
       "section": "Drawers & menus",
       "anchor": "c-tabbar",
       "page": "/index-only/components/navigation/",
-      "url": "https://firehorse.rascode.dev/components/",
+      "url": "https://firehorse.design/components/",
       "summary": "Phone navigation with icons, a current marker and a count badge. Respects the home-indicator inset.",
       "classes": [
         "fh-label",
@@ -32508,7 +32508,7 @@
       "section": "Overlays & feedback",
       "anchor": "c-accordion",
       "page": "/index-only/components/overlays/",
-      "url": "https://firehorse.rascode.dev/components/",
+      "url": "https://firehorse.design/components/",
       "summary": "Native <details> with a shared name, so only one stays open. The height animates where the browser supports it.",
       "classes": [
         "fh-accordion"
@@ -32532,7 +32532,7 @@
       "section": "Overlays & feedback",
       "anchor": "c-overlay",
       "page": "/index-only/components/overlays/",
-      "url": "https://firehorse.rascode.dev/components/",
+      "url": "https://firehorse.design/components/",
       "summary": "Native <dialog> and popovers, with enter and exit animations from @starting-style. A toast is neutral, success or danger: a title, an optional muted description, and an optional action that is the text link.",
       "classes": [
         "fh-cluster",
@@ -32669,7 +32669,7 @@
       "section": "Overlays & feedback",
       "anchor": "c-indicator",
       "page": "/index-only/components/overlays/",
-      "url": "https://firehorse.rascode.dev/parts/indicators/",
+      "url": "https://firehorse.design/parts/indicators/",
       "summary": "What shows that something is loading, filling or full: the spinner, the skeleton, the progress bar, the meter and the ring. With no tone an indicator is neutral, never the accent; data-tone colours it, and the meter colours itself by its value. On the icon rail (the ring on the avatar rail). Each row runs extra small to extra large.",
       "classes": [
         "fh-cluster",
@@ -32939,7 +32939,7 @@
       "section": "Overlays & feedback",
       "anchor": "c-feedback",
       "page": "/index-only/components/overlays/",
-      "url": "https://firehorse.rascode.dev/components/",
+      "url": "https://firehorse.design/components/",
       "summary": "Alerts, progress, meters, rings, spinners, skeletons, empty states and tooltips.",
       "classes": [
         "fh-grid",
@@ -33003,7 +33003,7 @@
       "section": "Overlays & feedback",
       "anchor": "overlays",
       "page": "/index-only/components/overlays/",
-      "url": "https://firehorse.rascode.dev/components/",
+      "url": "https://firehorse.design/components/",
       "summary": "Two banners on one recipe, the etched frost at one outer size: a plain line with a link, and the announcement with a tag, the news in bold and its links as ruled cells down the end, the last filled in the tone. The Notice, for a place with nothing to show yet, has its own demo below.",
       "classes": [
         "fh-banner",
@@ -33296,7 +33296,7 @@
       "section": "Sections",
       "anchor": "c-sidecar",
       "page": "/index-only/components/sections/",
-      "url": "https://firehorse.rascode.dev/components/",
+      "url": "https://firehorse.design/components/",
       "summary": "One drawer for every record. A fixed header (eyebrow with the record kind, mark, title, one chip row, actions, one close control), then the sections, then the linked records. Body text steps down through the public text tokens, so every component inside follows. Open the whole stack from the first section or collapse them all.",
       "classes": [
         "fh-sidecar",
@@ -34721,7 +34721,7 @@
       "section": "Sections",
       "anchor": "c-sidecar-drawer",
       "page": "/index-only/components/sections/",
-      "url": "https://firehorse.rascode.dev/components/",
+      "url": "https://firehorse.design/components/",
       "summary": "The same sidecar in a floating dialog: it slides in from the edge, and Escape, the close control or a click outside puts it away. Any element with data-sidecar=\"record-id\" opens it (sidecar.js sets data-record and fires fh:sidecar-open so the app can fill it); focus returns to the opener on close.",
       "classes": [
         "fh-button",
@@ -34845,7 +34845,7 @@
       "section": "Sections",
       "anchor": "c-sec",
       "page": "/index-only/components/sections/",
-      "url": "https://firehorse.rascode.dev/components/",
+      "url": "https://firehorse.design/components/",
       "summary": "The header every section shares: an icon, a title larger than body text in the strongest text role, and a collapse control. Collapsed, it shows summary chips for what it holds; open, the chips are gone. Chips live only here and in the sidecar header.",
       "classes": [
         "fh-panel-section",
@@ -35234,7 +35234,7 @@
       "section": "Sections",
       "anchor": "c-sec-properties",
       "page": "/index-only/components/sections/",
-      "url": "https://firehorse.rascode.dev/components/",
+      "url": "https://firehorse.design/components/",
       "summary": "fh-panel-section--properties. A key value list. Collapsed, it shows the two or three values that matter most.",
       "classes": [
         "fh-panel-section",
@@ -35432,7 +35432,7 @@
       "section": "Sections",
       "anchor": "c-sec-records",
       "page": "/index-only/components/sections/",
-      "url": "https://firehorse.rascode.dev/components/",
+      "url": "https://firehorse.design/components/",
       "summary": "fh-panel-section--records. A table of records. Every reference in a cell is a link that opens that record's sidecar.",
       "classes": [
         "fh-panel-section",
@@ -35620,7 +35620,7 @@
       "section": "Sections",
       "anchor": "c-sec-timetable",
       "page": "/index-only/components/sections/",
-      "url": "https://firehorse.rascode.dev/components/",
+      "url": "https://firehorse.design/components/",
       "summary": "fh-panel-section--timetable. A real table: time, step, detail. Never a list that only looks like one. When the steps run over more than one day, a day mark row (tr.fh-panel-section__day, one th colspan=\"3\" scope=\"colgroup\") comes before the first step of each day.",
       "classes": [
         "fh-panel-section",
@@ -35869,7 +35869,7 @@
       "section": "Sections",
       "anchor": "c-sec-timeline",
       "page": "/index-only/components/sections/",
-      "url": "https://firehorse.rascode.dev/components/",
+      "url": "https://firehorse.design/components/",
       "summary": "fh-panel-section--timeline. Events in order, each with its time and a tone for what kind of event it was.",
       "classes": [
         "fh-panel-section",
@@ -36101,7 +36101,7 @@
       "section": "Sections",
       "anchor": "c-sec-chat",
       "page": "/index-only/components/sections/",
-      "url": "https://firehorse.rascode.dev/components/",
+      "url": "https://firehorse.design/components/",
       "summary": "fh-panel-section--chat. Speaker, time and message. The speaker sits above the message with the time at the far side.",
       "classes": [
         "fh-panel-section",
@@ -36316,7 +36316,7 @@
       "section": "Sections",
       "anchor": "c-sec-activity",
       "page": "/index-only/components/sections/",
-      "url": "https://firehorse.rascode.dev/components/",
+      "url": "https://firehorse.design/components/",
       "summary": "fh-panel-section--activity. The story of a piece of work as one Activity log (TML-2.1 Thread log): who did what, the kind of step, the time, a one-line summary and the markdown behind it, folded, with a Rendered | Plain text switch. Images go in an Image stack. The relay record uses it in place of a timetable and a replies list.",
       "classes": [
         "fh-panel-section",
@@ -36646,7 +36646,7 @@
       "section": "Sections",
       "anchor": "c-sec-log",
       "page": "/index-only/components/sections/",
-      "url": "https://firehorse.rascode.dev/components/",
+      "url": "https://firehorse.design/components/",
       "summary": "fh-panel-section--log. Time, level and line, in monospace. The level takes its tone.",
       "classes": [
         "fh-panel-section",
@@ -36877,7 +36877,7 @@
       "section": "Sections",
       "anchor": "c-sec-prompts",
       "page": "/index-only/components/sections/",
-      "url": "https://firehorse.rascode.dev/components/",
+      "url": "https://firehorse.design/components/",
       "summary": "fh-panel-section--prompts. The prompts a dispatch used, each with its key and version. Each row opens the prompt.",
       "classes": [
         "fh-panel-section",
@@ -37147,7 +37147,7 @@
       "section": "Sections",
       "anchor": "c-sec-metrics",
       "page": "/index-only/components/sections/",
-      "url": "https://firehorse.rascode.dev/components/",
+      "url": "https://firehorse.design/components/",
       "summary": "fh-panel-section--metrics. Metric tiles (in the core bundle). Collapsed, it shows the headline figure.",
       "classes": [
         "fh-panel-section",
@@ -37373,7 +37373,7 @@
       "section": "Sections",
       "anchor": "c-sec-links",
       "page": "/index-only/components/sections/",
-      "url": "https://firehorse.rascode.dev/components/",
+      "url": "https://firehorse.design/components/",
       "summary": "fh-panel-section--links. Linked records. Each one opens in the sidecar, so none is plain text. SLK-2.1, the links list (fh-links) without its section shell, is the part a section card holds.",
       "classes": [
         "fh-panel-section",
@@ -37612,7 +37612,7 @@
       "section": "Sections",
       "anchor": "c-sec-files",
       "page": "/index-only/components/sections/",
-      "url": "https://firehorse.rascode.dev/components/",
+      "url": "https://firehorse.design/components/",
       "summary": "fh-panel-section--files. Files with their size and date. A name opens or downloads the file. SFL-2.1, the file row (fh-files with one file), is the part the File row value (VAL-8.4) draws.",
       "classes": [
         "fh-panel-section",
@@ -37839,7 +37839,7 @@
       "section": "Sections",
       "anchor": "c-sec-form",
       "page": "/index-only/components/sections/",
-      "url": "https://firehorse.rascode.dev/components/",
+      "url": "https://firehorse.design/components/",
       "summary": "fh-panel-section--form. A section where a person edits the record in place: one form with one fieldset of Firehorse fields (fh-money included, and fh-panel-section__slot for a field the host supplies), then the actions row. A section whose slot holds a field that renders its own form uses <div class=\"fh-panel-section__form\" role=\"group\" aria-labelledby=\"…\"> as its body instead of the form: never put a form inside a form. A field's read only value, such as \"ends in 4f2a\", goes in its hint. States are markup only: data-dirty on the section is changed, aria-busy on the form with the save button disabled is saving, one fh-status in the actions row is saved (or an error that belongs to no field), fh-field__error is a field error, and a disabled fieldset with a one line note above it is locked. sidecar.js sets data-dirty on the section and the sidecar; a dirty sidecar fires a cancelable fh:sidecar-before-close before it closes or swaps record. The actions stack under 36rem.",
       "classes": [
         "fh-panel-section",
@@ -38627,7 +38627,7 @@
       "section": "Sections",
       "anchor": "c-sec-stage",
       "page": "/index-only/components/sections/",
-      "url": "https://firehorse.rascode.dev/components/",
+      "url": "https://firehorse.design/components/",
       "summary": "fh-panel-section--stage. The record itself, rendered live: one plain box, fh-panel-section__stage, that holds only one component's markup, then an optional caption with its code (fh-panel-section__caption). The box is a container of its own, so the component answers the stage's width, and its own stacking context; it scrolls when the component is larger than the slot. One component per stage, and nothing from the site or the app inside. It works in a dialog sidecar (open the drawer above) and in an aside, and the box alone fills a records detail row. Knob: --fh-panel-section-stage-min (8rem).",
       "classes": [
         "fh-panel-section",
@@ -38946,7 +38946,7 @@
       "section": "Sections",
       "anchor": "c-sec-code",
       "page": "/index-only/components/sections/",
-      "url": "https://firehorse.rascode.dev/components/",
+      "url": "https://firehorse.design/components/",
       "summary": "fh-panel-section--code. One code block per file: the name, a language chip, a short checksum you can copy, and a Copy button. Line numbers sit in a gutter and do not copy.",
       "classes": [
         "fh-panel-section",
@@ -39219,7 +39219,7 @@
       "section": "Sections",
       "anchor": "c-sec-document",
       "page": "/index-only/components/sections/",
-      "url": "https://firehorse.rascode.dev/components/",
+      "url": "https://firehorse.design/components/",
       "summary": "fh-panel-section--document. A note already rendered, in the prose roles, folded past about 24 lines. A short note shows no fold.",
       "classes": [
         "fh-panel-section",
@@ -39516,7 +39516,7 @@
       "section": "Sections",
       "anchor": "c-sec-tree",
       "page": "/index-only/components/sections/",
-      "url": "https://firehorse.rascode.dev/components/",
+      "url": "https://firehorse.design/components/",
       "summary": "fh-panel-section--tree. A package as nested rows. A folder opens in place, and each name opens its record.",
       "classes": [
         "fh-panel-section",
@@ -39720,7 +39720,7 @@
       "section": "Sections",
       "anchor": "c-sec-gallery",
       "page": "/index-only/components/sections/",
-      "url": "https://firehorse.rascode.dev/components/",
+      "url": "https://firehorse.design/components/",
       "summary": "fh-panel-section--gallery. A record's images as square thumbnails. The grid fills by the section's width, and a thumbnail opens the image viewer at that image; the arrow keys walk the set.",
       "classes": [
         "fh-panel-section",
@@ -40130,7 +40130,7 @@
       "section": "Sections",
       "anchor": "c-sec-matrix",
       "page": "/index-only/components/sections/",
-      "url": "https://firehorse.rascode.dev/components/",
+      "url": "https://firehorse.design/components/",
       "summary": "fh-panel-section--matrix. What each role may do. A filled check is granted, a hollow one comes through another role, and each capability opens its record. A wide matrix scrolls inside the section with the capability column held.",
       "classes": [
         "fh-panel-section",
@@ -40376,7 +40376,7 @@
       "section": "Sections",
       "anchor": "c-sec-chart",
       "page": "/index-only/components/sections/",
-      "url": "https://firehorse.rascode.dev/components/",
+      "url": "https://firehorse.design/components/",
       "summary": "fh-panel-section--chart. A line or bars as inline SVG, with no script. The labels stay text at their own tier, each series takes its tone, and a hidden table reads the same data out.",
       "classes": [
         "fh-panel-section",
@@ -40637,7 +40637,7 @@
       "section": "Sections",
       "anchor": "c-sec-diff",
       "page": "/index-only/components/sections/",
-      "url": "https://firehorse.rascode.dev/components/",
+      "url": "https://firehorse.design/components/",
       "summary": "fh-panel-section--diff. A unified diff in the Code block: added rows on a soft lime fill, removed rows on a soft rose fill, the hunk header muted. The gutter holds the row number and its + or - mark, and neither copies. The caption is the file name, the change counts and the two versions. Split puts old and new side by side from 40rem of the block's width and stacks back to unified under it.",
       "classes": [
         "fh-panel-section",
@@ -40907,7 +40907,7 @@
       "section": "Templates",
       "anchor": "c-tpl",
       "page": "/index-only/components/sections/",
-      "url": "https://firehorse.rascode.dev/components/",
+      "url": "https://firehorse.design/components/",
       "summary": "Five fixed layouts, fh-tpl--landing, list, detail, form and empty, placed in the page's fh-main. A page picks one and fills its regions with Firehorse parts; it never sets its own layout. Spacing between regions is one step on every template, and each template responds to its own width, so every one holds at 1440 and at 375. Page templates use the record header and section card, which ship in firehorse.css.",
       "classes": [
         "fh-tpl",
@@ -41647,7 +41647,7 @@
       "section": "Templates",
       "anchor": "c-tpl",
       "page": "/index-only/components/sections/",
-      "url": "https://firehorse.rascode.dev/components/",
+      "url": "https://firehorse.design/components/",
       "summary": "",
       "classes": [
         "fh-metrics",
@@ -42011,7 +42011,7 @@
       "section": "Templates",
       "anchor": "c-ref",
       "page": "/index-only/components/sections/",
-      "url": "https://firehorse.rascode.dev/components/",
+      "url": "https://firehorse.design/components/",
       "summary": "fh-ref. Every mention of another record in a table, list or field: a label, an optional key in mono, and data-sidecar so the opener opens that record's sidecar. The href stays, for a new tab and for no script. A target that is gone says so and is not a link.",
       "classes": [
         "fh-ref",
@@ -42167,7 +42167,7 @@
       "section": "Templates",
       "anchor": "c-chip-rules",
       "page": "/index-only/components/sections/",
-      "url": "https://firehorse.rascode.dev/components/",
+      "url": "https://firehorse.design/components/",
       "summary": "Three markers, three jobs. fh-chip with data-status is the one chip for the status of a record, and its tone follows the status value. fh-badge--count is for counts, and fh-badge--label for short metadata words, never the status of a record. fh-status is inline status text only. Chips live in the record header, in a collapsed section's summary and once per row (status only), and nowhere else in a body.",
       "classes": [
         "fh-chips",

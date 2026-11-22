@@ -1,4 +1,5 @@
-// firehorse.rascode.dev — static assets plus one route: POST /api/lead.
+// firehorse.design — static assets plus one route: POST /api/lead.
+// www.firehorse.design and firehorse.rascode.dev 301 here.
 // The lead is forwarded to whichever destinations are configured as secrets:
 //   LEAD_WEBHOOK_URL       any JSON webhook (Slack, Discord, n8n, Zapier, your CRM)
 //   RESEND_API_KEY + LEAD_TO (+ LEAD_FROM, EMAIL_THEME)   an email via Resend,
@@ -16,6 +17,7 @@
 // sender) sends the Firehorse "welcome" email after a successful sign-up.
 
 import { leadNotification, stableWelcome } from "../src/email/email.js";
+import { ALIAS_HOSTS, HOST } from "../scripts/origin.mjs";
 
 const NEEDS = new Set(["design-system", "website", "product-ui", "ai-agents", "automation", "architecture", "consulting", "firehorse-pro", "system-from-url"]);
 const PLANS = new Set(["pro", "team", "custom-build", "question"]);
@@ -24,9 +26,16 @@ const json = (body, status = 200) => new Response(JSON.stringify(body), { status
 const clean = (v, max) => String(v ?? "").trim().slice(0, max);
 const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 
+const ALIASES = new Set(ALIAS_HOSTS);
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (ALIASES.has(url.hostname)) {
+      url.hostname = HOST;
+      url.protocol = "https:";
+      return Response.redirect(url.toString(), 301);
+    }
     if (url.pathname === "/api/subscribe") return subscribe(request, env);
     if (url.pathname === "/api/agent-request") return agentRequest(request, env);
     if (url.pathname !== "/api/lead") return env.ASSETS.fetch(request);

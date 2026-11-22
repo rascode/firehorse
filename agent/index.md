@@ -3,7 +3,7 @@
 > Every Firehorse component, group and variant has a stable ID, v1.1.3. People
 > name what they want by ID instead of describing it ("use CHP-1.3", "swap the
 > pricing badge for TIR"). Look the ID up here and use the markup exactly.
-> Generated from https://firehorse.rascode.dev. Rules: [system.md](system.md). Full markup for each
+> Generated from https://firehorse.design. Rules: [system.md](system.md). Full markup for each
 > family: [components.md](components.md). Machine-readable: [index.json](../index.json).
 
 ## How IDs work
@@ -23,83 +23,83 @@
 
 | ID | Name | Layer | Section | Groups | Demo |
 |---|---|---|---|---|---|
-| `NEU` | Neutral ramp | token | Foundations | — | [open](https://firehorse.rascode.dev/tokens/neutrals/) |
-| `TON` | Tones | token | Foundations | — | [open](https://firehorse.rascode.dev/tokens/tones/) |
-| `TYP` | Type | token | Foundations | 1 Type presets (4) | [open](https://firehorse.rascode.dev/tokens/type/) |
-| `SPC` | Space | token | Foundations | — | [open](https://firehorse.rascode.dev/tokens/spacing/) |
-| `RAD` | Radius | token | Foundations | — | [open](https://firehorse.rascode.dev/tokens/radius/) |
-| `ELV` | Elevation | token | Foundations | — | [open](https://firehorse.rascode.dev/tokens/elevation/) |
-| `SZS` | Size scale | token | Foundations | 1 Steps (5) | [open](https://firehorse.rascode.dev/tokens/size-scale/) |
-| `DEN` | Density and spacers | token | Foundations | 1 Spacers (15) | [open](https://firehorse.rascode.dev/tokens/density/) |
-| `WTR` | Width tiers | token | Foundations | 1 Tiers (5) | [open](https://firehorse.rascode.dev/tokens/widths/) |
-| `TGT` | Target floor | token | Foundations | — | [open](https://firehorse.rascode.dev/foundations/target-floor/) |
-| `WRT` | Word rotator | part | Foundations | 1 Word rotator (2) | [open](https://firehorse.rascode.dev/foundations/word-rotator/) |
-| `MOT` | Motion | token | Motion | 1 Entrances (10) · 2 Sequences (2) · 3 Scroll-linked (5) · 4 Choreography (4) · 5 Drift (8) | [open](https://firehorse.rascode.dev/motion/motion/) |
-| `STK` | Stack | part | Layout | 1 Stack (3) | [open](https://firehorse.rascode.dev/layout/stack/) |
-| `CLS` | Cluster | part | Layout | 1 Cluster (3) | [open](https://firehorse.rascode.dev/layout/cluster/) |
-| `GRD` | Auto grid | part | Layout | — | [open](https://firehorse.rascode.dev/layout/auto-grid/) |
-| `SPT` | Spacer | part | Columns | 1 Spacer (3) | [open](https://firehorse.rascode.dev/layout/spacer/) |
-| `COL` | Columns | part | Columns | 1 Columns (3) · 2 Compositions (3) | [open](https://firehorse.rascode.dev/layout/columns/) |
-| `MST` | Masthead | composite |  | 1 Header (3) · 2 Lockup (1) · 3 App bar (4) · 4 App bar layouts (4) · 5 Crumb trail (3) | [open](https://firehorse.rascode.dev/layout/masthead/) |
-| `BKD` | Backdrop | composite | Backdrop | 1 Backdrop (2) · 2 Frost (1) · 3 Blueprint (1) · 4 Chooser (1) | [open](https://firehorse.rascode.dev/layout/backdrop/) |
-| `AUT` | Sign in & sign up | composite | Forms | 1 Layouts (4) · 2 Method (1) | [open](https://firehorse.rascode.dev/forms/sign-in-and-sign-up/) |
-| `FLD` | Fields | part | Fields & choices | 1 Labelled field (7) · 2 Dictation (3) · 3 Quiet (3) · 4 Password reveal (1) · 6 Controls (13) · 7 Range field (3) · 8 Progress field (4) | [open](https://firehorse.rascode.dev/parts/fields/) |
-| `SEG` | Segment switch | part | Fields & choices | 1 Switch (3) · 2 Toggle (5) | [open](https://firehorse.rascode.dev/parts/segment-switches/) |
-| `CHO` | Choices | part | Fields & choices | 1 Choice row (2) | [open](https://firehorse.rascode.dev/parts/choices/) |
-| `OPT` | Option | composite | Fields & choices | 1 Option (5) | [open](https://firehorse.rascode.dev/components/options/) |
-| `UPD` | Upload | part | Fields & choices | 1 Compact dropzone (4) · 2 Dropzone (4) | [open](https://firehorse.rascode.dev/parts/uploads/) |
-| `TAG` | Tag field | part | Fields & choices | 1 Field (1) · 2 Inline (4) | [open](https://firehorse.rascode.dev/forms/tag-field/) |
-| `DTB` | Datatable | composite | Data | 1 Datatable (1) | [open](https://firehorse.rascode.dev/data/datatable/) |
-| `TBL` | Table | composite | Table | 1 Table (1) · 2 Caption head (1) · 3 Record table (4) · 4 Row spacing (1) · 5 Table surface (12) · 6 Table components (6) | [open](https://firehorse.rascode.dev/data/table/) |
-| `MET` | Metric tiles | composite | Metrics | 1 Metric tile (11) · 2 Spread tiles (8) · 3 Icon looks (3) · 4 Parts (2) | [open](https://firehorse.rascode.dev/data/metric-tiles/) |
-| `MED` | Media | part | Values | 1 Thumbnail (3) · 2 Sets (2) | [open](https://firehorse.rascode.dev/parts/media/) |
-| `STS` | Stat | part | Values | 1 Stat (3) · 2 Layout (2) | [open](https://firehorse.rascode.dev/parts/stats/) |
-| `INV` | Invoice | composite | Invoice | 1 Sheet (3) · 2 Pay (1) | [open](https://firehorse.rascode.dev/commerce/invoice/) |
-| `THM` | Brand theme file | token | Theming | — | [open](https://firehorse.rascode.dev/theming/brand-theme-file/) |
-| `THS` | Theme select | part | Themes | 1 Select (1) · 2 Colour menu (1) | [open](https://firehorse.rascode.dev/theming/theme-select/) |
-| `TML` | Timelines | composite | Timelines | 1 Timelines (4) · 2 Activity log (1) · 3 Entry (3) | [open](https://firehorse.rascode.dev/pro/project-management/#TML) |
-| `CAL` | Calendar pickers | composite | Calendar | 1 Pickers (3) · 2 Inline (1) · 3 Booking (1) | [open](https://firehorse.rascode.dev/pro/project-management/#CAL) |
-| `KEY` | Key fields | part | Key fields | 1 Fields (4) · 2 Groups (1) | [open](https://firehorse.rascode.dev/pro/keys/#KEY) |
-| `BTN` | Button | part | Actions | 1 Solid (7) · 2 Quiet (6) · 3 States (3) · 4 Icon (4) · 5 Pill (2) · 6 Menu (5) | [open](https://firehorse.rascode.dev/parts/buttons/) |
-| `ACT` | Action & link | part | Actions | 1 Action (2) · 2 Link (2) · 3 Cue (2) | [open](https://firehorse.rascode.dev/parts/links/) |
-| `MRK` | Markers | part | Actions | 1 Markers (1) | [open](https://firehorse.rascode.dev/components/) |
-| `BDG` | Badge | part | Actions | 1 Label (4) · 2 Count (4) · 3 Dot (6) · 4 Key (3) | [open](https://firehorse.rascode.dev/parts/badges/) |
-| `HDL` | Handle | part | Actions | 1 Handle (2) | [open](https://firehorse.rascode.dev/parts/handles/) |
-| `ACR` | Action rail | composite | Actions | 1 Action rail (3) | [open](https://firehorse.rascode.dev/components/action-rails/) |
-| `EYE` | Eyebrow pill | part | Actions | 1 Lines (7) · 2 Shapes (4) · 3 Fills (4) · 4 Edges (2) · 5 Parts (4) · 6 Sentences (3) | [open](https://firehorse.rascode.dev/components/) |
-| `CHP` | Chips | part | Actions | 1 Kinds (4) · 2 Parts (3) · 3 Chip cards (5) | [open](https://firehorse.rascode.dev/parts/chips/) |
-| `CUB` | Cubes | part | Actions | 1 Cubes (9) · 2 Cube cards (4) · 3 Facts list (1) | [open](https://firehorse.rascode.dev/parts/cubes/) |
-| `AVT` | Avatars | part | Avatars | 1 Shapes (5) · 2 Presence (5) · 3 Lines (3) · 4 Generated (8) · 5 Groups (6) · 6 Kinds (6) | [open](https://firehorse.rascode.dev/parts/avatars/) |
-| `HGR` | Heading group | composite | Content | 1 Heading group (4) · 2 Head (5) | [open](https://firehorse.rascode.dev/components/heading-groups/) |
-| `MLN` | Meta line | composite | Content | 1 Meta line (4) | [open](https://firehorse.rascode.dev/components/meta-lines/) |
-| `XPL` | Exploded view | composite | Content | 1 Exploded view (1) | [open](https://firehorse.rascode.dev/components/) |
-| `LGS` | Logo strip | composite | Content | 1 Logo strip (1) | [open](https://firehorse.rascode.dev/components/) |
-| `CRD` | Card in a ruled grid | composite | Content | — | [open](https://firehorse.rascode.dev/components/) |
-| `TIL` | Tiles | composite | Content | 1 Index tiles (2) · 2 Launch tiles (3) | [open](https://firehorse.rascode.dev/components/) |
-| `NOD` | Node | part | Content | 1 Dot (4) · 2 Icon (2) | [open](https://firehorse.rascode.dev/parts/nodes/) |
-| `RAL` | Rail | part | Content | 1 Line (3) · 2 State (2) | [open](https://firehorse.rascode.dev/parts/rails/) |
-| `STM` | Stamp | part | Content | 1 Time (3) · 2 Look (2) | [open](https://firehorse.rascode.dev/parts/stamps/) |
-| `STA` | Stats strip | composite | Content | — | [open](https://firehorse.rascode.dev/components/) |
-| `CKL` | Checklist | composite | Content | — | [open](https://firehorse.rascode.dev/components/) |
-| `STP` | Steps | part | Content | 1 Steps (1) · 2 Form steps (1) | [open](https://firehorse.rascode.dev/components/) |
-| `CAR` | Carousel | composite | Content | — | [open](https://firehorse.rascode.dev/components/) |
-| `LST` | List & timeline | composite | Content | 1 Row (8) | [open](https://firehorse.rascode.dev/components/) |
-| `FOL` | Text fold | part | Content | 1 Text fold (3) | [open](https://firehorse.rascode.dev/components/) |
-| `IMS` | Image stack | composite | Content | 1 Image stack (2) · 2 Viewer (1) | [open](https://firehorse.rascode.dev/components/) |
-| `DET` | Code and divider | part | Content | — | [open](https://firehorse.rascode.dev/components/) |
-| `TIR` | Pricing tiers | composite | Content | — | [open](https://firehorse.rascode.dev/components/) |
-| `FEA` | Features | composite | Content | — | [open](https://firehorse.rascode.dev/components/) |
-| `TST` | Testimonial | composite | Content | — | [open](https://firehorse.rascode.dev/components/) |
-| `TAB` | Tabs | composite | Bars & tabs | — | [open](https://firehorse.rascode.dev/components/) |
-| `NAV` | Navigation | composite | Bars & tabs | 1 Nav links (4) · 2 Search (1) · 3 Stepper (1) · 4 Pagination (1) · 5 Sidenav (2) | [open](https://firehorse.rascode.dev/components/) |
-| `MEG` | Mega panel | composite | Drawers & menus | 1 Default (1) · 2 Headed (1) · 3 Tile panel (1) | [open](https://firehorse.rascode.dev/components/) |
-| `DRW` | Drawer | composite | Drawers & menus | 1 Drawer (1) | [open](https://firehorse.rascode.dev/components/) |
-| `DRP` | Menu | composite | Drawers & menus | 1 Default (2) · 2 Tile menu (1) · 3 Context menu (1) · 4 Rich menu (1) | [open](https://firehorse.rascode.dev/patterns/menus-as-rows/) |
-| `ACC` | Accordion | composite | Overlays & feedback | — | [open](https://firehorse.rascode.dev/components/) |
-| `DLG` | Dialog, menu, toast | composite | Overlays & feedback | — | [open](https://firehorse.rascode.dev/components/) |
-| `IND` | Indicator | part | Overlays & feedback | 1 Spinner (2) · 2 Skeleton (3) · 3 Progress (3) · 4 Meter (3) · 5 Ring (2) | [open](https://firehorse.rascode.dev/parts/indicators/) |
-| `FBK` | Feedback | part | Overlays & feedback | — | [open](https://firehorse.rascode.dev/components/) |
-| `EMP` | Empty state & banner | composite | Overlays & feedback | 1 Banner (2) · 2 Notice (4) | [open](https://firehorse.rascode.dev/components/) |
+| `NEU` | Neutral ramp | token | Foundations | — | [open](https://firehorse.design/tokens/neutrals/) |
+| `TON` | Tones | token | Foundations | — | [open](https://firehorse.design/tokens/tones/) |
+| `TYP` | Type | token | Foundations | 1 Type presets (4) | [open](https://firehorse.design/tokens/type/) |
+| `SPC` | Space | token | Foundations | — | [open](https://firehorse.design/tokens/spacing/) |
+| `RAD` | Radius | token | Foundations | — | [open](https://firehorse.design/tokens/radius/) |
+| `ELV` | Elevation | token | Foundations | — | [open](https://firehorse.design/tokens/elevation/) |
+| `SZS` | Size scale | token | Foundations | 1 Steps (5) | [open](https://firehorse.design/tokens/size-scale/) |
+| `DEN` | Density and spacers | token | Foundations | 1 Spacers (15) | [open](https://firehorse.design/tokens/density/) |
+| `WTR` | Width tiers | token | Foundations | 1 Tiers (5) | [open](https://firehorse.design/tokens/widths/) |
+| `TGT` | Target floor | token | Foundations | — | [open](https://firehorse.design/foundations/target-floor/) |
+| `WRT` | Word rotator | part | Foundations | 1 Word rotator (2) | [open](https://firehorse.design/foundations/word-rotator/) |
+| `MOT` | Motion | token | Motion | 1 Entrances (10) · 2 Sequences (2) · 3 Scroll-linked (5) · 4 Choreography (4) · 5 Drift (8) | [open](https://firehorse.design/motion/motion/) |
+| `STK` | Stack | part | Layout | 1 Stack (3) | [open](https://firehorse.design/layout/stack/) |
+| `CLS` | Cluster | part | Layout | 1 Cluster (3) | [open](https://firehorse.design/layout/cluster/) |
+| `GRD` | Auto grid | part | Layout | — | [open](https://firehorse.design/layout/auto-grid/) |
+| `SPT` | Spacer | part | Columns | 1 Spacer (3) | [open](https://firehorse.design/layout/spacer/) |
+| `COL` | Columns | part | Columns | 1 Columns (3) · 2 Compositions (3) | [open](https://firehorse.design/layout/columns/) |
+| `MST` | Masthead | composite |  | 1 Header (3) · 2 Lockup (1) · 3 App bar (4) · 4 App bar layouts (4) · 5 Crumb trail (3) | [open](https://firehorse.design/layout/masthead/) |
+| `BKD` | Backdrop | composite | Backdrop | 1 Backdrop (2) · 2 Frost (1) · 3 Blueprint (1) · 4 Chooser (1) | [open](https://firehorse.design/layout/backdrop/) |
+| `AUT` | Sign in & sign up | composite | Forms | 1 Layouts (4) · 2 Method (1) | [open](https://firehorse.design/forms/sign-in-and-sign-up/) |
+| `FLD` | Fields | part | Fields & choices | 1 Labelled field (7) · 2 Dictation (3) · 3 Quiet (3) · 4 Password reveal (1) · 6 Controls (13) · 7 Range field (3) · 8 Progress field (4) | [open](https://firehorse.design/parts/fields/) |
+| `SEG` | Segment switch | part | Fields & choices | 1 Switch (3) · 2 Toggle (5) | [open](https://firehorse.design/parts/segment-switches/) |
+| `CHO` | Choices | part | Fields & choices | 1 Choice row (2) | [open](https://firehorse.design/parts/choices/) |
+| `OPT` | Option | composite | Fields & choices | 1 Option (5) | [open](https://firehorse.design/components/options/) |
+| `UPD` | Upload | part | Fields & choices | 1 Compact dropzone (4) · 2 Dropzone (4) | [open](https://firehorse.design/parts/uploads/) |
+| `TAG` | Tag field | part | Fields & choices | 1 Field (1) · 2 Inline (4) | [open](https://firehorse.design/forms/tag-field/) |
+| `DTB` | Datatable | composite | Data | 1 Datatable (1) | [open](https://firehorse.design/data/datatable/) |
+| `TBL` | Table | composite | Table | 1 Table (1) · 2 Caption head (1) · 3 Record table (4) · 4 Row spacing (1) · 5 Table surface (12) · 6 Table components (6) | [open](https://firehorse.design/data/table/) |
+| `MET` | Metric tiles | composite | Metrics | 1 Metric tile (11) · 2 Spread tiles (8) · 3 Icon looks (3) · 4 Parts (2) | [open](https://firehorse.design/data/metric-tiles/) |
+| `MED` | Media | part | Values | 1 Thumbnail (3) · 2 Sets (2) | [open](https://firehorse.design/parts/media/) |
+| `STS` | Stat | part | Values | 1 Stat (3) · 2 Layout (2) | [open](https://firehorse.design/parts/stats/) |
+| `INV` | Invoice | composite | Invoice | 1 Sheet (3) · 2 Pay (1) | [open](https://firehorse.design/commerce/invoice/) |
+| `THM` | Brand theme file | token | Theming | — | [open](https://firehorse.design/theming/brand-theme-file/) |
+| `THS` | Theme select | part | Themes | 1 Select (1) · 2 Colour menu (1) | [open](https://firehorse.design/theming/theme-select/) |
+| `TML` | Timelines | composite | Timelines | 1 Timelines (4) · 2 Activity log (1) · 3 Entry (3) | [open](https://firehorse.design/pro/project-management/#TML) |
+| `CAL` | Calendar pickers | composite | Calendar | 1 Pickers (3) · 2 Inline (1) · 3 Booking (1) | [open](https://firehorse.design/pro/project-management/#CAL) |
+| `KEY` | Key fields | part | Key fields | 1 Fields (4) · 2 Groups (1) | [open](https://firehorse.design/pro/keys/#KEY) |
+| `BTN` | Button | part | Actions | 1 Solid (7) · 2 Quiet (6) · 3 States (3) · 4 Icon (4) · 5 Pill (2) · 6 Menu (5) | [open](https://firehorse.design/parts/buttons/) |
+| `ACT` | Action & link | part | Actions | 1 Action (2) · 2 Link (2) · 3 Cue (2) | [open](https://firehorse.design/parts/links/) |
+| `MRK` | Markers | part | Actions | 1 Markers (1) | [open](https://firehorse.design/components/) |
+| `BDG` | Badge | part | Actions | 1 Label (4) · 2 Count (4) · 3 Dot (6) · 4 Key (3) | [open](https://firehorse.design/parts/badges/) |
+| `HDL` | Handle | part | Actions | 1 Handle (2) | [open](https://firehorse.design/parts/handles/) |
+| `ACR` | Action rail | composite | Actions | 1 Action rail (3) | [open](https://firehorse.design/components/action-rails/) |
+| `EYE` | Eyebrow pill | part | Actions | 1 Lines (7) · 2 Shapes (4) · 3 Fills (4) · 4 Edges (2) · 5 Parts (4) · 6 Sentences (3) | [open](https://firehorse.design/components/) |
+| `CHP` | Chips | part | Actions | 1 Kinds (4) · 2 Parts (3) · 3 Chip cards (5) | [open](https://firehorse.design/parts/chips/) |
+| `CUB` | Cubes | part | Actions | 1 Cubes (9) · 2 Cube cards (4) · 3 Facts list (1) | [open](https://firehorse.design/parts/cubes/) |
+| `AVT` | Avatars | part | Avatars | 1 Shapes (5) · 2 Presence (5) · 3 Lines (3) · 4 Generated (8) · 5 Groups (6) · 6 Kinds (6) | [open](https://firehorse.design/parts/avatars/) |
+| `HGR` | Heading group | composite | Content | 1 Heading group (4) · 2 Head (5) | [open](https://firehorse.design/components/heading-groups/) |
+| `MLN` | Meta line | composite | Content | 1 Meta line (4) | [open](https://firehorse.design/components/meta-lines/) |
+| `XPL` | Exploded view | composite | Content | 1 Exploded view (1) | [open](https://firehorse.design/components/) |
+| `LGS` | Logo strip | composite | Content | 1 Logo strip (1) | [open](https://firehorse.design/components/) |
+| `CRD` | Card in a ruled grid | composite | Content | — | [open](https://firehorse.design/components/) |
+| `TIL` | Tiles | composite | Content | 1 Index tiles (2) · 2 Launch tiles (3) | [open](https://firehorse.design/components/) |
+| `NOD` | Node | part | Content | 1 Dot (4) · 2 Icon (2) | [open](https://firehorse.design/parts/nodes/) |
+| `RAL` | Rail | part | Content | 1 Line (3) · 2 State (2) | [open](https://firehorse.design/parts/rails/) |
+| `STM` | Stamp | part | Content | 1 Time (3) · 2 Look (2) | [open](https://firehorse.design/parts/stamps/) |
+| `STA` | Stats strip | composite | Content | — | [open](https://firehorse.design/components/) |
+| `CKL` | Checklist | composite | Content | — | [open](https://firehorse.design/components/) |
+| `STP` | Steps | part | Content | 1 Steps (1) · 2 Form steps (1) | [open](https://firehorse.design/components/) |
+| `CAR` | Carousel | composite | Content | — | [open](https://firehorse.design/components/) |
+| `LST` | List & timeline | composite | Content | 1 Row (8) | [open](https://firehorse.design/components/) |
+| `FOL` | Text fold | part | Content | 1 Text fold (3) | [open](https://firehorse.design/components/) |
+| `IMS` | Image stack | composite | Content | 1 Image stack (2) · 2 Viewer (1) | [open](https://firehorse.design/components/) |
+| `DET` | Code and divider | part | Content | — | [open](https://firehorse.design/components/) |
+| `TIR` | Pricing tiers | composite | Content | — | [open](https://firehorse.design/components/) |
+| `FEA` | Features | composite | Content | — | [open](https://firehorse.design/components/) |
+| `TST` | Testimonial | composite | Content | — | [open](https://firehorse.design/components/) |
+| `TAB` | Tabs | composite | Bars & tabs | — | [open](https://firehorse.design/components/) |
+| `NAV` | Navigation | composite | Bars & tabs | 1 Nav links (4) · 2 Search (1) · 3 Stepper (1) · 4 Pagination (1) · 5 Sidenav (2) | [open](https://firehorse.design/components/) |
+| `MEG` | Mega panel | composite | Drawers & menus | 1 Default (1) · 2 Headed (1) · 3 Tile panel (1) | [open](https://firehorse.design/components/) |
+| `DRW` | Drawer | composite | Drawers & menus | 1 Drawer (1) | [open](https://firehorse.design/components/) |
+| `DRP` | Menu | composite | Drawers & menus | 1 Default (2) · 2 Tile menu (1) · 3 Context menu (1) · 4 Rich menu (1) | [open](https://firehorse.design/patterns/menus-as-rows/) |
+| `ACC` | Accordion | composite | Overlays & feedback | — | [open](https://firehorse.design/components/) |
+| `DLG` | Dialog, menu, toast | composite | Overlays & feedback | — | [open](https://firehorse.design/components/) |
+| `IND` | Indicator | part | Overlays & feedback | 1 Spinner (2) · 2 Skeleton (3) · 3 Progress (3) · 4 Meter (3) · 5 Ring (2) | [open](https://firehorse.design/parts/indicators/) |
+| `FBK` | Feedback | part | Overlays & feedback | — | [open](https://firehorse.design/components/) |
+| `EMP` | Empty state & banner | composite | Overlays & feedback | 1 Banner (2) · 2 Notice (4) | [open](https://firehorse.design/components/) |
 
 ## NEU · Neutral ramp
 
@@ -109,7 +109,7 @@ Layer: token.
 
 Classes: `fh-swatch-cards` `fh-swatch-card` `fh-swatch-card__cube` `fh-swatch-card__body` `fh-swatch-card__name` `fh-swatch-card__role` `fh-swatch-card__values` `fh-swatch-card__value` `fh-badge` `fh-badge--label` `fh-icon`
 
-Markup: see [components.md](components.md) or copy from https://firehorse.rascode.dev/tokens/neutrals/.
+Markup: see [components.md](components.md) or copy from https://firehorse.design/tokens/neutrals/.
 
 ## TON · Tones
 
@@ -119,7 +119,7 @@ Layer: token.
 
 Classes: `fh-swatch-cards` `fh-swatch-card` `fh-swatch-card__cube` `fh-swatch-card__body` `fh-swatch-card__name` `fh-swatch-card__role` `fh-swatch-card__values` `fh-swatch-card__value` `fh-badge` `fh-badge--label` `fh-icon`
 
-Markup: see [components.md](components.md) or copy from https://firehorse.rascode.dev/tokens/tones/.
+Markup: see [components.md](components.md) or copy from https://firehorse.design/tokens/tones/.
 
 ## TYP · Type
 
@@ -165,7 +165,7 @@ Layer: token.
 
 Classes: `fh-space-scale`
 
-Markup: see [components.md](components.md) or copy from https://firehorse.rascode.dev/tokens/spacing/.
+Markup: see [components.md](components.md) or copy from https://firehorse.design/tokens/spacing/.
 
 ## RAD · Radius
 
@@ -175,7 +175,7 @@ Layer: token.
 
 Classes: `fh-radius-scale`
 
-Markup: see [components.md](components.md) or copy from https://firehorse.rascode.dev/tokens/radius/.
+Markup: see [components.md](components.md) or copy from https://firehorse.design/tokens/radius/.
 
 ## ELV · Elevation
 
@@ -185,7 +185,7 @@ Layer: token.
 
 Classes: `fh-cluster` `fh-button`
 
-Markup: see [components.md](components.md) or copy from https://firehorse.rascode.dev/tokens/elevation/.
+Markup: see [components.md](components.md) or copy from https://firehorse.design/tokens/elevation/.
 
 ## SZS · Size scale
 
@@ -375,7 +375,7 @@ Layer: token.
 
 Classes: `fh-target-floor` `fh-stack` `fh-stack--lg` `fh-check` `fh-cluster` `fh-stack--2xs` `fh-label` `fh-button` `fh-button--icon` `fh-icon` `fh-button--pill` `fh-chip` `fh-chip--sm` `fh-chip__remove` `fh-switch` `fh-segment` `fh-segment--mode` `fh-sr-only` `fh-stack--sm` `fh-tabs` `fh-tabs--sub` `fh-menu` `fh-entity` `fh-sidenav` `fh-sidebar__item` `fh-masthead` `fh-crumbs` `fh-crumbs__list` `fh-crumb` `fh-crumb--area` `fh-crumb__button` `fh-crumb__name` `fh-account-menu` `fh-account-menu--static` `fh-account-menu__stage` `fh-account-menu__panel` `fh-account-row` `fh-cube` `fh-cube--icon` `fh-account-row__label` `fh-account-row__value` `fh-account-row__go`
 
-Markup: see [components.md](components.md) or copy from https://firehorse.rascode.dev/foundations/target-floor/.
+Markup: see [components.md](components.md) or copy from https://firehorse.design/foundations/target-floor/.
 
 ## WRT · Word rotator
 
@@ -706,7 +706,7 @@ Layer: part (transparent).
 
 Classes: `fh-grid` `fh-card` `fh-card--solid`
 
-Markup: see [components.md](components.md) or copy from https://firehorse.rascode.dev/layout/auto-grid/.
+Markup: see [components.md](components.md) or copy from https://firehorse.design/layout/auto-grid/.
 
 ## SPT · Spacer
 
@@ -2727,7 +2727,7 @@ Layer: token.
 
 Classes: `fh-swatch-cards` `fh-swatch-card` `fh-swatch-card__cube` `fh-swatch-card__body` `fh-swatch-card__name` `fh-swatch-card__role` `fh-swatch-card__values` `fh-swatch-card__value` `fh-badge` `fh-badge--label` `fh-icon`
 
-Markup: see [components.md](components.md) or copy from https://firehorse.rascode.dev/theming/brand-theme-file/.
+Markup: see [components.md](components.md) or copy from https://firehorse.design/theming/brand-theme-file/.
 
 ## THS · Theme select
 
@@ -4295,7 +4295,7 @@ Layer: composite. Slots: `meta` `title` `body` `value` `link` `media` `chips`.
 
 Classes: `fh-grid` `fh-grid--ruled` `fh-grid--etched` `fh-card` `fh-card__meta` `fh-card__title` `fh-card__body` `fh-card__footer` `fh-card__price` `fh-action`
 
-Markup: see [components.md](components.md) or copy from https://firehorse.rascode.dev/components/.
+Markup: see [components.md](components.md) or copy from https://firehorse.design/components/.
 
 ## TIL · Tiles
 
@@ -4501,7 +4501,7 @@ Layer: composite.
 
 Classes: `fh-stats`
 
-Markup: see [components.md](components.md) or copy from https://firehorse.rascode.dev/components/.
+Markup: see [components.md](components.md) or copy from https://firehorse.design/components/.
 
 ## CKL · Checklist
 
@@ -4509,7 +4509,7 @@ Layer: composite.
 
 Classes: `fh-checklist`
 
-Markup: see [components.md](components.md) or copy from https://firehorse.rascode.dev/components/.
+Markup: see [components.md](components.md) or copy from https://firehorse.design/components/.
 
 ## STP · Steps
 
@@ -4561,7 +4561,7 @@ Layer: composite. Slots: `body` `count`.
 
 Classes: `fh-carousel` `fh-carousel__track` `fh-carousel__slide` `fh-label` `fh-stats` `fh-carousel__count`
 
-Markup: see [components.md](components.md) or copy from https://firehorse.rascode.dev/components/.
+Markup: see [components.md](components.md) or copy from https://firehorse.design/components/.
 
 ## LST · List & timeline
 
@@ -4704,7 +4704,7 @@ Layer: part.
 
 Classes: `fh-stack` `fh-stack--lg` `fh-divider` `fh-code` `fh-button` `fh-button--ghost` `fh-body-sm` `fh-muted` `fh-badge` `fh-badge--key`
 
-Markup: see [components.md](components.md) or copy from https://firehorse.rascode.dev/components/.
+Markup: see [components.md](components.md) or copy from https://firehorse.design/components/.
 
 ## TIR · Pricing tiers
 
@@ -4714,7 +4714,7 @@ Layer: composite. Slots: `media` `name` `sub` `body` `items` `note`.
 
 Classes: `fh-tiers` `fh-tier` `fh-tier__head` `fh-tier__cube` `fh-icon` `fh-tier__name` `fh-tier__pitch` `fh-tier__price` `fh-tier__note` `fh-checklist` `fh-tier__foot`
 
-Markup: see [components.md](components.md) or copy from https://firehorse.rascode.dev/components/.
+Markup: see [components.md](components.md) or copy from https://firehorse.design/components/.
 
 ## FEA · Features
 
@@ -4722,7 +4722,7 @@ Layer: composite. Slots: `icon`.
 
 Classes: `fh-grid` `fh-feature` `fh-feature__icon`
 
-Markup: see [components.md](components.md) or copy from https://firehorse.rascode.dev/components/.
+Markup: see [components.md](components.md) or copy from https://firehorse.design/components/.
 
 ## TST · Testimonial
 
@@ -4730,7 +4730,7 @@ Layer: composite.
 
 Classes: `fh-testimonial` `fh-person` `fh-avatar` `fh-avatar--circle` `fh-person__text`
 
-Markup: see [components.md](components.md) or copy from https://firehorse.rascode.dev/components/.
+Markup: see [components.md](components.md) or copy from https://firehorse.design/components/.
 
 ## TAB · Tabs
 
@@ -4740,7 +4740,7 @@ Layer: composite.
 
 Classes: `fh-stack` `fh-stack--lg` `fh-tabs` `fh-tabs--mono`
 
-Markup: see [components.md](components.md) or copy from https://firehorse.rascode.dev/components/.
+Markup: see [components.md](components.md) or copy from https://firehorse.design/components/.
 
 ## NAV · Navigation
 
@@ -5120,7 +5120,7 @@ Layer: composite.
 
 Classes: `fh-accordion`
 
-Markup: see [components.md](components.md) or copy from https://firehorse.rascode.dev/components/.
+Markup: see [components.md](components.md) or copy from https://firehorse.design/components/.
 
 ## DLG · Dialog, menu, toast
 
@@ -5130,7 +5130,7 @@ Layer: composite. Slots: `body` `actions`.
 
 Classes: `fh-cluster` `fh-button` `fh-button--etched` `fh-button--ghost` `fh-stack` `fh-toast` `fh-toast__body` `fh-close` `fh-link` `fh-toast__action` `fh-toast__description` `fh-menu` `fh-dialog` `fh-dialog__header` `fh-stack--xs` `fh-label` `fh-h5` `fh-dialog__body` `fh-body` `fh-dialog__footer` `fh-dialog--sheet` `fh-check` `fh-switch` `fh-dl`
 
-Markup: see [components.md](components.md) or copy from https://firehorse.rascode.dev/components/.
+Markup: see [components.md](components.md) or copy from https://firehorse.design/components/.
 
 ## IND · Indicator
 
@@ -5236,7 +5236,7 @@ Layer: part.
 
 Classes: `fh-grid` `fh-stack` `fh-alert` `fh-alert__title` `fh-alert__actions` `fh-button` `fh-close` `fh-stack--lg` `fh-field` `fh-field__label` `fh-field__value` `fh-progress` `fh-meter` `fh-cluster` `fh-ring` `fh-spinner` `fh-button--icon` `fh-button--etched` `fh-skeleton` `fh-skeleton--circle` `fh-skeleton--block`
 
-Markup: see [components.md](components.md) or copy from https://firehorse.rascode.dev/components/.
+Markup: see [components.md](components.md) or copy from https://firehorse.design/components/.
 
 ## EMP · Empty state & banner
 

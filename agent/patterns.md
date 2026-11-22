@@ -1,6 +1,6 @@
 # Firehorse — patterns
 
-> Patterns by Index ID, v1.1.3. Generated from https://firehorse.rascode.dev/patterns/.
+> Patterns by Index ID, v1.1.3. Generated from https://firehorse.design/patterns/.
 > A pattern is a ready-made answer to a common need, built only from the levels below it
 > (tokens, parts, components). When a person names a pattern, build it from the markup here
 > and change only the content. Rules: [system.md](system.md). Every component's markup:

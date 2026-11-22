@@ -1,5 +1,5 @@
 // Self-hosted npm install: packs the package and serves the tarball from the
-// site, so `npm i https://firehorse.rascode.dev/npm/firehorse-<version>.tgz`
+// site, so `npm i https://firehorse.design/npm/firehorse-<version>.tgz`
 // works without the npm registry. Versioned file names keep lockfile
 // integrity stable; firehorse-latest.tgz always points at the newest.
 // The tarball is the public package (scripts/builds.mjs): it is packed from a staged copy that has no dist/full,
@@ -43,6 +43,6 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const versioned = `firehorse-${pkg.version}.tgz`;
   renameSync(join(out, filename), join(out, versioned));
   copyFileSync(join(out, versioned), join(out, "firehorse-latest.tgz"));
-  writeFileSync(join(out, "index.json"), JSON.stringify({ name: pkg.name, version: pkg.version, tarball: `https://firehorse.rascode.dev/npm/${versioned}`, integrity, size }, null, 2) + "\n");
+  writeFileSync(join(out, "index.json"), JSON.stringify({ name: pkg.name, version: pkg.version, tarball: `https://firehorse.design/npm/${versioned}`, integrity, size }, null, 2) + "\n");
   console.log(`npm: ${versioned} (${(size / 1024).toFixed(0)} KB, ${entryCount} files, public package) → site/dist/npm/`);
 }

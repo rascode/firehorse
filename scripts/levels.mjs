@@ -104,7 +104,7 @@ function hero(l) {
     return `<span class="sx-lead" style="inset-block-start: ${top}px"></span><span class="sx-lab${on ? " sx-lab--on" : ""}" style="inset-block-start: ${top}px">${dot}<span>${x.n}</span><b>${text}</b></span>`;
   }).join("\n");
   const acts = l.v1
-    ? `<div class="sx-acts" data-fh-size="md">${agentButton()}<a class="fh-button fh-button--ghost" href="/agent/index.md">Open the Index</a></div><p id="agent-prompt" hidden>Build with the Firehorse ${l.name.toLowerCase()} (${l.families?.map((f) => f.id).join(", ")}). Read https://firehorse.rascode.dev/llms.txt first and use only fh-* classes and --fh-* tokens.</p>`
+    ? `<div class="sx-acts" data-fh-size="md">${agentButton()}<a class="fh-button fh-button--ghost" href="/agent/index.md">Open the Index</a></div><p id="agent-prompt" hidden>Build with the Firehorse ${l.name.toLowerCase()} (${l.families?.map((f) => f.id).join(", ")}). Read https://firehorse.design/llms.txt first and use only fh-* classes and --fh-* tokens.</p>`
     : `<div class="sx-acts"><span data-fh-size="md"><span class="fh-badge fh-badge--label">Coming soon</span></span></div>`;
   return `<section class="sx-hero sx-bp" aria-labelledby="lv-title">
 <span class="sx-cross" style="inset-inline-start: 45px; inset-block-start: 45px"></span><span class="sx-cross" style="inset-inline-end: 45px; inset-block-start: 45px"></span><span class="sx-cross" style="inset-inline-start: 45px; inset-block-end: 45px"></span><span class="sx-cross" style="inset-inline-end: 45px; inset-block-end: 45px"></span>
