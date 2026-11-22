@@ -174,7 +174,7 @@ const fhOf = (cls) => cls.filter((c) => c.startsWith(P));
 const partsOf = (el) => [...new Set(el.querySelectorAll("[class]").flatMap((d) => (d.getAttribute("class") || "").split(/\s+/)).filter((c) => c.startsWith(P) && c.includes("__")))];
 
 const live = new Map();            // ID → { family, group, name }
-const signatures = [];             // { id, family, group, classes, parts } from data-fh elements in the Index markup
+const signatures = [];             // { id, family, group, classes, parts, toned } from data-fh elements in the Index markup
 const rootFamilies = new Map();    // block class → Set(family IDs) that use it as a component root
 const selfIdentifying = new Set(); // block classes of layout and foundation families: no tag needed
 for (const f of INDEX.families) {
@@ -187,7 +187,7 @@ for (const f of INDEX.families) {
   for (const m of markups) for (const el of parse(m).querySelectorAll(`[${A}]`)) {
     const id = el.getAttribute(A), cls = fhOf((el.getAttribute("class") || "").split(/\s+/));
     const info = live.get(id) ?? { family: id.split("-")[0] };
-    signatures.push({ id, family: info.family, group: info.group, classes: cls, parts: partsOf(el) });
+    signatures.push({ id, family: info.family, group: info.group, classes: cls, parts: partsOf(el), toned: el.hasAttribute("data-tone") });
     for (const c of cls.filter(isBlock)) {
       if (LAYOUT_SECTIONS.has(f.section)) { selfIdentifying.add(c); continue; }
       if (!rootFamilies.has(c)) rootFamilies.set(c, new Set());
@@ -204,9 +204,17 @@ function identify(cls, el) {
   const have = new Set(cls), parts = new Set(el ? partsOf(el) : []);
   const fits = signatures.filter((s) => s.classes.length && s.classes.every((c) => have.has(c)) && s.classes.some((c) => rootFamilies.has(c)) && (!el || s.parts.every((c) => parts.has(c))));
   if (!fits.length) return el ? identify(cls) : null;
+  // A toned variant and its plain twin share their classes (BTN-2.5 and BTN-2.1): data-tone tells them apart.
+  if (el) {
+    const toned = el.hasAttribute("data-tone"), same = fits.filter((s) => s.toned === toned);
+    if (same.length) fits.splice(0, fits.length, ...same);
+  }
   const score = (s) => s.classes.length * 10 + s.parts.length;
   const best = Math.max(...fits.map(score));
-  const top = fits.filter((s) => score(s) === best);
+  let top = fits.filter((s) => score(s) === best);
+  // A bare family tag (data-fh="BTN" in a pattern) ties with its own variants: the variant is the better answer.
+  const exact = top.filter((s) => s.id !== s.family);
+  if (exact.length && top.every((s) => s.id !== s.family || exact.some((x) => x.family === s.id))) top = exact;
   const ids = [...new Set(top.map((s) => s.id))];
   if (ids.length === 1) return { id: ids[0], sure: true, candidates: ids };
   const groups = new Set(top.map((s) => s.group ?? s.id)), fams = new Set(top.map((s) => s.family));
