@@ -24,7 +24,7 @@ import { hasSpecimen, specimenPath } from "./specimen.mjs";
 import { readComposition, rootClasses, compose, guard, layerOf, lintFireKit } from "./composition.mjs";
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const pkg = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
-const base = "https://firehorse.rascode.dev";
+const base = "https://firehorse.design";
 const doc = parse(allMain());
 const check = process.argv.includes("--check");
 const distOnly = process.argv.includes("--dist");

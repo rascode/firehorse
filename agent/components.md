@@ -1,7 +1,7 @@
 # Firehorse — component markup
 
 > Canonical markup for every Firehorse component, v1.1.3. Generated from the
-> live demos on https://firehorse.rascode.dev — copy these exactly, then change
+> live demos on https://firehorse.design — copy these exactly, then change
 > the copy. Rules live in [system.md](system.md).
 
 ## Class index
@@ -3166,7 +3166,7 @@ A code block with its copy button, a divider with a word in it, and keyboard key
   <p class="fh-divider" data-fh="DET">or install</p>
   <figure class="fh-code">
     <figcaption>terminal <button class="fh-button fh-button--ghost" type="button">Copy</button></figcaption>
-    <pre><code>npm i https://firehorse.rascode.dev/npm/firehorse-1.1.0.tgz</code></pre>
+    <pre><code>npm i https://firehorse.design/npm/firehorse-1.1.0.tgz</code></pre>
   </figure>
   <p class="fh-body-sm fh-muted">Open the command menu with <kbd class="fh-badge fh-badge--key">⌘</kbd> <kbd class="fh-badge fh-badge--key">K</kbd>.</p>
 </div>

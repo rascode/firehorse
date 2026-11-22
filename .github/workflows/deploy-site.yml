@@ -1,4 +1,4 @@
-name: Deploy firehorse.rascode.dev
+name: Deploy firehorse.design
 on:
   push:
     branches: [main]

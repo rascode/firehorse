@@ -9,7 +9,7 @@ and from every endpoint. Plan: platform `platform/docs/relays/2026-11-14-data-di
 - **Option sets:** `schema/option-sets.json` (published from `devops.option_sets`, migration 435), one entry per set, checked by `schema/option-sets.schema.json`
 - **Shared shapes:** `schema/option-set.schema.json`, `schema/entity.schema.json`
 - **Parts:** the Values family, VAL-1 to VAL-11 (wave W2): one part per variant, `r.id` names it (`VAL-1.1`).
-  Specimen: https://firehorse.rascode.dev/data/values/ (held until Helm makes VAL live). CSS: `src/components/data/values.css`.
+  Specimen: https://firehorse.design/data/values/ (held until Helm makes VAL live). CSS: `src/components/data/values.css`.
 
 ## The four layers
 
@@ -1159,9 +1159,9 @@ Every part below shows read, edit and `--lg`, in that order (generated from the 
 
 ```html
 <div class="fh-cluster">
-  <span class="fh-value fh-value--link" data-fh="VAL-9.1"><a class="fh-link" href="https://firehorse.rascode.dev/data/" title="https://firehorse.rascode.dev/data/" data-fh="ACT-2.1">firehorse.rascode.dev/data</a></span>
-  <span class="fh-value fh-value--link" data-mode="edit" data-fh="VAL-9.1"><input class="fh-value__input" type="url" value="https://firehorse.rascode.dev/data/" aria-label="Website"></span>
-  <span class="fh-value fh-value--link fh-value--lg" data-fh="VAL-9.1"><a class="fh-link" href="https://firehorse.rascode.dev/data/" title="https://firehorse.rascode.dev/data/" data-fh="ACT-2.1">firehorse.rascode.dev/data</a></span>
+  <span class="fh-value fh-value--link" data-fh="VAL-9.1"><a class="fh-link" href="https://firehorse.design/data/" title="https://firehorse.design/data/" data-fh="ACT-2.1">firehorse.design/data</a></span>
+  <span class="fh-value fh-value--link" data-mode="edit" data-fh="VAL-9.1"><input class="fh-value__input" type="url" value="https://firehorse.design/data/" aria-label="Website"></span>
+  <span class="fh-value fh-value--link fh-value--lg" data-fh="VAL-9.1"><a class="fh-link" href="https://firehorse.design/data/" title="https://firehorse.design/data/" data-fh="ACT-2.1">firehorse.design/data</a></span>
   <span class="fh-value" data-empty data-fh="VAL-9.1"><span aria-hidden="true">—</span><span class="fh-sr-only">Empty</span></span>
 </div>
 ```
@@ -1190,9 +1190,9 @@ Every part below shows read, edit and `--lg`, in that order (generated from the 
 
 ```html
 <div class="fh-cluster">
-  <span class="fh-value fh-value--link-chip" data-fh="VAL-9.4"><a class="fh-chip fh-chip--sm" data-tone="sky" href="https://firehorse.rascode.dev/" data-fh="CHP"><i class="fh-icon fh-icon--link" aria-hidden="true"></i>firehorse.rascode.dev</a></span>
-  <span class="fh-value fh-value--link-chip" data-mode="edit" data-fh="VAL-9.4"><span class="fh-chip fh-chip--sm" data-tone="sky" data-fh="CHP"><i class="fh-icon fh-icon--link" aria-hidden="true"></i><input class="fh-value__input" type="url" value="firehorse.rascode.dev" aria-label="Website"></span></span>
-  <span class="fh-value fh-value--link-chip fh-value--lg" data-fh="VAL-9.4"><a class="fh-chip" data-tone="sky" href="https://firehorse.rascode.dev/" data-fh="CHP"><i class="fh-icon fh-icon--link" aria-hidden="true"></i>firehorse.rascode.dev</a></span>
+  <span class="fh-value fh-value--link-chip" data-fh="VAL-9.4"><a class="fh-chip fh-chip--sm" data-tone="sky" href="https://firehorse.design/" data-fh="CHP"><i class="fh-icon fh-icon--link" aria-hidden="true"></i>firehorse.design</a></span>
+  <span class="fh-value fh-value--link-chip" data-mode="edit" data-fh="VAL-9.4"><span class="fh-chip fh-chip--sm" data-tone="sky" data-fh="CHP"><i class="fh-icon fh-icon--link" aria-hidden="true"></i><input class="fh-value__input" type="url" value="firehorse.design" aria-label="Website"></span></span>
+  <span class="fh-value fh-value--link-chip fh-value--lg" data-fh="VAL-9.4"><a class="fh-chip" data-tone="sky" href="https://firehorse.design/" data-fh="CHP"><i class="fh-icon fh-icon--link" aria-hidden="true"></i>firehorse.design</a></span>
 </div>
 ```
 
@@ -1210,9 +1210,9 @@ Every part below shows read, edit and `--lg`, in that order (generated from the 
 
 ```html
 <div class="fh-stack">
-  <div class="fh-value fh-value--url-input fh-value--field" data-mode="read" data-fh="VAL-9.6"><div class="fh-input-group" data-fh="FLD"><span>https://</span><input class="fh-input" type="url" value="firehorse.rascode.dev/data" aria-label="Website" readonly data-fh="FLD"></div></div>
-  <div class="fh-value fh-value--url-input fh-value--field" data-mode="edit" data-fh="VAL-9.6"><div class="fh-input-group" data-fh="FLD"><span>https://</span><input class="fh-input" type="url" value="firehorse.rascode.dev/data" aria-label="Website" data-fh="FLD"></div></div>
-  <div class="fh-value fh-value--url-input fh-value--field fh-value--lg" data-mode="edit" data-fh="VAL-9.6"><div class="fh-input-group" data-fh="FLD"><span>https://</span><input class="fh-input" type="url" value="firehorse.rascode.dev/data" aria-label="Website" data-fh="FLD"></div></div>
+  <div class="fh-value fh-value--url-input fh-value--field" data-mode="read" data-fh="VAL-9.6"><div class="fh-input-group" data-fh="FLD"><span>https://</span><input class="fh-input" type="url" value="firehorse.design/data" aria-label="Website" readonly data-fh="FLD"></div></div>
+  <div class="fh-value fh-value--url-input fh-value--field" data-mode="edit" data-fh="VAL-9.6"><div class="fh-input-group" data-fh="FLD"><span>https://</span><input class="fh-input" type="url" value="firehorse.design/data" aria-label="Website" data-fh="FLD"></div></div>
+  <div class="fh-value fh-value--url-input fh-value--field fh-value--lg" data-mode="edit" data-fh="VAL-9.6"><div class="fh-input-group" data-fh="FLD"><span>https://</span><input class="fh-input" type="url" value="firehorse.design/data" aria-label="Website" data-fh="FLD"></div></div>
 </div>
 ```
 

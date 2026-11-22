@@ -127,7 +127,7 @@ ${pointer("r", "02", "Size", "xs to xl", 2)}
 <p class="sx-lede sx-lede--fam">${esc(f.summary || plain(lf.blurb))}</p></div>
 ${feature}</section>
 <div class="fam-facts" data-fh-size="sm" style="--fam-n: ${facts.length}">${facts.map(([ic, k, g, v, sub]) => `<div class="fam-fact"><span class="sx-mono">${icon(ic)}${k}</span><div class="fam-fact__v">${g}<span><b>${v}</b><small>${sub}</small></span></div></div>`).join("")}<div class="fam-fact fam-fact--acts"><button class="fh-button fh-button--etched" type="button" data-fam-copy>${icon("copy")}Copy markup</button>${agentButton()}</div></div>
-<p id="agent-prompt" hidden>${esc(askLine(f.id, scope ? `${lf.name} › ${scope.g.name}` : name))} Read https://firehorse.rascode.dev/llms.txt first and use only fh-* classes and --fh-* tokens.</p>`;
+<p id="agent-prompt" hidden>${esc(askLine(f.id, scope ? `${lf.name} › ${scope.g.name}` : name))} Read https://firehorse.design/llms.txt first and use only fh-* classes and --fh-* tokens.</p>`;
 
   const exploded = EXPLODED_LAYERS.has(f.layer) ? explodedView(f, entries, items, tokens, values) : "";
 

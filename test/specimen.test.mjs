@@ -10,7 +10,7 @@ import { stageViolations, lintSite, stageFrameViolations, demoStageFrameViolatio
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const dist = join(root, "site/dist");
-const base = "https://firehorse.rascode.dev";
+const base = "https://firehorse.design";
 const errors = [];
 const expect = (ok, msg) => { if (!ok) errors.push(msg); };
 const walk = (d) => readdirSync(d).flatMap((f) => { const p = join(d, f); return statSync(p).isDirectory() ? walk(p) : f.endsWith(".html") ? [p] : []; });

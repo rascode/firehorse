@@ -46,7 +46,7 @@
  *  19. Sidebar resize and rail: the toggle, drag handle, snap-to-rail lock
  *      and keyboard steps on .fh-sidebar demos.
  *
- *   <script type="module" src="https://firehorse.rascode.dev/firehorse.js"></script>
+ *   <script type="module" src="https://firehorse.design/firehorse.js"></script>
  *   or: import "@rascode/firehorse/js";
  */
 const ready = (fn) =>

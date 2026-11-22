@@ -162,7 +162,7 @@ export const tokens = {
     "group": "orange"
   },
   "--fh-orange-700": {
-    "$value": "#b15e0c",
+    "$value": "#b05e0c",
     "$type": "color",
     "tier": "primitives",
     "group": "orange"
@@ -222,7 +222,7 @@ export const tokens = {
     "group": "amber"
   },
   "--fh-amber-700": {
-    "$value": "#936e0c",
+    "$value": "#926e0c",
     "$type": "color",
     "tier": "primitives",
     "group": "amber"

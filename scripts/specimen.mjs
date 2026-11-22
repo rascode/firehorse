@@ -25,7 +25,7 @@ import { LAYOUT, isBlock } from "./fh-tag.mjs";
 export const SPECIMEN_CATEGORIES = ["actions", "layout", "forms", "navigation", "overlays", "content", "data", "commerce", "design-patterns", "foundations", "theming", "motion"];
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const base = "https://firehorse.rascode.dev";
+const base = "https://firehorse.design";
 
 /** Does this family (or any ID in it) get a specimen page in some build? */
 export const hasSpecimen = (id) => SPECIMEN_CATEGORIES.includes(categoryOf(String(id).slice(0, 3)));
