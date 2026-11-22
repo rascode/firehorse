@@ -666,7 +666,7 @@ body:has(.hv3) .site-footer{position:relative;background-color:var(--fh-color-ca
 /* The wordmark stays put too (Rascode, 00:18): the lockup (tagline, firehorse, Send to an agent) is fixed to the window
    at its place at the top of the page, like the horses; the sections slide over it. */
 @media (min-width: 761px){ .hc-lock{position:fixed;top:190px;left:56px;right:56px;z-index:0} }
-@media (min-width: 761px){ .hv3 .wr-go{margin-block-start:52px} } /* the crumb (34px) and the heading's 18px top margin: the button's top on the heading's first line */
+@media (min-width: 761px){ .hv3 .wr-go{margin-block-start:18px} } /* the heading's 18px top margin: the button's top on the heading's first line */
 /* Dot matrix (Rascode, 00:23): a touch more subtle again, 7% to 6%, everywhere on the home page. */
 .hv3 .sx-bp,.hv3 .ly-viz{background-image:radial-gradient(color-mix(in oklab,var(--fh-color-text) 6%,transparent) 1px,transparent 1.4px)}
 /* Dot matrix (Rascode, 00:30): subtler still, 4%, below the original 5%. */
@@ -724,6 +724,14 @@ body:has(.hv3) .site-footer{position:relative;background-color:var(--fh-color-ca
 .lyx > .site-section-head,.ag > .site-section-head{margin-block-end:var(--fh-space-8)}
 .hm > .site-section-head{margin-inline:-56px;margin-block-end:calc(var(--fh-space-8) - 48px)}
 .cq > .site-section-head{margin-inline:-56px;margin-block-end:calc(var(--fh-space-8) - 56px)}
+/* 06 keeps .wr's side inset on the cards. The header bleeds to the section edge, like 01 to 04,
+   and sits on that edge (the 80px top padding). The 36px gap plus this margin is --fh-space-8. */
+.wr > .site-section-head{margin-inline:-56px;margin-block-start:-80px;margin-block-end:calc(var(--fh-space-8) - 36px)}
+/* 05: the accordion already draws the etched frame (--fh-border-thin, the card border style, --fh-color-etch)
+   and the rule between items. The docs frost is a fill on main .fh-accordion; this section stays clear.
+   The summary is a grid so a long question wraps beside the plus at 390, without touching overflow. */
+#faq .fh-accordion{min-inline-size:0;background-color:transparent;-webkit-backdrop-filter:none;backdrop-filter:none}
+#faq .fh-accordion > details > summary{display:grid;grid-template-columns:minmax(0,1fr) auto}
 /* Twice the top and bottom padding these sections already had (96px, and 120px / 112px).
    Build with Firehorse and Send to an Agent had none. */
 .hm{padding-block:192px}
@@ -739,6 +747,7 @@ body:has(.hv3) .site-footer{position:relative;background-color:var(--fh-color-ca
 .site-section-head__desc{grid-column:1 / -1}
 .hm > .site-section-head{margin-inline:-20px;margin-block-end:calc(var(--fh-space-8) - 32px)}
 .cq > .site-section-head{margin-inline:-20px;margin-block-end:calc(var(--fh-space-8) - 28px)}
+.wr > .site-section-head{margin-inline:-20px;margin-block-start:-64px;margin-block-end:calc(var(--fh-space-8) - 28px)}
 .hm{padding-block:128px}
 .cq{padding-block:144px 128px}
 }
