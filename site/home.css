@@ -769,4 +769,6 @@ body:has(.hv3) .site-footer{border-top:var(--fh-chapter-space,33svh) solid trans
 .hc-below{box-sizing:border-box}
 .hc-row > .site-join{display:none}
 body:has(.hv3) :is(.site-backdrop__horse,.site-backdrop__sweep),.hc-art{display:none}
+/* 01 Build with Firehorse: no section header on mobile; the six level tiles follow the hero directly. */
+.lyx > .site-section-head{display:none}
 }
