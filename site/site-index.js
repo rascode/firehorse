@@ -5,7 +5,7 @@
  *     its markup and instructions for an agent,
  *  3. renders the searchable index table (#site-index),
  *  4. makes #CHP-2.1 links work (and forwards retired IDs to their replacements),
- *  5. runs KC, the Firehorse guide, who turns descriptions into IDs. */
+ *  5. (KC, the Firehorse guide, is off until he's ready: mountKC is not called.) */
 const $ = (s, r = document) => (r ? r.querySelector(s) : null);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const BASE = "https://firehorse.rascode.dev";
@@ -407,8 +407,5 @@ function mountKC(list) {
     addEventListener("popstate", fromHash);
     if (location.hash) setTimeout(fromHash, 400);
   }
-  mountKC(allList);
-  // Keep the theme/mode controls snug to the left of Ask KC.
-  const kcBtn = document.querySelector(".site-kc-launch");
-  if (kcBtn) new ResizeObserver(() => document.documentElement.style.setProperty("--site-kc-w", `${kcBtn.offsetWidth}px`)).observe(kcBtn);
+  // KC is off until he's ready. To bring him back: mountKC(allList), plus the --site-kc-w observer.
 })();

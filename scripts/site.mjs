@@ -190,9 +190,8 @@ cp("agent/system.md", "agent/system.md");
 cp("agent/components.md", "agent/components.md");
 cp("agent/schema.md", "agent/schema.md");
 cp("agent/index.md", "agent/index.md");
-cp("agent/kc.md", "agent/kc.md");
 cp("agent/patterns.md", "agent/patterns.md");
-// The Index the site's search and KC read: public, or (--all) every family with its status.
+// The Index the site's search reads: public, or (--all) every family with its status.
 cp(showAll && existsSync(join(root, "dist/full/index.json")) ? "dist/full/index.json" : "dist/index.json", "index.json");
 cp("schema/mappings.json", "schema.json");
 if (existsSync(join(root, "site/data/references.json")) && isLivePage("/references/")) cp("site/data/references.json", "references.json");
@@ -220,7 +219,6 @@ Use it by linking ${base}/firehorse.css (or \`npm i ${base}/npm/firehorse-${pkg.
 - [Component markup](${base}/agent/components.md): canonical HTML for every component and the page skeleton
 - [Design patterns](${base}/agent/patterns.md): patterns by ID (Menus as rows, Facts list): what each is made of, and its markup
 - [Firehorse Index](${base}/agent/index.md): a stable ID for every component, group and variant (CHP, CHP-1, CHP-1.2…). When a person names an ID, look it up here and use that markup
-- [KC](${base}/agent/kc.md): who KC is (the Firehorse guide) and how he speaks, for agents that answer as him
 - [Structured data](${base}/agent/schema.md): which components map to which Schema.org types, and how to generate and check the JSON-LD
 - [Index registry](${base}/index.json): every family and variant with name, classes and markup, as JSON
 - [Design tokens](${base}/tokens.json): all ${Object.keys(JSON.parse(readFileSync(join(root, "dist/tokens.json"), "utf8")).tokens).length} tokens with value, type, tier and group

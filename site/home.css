@@ -737,10 +737,14 @@ body:has(.hv3) .site-footer{border-top:var(--fh-chapter-space,33svh) solid trans
    The summary is a grid so a long question wraps beside the plus at 390, without touching overflow. */
 #faq .fh-accordion{min-inline-size:0;background-color:transparent;-webkit-backdrop-filter:none;backdrop-filter:none}
 #faq .fh-accordion > details > summary{display:grid;grid-template-columns:minmax(0,1fr) auto}
-/* Twice the top and bottom padding these sections already had (96px, and 120px / 112px).
-   Build with Firehorse and Send to an Agent had none. */
-.hm{padding-block:192px}
-.cq{padding-block:240px 224px}
+/* Section headers sit on the section's top edge in every section: no padding above them
+   (01 Levels, 03 Send to an Agent and 06 already did). Inside the bar the top and bottom padding
+   are equal (--fh-space-6); --fh-space-8 follows every header. Bottom padding is unchanged. */
+.hm{padding-block:0 192px}
+.cq{padding-block:0 224px}
+/* Every home section: canvas at 0.88 with a light blur, so the page reads as one glossy surface
+   while scrolling. 01 Levels keeps its own 0.78 (.hv3 > .lyx). The blueprint grid stays. */
+.hv3 > section{background-color:color-mix(in oklab,var(--fh-color-canvas) 88%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 /* The six tall level tiles: canvas at 0.55, so the page behind shows through. */
 .lyx .ly-card,.lyx .ly-card--on{background-color:color-mix(in oklab,var(--fh-color-canvas) 55%,transparent)}
 /* Agent cards: surface at 0.85. Hover keeps that surface and adds the card's own tint. */
@@ -753,6 +757,6 @@ body:has(.hv3) .site-footer{border-top:var(--fh-chapter-space,33svh) solid trans
 .hm > .site-section-head{margin-inline:-20px;margin-block-end:calc(var(--fh-space-8) - 32px)}
 .cq > .site-section-head{margin-inline:-20px;margin-block-end:calc(var(--fh-space-8) - 28px)}
 .wr > .site-section-head{margin-inline:-20px;margin-block-start:-64px;margin-block-end:calc(var(--fh-space-8) - 28px)}
-.hm{padding-block:128px}
-.cq{padding-block:144px 128px}
+.hm{padding-block:0 128px}
+.cq{padding-block:0 128px}
 }

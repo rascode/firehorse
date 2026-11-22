@@ -325,16 +325,18 @@ if (agents && tagTop && turn && marks) {
     const place = () => {
       const kc = document.querySelector(".site-kc-launch");
       const W = document.documentElement.clientWidth, H = innerHeight;
-      if (!kc) { chip.style.setProperty("--_r", "16px"); chip.style.setProperty("--_b", "16px"); return; }
-      const r = kc.getBoundingClientRect();
-      let right = W - r.left + 8;
+      // No KC (off until he's ready): dock from the window's bottom-right corner instead.
+      const r = kc ? kc.getBoundingClientRect() : null;
+      let right = r ? W - r.left + 8 : 16;
+      const mid = r ? H - r.bottom + r.height / 2 : null;
+      const bottomOf = (el) => (mid === null ? 16 : mid - el.offsetHeight / 2);
       if (dark) {
         dark.style.setProperty("--_r", `${right}px`);
-        dark.style.setProperty("--_b", `${H - r.bottom + (r.height - dark.offsetHeight) / 2}px`);
+        dark.style.setProperty("--_b", `${bottomOf(dark)}px`);
         right += dark.offsetWidth + 8;
       }
       chip.style.setProperty("--_r", `${right}px`);
-      chip.style.setProperty("--_b", `${H - r.bottom + (r.height - chip.offsetHeight) / 2}px`);
+      chip.style.setProperty("--_b", `${bottomOf(chip)}px`);
     };
     place();
     addEventListener("resize", place, { passive: true });

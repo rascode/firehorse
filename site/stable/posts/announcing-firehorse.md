@@ -88,8 +88,6 @@ When you work with an agent, you describe UI in words: "the filled chip with the
 
 So every Firehorse component has an [ID](/components/#c-index). Chips are `CHP`, the datatable is `DTB`, and every variant has a number: the filled chip with an icon is `CHP-1.3`, a sibling of every other `CHP-1` chip. Each demo on the site shows its ID, and clicking it copies the markup and an instruction for your agent. IDs are kept in a ledger and never reused.
 
-Don't know the number? Ask KC, the Firehorse. Describe what you want in your own words and he gives you the ID, with the markup one click away.
-
 
 ## Built for agents
 

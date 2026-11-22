@@ -97,7 +97,6 @@ const head = ({ title, description, path, type = "website", image, jsonld }) => 
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
 <meta name="theme-color" content="#161616">
-<meta name="fh-kc-endpoint" content="">
 <!-- Subscribe endpoint (POST JSON {fields:{name,email,list,source}}). Empty: the form explains it isn't open yet. -->
 <meta name="fh-subscribe-endpoint" content="/api/subscribe">
 <link rel="canonical" href="${BASE}${path}">
@@ -231,7 +230,7 @@ ${html}
     </div>
     <footer class="stable-foot">
       <div class="stable-author stable-author--lg"><span class="fh-avatar fh-avatar--circle stable-author__mark" aria-hidden="true">${initials(p.author)}</span><span><small>Written by</small><b>${esc(p.author)}</b><small>${esc(p.role ?? "")} · <time datetime="${p.date}">${fmtDate(p.date)}</time></small></span></div>
-      <div class="fh-cluster"><a class="fh-action" href="/stable/">More from The Stable</a><button class="fh-button fh-button--ghost" type="button" data-kc-open>Ask KC about it</button></div>
+      <div class="fh-cluster"><a class="fh-action" href="/stable/">More from The Stable</a></div>
     </footer>
   </div>
 </article>
