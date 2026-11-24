@@ -715,7 +715,7 @@ export class FirehorseTable {
     const pages = Math.ceil(total / this.pageSize);
     this.state.page = Math.min(this.state.page, pages - 1);
     const a = this.state.page * this.pageSize + 1, b = Math.min(total, a + this.pageSize - 1);
-    el.innerHTML = `<span>${a}–${b} of ${total}</span><span class="fh-cluster" style="--fh-gap: var(--fh-space-2)"><button class="fh-button fh-button--ghost" data-fh="BTN" type="button" data-page="-1" ${this.state.page ? "" : "disabled"}>${icon("chevron-left")}Previous</button><span class="fh-meta-line fh-meta-line--caps" data-fh="MLN-1.2"><span>Page ${this.state.page + 1} of ${pages}</span></span><button class="fh-button fh-button--ghost" data-fh="BTN" type="button" data-page="1" ${this.state.page < pages - 1 ? "" : "disabled"}>Next${icon("chevron-right")}</button></span>`;
+    el.innerHTML = `<span>${a}–${b} of ${total}</span><span class="fh-hcluster" style="--fh-gap: var(--fh-space-2)"><button class="fh-button fh-button--ghost" data-fh="BTN" type="button" data-page="-1" ${this.state.page ? "" : "disabled"}>${icon("chevron-left")}Previous</button><span class="fh-meta-line fh-meta-line--caps" data-fh="MLN-1.2"><span>Page ${this.state.page + 1} of ${pages}</span></span><button class="fh-button fh-button--ghost" data-fh="BTN" type="button" data-page="1" ${this.state.page < pages - 1 ? "" : "disabled"}>Next${icon("chevron-right")}</button></span>`;
   }
 
   renderBulk() {
@@ -754,7 +754,7 @@ export class FirehorseTable {
         }
         return `<div class="fh-dt__rule"><select class="fh-select" data-i="${i}" data-part="key">${fieldOpts(fl.key)}</select><select class="fh-select" data-i="${i}" data-part="op">${ops}</select>${value || "<span></span>"}<button class="fh-close" type="button" data-i="${i}" data-part="remove" aria-label="Remove filter"></button></div>`;
       }).join("");
-      p.innerHTML = `<h3>Filters</h3>${rows || `<p class="fh-muted" style="margin:0">No filters yet. Add one to narrow the records.</p>`}<div class="fh-cluster" style="--fh-gap: var(--fh-space-4)"><button class="fh-button fh-button--etched" type="button" data-part="add">${icon("plus")} Add filter</button>${rows ? `<button class="fh-button fh-button--ghost" data-fh="BTN" type="button" data-part="clear">Clear all</button>` : ""}</div>`;
+      p.innerHTML = `<h3>Filters</h3>${rows || `<p class="fh-muted" style="margin:0">No filters yet. Add one to narrow the records.</p>`}<div class="fh-hcluster" style="--fh-gap: var(--fh-space-4)"><button class="fh-button fh-button--etched" type="button" data-part="add">${icon("plus")} Add filter</button>${rows ? `<button class="fh-button fh-button--ghost" data-fh="BTN" type="button" data-part="clear">Clear all</button>` : ""}</div>`;
     }
     if (name === "sort") {
       const rows = this.state.sort.map((s, i) => `<div class="fh-dt__rule" style="grid-template-columns: minmax(0,1fr) auto auto"><select class="fh-select" data-i="${i}" data-part="key">${fieldOpts(s.key)}</select><fieldset class="fh-segment fh-segment--mode" data-fh-size="sm"><label><input type="radio" name="${this.id}-dir-${i}" value="asc" data-i="${i}" data-part="dir" ${s.dir === "asc" ? "checked" : ""}> A→Z</label><label><input type="radio" name="${this.id}-dir-${i}" value="desc" data-i="${i}" data-part="dir" ${s.dir === "desc" ? "checked" : ""}> Z→A</label></fieldset><button class="fh-close" type="button" data-i="${i}" data-part="remove" aria-label="Remove sort"></button></div>`).join("");
@@ -762,10 +762,10 @@ export class FirehorseTable {
     }
     if (name === "group") {
       const groupable = (f) => ["option", "options", "bool"].includes(this.type(f).kind) || ["user", "users", "rating", "link"].includes(f.type) || this.shape(f) === "entity";
-      p.innerHTML = `<h3>Group by</h3><select class="fh-select" data-part="group"><option value="">None</option>${fieldOpts(this.state.group, groupable)}</select>${this.state.group ? `<div class="fh-cluster" style="--fh-gap: var(--fh-space-4)"><button class="fh-button fh-button--ghost" data-fh="BTN" type="button" data-part="collapse">Collapse all</button><button class="fh-button fh-button--ghost" data-fh="BTN" type="button" data-part="expand">Expand all</button></div>` : ""}`;
+      p.innerHTML = `<h3>Group by</h3><select class="fh-select" data-part="group"><option value="">None</option>${fieldOpts(this.state.group, groupable)}</select>${this.state.group ? `<div class="fh-hcluster" style="--fh-gap: var(--fh-space-4)"><button class="fh-button fh-button--ghost" data-fh="BTN" type="button" data-part="collapse">Collapse all</button><button class="fh-button fh-button--ghost" data-fh="BTN" type="button" data-part="expand">Expand all</button></div>` : ""}`;
     }
     if (name === "fields") {
-      p.innerHTML = `<h3>Fields</h3>${this.fields.map((f) => `<label class="fh-dt__field-row"><span>${icon(this.type(f).icon)} ${esc(f.label)}</span><input class="fh-switch" type="checkbox" role="switch" data-part="field" value="${esc(f.key)}" ${this.state.hidden.has(f.key) ? "" : "checked"} ${f.key === this.primary ? "disabled" : ""}></label>`).join("")}<div class="fh-cluster" style="--fh-gap: var(--fh-space-4)"><button class="fh-button fh-button--ghost" data-fh="BTN" type="button" data-part="show-all">Show all</button><button class="fh-button fh-button--ghost" data-fh="BTN" type="button" data-part="hide-all">Hide all</button></div>`;
+      p.innerHTML = `<h3>Fields</h3>${this.fields.map((f) => `<label class="fh-dt__field-row"><span>${icon(this.type(f).icon)} ${esc(f.label)}</span><input class="fh-switch" type="checkbox" role="switch" data-part="field" value="${esc(f.key)}" ${this.state.hidden.has(f.key) ? "" : "checked"} ${f.key === this.primary ? "disabled" : ""}></label>`).join("")}<div class="fh-hcluster" style="--fh-gap: var(--fh-space-4)"><button class="fh-button fh-button--ghost" data-fh="BTN" type="button" data-part="show-all">Show all</button><button class="fh-button fh-button--ghost" data-fh="BTN" type="button" data-part="hide-all">Hide all</button></div>`;
     }
   }
 

@@ -410,7 +410,7 @@ t("renderValue(): every semantic type draws in every drawn context as the part r
       if (!r.variant) { assert.equal(html, "", `${type.key} ${c} is left out`); continue; }
       const id = html.match(/data-fh="([^"]+)"/)?.[1];
       assert.equal(id, r.id ?? rules.variants[r.shape].variants[r.variant]?.id, `${type.key} ${c} draws ${r.variant}`);
-      assert.ok(html.startsWith("<span class=\"fh-value") || html.startsWith("<div class=\"fh-value") || html.startsWith("<span class=\"fh-stack"), `${type.key} ${c} is a Values part`);
+      assert.ok(html.startsWith("<span class=\"fh-value") || html.startsWith("<div class=\"fh-value") || html.startsWith("<span class=\"fh-vcluster"), `${type.key} ${c} is a Values part`);
       assert.ok(!/fh-pill|fh-status\b/.test(html), `${type.key} ${c}: no private pill or status`);
     }
   }

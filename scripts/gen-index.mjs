@@ -16,12 +16,14 @@ import { fileURLToPath } from "node:url";
 import { parse } from "node-html-parser";
 import { allMain, pageOf, inSource } from "./pages.mjs";
 // A family on a level links to its family page (site/levels.json, scripts/families.mjs); one only in an Index-only
-// source and on no level links to /components/.
-const levelOf = Object.fromEntries(JSON.parse(readFileSync(new URL("../site/levels.json", import.meta.url), "utf8")).levels.flatMap((l) => (l.families ?? []).map((f) => [f.id, `/${l.key}/${f.slug}/`])));
+// source and on no level links to /stacks/.
+import { catalogPath } from "./addresses.mjs";
+const levelOf = Object.fromEntries(JSON.parse(readFileSync(new URL("../site/levels.json", import.meta.url), "utf8")).levels.flatMap((l) => (l.families ?? []).map((f) => [f.id, catalogPath(l.key, f)])));
 import { snippet as snip, ownersOf, NON_ROOT } from "./fh-tag.mjs";
 import { isPublic, shownStatus, tierOf, releaseIds } from "./release.mjs";
 import { hasSpecimen, specimenPath } from "./specimen.mjs";
 import { readComposition, rootClasses, compose, guard, layerOf, lintFireKit } from "./composition.mjs";
+import { LEVEL } from "./levels-keys.mjs";
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const pkg = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
 const base = "https://firehorse.design";
@@ -88,7 +90,7 @@ for (const el of all) {
   const markup = el.tagName === "SECTION" ? "" : clean(snippet(el, stage ? "stage" : "outer"));
   const groupNames = (el.getAttribute("data-fh-groups") || "").split("|").map((s) => s.trim()).filter(Boolean);
   const page = pageOf(el);
-  families.set(id, { id, name, section: sectionOf(el), anchor: anchorOf(el), page, url: levelOf[id] ? `${base}${levelOf[id]}` : inSource(el) ? `${base}/components/` : hasSpecimen(id) ? base + specimenPath({ id, name, page }) : `${base}${page}#${id}`, summary, classes: classesOf(markup), markup, groups: [], variants: [], el, groupNames, groupEls: new Map() });
+  families.set(id, { id, name, section: sectionOf(el), anchor: anchorOf(el), page, url: levelOf[id] ? `${base}${levelOf[id]}` : inSource(el) ? `${base}/${LEVEL.stacks}/` : hasSpecimen(id) ? base + specimenPath({ id, name, page }) : `${base}${page}#${id}`, summary, classes: classesOf(markup), markup, groups: [], variants: [], el, groupNames, groupEls: new Map() });
 }
 const inside = (el, host) => { for (let e = el.parentNode; e; e = e.parentNode) if (e === host) return true; return false; };
 // Group elements: a demo (has its own head and stage) or a row that names a set of variants.

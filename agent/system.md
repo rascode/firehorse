@@ -56,7 +56,7 @@ Browser floor for the default build: Chrome/Edge 123, Firefox 128, Safari 17.5.
 
 1. Accessibility and keyboard behavior
 2. An existing `fh-*` component or design pattern (see components.md)
-3. Layout primitives (`fh-stack`, `fh-cluster`, `fh-grid`, `fh-split`)
+3. Layout primitives (`fh-vcluster`, `fh-hcluster`, `fh-grid`, `fh-split`)
 4. Semantic tokens
 5. New CSS (last resort, and only with tokens)
 
@@ -82,13 +82,13 @@ Browser floor for the default build: Chrome/Edge 123, Firefox 128, Safari 17.5.
 </body>
 ```
 
-Put inline content inside a slot wrapper (`fh-stack`, `fh-hero`, `fh-grid`),
+Put inline content inside a slot wrapper (`fh-vcluster`, `fh-hero`, `fh-grid`),
 not directly as a section's child: direct children of a frame stretch to the
 full content width.
 
-Vertical rhythm comes from `fh-stack` (a flex column with `gap`), never from
+Vertical rhythm comes from `fh-vcluster` (a flex column with `gap`), never from
 margins on components: components reset their own margins. A lead eyebrow
-pill or chip followed by content goes in an `fh-stack`, so side-by-side panes
+pill or chip followed by content goes in an `fh-vcluster`, so side-by-side panes
 (e.g. two `fh-etched-split__pane`s) put their first line of content at the
 same height.
 
@@ -150,7 +150,7 @@ KC (the Firehorse guide, [kc.md](kc.md)) turns plain descriptions into IDs.
 Every component root you ship carries `data-fh="<ID>"`: the variant when you
 know it (`data-fh="EYE-5.2"`), else the group or family (`data-fh="BTN"`).
 The markup in index.md and components.md already has it; keep it when you copy
-or adapt a block. Parts (`fh-card__title`), layout primitives (`fh-stack`,
+or adapt a block. Parts (`fh-card__title`), layout primitives (`fh-vcluster`,
 `fh-grid`) and utilities need none. Something you had to build that Firehorse
 doesn't have gets `data-fh="local:<name>"`, never an invented ID: that marks it
 as deliberate custom work and puts it on the list of components to add.

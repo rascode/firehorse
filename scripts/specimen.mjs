@@ -224,7 +224,7 @@ const VOID = new Set(["area", "base", "br", "col", "embed", "hr", "img", "input"
  *  its M copy; any other markup is itself. */
 export const oneSize = (markup) => {
   const m = String(markup);
-  if (!/^\s*<div class="fh-cluster"/.test(m)) return m;
+  if (!/^\s*<div class="fh-hcluster"/.test(m)) return m;
   const open = /<([a-z][a-z0-9-]*)\b[^>]*\sdata-fh-size="md"[^>]*>/.exec(m);
   if (!open) return m;
   const tag = open[1], start = open.index + open[0].length;
@@ -429,7 +429,7 @@ ${values.map((v) => `            <tr><td><code>${esc(v.name)}</code></td><td><co
     </section>
 
     <nav class="fh-section site-specimen site-specimen__foot" data-tone="${tone}" aria-label="More in ${esc(category.meta.name)}">
-      <div class="fh-cluster fh-cluster--between">
+      <div class="fh-hcluster fh-hcluster--between">
         ${foot}
       </div>
     </nav>`;

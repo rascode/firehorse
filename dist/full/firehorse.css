@@ -1733,7 +1733,7 @@
     container-type: inline-size;
   }
 
-  .fh-stack {
+  .fh-vcluster {
     --_gap: var(--fh-gap, var(--fh-space-6));
     gap: var(--_gap);
     flex-direction: column;
@@ -1749,35 +1749,35 @@
     }
   }
 
-  .fh-stack--2xs {
+  .fh-vcluster--2xs {
     --fh-gap: var(--fh-space-3);
   }
 
-  .fh-stack--xs {
+  .fh-vcluster--xs {
     --fh-gap: var(--fh-space-4);
   }
 
-  .fh-stack--sm {
+  .fh-vcluster--sm {
     --fh-gap: var(--fh-space-5);
   }
 
-  .fh-stack--md {
+  .fh-vcluster--md {
     --fh-gap: var(--fh-space-6);
   }
 
-  .fh-stack--lg {
+  .fh-vcluster--lg {
     --fh-gap: var(--fh-space-8);
   }
 
-  .fh-stack--xl {
+  .fh-vcluster--xl {
     --fh-gap: var(--fh-space-10);
   }
 
-  .fh-stack--2xl {
+  .fh-vcluster--2xl {
     --fh-gap: var(--fh-space-11);
   }
 
-  .fh-cluster {
+  .fh-hcluster {
     align-items: var(--fh-align, center);
     justify-content: var(--fh-justify, flex-start);
     gap: var(--fh-gap, var(--fh-space-5));
@@ -1785,11 +1785,11 @@
     display: flex;
   }
 
-  .fh-cluster--between {
+  .fh-hcluster--between {
     --fh-justify: space-between;
   }
 
-  .fh-cluster--end {
+  .fh-hcluster--end {
     --fh-justify: flex-end;
   }
 
@@ -14473,7 +14473,7 @@
     --fh-avatar-ratio: 1;
   }
 
-  .fh-avatar:where([data-kind="org"], [data-kind="agent"], [data-kind="record"]) {
+  .fh-avatar:where([data-kind="org"], [data-kind="agent"], [data-kind="record"], [data-kind="image"]) {
     --fh-avatar-radius: var(--fh-avatar-entity-radius, var(--_plate));
     --fh-avatar-ratio: 1;
   }
@@ -14569,7 +14569,7 @@
     border-color: #0000;
   }
 
-  .fh-avatar:where([data-kind="org"], [data-kind="agent"], [data-kind="record"])[data-tone]:not(:has( > img)) {
+  .fh-avatar:where([data-kind="org"], [data-kind="agent"], [data-kind="record"], [data-kind="image"])[data-tone]:not(:has( > img)) {
     background-color: var(--fh-tone-fill, var(--fh-tone));
     color: oklch(from var(--fh-tone) clamp(.16, (.64 - l) * 100, .99) calc(c * .25) h);
     border-color: #0000;
@@ -16611,7 +16611,7 @@
     --fh-avatar-radius: var(--fh-radius-pill);
   }
 
-  .fh-avatars:has( > .fh-avatar:first-child:is([data-kind="org"], [data-kind="agent"], [data-kind="record"])) > .fh-avatars__more {
+  .fh-avatars:has( > .fh-avatar:first-child:is([data-kind="org"], [data-kind="agent"], [data-kind="record"], [data-kind="image"])) > .fh-avatars__more {
     --fh-avatar-radius: var(--fh-avatar-plate-radius, var(--fh-radius-md));
   }
 

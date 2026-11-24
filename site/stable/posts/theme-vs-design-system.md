@@ -60,7 +60,7 @@ Now give the agent Firehorse. One URL, [llms.txt](/llms.txt), and it reads:
 
 - **[The rules](/agent/system.md)** in about 4K tokens: use only `fh-*` classes and `--fh-*` tokens, how sections and slots work, how many accents, how forms behave.
 - **[The exact markup for every component](/agent/components.md)**, generated from the docs site so it can't drift from what you see.
-- **[An ID for every component](/components/#c-index).** You don't say "the filled chip with the little icon." You say `CHP-1.3`, and there's exactly one thing that means.
+- **[An ID for every component](/stacks/#c-index).** You don't say "the filled chip with the little icon." You say `CHP-1.3`, and there's exactly one thing that means.
 - **Tokens instead of values.** It never picks a gray. It uses `--fh-color-text-muted`, and the [theme](/theming/) decides what that is.
 
 Then the things the template never had stop being guesses. Hover, focus, disabled and error states are part of each component. Dark mode is built in. Text colors are [computed from the background](/foundations/#adaptive), so a card can be cream or navy and stay readable, and a test checks 432 text and background pairs against WCAG AA. Layout responds to [the container, not the screen](/layout/), so a component works in a sidebar or a wide column without a new breakpoint. And the account page, the [datatable](/data/), the <a href="/commerce/" data-fh-release-for="/commerce/" data-fh-release-as="text">checkout</a> and the settings form aren't improvised in anyone's spirit: they're built from the same parts as the homepage.

@@ -63,10 +63,10 @@ const groupNames = groupsOf.map((g) => esc(g.name)).reduce((s, n, i, a) => (i ==
 const semanticFields = `        <div class="site-demo site-anchor" id="c-field-types">
           <div class="site-demo__head"><h3>Field types</h3><p>Every semantic type the Rascode platform publishes, ${shownTypes} in all, as the field it renders: label, input type, input mode, autocomplete, placeholder and example from <code>schema/semantic-types.json</code>, in ${groupsOf.length} groups: ${groupNames}. Each type's <strong>Generate</strong> opens a Firehorse Pro panel (count, copy, CSV) against the platform API. The ${keyTypes.length} credential types are <a href="/pro/keys/">Pro key fields</a>.</p></div>
           <div class="site-demo__stage" data-demo>
-<form class="fh-stack fh-stack--lg" novalidate onsubmit="event.preventDefault()">
+<form class="fh-vcluster fh-vcluster--lg" novalidate onsubmit="event.preventDefault()">
 ${groupsOf.map((g) => {
     const held = g.status !== "live" ? ` data-fh-release="${g.status}"` : "";
-    return `  <fieldset class="fh-stack"${held} style="border:0;padding:0;margin:0"><legend class="fh-h5" style="margin-block-end: var(--fh-space-6)">${esc(g.name)} <span class="fh-muted">${g.list.length}</span>${held ? ` ${chip(g.status)}` : ""}</legend>
+    return `  <fieldset class="fh-vcluster"${held} style="border:0;padding:0;margin:0"><legend class="fh-h5" style="margin-block-end: var(--fh-space-6)">${esc(g.name)} <span class="fh-muted">${g.list.length}</span>${held ? ` ${chip(g.status)}` : ""}</legend>
   <div class="fh-grid" style="--fh-grid-min: 15rem; --fh-grid-max-cols: 3; --fh-gap: var(--fh-space-7)">
 ${g.list.map((t) => `    ${fieldOf(t)}`).join("\n")}
   </div></fieldset>`;
@@ -77,7 +77,7 @@ ${g.list.map((t) => `    ${fieldOf(t)}`).join("\n")}
 `;
 const semanticKeyFields = `        <div class="site-demo" id="key-types">
           <div class="site-demo__head"><h3>Credential types</h3><p>The semantic types that hold secrets. Each one stores a vault reference, never the value, so there is no example to show: the field starts not set. From <code>schema/semantic-types.json</code>.</p></div>
-          <div class="fh-stack" style="padding: var(--fh-inset-card)">
+          <div class="fh-vcluster" style="padding: var(--fh-inset-card)">
 ${keyTypes.map((t, i) => `<div class="fh-keyfield" data-fh-keyfield data-kind="credential" data-state="empty">
   <div class="fh-keyfield__head"><span class="fh-keyfield__label" id="kt-${i + 1}">${esc(t.label)}</span><span class="fh-keyfield__type" data-kind="credential">Vault reference</span></div>
   <code class="fh-keyfield__name">${esc(t.key)}</code>
@@ -118,6 +118,7 @@ const jsStamp = Object.fromEntries([...readdirSync(join(root, "site")).filter((f
 const bustJs = (s) => s.replace(/src="(\/?)([\w-]+\.js)"/g, (m, slash, f) => (jsStamp[f] ? `src="${slash}${f}?v=${jsStamp[f]}"` : m));
 const fill = (s) => bustJs(bust(s)).replaceAll('src="site.js"', `src="site.js?v=${siteJs}"`).replaceAll('src="/site.js"', `src="/site.js?v=${siteJs}"`).replaceAll("{{HORSE}}", horse).replaceAll("{{TOKENS}}", String(tokenCount)).replaceAll("{{GZIP}}", gzipKb).replaceAll("{{SCHEMA_ROWS}}", schemaRows).replaceAll("{{SEMANTIC_FIELDS}}", semanticFields).replaceAll("{{SEMANTIC_KEY_FIELDS}}", semanticKeyFields).replaceAll("{{DS_VERSION}}", JSON.parse(readFileSync(join(root, "package.json"), "utf8")).version);
 // Docs pages: site/pages/**/*.html wrapped in site/parts/layout.html (see scripts/pages.mjs).
+await import("./gen-guidelines.mjs");
 await import("./gen-references.mjs");
 const docPages = sitePages();
 const ctx = assemble(docPages);
@@ -135,16 +136,6 @@ cp("site/site.css", "site.css");
 cp("site/site.js", "site.js");
 for (const f of readdirSync(join(root, "site"))) if (/\.(js|css)$/.test(f) && !["site.js", "site.css"].includes(f)) cp(`site/${f}`, f);
 for (const f of [...SITE_MODULES.filter((m) => m !== "firehorse.js"), "icons.css", "icons.json"]) cp(`dist/${f}`, f);
-// Old specimen pages of families that moved (site/moved-pages.json): a page that forwards to the new home.
-const movedPages = JSON.parse(readFileSync(join(root, "site/moved-pages.json"), "utf8")).pages;
-for (const [from, to] of Object.entries(movedPages)) {
-  if (docPages.some((p) => p.path === from)) continue;
-  // A held target (and its old page, held too) is not in the public build.
-  const target = to.split("#")[1];
-  if (!showAll && target && !isPublic(target)) continue;
-  mkdirSync(join(out, from), { recursive: true });
-  writeFileSync(join(out, from, "index.html"), `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Moved · Firehorse</title><meta name="robots" content="noindex"><link rel="canonical" href="https://firehorse.design${to.split("#")[0]}"><meta http-equiv="refresh" content="0; url=${to}"><script>location.replace(${JSON.stringify(to)} + (location.hash && !${JSON.stringify(to)}.includes("#") ? location.hash : ""))</script></head><body><p>This part moved: <a href="${to}">${to}</a>.</p></body></html>\n`);
-}
 // Integration sheets (reveal.css): the public site serves the ones the public build ships; --all serves every one.
 for (const i of buildPlan.integrations) if (showAll || !i.out) cp(i.out ? `dist/full/${i.name}` : `dist/${i.name}`, i.name);
 cp("dist/full/admin.css", "admin.css");
@@ -174,7 +165,13 @@ cp("dist/firehorse.js", "firehorse.js");
 mkdirSync(join(out, "fonts"), { recursive: true });
 for (const f of readdirSync(join(root, "site/fonts"))) cp(`site/fonts/${f}`, `fonts/${f}`);
 mkdirSync(join(out, "img/avatars"), { recursive: true });
-for (const f of readdirSync(join(root, "site/img/avatars"))) cp(`site/img/avatars/${f}`, `img/avatars/${f}`);
+for (const f of readdirSync(join(root, "site/img/avatars"), { withFileTypes: true })) {
+  if (f.isFile()) cp(`site/img/avatars/${f.name}`, `img/avatars/${f.name}`);
+}
+mkdirSync(join(out, "img/avatars/kinds"), { recursive: true });
+for (const f of readdirSync(join(root, "site/img/avatars/kinds"))) {
+  cp(`site/img/avatars/kinds/${f}`, `img/avatars/kinds/${f}`);
+}
 mkdirSync(join(out, "img/samples"), { recursive: true });
 if (existsSync(join(root, "site/img/samples"))) {
   for (const f of readdirSync(join(root, "site/img/samples"))) cp(`site/img/samples/${f}`, `img/samples/${f}`);
@@ -195,6 +192,8 @@ cp("agent/patterns.md", "agent/patterns.md");
 cp(showAll && existsSync(join(root, "dist/full/index.json")) ? "dist/full/index.json" : "dist/index.json", "index.json");
 cp("schema/mappings.json", "schema.json");
 if (existsSync(join(root, "site/data/references.json")) && isLivePage("/references/")) cp("site/data/references.json", "references.json");
+if (existsSync(join(root, "site/rig-rules.json"))) cp("site/rig-rules.json", "rig-rules.json");
+else if (existsSync(join(root, "site/data/rig-rules.json"))) cp("site/data/rig-rules.json", "rig-rules.json");
 
 const pkg = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
 const base = "https://firehorse.design";

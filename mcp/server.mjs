@@ -178,7 +178,7 @@ const composePage = (ids) => {
 </head>
 <body class="fh-page">
 <main class="fh-main fh-frame">
-  <div class="fh-stack fh-stack--xl">
+  <div class="fh-vcluster fh-vcluster--xl">
 ${notes.concat(blocks).map((b) => `    ${b.replace(/\n/g, "\n    ")}`).join("\n\n")}
   </div>
 </main>

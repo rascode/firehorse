@@ -1,7 +1,7 @@
 {
   "name": "@rascode/firehorse",
   "version": "1.1.3",
-  "description": "Firehorse — a dark-first, container-native CSS design system. Cascade layers, container queries, light-dark() theming, no JavaScript required.",
+  "description": "Firehorse \u2014 a dark-first, container-native CSS design system. Cascade layers, container queries, light-dark() theming, no JavaScript required.",
   "license": "MIT",
   "author": "Rascode (https://rascode.dev)",
   "homepage": "https://firehorse.design",
@@ -253,7 +253,9 @@
     "./schema/option-sets.schema.json": "./schema/option-sets.schema.json",
     "./schema/semantic-types.schema.json": "./schema/semantic-types.schema.json",
     "./schema/entity.schema.json": "./schema/entity.schema.json",
-    "./sections.json": "./sections.json"
+    "./sections.json": "./sections.json",
+    "./levels.json": "./site/levels.export.json",
+    "./levels.manifest.json": "./site/levels.json"
   },
   "files": [
     "dist",
@@ -277,6 +279,7 @@
     "dev": "node scripts/watch-index.mjs",
     "site:dev": "node scripts/site-dev.mjs",
     "lint": "node scripts/lint.mjs",
+    "export:rig": "node scripts/export-rig.mjs && node scripts/gen-guidelines.mjs",
     "test": "npm run lint && npm run build && node scripts/verify.mjs && node scripts/verify-adaptive.mjs && node scripts/schema-test.mjs && node scripts/release.mjs --check && node scripts/gen-index.mjs --check && node test/composition.test.mjs && node scripts/audit-test.mjs && node test/mcp.test.mjs && node test/release.test.mjs && node test/sections.test.mjs && node scripts/lint-site.mjs && node scripts/levels.mjs --check && node test/specimen.test.mjs && node test/builds.test.mjs && node scripts/value-rules.mjs --check && node test/values.test.mjs",
     "prepublishOnly": "npm test && node scripts/gen-index.mjs",
     "site": "node scripts/levels.mjs --check && node scripts/gen-horse.mjs && node scripts/gen-index.mjs && node scripts/agent-docs.mjs && node scripts/patterns-docs.mjs && node scripts/templates.mjs && node scripts/site.mjs --check && node scripts/stable.mjs && node scripts/email-previews.mjs && node scripts/pack-site.mjs && node scripts/not-found.mjs && node scripts/schema.mjs $(node scripts/pages.mjs --dist) --write && node scripts/release.mjs --links",

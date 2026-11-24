@@ -25,7 +25,7 @@ const txt = (el) => (el?.textContent ?? "").replace(/\s+/g, " ").trim();
 // data-fh: copied markup carries the Firehorse reference on each component root, so pages built
 // from it can be audited (npx firehorse-audit) and read by agents. Same rule as scripts/fh-tag.mjs.
 // Never a component's root (layout, type, utilities); index.json lists them as nonRoot, this is the fallback.
-let NON_ROOT = new Set(["fh-stack", "fh-cluster", "fh-grid", "fh-auto-grid", "fh-split", "fh-frame", "fh-container", "fh-section", "fh-center", "fh-cover", "fh-switcher", "fh-sidebar", "fh-page", "fh-full", "fh-bento", "fh-label", "fh-h1", "fh-h2", "fh-h5", "fh-subtitle-1", "fh-display-2", "fh-body", "fh-body-sm", "fh-meta", "fh-code", "fh-muted", "fh-subtle", "fh-tabular", "fh-nowrap", "fh-sr-only", "fh-prose", "fh-overline", "fh-roll", "fh-badge", "fh-cubes", "fh-dl", "fh-close", "fh-section-head"]);
+let NON_ROOT = new Set(["fh-vcluster", "fh-hcluster", "fh-grid", "fh-auto-grid", "fh-split", "fh-frame", "fh-container", "fh-section", "fh-center", "fh-cover", "fh-switcher", "fh-sidebar", "fh-page", "fh-full", "fh-bento", "fh-label", "fh-h1", "fh-h2", "fh-h5", "fh-subtitle-1", "fh-display-2", "fh-body", "fh-body-sm", "fh-meta", "fh-code", "fh-muted", "fh-subtle", "fh-tabular", "fh-nowrap", "fh-sr-only", "fh-prose", "fh-overline", "fh-roll", "fh-badge", "fh-cubes", "fh-dl", "fh-close", "fh-section-head"]);
 let OWNERS = {};
 const blocksOf = (el) => [...(el.classList ?? [])].filter((c) => /^fh-[a-z0-9-]+$/.test(c) && !c.includes("--") && !/^fh-icon/.test(c));
 function tagOne(node, id) {
@@ -282,7 +282,7 @@ const KC_LINKS = [
   { re: /\b(stable|blog|news|updates?|subscribe|newsletter|changelog|release)\b/, a: "News, release notes and deep dives live in The Stable. Subscribe there and they come to you.", href: "/stable/", label: "The Stable" },
   { re: /\b(human|person|hire|custom|build it for me|work with|consult|justin)\b/, a: "For a build, a theme or a second pair of eyes, Rascode does that work. I'll point you to the door.", href: "/#services", label: "Work with Rascode" },
   { re: /\b(agent|claude|cursor|chatgpt|llm|ai)\b.*\b(read|use|build|files?)\b|\bllms\.txt\b/, a: "Your agent reads three files: the contract, the markup and the index. Hand it an ID and it knows exactly what to build.", href: "/agent/index.md", label: "agent/index.md" },
-  { re: /\b(who are you|your name|what are you|kc)\b/, a: "KC. I'm the Firehorse: wild by nature, steady at work. I know every component by name and number. Describe what you're after and I'll give you its ID.", href: "/components/#index", label: "The index" },
+  { re: /\b(who are you|your name|what are you|kc)\b/, a: "KC. I'm the Firehorse: wild by nature, steady at work. I know every component by name and number. Describe what you're after and I'll give you its ID.", href: "/stacks/#index", label: "The index" },
 ];
 function kcAnswer(q, list) {
   const asked = q.toUpperCase().match(/\b[A-Z]{3}(?:-\d+(?:\.\d+)?)?\b/g) ?? [];
@@ -299,7 +299,7 @@ function kcAnswer(q, list) {
     if (e.kind === "variant") s += 0.2;
     return [s, e];
   }).filter(([s]) => s >= 3).sort((a, b) => b[0] - a[0]).slice(0, 4).map(([, e]) => e);
-  if (!scored.length) return { text: "Nothing in the index answers to that. Try another word, or browse the full index.", link: { href: "/components/#index", label: "Open the index" } };
+  if (!scored.length) return { text: "Nothing in the index answers to that. Try another word, or browse the full index.", link: { href: "/stacks/#index", label: "Open the index" } };
   return { text: scored.length === 1 ? "That's this one:" : "Here's what fits, best first:", hits: scored };
 }
 function mountKC(list) {

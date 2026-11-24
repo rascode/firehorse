@@ -7,10 +7,13 @@
 import { isPublic, shownStatus, tierOf } from "./release.mjs";
 import { readIndex, entriesOf, tokensOf, familyValues, agentEntry, oneSize, renderedCopy, codeHtml, explodedView, highlight, askLine, EXPLODED_LAYERS } from "./specimen.mjs";
 import { LAYOUT } from "./fh-tag.mjs";
-import { levels, esc, icon, cube, header, footer, work, familyPath, hasFamilyPage, agentButton, agentDialog } from "./levels.mjs";
+import { levels, esc, icon, cube, header, footer, work, familyPath, catalogPath, hasFamilyPage, agentButton, agentDialog, directories } from "./levels.mjs";
+import { itemHref, leversFromMarkup } from "./addresses.mjs";
+import { catalogItemMain } from "./catalog-item.mjs";
+import { catalogGroupMain } from "./catalog-group.mjs";
+import { KIND } from "./levels-keys.mjs";
 
 const SIZES = [["xs", "XS"], ["sm", "S"], ["md", "M · default"], ["lg", "L"], ["xl", "XL"]];
-const KIND = { tokens: "Token", parts: "Part", components: "Component", patterns: "Pattern" };
 const plain = (s = "") => String(s).replace(/<[^>]+>/g, "").replace(/&amp;/g, "&");
 const suffix = (markup, k) => String(markup).replace(/\s(id|for|name|aria-controls|aria-labelledby|aria-describedby|popovertarget|list|form)="([^"]+)"/g, (m, a, v) => ` ${a}="${v.split(/\s+/).map((x) => `${x}-${k}`).join(" ")}"`);
 const inert = (markup) => String(markup).replace(/<(a|button)\b(?![^>]*\stabindex=)/g, '<$1 tabindex="-1"');
@@ -50,11 +53,9 @@ function usedBy(index, f, root) {
   }).filter(Boolean).slice(0, 2);
 }
 
-/** An ID page's address (wave 3): the family's address plus the group's Index ID, /parts/buttons/btn-2/. */
-export const idPath = (l, lf, g) => `${familyPath(l, lf)}${g.id.toLowerCase()}/`;
-/** A variant page's address (wave 4): its parent (ID page, or the family page when the level family is a group) plus
- *  the full variant ID with a hyphen for the dot, /parts/buttons/btn-2/btn-2-1/ (the page shows BTN-2.1). */
-export const variantPath = (parent, v) => `${parent}${v.id.toLowerCase().replace(/\./g, "-")}/`;
+/** Group and variant addresses: name slugs (item-address-plan.md). */
+export const idPath = (l, lf, g) => catalogPath(l.key, lf, { group: g });
+export const variantPath = (l, lf, g, v) => catalogPath(l.key, lf, { group: g, variant: typeof v === "string" ? { id: v, name: v } : v });
 /** Groups of a whole family that get an ID page (a level family that is itself a group, FLD-1, has none). */
 // A group that is a level family of its own (HGR-2, Head) has its family page instead of an ID page.
 const ownPage = new Map(levels.flatMap((l) => (l.families ?? []).filter((f) => f.id.includes("-")).map((f) => [f.id, familyPath(l, f)])));
@@ -76,7 +77,7 @@ function familyMain(index, l, lf, i, scope) {
   const status = shownStatus(lf.id), tier = tierOf(lf.id);
   const asLink = (x) => x && { id: x.id, name: x.name, blurb: x.blurb ?? "", path: familyPath(l, x) };
   const asGroup = (g) => g && { id: g.id, name: g.name, blurb: `${entriesOf({ ...whole, groups: [g] }).flatMap((x) => x.items).length} variants of the ${lf.name}`, path: idPath(l, lf, g) };
-  const asVariant = (x) => x && { id: x.id, name: x.name, blurb: `${scope.g.name} · ${lf.name}`, path: variantPath(scope.parent, x) };
+  const asVariant = (x) => x && { id: x.id, name: x.name, blurb: `${scope.g.name} · ${lf.name}`, path: variantPath(l, lf, scope.g, x) };
   const prev = v ? asVariant(scope.siblings[scope.vi - 1]) : scope ? asGroup(scope.groups[scope.gi - 1]) : asLink(l.families[i - 1]);
   const next = v ? asVariant(scope.siblings[scope.vi + 1]) : scope ? asGroup(scope.groups[scope.gi + 1]) : asLink(l.families[i + 1]);
   const name = v ? `${v.name} ${lf.name.toLowerCase()}` : scope ? scope.g.name : lf.name, kind = KIND[l.key];
@@ -86,7 +87,8 @@ function familyMain(index, l, lf, i, scope) {
   const setTokens = [...new Set(entries.flatMap((e) => [...String(e.markup).matchAll(/var\((--fh-[\w-]+)/g)].map((m) => m[1])))].slice(0, 24);
   const forAttr = (e, k) => items.length ? ` data-specimen-for="${e.id}"${k ? " hidden" : ""}` : "";
 
-  const top = `<div class="sx-ttl-top"><span class="sx-crumb"><i class="sx-dot" aria-hidden="true"></i><a href="/">Firehorse</a>${icon("chevron-right")}<a href="/${l.key}/">${l.name}</a>${icon("chevron-right")}${v ? `<a href="${familyPath(l, lf)}">${lf.name}</a>${icon("chevron-right")}${scope.parent !== familyPath(l, lf) ? `<a href="${scope.parent}">${scope.g.id}</a>${icon("chevron-right")}` : ""}<b>${f.id}</b>` : scope ? `<a href="${familyPath(l, lf)}">${lf.name}</a>${icon("chevron-right")}<b>${f.id}</b>` : `<b>${name}</b>`}</span>
+  // Variant crumb is Parts › Avatar › Shapes (group name), not the old avt-1-1 leaf.
+  const top = `<div class="sx-ttl-top"><span class="sx-crumb"><i class="sx-dot" aria-hidden="true"></i><a href="/">Firehorse</a>${icon("chevron-right")}<a href="/${l.key}/">${l.name}</a>${icon("chevron-right")}${v ? `<a href="${familyPath(l, lf)}">${lf.name}</a>${icon("chevron-right")}<b>${esc(scope.g.name)}</b>` : scope ? `<a href="${familyPath(l, lf)}">${lf.name}</a>${icon("chevron-right")}<b>${esc(scope.g.name)}</b>` : `<b>${name}</b>`}</span>
 <nav class="sx-pn" aria-label="Previous and next ${v ? "variant" : scope ? "group" : KIND[l.key].toLowerCase()}">${prev ? `<a href="${prev.path}" rel="prev">${icon("arrow-left")}${prev.name}</a>` : ""}${next ? `<a href="${next.path}" rel="next">${next.name}${icon("arrow-right")}</a>` : ""}</nav></div>`;
 
   // The hero's right side: the picked variant, large, with pointers to what makes it (Rascode, 2026-11-20).
@@ -98,15 +100,26 @@ function familyMain(index, l, lf, i, scope) {
     const attrs = [...new Set([...String(m).matchAll(/\s(data-tone="[^"]*"|disabled|aria-busy="true"|aria-pressed="true"|aria-expanded="true")/g)].map((x) => x[1]))];
     return [...mods, ...attrs];
   };
+  const itemLink = (e, extra = {}) => {
+    if (!e?.id?.includes(".") || v) return "";
+    const g = scope?.g ?? whole.groups.find((x) => (x.variants ?? []).includes(e.id));
+    if (!g) return "";
+    if (!(scope || pages.some((x) => x.id === g.id) || (lf.id.includes("-") && g.id === lf.id))) return "";
+    return itemHref(variantPath(l, lf, g, e), leversFromMarkup(e.markup, extra));
+  };
   // Hero callouts (wave 6B, Rascode 2026-11-20): far less text, a number, a plain name and the one value to use.
   const pointer = (side, n, label, value, row) => `<div class="fam-pt fam-pt--${side} fam-pt--row${row}"><div class="fam-pt__text"><b><span class="fam-pt__n">${n}</span>${label}</b><code class="fam-pt__line">${value}</code></div><i class="fam-pt__node" aria-hidden="true"></i></div>`;
-  const feature = isToken ? "" : `<div class="fam-feature" aria-label="${esc(name)}, rendered">${entries.map((e, k) => `<figure class="fam-fig"${forAttr(e, k)}>
+  const feature = isToken ? "" : `<div class="fam-feature" aria-label="${esc(name)}, rendered">${entries.map((e, k) => {
+  const href = itemLink(e, { size: "lg" });
+  const stage = inert(suffix(oneSize(e.markup), `h-${e.id.replace(/\./g, "-")}`));
+  return `<figure class="fam-fig"${forAttr(e, k)}>
 ${pointer("l", "05", "Token", esc(topTokens[0] ?? "--fh-color-text"), 1)}
 ${pointer("l", "04", "Class", root ? `.${root}` : "none", 2)}
-<div class="fam-stage" data-fh-size="lg">${inert(suffix(oneSize(e.markup), `h-${e.id.replace(/\./g, "-")}`))}</div>
+${href ? `<a class="fam-stage fam-stage--link" href="${href}" data-fh-size="lg" aria-label="Open ${esc(e.name)}">${stage}</a>` : `<div class="fam-stage" data-fh-size="lg">${stage}</div>`}
 ${pointer("r", "03", "Index ID", e.id, 1)}
 ${pointer("r", "02", "Size", "xs to xl", 2)}
-<figcaption class="sx-mono">${e.id} · ${esc(e.name)} · L</figcaption><svg class="fam-edges" aria-hidden="true"></svg></figure>`).join("")}</div>`;
+<figcaption class="sx-mono">${e.id} · ${esc(e.name)} · L</figcaption><svg class="fam-edges" aria-hidden="true"></svg></figure>`;
+}).join("")}</div>`;
   // Facts strip (Rascode, 2026-11-20): every fact the same shape, icon and label, then a small graphic with the value
   // and a line under it, on one common grid. The level ladder set the pattern.
   const marks = (n, on = () => true, cls = "") => `<span class="fam-g${cls}">${Array.from({ length: n }, (_, k) => `<i${on(k) ? " data-on" : ""}></i>`).join("")}</span>`;
@@ -140,16 +153,36 @@ ${feature}</section>
     const by = BANDS.map(([b, t, d]) => ({ b, t, d, items: list.filter((e) => kindOf(e).band === b).sort((x, y) => b === "fixed" ? SIZE_ORDER.indexOf(kindOf(x).size) - SIZE_ORDER.indexOf(kindOf(y).size) : 0) })).filter((x) => x.items.length);
     return by.length > 1 ? by : [{ b: "", items: list }];
   };
-  const cellsOf = (e) => { const k = kindOf(e); return SIZES.map(([sz]) => k.band === "fixed" && sz !== k.size ? `<div class="vx-c vx-c--off" aria-hidden="true"></div>` : `<div class="vx-c" data-fh-size="${sz}">${inert(suffix(oneSize(e.markup), `${sz}-${e.id.replace(/\./g, "-")}`))}</div>`).join(""); };
-  // Where a variant's own page is (wave 4): under its ID page, or the family page when the level family is a group.
+  // Where a variant's own page is (wave 4): under its ID page, or under the family page when the level family is a group.
   const vpath = (g, e) => {
     if (!g || !e.id.includes(".") || v) return "";
-    if (scope) return variantPath(idPath(l, lf, scope.g), e);
-    if (lf.id.includes("-") && g.id === lf.id) return variantPath(familyPath(l, lf), e);
-    return pages.some((x) => x.id === g.id) ? variantPath(idPath(l, lf, g), e) : "";
+    if (scope) return variantPath(l, lf, g, e);
+    if (lf.id.includes("-") && g.id === lf.id) return variantPath(l, lf, g, e);
+    return pages.some((x) => x.id === g.id) ? variantPath(l, lf, g, e) : "";
   };
-  const row = (e, k, g) => `<div class="vx-kc"><button type="button" class="vx-k${k ? "" : " vx-k--on"}" data-fam-pick="${e.id}" aria-pressed="${!k}"><code>${e.id}</code><b>${esc(e.name)}</b></button>${vpath(g, e) ? `<a class="vx-open" href="${vpath(g, e)}" aria-label="Open ${e.id}, ${esc(e.name)}">Open${icon("arrow-up-right")}</a>` : ""}</div>`
-    + (isToken ? `<div class="vx-wide">${inert(suffix(e.markup, `w-${e.id.replace(/\./g, "-")}`))}</div>` : cellsOf(e));
+  /** Size-column specimens link to the item page with levers from markup + column size. */
+  const cellsOf = (e, g) => {
+    const k = kindOf(e);
+    const base = vpath(g, e);
+    return SIZES.map(([sz]) => {
+      if (k.band === "fixed" && sz !== k.size) return `<div class="vx-c vx-c--off" aria-hidden="true"></div>`;
+      const inner = inert(suffix(oneSize(e.markup), `${sz}-${e.id.replace(/\./g, "-")}`));
+      if (!base) return `<div class="vx-c" data-fh-size="${sz}">${inner}</div>`;
+      const href = itemHref(base, leversFromMarkup(e.markup, { size: sz }));
+      return `<a class="vx-c vx-c--link" href="${href}" data-fh-size="${sz}" aria-label="${esc(e.name)}, size ${sz}">${inner}</a>`;
+    }).join("");
+  };
+  const row = (e, k, g) => {
+    const base = vpath(g, e);
+    const open = base ? itemHref(base, leversFromMarkup(e.markup)) : "";
+    const name = open
+      ? `<a class="vx-k${k ? "" : " vx-k--on"}" href="${open}" data-fam-pick="${e.id}" aria-pressed="${!k}"><code>${e.id}</code><b>${esc(e.name)}</b></a>`
+      : `<button type="button" class="vx-k${k ? "" : " vx-k--on"}" data-fam-pick="${e.id}" aria-pressed="${!k}"><code>${e.id}</code><b>${esc(e.name)}</b></button>`;
+    const token = isToken
+      ? (open ? `<a class="vx-wide vx-c--link" href="${open}">${inert(suffix(e.markup, `w-${e.id.replace(/\./g, "-")}`))}</a>` : `<div class="vx-wide">${inert(suffix(e.markup, `w-${e.id.replace(/\./g, "-")}`))}</div>`)
+      : cellsOf(e, g);
+    return `<div class="vx-kc">${name}${open ? `<a class="vx-open" href="${open}" aria-label="Open ${e.id}, ${esc(e.name)}">Open${icon("arrow-up-right")}</a>` : ""}</div>${token}`;
+  };
   let n = 0;
   const vgroups = (groups.length ? groups : [{ id: f.id, name, items: entries }]).map((g) => `<div class="vx-g" id="vx-${g.id}"><div class="vx-gh">${pages.some((x) => x.id === g.id) || ownPage.has(g.id) ? `<a class="sx-mono lv-strong vx-ga" href="${ownPage.get(g.id) ?? idPath(l, lf, g)}">${g.id} · ${esc(g.name)}${icon("arrow-up-right")}</a>` : `<span class="sx-mono lv-strong">${g.id} · ${esc(g.name)}</span>`}<span class="sx-mono">${g.items.length} variant${g.items.length > 1 ? "s" : ""}</span></div>
 <div class="vx-grid${isToken ? " vx-grid--token" : ""}"><div class="vx-h sx-mono">Variant</div>${isToken ? `<div class="vx-h sx-mono">The set, live</div>` : SIZES.map(([, t]) => `<div class="vx-h sx-mono">${t}</div>`).join("")}${banded(g.items).map((bd) => (bd.b ? `<div class="vx-band"><span class="sx-mono">${bd.t} · ${bd.items.length}</span><span>${bd.d}</span></div>` : "") + bd.items.map((e) => row(e, n++, g)).join("")).join("")}</div></div>`).join("\n");
@@ -171,14 +204,14 @@ ${feature}</section>
     const tones = toned ? `<section class="sx-sec" aria-labelledby="vp-tones"><div class="sx-sec-h"><div><span class="sx-mono">Every tone</span><h2 class="sx-h3" id="vp-tones">${esc(v.name)} in any tone</h2><p class="sx-p">Add <code>data-tone</code> in your HTML and it takes that tone; leave it out for neutral.</p></div></div>
 <div class="vp-row vp-row--tones">${TONES.map((t) => cell(inert(suffix(withTone(t), `t${t}-${key}`)), t ? t[0].toUpperCase() + t.slice(1) : "Neutral", t ? `data-tone="${t}"` : "no tone")).join("")}</div></section>` : "";
     const rest = `<section class="sx-sec" aria-labelledby="vp-rest"><div class="sx-sec-h"><div><span class="sx-mono">The rest of the group · ${scope.g.id}</span><h2 class="sx-h3" id="vp-rest">${esc(scope.g.name)}: ${scope.siblings.length} variant${scope.siblings.length > 1 ? "s" : ""}</h2><p class="sx-p">Each has its own page like this one.</p></div><a class="fh-action" href="${scope.parent}">All of ${scope.g.id}</a></div>
-<div class="vc-grid">${scope.siblings.map((x) => `<a class="vc vc--link${x.id === v.id ? " vc--here" : ""}" href="${variantPath(scope.parent, x)}"${x.id === v.id ? ` aria-current="page"` : ""}><div class="vc-stage" data-fh-size="md">${inert(suffix(oneSize(x.markup), `r-${x.id.replace(/\./g, "-")}`))}</div><div class="vc-foot"><span class="vc-k"><code>${x.id}</code><b>${esc(x.name)}</b>${x.id === v.id ? `<small class="sx-mono">this page</small>` : ""}</span></div></a>`).join("")}</div></section>`;
+<div class="vc-grid">${scope.siblings.map((x) => `<a class="vc vc--link${x.id === v.id ? " vc--here" : ""}" href="${variantPath(l, lf, scope.g, x)}"${x.id === v.id ? ` aria-current="page"` : ""}><div class="vc-stage" data-fh-size="md">${inert(suffix(oneSize(x.markup), `r-${x.id.replace(/\./g, "-")}`))}</div><div class="vc-foot"><span class="vc-k"><code>${x.id}</code><b>${esc(x.name)}</b>${x.id === v.id ? `<small class="sx-mono">this page</small>` : ""}</span></div></a>`).join("")}</div></section>`;
     if (isToken) return `<section class="sx-sec" aria-labelledby="vp-set"><div class="sx-sec-h"><div><span class="sx-mono">The set, live</span><h2 class="sx-h3" id="vp-set">${esc(v.name)}</h2><p class="sx-p">Shown live in this theme. Change the tokens in your theme's CSS file and this changes with them.</p></div></div><div class="vp-row vp-row--one"><div class="vx-wide">${inert(suffix(v.markup, `w-${key}`))}</div></div></section>
 <section class="sx-sec" aria-labelledby="vp-rest"><div class="sx-sec-h"><div><span class="sx-mono">The rest of the group · ${scope.g.id}</span><h2 class="sx-h3" id="vp-rest">${esc(scope.g.name)}: ${scope.siblings.length} variants</h2></div><a class="fh-action" href="${scope.parent}">All of ${scope.g.id}</a></div>
-<div class="vp-list">${scope.siblings.map((x) => `<a class="vp-li${x.id === v.id ? " vc--here" : ""}" href="${variantPath(scope.parent, x)}"${x.id === v.id ? ` aria-current="page"` : ""}><code>${x.id}</code><b>${esc(x.name)}</b>${x.id === v.id ? `<small class="sx-mono">this page</small>` : ""}</a>`).join("")}</div></section>`;
+<div class="vp-list">${scope.siblings.map((x) => `<a class="vp-li${x.id === v.id ? " vc--here" : ""}" href="${variantPath(l, lf, scope.g, x)}"${x.id === v.id ? ` aria-current="page"` : ""}><code>${x.id}</code><b>${esc(x.name)}</b>${x.id === v.id ? `<small class="sx-mono">this page</small>` : ""}</a>`).join("")}</div></section>`;
     return `<section class="sx-sec" aria-labelledby="vp-sizes"><div class="sx-sec-h"><div><span class="sx-mono">Every size</span><h2 class="sx-h3" id="vp-sizes">Five sizes, one rail</h2><p class="sx-p">Set <code>data-fh-size</code> in your HTML, on the element or anything around it: xs, sm, md, lg or xl. There are no size classes.</p></div></div>${sizes}</section>
 ${tones}${rest}`;
   }
-  const variants = `<section class="sx-sec fam-vars sx-bp" aria-labelledby="fam-variants"><div class="sx-sec-h"><div><span class="sx-mono">Variants</span><h2 class="sx-h3" id="fam-variants">${items.length ? `${items.length} variant${items.length > 1 ? "s" : ""}${scope ? "" : `, ${groups.length} group${groups.length > 1 ? "s" : ""}`}` : "One variant"}</h2><p class="sx-p">${isToken ? "Each variant shows the whole set, live in this theme." : "Every variant on the size scale, XS to XL."} Pick one to load it into the hero, the exploded view and the markup.</p></div>
+  const variants = `<section class="sx-sec fam-vars sx-bp" aria-labelledby="fam-variants"><div class="sx-sec-h"><div><span class="sx-mono">Variants</span><h2 class="sx-h3" id="fam-variants">${items.length ? `${items.length} variant${items.length > 1 ? "s" : ""}${scope ? "" : `, ${groups.length} group${groups.length > 1 ? "s" : ""}`}` : "One variant"}</h2><p class="sx-p">${isToken ? "Each variant shows the whole set, live in this theme." : "Every variant on the size scale, XS to XL."} Open a specimen to its item page — size and other show levers travel in the URL.</p></div>
 ${groups.length > 1 ? `<nav class="fh-segment" aria-label="Jump to a group" data-fh-size="sm">${groups.map((g) => `<a href="#vx-${g.id}">${esc(g.name)} <b>${g.items.length}</b></a>`).join("")}</nav>` : ""}</div>
 ${scope && !isToken ? cards : `<div class="vx">${vgroups}</div>`}</section>`;
   const vsections = v ? variantSections() : "";
@@ -210,9 +243,9 @@ ${rows.map((r, k) => `<div class="cx-where"><span><b>${esc(r.name)}</b><small cl
 
   const pn = `<nav class="sx-pnx" aria-label="Previous and next ${v ? "variant" : scope ? "group" : kind.toLowerCase()}">${prev ? `<a class="sx-pnc" href="${prev.path}" rel="prev">${icon("arrow-left")}<div><span class="sx-mono">Previous · ${prev.id}</span><h2>${prev.name}</h2><p>${plain(prev.blurb)}</p></div></a>` : "<span></span>"}${next ? `<a class="sx-pnc sx-pnc--next" href="${next.path}" rel="next"><div><span class="sx-mono">Next · ${next.id}</span><h2>${next.name}</h2><p>${plain(next.blurb)}</p></div>${icon("arrow-right")}</a>` : v ? `<a class="sx-pnc sx-pnc--next" href="${scope.parent}"><div><span class="sx-mono">${scope.g.id} · every variant</span><h2>${esc(scope.g.name)}</h2><p>Back to the group.</p></div>${icon("arrow-right")}</a>` : scope ? `<a class="sx-pnc sx-pnc--next" href="${familyPath(l, lf)}"><div><span class="sx-mono">${lf.id} · every group</span><h2>${lf.name}</h2><p>Back to the family.</p></div>${icon("arrow-right")}</a>` : `<a class="sx-pnc sx-pnc--next" href="/${l.key}/"><div><span class="sx-mono">${l.n} · ${l.name}</span><h2>All ${l.name.toLowerCase()}</h2><p>Back to the level.</p></div>${icon("arrow-right")}</a>`}</nav>`;
 
-  return `<!-- Family page: generated by scripts/families.mjs from site/levels.json and the Index. Do not edit. -->
+  return `<!-- catalog-family: generated by scripts/families.mjs from site/levels.json and the Index. Do not edit. -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&amp;family=Geist+Mono:wght@400;500;600;700;800&amp;display=swap">
-<div class="sx lv lv--fam" data-fh-type="geist" data-lv="${l.tone}" data-fam="${lf.id}">
+<div class="sx lv lv--fam" data-fh-type="geist" data-lv="${l.tone}" data-fam="${lf.id}" data-catalog-family>
 ${header(l)}
 <div class="fam-hero sx-bp">
 ${top}
@@ -236,13 +269,63 @@ const localAnchors = (html) => {
   return html.replace(/\shref="#([^"]+)"/g, (m, id) => (ids.has(id) ? m : ' href="#"'));
 };
 
+/** Directory pages (/parts/user/, /tokens/space/) before the families they list. */
+function withDirectories(list) {
+  const out = [];
+  const taken = new Set(list.map((p) => p.path));
+  for (const p of list) {
+    out.push(p);
+    const l = levels.find((x) => `/${x.key}/` === p.path && x.v1);
+    if (!l) continue;
+    for (const d of directories.filter((x) => x.levelKey === l.key)) {
+      if (taken.has(d.path)) throw new Error(`directories: ${d.path} collides with another page`);
+      // A family that folded under this key (components/field/1) owns deeper paths; the directory is the shelf.
+      if ([...taken].some((t) => t !== d.path && t.startsWith(d.path) && t.slice(d.path.length).split("/").filter(Boolean).length === 0)) {
+        throw new Error(`directories: ${d.path} collides with a family`);
+      }
+      taken.add(d.path);
+      const tiles = d.families.filter((f) => hasFamilyPage(f)).map((f) => {
+        const href = familyPath(l, f);
+        return `<a class="sx-tile" href="${href}" data-lv-name="${esc(`${f.name} ${f.id}`.toLowerCase())}">
+<div class="sx-stage" data-fh-size="${f.size ?? "md"}"><span class="sx-mono sx-stage__id">${f.id}</span><span class="sx-go" aria-hidden="true">${icon("arrow-up-right")}</span>${f.stage}</div>
+<div class="sx-blk">${cube(f.icon, f.tone)}<div><h3>${esc(f.name)}</h3><p>${f.blurb}</p></div></div>
+<div class="sx-meta"><span class="sx-mono">${esc(f.meta)}</span></div></a>`;
+      }).join("\n");
+      const main = `<!-- catalog-directory: generated from site/directories.json (address-plan.md). -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&amp;family=Geist+Mono:wght@400;500;600;700;800&amp;display=swap">
+<div class="sx lv" data-fh-type="geist" data-lv="${l.tone}" data-catalog-directory>
+${header(l)}
+<section class="sx-hero sx-bp" aria-labelledby="dir-title">
+<div class="sx-hero__copy">
+<div><span class="sx-crumb"><i class="sx-dot" aria-hidden="true"></i><a href="/">Firehorse</a>${icon("chevron-right")}<a href="/${l.key}/">${l.name}</a>${icon("chevron-right")}<b>${esc(d.name)}</b></span></div>
+<h1 class="sx-display" id="dir-title">${esc(d.name)}<span>.</span></h1>
+<p class="sx-lede">Families filed under ${esc(d.name)} on the ${l.name.toLowerCase()} level.</p>
+</div>
+</section>
+<main class="sx-body"><div class="sx-grid">${tiles || `<p class="sx-empty">No families on this shelf yet.</p>`}</div></main>
+${work(l)}
+${footer()}
+</div>`;
+      out.push({
+        file: null, rel: null, path: d.path, out: d.path.slice(1) + "index.html",
+        meta: { path: d.path, name: d.name, parent: p.path, tone: l.tone, icon: l.icon ?? "layers", order: p.meta.order, unlisted: true,
+          title: `${d.name} · ${l.name} · Firehorse`, description: `${d.name} directory on the Firehorse ${l.name.toLowerCase()} level.`,
+          styles: ["/levels.css"], scripts: ["/levels.js"] },
+        jsonld: "", after: "", release: "live", main,
+      });
+    }
+  }
+  return out;
+}
+
 /** The page list with every public level family's page after its level landing. */
 export const withFamilies = (list) => {
   const index = readIndex();
   if (!index) return list;
+  const seeded = withDirectories(list);
   const out = [];
-  const taken = new Set(list.map((p) => p.path));
-  for (const p of list) {
+  const taken = new Set(seeded.map((p) => p.path));
+  for (const p of seeded) {
     out.push(p);
     const l = levels.find((x) => `/${x.key}/` === p.path && x.v1);
     if (!l) continue;
@@ -252,13 +335,14 @@ export const withFamilies = (list) => {
       if (taken.has(path)) throw new Error(`families: ${lf.id} and another page share the address ${path}`);
       taken.add(path);
       const exploded = EXPLODED_LAYERS.has(viewOf(index, lf.id).layer);
-      out.push({
+      const familyPage = {
         file: null, rel: null, path, out: path.slice(1) + "index.html",
-        meta: { path, name: lf.name, parent: p.path, tone: l.tone, icon: "layers", order: p.meta.order, unlisted: true,
+        meta: { path, name: lf.name, parent: p.path, tone: l.tone, icon: l.icon ?? "layers", order: p.meta.order, unlisted: true,
           title: `${lf.name} (${lf.id}) · ${l.name} · Firehorse`, description: `${plain(lf.blurb)} A Firehorse ${KIND[l.key].toLowerCase()} (${lf.id}).`,
           styles: ["/levels.css"], scripts: ["/levels.js", "/families.js", ...(exploded ? ["/exploded-view.js"] : [])] },
         jsonld: "", after: "", release: shownStatus(lf.id), main: localAnchors(familyMain(index, l, lf, i)),
-      });
+      };
+      out.push(familyPage);
       // Wave 3: an ID page for each group of the family, /parts/buttons/btn-2/ (the page shows BTN-2).
       const whole = viewOf(index, lf.id), groups = idGroups(whole, lf);
       groups.forEach((g, gi) => {
@@ -267,26 +351,29 @@ export const withFamilies = (list) => {
         taken.add(gp);
         out.push({
           file: null, rel: null, path: gp, out: gp.slice(1) + "index.html",
-          meta: { path: gp, name: `${lf.name} · ${g.name}`, parent: path, tone: l.tone, icon: "layers", order: p.meta.order, unlisted: true,
+          meta: { path: gp, name: g.name, parent: path, tone: l.tone, icon: l.icon ?? "layers", order: p.meta.order, unlisted: true,
             title: `${g.name} (${g.id}) · ${lf.name} · Firehorse`, description: `${g.name}, a group of the Firehorse ${lf.name} (${g.id}).`,
-            styles: ["/levels.css"], scripts: ["/levels.js", "/families.js", ...(exploded ? ["/exploded-view.js"] : [])] },
-          jsonld: "", after: "", release: shownStatus(g.id), main: localAnchors(familyMain(index, l, lf, i, { g, gi, groups })),
+            styles: ["/levels.css"], scripts: ["/levels.js", "/families.js"] },
+          jsonld: "", after: "", release: shownStatus(g.id), main: localAnchors(catalogGroupMain(index, l, lf, g, gi, groups)),
         });
       });
-      // Wave 4: a page for every variant, under its ID page, or under the family page when the level family is a group.
+      // Item pages: name-slug under group (or under family when the level family is a folded group).
+      // Always keep every segment — same name as the parent means a doubled path (/dictation/dictation/).
       const parents = lf.id.includes("-") ? whole.groups.filter((g) => g.id === lf.id).map((g) => [g, path]) : groups.map((g) => [g, idPath(l, lf, g)]);
       for (const [g, parent] of parents) {
         const siblings = entriesOf({ ...whole, groups: [g] }).flatMap((x) => x.items).filter((x) => x.id.includes("."));
-        siblings.forEach((x, vi) => {
-          const vp = variantPath(parent, x);
+        siblings.forEach((x) => {
+          const vp = variantPath(l, lf, g, x);
           if (taken.has(vp)) throw new Error(`families: ${x.id} and another page share the address ${vp}`);
           taken.add(vp);
+          const itemScripts = ["/levels.js", "/families.js", "/catalog-levers.js", ...(exploded ? ["/exploded-view.js"] : [])];
+          // Page name is the item only — crumb already carries the family.
           out.push({
             file: null, rel: null, path: vp, out: vp.slice(1) + "index.html",
-            meta: { path: vp, name: `${lf.name} · ${x.name}`, parent, tone: l.tone, icon: "layers", order: p.meta.order, unlisted: true,
-              title: `${x.name} (${x.id}) · ${lf.name} · Firehorse`, description: `${x.name}, a variant of the Firehorse ${lf.name} (${x.id}).`,
-              styles: ["/levels.css"], scripts: ["/levels.js", "/families.js", ...(exploded ? ["/exploded-view.js"] : [])] },
-            jsonld: "", after: "", release: shownStatus(x.id), main: localAnchors(familyMain(index, l, lf, i, { g, gi: 0, groups: [g], v: x, vi, siblings, parent })),
+            meta: { path: vp, name: x.name, parent, tone: l.tone, icon: l.icon ?? "layers", order: p.meta.order, unlisted: true,
+              title: `${x.name} (${x.id}) · ${l.name} · Firehorse`, description: `${x.name}, a variant of the Firehorse ${lf.name} (${x.id}).`,
+              styles: ["/levels.css"], scripts: itemScripts },
+            jsonld: "", after: "", release: shownStatus(x.id), main: localAnchors(catalogItemMain(index, l, lf, g, x, siblings)),
           });
         });
       }

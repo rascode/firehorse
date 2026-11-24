@@ -27,7 +27,7 @@
         <div class="site-demo site-anchor" id="a-record" data-fh-id="REC" data-fh-groups="Record header">
           <div class="site-demo__head"><h3>Record header</h3><p>The top of a record page: eyebrow, mark, name, what it does, identifying facts and actions. <code>fh-record--cover</code> adds a band across the top, a picture or etched tone art, with the mark overlapping its edge.</p></div>
           <div class="site-demo__stage" data-demo>
-<div class="fh-stack fh-stack--lg">
+<div class="fh-vcluster fh-vcluster--lg">
 <header class="fh-record" data-tone="orange" data-fh-id="REC-1.1" data-fh-name="Plain">
   <p class="fh-eyebrow-pill" data-fh="EYE-1.1" data-fh-slot="eyebrow">API · 07</p>
   <div class="fh-record__mark" data-state="live" data-fh-slot="mark"><i class="fh-icon fh-icon--code" aria-hidden="true"></i></div>
@@ -48,7 +48,7 @@
         <div class="site-demo site-anchor" id="a-section-card" data-fh-id="SEC" data-fh-groups="Section card">
           <div class="site-demo__head"><h3>Section card</h3><p>One area of a record page: title with chips on the right, a lede, the body, and a foot for its actions. <code>--inset</code> is a sunken sub-card inside another; <code>--aside</code> puts the lede beside the title on wide slots.</p></div>
           <div class="site-demo__stage" data-demo>
-<div class="fh-stack">
+<div class="fh-vcluster">
 <section class="fh-section-card" data-tone="teal" aria-labelledby="sec-demo-1" data-fh-id="SEC-1.1" data-fh-name="Default">
   <header class="fh-head" data-fh="HGR-2.1" data-fh-size="sm" data-fh-slot="head">
     <div class="fh-head__text"><h2 class="fh-head__title" id="sec-demo-1" data-fh-slot="title"><i class="fh-icon fh-icon--building-2" aria-hidden="true"></i>Identity</h2></div>
@@ -102,7 +102,7 @@
         <div class="site-demo site-anchor" id="a-gauge" data-fh-id="GAU" data-fh-groups="Gauge">
           <div class="site-demo__head"><h3>Gauge</h3><p>A full-circle meter from <code>--fh-value</code> (0–100): the figure in the middle, the caption under it, and an indicator with rounded ends running clockwise from the top. The indicator takes the tone; set it from the value. Sizes with <code>--fh-gauge-size</code>; thickness with <code>--fh-gauge-width</code>.</p></div>
           <div class="site-demo__stage" data-demo>
-<div class="fh-cluster" style="gap: var(--fh-space-9)">
+<div class="fh-hcluster" style="gap: var(--fh-space-9)">
   <div class="fh-gauge" data-tone="lime" style="--fh-value: 82" role="img" aria-label="82% ready" data-fh-id="GAU-1.1" data-fh-name="Gauge"><b>82%</b><small>Ready</small></div>
   <div class="fh-gauge" data-tone="amber" style="--fh-value: 64" role="img" aria-label="64% of the limit used" data-fh="GAU-1"><b>64%</b><small>Of limit</small></div>
   <div class="fh-gauge" data-tone="danger" style="--fh-value: 93; --fh-gauge-size: 6rem; --fh-gauge-width: 0.45rem" role="img" aria-label="93% of storage used" data-fh-id="GAU-1.2" data-fh-name="Small"><b>93%</b><small>Storage</small></div>
@@ -158,7 +158,7 @@
   </div>
 </div>
 </div>
-<div class="fh-stack" data-fh-id="SHL-1.2" data-fh-name="Collapsible sidebar">
+<div class="fh-vcluster" data-fh-id="SHL-1.2" data-fh-name="Collapsible sidebar">
 <div class="fh-app fh-app--rail" data-fh-env="local" data-fh-side="open" style="inline-size: min(56rem, 100%); min-block-size: 22rem">
   <aside class="fh-app__side" id="shl-12-open-side" popover><div class="fh-app__side-inner" style="min-block-size: 22rem">
     <div class="fh-app__side-head">
@@ -258,7 +258,7 @@
         <div class="site-demo site-anchor" id="c-sidebar" data-fh-id="SBR" data-fh-groups="Sidebar|States|Metric">
           <div class="site-demo__head"><h3>Sidebar</h3><p>The app shell sidebar with tile rows, etched panel and frost: three levels, a sliding area window, a drag handle with snap-to-rail, and a rail of cubes. <code>data-fh-side</code> is open or rail. Metrics use <code>fh-sidebar__metric</code> with <code>data-kind</code> count, ratio, dot or percent and <code>data-display</code> bubble, bar or dot.</p></div>
           <div class="site-demo__stage" data-demo>
-<div class="fh-stack fh-stack--lg">
+<div class="fh-vcluster fh-vcluster--lg">
 <nav class="fh-sidebar" aria-label="Helm" data-fh-side="open" data-fh-id="SBR-1.1" data-fh-name="Open" style="container: fh-sidebar-host / inline-size">
   <div class="fh-sidebar__head">
     <a class="fh-app__brand" href="#c-sidebar"><i class="fh-icon fh-icon--panels-top-left" aria-hidden="true"></i><span>Helm</span></a>
@@ -416,7 +416,7 @@
   </div>
 </nav>
 
-<div class="fh-cluster" style="flex-wrap: wrap; gap: var(--fh-gap-sectioned); align-items: flex-start" data-fh-id="SBR-1.4" data-fh-name="Resize">
+<div class="fh-hcluster" style="flex-wrap: wrap; gap: var(--fh-gap-sectioned); align-items: flex-start" data-fh-id="SBR-1.4" data-fh-name="Resize">
 <nav class="fh-sidebar" aria-label="13rem" data-fh-side="open" style="container: fh-sidebar-host / inline-size; --fh-sidebar-width: 13rem">
   <div class="fh-sidebar__head"><span class="fh-sidebar__index">13</span><button class="fh-sidebar__toggle" type="button" aria-expanded="true" aria-label="Collapse sidebar"><i class="fh-icon fh-icon--panel-left" aria-hidden="true"></i></button></div>
   <div class="fh-sidebar__body"><ul class="fh-sidebar__list"><li><a class="fh-sidebar__item" href="#c-sidebar" data-tone="amber"><span class="fh-cube fh-cube--icon" data-fh="CUB"><i class="fh-icon fh-icon--layout-grid" aria-hidden="true"></i></span><span class="fh-sidebar__label">Min width</span></a></li></ul></div>
@@ -434,7 +434,7 @@
 </nav>
 </div>
 
-<div class="fh-cluster" style="flex-wrap: wrap; gap: var(--fh-gap-related); align-items: stretch" data-fh-id="SBR-2.1" data-fh-name="States">
+<div class="fh-hcluster" style="flex-wrap: wrap; gap: var(--fh-gap-related); align-items: stretch" data-fh-id="SBR-2.1" data-fh-name="States">
   <a class="fh-sidebar__item" href="#c-sidebar" data-tone="amber" style="inline-size: 12rem"><span class="fh-cube fh-cube--icon" data-fh="CUB"><i class="fh-icon fh-icon--layout-grid" aria-hidden="true"></i></span><span class="fh-sidebar__label">Default</span></a>
   <a class="fh-sidebar__item" href="#c-sidebar" data-tone="teal" data-contains-active="true" style="inline-size: 12rem"><span class="fh-cube fh-cube--icon" data-fh="CUB"><i class="fh-icon fh-icon--map" aria-hidden="true"></i></span><span class="fh-sidebar__label">Contains active</span></a>
   <a class="fh-sidebar__item" href="#c-sidebar" aria-current="page" data-tone="amber" style="inline-size: 12rem"><span class="fh-cube fh-cube--icon" data-fh="CUB"><i class="fh-icon fh-icon--layout-grid" aria-hidden="true"></i></span><span class="fh-sidebar__label">Active page</span></a>
@@ -443,8 +443,8 @@
   <a class="fh-sidebar__item" href="#c-sidebar" data-tone="lime" style="inline-size: 12rem"><span class="fh-cube fh-cube--icon" data-fh="CUB"><i class="fh-icon fh-icon--target" aria-hidden="true"></i></span><span class="fh-sidebar__label">Ratio</span><span class="fh-sidebar__metric" data-kind="ratio" data-display="bubble" aria-label="3 of 5">3<span class="fh-sidebar__metric-denom">/5</span></span></a>
 </div>
 
-<div class="fh-stack fh-stack--lg" data-fh-id="SBR-3" data-fh-name="Metric">
-<div class="fh-cluster" style="flex-wrap: wrap; gap: var(--fh-gap-sectioned); align-items: flex-start" data-fh-id="SBR-3.1" data-fh-name="Bubble">
+<div class="fh-vcluster fh-vcluster--lg" data-fh-id="SBR-3" data-fh-name="Metric">
+<div class="fh-hcluster" style="flex-wrap: wrap; gap: var(--fh-gap-sectioned); align-items: flex-start" data-fh-id="SBR-3.1" data-fh-name="Bubble">
 <nav class="fh-sidebar" aria-label="Bubble open" data-fh-side="open" style="container: fh-sidebar-host / inline-size">
   <div class="fh-sidebar__head"><span class="fh-sidebar__index">Open</span></div>
   <div class="fh-sidebar__body"><ul class="fh-sidebar__list">
@@ -463,7 +463,7 @@
   <div class="fh-sidebar__resize" role="separator" aria-orientation="vertical" tabindex="0" aria-label="Resize sidebar"></div>
 </nav>
 </div>
-<div class="fh-cluster" style="flex-wrap: wrap; gap: var(--fh-gap-sectioned); align-items: flex-start" data-fh-id="SBR-3.2" data-fh-name="Bar">
+<div class="fh-hcluster" style="flex-wrap: wrap; gap: var(--fh-gap-sectioned); align-items: flex-start" data-fh-id="SBR-3.2" data-fh-name="Bar">
 <nav class="fh-sidebar" aria-label="Bar open" data-fh-side="open" style="container: fh-sidebar-host / inline-size">
   <div class="fh-sidebar__head"><span class="fh-sidebar__index">Open</span></div>
   <div class="fh-sidebar__body"><ul class="fh-sidebar__list">
@@ -490,7 +490,7 @@
         <div class="site-demo site-anchor" id="a-env" data-fh-id="ENV" data-fh-groups="Selector|Pill">
           <div class="site-demo__head"><h3>Environment selector</h3><p>Where the app is running: a mono pill with a live dot (<code>fh-env</code>), or the quieter eyebrow pill (<code>fh-env-pill</code>) that expands the host on hover. The menu reopens the same page in another environment.</p></div>
           <div class="site-demo__stage" data-demo>
-<div class="fh-cluster fh-cluster--between" style="flex-wrap: wrap; gap: var(--fh-gap-sectioned)">
+<div class="fh-hcluster fh-hcluster--between" style="flex-wrap: wrap; gap: var(--fh-gap-sectioned)">
   <button class="fh-env" type="button" data-fh-env="local" data-fh-id="ENV-1.1" data-fh-name="Selector" popovertarget="demo-env-menu">
     <span class="fh-env__name" data-fh-slot="name">Local</span>
     <span class="fh-env__host">helm.rascode.local</span>
@@ -514,7 +514,7 @@
         <div class="site-demo site-anchor" id="a-working" data-fh-id="WRK" data-fh-groups="Working">
           <div class="site-demo__head"><h3>Working indicator</h3><p>An agent is on it: a thinking mark beside who is working and what on. The pill for a top bar; <code>__mark</code> alone for a row or cell.</p></div>
           <div class="site-demo__stage" data-demo>
-<div class="fh-cluster" style="gap: var(--fh-gap-grouped-wide)">
+<div class="fh-hcluster" style="gap: var(--fh-gap-grouped-wide)">
   <a class="fh-working" data-tone="violet" href="#a-working" data-fh-id="WRK-1.1" data-fh-name="Working">
     <i class="fh-icon fh-icon--sparkles fh-working__mark" aria-hidden="true" data-fh-slot="mark"></i>
     <b>Claude</b><span class="fh-working__what" data-fh-slot="title">#64 · Editing Business</span>
@@ -537,7 +537,7 @@
         <div class="site-demo site-anchor" id="a-composer" data-fh-id="CPS" data-fh-groups="Composer">
           <div class="site-demo__head"><h3>Composer</h3><p>A chat-style input for quick capture. Frosted like the chrome; grows with its text. <code>--attach</code> adds a row under the text for filing chips. Pair with the admin dock to keep it in reach.</p></div>
           <div class="site-demo__stage" data-demo>
-<div class="fh-stack fh-stack--lg">
+<div class="fh-vcluster fh-vcluster--lg">
 <form class="fh-app-composer" data-fh-id="CPS-1.1" data-fh-name="Composer" onsubmit="event.preventDefault()">
   <textarea class="fh-textarea" rows="1" placeholder="Add a remark…" aria-label="Remark" data-fh="FLD" data-fh-slot="fields"></textarea>
   <button class="fh-button" type="submit" data-fh="BTN" data-fh-slot="actions">Add</button>

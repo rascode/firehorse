@@ -8,16 +8,61 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { isPublic } from "./release.mjs";
+import { isPublic, showAll } from "./release.mjs";
+import { catalogPath, directoryPath, emitDirectories, loadDirectories } from "./addresses.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const manifest = JSON.parse(readFileSync(join(root, "site/levels.json"), "utf8"));
 const issued = JSON.parse(readFileSync(join(root, "index-ledger.json"), "utf8")).issued;
+const leversSnap = existsSync(join(root, "site/levers.json"))
+  ? JSON.parse(readFileSync(join(root, "site/levers.json"), "utf8"))
+  : { levels: [], levers: [], bindings: [] };
+const rigSnap = existsSync(join(root, "site/rig-rules.json"))
+  ? JSON.parse(readFileSync(join(root, "site/rig-rules.json"), "utf8"))
+  : { facets: [] };
 const args = new Set(process.argv.slice(2));
 // Run directly, it checks and writes; imported (scripts/families.mjs), it only lends the manifest and the page chrome.
 const isMain = import.meta.url === pathToFileURL(process.argv[1] ?? "").href;
 const { levels, home } = manifest;
 const byKey = Object.fromEntries(levels.map((l) => [l.key, l]));
+const directories = emitDirectories(loadDirectories(), levels);
+const levelOrder = Object.fromEntries(
+  (leversSnap.levels?.length ? leversSnap.levels : levels.map((l, i) => ({ key: l.key, sort_order: i + 1 })))
+    .map((l) => [l.key, l.sort_order ?? 0]),
+);
+const leversByKey = Object.fromEntries((leversSnap.levers ?? []).map((x) => [x.key, x]));
+const bindingsByLever = (leversSnap.bindings ?? []).reduce((m, b) => {
+  (m[b.lever_key] ??= []).push(b.component_id);
+  return m;
+}, /** @type {Record<string, string[]>} */ ({}));
+
+/** Levers declared at this level, plus every assignable lever from levels below (cumulative roll-up). Higher wins. */
+function leversRollup(levelKey) {
+  const here = levelOrder[levelKey];
+  if (here == null) return { own: [], inherited: [], all: [] };
+  const all = (leversSnap.levers ?? [])
+    .filter((x) => (levelOrder[x.level_key] ?? 99) <= here)
+    .sort((a, b) => (levelOrder[b.level_key] - levelOrder[a.level_key]) || (a.sort_order - b.sort_order) || a.key.localeCompare(b.key));
+  return {
+    own: all.filter((x) => x.level_key === levelKey),
+    inherited: all.filter((x) => x.level_key !== levelKey),
+    all,
+  };
+}
+
+/** Walk overrides_lever_key down so a structure lever lists every assignable value it cascades into. */
+function overrideChain(leverKey) {
+  const out = [];
+  let cur = leversByKey[leverKey];
+  let guard = 0;
+  while (cur?.overrides_lever_key && guard++ < 8) {
+    const next = leversByKey[cur.overrides_lever_key];
+    if (!next) break;
+    out.push(next);
+    cur = next;
+  }
+  return out;
+}
 
 // ── Check ──────────────────────────────────────────────────────────────────────────────────────────────────────
 const problems = [];
@@ -133,9 +178,11 @@ const header = (l) => `<nav class="hx-meter" aria-label="Firehorse levels">${lev
 const facts = (l) => `<div class="sx-facts" data-fh-size="lg">${l.facts.map(([n, tone, h, p]) =>
   `<div class="sx-fact"><b class="fh-cube lv-num" data-tone="${tone}">${n}</b><div><h2 class="sx-fact__h">${h}</h2><p>${p}</p></div></div>`).join("")}</div>`;
 
-// A family page (scripts/families.mjs, wave 2) is in the build when the family is public; its tile links there.
-export const familyPath = (l, f) => `/${l.key}/${f.slug}/`;
-export const hasFamilyPage = (f) => isPublic(f.id);
+// A family page (scripts/families.mjs, wave 2) is in the build when the family is public (or FH_RELEASE=all).
+// Address plan: one builder for family / group / variant (scripts/addresses.mjs).
+export const familyPath = (l, f) => catalogPath(l.key, f);
+export { catalogPath, directoryPath, directories };
+export const hasFamilyPage = (f) => showAll || isPublic(f.id);
 const tile = (f, l) => `<${hasFamilyPage(f) ? `a href="${familyPath(l, f)}"` : "article"} class="sx-tile${f.status === "live" ? "" : " sx-tile--held"}" data-lv-group="${f.group}" data-lv-name="${esc(`${f.name} ${f.id} ${f.slug}`.toLowerCase())}">
 <div class="sx-stage" data-fh-size="${f.size ?? "md"}"><span class="sx-mono sx-stage__id">${f.id}</span>${hasFamilyPage(f) ? `<span class="sx-go" aria-hidden="true">${icon("arrow-up-right")}</span>` : ""}${f.stage}</div>
 <div class="sx-blk">${cube(f.icon, f.tone)}<div><h3>${f.name}</h3><p>${f.blurb}</p></div></div>
@@ -174,8 +221,94 @@ const band = (l) => `<section class="sx-band"><div><span class="sx-mono">${l.ban
 
 const soon = (l) => `<section class="cs"><div class="cs-card sx-bp"><span class="sx-mono cs-ink">${l.n} · Coming soon</span><h2>${l.name} land after V1.</h2><p>${l.soonText}</p>
 <form class="cs-form" data-fh-size="lg" action="https://rascode.dev" method="get"><div class="fh-field"><label for="lv-notify">Email</label><input class="fh-input" id="lv-notify" name="email" type="email" autocomplete="email" placeholder="you@company.com"></div><button class="fh-button" type="submit">Tell me when</button></form></div>
-<div class="cs-card"><span class="sx-mono">The V1 release</span><h2>Four levels, ready now.</h2><p>V1 ships tokens, parts, components and patterns.</p>
+<div class="cs-card"><span class="sx-mono">The V1 release</span><h2>Four levels, ready now.</h2><p>V1 ships settings, segments, composites and components.</p>
 <div class="cs-lv">${levels.filter((x) => x.v1).map((x) => `<a href="${href(x)}" data-tone="${x.tone}"><b>${x.n}</b>${x.name}<small class="sx-mono">In V1</small></a>`).join("")}</div></div></section>`;
+
+function leverRow(x, { owned, levelTone }) {
+  const chain = overrideChain(x.key);
+  const bound = bindingsByLever[x.key] ?? [];
+  const below = byKey[x.level_key];
+  const type = `<span class="fh-badge fh-badge--label">${esc(x.value_type)}</span>`;
+  const scope = x.scope === "universal" ? `<span class="fh-badge fh-badge--label" data-tone="lime">Universal</span>` : `<span class="fh-badge fh-badge--label">Local</span>`;
+  const owner = owned
+    ? `<span class="fh-badge fh-badge--label" data-tone="${levelTone}">Defined here</span>`
+    : `<span class="fh-badge fh-badge--label" data-tone="${below?.tone ?? "sky"}">From ${esc(below?.name ?? x.level_key)}</span>`;
+  const cascade = chain.length
+    ? `<p class="lv-lever__cascade"><span class="sx-mono">Overrides · cascades</span> ${chain.map((c) => `<code>${esc(c.key)}</code>`).join(` <span aria-hidden="true">→</span> `)}</p>`
+    : "";
+  const binds = bound.length
+    ? `<p class="lv-lever__binds"><span class="sx-mono">Binds</span> ${bound.map((id) => `<span class="fh-badge fh-badge--label">${esc(id)}</span>`).join("")}</p>`
+    : "";
+  return `<article class="lv-lever${owned ? " lv-lever--own" : " lv-lever--inherited"}" data-lever-key="${esc(x.key)}" data-lever-level="${esc(x.level_key)}">
+<div class="lv-lever__head"><code class="lv-lever__key">${esc(x.key)}</code><span class="lv-lever__flags" data-fh-size="sm">${owner}${type}${scope}</span></div>
+<h3 class="lv-lever__label">${esc(x.label)}</h3>
+<p class="lv-lever__desc">${esc(x.description || "")}</p>
+${cascade}${binds}
+</article>`;
+}
+
+/** RIG facets recorded on this level (keys rooted at the level, with dot descendants). */
+function facetsForLevel(levelKey) {
+  return (rigSnap.facets ?? [])
+    .filter((f) => f.recording_level_key === levelKey)
+    .sort((a, b) => (a.sort_order - b.sort_order) || a.key.localeCompare(b.key));
+}
+
+/** Facets table on each Firehorse level landing — same inheritance key model as levers. */
+function facetsSection(l) {
+  const rows = facetsForLevel(l.key);
+  if (!rows.length) {
+    return `<section class="lv-facets sx-bp" aria-labelledby="lv-facets-title" data-lv-facets="${l.key}">
+<div class="lv-facets__head"><span class="sx-mono">RIG facets · ${l.n}</span><h2 class="sx-h3" id="lv-facets-title">${l.name} facets</h2>
+<p class="sx-p">No RIG facets recorded on this level yet. Keys follow Fireharchy inheritance: <code>${esc(l.key)}</code> or <code>${esc(l.key)}.…</code>. Re-export <code>site/rig-rules.json</code> after seeding.</p></div>
+</section>`;
+  }
+  const body = rows.map((f) => {
+    const path = f.key === l.key ? "—" : f.key.slice(l.key.length + 1);
+    return `<tr data-facet-key="${esc(f.key)}">
+<th scope="row"><code>${esc(f.key)}</code></th>
+<td><span class="fh-badge fh-badge--label">${esc(f.namespace)}</span></td>
+<td>${esc(f.label)}</td>
+<td class="lv-facets__path"><code>${esc(path)}</code></td>
+<td>${esc(f.description || "")}</td>
+</tr>`;
+  }).join("");
+  return `<section class="lv-facets sx-bp" aria-labelledby="lv-facets-title" data-lv-facets="${l.key}">
+<div class="lv-facets__head"><span class="sx-mono">RIG facets · ${l.n} · Fireharchy</span><h2 class="sx-h3" id="lv-facets-title">${l.name} facets</h2>
+<p class="sx-p">Facets recorded on this landing. Keys are rooted at <code>${esc(l.key)}</code> with dot descendants (same inheritance model as levers). Units wear these tags; RIG rules match when every required facet is present.</p></div>
+<div class="fh-table-wrap lv-facets__table"><table class="fh-table">
+<thead><tr><th scope="col">Key</th><th scope="col">Namespace</th><th scope="col">Label</th><th scope="col">Descendant</th><th scope="col">Description</th></tr></thead>
+<tbody>${body}</tbody>
+</table></div>
+</section>`;
+}
+
+/** Levers for this Fireharchy landing: own definitions first, then roll-up from below. Higher overrides cascade. */
+function leversSection(l) {
+  const { own, inherited } = leversRollup(l.key);
+  if (!own.length && !inherited.length) {
+    return `<section class="lv-levers sx-bp" aria-labelledby="lv-levers-title" data-lv-levers="${l.key}">
+<div class="lv-levers__head"><span class="sx-mono">Levers · ${l.n}</span><h2 class="sx-h3" id="lv-levers-title">${l.name} levers</h2>
+<p class="sx-p">No levers exported yet for this level. Helm › Firehorse › Levers is the SSOT; re-export <code>site/levers.json</code> after seeding.</p></div>
+</section>`;
+  }
+  const ownBlock = own.length
+    ? `<div class="lv-levers__block"><div class="lv-levers__block-h"><span class="sx-mono">Defined on this landing</span><h3 class="sx-h3">${own.length} ${l.kind?.toLowerCase() ?? l.name.toLowerCase()} lever${own.length === 1 ? "" : "s"}</h3>
+<p class="sx-p">Values set here win over the same assignable levers below and cascade to every binding under this ${esc(l.kind?.toLowerCase() ?? "unit")}.</p></div>
+<div class="lv-levers__grid">${own.map((x) => leverRow(x, { owned: true, levelTone: l.tone })).join("")}</div></div>`
+    : "";
+  const inhBlock = inherited.length
+    ? `<div class="lv-levers__block"><div class="lv-levers__block-h"><span class="sx-mono">Roll-up from below</span><h3 class="sx-h3">${inherited.length} assignable from lower levels</h3>
+<p class="sx-p">Shown so inheritance is visible. A ${esc(l.kind?.toLowerCase() ?? l.name.toLowerCase())} lever that overrides one of these pushes the value down the chain.</p></div>
+<div class="lv-levers__grid">${inherited.map((x) => leverRow(x, { owned: false, levelTone: l.tone })).join("")}</div></div>`
+    : "";
+  return `<section class="lv-levers sx-bp" aria-labelledby="lv-levers-title" data-lv-levers="${l.key}">
+<div class="lv-levers__head"><span class="sx-mono">Levers · ${l.n} · Fireharchy</span><h2 class="sx-h3" id="lv-levers-title">${l.name} levers</h2>
+<p class="sx-p">Levers for this type live on this landing. Higher rungs override lower ones; changing a lever here updates this unit and every assignable value beneath it.</p></div>
+${ownBlock}
+${inhBlock}
+</section>`;
+}
 
 const WORK_CARDS = [
   ["01 · Design", "palette", "fuchsia", "Design systems and sites", "Your brand as tokens, components and pages that stay consistent, whoever builds the next screen.", ["Design systems on Firehorse or from scratch", "Marketing sites and landing pages", "Product UI and dashboards"], "Scoped <b>in one call</b>", "Start design"],
@@ -197,12 +330,14 @@ const footer = () => "";
 function page(l, order) {
   const meta = {
     path: href(l), order, name: l.name, tone: l.tone, title: l.title, description: l.description,
-    headline: l.name, lede: l.lede.replace(/<[^>]+>/g, ""), styles: ["/levels.css"], scripts: ["/levels.js"], icon: "layers",
+    headline: l.name, lede: l.lede.replace(/<[^>]+>/g, ""), styles: ["/levels.css"], scripts: ["/levels.js"], icon: l.icon ?? "layers",
   };
-  const inner = l.v1 ? [hero(l), facts(l), body(l), upNext(l), band(l)] : [hero(l), soon(l)];
+  const inner = l.v1
+    ? [hero(l), facts(l), leversSection(l), facetsSection(l), body(l), upNext(l), band(l)]
+    : [hero(l), leversSection(l), facetsSection(l), soon(l)];
   return `<!--@meta ${JSON.stringify(meta, null, 2)}-->
 <!--@main-->
-<!-- Generated by scripts/levels.mjs from site/levels.json; edit those, not this file. -->
+<!-- Generated by scripts/levels.mjs from site/levels.json + site/levers.json + site/rig-rules.json; edit those, not this file. -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&amp;family=Geist+Mono:wght@400;500;600;700;800&amp;display=swap">
 <div class="sx lv" data-fh-type="geist" data-lv="${l.tone}">
 ${header(l)}

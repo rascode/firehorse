@@ -46,7 +46,16 @@ let timer;
 let queued = null;
 for (const [path, kind] of watched) {
   const isDir = statSync(path).isDirectory();
+  // On macOS, fs.watch on a single file (release.json) also fires for writes to other files in its folder
+  // (the build writes index-ledger.json there), often after the grace window below. That restarted the build
+  // every ~20 s forever. For file watches, rebuild only when the file's own mtime changed.
+  let fileMtime = isDir ? 0 : statSync(path).mtimeMs;
   watch(path, { recursive: isDir }, (_e, file) => {
+    if (!isDir) {
+      const now = existsSync(path) ? statSync(path).mtimeMs : 0;
+      if (now === fileMtime) return;
+      fileMtime = now;
+    }
     const rel = relative(root, isDir ? join(path, file ?? "") : path);
     // The build itself writes into watched folders (agent/*.md, generated pages, themes): ignore what happens
     // while it runs and just after, or every build would start the next one.

@@ -5,10 +5,13 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { root } from "./pages.mjs";
 import { isPublic } from "./release.mjs";
+import { LEVEL } from "./levels-keys.mjs";
 
 const pkg = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
-const level = JSON.parse(readFileSync(join(root, "site/levels.json"), "utf8")).levels.find((l) => l.key === "patterns");
-if (!level) { console.error("✗ patterns-docs: no patterns level in site/levels.json"); process.exit(1); }
+// Fireharchy renamed the levels (tokens → settings, parts → segments, components → composites,
+// patterns → components): the old Patterns level is Components now. Keep the old key as a fallback.
+const level = JSON.parse(readFileSync(join(root, "site/levels.json"), "utf8")).levels.find((l) => l.key === (LEVEL.patterns ?? LEVEL.components));
+if (!level) { console.error("✗ patterns-docs: no components (formerly patterns) level in site/levels.json"); process.exit(1); }
 const components = readFileSync(join(root, "agent/components.md"), "utf8");
 const plain = (s) => s.replace(/<[^>]+>/g, "").replace(/&amp;/g, "&");
 
@@ -21,15 +24,15 @@ const blocks = (id) => {
 const shown = level.families.filter((f) => isPublic(f.id) || isPublic(f.id.split("-")[0]));
 let out = `# Firehorse — patterns
 
-> Patterns by Index ID, v${pkg.version}. Generated from https://firehorse.design/patterns/.
+> Patterns by Index ID, v${pkg.version}. Generated from https://firehorse.design/${level.key}/.
 > A pattern is a ready-made answer to a common need, built only from the levels below it
-> (tokens, parts, components). When a person names a pattern, build it from the markup here
+> (tokens, parts, stacks). When a person names a pattern, build it from the markup here
 > and change only the content. Rules: [system.md](system.md). Every component's markup:
 > [components.md](components.md).
 
 `;
 for (const f of shown) {
-  out += `## ${f.id} · ${f.name}\n\n${plain(f.blurb)}\n\n- **${plain(f.meta)}.**\n- **Address:** /patterns/${f.slug}/\n\n`;
+  out += `## ${f.id} · ${f.name}\n\n${plain(f.blurb)}\n\n- **${plain(f.meta)}.**\n- **Address:** /${level.key}/${f.slug}/\n\n`;
   for (const b of blocks(f.id)) out += `### ${b.id} · ${b.name}\n\n\`\`\`html\n${b.html}\n\`\`\`\n\n`;
 }
 writeFileSync(join(root, "agent/patterns.md"), out.replace(/\n+$/, "\n"));

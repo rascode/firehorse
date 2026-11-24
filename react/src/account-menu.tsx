@@ -176,7 +176,8 @@ export type AccountPanelProps = {
 export function AccountPanel({ name, label, children }: AccountPanelProps) {
   const menu = React.useContext(MenuId);
   return (
-    <div className="fh-account-menu__panel" id={`${menu}-${name}`} data-fh-panel={name} role="group" aria-label={label}>
+    // account-menu.js owns data-state and inert on panels and can set them before React hydrates.
+    <div className="fh-account-menu__panel" id={`${menu}-${name}`} data-fh-panel={name} role="group" aria-label={label} suppressHydrationWarning>
       <button type="button" className="fh-account-row fh-account-row--back" role="menuitem" data-fh-back>
         <i className="fh-icon fh-icon--chevron-left" aria-hidden="true" />
         <span className="fh-account-row__label">{label}</span>

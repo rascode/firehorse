@@ -1,0 +1,545 @@
+{
+  "note": "Exported from firehorse.levers. Edit in Helm; landings roll up and higher overrides cascade.",
+  "exported_at": "2026-11-24T05:41:24.079Z",
+  "levels": [
+    {
+      "key": "settings",
+      "name": "Settings",
+      "sort_order": 1
+    },
+    {
+      "key": "segments",
+      "name": "Segments",
+      "sort_order": 2
+    },
+    {
+      "key": "composites",
+      "name": "Composites",
+      "sort_order": 3
+    },
+    {
+      "key": "components",
+      "name": "Components",
+      "sort_order": 4
+    },
+    {
+      "key": "structures",
+      "name": "Structures",
+      "sort_order": 5
+    },
+    {
+      "key": "templates",
+      "name": "Templates",
+      "sort_order": 6
+    }
+  ],
+  "levers": [
+    {
+      "uuid": "5d9a368a-0a0c-4294-b30d-66fbf8895ef6",
+      "key": "settings.size.step",
+      "level_key": "settings",
+      "family_slug": "size",
+      "lever": "step",
+      "label": "Size step",
+      "description": "Size scale step XS–XL.",
+      "value_type": "enum",
+      "control": "single_select",
+      "options": [
+        {
+          "label": "XS",
+          "value": "xs"
+        },
+        {
+          "label": "S",
+          "value": "sm"
+        },
+        {
+          "label": "M",
+          "value": "md"
+        },
+        {
+          "label": "L",
+          "value": "lg"
+        },
+        {
+          "label": "XL",
+          "value": "xl"
+        }
+      ],
+      "range": null,
+      "default_value": "md",
+      "css_var": null,
+      "token_key": null,
+      "scope": "universal",
+      "status": "live",
+      "sort_order": 10,
+      "overrides_lever_key": null,
+      "semantic_type_key": "choice"
+    },
+    {
+      "uuid": "8dc808ad-d442-452a-9f09-526f7c36b3a2",
+      "key": "settings.radius.md",
+      "level_key": "settings",
+      "family_slug": "radius",
+      "lever": "md",
+      "label": "Radius medium",
+      "description": "Default medium corner radius.",
+      "value_type": "length",
+      "control": "slider",
+      "options": [],
+      "range": {
+        "max": 24,
+        "min": 0,
+        "step": 1,
+        "unit": "px"
+      },
+      "default_value": "7px",
+      "css_var": "--fh-radius-md",
+      "token_key": null,
+      "scope": "universal",
+      "status": "live",
+      "sort_order": 20,
+      "overrides_lever_key": null,
+      "semantic_type_key": "css_length"
+    },
+    {
+      "uuid": "25408011-5876-495f-93e4-aa80be61d53c",
+      "key": "composites.form.border-color",
+      "level_key": "composites",
+      "family_slug": "form",
+      "lever": "border-color",
+      "label": "Form border colour",
+      "description": "Universal form field border colour.",
+      "value_type": "color",
+      "control": "color",
+      "options": [],
+      "range": null,
+      "default_value": null,
+      "css_var": "--fh-color-border",
+      "token_key": null,
+      "scope": "universal",
+      "status": "live",
+      "sort_order": 30,
+      "overrides_lever_key": null,
+      "semantic_type_key": "css_color"
+    },
+    {
+      "uuid": "decc5d87-7927-4f18-8592-0f62baacebc6",
+      "key": "composites.form.border-style",
+      "level_key": "composites",
+      "family_slug": "form",
+      "lever": "border-style",
+      "label": "Form border style",
+      "description": "Universal form field border style.",
+      "value_type": "enum",
+      "control": "single_select",
+      "options": [
+        {
+          "label": "Solid",
+          "value": "solid"
+        },
+        {
+          "label": "Dashed",
+          "value": "dashed"
+        },
+        {
+          "label": "None",
+          "value": "none"
+        }
+      ],
+      "range": null,
+      "default_value": "solid",
+      "css_var": null,
+      "token_key": null,
+      "scope": "universal",
+      "status": "live",
+      "sort_order": 31,
+      "overrides_lever_key": null,
+      "semantic_type_key": "choice"
+    },
+    {
+      "uuid": "222509f4-3d34-4095-aa34-b02a1b79590e",
+      "key": "composites.form.radius",
+      "level_key": "composites",
+      "family_slug": "form",
+      "lever": "radius",
+      "label": "Form radius",
+      "description": "Universal form control corner radius.",
+      "value_type": "length",
+      "control": "slider",
+      "options": [],
+      "range": {
+        "max": 24,
+        "min": 0,
+        "step": 1,
+        "unit": "px"
+      },
+      "default_value": null,
+      "css_var": "--fh-button-radius",
+      "token_key": null,
+      "scope": "universal",
+      "status": "live",
+      "sort_order": 32,
+      "overrides_lever_key": null,
+      "semantic_type_key": "css_length"
+    },
+    {
+      "uuid": "b237cef9-78c7-4947-a83d-60589226acec",
+      "key": "composites.form.background",
+      "level_key": "composites",
+      "family_slug": "form",
+      "lever": "background",
+      "label": "Form background",
+      "description": "Universal form field background.",
+      "value_type": "color",
+      "control": "color",
+      "options": [],
+      "range": null,
+      "default_value": null,
+      "css_var": "--fh-color-surface",
+      "token_key": null,
+      "scope": "universal",
+      "status": "live",
+      "sort_order": 33,
+      "overrides_lever_key": null,
+      "semantic_type_key": "css_color"
+    },
+    {
+      "uuid": "e25541df-1813-49e6-a56e-b3be47b93d33",
+      "key": "segments.avatar.size",
+      "level_key": "segments",
+      "family_slug": "avatar",
+      "lever": "size",
+      "label": "Avatar size",
+      "description": "Avatar size on the size scale.",
+      "value_type": "enum",
+      "control": "single_select",
+      "options": [
+        {
+          "label": "XS",
+          "value": "xs"
+        },
+        {
+          "label": "S",
+          "value": "sm"
+        },
+        {
+          "label": "M",
+          "value": "md"
+        },
+        {
+          "label": "L",
+          "value": "lg"
+        },
+        {
+          "label": "XL",
+          "value": "xl"
+        }
+      ],
+      "range": null,
+      "default_value": "md",
+      "css_var": null,
+      "token_key": null,
+      "scope": "universal",
+      "status": "live",
+      "sort_order": 40,
+      "overrides_lever_key": null,
+      "semantic_type_key": "choice"
+    },
+    {
+      "uuid": "2ffc39d7-3528-4396-becf-7b6a87c0d762",
+      "key": "segments.avatar.kind",
+      "level_key": "segments",
+      "family_slug": "avatar",
+      "lever": "kind",
+      "label": "Avatar kind",
+      "description": "Avatar kind (person, org, agent…).",
+      "value_type": "enum",
+      "control": "single_select",
+      "options": [
+        {
+          "label": "Person",
+          "value": "person"
+        },
+        {
+          "label": "Organisation",
+          "value": "org"
+        },
+        {
+          "label": "Agent",
+          "value": "agent"
+        },
+        {
+          "label": "Record",
+          "value": "record"
+        },
+        {
+          "label": "Image",
+          "value": "image"
+        }
+      ],
+      "range": null,
+      "default_value": "person",
+      "css_var": null,
+      "token_key": null,
+      "scope": "universal",
+      "status": "live",
+      "sort_order": 41,
+      "overrides_lever_key": null,
+      "semantic_type_key": "choice"
+    },
+    {
+      "uuid": "463c928f-ee6d-48ec-bb1a-4b250613b075",
+      "key": "segments.avatar.tone",
+      "level_key": "segments",
+      "family_slug": "avatar",
+      "lever": "tone",
+      "label": "Avatar tone",
+      "description": "Avatar tone token.",
+      "value_type": "enum",
+      "control": "single_select",
+      "options": [
+        {
+          "label": "Sky",
+          "value": "sky"
+        },
+        {
+          "label": "Violet",
+          "value": "violet"
+        },
+        {
+          "label": "Teal",
+          "value": "teal"
+        },
+        {
+          "label": "Amber",
+          "value": "amber"
+        },
+        {
+          "label": "Accent",
+          "value": "accent"
+        }
+      ],
+      "range": null,
+      "default_value": null,
+      "css_var": null,
+      "token_key": null,
+      "scope": "universal",
+      "status": "live",
+      "sort_order": 42,
+      "overrides_lever_key": null,
+      "semantic_type_key": "choice"
+    },
+    {
+      "uuid": "feebce71-11bf-4253-8fc3-6c278209031a",
+      "key": "segments.avatar.line",
+      "level_key": "segments",
+      "family_slug": "avatar",
+      "lever": "line",
+      "label": "Avatar line",
+      "description": "Avatar outline style on the size scale.",
+      "value_type": "enum",
+      "control": "single_select",
+      "options": [
+        {
+          "label": "Etched",
+          "value": "etched"
+        },
+        {
+          "label": "Solid",
+          "value": "solid"
+        },
+        {
+          "label": "Plain",
+          "value": "plain"
+        }
+      ],
+      "range": null,
+      "default_value": "etched",
+      "css_var": null,
+      "token_key": null,
+      "scope": "universal",
+      "status": "live",
+      "sort_order": 43,
+      "overrides_lever_key": null,
+      "semantic_type_key": "choice"
+    },
+    {
+      "uuid": "794fe27e-f72a-411b-afdc-448e229999de",
+      "key": "components.card.background",
+      "level_key": "components",
+      "family_slug": "card",
+      "lever": "background",
+      "label": "Card background",
+      "description": "Component card surface. Overrides composites.form.background when a card wraps form chrome; structures may still override this from above.",
+      "value_type": "color",
+      "control": "color",
+      "options": [],
+      "range": null,
+      "default_value": null,
+      "css_var": null,
+      "token_key": null,
+      "scope": "universal",
+      "status": "live",
+      "sort_order": 45,
+      "overrides_lever_key": "composites.form.background",
+      "semantic_type_key": "css_color"
+    },
+    {
+      "uuid": "b42eda79-544d-448f-8b6a-d19201a58111",
+      "key": "structures.hero.background",
+      "level_key": "structures",
+      "family_slug": "hero",
+      "lever": "background",
+      "label": "Hero background",
+      "description": "Structure hero surface. Overrides composites.form.background and cascades to every form/segment binding under the structure.",
+      "value_type": "color",
+      "control": "color",
+      "options": [],
+      "range": null,
+      "default_value": null,
+      "css_var": null,
+      "token_key": null,
+      "scope": "universal",
+      "status": "live",
+      "sort_order": 50,
+      "overrides_lever_key": "composites.form.background",
+      "semantic_type_key": "css_color"
+    },
+    {
+      "uuid": "c06fab8d-a5d6-4936-9074-214e35142b10",
+      "key": "structures.hero.border-color",
+      "level_key": "structures",
+      "family_slug": "hero",
+      "lever": "border-color",
+      "label": "Hero border colour",
+      "description": "Structure hero border. Overrides composites.form.border-color and cascades beneath the structure.",
+      "value_type": "color",
+      "control": "color",
+      "options": [],
+      "range": null,
+      "default_value": null,
+      "css_var": null,
+      "token_key": null,
+      "scope": "universal",
+      "status": "live",
+      "sort_order": 51,
+      "overrides_lever_key": "composites.form.border-color",
+      "semantic_type_key": "css_color"
+    },
+    {
+      "uuid": "9611ee10-1d52-4614-9acf-95bf371dbd31",
+      "key": "structures.hero.radius",
+      "level_key": "structures",
+      "family_slug": "hero",
+      "lever": "radius",
+      "label": "Hero radius",
+      "description": "Structure hero corner radius. Overrides composites.form.radius and cascades beneath the structure.",
+      "value_type": "length",
+      "control": "slider",
+      "options": [],
+      "range": {
+        "max": 24,
+        "min": 0,
+        "step": 1,
+        "unit": "px"
+      },
+      "default_value": null,
+      "css_var": null,
+      "token_key": null,
+      "scope": "universal",
+      "status": "live",
+      "sort_order": 52,
+      "overrides_lever_key": "composites.form.radius",
+      "semantic_type_key": "css_length"
+    },
+    {
+      "uuid": "b8d88504-919d-450a-b772-0407f9ecd0f1",
+      "key": "templates.page.background",
+      "level_key": "templates",
+      "family_slug": "page",
+      "lever": "background",
+      "label": "Page background",
+      "description": "Template page canvas. Overrides structures.hero.background (and thus everything that structure cascades).",
+      "value_type": "color",
+      "control": "color",
+      "options": [],
+      "range": null,
+      "default_value": null,
+      "css_var": null,
+      "token_key": null,
+      "scope": "universal",
+      "status": "live",
+      "sort_order": 60,
+      "overrides_lever_key": "structures.hero.background",
+      "semantic_type_key": "css_color"
+    }
+  ],
+  "bindings": [
+    {
+      "lever_key": "composites.form.background",
+      "component_id": "FLD",
+      "required": false
+    },
+    {
+      "lever_key": "composites.form.border-color",
+      "component_id": "FLD",
+      "required": false
+    },
+    {
+      "lever_key": "composites.form.border-style",
+      "component_id": "FLD",
+      "required": false
+    },
+    {
+      "lever_key": "composites.form.radius",
+      "component_id": "FLD",
+      "required": false
+    },
+    {
+      "lever_key": "segments.avatar.kind",
+      "component_id": "AVT",
+      "required": false
+    },
+    {
+      "lever_key": "segments.avatar.line",
+      "component_id": "AVT",
+      "required": false
+    },
+    {
+      "lever_key": "segments.avatar.size",
+      "component_id": "AVT",
+      "required": false
+    },
+    {
+      "lever_key": "segments.avatar.tone",
+      "component_id": "AVT",
+      "required": false
+    },
+    {
+      "lever_key": "settings.size.step",
+      "component_id": "AVT",
+      "required": false
+    },
+    {
+      "lever_key": "settings.size.step",
+      "component_id": "BTN",
+      "required": false
+    },
+    {
+      "lever_key": "settings.size.step",
+      "component_id": "CHP",
+      "required": false
+    },
+    {
+      "lever_key": "settings.size.step",
+      "component_id": "FLD",
+      "required": false
+    },
+    {
+      "lever_key": "settings.size.step",
+      "component_id": "SEG",
+      "required": false
+    }
+  ]
+}

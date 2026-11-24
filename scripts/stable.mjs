@@ -133,7 +133,7 @@ ${header}
 const subscribe = (source, placement) => `
 <section class="fh-section fh-section--ruled stable-subscribe" id="subscribe" data-tone="accent" aria-labelledby="subscribe-title">
   <div class="fh-split fh-split--wide-start">
-    <div class="fh-stack fh-stack--lg">
+    <div class="fh-vcluster fh-vcluster--lg">
       <p class="fh-eyebrow-pill" data-tone="accent"><span class="fh-badge fh-badge--dot fh-badge--live"></span><span class="fh-eyebrow-pill__seg">The Stable</span><span class="fh-eyebrow-pill__seg"><strong>By email</strong></span></p>
       <h2 class="fh-h2" id="subscribe-title">New posts, in your inbox</h2>
       <p class="fh-subtitle-1">Highlights when something ships, or every detailed change if you build on Firehorse Pro. No more than you'd want. Unsubscribe from any email.</p>
@@ -230,7 +230,7 @@ ${html}
     </div>
     <footer class="stable-foot">
       <div class="stable-author stable-author--lg"><span class="fh-avatar fh-avatar--circle stable-author__mark" aria-hidden="true">${initials(p.author)}</span><span><small>Written by</small><b>${esc(p.author)}</b><small>${esc(p.role ?? "")} · <time datetime="${p.date}">${fmtDate(p.date)}</time></small></span></div>
-      <div class="fh-cluster"><a class="fh-action" href="/stable/">More from The Stable</a></div>
+      <div class="fh-hcluster"><a class="fh-action" href="/stable/">More from The Stable</a></div>
     </footer>
   </div>
 </article>
@@ -243,7 +243,7 @@ ${html}
 const [lead, ...rest] = posts;
 const index = head({ title: "The Stable · Firehorse blog", description: "News, release notes and deep dives from Firehorse, the design system from Rascode.", path: "/stable/", jsonld: { "@context": "https://schema.org", "@type": "Blog", name: "The Stable", url: `${BASE}/stable/`, publisher: { "@type": "Organization", name: "Rascode" }, blogPost: posts.map((p) => ({ "@type": "BlogPosting", headline: p.title, url: `${BASE}/stable/${p.slug}/`, datePublished: p.date })) } }) + `
 <section class="fh-section stable-hero" data-tone="accent" aria-labelledby="stable-title">
-  <div class="fh-stack fh-stack--lg">
+  <div class="fh-vcluster fh-vcluster--lg">
     <p class="fh-eyebrow-pill" data-tone="accent"><span class="fh-badge fh-badge--dot fh-badge--live"></span><span class="fh-eyebrow-pill__seg">Firehorse</span><span class="fh-eyebrow-pill__seg"><strong>The blog</strong></span></p>
     <h1 class="fh-display-2" id="stable-title">The Stable</h1>
     <p class="fh-subtitle-1">Release notes, new components and the thinking behind them. Stable by name, stable by design.</p>
@@ -252,7 +252,7 @@ const index = head({ title: "The Stable · Firehorse blog", description: "News, 
 ${lead ? `<section class="fh-section fh-section--ruled" aria-labelledby="latest-title">
   <a class="stable-lead fh-frame" href="/stable/${lead.slug}/" data-tone="${(TOPICS[lead.topics?.[0]] ?? {}).tone ?? "accent"}">
     ${lead.cover ? `<figure class="stable-lead__media"><img src="/stable/img/${lead.cover}.webp" alt=""></figure>` : ""}
-    <div class="stable-lead__text fh-stack">
+    <div class="stable-lead__text fh-vcluster">
       <p class="fh-label stable-meta"><span class="fh-badge fh-badge--dot fh-badge--live"></span>Latest · <time datetime="${lead.date}">${fmtDate(lead.date)}</time> · ${lead.minutes} min read</p>
       <h2 class="fh-h2" id="latest-title">${esc(lead.title)}</h2>
       <p class="fh-muted">${esc(lead.description)}</p>

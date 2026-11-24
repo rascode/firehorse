@@ -23,7 +23,7 @@
  *   no ID yet    a Firehorse component class the Index has no ID for: a gap in
  *                Firehorse itself, listed so it can be given one.
  *
- * Layout primitives (fh-stack, fh-grid…), utilities and component parts
+ * Layout primitives (fh-vcluster, fh-grid…), utilities and component parts
  * (fh-card__title) identify themselves by class and need no tag.
  *
  * Every finding becomes an action in the report, sorted by who does it (the app or

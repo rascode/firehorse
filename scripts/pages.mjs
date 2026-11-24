@@ -13,6 +13,7 @@ import { expandGenerated, summaryCells } from "./developer.mjs";
 import { releasePages, dropHeldLinks, chip, elements, cut, previewChip } from "./release.mjs";
 import { withFamilies } from "./families.mjs";
 import { withSpecimens, categoryGrid, redirectsFor, stageMode } from "./specimen.mjs";
+import { levelsList, LEVEL } from "./levels-keys.mjs";
 
 export const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const pagesDir = join(root, "site/pages");
@@ -274,7 +275,7 @@ const exploreTiles = (list) => {
       <header class="site-adapt__head">
         <p class="site-chapter" data-tone="accent"><b>02</b> Explore</p>
         <h2 id="explore-title" class="site-open__display">Every part.<br><em>One click to copy.</em></h2>
-        <p class="site-open__lede">Each category opens on live components. Every one copies its markup, with its Index ID, in a click; or <code>git clone</code> the whole system and make it yours.</p>
+        <p class="site-open__lede">Each category opens on live stacks. Every one copies its markup, with its Index ID, in a click; or <code>git clone</code> the whole system and make it yours.</p>
       </header>
       <ul class="fh-tiles">
 ${tiles}
@@ -286,7 +287,7 @@ ${tiles}
  *  the footer Docs column, ⌘K pages and the home dock's category chips. */
 const MEGA = [
   { title: "System", tone: "teal", paths: ["/foundations/", "/layout/", "/theming/", "/agents/", "/developer/"] },
-  { title: "Levels", tone: "amber", paths: ["/tokens/", "/parts/", "/components/", "/patterns/", "/sections/", "/layouts/"] },
+  { title: "Levels", tone: "amber", paths: levelsList.map((l) => `/${l.key}/`) },
   { title: "Product UI", tone: "orange", paths: ["/forms/", "/data/", "/finance/", "/commerce/", "/audio/"] },
   // Links can point into a page: { path, name } (the target id must exist; site.mjs --check fails on a dead #link).
   { title: "Media", tone: "fuchsia", paths: [{ path: "/media/", name: "Social & print", icon: "image", description: "Posts, stories and print sizes" }, { path: "/media/#slide-layouts", name: "Slides", icon: "panels-top-left", description: "Slide layouts for decks" }] },
@@ -450,7 +451,7 @@ ${JSON.stringify({ "@context": "https://schema.org", "@type": "CollectionPage", 
   return html;
 };
 
-/** Root-absolute local URLs so pages work at any depth (/components/actions/). */
+/** Root-absolute local URLs so pages work at any depth (/stacks/actions/). */
 export const absolutize = (html) =>
   html.replace(/\b(href|src|poster|action)="(?![a-z][\w+.-]*:|\/|#|\{|\?)([^"]*)"/gi, '$1="/$2"');
 

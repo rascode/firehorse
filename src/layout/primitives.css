@@ -6,12 +6,12 @@
  * cluster, auto grid) or respond to their container (split).
  *
  * Each primitive exposes one or two public knobs as custom
- * properties, e.g. <div class="fh-stack" style="--fh-gap: 2rem">.
+ * properties, e.g. <div class="fh-vcluster" style="--fh-gap: 2rem">.
  */
 
 @layer fh.layout {
   /* —— Stack: vertical flow with one gap —— */
-  .fh-stack {
+  .fh-vcluster {
     --_gap: var(--fh-gap, var(--fh-space-6));
 
     /* Gap, not sibling margins: components reset their own margins in a
@@ -31,17 +31,17 @@
     }
   }
 
-  .fh-stack--2xs { --fh-gap: var(--fh-space-3); }
-  .fh-stack--xs { --fh-gap: var(--fh-space-4); }
-  .fh-stack--sm { --fh-gap: var(--fh-space-5); }
-  /* The default gap, named: fh-stack--md reads the same as fh-stack. */
-  .fh-stack--md { --fh-gap: var(--fh-space-6); }
-  .fh-stack--lg { --fh-gap: var(--fh-space-8); }
-  .fh-stack--xl { --fh-gap: var(--fh-space-10); }
-  .fh-stack--2xl { --fh-gap: var(--fh-space-11); }
+  .fh-vcluster--2xs { --fh-gap: var(--fh-space-3); }
+  .fh-vcluster--xs { --fh-gap: var(--fh-space-4); }
+  .fh-vcluster--sm { --fh-gap: var(--fh-space-5); }
+  /* The default gap, named: fh-vcluster--md reads the same as fh-vcluster. */
+  .fh-vcluster--md { --fh-gap: var(--fh-space-6); }
+  .fh-vcluster--lg { --fh-gap: var(--fh-space-8); }
+  .fh-vcluster--xl { --fh-gap: var(--fh-space-10); }
+  .fh-vcluster--2xl { --fh-gap: var(--fh-space-11); }
 
   /* —— Cluster: inline items that wrap —— */
-  .fh-cluster {
+  .fh-hcluster {
     display: flex;
     flex-wrap: wrap;
     align-items: var(--fh-align, center);
@@ -49,11 +49,11 @@
     gap: var(--fh-gap, var(--fh-space-5));
   }
 
-  .fh-cluster--between {
+  .fh-hcluster--between {
     --fh-justify: space-between;
   }
 
-  .fh-cluster--end {
+  .fh-hcluster--end {
     --fh-justify: flex-end;
   }
 

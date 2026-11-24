@@ -72,7 +72,7 @@
     faces.forEach((img, i) => img.setAttribute("src", srcs[i]));
   });
 
-  /* —— Old single-page links: /#c-button now lives on /components/actions/ —— */
+  /* —— Old single-page links: /#c-button now lives on /stacks/actions/ —— */
   const lost = decodeURIComponent(location.hash.slice(1));
   if (lost && !/^work/.test(lost) && !document.getElementById(lost) && !document.querySelector(`[data-fh-id="${CSS.escape(lost)}"]`)) {
     fetch("/anchors.json").then((r) => r.json()).then((map) => {

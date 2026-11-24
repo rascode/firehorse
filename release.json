@@ -313,7 +313,7 @@
     },
     {
       "id": "STK",
-      "name": "Stack",
+      "name": "Vcluster",
       "category": "layout",
       "status": "live",
       "tier": "free",
@@ -325,7 +325,7 @@
     },
     {
       "id": "CLS",
-      "name": "Cluster",
+      "name": "Hcluster",
       "category": "layout",
       "status": "live",
       "tier": "free",
@@ -2557,7 +2557,7 @@
       "status": "live"
     },
     {
-      "path": "/components/",
+      "path": "/stacks/",
       "status": "live"
     },
     {
@@ -2601,7 +2601,7 @@
       "status": "hold"
     },
     {
-      "path": "/components/sections/",
+      "path": "/stacks/sections/",
       "status": "hold"
     },
     {

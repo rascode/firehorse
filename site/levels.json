@@ -1,227 +1,1516 @@
 {
-  "note": "The Firehorse levels: one manifest every level page reads (wave 1: the six landings; waves 2 to 4: family, ID and variant pages). Authored from the canvas 'Firehorse Site V2 Pages'. scripts/levels.mjs checks it against index-ledger.json and writes the pages. Family slugs are plain English words, never an Index code. Later this folds into Helm (firehorse.components gains a level).",
+  "note": "The Firehorse levels (Fireharchy): one manifest every level page reads. Identity fields (key, name, kind, icon, tone, layer, status) mirror firehorse.levels. Levers for each type surface on that level landing; higher levers override below and cascade.",
   "home": "/",
   "levels": [
     {
-      "key": "tokens", "n": "01", "name": "Tokens", "tone": "sky", "up": "parts", "v1": true,
-      "noun": "tokens", "title": "Tokens · Firehorse Design System",
-      "description": "The Firehorse tokens: nine token sets, from space to elevation, that every part reads.",
-      "lede": "The decisions under everything. <b>Nine token sets</b>: colour, space, size, type, radius and elevation, set once and read by every part. Change a token and the whole site follows.",
+      "key": "settings",
+      "n": "01",
+      "name": "Settings",
+      "tone": "sky",
+      "up": "segments",
+      "v1": true,
+      "noun": "settings",
+      "title": "Settings · Firehorse Design System",
+      "description": "Firehorse settings: colour, type, size, space, radius and elevation — values every segment reads.",
+      "lede": "The decisions under everything. <b>Settings</b> set once and read by every segment.",
       "displaySize": 184,
-      "plates": [["ghost", -90], ["ghost", -10], ["ghost", 70], ["ghost", 150], ["ghost", 230], ["swatches", 310, true]],
-      "labs": [60, 140, 220, 300, 380, 460],
-      "facts": [[9, "sky", "Token sets", "Space to elevation"], [5, "violet", "Sizes", "XS, S, M, L, XL"], [9, "rose", "Tones", "Read by every part"], [1, "teal", "Root colour", "The palette walks from it"]],
-      "groups": [["colour", "Colour and type"], ["space", "Space and size"], ["shape", "Shape"]],
+      "plates": [
+        [
+          "ghost",
+          -90
+        ],
+        [
+          "ghost",
+          -10
+        ],
+        [
+          "ghost",
+          70
+        ],
+        [
+          "ghost",
+          150
+        ],
+        [
+          "ghost",
+          230
+        ],
+        [
+          "swatches",
+          310,
+          true
+        ]
+      ],
+      "labs": [
+        60,
+        140,
+        220,
+        300,
+        380,
+        460
+      ],
+      "facts": [
+        [
+          9,
+          "sky",
+          "Setting sets",
+          "Space to elevation"
+        ],
+        [
+          5,
+          "violet",
+          "Sizes",
+          "XS, S, M, L, XL"
+        ],
+        [
+          9,
+          "rose",
+          "Tones",
+          "Read by every segment"
+        ],
+        [
+          1,
+          "teal",
+          "Root colour",
+          "The palette walks from it"
+        ]
+      ],
+      "groups": [
+        [
+          "colour",
+          "Colour and type"
+        ],
+        [
+          "space",
+          "Space and size"
+        ],
+        [
+          "shape",
+          "Shape"
+        ]
+      ],
       "families": [
-        { "id": "SPC", "slug": "spacing", "name": "Space", "group": "space", "icon": "move-horizontal", "tone": "sky", "meta": "9 steps", "status": "live", "blurb": "One spacing step, used for every gap and margin.",
-          "stage": "<span class=\"lv-bar\" style=\"inline-size: 6px\"></span><span class=\"lv-bar\" style=\"inline-size: 12px\"></span><span class=\"lv-bar\" style=\"inline-size: 20px\"></span><span class=\"lv-bar\" style=\"inline-size: 32px\"></span><span class=\"lv-bar\" style=\"inline-size: 52px\"></span>" },
-        { "id": "SZS", "slug": "size-scale", "name": "Size scale", "group": "space", "icon": "ruler", "tone": "violet", "meta": "5 sizes", "status": "live", "blurb": "XS to XL: height, padding, label and hit area move together.",
-          "stage": "<span data-fh-size=\"xs\"><span class=\"fh-button\">XS</span></span><span data-fh-size=\"sm\"><span class=\"fh-button\">SM</span></span><span data-fh-size=\"md\"><span class=\"fh-button\">MD</span></span><span data-fh-size=\"lg\"><span class=\"fh-button\">LG</span></span><span data-fh-size=\"xl\"><span class=\"fh-button\">XL</span></span>" },
-        { "id": "DEN", "slug": "density", "name": "Density and spacers", "group": "space", "icon": "rows-3", "tone": "teal", "meta": "3 densities", "status": "live", "blurb": "Compact, cozy and roomy; one switch for the whole page.",
-          "stage": "<span class=\"lv-den\" style=\"gap: 3px\"><i></i><i></i><i></i></span><span class=\"lv-den\" style=\"gap: 7px\"><i></i><i></i><i></i></span><span class=\"lv-den\" style=\"gap: 12px\"><i></i><i></i><i></i></span>" },
-        { "id": "WTR", "slug": "widths", "name": "Width tiers", "group": "space", "icon": "columns-3", "tone": "amber", "meta": "4 tiers", "status": "live", "blurb": "The widths a slot can be, from rail to full bleed.",
-          "stage": "<span class=\"lv-wtr\"><i style=\"inline-size: 30%\"></i><i style=\"inline-size: 55%\"></i><i style=\"inline-size: 80%\"></i><i style=\"inline-size: 100%\"></i></span>" },
-        { "id": "NEU", "slug": "neutrals", "name": "Neutral ramp", "group": "colour", "icon": "contrast", "tone": "neutral", "meta": "12 steps", "status": "live", "blurb": "Twelve greys that every surface, line and text reads.",
-          "stage": "<span class=\"lv-ramp\"><i style=\"--_p: 4%\"></i><i style=\"--_p: 10%\"></i><i style=\"--_p: 18%\"></i><i style=\"--_p: 28%\"></i><i style=\"--_p: 40%\"></i><i style=\"--_p: 52%\"></i><i style=\"--_p: 64%\"></i><i style=\"--_p: 76%\"></i><i style=\"--_p: 88%\"></i><i style=\"--_p: 100%\"></i></span>" },
-        { "id": "TON", "slug": "tones", "name": "Tones", "group": "colour", "icon": "palette", "tone": "rose", "meta": "9 tones", "status": "live", "blurb": "Nine named colours; any part can wear any tone.",
-          "stage": "<span class=\"lv-sw\" data-tone=\"sky\"></span><span class=\"lv-sw\" data-tone=\"violet\"></span><span class=\"lv-sw\" data-tone=\"teal\"></span><span class=\"lv-sw\" data-tone=\"lime\"></span><span class=\"lv-sw\" data-tone=\"fuchsia\"></span><span class=\"lv-sw\" data-tone=\"amber\"></span><span class=\"lv-sw\" data-tone=\"rose\"></span>" },
-        { "id": "TYP", "slug": "type", "name": "Type", "group": "colour", "icon": "type", "tone": "sky", "meta": "2 families", "status": "live", "blurb": "Geist and Geist Mono on one scale, set by container.",
-          "stage": "<span class=\"lv-aa\">Aa</span><span class=\"lv-mono\" style=\"font-size: 13px\">Aa 123</span>" },
-        { "id": "RAD", "slug": "radius", "name": "Radius", "group": "shape", "icon": "square", "tone": "violet", "meta": "6 steps", "status": "live", "blurb": "From square to pill; themes decide how round.",
-          "stage": "<span class=\"lv-rad\" style=\"border-radius: 0\"></span><span class=\"lv-rad\" style=\"border-radius: 4px\"></span><span class=\"lv-rad\" style=\"border-radius: 10px\"></span><span class=\"lv-rad\" style=\"border-radius: 20px\"></span>" },
-        { "id": "ELV", "slug": "elevation", "name": "Elevation", "group": "shape", "icon": "layers", "tone": "teal", "meta": "4 levels", "status": "live", "blurb": "Flat by default; three lifts for things that float.",
-          "stage": "<span class=\"lv-elv\"></span><span class=\"lv-elv\" style=\"--_s: 0 2px 6px color-mix(in oklab,#000 28%,transparent)\"></span><span class=\"lv-elv\" style=\"--_s: 0 6px 18px color-mix(in oklab,#000 44%,transparent)\"></span><span class=\"lv-elv\" style=\"--_s: 0 12px 36px color-mix(in oklab,#000 68%,transparent)\"></span>" }
+        {
+          "id": "SPC",
+          "slug": "spacing",
+          "name": "Space",
+          "group": "space",
+          "icon": "move-horizontal",
+          "tone": "sky",
+          "meta": "9 steps",
+          "status": "live",
+          "blurb": "One spacing step, used for every gap and margin.",
+          "stage": "<span class=\"lv-bar\" style=\"inline-size: 6px\"></span><span class=\"lv-bar\" style=\"inline-size: 12px\"></span><span class=\"lv-bar\" style=\"inline-size: 20px\"></span><span class=\"lv-bar\" style=\"inline-size: 32px\"></span><span class=\"lv-bar\" style=\"inline-size: 52px\"></span>",
+          "oldSlug": "spacing",
+          "directory": "space"
+        },
+        {
+          "id": "SZS",
+          "slug": "size-scale",
+          "name": "Size scale",
+          "group": "space",
+          "icon": "ruler",
+          "tone": "violet",
+          "meta": "5 sizes",
+          "status": "live",
+          "blurb": "XS to XL: height, padding, label and hit area move together.",
+          "stage": "<span data-fh-size=\"xs\"><span class=\"fh-button\">XS</span></span><span data-fh-size=\"sm\"><span class=\"fh-button\">SM</span></span><span data-fh-size=\"md\"><span class=\"fh-button\">MD</span></span><span data-fh-size=\"lg\"><span class=\"fh-button\">LG</span></span><span data-fh-size=\"xl\"><span class=\"fh-button\">XL</span></span>",
+          "oldSlug": "size-scale",
+          "directory": "space"
+        },
+        {
+          "id": "DEN",
+          "slug": "density",
+          "name": "Density and spacers",
+          "group": "space",
+          "icon": "rows-3",
+          "tone": "teal",
+          "meta": "3 densities",
+          "status": "live",
+          "blurb": "Compact, cozy and roomy; one switch for the whole page.",
+          "stage": "<span class=\"lv-den\" style=\"gap: 3px\"><i></i><i></i><i></i></span><span class=\"lv-den\" style=\"gap: 7px\"><i></i><i></i><i></i></span><span class=\"lv-den\" style=\"gap: 12px\"><i></i><i></i><i></i></span>",
+          "oldSlug": "density",
+          "directory": "space"
+        },
+        {
+          "id": "WTR",
+          "slug": "width-tiers",
+          "name": "Width tiers",
+          "group": "space",
+          "icon": "columns-3",
+          "tone": "amber",
+          "meta": "4 tiers",
+          "status": "live",
+          "blurb": "The widths a slot can be, from rail to full bleed.",
+          "stage": "<span class=\"lv-wtr\"><i style=\"inline-size: 30%\"></i><i style=\"inline-size: 55%\"></i><i style=\"inline-size: 80%\"></i><i style=\"inline-size: 100%\"></i></span>",
+          "oldSlug": "widths",
+          "directory": "space"
+        },
+        {
+          "id": "NEU",
+          "slug": "neutral",
+          "name": "Neutral ramp",
+          "group": "colour",
+          "icon": "contrast",
+          "tone": "neutral",
+          "meta": "12 steps",
+          "status": "live",
+          "blurb": "Twelve greys that every surface, line and text reads.",
+          "stage": "<span class=\"lv-ramp\"><i style=\"--_p: 4%\"></i><i style=\"--_p: 10%\"></i><i style=\"--_p: 18%\"></i><i style=\"--_p: 28%\"></i><i style=\"--_p: 40%\"></i><i style=\"--_p: 52%\"></i><i style=\"--_p: 64%\"></i><i style=\"--_p: 76%\"></i><i style=\"--_p: 88%\"></i><i style=\"--_p: 100%\"></i></span>",
+          "oldSlug": "neutrals",
+          "directory": "color"
+        },
+        {
+          "id": "TON",
+          "slug": "tones",
+          "name": "Tones",
+          "group": "colour",
+          "icon": "palette",
+          "tone": "rose",
+          "meta": "9 tones",
+          "status": "live",
+          "blurb": "Nine named colours; any segment can wear any tone.",
+          "stage": "<span class=\"lv-sw\" data-tone=\"sky\"></span><span class=\"lv-sw\" data-tone=\"violet\"></span><span class=\"lv-sw\" data-tone=\"teal\"></span><span class=\"lv-sw\" data-tone=\"lime\"></span><span class=\"lv-sw\" data-tone=\"fuchsia\"></span><span class=\"lv-sw\" data-tone=\"amber\"></span><span class=\"lv-sw\" data-tone=\"rose\"></span>",
+          "oldSlug": "tones",
+          "directory": "color"
+        },
+        {
+          "id": "TYP",
+          "slug": "type",
+          "name": "Type",
+          "group": "colour",
+          "icon": "type",
+          "tone": "sky",
+          "meta": "2 families",
+          "status": "live",
+          "blurb": "Geist and Geist Mono on one scale, set by container.",
+          "stage": "<span class=\"lv-aa\">Aa</span><span class=\"lv-mono\" style=\"font-size: 13px\">Aa 123</span>",
+          "oldSlug": "type",
+          "directory": "type"
+        },
+        {
+          "id": "RAD",
+          "slug": "radius",
+          "name": "Radius",
+          "group": "shape",
+          "icon": "square",
+          "tone": "violet",
+          "meta": "6 steps",
+          "status": "live",
+          "blurb": "From square to pill; themes decide how round.",
+          "stage": "<span class=\"lv-rad\" style=\"border-radius: 0\"></span><span class=\"lv-rad\" style=\"border-radius: 4px\"></span><span class=\"lv-rad\" style=\"border-radius: 10px\"></span><span class=\"lv-rad\" style=\"border-radius: 20px\"></span>",
+          "oldSlug": "radius",
+          "directory": "radius"
+        },
+        {
+          "id": "ELV",
+          "slug": "elevation",
+          "name": "Elevation",
+          "group": "shape",
+          "icon": "layers",
+          "tone": "teal",
+          "meta": "4 levels",
+          "status": "live",
+          "blurb": "Flat by default; three lifts for things that float.",
+          "stage": "<span class=\"lv-elv\"></span><span class=\"lv-elv\" style=\"--_s: 0 2px 6px color-mix(in oklab,#000 28%,transparent)\"></span><span class=\"lv-elv\" style=\"--_s: 0 6px 18px color-mix(in oklab,#000 44%,transparent)\"></span><span class=\"lv-elv\" style=\"--_s: 0 12px 36px color-mix(in oklab,#000 68%,transparent)\"></span>",
+          "oldSlug": "elevation",
+          "directory": "elevation"
+        }
       ],
       "upNext": {
-        "text": "Tokens put to work. A button reads the space, size, radius and tone tokens; change a token and every part that reads it follows.",
-        "button": "See the parts",
+        "text": "Settings put to work. A button reads the space, size, radius and tone settings; change a setting and every segment that reads it follows.",
+        "button": "See the segments",
         "cards": [
-          { "id": "BTN-1.1", "name": "Button", "icon": "mouse-pointer-click", "tone": "teal", "blurb": "Solid, Soft, Etched and Ghost.", "madeOf": ["Space", "Radius", "Tone"], "stage": "<span class=\"fh-button\">Discuss a project</span>" },
-          { "id": "BDG", "name": "Badge", "icon": "tag", "tone": "violet", "blurb": "Label, count, dot and key.", "madeOf": ["Type", "Tone"], "stage": "<span class=\"fh-badge fh-badge--label\" data-tone=\"violet\">Pro</span><span class=\"fh-badge fh-badge--label\" data-tone=\"lime\">Live</span>" }
+          {
+            "id": "BTN-1.1",
+            "name": "Button",
+            "icon": "mouse-pointer-click",
+            "tone": "teal",
+            "blurb": "Solid, Soft, Etched and Ghost.",
+            "madeOf": [
+              "Space",
+              "Radius",
+              "Tone"
+            ],
+            "stage": "<span class=\"fh-button\">Discuss a project</span>"
+          },
+          {
+            "id": "BDG",
+            "name": "Badge",
+            "icon": "tag",
+            "tone": "violet",
+            "blurb": "Label, count, dot and key.",
+            "madeOf": [
+              "Type",
+              "Tone"
+            ],
+            "stage": "<span class=\"fh-badge fh-badge--label\" data-tone=\"violet\">Pro</span><span class=\"fh-badge fh-badge--label\" data-tone=\"lime\">Live</span>"
+          }
         ],
-        "all": ["Every part, A to Z", "Seventeen parts, each on one rail of the size scale."]
+        "all": [
+          "Every segment, A to Z",
+          "Seventeen segments, each on one rail of the size scale."
+        ]
       },
       "band": {
-        "eyebrow": "Change a token, everything follows", "title": "One value. Every part that reads it.",
-        "text": "Tokens are the only place a raw value lives. Parts read them by name, so a theme is just a different set of token values.",
+        "eyebrow": "Change a setting, everything follows",
+        "title": "One value. Every segment that reads it.",
+        "text": "Settings are the only place a raw value lives. Segments read them by name, so a theme is just a different set of setting values.",
         "chains": [
-          [["--fh-tone-violet", "Token · TON", "palette", "rose"], ["Badge", "Part · BDG", "tag", "violet"], ["Meta line", "Component · MLN", "rows-3", "teal"]],
-          [["--fh-size-md", "Token · SZS", "ruler", "sky"], ["Button", "Part · BTN", "mouse-pointer-click", "teal"], ["Menus as rows", "Pattern · DRP", "list", "amber"]]
+          [
+            [
+              "--fh-tone-violet",
+              "Setting · TON",
+              "palette",
+              "rose"
+            ],
+            [
+              "Badge",
+              "Segment · BDG",
+              "tag",
+              "violet"
+            ],
+            [
+              "Meta line",
+              "Composite · MLN",
+              "rows-3",
+              "teal"
+            ]
+          ],
+          [
+            [
+              "--fh-size-md",
+              "Setting · SZS",
+              "ruler",
+              "sky"
+            ],
+            [
+              "Button",
+              "Segment · BTN",
+              "mouse-pointer-click",
+              "teal"
+            ],
+            [
+              "Menus as rows",
+              "Component · DRP",
+              "list",
+              "amber"
+            ]
+          ]
         ]
+      },
+      "kind": "Setting",
+      "icon": "layers",
+      "layer": "setting",
+      "status": "live",
+      "available_at": null,
+      "counts": {
+        "families_total": 13,
+        "families_live": 8,
+        "prospects": 5,
+        "candidates": 0,
+        "items_total": 72,
+        "items_live": 47
       }
     },
     {
-      "key": "parts", "n": "02", "name": "Parts", "tone": "violet", "up": "components", "v1": true,
-      "noun": "parts", "title": "Parts · Firehorse Design System",
-      "description": "The Firehorse parts: seventeen atoms, each on one rail of the size scale, XS to XL.",
-      "lede": "The atoms of Firehorse. <b>Seventeen parts</b>, each on one rail of the size scale, XS to XL. Change a part once and every component built from it follows.",
-      "displaySize": 184, "work": "full", "previewSize": true,
-      "plates": [["ghost", -90], ["halves", -10], ["rows", 70], ["split", 150], ["parts", 250, true], ["swatches", 350]],
-      "labs": [60, 140, 220, 300, 400, 500],
-      "facts": [[17, "violet", "Parts", "A to Z, Avatar to Upload"], [15, "lime", "Live", "Chip on hold, Choice to do"], [5, "sky", "Sizes", "XS, S, M, L, XL by data-fh-size"], [2, "teal", "Schemes", "Light and dark, both vibrant"]],
-      "groups": [["control", "Control rail"], ["inline", "Inline rail"], ["other", "Other rails"]],
+      "key": "segments",
+      "n": "02",
+      "name": "Segments",
+      "tone": "violet",
+      "up": "composites",
+      "v1": true,
+      "noun": "segments",
+      "title": "Segments · Firehorse Design System",
+      "description": "Firehorse segments: core pieces, each on the size scale, XS to XL.",
+      "lede": "The core pieces of Firehorse. <b>Segments</b> on the size scale.",
+      "displaySize": 184,
+      "work": "full",
+      "previewSize": true,
+      "plates": [
+        [
+          "ghost",
+          -90
+        ],
+        [
+          "halves",
+          -10
+        ],
+        [
+          "rows",
+          70
+        ],
+        [
+          "split",
+          150
+        ],
+        [
+          "segments",
+          250,
+          true
+        ],
+        [
+          "swatches",
+          350
+        ]
+      ],
+      "labs": [
+        60,
+        140,
+        220,
+        300,
+        400,
+        500
+      ],
+      "facts": [
+        [
+          17,
+          "violet",
+          "Segments",
+          "A to Z, Avatar to Upload"
+        ],
+        [
+          15,
+          "lime",
+          "Live",
+          "Chip on hold, Choice to do"
+        ],
+        [
+          5,
+          "sky",
+          "Sizes",
+          "XS, S, M, L, XL by data-fh-size"
+        ],
+        [
+          2,
+          "teal",
+          "Schemes",
+          "Light and dark, both vibrant"
+        ]
+      ],
+      "groups": [
+        [
+          "control",
+          "Control rail"
+        ],
+        [
+          "inline",
+          "Inline rail"
+        ],
+        [
+          "other",
+          "Other rails"
+        ]
+      ],
       "families": [
-        { "id": "AVT", "slug": "avatars", "name": "Avatar", "group": "other", "icon": "user", "tone": "sky", "meta": "Avatar rail", "status": "live", "size": "lg", "blurb": "A face or initials on a plate; corner, initials and dot grow with it.",
-          "stage": "<span class=\"fh-avatar fh-avatar--circle\" data-face><img src=\"/img/avatars/cole.webp\" alt=\"Cole\"></span><span class=\"fh-avatar\" data-face><img src=\"/img/avatars/ava.webp\" alt=\"Ava\"></span><span class=\"fh-avatar fh-avatar--circle\" data-face><img src=\"/img/avatars/isla.webp\" alt=\"Isla\"></span>" },
-        { "id": "BDG", "slug": "badges", "name": "Badge", "group": "other", "icon": "tag", "tone": "violet", "meta": "Badge rail", "status": "live", "size": "lg", "blurb": "Label, count, dot and key: one part, four variants, smaller than a chip.",
-          "stage": "<span class=\"fh-badge fh-badge--label\">Required</span><span class=\"fh-badge fh-badge--label\" data-tone=\"lime\">Live</span><span class=\"fh-badge fh-badge--label\" data-tone=\"violet\">Pro</span>" },
-        { "id": "BTN", "slug": "buttons", "name": "Button", "group": "control", "icon": "mouse-pointer-click", "tone": "teal", "meta": "Control rail · 27 variants", "status": "live", "blurb": "Solid, Soft, Etched, Ghost; rect, pill and icon; the menu glyph.",
-          "stage": "<span class=\"fh-button\">Discuss a project</span>" },
-        { "id": "CHP", "slug": "chips", "name": "Chip", "group": "inline", "icon": "tag", "tone": "fuchsia", "meta": "Inline rail", "status": "hold", "blurb": "Chips, chip rules, the eyebrow pill and the block chip.",
-          "stage": "<div class=\"fh-chips fh-chips--wrap\"><span class=\"fh-chip\" data-tone=\"sky\" aria-current=\"true\">Agents</span><span class=\"fh-chip\" data-tone=\"teal\">Data</span><span class=\"fh-chip\" data-tone=\"fuchsia\">AI</span></div>" },
-        { "id": "CHO", "slug": "choices", "name": "Choice", "group": "control", "icon": "list-checks", "tone": "lime", "meta": "Control rail", "status": "todo", "blurb": "Checkbox, radio and switch, built on Chip.",
-          "stage": "<div class=\"fh-choice-row\" role=\"group\" aria-label=\"Days\"><span class=\"fh-choice\" data-tone=\"lime\" aria-pressed=\"true\">Mon</span><span class=\"fh-choice\" data-tone=\"lime\" aria-pressed=\"true\">Wed</span><span class=\"fh-choice\" data-tone=\"lime\" aria-pressed=\"false\">Fri</span></div>" },
-        { "id": "CUB", "slug": "cubes", "name": "Cube", "group": "inline", "icon": "square", "tone": "amber", "meta": "Inline rail", "status": "live", "size": "lg", "blurb": "The value cube and the icon block, Solid, Soft and Outline.",
-          "stage": "<b class=\"fh-cube lv-num\">14</b><b class=\"fh-cube lv-num\" data-tone=\"fuchsia\">98</b><span class=\"fh-cube fh-cube--icon\" data-tone=\"amber\"><i class=\"fh-icon fh-icon--calendar\" aria-hidden=\"true\"></i></span>" },
-        { "id": "FLD", "slug": "fields", "name": "Field", "group": "control", "icon": "pencil", "tone": "sky", "meta": "Control rail", "status": "live", "blurb": "Input, textarea, select and input group, with the field etch.",
-          "stage": "<div class=\"fh-field lv-fill\"><label for=\"lv-fld\">Work email</label><input class=\"fh-input\" id=\"lv-fld\" type=\"email\" placeholder=\"you@company.com\"></div>" },
-        { "id": "HDL", "slug": "handles", "name": "Handle", "group": "other", "icon": "grip-vertical", "tone": "violet", "meta": "Icon rail", "status": "live", "size": "xl", "blurb": "The grip and the hairline resize bar, faint until hover.",
-          "stage": "<span class=\"fh-handle fh-handle--grip\" aria-hidden=\"true\"><i class=\"fh-icon fh-icon--grip-vertical\"></i></span><span data-fh-size=\"md\"><span class=\"fh-handle fh-handle--grip\" aria-hidden=\"true\"><i class=\"fh-icon fh-icon--grip-vertical\"></i></span></span>" },
-        { "id": "IND", "slug": "indicators", "name": "Indicator", "group": "other", "icon": "loader-circle", "tone": "teal", "meta": "Icon and avatar rails", "status": "live", "blurb": "Spinner, skeleton, progress, meter and ring, neutral by default.",
-          "stage": "<span class=\"fh-spinner\" role=\"status\" aria-label=\"Loading\"></span><progress class=\"fh-progress\" value=\"58\" max=\"100\" style=\"inline-size: 40%\">58%</progress><meter class=\"fh-meter\" min=\"0\" max=\"100\" low=\"70\" high=\"90\" optimum=\"10\" value=\"40\" style=\"inline-size: 30%\"></meter>" },
-        { "id": "ACT", "slug": "links", "name": "Link", "group": "other", "icon": "link", "tone": "lime", "meta": "Inline text rail", "status": "live", "size": "lg", "blurb": "The action link, text link and scroll cue; hover never the accent.",
-          "stage": "<span class=\"fh-action\">View all</span>" },
-        { "id": "MED", "slug": "media", "name": "Media", "group": "inline", "icon": "image", "tone": "amber", "meta": "Inline rail", "status": "live", "size": "lg", "blurb": "The thumbnail: image, portrait, tile, row with +N, gallery.",
-          "stage": "<span class=\"fh-thumb\"><svg viewBox=\"0 0 48 48\" width=\"100%\" height=\"100%\" aria-hidden=\"true\"><rect width=\"48\" height=\"48\" fill=\"var(--fh-tone-amber)\"/><rect x=\"15\" y=\"14\" width=\"18\" height=\"24\" rx=\"4\" fill=\"var(--fh-color-canvas)\" opacity=\".85\"/></svg></span><span class=\"fh-thumb fh-thumb--portrait\"><svg viewBox=\"0 0 48 64\" width=\"100%\" height=\"100%\" preserveAspectRatio=\"none\" aria-hidden=\"true\"><rect width=\"48\" height=\"64\" fill=\"var(--fh-tone-teal)\"/><circle cx=\"24\" cy=\"26\" r=\"10\" fill=\"var(--fh-color-canvas)\" opacity=\".85\"/></svg></span>" },
-        { "id": "NOD", "slug": "nodes", "name": "Node", "group": "inline", "icon": "circle-dot", "tone": "rose", "meta": "Inline rail", "status": "live", "size": "xl", "blurb": "The timeline dot, ring, live and icon that timelines draw.",
-          "stage": "<span class=\"fh-node\" aria-hidden=\"true\"></span><span class=\"fh-node\" data-tone=\"lime\" aria-hidden=\"true\"></span><span class=\"fh-node\" data-tone=\"sky\" aria-hidden=\"true\"></span>" },
-        { "id": "RAL", "slug": "rails", "name": "Rail", "group": "other", "icon": "git-branch", "tone": "sky", "meta": "Gap rail", "status": "live", "size": "lg", "blurb": "The line that joins nodes: etched, solid, dashed, done, remaining.",
-          "stage": "<span class=\"fh-stack lv-railstack\"><span class=\"fh-node\" aria-hidden=\"true\"></span><span class=\"fh-rail\" aria-hidden=\"true\"></span><span class=\"fh-node\" data-tone=\"lime\" aria-hidden=\"true\"></span></span>" },
-        { "id": "SEG", "slug": "segment-switches", "name": "Segment switch", "group": "control", "icon": "columns-3", "tone": "violet", "meta": "Control rail", "status": "live", "blurb": "One stylesheet, the height of a field; never stacks on its own.",
-          "stage": "<span class=\"fh-segment\" aria-hidden=\"true\"><a aria-current=\"true\">All <b>9</b></a><a data-tone=\"amber\">Business <b>5</b></a><a data-tone=\"sky\">Personal <b>4</b></a></span>" },
-        { "id": "STM", "slug": "stamps", "name": "Stamp", "group": "inline", "icon": "clock", "tone": "teal", "meta": "Inline rail", "status": "live", "size": "lg", "blurb": "A time or date in mono: absolute, relative, range, caps, toned.",
-          "stage": "<time class=\"fh-stamp\" datetime=\"2026-11-19T20:41\">8:41 PM</time><time class=\"fh-stamp\" datetime=\"2026-11-19T18:41\">2h ago</time>" },
-        { "id": "STS", "slug": "stats", "name": "Stat", "group": "other", "icon": "trending-up", "tone": "lime", "meta": "Title rail", "status": "live", "size": "lg", "blurb": "A figure, its label and its change, for tiles and strips.",
-          "stage": "<div class=\"fh-stat\"><span class=\"fh-stat__label\">Revenue</span><span class=\"fh-stat__figure\">$12.4k</span></div>" },
-        { "id": "UPD", "slug": "uploads", "name": "Upload", "group": "control", "icon": "upload", "tone": "fuchsia", "meta": "Control rail", "status": "live", "blurb": "The dropzone: compact on the control rail, full for big drops.",
-          "stage": "<span class=\"fh-dropzone fh-dropzone--compact lv-fill\"><span class=\"fh-dropzone__title\">Drop art</span><span class=\"fh-dropzone__hint\">PNG or JPG</span></span>" }
+        {
+          "id": "AVT",
+          "slug": "avatar",
+          "name": "Avatar",
+          "group": "other",
+          "icon": "user",
+          "tone": "sky",
+          "meta": "Avatar rail",
+          "status": "live",
+          "size": "lg",
+          "blurb": "A face or initials on a plate; corner, initials and dot grow with it.",
+          "stage": "<span class=\"fh-avatar fh-avatar--circle\" data-face><img src=\"/img/avatars/cole.webp\" alt=\"Cole\"></span><span class=\"fh-avatar\" data-face><img src=\"/img/avatars/ava.webp\" alt=\"Ava\"></span><span class=\"fh-avatar fh-avatar--circle\" data-face><img src=\"/img/avatars/isla.webp\" alt=\"Isla\"></span>",
+          "oldSlug": "avatars",
+          "directory": "user"
+        },
+        {
+          "id": "BDG",
+          "slug": "badge",
+          "name": "Badge",
+          "group": "other",
+          "icon": "tag",
+          "tone": "violet",
+          "meta": "Badge rail",
+          "status": "live",
+          "size": "lg",
+          "blurb": "Label, count, dot and key: one segment, four variants, smaller than a chip.",
+          "stage": "<span class=\"fh-badge fh-badge--label\">Required</span><span class=\"fh-badge fh-badge--label\" data-tone=\"lime\">Live</span><span class=\"fh-badge fh-badge--label\" data-tone=\"violet\">Pro</span>",
+          "oldSlug": "badges",
+          "directory": "action"
+        },
+        {
+          "id": "BTN",
+          "slug": "button",
+          "name": "Button",
+          "group": "control",
+          "icon": "mouse-pointer-click",
+          "tone": "teal",
+          "meta": "Control rail · 27 variants",
+          "status": "live",
+          "blurb": "Solid, Soft, Etched, Ghost; rect, pill and icon; the menu glyph.",
+          "stage": "<span class=\"fh-button\">Discuss a project</span>",
+          "oldSlug": "buttons",
+          "directory": "action"
+        },
+        {
+          "id": "CHP",
+          "slug": "chip",
+          "name": "Chip",
+          "group": "inline",
+          "icon": "tag",
+          "tone": "fuchsia",
+          "meta": "Inline rail",
+          "status": "hold",
+          "blurb": "Chips, chip rules, the eyebrow pill and the block chip.",
+          "stage": "<div class=\"fh-chips fh-chips--wrap\"><span class=\"fh-chip\" data-tone=\"sky\" aria-current=\"true\">Agents</span><span class=\"fh-chip\" data-tone=\"teal\">Data</span><span class=\"fh-chip\" data-tone=\"fuchsia\">AI</span></div>",
+          "oldSlug": "chips",
+          "directory": "action"
+        },
+        {
+          "id": "CHO",
+          "slug": "choices",
+          "name": "Choice",
+          "group": "control",
+          "icon": "list-checks",
+          "tone": "lime",
+          "meta": "Control rail",
+          "status": "todo",
+          "blurb": "Checkbox, radio and switch, built on Chip.",
+          "stage": "<div class=\"fh-choice-row\" role=\"group\" aria-label=\"Days\"><span class=\"fh-choice\" data-tone=\"lime\" aria-pressed=\"true\">Mon</span><span class=\"fh-choice\" data-tone=\"lime\" aria-pressed=\"true\">Wed</span><span class=\"fh-choice\" data-tone=\"lime\" aria-pressed=\"false\">Fri</span></div>",
+          "oldSlug": "choices",
+          "directory": "choice"
+        },
+        {
+          "id": "CUB",
+          "slug": "cube",
+          "name": "Cube",
+          "group": "inline",
+          "icon": "square",
+          "tone": "amber",
+          "meta": "Inline rail",
+          "status": "live",
+          "size": "lg",
+          "blurb": "The value cube and the icon block, Solid, Soft and Outline.",
+          "stage": "<b class=\"fh-cube lv-num\">14</b><b class=\"fh-cube lv-num\" data-tone=\"fuchsia\">98</b><span class=\"fh-cube fh-cube--icon\" data-tone=\"amber\"><i class=\"fh-icon fh-icon--calendar\" aria-hidden=\"true\"></i></span>",
+          "oldSlug": "cubes",
+          "directory": "value"
+        },
+        {
+          "id": "FLD",
+          "slug": "fields",
+          "name": "Field",
+          "group": "control",
+          "icon": "pencil",
+          "tone": "sky",
+          "meta": "Control rail",
+          "status": "live",
+          "blurb": "Input, textarea, select and input group, with the field etch.",
+          "stage": "<div class=\"fh-field lv-fill\"><label for=\"lv-fld\">Work email</label><input class=\"fh-input\" id=\"lv-fld\" type=\"email\" placeholder=\"you@company.com\"></div>",
+          "oldSlug": "fields",
+          "directory": "field"
+        },
+        {
+          "id": "HDL",
+          "slug": "handle",
+          "name": "Handle",
+          "group": "other",
+          "icon": "grip-vertical",
+          "tone": "violet",
+          "meta": "Icon rail",
+          "status": "live",
+          "size": "xl",
+          "blurb": "The grip and the hairline resize bar, faint until hover.",
+          "stage": "<span class=\"fh-handle fh-handle--grip\" aria-hidden=\"true\"><i class=\"fh-icon fh-icon--grip-vertical\"></i></span><span data-fh-size=\"md\"><span class=\"fh-handle fh-handle--grip\" aria-hidden=\"true\"><i class=\"fh-icon fh-icon--grip-vertical\"></i></span></span>",
+          "oldSlug": "handles",
+          "directory": "action"
+        },
+        {
+          "id": "IND",
+          "slug": "indicator",
+          "name": "Indicator",
+          "group": "other",
+          "icon": "loader-circle",
+          "tone": "teal",
+          "meta": "Icon and avatar rails",
+          "status": "live",
+          "blurb": "Spinner, skeleton, progress, meter and ring, neutral by default.",
+          "stage": "<span class=\"fh-spinner\" role=\"status\" aria-label=\"Loading\"></span><progress class=\"fh-progress\" value=\"58\" max=\"100\" style=\"inline-size: 40%\">58%</progress><meter class=\"fh-meter\" min=\"0\" max=\"100\" low=\"70\" high=\"90\" optimum=\"10\" value=\"40\" style=\"inline-size: 30%\"></meter>",
+          "oldSlug": "indicators",
+          "directory": "feedback"
+        },
+        {
+          "id": "ACT",
+          "slug": "link",
+          "name": "Link",
+          "group": "other",
+          "icon": "link",
+          "tone": "lime",
+          "meta": "Inline text rail",
+          "status": "live",
+          "size": "lg",
+          "blurb": "The action link, text link and scroll cue; hover never the accent.",
+          "stage": "<span class=\"fh-action\">View all</span>",
+          "oldSlug": "links",
+          "directory": "action"
+        },
+        {
+          "id": "MED",
+          "slug": "media-segment",
+          "name": "Media",
+          "group": "inline",
+          "icon": "image",
+          "tone": "amber",
+          "meta": "Inline rail",
+          "status": "live",
+          "size": "lg",
+          "blurb": "The thumbnail: image, portrait, tile, row with +N, gallery.",
+          "stage": "<span class=\"fh-thumb\"><svg viewBox=\"0 0 48 48\" width=\"100%\" height=\"100%\" aria-hidden=\"true\"><rect width=\"48\" height=\"48\" fill=\"var(--fh-tone-amber)\"/><rect x=\"15\" y=\"14\" width=\"18\" height=\"24\" rx=\"4\" fill=\"var(--fh-color-canvas)\" opacity=\".85\"/></svg></span><span class=\"fh-thumb fh-thumb--portrait\"><svg viewBox=\"0 0 48 64\" width=\"100%\" height=\"100%\" preserveAspectRatio=\"none\" aria-hidden=\"true\"><rect width=\"48\" height=\"64\" fill=\"var(--fh-tone-teal)\"/><circle cx=\"24\" cy=\"26\" r=\"10\" fill=\"var(--fh-color-canvas)\" opacity=\".85\"/></svg></span>",
+          "oldSlug": "media",
+          "directory": "media"
+        },
+        {
+          "id": "NOD",
+          "slug": "node",
+          "name": "Node",
+          "group": "inline",
+          "icon": "circle-dot",
+          "tone": "rose",
+          "meta": "Inline rail",
+          "status": "live",
+          "size": "xl",
+          "blurb": "The timeline dot, ring, live and icon that timelines draw.",
+          "stage": "<span class=\"fh-node\" aria-hidden=\"true\"></span><span class=\"fh-node\" data-tone=\"lime\" aria-hidden=\"true\"></span><span class=\"fh-node\" data-tone=\"sky\" aria-hidden=\"true\"></span>",
+          "oldSlug": "nodes",
+          "directory": "frame"
+        },
+        {
+          "id": "RAL",
+          "slug": "rail",
+          "name": "Rail",
+          "group": "other",
+          "icon": "git-branch",
+          "tone": "sky",
+          "meta": "Gap rail",
+          "status": "live",
+          "size": "lg",
+          "blurb": "The line that joins nodes: etched, solid, dashed, done, remaining.",
+          "stage": "<span class=\"fh-vcluster lv-railcomposite\"><span class=\"fh-node\" aria-hidden=\"true\"></span><span class=\"fh-rail\" aria-hidden=\"true\"></span><span class=\"fh-node\" data-tone=\"lime\" aria-hidden=\"true\"></span></span>",
+          "oldSlug": "rails",
+          "directory": "frame"
+        },
+        {
+          "id": "SEG",
+          "slug": "segment-switch",
+          "name": "Segment switch",
+          "group": "control",
+          "icon": "columns-3",
+          "tone": "violet",
+          "meta": "Control rail",
+          "status": "live",
+          "blurb": "One stylesheet, the height of a field; never composites on its own.",
+          "stage": "<span class=\"fh-segment\" aria-hidden=\"true\"><a aria-current=\"true\">All <b>9</b></a><a data-tone=\"amber\">Business <b>5</b></a><a data-tone=\"sky\">Personal <b>4</b></a></span>",
+          "oldSlug": "segment-switches",
+          "directory": "choice"
+        },
+        {
+          "id": "STM",
+          "slug": "stamp",
+          "name": "Stamp",
+          "group": "inline",
+          "icon": "clock",
+          "tone": "teal",
+          "meta": "Inline rail",
+          "status": "live",
+          "size": "lg",
+          "blurb": "A time or date in mono: absolute, relative, range, caps, toned.",
+          "stage": "<time class=\"fh-stamp\" datetime=\"2026-11-19T20:41\">8:41 PM</time><time class=\"fh-stamp\" datetime=\"2026-11-19T18:41\">2h ago</time>",
+          "oldSlug": "stamps",
+          "directory": "time"
+        },
+        {
+          "id": "STS",
+          "slug": "stat",
+          "name": "Stat",
+          "group": "other",
+          "icon": "trending-up",
+          "tone": "lime",
+          "meta": "Title rail",
+          "status": "live",
+          "size": "lg",
+          "blurb": "A figure, its label and its change, for tiles and strips.",
+          "stage": "<div class=\"fh-stat\"><span class=\"fh-stat__label\">Revenue</span><span class=\"fh-stat__figure\">$12.4k</span></div>",
+          "oldSlug": "stats",
+          "directory": "value"
+        },
+        {
+          "id": "UPD",
+          "slug": "upload",
+          "name": "Upload",
+          "group": "control",
+          "icon": "upload",
+          "tone": "fuchsia",
+          "meta": "Control rail",
+          "status": "live",
+          "blurb": "The dropzone: compact on the control rail, full for big drops.",
+          "stage": "<span class=\"fh-dropzone fh-dropzone--compact lv-fill\"><span class=\"fh-dropzone__title\">Drop art</span><span class=\"fh-dropzone__hint\">PNG or JPG</span></span>",
+          "oldSlug": "uploads",
+          "directory": "media"
+        }
       ],
       "upNext": {
-        "text": "Parts put together. A labelled field is a Field with a label; an action rail is a row of Buttons. Every component names the parts it is made of, so you can trace any piece back down.",
+        "text": "Segments put together. A labelled field is a Field with a label; an action rail is a row of Buttons. Every composite names the segments it is made of, so you can trace any piece back down.",
+        "button": "See the composites",
+        "cards": [
+          {
+            "id": "ACR-1.2",
+            "name": "Action rail",
+            "icon": "rows-3",
+            "tone": "teal",
+            "blurb": "A row of actions: fill, inline or floating.",
+            "madeOf": [
+              "Button"
+            ],
+            "stage": "<div class=\"fh-action-rail\"><span class=\"fh-button fh-button--ghost\"><i class=\"fh-icon fh-icon--filter\" aria-hidden=\"true\"></i>Filter</span><span class=\"fh-button fh-button--ghost\"><i class=\"fh-icon fh-icon--arrow-up-down\" aria-hidden=\"true\"></i>Sort</span></div>"
+          },
+          {
+            "id": "FLD-1",
+            "name": "Labelled field",
+            "icon": "square-pen",
+            "tone": "sky",
+            "blurb": "A field with its label above, or beside it.",
+            "madeOf": [
+              "Field"
+            ],
+            "stage": "<div class=\"fh-field lv-fill\"><label for=\"lv-up-fld\">Work email</label><input class=\"fh-input\" id=\"lv-up-fld\" type=\"email\" placeholder=\"you@company.com\"></div>"
+          }
+        ],
+        "all": [
+          "Every composite, A to Z",
+          "Each one opens with its own exploded view: the segments it is made of, layer by layer."
+        ]
+      },
+      "band": {
+        "eyebrow": "Write once, cascade everywhere",
+        "title": "One segment. Every place it shows up.",
+        "text": "A segment is never copied. Composites, components and structures draw it, so a change to the segment reaches all of them. Each segment page shows where it is used.",
+        "chains": [
+          [
+            [
+              "Button",
+              "Segment · BTN",
+              "mouse-pointer-click",
+              "teal"
+            ],
+            [
+              "Action rail",
+              "Composite · ACR",
+              "rows-3",
+              "teal"
+            ],
+            [
+              "Menus as rows",
+              "Component · DRP",
+              "list",
+              "teal"
+            ]
+          ],
+          [
+            [
+              "Field",
+              "Segment · FLD",
+              "pencil",
+              "sky"
+            ],
+            [
+              "Labelled field",
+              "Composite · FLD-1",
+              "square-pen",
+              "sky"
+            ],
+            [
+              "Dictation",
+              "Composite · FLD-2",
+              "mic",
+              "sky"
+            ]
+          ],
+          [
+            [
+              "Cube",
+              "Segment · CUB",
+              "square",
+              "amber"
+            ],
+            [
+              "Cube cards",
+              "Composite · CUB-2",
+              "template-grid",
+              "amber"
+            ],
+            [
+              "Facts list",
+              "Component · CUB-3",
+              "list-checks",
+              "amber"
+            ]
+          ]
+        ]
+      },
+      "kind": "Segment",
+      "icon": "box",
+      "layer": "segment",
+      "status": "live",
+      "available_at": null,
+      "counts": {
+        "families_total": 30,
+        "families_live": 20,
+        "prospects": 10,
+        "candidates": 0,
+        "items_total": 251,
+        "items_live": 172
+      }
+    },
+    {
+      "key": "composites",
+      "n": "03",
+      "name": "Composites",
+      "tone": "teal",
+      "up": "components",
+      "v1": true,
+      "noun": "composites",
+      "title": "Composites · Firehorse Design System",
+      "description": "Firehorse composites: groups of segments, each naming the segments it uses.",
+      "lede": "Segments put together. <b>Composites</b> made only from segments.",
+      "displaySize": 106,
+      "plates": [
+        [
+          "ghost",
+          -90
+        ],
+        [
+          "ghost",
+          -10
+        ],
+        [
+          "ghost",
+          70
+        ],
+        [
+          "form",
+          150,
+          true
+        ],
+        [
+          "ghost",
+          230
+        ],
+        [
+          "ghost",
+          310
+        ]
+      ],
+      "labs": [
+        60,
+        140,
+        220,
+        300,
+        380,
+        460
+      ],
+      "facts": [
+        [
+          18,
+          "teal",
+          "Composites",
+          "Heading group to Table"
+        ],
+        [
+          17,
+          "violet",
+          "Segments used",
+          "Every one traceable"
+        ],
+        [
+          5,
+          "sky",
+          "Sizes",
+          "Inherited from their segments"
+        ],
+        [
+          0,
+          "lime",
+          "JavaScript",
+          "Markup and CSS only"
+        ]
+      ],
+      "groups": [
+        [
+          "fields",
+          "Fields"
+        ],
+        [
+          "content",
+          "Content"
+        ],
+        [
+          "data",
+          "Data"
+        ]
+      ],
+      "families": [
+        {
+          "id": "HGR",
+          "slug": "heading-group",
+          "name": "Heading group",
+          "group": "content",
+          "icon": "heading",
+          "tone": "sky",
+          "meta": "Title rail",
+          "status": "live",
+          "blurb": "An eyebrow, a title and a line of support, sized together.",
+          "stage": "<span class=\"lv-hgr\"><span class=\"lv-mono\" style=\"color: var(--fh-tone-sky)\">Eyebrow</span><b>A clear title</b><span>One line that supports it.</span></span>",
+          "oldSlug": "heading-groups",
+          "directory": "text"
+        },
+        {
+          "id": "FLD-1",
+          "slug": "labelled-field",
+          "name": "Labelled field",
+          "group": "fields",
+          "icon": "square-pen",
+          "tone": "sky",
+          "meta": "Control rail",
+          "status": "live",
+          "blurb": "A field with its label above or beside it.",
+          "stage": "<div class=\"fh-field lv-fill\"><label for=\"lv-c1\">Work email</label><input class=\"fh-input\" id=\"lv-c1\" placeholder=\"you@company.com\"></div>",
+          "oldSlug": "labelled-fields",
+          "under": "field",
+          "directory": "field"
+        },
+        {
+          "id": "FLD-2",
+          "slug": "dictation",
+          "name": "Dictation",
+          "group": "fields",
+          "icon": "mic",
+          "tone": "violet",
+          "meta": "Control rail",
+          "status": "live",
+          "blurb": "A field with a mic button that types what you say.",
+          "stage": "<span class=\"lv-row lv-fill\"><div class=\"fh-field lv-fill\"><label for=\"lv-c2\">Notes</label><input class=\"fh-input\" id=\"lv-c2\" placeholder=\"Speak or type\"></div><span class=\"fh-button fh-button--etched fh-button--icon lv-end\"><i class=\"fh-icon fh-icon--mic\" aria-hidden=\"true\"></i></span></span>",
+          "oldSlug": "dictation",
+          "under": "field",
+          "directory": "field"
+        },
+        {
+          "id": "FLD-3",
+          "slug": "quiet",
+          "name": "Quiet",
+          "group": "fields",
+          "icon": "minus",
+          "tone": "zinc",
+          "meta": "Control rail",
+          "status": "live",
+          "blurb": "Input, textarea and select with the quiet etch — light borders, no fill.",
+          "stage": "<input class=\"fh-input fh-input--quiet lv-fill\" aria-label=\"Email\" placeholder=\"you@company.com\">",
+          "oldSlug": "quiet",
+          "under": "field",
+          "directory": "field"
+        },
+        {
+          "id": "FLD-4",
+          "slug": "password-reveal",
+          "name": "Password reveal",
+          "group": "fields",
+          "icon": "eye",
+          "tone": "violet",
+          "meta": "Control rail",
+          "status": "live",
+          "blurb": "A show and hide toggle inside a password field.",
+          "stage": "<div class=\"fh-input-group lv-fill\"><input class=\"fh-input\" type=\"password\" aria-label=\"Password\" autocomplete=\"off\" value=\"correct horse\"><button class=\"fh-input-reveal\" type=\"button\" aria-label=\"Show password\" aria-pressed=\"false\"></button></div>",
+          "oldSlug": "password-reveal",
+          "under": "field",
+          "directory": "field"
+        },
+        {
+          "id": "FLD-5",
+          "slug": "money-input",
+          "name": "Money input",
+          "group": "fields",
+          "icon": "circle-dollar-sign",
+          "tone": "lime",
+          "meta": "Control rail",
+          "status": "hold",
+          "blurb": "A currency field with the amount and its symbol together.",
+          "stage": "<div class=\"fh-input-group lv-fill\"><span aria-hidden=\"true\">$</span><input class=\"fh-input\" type=\"text\" inputmode=\"decimal\" aria-label=\"Amount\" placeholder=\"0.00\"></div>",
+          "oldSlug": "money-input",
+          "under": "field",
+          "directory": "field"
+        },
+        {
+          "id": "FLD-6",
+          "slug": "controls",
+          "name": "Controls",
+          "group": "fields",
+          "icon": "text-cursor-input",
+          "tone": "sky",
+          "meta": "Control rail",
+          "status": "live",
+          "blurb": "The bare controls: text, textarea, select, range and input group.",
+          "stage": "<input class=\"fh-input lv-fill\" aria-label=\"Email\" placeholder=\"you@company.com\">",
+          "oldSlug": "controls",
+          "under": "field",
+          "directory": "field"
+        },
+        {
+          "id": "FLD-7",
+          "slug": "range-field",
+          "name": "Range field",
+          "group": "fields",
+          "icon": "sliders-horizontal",
+          "tone": "teal",
+          "meta": "Control rail",
+          "status": "live",
+          "blurb": "A labelled slider with its value beside it.",
+          "stage": "<input type=\"range\" value=\"60\" aria-label=\"Example range\" class=\"lv-range\">",
+          "oldSlug": "range-fields",
+          "under": "field",
+          "directory": "field"
+        },
+        {
+          "id": "FLD-8",
+          "slug": "progress-field",
+          "name": "Progress field",
+          "group": "fields",
+          "icon": "loader-circle",
+          "tone": "lime",
+          "meta": "Control rail",
+          "status": "live",
+          "blurb": "A label, a bar and a percentage that update together.",
+          "stage": "<span class=\"lv-col lv-fill\"><span class=\"lv-mono\">Uploading · 58%</span><progress class=\"fh-progress lv-fill\" value=\"58\" max=\"100\">58%</progress></span>",
+          "oldSlug": "progress-fields",
+          "under": "field",
+          "directory": "field"
+        },
+        {
+          "id": "CUB-2",
+          "slug": "cube-cards",
+          "name": "Cube cards",
+          "group": "content",
+          "icon": "template-grid",
+          "tone": "amber",
+          "meta": "Inline rail",
+          "status": "live",
+          "blurb": "A cube, a figure and a label in a card.",
+          "stage": "<span class=\"lv-fig\"><b class=\"fh-cube lv-num\" data-tone=\"amber\">14</b><span><b>Composites</b><span class=\"lv-mono\">Live</span></span></span>",
+          "oldSlug": "cube-cards",
+          "under": "cube",
+          "directory": "value"
+        },
+        {
+          "id": "ACR",
+          "slug": "action-rail",
+          "name": "Action rail",
+          "group": "data",
+          "icon": "rows-3",
+          "tone": "teal",
+          "meta": "Control rail",
+          "status": "live",
+          "blurb": "A row of actions: fill, inline or floating.",
+          "stage": "<div class=\"fh-action-rail\"><span class=\"fh-button fh-button--ghost\"><i class=\"fh-icon fh-icon--filter\" aria-hidden=\"true\"></i>Filter</span><span class=\"fh-button fh-button--ghost\"><i class=\"fh-icon fh-icon--arrow-up-down\" aria-hidden=\"true\"></i>Sort</span></div>",
+          "oldSlug": "action-rails",
+          "directory": "action"
+        },
+        {
+          "id": "TML-3",
+          "slug": "entry",
+          "name": "Entry",
+          "group": "content",
+          "icon": "git-commit-horizontal",
+          "tone": "sky",
+          "meta": "Inline rail",
+          "status": "live",
+          "blurb": "A node, a stamp and a line of text on a timeline.",
+          "stage": "<span class=\"lv-row\"><span class=\"fh-node\" data-tone=\"sky\" aria-hidden=\"true\"></span><time class=\"fh-stamp\" datetime=\"2026-11-19T20:41\">8:41 PM</time><span class=\"lv-strong\">Theme published</span></span>",
+          "oldSlug": "entries",
+          "directory": "time"
+        },
+        {
+          "id": "HGR-2",
+          "slug": "head",
+          "name": "Head",
+          "group": "content",
+          "icon": "panel-top",
+          "tone": "violet",
+          "meta": "Title rail",
+          "status": "live",
+          "blurb": "The top of a card or panel: title, meta and an action.",
+          "stage": "<span class=\"lv-row lv-fill lv-between\"><b class=\"lv-strong\">Leads</b><span class=\"fh-badge fh-badge--label\" data-tone=\"violet\">42</span></span>",
+          "oldSlug": "heads",
+          "under": "heading-group",
+          "directory": "text"
+        },
+        {
+          "id": "MLN",
+          "slug": "meta-line",
+          "name": "Meta line",
+          "group": "content",
+          "icon": "minus",
+          "tone": "teal",
+          "meta": "Inline text rail",
+          "status": "live",
+          "blurb": "Small facts in a row, divided by dots.",
+          "stage": "<span class=\"lv-mono\" style=\"font-size: 12px\">Nov 4 · 10 min · <span style=\"color: var(--fh-tone-teal)\">Release</span></span>",
+          "oldSlug": "meta-lines",
+          "directory": "text"
+        },
+        {
+          "id": "EMP-2",
+          "slug": "notice",
+          "name": "Notice",
+          "group": "content",
+          "icon": "info",
+          "tone": "amber",
+          "meta": "Control rail",
+          "status": "live",
+          "blurb": "A short message with an icon and an action.",
+          "stage": "<span class=\"lv-notice\"><i class=\"fh-icon fh-icon--info\" aria-hidden=\"true\"></i><span class=\"lv-strong\">Nothing here yet.</span></span>",
+          "oldSlug": "notices",
+          "directory": "overlay"
+        },
+        {
+          "id": "OPT",
+          "slug": "option",
+          "name": "Option",
+          "group": "data",
+          "icon": "list-checks",
+          "tone": "rose",
+          "meta": "Control rail",
+          "status": "live",
+          "blurb": "One choice in a list or menu, with its check and hint.",
+          "stage": "<span class=\"lv-col lv-menu\"><span class=\"lv-opt lv-opt--on\">Weekly<i class=\"fh-icon fh-icon--check\" aria-hidden=\"true\"></i></span><span class=\"lv-opt\">Monthly</span></span>",
+          "oldSlug": "options",
+          "directory": "choice"
+        },
+        {
+          "id": "LST-1",
+          "slug": "row",
+          "name": "Row",
+          "group": "data",
+          "icon": "list",
+          "tone": "lime",
+          "meta": "Control rail",
+          "status": "live",
+          "blurb": "A list row: lead, title, meta and trailing action.",
+          "stage": "<span class=\"lv-row lv-fill lv-listrow\"><span class=\"fh-node\" data-tone=\"lime\" aria-hidden=\"true\"></span><b class=\"lv-strong\">Akhal-Teke</b><span class=\"lv-mono lv-push\">Theme</span></span>",
+          "oldSlug": "rows",
+          "directory": "data"
+        },
+        {
+          "id": "TBL-6",
+          "slug": "table-component",
+          "name": "Table components",
+          "group": "data",
+          "icon": "table",
+          "tone": "sky",
+          "meta": "Control rail",
+          "status": "live",
+          "blurb": "Header cells, rows and cells the datatable is built from.",
+          "stage": "<span class=\"lv-tbl\"><b>Name</b><b>Stage</b><b>Value</b><span>Acme</span><span>Won</span><span>$12k</span></span>",
+          "oldSlug": "table-components",
+          "directory": "data"
+        }
+      ],
+      "upNext": {
+        "text": "Composites put to work on a real need. A menu is a list of option rows; a facts list is a run of cube cards.",
         "button": "See the components",
         "cards": [
-          { "id": "ACR-1.2", "name": "Action rail", "icon": "rows-3", "tone": "teal", "blurb": "A row of actions: fill, inline or floating.", "madeOf": ["Button"], "stage": "<div class=\"fh-action-rail\"><span class=\"fh-button fh-button--ghost\"><i class=\"fh-icon fh-icon--filter\" aria-hidden=\"true\"></i>Filter</span><span class=\"fh-button fh-button--ghost\"><i class=\"fh-icon fh-icon--arrow-up-down\" aria-hidden=\"true\"></i>Sort</span></div>" },
-          { "id": "FLD-1", "name": "Labelled field", "icon": "square-pen", "tone": "sky", "blurb": "A field with its label above, or beside it.", "madeOf": ["Field"], "stage": "<div class=\"fh-field lv-fill\"><label for=\"lv-up-fld\">Work email</label><input class=\"fh-input\" id=\"lv-up-fld\" type=\"email\" placeholder=\"you@company.com\"></div>" }
+          {
+            "id": "DRP",
+            "name": "Menus as rows",
+            "icon": "list",
+            "tone": "amber",
+            "blurb": "Any menu, built from option rows.",
+            "madeOf": [
+              "Option",
+              "Row"
+            ],
+            "stage": "<span class=\"lv-col lv-menu\"><span class=\"lv-opt lv-opt--on\">Edit</span><span class=\"lv-opt\">Duplicate</span></span>"
+          },
+          {
+            "id": "CUB-3",
+            "name": "Facts list",
+            "icon": "list-checks",
+            "tone": "amber",
+            "blurb": "Figures with labels, in a row or a grid.",
+            "madeOf": [
+              "Cube cards"
+            ],
+            "stage": "<span class=\"lv-row\"><b class=\"fh-cube lv-num\" data-tone=\"amber\">2</b><b class=\"fh-cube lv-num\" data-tone=\"teal\">14</b></span>"
+          }
         ],
-        "all": ["Every component, A to Z", "Each one opens with its own exploded view: the parts it is made of, layer by layer."]
+        "all": [
+          "Every component, A to Z",
+          "Two components in V1, each with its exploded view."
+        ]
       },
       "band": {
-        "eyebrow": "Write once, cascade everywhere", "title": "One part. Every place it shows up.",
-        "text": "A part is never copied. Components, patterns and sections draw it, so a change to the part reaches all of them. Each part page shows where it is used.",
+        "eyebrow": "Made of segments, used by components",
+        "title": "One composite. Traced both ways.",
+        "text": "Every composite names the segments it is made of and the components that use it, so you can follow any change up or down the ladder.",
         "chains": [
-          [["Button", "Part · BTN", "mouse-pointer-click", "teal"], ["Action rail", "Component · ACR", "rows-3", "teal"], ["Menus as rows", "Pattern · DRP", "list", "teal"]],
-          [["Field", "Part · FLD", "pencil", "sky"], ["Labelled field", "Component · FLD-1", "square-pen", "sky"], ["Dictation", "Component · FLD-2", "mic", "sky"]],
-          [["Cube", "Part · CUB", "square", "amber"], ["Cube cards", "Component · CUB-2", "layout-grid", "amber"], ["Facts list", "Pattern · CUB-3", "list-checks", "amber"]]
+          [
+            [
+              "Field",
+              "Segment · FLD",
+              "pencil",
+              "violet"
+            ],
+            [
+              "Labelled field",
+              "Composite · FLD-1",
+              "square-pen",
+              "teal"
+            ],
+            [
+              "Menus as rows",
+              "Component · DRP",
+              "list",
+              "amber"
+            ]
+          ],
+          [
+            [
+              "Cube",
+              "Segment · CUB",
+              "square",
+              "amber"
+            ],
+            [
+              "Cube cards",
+              "Composite · CUB-2",
+              "template-grid",
+              "teal"
+            ],
+            [
+              "Facts list",
+              "Component · CUB-3",
+              "list-checks",
+              "amber"
+            ]
+          ]
         ]
+      },
+      "kind": "Composite",
+      "icon": "panels-top-left",
+      "layer": "composite",
+      "status": "live",
+      "available_at": null,
+      "counts": {
+        "families_total": 65,
+        "families_live": 23,
+        "prospects": 42,
+        "candidates": 0,
+        "items_total": 353,
+        "items_live": 141
       }
     },
     {
-      "key": "components", "n": "03", "name": "Components", "tone": "teal", "up": "patterns", "v1": true,
-      "noun": "components", "title": "Components · Firehorse Design System",
-      "description": "The Firehorse components: fourteen, each made only from parts and each naming the parts it uses.",
-      "lede": "Parts put together. <b>Fourteen components</b>, each made only from parts and each naming the parts it uses, so any piece traces back down to its tokens.",
-      "displaySize": 106,
-      "plates": [["ghost", -90], ["ghost", -10], ["ghost", 70], ["form", 150, true], ["ghost", 230], ["ghost", 310]],
-      "labs": [60, 140, 220, 300, 380, 460],
-      "facts": [[14, "teal", "Components", "Heading group to Table"], [17, "violet", "Parts used", "Every one traceable"], [5, "sky", "Sizes", "Inherited from their parts"], [0, "lime", "JavaScript", "Markup and CSS only"]],
-      "groups": [["fields", "Fields"], ["content", "Content"], ["data", "Data"]],
-      "families": [
-        { "id": "HGR", "slug": "heading-groups", "name": "Heading group", "group": "content", "icon": "heading", "tone": "sky", "meta": "Title rail", "status": "live", "blurb": "An eyebrow, a title and a line of support, sized together.",
-          "stage": "<span class=\"lv-hgr\"><span class=\"lv-mono\" style=\"color: var(--fh-tone-sky)\">Eyebrow</span><b>A clear title</b><span>One line that supports it.</span></span>" },
-        { "id": "FLD-1", "slug": "labelled-fields", "name": "Labelled field", "group": "fields", "icon": "square-pen", "tone": "sky", "meta": "Control rail", "status": "live", "blurb": "A field with its label above or beside it.",
-          "stage": "<div class=\"fh-field lv-fill\"><label for=\"lv-c1\">Work email</label><input class=\"fh-input\" id=\"lv-c1\" placeholder=\"you@company.com\"></div>" },
-        { "id": "FLD-2", "slug": "dictation", "name": "Dictation", "group": "fields", "icon": "mic", "tone": "violet", "meta": "Control rail", "status": "live", "blurb": "A field with a mic button that types what you say.",
-          "stage": "<span class=\"lv-row lv-fill\"><div class=\"fh-field lv-fill\"><label for=\"lv-c2\">Notes</label><input class=\"fh-input\" id=\"lv-c2\" placeholder=\"Speak or type\"></div><span class=\"fh-button fh-button--etched fh-button--icon lv-end\"><i class=\"fh-icon fh-icon--mic\" aria-hidden=\"true\"></i></span></span>" },
-        { "id": "FLD-7", "slug": "range-fields", "name": "Range field", "group": "fields", "icon": "sliders-horizontal", "tone": "teal", "meta": "Control rail", "status": "live", "blurb": "A labelled slider with its value beside it.",
-          "stage": "<input type=\"range\" value=\"60\" aria-label=\"Example range\" class=\"lv-range\">" },
-        { "id": "FLD-8", "slug": "progress-fields", "name": "Progress field", "group": "fields", "icon": "loader-circle", "tone": "lime", "meta": "Control rail", "status": "live", "blurb": "A label, a bar and a percentage that update together.",
-          "stage": "<span class=\"lv-col lv-fill\"><span class=\"lv-mono\">Uploading · 58%</span><progress class=\"fh-progress lv-fill\" value=\"58\" max=\"100\">58%</progress></span>" },
-        { "id": "CUB-2", "slug": "cube-cards", "name": "Cube cards", "group": "content", "icon": "layout-grid", "tone": "amber", "meta": "Inline rail", "status": "live", "blurb": "A cube, a figure and a label in a card.",
-          "stage": "<span class=\"lv-fig\"><b class=\"fh-cube lv-num\" data-tone=\"amber\">14</b><span><b>Components</b><span class=\"lv-mono\">Live</span></span></span>" },
-        { "id": "ACR", "slug": "action-rails", "name": "Action rail", "group": "data", "icon": "rows-3", "tone": "teal", "meta": "Control rail", "status": "live", "blurb": "A row of actions: fill, inline or floating.",
-          "stage": "<div class=\"fh-action-rail\"><span class=\"fh-button fh-button--ghost\"><i class=\"fh-icon fh-icon--filter\" aria-hidden=\"true\"></i>Filter</span><span class=\"fh-button fh-button--ghost\"><i class=\"fh-icon fh-icon--arrow-up-down\" aria-hidden=\"true\"></i>Sort</span></div>" },
-        { "id": "TML-3", "slug": "entries", "name": "Entry", "group": "content", "icon": "git-commit-horizontal", "tone": "sky", "meta": "Inline rail", "status": "live", "blurb": "A node, a stamp and a line of text on a timeline.",
-          "stage": "<span class=\"lv-row\"><span class=\"fh-node\" data-tone=\"sky\" aria-hidden=\"true\"></span><time class=\"fh-stamp\" datetime=\"2026-11-19T20:41\">8:41 PM</time><span class=\"lv-strong\">Theme published</span></span>" },
-        { "id": "HGR-2", "slug": "heads", "name": "Head", "group": "content", "icon": "panel-top", "tone": "violet", "meta": "Title rail", "status": "live", "blurb": "The top of a card or panel: title, meta and an action.",
-          "stage": "<span class=\"lv-row lv-fill lv-between\"><b class=\"lv-strong\">Leads</b><span class=\"fh-badge fh-badge--label\" data-tone=\"violet\">42</span></span>" },
-        { "id": "MLN", "slug": "meta-lines", "name": "Meta line", "group": "content", "icon": "minus", "tone": "teal", "meta": "Inline text rail", "status": "live", "blurb": "Small facts in a row, divided by dots.",
-          "stage": "<span class=\"lv-mono\" style=\"font-size: 12px\">Nov 4 · 10 min · <span style=\"color: var(--fh-tone-teal)\">Release</span></span>" },
-        { "id": "EMP-2", "slug": "notices", "name": "Notice", "group": "content", "icon": "info", "tone": "amber", "meta": "Control rail", "status": "live", "blurb": "A short message with an icon and an action.",
-          "stage": "<span class=\"lv-notice\"><i class=\"fh-icon fh-icon--info\" aria-hidden=\"true\"></i><span class=\"lv-strong\">Nothing here yet.</span></span>" },
-        { "id": "OPT", "slug": "options", "name": "Option", "group": "data", "icon": "list-checks", "tone": "rose", "meta": "Control rail", "status": "live", "blurb": "One choice in a list or menu, with its check and hint.",
-          "stage": "<span class=\"lv-col lv-menu\"><span class=\"lv-opt lv-opt--on\">Weekly<i class=\"fh-icon fh-icon--check\" aria-hidden=\"true\"></i></span><span class=\"lv-opt\">Monthly</span></span>" },
-        { "id": "LST-1", "slug": "rows", "name": "Row", "group": "data", "icon": "list", "tone": "lime", "meta": "Control rail", "status": "live", "blurb": "A list row: lead, title, meta and trailing action.",
-          "stage": "<span class=\"lv-row lv-fill lv-listrow\"><span class=\"fh-node\" data-tone=\"lime\" aria-hidden=\"true\"></span><b class=\"lv-strong\">Akhal-Teke</b><span class=\"lv-mono lv-push\">Theme</span></span>" },
-        { "id": "TBL-6", "slug": "table-components", "name": "Table components", "group": "data", "icon": "table", "tone": "sky", "meta": "Control rail", "status": "live", "blurb": "Header cells, rows and cells the datatable is built from.",
-          "stage": "<span class=\"lv-tbl\"><b>Name</b><b>Stage</b><b>Value</b><span>Acme</span><span>Won</span><span>$12k</span></span>" }
+      "key": "components",
+      "n": "04",
+      "name": "Components",
+      "tone": "amber",
+      "up": "structures",
+      "v1": true,
+      "noun": "components",
+      "title": "Components · Firehorse Design System",
+      "description": "Firehorse components: groups of composites for a common need.",
+      "lede": "Composites put to work. <b>Components</b> built only from composites below.",
+      "displaySize": 150,
+      "wide": true,
+      "plates": [
+        [
+          "ghost",
+          -90
+        ],
+        [
+          "ghost",
+          -10
+        ],
+        [
+          "menu",
+          70,
+          true
+        ],
+        [
+          "ghost",
+          150
+        ],
+        [
+          "ghost",
+          230
+        ],
+        [
+          "ghost",
+          310
+        ]
       ],
-      "upNext": {
-        "text": "Components put to work on a real need. A menu is a list of option rows; a facts list is a run of cube cards.",
-        "button": "See the patterns",
-        "cards": [
-          { "id": "DRP", "name": "Menus as rows", "icon": "list", "tone": "amber", "blurb": "Any menu, built from option rows.", "madeOf": ["Option", "Row"], "stage": "<span class=\"lv-col lv-menu\"><span class=\"lv-opt lv-opt--on\">Edit</span><span class=\"lv-opt\">Duplicate</span></span>" },
-          { "id": "CUB-3", "name": "Facts list", "icon": "list-checks", "tone": "amber", "blurb": "Figures with labels, in a row or a grid.", "madeOf": ["Cube cards"], "stage": "<span class=\"lv-row\"><b class=\"fh-cube lv-num\" data-tone=\"amber\">2</b><b class=\"fh-cube lv-num\" data-tone=\"teal\">14</b></span>" }
+      "labs": [
+        60,
+        140,
+        220,
+        300,
+        380,
+        460
+      ],
+      "facts": [
+        [
+          2,
+          "amber",
+          "Components",
+          "In V1"
         ],
-        "all": ["Every pattern, A to Z", "Two patterns in V1, each with its exploded view."]
-      },
-      "band": {
-        "eyebrow": "Made of parts, used by patterns", "title": "One component. Traced both ways.",
-        "text": "Every component names the parts it is made of and the patterns that use it, so you can follow any change up or down the ladder.",
-        "chains": [
-          [["Field", "Part · FLD", "pencil", "violet"], ["Labelled field", "Component · FLD-1", "square-pen", "teal"], ["Menus as rows", "Pattern · DRP", "list", "amber"]],
-          [["Cube", "Part · CUB", "square", "amber"], ["Cube cards", "Component · CUB-2", "layout-grid", "teal"], ["Facts list", "Pattern · CUB-3", "list-checks", "amber"]]
+        [
+          18,
+          "teal",
+          "Composites",
+          "To build from"
+        ],
+        [
+          1,
+          "sky",
+          "Rule",
+          "Built only from below"
+        ],
+        [
+          0,
+          "lime",
+          "JavaScript",
+          "Markup and CSS only"
         ]
-      }
-    },
-    {
-      "key": "patterns", "n": "04", "name": "Patterns", "tone": "amber", "up": "sections", "v1": true,
-      "noun": "patterns", "title": "Patterns · Firehorse Design System",
-      "description": "The Firehorse patterns: ready-made answers to common needs, built only from the levels below.",
-      "lede": "Components put to work. <b>Two patterns</b> in V1, each a ready-made answer to a common need: a menu, a list of facts. Built only from the levels below.",
-      "displaySize": 150, "wide": true,
-      "plates": [["ghost", -90], ["ghost", -10], ["menu", 70, true], ["ghost", 150], ["ghost", 230], ["ghost", 310]],
-      "labs": [60, 140, 220, 300, 380, 460],
-      "facts": [[2, "amber", "Patterns", "In V1"], [14, "teal", "Components", "To build from"], [1, "sky", "Rule", "Built only from below"], [0, "lime", "JavaScript", "Markup and CSS only"]],
-      "groups": [["menus", "Menus"], ["facts", "Facts"]],
+      ],
+      "groups": [
+        [
+          "menus",
+          "Menus"
+        ],
+        [
+          "facts",
+          "Facts"
+        ]
+      ],
       "families": [
-        { "id": "DRP", "slug": "menus-as-rows", "name": "Menus as rows", "group": "menus", "icon": "list", "tone": "amber", "meta": "Made of Option, Row, Button", "status": "live", "blurb": "Every menu in Firehorse is a list of option rows: the button menu, the ⌘K palette and the row actions.",
-          "stage": "<span class=\"lv-col lv-menu lv-menu--card\"><span class=\"lv-opt lv-opt--tint\"><i class=\"fh-icon fh-icon--pencil\" aria-hidden=\"true\"></i>Edit<span class=\"lv-mono lv-push\">E</span></span><span class=\"lv-opt\"><i class=\"fh-icon fh-icon--copy\" aria-hidden=\"true\"></i>Duplicate<span class=\"lv-mono lv-push\">D</span></span><span class=\"lv-opt\"><i class=\"fh-icon fh-icon--archive\" aria-hidden=\"true\"></i>Archive<span class=\"lv-mono lv-push\">A</span></span></span>" },
-        { "id": "CUB-3", "slug": "facts-lists", "name": "Facts list", "group": "facts", "icon": "list-checks", "tone": "amber", "meta": "Made of Cube cards", "status": "live", "size": "lg", "blurb": "Figures with their labels, in a row or a grid. The fact strip on every level page is one.",
-          "stage": "<span class=\"lv-facts3\"><span class=\"lv-fig\"><b class=\"fh-cube lv-num\" data-tone=\"sky\">9</b><span><b>Tokens</b><span class=\"lv-mono\">sets</span></span></span><span class=\"lv-fig\"><b class=\"fh-cube lv-num\" data-tone=\"violet\">17</b><span><b>Parts</b><span class=\"lv-mono\">live</span></span></span><span class=\"lv-fig\"><b class=\"fh-cube lv-num\" data-tone=\"teal\">14</b><span><b>Components</b><span class=\"lv-mono\">live</span></span></span></span>" }
+        {
+          "id": "DRP",
+          "slug": "menus-as-rows",
+          "name": "Menus as rows",
+          "group": "menus",
+          "icon": "list",
+          "tone": "amber",
+          "meta": "Made of Option, Row, Button",
+          "status": "live",
+          "blurb": "Every menu in Firehorse is a list of option rows: the button menu, the ⌘K palette and the row actions.",
+          "stage": "<span class=\"lv-col lv-menu lv-menu--card\"><span class=\"lv-opt lv-opt--tint\"><i class=\"fh-icon fh-icon--pencil\" aria-hidden=\"true\"></i>Edit<span class=\"lv-mono lv-push\">E</span></span><span class=\"lv-opt\"><i class=\"fh-icon fh-icon--copy\" aria-hidden=\"true\"></i>Duplicate<span class=\"lv-mono lv-push\">D</span></span><span class=\"lv-opt\"><i class=\"fh-icon fh-icon--archive\" aria-hidden=\"true\"></i>Archive<span class=\"lv-mono lv-push\">A</span></span></span>",
+          "oldSlug": "menus-as-rows",
+          "directory": "menu"
+        },
+        {
+          "id": "CUB-3",
+          "slug": "facts-list",
+          "name": "Facts list",
+          "group": "facts",
+          "icon": "list-checks",
+          "tone": "amber",
+          "meta": "Made of Cube cards",
+          "status": "live",
+          "size": "lg",
+          "blurb": "Figures with their labels, in a row or a grid. The fact strip on every level page is one.",
+          "stage": "<span class=\"lv-facts3\"><span class=\"lv-fig\"><b class=\"fh-cube lv-num\" data-tone=\"sky\">9</b><span><b>Settings</b><span class=\"lv-mono\">sets</span></span></span><span class=\"lv-fig\"><b class=\"fh-cube lv-num\" data-tone=\"violet\">17</b><span><b>Segments</b><span class=\"lv-mono\">live</span></span></span><span class=\"lv-fig\"><b class=\"fh-cube lv-num\" data-tone=\"teal\">14</b><span><b>Composites</b><span class=\"lv-mono\">live</span></span></span></span>",
+          "oldSlug": "facts-lists",
+          "directory": "value"
+        }
       ],
       "upNext": {
         "soon": true,
-        "text": "Full strips of a page, built from patterns: a welcome banner, a contact area, a footer. Sections and Layouts land after V1.",
-        "all": ["Coming after V1", "V1 ships tokens, parts, components and patterns. Sections and Layouts are next."]
+        "text": "Full strips of a page, built from components: a welcome banner, a contact area, a footer. Structures and Templates land after V1.",
+        "all": [
+          "Coming after V1",
+          "V1 ships settings, segments, composites and components. Structures and Templates are next."
+        ]
       },
       "band": {
-        "eyebrow": "Built from components", "title": "One need. One pattern.",
-        "text": "A pattern answers a common need with components you already have, so every menu and every fact strip on the site looks and behaves the same.",
+        "eyebrow": "Built from composites",
+        "title": "One need. One component.",
+        "text": "A component answers a common need with composites you already have, so every menu and every fact strip on the site looks and behaves the same.",
         "chains": [
-          [["Option", "Component · OPT", "list-checks", "rose"], ["Row", "Component · LST-1", "list", "lime"], ["Menus as rows", "Pattern · DRP", "list", "amber"]],
-          [["Cube cards", "Component · CUB-2", "layout-grid", "teal"], ["Facts list", "Pattern · CUB-3", "list-checks", "amber"]]
+          [
+            [
+              "Option",
+              "Composite · OPT",
+              "list-checks",
+              "rose"
+            ],
+            [
+              "Row",
+              "Composite · LST-1",
+              "list",
+              "lime"
+            ],
+            [
+              "Menus as rows",
+              "Component · DRP",
+              "list",
+              "amber"
+            ]
+          ],
+          [
+            [
+              "Cube cards",
+              "Composite · CUB-2",
+              "template-grid",
+              "teal"
+            ],
+            [
+              "Facts list",
+              "Component · CUB-3",
+              "list-checks",
+              "amber"
+            ]
+          ]
         ]
+      },
+      "kind": "Component",
+      "icon": "layout-grid",
+      "layer": "component",
+      "status": "live",
+      "available_at": null,
+      "counts": {
+        "families_total": 0,
+        "families_live": 0,
+        "prospects": 0,
+        "candidates": 0,
+        "items_total": 0,
+        "items_live": 0
       }
     },
     {
-      "key": "sections", "n": "05", "name": "Sections", "tone": "accent", "v1": false,
-      "title": "Sections · Firehorse Design System",
-      "description": "Firehorse sections: full strips of a page, built from patterns. Coming after V1.",
-      "lede": "Full strips of a page, built from patterns: a welcome banner, a contact area, a footer. <b>Coming after V1.</b>",
-      "soonText": "Full strips of a page, built from patterns: a welcome banner, a contact area, a footer.",
+      "key": "structures",
+      "n": "05",
+      "name": "Structures",
+      "tone": "accent",
+      "v1": false,
+      "title": "Structures · Firehorse Design System",
+      "description": "Firehorse structures: page regions built from components.",
+      "lede": "Full strips of a page, built from components. <b>Coming after V1.</b>",
+      "soonText": "Full strips of a page, built from components: a welcome banner, a contact area, a footer.",
       "displaySize": 150,
-      "plates": [["ghost", -90], ["band", -10, true], ["ghost", 70], ["ghost", 150], ["ghost", 230], ["ghost", 310]],
-      "labs": [60, 140, 220, 300, 380, 460]
+      "plates": [
+        [
+          "ghost",
+          -90
+        ],
+        [
+          "band",
+          -10,
+          true
+        ],
+        [
+          "ghost",
+          70
+        ],
+        [
+          "ghost",
+          150
+        ],
+        [
+          "ghost",
+          230
+        ],
+        [
+          "ghost",
+          310
+        ]
+      ],
+      "labs": [
+        60,
+        140,
+        220,
+        300,
+        380,
+        460
+      ],
+      "kind": "Structure",
+      "icon": "rows-3",
+      "layer": "structure",
+      "status": "hold",
+      "available_at": null,
+      "counts": {
+        "families_total": 23,
+        "families_live": 0,
+        "prospects": 23,
+        "candidates": 0,
+        "items_total": 115,
+        "items_live": 0
+      },
+      "noun": "structures",
+      "up": "templates"
     },
     {
-      "key": "layouts", "n": "06", "name": "Layouts", "tone": "lime", "v1": false,
-      "title": "Layouts · Firehorse Design System",
-      "description": "Firehorse layouts: complete pages, built from sections and ready to publish. Coming after V1.",
-      "lede": "Complete pages, built from sections and ready to publish. <b>Coming after V1.</b>",
-      "soonText": "Complete pages, built from sections and ready to publish.",
+      "key": "templates",
+      "n": "06",
+      "name": "Templates",
+      "tone": "lime",
+      "v1": false,
+      "title": "Templates · Firehorse Design System",
+      "description": "Firehorse templates: complete pages built from structures.",
+      "lede": "Complete pages, built from structures. <b>Coming after V1.</b>",
+      "soonText": "Complete pages, built from structures and ready to publish.",
       "displaySize": 160,
-      "plates": [["band", -90, true], ["ghost", -10], ["ghost", 70], ["ghost", 150], ["ghost", 230], ["ghost", 310]],
-      "labs": [60, 140, 220, 300, 380, 460]
+      "plates": [
+        [
+          "band",
+          -90,
+          true
+        ],
+        [
+          "ghost",
+          -10
+        ],
+        [
+          "ghost",
+          70
+        ],
+        [
+          "ghost",
+          150
+        ],
+        [
+          "ghost",
+          230
+        ],
+        [
+          "ghost",
+          310
+        ]
+      ],
+      "labs": [
+        60,
+        140,
+        220,
+        300,
+        380,
+        460
+      ],
+      "kind": "Template",
+      "icon": "columns-3",
+      "layer": "template",
+      "status": "hold",
+      "available_at": null,
+      "counts": {
+        "families_total": 4,
+        "families_live": 0,
+        "prospects": 4,
+        "candidates": 0,
+        "items_total": 27,
+        "items_live": 0
+      },
+      "noun": "templates",
+      "up": null
     }
   ]
 }

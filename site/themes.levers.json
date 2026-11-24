@@ -1,0 +1,177 @@
+{
+  "note": "Exported from firehorse.themes + lever_values. Inference = bottom-up; structured = top-down. Same chrome.",
+  "exported_at": "2026-11-24T05:41:24.539Z",
+  "themes": [
+    {
+      "uuid": "ebd553df-b051-4cd3-9a72-9fd814503bec",
+      "key": "firehorse",
+      "label": "Firehorse",
+      "description": "Default Firehorse structured theme (top-down).",
+      "kind": "structured",
+      "status": "live",
+      "sort_order": 10,
+      "captured_from": null,
+      "captured_at": null,
+      "contributor": null,
+      "agent_attribution": "",
+      "origin": "core",
+      "lever_values": [
+        {
+          "lever_key": "templates.page.background",
+          "value": "#0b0b0f",
+          "context": "theme:firehorse"
+        }
+      ],
+      "templates": [
+        "item.templates.page.1"
+      ]
+    },
+    {
+      "uuid": "051ce118-f1bc-42dc-b92b-78ed8a2d7b55",
+      "key": "friesian",
+      "label": "Friesian",
+      "description": "Friesian structured theme (top-down).",
+      "kind": "structured",
+      "status": "live",
+      "sort_order": 20,
+      "captured_from": null,
+      "captured_at": null,
+      "contributor": null,
+      "agent_attribution": "",
+      "origin": "core",
+      "lever_values": [],
+      "templates": [
+        "item.templates.page.1"
+      ]
+    },
+    {
+      "uuid": "bddd9c30-62a0-49b1-b76f-a02215b7d5a1",
+      "key": "mustang",
+      "label": "Mustang",
+      "description": "Mustang structured theme (top-down).",
+      "kind": "structured",
+      "status": "live",
+      "sort_order": 30,
+      "captured_from": null,
+      "captured_at": null,
+      "contributor": null,
+      "agent_attribution": "",
+      "origin": "core",
+      "lever_values": [],
+      "templates": [
+        "item.templates.page.1"
+      ]
+    },
+    {
+      "uuid": "1f58f48c-cc75-4fc9-8053-80c9f1b53f86",
+      "key": "lipizzaner",
+      "label": "Lipizzaner",
+      "description": "Lipizzaner structured theme (top-down).",
+      "kind": "structured",
+      "status": "live",
+      "sort_order": 40,
+      "captured_from": null,
+      "captured_at": null,
+      "contributor": null,
+      "agent_attribution": "",
+      "origin": "core",
+      "lever_values": [],
+      "templates": []
+    },
+    {
+      "uuid": "afc79ae6-babc-4719-8d3f-ad40b69799cc",
+      "key": "akhal-teke",
+      "label": "Akhal-Teke",
+      "description": "Akhal-Teke structured theme (top-down).",
+      "kind": "structured",
+      "status": "live",
+      "sort_order": 50,
+      "captured_from": null,
+      "captured_at": null,
+      "contributor": null,
+      "agent_attribution": "",
+      "origin": "core",
+      "lever_values": [],
+      "templates": []
+    },
+    {
+      "uuid": "fcae3bb1-6035-4f24-a8fd-c446891407e4",
+      "key": "page-inferred",
+      "label": "Page inferred",
+      "description": "Demo inference theme (bottom-up): captured from item.templates.page.1 defaults below.",
+      "kind": "inference",
+      "status": "live",
+      "sort_order": 60,
+      "captured_from": "item.templates.page.1",
+      "captured_at": "2026-11-24 05:32:36.666449+00",
+      "contributor": null,
+      "agent_attribution": "",
+      "origin": "core",
+      "lever_values": [
+        {
+          "lever_key": "composites.form.border-style",
+          "value": "solid",
+          "context": "theme:page-inferred"
+        },
+        {
+          "lever_key": "segments.avatar.kind",
+          "value": "person",
+          "context": "theme:page-inferred"
+        },
+        {
+          "lever_key": "segments.avatar.line",
+          "value": "etched",
+          "context": "theme:page-inferred"
+        },
+        {
+          "lever_key": "segments.avatar.size",
+          "value": "md",
+          "context": "theme:page-inferred"
+        },
+        {
+          "lever_key": "settings.radius.md",
+          "value": "7px",
+          "context": "theme:page-inferred"
+        },
+        {
+          "lever_key": "settings.size.step",
+          "value": "md",
+          "context": "theme:page-inferred"
+        }
+      ],
+      "templates": [
+        "item.templates.page.1"
+      ]
+    }
+  ],
+  "template_themes": [
+    {
+      "uuid": "76aeb0b3-9201-4d1e-bd5e-2e750e366cb2",
+      "template_item_path": "item.templates.page.1",
+      "theme_key": "firehorse",
+      "sort_order": 10,
+      "is_default": true
+    },
+    {
+      "uuid": "aec4a8a9-cfb0-4607-b15a-4d1b51adf21c",
+      "template_item_path": "item.templates.page.1",
+      "theme_key": "friesian",
+      "sort_order": 20,
+      "is_default": false
+    },
+    {
+      "uuid": "72493c1c-d6fe-46fd-8763-3485b1d0aa4f",
+      "template_item_path": "item.templates.page.1",
+      "theme_key": "mustang",
+      "sort_order": 30,
+      "is_default": false
+    },
+    {
+      "uuid": "ecb41f6e-8635-4f5b-9619-91b543aa07d3",
+      "template_item_path": "item.templates.page.1",
+      "theme_key": "page-inferred",
+      "sort_order": 40,
+      "is_default": false
+    }
+  ]
+}

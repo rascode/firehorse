@@ -176,18 +176,18 @@ const cardStage = (page, id) => {
 };
 const stageText = (html) => html.replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
 const stateLabelText = /\b(?:States|Morphs|Opens|Open|Closed|Hover|Focus|Disabled|Cross|Arrow|Spin|Squeeze|Minus|Plus|Dots)\b|With label|Full-screen menu|Side drawer/;
-const navCards = readFileSync(fileOf("/components/navigation/"), "utf8");
+const navCards = readFileSync(fileOf("/stacks/navigation/"), "utf8");
 const drwStage = cardStage(navCards, "DRW");
 const drwTag = (drwStage.match(/<div\b[^>]*\bfh-drawer\b[^>]*>/) ?? [""])[0];
 expect(/\sopen(?:[\s>]|$)/.test(drwTag) && /display:\s*block/.test(drwTag) && /opacity:\s*1/.test(drwTag), `DRW card: drawer is not open: ${drwTag}`);
 expect(stageText(drwStage).includes("Foundations"), "DRW card: open drawer has no links");
-const drawerPage = readFileSync(fileOf("/components/navigation/drawer/"), "utf8");
+const drawerPage = readFileSync(fileOf("/stacks/navigation/drawer/"), "utf8");
 expect(!/\bfh-drawer\b[^>]*\sopen[\s>]/.test(drawerPage), "DRW specimen page carries the card-only open attribute");
 const drpStage = cardStage(navCards, "DRP");
 expect(drpStage.includes("fh-button") && !/\bfh-menu\b|<figcaption\b|data-state-label/.test(drpStage) && !stateLabelText.test(stageText(drpStage)) && stageText(drpStage).includes("View options"), `DRP card: closed control still has a state label: ${stageText(drpStage) || drpStage.slice(0, 180)}`);
-const grid = readFileSync(fileOf("/components/actions/"), "utf8");
+const grid = readFileSync(fileOf("/stacks/actions/"), "utf8");
 const map = JSON.parse(grid.match(/<script type="application\/json" id="site-specimen-map">([\s\S]*?)<\/script>/)?.[1] ?? "{}");
-expect(map.BTN === "/components/actions/button/" && map["c-button"] === "/components/actions/button/" && map["BTN-1.2"] === "/components/actions/button/#BTN-1.2", "grid: old addresses (#BTN, #c-button, #BTN-1.2) do not map to the specimen");
+expect(map.BTN === "/stacks/actions/button/" && map["c-button"] === "/stacks/actions/button/" && map["BTN-1.2"] === "/stacks/actions/button/#BTN-1.2", "grid: old addresses (#BTN, #c-button, #BTN-1.2) do not map to the specimen");
 
 // Foundations and Theming: every stage root carries an fh- class the public CSS defines, and no site- class.
 const pubCss = readFileSync(join(root, "dist/firehorse.css"), "utf8");

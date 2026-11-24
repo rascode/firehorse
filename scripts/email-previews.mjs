@@ -49,7 +49,7 @@ writeFileSync(join(out, "index.html"), `<!doctype html>
   </div></header>
   ${templates.map(([id, name]) => `<h2 class="fh-h5">${esc(name)}</h2>
   <div class="fh-grid" style="--fh-grid-min: 22rem; --fh-gap: var(--fh-space-7)">
-    ${themes.map((t) => `<figure class="fh-stack fh-stack--sm" style="margin:0"><figcaption class="fh-label">${esc(palette[t].label)} · <a class="fh-link" href="${id}-${t}.html">open</a></figcaption><iframe class="email-frame" title="${esc(name)}, ${esc(palette[t].label)}" src="${id}-${t}.html" loading="lazy"></iframe></figure>`).join("\n    ")}
+    ${themes.map((t) => `<figure class="fh-vcluster fh-vcluster--sm" style="margin:0"><figcaption class="fh-label">${esc(palette[t].label)} · <a class="fh-link" href="${id}-${t}.html">open</a></figcaption><iframe class="email-frame" title="${esc(name)}, ${esc(palette[t].label)}" src="${id}-${t}.html" loading="lazy"></iframe></figure>`).join("\n    ")}
   </div>`).join("\n  ")}
 </section>
 </main></div>

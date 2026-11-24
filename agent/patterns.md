@@ -1,8 +1,8 @@
 # Firehorse — patterns
 
-> Patterns by Index ID, v1.1.3. Generated from https://firehorse.design/patterns/.
+> Patterns by Index ID, v1.1.3. Generated from https://firehorse.design/components/.
 > A pattern is a ready-made answer to a common need, built only from the levels below it
-> (tokens, parts, components). When a person names a pattern, build it from the markup here
+> (tokens, parts, stacks). When a person names a pattern, build it from the markup here
 > and change only the content. Rules: [system.md](system.md). Every component's markup:
 > [components.md](components.md).
 
@@ -11,7 +11,7 @@
 Every menu in Firehorse is a list of option rows: the button menu, the ⌘K palette and the row actions.
 
 - **Made of Option, Row, Button.**
-- **Address:** /patterns/menus-as-rows/
+- **Address:** /components/menus-as-rows/
 
 ### DRP-1.1 · Default › Default
 
@@ -34,7 +34,7 @@ Every menu in Firehorse is a list of option rows: the button menu, the ⌘K pale
 ### DRP-3.1 · Context menu › Context menu
 
 ```html
-<div class="fh-cluster" style="align-items: start">
+<div class="fh-hcluster" style="align-items: start">
 ```
 
 ### DRP-4.2 · Rich menu › Display menu
@@ -48,10 +48,10 @@ Every menu in Firehorse is a list of option rows: the button menu, the ⌘K pale
 Figures with their labels, in a row or a grid. The fact strip on every level page is one.
 
 - **Made of Cube cards.**
-- **Address:** /patterns/facts-lists/
+- **Address:** /components/facts-list/
 
 ### CUB-3.1 · Facts list › Facts list
 
 ```html
-<div class="fh-cluster" style="flex-wrap: nowrap; align-items: flex-start"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><ul class="fh-cubes" data-tone="teal" data-fh="CUB-3.1"><li><b class="fh-cube" data-fh="CUB-3.1">$1,250</b>fixed</li><li><b class="fh-cube" data-fh="CUB-3.1">14</b>days</li><li><b class="fh-cube" data-fh="CUB-3.1">4</b>deliverables</li></ul></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><ul class="fh-cubes" data-tone="teal" data-fh="CUB-3.1"><li><b class="fh-cube" data-fh="CUB-3.1">$1,250</b>fixed</li><li><b class="fh-cube" data-fh="CUB-3.1">14</b>days</li><li><b class="fh-cube" data-fh="CUB-3.1">4</b>deliverables</li></ul></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><ul class="fh-cubes" data-tone="teal" data-fh="CUB-3.1"><li><b class="fh-cube" data-fh="CUB-3.1">$1,250</b>fixed</li><li><b class="fh-cube" data-fh="CUB-3.1">14</b>days</li><li><b class="fh-cube" data-fh="CUB-3.1">4</b>deliverables</li></ul></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><ul class="fh-cubes" data-tone="teal" data-fh="CUB-3.1"><li><b class="fh-cube" data-fh="CUB-3.1">$1,250</b>fixed</li><li><b class="fh-cube" data-fh="CUB-3.1">14</b>days</li><li><b class="fh-cube" data-fh="CUB-3.1">4</b>deliverables</li></ul></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><ul class="fh-cubes" data-tone="teal" data-fh="CUB-3.1"><li><b class="fh-cube" data-fh="CUB-3.1">$1,250</b>fixed</li><li><b class="fh-cube" data-fh="CUB-3.1">14</b>days</li><li><b class="fh-cube" data-fh="CUB-3.1">4</b>deliverables</li></ul></div></div>
+<div class="fh-hcluster" style="flex-wrap: nowrap; align-items: flex-start"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><ul class="fh-cubes" data-tone="teal" data-fh="CUB-3.1"><li><b class="fh-cube" data-fh="CUB-3.1">$1,250</b>fixed</li><li><b class="fh-cube" data-fh="CUB-3.1">14</b>days</li><li><b class="fh-cube" data-fh="CUB-3.1">4</b>deliverables</li></ul></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><ul class="fh-cubes" data-tone="teal" data-fh="CUB-3.1"><li><b class="fh-cube" data-fh="CUB-3.1">$1,250</b>fixed</li><li><b class="fh-cube" data-fh="CUB-3.1">14</b>days</li><li><b class="fh-cube" data-fh="CUB-3.1">4</b>deliverables</li></ul></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><ul class="fh-cubes" data-tone="teal" data-fh="CUB-3.1"><li><b class="fh-cube" data-fh="CUB-3.1">$1,250</b>fixed</li><li><b class="fh-cube" data-fh="CUB-3.1">14</b>days</li><li><b class="fh-cube" data-fh="CUB-3.1">4</b>deliverables</li></ul></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><ul class="fh-cubes" data-tone="teal" data-fh="CUB-3.1"><li><b class="fh-cube" data-fh="CUB-3.1">$1,250</b>fixed</li><li><b class="fh-cube" data-fh="CUB-3.1">14</b>days</li><li><b class="fh-cube" data-fh="CUB-3.1">4</b>deliverables</li></ul></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><ul class="fh-cubes" data-tone="teal" data-fh="CUB-3.1"><li><b class="fh-cube" data-fh="CUB-3.1">$1,250</b>fixed</li><li><b class="fh-cube" data-fh="CUB-3.1">14</b>days</li><li><b class="fh-cube" data-fh="CUB-3.1">4</b>deliverables</li></ul></div></div>
 ```

@@ -26,8 +26,8 @@ function ensurePanel() {
   el.id = "fh-sample-panel";
   el.className = "fh-dialog fh-dialog--float site-sample";
   el.innerHTML = `
-    <form method="dialog" class="fh-stack fh-stack--md" style="margin:0">
-      <header class="fh-cluster fh-cluster--between" style="align-items:flex-start">
+    <form method="dialog" class="fh-vcluster fh-vcluster--md" style="margin:0">
+      <header class="fh-hcluster fh-hcluster--between" style="align-items:flex-start">
         <div>
           <p class="fh-overline" style="margin:0">Sample data</p>
           <h2 class="fh-h2" id="fh-sample-title" style="margin:0;font-size:var(--fh-type-h5)">Type</h2>
@@ -35,15 +35,15 @@ function ensurePanel() {
         </div>
         <button class="fh-close" type="submit" aria-label="Close"></button>
       </header>
-      <div id="fh-sample-gate" class="fh-stack fh-stack--sm" hidden>
+      <div id="fh-sample-gate" class="fh-vcluster fh-vcluster--sm" hidden>
         <p class="fh-subtitle-1" style="margin:0">Sample data is a Firehorse Pro feature. Sign in with a Rascode account that has an active Pro membership, then generate values from any field type's mock formula.</p>
         <p><a class="fh-button" href="/pro/">Become a Pro member</a></p>
       </div>
-      <div id="fh-sample-body" class="fh-stack fh-stack--md">
+      <div id="fh-sample-body" class="fh-vcluster fh-vcluster--md">
         <fieldset class="fh-segment fh-segment--mode" aria-label="How many">
           ${COUNTS.map((n, i) => `<label><input type="radio" name="fh-sample-count" value="${n}"${i === 1 ? " checked" : ""}> ${n}</label>`).join("")}
         </fieldset>
-        <div class="fh-cluster" style="gap:var(--fh-gap-grouped)">
+        <div class="fh-hcluster" style="gap:var(--fh-gap-grouped)">
           <button type="button" class="fh-button" id="fh-sample-run">Generate</button>
           <button type="button" class="fh-button fh-button--ghost" id="fh-sample-copy" disabled>Copy</button>
           <button type="button" class="fh-button fh-button--ghost" id="fh-sample-csv" disabled>Download CSV</button>

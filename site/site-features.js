@@ -217,7 +217,7 @@ if (tpBtn) {
         <i class="fh-icon fh-icon--check site-tp2__check" aria-hidden="true"></i>
       </label>`).join("")}
     </div>
-    <div class="site-tp2__guides"><p class="fh-label">Guides</p><div class="fh-cluster">${GUIDES.map(([g, label]) => `<button class="fh-chip fh-chip--sm" type="button" aria-pressed="false" data-guide="${g}">${label}</button>`).join("")}</div></div>
+    <div class="site-tp2__guides"><p class="fh-label">Guides</p><div class="fh-hcluster">${GUIDES.map(([g, label]) => `<button class="fh-chip fh-chip--sm" type="button" aria-pressed="false" data-guide="${g}">${label}</button>`).join("")}</div></div>
     <footer class="site-tp2__foot"><button class="fh-button fh-button--plain" type="button" data-tp-more>All theme options</button></footer>`;
   tpBtn.after(pop);
   syncGuides();

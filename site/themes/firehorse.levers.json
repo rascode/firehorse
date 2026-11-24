@@ -1,0 +1,24 @@
+{
+  "uuid": "ebd553df-b051-4cd3-9a72-9fd814503bec",
+  "key": "firehorse",
+  "label": "Firehorse",
+  "description": "Default Firehorse structured theme (top-down).",
+  "kind": "structured",
+  "status": "live",
+  "sort_order": 10,
+  "captured_from": null,
+  "captured_at": null,
+  "contributor": null,
+  "agent_attribution": "",
+  "origin": "core",
+  "lever_values": [
+    {
+      "lever_key": "templates.page.background",
+      "value": "#0b0b0f",
+      "context": "theme:firehorse"
+    }
+  ],
+  "templates": [
+    "item.templates.page.1"
+  ]
+}

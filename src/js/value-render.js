@@ -267,7 +267,7 @@ const refLink = (e, key, o) => {
 const each = (draw) => (o) => {
   const items = list(o.value).map(entityOf).filter(Boolean);
   if (items.length <= 1) return draw({ ...o, value: items[0] });
-  return `<span class="fh-stack" style="--fh-stack-gap: var(--fh-gap-related)">${items.map((e) => draw({ ...o, value: e })).join("")}</span>`;
+  return `<span class="fh-vcluster" style="--fh-vcluster-gap: var(--fh-gap-related)">${items.map((e) => draw({ ...o, value: e })).join("")}</span>`;
 };
 const entity = {
   cube: each((o) => { const e = entityOf(o.value); return `${rootOpen("span", o.r, "cube", o.opts, { id: o.id })}${cubeOf(e.label, { tone: e.tone })}</span>`; }),

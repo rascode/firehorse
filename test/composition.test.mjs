@@ -15,7 +15,7 @@ const run = (html) => { const errors = []; const edges = compose({ markups: [{ i
 const rec = (inner) => `<header class="fh-record" data-fh="REC-1.1"><span class="fh-record__mark" data-fh-slot="mark"></span><h2 class="fh-record__title" data-fh-slot="title">T</h2><p class="fh-record__sub" data-fh-slot="sub">S</p>${inner}</header>`;
 const has = (r, rule) => r.errors.some((e) => e.startsWith(rule));
 
-const ok = run(rec(`<div class="fh-stack"><button class="fh-button" data-fh="BTN-2.2" data-fh-slot="actions">Go</button></div>`));
+const ok = run(rec(`<div class="fh-vcluster"><button class="fh-button" data-fh="BTN-2.2" data-fh-slot="actions">Go</button></div>`));
 expect(!ok.errors.length, `a marked record fails: ${ok.errors.join("; ")}`);
 expect(ok.edges.length === 1 && ok.edges[0].parent === "REC-1.1" && ok.edges[0].child === "BTN-2.2" && ok.edges[0].slot === "actions" && ok.edges[0].order === 1, "the record's button is one composition, through the stack");
 expect(has(run(rec(`<button class="fh-button" data-fh-slot="actions">Go</button>`)), "M1"), "M1: an unmarked button passes");
@@ -32,7 +32,7 @@ expect(has(run(`<span class="fh-chip" data-fh="CHP"><header class="fh-record" da
 expect(!has(run(`<div class="fh-input-group" data-fh="FLD-4.1"><span class="fh-value" data-fh="VAL-1.1"></span></div>`), "M5"), "M5: a listed layer exception (FLD > VAL) fails");
 expect(!has(run(`<span class="fh-value" data-fh="VAL-1.1"><ul class="fh-files" data-fh="SFL-2.1"></ul></span>`), "M5"), "M5: a split part (SFL-2.1, ranked part in layers) fails inside a field");
 expect(has(run(`<span class="fh-value" data-fh="VAL-1.1"><ul class="fh-files" data-fh="SFL"></ul></span>`), "M5"), "M5: the section (SFL) passes inside a field");
-expect(has(run(rec(`<div class="fh-stack" data-fh-slot="actions"><button class="fh-button" data-fh="BTN-2.2" data-fh-slot="actions">Go</button></div>`)), "M6"), "M6: a slot on a layout element passes");
+expect(has(run(rec(`<div class="fh-vcluster" data-fh-slot="actions"><button class="fh-button" data-fh="BTN-2.2" data-fh-slot="actions">Go</button></div>`)), "M6"), "M6: a slot on a layout element passes");
 
 // M8 to M10 run on the emitted compositions, as Helm's guards (migration 480) see them.
 const gc = { families: {
