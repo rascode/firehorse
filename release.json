@@ -2557,10 +2557,6 @@
       "status": "live"
     },
     {
-      "path": "/stacks/",
-      "status": "live"
-    },
-    {
       "path": "/guidelines/",
       "status": "live"
     },
@@ -2601,7 +2597,7 @@
       "status": "hold"
     },
     {
-      "path": "/stacks/sections/",
+      "path": "/components/sections/",
       "status": "hold"
     },
     {
@@ -2621,24 +2617,32 @@
       "status": "hold"
     },
     {
-      "path": "/tokens/",
+      "path": "/fireharchy/",
       "status": "live"
     },
     {
-      "path": "/parts/",
+      "path": "/settings/",
       "status": "live"
     },
     {
-      "path": "/patterns/",
+      "path": "/segments/",
       "status": "live"
     },
     {
-      "path": "/sections/",
+      "path": "/composites/",
       "status": "live"
     },
     {
-      "path": "/layouts/",
+      "path": "/components/",
       "status": "live"
+    },
+    {
+      "path": "/structures/",
+      "status": "hold"
+    },
+    {
+      "path": "/templates/",
+      "status": "hold"
     },
     {
       "path": "/licensing/",

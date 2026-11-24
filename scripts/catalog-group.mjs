@@ -1,5 +1,5 @@
 // catalog-group — named Index group: tile grid of items (item-address-plan.md).
-import { shownStatus, tierOf } from "./release.mjs";
+import { dropHeldLinks, shownStatus, tierOf } from "./release.mjs";
 import { entriesOf, oneSize } from "./specimen.mjs";
 import { esc, icon, header, footer, work, familyPath, catalogPath, agentButton, agentDialog } from "./levels.mjs";
 import { itemHref, leversFromMarkup } from "./addresses.mjs";
@@ -40,7 +40,7 @@ export function catalogGroupMain(index, l, lf, g, gi, groups) {
   return `<!-- catalog-group: ${g.id} at ${groupPath} · item-address-plan.md -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&amp;family=Geist+Mono:wght@400;500;600;700;800&amp;display=swap">
 <div class="sx lv lv--fam lv--group" data-fh-type="geist" data-lv="${l.tone}" data-fam="${lf.id}" data-catalog-group data-group-id="${g.id}">
-${header(l)}
+${dropHeldLinks(header(l))}
 <div class="fam-hero sx-bp">
 ${crumb}
 <section class="sx-ttl" aria-labelledby="cat-group-title"><div>

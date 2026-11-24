@@ -131,6 +131,10 @@ export const dropNulls = (n) => {
   else if (n && typeof n === "object") for (const k of Object.keys(n)) n[k] === null ? delete n[k] : dropNulls(n[k]);
   return n;
 };
+/** A lightningcss visitor that rebases the art url()s. Source sheets name the art from where they sit
+ *  (src/components/forms/auth.css: ../../art/…), which is what the development export condition serves; the
+ *  built sheets sit beside dist/art and dist/full/art, so a bundled sheet names art/…. */
+export const rebaseArt = { Url: (u) => ({ ...u, url: u.url.replace(/^(\.\.\/)+art\//, "art/") }) };
 /** A lightningcss visitor that removes every selector naming a held class. stats counts what went. */
 export const stripHeld = (held, stats = { rules: 0, selectors: 0 }) => ({
   Rule: {

@@ -94,7 +94,7 @@
 | `NAV` | Navigation | composite | Bars & tabs | 1 Nav links (4) · 2 Search (1) · 3 Stepper (1) · 4 Pagination (1) · 5 Sidenav (2) | [open](https://firehorse.design/undefined/) |
 | `MEG` | Mega panel | composite | Drawers & menus | 1 Default (1) · 2 Headed (1) · 3 Tile panel (1) | [open](https://firehorse.design/undefined/) |
 | `DRW` | Drawer | composite | Drawers & menus | 1 Drawer (1) | [open](https://firehorse.design/undefined/) |
-| `DRP` | Menu | composite | Drawers & menus | 1 Default (2) · 2 Tile menu (1) · 3 Context menu (1) · 4 Rich menu (1) | [open](https://firehorse.design/components/menus-as-rows/) |
+| `DRP` | Menu | composite | Drawers & menus | 1 Default (2) · 2 Tile menu (1) · 3 Context menu (1) · 4 Rich menu (1) | [open](https://firehorse.design/composites/menus-as-rows/) |
 | `ACC` | Accordion | composite | Overlays & feedback | — | [open](https://firehorse.design/undefined/) |
 | `DLG` | Dialog, menu, toast | composite | Overlays & feedback | — | [open](https://firehorse.design/undefined/) |
 | `IND` | Indicator | part | Overlays & feedback | 1 Spinner (2) · 2 Skeleton (3) · 3 Progress (3) · 4 Meter (3) · 5 Ring (2) | [open](https://firehorse.design/segments/indicator/) |
@@ -2442,7 +2442,7 @@ The flagship tile: a bold title and its line at the top, a wide gap, the figure 
 
 ### MET-3 · Icon looks
 
-The tile's icon sits in the Icon cube (CUB-4), the same part as the sidebar's rows, so the two read as one system. Solid is the default; fh-cube--soft is the tint with no frame and fh-cube--outline the dashed frame. Every cube names its own look.
+The tile's icon sits in the Icon cube (CUB-1.5), the same part as the sidebar's rows, so the two read as one system. Solid is the default; fh-cube--soft is the tint with no frame and fh-cube--outline the dashed frame. Every cube names its own look.
 
 #### MET-3.1 · Solid
 

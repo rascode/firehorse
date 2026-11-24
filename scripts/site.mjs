@@ -10,6 +10,7 @@ import { sourceFiles } from "./developer.mjs";
 // release.json decides what is built: the public build (default) leaves held pages, demos, links and field types
 // out; --all (or FH_RELEASE=all) builds everything with a Held / Draft / Pro chip, for a local preview.
 import { showAll, fieldGroups, fieldTypeStatus, chip, isLivePage, heldLinks, isPublic } from "./release.mjs";
+import { LEVEL, levelByKey } from "./levels-keys.mjs";
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const out = process.env.FH_SITE_OUT ?? join(root, "site/dist"); // FH_SITE_OUT: build elsewhere (e.g. where site/dist can't be cleared)
 rmSync(out, { recursive: true, force: true });
@@ -193,10 +194,11 @@ cp(showAll && existsSync(join(root, "dist/full/index.json")) ? "dist/full/index.
 cp("schema/mappings.json", "schema.json");
 if (existsSync(join(root, "site/data/references.json")) && isLivePage("/references/")) cp("site/data/references.json", "references.json");
 if (existsSync(join(root, "site/rig-rules.json"))) cp("site/rig-rules.json", "rig-rules.json");
-else if (existsSync(join(root, "site/data/rig-rules.json"))) cp("site/data/rig-rules.json", "rig-rules.json");
 
 const pkg = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
 const base = "https://firehorse.design";
+// agent/patterns.md is the Components level (scripts/patterns-docs.mjs); its label follows the level manifest.
+const agentLevel = levelByKey[LEVEL.components];
 const themes = JSON.parse(readFileSync(join(root, "dist/themes.json"), "utf8")).themes;
 const themeList = themes.filter((t) => !t.base).map((t) => t.label).join(", ");
 const themeLinks = themes.map((t) => `- [themes/${t.name}.css](${base}/themes/${t.name}.css): ${t.label}${t.base ? " (restores the defaults inside a themed page)" : ""}. ${t.tagline}`).join("\n");
@@ -216,7 +218,7 @@ Use it by linking ${base}/firehorse.css (or \`npm i ${base}/npm/firehorse-${pkg.
 
 - [Agent contract](${base}/agent/system.md): imports, mental model, MUST / NEVER rules, theming, self-check
 - [Component markup](${base}/agent/components.md): canonical HTML for every component and the page skeleton
-- [Design patterns](${base}/agent/patterns.md): patterns by ID (Menus as rows, Facts list): what each is made of, and its markup
+- [${agentLevel.name}](${base}/agent/patterns.md): ${agentLevel.noun ?? agentLevel.key} by ID${agentLevel.families?.length ? ` (${agentLevel.families.map((x) => x.name).join(", ")})` : ""}: what each is made of, and its markup
 - [Firehorse Index](${base}/agent/index.md): a stable ID for every component, group and variant (CHP, CHP-1, CHP-1.2…). When a person names an ID, look it up here and use that markup
 - [Structured data](${base}/agent/schema.md): which components map to which Schema.org types, and how to generate and check the JSON-LD
 - [Index registry](${base}/index.json): every family and variant with name, classes and markup, as JSON

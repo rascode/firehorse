@@ -41,7 +41,19 @@
     "./dist/image-stack.js",
     "./dist/exploded-view.js",
     "./dist/activity-log.js",
-    "./dist/image-field.js"
+    "./dist/image-field.js",
+    "./src/js/firehorse.js",
+    "./src/js/sidecar.js",
+    "./src/js/records.js",
+    "./src/js/money.js",
+    "./src/js/tabs-nav.js",
+    "./src/js/fold.js",
+    "./src/js/account-menu.js",
+    "./src/js/crumb-menu.js",
+    "./src/js/image-stack.js",
+    "./src/js/exploded-view.js",
+    "./src/js/activity-log.js",
+    "./src/js/image-field.js"
   ],
   "style": "./dist/firehorse.css",
   "main": "./dist/tokens.js",
@@ -272,6 +284,8 @@
     "scripts/audit.mjs",
     "scripts/gen-themes.mjs",
     "scripts/export-media.mjs",
+    "site/levels.json",
+    "site/levels.export.json",
     "templates"
   ],
   "scripts": {

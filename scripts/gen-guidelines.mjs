@@ -6,9 +6,7 @@ import { fileURLToPath } from "node:url";
 import { buildExport } from "./linters/seed-data.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const src = existsSync(join(root, "site/rig-rules.json"))
-  ? join(root, "site/rig-rules.json")
-  : join(root, "site/data/rig-rules.json");
+const src = join(root, "site/rig-rules.json");
 
 const data = existsSync(src) ? JSON.parse(readFileSync(src, "utf8")) : buildExport();
 const esc = (v) =>
@@ -36,14 +34,14 @@ const sections = byTier
       .map((r) => {
         const standards = (r.standards ?? []).map((s) => {
           const role = s.cite_role === "primary" ? "primary" : "supporting";
-          return `<a class="fh-chip" href="/references/#ref-${esc(s.reference_key)}" data-cite="${role}">${esc(s.reference_key)}</a>`;
+          return `<span class="fh-chip" data-cite="${role}"><a href="/references/#ref-${esc(s.reference_key)}" data-fh-release-for="/references/" data-fh-release-as="text">${esc(s.reference_key)}</a></span>`;
         });
         const facets = (r.facets ?? []).map((f) => {
           const meta = facetMeta[f.facet_key];
           const level = meta?.recording_level_key ?? f.facet_key.split(".")[0];
           const label = meta?.label ? `${f.facet_key} · ${meta.label}` : f.facet_key;
           const req = f.requirement === "optional" ? "optional" : "required";
-          return `<a class="fh-chip" href="/${esc(level)}/" data-facet="${esc(f.facet_key)}" data-requirement="${req}" title="${esc(meta?.description || f.facet_key)}">${esc(label)}</a>`;
+          return `<span class="fh-chip" data-facet="${esc(f.facet_key)}" data-requirement="${req}" title="${esc(meta?.description || f.facet_key)}"><a href="/${esc(level)}/" data-fh-release-for="/${esc(level)}/" data-fh-release-as="text">${esc(label)}</a></span>`;
         });
         const chips = [
           facets.length > 0
@@ -78,7 +76,7 @@ const opening = `    <section id="why-rig" class="fh-section fh-section--ruled s
           <p class="fh-subtitle-1">Firehorse is not a design template judged by how the surface looks. It is a design system grounded in real standards and rules — adhered to in the product, adjusted when modern UI, UX and development practice demand it. In effect, a new form of SDLC: the same contract for design, engineering and agents.</p>
         </header>
         <ol class="fh-steps">
-          <li><b>Standards first</b><p>Every rule cites published sources — WCAG, W3C, platform HIG, research — so the floor is shared, not invented. See the <a class="fh-link" href="/references/">references</a>.</p></li>
+          <li><b>Standards first</b><p>Every rule cites published sources — WCAG, W3C, platform HIG, research — so the floor is shared, not invented. See the <a class="fh-link" href="/references/" data-fh-release-for="/references/" data-fh-release-as="text">references</a>.</p></li>
           <li><b>Rules with reasons</b><p>Human copy, agent copy and a machine check share one key. Teams and l(int)ers argue from the same text, not from taste alone.</p></li>
           <li><b>Adapt without abandon</b><p>Overrides and facets let a product or unit diverge on purpose. Divergence is recorded, not smuggled in as one-off CSS.</p></li>
           <li><b>Ship as discipline</b><p>Helm is the SSOT; export feeds the site and the CLI. Design → rule → lint → ship is the loop — design system as software lifecycle, not a Figma handoff.</p></li>
@@ -94,7 +92,7 @@ const page = `<!--@meta {
   "title": "Guidelines · Rascode RIG",
   "description": "Firehorse is not a surface-level design template. The Rascode RIG grounds the system in real standards and rules — adhered to, and adjusted as modern UI, UX and development practice demand. A design-system SDLC.",
   "headline": "Not a template. <em>A discipline.</em>",
-  "lede": "Firehorse is a design system grounded in real standards and rules — not chrome judged from the surface. The Rascode RIG is how those rules are written, enforced and adapted: l(int)er → rule → <a class=\\"fh-link\\" href=\\"/references/\\">standard</a>. Six tiers. One contract for people, agents and CI.",
+  "lede": "Firehorse is a design system grounded in real standards and rules — not chrome judged from the surface. The Rascode RIG is how those rules are written, enforced and adapted: l(int)er → rule → <a class=\\"fh-link\\" href=\\"/references/\\" data-fh-release-for=\\"/references/\\" data-fh-release-as=\\"text\\">standard</a>. Six tiers. One contract for people, agents and CI.",
   "scripts": [],
   "icon": "book-open",
   "summary": [

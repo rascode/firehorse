@@ -814,7 +814,7 @@
       ],
       "facts": [
         [
-          18,
+          20,
           "teal",
           "Composites",
           "Heading group to Table"
@@ -850,6 +850,10 @@
         [
           "data",
           "Data"
+        ],
+        [
+          "menus",
+          "Menus"
         ]
       ],
       "families": [
@@ -1003,6 +1007,21 @@
           "directory": "value"
         },
         {
+          "id": "CUB-3",
+          "slug": "facts-list",
+          "name": "Facts list",
+          "group": "content",
+          "icon": "list-checks",
+          "tone": "amber",
+          "meta": "Made of Cube cards",
+          "status": "live",
+          "size": "lg",
+          "blurb": "Figures with their labels, in a row or a grid. The fact strip on every level page is one.",
+          "stage": "<span class=\"lv-facts3\"><span class=\"lv-fig\"><b class=\"fh-cube lv-num\" data-tone=\"sky\">9</b><span><b>Settings</b><span class=\"lv-mono\">sets</span></span></span><span class=\"lv-fig\"><b class=\"fh-cube lv-num\" data-tone=\"violet\">17</b><span><b>Segments</b><span class=\"lv-mono\">live</span></span></span><span class=\"lv-fig\"><b class=\"fh-cube lv-num\" data-tone=\"teal\">14</b><span><b>Composites</b><span class=\"lv-mono\">live</span></span></span></span>",
+          "oldSlug": "facts-lists",
+          "directory": "value"
+        },
+        {
           "id": "ACR",
           "slug": "action-rail",
           "name": "Action rail",
@@ -1114,39 +1133,28 @@
           "stage": "<span class=\"lv-tbl\"><b>Name</b><b>Stage</b><b>Value</b><span>Acme</span><span>Won</span><span>$12k</span></span>",
           "oldSlug": "table-components",
           "directory": "data"
+        },
+        {
+          "id": "DRP",
+          "slug": "menus-as-rows",
+          "name": "Menus as rows",
+          "group": "menus",
+          "icon": "list",
+          "tone": "amber",
+          "meta": "Made of Option, Row, Button",
+          "status": "live",
+          "blurb": "Every menu in Firehorse is a list of option rows: the button menu, the ⌘K palette and the row actions.",
+          "stage": "<span class=\"lv-col lv-menu lv-menu--card\"><span class=\"lv-opt lv-opt--tint\"><i class=\"fh-icon fh-icon--pencil\" aria-hidden=\"true\"></i>Edit<span class=\"lv-mono lv-push\">E</span></span><span class=\"lv-opt\"><i class=\"fh-icon fh-icon--copy\" aria-hidden=\"true\"></i>Duplicate<span class=\"lv-mono lv-push\">D</span></span><span class=\"lv-opt\"><i class=\"fh-icon fh-icon--archive\" aria-hidden=\"true\"></i>Archive<span class=\"lv-mono lv-push\">A</span></span></span>",
+          "oldSlug": "menus-as-rows",
+          "directory": "overlay"
         }
       ],
       "upNext": {
-        "text": "Composites put to work on a real need. A menu is a list of option rows; a facts list is a run of cube cards.",
-        "button": "See the components",
-        "cards": [
-          {
-            "id": "DRP",
-            "name": "Menus as rows",
-            "icon": "list",
-            "tone": "amber",
-            "blurb": "Any menu, built from option rows.",
-            "madeOf": [
-              "Option",
-              "Row"
-            ],
-            "stage": "<span class=\"lv-col lv-menu\"><span class=\"lv-opt lv-opt--on\">Edit</span><span class=\"lv-opt\">Duplicate</span></span>"
-          },
-          {
-            "id": "CUB-3",
-            "name": "Facts list",
-            "icon": "list-checks",
-            "tone": "amber",
-            "blurb": "Figures with labels, in a row or a grid.",
-            "madeOf": [
-              "Cube cards"
-            ],
-            "stage": "<span class=\"lv-row\"><b class=\"fh-cube lv-num\" data-tone=\"amber\">2</b><b class=\"fh-cube lv-num\" data-tone=\"teal\">14</b></span>"
-          }
-        ],
+        "soon": true,
+        "text": "Composites put to work on a real need: a menu as a list of option rows, a facts list as a run of cube cards. No family is at the Components layer yet.",
         "all": [
-          "Every component, A to Z",
-          "Two components in V1, each with its exploded view."
+          "Coming soon",
+          "Components are built only from composites. The first ones land here when Helm assigns a family to the Components layer."
         ]
       },
       "band": {
@@ -1260,13 +1268,13 @@
       ],
       "facts": [
         [
-          2,
+          0,
           "amber",
           "Components",
           "In V1"
         ],
         [
-          18,
+          20,
           "teal",
           "Composites",
           "To build from"
@@ -1284,47 +1292,8 @@
           "Markup and CSS only"
         ]
       ],
-      "groups": [
-        [
-          "menus",
-          "Menus"
-        ],
-        [
-          "facts",
-          "Facts"
-        ]
-      ],
-      "families": [
-        {
-          "id": "DRP",
-          "slug": "menus-as-rows",
-          "name": "Menus as rows",
-          "group": "menus",
-          "icon": "list",
-          "tone": "amber",
-          "meta": "Made of Option, Row, Button",
-          "status": "live",
-          "blurb": "Every menu in Firehorse is a list of option rows: the button menu, the ⌘K palette and the row actions.",
-          "stage": "<span class=\"lv-col lv-menu lv-menu--card\"><span class=\"lv-opt lv-opt--tint\"><i class=\"fh-icon fh-icon--pencil\" aria-hidden=\"true\"></i>Edit<span class=\"lv-mono lv-push\">E</span></span><span class=\"lv-opt\"><i class=\"fh-icon fh-icon--copy\" aria-hidden=\"true\"></i>Duplicate<span class=\"lv-mono lv-push\">D</span></span><span class=\"lv-opt\"><i class=\"fh-icon fh-icon--archive\" aria-hidden=\"true\"></i>Archive<span class=\"lv-mono lv-push\">A</span></span></span>",
-          "oldSlug": "menus-as-rows",
-          "directory": "menu"
-        },
-        {
-          "id": "CUB-3",
-          "slug": "facts-list",
-          "name": "Facts list",
-          "group": "facts",
-          "icon": "list-checks",
-          "tone": "amber",
-          "meta": "Made of Cube cards",
-          "status": "live",
-          "size": "lg",
-          "blurb": "Figures with their labels, in a row or a grid. The fact strip on every level page is one.",
-          "stage": "<span class=\"lv-facts3\"><span class=\"lv-fig\"><b class=\"fh-cube lv-num\" data-tone=\"sky\">9</b><span><b>Settings</b><span class=\"lv-mono\">sets</span></span></span><span class=\"lv-fig\"><b class=\"fh-cube lv-num\" data-tone=\"violet\">17</b><span><b>Segments</b><span class=\"lv-mono\">live</span></span></span><span class=\"lv-fig\"><b class=\"fh-cube lv-num\" data-tone=\"teal\">14</b><span><b>Composites</b><span class=\"lv-mono\">live</span></span></span></span>",
-          "oldSlug": "facts-lists",
-          "directory": "value"
-        }
-      ],
+      "groups": [],
+      "families": [],
       "upNext": {
         "soon": true,
         "text": "Full strips of a page, built from components: a welcome banner, a contact area, a footer. Structures and Templates land after V1.",

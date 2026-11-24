@@ -9,7 +9,6 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "../..");
 export function loadRigExport() {
   const candidates = [
     join(root, "site/rig-rules.json"),
-    join(root, "site/data/rig-rules.json"),
   ];
   for (const p of candidates) {
     if (existsSync(p)) {

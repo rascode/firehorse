@@ -282,7 +282,7 @@ const KC_LINKS = [
   { re: /\b(stable|blog|news|updates?|subscribe|newsletter|changelog|release)\b/, a: "News, release notes and deep dives live in The Stable. Subscribe there and they come to you.", href: "/stable/", label: "The Stable" },
   { re: /\b(human|person|hire|custom|build it for me|work with|consult|justin)\b/, a: "For a build, a theme or a second pair of eyes, Rascode does that work. I'll point you to the door.", href: "/#services", label: "Work with Rascode" },
   { re: /\b(agent|claude|cursor|chatgpt|llm|ai)\b.*\b(read|use|build|files?)\b|\bllms\.txt\b/, a: "Your agent reads three files: the contract, the markup and the index. Hand it an ID and it knows exactly what to build.", href: "/agent/index.md", label: "agent/index.md" },
-  { re: /\b(who are you|your name|what are you|kc)\b/, a: "KC. I'm the Firehorse: wild by nature, steady at work. I know every component by name and number. Describe what you're after and I'll give you its ID.", href: "/stacks/#index", label: "The index" },
+  { re: /\b(who are you|your name|what are you|kc)\b/, a: "KC. I'm the Firehorse: wild by nature, steady at work. I know every component by name and number. Describe what you're after and I'll give you its ID.", href: "/agent/index.md", label: "The index" },
 ];
 function kcAnswer(q, list) {
   const asked = q.toUpperCase().match(/\b[A-Z]{3}(?:-\d+(?:\.\d+)?)?\b/g) ?? [];
@@ -299,7 +299,7 @@ function kcAnswer(q, list) {
     if (e.kind === "variant") s += 0.2;
     return [s, e];
   }).filter(([s]) => s >= 3).sort((a, b) => b[0] - a[0]).slice(0, 4).map(([, e]) => e);
-  if (!scored.length) return { text: "Nothing in the index answers to that. Try another word, or browse the full index.", link: { href: "/stacks/#index", label: "Open the index" } };
+  if (!scored.length) return { text: "Nothing in the index answers to that. Try another word, or browse the full index.", link: { href: "/agent/index.md", label: "Open the index" } };
   return { text: scored.length === 1 ? "That's this one:" : "Here's what fits, best first:", hits: scored };
 }
 function mountKC(list) {

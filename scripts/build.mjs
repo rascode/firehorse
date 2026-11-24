@@ -20,7 +20,7 @@ const modern = browserslistToTargets(browserslist(["chrome >= 123", "edge >= 123
 const compat = browserslistToTargets(browserslist(["chrome >= 108", "firefox >= 115", "safari >= 16.4", "ios_saf >= 16.4"]));
 
 function build(entry, out, targets, minify) {
-  const { code, warnings } = bundle({ filename: entry, targets, minify, sourceMap: false });
+  const { code, warnings } = bundle({ filename: entry, targets, minify, sourceMap: false, visitor: rebaseArt });
   for (const w of warnings) if (!/scroll-(marker|button)/.test(w.message)) console.warn(`warn ${basename(entry)}: ${w.message}`);
   writeFileSync(out, code);
   return code.length;
@@ -33,7 +33,7 @@ const sizes = {};
 // Index, so the Index is written first, straight from the docs pages (gen-index --dist: the two index.json files,
 // no ledger, no agent docs). That keeps `npm run build` working on a clean dist.
 execFileSync(process.execPath, [join(root, "scripts/gen-index.mjs"), "--dist"], { stdio: "inherit" });
-const { plan, publicEntry, stripHeld, bundleFrom, PUBLIC_ENTRY } = await import("./builds.mjs");
+const { plan, publicEntry, stripHeld, rebaseArt, bundleFrom, PUBLIC_ENTRY } = await import("./builds.mjs");
 const full = join(dist, "full");
 mkdirSync(full, { recursive: true });
 const entry = join(src, "firehorse.css");
@@ -48,7 +48,7 @@ const p = plan();
 const pubCss = publicEntry(p);
 async function buildPublic(out, targets, minify) {
   const stats = { rules: 0, selectors: 0 };
-  const { code, warnings } = await bundleFrom(PUBLIC_ENTRY, pubCss, { targets, minify, visitor: stripHeld(p.heldClasses, stats) });
+  const { code, warnings } = await bundleFrom(PUBLIC_ENTRY, pubCss, { targets, minify, visitor: { ...stripHeld(p.heldClasses, stats), ...rebaseArt } });
   for (const w of warnings) if (!/scroll-(marker|button)/.test(w.message)) console.warn(`warn firehorse.css (public): ${w.message}`);
   writeFileSync(out, code);
   return { size: code.length, stats };

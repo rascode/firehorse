@@ -20,9 +20,9 @@ Index-ledger ID moves (`index-ledger.json` `moved`) are a separate concern (reti
 | Site level `components` (Components) | **`stacks` (Stacks)** — URL `/stacks/…` |
 | Singular badge / KIND | **Stack** |
 | Index layer | stays **`composite`** (data word ≠ site word) |
-| `fh-vcluster` | **`fh-vcluster`** |
-| `fh-hcluster` | **`fh-hcluster`** |
-| Bare `fh-hcluster` / `fh-vcluster` | **gone** — parity pair only (Apple VStack / HStack style) |
+| `fh-stack` (and `fh-stack--2xs` … `--2xl`) | **`fh-vcluster`** (`fh-vcluster--2xs` … `--2xl`) |
+| `fh-cluster` (and `fh-cluster--between`, `--end`) | **`fh-hcluster`** (`fh-hcluster--between`, `--end`) |
+| Bare `fh-stack` / `fh-cluster` | **gone** — parity pair only (Apple VStack / HStack style) |
 | Old `/stacks/…` and prior rename ghosts | **delete** — no `moved-pages` entries |
 | Level keys in builders | **`LEVEL.*` constants** from one module; no string literals for level keys |
 | Config visibility | **Helm › Firehorse › Levels** — not buried only in code |
@@ -53,7 +53,7 @@ Layout modifiers that use English “stacked” (`fh-segment--stack`, `--stacked
 
 3. **Layout rename**
    - CSS: `primitives.css` (and any other selectors).
-   - Index / demos / agent markdown / site pages: every `fh-vcluster` → `fh-vcluster`, every `fh-hcluster` → `fh-hcluster` (including `--between` / `--end` → `fh-hcluster--*`, gap size modifiers on vcluster).
+   - Index / demos / agent markdown / site pages: every `fh-stack` → `fh-vcluster`, every `fh-cluster` → `fh-hcluster` (including `--between` / `--end` → `fh-hcluster--*`, gap size modifiers on vcluster).
    - CLS family docs: Cluster → describe as horizontal cluster (`fh-hcluster`); note vertical cousin `fh-vcluster`.
    - Layout essay `/layout/stack/` → rename path/copy to the vcluster story (no “stack” in the URL if it fights the level — e.g. `/layout/vcluster/` or fold under a clusters layout page). Prefer one clear layout docs home for the pair.
 
@@ -64,13 +64,13 @@ Layout modifiers that use English “stacked” (`fh-segment--stack`, `--stacked
 
 5. **Broken-link sweep**
    - Run site build with link check if available (`site.mjs --check` / equivalent); fix real dead anchors where cheap, or report the list.
-   - Sweep agent `*.md`, plan docs, and hand pages for `/stacks/`, old plural family slugs, `fh-vcluster`, bare `fh-hcluster`.
+   - Sweep agent `*.md`, plan docs, and hand pages for `/stacks/`, old plural family slugs, `fh-stack`, bare `fh-cluster`.
    - For catalog paths that only exist when generated: confirm dist contains the canonical page; do not leave a forward stub at an old path.
 
 6. **Verify**
    - `FH_RELEASE=all node scripts/site.mjs`.
    - Spot-check `/stacks/`, `/stacks/field/dictation/`, a size-row demo using `fh-hcluster`, a form column using `fh-vcluster`.
-   - Grep: zero `fh-vcluster`, bare `fh-hcluster` (as class), site `/stacks/`, and empty (or absent) catalog `moved-pages` forwards.
+   - Grep: zero `fh-stack`, bare `fh-cluster` (as class), site `/stacks/`, and empty (or absent) catalog `moved-pages` forwards.
 
 ### Out
 
@@ -84,7 +84,7 @@ Layout modifiers that use English “stacked” (`fh-segment--stack`, `--stacked
 
 1. Land `LEVEL.*` + wire builders + Helm Levels surface (or stub that lands in-thread).
 2. Rename level `components` → `stacks`; rebuild; fix all source links.
-3. Rename `fh-vcluster` / `fh-hcluster` → `fh-vcluster` / `fh-hcluster`; fix layout pages.
+3. Rename `fh-stack` / `fh-cluster` → `fh-vcluster` / `fh-hcluster`; fix layout pages.
 4. Purge `moved-pages` catalog forwards + any sibling forward emit for address renames.
 5. Broken-link sweep; fix sources; report anything that can’t be auto-fixed.
 6. Grep clean + click-through verify + short CHANGELOG under Unreleased.
@@ -108,7 +108,7 @@ Firehorse: execute design/paths/stacks-rename-plan.md (local only).
 
 Locked decisions:
 - Level components → stacks (Stacks). Singular badge: Stack. Index layer stays composite.
-- fh-vcluster → fh-vcluster. fh-hcluster → fh-hcluster. No bare fh-vcluster/fh-hcluster left. Parity pair only.
+- fh-stack → fh-vcluster. fh-cluster → fh-hcluster. No bare fh-stack/fh-cluster left. Parity pair only.
 - Clean slate: no forwards, no moved-pages for renames. Purge existing catalog moved-pages debt. Update source links instead. Old paths die.
 - Full broken-link sweep after renames; fix pointers in the open; report what can’t be fixed. No ghost forward HTML.
 - Bake LEVEL.* (from levels.json) into builders so level keys are never string-literal haystacks.

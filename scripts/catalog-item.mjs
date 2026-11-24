@@ -1,7 +1,7 @@
 // catalog-item — one specimen + interactive lever rail (item-address-plan.md).
 // Visual chrome from live family/variant landings (sx-crumb, fam-hero, fh-segment).
 // Levers sit in a sticky side rail: change show-state without covering the specimen.
-import { shownStatus, tierOf } from "./release.mjs";
+import { dropHeldLinks, shownStatus, tierOf } from "./release.mjs";
 import { tokensOf, familyValues, oneSize, renderedCopy, explodedView, askLine, EXPLODED_LAYERS } from "./specimen.mjs";
 import { LAYOUT } from "./fh-tag.mjs";
 import { esc, icon, header, footer, work, familyPath, catalogPath, agentButton, agentDialog } from "./levels.mjs";
@@ -122,7 +122,7 @@ ${badges}
   return `<!-- catalog-item: ${v.id} at ${itemPath} · item-address-plan.md -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&amp;family=Geist+Mono:wght@400;500;600;700;800&amp;display=swap">
 <div class="sx lv lv--fam lv--item" data-fh-type="geist" data-lv="${l.tone}" data-fam="${lf.id}" data-catalog-item data-item-id="${v.id}" data-item-root="${root ?? ""}">
-${header(l)}
+${dropHeldLinks(header(l))}
 <div class="cat-item sx-bp">
 <div class="cat-item__main">
 ${hero}

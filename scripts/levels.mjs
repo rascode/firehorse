@@ -172,7 +172,7 @@ const header = (l) => `<nav class="hx-meter" aria-label="Firehorse levels">${lev
   const cur = x === l;
   const done = j < levels.indexOf(l);
   // Wave 6 (Rascode, 23:36): the number in a cube, in its own level's colour (lv-keep keeps it out of the page's one colour).
-  return `<a href="${href(x)}"${cur ? ` aria-current="page"` : ""}${done ? ` class="done"` : ""}><span class="lv-keep hx-cube" data-fh-size="sm"><b class="fh-cube" data-tone="${x.tone}" data-fh="CUB-1.2">${x.n}</b></span><b>${label(x)}</b></a>`;
+  return `<a href="${href(x)}" data-fh-release-for="${href(x)}"${cur ? ` aria-current="page"` : ""}${done ? ` class="done"` : ""}><span class="lv-keep hx-cube" data-fh-size="sm"><b class="fh-cube" data-tone="${x.tone}" data-fh="CUB-1.2">${x.n}</b></span><b>${label(x)}</b></a>`;
 }).join("")}</nav>`;
 
 const facts = (l) => `<div class="sx-facts" data-fh-size="lg">${l.facts.map(([n, tone, h, p]) =>
@@ -207,11 +207,11 @@ function upNext(l) {
   const x = l.upNext;
   const head = `<div class="up-l"><div><span class="sx-mono">Up one level · ${u.n}${x.soon ? " · Coming soon" : ""}</span><h2>${u.name}</h2><p>${x.text}</p></div>`;
   if (x.soon) {
-    return `<section class="up sx-bp" aria-label="Up one level: ${u.name}" data-lv-up="${u.tone}">${head}</div>
+    return `<section class="up sx-bp" aria-label="Up one level: ${u.name}" data-fh-release-for="${href(u)}" data-lv-up="${u.tone}">${head}</div>
 <div class="up-r up-r--one"><a class="up-card up-all sx-bp" href="${href(u)}"><span class="sx-mono">${u.n} · ${label(u)}</span><div><h3>${x.all[0]}</h3><p>${x.all[1]}</p></div><span data-fh-size="sm"><span class="fh-button fh-button--pill">See what is coming</span></span></a></div></section>`;
   }
   const card = (c) => `<a class="up-card" href="${href(u)}"><div class="sx-stage" data-fh-size="md"><span class="sx-mono sx-stage__id">${c.id}</span>${c.stage}</div><div class="sx-blk">${cube(c.icon, c.tone)}<div><h3>${c.name}</h3><p>${c.blurb}</p></div></div><div class="up-made"><span class="sx-mono">Made of</span><span data-fh-size="sm" class="lv-row">${c.madeOf.map((m) => `<span class="fh-badge fh-badge--label">${m}</span>`).join("")}</span></div></a>`;
-  return `<section class="up sx-bp" aria-label="Up one level: ${u.name}" data-lv-up="${u.tone}">${head}<div data-fh-size="md"><a class="fh-button fh-button--etched" href="${href(u)}">${x.button}</a></div></div>
+  return `<section class="up sx-bp" aria-label="Up one level: ${u.name}" data-fh-release-for="${href(u)}" data-lv-up="${u.tone}">${head}<div data-fh-size="md"><a class="fh-button fh-button--etched" href="${href(u)}">${x.button}</a></div></div>
 <div class="up-r">${x.cards.map(card).join("")}<a class="up-card up-all sx-bp" href="${href(u)}"><span class="sx-mono">${u.n} · ${u.name}</span><div><h3>${x.all[0]}</h3><p>${x.all[1]}</p></div><span data-fh-size="sm"><span class="fh-button fh-button--pill">Open the list</span></span></a></div></section>`;
 }
 
@@ -222,7 +222,7 @@ const band = (l) => `<section class="sx-band"><div><span class="sx-mono">${l.ban
 const soon = (l) => `<section class="cs"><div class="cs-card sx-bp"><span class="sx-mono cs-ink">${l.n} · Coming soon</span><h2>${l.name} land after V1.</h2><p>${l.soonText}</p>
 <form class="cs-form" data-fh-size="lg" action="https://rascode.dev" method="get"><div class="fh-field"><label for="lv-notify">Email</label><input class="fh-input" id="lv-notify" name="email" type="email" autocomplete="email" placeholder="you@company.com"></div><button class="fh-button" type="submit">Tell me when</button></form></div>
 <div class="cs-card"><span class="sx-mono">The V1 release</span><h2>Four levels, ready now.</h2><p>V1 ships settings, segments, composites and components.</p>
-<div class="cs-lv">${levels.filter((x) => x.v1).map((x) => `<a href="${href(x)}" data-tone="${x.tone}"><b>${x.n}</b>${x.name}<small class="sx-mono">In V1</small></a>`).join("")}</div></div></section>`;
+<div class="cs-lv">${levels.filter((x) => x.v1).map((x) => `<a href="${href(x)}" data-fh-release-for="${href(x)}" data-tone="${x.tone}"><b>${x.n}</b>${x.name}<small class="sx-mono">In V1</small></a>`).join("")}</div></div></section>`;
 
 function leverRow(x, { owned, levelTone }) {
   const chain = overrideChain(x.key);
