@@ -27,7 +27,7 @@ const tools = await client.listTools();
 const names = new Set(tools.tools.map((t) => t.name));
 for (const n of [
   "list_families", "get_component", "search_components", "get_tokens",
-  "get_theme", "list_themes", "get_rules", "compose_page",
+  "get_theme", "list_themes", "get_rules", "compose_page", "match_component",
 ]) expect(names.has(n), `missing tool ${n}`);
 
 const families = parse(await client.callTool({ name: "list_families", arguments: {} }));
@@ -61,6 +61,10 @@ expect(typeof rules === "string" && /agent contract/i.test(rules), "get_rules re
 const page = parse(await client.callTool({ name: "compose_page", arguments: { ids: ["CHP-1.1", "BTN-1.1"] } }));
 expect(typeof page === "string" && page.includes("firehorse.css") && page.includes('name="design-system"') && page.includes("fh-chip") && page.includes("fh-button"), "compose_page stacks snippets");
 
+const match = parse(await client.callTool({ name: "match_component", arguments: { semantic_type: "entity_reference", many: true } }));
+expect(JSON.stringify(match.matches?.slice(0, 3).map((m) => m.id)) === '["DTB","TBL","LST"]', `match_component entity_reference many lists DTB, TBL, LST first (got ${match.matches?.map((m) => m.id)})`);
+expect(match.matches?.every((m) => m.confidence >= 0 && m.confidence <= 1 && m.band && m.explain), "match_component explains each score");
+
 await client.close();
 await transport.close();
 
@@ -68,4 +72,4 @@ if (errors.length) {
   console.error("✗ mcp:\n  " + errors.join("\n  "));
   process.exit(1);
 }
-console.log(`✓ mcp: ${names.size} tools, BTN-01 → BTN-1.1, public Index only, all calls returned data`);
+console.log(`✓ mcp: ${names.size} tools, BTN-01 → BTN-1.1, public Index only, match_component ranks DTB first, all calls returned data`);

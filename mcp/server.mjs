@@ -3,13 +3,15 @@
  * Firehorse MCP server — phase 1 free guide tools.
  * Data only from the package: dist/index.json, agent/*, dist/tokens.json,
  * dist/themes.json, index-ledger.json. No network calls.
+ * match_component reads the Helm exports site/gates.json and site/rig-rules.json (scripts/match.mjs).
  */
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import * as z from "zod/v4";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { loadMatchData, matchComponents } from "../scripts/match.mjs";
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const pkg = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
 
@@ -187,6 +189,23 @@ ${notes.concat(blocks).map((b) => `    ${b.replace(/\n/g, "\n    ")}`).join("\n\
 `;
 };
 
+let matchData;
+const matchComponent = ({ semantic_type, many, kind, surface, display, facets, required, include_held, limit } = {}) => {
+  if (!semantic_type) return { error: "semantic_type is required" };
+  if (!matchData) {
+    const missing = ["site/gates.json", "site/rig-rules.json"].filter((rel) => !existsSync(join(root, rel)));
+    if (missing.length) return { error: `match data is not in this install (${missing.join(", ")})` };
+    matchData = loadMatchData();
+  }
+  const result = matchComponents(matchData, {
+    semanticType: semantic_type,
+    many: !!many,
+    includeHeld: !!include_held,
+    context: { kind, surface, display, facets, required },
+  });
+  return { ...result, matches: result.matches.slice(0, limit ?? 20) };
+};
+
 export const tools = {
   list_families: listFamilies,
   get_component: getComponent,
@@ -196,6 +215,7 @@ export const tools = {
   list_themes: listThemes,
   get_rules: () => systemMd,
   compose_page: (a) => composePage(a?.ids ?? a),
+  match_component: matchComponent,
 };
 
 const server = new McpServer({ name: "firehorse", version: pkg.version });
@@ -239,6 +259,21 @@ server.registerTool("compose_page", {
   description: "HTML page linking firehorse.css from firehorse.design, with design-system meta tags, stacking snippets for the given Index IDs.",
   inputSchema: z.object({ ids: z.array(z.string()).describe("Index IDs in order") }),
 }, async ({ ids }) => text(tools.compose_page({ ids })));
+
+server.registerTool("match_component", {
+  description: "Components that can present a semantic type, ranked with a confidence 0 to 1 (strong 0.90+, fair 0.80 to 0.90, weak below) and the facets behind each score. Required facets must all match; optional facets only boost. many requires a collection; one value leaves collections out; layout never matches.",
+  inputSchema: z.object({
+    semantic_type: z.string().describe("Semantic type key, e.g. entity_reference, email, fiat_amount"),
+    many: z.boolean().optional().describe("Present many values (a collection) rather than one"),
+    kind: z.string().optional().describe("Required kind facet, key or slug: collection, container, form, …"),
+    surface: z.string().optional().describe("Optional surface facet, key or slug: interactive, reading, decorative"),
+    display: z.string().optional().describe("Optional display facet, key or slug: tabular, masked, temporal, …"),
+    facets: z.array(z.string()).optional().describe("More optional facets (full keys)"),
+    required: z.array(z.string()).optional().describe("More required facets (full keys)"),
+    include_held: z.boolean().optional().describe("Include held and draft families"),
+    limit: z.number().int().positive().optional().describe("Matches to return (default 20)"),
+  }),
+}, async (args) => text(tools.match_component(args || {})));
 
 async function main() {
   const transport = new StdioServerTransport();
