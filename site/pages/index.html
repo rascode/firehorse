@@ -62,7 +62,7 @@
 <a class="fh-nav__link" href="/components/"><span class="fh-roll">Design patterns</span></a>
 </div>
 </nav>
-<div class="hc-right"><p class="fh-eyebrow-pill fh-eyebrow-pill--filled-end hc-chip" data-tone="accent" data-fh="EYE-5.4" style="margin: 0" tabindex="0" aria-label="Firehorse v1.1, no JavaScript, 82.6 KB gzip. Download from GitHub"><span class="fh-badge fh-badge--dot" aria-hidden="true"></span><span class="fh-eyebrow-pill__seg"><strong>v1.1</strong></span><span class="fh-eyebrow-pill__seg">No JS</span><span class="fh-eyebrow-pill__seg"><strong>82.6 KB</strong> gzip</span><a class="fh-eyebrow-pill__seg" href="https://github.com/rascode/firehorse" rel="noopener"><strong class="hc-dl">Download</strong><i class="fh-icon fh-icon--arrow-right hc-dl-go" aria-hidden="true"></i></a></p><button type="button" class="site-mode" data-site-mode data-mode="dark" aria-label="Theme: dark"><span class="site-mode__opt" data-mode="dark">Dark</span><span class="site-mode__opt" data-mode="light">Light</span><span class="site-mode__opt" data-mode="auto">Auto</span></button></div>
+<div class="hc-right"><p class="fh-eyebrow-pill fh-eyebrow-pill--filled-end hc-chip" data-tone="accent" data-fh="EYE-5.4" style="margin: 0" tabindex="0" aria-label="Firehorse v1.1, open source, 82.6 KB gzip. Download from GitHub"><span class="fh-badge fh-badge--dot" aria-hidden="true"></span><span class="fh-eyebrow-pill__seg"><strong>v1.1</strong></span><span class="fh-eyebrow-pill__seg">Open source</span><span class="fh-eyebrow-pill__seg"><strong>82.6 KB</strong> gzip</span><a class="fh-eyebrow-pill__seg" href="https://github.com/rascode/firehorse" rel="noopener"><strong class="hc-dl">Download</strong><i class="fh-icon fh-icon--arrow-right hc-dl-go" aria-hidden="true"></i></a></p><button type="button" class="site-mode" data-site-mode data-mode="dark" aria-label="Theme: dark"><span class="site-mode__opt" data-mode="dark">Dark</span><span class="site-mode__opt" data-mode="light">Light</span><span class="site-mode__opt" data-mode="auto">Auto</span></button></div>
 </div>
 <div class="hc-lock fh-masthead fh-masthead--lockup" data-fh="MST-2.1">
 <div class="hc-row">
@@ -233,7 +233,7 @@
 <div class="fh-accordion" data-schema="faq">
 <details name="faq">
 <summary>What is Firehorse?</summary>
-<p>A design system built in six levels: tokens, parts, components, patterns, sections and layouts. Every piece is specified, motion included, so people and agents build from the same contract instead of guessing.</p>
+<p>An open source design system built in six levels: tokens, parts, components, patterns, sections and layouts. Every piece is specified, motion included, so people and agents build from the same contract instead of guessing.</p>
 </details>
 <details name="faq">
 <summary>What is an Index ID?</summary>
@@ -245,11 +245,23 @@
 </details>
 <details name="faq">
 <summary>Is Firehorse free?</summary>
-<p>The core is MIT licensed: clone it, change it, ship it. Firehorse Pro adds a larger library and is accepting early access requests.</p>
+<p>Yes. The core is open source under the MIT license: clone it, change it, ship it. Firehorse Pro adds a larger library and is accepting early access requests.</p>
 </details>
 <details name="faq">
 <summary>Does it work with Tailwind or shadcn?</summary>
 <p>Yes. Firehorse ships bridge files for both, and <a class="fh-link" href="/guidelines/other-systems/">the guide on working with other systems</a> shows how to run them side by side.</p>
+</details>
+<details name="faq">
+<summary>Does it use Radix?</summary>
+<p>Only if you want it. The core never depends on Radix. The optional React adapter, <code>@rascode/firehorse-react</code>, uses Radix for behaviour and Firehorse classes for the look. <a class="fh-link" href="/guidelines/other-systems/#radix">See how to use it</a>.</p>
+</details>
+<details name="faq">
+<summary>Does Firehorse use JavaScript?</summary>
+<p>The styling is CSS and works without it: accordions, dialogs and menus are native HTML. A few interactive components (data tables, menus, the exploded view, the app shell) add small optional scripts, bundled as <code>firehorse.js</code>.</p>
+</details>
+<details name="faq">
+<summary>What does Firehorse depend on?</summary>
+<p>The CSS has no dependencies: no Tailwind, no CSS library. The package's command line tools and MCP server use the MCP SDK, an HTML parser and zod. The React adapter adds React and Radix.</p>
 </details>
 </div>
 </section>

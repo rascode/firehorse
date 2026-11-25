@@ -1,0 +1,166 @@
+{
+  "note": "Approved dependencies for Firehorse core, the React adapter and Pro. scripts/check-deps.mjs fails the build on any package not listed here. The CSS itself has no dependencies: no CSS framework may be imported by src.",
+  "approved": [
+    {
+      "name": "@modelcontextprotocol/sdk",
+      "in": [
+        "core"
+      ],
+      "role": "runtime-tooling",
+      "why": "The Firehorse MCP server (firehorse-mcp)",
+      "url": "https://github.com/modelcontextprotocol/typescript-sdk"
+    },
+    {
+      "name": "node-html-parser",
+      "in": [
+        "core"
+      ],
+      "role": "runtime-tooling",
+      "why": "The audit and site lint read HTML",
+      "url": "https://github.com/taoqf/node-html-parser"
+    },
+    {
+      "name": "zod",
+      "in": [
+        "core"
+      ],
+      "role": "runtime-tooling",
+      "why": "MCP tool input schemas",
+      "url": "https://zod.dev"
+    },
+    {
+      "name": "ajv",
+      "in": [
+        "core"
+      ],
+      "role": "test",
+      "why": "Validates the JSON schemas in tests",
+      "url": "https://ajv.js.org"
+    },
+    {
+      "name": "browserslist",
+      "in": [
+        "core",
+        "pro"
+      ],
+      "role": "build",
+      "why": "Browser targets for the CSS build",
+      "url": "https://github.com/browserslist/browserslist"
+    },
+    {
+      "name": "lightningcss",
+      "in": [
+        "core",
+        "pro"
+      ],
+      "role": "build",
+      "why": "Bundles and minifies the CSS",
+      "url": "https://lightningcss.dev"
+    },
+    {
+      "name": "lucide-static",
+      "in": [
+        "core"
+      ],
+      "role": "build",
+      "why": "Source SVGs for the icon set (icons.css)",
+      "url": "https://lucide.dev"
+    },
+    {
+      "name": "marked",
+      "in": [
+        "core"
+      ],
+      "role": "build",
+      "why": "Renders Markdown for the docs site and agent files",
+      "url": "https://marked.js.org"
+    },
+    {
+      "name": "playwright",
+      "in": [
+        "core"
+      ],
+      "role": "test",
+      "why": "Browser tests and screenshots",
+      "url": "https://playwright.dev"
+    },
+    {
+      "name": "radix-ui",
+      "in": [
+        "react"
+      ],
+      "role": "adapter",
+      "why": "Behaviour for the optional React adapter; core never depends on it",
+      "url": "https://www.radix-ui.com"
+    },
+    {
+      "name": "react",
+      "in": [
+        "react",
+        "pro"
+      ],
+      "role": "peer",
+      "why": "The React adapter and Pro components",
+      "url": "https://react.dev"
+    },
+    {
+      "name": "react-dom",
+      "in": [
+        "react",
+        "pro"
+      ],
+      "role": "peer",
+      "why": "The React adapter and Pro components",
+      "url": "https://react.dev"
+    },
+    {
+      "name": "@types/react",
+      "in": [
+        "react",
+        "pro"
+      ],
+      "role": "types",
+      "why": "Type checking",
+      "url": "https://www.npmjs.com/package/@types/react"
+    },
+    {
+      "name": "@types/react-dom",
+      "in": [
+        "react",
+        "pro"
+      ],
+      "role": "types",
+      "why": "Type checking",
+      "url": "https://www.npmjs.com/package/@types/react-dom"
+    },
+    {
+      "name": "typescript",
+      "in": [
+        "react"
+      ],
+      "role": "build",
+      "why": "Builds the React adapter",
+      "url": "https://www.typescriptlang.org"
+    },
+    {
+      "name": "@rascode/firehorse",
+      "in": [
+        "react",
+        "pro"
+      ],
+      "role": "internal",
+      "why": "Firehorse core itself",
+      "url": "https://firehorse.design"
+    }
+  ],
+  "integrations": {
+    "note": "Opt-in bridge files under src/integrations/<name>/. They are not part of firehorse.css and may import only these packages, which the user's own project provides.",
+    "tailwind": [
+      "tailwindcss"
+    ],
+    "shadcn": [
+      "tailwindcss"
+    ]
+  },
+  "approved_by": "Justin, 2026-11-24"
+}

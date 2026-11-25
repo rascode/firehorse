@@ -1,6 +1,6 @@
 {
   "note": "RIG export. Hierarchy: l(int)er → rule → standard; facets subscribe units. Facet keys: {level} or {level}.{descendant…}.",
-  "exported_at": "2026-11-24T07:46:22.423Z",
+  "exported_at": "2026-11-25T00:32:25.303Z",
   "key_grammar": "rig.{tier_key}.{slug}; facets {recording_level}[.{ns}.{slug}]",
   "facet_key_grammar": "{level} or {level}.{descendant…} (same inheritance model as levers)",
   "hierarchy": [
@@ -793,8 +793,8 @@
       "agent_body": "Cite npm run verify text pairs. Pack may mark pending if verify is separate.",
       "check": {
         "kind": "external_verify",
-        "command": "verify",
-        "aspect": "text_contrast"
+        "aspect": "text_contrast",
+        "command": "verify"
       },
       "severity": "warn",
       "status": "active",
@@ -831,8 +831,8 @@
       "agent_body": "Verify non-text pairs; focus ring tokens must meet 3:1.",
       "check": {
         "kind": "external_verify",
-        "command": "verify",
-        "aspect": "nontext_contrast"
+        "aspect": "nontext_contrast",
+        "command": "verify"
       },
       "severity": "warn",
       "status": "active",
@@ -3801,19 +3801,19 @@
     }
   ],
   "layer_default_facets": {
-    "settings": [
-      "settings"
-    ],
-    "segments": [
-      "segments",
+    "components": [
+      "components",
       "segments.surface.interactive"
     ],
     "composites": [
       "composites"
     ],
-    "components": [
-      "components",
+    "segments": [
+      "segments",
       "segments.surface.interactive"
+    ],
+    "settings": [
+      "settings"
     ],
     "structures": [
       "structures"
@@ -3826,27 +3826,6 @@
     ]
   },
   "layer_default_rules": {
-    "settings": [
-      "rig.expression.ui_type_floor",
-      "rig.expression.contrast_text",
-      "rig.expression.color_by_role",
-      "rig.foundations.density_scales_together",
-      "rig.stewardship.defined_vars",
-      "rig.stewardship.naming_role",
-      "rig.stewardship.w3c_tokens_publish",
-      "rig.stewardship.bidirectional_layout"
-    ],
-    "segments": [
-      "rig.interaction.target_minimum",
-      "rig.interaction.focus_ring",
-      "rig.interaction.icon_only_name"
-    ],
-    "composites": [
-      "rig.foundations.inside_tighter",
-      "rig.foundations.one_gap_per_relationship",
-      "rig.foundations.one_left_edge",
-      "rig.interaction.item_chrome"
-    ],
     "components": [
       "rig.foundations.no_odd_spacing_steps",
       "rig.foundations.spacing_tokens_only",
@@ -3857,6 +3836,27 @@
       "rig.stewardship.fh_class_prefix",
       "rig.stewardship.no_important",
       "rig.stewardship.size_via_data_attr"
+    ],
+    "composites": [
+      "rig.foundations.inside_tighter",
+      "rig.foundations.one_gap_per_relationship",
+      "rig.foundations.one_left_edge",
+      "rig.interaction.item_chrome"
+    ],
+    "segments": [
+      "rig.interaction.target_minimum",
+      "rig.interaction.focus_ring",
+      "rig.interaction.icon_only_name"
+    ],
+    "settings": [
+      "rig.expression.ui_type_floor",
+      "rig.expression.contrast_text",
+      "rig.expression.color_by_role",
+      "rig.foundations.density_scales_together",
+      "rig.stewardship.defined_vars",
+      "rig.stewardship.naming_role",
+      "rig.stewardship.w3c_tokens_publish",
+      "rig.stewardship.bidirectional_layout"
     ],
     "structures": [
       "rig.edges.containers_before_dividers",
@@ -3918,5 +3918,6 @@
       "components/forms/range.css",
       "tokens/size.css"
     ]
-  }
+  },
+  "source": "helm"
 }

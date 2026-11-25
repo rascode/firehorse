@@ -8,6 +8,11 @@ import { fileURLToPath } from "node:url";
 import { execFileSync } from "node:child_process";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+
+// RIG rules come from Helm: refresh site/rig-rules.json first (keeps the committed export when Helm is unreachable).
+execFileSync(process.execPath, [join(root, "scripts/export-rig.mjs")], { stdio: "inherit" });
+// Dependency gate: only approved packages, and src imports nothing from outside Firehorse.
+execFileSync(process.execPath, [join(root, "scripts/check-deps.mjs")], { stdio: "inherit" });
 const src = join(root, "src");
 const dist = join(root, "dist");
 mkdirSync(join(dist, "themes"), { recursive: true });

@@ -95,8 +95,7 @@ body::before {
 .site-scheme > label { padding: 0.38rem 0.6rem; font-size: 0.58rem; }
 
 /* —— Hero —— */
-/* The meta pill (EYE-5.2, segmented): "No JavaScript required" shortens to
-   "No JS" when the hero is too narrow to hold the full line. */
+/* The meta pill (EYE-5.2, segmented): "Open source" stays when the hero is too narrow to hold the full line. */
 .site-hero__meta-short { display: none; }
 @container fh-frame (inline-size < 30rem) {
   .site-hero__meta-long { display: none; }

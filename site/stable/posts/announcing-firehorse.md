@@ -13,7 +13,7 @@ Every site we ship at [Rascode](https://rascode.dev) now runs on one system.
 
 Today we're open-sourcing it. Firehorse is the design system that scales, adapts and fits wherever you put it.
 
-[Firehorse](/) is a CSS-first design system: [220+ tokens](/foundations/#tokens), [80+ component families and 100+ variants](/stacks/), [light and dark built in](/theming/) and [zero viewport breakpoints](/layout/). It's [MIT licensed](https://github.com/rascode/firehorse/blob/main/LICENSE), needs no JavaScript to work, and ships [files an AI agent can read](/agents/) before it writes a line of your UI.
+[Firehorse](/) is a CSS-first design system: [220+ tokens](/foundations/#tokens), [80+ component families and 100+ variants](/stacks/), [light and dark built in](/theming/) and [zero viewport breakpoints](/layout/). It's open source under the [MIT license](https://github.com/rascode/firehorse/blob/main/LICENSE), and ships [files an AI agent can read](/agents/) before it writes a line of your UI.
 
 **TL;DR**
 - :file-text: [One stylesheet](/firehorse.css), zero required JavaScript

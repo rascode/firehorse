@@ -300,6 +300,7 @@
     "deploy:site": "npm test && npm run site && npx wrangler@4 deploy",
     "schema": "node scripts/schema.mjs $(node scripts/pages.mjs --dist)",
     "audit": "node scripts/audit.mjs",
+    "check:deps": "node scripts/check-deps.mjs",
     "tokens:adaptive": "node scripts/gen-adaptive.mjs",
     "private-check": "node scripts/private-check.mjs"
   },

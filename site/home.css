@@ -452,7 +452,7 @@ body:has(.hv3) .fh-main { padding: 0; margin: 0; }
 /* Top nav: the same space either side of the links, no etched outline, a light blur behind it. */
 .hc-nav{padding:5px 6px;border:0;background:color-mix(in oklab,var(--fh-color-canvas) 55%,transparent);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .hc-nav .fh-nav--links{margin-inline-start:0}
-/* The Download chip: one heavier word until hovered; hovering opens v1.1, No JS and the size. The arrow points down. */
+/* The Download chip: one heavier word until hovered; hovering opens v1.1, Open source and the size. The arrow points down. */
 .hc-dl{font-weight:800}
 .hc-chip > .fh-badge--dot,.hc-chip > .fh-eyebrow-pill__seg:not(:last-child){max-inline-size:0;padding-inline:0;margin-inline:0;border-inline-width:0;opacity:0;overflow:hidden;transition:max-inline-size var(--fh-duration-enter,600ms) var(--fh-ease-out,ease),opacity var(--fh-duration-base,220ms) var(--fh-ease-out,ease),padding var(--fh-duration-enter,600ms) var(--fh-ease-out,ease)}
 .hc-chip:is(:hover,:focus-within,:focus-visible) > .fh-badge--dot{max-inline-size:2em;margin-inline:revert-layer;opacity:1}
