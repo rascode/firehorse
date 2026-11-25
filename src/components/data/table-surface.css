@@ -447,7 +447,7 @@
     place-items: center;
     inline-size: 3.5rem;
     border-radius: 1rem 0 0 1rem;
-    background: var(--fh-tone, var(--fh-color-accent));
+    background: var(--fh-tone-fill, var(--fh-tone, var(--fh-color-accent)));
     color: var(--fh-color-on-tone);
     font-size: var(--fh-type-body);
     font-weight: var(--fh-weight-black, 800);
@@ -482,7 +482,7 @@
     & i { font-style: normal; opacity: 0.6; }
   }
   .fh-tbl__bar-prog { position: relative; display: flex; flex: none; flex-direction: column; align-self: center; gap: 0.3rem; inline-size: 3.5rem; margin-inline-end: 0.75rem; & > b { font-family: var(--fh-font-mono); font-size: var(--fh-type-label); font-weight: var(--fh-weight-semibold, 600); } }
-  .fh-tbl__bar.is-done { background: var(--fh-tone, var(--fh-color-accent)); color: var(--fh-color-on-tone); }
+  .fh-tbl__bar.is-done { background: var(--fh-tone-fill, var(--fh-tone, var(--fh-color-accent))); color: var(--fh-color-on-tone); }
   .fh-tbl__bar.is-done .fh-tbl__bar-done { inline-size: 100%; border-radius: 1rem; background: none; }
   .fh-tbl__bar.is-done .fh-tbl__bar-block { background: color-mix(in oklab, var(--fh-color-on-tone) 12%, transparent); color: inherit; }
   .fh-tbl__bar.is-done .fh-tbl__bar-seg::before { border-color: color-mix(in oklab, var(--fh-color-on-tone) 35%, transparent); }

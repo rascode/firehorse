@@ -4,7 +4,7 @@
 //   AVT           → /parts/avatar/
 //   AVT-1         → /parts/avatar/shapes/
 //   AVT-1.1       → /parts/avatar/shapes/rounded/
-//   FLD-1         → /stacks/field/labelled-field/   (folded: levels.json `under`)
+//   FLD-1         → /composites/field/labelled-field/   (folded: levels.json `under`)
 //   CUB-3         → /patterns/facts-list/
 //   SPC           → /tokens/spacing/
 import { readFileSync } from "node:fs";
@@ -37,7 +37,7 @@ export function catalogPath(levelKey, f, ref = {}) {
   // Always keep every segment. Same name as the parent is fine: /dictation/dictation/
   // is the demo; /dictation/ is the home. Never collapse.
   if (f.under) {
-    // Folded group on this level: /stacks/field/labelled-field[/item]/
+    // Folded group on this level: /composites/field/labelled-field[/item]/
     const leaf = f.slug;
     if (!variant) return `/${levelKey}/${f.under}/${leaf}/`;
     return `/${levelKey}/${f.under}/${leaf}/${nameSlug(variant.name)}/`;

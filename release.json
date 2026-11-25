@@ -2597,10 +2597,6 @@
       "status": "hold"
     },
     {
-      "path": "/components/sections/",
-      "status": "hold"
-    },
-    {
       "path": "/playground.html",
       "status": "hold"
     },

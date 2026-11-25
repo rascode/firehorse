@@ -1,7 +1,7 @@
 <!--@meta {
-  "path": "/stacks/sections/",
+  "path": "/composites/sections/",
   "order": 33,
-  "parent": "/stacks/",
+  "parent": "/composites/",
   "name": "Sections",
   "tone": "sky",
   "title": "Sections · Firehorse",
@@ -76,16 +76,16 @@
           <fieldset>
             <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="body">
               <label for="fs-sc-name">Display name</label>
-              <input class="fh-input" id="fs-sc-name" name="name" value="Harbor index refresh" required data-fh="FLD">
+              <input data-fh-slot="input" class="fh-input" id="fs-sc-name" name="name" value="Harbor index refresh" required data-fh="FLD">
             </div>
             <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="body">
               <label for="fs-sc-note">Note</label>
-              <textarea class="fh-textarea" id="fs-sc-note" name="note" rows="2" data-fh="FLD">Reviewed each quarter.</textarea>
+              <textarea data-fh-slot="input" class="fh-textarea" id="fs-sc-note" name="note" rows="2" data-fh="FLD">Reviewed each quarter.</textarea>
               <p class="fh-field__hint">Key ends in 4f2a</p>
             </div>
             <div class="fh-field fh-money" data-fh-money data-currency="USD" data-fh="FLD-5" data-fh-slot="body">
               <label for="fs-sc-limit">Spend limit</label>
-              <div class="fh-input-group" data-fh="FLD">
+              <div data-fh-slot="input" class="fh-input-group" data-fh="FLD">
                 <span class="fh-money__currency">USD</span>
                 <input class="fh-input" id="fs-sc-limit" name="limit" inputmode="decimal" autocomplete="off" value="500" data-fh="FLD">
                 <input type="hidden" data-fh-money-value>
@@ -491,15 +491,15 @@
               <div><dt>Model</dt><dd><span class="fh-value fh-value--avatar-ref" data-fh="VAL-3.12" data-fh-slot="value"><span class="fh-avatar" data-kind="agent" data-fh="AVT"><img src="/img/samples/rs1-platform-mark.svg" alt=""></span><a class="fh-ref" href="#c-sidecar-relay" data-sidecar="model-claude-opus-5-5" data-fh="REF-1.1"><span class="fh-ref__label" title="Claude Opus 5.5">Claude Opus 5.5</span></a></span><p class="fh-field__hint" data-fh-slot="hint">From the relay's settings, set by Rascode at 15:58</p></dd></div>
               <div><dt>Fallback model</dt><dd><span class="fh-value fh-value--avatar-ref" data-fh="VAL-3.12" data-fh-slot="value"><span class="fh-avatar" data-kind="agent" data-fh="AVT"><img src="/img/samples/rs1-family-mark.svg" alt=""></span><a class="fh-ref" href="#c-sidecar-relay" data-sidecar="model-claude-sonnet-5-5" data-fh="REF-1.1"><span class="fh-ref__label" title="Claude Sonnet 5.5">Claude Sonnet 5.5</span></a></span><p class="fh-field__hint" data-fh-slot="hint">From the Claude Code CLI platform default</p></dd></div>
             </dl>
-            <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="body">
+            <div class="fh-field" data-fh="FLD" data-fh-slot="body">
               <span class="fh-field__label">Mode</span>
               <div class="fh-value fh-value--segmented" data-mode="edit" data-fh="VAL-1.5"><div class="fh-segment fh-segment--mode" role="group" aria-label="Mode" onclick="const b = event.target.closest('button'); if (b &amp;&amp; !b.disabled) for (const x of this.querySelectorAll('button')) x.setAttribute('aria-pressed', String(x === b))" data-fh="SEG-2"><button type="button" value="headless" aria-pressed="true">Headless</button><button type="button" value="interactive" aria-pressed="false">Interactive</button><button type="button" value="cloud" aria-pressed="false">Cloud</button></div></div>
             </div>
-            <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="body">
+            <div class="fh-field" data-fh="FLD" data-fh-slot="body">
               <span class="fh-field__label">Model</span>
               <div class="fh-value fh-value--picker fh-value--field" data-mode="edit" data-fh="VAL-3.10"><div class="fh-entity-picker" data-fh-entity data-fh="ENT"><button class="fh-entity" type="button" aria-haspopup="listbox" aria-label="Model" data-fh="ENT"><span class="fh-entity__value"><span class="fh-avatar" data-kind="agent" data-fh="AVT"><img src="/img/samples/rs1-platform-mark.svg" alt=""></span><span class="fh-entity__who"><b title="Claude Opus 5.5">Claude Opus 5.5</b><small title="claude-opus-5-5">claude-opus-5-5</small></span></span></button></div></div>
             </div>
-            <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="body">
+            <div class="fh-field" data-fh="FLD" data-fh-slot="body">
               <span class="fh-field__label">Fallback model</span>
               <div class="fh-value fh-value--picker fh-value--field" data-mode="edit" data-fh="VAL-3.10"><div class="fh-entity-picker" data-fh-entity data-fh="ENT"><button class="fh-entity" type="button" aria-haspopup="listbox" aria-label="Fallback model" data-fh="ENT"><span class="fh-entity__value"><span class="fh-avatar" data-kind="agent" data-fh="AVT"><img src="/img/samples/rs1-family-mark.svg" alt=""></span><span class="fh-entity__who"><b title="Claude Sonnet 5.5">Claude Sonnet 5.5</b><small title="claude-sonnet-5-5">claude-sonnet-5-5</small></span></span></button></div></div>
             </div>
@@ -674,11 +674,11 @@
   <div class="fh-panel-section__body">
 <form>
   <fieldset>
-    <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="body"><label for="pf-display">Display name</label><input class="fh-input" id="pf-display" type="text" value="Ava Moreno" autocomplete="nickname" data-fh="FLD"></div>
-    <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="body"><label for="pf-first">First name</label><input class="fh-input" id="pf-first" type="text" value="Ava" autocomplete="given-name" data-fh="FLD"></div>
-    <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="body"><label for="pf-last">Last name</label><input class="fh-input" id="pf-last" type="text" value="Moreno" autocomplete="family-name" data-fh="FLD"></div>
-    <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="body"><label for="pf-user">Username</label><input class="fh-input" id="pf-user" type="text" value="ava" autocomplete="username" data-fh="FLD"><p class="fh-field__hint">Shown as @ava</p></div>
-    <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="body"><label for="pf-tz">Time zone</label><div class="fh-select-wrap" data-fh="THS"><select class="fh-select" id="pf-tz" data-fh="THS"><option selected>America/New_York (ET)</option><option>America/Chicago (CT)</option><option>Europe/London (GMT)</option></select></div></div>
+    <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="body"><label for="pf-display">Display name</label><input data-fh-slot="input" class="fh-input" id="pf-display" type="text" value="Ava Moreno" autocomplete="nickname" data-fh="FLD"></div>
+    <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="body"><label for="pf-first">First name</label><input data-fh-slot="input" class="fh-input" id="pf-first" type="text" value="Ava" autocomplete="given-name" data-fh="FLD"></div>
+    <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="body"><label for="pf-last">Last name</label><input data-fh-slot="input" class="fh-input" id="pf-last" type="text" value="Moreno" autocomplete="family-name" data-fh="FLD"></div>
+    <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="body"><label for="pf-user">Username</label><input data-fh-slot="input" class="fh-input" id="pf-user" type="text" value="ava" autocomplete="username" data-fh="FLD"><p class="fh-field__hint">Shown as @ava</p></div>
+    <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="body"><label for="pf-tz">Time zone</label><div data-fh-slot="input" class="fh-select-wrap" data-fh="FLD"><select class="fh-select" id="pf-tz" data-fh="FLD"><option selected>America/New_York (ET)</option><option>America/Chicago (CT)</option><option>Europe/London (GMT)</option></select></div></div>
   </fieldset>
   <div class="fh-panel-section__actions"><button class="fh-button" type="submit" data-fh="BTN" data-fh-slot="actions">Save</button><button class="fh-button fh-button--etched" type="reset" data-fh="BTN-2.1" data-fh-slot="actions">Discard</button></div>
 </form>
@@ -693,8 +693,8 @@
   <div class="fh-panel-section__body">
 <form>
   <fieldset>
-    <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="body"><label for="pf-email">Email</label><input class="fh-input" id="pf-email" type="email" value="ava@rascode.dev" readonly data-fh="FLD"><p class="fh-field__hint">From the sign-in account</p></div>
-    <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="body"><label for="pf-phone">Phone</label><input class="fh-input" id="pf-phone" type="tel" value="+1 212 555 0142" autocomplete="tel" data-fh="FLD"></div>
+    <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="body"><label for="pf-email">Email</label><input data-fh-slot="input" class="fh-input" id="pf-email" type="email" value="ava@rascode.dev" readonly data-fh="FLD"><p class="fh-field__hint">From the sign-in account</p></div>
+    <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="body"><label for="pf-phone">Phone</label><input data-fh-slot="input" class="fh-input" id="pf-phone" type="tel" value="+1 212 555 0142" autocomplete="tel" data-fh="FLD"></div>
   </fieldset>
   <div class="fh-panel-section__actions"><button class="fh-button" type="submit" data-fh="BTN" data-fh-slot="actions">Save</button></div>
 </form>
@@ -709,20 +709,20 @@
   <div class="fh-panel-section__body">
 <div class="fh-image-field" data-kind="person" data-fh="IMF-1" data-fh-slot="body">
   <div class="fh-image-field__layout">
-    <div class="fh-image-field__preview"><span class="fh-avatar" data-fh-size="xl" data-kind="person" data-fh="AVT"><img src="/img/avatars/ava.webp" alt=""></span></div>
+    <div class="fh-image-field__preview"><span data-fh-slot="media" class="fh-avatar" data-fh-size="xl" data-kind="person" data-fh="AVT"><img src="/img/avatars/ava.webp" alt=""></span></div>
     <div class="fh-image-field__main">
-      <div class="fh-segment fh-segment--mode fh-image-field__modes" role="group" aria-label="Photo source" data-fh="SEG-2"><button type="button" data-pane="upload" aria-pressed="true">Upload</button><button type="button" data-pane="url" aria-pressed="false">From a URL</button></div>
+      <div data-fh-slot="actions" class="fh-segment fh-segment--mode fh-image-field__modes" role="group" aria-label="Photo source" data-fh="SEG-2"><button type="button" data-pane="upload" aria-pressed="true">Upload</button><button type="button" data-pane="url" aria-pressed="false">From a URL</button></div>
       <div class="fh-image-field__panes">
         <div class="fh-image-field__pane" data-pane="upload">
-          <label class="fh-dropzone fh-dropzone--compact" data-tone="sky" data-fh="UPD-1"><input type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/svg+xml"><span class="fh-dropzone__title">Drop, paste or browse</span><span class="fh-dropzone__hint">PNG, JPG, WebP, GIF or SVG · up to 10 MB</span></label>
+          <label data-fh-slot="body" class="fh-dropzone fh-dropzone--compact" data-tone="sky" data-fh="UPD-1"><input type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/svg+xml"><span class="fh-dropzone__title">Drop, paste or browse</span><span class="fh-dropzone__hint">PNG, JPG, WebP, GIF or SVG · up to 10 MB</span></label>
         </div>
         <div class="fh-image-field__pane" data-pane="url" data-state="idle" hidden>
-          <div class="fh-field" data-fh="FLD-4.1"><label for="pf-photo-url">Image address</label><div class="fh-image-field__url"><input class="fh-input" id="pf-photo-url" type="url" inputmode="url" placeholder="https://" pattern="https://.*" value="" data-fh="FLD"><button class="fh-button fh-button--etched" type="button" data-fetch data-fh="BTN-2.1">Fetch</button></div><p class="fh-image-field__status" role="status"><span class="fh-spinner" aria-hidden="true" data-fh="IND"></span>Fetching the image</p><p class="fh-field__error"></p><p class="fh-image-field__fetched"></p></div>
+          <div data-fh-slot="fields" class="fh-field" data-fh="FLD-4.1"><label for="pf-photo-url">Image address</label><div class="fh-image-field__url"><input data-fh-slot="input" class="fh-input" id="pf-photo-url" type="url" inputmode="url" placeholder="https://" pattern="https://.*" value="" data-fh="FLD"><button data-fh-slot="actions" class="fh-button fh-button--etched" type="button" data-fetch data-fh="BTN-2.1">Fetch</button></div><p class="fh-image-field__status" role="status"><span data-fh-slot="end" class="fh-spinner" aria-hidden="true" data-fh="IND"></span>Fetching the image</p><p class="fh-field__error"></p><p class="fh-image-field__fetched"></p></div>
         </div>
       </div>
     </div>
   </div>
-  <div class="fh-image-field__foot"><button class="fh-button" type="button" data-fh="BTN">Save</button><button class="fh-button fh-button--ghost" type="button" data-tone="danger" data-remove data-fh="BTN-2.2">Remove</button></div>
+  <div class="fh-image-field__foot"><button data-fh-slot="actions" class="fh-button" type="button" data-fh="BTN">Save</button><button data-fh-slot="actions" class="fh-button fh-button--ghost" type="button" data-tone="danger" data-remove data-fh="BTN-2.2">Remove</button></div>
 </div>
   </div>
 </details>
@@ -936,11 +936,11 @@
   <div class="fh-panel-section__body">
 <form>
   <fieldset>
-    <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="body"><label for="ps-display">Display name</label><input class="fh-input" id="ps-display" type="text" value="Ava Moreno" autocomplete="nickname" data-fh="FLD"></div>
-    <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="body"><label for="ps-first">First name</label><input class="fh-input" id="ps-first" type="text" value="Ava" autocomplete="given-name" data-fh="FLD"></div>
-    <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="body"><label for="ps-last">Last name</label><input class="fh-input" id="ps-last" type="text" value="Moreno" autocomplete="family-name" data-fh="FLD"></div>
-    <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="body"><label for="ps-user">Username</label><input class="fh-input" id="ps-user" type="text" value="ava" autocomplete="username" data-fh="FLD"><p class="fh-field__hint">Shown as @ava</p></div>
-    <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="body"><label for="ps-tz">Time zone</label><div class="fh-select-wrap" data-fh="THS"><select class="fh-select" id="ps-tz" data-fh="THS"><option selected>America/New_York (ET)</option><option>America/Chicago (CT)</option><option>Europe/London (GMT)</option></select></div></div>
+    <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="body"><label for="ps-display">Display name</label><input data-fh-slot="input" class="fh-input" id="ps-display" type="text" value="Ava Moreno" autocomplete="nickname" data-fh="FLD"></div>
+    <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="body"><label for="ps-first">First name</label><input data-fh-slot="input" class="fh-input" id="ps-first" type="text" value="Ava" autocomplete="given-name" data-fh="FLD"></div>
+    <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="body"><label for="ps-last">Last name</label><input data-fh-slot="input" class="fh-input" id="ps-last" type="text" value="Moreno" autocomplete="family-name" data-fh="FLD"></div>
+    <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="body"><label for="ps-user">Username</label><input data-fh-slot="input" class="fh-input" id="ps-user" type="text" value="ava" autocomplete="username" data-fh="FLD"><p class="fh-field__hint">Shown as @ava</p></div>
+    <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="body"><label for="ps-tz">Time zone</label><div data-fh-slot="input" class="fh-select-wrap" data-fh="FLD"><select class="fh-select" id="ps-tz" data-fh="FLD"><option selected>America/New_York (ET)</option><option>America/Chicago (CT)</option><option>Europe/London (GMT)</option></select></div></div>
   </fieldset>
   <div class="fh-panel-section__actions"><button class="fh-button" type="submit" data-fh="BTN" data-fh-slot="actions">Save</button><button class="fh-button fh-button--etched" type="reset" data-fh="BTN-2.1" data-fh-slot="actions">Discard</button></div>
 </form>
@@ -955,8 +955,8 @@
   <div class="fh-panel-section__body">
 <form>
   <fieldset>
-    <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="body"><label for="ps-email">Email</label><input class="fh-input" id="ps-email" type="email" value="ava@rascode.dev" readonly data-fh="FLD"><p class="fh-field__hint">From the sign-in account</p></div>
-    <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="body"><label for="ps-phone">Phone</label><input class="fh-input" id="ps-phone" type="tel" value="+1 212 555 0142" autocomplete="tel" data-fh="FLD"></div>
+    <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="body"><label for="ps-email">Email</label><input data-fh-slot="input" class="fh-input" id="ps-email" type="email" value="ava@rascode.dev" readonly data-fh="FLD"><p class="fh-field__hint">From the sign-in account</p></div>
+    <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="body"><label for="ps-phone">Phone</label><input data-fh-slot="input" class="fh-input" id="ps-phone" type="tel" value="+1 212 555 0142" autocomplete="tel" data-fh="FLD"></div>
   </fieldset>
   <div class="fh-panel-section__actions"><button class="fh-button" type="submit" data-fh="BTN" data-fh-slot="actions">Save</button></div>
 </form>
@@ -971,20 +971,20 @@
   <div class="fh-panel-section__body">
 <div class="fh-image-field" data-kind="person" data-fh="IMF-1" data-fh-slot="body">
   <div class="fh-image-field__layout">
-    <div class="fh-image-field__preview"><span class="fh-avatar" data-fh-size="xl" data-kind="person" data-fh="AVT"><img src="/img/avatars/ava.webp" alt=""></span></div>
+    <div class="fh-image-field__preview"><span data-fh-slot="media" class="fh-avatar" data-fh-size="xl" data-kind="person" data-fh="AVT"><img src="/img/avatars/ava.webp" alt=""></span></div>
     <div class="fh-image-field__main">
-      <div class="fh-segment fh-segment--mode fh-image-field__modes" role="group" aria-label="Photo source" data-fh="SEG-2"><button type="button" data-pane="upload" aria-pressed="true">Upload</button><button type="button" data-pane="url" aria-pressed="false">From a URL</button></div>
+      <div data-fh-slot="actions" class="fh-segment fh-segment--mode fh-image-field__modes" role="group" aria-label="Photo source" data-fh="SEG-2"><button type="button" data-pane="upload" aria-pressed="true">Upload</button><button type="button" data-pane="url" aria-pressed="false">From a URL</button></div>
       <div class="fh-image-field__panes">
         <div class="fh-image-field__pane" data-pane="upload">
-          <label class="fh-dropzone fh-dropzone--compact" data-tone="sky" data-fh="UPD-1"><input type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/svg+xml"><span class="fh-dropzone__title">Drop, paste or browse</span><span class="fh-dropzone__hint">PNG, JPG, WebP, GIF or SVG · up to 10 MB</span></label>
+          <label data-fh-slot="body" class="fh-dropzone fh-dropzone--compact" data-tone="sky" data-fh="UPD-1"><input type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/svg+xml"><span class="fh-dropzone__title">Drop, paste or browse</span><span class="fh-dropzone__hint">PNG, JPG, WebP, GIF or SVG · up to 10 MB</span></label>
         </div>
         <div class="fh-image-field__pane" data-pane="url" data-state="idle" hidden>
-          <div class="fh-field" data-fh="FLD-4.1"><label for="ps-photo-url">Image address</label><div class="fh-image-field__url"><input class="fh-input" id="ps-photo-url" type="url" inputmode="url" placeholder="https://" pattern="https://.*" value="" data-fh="FLD"><button class="fh-button fh-button--etched" type="button" data-fetch data-fh="BTN-2.1">Fetch</button></div><p class="fh-image-field__status" role="status"><span class="fh-spinner" aria-hidden="true" data-fh="IND"></span>Fetching the image</p><p class="fh-field__error"></p><p class="fh-image-field__fetched"></p></div>
+          <div data-fh-slot="fields" class="fh-field" data-fh="FLD-4.1"><label for="ps-photo-url">Image address</label><div class="fh-image-field__url"><input data-fh-slot="input" class="fh-input" id="ps-photo-url" type="url" inputmode="url" placeholder="https://" pattern="https://.*" value="" data-fh="FLD"><button data-fh-slot="actions" class="fh-button fh-button--etched" type="button" data-fetch data-fh="BTN-2.1">Fetch</button></div><p class="fh-image-field__status" role="status"><span data-fh-slot="end" class="fh-spinner" aria-hidden="true" data-fh="IND"></span>Fetching the image</p><p class="fh-field__error"></p><p class="fh-image-field__fetched"></p></div>
         </div>
       </div>
     </div>
   </div>
-  <div class="fh-image-field__foot"><button class="fh-button" type="button" data-fh="BTN">Save</button><button class="fh-button fh-button--ghost" type="button" data-tone="danger" data-remove data-fh="BTN-2.2">Remove</button></div>
+  <div class="fh-image-field__foot"><button data-fh-slot="actions" class="fh-button" type="button" data-fh="BTN">Save</button><button data-fh-slot="actions" class="fh-button fh-button--ghost" type="button" data-tone="danger" data-remove data-fh="BTN-2.2">Remove</button></div>
 </div>
   </div>
 </details>
@@ -1054,11 +1054,11 @@
   <div class="fh-panel-section__body">
 <form>
   <fieldset>
-    <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="body"><label for="pd-display">Display name</label><input class="fh-input" id="pd-display" type="text" value="Ava Moreno" autocomplete="nickname" data-fh="FLD"></div>
-    <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="body"><label for="pd-first">First name</label><input class="fh-input" id="pd-first" type="text" value="Ava" autocomplete="given-name" data-fh="FLD"></div>
-    <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="body"><label for="pd-last">Last name</label><input class="fh-input" id="pd-last" type="text" value="Moreno" autocomplete="family-name" data-fh="FLD"></div>
-    <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="body"><label for="pd-user">Username</label><input class="fh-input" id="pd-user" type="text" value="ava" autocomplete="username" data-fh="FLD"><p class="fh-field__hint">Shown as @ava</p></div>
-    <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="body"><label for="pd-tz">Time zone</label><div class="fh-select-wrap" data-fh="THS"><select class="fh-select" id="pd-tz" data-fh="THS"><option selected>America/New_York (ET)</option><option>America/Chicago (CT)</option><option>Europe/London (GMT)</option></select></div></div>
+    <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="body"><label for="pd-display">Display name</label><input data-fh-slot="input" class="fh-input" id="pd-display" type="text" value="Ava Moreno" autocomplete="nickname" data-fh="FLD"></div>
+    <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="body"><label for="pd-first">First name</label><input data-fh-slot="input" class="fh-input" id="pd-first" type="text" value="Ava" autocomplete="given-name" data-fh="FLD"></div>
+    <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="body"><label for="pd-last">Last name</label><input data-fh-slot="input" class="fh-input" id="pd-last" type="text" value="Moreno" autocomplete="family-name" data-fh="FLD"></div>
+    <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="body"><label for="pd-user">Username</label><input data-fh-slot="input" class="fh-input" id="pd-user" type="text" value="ava" autocomplete="username" data-fh="FLD"><p class="fh-field__hint">Shown as @ava</p></div>
+    <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="body"><label for="pd-tz">Time zone</label><div data-fh-slot="input" class="fh-select-wrap" data-fh="FLD"><select class="fh-select" id="pd-tz" data-fh="FLD"><option selected>America/New_York (ET)</option><option>America/Chicago (CT)</option><option>Europe/London (GMT)</option></select></div></div>
   </fieldset>
   <div class="fh-panel-section__actions"><button class="fh-button" type="submit" data-fh="BTN" data-fh-slot="actions">Save</button><button class="fh-button fh-button--etched" type="reset" data-fh="BTN-2.1" data-fh-slot="actions">Discard</button></div>
 </form>
@@ -1073,8 +1073,8 @@
   <div class="fh-panel-section__body">
 <form>
   <fieldset>
-    <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="body"><label for="pd-email">Email</label><input class="fh-input" id="pd-email" type="email" value="ava@rascode.dev" readonly data-fh="FLD"><p class="fh-field__hint">From the sign-in account</p></div>
-    <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="body"><label for="pd-phone">Phone</label><input class="fh-input" id="pd-phone" type="tel" value="+1 212 555 0142" autocomplete="tel" data-fh="FLD"></div>
+    <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="body"><label for="pd-email">Email</label><input data-fh-slot="input" class="fh-input" id="pd-email" type="email" value="ava@rascode.dev" readonly data-fh="FLD"><p class="fh-field__hint">From the sign-in account</p></div>
+    <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="body"><label for="pd-phone">Phone</label><input data-fh-slot="input" class="fh-input" id="pd-phone" type="tel" value="+1 212 555 0142" autocomplete="tel" data-fh="FLD"></div>
   </fieldset>
   <div class="fh-panel-section__actions"><button class="fh-button" type="submit" data-fh="BTN" data-fh-slot="actions">Save</button></div>
 </form>
@@ -1089,20 +1089,20 @@
   <div class="fh-panel-section__body">
 <div class="fh-image-field" data-kind="person" data-fh="IMF-1" data-fh-slot="body">
   <div class="fh-image-field__layout">
-    <div class="fh-image-field__preview"><span class="fh-avatar" data-fh-size="xl" data-kind="person" data-fh="AVT"><img src="/img/avatars/ava.webp" alt=""></span></div>
+    <div class="fh-image-field__preview"><span data-fh-slot="media" class="fh-avatar" data-fh-size="xl" data-kind="person" data-fh="AVT"><img src="/img/avatars/ava.webp" alt=""></span></div>
     <div class="fh-image-field__main">
-      <div class="fh-segment fh-segment--mode fh-image-field__modes" role="group" aria-label="Photo source" data-fh="SEG-2"><button type="button" data-pane="upload" aria-pressed="true">Upload</button><button type="button" data-pane="url" aria-pressed="false">From a URL</button></div>
+      <div data-fh-slot="actions" class="fh-segment fh-segment--mode fh-image-field__modes" role="group" aria-label="Photo source" data-fh="SEG-2"><button type="button" data-pane="upload" aria-pressed="true">Upload</button><button type="button" data-pane="url" aria-pressed="false">From a URL</button></div>
       <div class="fh-image-field__panes">
         <div class="fh-image-field__pane" data-pane="upload">
-          <label class="fh-dropzone fh-dropzone--compact" data-tone="sky" data-fh="UPD-1"><input type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/svg+xml"><span class="fh-dropzone__title">Drop, paste or browse</span><span class="fh-dropzone__hint">PNG, JPG, WebP, GIF or SVG · up to 10 MB</span></label>
+          <label data-fh-slot="body" class="fh-dropzone fh-dropzone--compact" data-tone="sky" data-fh="UPD-1"><input type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/svg+xml"><span class="fh-dropzone__title">Drop, paste or browse</span><span class="fh-dropzone__hint">PNG, JPG, WebP, GIF or SVG · up to 10 MB</span></label>
         </div>
         <div class="fh-image-field__pane" data-pane="url" data-state="idle" hidden>
-          <div class="fh-field" data-fh="FLD-4.1"><label for="pd-photo-url">Image address</label><div class="fh-image-field__url"><input class="fh-input" id="pd-photo-url" type="url" inputmode="url" placeholder="https://" pattern="https://.*" value="" data-fh="FLD"><button class="fh-button fh-button--etched" type="button" data-fetch data-fh="BTN-2.1">Fetch</button></div><p class="fh-image-field__status" role="status"><span class="fh-spinner" aria-hidden="true" data-fh="IND"></span>Fetching the image</p><p class="fh-field__error"></p><p class="fh-image-field__fetched"></p></div>
+          <div data-fh-slot="fields" class="fh-field" data-fh="FLD-4.1"><label for="pd-photo-url">Image address</label><div class="fh-image-field__url"><input data-fh-slot="input" class="fh-input" id="pd-photo-url" type="url" inputmode="url" placeholder="https://" pattern="https://.*" value="" data-fh="FLD"><button data-fh-slot="actions" class="fh-button fh-button--etched" type="button" data-fetch data-fh="BTN-2.1">Fetch</button></div><p class="fh-image-field__status" role="status"><span data-fh-slot="end" class="fh-spinner" aria-hidden="true" data-fh="IND"></span>Fetching the image</p><p class="fh-field__error"></p><p class="fh-image-field__fetched"></p></div>
         </div>
       </div>
     </div>
   </div>
-  <div class="fh-image-field__foot"><button class="fh-button" type="button" data-fh="BTN">Save</button><button class="fh-button fh-button--ghost" type="button" data-tone="danger" data-remove data-fh="BTN-2.2">Remove</button></div>
+  <div class="fh-image-field__foot"><button data-fh-slot="actions" class="fh-button" type="button" data-fh="BTN">Save</button><button data-fh-slot="actions" class="fh-button fh-button--ghost" type="button" data-tone="danger" data-remove data-fh="BTN-2.2">Remove</button></div>
 </div>
   </div>
 </details>
@@ -1652,16 +1652,16 @@ Every check in `relay:verify -- --tier screen` passed.
           <fieldset>
             <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="body">
               <label for="fs-clean-name">Display name</label>
-              <input class="fh-input" id="fs-clean-name" name="name" value="Harbor index refresh" required data-fh="FLD">
+              <input data-fh-slot="input" class="fh-input" id="fs-clean-name" name="name" value="Harbor index refresh" required data-fh="FLD">
             </div>
             <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="body">
               <label for="fs-clean-note">Note</label>
-              <textarea class="fh-textarea" id="fs-clean-note" name="note" rows="2" data-fh="FLD">Reviewed each quarter.</textarea>
+              <textarea data-fh-slot="input" class="fh-textarea" id="fs-clean-note" name="note" rows="2" data-fh="FLD">Reviewed each quarter.</textarea>
               <p class="fh-field__hint">Key ends in 4f2a</p>
             </div>
             <div class="fh-field fh-money" data-fh-money data-currency="USD" data-fh="FLD-5" data-fh-slot="body">
               <label for="fs-clean-limit">Spend limit</label>
-              <div class="fh-input-group" data-fh="FLD">
+              <div data-fh-slot="input" class="fh-input-group" data-fh="FLD">
                 <span class="fh-money__currency">USD</span>
                 <input class="fh-input" id="fs-clean-limit" name="limit" inputmode="decimal" autocomplete="off" value="500" data-fh="FLD">
                 <input type="hidden" data-fh-money-value>
@@ -1687,16 +1687,16 @@ Every check in `relay:verify -- --tier screen` passed.
           <fieldset>
             <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="body">
               <label for="fs-chg-name">Display name</label>
-              <input class="fh-input" id="fs-chg-name" name="name" value="Harbor index rebuild" required data-fh="FLD">
+              <input data-fh-slot="input" class="fh-input" id="fs-chg-name" name="name" value="Harbor index rebuild" required data-fh="FLD">
             </div>
             <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="body">
               <label for="fs-chg-note">Note</label>
-              <textarea class="fh-textarea" id="fs-chg-note" name="note" rows="2" data-fh="FLD">Reviewed each quarter.</textarea>
+              <textarea data-fh-slot="input" class="fh-textarea" id="fs-chg-note" name="note" rows="2" data-fh="FLD">Reviewed each quarter.</textarea>
               <p class="fh-field__hint">Key ends in 4f2a</p>
             </div>
             <div class="fh-field fh-money" data-fh-money data-currency="USD" data-fh="FLD-5" data-fh-slot="body">
               <label for="fs-chg-limit">Spend limit</label>
-              <div class="fh-input-group" data-fh="FLD">
+              <div data-fh-slot="input" class="fh-input-group" data-fh="FLD">
                 <span class="fh-money__currency">USD</span>
                 <input class="fh-input" id="fs-chg-limit" name="limit" inputmode="decimal" autocomplete="off" value="500" data-fh="FLD">
                 <input type="hidden" data-fh-money-value>
@@ -1722,16 +1722,16 @@ Every check in `relay:verify -- --tier screen` passed.
           <fieldset>
             <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="body">
               <label for="fs-sav-name">Display name</label>
-              <input class="fh-input" id="fs-sav-name" name="name" value="Harbor index rebuild" required data-fh="FLD">
+              <input data-fh-slot="input" class="fh-input" id="fs-sav-name" name="name" value="Harbor index rebuild" required data-fh="FLD">
             </div>
             <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="body">
               <label for="fs-sav-note">Note</label>
-              <textarea class="fh-textarea" id="fs-sav-note" name="note" rows="2" data-fh="FLD">Reviewed each quarter.</textarea>
+              <textarea data-fh-slot="input" class="fh-textarea" id="fs-sav-note" name="note" rows="2" data-fh="FLD">Reviewed each quarter.</textarea>
               <p class="fh-field__hint">Key ends in 4f2a</p>
             </div>
             <div class="fh-field fh-money" data-fh-money data-currency="USD" data-fh="FLD-5" data-fh-slot="body">
               <label for="fs-sav-limit">Spend limit</label>
-              <div class="fh-input-group" data-fh="FLD">
+              <div data-fh-slot="input" class="fh-input-group" data-fh="FLD">
                 <span class="fh-money__currency">USD</span>
                 <input class="fh-input" id="fs-sav-limit" name="limit" inputmode="decimal" autocomplete="off" value="500" data-fh="FLD">
                 <input type="hidden" data-fh-money-value>
@@ -1757,16 +1757,16 @@ Every check in `relay:verify -- --tier screen` passed.
           <fieldset>
             <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="body">
               <label for="fs-ok-name">Display name</label>
-              <input class="fh-input" id="fs-ok-name" name="name" value="Harbor index rebuild" required data-fh="FLD">
+              <input data-fh-slot="input" class="fh-input" id="fs-ok-name" name="name" value="Harbor index rebuild" required data-fh="FLD">
             </div>
             <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="body">
               <label for="fs-ok-note">Note</label>
-              <textarea class="fh-textarea" id="fs-ok-note" name="note" rows="2" data-fh="FLD">Reviewed each quarter.</textarea>
+              <textarea data-fh-slot="input" class="fh-textarea" id="fs-ok-note" name="note" rows="2" data-fh="FLD">Reviewed each quarter.</textarea>
               <p class="fh-field__hint">Key ends in 4f2a</p>
             </div>
             <div class="fh-field fh-money" data-fh-money data-currency="USD" data-fh="FLD-5" data-fh-slot="body">
               <label for="fs-ok-limit">Spend limit</label>
-              <div class="fh-input-group" data-fh="FLD">
+              <div data-fh-slot="input" class="fh-input-group" data-fh="FLD">
                 <span class="fh-money__currency">USD</span>
                 <input class="fh-input" id="fs-ok-limit" name="limit" inputmode="decimal" autocomplete="off" value="500" data-fh="FLD">
                 <input type="hidden" data-fh-money-value>
@@ -1792,17 +1792,17 @@ Every check in `relay:verify -- --tier screen` passed.
           <fieldset>
             <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="body">
               <label for="fs-err-name">Display name</label>
-              <input class="fh-input" id="fs-err-name" name="name" value=""  required aria-invalid="true" aria-describedby="fs-err-name-msg" data-fh="FLD">
+              <input data-fh-slot="input" class="fh-input" id="fs-err-name" name="name" value=""  required aria-invalid="true" aria-describedby="fs-err-name-msg" data-fh="FLD">
               <p class="fh-field__error" id="fs-err-name-msg">Enter a display name.</p>
             </div>
             <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="body">
               <label for="fs-err-note">Note</label>
-              <textarea class="fh-textarea" id="fs-err-note" name="note" rows="2" data-fh="FLD">Reviewed each quarter.</textarea>
+              <textarea data-fh-slot="input" class="fh-textarea" id="fs-err-note" name="note" rows="2" data-fh="FLD">Reviewed each quarter.</textarea>
               <p class="fh-field__hint">Key ends in 4f2a</p>
             </div>
             <div class="fh-field fh-money" data-fh-money data-currency="USD" data-fh="FLD-5.3" data-fh-slot="body">
               <label for="fs-err-limit">Spend limit</label>
-              <div class="fh-input-group" data-fh="FLD">
+              <div data-fh-slot="input" class="fh-input-group" data-fh="FLD">
                 <span class="fh-money__currency">USD</span>
                 <input class="fh-input" id="fs-err-limit" name="limit" inputmode="decimal" autocomplete="off" value="500" aria-invalid="true" aria-describedby="fs-err-limit-msg" data-fh="FLD">
                 <input type="hidden" data-fh-money-value>
@@ -1829,16 +1829,16 @@ Every check in `relay:verify -- --tier screen` passed.
           <fieldset disabled>
             <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="body">
               <label for="fs-lock-name">Display name</label>
-              <input class="fh-input" id="fs-lock-name" name="name" value="Harbor index refresh" required data-fh="FLD">
+              <input data-fh-slot="input" class="fh-input" id="fs-lock-name" name="name" value="Harbor index refresh" required data-fh="FLD">
             </div>
             <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="body">
               <label for="fs-lock-note">Note</label>
-              <textarea class="fh-textarea" id="fs-lock-note" name="note" rows="2" data-fh="FLD">Reviewed each quarter.</textarea>
+              <textarea data-fh-slot="input" class="fh-textarea" id="fs-lock-note" name="note" rows="2" data-fh="FLD">Reviewed each quarter.</textarea>
               <p class="fh-field__hint">Key ends in 4f2a</p>
             </div>
             <div class="fh-field fh-money" data-fh-money data-currency="USD" data-fh="FLD-5" data-fh-slot="body">
               <label for="fs-lock-limit">Spend limit</label>
-              <div class="fh-input-group" data-fh="FLD">
+              <div data-fh-slot="input" class="fh-input-group" data-fh="FLD">
                 <span class="fh-money__currency">USD</span>
                 <input class="fh-input" id="fs-lock-limit" name="limit" inputmode="decimal" autocomplete="off" value="500" data-fh="FLD">
                 <input type="hidden" data-fh-money-value>
@@ -1864,16 +1864,16 @@ Every check in `relay:verify -- --tier screen` passed.
           <fieldset>
             <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="body">
               <label for="fs-coll-name">Display name</label>
-              <input class="fh-input" id="fs-coll-name" name="name" value="Harbor index refresh" required data-fh="FLD">
+              <input data-fh-slot="input" class="fh-input" id="fs-coll-name" name="name" value="Harbor index refresh" required data-fh="FLD">
             </div>
             <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="body">
               <label for="fs-coll-note">Note</label>
-              <textarea class="fh-textarea" id="fs-coll-note" name="note" rows="2" data-fh="FLD">Reviewed each quarter.</textarea>
+              <textarea data-fh-slot="input" class="fh-textarea" id="fs-coll-note" name="note" rows="2" data-fh="FLD">Reviewed each quarter.</textarea>
               <p class="fh-field__hint">Key ends in 4f2a</p>
             </div>
             <div class="fh-field fh-money" data-fh-money data-currency="USD" data-fh="FLD-5" data-fh-slot="body">
               <label for="fs-coll-limit">Spend limit</label>
-              <div class="fh-input-group" data-fh="FLD">
+              <div data-fh-slot="input" class="fh-input-group" data-fh="FLD">
                 <span class="fh-money__currency">USD</span>
                 <input class="fh-input" id="fs-coll-limit" name="limit" inputmode="decimal" autocomplete="off" value="500" data-fh="FLD">
                 <input type="hidden" data-fh-money-value>
@@ -1900,7 +1900,7 @@ Every check in `relay:verify -- --tier screen` passed.
             <div class="fh-panel-section__slot" data-slot="field">
               <form class="fh-field" aria-label="Sample token" data-fh="FLD-4.1" data-fh-slot="fields">
                 <label for="fs-host-token">Sample token</label>
-                <div class="fh-input-group" data-fh="FLD">
+                <div data-fh-slot="input" class="fh-input-group" data-fh="FLD">
                   <input class="fh-input" id="fs-host-token" name="token" autocomplete="off" data-fh="FLD">
                   <button class="fh-button" type="submit" data-fh="BTN">Set</button>
                 </div>
@@ -2815,8 +2815,8 @@ The report ends when the checks have a result.</code></pre>
   <div class="fh-tpl__body">
     <section class="fh-section-card" data-tone="orange" aria-labelledby="tpl-form-basics" data-fh="SEC-1.1" data-fh-slot="body">
       <header class="fh-head" data-fh="HGR-2.1" data-fh-size="sm" data-fh-slot="head"><div class="fh-head__text"><h3 class="fh-head__title" id="tpl-form-basics" data-fh-slot="title"><i class="fh-icon fh-icon--list-checks" aria-hidden="true"></i>Basics</h3></div></header>
-      <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="fields"><label for="tpl-form-name">Name</label><input class="fh-input" id="tpl-form-name" placeholder="Harbor index refresh" data-fh="FLD"></div>
-      <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="fields"><label for="tpl-form-owner">Owner</label><input class="fh-input" id="tpl-form-owner" placeholder="Orchard" data-fh="FLD"></div>
+      <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="fields"><label for="tpl-form-name">Name</label><input data-fh-slot="input" class="fh-input" id="tpl-form-name" placeholder="Harbor index refresh" data-fh="FLD"></div>
+      <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="fields"><label for="tpl-form-owner">Owner</label><input data-fh-slot="input" class="fh-input" id="tpl-form-owner" placeholder="Orchard" data-fh="FLD"></div>
     </section>
   </div>
   <div class="fh-tpl__actions">

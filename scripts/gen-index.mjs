@@ -16,14 +16,14 @@ import { fileURLToPath } from "node:url";
 import { parse } from "node-html-parser";
 import { allMain, pageOf, inSource } from "./pages.mjs";
 // A family on a level links to its family page (site/levels.json, scripts/families.mjs); one only in an Index-only
-// source and on no level links to /stacks/.
+// source and on no level links to the landing of its own layer's level (set once composition gives the layer).
 import { catalogPath } from "./addresses.mjs";
 const levelOf = Object.fromEntries(JSON.parse(readFileSync(new URL("../site/levels.json", import.meta.url), "utf8")).levels.flatMap((l) => (l.families ?? []).map((f) => [f.id, catalogPath(l.key, f)])));
 import { snippet as snip, ownersOf, NON_ROOT } from "./fh-tag.mjs";
 import { isPublic, shownStatus, tierOf, releaseIds } from "./release.mjs";
 import { hasSpecimen, specimenPath } from "./specimen.mjs";
 import { readComposition, rootClasses, compose, guard, layerOf, lintFireKit } from "./composition.mjs";
-import { LEVEL } from "./levels-keys.mjs";
+import { LEVEL, levelsList } from "./levels-keys.mjs";
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const pkg = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
 const base = "https://firehorse.design";
@@ -90,7 +90,7 @@ for (const el of all) {
   const markup = el.tagName === "SECTION" ? "" : clean(snippet(el, stage ? "stage" : "outer"));
   const groupNames = (el.getAttribute("data-fh-groups") || "").split("|").map((s) => s.trim()).filter(Boolean);
   const page = pageOf(el);
-  families.set(id, { id, name, section: sectionOf(el), anchor: anchorOf(el), page, url: levelOf[id] ? `${base}${levelOf[id]}` : inSource(el) ? `${base}/${LEVEL.stacks}/` : hasSpecimen(id) ? base + specimenPath({ id, name, page }) : `${base}${page}#${id}`, summary, classes: classesOf(markup), markup, groups: [], variants: [], el, groupNames, groupEls: new Map() });
+  families.set(id, { id, name, section: sectionOf(el), anchor: anchorOf(el), page, url: levelOf[id] ? `${base}${levelOf[id]}` : inSource(el) ? null : hasSpecimen(id) ? base + specimenPath({ id, name, page }) : `${base}${page}#${id}`, summary, classes: classesOf(markup), markup, groups: [], variants: [], el, groupNames, groupEls: new Map() });
 }
 const inside = (el, host) => { for (let e = el.parentNode; e; e = e.parentNode) if (e === host) return true; return false; };
 // Group elements: a demo (has its own head and stage) or a row that names a set of variants.
@@ -199,8 +199,9 @@ for (const f of list) {
   const c = comp.families[f.id];
   if (!c) { errors.push(`composition: ${f.id} has no entry in schema/composition.json`); continue; }
   Object.assign(f, { layer: c.layer, transparent: c.transparent, slots: c.slots ?? [], compositions: [...edges.values()].filter((e) => e.parent.split("-")[0] === f.id).sort(byEdge) });
-  // A group or variant ranked apart from its family (a split part) carries its own layer.
+  // A group or variant ranked apart from its family (a split segment, or a group one level up) carries its own layer.
   for (const x of [...f.groups, ...f.variants]) { const l = layerOf(comp, x.id); if (l !== c.layer) x.layer = l; }
+  if (f.url === null) f.url = `${base}/${levelsList.find((l) => l.layer === c.layer)?.key ?? LEVEL.composites}/`;
 }
 if (errors.length) { console.error("✗ index:\n  " + errors.join("\n  ")); process.exit(1); }
 const nV = list.reduce((n, f) => n + f.variants.length, 0);

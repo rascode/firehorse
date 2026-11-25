@@ -47,7 +47,7 @@ function usedBy(index, f, root) {
   if (!root) return [];
   const re = new RegExp(`class="(?:[^"]*\\s)?${root}(?=[\\s"])`);
   return index.families.filter((x) => x.id !== f.id.split("-")[0] && isPublic(x.id)).map((x) => {
-    if (!["part", "field", "composite"].includes(x.layer)) return null;
+    if (!["segment", "field", "composite"].includes(x.layer)) return null;
     const v = (x.variants ?? []).find((y) => isPublic(y.id) && re.test(y.markup ?? "") && oneSize(y.markup).length < 500);
     return v ? { id: v.id, name: x.name, layer: x.layer, markup: oneSize(v.markup) } : null;
   }).filter(Boolean).slice(0, 2);
@@ -82,8 +82,8 @@ function familyMain(index, l, lf, i, scope) {
   const next = v ? asVariant(scope.siblings[scope.vi + 1]) : scope ? asGroup(scope.groups[scope.gi + 1]) : asLink(l.families[i + 1]);
   const name = v ? `${v.name} ${lf.name.toLowerCase()}` : scope ? scope.g.name : lf.name, kind = KIND[l.key];
   const pages = scope ? [] : idGroups(whole, lf);
-  // A token set is shown whole, once per variant (its scale is the demo); it has no size matrix and no knob to turn.
-  const isToken = f.layer === "token";
+  // A setting set is shown whole, once per variant (its scale is the demo); it has no size matrix and no knob to turn.
+  const isSetting = f.layer === "setting";
   const setTokens = [...new Set(entries.flatMap((e) => [...String(e.markup).matchAll(/var\((--fh-[\w-]+)/g)].map((m) => m[1])))].slice(0, 24);
   const forAttr = (e, k) => items.length ? ` data-specimen-for="${e.id}"${k ? " hidden" : ""}` : "";
 
@@ -109,7 +109,7 @@ function familyMain(index, l, lf, i, scope) {
   };
   // Hero callouts (wave 6B, Rascode 2026-11-20): far less text, a number, a plain name and the one value to use.
   const pointer = (side, n, label, value, row) => `<div class="fam-pt fam-pt--${side} fam-pt--row${row}"><div class="fam-pt__text"><b><span class="fam-pt__n">${n}</span>${label}</b><code class="fam-pt__line">${value}</code></div><i class="fam-pt__node" aria-hidden="true"></i></div>`;
-  const feature = isToken ? "" : `<div class="fam-feature" aria-label="${esc(name)}, rendered">${entries.map((e, k) => {
+  const feature = isSetting ? "" : `<div class="fam-feature" aria-label="${esc(name)}, rendered">${entries.map((e, k) => {
   const href = itemLink(e, { size: "lg" });
   const stage = inert(suffix(oneSize(e.markup), `h-${e.id.replace(/\./g, "-")}`));
   return `<figure class="fam-fig"${forAttr(e, k)}>
@@ -124,7 +124,7 @@ ${pointer("r", "02", "Size", "xs to xl", 2)}
   // and a line under it, on one common grid. The level ladder set the pattern.
   const marks = (n, on = () => true, cls = "") => `<span class="fam-g${cls}">${Array.from({ length: n }, (_, k) => `<i${on(k) ? " data-on" : ""}></i>`).join("")}</span>`;
   const depth = f.id.includes(".") ? 3 : f.id.includes("-") ? 2 : 1;
-  const nKnobs = isToken ? setTokens.length : values.length;
+  const nKnobs = isSetting ? setTokens.length : values.length;
   const facts = [
     ["hash", "Index ID", marks(3, (k) => k < depth, " fam-g--steps"), `<code>${f.id}</code>`, ["family", "group", "variant"][depth - 1]],
     ...(v ? [["layers", "Group", marks(Math.min(scope.siblings.length, 12), (k) => k === scope.vi, " fam-g--cells"), `<a href="${scope.parent}">${esc(scope.g.name)}</a>`, `variant ${scope.vi + 1} of ${scope.siblings.length}`]] : scope ? [["layers", "Family", marks(scope.groups.length, (k) => k === scope.gi, " fam-g--cells"), `<a href="${familyPath(l, lf)}">${lf.name}</a>`, `group ${scope.gi + 1} of ${scope.groups.length}`]] : []),
@@ -132,7 +132,7 @@ ${pointer("r", "02", "Size", "xs to xl", 2)}
     ["ruler", "Sizes", marks(5, () => true, " fam-g--bars"), "XS–XL", "five sizes"],
     ["maximize-2", "Default size", marks(5, (k) => k === 2, " fam-g--bars"), "M", "medium"],
     ["git-branch", "Level", marks(levels.length, (k) => levels[k] === l, " fam-g--ladder"), l.name, `level ${Number(l.n)} of ${levels.length}`],
-    [isToken ? "palette" : "sliders-horizontal", isToken ? "Tokens" : "Knobs", marks(Math.min(Math.max(nKnobs, 1), 10), () => nKnobs > 0, " fam-g--ticks"), nKnobs || "None", isToken ? "in the set" : nKnobs ? "settings to theme" : "reads the tokens"],
+    [isSetting ? "palette" : "sliders-horizontal", isSetting ? "Tokens" : "Knobs", marks(Math.min(Math.max(nKnobs, 1), 10), () => nKnobs > 0, " fam-g--ticks"), nKnobs || "None", isSetting ? "in the set" : nKnobs ? "settings to theme" : "reads the tokens"],
   ];
   const ttl = `<section class="sx-ttl" aria-labelledby="fam-title"><div>
 <h1 class="sx-display sx-display--fam" id="fam-title">${name}<span>.</span></h1>
@@ -178,14 +178,14 @@ ${feature}</section>
     const name = open
       ? `<a class="vx-k${k ? "" : " vx-k--on"}" href="${open}" data-fam-pick="${e.id}" aria-pressed="${!k}"><code>${e.id}</code><b>${esc(e.name)}</b></a>`
       : `<button type="button" class="vx-k${k ? "" : " vx-k--on"}" data-fam-pick="${e.id}" aria-pressed="${!k}"><code>${e.id}</code><b>${esc(e.name)}</b></button>`;
-    const token = isToken
+    const token = isSetting
       ? (open ? `<a class="vx-wide vx-c--link" href="${open}">${inert(suffix(e.markup, `w-${e.id.replace(/\./g, "-")}`))}</a>` : `<div class="vx-wide">${inert(suffix(e.markup, `w-${e.id.replace(/\./g, "-")}`))}</div>`)
       : cellsOf(e, g);
     return `<div class="vx-kc">${name}${open ? `<a class="vx-open" href="${open}" aria-label="Open ${e.id}, ${esc(e.name)}">Open${icon("arrow-up-right")}</a>` : ""}</div>${token}`;
   };
   let n = 0;
   const vgroups = (groups.length ? groups : [{ id: f.id, name, items: entries }]).map((g) => `<div class="vx-g" id="vx-${g.id}"><div class="vx-gh">${pages.some((x) => x.id === g.id) || ownPage.has(g.id) ? `<a class="sx-mono lv-strong vx-ga" href="${ownPage.get(g.id) ?? idPath(l, lf, g)}">${g.id} · ${esc(g.name)}${icon("arrow-up-right")}</a>` : `<span class="sx-mono lv-strong">${g.id} · ${esc(g.name)}</span>`}<span class="sx-mono">${g.items.length} variant${g.items.length > 1 ? "s" : ""}</span></div>
-<div class="vx-grid${isToken ? " vx-grid--token" : ""}"><div class="vx-h sx-mono">Variant</div>${isToken ? `<div class="vx-h sx-mono">The set, live</div>` : SIZES.map(([, t]) => `<div class="vx-h sx-mono">${t}</div>`).join("")}${banded(g.items).map((bd) => (bd.b ? `<div class="vx-band"><span class="sx-mono">${bd.t} · ${bd.items.length}</span><span>${bd.d}</span></div>` : "") + bd.items.map((e) => row(e, n++, g)).join("")).join("")}</div></div>`).join("\n");
+<div class="vx-grid${isSetting ? " vx-grid--token" : ""}"><div class="vx-h sx-mono">Variant</div>${isSetting ? `<div class="vx-h sx-mono">The set, live</div>` : SIZES.map(([, t]) => `<div class="vx-h sx-mono">${t}</div>`).join("")}${banded(g.items).map((bd) => (bd.b ? `<div class="vx-band"><span class="sx-mono">${bd.t} · ${bd.items.length}</span><span>${bd.d}</span></div>` : "") + bd.items.map((e) => row(e, n++, g)).join("")).join("")}</div></div>`).join("\n");
   // ID pages (scope): each variant as a card, large, with its sizes and what makes it that variant.
   const cards = `<div class="vc-grid">${items.map((e, k) => `<article class="vc"><div class="vc-stage" data-fh-size="md">${inert(suffix(oneSize(e.markup), `c-${e.id.replace(/\./g, "-")}`))}</div>
 <div class="vc-sizes">${SIZES.map(([sz, t]) => `<div class="vc-size"><div data-fh-size="${sz}">${inert(suffix(oneSize(e.markup), `${sz}c-${e.id.replace(/\./g, "-")}`))}</div><span class="sx-mono">${t.split(" ")[0]}</span></div>`).join("")}</div>
@@ -198,22 +198,22 @@ ${feature}</section>
     const sizes = k.band === "fixed"
       ? `<p class="sx-p">This variant pins its size with <code>data-fh-size="${k.size}"</code> on the element, so it is always ${k.size.toUpperCase()}.</p><div class="vp-row">${cell(inert(suffix(m, `s-${key}`)), k.size.toUpperCase(), `data-fh-size="${k.size}"`)}</div>`
       : `<div class="vp-row">${SIZES.map(([sz, t]) => cell(`<div data-fh-size="${sz}">${inert(suffix(m, `${sz}-${key}`))}</div>`, t, `data-fh-size="${sz}"`)).join("")}</div>`;
-    const toned = tokens.some((t) => /^--fh-tone(-fill)?$/.test(t)) && !isToken;
+    const toned = tokens.some((t) => /^--fh-tone(-fill)?$/.test(t)) && !isSetting;
     const TONES = ["", "accent", "sky", "violet", "teal", "lime", "amber", "rose", "fuchsia"];
     const withTone = (t) => (t ? m.replace(/\sdata-tone="[^"]*"/, "").replace(/^(\s*<[a-z][a-z0-9-]*)/, `$1 data-tone="${t}"`) : m.replace(/\sdata-tone="[^"]*"/, ""));
     const tones = toned ? `<section class="sx-sec" aria-labelledby="vp-tones"><div class="sx-sec-h"><div><span class="sx-mono">Every tone</span><h2 class="sx-h3" id="vp-tones">${esc(v.name)} in any tone</h2><p class="sx-p">Add <code>data-tone</code> in your HTML and it takes that tone; leave it out for neutral.</p></div></div>
 <div class="vp-row vp-row--tones">${TONES.map((t) => cell(inert(suffix(withTone(t), `t${t}-${key}`)), t ? t[0].toUpperCase() + t.slice(1) : "Neutral", t ? `data-tone="${t}"` : "no tone")).join("")}</div></section>` : "";
     const rest = `<section class="sx-sec" aria-labelledby="vp-rest"><div class="sx-sec-h"><div><span class="sx-mono">The rest of the group · ${scope.g.id}</span><h2 class="sx-h3" id="vp-rest">${esc(scope.g.name)}: ${scope.siblings.length} variant${scope.siblings.length > 1 ? "s" : ""}</h2><p class="sx-p">Each has its own page like this one.</p></div><a class="fh-action" href="${scope.parent}">All of ${scope.g.id}</a></div>
 <div class="vc-grid">${scope.siblings.map((x) => `<a class="vc vc--link${x.id === v.id ? " vc--here" : ""}" href="${variantPath(l, lf, scope.g, x)}"${x.id === v.id ? ` aria-current="page"` : ""}><div class="vc-stage" data-fh-size="md">${inert(suffix(oneSize(x.markup), `r-${x.id.replace(/\./g, "-")}`))}</div><div class="vc-foot"><span class="vc-k"><code>${x.id}</code><b>${esc(x.name)}</b>${x.id === v.id ? `<small class="sx-mono">this page</small>` : ""}</span></div></a>`).join("")}</div></section>`;
-    if (isToken) return `<section class="sx-sec" aria-labelledby="vp-set"><div class="sx-sec-h"><div><span class="sx-mono">The set, live</span><h2 class="sx-h3" id="vp-set">${esc(v.name)}</h2><p class="sx-p">Shown live in this theme. Change the tokens in your theme's CSS file and this changes with them.</p></div></div><div class="vp-row vp-row--one"><div class="vx-wide">${inert(suffix(v.markup, `w-${key}`))}</div></div></section>
+    if (isSetting) return `<section class="sx-sec" aria-labelledby="vp-set"><div class="sx-sec-h"><div><span class="sx-mono">The set, live</span><h2 class="sx-h3" id="vp-set">${esc(v.name)}</h2><p class="sx-p">Shown live in this theme. Change the tokens in your theme's CSS file and this changes with them.</p></div></div><div class="vp-row vp-row--one"><div class="vx-wide">${inert(suffix(v.markup, `w-${key}`))}</div></div></section>
 <section class="sx-sec" aria-labelledby="vp-rest"><div class="sx-sec-h"><div><span class="sx-mono">The rest of the group · ${scope.g.id}</span><h2 class="sx-h3" id="vp-rest">${esc(scope.g.name)}: ${scope.siblings.length} variants</h2></div><a class="fh-action" href="${scope.parent}">All of ${scope.g.id}</a></div>
 <div class="vp-list">${scope.siblings.map((x) => `<a class="vp-li${x.id === v.id ? " vc--here" : ""}" href="${variantPath(l, lf, scope.g, x)}"${x.id === v.id ? ` aria-current="page"` : ""}><code>${x.id}</code><b>${esc(x.name)}</b>${x.id === v.id ? `<small class="sx-mono">this page</small>` : ""}</a>`).join("")}</div></section>`;
     return `<section class="sx-sec" aria-labelledby="vp-sizes"><div class="sx-sec-h"><div><span class="sx-mono">Every size</span><h2 class="sx-h3" id="vp-sizes">Five sizes, one rail</h2><p class="sx-p">Set <code>data-fh-size</code> in your HTML, on the element or anything around it: xs, sm, md, lg or xl. There are no size classes.</p></div></div>${sizes}</section>
 ${tones}${rest}`;
   }
-  const variants = `<section class="sx-sec fam-vars sx-bp" aria-labelledby="fam-variants"><div class="sx-sec-h"><div><span class="sx-mono">Variants</span><h2 class="sx-h3" id="fam-variants">${items.length ? `${items.length} variant${items.length > 1 ? "s" : ""}${scope ? "" : `, ${groups.length} group${groups.length > 1 ? "s" : ""}`}` : "One variant"}</h2><p class="sx-p">${isToken ? "Each variant shows the whole set, live in this theme." : "Every variant on the size scale, XS to XL."} Open a specimen to its item page — size and other show levers travel in the URL.</p></div>
+  const variants = `<section class="sx-sec fam-vars sx-bp" aria-labelledby="fam-variants"><div class="sx-sec-h"><div><span class="sx-mono">Variants</span><h2 class="sx-h3" id="fam-variants">${items.length ? `${items.length} variant${items.length > 1 ? "s" : ""}${scope ? "" : `, ${groups.length} group${groups.length > 1 ? "s" : ""}`}` : "One variant"}</h2><p class="sx-p">${isSetting ? "Each variant shows the whole set, live in this theme." : "Every variant on the size scale, XS to XL."} Open a specimen to its item page — size and other show levers travel in the URL.</p></div>
 ${groups.length > 1 ? `<nav class="fh-segment" aria-label="Jump to a group" data-fh-size="sm">${groups.map((g) => `<a href="#vx-${g.id}">${esc(g.name)} <b>${g.items.length}</b></a>`).join("")}</nav>` : ""}</div>
-${scope && !isToken ? cards : `<div class="vx">${vgroups}</div>`}</section>`;
+${scope && !isSetting ? cards : `<div class="vx">${vgroups}</div>`}</section>`;
   const vsections = v ? variantSections() : "";
 
   // Notes: the agent entry's prose paragraphs (no code, no markup), less the summary the lede already shows.
@@ -221,21 +221,21 @@ ${scope && !isToken ? cards : `<div class="vx">${vgroups}</div>`}</section>`;
   const paras = notes.replace(/```[\s\S]*?```/g, "").split(/\n{2,}/).map((p) => p.trim()).filter((p) => p && !p.includes("<") && !(lead && plain(p).startsWith(lead))).slice(0, 4);
   const note = (p) => { const t = plain(p).replace(/`([^`]+)`/g, "$1"); const [head, ...rest] = t.split(/(?<=\.)\s/); return `<div class="sx-note">${icon("info")}<b>${esc(head)}</b>${esc(rest.join(" ")).replace(/(--fh-[\w-]+|\.fh-[\w-]+|data-[\w-]+)/g, "<code>$1</code>")}</div>`; };
   // Use it (wave 6B, item 10): plain headings and one line each, so a newcomer knows what each part is for and what to do.
-  const thing = isToken ? "token in the set" : lf.name.toLowerCase();
+  const thing = isSetting ? "token in the set" : lf.name.toLowerCase();
   const use = `<section class="sx-sec" aria-labelledby="fam-use"><div class="sx-sec-h"><div><span class="sx-mono">Use it</span><h2 class="sx-h3" id="fam-use">Put the ${esc(lf.name.toLowerCase())} in your page</h2><p class="sx-p">Three steps: copy the HTML, change what you want in your theme, and read the few rules worth knowing.</p></div></div>
 <div class="fam-use"><div class="fam-use__col"><h3 class="fam-use__h"><span class="fam-use__n">1</span>Copy the HTML</h3><p class="fam-use__p">Paste it into your page as it is. The second tab says the same thing as a sentence you can send to an AI agent.</p><div class="sx-code"><div class="sx-code-h"><div class="fh-segment" role="group" aria-label="Format" data-fh-size="sm"><button type="button" aria-pressed="true" data-fam-format="html">HTML</button><button type="button" aria-pressed="false" data-fam-format="ask">Ask an agent</button></div></div>
 <div class="sx-code-b">${entries.map((e, k) => `<pre class="sx-pre" data-fam-code="html"${forAttr(e, k)}><code>${highlight(e.markup)}</code></pre><pre class="sx-pre sx-pre--wrap" data-fam-code="ask" hidden${forAttr(e, 1).replace(" hidden", "")}><code>${esc(askLine(e.id, e.id === f.id ? name : `${name} › ${e.name}`))}</code></pre>`).join("")}</div></div></div>
-<div class="fam-use__col"><h3 class="fam-use__h"><span class="fam-use__n">2</span>${isToken ? "Change a value in your theme" : "Change it in your theme"}</h3><p class="fam-use__p">${isToken ? "Each line is a CSS variable in this set. Give it a new value in your theme's CSS file and everything that uses it follows." : values.length ? `Each line is a setting, written as a CSS variable. Give it a new value in your theme's CSS file and every ${esc(thing)} on your site changes; until you do, it uses the value on the right.` : `The ${esc(thing)} has no settings of its own: it follows your theme's colours, sizes and spacing.`}</p>
-<div class="sx-tbl">${isToken ? `<div class="sx-tbl-r"><span>CSS variable</span><span>Set</span></div>${setTokens.map((t) => `<div class="sx-tbl-r"><span>${esc(t)}</span><span>${lf.id}</span></div>`).join("")}` : `<div class="sx-tbl-r"><span>Setting</span><span>Uses until you change it</span></div>${values.length ? values.map((v) => `<div class="sx-tbl-r"><span>${esc(v.name)}</span><span>${esc(v.def || "—")}</span></div>`).join("") : `<div class="sx-tbl-r"><span>No settings of its own</span><span>Follows your theme</span></div>`}`}</div></div></div>
+<div class="fam-use__col"><h3 class="fam-use__h"><span class="fam-use__n">2</span>${isSetting ? "Change a value in your theme" : "Change it in your theme"}</h3><p class="fam-use__p">${isSetting ? "Each line is a CSS variable in this set. Give it a new value in your theme's CSS file and everything that uses it follows." : values.length ? `Each line is a setting, written as a CSS variable. Give it a new value in your theme's CSS file and every ${esc(thing)} on your site changes; until you do, it uses the value on the right.` : `The ${esc(thing)} has no settings of its own: it follows your theme's colours, sizes and spacing.`}</p>
+<div class="sx-tbl">${isSetting ? `<div class="sx-tbl-r"><span>CSS variable</span><span>Set</span></div>${setTokens.map((t) => `<div class="sx-tbl-r"><span>${esc(t)}</span><span>${lf.id}</span></div>`).join("")}` : `<div class="sx-tbl-r"><span>Setting</span><span>Uses until you change it</span></div>${values.length ? values.map((v) => `<div class="sx-tbl-r"><span>${esc(v.name)}</span><span>${esc(v.def || "—")}</span></div>`).join("") : `<div class="sx-tbl-r"><span>No settings of its own</span><span>Follows your theme</span></div>`}`}</div></div></div>
 ${paras.length ? `<div class="fam-use__col"><h3 class="fam-use__h"><span class="fam-use__n">3</span>Good to know</h3><p class="fam-use__p">Short rules from the Firehorse guide for using the ${esc(thing)} well.</p><div class="sx-notes">${paras.map(note).join("")}</div></div>` : ""}</section>`;
 
-  const knob = isToken ? null : demoKnob(values), where = isToken ? [] : usedBy(index, f, root);
+  const knob = isSetting ? null : demoKnob(values), where = isSetting ? [] : usedBy(index, f, root);
   const self = { id: entries[0].id, name, layer: kind.toLowerCase(), markup: oneSize(entries[0].markup) };
   const rows = [self, ...where];
   const cell = (m, k, after) => `<div class="cx-cell${after ? " cx-after" : ""}"${after && knob ? ` style="${knob.name}: ${knob.to}"` : ""}>${inert(suffix(m, k))}</div>`;
   const cascade = `<section class="sx-sec" aria-labelledby="fam-cascade"><div class="sx-sec-h"><div><span class="sx-mono">Write once, cascade everywhere</span><h2 class="sx-h3" id="fam-cascade">Change the ${lf.name} once.<span class="cx-then">It changes everywhere.</span></h2></div>
 ${readsFrom(tokens).length ? `<div class="sx-badges cx-reads" data-fh-size="sm"><span class="sx-mono">Reads from</span>${readsFrom(tokens).map((r) => `<span class="fh-badge fh-badge--label"><i class="cx-dot" aria-hidden="true"></i>${r}</span>`).join("")}</div>` : ""}</div>
-<div class="cx-steps">${[["01", knob ? "You change one knob" : isToken ? "You change one value" : "You change one token", knob ? `In your theme, set the ${lf.name}'s ${knob.say} with <code>${knob.name}</code>. One line.` : isToken ? `Set a new value for a token in this set in your theme file. One line.` : `The ${name} reads the system tokens, so a theme that changes them changes it.`], ["02", "Every place that draws it follows", isToken ? "Every part, component and pattern that reads it picks it up." : `The ${kind.toLowerCase()} and everything built on it pick it up.`], ["03", "Nothing else to edit", "No component is touched. That is the difference between a system and a site."]].map(([k, b, p]) => `<div class="cx-step"><span data-fh-size="lg"><b class="fh-cube lv-num" data-lv-cube>${k}</b></span><div><b>${b}</b><p>${p}</p></div></div>`).join("")}</div>
+<div class="cx-steps">${[["01", knob ? "You change one knob" : isSetting ? "You change one value" : "You change one token", knob ? `In your theme, set the ${lf.name}'s ${knob.say} with <code>${knob.name}</code>. One line.` : isSetting ? `Set a new value for a token in this set in your theme file. One line.` : `The ${name} reads the system tokens, so a theme that changes them changes it.`], ["02", "Every place that draws it follows", isSetting ? "Every part, component and pattern that reads it picks it up." : `The ${kind.toLowerCase()} and everything built on it pick it up.`], ["03", "Nothing else to edit", "No component is touched. That is the difference between a system and a site."]].map(([k, b, p]) => `<div class="cx-step"><span data-fh-size="lg"><b class="fh-cube lv-num" data-lv-cube>${k}</b></span><div><b>${b}</b><p>${p}</p></div></div>`).join("")}</div>
 ${knob ? `<div class="cx-body"><div class="cx-diff"><div class="sx-code-h"><span class="sx-mono">theme.css · the change</span></div><pre>:root {\n<span class="cx-del">-  ${esc(knob.name)}: ${esc(knob.def || "its default")};</span><span class="cx-add">+  ${esc(knob.name)}: ${esc(knob.to)};</span>}</pre></div>
 <div class="cx-tbl"><div class="cx-h sx-mono">Where it shows up</div><div class="cx-h sx-mono">Before · ${knob.before}</div><div class="cx-h"></div><div class="cx-h sx-mono">After · ${knob.after}</div>
 ${rows.map((r, k) => `<div class="cx-where"><span><b>${esc(r.name)}</b><small class="sx-mono">${esc(r.layer)} · ${r.id}</small></span></div>${cell(r.markup, `b${k}`)}<div class="cx-arrow">${icon("arrow-right")}</div>${cell(r.markup, `a${k}`, true)}`).join("")}</div></div>`

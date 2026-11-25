@@ -23,89 +23,89 @@
 
 | ID | Name | Layer | Section | Groups | Demo |
 |---|---|---|---|---|---|
-| `NEU` | Neutral ramp | token | Foundations | — | [open](https://firehorse.design/settings/neutral/) |
-| `TON` | Tones | token | Foundations | — | [open](https://firehorse.design/settings/tones/) |
-| `TYP` | Type | token | Foundations | 1 Type presets (4) | [open](https://firehorse.design/settings/type/) |
-| `SPC` | Space | token | Foundations | — | [open](https://firehorse.design/settings/spacing/) |
-| `RAD` | Radius | token | Foundations | — | [open](https://firehorse.design/settings/radius/) |
-| `ELV` | Elevation | token | Foundations | — | [open](https://firehorse.design/settings/elevation/) |
-| `SZS` | Size scale | token | Foundations | 1 Steps (5) | [open](https://firehorse.design/settings/size-scale/) |
-| `DEN` | Density and spacers | token | Foundations | 1 Spacers (15) | [open](https://firehorse.design/settings/density/) |
-| `WTR` | Width tiers | token | Foundations | 1 Tiers (5) | [open](https://firehorse.design/settings/width-tiers/) |
-| `TGT` | Target floor | token | Foundations | — | [open](https://firehorse.design/foundations/target-floor/) |
-| `WRT` | Word rotator | part | Foundations | 1 Word rotator (2) | [open](https://firehorse.design/foundations/word-rotator/) |
-| `MOT` | Motion | token | Motion | 1 Entrances (10) · 2 Sequences (2) · 3 Scroll-linked (5) · 4 Choreography (4) · 5 Drift (8) | [open](https://firehorse.design/motion/motion/) |
-| `STK` | Vcluster | part | Layout | 1 Vcluster (3) | [open](https://firehorse.design/layout/vcluster/) |
-| `CLS` | Hcluster | part | Layout | 1 Hcluster (3) | [open](https://firehorse.design/layout/hcluster/) |
-| `GRD` | Auto grid | part | Layout | — | [open](https://firehorse.design/layout/auto-grid/) |
-| `SPT` | Spacer | part | Columns | 1 Spacer (3) | [open](https://firehorse.design/layout/spacer/) |
-| `COL` | Columns | part | Columns | 1 Columns (3) · 2 Compositions (3) | [open](https://firehorse.design/layout/columns/) |
+| `NEU` | Neutral ramp | setting | Foundations | — | [open](https://firehorse.design/settings/neutral/) |
+| `TON` | Tones | setting | Foundations | — | [open](https://firehorse.design/settings/tones/) |
+| `TYP` | Type | setting | Foundations | 1 Type presets (4) | [open](https://firehorse.design/settings/type/) |
+| `SPC` | Space | setting | Foundations | — | [open](https://firehorse.design/settings/spacing/) |
+| `RAD` | Radius | setting | Foundations | — | [open](https://firehorse.design/settings/radius/) |
+| `ELV` | Elevation | setting | Foundations | — | [open](https://firehorse.design/settings/elevation/) |
+| `SZS` | Size scale | setting | Foundations | 1 Steps (5) | [open](https://firehorse.design/settings/size-scale/) |
+| `DEN` | Density and spacers | setting | Foundations | 1 Spacers (15) | [open](https://firehorse.design/settings/density/) |
+| `WTR` | Width tiers | setting | Foundations | 1 Tiers (5) | [open](https://firehorse.design/settings/width-tiers/) |
+| `TGT` | Target floor | setting | Foundations | — | [open](https://firehorse.design/foundations/target-floor/) |
+| `WRT` | Word rotator | segment | Foundations | 1 Word rotator (2) | [open](https://firehorse.design/foundations/word-rotator/) |
+| `MOT` | Motion | setting | Motion | 1 Entrances (10) · 2 Sequences (2) · 3 Scroll-linked (5) · 4 Choreography (4) · 5 Drift (8) | [open](https://firehorse.design/motion/motion/) |
+| `STK` | Vcluster | segment | Layout | 1 Vcluster (3) | [open](https://firehorse.design/layout/vcluster/) |
+| `CLS` | Hcluster | segment | Layout | 1 Hcluster (3) | [open](https://firehorse.design/layout/hcluster/) |
+| `GRD` | Auto grid | segment | Layout | — | [open](https://firehorse.design/layout/auto-grid/) |
+| `SPT` | Spacer | segment | Columns | 1 Spacer (3) | [open](https://firehorse.design/layout/spacer/) |
+| `COL` | Columns | segment | Columns | 1 Columns (3) · 2 Compositions (3) | [open](https://firehorse.design/layout/columns/) |
 | `MST` | Masthead | composite |  | 1 Header (3) · 2 Lockup (1) · 3 App bar (4) · 4 App bar layouts (4) · 5 Crumb trail (3) | [open](https://firehorse.design/layout/masthead/) |
 | `BKD` | Backdrop | composite | Backdrop | 1 Backdrop (2) · 2 Frost (1) · 3 Blueprint (1) · 4 Chooser (1) | [open](https://firehorse.design/layout/backdrop/) |
 | `AUT` | Sign in & sign up | composite | Forms | 1 Layouts (4) · 2 Method (1) | [open](https://firehorse.design/forms/sign-in-and-sign-up/) |
-| `FLD` | Fields | part | Fields & choices | 1 Labelled field (7) · 2 Dictation (3) · 3 Quiet (3) · 4 Password reveal (1) · 6 Controls (13) · 7 Range field (3) · 8 Progress field (4) | [open](https://firehorse.design/segments/fields/) |
-| `SEG` | Segment switch | part | Fields & choices | 1 Switch (3) · 2 Toggle (5) | [open](https://firehorse.design/segments/segment-switch/) |
-| `CHO` | Choices | part | Fields & choices | 1 Choice row (2) | [open](https://firehorse.design/segments/choices/) |
+| `FLD` | Fields | segment | Fields & choices | 1 Labelled field (7) · 2 Dictation (3) · 3 Quiet (3) · 4 Password reveal (1) · 6 Controls (13) · 7 Range field (3) · 8 Progress field (4) | [open](https://firehorse.design/segments/fields/) |
+| `SEG` | Segment switch | segment | Fields & choices | 1 Switch (3) · 2 Toggle (5) | [open](https://firehorse.design/segments/segment-switch/) |
+| `CHO` | Choices | segment | Fields & choices | 1 Choice row (2) | [open](https://firehorse.design/segments/choices/) |
 | `OPT` | Option | composite | Fields & choices | 1 Option (5) | [open](https://firehorse.design/composites/option/) |
-| `UPD` | Upload | part | Fields & choices | 1 Compact dropzone (4) · 2 Dropzone (4) | [open](https://firehorse.design/segments/upload/) |
-| `TAG` | Tag field | part | Fields & choices | 1 Field (1) · 2 Inline (4) | [open](https://firehorse.design/forms/tag-field/) |
+| `UPD` | Upload | segment | Fields & choices | 1 Compact dropzone (4) · 2 Dropzone (4) | [open](https://firehorse.design/segments/upload/) |
+| `TAG` | Tag field | segment | Fields & choices | 1 Field (1) · 2 Inline (4) | [open](https://firehorse.design/forms/tag-field/) |
 | `DTB` | Datatable | composite | Data | 1 Datatable (1) | [open](https://firehorse.design/data/datatable/) |
 | `TBL` | Table | composite | Table | 1 Table (1) · 2 Caption head (1) · 3 Record table (4) · 4 Row spacing (1) · 5 Table surface (12) · 6 Table components (6) | [open](https://firehorse.design/data/table/) |
 | `MET` | Metric tiles | composite | Metrics | 1 Metric tile (11) · 2 Spread tiles (8) · 3 Icon looks (3) · 4 Parts (2) | [open](https://firehorse.design/data/metric-tiles/) |
-| `MED` | Media | part | Values | 1 Thumbnail (3) · 2 Sets (2) | [open](https://firehorse.design/segments/media-segment/) |
-| `STS` | Stat | part | Values | 1 Stat (3) · 2 Layout (2) | [open](https://firehorse.design/segments/stat/) |
+| `MED` | Media | segment | Values | 1 Thumbnail (3) · 2 Sets (2) | [open](https://firehorse.design/segments/media-segment/) |
+| `STS` | Stat | segment | Values | 1 Stat (3) · 2 Layout (2) | [open](https://firehorse.design/segments/stat/) |
 | `INV` | Invoice | composite | Invoice | 1 Sheet (3) · 2 Pay (1) | [open](https://firehorse.design/commerce/invoice/) |
-| `THM` | Brand theme file | token | Theming | — | [open](https://firehorse.design/theming/brand-theme-file/) |
-| `THS` | Theme select | part | Themes | 1 Select (1) · 2 Colour menu (1) | [open](https://firehorse.design/theming/theme-select/) |
+| `THM` | Brand theme file | setting | Theming | — | [open](https://firehorse.design/theming/brand-theme-file/) |
+| `THS` | Theme select | segment | Themes | 1 Select (1) · 2 Colour menu (1) | [open](https://firehorse.design/theming/theme-select/) |
 | `TML` | Timelines | composite | Timelines | 1 Timelines (4) · 2 Activity log (1) · 3 Entry (3) | [open](https://firehorse.design/pro/project-management/#TML) |
 | `CAL` | Calendar pickers | composite | Calendar | 1 Pickers (3) · 2 Inline (1) · 3 Booking (1) | [open](https://firehorse.design/pro/project-management/#CAL) |
-| `KEY` | Key fields | part | Key fields | 1 Fields (4) · 2 Groups (1) | [open](https://firehorse.design/pro/keys/#KEY) |
-| `BTN` | Button | part | Actions | 1 Solid (7) · 2 Quiet (6) · 3 States (3) · 4 Icon (4) · 5 Pill (2) · 6 Menu (5) | [open](https://firehorse.design/segments/button/) |
-| `ACT` | Action & link | part | Actions | 1 Action (2) · 2 Link (2) · 3 Cue (2) | [open](https://firehorse.design/segments/link/) |
-| `MRK` | Markers | part | Actions | 1 Markers (1) | [open](https://firehorse.design/undefined/) |
-| `BDG` | Badge | part | Actions | 1 Label (4) · 2 Count (4) · 3 Dot (6) · 4 Key (3) | [open](https://firehorse.design/segments/badge/) |
-| `HDL` | Handle | part | Actions | 1 Handle (2) | [open](https://firehorse.design/segments/handle/) |
+| `KEY` | Key fields | segment | Key fields | 1 Fields (4) · 2 Groups (1) | [open](https://firehorse.design/pro/keys/#KEY) |
+| `BTN` | Button | segment | Actions | 1 Solid (7) · 2 Quiet (6) · 3 States (3) · 4 Icon (4) · 5 Pill (2) · 6 Menu (5) | [open](https://firehorse.design/segments/button/) |
+| `ACT` | Action & link | segment | Actions | 1 Action (2) · 2 Link (2) · 3 Cue (2) | [open](https://firehorse.design/segments/link/) |
+| `MRK` | Markers | segment | Actions | 1 Markers (1) | [open](https://firehorse.design/segments/) |
+| `BDG` | Badge | segment | Actions | 1 Label (4) · 2 Count (4) · 3 Dot (6) · 4 Key (3) | [open](https://firehorse.design/segments/badge/) |
+| `HDL` | Handle | segment | Actions | 1 Handle (2) | [open](https://firehorse.design/segments/handle/) |
 | `ACR` | Action rail | composite | Actions | 1 Action rail (3) | [open](https://firehorse.design/composites/action-rail/) |
-| `EYE` | Eyebrow pill | part | Actions | 1 Lines (7) · 2 Shapes (4) · 3 Fills (4) · 4 Edges (2) · 5 Parts (4) · 6 Sentences (3) | [open](https://firehorse.design/undefined/) |
-| `CHP` | Chips | part | Actions | 1 Kinds (4) · 2 Parts (3) · 3 Chip cards (5) | [open](https://firehorse.design/segments/chip/) |
-| `CUB` | Cubes | part | Actions | 1 Cubes (9) · 2 Cube cards (4) · 3 Facts list (1) | [open](https://firehorse.design/segments/cube/) |
-| `AVT` | Avatars | part | Avatars | 1 Shapes (5) · 2 Presence (5) · 3 Lines (3) · 4 Generated (8) · 5 Groups (6) · 6 Kinds (6) | [open](https://firehorse.design/segments/avatar/) |
+| `EYE` | Eyebrow pill | segment | Actions | 1 Lines (7) · 2 Shapes (4) · 3 Fills (4) · 4 Edges (2) · 5 Parts (4) · 6 Sentences (3) | [open](https://firehorse.design/segments/) |
+| `CHP` | Chips | segment | Actions | 1 Kinds (4) · 2 Parts (3) · 3 Chip cards (5) | [open](https://firehorse.design/segments/chip/) |
+| `CUB` | Cubes | segment | Actions | 1 Cubes (9) · 2 Cube cards (4) · 3 Facts list (1) | [open](https://firehorse.design/segments/cube/) |
+| `AVT` | Avatars | segment | Avatars | 1 Shapes (5) · 2 Presence (5) · 3 Lines (3) · 4 Generated (8) · 5 Groups (6) · 6 Kinds (6) | [open](https://firehorse.design/segments/avatar/) |
 | `HGR` | Heading group | composite | Content | 1 Heading group (4) · 2 Head (5) | [open](https://firehorse.design/composites/heading-group/) |
 | `MLN` | Meta line | composite | Content | 1 Meta line (4) | [open](https://firehorse.design/composites/meta-line/) |
-| `XPL` | Exploded view | composite | Content | 1 Exploded view (1) | [open](https://firehorse.design/undefined/) |
-| `LGS` | Logo strip | composite | Content | 1 Logo strip (1) | [open](https://firehorse.design/undefined/) |
-| `CRD` | Card in a ruled grid | composite | Content | — | [open](https://firehorse.design/undefined/) |
-| `TIL` | Tiles | composite | Content | 1 Index tiles (2) · 2 Launch tiles (3) | [open](https://firehorse.design/undefined/) |
-| `NOD` | Node | part | Content | 1 Dot (4) · 2 Icon (2) | [open](https://firehorse.design/segments/node/) |
-| `RAL` | Rail | part | Content | 1 Line (3) · 2 State (2) | [open](https://firehorse.design/segments/rail/) |
-| `STM` | Stamp | part | Content | 1 Time (3) · 2 Look (2) | [open](https://firehorse.design/segments/stamp/) |
-| `STA` | Stats strip | composite | Content | — | [open](https://firehorse.design/undefined/) |
-| `CKL` | Checklist | composite | Content | — | [open](https://firehorse.design/undefined/) |
-| `STP` | Steps | part | Content | 1 Steps (1) · 2 Form steps (1) | [open](https://firehorse.design/undefined/) |
-| `CAR` | Carousel | composite | Content | — | [open](https://firehorse.design/undefined/) |
-| `LST` | List & timeline | composite | Content | 1 Row (8) | [open](https://firehorse.design/undefined/) |
-| `FOL` | Text fold | part | Content | 1 Text fold (3) | [open](https://firehorse.design/undefined/) |
-| `IMS` | Image stack | composite | Content | 1 Image stack (2) · 2 Viewer (1) | [open](https://firehorse.design/undefined/) |
-| `DET` | Code and divider | part | Content | — | [open](https://firehorse.design/undefined/) |
-| `TIR` | Pricing tiers | composite | Content | — | [open](https://firehorse.design/undefined/) |
-| `FEA` | Features | composite | Content | — | [open](https://firehorse.design/undefined/) |
-| `TST` | Testimonial | composite | Content | — | [open](https://firehorse.design/undefined/) |
-| `TAB` | Tabs | composite | Bars & tabs | — | [open](https://firehorse.design/undefined/) |
-| `NAV` | Navigation | composite | Bars & tabs | 1 Nav links (4) · 2 Search (1) · 3 Stepper (1) · 4 Pagination (1) · 5 Sidenav (2) | [open](https://firehorse.design/undefined/) |
-| `MEG` | Mega panel | composite | Drawers & menus | 1 Default (1) · 2 Headed (1) · 3 Tile panel (1) | [open](https://firehorse.design/undefined/) |
-| `DRW` | Drawer | composite | Drawers & menus | 1 Drawer (1) | [open](https://firehorse.design/undefined/) |
-| `DRP` | Menu | composite | Drawers & menus | 1 Default (2) · 2 Tile menu (1) · 3 Context menu (1) · 4 Rich menu (1) | [open](https://firehorse.design/composites/menus-as-rows/) |
-| `ACC` | Accordion | composite | Overlays & feedback | — | [open](https://firehorse.design/undefined/) |
-| `DLG` | Dialog, menu, toast | composite | Overlays & feedback | — | [open](https://firehorse.design/undefined/) |
-| `IND` | Indicator | part | Overlays & feedback | 1 Spinner (2) · 2 Skeleton (3) · 3 Progress (3) · 4 Meter (3) · 5 Ring (2) | [open](https://firehorse.design/segments/indicator/) |
-| `FBK` | Feedback | part | Overlays & feedback | — | [open](https://firehorse.design/undefined/) |
-| `EMP` | Empty state & banner | composite | Overlays & feedback | 1 Banner (2) · 2 Notice (4) | [open](https://firehorse.design/undefined/) |
+| `XPL` | Exploded view | composite | Content | 1 Exploded view (1) | [open](https://firehorse.design/composites/) |
+| `LGS` | Logo strip | composite | Content | 1 Logo strip (1) | [open](https://firehorse.design/composites/) |
+| `CRD` | Card in a ruled grid | composite | Content | — | [open](https://firehorse.design/composites/) |
+| `TIL` | Tiles | composite | Content | 1 Index tiles (2) · 2 Launch tiles (3) | [open](https://firehorse.design/composites/) |
+| `NOD` | Node | segment | Content | 1 Dot (4) · 2 Icon (2) | [open](https://firehorse.design/segments/node/) |
+| `RAL` | Rail | segment | Content | 1 Line (3) · 2 State (2) | [open](https://firehorse.design/segments/rail/) |
+| `STM` | Stamp | segment | Content | 1 Time (3) · 2 Look (2) | [open](https://firehorse.design/segments/stamp/) |
+| `STA` | Stats strip | composite | Content | — | [open](https://firehorse.design/composites/) |
+| `CKL` | Checklist | composite | Content | — | [open](https://firehorse.design/composites/) |
+| `STP` | Steps | segment | Content | 1 Steps (1) · 2 Form steps (1) | [open](https://firehorse.design/segments/) |
+| `CAR` | Carousel | composite | Content | — | [open](https://firehorse.design/composites/) |
+| `LST` | List & timeline | composite | Content | 1 Row (8) | [open](https://firehorse.design/composites/) |
+| `FOL` | Text fold | segment | Content | 1 Text fold (3) | [open](https://firehorse.design/segments/) |
+| `IMS` | Image stack | composite | Content | 1 Image stack (2) · 2 Viewer (1) | [open](https://firehorse.design/composites/) |
+| `DET` | Code and divider | segment | Content | — | [open](https://firehorse.design/segments/) |
+| `TIR` | Pricing tiers | composite | Content | — | [open](https://firehorse.design/composites/) |
+| `FEA` | Features | composite | Content | — | [open](https://firehorse.design/composites/) |
+| `TST` | Testimonial | composite | Content | — | [open](https://firehorse.design/composites/) |
+| `TAB` | Tabs | composite | Bars & tabs | — | [open](https://firehorse.design/composites/) |
+| `NAV` | Navigation | composite | Bars & tabs | 1 Nav links (4) · 2 Search (1) · 3 Stepper (1) · 4 Pagination (1) · 5 Sidenav (2) | [open](https://firehorse.design/composites/) |
+| `MEG` | Mega panel | composite | Drawers & menus | 1 Default (1) · 2 Headed (1) · 3 Tile panel (1) | [open](https://firehorse.design/composites/) |
+| `DRW` | Drawer | composite | Drawers & menus | 1 Drawer (1) | [open](https://firehorse.design/composites/) |
+| `DRP` | Menu | component | Drawers & menus | 1 Default (2) · 2 Tile menu (1) · 3 Context menu (1) · 4 Rich menu (1) | [open](https://firehorse.design/components/menus-as-rows/) |
+| `ACC` | Accordion | composite | Overlays & feedback | — | [open](https://firehorse.design/composites/) |
+| `DLG` | Dialog, menu, toast | composite | Overlays & feedback | — | [open](https://firehorse.design/composites/) |
+| `IND` | Indicator | segment | Overlays & feedback | 1 Spinner (2) · 2 Skeleton (3) · 3 Progress (3) · 4 Meter (3) · 5 Ring (2) | [open](https://firehorse.design/segments/indicator/) |
+| `FBK` | Feedback | segment | Overlays & feedback | — | [open](https://firehorse.design/segments/) |
+| `EMP` | Empty state & banner | composite | Overlays & feedback | 1 Banner (2) · 2 Notice (4) | [open](https://firehorse.design/composites/) |
 
 ## NEU · Neutral ramp
 
 The one gray ramp every surface, line and text colour is mixed from, darkest first. Click a value to copy it.
 
-Layer: token.
+Layer: setting.
 
 Classes: `fh-swatch-cards` `fh-swatch-card` `fh-swatch-card__cube` `fh-swatch-card__body` `fh-swatch-card__name` `fh-swatch-card__role` `fh-swatch-card__values` `fh-swatch-card__value` `fh-badge` `fh-badge--label` `fh-icon`
 
@@ -115,7 +115,7 @@ Markup: see [components.md](components.md) or copy from https://firehorse.design
 
 Category colour. Set data-tone once; everything inside follows. Each tone is two colours: the fill (the cube: dots, cubes, bars and solid blocks), the same vivid colour on light and dark, and the ink (the name: text in the tone), held at 4.5:1 on the canvas. Click a value to copy it.
 
-Layer: token.
+Layer: setting.
 
 Classes: `fh-swatch-cards` `fh-swatch-card` `fh-swatch-card__cube` `fh-swatch-card__body` `fh-swatch-card__name` `fh-swatch-card__role` `fh-swatch-card__values` `fh-swatch-card__value` `fh-badge` `fh-badge--label` `fh-icon`
 
@@ -125,7 +125,7 @@ Markup: see [components.md](components.md) or copy from https://firehorse.design
 
 One ladder of 13 steps and a role for every kind of text, generated from src/tokens/type.config.json. Steps 1 to 5 are fixed text sizes; steps 6 to 13 grow with the container they sit in. Every role names a step, a family, a weight, a leading, a tracking and a colour, as --fh-type-<role> tokens; parts read roles, never steps.
 
-Layer: token.
+Layer: setting.
 
 Classes: `fh-type-scale` `fh-h1` `fh-body`
 
@@ -161,7 +161,7 @@ Four faces as one attribute: data-fh-type sets the sans and display families and
 
 Fourteen steps, numbered in order: --fh-space-1 is the smallest (2px), --fh-space-14 the largest (96px). A hairline is --fh-border-thin, not a space. Every inset, gap and margin in Firehorse reads one of these, or a size, density or spacer token built on them: never a raw length.
 
-Layer: token.
+Layer: setting.
 
 Classes: `fh-space-scale`
 
@@ -171,7 +171,7 @@ Markup: see [components.md](components.md) or copy from https://firehorse.design
 
 --fh-radius-*
 
-Layer: token.
+Layer: setting.
 
 Classes: `fh-radius-scale`
 
@@ -181,7 +181,7 @@ Markup: see [components.md](components.md) or copy from https://firehorse.design
 
 Drop shadows are a theme setting, data-fh-shadow (or "shadow" in a theme's config): none, hint (the default: no shadow on panels, bars, cards and rows, a barely visible one under menus and overlays), soft or full. A style that asks for a shadow keeps it, like the convex button (data-fh-button="convex"): bends out at rest, the shadow inverts on hover, it sinks on press.
 
-Layer: token.
+Layer: setting.
 
 Classes: `fh-hcluster` `fh-button`
 
@@ -191,7 +191,7 @@ Markup: see [components.md](components.md) or copy from https://firehorse.design
 
 Five steps, XS to XL, set with data-fh-size on any element. Every part reads its step's control height, inline height, inset, icon, gap, corner and avatar; the text changes only at the ends. Each row below is drawn by the scale itself.
 
-Layer: token.
+Layer: setting.
 
 Classes: `fh-size-scale__row` `fh-size-scale__cell` `fh-size-scale__box` `fh-size-scale__text`
 
@@ -231,7 +231,7 @@ Classes: `fh-size-scale__row` `fh-size-scale__cell` `fh-size-scale__box` `fh-siz
 
 Three densities, Compress, Standard and Spacious, set with data-fh-density: how tight a layout packs, apart from the size of its parts. The standard spacer is fifteen tokens, one for each size step and density, each a step of the space scale; --fh-spacer is the one in effect wherever it is read. Each square below is --fh-spacer in its own cell.
 
-Layer: token.
+Layer: setting.
 
 Classes: 
 
@@ -331,7 +331,7 @@ Classes:
 
 Five tiers, measured on containers, never the screen. A container query may only use 30rem, 48rem, 64rem or 80rem; tiers change layout, never the size of parts.
 
-Layer: token.
+Layer: setting.
 
 Classes: 
 
@@ -371,7 +371,7 @@ Classes:
 
 The smallest hit area on a fine pointer is --fh-target-floor (1rem), in both directions. A control drawn smaller keeps its size and grows the hit area around it. Coarse pointers keep --fh-tap-target. Each family is at its smallest size.
 
-Layer: token.
+Layer: setting.
 
 Classes: `fh-target-floor` `fh-vcluster` `fh-vcluster--lg` `fh-check` `fh-hcluster` `fh-vcluster--2xs` `fh-label` `fh-button` `fh-button--icon` `fh-icon` `fh-button--pill` `fh-chip` `fh-chip--sm` `fh-chip__remove` `fh-switch` `fh-segment` `fh-segment--mode` `fh-sr-only` `fh-vcluster--sm` `fh-tabs` `fh-tabs--sub` `fh-menu` `fh-entity` `fh-sidenav` `fh-sidebar__item` `fh-masthead` `fh-crumbs` `fh-crumbs__list` `fh-crumb` `fh-crumb--area` `fh-crumb__button` `fh-crumb__name` `fh-account-menu` `fh-account-menu--static` `fh-account-menu__stage` `fh-account-menu__panel` `fh-account-row` `fh-cube` `fh-cube--icon` `fh-account-row__label` `fh-account-row__value` `fh-account-row__go`
 
@@ -381,7 +381,7 @@ Markup: see [components.md](components.md) or copy from https://firehorse.design
 
 The rolling word, without the usual wiring: no library, no word array in a script, no timers. Write the words in the markup and they take turns; change them by editing the HTML. --walk gives each word a step of the root colour's own family, held to a lightness that reads on each scheme. In a headline, or inside a paragraph.
 
-Layer: part.
+Layer: segment.
 
 Classes: `fh-display-2` `fh-rotator` `fh-rotator--walk` `fh-subtitle-1`
 
@@ -401,7 +401,7 @@ Classes: `fh-display-2` `fh-rotator` `fh-rotator--walk` `fh-subtitle-1`
 
 ## MOT · Motion
 
-Layer: token.
+Layer: setting.
 
 Classes: `fh-motion-tile` `fh-motion-tile--line` `fh-motion-tile--art` `fh-motion-tile--clip` `fh-motion-hero` `fh-motion-hero__mark` `fh-motion-hero__line` `fh-motion-hero__top` `fh-motion-hero__turn` `fh-motion-hero__chips` `fh-motion-art` `fh-recede` `fh-motion-art--b` `fh-scroll-fade` `fh-motion-art--c` `fh-reveal` `fh-motion-art--d` `fh-parallax` `fh-motion-note` `fh-scroll-progress` `fh-motion-card` `fh-button` `fh-motion-code` `fh-motion-pro`
 
@@ -625,7 +625,7 @@ A photo shows a set share at a time; the rest rests under a soft veil and drifts
 
 .fh-vcluster · --2xs … --2xl
 
-Layer: part (transparent).
+Layer: segment (transparent).
 
 Classes: `fh-vcluster` `fh-vcluster--2xs` `fh-label` `fh-body-sm` `fh-muted` `fh-vcluster--sm` `fh-body` `fh-action` `fh-vcluster--2xl`
 
@@ -663,7 +663,7 @@ Classes: `fh-vcluster` `fh-vcluster--2xs` `fh-label` `fh-body-sm` `fh-muted` `fh
 
 .fh-hcluster · --between · --end
 
-Layer: part (transparent).
+Layer: segment (transparent).
 
 Classes: `fh-hcluster` `fh-badge` `fh-badge--label` `fh-hcluster--between` `fh-label` `fh-hcluster--end`
 
@@ -702,7 +702,7 @@ Classes: `fh-hcluster` `fh-badge` `fh-badge--label` `fh-hcluster--between` `fh-l
 
 .fh-grid[data-cols]
 
-Layer: part (transparent).
+Layer: segment (transparent).
 
 Classes: `fh-grid` `fh-card` `fh-card--solid`
 
@@ -712,7 +712,7 @@ Markup: see [components.md](components.md) or copy from https://firehorse.design
 
 .fh-spacer · --fh-spacer
 
-Layer: part (transparent).
+Layer: segment (transparent).
 
 Classes: `fh-chip` `fh-spacer`
 
@@ -740,7 +740,7 @@ Classes: `fh-chip` `fh-spacer`
 
 The grid itself. data-cols="16" for the finer one; a child .fh-cols[data-subgrid] keeps nested content on the parent's lines.
 
-Layer: part (transparent).
+Layer: segment (transparent).
 
 Classes: `fh-cols` `fh-card` `fh-card--solid` `fh-vcluster` `fh-eyebrow-pill` `fh-badge` `fh-badge--dot` `fh-h2` `fh-body`
 
@@ -1253,8 +1253,8 @@ Classes: `fh-auth` `fh-auth__art` `fh-auth__panel` `fh-auth__brand` `fh-icon` `f
       <p data-fh-auth="up">Two minutes. No card needed.</p>
     </header>
     <form class="fh-auth__form" data-fh-auth="in" method="post" action="/auth/sign-in">
-      <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="fields"><label for="auth-split-email">Email</label><input class="fh-input" id="auth-split-email" name="email" type="email" autocomplete="email" required placeholder="you@company.com" data-fh="FLD"></div>
-      <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="fields"><label for="auth-split-pass">Password</label><div class="fh-input-group" data-fh="FLD"><input class="fh-input" id="auth-split-pass" name="password" type="password" autocomplete="current-password" required minlength="8" data-fh="FLD"><button class="fh-input-reveal" type="button" aria-label="Show password" aria-pressed="false"></button></div></div>
+      <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="fields"><label for="auth-split-email">Email</label><input data-fh-slot="input" class="fh-input" id="auth-split-email" name="email" type="email" autocomplete="email" required placeholder="you@company.com" data-fh="FLD"></div>
+      <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="fields"><label for="auth-split-pass">Password</label><div data-fh-slot="input" class="fh-input-group" data-fh="FLD"><input class="fh-input" id="auth-split-pass" name="password" type="password" autocomplete="current-password" required minlength="8" data-fh="FLD"><button class="fh-input-reveal" type="button" aria-label="Show password" aria-pressed="false"></button></div></div>
       <div class="fh-auth__row"><label class="fh-check" data-fh="CHO" data-fh-slot="fields"><input type="checkbox" name="remember"> Remember me</label><a href="#forms">Forgot password?</a></div>
       <button class="fh-button" type="submit" data-fh="BTN" data-fh-slot="actions">Sign in</button>
       <p class="fh-divider" data-fh="DET" data-fh-slot="body">or</p>
@@ -1264,9 +1264,9 @@ Classes: `fh-auth` `fh-auth__art` `fh-auth__panel` `fh-auth__brand` `fh-icon` `f
       </div>
     </form>
     <form class="fh-auth__form" data-fh-auth="up" method="post" action="/auth/sign-up">
-      <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="fields"><label for="auth-split-name">Name</label><input class="fh-input" id="auth-split-name" name="name" autocomplete="name" required placeholder="Ada Lovelace" data-fh="FLD"></div>
-      <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="fields"><label for="auth-split-new-email">Email</label><input class="fh-input" id="auth-split-new-email" name="email" type="email" autocomplete="email" required placeholder="you@company.com" data-fh="FLD"></div>
-      <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="fields"><label for="auth-split-new-pass">Password</label><div class="fh-input-group" data-fh="FLD"><input class="fh-input" id="auth-split-new-pass" name="password" type="password" autocomplete="new-password" required minlength="8" data-fh="FLD"><button class="fh-input-reveal" type="button" aria-label="Show password" aria-pressed="false"></button></div><p class="fh-field__hint">8 characters or more.</p></div>
+      <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="fields"><label for="auth-split-name">Name</label><input data-fh-slot="input" class="fh-input" id="auth-split-name" name="name" autocomplete="name" required placeholder="Ada Lovelace" data-fh="FLD"></div>
+      <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="fields"><label for="auth-split-new-email">Email</label><input data-fh-slot="input" class="fh-input" id="auth-split-new-email" name="email" type="email" autocomplete="email" required placeholder="you@company.com" data-fh="FLD"></div>
+      <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="fields"><label for="auth-split-new-pass">Password</label><div data-fh-slot="input" class="fh-input-group" data-fh="FLD"><input class="fh-input" id="auth-split-new-pass" name="password" type="password" autocomplete="new-password" required minlength="8" data-fh="FLD"><button class="fh-input-reveal" type="button" aria-label="Show password" aria-pressed="false"></button></div><p class="fh-field__hint">8 characters or more.</p></div>
       <label class="fh-check" data-fh="CHO" data-fh-slot="fields"><input type="checkbox" name="terms" required> I agree to the terms and privacy policy</label>
       <button class="fh-button" type="submit" data-fh="BTN" data-fh-slot="actions">Create account</button>
       <p class="fh-divider" data-fh="DET" data-fh-slot="body">or</p>
@@ -1300,8 +1300,8 @@ Classes: `fh-auth` `fh-auth__art` `fh-auth__panel` `fh-auth__brand` `fh-icon` `f
       <p data-fh-auth="up">Two minutes. No card needed.</p>
     </header>
     <form class="fh-auth__form" data-fh-auth="in" method="post" action="/auth/sign-in">
-      <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="fields"><label for="auth-card-email">Email</label><input class="fh-input" id="auth-card-email" name="email" type="email" autocomplete="email" required placeholder="you@company.com" data-fh="FLD"></div>
-      <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="fields"><label for="auth-card-pass">Password</label><div class="fh-input-group" data-fh="FLD"><input class="fh-input" id="auth-card-pass" name="password" type="password" autocomplete="current-password" required minlength="8" data-fh="FLD"><button class="fh-input-reveal" type="button" aria-label="Show password" aria-pressed="false"></button></div></div>
+      <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="fields"><label for="auth-card-email">Email</label><input data-fh-slot="input" class="fh-input" id="auth-card-email" name="email" type="email" autocomplete="email" required placeholder="you@company.com" data-fh="FLD"></div>
+      <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="fields"><label for="auth-card-pass">Password</label><div data-fh-slot="input" class="fh-input-group" data-fh="FLD"><input class="fh-input" id="auth-card-pass" name="password" type="password" autocomplete="current-password" required minlength="8" data-fh="FLD"><button class="fh-input-reveal" type="button" aria-label="Show password" aria-pressed="false"></button></div></div>
       <div class="fh-auth__row"><label class="fh-check" data-fh="CHO" data-fh-slot="fields"><input type="checkbox" name="remember"> Remember me</label><a href="#forms">Forgot password?</a></div>
       <button class="fh-button" type="submit" data-fh="BTN" data-fh-slot="actions">Sign in</button>
       <p class="fh-divider" data-fh="DET" data-fh-slot="body">or</p>
@@ -1311,9 +1311,9 @@ Classes: `fh-auth` `fh-auth__art` `fh-auth__panel` `fh-auth__brand` `fh-icon` `f
       </div>
     </form>
     <form class="fh-auth__form" data-fh-auth="up" method="post" action="/auth/sign-up">
-      <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="fields"><label for="auth-card-name">Name</label><input class="fh-input" id="auth-card-name" name="name" autocomplete="name" required placeholder="Ada Lovelace" data-fh="FLD"></div>
-      <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="fields"><label for="auth-card-new-email">Email</label><input class="fh-input" id="auth-card-new-email" name="email" type="email" autocomplete="email" required placeholder="you@company.com" data-fh="FLD"></div>
-      <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="fields"><label for="auth-card-new-pass">Password</label><div class="fh-input-group" data-fh="FLD"><input class="fh-input" id="auth-card-new-pass" name="password" type="password" autocomplete="new-password" required minlength="8" data-fh="FLD"><button class="fh-input-reveal" type="button" aria-label="Show password" aria-pressed="false"></button></div><p class="fh-field__hint">8 characters or more.</p></div>
+      <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="fields"><label for="auth-card-name">Name</label><input data-fh-slot="input" class="fh-input" id="auth-card-name" name="name" autocomplete="name" required placeholder="Ada Lovelace" data-fh="FLD"></div>
+      <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="fields"><label for="auth-card-new-email">Email</label><input data-fh-slot="input" class="fh-input" id="auth-card-new-email" name="email" type="email" autocomplete="email" required placeholder="you@company.com" data-fh="FLD"></div>
+      <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="fields"><label for="auth-card-new-pass">Password</label><div data-fh-slot="input" class="fh-input-group" data-fh="FLD"><input class="fh-input" id="auth-card-new-pass" name="password" type="password" autocomplete="new-password" required minlength="8" data-fh="FLD"><button class="fh-input-reveal" type="button" aria-label="Show password" aria-pressed="false"></button></div><p class="fh-field__hint">8 characters or more.</p></div>
       <label class="fh-check" data-fh="CHO" data-fh-slot="fields"><input type="checkbox" name="terms" required> I agree to the terms and privacy policy</label>
       <button class="fh-button" type="submit" data-fh="BTN" data-fh-slot="actions">Create account</button>
       <p class="fh-divider" data-fh="DET" data-fh-slot="body">or</p>
@@ -1346,8 +1346,8 @@ Classes: `fh-auth` `fh-auth__art` `fh-auth__panel` `fh-auth__brand` `fh-icon` `f
       <p data-fh-auth="up">Two minutes. No card needed.</p>
     </header>
     <form class="fh-auth__form" data-fh-auth="in" method="post" action="/auth/sign-in">
-      <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="fields"><label for="auth-plain-email">Email</label><input class="fh-input" id="auth-plain-email" name="email" type="email" autocomplete="email" required placeholder="you@company.com" data-fh="FLD"></div>
-      <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="fields"><label for="auth-plain-pass">Password</label><div class="fh-input-group" data-fh="FLD"><input class="fh-input" id="auth-plain-pass" name="password" type="password" autocomplete="current-password" required minlength="8" data-fh="FLD"><button class="fh-input-reveal" type="button" aria-label="Show password" aria-pressed="false"></button></div></div>
+      <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="fields"><label for="auth-plain-email">Email</label><input data-fh-slot="input" class="fh-input" id="auth-plain-email" name="email" type="email" autocomplete="email" required placeholder="you@company.com" data-fh="FLD"></div>
+      <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="fields"><label for="auth-plain-pass">Password</label><div data-fh-slot="input" class="fh-input-group" data-fh="FLD"><input class="fh-input" id="auth-plain-pass" name="password" type="password" autocomplete="current-password" required minlength="8" data-fh="FLD"><button class="fh-input-reveal" type="button" aria-label="Show password" aria-pressed="false"></button></div></div>
       <div class="fh-auth__row"><label class="fh-check" data-fh="CHO" data-fh-slot="fields"><input type="checkbox" name="remember"> Remember me</label><a href="#forms">Forgot password?</a></div>
       <button class="fh-button" type="submit" data-fh="BTN" data-fh-slot="actions">Sign in</button>
       <p class="fh-divider" data-fh="DET" data-fh-slot="body">or</p>
@@ -1357,9 +1357,9 @@ Classes: `fh-auth` `fh-auth__art` `fh-auth__panel` `fh-auth__brand` `fh-icon` `f
       </div>
     </form>
     <form class="fh-auth__form" data-fh-auth="up" method="post" action="/auth/sign-up">
-      <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="fields"><label for="auth-plain-name">Name</label><input class="fh-input" id="auth-plain-name" name="name" autocomplete="name" required placeholder="Ada Lovelace" data-fh="FLD"></div>
-      <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="fields"><label for="auth-plain-new-email">Email</label><input class="fh-input" id="auth-plain-new-email" name="email" type="email" autocomplete="email" required placeholder="you@company.com" data-fh="FLD"></div>
-      <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="fields"><label for="auth-plain-new-pass">Password</label><div class="fh-input-group" data-fh="FLD"><input class="fh-input" id="auth-plain-new-pass" name="password" type="password" autocomplete="new-password" required minlength="8" data-fh="FLD"><button class="fh-input-reveal" type="button" aria-label="Show password" aria-pressed="false"></button></div><p class="fh-field__hint">8 characters or more.</p></div>
+      <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="fields"><label for="auth-plain-name">Name</label><input data-fh-slot="input" class="fh-input" id="auth-plain-name" name="name" autocomplete="name" required placeholder="Ada Lovelace" data-fh="FLD"></div>
+      <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="fields"><label for="auth-plain-new-email">Email</label><input data-fh-slot="input" class="fh-input" id="auth-plain-new-email" name="email" type="email" autocomplete="email" required placeholder="you@company.com" data-fh="FLD"></div>
+      <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="fields"><label for="auth-plain-new-pass">Password</label><div data-fh-slot="input" class="fh-input-group" data-fh="FLD"><input class="fh-input" id="auth-plain-new-pass" name="password" type="password" autocomplete="new-password" required minlength="8" data-fh="FLD"><button class="fh-input-reveal" type="button" aria-label="Show password" aria-pressed="false"></button></div><p class="fh-field__hint">8 characters or more.</p></div>
       <label class="fh-check" data-fh="CHO" data-fh-slot="fields"><input type="checkbox" name="terms" required> I agree to the terms and privacy policy</label>
       <button class="fh-button" type="submit" data-fh="BTN" data-fh-slot="actions">Create account</button>
       <p class="fh-divider" data-fh="DET" data-fh-slot="body">or</p>
@@ -1396,15 +1396,15 @@ Classes: `fh-auth` `fh-auth__art` `fh-auth__panel` `fh-auth__brand` `fh-icon` `f
       <p data-fh-auth="up">Two minutes. No card needed.</p>
     </header>
     <form class="fh-auth__form" data-fh-auth="in" method="post" action="/auth/sign-in">
-      <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="fields"><label for="auth-glass-email">Email</label><input class="fh-input" id="auth-glass-email" name="email" type="email" autocomplete="email" required placeholder="you@company.com" data-fh="FLD"></div>
-      <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="fields"><label for="auth-glass-pass">Password</label><div class="fh-input-group" data-fh="FLD"><input class="fh-input" id="auth-glass-pass" name="password" type="password" autocomplete="current-password" required minlength="8" data-fh="FLD"><button class="fh-input-reveal" type="button" aria-label="Show password" aria-pressed="false"></button></div></div>
+      <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="fields"><label for="auth-glass-email">Email</label><input data-fh-slot="input" class="fh-input" id="auth-glass-email" name="email" type="email" autocomplete="email" required placeholder="you@company.com" data-fh="FLD"></div>
+      <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="fields"><label for="auth-glass-pass">Password</label><div data-fh-slot="input" class="fh-input-group" data-fh="FLD"><input class="fh-input" id="auth-glass-pass" name="password" type="password" autocomplete="current-password" required minlength="8" data-fh="FLD"><button class="fh-input-reveal" type="button" aria-label="Show password" aria-pressed="false"></button></div></div>
       <div class="fh-auth__row"><label class="fh-check" data-fh="CHO" data-fh-slot="fields"><input type="checkbox" name="remember"> Remember me</label><a href="#forms">Forgot password?</a></div>
       <button class="fh-button" type="submit" data-fh="BTN" data-fh-slot="actions">Sign in</button>
     </form>
     <form class="fh-auth__form" data-fh-auth="up" method="post" action="/auth/sign-up">
-      <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="fields"><label for="auth-glass-name">Name</label><input class="fh-input" id="auth-glass-name" name="name" autocomplete="name" required placeholder="Ada Lovelace" data-fh="FLD"></div>
-      <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="fields"><label for="auth-glass-new-email">Email</label><input class="fh-input" id="auth-glass-new-email" name="email" type="email" autocomplete="email" required placeholder="you@company.com" data-fh="FLD"></div>
-      <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="fields"><label for="auth-glass-new-pass">Password</label><div class="fh-input-group" data-fh="FLD"><input class="fh-input" id="auth-glass-new-pass" name="password" type="password" autocomplete="new-password" required minlength="8" data-fh="FLD"><button class="fh-input-reveal" type="button" aria-label="Show password" aria-pressed="false"></button></div></div>
+      <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="fields"><label for="auth-glass-name">Name</label><input data-fh-slot="input" class="fh-input" id="auth-glass-name" name="name" autocomplete="name" required placeholder="Ada Lovelace" data-fh="FLD"></div>
+      <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="fields"><label for="auth-glass-new-email">Email</label><input data-fh-slot="input" class="fh-input" id="auth-glass-new-email" name="email" type="email" autocomplete="email" required placeholder="you@company.com" data-fh="FLD"></div>
+      <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="fields"><label for="auth-glass-new-pass">Password</label><div data-fh-slot="input" class="fh-input-group" data-fh="FLD"><input class="fh-input" id="auth-glass-new-pass" name="password" type="password" autocomplete="new-password" required minlength="8" data-fh="FLD"><button class="fh-input-reveal" type="button" aria-label="Show password" aria-pressed="false"></button></div></div>
       <button class="fh-button" type="submit" data-fh="BTN" data-fh-slot="actions">Create account</button>
     </form>
     <p class="fh-auth__foot" data-fh-auth="in">New here? <label for="auth-glass-up">Create an account</label></p>
@@ -1439,24 +1439,24 @@ Classes: `fh-auth` `fh-auth__art` `fh-auth__panel` `fh-auth__brand` `fh-icon` `f
       <label><input type="radio" name="auth-method-how" value="link"> Email link</label>
     </fieldset>
     <form class="fh-auth__form" data-fh-auth="in" data-fh-method="password" method="post" action="/auth/sign-in">
-      <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="fields"><label for="auth-method-id">Username or email</label><input class="fh-input" id="auth-method-id" name="identifier" autocomplete="username" autocapitalize="none" spellcheck="false" required placeholder="yourname" data-fh="FLD"></div>
-      <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="fields"><label for="auth-method-pass">Password</label><div class="fh-input-group" data-fh="FLD"><input class="fh-input" id="auth-method-pass" name="password" type="password" autocomplete="current-password" required data-fh="FLD"><button class="fh-input-reveal" type="button" aria-label="Show password" aria-pressed="false"></button></div></div>
+      <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="fields"><label for="auth-method-id">Username or email</label><input data-fh-slot="input" class="fh-input" id="auth-method-id" name="identifier" autocomplete="username" autocapitalize="none" spellcheck="false" required placeholder="yourname" data-fh="FLD"></div>
+      <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="fields"><label for="auth-method-pass">Password</label><div data-fh-slot="input" class="fh-input-group" data-fh="FLD"><input class="fh-input" id="auth-method-pass" name="password" type="password" autocomplete="current-password" required data-fh="FLD"><button class="fh-input-reveal" type="button" aria-label="Show password" aria-pressed="false"></button></div></div>
       <button class="fh-button" type="submit" data-fh="BTN" data-fh-slot="actions">Sign in</button>
     </form>
     <details class="fh-auth__forgot" data-fh-auth="in" data-fh-method="password">
       <summary>Forgot password?</summary>
       <form class="fh-auth__form" method="post" action="/auth/forgot">
-        <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="link"><label for="auth-method-reset">Username or email</label><input class="fh-input" id="auth-method-reset" name="identifier" autocomplete="username" autocapitalize="none" spellcheck="false" required placeholder="yourname" data-fh="FLD"></div>
+        <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="link"><label for="auth-method-reset">Username or email</label><input data-fh-slot="input" class="fh-input" id="auth-method-reset" name="identifier" autocomplete="username" autocapitalize="none" spellcheck="false" required placeholder="yourname" data-fh="FLD"></div>
         <button class="fh-button fh-button--etched" type="submit" data-fh="BTN-2.1" data-fh-slot="link">Send reset link</button>
       </form>
     </details>
     <form class="fh-auth__form" data-fh-auth="in" data-fh-method="link" method="post" action="/auth/link">
-      <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="fields"><label for="auth-method-link">Username or email</label><input class="fh-input" id="auth-method-link" name="identifier" autocomplete="username" autocapitalize="none" spellcheck="false" required placeholder="yourname" data-fh="FLD"><p class="fh-field__hint">We email a one-time link to the address on your account.</p></div>
+      <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="fields"><label for="auth-method-link">Username or email</label><input data-fh-slot="input" class="fh-input" id="auth-method-link" name="identifier" autocomplete="username" autocapitalize="none" spellcheck="false" required placeholder="yourname" data-fh="FLD"><p class="fh-field__hint">We email a one-time link to the address on your account.</p></div>
       <button class="fh-button" type="submit" data-fh="BTN" data-fh-slot="actions">Email me a link</button>
     </form>
     <form class="fh-auth__form" data-fh-auth="up" method="post" action="/auth/sign-up">
-      <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="fields"><label for="auth-method-new-email">Email</label><input class="fh-input" id="auth-method-new-email" name="email" type="email" autocomplete="email" required placeholder="you@company.com" data-fh="FLD"></div>
-      <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="fields"><label for="auth-method-user">Username</label><div class="fh-input-group" data-fh="FLD"><span aria-hidden="true">@</span><input class="fh-input" id="auth-method-user" name="username" autocomplete="username" required placeholder="yourname" aria-describedby="auth-method-rules" data-fh="FLD"></div>
+      <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="fields"><label for="auth-method-new-email">Email</label><input data-fh-slot="input" class="fh-input" id="auth-method-new-email" name="email" type="email" autocomplete="email" required placeholder="you@company.com" data-fh="FLD"></div>
+      <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="fields"><label for="auth-method-user">Username</label><div data-fh-slot="input" class="fh-input-group" data-fh="FLD"><span aria-hidden="true">@</span><input class="fh-input" id="auth-method-user" name="username" autocomplete="username" required placeholder="yourname" aria-describedby="auth-method-rules" data-fh="FLD"></div>
         <ul class="fh-auth__rules" id="auth-method-rules"><li data-state="met">3–32 chars</li><li data-state="met">Starts with a letter</li><li data-state="met">Letters, numbers, _ only</li><li data-state="checking">Checking…</li></ul></div>
       <button class="fh-button" type="submit" data-fh="BTN" data-fh-slot="actions">Send verification link</button>
     </form>
@@ -1470,7 +1470,7 @@ Classes: `fh-auth` `fh-auth__art` `fh-auth__panel` `fh-auth__brand` `fh-icon` `f
 
 The "Required" chip comes from the input's own required attribute and settles to "Done" once the field is valid. Errors only show after the visitor has interacted, or at once with aria-invalid="true" (for errors the server sends back).
 
-Layer: part. Slots: `label` `hint` `error` `currency` `input`.
+Layer: segment. Slots: `label` `hint` `error` `currency` `input` `actions` `end`.
 
 Classes: `fh-hcluster` `fh-field` `fh-input` `fh-field--optional` `fh-input-group` `fh-textarea` `fh-field__hint` `fh-field__error` `fh-field__value` `fh-select-wrap` `fh-select` `fh-field--beside` `fh-segment` `fh-segment--mode` `fh-dictate` `fh-dictate__mode` `fh-dictate__live` `fh-dictate__wave` `fh-dictate__clock` `fh-dictate__interim` `fh-dictate__error` `fh-icon` `fh-textarea--quiet` `fh-input--quiet` `fh-select--quiet` `fh-input-reveal` `fh-money` `fh-money__currency` `fh-money__select` `fh-range` `fh-progress` `fh-meter`
 
@@ -1481,43 +1481,43 @@ A label, its control and a hint or error line, built from parts: one data-fh-siz
 #### FLD-1.1 · Required
 
 ```html
-<div class="fh-hcluster" style="flex-wrap: nowrap; align-items: flex-start"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-1.1"><label for="f11-xs">Work email</label><input class="fh-input" id="f11-xs" type="email" required placeholder="you@company.com" data-fh="FLD"></div></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-1.1"><label for="f11-sm">Work email</label><input class="fh-input" id="f11-sm" type="email" required placeholder="you@company.com" data-fh="FLD"></div></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-1.1"><label for="f11-md">Work email</label><input class="fh-input" id="f11-md" type="email" required placeholder="you@company.com" data-fh="FLD"></div></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-1.1"><label for="f11-lg">Work email</label><input class="fh-input" id="f11-lg" type="email" required placeholder="you@company.com" data-fh="FLD"></div></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-1.1"><label for="f11-xl">Work email</label><input class="fh-input" id="f11-xl" type="email" required placeholder="you@company.com" data-fh="FLD"></div></div></div>
+<div class="fh-hcluster" style="flex-wrap: nowrap; align-items: flex-start"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-1.1"><label for="f11-xs">Work email</label><input data-fh-slot="input" class="fh-input" id="f11-xs" type="email" required placeholder="you@company.com" data-fh="FLD"></div></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-1.1"><label for="f11-sm">Work email</label><input data-fh-slot="input" class="fh-input" id="f11-sm" type="email" required placeholder="you@company.com" data-fh="FLD"></div></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-1.1"><label for="f11-md">Work email</label><input data-fh-slot="input" class="fh-input" id="f11-md" type="email" required placeholder="you@company.com" data-fh="FLD"></div></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-1.1"><label for="f11-lg">Work email</label><input data-fh-slot="input" class="fh-input" id="f11-lg" type="email" required placeholder="you@company.com" data-fh="FLD"></div></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-1.1"><label for="f11-xl">Work email</label><input data-fh-slot="input" class="fh-input" id="f11-xl" type="email" required placeholder="you@company.com" data-fh="FLD"></div></div></div>
 ```
 
 #### FLD-1.2 · Optional
 
 ```html
-<div class="fh-hcluster" style="flex-wrap: nowrap; align-items: flex-start"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field fh-field--optional" data-fh="FLD-1.2"><label for="f12-xs">Website</label><div class="fh-input-group" data-fh="FLD"><span>https://</span><input class="fh-input" id="f12-xs" placeholder="company.com" data-fh="FLD"></div></div></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field fh-field--optional" data-fh="FLD-1.2"><label for="f12-sm">Website</label><div class="fh-input-group" data-fh="FLD"><span>https://</span><input class="fh-input" id="f12-sm" placeholder="company.com" data-fh="FLD"></div></div></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field fh-field--optional" data-fh="FLD-1.2"><label for="f12-md">Website</label><div class="fh-input-group" data-fh="FLD"><span>https://</span><input class="fh-input" id="f12-md" placeholder="company.com" data-fh="FLD"></div></div></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field fh-field--optional" data-fh="FLD-1.2"><label for="f12-lg">Website</label><div class="fh-input-group" data-fh="FLD"><span>https://</span><input class="fh-input" id="f12-lg" placeholder="company.com" data-fh="FLD"></div></div></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field fh-field--optional" data-fh="FLD-1.2"><label for="f12-xl">Website</label><div class="fh-input-group" data-fh="FLD"><span>https://</span><input class="fh-input" id="f12-xl" placeholder="company.com" data-fh="FLD"></div></div></div></div>
+<div class="fh-hcluster" style="flex-wrap: nowrap; align-items: flex-start"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field fh-field--optional" data-fh="FLD-1.2"><label for="f12-xs">Website</label><div data-fh-slot="input" class="fh-input-group" data-fh="FLD"><span>https://</span><input class="fh-input" id="f12-xs" placeholder="company.com" data-fh="FLD"></div></div></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field fh-field--optional" data-fh="FLD-1.2"><label for="f12-sm">Website</label><div data-fh-slot="input" class="fh-input-group" data-fh="FLD"><span>https://</span><input class="fh-input" id="f12-sm" placeholder="company.com" data-fh="FLD"></div></div></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field fh-field--optional" data-fh="FLD-1.2"><label for="f12-md">Website</label><div data-fh-slot="input" class="fh-input-group" data-fh="FLD"><span>https://</span><input class="fh-input" id="f12-md" placeholder="company.com" data-fh="FLD"></div></div></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field fh-field--optional" data-fh="FLD-1.2"><label for="f12-lg">Website</label><div data-fh-slot="input" class="fh-input-group" data-fh="FLD"><span>https://</span><input class="fh-input" id="f12-lg" placeholder="company.com" data-fh="FLD"></div></div></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field fh-field--optional" data-fh="FLD-1.2"><label for="f12-xl">Website</label><div data-fh-slot="input" class="fh-input-group" data-fh="FLD"><span>https://</span><input class="fh-input" id="f12-xl" placeholder="company.com" data-fh="FLD"></div></div></div></div>
 ```
 
 #### FLD-1.3 · With a hint
 
 ```html
-<div class="fh-hcluster" style="flex-wrap: nowrap; align-items: flex-start"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-1.3"><label for="f13-xs">What's going on?</label><textarea class="fh-textarea" id="f13-xs" rows="2" placeholder="A few lines is plenty." data-fh="FLD"></textarea><p class="fh-field__hint">We reply within one business day.</p></div></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-1.3"><label for="f13-sm">What's going on?</label><textarea class="fh-textarea" id="f13-sm" rows="2" placeholder="A few lines is plenty." data-fh="FLD"></textarea><p class="fh-field__hint">We reply within one business day.</p></div></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-1.3"><label for="f13-md">What's going on?</label><textarea class="fh-textarea" id="f13-md" rows="2" placeholder="A few lines is plenty." data-fh="FLD"></textarea><p class="fh-field__hint">We reply within one business day.</p></div></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-1.3"><label for="f13-lg">What's going on?</label><textarea class="fh-textarea" id="f13-lg" rows="2" placeholder="A few lines is plenty." data-fh="FLD"></textarea><p class="fh-field__hint">We reply within one business day.</p></div></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-1.3"><label for="f13-xl">What's going on?</label><textarea class="fh-textarea" id="f13-xl" rows="2" placeholder="A few lines is plenty." data-fh="FLD"></textarea><p class="fh-field__hint">We reply within one business day.</p></div></div></div>
+<div class="fh-hcluster" style="flex-wrap: nowrap; align-items: flex-start"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-1.3"><label for="f13-xs">What's going on?</label><textarea data-fh-slot="input" class="fh-textarea" id="f13-xs" rows="2" placeholder="A few lines is plenty." data-fh="FLD"></textarea><p class="fh-field__hint">We reply within one business day.</p></div></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-1.3"><label for="f13-sm">What's going on?</label><textarea data-fh-slot="input" class="fh-textarea" id="f13-sm" rows="2" placeholder="A few lines is plenty." data-fh="FLD"></textarea><p class="fh-field__hint">We reply within one business day.</p></div></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-1.3"><label for="f13-md">What's going on?</label><textarea data-fh-slot="input" class="fh-textarea" id="f13-md" rows="2" placeholder="A few lines is plenty." data-fh="FLD"></textarea><p class="fh-field__hint">We reply within one business day.</p></div></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-1.3"><label for="f13-lg">What's going on?</label><textarea data-fh-slot="input" class="fh-textarea" id="f13-lg" rows="2" placeholder="A few lines is plenty." data-fh="FLD"></textarea><p class="fh-field__hint">We reply within one business day.</p></div></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-1.3"><label for="f13-xl">What's going on?</label><textarea data-fh-slot="input" class="fh-textarea" id="f13-xl" rows="2" placeholder="A few lines is plenty." data-fh="FLD"></textarea><p class="fh-field__hint">We reply within one business day.</p></div></div></div>
 ```
 
 #### FLD-1.4 · Error
 
 ```html
-<div class="fh-hcluster" style="flex-wrap: nowrap; align-items: flex-start"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-1.4"><label for="f14-xs">Work email</label><input class="fh-input" id="f14-xs" type="email" value="ava@" aria-invalid="true" data-fh="FLD"><p class="fh-field__error">Enter an email like name@company.com.</p></div></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-1.4"><label for="f14-sm">Work email</label><input class="fh-input" id="f14-sm" type="email" value="ava@" aria-invalid="true" data-fh="FLD"><p class="fh-field__error">Enter an email like name@company.com.</p></div></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-1.4"><label for="f14-md">Work email</label><input class="fh-input" id="f14-md" type="email" value="ava@" aria-invalid="true" data-fh="FLD"><p class="fh-field__error">Enter an email like name@company.com.</p></div></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-1.4"><label for="f14-lg">Work email</label><input class="fh-input" id="f14-lg" type="email" value="ava@" aria-invalid="true" data-fh="FLD"><p class="fh-field__error">Enter an email like name@company.com.</p></div></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-1.4"><label for="f14-xl">Work email</label><input class="fh-input" id="f14-xl" type="email" value="ava@" aria-invalid="true" data-fh="FLD"><p class="fh-field__error">Enter an email like name@company.com.</p></div></div></div>
+<div class="fh-hcluster" style="flex-wrap: nowrap; align-items: flex-start"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-1.4"><label for="f14-xs">Work email</label><input data-fh-slot="input" class="fh-input" id="f14-xs" type="email" value="ava@" aria-invalid="true" data-fh="FLD"><p class="fh-field__error">Enter an email like name@company.com.</p></div></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-1.4"><label for="f14-sm">Work email</label><input data-fh-slot="input" class="fh-input" id="f14-sm" type="email" value="ava@" aria-invalid="true" data-fh="FLD"><p class="fh-field__error">Enter an email like name@company.com.</p></div></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-1.4"><label for="f14-md">Work email</label><input data-fh-slot="input" class="fh-input" id="f14-md" type="email" value="ava@" aria-invalid="true" data-fh="FLD"><p class="fh-field__error">Enter an email like name@company.com.</p></div></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-1.4"><label for="f14-lg">Work email</label><input data-fh-slot="input" class="fh-input" id="f14-lg" type="email" value="ava@" aria-invalid="true" data-fh="FLD"><p class="fh-field__error">Enter an email like name@company.com.</p></div></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-1.4"><label for="f14-xl">Work email</label><input data-fh-slot="input" class="fh-input" id="f14-xl" type="email" value="ava@" aria-invalid="true" data-fh="FLD"><p class="fh-field__error">Enter an email like name@company.com.</p></div></div></div>
 ```
 
 #### FLD-1.5 · With a value
 
 ```html
-<div class="fh-hcluster" style="flex-wrap: nowrap; align-items: flex-start"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-1.5"><label for="f15-xs">Headline</label><output class="fh-field__value" for="f15-xs">24 / 60</output><input class="fh-input" id="f15-xs" value="Data architecture, done" data-fh="FLD"></div></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-1.5"><label for="f15-sm">Headline</label><output class="fh-field__value" for="f15-sm">24 / 60</output><input class="fh-input" id="f15-sm" value="Data architecture, done" data-fh="FLD"></div></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-1.5"><label for="f15-md">Headline</label><output class="fh-field__value" for="f15-md">24 / 60</output><input class="fh-input" id="f15-md" value="Data architecture, done" data-fh="FLD"></div></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-1.5"><label for="f15-lg">Headline</label><output class="fh-field__value" for="f15-lg">24 / 60</output><input class="fh-input" id="f15-lg" value="Data architecture, done" data-fh="FLD"></div></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-1.5"><label for="f15-xl">Headline</label><output class="fh-field__value" for="f15-xl">24 / 60</output><input class="fh-input" id="f15-xl" value="Data architecture, done" data-fh="FLD"></div></div></div>
+<div class="fh-hcluster" style="flex-wrap: nowrap; align-items: flex-start"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-1.5"><label for="f15-xs">Headline</label><output class="fh-field__value" for="f15-xs">24 / 60</output><input data-fh-slot="input" class="fh-input" id="f15-xs" value="Data architecture, done" data-fh="FLD"></div></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-1.5"><label for="f15-sm">Headline</label><output class="fh-field__value" for="f15-sm">24 / 60</output><input data-fh-slot="input" class="fh-input" id="f15-sm" value="Data architecture, done" data-fh="FLD"></div></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-1.5"><label for="f15-md">Headline</label><output class="fh-field__value" for="f15-md">24 / 60</output><input data-fh-slot="input" class="fh-input" id="f15-md" value="Data architecture, done" data-fh="FLD"></div></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-1.5"><label for="f15-lg">Headline</label><output class="fh-field__value" for="f15-lg">24 / 60</output><input data-fh-slot="input" class="fh-input" id="f15-lg" value="Data architecture, done" data-fh="FLD"></div></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-1.5"><label for="f15-xl">Headline</label><output class="fh-field__value" for="f15-xl">24 / 60</output><input data-fh-slot="input" class="fh-input" id="f15-xl" value="Data architecture, done" data-fh="FLD"></div></div></div>
 ```
 
 #### FLD-1.6 · Disabled
 
 ```html
-<div class="fh-hcluster" style="flex-wrap: nowrap; align-items: flex-start"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-1.6"><label for="f16-xs">Plan</label><div class="fh-select-wrap" data-fh="FLD"><select class="fh-select" id="f16-xs" disabled data-fh="FLD"><option>Studio</option></select></div></div></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-1.6"><label for="f16-sm">Plan</label><div class="fh-select-wrap" data-fh="FLD"><select class="fh-select" id="f16-sm" disabled data-fh="FLD"><option>Studio</option></select></div></div></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-1.6"><label for="f16-md">Plan</label><div class="fh-select-wrap" data-fh="FLD"><select class="fh-select" id="f16-md" disabled data-fh="FLD"><option>Studio</option></select></div></div></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-1.6"><label for="f16-lg">Plan</label><div class="fh-select-wrap" data-fh="FLD"><select class="fh-select" id="f16-lg" disabled data-fh="FLD"><option>Studio</option></select></div></div></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-1.6"><label for="f16-xl">Plan</label><div class="fh-select-wrap" data-fh="FLD"><select class="fh-select" id="f16-xl" disabled data-fh="FLD"><option>Studio</option></select></div></div></div></div>
+<div class="fh-hcluster" style="flex-wrap: nowrap; align-items: flex-start"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-1.6"><label for="f16-xs">Plan</label><div data-fh-slot="input" class="fh-select-wrap" data-fh="FLD"><select class="fh-select" id="f16-xs" disabled data-fh="FLD"><option>Studio</option></select></div></div></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-1.6"><label for="f16-sm">Plan</label><div data-fh-slot="input" class="fh-select-wrap" data-fh="FLD"><select class="fh-select" id="f16-sm" disabled data-fh="FLD"><option>Studio</option></select></div></div></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-1.6"><label for="f16-md">Plan</label><div data-fh-slot="input" class="fh-select-wrap" data-fh="FLD"><select class="fh-select" id="f16-md" disabled data-fh="FLD"><option>Studio</option></select></div></div></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-1.6"><label for="f16-lg">Plan</label><div data-fh-slot="input" class="fh-select-wrap" data-fh="FLD"><select class="fh-select" id="f16-lg" disabled data-fh="FLD"><option>Studio</option></select></div></div></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-1.6"><label for="f16-xl">Plan</label><div data-fh-slot="input" class="fh-select-wrap" data-fh="FLD"><select class="fh-select" id="f16-xl" disabled data-fh="FLD"><option>Studio</option></select></div></div></div></div>
 ```
 
 #### FLD-1.7 · Beside
 
 ```html
-<div class="fh-hcluster" style="flex-wrap: nowrap; align-items: flex-start"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field fh-field--beside" data-fh="FLD-1.7" style="--fh-field-label-width: 40%"><label for="f17-xs">Name</label><input class="fh-input" id="f17-xs" value="Ava Marlow" data-fh="FLD"></div></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field fh-field--beside" data-fh="FLD-1.7" style="--fh-field-label-width: 40%"><label for="f17-sm">Name</label><input class="fh-input" id="f17-sm" value="Ava Marlow" data-fh="FLD"></div></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field fh-field--beside" data-fh="FLD-1.7" style="--fh-field-label-width: 40%"><label for="f17-md">Name</label><input class="fh-input" id="f17-md" value="Ava Marlow" data-fh="FLD"></div></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field fh-field--beside" data-fh="FLD-1.7" style="--fh-field-label-width: 40%"><label for="f17-lg">Name</label><input class="fh-input" id="f17-lg" value="Ava Marlow" data-fh="FLD"></div></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field fh-field--beside" data-fh="FLD-1.7" style="--fh-field-label-width: 40%"><label for="f17-xl">Name</label><input class="fh-input" id="f17-xl" value="Ava Marlow" data-fh="FLD"></div></div></div>
+<div class="fh-hcluster" style="flex-wrap: nowrap; align-items: flex-start"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field fh-field--beside" data-fh="FLD-1.7" style="--fh-field-label-width: 40%"><label for="f17-xs">Name</label><input data-fh-slot="input" class="fh-input" id="f17-xs" value="Ava Marlow" data-fh="FLD"></div></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field fh-field--beside" data-fh="FLD-1.7" style="--fh-field-label-width: 40%"><label for="f17-sm">Name</label><input data-fh-slot="input" class="fh-input" id="f17-sm" value="Ava Marlow" data-fh="FLD"></div></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field fh-field--beside" data-fh="FLD-1.7" style="--fh-field-label-width: 40%"><label for="f17-md">Name</label><input data-fh-slot="input" class="fh-input" id="f17-md" value="Ava Marlow" data-fh="FLD"></div></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field fh-field--beside" data-fh="FLD-1.7" style="--fh-field-label-width: 40%"><label for="f17-lg">Name</label><input data-fh-slot="input" class="fh-input" id="f17-lg" value="Ava Marlow" data-fh="FLD"></div></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field fh-field--beside" data-fh="FLD-1.7" style="--fh-field-label-width: 40%"><label for="f17-xl">Name</label><input data-fh-slot="input" class="fh-input" id="f17-xl" value="Ava Marlow" data-fh="FLD"></div></div></div>
 ```
 
 ### FLD-2 · Dictation
@@ -1527,19 +1527,19 @@ Type or talk: a labelled field whose end slot holds the Text | Transcribe switch
 #### FLD-2.1 · Dictation
 
 ```html
-<div class="fh-hcluster" style="flex-wrap: nowrap; align-items: flex-start"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh-dictate data-fh="FLD-2.1"><label for="f21-xs">Message</label><div class="fh-segment fh-segment--mode fh-dictate" role="group" aria-label="Type, or talk and we transcribe" data-fh="SEG-2"><button type="button" class="fh-dictate__mode" data-mode="text" aria-pressed="true">Text</button><button type="button" class="fh-dictate__mode" data-mode="voice" aria-pressed="false">Transcribe</button></div><textarea class="fh-textarea" id="f21-xs" rows="2" placeholder="A few lines is plenty." data-fh="FLD"></textarea><p class="fh-dictate__live" role="status" hidden><span class="fh-dictate__wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>Listening <time class="fh-dictate__clock">0:00</time></span><span class="fh-dictate__interim"></span></p><p class="fh-dictate__error" role="alert" hidden></p></div></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh-dictate data-fh="FLD-2.1"><label for="f21-sm">Message</label><div class="fh-segment fh-segment--mode fh-dictate" role="group" aria-label="Type, or talk and we transcribe" data-fh="SEG-2"><button type="button" class="fh-dictate__mode" data-mode="text" aria-pressed="true">Text</button><button type="button" class="fh-dictate__mode" data-mode="voice" aria-pressed="false">Transcribe</button></div><textarea class="fh-textarea" id="f21-sm" rows="2" placeholder="A few lines is plenty." data-fh="FLD"></textarea><p class="fh-dictate__live" role="status" hidden><span class="fh-dictate__wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>Listening <time class="fh-dictate__clock">0:00</time></span><span class="fh-dictate__interim"></span></p><p class="fh-dictate__error" role="alert" hidden></p></div></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh-dictate data-fh="FLD-2.1"><label for="f21-md">Message</label><div class="fh-segment fh-segment--mode fh-dictate" role="group" aria-label="Type, or talk and we transcribe" data-fh="SEG-2"><button type="button" class="fh-dictate__mode" data-mode="text" aria-pressed="true">Text</button><button type="button" class="fh-dictate__mode" data-mode="voice" aria-pressed="false">Transcribe</button></div><textarea class="fh-textarea" id="f21-md" rows="2" placeholder="A few lines is plenty." data-fh="FLD"></textarea><p class="fh-dictate__live" role="status" hidden><span class="fh-dictate__wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>Listening <time class="fh-dictate__clock">0:00</time></span><span class="fh-dictate__interim"></span></p><p class="fh-dictate__error" role="alert" hidden></p></div></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh-dictate data-fh="FLD-2.1"><label for="f21-lg">Message</label><div class="fh-segment fh-segment--mode fh-dictate" role="group" aria-label="Type, or talk and we transcribe" data-fh="SEG-2"><button type="button" class="fh-dictate__mode" data-mode="text" aria-pressed="true">Text</button><button type="button" class="fh-dictate__mode" data-mode="voice" aria-pressed="false">Transcribe</button></div><textarea class="fh-textarea" id="f21-lg" rows="2" placeholder="A few lines is plenty." data-fh="FLD"></textarea><p class="fh-dictate__live" role="status" hidden><span class="fh-dictate__wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>Listening <time class="fh-dictate__clock">0:00</time></span><span class="fh-dictate__interim"></span></p><p class="fh-dictate__error" role="alert" hidden></p></div></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh-dictate data-fh="FLD-2.1"><label for="f21-xl">Message</label><div class="fh-segment fh-segment--mode fh-dictate" role="group" aria-label="Type, or talk and we transcribe" data-fh="SEG-2"><button type="button" class="fh-dictate__mode" data-mode="text" aria-pressed="true">Text</button><button type="button" class="fh-dictate__mode" data-mode="voice" aria-pressed="false">Transcribe</button></div><textarea class="fh-textarea" id="f21-xl" rows="2" placeholder="A few lines is plenty." data-fh="FLD"></textarea><p class="fh-dictate__live" role="status" hidden><span class="fh-dictate__wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>Listening <time class="fh-dictate__clock">0:00</time></span><span class="fh-dictate__interim"></span></p><p class="fh-dictate__error" role="alert" hidden></p></div></div></div>
+<div class="fh-hcluster" style="flex-wrap: nowrap; align-items: flex-start"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh-dictate data-fh="FLD-2.1"><label for="f21-xs">Message</label><div data-fh-slot="actions" class="fh-segment fh-segment--mode fh-dictate" role="group" aria-label="Type, or talk and we transcribe" data-fh="SEG-2"><button type="button" class="fh-dictate__mode" data-mode="text" aria-pressed="true">Text</button><button type="button" class="fh-dictate__mode" data-mode="voice" aria-pressed="false">Transcribe</button></div><textarea data-fh-slot="input" class="fh-textarea" id="f21-xs" rows="2" placeholder="A few lines is plenty." data-fh="FLD"></textarea><p class="fh-dictate__live" role="status" hidden><span class="fh-dictate__wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>Listening <time class="fh-dictate__clock">0:00</time></span><span class="fh-dictate__interim"></span></p><p class="fh-dictate__error" role="alert" hidden></p></div></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh-dictate data-fh="FLD-2.1"><label for="f21-sm">Message</label><div data-fh-slot="actions" class="fh-segment fh-segment--mode fh-dictate" role="group" aria-label="Type, or talk and we transcribe" data-fh="SEG-2"><button type="button" class="fh-dictate__mode" data-mode="text" aria-pressed="true">Text</button><button type="button" class="fh-dictate__mode" data-mode="voice" aria-pressed="false">Transcribe</button></div><textarea data-fh-slot="input" class="fh-textarea" id="f21-sm" rows="2" placeholder="A few lines is plenty." data-fh="FLD"></textarea><p class="fh-dictate__live" role="status" hidden><span class="fh-dictate__wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>Listening <time class="fh-dictate__clock">0:00</time></span><span class="fh-dictate__interim"></span></p><p class="fh-dictate__error" role="alert" hidden></p></div></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh-dictate data-fh="FLD-2.1"><label for="f21-md">Message</label><div data-fh-slot="actions" class="fh-segment fh-segment--mode fh-dictate" role="group" aria-label="Type, or talk and we transcribe" data-fh="SEG-2"><button type="button" class="fh-dictate__mode" data-mode="text" aria-pressed="true">Text</button><button type="button" class="fh-dictate__mode" data-mode="voice" aria-pressed="false">Transcribe</button></div><textarea data-fh-slot="input" class="fh-textarea" id="f21-md" rows="2" placeholder="A few lines is plenty." data-fh="FLD"></textarea><p class="fh-dictate__live" role="status" hidden><span class="fh-dictate__wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>Listening <time class="fh-dictate__clock">0:00</time></span><span class="fh-dictate__interim"></span></p><p class="fh-dictate__error" role="alert" hidden></p></div></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh-dictate data-fh="FLD-2.1"><label for="f21-lg">Message</label><div data-fh-slot="actions" class="fh-segment fh-segment--mode fh-dictate" role="group" aria-label="Type, or talk and we transcribe" data-fh="SEG-2"><button type="button" class="fh-dictate__mode" data-mode="text" aria-pressed="true">Text</button><button type="button" class="fh-dictate__mode" data-mode="voice" aria-pressed="false">Transcribe</button></div><textarea data-fh-slot="input" class="fh-textarea" id="f21-lg" rows="2" placeholder="A few lines is plenty." data-fh="FLD"></textarea><p class="fh-dictate__live" role="status" hidden><span class="fh-dictate__wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>Listening <time class="fh-dictate__clock">0:00</time></span><span class="fh-dictate__interim"></span></p><p class="fh-dictate__error" role="alert" hidden></p></div></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh-dictate data-fh="FLD-2.1"><label for="f21-xl">Message</label><div data-fh-slot="actions" class="fh-segment fh-segment--mode fh-dictate" role="group" aria-label="Type, or talk and we transcribe" data-fh="SEG-2"><button type="button" class="fh-dictate__mode" data-mode="text" aria-pressed="true">Text</button><button type="button" class="fh-dictate__mode" data-mode="voice" aria-pressed="false">Transcribe</button></div><textarea data-fh-slot="input" class="fh-textarea" id="f21-xl" rows="2" placeholder="A few lines is plenty." data-fh="FLD"></textarea><p class="fh-dictate__live" role="status" hidden><span class="fh-dictate__wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>Listening <time class="fh-dictate__clock">0:00</time></span><span class="fh-dictate__interim"></span></p><p class="fh-dictate__error" role="alert" hidden></p></div></div></div>
 ```
 
 #### FLD-2.2 · Dictation, icons
 
 ```html
-<div class="fh-hcluster" style="flex-wrap: nowrap; align-items: flex-start"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh-dictate="icons" data-fh="FLD-2.2"><label for="f22-xs">Message</label><div class="fh-segment fh-segment--mode fh-dictate" role="group" aria-label="Type, or talk and we transcribe" data-fh="SEG-2"><button type="button" class="fh-dictate__mode" data-mode="text" aria-pressed="true"><i class="fh-icon fh-icon--keyboard" aria-hidden="true"></i>Text</button><button type="button" class="fh-dictate__mode" data-mode="voice" aria-pressed="false"><i class="fh-icon fh-icon--mic" aria-hidden="true"></i>Transcribe</button></div><textarea class="fh-textarea" id="f22-xs" rows="2" placeholder="A few lines is plenty." data-fh="FLD"></textarea><p class="fh-dictate__live" role="status" hidden><span class="fh-dictate__wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>Listening <time class="fh-dictate__clock">0:00</time></span><span class="fh-dictate__interim"></span></p><p class="fh-dictate__error" role="alert" hidden></p></div></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh-dictate="icons" data-fh="FLD-2.2"><label for="f22-sm">Message</label><div class="fh-segment fh-segment--mode fh-dictate" role="group" aria-label="Type, or talk and we transcribe" data-fh="SEG-2"><button type="button" class="fh-dictate__mode" data-mode="text" aria-pressed="true"><i class="fh-icon fh-icon--keyboard" aria-hidden="true"></i>Text</button><button type="button" class="fh-dictate__mode" data-mode="voice" aria-pressed="false"><i class="fh-icon fh-icon--mic" aria-hidden="true"></i>Transcribe</button></div><textarea class="fh-textarea" id="f22-sm" rows="2" placeholder="A few lines is plenty." data-fh="FLD"></textarea><p class="fh-dictate__live" role="status" hidden><span class="fh-dictate__wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>Listening <time class="fh-dictate__clock">0:00</time></span><span class="fh-dictate__interim"></span></p><p class="fh-dictate__error" role="alert" hidden></p></div></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh-dictate="icons" data-fh="FLD-2.2"><label for="f22-md">Message</label><div class="fh-segment fh-segment--mode fh-dictate" role="group" aria-label="Type, or talk and we transcribe" data-fh="SEG-2"><button type="button" class="fh-dictate__mode" data-mode="text" aria-pressed="true"><i class="fh-icon fh-icon--keyboard" aria-hidden="true"></i>Text</button><button type="button" class="fh-dictate__mode" data-mode="voice" aria-pressed="false"><i class="fh-icon fh-icon--mic" aria-hidden="true"></i>Transcribe</button></div><textarea class="fh-textarea" id="f22-md" rows="2" placeholder="A few lines is plenty." data-fh="FLD"></textarea><p class="fh-dictate__live" role="status" hidden><span class="fh-dictate__wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>Listening <time class="fh-dictate__clock">0:00</time></span><span class="fh-dictate__interim"></span></p><p class="fh-dictate__error" role="alert" hidden></p></div></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh-dictate="icons" data-fh="FLD-2.2"><label for="f22-lg">Message</label><div class="fh-segment fh-segment--mode fh-dictate" role="group" aria-label="Type, or talk and we transcribe" data-fh="SEG-2"><button type="button" class="fh-dictate__mode" data-mode="text" aria-pressed="true"><i class="fh-icon fh-icon--keyboard" aria-hidden="true"></i>Text</button><button type="button" class="fh-dictate__mode" data-mode="voice" aria-pressed="false"><i class="fh-icon fh-icon--mic" aria-hidden="true"></i>Transcribe</button></div><textarea class="fh-textarea" id="f22-lg" rows="2" placeholder="A few lines is plenty." data-fh="FLD"></textarea><p class="fh-dictate__live" role="status" hidden><span class="fh-dictate__wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>Listening <time class="fh-dictate__clock">0:00</time></span><span class="fh-dictate__interim"></span></p><p class="fh-dictate__error" role="alert" hidden></p></div></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh-dictate="icons" data-fh="FLD-2.2"><label for="f22-xl">Message</label><div class="fh-segment fh-segment--mode fh-dictate" role="group" aria-label="Type, or talk and we transcribe" data-fh="SEG-2"><button type="button" class="fh-dictate__mode" data-mode="text" aria-pressed="true"><i class="fh-icon fh-icon--keyboard" aria-hidden="true"></i>Text</button><button type="button" class="fh-dictate__mode" data-mode="voice" aria-pressed="false"><i class="fh-icon fh-icon--mic" aria-hidden="true"></i>Transcribe</button></div><textarea class="fh-textarea" id="f22-xl" rows="2" placeholder="A few lines is plenty." data-fh="FLD"></textarea><p class="fh-dictate__live" role="status" hidden><span class="fh-dictate__wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>Listening <time class="fh-dictate__clock">0:00</time></span><span class="fh-dictate__interim"></span></p><p class="fh-dictate__error" role="alert" hidden></p></div></div></div>
+<div class="fh-hcluster" style="flex-wrap: nowrap; align-items: flex-start"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh-dictate="icons" data-fh="FLD-2.2"><label for="f22-xs">Message</label><div data-fh-slot="actions" class="fh-segment fh-segment--mode fh-dictate" role="group" aria-label="Type, or talk and we transcribe" data-fh="SEG-2"><button type="button" class="fh-dictate__mode" data-mode="text" aria-pressed="true"><i class="fh-icon fh-icon--keyboard" aria-hidden="true"></i>Text</button><button type="button" class="fh-dictate__mode" data-mode="voice" aria-pressed="false"><i class="fh-icon fh-icon--mic" aria-hidden="true"></i>Transcribe</button></div><textarea data-fh-slot="input" class="fh-textarea" id="f22-xs" rows="2" placeholder="A few lines is plenty." data-fh="FLD"></textarea><p class="fh-dictate__live" role="status" hidden><span class="fh-dictate__wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>Listening <time class="fh-dictate__clock">0:00</time></span><span class="fh-dictate__interim"></span></p><p class="fh-dictate__error" role="alert" hidden></p></div></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh-dictate="icons" data-fh="FLD-2.2"><label for="f22-sm">Message</label><div data-fh-slot="actions" class="fh-segment fh-segment--mode fh-dictate" role="group" aria-label="Type, or talk and we transcribe" data-fh="SEG-2"><button type="button" class="fh-dictate__mode" data-mode="text" aria-pressed="true"><i class="fh-icon fh-icon--keyboard" aria-hidden="true"></i>Text</button><button type="button" class="fh-dictate__mode" data-mode="voice" aria-pressed="false"><i class="fh-icon fh-icon--mic" aria-hidden="true"></i>Transcribe</button></div><textarea data-fh-slot="input" class="fh-textarea" id="f22-sm" rows="2" placeholder="A few lines is plenty." data-fh="FLD"></textarea><p class="fh-dictate__live" role="status" hidden><span class="fh-dictate__wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>Listening <time class="fh-dictate__clock">0:00</time></span><span class="fh-dictate__interim"></span></p><p class="fh-dictate__error" role="alert" hidden></p></div></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh-dictate="icons" data-fh="FLD-2.2"><label for="f22-md">Message</label><div data-fh-slot="actions" class="fh-segment fh-segment--mode fh-dictate" role="group" aria-label="Type, or talk and we transcribe" data-fh="SEG-2"><button type="button" class="fh-dictate__mode" data-mode="text" aria-pressed="true"><i class="fh-icon fh-icon--keyboard" aria-hidden="true"></i>Text</button><button type="button" class="fh-dictate__mode" data-mode="voice" aria-pressed="false"><i class="fh-icon fh-icon--mic" aria-hidden="true"></i>Transcribe</button></div><textarea data-fh-slot="input" class="fh-textarea" id="f22-md" rows="2" placeholder="A few lines is plenty." data-fh="FLD"></textarea><p class="fh-dictate__live" role="status" hidden><span class="fh-dictate__wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>Listening <time class="fh-dictate__clock">0:00</time></span><span class="fh-dictate__interim"></span></p><p class="fh-dictate__error" role="alert" hidden></p></div></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh-dictate="icons" data-fh="FLD-2.2"><label for="f22-lg">Message</label><div data-fh-slot="actions" class="fh-segment fh-segment--mode fh-dictate" role="group" aria-label="Type, or talk and we transcribe" data-fh="SEG-2"><button type="button" class="fh-dictate__mode" data-mode="text" aria-pressed="true"><i class="fh-icon fh-icon--keyboard" aria-hidden="true"></i>Text</button><button type="button" class="fh-dictate__mode" data-mode="voice" aria-pressed="false"><i class="fh-icon fh-icon--mic" aria-hidden="true"></i>Transcribe</button></div><textarea data-fh-slot="input" class="fh-textarea" id="f22-lg" rows="2" placeholder="A few lines is plenty." data-fh="FLD"></textarea><p class="fh-dictate__live" role="status" hidden><span class="fh-dictate__wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>Listening <time class="fh-dictate__clock">0:00</time></span><span class="fh-dictate__interim"></span></p><p class="fh-dictate__error" role="alert" hidden></p></div></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh-dictate="icons" data-fh="FLD-2.2"><label for="f22-xl">Message</label><div data-fh-slot="actions" class="fh-segment fh-segment--mode fh-dictate" role="group" aria-label="Type, or talk and we transcribe" data-fh="SEG-2"><button type="button" class="fh-dictate__mode" data-mode="text" aria-pressed="true"><i class="fh-icon fh-icon--keyboard" aria-hidden="true"></i>Text</button><button type="button" class="fh-dictate__mode" data-mode="voice" aria-pressed="false"><i class="fh-icon fh-icon--mic" aria-hidden="true"></i>Transcribe</button></div><textarea data-fh-slot="input" class="fh-textarea" id="f22-xl" rows="2" placeholder="A few lines is plenty." data-fh="FLD"></textarea><p class="fh-dictate__live" role="status" hidden><span class="fh-dictate__wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>Listening <time class="fh-dictate__clock">0:00</time></span><span class="fh-dictate__interim"></span></p><p class="fh-dictate__error" role="alert" hidden></p></div></div></div>
 ```
 
 #### FLD-2.3 · Listening
 
 ```html
-<div class="fh-hcluster" style="flex-wrap: nowrap; align-items: flex-start"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-listening data-fh="FLD-2.3"><label for="f23-xs">Message</label><div class="fh-segment fh-segment--mode fh-dictate" role="group" aria-label="Type, or talk and we transcribe" data-fh="SEG-2"><button type="button" class="fh-dictate__mode" data-mode="text" aria-pressed="false"><i class="fh-icon fh-icon--keyboard" aria-hidden="true"></i>Text</button><button type="button" class="fh-dictate__mode" data-mode="voice" aria-pressed="true"><i class="fh-icon fh-icon--mic" aria-hidden="true"></i>Transcribe</button></div><textarea class="fh-textarea" id="f23-xs" rows="2" data-fh="FLD">We need the intake form live by</textarea><p class="fh-dictate__live" role="status"><span class="fh-dictate__wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>Listening <time class="fh-dictate__clock">0:07</time></span><span class="fh-dictate__interim">Friday at noon</span></p><p class="fh-dictate__error" role="alert" hidden></p></div></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-listening data-fh="FLD-2.3"><label for="f23-sm">Message</label><div class="fh-segment fh-segment--mode fh-dictate" role="group" aria-label="Type, or talk and we transcribe" data-fh="SEG-2"><button type="button" class="fh-dictate__mode" data-mode="text" aria-pressed="false"><i class="fh-icon fh-icon--keyboard" aria-hidden="true"></i>Text</button><button type="button" class="fh-dictate__mode" data-mode="voice" aria-pressed="true"><i class="fh-icon fh-icon--mic" aria-hidden="true"></i>Transcribe</button></div><textarea class="fh-textarea" id="f23-sm" rows="2" data-fh="FLD">We need the intake form live by</textarea><p class="fh-dictate__live" role="status"><span class="fh-dictate__wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>Listening <time class="fh-dictate__clock">0:07</time></span><span class="fh-dictate__interim">Friday at noon</span></p><p class="fh-dictate__error" role="alert" hidden></p></div></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-listening data-fh="FLD-2.3"><label for="f23-md">Message</label><div class="fh-segment fh-segment--mode fh-dictate" role="group" aria-label="Type, or talk and we transcribe" data-fh="SEG-2"><button type="button" class="fh-dictate__mode" data-mode="text" aria-pressed="false"><i class="fh-icon fh-icon--keyboard" aria-hidden="true"></i>Text</button><button type="button" class="fh-dictate__mode" data-mode="voice" aria-pressed="true"><i class="fh-icon fh-icon--mic" aria-hidden="true"></i>Transcribe</button></div><textarea class="fh-textarea" id="f23-md" rows="2" data-fh="FLD">We need the intake form live by</textarea><p class="fh-dictate__live" role="status"><span class="fh-dictate__wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>Listening <time class="fh-dictate__clock">0:07</time></span><span class="fh-dictate__interim">Friday at noon</span></p><p class="fh-dictate__error" role="alert" hidden></p></div></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-listening data-fh="FLD-2.3"><label for="f23-lg">Message</label><div class="fh-segment fh-segment--mode fh-dictate" role="group" aria-label="Type, or talk and we transcribe" data-fh="SEG-2"><button type="button" class="fh-dictate__mode" data-mode="text" aria-pressed="false"><i class="fh-icon fh-icon--keyboard" aria-hidden="true"></i>Text</button><button type="button" class="fh-dictate__mode" data-mode="voice" aria-pressed="true"><i class="fh-icon fh-icon--mic" aria-hidden="true"></i>Transcribe</button></div><textarea class="fh-textarea" id="f23-lg" rows="2" data-fh="FLD">We need the intake form live by</textarea><p class="fh-dictate__live" role="status"><span class="fh-dictate__wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>Listening <time class="fh-dictate__clock">0:07</time></span><span class="fh-dictate__interim">Friday at noon</span></p><p class="fh-dictate__error" role="alert" hidden></p></div></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-listening data-fh="FLD-2.3"><label for="f23-xl">Message</label><div class="fh-segment fh-segment--mode fh-dictate" role="group" aria-label="Type, or talk and we transcribe" data-fh="SEG-2"><button type="button" class="fh-dictate__mode" data-mode="text" aria-pressed="false"><i class="fh-icon fh-icon--keyboard" aria-hidden="true"></i>Text</button><button type="button" class="fh-dictate__mode" data-mode="voice" aria-pressed="true"><i class="fh-icon fh-icon--mic" aria-hidden="true"></i>Transcribe</button></div><textarea class="fh-textarea" id="f23-xl" rows="2" data-fh="FLD">We need the intake form live by</textarea><p class="fh-dictate__live" role="status"><span class="fh-dictate__wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>Listening <time class="fh-dictate__clock">0:07</time></span><span class="fh-dictate__interim">Friday at noon</span></p><p class="fh-dictate__error" role="alert" hidden></p></div></div></div>
+<div class="fh-hcluster" style="flex-wrap: nowrap; align-items: flex-start"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-listening data-fh="FLD-2.3"><label for="f23-xs">Message</label><div data-fh-slot="actions" class="fh-segment fh-segment--mode fh-dictate" role="group" aria-label="Type, or talk and we transcribe" data-fh="SEG-2"><button type="button" class="fh-dictate__mode" data-mode="text" aria-pressed="false"><i class="fh-icon fh-icon--keyboard" aria-hidden="true"></i>Text</button><button type="button" class="fh-dictate__mode" data-mode="voice" aria-pressed="true"><i class="fh-icon fh-icon--mic" aria-hidden="true"></i>Transcribe</button></div><textarea data-fh-slot="input" class="fh-textarea" id="f23-xs" rows="2" data-fh="FLD">We need the intake form live by</textarea><p class="fh-dictate__live" role="status"><span class="fh-dictate__wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>Listening <time class="fh-dictate__clock">0:07</time></span><span class="fh-dictate__interim">Friday at noon</span></p><p class="fh-dictate__error" role="alert" hidden></p></div></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-listening data-fh="FLD-2.3"><label for="f23-sm">Message</label><div data-fh-slot="actions" class="fh-segment fh-segment--mode fh-dictate" role="group" aria-label="Type, or talk and we transcribe" data-fh="SEG-2"><button type="button" class="fh-dictate__mode" data-mode="text" aria-pressed="false"><i class="fh-icon fh-icon--keyboard" aria-hidden="true"></i>Text</button><button type="button" class="fh-dictate__mode" data-mode="voice" aria-pressed="true"><i class="fh-icon fh-icon--mic" aria-hidden="true"></i>Transcribe</button></div><textarea data-fh-slot="input" class="fh-textarea" id="f23-sm" rows="2" data-fh="FLD">We need the intake form live by</textarea><p class="fh-dictate__live" role="status"><span class="fh-dictate__wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>Listening <time class="fh-dictate__clock">0:07</time></span><span class="fh-dictate__interim">Friday at noon</span></p><p class="fh-dictate__error" role="alert" hidden></p></div></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-listening data-fh="FLD-2.3"><label for="f23-md">Message</label><div data-fh-slot="actions" class="fh-segment fh-segment--mode fh-dictate" role="group" aria-label="Type, or talk and we transcribe" data-fh="SEG-2"><button type="button" class="fh-dictate__mode" data-mode="text" aria-pressed="false"><i class="fh-icon fh-icon--keyboard" aria-hidden="true"></i>Text</button><button type="button" class="fh-dictate__mode" data-mode="voice" aria-pressed="true"><i class="fh-icon fh-icon--mic" aria-hidden="true"></i>Transcribe</button></div><textarea data-fh-slot="input" class="fh-textarea" id="f23-md" rows="2" data-fh="FLD">We need the intake form live by</textarea><p class="fh-dictate__live" role="status"><span class="fh-dictate__wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>Listening <time class="fh-dictate__clock">0:07</time></span><span class="fh-dictate__interim">Friday at noon</span></p><p class="fh-dictate__error" role="alert" hidden></p></div></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-listening data-fh="FLD-2.3"><label for="f23-lg">Message</label><div data-fh-slot="actions" class="fh-segment fh-segment--mode fh-dictate" role="group" aria-label="Type, or talk and we transcribe" data-fh="SEG-2"><button type="button" class="fh-dictate__mode" data-mode="text" aria-pressed="false"><i class="fh-icon fh-icon--keyboard" aria-hidden="true"></i>Text</button><button type="button" class="fh-dictate__mode" data-mode="voice" aria-pressed="true"><i class="fh-icon fh-icon--mic" aria-hidden="true"></i>Transcribe</button></div><textarea data-fh-slot="input" class="fh-textarea" id="f23-lg" rows="2" data-fh="FLD">We need the intake form live by</textarea><p class="fh-dictate__live" role="status"><span class="fh-dictate__wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>Listening <time class="fh-dictate__clock">0:07</time></span><span class="fh-dictate__interim">Friday at noon</span></p><p class="fh-dictate__error" role="alert" hidden></p></div></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-listening data-fh="FLD-2.3"><label for="f23-xl">Message</label><div data-fh-slot="actions" class="fh-segment fh-segment--mode fh-dictate" role="group" aria-label="Type, or talk and we transcribe" data-fh="SEG-2"><button type="button" class="fh-dictate__mode" data-mode="text" aria-pressed="false"><i class="fh-icon fh-icon--keyboard" aria-hidden="true"></i>Text</button><button type="button" class="fh-dictate__mode" data-mode="voice" aria-pressed="true"><i class="fh-icon fh-icon--mic" aria-hidden="true"></i>Transcribe</button></div><textarea data-fh-slot="input" class="fh-textarea" id="f23-xl" rows="2" data-fh="FLD">We need the intake form live by</textarea><p class="fh-dictate__live" role="status"><span class="fh-dictate__wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>Listening <time class="fh-dictate__clock">0:07</time></span><span class="fh-dictate__interim">Friday at noon</span></p><p class="fh-dictate__error" role="alert" hidden></p></div></div></div>
 ```
 
 ### FLD-3 · Quiet
@@ -1561,7 +1561,7 @@ A barely-there lift off the canvas, no frame. Each control names its own look: f
 #### FLD-3.3 · Select, quiet
 
 ```html
-<div class="fh-hcluster" style="flex-wrap: nowrap"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-select-wrap" data-fh="FLD-3.3"><select class="fh-select fh-select--quiet" data-fh="FLD" aria-label="Plan"><option>Studio</option><option>Team</option></select></div></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-select-wrap" data-fh="FLD-3.3"><select class="fh-select fh-select--quiet" data-fh="FLD" aria-label="Plan"><option>Studio</option><option>Team</option></select></div></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-select-wrap" data-fh="FLD-3.3"><select class="fh-select fh-select--quiet" data-fh="FLD" aria-label="Plan"><option>Studio</option><option>Team</option></select></div></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-select-wrap" data-fh="FLD-3.3"><select class="fh-select fh-select--quiet" data-fh="FLD" aria-label="Plan"><option>Studio</option><option>Team</option></select></div></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-select-wrap" data-fh="FLD-3.3"><select class="fh-select fh-select--quiet" data-fh="FLD" aria-label="Plan"><option>Studio</option><option>Team</option></select></div></div></div>
+<div class="fh-hcluster" style="flex-wrap: nowrap"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-select-wrap" data-fh="FLD-3.3"><select data-fh-slot="input" class="fh-select fh-select--quiet" data-fh="FLD" aria-label="Plan"><option>Studio</option><option>Team</option></select></div></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-select-wrap" data-fh="FLD-3.3"><select data-fh-slot="input" class="fh-select fh-select--quiet" data-fh="FLD" aria-label="Plan"><option>Studio</option><option>Team</option></select></div></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-select-wrap" data-fh="FLD-3.3"><select data-fh-slot="input" class="fh-select fh-select--quiet" data-fh="FLD" aria-label="Plan"><option>Studio</option><option>Team</option></select></div></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-select-wrap" data-fh="FLD-3.3"><select data-fh-slot="input" class="fh-select fh-select--quiet" data-fh="FLD" aria-label="Plan"><option>Studio</option><option>Team</option></select></div></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-select-wrap" data-fh="FLD-3.3"><select data-fh-slot="input" class="fh-select fh-select--quiet" data-fh="FLD" aria-label="Plan"><option>Studio</option><option>Team</option></select></div></div></div>
 ```
 
 ### FLD-4 · Password reveal
@@ -1571,7 +1571,7 @@ A show and hide toggle inside a password field. Put the input in an fh-input-gro
 #### FLD-4.1 · Password reveal
 
 ```html
-<div class="fh-hcluster" style="flex-wrap: nowrap"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-input-group" data-fh="FLD-4.1"><input class="fh-input" data-fh="FLD" type="password" aria-label="Password" autocomplete="off" value="correct horse"><button class="fh-input-reveal" type="button" aria-label="Show password" aria-pressed="false"></button></div></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-input-group" data-fh="FLD-4.1"><input class="fh-input" data-fh="FLD" type="password" aria-label="Password" autocomplete="off" value="correct horse"><button class="fh-input-reveal" type="button" aria-label="Show password" aria-pressed="false"></button></div></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-input-group" data-fh="FLD-4.1"><input class="fh-input" data-fh="FLD" type="password" aria-label="Password" autocomplete="off" value="correct horse"><button class="fh-input-reveal" type="button" aria-label="Show password" aria-pressed="false"></button></div></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-input-group" data-fh="FLD-4.1"><input class="fh-input" data-fh="FLD" type="password" aria-label="Password" autocomplete="off" value="correct horse"><button class="fh-input-reveal" type="button" aria-label="Show password" aria-pressed="false"></button></div></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-input-group" data-fh="FLD-4.1"><input class="fh-input" data-fh="FLD" type="password" aria-label="Password" autocomplete="off" value="correct horse"><button class="fh-input-reveal" type="button" aria-label="Show password" aria-pressed="false"></button></div></div></div>
+<div class="fh-hcluster" style="flex-wrap: nowrap"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-input-group" data-fh="FLD-4.1"><input data-fh-slot="input" class="fh-input" data-fh="FLD" type="password" aria-label="Password" autocomplete="off" value="correct horse"><button class="fh-input-reveal" type="button" aria-label="Show password" aria-pressed="false"></button></div></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-input-group" data-fh="FLD-4.1"><input data-fh-slot="input" class="fh-input" data-fh="FLD" type="password" aria-label="Password" autocomplete="off" value="correct horse"><button class="fh-input-reveal" type="button" aria-label="Show password" aria-pressed="false"></button></div></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-input-group" data-fh="FLD-4.1"><input data-fh-slot="input" class="fh-input" data-fh="FLD" type="password" aria-label="Password" autocomplete="off" value="correct horse"><button class="fh-input-reveal" type="button" aria-label="Show password" aria-pressed="false"></button></div></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-input-group" data-fh="FLD-4.1"><input data-fh-slot="input" class="fh-input" data-fh="FLD" type="password" aria-label="Password" autocomplete="off" value="correct horse"><button class="fh-input-reveal" type="button" aria-label="Show password" aria-pressed="false"></button></div></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-input-group" data-fh="FLD-4.1"><input data-fh-slot="input" class="fh-input" data-fh="FLD" type="password" aria-label="Password" autocomplete="off" value="correct horse"><button class="fh-input-reveal" type="button" aria-label="Show password" aria-pressed="false"></button></div></div></div>
 ```
 
 ### FLD-6 · Controls
@@ -1617,25 +1617,25 @@ The Field part: the text input, the textarea, the select and the input group, ea
 #### FLD-6.7 · Select
 
 ```html
-<div class="fh-hcluster" style="flex-wrap: nowrap"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-select-wrap" data-fh="FLD-6.7"><select class="fh-select" data-fh="FLD" aria-label="Plan"><option>Studio</option><option>Team</option></select></div></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-select-wrap" data-fh="FLD-6.7"><select class="fh-select" data-fh="FLD" aria-label="Plan"><option>Studio</option><option>Team</option></select></div></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-select-wrap" data-fh="FLD-6.7"><select class="fh-select" data-fh="FLD" aria-label="Plan"><option>Studio</option><option>Team</option></select></div></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-select-wrap" data-fh="FLD-6.7"><select class="fh-select" data-fh="FLD" aria-label="Plan"><option>Studio</option><option>Team</option></select></div></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-select-wrap" data-fh="FLD-6.7"><select class="fh-select" data-fh="FLD" aria-label="Plan"><option>Studio</option><option>Team</option></select></div></div></div>
+<div class="fh-hcluster" style="flex-wrap: nowrap"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-select-wrap" data-fh="FLD-6.7"><select data-fh-slot="input" class="fh-select" data-fh="FLD" aria-label="Plan"><option>Studio</option><option>Team</option></select></div></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-select-wrap" data-fh="FLD-6.7"><select data-fh-slot="input" class="fh-select" data-fh="FLD" aria-label="Plan"><option>Studio</option><option>Team</option></select></div></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-select-wrap" data-fh="FLD-6.7"><select data-fh-slot="input" class="fh-select" data-fh="FLD" aria-label="Plan"><option>Studio</option><option>Team</option></select></div></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-select-wrap" data-fh="FLD-6.7"><select data-fh-slot="input" class="fh-select" data-fh="FLD" aria-label="Plan"><option>Studio</option><option>Team</option></select></div></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-select-wrap" data-fh="FLD-6.7"><select data-fh-slot="input" class="fh-select" data-fh="FLD" aria-label="Plan"><option>Studio</option><option>Team</option></select></div></div></div>
 ```
 
 #### FLD-6.8 · Select, error
 
 ```html
-<div class="fh-hcluster" style="flex-wrap: nowrap"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-select-wrap" data-fh="FLD-6.8"><select class="fh-select" data-fh="FLD" aria-label="Plan" aria-invalid="true"><option>Studio</option><option>Team</option></select></div></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-select-wrap" data-fh="FLD-6.8"><select class="fh-select" data-fh="FLD" aria-label="Plan" aria-invalid="true"><option>Studio</option><option>Team</option></select></div></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-select-wrap" data-fh="FLD-6.8"><select class="fh-select" data-fh="FLD" aria-label="Plan" aria-invalid="true"><option>Studio</option><option>Team</option></select></div></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-select-wrap" data-fh="FLD-6.8"><select class="fh-select" data-fh="FLD" aria-label="Plan" aria-invalid="true"><option>Studio</option><option>Team</option></select></div></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-select-wrap" data-fh="FLD-6.8"><select class="fh-select" data-fh="FLD" aria-label="Plan" aria-invalid="true"><option>Studio</option><option>Team</option></select></div></div></div>
+<div class="fh-hcluster" style="flex-wrap: nowrap"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-select-wrap" data-fh="FLD-6.8"><select data-fh-slot="input" class="fh-select" data-fh="FLD" aria-label="Plan" aria-invalid="true"><option>Studio</option><option>Team</option></select></div></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-select-wrap" data-fh="FLD-6.8"><select data-fh-slot="input" class="fh-select" data-fh="FLD" aria-label="Plan" aria-invalid="true"><option>Studio</option><option>Team</option></select></div></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-select-wrap" data-fh="FLD-6.8"><select data-fh-slot="input" class="fh-select" data-fh="FLD" aria-label="Plan" aria-invalid="true"><option>Studio</option><option>Team</option></select></div></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-select-wrap" data-fh="FLD-6.8"><select data-fh-slot="input" class="fh-select" data-fh="FLD" aria-label="Plan" aria-invalid="true"><option>Studio</option><option>Team</option></select></div></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-select-wrap" data-fh="FLD-6.8"><select data-fh-slot="input" class="fh-select" data-fh="FLD" aria-label="Plan" aria-invalid="true"><option>Studio</option><option>Team</option></select></div></div></div>
 ```
 
 #### FLD-6.9 · Select, disabled
 
 ```html
-<div class="fh-hcluster" style="flex-wrap: nowrap"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-select-wrap" data-fh="FLD-6.9"><select class="fh-select" data-fh="FLD" aria-label="Plan" disabled><option>Studio</option><option>Team</option></select></div></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-select-wrap" data-fh="FLD-6.9"><select class="fh-select" data-fh="FLD" aria-label="Plan" disabled><option>Studio</option><option>Team</option></select></div></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-select-wrap" data-fh="FLD-6.9"><select class="fh-select" data-fh="FLD" aria-label="Plan" disabled><option>Studio</option><option>Team</option></select></div></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-select-wrap" data-fh="FLD-6.9"><select class="fh-select" data-fh="FLD" aria-label="Plan" disabled><option>Studio</option><option>Team</option></select></div></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-select-wrap" data-fh="FLD-6.9"><select class="fh-select" data-fh="FLD" aria-label="Plan" disabled><option>Studio</option><option>Team</option></select></div></div></div>
+<div class="fh-hcluster" style="flex-wrap: nowrap"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-select-wrap" data-fh="FLD-6.9"><select data-fh-slot="input" class="fh-select" data-fh="FLD" aria-label="Plan" disabled><option>Studio</option><option>Team</option></select></div></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-select-wrap" data-fh="FLD-6.9"><select data-fh-slot="input" class="fh-select" data-fh="FLD" aria-label="Plan" disabled><option>Studio</option><option>Team</option></select></div></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-select-wrap" data-fh="FLD-6.9"><select data-fh-slot="input" class="fh-select" data-fh="FLD" aria-label="Plan" disabled><option>Studio</option><option>Team</option></select></div></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-select-wrap" data-fh="FLD-6.9"><select data-fh-slot="input" class="fh-select" data-fh="FLD" aria-label="Plan" disabled><option>Studio</option><option>Team</option></select></div></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-select-wrap" data-fh="FLD-6.9"><select data-fh-slot="input" class="fh-select" data-fh="FLD" aria-label="Plan" disabled><option>Studio</option><option>Team</option></select></div></div></div>
 ```
 
 #### FLD-6.10 · Input group
 
 ```html
-<div class="fh-hcluster" style="flex-wrap: nowrap"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-input-group" data-fh="FLD-6.10"><span>https://</span><input class="fh-input" data-fh="FLD" aria-label="Website" placeholder="company.com"></div></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-input-group" data-fh="FLD-6.10"><span>https://</span><input class="fh-input" data-fh="FLD" aria-label="Website" placeholder="company.com"></div></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-input-group" data-fh="FLD-6.10"><span>https://</span><input class="fh-input" data-fh="FLD" aria-label="Website" placeholder="company.com"></div></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-input-group" data-fh="FLD-6.10"><span>https://</span><input class="fh-input" data-fh="FLD" aria-label="Website" placeholder="company.com"></div></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-input-group" data-fh="FLD-6.10"><span>https://</span><input class="fh-input" data-fh="FLD" aria-label="Website" placeholder="company.com"></div></div></div>
+<div class="fh-hcluster" style="flex-wrap: nowrap"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-input-group" data-fh="FLD-6.10"><span>https://</span><input data-fh-slot="input" class="fh-input" data-fh="FLD" aria-label="Website" placeholder="company.com"></div></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-input-group" data-fh="FLD-6.10"><span>https://</span><input data-fh-slot="input" class="fh-input" data-fh="FLD" aria-label="Website" placeholder="company.com"></div></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-input-group" data-fh="FLD-6.10"><span>https://</span><input data-fh-slot="input" class="fh-input" data-fh="FLD" aria-label="Website" placeholder="company.com"></div></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-input-group" data-fh="FLD-6.10"><span>https://</span><input data-fh-slot="input" class="fh-input" data-fh="FLD" aria-label="Website" placeholder="company.com"></div></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-input-group" data-fh="FLD-6.10"><span>https://</span><input data-fh-slot="input" class="fh-input" data-fh="FLD" aria-label="Website" placeholder="company.com"></div></div></div>
 ```
 
 #### FLD-6.11 · Text, with a background
@@ -1663,19 +1663,19 @@ A labelled field holding a range: the label and the live value share the first l
 #### FLD-7.1 · Range field
 
 ```html
-<div class="fh-hcluster" style="flex-wrap: nowrap; align-items: flex-start"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-7.1"><label for="f71-xs">Ink coverage</label><output for="f71-xs">40</output><input class="fh-range" id="f71-xs" type="range" min="0" max="100" value="40" data-fh="FLD"></div></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-7.1"><label for="f71-sm">Ink coverage</label><output for="f71-sm">40</output><input class="fh-range" id="f71-sm" type="range" min="0" max="100" value="40" data-fh="FLD"></div></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-7.1"><label for="f71-md">Ink coverage</label><output for="f71-md">40</output><input class="fh-range" id="f71-md" type="range" min="0" max="100" value="40" data-fh="FLD"></div></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-7.1"><label for="f71-lg">Ink coverage</label><output for="f71-lg">40</output><input class="fh-range" id="f71-lg" type="range" min="0" max="100" value="40" data-fh="FLD"></div></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-7.1"><label for="f71-xl">Ink coverage</label><output for="f71-xl">40</output><input class="fh-range" id="f71-xl" type="range" min="0" max="100" value="40" data-fh="FLD"></div></div></div>
+<div class="fh-hcluster" style="flex-wrap: nowrap; align-items: flex-start"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-7.1"><label for="f71-xs">Ink coverage</label><output for="f71-xs">40</output><input data-fh-slot="input" class="fh-range" id="f71-xs" type="range" min="0" max="100" value="40" data-fh="FLD"></div></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-7.1"><label for="f71-sm">Ink coverage</label><output for="f71-sm">40</output><input data-fh-slot="input" class="fh-range" id="f71-sm" type="range" min="0" max="100" value="40" data-fh="FLD"></div></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-7.1"><label for="f71-md">Ink coverage</label><output for="f71-md">40</output><input data-fh-slot="input" class="fh-range" id="f71-md" type="range" min="0" max="100" value="40" data-fh="FLD"></div></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-7.1"><label for="f71-lg">Ink coverage</label><output for="f71-lg">40</output><input data-fh-slot="input" class="fh-range" id="f71-lg" type="range" min="0" max="100" value="40" data-fh="FLD"></div></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-7.1"><label for="f71-xl">Ink coverage</label><output for="f71-xl">40</output><input data-fh-slot="input" class="fh-range" id="f71-xl" type="range" min="0" max="100" value="40" data-fh="FLD"></div></div></div>
 ```
 
 #### FLD-7.2 · Range field, toned
 
 ```html
-<div class="fh-hcluster" style="flex-wrap: nowrap; align-items: flex-start"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-7.2"><label for="f72-xs">Volume</label><output for="f72-xs">72%</output><input class="fh-range" id="f72-xs" type="range" min="0" max="100" value="72" data-tone="sky" data-fh="FLD"></div></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-7.2"><label for="f72-sm">Volume</label><output for="f72-sm">72%</output><input class="fh-range" id="f72-sm" type="range" min="0" max="100" value="72" data-tone="sky" data-fh="FLD"></div></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-7.2"><label for="f72-md">Volume</label><output for="f72-md">72%</output><input class="fh-range" id="f72-md" type="range" min="0" max="100" value="72" data-tone="sky" data-fh="FLD"></div></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-7.2"><label for="f72-lg">Volume</label><output for="f72-lg">72%</output><input class="fh-range" id="f72-lg" type="range" min="0" max="100" value="72" data-tone="sky" data-fh="FLD"></div></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-7.2"><label for="f72-xl">Volume</label><output for="f72-xl">72%</output><input class="fh-range" id="f72-xl" type="range" min="0" max="100" value="72" data-tone="sky" data-fh="FLD"></div></div></div>
+<div class="fh-hcluster" style="flex-wrap: nowrap; align-items: flex-start"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-7.2"><label for="f72-xs">Volume</label><output for="f72-xs">72%</output><input data-fh-slot="input" class="fh-range" id="f72-xs" type="range" min="0" max="100" value="72" data-tone="sky" data-fh="FLD"></div></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-7.2"><label for="f72-sm">Volume</label><output for="f72-sm">72%</output><input data-fh-slot="input" class="fh-range" id="f72-sm" type="range" min="0" max="100" value="72" data-tone="sky" data-fh="FLD"></div></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-7.2"><label for="f72-md">Volume</label><output for="f72-md">72%</output><input data-fh-slot="input" class="fh-range" id="f72-md" type="range" min="0" max="100" value="72" data-tone="sky" data-fh="FLD"></div></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-7.2"><label for="f72-lg">Volume</label><output for="f72-lg">72%</output><input data-fh-slot="input" class="fh-range" id="f72-lg" type="range" min="0" max="100" value="72" data-tone="sky" data-fh="FLD"></div></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-7.2"><label for="f72-xl">Volume</label><output for="f72-xl">72%</output><input data-fh-slot="input" class="fh-range" id="f72-xl" type="range" min="0" max="100" value="72" data-tone="sky" data-fh="FLD"></div></div></div>
 ```
 
 #### FLD-7.3 · Range field, disabled
 
 ```html
-<div class="fh-hcluster" style="flex-wrap: nowrap; align-items: flex-start"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-7.3"><label for="f73-xs">Print size</label><output for="f73-xs">12</output><input class="fh-range" id="f73-xs" type="range" min="8" max="16" value="12" disabled data-fh="FLD"></div></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-7.3"><label for="f73-sm">Print size</label><output for="f73-sm">12</output><input class="fh-range" id="f73-sm" type="range" min="8" max="16" value="12" disabled data-fh="FLD"></div></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-7.3"><label for="f73-md">Print size</label><output for="f73-md">12</output><input class="fh-range" id="f73-md" type="range" min="8" max="16" value="12" disabled data-fh="FLD"></div></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-7.3"><label for="f73-lg">Print size</label><output for="f73-lg">12</output><input class="fh-range" id="f73-lg" type="range" min="8" max="16" value="12" disabled data-fh="FLD"></div></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-7.3"><label for="f73-xl">Print size</label><output for="f73-xl">12</output><input class="fh-range" id="f73-xl" type="range" min="8" max="16" value="12" disabled data-fh="FLD"></div></div></div>
+<div class="fh-hcluster" style="flex-wrap: nowrap; align-items: flex-start"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-7.3"><label for="f73-xs">Print size</label><output for="f73-xs">12</output><input data-fh-slot="input" class="fh-range" id="f73-xs" type="range" min="8" max="16" value="12" disabled data-fh="FLD"></div></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-7.3"><label for="f73-sm">Print size</label><output for="f73-sm">12</output><input data-fh-slot="input" class="fh-range" id="f73-sm" type="range" min="8" max="16" value="12" disabled data-fh="FLD"></div></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-7.3"><label for="f73-md">Print size</label><output for="f73-md">12</output><input data-fh-slot="input" class="fh-range" id="f73-md" type="range" min="8" max="16" value="12" disabled data-fh="FLD"></div></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-7.3"><label for="f73-lg">Print size</label><output for="f73-lg">12</output><input data-fh-slot="input" class="fh-range" id="f73-lg" type="range" min="8" max="16" value="12" disabled data-fh="FLD"></div></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-7.3"><label for="f73-xl">Print size</label><output for="f73-xl">12</output><input data-fh-slot="input" class="fh-range" id="f73-xl" type="range" min="8" max="16" value="12" disabled data-fh="FLD"></div></div></div>
 ```
 
 ### FLD-8 · Progress field
@@ -1685,32 +1685,32 @@ A labelled field holding a progress bar or a meter (Indicator, IND): the label a
 #### FLD-8.1 · Progress field
 
 ```html
-<div class="fh-hcluster" style="flex-wrap: nowrap; align-items: flex-start"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-8.1"><label for="f81-xs">Scope complete</label><span class="fh-field__value">64%</span><progress class="fh-progress" id="f81-xs" value="64" max="100" data-fh="IND">64%</progress></div></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-8.1"><label for="f81-sm">Scope complete</label><span class="fh-field__value">64%</span><progress class="fh-progress" id="f81-sm" value="64" max="100" data-fh="IND">64%</progress></div></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-8.1"><label for="f81-md">Scope complete</label><span class="fh-field__value">64%</span><progress class="fh-progress" id="f81-md" value="64" max="100" data-fh="IND">64%</progress></div></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-8.1"><label for="f81-lg">Scope complete</label><span class="fh-field__value">64%</span><progress class="fh-progress" id="f81-lg" value="64" max="100" data-fh="IND">64%</progress></div></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-8.1"><label for="f81-xl">Scope complete</label><span class="fh-field__value">64%</span><progress class="fh-progress" id="f81-xl" value="64" max="100" data-fh="IND">64%</progress></div></div></div>
+<div class="fh-hcluster" style="flex-wrap: nowrap; align-items: flex-start"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-8.1"><label for="f81-xs">Scope complete</label><span class="fh-field__value">64%</span><progress data-fh-slot="input" class="fh-progress" id="f81-xs" value="64" max="100" data-fh="IND">64%</progress></div></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-8.1"><label for="f81-sm">Scope complete</label><span class="fh-field__value">64%</span><progress data-fh-slot="input" class="fh-progress" id="f81-sm" value="64" max="100" data-fh="IND">64%</progress></div></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-8.1"><label for="f81-md">Scope complete</label><span class="fh-field__value">64%</span><progress data-fh-slot="input" class="fh-progress" id="f81-md" value="64" max="100" data-fh="IND">64%</progress></div></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-8.1"><label for="f81-lg">Scope complete</label><span class="fh-field__value">64%</span><progress data-fh-slot="input" class="fh-progress" id="f81-lg" value="64" max="100" data-fh="IND">64%</progress></div></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-8.1"><label for="f81-xl">Scope complete</label><span class="fh-field__value">64%</span><progress data-fh-slot="input" class="fh-progress" id="f81-xl" value="64" max="100" data-fh="IND">64%</progress></div></div></div>
 ```
 
 #### FLD-8.2 · Progress field, toned
 
 ```html
-<div class="fh-hcluster" style="flex-wrap: nowrap; align-items: flex-start"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-8.2"><label for="f82-xs">Habits done</label><span class="fh-field__value">5 / 8</span><progress class="fh-progress" id="f82-xs" value="5" max="8" data-tone="lime" data-fh="IND">5 of 8</progress></div></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-8.2"><label for="f82-sm">Habits done</label><span class="fh-field__value">5 / 8</span><progress class="fh-progress" id="f82-sm" value="5" max="8" data-tone="lime" data-fh="IND">5 of 8</progress></div></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-8.2"><label for="f82-md">Habits done</label><span class="fh-field__value">5 / 8</span><progress class="fh-progress" id="f82-md" value="5" max="8" data-tone="lime" data-fh="IND">5 of 8</progress></div></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-8.2"><label for="f82-lg">Habits done</label><span class="fh-field__value">5 / 8</span><progress class="fh-progress" id="f82-lg" value="5" max="8" data-tone="lime" data-fh="IND">5 of 8</progress></div></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-8.2"><label for="f82-xl">Habits done</label><span class="fh-field__value">5 / 8</span><progress class="fh-progress" id="f82-xl" value="5" max="8" data-tone="lime" data-fh="IND">5 of 8</progress></div></div></div>
+<div class="fh-hcluster" style="flex-wrap: nowrap; align-items: flex-start"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-8.2"><label for="f82-xs">Habits done</label><span class="fh-field__value">5 / 8</span><progress data-fh-slot="input" class="fh-progress" id="f82-xs" value="5" max="8" data-tone="lime" data-fh="IND">5 of 8</progress></div></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-8.2"><label for="f82-sm">Habits done</label><span class="fh-field__value">5 / 8</span><progress data-fh-slot="input" class="fh-progress" id="f82-sm" value="5" max="8" data-tone="lime" data-fh="IND">5 of 8</progress></div></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-8.2"><label for="f82-md">Habits done</label><span class="fh-field__value">5 / 8</span><progress data-fh-slot="input" class="fh-progress" id="f82-md" value="5" max="8" data-tone="lime" data-fh="IND">5 of 8</progress></div></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-8.2"><label for="f82-lg">Habits done</label><span class="fh-field__value">5 / 8</span><progress data-fh-slot="input" class="fh-progress" id="f82-lg" value="5" max="8" data-tone="lime" data-fh="IND">5 of 8</progress></div></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-8.2"><label for="f82-xl">Habits done</label><span class="fh-field__value">5 / 8</span><progress data-fh-slot="input" class="fh-progress" id="f82-xl" value="5" max="8" data-tone="lime" data-fh="IND">5 of 8</progress></div></div></div>
 ```
 
 #### FLD-8.3 · Progress field, indeterminate
 
 ```html
-<div class="fh-hcluster" style="flex-wrap: nowrap; align-items: flex-start"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-8.3"><label for="f83-xs">Uploading</label><span class="fh-field__value">…</span><progress class="fh-progress" id="f83-xs" data-fh="IND"></progress></div></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-8.3"><label for="f83-sm">Uploading</label><span class="fh-field__value">…</span><progress class="fh-progress" id="f83-sm" data-fh="IND"></progress></div></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-8.3"><label for="f83-md">Uploading</label><span class="fh-field__value">…</span><progress class="fh-progress" id="f83-md" data-fh="IND"></progress></div></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-8.3"><label for="f83-lg">Uploading</label><span class="fh-field__value">…</span><progress class="fh-progress" id="f83-lg" data-fh="IND"></progress></div></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-8.3"><label for="f83-xl">Uploading</label><span class="fh-field__value">…</span><progress class="fh-progress" id="f83-xl" data-fh="IND"></progress></div></div></div>
+<div class="fh-hcluster" style="flex-wrap: nowrap; align-items: flex-start"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-8.3"><label for="f83-xs">Uploading</label><span class="fh-field__value">…</span><progress data-fh-slot="input" class="fh-progress" id="f83-xs" data-fh="IND"></progress></div></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-8.3"><label for="f83-sm">Uploading</label><span class="fh-field__value">…</span><progress data-fh-slot="input" class="fh-progress" id="f83-sm" data-fh="IND"></progress></div></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-8.3"><label for="f83-md">Uploading</label><span class="fh-field__value">…</span><progress data-fh-slot="input" class="fh-progress" id="f83-md" data-fh="IND"></progress></div></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-8.3"><label for="f83-lg">Uploading</label><span class="fh-field__value">…</span><progress data-fh-slot="input" class="fh-progress" id="f83-lg" data-fh="IND"></progress></div></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-8.3"><label for="f83-xl">Uploading</label><span class="fh-field__value">…</span><progress data-fh-slot="input" class="fh-progress" id="f83-xl" data-fh="IND"></progress></div></div></div>
 ```
 
 #### FLD-8.4 · Meter field
 
 ```html
-<div class="fh-hcluster" style="flex-wrap: nowrap; align-items: flex-start"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-8.4"><label for="f84-xs">Message quota</label><span class="fh-field__value">820 / 1,000</span><meter class="fh-meter" id="f84-xs" min="0" max="1000" low="700" high="900" optimum="200" value="820" data-fh="IND"></meter></div></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-8.4"><label for="f84-sm">Message quota</label><span class="fh-field__value">820 / 1,000</span><meter class="fh-meter" id="f84-sm" min="0" max="1000" low="700" high="900" optimum="200" value="820" data-fh="IND"></meter></div></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-8.4"><label for="f84-md">Message quota</label><span class="fh-field__value">820 / 1,000</span><meter class="fh-meter" id="f84-md" min="0" max="1000" low="700" high="900" optimum="200" value="820" data-fh="IND"></meter></div></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-8.4"><label for="f84-lg">Message quota</label><span class="fh-field__value">820 / 1,000</span><meter class="fh-meter" id="f84-lg" min="0" max="1000" low="700" high="900" optimum="200" value="820" data-fh="IND"></meter></div></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-8.4"><label for="f84-xl">Message quota</label><span class="fh-field__value">820 / 1,000</span><meter class="fh-meter" id="f84-xl" min="0" max="1000" low="700" high="900" optimum="200" value="820" data-fh="IND"></meter></div></div></div>
+<div class="fh-hcluster" style="flex-wrap: nowrap; align-items: flex-start"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-8.4"><label for="f84-xs">Message quota</label><span class="fh-field__value">820 / 1,000</span><meter data-fh-slot="input" class="fh-meter" id="f84-xs" min="0" max="1000" low="700" high="900" optimum="200" value="820" data-fh="IND"></meter></div></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-8.4"><label for="f84-sm">Message quota</label><span class="fh-field__value">820 / 1,000</span><meter data-fh-slot="input" class="fh-meter" id="f84-sm" min="0" max="1000" low="700" high="900" optimum="200" value="820" data-fh="IND"></meter></div></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-8.4"><label for="f84-md">Message quota</label><span class="fh-field__value">820 / 1,000</span><meter data-fh-slot="input" class="fh-meter" id="f84-md" min="0" max="1000" low="700" high="900" optimum="200" value="820" data-fh="IND"></meter></div></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-8.4"><label for="f84-lg">Message quota</label><span class="fh-field__value">820 / 1,000</span><meter data-fh-slot="input" class="fh-meter" id="f84-lg" min="0" max="1000" low="700" high="900" optimum="200" value="820" data-fh="IND"></meter></div></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-8.4"><label for="f84-xl">Message quota</label><span class="fh-field__value">820 / 1,000</span><meter data-fh-slot="input" class="fh-meter" id="f84-xl" min="0" max="1000" low="700" high="900" optimum="200" value="820" data-fh="IND"></meter></div></div></div>
 ```
 
 ## SEG · Segment switch
 
 One etched pill of choices, or a toggle between states. The switch is links, buttons or real radios with one current, tinted; its entity chips match it. The rolling toggle is one solid pill whose word rolls; the mode toggle fills the pressed one, with buttons, icons or radios, and stacks only when told to. On the control rail: as tall as a button or a field beside it. It never wraps or stacks on its own; it scrolls inside itself. Neutral. Each row runs extra small to extra large.
 
-Layer: part.
+Layer: segment.
 
 Classes: `fh-hcluster` `fh-segment` `fh-segment--entities` `fh-sr-only` `fh-segment--roll` `fh-segment__roll` `fh-segment--mode` `fh-icon` `fh-segment--stack`
 
@@ -1770,7 +1770,7 @@ Classes: `fh-hcluster` `fh-segment` `fh-segment--entities` `fh-sr-only` `fh-segm
 
 Real radios and checkboxes under the styling, so they submit with the form and work with the keyboard. The radio switch is the Segment switch (SEG-1.3, SEG-2.4).
 
-Layer: part.
+Layer: segment.
 
 Classes: `fh-choice-row` `fh-choice`
 
@@ -1844,7 +1844,7 @@ Classes: `fh-hcluster` `fh-options` `fh-option` `fh-cube` `fh-cube--icon` `fh-cu
 
 A dropzone over a real file input. Compact is one control tall, as tall as a field beside it; the full dropzone takes its inset from twice the control inset and its icon at twice the icon rail. data-fh-size sets both, density never does. Neutral: with no tone the icon is the muted ink and hover deepens the etch in the ink, never the accent; data-tone colours it. No ground unless data-fh-field-bg sets one. Busy turns the icon into the spinner; invalid draws a solid danger edge and the error line.
 
-Layer: part.
+Layer: segment.
 
 Classes: `fh-hcluster` `fh-dropzone` `fh-dropzone--compact` `fh-dropzone__title` `fh-dropzone__hint` `fh-dropzone__error`
 
@@ -1904,7 +1904,7 @@ Classes: `fh-hcluster` `fh-dropzone` `fh-dropzone--compact` `fh-dropzone__title`
 
 Toned chips with a remove button and an input in one field. The inline variant adds no chrome until it is used: a text link with no tags, then a small round plus that opens room for one more.
 
-Layer: part.
+Layer: segment.
 
 Classes: `fh-field` `fh-field--optional` `fh-tags` `fh-chip` `fh-chip__remove` `fh-hcluster` `fh-button` `fh-button--ghost` `fh-icon` `fh-tags--inline` `fh-tags__add` `fh-tags__entry` `fh-tags__prefix`
 
@@ -2494,7 +2494,7 @@ The two pieces a tile draws that a value also draws on its own, each a part so a
 
 A small framed picture of a file: the image, a portrait page, or a tile that names its kind; a row with +N after the limit, and a gallery that wraps. On the inline rail: side, corner and the tile's mono caps step together. Neutral. Each row runs extra small to extra large.
 
-Layer: part.
+Layer: segment.
 
 Classes: `fh-hcluster` `fh-thumb` `fh-thumb--portrait` `fh-thumb--tile` `fh-thumbs-row` `fh-thumb--more` `fh-thumb-gallery`
 
@@ -2536,7 +2536,7 @@ Classes: `fh-hcluster` `fh-thumb` `fh-thumb--portrait` `fh-thumb--tile` `fh-thum
 
 A figure, its label and its change. The figure takes the title rail (H6 at XS to H1 at XL), the label the caps rail, the change the badge rail; data-fh-size sets it and density never does. Neutral: the ink, never the accent; up is the success colour, down the danger colour, flipped by data-good="down". The metric tile, the stats strip and the Values figures draw their figures from it.
 
-Layer: part.
+Layer: segment.
 
 Classes: `fh-hcluster` `fh-stat` `fh-stat__label` `fh-stat__figure` `fh-stat__change` `fh-stat--inline` `fh-stat--end`
 
@@ -2723,7 +2723,7 @@ Classes: `fh-invoice` `fh-invoice__cover` `fh-invoice__head` `fh-invoice__logo` 
 
 @layer fh.themes
 
-Layer: token.
+Layer: setting.
 
 Classes: `fh-swatch-cards` `fh-swatch-card` `fh-swatch-card__cube` `fh-swatch-card__body` `fh-swatch-card__name` `fh-swatch-card__role` `fh-swatch-card__values` `fh-swatch-card__value` `fh-badge` `fh-badge--label` `fh-icon`
 
@@ -2733,7 +2733,7 @@ Markup: see [components.md](components.md) or copy from https://firehorse.design
 
 A native select, or a small colour menu: a dot and a mono caps label per colour, the picked dot ringed, a check in the accent. firehorse.js sets data-fh-theme (on <html>, or on data-fh-theme-target) and remembers it.
 
-Layer: part.
+Layer: segment.
 
 Classes: `fh-field` `fh-select` `fh-theme-menu` `fh-theme-menu__head` `fh-theme-menu__title` `fh-theme-menu__count` `fh-theme-menu__list` `fh-theme-menu__item` `fh-theme-menu__dot`
 
@@ -2962,7 +2962,7 @@ A quiet month grid beside the chosen day's times. Open days take a faint fill; t
 
 ## KEY · Key fields
 
-Layer: part.
+Layer: segment.
 
 Classes: `fh-keyfield` `fh-keyfield__head` `fh-keyfield__label` `fh-keyfield__type` `fh-keyfield__name` `fh-keyfield__value` `fh-keyfield__mask` `fh-keyfield__dots` `fh-keyfield__last` `fh-keyfield__action` `fh-icon` `fh-keyfield__editor` `fh-input` `fh-button` `fh-keyfield__hint` `fh-select` `fh-keyset` `fh-keyset__head` `fh-keyset__name` `fh-keyset__count`
 
@@ -3063,7 +3063,7 @@ Classes: `fh-keyfield` `fh-keyfield__head` `fh-keyfield__label` `fh-keyfield__ty
 
 One button on the size scale's control rail. Four styles: Solid (the default, the text colour as the fill), --soft (the one gray), --etched (a frost inside the dashed etch) and --ghost. Three shapes: the flat 3px rect, --pill and --icon (with --pill, a disc). data-tone colours any style, held legible on light and dark. Size is data-fh-size on the button or any ancestor, XS to XL; there are no size classes. Busy, disabled and pressed are states. A fh-button__menu glyph makes it the menu button: three bars that cross while open.
 
-Layer: part.
+Layer: segment.
 
 Classes: `fh-button` `fh-roll` `fh-button--etched` `fh-button--ghost` `fh-button--soft` `fh-button--icon` `fh-button--pill` `fh-icon` `fh-button__menu` `fh-button__label`
 
@@ -3245,7 +3245,7 @@ Classes: `fh-button` `fh-roll` `fh-button--etched` `fh-button--ghost` `fh-button
 
 Section CTAs and card actions: mono caps with a dashed underline and an arrow, at the caption size or one step larger (--lg), each in the ink or a tone (data-tone). Text links for running copy. A scroll cue is a line of heavy mono caps that ends in a down arrow, for under a hero; underline a phrase in it with fh-action__phrase.
 
-Layer: part.
+Layer: segment.
 
 Classes: `fh-hcluster` `fh-action` `fh-body-sm` `fh-link` `fh-link--quiet` `fh-action--cue` `fh-action__phrase`
 
@@ -3295,7 +3295,7 @@ Classes: `fh-hcluster` `fh-action` `fh-body-sm` `fh-link` `fh-link--quiet` `fh-a
 
 The breadcrumb. Dots, counts, labels and keyboard keys are the Badge.
 
-Layer: part.
+Layer: segment.
 
 Classes: `fh-breadcrumb` `fh-breadcrumb__back` `fh-badge` `fh-badge--dot` `fh-badge--live`
 
@@ -3318,7 +3318,7 @@ Classes: `fh-breadcrumb` `fh-breadcrumb__back` `fh-badge` `fh-badge--dot` `fh-ba
 
 One part, four variants. A label holds a short metadata word, a count a number, a dot a tone and a key one keyboard key. fh-badge--fill fills any of them one step, and data-tone sets the tone. The status of a record is an fh-chip with data-status, never a badge. Each row runs extra small to extra large.
 
-Layer: part.
+Layer: segment.
 
 Classes: `fh-hcluster` `fh-badge` `fh-badge--label` `fh-badge--fill` `fh-badge--count` `fh-badge--dot` `fh-badge--ring` `fh-badge--square` `fh-badge--diamond` `fh-badge--bar` `fh-badge--live` `fh-badge--key`
 
@@ -3436,7 +3436,7 @@ Classes: `fh-hcluster` `fh-badge` `fh-badge--label` `fh-badge--fill` `fh-badge--
 
 What you drag. A grip moves or reorders; a resize bar changes a width. Faint until hovered, focused or dragged, then full ink; neutral, never the accent. The component places it: the sidecar's edge, a column's edge, a header's start. Each row runs extra small to extra large.
 
-Layer: part.
+Layer: segment.
 
 Classes: `fh-hcluster` `fh-handle` `fh-handle--grip` `fh-icon` `fh-handle--resize`
 
@@ -3486,7 +3486,7 @@ Classes: `fh-hcluster` `fh-action-rail` `fh-action-rail--fill` `fh-button` `fh-b
 
 The Doppler pill as a full component: a dot and a short label that sit above a heading. Combine a shape, a line and any of the parts. Every variant takes the tone from data-tone.
 
-Layer: part.
+Layer: segment.
 
 Classes: `fh-eyebrow-pill` `fh-badge` `fh-badge--dot` `fh-badge--live` `fh-eyebrow-pill--tone` `fh-eyebrow-pill--lg` `fh-eyebrow-pill--etched` `fh-eyebrow-pill--dotted` `fh-eyebrow-pill--double` `fh-badge--square` `fh-eyebrow-pill--rounded` `fh-eyebrow-pill--sharp` `fh-badge--diamond` `fh-eyebrow-pill--oval` `fh-eyebrow-pill--tab` `fh-eyebrow-pill--solid` `fh-badge--blink` `fh-eyebrow-pill--gradient` `fh-eyebrow-pill--glass` `fh-badge--ring` `fh-eyebrow-pill--ghost` `fh-eyebrow-pill--bracket` `fh-badge--bar` `fh-eyebrow-pill--underline` `fh-eyebrow-pill__index` `fh-eyebrow-pill__seg` `fh-eyebrow-pill__count` `fh-eyebrow-pill--filled-end` `fh-eyebrow-pill--sentence` `fh-avatar` `fh-avatar--circle` `fh-eyebrow-pill__action` `fh-badge--key`
 
@@ -3662,7 +3662,7 @@ __index · __seg · __count · --filled-end
 
 Chips filter or jump; the selected one fills with its tone. Icons replace the dot. Every variant takes the tone from data-tone. For the status of a record use data-status instead (merged, running, queued, failed, archived): the tone follows the value. A chip is for status, and sits only in a record's head, a collapsed section's summary and once per row; counts are an fh-badge--count and metadata words an fh-badge--label; inline status text is an fh-status.
 
-Layer: part.
+Layer: segment.
 
 Classes: `fh-chips` `fh-chips--wrap` `fh-chip` `fh-chips--track` `fh-chip--solid` `fh-icon` `fh-chip--tone` `fh-chip--plain` `fh-chip--underline` `fh-chip--indexed` `fh-chip__index` `fh-chips--indexed` `fh-chip__remove` `fh-chip-card` `fh-chip-card__block` `fh-chip-card__text` `fh-chip-cards` `fh-chip--sm`
 
@@ -3783,7 +3783,7 @@ Compact cards led by a tone block: categories, people, files. fh-chip-cards line
 
 Tone blocks. The value cube carries a short mono value, the icon cube (fh-cube--icon) one icon in a square. Solid is the default; fh-cube--soft is a tint, fh-cube--outline a dashed frame. No tone means neutral, never the accent. Both sit on the inline rail; each row runs extra small to extra large.
 
-Layer: part.
+Layer: segment. Slots: `mark` `value` `body` `items`.
 
 Classes: `fh-hcluster` `fh-cube` `fh-icon` `fh-cube--outline` `fh-cube--icon` `fh-cube--soft` `fh-cube-cards` `fh-cube-card` `fh-cube-card__text` `fh-stat__change` `fh-cube-card--stack` `fh-cubes` `fh-cube-cards--strip`
 
@@ -3850,25 +3850,25 @@ Cards led by a cube: the value is the headline, the text says what it measures. 
 #### CUB-2.1 · Row
 
 ```html
-<div class="fh-hcluster" style="flex-wrap: nowrap; align-items: flex-start"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-cube-cards" data-tone="lime" data-fh="CUB-2.1"><article class="fh-cube-card" data-fh="CUB"><b class="fh-cube" data-fh="CUB">14</b><div class="fh-cube-card__text"><b>Days</b><small>Kickoff to handoff</small></div></article></div></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-cube-cards" data-tone="lime" data-fh="CUB-2.1"><article class="fh-cube-card" data-fh="CUB"><b class="fh-cube" data-fh="CUB">14</b><div class="fh-cube-card__text"><b>Days</b><small>Kickoff to handoff</small></div></article></div></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-cube-cards" data-tone="lime" data-fh="CUB-2.1"><article class="fh-cube-card" data-fh="CUB"><b class="fh-cube" data-fh="CUB">14</b><div class="fh-cube-card__text"><b>Days</b><small>Kickoff to handoff</small></div></article></div></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-cube-cards" data-tone="lime" data-fh="CUB-2.1"><article class="fh-cube-card" data-fh="CUB"><b class="fh-cube" data-fh="CUB">14</b><div class="fh-cube-card__text"><b>Days</b><small>Kickoff to handoff</small></div></article></div></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-cube-cards" data-tone="lime" data-fh="CUB-2.1"><article class="fh-cube-card" data-fh="CUB"><b class="fh-cube" data-fh="CUB">14</b><div class="fh-cube-card__text"><b>Days</b><small>Kickoff to handoff</small></div></article></div></div></div>
+<div class="fh-hcluster" style="flex-wrap: nowrap; align-items: flex-start"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-cube-cards" data-tone="lime" data-fh="CUB-2.1"><article class="fh-cube-card"><b data-fh-slot="mark" class="fh-cube" data-fh="CUB">14</b><div class="fh-cube-card__text"><b>Days</b><small>Kickoff to handoff</small></div></article></div></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-cube-cards" data-tone="lime" data-fh="CUB-2.1"><article class="fh-cube-card"><b data-fh-slot="mark" class="fh-cube" data-fh="CUB">14</b><div class="fh-cube-card__text"><b>Days</b><small>Kickoff to handoff</small></div></article></div></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-cube-cards" data-tone="lime" data-fh="CUB-2.1"><article class="fh-cube-card"><b data-fh-slot="mark" class="fh-cube" data-fh="CUB">14</b><div class="fh-cube-card__text"><b>Days</b><small>Kickoff to handoff</small></div></article></div></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-cube-cards" data-tone="lime" data-fh="CUB-2.1"><article class="fh-cube-card"><b data-fh-slot="mark" class="fh-cube" data-fh="CUB">14</b><div class="fh-cube-card__text"><b>Days</b><small>Kickoff to handoff</small></div></article></div></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-cube-cards" data-tone="lime" data-fh="CUB-2.1"><article class="fh-cube-card"><b data-fh-slot="mark" class="fh-cube" data-fh="CUB">14</b><div class="fh-cube-card__text"><b>Days</b><small>Kickoff to handoff</small></div></article></div></div></div>
 ```
 
 #### CUB-2.2 · Trend
 
 ```html
-<div class="fh-hcluster" style="flex-wrap: nowrap; align-items: flex-start"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-cube-cards" data-tone="teal" data-fh="CUB-2.2"><article class="fh-cube-card" data-fh="CUB"><b class="fh-cube" data-fh="CUB">$184k</b><div class="fh-cube-card__text"><b>Pipeline</b><small>Open deals · sample</small></div><span class="fh-stat__change" data-trend="up" data-fh="STS">12%</span></article></div></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-cube-cards" data-tone="teal" data-fh="CUB-2.2"><article class="fh-cube-card" data-fh="CUB"><b class="fh-cube" data-fh="CUB">$184k</b><div class="fh-cube-card__text"><b>Pipeline</b><small>Open deals · sample</small></div><span class="fh-stat__change" data-trend="up" data-fh="STS">12%</span></article></div></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-cube-cards" data-tone="teal" data-fh="CUB-2.2"><article class="fh-cube-card" data-fh="CUB"><b class="fh-cube" data-fh="CUB">$184k</b><div class="fh-cube-card__text"><b>Pipeline</b><small>Open deals · sample</small></div><span class="fh-stat__change" data-trend="up" data-fh="STS">12%</span></article></div></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-cube-cards" data-tone="teal" data-fh="CUB-2.2"><article class="fh-cube-card" data-fh="CUB"><b class="fh-cube" data-fh="CUB">$184k</b><div class="fh-cube-card__text"><b>Pipeline</b><small>Open deals · sample</small></div><span class="fh-stat__change" data-trend="up" data-fh="STS">12%</span></article></div></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-cube-cards" data-tone="teal" data-fh="CUB-2.2"><article class="fh-cube-card" data-fh="CUB"><b class="fh-cube" data-fh="CUB">$184k</b><div class="fh-cube-card__text"><b>Pipeline</b><small>Open deals · sample</small></div><span class="fh-stat__change" data-trend="up" data-fh="STS">12%</span></article></div></div></div>
+<div class="fh-hcluster" style="flex-wrap: nowrap; align-items: flex-start"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-cube-cards" data-tone="teal" data-fh="CUB-2.2"><article class="fh-cube-card"><b data-fh-slot="mark" class="fh-cube" data-fh="CUB">$184k</b><div class="fh-cube-card__text"><b>Pipeline</b><small>Open deals · sample</small></div><span data-fh-slot="value" class="fh-stat__change" data-trend="up" data-fh="STS">12%</span></article></div></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-cube-cards" data-tone="teal" data-fh="CUB-2.2"><article class="fh-cube-card"><b data-fh-slot="mark" class="fh-cube" data-fh="CUB">$184k</b><div class="fh-cube-card__text"><b>Pipeline</b><small>Open deals · sample</small></div><span data-fh-slot="value" class="fh-stat__change" data-trend="up" data-fh="STS">12%</span></article></div></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-cube-cards" data-tone="teal" data-fh="CUB-2.2"><article class="fh-cube-card"><b data-fh-slot="mark" class="fh-cube" data-fh="CUB">$184k</b><div class="fh-cube-card__text"><b>Pipeline</b><small>Open deals · sample</small></div><span data-fh-slot="value" class="fh-stat__change" data-trend="up" data-fh="STS">12%</span></article></div></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-cube-cards" data-tone="teal" data-fh="CUB-2.2"><article class="fh-cube-card"><b data-fh-slot="mark" class="fh-cube" data-fh="CUB">$184k</b><div class="fh-cube-card__text"><b>Pipeline</b><small>Open deals · sample</small></div><span data-fh-slot="value" class="fh-stat__change" data-trend="up" data-fh="STS">12%</span></article></div></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-cube-cards" data-tone="teal" data-fh="CUB-2.2"><article class="fh-cube-card"><b data-fh-slot="mark" class="fh-cube" data-fh="CUB">$184k</b><div class="fh-cube-card__text"><b>Pipeline</b><small>Open deals · sample</small></div><span data-fh-slot="value" class="fh-stat__change" data-trend="up" data-fh="STS">12%</span></article></div></div></div>
 ```
 
 #### CUB-2.3 · Stacked
 
 ```html
-<div class="fh-hcluster" style="flex-wrap: nowrap; align-items: flex-start"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-cube-cards" data-tone="violet" data-fh="CUB-2.3"><article class="fh-cube-card fh-cube-card--stack" data-fh="CUB"><b class="fh-cube" data-fh="CUB">$1,695</b><div class="fh-cube-card__text"><b>AI agent</b><small>Per month, after setup</small></div><ul class="fh-cubes" data-fh="CUB-3"><li><b class="fh-cube" data-fh="CUB">24/7</b> coverage</li><li><b class="fh-cube" data-fh="CUB">3</b> channels</li></ul></article></div></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-cube-cards" data-tone="violet" data-fh="CUB-2.3"><article class="fh-cube-card fh-cube-card--stack" data-fh="CUB"><b class="fh-cube" data-fh="CUB">$1,695</b><div class="fh-cube-card__text"><b>AI agent</b><small>Per month, after setup</small></div><ul class="fh-cubes" data-fh="CUB-3"><li><b class="fh-cube" data-fh="CUB">24/7</b> coverage</li><li><b class="fh-cube" data-fh="CUB">3</b> channels</li></ul></article></div></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-cube-cards" data-tone="violet" data-fh="CUB-2.3"><article class="fh-cube-card fh-cube-card--stack" data-fh="CUB"><b class="fh-cube" data-fh="CUB">$1,695</b><div class="fh-cube-card__text"><b>AI agent</b><small>Per month, after setup</small></div><ul class="fh-cubes" data-fh="CUB-3"><li><b class="fh-cube" data-fh="CUB">24/7</b> coverage</li><li><b class="fh-cube" data-fh="CUB">3</b> channels</li></ul></article></div></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-cube-cards" data-tone="violet" data-fh="CUB-2.3"><article class="fh-cube-card fh-cube-card--stack" data-fh="CUB"><b class="fh-cube" data-fh="CUB">$1,695</b><div class="fh-cube-card__text"><b>AI agent</b><small>Per month, after setup</small></div><ul class="fh-cubes" data-fh="CUB-3"><li><b class="fh-cube" data-fh="CUB">24/7</b> coverage</li><li><b class="fh-cube" data-fh="CUB">3</b> channels</li></ul></article></div></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-cube-cards" data-tone="violet" data-fh="CUB-2.3"><article class="fh-cube-card fh-cube-card--stack" data-fh="CUB"><b class="fh-cube" data-fh="CUB">$1,695</b><div class="fh-cube-card__text"><b>AI agent</b><small>Per month, after setup</small></div><ul class="fh-cubes" data-fh="CUB-3"><li><b class="fh-cube" data-fh="CUB">24/7</b> coverage</li><li><b class="fh-cube" data-fh="CUB">3</b> channels</li></ul></article></div></div></div>
+<div class="fh-hcluster" style="flex-wrap: nowrap; align-items: flex-start"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-cube-cards" data-tone="violet" data-fh="CUB-2.3"><article class="fh-cube-card fh-cube-card--stack"><b data-fh-slot="mark" class="fh-cube" data-fh="CUB">$1,695</b><div class="fh-cube-card__text"><b>AI agent</b><small>Per month, after setup</small></div><ul data-fh-slot="body" class="fh-cubes" data-fh="CUB-3"><li><b data-fh-slot="items" class="fh-cube" data-fh="CUB">24/7</b> coverage</li><li><b data-fh-slot="items" class="fh-cube" data-fh="CUB">3</b> channels</li></ul></article></div></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-cube-cards" data-tone="violet" data-fh="CUB-2.3"><article class="fh-cube-card fh-cube-card--stack"><b data-fh-slot="mark" class="fh-cube" data-fh="CUB">$1,695</b><div class="fh-cube-card__text"><b>AI agent</b><small>Per month, after setup</small></div><ul data-fh-slot="body" class="fh-cubes" data-fh="CUB-3"><li><b data-fh-slot="items" class="fh-cube" data-fh="CUB">24/7</b> coverage</li><li><b data-fh-slot="items" class="fh-cube" data-fh="CUB">3</b> channels</li></ul></article></div></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-cube-cards" data-tone="violet" data-fh="CUB-2.3"><article class="fh-cube-card fh-cube-card--stack"><b data-fh-slot="mark" class="fh-cube" data-fh="CUB">$1,695</b><div class="fh-cube-card__text"><b>AI agent</b><small>Per month, after setup</small></div><ul data-fh-slot="body" class="fh-cubes" data-fh="CUB-3"><li><b data-fh-slot="items" class="fh-cube" data-fh="CUB">24/7</b> coverage</li><li><b data-fh-slot="items" class="fh-cube" data-fh="CUB">3</b> channels</li></ul></article></div></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-cube-cards" data-tone="violet" data-fh="CUB-2.3"><article class="fh-cube-card fh-cube-card--stack"><b data-fh-slot="mark" class="fh-cube" data-fh="CUB">$1,695</b><div class="fh-cube-card__text"><b>AI agent</b><small>Per month, after setup</small></div><ul data-fh-slot="body" class="fh-cubes" data-fh="CUB-3"><li><b data-fh-slot="items" class="fh-cube" data-fh="CUB">24/7</b> coverage</li><li><b data-fh-slot="items" class="fh-cube" data-fh="CUB">3</b> channels</li></ul></article></div></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-cube-cards" data-tone="violet" data-fh="CUB-2.3"><article class="fh-cube-card fh-cube-card--stack"><b data-fh-slot="mark" class="fh-cube" data-fh="CUB">$1,695</b><div class="fh-cube-card__text"><b>AI agent</b><small>Per month, after setup</small></div><ul data-fh-slot="body" class="fh-cubes" data-fh="CUB-3"><li><b data-fh-slot="items" class="fh-cube" data-fh="CUB">24/7</b> coverage</li><li><b data-fh-slot="items" class="fh-cube" data-fh="CUB">3</b> channels</li></ul></article></div></div></div>
 ```
 
 #### CUB-2.4 · Strip
 
 ```html
-<div class="fh-hcluster" style="flex-wrap: nowrap; align-items: flex-start"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><ul class="fh-cube-cards fh-cube-cards--strip" style="--fh-cube-card-min: 8rem" data-fh="CUB-2.4"><li class="fh-cube-card" data-tone="amber" data-fh="CUB"><b class="fh-cube fh-cube--outline" data-fh="CUB">3</b><div class="fh-cube-card__text"><b>Tasks today</b><small>2 overdue</small></div></li><li class="fh-cube-card" data-tone="sky" data-fh="CUB"><b class="fh-cube fh-cube--outline" data-fh="CUB">2</b><div class="fh-cube-card__text"><b>Meetings</b><small>Next at 2:30 PM</small></div></li></ul></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><ul class="fh-cube-cards fh-cube-cards--strip" style="--fh-cube-card-min: 8rem" data-fh="CUB-2.4"><li class="fh-cube-card" data-tone="amber" data-fh="CUB"><b class="fh-cube fh-cube--outline" data-fh="CUB">3</b><div class="fh-cube-card__text"><b>Tasks today</b><small>2 overdue</small></div></li><li class="fh-cube-card" data-tone="sky" data-fh="CUB"><b class="fh-cube fh-cube--outline" data-fh="CUB">2</b><div class="fh-cube-card__text"><b>Meetings</b><small>Next at 2:30 PM</small></div></li></ul></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><ul class="fh-cube-cards fh-cube-cards--strip" style="--fh-cube-card-min: 8rem" data-fh="CUB-2.4"><li class="fh-cube-card" data-tone="amber" data-fh="CUB"><b class="fh-cube fh-cube--outline" data-fh="CUB">3</b><div class="fh-cube-card__text"><b>Tasks today</b><small>2 overdue</small></div></li><li class="fh-cube-card" data-tone="sky" data-fh="CUB"><b class="fh-cube fh-cube--outline" data-fh="CUB">2</b><div class="fh-cube-card__text"><b>Meetings</b><small>Next at 2:30 PM</small></div></li></ul></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><ul class="fh-cube-cards fh-cube-cards--strip" style="--fh-cube-card-min: 8rem" data-fh="CUB-2.4"><li class="fh-cube-card" data-tone="amber" data-fh="CUB"><b class="fh-cube fh-cube--outline" data-fh="CUB">3</b><div class="fh-cube-card__text"><b>Tasks today</b><small>2 overdue</small></div></li><li class="fh-cube-card" data-tone="sky" data-fh="CUB"><b class="fh-cube fh-cube--outline" data-fh="CUB">2</b><div class="fh-cube-card__text"><b>Meetings</b><small>Next at 2:30 PM</small></div></li></ul></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><ul class="fh-cube-cards fh-cube-cards--strip" style="--fh-cube-card-min: 8rem" data-fh="CUB-2.4"><li class="fh-cube-card" data-tone="amber" data-fh="CUB"><b class="fh-cube fh-cube--outline" data-fh="CUB">3</b><div class="fh-cube-card__text"><b>Tasks today</b><small>2 overdue</small></div></li><li class="fh-cube-card" data-tone="sky" data-fh="CUB"><b class="fh-cube fh-cube--outline" data-fh="CUB">2</b><div class="fh-cube-card__text"><b>Meetings</b><small>Next at 2:30 PM</small></div></li></ul></div></div>
+<div class="fh-hcluster" style="flex-wrap: nowrap; align-items: flex-start"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><ul class="fh-cube-cards fh-cube-cards--strip" style="--fh-cube-card-min: 8rem" data-fh="CUB-2.4"><li class="fh-cube-card" data-tone="amber"><b data-fh-slot="mark" class="fh-cube fh-cube--outline" data-fh="CUB">3</b><div class="fh-cube-card__text"><b>Tasks today</b><small>2 overdue</small></div></li><li class="fh-cube-card" data-tone="sky"><b data-fh-slot="mark" class="fh-cube fh-cube--outline" data-fh="CUB">2</b><div class="fh-cube-card__text"><b>Meetings</b><small>Next at 2:30 PM</small></div></li></ul></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><ul class="fh-cube-cards fh-cube-cards--strip" style="--fh-cube-card-min: 8rem" data-fh="CUB-2.4"><li class="fh-cube-card" data-tone="amber"><b data-fh-slot="mark" class="fh-cube fh-cube--outline" data-fh="CUB">3</b><div class="fh-cube-card__text"><b>Tasks today</b><small>2 overdue</small></div></li><li class="fh-cube-card" data-tone="sky"><b data-fh-slot="mark" class="fh-cube fh-cube--outline" data-fh="CUB">2</b><div class="fh-cube-card__text"><b>Meetings</b><small>Next at 2:30 PM</small></div></li></ul></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><ul class="fh-cube-cards fh-cube-cards--strip" style="--fh-cube-card-min: 8rem" data-fh="CUB-2.4"><li class="fh-cube-card" data-tone="amber"><b data-fh-slot="mark" class="fh-cube fh-cube--outline" data-fh="CUB">3</b><div class="fh-cube-card__text"><b>Tasks today</b><small>2 overdue</small></div></li><li class="fh-cube-card" data-tone="sky"><b data-fh-slot="mark" class="fh-cube fh-cube--outline" data-fh="CUB">2</b><div class="fh-cube-card__text"><b>Meetings</b><small>Next at 2:30 PM</small></div></li></ul></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><ul class="fh-cube-cards fh-cube-cards--strip" style="--fh-cube-card-min: 8rem" data-fh="CUB-2.4"><li class="fh-cube-card" data-tone="amber"><b data-fh-slot="mark" class="fh-cube fh-cube--outline" data-fh="CUB">3</b><div class="fh-cube-card__text"><b>Tasks today</b><small>2 overdue</small></div></li><li class="fh-cube-card" data-tone="sky"><b data-fh-slot="mark" class="fh-cube fh-cube--outline" data-fh="CUB">2</b><div class="fh-cube-card__text"><b>Meetings</b><small>Next at 2:30 PM</small></div></li></ul></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><ul class="fh-cube-cards fh-cube-cards--strip" style="--fh-cube-card-min: 8rem" data-fh="CUB-2.4"><li class="fh-cube-card" data-tone="amber"><b data-fh-slot="mark" class="fh-cube fh-cube--outline" data-fh="CUB">3</b><div class="fh-cube-card__text"><b>Tasks today</b><small>2 overdue</small></div></li><li class="fh-cube-card" data-tone="sky"><b data-fh-slot="mark" class="fh-cube fh-cube--outline" data-fh="CUB">2</b><div class="fh-cube-card__text"><b>Meetings</b><small>Next at 2:30 PM</small></div></li></ul></div></div>
 ```
 
 ### CUB-3 · Facts list
@@ -3878,14 +3878,14 @@ A short row of facts, each a value Cube and the word for what it counts. Built f
 #### CUB-3.1 · Facts list
 
 ```html
-<div class="fh-hcluster" style="flex-wrap: nowrap; align-items: flex-start"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><ul class="fh-cubes" data-tone="teal" data-fh="CUB-3.1"><li><b class="fh-cube" data-fh="CUB-3.1">$1,250</b>fixed</li><li><b class="fh-cube" data-fh="CUB-3.1">14</b>days</li><li><b class="fh-cube" data-fh="CUB-3.1">4</b>deliverables</li></ul></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><ul class="fh-cubes" data-tone="teal" data-fh="CUB-3.1"><li><b class="fh-cube" data-fh="CUB-3.1">$1,250</b>fixed</li><li><b class="fh-cube" data-fh="CUB-3.1">14</b>days</li><li><b class="fh-cube" data-fh="CUB-3.1">4</b>deliverables</li></ul></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><ul class="fh-cubes" data-tone="teal" data-fh="CUB-3.1"><li><b class="fh-cube" data-fh="CUB-3.1">$1,250</b>fixed</li><li><b class="fh-cube" data-fh="CUB-3.1">14</b>days</li><li><b class="fh-cube" data-fh="CUB-3.1">4</b>deliverables</li></ul></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><ul class="fh-cubes" data-tone="teal" data-fh="CUB-3.1"><li><b class="fh-cube" data-fh="CUB-3.1">$1,250</b>fixed</li><li><b class="fh-cube" data-fh="CUB-3.1">14</b>days</li><li><b class="fh-cube" data-fh="CUB-3.1">4</b>deliverables</li></ul></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><ul class="fh-cubes" data-tone="teal" data-fh="CUB-3.1"><li><b class="fh-cube" data-fh="CUB-3.1">$1,250</b>fixed</li><li><b class="fh-cube" data-fh="CUB-3.1">14</b>days</li><li><b class="fh-cube" data-fh="CUB-3.1">4</b>deliverables</li></ul></div></div>
+<div class="fh-hcluster" style="flex-wrap: nowrap; align-items: flex-start"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><ul class="fh-cubes" data-tone="teal" data-fh="CUB-3.1"><li><b data-fh-slot="items" class="fh-cube" data-fh="CUB">$1,250</b>fixed</li><li><b data-fh-slot="items" class="fh-cube" data-fh="CUB">14</b>days</li><li><b data-fh-slot="items" class="fh-cube" data-fh="CUB">4</b>deliverables</li></ul></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><ul class="fh-cubes" data-tone="teal" data-fh="CUB-3.1"><li><b data-fh-slot="items" class="fh-cube" data-fh="CUB">$1,250</b>fixed</li><li><b data-fh-slot="items" class="fh-cube" data-fh="CUB">14</b>days</li><li><b data-fh-slot="items" class="fh-cube" data-fh="CUB">4</b>deliverables</li></ul></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><ul class="fh-cubes" data-tone="teal" data-fh="CUB-3.1"><li><b data-fh-slot="items" class="fh-cube" data-fh="CUB">$1,250</b>fixed</li><li><b data-fh-slot="items" class="fh-cube" data-fh="CUB">14</b>days</li><li><b data-fh-slot="items" class="fh-cube" data-fh="CUB">4</b>deliverables</li></ul></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><ul class="fh-cubes" data-tone="teal" data-fh="CUB-3.1"><li><b data-fh-slot="items" class="fh-cube" data-fh="CUB">$1,250</b>fixed</li><li><b data-fh-slot="items" class="fh-cube" data-fh="CUB">14</b>days</li><li><b data-fh-slot="items" class="fh-cube" data-fh="CUB">4</b>deliverables</li></ul></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><ul class="fh-cubes" data-tone="teal" data-fh="CUB-3.1"><li><b data-fh-slot="items" class="fh-cube" data-fh="CUB">$1,250</b>fixed</li><li><b data-fh-slot="items" class="fh-cube" data-fh="CUB">14</b>days</li><li><b data-fh-slot="items" class="fh-cube" data-fh="CUB">4</b>deliverables</li></ul></div></div>
 ```
 
 ## AVT · Avatars
 
 Five sizes, XS to XL, on the avatar rail: shapes, presence, lines, generated faces, groups and kinds (shape by what the avatar stands for).
 
-Layer: part.
+Layer: segment.
 
 Classes: `fh-avatar` `fh-avatar--circle` `fh-avatar--oval` `fh-avatar--squircle` `fh-avatar--square` `fh-avatar--solid` `fh-avatar--plain` `fh-avatar--generated` `fh-avatars` `fh-avatars__more` `fh-avatars--spread` `fh-avatars--grid` `fh-avatars--row` `fh-person` `fh-person__text` `fh-avatar--add` `fh-icon`
 
@@ -4295,7 +4295,7 @@ Layer: composite. Slots: `meta` `title` `body` `value` `link` `media` `chips`.
 
 Classes: `fh-grid` `fh-grid--ruled` `fh-grid--etched` `fh-card` `fh-card__meta` `fh-card__title` `fh-card__body` `fh-card__footer` `fh-card__price` `fh-action`
 
-Markup: see [components.md](components.md) or copy from https://firehorse.design/undefined/.
+Markup: see [components.md](components.md) or copy from https://firehorse.design/composites/.
 
 ## TIL · Tiles
 
@@ -4365,7 +4365,7 @@ Classes: `fh-tiles` `fh-tiles--lg` `fh-tile` `fh-tile__cube` `fh-icon` `fh-tile_
 
 The mark on a timeline, one per entry, joined by a rail: a dot (a status with data-tone), a ring for what is still to come, a live pulse for what is happening now, or an icon. A square lane on the inline rail with a halo of the canvas, so a rail behind it stops short. Neutral. Each row runs extra small to extra large.
 
-Layer: part.
+Layer: segment.
 
 Classes: `fh-hcluster` `fh-node` `fh-node--ring` `fh-node--live` `fh-node--icon` `fh-icon` `fh-node--solid`
 
@@ -4413,7 +4413,7 @@ Classes: `fh-hcluster` `fh-node` `fh-node--ring` `fh-node--live` `fh-node--icon`
 
 The line that joins two nodes: Etched (the default hairline dash), Solid, Dashed (heavier), Done (solid in the ink, or the tone) and Remaining (dotted and faint). It fills its track and stops short of each node by the gap rail, so the space steps with the size; the line stays a hairline. fh-rail--across turns it horizontal. Neutral. Each row runs extra small to extra large.
 
-Layer: part.
+Layer: segment.
 
 Classes: `fh-hcluster` `fh-vcluster` `fh-node` `fh-rail` `fh-rail--solid` `fh-rail--dashed` `fh-rail--done` `fh-rail--remaining`
 
@@ -4455,7 +4455,7 @@ Classes: `fh-hcluster` `fh-vcluster` `fh-node` `fh-rail` `fh-rail--solid` `fh-ra
 
 A time or a date in mono with tabular figures, in the subtle ink: absolute, relative or a range; caps for a date that heads a timeline entry; toned for now, due or late. It takes the caps rail's text, like a badge. Neutral. Each row runs extra small to extra large.
 
-Layer: part.
+Layer: segment.
 
 Classes: `fh-hcluster` `fh-stamp` `fh-stamp__sep` `fh-stamp--caps`
 
@@ -4501,7 +4501,7 @@ Layer: composite.
 
 Classes: `fh-stats`
 
-Markup: see [components.md](components.md) or copy from https://firehorse.design/undefined/.
+Markup: see [components.md](components.md) or copy from https://firehorse.design/composites/.
 
 ## CKL · Checklist
 
@@ -4509,13 +4509,13 @@ Layer: composite.
 
 Classes: `fh-checklist`
 
-Markup: see [components.md](components.md) or copy from https://firehorse.design/undefined/.
+Markup: see [components.md](components.md) or copy from https://firehorse.design/composites/.
 
 ## STP · Steps
 
 Numbered because order matters. Form steps live on Forms.
 
-Layer: part.
+Layer: segment. Slots: `items` `mark` `body`.
 
 Classes: `fh-steps` `fh-steps__mark` `fh-form-step` `fh-form-step__head` `fh-form-step__text` `fh-cubes` `fh-form-step__cube` `fh-cube` `fh-cube--outline` `fh-form-step__title` `fh-muted` `fh-form-step__body` `fh-form` `fh-field` `fh-input`
 
@@ -4538,17 +4538,17 @@ Numbered form sections with outline-cube heads (CUB-1.4). Wide slots put the hea
 #### STP-2.1 · Form step
 
 ```html
-<section class="fh-form-step" data-fh="STP-2.1">
+<section data-fh-slot="items" class="fh-form-step" data-fh="STP-2.1">
   <header class="fh-form-step__head">
     <div class="fh-form-step__text">
-      <ul class="fh-cubes fh-form-step__cube" data-tone="sky" data-fh="CUB-3"><li><b class="fh-cube fh-cube--outline" data-fh="CUB">01</b></li></ul>
+      <ul data-fh-slot="mark" class="fh-cubes fh-form-step__cube" data-tone="sky" data-fh="CUB-3"><li><b data-fh-slot="items" class="fh-cube fh-cube--outline" data-fh="CUB">01</b></li></ul>
       <h3 class="fh-form-step__title">About you</h3>
       <p class="fh-muted" style="margin:0">Who we are talking to.</p>
     </div>
   </header>
-  <div class="fh-form-step__body fh-form" data-fh="SFM">
-    <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="fields"><label for="fs-name">Name</label><input class="fh-input" id="fs-name" value="Ada Lovelace" data-fh="FLD"></div>
-    <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="fields"><label for="fs-email">Email</label><input class="fh-input" id="fs-email" type="email" value="ada@analytical.engine" data-fh="FLD"></div>
+  <div data-fh-slot="body" class="fh-form-step__body fh-form" data-fh="SFM">
+    <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="fields"><label for="fs-name">Name</label><input data-fh-slot="input" class="fh-input" id="fs-name" value="Ada Lovelace" data-fh="FLD"></div>
+    <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="fields"><label for="fs-email">Email</label><input data-fh-slot="input" class="fh-input" id="fs-email" type="email" value="ada@analytical.engine" data-fh="FLD"></div>
   </div>
 </section>
 ```
@@ -4561,7 +4561,7 @@ Layer: composite. Slots: `body` `count`.
 
 Classes: `fh-carousel` `fh-carousel__track` `fh-carousel__slide` `fh-label` `fh-stats` `fh-carousel__count`
 
-Markup: see [components.md](components.md) or copy from https://firehorse.design/undefined/.
+Markup: see [components.md](components.md) or copy from https://firehorse.design/composites/.
 
 ## LST · List & timeline
 
@@ -4627,7 +4627,7 @@ One record on one line, the iOS table cell: a select box, a lead (an Avatar, a C
 
 Long text (an agent's reply, an update, a note) folds to --fh-fold-lines lines (6 by default), the last line fading into whatever surface it sits on, with a ghost Show all / Show less button. fold.js (@rascode/firehorse/fold) sets the clamp and shows the button only when the text is taller than it, measured on load and when the width changes. Without the script it is plain full text.
 
-Layer: part (transparent).
+Layer: segment (transparent).
 
 Classes: `fh-fold` `fh-fold__body` `fh-body` `fh-button` `fh-button--ghost` `fh-fold__toggle`
 
@@ -4700,11 +4700,11 @@ Classes: `fh-image-stack` `fh-image-stack__list` `fh-image-stack__item` `fh-imag
 
 A code block with its copy button, a divider with a word in it, and keyboard keys (the key Badge). The description list that sat here moved to the Record table (TBL-3.5, Stacked).
 
-Layer: part.
+Layer: segment.
 
 Classes: `fh-vcluster` `fh-vcluster--lg` `fh-divider` `fh-code` `fh-button` `fh-button--ghost` `fh-body-sm` `fh-muted` `fh-badge` `fh-badge--key`
 
-Markup: see [components.md](components.md) or copy from https://firehorse.design/undefined/.
+Markup: see [components.md](components.md) or copy from https://firehorse.design/segments/.
 
 ## TIR · Pricing tiers
 
@@ -4714,7 +4714,7 @@ Layer: composite. Slots: `media` `name` `sub` `body` `items` `note`.
 
 Classes: `fh-tiers` `fh-tier` `fh-tier__head` `fh-tier__cube` `fh-icon` `fh-tier__name` `fh-tier__pitch` `fh-tier__price` `fh-tier__note` `fh-checklist` `fh-tier__foot`
 
-Markup: see [components.md](components.md) or copy from https://firehorse.design/undefined/.
+Markup: see [components.md](components.md) or copy from https://firehorse.design/composites/.
 
 ## FEA · Features
 
@@ -4722,7 +4722,7 @@ Layer: composite. Slots: `icon`.
 
 Classes: `fh-grid` `fh-feature` `fh-feature__icon`
 
-Markup: see [components.md](components.md) or copy from https://firehorse.design/undefined/.
+Markup: see [components.md](components.md) or copy from https://firehorse.design/composites/.
 
 ## TST · Testimonial
 
@@ -4730,7 +4730,7 @@ Layer: composite.
 
 Classes: `fh-testimonial` `fh-person` `fh-avatar` `fh-avatar--circle` `fh-person__text`
 
-Markup: see [components.md](components.md) or copy from https://firehorse.design/undefined/.
+Markup: see [components.md](components.md) or copy from https://firehorse.design/composites/.
 
 ## TAB · Tabs
 
@@ -4740,7 +4740,7 @@ Layer: composite.
 
 Classes: `fh-vcluster` `fh-vcluster--lg` `fh-tabs` `fh-tabs--mono`
 
-Markup: see [components.md](components.md) or copy from https://firehorse.design/undefined/.
+Markup: see [components.md](components.md) or copy from https://firehorse.design/composites/.
 
 ## NAV · Navigation
 
@@ -4983,7 +4983,7 @@ Classes: `fh-drawer` `fh-drawer__group` `fh-label`
 
 Every menu is rows on the size scale's control rail, one anatomy left to right: an icon, the name, a quiet note (fh-menu__note), a shortcut, then a check or a submenu's chevron. The context menu (--context, opened at the pointer by right-click, a long press or Shift+F10) is the basic menu; data-fh-size on any menu sets its rows. The Display menu and the Tile menu run their choices as rows too, one per line. --rich is the site header's short menus and every table's column display menu: a tinted tile per row, walking the root's colours (--fh-walk-0 … 8). On the etched frost: quiet mono labels, sans items in rows that run the menu's width, shortcuts, checkable items, soft rules between groups and a danger zone. --inset sets the rows in from the frame, each rounded. Positioned with CSS anchor positioning. --context is the same menu opened at the pointer (right-click, long press, Shift+F10) on whatever names it with data-fh-context, with submenus. --tiles is a wide menu of tiles: a mono caps head with a status pill, labelled tile grids run edge to edge, an etched pill action and an ask row that opens into a short form.
 
-Layer: composite. Slots: `title` `label` `chips` `body` `fields` `actions` `items`.
+Layer: component. Slots: `title` `label` `chips` `body` `fields` `actions` `items`.
 
 Classes: `fh-menu` `fh-menu__label` `fh-icon` `fh-menu__danger` `fh-menu--inset` `fh-menu--tiles` `fh-menu__head` `fh-menu__title` `fh-menu__status` `fh-tiles` `fh-tiles--launch` `fh-tile` `fh-tile__cube` `fh-tile__title` `fh-tile__note` `fh-tile__go` `fh-tile--command` `fh-menu__foot` `fh-menu__pill` `fh-menu__ask` `fh-menu__ask-q` `fh-menu__ask-go` `fh-field` `fh-input` `fh-field--optional` `fh-button` `fh-hcluster` `fh-card` `fh-label` `fh-muted` `fh-menu--context` `fh-menu__note` `fh-menu__sub` `fh-menu--rich` `fh-menu__item` `fh-menu__tile` `fh-roll` `fh-menu--display` `fh-menu__hint` `fh-menu__grid` `fh-option` `fh-option__preview` `fh-value` `fh-value--dot` `fh-badge` `fh-badge--dot` `fh-option__name` `fh-option__note` `fh-value--chip` `fh-chip` `fh-chip--tone` `fh-chip--sm` `fh-action-rail` `fh-action-rail--fill` `fh-button--ghost`
 
@@ -5036,8 +5036,8 @@ Classes: `fh-menu` `fh-menu__label` `fh-icon` `fh-menu__danger` `fh-menu--inset`
   <details class="fh-menu__ask">
     <summary><span class="fh-menu__ask-q"><b>Don't see your agent?</b><small>Tell us and we'll add it</small></span><span class="fh-menu__ask-go">Request it<i class="fh-icon fh-icon--chevron-down" aria-hidden="true"></i></span></summary>
     <form novalidate>
-      <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="fields"><label for="drp-ask-agent">Agent</label><input class="fh-input" id="drp-ask-agent" name="agent" required placeholder="Its name" autocomplete="off" data-fh="FLD"></div>
-      <div class="fh-field fh-field--optional" data-fh="FLD-4.1" data-fh-slot="fields"><label for="drp-ask-email">Your email</label><input class="fh-input" id="drp-ask-email" name="email" type="email" placeholder="you@company.com" data-fh="FLD"></div>
+      <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="fields"><label for="drp-ask-agent">Agent</label><input data-fh-slot="input" class="fh-input" id="drp-ask-agent" name="agent" required placeholder="Its name" autocomplete="off" data-fh="FLD"></div>
+      <div class="fh-field fh-field--optional" data-fh="FLD-4.1" data-fh-slot="fields"><label for="drp-ask-email">Your email</label><input data-fh-slot="input" class="fh-input" id="drp-ask-email" name="email" type="email" placeholder="you@company.com" data-fh="FLD"></div>
       <button class="fh-button" type="submit" data-fh="BTN" data-fh-slot="actions">Send request</button>
     </form>
   </details>
@@ -5120,7 +5120,7 @@ Layer: composite.
 
 Classes: `fh-accordion`
 
-Markup: see [components.md](components.md) or copy from https://firehorse.design/undefined/.
+Markup: see [components.md](components.md) or copy from https://firehorse.design/composites/.
 
 ## DLG · Dialog, menu, toast
 
@@ -5130,13 +5130,13 @@ Layer: composite. Slots: `body` `actions`.
 
 Classes: `fh-hcluster` `fh-button` `fh-button--etched` `fh-button--ghost` `fh-vcluster` `fh-toast` `fh-toast__body` `fh-close` `fh-link` `fh-toast__action` `fh-toast__description` `fh-menu` `fh-dialog` `fh-dialog__header` `fh-vcluster--xs` `fh-label` `fh-h5` `fh-dialog__body` `fh-body` `fh-dialog__footer` `fh-dialog--sheet` `fh-check` `fh-switch` `fh-dl`
 
-Markup: see [components.md](components.md) or copy from https://firehorse.design/undefined/.
+Markup: see [components.md](components.md) or copy from https://firehorse.design/composites/.
 
 ## IND · Indicator
 
 What shows that something is loading, filling or full: the spinner, the skeleton, the progress bar, the meter and the ring. With no tone an indicator is neutral, never the accent; data-tone colours it, and the meter colours itself by its value. On the icon rail (the ring on the avatar rail). Each row runs extra small to extra large.
 
-Layer: part.
+Layer: segment.
 
 Classes: `fh-hcluster` `fh-spinner` `fh-skeleton` `fh-skeleton--block` `fh-skeleton--circle` `fh-progress` `fh-meter` `fh-ring`
 
@@ -5232,11 +5232,11 @@ Classes: `fh-hcluster` `fh-spinner` `fh-skeleton` `fh-skeleton--block` `fh-skele
 
 Alerts, progress, meters, rings, spinners, skeletons, empty states and tooltips.
 
-Layer: part.
+Layer: segment.
 
 Classes: `fh-grid` `fh-vcluster` `fh-alert` `fh-alert__title` `fh-alert__actions` `fh-button` `fh-close` `fh-vcluster--lg` `fh-field` `fh-field__label` `fh-field__value` `fh-progress` `fh-meter` `fh-hcluster` `fh-ring` `fh-spinner` `fh-button--icon` `fh-button--etched` `fh-skeleton` `fh-skeleton--circle` `fh-skeleton--block`
 
-Markup: see [components.md](components.md) or copy from https://firehorse.design/undefined/.
+Markup: see [components.md](components.md) or copy from https://firehorse.design/segments/.
 
 ## EMP · Empty state & banner
 

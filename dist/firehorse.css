@@ -10091,7 +10091,7 @@
   }
 
   .fh-tbl__bar-block {
-    background: var(--fh-tone, var(--fh-color-accent));
+    background: var(--fh-tone-fill, var(--fh-tone, var(--fh-color-accent)));
     inline-size: 3.5rem;
     color: var(--fh-color-on-tone);
     font-size: var(--fh-type-body);
@@ -10176,7 +10176,7 @@
   }
 
   .fh-tbl__bar.is-done {
-    background: var(--fh-tone, var(--fh-color-accent));
+    background: var(--fh-tone-fill, var(--fh-tone, var(--fh-color-accent)));
     color: var(--fh-color-on-tone);
   }
 

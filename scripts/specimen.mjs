@@ -218,7 +218,7 @@ const crumbsOf = (list, path) => {
 // site/specimen.js shows the picked variant's plates the same way it shows its stage. Part and field families only
 // (Rascode 2026-11-19: "used by every part page"); the copy of the part on the base plate has its ids and names
 // suffixed, so it never collides with the stage. exploded-view.js joins those pages' scripts (withSpecimens).
-export const EXPLODED_LAYERS = new Set(["part", "field"]);
+export const EXPLODED_LAYERS = new Set(["segment", "field"]);
 const VOID = new Set(["area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"]);
 /** A size row (the part five times, XS to XL, each in a data-fh-size wrapper of any tag, inside a layout row) gives
  *  its M copy; any other markup is itself. */

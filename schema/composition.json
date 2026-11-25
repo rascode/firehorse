@@ -1,13 +1,14 @@
 {
   "$schema": "./composition.schema.json",
   "name": "Firehorse composition",
-  "note": "What every Firehorse family is made of (#210, C0 sections 1, 2 and 8). layer: token < part < field < composite < section < template; a child's layer never outranks its parent's and a field never holds a field. transparent: layout primitives and the text fold; their children count as children of the nearest non-transparent ancestor. slots: the named places a family's children fill, keyed by slotKeys (data-fh-slot on the filler). layers: a group or variant ranked apart from its family (a split part, MET-4 in the metric tiles). pieces: root classes that are a family's own markup inside its component (fh-tier in fh-tiers), with no ID of their own, so no data-fh and no composition. gen-index.mjs reads this file, emits layer, transparent, slots and compositions per family into both index files, and fails the build on rules M1 to M10 (M8 to M10 are Helm's composition guards: accepts, one slots, no self edge or cycle).",
+  "note": "What every Firehorse family is made of (#210, C0 sections 1, 2 and 8). layer: setting < segment < field < composite < component < structure < template (option set firehorse.layer); a child's layer never outranks its parent's and a field never holds a field. transparent: layout primitives and the text fold; their children count as children of the nearest non-transparent ancestor. slots: the named places a family's children fill, keyed by slotKeys (data-fh-slot on the filler). layers: a group or variant ranked apart from its family (a split segment, MET-4 in the metric tiles; a group one level above its family, CUB-2 in the cubes). pieces: root classes that are a family's own markup inside its component (fh-tier in fh-tiers), with no ID of their own, so no data-fh and no composition. gen-index.mjs reads this file, emits layer, transparent, slots and compositions per family into both index files, and fails the build on rules M1 to M10 (M8 to M10 are Helm's composition guards: accepts, one slots, no self edge or cycle).",
   "layers": [
-    "token",
-    "part",
+    "setting",
+    "segment",
     "field",
     "composite",
-    "section",
+    "component",
+    "structure",
     "template"
   ],
   "contexts": [
@@ -317,7 +318,7 @@
       ]
     },
     "ACT": {
-      "layer": "part",
+      "layer": "segment",
       "transparent": false
     },
     "ADK": {
@@ -494,7 +495,7 @@
       ]
     },
     "AVT": {
-      "layer": "part",
+      "layer": "segment",
       "transparent": false
     },
     "BAL": {
@@ -537,7 +538,7 @@
       ]
     },
     "BDG": {
-      "layer": "part",
+      "layer": "segment",
       "transparent": false
     },
     "BIZ": {
@@ -626,7 +627,7 @@
       ]
     },
     "BTN": {
-      "layer": "part",
+      "layer": "segment",
       "transparent": false
     },
     "CAL": {
@@ -831,14 +832,14 @@
       "transparent": false
     },
     "CHO": {
-      "layer": "part",
+      "layer": "segment",
       "transparent": false,
       "pieces": [
         "fh-choice"
       ]
     },
     "CHP": {
-      "layer": "part",
+      "layer": "segment",
       "transparent": false
     },
     "CHT": {
@@ -917,7 +918,7 @@
       ]
     },
     "CIN": {
-      "layer": "section",
+      "layer": "structure",
       "transparent": false,
       "slots": [
         {
@@ -943,7 +944,7 @@
       "transparent": false
     },
     "CLS": {
-      "layer": "part",
+      "layer": "segment",
       "transparent": true
     },
     "CNF": {
@@ -955,7 +956,7 @@
       "transparent": false
     },
     "COL": {
-      "layer": "part",
+      "layer": "segment",
       "transparent": true
     },
     "CPS": {
@@ -1147,8 +1148,53 @@
       ]
     },
     "CUB": {
-      "layer": "part",
-      "transparent": false
+      "layer": "segment",
+      "transparent": false,
+      "slots": [
+        {
+          "key": "mark",
+          "order": 1,
+          "cardinality": "many",
+          "required": false,
+          "accepts": [
+            "CUB"
+          ]
+        },
+        {
+          "key": "value",
+          "order": 2,
+          "cardinality": "many",
+          "required": false,
+          "accepts": [
+            "STS"
+          ]
+        },
+        {
+          "key": "body",
+          "order": 3,
+          "cardinality": "one",
+          "required": false,
+          "accepts": [
+            "CUB"
+          ]
+        },
+        {
+          "key": "items",
+          "order": 4,
+          "cardinality": "many",
+          "required": false,
+          "accepts": [
+            "CUB"
+          ]
+        }
+      ],
+      "layers": {
+        "CUB-2": "composite",
+        "CUB-3": "composite"
+      },
+      "pieces": [
+        "fh-cube-card"
+      ]
     },
     "CVR": {
       "layer": "composite",
@@ -1279,11 +1325,11 @@
       ]
     },
     "DEN": {
-      "layer": "token",
+      "layer": "setting",
       "transparent": false
     },
     "DET": {
-      "layer": "part",
+      "layer": "segment",
       "transparent": false
     },
     "DLG": {
@@ -1316,7 +1362,7 @@
       ]
     },
     "DRP": {
-      "layer": "composite",
+      "layer": "component",
       "transparent": false,
       "slots": [
         {
@@ -1510,11 +1556,11 @@
       ]
     },
     "DTH": {
-      "layer": "token",
+      "layer": "setting",
       "transparent": false
     },
     "ELV": {
-      "layer": "token",
+      "layer": "setting",
       "transparent": false
     },
     "EMP": {
@@ -1574,7 +1620,7 @@
       ]
     },
     "ENT": {
-      "layer": "part",
+      "layer": "segment",
       "transparent": false
     },
     "ENV": {
@@ -1600,7 +1646,7 @@
       "transparent": false
     },
     "EYE": {
-      "layer": "part",
+      "layer": "segment",
       "transparent": false
     },
     "FAB": {
@@ -1635,7 +1681,7 @@
       ]
     },
     "FBK": {
-      "layer": "part",
+      "layer": "segment",
       "transparent": false
     },
     "FEA": {
@@ -1651,7 +1697,7 @@
       ]
     },
     "FLD": {
-      "layer": "part",
+      "layer": "segment",
       "transparent": false,
       "slots": [
         {
@@ -1692,13 +1738,43 @@
           "cardinality": "one",
           "required": false,
           "accepts": [
-            "FLD"
+            "FLD",
+            "IND"
+          ]
+        },
+        {
+          "key": "actions",
+          "order": 6,
+          "cardinality": "many",
+          "required": false,
+          "accepts": [
+            "BTN",
+            "SEG"
+          ]
+        },
+        {
+          "key": "end",
+          "order": 7,
+          "cardinality": "many",
+          "required": false,
+          "accepts": [
+            "IND"
           ]
         }
-      ]
+      ],
+      "layers": {
+        "FLD-1": "composite",
+        "FLD-2": "composite",
+        "FLD-3": "composite",
+        "FLD-4": "composite",
+        "FLD-5": "composite",
+        "FLD-6": "composite",
+        "FLD-7": "composite",
+        "FLD-8": "composite"
+      }
     },
     "FND": {
-      "layer": "section",
+      "layer": "structure",
       "transparent": false,
       "slots": [
         {
@@ -1726,23 +1802,23 @@
       ]
     },
     "FOL": {
-      "layer": "part",
+      "layer": "segment",
       "transparent": true
     },
     "GAU": {
-      "layer": "part",
+      "layer": "segment",
       "transparent": false
     },
     "GDS": {
-      "layer": "part",
+      "layer": "segment",
       "transparent": true
     },
     "GRD": {
-      "layer": "part",
+      "layer": "segment",
       "transparent": true
     },
     "HDL": {
-      "layer": "part",
+      "layer": "segment",
       "transparent": false
     },
     "ACR": {
@@ -2120,12 +2196,63 @@
       ]
     },
     "HLP": {
-      "layer": "token",
+      "layer": "setting",
       "transparent": false
     },
     "IMF": {
-      "layer": "part",
-      "transparent": false
+      "layer": "segment",
+      "transparent": false,
+      "layers": {
+        "IMF-1": "composite"
+      },
+      "slots": [
+        {
+          "key": "media",
+          "order": 1,
+          "cardinality": "one",
+          "required": false,
+          "accepts": [
+            "AVT"
+          ]
+        },
+        {
+          "key": "actions",
+          "order": 2,
+          "cardinality": "many",
+          "required": false,
+          "accepts": [
+            "BTN",
+            "SEG"
+          ]
+        },
+        {
+          "key": "chips",
+          "order": 3,
+          "cardinality": "many",
+          "required": false,
+          "accepts": [
+            "CHP"
+          ]
+        },
+        {
+          "key": "body",
+          "order": 4,
+          "cardinality": "one",
+          "required": false,
+          "accepts": [
+            "UPD"
+          ]
+        },
+        {
+          "key": "fields",
+          "order": 5,
+          "cardinality": "many",
+          "required": false,
+          "accepts": [
+            "FLD"
+          ]
+        }
+      ]
     },
     "IMS": {
       "layer": "composite",
@@ -2184,7 +2311,7 @@
       ]
     },
     "IND": {
-      "layer": "part",
+      "layer": "segment",
       "transparent": false
     },
     "INV": {
@@ -2307,7 +2434,7 @@
       ]
     },
     "KEY": {
-      "layer": "part",
+      "layer": "segment",
       "transparent": false
     },
     "KVL": {
@@ -2381,7 +2508,7 @@
       "transparent": false
     },
     "LQG": {
-      "layer": "token",
+      "layer": "setting",
       "transparent": false
     },
     "LST": {
@@ -2555,7 +2682,7 @@
       ]
     },
     "MED": {
-      "layer": "part",
+      "layer": "segment",
       "transparent": false
     },
     "MEG": {
@@ -2719,7 +2846,7 @@
         }
       ],
       "layers": {
-        "MET-4": "part"
+        "MET-4": "segment"
       }
     },
     "MIX": {
@@ -2793,11 +2920,11 @@
       ]
     },
     "MOT": {
-      "layer": "token",
+      "layer": "setting",
       "transparent": false
     },
     "MRK": {
-      "layer": "part",
+      "layer": "segment",
       "transparent": false
     },
     "MST": {
@@ -2965,7 +3092,7 @@
       ]
     },
     "MTL": {
-      "layer": "token",
+      "layer": "setting",
       "transparent": false
     },
     "NAV": {
@@ -3034,14 +3161,17 @@
       ],
       "pieces": [
         "fh-nav"
-      ]
+      ],
+      "layers": {
+        "NAV-1": "component"
+      }
     },
     "NEU": {
-      "layer": "token",
+      "layer": "setting",
       "transparent": false
     },
     "NOD": {
-      "layer": "part",
+      "layer": "segment",
       "transparent": false
     },
     "PAY": {
@@ -3324,11 +3454,11 @@
       ]
     },
     "RAD": {
-      "layer": "token",
+      "layer": "setting",
       "transparent": false
     },
     "RAL": {
-      "layer": "part",
+      "layer": "segment",
       "transparent": false
     },
     "RDT": {
@@ -3456,7 +3586,7 @@
         }
       ],
       "layers": {
-        "REF-1": "part"
+        "REF-1": "segment"
       }
     },
     "REL": {
@@ -3468,7 +3598,7 @@
       "transparent": false
     },
     "SAC": {
-      "layer": "section",
+      "layer": "structure",
       "transparent": false,
       "slots": [
         {
@@ -3576,7 +3706,7 @@
       ]
     },
     "SBD": {
-      "layer": "section",
+      "layer": "structure",
       "transparent": false,
       "slots": [
         {
@@ -3651,7 +3781,7 @@
       ]
     },
     "SBR": {
-      "layer": "section",
+      "layer": "structure",
       "transparent": false
     },
     "SCD": {
@@ -3696,7 +3826,7 @@
       ]
     },
     "SCH": {
-      "layer": "section",
+      "layer": "structure",
       "transparent": false,
       "slots": [
         {
@@ -3769,7 +3899,7 @@
       ]
     },
     "SCO": {
-      "layer": "section",
+      "layer": "structure",
       "transparent": false,
       "slots": [
         {
@@ -3832,11 +3962,11 @@
       ]
     },
     "SCR": {
-      "layer": "part",
+      "layer": "segment",
       "transparent": false
     },
     "SCT": {
-      "layer": "section",
+      "layer": "structure",
       "transparent": false,
       "slots": [
         {
@@ -3934,7 +4064,7 @@
       ]
     },
     "SCV": {
-      "layer": "section",
+      "layer": "structure",
       "transparent": false,
       "slots": [
         {
@@ -4135,7 +4265,7 @@
       "transparent": false
     },
     "SDF": {
-      "layer": "section",
+      "layer": "structure",
       "transparent": false,
       "slots": [
         {
@@ -4198,7 +4328,7 @@
       ]
     },
     "SDO": {
-      "layer": "section",
+      "layer": "structure",
       "transparent": false,
       "slots": [
         {
@@ -4363,11 +4493,11 @@
       ]
     },
     "SEG": {
-      "layer": "part",
+      "layer": "segment",
       "transparent": false
     },
     "SFL": {
-      "layer": "section",
+      "layer": "structure",
       "transparent": false,
       "slots": [
         {
@@ -4442,11 +4572,11 @@
         }
       ],
       "layers": {
-        "SFL-2": "part"
+        "SFL-2": "segment"
       }
     },
     "SFM": {
-      "layer": "section",
+      "layer": "structure",
       "transparent": false,
       "slots": [
         {
@@ -4532,7 +4662,7 @@
       ]
     },
     "SGA": {
-      "layer": "section",
+      "layer": "structure",
       "transparent": false,
       "slots": [
         {
@@ -4741,7 +4871,7 @@
       ]
     },
     "SLG": {
-      "layer": "section",
+      "layer": "structure",
       "transparent": false,
       "slots": [
         {
@@ -4803,7 +4933,7 @@
       ]
     },
     "SLK": {
-      "layer": "section",
+      "layer": "structure",
       "transparent": false,
       "slots": [
         {
@@ -4887,7 +5017,7 @@
       }
     },
     "SMT": {
-      "layer": "section",
+      "layer": "structure",
       "transparent": false,
       "slots": [
         {
@@ -4971,7 +5101,7 @@
       ]
     },
     "SMX": {
-      "layer": "section",
+      "layer": "structure",
       "transparent": false,
       "slots": [
         {
@@ -5115,15 +5245,15 @@
       ]
     },
     "SPC": {
-      "layer": "token",
+      "layer": "setting",
       "transparent": false
     },
     "SPD": {
-      "layer": "token",
+      "layer": "setting",
       "transparent": false
     },
     "SPM": {
-      "layer": "section",
+      "layer": "structure",
       "transparent": false,
       "slots": [
         {
@@ -5225,7 +5355,7 @@
       ]
     },
     "SPR": {
-      "layer": "section",
+      "layer": "structure",
       "transparent": false,
       "slots": [
         {
@@ -5293,11 +5423,11 @@
       ]
     },
     "SPT": {
-      "layer": "part",
+      "layer": "segment",
       "transparent": true
     },
     "SRC": {
-      "layer": "section",
+      "layer": "structure",
       "transparent": false,
       "slots": [
         {
@@ -5351,7 +5481,7 @@
       ]
     },
     "SSG": {
-      "layer": "section",
+      "layer": "structure",
       "transparent": false,
       "slots": [
         {
@@ -5480,11 +5610,11 @@
       ]
     },
     "STK": {
-      "layer": "part",
+      "layer": "segment",
       "transparent": true
     },
     "STL": {
-      "layer": "section",
+      "layer": "structure",
       "transparent": false,
       "slots": [
         {
@@ -5554,15 +5684,47 @@
       ]
     },
     "STM": {
-      "layer": "part",
+      "layer": "segment",
       "transparent": false
     },
     "STP": {
-      "layer": "part",
-      "transparent": false
+      "layer": "segment",
+      "transparent": false,
+      "layers": {
+        "STP-2": "composite"
+      },
+      "slots": [
+        {
+          "key": "items",
+          "order": 1,
+          "cardinality": "many",
+          "required": false,
+          "accepts": [
+            "STP"
+          ]
+        },
+        {
+          "key": "mark",
+          "order": 2,
+          "cardinality": "one",
+          "required": false,
+          "accepts": [
+            "CUB"
+          ]
+        },
+        {
+          "key": "body",
+          "order": 3,
+          "cardinality": "one",
+          "required": false,
+          "accepts": [
+            "SFM"
+          ]
+        }
+      ]
     },
     "STR": {
-      "layer": "section",
+      "layer": "structure",
       "transparent": false,
       "slots": [
         {
@@ -5627,11 +5789,11 @@
       ]
     },
     "STS": {
-      "layer": "part",
+      "layer": "segment",
       "transparent": false
     },
     "STT": {
-      "layer": "section",
+      "layer": "structure",
       "transparent": false,
       "slots": [
         {
@@ -5791,7 +5953,7 @@
       "transparent": false
     },
     "SZS": {
-      "layer": "token",
+      "layer": "setting",
       "transparent": false
     },
     "TAB": {
@@ -5799,7 +5961,7 @@
       "transparent": false
     },
     "TAG": {
-      "layer": "part",
+      "layer": "segment",
       "transparent": false
     },
     "TBL": {
@@ -5924,19 +6086,19 @@
       "transparent": false
     },
     "TGT": {
-      "layer": "token",
+      "layer": "setting",
       "transparent": false
     },
     "THB": {
-      "layer": "part",
+      "layer": "segment",
       "transparent": false
     },
     "THM": {
-      "layer": "token",
+      "layer": "setting",
       "transparent": false
     },
     "THS": {
-      "layer": "part",
+      "layer": "segment",
       "transparent": false
     },
     "TIL": {
@@ -6346,7 +6508,7 @@
       ]
     },
     "TON": {
-      "layer": "token",
+      "layer": "setting",
       "transparent": false
     },
     "TPL": {
@@ -6556,16 +6718,32 @@
       "transparent": false
     },
     "TYP": {
-      "layer": "token",
+      "layer": "setting",
       "transparent": false
     },
     "UPD": {
-      "layer": "part",
+      "layer": "segment",
       "transparent": false
     },
     "VAL": {
       "layer": "field",
-      "transparent": false
+      "transparent": false,
+      "layers": {
+        "VAL-4.6": "composite",
+        "VAL-8.7": "composite"
+      },
+      "slots": [
+        {
+          "key": "input",
+          "order": 1,
+          "cardinality": "one",
+          "required": false,
+          "accepts": [
+            "FLD",
+            "IMF"
+          ]
+        }
+      ]
     },
     "VCD": {
       "layer": "composite",
@@ -6671,11 +6849,11 @@
       ]
     },
     "WRT": {
-      "layer": "part",
+      "layer": "segment",
       "transparent": false
     },
     "WTR": {
-      "layer": "token",
+      "layer": "setting",
       "transparent": false
     },
     "OPT": {

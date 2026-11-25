@@ -172,6 +172,9 @@ const isBlock = (c) => c.startsWith(P) && /^[a-z0-9-]+$/.test(c.slice(P.length))
 const fhOf = (cls) => cls.filter((c) => c.startsWith(P));
 // Element parts inside a component (fh-eyebrow-pill__index): they tell siblings with the same classes apart.
 const partsOf = (el) => [...new Set(el.querySelectorAll("[class]").flatMap((d) => (d.getAttribute("class") || "").split(/\s+/)).filter((c) => c.startsWith(P) && c.includes("__")))];
+// Data attributes a specimen sets on its root (data-tone="violet"): they tell variants with the same classes
+// apart (BTN-2.1 Etched and BTN-2.5 Etched, toned). The ID attribute itself is not one of them.
+const attrsOf = (el) => Object.entries(el.attributes ?? {}).filter(([k]) => k.startsWith("data-") && k !== A).map(([k, v]) => [k, String(v)]);
 
 const live = new Map();            // ID → { family, group, name }
 const signatures = [];             // { id, family, group, classes, parts } from data-fh elements in the Index markup
@@ -187,7 +190,7 @@ for (const f of INDEX.families) {
   for (const m of markups) for (const el of parse(m).querySelectorAll(`[${A}]`)) {
     const id = el.getAttribute(A), cls = fhOf((el.getAttribute("class") || "").split(/\s+/));
     const info = live.get(id) ?? { family: id.split("-")[0] };
-    signatures.push({ id, family: info.family, group: info.group, classes: cls, parts: partsOf(el) });
+    signatures.push({ id, family: info.family, group: info.group, classes: cls, parts: partsOf(el), attrs: attrsOf(el) });
     for (const c of cls.filter(isBlock)) {
       if (LAYOUT_SECTIONS.has(f.section)) { selfIdentifying.add(c); continue; }
       if (!rootFamilies.has(c)) rootFamilies.set(c, new Set());
@@ -202,9 +205,12 @@ const gap = (c) => COMPONENTS.has(c) && !rootFamilies.has(c) && !OWNERS[c] && ![
 /** The most specific Index entries whose classes (and inner parts) this element has. */
 function identify(cls, el) {
   const have = new Set(cls), parts = new Set(el ? partsOf(el) : []);
-  const fits = signatures.filter((s) => s.classes.length && s.classes.every((c) => have.has(c)) && s.classes.some((c) => rootFamilies.has(c)) && (!el || s.parts.every((c) => parts.has(c))));
-  if (!fits.length) return el ? identify(cls) : null;
-  const score = (s) => s.classes.length * 10 + s.parts.length;
+  const fitsAll = signatures.filter((s) => s.classes.length && s.classes.every((c) => have.has(c)) && s.classes.some((c) => rootFamilies.has(c)) && (!el || s.parts.every((c) => parts.has(c))));
+  if (!fitsAll.length) return el ? identify(cls) : null;
+  // With an element, a signature whose data attributes the element lacks is a different variant.
+  const hasAttrs = (s) => !el || (s.attrs ?? []).every(([k, v]) => el.getAttribute(k) === v);
+  const fits = fitsAll.some(hasAttrs) ? fitsAll.filter(hasAttrs) : fitsAll;
+  const score = (s) => s.classes.length * 10 + s.parts.length + (el ? (s.attrs ?? []).length : 0);
   const best = Math.max(...fits.map(score));
   const top = fits.filter((s) => score(s) === best);
   const ids = [...new Set(top.map((s) => s.id))];

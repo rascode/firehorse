@@ -456,7 +456,7 @@
           "tone": "fuchsia",
           "meta": "Inline rail",
           "status": "hold",
-          "blurb": "Chips, chip rules, the eyebrow pill and the block chip.",
+          "blurb": "Chips, the eyebrow pill and the block chip.",
           "stage": "<div class=\"fh-chips fh-chips--wrap\"><span class=\"fh-chip\" data-tone=\"sky\" aria-current=\"true\">Agents</span><span class=\"fh-chip\" data-tone=\"teal\">Data</span><span class=\"fh-chip\" data-tone=\"fuchsia\">AI</span></div>",
           "oldSlug": "chips",
           "directory": "action"
@@ -814,7 +814,7 @@
       ],
       "facts": [
         [
-          20,
+          19,
           "teal",
           "Composites",
           "Heading group to Table"
@@ -850,10 +850,6 @@
         [
           "data",
           "Data"
-        ],
-        [
-          "menus",
-          "Menus"
         ]
       ],
       "families": [
@@ -1133,20 +1129,6 @@
           "stage": "<span class=\"lv-tbl\"><b>Name</b><b>Stage</b><b>Value</b><span>Acme</span><span>Won</span><span>$12k</span></span>",
           "oldSlug": "table-components",
           "directory": "data"
-        },
-        {
-          "id": "DRP",
-          "slug": "menus-as-rows",
-          "name": "Menus as rows",
-          "group": "menus",
-          "icon": "list",
-          "tone": "amber",
-          "meta": "Made of Option, Row, Button",
-          "status": "live",
-          "blurb": "Every menu in Firehorse is a list of option rows: the button menu, the ⌘K palette and the row actions.",
-          "stage": "<span class=\"lv-col lv-menu lv-menu--card\"><span class=\"lv-opt lv-opt--tint\"><i class=\"fh-icon fh-icon--pencil\" aria-hidden=\"true\"></i>Edit<span class=\"lv-mono lv-push\">E</span></span><span class=\"lv-opt\"><i class=\"fh-icon fh-icon--copy\" aria-hidden=\"true\"></i>Duplicate<span class=\"lv-mono lv-push\">D</span></span><span class=\"lv-opt\"><i class=\"fh-icon fh-icon--archive\" aria-hidden=\"true\"></i>Archive<span class=\"lv-mono lv-push\">A</span></span></span>",
-          "oldSlug": "menus-as-rows",
-          "directory": "overlay"
         }
       ],
       "upNext": {
@@ -1268,13 +1250,13 @@
       ],
       "facts": [
         [
-          0,
+          1,
           "amber",
           "Components",
           "In V1"
         ],
         [
-          20,
+          19,
           "teal",
           "Composites",
           "To build from"
@@ -1292,8 +1274,28 @@
           "Markup and CSS only"
         ]
       ],
-      "groups": [],
-      "families": [],
+      "groups": [
+        [
+          "menus",
+          "Menus"
+        ]
+      ],
+      "families": [
+        {
+          "id": "DRP",
+          "slug": "menus-as-rows",
+          "name": "Menus as rows",
+          "group": "menus",
+          "icon": "list",
+          "tone": "amber",
+          "meta": "Made of Option, Row, Button",
+          "status": "live",
+          "blurb": "Every menu in Firehorse is a list of option rows: the button menu, the ⌘K palette and the row actions.",
+          "stage": "<span class=\"lv-col lv-menu lv-menu--card\"><span class=\"lv-opt lv-opt--tint\"><i class=\"fh-icon fh-icon--pencil\" aria-hidden=\"true\"></i>Edit<span class=\"lv-mono lv-push\">E</span></span><span class=\"lv-opt\"><i class=\"fh-icon fh-icon--copy\" aria-hidden=\"true\"></i>Duplicate<span class=\"lv-mono lv-push\">D</span></span><span class=\"lv-opt\"><i class=\"fh-icon fh-icon--archive\" aria-hidden=\"true\"></i>Archive<span class=\"lv-mono lv-push\">A</span></span></span>",
+          "oldSlug": "menus-as-rows",
+          "directory": "menu"
+        }
+      ],
       "upNext": {
         "soon": true,
         "text": "Full strips of a page, built from components: a welcome banner, a contact area, a footer. Structures and Templates land after V1.",

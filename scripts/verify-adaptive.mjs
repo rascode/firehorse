@@ -59,9 +59,11 @@ const results = await p.evaluate(({ backgrounds, roles, tones }) => {
       const r = ratio(px(getComputedStyle(el).color), bgPx);
       out.push({ bg: name, role, ratio: r, min });
     }
+    // On-tone text sits on a tone fill (tone.css: the fill paints solid blocks, the ink is for text), and is
+    // picked from the fill's own lightness, so the pair is the fill and its on-tone text.
     for (const t of tones) {
       const fill = document.createElement("span"); fill.setAttribute("data-tone", t);
-      fill.style.background = "var(--fh-tone)"; fill.style.color = "var(--fh-color-on-tone)"; s.append(fill);
+      fill.style.background = "var(--fh-tone-fill, var(--fh-tone))"; fill.style.color = "var(--fh-color-on-tone)"; s.append(fill);
       const cs = getComputedStyle(fill);
       out.push({ bg: name, role: `on-tone/${t}`, ratio: ratio(px(cs.color), px(cs.backgroundColor)), min: 4.5 });
     }

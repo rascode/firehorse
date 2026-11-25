@@ -28,17 +28,17 @@ expect(has(run(rec(`<button class="fh-button" data-fh="BTN-2.2" data-fh-slot="st
 expect(has(run(rec(`<button class="fh-button" data-fh="BTN-2.2" data-fh-slot="widget">Go</button>`)), "M3"), "M3: a key that is no slot key passes");
 expect(has(run(`<header class="fh-record" data-fh="REC-1.1"><h2 class="fh-record__title" data-fh-slot="title">T</h2></header>`), "M4"), "M4: a record with no mark passes");
 expect(has(run(`<span class="fh-value" data-fh="VAL-1.1"><span class="fh-value" data-fh="VAL-1.1"></span></span>`), "M5"), "M5: a field in a field passes");
-expect(has(run(`<span class="fh-chip" data-fh="CHP"><header class="fh-record" data-fh="REC-1.1"></header></span>`), "M5"), "M5: a composite in a part passes");
+expect(has(run(`<span class="fh-chip" data-fh="CHP"><header class="fh-record" data-fh="REC-1.1"></header></span>`), "M5"), "M5: a composite in a segment passes");
 expect(!has(run(`<div class="fh-input-group" data-fh="FLD-4.1"><span class="fh-value" data-fh="VAL-1.1"></span></div>`), "M5"), "M5: a listed layer exception (FLD > VAL) fails");
-expect(!has(run(`<span class="fh-value" data-fh="VAL-1.1"><ul class="fh-files" data-fh="SFL-2.1"></ul></span>`), "M5"), "M5: a split part (SFL-2.1, ranked part in layers) fails inside a field");
-expect(has(run(`<span class="fh-value" data-fh="VAL-1.1"><ul class="fh-files" data-fh="SFL"></ul></span>`), "M5"), "M5: the section (SFL) passes inside a field");
+expect(!has(run(`<span class="fh-value" data-fh="VAL-1.1"><ul class="fh-files" data-fh="SFL-2.1"></ul></span>`), "M5"), "M5: a split segment (SFL-2.1, ranked segment in layers) fails inside a field");
+expect(has(run(`<span class="fh-value" data-fh="VAL-1.1"><ul class="fh-files" data-fh="SFL"></ul></span>`), "M5"), "M5: the family (SFL) passes inside a field");
 expect(has(run(rec(`<div class="fh-vcluster" data-fh-slot="actions"><button class="fh-button" data-fh="BTN-2.2" data-fh-slot="actions">Go</button></div>`)), "M6"), "M6: a slot on a layout element passes");
 
 // M8 to M10 run on the emitted compositions, as Helm's guards (migration 480) see them.
 const gc = { families: {
   REC: { layer: "composite", slots: [{ key: "actions", cardinality: "many", accepts: ["BTN"] }, { key: "title", cardinality: "one", fieldType: "title" }, { key: "media", cardinality: "one", accepts: ["AVT-1"] }] },
   TIL: { layer: "composite", slots: [{ key: "items", cardinality: "many", accepts: ["TIL"] }] },
-  BTN: { layer: "part" }, CHP: { layer: "part" }, AVT: { layer: "part" }, VAL: { layer: "field" },
+  BTN: { layer: "segment" }, CHP: { layer: "segment" }, AVT: { layer: "segment" }, VAL: { layer: "field" },
 } };
 const g = (...edges) => { const errors = []; guard(edges.map(([parent, child, slot, order = 1]) => ({ parent, child, slot, order })), gc, errors); return errors; };
 const gHas = (errors, rule) => errors.some((e) => e.startsWith(rule + " "));

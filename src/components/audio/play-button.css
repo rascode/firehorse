@@ -55,7 +55,7 @@
   }
   .fh-play--sm { --fh-play-size: 2.25rem; }
   .fh-play--lg { --fh-play-size: 4rem; }
-  .fh-play--solid { background: var(--fh-tone, var(--fh-color-text)); color: var(--fh-color-on-tone, var(--fh-color-canvas)); }
+  .fh-play--solid { background: var(--fh-tone-fill, var(--fh-tone, var(--fh-color-text))); color: var(--fh-color-on-tone, var(--fh-color-canvas)); }
   @keyframes fh-play-spin { to { rotate: 1turn; } }
 
 }

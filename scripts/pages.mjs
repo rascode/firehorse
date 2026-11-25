@@ -451,7 +451,7 @@ ${JSON.stringify({ "@context": "https://schema.org", "@type": "CollectionPage", 
   return html;
 };
 
-/** Root-absolute local URLs so pages work at any depth (/stacks/actions/). */
+/** Root-absolute local URLs so pages work at any depth (/segments/button/). */
 export const absolutize = (html) =>
   html.replace(/\b(href|src|poster|action)="(?![a-z][\w+.-]*:|\/|#|\{|\?)([^"]*)"/gi, '$1="/$2"');
 

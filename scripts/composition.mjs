@@ -5,7 +5,7 @@
 //   M1 an element in a specimen carries a component root class and no data-fh (a class the surrounding
 //      component's family owns is its own markup and needs none)
 //   M2 a data-fh value is not an Index ID (local:<name> is refused in Firehorse)
-//   M3 a direct child component of a composite, section or template has no data-fh-slot, or a key that is not a
+//   M3 a direct child component of a composite, component, structure or template has no data-fh-slot, or a key that is not a
 //      slot key or not declared for the parent
 //   M4 a required slot of the parent is empty in its specimen
 //   M5 a child's layer (its own row in layers, else its group's, else its family's) outranks its parent's, or a field holds a field (layerExceptions skipped, until ruled)
@@ -20,10 +20,10 @@ import { join } from "node:path";
 import { parse } from "node-html-parser";
 import { LAYOUT, NON_ROOT, isBlock } from "./fh-tag.mjs";
 
-export const RANK = { token: 0, part: 1, field: 2, composite: 3, section: 4, template: 5 };
+export const RANK = { setting: 0, segment: 1, field: 2, composite: 3, component: 4, structure: 5, template: 6 };
 const fam = (id) => id.split("-")[0];
 /** An ID's layer: its own row in its family's "layers", else its group's, else the family's (C0 section 1: groups
- *  and variants inherit their family's layer unless a row overrides it; a split part ranks part in a composite family). */
+ *  and variants inherit their family's layer unless a row overrides it; a split segment ranks segment in a composite family). */
 export const layerOf = (comp, id) => { const f = comp.families[fam(id)]; return f?.layers?.[id] ?? f?.layers?.[id.split(".")[0]] ?? f?.layer; };
 
 /** schema/composition.json, checked against the rules of schema/composition.schema.json. */
@@ -63,9 +63,9 @@ const classes = (n) => (n.getAttribute?.("class") || "").split(/\s+/).filter(Boo
 /** Lint one family's specimen markup (M1 to M6) and return its compositions: parent, child, slot, order. */
 export function compose({ markups, comp, ids, roots, owners = {}, errors }) {
   const layer = (id) => layerOf(comp, id);
-  // A transparent family passes its children through; so does a token family's demo frame (a motion card
+  // A transparent family passes its children through; so does a setting family's demo frame (a motion card
   // shows other components, it never holds them).
-  const through = (id) => !!comp.families[fam(id)]?.transparent || layer(id) === "token";
+  const through = (id) => !!comp.families[fam(id)]?.transparent || layer(id) === "setting";
   const exempt = new Set((comp.layerExceptions ?? []).map((e) => `${e.parent}>${e.child}`));
   const declared = (id, key) => (comp.families[fam(id)]?.slots ?? []).some((s) => s.key === key);
   const edges = new Map();
