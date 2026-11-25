@@ -5,26 +5,14 @@
  * database down): then the committed export is kept, and the seed is written only when
  * there is no export yet or with --seed. The output shape is the same either way.
  */
-import { existsSync, readFileSync, writeFileSync } from "node:fs";
-import { spawnSync } from "node:child_process";
+import { existsSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { helmJson } from "./helm-read.mjs";
 import { buildExport } from "./linters/seed-data.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const out = join(root, "site/rig-rules.json");
-const repo = join(root, "../../..");
-
-function databaseUrl() {
-  if (process.env.RASCODE__SUPABASE_DATABASE_URL) return process.env.RASCODE__SUPABASE_DATABASE_URL;
-  for (const name of [".env.local", ".env"]) {
-    const file = join(repo, name);
-    if (!existsSync(file)) continue;
-    const m = /^RASCODE__SUPABASE_DATABASE_URL=(.*)$/m.exec(readFileSync(file, "utf8"));
-    if (m) return m[1].trim().replace(/^(['"])(.*)\1$/, "$2");
-  }
-  return null;
-}
 
 const SQL = `select json_build_object(
   'tiers', (select coalesce(json_agg(json_build_object('key',key,'rubric',rubric,'label',label,'sort_order',sort_order,'ensurer',ensurer) order by sort_order, key),'[]') from firehorse.rig_tiers),
@@ -37,18 +25,6 @@ const SQL = `select json_build_object(
   'layer_default_rules', (select coalesce(json_agg(json_build_object('level_key',level_key,'key',rule_key) order by level_key, sort_order),'[]') from firehorse.rig_layer_default_rules)
 )`;
 
-function fromHelm() {
-  const url = databaseUrl();
-  if (!url) return { error: "no RASCODE__SUPABASE_DATABASE_URL" };
-  const r = spawnSync("psql", [url, "-At", "-v", "ON_ERROR_STOP=1", "-c", SQL], {
-    encoding: "utf8",
-    env: { ...process.env, PGOPTIONS: "-c default_transaction_read_only=on", PGCONNECT_TIMEOUT: "5" },
-  });
-  if (r.error) return { error: `psql: ${r.error.code ?? r.error.message}` };
-  if (r.status !== 0) return { error: (r.stderr || "psql failed").trim().split("\n")[0] };
-  return { data: JSON.parse(r.stdout) };
-}
-
 function group(rows) {
   const out = {};
   for (const { level_key, key } of rows) (out[level_key] ??= []).push(key);
@@ -56,7 +32,7 @@ function group(rows) {
 }
 
 const seed = buildExport();
-const helm = process.argv.includes("--seed") ? { error: "--seed" } : fromHelm();
+const helm = process.argv.includes("--seed") ? { error: "--seed" } : helmJson(SQL);
 let data = seed;
 if (helm.data) {
   const d = helm.data;

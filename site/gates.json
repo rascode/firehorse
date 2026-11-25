@@ -1,0 +1,1367 @@
+{
+  "note": "Exported from Helm (firehorse.build_gates, page_templates, pages, components) by scripts/export-gates.mjs. Do not edit; change it in Helm.",
+  "source": "helm",
+  "gates": [
+    {
+      "key": "page-template",
+      "label": "Every live page has a template",
+      "fails_build": true
+    },
+    {
+      "key": "page-listed",
+      "label": "Every page on disk is in Helm",
+      "fails_build": true
+    },
+    {
+      "key": "component-semantic-type",
+      "label": "Every component has a semantic type",
+      "fails_build": false
+    }
+  ],
+  "templates": [
+    {
+      "key": "settings",
+      "label": "Settings landing",
+      "level_key": "settings",
+      "template_item_path": "item.templates.settings.1",
+      "status": "live"
+    },
+    {
+      "key": "segments",
+      "label": "Segments landing",
+      "level_key": "segments",
+      "template_item_path": "item.templates.segments.1",
+      "status": "live"
+    },
+    {
+      "key": "composites",
+      "label": "Composites landing",
+      "level_key": "composites",
+      "template_item_path": "item.templates.composites.1",
+      "status": "live"
+    },
+    {
+      "key": "components",
+      "label": "Components landing",
+      "level_key": "components",
+      "template_item_path": "item.templates.components.1",
+      "status": "live"
+    },
+    {
+      "key": "structures",
+      "label": "Structures landing",
+      "level_key": "structures",
+      "template_item_path": "item.templates.structures.1",
+      "status": "live"
+    },
+    {
+      "key": "templates",
+      "label": "Templates landing",
+      "level_key": "templates",
+      "template_item_path": "item.templates.templates.1",
+      "status": "live"
+    },
+    {
+      "key": "home",
+      "label": "Home",
+      "level_key": null,
+      "template_item_path": "item.templates.home.1",
+      "status": "live"
+    },
+    {
+      "key": "docs",
+      "label": "Docs page",
+      "level_key": null,
+      "template_item_path": "item.templates.page.1",
+      "status": "live"
+    },
+    {
+      "key": "category",
+      "label": "Category page",
+      "level_key": null,
+      "template_item_path": "item.templates.category.1",
+      "status": "live"
+    },
+    {
+      "key": "contact",
+      "label": "Contact",
+      "level_key": null,
+      "template_item_path": "item.templates.contact.1",
+      "status": "live"
+    },
+    {
+      "key": "legal",
+      "label": "Legal",
+      "level_key": null,
+      "template_item_path": "item.templates.legal.1",
+      "status": "live"
+    },
+    {
+      "key": "blog",
+      "label": "Blog",
+      "level_key": null,
+      "template_item_path": "item.templates.blog.1",
+      "status": "live"
+    },
+    {
+      "key": "404",
+      "label": "Not found",
+      "level_key": null,
+      "template_item_path": "item.templates.not-found.1",
+      "status": "live"
+    }
+  ],
+  "pages": [
+    {
+      "path": "/",
+      "status": "live",
+      "template_key": "home"
+    },
+    {
+      "path": "/guidelines/",
+      "status": "live",
+      "template_key": "docs"
+    },
+    {
+      "path": "/guidelines/other-systems/",
+      "status": "live",
+      "template_key": "docs"
+    },
+    {
+      "path": "/agents/",
+      "status": "live",
+      "template_key": "docs"
+    },
+    {
+      "path": "/developer/",
+      "status": "live",
+      "template_key": "docs"
+    },
+    {
+      "path": "/pro/",
+      "status": "live",
+      "template_key": "docs"
+    },
+    {
+      "path": "/stable/",
+      "status": "live",
+      "template_key": "docs"
+    },
+    {
+      "path": "/references/",
+      "status": "hold",
+      "template_key": "docs"
+    },
+    {
+      "path": "/open/",
+      "status": "hold",
+      "template_key": "docs"
+    },
+    {
+      "path": "/home-concept/",
+      "status": "live",
+      "template_key": "home"
+    },
+    {
+      "path": "/data/display-rules/",
+      "status": "hold",
+      "template_key": "docs"
+    },
+    {
+      "path": "/playground.html",
+      "status": "hold",
+      "template_key": null
+    },
+    {
+      "path": "/business-concept.html",
+      "status": "hold",
+      "template_key": null
+    },
+    {
+      "path": "/dashboard-v2.html",
+      "status": "hold",
+      "template_key": null
+    },
+    {
+      "path": "/helm-concept.html",
+      "status": "hold",
+      "template_key": null
+    },
+    {
+      "path": "/fireharchy/",
+      "status": "live",
+      "template_key": "docs"
+    },
+    {
+      "path": "/settings/",
+      "status": "live",
+      "template_key": "settings"
+    },
+    {
+      "path": "/segments/",
+      "status": "live",
+      "template_key": "segments"
+    },
+    {
+      "path": "/composites/",
+      "status": "live",
+      "template_key": "composites"
+    },
+    {
+      "path": "/components/",
+      "status": "live",
+      "template_key": "components"
+    },
+    {
+      "path": "/structures/",
+      "status": "hold",
+      "template_key": "structures"
+    },
+    {
+      "path": "/templates/",
+      "status": "hold",
+      "template_key": "templates"
+    },
+    {
+      "path": "/licensing/",
+      "status": "live",
+      "template_key": "legal"
+    },
+    {
+      "path": "/legal/",
+      "status": "live",
+      "template_key": "legal"
+    },
+    {
+      "path": "/foundations/",
+      "status": "live",
+      "template_key": "category"
+    },
+    {
+      "path": "/motion/",
+      "status": "live",
+      "template_key": "category"
+    },
+    {
+      "path": "/layout/",
+      "status": "live",
+      "template_key": "category"
+    },
+    {
+      "path": "/forms/",
+      "status": "live",
+      "template_key": "category"
+    },
+    {
+      "path": "/data/",
+      "status": "live",
+      "template_key": "category"
+    },
+    {
+      "path": "/commerce/",
+      "status": "live",
+      "template_key": "category"
+    },
+    {
+      "path": "/finance/",
+      "status": "hold",
+      "template_key": "category"
+    },
+    {
+      "path": "/admin/",
+      "status": "hold",
+      "template_key": "category"
+    },
+    {
+      "path": "/audio/",
+      "status": "hold",
+      "template_key": "category"
+    },
+    {
+      "path": "/media/",
+      "status": "hold",
+      "template_key": "category"
+    },
+    {
+      "path": "/theming/",
+      "status": "live",
+      "template_key": "category"
+    },
+    {
+      "path": "/pro/project-management/",
+      "status": "live",
+      "template_key": "category"
+    },
+    {
+      "path": "/pro/keys/",
+      "status": "live",
+      "template_key": "category"
+    }
+  ],
+  "components": [
+    {
+      "id": "NEU",
+      "name": "Neutral ramp",
+      "status": "live",
+      "layer": "setting",
+      "semantic_type_key": "css_color"
+    },
+    {
+      "id": "TON",
+      "name": "Tones",
+      "status": "live",
+      "layer": "setting",
+      "semantic_type_key": "css_color"
+    },
+    {
+      "id": "TYP",
+      "name": "Type",
+      "status": "live",
+      "layer": "setting",
+      "semantic_type_key": "design_token_ref"
+    },
+    {
+      "id": "SPC",
+      "name": "Space",
+      "status": "live",
+      "layer": "setting",
+      "semantic_type_key": "css_length"
+    },
+    {
+      "id": "RAD",
+      "name": "Radius",
+      "status": "live",
+      "layer": "setting",
+      "semantic_type_key": "css_length"
+    },
+    {
+      "id": "ELV",
+      "name": "Elevation",
+      "status": "live",
+      "layer": "setting",
+      "semantic_type_key": "design_token_ref"
+    },
+    {
+      "id": "SZS",
+      "name": "Size scale",
+      "status": "live",
+      "layer": "setting",
+      "semantic_type_key": "css_length"
+    },
+    {
+      "id": "DEN",
+      "name": "Density and spacers",
+      "status": "live",
+      "layer": "setting",
+      "semantic_type_key": "css_length"
+    },
+    {
+      "id": "WTR",
+      "name": "Width tiers",
+      "status": "live",
+      "layer": "setting",
+      "semantic_type_key": "css_length"
+    },
+    {
+      "id": "HLP",
+      "name": "Text align helpers",
+      "status": "hold",
+      "layer": "setting",
+      "semantic_type_key": null
+    },
+    {
+      "id": "TGT",
+      "name": "Target floor",
+      "status": "live",
+      "layer": "setting",
+      "semantic_type_key": "css_length"
+    },
+    {
+      "id": "MTL",
+      "name": "The motion layer",
+      "status": "hold",
+      "layer": "setting",
+      "semantic_type_key": null
+    },
+    {
+      "id": "WRT",
+      "name": "Word rotator",
+      "status": "live",
+      "layer": "segment",
+      "semantic_type_key": "short_text"
+    },
+    {
+      "id": "MOT",
+      "name": "Motion",
+      "status": "live",
+      "layer": "setting",
+      "semantic_type_key": "design_token_ref"
+    },
+    {
+      "id": "STK",
+      "name": "Vcluster",
+      "status": "live",
+      "layer": "segment",
+      "semantic_type_key": null
+    },
+    {
+      "id": "CLS",
+      "name": "Hcluster",
+      "status": "live",
+      "layer": "segment",
+      "semantic_type_key": null
+    },
+    {
+      "id": "GRD",
+      "name": "Auto grid",
+      "status": "live",
+      "layer": "segment",
+      "semantic_type_key": null
+    },
+    {
+      "id": "SPT",
+      "name": "Spacer",
+      "status": "live",
+      "layer": "segment",
+      "semantic_type_key": "css_length"
+    },
+    {
+      "id": "COL",
+      "name": "Columns",
+      "status": "live",
+      "layer": "segment",
+      "semantic_type_key": null
+    },
+    {
+      "id": "GDS",
+      "name": "Guides",
+      "status": "hold",
+      "layer": "segment",
+      "semantic_type_key": null
+    },
+    {
+      "id": "MST",
+      "name": "Masthead",
+      "status": "live",
+      "layer": "composite",
+      "semantic_type_key": "title"
+    },
+    {
+      "id": "BKD",
+      "name": "Backdrop",
+      "status": "live",
+      "layer": "composite",
+      "semantic_type_key": "image_asset"
+    },
+    {
+      "id": "AUT",
+      "name": "Sign in & sign up",
+      "status": "live",
+      "layer": "composite",
+      "semantic_type_key": "email"
+    },
+    {
+      "id": "FLD",
+      "name": "Fields",
+      "status": "live",
+      "layer": "segment",
+      "semantic_type_key": "short_text"
+    },
+    {
+      "id": "SEG",
+      "name": "Segment switch",
+      "status": "live",
+      "layer": "segment",
+      "semantic_type_key": "choice"
+    },
+    {
+      "id": "CHO",
+      "name": "Choices",
+      "status": "live",
+      "layer": "segment",
+      "semantic_type_key": "choice"
+    },
+    {
+      "id": "OPT",
+      "name": "Option",
+      "status": "live",
+      "layer": "composite",
+      "semantic_type_key": "choice"
+    },
+    {
+      "id": "UPD",
+      "name": "Upload",
+      "status": "live",
+      "layer": "segment",
+      "semantic_type_key": "document_file"
+    },
+    {
+      "id": "IMF",
+      "name": "Image field",
+      "status": "hold",
+      "layer": "segment",
+      "semantic_type_key": null
+    },
+    {
+      "id": "TAG",
+      "name": "Tag field",
+      "status": "live",
+      "layer": "segment",
+      "semantic_type_key": "tags"
+    },
+    {
+      "id": "ENT",
+      "name": "Entity picker",
+      "status": "hold",
+      "layer": "segment",
+      "semantic_type_key": null
+    },
+    {
+      "id": "DTB",
+      "name": "Datatable",
+      "status": "live",
+      "layer": "composite",
+      "semantic_type_key": null
+    },
+    {
+      "id": "TBL",
+      "name": "Table",
+      "status": "live",
+      "layer": "composite",
+      "semantic_type_key": null
+    },
+    {
+      "id": "MET",
+      "name": "Metric tiles",
+      "status": "live",
+      "layer": "composite",
+      "semantic_type_key": "number_(decimal)"
+    },
+    {
+      "id": "VAL",
+      "name": "Values",
+      "status": "hold",
+      "layer": "field",
+      "semantic_type_key": null
+    },
+    {
+      "id": "MED",
+      "name": "Media",
+      "status": "live",
+      "layer": "segment",
+      "semantic_type_key": "media_file"
+    },
+    {
+      "id": "STS",
+      "name": "Stat",
+      "status": "live",
+      "layer": "segment",
+      "semantic_type_key": "number_(decimal)"
+    },
+    {
+      "id": "INV",
+      "name": "Invoice",
+      "status": "live",
+      "layer": "composite",
+      "semantic_type_key": "fiat_amount"
+    },
+    {
+      "id": "BAL",
+      "name": "Balance",
+      "status": "hold",
+      "layer": "composite",
+      "semantic_type_key": null
+    },
+    {
+      "id": "ACN",
+      "name": "Account card",
+      "status": "hold",
+      "layer": "composite",
+      "semantic_type_key": null
+    },
+    {
+      "id": "LDG",
+      "name": "Ledger",
+      "status": "hold",
+      "layer": "composite",
+      "semantic_type_key": null
+    },
+    {
+      "id": "VCD",
+      "name": "Virtual card",
+      "status": "hold",
+      "layer": "composite",
+      "semantic_type_key": null
+    },
+    {
+      "id": "CNX",
+      "name": "Connection status",
+      "status": "hold",
+      "layer": "composite",
+      "semantic_type_key": null
+    },
+    {
+      "id": "REC",
+      "name": "Record header",
+      "status": "hold",
+      "layer": "composite",
+      "semantic_type_key": null
+    },
+    {
+      "id": "SEC",
+      "name": "Section card",
+      "status": "hold",
+      "layer": "composite",
+      "semantic_type_key": null
+    },
+    {
+      "id": "GAU",
+      "name": "Gauge",
+      "status": "hold",
+      "layer": "segment",
+      "semantic_type_key": null
+    },
+    {
+      "id": "TRA",
+      "name": "Tracker",
+      "status": "hold",
+      "layer": "composite",
+      "semantic_type_key": null
+    },
+    {
+      "id": "SHL",
+      "name": "App shell",
+      "status": "hold",
+      "layer": "template",
+      "semantic_type_key": null
+    },
+    {
+      "id": "SBR",
+      "name": "Sidebar",
+      "status": "hold",
+      "layer": "structure",
+      "semantic_type_key": null
+    },
+    {
+      "id": "ENV",
+      "name": "Environment selector",
+      "status": "hold",
+      "layer": "composite",
+      "semantic_type_key": null
+    },
+    {
+      "id": "WRK",
+      "name": "Working indicator",
+      "status": "hold",
+      "layer": "composite",
+      "semantic_type_key": null
+    },
+    {
+      "id": "CPS",
+      "name": "Composer",
+      "status": "hold",
+      "layer": "composite",
+      "semantic_type_key": null
+    },
+    {
+      "id": "ADK",
+      "name": "Admin dock",
+      "status": "hold",
+      "layer": "composite",
+      "semantic_type_key": null
+    },
+    {
+      "id": "PLY",
+      "name": "Audio player",
+      "status": "hold",
+      "layer": "composite",
+      "semantic_type_key": null
+    },
+    {
+      "id": "CAP",
+      "name": "Captions",
+      "status": "hold",
+      "layer": "composite",
+      "semantic_type_key": null
+    },
+    {
+      "id": "TRK",
+      "name": "Playlist",
+      "status": "hold",
+      "layer": "composite",
+      "semantic_type_key": null
+    },
+    {
+      "id": "REL",
+      "name": "Reel",
+      "status": "hold",
+      "layer": "composite",
+      "semantic_type_key": null
+    },
+    {
+      "id": "MIX",
+      "name": "Mixer",
+      "status": "hold",
+      "layer": "composite",
+      "semantic_type_key": null
+    },
+    {
+      "id": "PRM",
+      "name": "Parameters",
+      "status": "hold",
+      "layer": "composite",
+      "semantic_type_key": null
+    },
+    {
+      "id": "STG",
+      "name": "Render stages",
+      "status": "hold",
+      "layer": "composite",
+      "semantic_type_key": null
+    },
+    {
+      "id": "THB",
+      "name": "Thumbnails & link cards",
+      "status": "hold",
+      "layer": "segment",
+      "semantic_type_key": null
+    },
+    {
+      "id": "SOC",
+      "name": "Posts & stories",
+      "status": "hold",
+      "layer": "composite",
+      "semantic_type_key": null
+    },
+    {
+      "id": "WAL",
+      "name": "Home screen wallpapers",
+      "status": "hold",
+      "layer": "composite",
+      "semantic_type_key": null
+    },
+    {
+      "id": "HDR",
+      "name": "Profile headers",
+      "status": "hold",
+      "layer": "composite",
+      "semantic_type_key": null
+    },
+    {
+      "id": "CVR",
+      "name": "Cover art",
+      "status": "hold",
+      "layer": "composite",
+      "semantic_type_key": null
+    },
+    {
+      "id": "BIZ",
+      "name": "Business cards",
+      "status": "hold",
+      "layer": "composite",
+      "semantic_type_key": null
+    },
+    {
+      "id": "SLD",
+      "name": "Slide layouts",
+      "status": "hold",
+      "layer": "composite",
+      "semantic_type_key": null
+    },
+    {
+      "id": "THM",
+      "name": "Brand theme file",
+      "status": "live",
+      "layer": "setting",
+      "semantic_type_key": "json_object"
+    },
+    {
+      "id": "THS",
+      "name": "Theme select",
+      "status": "live",
+      "layer": "segment",
+      "semantic_type_key": "choice"
+    },
+    {
+      "id": "TML",
+      "name": "Timelines",
+      "status": "live",
+      "layer": "composite",
+      "semantic_type_key": "timestamp"
+    },
+    {
+      "id": "CAL",
+      "name": "Calendar pickers",
+      "status": "live",
+      "layer": "composite",
+      "semantic_type_key": "date"
+    },
+    {
+      "id": "SBD",
+      "name": "Board section",
+      "status": "hold",
+      "layer": "structure",
+      "semantic_type_key": null
+    },
+    {
+      "id": "KEY",
+      "name": "Key fields",
+      "status": "live",
+      "layer": "segment",
+      "semantic_type_key": "api_key_secret_ref"
+    },
+    {
+      "id": "BTN",
+      "name": "Button",
+      "status": "live",
+      "layer": "segment",
+      "semantic_type_key": "computed_button"
+    },
+    {
+      "id": "ACT",
+      "name": "Action & link",
+      "status": "live",
+      "layer": "segment",
+      "semantic_type_key": "url"
+    },
+    {
+      "id": "MRK",
+      "name": "Markers",
+      "status": "live",
+      "layer": "segment",
+      "semantic_type_key": "url"
+    },
+    {
+      "id": "BDG",
+      "name": "Badge",
+      "status": "live",
+      "layer": "segment",
+      "semantic_type_key": "status"
+    },
+    {
+      "id": "HDL",
+      "name": "Handle",
+      "status": "live",
+      "layer": "segment",
+      "semantic_type_key": "username"
+    },
+    {
+      "id": "ACR",
+      "name": "Action rail",
+      "status": "live",
+      "layer": "composite",
+      "semantic_type_key": "computed_button"
+    },
+    {
+      "id": "EYE",
+      "name": "Eyebrow pill",
+      "status": "live",
+      "layer": "segment",
+      "semantic_type_key": "short_text"
+    },
+    {
+      "id": "CHP",
+      "name": "Chips",
+      "status": "live",
+      "layer": "segment",
+      "semantic_type_key": "tags"
+    },
+    {
+      "id": "CUB",
+      "name": "Cubes",
+      "status": "live",
+      "layer": "segment",
+      "semantic_type_key": null
+    },
+    {
+      "id": "AVT",
+      "name": "Avatars",
+      "status": "live",
+      "layer": "segment",
+      "semantic_type_key": "image_asset"
+    },
+    {
+      "id": "SCD",
+      "name": "Social card",
+      "status": "hold",
+      "layer": "composite",
+      "semantic_type_key": null
+    },
+    {
+      "id": "HGR",
+      "name": "Heading group",
+      "status": "live",
+      "layer": "composite",
+      "semantic_type_key": "title"
+    },
+    {
+      "id": "MLN",
+      "name": "Meta line",
+      "status": "live",
+      "layer": "composite",
+      "semantic_type_key": null
+    },
+    {
+      "id": "XPL",
+      "name": "Exploded view",
+      "status": "live",
+      "layer": "composite",
+      "semantic_type_key": null
+    },
+    {
+      "id": "LGS",
+      "name": "Logo strip",
+      "status": "live",
+      "layer": "composite",
+      "semantic_type_key": "image_asset"
+    },
+    {
+      "id": "CRD",
+      "name": "Card in a ruled grid",
+      "status": "live",
+      "layer": "composite",
+      "semantic_type_key": null
+    },
+    {
+      "id": "TIL",
+      "name": "Tiles",
+      "status": "live",
+      "layer": "composite",
+      "semantic_type_key": null
+    },
+    {
+      "id": "NOD",
+      "name": "Node",
+      "status": "live",
+      "layer": "segment",
+      "semantic_type_key": null
+    },
+    {
+      "id": "RAL",
+      "name": "Rail",
+      "status": "live",
+      "layer": "segment",
+      "semantic_type_key": null
+    },
+    {
+      "id": "STM",
+      "name": "Stamp",
+      "status": "live",
+      "layer": "segment",
+      "semantic_type_key": "status"
+    },
+    {
+      "id": "STA",
+      "name": "Stats strip",
+      "status": "live",
+      "layer": "composite",
+      "semantic_type_key": "number_(decimal)"
+    },
+    {
+      "id": "CKL",
+      "name": "Checklist",
+      "status": "live",
+      "layer": "composite",
+      "semantic_type_key": "checkbox"
+    },
+    {
+      "id": "STP",
+      "name": "Steps",
+      "status": "live",
+      "layer": "segment",
+      "semantic_type_key": "lifecycle_stage"
+    },
+    {
+      "id": "CAR",
+      "name": "Carousel",
+      "status": "live",
+      "layer": "composite",
+      "semantic_type_key": null
+    },
+    {
+      "id": "DEK",
+      "name": "Stacking deck",
+      "status": "hold",
+      "layer": "composite",
+      "semantic_type_key": null
+    },
+    {
+      "id": "MBR",
+      "name": "Member card",
+      "status": "hold",
+      "layer": "composite",
+      "semantic_type_key": null
+    },
+    {
+      "id": "STY",
+      "name": "Story card",
+      "status": "hold",
+      "layer": "composite",
+      "semantic_type_key": null
+    },
+    {
+      "id": "SPD",
+      "name": "Speed blur",
+      "status": "hold",
+      "layer": "setting",
+      "semantic_type_key": null
+    },
+    {
+      "id": "DTH",
+      "name": "Dither",
+      "status": "hold",
+      "layer": "setting",
+      "semantic_type_key": null
+    },
+    {
+      "id": "LST",
+      "name": "List & timeline",
+      "status": "live",
+      "layer": "composite",
+      "semantic_type_key": null
+    },
+    {
+      "id": "CHT",
+      "name": "Chat",
+      "status": "hold",
+      "layer": "composite",
+      "semantic_type_key": null
+    },
+    {
+      "id": "FOL",
+      "name": "Text fold",
+      "status": "live",
+      "layer": "segment",
+      "semantic_type_key": "long_text"
+    },
+    {
+      "id": "IMS",
+      "name": "Image stack",
+      "status": "live",
+      "layer": "composite",
+      "semantic_type_key": "image_asset"
+    },
+    {
+      "id": "DET",
+      "name": "Code and divider",
+      "status": "live",
+      "layer": "segment",
+      "semantic_type_key": null
+    },
+    {
+      "id": "TIR",
+      "name": "Pricing tiers",
+      "status": "live",
+      "layer": "composite",
+      "semantic_type_key": "fiat_amount"
+    },
+    {
+      "id": "FEA",
+      "name": "Features",
+      "status": "live",
+      "layer": "composite",
+      "semantic_type_key": null
+    },
+    {
+      "id": "TST",
+      "name": "Testimonial",
+      "status": "live",
+      "layer": "composite",
+      "semantic_type_key": "long_text"
+    },
+    {
+      "id": "CAT",
+      "name": "Card catalog",
+      "status": "hold",
+      "layer": "composite",
+      "semantic_type_key": null
+    },
+    {
+      "id": "DCK",
+      "name": "Floating bar",
+      "status": "hold",
+      "layer": "composite",
+      "semantic_type_key": null
+    },
+    {
+      "id": "FAB",
+      "name": "Floating action bar",
+      "status": "hold",
+      "layer": "composite",
+      "semantic_type_key": null
+    },
+    {
+      "id": "TAB",
+      "name": "Tabs",
+      "status": "live",
+      "layer": "composite",
+      "semantic_type_key": null
+    },
+    {
+      "id": "NAV",
+      "name": "Navigation",
+      "status": "live",
+      "layer": "composite",
+      "semantic_type_key": "url"
+    },
+    {
+      "id": "MEG",
+      "name": "Mega panel",
+      "status": "live",
+      "layer": "composite",
+      "semantic_type_key": "url"
+    },
+    {
+      "id": "DRW",
+      "name": "Drawer",
+      "status": "live",
+      "layer": "composite",
+      "semantic_type_key": null
+    },
+    {
+      "id": "PRF",
+      "name": "Profile picker",
+      "status": "hold",
+      "layer": "composite",
+      "semantic_type_key": null
+    },
+    {
+      "id": "DRP",
+      "name": "Menu",
+      "status": "live",
+      "layer": "component",
+      "semantic_type_key": "choice"
+    },
+    {
+      "id": "TBR",
+      "name": "Tab bar",
+      "status": "hold",
+      "layer": "composite",
+      "semantic_type_key": null
+    },
+    {
+      "id": "ACC",
+      "name": "Accordion",
+      "status": "live",
+      "layer": "composite",
+      "semantic_type_key": "long_text"
+    },
+    {
+      "id": "DLG",
+      "name": "Dialog, menu, toast",
+      "status": "live",
+      "layer": "composite",
+      "semantic_type_key": null
+    },
+    {
+      "id": "IND",
+      "name": "Indicator",
+      "status": "live",
+      "layer": "segment",
+      "semantic_type_key": "status"
+    },
+    {
+      "id": "FBK",
+      "name": "Feedback",
+      "status": "live",
+      "layer": "segment",
+      "semantic_type_key": null
+    },
+    {
+      "id": "EMP",
+      "name": "Empty state & banner",
+      "status": "live",
+      "layer": "composite",
+      "semantic_type_key": null
+    },
+    {
+      "id": "SDC",
+      "name": "Record sidecar",
+      "status": "hold",
+      "layer": "template",
+      "semantic_type_key": null
+    },
+    {
+      "id": "SDD",
+      "name": "Sidecar as a drawer",
+      "status": "hold",
+      "layer": "template",
+      "semantic_type_key": null
+    },
+    {
+      "id": "SCT",
+      "name": "Section shell",
+      "status": "hold",
+      "layer": "structure",
+      "semantic_type_key": null
+    },
+    {
+      "id": "SPR",
+      "name": "Properties section",
+      "status": "hold",
+      "layer": "structure",
+      "semantic_type_key": null
+    },
+    {
+      "id": "SRC",
+      "name": "Records section",
+      "status": "hold",
+      "layer": "structure",
+      "semantic_type_key": null
+    },
+    {
+      "id": "STT",
+      "name": "Timetable section",
+      "status": "hold",
+      "layer": "structure",
+      "semantic_type_key": null
+    },
+    {
+      "id": "STL",
+      "name": "Timeline section",
+      "status": "hold",
+      "layer": "structure",
+      "semantic_type_key": null
+    },
+    {
+      "id": "SCH",
+      "name": "Chat section",
+      "status": "hold",
+      "layer": "structure",
+      "semantic_type_key": null
+    },
+    {
+      "id": "SAC",
+      "name": "Activity section",
+      "status": "hold",
+      "layer": "structure",
+      "semantic_type_key": null
+    },
+    {
+      "id": "SLG",
+      "name": "Log section",
+      "status": "hold",
+      "layer": "structure",
+      "semantic_type_key": null
+    },
+    {
+      "id": "SPM",
+      "name": "Prompts section",
+      "status": "hold",
+      "layer": "structure",
+      "semantic_type_key": null
+    },
+    {
+      "id": "SMT",
+      "name": "Metrics section",
+      "status": "hold",
+      "layer": "structure",
+      "semantic_type_key": null
+    },
+    {
+      "id": "SLK",
+      "name": "Links section",
+      "status": "hold",
+      "layer": "structure",
+      "semantic_type_key": null
+    },
+    {
+      "id": "SFL",
+      "name": "Files section",
+      "status": "hold",
+      "layer": "structure",
+      "semantic_type_key": null
+    },
+    {
+      "id": "SFM",
+      "name": "Form section",
+      "status": "hold",
+      "layer": "structure",
+      "semantic_type_key": null
+    },
+    {
+      "id": "SSG",
+      "name": "Stage section",
+      "status": "hold",
+      "layer": "structure",
+      "semantic_type_key": null
+    },
+    {
+      "id": "SCO",
+      "name": "Code section",
+      "status": "hold",
+      "layer": "structure",
+      "semantic_type_key": null
+    },
+    {
+      "id": "SDO",
+      "name": "Document section",
+      "status": "hold",
+      "layer": "structure",
+      "semantic_type_key": null
+    },
+    {
+      "id": "STR",
+      "name": "Tree section",
+      "status": "hold",
+      "layer": "structure",
+      "semantic_type_key": null
+    },
+    {
+      "id": "SGA",
+      "name": "Gallery section",
+      "status": "hold",
+      "layer": "structure",
+      "semantic_type_key": null
+    },
+    {
+      "id": "SMX",
+      "name": "Matrix section",
+      "status": "hold",
+      "layer": "structure",
+      "semantic_type_key": null
+    },
+    {
+      "id": "SCV",
+      "name": "Chart section",
+      "status": "hold",
+      "layer": "structure",
+      "semantic_type_key": null
+    },
+    {
+      "id": "SDF",
+      "name": "Diff section",
+      "status": "hold",
+      "layer": "structure",
+      "semantic_type_key": null
+    },
+    {
+      "id": "TPL",
+      "name": "Page templates",
+      "status": "hold",
+      "layer": "template",
+      "semantic_type_key": null
+    },
+    {
+      "id": "TMR",
+      "name": "Landing metric row",
+      "status": "hold",
+      "layer": "composite",
+      "semantic_type_key": null
+    },
+    {
+      "id": "REF",
+      "name": "Reference cell",
+      "status": "hold",
+      "layer": "composite",
+      "semantic_type_key": null
+    },
+    {
+      "id": "SCR",
+      "name": "Chip rules",
+      "status": "hold",
+      "layer": "segment",
+      "semantic_type_key": null
+    }
+  ]
+}

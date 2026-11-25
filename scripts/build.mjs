@@ -13,6 +13,10 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 execFileSync(process.execPath, [join(root, "scripts/export-rig.mjs")], { stdio: "inherit" });
 // Dependency gate: only approved packages, and src imports nothing from outside Firehorse.
 execFileSync(process.execPath, [join(root, "scripts/check-deps.mjs")], { stdio: "inherit" });
+// Build gates from Helm: refresh site/gates.json, then every live page has a template, every page on disk
+// is in Helm, every live family has a semantic type.
+execFileSync(process.execPath, [join(root, "scripts/export-gates.mjs")], { stdio: "inherit" });
+execFileSync(process.execPath, [join(root, "scripts/check-gates.mjs")], { stdio: "inherit" });
 const src = join(root, "src");
 const dist = join(root, "dist");
 mkdirSync(join(dist, "themes"), { recursive: true });
