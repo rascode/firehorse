@@ -747,6 +747,8 @@ export function buildExport({ exported_at = new Date().toISOString() } = {}) {
     rule_facets: ruleFacets,
     layer_default_facets: LAYER_DEFAULT_FACETS,
     layer_default_rules: LAYER_DEFAULT_RULES,
+    // Value facets per semantic type (migration 519) live only in Helm; the seed has none.
+    semantic_type_facets: {},
     meta: { spacing_strict: SPACING_STRICT },
   };
 }

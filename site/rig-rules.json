@@ -1,6 +1,6 @@
 {
   "note": "RIG export. Hierarchy: l(int)er → rule → standard; facets subscribe units. Facet keys: {level} or {level}.{descendant…}.",
-  "exported_at": "2026-11-25T03:31:10.977Z",
+  "exported_at": "2026-11-25T19:28:21.895Z",
   "key_grammar": "rig.{tier_key}.{slug}; facets {recording_level}[.{ns}.{slug}]",
   "facet_key_grammar": "{level} or {level}.{descendant…} (same inheritance model as levers)",
   "hierarchy": [
@@ -3425,6 +3425,118 @@
       "description": "Full page / template frame.",
       "recording_level_key": "templates",
       "sort_order": 620
+    },
+    {
+      "key": "components.value.tabular",
+      "namespace": "value",
+      "label": "Tabular figures",
+      "description": "A number read in columns: money, counts, measures. Shown with tabular figures, aligned to the end.",
+      "recording_level_key": "components",
+      "sort_order": 710
+    },
+    {
+      "key": "components.value.masked",
+      "namespace": "value",
+      "label": "Masked with reveal",
+      "description": "A secret or a reference to one. Masked by default, revealed on request, never logged.",
+      "recording_level_key": "components",
+      "sort_order": 720
+    },
+    {
+      "key": "components.value.temporal",
+      "namespace": "value",
+      "label": "Temporal",
+      "description": "A date, time, instant or duration. Formatted for the reader's locale and zone.",
+      "recording_level_key": "components",
+      "sort_order": 730
+    },
+    {
+      "key": "components.value.identity",
+      "namespace": "value",
+      "label": "Identity",
+      "description": "A name, handle or label that says who or what a record is.",
+      "recording_level_key": "components",
+      "sort_order": 740
+    },
+    {
+      "key": "components.value.long_form",
+      "namespace": "value",
+      "label": "Long-form",
+      "description": "Prose, markup or code read as a block, not in a cell: long text, Markdown, rich text, code.",
+      "recording_level_key": "components",
+      "sort_order": 750
+    },
+    {
+      "key": "components.value.media",
+      "namespace": "value",
+      "label": "Media",
+      "description": "A file, image, audio or video, or a fact about one (format, codec, rate).",
+      "recording_level_key": "components",
+      "sort_order": 760
+    },
+    {
+      "key": "components.value.address",
+      "namespace": "value",
+      "label": "Address",
+      "description": "A postal address or one of its parts.",
+      "recording_level_key": "components",
+      "sort_order": 770
+    },
+    {
+      "key": "components.value.geo",
+      "namespace": "value",
+      "label": "Geo",
+      "description": "A point on the earth: latitude, longitude.",
+      "recording_level_key": "components",
+      "sort_order": 780
+    },
+    {
+      "key": "components.value.contact",
+      "namespace": "value",
+      "label": "Contact",
+      "description": "A way to reach someone: email, phone, URL, domain. Shown as an action link.",
+      "recording_level_key": "components",
+      "sort_order": 790
+    },
+    {
+      "key": "components.value.reference",
+      "namespace": "value",
+      "label": "Record reference",
+      "description": "A link to another record. Opens the record sidecar.",
+      "recording_level_key": "components",
+      "sort_order": 800
+    },
+    {
+      "key": "components.value.choice",
+      "namespace": "value",
+      "label": "Choice",
+      "description": "One or more values from a closed set: a status, a select, a yes or no.",
+      "recording_level_key": "components",
+      "sort_order": 810
+    },
+    {
+      "key": "components.value.identifier",
+      "namespace": "value",
+      "label": "Machine identifier",
+      "description": "An opaque code a person copies rather than reads: an id, hash, wallet, barcode or tax number. Monospaced, with copy.",
+      "recording_level_key": "components",
+      "sort_order": 820
+    },
+    {
+      "key": "components.value.structured",
+      "namespace": "value",
+      "label": "Structured data",
+      "description": "A JSON object or other nested value, shown as fields or a tree.",
+      "recording_level_key": "components",
+      "sort_order": 830
+    },
+    {
+      "key": "components.value.short_text",
+      "namespace": "value",
+      "label": "Short text",
+      "description": "A line of plain text read in place.",
+      "recording_level_key": "components",
+      "sort_order": 840
     }
   ],
   "rule_facets": [
@@ -3920,6 +4032,1286 @@
       "rig.stewardship.bypass_blocks",
       "rig.stewardship.no_private_library",
       "rig.stewardship.enforcer_present"
+    ]
+  },
+  "semantic_type_facets": {
+    "access_token_ref": [
+      {
+        "key": "components.value.masked",
+        "source": "inferred"
+      }
+    ],
+    "analysis_stage": [
+      {
+        "key": "components.value.choice",
+        "source": "inferred"
+      }
+    ],
+    "api_key_secret_ref": [
+      {
+        "key": "components.value.masked",
+        "source": "inferred"
+      }
+    ],
+    "arrival_action": [
+      {
+        "key": "components.value.choice",
+        "source": "inferred"
+      }
+    ],
+    "arrival_workout": [
+      {
+        "key": "components.value.choice",
+        "source": "inferred"
+      }
+    ],
+    "artifact_ref": [
+      {
+        "key": "components.value.short_text",
+        "source": "inferred"
+      }
+    ],
+    "artifact_version": [
+      {
+        "key": "components.value.short_text",
+        "source": "inferred"
+      }
+    ],
+    "assigned_id": [
+      {
+        "key": "components.value.short_text",
+        "source": "inferred"
+      }
+    ],
+    "barcode_format": [
+      {
+        "key": "components.value.choice",
+        "source": "inferred"
+      }
+    ],
+    "barcode_image_asset": [
+      {
+        "key": "components.value.media",
+        "source": "inferred"
+      }
+    ],
+    "barcode_metadata": [
+      {
+        "key": "components.value.structured",
+        "source": "inferred"
+      }
+    ],
+    "barcode_scan_status": [
+      {
+        "key": "components.value.choice",
+        "source": "inferred"
+      }
+    ],
+    "barcode_value": [
+      {
+        "key": "components.value.identifier",
+        "source": "inferred"
+      }
+    ],
+    "bitrate_kbps": [
+      {
+        "key": "components.value.media",
+        "source": "inferred"
+      }
+    ],
+    "block_hash": [
+      {
+        "key": "components.value.identifier",
+        "source": "inferred"
+      }
+    ],
+    "block_number": [
+      {
+        "key": "components.value.tabular",
+        "source": "inferred"
+      }
+    ],
+    "board_action": [
+      {
+        "key": "components.value.choice",
+        "source": "inferred"
+      }
+    ],
+    "board_kind": [
+      {
+        "key": "components.value.choice",
+        "source": "inferred"
+      }
+    ],
+    "body_measures": [
+      {
+        "key": "components.value.structured",
+        "source": "inferred"
+      }
+    ],
+    "body_metric": [
+      {
+        "key": "components.value.choice",
+        "source": "inferred"
+      }
+    ],
+    "btc_wallet_address": [
+      {
+        "key": "components.value.identifier",
+        "source": "inferred"
+      }
+    ],
+    "chain_id": [
+      {
+        "key": "components.value.tabular",
+        "source": "inferred"
+      }
+    ],
+    "channels": [
+      {
+        "key": "components.value.media",
+        "source": "inferred"
+      }
+    ],
+    "checkbox": [
+      {
+        "key": "components.value.choice",
+        "source": "inferred"
+      }
+    ],
+    "choice": [
+      {
+        "key": "components.value.short_text",
+        "source": "inferred"
+      }
+    ],
+    "city": [
+      {
+        "key": "components.value.address",
+        "source": "inferred"
+      }
+    ],
+    "code": [
+      {
+        "key": "components.value.long_form",
+        "source": "manual"
+      }
+    ],
+    "codec": [
+      {
+        "key": "components.value.media",
+        "source": "inferred"
+      }
+    ],
+    "color_scheme": [
+      {
+        "key": "components.value.choice",
+        "source": "inferred"
+      }
+    ],
+    "computed_button": [
+      {
+        "key": "components.value.short_text",
+        "source": "inferred"
+      }
+    ],
+    "computed_formula": [
+      {
+        "key": "components.value.short_text",
+        "source": "inferred"
+      }
+    ],
+    "computed_lookup": [
+      {
+        "key": "components.value.short_text",
+        "source": "inferred"
+      }
+    ],
+    "computed_rollup": [
+      {
+        "key": "components.value.tabular",
+        "source": "inferred"
+      }
+    ],
+    "computed_slug": [
+      {
+        "key": "components.value.short_text",
+        "source": "inferred"
+      }
+    ],
+    "cost_usd": [
+      {
+        "key": "components.value.tabular",
+        "source": "inferred"
+      }
+    ],
+    "count": [
+      {
+        "key": "components.value.tabular",
+        "source": "inferred"
+      }
+    ],
+    "country_code": [
+      {
+        "key": "components.value.address",
+        "source": "inferred"
+      }
+    ],
+    "created_at": [
+      {
+        "key": "components.value.temporal",
+        "source": "inferred"
+      }
+    ],
+    "crypto_amount": [
+      {
+        "key": "components.value.tabular",
+        "source": "inferred"
+      }
+    ],
+    "crypto_currency_code": [
+      {
+        "key": "components.value.tabular",
+        "source": "inferred"
+      }
+    ],
+    "css_color": [
+      {
+        "key": "components.value.short_text",
+        "source": "inferred"
+      }
+    ],
+    "css_length": [
+      {
+        "key": "components.value.short_text",
+        "source": "inferred"
+      }
+    ],
+    "date": [
+      {
+        "key": "components.value.temporal",
+        "source": "inferred"
+      }
+    ],
+    "deleted_at": [
+      {
+        "key": "components.value.temporal",
+        "source": "inferred"
+      }
+    ],
+    "description": [
+      {
+        "key": "components.value.short_text",
+        "source": "inferred"
+      }
+    ],
+    "design_asset_role": [
+      {
+        "key": "components.value.choice",
+        "source": "inferred"
+      }
+    ],
+    "design_canvas_status": [
+      {
+        "key": "components.value.choice",
+        "source": "inferred"
+      }
+    ],
+    "design_link_kind": [
+      {
+        "key": "components.value.choice",
+        "source": "inferred"
+      }
+    ],
+    "design_node_kind": [
+      {
+        "key": "components.value.choice",
+        "source": "inferred"
+      }
+    ],
+    "design_node_status": [
+      {
+        "key": "components.value.choice",
+        "source": "inferred"
+      }
+    ],
+    "design_platform": [
+      {
+        "key": "components.value.choice",
+        "source": "inferred"
+      }
+    ],
+    "design_ref": [
+      {
+        "key": "components.value.short_text",
+        "source": "inferred"
+      }
+    ],
+    "design_token_ref": [
+      {
+        "key": "components.value.short_text",
+        "source": "inferred"
+      }
+    ],
+    "display_name": [
+      {
+        "key": "components.value.identity",
+        "source": "inferred"
+      }
+    ],
+    "document_file": [
+      {
+        "key": "components.value.media",
+        "source": "inferred"
+      }
+    ],
+    "domain_name": [
+      {
+        "key": "components.value.contact",
+        "source": "inferred"
+      }
+    ],
+    "duns_number": [
+      {
+        "key": "components.value.identifier",
+        "source": "inferred"
+      }
+    ],
+    "duration": [
+      {
+        "key": "components.value.temporal",
+        "source": "manual"
+      }
+    ],
+    "duration_iso8601": [
+      {
+        "key": "components.value.temporal",
+        "source": "inferred"
+      }
+    ],
+    "duration_minutes": [
+      {
+        "key": "components.value.temporal",
+        "source": "inferred"
+      }
+    ],
+    "duration_seconds": [
+      {
+        "key": "components.value.temporal",
+        "source": "inferred"
+      }
+    ],
+    "ein": [
+      {
+        "key": "components.value.identifier",
+        "source": "inferred"
+      }
+    ],
+    "email": [
+      {
+        "key": "components.value.contact",
+        "source": "inferred"
+      }
+    ],
+    "embedding_vector": [
+      {
+        "key": "components.value.structured",
+        "source": "inferred"
+      }
+    ],
+    "entity_reference": [
+      {
+        "key": "components.value.reference",
+        "source": "inferred"
+      }
+    ],
+    "eth_wallet_address": [
+      {
+        "key": "components.value.identifier",
+        "source": "inferred"
+      }
+    ],
+    "event_origin": [
+      {
+        "key": "components.value.choice",
+        "source": "inferred"
+      }
+    ],
+    "external_id": [
+      {
+        "key": "components.value.identity",
+        "source": "inferred"
+      }
+    ],
+    "family_name": [
+      {
+        "key": "components.value.identity",
+        "source": "inferred"
+      }
+    ],
+    "fh_cardinality": [
+      {
+        "key": "components.value.choice",
+        "source": "inferred"
+      }
+    ],
+    "fh_change_kind": [
+      {
+        "key": "components.value.choice",
+        "source": "inferred"
+      }
+    ],
+    "fh_composition_source": [
+      {
+        "key": "components.value.choice",
+        "source": "inferred"
+      }
+    ],
+    "fh_display_context": [
+      {
+        "key": "components.value.choice",
+        "source": "inferred"
+      }
+    ],
+    "fh_layer": [
+      {
+        "key": "components.value.choice",
+        "source": "inferred"
+      }
+    ],
+    "fh_origin": [
+      {
+        "key": "components.value.choice",
+        "source": "inferred"
+      }
+    ],
+    "fh_platform": [
+      {
+        "key": "components.value.choice",
+        "source": "inferred"
+      }
+    ],
+    "fh_token_tier": [
+      {
+        "key": "components.value.choice",
+        "source": "inferred"
+      }
+    ],
+    "fh_token_type": [
+      {
+        "key": "components.value.choice",
+        "source": "inferred"
+      }
+    ],
+    "fiat_amount": [
+      {
+        "key": "components.value.tabular",
+        "source": "inferred"
+      }
+    ],
+    "fiat_currency_code": [
+      {
+        "key": "components.value.tabular",
+        "source": "inferred"
+      }
+    ],
+    "file_path": [
+      {
+        "key": "components.value.identity",
+        "source": "inferred"
+      }
+    ],
+    "first_name": [
+      {
+        "key": "components.value.identity",
+        "source": "inferred"
+      }
+    ],
+    "focus_origin": [
+      {
+        "key": "components.value.choice",
+        "source": "inferred"
+      }
+    ],
+    "focus_override": [
+      {
+        "key": "components.value.choice",
+        "source": "inferred"
+      }
+    ],
+    "full_name": [
+      {
+        "key": "components.value.identity",
+        "source": "inferred"
+      }
+    ],
+    "gas_price": [
+      {
+        "key": "components.value.tabular",
+        "source": "inferred"
+      }
+    ],
+    "gas_used": [
+      {
+        "key": "components.value.tabular",
+        "source": "inferred"
+      }
+    ],
+    "gate_key": [
+      {
+        "key": "components.value.short_text",
+        "source": "inferred"
+      }
+    ],
+    "gate_verdict": [
+      {
+        "key": "components.value.choice",
+        "source": "inferred"
+      }
+    ],
+    "geofence": [
+      {
+        "key": "components.value.structured",
+        "source": "inferred"
+      }
+    ],
+    "git_branch": [
+      {
+        "key": "components.value.identity",
+        "source": "inferred"
+      }
+    ],
+    "git_commit": [
+      {
+        "key": "components.value.identifier",
+        "source": "manual"
+      }
+    ],
+    "given_name": [
+      {
+        "key": "components.value.identity",
+        "source": "inferred"
+      }
+    ],
+    "goal_direction": [
+      {
+        "key": "components.value.choice",
+        "source": "inferred"
+      }
+    ],
+    "goal_kind": [
+      {
+        "key": "components.value.choice",
+        "source": "inferred"
+      }
+    ],
+    "gtin": [
+      {
+        "key": "components.value.identifier",
+        "source": "inferred"
+      }
+    ],
+    "heart_rate": [
+      {
+        "key": "components.value.tabular",
+        "source": "inferred"
+      }
+    ],
+    "honorific": [
+      {
+        "key": "components.value.identity",
+        "source": "inferred"
+      }
+    ],
+    "image_asset": [
+      {
+        "key": "components.value.media",
+        "source": "inferred"
+      }
+    ],
+    "initials": [
+      {
+        "key": "components.value.identity",
+        "source": "inferred"
+      }
+    ],
+    "isbn_10": [
+      {
+        "key": "components.value.identifier",
+        "source": "inferred"
+      }
+    ],
+    "isbn_13": [
+      {
+        "key": "components.value.identifier",
+        "source": "inferred"
+      }
+    ],
+    "item_origin": [
+      {
+        "key": "components.value.choice",
+        "source": "inferred"
+      }
+    ],
+    "json_object": [
+      {
+        "key": "components.value.structured",
+        "source": "inferred"
+      }
+    ],
+    "key_status": [
+      {
+        "key": "components.value.choice",
+        "source": "inferred"
+      }
+    ],
+    "language_code": [
+      {
+        "key": "components.value.media",
+        "source": "inferred"
+      }
+    ],
+    "last_name": [
+      {
+        "key": "components.value.identity",
+        "source": "inferred"
+      }
+    ],
+    "latitude": [
+      {
+        "key": "components.value.geo",
+        "source": "inferred"
+      }
+    ],
+    "legal_name": [
+      {
+        "key": "components.value.identity",
+        "source": "inferred"
+      }
+    ],
+    "length": [
+      {
+        "key": "components.value.tabular",
+        "source": "inferred"
+      }
+    ],
+    "lifecycle_stage": [
+      {
+        "key": "components.value.choice",
+        "source": "inferred"
+      }
+    ],
+    "link_outcome": [
+      {
+        "key": "components.value.choice",
+        "source": "inferred"
+      }
+    ],
+    "load": [
+      {
+        "key": "components.value.structured",
+        "source": "inferred"
+      }
+    ],
+    "load_spec_kind": [
+      {
+        "key": "components.value.choice",
+        "source": "inferred"
+      }
+    ],
+    "local_datetime": [
+      {
+        "key": "components.value.temporal",
+        "source": "inferred"
+      }
+    ],
+    "long_text": [
+      {
+        "key": "components.value.long_form",
+        "source": "manual"
+      }
+    ],
+    "longitude": [
+      {
+        "key": "components.value.geo",
+        "source": "inferred"
+      }
+    ],
+    "macro_grams": [
+      {
+        "key": "components.value.tabular",
+        "source": "inferred"
+      }
+    ],
+    "markdown": [
+      {
+        "key": "components.value.long_form",
+        "source": "manual"
+      }
+    ],
+    "mass": [
+      {
+        "key": "components.value.tabular",
+        "source": "inferred"
+      }
+    ],
+    "mass_unit": [
+      {
+        "key": "components.value.choice",
+        "source": "inferred"
+      }
+    ],
+    "media_file": [
+      {
+        "key": "components.value.media",
+        "source": "inferred"
+      }
+    ],
+    "media_format": [
+      {
+        "key": "components.value.media",
+        "source": "inferred"
+      }
+    ],
+    "middle_name": [
+      {
+        "key": "components.value.identity",
+        "source": "inferred"
+      }
+    ],
+    "mime_type": [
+      {
+        "key": "components.value.media",
+        "source": "inferred"
+      }
+    ],
+    "moodboard_board_status": [
+      {
+        "key": "components.value.choice",
+        "source": "inferred"
+      }
+    ],
+    "moodboard_connector": [
+      {
+        "key": "components.value.choice",
+        "source": "inferred"
+      }
+    ],
+    "moodboard_owner_kind": [
+      {
+        "key": "components.value.choice",
+        "source": "inferred"
+      }
+    ],
+    "moodboard_source_status": [
+      {
+        "key": "components.value.choice",
+        "source": "inferred"
+      }
+    ],
+    "name_prefix": [
+      {
+        "key": "components.value.identity",
+        "source": "inferred"
+      }
+    ],
+    "name_suffix": [
+      {
+        "key": "components.value.identity",
+        "source": "inferred"
+      }
+    ],
+    "nationality_code": [
+      {
+        "key": "components.value.identity",
+        "source": "inferred"
+      }
+    ],
+    "network_name": [
+      {
+        "key": "components.value.choice",
+        "source": "inferred"
+      }
+    ],
+    "nickname": [
+      {
+        "key": "components.value.identity",
+        "source": "inferred"
+      }
+    ],
+    "nonce": [
+      {
+        "key": "components.value.tabular",
+        "source": "inferred"
+      }
+    ],
+    "number_(decimal)": [
+      {
+        "key": "components.value.tabular",
+        "source": "inferred"
+      }
+    ],
+    "number_(whole)": [
+      {
+        "key": "components.value.tabular",
+        "source": "inferred"
+      }
+    ],
+    "nutrition_timing": [
+      {
+        "key": "components.value.choice",
+        "source": "inferred"
+      }
+    ],
+    "owner_reference": [
+      {
+        "key": "components.value.reference",
+        "source": "inferred"
+      }
+    ],
+    "palette": [
+      {
+        "key": "components.value.structured",
+        "source": "inferred"
+      }
+    ],
+    "parent_reference": [
+      {
+        "key": "components.value.reference",
+        "source": "inferred"
+      }
+    ],
+    "percent_complete": [
+      {
+        "key": "components.value.structured",
+        "source": "inferred"
+      }
+    ],
+    "percentage": [
+      {
+        "key": "components.value.tabular",
+        "source": "inferred"
+      }
+    ],
+    "permaweb_data_hash": [
+      {
+        "key": "components.value.identifier",
+        "source": "inferred"
+      }
+    ],
+    "phash": [
+      {
+        "key": "components.value.identifier",
+        "source": "manual"
+      }
+    ],
+    "phone_e164": [
+      {
+        "key": "components.value.contact",
+        "source": "inferred"
+      }
+    ],
+    "place_kind": [
+      {
+        "key": "components.value.choice",
+        "source": "inferred"
+      }
+    ],
+    "plan_status": [
+      {
+        "key": "components.value.choice",
+        "source": "inferred"
+      }
+    ],
+    "points": [
+      {
+        "key": "components.value.tabular",
+        "source": "inferred"
+      }
+    ],
+    "polyline": [
+      {
+        "key": "components.value.geo",
+        "source": "manual"
+      }
+    ],
+    "post_focus": [
+      {
+        "key": "components.value.choice",
+        "source": "inferred"
+      }
+    ],
+    "postal_code": [
+      {
+        "key": "components.value.address",
+        "source": "inferred"
+      }
+    ],
+    "preferred_name": [
+      {
+        "key": "components.value.identity",
+        "source": "inferred"
+      }
+    ],
+    "priority": [
+      {
+        "key": "components.value.choice",
+        "source": "inferred"
+      }
+    ],
+    "private_key_ref": [
+      {
+        "key": "components.value.masked",
+        "source": "manual"
+      }
+    ],
+    "pronouns": [
+      {
+        "key": "components.value.identity",
+        "source": "inferred"
+      }
+    ],
+    "public_key": [
+      {
+        "key": "components.value.identifier",
+        "source": "inferred"
+      }
+    ],
+    "qr_payload": [
+      {
+        "key": "components.value.identifier",
+        "source": "inferred"
+      }
+    ],
+    "quantity": [
+      {
+        "key": "components.value.tabular",
+        "source": "inferred"
+      }
+    ],
+    "query": [
+      {
+        "key": "components.value.short_text",
+        "source": "inferred"
+      }
+    ],
+    "rating": [
+      {
+        "key": "components.value.tabular",
+        "source": "inferred"
+      }
+    ],
+    "rich_text": [
+      {
+        "key": "components.value.long_form",
+        "source": "manual"
+      }
+    ],
+    "route_kind": [
+      {
+        "key": "components.value.choice",
+        "source": "inferred"
+      }
+    ],
+    "route_operation": [
+      {
+        "key": "components.value.choice",
+        "source": "inferred"
+      }
+    ],
+    "sample_rate_hz": [
+      {
+        "key": "components.value.media",
+        "source": "inferred"
+      }
+    ],
+    "scheduled_by": [
+      {
+        "key": "components.value.choice",
+        "source": "inferred"
+      }
+    ],
+    "score_key": [
+      {
+        "key": "components.value.short_text",
+        "source": "inferred"
+      }
+    ],
+    "secret_key_ref": [
+      {
+        "key": "components.value.masked",
+        "source": "inferred"
+      }
+    ],
+    "set_logging": [
+      {
+        "key": "components.value.choice",
+        "source": "inferred"
+      }
+    ],
+    "set_structure": [
+      {
+        "key": "components.value.short_text",
+        "source": "inferred"
+      }
+    ],
+    "set_structure_family": [
+      {
+        "key": "components.value.choice",
+        "source": "inferred"
+      }
+    ],
+    "sha256": [
+      {
+        "key": "components.value.identifier",
+        "source": "manual"
+      }
+    ],
+    "share_token": [
+      {
+        "key": "components.value.masked",
+        "source": "manual"
+      }
+    ],
+    "share_visibility": [
+      {
+        "key": "components.value.choice",
+        "source": "inferred"
+      }
+    ],
+    "short_code": [
+      {
+        "key": "components.value.identity",
+        "source": "inferred"
+      }
+    ],
+    "short_text": [
+      {
+        "key": "components.value.short_text",
+        "source": "inferred"
+      }
+    ],
+    "slug": [
+      {
+        "key": "components.value.identity",
+        "source": "inferred"
+      }
+    ],
+    "smart_contract_address": [
+      {
+        "key": "components.value.identifier",
+        "source": "inferred"
+      }
+    ],
+    "sol_wallet_address": [
+      {
+        "key": "components.value.identifier",
+        "source": "inferred"
+      }
+    ],
+    "sort_order": [
+      {
+        "key": "components.value.tabular",
+        "source": "inferred"
+      }
+    ],
+    "source_ref": [
+      {
+        "key": "components.value.identifier",
+        "source": "manual"
+      }
+    ],
+    "source_target_type": [
+      {
+        "key": "components.value.choice",
+        "source": "inferred"
+      }
+    ],
+    "source_url": [
+      {
+        "key": "components.value.contact",
+        "source": "manual"
+      }
+    ],
+    "state_region_code": [
+      {
+        "key": "components.value.address",
+        "source": "inferred"
+      }
+    ],
+    "status": [
+      {
+        "key": "components.value.choice",
+        "source": "inferred"
+      }
+    ],
+    "street_address": [
+      {
+        "key": "components.value.address",
+        "source": "inferred"
+      }
+    ],
+    "system_created_time": [
+      {
+        "key": "components.value.temporal",
+        "source": "inferred"
+      }
+    ],
+    "system_id": [
+      {
+        "key": "components.value.identifier",
+        "source": "inferred"
+      }
+    ],
+    "system_modified_time": [
+      {
+        "key": "components.value.temporal",
+        "source": "inferred"
+      }
+    ],
+    "system_uuid": [
+      {
+        "key": "components.value.identifier",
+        "source": "inferred"
+      }
+    ],
+    "tag_origin": [
+      {
+        "key": "components.value.choice",
+        "source": "inferred"
+      }
+    ],
+    "tags": [
+      {
+        "key": "components.value.choice",
+        "source": "inferred"
+      }
+    ],
+    "tax_id_number": [
+      {
+        "key": "components.value.identifier",
+        "source": "inferred"
+      }
+    ],
+    "time": [
+      {
+        "key": "components.value.temporal",
+        "source": "inferred"
+      }
+    ],
+    "timestamp": [
+      {
+        "key": "components.value.temporal",
+        "source": "inferred"
+      }
+    ],
+    "timezone_id": [
+      {
+        "key": "components.value.temporal",
+        "source": "inferred"
+      }
+    ],
+    "title": [
+      {
+        "key": "components.value.identity",
+        "source": "inferred"
+      }
+    ],
+    "token_contract_address": [
+      {
+        "key": "components.value.identifier",
+        "source": "inferred"
+      }
+    ],
+    "token_id": [
+      {
+        "key": "components.value.identifier",
+        "source": "inferred"
+      }
+    ],
+    "token_standard": [
+      {
+        "key": "components.value.choice",
+        "source": "inferred"
+      }
+    ],
+    "transaction_hash": [
+      {
+        "key": "components.value.identifier",
+        "source": "inferred"
+      }
+    ],
+    "transaction_status": [
+      {
+        "key": "components.value.choice",
+        "source": "inferred"
+      }
+    ],
+    "transcript": [
+      {
+        "key": "components.value.media",
+        "source": "inferred"
+      }
+    ],
+    "updated_at": [
+      {
+        "key": "components.value.temporal",
+        "source": "inferred"
+      }
+    ],
+    "url": [
+      {
+        "key": "components.value.contact",
+        "source": "inferred"
+      }
+    ],
+    "username": [
+      {
+        "key": "components.value.identity",
+        "source": "inferred"
+      }
+    ],
+    "vat_number": [
+      {
+        "key": "components.value.identifier",
+        "source": "inferred"
+      }
+    ],
+    "wallet_address": [
+      {
+        "key": "components.value.identifier",
+        "source": "inferred"
+      }
+    ],
+    "wallet_signature": [
+      {
+        "key": "components.value.identifier",
+        "source": "inferred"
+      }
+    ],
+    "waveform_data": [
+      {
+        "key": "components.value.media",
+        "source": "inferred"
+      }
+    ],
+    "webhook_event_id": [
+      {
+        "key": "components.value.identifier",
+        "source": "manual"
+      }
+    ],
+    "workout_kind": [
+      {
+        "key": "components.value.choice",
+        "source": "inferred"
+      }
+    ],
+    "workout_setting": [
+      {
+        "key": "components.value.choice",
+        "source": "inferred"
+      }
     ]
   },
   "meta": {

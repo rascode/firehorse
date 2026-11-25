@@ -22,7 +22,8 @@ const SQL = `select json_build_object(
   'facets', (select coalesce(json_agg(json_build_object('key',key,'namespace',namespace,'label',label,'description',description,'recording_level_key',recording_level_key,'sort_order',sort_order) order by sort_order, key),'[]') from firehorse.rig_facets),
   'rule_facets', (select coalesce(json_agg(json_build_object('rule_key',rule_key,'facet_key',facet_key,'requirement',requirement,'sort_order',sort_order) order by rule_key, sort_order, facet_key),'[]') from firehorse.rig_rule_facets),
   'layer_default_facets', (select coalesce(json_agg(json_build_object('level_key',level_key,'key',facet_key) order by level_key, sort_order),'[]') from firehorse.rig_layer_default_facets),
-  'layer_default_rules', (select coalesce(json_agg(json_build_object('level_key',level_key,'key',rule_key) order by level_key, sort_order),'[]') from firehorse.rig_layer_default_rules)
+  'layer_default_rules', (select coalesce(json_agg(json_build_object('level_key',level_key,'key',rule_key) order by level_key, sort_order),'[]') from firehorse.rig_layer_default_rules),
+  'semantic_type_facets', (select coalesce(json_agg(json_build_object('semantic_type_key',unit_id,'key',facet_key,'source',source) order by unit_id, facet_key),'[]') from firehorse.rig_unit_facets where unit_level_key = 'semantic_types')
 )`;
 
 function group(rows) {
@@ -58,6 +59,11 @@ if (helm.data) {
     rule_facets: d.rule_facets,
     layer_default_facets: group(d.layer_default_facets),
     layer_default_rules: group(d.layer_default_rules),
+    // A semantic type's value facets (unit_level_key = 'semantic_types', migration 519).
+    semantic_type_facets: d.semantic_type_facets.reduce((m, { semantic_type_key, key, source }) => {
+      (m[semantic_type_key] ??= []).push({ key, source });
+      return m;
+    }, {}),
   };
 } else if (helm.error !== "--seed" && existsSync(out)) {
   // No Helm here (CI, offline): keep the committed export rather than overwrite Helm's rules with the seed.
