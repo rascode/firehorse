@@ -132,8 +132,11 @@ export function checkGates(gates, onDisk, census = []) {
   for (const path of onDisk) {
     if (!listed.has(path)) add("page-listed", true, `${path} is on disk but not in firehorse.pages; add it in Helm`);
   }
+  // rig.stewardship.semantic_type (migration 518): a family faceted as layout needs no semantic type.
+  const exempt = new Set(gates.semantic_exempt_facets ?? []);
   for (const c of gates.components ?? []) {
-    if (!c.semantic_type_key) add("component-semantic-type", c.status === "live", `${c.id} ${c.name} (${c.status}) has no semantic type; set it in Helm › Firehorse › Components`);
+    if ((c.facets ?? []).some((f) => exempt.has(f))) continue;
+    if (!c.semantic_type_key) add("component-semantic-type", c.status === "live", `${c.id} ${c.name} (${c.status}) has no semantic type; set it, or the segments.kind.layout facet, in Helm › Firehorse › Components`);
   }
   return { failures, reports, resolved };
 }

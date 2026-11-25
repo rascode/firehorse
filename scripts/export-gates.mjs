@@ -18,7 +18,8 @@ const SQL = `select json_build_object(
   'templates', (select coalesce(json_agg(json_build_object('key',key,'label',label,'kind',kind,'depth',depth,'template_item_path',template_item_path,'status',status) order by sort_order, key),'[]') from firehorse.page_templates),
   'rules', (select coalesce(json_agg(json_build_object('glob',glob,'page_type',page_type,'sort_order',sort_order) order by sort_order, glob),'[]') from firehorse.page_type_rules),
   'pages', (select coalesce(json_agg(json_build_object('path',path,'status',status) order by sort_order, path),'[]') from firehorse.pages),
-  'components', (select coalesce(json_agg(json_build_object('id',id,'name',name,'status',status,'layer',layer,'semantic_type_key',semantic_type_key) order by sort_order, id),'[]') from firehorse.components where kind = 'family' and in_index)
+  'components', (select coalesce(json_agg(json_build_object('id',id,'name',name,'status',status,'layer',layer,'semantic_type_key',semantic_type_key,'facets',(select coalesce(json_agg(f.facet_key order by f.facet_key),'[]') from firehorse.rig_unit_facets f where f.unit_level_key = 'components' and f.unit_id = c.id)) order by sort_order, id),'[]') from firehorse.components c where kind = 'family' and in_index),
+  'semantic_exempt_facets', (select coalesce(check_spec->'exempt_facets','[]'::jsonb) from firehorse.rig_rules where key = 'rig.stewardship.semantic_type' and status = 'active')
 )`;
 
 const helm = helmJson(SQL);

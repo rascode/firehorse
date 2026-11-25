@@ -1,6 +1,6 @@
 {
   "note": "RIG export. Hierarchy: l(int)er → rule → standard; facets subscribe units. Facet keys: {level} or {level}.{descendant…}.",
-  "exported_at": "2026-11-25T00:32:25.303Z",
+  "exported_at": "2026-11-25T03:31:10.977Z",
   "key_grammar": "rig.{tier_key}.{slug}; facets {recording_level}[.{ns}.{slug}]",
   "facet_key_grammar": "{level} or {level}.{descendant…} (same inheritance model as levers)",
   "hierarchy": [
@@ -2527,6 +2527,31 @@
           "sort_order": 70
         }
       ]
+    },
+    {
+      "key": "rig.stewardship.semantic_type",
+      "rubric_id": "6.17",
+      "tier_key": "stewardship",
+      "title": "Every component has a semantic type",
+      "description": "A family in the Index carries a semantic type from the registry, unless it is faceted as layout.",
+      "ensures": "Every component says what kind of value it presents, so data can be bound to it.",
+      "human_body": "Set the semantic type on Helm › Firehorse › Components. A family that only arranges parts gets the segments.kind.layout facet instead. A collection is typed by one item.",
+      "agent_body": "Before adding a family, set semantic_type_key from devops.semantic_types, or tag it segments.kind.layout if it presents no value. Collections take their item's type plus composites.kind.collection.",
+      "check": {
+        "gate": "component-semantic-type",
+        "kind": "build_gate",
+        "exempt_facets": [
+          "segments.kind.layout"
+        ]
+      },
+      "severity": "error",
+      "status": "active",
+      "owner_level_key": "components",
+      "linter_pack": "06-stewardship",
+      "enforcer_ref": "check-gates:component-semantic-type",
+      "sort_order": 17,
+      "standards": [],
+      "facets": []
     }
   ],
   "overrides": [
@@ -3240,6 +3265,30 @@
       "description": "Bars, rails, page frame.",
       "recording_level_key": "templates",
       "sort_order": 180
+    },
+    {
+      "key": "segments.kind.layout",
+      "namespace": "kind",
+      "label": "Layout",
+      "description": "Arranges other parts and presents no value of its own. Needs no semantic type.",
+      "recording_level_key": "segments",
+      "sort_order": 190
+    },
+    {
+      "key": "composites.kind.collection",
+      "namespace": "kind",
+      "label": "Collection",
+      "description": "Shows a set of records. Its semantic type is the type of one item.",
+      "recording_level_key": "composites",
+      "sort_order": 200
+    },
+    {
+      "key": "composites.kind.container",
+      "namespace": "kind",
+      "label": "Container",
+      "description": "Holds other content. Its semantic type is the type of what it presents.",
+      "recording_level_key": "composites",
+      "sort_order": 210
     },
     {
       "key": "segments.surface.interactive",

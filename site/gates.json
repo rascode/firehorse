@@ -15,7 +15,7 @@
     {
       "key": "component-semantic-type",
       "label": "Every component has a semantic type",
-      "fails_build": false
+      "fails_build": true
     }
   ],
   "templates": [
@@ -325,1064 +325,1276 @@
       "name": "Neutral ramp",
       "status": "live",
       "layer": "setting",
-      "semantic_type_key": "css_color"
+      "semantic_type_key": "css_color",
+      "facets": []
     },
     {
       "id": "TON",
       "name": "Tones",
       "status": "live",
       "layer": "setting",
-      "semantic_type_key": "css_color"
+      "semantic_type_key": "css_color",
+      "facets": []
     },
     {
       "id": "TYP",
       "name": "Type",
       "status": "live",
       "layer": "setting",
-      "semantic_type_key": "design_token_ref"
+      "semantic_type_key": "design_token_ref",
+      "facets": []
     },
     {
       "id": "SPC",
       "name": "Space",
       "status": "live",
       "layer": "setting",
-      "semantic_type_key": "css_length"
+      "semantic_type_key": "css_length",
+      "facets": []
     },
     {
       "id": "RAD",
       "name": "Radius",
       "status": "live",
       "layer": "setting",
-      "semantic_type_key": "css_length"
+      "semantic_type_key": "css_length",
+      "facets": []
     },
     {
       "id": "ELV",
       "name": "Elevation",
       "status": "live",
       "layer": "setting",
-      "semantic_type_key": "design_token_ref"
+      "semantic_type_key": "design_token_ref",
+      "facets": []
     },
     {
       "id": "SZS",
       "name": "Size scale",
       "status": "live",
       "layer": "setting",
-      "semantic_type_key": "css_length"
+      "semantic_type_key": "css_length",
+      "facets": []
     },
     {
       "id": "DEN",
       "name": "Density and spacers",
       "status": "live",
       "layer": "setting",
-      "semantic_type_key": "css_length"
+      "semantic_type_key": "css_length",
+      "facets": []
     },
     {
       "id": "WTR",
       "name": "Width tiers",
       "status": "live",
       "layer": "setting",
-      "semantic_type_key": "css_length"
+      "semantic_type_key": "css_length",
+      "facets": []
     },
     {
       "id": "HLP",
       "name": "Text align helpers",
       "status": "hold",
       "layer": "setting",
-      "semantic_type_key": null
+      "semantic_type_key": null,
+      "facets": []
     },
     {
       "id": "TGT",
       "name": "Target floor",
       "status": "live",
       "layer": "setting",
-      "semantic_type_key": "css_length"
+      "semantic_type_key": "css_length",
+      "facets": []
     },
     {
       "id": "MTL",
       "name": "The motion layer",
       "status": "hold",
       "layer": "setting",
-      "semantic_type_key": null
+      "semantic_type_key": null,
+      "facets": []
     },
     {
       "id": "WRT",
       "name": "Word rotator",
       "status": "live",
       "layer": "segment",
-      "semantic_type_key": "short_text"
+      "semantic_type_key": "short_text",
+      "facets": []
     },
     {
       "id": "MOT",
       "name": "Motion",
       "status": "live",
       "layer": "setting",
-      "semantic_type_key": "design_token_ref"
+      "semantic_type_key": "design_token_ref",
+      "facets": []
     },
     {
       "id": "STK",
       "name": "Vcluster",
       "status": "live",
       "layer": "segment",
-      "semantic_type_key": null
+      "semantic_type_key": null,
+      "facets": [
+        "segments.kind.layout"
+      ]
     },
     {
       "id": "CLS",
       "name": "Hcluster",
       "status": "live",
       "layer": "segment",
-      "semantic_type_key": null
+      "semantic_type_key": null,
+      "facets": [
+        "segments.kind.layout"
+      ]
     },
     {
       "id": "GRD",
       "name": "Auto grid",
       "status": "live",
       "layer": "segment",
-      "semantic_type_key": null
+      "semantic_type_key": null,
+      "facets": [
+        "segments.kind.layout"
+      ]
     },
     {
       "id": "SPT",
       "name": "Spacer",
       "status": "live",
       "layer": "segment",
-      "semantic_type_key": "css_length"
+      "semantic_type_key": "css_length",
+      "facets": []
     },
     {
       "id": "COL",
       "name": "Columns",
       "status": "live",
       "layer": "segment",
-      "semantic_type_key": null
+      "semantic_type_key": null,
+      "facets": [
+        "segments.kind.layout"
+      ]
     },
     {
       "id": "GDS",
       "name": "Guides",
       "status": "hold",
       "layer": "segment",
-      "semantic_type_key": null
+      "semantic_type_key": null,
+      "facets": []
     },
     {
       "id": "MST",
       "name": "Masthead",
       "status": "live",
       "layer": "composite",
-      "semantic_type_key": "title"
+      "semantic_type_key": "title",
+      "facets": []
     },
     {
       "id": "BKD",
       "name": "Backdrop",
       "status": "live",
       "layer": "composite",
-      "semantic_type_key": "image_asset"
+      "semantic_type_key": "image_asset",
+      "facets": []
     },
     {
       "id": "AUT",
       "name": "Sign in & sign up",
       "status": "live",
       "layer": "composite",
-      "semantic_type_key": "email"
+      "semantic_type_key": "email",
+      "facets": []
     },
     {
       "id": "FLD",
       "name": "Fields",
       "status": "live",
       "layer": "segment",
-      "semantic_type_key": "short_text"
+      "semantic_type_key": "short_text",
+      "facets": [
+        "components",
+        "composites.a11y.label",
+        "composites.kind.form",
+        "segments.a11y.focus",
+        "segments.surface.interactive"
+      ]
     },
     {
       "id": "SEG",
       "name": "Segment switch",
       "status": "live",
       "layer": "segment",
-      "semantic_type_key": "choice"
+      "semantic_type_key": "choice",
+      "facets": []
     },
     {
       "id": "CHO",
       "name": "Choices",
       "status": "live",
       "layer": "segment",
-      "semantic_type_key": "choice"
+      "semantic_type_key": "choice",
+      "facets": []
     },
     {
       "id": "OPT",
       "name": "Option",
       "status": "live",
       "layer": "composite",
-      "semantic_type_key": "choice"
+      "semantic_type_key": "choice",
+      "facets": []
     },
     {
       "id": "UPD",
       "name": "Upload",
       "status": "live",
       "layer": "segment",
-      "semantic_type_key": "document_file"
+      "semantic_type_key": "document_file",
+      "facets": []
     },
     {
       "id": "IMF",
       "name": "Image field",
       "status": "hold",
       "layer": "segment",
-      "semantic_type_key": null
+      "semantic_type_key": null,
+      "facets": []
     },
     {
       "id": "TAG",
       "name": "Tag field",
       "status": "live",
       "layer": "segment",
-      "semantic_type_key": "tags"
+      "semantic_type_key": "tags",
+      "facets": []
     },
     {
       "id": "ENT",
       "name": "Entity picker",
       "status": "hold",
       "layer": "segment",
-      "semantic_type_key": null
+      "semantic_type_key": null,
+      "facets": []
     },
     {
       "id": "DTB",
       "name": "Datatable",
       "status": "live",
       "layer": "composite",
-      "semantic_type_key": null
+      "semantic_type_key": "entity_reference",
+      "facets": [
+        "composites.kind.collection"
+      ]
     },
     {
       "id": "TBL",
       "name": "Table",
       "status": "live",
       "layer": "composite",
-      "semantic_type_key": null
+      "semantic_type_key": "entity_reference",
+      "facets": [
+        "composites.kind.collection"
+      ]
     },
     {
       "id": "MET",
       "name": "Metric tiles",
       "status": "live",
       "layer": "composite",
-      "semantic_type_key": "number_(decimal)"
+      "semantic_type_key": "number_(decimal)",
+      "facets": []
     },
     {
       "id": "VAL",
       "name": "Values",
       "status": "hold",
       "layer": "field",
-      "semantic_type_key": null
+      "semantic_type_key": null,
+      "facets": []
     },
     {
       "id": "MED",
       "name": "Media",
       "status": "live",
       "layer": "segment",
-      "semantic_type_key": "media_file"
+      "semantic_type_key": "media_file",
+      "facets": []
     },
     {
       "id": "STS",
       "name": "Stat",
       "status": "live",
       "layer": "segment",
-      "semantic_type_key": "number_(decimal)"
+      "semantic_type_key": "number_(decimal)",
+      "facets": []
     },
     {
       "id": "INV",
       "name": "Invoice",
       "status": "live",
       "layer": "composite",
-      "semantic_type_key": "fiat_amount"
+      "semantic_type_key": "fiat_amount",
+      "facets": []
     },
     {
       "id": "BAL",
       "name": "Balance",
       "status": "hold",
       "layer": "composite",
-      "semantic_type_key": null
+      "semantic_type_key": null,
+      "facets": []
     },
     {
       "id": "ACN",
       "name": "Account card",
       "status": "hold",
       "layer": "composite",
-      "semantic_type_key": null
+      "semantic_type_key": null,
+      "facets": []
     },
     {
       "id": "LDG",
       "name": "Ledger",
       "status": "hold",
       "layer": "composite",
-      "semantic_type_key": null
+      "semantic_type_key": null,
+      "facets": []
     },
     {
       "id": "VCD",
       "name": "Virtual card",
       "status": "hold",
       "layer": "composite",
-      "semantic_type_key": null
+      "semantic_type_key": null,
+      "facets": []
     },
     {
       "id": "CNX",
       "name": "Connection status",
       "status": "hold",
       "layer": "composite",
-      "semantic_type_key": null
+      "semantic_type_key": null,
+      "facets": []
     },
     {
       "id": "REC",
       "name": "Record header",
       "status": "hold",
       "layer": "composite",
-      "semantic_type_key": null
+      "semantic_type_key": null,
+      "facets": []
     },
     {
       "id": "SEC",
       "name": "Section card",
       "status": "hold",
       "layer": "composite",
-      "semantic_type_key": null
+      "semantic_type_key": null,
+      "facets": []
     },
     {
       "id": "GAU",
       "name": "Gauge",
       "status": "hold",
       "layer": "segment",
-      "semantic_type_key": null
+      "semantic_type_key": null,
+      "facets": []
     },
     {
       "id": "TRA",
       "name": "Tracker",
       "status": "hold",
       "layer": "composite",
-      "semantic_type_key": null
+      "semantic_type_key": null,
+      "facets": []
     },
     {
       "id": "SHL",
       "name": "App shell",
       "status": "hold",
       "layer": "template",
-      "semantic_type_key": null
+      "semantic_type_key": null,
+      "facets": []
     },
     {
       "id": "SBR",
       "name": "Sidebar",
       "status": "hold",
       "layer": "structure",
-      "semantic_type_key": null
+      "semantic_type_key": null,
+      "facets": []
     },
     {
       "id": "ENV",
       "name": "Environment selector",
       "status": "hold",
       "layer": "composite",
-      "semantic_type_key": null
+      "semantic_type_key": null,
+      "facets": []
     },
     {
       "id": "WRK",
       "name": "Working indicator",
       "status": "hold",
       "layer": "composite",
-      "semantic_type_key": null
+      "semantic_type_key": null,
+      "facets": []
     },
     {
       "id": "CPS",
       "name": "Composer",
       "status": "hold",
       "layer": "composite",
-      "semantic_type_key": null
+      "semantic_type_key": null,
+      "facets": []
     },
     {
       "id": "ADK",
       "name": "Admin dock",
       "status": "hold",
       "layer": "composite",
-      "semantic_type_key": null
+      "semantic_type_key": null,
+      "facets": []
     },
     {
       "id": "PLY",
       "name": "Audio player",
       "status": "hold",
       "layer": "composite",
-      "semantic_type_key": null
+      "semantic_type_key": null,
+      "facets": []
     },
     {
       "id": "CAP",
       "name": "Captions",
       "status": "hold",
       "layer": "composite",
-      "semantic_type_key": null
+      "semantic_type_key": null,
+      "facets": []
     },
     {
       "id": "TRK",
       "name": "Playlist",
       "status": "hold",
       "layer": "composite",
-      "semantic_type_key": null
+      "semantic_type_key": null,
+      "facets": []
     },
     {
       "id": "REL",
       "name": "Reel",
       "status": "hold",
       "layer": "composite",
-      "semantic_type_key": null
+      "semantic_type_key": null,
+      "facets": []
     },
     {
       "id": "MIX",
       "name": "Mixer",
       "status": "hold",
       "layer": "composite",
-      "semantic_type_key": null
+      "semantic_type_key": null,
+      "facets": []
     },
     {
       "id": "PRM",
       "name": "Parameters",
       "status": "hold",
       "layer": "composite",
-      "semantic_type_key": null
+      "semantic_type_key": null,
+      "facets": []
     },
     {
       "id": "STG",
       "name": "Render stages",
       "status": "hold",
       "layer": "composite",
-      "semantic_type_key": null
+      "semantic_type_key": null,
+      "facets": []
     },
     {
       "id": "THB",
       "name": "Thumbnails & link cards",
       "status": "hold",
       "layer": "segment",
-      "semantic_type_key": null
+      "semantic_type_key": null,
+      "facets": []
     },
     {
       "id": "SOC",
       "name": "Posts & stories",
       "status": "hold",
       "layer": "composite",
-      "semantic_type_key": null
+      "semantic_type_key": null,
+      "facets": []
     },
     {
       "id": "WAL",
       "name": "Home screen wallpapers",
       "status": "hold",
       "layer": "composite",
-      "semantic_type_key": null
+      "semantic_type_key": null,
+      "facets": []
     },
     {
       "id": "HDR",
       "name": "Profile headers",
       "status": "hold",
       "layer": "composite",
-      "semantic_type_key": null
+      "semantic_type_key": null,
+      "facets": []
     },
     {
       "id": "CVR",
       "name": "Cover art",
       "status": "hold",
       "layer": "composite",
-      "semantic_type_key": null
+      "semantic_type_key": null,
+      "facets": []
     },
     {
       "id": "BIZ",
       "name": "Business cards",
       "status": "hold",
       "layer": "composite",
-      "semantic_type_key": null
+      "semantic_type_key": null,
+      "facets": []
     },
     {
       "id": "SLD",
       "name": "Slide layouts",
       "status": "hold",
       "layer": "composite",
-      "semantic_type_key": null
+      "semantic_type_key": null,
+      "facets": []
     },
     {
       "id": "THM",
       "name": "Brand theme file",
       "status": "live",
       "layer": "setting",
-      "semantic_type_key": "json_object"
+      "semantic_type_key": "json_object",
+      "facets": []
     },
     {
       "id": "THS",
       "name": "Theme select",
       "status": "live",
       "layer": "segment",
-      "semantic_type_key": "choice"
+      "semantic_type_key": "choice",
+      "facets": []
     },
     {
       "id": "TML",
       "name": "Timelines",
       "status": "live",
       "layer": "composite",
-      "semantic_type_key": "timestamp"
+      "semantic_type_key": "timestamp",
+      "facets": []
     },
     {
       "id": "CAL",
       "name": "Calendar pickers",
       "status": "live",
       "layer": "composite",
-      "semantic_type_key": "date"
+      "semantic_type_key": "date",
+      "facets": []
     },
     {
       "id": "SBD",
       "name": "Board section",
       "status": "hold",
       "layer": "structure",
-      "semantic_type_key": null
+      "semantic_type_key": null,
+      "facets": []
     },
     {
       "id": "KEY",
       "name": "Key fields",
       "status": "live",
       "layer": "segment",
-      "semantic_type_key": "api_key_secret_ref"
+      "semantic_type_key": "api_key_secret_ref",
+      "facets": []
     },
     {
       "id": "BTN",
       "name": "Button",
       "status": "live",
       "layer": "segment",
-      "semantic_type_key": "computed_button"
+      "semantic_type_key": "computed_button",
+      "facets": [
+        "components",
+        "segments.a11y.focus",
+        "segments.a11y.name",
+        "segments.kind.control",
+        "segments.pattern.icon_only",
+        "segments.surface.interactive"
+      ]
     },
     {
       "id": "ACT",
       "name": "Action & link",
       "status": "live",
       "layer": "segment",
-      "semantic_type_key": "url"
+      "semantic_type_key": "url",
+      "facets": []
     },
     {
       "id": "MRK",
       "name": "Markers",
       "status": "live",
       "layer": "segment",
-      "semantic_type_key": "url"
+      "semantic_type_key": "url",
+      "facets": []
     },
     {
       "id": "BDG",
       "name": "Badge",
       "status": "live",
       "layer": "segment",
-      "semantic_type_key": "status"
+      "semantic_type_key": "status",
+      "facets": []
     },
     {
       "id": "HDL",
       "name": "Handle",
       "status": "live",
       "layer": "segment",
-      "semantic_type_key": "username"
+      "semantic_type_key": "username",
+      "facets": []
     },
     {
       "id": "ACR",
       "name": "Action rail",
       "status": "live",
       "layer": "composite",
-      "semantic_type_key": "computed_button"
+      "semantic_type_key": "computed_button",
+      "facets": []
     },
     {
       "id": "EYE",
       "name": "Eyebrow pill",
       "status": "live",
       "layer": "segment",
-      "semantic_type_key": "short_text"
+      "semantic_type_key": "short_text",
+      "facets": []
     },
     {
       "id": "CHP",
       "name": "Chips",
       "status": "live",
       "layer": "segment",
-      "semantic_type_key": "tags"
+      "semantic_type_key": "tags",
+      "facets": []
     },
     {
       "id": "CUB",
       "name": "Cubes",
       "status": "live",
       "layer": "segment",
-      "semantic_type_key": null
+      "semantic_type_key": "short_code",
+      "facets": [
+        "composites.kind.content"
+      ]
     },
     {
       "id": "AVT",
       "name": "Avatars",
       "status": "live",
       "layer": "segment",
-      "semantic_type_key": "image_asset"
+      "semantic_type_key": "image_asset",
+      "facets": []
     },
     {
       "id": "SCD",
       "name": "Social card",
       "status": "hold",
       "layer": "composite",
-      "semantic_type_key": null
+      "semantic_type_key": null,
+      "facets": []
     },
     {
       "id": "HGR",
       "name": "Heading group",
       "status": "live",
       "layer": "composite",
-      "semantic_type_key": "title"
+      "semantic_type_key": "title",
+      "facets": []
     },
     {
       "id": "MLN",
       "name": "Meta line",
       "status": "live",
       "layer": "composite",
-      "semantic_type_key": null
+      "semantic_type_key": "json_object",
+      "facets": [
+        "composites.kind.collection"
+      ]
     },
     {
       "id": "XPL",
       "name": "Exploded view",
       "status": "live",
       "layer": "composite",
-      "semantic_type_key": null
+      "semantic_type_key": "design_ref",
+      "facets": [
+        "composites.kind.container"
+      ]
     },
     {
       "id": "LGS",
       "name": "Logo strip",
       "status": "live",
       "layer": "composite",
-      "semantic_type_key": "image_asset"
+      "semantic_type_key": "image_asset",
+      "facets": []
     },
     {
       "id": "CRD",
       "name": "Card in a ruled grid",
       "status": "live",
       "layer": "composite",
-      "semantic_type_key": null
+      "semantic_type_key": "entity_reference",
+      "facets": [
+        "composites.kind.container"
+      ]
     },
     {
       "id": "TIL",
       "name": "Tiles",
       "status": "live",
       "layer": "composite",
-      "semantic_type_key": null
+      "semantic_type_key": "entity_reference",
+      "facets": [
+        "composites.kind.container"
+      ]
     },
     {
       "id": "NOD",
       "name": "Node",
       "status": "live",
       "layer": "segment",
-      "semantic_type_key": null
+      "semantic_type_key": "status",
+      "facets": [
+        "composites.kind.content"
+      ]
     },
     {
       "id": "RAL",
       "name": "Rail",
       "status": "live",
       "layer": "segment",
-      "semantic_type_key": null
+      "semantic_type_key": null,
+      "facets": [
+        "segments.kind.layout"
+      ]
     },
     {
       "id": "STM",
       "name": "Stamp",
       "status": "live",
       "layer": "segment",
-      "semantic_type_key": "status"
+      "semantic_type_key": "status",
+      "facets": []
     },
     {
       "id": "STA",
       "name": "Stats strip",
       "status": "live",
       "layer": "composite",
-      "semantic_type_key": "number_(decimal)"
+      "semantic_type_key": "number_(decimal)",
+      "facets": []
     },
     {
       "id": "CKL",
       "name": "Checklist",
       "status": "live",
       "layer": "composite",
-      "semantic_type_key": "checkbox"
+      "semantic_type_key": "checkbox",
+      "facets": []
     },
     {
       "id": "STP",
       "name": "Steps",
       "status": "live",
       "layer": "segment",
-      "semantic_type_key": "lifecycle_stage"
+      "semantic_type_key": "lifecycle_stage",
+      "facets": []
     },
     {
       "id": "CAR",
       "name": "Carousel",
       "status": "live",
       "layer": "composite",
-      "semantic_type_key": null
+      "semantic_type_key": "image_asset",
+      "facets": [
+        "composites.kind.collection"
+      ]
     },
     {
       "id": "DEK",
       "name": "Stacking deck",
       "status": "hold",
       "layer": "composite",
-      "semantic_type_key": null
+      "semantic_type_key": null,
+      "facets": []
     },
     {
       "id": "MBR",
       "name": "Member card",
       "status": "hold",
       "layer": "composite",
-      "semantic_type_key": null
+      "semantic_type_key": null,
+      "facets": []
     },
     {
       "id": "STY",
       "name": "Story card",
       "status": "hold",
       "layer": "composite",
-      "semantic_type_key": null
+      "semantic_type_key": null,
+      "facets": []
     },
     {
       "id": "SPD",
       "name": "Speed blur",
       "status": "hold",
       "layer": "setting",
-      "semantic_type_key": null
+      "semantic_type_key": null,
+      "facets": []
     },
     {
       "id": "DTH",
       "name": "Dither",
       "status": "hold",
       "layer": "setting",
-      "semantic_type_key": null
+      "semantic_type_key": null,
+      "facets": []
     },
     {
       "id": "LST",
       "name": "List & timeline",
       "status": "live",
       "layer": "composite",
-      "semantic_type_key": null
+      "semantic_type_key": "entity_reference",
+      "facets": [
+        "composites.kind.collection"
+      ]
     },
     {
       "id": "CHT",
       "name": "Chat",
       "status": "hold",
       "layer": "composite",
-      "semantic_type_key": null
+      "semantic_type_key": null,
+      "facets": []
     },
     {
       "id": "FOL",
       "name": "Text fold",
       "status": "live",
       "layer": "segment",
-      "semantic_type_key": "long_text"
+      "semantic_type_key": "long_text",
+      "facets": []
     },
     {
       "id": "IMS",
       "name": "Image stack",
       "status": "live",
       "layer": "composite",
-      "semantic_type_key": "image_asset"
+      "semantic_type_key": "image_asset",
+      "facets": []
     },
     {
       "id": "DET",
       "name": "Code and divider",
       "status": "live",
       "layer": "segment",
-      "semantic_type_key": null
+      "semantic_type_key": "code",
+      "facets": [
+        "composites.kind.content"
+      ]
     },
     {
       "id": "TIR",
       "name": "Pricing tiers",
       "status": "live",
       "layer": "composite",
-      "semantic_type_key": "fiat_amount"
+      "semantic_type_key": "fiat_amount",
+      "facets": []
     },
     {
       "id": "FEA",
       "name": "Features",
       "status": "live",
       "layer": "composite",
-      "semantic_type_key": null
+      "semantic_type_key": "entity_reference",
+      "facets": [
+        "composites.kind.collection"
+      ]
     },
     {
       "id": "TST",
       "name": "Testimonial",
       "status": "live",
       "layer": "composite",
-      "semantic_type_key": "long_text"
+      "semantic_type_key": "long_text",
+      "facets": []
     },
     {
       "id": "CAT",
       "name": "Card catalog",
       "status": "hold",
       "layer": "composite",
-      "semantic_type_key": null
+      "semantic_type_key": null,
+      "facets": []
     },
     {
       "id": "DCK",
       "name": "Floating bar",
       "status": "hold",
       "layer": "composite",
-      "semantic_type_key": null
+      "semantic_type_key": null,
+      "facets": []
     },
     {
       "id": "FAB",
       "name": "Floating action bar",
       "status": "hold",
       "layer": "composite",
-      "semantic_type_key": null
+      "semantic_type_key": null,
+      "facets": []
     },
     {
       "id": "TAB",
       "name": "Tabs",
       "status": "live",
       "layer": "composite",
-      "semantic_type_key": null
+      "semantic_type_key": "choice",
+      "facets": [
+        "segments.kind.control"
+      ]
     },
     {
       "id": "NAV",
       "name": "Navigation",
       "status": "live",
       "layer": "composite",
-      "semantic_type_key": "url"
+      "semantic_type_key": "url",
+      "facets": []
     },
     {
       "id": "MEG",
       "name": "Mega panel",
       "status": "live",
       "layer": "composite",
-      "semantic_type_key": "url"
+      "semantic_type_key": "url",
+      "facets": []
     },
     {
       "id": "DRW",
       "name": "Drawer",
       "status": "live",
       "layer": "composite",
-      "semantic_type_key": null
+      "semantic_type_key": "url",
+      "facets": [
+        "composites.kind.container"
+      ]
     },
     {
       "id": "PRF",
       "name": "Profile picker",
       "status": "hold",
       "layer": "composite",
-      "semantic_type_key": null
+      "semantic_type_key": null,
+      "facets": []
     },
     {
       "id": "DRP",
       "name": "Menu",
       "status": "live",
       "layer": "component",
-      "semantic_type_key": "choice"
+      "semantic_type_key": "choice",
+      "facets": []
     },
     {
       "id": "TBR",
       "name": "Tab bar",
       "status": "hold",
       "layer": "composite",
-      "semantic_type_key": null
+      "semantic_type_key": null,
+      "facets": []
     },
     {
       "id": "ACC",
       "name": "Accordion",
       "status": "live",
       "layer": "composite",
-      "semantic_type_key": "long_text"
+      "semantic_type_key": "long_text",
+      "facets": []
     },
     {
       "id": "DLG",
       "name": "Dialog, menu, toast",
       "status": "live",
       "layer": "composite",
-      "semantic_type_key": null
+      "semantic_type_key": "rich_text",
+      "facets": [
+        "composites.kind.container"
+      ]
     },
     {
       "id": "IND",
       "name": "Indicator",
       "status": "live",
       "layer": "segment",
-      "semantic_type_key": "status"
+      "semantic_type_key": "status",
+      "facets": []
     },
     {
       "id": "FBK",
       "name": "Feedback",
       "status": "live",
       "layer": "segment",
-      "semantic_type_key": null
+      "semantic_type_key": "percentage",
+      "facets": [
+        "components.kind.feedback"
+      ]
     },
     {
       "id": "EMP",
       "name": "Empty state & banner",
       "status": "live",
       "layer": "composite",
-      "semantic_type_key": null
+      "semantic_type_key": "rich_text",
+      "facets": [
+        "composites.kind.container"
+      ]
     },
     {
       "id": "SDC",
       "name": "Record sidecar",
       "status": "hold",
       "layer": "template",
-      "semantic_type_key": null
+      "semantic_type_key": null,
+      "facets": []
     },
     {
       "id": "SDD",
       "name": "Sidecar as a drawer",
       "status": "hold",
       "layer": "template",
-      "semantic_type_key": null
+      "semantic_type_key": null,
+      "facets": []
     },
     {
       "id": "SCT",
       "name": "Section shell",
       "status": "hold",
       "layer": "structure",
-      "semantic_type_key": null
+      "semantic_type_key": null,
+      "facets": []
     },
     {
       "id": "SPR",
       "name": "Properties section",
       "status": "hold",
       "layer": "structure",
-      "semantic_type_key": null
+      "semantic_type_key": null,
+      "facets": []
     },
     {
       "id": "SRC",
       "name": "Records section",
       "status": "hold",
       "layer": "structure",
-      "semantic_type_key": null
+      "semantic_type_key": null,
+      "facets": []
     },
     {
       "id": "STT",
       "name": "Timetable section",
       "status": "hold",
       "layer": "structure",
-      "semantic_type_key": null
+      "semantic_type_key": null,
+      "facets": []
     },
     {
       "id": "STL",
       "name": "Timeline section",
       "status": "hold",
       "layer": "structure",
-      "semantic_type_key": null
+      "semantic_type_key": null,
+      "facets": []
     },
     {
       "id": "SCH",
       "name": "Chat section",
       "status": "hold",
       "layer": "structure",
-      "semantic_type_key": null
+      "semantic_type_key": null,
+      "facets": []
     },
     {
       "id": "SAC",
       "name": "Activity section",
       "status": "hold",
       "layer": "structure",
-      "semantic_type_key": null
+      "semantic_type_key": null,
+      "facets": []
     },
     {
       "id": "SLG",
       "name": "Log section",
       "status": "hold",
       "layer": "structure",
-      "semantic_type_key": null
+      "semantic_type_key": null,
+      "facets": []
     },
     {
       "id": "SPM",
       "name": "Prompts section",
       "status": "hold",
       "layer": "structure",
-      "semantic_type_key": null
+      "semantic_type_key": null,
+      "facets": []
     },
     {
       "id": "SMT",
       "name": "Metrics section",
       "status": "hold",
       "layer": "structure",
-      "semantic_type_key": null
+      "semantic_type_key": null,
+      "facets": []
     },
     {
       "id": "SLK",
       "name": "Links section",
       "status": "hold",
       "layer": "structure",
-      "semantic_type_key": null
+      "semantic_type_key": null,
+      "facets": []
     },
     {
       "id": "SFL",
       "name": "Files section",
       "status": "hold",
       "layer": "structure",
-      "semantic_type_key": null
+      "semantic_type_key": null,
+      "facets": []
     },
     {
       "id": "SFM",
       "name": "Form section",
       "status": "hold",
       "layer": "structure",
-      "semantic_type_key": null
+      "semantic_type_key": null,
+      "facets": []
     },
     {
       "id": "SSG",
       "name": "Stage section",
       "status": "hold",
       "layer": "structure",
-      "semantic_type_key": null
+      "semantic_type_key": null,
+      "facets": []
     },
     {
       "id": "SCO",
       "name": "Code section",
       "status": "hold",
       "layer": "structure",
-      "semantic_type_key": null
+      "semantic_type_key": null,
+      "facets": []
     },
     {
       "id": "SDO",
       "name": "Document section",
       "status": "hold",
       "layer": "structure",
-      "semantic_type_key": null
+      "semantic_type_key": null,
+      "facets": []
     },
     {
       "id": "STR",
       "name": "Tree section",
       "status": "hold",
       "layer": "structure",
-      "semantic_type_key": null
+      "semantic_type_key": null,
+      "facets": []
     },
     {
       "id": "SGA",
       "name": "Gallery section",
       "status": "hold",
       "layer": "structure",
-      "semantic_type_key": null
+      "semantic_type_key": null,
+      "facets": []
     },
     {
       "id": "SMX",
       "name": "Matrix section",
       "status": "hold",
       "layer": "structure",
-      "semantic_type_key": null
+      "semantic_type_key": null,
+      "facets": []
     },
     {
       "id": "SCV",
       "name": "Chart section",
       "status": "hold",
       "layer": "structure",
-      "semantic_type_key": null
+      "semantic_type_key": null,
+      "facets": []
     },
     {
       "id": "SDF",
       "name": "Diff section",
       "status": "hold",
       "layer": "structure",
-      "semantic_type_key": null
+      "semantic_type_key": null,
+      "facets": []
     },
     {
       "id": "TPL",
       "name": "Page templates",
       "status": "hold",
       "layer": "template",
-      "semantic_type_key": null
+      "semantic_type_key": null,
+      "facets": []
     },
     {
       "id": "TMR",
       "name": "Landing metric row",
       "status": "hold",
       "layer": "composite",
-      "semantic_type_key": null
+      "semantic_type_key": null,
+      "facets": []
     },
     {
       "id": "REF",
       "name": "Reference cell",
       "status": "hold",
       "layer": "composite",
-      "semantic_type_key": null
+      "semantic_type_key": null,
+      "facets": []
     },
     {
       "id": "SCR",
       "name": "Chip rules",
       "status": "hold",
       "layer": "segment",
-      "semantic_type_key": null
+      "semantic_type_key": null,
+      "facets": []
     }
+  ],
+  "semantic_exempt_facets": [
+    "segments.kind.layout"
   ]
 }
