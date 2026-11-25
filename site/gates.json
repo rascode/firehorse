@@ -16,6 +16,11 @@
       "key": "component-semantic-type",
       "label": "Every component has a semantic type",
       "fails_build": true
+    },
+    {
+      "key": "class-conformance",
+      "label": "Every public page uses Firehorse classes only",
+      "fails_build": false
     }
   ],
   "templates": [

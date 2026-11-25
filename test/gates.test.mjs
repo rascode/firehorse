@@ -19,8 +19,9 @@ const allFail = (data) => ({ ...data, gates: data.gates.map((g) => ({ ...g, fail
 let n = 0;
 const t = (name, fn) => { fn(); n++; };
 
-t("today's export has the three gates, a template per depth and per page type, and the rules", () => {
-  assert.deepEqual(today.gates.map((g) => g.key), ["page-template", "page-listed", "component-semantic-type"]);
+t("today's export has the four gates, a template per depth and per page type, and the rules", () => {
+  assert.deepEqual(today.gates.map((g) => g.key), ["page-template", "page-listed", "component-semantic-type", "class-conformance"]);
+  assert.equal(today.gates.find((g) => g.key === "class-conformance").fails_build, false, "class-conformance reports first (migration 525)");
   assert.deepEqual(today.templates.filter((x) => x.kind === "depth").map((x) => x.depth), [1, 2, 3, 4, 5, 6, 7]);
   for (const key of ["landing", "article", "legal", "form", "index", "system", "demo"]) {
     assert.ok(today.templates.some((x) => x.key === key && x.kind === "page_type"), `page type ${key} is seeded`);
@@ -117,3 +118,6 @@ t("the script exits 1 with one line per problem on the fixture, 0 on today's exp
 });
 
 console.log(`gates: ${n} tests pass`);
+
+// The class-conformance gate's own tests (scripts/conformance.mjs), run with the other gates.
+await import("./conformance.test.mjs");

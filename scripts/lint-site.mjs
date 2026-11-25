@@ -7,12 +7,16 @@
 //   Retired rule: a built page has no site-specimen__stage or site-specimen__preview class.
 //   Held frame rule: outside a stage (.site-stage, [data-specimen-stage], [data-demo]) no element carries a held
 //   class (heldClasses from plan() in scripts/builds.mjs). Every page but the home page (index.html, home-concept/, artifact.html) and admin/**.
+//   Class conformance (build gate class-conformance, scripts/conformance.mjs): every class on a public page is a
+//   Firehorse class. Each other class is a finding with its nearest Firehorse unit, written to site/dist/conformance.json
+//   for Helm › Firehorse › Conformance. It reports until Helm sets the gate to fail the build.
 // node scripts/lint-site.mjs [dir]   (default site/dist; exits 1 on any error)
-import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import { join, relative, dirname, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { elements } from "./release.mjs";
 import { plan } from "./builds.mjs";
+import { GATE_KEY, reportOf, scanLines, scanSite } from "./conformance.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -102,6 +106,12 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const dir = process.argv[2] ? join(root, process.argv[2]) : join(root, "site/dist");
   if (!existsSync(dir)) { console.error(`✗ lint-site: no ${relative(root, dir)} (run npm run site)`); process.exit(1); }
   const { errors, stages } = lintSite(dir);
+  const scan = await scanSite(dir);
+  // The report sits in the build it describes (site/dist is rebuilt by npm run site and by test/release.test.mjs).
+  writeFileSync(join(dir, "conformance.json"), JSON.stringify(reportOf(scan), null, 1) + "\n");
+  for (const line of scanLines(scan)) console.log(`${GATE_KEY}: ${line}`);
+  if (scan.findings.length && scan.gate.fails_build) errors.push(`${GATE_KEY}: ${scan.findings.length} non-Firehorse classes on public pages; decide them in Helm › Firehorse › Conformance`);
+  else if (scan.findings.length) console.warn(`${GATE_KEY}: report, ${scan.findings.length} (${scan.gate.in_helm ? "Helm sets this gate to report" : "not in site/gates.json yet, so it reports"}); the queue is Helm › Firehorse › Conformance`);
   if (errors.length) { console.error(errors.join("\n") + `\n\n✗ lint-site: ${errors.length} error(s)`); process.exit(1); }
   console.log(`✓ lint-site: ${stages} specimen stages, no site-* class inside one, every stage is site-stage fill or inline, no retired preview class, every demo stage carries the frame, no held class outside a stage`);
 }
