@@ -1,37 +1,84 @@
-// Build gates (migration 515): scripts/check-gates.mjs passes on today's site/gates.json and pages on disk,
-// and fails on a fixture with a live page that has no template, a page on disk Helm does not list and a live
-// family with no semantic type.
+// Build gates (migrations 515, 516): scripts/check-gates.mjs passes on today's site/gates.json, pages on disk and
+// page census, and fails on a fixture with a live page that resolves to no template, a page on disk Helm does
+// not list and a live family with no semantic type. Templates resolve by depth in the level tree, else by page
+// type: the page's own source, else the first path rule, else Article.
 //   node test/gates.test.mjs
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { checkGates, diskPages } from "../scripts/check-gates.mjs";
+import { censusOf, checkGates, diskPages, globMatch, resolvePages } from "../scripts/check-gates.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const today = JSON.parse(readFileSync(join(root, "site/gates.json"), "utf8"));
 const onDisk = diskPages();
-const failing = (gate, data, disk = onDisk) => checkGates(data, disk).failures.filter((f) => f.startsWith(`${gate}: `));
+const census = JSON.parse(readFileSync(join(root, "site/page-census.json"), "utf8")).pages;
+const failing = (gate, data, disk = onDisk, pages = census) => checkGates(data, disk, pages).failures.filter((f) => f.startsWith(`${gate}: `));
 const allFail = (data) => ({ ...data, gates: data.gates.map((g) => ({ ...g, fails_build: true })) });
 let n = 0;
 const t = (name, fn) => { fn(); n++; };
 
-t("today's export has the three gates, the catalog and the pages", () => {
+t("today's export has the three gates, a template per depth and per page type, and the rules", () => {
   assert.deepEqual(today.gates.map((g) => g.key), ["page-template", "page-listed", "component-semantic-type"]);
-  for (const key of ["settings", "segments", "composites", "components", "structures", "templates", "contact", "legal", "blog", "404"]) {
-    assert.ok(today.templates.some((x) => x.key === key), `template ${key} is seeded`);
+  assert.deepEqual(today.templates.filter((x) => x.kind === "depth").map((x) => x.depth), [1, 2, 3, 4, 5, 6, 7]);
+  for (const key of ["landing", "article", "legal", "form", "index", "system", "demo"]) {
+    assert.ok(today.templates.some((x) => x.key === key && x.kind === "page_type"), `page type ${key} is seeded`);
   }
-  assert.ok(today.pages.length >= 25 && today.components.length > 0);
+  assert.ok(today.rules.some((r) => r.glob === "/legal/**" && r.page_type === "legal"));
+  assert.ok(today.pages.length >= 25 && today.pages.every((p) => !("template_key" in p)), "no page stores a template");
+  assert.ok(today.components.length > 0);
 });
 
-t("page-template: passes on today's data; fails on a live page with no template, reports a held one", () => {
+// A small tree: a level landing, a category landing a hand page sits under, and pages the build drew below them.
+const drawn = (path, parent) => ({ path, file: null, meta: { parent }, release: "live", main: "" });
+const hand = (path, meta = {}, main = "") => ({ path, file: `site/pages${path}index.html`, meta, release: "live", main });
+const tree = censusOf([
+  hand("/settings/"), drawn("/settings/density/", "/settings/"), drawn("/settings/density/spacers/", "/settings/density/"),
+  drawn("/settings/density/spacers/sm/", "/settings/density/spacers/"),
+  drawn("/composites/cube/", "/composites/"), drawn("/composites/cube/cube-cards/", "/composites/"), hand("/composites/"),
+  hand("/pro/"), hand("/pro/keys/", { parent: "/pro/" }), drawn("/pro/keys/key-field/", "/pro/keys/"),
+  hand("/guidelines/"), hand("/guidelines/other-systems/", { parent: "/guidelines/" }),
+  hand("/about/"), hand("/legal/terms/"), hand("/legal/odd/", {}, '<div data-fh-page-type="form">'), hand("/x/", { pageType: "system" }),
+], ["/settings/", "/composites/", "/pro/keys/"], [{ path: "/playground.html", status: "hold", source_type: null }]);
+const at = (path, rows = resolvePages(today, tree)) => rows.find((p) => p.path === path);
+
+t("resolution by depth: landings are 1, then one level per address segment below the landing", () => {
+  const depth = (path) => tree.find((p) => p.path === path).depth;
+  assert.deepEqual(["/settings/", "/settings/density/", "/settings/density/spacers/", "/settings/density/spacers/sm/"].map(depth), [1, 2, 3, 4]);
+  assert.equal(depth("/composites/cube/cube-cards/"), 3, "a family filed in a directory sits below it");
+  assert.deepEqual(["/pro/keys/", "/pro/keys/key-field/"].map(depth), [1, 2], "a category landing deeper in the site is still Level 1");
+  assert.equal(depth("/guidelines/other-systems/"), null, "a hand page under a hand page is not in the tree");
+  assert.equal(depth("/pro/"), null);
+  assert.deepEqual(at("/settings/density/spacers/"), { path: "/settings/density/spacers/", status: "live", depth: 3, type: null, from: "depth", template: "level-3" });
+});
+
+t("resolution by type: source, then the first rule, then Article", () => {
+  assert.deepEqual([at("/about/").type, at("/about/").from], ["article", "default"]);
+  assert.deepEqual([at("/legal/terms/").type, at("/legal/terms/").from], ["legal", "rule"], "a path rule beats the default");
+  assert.deepEqual([at("/legal/odd/").type, at("/legal/odd/").from], ["form", "source"], "a source type beats a rule");
+  assert.deepEqual([at("/x/").type, at("/x/").from], ["system", "source"], "pageType in @meta is a source type");
+  assert.deepEqual([at("/pro/").type, at("/playground.html").type, at("/guidelines/other-systems/").type], ["landing", "demo", "article"]);
+  const first = { ...today, rules: [{ glob: "/legal/terms/", page_type: "index", sort_order: 1 }, ...today.rules] };
+  assert.equal(at("/legal/terms/", resolvePages(first, tree)).type, "index", "the first rule by sort order wins");
+  assert.ok(globMatch("/legal/**", "/legal/") && globMatch("/legal/**", "/legal/a/b/") && globMatch("/*.html", "/p.html"));
+  assert.ok(!globMatch("/*.html", "/a/p.html") && !globMatch("/pro/", "/pro/keys/"));
+});
+
+t("page-template: passes on today's census; fails on a live page at a depth or of a type with no template", () => {
   assert.deepEqual(failing("page-template", today), []);
-  const fixture = { ...today, pages: [...today.pages, { path: "/fixture-live/", status: "live", template_key: null }, { path: "/fixture-held/", status: "hold", template_key: null }] };
-  assert.deepEqual(failing("page-template", fixture), ["page-template: /fixture-live/ (live) has no template; set it in Helm › Firehorse › Templates"]);
-  assert.ok(checkGates(fixture, onDisk).reports.get("page-template").some((l) => l.startsWith("/fixture-held/")));
-  const unknown = { ...today, pages: [{ path: "/", status: "live", template_key: "nope" }] };
-  assert.equal(failing("page-template", unknown, []).length, 1, "a template not in the catalog fails");
+  const noL2 = { ...today, templates: today.templates.filter((x) => x.depth !== 2) };
+  assert.deepEqual(failing("page-template", noL2, [], tree), [
+    "page-template: /composites/cube/ (live) is at Level 2, which has no template; add it in Helm › Firehorse › Templates",
+    "page-template: /pro/keys/key-field/ (live) is at Level 2, which has no template; add it in Helm › Firehorse › Templates",
+    "page-template: /settings/density/ (live) is at Level 2, which has no template; add it in Helm › Firehorse › Templates",
+  ]);
+  assert.ok(failing("page-template", noL2).length > 0, "today's census has live Level 2 pages");
+  const oddType = [...tree, { path: "/odd-held/", status: "hold", depth: null, source_type: "nope" }, { path: "/odd/", status: "live", depth: null, source_type: "nope" }];
+  assert.deepEqual(failing("page-template", today, [], oddType), ["page-template: /odd/ (live) is page type nope (source), which has no template; add it in Helm › Firehorse › Templates"]);
+  assert.ok(checkGates(today, [], oddType).reports.get("page-template").some((l) => l.startsWith("/odd-held/")), "a held page is reported");
+  const noArticle = { ...today, templates: today.templates.filter((x) => x.key !== "article") };
+  assert.ok(failing("page-template", noArticle, [], tree).some((f) => f.includes("/about/ (live) is page type article (default)")));
 });
 
 t("page-listed: passes on today's data; fails on a page on disk that Helm does not list", () => {
@@ -56,13 +103,14 @@ t("the script exits 1 with one line per problem on the fixture, 0 on today's exp
   const dir = join(root, "test/.gates-fixture");
   mkdirSync(dir, { recursive: true });
   const file = join(dir, "gates.json");
-  const fixture = allFail({ ...today, pages: [...today.pages, { path: "/fixture-live/", status: "live", template_key: null }],
+  const fixture = allFail({ ...today, templates: today.templates.filter((x) => x.depth !== 4),
     components: [...today.components.filter((c) => c.semantic_type_key), { id: "ZZZ", name: "Fixture", status: "live", layer: "component", semantic_type_key: null }] });
   writeFileSync(file, JSON.stringify(fixture));
   const bad = spawnSync(process.execPath, [join(root, "scripts/check-gates.mjs"), "--gates", file], { encoding: "utf8" });
   rmSync(dir, { recursive: true, force: true });
   assert.equal(bad.status, 1);
-  assert.match(bad.stderr, /check-gates: 2 problem\(s\)\n  page-template: \/fixture-live\/[^\n]*\n  component-semantic-type: ZZZ /);
+  assert.match(bad.stderr, /check-gates: \d+ problem\(s\)\n  page-template: \/[^\n]* is at Level 4, which has no template[^]*\n  component-semantic-type: ZZZ /);
+  assert.match(ok.stdout, /check-gates: Level 4 → level-4: \d+ pages/);
 });
 
 console.log(`gates: ${n} tests pass`);

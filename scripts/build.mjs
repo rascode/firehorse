@@ -13,10 +13,8 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 execFileSync(process.execPath, [join(root, "scripts/export-rig.mjs")], { stdio: "inherit" });
 // Dependency gate: only approved packages, and src imports nothing from outside Firehorse.
 execFileSync(process.execPath, [join(root, "scripts/check-deps.mjs")], { stdio: "inherit" });
-// Build gates from Helm: refresh site/gates.json, then every live page has a template, every page on disk
-// is in Helm, every live family has a semantic type.
+// Build gates from Helm: refresh site/gates.json now; they are checked once the Index is written (below).
 execFileSync(process.execPath, [join(root, "scripts/export-gates.mjs")], { stdio: "inherit" });
-execFileSync(process.execPath, [join(root, "scripts/check-gates.mjs")], { stdio: "inherit" });
 const src = join(root, "src");
 const dist = join(root, "dist");
 mkdirSync(join(dist, "themes"), { recursive: true });
@@ -42,6 +40,9 @@ const sizes = {};
 // Index, so the Index is written first, straight from the docs pages (gen-index --dist: the two index.json files,
 // no ledger, no agent docs). That keeps `npm run build` working on a clean dist.
 execFileSync(process.execPath, [join(root, "scripts/gen-index.mjs"), "--dist"], { stdio: "inherit" });
+// Build gates: every live page resolves to a template (by depth in the level tree, else by page type; the family
+// pages come from the Index just written), every page on disk is in Helm, every live family has a semantic type.
+execFileSync(process.execPath, [join(root, "scripts/check-gates.mjs")], { stdio: "inherit" });
 const { plan, publicEntry, stripHeld, rebaseArt, bundleFrom, PUBLIC_ENTRY } = await import("./builds.mjs");
 const full = join(dist, "full");
 mkdirSync(full, { recursive: true });

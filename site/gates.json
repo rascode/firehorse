@@ -1,10 +1,10 @@
 {
-  "note": "Exported from Helm (firehorse.build_gates, page_templates, pages, components) by scripts/export-gates.mjs. Do not edit; change it in Helm.",
+  "note": "Exported from Helm (firehorse.build_gates, page_templates, page_type_rules, pages, components) by scripts/export-gates.mjs. Do not edit; change it in Helm.",
   "source": "helm",
   "gates": [
     {
       "key": "page-template",
-      "label": "Every live page has a template",
+      "label": "Every live page resolves to a template",
       "fails_build": true
     },
     {
@@ -20,282 +20,303 @@
   ],
   "templates": [
     {
-      "key": "settings",
-      "label": "Settings landing",
-      "level_key": "settings",
-      "template_item_path": "item.templates.settings.1",
-      "status": "live"
-    },
-    {
-      "key": "segments",
-      "label": "Segments landing",
-      "level_key": "segments",
-      "template_item_path": "item.templates.segments.1",
-      "status": "live"
-    },
-    {
-      "key": "composites",
-      "label": "Composites landing",
-      "level_key": "composites",
-      "template_item_path": "item.templates.composites.1",
-      "status": "live"
-    },
-    {
-      "key": "components",
-      "label": "Components landing",
-      "level_key": "components",
-      "template_item_path": "item.templates.components.1",
-      "status": "live"
-    },
-    {
-      "key": "structures",
-      "label": "Structures landing",
-      "level_key": "structures",
-      "template_item_path": "item.templates.structures.1",
-      "status": "live"
-    },
-    {
-      "key": "templates",
-      "label": "Templates landing",
-      "level_key": "templates",
-      "template_item_path": "item.templates.templates.1",
-      "status": "live"
-    },
-    {
-      "key": "home",
-      "label": "Home",
-      "level_key": null,
-      "template_item_path": "item.templates.home.1",
-      "status": "live"
-    },
-    {
-      "key": "docs",
-      "label": "Docs page",
-      "level_key": null,
-      "template_item_path": "item.templates.page.1",
-      "status": "live"
-    },
-    {
-      "key": "category",
-      "label": "Category page",
-      "level_key": null,
+      "key": "level-1",
+      "label": "Level 1 · Landing",
+      "kind": "depth",
+      "depth": 1,
       "template_item_path": "item.templates.category.1",
       "status": "live"
     },
     {
-      "key": "contact",
-      "label": "Contact",
-      "level_key": null,
-      "template_item_path": "item.templates.contact.1",
+      "key": "level-2",
+      "label": "Level 2 · Family",
+      "kind": "depth",
+      "depth": 2,
+      "template_item_path": null,
+      "status": "live"
+    },
+    {
+      "key": "level-3",
+      "label": "Level 3 · Group",
+      "kind": "depth",
+      "depth": 3,
+      "template_item_path": null,
+      "status": "live"
+    },
+    {
+      "key": "level-4",
+      "label": "Level 4 · Variant",
+      "kind": "depth",
+      "depth": 4,
+      "template_item_path": null,
+      "status": "live"
+    },
+    {
+      "key": "level-5",
+      "label": "Level 5 · Variant view",
+      "kind": "depth",
+      "depth": 5,
+      "template_item_path": null,
+      "status": "live"
+    },
+    {
+      "key": "level-6",
+      "label": "Level 6",
+      "kind": "depth",
+      "depth": 6,
+      "template_item_path": null,
+      "status": "hold"
+    },
+    {
+      "key": "level-7",
+      "label": "Level 7",
+      "kind": "depth",
+      "depth": 7,
+      "template_item_path": null,
+      "status": "hold"
+    },
+    {
+      "key": "landing",
+      "label": "Landing",
+      "kind": "page_type",
+      "depth": null,
+      "template_item_path": "item.templates.home.1",
+      "status": "live"
+    },
+    {
+      "key": "article",
+      "label": "Article",
+      "kind": "page_type",
+      "depth": null,
+      "template_item_path": "item.templates.page.1",
       "status": "live"
     },
     {
       "key": "legal",
       "label": "Legal",
-      "level_key": null,
+      "kind": "page_type",
+      "depth": null,
       "template_item_path": "item.templates.legal.1",
       "status": "live"
     },
     {
-      "key": "blog",
-      "label": "Blog",
-      "level_key": null,
+      "key": "form",
+      "label": "Form",
+      "kind": "page_type",
+      "depth": null,
+      "template_item_path": "item.templates.contact.1",
+      "status": "live"
+    },
+    {
+      "key": "index",
+      "label": "Index",
+      "kind": "page_type",
+      "depth": null,
       "template_item_path": "item.templates.blog.1",
       "status": "live"
     },
     {
-      "key": "404",
-      "label": "Not found",
-      "level_key": null,
+      "key": "system",
+      "label": "System",
+      "kind": "page_type",
+      "depth": null,
       "template_item_path": "item.templates.not-found.1",
       "status": "live"
+    },
+    {
+      "key": "demo",
+      "label": "Demo",
+      "kind": "page_type",
+      "depth": null,
+      "template_item_path": null,
+      "status": "hold"
+    }
+  ],
+  "rules": [
+    {
+      "glob": "/legal/**",
+      "page_type": "legal",
+      "sort_order": 10
+    },
+    {
+      "glob": "/licensing/**",
+      "page_type": "legal",
+      "sort_order": 20
+    },
+    {
+      "glob": "/",
+      "page_type": "landing",
+      "sort_order": 30
+    },
+    {
+      "glob": "/pro/",
+      "page_type": "landing",
+      "sort_order": 40
+    },
+    {
+      "glob": "/stable/",
+      "page_type": "index",
+      "sort_order": 50
+    },
+    {
+      "glob": "/*.html",
+      "page_type": "demo",
+      "sort_order": 60
+    },
+    {
+      "glob": "/*-concept/",
+      "page_type": "demo",
+      "sort_order": 70
     }
   ],
   "pages": [
     {
       "path": "/",
-      "status": "live",
-      "template_key": "home"
+      "status": "live"
     },
     {
       "path": "/guidelines/",
-      "status": "live",
-      "template_key": "docs"
+      "status": "live"
     },
     {
       "path": "/guidelines/other-systems/",
-      "status": "live",
-      "template_key": "docs"
+      "status": "live"
     },
     {
       "path": "/agents/",
-      "status": "live",
-      "template_key": "docs"
+      "status": "live"
     },
     {
       "path": "/developer/",
-      "status": "live",
-      "template_key": "docs"
+      "status": "live"
     },
     {
       "path": "/pro/",
-      "status": "live",
-      "template_key": "docs"
+      "status": "live"
     },
     {
       "path": "/stable/",
-      "status": "live",
-      "template_key": "docs"
+      "status": "live"
     },
     {
       "path": "/references/",
-      "status": "hold",
-      "template_key": "docs"
+      "status": "hold"
     },
     {
       "path": "/open/",
-      "status": "hold",
-      "template_key": "docs"
+      "status": "hold"
     },
     {
       "path": "/home-concept/",
-      "status": "live",
-      "template_key": "home"
+      "status": "live"
     },
     {
       "path": "/data/display-rules/",
-      "status": "hold",
-      "template_key": "docs"
+      "status": "hold"
     },
     {
       "path": "/playground.html",
-      "status": "hold",
-      "template_key": null
+      "status": "hold"
     },
     {
       "path": "/business-concept.html",
-      "status": "hold",
-      "template_key": null
+      "status": "hold"
     },
     {
       "path": "/dashboard-v2.html",
-      "status": "hold",
-      "template_key": null
+      "status": "hold"
     },
     {
       "path": "/helm-concept.html",
-      "status": "hold",
-      "template_key": null
+      "status": "hold"
     },
     {
       "path": "/fireharchy/",
-      "status": "live",
-      "template_key": "docs"
+      "status": "live"
     },
     {
       "path": "/settings/",
-      "status": "live",
-      "template_key": "settings"
+      "status": "live"
     },
     {
       "path": "/segments/",
-      "status": "live",
-      "template_key": "segments"
+      "status": "live"
     },
     {
       "path": "/composites/",
-      "status": "live",
-      "template_key": "composites"
+      "status": "live"
     },
     {
       "path": "/components/",
-      "status": "live",
-      "template_key": "components"
+      "status": "live"
     },
     {
       "path": "/structures/",
-      "status": "hold",
-      "template_key": "structures"
+      "status": "hold"
     },
     {
       "path": "/templates/",
-      "status": "hold",
-      "template_key": "templates"
+      "status": "hold"
     },
     {
       "path": "/licensing/",
-      "status": "live",
-      "template_key": "legal"
+      "status": "live"
     },
     {
       "path": "/legal/",
-      "status": "live",
-      "template_key": "legal"
+      "status": "live"
     },
     {
       "path": "/foundations/",
-      "status": "live",
-      "template_key": "category"
+      "status": "live"
     },
     {
       "path": "/motion/",
-      "status": "live",
-      "template_key": "category"
+      "status": "live"
     },
     {
       "path": "/layout/",
-      "status": "live",
-      "template_key": "category"
+      "status": "live"
     },
     {
       "path": "/forms/",
-      "status": "live",
-      "template_key": "category"
+      "status": "live"
     },
     {
       "path": "/data/",
-      "status": "live",
-      "template_key": "category"
+      "status": "live"
     },
     {
       "path": "/commerce/",
-      "status": "live",
-      "template_key": "category"
+      "status": "live"
     },
     {
       "path": "/finance/",
-      "status": "hold",
-      "template_key": "category"
+      "status": "hold"
     },
     {
       "path": "/admin/",
-      "status": "hold",
-      "template_key": "category"
+      "status": "hold"
     },
     {
       "path": "/audio/",
-      "status": "hold",
-      "template_key": "category"
+      "status": "hold"
     },
     {
       "path": "/media/",
-      "status": "hold",
-      "template_key": "category"
+      "status": "hold"
     },
     {
       "path": "/theming/",
-      "status": "live",
-      "template_key": "category"
+      "status": "live"
     },
     {
       "path": "/pro/project-management/",
-      "status": "live",
-      "template_key": "category"
+      "status": "live"
     },
     {
       "path": "/pro/keys/",
-      "status": "live",
-      "template_key": "category"
+      "status": "live"
     }
   ],
   "components": [
