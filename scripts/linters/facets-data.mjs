@@ -7,7 +7,20 @@
  * recording_level_key = Firehorse level that records/owns the facet (public level landing table).
  */
 
-export const FACET_NAMESPACES = ["layer", "kind", "surface", "a11y", "motion", "pattern", "scope"];
+export const FACET_NAMESPACES = ["layer", "kind", "surface", "a11y", "motion", "pattern", "scope", "value"];
+
+/** The level key that makes a semantic type a facet unit (migration 519): unit_id = semantic_type_key, value facets only. */
+export const SEMANTIC_TYPE_UNIT = "semantic_types";
+
+/**
+ * A semantic type's value facets (components.value.*) from the export (semantic_type_facets, migration 519).
+ * @param {{ semantic_type_facets?: Record<string, Array<string | { key: string }>> }} exp
+ * @param {string | null | undefined} typeKey
+ */
+export function valueFacetsOf(exp, typeKey) {
+  if (!typeKey) return [];
+  return (exp.semantic_type_facets?.[typeKey] ?? []).map((f) => (typeof f === "string" ? f : f.key));
+}
 
 /** @param {string} level @param {...string} parts */
 export function facetKey(level, ...parts) {
@@ -241,12 +254,16 @@ export function ruleFacetRows() {
 /**
  * Offline resolve (same policy as DB resolver).
  * @param {{ rules: any[], overrides?: any[] }} exp
- * @param {{ unitLevelKey: string, unitId: string, facets: string[], subscriptions?: { action: string, rule_key: string }[] }} unit
+ * A unit presenting a semantic type (a component's semantic_type_key, or a semantic type itself) wears that type's
+ * value facets too, so a rule whose required facets are value facets covers every unit that presents the value.
+ * @param {{ unitLevelKey: string, unitId: string, facets: string[], semanticType?: string | null, subscriptions?: { action: string, rule_key: string }[] }} unit
  */
 export function resolveEffectiveRigOffline(exp, unit) {
+  const typeKey = unit.unitLevelKey === SEMANTIC_TYPE_UNIT ? unit.unitId : unit.semanticType;
   const facetSet = new Set([
     ...(LAYER_DEFAULT_FACETS[unit.unitLevelKey] ?? []),
-    ...unit.facets,
+    ...(unit.facets ?? []),
+    ...valueFacetsOf(exp, typeKey),
   ]);
   const byKey = new Map((exp.rules ?? []).map((r) => [r.key, r]));
   const rf = exp.rule_facets?.length ? exp.rule_facets : ruleFacetRows();
@@ -319,6 +336,7 @@ export function resolveEffectiveRigOffline(exp, unit) {
 
   return {
     unit,
+    semantic_type: typeKey ?? null,
     facets: [...facetSet].sort(),
     rules: [...attached.values()].sort((a, b) =>
       String(a.rule.rubric_id).localeCompare(String(b.rule.rubric_id), undefined, { numeric: true }),

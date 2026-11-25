@@ -1,6 +1,7 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { exempt, finding } from "./css-context.mjs";
+import * as VALUES from "../../src/js/values.js";
 
 /**
  * Run one rule's check against CSS context.
@@ -41,6 +42,8 @@ export function runCheck(rule, ctx) {
       return checkReducedMotion(rule, check, ctx);
     case "css_no_infinite_decorative":
       return checkInfiniteDecorative(rule, check, ctx);
+    case "value_facet_render":
+      return checkValueFacetRender(rule, check, ctx);
     case "file_exists":
       return checkFileExists(rule, check, ctx);
     case "registry_integrity":
@@ -291,6 +294,85 @@ function checkFileExists(rule, check, ctx) {
   const any = (check.paths ?? []).some((p) => existsSync(join(root, p)));
   if (!any) out.push(finding(rule, "(package)", `missing ${(check.paths ?? []).join(" or ")}`));
   return out;
+}
+
+/*
+ * RIG rules on value facets (idea #220, migration 521): check.facet names a value facet, check.render what the
+ * value renderer does for every semantic type wearing it, check.css the declarations that make it show.
+ * The renderer (ctx.values, default src/js/values.js) draws a sample of each such type in each check.contexts
+ * context, and the markup must carry the render; a Helm type that Firehorse does not publish is skipped.
+ */
+function checkValueFacetRender(rule, check, ctx) {
+  const out = [];
+  const v = ctx.values ?? VALUES;
+  for (const c of check.css ?? []) {
+    const f = ctx.files.find((x) => x.rel === c.path);
+    if (f && !hasDeclaration(f.css, c.selector, c.declaration)) {
+      out.push(finding(rule, c.path, `${c.selector} does not set ${c.declaration}`));
+    }
+  }
+  const render = check.render ?? {};
+  const types = Object.entries(ctx.semanticTypeFacets ?? {})
+    .filter(([, fs]) => fs.some((f) => (f.key ?? f) === check.facet))
+    .map(([key]) => key)
+    .filter((key) => v.semanticTypes[key]);
+  for (const type of types) {
+    const where = `semantic_types/${type}`;
+    if (!v.valueFacetRulesOf(type).some((r) => r.key === rule.key)) {
+      out.push(finding(rule, where, `the value renderer does not apply ${rule.key} (run node scripts/value-rules.mjs)`));
+      continue;
+    }
+    const field = { key: type, label: v.semanticTypes[type].label, semanticType: type, currency: "USD" };
+    const sample = sampleValue(v, v.semanticTypes[type]);
+    for (const context of check.contexts ?? ["cell"]) {
+      let html;
+      try {
+        html = v.renderValue(field, sample, context);
+      } catch (e) {
+        out.push(finding(rule, where, `${context}: the renderer threw (${e.message})`));
+        continue;
+      }
+      if (!html) continue; // the grid leaves the type out of this context
+      const cls = (/class="([^"]*)"/.exec(html)?.[1] ?? "").split(/\s+/);
+      const miss = (what) => out.push(finding(rule, where, `${context}: ${what}`));
+      if (render.figures === "tabular" && !cls.includes("fh-value--tabular")) miss("no tabular figures (.fh-value--tabular)");
+      if (render.align?.[context] === "end" && !cls.includes("fh-value--end")) miss("not aligned to the end (.fh-value--end)");
+      if (render.mask) {
+        const shown = html.replace(/<span data-fh-secret[^>]*>[^<]*<\/span>/g, "");
+        if (!cls.includes("fh-value--masked")) miss("not masked (.fh-value--masked)");
+        if (shown.includes(String(sample))) miss("the value shows in plain text");
+        if (render.reveal && !/data-fh-reveal/.test(html)) miss("no reveal control (data-fh-reveal)");
+      }
+    }
+    if (render.mask && v.textOf(field, sample) != null) {
+      out.push(finding(rule, where, "text: the value has a text form (search, export, copy)"));
+    }
+  }
+  return out;
+}
+
+/** A sample a type's shape can draw: an amount, a number, its first option, else a secret-like string. */
+function sampleValue(v, t) {
+  const first = v.optionSets?.[t.optionSet]?.options?.[0]?.value ?? t.options?.[0];
+  switch (t.shape) {
+    case "money": return { amount: 1250.5, currency: "USD" };
+    case "number": case "ratio": return 42.5;
+    case "option": return first ?? "a";
+    case "options": return first != null ? [first] : ["a"];
+    default: return "sk_" + "test_4eC39HqLyjWDarjtT1zdp7dc";
+  }
+}
+
+/** True when a rule block whose selector list has `selector` declares `declaration` (whitespace-insensitive). */
+function hasDeclaration(css, selector, declaration) {
+  const norm = (d) => d.replace(/\s+/g, " ").replace(/\s*:\s*/, ": ").trim();
+  const want = norm(declaration);
+  const sel = selector.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const re = new RegExp(`(?:^|[\\s,}])${sel}\\s*(?:,[^{]*)?\\{([^}]*)\\}`, "g");
+  for (const m of css.matchAll(re)) {
+    if (m[1].split(";").map(norm).includes(want)) return true;
+  }
+  return false;
 }
 
 function checkRegistryIntegrity(rule, ctx) {

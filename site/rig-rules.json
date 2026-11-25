@@ -1,6 +1,6 @@
 {
   "note": "RIG export. Hierarchy: l(int)er → rule → standard; facets subscribe units. Facet keys: {level} or {level}.{descendant…}.",
-  "exported_at": "2026-11-25T19:28:21.895Z",
+  "exported_at": "2026-11-25T20:23:13.977Z",
   "key_grammar": "rig.{tier_key}.{slug}; facets {recording_level}[.{ns}.{slug}]",
   "facet_key_grammar": "{level} or {level}.{descendant…} (same inheritance model as levers)",
   "hierarchy": [
@@ -2529,6 +2529,118 @@
       ]
     },
     {
+      "key": "rig.interaction.masked_reveal",
+      "rubric_id": "5.11",
+      "tier_key": "interaction",
+      "title": "Secrets are masked, with a reveal",
+      "description": "A value faceted masked shows masked by default, with a control to reveal it on request, and never in plain text.",
+      "ensures": "Ensures that keys, tokens and secret references never show over a shoulder, in a screenshot or in an export, yet the person who needs one can still see it",
+      "human_body": "A key, a token or a reference to a secret is masked wherever it shows: dots and its last four characters, so it can be told apart. A reveal control beside it shows the whole value to the person who asks, and hides it again. Plain-text uses (search, export, a copy of the row) get no text form at all. This follows the value: any field whose semantic type is faceted masked gets it in Firehorse, Helm and DBUI alike.",
+      "agent_body": "A semantic type with the value facet components.value.masked renders as .fh-value--masked in every read context: the last four characters after a mask, and a reveal button (data-fh-reveal, aria-pressed) that toggles a hidden [data-fh-secret] span or, when the surface did not pass the value, dispatches the fh:reveal event for the host's audited reveal path. textOf() returns null for it (no text form, export included). Pass opts.reveal = false where no reveal is allowed; never print the raw value yourself.",
+      "check": {
+        "css": [],
+        "kind": "value_facet_render",
+        "facet": "components.value.masked",
+        "render": {
+          "mask": true,
+          "reveal": true
+        },
+        "contexts": [
+          "cell",
+          "record",
+          "card"
+        ]
+      },
+      "severity": "error",
+      "status": "active",
+      "owner_level_key": "components",
+      "linter_pack": "05-interaction",
+      "enforcer_ref": "value_facet_render:masked",
+      "sort_order": 11,
+      "standards": [
+        {
+          "rule_key": "rig.interaction.masked_reveal",
+          "reference_key": "owasp-secrets-management",
+          "cite_role": "primary",
+          "sort_order": 84,
+          "note": "Secrets are not shown or logged by default."
+        },
+        {
+          "rule_key": "rig.interaction.masked_reveal",
+          "reference_key": "wcag-name-role-value",
+          "cite_role": "supporting",
+          "sort_order": 85,
+          "note": "The reveal control has a name and a pressed state."
+        }
+      ],
+      "facets": [
+        {
+          "rule_key": "rig.interaction.masked_reveal",
+          "facet_key": "components.value.masked",
+          "requirement": "required",
+          "sort_order": 73
+        }
+      ]
+    },
+    {
+      "key": "rig.expression.tabular_values",
+      "rubric_id": "2.13",
+      "tier_key": "expression",
+      "title": "Tabular values line up",
+      "description": "A value faceted tabular uses tabular figures everywhere it shows.",
+      "ensures": "Ensures that money, counts and measures line up digit for digit down a column, in every table that shows them",
+      "human_body": "Money, counts and measures are read down a column and compared. Their figures are all the same width (tabular figures), so the units, tens and cents line up. They align left like every other value (Rascode 2026-11-15). This follows the value, not the table: any field whose semantic type is faceted tabular gets it in Firehorse, Helm and DBUI alike.",
+      "agent_body": "A semantic type with the value facet components.value.tabular renders with .fh-value--tabular (font-variant-numeric: tabular-nums) in every read context. Alignment stays the grid's (start); render.align in this rule's check (for example {\"cell\": \"end\"}) would move it, for every such value at once. Do not set alignment or figures per table: draw the value with renderValue() and the rule applies. Change the facet on the type in Helm, not the markup.",
+      "check": {
+        "css": [
+          {
+            "path": "components/data/values.css",
+            "selector": ".fh-value--tabular",
+            "declaration": "font-variant-numeric: tabular-nums"
+          }
+        ],
+        "kind": "value_facet_render",
+        "facet": "components.value.tabular",
+        "render": {
+          "figures": "tabular"
+        },
+        "contexts": [
+          "cell",
+          "record",
+          "card"
+        ]
+      },
+      "severity": "error",
+      "status": "active",
+      "owner_level_key": "components",
+      "linter_pack": "02-expression",
+      "enforcer_ref": "value_facet_render:tabular",
+      "sort_order": 13,
+      "standards": [
+        {
+          "rule_key": "rig.expression.tabular_values",
+          "reference_key": "butterick-practical-typography",
+          "cite_role": "primary",
+          "sort_order": 82,
+          "note": "Tabular figures for numbers read in columns."
+        }
+      ],
+      "facets": [
+        {
+          "rule_key": "rig.expression.tabular_values",
+          "facet_key": "components.value.tabular",
+          "requirement": "required",
+          "sort_order": 71
+        },
+        {
+          "rule_key": "rig.expression.tabular_values",
+          "facet_key": "components.kind.data",
+          "requirement": "optional",
+          "sort_order": 72
+        }
+      ]
+    },
+    {
       "key": "rig.stewardship.semantic_type",
       "rubric_id": "6.17",
       "tier_key": "stewardship",
@@ -3143,6 +3255,27 @@
       "cite_role": "supporting",
       "sort_order": 81,
       "note": ""
+    },
+    {
+      "rule_key": "rig.expression.tabular_values",
+      "reference_key": "butterick-practical-typography",
+      "cite_role": "primary",
+      "sort_order": 82,
+      "note": "Tabular figures for numbers read in columns."
+    },
+    {
+      "rule_key": "rig.interaction.masked_reveal",
+      "reference_key": "owasp-secrets-management",
+      "cite_role": "primary",
+      "sort_order": 84,
+      "note": "Secrets are not shown or logged by default."
+    },
+    {
+      "rule_key": "rig.interaction.masked_reveal",
+      "reference_key": "wcag-name-role-value",
+      "cite_role": "supporting",
+      "sort_order": 85,
+      "note": "The reveal control has a name and a pressed state."
     }
   ],
   "facets": [
@@ -3959,6 +4092,24 @@
       "facet_key": "settings.a11y.bidi",
       "requirement": "required",
       "sort_order": 70
+    },
+    {
+      "rule_key": "rig.expression.tabular_values",
+      "facet_key": "components.value.tabular",
+      "requirement": "required",
+      "sort_order": 71
+    },
+    {
+      "rule_key": "rig.expression.tabular_values",
+      "facet_key": "components.kind.data",
+      "requirement": "optional",
+      "sort_order": 72
+    },
+    {
+      "rule_key": "rig.interaction.masked_reveal",
+      "facet_key": "components.value.masked",
+      "requirement": "required",
+      "sort_order": 73
     }
   ],
   "layer_default_facets": {

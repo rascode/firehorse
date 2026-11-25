@@ -46,6 +46,8 @@ export async function rollup(opts = {}) {
     meta: exp.meta ?? {},
     flags,
     effective,
+    // Value facets per semantic type, for rules on value facets (check kind value_facet_render).
+    semanticTypeFacets: exp.semantic_type_facets ?? {},
     runTier(tierKey) {
       const rules = effective.rules.filter((r) => r.tier_key === tierKey && r.status === "active");
       const findings = [];

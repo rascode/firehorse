@@ -182,7 +182,9 @@ t("numbers and money align left like every other value, with tabular figures; mo
   assert.equal(q.variant, "unit");
   assert.equal(q.unit, "kbps");
   assert.equal(q.align, "start");
-  assert.equal(resolveValue({ semanticType: "quantity" }, "card").figures, null);
+  // A type faceted tabular has tabular figures in every read context (rig.expression.tabular_values, idea #220).
+  assert.equal(resolveValue({ semanticType: "quantity" }, "card").figures, "tabular");
+  assert.equal(resolveValue({ semanticType: "quantity" }, "form").figures, null);
 });
 
 t("ratio: bar, text, ring; a target makes the metric a meter", () => {
