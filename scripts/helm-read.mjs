@@ -33,3 +33,16 @@ export function helmJson(sql) {
   if (r.status !== 0) return { error: (r.stderr || "psql failed").trim().split("\n")[0] };
   return { data: JSON.parse(r.stdout) };
 }
+
+/** Write an export only when something besides exported_at changed, so a build leaves the tree clean. */
+export function writeExport(out, data, writeFileSync) {
+  if (existsSync(out)) {
+    try {
+      const old = JSON.parse(readFileSync(out, "utf8"));
+      const same = JSON.stringify({ ...old, exported_at: null }) === JSON.stringify({ ...data, exported_at: null });
+      if (same) return false;
+    } catch {}
+  }
+  writeFileSync(out, JSON.stringify(data, null, 2) + "\n");
+  return true;
+}

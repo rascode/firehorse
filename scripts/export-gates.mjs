@@ -7,7 +7,7 @@
 import { existsSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { helmJson } from "./helm-read.mjs";
+import { helmJson, writeExport } from "./helm-read.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const out = join(root, "site/gates.json");
@@ -33,5 +33,5 @@ const data = {
   source: "helm",
   ...helm.data,
 };
-writeFileSync(out, JSON.stringify(data, null, 2) + "\n");
+writeExport(out, data, writeFileSync);
 console.log(`export-gates: ${data.pages.length} pages, ${data.templates.length} templates, ${data.components.length} families from helm → site/gates.json`);

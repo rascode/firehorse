@@ -8,7 +8,7 @@
 import { existsSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { helmJson } from "./helm-read.mjs";
+import { helmJson, writeExport } from "./helm-read.mjs";
 import { buildExport } from "./linters/seed-data.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -67,5 +67,5 @@ if (helm.data) {
   data = { ...seed, source: "seed" };
   console.warn(`export-rig: Helm not read (${helm.error}); writing from the in-repo seed`);
 }
-writeFileSync(out, JSON.stringify(data, null, 2) + "\n");
+writeExport(out, data, writeFileSync);
 console.log(`export-rig: ${data.rules.length} rules from ${data.source} → site/rig-rules.json`);
