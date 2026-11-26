@@ -151,6 +151,21 @@
     margin-block-start: 0;
   }
 
+  /* A ruled section that directly follows a composed page shell (a
+   * section whose children are template regions: header, nav) starts one
+   * section gap below it. The closing region is the rule: the nav's own
+   * border, or the record header's edge, so the section drops its rule,
+   * its ticks and its leading margin. */
+  .fh-section:has(> [data-fh-region]) + .fh-section--ruled {
+    margin-block-start: 0;
+    border-block-start: 0;
+
+    &::before,
+    &::after {
+      content: none;
+    }
+  }
+
   /* Stand-alone etched rule (e.g. inside a slot). */
   .fh-rule {
     block-size: 0;

@@ -1704,6 +1704,15 @@
     margin-block-start: 0;
   }
 
+  .fh-section:has( > [data-fh-region]) + .fh-section--ruled {
+    border-block-start: 0;
+    margin-block-start: 0;
+
+    &:before, &:after {
+      content: none;
+    }
+  }
+
   .fh-rule {
     border: 0;
     border-block-start: var(--fh-border-thin) var(--fh-card-border-style, dashed) var(--fh-color-etch);
