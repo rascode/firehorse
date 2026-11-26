@@ -1,6 +1,6 @@
 {
   "note": "RIG export. Hierarchy: l(int)er → rule → standard; facets subscribe units. Facet keys: {level} or {level}.{descendant…}.",
-  "exported_at": "2026-11-25T20:23:13.977Z",
+  "exported_at": "2026-11-26T00:06:09.309Z",
   "key_grammar": "rig.{tier_key}.{slug}; facets {recording_level}[.{ns}.{slug}]",
   "facet_key_grammar": "{level} or {level}.{descendant…} (same inheritance model as levers)",
   "hierarchy": [
@@ -3670,6 +3670,14 @@
       "description": "A line of plain text read in place.",
       "recording_level_key": "components",
       "sort_order": 840
+    },
+    {
+      "key": "components.value.link",
+      "namespace": "value",
+      "label": "Link",
+      "description": "An address that opens a page or resource: a URL. Not a way to reach a person.",
+      "recording_level_key": "components",
+      "sort_order": 1150
     }
   ],
   "rule_facets": [
@@ -4332,8 +4340,8 @@
     ],
     "choice": [
       {
-        "key": "components.value.short_text",
-        "source": "inferred"
+        "key": "components.value.choice",
+        "source": "manual"
       }
     ],
     "city": [
@@ -5412,8 +5420,8 @@
     ],
     "url": [
       {
-        "key": "components.value.contact",
-        "source": "inferred"
+        "key": "components.value.link",
+        "source": "manual"
       }
     ],
     "username": [
