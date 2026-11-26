@@ -11,6 +11,33 @@
       "url": "https://github.com/modelcontextprotocol/typescript-sdk"
     },
     {
+      "name": "@modelcontextprotocol/server",
+      "in": [
+        "core"
+      ],
+      "role": "runtime-tooling",
+      "why": "Streamable HTTP MCP doors on the firehorse-site Worker (capabilities C5b)",
+      "url": "https://github.com/modelcontextprotocol/typescript-sdk"
+    },
+    {
+      "name": "agents",
+      "in": [
+        "core"
+      ],
+      "role": "runtime-tooling",
+      "why": "createMcpHandler for /mcp on firehorse.design (capabilities C5b)",
+      "url": "https://github.com/cloudflare/agents"
+    },
+    {
+      "name": "@cloudflare/workers-oauth-provider",
+      "in": [
+        "core"
+      ],
+      "role": "runtime-tooling",
+      "why": "OAuth 2.1 for MCP clients on firehorse.design (capabilities C5b)",
+      "url": "https://github.com/cloudflare/workers-oauth-provider"
+    },
+    {
       "name": "node-html-parser",
       "in": [
         "core"

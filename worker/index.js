@@ -18,6 +18,7 @@
 
 import { leadNotification, stableWelcome } from "../src/email/email.js";
 import { ALIAS_HOSTS, HOST } from "../scripts/origin.mjs";
+import { routeDoors } from "./doors/router.mjs";
 
 const NEEDS = new Set(["design-system", "website", "product-ui", "ai-agents", "automation", "architecture", "consulting", "firehorse-pro", "system-from-url"]);
 const PLANS = new Set(["pro", "team", "custom-build", "question"]);
@@ -29,7 +30,7 @@ const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">"
 const ALIASES = new Set(ALIAS_HOSTS);
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
     if (ALIASES.has(url.hostname)) {
       url.hostname = HOST;
@@ -38,6 +39,8 @@ export default {
     }
     if (url.pathname === "/api/subscribe") return subscribe(request, env);
     if (url.pathname === "/api/agent-request") return agentRequest(request, env);
+    const doors = await routeDoors(request, env, ctx);
+    if (doors) return doors;
     if (url.pathname !== "/api/lead") return env.ASSETS.fetch(request);
     if (request.method !== "POST") return json({ error: "Method not allowed" }, 405);
 

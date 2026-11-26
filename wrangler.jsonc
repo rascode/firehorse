@@ -1,13 +1,23 @@
 // firehorse.design — static site on Cloudflare Workers assets, plus the
 // lead form endpoint (POST /api/lead) in worker/index.js.
+// Doors (C5b): /api/v1/* and /mcp dispatch from worker/doors/manifest.sample.json until C5 ships the real manifest.
 // www and firehorse.rascode.dev stay attached so the worker can 301 them here.
-// The worker runs first so those host redirects see every request.
 // Build first: `npm test && node scripts/site.mjs`, then `npx wrangler deploy`.
-// Lead delivery secrets: LEAD_WEBHOOK_URL and/or RESEND_API_KEY + LEAD_TO.
+//
+// Lead delivery secrets: LEAD_WEBHOOK_URL and/or RESEND_API_KEY + LEAD_TO (+ LEAD_FROM, EMAIL_THEME).
+// Doors REST API key (Bearer): DOORS_REST_API_KEY
+// MCP OAuth (when OAUTH_KV is bound): OAUTH_KV namespace, MCP_RESOURCE, MCP_AUTHORITY (optional; defaults to request origin)
+// Core forward target for runtime "core" operations: CORE_API_URL (var below)
 {
   "name": "firehorse-site",
   "main": "./worker/index.js",
   "compatibility_date": "2026-10-01",
+  "compatibility_flags": ["global_fetch_strictly_public"],
+  "vars": {
+    "CORE_API_URL": "https://api.rascode.dev",
+    "DOORS_CORE_STUB": "false",
+    "ERROR_TYPE_BASE": "https://firehorse.design/errors/"
+  },
   "assets": {
     "directory": "./site/dist",
     "binding": "ASSETS",
@@ -19,5 +29,11 @@
     { "pattern": "firehorse.design", "custom_domain": true },
     { "pattern": "www.firehorse.design", "custom_domain": true },
     { "pattern": "firehorse.rascode.dev", "custom_domain": true }
-  ]
+  ],
+  // Create in Cloudflare before production MCP OAuth:
+  // "kv_namespaces": [{ "binding": "OAUTH_KV", "id": "<namespace-id>" }],
+  // Optional per-IP public rate limits when not using a rate limit binding:
+  // "kv_namespaces": [{ "binding": "DOORS_RATE_LIMIT", "id": "<namespace-id>" }],
+  // Optional Workers rate limiting binding:
+  // "ratelimits": [{ "name": "PUBLIC_RATE_LIMITER", "namespace_id": "<ratelimit-namespace>", "simple": { "limit": 120, "period": 60 } }]
 }

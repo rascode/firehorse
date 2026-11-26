@@ -1,0 +1,59 @@
+{
+  "application": "firehorse",
+  "openapi_file": "openapi.sample.json",
+  "error_type_base": "https://firehorse.design/errors/",
+  "operations": [
+    {
+      "slug": "index-summary",
+      "library_name": "firehorse.sample",
+      "segments": ["catalog", "summary"],
+      "runtime": "edge",
+      "access": "public",
+      "method": "GET",
+      "input_schema_ref": "https://firehorse.design/schemas/empty.json",
+      "output_schema_ref": "https://firehorse.design/schemas/index-summary.json",
+      "mcp": {
+        "name": "firehorse_index_summary",
+        "description": "Sample public edge read: a stub index row count.",
+        "annotations": { "readOnlyHint": true, "openWorldHint": false }
+      },
+      "examples": [
+        { "input": {}, "output": { "families": 12, "status": "sample" } }
+      ]
+    },
+    {
+      "slug": "caller-profile",
+      "library_name": "firehorse.sample",
+      "segments": ["me", "profile"],
+      "runtime": "core",
+      "access": "signed_in",
+      "method": "GET",
+      "input_schema_ref": "https://firehorse.design/schemas/empty.json",
+      "output_schema_ref": "https://firehorse.design/schemas/caller-profile.json",
+      "mcp": {
+        "name": "firehorse_caller_profile",
+        "description": "Sample signed-in core read (forwards to rascode-api when configured).",
+        "annotations": { "readOnlyHint": true }
+      },
+      "examples": [
+        { "input": {}, "output": { "subject": "sample-user", "tier": "signed_in" } }
+      ]
+    },
+    {
+      "slug": "held-draft-spec",
+      "library_name": "firehorse.sample",
+      "segments": ["draft", "spec"],
+      "runtime": "edge",
+      "access": "held",
+      "method": "GET",
+      "input_schema_ref": "https://firehorse.design/schemas/empty.json",
+      "output_schema_ref": "https://firehorse.design/schemas/held.json",
+      "mcp": {
+        "name": "firehorse_held_draft",
+        "description": "Held operation (must never be served).",
+        "annotations": { "readOnlyHint": true }
+      },
+      "examples": [{ "input": {}, "output": { "secret": true } }]
+    }
+  ]
+}
