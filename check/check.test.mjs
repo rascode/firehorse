@@ -43,6 +43,8 @@ const aria = unlinked.findings.filter((f) => f.source === "aria");
 const link = aria.find((f) => f.fix.replace?.to.includes('aria-errormessage="email-error"'));
 expect(aria.length === 2 && unlinked.by_source.states === 0, `field-unlinked: 2 aria findings and no state finding: ${formatCheck(unlinked)}`);
 expect(link?.rule === "rig.interaction.aria_invalid_linked" && link.state === "invalid" && link.unit === "FLD-1.1" && link.location.line === 4 && link.standard === "wcag-error-identification", "the unlinked input: aria_invalid_linked on line 4, citing WCAG error identification");
+// D1: a state recorded not applicable (pressed on text inputs) is never reported missing.
+expect(!unlinked.findings.some((f) => f.unit === "FLD-1.1" && f.state === "pressed"), "field-unlinked: pressed is not applicable on a text input, so it is not reported");
 expect(link?.fix.replace.to.includes('aria-describedby="email-error"') && link.fix.also === 'id="email-error" on the message', "the fix links by aria-errormessage and aria-describedby and gives the message its id");
 expect(aria.some((f) => f.location.line === 5 && f.fix.replace?.to.includes('role="alert"')), "the message is announced: role=alert on line 5");
 expect(aria.every((f) => f.severity === "warn" && f.examples?.do?.markup.includes("aria-errormessage")), "ARIA findings are warnings with the rule's do example");

@@ -553,7 +553,7 @@ function stateFindings(doc, html, sources, name, base) {
       const cat = state.catalog.get(s.key) ?? { key: s.key, label: s.key, mechanisms: [], expressed_by: [] };
       const rows = contractOf(state, unit, s.key);
       // Step 2: a required state the draft does not provide.
-      if (s.requirement === "required" && s.key !== "default") {
+      if (s.requirement === "required" && s.key !== "default" && s.coverage !== "not_applicable") {
         const drawn = s.coverage === "present" && u.usesCss;
         if (!drawn && !inMarkup(u, cat) && !inCss(u, cat, selectors)) {
           const facet = s.facets[0] ?? null;
@@ -655,7 +655,7 @@ export function stateHints(id, base = root) {
   const state = loadStateData(base, loadDraftRules(base).rules.map((r) => r.key));
   const unit = state.units[id] ?? state.units[familyOf(id)];
   if (!unit) return null;
-  const req = unit.states.filter((s) => s.requirement === "required" && s.key !== "default");
+  const req = unit.states.filter((s) => s.requirement === "required" && s.key !== "default" && s.coverage !== "not_applicable");
   const hint = (s) => {
     const cat = state.catalog.get(s.key) ?? { mechanisms: [] };
     const aria = contractOf(state, unit, s.key).map((a) => `${attrText(a.attribute, a.value)} on ${a.part}${a.linked_part ? `, ${a.linked_attribute} → ${a.linked_part}` : ""}`);
