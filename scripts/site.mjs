@@ -104,6 +104,7 @@ const stamp = (f) => createHash("sha1").update(readFileSync(join(root, f))).dige
 // cut from the full build (scripts/builds.mjs), never from the package.
 const cssDir = showAll ? "dist/full" : "dist";
 const { siteChrome, plan } = await import("./builds.mjs");
+const { resolveUnitLinks } = await import("./unit-page.mjs");
 const buildPlan = plan();
 const chromeCss = showAll ? "/* --all build: firehorse.css is the full build, nothing to add. */\n" : (await siteChrome({}, buildPlan)).code;
 const busted = {
@@ -124,16 +125,27 @@ await import("./gen-guidelines.mjs");
 await import("./gen-references.mjs");
 const docPages = sitePages();
 const ctx = assemble(docPages);
+// Unit links the family pages could not place (a unit shown on a docs page, /forms/): the page that shows its Index
+// ID, else plain text (ST3, unit-page.mjs).
+const shownAt = new Map([...ctx.where].filter(([, path]) => path !== "/").map(([id, path]) => [id, path.replace(/#$/, "")]));
+for (const p of docPages) {
+  for (const k of ["main", "built"]) if (p[k]?.includes("{{unit:")) p[k] = resolveUnitLinks(p[k], shownAt);
+  if (p.json?.text?.includes("{{unit:")) p.json.text = resolveUnitLinks(p.json.text, shownAt);
+}
 for (const p of docPages) {
   mkdirSync(dirname(join(out, p.out)), { recursive: true });
   writeFileSync(join(out, p.out), frameDemoStages(fill(absolutize(render(p, ctx)))));
+  // A unit page's story as data, beside the page (ST3): /segments/fields/FLD.json.
+  if (p.json?.text) writeFileSync(join(out, p.json.out), p.json.text);
   for (const id of new Set(p.missing)) console.warn(`  ! ${p.path}: link to #${id} has no target on any page`);
 }
 if (process.argv.includes("--check") && docPages.some((p) => p.missing?.length)) { console.error("✗ site: dead links (above)"); process.exit(1); }
 // Old single-page links (/#c-button) land on the right page: site.js looks the hash up here. A retired ID that moved
 // (index-ledger.json) lands on its replacement: the value carries the new ID as its own hash (KVL-1.1 → /data/table/#TBL-3.1).
 const ledgerMoved = JSON.parse(readFileSync(join(root, "index-ledger.json"), "utf8")).moved ?? {};
-writeFileSync(join(out, "anchors.json"), JSON.stringify(Object.fromEntries([...ctx.where].filter(([, path]) => path !== "/").map(([id, path]) => [id, ledgerMoved[id] && ctx.where.has(ledgerMoved[id]) ? `${ctx.where.get(ledgerMoved[id]).replace(/#$/, "")}#${ledgerMoved[id]}` : path.replace(/#$/, "")]))));
+// Every unit page and its JSON by Index ID (ST3): match_component reads it to link a match to its page.
+writeFileSync(join(out, "unit-pages.json"), JSON.stringify(Object.fromEntries(docPages.filter((p) => p.json?.text).map((p) => [p.json.id, { page: p.path, json: `/${p.json.out}` }]))));
+writeFileSync(join(out, "anchors.json"),JSON.stringify(Object.fromEntries([...ctx.where].filter(([, path]) => path !== "/").map(([id, path]) => [id, ledgerMoved[id] && ctx.where.has(ledgerMoved[id]) ? `${ctx.where.get(ledgerMoved[id]).replace(/#$/, "")}#${ledgerMoved[id]}` : path.replace(/#$/, "")]))));
 cp("site/site.css", "site.css");
 cp("site/site.js", "site.js");
 for (const f of readdirSync(join(root, "site"))) if (/\.(js|css)$/.test(f) && !["site.js", "site.css"].includes(f)) cp(`site/${f}`, f);

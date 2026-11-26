@@ -9,7 +9,7 @@
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import * as z from "zod/v4";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { loadMatchData, matchComponents } from "../scripts/match.mjs";
@@ -204,8 +204,34 @@ const matchComponent = ({ semantic_type, many, kind, surface, display, facets, r
     includeHeld: !!include_held,
     context: { kind, surface, display, facets, required },
   });
-  return { ...result, matches: result.matches.slice(0, limit ?? 20) };
+  const matches = result.matches.slice(0, limit ?? 20);
+  // ST3: each match's unit page and JSON (from the built site), and the best match's whole page as data, so an
+  // agent gets facets, states, ARIA, rules, examples, levers, tokens, parts and capabilities in one call.
+  const pages = unitPages();
+  for (const m of matches) {
+    if (pages.index[m.id]) Object.assign(m, { page_url: pages.index[m.id].page, page_json: pages.index[m.id].json });
+    else if (pages.paths.has(m.id)) m.page_url = pages.paths.get(m.id);
+  }
+  if (matches[0] && pages.unitPage) {
+    const data = pages.unitPage(matches[0].id);
+    if (data) matches[0].page = JSON.parse(pages.resolve(JSON.stringify(data), pages.paths));
+  }
+  return { ...result, matches };
 };
+
+// The unit page data (scripts/unit-page.mjs, from the repo's exports) and the built site's page index. An npm
+// install has neither: a match then carries no page, and the site's /<page>/<id>.json is the way to it.
+let unitPageData;
+const unitPages = () => {
+  if (unitPageData) return unitPageData;
+  const built = (f) => (existsSync(join(root, "site/dist", f)) ? JSON.parse(readFileSync(join(root, "site/dist", f), "utf8")) : {});
+  const index = built("unit-pages.json");
+  // A unit's own page first, else the page that shows its Index ID (a docs page), as the site build resolves them.
+  const paths = new Map([...Object.entries(built("anchors.json")), ...Object.entries(index).map(([id, p]) => [id, p.page])]);
+  unitPageData = { index, paths, unitPage: unitPageMod?.unitPage, resolve: unitPageMod?.resolveUnitLinks };
+  return unitPageData;
+};
+const unitPageMod = existsSync(join(root, "site/unit-pages.json")) ? await import("../scripts/unit-page.mjs").catch(() => null) : null;
 
 // Check before commit (idea #228, CB2): compact text by default (counts, then findings worst first), the full
 // result as JSON with full.
@@ -270,7 +296,7 @@ server.registerTool("compose_page", {
 }, async ({ ids }) => text(tools.compose_page({ ids })));
 
 server.registerTool("match_component", {
-  description: "Components that can present a semantic type, ranked with a confidence 0 to 1 (strong 0.90+, fair 0.80 to 0.90, weak below) and the facets behind each score. Required facets must all match; optional facets only boost. many requires a collection; one value leaves collections out; layout never matches.",
+  description: "Components that can present a semantic type, ranked with a confidence 0 to 1 (strong 0.90+, fair 0.80 to 0.90, weak below) and the facets behind each score. Required facets must all match; optional facets only boost. many requires a collection; one value leaves collections out; layout never matches. The best match carries its whole unit page as data (page: facets, states and ARIA, rules with do and don't examples, levers, tokens, parts, capabilities); every match with a page has page_url and page_json.",
   inputSchema: z.object({
     semantic_type: z.string().describe("Semantic type key, e.g. entity_reference, email, fiat_amount"),
     many: z.boolean().optional().describe("Present many values (a collection) rather than one"),

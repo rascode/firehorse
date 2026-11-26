@@ -13,6 +13,7 @@ import { catalogItemMain } from "./catalog-item.mjs";
 import { catalogGroupMain } from "./catalog-group.mjs";
 import { KIND } from "./levels-keys.mjs";
 import { statesSection } from "./states-section.mjs";
+import { unitStory, unitPage, resolveUnitLinks } from "./unit-page.mjs";
 
 const SIZES = [["xs", "XS"], ["sm", "S"], ["md", "M · default"], ["lg", "L"], ["xl", "XL"]];
 const plain = (s = "") => String(s).replace(/<[^>]+>/g, "").replace(/&amp;/g, "&");
@@ -218,6 +219,9 @@ ${scope && !isSetting ? cards : `<div class="vx">${vgroups}</div>`}</section>`;
   const vsections = v ? variantSections() : "";
   // States (ST2): every state of this unit from Helm, on the unit's own markup (states-section.mjs).
   const states = statesSection(f.id, entries[0].markup, { name, links: { [whole.id]: familyPath(l, lf), ...(scope ? { [scope.g.id]: idPath(l, lf, scope.g) } : {}) } });
+  // The whole story (ST3): ten sections from Helm, the States section fourth (unit-page.mjs).
+  const here = v ? variantPath(l, lf, scope.g, v) : scope ? idPath(l, lf, scope.g) : familyPath(l, lf);
+  const story = unitStory(f.id, { markup: entries[0].markup, statesHtml: states, json: `${here}${f.id}.json` }) || states;
 
   // Notes: the agent entry's prose paragraphs (no code, no markup), less the summary the lede already shows.
   const lead = plain(f.summary).slice(0, 40);
@@ -256,7 +260,7 @@ ${ttl}
 </div>
 ${exploded ? `<div class="fam-x sx-bp">${exploded}</div>` : ""}
 ${v ? `<div class="fam-vars sx-bp">${vsections}</div>` : variants}
-${states}
+${story}
 ${use}
 ${cascade}
 ${pn}
@@ -328,9 +332,14 @@ export const withFamilies = (list) => {
   if (!index) return list;
   const seeded = withDirectories(list);
   const out = [];
+  // Every unit page's address by Index ID, so the story's links and JSON resolve once every page is known (ST3).
+  const unitPaths = new Map();
+  const unitPageOf = (id, path, page) => { unitPaths.set(id, path); if (unitPage(id)) page.json = { id, out: `${path.slice(1)}${id}.json` }; return page; };
   const taken = new Set(seeded.map((p) => p.path));
   for (const p of seeded) {
     out.push(p);
+    // A specimen page that carries a story (specimen.mjs) is that unit's page.
+    if (p.json) unitPaths.set(p.json.id, p.path);
     const l = levels.find((x) => `/${x.key}/` === p.path && x.v1);
     if (!l) continue;
     l.families.forEach((lf, i) => {
@@ -343,23 +352,23 @@ export const withFamilies = (list) => {
         file: null, rel: null, path, out: path.slice(1) + "index.html",
         meta: { path, name: lf.name, parent: p.path, tone: l.tone, icon: l.icon ?? "layers", order: p.meta.order, unlisted: true,
           title: `${lf.name} (${lf.id}) · ${l.name} · Firehorse`, description: `${plain(lf.blurb)} A Firehorse ${KIND[l.key].toLowerCase()} (${lf.id}).`,
-          styles: ["/levels.css"], scripts: ["/levels.js", "/families.js", "/states.js", ...(exploded ? ["/exploded-view.js"] : [])] },
+          styles: ["/levels.css"], scripts: ["/levels.js", "/families.js", "/states.js", "/unit-page.js", ...(exploded ? ["/exploded-view.js"] : [])] },
         jsonld: "", after: "", release: shownStatus(lf.id), main: localAnchors(familyMain(index, l, lf, i)),
       };
-      out.push(familyPage);
+      out.push(unitPageOf(lf.id, path, familyPage));
       // Wave 3: an ID page for each group of the family, /parts/buttons/btn-2/ (the page shows BTN-2).
       const whole = viewOf(index, lf.id), groups = idGroups(whole, lf);
       groups.forEach((g, gi) => {
         const gp = idPath(l, lf, g);
         if (taken.has(gp)) throw new Error(`families: ${g.id} and another page share the address ${gp}`);
         taken.add(gp);
-        out.push({
+        out.push(unitPageOf(g.id, gp, {
           file: null, rel: null, path: gp, out: gp.slice(1) + "index.html",
           meta: { path: gp, name: g.name, parent: path, tone: l.tone, icon: l.icon ?? "layers", order: p.meta.order, unlisted: true,
             title: `${g.name} (${g.id}) · ${lf.name} · Firehorse`, description: `${g.name}, a group of the Firehorse ${lf.name} (${g.id}).`,
-            styles: ["/levels.css"], scripts: ["/levels.js", "/families.js", "/states.js"] },
+            styles: ["/levels.css"], scripts: ["/levels.js", "/families.js", "/states.js", "/unit-page.js"] },
           jsonld: "", after: "", release: shownStatus(g.id), main: localAnchors(catalogGroupMain(index, l, lf, g, gi, groups)),
-        });
+        }));
       });
       // Item pages: name-slug under group (or under family when the level family is a folded group).
       // Always keep every segment — same name as the parent means a doubled path (/dictation/dictation/).
@@ -370,18 +379,23 @@ export const withFamilies = (list) => {
           const vp = variantPath(l, lf, g, x);
           if (taken.has(vp)) throw new Error(`families: ${x.id} and another page share the address ${vp}`);
           taken.add(vp);
-          const itemScripts = ["/levels.js", "/families.js", "/catalog-levers.js", "/states.js", ...(exploded ? ["/exploded-view.js"] : [])];
+          const itemScripts = ["/levels.js", "/families.js", "/catalog-levers.js", "/states.js", "/unit-page.js", ...(exploded ? ["/exploded-view.js"] : [])];
           // Page name is the item only — crumb already carries the family.
-          out.push({
+          out.push(unitPageOf(x.id, vp, {
             file: null, rel: null, path: vp, out: vp.slice(1) + "index.html",
             meta: { path: vp, name: x.name, parent, tone: l.tone, icon: l.icon ?? "layers", order: p.meta.order, unlisted: true,
               title: `${x.name} (${x.id}) · ${l.name} · Firehorse`, description: `${x.name}, a variant of the Firehorse ${lf.name} (${x.id}).`,
               styles: ["/levels.css"], scripts: itemScripts },
             jsonld: "", after: "", release: shownStatus(x.id), main: localAnchors(catalogItemMain(index, l, lf, g, x, siblings)),
-          });
+          }));
         });
       }
     });
+  }
+  // Resolve the story's unit links against every page now known, and write each page's JSON beside it (site.mjs).
+  for (const p of out) {
+    if (p.main?.includes("{{unit:")) p.main = resolveUnitLinks(p.main, unitPaths, { keep: true });
+    if (p.json) p.json.text = resolveUnitLinks(JSON.stringify({ ...unitPage(p.json.id), page: p.path, json: `/${p.json.out}` }, null, 2), unitPaths, { keep: true }) + "\n";
   }
   return out;
 };

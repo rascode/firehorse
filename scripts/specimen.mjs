@@ -18,6 +18,8 @@ import { join, dirname, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import { showAll, isPublic, shownStatus, tierOf, categoryOf, chip, stageOf, previewChip } from "./release.mjs";
 import { LAYOUT, isBlock } from "./fh-tag.mjs";
+import { statesSection } from "./states-section.mjs";
+import { unitStory } from "./unit-page.mjs";
 
 /** release.json category keys whose families get specimen pages. Two live categories are not here yet:
  *  motion (its variants are data-fh-enter and scroll classes on site helper tiles, art and cards: the helper is the
@@ -478,6 +480,18 @@ export const withSpecimens = (list) => {
       };
     });
     specs.forEach((s, i) => { s.main = specimenMain(s.specimen, { list, prev: specs[i - 1], next: specs[i + 1], category: p }); });
+    // The whole story (ST3, unit-page.mjs): the unit page template's ten sections, States fourth, in a levels band
+    // (.sx, not .lv, so the docs chrome stays), and the page's JSON beside it.
+    for (const s of specs) {
+      const f = s.specimen;
+      const markup = entriesOf(f).flatMap((g) => g.items)[0]?.markup ?? f.markup ?? "";
+      const story = unitStory(f.id, { markup, statesHtml: statesSection(f.id, markup, { name: f.name }), json: `${s.path}${f.id}.json` });
+      if (!story) continue;
+      s.main += `\n<div class="sx" data-fh-type="geist" data-lv="${p.meta.tone ?? "accent"}">\n${story}\n</div>`;
+      s.meta.styles.push("/levels.css");
+      s.meta.scripts.push("/states.js", "/unit-page.js");
+      s.json = { id: f.id, out: `${s.path.slice(1)}${f.id}.json` };
+    }
     // Every family the page shows (held ones too) must have a specimen category before the page becomes a grid.
     const all = index.families.filter((f) => f.page === p.path);
     if (all.every((f) => hasSpecimen(f.id))) {

@@ -67,6 +67,12 @@ expect(typeof page === "string" && page.includes("firehorse.css") && page.includ
 const match = parse(await client.callTool({ name: "match_component", arguments: { semantic_type: "entity_reference", many: true } }));
 expect(JSON.stringify(match.matches?.slice(0, 3).map((m) => m.id)) === '["DTB","TBL","LST"]', `match_component entity_reference many lists DTB, TBL, LST first (got ${match.matches?.map((m) => m.id)})`);
 expect(match.matches?.every((m) => m.confidence >= 0 && m.confidence <= 1 && m.band && m.explain), "match_component explains each score");
+// ST3: in the repo the best match carries its whole unit page as data.
+if (existsSync(join(root, "site/unit-pages.json"))) {
+  const field = parse(await client.callTool({ name: "match_component", arguments: { semantic_type: "short_text", limit: 3 } }));
+  const p = field.matches?.[0]?.page;
+  expect(p && p.id === field.matches[0].id && ["facets", "states", "rules", "levers", "tokens", "parts", "capabilities"].every((k) => k in p) && p.rules.every((r) => r.standard && r.href), `match_component short_text returns the best match's page data (got ${p ? Object.keys(p).length + " keys" : "none"})`);
+}
 
 await client.close();
 await transport.close();

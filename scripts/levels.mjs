@@ -265,7 +265,8 @@ function facetsSection(l) {
   }
   const body = rows.map((f) => {
     const path = f.key === l.key ? "—" : f.key.slice(l.key.length + 1);
-    return `<tr data-facet-key="${esc(f.key)}">
+    // The anchor a unit page's facet links land on (ST3, unit-page.mjs facetHref).
+    return `<tr id="facet-${esc(f.key.replace(/\./g, "-"))}" data-facet-key="${esc(f.key)}">
 <th scope="row"><code>${esc(f.key)}</code></th>
 <td><span class="fh-badge fh-badge--label">${esc(f.namespace)}</span></td>
 <td>${esc(f.label)}</td>
