@@ -19,11 +19,12 @@
 import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { DEFAULT_PAGE_TYPE, sourceType, globMatch, censusOf, resolvePages } from "./page-resolve.mjs";
+
+// The resolver lives in page-resolve.mjs (pages.mjs composes from it too); the gate's callers import it from here.
+export { DEFAULT_PAGE_TYPE, sourceType, globMatch, censusOf, resolvePages };
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-
-/** The page type of a page outside the tree that no source and no rule names. */
-export const DEFAULT_PAGE_TYPE = "article";
 
 const walk = (d) => readdirSync(d).flatMap((f) => {
   const p = join(d, f);
@@ -48,72 +49,6 @@ function staticPages(base = root) {
     .map((f) => ({ path: "/" + f, source_type: sourceType({}, readFileSync(join(base, "site", f), "utf8")) }));
 }
 
-/** The page type a page's own source sets: "pageType" in its @meta, else data-fh-page-type in its markup. */
-export function sourceType(meta = {}, markup = "") {
-  const own = meta.pageType ?? meta["page-type"] ?? /\bdata-fh-page-type="([a-z][a-z0-9_-]*)"/.exec(markup)?.[1];
-  return own ? String(own) : null;
-}
-
-/** A path rule's glob as a test: * matches within one segment, ** across segments (and nothing). */
-export function globMatch(glob, path) {
-  const re = glob.replace(/[.+?^${}()|[\]\\]/g, "\\$&").replace(/\*\*|\*/g, (m) => (m === "**" ? "\u0000" : "[^/]*")).replace(/\u0000/g, ".*");
-  return new RegExp(`^${re}$`).test(path);
-}
-
-/**
- * The census of the pages the build draws: { path, status, depth, source_type }. A page is in the level tree
- * when it is a landing (rootPaths: each level's /<key>/, and each category page the Index files families under)
- * or when the build drew it under a tree page (its parent chain reaches a landing). Its depth is counted from its
- * address below that landing: the landing is 1, /settings/density/ 2, /settings/density/spacers/ 3, so a family
- * filed in a directory (/composites/cube/cube-cards/) sits a level below the directory. A hand-written page is never
- * put in the tree by its parent (/guidelines/other-systems/ under /guidelines/ is an Article).
- * pages: the build's page objects ({ path, file, meta: { parent }, release, main }); others: pages the build
- * writes outside that list (the static site/*.html pages, the Stable), as census rows without a depth.
- */
-export function censusOf(pages, rootPaths = [], others = []) {
-  const generated = (p) => !p.file;
-  const parentOf = new Map(pages.filter(generated).map((p) => [p.path, p.meta?.parent ?? null]));
-  const roots = new Set(rootPaths);
-  const segments = (path) => path.split("/").filter(Boolean).length;
-  const rootOf = (path) => {
-    for (let at = path, seen = new Set(); at && !seen.has(at); seen.add(at), at = parentOf.get(at)) {
-      if (roots.has(at) && !parentOf.has(at)) return at;
-      if (!parentOf.has(at)) return null;
-    }
-    return null;
-  };
-  const depthOf = (path) => {
-    const top = rootOf(path);
-    return top ? 1 + Math.max(0, segments(path) - segments(top)) : null;
-  };
-  const listed = new Set(pages.map((p) => p.path));
-  return [
-    ...pages.map((p) => {
-      const d = depthOf(p.path);      return { path: p.path, status: p.release ?? "live", depth: d, source_type: d || generated(p) ? null : sourceType(p.meta, p.main) };
-    }),
-    ...others.filter((s) => !listed.has(s.path)).map((s) => ({ path: s.path, status: s.status ?? "hold", depth: null, source_type: s.source_type ?? null })),
-  ].sort((a, b) => a.path.localeCompare(b.path));
-}
-
-/**
- * Each page's template, resolved: { path, status, depth, type, from, template } where from is depth, source,
- * rule or default, and template is the catalog key (null when the depth or type has none).
- */
-export function resolvePages(gates, census) {
-  const byDepth = new Map((gates.templates ?? []).filter((t) => t.kind === "depth").map((t) => [t.depth, t.key]));
-  const types = new Set((gates.templates ?? []).filter((t) => t.kind === "page_type").map((t) => t.key));
-  const rules = [...(gates.rules ?? [])].sort((a, b) => (a.sort_order ?? 0) - (b.sort_order ?? 0) || a.glob.localeCompare(b.glob));
-  const status = new Map((gates.pages ?? []).map((p) => [p.path, p.status]));
-  return census.map((p) => {
-    const st = status.get(p.path) ?? p.status;
-    if (p.depth) return { path: p.path, status: st, depth: p.depth, type: null, from: "depth", template: byDepth.get(p.depth) ?? null };
-    const rule = p.source_type ? null : rules.find((r) => globMatch(r.glob, p.path));
-    const type = p.source_type ?? rule?.page_type ?? DEFAULT_PAGE_TYPE;
-    const from = p.source_type ? "source" : rule ? "rule" : "default";
-    return { path: p.path, status: st, depth: null, type, from, template: types.has(type) ? type : null };
-  });
-}
-
 /** Every break, by gate: { failures: string[], reports: Map<gateKey, string[]>, resolved }. */
 export function checkGates(gates, onDisk, census = []) {
   const failsBuild = new Map((gates.gates ?? []).map((g) => [g.key, g.fails_build !== false]));
@@ -125,7 +60,13 @@ export function checkGates(gates, onDisk, census = []) {
     else reports.set(gate, [...(reports.get(gate) ?? []), live ? `${line} [live]` : line]);
   };
   const resolved = resolvePages(gates, census);
+  // LP1: a template with no item path composes nothing (scripts/pages.mjs keeps the page's fh-section opener).
+  // That is reported, never failed: the page still resolves to a template.
+  const item = new Map((gates.templates ?? []).map((t) => [t.key, t.template_item_path ?? null]));
   for (const p of resolved) {
+    if (p.template && !item.get(p.template)) {
+      reports.set("page-template", [...(reports.get("page-template") ?? []), `${p.path} (${p.status}) resolves to ${p.template}, which has no template item yet; built with the fh-section opener`]);
+    }
     if (p.template) continue;
     const what = p.depth ? `is at Level ${p.depth}, which has no template` : `is page type ${p.type} (${p.from}), which has no template`;
     add("page-template", p.status === "live", `${p.path} (${p.status}) ${what}; add it in Helm › Firehorse › Templates`);

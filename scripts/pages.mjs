@@ -12,8 +12,9 @@ import { fileURLToPath } from "node:url";
 import { expandGenerated, summaryCells } from "./developer.mjs";
 import { releasePages, dropHeldLinks, chip, elements, cut, previewChip } from "./release.mjs";
 import { withFamilies } from "./families.mjs";
-import { withSpecimens, categoryGrid, redirectsFor, stageMode } from "./specimen.mjs";
+import { withSpecimens, categoryGrid, redirectsFor, stageMode, readIndex } from "./specimen.mjs";
 import { levelsList, LEVEL } from "./levels-keys.mjs";
+import { censusOf, resolvePages } from "./page-resolve.mjs";
 
 export const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const pagesDir = join(root, "site/pages");
@@ -172,6 +173,22 @@ const planChips = (p, main) => {
 /** The hero's summary strip: what's in this category, in up to four cube cards. Groups, families and
  *  variants are counted from the pages; meta.summary adds hand-checked facts ({value, label, blurb, replaces?}). */
 const summary = (p, chips, kids, all) => {
+  const { cells, fill } = summaryFacts(p, chips, kids, all);
+  if (!cells.length) return "";
+  // "summaryStyle": "tiles": the home Explore tile, as is (open dashed grid, solid cube, heavy title).
+  if (p.meta.summaryStyle === "tiles") {
+    const walk = [0, 3, 1, 5, 6, 2];
+    return `      <ul class="site-explore__grid site-page-tiles site-page-summary" aria-label="In this category">
+${cells.slice(0, 4).map((x, i) => `        <li style="--_w: var(--site-walk-${walk[i % walk.length]})"><div class="site-tile"><span class="site-open__cube">${fill(x.value)}</span><small>${String(i + 1).padStart(2, "0")} · ${escHtml(p.meta.name)}</small><b>${x.label}</b><span>${fill(x.blurb)}</span></div></li>`).join("\n")}
+      </ul>`;
+  }
+  return `      <ul class="site-stats site-stats--strip site-page-summary" data-tone="${p.meta.tone ?? "accent"}" aria-label="In this category">
+${cells.slice(0, 4).map((x) => `        <li class="site-stat"><b class="fh-cube" data-fh-size="xl">${fill(x.value)}</b><div class="site-stat__text"><b>${x.label}</b><small>${fill(x.blurb)}</small></div></li>`).join("\n")}
+      </ul>`;
+};
+
+/** The summary's facts ({value, label, blurb}) and the fill for their totals, for the strip and the metrics region. */
+const summaryFacts = (p, chips, kids, all) => {
   const famsOf = (x) => counts(x.main);
   const totals = all.reduce((t, x) => { const c = famsOf(x); return { f: t.f + c.families.length, v: t.v + c.variants }; }, { f: 0, v: 0 });
   const c = kids.length ? kids.reduce((t, k) => { const kc = famsOf(k); return { families: [...t.families, ...kc.families], variants: t.variants + kc.variants }; }, { families: [], variants: 0 }) : famsOf(p);
@@ -184,17 +201,7 @@ const summary = (p, chips, kids, all) => {
   // an authored fact can stand in for a counted one ({replaces: "Variants"}) when it says the same thing better
   for (const x of (p.meta.summaryFrom === "developer" ? summaryCells() : p.meta.summary ?? [])) { const i = cells.findIndex((y) => y.label === x.replaces); i >= 0 ? cells.splice(i, 1, x) : cells.push(x); }
   const fill = (v) => String(v).replace("{{FAMILIES_TOTAL}}", totals.f).replace("{{VARIANTS_TOTAL}}", totals.v);
-  if (!cells.length) return "";
-  // "summaryStyle": "tiles": the home Explore tile, as is (open dashed grid, solid cube, heavy title).
-  if (p.meta.summaryStyle === "tiles") {
-    const walk = [0, 3, 1, 5, 6, 2];
-    return `      <ul class="site-explore__grid site-page-tiles site-page-summary" aria-label="In this category">
-${cells.slice(0, 4).map((x, i) => `        <li style="--_w: var(--site-walk-${walk[i % walk.length]})"><div class="site-tile"><span class="site-open__cube">${fill(x.value)}</span><small>${String(i + 1).padStart(2, "0")} · ${escHtml(p.meta.name)}</small><b>${x.label}</b><span>${fill(x.blurb)}</span></div></li>`).join("\n")}
-      </ul>`;
-  }
-  return `      <ul class="site-stats site-stats--strip site-page-summary" data-tone="${p.meta.tone ?? "accent"}" aria-label="In this category">
-${cells.slice(0, 4).map((x) => `        <li class="site-stat"><b class="fh-cube" data-fh-size="xl">${fill(x.value)}</b><div class="site-stat__text"><b>${x.label}</b><small>${fill(x.blurb)}</small></div></li>`).join("\n")}
-      </ul>`;
+  return { cells, fill };
 };
 
 /** The masthead every category page opens with: breadcrumb, title, lede, counts; then the section dock. */
@@ -239,6 +246,106 @@ ${chipHtml}
       <span class="site-dock__progress" aria-hidden="true"></span>
     </div>
 `;
+};
+
+// —— Page templates (LP1, idea #218) ——
+// A page is composed from the template its depth or page type resolves to (scripts/check-gates.mjs resolves it,
+// from site/gates.json, the Helm export). A template row's template_item_path names a TPL variant
+// (item.templates.tpl.1.6 → TPL-1.6): its regions come from sections.json and, in order, from its markup in the
+// Index source (site/index-sources/composites/sections). The TPL family is held, so the shell never wears an
+// fh-tpl class: each region is drawn with public families (fh-section, fh-record, fh-tabs, fh-metrics) and named
+// in data-fh-region. A row with no path keeps today's head (the fh-section opener) and the gate reports it.
+const TPL_SOURCE = join(root, "site/index-sources/composites/sections/index.html");
+
+/** The TPL ID an item path names: item.templates.tpl.1.6 → TPL-1.6. */
+export const tplOfItem = (path) => { const m = /\btpl\.(\d+)\.(\d+)$/.exec(path ?? ""); return m ? `TPL-${m[1]}.${m[2]}` : null; };
+
+/** Every TPL variant: { id, name, regions: [{ name, hint, optional }] }, regions in markup order. */
+export const loadTpls = (sections = JSON.parse(readFileSync(join(root, "sections.json"), "utf8")), markup = readFileSync(TPL_SOURCE, "utf8")) => {
+  const info = new Map(Object.values(sections.templates ?? {}).filter((t) => t?.id).map((t) => [t.id, t]));
+  const out = new Map();
+  for (const el of elements(markup, /\sdata-fh-id="TPL-\d+\.\d+"/)) {
+    const id = el.open.match(/data-fh-id="(TPL-\d+\.\d+)"/)[1];
+    if (!/class="fh-tpl[\s"]/.test(el.open)) continue;
+    const body = markup.slice(el.start + el.open.length, el.end);
+    const kids = elements(body, /class="fh-tpl__/);
+    const top = kids.filter((k) => !kids.some((o) => o !== k && o.start < k.start && o.end >= k.end));
+    const said = new Map((info.get(id)?.regions ?? []).map((r) => { const m = /^(\w+)\s*(?:\(([^)]*)\))?/.exec(r); return [m[1], { hint: m[2] ?? "", optional: /optional/.test(r) }]; }));
+    const regions = top.map((k) => k.open.match(/class="fh-tpl__(\w+)/)[1]).map((name) => ({ name, hint: said.get(name)?.hint ?? "", optional: said.get(name)?.optional ?? false }));
+    out.set(id, { id, name: el.open.match(/data-fh-name="([^"]*)"/)?.[1] ?? id, regions });
+  }
+  return out;
+};
+
+let tplCache;
+/** The TPL variants of this build, read once. */
+export const tpls = () => (tplCache ??= loadTpls());
+
+/** The level tree's landings: each level's page and each category page the Index files families under. */
+const treeRoots = (list) => {
+  const paths = new Set(list.map((p) => p.path));
+  return [...levelsList.map((l) => `/${l.key}/`), ...(readIndex()?.families ?? []).map((f) => f.page).filter((p) => paths.has(p))];
+};
+
+/** Each page's template: path → { key, item, tpl, warning }. tpl is the TPL variant the shell is composed from,
+ *  null when the template has no item path (the page keeps today's head; warning says so). */
+export const pageTemplates = (list, gates = JSON.parse(readFileSync(join(root, "site/gates.json"), "utf8")), roots = treeRoots(list), shelf = tpls()) => {
+  const rows = new Map((gates.templates ?? []).map((t) => [t.key, t]));
+  const out = new Map();
+  for (const r of resolvePages(gates, censusOf(list, roots))) {
+    if (!r.template) continue;
+    const item = rows.get(r.template)?.template_item_path ?? null;
+    const tpl = shelf.get(tplOfItem(item)) ?? null;
+    const at = r.depth ? `Level ${r.depth}` : `page type ${r.type}`;
+    const warning = tpl ? null : `page-template: ${r.path} is at ${at} (${r.template}), which has ${item ? `item ${item} with no TPL markup` : "no template item"}; built with the fh-section opener`;
+    out.set(r.path, { key: r.template, item, tpl, warning });
+  }
+  return out;
+};
+
+/** The shell a template composes around @main: its regions before the body, from @meta (title, tone, nav) and
+ *  the page's section chips. The body region is @main itself, left in place so main > section rules still hold.
+ *  A region with nothing to show is left out; the header is always drawn unless @main brings its own <h1>.
+ *  Returns { head, regions } (regions: the names drawn, body last). */
+export const composeShell = (p, t, all = []) => {
+  const m = p.meta, tone = m.tone ?? "accent";
+  const has = (name) => t.tpl.regions.some((r) => r.name === name);
+  const regions = [];
+  let inner = "";
+  if (!/<h1\b/.test(p.built ?? p.main)) {
+    const chips = [m.stage === "preview" ? previewChip("preview") : ""].filter(Boolean).join("");
+    const actions = [m.heroCta, m.dockCta].filter(Boolean).join("");
+    inner += `      <div class="fh-record" data-tone="${tone}" data-fh-region="header">
+        <div class="fh-record__mark"><i class="fh-icon fh-icon--${m.icon ?? "file-text"}" aria-hidden="true"></i></div>
+        <div class="fh-record__id">
+          <h1 class="fh-record__title" id="page-title">${m.headline ?? escHtml(m.name)}</h1>
+${m.lede ? `          <p class="fh-record__sub">${m.lede}</p>\n` : ""}${chips ? `          <p class="fh-record__chips">${chips}</p>\n` : ""}        </div>
+${actions ? `        <div class="fh-record__actions">${actions}</div>\n` : ""}      </div>
+`;
+    regions.push("header");
+  }
+  const chips = m.dockCta ? [] : p.chips ?? [];
+  if (has("nav") && chips.length) {
+    inner += `      <nav class="fh-tabs fh-tabs--sub" data-tone="${tone}" data-fh-region="nav" data-spy aria-label="On this page">
+${chips.map((ch) => `        <a href="#${ch.id}">${textOf(ch.label)}</a>`).join("\n")}
+      </nav>
+`;
+    regions.push("nav");
+  }
+  if (has("metrics")) {
+    const { cells, fill } = summaryFacts(p, p.chips ?? [], all.filter((x) => x.meta.parent === p.path && !x.specimen), all);
+    if (cells.length) {
+      inner += `      <div class="fh-metrics fh-metrics--four" data-fh-region="metrics">
+${cells.slice(0, 4).map((x) => `        <article class="fh-metric" data-tone="${tone}"><p class="fh-metric__label">${x.label}</p><p class="fh-metric__value">${fill(x.value)}</p><p class="fh-metric__sub">${fill(x.blurb)}</p></article>`).join("\n")}
+      </div>
+`;
+      regions.push("metrics");
+    }
+  }
+  regions.push("body");
+  const from = `<!-- Page shell: composed by scripts/pages.mjs from ${t.tpl.id} (${t.item}), the ${t.key} template; @main is the body region. -->`;
+  const head = inner ? `    ${from}\n    <section id="top" class="fh-section" data-tone="${tone}"${regions.includes("header") ? ' aria-labelledby="page-title"' : ""}>\n${inner}    </section>\n` : `    ${from}\n`;
+  return { head, regions };
 };
 
 /** Cards for a set of pages: name, lede, family IDs. Fills {{GROUP_CARDS}} (hub children) and {{CATEGORY_CARDS}} (top level). */
@@ -354,7 +461,7 @@ const gridMain = (p, main, redirects, moved, specOf) => {
 };
 
 /** Build every page's <main> (head, anchors, labels, cards) once, so links can resolve across pages. */
-export const assemble = (list = sitePages()) => {
+export const assemble = (list = sitePages(), templates = pageTemplates(list)) => {
   // Old addresses on a category grid page (#c-button, #BTN-1.2) that now live on a specimen page.
   const moved = new Map();
   const specOf = new Map(list.filter((x) => x.specimen).map((x) => [x.specimen.id, x.path]));
@@ -383,7 +490,10 @@ export const assemble = (list = sitePages()) => {
           ? "{{PAGE_HEAD}}\n" + categoryGrid(p, redirects) + "\n" + main.replace("{{PAGE_HEAD}}", "")
           : gridMain(p, main, redirects, moved, specOf);
       }
-      main = (main.includes("{{PAGE_HEAD}}") ? main : "{{PAGE_HEAD}}\n" + main).replace("{{PAGE_HEAD}}", () => pageHead(p, chips, list));
+      // A page whose template has a TPL gets its shell in render() (composeShell); the rest keep today's head.
+      p.chips = chips;
+      const composed = templates.get(p.path)?.tpl;
+      main = (main.includes("{{PAGE_HEAD}}") ? main : "{{PAGE_HEAD}}\n" + main).replace(composed ? /\{\{PAGE_HEAD\}\}\n?/ : "{{PAGE_HEAD}}", () => (composed ? "" : pageHead(p, chips, list)));
     }
     main = main.replace("{{GROUP_CARDS}}", () => cards(list.filter((x) => x.meta.parent === p.path)))
       .replace("{{CATEGORY_CARDS}}", () => exploreTiles(list.filter((x) => x.path !== "/" && !x.meta.parent && !x.meta.unlisted)));
@@ -403,12 +513,17 @@ export const assemble = (list = sitePages()) => {
     const moved = JSON.parse(readFileSync(join(dirname(fileURLToPath(import.meta.url)), "../index-ledger.json"), "utf8")).moved ?? {};
     for (const [old, to] of Object.entries(moved)) if (!where.has(old) && where.has(to)) where.set(old, where.get(to));
   } catch {}
-  return { list, where, nav: navParts(list) };
+  return { list, where, nav: navParts(list), templates };
 };
 
 /** Assemble a full page from the layout (before the build's fill/cache-bust). Same-page #links stay; others point at their page. */
 export const render = (p, ctx, base = "https://firehorse.design") => {
   const m = p.meta;
+  // Compose: the page's template (ctx.templates, from assemble) draws the shell around @main; no TPL, no compose.
+  const t = ctx?.templates?.get(p.path) ?? null;
+  p.template = t;
+  const shell = t?.tpl ? composeShell(p, t, ctx.list) : null;
+  const body = shell ? shell.head + (p.built ?? p.main) : p.built ?? p.main;
   const scripts = (m.scripts ?? []).map((s) => `<script type="module" src="${s}"></script>`).join("\n");
   // meta.styles: page-only stylesheets (e.g. Firehorse Pro), loaded after Firehorse and before site.css.
   const styles = (m.styles ?? []).map((s) => `<link rel="stylesheet" href="${s}">`).join("\n");
@@ -430,7 +545,8 @@ ${JSON.stringify({ "@context": "https://schema.org", "@type": "CollectionPage", 
     .replaceAll("{{OG_DESCRIPTION}}", escHtml(m.ogDescription ?? m.description))
     .replaceAll("{{URL}}", base + p.path)
     .replace("{{JSONLD}}", () => jsonld)
-    .replace("{{MAIN}}", () => p.built ?? p.main)
+    .replace("{{MAIN}}", () => body)
+    .replace('<main id="main" class="fh-main">', (tag) => (shell ? `<main id="main" class="fh-main" data-fh-template="${t.key}" data-fh-tpl="${t.tpl.id}" data-fh-regions="${shell.regions.join(" ")}">` : tag))
     .replace("{{AFTER}}", () => p.after)
     .replace("{{SCRIPTS}}", () => scripts)
     .replace("{{STYLES}}", () => styles)
