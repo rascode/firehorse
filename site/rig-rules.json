@@ -1,6 +1,6 @@
 {
   "note": "RIG export. Hierarchy: l(int)er → rule → standard; facets subscribe units. Facet keys: {level} or {level}.{descendant…}.",
-  "exported_at": "2026-11-26T05:48:18.220Z",
+  "exported_at": "2026-11-26T15:16:46.572Z",
   "key_grammar": "rig.{tier_key}.{slug}; facets {recording_level}[.{ns}.{slug}]",
   "facet_key_grammar": "{level} or {level}.{descendant…} (same inheritance model as levers)",
   "hierarchy": [
@@ -5079,12 +5079,28 @@
   ],
   "facets": [
     {
+      "key": "operations.action.read",
+      "namespace": "action",
+      "label": "Read",
+      "description": "Returns data without changing server state beyond audit logs.",
+      "recording_level_key": "operations",
+      "sort_order": 10
+    },
+    {
       "key": "settings",
       "namespace": "layer",
       "label": "Settings",
       "description": "Unit lives at Settings.",
       "recording_level_key": "settings",
       "sort_order": 10
+    },
+    {
+      "key": "operations.action.create",
+      "namespace": "action",
+      "label": "Create",
+      "description": "Creates a new resource or sends a new outbound message.",
+      "recording_level_key": "operations",
+      "sort_order": 20
     },
     {
       "key": "segments",
@@ -5103,6 +5119,14 @@
       "sort_order": 30
     },
     {
+      "key": "operations.action.update",
+      "namespace": "action",
+      "label": "Update",
+      "description": "Changes an existing resource.",
+      "recording_level_key": "operations",
+      "sort_order": 30
+    },
+    {
       "key": "components",
       "namespace": "layer",
       "label": "Components",
@@ -5111,12 +5135,36 @@
       "sort_order": 40
     },
     {
+      "key": "operations.action.delete",
+      "namespace": "action",
+      "label": "Delete",
+      "description": "Removes or archives a resource.",
+      "recording_level_key": "operations",
+      "sort_order": 40
+    },
+    {
+      "key": "operations.action.send",
+      "namespace": "action",
+      "label": "Send",
+      "description": "Delivers content to a person or external channel (email, SMS, webhook).",
+      "recording_level_key": "operations",
+      "sort_order": 50
+    },
+    {
       "key": "structures",
       "namespace": "layer",
       "label": "Structures",
       "description": "Unit lives at Structures.",
       "recording_level_key": "structures",
       "sort_order": 50
+    },
+    {
+      "key": "operations.action.search",
+      "namespace": "action",
+      "label": "Search",
+      "description": "Queries a collection with filters; may be safe or rate-limited.",
+      "recording_level_key": "operations",
+      "sort_order": 60
     },
     {
       "key": "templates",
@@ -5135,6 +5183,14 @@
       "sort_order": 70
     },
     {
+      "key": "operations.sensitivity.public",
+      "namespace": "sensitivity",
+      "label": "Public",
+      "description": "Callable without sign-in; only public data in or out.",
+      "recording_level_key": "operations",
+      "sort_order": 110
+    },
+    {
       "key": "segments.kind.control",
       "namespace": "kind",
       "label": "Control",
@@ -5151,6 +5207,14 @@
       "sort_order": 120
     },
     {
+      "key": "operations.sensitivity.authenticated",
+      "namespace": "sensitivity",
+      "label": "Authenticated",
+      "description": "Requires a signed-in principal; may return user-scoped data.",
+      "recording_level_key": "operations",
+      "sort_order": 120
+    },
+    {
       "key": "components.kind.overlay",
       "namespace": "kind",
       "label": "Overlay",
@@ -5159,11 +5223,27 @@
       "sort_order": 130
     },
     {
+      "key": "operations.sensitivity.restricted",
+      "namespace": "sensitivity",
+      "label": "Restricted",
+      "description": "Requires an explicit role or capability grant beyond sign-in.",
+      "recording_level_key": "operations",
+      "sort_order": 130
+    },
+    {
       "key": "components.kind.feedback",
       "namespace": "kind",
       "label": "Feedback",
       "description": "Notices, status, progress.",
       "recording_level_key": "components",
+      "sort_order": 140
+    },
+    {
+      "key": "operations.sensitivity.pii",
+      "namespace": "sensitivity",
+      "label": "Personal data",
+      "description": "Reads or writes fields marked sensitive or typed as person contact data.",
+      "recording_level_key": "operations",
       "sort_order": 140
     },
     {
@@ -5223,12 +5303,28 @@
       "sort_order": 210
     },
     {
+      "key": "operations.reversibility.reversible",
+      "namespace": "reversibility",
+      "label": "Reversible",
+      "description": "Effects can be undone with a paired operation or automatic compensation.",
+      "recording_level_key": "operations",
+      "sort_order": 210
+    },
+    {
       "key": "segments.surface.interactive",
       "namespace": "surface",
       "label": "Interactive",
       "description": "Receives pointer/keyboard.",
       "recording_level_key": "segments",
       "sort_order": 210
+    },
+    {
+      "key": "operations.reversibility.partial",
+      "namespace": "reversibility",
+      "label": "Partially reversible",
+      "description": "Some effects can be rolled back; others are logged only.",
+      "recording_level_key": "operations",
+      "sort_order": 220
     },
     {
       "key": "structures.surface.reading",
@@ -5239,12 +5335,28 @@
       "sort_order": 220
     },
     {
+      "key": "operations.reversibility.irreversible",
+      "namespace": "reversibility",
+      "label": "Irreversible",
+      "description": "Cannot be fully undone; requires confirm step and audit.",
+      "recording_level_key": "operations",
+      "sort_order": 230
+    },
+    {
       "key": "settings.surface.decorative",
       "namespace": "surface",
       "label": "Decorative",
       "description": "Non-interactive ornament.",
       "recording_level_key": "settings",
       "sort_order": 230
+    },
+    {
+      "key": "operations.reach.local",
+      "namespace": "reach",
+      "label": "Local only",
+      "description": "No call leaves the application database or worker sandbox.",
+      "recording_level_key": "operations",
+      "sort_order": 310
     },
     {
       "key": "segments.a11y.focus",
@@ -5261,6 +5373,22 @@
       "description": "Visible/programmatic labels.",
       "recording_level_key": "composites",
       "sort_order": 320
+    },
+    {
+      "key": "operations.reach.workspace",
+      "namespace": "reach",
+      "label": "Workspace",
+      "description": "Calls another Rascode service in the same deployment (for example rascode-api pool).",
+      "recording_level_key": "operations",
+      "sort_order": 320
+    },
+    {
+      "key": "operations.reach.external",
+      "namespace": "reach",
+      "label": "External",
+      "description": "Calls an outside host (email provider, Stripe, social API).",
+      "recording_level_key": "operations",
+      "sort_order": 330
     },
     {
       "key": "segments.a11y.name",
@@ -5319,12 +5447,44 @@
       "sort_order": 410
     },
     {
+      "key": "operations.keys.none",
+      "namespace": "keys",
+      "label": "No vault keys",
+      "description": "Handler does not read buildKeyName or secrets.",
+      "recording_level_key": "operations",
+      "sort_order": 410
+    },
+    {
+      "key": "operations.keys.read",
+      "namespace": "keys",
+      "label": "Reads keys",
+      "description": "Reads one or more vault keys at runtime.",
+      "recording_level_key": "operations",
+      "sort_order": 420
+    },
+    {
       "key": "segments.motion.feedback",
       "namespace": "motion",
       "label": "Feedback motion",
       "description": "Micro-feedback animation.",
       "recording_level_key": "segments",
       "sort_order": 420
+    },
+    {
+      "key": "operations.keys.write",
+      "namespace": "keys",
+      "label": "Writes keys",
+      "description": "Creates or rotates stored keys (rare; heavily audited).",
+      "recording_level_key": "operations",
+      "sort_order": 430
+    },
+    {
+      "key": "code.lang.typescript",
+      "namespace": "code",
+      "label": "TypeScript",
+      "description": "The function is written in TypeScript; the base TypeScript pack applies.",
+      "recording_level_key": "code",
+      "sort_order": 510
     },
     {
       "key": "segments.pattern.icon_only",
@@ -5335,12 +5495,76 @@
       "sort_order": 510
     },
     {
+      "key": "code.runtime.worker",
+      "namespace": "code",
+      "label": "Worker runtime",
+      "description": "Runs in a Cloudflare Worker; no Node built-ins without the compat flag, bindings come from env.",
+      "recording_level_key": "code",
+      "sort_order": 520
+    },
+    {
       "key": "composites.pattern.item_chrome",
       "namespace": "pattern",
       "label": "Item chrome",
       "description": "Shared menu/select item padding.",
       "recording_level_key": "composites",
       "sort_order": 520
+    },
+    {
+      "key": "code.runtime.node",
+      "namespace": "code",
+      "label": "Node runtime",
+      "description": "Runs in Node (scripts, servers, Next.js server code).",
+      "recording_level_key": "code",
+      "sort_order": 530
+    },
+    {
+      "key": "code.runtime.browser",
+      "namespace": "code",
+      "label": "Browser runtime",
+      "description": "Runs in the browser (client components, site scripts).",
+      "recording_level_key": "code",
+      "sort_order": 540
+    },
+    {
+      "key": "code.role.handler",
+      "namespace": "code",
+      "label": "Handler",
+      "description": "Implements one operation; parses input against the compiled schema and maps failures to defined errors.",
+      "recording_level_key": "code",
+      "sort_order": 550
+    },
+    {
+      "key": "code.role.guard",
+      "namespace": "code",
+      "label": "Guard",
+      "description": "Checks access, input or state before a handler runs.",
+      "recording_level_key": "code",
+      "sort_order": 560
+    },
+    {
+      "key": "code.role.helper",
+      "namespace": "code",
+      "label": "Helper",
+      "description": "Shared code a handler or guard calls.",
+      "recording_level_key": "code",
+      "sort_order": 570
+    },
+    {
+      "key": "code.role.test",
+      "namespace": "code",
+      "label": "Test",
+      "description": "A test; exempt from structured_logging and no_non_null_assertion, no network without a fixture.",
+      "recording_level_key": "code",
+      "sort_order": 580
+    },
+    {
+      "key": "code.role.script",
+      "namespace": "code",
+      "label": "Script",
+      "description": "A repo script run from the command line; exempt from structured_logging.",
+      "recording_level_key": "code",
+      "sort_order": 590
     },
     {
       "key": "segments.pattern.selectable",

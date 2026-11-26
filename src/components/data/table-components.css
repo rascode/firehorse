@@ -95,6 +95,7 @@
     }
     /* A part that filters shows its value in the text colour, bold: never the accent. */
     &[data-active] > span { font-weight: var(--fh-weight-bold); }
+    & > b { color: var(--fh-color-text-muted); }
   }
   .fh-tbl__filter--search { display: grid; place-items: center; padding: 0; }
   .fh-tbl__filter--search > .fh-icon { grid-row: auto; grid-column: auto; }

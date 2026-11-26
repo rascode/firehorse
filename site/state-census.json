@@ -1,6 +1,6 @@
 {
 "note": "Every state the Firehorse CSS and Index markup express, mapped to the catalog in Helm, with each unit's facet signals and ARIA findings. A row's markup_from is the unit whose Index markup draws it. Written by scripts/state-census.mjs; Helm loads it (scripts/state-census.mts). Do not edit.",
-"counts": {"css_files":173,"state_selectors":669,"rows":1456,"units":965,"by_group":{"interaction":1382,"validation":11,"data":44,"progress":9,"content":5,"motion":1,"lifecycle":4},"aria":{"describedby":23,"errormessage":13,"live_regions":94,"menus":44,"menuitems":152}},
+"counts": {"css_files":173,"state_selectors":669,"rows":1454,"units":965,"by_group":{"interaction":1380,"validation":11,"data":44,"progress":9,"content":5,"motion":1,"lifecycle":4},"aria":{"describedby":23,"errormessage":13,"live_regions":94,"menus":41,"menuitems":140}},
 "rows": [
 {"unit_id":"ACC","state_key":"default","selectors":[],"css_files":[],"observed":["index"],"markup_from":"ACC"},
 {"unit_id":"ACC","state_key":"expanded","selectors":[".fh-accordion details[open] > summary::after",".fh-accordion details[open]::details-content"],"css_files":["overlays/accordion.css"],"observed":["open"],"markup_from":null},
@@ -276,9 +276,7 @@
 {"unit_id":"DRP","state_key":"focus-visible","selectors":[":is(.fh-menu > :is(a, button, [role^=\"menuitem\"]), .fh-menu > .fh-menu__sub > :is(a, button, [role^=\"menuitem\"])):is(:hover, :focus-visible)",":is(.fh-menu > :is(a, button, [role^=\"menuitem\"]), .fh-menu > .fh-menu__sub > :is(a, button, [role^=\"menuitem\"])):focus-visible",".fh-menu__pill:is(:hover, :focus-visible)",".fh-menu__pill:focus-visible",".fh-menu__ask > summary:is(:hover, :focus-visible)",".fh-menu__ask > summary:focus-visible",":is(.fh-menu__item, .fh-menu > .fh-menu__item):is(:hover, :focus-visible)",":is(.fh-menu__item, .fh-menu > .fh-menu__item):focus-visible"],"css_files":["overlays/menu.css"],"observed":[":focus-visible"],"markup_from":null},
 {"unit_id":"DRP","state_key":"hover","selectors":[":is(.fh-menu > :is(a, button, [role^=\"menuitem\"]), .fh-menu > .fh-menu__sub > :is(a, button, [role^=\"menuitem\"])):is(:hover, :focus-visible)",".fh-menu__pill:is(:hover, :focus-visible)",".fh-menu__ask > summary:is(:hover, :focus-visible)","summary:hover > .fh-menu__ask-go",":is(.fh-menu__item, .fh-menu > .fh-menu__item):is(:hover, :focus-visible)",".fh-menu--display .fh-menu__grid > .fh-menu__item:is(button, a):is(:hover, :focus-visible)",".fh-menu--display .fh-menu__grid > .fh-menu__item:is(:hover, :focus-visible)::before"],"css_files":["overlays/menu.css"],"observed":[":hover"],"markup_from":null},
 {"unit_id":"DRP","state_key":"selected","selectors":[":is(.fh-menu > [role=\"menuitemcheckbox\"], .fh-menu > [role=\"menuitemradio\"], .fh-menu > [role=\"option\"]):is([aria-checked=\"true\"], [aria-selected=\"true\"])::after"],"css_files":["overlays/menu.css"],"observed":["aria-selected=true"],"markup_from":null},
-{"unit_id":"DRP-1.1","state_key":"checked","selectors":[],"css_files":[],"observed":["aria-checked=true"],"markup_from":"DRP-1.1"},
 {"unit_id":"DRP-1.1","state_key":"default","selectors":[],"css_files":[],"observed":["index"],"markup_from":"DRP-1.1"},
-{"unit_id":"DRP-1.2","state_key":"checked","selectors":[],"css_files":[],"observed":["aria-checked=true"],"markup_from":"DRP-1.2"},
 {"unit_id":"DRP-1.2","state_key":"default","selectors":[],"css_files":[],"observed":["index"],"markup_from":"DRP-1.2"},
 {"unit_id":"DRP-2.1","state_key":"default","selectors":[],"css_files":[],"observed":["index"],"markup_from":"DRP-2.1"},
 {"unit_id":"DRP-3.1","state_key":"checked","selectors":[],"css_files":[],"observed":["aria-checked=true"],"markup_from":"DRP-3.1"},
@@ -2184,7 +2182,7 @@
 {"unit_id":"KEY-1.4","rule_key":"rig.interaction.aria_field_described","evidence":"<select.fh-select> has <p.fh-keyfield__hint> nearby but no aria-describedby"},
 {"unit_id":"PRF-1.4","rule_key":"rig.interaction.aria_menu_pattern","evidence":"role=menu on <div.fh-menu>: needs the APG menu keyboard pattern, or drop the role"},
 {"unit_id":"PRF-2.1","rule_key":"rig.interaction.aria_menu_pattern","evidence":"role=menu on <div.fh-account-menu>: needs the APG menu keyboard pattern, or drop the role"},
-{"unit_id":"DRP","rule_key":"rig.interaction.aria_menu_pattern","evidence":"role=menu on <div.fh-menu>: needs the APG menu keyboard pattern, or drop the role"},
+{"unit_id":"DRP-3.1","rule_key":"rig.interaction.aria_menu_pattern","evidence":"role=menu on <div.fh-menu>: needs the APG menu keyboard pattern, or drop the role"},
 {"unit_id":"SDC","rule_key":"rig.interaction.aria_field_described","evidence":"<input.fh-input> has <p.fh-field__hint> nearby but no aria-describedby"},
 {"unit_id":"SDC","rule_key":"rig.interaction.aria_field_described","evidence":"<textarea.fh-textarea> has <p.fh-field__hint> nearby but no aria-describedby"},
 {"unit_id":"SDC-3.1","rule_key":"rig.interaction.aria_field_described","evidence":"<select.fh-select> has <p.fh-field__hint> nearby but no aria-describedby"},

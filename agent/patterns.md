@@ -16,13 +16,13 @@ Every menu in Firehorse is a list of option rows: the button menu, the ⌘K pale
 ### DRP-1.1 · Default › Default
 
 ```html
-<div class="fh-menu" role="menu" aria-label="Sample menu (static)" style="position: static; display: block; margin: 0; opacity: 1; translate: none; max-inline-size: 16rem" data-fh="DRP-1.1">
+<div class="fh-menu" aria-label="Sample menu (static)" style="position: static; display: block; margin: 0; opacity: 1; translate: none; max-inline-size: 16rem" data-fh="DRP-1.1">
 ```
 
 ### DRP-1.2 · Default › Inset
 
 ```html
-<div class="fh-menu fh-menu--inset" role="menu" aria-label="Sample inset menu (static)" style="position: static; display: block; margin: 0; opacity: 1; translate: none; max-inline-size: 16rem" data-fh="DRP-1.2">
+<div class="fh-menu fh-menu--inset" aria-label="Sample inset menu (static)" style="position: static; display: block; margin: 0; opacity: 1; translate: none; max-inline-size: 16rem" data-fh="DRP-1.2">
 ```
 
 ### DRP-2.1 · Tile menu › Tile menu

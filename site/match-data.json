@@ -6,8 +6,16 @@
   ],
   "facets": [
     {
+      "key": "operations.action.read",
+      "namespace": "action"
+    },
+    {
       "key": "settings",
       "namespace": "layer"
+    },
+    {
+      "key": "operations.action.create",
+      "namespace": "action"
     },
     {
       "key": "segments",
@@ -18,12 +26,28 @@
       "namespace": "layer"
     },
     {
+      "key": "operations.action.update",
+      "namespace": "action"
+    },
+    {
       "key": "components",
       "namespace": "layer"
     },
     {
+      "key": "operations.action.delete",
+      "namespace": "action"
+    },
+    {
+      "key": "operations.action.send",
+      "namespace": "action"
+    },
+    {
       "key": "structures",
       "namespace": "layer"
+    },
+    {
+      "key": "operations.action.search",
+      "namespace": "action"
     },
     {
       "key": "templates",
@@ -34,6 +58,10 @@
       "namespace": "layer"
     },
     {
+      "key": "operations.sensitivity.public",
+      "namespace": "sensitivity"
+    },
+    {
       "key": "segments.kind.control",
       "namespace": "kind"
     },
@@ -42,12 +70,24 @@
       "namespace": "kind"
     },
     {
+      "key": "operations.sensitivity.authenticated",
+      "namespace": "sensitivity"
+    },
+    {
       "key": "components.kind.overlay",
       "namespace": "kind"
     },
     {
+      "key": "operations.sensitivity.restricted",
+      "namespace": "sensitivity"
+    },
+    {
       "key": "components.kind.feedback",
       "namespace": "kind"
+    },
+    {
+      "key": "operations.sensitivity.pii",
+      "namespace": "sensitivity"
     },
     {
       "key": "components.kind.data",
@@ -78,16 +118,32 @@
       "namespace": "kind"
     },
     {
+      "key": "operations.reversibility.reversible",
+      "namespace": "reversibility"
+    },
+    {
       "key": "segments.surface.interactive",
       "namespace": "surface"
+    },
+    {
+      "key": "operations.reversibility.partial",
+      "namespace": "reversibility"
     },
     {
       "key": "structures.surface.reading",
       "namespace": "surface"
     },
     {
+      "key": "operations.reversibility.irreversible",
+      "namespace": "reversibility"
+    },
+    {
       "key": "settings.surface.decorative",
       "namespace": "surface"
+    },
+    {
+      "key": "operations.reach.local",
+      "namespace": "reach"
     },
     {
       "key": "segments.a11y.focus",
@@ -96,6 +152,14 @@
     {
       "key": "composites.a11y.label",
       "namespace": "a11y"
+    },
+    {
+      "key": "operations.reach.workspace",
+      "namespace": "reach"
+    },
+    {
+      "key": "operations.reach.external",
+      "namespace": "reach"
     },
     {
       "key": "segments.a11y.name",
@@ -126,16 +190,64 @@
       "namespace": "motion"
     },
     {
+      "key": "operations.keys.none",
+      "namespace": "keys"
+    },
+    {
+      "key": "operations.keys.read",
+      "namespace": "keys"
+    },
+    {
       "key": "segments.motion.feedback",
       "namespace": "motion"
+    },
+    {
+      "key": "operations.keys.write",
+      "namespace": "keys"
+    },
+    {
+      "key": "code.lang.typescript",
+      "namespace": "code"
     },
     {
       "key": "segments.pattern.icon_only",
       "namespace": "pattern"
     },
     {
+      "key": "code.runtime.worker",
+      "namespace": "code"
+    },
+    {
       "key": "composites.pattern.item_chrome",
       "namespace": "pattern"
+    },
+    {
+      "key": "code.runtime.node",
+      "namespace": "code"
+    },
+    {
+      "key": "code.runtime.browser",
+      "namespace": "code"
+    },
+    {
+      "key": "code.role.handler",
+      "namespace": "code"
+    },
+    {
+      "key": "code.role.guard",
+      "namespace": "code"
+    },
+    {
+      "key": "code.role.helper",
+      "namespace": "code"
+    },
+    {
+      "key": "code.role.test",
+      "namespace": "code"
+    },
+    {
+      "key": "code.role.script",
+      "namespace": "code"
     },
     {
       "key": "segments.pattern.selectable",

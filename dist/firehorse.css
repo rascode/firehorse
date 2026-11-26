@@ -8960,6 +8960,10 @@
     &[data-active] > span {
       font-weight: var(--fh-weight-bold);
     }
+
+    & > b {
+      color: var(--fh-color-text-muted);
+    }
   }
 
   .fh-tbl__filter--search {

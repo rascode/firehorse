@@ -19,8 +19,8 @@
  *
  * SEG-2 Toggle: two or three states of one thing.
  *   SEG-2.1 Rolling toggle: one solid pill that names the state you are in; the word rolls when pressed.
- *     <button class="fh-segment fh-segment--roll" type="button" aria-pressed="false" aria-label="Dark mode">
- *       <span class="fh-segment__roll" aria-hidden="true"><span>Light</span><span>Dark</span></span>
+ *     <button class="fh-segment fh-segment--roll" type="button" aria-pressed="false">
+ *       <span class="fh-segment__roll"><span>Light</span><span>Dark</span></span>
  *     </button>
  *   SEG-2.2 Mode toggle: the pressed one filled with the primary, bold.
  *     <div class="fh-segment fh-segment--mode" role="group" aria-label="Input">
