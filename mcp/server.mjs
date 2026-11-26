@@ -3,12 +3,13 @@
  * Firehorse MCP server — phase 1 free guide tools.
  * Data only from the package: dist/index.json, agent/*, dist/tokens.json,
  * dist/themes.json, index-ledger.json. No network calls.
- * match_component reads the Helm exports site/gates.json and site/rig-rules.json (scripts/match.mjs).
+ * match_component reads the Helm exports site/gates.json and site/rig-rules.json, or in an npm install their public
+ * part site/match-data.json (scripts/match.mjs).
  */
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import * as z from "zod/v4";
-import { existsSync, readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { loadMatchData, matchComponents } from "../scripts/match.mjs";
@@ -193,9 +194,8 @@ let matchData;
 const matchComponent = ({ semantic_type, many, kind, surface, display, facets, required, include_held, limit } = {}) => {
   if (!semantic_type) return { error: "semantic_type is required" };
   if (!matchData) {
-    const missing = ["site/gates.json", "site/rig-rules.json"].filter((rel) => !existsSync(join(root, rel)));
-    if (missing.length) return { error: `match data is not in this install (${missing.join(", ")})` };
-    matchData = loadMatchData();
+    try { matchData = loadMatchData({ base: root }); }
+    catch (e) { return { error: e.message }; }
   }
   const result = matchComponents(matchData, {
     semanticType: semantic_type,

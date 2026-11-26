@@ -4,7 +4,8 @@
  *
  * The pure core reads only the exports (site/gates.json for families, their semantic type and facets;
  * site/rig-rules.json for the facet catalog, layer default facets, value facets per type and the match policy),
- * so scripts and the MCP server run it without a database. @rascode/server firehorse-match.ts is the same
+ * so scripts and the MCP server run it without a database. An npm install has neither export: it reads
+ * site/match-data.json, their public part (live families only, scripts/export-match-data.mjs, T7). @rascode/server firehorse-match.ts is the same
  * function over Helm (and adds variants that carry their own type); its test runs both on the exports.
  *
  * Policy (rig-rules.json match_policy: required_facets_all_match; optional_boost_only):
@@ -32,9 +33,9 @@
  * Order: confidence, then type before value, then catalog order (Helm sort order), then id. Stable.
  *
  *   firehorse-match <semantic_type> [--many] [--kind k] [--surface s] [--display d] [--facet f]… [--require f]…
- *                   [--all] [--json] [--limit n] [--gates file] [--rig file]
+ *                   [--all] [--json] [--limit n] [--gates file] [--rig file] [--data file]
  */
-import { readFileSync, realpathSync } from "node:fs";
+import { existsSync, readFileSync, realpathSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -79,8 +80,32 @@ export function matchDataFromExports(gates, rig) {
   };
 }
 
-export function loadMatchData({ gates = join(root, "site/gates.json"), rig = join(root, "site/rig-rules.json") } = {}) {
-  return matchDataFromExports(JSON.parse(readFileSync(gates, "utf8")), JSON.parse(readFileSync(rig, "utf8")));
+/** Match data from the public file site/match-data.json (scripts/export-match-data.mjs; live families only). */
+export function matchDataFromPublic(pub) {
+  return {
+    policy: pub.policy ?? MATCH_POLICY,
+    facets: pub.facets ?? [],
+    layerDefaults: pub.layer_default_facets ?? {},
+    typeFacets: pub.semantic_type_facets ?? {},
+    exemptFacets: pub.exempt_facets ?? ["segments.kind.layout"],
+    components: (pub.components ?? []).map((c, i) => ({ ...c, status: "live", kind: "family", family: null, order: i })),
+  };
+}
+
+export const MATCH_FILES = { gates: "site/gates.json", rig: "site/rig-rules.json", data: "site/match-data.json" };
+
+/**
+ * The full exports when both are there (the repo, a git install), else the public site/match-data.json (an npm
+ * install). Pass data to read a public file, or gates and rig to read those exports. Throws when neither is there.
+ */
+export function loadMatchData({ gates, rig, data, base = root } = {}) {
+  if (data) return matchDataFromPublic(JSON.parse(readFileSync(data, "utf8")));
+  const g = gates ?? join(base, MATCH_FILES.gates);
+  const r = rig ?? join(base, MATCH_FILES.rig);
+  if ((gates && rig) || (existsSync(g) && existsSync(r))) return matchDataFromExports(JSON.parse(readFileSync(g, "utf8")), JSON.parse(readFileSync(r, "utf8")));
+  const pub = join(base, MATCH_FILES.data);
+  if (existsSync(pub)) return matchDataFromPublic(JSON.parse(readFileSync(pub, "utf8")));
+  throw new Error(`match data is not in this install (${[MATCH_FILES.gates, MATCH_FILES.rig, MATCH_FILES.data].join(", ")})`);
 }
 
 const valueFacetsOf = (data, type) => (data.typeFacets[type] ?? []).filter((k) => k.startsWith("components.value."));
@@ -177,6 +202,7 @@ function cli(argv) {
     else if (a === "--require") args.context.required.push(take(i++));
     else if (a === "--gates") files.gates = resolve(take(i++));
     else if (a === "--rig") files.rig = resolve(take(i++));
+    else if (a === "--data") files.data = resolve(take(i++));
     else if (a === "-h" || a === "--help") args.help = true;
     else if (a.startsWith("-")) throw new Error(`unknown option ${a}`);
     else args.semanticType = a;

@@ -285,6 +285,7 @@
     "scripts/gen-themes.mjs",
     "scripts/export-media.mjs",
     "scripts/match.mjs",
+    "site/match-data.json",
     "site/levels.json",
     "site/levels.export.json",
     "templates"

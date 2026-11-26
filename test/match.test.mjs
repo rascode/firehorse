@@ -4,6 +4,7 @@
 //   node test/match.test.mjs
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
+import { readFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { BANDS, bandOf, hasFacet, loadMatchData, matchComponents, resolveFacet } from "../scripts/match.mjs";
@@ -111,4 +112,29 @@ t("CLI: firehorse-match entity_reference --many", () => {
   assert.equal(spawnSync(process.execPath, [join(root, "scripts/match.mjs")], { encoding: "utf8" }).status, 1, "no type is a usage error");
 });
 
-console.log(`✓ match: ${n} checks (value, collection, container, layout; bands; stable order; today's exports; CLI)`);
+t("public site/match-data.json (T7) ranks exactly as the full exports, and names no held family", () => {
+  const full = loadMatchData();
+  const pub = loadMatchData({ data: join(root, "site/match-data.json") });
+  const types = new Set([...Object.keys(full.typeFacets), ...full.components.map((c) => c.semantic_type_key).filter(Boolean)]);
+  for (const type of types) {
+    for (const many of [true, false]) {
+      const a = matchComponents(full, { semanticType: type, many });
+      const b = matchComponents(pub, { semanticType: type, many });
+      assert.deepEqual(b.matches, a.matches, `${type}${many ? " many" : ""}`);
+      assert.deepEqual(b.query, a.query, `${type}${many ? " many" : ""} query`);
+    }
+  }
+  const gates = JSON.parse(readFileSync(join(root, "site/gates.json"), "utf8"));
+  const text = readFileSync(join(root, "site/match-data.json"), "utf8");
+  const ids = new Set(JSON.parse(text).components.map((c) => c.id));
+  for (const h of gates.components.filter((c) => c.status !== "live")) {
+    assert.ok(!ids.has(h.id) && !new RegExp(`\\b${h.id}\\b`).test(text), `held ${h.id} is in match-data.json`);
+    assert.ok(!text.includes(`"${h.name}"`), `held name ${h.name} is in match-data.json`);
+  }
+});
+
+t("no export at all: loadMatchData says the data is not in this install", () => {
+  assert.throws(() => loadMatchData({ base: join(root, "test/no-such-install") }), /match data is not in this install/);
+});
+
+console.log(`✓ match: ${n} checks (value, collection, container, layout; bands; stable order; today's exports; CLI; public data)`);

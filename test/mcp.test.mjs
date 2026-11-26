@@ -1,11 +1,14 @@
-// Starts firehorse-mcp over stdio and calls every phase-1 tool.
+// Starts firehorse-mcp over stdio and calls every phase-1 tool. Run: node test/mcp.test.mjs [package root]
+// With a root (builds.test.mjs passes the staged public package) the server runs from there, as in an npm
+// install, where match_component has only the public site/match-data.json.
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js";
-import { dirname, join } from "node:path";
-import { readFileSync } from "node:fs";
+import { dirname, join, resolve } from "node:path";
+import { existsSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
-const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+const root = process.argv[2] ? resolve(process.argv[2]) : join(dirname(fileURLToPath(import.meta.url)), "..");
+const publicOnly = !existsSync(join(root, "site/gates.json"));
 const errors = [];
 const expect = (ok, msg) => { if (!ok) errors.push(msg); };
 const parse = (result) => {
@@ -72,4 +75,4 @@ if (errors.length) {
   console.error("✗ mcp:\n  " + errors.join("\n  "));
   process.exit(1);
 }
-console.log(`✓ mcp: ${names.size} tools, BTN-01 → BTN-1.1, public Index only, match_component ranks DTB first, all calls returned data`);
+console.log(`✓ mcp: ${names.size} tools, BTN-01 → BTN-1.1, public Index only, match_component ranks DTB first${publicOnly ? " from the public match data alone" : ""}, all calls returned data`);

@@ -1,0 +1,1428 @@
+{
+  "note": "Public match data for firehorse-match and match_component, written from site/gates.json and site/rig-rules.json by scripts/export-match-data.mjs. Live families only. Do not edit; change it in Helm.",
+  "policy": "required_facets_all_match; optional_boost_only",
+  "exempt_facets": [
+    "segments.kind.layout"
+  ],
+  "facets": [
+    {
+      "key": "settings",
+      "namespace": "layer"
+    },
+    {
+      "key": "segments",
+      "namespace": "layer"
+    },
+    {
+      "key": "composites",
+      "namespace": "layer"
+    },
+    {
+      "key": "components",
+      "namespace": "layer"
+    },
+    {
+      "key": "structures",
+      "namespace": "layer"
+    },
+    {
+      "key": "templates",
+      "namespace": "layer"
+    },
+    {
+      "key": "templates.themes",
+      "namespace": "layer"
+    },
+    {
+      "key": "segments.kind.control",
+      "namespace": "kind"
+    },
+    {
+      "key": "composites.kind.form",
+      "namespace": "kind"
+    },
+    {
+      "key": "components.kind.overlay",
+      "namespace": "kind"
+    },
+    {
+      "key": "components.kind.feedback",
+      "namespace": "kind"
+    },
+    {
+      "key": "components.kind.data",
+      "namespace": "kind"
+    },
+    {
+      "key": "structures.kind.nav",
+      "namespace": "kind"
+    },
+    {
+      "key": "composites.kind.content",
+      "namespace": "kind"
+    },
+    {
+      "key": "templates.kind.chrome",
+      "namespace": "kind"
+    },
+    {
+      "key": "segments.kind.layout",
+      "namespace": "kind"
+    },
+    {
+      "key": "composites.kind.collection",
+      "namespace": "kind"
+    },
+    {
+      "key": "composites.kind.container",
+      "namespace": "kind"
+    },
+    {
+      "key": "segments.surface.interactive",
+      "namespace": "surface"
+    },
+    {
+      "key": "structures.surface.reading",
+      "namespace": "surface"
+    },
+    {
+      "key": "settings.surface.decorative",
+      "namespace": "surface"
+    },
+    {
+      "key": "segments.a11y.focus",
+      "namespace": "a11y"
+    },
+    {
+      "key": "composites.a11y.label",
+      "namespace": "a11y"
+    },
+    {
+      "key": "segments.a11y.name",
+      "namespace": "a11y"
+    },
+    {
+      "key": "components.a11y.status",
+      "namespace": "a11y"
+    },
+    {
+      "key": "templates.a11y.landmark",
+      "namespace": "a11y"
+    },
+    {
+      "key": "segments.a11y.pointer",
+      "namespace": "a11y"
+    },
+    {
+      "key": "templates.a11y.bypass",
+      "namespace": "a11y"
+    },
+    {
+      "key": "settings.a11y.bidi",
+      "namespace": "a11y"
+    },
+    {
+      "key": "components.motion.enter",
+      "namespace": "motion"
+    },
+    {
+      "key": "segments.motion.feedback",
+      "namespace": "motion"
+    },
+    {
+      "key": "segments.pattern.icon_only",
+      "namespace": "pattern"
+    },
+    {
+      "key": "composites.pattern.item_chrome",
+      "namespace": "pattern"
+    },
+    {
+      "key": "templates.scope.theme",
+      "namespace": "scope"
+    },
+    {
+      "key": "templates.scope.page",
+      "namespace": "scope"
+    },
+    {
+      "key": "components.value.tabular",
+      "namespace": "value"
+    },
+    {
+      "key": "components.value.masked",
+      "namespace": "value"
+    },
+    {
+      "key": "components.value.temporal",
+      "namespace": "value"
+    },
+    {
+      "key": "components.value.identity",
+      "namespace": "value"
+    },
+    {
+      "key": "components.value.long_form",
+      "namespace": "value"
+    },
+    {
+      "key": "components.value.media",
+      "namespace": "value"
+    },
+    {
+      "key": "components.value.address",
+      "namespace": "value"
+    },
+    {
+      "key": "components.value.geo",
+      "namespace": "value"
+    },
+    {
+      "key": "components.value.contact",
+      "namespace": "value"
+    },
+    {
+      "key": "components.value.reference",
+      "namespace": "value"
+    },
+    {
+      "key": "components.value.choice",
+      "namespace": "value"
+    },
+    {
+      "key": "components.value.identifier",
+      "namespace": "value"
+    },
+    {
+      "key": "components.value.structured",
+      "namespace": "value"
+    },
+    {
+      "key": "components.value.short_text",
+      "namespace": "value"
+    },
+    {
+      "key": "components.value.link",
+      "namespace": "value"
+    }
+  ],
+  "layer_default_facets": {
+    "components": [
+      "components",
+      "segments.surface.interactive"
+    ],
+    "composites": [
+      "composites"
+    ],
+    "segments": [
+      "segments",
+      "segments.surface.interactive"
+    ],
+    "settings": [
+      "settings"
+    ],
+    "structures": [
+      "structures"
+    ],
+    "templates": [
+      "templates",
+      "templates.scope.page",
+      "templates.a11y.landmark",
+      "templates.a11y.bypass"
+    ]
+  },
+  "semantic_type_facets": {
+    "access_token_ref": [
+      "components.value.masked"
+    ],
+    "analysis_stage": [
+      "components.value.choice"
+    ],
+    "api_key_secret_ref": [
+      "components.value.masked"
+    ],
+    "arrival_action": [
+      "components.value.choice"
+    ],
+    "arrival_workout": [
+      "components.value.choice"
+    ],
+    "artifact_ref": [
+      "components.value.short_text"
+    ],
+    "artifact_version": [
+      "components.value.short_text"
+    ],
+    "assigned_id": [
+      "components.value.short_text"
+    ],
+    "barcode_format": [
+      "components.value.choice"
+    ],
+    "barcode_image_asset": [
+      "components.value.media"
+    ],
+    "barcode_metadata": [
+      "components.value.structured"
+    ],
+    "barcode_scan_status": [
+      "components.value.choice"
+    ],
+    "barcode_value": [
+      "components.value.identifier"
+    ],
+    "bitrate_kbps": [
+      "components.value.media"
+    ],
+    "block_hash": [
+      "components.value.identifier"
+    ],
+    "block_number": [
+      "components.value.tabular"
+    ],
+    "board_action": [
+      "components.value.choice"
+    ],
+    "board_kind": [
+      "components.value.choice"
+    ],
+    "body_measures": [
+      "components.value.structured"
+    ],
+    "body_metric": [
+      "components.value.choice"
+    ],
+    "btc_wallet_address": [
+      "components.value.identifier"
+    ],
+    "chain_id": [
+      "components.value.tabular"
+    ],
+    "channels": [
+      "components.value.media"
+    ],
+    "checkbox": [
+      "components.value.choice"
+    ],
+    "choice": [
+      "components.value.choice"
+    ],
+    "city": [
+      "components.value.address"
+    ],
+    "code": [
+      "components.value.long_form"
+    ],
+    "codec": [
+      "components.value.media"
+    ],
+    "color_scheme": [
+      "components.value.choice"
+    ],
+    "computed_button": [
+      "components.value.short_text"
+    ],
+    "computed_formula": [
+      "components.value.short_text"
+    ],
+    "computed_lookup": [
+      "components.value.short_text"
+    ],
+    "computed_rollup": [
+      "components.value.tabular"
+    ],
+    "computed_slug": [
+      "components.value.short_text"
+    ],
+    "cost_usd": [
+      "components.value.tabular"
+    ],
+    "count": [
+      "components.value.tabular"
+    ],
+    "country_code": [
+      "components.value.address"
+    ],
+    "created_at": [
+      "components.value.temporal"
+    ],
+    "crypto_amount": [
+      "components.value.tabular"
+    ],
+    "crypto_currency_code": [
+      "components.value.tabular"
+    ],
+    "css_color": [
+      "components.value.short_text"
+    ],
+    "css_length": [
+      "components.value.short_text"
+    ],
+    "date": [
+      "components.value.temporal"
+    ],
+    "deleted_at": [
+      "components.value.temporal"
+    ],
+    "description": [
+      "components.value.short_text"
+    ],
+    "design_asset_role": [
+      "components.value.choice"
+    ],
+    "design_canvas_status": [
+      "components.value.choice"
+    ],
+    "design_link_kind": [
+      "components.value.choice"
+    ],
+    "design_node_kind": [
+      "components.value.choice"
+    ],
+    "design_node_status": [
+      "components.value.choice"
+    ],
+    "design_platform": [
+      "components.value.choice"
+    ],
+    "design_ref": [
+      "components.value.short_text"
+    ],
+    "design_token_ref": [
+      "components.value.short_text"
+    ],
+    "display_name": [
+      "components.value.identity"
+    ],
+    "document_file": [
+      "components.value.media"
+    ],
+    "domain_name": [
+      "components.value.contact"
+    ],
+    "duns_number": [
+      "components.value.identifier"
+    ],
+    "duration": [
+      "components.value.temporal"
+    ],
+    "duration_iso8601": [
+      "components.value.temporal"
+    ],
+    "duration_minutes": [
+      "components.value.temporal"
+    ],
+    "duration_seconds": [
+      "components.value.temporal"
+    ],
+    "ein": [
+      "components.value.identifier"
+    ],
+    "email": [
+      "components.value.contact"
+    ],
+    "embedding_vector": [
+      "components.value.structured"
+    ],
+    "entity_reference": [
+      "components.value.reference"
+    ],
+    "eth_wallet_address": [
+      "components.value.identifier"
+    ],
+    "event_origin": [
+      "components.value.choice"
+    ],
+    "external_id": [
+      "components.value.identity"
+    ],
+    "family_name": [
+      "components.value.identity"
+    ],
+    "fh_cardinality": [
+      "components.value.choice"
+    ],
+    "fh_change_kind": [
+      "components.value.choice"
+    ],
+    "fh_composition_source": [
+      "components.value.choice"
+    ],
+    "fh_display_context": [
+      "components.value.choice"
+    ],
+    "fh_layer": [
+      "components.value.choice"
+    ],
+    "fh_origin": [
+      "components.value.choice"
+    ],
+    "fh_platform": [
+      "components.value.choice"
+    ],
+    "fh_token_tier": [
+      "components.value.choice"
+    ],
+    "fh_token_type": [
+      "components.value.choice"
+    ],
+    "fiat_amount": [
+      "components.value.tabular"
+    ],
+    "fiat_currency_code": [
+      "components.value.tabular"
+    ],
+    "file_path": [
+      "components.value.identity"
+    ],
+    "first_name": [
+      "components.value.identity"
+    ],
+    "focus_origin": [
+      "components.value.choice"
+    ],
+    "focus_override": [
+      "components.value.choice"
+    ],
+    "full_name": [
+      "components.value.identity"
+    ],
+    "gas_price": [
+      "components.value.tabular"
+    ],
+    "gas_used": [
+      "components.value.tabular"
+    ],
+    "gate_key": [
+      "components.value.short_text"
+    ],
+    "gate_verdict": [
+      "components.value.choice"
+    ],
+    "geofence": [
+      "components.value.structured"
+    ],
+    "git_branch": [
+      "components.value.identity"
+    ],
+    "git_commit": [
+      "components.value.identifier"
+    ],
+    "given_name": [
+      "components.value.identity"
+    ],
+    "goal_direction": [
+      "components.value.choice"
+    ],
+    "goal_kind": [
+      "components.value.choice"
+    ],
+    "gtin": [
+      "components.value.identifier"
+    ],
+    "heart_rate": [
+      "components.value.tabular"
+    ],
+    "honorific": [
+      "components.value.identity"
+    ],
+    "image_asset": [
+      "components.value.media"
+    ],
+    "initials": [
+      "components.value.identity"
+    ],
+    "isbn_10": [
+      "components.value.identifier"
+    ],
+    "isbn_13": [
+      "components.value.identifier"
+    ],
+    "item_origin": [
+      "components.value.choice"
+    ],
+    "json_object": [
+      "components.value.structured"
+    ],
+    "key_status": [
+      "components.value.choice"
+    ],
+    "language_code": [
+      "components.value.media"
+    ],
+    "last_name": [
+      "components.value.identity"
+    ],
+    "latitude": [
+      "components.value.geo"
+    ],
+    "legal_name": [
+      "components.value.identity"
+    ],
+    "length": [
+      "components.value.tabular"
+    ],
+    "lifecycle_stage": [
+      "components.value.choice"
+    ],
+    "link_outcome": [
+      "components.value.choice"
+    ],
+    "load": [
+      "components.value.structured"
+    ],
+    "load_spec_kind": [
+      "components.value.choice"
+    ],
+    "local_datetime": [
+      "components.value.temporal"
+    ],
+    "long_text": [
+      "components.value.long_form"
+    ],
+    "longitude": [
+      "components.value.geo"
+    ],
+    "macro_grams": [
+      "components.value.tabular"
+    ],
+    "markdown": [
+      "components.value.long_form"
+    ],
+    "mass": [
+      "components.value.tabular"
+    ],
+    "mass_unit": [
+      "components.value.choice"
+    ],
+    "media_file": [
+      "components.value.media"
+    ],
+    "media_format": [
+      "components.value.media"
+    ],
+    "middle_name": [
+      "components.value.identity"
+    ],
+    "mime_type": [
+      "components.value.media"
+    ],
+    "moodboard_board_status": [
+      "components.value.choice"
+    ],
+    "moodboard_connector": [
+      "components.value.choice"
+    ],
+    "moodboard_owner_kind": [
+      "components.value.choice"
+    ],
+    "moodboard_source_status": [
+      "components.value.choice"
+    ],
+    "name_prefix": [
+      "components.value.identity"
+    ],
+    "name_suffix": [
+      "components.value.identity"
+    ],
+    "nationality_code": [
+      "components.value.identity"
+    ],
+    "network_name": [
+      "components.value.choice"
+    ],
+    "nickname": [
+      "components.value.identity"
+    ],
+    "nonce": [
+      "components.value.tabular"
+    ],
+    "number_(decimal)": [
+      "components.value.tabular"
+    ],
+    "number_(whole)": [
+      "components.value.tabular"
+    ],
+    "nutrition_timing": [
+      "components.value.choice"
+    ],
+    "owner_reference": [
+      "components.value.reference"
+    ],
+    "palette": [
+      "components.value.structured"
+    ],
+    "parent_reference": [
+      "components.value.reference"
+    ],
+    "percent_complete": [
+      "components.value.structured"
+    ],
+    "percentage": [
+      "components.value.tabular"
+    ],
+    "permaweb_data_hash": [
+      "components.value.identifier"
+    ],
+    "phash": [
+      "components.value.identifier"
+    ],
+    "phone_e164": [
+      "components.value.contact"
+    ],
+    "place_kind": [
+      "components.value.choice"
+    ],
+    "plan_status": [
+      "components.value.choice"
+    ],
+    "points": [
+      "components.value.tabular"
+    ],
+    "polyline": [
+      "components.value.geo"
+    ],
+    "post_focus": [
+      "components.value.choice"
+    ],
+    "postal_code": [
+      "components.value.address"
+    ],
+    "preferred_name": [
+      "components.value.identity"
+    ],
+    "priority": [
+      "components.value.choice"
+    ],
+    "private_key_ref": [
+      "components.value.masked"
+    ],
+    "pronouns": [
+      "components.value.identity"
+    ],
+    "public_key": [
+      "components.value.identifier"
+    ],
+    "qr_payload": [
+      "components.value.identifier"
+    ],
+    "quantity": [
+      "components.value.tabular"
+    ],
+    "query": [
+      "components.value.short_text"
+    ],
+    "rating": [
+      "components.value.tabular"
+    ],
+    "rich_text": [
+      "components.value.long_form"
+    ],
+    "route_kind": [
+      "components.value.choice"
+    ],
+    "route_operation": [
+      "components.value.choice"
+    ],
+    "sample_rate_hz": [
+      "components.value.media"
+    ],
+    "scheduled_by": [
+      "components.value.choice"
+    ],
+    "score_key": [
+      "components.value.short_text"
+    ],
+    "secret_key_ref": [
+      "components.value.masked"
+    ],
+    "set_logging": [
+      "components.value.choice"
+    ],
+    "set_structure": [
+      "components.value.short_text"
+    ],
+    "set_structure_family": [
+      "components.value.choice"
+    ],
+    "sha256": [
+      "components.value.identifier"
+    ],
+    "share_token": [
+      "components.value.masked"
+    ],
+    "share_visibility": [
+      "components.value.choice"
+    ],
+    "short_code": [
+      "components.value.identity"
+    ],
+    "short_text": [
+      "components.value.short_text"
+    ],
+    "slug": [
+      "components.value.identity"
+    ],
+    "smart_contract_address": [
+      "components.value.identifier"
+    ],
+    "sol_wallet_address": [
+      "components.value.identifier"
+    ],
+    "sort_order": [
+      "components.value.tabular"
+    ],
+    "source_ref": [
+      "components.value.identifier"
+    ],
+    "source_target_type": [
+      "components.value.choice"
+    ],
+    "source_url": [
+      "components.value.contact"
+    ],
+    "state_region_code": [
+      "components.value.address"
+    ],
+    "status": [
+      "components.value.choice"
+    ],
+    "street_address": [
+      "components.value.address"
+    ],
+    "system_created_time": [
+      "components.value.temporal"
+    ],
+    "system_id": [
+      "components.value.identifier"
+    ],
+    "system_modified_time": [
+      "components.value.temporal"
+    ],
+    "system_uuid": [
+      "components.value.identifier"
+    ],
+    "tag_origin": [
+      "components.value.choice"
+    ],
+    "tags": [
+      "components.value.choice"
+    ],
+    "tax_id_number": [
+      "components.value.identifier"
+    ],
+    "time": [
+      "components.value.temporal"
+    ],
+    "timestamp": [
+      "components.value.temporal"
+    ],
+    "timezone_id": [
+      "components.value.temporal"
+    ],
+    "title": [
+      "components.value.identity"
+    ],
+    "token_contract_address": [
+      "components.value.identifier"
+    ],
+    "token_id": [
+      "components.value.identifier"
+    ],
+    "token_standard": [
+      "components.value.choice"
+    ],
+    "transaction_hash": [
+      "components.value.identifier"
+    ],
+    "transaction_status": [
+      "components.value.choice"
+    ],
+    "transcript": [
+      "components.value.media"
+    ],
+    "updated_at": [
+      "components.value.temporal"
+    ],
+    "url": [
+      "components.value.link"
+    ],
+    "username": [
+      "components.value.identity"
+    ],
+    "vat_number": [
+      "components.value.identifier"
+    ],
+    "wallet_address": [
+      "components.value.identifier"
+    ],
+    "wallet_signature": [
+      "components.value.identifier"
+    ],
+    "waveform_data": [
+      "components.value.media"
+    ],
+    "webhook_event_id": [
+      "components.value.identifier"
+    ],
+    "workout_kind": [
+      "components.value.choice"
+    ],
+    "workout_setting": [
+      "components.value.choice"
+    ]
+  },
+  "components": [
+    {
+      "id": "NEU",
+      "name": "Neutral ramp",
+      "layer": "setting",
+      "semantic_type_key": "css_color",
+      "facets": []
+    },
+    {
+      "id": "TON",
+      "name": "Tones",
+      "layer": "setting",
+      "semantic_type_key": "css_color",
+      "facets": []
+    },
+    {
+      "id": "TYP",
+      "name": "Type",
+      "layer": "setting",
+      "semantic_type_key": "design_token_ref",
+      "facets": []
+    },
+    {
+      "id": "SPC",
+      "name": "Space",
+      "layer": "setting",
+      "semantic_type_key": "css_length",
+      "facets": []
+    },
+    {
+      "id": "RAD",
+      "name": "Radius",
+      "layer": "setting",
+      "semantic_type_key": "css_length",
+      "facets": []
+    },
+    {
+      "id": "ELV",
+      "name": "Elevation",
+      "layer": "setting",
+      "semantic_type_key": "design_token_ref",
+      "facets": []
+    },
+    {
+      "id": "SZS",
+      "name": "Size scale",
+      "layer": "setting",
+      "semantic_type_key": "css_length",
+      "facets": []
+    },
+    {
+      "id": "DEN",
+      "name": "Density and spacers",
+      "layer": "setting",
+      "semantic_type_key": "css_length",
+      "facets": []
+    },
+    {
+      "id": "WTR",
+      "name": "Width tiers",
+      "layer": "setting",
+      "semantic_type_key": "css_length",
+      "facets": []
+    },
+    {
+      "id": "TGT",
+      "name": "Target floor",
+      "layer": "setting",
+      "semantic_type_key": "css_length",
+      "facets": []
+    },
+    {
+      "id": "WRT",
+      "name": "Word rotator",
+      "layer": "segment",
+      "semantic_type_key": "short_text",
+      "facets": []
+    },
+    {
+      "id": "MOT",
+      "name": "Motion",
+      "layer": "setting",
+      "semantic_type_key": "design_token_ref",
+      "facets": []
+    },
+    {
+      "id": "SPT",
+      "name": "Spacer",
+      "layer": "segment",
+      "semantic_type_key": "css_length",
+      "facets": []
+    },
+    {
+      "id": "MST",
+      "name": "Masthead",
+      "layer": "composite",
+      "semantic_type_key": "title",
+      "facets": []
+    },
+    {
+      "id": "BKD",
+      "name": "Backdrop",
+      "layer": "composite",
+      "semantic_type_key": "image_asset",
+      "facets": []
+    },
+    {
+      "id": "AUT",
+      "name": "Sign in & sign up",
+      "layer": "composite",
+      "semantic_type_key": "email",
+      "facets": []
+    },
+    {
+      "id": "FLD",
+      "name": "Fields",
+      "layer": "segment",
+      "semantic_type_key": "short_text",
+      "facets": [
+        "components",
+        "composites.a11y.label",
+        "composites.kind.form",
+        "segments.a11y.focus",
+        "segments.surface.interactive"
+      ]
+    },
+    {
+      "id": "SEG",
+      "name": "Segment switch",
+      "layer": "segment",
+      "semantic_type_key": "choice",
+      "facets": []
+    },
+    {
+      "id": "CHO",
+      "name": "Choices",
+      "layer": "segment",
+      "semantic_type_key": "choice",
+      "facets": []
+    },
+    {
+      "id": "OPT",
+      "name": "Option",
+      "layer": "composite",
+      "semantic_type_key": "choice",
+      "facets": []
+    },
+    {
+      "id": "UPD",
+      "name": "Upload",
+      "layer": "segment",
+      "semantic_type_key": "document_file",
+      "facets": []
+    },
+    {
+      "id": "TAG",
+      "name": "Tag field",
+      "layer": "segment",
+      "semantic_type_key": "tags",
+      "facets": []
+    },
+    {
+      "id": "DTB",
+      "name": "Datatable",
+      "layer": "composite",
+      "semantic_type_key": "entity_reference",
+      "facets": [
+        "composites.kind.collection"
+      ]
+    },
+    {
+      "id": "TBL",
+      "name": "Table",
+      "layer": "composite",
+      "semantic_type_key": "entity_reference",
+      "facets": [
+        "composites.kind.collection"
+      ]
+    },
+    {
+      "id": "MET",
+      "name": "Metric tiles",
+      "layer": "composite",
+      "semantic_type_key": "number_(decimal)",
+      "facets": []
+    },
+    {
+      "id": "MED",
+      "name": "Media",
+      "layer": "segment",
+      "semantic_type_key": "media_file",
+      "facets": []
+    },
+    {
+      "id": "STS",
+      "name": "Stat",
+      "layer": "segment",
+      "semantic_type_key": "number_(decimal)",
+      "facets": []
+    },
+    {
+      "id": "INV",
+      "name": "Invoice",
+      "layer": "composite",
+      "semantic_type_key": "fiat_amount",
+      "facets": []
+    },
+    {
+      "id": "THM",
+      "name": "Brand theme file",
+      "layer": "setting",
+      "semantic_type_key": "json_object",
+      "facets": []
+    },
+    {
+      "id": "THS",
+      "name": "Theme select",
+      "layer": "segment",
+      "semantic_type_key": "choice",
+      "facets": []
+    },
+    {
+      "id": "TML",
+      "name": "Timelines",
+      "layer": "composite",
+      "semantic_type_key": "timestamp",
+      "facets": []
+    },
+    {
+      "id": "CAL",
+      "name": "Calendar pickers",
+      "layer": "composite",
+      "semantic_type_key": "date",
+      "facets": []
+    },
+    {
+      "id": "KEY",
+      "name": "Key fields",
+      "layer": "segment",
+      "semantic_type_key": "api_key_secret_ref",
+      "facets": []
+    },
+    {
+      "id": "BTN",
+      "name": "Button",
+      "layer": "segment",
+      "semantic_type_key": "computed_button",
+      "facets": [
+        "components",
+        "segments.a11y.focus",
+        "segments.a11y.name",
+        "segments.kind.control",
+        "segments.pattern.icon_only",
+        "segments.surface.interactive"
+      ]
+    },
+    {
+      "id": "ACT",
+      "name": "Action & link",
+      "layer": "segment",
+      "semantic_type_key": "url",
+      "facets": []
+    },
+    {
+      "id": "MRK",
+      "name": "Markers",
+      "layer": "segment",
+      "semantic_type_key": "url",
+      "facets": []
+    },
+    {
+      "id": "BDG",
+      "name": "Badge",
+      "layer": "segment",
+      "semantic_type_key": "status",
+      "facets": []
+    },
+    {
+      "id": "HDL",
+      "name": "Handle",
+      "layer": "segment",
+      "semantic_type_key": "username",
+      "facets": []
+    },
+    {
+      "id": "ACR",
+      "name": "Action rail",
+      "layer": "composite",
+      "semantic_type_key": "computed_button",
+      "facets": []
+    },
+    {
+      "id": "EYE",
+      "name": "Eyebrow pill",
+      "layer": "segment",
+      "semantic_type_key": "short_text",
+      "facets": []
+    },
+    {
+      "id": "CHP",
+      "name": "Chips",
+      "layer": "segment",
+      "semantic_type_key": "tags",
+      "facets": []
+    },
+    {
+      "id": "CUB",
+      "name": "Cubes",
+      "layer": "segment",
+      "semantic_type_key": "short_code",
+      "facets": [
+        "composites.kind.content"
+      ]
+    },
+    {
+      "id": "AVT",
+      "name": "Avatars",
+      "layer": "segment",
+      "semantic_type_key": "image_asset",
+      "facets": []
+    },
+    {
+      "id": "HGR",
+      "name": "Heading group",
+      "layer": "composite",
+      "semantic_type_key": "title",
+      "facets": []
+    },
+    {
+      "id": "MLN",
+      "name": "Meta line",
+      "layer": "composite",
+      "semantic_type_key": "json_object",
+      "facets": [
+        "composites.kind.collection"
+      ]
+    },
+    {
+      "id": "XPL",
+      "name": "Exploded view",
+      "layer": "composite",
+      "semantic_type_key": "design_ref",
+      "facets": [
+        "composites.kind.container"
+      ]
+    },
+    {
+      "id": "LGS",
+      "name": "Logo strip",
+      "layer": "composite",
+      "semantic_type_key": "image_asset",
+      "facets": []
+    },
+    {
+      "id": "CRD",
+      "name": "Card in a ruled grid",
+      "layer": "composite",
+      "semantic_type_key": "entity_reference",
+      "facets": [
+        "composites.kind.container"
+      ]
+    },
+    {
+      "id": "TIL",
+      "name": "Tiles",
+      "layer": "composite",
+      "semantic_type_key": "entity_reference",
+      "facets": [
+        "composites.kind.container"
+      ]
+    },
+    {
+      "id": "NOD",
+      "name": "Node",
+      "layer": "segment",
+      "semantic_type_key": "status",
+      "facets": [
+        "composites.kind.content"
+      ]
+    },
+    {
+      "id": "STM",
+      "name": "Stamp",
+      "layer": "segment",
+      "semantic_type_key": "status",
+      "facets": []
+    },
+    {
+      "id": "STA",
+      "name": "Stats strip",
+      "layer": "composite",
+      "semantic_type_key": "number_(decimal)",
+      "facets": []
+    },
+    {
+      "id": "CKL",
+      "name": "Checklist",
+      "layer": "composite",
+      "semantic_type_key": "checkbox",
+      "facets": []
+    },
+    {
+      "id": "STP",
+      "name": "Steps",
+      "layer": "segment",
+      "semantic_type_key": "lifecycle_stage",
+      "facets": []
+    },
+    {
+      "id": "CAR",
+      "name": "Carousel",
+      "layer": "composite",
+      "semantic_type_key": "image_asset",
+      "facets": [
+        "composites.kind.collection"
+      ]
+    },
+    {
+      "id": "LST",
+      "name": "List & timeline",
+      "layer": "composite",
+      "semantic_type_key": "entity_reference",
+      "facets": [
+        "composites.kind.collection"
+      ]
+    },
+    {
+      "id": "FOL",
+      "name": "Text fold",
+      "layer": "segment",
+      "semantic_type_key": "long_text",
+      "facets": []
+    },
+    {
+      "id": "IMS",
+      "name": "Image stack",
+      "layer": "composite",
+      "semantic_type_key": "image_asset",
+      "facets": []
+    },
+    {
+      "id": "DET",
+      "name": "Code and divider",
+      "layer": "segment",
+      "semantic_type_key": "code",
+      "facets": [
+        "composites.kind.content"
+      ]
+    },
+    {
+      "id": "TIR",
+      "name": "Pricing tiers",
+      "layer": "composite",
+      "semantic_type_key": "fiat_amount",
+      "facets": []
+    },
+    {
+      "id": "FEA",
+      "name": "Features",
+      "layer": "composite",
+      "semantic_type_key": "entity_reference",
+      "facets": [
+        "composites.kind.collection"
+      ]
+    },
+    {
+      "id": "TST",
+      "name": "Testimonial",
+      "layer": "composite",
+      "semantic_type_key": "long_text",
+      "facets": []
+    },
+    {
+      "id": "TAB",
+      "name": "Tabs",
+      "layer": "composite",
+      "semantic_type_key": "choice",
+      "facets": [
+        "segments.kind.control"
+      ]
+    },
+    {
+      "id": "NAV",
+      "name": "Navigation",
+      "layer": "composite",
+      "semantic_type_key": "url",
+      "facets": []
+    },
+    {
+      "id": "MEG",
+      "name": "Mega panel",
+      "layer": "composite",
+      "semantic_type_key": "url",
+      "facets": []
+    },
+    {
+      "id": "DRW",
+      "name": "Drawer",
+      "layer": "composite",
+      "semantic_type_key": "url",
+      "facets": [
+        "composites.kind.container"
+      ]
+    },
+    {
+      "id": "DRP",
+      "name": "Menu",
+      "layer": "component",
+      "semantic_type_key": "choice",
+      "facets": []
+    },
+    {
+      "id": "ACC",
+      "name": "Accordion",
+      "layer": "composite",
+      "semantic_type_key": "long_text",
+      "facets": []
+    },
+    {
+      "id": "DLG",
+      "name": "Dialog, menu, toast",
+      "layer": "composite",
+      "semantic_type_key": "rich_text",
+      "facets": [
+        "composites.kind.container"
+      ]
+    },
+    {
+      "id": "IND",
+      "name": "Indicator",
+      "layer": "segment",
+      "semantic_type_key": "status",
+      "facets": []
+    },
+    {
+      "id": "FBK",
+      "name": "Feedback",
+      "layer": "segment",
+      "semantic_type_key": "percentage",
+      "facets": [
+        "components.kind.feedback"
+      ]
+    },
+    {
+      "id": "EMP",
+      "name": "Empty state & banner",
+      "layer": "composite",
+      "semantic_type_key": "rich_text",
+      "facets": [
+        "composites.kind.container"
+      ]
+    }
+  ]
+}

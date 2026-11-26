@@ -95,6 +95,21 @@ const devUrls = (file) => {
 for (const [, t] of devSheets) devUrls(t.replace(/^\.\//, ""));
 expect(seen.has("src/components/forms/auth.css") && seen.has("src/components/content/backdrop.css"), "the development url() check did not reach auth.css and backdrop.css");
 for (const [k, t] of targets(pkg.exports)) expect(t.includes("*") ? exists(dir, t) : listed.includes(t.replace(/^\.\//, "")), `tarball export ${k}: ${t} is not in the tarball`);
+
+// Match data (T7): the tarball has the public site/match-data.json and neither full export; it names no held family.
+expect(listed.includes("site/match-data.json"), "tarball has no site/match-data.json");
+for (const f of ["site/gates.json", "site/rig-rules.json"]) expect(!listed.includes(f), `tarball has ${f} (it names held families)`);
+const matchText = existsSync(join(dir, "site/match-data.json")) ? readFileSync(join(dir, "site/match-data.json"), "utf8") : "";
+const heldFamilies = JSON.parse(read("site/gates.json")).components.filter((c) => c.status !== "live");
+const named = heldFamilies.filter((h) => new RegExp(`\\b${h.id}\\b`).test(matchText) || matchText.includes(`"${h.name}"`));
+expect(!named.length, `tarball site/match-data.json names held families: ${named.map((h) => h.id).join(" ")}`);
+// firehorse-match and the MCP test, run from the tarball's contents alone.
+const cliRun = JSON.parse(execFileSync(process.execPath, [join(dir, "scripts/match.mjs"), "entity_reference", "--many", "--json"], { cwd: dir, encoding: "utf8" }));
+expect(cliRun.matches[0]?.id === "DTB", `tarball firehorse-match entity_reference --many ranks ${cliRun.matches[0]?.id} first, not DTB`);
+let mcpPublic = "";
+try { mcpPublic = execFileSync(process.execPath, [join(root, "test/mcp.test.mjs"), dir], { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }); }
+catch (e) { expect(false, `mcp.test.mjs on the tarball's contents: ${(e.stderr || e.stdout || e.message).trim()}`); }
+expect(/from the public match data alone/.test(mcpPublic), "mcp.test.mjs on the tarball's contents did not run on the public match data");
 rmSync(dir, { recursive: true, force: true });
 
 // The public site (release.test.mjs builds it into site/dist) serves the public CSS and the chrome sheet.
@@ -122,4 +137,4 @@ if (existsSync(join(site, "firehorse.css"))) {
 
 if (errors.length) { console.error(`✗ builds: ${errors.length} problem(s)\n  ` + errors.slice(0, 60).join("\n  ")); process.exit(1); }
 const kb = (f) => (readFileSync(join(root, f)).length / 1024).toFixed(1);
-console.log(`✓ builds: full build matches the base; public CSS ${kb("dist/firehorse.min.css")} KB min (full ${kb("dist/full/firehorse.min.css")} KB), ${p.heldClasses.size} held classes in no public sheet, ${checked} public markup classes defined, ${p.left.length} source files left out, full build only: ${p.integrations.filter((i) => i.out).map((i) => i.name).join(" ") || "none"}; tarball ${listed.length} files, no full build, admin, held integration or held source; every export exists; the portal serves ${served} source files, none left out`);
+console.log(`✓ builds: full build matches the base; public CSS ${kb("dist/firehorse.min.css")} KB min (full ${kb("dist/full/firehorse.min.css")} KB), ${p.heldClasses.size} held classes in no public sheet, ${checked} public markup classes defined, ${p.left.length} source files left out, full build only: ${p.integrations.filter((i) => i.out).map((i) => i.name).join(" ") || "none"}; tarball ${listed.length} files, no full build, admin, held integration or held source; every export exists; match-data.json ${(matchText.length / 1024).toFixed(1)} KB names none of ${heldFamilies.length} held families and ranks DTB first by CLI and MCP; the portal serves ${served} source files, none left out`);
