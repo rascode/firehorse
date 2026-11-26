@@ -33637,7 +33637,7 @@
         "fh-badge",
         "fh-badge--key"
       ],
-      "markup": "<div class=\"fh-vcluster fh-vcluster--lg\">\n  <p class=\"fh-divider\" data-fh=\"DET\">or install</p>\n  <figure class=\"fh-code\">\n    <figcaption>terminal <button class=\"fh-button fh-button--ghost\" type=\"button\">Copy</button></figcaption>\n    <pre><code>npm i https://firehorse.design/npm/firehorse-1.1.0.tgz</code></pre>\n  </figure>\n  <p class=\"fh-body-sm fh-muted\">Open the command menu with <kbd class=\"fh-badge fh-badge--key\">⌘</kbd> <kbd class=\"fh-badge fh-badge--key\">K</kbd>.</p>\n</div>",
+      "markup": "<div class=\"fh-vcluster fh-vcluster--lg\">\n  <p class=\"fh-divider\" data-fh=\"DET\">or install</p>\n  <figure class=\"fh-code\">\n    <figcaption>terminal <button class=\"fh-button fh-button--ghost\" type=\"button\">Copy</button></figcaption>\n    <pre><code>npm i https://firehorse.design/npm/firehorse-1.0.0-beta.1.tgz</code></pre>\n  </figure>\n  <p class=\"fh-body-sm fh-muted\">Open the command menu with <kbd class=\"fh-badge fh-badge--key\">⌘</kbd> <kbd class=\"fh-badge fh-badge--key\">K</kbd>.</p>\n</div>",
       "groups": [],
       "variants": [],
       "stageClasses": [

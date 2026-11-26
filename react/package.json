@@ -15,7 +15,7 @@
   "files": ["dist", "src"],
   "sideEffects": false,
   "scripts": { "build": "tsc -p tsconfig.json", "typecheck": "tsc -p tsconfig.json --noEmit" },
-  "peerDependencies": { "@rascode/firehorse": ">=1.1.0", "react": ">=18", "react-dom": ">=18" },
+  "peerDependencies": { "@rascode/firehorse": ">=1.0.0-beta.1", "react": ">=18", "react-dom": ">=18" },
   "peerDependenciesMeta": { "@rascode/firehorse": { "optional": true } },
   "dependencies": { "radix-ui": "^1.4.0" },
   "devDependencies": { "@rascode/firehorse": "workspace:*", "@types/react": "^19.0.0", "@types/react-dom": "^19.0.0", "react": "^19.0.0", "react-dom": "^19.0.0", "typescript": "^5.6.0" }

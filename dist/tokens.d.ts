@@ -1,4 +1,4 @@
-/** Firehorse 1.0.0-beta.1 — CSS custom property names. Generated. tokens.json is the same set in the W3C Design Tokens format (2025.10). */
+/** Firehorse 1.1.3 — CSS custom property names. Generated. */
 export type FirehorseToken =
   | "--fh-gray-1000"
   | "--fh-gray-950"
@@ -325,9 +325,6 @@ export type FirehorseToken =
   | "--fh-item-inline"
   | "--fh-item-gap"
   | "--fh-item-frame"
-  | "--fh-cursor"
-  | "--fh-cursor-action"
-  | "--fh-media-lg"
   | "--fh-avatar-radius"
   | "--fh-avatar-ratio"
   | "--fh-avatar-corner-shape"
@@ -357,12 +354,14 @@ export type FirehorseToken =
   | "--fh-chip-radius"
   | "--fh-chip-bg"
   | "--fh-chip-underline"
+  | "--fh-cursor"
+  | "--fh-cursor-action"
   | "--fh-row-pad"
   | "--fh-row-media"
+  | "--fh-media-lg"
   | "--fh-table-zebra"
   | "--fh-table-rule";
 
 export type Token = FirehorseToken;
 
-/** $value is the CSS value; $type is the format type, null when the format has no shape for the value; path is the token's place in tokens.json (null when it is CSS-only). */
-export declare const tokens: Record<FirehorseToken, { $value: string | null; $type: string | null; tier: string; group: string; path: string | null }>;
+export declare const tokens: Record<FirehorseToken, { $value: string; $type: string; tier: string; group: string }>;

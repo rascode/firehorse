@@ -23,7 +23,7 @@ Today we're open-sourcing it. Firehorse is the design system that scales, adapts
 - :table-2: [Datatables](/data/) with 22 field types, filters, grouping and board views
 - :hash: [The Firehorse Index](/stacks/#c-index): every component has an ID, so you say `CHP-1.3` instead of describing a chip
 - :sparkles: <a href="/foundations/#rotator" data-fh-release-for="WRT" data-fh-release-as="text">A word rotator</a> for headlines, in plain markup: no library, no script to configure
-- :terminal: `npm i https://firehorse.design/npm/firehorse-1.1.0.tgz` · [firehorse.design](/)
+- :terminal: `npm i https://firehorse.design/npm/firehorse-1.0.0-beta.1.tgz` · [firehorse.design](/)
 
 
 ## Don't make me think
@@ -150,7 +150,7 @@ Copy any component from [the site](/stacks/): every demo copies its markup and I
 
 `git clone https://github.com/rascode/firehorse.git`
 
-`npm i https://firehorse.design/npm/firehorse-1.1.0.tgz`
+`npm i https://firehorse.design/npm/firehorse-1.0.0-beta.1.tgz`
 
 `import "@rascode/firehorse";`
 

@@ -3166,7 +3166,7 @@ A code block with its copy button, a divider with a word in it, and keyboard key
   <p class="fh-divider" data-fh="DET">or install</p>
   <figure class="fh-code">
     <figcaption>terminal <button class="fh-button fh-button--ghost" type="button">Copy</button></figcaption>
-    <pre><code>npm i https://firehorse.design/npm/firehorse-1.1.0.tgz</code></pre>
+    <pre><code>npm i https://firehorse.design/npm/firehorse-1.0.0-beta.1.tgz</code></pre>
   </figure>
   <p class="fh-body-sm fh-muted">Open the command menu with <kbd class="fh-badge fh-badge--key">⌘</kbd> <kbd class="fh-badge fh-badge--key">K</kbd>.</p>
 </div>

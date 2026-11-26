@@ -6,7 +6,7 @@ Components size themselves to the box they're in, not the screen.
 [firehorse.design](https://firehorse.design) · [Agent contract](agent/system.md) · [Component markup](agent/components.md) · [Design library](https://design.rascode.dev)
 
 ```
-npm i https://firehorse.design/npm/firehorse-1.1.0.tgz
+npm i https://firehorse.design/npm/firehorse-1.0.0-beta.1.tgz
 # installs as @rascode/firehorse; npm registry release to follow
 ```
 
@@ -142,7 +142,7 @@ held families its header, dock and search are built from.
 Every page declares the design system it's built on, in `<head>`:
 
 ```html
-<meta name="design-system" content="firehorse@1.1.0">
+<meta name="design-system" content="firehorse@1.0.0-beta.1">
 <link rel="design-system" href="https://firehorse.design/index.json">
 ```
 
