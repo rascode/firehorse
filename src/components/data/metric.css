@@ -274,17 +274,4 @@
   .fh-metric > .fh-value--bar { display: block; }
   .fh-metric > .fh-value--bar > .fh-progress { inline-size: 100%; }
   .fh-metric > .fh-value--bar > b { display: none; }
-
-  .fh-metric {
-    &[aria-busy="true"] { opacity: 0.65; cursor: wait; }
-    &[aria-selected="true"] { border-color: color-mix(in oklab, var(--fh-tone, var(--fh-color-text)) 55%, var(--fh-color-etch)); }
-    &[aria-invalid="true"] { border-color: color-mix(in oklab, var(--fh-color-danger) 55%, transparent); }
-    &[aria-required="true"],
-    &[data-required] { border-style: var(--fh-card-border-style, dashed); }
-    &[aria-readonly="true"] { opacity: 0.85; }
-    &:focus-visible { outline: var(--fh-focus-width) solid var(--fh-color-focus); outline-offset: var(--fh-focus-offset); }
-    &:dir(rtl) { direction: rtl; }
-    &[aria-disabled="true"] { opacity: 0.55; pointer-events: none; }
-    &:hover:not([aria-disabled="true"]) { background-color: color-mix(in oklab, var(--fh-tone, var(--fh-color-text)) 5%, var(--fh-color-surface)); }
-  }
 }
