@@ -5,7 +5,7 @@
  * it concise"): one part for the two things you drag, a grip and a resize bar.
  *
  *   <span class="fh-handle fh-handle--grip" aria-hidden="true"><i class="fh-icon fh-icon--grip-vertical"></i></span>
- *   <span class="fh-handle fh-handle--resize" role="separator" aria-orientation="vertical" tabindex="0"></span>
+ *   <span class="fh-handle fh-handle--resize" aria-hidden="true"></span>
  *
  * Variants: Grip (HDL-1.1, drag to move or reorder: the grip icon) · Resize (HDL-1.2, drag to change a width: a
  *   hairline bar, short and centred, inside a wider hit area).

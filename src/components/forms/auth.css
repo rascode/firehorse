@@ -100,7 +100,7 @@
     min-block-size: 9rem;
     overflow: hidden;
     background-color: var(--fh-auth-ink, color-mix(in oklab, var(--fh-color-text) 34%, transparent));
-    mask: var(--fh-auth-art, url("art/etch-contours.svg")) center / cover no-repeat;
+    mask: var(--fh-auth-art, url("../../art/etch-contours.svg")) center / cover no-repeat;
 
     &::before,
     &::after {

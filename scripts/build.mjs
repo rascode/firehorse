@@ -8,6 +8,19 @@ import { fileURLToPath } from "node:url";
 import { execFileSync } from "node:child_process";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+
+// RIG rules come from Helm: refresh site/rig-rules.json first (keeps the committed export when Helm is unreachable).
+execFileSync(process.execPath, [join(root, "scripts/export-rig.mjs")], { stdio: "inherit" });
+// Dependency gate: only approved packages, and src imports nothing from outside Firehorse.
+execFileSync(process.execPath, [join(root, "scripts/check-deps.mjs")], { stdio: "inherit" });
+// Build gates from Helm: refresh site/gates.json now; they are checked once the Index is written (below).
+execFileSync(process.execPath, [join(root, "scripts/export-gates.mjs")], { stdio: "inherit" });
+// Every public unit's states (ST2): the States section of each unit page and the states the agent docs list.
+execFileSync(process.execPath, [join(root, "scripts/export-states.mjs")], { stdio: "inherit" });
+// Every public unit's page data (ST3): the rest of the unit page template's ten sections, and the rules' examples.
+execFileSync(process.execPath, [join(root, "scripts/export-unit-pages.mjs")], { stdio: "inherit" });
+// The public part of the two exports (live families only) that firehorse-match and match_component read in an npm install.
+execFileSync(process.execPath, [join(root, "scripts/export-match-data.mjs")], { stdio: "inherit" });
 const src = join(root, "src");
 const dist = join(root, "dist");
 mkdirSync(join(dist, "themes"), { recursive: true });
@@ -20,7 +33,7 @@ const modern = browserslistToTargets(browserslist(["chrome >= 123", "edge >= 123
 const compat = browserslistToTargets(browserslist(["chrome >= 108", "firefox >= 115", "safari >= 16.4", "ios_saf >= 16.4"]));
 
 function build(entry, out, targets, minify) {
-  const { code, warnings } = bundle({ filename: entry, targets, minify, sourceMap: false });
+  const { code, warnings } = bundle({ filename: entry, targets, minify, sourceMap: false, visitor: rebaseArt });
   for (const w of warnings) if (!/scroll-(marker|button)/.test(w.message)) console.warn(`warn ${basename(entry)}: ${w.message}`);
   writeFileSync(out, code);
   return code.length;
@@ -33,7 +46,10 @@ const sizes = {};
 // Index, so the Index is written first, straight from the docs pages (gen-index --dist: the two index.json files,
 // no ledger, no agent docs). That keeps `npm run build` working on a clean dist.
 execFileSync(process.execPath, [join(root, "scripts/gen-index.mjs"), "--dist"], { stdio: "inherit" });
-const { plan, publicEntry, stripHeld, bundleFrom, PUBLIC_ENTRY } = await import("./builds.mjs");
+// Build gates: every live page resolves to a template (by depth in the level tree, else by page type; the family
+// pages come from the Index just written), every page on disk is in Helm, every live family has a semantic type.
+execFileSync(process.execPath, [join(root, "scripts/check-gates.mjs")], { stdio: "inherit" });
+const { plan, publicEntry, stripHeld, rebaseArt, bundleFrom, PUBLIC_ENTRY } = await import("./builds.mjs");
 const full = join(dist, "full");
 mkdirSync(full, { recursive: true });
 const entry = join(src, "firehorse.css");
@@ -48,7 +64,7 @@ const p = plan();
 const pubCss = publicEntry(p);
 async function buildPublic(out, targets, minify) {
   const stats = { rules: 0, selectors: 0 };
-  const { code, warnings } = await bundleFrom(PUBLIC_ENTRY, pubCss, { targets, minify, visitor: stripHeld(p.heldClasses, stats) });
+  const { code, warnings } = await bundleFrom(PUBLIC_ENTRY, pubCss, { targets, minify, visitor: { ...stripHeld(p.heldClasses, stats), ...rebaseArt } });
   for (const w of warnings) if (!/scroll-(marker|button)/.test(w.message)) console.warn(`warn firehorse.css (public): ${w.message}`);
   writeFileSync(out, code);
   return { size: code.length, stats };
@@ -95,34 +111,14 @@ for (const f of readdirSync(join(src, "js"))) {
   }
 }
 
-// —— Token manifest (W3C DTCG-style JSON + TypeScript names) ——
-const tokens = {};
-for (const f of ["primitives.css", "semantic.css", "config.css"]) {
-  const css = readFileSync(join(src, "tokens", f), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
-  const tier = f.replace(".css", "");
-  for (const m of css.matchAll(/(--fh-[\w-]+)\s*:\s*([^;]+);/g)) {
-    const name = m[1];
-    const value = m[2].replace(/\s+/g, " ").trim();
-    const group = name.replace("--fh-", "").split("-")[0];
-    tokens[name] = { $value: value, $type: typeOf(name, value), tier, group };
-  }
-}
-function typeOf(name, v) {
-  if (/color|gray|ember|sky|lime|orange|teal|fuchsia|violet|rose|amber|green|red|tone/.test(name)) return "color";
-  if (name.includes("font-")) return "fontFamily";
-  if (name.includes("weight")) return "fontWeight";
-  if (name.includes("duration")) return "duration";
-  if (name.includes("ease")) return "cubicBezier";
-  if (name.includes("shadow")) return "shadow";
-  if (name.includes("icon")) return "asset";
-  if (name.includes("z-")) return "number";
-  if (/leading/.test(name)) return "number";
-  return "dimension";
-}
+// —— Tokens: W3C Design Tokens format 2025.10 (tokens.json + tokens.resolver.json), and the flat map by CSS variable ——
 const pkg = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
-writeFileSync(join(dist, "tokens.json"), JSON.stringify({ $schema: "https://design-tokens.github.io/community-group/format/", name: "firehorse", version: pkg.version, tokens }, null, 2));
+const { buildDtcg } = await import("./tokens-dtcg.mjs");
+const { doc, resolver, flat: tokens, report } = buildDtcg(root, pkg.version);
+writeFileSync(join(dist, "tokens.json"), `${JSON.stringify(doc, null, 2)}\n`);
+writeFileSync(join(dist, "tokens.resolver.json"), `${JSON.stringify(resolver, null, 2)}\n`);
 writeFileSync(join(dist, "tokens.d.ts"),
-  `/** Firehorse ${pkg.version} — CSS custom property names. Generated. */\nexport type FirehorseToken =\n${Object.keys(tokens).map((t) => `  | "${t}"`).join("\n")};\n\nexport type Token = FirehorseToken;\n\nexport declare const tokens: Record<FirehorseToken, { $value: string; $type: string; tier: string; group: string }>;\n`);
+  `/** Firehorse ${pkg.version} — CSS custom property names. Generated. tokens.json is the same set in the W3C Design Tokens format (2025.10). */\nexport type FirehorseToken =\n${Object.keys(tokens).map((t) => `  | "${t}"`).join("\n")};\n\nexport type Token = FirehorseToken;\n\n/** $value is the CSS value (null when only a lever preset sets it); $type is the format type, null when the format has no shape for the value; path is the token's place in tokens.json. */\nexport declare const tokens: Record<FirehorseToken, { $value: string | null; $type: string | null; tier: string; group: string; path: string }>;\n`);
 writeFileSync(join(dist, "tokens.js"), `export const tokens = ${JSON.stringify(tokens, null, 2)};\n`);
 
 console.log(`Firehorse ${pkg.version}`);
@@ -130,4 +126,5 @@ console.log(`  public build: ${p.kept.length}/${p.files.length} source files, ${
 for (const f of p.left) console.log(`    left out ${f.path} (${f.out})`);
 for (const i of p.integrations.filter((i) => i.out)) console.log(`    full build only: ${i.path} (${i.out})`);
 for (const [k, v] of Object.entries(sizes)) console.log(`  dist/${k.padEnd(28)} ${(v / 1024).toFixed(1)} KB`);
-console.log(`  dist/tokens.json                ${Object.keys(tokens).length} tokens`);
+console.log(`  dist/tokens.json                ${report.tokens} tokens (${Object.entries(report.byTier).map(([k, v]) => `${v} ${k}`).join(", ")}): ${report.aliases} aliases, ${report.untyped} with no format type (${report.assets} assets)`);
+console.log(`  dist/tokens.resolver.json       ${report.modifiers} modifiers (scheme, density and ${report.modifiers - 2} levers), ${report.leverContexts} lever contexts`);

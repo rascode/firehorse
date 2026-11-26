@@ -182,7 +182,9 @@ t("numbers and money align left like every other value, with tabular figures; mo
   assert.equal(q.variant, "unit");
   assert.equal(q.unit, "kbps");
   assert.equal(q.align, "start");
-  assert.equal(resolveValue({ semanticType: "quantity" }, "card").figures, null);
+  // A type faceted tabular has tabular figures in every read context (rig.expression.tabular_values, idea #220).
+  assert.equal(resolveValue({ semanticType: "quantity" }, "card").figures, "tabular");
+  assert.equal(resolveValue({ semanticType: "quantity" }, "form").figures, null);
 });
 
 t("ratio: bar, text, ring; a target makes the metric a meter", () => {
@@ -410,7 +412,7 @@ t("renderValue(): every semantic type draws in every drawn context as the part r
       if (!r.variant) { assert.equal(html, "", `${type.key} ${c} is left out`); continue; }
       const id = html.match(/data-fh="([^"]+)"/)?.[1];
       assert.equal(id, r.id ?? rules.variants[r.shape].variants[r.variant]?.id, `${type.key} ${c} draws ${r.variant}`);
-      assert.ok(html.startsWith("<span class=\"fh-value") || html.startsWith("<div class=\"fh-value") || html.startsWith("<span class=\"fh-stack"), `${type.key} ${c} is a Values part`);
+      assert.ok(html.startsWith("<span class=\"fh-value") || html.startsWith("<div class=\"fh-value") || html.startsWith("<span class=\"fh-vcluster"), `${type.key} ${c} is a Values part`);
       assert.ok(!/fh-pill|fh-status\b/.test(html), `${type.key} ${c}: no private pill or status`);
     }
   }
@@ -476,7 +478,7 @@ t("a place (VAL-12): two lines, hours today and the match chip on the status sta
   const record = renderValue(field, v, "record");
   assert.match(record, /^<div class="fh-value fh-value--place-address" data-fh="VAL-12\.1"><address class="fh-value__lines"><span>2200 NE MLK Blvd<\/span><span>Suite 140, Portland, OR 97212<\/span><\/address>/);
   assert.match(record, /<a class="fh-value__action" href="https:\/\/maps\.example\/\?q=2200"[^>]*><i class="fh-icon fh-icon--map-pin"/);
-  assert.match(record, /class="fh-value__hours" data-state="open" data-tone="lime"><span class="fh-badge fh-badge--dot"><\/span><span class="fh-value__sub">Open until 6 PM</);
+  assert.match(record, /class="fh-value__hours" data-tone="lime"><span class="fh-badge fh-badge--dot"><\/span><span class="fh-value__sub">Open until 6 PM</);
   assert.match(record, /data-match="review" class="fh-chip fh-chip--tone fh-chip--sm" data-tone="sky">Review</);
   assert.match(renderValue(field, { ...v, hours: { state: "closed", opens: "09:00" } }, "card"), /data-tone="neutral">.*Closed · Opens 9 AM/);
   assert.match(renderValue(field, { ...v, hours: { state: "closing", until: "17:30" } }, "card"), /data-tone="amber">.*Closes at 5:30 PM/);

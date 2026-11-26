@@ -110,12 +110,36 @@
       color: var(--fh-color-success);
     }
 
+    /* Read-only and loading on the control (ST1); above interaction ink so hover, focus, invalid and disabled win. */
+    &:has(:is(input, textarea, select):is(:read-only, [readonly], [aria-readonly="true"]):not(:disabled)) > :is(label, .fh-field__label) {
+      color: var(--fh-color-text-muted);
+    }
+    &:has(:is(input, textarea, select)[aria-busy="true"]) > :is(label, .fh-field__label) {
+      color: var(--fh-color-text-subtle);
+    }
+
+    /* Hover, focus-visible and pressed (ST2): the control draws its own frame; the label follows it, a step up in
+     * ink on hover and to the strong ink while the control has keyboard focus or is pressed. Never the accent. The
+     * triggers sit in :where(), so invalid and disabled below always win. */
+    &:has(:where(input, textarea, select, .fh-input-group):where(:hover):where(:not(:disabled, :focus))) > :is(label, .fh-field__label) {
+      color: var(--fh-color-text);
+    }
+    &:has(:where(input, textarea, select, button):where(:focus-visible)) > :is(label, .fh-field__label),
+    &:has(:where(input, textarea, select, .fh-input-group):where(:active):where(:not(:disabled))) > :is(label, .fh-field__label) {
+      color: var(--fh-color-text-strong);
+    }
+
     &:has(:user-invalid, [aria-invalid="true"]) > :is(label, .fh-field__label) {
       color: var(--fh-color-danger);
     }
 
-    &:has(:disabled) > :is(label, .fh-field__label, output, .fh-field__value) {
+    &:has(:is(input, textarea, select, button):disabled) > :is(label, .fh-field__label, output, .fh-field__value) {
       color: var(--fh-color-text-subtle);
+    }
+
+    &:dir(rtl),
+    &[dir="rtl"] {
+      direction: rtl;
     }
   }
 

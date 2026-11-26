@@ -673,7 +673,7 @@ body:has(.site-hc) .site-kc-launch .site-kc-face { inline-size: 2rem; }
 .site-hc[data-nav-docked] :is(.site-hc__sections, .site-hc__spine) { opacity: 0; pointer-events: none; transition: opacity 200ms ease; }
 .site-hc-next { min-block-size: 1px; scroll-margin-block-start: 5rem; }
 
-/* Top right chip: "No JS" and the gzip size stay folded away until Download from Git is hovered
+/* Top right chip: "Open source" and the gzip size stay folded away until Download from Git is hovered
    (or focused); then they slide out to the left, and fold back in after. */
 .site-hc__git .site-hc__meta > :is(:nth-child(3), :nth-child(4)) {
   max-inline-size: 0;
@@ -987,7 +987,7 @@ body:has(.site-hc) .site-kc-launch .site-kc-face { inline-size: 2rem; }
   -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
 }
-/* No JS and the gzip size fold away until Download from Git is hovered, sliding out to the left */
+/* Open source and the gzip size fold away until Download from Git is hovered, sliding out to the left */
 .site-hc__meta--dock > :is(:nth-child(3), :nth-child(4)) {
   max-inline-size: 0;
   padding-inline: 0;

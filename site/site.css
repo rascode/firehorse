@@ -95,8 +95,7 @@ body::before {
 .site-scheme > label { padding: 0.38rem 0.6rem; font-size: 0.58rem; }
 
 /* —— Hero —— */
-/* The meta pill (EYE-5.2, segmented): "No JavaScript required" shortens to
-   "No JS" when the hero is too narrow to hold the full line. */
+/* The meta pill (EYE-5.2, segmented): "Open source" stays when the hero is too narrow to hold the full line. */
 .site-hero__meta-short { display: none; }
 @container fh-frame (inline-size < 30rem) {
   .site-hero__meta-long { display: none; }
@@ -1170,7 +1169,7 @@ body::before {
 /* —— Pro pricing —— */
 .site-pricing { display: grid; gap: var(--fh-space-9); scroll-margin-block-start: var(--fh-space-11, 6rem); }
 .site-pricing__head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--fh-space-7); }
-.site-pricing__head > .fh-stack { max-inline-size: 40rem; }
+.site-pricing__head > .fh-vcluster { max-inline-size: 40rem; }
 .site-pricing__billing { flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: var(--fh-space-5); }
 .site-pricing:has(input[name="billing"][value="annual"]:checked) [data-price-monthly],
 .site-pricing:has(input[name="billing"][value="monthly"]:checked) [data-price-annual] { display: none; }
@@ -1982,7 +1981,7 @@ figcaption .site-id--end { margin-inline-start: auto; }
 .fh-section > .fh-section-head { margin-block-end: var(--site-sub); }
 .fh-section > :not(.fh-section-head) + * { margin-block-start: var(--site-sub); }
 /* Stacks of demos. */
-.fh-section > .fh-stack--xl { --fh-gap: var(--site-demo-gap); }
+.fh-section > .fh-vcluster--xl { --fh-gap: var(--site-demo-gap); }
 /* Small companions keep a tighter, but real, gap. */
 .fh-section > :is(.site-tokens-tools, .site-icons-bar, .site-cat-filters, .site-cat-tools, .fh-chips) + *,
 .fh-section > * + .site-note { margin-block-start: var(--site-tight); }
@@ -2048,7 +2047,7 @@ figcaption .site-id--end { margin-inline-start: auto; }
 .site-page-hero .fh-subtitle-1 { max-inline-size: 46rem; }
 /* Component pages: less block padding and a tighter gap under the lede, so a lede of
  * three lines or fewer puts the first card or demo at or above 640px (1440 wide) and
- * 860px (375 wide). Home, /developer/, /agents/, /components/ and the posts stay tall.
+ * 860px (375 wide). Home, /developer/, /agents/, /stacks/ and the posts stay tall.
  * The ruled section after this head was adding its own block of space on top of the
  * hero; it now shares the hero's trailing space, the same way a section after .fh-hero does. */
 .site-page-hero--short {
@@ -4827,3 +4826,47 @@ main > .fh-section[id] { scroll-margin-block-start: 0; }
   .site-bar .sx-logo { grid-column: 2; grid-row: 1; justify-self: center; }
   .site-bar__end { grid-column: 3; grid-row: 1; justify-self: end; }
 }
+
+/* Fireharchy cascade ruler (/fireharchy/) */
+.fh-cascade-ruler {
+  list-style: none;
+  margin: var(--fh-space-10) auto;
+  padding: 0 var(--fh-inset-card);
+  max-inline-size: 36rem;
+  display: grid;
+  gap: 0;
+  border-inline-start: var(--fh-border-thin) solid var(--fh-color-etch-strong, var(--fh-color-border-strong));
+}
+.fh-cascade-ruler__stop {
+  position: relative;
+  padding: var(--fh-space-5) 0 var(--fh-space-5) var(--fh-space-8);
+  display: grid;
+  gap: 0.15rem;
+}
+.fh-cascade-ruler__stop::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: -0.35rem;
+  inset-block-start: 1.1rem;
+  inline-size: 0.55rem;
+  block-size: 0.55rem;
+  border-radius: 50%;
+  background: var(--fh-color-canvas);
+  border: 1.5px solid var(--fh-color-etch-strong, var(--fh-color-border-strong));
+}
+.fh-cascade-ruler__stop--set::before {
+  background: var(--fh-color-accent);
+  border-color: var(--fh-color-accent);
+}
+.fh-cascade-ruler__stop--inherit::before {
+  background: transparent;
+}
+.fh-cascade-ruler__stop--break::before {
+  border-radius: 0;
+  transform: rotate(45deg);
+  background: var(--fh-color-text-strong);
+}
+.fh-cascade-ruler__stop b { font-size: var(--fh-type-h5, 1.05rem); letter-spacing: -0.02em; }
+.fh-cascade-ruler__stop a { color: inherit; text-decoration: none; }
+.fh-cascade-ruler__stop a:hover { color: var(--fh-color-accent-text); }
+.fh-cascade-ruler__stop small { color: var(--fh-color-text-muted); font-family: var(--fh-font-mono); font-size: var(--fh-type-label); }

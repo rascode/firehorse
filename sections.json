@@ -1,7 +1,7 @@
 {
   "name": "Firehorse sections",
   "note": "The map from a data kind to the Firehorse section that shows it. An agent looks the kind up and uses the section it names; a kind with no entry is a Firehorse gap. Every section is the shell (fh-panel-section) plus a kind modifier. Docs: https://firehorse.design/components/sections/",
-  "docs": "/components/sections/",
+  "docs": "/stacks/sections/",
   "sidecar": {
     "id": "SDC",
     "members": ["BTN", "CHP", "SCT", "SPR", "TBL-3", "SFM", "FLD", "FLD-5", "SPM", "STT", "TBL", "SCH", "CHT", "SMT", "TMR", "MET", "SLG", "STL", "TML", "SRC", "ACT", "SLK", "SFL"],

@@ -1,15 +1,20 @@
 #!/usr/bin/env node
 /**
  * Firehorse MCP server — phase 1 free guide tools.
- * Data only from the package: dist/index.json, agent/*, dist/tokens.json,
- * dist/themes.json, index-ledger.json. No network calls.
+ * Data only from the package: dist/index.json, agent/*, dist/tokens.js (the flat map beside the DTCG
+ * dist/tokens.json), dist/themes.json, index-ledger.json. No network calls.
+ * match_component reads the Helm exports site/gates.json and site/rig-rules.json, or in an npm install their public
+ * part site/match-data.json (scripts/match.mjs).
  */
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import * as z from "zod/v4";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { loadMatchData, matchComponents } from "../scripts/match.mjs";
+import { checkDraft, formatCheck, stateHints } from "../check/check.mjs";
+import { tokens as flatTokens } from "../dist/tokens.js";
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const pkg = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
 
@@ -18,7 +23,6 @@ const loadText = (rel) => readFileSync(join(root, rel), "utf8");
 
 const index = loadJson("dist/index.json");
 const ledger = loadJson("index-ledger.json");
-const tokensDoc = loadJson("dist/tokens.json");
 const themesDoc = loadJson("dist/themes.json");
 const systemMd = loadText("agent/system.md");
 
@@ -118,11 +122,11 @@ const searchComponents = (query) => {
 
 const getTokens = ({ tier, prefix } = {}) => {
   const out = [];
-  for (const [name, meta] of Object.entries(tokensDoc.tokens || {})) {
+  for (const [name, meta] of Object.entries(flatTokens)) {
     if (tier && meta.tier !== tier) continue;
     if (prefix && !name.startsWith(prefix) && !name.startsWith(`--${prefix.replace(/^--/, "")}`)) continue;
     const value = meta.$value;
-    const entry = { name, type: meta.$type, tier: meta.tier, group: meta.group, value };
+    const entry = { name, type: meta.$type, tier: meta.tier, group: meta.group, value, path: meta.path };
     if (typeof value === "string" && value.includes("light-dark(")) {
       const m = value.match(/light-dark\(\s*([^,]+)\s*,\s*([^)]+)\s*\)/);
       if (m) {
@@ -178,13 +182,65 @@ const composePage = (ids) => {
 </head>
 <body class="fh-page">
 <main class="fh-main fh-frame">
-  <div class="fh-stack fh-stack--xl">
+  <div class="fh-vcluster fh-vcluster--xl">
 ${notes.concat(blocks).map((b) => `    ${b.replace(/\n/g, "\n    ")}`).join("\n\n")}
   </div>
 </main>
 </body>
 </html>
 `;
+};
+
+let matchData;
+const matchComponent = ({ semantic_type, many, kind, surface, display, facets, required, include_held, limit } = {}) => {
+  if (!semantic_type) return { error: "semantic_type is required" };
+  if (!matchData) {
+    try { matchData = loadMatchData({ base: root }); }
+    catch (e) { return { error: e.message }; }
+  }
+  const result = matchComponents(matchData, {
+    semanticType: semantic_type,
+    many: !!many,
+    includeHeld: !!include_held,
+    context: { kind, surface, display, facets, required },
+  });
+  const matches = result.matches.slice(0, limit ?? 20);
+  // ST3: each match's unit page and JSON (from the built site), and the best match's whole page as data, so an
+  // agent gets facets, states, ARIA, rules, examples, levers, tokens, parts and capabilities in one call.
+  const pages = unitPages();
+  for (const m of matches) {
+    if (pages.index[m.id]) Object.assign(m, { page_url: pages.index[m.id].page, page_json: pages.index[m.id].json });
+    else if (pages.paths.has(m.id)) m.page_url = pages.paths.get(m.id);
+    // CB1b: the required states the agent must build (and their ARIA), which check reports when they are missing.
+    const hints = stateHints(m.id, root);
+    if (hints && (hints.build.length || hints.drawn.length)) m.check = hints;
+  }
+  if (matches[0] && pages.unitPage) {
+    const data = pages.unitPage(matches[0].id);
+    if (data) matches[0].page = JSON.parse(pages.resolve(JSON.stringify(data), pages.paths));
+  }
+  return { ...result, matches };
+};
+
+// The unit page data (scripts/unit-page.mjs, from the repo's exports) and the built site's page index. An npm
+// install has neither: a match then carries no page, and the site's /<page>/<id>.json is the way to it.
+let unitPageData;
+const unitPages = () => {
+  if (unitPageData) return unitPageData;
+  const built = (f) => (existsSync(join(root, "site/dist", f)) ? JSON.parse(readFileSync(join(root, "site/dist", f), "utf8")) : {});
+  const index = built("unit-pages.json");
+  // A unit's own page first, else the page that shows its Index ID (a docs page), as the site build resolves them.
+  const paths = new Map([...Object.entries(built("anchors.json")), ...Object.entries(index).map(([id, p]) => [id, p.page])]);
+  unitPageData = { index, paths, unitPage: unitPageMod?.unitPage, resolve: unitPageMod?.resolveUnitLinks };
+  return unitPageData;
+};
+const unitPageMod = existsSync(join(root, "site/unit-pages.json")) ? await import("../scripts/unit-page.mjs").catch(() => null) : null;
+
+// Check before commit (idea #228, CB2): compact text by default (counts, then findings worst first), the full
+// result as JSON with full.
+const check = ({ html, css, name, full } = {}) => {
+  const result = checkDraft({ html, css, name }, { base: root });
+  return full ? result : formatCheck(result);
 };
 
 export const tools = {
@@ -196,6 +252,8 @@ export const tools = {
   list_themes: listThemes,
   get_rules: () => systemMd,
   compose_page: (a) => composePage(a?.ids ?? a),
+  match_component: matchComponent,
+  check,
 };
 
 const server = new McpServer({ name: "firehorse", version: pkg.version });
@@ -239,6 +297,31 @@ server.registerTool("compose_page", {
   description: "HTML page linking firehorse.css from firehorse.design, with design-system meta tags, stacking snippets for the given Index IDs.",
   inputSchema: z.object({ ids: z.array(z.string()).describe("Index IDs in order") }),
 }, async ({ ids }) => text(tools.compose_page({ ids })));
+
+server.registerTool("match_component", {
+  description: "Components that can present a semantic type, ranked with a confidence 0 to 1 (strong 0.90+, fair 0.80 to 0.90, weak below) and the facets behind each score. Required facets must all match; optional facets only boost. many requires a collection; one value leaves collections out; layout never matches. The best match carries its whole unit page as data (page: facets, states and ARIA, rules with do and don't examples, levers, tokens, parts, capabilities); every match with a page has page_url and page_json. Each match's check lists the required states to build (trigger and ARIA) and those Firehorse draws; check reports a missing one.",
+  inputSchema: z.object({
+    semantic_type: z.string().describe("Semantic type key, e.g. entity_reference, email, fiat_amount"),
+    many: z.boolean().optional().describe("Present many values (a collection) rather than one"),
+    kind: z.string().optional().describe("Required kind facet, key or slug: collection, container, form, …"),
+    surface: z.string().optional().describe("Optional surface facet, key or slug: interactive, reading, decorative"),
+    display: z.string().optional().describe("Optional display facet, key or slug: tabular, masked, temporal, …"),
+    facets: z.array(z.string()).optional().describe("More optional facets (full keys)"),
+    required: z.array(z.string()).optional().describe("More required facets (full keys)"),
+    include_held: z.boolean().optional().describe("Include held and draft families"),
+    limit: z.number().int().positive().optional().describe("Matches to return (default 20)"),
+  }),
+}, async (args) => text(tools.match_component(args || {})));
+
+server.registerTool("check", {
+  description: "Check a draft before you commit it: markup, CSS or both. Runs the RIG rules that read CSS, class conformance (every class not Firehorse's, with the nearest unit), the Index audit (data-fh tags, the design-system declaration), states (every state each unit's facets require, with the markup to add) and aria (the ARIA contract of each state the draft uses: attribute on the right part, linked message, announcement). Writes nothing. Returns the counts by section, then every finding worst first with its rule, location and exact fix; full returns JSON with why, standard, the replacement and the rule's do and don't examples.",
+  inputSchema: z.object({
+    html: z.string().optional().describe("Markup: a page or a fragment. Its <style> blocks and style attributes are checked as CSS too."),
+    css: z.string().optional().describe("CSS on its own"),
+    name: z.string().optional().describe("File name to label locations, e.g. pricing.html"),
+    full: z.boolean().optional().describe("Every finding as JSON with why, standard and the replacement"),
+  }),
+}, async (args) => text(tools.check(args || {})));
 
 async function main() {
   const transport = new StdioServerTransport();

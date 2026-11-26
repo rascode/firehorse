@@ -19,7 +19,7 @@
   }
 
   .fh-avatars:has(> .fh-avatar:first-child[data-kind="person"]) > .fh-avatars__more { --fh-avatar-radius: var(--fh-radius-pill); }
-  .fh-avatars:has(> .fh-avatar:first-child:is([data-kind="org"], [data-kind="agent"], [data-kind="record"])) > .fh-avatars__more { --fh-avatar-radius: var(--fh-avatar-plate-radius, var(--fh-radius-md)); }
+  .fh-avatars:has(> .fh-avatar:first-child:is([data-kind="org"], [data-kind="agent"], [data-kind="record"], [data-kind="image"])) > .fh-avatars__more { --fh-avatar-radius: var(--fh-avatar-plate-radius, var(--fh-radius-md)); }
 
 
   /* Fans out on hover / focus: it snaps open (no layout transition, rule 31). */

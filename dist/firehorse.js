@@ -583,6 +583,25 @@ ready(() => {
     control.addEventListener("input", sync);
     control.form?.addEventListener("submit", () => requestAnimationFrame(sync));
   }
+  document.addEventListener("submit", (e) => {
+    if (!(e.target instanceof HTMLFormElement) || e.defaultPrevented) return;
+    const form = e.target;
+    for (const control of form.querySelectorAll("input:not([type=hidden]), select, textarea")) {
+      const field = control.closest(".fh-field");
+      if (!field) continue;
+      try {
+        const bad = control.matches(":user-invalid") || (form.hasAttribute("data-checked") && control.matches(":invalid"));
+        if (bad) control.setAttribute("aria-invalid", "true");
+      } catch {
+        if (control.matches(":invalid")) control.setAttribute("aria-invalid", "true");
+      }
+    }
+    if (!form.checkValidity()) {
+      e.preventDefault();
+      const first = form.querySelector(":invalid, [aria-invalid='true']");
+      if (first instanceof HTMLElement) first.focus();
+    }
+  }, true);
 
   /* —— 7b. Password reveal (FLD-4) ——
    * An .fh-input-reveal button inside an .fh-input-group shows or hides the

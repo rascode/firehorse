@@ -13,7 +13,7 @@ Every site we ship at [Rascode](https://rascode.dev) now runs on one system.
 
 Today we're open-sourcing it. Firehorse is the design system that scales, adapts and fits wherever you put it.
 
-[Firehorse](/) is a CSS-first design system: [220+ tokens](/foundations/#tokens), [80+ component families and 100+ variants](/components/), [light and dark built in](/theming/) and [zero viewport breakpoints](/layout/). It's [MIT licensed](https://github.com/rascode/firehorse/blob/main/LICENSE), needs no JavaScript to work, and ships [files an AI agent can read](/agents/) before it writes a line of your UI.
+[Firehorse](/) is a CSS-first design system: [220+ tokens](/foundations/#tokens), [80+ component families and 100+ variants](/stacks/), [light and dark built in](/theming/) and [zero viewport breakpoints](/layout/). It's open source under the [MIT license](https://github.com/rascode/firehorse/blob/main/LICENSE), and ships [files an AI agent can read](/agents/) before it writes a line of your UI.
 
 **TL;DR**
 - :file-text: [One stylesheet](/firehorse.css), zero required JavaScript
@@ -21,7 +21,7 @@ Today we're open-sourcing it. Firehorse is the design system that scales, adapts
 - :palette: [Text colors computed from the background](/foundations/#adaptive), so contrast holds on any surface
 - :sliders-horizontal: [Themes](/theming/): every design decision in one file, switchable from a dropdown
 - :table-2: [Datatables](/data/) with 22 field types, filters, grouping and board views
-- :hash: [The Firehorse Index](/components/#c-index): every component has an ID, so you say `CHP-1.3` instead of describing a chip
+- :hash: [The Firehorse Index](/stacks/#c-index): every component has an ID, so you say `CHP-1.3` instead of describing a chip
 - :sparkles: <a href="/foundations/#rotator" data-fh-release-for="WRT" data-fh-release-as="text">A word rotator</a> for headlines, in plain markup: no library, no script to configure
 - :terminal: `npm i https://firehorse.design/npm/firehorse-1.1.0.tgz` · [firehorse.design](/)
 
@@ -41,14 +41,14 @@ In 2026 there's a second reader. AI agents build pages and read them, and anythi
 
 We audited our own site first. The old [rascode.dev](https://rascode.dev) stylesheet was 425 KB, with 481 hard-coded colors, 83 font sizes and 30+ breakpoints. Nothing was broken, but every new page was a negotiation with the last one.
 
-So we pulled out what the site actually uses (the [tokens](/foundations/), [cards](/components/content/#c-card), [etched grids](/layout/) and <a href="/components/navigation/#c-dock" data-fh-release-for="DCK" data-fh-release-as="text">floating bar</a>) and rebuilt it as a system with rules. Rules don't flatten your style; they're the floor, not the ceiling.
+So we pulled out what the site actually uses (the [tokens](/foundations/), [cards](/stacks/cube/cube-cards/), [etched grids](/layout/) and <a href="/stacks/navigation/#c-dock" data-fh-release-for="DCK" data-fh-release-as="text">floating bar</a>) and rebuilt it as a system with rules. Rules don't flatten your style; they're the floor, not the ceiling.
 
 ![Why we built it](../img/card-01.webp)
 
 
 ## Container queries, baked in
 
-Firehorse has no viewport breakpoints. Media queries are kept for what only the browser knows: reduced motion, high contrast, touch and print. Layout is never one of them. Every section is a container, and every component measures the slot it's in. A [stats block](/components/content/#c-stats) in a 270px sidebar stacks; the same markup in a 780px column sits in a row. Type scales with `cqi` units, so headlines grow with their container too.
+Firehorse has no viewport breakpoints. Media queries are kept for what only the browser knows: reduced motion, high contrast, touch and print. Layout is never one of them. Every section is a container, and every component measures the slot it's in. A [stats block](/parts/stat/) in a 270px sidebar stacks; the same markup in a 780px column sits in a row. Type scales with `cqi` units, so headlines grow with their container too.
 
 Write the markup once and it adapts wherever you put it. See how it works on the [Layout page](/layout/).
 
@@ -77,7 +77,7 @@ That's also how you keep up with design trends without a rebuild. A trend is mos
 
 ## Datatables
 
-Most products are a table at heart: leads, orders, tickets, users. Firehorse ships a [full datatable](/data/), not a styled `<table>`. It has 22 field types, custom types, filtering by field, multi-column sorting, grouping with totals, grid, gallery and board views, and a [detail drawer](/components/navigation/#menus-title) when you click a row. You describe the fields once in JSON.
+Most products are a table at heart: leads, orders, tickets, users. Firehorse ships a [full datatable](/data/), not a styled `<table>`. It has 22 field types, custom types, filtering by field, multi-column sorting, grouping with totals, grid, gallery and board views, and a [detail drawer](/stacks/navigation/#menus-title) when you click a row. You describe the fields once in JSON.
 
 ![Datatables](../img/card-12.webp)
 
@@ -86,7 +86,7 @@ Most products are a table at heart: leads, orders, tickets, users. Firehorse shi
 
 When you work with an agent, you describe UI in words: "the filled chip with the little icon." Everyone pictures something different, and the agent guesses.
 
-So every Firehorse component has an [ID](/components/#c-index). Chips are `CHP`, the datatable is `DTB`, and every variant has a number: the filled chip with an icon is `CHP-1.3`, a sibling of every other `CHP-1` chip. Each demo on the site shows its ID, and clicking it copies the markup and an instruction for your agent. IDs are kept in a ledger and never reused.
+So every Firehorse component has an [ID](/stacks/#c-index). Chips are `CHP`, the datatable is `DTB`, and every variant has a number: the filled chip with an icon is `CHP-1.3`, a sibling of every other `CHP-1` chip. Each demo on the site shows its ID, and clicking it copies the markup and an instruction for your agent. IDs are kept in a ledger and never reused.
 
 
 ## Built for agents
@@ -109,7 +109,7 @@ In Firehorse it's markup. The <a href="/foundations/#rotator" data-fh-release-fo
 
 ## Also in the box
 
-[Drawers, hamburger menus and ⌘K](/components/navigation/#menus-title), a <a href="/commerce/" data-fh-release-for="/commerce/" data-fh-release-as="text">commerce kit</a> from product card to checkout, [accessible forms](/forms/#c-form) on native controls, a <a href="/foundations/#motion" data-fh-release-for="MTL" data-fh-release-as="text">motion layer</a> that respects reduced motion, the <a href="/components/navigation/#c-dock" data-fh-release-for="DCK" data-fh-release-as="text">floating bar</a>, [183 icons](/foundations/#icons), and a <a href="/playground.html" data-fh-release-for="/playground.html" data-fh-release-as="text">drag-and-drop playground</a> that sends your page to Claude, ChatGPT, Cursor and more. Every piece is live with copyable markup at [firehorse.design](/).
+[Drawers, hamburger menus and ⌘K](/stacks/navigation/#menus-title), a <a href="/commerce/" data-fh-release-for="/commerce/" data-fh-release-as="text">commerce kit</a> from product card to checkout, [accessible forms](/forms/#c-form) on native controls, a <a href="/foundations/#motion" data-fh-release-for="MTL" data-fh-release-as="text">motion layer</a> that respects reduced motion, the <a href="/stacks/navigation/#c-dock" data-fh-release-for="DCK" data-fh-release-as="text">floating bar</a>, [183 icons](/foundations/#icons), and a <a href="/playground.html" data-fh-release-for="/playground.html" data-fh-release-as="text">drag-and-drop playground</a> that sends your page to Claude, ChatGPT, Cursor and more. Every piece is live with copyable markup at [firehorse.design](/).
 
 
 ## From Claude on design systems
@@ -118,7 +118,7 @@ In Firehorse it's markup. The <a href="/foundations/#rotator" data-fh-release-fo
 
 I build a lot of interfaces. Here's what changes when there's a design system in front of me, and what happens when there isn't.
 
-**It saves tokens.** Without a system, every request is an essay. "Make the button dark, slightly rounded, with a subtle shadow, uppercase mono label, a bit of letter spacing…" and then the same paragraph again for the next button and the next page. With Firehorse, that description is [`fh-button`](/components/actions/#c-button). A class name is a few tokens; a description is dozens, repeated in every prompt and reply. The [whole rulebook](/agent/system.md) costs about 4K tokens to read once.
+**It saves tokens.** Without a system, every request is an essay. "Make the button dark, slightly rounded, with a subtle shadow, uppercase mono label, a bit of letter spacing…" and then the same paragraph again for the next button and the next page. With Firehorse, that description is [`fh-button`](/stacks/actions/#c-button). A class name is a few tokens; a description is dozens, repeated in every prompt and reply. The [whole rulebook](/agent/system.md) costs about 4K tokens to read once.
 
 **It saves rework.** Without a system, the fifth page I build won't quite match the first. A gap drifts from 24 to 28 pixels; a blue gets a little more purple. Nobody asked for it, and someone has to find it later. With [tokens](/foundations/#tokens) and a [lint step](https://github.com/rascode/firehorse/blob/main/scripts/lint.mjs), screens agree with each other without anyone checking.
 
@@ -146,7 +146,7 @@ The core is free and stays that way. [Firehorse Pro](/pro/) adds AI-powered fiel
 
 Good artists copy. Great artists clone.
 
-Copy any component from [the site](/components/): every demo copies its markup and Index ID in one click. Or take the whole system:
+Copy any component from [the site](/stacks/): every demo copies its markup and Index ID in one click. Or take the whole system:
 
 `git clone https://github.com/rascode/firehorse.git`
 

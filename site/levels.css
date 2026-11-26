@@ -1,8 +1,9 @@
-/* Firehorse level landings (/tokens/, /parts/, /components/, /patterns/, /sections/, /layouts/): the canvas design
-   "Firehorse Site V2 Pages" (Site2-Tokens … Site2-Layouts), written by scripts/levels.mjs from site/levels.json.
+/* Firehorse level landings (/settings/, /segments/, /composites/, /components/, /structures/, /templates/):
+   Fireharchy canvas, written by scripts/levels.mjs from site/levels.json + site/levers.json.
    Page-only, like home.css: the site's dock stays off; the site header and footer draw as on every page.
    Colour stream: each level wears its home-page card colour. Titles, dots, bars and the active layer use the vivid
-   fill (--fh-fill-<tone>); small coloured text keeps --fh-tone-<tone> (4.5:1). No new tokens. */
+   fill (--fh-fill-<tone>); small coloured text keeps --fh-tone-<tone> (4.5:1). No new tokens.
+   Levers for each type live on that landing; higher levers override lower and cascade. */
 body:has(.lv) :is(.site-header, .site-dock, .fh-header, .fh-dock, .site-page-hero, .fh-panel) { display: none; }
 body:has(.lv) .site-backdrop__art { display: none; }
 body:has(.lv) .fh-main { padding: 0; margin: 0; }
@@ -91,6 +92,36 @@ body:has(.lv) .fh-main { padding: 0; margin: 0; }
 .sx-fact__h{margin:0;font-size:17px;font-weight:600;color:var(--fh-color-text-strong);letter-spacing:-.01em}
 .sx-fact p{margin:3px 0 0;font-size:13px;line-height:1.4;color:var(--fh-color-text-muted)}
 .lv-num{--fh-size-inline-pad:0}
+
+/* ── Levers (per-level landing; roll-up + override cascade) ─────────────────────────────────────────────── */
+.lv-levers{padding:48px var(--lv-pad) 56px;border-bottom:1px dashed var(--fh-color-etch-soft);display:flex;flex-direction:column;gap:36px}
+.lv-levers__head{max-inline-size:54rem;display:flex;flex-direction:column;gap:10px}
+.lv-levers__head .sx-h3{margin:0;font-size:28px;letter-spacing:-.03em}
+.lv-levers__head .sx-p{margin:0;font-size:15px;line-height:1.5;color:var(--fh-color-text-muted)}
+.lv-levers__block{display:flex;flex-direction:column;gap:18px}
+.lv-levers__block-h{max-inline-size:48rem;display:flex;flex-direction:column;gap:8px}
+.lv-levers__block-h .sx-h3{margin:0;font-size:18px;letter-spacing:-.02em}
+.lv-levers__block-h .sx-p{margin:0;font-size:14px;line-height:1.45;color:var(--fh-color-text-muted)}
+.lv-levers__grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.lv-lever{display:flex;flex-direction:column;gap:8px;padding:18px 20px;border:1px dashed var(--fh-color-etch);border-radius:14px;background:var(--fh-color-surface)}
+.lv-lever--own{border-color:color-mix(in oklab,var(--lv) 45%,var(--fh-color-etch));box-shadow:inset 3px 0 0 var(--lv)}
+.lv-lever--inherited{opacity:.92}
+.lv-lever__head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.lv-lever__key{font-family:var(--fh-font-mono);font-size:12px;letter-spacing:.02em;color:var(--fh-color-text-strong);word-break:break-all}
+.lv-lever__flags{display:flex;flex-wrap:wrap;gap:6px}
+.lv-lever__label{margin:0;font-size:16px;font-weight:600;letter-spacing:-.01em;color:var(--fh-color-text-strong)}
+.lv-lever__desc{margin:0;font-size:13px;line-height:1.45;color:var(--fh-color-text-muted)}
+.lv-lever__cascade,.lv-lever__binds{margin:4px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:12px;color:var(--fh-color-text-muted)}
+.lv-lever__cascade code{font-family:var(--fh-font-mono);font-size:11px;color:var(--fh-color-text)}
+@media (max-width: 60rem){.lv-levers__grid{grid-template-columns:1fr}}
+.lv-facets{padding:48px var(--lv-pad) 56px;border-bottom:1px dashed var(--fh-color-etch-soft);display:flex;flex-direction:column;gap:24px}
+.lv-facets__head{max-inline-size:54rem;display:flex;flex-direction:column;gap:10px}
+.lv-facets__head .sx-h3{margin:0;font-size:28px;letter-spacing:-.03em}
+.lv-facets__head .sx-p{margin:0;font-size:15px;line-height:1.5;color:var(--fh-color-text-muted)}
+.lv-facets__table{max-inline-size:64rem}
+.lv-facets__table th,.lv-facets__table td{vertical-align:top}
+.lv-facets__table th[scope=row] code,.lv-facets__path code{font-family:var(--fh-font-mono);font-size:12px;letter-spacing:.02em}
+.lv-facets__path{color:var(--fh-color-text-muted)}
 
 /* ── The level's families ───────────────────────────────────────────────────────────────────────────────── */
 .sx-body{padding:48px var(--lv-pad) 72px;display:flex;flex-direction:column;gap:28px}
@@ -318,7 +349,7 @@ a.sx-tile:hover .sx-go{color:var(--lv-ink);border-color:var(--lv)}
 .sx-pre[hidden]{display:none}
 .sx-tbl{border:1px dashed var(--fh-color-etch);border-radius:14px;overflow:hidden}
 .sx-tbl-r{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;padding:12px 18px;border-top:1px dashed var(--fh-color-etch-soft);font-family:var(--fh-font-mono);font-size:12.5px;color:var(--fh-color-text);overflow-wrap:anywhere}
-.sx-tbl-r:first-child{border-top:0;align-items:center;min-block-size:52px;padding-block:0;background:color-mix(in oklab,var(--fh-color-text) 5%,transparent);font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--fh-color-text-subtle)}
+.sx-tbl-r:first-child{border-top:0;align-items:center;min-block-size:52px;padding-block:0;background:color-mix(in oklab,var(--fh-color-text) 5%,transparent);font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--fh-color-text-muted)}
 .sx-tbl-r span:last-child{color:var(--fh-color-text-muted)}
 .sx-notes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px dashed var(--fh-color-etch);border-radius:14px;overflow:hidden}
 .sx-note{padding:20px 20px 22px;border-left:1px dashed var(--fh-color-etch-soft);font-size:14px;line-height:1.5;color:var(--fh-color-text-muted)}
@@ -605,6 +636,16 @@ body:has(.lv) .site-bar{background:var(--fh-color-canvas)}
 @media (max-width: 720px) { .vp-row{grid-template-columns:repeat(2,minmax(0,1fr))} }
 .sx-display--fam{overflow-wrap:normal;word-break:normal;hyphens:manual;font-size:clamp(64px,8.5vw,150px);line-height:.88}
 .vp-row--one{grid-template-columns:1fr}
+/* States (ST2, scripts/states-section.mjs): one cell per state; every stage host takes the section's levers. */
+.st-levers{display:flex;flex-wrap:wrap;gap:16px 28px;margin-block-end:20px}
+.vp-row.st-row{grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.st-cell{border-top:1px dashed var(--fh-color-etch-soft);margin-top:-1px;scroll-margin-block-start:96px}
+.st-stage{place-items:center}
+.st-host{inline-size:100%;max-inline-size:100%}
+.st-gap{text-align:center;color:var(--fh-color-text-muted)}
+.st-cell .vp-cell-h small{font-size:12px;color:var(--fh-color-text-muted)}
+.st-cell .st-aria{margin-block-start:8px}
+.st-says{margin:6px 0 0;font-size:13px}
 .vp-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
 .vp-li{display:flex;align-items:baseline;gap:10px;padding:14px 16px;border:1px dashed var(--fh-color-etch);border-radius:12px;text-decoration:none;color:inherit;background:var(--fh-color-surface)}
 .vp-li:hover{border-color:var(--fh-color-text-subtle)}
@@ -617,6 +658,14 @@ body:has(.lv) .site-bar{background:var(--fh-color-canvas)}
 .vx-open{display:inline-flex;align-items:center;gap:5px;margin:0 16px 10px;font-family:var(--fh-font-mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--fh-color-text-subtle);text-decoration:none}
 .vx-open .fh-icon{inline-size:11px;block-size:11px}
 .vx-open:hover{color:var(--lv-ink)}
+/* Family matrix: specimen cells and names route to catalog-item (with lever query). */
+a.vx-k{text-decoration:none;color:inherit}
+a.vx-c--link,a.vx-wide.vx-c--link{color:inherit;text-decoration:none;cursor:pointer;transition:border-color 160ms ease,background-color 160ms ease}
+a.vx-c--link:hover,a.vx-wide.vx-c--link:hover{border-color:var(--lv)!important;background:color-mix(in oklab,var(--lv) 8%,var(--fh-color-surface))}
+a.vx-c--link:focus-visible,a.vx-wide.vx-c--link:focus-visible,a.vx-k:focus-visible{outline:2px solid var(--fh-color-text-strong);outline-offset:-2px}
+a.fam-stage--link{color:inherit;text-decoration:none;cursor:pointer;border-radius:12px}
+a.fam-stage--link:hover{outline:1px dashed color-mix(in oklab,var(--lv) 55%,transparent);outline-offset:6px}
+a.fam-stage--link:focus-visible{outline:2px solid var(--fh-color-text-strong);outline-offset:4px}
 .vc-open{order:2;margin:0}
 
 /* ── Wave 6B: family page refinements (Rascode, 2026-11-20, handoff 1076) ─────────────────────────────────
@@ -736,3 +785,27 @@ body:has(.lv) .site-bar{background:var(--fh-color-canvas)}
 .hx-meter{padding-block:var(--fh-space-4)}
 .hx-meter a{padding-block:var(--fh-space-4);border-radius:var(--fh-radius-sm)}
 @media (max-width: 720px) { .hx-meter{padding-block:var(--fh-space-3)} .hx-meter a{padding-block:var(--fh-space-3);border-radius:var(--fh-radius-sm)} }
+
+/* ── catalog-item: specimen + sticky lever rail (item-address-plan.md) ───────────────────────── */
+.cat-item{display:grid;grid-template-columns:minmax(0,1fr) min(320px,32%);gap:0 40px;align-items:start;padding-block:32px 64px;padding-inline:var(--lv-pad)}
+.cat-item__main{min-inline-size:0;display:flex;flex-direction:column;gap:40px}
+.cat-item-hero{display:grid;gap:28px}
+.cat-item-hero__copy .sx-display{margin:12px 0 16px}
+.cat-item-stage{margin:0;display:grid;justify-items:center;gap:12px;padding:28px;border:1px dashed var(--fh-color-etch);border-radius:16px;background:var(--fh-color-surface)}
+.cat-item-stage .fam-stage{display:grid;place-items:center;min-block-size:160px}
+.cat-item-stage figcaption{color:var(--fh-color-text-muted)}
+.cat-rail{position:sticky;top:88px;align-self:start;padding:20px 18px;border:1px dashed var(--fh-color-etch);border-radius:16px;background:color-mix(in oklab,var(--fh-color-surface) 88%,var(--fh-color-canvas));display:flex;flex-direction:column;gap:18px}
+.cat-rail__head .sx-h3{margin:6px 0 4px;font-size:18px}
+.cat-rail__head .sx-p{margin:0;font-size:13px;color:var(--fh-color-text-muted)}
+.cat-levers__rows{display:flex;flex-direction:column;gap:14px}
+.cat-lever{display:flex;flex-direction:column;gap:8px}
+.cat-lever__k{color:var(--fh-color-text-muted);letter-spacing:.06em;text-transform:uppercase;font-size:11px}
+.cat-lever .fh-chips{display:flex;flex-wrap:wrap;gap:6px}
+.cat-lever .fh-chip{cursor:pointer;border:1px solid var(--fh-color-etch);background:var(--fh-color-canvas);color:var(--fh-color-text);padding:5px 10px;border-radius:999px;font:inherit;font-size:12px;font-weight:500}
+.cat-lever .fh-chip:hover{border-color:color-mix(in oklab,var(--lv) 50%,var(--fh-color-etch))}
+.cat-lever .fh-chip[aria-pressed="true"]{border-color:var(--lv);background:color-mix(in oklab,var(--lv) 16%,var(--fh-color-canvas));color:var(--lv-ink)}
+.cat-lever .fh-chip:focus-visible{outline:2px solid var(--fh-color-text-strong);outline-offset:2px}
+@media (max-width: 980px) {
+  .cat-item{grid-template-columns:minmax(0,1fr);gap:28px;padding-block:24px 48px}
+  .cat-rail{position:static;order:-1}
+}

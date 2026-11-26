@@ -1,6 +1,4 @@
 {
-  "$comment": "Old specimen pages of families that moved or were renamed, and where they live now. scripts/site.mjs writes a page at each old path that forwards there (data display contract W3: KVL, RVW and RDT moved, DET renamed). IDs forward through index-ledger.json (moved).",
-  "pages": {
-    "/forms/review-rows/": "/data/table/#TBL-3.4"
-  }
+  "$comment": "Catalog path forwards retired (stacks-rename clean slate). Do not add rename ghosts. Update source links instead. Index-ledger ID moves stay in index-ledger.json.",
+  "pages": {}
 }

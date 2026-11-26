@@ -6,6 +6,9 @@ import { fileURLToPath } from "node:url";
 import { parse } from "node-html-parser";
 import { isPublic, categoryOf, release, pageStatus, heldLinks } from "../scripts/release.mjs";
 import { SPECIMEN_CATEGORIES, specimenPath, hasSpecimen, stageMode, NARROW_STAGE, entriesOf } from "../scripts/specimen.mjs";
+import { catalogPath } from "../scripts/addresses.mjs";
+import { PAGELESS_FAMILY_IDS } from "../scripts/pageless-families.mjs";
+import { categoryFamilyPath } from "../scripts/families.mjs";
 import { stageViolations, lintSite, stageFrameViolations, demoStageFrameViolations, retiredSpecimenClasses } from "../scripts/lint-site.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -15,6 +18,9 @@ const errors = [];
 const expect = (ok, msg) => { if (!ok) errors.push(msg); };
 const walk = (d) => readdirSync(d).flatMap((f) => { const p = join(d, f); return statSync(p).isDirectory() ? walk(p) : f.endsWith(".html") ? [p] : []; });
 const fileOf = (path) => join(dist, path.replace(/^\//, ""), "index.html");
+const levels = JSON.parse(readFileSync(join(root, "site/levels.json"), "utf8"));
+// A family on a level has its family page there (scripts/families.mjs), not a specimen page.
+const familyPage = Object.fromEntries(levels.levels.flatMap((l) => (l.families ?? []).map((f) => [f.id, catalogPath(l.key, f)])));
 const attrs = (html, name) => [...html.matchAll(new RegExp(`\\s${name}="([^"]+)"`, "g"))].map((m) => m[1]);
 
 // The stage rule, on fixtures: a site-* class anywhere inside a stage is caught, with its class; the stage's own
@@ -59,16 +65,18 @@ expect(
 // The generator's choice: inline roots, a block root, and the narrow family map.
 expect(stageMode(`<a class="fh-button" href="#">Go</a>\n<button type="button">Stop</button>`) === "inline", "inline choice: every root is an inline tag");
 expect(stageMode(`<div class="fh-card"><a class="fh-button" href="#">Go</a></div>`) === "fill", "fill choice: a div root is fill");
-expect([...NARROW_STAGE].sort().join(" ") === "CHO CKL FLD KVL TAG UPL" && !NARROW_STAGE.has("BTN"), "narrow choice: FLD CHO UPL TAG KVL CKL");
+expect([...NARROW_STAGE].sort().join(" ") === "CHO CKL FLD KVL TAG UPD" && !NARROW_STAGE.has("BTN"), "narrow choice: FLD CHO UPD TAG KVL CKL");
 
 // Which specimens this build should have: every public family of a specimen category. The list names live
 // categories only, and every live family of each one (read from release.json itself) is in the Index.
 const full = JSON.parse(readFileSync(join(root, "dist/full/index.json"), "utf8"));
-const want = full.families.filter((f) => SPECIMEN_CATEGORIES.includes(categoryOf(f.id)) && isPublic(f.id));
+const inCategories = full.families.filter((f) => SPECIMEN_CATEGORIES.includes(categoryOf(f.id)) && isPublic(f.id));
+// A family on a level has its family page there; a pageless family has a category family page (families.mjs).
+const want = inCategories.filter((f) => !familyPage[f.id] && !PAGELESS_FAMILY_IDS.has(f.id) && !f.page.startsWith("/index-only/"));
 const live = new Set(release.categories.filter((c) => c.status === "live").map((c) => c.key));
 for (const k of SPECIMEN_CATEGORIES) expect(live.has(k), `SPECIMEN_CATEGORIES names ${k}, which is not a live category`);
 const manifest = release.components.filter((c) => SPECIMEN_CATEGORIES.includes(c.category) && c.status === "live").map((c) => c.id).sort();
-expect(manifest.join(" ") === want.map((f) => f.id).sort().join(" "), `live families of the specimen categories: release.json ${manifest.join(" ")}, Index ${want.map((f) => f.id).sort().join(" ")}`);
+expect(manifest.join(" ") === inCategories.map((f) => f.id).sort().join(" "), `live families of the specimen categories: release.json ${manifest.join(" ")}, Index ${inCategories.map((f) => f.id).sort().join(" ")}`);
 const heldFams = full.families.filter((f) => SPECIMEN_CATEGORIES.includes(categoryOf(f.id)) && !isPublic(f.id));
 for (const f of heldFams) expect(!existsSync(fileOf(specimenPath(f))), `held ${f.id} has a specimen page in the public build`);
 
@@ -121,8 +129,10 @@ expect(new Set(want.map(specimenPath)).size === want.length, "two families share
 // A built landing page: every demo stage carries the frame (class site-stage, data-stage fill or inline).
 const guidelines = readFileSync(fileOf("/guidelines/"), "utf8");
 const demoOpens = [...guidelines.matchAll(/<div\b[^>]*\bclass="[^"]*\bsite-demo__stage\b[^"]*"[^>]*>/g)];
+// As many as the source page has (gen-guidelines writes it from the RIG rules in Helm).
+const demoSources = (readFileSync(join(root, "site/pages/guidelines/index.html"), "utf8").match(/\bsite-demo__stage\b/g) ?? []).length;
 expect(
-  demoOpens.length >= 9 && demoOpens.every((m) => /\bsite-stage\b/.test(m[0]) && /\sdata-stage="(?:fill|inline)"/.test(m[0])),
+  demoOpens.length > 0 && demoOpens.length === demoSources && demoOpens.every((m) => /\bsite-stage\b/.test(m[0]) && /\sdata-stage="(?:fill|inline)"/.test(m[0])),
   `guidelines: ${demoOpens.length} demo stages, one is missing the frame`);
 // A card preview: an opening div whose class list contains site-stage and site-stage--card
 // (any order, other classes allowed), followed by data-stage fill or inline.
@@ -130,14 +140,15 @@ const cardPreviewTags = (html) => [...html.matchAll(/<div\b[^>]*\bclass="([^"]*)
   const classes = m[1].split(/\s+/).filter(Boolean);
   return classes.includes("site-stage") && classes.includes("site-stage--card");
 });
-const gridPages = [...new Set(want.map((f) => f.page))];
+const gridPages = [...new Set(want.map((f) => f.page))].filter((page) => !page.startsWith("/index-only/"));
 for (const page of gridPages) {
   const html = readFileSync(fileOf(page), "utf8"), main = html.match(/<main[\s\S]*<\/main>/)?.[0] ?? "";
   const fams = want.filter((f) => f.page === page);
   expect(attrs(html, "data-specimen-card").join(" ") === fams.map((f) => f.id).join(" "), `${page} grid cards: ${attrs(html, "data-specimen-card").join(" ")}, want ${fams.map((f) => f.id).join(" ")}`);
   for (const f of fams) expect(main.includes(`<a href="${specimenPath(f)}">`), `${page} grid: no link to ${specimenPath(f)}`);
-  // A page with keepSections (Motion) keeps its live demos beside the card; every other grid page drops them.
-  const keeps = /"keepSections":\s*true/.test(readFileSync(join(root, "site/pages", page, "index.html"), "utf8"));
+  const src = [join(root, "site/pages", page, "index.html"), join(root, "site/index-sources", ...page.split("/").filter(Boolean).slice(1), "index.html")]
+    .map((p) => (existsSync(p) ? readFileSync(p, "utf8") : "")).find((h) => h.includes("@meta"));
+  const keeps = /"keepSections":\s*true/.test(src ?? "");
   for (const f of fams) expect(keeps || !main.includes(`data-fh-id="${f.id}`), `${page}: grid page still shows the ${f.id} demo`);
   expect(new RegExp(`<noscript>[\\s\\S]*href="${specimenPath(fams[0])}"`).test(html), `${page}: grid page has no noscript link list`);
   const previews = cardPreviewTags(main);
@@ -145,54 +156,37 @@ for (const page of gridPages) {
   for (const f of fams) expect(previews.some((m) => m[2] === stageMode(f.markup)), `${page}: ${f.id} preview is not ${stageMode(f.markup)}`);
   expect(!/class="[^"]*site-specimen__(?:stage|preview)"/.test(main), `${page}: retired preview class`);
 }
-// Card previews (navigation): Drawer is open in the card only. Dropdown keeps the closed
-// control and carry no state-label text. Family pages keep the original markup.
-// The stage is the card's own preview div. The old end marker was the next
-// <p class="fh-card__meta">, which the grid no longer writes (it writes
-// site-family__meta). indexOf then returned -1 and the slice ran on through
-// the rest of the page. Stop at this div's own close, nested divs included.
-const cardStage = (page, id) => {
-  const at = page.indexOf(`data-specimen-card="${id}"`);
-  const from = at < 0 ? 0 : at;
-  const found = cardPreviewTags(page.slice(from))[0];
-  if (!found) return "";
-  const open = from + found.index;
-  const inner = page.indexOf(">", open) + 1;
-  let depth = 1, i = inner;
-  while (i < page.length && depth > 0) {
-    const nextOpen = page.indexOf("<div", i);
-    const nextClose = page.indexOf("</div>", i);
-    if (nextClose < 0) return "";
-    if (nextOpen !== -1 && nextOpen < nextClose) {
-      depth++;
-      i = nextOpen + 4;
-    } else {
-      depth--;
-      if (depth === 0) return page.slice(inner, nextClose);
-      i = nextClose + 6;
-    }
+// Composite category pages: every pageless family is a card that opens its category family page.
+const pageless = full.families.filter((f) => PAGELESS_FAMILY_IDS.has(f.id) && isPublic(f.id));
+const catGrids = [...new Set(pageless.map((f) => f.page.replace(/^\/index-only/, "")))];
+for (const page of catGrids) {
+  const html = readFileSync(fileOf(page), "utf8"), main = html.match(/<main[\s\S]*<\/main>/)?.[0] ?? "";
+  const fams = pageless.filter((f) => f.page.replace(/^\/index-only/, "") === page).sort((a, b) => a.id.localeCompare(b.id));
+  expect(attrs(html, "data-specimen-card").join(" ") === fams.map((f) => f.id).join(" "), `${page} category grid: ${attrs(html, "data-specimen-card").join(" ")}`);
+  for (const f of fams) {
+    const href = categoryFamilyPath(page, f);
+    expect(main.includes(`<a href="${href}">`), `${page}: no link to ${href}`);
+    expect(existsSync(fileOf(href)), `${f.id}: category family page at ${href}`);
+    expect(readFileSync(fileOf(href), "utf8").includes("data-up-story"), `${href}: no unit story`);
   }
-  return "";
-};
-const stageText = (html) => html.replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
-const stateLabelText = /\b(?:States|Morphs|Opens|Open|Closed|Hover|Focus|Disabled|Cross|Arrow|Spin|Squeeze|Minus|Plus|Dots)\b|With label|Full-screen menu|Side drawer/;
-const navCards = readFileSync(fileOf("/components/navigation/"), "utf8");
-const drwStage = cardStage(navCards, "DRW");
-const drwTag = (drwStage.match(/<div\b[^>]*\bfh-drawer\b[^>]*>/) ?? [""])[0];
-expect(/\sopen(?:[\s>]|$)/.test(drwTag) && /display:\s*block/.test(drwTag) && /opacity:\s*1/.test(drwTag), `DRW card: drawer is not open: ${drwTag}`);
-expect(stageText(drwStage).includes("Foundations"), "DRW card: open drawer has no links");
-const drawerPage = readFileSync(fileOf("/components/navigation/drawer/"), "utf8");
-expect(!/\bfh-drawer\b[^>]*\sopen[\s>]/.test(drawerPage), "DRW specimen page carries the card-only open attribute");
-const drpStage = cardStage(navCards, "DRP");
-expect(drpStage.includes("fh-button") && !/\bfh-menu\b|<figcaption\b|data-state-label/.test(drpStage) && !stateLabelText.test(stageText(drpStage)) && stageText(drpStage).includes("View options"), `DRP card: closed control still has a state label: ${stageText(drpStage) || drpStage.slice(0, 180)}`);
-const grid = readFileSync(fileOf("/components/actions/"), "utf8");
-const map = JSON.parse(grid.match(/<script type="application\/json" id="site-specimen-map">([\s\S]*?)<\/script>/)?.[1] ?? "{}");
-expect(map.BTN === "/components/actions/button/" && map["c-button"] === "/components/actions/button/" && map["BTN-1.2"] === "/components/actions/button/#BTN-1.2", "grid: old addresses (#BTN, #c-button, #BTN-1.2) do not map to the specimen");
+  for (const f of fams) expect(!main.includes(`data-fh-id="${f.id}`), `${page}: still shows the ${f.id} demo`);
+}
+// The stack pages (their card grids, the Drawer and Dropdown cards, the old-address map) left the site with
+// wave 1: their markup is an Index-only source (site/index-sources), never published. A family on a level has
+// its family page at the level address instead (site/levels.json, scripts/families.mjs); Menus as rows (DRP)
+// sits on Components.
+for (const l of levels.levels) for (const f of l.families ?? []) {
+  const path = catalogPath(l.key, f);
+  if (isPublic(f.id) && pageStatus(`/${l.key}/`) === "live") expect(existsSync(fileOf(path)), `${f.id}: no family page at ${path}`);
+}
+expect(levels.levels.find((l) => l.key === "components")?.families.some((f) => f.id === "DRP"), "DRP is not on Components");
+for (const page of ["/stacks/actions/", "/index-only/composites/actions/", "/index-only/stacks/actions/"]) expect(!existsSync(fileOf(page)), `${page}: retired or index-only path was published`);
+for (const page of ["/composites/actions/", "/composites/content/", "/composites/navigation/", "/composites/overlays/"]) expect(existsSync(fileOf(page)), `${page}: composite category page is published`);
 
 // Foundations and Theming: every stage root carries an fh- class the public CSS defines, and no site- class.
 const pubCss = readFileSync(join(root, "dist/firehorse.css"), "utf8");
 const definedFh = new Set([...pubCss.matchAll(/\.fh-[\w-]+/g)].map((m) => m[0].slice(1)));
-for (const f of want.filter((f) => f.page === "/foundations/" || f.page === "/theming/")) {
+for (const f of want.filter((f) => (f.page === "/foundations/" || f.page === "/theming/") && !familyPage[f.id])) {
   const html = readFileSync(fileOf(specimenPath(f)), "utf8");
   const stages = parse(html).querySelectorAll("[data-specimen-stage]");
   expect(stages.length > 0, `${specimenPath(f)}: no specimen stage`);
@@ -209,17 +203,19 @@ for (const f of want.filter((f) => f.page === "/foundations/" || f.page === "/th
   }
 }
 
-// Both Index files point each specimen family's url at its page.
+// Both Index files point each family's url at its page: a family on a level at its family page, one only in an
+// Index-only source at the landing of its layer's level, a specimen family at its specimen, any other at its demo.
+const landing = (layer) => `/${levels.levels.find((l) => l.layer === layer)?.key ?? "composites"}/`;
 for (const file of ["dist/index.json", "dist/full/index.json"]) {
   const index = JSON.parse(readFileSync(join(root, file), "utf8"));
   for (const f of index.families) {
-    const url = hasSpecimen(f.id) ? base + specimenPath(f) : null;
-    const want = url ?? `${base}${f.page}#${f.id}`;
+    const cat = f.page.replace(/^\/index-only/, "");
+    const want = familyPage[f.id] ? base + familyPage[f.id] : PAGELESS_FAMILY_IDS.has(f.id) ? base + categoryFamilyPath(cat, f) : f.page.startsWith("/index-only/") ? base + landing(f.layer) : hasSpecimen(f.id) ? base + specimenPath(f) : `${base}${f.page}#${f.id}`;
     expect(f.url === want, `${file}: ${f.id} url is ${f.url}, want ${want}`);
   }
 }
 const pubIndex = JSON.parse(readFileSync(join(root, "dist/index.json"), "utf8"));
-for (const f of want) expect(pubIndex.families.find((x) => x.id === f.id)?.url === base + specimenPath(f), `dist/index.json: ${f.id} does not point at its specimen`);
+for (const f of want) if (!familyPage[f.id]) expect(pubIndex.families.find((x) => x.id === f.id)?.url === base + specimenPath(f), `dist/index.json: ${f.id} does not point at its specimen`);
 // The clean family markup carries no site helper.
 for (const f of want) expect(!/class="[^"]*\bsite-/.test(f.markup), `${f.id}: Index markup still has a site-* class`);
 // Every group of every live family carries markup (its own stage, or its first variant's).

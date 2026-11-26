@@ -313,7 +313,7 @@
     },
     {
       "id": "STK",
-      "name": "Stack",
+      "name": "Vcluster",
       "category": "layout",
       "status": "live",
       "tier": "free",
@@ -325,7 +325,7 @@
     },
     {
       "id": "CLS",
-      "name": "Cluster",
+      "name": "Hcluster",
       "category": "layout",
       "status": "live",
       "tier": "free",
@@ -2557,10 +2557,6 @@
       "status": "live"
     },
     {
-      "path": "/components/",
-      "status": "live"
-    },
-    {
       "path": "/guidelines/",
       "status": "live"
     },
@@ -2601,10 +2597,6 @@
       "status": "hold"
     },
     {
-      "path": "/components/sections/",
-      "status": "hold"
-    },
-    {
       "path": "/playground.html",
       "status": "hold"
     },
@@ -2621,24 +2613,32 @@
       "status": "hold"
     },
     {
-      "path": "/tokens/",
+      "path": "/fireharchy/",
       "status": "live"
     },
     {
-      "path": "/parts/",
+      "path": "/settings/",
       "status": "live"
     },
     {
-      "path": "/patterns/",
+      "path": "/segments/",
       "status": "live"
     },
     {
-      "path": "/sections/",
+      "path": "/composites/",
       "status": "live"
     },
     {
-      "path": "/layouts/",
+      "path": "/components/",
       "status": "live"
+    },
+    {
+      "path": "/structures/",
+      "status": "hold"
+    },
+    {
+      "path": "/templates/",
+      "status": "hold"
     },
     {
       "path": "/licensing/",

@@ -10,13 +10,15 @@ import { sourceFiles } from "./developer.mjs";
 // release.json decides what is built: the public build (default) leaves held pages, demos, links and field types
 // out; --all (or FH_RELEASE=all) builds everything with a Held / Draft / Pro chip, for a local preview.
 import { showAll, fieldGroups, fieldTypeStatus, chip, isLivePage, heldLinks, isPublic } from "./release.mjs";
+import { LEVEL, levelByKey } from "./levels-keys.mjs";
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const out = process.env.FH_SITE_OUT ?? join(root, "site/dist"); // FH_SITE_OUT: build elsewhere (e.g. where site/dist can't be cleared)
 rmSync(out, { recursive: true, force: true });
 for (const d of ["", "themes", "agent"]) mkdirSync(join(out, d), { recursive: true });
 
 const cp = (from, to = from) => copyFileSync(join(root, from), join(out, to));
-const tokenCount = Object.keys(JSON.parse(readFileSync(join(root, "dist/tokens.json"), "utf8")).tokens).length;
+const { flattenDtcg } = await import("./tokens-dtcg.mjs");
+const tokenCount = Object.keys(flattenDtcg(JSON.parse(readFileSync(join(root, "dist/tokens.json"), "utf8")))).length;
 const gzipKb = (gzipSync(readFileSync(join(root, "dist/firehorse.min.css"))).length / 1024).toFixed(1);
 const schemaMap = JSON.parse(readFileSync(join(root, "schema/mappings.json"), "utf8"));
 const esc = (v) => String(v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -63,10 +65,10 @@ const groupNames = groupsOf.map((g) => esc(g.name)).reduce((s, n, i, a) => (i ==
 const semanticFields = `        <div class="site-demo site-anchor" id="c-field-types">
           <div class="site-demo__head"><h3>Field types</h3><p>Every semantic type the Rascode platform publishes, ${shownTypes} in all, as the field it renders: label, input type, input mode, autocomplete, placeholder and example from <code>schema/semantic-types.json</code>, in ${groupsOf.length} groups: ${groupNames}. Each type's <strong>Generate</strong> opens a Firehorse Pro panel (count, copy, CSV) against the platform API. The ${keyTypes.length} credential types are <a href="/pro/keys/">Pro key fields</a>.</p></div>
           <div class="site-demo__stage" data-demo>
-<form class="fh-stack fh-stack--lg" novalidate onsubmit="event.preventDefault()">
+<form class="fh-vcluster fh-vcluster--lg" novalidate onsubmit="event.preventDefault()">
 ${groupsOf.map((g) => {
     const held = g.status !== "live" ? ` data-fh-release="${g.status}"` : "";
-    return `  <fieldset class="fh-stack"${held} style="border:0;padding:0;margin:0"><legend class="fh-h5" style="margin-block-end: var(--fh-space-6)">${esc(g.name)} <span class="fh-muted">${g.list.length}</span>${held ? ` ${chip(g.status)}` : ""}</legend>
+    return `  <fieldset class="fh-vcluster"${held} style="border:0;padding:0;margin:0"><legend class="fh-h5" style="margin-block-end: var(--fh-space-6)">${esc(g.name)} <span class="fh-muted">${g.list.length}</span>${held ? ` ${chip(g.status)}` : ""}</legend>
   <div class="fh-grid" style="--fh-grid-min: 15rem; --fh-grid-max-cols: 3; --fh-gap: var(--fh-space-7)">
 ${g.list.map((t) => `    ${fieldOf(t)}`).join("\n")}
   </div></fieldset>`;
@@ -77,7 +79,7 @@ ${g.list.map((t) => `    ${fieldOf(t)}`).join("\n")}
 `;
 const semanticKeyFields = `        <div class="site-demo" id="key-types">
           <div class="site-demo__head"><h3>Credential types</h3><p>The semantic types that hold secrets. Each one stores a vault reference, never the value, so there is no example to show: the field starts not set. From <code>schema/semantic-types.json</code>.</p></div>
-          <div class="fh-stack" style="padding: var(--fh-inset-card)">
+          <div class="fh-vcluster" style="padding: var(--fh-inset-card)">
 ${keyTypes.map((t, i) => `<div class="fh-keyfield" data-fh-keyfield data-kind="credential" data-state="empty">
   <div class="fh-keyfield__head"><span class="fh-keyfield__label" id="kt-${i + 1}">${esc(t.label)}</span><span class="fh-keyfield__type" data-kind="credential">Vault reference</span></div>
   <code class="fh-keyfield__name">${esc(t.key)}</code>
@@ -102,6 +104,7 @@ const stamp = (f) => createHash("sha1").update(readFileSync(join(root, f))).dige
 // cut from the full build (scripts/builds.mjs), never from the package.
 const cssDir = showAll ? "dist/full" : "dist";
 const { siteChrome, plan } = await import("./builds.mjs");
+const { resolveUnitLinks } = await import("./unit-page.mjs");
 const buildPlan = plan();
 const chromeCss = showAll ? "/* --all build: firehorse.css is the full build, nothing to add. */\n" : (await siteChrome({}, buildPlan)).code;
 const busted = {
@@ -118,33 +121,35 @@ const jsStamp = Object.fromEntries([...readdirSync(join(root, "site")).filter((f
 const bustJs = (s) => s.replace(/src="(\/?)([\w-]+\.js)"/g, (m, slash, f) => (jsStamp[f] ? `src="${slash}${f}?v=${jsStamp[f]}"` : m));
 const fill = (s) => bustJs(bust(s)).replaceAll('src="site.js"', `src="site.js?v=${siteJs}"`).replaceAll('src="/site.js"', `src="/site.js?v=${siteJs}"`).replaceAll("{{HORSE}}", horse).replaceAll("{{TOKENS}}", String(tokenCount)).replaceAll("{{GZIP}}", gzipKb).replaceAll("{{SCHEMA_ROWS}}", schemaRows).replaceAll("{{SEMANTIC_FIELDS}}", semanticFields).replaceAll("{{SEMANTIC_KEY_FIELDS}}", semanticKeyFields).replaceAll("{{DS_VERSION}}", JSON.parse(readFileSync(join(root, "package.json"), "utf8")).version);
 // Docs pages: site/pages/**/*.html wrapped in site/parts/layout.html (see scripts/pages.mjs).
+await import("./gen-guidelines.mjs");
 await import("./gen-references.mjs");
 const docPages = sitePages();
 const ctx = assemble(docPages);
+// Unit links the family pages could not place (a unit shown on a docs page, /forms/): the page that shows its Index
+// ID, else plain text (ST3, unit-page.mjs).
+const shownAt = new Map([...ctx.where].filter(([, path]) => path !== "/").map(([id, path]) => [id, path.replace(/#$/, "")]));
+for (const p of docPages) {
+  for (const k of ["main", "built"]) if (p[k]?.includes("{{unit:")) p[k] = resolveUnitLinks(p[k], shownAt);
+  if (p.json?.text?.includes("{{unit:")) p.json.text = resolveUnitLinks(p.json.text, shownAt);
+}
 for (const p of docPages) {
   mkdirSync(dirname(join(out, p.out)), { recursive: true });
   writeFileSync(join(out, p.out), frameDemoStages(fill(absolutize(render(p, ctx)))));
+  // A unit page's story as data, beside the page (ST3): /segments/fields/FLD.json.
+  if (p.json?.text) writeFileSync(join(out, p.json.out), p.json.text);
   for (const id of new Set(p.missing)) console.warn(`  ! ${p.path}: link to #${id} has no target on any page`);
 }
 if (process.argv.includes("--check") && docPages.some((p) => p.missing?.length)) { console.error("✗ site: dead links (above)"); process.exit(1); }
 // Old single-page links (/#c-button) land on the right page: site.js looks the hash up here. A retired ID that moved
 // (index-ledger.json) lands on its replacement: the value carries the new ID as its own hash (KVL-1.1 → /data/table/#TBL-3.1).
 const ledgerMoved = JSON.parse(readFileSync(join(root, "index-ledger.json"), "utf8")).moved ?? {};
-writeFileSync(join(out, "anchors.json"), JSON.stringify(Object.fromEntries([...ctx.where].filter(([, path]) => path !== "/").map(([id, path]) => [id, ledgerMoved[id] && ctx.where.has(ledgerMoved[id]) ? `${ctx.where.get(ledgerMoved[id]).replace(/#$/, "")}#${ledgerMoved[id]}` : path.replace(/#$/, "")]))));
+// Every unit page and its JSON by Index ID (ST3): match_component reads it to link a match to its page.
+writeFileSync(join(out, "unit-pages.json"), JSON.stringify(Object.fromEntries(docPages.filter((p) => p.json?.text).map((p) => [p.json.id, { page: p.path, json: `/${p.json.out}` }]))));
+writeFileSync(join(out, "anchors.json"),JSON.stringify(Object.fromEntries([...ctx.where].filter(([, path]) => path !== "/").map(([id, path]) => [id, ledgerMoved[id] && ctx.where.has(ledgerMoved[id]) ? `${ctx.where.get(ledgerMoved[id]).replace(/#$/, "")}#${ledgerMoved[id]}` : path.replace(/#$/, "")]))));
 cp("site/site.css", "site.css");
 cp("site/site.js", "site.js");
 for (const f of readdirSync(join(root, "site"))) if (/\.(js|css)$/.test(f) && !["site.js", "site.css"].includes(f)) cp(`site/${f}`, f);
 for (const f of [...SITE_MODULES.filter((m) => m !== "firehorse.js"), "icons.css", "icons.json"]) cp(`dist/${f}`, f);
-// Old specimen pages of families that moved (site/moved-pages.json): a page that forwards to the new home.
-const movedPages = JSON.parse(readFileSync(join(root, "site/moved-pages.json"), "utf8")).pages;
-for (const [from, to] of Object.entries(movedPages)) {
-  if (docPages.some((p) => p.path === from)) continue;
-  // A held target (and its old page, held too) is not in the public build.
-  const target = to.split("#")[1];
-  if (!showAll && target && !isPublic(target)) continue;
-  mkdirSync(join(out, from), { recursive: true });
-  writeFileSync(join(out, from, "index.html"), `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Moved · Firehorse</title><meta name="robots" content="noindex"><link rel="canonical" href="https://firehorse.design${to.split("#")[0]}"><meta http-equiv="refresh" content="0; url=${to}"><script>location.replace(${JSON.stringify(to)} + (location.hash && !${JSON.stringify(to)}.includes("#") ? location.hash : ""))</script></head><body><p>This part moved: <a href="${to}">${to}</a>.</p></body></html>\n`);
-}
 // Integration sheets (reveal.css): the public site serves the ones the public build ships; --all serves every one.
 for (const i of buildPlan.integrations) if (showAll || !i.out) cp(i.out ? `dist/full/${i.name}` : `dist/${i.name}`, i.name);
 cp("dist/full/admin.css", "admin.css");
@@ -174,12 +179,19 @@ cp("dist/firehorse.js", "firehorse.js");
 mkdirSync(join(out, "fonts"), { recursive: true });
 for (const f of readdirSync(join(root, "site/fonts"))) cp(`site/fonts/${f}`, `fonts/${f}`);
 mkdirSync(join(out, "img/avatars"), { recursive: true });
-for (const f of readdirSync(join(root, "site/img/avatars"))) cp(`site/img/avatars/${f}`, `img/avatars/${f}`);
+for (const f of readdirSync(join(root, "site/img/avatars"), { withFileTypes: true })) {
+  if (f.isFile()) cp(`site/img/avatars/${f.name}`, `img/avatars/${f.name}`);
+}
+mkdirSync(join(out, "img/avatars/kinds"), { recursive: true });
+for (const f of readdirSync(join(root, "site/img/avatars/kinds"))) {
+  cp(`site/img/avatars/kinds/${f}`, `img/avatars/kinds/${f}`);
+}
 mkdirSync(join(out, "img/samples"), { recursive: true });
 if (existsSync(join(root, "site/img/samples"))) {
   for (const f of readdirSync(join(root, "site/img/samples"))) cp(`site/img/samples/${f}`, `img/samples/${f}`);
 }
 cp("dist/tokens.json", "tokens.json");
+cp("dist/tokens.resolver.json", "tokens.resolver.json");
 cp("site/favicon.svg", "favicon.svg");
 cp("dist/themes.css", "themes.css");
 cp("dist/themes.json", "themes.json");
@@ -195,9 +207,12 @@ cp("agent/patterns.md", "agent/patterns.md");
 cp(showAll && existsSync(join(root, "dist/full/index.json")) ? "dist/full/index.json" : "dist/index.json", "index.json");
 cp("schema/mappings.json", "schema.json");
 if (existsSync(join(root, "site/data/references.json")) && isLivePage("/references/")) cp("site/data/references.json", "references.json");
+if (existsSync(join(root, "site/rig-rules.json"))) cp("site/rig-rules.json", "rig-rules.json");
 
 const pkg = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
 const base = "https://firehorse.design";
+// agent/patterns.md is the Components level (scripts/patterns-docs.mjs); its label follows the level manifest.
+const agentLevel = levelByKey[LEVEL.components];
 const themes = JSON.parse(readFileSync(join(root, "dist/themes.json"), "utf8")).themes;
 const themeList = themes.filter((t) => !t.base).map((t) => t.label).join(", ");
 const themeLinks = themes.map((t) => `- [themes/${t.name}.css](${base}/themes/${t.name}.css): ${t.label}${t.base ? " (restores the defaults inside a themed page)" : ""}. ${t.tagline}`).join("\n");
@@ -217,11 +232,11 @@ Use it by linking ${base}/firehorse.css (or \`npm i ${base}/npm/firehorse-${pkg.
 
 - [Agent contract](${base}/agent/system.md): imports, mental model, MUST / NEVER rules, theming, self-check
 - [Component markup](${base}/agent/components.md): canonical HTML for every component and the page skeleton
-- [Design patterns](${base}/agent/patterns.md): patterns by ID (Menus as rows, Facts list): what each is made of, and its markup
+- [${agentLevel.name}](${base}/agent/patterns.md): ${agentLevel.noun ?? agentLevel.key} by ID${agentLevel.families?.length ? ` (${agentLevel.families.map((x) => x.name).join(", ")})` : ""}: what each is made of, and its markup
 - [Firehorse Index](${base}/agent/index.md): a stable ID for every component, group and variant (CHP, CHP-1, CHP-1.2…). When a person names an ID, look it up here and use that markup
 - [Structured data](${base}/agent/schema.md): which components map to which Schema.org types, and how to generate and check the JSON-LD
 - [Index registry](${base}/index.json): every family and variant with name, classes and markup, as JSON
-- [Design tokens](${base}/tokens.json): all ${Object.keys(JSON.parse(readFileSync(join(root, "dist/tokens.json"), "utf8")).tokens).length} tokens with value, type, tier and group
+- [Design tokens](${base}/tokens.json): all ${tokenCount} tokens in the W3C Design Tokens format (2025.10), with [the resolver](${base}/tokens.resolver.json) for light, density and the lever presets
 
 ## Stylesheets
 
@@ -252,7 +267,7 @@ writeFileSync(join(out, "llms-full.txt"),
 writeFileSync(join(out, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${base}/sitemap.xml\n`);
 writeFileSync(join(out, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[...docPages.map((p) => p.path), "/playground.html", "/stable/"].filter((u) => docPages.some((p) => p.path === u) || isLivePage(u)).map((u) => `  <url><loc>${base}${u}</loc></url>`).concat(stablePosts.map((p) => `  <url><loc>${base}/stable/${p.slug}/</loc><lastmod>${p.date}</lastmod></url>`)).join("\n")}\n</urlset>\n`);
 // Cloudflare Pages / Workers static assets headers
-writeFileSync(join(out, "_headers"), `/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n/*.css\n  Access-Control-Allow-Origin: *\n  Cache-Control: public, max-age=3600\n/tokens.json\n  Access-Control-Allow-Origin: *\n/themes.json\n  Access-Control-Allow-Origin: *\n/schema.json\n  Access-Control-Allow-Origin: *\n/index.json\n  Access-Control-Allow-Origin: *\n/llms*.txt\n  Access-Control-Allow-Origin: *\n  Content-Type: text/plain; charset=utf-8\n/agent/*\n  Access-Control-Allow-Origin: *\n  Content-Type: text/markdown; charset=utf-8\n`);
+writeFileSync(join(out, "_headers"), `/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n/*.css\n  Access-Control-Allow-Origin: *\n  Cache-Control: public, max-age=3600\n/tokens.json\n  Access-Control-Allow-Origin: *\n/tokens.resolver.json\n  Access-Control-Allow-Origin: *\n/themes.json\n  Access-Control-Allow-Origin: *\n/schema.json\n  Access-Control-Allow-Origin: *\n/index.json\n  Access-Control-Allow-Origin: *\n/llms*.txt\n  Access-Control-Allow-Origin: *\n  Content-Type: text/plain; charset=utf-8\n/agent/*\n  Access-Control-Allow-Origin: *\n  Content-Type: text/markdown; charset=utf-8\n`);
 
 // Artifact preview variant: body-only page (the host adds the document skeleton).
 const html = fill(render(docPages.find((p) => p.path === "/"), ctx));

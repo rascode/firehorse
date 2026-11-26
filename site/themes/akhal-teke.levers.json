@@ -1,0 +1,16 @@
+{
+  "uuid": "afc79ae6-babc-4719-8d3f-ad40b69799cc",
+  "key": "akhal-teke",
+  "label": "Akhal-Teke",
+  "description": "Akhal-Teke structured theme (top-down).",
+  "kind": "structured",
+  "status": "live",
+  "sort_order": 50,
+  "captured_from": null,
+  "captured_at": null,
+  "contributor": null,
+  "agent_attribution": "",
+  "origin": "core",
+  "lever_values": [],
+  "templates": []
+}

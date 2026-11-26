@@ -377,7 +377,7 @@ setMode(start === "light" ? "light" : "dark");
       const opts = (hit ? "" : `<option value="" selected>Theme default</option>`) + options.map(([text, value]) => `<option value="${esc(value)}"${hit && norm(cur) === norm(value) ? " selected" : ""}>${esc(text)}</option>`).join("");
       return `<motionless-wrap class="fh-field"><label for="${id}">${esc(label)}</label><span class="fh-select-wrap"><select class="fh-select" id="${id}" data-type-key="${key}">${opts}</select></span></motionless-wrap>`;
     };
-    rowsEl.innerHTML = TIER_ROWS.map((row) => `<fieldset class="site-dr__type-tier"><legend>${esc(row.legend)}</legend><div class="site-dr__type-sample-row" aria-hidden="true">${row.sample}</div><div class="site-dr__type-controls fh-cluster">${row.fields.map((f) => select(`dr-type-${f.key}`, f.label, f.key, f.options)).join("")}</div></fieldset>`).join("").replace(/motionless-wrap/g, "div");
+    rowsEl.innerHTML = TIER_ROWS.map((row) => `<fieldset class="site-dr__type-tier"><legend>${esc(row.legend)}</legend><div class="site-dr__type-sample-row" aria-hidden="true">${row.sample}</div><div class="site-dr__type-controls fh-hcluster">${row.fields.map((f) => select(`dr-type-${f.key}`, f.label, f.key, f.options)).join("")}</div></fieldset>`).join("").replace(/motionless-wrap/g, "div");
     rowsEl.addEventListener("change", (e) => {
       const sel = e.target.closest("select[data-type-key]");
       if (!sel) return;

@@ -3,7 +3,9 @@
 > Firehorse is a dark-first, container-native CSS design system (v1.1, MIT).
 > Read this file before writing any markup or CSS with it. Component markup
 > lives in [`components.md`](components.md). Every token is in
-> [`tokens.json`](https://firehorse.design/tokens.json).
+> [`tokens.json`](https://firehorse.design/tokens.json) (W3C Design Tokens format 2025.10; the CSS variable is
+> `$extensions["design.firehorse"].var`), with light, density and the lever presets in
+> [`tokens.resolver.json`](https://firehorse.design/tokens.resolver.json).
 
 kind: system-index · version: 1.1.0 · package: `@rascode/firehorse`
 home: https://firehorse.design · source: https://github.com/rascode/firehorse
@@ -56,7 +58,7 @@ Browser floor for the default build: Chrome/Edge 123, Firefox 128, Safari 17.5.
 
 1. Accessibility and keyboard behavior
 2. An existing `fh-*` component or design pattern (see components.md)
-3. Layout primitives (`fh-stack`, `fh-cluster`, `fh-grid`, `fh-split`)
+3. Layout primitives (`fh-vcluster`, `fh-hcluster`, `fh-grid`, `fh-split`)
 4. Semantic tokens
 5. New CSS (last resort, and only with tokens)
 
@@ -82,13 +84,13 @@ Browser floor for the default build: Chrome/Edge 123, Firefox 128, Safari 17.5.
 </body>
 ```
 
-Put inline content inside a slot wrapper (`fh-stack`, `fh-hero`, `fh-grid`),
+Put inline content inside a slot wrapper (`fh-vcluster`, `fh-hero`, `fh-grid`),
 not directly as a section's child: direct children of a frame stretch to the
 full content width.
 
-Vertical rhythm comes from `fh-stack` (a flex column with `gap`), never from
+Vertical rhythm comes from `fh-vcluster` (a flex column with `gap`), never from
 margins on components: components reset their own margins. A lead eyebrow
-pill or chip followed by content goes in an `fh-stack`, so side-by-side panes
+pill or chip followed by content goes in an `fh-vcluster`, so side-by-side panes
 (e.g. two `fh-etched-split__pane`s) put their first line of content at the
 same height.
 
@@ -150,7 +152,7 @@ KC (the Firehorse guide, [kc.md](kc.md)) turns plain descriptions into IDs.
 Every component root you ship carries `data-fh="<ID>"`: the variant when you
 know it (`data-fh="EYE-5.2"`), else the group or family (`data-fh="BTN"`).
 The markup in index.md and components.md already has it; keep it when you copy
-or adapt a block. Parts (`fh-card__title`), layout primitives (`fh-stack`,
+or adapt a block. Parts (`fh-card__title`), layout primitives (`fh-vcluster`,
 `fh-grid`) and utilities need none. Something you had to build that Firehorse
 doesn't have gets `data-fh="local:<name>"`, never an invented ID: that marks it
 as deliberate custom work and puts it on the list of components to add.
@@ -351,6 +353,9 @@ chrome yourself from these rules.
 
 ## Self-check before you finish
 
+- [ ] Check the draft before you commit it: the MCP tool `check` (send `html`, `css` or both) or
+      `npx firehorse-check <file.html | file.css>`. It runs the RIG rules, class conformance and the
+      Index audit, and gives each finding its exact fix. Apply them until it reports 0 errors.
 - [ ] No hex / rgb / px spacing in your CSS
 - [ ] No viewport-width media queries
 - [ ] Every class is `fh-*` (or your own app-prefixed class with token-only values)

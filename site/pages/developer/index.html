@@ -14,19 +14,19 @@
 <!--@main-->
     <!-- ═══════════════ THE SOURCE ═══════════════ -->
     <section id="source" class="fh-section fh-section--ruled site-anchor" data-tone="teal" aria-labelledby="source-title" data-fh-label="How it’s built" data-fh-index="01">
-      <div class="fh-stack fh-stack--xl">
-        <header class="fh-stack fh-stack--sm">
+      <div class="fh-vcluster fh-vcluster--xl">
+        <header class="fh-vcluster fh-vcluster--sm">
           <p class="fh-overline">Developer portal</p>
           <h2 class="fh-h1" id="source-title">How it’s built</h2>
           <p class="fh-subtitle-1">Layers decide what wins; modules decide where things live. Every number on this page is counted from <code>src/</code> when the site builds.</p>
         </header>
         <div class="fh-split">
-          <div class="fh-stack fh-stack--sm">
+          <div class="fh-vcluster fh-vcluster--sm">
             <h3 class="fh-h5">Layers, lowest first</h3>
             <p class="fh-muted">Every rule lives in a cascade layer, so order between layers is fixed and anything you write outside a layer wins without <code>!important</code>. Inside a layer, a later module wins a tie with an earlier one.</p>
 <!-- gen:layers -->
           </div>
-          <div class="fh-stack fh-stack--sm">
+          <div class="fh-vcluster fh-vcluster--sm">
             <h3 class="fh-h5">How a stylesheet is made</h3>
             <ol class="fh-steps">
               <li><b>Modules</b><p>One file per component under <code>src/</code>, native nesting, tokens only. Each opens with its name, Index ID and layer.</p></li>
@@ -41,9 +41,9 @@
 
     <!-- ═══════════════ MODULES ═══════════════ -->
     <section id="modules" class="fh-section fh-section--ruled site-anchor" data-tone="sky" aria-labelledby="modules-title" data-fh-label="Modules" data-fh-index="02">
-      <div class="fh-stack fh-stack--xl">
+      <div class="fh-vcluster fh-vcluster--xl">
         <header class="fh-section-head">
-          <div class="fh-stack fh-stack--sm">
+          <div class="fh-vcluster fh-vcluster--sm">
             <h2 class="fh-h1" id="modules-title">Modules</h2>
             <p class="fh-subtitle-1">Every source file, by folder. Open one to read it; the ID links to its demo.</p>
           </div>
@@ -62,11 +62,11 @@
     <!-- ═══════════════ CASCADE ═══════════════ -->
     <section id="cascade" class="fh-section fh-section--ruled site-anchor" data-tone="violet" aria-labelledby="cascade-title" data-fh-label="Cascade order" data-fh-index="03">
       <div class="fh-split">
-        <header class="fh-stack fh-stack--sm">
+        <header class="fh-vcluster fh-vcluster--sm">
           <h2 class="fh-h1" id="cascade-title">Cascade order</h2>
           <p class="fh-subtitle-1">The order the manifests import the modules. Within a layer it decides ties, so a new module goes where it belongs in this list, not at the end.</p>
         </header>
-        <div class="fh-stack fh-stack--sm">
+        <div class="fh-vcluster fh-vcluster--sm">
 <!-- gen:cascade -->
         </div>
       </div>
@@ -74,8 +74,8 @@
 
     <!-- ═══════════════ BUNDLES ═══════════════ -->
     <section id="bundles" class="fh-section fh-section--ruled site-anchor" data-tone="amber" aria-labelledby="bundles-title" data-fh-label="What ships" data-fh-index="04">
-      <div class="fh-stack fh-stack--xl">
-        <header class="fh-stack fh-stack--sm">
+      <div class="fh-vcluster fh-vcluster--xl">
+        <header class="fh-vcluster fh-vcluster--sm">
           <h2 class="fh-h1" id="bundles-title">What ships</h2>
           <p class="fh-subtitle-1">The files in <code>dist/</code>. Import one bundle; the modules are for reading and contributing, not for importing piecemeal.</p>
         </header>
@@ -86,7 +86,7 @@
     <!-- ═══════════════ CONTRIBUTE ═══════════════ -->
     <section id="contribute" class="fh-section fh-section--ruled site-anchor" data-tone="lime" aria-labelledby="contribute-title" data-fh-label="Add a module" data-fh-index="05">
       <div class="fh-split">
-        <header class="fh-stack fh-stack--sm">
+        <header class="fh-vcluster fh-vcluster--sm">
           <h2 class="fh-h1" id="contribute-title">Add a module</h2>
           <p class="fh-subtitle-1">Every component follows the same five steps, so the source, the docs and the Index stay in step.</p>
         </header>
@@ -107,16 +107,16 @@
           <span>Developer portal · Source</span>
           <span class="fh-detail__nav"><button class="fh-close" type="button" aria-label="Close" data-dev-close></button></span>
         </div>
-        <div class="fh-stack fh-stack--xs">
+        <div class="fh-vcluster fh-vcluster--xs">
           <h2 id="dev-viewer-title" data-dev-title>Module</h2>
           <p class="fh-muted"><code data-dev-path></code></p>
         </div>
-        <div class="fh-cluster" style="--fh-gap: var(--fh-space-3)" data-dev-chips></div>
+        <div class="fh-hcluster" style="--fh-gap: var(--fh-space-3)" data-dev-chips></div>
       </header>
       <div class="fh-detail__body">
         <figure class="fh-code">
           <figcaption><span data-dev-file>file.css</span>
-            <span class="fh-cluster" style="--fh-gap: var(--fh-space-2)">
+            <span class="fh-hcluster" style="--fh-gap: var(--fh-space-2)">
               <a class="fh-button fh-button--ghost" data-dev-raw href="#" target="_blank" rel="noopener"><i class="fh-icon fh-icon--code" aria-hidden="true"></i>Raw</a>
               <button class="fh-button fh-button--ghost" type="button" data-dev-copy><i class="fh-icon fh-icon--copy" aria-hidden="true"></i><span>Copy</span></button>
             </span>

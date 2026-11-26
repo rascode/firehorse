@@ -249,9 +249,10 @@ export const heldLinks = async (dir = join(root, "site/dist")) => {
 // --check
 const validate = async () => {
   const errors = [];
-  const { pages } = await import("./pages.mjs");
+  const { pages, indexSources } = await import("./pages.mjs");
   const list = pages();
-  const ids = new Set(list.flatMap((p) => [...p.main.matchAll(/data-fh-id="([A-Z]{3}(?:-\d+(?:\.\d+)?)?)"/g)].map((m) => m[1])));
+  // The Index reads the Index-only sources too (pages.mjs): a family whose markup is only there is still on a docs source.
+  const ids = new Set([...list, ...indexSources()].flatMap((p) => [...p.main.matchAll(/data-fh-id="([A-Z]{3}(?:-\d+(?:\.\d+)?)?)"/g)].map((m) => m[1])));
   const semantic = new Set(JSON.parse(readFileSync(join(root, "schema/semantic-types.json"), "utf8")).types.map((t) => t.key));
   const statics = new Set(readdirSync(join(root, "site")).filter((f) => f.endsWith(".html") && f !== "index.html").map((f) => "/" + f));
   const paths = new Set([...list.map((p) => p.path), ...statics, "/stable/"]);

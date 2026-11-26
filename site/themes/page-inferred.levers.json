@@ -1,0 +1,49 @@
+{
+  "uuid": "fcae3bb1-6035-4f24-a8fd-c446891407e4",
+  "key": "page-inferred",
+  "label": "Page inferred",
+  "description": "Demo inference theme (bottom-up): captured from item.templates.page.1 defaults below.",
+  "kind": "inference",
+  "status": "live",
+  "sort_order": 60,
+  "captured_from": "item.templates.page.1",
+  "captured_at": "2026-11-24 05:32:36.666449+00",
+  "contributor": null,
+  "agent_attribution": "",
+  "origin": "core",
+  "lever_values": [
+    {
+      "lever_key": "composites.form.border-style",
+      "value": "solid",
+      "context": "theme:page-inferred"
+    },
+    {
+      "lever_key": "segments.avatar.kind",
+      "value": "person",
+      "context": "theme:page-inferred"
+    },
+    {
+      "lever_key": "segments.avatar.line",
+      "value": "etched",
+      "context": "theme:page-inferred"
+    },
+    {
+      "lever_key": "segments.avatar.size",
+      "value": "md",
+      "context": "theme:page-inferred"
+    },
+    {
+      "lever_key": "settings.radius.md",
+      "value": "7px",
+      "context": "theme:page-inferred"
+    },
+    {
+      "lever_key": "settings.size.step",
+      "value": "md",
+      "context": "theme:page-inferred"
+    }
+  ],
+  "templates": [
+    "item.templates.page.1"
+  ]
+}

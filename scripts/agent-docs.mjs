@@ -4,6 +4,7 @@
 import { allMain, pages, indexSources } from "./pages.mjs";
 import { releasePages } from "./release.mjs";
 import { plan } from "./builds.mjs";
+import { statesShown } from "./states-section.mjs";
 import { readFileSync, writeFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -32,8 +33,18 @@ const familyBlock = (f) => {
   const code = f.variants?.length
     ? f.variants.map((v) => `<!-- ${v.id} · ${groupName.has(v.group) ? `${groupName.get(v.group)} › ` : ""}${v.name} -->\n${clean(v.markup)}`).join("\n\n")
     : clean(f.markup ?? blocks.find((b) => ids[b.title] === f.id)?.code ?? "");
-  return { title: f.name, id: f.id, note, code };
+  return { title: f.name, id: f.id, note: [note, statesLine(f.id)].filter(Boolean).join("\n\n"), code };
 };
+// States (ST2): what the unit page's States section shows, from Helm (site/unit-states.json): each state with what
+// switches it on, its anchor and sub-ID; missing ones named, so an agent builds every state, not the happy path.
+function statesLine(id) {
+  const shown = statesShown(id);
+  if (!shown.length) return "";
+  const on = (s) => (s.trigger.length ? ` (${s.trigger.map((t) => `\`${t}\``).join(" or ")})` : "");
+  const drawn = shown.filter((s) => s.coverage !== "missing");
+  const missing = shown.filter((s) => s.coverage === "missing");
+  return `States, on its page at \`#state-<key>\` with sub-ID \`${id}.<key>\`: ${drawn.map((s) => `\`${s.key}\`${on(s)}`).join(", ")}.${missing.length ? ` Missing (no CSS yet): ${missing.map((s) => `\`${s.key}\``).join(", ")}.` : ""}`;
+}
 const familyBlocks = fams.map(familyBlock);
 const extra = blocks.filter((b) => !ids[b.title]).map((b) => ({ ...b, code: clean(b.code) }));
 // Class index rows: a row every class of which is held (release.json, through the build plan) is not listed.
@@ -51,7 +62,7 @@ let md = `# Firehorse — component markup
 | Group | Classes |
 |---|---|
 | Frame | \`fh-page\` \`fh-frame\` \`fh-section\` (\`--ruled\` \`--hero\` \`--flush\` \`--tight\` \`--narrow\`) \`fh-main\` \`fh-bleed\` \`fh-container\` \`fh-rule\` \`fh-cq\` |
-| Layout | \`fh-stack\` (\`--2xs\`…\`--2xl\`) \`fh-cluster\` (\`--between\` \`--end\`) \`fh-grid\` (\`[data-cols]\` \`--ruled\` \`--etched\` \`--rounded\`) \`fh-split\` (\`--wide-start\` \`--wide-end\` \`--sidebar\`) \`fh-center\` \`fh-ratio\` \`fh-reel\` |
+| Layout | \`fh-vcluster\` (\`--2xs\`…\`--2xl\`) \`fh-hcluster\` (\`--between\` \`--end\`) \`fh-grid\` (\`[data-cols]\` \`--ruled\` \`--etched\` \`--rounded\`) \`fh-split\` (\`--wide-start\` \`--wide-end\` \`--sidebar\`) \`fh-center\` \`fh-ratio\` \`fh-reel\` |
 | Masthead | \`fh-masthead\` (\`__mark\` \`__caption\` \`__index\` \`__title\` \`__foot\` \`__meta\` \`__tools\` \`--bar\` \`--split\` \`--lockup\` \`__above\` \`__wordmark\` \`__bar\` \`__etch\` \`__headline\` \`__top\` \`__turn\` \`__below\`) |
 | Backdrop | \`fh-backdrop\` (\`--frost\`) \`fh-frost\` \`[data-fh-frost-select]\` |
 | Type | \`fh-display-2\` \`fh-h1\` \`fh-h2\` \`fh-h5\` \`fh-subtitle-1\` (under a title) \`fh-subtitle-2\` (under a heading) \`fh-body\` \`fh-body-sm\` \`fh-label\` \`fh-overline\` \`fh-code\` \`fh-index\` \`fh-price\` \`fh-signature\` \`fh-prose\` \`fh-muted\` \`fh-subtle\` \`fh-rotator\` (\`--walk\`) |
@@ -68,7 +79,7 @@ let md = `# Firehorse — component markup
 | Design patterns | \`fh-hero\` \`fh-hero__actions\` \`fh-hero-split\` \`fh-section-head\` \`fh-etched-split\` (\`__pane\`) \`fh-cta-band\` (\`__main\` \`__title\` \`__aside\` \`__people\` \`__fine\`) \`fh-window\` (\`__bar\` \`__body\`) \`fh-letter\` (\`__portrait\`) \`fh-panel\` \`fh-panel-inset\` \`[data-fh-panel-start]\` \`fh-footer--tall\` |
 | Media | \`fh-canvas\` (\`__body\` \`__top\` \`__main\` \`__foot\` \`__title\` \`__sub\` \`__eyebrow\` \`__mark\` \`__badge\` \`__index\` \`__cubes\` \`__media\` \`__ui\` (\`--crop\`) \`--og\` \`--yt-thumb\` \`--yt-banner\` \`--x-header\` \`--li-banner\` \`--post\` \`--square\` \`--story\` \`--cover\` \`--card\` \`--center\` \`--split\` \`--row\` \`--plain\` \`--plate\` \`--native\` \`__cubes--rows\`) \`[data-fh-guides]\` |
 | Slides | \`fh-slide\` (\`--title\` \`--section\` \`--middle\` \`__list\` \`__stats\` \`__quote\` \`__cite\` \`__code\`) on an \`fh-canvas\` |
-| Helpers | \`fh-sr-only\` \`fh-skip\` \`fh-reveal\` \`fh-reveal-children\` \`fh-hide-narrow\` \`fh-hide-wide\` \`fh-tone-text\` \`fh-text-start|center|end\` \`fh-nowrap\` \`fh-tabular\` \`fh-full\` \`fh-body-sm\` \`fh-fine\` \`fh-code\` \`fh-stack--md\` |
+| Helpers | \`fh-sr-only\` \`fh-skip\` \`fh-reveal\` \`fh-reveal-children\` \`fh-hide-narrow\` \`fh-hide-wide\` \`fh-tone-text\` \`fh-text-start|center|end\` \`fh-nowrap\` \`fh-tabular\` \`fh-full\` \`fh-body-sm\` \`fh-fine\` \`fh-code\` \`fh-vcluster--md\` |
 | Spacing (HIG) | gaps by relationship: \`--fh-gap-bound\` (4) \`--fh-gap-related\` (8) \`--fh-gap-grouped\` (12) \`--fh-gap-grouped-wide\` (16) \`--fh-gap-sectioned\` (24) \`--fh-gap-separated\` (48); padding: \`--fh-inset-tight\` \`--fh-inset-control\` \`--fh-inset-tile\` \`--fh-inset-card\` \`--fh-inset-page\`. Never a raw \`--fh-space-*\` in a component (/guidelines/). |
 
 Attributes: \`data-tone\` (tone), \`data-fh-scheme\` (light | dark | auto),

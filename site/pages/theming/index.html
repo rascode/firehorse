@@ -26,24 +26,24 @@
     <!-- ═══════════════ THEMING ═══════════════ -->
     <section id="theming" class="fh-section fh-section--ruled site-anchor" style="--site-h: 611px; --site-hn: 1194px" data-tone="fuchsia" aria-labelledby="theming-title" data-fh-label="Theming" data-fh-index="13">
       <div class="fh-split">
-        <div class="fh-stack fh-stack--lg">
+        <div class="fh-vcluster fh-vcluster--lg">
           <div class="fh-grid" data-cols="2" style="--fh-grid-min: 12rem; --fh-gap: var(--fh-space-6)">
             <div data-fh-scheme="dark" class="site-demo" style="background: var(--fh-color-canvas); color: var(--fh-color-text)">
-              <div class="site-demo__stage fh-stack">
+              <div class="site-demo__stage fh-vcluster">
                 <p class="fh-label">data-fh-scheme="dark"</p>
                 <p class="fh-h5">Schema design</p>
                 <a class="fh-button" href="#theming">View</a>
               </div>
             </div>
             <div data-fh-scheme="light" class="site-demo" style="background: var(--fh-color-canvas); color: var(--fh-color-text)">
-              <div class="site-demo__stage fh-stack">
+              <div class="site-demo__stage fh-vcluster">
                 <p class="fh-label">data-fh-scheme="light"</p>
                 <p class="fh-h5">Schema design</p>
                 <a class="fh-button" href="#theming">View</a>
               </div>
             </div>
           </div>
-          <div class="fh-stack fh-stack--sm">
+          <div class="fh-vcluster fh-vcluster--sm">
             <p class="fh-label">Built on Firehorse</p>
             <div class="fh-table-wrap">
               <table class="fh-table">
@@ -72,7 +72,7 @@
       <div class="site-demo site-anchor site-harmony" id="c-harmony" style="--fh-root: #e8590c">
         <div class="site-demo__head"><h3>Harmony &amp; overlays</h3><p>One root colour in, a balanced family out. Set <code>--fh-root</code> on any element and Firehorse derives tints, shades and harmonies in OKLCH, so the steps look even on every hue. Overlays paint a layer built from the same family. Pick a root:</p></div>
         <div class="site-demo__stage" data-demo>
-          <div class="fh-stack fh-stack--lg">
+          <div class="fh-vcluster fh-vcluster--lg">
             <label class="fh-field site-harmony__pick"><span>Root colour</span><input type="color" value="#e8590c" data-harmony-root aria-label="Root colour"></label>
             <p class="fh-label">Tints and shades</p>
             <div class="site-harmony__row"><div class="site-harmony__sw"><span style="background:var(--fh-root-shade-3)"></span><code>--fh-root-shade-3</code><small>Shade 3</small></div><div class="site-harmony__sw"><span style="background:var(--fh-root-shade-2)"></span><code>--fh-root-shade-2</code><small>Shade 2</small></div><div class="site-harmony__sw"><span style="background:var(--fh-root-shade-1)"></span><code>--fh-root-shade-1</code><small>Shade 1</small></div><div class="site-harmony__sw"><span style="background:var(--fh-root)"></span><code>--fh-root</code><small>Root</small></div><div class="site-harmony__sw"><span style="background:var(--fh-root-tint-1)"></span><code>--fh-root-tint-1</code><small>Tint 1</small></div><div class="site-harmony__sw"><span style="background:var(--fh-root-tint-2)"></span><code>--fh-root-tint-2</code><small>Tint 2</small></div><div class="site-harmony__sw"><span style="background:var(--fh-root-tint-3)"></span><code>--fh-root-tint-3</code><small>Tint 3</small></div></div>
@@ -119,11 +119,11 @@
         <div class="site-theme-panel" data-theme-panel>
           <!-- filled by site-features.js from themes.json -->
         </div>
-        <div class="fh-stack fh-stack--lg">
+        <div class="fh-vcluster fh-vcluster--lg">
           <div class="site-demo" data-fh-id="THS" data-fh-name="Theme select" data-fh-groups="Select|Colour menu">
             <div class="site-demo__head"><h3>Theme select</h3><p>A native select, or a small colour menu: a dot and a mono caps label per colour, the picked dot ringed, a check in the accent. firehorse.js sets data-fh-theme (on &lt;html&gt;, or on data-fh-theme-target) and remembers it.</p></div>
             <div class="site-demo__stage" data-demo>
-<div class="fh-stack fh-stack--lg">
+<div class="fh-vcluster fh-vcluster--lg">
               <div class="fh-field" data-fh-id="THS-1.1" data-fh-name="Select"><label for="theme-select-demo">Theme</label><select class="fh-select" id="theme-select-demo" data-fh-theme-select data-fh="THS"><option value="">Firehorse</option><option value="mustang">Mustang</option><option value="friesian">Friesian</option><option value="akhal-teke">Akhal-Teke</option></select></div>
               <div class="fh-theme-menu" id="ths-colours-demo" role="radiogroup" aria-label="Theme (preview)" data-fh-id="THS-2.1" data-fh-name="Colour menu"><header class="fh-theme-menu__head"><span class="fh-theme-menu__title">Theme</span><span class="fh-theme-menu__count">4</span></header><ul class="fh-theme-menu__list"><li><label class="fh-theme-menu__item" style="--fh-theme-dot: light-dark(#b33000, #da3a00)"><input type="radio" name="ths-colours-demo" value="" data-fh-theme-select data-fh-theme-target="#ths-colours-demo" data-fh-theme-persist="false" checked><i class="fh-theme-menu__dot" aria-hidden="true"></i>Firehorse</label></li><li><label class="fh-theme-menu__item" style="--fh-theme-dot: light-dark(#2b579a, #6f9fe8)"><input type="radio" name="ths-colours-demo" value="mustang" data-fh-theme-select data-fh-theme-target="#ths-colours-demo" data-fh-theme-persist="false"><i class="fh-theme-menu__dot" aria-hidden="true"></i>Mustang</label></li><li><label class="fh-theme-menu__item" style="--fh-theme-dot: light-dark(#161616, #ece8df)"><input type="radio" name="ths-colours-demo" value="friesian" data-fh-theme-select data-fh-theme-target="#ths-colours-demo" data-fh-theme-persist="false"><i class="fh-theme-menu__dot" aria-hidden="true"></i>Friesian</label></li><li><label class="fh-theme-menu__item" style="--fh-theme-dot: light-dark(#7a5200, #d6a640)"><input type="radio" name="ths-colours-demo" value="akhal-teke" data-fh-theme-select data-fh-theme-target="#ths-colours-demo" data-fh-theme-persist="false"><i class="fh-theme-menu__dot" aria-hidden="true"></i>Akhal-Teke</label></li></ul></div>
 </div>

@@ -142,7 +142,8 @@ function rootOpen(tag, r, variant, opts, extra = {}) {
   const cls = ["fh-value", `fh-value--${name}`];
   if (extra.cls) cls.push(...[].concat(extra.cls));
   const numeric = ["number", "money", "series"].includes(r.shape) || (r.shape === "ratio" && variant === "text") || ["time", "duration", "count", "phone"].includes(variant);
-  if (numeric) cls.push("fh-value--tabular");
+  // r.figures is "tabular" for a type faceted tabular (rig.expression.tabular_values), whatever its shape.
+  if (numeric || r.figures === "tabular") cls.push("fh-value--tabular");
   if ((r.shape === "money" && !String(variant).startsWith("figure")) || (r.shape === "code" && ["mono", "input-mono", "textarea-mono", "branch", "path", "path-copy"].includes(variant)) || (r.shape === "file" && variant === "type-chip")) if (!cls.includes("fh-value--mono")) cls.push("fh-value--mono");
   if (opts.align ?? r.align === "end") cls.push("fh-value--end");
   if (opts.size === "lg") cls.push("fh-value--lg");
@@ -175,6 +176,8 @@ export function renderValue(field = {}, value, context = "cell", opts = {}) {
   if ((isEmpty(value) || (r.shape === "place" && !placeLines(value).length)) && !(r.shape === "flag") && !edit) {
     return `${rootOpen("span", r, variant, opts, { id, empty: true })}<span aria-hidden="true">${esc(rules.empty.text)}</span><span class="fh-sr-only">Empty</span></span>`;
   }
+  // A type faceted masked draws masked with reveal in every read context, whatever its shape (rig.interaction.masked_reveal).
+  if (r.masked && !edit) return code.masked({ field, value, r, variant: "masked", id: rules.variants.code.variants.masked.id, opts, label, edit, context });
   const draw = DRAW[r.shape]?.[variant] ?? DRAW.text.line;
   return draw({ field, value, r, variant, id, opts, label, edit, context });
 }
@@ -267,7 +270,7 @@ const refLink = (e, key, o) => {
 const each = (draw) => (o) => {
   const items = list(o.value).map(entityOf).filter(Boolean);
   if (items.length <= 1) return draw({ ...o, value: items[0] });
-  return `<span class="fh-stack" style="--fh-stack-gap: var(--fh-gap-related)">${items.map((e) => draw({ ...o, value: e })).join("")}</span>`;
+  return `<span class="fh-vcluster" style="--fh-vcluster-gap: var(--fh-gap-related)">${items.map((e) => draw({ ...o, value: e })).join("")}</span>`;
 };
 const entity = {
   cube: each((o) => { const e = entityOf(o.value); return `${rootOpen("span", o.r, "cube", o.opts, { id: o.id })}${cubeOf(e.label, { tone: e.tone })}</span>`; }),
@@ -488,7 +491,14 @@ const shortCode = (s) => (s.length > 14 ? `${s.slice(0, 6)}…${s.slice(-4)}` : 
 const code = {
   mono: (o) => `${rootOpen("span", o.r, "mono", o.opts, { id: o.id })}${esc(plainText(o.value))}</span>`.replace("fh-value--mono fh-value--mono", "fh-value--mono"),
   copyable: (o) => { const s = plainText(o.value); return `${rootOpen("span", o.r, "copyable", o.opts, { id: o.id })}<code class="fh-badge fh-badge--key" title="${esc(s)}">${esc(shortCode(s))}</code>${copyButton(o)}</span>`; },
-  masked: (o) => { const last = String(o.value?.last4 ?? plainText(o.value).slice(-4)); return `${rootOpen("span", o.r, "masked", o.opts, { id: o.id })}<code class="fh-badge fh-badge--key" aria-label="${esc(`${o.label} ending ${last}`.trim())}"><span aria-hidden="true">••••••••</span>${esc(last)}</code></span>`; },
+  masked: (o) => {
+    const last = String(o.value?.last4 ?? plainText(o.value).slice(-4));
+    // The whole value rides in the markup only for opts.reveal "inline" (a reference, not a secret). Otherwise
+    // the reveal control dispatches fh:reveal for the host's audited reveal path; opts.reveal false drops it.
+    const inline = o.opts.reveal === "inline" && o.value?.last4 == null;
+    const reveal = o.r.reveal && o.opts.reveal !== false ? revealButton(o) : "";
+    return `${rootOpen("span", o.r, "masked", o.opts, { id: o.id })}<code class="fh-badge fh-badge--key" aria-label="${esc(`${o.label} ending ${last}`.trim())}"><span data-fh-mask><span aria-hidden="true">••••••••</span>${esc(last)}</span>${inline ? `<span data-fh-secret hidden>${esc(plainText(o.value))}</span>` : ""}</code>${reveal}</span>`;
+  },
   "code-block": (o) => `${rootOpen("div", o.r, "code-block", o.opts, { id: o.id })}<figure class="fh-code"><pre><code>${esc(typeof o.value === "string" ? o.value : JSON.stringify(o.value, null, 2))}</code></pre></figure></div>`,
   "input-mono": (o) => field(o, `<input class="fh-input" type="text"${isEmpty(o.value) ? "" : ` value="${esc(plainText(o.value))}"`}${inputAttrs(o, o.label)}>`, ["fh-value--mono"]),
   "textarea-mono": (o) => field(o, `<textarea class="fh-textarea" rows="4"${inputAttrs(o, o.label)}>${esc(isEmpty(o.value) ? "" : typeof o.value === "string" ? o.value : JSON.stringify(o.value, null, 2))}</textarea>`, ["fh-value--mono"]),
@@ -504,6 +514,10 @@ function pathName(s) {
   const short = parts.length > 2 ? `…/${parts.slice(-2).join("/")}` : s;
   return `<span class="fh-value__name" title="${esc(s)}">${esc(short)}</span>`;
 }
+// Reveal (rig.interaction.masked_reveal): toggles the hidden [data-fh-secret] against the mask; with no secret in
+// the markup it asks the host (fh:reveal, detail.field), which adds the [data-fh-secret] span and clicks again.
+const REVEAL = "const v = this.closest('.fh-value'), s = v.querySelector('[data-fh-secret]'); if (!s) { this.dispatchEvent(new CustomEvent('fh:reveal', { bubbles: true, detail: { field: this.dataset.fhReveal } })); return; } const on = s.hidden; s.hidden = !on; v.querySelector('[data-fh-mask]').hidden = on; this.setAttribute('aria-pressed', String(on)); this.querySelector('.fh-icon').className = 'fh-icon fh-icon--' + (on ? 'eye-off' : 'eye')";
+function revealButton(o) { return `<button class="fh-value__action" type="button" data-fh-reveal="${esc(o.field.key ?? "")}" aria-pressed="false" aria-label="${esc(`Reveal ${o.label}`.trim())}" title="Reveal" onclick="${REVEAL}">${icon("eye")}</button>`; }
 function copyButton(o) { return `<button class="fh-value__action" type="button" aria-label="${esc(`Copy ${o.label}`.trim())}" title="Copy" onclick="navigator.clipboard?.writeText(this.previousElementSibling.title)">${icon("copy")}</button>`; }
 
 /* —— Place (VAL-12): { lines, hours, mapUrl, match } —————————————————————————— */
@@ -527,7 +541,7 @@ function hoursOf(h, o) {
   const v = typeof h === "object" ? h : { state: "open", label: String(h) };
   const state = rules.place?.hours?.[v.state] ? v.state : "open";
   const words = v.label ?? (state === "closed" ? `Closed${v.opens ? ` · Opens ${clock(v.opens, o)}` : ""}` : state === "closing" ? `Closes at ${clock(v.until, o)}` : v.until ? `Open until ${clock(v.until, o)}` : "Open");
-  return `<span class="fh-value__hours" data-state="${state}" data-tone="${stateTone("hours", state)}"><span class="fh-badge fh-badge--dot"></span><span class="fh-value__sub">${esc(words)}</span></span>`;
+  return `<span class="fh-value__hours" data-tone="${stateTone("hours", state)}"><span class="fh-badge fh-badge--dot"></span><span class="fh-value__sub">${esc(words)}</span></span>`;
 }
 const MATCH = { matched: "Matched", unmatched: "Unmatched", review: "Review" };
 const matchChip = (m) => (m && rules.place?.match?.[m] ? chip(MATCH[m] ?? m, stateTone("match", m)).replace("<span class=\"fh-chip", `<span data-match="${esc(m)}" class="fh-chip`) : "");

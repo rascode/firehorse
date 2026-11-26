@@ -1,11 +1,14 @@
-// Starts firehorse-mcp over stdio and calls every phase-1 tool.
+// Starts firehorse-mcp over stdio and calls every phase-1 tool. Run: node test/mcp.test.mjs [package root]
+// With a root (builds.test.mjs passes the staged public package) the server runs from there, as in an npm
+// install, where match_component has only the public site/match-data.json.
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js";
-import { dirname, join } from "node:path";
-import { readFileSync } from "node:fs";
+import { dirname, join, resolve } from "node:path";
+import { existsSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
-const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+const root = process.argv[2] ? resolve(process.argv[2]) : join(dirname(fileURLToPath(import.meta.url)), "..");
+const publicOnly = !existsSync(join(root, "site/gates.json"));
 const errors = [];
 const expect = (ok, msg) => { if (!ok) errors.push(msg); };
 const parse = (result) => {
@@ -27,7 +30,7 @@ const tools = await client.listTools();
 const names = new Set(tools.tools.map((t) => t.name));
 for (const n of [
   "list_families", "get_component", "search_components", "get_tokens",
-  "get_theme", "list_themes", "get_rules", "compose_page",
+  "get_theme", "list_themes", "get_rules", "compose_page", "match_component",
 ]) expect(names.has(n), `missing tool ${n}`);
 
 const families = parse(await client.callTool({ name: "list_families", arguments: {} }));
@@ -61,6 +64,16 @@ expect(typeof rules === "string" && /agent contract/i.test(rules), "get_rules re
 const page = parse(await client.callTool({ name: "compose_page", arguments: { ids: ["CHP-1.1", "BTN-1.1"] } }));
 expect(typeof page === "string" && page.includes("firehorse.css") && page.includes('name="design-system"') && page.includes("fh-chip") && page.includes("fh-button"), "compose_page stacks snippets");
 
+const match = parse(await client.callTool({ name: "match_component", arguments: { semantic_type: "entity_reference", many: true } }));
+expect(JSON.stringify(match.matches?.slice(0, 3).map((m) => m.id)) === '["DTB","TBL","LST"]', `match_component entity_reference many lists DTB, TBL, LST first (got ${match.matches?.map((m) => m.id)})`);
+expect(match.matches?.every((m) => m.confidence >= 0 && m.confidence <= 1 && m.band && m.explain), "match_component explains each score");
+// ST3: in the repo the best match carries its whole unit page as data.
+if (existsSync(join(root, "site/unit-pages.json"))) {
+  const field = parse(await client.callTool({ name: "match_component", arguments: { semantic_type: "short_text", limit: 3 } }));
+  const p = field.matches?.[0]?.page;
+  expect(p && p.id === field.matches[0].id && ["facets", "states", "rules", "levers", "tokens", "parts", "capabilities"].every((k) => k in p) && p.rules.every((r) => r.standard && r.href), `match_component short_text returns the best match's page data (got ${p ? Object.keys(p).length + " keys" : "none"})`);
+}
+
 await client.close();
 await transport.close();
 
@@ -68,4 +81,4 @@ if (errors.length) {
   console.error("✗ mcp:\n  " + errors.join("\n  "));
   process.exit(1);
 }
-console.log(`✓ mcp: ${names.size} tools, BTN-01 → BTN-1.1, public Index only, all calls returned data`);
+console.log(`✓ mcp: ${names.size} tools, BTN-01 → BTN-1.1, public Index only, match_component ranks DTB first${publicOnly ? " from the public match data alone" : ""}, all calls returned data`);

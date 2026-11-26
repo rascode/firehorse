@@ -26,7 +26,7 @@
     <!-- ═══════════════ FOUNDATIONS ═══════════════ -->
     <section id="foundations" class="fh-section fh-section--ruled site-anchor" style="--site-h: 2824px; --site-hn: 5184px" data-tone="teal" aria-labelledby="foundations-title" data-fh-label="Foundations" data-fh-index="01">
 
-      <div class="fh-stack fh-stack--xl">
+      <div class="fh-vcluster fh-vcluster--xl">
         <div class="site-demo" data-fh-id="NEU">
           <div class="site-demo__head"><h3>Neutral ramp</h3><p>The one gray ramp every surface, line and text colour is mixed from, darkest first. Click a value to copy it.</p></div>
           <div class="site-demo__stage">
@@ -169,7 +169,7 @@
           <div class="site-demo" data-fh-id="ELV">
             <div class="site-demo__head"><h3>Elevation</h3><p>Drop shadows are a theme setting, <code>data-fh-shadow</code> (or <code>"shadow"</code> in a theme's config): <code>none</code>, <code>hint</code> (the default: no shadow on panels, bars, cards and rows, a barely visible one under menus and overlays), <code>soft</code> or <code>full</code>. A style that asks for a shadow keeps it, like the convex button (<code>data-fh-button="convex"</code>): bends out at rest, the shadow inverts on hover, it sinks on press.</p></div>
             <div class="site-demo__stage">
-              <div class="fh-cluster" style="--fh-gap: var(--fh-space-8)">
+              <div class="fh-hcluster" style="--fh-gap: var(--fh-space-8)">
                 <a class="fh-button" href="#foundations" data-fh="BTN">Rest</a>
                 <span class="fh-button" style="box-shadow: var(--fh-shadow-convex-hover)" data-fh="BTN">Hover</span>
                 <span class="fh-button" style="translate: 0 2px; box-shadow: var(--fh-shadow-convex-active)" data-fh="BTN">Press</span>
@@ -227,7 +227,7 @@
         <div class="site-demo" data-fh-id="HLP" data-fh-groups="Helpers">
           <div class="site-demo__head"><h3>Text align helpers</h3><p><code>fh-text-start</code>, <code>fh-text-center</code>, <code>fh-text-end</code>. Also z and measure tokens: <code>--fh-z-raised</code>, <code>--fh-z-drawer</code>, <code>--fh-measure-narrow</code>.</p></div>
           <div class="site-demo__stage" data-demo>
-<div class="fh-stack fh-stack--lg" style="max-inline-size: var(--fh-measure-narrow)">
+<div class="fh-vcluster fh-vcluster--lg" style="max-inline-size: var(--fh-measure-narrow)">
   <p class="fh-text-start" data-fh-id="HLP-1.1" data-fh-name="Start" style="margin:0">Start · flush to the start edge.</p>
   <p class="fh-text-center" data-fh-id="HLP-1.2" data-fh-name="Center" style="margin:0">Center · middle of the measure.</p>
   <p class="fh-text-end" data-fh-id="HLP-1.3" data-fh-name="End" style="margin:0">End · flush to the end edge.</p>
@@ -238,42 +238,42 @@
         <div class="site-demo fh-target-floor" data-fh-id="TGT" data-fh-name="Target floor">
           <div class="site-demo__head"><h3>Target floor</h3><p>The smallest hit area on a fine pointer is <code>--fh-target-floor</code> (1rem), in both directions. A control drawn smaller keeps its size and grows the hit area around it. Coarse pointers keep <code>--fh-tap-target</code>. Each family is at its smallest size.</p></div>
           <div class="site-demo__stage">
-            <div class="fh-stack fh-stack--lg">
+            <div class="fh-vcluster fh-vcluster--lg">
               <label class="fh-check" data-fh="CHO"><input type="checkbox" data-fh-hit-toggle> Outline hit areas</label>
-              <div class="fh-cluster">
-                <div class="fh-stack fh-stack--2xs">
+              <div class="fh-hcluster">
+                <div class="fh-vcluster fh-vcluster--2xs">
                   <span class="fh-label">Button</span>
                   <button class="fh-button" type="button" data-fh-hit data-fh="BTN">Go</button>
                 </div>
-                <div class="fh-stack fh-stack--2xs">
+                <div class="fh-vcluster fh-vcluster--2xs">
                   <span class="fh-label">Icon</span>
                   <button class="fh-button fh-button--icon" type="button" aria-label="Add" data-fh-hit data-fh="BTN"><i class="fh-icon fh-icon--plus" aria-hidden="true"></i></button>
                 </div>
-                <div class="fh-stack fh-stack--2xs">
+                <div class="fh-vcluster fh-vcluster--2xs">
                   <span class="fh-label">Disc</span>
                   <button class="fh-button fh-button--icon fh-button--pill" type="button" aria-label="Typeface" data-fh-hit data-fh="BTN-4">T</button>
                 </div>
-                <div class="fh-stack fh-stack--2xs">
+                <div class="fh-vcluster fh-vcluster--2xs">
                   <span class="fh-label">Link</span>
                   <a class="fh-button" href="#foundations" data-fh-hit data-fh="BTN">Link</a>
                 </div>
-                <div class="fh-stack fh-stack--2xs">
+                <div class="fh-vcluster fh-vcluster--2xs">
                   <span class="fh-label">Chip</span>
                   <span class="fh-chip fh-chip--sm" data-tone="teal" data-fh="CHP">Tag <button class="fh-chip__remove" type="button" aria-label="Remove tag" data-fh-hit></button></span>
                 </div>
-                <div class="fh-stack fh-stack--2xs">
+                <div class="fh-vcluster fh-vcluster--2xs">
                   <span class="fh-label">Checkbox</span>
                   <label class="fh-check" data-fh="CHO"><input type="checkbox" data-fh-hit> On</label>
                 </div>
-                <div class="fh-stack fh-stack--2xs">
+                <div class="fh-vcluster fh-vcluster--2xs">
                   <span class="fh-label">Radio</span>
                   <label class="fh-check" data-fh="CHO"><input type="radio" name="tgt-radio" data-fh-hit> One</label>
                 </div>
-                <div class="fh-stack fh-stack--2xs">
+                <div class="fh-vcluster fh-vcluster--2xs">
                   <span class="fh-label">Switch</span>
                   <input class="fh-switch" type="checkbox" role="switch" aria-label="Switch" data-fh-hit data-fh="SEG">
                 </div>
-                <div class="fh-stack fh-stack--2xs">
+                <div class="fh-vcluster fh-vcluster--2xs">
                   <span class="fh-label">Segmented</span>
                   <fieldset class="fh-segment fh-segment--mode" data-fh-size="sm" data-fh="SEG">
                     <legend class="fh-sr-only">Segment</legend>
@@ -281,42 +281,42 @@
                     <label data-fh-hit><input type="radio" name="tgt-seg"> B</label>
                   </fieldset>
                 </div>
-                <div class="fh-stack fh-stack--2xs">
+                <div class="fh-vcluster fh-vcluster--2xs">
                   <span class="fh-label">Segment</span>
                   <nav class="fh-segment" aria-label="Segment" data-fh="SEG-1.1">
                     <a href="#foundations" aria-current="true" data-fh-hit>All</a>
                   </nav>
                 </div>
               </div>
-              <div class="fh-stack fh-stack--sm">
-                <div class="fh-stack fh-stack--2xs">
+              <div class="fh-vcluster fh-vcluster--sm">
+                <div class="fh-vcluster fh-vcluster--2xs">
                   <span class="fh-label">Tabs</span>
                   <div class="fh-tabs fh-tabs--sub" role="tablist" aria-label="Sections" data-fh="TAB">
                     <button type="button" role="tab" aria-selected="true" data-fh-hit>One</button>
                     <button type="button" role="tab" data-fh-hit>Two</button>
                   </div>
                 </div>
-                <div class="fh-stack fh-stack--2xs">
+                <div class="fh-vcluster fh-vcluster--2xs">
                   <span class="fh-label">Menu</span>
                   <div class="fh-menu" role="menu" aria-label="Sample" data-fh="DRP-1.1">
                     <button type="button" role="menuitem" data-fh-hit>Item</button>
                   </div>
                 </div>
-                <div class="fh-stack fh-stack--2xs">
+                <div class="fh-vcluster fh-vcluster--2xs">
                   <span class="fh-label">Picker</span>
                   <button class="fh-entity" type="button" data-fh-hit data-fh="ENT">Rascode</button>
                 </div>
-                <div class="fh-stack fh-stack--2xs">
+                <div class="fh-vcluster fh-vcluster--2xs">
                   <span class="fh-label">Sidenav</span>
                   <nav class="fh-sidenav" aria-label="Sample" data-fh="SEG">
                     <section><a href="#foundations" data-fh-hit>Overview</a></section>
                   </nav>
                 </div>
-                <div class="fh-stack fh-stack--2xs">
+                <div class="fh-vcluster fh-vcluster--2xs">
                   <span class="fh-label">Sidebar</span>
                   <button class="fh-sidebar__item" type="button" data-fh-hit>Overview</button>
                 </div>
-                <div class="fh-stack fh-stack--2xs">
+                <div class="fh-vcluster fh-vcluster--2xs">
                   <span class="fh-label">Crumb</span>
                   <header class="fh-masthead" data-fh="MST-1.2">
                     <nav class="fh-crumbs" aria-label="Breadcrumb" data-fh-slot="body">
@@ -328,7 +328,7 @@
                     </nav>
                   </header>
                 </div>
-                <div class="fh-stack fh-stack--2xs">
+                <div class="fh-vcluster fh-vcluster--2xs">
                   <span class="fh-label">Account</span>
                   <div class="fh-account-menu fh-account-menu--static" role="menu" aria-label="Account sample" data-fh="PRF-2.5">
                     <div class="fh-account-menu__stage">
@@ -348,9 +348,9 @@
           </div>
         </div>
         <div class="site-demo">
-          <div class="site-demo__head"><h3>Size and alias helpers</h3><p>New: <code>fh-stack--md</code> (the default gap, named), <code>fh-body-sm</code>, <code>fh-fine</code>, <code>fh-code</code>. Aliases, kept so pages that use them render the same; use the class on the right: <code>fh-checkbox</code> is <code>fh-check</code>, <code>fh-table--hover</code> is plain <code>fh-table</code> (row hover is the default).</p></div>
+          <div class="site-demo__head"><h3>Size and alias helpers</h3><p>New: <code>fh-vcluster--md</code> (the default gap, named), <code>fh-body-sm</code>, <code>fh-fine</code>, <code>fh-code</code>. Aliases, kept so pages that use them render the same; use the class on the right: <code>fh-checkbox</code> is <code>fh-check</code>, <code>fh-table--hover</code> is plain <code>fh-table</code> (row hover is the default).</p></div>
           <div class="site-demo__stage" data-demo>
-<div class="fh-stack fh-stack--md" style="max-inline-size: var(--fh-measure-narrow)">
+<div class="fh-vcluster fh-vcluster--md" style="max-inline-size: var(--fh-measure-narrow)">
   <p class="fh-body-sm" style="margin:0">Small text, <code class="fh-code">fh-code</code> inline.</p>
   <p class="fh-fine fh-muted" style="margin:0">Micro text for a footnote or a source line.</p>
 </div>
@@ -374,7 +374,7 @@
         <div class="site-demo__stage" data-demo>
 <dl class="fh-dl site-variants site-motion">
   <div><dt>Flip<code>.fh-roll</code></dt><dd>
-    <div class="fh-cluster" style="--fh-gap: var(--fh-space-6)">
+    <div class="fh-hcluster" style="--fh-gap: var(--fh-space-6)">
       <a class="fh-button fh-button--plain" href="#motion" data-fh="BTN"><span class="fh-roll">Book a call</span></a>
       <a class="fh-nav__link" href="#motion"><span class="fh-roll">Menu link</span></a>
       <a class="fh-chip fh-chip--indexed" data-tone="teal" href="#motion" data-fh="CHP"><b class="fh-chip__index">01</b><span class="fh-roll">Chip</span></a>
@@ -383,7 +383,7 @@
   <div><dt>Rollover<code>Firehorse.rollover()</code></dt><dd>
     <div class="site-motion__row">
       <p class="site-motion__roll" data-tone="sky"><span class="fh-rollover" id="motion-roll" data-fh="MTL"><span class="fh-rollover__item"><b>04</b>Data</span></span></p>
-      <div class="fh-cluster" style="--fh-gap: var(--fh-space-4)">
+      <div class="fh-hcluster" style="--fh-gap: var(--fh-space-4)">
         <button class="fh-button fh-button--etched" type="button" data-roll="-1" data-fh="BTN-2.1">Back</button>
         <button class="fh-button fh-button--etched" type="button" data-roll="1" data-fh="BTN-2.1">Forward</button>
       </div>
@@ -446,7 +446,7 @@
           <h3 class="fh-h5">Pick any background</h3>
           <p>Body text, <span class="fh-muted">muted text</span>, <a class="fh-link" href="#adaptive">links</a> and every tone recompute on the fly.</p>
           <div class="fh-chips fh-chips--wrap"><span class="fh-chip fh-chip--tone" data-tone="sky">sky</span><span class="fh-chip fh-chip--tone" data-tone="teal">teal</span><span class="fh-chip fh-chip--tone" data-tone="lime">lime</span><span class="fh-chip fh-chip--tone" data-tone="amber">amber</span><span class="fh-chip fh-chip--tone" data-tone="rose">rose</span><span class="fh-chip fh-chip--tone" data-tone="violet">violet</span><span class="fh-chip fh-chip--solid" data-tone="accent">ember</span></div>
-          <div class="fh-cluster" style="--fh-gap: var(--fh-space-5)"><label class="site-adaptive__pick">Background <input type="color" value="#1e293b" data-adaptive-pick></label><span class="fh-badge fh-badge--label" data-adaptive-ratio>—</span></div>
+          <div class="fh-hcluster" style="--fh-gap: var(--fh-space-5)"><label class="site-adaptive__pick">Background <input type="color" value="#1e293b" data-adaptive-pick></label><span class="fh-badge fh-badge--label" data-adaptive-ratio>—</span></div>
         </div>
         <figure class="site-window site-terminal">
           <div class="site-window__bar"><span>tokens/adaptive.css</span></div>
@@ -477,10 +477,10 @@
         <code class="site-config-code">import "@rascode/firehorse/icons.css"</code>
       </header>
       <div class="fh-grid site-icon-uses" style="--fh-grid-min: 14rem; --fh-grid-max-cols: 4">
-        <div class="site-demo"><div class="site-demo__stage fh-stack fh-stack--sm"><p class="fh-label">In chips</p><div class="fh-chips fh-chips--wrap"><span class="fh-chip fh-chip--tone" data-tone="sky"><i class="fh-icon fh-icon--bot" aria-hidden="true"></i>Agents</span><span class="fh-chip fh-chip--solid" data-tone="lime"><i class="fh-icon fh-icon--circle-check" aria-hidden="true"></i>Live</span><span class="fh-chip fh-chip--underline" data-tone="amber"><i class="fh-icon fh-icon--calendar" aria-hidden="true"></i>Today</span></div></div></div>
-        <div class="site-demo"><div class="site-demo__stage fh-stack fh-stack--sm"><p class="fh-label">In headings</p><h3 class="fh-h5 site-icon-heading" data-tone="violet"><span class="fh-icon-tile"><i class="fh-icon fh-icon--workflow" aria-hidden="true"></i></span>Automation</h3><h4 class="site-icon-heading" data-tone="rose"><i class="fh-icon fh-icon--flame fh-icon--tone" aria-hidden="true"></i>Firehorse</h4></div></div>
-        <div class="site-demo"><div class="site-demo__stage fh-stack fh-stack--sm"><p class="fh-label">In buttons</p><div class="fh-cluster" style="--fh-gap: var(--fh-space-4)"><span class="fh-button fh-button--plain"><i class="fh-icon fh-icon--download" aria-hidden="true"></i>Export</span><span class="fh-button fh-button--etched"><i class="fh-icon fh-icon--share-2" aria-hidden="true"></i>Share</span></div></div></div>
-        <div class="site-demo"><div class="site-demo__stage fh-stack fh-stack--sm"><p class="fh-label">In tiles</p><div class="fh-cluster" style="--fh-gap: var(--fh-space-4)"><span class="fh-icon-tile" data-tone="sky"><i class="fh-icon fh-icon--database" aria-hidden="true"></i></span><span class="fh-icon-tile" data-tone="amber"><i class="fh-icon fh-icon--shopping-cart" aria-hidden="true"></i></span><span class="fh-icon-tile fh-icon-tile--solid" data-tone="fuchsia"><i class="fh-icon fh-icon--sparkles" aria-hidden="true"></i></span><span class="fh-icon-tile fh-icon-tile--solid" data-tone="teal"><i class="fh-icon fh-icon--accessibility" aria-hidden="true"></i></span></div></div></div>
+        <div class="site-demo"><div class="site-demo__stage fh-vcluster fh-vcluster--sm"><p class="fh-label">In chips</p><div class="fh-chips fh-chips--wrap"><span class="fh-chip fh-chip--tone" data-tone="sky"><i class="fh-icon fh-icon--bot" aria-hidden="true"></i>Agents</span><span class="fh-chip fh-chip--solid" data-tone="lime"><i class="fh-icon fh-icon--circle-check" aria-hidden="true"></i>Live</span><span class="fh-chip fh-chip--underline" data-tone="amber"><i class="fh-icon fh-icon--calendar" aria-hidden="true"></i>Today</span></div></div></div>
+        <div class="site-demo"><div class="site-demo__stage fh-vcluster fh-vcluster--sm"><p class="fh-label">In headings</p><h3 class="fh-h5 site-icon-heading" data-tone="violet"><span class="fh-icon-tile"><i class="fh-icon fh-icon--workflow" aria-hidden="true"></i></span>Automation</h3><h4 class="site-icon-heading" data-tone="rose"><i class="fh-icon fh-icon--flame fh-icon--tone" aria-hidden="true"></i>Firehorse</h4></div></div>
+        <div class="site-demo"><div class="site-demo__stage fh-vcluster fh-vcluster--sm"><p class="fh-label">In buttons</p><div class="fh-hcluster" style="--fh-gap: var(--fh-space-4)"><span class="fh-button fh-button--plain"><i class="fh-icon fh-icon--download" aria-hidden="true"></i>Export</span><span class="fh-button fh-button--etched"><i class="fh-icon fh-icon--share-2" aria-hidden="true"></i>Share</span></div></div></div>
+        <div class="site-demo"><div class="site-demo__stage fh-vcluster fh-vcluster--sm"><p class="fh-label">In tiles</p><div class="fh-hcluster" style="--fh-gap: var(--fh-space-4)"><span class="fh-icon-tile" data-tone="sky"><i class="fh-icon fh-icon--database" aria-hidden="true"></i></span><span class="fh-icon-tile" data-tone="amber"><i class="fh-icon fh-icon--shopping-cart" aria-hidden="true"></i></span><span class="fh-icon-tile fh-icon-tile--solid" data-tone="fuchsia"><i class="fh-icon fh-icon--sparkles" aria-hidden="true"></i></span><span class="fh-icon-tile fh-icon-tile--solid" data-tone="teal"><i class="fh-icon fh-icon--accessibility" aria-hidden="true"></i></span></div></div></div>
       </div>
       <div class="site-icons-bar"><label class="fh-search"><span class="fh-sr-only">Search icons</span><input type="search" placeholder="Search 183 icons" data-icon-search></label>
         <div class="fh-chips fh-chips--wrap" role="toolbar" aria-label="Icon groups"><button class="fh-chip fh-chip--sm" type="button" data-icon-group="all" data-tone="teal" aria-pressed="false">all</button><button class="fh-chip fh-chip--sm" type="button" data-icon-group="interface" data-tone="teal" aria-pressed="false">interface</button><button class="fh-chip fh-chip--sm" type="button" data-icon-group="layout" data-tone="teal" aria-pressed="false">layout</button><button class="fh-chip fh-chip--sm" type="button" data-icon-group="data" data-tone="teal" aria-pressed="false">data</button><button class="fh-chip fh-chip--sm" type="button" data-icon-group="people" data-tone="teal" aria-pressed="false">people</button><button class="fh-chip fh-chip--sm" type="button" data-icon-group="commerce" data-tone="teal" aria-pressed="false">commerce</button><button class="fh-chip fh-chip--sm" type="button" data-icon-group="media" data-tone="teal" aria-pressed="false">media</button><button class="fh-chip fh-chip--sm" type="button" data-icon-group="ai" data-tone="teal" aria-pressed="false">ai</button><button class="fh-chip fh-chip--sm" type="button" data-icon-group="social" data-tone="teal" aria-pressed="false">social</button></div></div>
@@ -518,4 +518,37 @@
           <tbody id="token-rows"><tr><td colspan="3" class="fh-muted">Loading tokens.json…</td></tr></tbody>
         </table>
       </div>
+      <h3 class="fh-h5">Use with Style Dictionary</h3>
+      <p><a class="fh-link" href="tokens.json">tokens.json</a> is the W3C Design Tokens format (2025.10): groups by tier and group (<code>primitives.gray.1000</code>), aliases (<code>{primitives.gray.950}</code>) and the format's values (a colour as colour space, components and hex; a length as value and unit), so Style Dictionary, Figma plugins and other tools read it as is. It holds the dark scheme at standard density with the base theme's settings. <a class="fh-link" href="tokens.resolver.json">tokens.resolver.json</a> adds light, the densities and every lever preset as contexts: each lists only the tokens it changes. Each token's CSS variable, tier and lever are in <code>$extensions["design.firehorse"]</code>. A value the format has no type for (<code>color-mix()</code>, <code>clamp()</code>, an icon) keeps its CSS as <code>$value</code> and has no <code>$type</code>.</p>
+      <figure class="site-window site-terminal">
+        <div class="site-window__bar"><span>build-tokens.mjs</span></div>
+        <div class="site-window__body"><pre class="site-pre"><code><span class="c">// npm i -D style-dictionary, with Firehorse installed</span>
+import { readFileSync } from "node:fs";
+import StyleDictionary from "style-dictionary";
+
+const dir = "node_modules/@rascode/firehorse/dist/";
+const read = (f) =&gt; JSON.parse(readFileSync(dir + f, "utf8"));
+const { modifiers } = read("tokens.resolver.json");
+
+<span class="c">// A context lists only the tokens it changes: lay it over tokens.json (here: light, compress).</span>
+const merge = (a, b) =&gt; {
+  for (const [k, v] of Object.entries(b))
+    a[k] = v &amp;&amp; typeof v === "object" &amp;&amp; !Array.isArray(v) &amp;&amp; !("$value" in v) ? merge(a[k] ?? {}, v) : v;
+  return a;
+};
+const tokens = [...modifiers.scheme.contexts.light, ...modifiers.density.contexts.compress].reduce(merge, read("tokens.json"));
+
+<span class="c">// Name each variable as Firehorse does: --fh-gray-1000, not --primitives-gray-1000.</span>
+StyleDictionary.registerTransform({
+  name: "name/firehorse", type: "name",
+  transform: (t) =&gt; t.$extensions["design.firehorse"].var.slice(2),
+});
+await new StyleDictionary({
+  tokens,
+  platforms: { css: {
+    transforms: ["name/firehorse", "color/css", "size/rem", "time/seconds", "cubicBezier/css", "fontFamily/css", "shadow/css/shorthand"],
+    files: [{ destination: "build/firehorse-tokens.css", format: "css/variables" }],
+  } },
+}).buildAllPlatforms();</code></pre></div>
+      </figure>
     </section>

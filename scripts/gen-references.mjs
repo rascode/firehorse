@@ -34,20 +34,20 @@ ${rs.map(card).join("\n")}
   "order": 6,
   "name": "References",
   "tone": "sky",
-  "title": "References · Rascode HIG",
-  "description": "The sources behind the Rascode HIG: published design systems, W3C and CSS standards, practitioner expertise and usability research. Also at /references.json.",
+  "title": "References · Rascode RIG",
+  "description": "The sources behind the Rascode RIG: published design systems, W3C and CSS standards, practitioner expertise and usability research. Also at /references.json.",
   "headline": "References, <em>where the rules come from</em>",
-  "lede": "Every rule in the <a class=\\"fh-link\\" href=\\"/guidelines/\\">Rascode HIG</a> rests on practice and published standards. These are the sources, grouped by kind and indexed by chapter. The same list is at <a class=\\"fh-link\\" href=\\"/references.json\\">references.json</a> for agents and the MCP.",
+  "lede": "Every rule in the <a class=\\"fh-link\\" href=\\"/guidelines/\\">Rascode RIG</a> rests on practice and published standards. These are the sources, grouped by kind and indexed by chapter. The same list is at <a class=\\"fh-link\\" href=\\"/references.json\\">references.json</a> for agents and the MCP.",
   "scripts": [],
   "icon": "bookmark",
   "summary": [
     { "value": "${references.length}", "label": "Sources", "blurb": "Design systems, standards, practice and research." },
-    { "value": "${byChapter.length}", "label": "Chapters", "blurb": "Each source is tagged with the HIG chapters it informs." }
+    { "value": "${byChapter.length}", "label": "Chapters", "blurb": "Each source is tagged with the RIG chapters it informs." }
   ]
 }-->
 <!--@main-->
     <section id="by-chapter" class="fh-section fh-section--ruled site-anchor" data-tone="sky" aria-labelledby="by-chapter-title" data-fh-label="By chapter" data-fh-index="01">
-      <header class="fh-section-head"><div><p class="fh-overline">Index</p><h2 id="by-chapter-title" class="fh-h2">By chapter</h2><p class="fh-subtitle-2">Each chapter of the HIG and the sources it draws on.</p></div></header>
+      <header class="fh-section-head"><div><p class="fh-overline">Index</p><h2 id="by-chapter-title" class="fh-h2">By chapter</h2><p class="fh-subtitle-2">Each chapter of the RIG and the sources it draws on.</p></div></header>
       <dl class="fh-dl">
 ${index}
       </dl>

@@ -5,7 +5,7 @@ import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { pages } from "../scripts/pages.mjs";
+import { pages, indexSources } from "../scripts/pages.mjs";
 import { isPublic, pageStatus, familiesIn, liveFieldTypes, heldPagePaths } from "../scripts/release.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -16,7 +16,8 @@ const run = (script, args = [], env = {}) => execFileSync(process.execPath, [joi
 const walk = (d) => readdirSync(d).flatMap((f) => { const p = join(d, f); return statSync(p).isDirectory() ? walk(p) : [p]; });
 
 const list = pages();
-const families = [...new Set(list.flatMap((p) => familiesIn(p.main)))];
+// The Index reads the Index-only sources too (site/index-sources): their families are in it, on no published page.
+const families = [...new Set([...list, ...indexSources()].flatMap((p) => familiesIn(p.main)))];
 const held = families.filter((id) => !isPublic(id));
 const publicFams = families.filter(isPublic);
 const heldPages = heldPagePaths(list);

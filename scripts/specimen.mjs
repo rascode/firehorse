@@ -17,7 +17,10 @@ import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { join, dirname, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import { showAll, isPublic, shownStatus, tierOf, categoryOf, chip, stageOf, previewChip } from "./release.mjs";
+import { PAGELESS_FAMILY_IDS } from "./pageless-families.mjs";
 import { LAYOUT, isBlock } from "./fh-tag.mjs";
+import { statesSection } from "./states-section.mjs";
+import { unitStory } from "./unit-page.mjs";
 
 /** release.json category keys whose families get specimen pages. Two live categories are not here yet:
  *  motion (its variants are data-fh-enter and scroll classes on site helper tiles, art and cards: the helper is the
@@ -218,13 +221,13 @@ const crumbsOf = (list, path) => {
 // site/specimen.js shows the picked variant's plates the same way it shows its stage. Part and field families only
 // (Rascode 2026-11-19: "used by every part page"); the copy of the part on the base plate has its ids and names
 // suffixed, so it never collides with the stage. exploded-view.js joins those pages' scripts (withSpecimens).
-export const EXPLODED_LAYERS = new Set(["part", "field"]);
+export const EXPLODED_LAYERS = new Set(["segment", "field"]);
 const VOID = new Set(["area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"]);
 /** A size row (the part five times, XS to XL, each in a data-fh-size wrapper of any tag, inside a layout row) gives
  *  its M copy; any other markup is itself. */
 export const oneSize = (markup) => {
   const m = String(markup);
-  if (!/^\s*<div class="fh-cluster"/.test(m)) return m;
+  if (!/^\s*<div class="fh-hcluster"/.test(m)) return m;
   const open = /<([a-z][a-z0-9-]*)\b[^>]*\sdata-fh-size="md"[^>]*>/.exec(m);
   if (!open) return m;
   const tag = open[1], start = open.index + open[0].length;
@@ -429,7 +432,7 @@ ${values.map((v) => `            <tr><td><code>${esc(v.name)}</code></td><td><co
     </section>
 
     <nav class="fh-section site-specimen site-specimen__foot" data-tone="${tone}" aria-label="More in ${esc(category.meta.name)}">
-      <div class="fh-cluster fh-cluster--between">
+      <div class="fh-hcluster fh-hcluster--between">
         ${foot}
       </div>
     </nav>`;
@@ -438,7 +441,7 @@ ${values.map((v) => `            <tr><td><code>${esc(v.name)}</code></td><td><co
 /** The families of one docs page that get specimens in this build, in Index order. */
 // A family with a level family page (scripts/families.mjs: /tokens/spacing/, /parts/buttons/ …) has no old specimen page.
 const levelIds = new Set(JSON.parse(readFileSync(join(root, "site/levels.json"), "utf8")).levels.flatMap((l) => (l.families ?? []).map((f) => f.id)));
-const familiesFor = (index, path) => index.families.filter((f) => f.page === path && hasSpecimen(f.id) && shown(f.id) && !levelIds.has(f.id));
+const familiesFor = (index, path) => index.families.filter((f) => f.page === path && hasSpecimen(f.id) && shown(f.id) && !levelIds.has(f.id) && !PAGELESS_FAMILY_IDS.has(f.id));
 
 /** A category asset path, root-relative. A path with no leading slash gets one (`data-demo.js` → `/data-demo.js`). */
 const rootRel = (href) => {
@@ -478,6 +481,18 @@ export const withSpecimens = (list) => {
       };
     });
     specs.forEach((s, i) => { s.main = specimenMain(s.specimen, { list, prev: specs[i - 1], next: specs[i + 1], category: p }); });
+    // The whole story (ST3, unit-page.mjs): the unit page template's ten sections, States fourth, in a levels band
+    // (.sx, not .lv, so the docs chrome stays), and the page's JSON beside it.
+    for (const s of specs) {
+      const f = s.specimen;
+      const markup = entriesOf(f).flatMap((g) => g.items)[0]?.markup ?? f.markup ?? "";
+      const story = unitStory(f.id, { markup, statesHtml: statesSection(f.id, markup, { name: f.name }), json: `${s.path}${f.id}.json` });
+      if (!story) continue;
+      s.main += `\n<div class="sx" data-fh-type="geist" data-lv="${p.meta.tone ?? "accent"}">\n${story}\n</div>`;
+      s.meta.styles.push("/levels.css");
+      s.meta.scripts.push("/states.js", "/unit-page.js");
+      s.json = { id: f.id, out: `${s.path.slice(1)}${f.id}.json` };
+    }
     // Every family the page shows (held ones too) must have a specimen category before the page becomes a grid.
     const all = index.families.filter((f) => f.page === p.path);
     if (all.every((f) => hasSpecimen(f.id))) {

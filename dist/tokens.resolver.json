@@ -1,0 +1,3428 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/resolver.json",
+  "name": "Firehorse",
+  "version": "2025.10",
+  "description": "Firehorse 1.0.0-beta.1: tokens.json plus the scheme, density and lever presets as modifiers. Later entries in resolutionOrder win.",
+  "sets": {
+    "firehorse": {
+      "description": "Every Firehorse token at its default.",
+      "sources": [
+        {
+          "$ref": "tokens.json"
+        }
+      ]
+    }
+  },
+  "modifiers": {
+    "scheme": {
+      "description": "Light or dark (data-fh-scheme). Firehorse is dark by default; light-dark() values switch here.",
+      "contexts": {
+        "dark": [],
+        "light": [
+          {
+            "semantic": {
+              "color": {
+                "canvas": {
+                  "$type": "color",
+                  "$value": "{primitives.gray.50}",
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-color-canvas"
+                    }
+                  }
+                },
+                "surface": {
+                  "$type": "color",
+                  "$value": "{primitives.gray.0}",
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-color-surface"
+                    }
+                  }
+                },
+                "surface-raised": {
+                  "$type": "color",
+                  "$value": "{primitives.gray.0}",
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-color-surface-raised"
+                    }
+                  }
+                },
+                "surface-chrome": {
+                  "$type": "color",
+                  "$value": "{primitives.gray.150}",
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-color-surface-chrome"
+                    }
+                  }
+                },
+                "surface-sunken": {
+                  "$type": "color",
+                  "$value": "{primitives.gray.150}",
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-color-surface-sunken"
+                    }
+                  }
+                },
+                "field": {
+                  "$type": "color",
+                  "$value": "{primitives.gray.50}",
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-color-field"
+                    }
+                  }
+                },
+                "field-hover": {
+                  "$type": "color",
+                  "$value": "{primitives.gray.100}",
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-color-field-hover"
+                    }
+                  }
+                },
+                "text": {
+                  "$type": "color",
+                  "$value": "{primitives.gray.950}",
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-color-text"
+                    }
+                  }
+                },
+                "text-strong": {
+                  "$type": "color",
+                  "$value": "{primitives.gray.1000}",
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-color-text-strong"
+                    }
+                  }
+                },
+                "text-muted": {
+                  "$type": "color",
+                  "$value": {
+                    "colorSpace": "srgb",
+                    "components": [
+                      0.3608,
+                      0.3608,
+                      0.3608
+                    ],
+                    "hex": "#5c5c5c"
+                  },
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-color-text-muted"
+                    }
+                  }
+                },
+                "text-subtle": {
+                  "$type": "color",
+                  "$value": {
+                    "colorSpace": "srgb",
+                    "components": [
+                      0.4196,
+                      0.4196,
+                      0.4196
+                    ],
+                    "hex": "#6b6b6b"
+                  },
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-color-text-subtle"
+                    }
+                  }
+                },
+                "text-light": {
+                  "$type": "color",
+                  "$value": {
+                    "colorSpace": "srgb",
+                    "components": [
+                      0.4314,
+                      0.4314,
+                      0.4314
+                    ],
+                    "hex": "#6e6e6e"
+                  },
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-color-text-light"
+                    }
+                  }
+                },
+                "note": {
+                  "$type": "color",
+                  "$value": {
+                    "colorSpace": "srgb",
+                    "components": [
+                      0.3725,
+                      0.3725,
+                      0.3725
+                    ],
+                    "hex": "#5f5f5f"
+                  },
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-color-note"
+                    }
+                  }
+                },
+                "text-placeholder": {
+                  "$type": "color",
+                  "$value": {
+                    "colorSpace": "srgb",
+                    "components": [
+                      0.3804,
+                      0.3804,
+                      0.3804
+                    ],
+                    "hex": "#616161"
+                  },
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-color-text-placeholder"
+                    }
+                  }
+                },
+                "text-inverse": {
+                  "$type": "color",
+                  "$value": "{primitives.gray.100}",
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-color-text-inverse"
+                    }
+                  }
+                },
+                "text-ghost": {
+                  "$type": "color",
+                  "$value": {
+                    "colorSpace": "srgb",
+                    "components": [
+                      0.7686,
+                      0.7686,
+                      0.7529
+                    ],
+                    "hex": "#c4c4c0"
+                  },
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-color-text-ghost"
+                    }
+                  }
+                },
+                "border": {
+                  "$type": "color",
+                  "$value": {
+                    "colorSpace": "srgb",
+                    "components": [
+                      0.0863,
+                      0.0863,
+                      0.0863
+                    ],
+                    "alpha": 0.1,
+                    "hex": "#161616"
+                  },
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-color-border"
+                    }
+                  }
+                },
+                "border-strong": {
+                  "$type": "color",
+                  "$value": {
+                    "colorSpace": "srgb",
+                    "components": [
+                      0.0863,
+                      0.0863,
+                      0.0863
+                    ],
+                    "alpha": 0.18,
+                    "hex": "#161616"
+                  },
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-color-border-strong"
+                    }
+                  }
+                },
+                "rule": {
+                  "$type": "color",
+                  "$value": {
+                    "colorSpace": "srgb",
+                    "components": [
+                      0.851,
+                      0.851,
+                      0.8353
+                    ],
+                    "hex": "#d9d9d5"
+                  },
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-color-rule"
+                    }
+                  }
+                },
+                "scaffold": {
+                  "$type": "color",
+                  "$value": {
+                    "colorSpace": "srgb",
+                    "components": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "alpha": 0.08,
+                    "hex": "#000000"
+                  },
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-color-scaffold"
+                    }
+                  }
+                },
+                "scaffold-tick": {
+                  "$type": "color",
+                  "$value": {
+                    "colorSpace": "srgb",
+                    "components": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "alpha": 0.2,
+                    "hex": "#000000"
+                  },
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-color-scaffold-tick"
+                    }
+                  }
+                },
+                "accent": {
+                  "$type": "color",
+                  "$value": "{primitives.ember.700}",
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-color-accent"
+                    }
+                  }
+                },
+                "accent-hover": {
+                  "$type": "color",
+                  "$value": "{primitives.ember.500}",
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-color-accent-hover"
+                    }
+                  }
+                },
+                "accent-text": {
+                  "$type": "color",
+                  "$value": "{primitives.ember.700}",
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-color-accent-text"
+                    }
+                  }
+                },
+                "success": {
+                  "$type": "color",
+                  "$value": "{primitives.green.700}",
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-color-success"
+                    }
+                  }
+                },
+                "danger": {
+                  "$type": "color",
+                  "$value": "{primitives.red.700}",
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-color-danger"
+                    }
+                  }
+                },
+                "warning": {
+                  "$type": "color",
+                  "$value": "{primitives.amber.700}",
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-color-warning"
+                    }
+                  }
+                },
+                "live": {
+                  "$type": "color",
+                  "$value": "{primitives.green.700}",
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-color-live"
+                    }
+                  }
+                },
+                "on-tone": {
+                  "$type": "color",
+                  "$value": "{primitives.gray.0}",
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-color-on-tone"
+                    }
+                  }
+                }
+              },
+              "tone": {
+                "sky": {
+                  "$type": "color",
+                  "$value": "{primitives.sky.700}",
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-tone-sky"
+                    }
+                  }
+                },
+                "lime": {
+                  "$type": "color",
+                  "$value": "{primitives.lime.700}",
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-tone-lime"
+                    }
+                  }
+                },
+                "orange": {
+                  "$type": "color",
+                  "$value": "{primitives.orange.700}",
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-tone-orange"
+                    }
+                  }
+                },
+                "teal": {
+                  "$type": "color",
+                  "$value": "{primitives.teal.700}",
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-tone-teal"
+                    }
+                  }
+                },
+                "fuchsia": {
+                  "$type": "color",
+                  "$value": "{primitives.fuchsia.700}",
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-tone-fuchsia"
+                    }
+                  }
+                },
+                "violet": {
+                  "$type": "color",
+                  "$value": "{primitives.violet.700}",
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-tone-violet"
+                    }
+                  }
+                },
+                "rose": {
+                  "$type": "color",
+                  "$value": "{primitives.rose.700}",
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-tone-rose"
+                    }
+                  }
+                },
+                "amber": {
+                  "$type": "color",
+                  "$value": "{primitives.amber.700}",
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-tone-amber"
+                    }
+                  }
+                }
+              },
+              "blueprint": {
+                "ink": {
+                  "$type": "color",
+                  "$value": "{semantic.tone.sky}",
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-blueprint-ink"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "default": "dark"
+    },
+    "density": {
+      "description": "The space between parts (data-fh-density): every gap and inset steps one space step down or up.",
+      "contexts": {
+        "compress": [
+          {
+            "semantic": {
+              "gap": {
+                "bound": {
+                  "$type": "dimension",
+                  "$value": "{primitives.space.1}",
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-gap-bound"
+                    }
+                  }
+                },
+                "related": {
+                  "$type": "dimension",
+                  "$value": "{primitives.space.3}",
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-gap-related"
+                    }
+                  }
+                },
+                "grouped": {
+                  "$type": "dimension",
+                  "$value": "{primitives.space.4}",
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-gap-grouped"
+                    }
+                  }
+                },
+                "grouped-wide": {
+                  "$type": "dimension",
+                  "$value": "{primitives.space.5}",
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-gap-grouped-wide"
+                    }
+                  }
+                },
+                "sectioned": {
+                  "$type": "dimension",
+                  "$value": "{primitives.space.7}",
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-gap-sectioned"
+                    }
+                  }
+                },
+                "separated": {
+                  "$type": "dimension",
+                  "$value": "{primitives.space.10}",
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-gap-separated"
+                    }
+                  }
+                }
+              },
+              "inset": {
+                "tight": {
+                  "$type": "dimension",
+                  "$value": "{primitives.space.3}",
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-inset-tight"
+                    }
+                  }
+                },
+                "control": {
+                  "$type": "dimension",
+                  "$value": "{primitives.space.4}",
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-inset-control"
+                    }
+                  }
+                },
+                "tile": {
+                  "$type": "dimension",
+                  "$value": "{primitives.space.5}",
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-inset-tile"
+                    }
+                  }
+                },
+                "card": {
+                  "$type": "dimension",
+                  "$value": "{primitives.space.7}",
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-inset-card"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ],
+        "standard": [],
+        "spacious": [
+          {
+            "semantic": {
+              "gap": {
+                "bound": {
+                  "$type": "dimension",
+                  "$value": "{primitives.space.3}",
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-gap-bound"
+                    }
+                  }
+                },
+                "related": {
+                  "$type": "dimension",
+                  "$value": "{primitives.space.5}",
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-gap-related"
+                    }
+                  }
+                },
+                "grouped": {
+                  "$type": "dimension",
+                  "$value": "{primitives.space.6}",
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-gap-grouped"
+                    }
+                  }
+                },
+                "grouped-wide": {
+                  "$type": "dimension",
+                  "$value": "{primitives.space.7}",
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-gap-grouped-wide"
+                    }
+                  }
+                },
+                "sectioned": {
+                  "$type": "dimension",
+                  "$value": "{primitives.space.9}",
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-gap-sectioned"
+                    }
+                  }
+                },
+                "separated": {
+                  "$type": "dimension",
+                  "$value": "{primitives.space.12}",
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-gap-separated"
+                    }
+                  }
+                }
+              },
+              "inset": {
+                "tight": {
+                  "$type": "dimension",
+                  "$value": "{primitives.space.5}",
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-inset-tight"
+                    }
+                  }
+                },
+                "control": {
+                  "$type": "dimension",
+                  "$value": "{primitives.space.6}",
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-inset-control"
+                    }
+                  }
+                },
+                "tile": {
+                  "$type": "dimension",
+                  "$value": "{primitives.space.7}",
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-inset-tile"
+                    }
+                  }
+                },
+                "card": {
+                  "$type": "dimension",
+                  "$value": "{primitives.space.9}",
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-inset-card"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "default": "standard"
+    },
+    "avatar": {
+      "description": "The avatar lever (data-fh-avatar); the base theme uses rounded.",
+      "contexts": {
+        "rounded": [],
+        "circle": [
+          {
+            "config": {
+              "avatar": {
+                "radius": {
+                  "$type": "dimension",
+                  "$value": "{primitives.radius.pill}",
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-avatar-radius",
+                      "css": "var(--fh-radius-pill)"
+                    }
+                  }
+                },
+                "ratio": {
+                  "$type": "number",
+                  "$value": 1,
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-avatar-ratio",
+                      "css": "1"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ],
+        "square": [
+          {
+            "config": {
+              "avatar": {
+                "radius": {
+                  "$type": "dimension",
+                  "$value": "{primitives.radius.sm}",
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-avatar-radius",
+                      "css": "var(--fh-radius-sm)"
+                    }
+                  }
+                },
+                "ratio": {
+                  "$type": "number",
+                  "$value": 1,
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-avatar-ratio",
+                      "css": "1"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ],
+        "squircle": [
+          {
+            "config": {
+              "avatar": {
+                "radius": {
+                  "$value": "32%",
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-avatar-radius",
+                      "css": "32%",
+                      "why": "dimensions are px or rem only, not %"
+                    }
+                  }
+                },
+                "ratio": {
+                  "$type": "number",
+                  "$value": 1,
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-avatar-ratio",
+                      "css": "1"
+                    }
+                  }
+                },
+                "corner-shape": {
+                  "$value": "squircle",
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-avatar-corner-shape",
+                      "css": "squircle",
+                      "why": "no format type for \"squircle\""
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ],
+        "oval": [
+          {
+            "config": {
+              "avatar": {
+                "radius": {
+                  "$type": "dimension",
+                  "$value": "{primitives.radius.pill}",
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-avatar-radius",
+                      "css": "var(--fh-radius-pill)"
+                    }
+                  }
+                },
+                "ratio": {
+                  "$value": "3 / 4",
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-avatar-ratio",
+                      "css": "3 / 4",
+                      "why": "no format type for \"3 / 4\""
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "default": "rounded"
+    },
+    "avatar-person": {
+      "description": "The avatar-person lever (data-fh-avatar-person); the base theme uses circle.",
+      "contexts": {
+        "circle": [],
+        "rounded": [
+          {
+            "primitives": {
+              "avatar": {
+                "person-radius": {
+                  "$type": "dimension",
+                  "$value": "{primitives.radius.md}",
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-avatar-person-radius",
+                      "css": "var(--fh-radius-md)"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ],
+        "square": [
+          {
+            "primitives": {
+              "avatar": {
+                "person-radius": {
+                  "$type": "dimension",
+                  "$value": "{primitives.radius.sm}",
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-avatar-person-radius",
+                      "css": "var(--fh-radius-sm)"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ],
+        "squircle": [
+          {
+            "primitives": {
+              "avatar": {
+                "person-radius": {
+                  "$value": "32%",
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-avatar-person-radius",
+                      "css": "32%",
+                      "why": "dimensions are px or rem only, not %"
+                    }
+                  }
+                }
+              }
+            },
+            "config": {
+              "avatar": {
+                "corner-shape": {
+                  "$value": "squircle",
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-avatar-corner-shape",
+                      "css": "squircle",
+                      "why": "no format type for \"squircle\""
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "default": "circle"
+    },
+    "avatar-entity": {
+      "description": "The avatar-entity lever (data-fh-avatar-entity); the base theme uses rounded.",
+      "contexts": {
+        "rounded": [],
+        "circle": [
+          {
+            "primitives": {
+              "avatar": {
+                "entity-radius": {
+                  "$type": "dimension",
+                  "$value": "{primitives.radius.pill}",
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-avatar-entity-radius",
+                      "css": "var(--fh-radius-pill)"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ],
+        "square": [
+          {
+            "primitives": {
+              "avatar": {
+                "entity-radius": {
+                  "$type": "dimension",
+                  "$value": "{primitives.radius.sm}",
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-avatar-entity-radius",
+                      "css": "var(--fh-radius-sm)"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ],
+        "squircle": [
+          {
+            "primitives": {
+              "avatar": {
+                "entity-radius": {
+                  "$value": "32%",
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-avatar-entity-radius",
+                      "css": "32%",
+                      "why": "dimensions are px or rem only, not %"
+                    }
+                  }
+                }
+              }
+            },
+            "config": {
+              "avatar": {
+                "corner-shape": {
+                  "$value": "squircle",
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-avatar-corner-shape",
+                      "css": "squircle",
+                      "why": "no format type for \"squircle\""
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "default": "rounded"
+    },
+    "card": {
+      "description": "The card lever (data-fh-card); the base theme uses etched.",
+      "contexts": {
+        "etched": [],
+        "solid": [
+          {
+            "config": {
+              "card": {
+                "border-style": {
+                  "$type": "strokeStyle",
+                  "$value": "solid",
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-card-border-style",
+                      "css": "solid"
+                    }
+                  }
+                },
+                "border-color": {
+                  "$type": "color",
+                  "$value": "{semantic.color.rule}",
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-card-border-color",
+                      "css": "var(--fh-color-rule)"
+                    }
+                  }
+                },
+                "bg": {
+                  "$type": "color",
+                  "$value": "{semantic.color.surface}",
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-card-bg",
+                      "css": "var(--fh-color-surface)"
+                    }
+                  }
+                },
+                "shadow": {
+                  "$value": "none",
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-card-shadow",
+                      "css": "none",
+                      "why": "no format type for \"none\""
+                    }
+                  }
+                },
+                "radius": {
+                  "$type": "dimension",
+                  "$value": "{primitives.radius.md}",
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-card-radius",
+                      "css": "var(--fh-radius-md)"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ],
+        "elevated": [
+          {
+            "config": {
+              "card": {
+                "border-style": {
+                  "$type": "strokeStyle",
+                  "$value": "solid",
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-card-border-style",
+                      "css": "solid"
+                    }
+                  }
+                },
+                "border-color": {
+                  "$type": "color",
+                  "$value": "{semantic.color.border}",
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-card-border-color",
+                      "css": "var(--fh-color-border)"
+                    }
+                  }
+                },
+                "bg": {
+                  "$type": "color",
+                  "$value": "{semantic.color.surface-raised}",
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-card-bg",
+                      "css": "var(--fh-color-surface-raised)"
+                    }
+                  }
+                },
+                "shadow": {
+                  "$type": "shadow",
+                  "$value": "{primitives.shadow.elevated}",
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-card-shadow",
+                      "css": "var(--fh-shadow-elevated)"
+                    }
+                  }
+                },
+                "radius": {
+                  "$type": "dimension",
+                  "$value": "{primitives.radius.lg}",
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-card-radius",
+                      "css": "var(--fh-radius-lg)"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ],
+        "outline": [
+          {
+            "config": {
+              "card": {
+                "border-style": {
+                  "$type": "strokeStyle",
+                  "$value": "solid",
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-card-border-style",
+                      "css": "solid"
+                    }
+                  }
+                },
+                "border-color": {
+                  "$type": "color",
+                  "$value": "{semantic.color.border-strong}",
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-card-border-color",
+                      "css": "var(--fh-color-border-strong)"
+                    }
+                  }
+                },
+                "bg": {
+                  "$type": "color",
+                  "$value": {
+                    "colorSpace": "srgb",
+                    "components": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "alpha": 0,
+                    "hex": "#000000"
+                  },
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-card-bg",
+                      "css": "transparent"
+                    }
+                  }
+                },
+                "shadow": {
+                  "$value": "none",
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-card-shadow",
+                      "css": "none",
+                      "why": "no format type for \"none\""
+                    }
+                  }
+                },
+                "radius": {
+                  "$type": "dimension",
+                  "$value": "{primitives.radius.lg}",
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-card-radius",
+                      "css": "var(--fh-radius-lg)"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ],
+        "glass": [
+          {
+            "config": {
+              "card": {
+                "border-style": {
+                  "$type": "strokeStyle",
+                  "$value": "solid",
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-card-border-style",
+                      "css": "solid"
+                    }
+                  }
+                },
+                "border-color": {
+                  "$type": "color",
+                  "$value": "{semantic.color.border}",
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-card-border-color",
+                      "css": "var(--fh-color-border)"
+                    }
+                  }
+                },
+                "bg": {
+                  "$value": "color-mix(in oklab, var(--fh-color-surface-raised) 62%, transparent)",
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-card-bg",
+                      "css": "color-mix(in oklab, var(--fh-color-surface-raised) 62%, transparent)",
+                      "why": "no format type for color-mix()"
+                    }
+                  }
+                },
+                "backdrop": {
+                  "$value": "blur(14px) saturate(1.3)",
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-card-backdrop",
+                      "css": "blur(14px) saturate(1.3)",
+                      "why": "no format type for blur()"
+                    }
+                  }
+                },
+                "shadow": {
+                  "$value": "none",
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-card-shadow",
+                      "css": "none",
+                      "why": "no format type for \"none\""
+                    }
+                  }
+                },
+                "radius": {
+                  "$type": "dimension",
+                  "$value": "{primitives.radius.lg}",
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-card-radius",
+                      "css": "var(--fh-radius-lg)"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ],
+        "minimal": [
+          {
+            "config": {
+              "card": {
+                "border-style": {
+                  "$value": "none",
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-card-border-style",
+                      "css": "none",
+                      "why": "no format type for \"none\""
+                    }
+                  }
+                },
+                "border-color": {
+                  "$type": "color",
+                  "$value": {
+                    "colorSpace": "srgb",
+                    "components": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "alpha": 0,
+                    "hex": "#000000"
+                  },
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-card-border-color",
+                      "css": "transparent"
+                    }
+                  }
+                },
+                "bg": {
+                  "$type": "color",
+                  "$value": {
+                    "colorSpace": "srgb",
+                    "components": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "alpha": 0,
+                    "hex": "#000000"
+                  },
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-card-bg",
+                      "css": "transparent"
+                    }
+                  }
+                },
+                "shadow": {
+                  "$value": "none",
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-card-shadow",
+                      "css": "none",
+                      "why": "no format type for \"none\""
+                    }
+                  }
+                },
+                "radius": {
+                  "$type": "dimension",
+                  "$value": "{primitives.radius.none}",
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-card-radius",
+                      "css": "var(--fh-radius-none)"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ],
+        "tonal": [
+          {
+            "config": {
+              "card": {
+                "border-style": {
+                  "$type": "strokeStyle",
+                  "$value": "solid",
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-card-border-style",
+                      "css": "solid"
+                    }
+                  }
+                },
+                "border-color": {
+                  "$value": "color-mix(in oklab, var(--fh-tone-fill, var(--fh-tone)) 30%, transparent)",
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-card-border-color",
+                      "css": "color-mix(in oklab, var(--fh-tone-fill, var(--fh-tone)) 30%, transparent)",
+                      "why": "no format type for color-mix()"
+                    }
+                  }
+                },
+                "bg": {
+                  "$value": "color-mix(in oklab, var(--fh-tone-fill, var(--fh-tone)) 8%, transparent)",
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-card-bg",
+                      "css": "color-mix(in oklab, var(--fh-tone-fill, var(--fh-tone)) 8%, transparent)",
+                      "why": "no format type for color-mix()"
+                    }
+                  }
+                },
+                "shadow": {
+                  "$value": "none",
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-card-shadow",
+                      "css": "none",
+                      "why": "no format type for \"none\""
+                    }
+                  }
+                },
+                "radius": {
+                  "$type": "dimension",
+                  "$value": "{primitives.radius.md}",
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-card-radius",
+                      "css": "var(--fh-radius-md)"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "default": "etched"
+    },
+    "shadow": {
+      "description": "The shadow lever (data-fh-shadow); the base theme uses hint.",
+      "contexts": {
+        "none": [
+          {
+            "primitives": {
+              "shadow": {
+                "menu": {
+                  "$type": "shadow",
+                  "$value": {
+                    "color": {
+                      "colorSpace": "srgb",
+                      "components": [
+                        0,
+                        0,
+                        0
+                      ],
+                      "alpha": 0,
+                      "hex": "#000000"
+                    },
+                    "offsetX": {
+                      "value": 0,
+                      "unit": "px"
+                    },
+                    "offsetY": {
+                      "value": 0,
+                      "unit": "px"
+                    },
+                    "blur": {
+                      "value": 0,
+                      "unit": "px"
+                    },
+                    "spread": {
+                      "value": 0,
+                      "unit": "px"
+                    }
+                  },
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-shadow-menu",
+                      "css": "0 0 transparent"
+                    }
+                  }
+                },
+                "overlay": {
+                  "$type": "shadow",
+                  "$value": {
+                    "color": {
+                      "colorSpace": "srgb",
+                      "components": [
+                        0,
+                        0,
+                        0
+                      ],
+                      "alpha": 0,
+                      "hex": "#000000"
+                    },
+                    "offsetX": {
+                      "value": 0,
+                      "unit": "px"
+                    },
+                    "offsetY": {
+                      "value": 0,
+                      "unit": "px"
+                    },
+                    "blur": {
+                      "value": 0,
+                      "unit": "px"
+                    },
+                    "spread": {
+                      "value": 0,
+                      "unit": "px"
+                    }
+                  },
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-shadow-overlay",
+                      "css": "0 0 transparent"
+                    }
+                  }
+                },
+                "panel": {
+                  "$type": "shadow",
+                  "$value": {
+                    "color": {
+                      "colorSpace": "srgb",
+                      "components": [
+                        0,
+                        0,
+                        0
+                      ],
+                      "alpha": 0,
+                      "hex": "#000000"
+                    },
+                    "offsetX": {
+                      "value": 0,
+                      "unit": "px"
+                    },
+                    "offsetY": {
+                      "value": 0,
+                      "unit": "px"
+                    },
+                    "blur": {
+                      "value": 0,
+                      "unit": "px"
+                    },
+                    "spread": {
+                      "value": 0,
+                      "unit": "px"
+                    }
+                  },
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-shadow-panel",
+                      "css": "0 0 transparent"
+                    }
+                  }
+                },
+                "lift": {
+                  "$type": "shadow",
+                  "$value": {
+                    "color": {
+                      "colorSpace": "srgb",
+                      "components": [
+                        0,
+                        0,
+                        0
+                      ],
+                      "alpha": 0,
+                      "hex": "#000000"
+                    },
+                    "offsetX": {
+                      "value": 0,
+                      "unit": "px"
+                    },
+                    "offsetY": {
+                      "value": 0,
+                      "unit": "px"
+                    },
+                    "blur": {
+                      "value": 0,
+                      "unit": "px"
+                    },
+                    "spread": {
+                      "value": 0,
+                      "unit": "px"
+                    }
+                  },
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-shadow-lift",
+                      "css": "0 0 transparent"
+                    }
+                  }
+                },
+                "edge": {
+                  "$type": "shadow",
+                  "$value": {
+                    "color": {
+                      "colorSpace": "srgb",
+                      "components": [
+                        0,
+                        0,
+                        0
+                      ],
+                      "alpha": 0,
+                      "hex": "#000000"
+                    },
+                    "offsetX": {
+                      "value": 0,
+                      "unit": "px"
+                    },
+                    "offsetY": {
+                      "value": 0,
+                      "unit": "px"
+                    },
+                    "blur": {
+                      "value": 0,
+                      "unit": "px"
+                    },
+                    "spread": {
+                      "value": 0,
+                      "unit": "px"
+                    }
+                  },
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-shadow-edge",
+                      "css": "0 0 transparent"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ],
+        "hint": [],
+        "soft": [
+          {
+            "primitives": {
+              "shadow": {
+                "menu": {
+                  "$type": "shadow",
+                  "$value": {
+                    "color": {
+                      "colorSpace": "srgb",
+                      "components": [
+                        0,
+                        0,
+                        0
+                      ],
+                      "alpha": 0.16,
+                      "hex": "#000000"
+                    },
+                    "offsetX": {
+                      "value": 0,
+                      "unit": "px"
+                    },
+                    "offsetY": {
+                      "value": 4,
+                      "unit": "px"
+                    },
+                    "blur": {
+                      "value": 14,
+                      "unit": "px"
+                    },
+                    "spread": {
+                      "value": 0,
+                      "unit": "px"
+                    }
+                  },
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-shadow-menu",
+                      "css": "0 4px 14px rgb(0 0 0 / 0.16)"
+                    }
+                  }
+                },
+                "overlay": {
+                  "$type": "shadow",
+                  "$value": {
+                    "color": {
+                      "colorSpace": "srgb",
+                      "components": [
+                        0,
+                        0,
+                        0
+                      ],
+                      "alpha": 0.2,
+                      "hex": "#000000"
+                    },
+                    "offsetX": {
+                      "value": 0,
+                      "unit": "px"
+                    },
+                    "offsetY": {
+                      "value": 8,
+                      "unit": "px"
+                    },
+                    "blur": {
+                      "value": 24,
+                      "unit": "px"
+                    },
+                    "spread": {
+                      "value": 0,
+                      "unit": "px"
+                    }
+                  },
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-shadow-overlay",
+                      "css": "0 8px 24px rgb(0 0 0 / 0.2)"
+                    }
+                  }
+                },
+                "panel": {
+                  "$type": "shadow",
+                  "$value": {
+                    "color": {
+                      "colorSpace": "srgb",
+                      "components": [
+                        0,
+                        0,
+                        0
+                      ],
+                      "alpha": 0.08,
+                      "hex": "#000000"
+                    },
+                    "offsetX": {
+                      "value": 0,
+                      "unit": "px"
+                    },
+                    "offsetY": {
+                      "value": 2,
+                      "unit": "px"
+                    },
+                    "blur": {
+                      "value": 10,
+                      "unit": "px"
+                    },
+                    "spread": {
+                      "value": 0,
+                      "unit": "px"
+                    }
+                  },
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-shadow-panel",
+                      "css": "0 2px 10px rgb(0 0 0 / 0.08)"
+                    }
+                  }
+                },
+                "lift": {
+                  "$type": "shadow",
+                  "$value": {
+                    "color": {
+                      "colorSpace": "srgb",
+                      "components": [
+                        0,
+                        0,
+                        0
+                      ],
+                      "alpha": 0.12,
+                      "hex": "#000000"
+                    },
+                    "offsetX": {
+                      "value": 0,
+                      "unit": "px"
+                    },
+                    "offsetY": {
+                      "value": 2,
+                      "unit": "px"
+                    },
+                    "blur": {
+                      "value": 6,
+                      "unit": "px"
+                    },
+                    "spread": {
+                      "value": 0,
+                      "unit": "px"
+                    }
+                  },
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-shadow-lift",
+                      "css": "0 2px 6px rgb(0 0 0 / 0.12)"
+                    }
+                  }
+                },
+                "edge": {
+                  "$type": "shadow",
+                  "$value": {
+                    "color": "{semantic.color.scrim}",
+                    "offsetX": {
+                      "value": 6,
+                      "unit": "px"
+                    },
+                    "offsetY": {
+                      "value": 0,
+                      "unit": "px"
+                    },
+                    "blur": {
+                      "value": 10,
+                      "unit": "px"
+                    },
+                    "spread": {
+                      "value": -8,
+                      "unit": "px"
+                    }
+                  },
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-shadow-edge",
+                      "css": "6px 0 10px -8px var(--fh-color-scrim)"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ],
+        "full": [
+          {
+            "primitives": {
+              "shadow": {
+                "menu": {
+                  "$type": "shadow",
+                  "$value": {
+                    "color": {
+                      "colorSpace": "srgb",
+                      "components": [
+                        0,
+                        0,
+                        0
+                      ],
+                      "alpha": 0.5,
+                      "hex": "#000000"
+                    },
+                    "offsetX": {
+                      "value": 0,
+                      "unit": "px"
+                    },
+                    "offsetY": {
+                      "value": 12,
+                      "unit": "px"
+                    },
+                    "blur": {
+                      "value": 32,
+                      "unit": "px"
+                    },
+                    "spread": {
+                      "value": 0,
+                      "unit": "px"
+                    }
+                  },
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-shadow-menu",
+                      "css": "0 12px 32px rgb(0 0 0 / 0.5)"
+                    }
+                  }
+                },
+                "overlay": {
+                  "$type": "shadow",
+                  "$value": {
+                    "color": {
+                      "colorSpace": "srgb",
+                      "components": [
+                        0,
+                        0,
+                        0
+                      ],
+                      "alpha": 0.45,
+                      "hex": "#000000"
+                    },
+                    "offsetX": {
+                      "value": 0,
+                      "unit": "px"
+                    },
+                    "offsetY": {
+                      "value": 18,
+                      "unit": "px"
+                    },
+                    "blur": {
+                      "value": 40,
+                      "unit": "px"
+                    },
+                    "spread": {
+                      "value": 0,
+                      "unit": "px"
+                    }
+                  },
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-shadow-overlay",
+                      "css": "0 18px 40px rgb(0 0 0 / 0.45)"
+                    }
+                  }
+                },
+                "panel": {
+                  "$type": "shadow",
+                  "$value": {
+                    "color": {
+                      "colorSpace": "srgb",
+                      "components": [
+                        0,
+                        0,
+                        0
+                      ],
+                      "alpha": 0.16,
+                      "hex": "#000000"
+                    },
+                    "offsetX": {
+                      "value": 0,
+                      "unit": "px"
+                    },
+                    "offsetY": {
+                      "value": 6,
+                      "unit": "px"
+                    },
+                    "blur": {
+                      "value": 24,
+                      "unit": "px"
+                    },
+                    "spread": {
+                      "value": 0,
+                      "unit": "px"
+                    }
+                  },
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-shadow-panel",
+                      "css": "0 6px 24px rgb(0 0 0 / 0.16)"
+                    }
+                  }
+                },
+                "lift": {
+                  "$type": "shadow",
+                  "$value": [
+                    {
+                      "color": {
+                        "colorSpace": "srgb",
+                        "components": [
+                          0,
+                          0,
+                          0
+                        ],
+                        "alpha": 0.3,
+                        "hex": "#000000"
+                      },
+                      "offsetX": {
+                        "value": 0,
+                        "unit": "px"
+                      },
+                      "offsetY": {
+                        "value": 1,
+                        "unit": "px"
+                      },
+                      "blur": {
+                        "value": 2,
+                        "unit": "px"
+                      },
+                      "spread": {
+                        "value": 0,
+                        "unit": "px"
+                      }
+                    },
+                    {
+                      "color": {
+                        "colorSpace": "srgb",
+                        "components": [
+                          0,
+                          0,
+                          0
+                        ],
+                        "alpha": 0.16,
+                        "hex": "#000000"
+                      },
+                      "offsetX": {
+                        "value": 0,
+                        "unit": "px"
+                      },
+                      "offsetY": {
+                        "value": 3,
+                        "unit": "px"
+                      },
+                      "blur": {
+                        "value": 8,
+                        "unit": "px"
+                      },
+                      "spread": {
+                        "value": 0,
+                        "unit": "px"
+                      }
+                    }
+                  ],
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-shadow-lift",
+                      "css": "0 1px 2px rgb(0 0 0 / 0.3), 0 3px 8px rgb(0 0 0 / 0.16)"
+                    }
+                  }
+                },
+                "edge": {
+                  "$type": "shadow",
+                  "$value": {
+                    "color": "{semantic.color.scrim}",
+                    "offsetX": {
+                      "value": 8,
+                      "unit": "px"
+                    },
+                    "offsetY": {
+                      "value": 0,
+                      "unit": "px"
+                    },
+                    "blur": {
+                      "value": 12,
+                      "unit": "px"
+                    },
+                    "spread": {
+                      "value": -10,
+                      "unit": "px"
+                    }
+                  },
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-shadow-edge",
+                      "css": "8px 0 12px -10px var(--fh-color-scrim)"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "default": "hint"
+    },
+    "card-media": {
+      "description": "The card-media lever (data-fh-card-media); the base theme uses wide.",
+      "contexts": {
+        "wide": [],
+        "classic": [
+          {
+            "config": {
+              "card": {
+                "media-ratio": {
+                  "$value": "4 / 3",
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-card-media-ratio",
+                      "css": "4 / 3",
+                      "why": "no format type for \"4 / 3\""
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ],
+        "square": [
+          {
+            "config": {
+              "card": {
+                "media-ratio": {
+                  "$type": "number",
+                  "$value": 1,
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-card-media-ratio",
+                      "css": "1"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ],
+        "portrait": [
+          {
+            "config": {
+              "card": {
+                "media-ratio": {
+                  "$value": "3 / 4",
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-card-media-ratio",
+                      "css": "3 / 4",
+                      "why": "no format type for \"3 / 4\""
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "default": "wide"
+    },
+    "card-content": {
+      "description": "The card-content lever (data-fh-card-content); the base theme uses default.",
+      "contexts": {
+        "default": [],
+        "plain": [
+          {
+            "config": {
+              "card": {
+                "content": {
+                  "$value": "plain",
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-card-content",
+                      "css": "plain",
+                      "why": "no format type for \"plain\""
+                    }
+                  }
+                },
+                "content-bg": {
+                  "$value": "initial",
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-card-content-bg",
+                      "css": "initial",
+                      "why": "no format type for \"initial\""
+                    }
+                  }
+                },
+                "content-backdrop": {
+                  "$value": "initial",
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-card-content-backdrop",
+                      "css": "initial",
+                      "why": "no format type for \"initial\""
+                    }
+                  }
+                },
+                "content-border": {
+                  "$value": "initial",
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-card-content-border",
+                      "css": "initial",
+                      "why": "no format type for \"initial\""
+                    }
+                  }
+                },
+                "content-radius": {
+                  "$value": "initial",
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-card-content-radius",
+                      "css": "initial",
+                      "why": "no format type for \"initial\""
+                    }
+                  }
+                },
+                "content-pad": {
+                  "$value": "initial",
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-card-content-pad",
+                      "css": "initial",
+                      "why": "no format type for \"initial\""
+                    }
+                  }
+                },
+                "content-inset": {
+                  "$value": "initial",
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-card-content-inset",
+                      "css": "initial",
+                      "why": "no format type for \"initial\""
+                    }
+                  }
+                },
+                "content-overlap": {
+                  "$value": "initial",
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-card-content-overlap",
+                      "css": "initial",
+                      "why": "no format type for \"initial\""
+                    }
+                  }
+                },
+                "content-scrim": {
+                  "$value": "initial",
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-card-content-scrim",
+                      "css": "initial",
+                      "why": "no format type for \"initial\""
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ],
+        "frost": [
+          {
+            "config": {
+              "card": {
+                "content": {
+                  "$value": "frost",
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-card-content",
+                      "css": "frost",
+                      "why": "no format type for \"frost\""
+                    }
+                  }
+                },
+                "content-bg": {
+                  "$value": "oklch(from currentColor clamp(0.14, (0.55 - l) * 999, 0.99) calc(c * 0.2) h / 0.55)",
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-card-content-bg",
+                      "css": "oklch(from currentColor clamp(0.14, (0.55 - l) * 999, 0.99) calc(c * 0.2) h / 0.55)",
+                      "why": "no format type for oklch()"
+                    }
+                  }
+                },
+                "content-backdrop": {
+                  "$value": "blur(18px) saturate(1.5)",
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-card-content-backdrop",
+                      "css": "blur(18px) saturate(1.5)",
+                      "why": "no format type for blur()"
+                    }
+                  }
+                },
+                "content-border": {
+                  "$value": "oklch(from currentColor l c h / 0.16)",
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-card-content-border",
+                      "css": "oklch(from currentColor l c h / 0.16)",
+                      "why": "no format type for oklch()"
+                    }
+                  }
+                },
+                "content-radius": {
+                  "$type": "dimension",
+                  "$value": "{primitives.radius.md}",
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-card-content-radius",
+                      "css": "var(--fh-radius-md)"
+                    }
+                  }
+                },
+                "content-pad": {
+                  "$type": "dimension",
+                  "$value": "{primitives.space.6}",
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-card-content-pad",
+                      "css": "var(--fh-space-6)"
+                    }
+                  }
+                },
+                "content-inset": {
+                  "$type": "dimension",
+                  "$value": "{primitives.space.5}",
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-card-content-inset",
+                      "css": "var(--fh-space-5)"
+                    }
+                  }
+                },
+                "content-overlap": {
+                  "$type": "dimension",
+                  "$value": {
+                    "value": 4.5,
+                    "unit": "rem"
+                  },
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-card-content-overlap",
+                      "css": "4.5rem"
+                    }
+                  }
+                },
+                "content-scrim": {
+                  "$value": "none",
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-card-content-scrim",
+                      "css": "none",
+                      "why": "no format type for \"none\""
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "default": "default"
+    },
+    "button": {
+      "description": "The button lever (data-fh-button); the base theme uses flat.",
+      "contexts": {
+        "convex": [
+          {
+            "config": {
+              "button": {
+                "radius": {
+                  "$type": "dimension",
+                  "$value": "{primitives.radius.sm}",
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-button-radius",
+                      "css": "var(--fh-radius-sm)"
+                    }
+                  }
+                },
+                "sheen": {
+                  "$type": "number",
+                  "$value": 1,
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-button-sheen",
+                      "css": "1"
+                    }
+                  }
+                },
+                "shadow": {
+                  "$type": "shadow",
+                  "$value": "{primitives.shadow.convex}",
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-button-shadow",
+                      "css": "var(--fh-shadow-convex)"
+                    }
+                  }
+                },
+                "shadow-hover": {
+                  "$type": "shadow",
+                  "$value": "{primitives.shadow.convex-hover}",
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-button-shadow-hover",
+                      "css": "var(--fh-shadow-convex-hover)"
+                    }
+                  }
+                },
+                "shadow-active": {
+                  "$type": "shadow",
+                  "$value": "{primitives.shadow.convex-active}",
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-button-shadow-active",
+                      "css": "var(--fh-shadow-convex-active)"
+                    }
+                  }
+                },
+                "lift": {
+                  "$type": "dimension",
+                  "$value": {
+                    "value": -1,
+                    "unit": "px"
+                  },
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-button-lift",
+                      "css": "-1px"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ],
+        "flat": [],
+        "soft": [
+          {
+            "config": {
+              "button": {
+                "radius": {
+                  "$type": "dimension",
+                  "$value": "{primitives.radius.md}",
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-button-radius",
+                      "css": "var(--fh-radius-md)"
+                    }
+                  }
+                },
+                "sheen": {
+                  "$type": "number",
+                  "$value": 0.4,
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-button-sheen",
+                      "css": "0.4"
+                    }
+                  }
+                },
+                "shadow": {
+                  "$type": "shadow",
+                  "$value": "{primitives.shadow.raised}",
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-button-shadow",
+                      "css": "var(--fh-shadow-raised)"
+                    }
+                  }
+                },
+                "shadow-hover": {
+                  "$type": "shadow",
+                  "$value": "{primitives.shadow.convex-hover}",
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-button-shadow-hover",
+                      "css": "var(--fh-shadow-convex-hover)"
+                    }
+                  }
+                },
+                "shadow-active": {
+                  "$type": "shadow",
+                  "$value": "{primitives.shadow.convex-active}",
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-button-shadow-active",
+                      "css": "var(--fh-shadow-convex-active)"
+                    }
+                  }
+                },
+                "lift": {
+                  "$type": "dimension",
+                  "$value": {
+                    "value": -1,
+                    "unit": "px"
+                  },
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-button-lift",
+                      "css": "-1px"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ],
+        "pill": [
+          {
+            "config": {
+              "button": {
+                "radius": {
+                  "$type": "dimension",
+                  "$value": "{primitives.radius.pill}",
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-button-radius",
+                      "css": "var(--fh-radius-pill)"
+                    }
+                  }
+                },
+                "sheen": {
+                  "$type": "number",
+                  "$value": 0.6,
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-button-sheen",
+                      "css": "0.6"
+                    }
+                  }
+                },
+                "shadow": {
+                  "$type": "shadow",
+                  "$value": "{primitives.shadow.convex}",
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-button-shadow",
+                      "css": "var(--fh-shadow-convex)"
+                    }
+                  }
+                },
+                "shadow-hover": {
+                  "$type": "shadow",
+                  "$value": "{primitives.shadow.convex-hover}",
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-button-shadow-hover",
+                      "css": "var(--fh-shadow-convex-hover)"
+                    }
+                  }
+                },
+                "shadow-active": {
+                  "$type": "shadow",
+                  "$value": "{primitives.shadow.convex-active}",
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-button-shadow-active",
+                      "css": "var(--fh-shadow-convex-active)"
+                    }
+                  }
+                },
+                "lift": {
+                  "$type": "dimension",
+                  "$value": {
+                    "value": -1,
+                    "unit": "px"
+                  },
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-button-lift",
+                      "css": "-1px"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ],
+        "sharp": [
+          {
+            "config": {
+              "button": {
+                "radius": {
+                  "$type": "dimension",
+                  "$value": "{primitives.radius.none}",
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-button-radius",
+                      "css": "var(--fh-radius-none)"
+                    }
+                  }
+                },
+                "sheen": {
+                  "$type": "number",
+                  "$value": 0,
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-button-sheen",
+                      "css": "0"
+                    }
+                  }
+                },
+                "shadow": {
+                  "$value": "none",
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-button-shadow",
+                      "css": "none",
+                      "why": "no format type for \"none\""
+                    }
+                  }
+                },
+                "shadow-hover": {
+                  "$value": "none",
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-button-shadow-hover",
+                      "css": "none",
+                      "why": "no format type for \"none\""
+                    }
+                  }
+                },
+                "shadow-active": {
+                  "$value": "none",
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-button-shadow-active",
+                      "css": "none",
+                      "why": "no format type for \"none\""
+                    }
+                  }
+                },
+                "lift": {
+                  "$type": "dimension",
+                  "$value": {
+                    "value": 0,
+                    "unit": "px"
+                  },
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-button-lift",
+                      "css": "0px"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "default": "flat"
+    },
+    "chip": {
+      "description": "The chip lever (data-fh-chip); the base theme uses dashed.",
+      "contexts": {
+        "dashed": [],
+        "solid": [
+          {
+            "config": {
+              "chip": {
+                "border-style": {
+                  "$type": "strokeStyle",
+                  "$value": "solid",
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-chip-border-style",
+                      "css": "solid"
+                    }
+                  }
+                },
+                "radius": {
+                  "$type": "dimension",
+                  "$value": "{primitives.radius.pill}",
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-chip-radius",
+                      "css": "var(--fh-radius-pill)"
+                    }
+                  }
+                },
+                "bg": {
+                  "$type": "color",
+                  "$value": {
+                    "colorSpace": "srgb",
+                    "components": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "alpha": 0,
+                    "hex": "#000000"
+                  },
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-chip-bg",
+                      "css": "transparent"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ],
+        "soft": [
+          {
+            "config": {
+              "chip": {
+                "border-style": {
+                  "$type": "strokeStyle",
+                  "$value": "solid",
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-chip-border-style",
+                      "css": "solid"
+                    }
+                  }
+                },
+                "radius": {
+                  "$type": "dimension",
+                  "$value": "{primitives.radius.md}",
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-chip-radius",
+                      "css": "var(--fh-radius-md)"
+                    }
+                  }
+                },
+                "bg": {
+                  "$value": "color-mix(in oklab, var(--fh-tone) 10%, transparent)",
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-chip-bg",
+                      "css": "color-mix(in oklab, var(--fh-tone) 10%, transparent)",
+                      "why": "no format type for color-mix()"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ],
+        "underline": [
+          {
+            "config": {
+              "chip": {
+                "border-style": {
+                  "$value": "none",
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-chip-border-style",
+                      "css": "none",
+                      "why": "no format type for \"none\""
+                    }
+                  }
+                },
+                "radius": {
+                  "$type": "dimension",
+                  "$value": {
+                    "value": 0,
+                    "unit": "px"
+                  },
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-chip-radius",
+                      "css": "0"
+                    }
+                  }
+                },
+                "bg": {
+                  "$type": "color",
+                  "$value": {
+                    "colorSpace": "srgb",
+                    "components": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "alpha": 0,
+                    "hex": "#000000"
+                  },
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-chip-bg",
+                      "css": "transparent"
+                    }
+                  }
+                },
+                "underline": {
+                  "$type": "dimension",
+                  "$value": {
+                    "value": 2,
+                    "unit": "px"
+                  },
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-chip-underline",
+                      "css": "2px"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "default": "dashed"
+    },
+    "radius": {
+      "description": "The radius lever (data-fh-radius); the base theme uses default.",
+      "contexts": {
+        "default": [],
+        "sharp": [
+          {
+            "primitives": {
+              "radius": {
+                "sm": {
+                  "$type": "dimension",
+                  "$value": {
+                    "value": 0,
+                    "unit": "px"
+                  },
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-radius-sm",
+                      "css": "0"
+                    }
+                  }
+                },
+                "md": {
+                  "$type": "dimension",
+                  "$value": {
+                    "value": 0,
+                    "unit": "px"
+                  },
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-radius-md",
+                      "css": "0"
+                    }
+                  }
+                },
+                "lg": {
+                  "$type": "dimension",
+                  "$value": {
+                    "value": 0,
+                    "unit": "px"
+                  },
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-radius-lg",
+                      "css": "0"
+                    }
+                  }
+                },
+                "xl": {
+                  "$type": "dimension",
+                  "$value": {
+                    "value": 0,
+                    "unit": "px"
+                  },
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-radius-xl",
+                      "css": "0"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ],
+        "soft": [
+          {
+            "primitives": {
+              "radius": {
+                "sm": {
+                  "$type": "dimension",
+                  "$value": {
+                    "value": 6,
+                    "unit": "px"
+                  },
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-radius-sm",
+                      "css": "6px"
+                    }
+                  }
+                },
+                "md": {
+                  "$type": "dimension",
+                  "$value": {
+                    "value": 10,
+                    "unit": "px"
+                  },
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-radius-md",
+                      "css": "10px"
+                    }
+                  }
+                },
+                "lg": {
+                  "$type": "dimension",
+                  "$value": {
+                    "value": 1,
+                    "unit": "rem"
+                  },
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-radius-lg",
+                      "css": "1rem"
+                    }
+                  }
+                },
+                "xl": {
+                  "$type": "dimension",
+                  "$value": {
+                    "value": 1.25,
+                    "unit": "rem"
+                  },
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-radius-xl",
+                      "css": "1.25rem"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ],
+        "round": [
+          {
+            "primitives": {
+              "radius": {
+                "sm": {
+                  "$type": "dimension",
+                  "$value": {
+                    "value": 999,
+                    "unit": "px"
+                  },
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-radius-sm",
+                      "css": "999px"
+                    }
+                  }
+                },
+                "md": {
+                  "$type": "dimension",
+                  "$value": {
+                    "value": 1,
+                    "unit": "rem"
+                  },
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-radius-md",
+                      "css": "1rem"
+                    }
+                  }
+                },
+                "lg": {
+                  "$type": "dimension",
+                  "$value": {
+                    "value": 1.5,
+                    "unit": "rem"
+                  },
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-radius-lg",
+                      "css": "1.5rem"
+                    }
+                  }
+                },
+                "xl": {
+                  "$type": "dimension",
+                  "$value": {
+                    "value": 2,
+                    "unit": "rem"
+                  },
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-radius-xl",
+                      "css": "2rem"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "default": "default"
+    },
+    "cursor": {
+      "description": "The cursor lever (data-fh-cursor); the base theme uses default.",
+      "contexts": {
+        "default": [],
+        "system": [
+          {
+            "config": {
+              "cursor": {
+                "$root": {
+                  "$value": "default",
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-cursor",
+                      "css": "default",
+                      "why": "no format type for \"default\""
+                    }
+                  }
+                },
+                "action": {
+                  "$value": "pointer",
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-cursor-action",
+                      "css": "pointer",
+                      "why": "no format type for \"pointer\""
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "default": "default"
+    },
+    "rows": {
+      "description": "The rows lever (data-fh-rows); the base theme uses md.",
+      "contexts": {
+        "sm": [
+          {
+            "config": {
+              "row": {
+                "pad": {
+                  "$type": "dimension",
+                  "$value": "{primitives.space.4}",
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-row-pad",
+                      "css": "var(--fh-space-4)"
+                    }
+                  }
+                },
+                "media": {
+                  "$type": "dimension",
+                  "$value": {
+                    "value": 1.5,
+                    "unit": "rem"
+                  },
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-row-media",
+                      "css": "1.5rem"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ],
+        "md": [],
+        "lg": [
+          {
+            "config": {
+              "row": {
+                "pad": {
+                  "$type": "dimension",
+                  "$value": "{primitives.space.6}",
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-row-pad",
+                      "css": "var(--fh-space-6)"
+                    }
+                  }
+                },
+                "media": {
+                  "$type": "dimension",
+                  "$value": {
+                    "value": 2.75,
+                    "unit": "rem"
+                  },
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-row-media",
+                      "css": "2.75rem"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ],
+        "xl": [
+          {
+            "config": {
+              "row": {
+                "pad": {
+                  "$type": "dimension",
+                  "$value": "{primitives.space.7}",
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-row-pad",
+                      "css": "var(--fh-space-7)"
+                    }
+                  }
+                },
+                "media": {
+                  "$type": "dimension",
+                  "$value": {
+                    "value": 3.5,
+                    "unit": "rem"
+                  },
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-row-media",
+                      "css": "3.5rem"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "default": "md"
+    },
+    "table": {
+      "description": "The table lever (data-fh-table); the base theme uses lined.",
+      "contexts": {
+        "lined": [],
+        "zebra": [
+          {
+            "config": {
+              "table": {
+                "zebra": {
+                  "$value": "color-mix(in oklab, var(--fh-color-text) 4%, transparent)",
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-table-zebra",
+                      "css": "color-mix(in oklab, var(--fh-color-text) 4%, transparent)",
+                      "why": "no format type for color-mix()"
+                    }
+                  }
+                },
+                "rule": {
+                  "$type": "color",
+                  "$value": {
+                    "colorSpace": "srgb",
+                    "components": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "alpha": 0,
+                    "hex": "#000000"
+                  },
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-table-rule",
+                      "css": "transparent"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ],
+        "borderless": [
+          {
+            "config": {
+              "table": {
+                "zebra": {
+                  "$type": "color",
+                  "$value": {
+                    "colorSpace": "srgb",
+                    "components": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "alpha": 0,
+                    "hex": "#000000"
+                  },
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-table-zebra",
+                      "css": "transparent"
+                    }
+                  }
+                },
+                "rule": {
+                  "$type": "color",
+                  "$value": {
+                    "colorSpace": "srgb",
+                    "components": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "alpha": 0,
+                    "hex": "#000000"
+                  },
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-table-rule",
+                      "css": "transparent"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "default": "lined"
+    },
+    "type": {
+      "description": "The type lever (data-fh-type); the base theme uses default.",
+      "contexts": {
+        "default": [],
+        "geist": [
+          {
+            "primitives": {
+              "font": {
+                "sans": {
+                  "$type": "fontFamily",
+                  "$value": [
+                    "Geist",
+                    "ui-sans-serif",
+                    "system-ui",
+                    "-apple-system",
+                    "Segoe UI",
+                    "sans-serif"
+                  ],
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-font-sans",
+                      "css": "\"Geist\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif"
+                    }
+                  }
+                },
+                "display": {
+                  "$type": "fontFamily",
+                  "$value": [
+                    "Geist",
+                    "ui-sans-serif",
+                    "system-ui",
+                    "-apple-system",
+                    "Segoe UI",
+                    "sans-serif"
+                  ],
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-font-display",
+                      "css": "\"Geist\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif"
+                    }
+                  }
+                }
+              },
+              "tracking": {
+                "tight": {
+                  "$value": "-0.04em",
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-tracking-tight",
+                      "css": "-0.04em",
+                      "why": "dimensions are px or rem only, not em"
+                    }
+                  }
+                },
+                "snug": {
+                  "$value": "-0.03em",
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-tracking-snug",
+                      "css": "-0.03em",
+                      "why": "dimensions are px or rem only, not em"
+                    }
+                  }
+                },
+                "heading": {
+                  "$value": "-0.02em",
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-tracking-heading",
+                      "css": "-0.02em",
+                      "why": "dimensions are px or rem only, not em"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ],
+        "inter": [
+          {
+            "primitives": {
+              "font": {
+                "sans": {
+                  "$type": "fontFamily",
+                  "$value": [
+                    "Inter",
+                    "ui-sans-serif",
+                    "system-ui",
+                    "-apple-system",
+                    "Segoe UI",
+                    "sans-serif"
+                  ],
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-font-sans",
+                      "css": "\"Inter\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif"
+                    }
+                  }
+                },
+                "display": {
+                  "$type": "fontFamily",
+                  "$value": [
+                    "Inter",
+                    "ui-sans-serif",
+                    "system-ui",
+                    "-apple-system",
+                    "Segoe UI",
+                    "sans-serif"
+                  ],
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-font-display",
+                      "css": "\"Inter\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif"
+                    }
+                  }
+                }
+              },
+              "tracking": {
+                "tight": {
+                  "$value": "-0.035em",
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-tracking-tight",
+                      "css": "-0.035em",
+                      "why": "dimensions are px or rem only, not em"
+                    }
+                  }
+                },
+                "snug": {
+                  "$value": "-0.025em",
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-tracking-snug",
+                      "css": "-0.025em",
+                      "why": "dimensions are px or rem only, not em"
+                    }
+                  }
+                },
+                "heading": {
+                  "$value": "-0.02em",
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-tracking-heading",
+                      "css": "-0.02em",
+                      "why": "dimensions are px or rem only, not em"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ],
+        "hanken": [
+          {
+            "primitives": {
+              "font": {
+                "sans": {
+                  "$type": "fontFamily",
+                  "$value": [
+                    "Hanken Grotesk",
+                    "ui-sans-serif",
+                    "system-ui",
+                    "-apple-system",
+                    "Segoe UI",
+                    "sans-serif"
+                  ],
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-font-sans",
+                      "css": "\"Hanken Grotesk\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif"
+                    }
+                  }
+                },
+                "display": {
+                  "$type": "fontFamily",
+                  "$value": [
+                    "Hanken Grotesk",
+                    "ui-sans-serif",
+                    "system-ui",
+                    "-apple-system",
+                    "Segoe UI",
+                    "sans-serif"
+                  ],
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-font-display",
+                      "css": "\"Hanken Grotesk\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif"
+                    }
+                  }
+                }
+              },
+              "tracking": {
+                "tight": {
+                  "$value": "-0.05em",
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-tracking-tight",
+                      "css": "-0.05em",
+                      "why": "dimensions are px or rem only, not em"
+                    }
+                  }
+                },
+                "snug": {
+                  "$value": "-0.04em",
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-tracking-snug",
+                      "css": "-0.04em",
+                      "why": "dimensions are px or rem only, not em"
+                    }
+                  }
+                },
+                "heading": {
+                  "$value": "-0.03em",
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-tracking-heading",
+                      "css": "-0.03em",
+                      "why": "dimensions are px or rem only, not em"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ],
+        "archivo": [
+          {
+            "primitives": {
+              "font": {
+                "sans": {
+                  "$type": "fontFamily",
+                  "$value": [
+                    "Archivo",
+                    "ui-sans-serif",
+                    "system-ui",
+                    "-apple-system",
+                    "Segoe UI",
+                    "sans-serif"
+                  ],
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-font-sans",
+                      "css": "\"Archivo\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif"
+                    }
+                  }
+                },
+                "display": {
+                  "$type": "fontFamily",
+                  "$value": [
+                    "Archivo",
+                    "ui-sans-serif",
+                    "system-ui",
+                    "-apple-system",
+                    "Segoe UI",
+                    "sans-serif"
+                  ],
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-font-display",
+                      "css": "\"Archivo\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif"
+                    }
+                  }
+                }
+              },
+              "tracking": {
+                "tight": {
+                  "$value": "-0.03em",
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-tracking-tight",
+                      "css": "-0.03em",
+                      "why": "dimensions are px or rem only, not em"
+                    }
+                  }
+                },
+                "snug": {
+                  "$value": "-0.025em",
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-tracking-snug",
+                      "css": "-0.025em",
+                      "why": "dimensions are px or rem only, not em"
+                    }
+                  }
+                },
+                "heading": {
+                  "$value": "-0.02em",
+                  "$extensions": {
+                    "design.firehorse": {
+                      "var": "--fh-tracking-heading",
+                      "css": "-0.02em",
+                      "why": "dimensions are px or rem only, not em"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "default": "default"
+    }
+  },
+  "resolutionOrder": [
+    {
+      "$ref": "#/sets/firehorse"
+    },
+    {
+      "$ref": "#/modifiers/scheme"
+    },
+    {
+      "$ref": "#/modifiers/density"
+    },
+    {
+      "$ref": "#/modifiers/avatar"
+    },
+    {
+      "$ref": "#/modifiers/avatar-person"
+    },
+    {
+      "$ref": "#/modifiers/avatar-entity"
+    },
+    {
+      "$ref": "#/modifiers/card"
+    },
+    {
+      "$ref": "#/modifiers/shadow"
+    },
+    {
+      "$ref": "#/modifiers/card-media"
+    },
+    {
+      "$ref": "#/modifiers/card-content"
+    },
+    {
+      "$ref": "#/modifiers/button"
+    },
+    {
+      "$ref": "#/modifiers/chip"
+    },
+    {
+      "$ref": "#/modifiers/radius"
+    },
+    {
+      "$ref": "#/modifiers/cursor"
+    },
+    {
+      "$ref": "#/modifiers/rows"
+    },
+    {
+      "$ref": "#/modifiers/table"
+    },
+    {
+      "$ref": "#/modifiers/type"
+    }
+  ]
+}

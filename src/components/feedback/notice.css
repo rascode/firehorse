@@ -7,7 +7,7 @@
  *
  *   <div class="fh-notice fh-notice--hatched" data-fh="EMP-2.1">
  *     <span class="fh-cube fh-cube--icon fh-cube--outline" data-tone="violet" data-fh="CUB" data-fh-slot="icon"><i class="fh-icon fh-icon--mailbox" aria-hidden="true"></i></span>
- *     <h4 class="fh-notice__title">No leads yet</h4>
+ *     <p class="fh-notice__title">No leads yet</p>
  *     <p class="fh-notice__text">When your agent answers its first inquiry, it shows up here.</p>
  *     <a class="fh-button fh-button--etched" href="…" data-fh="BTN" data-fh-slot="actions">Send a test lead</a>
  *   </div>

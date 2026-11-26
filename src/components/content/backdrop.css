@@ -62,7 +62,7 @@
     /* The etched contours, very faint. */
     &::after {
       background-color: var(--fh-color-text);
-      mask: var(--fh-backdrop-art, url("art/etch-contours.svg")) center / cover no-repeat;
+      mask: var(--fh-backdrop-art, url("../../art/etch-contours.svg")) center / cover no-repeat;
       opacity: var(--_art-op);
     }
   }
