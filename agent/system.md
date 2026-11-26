@@ -3,7 +3,9 @@
 > Firehorse is a dark-first, container-native CSS design system (v1.1, MIT).
 > Read this file before writing any markup or CSS with it. Component markup
 > lives in [`components.md`](components.md). Every token is in
-> [`tokens.json`](https://firehorse.design/tokens.json).
+> [`tokens.json`](https://firehorse.design/tokens.json) (W3C Design Tokens format 2025.10; the CSS variable is
+> `$extensions["design.firehorse"].var`), with light, density and the lever presets in
+> [`tokens.resolver.json`](https://firehorse.design/tokens.resolver.json).
 
 kind: system-index · version: 1.1.0 · package: `@rascode/firehorse`
 home: https://firehorse.design · source: https://github.com/rascode/firehorse

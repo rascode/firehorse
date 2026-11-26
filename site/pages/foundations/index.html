@@ -518,4 +518,37 @@
           <tbody id="token-rows"><tr><td colspan="3" class="fh-muted">Loading tokens.json…</td></tr></tbody>
         </table>
       </div>
+      <h3 class="fh-h5">Use with Style Dictionary</h3>
+      <p><a class="fh-link" href="tokens.json">tokens.json</a> is the W3C Design Tokens format (2025.10): groups by tier and group (<code>primitives.gray.1000</code>), aliases (<code>{primitives.gray.950}</code>) and the format's values (a colour as colour space, components and hex; a length as value and unit), so Style Dictionary, Figma plugins and other tools read it as is. It holds the dark scheme at standard density with the base theme's settings. <a class="fh-link" href="tokens.resolver.json">tokens.resolver.json</a> adds light, the densities and every lever preset as contexts: each lists only the tokens it changes. Each token's CSS variable, tier and lever are in <code>$extensions["design.firehorse"]</code>. A value the format has no type for (<code>color-mix()</code>, <code>clamp()</code>, an icon) keeps its CSS as <code>$value</code> and has no <code>$type</code>.</p>
+      <figure class="site-window site-terminal">
+        <div class="site-window__bar"><span>build-tokens.mjs</span></div>
+        <div class="site-window__body"><pre class="site-pre"><code><span class="c">// npm i -D style-dictionary, with Firehorse installed</span>
+import { readFileSync } from "node:fs";
+import StyleDictionary from "style-dictionary";
+
+const dir = "node_modules/@rascode/firehorse/dist/";
+const read = (f) =&gt; JSON.parse(readFileSync(dir + f, "utf8"));
+const { modifiers } = read("tokens.resolver.json");
+
+<span class="c">// A context lists only the tokens it changes: lay it over tokens.json (here: light, compress).</span>
+const merge = (a, b) =&gt; {
+  for (const [k, v] of Object.entries(b))
+    a[k] = v &amp;&amp; typeof v === "object" &amp;&amp; !Array.isArray(v) &amp;&amp; !("$value" in v) ? merge(a[k] ?? {}, v) : v;
+  return a;
+};
+const tokens = [...modifiers.scheme.contexts.light, ...modifiers.density.contexts.compress].reduce(merge, read("tokens.json"));
+
+<span class="c">// Name each variable as Firehorse does: --fh-gray-1000, not --primitives-gray-1000.</span>
+StyleDictionary.registerTransform({
+  name: "name/firehorse", type: "name",
+  transform: (t) =&gt; t.$extensions["design.firehorse"].var.slice(2),
+});
+await new StyleDictionary({
+  tokens,
+  platforms: { css: {
+    transforms: ["name/firehorse", "color/css", "size/rem", "time/seconds", "cubicBezier/css", "fontFamily/css", "shadow/css/shorthand"],
+    files: [{ destination: "build/firehorse-tokens.css", format: "css/variables" }],
+  } },
+}).buildAllPlatforms();</code></pre></div>
+      </figure>
     </section>

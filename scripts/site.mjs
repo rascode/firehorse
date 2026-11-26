@@ -17,7 +17,8 @@ rmSync(out, { recursive: true, force: true });
 for (const d of ["", "themes", "agent"]) mkdirSync(join(out, d), { recursive: true });
 
 const cp = (from, to = from) => copyFileSync(join(root, from), join(out, to));
-const tokenCount = Object.keys(JSON.parse(readFileSync(join(root, "dist/tokens.json"), "utf8")).tokens).length;
+const { flattenDtcg } = await import("./tokens-dtcg.mjs");
+const tokenCount = Object.keys(flattenDtcg(JSON.parse(readFileSync(join(root, "dist/tokens.json"), "utf8")))).length;
 const gzipKb = (gzipSync(readFileSync(join(root, "dist/firehorse.min.css"))).length / 1024).toFixed(1);
 const schemaMap = JSON.parse(readFileSync(join(root, "schema/mappings.json"), "utf8"));
 const esc = (v) => String(v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -178,6 +179,7 @@ if (existsSync(join(root, "site/img/samples"))) {
   for (const f of readdirSync(join(root, "site/img/samples"))) cp(`site/img/samples/${f}`, `img/samples/${f}`);
 }
 cp("dist/tokens.json", "tokens.json");
+cp("dist/tokens.resolver.json", "tokens.resolver.json");
 cp("site/favicon.svg", "favicon.svg");
 cp("dist/themes.css", "themes.css");
 cp("dist/themes.json", "themes.json");
@@ -222,7 +224,7 @@ Use it by linking ${base}/firehorse.css (or \`npm i ${base}/npm/firehorse-${pkg.
 - [Firehorse Index](${base}/agent/index.md): a stable ID for every component, group and variant (CHP, CHP-1, CHP-1.2…). When a person names an ID, look it up here and use that markup
 - [Structured data](${base}/agent/schema.md): which components map to which Schema.org types, and how to generate and check the JSON-LD
 - [Index registry](${base}/index.json): every family and variant with name, classes and markup, as JSON
-- [Design tokens](${base}/tokens.json): all ${Object.keys(JSON.parse(readFileSync(join(root, "dist/tokens.json"), "utf8")).tokens).length} tokens with value, type, tier and group
+- [Design tokens](${base}/tokens.json): all ${tokenCount} tokens in the W3C Design Tokens format (2025.10), with [the resolver](${base}/tokens.resolver.json) for light, density and the lever presets
 
 ## Stylesheets
 
@@ -253,7 +255,7 @@ writeFileSync(join(out, "llms-full.txt"),
 writeFileSync(join(out, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${base}/sitemap.xml\n`);
 writeFileSync(join(out, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[...docPages.map((p) => p.path), "/playground.html", "/stable/"].filter((u) => docPages.some((p) => p.path === u) || isLivePage(u)).map((u) => `  <url><loc>${base}${u}</loc></url>`).concat(stablePosts.map((p) => `  <url><loc>${base}/stable/${p.slug}/</loc><lastmod>${p.date}</lastmod></url>`)).join("\n")}\n</urlset>\n`);
 // Cloudflare Pages / Workers static assets headers
-writeFileSync(join(out, "_headers"), `/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n/*.css\n  Access-Control-Allow-Origin: *\n  Cache-Control: public, max-age=3600\n/tokens.json\n  Access-Control-Allow-Origin: *\n/themes.json\n  Access-Control-Allow-Origin: *\n/schema.json\n  Access-Control-Allow-Origin: *\n/index.json\n  Access-Control-Allow-Origin: *\n/llms*.txt\n  Access-Control-Allow-Origin: *\n  Content-Type: text/plain; charset=utf-8\n/agent/*\n  Access-Control-Allow-Origin: *\n  Content-Type: text/markdown; charset=utf-8\n`);
+writeFileSync(join(out, "_headers"), `/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n/*.css\n  Access-Control-Allow-Origin: *\n  Cache-Control: public, max-age=3600\n/tokens.json\n  Access-Control-Allow-Origin: *\n/tokens.resolver.json\n  Access-Control-Allow-Origin: *\n/themes.json\n  Access-Control-Allow-Origin: *\n/schema.json\n  Access-Control-Allow-Origin: *\n/index.json\n  Access-Control-Allow-Origin: *\n/llms*.txt\n  Access-Control-Allow-Origin: *\n  Content-Type: text/plain; charset=utf-8\n/agent/*\n  Access-Control-Allow-Origin: *\n  Content-Type: text/markdown; charset=utf-8\n`);
 
 // Artifact preview variant: body-only page (the host adds the document skeleton).
 const html = fill(render(docPages.find((p) => p.path === "/"), ctx));

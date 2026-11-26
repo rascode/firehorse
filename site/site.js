@@ -220,7 +220,22 @@
    * links you can follow; clicking a name copies var(--name). */
   const rows = $("#token-rows");
   if (rows) {
-    fetch("/tokens.json").then((r) => r.json()).then(({ tokens }) => {
+    // tokens.json is the W3C Design Tokens format (2025.10): walk its groups. Each token's CSS variable, tier, group
+    // and CSS value are in $extensions["design.firehorse"]; $value is the format's value (an alias, a colour object…).
+    const flatten = (doc) => {
+      const out = {};
+      const walk = (o, path) => {
+        for (const [k, v] of Object.entries(o)) {
+          if ((k.startsWith("$") && k !== "$root") || !v || typeof v !== "object") continue;
+          const f = v.$extensions?.["design.firehorse"];
+          if ("$value" in v && f?.var) out[f.var] = { $value: f.css ?? "", $type: v.$type ?? null, tier: f.tier, group: f.group, kind: f.kind, path: [...path, k].join("."), format: v.$value };
+          else walk(v, [...path, k]);
+        }
+      };
+      walk(doc, []);
+      return out;
+    };
+    fetch("/tokens.json").then((r) => r.json()).then(flatten).then((tokens) => {
       // Primitives, then semantic, then component; each group kept together.
       const tierOrder = { primitives: 0, semantic: 1, config: 2 }, groupOrder = new Map();
       Object.values(tokens).forEach((t) => { const g = `${t.tier}·${t.group}`; if (!groupOrder.has(g)) groupOrder.set(g, groupOrder.size); });
@@ -239,20 +254,22 @@
         if (t.$type === "dimension" && /radius/.test(n)) return `<span class="site-tok__radius" style="border-radius: var(${n})"></span>`;
         if (t.$type === "dimension") return `<span class="site-tok__bar"><i style="inline-size: min(var(${n}), 100%)"></i></span>`;
         if (t.$type === "duration" || t.$type === "cubicBezier") return `<span class="site-tok__ease" style="--d: ${t.$type === "duration" ? `var(${n})` : "0.8s"}; --e: ${t.$type === "cubicBezier" ? `var(${n})` : "ease"}"><i></i></span>`;
-        return `<span class="site-tok__type">${escapeHtml(t.$type)}</span>`;
+        return `<span class="site-tok__type">${escapeHtml(t.$type ?? (t.kind === "asset" ? "asset" : "CSS"))}</span>`;
       };
       const tierName = { primitives: "Primitive", semantic: "Semantic", config: "Component" };
       const render = () => {
         const term = q.value.trim().toLowerCase();
         const tier = $('input[name="tier"]:checked')?.value ?? "all";
-        const list = all.filter(([n, t]) => (tier === "all" || t.tier === tier) && (!term || n.includes(term) || String(t.$value).toLowerCase().includes(term) || t.$type.toLowerCase().includes(term) || (t.group ?? "").includes(term)));
+        const list = all.filter(([n, t]) => (tier === "all" || t.tier === tier) && (!term || n.includes(term) || String(t.$value).toLowerCase().includes(term) || (t.$type ?? "").toLowerCase().includes(term) || t.path.includes(term) || (t.group ?? "").includes(term)));
         let group = "";
         rows.innerHTML = list.map(([n, t]) => {
           const g = `${t.tier}·${t.group ?? ""}`;
           const head = g !== group ? `<tr class="site-tok__group"><th colspan="3"><span class="site-tok__tier" data-tier="${t.tier}">${tierName[t.tier] ?? t.tier}</span>${escapeHtml(t.group ?? "")}</th></tr>` : "";
           group = g;
           const v = String(t.$value);
-          return `${head}<tr><td data-label="Token"><button class="site-tok__name" type="button" data-copy-tok="${n}" title="Copy var(${n})">${n}<i class="fh-icon fh-icon--copy" aria-hidden="true"></i></button></td><td data-label="Preview">${preview(n, t)}</td><td data-label="Value"><code>${refs(v.length > 140 ? v.slice(0, 140) + "…" : v)}</code></td></tr>`;
+          // The value as tokens.json writes it: an alias, a colour object, { value, unit }; CSS only when the format has no type.
+          const fmt = t.$type ? (typeof t.format === "string" ? t.format : JSON.stringify(t.format)) : "";
+          return `${head}<tr><td data-label="Token"><button class="site-tok__name" type="button" data-copy-tok="${n}" title="Copy var(${n})">${n}<i class="fh-icon fh-icon--copy" aria-hidden="true"></i></button><br><code class="fh-muted" title="Path in tokens.json">${escapeHtml(t.path)}</code></td><td data-label="Preview">${preview(n, t)}</td><td data-label="Value"><code>${refs(v.length > 140 ? v.slice(0, 140) + "…" : v)}</code>${fmt ? `<br><code class="fh-muted" title="$value in tokens.json">${escapeHtml(fmt.length > 140 ? fmt.slice(0, 140) + "…" : fmt)}</code>` : ""}</td></tr>`;
         }).join("") || `<tr><td colspan="3" class="fh-muted">No tokens match “${escapeHtml(term)}”.</td></tr>`;
         count.textContent = `${list.length} of ${all.length}`;
       };

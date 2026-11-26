@@ -71,7 +71,8 @@ import { tokens } from "@rascode/firehorse/tokens";
 | `dist/themes/<name>.css` | One theme |
 | `dist/themes.json` | Theme list with labels, descriptions, swatches and decisions |
 | `dist/themes/rascode.css` | Rascode brand layer (Inter, Geist Mono, Caveat) |
-| `dist/tokens.json` · `tokens.js` · `tokens.d.ts` | Every token with value, type, tier and group |
+| `dist/tokens.json` · `tokens.resolver.json` | Every token in the W3C Design Tokens format (2025.10), read as is by Style Dictionary and Figma-side tools; the resolver adds light, density and every lever preset as contexts. CSS variable, tier, group, lever and CSS value in `$extensions["design.firehorse"]` |
+| `dist/tokens.js` · `tokens.d.ts` | The same tokens as a flat map by CSS variable: CSS value, format type, tier, group and path in tokens.json |
 | `dist/fold.js` · `fold.d.ts` | Optional text fold script (`@rascode/firehorse/fold`, FOL): folds long text to a few lines with Show all / Show less; without it the text shows in full |
 | `dist/image-field.js` · `image-field.d.ts` | Optional image field script (`@rascode/firehorse/image-field`, IMF, held): pane switching, drop / paste / browse with a preview, icon search, and a `fh-image-field:change` event; fetching a URL stays with the host |
 | `src/` | Source, one file per concern, native CSS nesting |

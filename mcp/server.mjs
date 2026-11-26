@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 /**
  * Firehorse MCP server — phase 1 free guide tools.
- * Data only from the package: dist/index.json, agent/*, dist/tokens.json,
- * dist/themes.json, index-ledger.json. No network calls.
+ * Data only from the package: dist/index.json, agent/*, dist/tokens.js (the flat map beside the DTCG
+ * dist/tokens.json), dist/themes.json, index-ledger.json. No network calls.
  * match_component reads the Helm exports site/gates.json and site/rig-rules.json, or in an npm install their public
  * part site/match-data.json (scripts/match.mjs).
  */
@@ -14,6 +14,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { loadMatchData, matchComponents } from "../scripts/match.mjs";
 import { checkDraft, formatCheck } from "../check/check.mjs";
+import { tokens as flatTokens } from "../dist/tokens.js";
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const pkg = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
 
@@ -22,7 +23,6 @@ const loadText = (rel) => readFileSync(join(root, rel), "utf8");
 
 const index = loadJson("dist/index.json");
 const ledger = loadJson("index-ledger.json");
-const tokensDoc = loadJson("dist/tokens.json");
 const themesDoc = loadJson("dist/themes.json");
 const systemMd = loadText("agent/system.md");
 
@@ -122,11 +122,11 @@ const searchComponents = (query) => {
 
 const getTokens = ({ tier, prefix } = {}) => {
   const out = [];
-  for (const [name, meta] of Object.entries(tokensDoc.tokens || {})) {
+  for (const [name, meta] of Object.entries(flatTokens)) {
     if (tier && meta.tier !== tier) continue;
     if (prefix && !name.startsWith(prefix) && !name.startsWith(`--${prefix.replace(/^--/, "")}`)) continue;
     const value = meta.$value;
-    const entry = { name, type: meta.$type, tier: meta.tier, group: meta.group, value };
+    const entry = { name, type: meta.$type, tier: meta.tier, group: meta.group, value, path: meta.path };
     if (typeof value === "string" && value.includes("light-dark(")) {
       const m = value.match(/light-dark\(\s*([^,]+)\s*,\s*([^)]+)\s*\)/);
       if (m) {
