@@ -239,6 +239,13 @@ export function buildDtcg(root, version) {
     refs.add(m[1]);
     return `{${pathStr(m[1])}}`;
   };
+  const whyCss = (css) => {
+    const fn = css.match(/^([a-z-]+)\(/)?.[1];
+    if (fn) return `no format type for ${fn}()`;
+    const unit = css.match(/\d(em|%|ch|vh|svh|vw|cqi)$/)?.[1];
+    if (unit) return `dimensions are px or rem only, not ${unit}`;
+    return `no format type for "${css.length > 24 ? `${css.slice(0, 24)}…` : css}"`;
+  };
   const convert = (name, css, modes = true) => {
     if (css == null) return { kind: "css", why: "set only by a lever preset" };
     const alias = ref(css);
@@ -255,13 +262,6 @@ export function buildDtcg(root, version) {
     }
     const lit = literal(name, css, ref);
     return lit ? { kind: "plain", ...lit } : { kind: "css", why: whyCss(css) };
-  };
-  const whyCss = (css) => {
-    const fn = css.match(/^([a-z-]+)\(/)?.[1];
-    if (fn) return `no format type for ${fn}()`;
-    const unit = css.match(/\d(em|%|ch|vh|svh|vw|cqi)$/)?.[1];
-    if (unit) return `dimensions are px or rem only, not ${unit}`;
-    return `no format type for "${css.length > 24 ? `${css.slice(0, 24)}…` : css}"`;
   };
   const shapes = new Map([...tokens].map(([n, t]) => [n, convert(n, t.css)]));
 

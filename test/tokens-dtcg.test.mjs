@@ -1,7 +1,7 @@
 // dist/tokens.json and dist/tokens.resolver.json (W3C Design Tokens format 2025.10, scripts/tokens-dtcg.mjs):
 // the file keeps the format's rules (names, $ keys, value shapes per type), every alias resolves (in the file and in
 // every resolver context), the token count holds, and Style Dictionary builds CSS from the file plus each resolver
-// context whose values match Firehorse's own built CSS in Chromium. Run after the build: `node test/tokens-dtcg.test.mjs`.
+// context whose values match Firehorse's own token CSS in Chromium. Run after the build: `node test/tokens-dtcg.test.mjs`.
 import { existsSync, readFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -141,7 +141,7 @@ for (const inputs of contexts) {
   for (const [name, choice] of Object.entries(inputs)) for (const s of resolver.modifiers[name].contexts[choice]) checkTokens(s, `resolver ${name}.${choice}`, tokenAt(tree));
 }
 
-// —— Style Dictionary round trip, against Firehorse's own CSS in Chromium ——
+// —— Style Dictionary round trip, against Firehorse's own token CSS in Chromium ——
 StyleDictionary.registerTransform({ name: "name/firehorse", type: "name", transform: (t) => t.$extensions[EXT].var.slice(2) });
 const TRANSFORMS = ["name/firehorse", "color/css", "size/rem", "time/seconds", "cubicBezier/css", "fontFamily/css", "shadow/css/shorthand"];
 async function sdCss(tokens) {
@@ -188,7 +188,7 @@ try {
     const resolved = tokensOf(tree, "resolved");
     const list = resolved.map(([, t]) => [t.$extensions[EXT].var, t.$type, PROBE[t.$type] ?? null]);
     const slack = resolved.map(([p, t]) => (oklch.has(p) || t.$value?.colorSpace === "oklch" ? 10 : 1));
-    // Firehorse: the built sheet, the context's attributes on <html> (each lever at the base theme's preset unless chosen).
+    // Firehorse: the token CSS, the context's attributes on <html> (each lever at the base theme's preset unless chosen).
     const attrs = Object.entries(resolver.modifiers).map(([name, m]) => [name, inputs[name] ?? m.default]).filter(([name, v]) => resolver.modifiers[name].contexts[v] && (name === "scheme" || name === "density" || v !== "default"));
     const html = (head, a) => `<!doctype html><html ${a}><head><style>${head}</style></head><body>${probeHtml(list)}</body></html>`;
     await fhPage.setContent(html(css, attrs.map(([k, v]) => `data-fh-${k}="${v}"`).join(" ")));
