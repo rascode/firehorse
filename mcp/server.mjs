@@ -13,6 +13,7 @@ import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { loadMatchData, matchComponents } from "../scripts/match.mjs";
+import { checkDraft, formatCheck } from "../check/check.mjs";
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const pkg = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
 
@@ -206,6 +207,13 @@ const matchComponent = ({ semantic_type, many, kind, surface, display, facets, r
   return { ...result, matches: result.matches.slice(0, limit ?? 20) };
 };
 
+// Check before commit (idea #228, CB2): compact text by default (counts, then findings worst first), the full
+// result as JSON with full.
+const check = ({ html, css, name, full } = {}) => {
+  const result = checkDraft({ html, css, name }, { base: root });
+  return full ? result : formatCheck(result);
+};
+
 export const tools = {
   list_families: listFamilies,
   get_component: getComponent,
@@ -216,6 +224,7 @@ export const tools = {
   get_rules: () => systemMd,
   compose_page: (a) => composePage(a?.ids ?? a),
   match_component: matchComponent,
+  check,
 };
 
 const server = new McpServer({ name: "firehorse", version: pkg.version });
@@ -274,6 +283,16 @@ server.registerTool("match_component", {
     limit: z.number().int().positive().optional().describe("Matches to return (default 20)"),
   }),
 }, async (args) => text(tools.match_component(args || {})));
+
+server.registerTool("check", {
+  description: "Check a draft before you commit it: markup, CSS or both. Runs the RIG rules that read CSS, class conformance (every class not Firehorse's, with the nearest unit) and the Index audit (data-fh tags, the design-system declaration). Writes nothing. Returns the counts, then every finding worst first with its rule, location and exact fix; full returns JSON with why, standard and the replacement.",
+  inputSchema: z.object({
+    html: z.string().optional().describe("Markup: a page or a fragment. Its <style> blocks and style attributes are checked as CSS too."),
+    css: z.string().optional().describe("CSS on its own"),
+    name: z.string().optional().describe("File name to label locations, e.g. pricing.html"),
+    full: z.boolean().optional().describe("Every finding as JSON with why, standard and the replacement"),
+  }),
+}, async (args) => text(tools.check(args || {})));
 
 async function main() {
   const transport = new StdioServerTransport();

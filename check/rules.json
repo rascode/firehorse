@@ -1,0 +1,361 @@
+{
+ "note": "The RIG rules checkDraft runs on a draft: the active rules of site/rig-rules.json (Helm's export) whose check reads CSS. Written by check/export-rules.mjs; do not edit.",
+ "rules": [
+  {
+   "key": "rig.expression.no_primitive_palette",
+   "rubric_id": "2.7",
+   "tier_key": "expression",
+   "title": "No primitive palette in components",
+   "ensures": "Ensures that components stay on semantic roles so light/dark and themes remap in one place",
+   "agent_body": "Forbid --fh-(gray|ember|sky|lime|orange|teal|fuchsia|violet|rose|amber|green|red)-\\d+ outside tokens/themes.",
+   "severity": "error",
+   "status": "active",
+   "check": {
+    "kind": "css_no_primitive_palette",
+    "pattern": "--fh-(gray|ember|sky|lime|orange|teal|fuchsia|violet|rose|amber|green|red)-\\d+",
+    "exempt_path_prefixes": [
+     "tokens/",
+     "themes/"
+    ]
+   },
+   "standards": [
+    {
+     "rule_key": "rig.expression.no_primitive_palette",
+     "reference_key": "apple-hig-color",
+     "cite_role": "primary",
+     "sort_order": 23,
+     "note": ""
+    }
+   ]
+  },
+  {
+   "key": "rig.expression.no_raw_hex",
+   "rubric_id": "2.6",
+   "tier_key": "expression",
+   "title": "No raw hex in components",
+   "ensures": "Ensures that colour can be themed and verified for contrast without hunting hard-coded values",
+   "agent_body": "Forbid #hex and rgb()/rgba() outside tokens/ and themes/.",
+   "severity": "error",
+   "status": "active",
+   "check": {
+    "kind": "css_no_raw_color",
+    "exempt_path_prefixes": [
+     "tokens/",
+     "themes/"
+    ]
+   },
+   "standards": [
+    {
+     "rule_key": "rig.expression.no_raw_hex",
+     "reference_key": "material-color-roles",
+     "cite_role": "primary",
+     "sort_order": 22,
+     "note": ""
+    }
+   ]
+  },
+  {
+   "key": "rig.expression.ui_type_floor",
+   "rubric_id": "2.2",
+   "tier_key": "expression",
+   "title": "UI type floor",
+   "ensures": "Ensures that no label or caption drops below the readable UI floor",
+   "agent_body": "Forbid font-size under 11px / 0.6875rem outside tokens/themes. Cite RIG · 2.2.",
+   "severity": "error",
+   "status": "active",
+   "check": {
+    "kind": "css_font_size_floor",
+    "min_px": 11,
+    "min_rem": 0.6875
+   },
+   "standards": [
+    {
+     "rule_key": "rig.expression.ui_type_floor",
+     "reference_key": "apple-hig-typography",
+     "cite_role": "primary",
+     "sort_order": 17,
+     "note": ""
+    }
+   ]
+  },
+  {
+   "key": "rig.foundations.container_tiers",
+   "rubric_id": "1.11",
+   "tier_key": "foundations",
+   "title": "Container width tiers",
+   "ensures": "Ensures that layout breaks only at the shared Narrow / Regular / Wide / Expanded tiers",
+   "agent_body": "In @container conditions, width values must be 30|48|64|80 rem.",
+   "severity": "error",
+   "status": "active",
+   "check": {
+    "kind": "css_container_tiers",
+    "tiers_rem": [
+     30,
+     48,
+     64,
+     80
+    ]
+   },
+   "standards": [
+    {
+     "rule_key": "rig.foundations.container_tiers",
+     "reference_key": "utopia",
+     "cite_role": "supporting",
+     "sort_order": 14,
+     "note": ""
+    }
+   ]
+  },
+  {
+   "key": "rig.foundations.no_odd_spacing_steps",
+   "rubric_id": "1.7",
+   "tier_key": "foundations",
+   "title": "No odd spacing steps",
+   "ensures": "Ensures that every control uses named relationships (gap / inset / item) so themes and density can rescale the whole UI together",
+   "agent_body": "In non-token CSS, forbid var(--fh-space-*). Exempt tokens/, themes/, layout/, base/, utilities/, integrations/. Finding cites RIG · 1.7.",
+   "severity": "error",
+   "status": "active",
+   "check": {
+    "kind": "css_forbid_var_prefix",
+    "prefix": "--fh-space-",
+    "exempt_path_prefixes": [
+     "tokens/",
+     "themes/",
+     "layout/",
+     "base/",
+     "utilities/",
+     "integrations/"
+    ]
+   },
+   "standards": [
+    {
+     "rule_key": "rig.foundations.no_odd_spacing_steps",
+     "reference_key": "carbon-spacing",
+     "cite_role": "primary",
+     "sort_order": 9,
+     "note": ""
+    },
+    {
+     "rule_key": "rig.foundations.no_odd_spacing_steps",
+     "reference_key": "material-layout-spacing",
+     "cite_role": "supporting",
+     "sort_order": 10,
+     "note": ""
+    }
+   ]
+  },
+  {
+   "key": "rig.foundations.spacing_tokens_only",
+   "rubric_id": "1.8",
+   "tier_key": "foundations",
+   "title": "Spacing properties use tokens",
+   "ensures": "Ensures that spacing always references the relationship ramp so density and themes stay coherent",
+   "agent_body": "Scan padding|margin|gap|inset properties for bare px/rem lengths. Error on SPACING_STRICT paths; warn elsewhere. Exempt tokens/themes/layout/base/utilities/integrations.",
+   "severity": "error",
+   "status": "active",
+   "check": {
+    "kind": "css_spacing_tokens",
+    "strict_paths_key": "spacing_strict"
+   },
+   "standards": [
+    {
+     "rule_key": "rig.foundations.spacing_tokens_only",
+     "reference_key": "carbon-spacing",
+     "cite_role": "primary",
+     "sort_order": 11,
+     "note": ""
+    }
+   ]
+  },
+  {
+   "key": "rig.interaction.focus_ring",
+   "rubric_id": "5.4",
+   "tier_key": "interaction",
+   "title": "Focus ring",
+   "ensures": "Ensures that keyboard users always see where they are",
+   "agent_body": "Forbid outline: none / outline: 0 without a visible :focus-visible replacement using focus tokens.",
+   "severity": "error",
+   "status": "active",
+   "check": {
+    "kind": "css_focus_ring"
+   },
+   "standards": [
+    {
+     "rule_key": "rig.interaction.focus_ring",
+     "reference_key": "wcag-focus-appearance",
+     "cite_role": "primary",
+     "sort_order": 51,
+     "note": ""
+    }
+   ]
+  },
+  {
+   "key": "rig.motion.purpose_not_decoration",
+   "rubric_id": "4.5",
+   "tier_key": "motion",
+   "title": "Purpose, not decoration",
+   "ensures": "Ensures that animation always maps to a state change the user can name",
+   "agent_body": "Warn on infinite decorative loops (animation-iteration-count: infinite) outside feedback spinners.",
+   "severity": "warn",
+   "status": "active",
+   "check": {
+    "kind": "css_no_infinite_decorative"
+   },
+   "standards": [
+    {
+     "rule_key": "rig.motion.purpose_not_decoration",
+     "reference_key": "apple-hig-motion",
+     "cite_role": "primary",
+     "sort_order": 45,
+     "note": ""
+    }
+   ]
+  },
+  {
+   "key": "rig.motion.reduced_motion",
+   "rubric_id": "4.3",
+   "tier_key": "motion",
+   "title": "Reduced motion",
+   "ensures": "Ensures that people who need reduced motion get instant state changes",
+   "agent_body": "Animations/transitions should sit behind prefers-reduced-motion: no-preference (or equivalent gate).",
+   "severity": "error",
+   "status": "active",
+   "check": {
+    "kind": "css_reduced_motion_gate"
+   },
+   "standards": [
+    {
+     "rule_key": "rig.motion.reduced_motion",
+     "reference_key": "wcag-technique-c39-reduced-motion",
+     "cite_role": "primary",
+     "sort_order": 42,
+     "note": ""
+    },
+    {
+     "rule_key": "rig.motion.reduced_motion",
+     "reference_key": "apple-hig-motion",
+     "cite_role": "supporting",
+     "sort_order": 43,
+     "note": ""
+    }
+   ]
+  },
+  {
+   "key": "rig.stewardship.container_not_viewport",
+   "rubric_id": "6.6",
+   "tier_key": "stewardship",
+   "title": "Container, not viewport",
+   "ensures": "Ensures that layout responds to the component's container, not only the window",
+   "agent_body": "Forbid @media with min/max-width / width comparisons for layout.",
+   "severity": "error",
+   "status": "active",
+   "check": {
+    "kind": "css_no_viewport_width_mq"
+   },
+   "standards": [
+    {
+     "rule_key": "rig.stewardship.container_not_viewport",
+     "reference_key": "utopia",
+     "cite_role": "supporting",
+     "sort_order": 65,
+     "note": ""
+    }
+   ]
+  },
+  {
+   "key": "rig.stewardship.defined_vars",
+   "rubric_id": "6.4",
+   "tier_key": "stewardship",
+   "title": "Defined custom properties",
+   "ensures": "Ensures that components do not silently depend on missing tokens",
+   "agent_body": "Collect defined --* from target+core; flag var(--x) with no definition and no fallback (except --font-rascode).",
+   "severity": "error",
+   "status": "active",
+   "check": {
+    "kind": "css_defined_vars"
+   },
+   "standards": [
+    {
+     "rule_key": "rig.stewardship.defined_vars",
+     "reference_key": "material-design-tokens",
+     "cite_role": "supporting",
+     "sort_order": 63,
+     "note": ""
+    }
+   ]
+  },
+  {
+   "key": "rig.stewardship.fh_class_prefix",
+   "rubric_id": "6.2",
+   "tier_key": "stewardship",
+   "title": "fh- class prefix",
+   "ensures": "Ensures that Firehorse classes stay namespaced and searchable",
+   "agent_body": "Forbid non-fh- class selectors outside integrations/.",
+   "severity": "error",
+   "status": "active",
+   "check": {
+    "kind": "css_fh_prefix",
+    "exempt_path_prefixes": [
+     "integrations/"
+    ]
+   },
+   "standards": [
+    {
+     "rule_key": "rig.stewardship.fh_class_prefix",
+     "reference_key": "material-design-tokens",
+     "cite_role": "supporting",
+     "sort_order": 67,
+     "note": ""
+    }
+   ]
+  },
+  {
+   "key": "rig.stewardship.no_important",
+   "rubric_id": "6.3",
+   "tier_key": "stewardship",
+   "title": "No !important",
+   "ensures": "Ensures that cascade stays predictable and themeable",
+   "agent_body": "Forbid !important except reset.css / document.css.",
+   "severity": "error",
+   "status": "active",
+   "check": {
+    "kind": "css_no_important",
+    "allow_paths": [
+     "reset.css",
+     "document.css"
+    ]
+   },
+   "standards": [
+    {
+     "rule_key": "rig.stewardship.no_important",
+     "reference_key": "css-box-alignment-3",
+     "cite_role": "supporting",
+     "sort_order": 62,
+     "note": ""
+    }
+   ]
+  },
+  {
+   "key": "rig.stewardship.size_via_data_attr",
+   "rubric_id": "6.5",
+   "tier_key": "stewardship",
+   "title": "Size via data-fh-size",
+   "ensures": "Ensures that size variants stay one attribute, not a forest of --xs class forks",
+   "agent_body": "Warn (or error with --strict-size) on .fh-*--(xs|sm|md|lg|xl|2xl) selectors.",
+   "severity": "warn",
+   "status": "active",
+   "check": {
+    "kind": "css_size_data_attr"
+   },
+   "standards": [
+    {
+     "rule_key": "rig.stewardship.size_via_data_attr",
+     "reference_key": "material-design-tokens",
+     "cite_role": "supporting",
+     "sort_order": 64,
+     "note": ""
+    }
+   ]
+  }
+ ]
+}
