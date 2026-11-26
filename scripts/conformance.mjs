@@ -23,6 +23,11 @@
  * ancestors (CONTEXT_OF_TAG, CONTEXT_OF_ROLE). One finding per page and class: the first selector, how often it
  * occurs and the best proposal across its occurrences.
  *
+ * The inventory (site audit A1, idea #221) puts every class on a public page in one group: firehorse (the public
+ * CSS defines it), held (only the full CSS does: a held family leaking onto a public page) or other (a finding).
+ * Findings are grouped into blocks (blocksOf: a short prefix, or a BEM block and the blocks that extend it on the
+ * same elements; a plural joins its singular), each with the top three proposals of its classes; and every page has its counts per group.
+ *
  * The build gate class-conformance (firehorse.build_gates, migration 525) is a break per finding; it reports
  * until Helm sets it to fail. scripts/lint-site.mjs runs the scan on the built site; Helm › Firehorse ›
  * Conformance loads site/dist/conformance.json into firehorse.conformance_findings, where the queue is decided.
@@ -50,13 +55,28 @@ const round = (n) => Math.round(n * 1000) / 1000;
 export const classesOfCss = (css) =>
   new Set([...css.replace(/\/\*[\s\S]*?\*\//g, "").matchAll(/\.(-?[_a-zA-Z][\w-]*)/g)].map((m) => m[1]).filter((c) => !/^\d/.test(c)));
 
-/** The Firehorse class set of a build: the full CSS (held families too), icons and themes. */
-export function firehorseClasses(base = root) {
-  const files = ["dist/full/firehorse.css", "dist/firehorse.css", "dist/icons.css", "dist/themes.css"].map((f) => join(base, f)).filter(existsSync);
+const cssClasses = (base, files) => {
   const out = new Set();
-  for (const f of files) for (const c of classesOfCss(readFileSync(f, "utf8"))) out.add(c);
+  for (const f of files.map((f) => join(base, f)).filter(existsSync)) for (const c of classesOfCss(readFileSync(f, "utf8"))) out.add(c);
   return out;
+};
+
+/** The Firehorse class set of a build: the full CSS (held families too), icons and themes. */
+export const firehorseClasses = (base = root) => cssClasses(base, ["dist/full/firehorse.css", "dist/firehorse.css", "dist/icons.css", "dist/themes.css"]);
+
+/**
+ * The class groups of a build (site audit A1, idea #221): public, the classes the public CSS defines (dist/firehorse.css,
+ * icons, themes); held, the classes only the full CSS defines (a held family's, so one on a public page is a leak).
+ */
+export function classGroups(base = root) {
+  const pub = cssClasses(base, ["dist/firehorse.css", "dist/icons.css", "dist/themes.css"]);
+  const held = new Set([...cssClasses(base, ["dist/full/firehorse.css"])].filter((c) => !pub.has(c)));
+  return { public: pub, held };
 }
+
+/** The three groups a class on a public page falls in. */
+export const GROUPS = ["firehorse", "held", "other"];
+export const groupOf = (cls, groups) => (groups.public.has(cls) ? "firehorse" : groups.held.has(cls) ? "held" : "other");
 
 // ---------------------------------------------------------------------------
 // Pages and elements
@@ -103,8 +123,8 @@ const ownFacets = (tag, role) => [...(CONTEXT_OF_TAG[tag] ?? []), ...(CONTEXT_OF
 const step = (e) => (e.id ? `${e.tag}#${e.id}` : e.classes.length ? `${e.tag}.${e.classes[0]}` : e.tag);
 
 /**
- * Every element with a class in one page's HTML: { tag, classes, selector, facets }. Script and style bodies
- * are skipped; the selector is the element (by the class asked for) under its two nearest ancestors.
+ * Every element with a class in one page's HTML: { tag, classes, path, facets, ancestry }. Script and style bodies
+ * are skipped; path is the element's two nearest ancestors (for the selector), ancestry every ancestor's classes.
  */
 export function elementsOf(html) {
   const out = [];
@@ -123,7 +143,7 @@ export function elementsOf(html) {
     const el = { tag, id: attr(m[3], "id"), classes, own: ownFacets(tag, role) };
     if (classes.length) {
       const inherited = INHERITED.filter((f) => stack.some((a) => a.own.includes(f)));
-      out.push({ tag, classes, path: stack.slice(-2).map(step), facets: [...new Set([...el.own, ...inherited])] });
+      out.push({ tag, classes, path: stack.slice(-2).map(step), facets: [...new Set([...el.own, ...inherited])], ancestry: stack.flatMap((a) => a.classes) });
     }
     if (SKIP.has(tag)) {
       const close = html.toLowerCase().indexOf(`</${tag}`, TAG.lastIndex);
@@ -229,24 +249,27 @@ export function contextScore(data, unit, facets, cache = new Map()) {
   return out;
 }
 
-/** The nearest unit for one class on one element: { unit, name, unit_class, confidence, band, status, explain }. */
+/**
+ * The nearest unit for one class on one element: { unit, name, unit_class, confidence, band, status, explain,
+ * candidates }. candidates are the three best units, best first (a block's proposals are drawn from them).
+ */
 export function propose(data, units, fhClasses, cls, facets, cache) {
   const parsed = parseClass(cls);
-  let best = null;
+  const scored = [];
   for (const u of units) {
     const n = nameScore(parsed, u, fhClasses);
     if (!n.score) continue;
     const c = contextScore(data, u, facets, cache);
-    const confidence = round(n.score * c.score);
-    if (!best || confidence > best.confidence || (confidence === best.confidence && (u.order ?? 0) < (best.order ?? 0))) {
-      best = { unit: u.id, name: u.name, unit_class: n.unitClass, confidence, order: u.order ?? 0,
-        explain: { name: n.why, name_score: n.score, context: facets, context_matched: c.matched, context_score: c.score, via: c.via } };
-    }
+    scored.push({ unit: u.id, name: u.name, unit_class: n.unitClass, confidence: round(n.score * c.score), order: u.order ?? 0,
+      explain: { name: n.why, name_score: n.score, context: facets, context_matched: c.matched, context_score: c.score, via: c.via } });
   }
-  if (!best) return { unit: null, name: null, unit_class: null, confidence: 0, band: "weak", status: "queued", explain: { name: "no Firehorse unit shares a word", name_score: 0, context: facets, context_matched: [], context_score: 0, via: "none" } };
+  scored.sort((a, b) => b.confidence - a.confidence || a.order - b.order);
+  const candidates = scored.slice(0, 3).map(({ unit, name, unit_class, confidence }) => ({ unit, name, unit_class, confidence }));
+  const best = scored[0];
+  if (!best) return { unit: null, name: null, unit_class: null, confidence: 0, band: "weak", status: "queued", explain: { name: "no Firehorse unit shares a word", name_score: 0, context: facets, context_matched: [], context_score: 0, via: "none" }, candidates };
   const { order, ...rest } = best;
   const band = bandOf(best.confidence);
-  return { ...rest, band, status: STATUS_OF_BAND[band] };
+  return { ...rest, band, status: STATUS_OF_BAND[band], candidates };
 }
 
 // ---------------------------------------------------------------------------
@@ -269,20 +292,116 @@ export function isPublic(path, gates) {
   return (own ?? "live") === "live" && path !== "/404.html";
 }
 
+// ---------------------------------------------------------------------------
+// Blocks (site audit A1, idea #221): non-Firehorse classes that belong together, so they are decided together
+// ---------------------------------------------------------------------------
+
+/** A class's BEM block, its last word singular: site-steps__item--on → site-step. */
+export const bemOf = (cls) => cls.split("--")[0].split("__")[0].replace(/([^-]{3,}[^s-])s$/, "$1");
+const prefixOf = (block) => (block.includes("-") ? block.slice(0, block.indexOf("-")) : block);
+/** A short prefix (three letters or fewer, not fh) is a page's own namespace: wr-head, wr-step and wr-steps are block wr. */
+export const isShortPrefix = (prefix) => prefix.length <= 3 && prefix !== "fh";
+
 /**
- * Scan pages ([{ path, html }], in path order): one finding per non-Firehorse class across the site, since the
- * site chrome repeats a class on every page. page and selector are where its best proposal was found (the first
- * such page); pages counts the pages it is on, occurrences the elements.
+ * The block of every non-Firehorse class: [[class, block key]]. A class with a short prefix belongs to its prefix
+ * (wr-head → wr). Any other class belongs to its BEM block (site-table__row → site-table), and a block joins the
+ * block its name extends when the two sit on the same element or the longer one sits inside the shorter one
+ * (site-drawer-rich on or inside site-drawer → site-drawer). A block's key is its shortest member.
  */
-export function scanPages(pages, { data, index, fhClasses }) {
+export function blocksOf(pages, isOther) {
+  const parent = new Map();
+  const find = (b) => { while (parent.get(b) !== b) b = parent.get(b); return b; };
+  const add = (b) => { if (!parent.has(b)) parent.set(b, b); };
+  const union = (a, b) => {
+    const [x, y] = [find(a), find(b)];
+    if (x === y) return;
+    const [root, child] = x.length < y.length || (x.length === y.length && x < y) ? [x, y] : [y, x];
+    parent.set(child, root);
+  };
+  const keyOf = (cls) => { const b = bemOf(cls); const p = prefixOf(b); return isShortPrefix(p) ? p : b; };
+  const classes = new Set();
+  for (const els of pages) {
+    for (const e of els) {
+      const own = e.classes.filter(isOther);
+      if (!own.length) continue;
+      const near = new Set([...e.classes, ...e.ancestry].filter(isOther).map(keyOf));
+      for (const cls of own) {
+        classes.add(cls);
+        const key = keyOf(cls);
+        add(key);
+        if (isShortPrefix(prefixOf(key))) continue;
+        const parts = key.split("-");
+        for (let i = 2; i < parts.length; i++) {
+          const shorter = parts.slice(0, i).join("-");
+          if (near.has(shorter)) { add(shorter); union(key, shorter); }
+        }
+      }
+    }
+  }
+  // The key a person reads: the prefix, else the shortest block name the classes really use (site-tabs, not site-tab).
+  const name = new Map();
+  for (const c of classes) {
+    const root = find(keyOf(c));
+    const raw = isShortPrefix(prefixOf(root)) ? root : c.split("--")[0].split("__")[0];
+    const cur = name.get(root);
+    if (!cur || raw.length < cur.length || (raw.length === cur.length && raw < cur)) name.set(root, raw);
+  }
+  return [...classes].sort().map((c) => [c, name.get(find(keyOf(c)))]);
+}
+
+/** A block's proposals: the units its classes' candidates name, by best confidence then by how many classes name it. */
+export function blockProposals(findings, n = 3) {
+  const by = new Map();
+  for (const f of findings) {
+    for (const c of f.candidates ?? []) {
+      const p = by.get(c.unit) ?? { unit: c.unit, name: c.name, unit_class: c.unit_class, confidence: 0, classes: 0 };
+      p.classes++;
+      if (c.confidence > p.confidence) Object.assign(p, { confidence: c.confidence, unit_class: c.unit_class });
+      by.set(c.unit, p);
+    }
+  }
+  return [...by.values()].sort((a, b) => b.confidence - a.confidence || b.classes - a.classes || a.unit.localeCompare(b.unit)).slice(0, n)
+    .map((p) => ({ ...p, band: bandOf(p.confidence) }));
+}
+
+// ---------------------------------------------------------------------------
+// The audit of a set of pages
+// ---------------------------------------------------------------------------
+
+/**
+ * Audit pages ([{ path, html }], in path order), every class on them:
+ *   findings  one per non-Firehorse class across the site, since the site chrome repeats a class on every page.
+ *             page and selector are where its best proposal was found (the first such page); pages counts the
+ *             pages it is on, occurrences the elements; block is its block key.
+ *   classes   one per class in any group (firehorse, held, other) with its block, pages and elements
+ *   pages     one per page: elements and distinct classes in each group
+ *   blocks    one per block of non-Firehorse classes: its classes, pages, elements and the top three proposals
+ * groups.public and groups.held split the Firehorse classes (classGroups); with no groups every Firehorse class is public.
+ */
+export function auditPages(pages, { data, index, fhClasses, groups = { public: fhClasses, held: new Set() } }) {
   const units = unitsOf(data, index, fhClasses);
   const cache = new Map();
   const memo = new Map();
   const byClass = new Map();
+  const inventory = new Map();
+  const perPage = [];
+  const parsed = [];
   for (const { path, html } of pages) {
-    for (const e of elementsOf(html)) {
+    const els = elementsOf(html);
+    parsed.push(els);
+    const counts = Object.fromEntries(GROUPS.map((g) => [g, { elements: 0, classes: new Set() }]));
+    for (const e of els) {
+      const seen = new Set();
       for (const cls of e.classes) {
-        if (fhClasses.has(cls)) continue;
+        // A class of the full CSS that the public CSS lacks is held, whatever groups says.
+        const group = groups.public.has(cls) ? "firehorse" : fhClasses.has(cls) || groups.held.has(cls) ? "held" : "other";
+        if (!seen.has(group)) { seen.add(group); counts[group].elements++; }
+        counts[group].classes.add(cls);
+        const inv = inventory.get(cls) ?? { class: cls, group, page: path, pages: new Set(), occurrences: 0 };
+        inv.pages.add(path);
+        inv.occurrences++;
+        inventory.set(cls, inv);
+        if (group !== "other") continue;
         const key = `${cls}|${e.facets.join(",")}`;
         if (!memo.has(key)) memo.set(key, propose(data, units, fhClasses, cls, e.facets, cache));
         const p = memo.get(key);
@@ -295,8 +414,39 @@ export function scanPages(pages, { data, index, fhClasses }) {
         }
       }
     }
+    perPage.push({ path, ...Object.fromEntries(GROUPS.flatMap((g) => [[`${g}_elements`, counts[g].elements], [`${g}_classes`, counts[g].classes.size]])) });
   }
-  return [...byClass.values()].map((f) => ({ ...f, pages: f.pages.size })).sort((a, b) => a.class.localeCompare(b.class));
+  const blockOfClass = new Map(blocksOf(parsed, (c) => byClass.has(c)));
+  const findings = [...byClass.values()].map((f) => ({ ...f, group: "other", block: blockOfClass.get(f.class), pages: f.pages.size })).sort((a, b) => a.class.localeCompare(b.class));
+  const blocks = new Map();
+  for (const f of findings) {
+    const b = blocks.get(f.block) ?? { key: f.block, classes: [], pages: new Set(), occurrences: 0, findings: [] };
+    b.classes.push(f.class);
+    b.occurrences += f.occurrences;
+    b.findings.push(f);
+    for (const p of byClass.get(f.class).pages) b.pages.add(p);
+    blocks.set(f.block, b);
+  }
+  const classes = [...inventory.values()].map((c) => ({ ...c, block: c.group === "other" ? blockOfClass.get(c.class) : bemOf(c.class), pages: c.pages.size }))
+    .sort((a, b) => a.class.localeCompare(b.class));
+  return {
+    findings,
+    classes,
+    pages: perPage,
+    blocks: [...blocks.values()].map(({ findings: fs, ...b }) => ({ ...b, pages: b.pages.size, proposals: blockProposals(fs) }))
+      .sort((a, b) => b.classes.length - a.classes.length || b.occurrences - a.occurrences || a.key.localeCompare(b.key)),
+  };
+}
+
+/** The findings of auditPages alone. */
+export const scanPages = (pages, opts) => auditPages(pages, opts).findings;
+
+/** Counts per group: classes, elements and the pages that carry one. */
+export function groupSummary(audit) {
+  return Object.fromEntries(GROUPS.map((g) => {
+    const cs = audit.classes.filter((c) => c.group === g);
+    return [g, { classes: cs.length, occurrences: cs.reduce((n, c) => n + c.occurrences, 0), pages: audit.pages.filter((p) => p[`${g}_classes`] > 0).length }];
+  }));
 }
 
 /** Counts by band and status. */
@@ -317,25 +467,32 @@ export async function scanSite(dir = join(root, "site/dist"), { base = root } = 
   const { readIndex } = await import("./specimen.mjs");
   const index = readIndex();
   const fhClasses = firehorseClasses(base);
+  const groups = classGroups(base);
   const pages = walk(dir).map((file) => ({ path: pathOfFile(dir, file), file })).filter((p) => isPublic(p.path, gates))
     .sort((a, b) => a.path.localeCompare(b.path)).map((p) => ({ path: p.path, html: readFileSync(p.file, "utf8") }));
-  const findings = scanPages(pages, { data, index, fhClasses });
+  const audit = auditPages(pages, { data, index, fhClasses, groups });
   const gate = (gates.gates ?? []).find((g) => g.key === GATE_KEY);
-  return { gate: { key: GATE_KEY, fails_build: gate ? gate.fails_build === true : false, in_helm: !!gate }, scanned: pages.length, firehorse_classes: fhClasses.size, summary: summarize(findings), findings };
+  return {
+    gate: { key: GATE_KEY, fails_build: gate ? gate.fails_build === true : false, in_helm: !!gate }, scanned: pages.length, firehorse_classes: fhClasses.size,
+    summary: summarize(audit.findings), groups: groupSummary(audit), findings: audit.findings,
+    inventory: { classes: audit.classes, pages: audit.pages, blocks: audit.blocks },
+  };
 }
 
 /** The report written next to the pages it describes (site/dist/conformance.json, build output, not committed). */
 export const reportOf = (scan) => ({
-  note: "Classes on the public Firehorse pages that are not Firehorse classes, each with the nearest Firehorse unit (scripts/conformance.mjs, the T2 matcher). Helm › Firehorse › Conformance loads it into firehorse.conformance_findings. Do not edit.",
+  note: "Classes on the public Firehorse pages that are not Firehorse classes, each with the nearest Firehorse unit (scripts/conformance.mjs, the T2 matcher), and the inventory of every class by group, page and block. Helm › Firehorse › Conformance loads it into firehorse.conformance_findings, conformance_classes, conformance_pages and conformance_blocks. Do not edit.",
   ...scan,
 });
 
 /** One line per band, as the build prints it. */
 export function scanLines(scan) {
   const s = scan.summary;
+  const g = scan.groups;
   return [
     `${s.findings} non-Firehorse classes on ${scan.scanned} public pages (${s.occurrences} elements; the widest is on ${s.widest} pages)`,
     `assigned ${s.status.assigned} (90 and above), provisional ${s.status.provisional} (80 to 90), queued ${s.status.queued} (below 80)`,
+    ...(g ? [`inventory: Firehorse ${g.firehorse.classes} classes, held Firehorse ${g.held.classes} (a leak, on ${g.held.pages} pages), non-Firehorse ${g.other.classes} in ${scan.inventory.blocks.length} blocks`] : []),
   ];
 }
 

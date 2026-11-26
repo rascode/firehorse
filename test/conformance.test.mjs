@@ -8,7 +8,8 @@ import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
-  STATUS_OF_BAND, classesOfCss, elementsOf, isPublic, nameScore, parseClass, pathOfFile, scanPages, summarize, unitsOf,
+  STATUS_OF_BAND, auditPages, bemOf, blockProposals, blocksOf, classesOfCss, elementsOf, groupSummary, isPublic, isShortPrefix, nameScore,
+  parseClass, pathOfFile, scanPages, summarize, unitsOf,
 } from "../scripts/conformance.mjs";
 import { matchDataFromExports } from "../scripts/match.mjs";
 
@@ -16,7 +17,9 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 let n = 0;
 const t = (name, fn) => { fn(); n++; };
 
-const fhClasses = classesOfCss(".fh-page{} .fh-table{} .fh-table__cell{} .fh-tabs{} .fh-tabs__tab{} .fh-tabs-bar{} /* .fh-commented{} */");
+const fhClasses = classesOfCss(".fh-page{} .fh-table{} .fh-table__cell{} .fh-tabs{} .fh-tabs__tab{} .fh-tabs-bar{} .fh-window{} /* .fh-commented{} */");
+// fh-window is in the full CSS only: a held family's class.
+const groups = { public: new Set([...fhClasses].filter((c) => c !== "fh-window")), held: new Set(["fh-window"]) };
 const facet = (key) => ({ key, namespace: key.split(".")[1] ?? "level" });
 const data = matchDataFromExports(
   {
@@ -34,7 +37,8 @@ const data = matchDataFromExports(
 );
 const index = { owners: { "fh-table": "TBL", "fh-tabs": "TAB", "fh-hero": "OLD" } };
 const html = readFileSync(join(root, "test/conformance.fixture.html"), "utf8");
-const findings = scanPages([{ path: "/fixture/", html }], { data, index, fhClasses });
+const audit = auditPages([{ path: "/fixture/", html }], { data, index, fhClasses, groups });
+const findings = audit.findings;
 const of = (cls) => findings.find((f) => f.class === cls);
 
 t("Firehorse classes come from the CSS, comments left out", () => {
@@ -52,7 +56,7 @@ t("elements: class lists, the selector under two ancestors, context from tag, ro
 });
 
 t("only non-Firehorse classes are findings, one per class", () => {
-  assert.deepEqual(findings.map((f) => f.class), ["site-hero", "site-table", "site-tabs"]);
+  assert.deepEqual(findings.map((f) => f.class), ["site-hero", "site-table", "site-tabs", "wr-step", "wr-steps"]);
   assert.equal(of("site-table").selector, "body > main.fh-page > table.site-table");
 });
 
@@ -113,8 +117,65 @@ t("pages: site paths, and held pages are not public", () => {
 
 t("summary counts by band and status", () => {
   const s = summarize(findings);
-  assert.deepEqual(s.bands, { strong: 1, fair: 1, weak: 1 });
-  assert.deepEqual(s.status, { assigned: 1, provisional: 1, queued: 1 });
+  assert.deepEqual(s.bands, { strong: 1, fair: 1, weak: 3 });
+  assert.deepEqual(s.status, { assigned: 1, provisional: 1, queued: 3 });
+});
+
+// Site audit A1 (idea #221): every class in one group, per page counts, and blocks.
+const cls = (c) => audit.classes.find((x) => x.class === c);
+
+t("groups: a public Firehorse class, a held one (a leak) and a non-Firehorse one", () => {
+  assert.equal(cls("fh-table").group, "firehorse");
+  assert.equal(cls("fh-window").group, "held");
+  assert.equal(cls("site-table").group, "other");
+  assert.equal(cls("fh-tabs__tab").occurrences, 2, "elements per class");
+  assert.equal(cls("fh-window").block, "fh-window");
+  assert.ok(findings.every((f) => f.group === "other"), "only non-Firehorse classes are findings");
+  assert.ok(!findings.some((f) => f.class === "fh-window"), "a held class is in the inventory, not the queue");
+  const g = groupSummary(audit);
+  assert.deepEqual(Object.fromEntries(Object.entries(g).map(([k, v]) => [k, v.classes])), { firehorse: 4, held: 1, other: 5 });
+});
+
+t("per page: elements and distinct classes in each group", () => {
+  assert.deepEqual(audit.pages, [{ path: "/fixture/", firehorse_elements: 5, firehorse_classes: 4, held_elements: 1, held_classes: 1, other_elements: 5, other_classes: 5 }]);
+  // The table carries fh-table and site-table, so it counts in both groups.
+});
+
+t("blocks: a short prefix is one block; the others are a block each, largest first", () => {
+  assert.equal(of("wr-step").block, "wr");
+  assert.equal(of("wr-steps").block, "wr");
+  assert.equal(of("site-table").block, "site-table");
+  const wr = audit.blocks.find((b) => b.key === "wr");
+  assert.deepEqual(wr.classes, ["wr-step", "wr-steps"]);
+  assert.equal(wr.pages, 1);
+  assert.equal(wr.occurrences, 2);
+  assert.equal(audit.blocks[0].key, "wr", "the two-class block comes first");
+  assert.deepEqual(audit.blocks.map((b) => b.key).sort(), ["site-hero", "site-table", "site-tabs", "wr"]);
+});
+
+t("blocks: a BEM block and its parts; a block that extends another joins it only on or inside it", () => {
+  const pages = [
+    '<div class="site-drawer"><p class="site-drawer__body site-drawer--open">x</p><span class="site-drawer-rich">y</span></div><div class="site-drawer-new">z</div>',
+    '<ul class="site-steps"><li class="site-step">a</li></ul>',
+  ].map((h) => elementsOf(h));
+  const other = (c) => c.startsWith("site-");
+  assert.deepEqual(Object.fromEntries(blocksOf(pages, other)), {
+    "site-drawer": "site-drawer", "site-drawer--open": "site-drawer", "site-drawer-new": "site-drawer-new", "site-drawer-rich": "site-drawer",
+    "site-drawer__body": "site-drawer", "site-step": "site-step", "site-steps": "site-step",
+  });
+  assert.equal(bemOf("site-steps__item--on"), "site-step");
+  assert.equal(bemOf("site-class"), "site-class", "a double s is not a plural");
+  assert.ok(isShortPrefix("wr") && !isShortPrefix("fh") && !isShortPrefix("site"));
+});
+
+t("a block's proposals: the units its classes name, best confidence first, at most three", () => {
+  const p = blockProposals([
+    { candidates: [{ unit: "A", name: "A", unit_class: "fh-a", confidence: 0.7 }, { unit: "B", name: "B", unit_class: "fh-b", confidence: 0.6 }] },
+    { candidates: [{ unit: "B", name: "B", unit_class: "fh-b__x", confidence: 0.95 }, { unit: "C", name: "C", unit_class: "fh-c", confidence: 0.6 }, { unit: "D", name: "D", unit_class: "fh-d", confidence: 0.5 }] },
+  ]);
+  assert.deepEqual(p.map((x) => [x.unit, x.confidence, x.classes, x.band]), [["B", 0.95, 2, "strong"], ["A", 0.7, 1, "weak"], ["C", 0.6, 1, "weak"]]);
+  assert.equal(p[0].unit_class, "fh-b__x");
+  assert.ok(of("site-table").candidates.length >= 1 && of("site-table").candidates[0].unit === "TBL");
 });
 
 const report = join(root, "site/dist/conformance.json");
@@ -125,6 +186,15 @@ if (existsSync(report)) {
     assert.equal(new Set(r.findings.map((f) => f.class)).size, r.findings.length);
     for (const f of r.findings) assert.equal(f.status, STATUS_OF_BAND[f.band], f.class);
     assert.equal(r.summary.findings, r.findings.length);
+  });
+  t("today's inventory: every class in one group, every finding in one block, a row per page", () => {
+    const r = JSON.parse(readFileSync(report, "utf8"));
+    assert.equal(new Set(r.inventory.classes.map((c) => c.class)).size, r.inventory.classes.length);
+    for (const c of r.inventory.classes) assert.ok(["firehorse", "held", "other"].includes(c.group), c.class);
+    assert.equal(r.inventory.classes.filter((c) => c.group === "other").length, r.findings.length);
+    assert.equal(r.inventory.blocks.reduce((n, b) => n + b.classes.length, 0), r.findings.length);
+    for (const f of r.findings) assert.ok(f.block, f.class);
+    assert.equal(r.inventory.pages.length, r.scanned);
   });
 }
 

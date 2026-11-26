@@ -1,6 +1,7 @@
 <!doctype html>
 <!-- Class conformance fixture (test/conformance.test.mjs): one non-Firehorse class in each band, and Firehorse
-     classes that are not findings. -->
+     classes that are not findings. Site audit A1: one class of each group (Firehorse, held, other) and a
+     two-class block. -->
 <html lang="en">
 <head><style>.ignored-in-style { color: red }</style><script>const s = '<div class="ignored-in-script">';</script></head>
 <body>
@@ -13,6 +14,8 @@
     </nav>
     <div class="site-hero"><p>No Firehorse unit shares a word: queued.</p></div>
     <img class="fh-tabs__tab" src="x.png" alt="">
+    <div class="fh-window">A held Firehorse class: a leak onto a public page.</div>
+    <ol class="wr-steps"><li class="wr-step">Two classes with one short prefix: one block, wr.</li></ol>
   </main>
 </body>
 </html>
