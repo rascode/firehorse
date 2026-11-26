@@ -107,34 +107,14 @@ for (const f of readdirSync(join(src, "js"))) {
   }
 }
 
-// —— Token manifest (W3C DTCG-style JSON + TypeScript names) ——
-const tokens = {};
-for (const f of ["primitives.css", "semantic.css", "config.css"]) {
-  const css = readFileSync(join(src, "tokens", f), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
-  const tier = f.replace(".css", "");
-  for (const m of css.matchAll(/(--fh-[\w-]+)\s*:\s*([^;]+);/g)) {
-    const name = m[1];
-    const value = m[2].replace(/\s+/g, " ").trim();
-    const group = name.replace("--fh-", "").split("-")[0];
-    tokens[name] = { $value: value, $type: typeOf(name, value), tier, group };
-  }
-}
-function typeOf(name, v) {
-  if (/color|gray|ember|sky|lime|orange|teal|fuchsia|violet|rose|amber|green|red|tone/.test(name)) return "color";
-  if (name.includes("font-")) return "fontFamily";
-  if (name.includes("weight")) return "fontWeight";
-  if (name.includes("duration")) return "duration";
-  if (name.includes("ease")) return "cubicBezier";
-  if (name.includes("shadow")) return "shadow";
-  if (name.includes("icon")) return "asset";
-  if (name.includes("z-")) return "number";
-  if (/leading/.test(name)) return "number";
-  return "dimension";
-}
+// —— Tokens: W3C Design Tokens format 2025.10 (tokens.json + tokens.resolver.json), and the flat map by CSS variable ——
 const pkg = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
-writeFileSync(join(dist, "tokens.json"), JSON.stringify({ $schema: "https://design-tokens.github.io/community-group/format/", name: "firehorse", version: pkg.version, tokens }, null, 2));
+const { buildDtcg } = await import("./tokens-dtcg.mjs");
+const { doc, resolver, flat: tokens, report } = buildDtcg(root, pkg.version);
+writeFileSync(join(dist, "tokens.json"), `${JSON.stringify(doc, null, 2)}\n`);
+writeFileSync(join(dist, "tokens.resolver.json"), `${JSON.stringify(resolver, null, 2)}\n`);
 writeFileSync(join(dist, "tokens.d.ts"),
-  `/** Firehorse ${pkg.version} — CSS custom property names. Generated. */\nexport type FirehorseToken =\n${Object.keys(tokens).map((t) => `  | "${t}"`).join("\n")};\n\nexport type Token = FirehorseToken;\n\nexport declare const tokens: Record<FirehorseToken, { $value: string; $type: string; tier: string; group: string }>;\n`);
+  `/** Firehorse ${pkg.version} — CSS custom property names. Generated. tokens.json is the same set in the W3C Design Tokens format (2025.10). */\nexport type FirehorseToken =\n${Object.keys(tokens).map((t) => `  | "${t}"`).join("\n")};\n\nexport type Token = FirehorseToken;\n\n/** $value is the CSS value; $type is the format type, null when the format has no shape for the value; path is the token's place in tokens.json (null when it is CSS-only). */\nexport declare const tokens: Record<FirehorseToken, { $value: string | null; $type: string | null; tier: string; group: string; path: string | null }>;\n`);
 writeFileSync(join(dist, "tokens.js"), `export const tokens = ${JSON.stringify(tokens, null, 2)};\n`);
 
 console.log(`Firehorse ${pkg.version}`);
@@ -142,4 +122,5 @@ console.log(`  public build: ${p.kept.length}/${p.files.length} source files, ${
 for (const f of p.left) console.log(`    left out ${f.path} (${f.out})`);
 for (const i of p.integrations.filter((i) => i.out)) console.log(`    full build only: ${i.path} (${i.out})`);
 for (const [k, v] of Object.entries(sizes)) console.log(`  dist/${k.padEnd(28)} ${(v / 1024).toFixed(1)} KB`);
-console.log(`  dist/tokens.json                ${Object.keys(tokens).length} tokens`);
+console.log(`  dist/tokens.json                ${report.tokens} tokens (${Object.entries(report.byTier).map(([k, v]) => `${v} ${k}`).join(", ")}): ${report.tokens - report.cssOnly} typed, ${report.aliases} aliases, ${report.cssOnly} CSS-only`);
+console.log(`  dist/tokens.resolver.json       ${report.modifiers} modifiers (scheme, density and ${report.modifiers - 2} levers)`);

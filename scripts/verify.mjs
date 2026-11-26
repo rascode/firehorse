@@ -50,7 +50,7 @@ for (const scheme of ["dark", "light"]) {
 // Both builds (scripts/builds.mjs): public at dist/, full (admin included) under dist/full/.
 const publicBuild = ["dist/firehorse.css", "dist/firehorse.min.css", "dist/firehorse.compat.min.css", "dist/index.json"];
 const fullBuild = ["firehorse.css", "firehorse.min.css", "firehorse.compat.min.css", "admin.css", "admin.min.css", "index.json"].map((f) => `dist/full/${f}`);
-for (const f of [...publicBuild, ...fullBuild, "dist/tokens.json", "dist/tokens.d.ts", "agent/system.md", "agent/components.md"]) {
+for (const f of [...publicBuild, ...fullBuild, "dist/tokens.json", "dist/tokens.resolver.json", "dist/tokens.d.ts", "agent/system.md", "agent/components.md"]) {
   if (!existsSync(join(root, f))) { console.error(`✗ missing ${f}`); fail++; }
 }
 // The public sheet is the full one with held families taken out: never empty, never bigger.

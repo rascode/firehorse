@@ -518,4 +518,19 @@
           <tbody id="token-rows"><tr><td colspan="3" class="fh-muted">Loading tokens.json…</td></tr></tbody>
         </table>
       </div>
+      <div class="site-demo__head"><h3>Use with Style Dictionary</h3><p><a class="fh-link" href="tokens.json">tokens.json</a> is the W3C Design Tokens format (2025.10): nested groups, aliases and standard values, so Style Dictionary, Figma plugins and other tools read it as is. It holds the dark scheme at standard density with the base theme's settings; <a class="fh-link" href="tokens.resolver.json">tokens.resolver.json</a> adds light, the densities and every lever preset as contexts. Each token's CSS variable is in <code>$extensions["design.firehorse"].var</code>.</p></div>
+      <pre class="fh-code"><code><span class="c">// npm i -D style-dictionary @rascode/firehorse</span>
+import StyleDictionary from "style-dictionary";
+
+StyleDictionary.registerTransform({
+  name: "name/firehorse", type: "name",
+  transform: (t) =&gt; t.$extensions["design.firehorse"].var.slice(2),
+});
+await new StyleDictionary({
+  source: ["node_modules/@rascode/firehorse/dist/tokens.json"],
+  platforms: { css: {
+    transforms: ["name/firehorse", "color/css", "size/rem", "time/seconds", "cubicBezier/css", "fontFamily/css", "shadow/css/shorthand"],
+    files: [{ destination: "build/firehorse-tokens.css", format: "css/variables" }],
+  } },
+}).buildAllPlatforms();</code></pre>
     </section>

@@ -220,7 +220,23 @@
    * links you can follow; clicking a name copies var(--name). */
   const rows = $("#token-rows");
   if (rows) {
-    fetch("/tokens.json").then((r) => r.json()).then(({ tokens }) => {
+    // tokens.json is the W3C Design Tokens format: walk its groups; each token's CSS variable, tier, group and CSS
+    // value are in $extensions["design.firehorse"], and the tokens the format has no shape for are listed there too.
+    const flatten = (doc) => {
+      const out = {};
+      const walk = (o) => {
+        for (const [k, v] of Object.entries(o)) {
+          if ((k.startsWith("$") && k !== "$root") || !v || typeof v !== "object") continue;
+          const f = v.$extensions?.["design.firehorse"];
+          if ("$value" in v && f?.var) out[f.var] = { $value: f.css, $type: v.$type, tier: f.tier, group: f.group };
+          else walk(v);
+        }
+      };
+      walk(doc);
+      for (const [n, t] of Object.entries(doc.$extensions?.["design.firehorse"]?.cssOnly ?? {})) out[n] = { $value: t.css ?? "", $type: "css", tier: t.tier, group: t.group };
+      return out;
+    };
+    fetch("/tokens.json").then((r) => r.json()).then(flatten).then((tokens) => {
       // Primitives, then semantic, then component; each group kept together.
       const tierOrder = { primitives: 0, semantic: 1, config: 2 }, groupOrder = new Map();
       Object.values(tokens).forEach((t) => { const g = `${t.tier}·${t.group}`; if (!groupOrder.has(g)) groupOrder.set(g, groupOrder.size); });

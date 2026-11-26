@@ -1,6 +1,6 @@
 {
   "note": "RIG export. Hierarchy: l(int)er → rule → standard; facets subscribe units. Facet keys: {level} or {level}.{descendant…}.",
-  "exported_at": "2026-11-26T00:06:09.309Z",
+  "exported_at": "2026-11-26T04:22:19.757Z",
   "key_grammar": "rig.{tier_key}.{slug}; facets {recording_level}[.{ns}.{slug}]",
   "facet_key_grammar": "{level} or {level}.{descendant…} (same inheritance model as levers)",
   "hierarchy": [
@@ -2583,6 +2583,43 @@
       ]
     },
     {
+      "key": "rig.interaction.required_states",
+      "rubric_id": "5.12",
+      "tier_key": "interaction",
+      "title": "Every required state has a row",
+      "description": "A unit's required states come from its facets (firehorse.state_facet_requirements); each must have a row in firehorse.component_states on the unit or its family.",
+      "ensures": "Ensures that agents and designers build every state a unit needs, not only the happy path",
+      "human_body": "A control has hover, focus, pressed and disabled; a data unit has loading, empty and error; an overlay opens and closes. Helm lists each unit's states under it and flags the required ones with no row.",
+      "agent_body": "Before finishing a unit, read its required states (match_component, Helm › Firehorse › Components › [id] › States) and give each a rendering. A missing required state is a finding.",
+      "check": {
+        "kind": "state_coverage",
+        "mode": "flag"
+      },
+      "severity": "warn",
+      "status": "active",
+      "owner_level_key": "segments",
+      "linter_pack": "05-interaction",
+      "enforcer_ref": "required_states",
+      "sort_order": 12,
+      "standards": [
+        {
+          "rule_key": "rig.interaction.required_states",
+          "reference_key": "wcag-name-role-value",
+          "cite_role": "primary",
+          "sort_order": 10,
+          "note": ""
+        },
+        {
+          "rule_key": "rig.interaction.required_states",
+          "reference_key": "wcag-status-messages",
+          "cite_role": "supporting",
+          "sort_order": 20,
+          "note": ""
+        }
+      ],
+      "facets": []
+    },
+    {
       "key": "rig.expression.tabular_values",
       "rubric_id": "2.13",
       "tier_key": "expression",
@@ -2663,6 +2700,323 @@
       "enforcer_ref": "check-gates:component-semantic-type",
       "sort_order": 17,
       "standards": [],
+      "facets": []
+    },
+    {
+      "key": "rig.stewardship.level_settings",
+      "rubric_id": "6.18",
+      "tier_key": "stewardship",
+      "title": "Raw values are settings",
+      "description": "A decomposed block's raw CSS values (colour, spacing, radius, type) map to tokens, or are flagged as new.",
+      "ensures": "Ensures that a block taken into Firehorse brings no loose values with it: each is a token or becomes one",
+      "human_body": "Settings have no markup. Every colour, space, radius and type value a block's CSS uses either is a Firehorse token already or is listed as a new one to make before anything is built on it.",
+      "agent_body": "Each node's own declarations for the properties in check_spec.properties become TreeValue rows; var(--x) and values in the token map resolve to a token, the rest have token null and lead the brief's build.",
+      "check": {
+        "kind": "decompose_level",
+        "level": "settings",
+        "properties": [
+          "color",
+          "background",
+          "background-color",
+          "border-color",
+          "fill",
+          "stroke",
+          "outline-color",
+          "padding",
+          "padding-inline",
+          "padding-block",
+          "padding-top",
+          "padding-bottom",
+          "padding-left",
+          "padding-right",
+          "margin",
+          "margin-block",
+          "margin-inline",
+          "margin-top",
+          "margin-bottom",
+          "gap",
+          "row-gap",
+          "column-gap",
+          "border-radius",
+          "font-size",
+          "font-weight",
+          "line-height",
+          "font-family",
+          "letter-spacing"
+        ]
+      },
+      "severity": "warn",
+      "status": "active",
+      "owner_level_key": "settings",
+      "linter_pack": "06-stewardship",
+      "enforcer_ref": "decompose_level:settings",
+      "sort_order": 18,
+      "standards": [
+        {
+          "rule_key": "rig.stewardship.level_settings",
+          "reference_key": "atomic-design",
+          "cite_role": "primary",
+          "sort_order": 86,
+          "note": "Each level is made of the one below; values come first."
+        }
+      ],
+      "facets": []
+    },
+    {
+      "key": "rig.stewardship.level_segments",
+      "rubric_id": "6.19",
+      "tier_key": "stewardship",
+      "title": "A segment has one purpose",
+      "description": "A node is a segment when it has one purpose, at most one value and no inner structure: a button, badge, avatar, label, icon or a text line.",
+      "ensures": "Ensures that the smallest parts of a block are found and built once, so everything above them reuses them",
+      "human_body": "A segment is a leaf: a button, a badge, an avatar, a label, an icon, one line of text. It may hold an icon beside its text, nothing more. Semantic HTML says so too: button, img, a and h1 to h6 lean to a segment.",
+      "agent_body": "Signals: leaf (no element children), tag (one of check_spec.tags or a role that means one), short_text (80 characters or fewer), inline_children (only inline leaves inside). The weights are in check_spec.weights.",
+      "check": {
+        "kind": "decompose_level",
+        "tags": [
+          "button",
+          "a",
+          "img",
+          "picture",
+          "svg",
+          "i",
+          "label",
+          "span",
+          "input",
+          "select",
+          "textarea",
+          "h1",
+          "h2",
+          "h3",
+          "h4",
+          "h5",
+          "h6",
+          "p",
+          "small",
+          "strong",
+          "em",
+          "b",
+          "code",
+          "kbd",
+          "time",
+          "abbr",
+          "mark",
+          "output",
+          "progress",
+          "meter",
+          "hr",
+          "dt",
+          "dd"
+        ],
+        "level": "segments",
+        "weights": {
+          "tag": 2,
+          "leaf": 3,
+          "short_text": 1,
+          "inline_children": 2
+        }
+      },
+      "severity": "warn",
+      "status": "active",
+      "owner_level_key": "segments",
+      "linter_pack": "06-stewardship",
+      "enforcer_ref": "decompose_level:segments",
+      "sort_order": 19,
+      "standards": [
+        {
+          "rule_key": "rig.stewardship.level_segments",
+          "reference_key": "atomic-design",
+          "cite_role": "primary",
+          "sort_order": 87,
+          "note": "Atoms: the smallest parts."
+        }
+      ],
+      "facets": []
+    },
+    {
+      "key": "rig.stewardship.level_composites",
+      "rubric_id": "6.20",
+      "tier_key": "stewardship",
+      "title": "A composite is segments that go together",
+      "description": "A node is a composite when it is two or more segments that co-occur across pages, with no boundary of its own: an avatar with a name and role, a title with a meta line.",
+      "ensures": "Ensures that the pairings a site repeats (avatar and name, title and meta) become one part instead of being rebuilt in every component",
+      "human_body": "A composite groups segments that always appear together. It has no border or background of its own; when it does, it is a component. A composite may hold a composite (a name and role beside an avatar).",
+      "agent_body": "Signals: segment_children (two or more children, at least one a segment, none above composites), no_boundary (no border, background, shadow or padding), co_occurs (its shape repeats in the capture), tag.",
+      "check": {
+        "kind": "decompose_level",
+        "tags": [
+          "figure",
+          "li",
+          "label",
+          "hgroup",
+          "dl",
+          "fieldset",
+          "blockquote"
+        ],
+        "level": "composites",
+        "weights": {
+          "tag": 1,
+          "co_occurs": 1,
+          "no_boundary": 1,
+          "segment_children": 3
+        }
+      },
+      "severity": "warn",
+      "status": "active",
+      "owner_level_key": "composites",
+      "linter_pack": "06-stewardship",
+      "enforcer_ref": "decompose_level:composites",
+      "sort_order": 20,
+      "standards": [
+        {
+          "rule_key": "rig.stewardship.level_composites",
+          "reference_key": "atomic-design",
+          "cite_role": "primary",
+          "sort_order": 89,
+          "note": "Molecules: atoms that work together."
+        }
+      ],
+      "facets": []
+    },
+    {
+      "key": "rig.stewardship.level_components",
+      "rubric_id": "6.21",
+      "tier_key": "stewardship",
+      "title": "A component has its own boundary",
+      "description": "A node is a component when it is a self-contained unit with its own boundary (border, background, padding or a landmark) that repeats.",
+      "ensures": "Ensures that cards, panels and rows are recognised as the reusable units they are, with their parts beneath them",
+      "human_body": "A component stands on its own: a card, a panel, a row with its own edge. It repeats, and it holds composites and segments. An article leans to a component.",
+      "agent_body": "Signals: boundary (border, background, shadow, radius or padding, with children), tag (article, form, details, dialog, table, aside), and only when bounded: repeats (its shape occurs twice or more), inner_structure (a composite inside, or nested children).",
+      "check": {
+        "kind": "decompose_level",
+        "tags": [
+          "article",
+          "form",
+          "details",
+          "dialog",
+          "table",
+          "aside"
+        ],
+        "level": "components",
+        "weights": {
+          "tag": 2,
+          "repeats": 1,
+          "boundary": 2,
+          "inner_structure": 2
+        }
+      },
+      "severity": "warn",
+      "status": "active",
+      "owner_level_key": "components",
+      "linter_pack": "06-stewardship",
+      "enforcer_ref": "decompose_level:components",
+      "sort_order": 21,
+      "standards": [
+        {
+          "rule_key": "rig.stewardship.level_components",
+          "reference_key": "atomic-design",
+          "cite_role": "primary",
+          "sort_order": 90,
+          "note": "Organisms: self-contained sections of an interface."
+        }
+      ],
+      "facets": []
+    },
+    {
+      "key": "rig.stewardship.level_structures",
+      "rubric_id": "6.22",
+      "tier_key": "stewardship",
+      "title": "A structure arranges components",
+      "description": "A node is a structure (a section) when it arranges components: a grid, a list, a section with a heading and a collection, including the header, nav and footer a page template applies.",
+      "ensures": "Ensures that the sections of a page are found as arrangements, so a template is made of sections and a section of components",
+      "human_body": "A section arranges: a grid of cards, a list of rows, a heading over a collection. The header, the nav and the footer are sections too. A section may hold a section (a heading over a grid). section, ul, ol, header, nav and footer lean to a structure.",
+      "agent_body": "Signals: tag (check_spec.tags), landmark (header, nav, footer, aside or their roles), repeated_children (two or more children of one shape, composites or above), heading_and_collection, layout (grid or flex over repeated children).",
+      "check": {
+        "kind": "decompose_level",
+        "tags": [
+          "section",
+          "ul",
+          "ol",
+          "header",
+          "nav",
+          "footer",
+          "menu"
+        ],
+        "level": "structures",
+        "weights": {
+          "tag": 3,
+          "layout": 1,
+          "landmark": 3,
+          "repeated_children": 2,
+          "heading_and_collection": 2
+        }
+      },
+      "severity": "warn",
+      "status": "active",
+      "owner_level_key": "structures",
+      "linter_pack": "06-stewardship",
+      "enforcer_ref": "decompose_level:structures",
+      "sort_order": 22,
+      "standards": [
+        {
+          "rule_key": "rig.stewardship.level_structures",
+          "reference_key": "atomic-design",
+          "cite_role": "primary",
+          "sort_order": 91,
+          "note": "Organisms arranged into sections."
+        },
+        {
+          "rule_key": "rig.stewardship.level_structures",
+          "reference_key": "wai-aria-landmarks",
+          "cite_role": "supporting",
+          "sort_order": 92,
+          "note": "Header, nav and footer are landmarks."
+        }
+      ],
+      "facets": []
+    },
+    {
+      "key": "rig.stewardship.level_templates",
+      "rubric_id": "6.23",
+      "tier_key": "stewardship",
+      "title": "A template is the page arrangement",
+      "description": "A node is a template when it is the page arrangement itself: which sections a page uses and where they sit (the page shell).",
+      "ensures": "Ensures that a page layout becomes a template made of sections, and never a component that happens to be large",
+      "human_body": "A template is the page shell: body or main, holding the header, the sections and the footer. A shell may hold a shell (main in body).",
+      "agent_body": "Signals: tag (body, main), page_root (the root is a whole page), has_structures (two or more children at structures or above), landmarks (two or more landmark children). Where the top two levels are within check_spec.close (0.15 by default), Jev decides, banded 0.9 / 0.8.",
+      "check": {
+        "kind": "decompose_level",
+        "tags": [
+          "body",
+          "main",
+          "#fragment"
+        ],
+        "close": 0.15,
+        "level": "templates",
+        "weights": {
+          "tag": 2,
+          "landmarks": 2,
+          "page_root": 3,
+          "has_structures": 2
+        },
+        "match_min": 0.9,
+        "sharpness": 1.5
+      },
+      "severity": "warn",
+      "status": "active",
+      "owner_level_key": "templates",
+      "linter_pack": "06-stewardship",
+      "enforcer_ref": "decompose_level:templates",
+      "sort_order": 23,
+      "standards": [
+        {
+          "rule_key": "rig.stewardship.level_templates",
+          "reference_key": "atomic-design",
+          "cite_role": "primary",
+          "sort_order": 93,
+          "note": "Templates: the page arrangement."
+        }
+      ],
       "facets": []
     }
   ],
@@ -3276,6 +3630,69 @@
       "cite_role": "supporting",
       "sort_order": 85,
       "note": "The reveal control has a name and a pressed state."
+    },
+    {
+      "rule_key": "rig.interaction.required_states",
+      "reference_key": "wcag-name-role-value",
+      "cite_role": "primary",
+      "sort_order": 10,
+      "note": ""
+    },
+    {
+      "rule_key": "rig.interaction.required_states",
+      "reference_key": "wcag-status-messages",
+      "cite_role": "supporting",
+      "sort_order": 20,
+      "note": ""
+    },
+    {
+      "rule_key": "rig.stewardship.level_components",
+      "reference_key": "atomic-design",
+      "cite_role": "primary",
+      "sort_order": 90,
+      "note": "Organisms: self-contained sections of an interface."
+    },
+    {
+      "rule_key": "rig.stewardship.level_composites",
+      "reference_key": "atomic-design",
+      "cite_role": "primary",
+      "sort_order": 89,
+      "note": "Molecules: atoms that work together."
+    },
+    {
+      "rule_key": "rig.stewardship.level_segments",
+      "reference_key": "atomic-design",
+      "cite_role": "primary",
+      "sort_order": 87,
+      "note": "Atoms: the smallest parts."
+    },
+    {
+      "rule_key": "rig.stewardship.level_settings",
+      "reference_key": "atomic-design",
+      "cite_role": "primary",
+      "sort_order": 86,
+      "note": "Each level is made of the one below; values come first."
+    },
+    {
+      "rule_key": "rig.stewardship.level_structures",
+      "reference_key": "atomic-design",
+      "cite_role": "primary",
+      "sort_order": 91,
+      "note": "Organisms arranged into sections."
+    },
+    {
+      "rule_key": "rig.stewardship.level_structures",
+      "reference_key": "wai-aria-landmarks",
+      "cite_role": "supporting",
+      "sort_order": 92,
+      "note": "Header, nav and footer are landmarks."
+    },
+    {
+      "rule_key": "rig.stewardship.level_templates",
+      "reference_key": "atomic-design",
+      "cite_role": "primary",
+      "sort_order": 93,
+      "note": "Templates: the page arrangement."
     }
   ],
   "facets": [
@@ -4155,18 +4572,21 @@
       "rig.interaction.focus_ring",
       "rig.stewardship.fh_class_prefix",
       "rig.stewardship.no_important",
-      "rig.stewardship.size_via_data_attr"
+      "rig.stewardship.size_via_data_attr",
+      "rig.interaction.required_states"
     ],
     "composites": [
       "rig.foundations.inside_tighter",
       "rig.foundations.one_gap_per_relationship",
       "rig.foundations.one_left_edge",
-      "rig.interaction.item_chrome"
+      "rig.interaction.item_chrome",
+      "rig.interaction.required_states"
     ],
     "segments": [
       "rig.interaction.target_minimum",
       "rig.interaction.focus_ring",
-      "rig.interaction.icon_only_name"
+      "rig.interaction.icon_only_name",
+      "rig.interaction.required_states"
     ],
     "settings": [
       "rig.expression.ui_type_floor",
@@ -4180,7 +4600,8 @@
     ],
     "structures": [
       "rig.edges.containers_before_dividers",
-      "rig.expression.measure"
+      "rig.expression.measure",
+      "rig.interaction.required_states"
     ],
     "templates": [
       "rig.foundations.page_frame",

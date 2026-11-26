@@ -85,6 +85,15 @@
       "url": "https://playwright.dev"
     },
     {
+      "name": "style-dictionary",
+      "in": [
+        "core"
+      ],
+      "role": "test",
+      "why": "Round-trips dist/tokens.json (DTCG 2025.10) to CSS in tests; approved by Justin, 2026-11-25 (dev and test only)",
+      "url": "https://styledictionary.com"
+    },
+    {
       "name": "radix-ui",
       "in": [
         "react"
