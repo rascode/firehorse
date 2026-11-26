@@ -735,6 +735,8 @@ export function buildExport({ exported_at = new Date().toISOString() } = {}) {
     facet_key_grammar: "{level} or {level}.{descendant…} (same inheritance model as levers)",
     hierarchy: ["linter_pack + enforcer_ref", "rig_rules.key", "reference.entries.key"],
     match_policy: "required_facets_all_match; optional_boost_only",
+    rule_facet_match:
+      "A rule reaches a unit when the unit wears every required facet with match all and, if the rule has required facets with match any, at least one of them. Optional facets never gate.",
     tiers: TIERS,
     rules: RULES.map((r) => ({
       ...r,

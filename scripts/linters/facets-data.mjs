@@ -248,7 +248,27 @@ export function ruleFacetRows() {
     facet_key,
     requirement,
     sort_order: i + 1,
+    match: "all",
   }));
+}
+
+/**
+ * Whether a rule's facet rows reach a unit (D1, migration 548): every required row with match all is worn and, when
+ * the rule has required rows with match any, at least one of them is. Optional rows never gate. Returns the facets
+ * that brought it, or null when the rule has no required row or the unit misses it.
+ * @param {Array<{ facet_key: string, requirement?: string, match?: string }>} rows
+ * @param {(facet: string) => boolean} has
+ * @returns {string[] | null}
+ */
+export function ruleFacetMatch(rows, has) {
+  const req = rows.filter((r) => r.requirement !== "optional");
+  if (req.length === 0) return null;
+  const all = req.filter((r) => r.match !== "any").map((r) => r.facet_key);
+  const any = req.filter((r) => r.match === "any").map((r) => r.facet_key);
+  if (!all.every(has)) return null;
+  const anyHits = any.filter(has);
+  if (any.length && anyHits.length === 0) return null;
+  return [...all, ...anyHits];
 }
 
 /**
@@ -267,13 +287,12 @@ export function resolveEffectiveRigOffline(exp, unit) {
   ]);
   const byKey = new Map((exp.rules ?? []).map((r) => [r.key, r]));
   const rf = exp.rule_facets?.length ? exp.rule_facets : ruleFacetRows();
-  const requiredByRule = new Map();
+  const rowsByRule = new Map();
   const optionalByRule = new Map();
   for (const row of rf) {
-    const m = row.requirement === "optional" ? optionalByRule : requiredByRule;
-    const list = m.get(row.rule_key) ?? [];
-    list.push(row.facet_key);
-    m.set(row.rule_key, list);
+    rowsByRule.set(row.rule_key, [...(rowsByRule.get(row.rule_key) ?? []), row]);
+    if (row.requirement !== "optional") continue;
+    optionalByRule.set(row.rule_key, [...(optionalByRule.get(row.rule_key) ?? []), row.facet_key]);
   }
 
   /** @type {Map<string, { rule: any, reasons: string[], optional_hits: string[] }>} */
@@ -294,9 +313,7 @@ export function resolveEffectiveRigOffline(exp, unit) {
 
   for (const rule of exp.rules ?? []) {
     if (rule.status !== "active") continue;
-    const req = requiredByRule.get(rule.key) ?? [];
-    if (req.length === 0) continue;
-    if (!req.every((f) => facetSet.has(f))) continue;
+    if (!ruleFacetMatch(rowsByRule.get(rule.key) ?? [], (f) => facetSet.has(f))) continue;
     add(rule.key, "facet_match");
     const opt = optionalByRule.get(rule.key) ?? [];
     const hits = opt.filter((f) => facetSet.has(f));

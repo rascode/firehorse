@@ -1179,6 +1179,12 @@
           "markup": null
         },
         {
+          "key": "read-only",
+          "requirement": "required",
+          "coverage": "missing",
+          "markup": null
+        },
+        {
           "key": "selected",
           "requirement": "required",
           "coverage": "missing",
@@ -1191,7 +1197,19 @@
           "markup": null
         },
         {
+          "key": "loading",
+          "requirement": "required",
+          "coverage": "missing",
+          "markup": null
+        },
+        {
           "key": "invalid",
+          "requirement": "required",
+          "coverage": "missing",
+          "markup": null
+        },
+        {
+          "key": "required",
           "requirement": "required",
           "coverage": "missing",
           "markup": null
@@ -1200,6 +1218,12 @@
           "key": "long-text",
           "requirement": "optional",
           "coverage": "optional",
+          "markup": null
+        },
+        {
+          "key": "rtl",
+          "requirement": "required",
+          "coverage": "missing",
           "markup": null
         }
       ]
@@ -1283,6 +1307,12 @@
           "markup": null
         },
         {
+          "key": "read-only",
+          "requirement": "required",
+          "coverage": "missing",
+          "markup": null
+        },
+        {
           "key": "checked",
           "requirement": null,
           "coverage": "present",
@@ -1290,7 +1320,7 @@
         },
         {
           "key": "loading",
-          "requirement": null,
+          "requirement": "required",
           "coverage": "present",
           "markup": null
         },
@@ -1301,9 +1331,21 @@
           "markup": null
         },
         {
+          "key": "required",
+          "requirement": "required",
+          "coverage": "missing",
+          "markup": null
+        },
+        {
           "key": "long-text",
           "requirement": "optional",
           "coverage": "optional",
+          "markup": null
+        },
+        {
+          "key": "rtl",
+          "requirement": "required",
+          "coverage": "missing",
           "markup": null
         }
       ]
@@ -1366,6 +1408,12 @@
           "markup": null
         },
         {
+          "key": "read-only",
+          "requirement": "required",
+          "coverage": "missing",
+          "markup": null
+        },
+        {
           "key": "checked",
           "requirement": null,
           "coverage": "present",
@@ -1373,7 +1421,7 @@
         },
         {
           "key": "loading",
-          "requirement": null,
+          "requirement": "required",
           "coverage": "present",
           "markup": null
         },
@@ -1390,9 +1438,21 @@
           "markup": null
         },
         {
+          "key": "required",
+          "requirement": "required",
+          "coverage": "missing",
+          "markup": null
+        },
+        {
           "key": "long-text",
           "requirement": "optional",
           "coverage": "optional",
+          "markup": null
+        },
+        {
+          "key": "rtl",
+          "requirement": "required",
+          "coverage": "missing",
           "markup": null
         }
       ]
@@ -1442,6 +1502,18 @@
           "markup": null
         },
         {
+          "key": "read-only",
+          "requirement": "required",
+          "coverage": "missing",
+          "markup": null
+        },
+        {
+          "key": "loading",
+          "requirement": "required",
+          "coverage": "missing",
+          "markup": null
+        },
+        {
           "key": "invalid",
           "requirement": "required",
           "coverage": "present",
@@ -1454,9 +1526,21 @@
           "markup": null
         },
         {
+          "key": "required",
+          "requirement": "required",
+          "coverage": "missing",
+          "markup": null
+        },
+        {
           "key": "long-text",
           "requirement": "optional",
           "coverage": "optional",
+          "markup": null
+        },
+        {
+          "key": "rtl",
+          "requirement": "required",
+          "coverage": "missing",
           "markup": null
         }
       ]
@@ -1644,7 +1728,25 @@
           "markup": null
         },
         {
+          "key": "read-only",
+          "requirement": "required",
+          "coverage": "missing",
+          "markup": null
+        },
+        {
+          "key": "loading",
+          "requirement": "required",
+          "coverage": "missing",
+          "markup": null
+        },
+        {
           "key": "invalid",
+          "requirement": "required",
+          "coverage": "missing",
+          "markup": null
+        },
+        {
+          "key": "required",
           "requirement": "required",
           "coverage": "missing",
           "markup": null
@@ -1653,6 +1755,12 @@
           "key": "long-text",
           "requirement": "optional",
           "coverage": "optional",
+          "markup": null
+        },
+        {
+          "key": "rtl",
+          "requirement": "required",
+          "coverage": "missing",
           "markup": null
         }
       ]
@@ -1691,7 +1799,25 @@
           "markup": null
         },
         {
+          "key": "read-only",
+          "requirement": "required",
+          "coverage": "missing",
+          "markup": null
+        },
+        {
+          "key": "loading",
+          "requirement": "required",
+          "coverage": "missing",
+          "markup": null
+        },
+        {
           "key": "invalid",
+          "requirement": "required",
+          "coverage": "missing",
+          "markup": null
+        },
+        {
+          "key": "required",
           "requirement": "required",
           "coverage": "missing",
           "markup": null
@@ -1700,6 +1826,12 @@
           "key": "long-text",
           "requirement": "optional",
           "coverage": "optional",
+          "markup": null
+        },
+        {
+          "key": "rtl",
+          "requirement": "required",
+          "coverage": "missing",
           "markup": null
         }
       ]
@@ -2052,9 +2184,21 @@
           "markup": null
         },
         {
+          "key": "read-only",
+          "requirement": "required",
+          "coverage": "missing",
+          "markup": null
+        },
+        {
           "key": "checked",
           "requirement": null,
           "coverage": "present",
+          "markup": null
+        },
+        {
+          "key": "loading",
+          "requirement": "required",
+          "coverage": "missing",
           "markup": null
         },
         {
@@ -2064,9 +2208,21 @@
           "markup": null
         },
         {
+          "key": "required",
+          "requirement": "required",
+          "coverage": "missing",
+          "markup": null
+        },
+        {
           "key": "long-text",
           "requirement": "optional",
           "coverage": "optional",
+          "markup": null
+        },
+        {
+          "key": "rtl",
+          "requirement": "required",
+          "coverage": "missing",
           "markup": null
         }
       ]
@@ -2138,7 +2294,25 @@
           "markup": null
         },
         {
+          "key": "read-only",
+          "requirement": "required",
+          "coverage": "missing",
+          "markup": null
+        },
+        {
+          "key": "loading",
+          "requirement": "required",
+          "coverage": "missing",
+          "markup": null
+        },
+        {
           "key": "invalid",
+          "requirement": "required",
+          "coverage": "missing",
+          "markup": null
+        },
+        {
+          "key": "required",
           "requirement": "required",
           "coverage": "missing",
           "markup": null
@@ -2147,6 +2321,12 @@
           "key": "long-text",
           "requirement": "optional",
           "coverage": "optional",
+          "markup": null
+        },
+        {
+          "key": "rtl",
+          "requirement": "required",
+          "coverage": "missing",
           "markup": null
         }
       ]
@@ -3381,13 +3561,31 @@
           "markup": null
         },
         {
+          "key": "read-only",
+          "requirement": "required",
+          "coverage": "missing",
+          "markup": null
+        },
+        {
           "key": "expanded",
           "requirement": null,
           "coverage": "present",
           "markup": null
         },
         {
+          "key": "loading",
+          "requirement": "required",
+          "coverage": "missing",
+          "markup": null
+        },
+        {
           "key": "invalid",
+          "requirement": "required",
+          "coverage": "missing",
+          "markup": null
+        },
+        {
+          "key": "required",
           "requirement": "required",
           "coverage": "missing",
           "markup": null
@@ -3400,7 +3598,7 @@
         },
         {
           "key": "rtl",
-          "requirement": null,
+          "requirement": "required",
           "coverage": "present",
           "markup": null
         }
@@ -3501,6 +3699,12 @@
         "coverage": "missing"
       },
       {
+        "key": "read-only",
+        "index_id": "TGT.read-only",
+        "anchor": "#state-read-only",
+        "coverage": "missing"
+      },
+      {
         "key": "selected",
         "index_id": "TGT.selected",
         "anchor": "#state-selected",
@@ -3513,9 +3717,21 @@
         "coverage": "present"
       },
       {
+        "key": "loading",
+        "index_id": "TGT.loading",
+        "anchor": "#state-loading",
+        "coverage": "missing"
+      },
+      {
         "key": "invalid",
         "index_id": "TGT.invalid",
         "anchor": "#state-invalid",
+        "coverage": "missing"
+      },
+      {
+        "key": "required",
+        "index_id": "TGT.required",
+        "anchor": "#state-required",
         "coverage": "missing"
       },
       {
@@ -3523,6 +3739,12 @@
         "index_id": "TGT.long-text",
         "anchor": "#state-long-text",
         "coverage": "optional"
+      },
+      {
+        "key": "rtl",
+        "index_id": "TGT.rtl",
+        "anchor": "#state-rtl",
+        "coverage": "missing"
       }
     ],
     "MST": [
@@ -3551,6 +3773,12 @@
         "coverage": "missing"
       },
       {
+        "key": "read-only",
+        "index_id": "MST.read-only",
+        "anchor": "#state-read-only",
+        "coverage": "missing"
+      },
+      {
         "key": "checked",
         "index_id": "MST.checked",
         "anchor": "#state-checked",
@@ -3569,10 +3797,22 @@
         "coverage": "missing"
       },
       {
+        "key": "required",
+        "index_id": "MST.required",
+        "anchor": "#state-required",
+        "coverage": "missing"
+      },
+      {
         "key": "long-text",
         "index_id": "MST.long-text",
         "anchor": "#state-long-text",
         "coverage": "optional"
+      },
+      {
+        "key": "rtl",
+        "index_id": "MST.rtl",
+        "anchor": "#state-rtl",
+        "coverage": "missing"
       }
     ],
     "AUT": [
@@ -3607,6 +3847,12 @@
         "coverage": "missing"
       },
       {
+        "key": "read-only",
+        "index_id": "AUT.read-only",
+        "anchor": "#state-read-only",
+        "coverage": "missing"
+      },
+      {
         "key": "checked",
         "index_id": "AUT.checked",
         "anchor": "#state-checked",
@@ -3631,10 +3877,22 @@
         "coverage": "present"
       },
       {
+        "key": "required",
+        "index_id": "AUT.required",
+        "anchor": "#state-required",
+        "coverage": "missing"
+      },
+      {
         "key": "long-text",
         "index_id": "AUT.long-text",
         "anchor": "#state-long-text",
         "coverage": "optional"
+      },
+      {
+        "key": "rtl",
+        "index_id": "AUT.rtl",
+        "anchor": "#state-rtl",
+        "coverage": "missing"
       }
     ],
     "FLD": [
@@ -3669,6 +3927,18 @@
         "coverage": "present"
       },
       {
+        "key": "read-only",
+        "index_id": "FLD.read-only",
+        "anchor": "#state-read-only",
+        "coverage": "missing"
+      },
+      {
+        "key": "loading",
+        "index_id": "FLD.loading",
+        "anchor": "#state-loading",
+        "coverage": "missing"
+      },
+      {
         "key": "invalid",
         "index_id": "FLD.invalid",
         "anchor": "#state-invalid",
@@ -3681,10 +3951,22 @@
         "coverage": "optional"
       },
       {
+        "key": "required",
+        "index_id": "FLD.required",
+        "anchor": "#state-required",
+        "coverage": "missing"
+      },
+      {
         "key": "long-text",
         "index_id": "FLD.long-text",
         "anchor": "#state-long-text",
         "coverage": "optional"
+      },
+      {
+        "key": "rtl",
+        "index_id": "FLD.rtl",
+        "anchor": "#state-rtl",
+        "coverage": "missing"
       }
     ],
     "SEG": [
@@ -3839,9 +4121,27 @@
         "coverage": "present"
       },
       {
+        "key": "read-only",
+        "index_id": "UPD.read-only",
+        "anchor": "#state-read-only",
+        "coverage": "missing"
+      },
+      {
+        "key": "loading",
+        "index_id": "UPD.loading",
+        "anchor": "#state-loading",
+        "coverage": "missing"
+      },
+      {
         "key": "invalid",
         "index_id": "UPD.invalid",
         "anchor": "#state-invalid",
+        "coverage": "missing"
+      },
+      {
+        "key": "required",
+        "index_id": "UPD.required",
+        "anchor": "#state-required",
         "coverage": "missing"
       },
       {
@@ -3849,6 +4149,12 @@
         "index_id": "UPD.long-text",
         "anchor": "#state-long-text",
         "coverage": "optional"
+      },
+      {
+        "key": "rtl",
+        "index_id": "UPD.rtl",
+        "anchor": "#state-rtl",
+        "coverage": "missing"
       }
     ],
     "TAG": [
@@ -3877,9 +4183,27 @@
         "coverage": "missing"
       },
       {
+        "key": "read-only",
+        "index_id": "TAG.read-only",
+        "anchor": "#state-read-only",
+        "coverage": "missing"
+      },
+      {
+        "key": "loading",
+        "index_id": "TAG.loading",
+        "anchor": "#state-loading",
+        "coverage": "missing"
+      },
+      {
         "key": "invalid",
         "index_id": "TAG.invalid",
         "anchor": "#state-invalid",
+        "coverage": "missing"
+      },
+      {
+        "key": "required",
+        "index_id": "TAG.required",
+        "anchor": "#state-required",
         "coverage": "missing"
       },
       {
@@ -3887,6 +4211,12 @@
         "index_id": "TAG.long-text",
         "anchor": "#state-long-text",
         "coverage": "optional"
+      },
+      {
+        "key": "rtl",
+        "index_id": "TAG.rtl",
+        "anchor": "#state-rtl",
+        "coverage": "missing"
       }
     ],
     "DTB": [
@@ -4159,10 +4489,22 @@
         "coverage": "present"
       },
       {
+        "key": "read-only",
+        "index_id": "THS.read-only",
+        "anchor": "#state-read-only",
+        "coverage": "missing"
+      },
+      {
         "key": "checked",
         "index_id": "THS.checked",
         "anchor": "#state-checked",
         "coverage": "present"
+      },
+      {
+        "key": "loading",
+        "index_id": "THS.loading",
+        "anchor": "#state-loading",
+        "coverage": "missing"
       },
       {
         "key": "invalid",
@@ -4171,10 +4513,22 @@
         "coverage": "missing"
       },
       {
+        "key": "required",
+        "index_id": "THS.required",
+        "anchor": "#state-required",
+        "coverage": "missing"
+      },
+      {
         "key": "long-text",
         "index_id": "THS.long-text",
         "anchor": "#state-long-text",
         "coverage": "optional"
+      },
+      {
+        "key": "rtl",
+        "index_id": "THS.rtl",
+        "anchor": "#state-rtl",
+        "coverage": "missing"
       }
     ],
     "TML": [
@@ -4229,9 +4583,27 @@
         "coverage": "missing"
       },
       {
+        "key": "read-only",
+        "index_id": "CAL.read-only",
+        "anchor": "#state-read-only",
+        "coverage": "missing"
+      },
+      {
+        "key": "loading",
+        "index_id": "CAL.loading",
+        "anchor": "#state-loading",
+        "coverage": "missing"
+      },
+      {
         "key": "invalid",
         "index_id": "CAL.invalid",
         "anchor": "#state-invalid",
+        "coverage": "missing"
+      },
+      {
+        "key": "required",
+        "index_id": "CAL.required",
+        "anchor": "#state-required",
         "coverage": "missing"
       },
       {
@@ -4239,6 +4611,12 @@
         "index_id": "CAL.long-text",
         "anchor": "#state-long-text",
         "coverage": "optional"
+      },
+      {
+        "key": "rtl",
+        "index_id": "CAL.rtl",
+        "anchor": "#state-rtl",
+        "coverage": "missing"
       }
     ],
     "BTN": [
@@ -5077,15 +5455,33 @@
         "coverage": "missing"
       },
       {
+        "key": "read-only",
+        "index_id": "DLG.read-only",
+        "anchor": "#state-read-only",
+        "coverage": "missing"
+      },
+      {
         "key": "expanded",
         "index_id": "DLG.expanded",
         "anchor": "#state-expanded",
         "coverage": "present"
       },
       {
+        "key": "loading",
+        "index_id": "DLG.loading",
+        "anchor": "#state-loading",
+        "coverage": "missing"
+      },
+      {
         "key": "invalid",
         "index_id": "DLG.invalid",
         "anchor": "#state-invalid",
+        "coverage": "missing"
+      },
+      {
+        "key": "required",
+        "index_id": "DLG.required",
+        "anchor": "#state-required",
         "coverage": "missing"
       },
       {

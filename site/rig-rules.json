@@ -1,6 +1,6 @@
 {
   "note": "RIG export. Hierarchy: l(int)er → rule → standard; facets subscribe units. Facet keys: {level} or {level}.{descendant…}.",
-  "exported_at": "2026-11-26T15:16:46.572Z",
+  "exported_at": "2026-11-26T16:33:30.609Z",
   "key_grammar": "rig.{tier_key}.{slug}; facets {recording_level}[.{ns}.{slug}]",
   "facet_key_grammar": "{level} or {level}.{descendant…} (same inheritance model as levers)",
   "hierarchy": [
@@ -9,6 +9,7 @@
     "reference.entries.key"
   ],
   "match_policy": "required_facets_all_match; optional_boost_only",
+  "rule_facet_match": "A rule reaches a unit when the unit wears every required facet with match all and, if the rule has required facets with match any, at least one of them. Optional facets never gate.",
   "tiers": [
     {
       "key": "foundations",
@@ -94,6 +95,7 @@
           "rule_key": "rig.foundations.inside_tighter",
           "facet_key": "composites",
           "requirement": "required",
+          "match": "all",
           "sort_order": 1
         }
       ]
@@ -131,6 +133,7 @@
           "rule_key": "rig.foundations.padding_gte_gap",
           "facet_key": "composites",
           "requirement": "required",
+          "match": "all",
           "sort_order": 2
         }
       ]
@@ -168,6 +171,7 @@
           "rule_key": "rig.foundations.rule_replaces_space",
           "facet_key": "composites",
           "requirement": "required",
+          "match": "all",
           "sort_order": 3
         }
       ]
@@ -212,6 +216,7 @@
           "rule_key": "rig.foundations.one_gap_per_relationship",
           "facet_key": "composites",
           "requirement": "required",
+          "match": "all",
           "sort_order": 4
         }
       ]
@@ -249,6 +254,7 @@
           "rule_key": "rig.foundations.numbers_line_up",
           "facet_key": "components.kind.data",
           "requirement": "required",
+          "match": "all",
           "sort_order": 5
         }
       ]
@@ -286,6 +292,7 @@
           "rule_key": "rig.foundations.one_left_edge",
           "facet_key": "composites",
           "requirement": "required",
+          "match": "all",
           "sort_order": 6
         }
       ]
@@ -338,6 +345,7 @@
           "rule_key": "rig.foundations.no_odd_spacing_steps",
           "facet_key": "components",
           "requirement": "required",
+          "match": "all",
           "sort_order": 7
         }
       ]
@@ -375,6 +383,7 @@
           "rule_key": "rig.foundations.spacing_tokens_only",
           "facet_key": "components",
           "requirement": "required",
+          "match": "all",
           "sort_order": 8
         }
       ]
@@ -412,12 +421,14 @@
           "rule_key": "rig.foundations.page_frame",
           "facet_key": "templates",
           "requirement": "required",
+          "match": "all",
           "sort_order": 9
         },
         {
           "rule_key": "rig.foundations.page_frame",
           "facet_key": "templates.scope.page",
           "requirement": "optional",
+          "match": "all",
           "sort_order": 10
         }
       ]
@@ -455,6 +466,7 @@
           "rule_key": "rig.foundations.density_scales_together",
           "facet_key": "settings",
           "requirement": "required",
+          "match": "all",
           "sort_order": 11
         }
       ]
@@ -497,6 +509,7 @@
           "rule_key": "rig.foundations.container_tiers",
           "facet_key": "templates",
           "requirement": "required",
+          "match": "all",
           "sort_order": 12
         }
       ]
@@ -541,6 +554,7 @@
           "rule_key": "rig.expression.body_readable",
           "facet_key": "structures.surface.reading",
           "requirement": "required",
+          "match": "all",
           "sort_order": 13
         }
       ]
@@ -579,6 +593,7 @@
           "rule_key": "rig.expression.ui_type_floor",
           "facet_key": "settings",
           "requirement": "required",
+          "match": "all",
           "sort_order": 14
         }
       ]
@@ -623,6 +638,7 @@
           "rule_key": "rig.expression.measure",
           "facet_key": "structures.surface.reading",
           "requirement": "required",
+          "match": "all",
           "sort_order": 15
         }
       ]
@@ -660,6 +676,7 @@
           "rule_key": "rig.expression.text_spacing_zoom",
           "facet_key": "templates",
           "requirement": "required",
+          "match": "all",
           "sort_order": 16
         }
       ]
@@ -697,6 +714,7 @@
           "rule_key": "rig.expression.tabular_figures",
           "facet_key": "components.kind.data",
           "requirement": "required",
+          "match": "all",
           "sort_order": 17
         }
       ]
@@ -737,6 +755,7 @@
           "rule_key": "rig.expression.no_raw_hex",
           "facet_key": "components",
           "requirement": "required",
+          "match": "all",
           "sort_order": 18
         }
       ]
@@ -778,6 +797,7 @@
           "rule_key": "rig.expression.no_primitive_palette",
           "facet_key": "components",
           "requirement": "required",
+          "match": "all",
           "sort_order": 19
         }
       ]
@@ -816,6 +836,7 @@
           "rule_key": "rig.expression.contrast_text",
           "facet_key": "settings",
           "requirement": "required",
+          "match": "all",
           "sort_order": 20
         }
       ]
@@ -854,6 +875,7 @@
           "rule_key": "rig.expression.contrast_nontext",
           "facet_key": "segments.surface.interactive",
           "requirement": "required",
+          "match": "all",
           "sort_order": 21
         }
       ]
@@ -898,6 +920,7 @@
           "rule_key": "rig.expression.color_by_role",
           "facet_key": "settings",
           "requirement": "required",
+          "match": "all",
           "sort_order": 22
         }
       ]
@@ -935,6 +958,7 @@
           "rule_key": "rig.expression.one_accent",
           "facet_key": "templates.scope.page",
           "requirement": "required",
+          "match": "all",
           "sort_order": 23
         }
       ]
@@ -979,6 +1003,7 @@
           "rule_key": "rig.expression.not_color_alone",
           "facet_key": "components.kind.feedback",
           "requirement": "required",
+          "match": "all",
           "sort_order": 24
         }
       ]
@@ -1016,6 +1041,7 @@
           "rule_key": "rig.edges.etched_structure",
           "facet_key": "components",
           "requirement": "required",
+          "match": "all",
           "sort_order": 25
         }
       ]
@@ -1053,6 +1079,7 @@
           "rule_key": "rig.edges.rule_not_plus_gap",
           "facet_key": "components",
           "requirement": "required",
+          "match": "all",
           "sort_order": 26
         }
       ]
@@ -1090,6 +1117,7 @@
           "rule_key": "rig.edges.containers_before_dividers",
           "facet_key": "structures",
           "requirement": "required",
+          "match": "all",
           "sort_order": 27
         }
       ]
@@ -1134,6 +1162,7 @@
           "rule_key": "rig.edges.four_elevations",
           "facet_key": "settings",
           "requirement": "required",
+          "match": "all",
           "sort_order": 28
         }
       ]
@@ -1171,6 +1200,7 @@
           "rule_key": "rig.edges.glass_for_chrome",
           "facet_key": "templates.kind.chrome",
           "requirement": "required",
+          "match": "all",
           "sort_order": 29
         }
       ]
@@ -1208,6 +1238,7 @@
           "rule_key": "rig.edges.frost_one_lever",
           "facet_key": "templates.scope.theme",
           "requirement": "required",
+          "match": "all",
           "sort_order": 30
         }
       ]
@@ -1245,6 +1276,7 @@
           "rule_key": "rig.edges.card_anatomy",
           "facet_key": "components",
           "requirement": "required",
+          "match": "all",
           "sort_order": 31
         }
       ]
@@ -1289,6 +1321,7 @@
           "rule_key": "rig.motion.duration_band",
           "facet_key": "components.motion.enter",
           "requirement": "required",
+          "match": "all",
           "sort_order": 32
         }
       ]
@@ -1326,6 +1359,7 @@
           "rule_key": "rig.motion.easing_roles",
           "facet_key": "components.motion.enter",
           "requirement": "required",
+          "match": "all",
           "sort_order": 33
         }
       ]
@@ -1369,6 +1403,7 @@
           "rule_key": "rig.motion.reduced_motion",
           "facet_key": "components.motion.enter",
           "requirement": "required",
+          "match": "all",
           "sort_order": 34
         }
       ]
@@ -1406,6 +1441,7 @@
           "rule_key": "rig.motion.no_move_under_pointer",
           "facet_key": "components.kind.overlay",
           "requirement": "required",
+          "match": "all",
           "sort_order": 35
         }
       ]
@@ -1442,12 +1478,14 @@
           "rule_key": "rig.motion.purpose_not_decoration",
           "facet_key": "segments.motion.feedback",
           "requirement": "optional",
+          "match": "all",
           "sort_order": 36
         },
         {
           "rule_key": "rig.motion.purpose_not_decoration",
           "facet_key": "components.motion.enter",
           "requirement": "required",
+          "match": "all",
           "sort_order": 37
         }
       ]
@@ -1485,6 +1523,7 @@
           "rule_key": "rig.interaction.target_minimum",
           "facet_key": "segments.surface.interactive",
           "requirement": "required",
+          "match": "all",
           "sort_order": 38
         }
       ]
@@ -1529,6 +1568,7 @@
           "rule_key": "rig.interaction.target_touch_goal",
           "facet_key": "segments.surface.interactive",
           "requirement": "required",
+          "match": "all",
           "sort_order": 39
         }
       ]
@@ -1573,6 +1613,7 @@
           "rule_key": "rig.interaction.item_chrome",
           "facet_key": "composites.pattern.item_chrome",
           "requirement": "required",
+          "match": "all",
           "sort_order": 40
         }
       ]
@@ -1609,12 +1650,14 @@
           "rule_key": "rig.interaction.focus_ring",
           "facet_key": "segments.surface.interactive",
           "requirement": "required",
+          "match": "all",
           "sort_order": 41
         },
         {
           "rule_key": "rig.interaction.focus_ring",
           "facet_key": "segments.a11y.focus",
           "requirement": "required",
+          "match": "all",
           "sort_order": 42
         }
       ]
@@ -1652,6 +1695,7 @@
           "rule_key": "rig.interaction.keyboard_order",
           "facet_key": "segments.surface.interactive",
           "requirement": "required",
+          "match": "all",
           "sort_order": 43
         }
       ]
@@ -1689,6 +1733,7 @@
           "rule_key": "rig.interaction.real_elements",
           "facet_key": "components",
           "requirement": "required",
+          "match": "all",
           "sort_order": 44
         }
       ]
@@ -1726,6 +1771,7 @@
           "rule_key": "rig.interaction.compact_keeps_targets",
           "facet_key": "segments.surface.interactive",
           "requirement": "required",
+          "match": "all",
           "sort_order": 45
         }
       ]
@@ -1770,12 +1816,14 @@
           "rule_key": "rig.interaction.form_labels",
           "facet_key": "composites.kind.form",
           "requirement": "required",
+          "match": "all",
           "sort_order": 46
         },
         {
           "rule_key": "rig.interaction.form_labels",
           "facet_key": "composites.a11y.label",
           "requirement": "required",
+          "match": "all",
           "sort_order": 47
         }
       ]
@@ -1820,18 +1868,21 @@
           "rule_key": "rig.interaction.icon_only_name",
           "facet_key": "segments.surface.interactive",
           "requirement": "required",
+          "match": "all",
           "sort_order": 48
         },
         {
           "rule_key": "rig.interaction.icon_only_name",
           "facet_key": "segments.a11y.name",
           "requirement": "required",
+          "match": "all",
           "sort_order": 49
         },
         {
           "rule_key": "rig.interaction.icon_only_name",
           "facet_key": "segments.pattern.icon_only",
           "requirement": "optional",
+          "match": "all",
           "sort_order": 50
         }
       ]
@@ -1876,12 +1927,14 @@
           "rule_key": "rig.interaction.feedback_states",
           "facet_key": "composites.kind.form",
           "requirement": "required",
+          "match": "all",
           "sort_order": 51
         },
         {
           "rule_key": "rig.interaction.feedback_states",
           "facet_key": "components.a11y.status",
           "requirement": "optional",
+          "match": "all",
           "sort_order": 52
         }
       ]
@@ -1918,6 +1971,7 @@
           "rule_key": "rig.stewardship.no_private_library",
           "facet_key": "templates",
           "requirement": "required",
+          "match": "all",
           "sort_order": 53
         }
       ]
@@ -1957,6 +2011,7 @@
           "rule_key": "rig.stewardship.fh_class_prefix",
           "facet_key": "components",
           "requirement": "required",
+          "match": "all",
           "sort_order": 54
         }
       ]
@@ -1997,6 +2052,7 @@
           "rule_key": "rig.stewardship.no_important",
           "facet_key": "components",
           "requirement": "required",
+          "match": "all",
           "sort_order": 55
         }
       ]
@@ -2033,6 +2089,7 @@
           "rule_key": "rig.stewardship.defined_vars",
           "facet_key": "settings",
           "requirement": "required",
+          "match": "all",
           "sort_order": 56
         }
       ]
@@ -2069,6 +2126,7 @@
           "rule_key": "rig.stewardship.size_via_data_attr",
           "facet_key": "components",
           "requirement": "required",
+          "match": "all",
           "sort_order": 57
         }
       ]
@@ -2105,6 +2163,7 @@
           "rule_key": "rig.stewardship.container_not_viewport",
           "facet_key": "templates",
           "requirement": "required",
+          "match": "all",
           "sort_order": 58
         }
       ]
@@ -2149,6 +2208,7 @@
           "rule_key": "rig.stewardship.naming_role",
           "facet_key": "settings",
           "requirement": "required",
+          "match": "all",
           "sort_order": 59
         }
       ]
@@ -2189,6 +2249,7 @@
           "rule_key": "rig.stewardship.w3c_tokens_publish",
           "facet_key": "settings",
           "requirement": "required",
+          "match": "all",
           "sort_order": 60
         }
       ]
@@ -2226,6 +2287,7 @@
           "rule_key": "rig.stewardship.a11y_reflow",
           "facet_key": "templates.scope.page",
           "requirement": "required",
+          "match": "all",
           "sort_order": 61
         }
       ]
@@ -2262,6 +2324,7 @@
           "rule_key": "rig.stewardship.enforcer_present",
           "facet_key": "templates",
           "requirement": "required",
+          "match": "all",
           "sort_order": 62
         }
       ]
@@ -2306,6 +2369,7 @@
           "rule_key": "rig.stewardship.keyboard_apg",
           "facet_key": "segments.surface.interactive",
           "requirement": "required",
+          "match": "all",
           "sort_order": 63
         }
       ]
@@ -2357,12 +2421,14 @@
           "rule_key": "rig.stewardship.landmarks_headings",
           "facet_key": "templates.a11y.landmark",
           "requirement": "required",
+          "match": "all",
           "sort_order": 64
         },
         {
           "rule_key": "rig.stewardship.landmarks_headings",
           "facet_key": "templates.scope.page",
           "requirement": "required",
+          "match": "all",
           "sort_order": 65
         }
       ]
@@ -2400,6 +2466,7 @@
           "rule_key": "rig.stewardship.status_live_regions",
           "facet_key": "components.a11y.status",
           "requirement": "required",
+          "match": "all",
           "sort_order": 66
         }
       ]
@@ -2437,6 +2504,7 @@
           "rule_key": "rig.stewardship.pointer_cancellation",
           "facet_key": "segments.a11y.pointer",
           "requirement": "required",
+          "match": "all",
           "sort_order": 67
         }
       ]
@@ -2474,12 +2542,14 @@
           "rule_key": "rig.stewardship.bypass_blocks",
           "facet_key": "templates.a11y.bypass",
           "requirement": "required",
+          "match": "all",
           "sort_order": 68
         },
         {
           "rule_key": "rig.stewardship.bypass_blocks",
           "facet_key": "templates.scope.page",
           "requirement": "required",
+          "match": "all",
           "sort_order": 69
         }
       ]
@@ -2524,6 +2594,7 @@
           "rule_key": "rig.stewardship.bidirectional_layout",
           "facet_key": "settings.a11y.bidi",
           "requirement": "required",
+          "match": "all",
           "sort_order": 70
         }
       ]
@@ -2578,6 +2649,7 @@
           "rule_key": "rig.interaction.masked_reveal",
           "facet_key": "components.value.masked",
           "requirement": "required",
+          "match": "all",
           "sort_order": 73
         }
       ]
@@ -2594,7 +2666,9 @@
       "check": {
         "kind": "state_coverage",
         "mode": "flag",
-        "view": "firehorse.unit_state_coverage"
+        "view": "firehorse.unit_state_coverage",
+        "layer_default_facets": "excluded",
+        "layer_default_facets_reason": "Layer default facets are left out of required states (decided 2026-11-26, D1). segments.surface.interactive is a layer default for every segment and component; counted, it would ask every divider and spacer for hover, focus-visible, pressed and disabled. A unit's own and inherited facets decide its states (firehorse.unit_effective_facets)."
       },
       "severity": "warn",
       "status": "active",
@@ -2668,12 +2742,14 @@
           "rule_key": "rig.expression.tabular_values",
           "facet_key": "components.value.tabular",
           "requirement": "required",
+          "match": "all",
           "sort_order": 71
         },
         {
           "rule_key": "rig.expression.tabular_values",
           "facet_key": "components.kind.data",
           "requirement": "optional",
+          "match": "all",
           "sort_order": 72
         }
       ]
@@ -2727,12 +2803,14 @@
           "rule_key": "rig.interaction.states_interactive",
           "facet_key": "segments.surface.interactive",
           "requirement": "required",
+          "match": "any",
           "sort_order": 10
         },
         {
           "rule_key": "rig.interaction.states_interactive",
           "facet_key": "segments.kind.control",
-          "requirement": "optional",
+          "requirement": "required",
+          "match": "any",
           "sort_order": 20
         }
       ]
@@ -2782,6 +2860,7 @@
           "rule_key": "rig.interaction.states_selectable",
           "facet_key": "segments.pattern.selectable",
           "requirement": "required",
+          "match": "all",
           "sort_order": 10
         }
       ]
@@ -2824,6 +2903,7 @@
           "rule_key": "rig.interaction.states_disclosure",
           "facet_key": "segments.pattern.disclosure",
           "requirement": "required",
+          "match": "all",
           "sort_order": 10
         }
       ]
@@ -2866,6 +2946,7 @@
           "rule_key": "rig.interaction.states_toggle",
           "facet_key": "segments.pattern.toggle",
           "requirement": "required",
+          "match": "all",
           "sort_order": 10
         }
       ]
@@ -2919,18 +3000,21 @@
           "rule_key": "rig.interaction.states_data",
           "facet_key": "composites.kind.collection",
           "requirement": "required",
+          "match": "any",
           "sort_order": 10
         },
         {
           "rule_key": "rig.interaction.states_data",
           "facet_key": "components.kind.data",
-          "requirement": "optional",
+          "requirement": "required",
+          "match": "any",
           "sort_order": 20
         },
         {
           "rule_key": "rig.interaction.states_data",
           "facet_key": "components.kind.async",
-          "requirement": "optional",
+          "requirement": "required",
+          "match": "any",
           "sort_order": 30
         }
       ]
@@ -3007,12 +3091,14 @@
           "rule_key": "rig.interaction.states_text",
           "facet_key": "components.value.short_text",
           "requirement": "required",
+          "match": "any",
           "sort_order": 10
         },
         {
           "rule_key": "rig.interaction.states_text",
           "facet_key": "components.value.long_form",
-          "requirement": "optional",
+          "requirement": "required",
+          "match": "any",
           "sort_order": 20
         }
       ]
@@ -3081,7 +3167,7 @@
       "key": "rig.interaction.states_input",
       "rubric_id": "5.19",
       "tier_key": "interaction",
-      "title": "Inputs have focus-visible, disabled and invalid",
+      "title": "Inputs have focus-visible, disabled, invalid, read-only, required, loading and rtl",
       "description": "A unit wearing segments.value.input or composites.kind.form has focus-visible, disabled and invalid rows.",
       "ensures": "Ensures that a field shows focus, can be switched off, and shows an error",
       "human_body": "A field that never shows invalid leaves the user guessing what went wrong.",
@@ -3095,7 +3181,11 @@
         "states": [
           "focus-visible",
           "disabled",
-          "invalid"
+          "invalid",
+          "read-only",
+          "required",
+          "loading",
+          "rtl"
         ]
       },
       "severity": "warn",
@@ -3125,12 +3215,14 @@
           "rule_key": "rig.interaction.states_input",
           "facet_key": "segments.value.input",
           "requirement": "required",
+          "match": "any",
           "sort_order": 10
         },
         {
           "rule_key": "rig.interaction.states_input",
           "facet_key": "composites.kind.form",
-          "requirement": "optional",
+          "requirement": "required",
+          "match": "any",
           "sort_order": 20
         }
       ]
@@ -3250,12 +3342,14 @@
           "rule_key": "rig.interaction.aria_field_described",
           "facet_key": "segments.value.input",
           "requirement": "required",
+          "match": "any",
           "sort_order": 10
         },
         {
           "rule_key": "rig.interaction.aria_field_described",
           "facet_key": "composites.kind.form",
-          "requirement": "optional",
+          "requirement": "required",
+          "match": "any",
           "sort_order": 20
         }
       ]
@@ -3349,12 +3443,14 @@
           "rule_key": "rig.interaction.aria_invalid_linked",
           "facet_key": "segments.value.input",
           "requirement": "required",
+          "match": "any",
           "sort_order": 10
         },
         {
           "rule_key": "rig.interaction.aria_invalid_linked",
           "facet_key": "composites.kind.form",
-          "requirement": "optional",
+          "requirement": "required",
+          "match": "any",
           "sort_order": 20
         }
       ]
@@ -3441,18 +3537,21 @@
           "rule_key": "rig.interaction.aria_announce_late",
           "facet_key": "components.kind.async",
           "requirement": "required",
+          "match": "any",
           "sort_order": 10
         },
         {
           "rule_key": "rig.interaction.aria_announce_late",
           "facet_key": "components.kind.feedback",
-          "requirement": "optional",
+          "requirement": "required",
+          "match": "any",
           "sort_order": 20
         },
         {
           "rule_key": "rig.interaction.aria_announce_late",
           "facet_key": "components.a11y.status",
-          "requirement": "optional",
+          "requirement": "required",
+          "match": "any",
           "sort_order": 30
         }
       ]
@@ -3556,12 +3655,14 @@
           "rule_key": "rig.interaction.aria_menu_pattern",
           "facet_key": "components.kind.overlay",
           "requirement": "required",
+          "match": "any",
           "sort_order": 10
         },
         {
           "rule_key": "rig.interaction.aria_menu_pattern",
           "facet_key": "segments.pattern.disclosure",
-          "requirement": "optional",
+          "requirement": "required",
+          "match": "any",
           "sort_order": 20
         }
       ]
@@ -3650,6 +3751,7 @@
           "rule_key": "rig.interaction.aria_hidden_unfocusable",
           "facet_key": "segments.kind.presentational",
           "requirement": "required",
+          "match": "any",
           "sort_order": 10
         }
       ]
@@ -3735,12 +3837,14 @@
           "rule_key": "rig.interaction.aria_native_first",
           "facet_key": "segments.surface.interactive",
           "requirement": "required",
+          "match": "any",
           "sort_order": 10
         },
         {
           "rule_key": "rig.interaction.aria_native_first",
           "facet_key": "segments.kind.control",
-          "requirement": "optional",
+          "requirement": "required",
+          "match": "any",
           "sort_order": 20
         }
       ]
@@ -5756,582 +5860,679 @@
       "rule_key": "rig.foundations.inside_tighter",
       "facet_key": "composites",
       "requirement": "required",
+      "match": "all",
       "sort_order": 1
     },
     {
       "rule_key": "rig.foundations.padding_gte_gap",
       "facet_key": "composites",
       "requirement": "required",
+      "match": "all",
       "sort_order": 2
     },
     {
       "rule_key": "rig.foundations.rule_replaces_space",
       "facet_key": "composites",
       "requirement": "required",
+      "match": "all",
       "sort_order": 3
     },
     {
       "rule_key": "rig.foundations.one_gap_per_relationship",
       "facet_key": "composites",
       "requirement": "required",
+      "match": "all",
       "sort_order": 4
     },
     {
       "rule_key": "rig.foundations.numbers_line_up",
       "facet_key": "components.kind.data",
       "requirement": "required",
+      "match": "all",
       "sort_order": 5
     },
     {
       "rule_key": "rig.foundations.one_left_edge",
       "facet_key": "composites",
       "requirement": "required",
+      "match": "all",
       "sort_order": 6
     },
     {
       "rule_key": "rig.foundations.no_odd_spacing_steps",
       "facet_key": "components",
       "requirement": "required",
+      "match": "all",
       "sort_order": 7
     },
     {
       "rule_key": "rig.foundations.spacing_tokens_only",
       "facet_key": "components",
       "requirement": "required",
+      "match": "all",
       "sort_order": 8
     },
     {
       "rule_key": "rig.foundations.page_frame",
       "facet_key": "templates",
       "requirement": "required",
+      "match": "all",
       "sort_order": 9
     },
     {
       "rule_key": "rig.foundations.page_frame",
       "facet_key": "templates.scope.page",
       "requirement": "optional",
+      "match": "all",
       "sort_order": 10
     },
     {
       "rule_key": "rig.foundations.density_scales_together",
       "facet_key": "settings",
       "requirement": "required",
+      "match": "all",
       "sort_order": 11
     },
     {
       "rule_key": "rig.foundations.container_tiers",
       "facet_key": "templates",
       "requirement": "required",
+      "match": "all",
       "sort_order": 12
     },
     {
       "rule_key": "rig.expression.body_readable",
       "facet_key": "structures.surface.reading",
       "requirement": "required",
+      "match": "all",
       "sort_order": 13
     },
     {
       "rule_key": "rig.expression.ui_type_floor",
       "facet_key": "settings",
       "requirement": "required",
+      "match": "all",
       "sort_order": 14
     },
     {
       "rule_key": "rig.expression.measure",
       "facet_key": "structures.surface.reading",
       "requirement": "required",
+      "match": "all",
       "sort_order": 15
     },
     {
       "rule_key": "rig.expression.text_spacing_zoom",
       "facet_key": "templates",
       "requirement": "required",
+      "match": "all",
       "sort_order": 16
     },
     {
       "rule_key": "rig.expression.tabular_figures",
       "facet_key": "components.kind.data",
       "requirement": "required",
+      "match": "all",
       "sort_order": 17
     },
     {
       "rule_key": "rig.expression.no_raw_hex",
       "facet_key": "components",
       "requirement": "required",
+      "match": "all",
       "sort_order": 18
     },
     {
       "rule_key": "rig.expression.no_primitive_palette",
       "facet_key": "components",
       "requirement": "required",
+      "match": "all",
       "sort_order": 19
     },
     {
       "rule_key": "rig.expression.contrast_text",
       "facet_key": "settings",
       "requirement": "required",
+      "match": "all",
       "sort_order": 20
     },
     {
       "rule_key": "rig.expression.contrast_nontext",
       "facet_key": "segments.surface.interactive",
       "requirement": "required",
+      "match": "all",
       "sort_order": 21
     },
     {
       "rule_key": "rig.expression.color_by_role",
       "facet_key": "settings",
       "requirement": "required",
+      "match": "all",
       "sort_order": 22
     },
     {
       "rule_key": "rig.expression.one_accent",
       "facet_key": "templates.scope.page",
       "requirement": "required",
+      "match": "all",
       "sort_order": 23
     },
     {
       "rule_key": "rig.expression.not_color_alone",
       "facet_key": "components.kind.feedback",
       "requirement": "required",
+      "match": "all",
       "sort_order": 24
     },
     {
       "rule_key": "rig.edges.etched_structure",
       "facet_key": "components",
       "requirement": "required",
+      "match": "all",
       "sort_order": 25
     },
     {
       "rule_key": "rig.edges.rule_not_plus_gap",
       "facet_key": "components",
       "requirement": "required",
+      "match": "all",
       "sort_order": 26
     },
     {
       "rule_key": "rig.edges.containers_before_dividers",
       "facet_key": "structures",
       "requirement": "required",
+      "match": "all",
       "sort_order": 27
     },
     {
       "rule_key": "rig.edges.four_elevations",
       "facet_key": "settings",
       "requirement": "required",
+      "match": "all",
       "sort_order": 28
     },
     {
       "rule_key": "rig.edges.glass_for_chrome",
       "facet_key": "templates.kind.chrome",
       "requirement": "required",
+      "match": "all",
       "sort_order": 29
     },
     {
       "rule_key": "rig.edges.frost_one_lever",
       "facet_key": "templates.scope.theme",
       "requirement": "required",
+      "match": "all",
       "sort_order": 30
     },
     {
       "rule_key": "rig.edges.card_anatomy",
       "facet_key": "components",
       "requirement": "required",
+      "match": "all",
       "sort_order": 31
     },
     {
       "rule_key": "rig.motion.duration_band",
       "facet_key": "components.motion.enter",
       "requirement": "required",
+      "match": "all",
       "sort_order": 32
     },
     {
       "rule_key": "rig.motion.easing_roles",
       "facet_key": "components.motion.enter",
       "requirement": "required",
+      "match": "all",
       "sort_order": 33
     },
     {
       "rule_key": "rig.motion.reduced_motion",
       "facet_key": "components.motion.enter",
       "requirement": "required",
+      "match": "all",
       "sort_order": 34
     },
     {
       "rule_key": "rig.motion.no_move_under_pointer",
       "facet_key": "components.kind.overlay",
       "requirement": "required",
+      "match": "all",
       "sort_order": 35
     },
     {
       "rule_key": "rig.motion.purpose_not_decoration",
       "facet_key": "segments.motion.feedback",
       "requirement": "optional",
+      "match": "all",
       "sort_order": 36
     },
     {
       "rule_key": "rig.motion.purpose_not_decoration",
       "facet_key": "components.motion.enter",
       "requirement": "required",
+      "match": "all",
       "sort_order": 37
     },
     {
       "rule_key": "rig.interaction.target_minimum",
       "facet_key": "segments.surface.interactive",
       "requirement": "required",
+      "match": "all",
       "sort_order": 38
     },
     {
       "rule_key": "rig.interaction.target_touch_goal",
       "facet_key": "segments.surface.interactive",
       "requirement": "required",
+      "match": "all",
       "sort_order": 39
     },
     {
       "rule_key": "rig.interaction.item_chrome",
       "facet_key": "composites.pattern.item_chrome",
       "requirement": "required",
+      "match": "all",
       "sort_order": 40
     },
     {
       "rule_key": "rig.interaction.focus_ring",
       "facet_key": "segments.surface.interactive",
       "requirement": "required",
+      "match": "all",
       "sort_order": 41
     },
     {
       "rule_key": "rig.interaction.focus_ring",
       "facet_key": "segments.a11y.focus",
       "requirement": "required",
+      "match": "all",
       "sort_order": 42
     },
     {
       "rule_key": "rig.interaction.keyboard_order",
       "facet_key": "segments.surface.interactive",
       "requirement": "required",
+      "match": "all",
       "sort_order": 43
     },
     {
       "rule_key": "rig.interaction.real_elements",
       "facet_key": "components",
       "requirement": "required",
+      "match": "all",
       "sort_order": 44
     },
     {
       "rule_key": "rig.interaction.compact_keeps_targets",
       "facet_key": "segments.surface.interactive",
       "requirement": "required",
+      "match": "all",
       "sort_order": 45
     },
     {
       "rule_key": "rig.interaction.form_labels",
       "facet_key": "composites.kind.form",
       "requirement": "required",
+      "match": "all",
       "sort_order": 46
     },
     {
       "rule_key": "rig.interaction.form_labels",
       "facet_key": "composites.a11y.label",
       "requirement": "required",
+      "match": "all",
       "sort_order": 47
     },
     {
       "rule_key": "rig.interaction.icon_only_name",
       "facet_key": "segments.surface.interactive",
       "requirement": "required",
+      "match": "all",
       "sort_order": 48
     },
     {
       "rule_key": "rig.interaction.icon_only_name",
       "facet_key": "segments.a11y.name",
       "requirement": "required",
+      "match": "all",
       "sort_order": 49
     },
     {
       "rule_key": "rig.interaction.icon_only_name",
       "facet_key": "segments.pattern.icon_only",
       "requirement": "optional",
+      "match": "all",
       "sort_order": 50
     },
     {
       "rule_key": "rig.interaction.feedback_states",
       "facet_key": "composites.kind.form",
       "requirement": "required",
+      "match": "all",
       "sort_order": 51
     },
     {
       "rule_key": "rig.interaction.feedback_states",
       "facet_key": "components.a11y.status",
       "requirement": "optional",
+      "match": "all",
       "sort_order": 52
     },
     {
       "rule_key": "rig.stewardship.no_private_library",
       "facet_key": "templates",
       "requirement": "required",
+      "match": "all",
       "sort_order": 53
     },
     {
       "rule_key": "rig.stewardship.fh_class_prefix",
       "facet_key": "components",
       "requirement": "required",
+      "match": "all",
       "sort_order": 54
     },
     {
       "rule_key": "rig.stewardship.no_important",
       "facet_key": "components",
       "requirement": "required",
+      "match": "all",
       "sort_order": 55
     },
     {
       "rule_key": "rig.stewardship.defined_vars",
       "facet_key": "settings",
       "requirement": "required",
+      "match": "all",
       "sort_order": 56
     },
     {
       "rule_key": "rig.stewardship.size_via_data_attr",
       "facet_key": "components",
       "requirement": "required",
+      "match": "all",
       "sort_order": 57
     },
     {
       "rule_key": "rig.stewardship.container_not_viewport",
       "facet_key": "templates",
       "requirement": "required",
+      "match": "all",
       "sort_order": 58
     },
     {
       "rule_key": "rig.stewardship.naming_role",
       "facet_key": "settings",
       "requirement": "required",
+      "match": "all",
       "sort_order": 59
     },
     {
       "rule_key": "rig.stewardship.w3c_tokens_publish",
       "facet_key": "settings",
       "requirement": "required",
+      "match": "all",
       "sort_order": 60
     },
     {
       "rule_key": "rig.stewardship.a11y_reflow",
       "facet_key": "templates.scope.page",
       "requirement": "required",
+      "match": "all",
       "sort_order": 61
     },
     {
       "rule_key": "rig.stewardship.enforcer_present",
       "facet_key": "templates",
       "requirement": "required",
+      "match": "all",
       "sort_order": 62
     },
     {
       "rule_key": "rig.stewardship.keyboard_apg",
       "facet_key": "segments.surface.interactive",
       "requirement": "required",
+      "match": "all",
       "sort_order": 63
     },
     {
       "rule_key": "rig.stewardship.landmarks_headings",
       "facet_key": "templates.a11y.landmark",
       "requirement": "required",
+      "match": "all",
       "sort_order": 64
     },
     {
       "rule_key": "rig.stewardship.landmarks_headings",
       "facet_key": "templates.scope.page",
       "requirement": "required",
+      "match": "all",
       "sort_order": 65
     },
     {
       "rule_key": "rig.stewardship.status_live_regions",
       "facet_key": "components.a11y.status",
       "requirement": "required",
+      "match": "all",
       "sort_order": 66
     },
     {
       "rule_key": "rig.stewardship.pointer_cancellation",
       "facet_key": "segments.a11y.pointer",
       "requirement": "required",
+      "match": "all",
       "sort_order": 67
     },
     {
       "rule_key": "rig.stewardship.bypass_blocks",
       "facet_key": "templates.a11y.bypass",
       "requirement": "required",
+      "match": "all",
       "sort_order": 68
     },
     {
       "rule_key": "rig.stewardship.bypass_blocks",
       "facet_key": "templates.scope.page",
       "requirement": "required",
+      "match": "all",
       "sort_order": 69
     },
     {
       "rule_key": "rig.stewardship.bidirectional_layout",
       "facet_key": "settings.a11y.bidi",
       "requirement": "required",
+      "match": "all",
       "sort_order": 70
     },
     {
       "rule_key": "rig.expression.tabular_values",
       "facet_key": "components.value.tabular",
       "requirement": "required",
+      "match": "all",
       "sort_order": 71
     },
     {
       "rule_key": "rig.expression.tabular_values",
       "facet_key": "components.kind.data",
       "requirement": "optional",
+      "match": "all",
       "sort_order": 72
     },
     {
       "rule_key": "rig.interaction.aria_announce_late",
       "facet_key": "components.kind.async",
       "requirement": "required",
+      "match": "any",
       "sort_order": 10
     },
     {
       "rule_key": "rig.interaction.aria_announce_late",
       "facet_key": "components.kind.feedback",
-      "requirement": "optional",
+      "requirement": "required",
+      "match": "any",
       "sort_order": 20
     },
     {
       "rule_key": "rig.interaction.aria_announce_late",
       "facet_key": "components.a11y.status",
-      "requirement": "optional",
+      "requirement": "required",
+      "match": "any",
       "sort_order": 30
     },
     {
       "rule_key": "rig.interaction.aria_field_described",
       "facet_key": "segments.value.input",
       "requirement": "required",
+      "match": "any",
       "sort_order": 10
     },
     {
       "rule_key": "rig.interaction.aria_field_described",
       "facet_key": "composites.kind.form",
-      "requirement": "optional",
+      "requirement": "required",
+      "match": "any",
       "sort_order": 20
     },
     {
       "rule_key": "rig.interaction.aria_hidden_unfocusable",
       "facet_key": "segments.kind.presentational",
       "requirement": "required",
+      "match": "any",
       "sort_order": 10
     },
     {
       "rule_key": "rig.interaction.aria_invalid_linked",
       "facet_key": "segments.value.input",
       "requirement": "required",
+      "match": "any",
       "sort_order": 10
     },
     {
       "rule_key": "rig.interaction.aria_invalid_linked",
       "facet_key": "composites.kind.form",
-      "requirement": "optional",
+      "requirement": "required",
+      "match": "any",
       "sort_order": 20
     },
     {
       "rule_key": "rig.interaction.aria_menu_pattern",
       "facet_key": "components.kind.overlay",
       "requirement": "required",
+      "match": "any",
       "sort_order": 10
     },
     {
       "rule_key": "rig.interaction.aria_menu_pattern",
       "facet_key": "segments.pattern.disclosure",
-      "requirement": "optional",
+      "requirement": "required",
+      "match": "any",
       "sort_order": 20
     },
     {
       "rule_key": "rig.interaction.aria_native_first",
       "facet_key": "segments.surface.interactive",
       "requirement": "required",
+      "match": "any",
       "sort_order": 10
     },
     {
       "rule_key": "rig.interaction.aria_native_first",
       "facet_key": "segments.kind.control",
-      "requirement": "optional",
+      "requirement": "required",
+      "match": "any",
       "sort_order": 20
     },
     {
       "rule_key": "rig.interaction.masked_reveal",
       "facet_key": "components.value.masked",
       "requirement": "required",
+      "match": "all",
       "sort_order": 73
     },
     {
       "rule_key": "rig.interaction.states_data",
       "facet_key": "composites.kind.collection",
       "requirement": "required",
+      "match": "any",
       "sort_order": 10
     },
     {
       "rule_key": "rig.interaction.states_data",
       "facet_key": "components.kind.data",
-      "requirement": "optional",
+      "requirement": "required",
+      "match": "any",
       "sort_order": 20
     },
     {
       "rule_key": "rig.interaction.states_data",
       "facet_key": "components.kind.async",
-      "requirement": "optional",
+      "requirement": "required",
+      "match": "any",
       "sort_order": 30
     },
     {
       "rule_key": "rig.interaction.states_disclosure",
       "facet_key": "segments.pattern.disclosure",
       "requirement": "required",
+      "match": "all",
       "sort_order": 10
     },
     {
       "rule_key": "rig.interaction.states_input",
       "facet_key": "segments.value.input",
       "requirement": "required",
+      "match": "any",
       "sort_order": 10
     },
     {
       "rule_key": "rig.interaction.states_input",
       "facet_key": "composites.kind.form",
-      "requirement": "optional",
+      "requirement": "required",
+      "match": "any",
       "sort_order": 20
     },
     {
       "rule_key": "rig.interaction.states_interactive",
       "facet_key": "segments.surface.interactive",
       "requirement": "required",
+      "match": "any",
       "sort_order": 10
     },
     {
       "rule_key": "rig.interaction.states_interactive",
       "facet_key": "segments.kind.control",
-      "requirement": "optional",
+      "requirement": "required",
+      "match": "any",
       "sort_order": 20
     },
     {
       "rule_key": "rig.interaction.states_selectable",
       "facet_key": "segments.pattern.selectable",
       "requirement": "required",
+      "match": "all",
       "sort_order": 10
     },
     {
       "rule_key": "rig.interaction.states_text",
       "facet_key": "components.value.short_text",
       "requirement": "required",
+      "match": "any",
       "sort_order": 10
     },
     {
       "rule_key": "rig.interaction.states_text",
       "facet_key": "components.value.long_form",
-      "requirement": "optional",
+      "requirement": "required",
+      "match": "any",
       "sort_order": 20
     },
     {
       "rule_key": "rig.interaction.states_toggle",
       "facet_key": "segments.pattern.toggle",
       "requirement": "required",
+      "match": "all",
       "sort_order": 10
     }
   ],
@@ -7839,6 +8040,29 @@
       "sort_order": 50
     },
     {
+      "key": "read-only",
+      "label": "Read only",
+      "group_key": "interaction",
+      "kind": "unit",
+      "scope": "universal",
+      "mechanisms": [
+        ":read-only",
+        "[readonly]",
+        "[aria-readonly=\"true\"]"
+      ],
+      "aliases": [
+        "readonly"
+      ],
+      "expressed_by": [
+        "pseudo_class",
+        "html",
+        "aria"
+      ],
+      "standard_key": "html-living-standard",
+      "description": "Shows a value that can be focused and copied but not changed (HTML readonly, WAI-ARIA aria-readonly).",
+      "sort_order": 55
+    },
+    {
       "key": "selected",
       "label": "Selected",
       "group_key": "interaction",
@@ -8265,6 +8489,27 @@
       "standard_key": "wcag-technique-c39-reduced-motion",
       "description": "The frame before an entrance transition runs.",
       "sort_order": 200
+    },
+    {
+      "key": "required",
+      "label": "Required",
+      "group_key": "validation",
+      "kind": "unit",
+      "scope": "universal",
+      "mechanisms": [
+        ":required",
+        "[required]",
+        "[aria-required=\"true\"]"
+      ],
+      "aliases": [],
+      "expressed_by": [
+        "pseudo_class",
+        "html",
+        "aria"
+      ],
+      "standard_key": "wcag-labels-instructions",
+      "description": "Must have a value before the form submits, and says so visibly and to assistive tech (HTML required, WAI-ARIA aria-required).",
+      "sort_order": 205
     },
     {
       "key": "live",
@@ -8940,6 +9185,34 @@
       "sort_order": 60
     },
     {
+      "facet_key": "segments.value.input",
+      "state_key": "read-only",
+      "requirement": "required",
+      "citation_key": "html-living-standard",
+      "sort_order": 70
+    },
+    {
+      "facet_key": "segments.value.input",
+      "state_key": "required",
+      "requirement": "required",
+      "citation_key": "wcag-labels-instructions",
+      "sort_order": 80
+    },
+    {
+      "facet_key": "segments.value.input",
+      "state_key": "loading",
+      "requirement": "required",
+      "citation_key": "wai-aria-12",
+      "sort_order": 90
+    },
+    {
+      "facet_key": "segments.value.input",
+      "state_key": "rtl",
+      "requirement": "required",
+      "citation_key": "html-living-standard",
+      "sort_order": 100
+    },
+    {
       "facet_key": "structures.kind.nav",
       "state_key": "default",
       "requirement": "required",
@@ -9268,6 +9541,54 @@
       "announced": true,
       "citation_key": "wcag-error-identification",
       "note": "The message is visible and linked; aria-describedby is accepted."
+    },
+    {
+      "facet_key": "segments.value.input",
+      "state_key": "loading",
+      "attribute": "aria-busy",
+      "value": "true",
+      "part": "input",
+      "linked_part": null,
+      "linked_attribute": null,
+      "announced": false,
+      "citation_key": "wai-aria-12",
+      "note": "As on components.kind.async: the field is busy while its value is fetched or checked."
+    },
+    {
+      "facet_key": "segments.value.input",
+      "state_key": "read-only",
+      "attribute": "readonly",
+      "value": null,
+      "part": "input",
+      "linked_part": null,
+      "linked_attribute": null,
+      "announced": false,
+      "citation_key": "html-living-standard",
+      "note": "Or aria-readonly=\"true\" on a field that is not a native input (a grid cell, a custom textbox)."
+    },
+    {
+      "facet_key": "segments.value.input",
+      "state_key": "required",
+      "attribute": "required",
+      "value": null,
+      "part": "input",
+      "linked_part": null,
+      "linked_attribute": null,
+      "announced": false,
+      "citation_key": "html-living-standard",
+      "note": "Or aria-required=\"true\" on a field that is not a native input; the label shows it too."
+    },
+    {
+      "facet_key": "segments.value.input",
+      "state_key": "rtl",
+      "attribute": "dir",
+      "value": "rtl",
+      "part": "input",
+      "linked_part": null,
+      "linked_attribute": null,
+      "announced": false,
+      "citation_key": "html-living-standard",
+      "note": "As on components.value.short_text: or dir=\"auto\" for user text."
     },
     {
       "facet_key": "structures.kind.nav",

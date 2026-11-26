@@ -39,7 +39,7 @@
       "label": "Level 1 · Landing",
       "kind": "depth",
       "depth": 1,
-      "template_item_path": "item.templates.category.1",
+      "template_item_path": "item.templates.tpl.1.6",
       "status": "live"
     },
     {
@@ -95,7 +95,7 @@
       "label": "Landing",
       "kind": "page_type",
       "depth": null,
-      "template_item_path": "item.templates.home.1",
+      "template_item_path": "item.templates.tpl.1.1",
       "status": "live"
     },
     {
@@ -103,7 +103,7 @@
       "label": "Article",
       "kind": "page_type",
       "depth": null,
-      "template_item_path": "item.templates.page.1",
+      "template_item_path": "item.templates.tpl.1.3",
       "status": "live"
     },
     {
@@ -111,7 +111,7 @@
       "label": "Legal",
       "kind": "page_type",
       "depth": null,
-      "template_item_path": "item.templates.legal.1",
+      "template_item_path": "item.templates.tpl.1.3",
       "status": "live"
     },
     {
@@ -119,7 +119,7 @@
       "label": "Form",
       "kind": "page_type",
       "depth": null,
-      "template_item_path": "item.templates.contact.1",
+      "template_item_path": "item.templates.tpl.1.4",
       "status": "live"
     },
     {
@@ -127,7 +127,7 @@
       "label": "Index",
       "kind": "page_type",
       "depth": null,
-      "template_item_path": "item.templates.blog.1",
+      "template_item_path": "item.templates.tpl.1.2",
       "status": "live"
     },
     {
@@ -135,7 +135,7 @@
       "label": "System",
       "kind": "page_type",
       "depth": null,
-      "template_item_path": "item.templates.not-found.1",
+      "template_item_path": "item.templates.tpl.1.5",
       "status": "live"
     },
     {
@@ -531,6 +531,12 @@
           "markup": null
         },
         {
+          "key": "read-only",
+          "requirement": "required",
+          "coverage": "missing",
+          "markup": null
+        },
+        {
           "key": "selected",
           "requirement": "required",
           "coverage": "missing",
@@ -543,7 +549,19 @@
           "markup": null
         },
         {
+          "key": "loading",
+          "requirement": "required",
+          "coverage": "missing",
+          "markup": null
+        },
+        {
           "key": "invalid",
+          "requirement": "required",
+          "coverage": "missing",
+          "markup": null
+        },
+        {
+          "key": "required",
           "requirement": "required",
           "coverage": "missing",
           "markup": null
@@ -552,6 +570,12 @@
           "key": "long-text",
           "requirement": "optional",
           "coverage": "optional",
+          "markup": null
+        },
+        {
+          "key": "rtl",
+          "requirement": "required",
+          "coverage": "missing",
           "markup": null
         }
       ]
@@ -830,6 +854,12 @@
           "markup": null
         },
         {
+          "key": "read-only",
+          "requirement": "required",
+          "coverage": "missing",
+          "markup": null
+        },
+        {
           "key": "checked",
           "requirement": null,
           "coverage": "present",
@@ -837,7 +867,7 @@
         },
         {
           "key": "loading",
-          "requirement": null,
+          "requirement": "required",
           "coverage": "present",
           "markup": null
         },
@@ -848,9 +878,21 @@
           "markup": null
         },
         {
+          "key": "required",
+          "requirement": "required",
+          "coverage": "missing",
+          "markup": null
+        },
+        {
           "key": "long-text",
           "requirement": "optional",
           "coverage": "optional",
+          "markup": null
+        },
+        {
+          "key": "rtl",
+          "requirement": "required",
+          "coverage": "missing",
           "markup": null
         }
       ]
@@ -915,6 +957,12 @@
           "markup": null
         },
         {
+          "key": "read-only",
+          "requirement": "required",
+          "coverage": "missing",
+          "markup": null
+        },
+        {
           "key": "checked",
           "requirement": null,
           "coverage": "present",
@@ -922,7 +970,7 @@
         },
         {
           "key": "loading",
-          "requirement": null,
+          "requirement": "required",
           "coverage": "present",
           "markup": null
         },
@@ -939,9 +987,21 @@
           "markup": null
         },
         {
+          "key": "required",
+          "requirement": "required",
+          "coverage": "missing",
+          "markup": null
+        },
+        {
           "key": "long-text",
           "requirement": "optional",
           "coverage": "optional",
+          "markup": null
+        },
+        {
+          "key": "rtl",
+          "requirement": "required",
+          "coverage": "missing",
           "markup": null
         }
       ]
@@ -992,6 +1052,18 @@
           "markup": null
         },
         {
+          "key": "read-only",
+          "requirement": "required",
+          "coverage": "missing",
+          "markup": null
+        },
+        {
+          "key": "loading",
+          "requirement": "required",
+          "coverage": "missing",
+          "markup": null
+        },
+        {
           "key": "invalid",
           "requirement": "required",
           "coverage": "present",
@@ -1004,9 +1076,21 @@
           "markup": null
         },
         {
+          "key": "required",
+          "requirement": "required",
+          "coverage": "missing",
+          "markup": null
+        },
+        {
           "key": "long-text",
           "requirement": "optional",
           "coverage": "optional",
+          "markup": null
+        },
+        {
+          "key": "rtl",
+          "requirement": "required",
+          "coverage": "missing",
           "markup": null
         }
       ]
@@ -1198,7 +1282,25 @@
           "markup": null
         },
         {
+          "key": "read-only",
+          "requirement": "required",
+          "coverage": "missing",
+          "markup": null
+        },
+        {
+          "key": "loading",
+          "requirement": "required",
+          "coverage": "missing",
+          "markup": null
+        },
+        {
           "key": "invalid",
+          "requirement": "required",
+          "coverage": "missing",
+          "markup": null
+        },
+        {
+          "key": "required",
           "requirement": "required",
           "coverage": "missing",
           "markup": null
@@ -1207,6 +1309,12 @@
           "key": "long-text",
           "requirement": "optional",
           "coverage": "optional",
+          "markup": null
+        },
+        {
+          "key": "rtl",
+          "requirement": "required",
+          "coverage": "missing",
           "markup": null
         }
       ]
@@ -1253,8 +1361,14 @@
           "markup": null
         },
         {
+          "key": "read-only",
+          "requirement": "required",
+          "coverage": "missing",
+          "markup": null
+        },
+        {
           "key": "loading",
-          "requirement": null,
+          "requirement": "required",
           "coverage": "present",
           "markup": null
         },
@@ -1277,9 +1391,21 @@
           "markup": null
         },
         {
+          "key": "required",
+          "requirement": "required",
+          "coverage": "missing",
+          "markup": null
+        },
+        {
           "key": "long-text",
           "requirement": "optional",
           "coverage": "optional",
+          "markup": null
+        },
+        {
+          "key": "rtl",
+          "requirement": "required",
+          "coverage": "missing",
           "markup": null
         }
       ]
@@ -1319,7 +1445,25 @@
           "markup": null
         },
         {
+          "key": "read-only",
+          "requirement": "required",
+          "coverage": "missing",
+          "markup": null
+        },
+        {
+          "key": "loading",
+          "requirement": "required",
+          "coverage": "missing",
+          "markup": null
+        },
+        {
           "key": "invalid",
+          "requirement": "required",
+          "coverage": "missing",
+          "markup": null
+        },
+        {
+          "key": "required",
           "requirement": "required",
           "coverage": "missing",
           "markup": null
@@ -1328,6 +1472,12 @@
           "key": "long-text",
           "requirement": "optional",
           "coverage": "optional",
+          "markup": null
+        },
+        {
+          "key": "rtl",
+          "requirement": "required",
+          "coverage": "missing",
           "markup": null
         }
       ]
@@ -1367,6 +1517,12 @@
           "markup": null
         },
         {
+          "key": "read-only",
+          "requirement": "required",
+          "coverage": "missing",
+          "markup": null
+        },
+        {
           "key": "selected",
           "requirement": null,
           "coverage": "present",
@@ -1385,7 +1541,19 @@
           "markup": null
         },
         {
+          "key": "loading",
+          "requirement": "required",
+          "coverage": "missing",
+          "markup": null
+        },
+        {
           "key": "invalid",
+          "requirement": "required",
+          "coverage": "missing",
+          "markup": null
+        },
+        {
+          "key": "required",
           "requirement": "required",
           "coverage": "missing",
           "markup": null
@@ -1394,6 +1562,12 @@
           "key": "long-text",
           "requirement": "optional",
           "coverage": "optional",
+          "markup": null
+        },
+        {
+          "key": "rtl",
+          "requirement": "required",
+          "coverage": "missing",
           "markup": null
         }
       ]
@@ -1666,6 +1840,18 @@
           "markup": null
         },
         {
+          "key": "read-only",
+          "requirement": "required",
+          "coverage": "missing",
+          "markup": null
+        },
+        {
+          "key": "loading",
+          "requirement": "required",
+          "coverage": "missing",
+          "markup": null
+        },
+        {
           "key": "empty",
           "requirement": null,
           "coverage": "present",
@@ -1678,9 +1864,21 @@
           "markup": null
         },
         {
+          "key": "required",
+          "requirement": "required",
+          "coverage": "missing",
+          "markup": null
+        },
+        {
           "key": "long-text",
           "requirement": "optional",
           "coverage": "optional",
+          "markup": null
+        },
+        {
+          "key": "rtl",
+          "requirement": "required",
+          "coverage": "missing",
           "markup": null
         }
       ]
@@ -1918,7 +2116,25 @@
           "markup": null
         },
         {
+          "key": "read-only",
+          "requirement": "required",
+          "coverage": "missing",
+          "markup": null
+        },
+        {
+          "key": "loading",
+          "requirement": "required",
+          "coverage": "missing",
+          "markup": null
+        },
+        {
           "key": "invalid",
+          "requirement": "required",
+          "coverage": "missing",
+          "markup": null
+        },
+        {
+          "key": "required",
           "requirement": "required",
           "coverage": "missing",
           "markup": null
@@ -1927,6 +2143,12 @@
           "key": "long-text",
           "requirement": "optional",
           "coverage": "optional",
+          "markup": null
+        },
+        {
+          "key": "rtl",
+          "requirement": "required",
+          "coverage": "missing",
           "markup": null
         }
       ]
@@ -2134,7 +2356,25 @@
           "markup": null
         },
         {
+          "key": "read-only",
+          "requirement": "required",
+          "coverage": "missing",
+          "markup": null
+        },
+        {
+          "key": "loading",
+          "requirement": "required",
+          "coverage": "missing",
+          "markup": null
+        },
+        {
           "key": "invalid",
+          "requirement": "required",
+          "coverage": "missing",
+          "markup": null
+        },
+        {
+          "key": "required",
           "requirement": "required",
           "coverage": "missing",
           "markup": null
@@ -2143,6 +2383,12 @@
           "key": "long-text",
           "requirement": "optional",
           "coverage": "optional",
+          "markup": null
+        },
+        {
+          "key": "rtl",
+          "requirement": "required",
+          "coverage": "missing",
           "markup": null
         }
       ]
@@ -2182,7 +2428,25 @@
           "markup": null
         },
         {
+          "key": "read-only",
+          "requirement": "required",
+          "coverage": "missing",
+          "markup": null
+        },
+        {
+          "key": "loading",
+          "requirement": "required",
+          "coverage": "missing",
+          "markup": null
+        },
+        {
           "key": "invalid",
+          "requirement": "required",
+          "coverage": "missing",
+          "markup": null
+        },
+        {
+          "key": "required",
           "requirement": "required",
           "coverage": "missing",
           "markup": null
@@ -2191,6 +2455,12 @@
           "key": "long-text",
           "requirement": "optional",
           "coverage": "optional",
+          "markup": null
+        },
+        {
+          "key": "rtl",
+          "requirement": "required",
+          "coverage": "missing",
           "markup": null
         }
       ]
@@ -2237,7 +2507,25 @@
           "markup": null
         },
         {
+          "key": "read-only",
+          "requirement": "required",
+          "coverage": "missing",
+          "markup": null
+        },
+        {
+          "key": "loading",
+          "requirement": "required",
+          "coverage": "missing",
+          "markup": null
+        },
+        {
           "key": "invalid",
+          "requirement": "required",
+          "coverage": "missing",
+          "markup": null
+        },
+        {
+          "key": "required",
           "requirement": "required",
           "coverage": "missing",
           "markup": null
@@ -2246,6 +2534,12 @@
           "key": "long-text",
           "requirement": "optional",
           "coverage": "optional",
+          "markup": null
+        },
+        {
+          "key": "rtl",
+          "requirement": "required",
+          "coverage": "missing",
           "markup": null
         }
       ]
@@ -2387,7 +2681,25 @@
           "markup": null
         },
         {
+          "key": "read-only",
+          "requirement": "required",
+          "coverage": "missing",
+          "markup": null
+        },
+        {
+          "key": "loading",
+          "requirement": "required",
+          "coverage": "missing",
+          "markup": null
+        },
+        {
           "key": "invalid",
+          "requirement": "required",
+          "coverage": "missing",
+          "markup": null
+        },
+        {
+          "key": "required",
           "requirement": "required",
           "coverage": "missing",
           "markup": null
@@ -2396,6 +2708,12 @@
           "key": "long-text",
           "requirement": "optional",
           "coverage": "optional",
+          "markup": null
+        },
+        {
+          "key": "rtl",
+          "requirement": "required",
+          "coverage": "missing",
           "markup": null
         }
       ]
@@ -2609,9 +2927,21 @@
           "markup": null
         },
         {
+          "key": "read-only",
+          "requirement": "required",
+          "coverage": "missing",
+          "markup": null
+        },
+        {
           "key": "checked",
           "requirement": null,
           "coverage": "present",
+          "markup": null
+        },
+        {
+          "key": "loading",
+          "requirement": "required",
+          "coverage": "missing",
           "markup": null
         },
         {
@@ -2621,9 +2951,21 @@
           "markup": null
         },
         {
+          "key": "required",
+          "requirement": "required",
+          "coverage": "missing",
+          "markup": null
+        },
+        {
           "key": "long-text",
           "requirement": "optional",
           "coverage": "optional",
+          "markup": null
+        },
+        {
+          "key": "rtl",
+          "requirement": "required",
+          "coverage": "missing",
           "markup": null
         }
       ]
@@ -2697,7 +3039,25 @@
           "markup": null
         },
         {
+          "key": "read-only",
+          "requirement": "required",
+          "coverage": "missing",
+          "markup": null
+        },
+        {
+          "key": "loading",
+          "requirement": "required",
+          "coverage": "missing",
+          "markup": null
+        },
+        {
           "key": "invalid",
+          "requirement": "required",
+          "coverage": "missing",
+          "markup": null
+        },
+        {
+          "key": "required",
           "requirement": "required",
           "coverage": "missing",
           "markup": null
@@ -2706,6 +3066,12 @@
           "key": "long-text",
           "requirement": "optional",
           "coverage": "optional",
+          "markup": null
+        },
+        {
+          "key": "rtl",
+          "requirement": "required",
+          "coverage": "missing",
           "markup": null
         }
       ]
@@ -4315,13 +4681,31 @@
           "markup": null
         },
         {
+          "key": "read-only",
+          "requirement": "required",
+          "coverage": "missing",
+          "markup": null
+        },
+        {
           "key": "expanded",
           "requirement": null,
           "coverage": "present",
           "markup": null
         },
         {
+          "key": "loading",
+          "requirement": "required",
+          "coverage": "missing",
+          "markup": null
+        },
+        {
           "key": "invalid",
+          "requirement": "required",
+          "coverage": "missing",
+          "markup": null
+        },
+        {
+          "key": "required",
           "requirement": "required",
           "coverage": "missing",
           "markup": null
@@ -4334,7 +4718,7 @@
         },
         {
           "key": "rtl",
-          "requirement": null,
+          "requirement": "required",
           "coverage": "present",
           "markup": null
         }
@@ -4446,6 +4830,12 @@
           "markup": null
         },
         {
+          "key": "read-only",
+          "requirement": "required",
+          "coverage": "missing",
+          "markup": null
+        },
+        {
           "key": "expanded",
           "requirement": "required",
           "coverage": "present",
@@ -4458,7 +4848,19 @@
           "markup": null
         },
         {
+          "key": "loading",
+          "requirement": "required",
+          "coverage": "missing",
+          "markup": null
+        },
+        {
           "key": "invalid",
+          "requirement": "required",
+          "coverage": "missing",
+          "markup": null
+        },
+        {
+          "key": "required",
           "requirement": "required",
           "coverage": "missing",
           "markup": null
@@ -4467,6 +4869,12 @@
           "key": "long-text",
           "requirement": "optional",
           "coverage": "optional",
+          "markup": null
+        },
+        {
+          "key": "rtl",
+          "requirement": "required",
+          "coverage": "missing",
           "markup": null
         }
       ]
@@ -4994,6 +5402,12 @@
           "markup": null
         },
         {
+          "key": "read-only",
+          "requirement": "required",
+          "coverage": "missing",
+          "markup": null
+        },
+        {
           "key": "expanded",
           "requirement": "required",
           "coverage": "missing",
@@ -5006,7 +5420,19 @@
           "markup": null
         },
         {
+          "key": "loading",
+          "requirement": "required",
+          "coverage": "missing",
+          "markup": null
+        },
+        {
           "key": "invalid",
+          "requirement": "required",
+          "coverage": "missing",
+          "markup": null
+        },
+        {
+          "key": "required",
           "requirement": "required",
           "coverage": "missing",
           "markup": null
@@ -5015,6 +5441,12 @@
           "key": "long-text",
           "requirement": "optional",
           "coverage": "optional",
+          "markup": null
+        },
+        {
+          "key": "rtl",
+          "requirement": "required",
+          "coverage": "missing",
           "markup": null
         }
       ]
@@ -5430,6 +5862,10 @@
         "disabled",
         "focus-visible",
         "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl",
         "selected"
       ]
     },
@@ -5607,7 +6043,10 @@
       "status": "live",
       "states": [
         "disabled",
-        "invalid"
+        "invalid",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
@@ -5615,7 +6054,10 @@
       "status": null,
       "states": [
         "disabled",
-        "invalid"
+        "invalid",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
@@ -5623,7 +6065,10 @@
       "status": null,
       "states": [
         "disabled",
-        "invalid"
+        "invalid",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
@@ -5631,7 +6076,10 @@
       "status": null,
       "states": [
         "disabled",
-        "invalid"
+        "invalid",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
@@ -5639,7 +6087,10 @@
       "status": null,
       "states": [
         "disabled",
-        "invalid"
+        "invalid",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
@@ -5647,7 +6098,10 @@
       "status": null,
       "states": [
         "disabled",
-        "invalid"
+        "invalid",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
@@ -5655,7 +6109,10 @@
       "status": null,
       "states": [
         "disabled",
-        "invalid"
+        "invalid",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
@@ -5663,7 +6120,10 @@
       "status": null,
       "states": [
         "disabled",
-        "invalid"
+        "invalid",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
@@ -5671,7 +6131,10 @@
       "status": null,
       "states": [
         "disabled",
-        "invalid"
+        "invalid",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
@@ -5679,7 +6142,10 @@
       "status": null,
       "states": [
         "disabled",
-        "invalid"
+        "invalid",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
@@ -5687,7 +6153,10 @@
       "status": null,
       "states": [
         "disabled",
-        "invalid"
+        "invalid",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
@@ -5695,7 +6164,10 @@
       "status": null,
       "states": [
         "disabled",
-        "invalid"
+        "invalid",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
@@ -5703,7 +6175,10 @@
       "status": null,
       "states": [
         "disabled",
-        "invalid"
+        "invalid",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
@@ -5711,7 +6186,10 @@
       "status": null,
       "states": [
         "disabled",
-        "invalid"
+        "invalid",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
@@ -5719,7 +6197,10 @@
       "status": null,
       "states": [
         "disabled",
-        "invalid"
+        "invalid",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
@@ -5727,7 +6208,10 @@
       "status": null,
       "states": [
         "disabled",
-        "invalid"
+        "invalid",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
@@ -5735,7 +6219,10 @@
       "status": null,
       "states": [
         "disabled",
-        "invalid"
+        "invalid",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
@@ -5743,7 +6230,10 @@
       "status": null,
       "states": [
         "disabled",
-        "invalid"
+        "invalid",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
@@ -5752,7 +6242,10 @@
       "states": [
         "disabled",
         "expanded",
-        "invalid"
+        "invalid",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
@@ -5761,7 +6254,10 @@
       "states": [
         "disabled",
         "expanded",
-        "invalid"
+        "invalid",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
@@ -5769,7 +6265,10 @@
       "status": null,
       "states": [
         "disabled",
-        "invalid"
+        "invalid",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
@@ -5778,7 +6277,11 @@
       "states": [
         "disabled",
         "focus-visible",
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
@@ -5787,7 +6290,11 @@
       "states": [
         "disabled",
         "focus-visible",
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
@@ -5796,7 +6303,10 @@
       "states": [
         "disabled",
         "focus-visible",
-        "pressed"
+        "pressed",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
@@ -5805,7 +6315,10 @@
       "states": [
         "disabled",
         "focus-visible",
-        "pressed"
+        "pressed",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
@@ -5814,7 +6327,10 @@
       "states": [
         "disabled",
         "focus-visible",
-        "pressed"
+        "pressed",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
@@ -5823,7 +6339,10 @@
       "states": [
         "disabled",
         "focus-visible",
-        "pressed"
+        "pressed",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
@@ -5832,7 +6351,10 @@
       "states": [
         "disabled",
         "focus-visible",
-        "pressed"
+        "pressed",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
@@ -5841,7 +6363,10 @@
       "states": [
         "disabled",
         "focus-visible",
-        "pressed"
+        "pressed",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
@@ -5850,7 +6375,10 @@
       "states": [
         "disabled",
         "focus-visible",
-        "pressed"
+        "pressed",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
@@ -5860,105 +6388,631 @@
         "disabled",
         "expanded",
         "focus-visible",
-        "pressed"
+        "pressed",
+        "read-only",
+        "required",
+        "rtl"
+      ]
+    },
+    {
+      "id": "FLD",
+      "status": "live",
+      "states": [
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
+      ]
+    },
+    {
+      "id": "FLD-1",
+      "status": null,
+      "states": [
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
+      ]
+    },
+    {
+      "id": "FLD-2",
+      "status": null,
+      "states": [
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
+      ]
+    },
+    {
+      "id": "FLD-3",
+      "status": null,
+      "states": [
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
+      ]
+    },
+    {
+      "id": "FLD-4",
+      "status": null,
+      "states": [
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
+      ]
+    },
+    {
+      "id": "FLD-5",
+      "status": "hold",
+      "states": [
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
+      ]
+    },
+    {
+      "id": "FLD-6",
+      "status": null,
+      "states": [
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
+      ]
+    },
+    {
+      "id": "FLD-7",
+      "status": null,
+      "states": [
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
+      ]
+    },
+    {
+      "id": "FLD-8",
+      "status": null,
+      "states": [
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
+      ]
+    },
+    {
+      "id": "FLD-1.1",
+      "status": null,
+      "states": [
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
+      ]
+    },
+    {
+      "id": "FLD-1.2",
+      "status": null,
+      "states": [
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
+      ]
+    },
+    {
+      "id": "FLD-1.3",
+      "status": null,
+      "states": [
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
+      ]
+    },
+    {
+      "id": "FLD-1.4",
+      "status": null,
+      "states": [
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
+      ]
+    },
+    {
+      "id": "FLD-1.5",
+      "status": null,
+      "states": [
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
+      ]
+    },
+    {
+      "id": "FLD-1.6",
+      "status": null,
+      "states": [
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
+      ]
+    },
+    {
+      "id": "FLD-1.7",
+      "status": null,
+      "states": [
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
+      ]
+    },
+    {
+      "id": "FLD-2.1",
+      "status": null,
+      "states": [
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
+      ]
+    },
+    {
+      "id": "FLD-2.2",
+      "status": null,
+      "states": [
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
+      ]
+    },
+    {
+      "id": "FLD-2.3",
+      "status": null,
+      "states": [
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
+      ]
+    },
+    {
+      "id": "FLD-3.1",
+      "status": null,
+      "states": [
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
+      ]
+    },
+    {
+      "id": "FLD-3.2",
+      "status": null,
+      "states": [
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
+      ]
+    },
+    {
+      "id": "FLD-3.3",
+      "status": null,
+      "states": [
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
+      ]
+    },
+    {
+      "id": "FLD-4.1",
+      "status": null,
+      "states": [
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
+      ]
+    },
+    {
+      "id": "FLD-5.1",
+      "status": null,
+      "states": [
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
+      ]
+    },
+    {
+      "id": "FLD-5.2",
+      "status": null,
+      "states": [
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
+      ]
+    },
+    {
+      "id": "FLD-5.3",
+      "status": null,
+      "states": [
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
+      ]
+    },
+    {
+      "id": "FLD-5.4",
+      "status": null,
+      "states": [
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
+      ]
+    },
+    {
+      "id": "FLD-6.1",
+      "status": null,
+      "states": [
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
+      ]
+    },
+    {
+      "id": "FLD-6.2",
+      "status": null,
+      "states": [
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
+      ]
+    },
+    {
+      "id": "FLD-6.3",
+      "status": null,
+      "states": [
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
+      ]
+    },
+    {
+      "id": "FLD-6.4",
+      "status": null,
+      "states": [
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
+      ]
+    },
+    {
+      "id": "FLD-6.5",
+      "status": null,
+      "states": [
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
+      ]
+    },
+    {
+      "id": "FLD-6.6",
+      "status": null,
+      "states": [
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
+      ]
+    },
+    {
+      "id": "FLD-6.7",
+      "status": null,
+      "states": [
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
+      ]
+    },
+    {
+      "id": "FLD-6.8",
+      "status": null,
+      "states": [
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
+      ]
+    },
+    {
+      "id": "FLD-6.9",
+      "status": null,
+      "states": [
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
+      ]
+    },
+    {
+      "id": "FLD-6.10",
+      "status": null,
+      "states": [
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
+      ]
+    },
+    {
+      "id": "FLD-6.11",
+      "status": null,
+      "states": [
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
+      ]
+    },
+    {
+      "id": "FLD-6.12",
+      "status": null,
+      "states": [
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
+      ]
+    },
+    {
+      "id": "FLD-6.13",
+      "status": null,
+      "states": [
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
+      ]
+    },
+    {
+      "id": "FLD-7.1",
+      "status": null,
+      "states": [
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
+      ]
+    },
+    {
+      "id": "FLD-7.2",
+      "status": null,
+      "states": [
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
+      ]
+    },
+    {
+      "id": "FLD-7.3",
+      "status": null,
+      "states": [
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
+      ]
+    },
+    {
+      "id": "FLD-8.1",
+      "status": null,
+      "states": [
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
+      ]
+    },
+    {
+      "id": "FLD-8.2",
+      "status": null,
+      "states": [
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
+      ]
+    },
+    {
+      "id": "FLD-8.3",
+      "status": null,
+      "states": [
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
+      ]
+    },
+    {
+      "id": "FLD-8.4",
+      "status": null,
+      "states": [
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
       "id": "SEG-1.3",
       "status": null,
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required"
       ]
     },
     {
       "id": "SEG-2.4",
       "status": null,
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required"
       ]
     },
     {
       "id": "SEG-2.5",
       "status": null,
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required"
       ]
     },
     {
       "id": "UPD",
       "status": "live",
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
       "id": "UPD-1",
       "status": null,
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
       "id": "UPD-2",
       "status": null,
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
       "id": "UPD-1.1",
       "status": null,
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
       "id": "UPD-1.2",
       "status": null,
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
       "id": "UPD-1.3",
       "status": null,
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
       "id": "UPD-1.4",
       "status": null,
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
       "id": "UPD-2.1",
       "status": null,
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
       "id": "UPD-2.2",
       "status": null,
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
       "id": "UPD-2.3",
       "status": null,
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
       "id": "UPD-2.4",
       "status": null,
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
@@ -5968,7 +7022,10 @@
         "disabled",
         "focus-visible",
         "invalid",
-        "pressed"
+        "pressed",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
@@ -5978,7 +7035,10 @@
         "disabled",
         "focus-visible",
         "invalid",
-        "pressed"
+        "pressed",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
@@ -5987,7 +7047,10 @@
       "states": [
         "disabled",
         "focus-visible",
-        "invalid"
+        "invalid",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
@@ -5996,7 +7059,10 @@
       "states": [
         "disabled",
         "focus-visible",
-        "invalid"
+        "invalid",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
@@ -6004,7 +7070,10 @@
       "status": null,
       "states": [
         "focus-visible",
-        "invalid"
+        "invalid",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
@@ -6012,7 +7081,10 @@
       "status": null,
       "states": [
         "disabled",
-        "focus-visible"
+        "focus-visible",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
@@ -6021,7 +7093,10 @@
       "states": [
         "disabled",
         "focus-visible",
-        "invalid"
+        "invalid",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
@@ -6030,7 +7105,10 @@
       "states": [
         "disabled",
         "focus-visible",
-        "invalid"
+        "invalid",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
@@ -6038,7 +7116,11 @@
       "status": "live",
       "states": [
         "disabled",
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
@@ -6046,7 +7128,11 @@
       "status": null,
       "states": [
         "disabled",
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
@@ -6054,7 +7140,11 @@
       "status": null,
       "states": [
         "disabled",
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
@@ -6062,7 +7152,11 @@
       "status": null,
       "states": [
         "disabled",
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
@@ -6070,7 +7164,11 @@
       "status": null,
       "states": [
         "disabled",
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
@@ -6078,7 +7176,11 @@
       "status": null,
       "states": [
         "disabled",
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
@@ -6086,7 +7188,11 @@
       "status": null,
       "states": [
         "disabled",
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
@@ -6094,70 +7200,110 @@
       "status": null,
       "states": [
         "disabled",
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
       "id": "ENT",
       "status": "hold",
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
       "id": "ENT-1",
       "status": null,
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
       "id": "ENT-2",
       "status": null,
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
       "id": "ENT-1.1",
       "status": null,
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
       "id": "ENT-1.2",
       "status": null,
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
       "id": "ENT-1.3",
       "status": null,
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
       "id": "ENT-2.1",
       "status": null,
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
       "id": "ENT-2.2",
       "status": null,
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
       "id": "ENT-2.3",
       "status": null,
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
@@ -6347,7 +7493,10 @@
         "empty",
         "error",
         "invalid",
-        "loading"
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
@@ -6384,7 +7533,10 @@
         "empty",
         "error",
         "invalid",
-        "loading"
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
@@ -6521,7 +7673,10 @@
         "empty",
         "error",
         "invalid",
-        "loading"
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
@@ -6541,7 +7696,10 @@
         "empty",
         "error",
         "invalid",
-        "loading"
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
@@ -6565,868 +7723,1364 @@
       "id": "VAL",
       "status": "hold",
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
       "id": "VAL-1",
       "status": null,
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
       "id": "VAL-2",
       "status": null,
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
       "id": "VAL-3",
       "status": null,
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
       "id": "VAL-4",
       "status": null,
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
       "id": "VAL-5",
       "status": null,
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
       "id": "VAL-6",
       "status": null,
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
       "id": "VAL-7",
       "status": null,
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
       "id": "VAL-8",
       "status": null,
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
       "id": "VAL-9",
       "status": null,
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
       "id": "VAL-10",
       "status": null,
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
       "id": "VAL-11",
       "status": null,
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
       "id": "VAL-12",
       "status": null,
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
       "id": "VAL-1.1",
       "status": null,
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
       "id": "VAL-1.2",
       "status": null,
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
       "id": "VAL-1.3",
       "status": null,
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
       "id": "VAL-1.4",
       "status": null,
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
       "id": "VAL-1.5",
       "status": null,
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
       "id": "VAL-1.6",
       "status": null,
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
       "id": "VAL-1.7",
       "status": null,
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
       "id": "VAL-2.1",
       "status": null,
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
       "id": "VAL-2.2",
       "status": null,
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
       "id": "VAL-2.3",
       "status": null,
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
       "id": "VAL-2.4",
       "status": null,
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
       "id": "VAL-3.1",
       "status": null,
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
       "id": "VAL-3.2",
       "status": null,
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
       "id": "VAL-3.3",
       "status": null,
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
       "id": "VAL-3.4",
       "status": null,
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
       "id": "VAL-3.5",
       "status": null,
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
       "id": "VAL-3.6",
       "status": null,
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
       "id": "VAL-3.7",
       "status": null,
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
       "id": "VAL-3.8",
       "status": null,
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
       "id": "VAL-3.9",
       "status": null,
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
       "id": "VAL-3.10",
       "status": null,
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
       "id": "VAL-3.11",
       "status": null,
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
       "id": "VAL-3.12",
       "status": null,
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
       "id": "VAL-3.13",
       "status": null,
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
       "id": "VAL-4.1",
       "status": null,
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
       "id": "VAL-4.2",
       "status": null,
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
       "id": "VAL-4.3",
       "status": null,
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
       "id": "VAL-4.4",
       "status": null,
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
       "id": "VAL-4.5",
       "status": null,
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
       "id": "VAL-4.6",
       "status": null,
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
       "id": "VAL-4.7",
       "status": null,
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
       "id": "VAL-4.8",
       "status": null,
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
       "id": "VAL-4.9",
       "status": null,
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
       "id": "VAL-4.10",
       "status": null,
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
       "id": "VAL-4.11",
       "status": null,
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
       "id": "VAL-4.12",
       "status": null,
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
       "id": "VAL-4.13",
       "status": null,
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
       "id": "VAL-5.1",
       "status": null,
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
       "id": "VAL-5.2",
       "status": null,
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
       "id": "VAL-5.3",
       "status": null,
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
       "id": "VAL-5.4",
       "status": null,
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
       "id": "VAL-5.5",
       "status": null,
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
       "id": "VAL-5.6",
       "status": null,
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
       "id": "VAL-6.1",
       "status": null,
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
       "id": "VAL-6.2",
       "status": null,
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
       "id": "VAL-6.3",
       "status": null,
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
       "id": "VAL-6.4",
       "status": null,
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
       "id": "VAL-6.5",
       "status": null,
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
       "id": "VAL-6.6",
       "status": null,
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
       "id": "VAL-6.7",
       "status": null,
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
       "id": "VAL-6.8",
       "status": null,
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
       "id": "VAL-6.9",
       "status": null,
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
       "id": "VAL-6.10",
       "status": null,
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
       "id": "VAL-6.11",
       "status": null,
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
       "id": "VAL-6.12",
       "status": null,
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
       "id": "VAL-7.1",
       "status": null,
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
       "id": "VAL-7.2",
       "status": null,
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
       "id": "VAL-7.3",
       "status": null,
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
       "id": "VAL-7.4",
       "status": null,
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
       "id": "VAL-7.5",
       "status": null,
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
       "id": "VAL-7.6",
       "status": null,
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
       "id": "VAL-7.7",
       "status": null,
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
       "id": "VAL-7.8",
       "status": null,
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
       "id": "VAL-7.9",
       "status": null,
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
       "id": "VAL-7.10",
       "status": null,
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
       "id": "VAL-7.11",
       "status": null,
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
       "id": "VAL-8.1",
       "status": null,
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
       "id": "VAL-8.2",
       "status": null,
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
       "id": "VAL-8.3",
       "status": null,
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
       "id": "VAL-8.4",
       "status": null,
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
       "id": "VAL-8.5",
       "status": null,
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
       "id": "VAL-8.6",
       "status": null,
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
       "id": "VAL-8.7",
       "status": null,
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
       "id": "VAL-9.1",
       "status": null,
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
       "id": "VAL-9.2",
       "status": null,
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
       "id": "VAL-9.3",
       "status": null,
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
       "id": "VAL-9.4",
       "status": null,
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
       "id": "VAL-9.5",
       "status": null,
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
       "id": "VAL-9.6",
       "status": null,
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
       "id": "VAL-9.7",
       "status": null,
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
       "id": "VAL-9.8",
       "status": null,
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
       "id": "VAL-9.9",
       "status": null,
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
       "id": "VAL-9.10",
       "status": null,
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
       "id": "VAL-10.1",
       "status": null,
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
       "id": "VAL-10.2",
       "status": null,
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
       "id": "VAL-10.3",
       "status": null,
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
       "id": "VAL-10.4",
       "status": null,
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
       "id": "VAL-11.1",
       "status": null,
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
       "id": "VAL-11.2",
       "status": null,
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
       "id": "VAL-11.3",
       "status": null,
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
       "id": "VAL-11.4",
       "status": null,
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
       "id": "VAL-11.5",
       "status": null,
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
       "id": "VAL-11.6",
       "status": null,
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
       "id": "VAL-11.7",
       "status": null,
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
       "id": "VAL-11.8",
       "status": null,
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
       "id": "VAL-11.9",
       "status": null,
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
       "id": "VAL-11.10",
       "status": null,
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
       "id": "VAL-11.11",
       "status": null,
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
       "id": "VAL-11.12",
       "status": null,
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
       "id": "VAL-11.13",
       "status": null,
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
       "id": "VAL-11.14",
       "status": null,
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
       "id": "VAL-11.15",
       "status": null,
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
       "id": "VAL-11.16",
       "status": null,
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
       "id": "VAL-11.17",
       "status": null,
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
       "id": "VAL-11.18",
       "status": null,
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
       "id": "VAL-11.19",
       "status": null,
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
       "id": "VAL-11.20",
       "status": null,
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
       "id": "VAL-12.1",
       "status": null,
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
       "id": "VAL-12.2",
       "status": null,
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
       "id": "VAL-12.3",
       "status": null,
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
       "id": "VAL-12.4",
       "status": null,
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
@@ -7442,7 +9096,11 @@
       "states": [
         "disabled",
         "focus-visible",
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
@@ -7451,7 +9109,11 @@
       "states": [
         "disabled",
         "focus-visible",
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
@@ -7460,7 +9122,11 @@
       "states": [
         "disabled",
         "focus-visible",
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
@@ -7469,7 +9135,11 @@
       "states": [
         "disabled",
         "focus-visible",
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
@@ -7478,7 +9148,11 @@
       "states": [
         "disabled",
         "focus-visible",
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
@@ -7487,7 +9161,11 @@
       "states": [
         "disabled",
         "focus-visible",
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
@@ -7670,7 +9348,11 @@
       "states": [
         "disabled",
         "focus-visible",
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
@@ -7679,7 +9361,11 @@
       "states": [
         "disabled",
         "focus-visible",
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
@@ -7688,7 +9374,11 @@
       "states": [
         "disabled",
         "focus-visible",
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
@@ -7697,7 +9387,11 @@
       "states": [
         "disabled",
         "focus-visible",
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
@@ -7706,7 +9400,11 @@
       "states": [
         "disabled",
         "focus-visible",
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
@@ -7715,7 +9413,11 @@
       "states": [
         "disabled",
         "focus-visible",
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
@@ -7724,7 +9426,11 @@
       "states": [
         "disabled",
         "focus-visible",
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
@@ -7732,7 +9438,11 @@
       "status": "hold",
       "states": [
         "disabled",
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
@@ -7741,7 +9451,11 @@
       "states": [
         "disabled",
         "focus-visible",
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
@@ -7750,7 +9464,11 @@
       "states": [
         "disabled",
         "focus-visible",
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
@@ -7764,35 +9482,55 @@
       "id": "THS",
       "status": "live",
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
       "id": "THS-1",
       "status": null,
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
       "id": "THS-2",
       "status": null,
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
       "id": "THS-1.1",
       "status": null,
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
       "id": "THS-2.1",
       "status": null,
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
@@ -7831,7 +9569,11 @@
       "status": "live",
       "states": [
         "disabled",
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
@@ -7839,7 +9581,11 @@
       "status": null,
       "states": [
         "disabled",
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
@@ -7847,7 +9593,11 @@
       "status": null,
       "states": [
         "disabled",
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
@@ -7855,7 +9605,11 @@
       "status": null,
       "states": [
         "disabled",
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
@@ -7863,7 +9617,11 @@
       "status": null,
       "states": [
         "disabled",
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
@@ -7871,7 +9629,11 @@
       "status": null,
       "states": [
         "disabled",
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
@@ -7879,7 +9641,11 @@
       "status": null,
       "states": [
         "disabled",
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
@@ -7887,14 +9653,22 @@
       "status": null,
       "states": [
         "disabled",
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
       "id": "CAL-3.1",
       "status": null,
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
@@ -7946,7 +9720,11 @@
       "states": [
         "disabled",
         "focus-visible",
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
@@ -7955,7 +9733,11 @@
       "states": [
         "disabled",
         "focus-visible",
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
@@ -7971,7 +9753,11 @@
       "status": null,
       "states": [
         "disabled",
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
@@ -8062,7 +9848,11 @@
       "states": [
         "disabled",
         "focus-visible",
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
@@ -8136,7 +9926,10 @@
         "empty",
         "error",
         "invalid",
-        "loading"
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
@@ -8156,7 +9949,10 @@
         "empty",
         "error",
         "invalid",
-        "loading"
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
@@ -8228,7 +10024,11 @@
       "id": "NAV-2.1",
       "status": null,
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
@@ -8285,7 +10085,11 @@
       "states": [
         "disabled",
         "invalid",
-        "pressed"
+        "loading",
+        "pressed",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
@@ -8294,7 +10098,11 @@
       "states": [
         "disabled",
         "invalid",
-        "pressed"
+        "loading",
+        "pressed",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
@@ -8311,7 +10119,11 @@
       "states": [
         "disabled",
         "invalid",
-        "pressed"
+        "loading",
+        "pressed",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
@@ -8366,7 +10178,11 @@
       "id": "DRP-2.1",
       "status": null,
       "states": [
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
@@ -8375,7 +10191,10 @@
       "states": [
         "disabled",
         "focus-visible",
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required"
       ]
     },
     {
@@ -8384,7 +10203,11 @@
       "states": [
         "disabled",
         "focus-visible",
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
@@ -8393,7 +10216,11 @@
       "states": [
         "disabled",
         "focus-visible",
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
@@ -8402,7 +10229,11 @@
       "states": [
         "disabled",
         "focus-visible",
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
@@ -8411,7 +10242,11 @@
       "states": [
         "disabled",
         "focus-visible",
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
@@ -8420,7 +10255,11 @@
       "states": [
         "disabled",
         "focus-visible",
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
@@ -8429,7 +10268,11 @@
       "states": [
         "disabled",
         "focus-visible",
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
@@ -8438,7 +10281,11 @@
       "states": [
         "disabled",
         "focus-visible",
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
@@ -8447,7 +10294,11 @@
       "states": [
         "disabled",
         "focus-visible",
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
@@ -8456,7 +10307,11 @@
       "states": [
         "disabled",
         "focus-visible",
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
@@ -8465,7 +10320,11 @@
       "states": [
         "disabled",
         "focus-visible",
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
@@ -8474,7 +10333,11 @@
       "states": [
         "disabled",
         "focus-visible",
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
@@ -8927,7 +10790,11 @@
         "disabled",
         "expanded",
         "focus-visible",
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
@@ -8937,7 +10804,11 @@
         "disabled",
         "expanded",
         "focus-visible",
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
@@ -8946,7 +10817,11 @@
       "states": [
         "disabled",
         "focus-visible",
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
@@ -8955,7 +10830,11 @@
       "states": [
         "disabled",
         "focus-visible",
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
@@ -8965,7 +10844,10 @@
         "empty",
         "error",
         "focus-visible",
-        "invalid"
+        "invalid",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
@@ -8974,7 +10856,11 @@
       "states": [
         "disabled",
         "focus-visible",
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
@@ -8982,7 +10868,11 @@
       "status": null,
       "states": [
         "disabled",
-        "focus-visible"
+        "focus-visible",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
@@ -8990,7 +10880,11 @@
       "status": null,
       "states": [
         "focus-visible",
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
@@ -9000,7 +10894,11 @@
         "disabled",
         "expanded",
         "focus-visible",
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
@@ -9009,7 +10907,11 @@
       "states": [
         "disabled",
         "focus-visible",
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
@@ -9267,7 +11169,11 @@
       "states": [
         "disabled",
         "focus-visible",
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
@@ -9283,7 +11189,11 @@
       "states": [
         "disabled",
         "focus-visible",
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
@@ -9292,7 +11202,11 @@
       "states": [
         "disabled",
         "focus-visible",
-        "invalid"
+        "invalid",
+        "loading",
+        "read-only",
+        "required",
+        "rtl"
       ]
     },
     {
@@ -13425,6 +15339,11 @@
       "facet_key": "code.lang.typescript"
     },
     {
+      "unit_level_key": "operations",
+      "unit_id": "00da05e4-738c-49d2-aa48-737706c6095e",
+      "facet_key": "operations.action.read"
+    },
+    {
       "unit_level_key": "application_functions",
       "unit_id": "00fb803f-bc54-4d57-8722-59663a5b4ae7",
       "facet_key": "code.lang.typescript"
@@ -13463,6 +15382,11 @@
       "unit_level_key": "application_functions",
       "unit_id": "0179b865-e9e2-4d23-badb-1e6ed748181b",
       "facet_key": "code.lang.typescript"
+    },
+    {
+      "unit_level_key": "operations",
+      "unit_id": "018fa412-d627-4a6f-9ed6-d27932590f93",
+      "facet_key": "operations.action.read"
     },
     {
       "unit_level_key": "application_functions",
@@ -13875,6 +15799,11 @@
       "facet_key": "code.lang.typescript"
     },
     {
+      "unit_level_key": "operations",
+      "unit_id": "062e6c9a-30a0-4f16-a505-17c772f804e6",
+      "facet_key": "operations.action.create"
+    },
+    {
       "unit_level_key": "application_functions",
       "unit_id": "06406a7b-3311-4f64-a25f-de5896eee93a",
       "facet_key": "code.lang.typescript"
@@ -14178,6 +16107,11 @@
       "unit_level_key": "application_functions",
       "unit_id": "09607f89-4005-4473-9a27-25456076e2b4",
       "facet_key": "code.lang.typescript"
+    },
+    {
+      "unit_level_key": "operations",
+      "unit_id": "0962dce1-42aa-469f-96be-f5e15a389b4d",
+      "facet_key": "operations.action.read"
     },
     {
       "unit_level_key": "application_functions",
@@ -14495,6 +16429,11 @@
       "facet_key": "code.lang.typescript"
     },
     {
+      "unit_level_key": "operations",
+      "unit_id": "0cc82d19-6140-45a6-870f-ca49570dbb9f",
+      "facet_key": "operations.action.read"
+    },
+    {
       "unit_level_key": "application_functions",
       "unit_id": "0cd803e4-f454-42d3-a77c-c690f79a9e99",
       "facet_key": "code.lang.typescript"
@@ -14675,6 +16614,11 @@
       "facet_key": "code.lang.typescript"
     },
     {
+      "unit_level_key": "operations",
+      "unit_id": "0e35079f-7de7-4ffa-b6be-79d457f8c7d2",
+      "facet_key": "operations.action.read"
+    },
+    {
       "unit_level_key": "application_functions",
       "unit_id": "0e375c0b-6531-48e8-a2a3-00630bf53dc1",
       "facet_key": "code.lang.typescript"
@@ -14780,6 +16724,11 @@
       "facet_key": "code.lang.typescript"
     },
     {
+      "unit_level_key": "operations",
+      "unit_id": "0f2ccb19-b3b2-48a0-86c9-5081c921eefc",
+      "facet_key": "operations.action.read"
+    },
+    {
       "unit_level_key": "application_functions",
       "unit_id": "0f34b863-08c2-47a1-b365-fc3a3e734519",
       "facet_key": "code.lang.typescript"
@@ -14788,6 +16737,11 @@
       "unit_level_key": "application_functions",
       "unit_id": "0f365ea4-41a0-4d5f-89e9-6aceab6b2b92",
       "facet_key": "code.lang.typescript"
+    },
+    {
+      "unit_level_key": "operations",
+      "unit_id": "0f42bd77-6ceb-4f19-9e3a-729b94af3ad6",
+      "facet_key": "operations.action.read"
     },
     {
       "unit_level_key": "application_functions",
@@ -14838,6 +16792,11 @@
       "unit_level_key": "application_functions",
       "unit_id": "0fa0844a-90e1-419d-8076-77d591f37e88",
       "facet_key": "code.lang.typescript"
+    },
+    {
+      "unit_level_key": "operations",
+      "unit_id": "0fa73d4b-b49c-4c25-b040-86a878c8a2d6",
+      "facet_key": "operations.action.read"
     },
     {
       "unit_level_key": "application_functions",
@@ -14940,6 +16899,11 @@
       "facet_key": "code.lang.typescript"
     },
     {
+      "unit_level_key": "operations",
+      "unit_id": "10ea615e-eae5-44cb-96af-cc2b377a37e3",
+      "facet_key": "operations.action.read"
+    },
+    {
       "unit_level_key": "application_functions",
       "unit_id": "10fcf4c7-a147-4565-ab17-263c9276fc02",
       "facet_key": "code.lang.typescript"
@@ -14953,6 +16917,11 @@
       "unit_level_key": "application_functions",
       "unit_id": "1129fe03-9c58-4826-814f-85c548e51dc1",
       "facet_key": "code.lang.typescript"
+    },
+    {
+      "unit_level_key": "operations",
+      "unit_id": "112f1fc0-3cfa-4631-a057-e731dbb12cfc",
+      "facet_key": "operations.action.update"
     },
     {
       "unit_level_key": "application_functions",
@@ -15220,6 +17189,11 @@
       "facet_key": "code.lang.typescript"
     },
     {
+      "unit_level_key": "operations",
+      "unit_id": "14181d29-96aa-410b-b797-5b9f3882cb25",
+      "facet_key": "operations.action.read"
+    },
+    {
       "unit_level_key": "application_functions",
       "unit_id": "141f9437-62c8-4b0a-96a3-e7e5e2853d2f",
       "facet_key": "code.lang.typescript"
@@ -15375,6 +17349,11 @@
       "facet_key": "code.lang.typescript"
     },
     {
+      "unit_level_key": "operations",
+      "unit_id": "15d790a4-d66c-4e4b-92d7-351a6bff60b4",
+      "facet_key": "operations.action.create"
+    },
+    {
       "unit_level_key": "application_functions",
       "unit_id": "15e43b6f-9594-4399-ba72-039e3c82658b",
       "facet_key": "code.lang.typescript"
@@ -15388,6 +17367,11 @@
       "unit_level_key": "application_functions",
       "unit_id": "15f82f0b-de92-4a59-9809-4abac13968fc",
       "facet_key": "code.lang.typescript"
+    },
+    {
+      "unit_level_key": "operations",
+      "unit_id": "15fa6991-ccc5-4375-b9c3-22e77552f84a",
+      "facet_key": "operations.action.delete"
     },
     {
       "unit_level_key": "application_functions",
@@ -15755,6 +17739,11 @@
       "facet_key": "code.lang.typescript"
     },
     {
+      "unit_level_key": "operations",
+      "unit_id": "19b9e536-df5d-4142-90c7-7bc4157b3d85",
+      "facet_key": "operations.action.delete"
+    },
+    {
       "unit_level_key": "application_functions",
       "unit_id": "19c233de-ef61-4d51-bf65-113cb2784140",
       "facet_key": "code.lang.typescript"
@@ -15900,6 +17889,11 @@
       "facet_key": "code.lang.typescript"
     },
     {
+      "unit_level_key": "operations",
+      "unit_id": "1ae2d709-ae35-4d0b-ab30-d84f17927e4a",
+      "facet_key": "operations.action.delete"
+    },
+    {
       "unit_level_key": "application_functions",
       "unit_id": "1af224c7-9da3-440f-8e06-7861b2bcbbdb",
       "facet_key": "code.lang.typescript"
@@ -16010,6 +18004,11 @@
       "facet_key": "code.lang.typescript"
     },
     {
+      "unit_level_key": "operations",
+      "unit_id": "1c3c7251-1a7f-4e5c-aafb-2fd79af5be48",
+      "facet_key": "operations.action.update"
+    },
+    {
       "unit_level_key": "application_functions",
       "unit_id": "1c3cee5d-8997-4671-bf1a-3e37cd21db53",
       "facet_key": "code.lang.typescript"
@@ -16033,6 +18032,11 @@
       "unit_level_key": "application_functions",
       "unit_id": "1c619d26-25f7-4444-83ad-f0e37e7ee840",
       "facet_key": "code.lang.typescript"
+    },
+    {
+      "unit_level_key": "operations",
+      "unit_id": "1c701ca8-1f30-49ac-b2aa-a2008b6ac1d6",
+      "facet_key": "operations.action.read"
     },
     {
       "unit_level_key": "application_functions",
@@ -16115,6 +18119,11 @@
       "facet_key": "code.lang.typescript"
     },
     {
+      "unit_level_key": "operations",
+      "unit_id": "1d2d3a11-1272-486d-961f-1611a4a75f97",
+      "facet_key": "operations.action.delete"
+    },
+    {
       "unit_level_key": "application_functions",
       "unit_id": "1d3ca5b7-9910-4783-a677-16f7d6f42c16",
       "facet_key": "code.lang.typescript"
@@ -16148,6 +18157,11 @@
       "unit_level_key": "application_functions",
       "unit_id": "1d91acad-25d4-4706-a779-e96dba589c2e",
       "facet_key": "code.lang.typescript"
+    },
+    {
+      "unit_level_key": "operations",
+      "unit_id": "1d9d2d36-258a-456b-9a63-0a6621ba005b",
+      "facet_key": "operations.action.read"
     },
     {
       "unit_level_key": "application_functions",
@@ -16213,6 +18227,11 @@
       "unit_level_key": "application_functions",
       "unit_id": "1e260b33-47e3-486e-a319-b2c081beecda",
       "facet_key": "code.lang.typescript"
+    },
+    {
+      "unit_level_key": "operations",
+      "unit_id": "1e3af39b-771b-4f89-9acf-5845931071ef",
+      "facet_key": "operations.action.read"
     },
     {
       "unit_level_key": "application_functions",
@@ -16900,6 +18919,11 @@
       "facet_key": "code.lang.typescript"
     },
     {
+      "unit_level_key": "operations",
+      "unit_id": "23d1c34b-236b-4686-8106-df46af40dcf4",
+      "facet_key": "operations.action.delete"
+    },
+    {
       "unit_level_key": "application_functions",
       "unit_id": "23d40479-5133-42cf-a5b2-ea764daafe93",
       "facet_key": "code.lang.typescript"
@@ -17043,6 +19067,11 @@
       "unit_level_key": "application_functions",
       "unit_id": "25220d62-2646-4984-9d73-054f10ae87e4",
       "facet_key": "code.lang.typescript"
+    },
+    {
+      "unit_level_key": "operations",
+      "unit_id": "252c6f2f-0f1f-4d26-bad2-efc95b2c2ef4",
+      "facet_key": "operations.action.read"
     },
     {
       "unit_level_key": "application_functions",
@@ -17303,6 +19332,11 @@
       "unit_level_key": "application_functions",
       "unit_id": "27fe3ebe-7c73-45ae-b7a8-235d4b2e4179",
       "facet_key": "code.lang.typescript"
+    },
+    {
+      "unit_level_key": "operations",
+      "unit_id": "28197a04-4fb1-4c66-9d14-3a6493687477",
+      "facet_key": "operations.action.create"
     },
     {
       "unit_level_key": "application_functions",
@@ -17865,6 +19899,11 @@
       "facet_key": "code.lang.typescript"
     },
     {
+      "unit_level_key": "operations",
+      "unit_id": "2ddcbf14-1e0e-4fc1-b0e5-124a4264d018",
+      "facet_key": "operations.action.read"
+    },
+    {
       "unit_level_key": "application_functions",
       "unit_id": "2debebb9-545b-4e06-b2da-70054322d7de",
       "facet_key": "code.lang.typescript"
@@ -17893,6 +19932,11 @@
       "unit_level_key": "application_functions",
       "unit_id": "2e1d94c6-db31-43c0-86f4-4ca9bdf2eb3d",
       "facet_key": "code.lang.typescript"
+    },
+    {
+      "unit_level_key": "operations",
+      "unit_id": "2e21fcc1-d494-4faf-82dc-cadd231a0d55",
+      "facet_key": "operations.action.read"
     },
     {
       "unit_level_key": "application_functions",
@@ -18270,6 +20314,11 @@
       "facet_key": "code.lang.typescript"
     },
     {
+      "unit_level_key": "operations",
+      "unit_id": "325b4677-b1d4-44e8-a47a-8848a4c4baea",
+      "facet_key": "operations.action.read"
+    },
+    {
       "unit_level_key": "application_functions",
       "unit_id": "32645552-92a7-457c-901c-3d818fc6e60e",
       "facet_key": "code.lang.typescript"
@@ -18428,6 +20477,11 @@
       "unit_level_key": "application_functions",
       "unit_id": "33d3a52d-a4bb-4f73-b2cf-afeb1ae119ce",
       "facet_key": "code.lang.typescript"
+    },
+    {
+      "unit_level_key": "operations",
+      "unit_id": "33d9c4b8-dc6e-4f97-a176-60b72e1fd2a7",
+      "facet_key": "operations.action.delete"
     },
     {
       "unit_level_key": "application_functions",
@@ -19405,6 +21459,11 @@
       "facet_key": "code.lang.typescript"
     },
     {
+      "unit_level_key": "operations",
+      "unit_id": "3e47558e-1591-4221-b349-3cf379d6fd3d",
+      "facet_key": "operations.action.read"
+    },
+    {
       "unit_level_key": "application_functions",
       "unit_id": "3e554b00-45f7-45a3-a93c-6738327a6b58",
       "facet_key": "code.lang.typescript"
@@ -19475,6 +21534,11 @@
       "facet_key": "code.lang.typescript"
     },
     {
+      "unit_level_key": "operations",
+      "unit_id": "3faa257d-43ab-4d12-ad86-e98e2295831a",
+      "facet_key": "operations.action.read"
+    },
+    {
       "unit_level_key": "application_functions",
       "unit_id": "3fce9584-cd9b-4997-99f5-b67feb16d0ec",
       "facet_key": "code.lang.typescript"
@@ -19513,6 +21577,11 @@
       "unit_level_key": "application_functions",
       "unit_id": "40521f0c-efdd-42ee-b237-a43763c5c0ea",
       "facet_key": "code.lang.typescript"
+    },
+    {
+      "unit_level_key": "operations",
+      "unit_id": "4058c609-65cf-4ca4-9f11-04a77ec3e10e",
+      "facet_key": "operations.action.delete"
     },
     {
       "unit_level_key": "application_functions",
@@ -19643,6 +21712,11 @@
       "unit_level_key": "application_functions",
       "unit_id": "41ad7b04-20a3-4a65-bc37-83fccbdeb2af",
       "facet_key": "code.lang.typescript"
+    },
+    {
+      "unit_level_key": "operations",
+      "unit_id": "41b36d3c-7a1b-4cd1-80b0-74bdc080c477",
+      "facet_key": "operations.action.read"
     },
     {
       "unit_level_key": "application_functions",
@@ -20100,6 +22174,16 @@
       "facet_key": "code.lang.typescript"
     },
     {
+      "unit_level_key": "operations",
+      "unit_id": "45782116-efc7-4666-ac20-a3602a7d7e0f",
+      "facet_key": "operations.action.read"
+    },
+    {
+      "unit_level_key": "operations",
+      "unit_id": "457bad28-657c-44fc-b663-afb1c0938894",
+      "facet_key": "operations.action.read"
+    },
+    {
       "unit_level_key": "application_functions",
       "unit_id": "45a26f5a-300a-432a-8bdb-d5d50f7a27a6",
       "facet_key": "code.lang.typescript"
@@ -20270,6 +22354,11 @@
       "facet_key": "code.lang.typescript"
     },
     {
+      "unit_level_key": "operations",
+      "unit_id": "47b4072d-761c-42db-8a27-6041178c43e8",
+      "facet_key": "operations.action.delete"
+    },
+    {
       "unit_level_key": "application_functions",
       "unit_id": "47c78cc3-9121-4848-b5b1-b323d88ea851",
       "facet_key": "code.lang.typescript"
@@ -20373,6 +22462,11 @@
       "unit_level_key": "application_functions",
       "unit_id": "489b8d10-45e2-45b0-a761-d75075b1fe5a",
       "facet_key": "code.lang.typescript"
+    },
+    {
+      "unit_level_key": "operations",
+      "unit_id": "48a11c38-f0ed-4bdd-ab11-e32f5612f50d",
+      "facet_key": "operations.action.read"
     },
     {
       "unit_level_key": "application_functions",
@@ -20790,6 +22884,11 @@
       "facet_key": "code.lang.typescript"
     },
     {
+      "unit_level_key": "operations",
+      "unit_id": "4d924016-04c0-403a-bc4b-c890e43cd250",
+      "facet_key": "operations.action.update"
+    },
+    {
       "unit_level_key": "application_functions",
       "unit_id": "4da3fe51-5247-458f-b5bc-80bf3d62d6af",
       "facet_key": "code.lang.typescript"
@@ -20818,6 +22917,11 @@
       "unit_level_key": "application_functions",
       "unit_id": "4e098af8-8b5a-48dd-b61d-96e5a735c9c4",
       "facet_key": "code.lang.typescript"
+    },
+    {
+      "unit_level_key": "operations",
+      "unit_id": "4e0df964-a928-444c-8a8e-ac4b62bc7140",
+      "facet_key": "operations.action.update"
     },
     {
       "unit_level_key": "application_functions",
@@ -21160,6 +23264,11 @@
       "facet_key": "code.lang.typescript"
     },
     {
+      "unit_level_key": "operations",
+      "unit_id": "51b86520-6d01-44a8-a4da-56ca62dd98f6",
+      "facet_key": "operations.action.delete"
+    },
+    {
       "unit_level_key": "application_functions",
       "unit_id": "51c11adb-6b65-43c3-9247-e34d04df5cb3",
       "facet_key": "code.lang.typescript"
@@ -21198,6 +23307,11 @@
       "unit_level_key": "application_functions",
       "unit_id": "52115149-6451-42cb-ace2-52970a296d62",
       "facet_key": "code.lang.typescript"
+    },
+    {
+      "unit_level_key": "operations",
+      "unit_id": "523c9ecf-cf15-4f98-adb0-7ee75ee85156",
+      "facet_key": "operations.action.create"
     },
     {
       "unit_level_key": "application_functions",
@@ -21705,6 +23819,11 @@
       "facet_key": "code.lang.typescript"
     },
     {
+      "unit_level_key": "operations",
+      "unit_id": "566e163a-a947-4a2e-8280-4c397fce9796",
+      "facet_key": "operations.action.delete"
+    },
+    {
       "unit_level_key": "application_functions",
       "unit_id": "567c9fc9-edbe-49bf-8df5-f9c41c072d14",
       "facet_key": "code.lang.typescript"
@@ -21938,6 +24057,11 @@
       "unit_level_key": "application_functions",
       "unit_id": "58c29f3f-3b16-4dbb-9956-1a11ffee5802",
       "facet_key": "code.lang.typescript"
+    },
+    {
+      "unit_level_key": "operations",
+      "unit_id": "58c42e97-5986-423a-80d8-010b52c01eb4",
+      "facet_key": "operations.action.read"
     },
     {
       "unit_level_key": "application_functions",
@@ -22370,6 +24494,11 @@
       "facet_key": "code.lang.typescript"
     },
     {
+      "unit_level_key": "operations",
+      "unit_id": "5c56cd1b-db4f-44bc-b044-cb71c000b54c",
+      "facet_key": "operations.action.read"
+    },
+    {
       "unit_level_key": "application_functions",
       "unit_id": "5c6409cd-f592-45d2-80c5-174ef7b2ea76",
       "facet_key": "code.lang.typescript"
@@ -22425,6 +24554,11 @@
       "facet_key": "code.lang.typescript"
     },
     {
+      "unit_level_key": "operations",
+      "unit_id": "5d1f9908-722b-4c7e-8096-0473058dcad8",
+      "facet_key": "operations.action.delete"
+    },
+    {
       "unit_level_key": "application_functions",
       "unit_id": "5d319903-ba93-4557-9650-a0bc6da56f8f",
       "facet_key": "code.lang.typescript"
@@ -22473,6 +24607,11 @@
       "unit_level_key": "application_functions",
       "unit_id": "5df65606-39ef-4e35-9917-88d9610c8fdc",
       "facet_key": "code.lang.typescript"
+    },
+    {
+      "unit_level_key": "operations",
+      "unit_id": "5df7e4fd-5256-4082-9099-638468af5908",
+      "facet_key": "operations.action.read"
     },
     {
       "unit_level_key": "application_functions",
@@ -22765,6 +24904,11 @@
       "facet_key": "code.lang.typescript"
     },
     {
+      "unit_level_key": "operations",
+      "unit_id": "60c4b78b-c87d-440d-921b-9b79530ee718",
+      "facet_key": "operations.action.create"
+    },
+    {
       "unit_level_key": "application_functions",
       "unit_id": "60cdd029-ca21-47b0-a5b2-9cdc2f5ce1b1",
       "facet_key": "code.lang.typescript"
@@ -23010,9 +25154,19 @@
       "facet_key": "code.lang.typescript"
     },
     {
+      "unit_level_key": "operations",
+      "unit_id": "635a17f6-8a45-4107-9e52-fddc1cffc956",
+      "facet_key": "operations.action.read"
+    },
+    {
       "unit_level_key": "application_functions",
       "unit_id": "63667997-be61-4d7b-9dc1-76f3ded571ef",
       "facet_key": "code.lang.typescript"
+    },
+    {
+      "unit_level_key": "operations",
+      "unit_id": "63995d6c-fc01-473a-9a59-0bae019216ab",
+      "facet_key": "operations.action.read"
     },
     {
       "unit_level_key": "application_functions",
@@ -23130,6 +25284,11 @@
       "facet_key": "code.lang.typescript"
     },
     {
+      "unit_level_key": "operations",
+      "unit_id": "64bf932b-3eb9-47da-87f4-3409515c2bcb",
+      "facet_key": "operations.action.read"
+    },
+    {
       "unit_level_key": "application_functions",
       "unit_id": "64e03e40-e77d-4d9b-8b9e-33fb27f63a2a",
       "facet_key": "code.lang.typescript"
@@ -23200,9 +25359,19 @@
       "facet_key": "code.lang.typescript"
     },
     {
+      "unit_level_key": "operations",
+      "unit_id": "6526ca75-6993-4c6e-9d68-b153f5a978ed",
+      "facet_key": "operations.action.create"
+    },
+    {
       "unit_level_key": "application_functions",
       "unit_id": "654b0447-4cdc-41be-9012-e89c7c9f63d3",
       "facet_key": "code.lang.typescript"
+    },
+    {
+      "unit_level_key": "operations",
+      "unit_id": "654bb316-da36-4ffd-a32c-e0173c587b76",
+      "facet_key": "operations.action.read"
     },
     {
       "unit_level_key": "application_functions",
@@ -23475,6 +25644,11 @@
       "facet_key": "code.role.script"
     },
     {
+      "unit_level_key": "operations",
+      "unit_id": "68306198-d6c7-4109-88c8-03b5557a73b1",
+      "facet_key": "operations.action.delete"
+    },
+    {
       "unit_level_key": "application_functions",
       "unit_id": "68307355-c389-4331-8e12-2516aa4ee533",
       "facet_key": "code.lang.typescript"
@@ -23593,6 +25767,11 @@
       "unit_level_key": "application_functions",
       "unit_id": "69af69b2-8a36-4311-bce6-852c4d2cc31b",
       "facet_key": "code.lang.typescript"
+    },
+    {
+      "unit_level_key": "operations",
+      "unit_id": "69ba57b9-a590-4d9b-b3b4-979a173c237b",
+      "facet_key": "operations.action.create"
     },
     {
       "unit_level_key": "application_functions",
@@ -23855,6 +26034,11 @@
       "facet_key": "code.lang.typescript"
     },
     {
+      "unit_level_key": "operations",
+      "unit_id": "6be2f85a-4de4-4c90-b6d9-e7e80d735ede",
+      "facet_key": "operations.action.read"
+    },
+    {
       "unit_level_key": "application_functions",
       "unit_id": "6be370a2-de99-472f-87d4-6ca682ffdc19",
       "facet_key": "code.lang.typescript"
@@ -24003,6 +26187,11 @@
       "unit_level_key": "application_functions",
       "unit_id": "6d00934a-04c8-4a48-a298-d7af84c9d3c0",
       "facet_key": "code.lang.typescript"
+    },
+    {
+      "unit_level_key": "operations",
+      "unit_id": "6d1618b0-b5a2-4ebb-8d08-e0a980c2fc57",
+      "facet_key": "operations.action.read"
     },
     {
       "unit_level_key": "application_functions",
@@ -24188,6 +26377,11 @@
       "unit_level_key": "application_functions",
       "unit_id": "6ed669b5-8655-42fa-a41e-74c88d47cb70",
       "facet_key": "code.lang.typescript"
+    },
+    {
+      "unit_level_key": "operations",
+      "unit_id": "6ed68d28-67c7-4dc7-a158-23b326aedb13",
+      "facet_key": "operations.action.create"
     },
     {
       "unit_level_key": "application_functions",
@@ -24580,6 +26774,11 @@
       "facet_key": "code.lang.typescript"
     },
     {
+      "unit_level_key": "operations",
+      "unit_id": "73164366-aea9-4a81-a764-051edfc098c0",
+      "facet_key": "operations.action.update"
+    },
+    {
       "unit_level_key": "application_functions",
       "unit_id": "7320f53a-b1e4-4b5c-88d6-0b68ffb72030",
       "facet_key": "code.lang.typescript"
@@ -24648,6 +26847,11 @@
       "unit_level_key": "application_functions",
       "unit_id": "73bf1da0-26eb-40aa-808b-27309eba1636",
       "facet_key": "code.lang.typescript"
+    },
+    {
+      "unit_level_key": "operations",
+      "unit_id": "73ccd86c-3a22-446e-9183-6fd7e8c9d866",
+      "facet_key": "operations.action.read"
     },
     {
       "unit_level_key": "application_functions",
@@ -25168,6 +27372,11 @@
       "unit_level_key": "application_functions",
       "unit_id": "78caa0c0-e321-4137-91ec-912784d8959d",
       "facet_key": "code.role.handler"
+    },
+    {
+      "unit_level_key": "operations",
+      "unit_id": "78cb2516-5763-4913-a71e-f08970974495",
+      "facet_key": "operations.action.update"
     },
     {
       "unit_level_key": "application_functions",
@@ -25780,6 +27989,11 @@
       "facet_key": "code.lang.typescript"
     },
     {
+      "unit_level_key": "operations",
+      "unit_id": "7f1e9fb8-d7ec-4e36-84d4-09fe973756af",
+      "facet_key": "operations.action.read"
+    },
+    {
       "unit_level_key": "application_functions",
       "unit_id": "7f44fc0d-cea1-4904-ad7a-9cc6561bff4b",
       "facet_key": "code.lang.typescript"
@@ -26165,6 +28379,11 @@
       "facet_key": "code.lang.typescript"
     },
     {
+      "unit_level_key": "operations",
+      "unit_id": "8221a3fd-f672-44fc-9170-4cfe3f253b99",
+      "facet_key": "operations.action.delete"
+    },
+    {
       "unit_level_key": "application_functions",
       "unit_id": "8231dc1b-5fe2-4534-85f2-6e172b007cd9",
       "facet_key": "code.lang.typescript"
@@ -26333,6 +28552,11 @@
       "unit_level_key": "application_functions",
       "unit_id": "8405e521-6cc6-4475-87a1-edf1b6d11f64",
       "facet_key": "code.lang.typescript"
+    },
+    {
+      "unit_level_key": "operations",
+      "unit_id": "84164475-1e9d-45e2-8735-43ed2a156169",
+      "facet_key": "operations.action.update"
     },
     {
       "unit_level_key": "application_functions",
@@ -26670,6 +28894,11 @@
       "facet_key": "code.lang.typescript"
     },
     {
+      "unit_level_key": "operations",
+      "unit_id": "8758ae82-54e9-4537-9ec8-ba0b66009347",
+      "facet_key": "operations.action.create"
+    },
+    {
       "unit_level_key": "application_functions",
       "unit_id": "875d193b-3cb9-4ac4-9755-07b189231e99",
       "facet_key": "code.lang.typescript"
@@ -26770,6 +28999,11 @@
       "facet_key": "code.lang.typescript"
     },
     {
+      "unit_level_key": "operations",
+      "unit_id": "882f7711-61b9-402c-ac61-3af1d8265a2a",
+      "facet_key": "operations.action.read"
+    },
+    {
       "unit_level_key": "application_functions",
       "unit_id": "884df9fc-edbb-4e26-9a50-a66ac3fa5927",
       "facet_key": "code.lang.typescript"
@@ -26783,6 +29017,11 @@
       "unit_level_key": "application_functions",
       "unit_id": "8863d633-2a31-40e1-bf0e-1b9db2c5b3ad",
       "facet_key": "code.lang.typescript"
+    },
+    {
+      "unit_level_key": "operations",
+      "unit_id": "886b25ef-758d-44dc-9ac6-bbc9f56026e0",
+      "facet_key": "operations.action.read"
     },
     {
       "unit_level_key": "application_functions",
@@ -26818,6 +29057,11 @@
       "unit_level_key": "application_functions",
       "unit_id": "88c85434-345e-41fb-8dc9-4bedb4d72ea5",
       "facet_key": "code.lang.typescript"
+    },
+    {
+      "unit_level_key": "operations",
+      "unit_id": "88caca3d-b9bc-4180-b007-ce99016497a3",
+      "facet_key": "operations.action.create"
     },
     {
       "unit_level_key": "application_functions",
@@ -26933,6 +29177,11 @@
       "unit_level_key": "application_functions",
       "unit_id": "8a4d6031-7a25-4dd9-860e-05350cd44daf",
       "facet_key": "code.lang.typescript"
+    },
+    {
+      "unit_level_key": "operations",
+      "unit_id": "8a52f7e3-67df-41bc-a29d-8072eb0bccc8",
+      "facet_key": "operations.action.read"
     },
     {
       "unit_level_key": "application_functions",
@@ -27180,6 +29429,11 @@
       "facet_key": "code.lang.typescript"
     },
     {
+      "unit_level_key": "operations",
+      "unit_id": "8c851549-858d-417c-99bb-95b60171c3f9",
+      "facet_key": "operations.action.read"
+    },
+    {
       "unit_level_key": "application_functions",
       "unit_id": "8c9dbf43-d928-485d-8eaf-2237763d2e52",
       "facet_key": "code.lang.typescript"
@@ -27328,6 +29582,11 @@
       "unit_level_key": "application_functions",
       "unit_id": "8e66ac42-b10f-473c-8c52-ad343616cdd5",
       "facet_key": "code.lang.typescript"
+    },
+    {
+      "unit_level_key": "operations",
+      "unit_id": "8e822d79-9466-40f4-bf76-55af323f2f58",
+      "facet_key": "operations.action.read"
     },
     {
       "unit_level_key": "application_functions",
@@ -27640,6 +29899,11 @@
       "facet_key": "code.lang.typescript"
     },
     {
+      "unit_level_key": "operations",
+      "unit_id": "90e05e03-fb1a-4688-a0bd-27a86f5c933b",
+      "facet_key": "operations.action.read"
+    },
+    {
       "unit_level_key": "application_functions",
       "unit_id": "90e3425d-e588-4e0b-b2ff-6176ff13e1bb",
       "facet_key": "code.lang.typescript"
@@ -27653,6 +29917,11 @@
       "unit_level_key": "application_functions",
       "unit_id": "910dae51-2a3c-4f76-80c1-b31a1108a8a7",
       "facet_key": "code.lang.typescript"
+    },
+    {
+      "unit_level_key": "operations",
+      "unit_id": "913acbb2-18e0-460b-85e1-eb16a8c84193",
+      "facet_key": "operations.action.read"
     },
     {
       "unit_level_key": "application_functions",
@@ -27773,6 +30042,11 @@
       "unit_level_key": "application_functions",
       "unit_id": "92723905-aa73-4858-9f82-e9545367d214",
       "facet_key": "code.lang.typescript"
+    },
+    {
+      "unit_level_key": "operations",
+      "unit_id": "927b6269-b371-40a0-8cdf-aa815b9bbd7f",
+      "facet_key": "operations.action.read"
     },
     {
       "unit_level_key": "application_functions",
@@ -28125,6 +30399,11 @@
       "facet_key": "code.lang.typescript"
     },
     {
+      "unit_level_key": "operations",
+      "unit_id": "94f5728d-1a60-4cc1-b72b-bf0c6e3911bb",
+      "facet_key": "operations.action.delete"
+    },
+    {
       "unit_level_key": "application_functions",
       "unit_id": "94fdfca7-7949-4a45-a4ee-3f0b063c11d0",
       "facet_key": "code.lang.typescript"
@@ -28275,6 +30554,11 @@
       "facet_key": "code.lang.typescript"
     },
     {
+      "unit_level_key": "operations",
+      "unit_id": "962364a1-3b2f-4dbc-82b4-ec52719f634b",
+      "facet_key": "operations.action.read"
+    },
+    {
       "unit_level_key": "application_functions",
       "unit_id": "963d123b-9d21-41d5-b9cb-e3a23569a2f1",
       "facet_key": "code.lang.typescript"
@@ -28303,6 +30587,11 @@
       "unit_level_key": "application_functions",
       "unit_id": "96a2a8d9-d650-48a7-b16a-855373833989",
       "facet_key": "code.lang.typescript"
+    },
+    {
+      "unit_level_key": "operations",
+      "unit_id": "96ac5ee7-8acb-405c-bc0f-2ea6da41debf",
+      "facet_key": "operations.action.update"
     },
     {
       "unit_level_key": "application_functions",
@@ -29085,6 +31374,11 @@
       "facet_key": "code.lang.typescript"
     },
     {
+      "unit_level_key": "operations",
+      "unit_id": "9ec8b47d-620d-4436-a9ae-76f4e94fea70",
+      "facet_key": "operations.action.read"
+    },
+    {
       "unit_level_key": "application_functions",
       "unit_id": "9eccf2db-18a1-4daa-9b3a-4c0c4e089bec",
       "facet_key": "code.lang.typescript"
@@ -29318,6 +31612,11 @@
       "unit_level_key": "application_functions",
       "unit_id": "a129e13a-125b-4a6d-b401-0a3d21b5eae5",
       "facet_key": "code.lang.typescript"
+    },
+    {
+      "unit_level_key": "operations",
+      "unit_id": "a13c7b57-a8da-43ab-8714-abfe9c47d3d3",
+      "facet_key": "operations.action.read"
     },
     {
       "unit_level_key": "application_functions",
@@ -29595,9 +31894,19 @@
       "facet_key": "code.lang.typescript"
     },
     {
+      "unit_level_key": "operations",
+      "unit_id": "a42ee4c1-6f94-492c-b399-047544c5d041",
+      "facet_key": "operations.action.read"
+    },
+    {
       "unit_level_key": "application_functions",
       "unit_id": "a4385f36-1751-4816-ba90-aba7e9b2830b",
       "facet_key": "code.lang.typescript"
+    },
+    {
+      "unit_level_key": "operations",
+      "unit_id": "a439ca08-d932-44af-baa6-38d080f43642",
+      "facet_key": "operations.action.read"
     },
     {
       "unit_level_key": "application_functions",
@@ -29613,6 +31922,11 @@
       "unit_level_key": "application_functions",
       "unit_id": "a45bd1f1-e196-4dc6-86f3-78fd85fe3669",
       "facet_key": "code.lang.typescript"
+    },
+    {
+      "unit_level_key": "operations",
+      "unit_id": "a460af7d-a086-4442-99be-af7c1d6fa76e",
+      "facet_key": "operations.action.read"
     },
     {
       "unit_level_key": "application_functions",
@@ -29833,6 +32147,11 @@
       "unit_level_key": "application_functions",
       "unit_id": "a6820dbf-2fce-4cb5-b3c4-98a0a5cd8ca2",
       "facet_key": "code.lang.typescript"
+    },
+    {
+      "unit_level_key": "operations",
+      "unit_id": "a6884af1-3127-44f8-a659-f1ddccb296c6",
+      "facet_key": "operations.action.read"
     },
     {
       "unit_level_key": "application_functions",
@@ -30105,6 +32424,11 @@
       "facet_key": "code.lang.typescript"
     },
     {
+      "unit_level_key": "operations",
+      "unit_id": "a976062a-e944-4071-afe8-2c3ae5e1f87d",
+      "facet_key": "operations.action.delete"
+    },
+    {
       "unit_level_key": "application_functions",
       "unit_id": "a97a569a-f44c-40db-bf32-d4d4928c5c7d",
       "facet_key": "code.lang.typescript"
@@ -30228,6 +32552,11 @@
       "unit_level_key": "application_functions",
       "unit_id": "aab1a14a-b3c7-4056-bdb1-b4b2cbaf156f",
       "facet_key": "code.lang.typescript"
+    },
+    {
+      "unit_level_key": "operations",
+      "unit_id": "aabb023b-1009-44a6-98a8-89015c9be2bd",
+      "facet_key": "operations.action.update"
     },
     {
       "unit_level_key": "application_functions",
@@ -30370,6 +32699,11 @@
       "facet_key": "code.lang.typescript"
     },
     {
+      "unit_level_key": "operations",
+      "unit_id": "ac589cff-7c42-4a41-930e-e2c19f6b6970",
+      "facet_key": "operations.action.read"
+    },
+    {
       "unit_level_key": "application_functions",
       "unit_id": "ac58f225-3c9f-4b79-8767-39f58ef854a6",
       "facet_key": "code.lang.typescript"
@@ -30413,6 +32747,11 @@
       "unit_level_key": "application_functions",
       "unit_id": "ad6109ad-2f85-4015-be60-5eaf2e324c6a",
       "facet_key": "code.lang.typescript"
+    },
+    {
+      "unit_level_key": "operations",
+      "unit_id": "ad65504d-d676-4127-b97e-34ead987d2da",
+      "facet_key": "operations.action.delete"
     },
     {
       "unit_level_key": "application_functions",
@@ -30468,6 +32807,11 @@
       "unit_level_key": "application_functions",
       "unit_id": "adafcc70-b38d-49d1-95c3-1b605c33ba44",
       "facet_key": "code.lang.typescript"
+    },
+    {
+      "unit_level_key": "operations",
+      "unit_id": "adb1d5ba-bd29-45eb-89c8-58275a6caf71",
+      "facet_key": "operations.action.read"
     },
     {
       "unit_level_key": "application_functions",
@@ -30595,9 +32939,19 @@
       "facet_key": "code.lang.typescript"
     },
     {
+      "unit_level_key": "operations",
+      "unit_id": "af16922d-356a-4da1-af1a-dd24f080997c",
+      "facet_key": "operations.action.create"
+    },
+    {
       "unit_level_key": "application_functions",
       "unit_id": "af1950b7-4c63-4bfa-8064-aaf2e16a7ada",
       "facet_key": "code.lang.typescript"
+    },
+    {
+      "unit_level_key": "operations",
+      "unit_id": "af277a66-3262-4c57-a490-ea376c776508",
+      "facet_key": "operations.action.read"
     },
     {
       "unit_level_key": "application_functions",
@@ -30910,6 +33264,11 @@
       "facet_key": "code.lang.typescript"
     },
     {
+      "unit_level_key": "operations",
+      "unit_id": "b258b71a-206c-495f-afdc-c6fe24c525ac",
+      "facet_key": "operations.action.read"
+    },
+    {
       "unit_level_key": "application_functions",
       "unit_id": "b25c22a4-535c-455b-8725-6cbe6d327b0c",
       "facet_key": "code.lang.typescript"
@@ -31068,6 +33427,11 @@
       "unit_level_key": "application_functions",
       "unit_id": "b3b92258-9c4e-46aa-81e5-6aa49fbdb583",
       "facet_key": "code.lang.typescript"
+    },
+    {
+      "unit_level_key": "operations",
+      "unit_id": "b3bbb0cc-e669-4d6a-ab98-25b2528ba078",
+      "facet_key": "operations.action.delete"
     },
     {
       "unit_level_key": "application_functions",
@@ -31285,6 +33649,11 @@
       "facet_key": "code.lang.typescript"
     },
     {
+      "unit_level_key": "operations",
+      "unit_id": "b5d142e1-f403-448f-91c1-d84c17b187b2",
+      "facet_key": "operations.action.update"
+    },
+    {
       "unit_level_key": "application_functions",
       "unit_id": "b5d2beb8-df9c-441d-8794-6e75ab617ea3",
       "facet_key": "code.lang.typescript"
@@ -31435,6 +33804,16 @@
       "facet_key": "code.lang.typescript"
     },
     {
+      "unit_level_key": "operations",
+      "unit_id": "b77f6a09-21f7-4196-9e9c-c0366b3458c1",
+      "facet_key": "operations.action.read"
+    },
+    {
+      "unit_level_key": "operations",
+      "unit_id": "b7820a41-44c9-40e1-91ad-084ac5e0e45b",
+      "facet_key": "operations.action.read"
+    },
+    {
       "unit_level_key": "application_functions",
       "unit_id": "b79bb4d8-5191-475c-a0cb-3a6c63b070f2",
       "facet_key": "code.lang.typescript"
@@ -31488,6 +33867,11 @@
       "unit_level_key": "application_functions",
       "unit_id": "b7edf4c4-01fa-498b-a0d9-90bd54bd97eb",
       "facet_key": "code.lang.typescript"
+    },
+    {
+      "unit_level_key": "operations",
+      "unit_id": "b8175504-8f6b-403c-9685-750c03d292be",
+      "facet_key": "operations.action.read"
     },
     {
       "unit_level_key": "application_functions",
@@ -31765,6 +34149,11 @@
       "facet_key": "code.lang.typescript"
     },
     {
+      "unit_level_key": "operations",
+      "unit_id": "baef6ecf-721b-4581-a25f-a419c82d09a3",
+      "facet_key": "operations.action.read"
+    },
+    {
       "unit_level_key": "application_functions",
       "unit_id": "bb09001f-8682-4ea9-ace6-8d6ff99786f5",
       "facet_key": "code.lang.typescript"
@@ -31818,6 +34207,11 @@
       "unit_level_key": "application_functions",
       "unit_id": "bbbbcb2d-a100-4270-93f4-d3fcfdca674e",
       "facet_key": "code.lang.typescript"
+    },
+    {
+      "unit_level_key": "operations",
+      "unit_id": "bbbbd454-01b5-4240-a4c6-e9170df6f3c2",
+      "facet_key": "operations.action.read"
     },
     {
       "unit_level_key": "application_functions",
@@ -31920,6 +34314,11 @@
       "facet_key": "code.lang.typescript"
     },
     {
+      "unit_level_key": "operations",
+      "unit_id": "bc7d11c1-f9e3-43ae-a99e-a82bc56e71fa",
+      "facet_key": "operations.action.read"
+    },
+    {
       "unit_level_key": "application_functions",
       "unit_id": "bc9575c6-89d4-4f51-aa8a-2544e54a0be8",
       "facet_key": "code.lang.typescript"
@@ -31983,6 +34382,11 @@
       "unit_level_key": "application_functions",
       "unit_id": "bd043663-e90c-490d-b60c-f24626ff6592",
       "facet_key": "code.role.script"
+    },
+    {
+      "unit_level_key": "operations",
+      "unit_id": "bd070f29-f40d-4cc8-8a28-2ac726ed9e50",
+      "facet_key": "operations.action.read"
     },
     {
       "unit_level_key": "application_functions",
@@ -32153,6 +34557,11 @@
       "unit_level_key": "application_functions",
       "unit_id": "be890421-0e22-4cd9-b70b-f6bba9a189cb",
       "facet_key": "code.lang.typescript"
+    },
+    {
+      "unit_level_key": "operations",
+      "unit_id": "be898f0d-7092-4c1c-91b8-936c9db4ac99",
+      "facet_key": "operations.action.read"
     },
     {
       "unit_level_key": "application_functions",
@@ -32690,6 +35099,11 @@
       "facet_key": "code.lang.typescript"
     },
     {
+      "unit_level_key": "operations",
+      "unit_id": "c467b8d7-501b-423c-aac2-1d6da4833757",
+      "facet_key": "operations.action.read"
+    },
+    {
       "unit_level_key": "application_functions",
       "unit_id": "c476f6c5-b528-4710-9dd5-afb0a95b15c5",
       "facet_key": "code.lang.typescript"
@@ -32855,6 +35269,11 @@
       "facet_key": "code.lang.typescript"
     },
     {
+      "unit_level_key": "operations",
+      "unit_id": "c5f07dcd-bc73-4bac-bd17-b19a6e751567",
+      "facet_key": "operations.action.read"
+    },
+    {
       "unit_level_key": "application_functions",
       "unit_id": "c5f86f3f-c9c0-44fd-a7d7-a31a1c40536e",
       "facet_key": "code.lang.typescript"
@@ -32873,6 +35292,11 @@
       "unit_level_key": "application_functions",
       "unit_id": "c6259411-a22e-4d13-aff7-1b0cc3bba496",
       "facet_key": "code.lang.typescript"
+    },
+    {
+      "unit_level_key": "operations",
+      "unit_id": "c6277648-6668-4bc5-b0a2-6df883bf493a",
+      "facet_key": "operations.action.read"
     },
     {
       "unit_level_key": "application_functions",
@@ -32973,6 +35397,11 @@
       "unit_level_key": "application_functions",
       "unit_id": "c77689f8-bdbb-43bd-baea-f96093addc7f",
       "facet_key": "code.lang.typescript"
+    },
+    {
+      "unit_level_key": "operations",
+      "unit_id": "c77a0006-66b2-41e4-8714-70dea0e5e213",
+      "facet_key": "operations.action.read"
     },
     {
       "unit_level_key": "application_functions",
@@ -33153,6 +35582,11 @@
       "unit_level_key": "application_functions",
       "unit_id": "c9239339-a225-498c-9714-1101bc526b2f",
       "facet_key": "code.lang.typescript"
+    },
+    {
+      "unit_level_key": "operations",
+      "unit_id": "c92a641c-fca5-4cc3-9a49-f14dc5434bd9",
+      "facet_key": "operations.action.read"
     },
     {
       "unit_level_key": "application_functions",
@@ -33423,6 +35857,11 @@
       "unit_level_key": "application_functions",
       "unit_id": "cc0aaa67-0c37-4340-8f9a-31b9d19aaeeb",
       "facet_key": "code.lang.typescript"
+    },
+    {
+      "unit_level_key": "operations",
+      "unit_id": "cc258947-fc80-48e0-88f9-efbb1b047434",
+      "facet_key": "operations.action.create"
     },
     {
       "unit_level_key": "application_functions",
@@ -33823,6 +36262,11 @@
       "unit_level_key": "application_functions",
       "unit_id": "cf96323a-4ca2-4afb-8559-a09cf8a44ba1",
       "facet_key": "code.lang.typescript"
+    },
+    {
+      "unit_level_key": "operations",
+      "unit_id": "cfa37529-66e9-4188-96fe-bb29e565afdd",
+      "facet_key": "operations.action.create"
     },
     {
       "unit_level_key": "application_functions",
@@ -34295,6 +36739,11 @@
       "facet_key": "code.lang.typescript"
     },
     {
+      "unit_level_key": "operations",
+      "unit_id": "d57bf6b2-c15d-4ffc-bc1f-604ca7c0f2a1",
+      "facet_key": "operations.action.delete"
+    },
+    {
       "unit_level_key": "application_functions",
       "unit_id": "d57e0b83-a5ce-4254-9ef9-8df26fc33772",
       "facet_key": "code.lang.typescript"
@@ -34445,6 +36894,11 @@
       "facet_key": "code.lang.typescript"
     },
     {
+      "unit_level_key": "operations",
+      "unit_id": "d69a1f36-7c32-4103-95f4-8c29b179261b",
+      "facet_key": "operations.action.read"
+    },
+    {
       "unit_level_key": "application_functions",
       "unit_id": "d69c53af-de5d-409d-84d9-2985b17f45bc",
       "facet_key": "code.lang.typescript"
@@ -34458,6 +36912,11 @@
       "unit_level_key": "application_functions",
       "unit_id": "d6a42ee2-cc6e-4129-9aa3-3057f48663e7",
       "facet_key": "code.lang.typescript"
+    },
+    {
+      "unit_level_key": "operations",
+      "unit_id": "d6aa8562-2342-4183-9ee9-72a8f14c8c56",
+      "facet_key": "operations.action.read"
     },
     {
       "unit_level_key": "application_functions",
@@ -34538,6 +36997,11 @@
       "unit_level_key": "application_functions",
       "unit_id": "d7507540-25cd-4050-808e-dd70b56dedb5",
       "facet_key": "code.lang.typescript"
+    },
+    {
+      "unit_level_key": "operations",
+      "unit_id": "d757768a-8237-49b7-a315-f8244d1642c8",
+      "facet_key": "operations.action.read"
     },
     {
       "unit_level_key": "application_functions",
@@ -34640,6 +37104,11 @@
       "facet_key": "code.lang.typescript"
     },
     {
+      "unit_level_key": "operations",
+      "unit_id": "d859a789-e192-4d87-ad6a-0357f462398e",
+      "facet_key": "operations.action.delete"
+    },
+    {
       "unit_level_key": "application_functions",
       "unit_id": "d85d7cf9-29ad-4508-909c-ec9da37e9069",
       "facet_key": "code.lang.typescript"
@@ -34673,6 +37142,11 @@
       "unit_level_key": "application_functions",
       "unit_id": "d8c21bf9-79c3-4f5c-a593-ebaf89d4d5b3",
       "facet_key": "code.lang.typescript"
+    },
+    {
+      "unit_level_key": "operations",
+      "unit_id": "d8c3e335-19f3-428b-8a5c-41976c7c9f8e",
+      "facet_key": "operations.action.read"
     },
     {
       "unit_level_key": "application_functions",
@@ -34985,6 +37459,11 @@
       "facet_key": "code.lang.typescript"
     },
     {
+      "unit_level_key": "operations",
+      "unit_id": "db78e3c9-79a1-4cc1-9f30-9d228995aaee",
+      "facet_key": "operations.action.read"
+    },
+    {
       "unit_level_key": "application_functions",
       "unit_id": "db8cced7-b788-4510-ab3c-346ff7d98b2e",
       "facet_key": "code.lang.typescript"
@@ -35105,6 +37584,11 @@
       "facet_key": "code.lang.typescript"
     },
     {
+      "unit_level_key": "operations",
+      "unit_id": "dcd5e81b-4085-4f70-9721-266b1bfdf725",
+      "facet_key": "operations.action.update"
+    },
+    {
       "unit_level_key": "application_functions",
       "unit_id": "dce3f09b-92a7-4bf7-9eb2-30b400f1356d",
       "facet_key": "code.lang.typescript"
@@ -35190,6 +37674,11 @@
       "facet_key": "code.lang.typescript"
     },
     {
+      "unit_level_key": "operations",
+      "unit_id": "dd9c62a9-f98a-47c2-9aba-58a703f08e1c",
+      "facet_key": "operations.action.read"
+    },
+    {
       "unit_level_key": "application_functions",
       "unit_id": "ddb0cdea-c596-4bcf-872d-699eecb9cf90",
       "facet_key": "code.lang.typescript"
@@ -35203,6 +37692,11 @@
       "unit_level_key": "application_functions",
       "unit_id": "dded6e46-ae58-4d9b-a3fd-65a3dc00531c",
       "facet_key": "code.lang.typescript"
+    },
+    {
+      "unit_level_key": "operations",
+      "unit_id": "ddf4b4fb-49cd-4861-8700-7ff4fa6ceca7",
+      "facet_key": "operations.action.read"
     },
     {
       "unit_level_key": "application_functions",
@@ -36090,6 +38584,11 @@
       "facet_key": "code.lang.typescript"
     },
     {
+      "unit_level_key": "operations",
+      "unit_id": "e6fd6492-5200-4d82-907f-11a11ca1cbab",
+      "facet_key": "operations.action.update"
+    },
+    {
       "unit_level_key": "application_functions",
       "unit_id": "e6fe1355-3c43-4401-b0ce-01f62c037be8",
       "facet_key": "code.lang.typescript"
@@ -36123,6 +38622,11 @@
       "unit_level_key": "application_functions",
       "unit_id": "e759ce82-1750-45a5-b069-094f9a29e541",
       "facet_key": "code.lang.typescript"
+    },
+    {
+      "unit_level_key": "operations",
+      "unit_id": "e766102a-acb8-4ce9-b2b5-5fce661c8922",
+      "facet_key": "operations.action.read"
     },
     {
       "unit_level_key": "application_functions",
@@ -36220,6 +38724,11 @@
       "facet_key": "code.lang.typescript"
     },
     {
+      "unit_level_key": "operations",
+      "unit_id": "e8a4443f-9c7d-4557-90ee-8a3f2cbb64f3",
+      "facet_key": "operations.action.create"
+    },
+    {
       "unit_level_key": "application_functions",
       "unit_id": "e8b317ca-7c91-42d5-9b3d-899d5db80327",
       "facet_key": "code.lang.typescript"
@@ -36258,6 +38767,11 @@
       "unit_level_key": "application_functions",
       "unit_id": "e8dfd72b-a63e-4b80-8be7-6b79d4bbc279",
       "facet_key": "code.lang.typescript"
+    },
+    {
+      "unit_level_key": "operations",
+      "unit_id": "e8ec4cde-32d6-4ff3-848d-2d869e9e9816",
+      "facet_key": "operations.action.update"
     },
     {
       "unit_level_key": "application_functions",
@@ -36525,6 +39039,11 @@
       "facet_key": "code.lang.typescript"
     },
     {
+      "unit_level_key": "operations",
+      "unit_id": "ec095f17-5dd3-4e71-9e4b-405e59033c43",
+      "facet_key": "operations.action.read"
+    },
+    {
       "unit_level_key": "application_functions",
       "unit_id": "ec0bcfc1-55e1-4e8a-87a4-467ac7590142",
       "facet_key": "code.lang.typescript"
@@ -36620,6 +39139,11 @@
       "facet_key": "code.lang.typescript"
     },
     {
+      "unit_level_key": "operations",
+      "unit_id": "ecc1eaf4-6f22-4fb6-b2d6-5ad0108f4b17",
+      "facet_key": "operations.action.update"
+    },
+    {
       "unit_level_key": "application_functions",
       "unit_id": "ecda441c-5b15-4c17-922e-d2ec8eace3b4",
       "facet_key": "code.lang.typescript"
@@ -36680,6 +39204,11 @@
       "facet_key": "code.lang.typescript"
     },
     {
+      "unit_level_key": "operations",
+      "unit_id": "ed4885ce-8d20-41cd-8a58-8c92e1434bee",
+      "facet_key": "operations.action.read"
+    },
+    {
       "unit_level_key": "application_functions",
       "unit_id": "ed55e139-d2a1-4e85-a461-059a51232b7e",
       "facet_key": "code.lang.typescript"
@@ -36730,6 +39259,11 @@
       "facet_key": "code.lang.typescript"
     },
     {
+      "unit_level_key": "operations",
+      "unit_id": "edd3e0c4-838f-4ead-800b-6b730c3b5cec",
+      "facet_key": "operations.action.read"
+    },
+    {
       "unit_level_key": "application_functions",
       "unit_id": "ede03943-760a-42af-8143-4ca93c624eae",
       "facet_key": "code.lang.typescript"
@@ -36753,6 +39287,11 @@
       "unit_level_key": "application_functions",
       "unit_id": "ee0bff0f-7a87-46b0-b6bc-4f265eaf1342",
       "facet_key": "code.lang.typescript"
+    },
+    {
+      "unit_level_key": "operations",
+      "unit_id": "ee0c76a2-027c-449a-bb4a-69573dda81c0",
+      "facet_key": "operations.action.read"
     },
     {
       "unit_level_key": "application_functions",
@@ -37215,6 +39754,16 @@
       "facet_key": "code.lang.typescript"
     },
     {
+      "unit_level_key": "operations",
+      "unit_id": "f2f1b040-cede-491a-86a7-970c3630b3cc",
+      "facet_key": "operations.action.create"
+    },
+    {
+      "unit_level_key": "operations",
+      "unit_id": "f2ff7c16-88ab-4030-ad3c-d6fcdd1feed2",
+      "facet_key": "operations.action.create"
+    },
+    {
       "unit_level_key": "application_functions",
       "unit_id": "f3033909-fec5-4b08-aace-800be638369a",
       "facet_key": "code.lang.typescript"
@@ -37390,6 +39939,11 @@
       "facet_key": "code.lang.typescript"
     },
     {
+      "unit_level_key": "operations",
+      "unit_id": "f47eb14f-c991-4657-a6e9-f7b4ceac3d94",
+      "facet_key": "operations.action.delete"
+    },
+    {
       "unit_level_key": "application_functions",
       "unit_id": "f4806836-97ba-4f9f-90dc-3e726c1b7287",
       "facet_key": "code.lang.typescript"
@@ -37413,6 +39967,11 @@
       "unit_level_key": "application_functions",
       "unit_id": "f4b0f736-bb56-48e1-9072-f72bbcf6471d",
       "facet_key": "code.lang.typescript"
+    },
+    {
+      "unit_level_key": "operations",
+      "unit_id": "f4bea1b8-09ca-4a1c-800d-a053076f4dbd",
+      "facet_key": "operations.action.read"
     },
     {
       "unit_level_key": "application_functions",
@@ -37718,6 +40277,11 @@
       "unit_level_key": "application_functions",
       "unit_id": "f84fb769-eed0-477b-aec2-75a42b73282f",
       "facet_key": "code.lang.typescript"
+    },
+    {
+      "unit_level_key": "operations",
+      "unit_id": "f8537f09-0411-4c04-ad12-cbe188138a64",
+      "facet_key": "operations.action.create"
     },
     {
       "unit_level_key": "application_functions",
@@ -38268,6 +40832,11 @@
       "unit_level_key": "application_functions",
       "unit_id": "feebad07-fe0f-4d54-a691-3e8b5b07ca11",
       "facet_key": "code.lang.typescript"
+    },
+    {
+      "unit_level_key": "operations",
+      "unit_id": "feee4756-e755-4230-b6f0-5de4844d1eb2",
+      "facet_key": "operations.action.read"
     },
     {
       "unit_level_key": "application_functions",

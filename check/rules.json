@@ -425,6 +425,22 @@
    "description": "Perceivable but not operable (HTML disabled, WAI-ARIA aria-disabled)."
   },
   {
+   "key": "read-only",
+   "label": "Read only",
+   "mechanisms": [
+    ":read-only",
+    "[readonly]",
+    "[aria-readonly=\"true\"]"
+   ],
+   "expressed_by": [
+    "pseudo_class",
+    "html",
+    "aria"
+   ],
+   "standard": "html-living-standard",
+   "description": "Shows a value that can be focused and copied but not changed (HTML readonly, WAI-ARIA aria-readonly)."
+  },
+  {
    "key": "selected",
    "label": "Selected",
    "mechanisms": [
@@ -701,6 +717,22 @@
    ],
    "standard": "wcag-technique-c39-reduced-motion",
    "description": "The frame before an entrance transition runs."
+  },
+  {
+   "key": "required",
+   "label": "Required",
+   "mechanisms": [
+    ":required",
+    "[required]",
+    "[aria-required=\"true\"]"
+   ],
+   "expressed_by": [
+    "pseudo_class",
+    "html",
+    "aria"
+   ],
+   "standard": "wcag-labels-instructions",
+   "description": "Must have a value before the form submits, and says so visibly and to assistive tech (HTML required, WAI-ARIA aria-required)."
   },
   {
    "key": "live",
@@ -1073,6 +1105,26 @@
    "wcag-error-identification"
   ],
   [
+   "segments.value.input",
+   "read-only",
+   "html-living-standard"
+  ],
+  [
+   "segments.value.input",
+   "required",
+   "wcag-labels-instructions"
+  ],
+  [
+   "segments.value.input",
+   "loading",
+   "wai-aria-12"
+  ],
+  [
+   "segments.value.input",
+   "rtl",
+   "html-living-standard"
+  ],
+  [
    "structures.kind.nav",
    "default",
    "html-living-standard"
@@ -1383,6 +1435,50 @@
     "announced": true,
     "citation": "wcag-error-identification",
     "note": "The message is visible and linked; aria-describedby is accepted."
+   },
+   {
+    "state": "loading",
+    "attribute": "aria-busy",
+    "value": "true",
+    "part": "input",
+    "linked_part": null,
+    "linked_attribute": null,
+    "announced": false,
+    "citation": "wai-aria-12",
+    "note": "As on components.kind.async: the field is busy while its value is fetched or checked."
+   },
+   {
+    "state": "read-only",
+    "attribute": "readonly",
+    "value": null,
+    "part": "input",
+    "linked_part": null,
+    "linked_attribute": null,
+    "announced": false,
+    "citation": "html-living-standard",
+    "note": "Or aria-readonly=\"true\" on a field that is not a native input (a grid cell, a custom textbox)."
+   },
+   {
+    "state": "required",
+    "attribute": "required",
+    "value": null,
+    "part": "input",
+    "linked_part": null,
+    "linked_attribute": null,
+    "announced": false,
+    "citation": "html-living-standard",
+    "note": "Or aria-required=\"true\" on a field that is not a native input; the label shows it too."
+   },
+   {
+    "state": "rtl",
+    "attribute": "dir",
+    "value": "rtl",
+    "part": "input",
+    "linked_part": null,
+    "linked_attribute": null,
+    "announced": false,
+    "citation": "html-living-standard",
+    "note": "As on components.value.short_text: or dir=\"auto\" for user text."
    }
   ],
   "structures.kind.nav": [

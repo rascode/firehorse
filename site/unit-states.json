@@ -72,6 +72,23 @@
       "description": "Perceivable but not operable (HTML disabled, WAI-ARIA aria-disabled)."
     },
     {
+      "key": "read-only",
+      "label": "Read only",
+      "group": "interaction",
+      "expressed_by": [
+        "pseudo_class",
+        "html",
+        "aria"
+      ],
+      "mechanisms": [
+        ":read-only",
+        "[readonly]",
+        "[aria-readonly=\"true\"]"
+      ],
+      "standard": "html-living-standard",
+      "description": "Shows a value that can be focused and copied but not changed (HTML readonly, WAI-ARIA aria-readonly)."
+    },
+    {
       "key": "selected",
       "label": "Selected",
       "group": "interaction",
@@ -369,6 +386,23 @@
       ],
       "standard": "wcag-technique-c39-reduced-motion",
       "description": "The frame before an entrance transition runs."
+    },
+    {
+      "key": "required",
+      "label": "Required",
+      "group": "validation",
+      "expressed_by": [
+        "pseudo_class",
+        "html",
+        "aria"
+      ],
+      "mechanisms": [
+        ":required",
+        "[required]",
+        "[aria-required=\"true\"]"
+      ],
+      "standard": "wcag-labels-instructions",
+      "description": "Must have a value before the form submits, and says so visibly and to assistive tech (HTML required, WAI-ARIA aria-required)."
     },
     {
       "key": "live",
@@ -767,6 +801,50 @@
         "announced": true,
         "citation": "wcag-error-identification",
         "note": "The message is visible and linked; aria-describedby is accepted."
+      },
+      {
+        "state": "loading",
+        "attribute": "aria-busy",
+        "value": "true",
+        "part": "input",
+        "linked_part": null,
+        "linked_attribute": null,
+        "announced": false,
+        "citation": "wai-aria-12",
+        "note": "As on components.kind.async: the field is busy while its value is fetched or checked."
+      },
+      {
+        "state": "read-only",
+        "attribute": "readonly",
+        "value": null,
+        "part": "input",
+        "linked_part": null,
+        "linked_attribute": null,
+        "announced": false,
+        "citation": "html-living-standard",
+        "note": "Or aria-readonly=\"true\" on a field that is not a native input (a grid cell, a custom textbox)."
+      },
+      {
+        "state": "required",
+        "attribute": "required",
+        "value": null,
+        "part": "input",
+        "linked_part": null,
+        "linked_attribute": null,
+        "announced": false,
+        "citation": "html-living-standard",
+        "note": "Or aria-required=\"true\" on a field that is not a native input; the label shows it too."
+      },
+      {
+        "state": "rtl",
+        "attribute": "dir",
+        "value": "rtl",
+        "part": "input",
+        "linked_part": null,
+        "linked_attribute": null,
+        "announced": false,
+        "citation": "html-living-standard",
+        "note": "As on components.value.short_text: or dir=\"auto\" for user text."
       }
     ],
     "structures.kind.nav": [
@@ -872,6 +950,15 @@
     "AUT.pressed": {
       "selectors": []
     },
+    "AUT.read-only": {
+      "selectors": []
+    },
+    "AUT.required": {
+      "selectors": []
+    },
+    "AUT.rtl": {
+      "selectors": []
+    },
     "AUT.valid": {
       "switch_on": ".fh-auth__rules > li[data-state=\"met\"]",
       "selectors": [
@@ -900,6 +987,18 @@
     "BKD-1.2.invalid": {
       "selectors": []
     },
+    "BKD-1.2.loading": {
+      "selectors": []
+    },
+    "BKD-1.2.read-only": {
+      "selectors": []
+    },
+    "BKD-1.2.required": {
+      "selectors": []
+    },
+    "BKD-1.2.rtl": {
+      "selectors": []
+    },
     "BKD-4.1.disabled": {
       "selectors": []
     },
@@ -909,8 +1008,20 @@
     "BKD-4.1.invalid": {
       "selectors": []
     },
+    "BKD-4.1.loading": {
+      "selectors": []
+    },
     "BKD-4.1.pressed": {
       "switch_on": "aria-pressed=true",
+      "selectors": []
+    },
+    "BKD-4.1.read-only": {
+      "selectors": []
+    },
+    "BKD-4.1.required": {
+      "selectors": []
+    },
+    "BKD-4.1.rtl": {
       "selectors": []
     },
     "BTN-3.1.loading": {
@@ -1016,11 +1127,23 @@
     "CAL.invalid": {
       "selectors": []
     },
+    "CAL.loading": {
+      "selectors": []
+    },
     "CAL.pressed": {
       "switch_on": ".fh-cal-book__day[aria-pressed=\"true\"]",
       "selectors": [
         ".fh-cal-book__day[aria-pressed=\"true\"]"
       ]
+    },
+    "CAL.read-only": {
+      "selectors": []
+    },
+    "CAL.required": {
+      "selectors": []
+    },
+    "CAL.rtl": {
+      "selectors": []
     },
     "CAR.current": {
       "switch_on": ".fh-carousel__dots > button[aria-current=\"true\"]",
@@ -1093,6 +1216,18 @@
       "selectors": []
     },
     "CHP-1.2.invalid": {
+      "selectors": []
+    },
+    "CHP-1.2.loading": {
+      "selectors": []
+    },
+    "CHP-1.2.read-only": {
+      "selectors": []
+    },
+    "CHP-1.2.required": {
+      "selectors": []
+    },
+    "CHP-1.2.rtl": {
       "selectors": []
     },
     "CHP-1.4.current": {
@@ -1183,6 +1318,15 @@
     "DLG.invalid": {
       "selectors": []
     },
+    "DLG.loading": {
+      "selectors": []
+    },
+    "DLG.read-only": {
+      "selectors": []
+    },
+    "DLG.required": {
+      "selectors": []
+    },
     "DLG.rtl": {
       "switch_on": ".fh-dialog--float:dir(rtl)",
       "selectors": [
@@ -1190,15 +1334,19 @@
         ".fh-dialog--sheet:dir(rtl)"
       ]
     },
-    "DRP-1.1.checked": {
-      "switch_on": "aria-checked=true",
-      "selectors": []
-    },
-    "DRP-1.2.checked": {
-      "switch_on": "aria-checked=true",
-      "selectors": []
-    },
     "DRP-2.1.invalid": {
+      "selectors": []
+    },
+    "DRP-2.1.loading": {
+      "selectors": []
+    },
+    "DRP-2.1.read-only": {
+      "selectors": []
+    },
+    "DRP-2.1.required": {
+      "selectors": []
+    },
+    "DRP-2.1.rtl": {
       "selectors": []
     },
     "DRP-3.1.checked": {
@@ -1374,13 +1522,45 @@
     "FEA.loading": {
       "selectors": []
     },
+    "FLD-1.1.pressed": {
+      "selectors": [],
+      "reason": "A text input has no pressed state: it takes focus and text, it is not activated like a button (decided 2026-11-26, D1). A toggle inside it (dictation, password reveal) keeps its own pressed state."
+    },
+    "FLD-1.2.pressed": {
+      "selectors": [],
+      "reason": "A text input has no pressed state: it takes focus and text, it is not activated like a button (decided 2026-11-26, D1). A toggle inside it (dictation, password reveal) keeps its own pressed state."
+    },
+    "FLD-1.3.pressed": {
+      "selectors": [],
+      "reason": "A text input has no pressed state: it takes focus and text, it is not activated like a button (decided 2026-11-26, D1). A toggle inside it (dictation, password reveal) keeps its own pressed state."
+    },
     "FLD-1.4.invalid": {
       "switch_on": "aria-invalid=true",
       "selectors": []
     },
+    "FLD-1.4.pressed": {
+      "selectors": [],
+      "reason": "A text input has no pressed state: it takes focus and text, it is not activated like a button (decided 2026-11-26, D1). A toggle inside it (dictation, password reveal) keeps its own pressed state."
+    },
+    "FLD-1.5.pressed": {
+      "selectors": [],
+      "reason": "A text input has no pressed state: it takes focus and text, it is not activated like a button (decided 2026-11-26, D1). A toggle inside it (dictation, password reveal) keeps its own pressed state."
+    },
     "FLD-1.6.disabled": {
       "switch_on": "disabled",
       "selectors": []
+    },
+    "FLD-1.6.pressed": {
+      "selectors": [],
+      "reason": "A text input has no pressed state: it takes focus and text, it is not activated like a button (decided 2026-11-26, D1). A toggle inside it (dictation, password reveal) keeps its own pressed state."
+    },
+    "FLD-1.7.pressed": {
+      "selectors": [],
+      "reason": "A text input has no pressed state: it takes focus and text, it is not activated like a button (decided 2026-11-26, D1). A toggle inside it (dictation, password reveal) keeps its own pressed state."
+    },
+    "FLD-1.pressed": {
+      "selectors": [],
+      "reason": "A text input has no pressed state: it takes focus and text, it is not activated like a button (decided 2026-11-26, D1). A toggle inside it (dictation, password reveal) keeps its own pressed state."
     },
     "FLD-2.1.pressed": {
       "switch_on": "aria-pressed=true",
@@ -1394,21 +1574,53 @@
       "switch_on": "aria-pressed=true",
       "selectors": []
     },
+    "FLD-3.1.pressed": {
+      "selectors": [],
+      "reason": "A text input has no pressed state: it takes focus and text, it is not activated like a button (decided 2026-11-26, D1). A toggle inside it (dictation, password reveal) keeps its own pressed state."
+    },
+    "FLD-3.2.pressed": {
+      "selectors": [],
+      "reason": "A text input has no pressed state: it takes focus and text, it is not activated like a button (decided 2026-11-26, D1). A toggle inside it (dictation, password reveal) keeps its own pressed state."
+    },
+    "FLD-6.1.pressed": {
+      "selectors": [],
+      "reason": "A text input has no pressed state: it takes focus and text, it is not activated like a button (decided 2026-11-26, D1). A toggle inside it (dictation, password reveal) keeps its own pressed state."
+    },
     "FLD-6.2.invalid": {
       "switch_on": "aria-invalid=true",
       "selectors": []
+    },
+    "FLD-6.2.pressed": {
+      "selectors": [],
+      "reason": "A text input has no pressed state: it takes focus and text, it is not activated like a button (decided 2026-11-26, D1). A toggle inside it (dictation, password reveal) keeps its own pressed state."
     },
     "FLD-6.3.disabled": {
       "switch_on": "disabled",
       "selectors": []
     },
+    "FLD-6.3.pressed": {
+      "selectors": [],
+      "reason": "A text input has no pressed state: it takes focus and text, it is not activated like a button (decided 2026-11-26, D1). A toggle inside it (dictation, password reveal) keeps its own pressed state."
+    },
+    "FLD-6.4.pressed": {
+      "selectors": [],
+      "reason": "A text input has no pressed state: it takes focus and text, it is not activated like a button (decided 2026-11-26, D1). A toggle inside it (dictation, password reveal) keeps its own pressed state."
+    },
     "FLD-6.5.invalid": {
       "switch_on": "aria-invalid=true",
       "selectors": []
     },
+    "FLD-6.5.pressed": {
+      "selectors": [],
+      "reason": "A text input has no pressed state: it takes focus and text, it is not activated like a button (decided 2026-11-26, D1). A toggle inside it (dictation, password reveal) keeps its own pressed state."
+    },
     "FLD-6.6.disabled": {
       "switch_on": "disabled",
       "selectors": []
+    },
+    "FLD-6.6.pressed": {
+      "selectors": [],
+      "reason": "A text input has no pressed state: it takes focus and text, it is not activated like a button (decided 2026-11-26, D1). A toggle inside it (dictation, password reveal) keeps its own pressed state."
     },
     "FLD-6.8.invalid": {
       "switch_on": "aria-invalid=true",
@@ -1417,6 +1629,14 @@
     "FLD-6.9.disabled": {
       "switch_on": "disabled",
       "selectors": []
+    },
+    "FLD-6.10.pressed": {
+      "selectors": [],
+      "reason": "A text input has no pressed state: it takes focus and text, it is not activated like a button (decided 2026-11-26, D1). A toggle inside it (dictation, password reveal) keeps its own pressed state."
+    },
+    "FLD-6.11.pressed": {
+      "selectors": [],
+      "reason": "A text input has no pressed state: it takes focus and text, it is not activated like a button (decided 2026-11-26, D1). A toggle inside it (dictation, password reveal) keeps its own pressed state."
     },
     "FLD-6.13.disabled": {
       "switch_on": "disabled",
@@ -1451,11 +1671,23 @@
         ".fh-field:has(:user-invalid, [aria-invalid=\"true\"]) .fh-field__error"
       ]
     },
+    "FLD.loading": {
+      "selectors": []
+    },
     "FLD.pressed": {
       "switch_on": ".fh-field:has(:where(input, textarea, select, .fh-input-group):where(:active):where(:not(:disabled))) > :is(label, .fh-field__label)",
       "selectors": [
         ".fh-field:has(:where(input, textarea, select, .fh-input-group):where(:active):where(:not(:disabled))) > :is(label, .fh-field__label)"
       ]
+    },
+    "FLD.read-only": {
+      "selectors": []
+    },
+    "FLD.required": {
+      "selectors": []
+    },
+    "FLD.rtl": {
+      "selectors": []
     },
     "FOL-1.1.closed": {
       "switch_on": "aria-expanded=false",
@@ -1588,6 +1820,18 @@
     "KEY-1.3.invalid": {
       "selectors": []
     },
+    "KEY-1.3.loading": {
+      "selectors": []
+    },
+    "KEY-1.3.read-only": {
+      "selectors": []
+    },
+    "KEY-1.3.required": {
+      "selectors": []
+    },
+    "KEY-1.3.rtl": {
+      "selectors": []
+    },
     "KEY-1.4.disabled": {
       "selectors": []
     },
@@ -1595,6 +1839,18 @@
       "selectors": []
     },
     "KEY-1.4.invalid": {
+      "selectors": []
+    },
+    "KEY-1.4.loading": {
+      "selectors": []
+    },
+    "KEY-1.4.read-only": {
+      "selectors": []
+    },
+    "KEY-1.4.required": {
+      "selectors": []
+    },
+    "KEY-1.4.rtl": {
       "selectors": []
     },
     "KEY-2.1.empty": {
@@ -1624,6 +1880,15 @@
     "LST-1.5.invalid": {
       "selectors": []
     },
+    "LST-1.5.read-only": {
+      "selectors": []
+    },
+    "LST-1.5.required": {
+      "selectors": []
+    },
+    "LST-1.5.rtl": {
+      "selectors": []
+    },
     "LST-1.7.checked": {
       "switch_on": "checked",
       "selectors": []
@@ -1632,6 +1897,15 @@
       "selectors": []
     },
     "LST-1.7.invalid": {
+      "selectors": []
+    },
+    "LST-1.7.read-only": {
+      "selectors": []
+    },
+    "LST-1.7.required": {
+      "selectors": []
+    },
+    "LST-1.7.rtl": {
       "selectors": []
     },
     "LST.empty": {
@@ -1951,6 +2225,15 @@
         ".fh-crumb-menu[data-state=\"loading\"] .fh-crumb-menu__list::before"
       ]
     },
+    "MST.read-only": {
+      "selectors": []
+    },
+    "MST.required": {
+      "selectors": []
+    },
+    "MST.rtl": {
+      "selectors": []
+    },
     "NAV-1.1.current": {
       "switch_on": "aria-current=page",
       "selectors": []
@@ -1968,6 +2251,18 @@
       "selectors": []
     },
     "NAV-2.1.invalid": {
+      "selectors": []
+    },
+    "NAV-2.1.loading": {
+      "selectors": []
+    },
+    "NAV-2.1.read-only": {
+      "selectors": []
+    },
+    "NAV-2.1.required": {
+      "selectors": []
+    },
+    "NAV-2.1.rtl": {
       "selectors": []
     },
     "NAV-3.1.current": {
@@ -2123,6 +2418,15 @@
     "SEG-1.3.invalid": {
       "selectors": []
     },
+    "SEG-1.3.loading": {
+      "selectors": []
+    },
+    "SEG-1.3.read-only": {
+      "selectors": []
+    },
+    "SEG-1.3.required": {
+      "selectors": []
+    },
     "SEG-2.2.pressed": {
       "switch_on": "aria-pressed=true",
       "selectors": []
@@ -2138,11 +2442,29 @@
     "SEG-2.4.invalid": {
       "selectors": []
     },
+    "SEG-2.4.loading": {
+      "selectors": []
+    },
+    "SEG-2.4.read-only": {
+      "selectors": []
+    },
+    "SEG-2.4.required": {
+      "selectors": []
+    },
     "SEG-2.5.checked": {
       "switch_on": "checked",
       "selectors": []
     },
     "SEG-2.5.invalid": {
+      "selectors": []
+    },
+    "SEG-2.5.loading": {
+      "selectors": []
+    },
+    "SEG-2.5.read-only": {
+      "selectors": []
+    },
+    "SEG-2.5.required": {
       "selectors": []
     },
     "SEG.checked": {
@@ -2207,6 +2529,18 @@
     "STP-2.1.invalid": {
       "selectors": []
     },
+    "STP-2.1.loading": {
+      "selectors": []
+    },
+    "STP-2.1.read-only": {
+      "selectors": []
+    },
+    "STP-2.1.required": {
+      "selectors": []
+    },
+    "STP-2.1.rtl": {
+      "selectors": []
+    },
     "TAB.current": {
       "switch_on": ".fh-tabs > :is(button, a):is([aria-selected=\"true\"], [aria-current=\"page\"])",
       "selectors": [
@@ -2258,6 +2592,18 @@
     "TAG.invalid": {
       "selectors": []
     },
+    "TAG.loading": {
+      "selectors": []
+    },
+    "TAG.read-only": {
+      "selectors": []
+    },
+    "TAG.required": {
+      "selectors": []
+    },
+    "TAG.rtl": {
+      "selectors": []
+    },
     "TBL-3.1.closed": {
       "switch_on": "aria-expanded=false",
       "selectors": []
@@ -2274,6 +2620,15 @@
     },
     "TBL-3.2.pressed": {
       "switch_on": "aria-pressed=true",
+      "selectors": []
+    },
+    "TBL-3.2.read-only": {
+      "selectors": []
+    },
+    "TBL-3.2.required": {
+      "selectors": []
+    },
+    "TBL-3.2.rtl": {
       "selectors": []
     },
     "TBL-3.3.closed": {
@@ -2294,10 +2649,28 @@
     "TBL-4.1.invalid": {
       "selectors": []
     },
+    "TBL-4.1.read-only": {
+      "selectors": []
+    },
+    "TBL-4.1.required": {
+      "selectors": []
+    },
+    "TBL-4.1.rtl": {
+      "selectors": []
+    },
     "TBL-6.3.disabled": {
       "selectors": []
     },
     "TBL-6.3.invalid": {
+      "selectors": []
+    },
+    "TBL-6.3.read-only": {
+      "selectors": []
+    },
+    "TBL-6.3.required": {
+      "selectors": []
+    },
+    "TBL-6.3.rtl": {
       "selectors": []
     },
     "TBL-6.3.selected": {
@@ -2308,6 +2681,15 @@
       "selectors": []
     },
     "TBL-6.5.invalid": {
+      "selectors": []
+    },
+    "TBL-6.5.read-only": {
+      "selectors": []
+    },
+    "TBL-6.5.required": {
+      "selectors": []
+    },
+    "TBL-6.5.rtl": {
       "selectors": []
     },
     "TBL.checked": {
@@ -2379,6 +2761,18 @@
     "TGT.invalid": {
       "selectors": []
     },
+    "TGT.loading": {
+      "selectors": []
+    },
+    "TGT.read-only": {
+      "selectors": []
+    },
+    "TGT.required": {
+      "selectors": []
+    },
+    "TGT.rtl": {
+      "selectors": []
+    },
     "TGT.selected": {
       "selectors": []
     },
@@ -2418,6 +2812,9 @@
     "THS.invalid": {
       "selectors": []
     },
+    "THS.loading": {
+      "selectors": []
+    },
     "THS.pressed": {
       "switch_on": ".fh-theme-menu__item:is([aria-pressed=\"true\"], [aria-checked=\"true\"], :has(> input:checked))",
       "selectors": [
@@ -2425,6 +2822,15 @@
         ".fh-theme-menu__item:is([aria-pressed=\"true\"], [aria-checked=\"true\"], :has(> input:checked))::after",
         ".fh-theme-menu__item:is([aria-pressed=\"true\"], [aria-checked=\"true\"], :has(> input:checked)) > .fh-theme-menu__dot"
       ]
+    },
+    "THS.read-only": {
+      "selectors": []
+    },
+    "THS.required": {
+      "selectors": []
+    },
+    "THS.rtl": {
+      "selectors": []
     },
     "TIL.focus-visible": {
       "switch_on": ".fh-tile:is(a, button, label):is(:hover, :focus-visible)",
@@ -2521,6 +2927,18 @@
       ]
     },
     "UPD.invalid": {
+      "selectors": []
+    },
+    "UPD.loading": {
+      "selectors": []
+    },
+    "UPD.read-only": {
+      "selectors": []
+    },
+    "UPD.required": {
+      "selectors": []
+    },
+    "UPD.rtl": {
       "selectors": []
     },
     "XPL-1.1.pressed": {
@@ -2911,6 +3329,15 @@
           ]
         ],
         [
+          "read-only",
+          "required",
+          "missing",
+          "AUT",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "checked",
           null,
           "present",
@@ -2919,10 +3346,12 @@
         ],
         [
           "loading",
-          null,
+          "required",
           "present",
           "AUT",
-          []
+          [
+            "segments.value.input"
+          ]
         ],
         [
           "invalid",
@@ -2941,10 +3370,28 @@
           []
         ],
         [
+          "required",
+          "required",
+          "missing",
+          "AUT",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "long-text",
           "optional",
           "optional",
           null,
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "rtl",
+          "required",
+          "missing",
+          "AUT",
           [
             "segments.value.input"
           ]
@@ -3011,6 +3458,15 @@
           ]
         ],
         [
+          "read-only",
+          "required",
+          "missing",
+          "AUT",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "checked",
           null,
           "present",
@@ -3019,10 +3475,12 @@
         ],
         [
           "loading",
-          null,
+          "required",
           "present",
           "AUT",
-          []
+          [
+            "segments.value.input"
+          ]
         ],
         [
           "invalid",
@@ -3041,10 +3499,28 @@
           []
         ],
         [
+          "required",
+          "required",
+          "missing",
+          "AUT",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "long-text",
           "optional",
           "optional",
           null,
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "rtl",
+          "required",
+          "missing",
+          "AUT",
           [
             "segments.value.input"
           ]
@@ -3111,6 +3587,15 @@
           ]
         ],
         [
+          "read-only",
+          "required",
+          "missing",
+          "AUT",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "checked",
           null,
           "present",
@@ -3119,10 +3604,12 @@
         ],
         [
           "loading",
-          null,
+          "required",
           "present",
           "AUT",
-          []
+          [
+            "segments.value.input"
+          ]
         ],
         [
           "invalid",
@@ -3141,10 +3628,28 @@
           []
         ],
         [
+          "required",
+          "required",
+          "missing",
+          "AUT",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "long-text",
           "optional",
           "optional",
           null,
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "rtl",
+          "required",
+          "missing",
+          "AUT",
           [
             "segments.value.input"
           ]
@@ -3211,6 +3716,15 @@
           ]
         ],
         [
+          "read-only",
+          "required",
+          "missing",
+          "AUT",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "checked",
           null,
           "present",
@@ -3219,10 +3733,12 @@
         ],
         [
           "loading",
-          null,
+          "required",
           "present",
           "AUT",
-          []
+          [
+            "segments.value.input"
+          ]
         ],
         [
           "invalid",
@@ -3241,10 +3757,28 @@
           []
         ],
         [
+          "required",
+          "required",
+          "missing",
+          "AUT",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "long-text",
           "optional",
           "optional",
           null,
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "rtl",
+          "required",
+          "missing",
+          "AUT",
           [
             "segments.value.input"
           ]
@@ -3311,6 +3845,15 @@
           ]
         ],
         [
+          "read-only",
+          "required",
+          "missing",
+          "AUT",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "checked",
           null,
           "present",
@@ -3319,10 +3862,12 @@
         ],
         [
           "loading",
-          null,
+          "required",
           "present",
           "AUT",
-          []
+          [
+            "segments.value.input"
+          ]
         ],
         [
           "invalid",
@@ -3341,10 +3886,28 @@
           []
         ],
         [
+          "required",
+          "required",
+          "missing",
+          "AUT",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "long-text",
           "optional",
           "optional",
           null,
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "rtl",
+          "required",
+          "missing",
+          "AUT",
           [
             "segments.value.input"
           ]
@@ -3411,6 +3974,15 @@
           ]
         ],
         [
+          "read-only",
+          "required",
+          "missing",
+          "AUT",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "checked",
           null,
           "present",
@@ -3419,10 +3991,12 @@
         ],
         [
           "loading",
-          null,
+          "required",
           "present",
           "AUT",
-          []
+          [
+            "segments.value.input"
+          ]
         ],
         [
           "invalid",
@@ -3441,10 +4015,28 @@
           []
         ],
         [
+          "required",
+          "required",
+          "missing",
+          "AUT",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "long-text",
           "optional",
           "optional",
           null,
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "rtl",
+          "required",
+          "missing",
+          "AUT",
           [
             "segments.value.input"
           ]
@@ -3511,6 +4103,15 @@
           ]
         ],
         [
+          "read-only",
+          "required",
+          "missing",
+          "AUT",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "checked",
           null,
           "present",
@@ -3519,10 +4120,12 @@
         ],
         [
           "loading",
-          null,
+          "required",
           "present",
           "AUT",
-          []
+          [
+            "segments.value.input"
+          ]
         ],
         [
           "invalid",
@@ -3541,10 +4144,28 @@
           []
         ],
         [
+          "required",
+          "required",
+          "missing",
+          "AUT",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "long-text",
           "optional",
           "optional",
           null,
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "rtl",
+          "required",
+          "missing",
+          "AUT",
           [
             "segments.value.input"
           ]
@@ -3617,6 +4238,15 @@
           ]
         ],
         [
+          "read-only",
+          "required",
+          "missing",
+          "AUT",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "checked",
           null,
           "present",
@@ -3643,10 +4273,12 @@
         ],
         [
           "loading",
-          null,
+          "required",
           "present",
           "AUT-2.1",
-          []
+          [
+            "segments.value.input"
+          ]
         ],
         [
           "invalid",
@@ -3665,10 +4297,28 @@
           []
         ],
         [
+          "required",
+          "required",
+          "missing",
+          "AUT",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "long-text",
           "optional",
           "optional",
           null,
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "rtl",
+          "required",
+          "missing",
+          "AUT",
           [
             "segments.value.input"
           ]
@@ -5086,7 +5736,34 @@
           ]
         ],
         [
+          "read-only",
+          "required",
+          "missing",
+          "BKD-1.2",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "loading",
+          "required",
+          "missing",
+          "BKD-1.2",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "invalid",
+          "required",
+          "missing",
+          "BKD-1.2",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "required",
           "required",
           "missing",
           "BKD-1.2",
@@ -5099,6 +5776,15 @@
           "optional",
           "optional",
           null,
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "rtl",
+          "required",
+          "missing",
+          "BKD-1.2",
           [
             "segments.value.input"
           ]
@@ -5265,7 +5951,34 @@
           ]
         ],
         [
+          "read-only",
+          "required",
+          "missing",
+          "BKD-4.1",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "loading",
+          "required",
+          "missing",
+          "BKD-4.1",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "invalid",
+          "required",
+          "missing",
+          "BKD-4.1",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "required",
           "required",
           "missing",
           "BKD-4.1",
@@ -5278,6 +5991,15 @@
           "optional",
           "optional",
           null,
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "rtl",
+          "required",
+          "missing",
+          "BKD-4.1",
           [
             "segments.value.input"
           ]
@@ -8624,7 +9346,34 @@
           ]
         ],
         [
+          "read-only",
+          "required",
+          "missing",
+          "CAL",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "loading",
+          "required",
+          "missing",
+          "CAL",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "invalid",
+          "required",
+          "missing",
+          "CAL",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "required",
           "required",
           "missing",
           "CAL",
@@ -8637,6 +9386,15 @@
           "optional",
           "optional",
           null,
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "rtl",
+          "required",
+          "missing",
+          "CAL",
           [
             "segments.value.input"
           ]
@@ -8695,7 +9453,34 @@
           ]
         ],
         [
+          "read-only",
+          "required",
+          "missing",
+          "CAL",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "loading",
+          "required",
+          "missing",
+          "CAL",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "invalid",
+          "required",
+          "missing",
+          "CAL",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "required",
           "required",
           "missing",
           "CAL",
@@ -8708,6 +9493,15 @@
           "optional",
           "optional",
           null,
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "rtl",
+          "required",
+          "missing",
+          "CAL",
           [
             "segments.value.input"
           ]
@@ -8766,7 +9560,34 @@
           ]
         ],
         [
+          "read-only",
+          "required",
+          "missing",
+          "CAL",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "loading",
+          "required",
+          "missing",
+          "CAL",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "invalid",
+          "required",
+          "missing",
+          "CAL",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "required",
           "required",
           "missing",
           "CAL",
@@ -8779,6 +9600,15 @@
           "optional",
           "optional",
           null,
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "rtl",
+          "required",
+          "missing",
+          "CAL",
           [
             "segments.value.input"
           ]
@@ -8837,7 +9667,34 @@
           ]
         ],
         [
+          "read-only",
+          "required",
+          "missing",
+          "CAL",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "loading",
+          "required",
+          "missing",
+          "CAL",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "invalid",
+          "required",
+          "missing",
+          "CAL",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "required",
           "required",
           "missing",
           "CAL",
@@ -8850,6 +9707,15 @@
           "optional",
           "optional",
           null,
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "rtl",
+          "required",
+          "missing",
+          "CAL",
           [
             "segments.value.input"
           ]
@@ -8908,7 +9774,34 @@
           ]
         ],
         [
+          "read-only",
+          "required",
+          "missing",
+          "CAL",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "loading",
+          "required",
+          "missing",
+          "CAL",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "invalid",
+          "required",
+          "missing",
+          "CAL",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "required",
           "required",
           "missing",
           "CAL",
@@ -8921,6 +9814,15 @@
           "optional",
           "optional",
           null,
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "rtl",
+          "required",
+          "missing",
+          "CAL",
           [
             "segments.value.input"
           ]
@@ -8979,7 +9881,34 @@
           ]
         ],
         [
+          "read-only",
+          "required",
+          "missing",
+          "CAL",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "loading",
+          "required",
+          "missing",
+          "CAL",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "invalid",
+          "required",
+          "missing",
+          "CAL",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "required",
           "required",
           "missing",
           "CAL",
@@ -8992,6 +9921,15 @@
           "optional",
           "optional",
           null,
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "rtl",
+          "required",
+          "missing",
+          "CAL",
           [
             "segments.value.input"
           ]
@@ -9055,7 +9993,34 @@
           ]
         ],
         [
+          "read-only",
+          "required",
+          "missing",
+          "CAL",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "loading",
+          "required",
+          "missing",
+          "CAL",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "invalid",
+          "required",
+          "missing",
+          "CAL",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "required",
           "required",
           "missing",
           "CAL",
@@ -9068,6 +10033,15 @@
           "optional",
           "optional",
           null,
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "rtl",
+          "required",
+          "missing",
+          "CAL",
           [
             "segments.value.input"
           ]
@@ -9126,7 +10100,34 @@
           ]
         ],
         [
+          "read-only",
+          "required",
+          "missing",
+          "CAL",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "loading",
+          "required",
+          "missing",
+          "CAL",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "invalid",
+          "required",
+          "missing",
+          "CAL",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "required",
           "required",
           "missing",
           "CAL",
@@ -9139,6 +10140,15 @@
           "optional",
           "optional",
           null,
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "rtl",
+          "required",
+          "missing",
+          "CAL",
           [
             "segments.value.input"
           ]
@@ -9205,7 +10215,34 @@
           ]
         ],
         [
+          "read-only",
+          "required",
+          "missing",
+          "CAL",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "loading",
+          "required",
+          "missing",
+          "CAL",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "invalid",
+          "required",
+          "missing",
+          "CAL",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "required",
           "required",
           "missing",
           "CAL",
@@ -9218,6 +10255,15 @@
           "optional",
           "optional",
           null,
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "rtl",
+          "required",
+          "missing",
+          "CAL",
           [
             "segments.value.input"
           ]
@@ -9733,6 +10779,15 @@
           ]
         ],
         [
+          "read-only",
+          "required",
+          "missing",
+          "CHP-1.2",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "checked",
           null,
           "present",
@@ -9747,7 +10802,25 @@
           []
         ],
         [
+          "loading",
+          "required",
+          "missing",
+          "CHP-1.2",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "invalid",
+          "required",
+          "missing",
+          "CHP-1.2",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "required",
           "required",
           "missing",
           "CHP-1.2",
@@ -9760,6 +10833,15 @@
           "optional",
           "optional",
           null,
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "rtl",
+          "required",
+          "missing",
+          "CHP-1.2",
           [
             "segments.value.input"
           ]
@@ -11793,6 +12875,15 @@
           ]
         ],
         [
+          "read-only",
+          "required",
+          "missing",
+          "DLG",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "expanded",
           null,
           "present",
@@ -11800,7 +12891,25 @@
           []
         ],
         [
+          "loading",
+          "required",
+          "missing",
+          "DLG",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "invalid",
+          "required",
+          "missing",
+          "DLG",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "required",
           "required",
           "missing",
           "DLG",
@@ -11819,10 +12928,12 @@
         ],
         [
           "rtl",
-          null,
+          "required",
           "present",
           "DLG",
-          []
+          [
+            "segments.value.input"
+          ]
         ]
       ]
     },
@@ -11976,7 +13087,7 @@
           "checked",
           null,
           "present",
-          "DRP-1.1",
+          "DRP",
           []
         ],
         [
@@ -12030,7 +13141,7 @@
           "checked",
           null,
           "present",
-          "DRP-1.2",
+          "DRP",
           []
         ],
         [
@@ -12147,6 +13258,15 @@
           ]
         ],
         [
+          "read-only",
+          "required",
+          "missing",
+          "DRP-2.1",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "selected",
           null,
           "present",
@@ -12179,7 +13299,25 @@
           ]
         ],
         [
+          "loading",
+          "required",
+          "missing",
+          "DRP-2.1",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "invalid",
+          "required",
+          "missing",
+          "DRP-2.1",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "required",
           "required",
           "missing",
           "DRP-2.1",
@@ -12192,6 +13330,15 @@
           "optional",
           "optional",
           null,
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "rtl",
+          "required",
+          "missing",
+          "DRP-2.1",
           [
             "segments.value.input"
           ]
@@ -14235,6 +15382,24 @@
           ]
         ],
         [
+          "read-only",
+          "required",
+          "missing",
+          "FLD",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "loading",
+          "required",
+          "missing",
+          "FLD",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "invalid",
           "required",
           "present",
@@ -14254,10 +15419,28 @@
           ]
         ],
         [
+          "required",
+          "required",
+          "missing",
+          "FLD",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "long-text",
           "optional",
           "optional",
           null,
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "rtl",
+          "required",
+          "missing",
+          "FLD",
           [
             "segments.value.input"
           ]
@@ -14324,8 +15507,8 @@
         [
           "pressed",
           "required",
-          "present",
-          "FLD",
+          "not_applicable",
+          "FLD-1",
           [
             "segments.surface.interactive"
           ]
@@ -14338,6 +15521,24 @@
           [
             "composites.kind.form",
             "segments.surface.interactive",
+            "segments.value.input"
+          ]
+        ],
+        [
+          "read-only",
+          "required",
+          "missing",
+          "FLD",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "loading",
+          "required",
+          "missing",
+          "FLD",
+          [
             "segments.value.input"
           ]
         ],
@@ -14361,10 +15562,28 @@
           ]
         ],
         [
+          "required",
+          "required",
+          "missing",
+          "FLD",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "long-text",
           "optional",
           "optional",
           null,
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "rtl",
+          "required",
+          "missing",
+          "FLD",
           [
             "segments.value.input"
           ]
@@ -14431,8 +15650,8 @@
         [
           "pressed",
           "required",
-          "present",
-          "FLD",
+          "not_applicable",
+          "FLD-1.1",
           [
             "segments.surface.interactive"
           ]
@@ -14445,6 +15664,24 @@
           [
             "composites.kind.form",
             "segments.surface.interactive",
+            "segments.value.input"
+          ]
+        ],
+        [
+          "read-only",
+          "required",
+          "missing",
+          "FLD",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "loading",
+          "required",
+          "missing",
+          "FLD",
+          [
             "segments.value.input"
           ]
         ],
@@ -14468,10 +15705,28 @@
           ]
         ],
         [
+          "required",
+          "required",
+          "missing",
+          "FLD",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "long-text",
           "optional",
           "optional",
           null,
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "rtl",
+          "required",
+          "missing",
+          "FLD",
           [
             "segments.value.input"
           ]
@@ -14538,8 +15793,8 @@
         [
           "pressed",
           "required",
-          "present",
-          "FLD",
+          "not_applicable",
+          "FLD-1.2",
           [
             "segments.surface.interactive"
           ]
@@ -14552,6 +15807,24 @@
           [
             "composites.kind.form",
             "segments.surface.interactive",
+            "segments.value.input"
+          ]
+        ],
+        [
+          "read-only",
+          "required",
+          "missing",
+          "FLD",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "loading",
+          "required",
+          "missing",
+          "FLD",
+          [
             "segments.value.input"
           ]
         ],
@@ -14575,10 +15848,28 @@
           ]
         ],
         [
+          "required",
+          "required",
+          "missing",
+          "FLD",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "long-text",
           "optional",
           "optional",
           null,
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "rtl",
+          "required",
+          "missing",
+          "FLD",
           [
             "segments.value.input"
           ]
@@ -14645,8 +15936,8 @@
         [
           "pressed",
           "required",
-          "present",
-          "FLD",
+          "not_applicable",
+          "FLD-1.3",
           [
             "segments.surface.interactive"
           ]
@@ -14659,6 +15950,24 @@
           [
             "composites.kind.form",
             "segments.surface.interactive",
+            "segments.value.input"
+          ]
+        ],
+        [
+          "read-only",
+          "required",
+          "missing",
+          "FLD",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "loading",
+          "required",
+          "missing",
+          "FLD",
+          [
             "segments.value.input"
           ]
         ],
@@ -14682,10 +15991,28 @@
           ]
         ],
         [
+          "required",
+          "required",
+          "missing",
+          "FLD",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "long-text",
           "optional",
           "optional",
           null,
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "rtl",
+          "required",
+          "missing",
+          "FLD",
           [
             "segments.value.input"
           ]
@@ -14752,8 +16079,8 @@
         [
           "pressed",
           "required",
-          "present",
-          "FLD",
+          "not_applicable",
+          "FLD-1.4",
           [
             "segments.surface.interactive"
           ]
@@ -14766,6 +16093,24 @@
           [
             "composites.kind.form",
             "segments.surface.interactive",
+            "segments.value.input"
+          ]
+        ],
+        [
+          "read-only",
+          "required",
+          "missing",
+          "FLD",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "loading",
+          "required",
+          "missing",
+          "FLD",
+          [
             "segments.value.input"
           ]
         ],
@@ -14789,10 +16134,28 @@
           ]
         ],
         [
+          "required",
+          "required",
+          "missing",
+          "FLD",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "long-text",
           "optional",
           "optional",
           null,
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "rtl",
+          "required",
+          "missing",
+          "FLD",
           [
             "segments.value.input"
           ]
@@ -14859,8 +16222,8 @@
         [
           "pressed",
           "required",
-          "present",
-          "FLD",
+          "not_applicable",
+          "FLD-1.5",
           [
             "segments.surface.interactive"
           ]
@@ -14873,6 +16236,24 @@
           [
             "composites.kind.form",
             "segments.surface.interactive",
+            "segments.value.input"
+          ]
+        ],
+        [
+          "read-only",
+          "required",
+          "missing",
+          "FLD",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "loading",
+          "required",
+          "missing",
+          "FLD",
+          [
             "segments.value.input"
           ]
         ],
@@ -14896,10 +16277,28 @@
           ]
         ],
         [
+          "required",
+          "required",
+          "missing",
+          "FLD",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "long-text",
           "optional",
           "optional",
           null,
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "rtl",
+          "required",
+          "missing",
+          "FLD",
           [
             "segments.value.input"
           ]
@@ -14966,8 +16365,8 @@
         [
           "pressed",
           "required",
-          "present",
-          "FLD",
+          "not_applicable",
+          "FLD-1.6",
           [
             "segments.surface.interactive"
           ]
@@ -14980,6 +16379,24 @@
           [
             "composites.kind.form",
             "segments.surface.interactive",
+            "segments.value.input"
+          ]
+        ],
+        [
+          "read-only",
+          "required",
+          "missing",
+          "FLD",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "loading",
+          "required",
+          "missing",
+          "FLD",
+          [
             "segments.value.input"
           ]
         ],
@@ -15003,10 +16420,28 @@
           ]
         ],
         [
+          "required",
+          "required",
+          "missing",
+          "FLD",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "long-text",
           "optional",
           "optional",
           null,
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "rtl",
+          "required",
+          "missing",
+          "FLD",
           [
             "segments.value.input"
           ]
@@ -15073,8 +16508,8 @@
         [
           "pressed",
           "required",
-          "present",
-          "FLD",
+          "not_applicable",
+          "FLD-1.7",
           [
             "segments.surface.interactive"
           ]
@@ -15087,6 +16522,24 @@
           [
             "composites.kind.form",
             "segments.surface.interactive",
+            "segments.value.input"
+          ]
+        ],
+        [
+          "read-only",
+          "required",
+          "missing",
+          "FLD",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "loading",
+          "required",
+          "missing",
+          "FLD",
+          [
             "segments.value.input"
           ]
         ],
@@ -15110,10 +16563,28 @@
           ]
         ],
         [
+          "required",
+          "required",
+          "missing",
+          "FLD",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "long-text",
           "optional",
           "optional",
           null,
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "rtl",
+          "required",
+          "missing",
+          "FLD",
           [
             "segments.value.input"
           ]
@@ -15198,6 +16669,24 @@
           ]
         ],
         [
+          "read-only",
+          "required",
+          "missing",
+          "FLD",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "loading",
+          "required",
+          "missing",
+          "FLD",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "invalid",
           "required",
           "present",
@@ -15217,10 +16706,28 @@
           ]
         ],
         [
+          "required",
+          "required",
+          "missing",
+          "FLD",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "long-text",
           "optional",
           "optional",
           null,
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "rtl",
+          "required",
+          "missing",
+          "FLD",
           [
             "segments.value.input"
           ]
@@ -15312,6 +16819,24 @@
           ]
         ],
         [
+          "read-only",
+          "required",
+          "missing",
+          "FLD",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "loading",
+          "required",
+          "missing",
+          "FLD",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "invalid",
           "required",
           "present",
@@ -15331,10 +16856,28 @@
           ]
         ],
         [
+          "required",
+          "required",
+          "missing",
+          "FLD",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "long-text",
           "optional",
           "optional",
           null,
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "rtl",
+          "required",
+          "missing",
+          "FLD",
           [
             "segments.value.input"
           ]
@@ -15426,6 +16969,24 @@
           ]
         ],
         [
+          "read-only",
+          "required",
+          "missing",
+          "FLD",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "loading",
+          "required",
+          "missing",
+          "FLD",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "invalid",
           "required",
           "present",
@@ -15445,10 +17006,28 @@
           ]
         ],
         [
+          "required",
+          "required",
+          "missing",
+          "FLD",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "long-text",
           "optional",
           "optional",
           null,
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "rtl",
+          "required",
+          "missing",
+          "FLD",
           [
             "segments.value.input"
           ]
@@ -15540,6 +17119,24 @@
           ]
         ],
         [
+          "read-only",
+          "required",
+          "missing",
+          "FLD",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "loading",
+          "required",
+          "missing",
+          "FLD",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "invalid",
           "required",
           "present",
@@ -15559,10 +17156,28 @@
           ]
         ],
         [
+          "required",
+          "required",
+          "missing",
+          "FLD",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "long-text",
           "optional",
           "optional",
           null,
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "rtl",
+          "required",
+          "missing",
+          "FLD",
           [
             "segments.value.input"
           ]
@@ -15647,6 +17262,24 @@
           ]
         ],
         [
+          "read-only",
+          "required",
+          "missing",
+          "FLD",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "loading",
+          "required",
+          "missing",
+          "FLD",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "invalid",
           "required",
           "present",
@@ -15666,10 +17299,28 @@
           ]
         ],
         [
+          "required",
+          "required",
+          "missing",
+          "FLD",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "long-text",
           "optional",
           "optional",
           null,
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "rtl",
+          "required",
+          "missing",
+          "FLD",
           [
             "segments.value.input"
           ]
@@ -15736,8 +17387,8 @@
         [
           "pressed",
           "required",
-          "present",
-          "FLD",
+          "not_applicable",
+          "FLD-3.1",
           [
             "segments.surface.interactive"
           ]
@@ -15750,6 +17401,24 @@
           [
             "composites.kind.form",
             "segments.surface.interactive",
+            "segments.value.input"
+          ]
+        ],
+        [
+          "read-only",
+          "required",
+          "missing",
+          "FLD",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "loading",
+          "required",
+          "missing",
+          "FLD",
+          [
             "segments.value.input"
           ]
         ],
@@ -15773,10 +17442,28 @@
           ]
         ],
         [
+          "required",
+          "required",
+          "missing",
+          "FLD",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "long-text",
           "optional",
           "optional",
           null,
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "rtl",
+          "required",
+          "missing",
+          "FLD",
           [
             "segments.value.input"
           ]
@@ -15843,8 +17530,8 @@
         [
           "pressed",
           "required",
-          "present",
-          "FLD",
+          "not_applicable",
+          "FLD-3.2",
           [
             "segments.surface.interactive"
           ]
@@ -15857,6 +17544,24 @@
           [
             "composites.kind.form",
             "segments.surface.interactive",
+            "segments.value.input"
+          ]
+        ],
+        [
+          "read-only",
+          "required",
+          "missing",
+          "FLD",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "loading",
+          "required",
+          "missing",
+          "FLD",
+          [
             "segments.value.input"
           ]
         ],
@@ -15880,10 +17585,28 @@
           ]
         ],
         [
+          "required",
+          "required",
+          "missing",
+          "FLD",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "long-text",
           "optional",
           "optional",
           null,
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "rtl",
+          "required",
+          "missing",
+          "FLD",
           [
             "segments.value.input"
           ]
@@ -15968,6 +17691,24 @@
           ]
         ],
         [
+          "read-only",
+          "required",
+          "missing",
+          "FLD",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "loading",
+          "required",
+          "missing",
+          "FLD",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "invalid",
           "required",
           "present",
@@ -15987,10 +17728,28 @@
           ]
         ],
         [
+          "required",
+          "required",
+          "missing",
+          "FLD",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "long-text",
           "optional",
           "optional",
           null,
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "rtl",
+          "required",
+          "missing",
+          "FLD",
           [
             "segments.value.input"
           ]
@@ -16075,6 +17834,24 @@
           ]
         ],
         [
+          "read-only",
+          "required",
+          "missing",
+          "FLD",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "loading",
+          "required",
+          "missing",
+          "FLD",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "invalid",
           "required",
           "present",
@@ -16094,10 +17871,28 @@
           ]
         ],
         [
+          "required",
+          "required",
+          "missing",
+          "FLD",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "long-text",
           "optional",
           "optional",
           null,
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "rtl",
+          "required",
+          "missing",
+          "FLD",
           [
             "segments.value.input"
           ]
@@ -16189,6 +17984,24 @@
           ]
         ],
         [
+          "read-only",
+          "required",
+          "missing",
+          "FLD",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "loading",
+          "required",
+          "missing",
+          "FLD",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "invalid",
           "required",
           "present",
@@ -16208,10 +18021,28 @@
           ]
         ],
         [
+          "required",
+          "required",
+          "missing",
+          "FLD",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "long-text",
           "optional",
           "optional",
           null,
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "rtl",
+          "required",
+          "missing",
+          "FLD",
           [
             "segments.value.input"
           ]
@@ -16296,6 +18127,24 @@
           ]
         ],
         [
+          "read-only",
+          "required",
+          "missing",
+          "FLD",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "loading",
+          "required",
+          "missing",
+          "FLD",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "invalid",
           "required",
           "present",
@@ -16315,10 +18164,28 @@
           ]
         ],
         [
+          "required",
+          "required",
+          "missing",
+          "FLD",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "long-text",
           "optional",
           "optional",
           null,
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "rtl",
+          "required",
+          "missing",
+          "FLD",
           [
             "segments.value.input"
           ]
@@ -16385,8 +18252,8 @@
         [
           "pressed",
           "required",
-          "present",
-          "FLD",
+          "not_applicable",
+          "FLD-6.1",
           [
             "segments.surface.interactive"
           ]
@@ -16399,6 +18266,24 @@
           [
             "composites.kind.form",
             "segments.surface.interactive",
+            "segments.value.input"
+          ]
+        ],
+        [
+          "read-only",
+          "required",
+          "missing",
+          "FLD",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "loading",
+          "required",
+          "missing",
+          "FLD",
+          [
             "segments.value.input"
           ]
         ],
@@ -16422,10 +18307,28 @@
           ]
         ],
         [
+          "required",
+          "required",
+          "missing",
+          "FLD",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "long-text",
           "optional",
           "optional",
           null,
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "rtl",
+          "required",
+          "missing",
+          "FLD",
           [
             "segments.value.input"
           ]
@@ -16492,8 +18395,8 @@
         [
           "pressed",
           "required",
-          "present",
-          "FLD",
+          "not_applicable",
+          "FLD-6.2",
           [
             "segments.surface.interactive"
           ]
@@ -16506,6 +18409,24 @@
           [
             "composites.kind.form",
             "segments.surface.interactive",
+            "segments.value.input"
+          ]
+        ],
+        [
+          "read-only",
+          "required",
+          "missing",
+          "FLD",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "loading",
+          "required",
+          "missing",
+          "FLD",
+          [
             "segments.value.input"
           ]
         ],
@@ -16529,10 +18450,28 @@
           ]
         ],
         [
+          "required",
+          "required",
+          "missing",
+          "FLD",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "long-text",
           "optional",
           "optional",
           null,
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "rtl",
+          "required",
+          "missing",
+          "FLD",
           [
             "segments.value.input"
           ]
@@ -16599,8 +18538,8 @@
         [
           "pressed",
           "required",
-          "present",
-          "FLD",
+          "not_applicable",
+          "FLD-6.3",
           [
             "segments.surface.interactive"
           ]
@@ -16613,6 +18552,24 @@
           [
             "composites.kind.form",
             "segments.surface.interactive",
+            "segments.value.input"
+          ]
+        ],
+        [
+          "read-only",
+          "required",
+          "missing",
+          "FLD",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "loading",
+          "required",
+          "missing",
+          "FLD",
+          [
             "segments.value.input"
           ]
         ],
@@ -16636,10 +18593,28 @@
           ]
         ],
         [
+          "required",
+          "required",
+          "missing",
+          "FLD",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "long-text",
           "optional",
           "optional",
           null,
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "rtl",
+          "required",
+          "missing",
+          "FLD",
           [
             "segments.value.input"
           ]
@@ -16706,8 +18681,8 @@
         [
           "pressed",
           "required",
-          "present",
-          "FLD",
+          "not_applicable",
+          "FLD-6.4",
           [
             "segments.surface.interactive"
           ]
@@ -16720,6 +18695,24 @@
           [
             "composites.kind.form",
             "segments.surface.interactive",
+            "segments.value.input"
+          ]
+        ],
+        [
+          "read-only",
+          "required",
+          "missing",
+          "FLD",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "loading",
+          "required",
+          "missing",
+          "FLD",
+          [
             "segments.value.input"
           ]
         ],
@@ -16743,10 +18736,28 @@
           ]
         ],
         [
+          "required",
+          "required",
+          "missing",
+          "FLD",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "long-text",
           "optional",
           "optional",
           null,
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "rtl",
+          "required",
+          "missing",
+          "FLD",
           [
             "segments.value.input"
           ]
@@ -16813,8 +18824,8 @@
         [
           "pressed",
           "required",
-          "present",
-          "FLD",
+          "not_applicable",
+          "FLD-6.5",
           [
             "segments.surface.interactive"
           ]
@@ -16827,6 +18838,24 @@
           [
             "composites.kind.form",
             "segments.surface.interactive",
+            "segments.value.input"
+          ]
+        ],
+        [
+          "read-only",
+          "required",
+          "missing",
+          "FLD",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "loading",
+          "required",
+          "missing",
+          "FLD",
+          [
             "segments.value.input"
           ]
         ],
@@ -16850,10 +18879,28 @@
           ]
         ],
         [
+          "required",
+          "required",
+          "missing",
+          "FLD",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "long-text",
           "optional",
           "optional",
           null,
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "rtl",
+          "required",
+          "missing",
+          "FLD",
           [
             "segments.value.input"
           ]
@@ -16920,8 +18967,8 @@
         [
           "pressed",
           "required",
-          "present",
-          "FLD",
+          "not_applicable",
+          "FLD-6.6",
           [
             "segments.surface.interactive"
           ]
@@ -16934,6 +18981,24 @@
           [
             "composites.kind.form",
             "segments.surface.interactive",
+            "segments.value.input"
+          ]
+        ],
+        [
+          "read-only",
+          "required",
+          "missing",
+          "FLD",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "loading",
+          "required",
+          "missing",
+          "FLD",
+          [
             "segments.value.input"
           ]
         ],
@@ -16957,10 +19022,28 @@
           ]
         ],
         [
+          "required",
+          "required",
+          "missing",
+          "FLD",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "long-text",
           "optional",
           "optional",
           null,
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "rtl",
+          "required",
+          "missing",
+          "FLD",
           [
             "segments.value.input"
           ]
@@ -17045,6 +19128,24 @@
           ]
         ],
         [
+          "read-only",
+          "required",
+          "missing",
+          "FLD",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "loading",
+          "required",
+          "missing",
+          "FLD",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "invalid",
           "required",
           "present",
@@ -17064,10 +19165,28 @@
           ]
         ],
         [
+          "required",
+          "required",
+          "missing",
+          "FLD",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "long-text",
           "optional",
           "optional",
           null,
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "rtl",
+          "required",
+          "missing",
+          "FLD",
           [
             "segments.value.input"
           ]
@@ -17152,6 +19271,24 @@
           ]
         ],
         [
+          "read-only",
+          "required",
+          "missing",
+          "FLD",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "loading",
+          "required",
+          "missing",
+          "FLD",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "invalid",
           "required",
           "present",
@@ -17171,10 +19308,28 @@
           ]
         ],
         [
+          "required",
+          "required",
+          "missing",
+          "FLD",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "long-text",
           "optional",
           "optional",
           null,
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "rtl",
+          "required",
+          "missing",
+          "FLD",
           [
             "segments.value.input"
           ]
@@ -17259,6 +19414,24 @@
           ]
         ],
         [
+          "read-only",
+          "required",
+          "missing",
+          "FLD",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "loading",
+          "required",
+          "missing",
+          "FLD",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "invalid",
           "required",
           "present",
@@ -17278,10 +19451,28 @@
           ]
         ],
         [
+          "required",
+          "required",
+          "missing",
+          "FLD",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "long-text",
           "optional",
           "optional",
           null,
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "rtl",
+          "required",
+          "missing",
+          "FLD",
           [
             "segments.value.input"
           ]
@@ -17348,8 +19539,8 @@
         [
           "pressed",
           "required",
-          "present",
-          "FLD",
+          "not_applicable",
+          "FLD-6.10",
           [
             "segments.surface.interactive"
           ]
@@ -17362,6 +19553,24 @@
           [
             "composites.kind.form",
             "segments.surface.interactive",
+            "segments.value.input"
+          ]
+        ],
+        [
+          "read-only",
+          "required",
+          "missing",
+          "FLD",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "loading",
+          "required",
+          "missing",
+          "FLD",
+          [
             "segments.value.input"
           ]
         ],
@@ -17385,10 +19594,28 @@
           ]
         ],
         [
+          "required",
+          "required",
+          "missing",
+          "FLD",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "long-text",
           "optional",
           "optional",
           null,
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "rtl",
+          "required",
+          "missing",
+          "FLD",
           [
             "segments.value.input"
           ]
@@ -17455,8 +19682,8 @@
         [
           "pressed",
           "required",
-          "present",
-          "FLD",
+          "not_applicable",
+          "FLD-6.11",
           [
             "segments.surface.interactive"
           ]
@@ -17469,6 +19696,24 @@
           [
             "composites.kind.form",
             "segments.surface.interactive",
+            "segments.value.input"
+          ]
+        ],
+        [
+          "read-only",
+          "required",
+          "missing",
+          "FLD",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "loading",
+          "required",
+          "missing",
+          "FLD",
+          [
             "segments.value.input"
           ]
         ],
@@ -17492,10 +19737,28 @@
           ]
         ],
         [
+          "required",
+          "required",
+          "missing",
+          "FLD",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "long-text",
           "optional",
           "optional",
           null,
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "rtl",
+          "required",
+          "missing",
+          "FLD",
           [
             "segments.value.input"
           ]
@@ -17580,6 +19843,24 @@
           ]
         ],
         [
+          "read-only",
+          "required",
+          "missing",
+          "FLD",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "loading",
+          "required",
+          "missing",
+          "FLD",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "invalid",
           "required",
           "present",
@@ -17599,10 +19880,28 @@
           ]
         ],
         [
+          "required",
+          "required",
+          "missing",
+          "FLD",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "long-text",
           "optional",
           "optional",
           null,
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "rtl",
+          "required",
+          "missing",
+          "FLD",
           [
             "segments.value.input"
           ]
@@ -17687,6 +19986,24 @@
           ]
         ],
         [
+          "read-only",
+          "required",
+          "missing",
+          "FLD",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "loading",
+          "required",
+          "missing",
+          "FLD",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "invalid",
           "required",
           "present",
@@ -17706,10 +20023,28 @@
           ]
         ],
         [
+          "required",
+          "required",
+          "missing",
+          "FLD",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "long-text",
           "optional",
           "optional",
           null,
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "rtl",
+          "required",
+          "missing",
+          "FLD",
           [
             "segments.value.input"
           ]
@@ -17794,6 +20129,24 @@
           ]
         ],
         [
+          "read-only",
+          "required",
+          "missing",
+          "FLD",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "loading",
+          "required",
+          "missing",
+          "FLD",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "invalid",
           "required",
           "present",
@@ -17813,10 +20166,28 @@
           ]
         ],
         [
+          "required",
+          "required",
+          "missing",
+          "FLD",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "long-text",
           "optional",
           "optional",
           null,
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "rtl",
+          "required",
+          "missing",
+          "FLD",
           [
             "segments.value.input"
           ]
@@ -17901,6 +20272,24 @@
           ]
         ],
         [
+          "read-only",
+          "required",
+          "missing",
+          "FLD",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "loading",
+          "required",
+          "missing",
+          "FLD",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "invalid",
           "required",
           "present",
@@ -17920,10 +20309,28 @@
           ]
         ],
         [
+          "required",
+          "required",
+          "missing",
+          "FLD",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "long-text",
           "optional",
           "optional",
           null,
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "rtl",
+          "required",
+          "missing",
+          "FLD",
           [
             "segments.value.input"
           ]
@@ -18008,6 +20415,24 @@
           ]
         ],
         [
+          "read-only",
+          "required",
+          "missing",
+          "FLD",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "loading",
+          "required",
+          "missing",
+          "FLD",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "invalid",
           "required",
           "present",
@@ -18027,10 +20452,28 @@
           ]
         ],
         [
+          "required",
+          "required",
+          "missing",
+          "FLD",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "long-text",
           "optional",
           "optional",
           null,
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "rtl",
+          "required",
+          "missing",
+          "FLD",
           [
             "segments.value.input"
           ]
@@ -18115,6 +20558,24 @@
           ]
         ],
         [
+          "read-only",
+          "required",
+          "missing",
+          "FLD",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "loading",
+          "required",
+          "missing",
+          "FLD",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "invalid",
           "required",
           "present",
@@ -18134,10 +20595,28 @@
           ]
         ],
         [
+          "required",
+          "required",
+          "missing",
+          "FLD",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "long-text",
           "optional",
           "optional",
           null,
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "rtl",
+          "required",
+          "missing",
+          "FLD",
           [
             "segments.value.input"
           ]
@@ -18222,6 +20701,24 @@
           ]
         ],
         [
+          "read-only",
+          "required",
+          "missing",
+          "FLD",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "loading",
+          "required",
+          "missing",
+          "FLD",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "invalid",
           "required",
           "present",
@@ -18241,10 +20738,28 @@
           ]
         ],
         [
+          "required",
+          "required",
+          "missing",
+          "FLD",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "long-text",
           "optional",
           "optional",
           null,
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "rtl",
+          "required",
+          "missing",
+          "FLD",
           [
             "segments.value.input"
           ]
@@ -18329,6 +20844,24 @@
           ]
         ],
         [
+          "read-only",
+          "required",
+          "missing",
+          "FLD",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "loading",
+          "required",
+          "missing",
+          "FLD",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "invalid",
           "required",
           "present",
@@ -18348,10 +20881,28 @@
           ]
         ],
         [
+          "required",
+          "required",
+          "missing",
+          "FLD",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "long-text",
           "optional",
           "optional",
           null,
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "rtl",
+          "required",
+          "missing",
+          "FLD",
           [
             "segments.value.input"
           ]
@@ -18436,6 +20987,24 @@
           ]
         ],
         [
+          "read-only",
+          "required",
+          "missing",
+          "FLD",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "loading",
+          "required",
+          "missing",
+          "FLD",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "invalid",
           "required",
           "present",
@@ -18455,10 +21024,28 @@
           ]
         ],
         [
+          "required",
+          "required",
+          "missing",
+          "FLD",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "long-text",
           "optional",
           "optional",
           null,
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "rtl",
+          "required",
+          "missing",
+          "FLD",
           [
             "segments.value.input"
           ]
@@ -18543,6 +21130,24 @@
           ]
         ],
         [
+          "read-only",
+          "required",
+          "missing",
+          "FLD",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "loading",
+          "required",
+          "missing",
+          "FLD",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "invalid",
           "required",
           "present",
@@ -18562,10 +21167,28 @@
           ]
         ],
         [
+          "required",
+          "required",
+          "missing",
+          "FLD",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "long-text",
           "optional",
           "optional",
           null,
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "rtl",
+          "required",
+          "missing",
+          "FLD",
           [
             "segments.value.input"
           ]
@@ -18650,6 +21273,24 @@
           ]
         ],
         [
+          "read-only",
+          "required",
+          "missing",
+          "FLD",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "loading",
+          "required",
+          "missing",
+          "FLD",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "invalid",
           "required",
           "present",
@@ -18669,10 +21310,28 @@
           ]
         ],
         [
+          "required",
+          "required",
+          "missing",
+          "FLD",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "long-text",
           "optional",
           "optional",
           null,
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "rtl",
+          "required",
+          "missing",
+          "FLD",
           [
             "segments.value.input"
           ]
@@ -20303,6 +22962,24 @@
           ]
         ],
         [
+          "read-only",
+          "required",
+          "missing",
+          "KEY-1.3",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "loading",
+          "required",
+          "missing",
+          "KEY-1.3",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "empty",
           null,
           "present",
@@ -20319,10 +22996,28 @@
           ]
         ],
         [
+          "required",
+          "required",
+          "missing",
+          "KEY-1.3",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "long-text",
           "optional",
           "optional",
           null,
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "rtl",
+          "required",
+          "missing",
+          "KEY-1.3",
           [
             "segments.value.input"
           ]
@@ -20374,7 +23069,34 @@
           ]
         ],
         [
+          "read-only",
+          "required",
+          "missing",
+          "KEY-1.4",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "loading",
+          "required",
+          "missing",
+          "KEY-1.4",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "invalid",
+          "required",
+          "missing",
+          "KEY-1.4",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "required",
           "required",
           "missing",
           "KEY-1.4",
@@ -20387,6 +23109,15 @@
           "optional",
           "optional",
           null,
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "rtl",
+          "required",
+          "missing",
+          "KEY-1.4",
           [
             "segments.value.input"
           ]
@@ -21186,6 +23917,15 @@
           ]
         ],
         [
+          "read-only",
+          "required",
+          "missing",
+          "LST-1.5",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "selected",
           "optional",
           "optional",
@@ -21207,7 +23947,8 @@
           "missing",
           "LST",
           [
-            "composites.kind.collection"
+            "composites.kind.collection",
+            "segments.value.input"
           ]
         ],
         [
@@ -21238,6 +23979,15 @@
           ]
         ],
         [
+          "required",
+          "required",
+          "missing",
+          "LST-1.5",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "long-text",
           "optional",
           "optional",
@@ -21253,6 +24003,15 @@
           null,
           [
             "composites.kind.collection"
+          ]
+        ],
+        [
+          "rtl",
+          "required",
+          "missing",
+          "LST-1.5",
+          [
+            "segments.value.input"
           ]
         ],
         [
@@ -21439,6 +24198,15 @@
           ]
         ],
         [
+          "read-only",
+          "required",
+          "missing",
+          "LST-1.7",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "selected",
           "optional",
           "optional",
@@ -21460,7 +24228,8 @@
           "missing",
           "LST",
           [
-            "composites.kind.collection"
+            "composites.kind.collection",
+            "segments.value.input"
           ]
         ],
         [
@@ -21491,6 +24260,15 @@
           ]
         ],
         [
+          "required",
+          "required",
+          "missing",
+          "LST-1.7",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "long-text",
           "optional",
           "optional",
@@ -21506,6 +24284,15 @@
           null,
           [
             "composites.kind.collection"
+          ]
+        ],
+        [
+          "rtl",
+          "required",
+          "missing",
+          "LST-1.7",
+          [
+            "segments.value.input"
           ]
         ],
         [
@@ -24526,6 +27313,15 @@
           ]
         ],
         [
+          "read-only",
+          "required",
+          "missing",
+          "MST",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "checked",
           null,
           "present",
@@ -24534,13 +27330,24 @@
         ],
         [
           "loading",
-          null,
+          "required",
           "present",
           "MST",
-          []
+          [
+            "segments.value.input"
+          ]
         ],
         [
           "invalid",
+          "required",
+          "missing",
+          "MST",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "required",
           "required",
           "missing",
           "MST",
@@ -24553,6 +27360,15 @@
           "optional",
           "optional",
           null,
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "rtl",
+          "required",
+          "missing",
+          "MST",
           [
             "segments.value.input"
           ]
@@ -24604,6 +27420,15 @@
           ]
         ],
         [
+          "read-only",
+          "required",
+          "missing",
+          "MST",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "checked",
           null,
           "present",
@@ -24612,13 +27437,24 @@
         ],
         [
           "loading",
-          null,
+          "required",
           "present",
           "MST",
-          []
+          [
+            "segments.value.input"
+          ]
         ],
         [
           "invalid",
+          "required",
+          "missing",
+          "MST",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "required",
           "required",
           "missing",
           "MST",
@@ -24631,6 +27467,15 @@
           "optional",
           "optional",
           null,
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "rtl",
+          "required",
+          "missing",
+          "MST",
           [
             "segments.value.input"
           ]
@@ -24682,6 +27527,15 @@
           ]
         ],
         [
+          "read-only",
+          "required",
+          "missing",
+          "MST",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "checked",
           null,
           "present",
@@ -24690,13 +27544,24 @@
         ],
         [
           "loading",
-          null,
+          "required",
           "present",
           "MST",
-          []
+          [
+            "segments.value.input"
+          ]
         ],
         [
           "invalid",
+          "required",
+          "missing",
+          "MST",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "required",
           "required",
           "missing",
           "MST",
@@ -24709,6 +27574,15 @@
           "optional",
           "optional",
           null,
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "rtl",
+          "required",
+          "missing",
+          "MST",
           [
             "segments.value.input"
           ]
@@ -24760,6 +27634,15 @@
           ]
         ],
         [
+          "read-only",
+          "required",
+          "missing",
+          "MST",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "checked",
           null,
           "present",
@@ -24768,13 +27651,24 @@
         ],
         [
           "loading",
-          null,
+          "required",
           "present",
           "MST",
-          []
+          [
+            "segments.value.input"
+          ]
         ],
         [
           "invalid",
+          "required",
+          "missing",
+          "MST",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "required",
           "required",
           "missing",
           "MST",
@@ -24787,6 +27681,15 @@
           "optional",
           "optional",
           null,
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "rtl",
+          "required",
+          "missing",
+          "MST",
           [
             "segments.value.input"
           ]
@@ -24838,6 +27741,15 @@
           ]
         ],
         [
+          "read-only",
+          "required",
+          "missing",
+          "MST",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "checked",
           null,
           "present",
@@ -24846,13 +27758,24 @@
         ],
         [
           "loading",
-          null,
+          "required",
           "present",
           "MST",
-          []
+          [
+            "segments.value.input"
+          ]
         ],
         [
           "invalid",
+          "required",
+          "missing",
+          "MST",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "required",
           "required",
           "missing",
           "MST",
@@ -24865,6 +27788,15 @@
           "optional",
           "optional",
           null,
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "rtl",
+          "required",
+          "missing",
+          "MST",
           [
             "segments.value.input"
           ]
@@ -24916,6 +27848,15 @@
           ]
         ],
         [
+          "read-only",
+          "required",
+          "missing",
+          "MST",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "checked",
           null,
           "present",
@@ -24924,13 +27865,24 @@
         ],
         [
           "loading",
-          null,
+          "required",
           "present",
           "MST",
-          []
+          [
+            "segments.value.input"
+          ]
         ],
         [
           "invalid",
+          "required",
+          "missing",
+          "MST",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "required",
           "required",
           "missing",
           "MST",
@@ -24943,6 +27895,15 @@
           "optional",
           "optional",
           null,
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "rtl",
+          "required",
+          "missing",
+          "MST",
           [
             "segments.value.input"
           ]
@@ -24994,6 +27955,15 @@
           ]
         ],
         [
+          "read-only",
+          "required",
+          "missing",
+          "MST",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "checked",
           null,
           "present",
@@ -25002,13 +27972,24 @@
         ],
         [
           "loading",
-          null,
+          "required",
           "present",
           "MST",
-          []
+          [
+            "segments.value.input"
+          ]
         ],
         [
           "invalid",
+          "required",
+          "missing",
+          "MST",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "required",
           "required",
           "missing",
           "MST",
@@ -25021,6 +28002,15 @@
           "optional",
           "optional",
           null,
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "rtl",
+          "required",
+          "missing",
+          "MST",
           [
             "segments.value.input"
           ]
@@ -25072,6 +28062,15 @@
           ]
         ],
         [
+          "read-only",
+          "required",
+          "missing",
+          "MST",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "checked",
           null,
           "present",
@@ -25080,13 +28079,24 @@
         ],
         [
           "loading",
-          null,
+          "required",
           "present",
           "MST",
-          []
+          [
+            "segments.value.input"
+          ]
         ],
         [
           "invalid",
+          "required",
+          "missing",
+          "MST",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "required",
           "required",
           "missing",
           "MST",
@@ -25099,6 +28109,15 @@
           "optional",
           "optional",
           null,
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "rtl",
+          "required",
+          "missing",
+          "MST",
           [
             "segments.value.input"
           ]
@@ -25150,6 +28169,15 @@
           ]
         ],
         [
+          "read-only",
+          "required",
+          "missing",
+          "MST",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "checked",
           null,
           "present",
@@ -25158,13 +28186,24 @@
         ],
         [
           "loading",
-          null,
+          "required",
           "present",
           "MST",
-          []
+          [
+            "segments.value.input"
+          ]
         ],
         [
           "invalid",
+          "required",
+          "missing",
+          "MST",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "required",
           "required",
           "missing",
           "MST",
@@ -25177,6 +28216,15 @@
           "optional",
           "optional",
           null,
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "rtl",
+          "required",
+          "missing",
+          "MST",
           [
             "segments.value.input"
           ]
@@ -25234,6 +28282,15 @@
           ]
         ],
         [
+          "read-only",
+          "required",
+          "missing",
+          "MST",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "checked",
           null,
           "present",
@@ -25260,13 +28317,24 @@
         ],
         [
           "loading",
-          null,
+          "required",
           "present",
           "MST",
-          []
+          [
+            "segments.value.input"
+          ]
         ],
         [
           "invalid",
+          "required",
+          "missing",
+          "MST",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "required",
           "required",
           "missing",
           "MST",
@@ -25279,6 +28347,15 @@
           "optional",
           "optional",
           null,
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "rtl",
+          "required",
+          "missing",
+          "MST",
           [
             "segments.value.input"
           ]
@@ -25330,6 +28407,15 @@
           ]
         ],
         [
+          "read-only",
+          "required",
+          "missing",
+          "MST",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "checked",
           null,
           "present",
@@ -25338,13 +28424,24 @@
         ],
         [
           "loading",
-          null,
+          "required",
           "present",
           "MST",
-          []
+          [
+            "segments.value.input"
+          ]
         ],
         [
           "invalid",
+          "required",
+          "missing",
+          "MST",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "required",
           "required",
           "missing",
           "MST",
@@ -25357,6 +28454,15 @@
           "optional",
           "optional",
           null,
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "rtl",
+          "required",
+          "missing",
+          "MST",
           [
             "segments.value.input"
           ]
@@ -25408,6 +28514,15 @@
           ]
         ],
         [
+          "read-only",
+          "required",
+          "missing",
+          "MST",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "checked",
           null,
           "present",
@@ -25416,13 +28531,24 @@
         ],
         [
           "loading",
-          null,
+          "required",
           "present",
           "MST",
-          []
+          [
+            "segments.value.input"
+          ]
         ],
         [
           "invalid",
+          "required",
+          "missing",
+          "MST",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "required",
           "required",
           "missing",
           "MST",
@@ -25435,6 +28561,15 @@
           "optional",
           "optional",
           null,
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "rtl",
+          "required",
+          "missing",
+          "MST",
           [
             "segments.value.input"
           ]
@@ -25486,6 +28621,15 @@
           ]
         ],
         [
+          "read-only",
+          "required",
+          "missing",
+          "MST",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "checked",
           null,
           "present",
@@ -25494,13 +28638,24 @@
         ],
         [
           "loading",
-          null,
+          "required",
           "present",
           "MST",
-          []
+          [
+            "segments.value.input"
+          ]
         ],
         [
           "invalid",
+          "required",
+          "missing",
+          "MST",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "required",
           "required",
           "missing",
           "MST",
@@ -25513,6 +28668,15 @@
           "optional",
           "optional",
           null,
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "rtl",
+          "required",
+          "missing",
+          "MST",
           [
             "segments.value.input"
           ]
@@ -25570,6 +28734,15 @@
           ]
         ],
         [
+          "read-only",
+          "required",
+          "missing",
+          "MST",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "checked",
           null,
           "present",
@@ -25596,13 +28769,24 @@
         ],
         [
           "loading",
-          null,
+          "required",
           "present",
           "MST",
-          []
+          [
+            "segments.value.input"
+          ]
         ],
         [
           "invalid",
+          "required",
+          "missing",
+          "MST",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "required",
           "required",
           "missing",
           "MST",
@@ -25615,6 +28799,15 @@
           "optional",
           "optional",
           null,
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "rtl",
+          "required",
+          "missing",
+          "MST",
           [
             "segments.value.input"
           ]
@@ -25672,6 +28865,15 @@
           ]
         ],
         [
+          "read-only",
+          "required",
+          "missing",
+          "MST",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "checked",
           null,
           "present",
@@ -25698,13 +28900,24 @@
         ],
         [
           "loading",
-          null,
+          "required",
           "present",
           "MST",
-          []
+          [
+            "segments.value.input"
+          ]
         ],
         [
           "invalid",
+          "required",
+          "missing",
+          "MST",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "required",
           "required",
           "missing",
           "MST",
@@ -25717,6 +28930,15 @@
           "optional",
           "optional",
           null,
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "rtl",
+          "required",
+          "missing",
+          "MST",
           [
             "segments.value.input"
           ]
@@ -25774,6 +28996,15 @@
           ]
         ],
         [
+          "read-only",
+          "required",
+          "missing",
+          "MST",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "checked",
           null,
           "present",
@@ -25800,13 +29031,24 @@
         ],
         [
           "loading",
-          null,
+          "required",
           "present",
           "MST",
-          []
+          [
+            "segments.value.input"
+          ]
         ],
         [
           "invalid",
+          "required",
+          "missing",
+          "MST",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "required",
           "required",
           "missing",
           "MST",
@@ -25819,6 +29061,15 @@
           "optional",
           "optional",
           null,
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "rtl",
+          "required",
+          "missing",
+          "MST",
           [
             "segments.value.input"
           ]
@@ -25876,6 +29127,15 @@
           ]
         ],
         [
+          "read-only",
+          "required",
+          "missing",
+          "MST",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "checked",
           null,
           "present",
@@ -25909,10 +29169,12 @@
         ],
         [
           "loading",
-          null,
+          "required",
           "present",
           "MST",
-          []
+          [
+            "segments.value.input"
+          ]
         ],
         [
           "empty",
@@ -25931,10 +29193,28 @@
           ]
         ],
         [
+          "required",
+          "required",
+          "missing",
+          "MST",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "long-text",
           "optional",
           "optional",
           null,
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "rtl",
+          "required",
+          "missing",
+          "MST",
           [
             "segments.value.input"
           ]
@@ -25986,6 +29266,15 @@
           ]
         ],
         [
+          "read-only",
+          "required",
+          "missing",
+          "MST",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "checked",
           null,
           "present",
@@ -25994,13 +29283,24 @@
         ],
         [
           "loading",
-          null,
+          "required",
           "present",
           "MST",
-          []
+          [
+            "segments.value.input"
+          ]
         ],
         [
           "invalid",
+          "required",
+          "missing",
+          "MST",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "required",
           "required",
           "missing",
           "MST",
@@ -26013,6 +29313,15 @@
           "optional",
           "optional",
           null,
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "rtl",
+          "required",
+          "missing",
+          "MST",
           [
             "segments.value.input"
           ]
@@ -26070,6 +29379,15 @@
           ]
         ],
         [
+          "read-only",
+          "required",
+          "missing",
+          "MST",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "checked",
           null,
           "present",
@@ -26096,10 +29414,12 @@
         ],
         [
           "loading",
-          null,
+          "required",
           "present",
           "MST",
-          []
+          [
+            "segments.value.input"
+          ]
         ],
         [
           "empty",
@@ -26118,10 +29438,28 @@
           ]
         ],
         [
+          "required",
+          "required",
+          "missing",
+          "MST",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "long-text",
           "optional",
           "optional",
           null,
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "rtl",
+          "required",
+          "missing",
+          "MST",
           [
             "segments.value.input"
           ]
@@ -26179,6 +29517,15 @@
           ]
         ],
         [
+          "read-only",
+          "required",
+          "missing",
+          "MST",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "checked",
           null,
           "present",
@@ -26212,10 +29559,12 @@
         ],
         [
           "loading",
-          null,
+          "required",
           "present",
           "MST",
-          []
+          [
+            "segments.value.input"
+          ]
         ],
         [
           "empty",
@@ -26234,10 +29583,28 @@
           ]
         ],
         [
+          "required",
+          "required",
+          "missing",
+          "MST",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "long-text",
           "optional",
           "optional",
           null,
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "rtl",
+          "required",
+          "missing",
+          "MST",
           [
             "segments.value.input"
           ]
@@ -26289,6 +29656,15 @@
           ]
         ],
         [
+          "read-only",
+          "required",
+          "missing",
+          "MST",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "checked",
           null,
           "present",
@@ -26297,10 +29673,12 @@
         ],
         [
           "loading",
-          null,
+          "required",
           "present",
           "MST-5.3",
-          []
+          [
+            "segments.value.input"
+          ]
         ],
         [
           "empty",
@@ -26319,10 +29697,28 @@
           ]
         ],
         [
+          "required",
+          "required",
+          "missing",
+          "MST",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "long-text",
           "optional",
           "optional",
           null,
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "rtl",
+          "required",
+          "missing",
+          "MST",
           [
             "segments.value.input"
           ]
@@ -26752,6 +30148,15 @@
           ]
         ],
         [
+          "read-only",
+          "required",
+          "missing",
+          "NAV-2.1",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "current",
           null,
           "present",
@@ -26764,6 +30169,15 @@
           "present",
           "NAV",
           []
+        ],
+        [
+          "loading",
+          "required",
+          "missing",
+          "NAV-2.1",
+          [
+            "segments.value.input"
+          ]
         ],
         [
           "invalid",
@@ -26782,10 +30196,28 @@
           []
         ],
         [
+          "required",
+          "required",
+          "missing",
+          "NAV-2.1",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "long-text",
           "optional",
           "optional",
           null,
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "rtl",
+          "required",
+          "missing",
+          "NAV-2.1",
           [
             "segments.value.input"
           ]
@@ -28381,6 +31813,15 @@
           ]
         ],
         [
+          "read-only",
+          "required",
+          "missing",
+          "SEG-1.3",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "checked",
           null,
           "present",
@@ -28395,7 +31836,25 @@
           []
         ],
         [
+          "loading",
+          "required",
+          "missing",
+          "SEG-1.3",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "invalid",
+          "required",
+          "missing",
+          "SEG-1.3",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "required",
           "required",
           "missing",
           "SEG-1.3",
@@ -28414,10 +31873,12 @@
         ],
         [
           "rtl",
-          null,
+          "required",
           "present",
           "SEG",
-          []
+          [
+            "segments.value.input"
+          ]
         ]
       ]
     },
@@ -28750,6 +32211,15 @@
           ]
         ],
         [
+          "read-only",
+          "required",
+          "missing",
+          "SEG-2.4",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "checked",
           null,
           "present",
@@ -28764,7 +32234,25 @@
           []
         ],
         [
+          "loading",
+          "required",
+          "missing",
+          "SEG-2.4",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "invalid",
+          "required",
+          "missing",
+          "SEG-2.4",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "required",
           "required",
           "missing",
           "SEG-2.4",
@@ -28783,10 +32271,12 @@
         ],
         [
           "rtl",
-          null,
+          "required",
           "present",
           "SEG",
-          []
+          [
+            "segments.value.input"
+          ]
         ]
       ]
     },
@@ -28842,6 +32332,15 @@
           ]
         ],
         [
+          "read-only",
+          "required",
+          "missing",
+          "SEG-2.5",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "checked",
           null,
           "present",
@@ -28856,7 +32355,25 @@
           []
         ],
         [
+          "loading",
+          "required",
+          "missing",
+          "SEG-2.5",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "invalid",
+          "required",
+          "missing",
+          "SEG-2.5",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "required",
           "required",
           "missing",
           "SEG-2.5",
@@ -28875,10 +32392,12 @@
         ],
         [
           "rtl",
-          null,
+          "required",
           "present",
           "SEG",
-          []
+          [
+            "segments.value.input"
+          ]
         ]
       ]
     },
@@ -29340,7 +32859,34 @@
           ]
         ],
         [
+          "read-only",
+          "required",
+          "missing",
+          "STP-2.1",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "loading",
+          "required",
+          "missing",
+          "STP-2.1",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "invalid",
+          "required",
+          "missing",
+          "STP-2.1",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "required",
           "required",
           "missing",
           "STP-2.1",
@@ -29353,6 +32899,15 @@
           "optional",
           "optional",
           null,
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "rtl",
+          "required",
+          "missing",
+          "STP-2.1",
           [
             "segments.value.input"
           ]
@@ -29670,7 +33225,34 @@
           ]
         ],
         [
+          "read-only",
+          "required",
+          "missing",
+          "TAG",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "loading",
+          "required",
+          "missing",
+          "TAG",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "invalid",
+          "required",
+          "missing",
+          "TAG",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "required",
           "required",
           "missing",
           "TAG",
@@ -29683,6 +33265,15 @@
           "optional",
           "optional",
           null,
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "rtl",
+          "required",
+          "missing",
+          "TAG",
           [
             "segments.value.input"
           ]
@@ -29734,7 +33325,34 @@
           ]
         ],
         [
+          "read-only",
+          "required",
+          "missing",
+          "TAG",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "loading",
+          "required",
+          "missing",
+          "TAG",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "invalid",
+          "required",
+          "missing",
+          "TAG",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "required",
           "required",
           "missing",
           "TAG",
@@ -29747,6 +33365,15 @@
           "optional",
           "optional",
           null,
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "rtl",
+          "required",
+          "missing",
+          "TAG",
           [
             "segments.value.input"
           ]
@@ -29798,7 +33425,34 @@
           ]
         ],
         [
+          "read-only",
+          "required",
+          "missing",
+          "TAG",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "loading",
+          "required",
+          "missing",
+          "TAG",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "invalid",
+          "required",
+          "missing",
+          "TAG",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "required",
           "required",
           "missing",
           "TAG",
@@ -29811,6 +33465,15 @@
           "optional",
           "optional",
           null,
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "rtl",
+          "required",
+          "missing",
+          "TAG",
           [
             "segments.value.input"
           ]
@@ -29862,7 +33525,34 @@
           ]
         ],
         [
+          "read-only",
+          "required",
+          "missing",
+          "TAG",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "loading",
+          "required",
+          "missing",
+          "TAG",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "invalid",
+          "required",
+          "missing",
+          "TAG",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "required",
           "required",
           "missing",
           "TAG",
@@ -29875,6 +33565,15 @@
           "optional",
           "optional",
           null,
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "rtl",
+          "required",
+          "missing",
+          "TAG",
           [
             "segments.value.input"
           ]
@@ -29926,7 +33625,34 @@
           ]
         ],
         [
+          "read-only",
+          "required",
+          "missing",
+          "TAG",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "loading",
+          "required",
+          "missing",
+          "TAG",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "invalid",
+          "required",
+          "missing",
+          "TAG",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "required",
           "required",
           "missing",
           "TAG",
@@ -29939,6 +33665,15 @@
           "optional",
           "optional",
           null,
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "rtl",
+          "required",
+          "missing",
+          "TAG",
           [
             "segments.value.input"
           ]
@@ -29990,7 +33725,34 @@
           ]
         ],
         [
+          "read-only",
+          "required",
+          "missing",
+          "TAG",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "loading",
+          "required",
+          "missing",
+          "TAG",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "invalid",
+          "required",
+          "missing",
+          "TAG",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "required",
           "required",
           "missing",
           "TAG",
@@ -30003,6 +33765,15 @@
           "optional",
           "optional",
           null,
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "rtl",
+          "required",
+          "missing",
+          "TAG",
           [
             "segments.value.input"
           ]
@@ -30054,7 +33825,34 @@
           ]
         ],
         [
+          "read-only",
+          "required",
+          "missing",
+          "TAG",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "loading",
+          "required",
+          "missing",
+          "TAG",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "invalid",
+          "required",
+          "missing",
+          "TAG",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "required",
           "required",
           "missing",
           "TAG",
@@ -30067,6 +33865,15 @@
           "optional",
           "optional",
           null,
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "rtl",
+          "required",
+          "missing",
+          "TAG",
           [
             "segments.value.input"
           ]
@@ -30118,7 +33925,34 @@
           ]
         ],
         [
+          "read-only",
+          "required",
+          "missing",
+          "TAG",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "loading",
+          "required",
+          "missing",
+          "TAG",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "invalid",
+          "required",
+          "missing",
+          "TAG",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "required",
           "required",
           "missing",
           "TAG",
@@ -30131,6 +33965,15 @@
           "optional",
           "optional",
           null,
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "rtl",
+          "required",
+          "missing",
+          "TAG",
           [
             "segments.value.input"
           ]
@@ -31095,6 +34938,15 @@
           ]
         ],
         [
+          "read-only",
+          "required",
+          "missing",
+          "TBL-3.2",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "selected",
           "optional",
           "present",
@@ -31130,7 +34982,8 @@
           "missing",
           "TBL",
           [
-            "composites.kind.collection"
+            "composites.kind.collection",
+            "segments.value.input"
           ]
         ],
         [
@@ -31161,6 +35014,15 @@
           ]
         ],
         [
+          "required",
+          "required",
+          "missing",
+          "TBL-3.2",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "long-text",
           "optional",
           "optional",
@@ -31176,6 +35038,15 @@
           null,
           [
             "composites.kind.collection"
+          ]
+        ],
+        [
+          "rtl",
+          "required",
+          "missing",
+          "TBL-3.2",
+          [
+            "segments.value.input"
           ]
         ],
         [
@@ -31657,6 +35528,15 @@
           ]
         ],
         [
+          "read-only",
+          "required",
+          "missing",
+          "TBL-4.1",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "selected",
           "optional",
           "present",
@@ -31692,7 +35572,8 @@
           "missing",
           "TBL",
           [
-            "composites.kind.collection"
+            "composites.kind.collection",
+            "segments.value.input"
           ]
         ],
         [
@@ -31723,6 +35604,15 @@
           ]
         ],
         [
+          "required",
+          "required",
+          "missing",
+          "TBL-4.1",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "long-text",
           "optional",
           "optional",
@@ -31738,6 +35628,15 @@
           null,
           [
             "composites.kind.collection"
+          ]
+        ],
+        [
+          "rtl",
+          "required",
+          "missing",
+          "TBL-4.1",
+          [
+            "segments.value.input"
           ]
         ],
         [
@@ -33901,6 +37800,15 @@
           ]
         ],
         [
+          "read-only",
+          "required",
+          "missing",
+          "TBL-6.3",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "selected",
           "required",
           "present",
@@ -33937,7 +37845,8 @@
           "missing",
           "TBL",
           [
-            "composites.kind.collection"
+            "composites.kind.collection",
+            "segments.value.input"
           ]
         ],
         [
@@ -33968,6 +37877,15 @@
           ]
         ],
         [
+          "required",
+          "required",
+          "missing",
+          "TBL-6.3",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "long-text",
           "optional",
           "optional",
@@ -33983,6 +37901,15 @@
           null,
           [
             "composites.kind.collection"
+          ]
+        ],
+        [
+          "rtl",
+          "required",
+          "missing",
+          "TBL-6.3",
+          [
+            "segments.value.input"
           ]
         ],
         [
@@ -34190,6 +38117,15 @@
           ]
         ],
         [
+          "read-only",
+          "required",
+          "missing",
+          "TBL-6.5",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "selected",
           "optional",
           "present",
@@ -34225,7 +38161,8 @@
           "missing",
           "TBL",
           [
-            "composites.kind.collection"
+            "composites.kind.collection",
+            "segments.value.input"
           ]
         ],
         [
@@ -34256,6 +38193,15 @@
           ]
         ],
         [
+          "required",
+          "required",
+          "missing",
+          "TBL-6.5",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "long-text",
           "optional",
           "optional",
@@ -34271,6 +38217,15 @@
           null,
           [
             "composites.kind.collection"
+          ]
+        ],
+        [
+          "rtl",
+          "required",
+          "missing",
+          "TBL-6.5",
+          [
+            "segments.value.input"
           ]
         ],
         [
@@ -34479,6 +38434,15 @@
           ]
         ],
         [
+          "read-only",
+          "required",
+          "missing",
+          "TGT",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "selected",
           "required",
           "missing",
@@ -34495,7 +38459,25 @@
           []
         ],
         [
+          "loading",
+          "required",
+          "missing",
+          "TGT",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "invalid",
+          "required",
+          "missing",
+          "TGT",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "required",
           "required",
           "missing",
           "TGT",
@@ -34508,6 +38490,15 @@
           "optional",
           "optional",
           null,
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "rtl",
+          "required",
+          "missing",
+          "TGT",
           [
             "segments.value.input"
           ]
@@ -34578,6 +38569,15 @@
           ]
         ],
         [
+          "read-only",
+          "required",
+          "missing",
+          "THS",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "checked",
           null,
           "present",
@@ -34585,7 +38585,25 @@
           []
         ],
         [
+          "loading",
+          "required",
+          "missing",
+          "THS",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "invalid",
+          "required",
+          "missing",
+          "THS",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "required",
           "required",
           "missing",
           "THS",
@@ -34598,6 +38616,15 @@
           "optional",
           "optional",
           null,
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "rtl",
+          "required",
+          "missing",
+          "THS",
           [
             "segments.value.input"
           ]
@@ -34656,6 +38683,15 @@
           ]
         ],
         [
+          "read-only",
+          "required",
+          "missing",
+          "THS",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "checked",
           null,
           "present",
@@ -34663,7 +38699,25 @@
           []
         ],
         [
+          "loading",
+          "required",
+          "missing",
+          "THS",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "invalid",
+          "required",
+          "missing",
+          "THS",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "required",
           "required",
           "missing",
           "THS",
@@ -34676,6 +38730,15 @@
           "optional",
           "optional",
           null,
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "rtl",
+          "required",
+          "missing",
+          "THS",
           [
             "segments.value.input"
           ]
@@ -34734,6 +38797,15 @@
           ]
         ],
         [
+          "read-only",
+          "required",
+          "missing",
+          "THS",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "checked",
           null,
           "present",
@@ -34741,7 +38813,25 @@
           []
         ],
         [
+          "loading",
+          "required",
+          "missing",
+          "THS",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "invalid",
+          "required",
+          "missing",
+          "THS",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "required",
           "required",
           "missing",
           "THS",
@@ -34754,6 +38844,15 @@
           "optional",
           "optional",
           null,
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "rtl",
+          "required",
+          "missing",
+          "THS",
           [
             "segments.value.input"
           ]
@@ -34812,6 +38911,15 @@
           ]
         ],
         [
+          "read-only",
+          "required",
+          "missing",
+          "THS",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "checked",
           null,
           "present",
@@ -34819,7 +38927,25 @@
           []
         ],
         [
+          "loading",
+          "required",
+          "missing",
+          "THS",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "invalid",
+          "required",
+          "missing",
+          "THS",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "required",
           "required",
           "missing",
           "THS",
@@ -34832,6 +38958,15 @@
           "optional",
           "optional",
           null,
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "rtl",
+          "required",
+          "missing",
+          "THS",
           [
             "segments.value.input"
           ]
@@ -34890,6 +39025,15 @@
           ]
         ],
         [
+          "read-only",
+          "required",
+          "missing",
+          "THS",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "checked",
           null,
           "present",
@@ -34897,7 +39041,25 @@
           []
         ],
         [
+          "loading",
+          "required",
+          "missing",
+          "THS",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "invalid",
+          "required",
+          "missing",
+          "THS",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "required",
           "required",
           "missing",
           "THS",
@@ -34910,6 +39072,15 @@
           "optional",
           "optional",
           null,
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "rtl",
+          "required",
+          "missing",
+          "THS",
           [
             "segments.value.input"
           ]
@@ -35678,7 +39849,34 @@
           ]
         ],
         [
+          "read-only",
+          "required",
+          "missing",
+          "UPD",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "loading",
+          "required",
+          "missing",
+          "UPD",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "invalid",
+          "required",
+          "missing",
+          "UPD",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "required",
           "required",
           "missing",
           "UPD",
@@ -35691,6 +39889,15 @@
           "optional",
           "optional",
           null,
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "rtl",
+          "required",
+          "missing",
+          "UPD",
           [
             "segments.value.input"
           ]
@@ -35742,7 +39949,34 @@
           ]
         ],
         [
+          "read-only",
+          "required",
+          "missing",
+          "UPD",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "loading",
+          "required",
+          "missing",
+          "UPD",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "invalid",
+          "required",
+          "missing",
+          "UPD",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "required",
           "required",
           "missing",
           "UPD",
@@ -35755,6 +39989,15 @@
           "optional",
           "optional",
           null,
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "rtl",
+          "required",
+          "missing",
+          "UPD",
           [
             "segments.value.input"
           ]
@@ -35806,7 +40049,34 @@
           ]
         ],
         [
+          "read-only",
+          "required",
+          "missing",
+          "UPD",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "loading",
+          "required",
+          "missing",
+          "UPD",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "invalid",
+          "required",
+          "missing",
+          "UPD",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "required",
           "required",
           "missing",
           "UPD",
@@ -35819,6 +40089,15 @@
           "optional",
           "optional",
           null,
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "rtl",
+          "required",
+          "missing",
+          "UPD",
           [
             "segments.value.input"
           ]
@@ -35870,7 +40149,34 @@
           ]
         ],
         [
+          "read-only",
+          "required",
+          "missing",
+          "UPD",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "loading",
+          "required",
+          "missing",
+          "UPD",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "invalid",
+          "required",
+          "missing",
+          "UPD",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "required",
           "required",
           "missing",
           "UPD",
@@ -35883,6 +40189,15 @@
           "optional",
           "optional",
           null,
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "rtl",
+          "required",
+          "missing",
+          "UPD",
           [
             "segments.value.input"
           ]
@@ -35934,7 +40249,34 @@
           ]
         ],
         [
+          "read-only",
+          "required",
+          "missing",
+          "UPD",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "loading",
+          "required",
+          "missing",
+          "UPD",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "invalid",
+          "required",
+          "missing",
+          "UPD",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "required",
           "required",
           "missing",
           "UPD",
@@ -35947,6 +40289,15 @@
           "optional",
           "optional",
           null,
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "rtl",
+          "required",
+          "missing",
+          "UPD",
           [
             "segments.value.input"
           ]
@@ -35998,7 +40349,34 @@
           ]
         ],
         [
+          "read-only",
+          "required",
+          "missing",
+          "UPD",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "loading",
+          "required",
+          "missing",
+          "UPD",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "invalid",
+          "required",
+          "missing",
+          "UPD",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "required",
           "required",
           "missing",
           "UPD",
@@ -36011,6 +40389,15 @@
           "optional",
           "optional",
           null,
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "rtl",
+          "required",
+          "missing",
+          "UPD",
           [
             "segments.value.input"
           ]
@@ -36062,7 +40449,34 @@
           ]
         ],
         [
+          "read-only",
+          "required",
+          "missing",
+          "UPD",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "loading",
+          "required",
+          "missing",
+          "UPD",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "invalid",
+          "required",
+          "missing",
+          "UPD",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "required",
           "required",
           "missing",
           "UPD",
@@ -36075,6 +40489,15 @@
           "optional",
           "optional",
           null,
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "rtl",
+          "required",
+          "missing",
+          "UPD",
           [
             "segments.value.input"
           ]
@@ -36126,7 +40549,34 @@
           ]
         ],
         [
+          "read-only",
+          "required",
+          "missing",
+          "UPD",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "loading",
+          "required",
+          "missing",
+          "UPD",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "invalid",
+          "required",
+          "missing",
+          "UPD",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "required",
           "required",
           "missing",
           "UPD",
@@ -36139,6 +40589,15 @@
           "optional",
           "optional",
           null,
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "rtl",
+          "required",
+          "missing",
+          "UPD",
           [
             "segments.value.input"
           ]
@@ -36190,7 +40649,34 @@
           ]
         ],
         [
+          "read-only",
+          "required",
+          "missing",
+          "UPD",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "loading",
+          "required",
+          "missing",
+          "UPD",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "invalid",
+          "required",
+          "missing",
+          "UPD",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "required",
           "required",
           "missing",
           "UPD",
@@ -36203,6 +40689,15 @@
           "optional",
           "optional",
           null,
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "rtl",
+          "required",
+          "missing",
+          "UPD",
           [
             "segments.value.input"
           ]
@@ -36254,7 +40749,34 @@
           ]
         ],
         [
+          "read-only",
+          "required",
+          "missing",
+          "UPD",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "loading",
+          "required",
+          "missing",
+          "UPD",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "invalid",
+          "required",
+          "missing",
+          "UPD",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "required",
           "required",
           "missing",
           "UPD",
@@ -36267,6 +40789,15 @@
           "optional",
           "optional",
           null,
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "rtl",
+          "required",
+          "missing",
+          "UPD",
           [
             "segments.value.input"
           ]
@@ -36318,7 +40849,34 @@
           ]
         ],
         [
+          "read-only",
+          "required",
+          "missing",
+          "UPD",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "loading",
+          "required",
+          "missing",
+          "UPD",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
           "invalid",
+          "required",
+          "missing",
+          "UPD",
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "required",
           "required",
           "missing",
           "UPD",
@@ -36331,6 +40889,15 @@
           "optional",
           "optional",
           null,
+          [
+            "segments.value.input"
+          ]
+        ],
+        [
+          "rtl",
+          "required",
+          "missing",
+          "UPD",
           [
             "segments.value.input"
           ]
