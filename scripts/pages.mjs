@@ -51,13 +51,19 @@ export const pages = () => [...walk(pagesDir), ...(existsSync(proPagesDir) ? wal
  *  (or FH_RELEASE=all) every page, held and draft demos marked. Each page carries .release (its status).
  *  Generated specimen pages (scripts/specimen.mjs) follow their category page; they are not in pages(), so the
  *  Index and the release checks never read them as sources. */
-// Index-only sources (level pages, wave 1): the old component pages' markup. The Index and the agent docs read
-// it; the site never publishes it (it is not in pages(), and its /index-only/ paths match no page, so no specimens).
-// Each family links to its level landing. Waves 2 to 4 delete these files family by family as each family gets its new page.
+// Category sources (site/index-sources/composites/**): composite category pages the Index still reads with
+// data-fh-source so links to #c-markers land on the family page, not on a held stacks demo. Each public family on
+// them gets a generated family page (scripts/families.mjs, withCategoryFamilies).
 const sourcesDir = join(root, "site/index-sources");
-export const indexSources = () => (existsSync(sourcesDir) ? walk(sourcesDir) : []).map((f) => { const p = parse(f); return { ...p, path: `/index-only${p.path}`, source: true }; });
+const COMPOSITE_CATEGORY_DIRS = new Set(["actions", "content", "navigation", "overlays", "avatars", "sections"]);
+/** Composite category pages at their declared paths (e.g. /composites/actions/), published in the site build. */
+export const categorySourcePages = () => (existsSync(sourcesDir) ? walk(sourcesDir) : [])
+  .map(parse)
+  .filter((p) => { const s = p.path.split("/").filter(Boolean); return s[0] === "composites" && COMPOSITE_CATEGORY_DIRS.has(s[1]); });
+/** The same pages in allMain, marked data-fh-source so the Index treats in-page anchors as legacy until a family page exists. */
+export const indexSources = () => categorySourcePages().map((p) => ({ ...p, source: true }));
 
-export const sitePages = () => withFamilies(withSpecimens(releasePages(pages())));
+export const sitePages = () => withFamilies(withSpecimens(releasePages([...pages(), ...categorySourcePages()])));
 
 /** All pages' <main> content in one document, each wrapped in <div data-fh-page="/path/">, for the generators.
  *  Pass sitePages() for the public set (the agent files); the Index reads every page. */
@@ -431,6 +437,13 @@ ${items.map((x) => item(x, "          ")).join("\n")}
   return { "{{DOCS_MEGA}}": mega, "{{DOCS_LIST}}": docsList, "{{FOOTER_DOCS}}": footer, "{{CMDK_PAGES}}": cmdk, "{{CATEGORY_CHIPS}}": chips };
 };
 
+/** Drop every family demo (site-demo or fh-vcluster root) whose data-fh-id is in ids. */
+const cutFamilyDemos = (main, ids) => {
+  const demos = elements(main, /\sdata-fh-id="[A-Z]{3}(?![-.\w])/);
+  const hits = demos.filter((e) => ids.has((e.open.match(/data-fh-id="([A-Z]{3})/) ?? [, ""])[1]));
+  return cut(main, hits);
+};
+
 /** A category grid page's <main>: the top-level sections that show families give way to the grid (in place of
  *  the first one); sections with no family (Foundations' icons and tokens) stay as they are. A demo no specimen
  *  shows (CAL-3 on Forms while Pro has none, or a demo with no ID like Theming's harmony) keeps its section, with
@@ -440,7 +453,10 @@ const gridMain = (p, main, redirects, moved, specOf) => {
   const secs = elements(main, /^<section\b/);
   const top = secs.filter((s) => !secs.some((o) => o !== s && o.start < s.start && o.end >= s.end));
   const fams = top.filter((s) => /\sdata-fh-id="[A-Z]{3}"/.test(main.slice(s.start, s.end)));
-  if (!fams.length) return "{{PAGE_HEAD}}\n" + categoryGrid(p, redirects);
+  if (!fams.length) {
+    const tail = p.specimenGrid?.length ? cutFamilyDemos(main, new Set(p.specimenGrid.map((s) => s.specimen.id))) : main;
+    return "{{PAGE_HEAD}}\n" + categoryGrid(p, redirects) + (tail.trim() ? `\n\n${tail.trim()}` : "");
+  }
   const left = (s) => {
     const html = main.slice(s.start, s.end);
     const demos = elements(html, /\sdata-fh-id="[A-Z]{3}(?:-\d+(?:\.\d+)?)?"/).map((e) => ({ ...e, fam: e.open.match(/data-fh-id="([A-Z]{3})/)[1] }));
@@ -465,6 +481,7 @@ export const assemble = (list = sitePages(), templates = pageTemplates(list)) =>
   // Old addresses on a category grid page (#c-button, #BTN-1.2) that now live on a specimen page.
   const moved = new Map();
   const specOf = new Map(list.filter((x) => x.specimen).map((x) => [x.specimen.id, x.path]));
+  for (const pg of list) for (const s of pg.specimenGrid ?? []) specOf.set(s.specimen.id, s.path);
   for (const p of list) {
     let main = p.main;
     // A specimen page brings its own head (scripts/specimen.mjs); it gets no category masthead or dock.

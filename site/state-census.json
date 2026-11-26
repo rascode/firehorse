@@ -1,6 +1,6 @@
 {
 "note": "Every state the Firehorse CSS and Index markup express, mapped to the catalog in Helm, with each unit's facet signals and ARIA findings. A row's markup_from is the unit whose Index markup draws it. Written by scripts/state-census.mjs; Helm loads it (scripts/state-census.mts). Do not edit.",
-"counts": {"css_files":173,"state_selectors":685,"rows":1487,"units":965,"by_group":{"interaction":1395,"validation":27,"data":45,"progress":9,"content":6,"motion":1,"lifecycle":4},"aria":{"describedby":23,"errormessage":13,"live_regions":94,"menus":41,"menuitems":140}},
+"counts": {"css_files":173,"state_selectors":685,"rows":1486,"units":965,"by_group":{"interaction":1394,"validation":27,"data":45,"progress":9,"content":6,"motion":1,"lifecycle":4},"aria":{"describedby":23,"errormessage":13,"live_regions":94,"menus":41,"menuitems":140}},
 "rows": [
 {"unit_id":"ACC","state_key":"default","selectors":[],"css_files":[],"observed":["index"],"markup_from":"ACC"},
 {"unit_id":"ACC","state_key":"expanded","selectors":[".fh-accordion details[open] > summary::after",".fh-accordion details[open]::details-content"],"css_files":["overlays/accordion.css"],"observed":["open"],"markup_from":null},
@@ -1487,8 +1487,7 @@
 {"unit_id":"XPL","state_key":"hover","selectors":[".fh-exploded__callout:hover"],"css_files":["content/exploded-view.css"],"observed":[":hover"],"markup_from":null},
 {"unit_id":"XPL","state_key":"pressed","selectors":[".fh-exploded:has(.fh-exploded__callout[aria-pressed=\"true\"]) .fh-exploded__layer:not(.fh-exploded__layer--base):not(:has(> .fh-exploded__callout[aria-pressed=\"true\"])) .fh-exploded__plate",".fh-exploded__layer:has(> .fh-exploded__callout[aria-pressed=\"true\"])",".fh-exploded__layer:has(> .fh-exploded__callout[aria-pressed=\"true\"]) .fh-exploded__plate",".fh-exploded__layer:has(> .fh-exploded__callout[aria-pressed=\"true\"]) .fh-exploded__plate::after",".fh-exploded__layer:has(> .fh-exploded__callout[aria-pressed=\"true\"]) .fh-exploded__lead",".fh-exploded__layer:has(> .fh-exploded__callout[aria-pressed=\"true\"]) .fh-exploded__lead::before",".fh-exploded__layer:has(> .fh-exploded__callout[aria-pressed=\"true\"]) .fh-exploded__callout",".fh-exploded__layer:has(> .fh-exploded__callout[aria-pressed=\"true\"]) .fh-exploded__num"],"css_files":["content/exploded-view.css"],"observed":["aria-pressed=true"],"markup_from":null},
 {"unit_id":"XPL","state_key":"rtl","selectors":["[dir=\"rtl\"] .fh-exploded__lead"],"css_files":["content/exploded-view.css"],"observed":["dir=rtl"],"markup_from":null},
-{"unit_id":"XPL-1.1","state_key":"default","selectors":[],"css_files":[],"observed":["index"],"markup_from":"XPL-1.1"},
-{"unit_id":"XPL-1.1","state_key":"pressed","selectors":[],"css_files":[],"observed":["aria-pressed=true"],"markup_from":"XPL-1.1"}
+{"unit_id":"XPL-1.1","state_key":"default","selectors":[],"css_files":[],"observed":["index"],"markup_from":"XPL-1.1"}
 ],
 "unknown": [
 

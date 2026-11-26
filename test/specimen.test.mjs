@@ -7,6 +7,8 @@ import { parse } from "node-html-parser";
 import { isPublic, categoryOf, release, pageStatus, heldLinks } from "../scripts/release.mjs";
 import { SPECIMEN_CATEGORIES, specimenPath, hasSpecimen, stageMode, NARROW_STAGE, entriesOf } from "../scripts/specimen.mjs";
 import { catalogPath } from "../scripts/addresses.mjs";
+import { PAGELESS_FAMILY_IDS } from "../scripts/pageless-families.mjs";
+import { categoryFamilyPath } from "../scripts/families.mjs";
 import { stageViolations, lintSite, stageFrameViolations, demoStageFrameViolations, retiredSpecimenClasses } from "../scripts/lint-site.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -69,8 +71,8 @@ expect([...NARROW_STAGE].sort().join(" ") === "CHO CKL FLD KVL TAG UPD" && !NARR
 // categories only, and every live family of each one (read from release.json itself) is in the Index.
 const full = JSON.parse(readFileSync(join(root, "dist/full/index.json"), "utf8"));
 const inCategories = full.families.filter((f) => SPECIMEN_CATEGORIES.includes(categoryOf(f.id)) && isPublic(f.id));
-// A family on a level has its family page instead, and an Index-only source is never published (specimen.mjs).
-const want = inCategories.filter((f) => !familyPage[f.id] && !f.page.startsWith("/index-only/"));
+// A family on a level has its family page there; a pageless family has a category family page (families.mjs).
+const want = inCategories.filter((f) => !familyPage[f.id] && !PAGELESS_FAMILY_IDS.has(f.id) && !f.page.startsWith("/index-only/"));
 const live = new Set(release.categories.filter((c) => c.status === "live").map((c) => c.key));
 for (const k of SPECIMEN_CATEGORIES) expect(live.has(k), `SPECIMEN_CATEGORIES names ${k}, which is not a live category`);
 const manifest = release.components.filter((c) => SPECIMEN_CATEGORIES.includes(c.category) && c.status === "live").map((c) => c.id).sort();
@@ -138,21 +140,36 @@ const cardPreviewTags = (html) => [...html.matchAll(/<div\b[^>]*\bclass="([^"]*)
   const classes = m[1].split(/\s+/).filter(Boolean);
   return classes.includes("site-stage") && classes.includes("site-stage--card");
 });
-// An Index-only source (site/index-sources) is never published, so it has no grid.
 const gridPages = [...new Set(want.map((f) => f.page))].filter((page) => !page.startsWith("/index-only/"));
 for (const page of gridPages) {
   const html = readFileSync(fileOf(page), "utf8"), main = html.match(/<main[\s\S]*<\/main>/)?.[0] ?? "";
   const fams = want.filter((f) => f.page === page);
   expect(attrs(html, "data-specimen-card").join(" ") === fams.map((f) => f.id).join(" "), `${page} grid cards: ${attrs(html, "data-specimen-card").join(" ")}, want ${fams.map((f) => f.id).join(" ")}`);
   for (const f of fams) expect(main.includes(`<a href="${specimenPath(f)}">`), `${page} grid: no link to ${specimenPath(f)}`);
-  // A page with keepSections (Motion) keeps its live demos beside the card; every other grid page drops them.
-  const keeps = /"keepSections":\s*true/.test(readFileSync(join(root, "site/pages", page, "index.html"), "utf8"));
+  const src = [join(root, "site/pages", page, "index.html"), join(root, "site/index-sources", ...page.split("/").filter(Boolean).slice(1), "index.html")]
+    .map((p) => (existsSync(p) ? readFileSync(p, "utf8") : "")).find((h) => h.includes("@meta"));
+  const keeps = /"keepSections":\s*true/.test(src ?? "");
   for (const f of fams) expect(keeps || !main.includes(`data-fh-id="${f.id}`), `${page}: grid page still shows the ${f.id} demo`);
   expect(new RegExp(`<noscript>[\\s\\S]*href="${specimenPath(fams[0])}"`).test(html), `${page}: grid page has no noscript link list`);
   const previews = cardPreviewTags(main);
   expect(previews.length === fams.length, `${page}: a card has no preview`);
   for (const f of fams) expect(previews.some((m) => m[2] === stageMode(f.markup)), `${page}: ${f.id} preview is not ${stageMode(f.markup)}`);
   expect(!/class="[^"]*site-specimen__(?:stage|preview)"/.test(main), `${page}: retired preview class`);
+}
+// Composite category pages: every pageless family is a card that opens its category family page.
+const pageless = full.families.filter((f) => PAGELESS_FAMILY_IDS.has(f.id) && isPublic(f.id));
+const catGrids = [...new Set(pageless.map((f) => f.page.replace(/^\/index-only/, "")))];
+for (const page of catGrids) {
+  const html = readFileSync(fileOf(page), "utf8"), main = html.match(/<main[\s\S]*<\/main>/)?.[0] ?? "";
+  const fams = pageless.filter((f) => f.page.replace(/^\/index-only/, "") === page).sort((a, b) => a.id.localeCompare(b.id));
+  expect(attrs(html, "data-specimen-card").join(" ") === fams.map((f) => f.id).join(" "), `${page} category grid: ${attrs(html, "data-specimen-card").join(" ")}`);
+  for (const f of fams) {
+    const href = categoryFamilyPath(page, f);
+    expect(main.includes(`<a href="${href}">`), `${page}: no link to ${href}`);
+    expect(existsSync(fileOf(href)), `${f.id}: category family page at ${href}`);
+    expect(readFileSync(fileOf(href), "utf8").includes("data-up-story"), `${href}: no unit story`);
+  }
+  for (const f of fams) expect(!main.includes(`data-fh-id="${f.id}`), `${page}: still shows the ${f.id} demo`);
 }
 // The stack pages (their card grids, the Drawer and Dropdown cards, the old-address map) left the site with
 // wave 1: their markup is an Index-only source (site/index-sources), never published. A family on a level has
@@ -163,7 +180,8 @@ for (const l of levels.levels) for (const f of l.families ?? []) {
   if (isPublic(f.id) && pageStatus(`/${l.key}/`) === "live") expect(existsSync(fileOf(path)), `${f.id}: no family page at ${path}`);
 }
 expect(levels.levels.find((l) => l.key === "components")?.families.some((f) => f.id === "DRP"), "DRP is not on Components");
-for (const page of ["/stacks/actions/", "/index-only/composites/actions/", "/index-only/stacks/actions/"]) expect(!existsSync(fileOf(page)), `${page}: an Index-only source was published`);
+for (const page of ["/stacks/actions/", "/index-only/composites/actions/", "/index-only/stacks/actions/"]) expect(!existsSync(fileOf(page)), `${page}: retired or index-only path was published`);
+for (const page of ["/composites/actions/", "/composites/content/", "/composites/navigation/", "/composites/overlays/"]) expect(existsSync(fileOf(page)), `${page}: composite category page is published`);
 
 // Foundations and Theming: every stage root carries an fh- class the public CSS defines, and no site- class.
 const pubCss = readFileSync(join(root, "dist/firehorse.css"), "utf8");
@@ -191,7 +209,8 @@ const landing = (layer) => `/${levels.levels.find((l) => l.layer === layer)?.key
 for (const file of ["dist/index.json", "dist/full/index.json"]) {
   const index = JSON.parse(readFileSync(join(root, file), "utf8"));
   for (const f of index.families) {
-    const want = familyPage[f.id] ? base + familyPage[f.id] : f.page.startsWith("/index-only/") ? base + landing(f.layer) : hasSpecimen(f.id) ? base + specimenPath(f) : `${base}${f.page}#${f.id}`;
+    const cat = f.page.replace(/^\/index-only/, "");
+    const want = familyPage[f.id] ? base + familyPage[f.id] : PAGELESS_FAMILY_IDS.has(f.id) ? base + categoryFamilyPath(cat, f) : f.page.startsWith("/index-only/") ? base + landing(f.layer) : hasSpecimen(f.id) ? base + specimenPath(f) : `${base}${f.page}#${f.id}`;
     expect(f.url === want, `${file}: ${f.id} url is ${f.url}, want ${want}`);
   }
 }

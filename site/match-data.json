@@ -1504,13 +1504,13 @@
         {
           "key": "read-only",
           "requirement": "required",
-          "coverage": "missing",
+          "coverage": "present",
           "markup": null
         },
         {
           "key": "loading",
           "requirement": "required",
-          "coverage": "missing",
+          "coverage": "present",
           "markup": null
         },
         {
@@ -1528,7 +1528,7 @@
         {
           "key": "required",
           "requirement": "required",
-          "coverage": "missing",
+          "coverage": "present",
           "markup": null
         },
         {
@@ -1540,7 +1540,7 @@
         {
           "key": "rtl",
           "requirement": "required",
-          "coverage": "missing",
+          "coverage": "present",
           "markup": null
         }
       ]
@@ -3930,13 +3930,13 @@
         "key": "read-only",
         "index_id": "FLD.read-only",
         "anchor": "#state-read-only",
-        "coverage": "missing"
+        "coverage": "present"
       },
       {
         "key": "loading",
         "index_id": "FLD.loading",
         "anchor": "#state-loading",
-        "coverage": "missing"
+        "coverage": "present"
       },
       {
         "key": "invalid",
@@ -3954,7 +3954,7 @@
         "key": "required",
         "index_id": "FLD.required",
         "anchor": "#state-required",
-        "coverage": "missing"
+        "coverage": "present"
       },
       {
         "key": "long-text",
@@ -3966,7 +3966,7 @@
         "key": "rtl",
         "index_id": "FLD.rtl",
         "anchor": "#state-rtl",
-        "coverage": "missing"
+        "coverage": "present"
       }
     ],
     "SEG": [

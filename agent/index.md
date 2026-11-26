@@ -57,49 +57,49 @@
 | `INV` | Invoice | composite | Invoice | 1 Sheet (3) · 2 Pay (1) | [open](https://firehorse.design/commerce/invoice/) |
 | `THM` | Brand theme file | setting | Theming | — | [open](https://firehorse.design/theming/brand-theme-file/) |
 | `THS` | Theme select | segment | Themes | 1 Select (1) · 2 Colour menu (1) | [open](https://firehorse.design/theming/theme-select/) |
-| `TML` | Timelines | composite | Timelines | 1 Timelines (4) · 2 Activity log (1) · 3 Entry (3) | [open](https://firehorse.design/pro/project-management/#TML) |
-| `CAL` | Calendar pickers | composite | Calendar | 1 Pickers (3) · 2 Inline (1) · 3 Booking (1) | [open](https://firehorse.design/pro/project-management/#CAL) |
-| `KEY` | Key fields | segment | Key fields | 1 Fields (4) · 2 Groups (1) | [open](https://firehorse.design/pro/keys/#KEY) |
+| `TML` | Timelines | composite | Timelines | 1 Timelines (4) · 2 Activity log (1) · 3 Entry (3) | [open](https://firehorse.design/pro/project-management/timelines/) |
+| `CAL` | Calendar pickers | composite | Calendar | 1 Pickers (3) · 2 Inline (1) · 3 Booking (1) | [open](https://firehorse.design/pro/project-management/calendar-pickers/) |
+| `KEY` | Key fields | segment | Key fields | 1 Fields (4) · 2 Groups (1) | [open](https://firehorse.design/pro/keys/key-fields/) |
 | `BTN` | Button | segment | Actions | 1 Solid (7) · 2 Quiet (6) · 3 States (3) · 4 Icon (4) · 5 Pill (2) · 6 Menu (5) | [open](https://firehorse.design/segments/button/) |
 | `ACT` | Action & link | segment | Actions | 1 Action (2) · 2 Link (2) · 3 Cue (2) | [open](https://firehorse.design/segments/link/) |
-| `MRK` | Markers | segment | Actions | 1 Markers (1) | [open](https://firehorse.design/segments/) |
+| `MRK` | Markers | segment | Actions | 1 Markers (1) | [open](https://firehorse.design/composites/actions/markers/) |
 | `BDG` | Badge | segment | Actions | 1 Label (4) · 2 Count (4) · 3 Dot (6) · 4 Key (3) | [open](https://firehorse.design/segments/badge/) |
 | `HDL` | Handle | segment | Actions | 1 Handle (2) | [open](https://firehorse.design/segments/handle/) |
 | `ACR` | Action rail | composite | Actions | 1 Action rail (3) | [open](https://firehorse.design/composites/action-rail/) |
-| `EYE` | Eyebrow pill | segment | Actions | 1 Lines (7) · 2 Shapes (4) · 3 Fills (4) · 4 Edges (2) · 5 Parts (4) · 6 Sentences (3) | [open](https://firehorse.design/segments/) |
+| `EYE` | Eyebrow pill | segment | Actions | 1 Lines (7) · 2 Shapes (4) · 3 Fills (4) · 4 Edges (2) · 5 Parts (4) · 6 Sentences (3) | [open](https://firehorse.design/composites/actions/eyebrow-pill/) |
 | `CHP` | Chips | segment | Actions | 1 Kinds (4) · 2 Parts (3) · 3 Chip cards (5) | [open](https://firehorse.design/segments/chip/) |
 | `CUB` | Cubes | segment | Actions | 1 Cubes (9) · 2 Cube cards (4) · 3 Facts list (1) | [open](https://firehorse.design/segments/cube/) |
 | `AVT` | Avatars | segment | Avatars | 1 Shapes (5) · 2 Presence (5) · 3 Lines (3) · 4 Generated (8) · 5 Groups (6) · 6 Kinds (6) | [open](https://firehorse.design/segments/avatar/) |
 | `HGR` | Heading group | composite | Content | 1 Heading group (4) · 2 Head (5) | [open](https://firehorse.design/composites/heading-group/) |
 | `MLN` | Meta line | composite | Content | 1 Meta line (4) | [open](https://firehorse.design/composites/meta-line/) |
-| `XPL` | Exploded view | composite | Content | 1 Exploded view (1) | [open](https://firehorse.design/composites/) |
-| `LGS` | Logo strip | composite | Content | 1 Logo strip (1) | [open](https://firehorse.design/composites/) |
-| `CRD` | Card in a ruled grid | composite | Content | — | [open](https://firehorse.design/composites/) |
-| `TIL` | Tiles | composite | Content | 1 Index tiles (2) · 2 Launch tiles (3) | [open](https://firehorse.design/composites/) |
+| `XPL` | Exploded view | composite | Content | 1 Exploded view (1) | [open](https://firehorse.design/composites/content/exploded-view/) |
+| `LGS` | Logo strip | composite | Content | 1 Logo strip (1) | [open](https://firehorse.design/composites/content/logo-strip/) |
+| `CRD` | Card in a ruled grid | composite | Content | — | [open](https://firehorse.design/composites/content/card-in-a-ruled-grid/) |
+| `TIL` | Tiles | composite | Content | 1 Index tiles (2) · 2 Launch tiles (3) | [open](https://firehorse.design/composites/content/tiles/) |
 | `NOD` | Node | segment | Content | 1 Dot (4) · 2 Icon (2) | [open](https://firehorse.design/segments/node/) |
 | `RAL` | Rail | segment | Content | 1 Line (3) · 2 State (2) | [open](https://firehorse.design/segments/rail/) |
 | `STM` | Stamp | segment | Content | 1 Time (3) · 2 Look (2) | [open](https://firehorse.design/segments/stamp/) |
-| `STA` | Stats strip | composite | Content | — | [open](https://firehorse.design/composites/) |
-| `CKL` | Checklist | composite | Content | — | [open](https://firehorse.design/composites/) |
-| `STP` | Steps | segment | Content | 1 Steps (1) · 2 Form steps (1) | [open](https://firehorse.design/segments/) |
-| `CAR` | Carousel | composite | Content | — | [open](https://firehorse.design/composites/) |
-| `LST` | List & timeline | composite | Content | 1 Row (8) | [open](https://firehorse.design/composites/) |
-| `FOL` | Text fold | segment | Content | 1 Text fold (3) | [open](https://firehorse.design/segments/) |
-| `IMS` | Image stack | composite | Content | 1 Image stack (2) · 2 Viewer (1) | [open](https://firehorse.design/composites/) |
-| `DET` | Code and divider | segment | Content | — | [open](https://firehorse.design/segments/) |
-| `TIR` | Pricing tiers | composite | Content | — | [open](https://firehorse.design/composites/) |
-| `FEA` | Features | composite | Content | — | [open](https://firehorse.design/composites/) |
-| `TST` | Testimonial | composite | Content | — | [open](https://firehorse.design/composites/) |
-| `TAB` | Tabs | composite | Bars & tabs | — | [open](https://firehorse.design/composites/) |
-| `NAV` | Navigation | composite | Bars & tabs | 1 Nav links (4) · 2 Search (1) · 3 Stepper (1) · 4 Pagination (1) · 5 Sidenav (2) | [open](https://firehorse.design/composites/) |
-| `MEG` | Mega panel | composite | Drawers & menus | 1 Default (1) · 2 Headed (1) · 3 Tile panel (1) | [open](https://firehorse.design/composites/) |
-| `DRW` | Drawer | composite | Drawers & menus | 1 Drawer (1) | [open](https://firehorse.design/composites/) |
+| `STA` | Stats strip | composite | Content | — | [open](https://firehorse.design/composites/content/stats-strip/) |
+| `CKL` | Checklist | composite | Content | — | [open](https://firehorse.design/composites/content/checklist/) |
+| `STP` | Steps | segment | Content | 1 Steps (1) · 2 Form steps (1) | [open](https://firehorse.design/composites/content/steps/) |
+| `CAR` | Carousel | composite | Content | — | [open](https://firehorse.design/composites/content/carousel/) |
+| `LST` | List & timeline | composite | Content | 1 Row (8) | [open](https://firehorse.design/composites/content/list-and-timeline/) |
+| `FOL` | Text fold | segment | Content | 1 Text fold (3) | [open](https://firehorse.design/composites/content/text-fold/) |
+| `IMS` | Image stack | composite | Content | 1 Image stack (2) · 2 Viewer (1) | [open](https://firehorse.design/composites/content/image-stack/) |
+| `DET` | Code and divider | segment | Content | — | [open](https://firehorse.design/composites/content/code-and-divider/) |
+| `TIR` | Pricing tiers | composite | Content | — | [open](https://firehorse.design/composites/content/pricing-tiers/) |
+| `FEA` | Features | composite | Content | — | [open](https://firehorse.design/composites/content/features/) |
+| `TST` | Testimonial | composite | Content | — | [open](https://firehorse.design/composites/content/testimonial/) |
+| `TAB` | Tabs | composite | Bars & tabs | — | [open](https://firehorse.design/composites/navigation/tabs/) |
+| `NAV` | Navigation | composite | Bars & tabs | 1 Nav links (4) · 2 Search (1) · 3 Stepper (1) · 4 Pagination (1) · 5 Sidenav (2) | [open](https://firehorse.design/composites/navigation/navigation/) |
+| `MEG` | Mega panel | composite | Drawers & menus | 1 Default (1) · 2 Headed (1) · 3 Tile panel (1) | [open](https://firehorse.design/composites/navigation/mega-panel/) |
+| `DRW` | Drawer | composite | Drawers & menus | 1 Drawer (1) | [open](https://firehorse.design/composites/navigation/drawer/) |
 | `DRP` | Menu | component | Drawers & menus | 1 Default (2) · 2 Tile menu (1) · 3 Context menu (1) · 4 Rich menu (1) | [open](https://firehorse.design/components/menus-as-rows/) |
-| `ACC` | Accordion | composite | Overlays & feedback | — | [open](https://firehorse.design/composites/) |
-| `DLG` | Dialog, menu, toast | composite | Overlays & feedback | — | [open](https://firehorse.design/composites/) |
+| `ACC` | Accordion | composite | Overlays & feedback | — | [open](https://firehorse.design/composites/overlays/accordion/) |
+| `DLG` | Dialog, menu, toast | composite | Overlays & feedback | — | [open](https://firehorse.design/composites/overlays/dialog-menu-toast/) |
 | `IND` | Indicator | segment | Overlays & feedback | 1 Spinner (2) · 2 Skeleton (3) · 3 Progress (3) · 4 Meter (3) · 5 Ring (2) | [open](https://firehorse.design/segments/indicator/) |
-| `FBK` | Feedback | segment | Overlays & feedback | — | [open](https://firehorse.design/segments/) |
-| `EMP` | Empty state & banner | composite | Overlays & feedback | 1 Banner (2) · 2 Notice (4) | [open](https://firehorse.design/composites/) |
+| `FBK` | Feedback | segment | Overlays & feedback | — | [open](https://firehorse.design/composites/overlays/feedback/) |
+| `EMP` | Empty state & banner | composite | Overlays & feedback | 1 Banner (2) · 2 Notice (4) | [open](https://firehorse.design/composites/overlays/empty-state-and-banner/) |
 
 ## NEU · Neutral ramp
 
@@ -4231,15 +4231,15 @@ Classes: `fh-exploded` `fh-exploded__head` `fh-exploded__title` `fh-exploded__me
   <ol class="fh-exploded__layers">
     <li class="fh-exploded__layer" data-layer="tokens">
       <span class="fh-exploded__pill" aria-hidden="true">05 · Tokens</span>
-      <div class="fh-exploded__plate"><span class="fh-exploded__plate-name">05 · Tokens</span><ul class="fh-exploded__chips"><li class="fh-exploded__chip"><i style="background: var(--fh-color-primary)"></i>--fh-color-primary</li><li class="fh-exploded__chip"><i style="background: var(--fh-color-on-primary)"></i>--fh-color-on-primary</li><li class="fh-exploded__chip">--fh-size-control</li><li class="fh-exploded__chip">--fh-size-control-pad</li><li class="fh-exploded__chip">--fh-size-control-caps</li><li class="fh-exploded__chip">--fh-radius-sm</li><li class="fh-exploded__chip">--fh-border-thin</li></ul></div>
+      <div class="fh-exploded__plate"><span class="fh-exploded__plate-name">05 · Tokens</span><ul class="fh-exploded__chips"><li class="fh-exploded__chip"><i aria-hidden="true" style="background: var(--fh-color-primary)"></i>--fh-color-primary</li><li class="fh-exploded__chip"><i aria-hidden="true" style="background: var(--fh-color-on-primary)"></i>--fh-color-on-primary</li><li class="fh-exploded__chip">--fh-size-control</li><li class="fh-exploded__chip">--fh-size-control-pad</li><li class="fh-exploded__chip">--fh-size-control-caps</li><li class="fh-exploded__chip">--fh-radius-sm</li><li class="fh-exploded__chip">--fh-border-thin</li></ul></div>
       <span class="fh-exploded__lead" aria-hidden="true"></span>
-      <button class="fh-exploded__callout" type="button" aria-pressed="false"><span class="fh-exploded__num">05</span><span class="fh-exploded__text"><b class="fh-exploded__name">Tokens <small>What it reads</small></b><span class="fh-exploded__note">Fill <code>--fh-color-primary</code>, text <code>--fh-color-on-primary</code>, height <code>--fh-size-control</code>, corner <code>--fh-radius-sm</code>. Theme it with the --fh-button-* knobs.</span></span></button>
+      <button class="fh-exploded__callout" type="button" aria-pressed="false"><span class="fh-exploded__num" style="color: var(--fh-color-text-strong)">05</span><span class="fh-exploded__text"><b class="fh-exploded__name">Tokens <small>What it reads</small></b><span class="fh-exploded__note">Fill <code>--fh-color-primary</code>, text <code>--fh-color-on-primary</code>, height <code>--fh-size-control</code>, corner <code>--fh-radius-sm</code>. Theme it with the --fh-button-* knobs.</span></span></button>
     </li>
     <li class="fh-exploded__layer" data-layer="classes">
       <span class="fh-exploded__pill" aria-hidden="true">04 · Classes</span>
-      <div class="fh-exploded__plate"><span class="fh-exploded__plate-name">04 · Classes and attributes</span><ul class="fh-exploded__chips"><li class="fh-exploded__chip" data-on>.fh-button</li><li class="fh-exploded__chip">--soft</li><li class="fh-exploded__chip">--etched</li><li class="fh-exploded__chip">--ghost</li><li class="fh-exploded__chip">--pill</li><li class="fh-exploded__chip">--icon</li><li class="fh-exploded__chip">[data-tone]</li><li class="fh-exploded__chip" data-on>[data-fh-size]</li></ul></div>
+      <div class="fh-exploded__plate"><span class="fh-exploded__plate-name">04 · Classes and attributes</span><ul class="fh-exploded__chips"><li class="fh-exploded__chip">.fh-button</li><li class="fh-exploded__chip">--soft</li><li class="fh-exploded__chip">--etched</li><li class="fh-exploded__chip">--ghost</li><li class="fh-exploded__chip">--pill</li><li class="fh-exploded__chip">--icon</li><li class="fh-exploded__chip">[data-tone]</li><li class="fh-exploded__chip">[data-fh-size]</li></ul></div>
       <span class="fh-exploded__lead" aria-hidden="true"></span>
-      <button class="fh-exploded__callout" type="button" aria-pressed="false"><span class="fh-exploded__num">04</span><span class="fh-exploded__text"><b class="fh-exploded__name">Classes and attributes <small>How you pick it</small></b><span class="fh-exploded__note">One class, <code>.fh-button</code>. Style --soft, --etched, --ghost; shape --pill, --icon. Tone by <code>data-tone</code>, size by <code>data-fh-size</code>. No size classes.</span></span></button>
+      <button class="fh-exploded__callout" type="button" aria-pressed="false"><span class="fh-exploded__num" style="color: var(--fh-color-text-strong)">04</span><span class="fh-exploded__text"><b class="fh-exploded__name">Classes and attributes <small>How you pick it</small></b><span class="fh-exploded__note">One class, <code>.fh-button</code>. Style --soft, --etched, --ghost; shape --pill, --icon. Tone by <code>data-tone</code>, size by <code>data-fh-size</code>. No size classes.</span></span></button>
     </li>
     <li class="fh-exploded__layer" data-layer="markup">
       <span class="fh-exploded__pill" aria-hidden="true">03 · Markup</span>
@@ -4248,19 +4248,19 @@ Classes: `fh-exploded` `fh-exploded__head` `fh-exploded__title` `fh-exploded__me
   &lt;span <b>class</b>=<em>"fh-roll"</em>&gt;Discuss a project&lt;/span&gt;
 &lt;/a&gt;</pre></div>
       <span class="fh-exploded__lead" aria-hidden="true"></span>
-      <button class="fh-exploded__callout" type="button" aria-pressed="true"><span class="fh-exploded__num">03</span><span class="fh-exploded__text"><b class="fh-exploded__name">Markup <small>What you write</small></b><span class="fh-exploded__note">An <code>a</code> or a <code>button</code> with the class and its Index ID in <code>data-fh</code>, so the audit can trace it. The label sits in <code>fh-roll</code>.</span></span></button>
+      <button class="fh-exploded__callout" type="button" aria-pressed="false"><span class="fh-exploded__num" style="color: var(--fh-color-text-strong)">03</span><span class="fh-exploded__text"><b class="fh-exploded__name">Markup <small>What you write</small></b><span class="fh-exploded__note">An <code>a</code> or a <code>button</code> with the class and its Index ID in <code>data-fh</code>, so the audit can trace it. The label sits in <code>fh-roll</code>.</span></span></button>
     </li>
     <li class="fh-exploded__layer" data-layer="anatomy">
       <span class="fh-exploded__pill" aria-hidden="true">02 · Anatomy</span>
       <div class="fh-exploded__plate"><span class="fh-exploded__plate-name">02 · Anatomy</span><div class="fh-exploded__anatomy" data-label="Frame · .fh-button" data-note="Radius · --fh-radius-sm"><span class="fh-exploded__rail">Control rail</span><span class="fh-exploded__part">Label · .fh-roll</span></div></div>
       <span class="fh-exploded__lead" aria-hidden="true"></span>
-      <button class="fh-exploded__callout" type="button" aria-pressed="false"><span class="fh-exploded__num">02</span><span class="fh-exploded__text"><b class="fh-exploded__name">Anatomy <small>What it is made of</small></b><span class="fh-exploded__note">A frame on the control rail and a label in mono caps. Solid text buttons add the up-right arrow on their own.</span></span></button>
+      <button class="fh-exploded__callout" type="button" aria-pressed="false"><span class="fh-exploded__num" style="color: var(--fh-color-text-strong)">02</span><span class="fh-exploded__text"><b class="fh-exploded__name">Anatomy <small>What it is made of</small></b><span class="fh-exploded__note">A frame on the control rail and a label in mono caps. Solid text buttons add the up-right arrow on their own.</span></span></button>
     </li>
     <li class="fh-exploded__layer fh-exploded__layer--base" data-layer="rendered">
       <span class="fh-exploded__pill" aria-hidden="true">01 · Rendered</span>
       <div class="fh-exploded__plate"><span class="fh-exploded__plate-name">01 · Rendered</span><a class="fh-button" href="#c-exploded-view" tabindex="-1" data-fh="BTN-1.1" data-fh-slot="stage"><span class="fh-roll">Discuss a project</span></a></div>
       <span class="fh-exploded__lead" aria-hidden="true"></span>
-      <button class="fh-exploded__callout" type="button" aria-pressed="false"><span class="fh-exploded__num">01</span><span class="fh-exploded__text"><b class="fh-exploded__name">Rendered <small>What people see</small></b><span class="fh-exploded__note">BTN-1.1 Solid at M, live, in the page's scheme.</span></span></button>
+      <button class="fh-exploded__callout" type="button" aria-pressed="false"><span class="fh-exploded__num" style="color: var(--fh-color-text-strong)">01</span><span class="fh-exploded__text"><b class="fh-exploded__name">Rendered <small>What people see</small></b><span class="fh-exploded__note">BTN-1.1 Solid at M, live, in the page's scheme.</span></span></button>
     </li>
   </ol>
 </section>
@@ -4295,7 +4295,7 @@ Layer: composite. Slots: `meta` `title` `body` `value` `link` `media` `chips`.
 
 Classes: `fh-grid` `fh-grid--ruled` `fh-grid--etched` `fh-card` `fh-card__meta` `fh-card__title` `fh-card__body` `fh-card__footer` `fh-card__price` `fh-action`
 
-Markup: see [components.md](components.md) or copy from https://firehorse.design/composites/.
+Markup: see [components.md](components.md) or copy from https://firehorse.design/composites/content/card-in-a-ruled-grid/.
 
 ## TIL · Tiles
 
@@ -4501,7 +4501,7 @@ Layer: composite.
 
 Classes: `fh-stats`
 
-Markup: see [components.md](components.md) or copy from https://firehorse.design/composites/.
+Markup: see [components.md](components.md) or copy from https://firehorse.design/composites/content/stats-strip/.
 
 ## CKL · Checklist
 
@@ -4509,7 +4509,7 @@ Layer: composite.
 
 Classes: `fh-checklist`
 
-Markup: see [components.md](components.md) or copy from https://firehorse.design/composites/.
+Markup: see [components.md](components.md) or copy from https://firehorse.design/composites/content/checklist/.
 
 ## STP · Steps
 
@@ -4561,7 +4561,7 @@ Layer: composite. Slots: `body` `count`.
 
 Classes: `fh-carousel` `fh-carousel__track` `fh-carousel__slide` `fh-label` `fh-stats` `fh-carousel__count`
 
-Markup: see [components.md](components.md) or copy from https://firehorse.design/composites/.
+Markup: see [components.md](components.md) or copy from https://firehorse.design/composites/content/carousel/.
 
 ## LST · List & timeline
 
@@ -4704,7 +4704,7 @@ Layer: segment.
 
 Classes: `fh-vcluster` `fh-vcluster--lg` `fh-divider` `fh-code` `fh-button` `fh-button--ghost` `fh-body-sm` `fh-muted` `fh-badge` `fh-badge--key`
 
-Markup: see [components.md](components.md) or copy from https://firehorse.design/segments/.
+Markup: see [components.md](components.md) or copy from https://firehorse.design/composites/content/code-and-divider/.
 
 ## TIR · Pricing tiers
 
@@ -4714,7 +4714,7 @@ Layer: composite. Slots: `media` `name` `sub` `body` `items` `note`.
 
 Classes: `fh-tiers` `fh-tier` `fh-tier__head` `fh-tier__cube` `fh-icon` `fh-tier__name` `fh-tier__pitch` `fh-tier__price` `fh-tier__note` `fh-checklist` `fh-tier__foot`
 
-Markup: see [components.md](components.md) or copy from https://firehorse.design/composites/.
+Markup: see [components.md](components.md) or copy from https://firehorse.design/composites/content/pricing-tiers/.
 
 ## FEA · Features
 
@@ -4722,7 +4722,7 @@ Layer: composite. Slots: `icon`.
 
 Classes: `fh-grid` `fh-feature` `fh-feature__icon`
 
-Markup: see [components.md](components.md) or copy from https://firehorse.design/composites/.
+Markup: see [components.md](components.md) or copy from https://firehorse.design/composites/content/features/.
 
 ## TST · Testimonial
 
@@ -4730,7 +4730,7 @@ Layer: composite.
 
 Classes: `fh-testimonial` `fh-person` `fh-avatar` `fh-avatar--circle` `fh-person__text`
 
-Markup: see [components.md](components.md) or copy from https://firehorse.design/composites/.
+Markup: see [components.md](components.md) or copy from https://firehorse.design/composites/content/testimonial/.
 
 ## TAB · Tabs
 
@@ -4740,7 +4740,7 @@ Layer: composite.
 
 Classes: `fh-vcluster` `fh-vcluster--lg` `fh-tabs` `fh-tabs--mono`
 
-Markup: see [components.md](components.md) or copy from https://firehorse.design/composites/.
+Markup: see [components.md](components.md) or copy from https://firehorse.design/composites/navigation/tabs/.
 
 ## NAV · Navigation
 
@@ -5120,7 +5120,7 @@ Layer: composite.
 
 Classes: `fh-accordion`
 
-Markup: see [components.md](components.md) or copy from https://firehorse.design/composites/.
+Markup: see [components.md](components.md) or copy from https://firehorse.design/composites/overlays/accordion/.
 
 ## DLG · Dialog, menu, toast
 
@@ -5130,7 +5130,7 @@ Layer: composite. Slots: `body` `actions`.
 
 Classes: `fh-hcluster` `fh-button` `fh-button--etched` `fh-button--ghost` `fh-vcluster` `fh-toast` `fh-toast__body` `fh-close` `fh-link` `fh-toast__action` `fh-toast__description` `fh-menu` `fh-dialog` `fh-dialog__header` `fh-vcluster--xs` `fh-label` `fh-h5` `fh-dialog__body` `fh-body` `fh-dialog__footer` `fh-dialog--sheet` `fh-check` `fh-switch` `fh-dl`
 
-Markup: see [components.md](components.md) or copy from https://firehorse.design/composites/.
+Markup: see [components.md](components.md) or copy from https://firehorse.design/composites/overlays/dialog-menu-toast/.
 
 ## IND · Indicator
 
@@ -5236,7 +5236,7 @@ Layer: segment.
 
 Classes: `fh-grid` `fh-vcluster` `fh-alert` `fh-alert__title` `fh-alert__actions` `fh-button` `fh-close` `fh-vcluster--lg` `fh-field` `fh-field__label` `fh-field__value` `fh-progress` `fh-meter` `fh-hcluster` `fh-ring` `fh-spinner` `fh-button--icon` `fh-button--etched` `fh-skeleton` `fh-skeleton--circle` `fh-skeleton--block`
 
-Markup: see [components.md](components.md) or copy from https://firehorse.design/segments/.
+Markup: see [components.md](components.md) or copy from https://firehorse.design/composites/overlays/feedback/.
 
 ## EMP · Empty state & banner
 

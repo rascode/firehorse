@@ -164,7 +164,175 @@
    "source_type": null
   },
   {
+   "path": "/composites/actions/",
+   "status": "live",
+   "depth": 1,
+   "source_type": null
+  },
+  {
+   "path": "/composites/actions/eyebrow-pill/",
+   "status": "live",
+   "depth": 2,
+   "source_type": null
+  },
+  {
+   "path": "/composites/actions/markers/",
+   "status": "live",
+   "depth": 2,
+   "source_type": null
+  },
+  {
+   "path": "/composites/avatars/",
+   "status": "live",
+   "depth": 1,
+   "source_type": null
+  },
+  {
+   "path": "/composites/avatars/social-card/",
+   "status": "hold",
+   "depth": 2,
+   "source_type": null
+  },
+  {
    "path": "/composites/choice/",
+   "status": "live",
+   "depth": 2,
+   "source_type": null
+  },
+  {
+   "path": "/composites/content/",
+   "status": "live",
+   "depth": 1,
+   "source_type": null
+  },
+  {
+   "path": "/composites/content/card-catalog/",
+   "status": "hold",
+   "depth": 2,
+   "source_type": null
+  },
+  {
+   "path": "/composites/content/card-in-a-ruled-grid/",
+   "status": "live",
+   "depth": 2,
+   "source_type": null
+  },
+  {
+   "path": "/composites/content/carousel/",
+   "status": "live",
+   "depth": 2,
+   "source_type": null
+  },
+  {
+   "path": "/composites/content/chat/",
+   "status": "hold",
+   "depth": 2,
+   "source_type": null
+  },
+  {
+   "path": "/composites/content/checklist/",
+   "status": "live",
+   "depth": 2,
+   "source_type": null
+  },
+  {
+   "path": "/composites/content/code-and-divider/",
+   "status": "live",
+   "depth": 2,
+   "source_type": null
+  },
+  {
+   "path": "/composites/content/dither/",
+   "status": "hold",
+   "depth": 2,
+   "source_type": null
+  },
+  {
+   "path": "/composites/content/exploded-view/",
+   "status": "live",
+   "depth": 2,
+   "source_type": null
+  },
+  {
+   "path": "/composites/content/features/",
+   "status": "live",
+   "depth": 2,
+   "source_type": null
+  },
+  {
+   "path": "/composites/content/image-stack/",
+   "status": "live",
+   "depth": 2,
+   "source_type": null
+  },
+  {
+   "path": "/composites/content/list-and-timeline/",
+   "status": "live",
+   "depth": 2,
+   "source_type": null
+  },
+  {
+   "path": "/composites/content/logo-strip/",
+   "status": "live",
+   "depth": 2,
+   "source_type": null
+  },
+  {
+   "path": "/composites/content/member-card/",
+   "status": "hold",
+   "depth": 2,
+   "source_type": null
+  },
+  {
+   "path": "/composites/content/pricing-tiers/",
+   "status": "live",
+   "depth": 2,
+   "source_type": null
+  },
+  {
+   "path": "/composites/content/speed-blur/",
+   "status": "hold",
+   "depth": 2,
+   "source_type": null
+  },
+  {
+   "path": "/composites/content/stacking-deck/",
+   "status": "hold",
+   "depth": 2,
+   "source_type": null
+  },
+  {
+   "path": "/composites/content/stats-strip/",
+   "status": "live",
+   "depth": 2,
+   "source_type": null
+  },
+  {
+   "path": "/composites/content/steps/",
+   "status": "live",
+   "depth": 2,
+   "source_type": null
+  },
+  {
+   "path": "/composites/content/story-card/",
+   "status": "hold",
+   "depth": 2,
+   "source_type": null
+  },
+  {
+   "path": "/composites/content/testimonial/",
+   "status": "live",
+   "depth": 2,
+   "source_type": null
+  },
+  {
+   "path": "/composites/content/text-fold/",
+   "status": "live",
+   "depth": 2,
+   "source_type": null
+  },
+  {
+   "path": "/composites/content/tiles/",
    "status": "live",
    "depth": 2,
    "source_type": null
@@ -632,6 +800,60 @@
    "source_type": null
   },
   {
+   "path": "/composites/navigation/",
+   "status": "live",
+   "depth": 1,
+   "source_type": null
+  },
+  {
+   "path": "/composites/navigation/drawer/",
+   "status": "live",
+   "depth": 2,
+   "source_type": null
+  },
+  {
+   "path": "/composites/navigation/floating-action-bar/",
+   "status": "hold",
+   "depth": 2,
+   "source_type": null
+  },
+  {
+   "path": "/composites/navigation/floating-bar/",
+   "status": "hold",
+   "depth": 2,
+   "source_type": null
+  },
+  {
+   "path": "/composites/navigation/mega-panel/",
+   "status": "live",
+   "depth": 2,
+   "source_type": null
+  },
+  {
+   "path": "/composites/navigation/navigation/",
+   "status": "live",
+   "depth": 2,
+   "source_type": null
+  },
+  {
+   "path": "/composites/navigation/profile-picker/",
+   "status": "hold",
+   "depth": 2,
+   "source_type": null
+  },
+  {
+   "path": "/composites/navigation/tab-bar/",
+   "status": "hold",
+   "depth": 2,
+   "source_type": null
+  },
+  {
+   "path": "/composites/navigation/tabs/",
+   "status": "live",
+   "depth": 2,
+   "source_type": null
+  },
+  {
    "path": "/composites/notice/",
    "status": "live",
    "depth": 2,
@@ -710,6 +932,36 @@
    "source_type": null
   },
   {
+   "path": "/composites/overlays/",
+   "status": "live",
+   "depth": 1,
+   "source_type": null
+  },
+  {
+   "path": "/composites/overlays/accordion/",
+   "status": "live",
+   "depth": 2,
+   "source_type": null
+  },
+  {
+   "path": "/composites/overlays/dialog-menu-toast/",
+   "status": "live",
+   "depth": 2,
+   "source_type": null
+  },
+  {
+   "path": "/composites/overlays/empty-state-and-banner/",
+   "status": "live",
+   "depth": 2,
+   "source_type": null
+  },
+  {
+   "path": "/composites/overlays/feedback/",
+   "status": "live",
+   "depth": 2,
+   "source_type": null
+  },
+  {
    "path": "/composites/row/",
    "status": "live",
    "depth": 2,
@@ -761,6 +1013,12 @@
    "path": "/composites/row/row/switch/",
    "status": "live",
    "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/composites/sections/",
+   "status": "hold",
+   "depth": 1,
    "source_type": null
   },
   {
@@ -1076,9 +1334,27 @@
    "source_type": null
   },
   {
+   "path": "/pro/keys/key-fields/",
+   "status": "live",
+   "depth": 2,
+   "source_type": null
+  },
+  {
    "path": "/pro/project-management/",
    "status": "live",
    "depth": 1,
+   "source_type": null
+  },
+  {
+   "path": "/pro/project-management/calendar-pickers/",
+   "status": "live",
+   "depth": 2,
+   "source_type": null
+  },
+  {
+   "path": "/pro/project-management/timelines/",
+   "status": "live",
+   "depth": 2,
    "source_type": null
   },
   {

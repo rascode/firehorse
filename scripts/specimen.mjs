@@ -17,6 +17,7 @@ import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { join, dirname, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import { showAll, isPublic, shownStatus, tierOf, categoryOf, chip, stageOf, previewChip } from "./release.mjs";
+import { PAGELESS_FAMILY_IDS } from "./pageless-families.mjs";
 import { LAYOUT, isBlock } from "./fh-tag.mjs";
 import { statesSection } from "./states-section.mjs";
 import { unitStory } from "./unit-page.mjs";
@@ -440,7 +441,7 @@ ${values.map((v) => `            <tr><td><code>${esc(v.name)}</code></td><td><co
 /** The families of one docs page that get specimens in this build, in Index order. */
 // A family with a level family page (scripts/families.mjs: /tokens/spacing/, /parts/buttons/ …) has no old specimen page.
 const levelIds = new Set(JSON.parse(readFileSync(join(root, "site/levels.json"), "utf8")).levels.flatMap((l) => (l.families ?? []).map((f) => f.id)));
-const familiesFor = (index, path) => index.families.filter((f) => f.page === path && hasSpecimen(f.id) && shown(f.id) && !levelIds.has(f.id));
+const familiesFor = (index, path) => index.families.filter((f) => f.page === path && hasSpecimen(f.id) && shown(f.id) && !levelIds.has(f.id) && !PAGELESS_FAMILY_IDS.has(f.id));
 
 /** A category asset path, root-relative. A path with no leading slash gets one (`data-demo.js` → `/data-demo.js`). */
 const rootRel = (href) => {

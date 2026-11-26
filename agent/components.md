@@ -1238,7 +1238,7 @@ States, on its page at `#state-<key>` with sub-ID `AUT.<key>`: `default`, `hover
 
 The "Required" chip comes from the input's own `required` attribute and settles to "Done" once the field is valid. Errors only show after the visitor has interacted, or at once with `aria-invalid="true"` (for errors the server sends back).
 
-States, on its page at `#state-<key>` with sub-ID `FLD.<key>`: `default`, `hover` (`:hover`), `focus-visible` (`:focus-visible` or `:focus-within`), `pressed` (`:active` or `[aria-pressed="true"]`), `disabled` (`:disabled` or `[disabled]` or `[aria-disabled="true"]`), `invalid` (`:user-invalid` or `[aria-invalid="true"]`), `valid` (`[data-state="met"]`), `long-text`. Missing (no CSS yet): `read-only`, `loading`, `required`, `rtl`.
+States, on its page at `#state-<key>` with sub-ID `FLD.<key>`: `default`, `hover` (`:hover`), `focus-visible` (`:focus-visible` or `:focus-within`), `pressed` (`:active` or `[aria-pressed="true"]`), `disabled` (`:disabled` or `[disabled]` or `[aria-disabled="true"]`), `read-only` (`:read-only` or `[readonly]` or `[aria-readonly="true"]`), `loading` (`[aria-busy="true"]` or `[data-state="loading"]`), `invalid` (`:user-invalid` or `[aria-invalid="true"]`), `valid` (`[data-state="met"]`), `required` (`:required` or `[required]` or `[aria-required="true"]`), `long-text`, `rtl` (`[dir="rtl"]` or `:dir(rtl)`).
 
 ```html
 <!-- FLD-1.1 · Labelled field › Required -->
@@ -2874,15 +2874,15 @@ States, on its page at `#state-<key>` with sub-ID `XPL.<key>`: `default`, `hover
   <ol class="fh-exploded__layers">
     <li class="fh-exploded__layer" data-layer="tokens">
       <span class="fh-exploded__pill" aria-hidden="true">05 · Tokens</span>
-      <div class="fh-exploded__plate"><span class="fh-exploded__plate-name">05 · Tokens</span><ul class="fh-exploded__chips"><li class="fh-exploded__chip"><i style="background: var(--fh-color-primary)"></i>--fh-color-primary</li><li class="fh-exploded__chip"><i style="background: var(--fh-color-on-primary)"></i>--fh-color-on-primary</li><li class="fh-exploded__chip">--fh-size-control</li><li class="fh-exploded__chip">--fh-size-control-pad</li><li class="fh-exploded__chip">--fh-size-control-caps</li><li class="fh-exploded__chip">--fh-radius-sm</li><li class="fh-exploded__chip">--fh-border-thin</li></ul></div>
+      <div class="fh-exploded__plate"><span class="fh-exploded__plate-name">05 · Tokens</span><ul class="fh-exploded__chips"><li class="fh-exploded__chip"><i aria-hidden="true" style="background: var(--fh-color-primary)"></i>--fh-color-primary</li><li class="fh-exploded__chip"><i aria-hidden="true" style="background: var(--fh-color-on-primary)"></i>--fh-color-on-primary</li><li class="fh-exploded__chip">--fh-size-control</li><li class="fh-exploded__chip">--fh-size-control-pad</li><li class="fh-exploded__chip">--fh-size-control-caps</li><li class="fh-exploded__chip">--fh-radius-sm</li><li class="fh-exploded__chip">--fh-border-thin</li></ul></div>
       <span class="fh-exploded__lead" aria-hidden="true"></span>
-      <button class="fh-exploded__callout" type="button" aria-pressed="false"><span class="fh-exploded__num">05</span><span class="fh-exploded__text"><b class="fh-exploded__name">Tokens <small>What it reads</small></b><span class="fh-exploded__note">Fill <code>--fh-color-primary</code>, text <code>--fh-color-on-primary</code>, height <code>--fh-size-control</code>, corner <code>--fh-radius-sm</code>. Theme it with the --fh-button-* knobs.</span></span></button>
+      <button class="fh-exploded__callout" type="button" aria-pressed="false"><span class="fh-exploded__num" style="color: var(--fh-color-text-strong)">05</span><span class="fh-exploded__text"><b class="fh-exploded__name">Tokens <small>What it reads</small></b><span class="fh-exploded__note">Fill <code>--fh-color-primary</code>, text <code>--fh-color-on-primary</code>, height <code>--fh-size-control</code>, corner <code>--fh-radius-sm</code>. Theme it with the --fh-button-* knobs.</span></span></button>
     </li>
     <li class="fh-exploded__layer" data-layer="classes">
       <span class="fh-exploded__pill" aria-hidden="true">04 · Classes</span>
-      <div class="fh-exploded__plate"><span class="fh-exploded__plate-name">04 · Classes and attributes</span><ul class="fh-exploded__chips"><li class="fh-exploded__chip" data-on>.fh-button</li><li class="fh-exploded__chip">--soft</li><li class="fh-exploded__chip">--etched</li><li class="fh-exploded__chip">--ghost</li><li class="fh-exploded__chip">--pill</li><li class="fh-exploded__chip">--icon</li><li class="fh-exploded__chip">[data-tone]</li><li class="fh-exploded__chip" data-on>[data-fh-size]</li></ul></div>
+      <div class="fh-exploded__plate"><span class="fh-exploded__plate-name">04 · Classes and attributes</span><ul class="fh-exploded__chips"><li class="fh-exploded__chip">.fh-button</li><li class="fh-exploded__chip">--soft</li><li class="fh-exploded__chip">--etched</li><li class="fh-exploded__chip">--ghost</li><li class="fh-exploded__chip">--pill</li><li class="fh-exploded__chip">--icon</li><li class="fh-exploded__chip">[data-tone]</li><li class="fh-exploded__chip">[data-fh-size]</li></ul></div>
       <span class="fh-exploded__lead" aria-hidden="true"></span>
-      <button class="fh-exploded__callout" type="button" aria-pressed="false"><span class="fh-exploded__num">04</span><span class="fh-exploded__text"><b class="fh-exploded__name">Classes and attributes <small>How you pick it</small></b><span class="fh-exploded__note">One class, <code>.fh-button</code>. Style --soft, --etched, --ghost; shape --pill, --icon. Tone by <code>data-tone</code>, size by <code>data-fh-size</code>. No size classes.</span></span></button>
+      <button class="fh-exploded__callout" type="button" aria-pressed="false"><span class="fh-exploded__num" style="color: var(--fh-color-text-strong)">04</span><span class="fh-exploded__text"><b class="fh-exploded__name">Classes and attributes <small>How you pick it</small></b><span class="fh-exploded__note">One class, <code>.fh-button</code>. Style --soft, --etched, --ghost; shape --pill, --icon. Tone by <code>data-tone</code>, size by <code>data-fh-size</code>. No size classes.</span></span></button>
     </li>
     <li class="fh-exploded__layer" data-layer="markup">
       <span class="fh-exploded__pill" aria-hidden="true">03 · Markup</span>
@@ -2891,19 +2891,19 @@ States, on its page at `#state-<key>` with sub-ID `XPL.<key>`: `default`, `hover
   &lt;span <b>class</b>=<em>"fh-roll"</em>&gt;Discuss a project&lt;/span&gt;
 &lt;/a&gt;</pre></div>
       <span class="fh-exploded__lead" aria-hidden="true"></span>
-      <button class="fh-exploded__callout" type="button" aria-pressed="true"><span class="fh-exploded__num">03</span><span class="fh-exploded__text"><b class="fh-exploded__name">Markup <small>What you write</small></b><span class="fh-exploded__note">An <code>a</code> or a <code>button</code> with the class and its Index ID in <code>data-fh</code>, so the audit can trace it. The label sits in <code>fh-roll</code>.</span></span></button>
+      <button class="fh-exploded__callout" type="button" aria-pressed="false"><span class="fh-exploded__num" style="color: var(--fh-color-text-strong)">03</span><span class="fh-exploded__text"><b class="fh-exploded__name">Markup <small>What you write</small></b><span class="fh-exploded__note">An <code>a</code> or a <code>button</code> with the class and its Index ID in <code>data-fh</code>, so the audit can trace it. The label sits in <code>fh-roll</code>.</span></span></button>
     </li>
     <li class="fh-exploded__layer" data-layer="anatomy">
       <span class="fh-exploded__pill" aria-hidden="true">02 · Anatomy</span>
       <div class="fh-exploded__plate"><span class="fh-exploded__plate-name">02 · Anatomy</span><div class="fh-exploded__anatomy" data-label="Frame · .fh-button" data-note="Radius · --fh-radius-sm"><span class="fh-exploded__rail">Control rail</span><span class="fh-exploded__part">Label · .fh-roll</span></div></div>
       <span class="fh-exploded__lead" aria-hidden="true"></span>
-      <button class="fh-exploded__callout" type="button" aria-pressed="false"><span class="fh-exploded__num">02</span><span class="fh-exploded__text"><b class="fh-exploded__name">Anatomy <small>What it is made of</small></b><span class="fh-exploded__note">A frame on the control rail and a label in mono caps. Solid text buttons add the up-right arrow on their own.</span></span></button>
+      <button class="fh-exploded__callout" type="button" aria-pressed="false"><span class="fh-exploded__num" style="color: var(--fh-color-text-strong)">02</span><span class="fh-exploded__text"><b class="fh-exploded__name">Anatomy <small>What it is made of</small></b><span class="fh-exploded__note">A frame on the control rail and a label in mono caps. Solid text buttons add the up-right arrow on their own.</span></span></button>
     </li>
     <li class="fh-exploded__layer fh-exploded__layer--base" data-layer="rendered">
       <span class="fh-exploded__pill" aria-hidden="true">01 · Rendered</span>
       <div class="fh-exploded__plate"><span class="fh-exploded__plate-name">01 · Rendered</span><a class="fh-button" href="#c-exploded-view" tabindex="-1" data-fh="BTN-1.1" data-fh-slot="stage"><span class="fh-roll">Discuss a project</span></a></div>
       <span class="fh-exploded__lead" aria-hidden="true"></span>
-      <button class="fh-exploded__callout" type="button" aria-pressed="false"><span class="fh-exploded__num">01</span><span class="fh-exploded__text"><b class="fh-exploded__name">Rendered <small>What people see</small></b><span class="fh-exploded__note">BTN-1.1 Solid at M, live, in the page's scheme.</span></span></button>
+      <button class="fh-exploded__callout" type="button" aria-pressed="false"><span class="fh-exploded__num" style="color: var(--fh-color-text-strong)">01</span><span class="fh-exploded__text"><b class="fh-exploded__name">Rendered <small>What people see</small></b><span class="fh-exploded__note">BTN-1.1 Solid at M, live, in the page's scheme.</span></span></button>
     </li>
   </ol>
 </section>
@@ -3259,7 +3259,7 @@ Each tier is a card in the new look: an Icon cube in its tone, a numbered name a
   <article class="fh-tier" data-tone="sky" data-fh-slot="items">
     <header class="fh-tier__head">
       <span class="fh-tier__cube" data-fh-slot="media"><i class="fh-icon fh-icon--search" aria-hidden="true"></i></span>
-      <h4 class="fh-tier__name" data-fh-slot="name">Assessment</h4>
+      <h3 class="fh-tier__name" data-fh-slot="name">Assessment</h3>
       <p class="fh-tier__pitch" data-fh-slot="sub">Find the risks before they find you.</p>
     </header>
     <div class="fh-tier__price"><b>$750</b><span>one time</span><small class="fh-tier__note" data-fh-slot="note">Readout in a week</small></div>
@@ -3269,17 +3269,17 @@ Each tier is a card in the new look: an Icon cube in its tone, a numbered name a
   <article class="fh-tier" data-tone="accent" data-featured="Most chosen" data-fh-slot="items">
     <header class="fh-tier__head">
       <span class="fh-tier__cube" data-fh-slot="media"><i class="fh-icon fh-icon--bot" aria-hidden="true"></i></span>
-      <h4 class="fh-tier__name" data-fh-slot="name">Agent</h4>
+      <h3 class="fh-tier__name" data-fh-slot="name">Agent</h3>
       <p class="fh-tier__pitch" data-fh-slot="sub">A trained agent on your channels, live in days.</p>
     </header>
-    <div class="fh-tier__price"><b>$1,695</b><span>per month</span><small class="fh-tier__note" data-fh-slot="note">3-day free trial</small></div>
+      <div class="fh-tier__price"><b>$1,695</b><span>per month</span><small class="fh-tier__note" data-fh-slot="note" style="color: var(--fh-color-text)">3-day free trial</small></div>
     <ul class="fh-checklist" data-tone data-fh="CKL" data-fh-slot="body"><li>Voice and text</li><li>5 channels wired</li><li>Weekly tuning</li></ul>
     <a class="fh-tier__foot" href="#c-pricing">Add an agent<i class="fh-icon fh-icon--arrow-right" aria-hidden="true"></i></a>
   </article>
   <article class="fh-tier" data-tone="lime" data-fh-slot="items">
     <header class="fh-tier__head">
       <span class="fh-tier__cube" data-fh-slot="media"><i class="fh-icon fh-icon--shield-check" aria-hidden="true"></i></span>
-      <h4 class="fh-tier__name" data-fh-slot="name">Managed</h4>
+      <h3 class="fh-tier__name" data-fh-slot="name">Managed</h3>
       <p class="fh-tier__pitch" data-fh-slot="sub">A steady hand on the systems you already run.</p>
     </header>
     <div class="fh-tier__price"><b>$400</b><span>per month</span><small class="fh-tier__note" data-fh-slot="note">Cancel anytime</small></div>

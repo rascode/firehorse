@@ -313,7 +313,7 @@
     "check:gates": "node scripts/export-gates.mjs && node scripts/check-gates.mjs",
     "census:states": "node scripts/state-census.mjs",
     "test:states": "node test/states-site.test.mjs",
-    "test:unit-pages": "node test/unit-pages-site.test.mjs",
+    "test:unit-pages": "node test/unit-pages-site.test.mjs && node test/category-family-pages.test.mjs",
     "check:unit-pages": "node scripts/unit-page-check.mjs",
     "tokens:adaptive": "node scripts/gen-adaptive.mjs",
     "private-check": "node scripts/private-check.mjs"

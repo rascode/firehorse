@@ -24196,7 +24196,7 @@
       "section": "Timelines",
       "anchor": "timelines",
       "page": "/pro/project-management/",
-      "url": "https://firehorse.design/pro/project-management/#TML",
+      "url": "https://firehorse.design/pro/project-management/timelines/",
       "summary": "",
       "classes": [
         "fh-milestones",
@@ -25317,7 +25317,7 @@
       "section": "Calendar",
       "anchor": "calendar",
       "page": "/pro/project-management/",
-      "url": "https://firehorse.design/pro/project-management/#CAL",
+      "url": "https://firehorse.design/pro/project-management/calendar-pickers/",
       "summary": "",
       "classes": [
         "fh-field",
@@ -26087,7 +26087,7 @@
       "section": "Key fields",
       "anchor": "key-fields",
       "page": "/pro/keys/",
-      "url": "https://firehorse.design/pro/keys/#KEY",
+      "url": "https://firehorse.design/pro/keys/key-fields/",
       "summary": "",
       "classes": [
         "fh-keyfield",
@@ -26289,7 +26289,7 @@
       "name": "Button",
       "section": "Actions",
       "anchor": "c-button",
-      "page": "/index-only/composites/actions/",
+      "page": "/composites/actions/",
       "url": "https://firehorse.design/segments/button/",
       "summary": "One button on the size scale's control rail. Four styles: Solid (the default, the text colour as the fill), --soft (the one gray), --etched (a frost inside the dashed etch) and --ghost. Three shapes: the flat 3px rect, --pill and --icon (with --pill, a disc). data-tone colours any style, held legible on light and dark. Size is data-fh-size on the button or any ancestor, XS to XL; there are no size classes. Busy, disabled and pressed are states. A fh-button__menu glyph makes it the menu button: three bars that cross while open.",
       "classes": [
@@ -26781,7 +26781,7 @@
       "name": "Action & link",
       "section": "Actions",
       "anchor": "c-action",
-      "page": "/index-only/composites/actions/",
+      "page": "/composites/actions/",
       "url": "https://firehorse.design/segments/link/",
       "summary": "Section CTAs and card actions: mono caps with a dashed underline and an arrow, at the caption size or one step larger (--lg), each in the ink or a tone (data-tone). Text links for running copy. A scroll cue is a line of heavy mono caps that ends in a down arrow, for under a hero; underline a phrase in it with fh-action__phrase.",
       "classes": [
@@ -26938,8 +26938,8 @@
       "name": "Markers",
       "section": "Actions",
       "anchor": "c-markers",
-      "page": "/index-only/composites/actions/",
-      "url": "https://firehorse.design/segments/",
+      "page": "/composites/actions/",
+      "url": "https://firehorse.design/composites/actions/markers/",
       "summary": "The breadcrumb. Dots, counts, labels and keyboard keys are the Badge.",
       "classes": [
         "fh-breadcrumb",
@@ -26999,7 +26999,7 @@
       "name": "Badge",
       "section": "Actions",
       "anchor": "c-badge",
-      "page": "/index-only/composites/actions/",
+      "page": "/composites/actions/",
       "url": "https://firehorse.design/segments/badge/",
       "summary": "One part, four variants. A label holds a short metadata word, a count a number, a dot a tone and a key one keyboard key. fh-badge--fill fills any of them one step, and data-tone sets the tone. The status of a record is an fh-chip with data-status, never a badge. Each row runs extra small to extra large.",
       "classes": [
@@ -27349,7 +27349,7 @@
       "name": "Handle",
       "section": "Actions",
       "anchor": "c-handle",
-      "page": "/index-only/composites/actions/",
+      "page": "/composites/actions/",
       "url": "https://firehorse.design/segments/handle/",
       "summary": "What you drag. A grip moves or reorders; a resize bar changes a width. Faint until hovered, focused or dragged, then full ink; neutral, never the accent. The component places it: the sidecar's edge, a column's edge, a header's start. Each row runs extra small to extra large.",
       "classes": [
@@ -27424,7 +27424,7 @@
       "name": "Action rail",
       "section": "Actions",
       "anchor": "c-action-rail",
-      "page": "/index-only/composites/actions/",
+      "page": "/composites/actions/",
       "url": "https://firehorse.design/composites/action-rail/",
       "summary": "A row of actions with short etched separators between them, built from Ghost buttons (Etched on a floating rail). Fill shares the width under an etched rule: the bottom of a menu or a card. Inline keeps each action its own width: a toolbar's tools. Floating is a raised pill with what is selected, the actions and a Close: the bulk bar. Neutral, never the accent. Each row runs extra small to extra large.",
       "classes": [
@@ -27619,8 +27619,8 @@
       "name": "Eyebrow pill",
       "section": "Actions",
       "anchor": "c-eyebrow",
-      "page": "/index-only/composites/actions/",
-      "url": "https://firehorse.design/segments/",
+      "page": "/composites/actions/",
+      "url": "https://firehorse.design/composites/actions/eyebrow-pill/",
       "summary": "The Doppler pill as a full component: a dot and a short label that sit above a heading. Combine a shape, a line and any of the parts. Every variant takes the tone from data-tone.",
       "classes": [
         "fh-eyebrow-pill",
@@ -28176,7 +28176,7 @@
       "name": "Chips",
       "section": "Actions",
       "anchor": "c-chips",
-      "page": "/index-only/composites/actions/",
+      "page": "/composites/actions/",
       "url": "https://firehorse.design/segments/chip/",
       "summary": "Chips filter or jump; the selected one fills with its tone. Icons replace the dot. Every variant takes the tone from data-tone. For the status of a record use data-status instead (merged, running, queued, failed, archived): the tone follows the value. A chip is for status, and sits only in a record's head, a collapsed section's summary and once per row; counts are an fh-badge--count and metadata words an fh-badge--label; inline status text is an fh-status.",
       "classes": [
@@ -28469,7 +28469,7 @@
       "name": "Cubes",
       "section": "Actions",
       "anchor": "c-cubes",
-      "page": "/index-only/composites/actions/",
+      "page": "/composites/actions/",
       "url": "https://firehorse.design/segments/cube/",
       "summary": "Tone blocks. The value cube carries a short mono value, the icon cube (fh-cube--icon) one icon in a square. Solid is the default; fh-cube--soft is a tint, fh-cube--outline a dashed frame. No tone means neutral, never the accent. Both sit on the inline rail; each row runs extra small to extra large.",
       "classes": [
@@ -28900,7 +28900,7 @@
       "name": "Avatars",
       "section": "Avatars",
       "anchor": "avatars",
-      "page": "/index-only/composites/avatars/",
+      "page": "/composites/avatars/",
       "url": "https://firehorse.design/segments/avatar/",
       "summary": "Five sizes, XS to XL, on the avatar rail: shapes, presence, lines, generated faces, groups and kinds (shape by what the avatar stands for).",
       "classes": [
@@ -29462,8 +29462,8 @@
       "name": "Social card",
       "section": "Profile cards",
       "anchor": "c-social",
-      "page": "/index-only/composites/avatars/",
-      "url": "https://firehorse.design/composites/",
+      "page": "/composites/avatars/",
+      "url": "https://firehorse.design/composites/avatars/social-card/",
       "summary": "A portrait, the name with a verified mark, a short bio, two counts and Follow. The same markup three ways (the first two set data-fh-scheme=\"light\" here): the portrait framed above a plain body; --fade runs it the full card into a frosted body (a blur that grows toward the bottom); --dark fades it into ink with an inverted Follow.",
       "classes": [
         "fh-social",
@@ -29651,7 +29651,7 @@
       "name": "Heading group",
       "section": "Content",
       "anchor": "c-heading-group",
-      "page": "/index-only/composites/content/",
+      "page": "/composites/content/",
       "url": "https://firehorse.design/composites/heading-group/",
       "summary": "A title and the line under it, pulled together, with an optional overline above and meta below. One data-fh-size sets both lines in step: H6 and body small at XS, H5 and body at S, H4 and subtitle 2 at M (the default), H2 and subtitle 2 at L, H1 and subtitle 1 at XL.",
       "classes": [
@@ -30099,7 +30099,7 @@
       "name": "Meta line",
       "section": "Content",
       "anchor": "c-meta-line",
-      "page": "/index-only/composites/content/",
+      "page": "/composites/content/",
       "url": "https://firehorse.design/composites/meta-line/",
       "summary": "The quiet line of facts beside or under a title: a time, a count, a state, who. Each fact is its own item and the line draws the dots, so nobody types them. Built from parts: a Stamp for a time, an Avatar and a name for who, a Badge for a state (parts get the gap, not a dot). One size sets the text and every part; a face never stands taller than the line. Neutral, never the accent. Each row runs extra small to extra large.",
       "classes": [
@@ -30270,8 +30270,8 @@
       "name": "Exploded view",
       "section": "Content",
       "anchor": "c-exploded-view",
-      "page": "/index-only/composites/content/",
-      "url": "https://firehorse.design/composites/",
+      "page": "/composites/content/",
+      "url": "https://firehorse.design/composites/content/exploded-view/",
       "summary": "A part taken apart into its layers, tilted and stacked top to bottom: Tokens, Classes and attributes, Markup, Anatomy, and the Rendered part, solid, at the bottom, with the ghosted layers above it. Each layer has a dot-and-line callout. Pick a callout or a plate and that layer lifts and slides left, a line sweeps across it once, its callout line draws in, a pill on the left names it, and the other layers dim. Every part page draws one. Motion is the motion contract only, and it is still under reduced motion. exploded-view.js (@rascode/firehorse/exploded-view) adds click-to-select and the arrow keys; without it the pressed callout's layer is shown.",
       "classes": [
         "fh-exploded",
@@ -30300,7 +30300,7 @@
         "fh-button",
         "fh-roll"
       ],
-      "markup": "<section class=\"fh-exploded\" aria-label=\"Exploded view of the Button\" data-fh=\"XPL-1.1\">\n  <header class=\"fh-exploded__head\"><p class=\"fh-exploded__title\">Exploded view</p><p class=\"fh-exploded__meta\">BTN-1.1 Solid · M · 1 : 1</p><p class=\"fh-exploded__count\">5 layers · top to bottom</p></header>\n  <ol class=\"fh-exploded__layers\">\n    <li class=\"fh-exploded__layer\" data-layer=\"tokens\">\n      <span class=\"fh-exploded__pill\" aria-hidden=\"true\">05 · Tokens</span>\n      <div class=\"fh-exploded__plate\"><span class=\"fh-exploded__plate-name\">05 · Tokens</span><ul class=\"fh-exploded__chips\"><li class=\"fh-exploded__chip\"><i style=\"background: var(--fh-color-primary)\"></i>--fh-color-primary</li><li class=\"fh-exploded__chip\"><i style=\"background: var(--fh-color-on-primary)\"></i>--fh-color-on-primary</li><li class=\"fh-exploded__chip\">--fh-size-control</li><li class=\"fh-exploded__chip\">--fh-size-control-pad</li><li class=\"fh-exploded__chip\">--fh-size-control-caps</li><li class=\"fh-exploded__chip\">--fh-radius-sm</li><li class=\"fh-exploded__chip\">--fh-border-thin</li></ul></div>\n      <span class=\"fh-exploded__lead\" aria-hidden=\"true\"></span>\n      <button class=\"fh-exploded__callout\" type=\"button\" aria-pressed=\"false\"><span class=\"fh-exploded__num\">05</span><span class=\"fh-exploded__text\"><b class=\"fh-exploded__name\">Tokens <small>What it reads</small></b><span class=\"fh-exploded__note\">Fill <code>--fh-color-primary</code>, text <code>--fh-color-on-primary</code>, height <code>--fh-size-control</code>, corner <code>--fh-radius-sm</code>. Theme it with the --fh-button-* knobs.</span></span></button>\n    </li>\n    <li class=\"fh-exploded__layer\" data-layer=\"classes\">\n      <span class=\"fh-exploded__pill\" aria-hidden=\"true\">04 · Classes</span>\n      <div class=\"fh-exploded__plate\"><span class=\"fh-exploded__plate-name\">04 · Classes and attributes</span><ul class=\"fh-exploded__chips\"><li class=\"fh-exploded__chip\" data-on>.fh-button</li><li class=\"fh-exploded__chip\">--soft</li><li class=\"fh-exploded__chip\">--etched</li><li class=\"fh-exploded__chip\">--ghost</li><li class=\"fh-exploded__chip\">--pill</li><li class=\"fh-exploded__chip\">--icon</li><li class=\"fh-exploded__chip\">[data-tone]</li><li class=\"fh-exploded__chip\" data-on>[data-fh-size]</li></ul></div>\n      <span class=\"fh-exploded__lead\" aria-hidden=\"true\"></span>\n      <button class=\"fh-exploded__callout\" type=\"button\" aria-pressed=\"false\"><span class=\"fh-exploded__num\">04</span><span class=\"fh-exploded__text\"><b class=\"fh-exploded__name\">Classes and attributes <small>How you pick it</small></b><span class=\"fh-exploded__note\">One class, <code>.fh-button</code>. Style --soft, --etched, --ghost; shape --pill, --icon. Tone by <code>data-tone</code>, size by <code>data-fh-size</code>. No size classes.</span></span></button>\n    </li>\n    <li class=\"fh-exploded__layer\" data-layer=\"markup\">\n      <span class=\"fh-exploded__pill\" aria-hidden=\"true\">03 · Markup</span>\n      <div class=\"fh-exploded__plate\"><span class=\"fh-exploded__plate-name\">03 · Markup</span><pre class=\"fh-exploded__code\">&lt;a <b>class</b>=<em>\"fh-button\"</em> <b>href</b>=<em>\"/contact\"</em>\n   <b>data-fh</b>=<em>\"BTN-1.1\"</em>&gt;\n  &lt;span <b>class</b>=<em>\"fh-roll\"</em>&gt;Discuss a project&lt;/span&gt;\n&lt;/a&gt;</pre></div>\n      <span class=\"fh-exploded__lead\" aria-hidden=\"true\"></span>\n      <button class=\"fh-exploded__callout\" type=\"button\" aria-pressed=\"true\"><span class=\"fh-exploded__num\">03</span><span class=\"fh-exploded__text\"><b class=\"fh-exploded__name\">Markup <small>What you write</small></b><span class=\"fh-exploded__note\">An <code>a</code> or a <code>button</code> with the class and its Index ID in <code>data-fh</code>, so the audit can trace it. The label sits in <code>fh-roll</code>.</span></span></button>\n    </li>\n    <li class=\"fh-exploded__layer\" data-layer=\"anatomy\">\n      <span class=\"fh-exploded__pill\" aria-hidden=\"true\">02 · Anatomy</span>\n      <div class=\"fh-exploded__plate\"><span class=\"fh-exploded__plate-name\">02 · Anatomy</span><div class=\"fh-exploded__anatomy\" data-label=\"Frame · .fh-button\" data-note=\"Radius · --fh-radius-sm\"><span class=\"fh-exploded__rail\">Control rail</span><span class=\"fh-exploded__part\">Label · .fh-roll</span></div></div>\n      <span class=\"fh-exploded__lead\" aria-hidden=\"true\"></span>\n      <button class=\"fh-exploded__callout\" type=\"button\" aria-pressed=\"false\"><span class=\"fh-exploded__num\">02</span><span class=\"fh-exploded__text\"><b class=\"fh-exploded__name\">Anatomy <small>What it is made of</small></b><span class=\"fh-exploded__note\">A frame on the control rail and a label in mono caps. Solid text buttons add the up-right arrow on their own.</span></span></button>\n    </li>\n    <li class=\"fh-exploded__layer fh-exploded__layer--base\" data-layer=\"rendered\">\n      <span class=\"fh-exploded__pill\" aria-hidden=\"true\">01 · Rendered</span>\n      <div class=\"fh-exploded__plate\"><span class=\"fh-exploded__plate-name\">01 · Rendered</span><a class=\"fh-button\" href=\"#c-exploded-view\" tabindex=\"-1\" data-fh=\"BTN-1.1\" data-fh-slot=\"stage\"><span class=\"fh-roll\">Discuss a project</span></a></div>\n      <span class=\"fh-exploded__lead\" aria-hidden=\"true\"></span>\n      <button class=\"fh-exploded__callout\" type=\"button\" aria-pressed=\"false\"><span class=\"fh-exploded__num\">01</span><span class=\"fh-exploded__text\"><b class=\"fh-exploded__name\">Rendered <small>What people see</small></b><span class=\"fh-exploded__note\">BTN-1.1 Solid at M, live, in the page's scheme.</span></span></button>\n    </li>\n  </ol>\n</section>",
+      "markup": "<section class=\"fh-exploded\" aria-label=\"Exploded view of the Button\" data-fh=\"XPL-1.1\">\n  <header class=\"fh-exploded__head\"><p class=\"fh-exploded__title\">Exploded view</p><p class=\"fh-exploded__meta\">BTN-1.1 Solid · M · 1 : 1</p><p class=\"fh-exploded__count\">5 layers · top to bottom</p></header>\n  <ol class=\"fh-exploded__layers\">\n    <li class=\"fh-exploded__layer\" data-layer=\"tokens\">\n      <span class=\"fh-exploded__pill\" aria-hidden=\"true\">05 · Tokens</span>\n      <div class=\"fh-exploded__plate\"><span class=\"fh-exploded__plate-name\">05 · Tokens</span><ul class=\"fh-exploded__chips\"><li class=\"fh-exploded__chip\"><i aria-hidden=\"true\" style=\"background: var(--fh-color-primary)\"></i>--fh-color-primary</li><li class=\"fh-exploded__chip\"><i aria-hidden=\"true\" style=\"background: var(--fh-color-on-primary)\"></i>--fh-color-on-primary</li><li class=\"fh-exploded__chip\">--fh-size-control</li><li class=\"fh-exploded__chip\">--fh-size-control-pad</li><li class=\"fh-exploded__chip\">--fh-size-control-caps</li><li class=\"fh-exploded__chip\">--fh-radius-sm</li><li class=\"fh-exploded__chip\">--fh-border-thin</li></ul></div>\n      <span class=\"fh-exploded__lead\" aria-hidden=\"true\"></span>\n      <button class=\"fh-exploded__callout\" type=\"button\" aria-pressed=\"false\"><span class=\"fh-exploded__num\" style=\"color: var(--fh-color-text-strong)\">05</span><span class=\"fh-exploded__text\"><b class=\"fh-exploded__name\">Tokens <small>What it reads</small></b><span class=\"fh-exploded__note\">Fill <code>--fh-color-primary</code>, text <code>--fh-color-on-primary</code>, height <code>--fh-size-control</code>, corner <code>--fh-radius-sm</code>. Theme it with the --fh-button-* knobs.</span></span></button>\n    </li>\n    <li class=\"fh-exploded__layer\" data-layer=\"classes\">\n      <span class=\"fh-exploded__pill\" aria-hidden=\"true\">04 · Classes</span>\n      <div class=\"fh-exploded__plate\"><span class=\"fh-exploded__plate-name\">04 · Classes and attributes</span><ul class=\"fh-exploded__chips\"><li class=\"fh-exploded__chip\">.fh-button</li><li class=\"fh-exploded__chip\">--soft</li><li class=\"fh-exploded__chip\">--etched</li><li class=\"fh-exploded__chip\">--ghost</li><li class=\"fh-exploded__chip\">--pill</li><li class=\"fh-exploded__chip\">--icon</li><li class=\"fh-exploded__chip\">[data-tone]</li><li class=\"fh-exploded__chip\">[data-fh-size]</li></ul></div>\n      <span class=\"fh-exploded__lead\" aria-hidden=\"true\"></span>\n      <button class=\"fh-exploded__callout\" type=\"button\" aria-pressed=\"false\"><span class=\"fh-exploded__num\" style=\"color: var(--fh-color-text-strong)\">04</span><span class=\"fh-exploded__text\"><b class=\"fh-exploded__name\">Classes and attributes <small>How you pick it</small></b><span class=\"fh-exploded__note\">One class, <code>.fh-button</code>. Style --soft, --etched, --ghost; shape --pill, --icon. Tone by <code>data-tone</code>, size by <code>data-fh-size</code>. No size classes.</span></span></button>\n    </li>\n    <li class=\"fh-exploded__layer\" data-layer=\"markup\">\n      <span class=\"fh-exploded__pill\" aria-hidden=\"true\">03 · Markup</span>\n      <div class=\"fh-exploded__plate\"><span class=\"fh-exploded__plate-name\">03 · Markup</span><pre class=\"fh-exploded__code\">&lt;a <b>class</b>=<em>\"fh-button\"</em> <b>href</b>=<em>\"/contact\"</em>\n   <b>data-fh</b>=<em>\"BTN-1.1\"</em>&gt;\n  &lt;span <b>class</b>=<em>\"fh-roll\"</em>&gt;Discuss a project&lt;/span&gt;\n&lt;/a&gt;</pre></div>\n      <span class=\"fh-exploded__lead\" aria-hidden=\"true\"></span>\n      <button class=\"fh-exploded__callout\" type=\"button\" aria-pressed=\"false\"><span class=\"fh-exploded__num\" style=\"color: var(--fh-color-text-strong)\">03</span><span class=\"fh-exploded__text\"><b class=\"fh-exploded__name\">Markup <small>What you write</small></b><span class=\"fh-exploded__note\">An <code>a</code> or a <code>button</code> with the class and its Index ID in <code>data-fh</code>, so the audit can trace it. The label sits in <code>fh-roll</code>.</span></span></button>\n    </li>\n    <li class=\"fh-exploded__layer\" data-layer=\"anatomy\">\n      <span class=\"fh-exploded__pill\" aria-hidden=\"true\">02 · Anatomy</span>\n      <div class=\"fh-exploded__plate\"><span class=\"fh-exploded__plate-name\">02 · Anatomy</span><div class=\"fh-exploded__anatomy\" data-label=\"Frame · .fh-button\" data-note=\"Radius · --fh-radius-sm\"><span class=\"fh-exploded__rail\">Control rail</span><span class=\"fh-exploded__part\">Label · .fh-roll</span></div></div>\n      <span class=\"fh-exploded__lead\" aria-hidden=\"true\"></span>\n      <button class=\"fh-exploded__callout\" type=\"button\" aria-pressed=\"false\"><span class=\"fh-exploded__num\" style=\"color: var(--fh-color-text-strong)\">02</span><span class=\"fh-exploded__text\"><b class=\"fh-exploded__name\">Anatomy <small>What it is made of</small></b><span class=\"fh-exploded__note\">A frame on the control rail and a label in mono caps. Solid text buttons add the up-right arrow on their own.</span></span></button>\n    </li>\n    <li class=\"fh-exploded__layer fh-exploded__layer--base\" data-layer=\"rendered\">\n      <span class=\"fh-exploded__pill\" aria-hidden=\"true\">01 · Rendered</span>\n      <div class=\"fh-exploded__plate\"><span class=\"fh-exploded__plate-name\">01 · Rendered</span><a class=\"fh-button\" href=\"#c-exploded-view\" tabindex=\"-1\" data-fh=\"BTN-1.1\" data-fh-slot=\"stage\"><span class=\"fh-roll\">Discuss a project</span></a></div>\n      <span class=\"fh-exploded__lead\" aria-hidden=\"true\"></span>\n      <button class=\"fh-exploded__callout\" type=\"button\" aria-pressed=\"false\"><span class=\"fh-exploded__num\" style=\"color: var(--fh-color-text-strong)\">01</span><span class=\"fh-exploded__text\"><b class=\"fh-exploded__name\">Rendered <small>What people see</small></b><span class=\"fh-exploded__note\">BTN-1.1 Solid at M, live, in the page's scheme.</span></span></button>\n    </li>\n  </ol>\n</section>",
       "groups": [
         {
           "id": "XPL-1",
@@ -30309,7 +30309,7 @@
           "variants": [
             "XPL-1.1"
           ],
-          "markup": "<section class=\"fh-exploded\" aria-label=\"Exploded view of the Button\" data-fh=\"XPL-1.1\">\n  <header class=\"fh-exploded__head\"><p class=\"fh-exploded__title\">Exploded view</p><p class=\"fh-exploded__meta\">BTN-1.1 Solid · M · 1 : 1</p><p class=\"fh-exploded__count\">5 layers · top to bottom</p></header>\n  <ol class=\"fh-exploded__layers\">\n    <li class=\"fh-exploded__layer\" data-layer=\"tokens\">\n      <span class=\"fh-exploded__pill\" aria-hidden=\"true\">05 · Tokens</span>\n      <div class=\"fh-exploded__plate\"><span class=\"fh-exploded__plate-name\">05 · Tokens</span><ul class=\"fh-exploded__chips\"><li class=\"fh-exploded__chip\"><i style=\"background: var(--fh-color-primary)\"></i>--fh-color-primary</li><li class=\"fh-exploded__chip\"><i style=\"background: var(--fh-color-on-primary)\"></i>--fh-color-on-primary</li><li class=\"fh-exploded__chip\">--fh-size-control</li><li class=\"fh-exploded__chip\">--fh-size-control-pad</li><li class=\"fh-exploded__chip\">--fh-size-control-caps</li><li class=\"fh-exploded__chip\">--fh-radius-sm</li><li class=\"fh-exploded__chip\">--fh-border-thin</li></ul></div>\n      <span class=\"fh-exploded__lead\" aria-hidden=\"true\"></span>\n      <button class=\"fh-exploded__callout\" type=\"button\" aria-pressed=\"false\"><span class=\"fh-exploded__num\">05</span><span class=\"fh-exploded__text\"><b class=\"fh-exploded__name\">Tokens <small>What it reads</small></b><span class=\"fh-exploded__note\">Fill <code>--fh-color-primary</code>, text <code>--fh-color-on-primary</code>, height <code>--fh-size-control</code>, corner <code>--fh-radius-sm</code>. Theme it with the --fh-button-* knobs.</span></span></button>\n    </li>\n    <li class=\"fh-exploded__layer\" data-layer=\"classes\">\n      <span class=\"fh-exploded__pill\" aria-hidden=\"true\">04 · Classes</span>\n      <div class=\"fh-exploded__plate\"><span class=\"fh-exploded__plate-name\">04 · Classes and attributes</span><ul class=\"fh-exploded__chips\"><li class=\"fh-exploded__chip\" data-on>.fh-button</li><li class=\"fh-exploded__chip\">--soft</li><li class=\"fh-exploded__chip\">--etched</li><li class=\"fh-exploded__chip\">--ghost</li><li class=\"fh-exploded__chip\">--pill</li><li class=\"fh-exploded__chip\">--icon</li><li class=\"fh-exploded__chip\">[data-tone]</li><li class=\"fh-exploded__chip\" data-on>[data-fh-size]</li></ul></div>\n      <span class=\"fh-exploded__lead\" aria-hidden=\"true\"></span>\n      <button class=\"fh-exploded__callout\" type=\"button\" aria-pressed=\"false\"><span class=\"fh-exploded__num\">04</span><span class=\"fh-exploded__text\"><b class=\"fh-exploded__name\">Classes and attributes <small>How you pick it</small></b><span class=\"fh-exploded__note\">One class, <code>.fh-button</code>. Style --soft, --etched, --ghost; shape --pill, --icon. Tone by <code>data-tone</code>, size by <code>data-fh-size</code>. No size classes.</span></span></button>\n    </li>\n    <li class=\"fh-exploded__layer\" data-layer=\"markup\">\n      <span class=\"fh-exploded__pill\" aria-hidden=\"true\">03 · Markup</span>\n      <div class=\"fh-exploded__plate\"><span class=\"fh-exploded__plate-name\">03 · Markup</span><pre class=\"fh-exploded__code\">&lt;a <b>class</b>=<em>\"fh-button\"</em> <b>href</b>=<em>\"/contact\"</em>\n   <b>data-fh</b>=<em>\"BTN-1.1\"</em>&gt;\n  &lt;span <b>class</b>=<em>\"fh-roll\"</em>&gt;Discuss a project&lt;/span&gt;\n&lt;/a&gt;</pre></div>\n      <span class=\"fh-exploded__lead\" aria-hidden=\"true\"></span>\n      <button class=\"fh-exploded__callout\" type=\"button\" aria-pressed=\"true\"><span class=\"fh-exploded__num\">03</span><span class=\"fh-exploded__text\"><b class=\"fh-exploded__name\">Markup <small>What you write</small></b><span class=\"fh-exploded__note\">An <code>a</code> or a <code>button</code> with the class and its Index ID in <code>data-fh</code>, so the audit can trace it. The label sits in <code>fh-roll</code>.</span></span></button>\n    </li>\n    <li class=\"fh-exploded__layer\" data-layer=\"anatomy\">\n      <span class=\"fh-exploded__pill\" aria-hidden=\"true\">02 · Anatomy</span>\n      <div class=\"fh-exploded__plate\"><span class=\"fh-exploded__plate-name\">02 · Anatomy</span><div class=\"fh-exploded__anatomy\" data-label=\"Frame · .fh-button\" data-note=\"Radius · --fh-radius-sm\"><span class=\"fh-exploded__rail\">Control rail</span><span class=\"fh-exploded__part\">Label · .fh-roll</span></div></div>\n      <span class=\"fh-exploded__lead\" aria-hidden=\"true\"></span>\n      <button class=\"fh-exploded__callout\" type=\"button\" aria-pressed=\"false\"><span class=\"fh-exploded__num\">02</span><span class=\"fh-exploded__text\"><b class=\"fh-exploded__name\">Anatomy <small>What it is made of</small></b><span class=\"fh-exploded__note\">A frame on the control rail and a label in mono caps. Solid text buttons add the up-right arrow on their own.</span></span></button>\n    </li>\n    <li class=\"fh-exploded__layer fh-exploded__layer--base\" data-layer=\"rendered\">\n      <span class=\"fh-exploded__pill\" aria-hidden=\"true\">01 · Rendered</span>\n      <div class=\"fh-exploded__plate\"><span class=\"fh-exploded__plate-name\">01 · Rendered</span><a class=\"fh-button\" href=\"#c-exploded-view\" tabindex=\"-1\" data-fh=\"BTN-1.1\" data-fh-slot=\"stage\"><span class=\"fh-roll\">Discuss a project</span></a></div>\n      <span class=\"fh-exploded__lead\" aria-hidden=\"true\"></span>\n      <button class=\"fh-exploded__callout\" type=\"button\" aria-pressed=\"false\"><span class=\"fh-exploded__num\">01</span><span class=\"fh-exploded__text\"><b class=\"fh-exploded__name\">Rendered <small>What people see</small></b><span class=\"fh-exploded__note\">BTN-1.1 Solid at M, live, in the page's scheme.</span></span></button>\n    </li>\n  </ol>\n</section>",
+          "markup": "<section class=\"fh-exploded\" aria-label=\"Exploded view of the Button\" data-fh=\"XPL-1.1\">\n  <header class=\"fh-exploded__head\"><p class=\"fh-exploded__title\">Exploded view</p><p class=\"fh-exploded__meta\">BTN-1.1 Solid · M · 1 : 1</p><p class=\"fh-exploded__count\">5 layers · top to bottom</p></header>\n  <ol class=\"fh-exploded__layers\">\n    <li class=\"fh-exploded__layer\" data-layer=\"tokens\">\n      <span class=\"fh-exploded__pill\" aria-hidden=\"true\">05 · Tokens</span>\n      <div class=\"fh-exploded__plate\"><span class=\"fh-exploded__plate-name\">05 · Tokens</span><ul class=\"fh-exploded__chips\"><li class=\"fh-exploded__chip\"><i aria-hidden=\"true\" style=\"background: var(--fh-color-primary)\"></i>--fh-color-primary</li><li class=\"fh-exploded__chip\"><i aria-hidden=\"true\" style=\"background: var(--fh-color-on-primary)\"></i>--fh-color-on-primary</li><li class=\"fh-exploded__chip\">--fh-size-control</li><li class=\"fh-exploded__chip\">--fh-size-control-pad</li><li class=\"fh-exploded__chip\">--fh-size-control-caps</li><li class=\"fh-exploded__chip\">--fh-radius-sm</li><li class=\"fh-exploded__chip\">--fh-border-thin</li></ul></div>\n      <span class=\"fh-exploded__lead\" aria-hidden=\"true\"></span>\n      <button class=\"fh-exploded__callout\" type=\"button\" aria-pressed=\"false\"><span class=\"fh-exploded__num\" style=\"color: var(--fh-color-text-strong)\">05</span><span class=\"fh-exploded__text\"><b class=\"fh-exploded__name\">Tokens <small>What it reads</small></b><span class=\"fh-exploded__note\">Fill <code>--fh-color-primary</code>, text <code>--fh-color-on-primary</code>, height <code>--fh-size-control</code>, corner <code>--fh-radius-sm</code>. Theme it with the --fh-button-* knobs.</span></span></button>\n    </li>\n    <li class=\"fh-exploded__layer\" data-layer=\"classes\">\n      <span class=\"fh-exploded__pill\" aria-hidden=\"true\">04 · Classes</span>\n      <div class=\"fh-exploded__plate\"><span class=\"fh-exploded__plate-name\">04 · Classes and attributes</span><ul class=\"fh-exploded__chips\"><li class=\"fh-exploded__chip\">.fh-button</li><li class=\"fh-exploded__chip\">--soft</li><li class=\"fh-exploded__chip\">--etched</li><li class=\"fh-exploded__chip\">--ghost</li><li class=\"fh-exploded__chip\">--pill</li><li class=\"fh-exploded__chip\">--icon</li><li class=\"fh-exploded__chip\">[data-tone]</li><li class=\"fh-exploded__chip\">[data-fh-size]</li></ul></div>\n      <span class=\"fh-exploded__lead\" aria-hidden=\"true\"></span>\n      <button class=\"fh-exploded__callout\" type=\"button\" aria-pressed=\"false\"><span class=\"fh-exploded__num\" style=\"color: var(--fh-color-text-strong)\">04</span><span class=\"fh-exploded__text\"><b class=\"fh-exploded__name\">Classes and attributes <small>How you pick it</small></b><span class=\"fh-exploded__note\">One class, <code>.fh-button</code>. Style --soft, --etched, --ghost; shape --pill, --icon. Tone by <code>data-tone</code>, size by <code>data-fh-size</code>. No size classes.</span></span></button>\n    </li>\n    <li class=\"fh-exploded__layer\" data-layer=\"markup\">\n      <span class=\"fh-exploded__pill\" aria-hidden=\"true\">03 · Markup</span>\n      <div class=\"fh-exploded__plate\"><span class=\"fh-exploded__plate-name\">03 · Markup</span><pre class=\"fh-exploded__code\">&lt;a <b>class</b>=<em>\"fh-button\"</em> <b>href</b>=<em>\"/contact\"</em>\n   <b>data-fh</b>=<em>\"BTN-1.1\"</em>&gt;\n  &lt;span <b>class</b>=<em>\"fh-roll\"</em>&gt;Discuss a project&lt;/span&gt;\n&lt;/a&gt;</pre></div>\n      <span class=\"fh-exploded__lead\" aria-hidden=\"true\"></span>\n      <button class=\"fh-exploded__callout\" type=\"button\" aria-pressed=\"false\"><span class=\"fh-exploded__num\" style=\"color: var(--fh-color-text-strong)\">03</span><span class=\"fh-exploded__text\"><b class=\"fh-exploded__name\">Markup <small>What you write</small></b><span class=\"fh-exploded__note\">An <code>a</code> or a <code>button</code> with the class and its Index ID in <code>data-fh</code>, so the audit can trace it. The label sits in <code>fh-roll</code>.</span></span></button>\n    </li>\n    <li class=\"fh-exploded__layer\" data-layer=\"anatomy\">\n      <span class=\"fh-exploded__pill\" aria-hidden=\"true\">02 · Anatomy</span>\n      <div class=\"fh-exploded__plate\"><span class=\"fh-exploded__plate-name\">02 · Anatomy</span><div class=\"fh-exploded__anatomy\" data-label=\"Frame · .fh-button\" data-note=\"Radius · --fh-radius-sm\"><span class=\"fh-exploded__rail\">Control rail</span><span class=\"fh-exploded__part\">Label · .fh-roll</span></div></div>\n      <span class=\"fh-exploded__lead\" aria-hidden=\"true\"></span>\n      <button class=\"fh-exploded__callout\" type=\"button\" aria-pressed=\"false\"><span class=\"fh-exploded__num\" style=\"color: var(--fh-color-text-strong)\">02</span><span class=\"fh-exploded__text\"><b class=\"fh-exploded__name\">Anatomy <small>What it is made of</small></b><span class=\"fh-exploded__note\">A frame on the control rail and a label in mono caps. Solid text buttons add the up-right arrow on their own.</span></span></button>\n    </li>\n    <li class=\"fh-exploded__layer fh-exploded__layer--base\" data-layer=\"rendered\">\n      <span class=\"fh-exploded__pill\" aria-hidden=\"true\">01 · Rendered</span>\n      <div class=\"fh-exploded__plate\"><span class=\"fh-exploded__plate-name\">01 · Rendered</span><a class=\"fh-button\" href=\"#c-exploded-view\" tabindex=\"-1\" data-fh=\"BTN-1.1\" data-fh-slot=\"stage\"><span class=\"fh-roll\">Discuss a project</span></a></div>\n      <span class=\"fh-exploded__lead\" aria-hidden=\"true\"></span>\n      <button class=\"fh-exploded__callout\" type=\"button\" aria-pressed=\"false\"><span class=\"fh-exploded__num\" style=\"color: var(--fh-color-text-strong)\">01</span><span class=\"fh-exploded__text\"><b class=\"fh-exploded__name\">Rendered <small>What people see</small></b><span class=\"fh-exploded__note\">BTN-1.1 Solid at M, live, in the page's scheme.</span></span></button>\n    </li>\n  </ol>\n</section>",
           "markupFrom": "variant"
         }
       ],
@@ -30346,7 +30346,7 @@
             "fh-roll"
           ],
           "config": {},
-          "markup": "<section class=\"fh-exploded\" aria-label=\"Exploded view of the Button\" data-fh=\"XPL-1.1\">\n  <header class=\"fh-exploded__head\"><p class=\"fh-exploded__title\">Exploded view</p><p class=\"fh-exploded__meta\">BTN-1.1 Solid · M · 1 : 1</p><p class=\"fh-exploded__count\">5 layers · top to bottom</p></header>\n  <ol class=\"fh-exploded__layers\">\n    <li class=\"fh-exploded__layer\" data-layer=\"tokens\">\n      <span class=\"fh-exploded__pill\" aria-hidden=\"true\">05 · Tokens</span>\n      <div class=\"fh-exploded__plate\"><span class=\"fh-exploded__plate-name\">05 · Tokens</span><ul class=\"fh-exploded__chips\"><li class=\"fh-exploded__chip\"><i style=\"background: var(--fh-color-primary)\"></i>--fh-color-primary</li><li class=\"fh-exploded__chip\"><i style=\"background: var(--fh-color-on-primary)\"></i>--fh-color-on-primary</li><li class=\"fh-exploded__chip\">--fh-size-control</li><li class=\"fh-exploded__chip\">--fh-size-control-pad</li><li class=\"fh-exploded__chip\">--fh-size-control-caps</li><li class=\"fh-exploded__chip\">--fh-radius-sm</li><li class=\"fh-exploded__chip\">--fh-border-thin</li></ul></div>\n      <span class=\"fh-exploded__lead\" aria-hidden=\"true\"></span>\n      <button class=\"fh-exploded__callout\" type=\"button\" aria-pressed=\"false\"><span class=\"fh-exploded__num\">05</span><span class=\"fh-exploded__text\"><b class=\"fh-exploded__name\">Tokens <small>What it reads</small></b><span class=\"fh-exploded__note\">Fill <code>--fh-color-primary</code>, text <code>--fh-color-on-primary</code>, height <code>--fh-size-control</code>, corner <code>--fh-radius-sm</code>. Theme it with the --fh-button-* knobs.</span></span></button>\n    </li>\n    <li class=\"fh-exploded__layer\" data-layer=\"classes\">\n      <span class=\"fh-exploded__pill\" aria-hidden=\"true\">04 · Classes</span>\n      <div class=\"fh-exploded__plate\"><span class=\"fh-exploded__plate-name\">04 · Classes and attributes</span><ul class=\"fh-exploded__chips\"><li class=\"fh-exploded__chip\" data-on>.fh-button</li><li class=\"fh-exploded__chip\">--soft</li><li class=\"fh-exploded__chip\">--etched</li><li class=\"fh-exploded__chip\">--ghost</li><li class=\"fh-exploded__chip\">--pill</li><li class=\"fh-exploded__chip\">--icon</li><li class=\"fh-exploded__chip\">[data-tone]</li><li class=\"fh-exploded__chip\" data-on>[data-fh-size]</li></ul></div>\n      <span class=\"fh-exploded__lead\" aria-hidden=\"true\"></span>\n      <button class=\"fh-exploded__callout\" type=\"button\" aria-pressed=\"false\"><span class=\"fh-exploded__num\">04</span><span class=\"fh-exploded__text\"><b class=\"fh-exploded__name\">Classes and attributes <small>How you pick it</small></b><span class=\"fh-exploded__note\">One class, <code>.fh-button</code>. Style --soft, --etched, --ghost; shape --pill, --icon. Tone by <code>data-tone</code>, size by <code>data-fh-size</code>. No size classes.</span></span></button>\n    </li>\n    <li class=\"fh-exploded__layer\" data-layer=\"markup\">\n      <span class=\"fh-exploded__pill\" aria-hidden=\"true\">03 · Markup</span>\n      <div class=\"fh-exploded__plate\"><span class=\"fh-exploded__plate-name\">03 · Markup</span><pre class=\"fh-exploded__code\">&lt;a <b>class</b>=<em>\"fh-button\"</em> <b>href</b>=<em>\"/contact\"</em>\n   <b>data-fh</b>=<em>\"BTN-1.1\"</em>&gt;\n  &lt;span <b>class</b>=<em>\"fh-roll\"</em>&gt;Discuss a project&lt;/span&gt;\n&lt;/a&gt;</pre></div>\n      <span class=\"fh-exploded__lead\" aria-hidden=\"true\"></span>\n      <button class=\"fh-exploded__callout\" type=\"button\" aria-pressed=\"true\"><span class=\"fh-exploded__num\">03</span><span class=\"fh-exploded__text\"><b class=\"fh-exploded__name\">Markup <small>What you write</small></b><span class=\"fh-exploded__note\">An <code>a</code> or a <code>button</code> with the class and its Index ID in <code>data-fh</code>, so the audit can trace it. The label sits in <code>fh-roll</code>.</span></span></button>\n    </li>\n    <li class=\"fh-exploded__layer\" data-layer=\"anatomy\">\n      <span class=\"fh-exploded__pill\" aria-hidden=\"true\">02 · Anatomy</span>\n      <div class=\"fh-exploded__plate\"><span class=\"fh-exploded__plate-name\">02 · Anatomy</span><div class=\"fh-exploded__anatomy\" data-label=\"Frame · .fh-button\" data-note=\"Radius · --fh-radius-sm\"><span class=\"fh-exploded__rail\">Control rail</span><span class=\"fh-exploded__part\">Label · .fh-roll</span></div></div>\n      <span class=\"fh-exploded__lead\" aria-hidden=\"true\"></span>\n      <button class=\"fh-exploded__callout\" type=\"button\" aria-pressed=\"false\"><span class=\"fh-exploded__num\">02</span><span class=\"fh-exploded__text\"><b class=\"fh-exploded__name\">Anatomy <small>What it is made of</small></b><span class=\"fh-exploded__note\">A frame on the control rail and a label in mono caps. Solid text buttons add the up-right arrow on their own.</span></span></button>\n    </li>\n    <li class=\"fh-exploded__layer fh-exploded__layer--base\" data-layer=\"rendered\">\n      <span class=\"fh-exploded__pill\" aria-hidden=\"true\">01 · Rendered</span>\n      <div class=\"fh-exploded__plate\"><span class=\"fh-exploded__plate-name\">01 · Rendered</span><a class=\"fh-button\" href=\"#c-exploded-view\" tabindex=\"-1\" data-fh=\"BTN-1.1\" data-fh-slot=\"stage\"><span class=\"fh-roll\">Discuss a project</span></a></div>\n      <span class=\"fh-exploded__lead\" aria-hidden=\"true\"></span>\n      <button class=\"fh-exploded__callout\" type=\"button\" aria-pressed=\"false\"><span class=\"fh-exploded__num\">01</span><span class=\"fh-exploded__text\"><b class=\"fh-exploded__name\">Rendered <small>What people see</small></b><span class=\"fh-exploded__note\">BTN-1.1 Solid at M, live, in the page's scheme.</span></span></button>\n    </li>\n  </ol>\n</section>",
+          "markup": "<section class=\"fh-exploded\" aria-label=\"Exploded view of the Button\" data-fh=\"XPL-1.1\">\n  <header class=\"fh-exploded__head\"><p class=\"fh-exploded__title\">Exploded view</p><p class=\"fh-exploded__meta\">BTN-1.1 Solid · M · 1 : 1</p><p class=\"fh-exploded__count\">5 layers · top to bottom</p></header>\n  <ol class=\"fh-exploded__layers\">\n    <li class=\"fh-exploded__layer\" data-layer=\"tokens\">\n      <span class=\"fh-exploded__pill\" aria-hidden=\"true\">05 · Tokens</span>\n      <div class=\"fh-exploded__plate\"><span class=\"fh-exploded__plate-name\">05 · Tokens</span><ul class=\"fh-exploded__chips\"><li class=\"fh-exploded__chip\"><i aria-hidden=\"true\" style=\"background: var(--fh-color-primary)\"></i>--fh-color-primary</li><li class=\"fh-exploded__chip\"><i aria-hidden=\"true\" style=\"background: var(--fh-color-on-primary)\"></i>--fh-color-on-primary</li><li class=\"fh-exploded__chip\">--fh-size-control</li><li class=\"fh-exploded__chip\">--fh-size-control-pad</li><li class=\"fh-exploded__chip\">--fh-size-control-caps</li><li class=\"fh-exploded__chip\">--fh-radius-sm</li><li class=\"fh-exploded__chip\">--fh-border-thin</li></ul></div>\n      <span class=\"fh-exploded__lead\" aria-hidden=\"true\"></span>\n      <button class=\"fh-exploded__callout\" type=\"button\" aria-pressed=\"false\"><span class=\"fh-exploded__num\" style=\"color: var(--fh-color-text-strong)\">05</span><span class=\"fh-exploded__text\"><b class=\"fh-exploded__name\">Tokens <small>What it reads</small></b><span class=\"fh-exploded__note\">Fill <code>--fh-color-primary</code>, text <code>--fh-color-on-primary</code>, height <code>--fh-size-control</code>, corner <code>--fh-radius-sm</code>. Theme it with the --fh-button-* knobs.</span></span></button>\n    </li>\n    <li class=\"fh-exploded__layer\" data-layer=\"classes\">\n      <span class=\"fh-exploded__pill\" aria-hidden=\"true\">04 · Classes</span>\n      <div class=\"fh-exploded__plate\"><span class=\"fh-exploded__plate-name\">04 · Classes and attributes</span><ul class=\"fh-exploded__chips\"><li class=\"fh-exploded__chip\">.fh-button</li><li class=\"fh-exploded__chip\">--soft</li><li class=\"fh-exploded__chip\">--etched</li><li class=\"fh-exploded__chip\">--ghost</li><li class=\"fh-exploded__chip\">--pill</li><li class=\"fh-exploded__chip\">--icon</li><li class=\"fh-exploded__chip\">[data-tone]</li><li class=\"fh-exploded__chip\">[data-fh-size]</li></ul></div>\n      <span class=\"fh-exploded__lead\" aria-hidden=\"true\"></span>\n      <button class=\"fh-exploded__callout\" type=\"button\" aria-pressed=\"false\"><span class=\"fh-exploded__num\" style=\"color: var(--fh-color-text-strong)\">04</span><span class=\"fh-exploded__text\"><b class=\"fh-exploded__name\">Classes and attributes <small>How you pick it</small></b><span class=\"fh-exploded__note\">One class, <code>.fh-button</code>. Style --soft, --etched, --ghost; shape --pill, --icon. Tone by <code>data-tone</code>, size by <code>data-fh-size</code>. No size classes.</span></span></button>\n    </li>\n    <li class=\"fh-exploded__layer\" data-layer=\"markup\">\n      <span class=\"fh-exploded__pill\" aria-hidden=\"true\">03 · Markup</span>\n      <div class=\"fh-exploded__plate\"><span class=\"fh-exploded__plate-name\">03 · Markup</span><pre class=\"fh-exploded__code\">&lt;a <b>class</b>=<em>\"fh-button\"</em> <b>href</b>=<em>\"/contact\"</em>\n   <b>data-fh</b>=<em>\"BTN-1.1\"</em>&gt;\n  &lt;span <b>class</b>=<em>\"fh-roll\"</em>&gt;Discuss a project&lt;/span&gt;\n&lt;/a&gt;</pre></div>\n      <span class=\"fh-exploded__lead\" aria-hidden=\"true\"></span>\n      <button class=\"fh-exploded__callout\" type=\"button\" aria-pressed=\"false\"><span class=\"fh-exploded__num\" style=\"color: var(--fh-color-text-strong)\">03</span><span class=\"fh-exploded__text\"><b class=\"fh-exploded__name\">Markup <small>What you write</small></b><span class=\"fh-exploded__note\">An <code>a</code> or a <code>button</code> with the class and its Index ID in <code>data-fh</code>, so the audit can trace it. The label sits in <code>fh-roll</code>.</span></span></button>\n    </li>\n    <li class=\"fh-exploded__layer\" data-layer=\"anatomy\">\n      <span class=\"fh-exploded__pill\" aria-hidden=\"true\">02 · Anatomy</span>\n      <div class=\"fh-exploded__plate\"><span class=\"fh-exploded__plate-name\">02 · Anatomy</span><div class=\"fh-exploded__anatomy\" data-label=\"Frame · .fh-button\" data-note=\"Radius · --fh-radius-sm\"><span class=\"fh-exploded__rail\">Control rail</span><span class=\"fh-exploded__part\">Label · .fh-roll</span></div></div>\n      <span class=\"fh-exploded__lead\" aria-hidden=\"true\"></span>\n      <button class=\"fh-exploded__callout\" type=\"button\" aria-pressed=\"false\"><span class=\"fh-exploded__num\" style=\"color: var(--fh-color-text-strong)\">02</span><span class=\"fh-exploded__text\"><b class=\"fh-exploded__name\">Anatomy <small>What it is made of</small></b><span class=\"fh-exploded__note\">A frame on the control rail and a label in mono caps. Solid text buttons add the up-right arrow on their own.</span></span></button>\n    </li>\n    <li class=\"fh-exploded__layer fh-exploded__layer--base\" data-layer=\"rendered\">\n      <span class=\"fh-exploded__pill\" aria-hidden=\"true\">01 · Rendered</span>\n      <div class=\"fh-exploded__plate\"><span class=\"fh-exploded__plate-name\">01 · Rendered</span><a class=\"fh-button\" href=\"#c-exploded-view\" tabindex=\"-1\" data-fh=\"BTN-1.1\" data-fh-slot=\"stage\"><span class=\"fh-roll\">Discuss a project</span></a></div>\n      <span class=\"fh-exploded__lead\" aria-hidden=\"true\"></span>\n      <button class=\"fh-exploded__callout\" type=\"button\" aria-pressed=\"false\"><span class=\"fh-exploded__num\" style=\"color: var(--fh-color-text-strong)\">01</span><span class=\"fh-exploded__text\"><b class=\"fh-exploded__name\">Rendered <small>What people see</small></b><span class=\"fh-exploded__note\">BTN-1.1 Solid at M, live, in the page's scheme.</span></span></button>\n    </li>\n  </ol>\n</section>",
           "status": "live",
           "tier": "free"
         }
@@ -30532,8 +30532,8 @@
       "name": "Logo strip",
       "section": "Content",
       "anchor": "c-logos",
-      "page": "/index-only/composites/content/",
-      "url": "https://firehorse.design/composites/",
+      "page": "/composites/content/",
+      "url": "https://firehorse.design/composites/content/logo-strip/",
       "summary": "Grayscale marks that come to full colour on hover. Add fh-logos--marquee for an endless scroll (duplicate the list once). Only show logos you have permission to use.",
       "classes": [
         "fh-logos"
@@ -30580,8 +30580,8 @@
       "name": "Card in a ruled grid",
       "section": "Content",
       "anchor": "c-card",
-      "page": "/index-only/composites/content/",
-      "url": "https://firehorse.design/composites/",
+      "page": "/composites/content/",
+      "url": "https://firehorse.design/composites/content/card-in-a-ruled-grid/",
       "summary": "Dashed cells that share their rules, a tone-colored meta line, and a title link that covers the whole card. Narrow cards stack their footer.",
       "classes": [
         "fh-grid",
@@ -30716,8 +30716,8 @@
       "name": "Tiles",
       "section": "Content",
       "anchor": "c-tiles",
-      "page": "/index-only/composites/content/",
-      "url": "https://firehorse.design/composites/",
+      "page": "/composites/content/",
+      "url": "https://firehorse.design/composites/content/tiles/",
       "summary": "Open tiles on one ruled grid: a solid icon block in the tile's tone, a numbered mono eyebrow, a large title and a muted note, the arrow top right. Index tiles go somewhere; launch tiles do something. A tile that picks one is an Option (OPT, on the Forms page).",
       "classes": [
         "fh-tiles",
@@ -31095,7 +31095,7 @@
       "name": "Node",
       "section": "Content",
       "anchor": "c-node",
-      "page": "/index-only/composites/content/",
+      "page": "/composites/content/",
       "url": "https://firehorse.design/segments/node/",
       "summary": "The mark on a timeline, one per entry, joined by a rail: a dot (a status with data-tone), a ring for what is still to come, a live pulse for what is happening now, or an icon. A square lane on the inline rail with a halo of the canvas, so a rail behind it stops short. Neutral. Each row runs extra small to extra large.",
       "classes": [
@@ -31243,7 +31243,7 @@
       "name": "Rail",
       "section": "Content",
       "anchor": "c-rail",
-      "page": "/index-only/composites/content/",
+      "page": "/composites/content/",
       "url": "https://firehorse.design/segments/rail/",
       "summary": "The line that joins two nodes: Etched (the default hairline dash), Solid, Dashed (heavier), Done (solid in the ink, or the tone) and Remaining (dotted and faint). It fills its track and stops short of each node by the gap rail, so the space steps with the size; the line stays a hairline. fh-rail--across turns it horizontal. Neutral. Each row runs extra small to extra large.",
       "classes": [
@@ -31386,7 +31386,7 @@
       "name": "Stamp",
       "section": "Content",
       "anchor": "c-stamp",
-      "page": "/index-only/composites/content/",
+      "page": "/composites/content/",
       "url": "https://firehorse.design/segments/stamp/",
       "summary": "A time or a date in mono with tabular figures, in the subtle ink: absolute, relative or a range; caps for a date that heads a timeline entry; toned for now, due or late. It takes the caps rail's text, like a badge. Neutral. Each row runs extra small to extra large.",
       "classes": [
@@ -31509,8 +31509,8 @@
       "name": "Stats strip",
       "section": "Content",
       "anchor": "c-stats",
-      "page": "/index-only/composites/content/",
-      "url": "https://firehorse.design/composites/",
+      "page": "/composites/content/",
+      "url": "https://firehorse.design/composites/content/stats-strip/",
       "summary": "One column, two, or a row, depending on the slot.",
       "classes": [
         "fh-stats"
@@ -31533,8 +31533,8 @@
       "name": "Checklist",
       "section": "Content",
       "anchor": "c-lists",
-      "page": "/index-only/composites/content/",
-      "url": "https://firehorse.design/composites/",
+      "page": "/composites/content/",
+      "url": "https://firehorse.design/composites/content/checklist/",
       "summary": "",
       "classes": [
         "fh-checklist"
@@ -31557,8 +31557,8 @@
       "name": "Steps",
       "section": "Content",
       "anchor": "c-lists",
-      "page": "/index-only/composites/content/",
-      "url": "https://firehorse.design/segments/",
+      "page": "/composites/content/",
+      "url": "https://firehorse.design/composites/content/steps/",
       "summary": "Numbered because order matters. Form steps live on Forms.",
       "classes": [
         "fh-steps",
@@ -31716,8 +31716,8 @@
       "name": "Carousel",
       "section": "Content",
       "anchor": "c-carousel",
-      "page": "/index-only/composites/content/",
-      "url": "https://firehorse.design/composites/",
+      "page": "/composites/content/",
+      "url": "https://firehorse.design/composites/content/carousel/",
       "summary": "Multi-panel slider modelled on X media posts: swipe or scroll, panels snap, and the current dot stretches into a longer bubble. Native CSS dots in Chromium; the enhancer draws the same dots elsewhere.",
       "classes": [
         "fh-carousel",
@@ -31779,8 +31779,8 @@
       "name": "Stacking deck",
       "section": "Content",
       "anchor": "c-deck",
-      "page": "/index-only/composites/content/",
-      "url": "https://firehorse.design/composites/",
+      "page": "/composites/content/",
+      "url": "https://firehorse.design/composites/content/stacking-deck/",
       "summary": "Cards that pin as you scroll: each next one slides up over the last, and the ones behind shrink and dim into a deck with their top edges showing. Each card is a tile in the new look: the etched frost, a cube in its tone, a numbered mono eyebrow and an arrow, a picture if it has one, and a big title with a quiet note.",
       "classes": [
         "fh-deck",
@@ -31911,8 +31911,8 @@
       "name": "Member card",
       "section": "Content",
       "anchor": "c-member",
-      "page": "/index-only/composites/content/",
-      "url": "https://firehorse.design/composites/",
+      "page": "/composites/content/",
+      "url": "https://firehorse.design/composites/content/member-card/",
       "summary": "A pass for one person: art on top, a big name with an ID number, a dotted rule, mono facts and a round \"made by\" stamp; --plates splits art and body into two pieces with a tagline, a quiet ID row and a holographic __badge. The art glitches (--smear drags it sideways) (blocks of the picture shift colour, ASCII glyphs flicker) and the stamp turns slowly; all still under reduced motion. data-fh-scheme=\"light\" gives the paper look on a dark page; data-tone colours the stamp and the --glow.",
       "classes": [
         "fh-member",
@@ -32176,8 +32176,8 @@
       "name": "Story card",
       "section": "Content",
       "anchor": "c-story",
-      "page": "/index-only/composites/content/",
-      "url": "https://firehorse.design/composites/",
+      "page": "/composites/content/",
+      "url": "https://firehorse.design/composites/content/story-card/",
       "summary": "One card in three parts: a logo on top, a line and a link at the bottom, and an open field between them that carries the story. Each variant changes one thing: the surface (tone, ink or paper; the tone is data-tone, any tone on any surface) or what the field holds (a picture, a big figure, a meter).",
       "classes": [
         "fh-story",
@@ -32460,8 +32460,8 @@
       "name": "Speed blur",
       "section": "Content",
       "anchor": "c-speed",
-      "page": "/index-only/composites/content/",
-      "url": "https://firehorse.design/settings/",
+      "page": "/composites/content/",
+      "url": "https://firehorse.design/composites/content/speed-blur/",
       "summary": "A picture caught at speed: a sideways motion blur with the subject kept sharp at --fh-speed-focus, fine scanline grain, and a slow drift. Pure CSS: the streaked copy is squeezed, blurred and stretched back, so it blurs along one axis only. --orbit adds a dashed ring.",
       "classes": [
         "fh-speed",
@@ -32559,8 +32559,8 @@
       "name": "Dither",
       "section": "Content",
       "anchor": "c-dither",
-      "page": "/index-only/composites/content/",
-      "url": "https://firehorse.design/settings/",
+      "page": "/composites/content/",
+      "url": "https://firehorse.design/composites/content/dither/",
       "summary": "A picture as a halftone: dots that grow where it's light, on a dark ground. A tone colours the dots; --paper flips to dark dots on light, --lines uses a line screen, --fine and --coarse set the pitch. Pure CSS: blend with a dot screen, then contrast.",
       "classes": [
         "fh-dither",
@@ -32665,8 +32665,8 @@
       "name": "List & timeline",
       "section": "Content",
       "anchor": "c-list",
-      "page": "/index-only/composites/content/",
-      "url": "https://firehorse.design/composites/",
+      "page": "/composites/content/",
+      "url": "https://firehorse.design/composites/content/list-and-timeline/",
       "summary": "Rows with a visual, text and a trailing slot. A dashed timeline for activity.",
       "classes": [
         "fh-hcluster",
@@ -33165,8 +33165,8 @@
       "name": "Chat",
       "section": "Content",
       "anchor": "c-chat",
-      "page": "/index-only/composites/content/",
-      "url": "https://firehorse.design/composites/",
+      "page": "/composites/content/",
+      "url": "https://firehorse.design/composites/content/chat/",
       "summary": "Message bubbles, names in tone, a typing indicator.",
       "classes": [
         "fh-chat",
@@ -33294,8 +33294,8 @@
       "name": "Text fold",
       "section": "Content",
       "anchor": "c-fold",
-      "page": "/index-only/composites/content/",
-      "url": "https://firehorse.design/segments/",
+      "page": "/composites/content/",
+      "url": "https://firehorse.design/composites/content/text-fold/",
       "summary": "Long text (an agent's reply, an update, a note) folds to --fh-fold-lines lines (6 by default), the last line fading into whatever surface it sits on, with a ghost Show all / Show less button. fold.js (@rascode/firehorse/fold) sets the clamp and shows the button only when the text is taller than it, measured on load and when the width changes. Without the script it is plain full text.",
       "classes": [
         "fh-fold",
@@ -33394,8 +33394,8 @@
       "name": "Image stack",
       "section": "Content",
       "anchor": "c-image-stack",
-      "page": "/index-only/composites/content/",
-      "url": "https://firehorse.design/composites/",
+      "page": "/composites/content/",
+      "url": "https://firehorse.design/composites/content/image-stack/",
       "summary": "Images that belong together sit as one card with the next two peeking out behind it and a count on its corner. Point at the stack, tab into it, or tap it once on a phone, and the cards fan out in a row to the right, floating over what sits there so nothing moves. Click a card to open the viewer: the full image, its details, a count and previous / next (arrow keys too). image-stack.js (@rascode/firehorse/image-stack) adds the tap and the viewer; without it the stack still opens on hover and focus and each card links to its image.",
       "classes": [
         "fh-image-stack",
@@ -33622,8 +33622,8 @@
       "name": "Code and divider",
       "section": "Content",
       "anchor": "c-dl",
-      "page": "/index-only/composites/content/",
-      "url": "https://firehorse.design/segments/",
+      "page": "/composites/content/",
+      "url": "https://firehorse.design/composites/content/code-and-divider/",
       "summary": "A code block with its copy button, a divider with a word in it, and keyboard keys (the key Badge). The description list that sat here moved to the Record table (TBL-3.5, Stacked).",
       "classes": [
         "fh-vcluster",
@@ -33664,8 +33664,8 @@
       "name": "Pricing tiers",
       "section": "Content",
       "anchor": "c-pricing",
-      "page": "/index-only/composites/content/",
-      "url": "https://firehorse.design/composites/",
+      "page": "/composites/content/",
+      "url": "https://firehorse.design/composites/content/pricing-tiers/",
       "summary": "Each tier is a card in the new look: an Icon cube in its tone, a numbered name and the price on the stat tier. The featured tier takes a tone wash and its tag; the cards stack or sit side by side by container.",
       "classes": [
         "fh-tiers",
@@ -33680,7 +33680,7 @@
         "fh-checklist",
         "fh-tier__foot"
       ],
-      "markup": "<div class=\"fh-tiers\" data-fh=\"TIR\">\n  <article class=\"fh-tier\" data-tone=\"sky\" data-fh-slot=\"items\">\n    <header class=\"fh-tier__head\">\n      <span class=\"fh-tier__cube\" data-fh-slot=\"media\"><i class=\"fh-icon fh-icon--search\" aria-hidden=\"true\"></i></span>\n      <h4 class=\"fh-tier__name\" data-fh-slot=\"name\">Assessment</h4>\n      <p class=\"fh-tier__pitch\" data-fh-slot=\"sub\">Find the risks before they find you.</p>\n    </header>\n    <div class=\"fh-tier__price\"><b>$750</b><span>one time</span><small class=\"fh-tier__note\" data-fh-slot=\"note\">Readout in a week</small></div>\n    <ul class=\"fh-checklist\" data-tone data-fh=\"CKL\" data-fh-slot=\"body\"><li>Backend review</li><li>Risk register</li><li>30-minute readout</li></ul>\n    <a class=\"fh-tier__foot\" href=\"#c-pricing\">Book assessment<i class=\"fh-icon fh-icon--arrow-right\" aria-hidden=\"true\"></i></a>\n  </article>\n  <article class=\"fh-tier\" data-tone=\"accent\" data-featured=\"Most chosen\" data-fh-slot=\"items\">\n    <header class=\"fh-tier__head\">\n      <span class=\"fh-tier__cube\" data-fh-slot=\"media\"><i class=\"fh-icon fh-icon--bot\" aria-hidden=\"true\"></i></span>\n      <h4 class=\"fh-tier__name\" data-fh-slot=\"name\">Agent</h4>\n      <p class=\"fh-tier__pitch\" data-fh-slot=\"sub\">A trained agent on your channels, live in days.</p>\n    </header>\n    <div class=\"fh-tier__price\"><b>$1,695</b><span>per month</span><small class=\"fh-tier__note\" data-fh-slot=\"note\">3-day free trial</small></div>\n    <ul class=\"fh-checklist\" data-tone data-fh=\"CKL\" data-fh-slot=\"body\"><li>Voice and text</li><li>5 channels wired</li><li>Weekly tuning</li></ul>\n    <a class=\"fh-tier__foot\" href=\"#c-pricing\">Add an agent<i class=\"fh-icon fh-icon--arrow-right\" aria-hidden=\"true\"></i></a>\n  </article>\n  <article class=\"fh-tier\" data-tone=\"lime\" data-fh-slot=\"items\">\n    <header class=\"fh-tier__head\">\n      <span class=\"fh-tier__cube\" data-fh-slot=\"media\"><i class=\"fh-icon fh-icon--shield-check\" aria-hidden=\"true\"></i></span>\n      <h4 class=\"fh-tier__name\" data-fh-slot=\"name\">Managed</h4>\n      <p class=\"fh-tier__pitch\" data-fh-slot=\"sub\">A steady hand on the systems you already run.</p>\n    </header>\n    <div class=\"fh-tier__price\"><b>$400</b><span>per month</span><small class=\"fh-tier__note\" data-fh-slot=\"note\">Cancel anytime</small></div>\n    <ul class=\"fh-checklist\" data-tone data-fh=\"CKL\" data-fh-slot=\"body\"><li>Monitoring</li><li>Monthly report</li><li>Priority fixes</li></ul>\n    <a class=\"fh-tier__foot\" href=\"#c-pricing\">Talk to us<i class=\"fh-icon fh-icon--arrow-right\" aria-hidden=\"true\"></i></a>\n  </article>\n</div>",
+      "markup": "<div class=\"fh-tiers\" data-fh=\"TIR\">\n  <article class=\"fh-tier\" data-tone=\"sky\" data-fh-slot=\"items\">\n    <header class=\"fh-tier__head\">\n      <span class=\"fh-tier__cube\" data-fh-slot=\"media\"><i class=\"fh-icon fh-icon--search\" aria-hidden=\"true\"></i></span>\n      <h3 class=\"fh-tier__name\" data-fh-slot=\"name\">Assessment</h3>\n      <p class=\"fh-tier__pitch\" data-fh-slot=\"sub\">Find the risks before they find you.</p>\n    </header>\n    <div class=\"fh-tier__price\"><b>$750</b><span>one time</span><small class=\"fh-tier__note\" data-fh-slot=\"note\">Readout in a week</small></div>\n    <ul class=\"fh-checklist\" data-tone data-fh=\"CKL\" data-fh-slot=\"body\"><li>Backend review</li><li>Risk register</li><li>30-minute readout</li></ul>\n    <a class=\"fh-tier__foot\" href=\"#c-pricing\">Book assessment<i class=\"fh-icon fh-icon--arrow-right\" aria-hidden=\"true\"></i></a>\n  </article>\n  <article class=\"fh-tier\" data-tone=\"accent\" data-featured=\"Most chosen\" data-fh-slot=\"items\">\n    <header class=\"fh-tier__head\">\n      <span class=\"fh-tier__cube\" data-fh-slot=\"media\"><i class=\"fh-icon fh-icon--bot\" aria-hidden=\"true\"></i></span>\n      <h3 class=\"fh-tier__name\" data-fh-slot=\"name\">Agent</h3>\n      <p class=\"fh-tier__pitch\" data-fh-slot=\"sub\">A trained agent on your channels, live in days.</p>\n    </header>\n      <div class=\"fh-tier__price\"><b>$1,695</b><span>per month</span><small class=\"fh-tier__note\" data-fh-slot=\"note\" style=\"color: var(--fh-color-text)\">3-day free trial</small></div>\n    <ul class=\"fh-checklist\" data-tone data-fh=\"CKL\" data-fh-slot=\"body\"><li>Voice and text</li><li>5 channels wired</li><li>Weekly tuning</li></ul>\n    <a class=\"fh-tier__foot\" href=\"#c-pricing\">Add an agent<i class=\"fh-icon fh-icon--arrow-right\" aria-hidden=\"true\"></i></a>\n  </article>\n  <article class=\"fh-tier\" data-tone=\"lime\" data-fh-slot=\"items\">\n    <header class=\"fh-tier__head\">\n      <span class=\"fh-tier__cube\" data-fh-slot=\"media\"><i class=\"fh-icon fh-icon--shield-check\" aria-hidden=\"true\"></i></span>\n      <h3 class=\"fh-tier__name\" data-fh-slot=\"name\">Managed</h3>\n      <p class=\"fh-tier__pitch\" data-fh-slot=\"sub\">A steady hand on the systems you already run.</p>\n    </header>\n    <div class=\"fh-tier__price\"><b>$400</b><span>per month</span><small class=\"fh-tier__note\" data-fh-slot=\"note\">Cancel anytime</small></div>\n    <ul class=\"fh-checklist\" data-tone data-fh=\"CKL\" data-fh-slot=\"body\"><li>Monitoring</li><li>Monthly report</li><li>Priority fixes</li></ul>\n    <a class=\"fh-tier__foot\" href=\"#c-pricing\">Talk to us<i class=\"fh-icon fh-icon--arrow-right\" aria-hidden=\"true\"></i></a>\n  </article>\n</div>",
       "groups": [],
       "variants": [],
       "stageClasses": [
@@ -33792,8 +33792,8 @@
       "name": "Features",
       "section": "Content",
       "anchor": "c-feature",
-      "page": "/index-only/composites/content/",
-      "url": "https://firehorse.design/composites/",
+      "page": "/composites/content/",
+      "url": "https://firehorse.design/composites/content/features/",
       "summary": "",
       "classes": [
         "fh-grid",
@@ -33827,8 +33827,8 @@
       "name": "Testimonial",
       "section": "Content",
       "anchor": "c-testimonial",
-      "page": "/index-only/composites/content/",
-      "url": "https://firehorse.design/composites/",
+      "page": "/composites/content/",
+      "url": "https://firehorse.design/composites/content/testimonial/",
       "summary": "",
       "classes": [
         "fh-testimonial",
@@ -33859,8 +33859,8 @@
       "name": "Card catalog",
       "section": "Card catalog",
       "anchor": "catalog",
-      "page": "/index-only/composites/content/",
-      "url": "https://firehorse.design/composites/",
+      "page": "/composites/content/",
+      "url": "https://firehorse.design/composites/content/card-catalog/",
       "summary": "",
       "classes": [
         "fh-card",
@@ -34235,8 +34235,8 @@
       "name": "Floating bar",
       "section": "Bars & tabs",
       "anchor": "c-dock",
-      "page": "/index-only/composites/navigation/",
-      "url": "https://firehorse.design/composites/",
+      "page": "/composites/navigation/",
+      "url": "https://firehorse.design/composites/navigation/floating-bar/",
       "summary": "The masthead from rascode.dev. It rides quietly under the header, then engages when it pins: the small title slides in, the cubes and chips appear in the section's tone, and the outline CTA fills. Scroll this page to watch the real one change color by section.",
       "classes": [
         "fh-dock",
@@ -34291,8 +34291,8 @@
       "name": "Floating action bar",
       "section": "Bars & tabs",
       "anchor": "c-float",
-      "page": "/index-only/composites/navigation/",
-      "url": "https://firehorse.design/composites/",
+      "page": "/composites/navigation/",
+      "url": "https://firehorse.design/composites/navigation/floating-action-bar/",
       "summary": "A pill that surfaces after the first screen, using a scroll-driven animation. Shown here inside a phone frame.",
       "classes": [
         "fh-label",
@@ -34377,8 +34377,8 @@
       "name": "Tabs",
       "section": "Bars & tabs",
       "anchor": "c-tabs",
-      "page": "/index-only/composites/navigation/",
-      "url": "https://firehorse.design/composites/",
+      "page": "/composites/navigation/",
+      "url": "https://firehorse.design/composites/navigation/tabs/",
       "summary": "Underline tabs that scroll sideways when they run out of room. fh-tabs--mono for chrome.",
       "classes": [
         "fh-vcluster",
@@ -34407,8 +34407,8 @@
       "name": "Navigation",
       "section": "Bars & tabs",
       "anchor": "c-nav",
-      "page": "/index-only/composites/navigation/",
-      "url": "https://firehorse.design/composites/",
+      "page": "/composites/navigation/",
+      "url": "https://firehorse.design/composites/navigation/navigation/",
       "summary": "Pagination, a wizard stepper, search and a side nav. Nav links are a site's top links in mono caps: a pill wash on hover, a rolling label and an accent chevron on a link that opens a panel; --tone washes the current link in the nav's tone and --lg is the one size step. Every part reads one set of --fh-nav-* values.",
       "classes": [
         "fh-nav",
@@ -34801,8 +34801,8 @@
       "name": "Mega panel",
       "section": "Drawers & menus",
       "anchor": "c-mega",
-      "page": "/index-only/composites/navigation/",
-      "url": "https://firehorse.design/composites/",
+      "page": "/composites/navigation/",
+      "url": "https://firehorse.design/composites/navigation/mega-panel/",
       "summary": "Grouped links under the header, on a frost ruled with the dashed etch: a quiet mono label over each group, a soft rule between groups and a rail of link cells along the foot. Default holds plain links; --headed lines the labels up on one row and pairs with fh-mega__link for rich rows; --tiles adds a mono title and count head and holds groups of tiles.",
       "classes": [
         "fh-mega",
@@ -35053,8 +35053,8 @@
       "name": "Drawer",
       "section": "Drawers & menus",
       "anchor": "c-drawer",
-      "page": "/index-only/composites/navigation/",
-      "url": "https://firehorse.design/composites/",
+      "page": "/composites/navigation/",
+      "url": "https://firehorse.design/composites/navigation/drawer/",
       "summary": "The mobile menu: a full-width popover under the header with grouped links. Open it from the menu button below, or use the site header's drawer on a narrow viewport.",
       "classes": [
         "fh-drawer",
@@ -35113,8 +35113,8 @@
       "name": "Profile picker",
       "section": "Drawers & menus",
       "anchor": "c-profile",
-      "page": "/index-only/composites/navigation/",
-      "url": "https://firehorse.design/composites/",
+      "page": "/composites/navigation/",
+      "url": "https://firehorse.design/composites/navigation/profile-picker/",
       "summary": "Who's signed in and everything about their session: an identity card, a few facts, account links, a setting row, a profile switcher and sign out. A popover anchored to an etched pill; no JavaScript.",
       "classes": [
         "fh-profile",
@@ -36133,7 +36133,7 @@
       "name": "Menu",
       "section": "Drawers & menus",
       "anchor": "c-dropdown",
-      "page": "/index-only/composites/navigation/",
+      "page": "/composites/navigation/",
       "url": "https://firehorse.design/components/menus-as-rows/",
       "summary": "Every menu is rows on the size scale's control rail, one anatomy left to right: an icon, the name, a quiet note (fh-menu__note), a shortcut, then a check or a submenu's chevron. The context menu (--context, opened at the pointer by right-click, a long press or Shift+F10) is the basic menu; data-fh-size on any menu sets its rows. The Display menu and the Tile menu run their choices as rows too, one per line. --rich is the site header's short menus and every table's column display menu: a tinted tile per row, walking the root's colours (--fh-walk-0 … 8). On the etched frost: quiet mono labels, sans items in rows that run the menu's width, shortcuts, checkable items, soft rules between groups and a danger zone. --inset sets the rows in from the frame, each rounded. Positioned with CSS anchor positioning. --context is the same menu opened at the pointer (right-click, long press, Shift+F10) on whatever names it with data-fh-context, with submenus. --tiles is a wide menu of tiles: a mono caps head with a status pill, labelled tile grids run edge to edge, an etched pill action and an ask row that opens into a short form.",
       "classes": [
@@ -36613,8 +36613,8 @@
       "name": "Tab bar",
       "section": "Drawers & menus",
       "anchor": "c-tabbar",
-      "page": "/index-only/composites/navigation/",
-      "url": "https://firehorse.design/composites/",
+      "page": "/composites/navigation/",
+      "url": "https://firehorse.design/composites/navigation/tab-bar/",
       "summary": "Phone navigation with icons, a current marker and a count badge. Respects the home-indicator inset.",
       "classes": [
         "fh-label",
@@ -36651,8 +36651,8 @@
       "name": "Accordion",
       "section": "Overlays & feedback",
       "anchor": "c-accordion",
-      "page": "/index-only/composites/overlays/",
-      "url": "https://firehorse.design/composites/",
+      "page": "/composites/overlays/",
+      "url": "https://firehorse.design/composites/overlays/accordion/",
       "summary": "Native <details> with a shared name, so only one stays open. The height animates where the browser supports it.",
       "classes": [
         "fh-accordion"
@@ -36675,8 +36675,8 @@
       "name": "Dialog, menu, toast",
       "section": "Overlays & feedback",
       "anchor": "c-overlay",
-      "page": "/index-only/composites/overlays/",
-      "url": "https://firehorse.design/composites/",
+      "page": "/composites/overlays/",
+      "url": "https://firehorse.design/composites/overlays/dialog-menu-toast/",
       "summary": "Native <dialog> and popovers, with enter and exit animations from @starting-style. A toast is neutral, success or danger: a title, an optional muted description, and an optional action that is the text link.",
       "classes": [
         "fh-hcluster",
@@ -36812,7 +36812,7 @@
       "name": "Indicator",
       "section": "Overlays & feedback",
       "anchor": "c-indicator",
-      "page": "/index-only/composites/overlays/",
+      "page": "/composites/overlays/",
       "url": "https://firehorse.design/segments/indicator/",
       "summary": "What shows that something is loading, filling or full: the spinner, the skeleton, the progress bar, the meter and the ring. With no tone an indicator is neutral, never the accent; data-tone colours it, and the meter colours itself by its value. On the icon rail (the ring on the avatar rail). Each row runs extra small to extra large.",
       "classes": [
@@ -37082,8 +37082,8 @@
       "name": "Feedback",
       "section": "Overlays & feedback",
       "anchor": "c-feedback",
-      "page": "/index-only/composites/overlays/",
-      "url": "https://firehorse.design/segments/",
+      "page": "/composites/overlays/",
+      "url": "https://firehorse.design/composites/overlays/feedback/",
       "summary": "Alerts, progress, meters, rings, spinners, skeletons, empty states and tooltips.",
       "classes": [
         "fh-grid",
@@ -37146,8 +37146,8 @@
       "name": "Empty state & banner",
       "section": "Overlays & feedback",
       "anchor": "overlays",
-      "page": "/index-only/composites/overlays/",
-      "url": "https://firehorse.design/composites/",
+      "page": "/composites/overlays/",
+      "url": "https://firehorse.design/composites/overlays/empty-state-and-banner/",
       "summary": "Two banners on one recipe, the etched frost at one outer size: a plain line with a link, and the announcement with a tag, the news in bold and its links as ruled cells down the end, the last filled in the tone. The Notice, for a place with nothing to show yet, has its own demo below.",
       "classes": [
         "fh-banner",
@@ -37439,8 +37439,8 @@
       "name": "Record sidecar",
       "section": "Sections",
       "anchor": "c-sidecar",
-      "page": "/index-only/composites/sections/",
-      "url": "https://firehorse.design/templates/",
+      "page": "/composites/sections/",
+      "url": "https://firehorse.design/composites/sections/#SDC",
       "summary": "One drawer for every record. A fixed header (eyebrow with the record kind, mark, title, one chip row, actions, one close control), then the sections, then the linked records. Body text steps down through the public text tokens, so every component inside follows. Open the whole stack from the first section or collapse them all.",
       "classes": [
         "fh-sidecar",
@@ -38864,8 +38864,8 @@
       "name": "Sidecar as a drawer",
       "section": "Sections",
       "anchor": "c-sidecar-drawer",
-      "page": "/index-only/composites/sections/",
-      "url": "https://firehorse.design/templates/",
+      "page": "/composites/sections/",
+      "url": "https://firehorse.design/composites/sections/#SDD",
       "summary": "The same sidecar in a floating dialog: it slides in from the edge, and Escape, the close control or a click outside puts it away. Any element with data-sidecar=\"record-id\" opens it (sidecar.js sets data-record and fires fh:sidecar-open so the app can fill it); focus returns to the opener on close.",
       "classes": [
         "fh-button",
@@ -38988,8 +38988,8 @@
       "name": "Section shell",
       "section": "Sections",
       "anchor": "c-sec",
-      "page": "/index-only/composites/sections/",
-      "url": "https://firehorse.design/structures/",
+      "page": "/composites/sections/",
+      "url": "https://firehorse.design/composites/sections/#SCT",
       "summary": "The header every section shares: an icon, a title larger than body text in the strongest text role, and a collapse control. Collapsed, it shows summary chips for what it holds; open, the chips are gone. Chips live only here and in the sidecar header.",
       "classes": [
         "fh-panel-section",
@@ -39398,8 +39398,8 @@
       "name": "Properties section",
       "section": "Sections",
       "anchor": "c-sec-properties",
-      "page": "/index-only/composites/sections/",
-      "url": "https://firehorse.design/structures/",
+      "page": "/composites/sections/",
+      "url": "https://firehorse.design/composites/sections/#SPR",
       "summary": "fh-panel-section--properties. A key value list. Collapsed, it shows the two or three values that matter most.",
       "classes": [
         "fh-panel-section",
@@ -39596,8 +39596,8 @@
       "name": "Records section",
       "section": "Sections",
       "anchor": "c-sec-records",
-      "page": "/index-only/composites/sections/",
-      "url": "https://firehorse.design/structures/",
+      "page": "/composites/sections/",
+      "url": "https://firehorse.design/composites/sections/#SRC",
       "summary": "fh-panel-section--records. A table of records. Every reference in a cell is a link that opens that record's sidecar.",
       "classes": [
         "fh-panel-section",
@@ -39784,8 +39784,8 @@
       "name": "Timetable section",
       "section": "Sections",
       "anchor": "c-sec-timetable",
-      "page": "/index-only/composites/sections/",
-      "url": "https://firehorse.design/structures/",
+      "page": "/composites/sections/",
+      "url": "https://firehorse.design/composites/sections/#STT",
       "summary": "fh-panel-section--timetable. A real table: time, step, detail. Never a list that only looks like one. When the steps run over more than one day, a day mark row (tr.fh-panel-section__day, one th colspan=\"3\" scope=\"colgroup\") comes before the first step of each day.",
       "classes": [
         "fh-panel-section",
@@ -40033,8 +40033,8 @@
       "name": "Timeline section",
       "section": "Sections",
       "anchor": "c-sec-timeline",
-      "page": "/index-only/composites/sections/",
-      "url": "https://firehorse.design/structures/",
+      "page": "/composites/sections/",
+      "url": "https://firehorse.design/composites/sections/#STL",
       "summary": "fh-panel-section--timeline. Events in order, each with its time and a tone for what kind of event it was.",
       "classes": [
         "fh-panel-section",
@@ -40265,8 +40265,8 @@
       "name": "Chat section",
       "section": "Sections",
       "anchor": "c-sec-chat",
-      "page": "/index-only/composites/sections/",
-      "url": "https://firehorse.design/structures/",
+      "page": "/composites/sections/",
+      "url": "https://firehorse.design/composites/sections/#SCH",
       "summary": "fh-panel-section--chat. Speaker, time and message. The speaker sits above the message with the time at the far side.",
       "classes": [
         "fh-panel-section",
@@ -40480,8 +40480,8 @@
       "name": "Activity section",
       "section": "Sections",
       "anchor": "c-sec-activity",
-      "page": "/index-only/composites/sections/",
-      "url": "https://firehorse.design/structures/",
+      "page": "/composites/sections/",
+      "url": "https://firehorse.design/composites/sections/#SAC",
       "summary": "fh-panel-section--activity. The story of a piece of work as one Activity log (TML-2.1 Thread log): who did what, the kind of step, the time, a one-line summary and the markdown behind it, folded, with a Rendered | Plain text switch. Images go in an Image stack. The relay record uses it in place of a timetable and a replies list.",
       "classes": [
         "fh-panel-section",
@@ -40810,8 +40810,8 @@
       "name": "Log section",
       "section": "Sections",
       "anchor": "c-sec-log",
-      "page": "/index-only/composites/sections/",
-      "url": "https://firehorse.design/structures/",
+      "page": "/composites/sections/",
+      "url": "https://firehorse.design/composites/sections/#SLG",
       "summary": "fh-panel-section--log. Time, level and line, in monospace. The level takes its tone.",
       "classes": [
         "fh-panel-section",
@@ -41041,8 +41041,8 @@
       "name": "Prompts section",
       "section": "Sections",
       "anchor": "c-sec-prompts",
-      "page": "/index-only/composites/sections/",
-      "url": "https://firehorse.design/structures/",
+      "page": "/composites/sections/",
+      "url": "https://firehorse.design/composites/sections/#SPM",
       "summary": "fh-panel-section--prompts. The prompts a dispatch used, each with its key and version. Each row opens the prompt.",
       "classes": [
         "fh-panel-section",
@@ -41311,8 +41311,8 @@
       "name": "Metrics section",
       "section": "Sections",
       "anchor": "c-sec-metrics",
-      "page": "/index-only/composites/sections/",
-      "url": "https://firehorse.design/structures/",
+      "page": "/composites/sections/",
+      "url": "https://firehorse.design/composites/sections/#SMT",
       "summary": "fh-panel-section--metrics. Metric tiles (in the core bundle). Collapsed, it shows the headline figure.",
       "classes": [
         "fh-panel-section",
@@ -41537,8 +41537,8 @@
       "name": "Links section",
       "section": "Sections",
       "anchor": "c-sec-links",
-      "page": "/index-only/composites/sections/",
-      "url": "https://firehorse.design/structures/",
+      "page": "/composites/sections/",
+      "url": "https://firehorse.design/composites/sections/#SLK",
       "summary": "fh-panel-section--links. Linked records. Each one opens in the sidecar, so none is plain text. SLK-2.1, the links list (fh-links) without its section shell, is the part a section card holds.",
       "classes": [
         "fh-panel-section",
@@ -41776,8 +41776,8 @@
       "name": "Files section",
       "section": "Sections",
       "anchor": "c-sec-files",
-      "page": "/index-only/composites/sections/",
-      "url": "https://firehorse.design/structures/",
+      "page": "/composites/sections/",
+      "url": "https://firehorse.design/composites/sections/#SFL",
       "summary": "fh-panel-section--files. Files with their size and date. A name opens or downloads the file. SFL-2.1, the file row (fh-files with one file), is the part the File row value (VAL-8.4) draws.",
       "classes": [
         "fh-panel-section",
@@ -42003,8 +42003,8 @@
       "name": "Form section",
       "section": "Sections",
       "anchor": "c-sec-form",
-      "page": "/index-only/composites/sections/",
-      "url": "https://firehorse.design/structures/",
+      "page": "/composites/sections/",
+      "url": "https://firehorse.design/composites/sections/#SFM",
       "summary": "fh-panel-section--form. A section where a person edits the record in place: one form with one fieldset of Firehorse fields (fh-money included, and fh-panel-section__slot for a field the host supplies), then the actions row. A section whose slot holds a field that renders its own form uses <div class=\"fh-panel-section__form\" role=\"group\" aria-labelledby=\"…\"> as its body instead of the form: never put a form inside a form. A field's read only value, such as \"ends in 4f2a\", goes in its hint. States are markup only: data-dirty on the section is changed, aria-busy on the form with the save button disabled is saving, one fh-status in the actions row is saved (or an error that belongs to no field), fh-field__error is a field error, and a disabled fieldset with a one line note above it is locked. sidecar.js sets data-dirty on the section and the sidecar; a dirty sidecar fires a cancelable fh:sidecar-before-close before it closes or swaps record. The actions stack under 36rem.",
       "classes": [
         "fh-panel-section",
@@ -42791,8 +42791,8 @@
       "name": "Stage section",
       "section": "Sections",
       "anchor": "c-sec-stage",
-      "page": "/index-only/composites/sections/",
-      "url": "https://firehorse.design/structures/",
+      "page": "/composites/sections/",
+      "url": "https://firehorse.design/composites/sections/#SSG",
       "summary": "fh-panel-section--stage. The record itself, rendered live: one plain box, fh-panel-section__stage, that holds only one component's markup, then an optional caption with its code (fh-panel-section__caption). The box is a container of its own, so the component answers the stage's width, and its own stacking context; it scrolls when the component is larger than the slot. One component per stage, and nothing from the site or the app inside. It works in a dialog sidecar (open the drawer above) and in an aside, and the box alone fills a records detail row. Knob: --fh-panel-section-stage-min (8rem).",
       "classes": [
         "fh-panel-section",
@@ -43110,8 +43110,8 @@
       "name": "Code section",
       "section": "Sections",
       "anchor": "c-sec-code",
-      "page": "/index-only/composites/sections/",
-      "url": "https://firehorse.design/structures/",
+      "page": "/composites/sections/",
+      "url": "https://firehorse.design/composites/sections/#SCO",
       "summary": "fh-panel-section--code. One code block per file: the name, a language chip, a short checksum you can copy, and a Copy button. Line numbers sit in a gutter and do not copy.",
       "classes": [
         "fh-panel-section",
@@ -43383,8 +43383,8 @@
       "name": "Document section",
       "section": "Sections",
       "anchor": "c-sec-document",
-      "page": "/index-only/composites/sections/",
-      "url": "https://firehorse.design/structures/",
+      "page": "/composites/sections/",
+      "url": "https://firehorse.design/composites/sections/#SDO",
       "summary": "fh-panel-section--document. A note already rendered, in the prose roles, folded past about 24 lines. A short note shows no fold.",
       "classes": [
         "fh-panel-section",
@@ -43680,8 +43680,8 @@
       "name": "Tree section",
       "section": "Sections",
       "anchor": "c-sec-tree",
-      "page": "/index-only/composites/sections/",
-      "url": "https://firehorse.design/structures/",
+      "page": "/composites/sections/",
+      "url": "https://firehorse.design/composites/sections/#STR",
       "summary": "fh-panel-section--tree. A package as nested rows. A folder opens in place, and each name opens its record.",
       "classes": [
         "fh-panel-section",
@@ -43884,8 +43884,8 @@
       "name": "Gallery section",
       "section": "Sections",
       "anchor": "c-sec-gallery",
-      "page": "/index-only/composites/sections/",
-      "url": "https://firehorse.design/structures/",
+      "page": "/composites/sections/",
+      "url": "https://firehorse.design/composites/sections/#SGA",
       "summary": "fh-panel-section--gallery. A record's images as square thumbnails. The grid fills by the section's width, and a thumbnail opens the image viewer at that image; the arrow keys walk the set.",
       "classes": [
         "fh-panel-section",
@@ -44294,8 +44294,8 @@
       "name": "Matrix section",
       "section": "Sections",
       "anchor": "c-sec-matrix",
-      "page": "/index-only/composites/sections/",
-      "url": "https://firehorse.design/structures/",
+      "page": "/composites/sections/",
+      "url": "https://firehorse.design/composites/sections/#SMX",
       "summary": "fh-panel-section--matrix. What each role may do. A filled check is granted, a hollow one comes through another role, and each capability opens its record. A wide matrix scrolls inside the section with the capability column held.",
       "classes": [
         "fh-panel-section",
@@ -44540,8 +44540,8 @@
       "name": "Chart section",
       "section": "Sections",
       "anchor": "c-sec-chart",
-      "page": "/index-only/composites/sections/",
-      "url": "https://firehorse.design/structures/",
+      "page": "/composites/sections/",
+      "url": "https://firehorse.design/composites/sections/#SCV",
       "summary": "fh-panel-section--chart. A line or bars as inline SVG, with no script. The labels stay text at their own tier, each series takes its tone, and a hidden table reads the same data out.",
       "classes": [
         "fh-panel-section",
@@ -44801,8 +44801,8 @@
       "name": "Diff section",
       "section": "Sections",
       "anchor": "c-sec-diff",
-      "page": "/index-only/composites/sections/",
-      "url": "https://firehorse.design/structures/",
+      "page": "/composites/sections/",
+      "url": "https://firehorse.design/composites/sections/#SDF",
       "summary": "fh-panel-section--diff. A unified diff in the Code block: added rows on a soft lime fill, removed rows on a soft rose fill, the hunk header muted. The gutter holds the row number and its + or - mark, and neither copies. The caption is the file name, the change counts and the two versions. Split puts old and new side by side from 40rem of the block's width and stacks back to unified under it.",
       "classes": [
         "fh-panel-section",
@@ -45071,8 +45071,8 @@
       "name": "Page templates",
       "section": "Templates",
       "anchor": "c-tpl",
-      "page": "/index-only/composites/sections/",
-      "url": "https://firehorse.design/templates/",
+      "page": "/composites/sections/",
+      "url": "https://firehorse.design/composites/sections/#TPL",
       "summary": "Five fixed layouts, fh-tpl--landing, list, detail, form and empty, placed in the page's fh-main. A page picks one and fills its regions with Firehorse parts; it never sets its own layout. Spacing between regions is one step on every template, and each template responds to its own width, so every one holds at 1440 and at 375. Page templates use the record header and section card, which ship in firehorse.css.",
       "classes": [
         "fh-tpl",
@@ -45811,8 +45811,8 @@
       "name": "Landing metric row",
       "section": "Templates",
       "anchor": "c-tpl",
-      "page": "/index-only/composites/sections/",
-      "url": "https://firehorse.design/composites/",
+      "page": "/composites/sections/",
+      "url": "https://firehorse.design/composites/sections/#TMR",
       "summary": "",
       "classes": [
         "fh-metrics",
@@ -46175,8 +46175,8 @@
       "name": "Reference cell",
       "section": "Templates",
       "anchor": "c-ref",
-      "page": "/index-only/composites/sections/",
-      "url": "https://firehorse.design/composites/",
+      "page": "/composites/sections/",
+      "url": "https://firehorse.design/composites/sections/#REF",
       "summary": "fh-ref. Every mention of another record in a table, list or field: a label, an optional key in mono, and data-sidecar so the opener opens that record's sidecar. The href stays, for a new tab and for no script. A target that is gone says so and is not a link.",
       "classes": [
         "fh-ref",
@@ -46331,8 +46331,8 @@
       "name": "Chip rules",
       "section": "Templates",
       "anchor": "c-chip-rules",
-      "page": "/index-only/composites/sections/",
-      "url": "https://firehorse.design/segments/",
+      "page": "/composites/sections/",
+      "url": "https://firehorse.design/composites/sections/#SCR",
       "summary": "Three markers, three jobs. fh-chip with data-status is the one chip for the status of a record, and its tone follows the status value. fh-badge--count is for counts, and fh-badge--label for short metadata words, never the status of a record. fh-status is inline status text only. Chips live in the record header, in a collapsed section's summary and once per row (status only), and nowhere else in a body.",
       "classes": [
         "fh-chips",

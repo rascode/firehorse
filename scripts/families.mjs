@@ -8,7 +8,8 @@ import { dropHeldLinks, isPublic, shownStatus, tierOf } from "./release.mjs";
 import { readIndex, entriesOf, tokensOf, familyValues, agentEntry, oneSize, renderedCopy, codeHtml, explodedView, highlight, askLine, EXPLODED_LAYERS } from "./specimen.mjs";
 import { LAYOUT } from "./fh-tag.mjs";
 import { levels, esc, icon, cube, header, footer, work, familyPath, catalogPath, hasFamilyPage, agentButton, agentDialog, directories } from "./levels.mjs";
-import { itemHref, leversFromMarkup } from "./addresses.mjs";
+import { itemHref, leversFromMarkup, nameSlug } from "./addresses.mjs";
+import { PAGELESS_FAMILY_IDS } from "./pageless-families.mjs";
 import { catalogItemMain } from "./catalog-item.mjs";
 import { catalogGroupMain } from "./catalog-group.mjs";
 import { KIND } from "./levels-keys.mjs";
@@ -82,7 +83,7 @@ function familyMain(index, l, lf, i, scope) {
   const asVariant = (x) => x && { id: x.id, name: x.name, blurb: `${scope.g.name} · ${lf.name}`, path: variantPath(l, lf, scope.g, x) };
   const prev = v ? asVariant(scope.siblings[scope.vi - 1]) : scope ? asGroup(scope.groups[scope.gi - 1]) : asLink(l.families[i - 1]);
   const next = v ? asVariant(scope.siblings[scope.vi + 1]) : scope ? asGroup(scope.groups[scope.gi + 1]) : asLink(l.families[i + 1]);
-  const name = v ? `${v.name} ${lf.name.toLowerCase()}` : scope ? scope.g.name : lf.name, kind = KIND[l.key];
+  const name = v ? `${v.name} ${lf.name.toLowerCase()}` : scope ? scope.g.name : lf.name, kind = KIND[l.key] ?? l.kind ?? l.name;
   const pages = scope ? [] : idGroups(whole, lf);
   // A setting set is shown whole, once per variant (its scale is the demo); it has no size matrix and no knob to turn.
   const isSetting = f.layer === "setting";
@@ -91,7 +92,7 @@ function familyMain(index, l, lf, i, scope) {
 
   // Variant crumb is Parts › Avatar › Shapes (group name), not the old avt-1-1 leaf.
   const top = `<div class="sx-ttl-top"><span class="sx-crumb"><i class="sx-dot" aria-hidden="true"></i><a href="/">Firehorse</a>${icon("chevron-right")}<a href="/${l.key}/">${l.name}</a>${icon("chevron-right")}${v ? `<a href="${familyPath(l, lf)}">${lf.name}</a>${icon("chevron-right")}<b>${esc(scope.g.name)}</b>` : scope ? `<a href="${familyPath(l, lf)}">${lf.name}</a>${icon("chevron-right")}<b>${esc(scope.g.name)}</b>` : `<b>${name}</b>`}</span>
-<nav class="sx-pn" aria-label="Previous and next ${v ? "variant" : scope ? "group" : KIND[l.key].toLowerCase()}">${prev ? `<a href="${prev.path}" rel="prev">${icon("arrow-left")}${prev.name}</a>` : ""}${next ? `<a href="${next.path}" rel="next">${next.name}${icon("arrow-right")}</a>` : ""}</nav></div>`;
+<nav class="sx-pn" aria-label="Previous and next ${v ? "variant" : scope ? "group" : String(kind).toLowerCase()}">${prev ? `<a href="${prev.path}" rel="prev">${icon("arrow-left")}${prev.name}</a>` : ""}${next ? `<a href="${next.path}" rel="next">${next.name}${icon("arrow-right")}</a>` : ""}</nav></div>`;
 
   // The hero's right side: the picked variant, large, with pointers to what makes it (Rascode, 2026-11-20).
   const own = new Set(values.map((v) => v.name));
@@ -392,10 +393,98 @@ export const withFamilies = (list) => {
       }
     });
   }
-  // Resolve the story's unit links against every page now known, and write each page's JSON beside it (site.mjs).
+  withCategoryFamilies(out, taken, unitPageOf);
   for (const p of out) {
     if (p.main?.includes("{{unit:")) p.main = resolveUnitLinks(p.main, unitPaths, { keep: true });
     if (p.json) p.json.text = resolveUnitLinks(JSON.stringify({ ...unitPage(p.json.id), page: p.path, json: `/${p.json.out}` }, null, 2), unitPaths, { keep: true }) + "\n";
   }
   return out;
 };
+
+/** Site path for a docs category family: the category page plus the family name slug (item-address-plan.md). */
+export const categoryFamilyPath = (categoryPath, f) => {
+  const l = levelForCategory(categoryPath);
+  return catalogPath(l.key, lfOnCategory(f, categoryPath));
+};
+
+/** levelOf entries for gen-index.mjs so the Index points at the family page, not #anchors. */
+export const categoryFamilyLevelPaths = () => {
+  const index = readIndex();
+  if (!index) return {};
+  return Object.fromEntries(
+    index.families
+      .filter((f) => PAGELESS_FAMILY_IDS.has(f.id) && isPublic(f.id))
+      .map((f) => {
+        const cat = f.page.replace(/^\/index-only/, "");
+        return [f.id, categoryFamilyPath(cat, f)];
+      }),
+  );
+};
+
+const levelForCategory = (categoryPath) => {
+  if (categoryPath.startsWith("/pro/")) return { key: "pro", name: "Pro", tone: "fuchsia", icon: "sparkles", kind: "Pro" };
+  const key = categoryPath.split("/").filter(Boolean)[0];
+  return levels.find((x) => x.key === key) ?? levels.find((x) => x.key === "composites");
+};
+
+const lfOnCategory = (f, categoryPath) => {
+  const parts = categoryPath.split("/").filter(Boolean);
+  const slug = nameSlug(f.name);
+  const under = parts.length > 1 ? parts.slice(1).join("/") : undefined;
+  return {
+    id: f.id,
+    name: f.name,
+    slug,
+    under,
+    blurb: plain(f.summary ?? ""),
+    meta: f.id,
+    icon: "layers",
+    status: "live",
+    group: "content",
+  };
+};
+
+/** Every public pageless family on a docs category page gets a level-style family page and a card on the grid. */
+function withCategoryFamilies(list, taken, unitPageOf) {
+  const index = readIndex();
+  if (!index) return;
+  const levelIds = new Set(levels.flatMap((l) => (l.families ?? []).map((f) => f.id)));
+  const hubs = new Set([...categorySourcePaths(), "/pro/project-management/", "/pro/keys/"]);
+  for (const p of list) {
+    if (!hubs.has(p.path)) continue;
+    const fams = index.families
+      .filter((f) => (f.page === p.path || f.page === `/index-only${p.path}`) && PAGELESS_FAMILY_IDS.has(f.id) && isPublic(f.id) && !levelIds.has(f.id))
+      .sort((a, b) => a.id.localeCompare(b.id));
+    if (!fams.length) continue;
+    const l = levelForCategory(p.path);
+    const landing = { ...l, families: fams.map((f) => lfOnCategory(f, p.path)) };
+    const specs = [];
+    fams.forEach((f, i) => {
+      const lf = landing.families[i];
+      const path = categoryFamilyPath(p.path, f);
+      if (taken.has(path)) throw new Error(`category families: ${f.id} and another page share ${path}`);
+      taken.add(path);
+      const whole = viewOf(index, lf.id);
+      if (!whole) return;
+      const exploded = EXPLODED_LAYERS.has(whole.layer);
+      const page = unitPageOf(lf.id, path, {
+        file: null, rel: null, path, out: path.slice(1) + "index.html",
+        meta: {
+          path, name: lf.name, parent: p.path, tone: p.meta.tone ?? l.tone, icon: p.meta.icon ?? l.icon ?? "layers", order: p.meta.order, unlisted: true,
+          title: `${lf.name} (${lf.id}) · ${p.meta.name} · Firehorse`,
+          description: `${plain(f.summary ?? lf.blurb)} A Firehorse ${(KIND[l.key] ?? l.kind ?? l.name).toLowerCase()} (${lf.id}).`,
+          styles: ["/levels.css"], scripts: ["/levels.js", "/families.js", "/states.js", "/unit-page.js", ...(exploded ? ["/exploded-view.js"] : [])],
+        },
+        jsonld: "", after: "", release: shownStatus(lf.id), main: localAnchors(familyMain(index, landing, lf, i)),
+      });
+      specs.push({ path, specimen: f, meta: page.meta, release: page.release });
+      list.push(page);
+    });
+    const onPage = index.families.filter((f) => (f.page === p.path || f.page === `/index-only${p.path}`) && isPublic(f.id) && !levelIds.has(f.id));
+    if (onPage.length && onPage.every((f) => PAGELESS_FAMILY_IDS.has(f.id))) p.specimenGrid = specs;
+  }
+}
+
+function categorySourcePaths() {
+  return ["/composites/actions/", "/composites/content/", "/composites/navigation/", "/composites/overlays/", "/composites/avatars/", "/composites/sections/"];
+}
