@@ -34,8 +34,10 @@ const owners = ownersOf(doc);
 const snippet = (el, part) => snip(el, part, owners);
 
 const text = (el) => (el?.text ?? "").replace(/\s+/g, " ").trim();
+/** data-state values ST1 does not catalog (Justin, 2026-11-26): drop them from Index markup, never from CSS. */
+const stripUnknownStates = (html) => html.replace(/\sdata-state="(?:next|set|untyped|closing)"/g, "");
 const clean = (html) => {
-  const s = html.replace(/ data-fh-(?:id|name|groups|summary)="[^"]*"/g, "").replace(/^\n+|\s+$/g, "");
+  const s = stripUnknownStates(html.replace(/ data-fh-(?:id|name|groups|summary)="[^"]*"/g, "").replace(/^\n+|\s+$/g, ""));
   const lines = s.split("\n");
   const ind = Math.min(...lines.slice(1).filter((l) => l.trim()).map((l) => l.match(/^\s*/)[0].length), Infinity);
   return [lines[0].trimStart(), ...lines.slice(1).map((l) => (Number.isFinite(ind) ? l.slice(ind) : l))].join("\n").trim();

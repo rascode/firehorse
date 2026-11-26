@@ -2769,8 +2769,8 @@ Classes: `fh-milestones` `fh-milestones__item` `fh-milestones__date` `fh-milesto
   <li class="fh-milestones__item" data-state="done"><time class="fh-milestones__date" datetime="2026-11-01" data-fh-slot="date">Nov 1</time><div class="fh-milestones__body"><p class="fh-milestones__title" data-fh-slot="title">Shell</p><p>Side navigation, environment band and selector.</p></div></li>
   <li class="fh-milestones__item" data-state="done"><time class="fh-milestones__date" datetime="2026-11-01" data-fh-slot="date">Nov 1</time><div class="fh-milestones__body"><p class="fh-milestones__title" data-fh-slot="title">Sign-in</p><p>Glass sign-in with username or email.</p></div></li>
   <li class="fh-milestones__item" data-state="now"><time class="fh-milestones__date" datetime="2026-11-15" data-fh-slot="date">Nov 15</time><div class="fh-milestones__body"><p class="fh-milestones__title" data-fh-slot="title">Applications</p><p>The registry everything maps back to.</p></div></li>
-  <li class="fh-milestones__item" data-state="next"><time class="fh-milestones__date" datetime="2026-12-01" data-fh-slot="date">Dec 1</time><div class="fh-milestones__body"><p class="fh-milestones__title" data-fh-slot="title">Enterprise</p><p>Organisations, their people and sites.</p></div></li>
-  <li class="fh-milestones__item" data-state="next"><time class="fh-milestones__date" datetime="2026-12-15" data-fh-slot="date">Dec 15</time><div class="fh-milestones__body"><p class="fh-milestones__title" data-fh-slot="title">Identity &amp; access</p><p>People, accounts and roles.</p></div></li>
+  <li class="fh-milestones__item"><time class="fh-milestones__date" datetime="2026-12-01" data-fh-slot="date">Dec 1</time><div class="fh-milestones__body"><p class="fh-milestones__title" data-fh-slot="title">Enterprise</p><p>Organisations, their people and sites.</p></div></li>
+  <li class="fh-milestones__item"><time class="fh-milestones__date" datetime="2026-12-15" data-fh-slot="date">Dec 15</time><div class="fh-milestones__body"><p class="fh-milestones__title" data-fh-slot="title">Identity &amp; access</p><p>People, accounts and roles.</p></div></li>
 </ol>
 </div>
 ```
@@ -2783,7 +2783,7 @@ Classes: `fh-milestones` `fh-milestones__item` `fh-milestones__date` `fh-milesto
   <li class="fh-phases__stop" data-state="done"><time class="fh-phases__date" data-fh-slot="date">Oct 6</time><p class="fh-phases__title" data-fh-slot="title">Discovery</p><p>Scope signed.</p></li>
   <li class="fh-phases__stop" data-state="done"><time class="fh-phases__date" data-fh-slot="date">Oct 20</time><p class="fh-phases__title" data-fh-slot="title">Design</p><p>System approved.</p></li>
   <li class="fh-phases__stop" data-state="now"><time class="fh-phases__date" data-fh-slot="date">Nov 3</time><p class="fh-phases__title" data-fh-slot="title">Build</p><p>Sprint 2 of 3.</p><ul class="fh-phases__items"><li><span class="fh-badge fh-badge--dot fh-badge--live" data-tone="amber" aria-hidden="true"></span><span>Checkout</span></li><li><span class="fh-badge fh-badge--dot" data-tone="violet" aria-hidden="true"></span><span>Order emails</span></li></ul></li>
-  <li class="fh-phases__stop" data-state="next"><time class="fh-phases__date" data-fh-slot="date">Dec 1</time><p class="fh-phases__title" data-fh-slot="title">Launch</p><p>Go-live and handover.</p></li>
+  <li class="fh-phases__stop"><time class="fh-phases__date" data-fh-slot="date">Dec 1</time><p class="fh-phases__title" data-fh-slot="title">Launch</p><p>Go-live and handover.</p></li>
 </ol>
 </div>
 ```
@@ -2796,10 +2796,10 @@ Classes: `fh-milestones` `fh-milestones__item` `fh-milestones__date` `fh-milesto
     <div class="fh-schedule__head"><span></span><span>Nov</span><span>Dec</span><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span></div>
     <div class="fh-schedule__row" data-tone="lime"><span class="fh-schedule__label" data-fh-slot="label">Shell &amp; sign-in</span><span class="fh-schedule__bar" data-state="done" style="--start: 1; --span: 1">Done</span></div>
     <div class="fh-schedule__row" data-tone="orange"><span class="fh-schedule__label" data-fh-slot="label">Applications</span><span class="fh-schedule__bar" data-state="now" style="--start: 1; --span: 2">Registry, domains, deploys</span></div>
-    <div class="fh-schedule__row" data-tone="sky"><span class="fh-schedule__label" data-fh-slot="label">Enterprise</span><span class="fh-schedule__bar" data-state="next" style="--start: 2; --span: 2">Organisations</span></div>
-    <div class="fh-schedule__row" data-tone="amber"><span class="fh-schedule__label" data-fh-slot="label">Business</span><span class="fh-schedule__bar" data-state="next" style="--start: 3; --span: 2">Entities, money</span></div>
-    <div class="fh-schedule__row" data-tone="violet"><span class="fh-schedule__label" data-fh-slot="label">Identity &amp; access</span><span class="fh-schedule__bar" data-state="next" style="--start: 4; --span: 2">People, roles</span></div>
-    <div class="fh-schedule__row" data-tone="teal"><span class="fh-schedule__label" data-fh-slot="label">Settings</span><span class="fh-schedule__bar" data-state="next" style="--start: 6; --span: 1">Preferences</span></div>
+    <div class="fh-schedule__row" data-tone="sky"><span class="fh-schedule__label" data-fh-slot="label">Enterprise</span><span class="fh-schedule__bar" style="--start: 2; --span: 2">Organisations</span></div>
+    <div class="fh-schedule__row" data-tone="amber"><span class="fh-schedule__label" data-fh-slot="label">Business</span><span class="fh-schedule__bar" style="--start: 3; --span: 2">Entities, money</span></div>
+    <div class="fh-schedule__row" data-tone="violet"><span class="fh-schedule__label" data-fh-slot="label">Identity &amp; access</span><span class="fh-schedule__bar" style="--start: 4; --span: 2">People, roles</span></div>
+    <div class="fh-schedule__row" data-tone="teal"><span class="fh-schedule__label" data-fh-slot="label">Settings</span><span class="fh-schedule__bar" style="--start: 6; --span: 1">Preferences</span></div>
   </div>
 </div>
 ```
@@ -2972,7 +2972,7 @@ Classes: `fh-keyfield` `fh-keyfield__head` `fh-keyfield__label` `fh-keyfield__ty
 
 ```html
 <div>
-<div class="fh-keyfield" data-fh-keyfield data-kind="credential" data-state="set" data-key-id="demo-secret" data-fh="KEY-1.1">
+<div class="fh-keyfield" data-fh-keyfield data-kind="credential" data-key-id="demo-secret" data-fh="KEY-1.1">
   <div class="fh-keyfield__head"><span class="fh-keyfield__label" id="kf-1">Secret key</span><span class="fh-keyfield__type" data-kind="credential">Stripe secret</span></div>
   <code class="fh-keyfield__name">ACME__STRIPE_SECRET_KEY</code>
   <div class="fh-keyfield__value">
@@ -2987,7 +2987,7 @@ Classes: `fh-keyfield` `fh-keyfield__head` `fh-keyfield__label` `fh-keyfield__ty
 
 ```html
 <div>
-<div class="fh-keyfield" data-fh-keyfield data-kind="identifier" data-state="set" data-revealable data-key-id="demo-publishable" data-fh="KEY-1.2">
+<div class="fh-keyfield" data-fh-keyfield data-kind="identifier" data-revealable data-key-id="demo-publishable" data-fh="KEY-1.2">
   <div class="fh-keyfield__head"><span class="fh-keyfield__label" id="kf-2">Publishable key</span><span class="fh-keyfield__type" data-kind="identifier">Stripe publishable</span></div>
   <code class="fh-keyfield__name">ACME__STRIPE_PUBLISHABLE_KEY</code>
   <div class="fh-keyfield__value">
@@ -3023,7 +3023,7 @@ Classes: `fh-keyfield` `fh-keyfield__head` `fh-keyfield__label` `fh-keyfield__ty
 
 ```html
 <div>
-<div class="fh-keyfield" data-fh-keyfield data-state="untyped" data-fh="KEY-1.4">
+<div class="fh-keyfield" data-fh-keyfield data-fh="KEY-1.4">
   <div class="fh-keyfield__head"><span class="fh-keyfield__label" id="kf-4">Team ID</span><span class="fh-keyfield__type">Needs a type</span></div>
   <code class="fh-keyfield__name">ACME__XAI_TEAM_ID</code>
   <form class="fh-keyfield__editor">
@@ -3042,7 +3042,7 @@ Classes: `fh-keyfield` `fh-keyfield__head` `fh-keyfield__label` `fh-keyfield__ty
 ```html
 <section class="fh-keyset" aria-labelledby="ks-1" data-fh="KEY-2.1">
   <header class="fh-keyset__head"><i class="fh-icon fh-icon--video" aria-hidden="true"></i><span class="fh-keyset__name" id="ks-1">Zoom</span><span class="fh-keyset__count">1 of 2 set</span></header>
-  <div class="fh-keyfield" data-fh-keyfield data-kind="identifier" data-state="set" data-revealable data-key-id="demo-zoom-id" data-fh="KEY-1">
+  <div class="fh-keyfield" data-fh-keyfield data-kind="identifier" data-revealable data-key-id="demo-zoom-id" data-fh="KEY-1">
     <div class="fh-keyfield__head"><span class="fh-keyfield__label" id="kf-5">Client ID</span><span class="fh-keyfield__type" data-kind="identifier">OAuth client ID</span></div>
     <code class="fh-keyfield__name">ACME__ZOOM_CLIENT_ID</code>
     <div class="fh-keyfield__value">

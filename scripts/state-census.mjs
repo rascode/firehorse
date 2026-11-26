@@ -35,6 +35,8 @@ export const PSEUDO = {
   ":checked": "checked",
   ":indeterminate": "indeterminate",
   ":user-invalid": "invalid",
+  ":read-only": "read-only",
+  ":required": "required",
   ":dir(rtl)": "rtl",
 };
 
@@ -52,6 +54,10 @@ export const ATTRS = [
   { attr: "aria-expanded", value: "false", state: "closed" },
   { attr: "open", value: "*", state: "expanded" },
   { attr: "aria-busy", value: "true", state: "loading" },
+  { attr: "readonly", value: "*", state: "read-only" },
+  { attr: "aria-readonly", value: "true", state: "read-only" },
+  { attr: "required", value: "*", state: "required" },
+  { attr: "aria-required", value: "true", state: "required" },
   { attr: "aria-invalid", value: "true", state: "invalid" },
   { attr: "data-empty", value: "*", state: "empty" },
   { attr: "dir", value: "rtl", state: "rtl" },

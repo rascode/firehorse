@@ -301,7 +301,7 @@ Five tiers, measured on containers, never the screen. A container query may only
 
 The smallest hit area on a fine pointer is --fh-target-floor (1rem), in both directions. A control drawn smaller keeps its size and grows the hit area around it. Coarse pointers keep --fh-tap-target. Each family is at its smallest size.
 
-States, on its page at `#state-<key>` with sub-ID `TGT.<key>`: `default`, `hover` (`:hover`), `checked` (`:checked` or `[aria-checked="true"]` or `[data-state="checked"]`), `long-text`. Missing (no CSS yet): `focus-visible`, `disabled`, `selected`, `invalid`.
+States, on its page at `#state-<key>` with sub-ID `TGT.<key>`: `default`, `hover` (`:hover`), `checked` (`:checked` or `[aria-checked="true"]` or `[data-state="checked"]`), `long-text`. Missing (no CSS yet): `focus-visible`, `disabled`, `read-only`, `selected`, `loading`, `invalid`, `required`, `rtl`.
 
 ```html
 <div class="fh-target-floor" data-fh="TGT">
@@ -687,7 +687,7 @@ States, on its page at `#state-<key>` with sub-ID `COL.<key>`: `default`, `overf
 
 The head of a page or app. The header is a glass panel with a large caption: number left in the tone, title right, an etched rule under both. --bar is the one-line top bar, the client's round logo first (__mark); --split puts the caption and the tools in two pills with the page between them. The lockup is a hero's sign-off: the wordmark, an etched line from it to the edge, and the headline split by the line, its rolling word in the root colour's family. --app is the app bar on the sidebar's frost panel: a lead with the sidebar cube, summary chips with cards, and tools. Three layouts of it share that panel and content: centred (as is), --app-inline (a one-line readout after the lead, etched rules between items) and --app-tiles (each item a sidebar row tile with its cube, the tools past an etched rule). --app-crumbs puts a crumb trail where the lead was, with no summary: an area crumb that opens the areas and one record crumb (its cube and name) that opens a switcher; two levels at most, a soft progress arrow between them, the drop-down chevron on hover only. Shown over a picture so the frost reads.
 
-States, on its page at `#state-<key>` with sub-ID `MST.<key>`: `default`, `hover` (`:hover`), `focus-visible` (`:focus-visible` or `:focus-within`), `checked` (`:checked` or `[aria-checked="true"]` or `[data-state="checked"]`), `loading` (`[aria-busy="true"]` or `[data-state="loading"]`), `long-text`. Missing (no CSS yet): `disabled`, `invalid`.
+States, on its page at `#state-<key>` with sub-ID `MST.<key>`: `default`, `hover` (`:hover`), `focus-visible` (`:focus-visible` or `:focus-within`), `checked` (`:checked` or `[aria-checked="true"]` or `[data-state="checked"]`), `loading` (`[aria-busy="true"]` or `[data-state="loading"]`), `long-text`. Missing (no CSS yet): `disabled`, `read-only`, `invalid`, `required`, `rtl`.
 
 ```html
 <!-- MST-1.1 · Header › Bar -->
@@ -1015,7 +1015,7 @@ A quiet abstract picture behind a whole page or app: soft tone fields under the 
 
 Four layouts, all container-sized. Split puts the art beside the form and moves it on top in narrow slots; Card floats the form over full-bleed art; Glass frosts the form over the art; Plain is the form alone.
 
-States, on its page at `#state-<key>` with sub-ID `AUT.<key>`: `default`, `hover` (`:hover`), `checked` (`:checked` or `[aria-checked="true"]` or `[data-state="checked"]`), `loading` (`[aria-busy="true"]` or `[data-state="loading"]`), `invalid` (`:user-invalid` or `[aria-invalid="true"]`), `valid` (`[data-state="met"]`), `long-text`. Missing (no CSS yet): `focus-visible`, `pressed`, `disabled`.
+States, on its page at `#state-<key>` with sub-ID `AUT.<key>`: `default`, `hover` (`:hover`), `checked` (`:checked` or `[aria-checked="true"]` or `[data-state="checked"]`), `loading` (`[aria-busy="true"]` or `[data-state="loading"]`), `invalid` (`:user-invalid` or `[aria-invalid="true"]`), `valid` (`[data-state="met"]`), `long-text`. Missing (no CSS yet): `focus-visible`, `pressed`, `disabled`, `read-only`, `required`, `rtl`.
 
 ```html
 <!-- AUT-1.1 · Layouts › Split · etched art -->
@@ -1238,7 +1238,7 @@ States, on its page at `#state-<key>` with sub-ID `AUT.<key>`: `default`, `hover
 
 The "Required" chip comes from the input's own `required` attribute and settles to "Done" once the field is valid. Errors only show after the visitor has interacted, or at once with `aria-invalid="true"` (for errors the server sends back).
 
-States, on its page at `#state-<key>` with sub-ID `FLD.<key>`: `default`, `hover` (`:hover`), `focus-visible` (`:focus-visible` or `:focus-within`), `pressed` (`:active` or `[aria-pressed="true"]`), `disabled` (`:disabled` or `[disabled]` or `[aria-disabled="true"]`), `invalid` (`:user-invalid` or `[aria-invalid="true"]`), `valid` (`[data-state="met"]`), `long-text`.
+States, on its page at `#state-<key>` with sub-ID `FLD.<key>`: `default`, `hover` (`:hover`), `focus-visible` (`:focus-visible` or `:focus-within`), `pressed` (`:active` or `[aria-pressed="true"]`), `disabled` (`:disabled` or `[disabled]` or `[aria-disabled="true"]`), `invalid` (`:user-invalid` or `[aria-invalid="true"]`), `valid` (`[data-state="met"]`), `long-text`. Missing (no CSS yet): `read-only`, `loading`, `required`, `rtl`.
 
 ```html
 <!-- FLD-1.1 · Labelled field › Required -->
@@ -1427,7 +1427,7 @@ States, on its page at `#state-<key>` with sub-ID `OPT.<key>`: `default`, `hover
 
 A dropzone over a real file input. Compact is one control tall, as tall as a field beside it; the full dropzone takes its inset from twice the control inset and its icon at twice the icon rail. data-fh-size sets both, density never does. Neutral: with no tone the icon is the muted ink and hover deepens the etch in the ink, never the accent; data-tone colours it. No ground unless data-fh-field-bg sets one. Busy turns the icon into the spinner; invalid draws a solid danger edge and the error line.
 
-States, on its page at `#state-<key>` with sub-ID `UPD.<key>`: `default`, `hover` (`:hover`), `focus-visible` (`:focus-visible` or `:focus-within`), `disabled` (`:disabled` or `[disabled]` or `[aria-disabled="true"]`), `long-text`. Missing (no CSS yet): `invalid`.
+States, on its page at `#state-<key>` with sub-ID `UPD.<key>`: `default`, `hover` (`:hover`), `focus-visible` (`:focus-visible` or `:focus-within`), `disabled` (`:disabled` or `[disabled]` or `[aria-disabled="true"]`), `long-text`. Missing (no CSS yet): `read-only`, `loading`, `invalid`, `required`, `rtl`.
 
 ```html
 <!-- UPD-1.1 · Compact dropzone › Compact -->
@@ -1459,7 +1459,7 @@ States, on its page at `#state-<key>` with sub-ID `UPD.<key>`: `default`, `hover
 
 Toned chips with a remove button and an input in one field. The inline variant adds no chrome until it is used: a text link with no tags, then a small round plus that opens room for one more.
 
-States, on its page at `#state-<key>` with sub-ID `TAG.<key>`: `default`, `hover` (`:hover`), `focus-visible` (`:focus-visible` or `:focus-within`), `long-text`. Missing (no CSS yet): `disabled`, `invalid`.
+States, on its page at `#state-<key>` with sub-ID `TAG.<key>`: `default`, `hover` (`:hover`), `focus-visible` (`:focus-visible` or `:focus-within`), `long-text`. Missing (no CSS yet): `disabled`, `read-only`, `loading`, `invalid`, `required`, `rtl`.
 
 ```html
 <!-- TAG-1.1 · Field › Field -->
@@ -2033,7 +2033,7 @@ States, on its page at `#state-<key>` with sub-ID `INV.<key>`: `default`, `hover
 
 A native select, or a small colour menu: a dot and a mono caps label per colour, the picked dot ringed, a check in the accent. firehorse.js sets data-fh-theme (on <html>, or on data-fh-theme-target) and remembers it.
 
-States, on its page at `#state-<key>` with sub-ID `THS.<key>`: `default`, `hover` (`:hover`), `focus-visible` (`:focus-visible` or `:focus-within`), `pressed` (`:active` or `[aria-pressed="true"]`), `disabled` (`:disabled` or `[disabled]` or `[aria-disabled="true"]`), `checked` (`:checked` or `[aria-checked="true"]` or `[data-state="checked"]`), `long-text`. Missing (no CSS yet): `invalid`.
+States, on its page at `#state-<key>` with sub-ID `THS.<key>`: `default`, `hover` (`:hover`), `focus-visible` (`:focus-visible` or `:focus-within`), `pressed` (`:active` or `[aria-pressed="true"]`), `disabled` (`:disabled` or `[disabled]` or `[aria-disabled="true"]`), `checked` (`:checked` or `[aria-checked="true"]` or `[data-state="checked"]`), `long-text`. Missing (no CSS yet): `read-only`, `loading`, `invalid`, `required`, `rtl`.
 
 ```html
 <!-- THS-1.1 · Select › Select -->
@@ -2054,8 +2054,8 @@ States, on its page at `#state-<key>` with sub-ID `TML.<key>`: `default`, `curre
   <li class="fh-milestones__item" data-state="done"><time class="fh-milestones__date" datetime="2026-11-01" data-fh-slot="date">Nov 1</time><div class="fh-milestones__body"><p class="fh-milestones__title" data-fh-slot="title">Shell</p><p>Side navigation, environment band and selector.</p></div></li>
   <li class="fh-milestones__item" data-state="done"><time class="fh-milestones__date" datetime="2026-11-01" data-fh-slot="date">Nov 1</time><div class="fh-milestones__body"><p class="fh-milestones__title" data-fh-slot="title">Sign-in</p><p>Glass sign-in with username or email.</p></div></li>
   <li class="fh-milestones__item" data-state="now"><time class="fh-milestones__date" datetime="2026-11-15" data-fh-slot="date">Nov 15</time><div class="fh-milestones__body"><p class="fh-milestones__title" data-fh-slot="title">Applications</p><p>The registry everything maps back to.</p></div></li>
-  <li class="fh-milestones__item" data-state="next"><time class="fh-milestones__date" datetime="2026-12-01" data-fh-slot="date">Dec 1</time><div class="fh-milestones__body"><p class="fh-milestones__title" data-fh-slot="title">Enterprise</p><p>Organisations, their people and sites.</p></div></li>
-  <li class="fh-milestones__item" data-state="next"><time class="fh-milestones__date" datetime="2026-12-15" data-fh-slot="date">Dec 15</time><div class="fh-milestones__body"><p class="fh-milestones__title" data-fh-slot="title">Identity &amp; access</p><p>People, accounts and roles.</p></div></li>
+  <li class="fh-milestones__item"><time class="fh-milestones__date" datetime="2026-12-01" data-fh-slot="date">Dec 1</time><div class="fh-milestones__body"><p class="fh-milestones__title" data-fh-slot="title">Enterprise</p><p>Organisations, their people and sites.</p></div></li>
+  <li class="fh-milestones__item"><time class="fh-milestones__date" datetime="2026-12-15" data-fh-slot="date">Dec 15</time><div class="fh-milestones__body"><p class="fh-milestones__title" data-fh-slot="title">Identity &amp; access</p><p>People, accounts and roles.</p></div></li>
 </ol>
 </div>
 
@@ -2065,7 +2065,7 @@ States, on its page at `#state-<key>` with sub-ID `TML.<key>`: `default`, `curre
   <li class="fh-phases__stop" data-state="done"><time class="fh-phases__date" data-fh-slot="date">Oct 6</time><p class="fh-phases__title" data-fh-slot="title">Discovery</p><p>Scope signed.</p></li>
   <li class="fh-phases__stop" data-state="done"><time class="fh-phases__date" data-fh-slot="date">Oct 20</time><p class="fh-phases__title" data-fh-slot="title">Design</p><p>System approved.</p></li>
   <li class="fh-phases__stop" data-state="now"><time class="fh-phases__date" data-fh-slot="date">Nov 3</time><p class="fh-phases__title" data-fh-slot="title">Build</p><p>Sprint 2 of 3.</p><ul class="fh-phases__items"><li><span class="fh-badge fh-badge--dot fh-badge--live" data-tone="amber" aria-hidden="true"></span><span>Checkout</span></li><li><span class="fh-badge fh-badge--dot" data-tone="violet" aria-hidden="true"></span><span>Order emails</span></li></ul></li>
-  <li class="fh-phases__stop" data-state="next"><time class="fh-phases__date" data-fh-slot="date">Dec 1</time><p class="fh-phases__title" data-fh-slot="title">Launch</p><p>Go-live and handover.</p></li>
+  <li class="fh-phases__stop"><time class="fh-phases__date" data-fh-slot="date">Dec 1</time><p class="fh-phases__title" data-fh-slot="title">Launch</p><p>Go-live and handover.</p></li>
 </ol>
 </div>
 
@@ -2075,10 +2075,10 @@ States, on its page at `#state-<key>` with sub-ID `TML.<key>`: `default`, `curre
     <div class="fh-schedule__head"><span></span><span>Nov</span><span>Dec</span><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span></div>
     <div class="fh-schedule__row" data-tone="lime"><span class="fh-schedule__label" data-fh-slot="label">Shell &amp; sign-in</span><span class="fh-schedule__bar" data-state="done" style="--start: 1; --span: 1">Done</span></div>
     <div class="fh-schedule__row" data-tone="orange"><span class="fh-schedule__label" data-fh-slot="label">Applications</span><span class="fh-schedule__bar" data-state="now" style="--start: 1; --span: 2">Registry, domains, deploys</span></div>
-    <div class="fh-schedule__row" data-tone="sky"><span class="fh-schedule__label" data-fh-slot="label">Enterprise</span><span class="fh-schedule__bar" data-state="next" style="--start: 2; --span: 2">Organisations</span></div>
-    <div class="fh-schedule__row" data-tone="amber"><span class="fh-schedule__label" data-fh-slot="label">Business</span><span class="fh-schedule__bar" data-state="next" style="--start: 3; --span: 2">Entities, money</span></div>
-    <div class="fh-schedule__row" data-tone="violet"><span class="fh-schedule__label" data-fh-slot="label">Identity &amp; access</span><span class="fh-schedule__bar" data-state="next" style="--start: 4; --span: 2">People, roles</span></div>
-    <div class="fh-schedule__row" data-tone="teal"><span class="fh-schedule__label" data-fh-slot="label">Settings</span><span class="fh-schedule__bar" data-state="next" style="--start: 6; --span: 1">Preferences</span></div>
+    <div class="fh-schedule__row" data-tone="sky"><span class="fh-schedule__label" data-fh-slot="label">Enterprise</span><span class="fh-schedule__bar" style="--start: 2; --span: 2">Organisations</span></div>
+    <div class="fh-schedule__row" data-tone="amber"><span class="fh-schedule__label" data-fh-slot="label">Business</span><span class="fh-schedule__bar" style="--start: 3; --span: 2">Entities, money</span></div>
+    <div class="fh-schedule__row" data-tone="violet"><span class="fh-schedule__label" data-fh-slot="label">Identity &amp; access</span><span class="fh-schedule__bar" style="--start: 4; --span: 2">People, roles</span></div>
+    <div class="fh-schedule__row" data-tone="teal"><span class="fh-schedule__label" data-fh-slot="label">Settings</span><span class="fh-schedule__bar" style="--start: 6; --span: 1">Preferences</span></div>
   </div>
 </div>
 
@@ -2130,7 +2130,7 @@ Every check in `relay:verify -- --tier screen` passed:
 
 ### CAL · Calendar pickers
 
-States, on its page at `#state-<key>` with sub-ID `CAL.<key>`: `default`, `hover` (`:hover`), `focus-visible` (`:focus-visible` or `:focus-within`), `pressed` (`:active` or `[aria-pressed="true"]`), `long-text`. Missing (no CSS yet): `disabled`, `invalid`.
+States, on its page at `#state-<key>` with sub-ID `CAL.<key>`: `default`, `hover` (`:hover`), `focus-visible` (`:focus-visible` or `:focus-within`), `pressed` (`:active` or `[aria-pressed="true"]`), `long-text`. Missing (no CSS yet): `disabled`, `read-only`, `loading`, `invalid`, `required`, `rtl`.
 
 ```html
 <!-- CAL-1.1 · Pickers › Date picker -->
@@ -2200,7 +2200,7 @@ States, on its page at `#state-<key>` with sub-ID `CAL.<key>`: `default`, `hover
 ```html
 <!-- KEY-1.1 · Fields › Key field (copy-only) -->
 <div>
-<div class="fh-keyfield" data-fh-keyfield data-kind="credential" data-state="set" data-key-id="demo-secret" data-fh="KEY-1.1">
+<div class="fh-keyfield" data-fh-keyfield data-kind="credential" data-key-id="demo-secret" data-fh="KEY-1.1">
   <div class="fh-keyfield__head"><span class="fh-keyfield__label" id="kf-1">Secret key</span><span class="fh-keyfield__type" data-kind="credential">Stripe secret</span></div>
   <code class="fh-keyfield__name">ACME__STRIPE_SECRET_KEY</code>
   <div class="fh-keyfield__value">
@@ -2212,7 +2212,7 @@ States, on its page at `#state-<key>` with sub-ID `CAL.<key>`: `default`, `hover
 
 <!-- KEY-1.2 · Fields › Key field with reveal -->
 <div>
-<div class="fh-keyfield" data-fh-keyfield data-kind="identifier" data-state="set" data-revealable data-key-id="demo-publishable" data-fh="KEY-1.2">
+<div class="fh-keyfield" data-fh-keyfield data-kind="identifier" data-revealable data-key-id="demo-publishable" data-fh="KEY-1.2">
   <div class="fh-keyfield__head"><span class="fh-keyfield__label" id="kf-2">Publishable key</span><span class="fh-keyfield__type" data-kind="identifier">Stripe publishable</span></div>
   <code class="fh-keyfield__name">ACME__STRIPE_PUBLISHABLE_KEY</code>
   <div class="fh-keyfield__value">
@@ -2242,7 +2242,7 @@ States, on its page at `#state-<key>` with sub-ID `CAL.<key>`: `default`, `hover
 
 <!-- KEY-1.4 · Fields › Key field, needs a type -->
 <div>
-<div class="fh-keyfield" data-fh-keyfield data-state="untyped" data-fh="KEY-1.4">
+<div class="fh-keyfield" data-fh-keyfield data-fh="KEY-1.4">
   <div class="fh-keyfield__head"><span class="fh-keyfield__label" id="kf-4">Team ID</span><span class="fh-keyfield__type">Needs a type</span></div>
   <code class="fh-keyfield__name">ACME__XAI_TEAM_ID</code>
   <form class="fh-keyfield__editor">
@@ -2256,7 +2256,7 @@ States, on its page at `#state-<key>` with sub-ID `CAL.<key>`: `default`, `hover
 <!-- KEY-2.1 · Groups › Service keys -->
 <section class="fh-keyset" aria-labelledby="ks-1" data-fh="KEY-2.1">
   <header class="fh-keyset__head"><i class="fh-icon fh-icon--video" aria-hidden="true"></i><span class="fh-keyset__name" id="ks-1">Zoom</span><span class="fh-keyset__count">1 of 2 set</span></header>
-  <div class="fh-keyfield" data-fh-keyfield data-kind="identifier" data-state="set" data-revealable data-key-id="demo-zoom-id" data-fh="KEY-1">
+  <div class="fh-keyfield" data-fh-keyfield data-kind="identifier" data-revealable data-key-id="demo-zoom-id" data-fh="KEY-1">
     <div class="fh-keyfield__head"><span class="fh-keyfield__label" id="kf-5">Client ID</span><span class="fh-keyfield__type" data-kind="identifier">OAuth client ID</span></div>
     <code class="fh-keyfield__name">ACME__ZOOM_CLIENT_ID</code>
     <div class="fh-keyfield__value">
@@ -3640,7 +3640,7 @@ States, on its page at `#state-<key>` with sub-ID `ACC.<key>`: `default`, `focus
 
 Native `<dialog>` and popovers, with enter and exit animations from `@starting-style`. A toast is neutral, success or danger: a title, an optional muted description, and an optional action that is the text link.
 
-States, on its page at `#state-<key>` with sub-ID `DLG.<key>`: `default`, `hover` (`:hover`), `expanded` (`[open]` or `[aria-expanded="true"]` or `[data-state="open"]`), `long-text`, `rtl` (`[dir="rtl"]` or `:dir(rtl)`). Missing (no CSS yet): `focus-visible`, `disabled`, `invalid`.
+States, on its page at `#state-<key>` with sub-ID `DLG.<key>`: `default`, `hover` (`:hover`), `expanded` (`[open]` or `[aria-expanded="true"]` or `[data-state="open"]`), `long-text`, `rtl` (`[dir="rtl"]` or `:dir(rtl)`). Missing (no CSS yet): `focus-visible`, `disabled`, `read-only`, `loading`, `invalid`, `required`.
 
 ```html
 <div class="fh-hcluster" style="--fh-gap: var(--fh-space-6)">

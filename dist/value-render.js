@@ -541,7 +541,7 @@ function hoursOf(h, o) {
   const v = typeof h === "object" ? h : { state: "open", label: String(h) };
   const state = rules.place?.hours?.[v.state] ? v.state : "open";
   const words = v.label ?? (state === "closed" ? `Closed${v.opens ? ` · Opens ${clock(v.opens, o)}` : ""}` : state === "closing" ? `Closes at ${clock(v.until, o)}` : v.until ? `Open until ${clock(v.until, o)}` : "Open");
-  return `<span class="fh-value__hours" data-state="${state}" data-tone="${stateTone("hours", state)}"><span class="fh-badge fh-badge--dot"></span><span class="fh-value__sub">${esc(words)}</span></span>`;
+  return `<span class="fh-value__hours" data-tone="${stateTone("hours", state)}"><span class="fh-badge fh-badge--dot"></span><span class="fh-value__sub">${esc(words)}</span></span>`;
 }
 const MATCH = { matched: "Matched", unmatched: "Unmatched", review: "Review" };
 const matchChip = (m) => (m && rules.place?.match?.[m] ? chip(MATCH[m] ?? m, stateTone("match", m)).replace("<span class=\"fh-chip", `<span data-match="${esc(m)}" class="fh-chip`) : "");

@@ -5639,6 +5639,27 @@
     &:has(:disabled) > :is(label, .fh-field__label, output, .fh-field__value) {
       color: var(--fh-color-text-subtle);
     }
+
+    &:has(:is(input, textarea, select):is(:read-only, [readonly], [aria-readonly="true"])) > :is(label, .fh-field__label) {
+      color: var(--fh-color-text-muted);
+    }
+
+    &:has(:is(input, textarea, select)[aria-busy="true"]) > :is(label, .fh-field__label) {
+      color: var(--fh-color-text-subtle);
+    }
+
+    &:has(:is(input, textarea, select)[aria-busy="true"]) .fh-field__hint:after {
+      content: " · Loading";
+      color: var(--fh-color-text-subtle);
+    }
+
+    &:has(:is(input, textarea, select)[required], :is(input, textarea, select)[aria-required="true"]) > :is(label, .fh-field__label) {
+      color: var(--fh-color-text);
+    }
+
+    &:dir(rtl), &[dir="rtl"] {
+      direction: rtl;
+    }
   }
 
   .fh-field__hint, .fh-field__error {
@@ -5787,6 +5808,25 @@
 
     &:disabled {
       opacity: .55;
+    }
+
+    &:is(:read-only, [readonly], [aria-readonly="true"]) {
+      cursor: default;
+      color: var(--fh-color-text-muted);
+      background-color: color-mix(in oklab, var(--fh-color-text) 3%, transparent);
+    }
+
+    &[aria-busy="true"] {
+      cursor: wait;
+      color: var(--fh-color-text-subtle);
+    }
+
+    &[aria-required="true"]:not(:required), &:required {
+      box-shadow: inset 0 calc(-1 * var(--fh-border-thin)) 0 color-mix(in oklab, var(--fh-color-text-muted) 45%, transparent);
+    }
+
+    &:dir(rtl) {
+      text-align: start;
     }
 
     @media (pointer: coarse) {
@@ -25159,6 +25199,47 @@
 
   .fh-metric > .fh-value--bar > b {
     display: none;
+  }
+
+  .fh-metric {
+    &[aria-busy="true"] {
+      opacity: .65;
+      cursor: wait;
+    }
+
+    &[aria-selected="true"] {
+      border-color: color-mix(in oklab, var(--fh-tone, var(--fh-color-text)) 55%, var(--fh-color-etch));
+    }
+
+    &[aria-invalid="true"] {
+      border-color: color-mix(in oklab, var(--fh-color-danger) 55%, transparent);
+    }
+
+    &[aria-required="true"], &[data-required] {
+      border-style: var(--fh-card-border-style, dashed);
+    }
+
+    &[aria-readonly="true"] {
+      opacity: .85;
+    }
+
+    &:focus-visible {
+      outline: var(--fh-focus-width) solid var(--fh-color-focus);
+      outline-offset: var(--fh-focus-offset);
+    }
+
+    &:dir(rtl) {
+      direction: rtl;
+    }
+
+    &[aria-disabled="true"] {
+      opacity: .55;
+      pointer-events: none;
+    }
+
+    &:hover:not([aria-disabled="true"]) {
+      background-color: color-mix(in oklab, var(--fh-tone, var(--fh-color-text)) 5%, var(--fh-color-surface));
+    }
   }
 
   .fh-value {
