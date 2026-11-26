@@ -1054,13 +1054,13 @@
         {
           "key": "read-only",
           "requirement": "required",
-          "coverage": "missing",
+          "coverage": "present",
           "markup": null
         },
         {
           "key": "loading",
           "requirement": "required",
-          "coverage": "missing",
+          "coverage": "present",
           "markup": null
         },
         {
@@ -1078,7 +1078,7 @@
         {
           "key": "required",
           "requirement": "required",
-          "coverage": "missing",
+          "coverage": "present",
           "markup": null
         },
         {
@@ -1090,7 +1090,7 @@
         {
           "key": "rtl",
           "requirement": "required",
-          "coverage": "missing",
+          "coverage": "present",
           "markup": null
         }
       ]
@@ -6341,7 +6341,6 @@
         "focus-visible",
         "pressed",
         "read-only",
-        "required",
         "rtl"
       ]
     },
@@ -6353,7 +6352,6 @@
         "focus-visible",
         "pressed",
         "read-only",
-        "required",
         "rtl"
       ]
     },
@@ -6365,7 +6363,6 @@
         "focus-visible",
         "pressed",
         "read-only",
-        "required",
         "rtl"
       ]
     },
@@ -6377,7 +6374,6 @@
         "focus-visible",
         "pressed",
         "read-only",
-        "required",
         "rtl"
       ]
     },
@@ -6390,477 +6386,6 @@
         "focus-visible",
         "pressed",
         "read-only",
-        "required",
-        "rtl"
-      ]
-    },
-    {
-      "id": "FLD",
-      "status": "live",
-      "states": [
-        "loading",
-        "read-only",
-        "required",
-        "rtl"
-      ]
-    },
-    {
-      "id": "FLD-1",
-      "status": null,
-      "states": [
-        "loading",
-        "read-only",
-        "required",
-        "rtl"
-      ]
-    },
-    {
-      "id": "FLD-2",
-      "status": null,
-      "states": [
-        "loading",
-        "read-only",
-        "required",
-        "rtl"
-      ]
-    },
-    {
-      "id": "FLD-3",
-      "status": null,
-      "states": [
-        "loading",
-        "read-only",
-        "required",
-        "rtl"
-      ]
-    },
-    {
-      "id": "FLD-4",
-      "status": null,
-      "states": [
-        "loading",
-        "read-only",
-        "required",
-        "rtl"
-      ]
-    },
-    {
-      "id": "FLD-5",
-      "status": "hold",
-      "states": [
-        "loading",
-        "read-only",
-        "required",
-        "rtl"
-      ]
-    },
-    {
-      "id": "FLD-6",
-      "status": null,
-      "states": [
-        "loading",
-        "read-only",
-        "required",
-        "rtl"
-      ]
-    },
-    {
-      "id": "FLD-7",
-      "status": null,
-      "states": [
-        "loading",
-        "read-only",
-        "required",
-        "rtl"
-      ]
-    },
-    {
-      "id": "FLD-8",
-      "status": null,
-      "states": [
-        "loading",
-        "read-only",
-        "required",
-        "rtl"
-      ]
-    },
-    {
-      "id": "FLD-1.1",
-      "status": null,
-      "states": [
-        "loading",
-        "read-only",
-        "required",
-        "rtl"
-      ]
-    },
-    {
-      "id": "FLD-1.2",
-      "status": null,
-      "states": [
-        "loading",
-        "read-only",
-        "required",
-        "rtl"
-      ]
-    },
-    {
-      "id": "FLD-1.3",
-      "status": null,
-      "states": [
-        "loading",
-        "read-only",
-        "required",
-        "rtl"
-      ]
-    },
-    {
-      "id": "FLD-1.4",
-      "status": null,
-      "states": [
-        "loading",
-        "read-only",
-        "required",
-        "rtl"
-      ]
-    },
-    {
-      "id": "FLD-1.5",
-      "status": null,
-      "states": [
-        "loading",
-        "read-only",
-        "required",
-        "rtl"
-      ]
-    },
-    {
-      "id": "FLD-1.6",
-      "status": null,
-      "states": [
-        "loading",
-        "read-only",
-        "required",
-        "rtl"
-      ]
-    },
-    {
-      "id": "FLD-1.7",
-      "status": null,
-      "states": [
-        "loading",
-        "read-only",
-        "required",
-        "rtl"
-      ]
-    },
-    {
-      "id": "FLD-2.1",
-      "status": null,
-      "states": [
-        "loading",
-        "read-only",
-        "required",
-        "rtl"
-      ]
-    },
-    {
-      "id": "FLD-2.2",
-      "status": null,
-      "states": [
-        "loading",
-        "read-only",
-        "required",
-        "rtl"
-      ]
-    },
-    {
-      "id": "FLD-2.3",
-      "status": null,
-      "states": [
-        "loading",
-        "read-only",
-        "required",
-        "rtl"
-      ]
-    },
-    {
-      "id": "FLD-3.1",
-      "status": null,
-      "states": [
-        "loading",
-        "read-only",
-        "required",
-        "rtl"
-      ]
-    },
-    {
-      "id": "FLD-3.2",
-      "status": null,
-      "states": [
-        "loading",
-        "read-only",
-        "required",
-        "rtl"
-      ]
-    },
-    {
-      "id": "FLD-3.3",
-      "status": null,
-      "states": [
-        "loading",
-        "read-only",
-        "required",
-        "rtl"
-      ]
-    },
-    {
-      "id": "FLD-4.1",
-      "status": null,
-      "states": [
-        "loading",
-        "read-only",
-        "required",
-        "rtl"
-      ]
-    },
-    {
-      "id": "FLD-5.1",
-      "status": null,
-      "states": [
-        "loading",
-        "read-only",
-        "required",
-        "rtl"
-      ]
-    },
-    {
-      "id": "FLD-5.2",
-      "status": null,
-      "states": [
-        "loading",
-        "read-only",
-        "required",
-        "rtl"
-      ]
-    },
-    {
-      "id": "FLD-5.3",
-      "status": null,
-      "states": [
-        "loading",
-        "read-only",
-        "required",
-        "rtl"
-      ]
-    },
-    {
-      "id": "FLD-5.4",
-      "status": null,
-      "states": [
-        "loading",
-        "read-only",
-        "required",
-        "rtl"
-      ]
-    },
-    {
-      "id": "FLD-6.1",
-      "status": null,
-      "states": [
-        "loading",
-        "read-only",
-        "required",
-        "rtl"
-      ]
-    },
-    {
-      "id": "FLD-6.2",
-      "status": null,
-      "states": [
-        "loading",
-        "read-only",
-        "required",
-        "rtl"
-      ]
-    },
-    {
-      "id": "FLD-6.3",
-      "status": null,
-      "states": [
-        "loading",
-        "read-only",
-        "required",
-        "rtl"
-      ]
-    },
-    {
-      "id": "FLD-6.4",
-      "status": null,
-      "states": [
-        "loading",
-        "read-only",
-        "required",
-        "rtl"
-      ]
-    },
-    {
-      "id": "FLD-6.5",
-      "status": null,
-      "states": [
-        "loading",
-        "read-only",
-        "required",
-        "rtl"
-      ]
-    },
-    {
-      "id": "FLD-6.6",
-      "status": null,
-      "states": [
-        "loading",
-        "read-only",
-        "required",
-        "rtl"
-      ]
-    },
-    {
-      "id": "FLD-6.7",
-      "status": null,
-      "states": [
-        "loading",
-        "read-only",
-        "required",
-        "rtl"
-      ]
-    },
-    {
-      "id": "FLD-6.8",
-      "status": null,
-      "states": [
-        "loading",
-        "read-only",
-        "required",
-        "rtl"
-      ]
-    },
-    {
-      "id": "FLD-6.9",
-      "status": null,
-      "states": [
-        "loading",
-        "read-only",
-        "required",
-        "rtl"
-      ]
-    },
-    {
-      "id": "FLD-6.10",
-      "status": null,
-      "states": [
-        "loading",
-        "read-only",
-        "required",
-        "rtl"
-      ]
-    },
-    {
-      "id": "FLD-6.11",
-      "status": null,
-      "states": [
-        "loading",
-        "read-only",
-        "required",
-        "rtl"
-      ]
-    },
-    {
-      "id": "FLD-6.12",
-      "status": null,
-      "states": [
-        "loading",
-        "read-only",
-        "required",
-        "rtl"
-      ]
-    },
-    {
-      "id": "FLD-6.13",
-      "status": null,
-      "states": [
-        "loading",
-        "read-only",
-        "required",
-        "rtl"
-      ]
-    },
-    {
-      "id": "FLD-7.1",
-      "status": null,
-      "states": [
-        "loading",
-        "read-only",
-        "required",
-        "rtl"
-      ]
-    },
-    {
-      "id": "FLD-7.2",
-      "status": null,
-      "states": [
-        "loading",
-        "read-only",
-        "required",
-        "rtl"
-      ]
-    },
-    {
-      "id": "FLD-7.3",
-      "status": null,
-      "states": [
-        "loading",
-        "read-only",
-        "required",
-        "rtl"
-      ]
-    },
-    {
-      "id": "FLD-8.1",
-      "status": null,
-      "states": [
-        "loading",
-        "read-only",
-        "required",
-        "rtl"
-      ]
-    },
-    {
-      "id": "FLD-8.2",
-      "status": null,
-      "states": [
-        "loading",
-        "read-only",
-        "required",
-        "rtl"
-      ]
-    },
-    {
-      "id": "FLD-8.3",
-      "status": null,
-      "states": [
-        "loading",
-        "read-only",
-        "required",
-        "rtl"
-      ]
-    },
-    {
-      "id": "FLD-8.4",
-      "status": null,
-      "states": [
-        "loading",
-        "read-only",
-        "required",
         "rtl"
       ]
     },
@@ -8187,7 +7712,6 @@
       "states": [
         "invalid",
         "loading",
-        "read-only",
         "required",
         "rtl"
       ]
@@ -8396,7 +7920,6 @@
       "states": [
         "invalid",
         "loading",
-        "read-only",
         "required",
         "rtl"
       ]
@@ -8561,7 +8084,6 @@
       "states": [
         "invalid",
         "loading",
-        "read-only",
         "required",
         "rtl"
       ]
@@ -8572,7 +8094,6 @@
       "states": [
         "invalid",
         "loading",
-        "read-only",
         "required",
         "rtl"
       ]
@@ -8583,7 +8104,6 @@
       "states": [
         "invalid",
         "loading",
-        "read-only",
         "required",
         "rtl"
       ]
@@ -8726,7 +8246,6 @@
       "states": [
         "invalid",
         "loading",
-        "read-only",
         "required",
         "rtl"
       ]
@@ -8737,7 +8256,6 @@
       "states": [
         "invalid",
         "loading",
-        "read-only",
         "required",
         "rtl"
       ]
@@ -8748,7 +8266,6 @@
       "states": [
         "invalid",
         "loading",
-        "read-only",
         "required",
         "rtl"
       ]
@@ -8858,7 +8375,6 @@
       "states": [
         "invalid",
         "loading",
-        "read-only",
         "required",
         "rtl"
       ]
@@ -8880,7 +8396,6 @@
       "states": [
         "invalid",
         "loading",
-        "read-only",
         "required",
         "rtl"
       ]
@@ -8935,7 +8450,6 @@
       "states": [
         "invalid",
         "loading",
-        "read-only",
         "required",
         "rtl"
       ]
@@ -8946,7 +8460,6 @@
       "states": [
         "invalid",
         "loading",
-        "read-only",
         "required",
         "rtl"
       ]
@@ -10181,7 +9694,6 @@
         "invalid",
         "loading",
         "read-only",
-        "required",
         "rtl"
       ]
     },
@@ -10271,7 +9783,6 @@
         "invalid",
         "loading",
         "read-only",
-        "required",
         "rtl"
       ]
     },
@@ -10296,7 +9807,6 @@
         "focus-visible",
         "invalid",
         "loading",
-        "read-only",
         "required",
         "rtl"
       ]
@@ -10335,7 +9845,6 @@
         "focus-visible",
         "invalid",
         "loading",
-        "read-only",
         "required",
         "rtl"
       ]
@@ -10820,7 +10329,6 @@
         "invalid",
         "loading",
         "read-only",
-        "required",
         "rtl"
       ]
     },
@@ -10833,7 +10341,6 @@
         "invalid",
         "loading",
         "read-only",
-        "required",
         "rtl"
       ]
     },
@@ -10846,7 +10353,6 @@
         "focus-visible",
         "invalid",
         "read-only",
-        "required",
         "rtl"
       ]
     },
@@ -10859,7 +10365,6 @@
         "invalid",
         "loading",
         "read-only",
-        "required",
         "rtl"
       ]
     },
@@ -10871,7 +10376,6 @@
         "focus-visible",
         "loading",
         "read-only",
-        "required",
         "rtl"
       ]
     },
@@ -10883,7 +10387,6 @@
         "invalid",
         "loading",
         "read-only",
-        "required",
         "rtl"
       ]
     },
@@ -10897,7 +10400,6 @@
         "invalid",
         "loading",
         "read-only",
-        "required",
         "rtl"
       ]
     },
