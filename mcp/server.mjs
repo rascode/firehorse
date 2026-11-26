@@ -13,7 +13,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { loadMatchData, matchComponents } from "../scripts/match.mjs";
-import { checkDraft, formatCheck } from "../check/check.mjs";
+import { checkDraft, formatCheck, stateHints } from "../check/check.mjs";
 import { tokens as flatTokens } from "../dist/tokens.js";
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const pkg = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
@@ -211,6 +211,9 @@ const matchComponent = ({ semantic_type, many, kind, surface, display, facets, r
   for (const m of matches) {
     if (pages.index[m.id]) Object.assign(m, { page_url: pages.index[m.id].page, page_json: pages.index[m.id].json });
     else if (pages.paths.has(m.id)) m.page_url = pages.paths.get(m.id);
+    // CB1b: the required states the agent must build (and their ARIA), which check reports when they are missing.
+    const hints = stateHints(m.id, root);
+    if (hints && (hints.build.length || hints.drawn.length)) m.check = hints;
   }
   if (matches[0] && pages.unitPage) {
     const data = pages.unitPage(matches[0].id);
@@ -296,7 +299,7 @@ server.registerTool("compose_page", {
 }, async ({ ids }) => text(tools.compose_page({ ids })));
 
 server.registerTool("match_component", {
-  description: "Components that can present a semantic type, ranked with a confidence 0 to 1 (strong 0.90+, fair 0.80 to 0.90, weak below) and the facets behind each score. Required facets must all match; optional facets only boost. many requires a collection; one value leaves collections out; layout never matches. The best match carries its whole unit page as data (page: facets, states and ARIA, rules with do and don't examples, levers, tokens, parts, capabilities); every match with a page has page_url and page_json.",
+  description: "Components that can present a semantic type, ranked with a confidence 0 to 1 (strong 0.90+, fair 0.80 to 0.90, weak below) and the facets behind each score. Required facets must all match; optional facets only boost. many requires a collection; one value leaves collections out; layout never matches. The best match carries its whole unit page as data (page: facets, states and ARIA, rules with do and don't examples, levers, tokens, parts, capabilities); every match with a page has page_url and page_json. Each match's check lists the required states to build (trigger and ARIA) and those Firehorse draws; check reports a missing one.",
   inputSchema: z.object({
     semantic_type: z.string().describe("Semantic type key, e.g. entity_reference, email, fiat_amount"),
     many: z.boolean().optional().describe("Present many values (a collection) rather than one"),
@@ -311,7 +314,7 @@ server.registerTool("match_component", {
 }, async (args) => text(tools.match_component(args || {})));
 
 server.registerTool("check", {
-  description: "Check a draft before you commit it: markup, CSS or both. Runs the RIG rules that read CSS, class conformance (every class not Firehorse's, with the nearest unit) and the Index audit (data-fh tags, the design-system declaration). Writes nothing. Returns the counts, then every finding worst first with its rule, location and exact fix; full returns JSON with why, standard and the replacement.",
+  description: "Check a draft before you commit it: markup, CSS or both. Runs the RIG rules that read CSS, class conformance (every class not Firehorse's, with the nearest unit), the Index audit (data-fh tags, the design-system declaration), states (every state each unit's facets require, with the markup to add) and aria (the ARIA contract of each state the draft uses: attribute on the right part, linked message, announcement). Writes nothing. Returns the counts by section, then every finding worst first with its rule, location and exact fix; full returns JSON with why, standard, the replacement and the rule's do and don't examples.",
   inputSchema: z.object({
     html: z.string().optional().describe("Markup: a page or a fragment. Its <style> blocks and style attributes are checked as CSS too."),
     css: z.string().optional().describe("CSS on its own"),

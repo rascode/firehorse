@@ -5,8 +5,10 @@
  *   npx firehorse-check <file.html | file.css> …  [--full] [--json] [--limit n]
  *   cat draft.html | npx firehorse-check -        (stdin; --css when it is CSS)
  *
- * Runs check/check.mjs (the RIG rules that read CSS, class conformance and the Index audit) on each file and
- * prints the counts, then every finding worst first with its fix. Writes nothing. Exit 1 when any file has an error.
+ * Runs check/check.mjs (the RIG rules that read CSS, class conformance, the Index audit, required states and their
+ * ARIA contract) on each file and prints the counts by section, then every finding worst first with its fix (--full:
+ * why, standard, replacement, the markup to add and the rule's do and don't). Writes nothing. Exit 1 when any file
+ * has an error; a missing state or an ARIA break is a warning for now.
  */
 import { readFileSync } from "node:fs";
 import { basename } from "node:path";

@@ -4,7 +4,7 @@ import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync 
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { checkDraft, formatCheck, loadDraftRules } from "./check.mjs";
+import { checkDraft, formatCheck, loadDraftRules, loadStateData, stateHints } from "./check.mjs";
 import { tools } from "../mcp/server.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -33,7 +33,51 @@ expect(find("audit.untagged", 15)?.fix.text.includes('data-fh="CRD"'), "untagged
 expect(find("audit.declare"), "a whole page without the design-system declaration");
 expect(!r.findings.some((f) => f.rule === "rig.stewardship.fh_class_prefix"), "with markup, class conformance reports classes, not the CSS prefix rule");
 expect(r.findings.every((f, i, a) => i === 0 || ({ error: 0, warn: 1, info: 2 })[a[i - 1].severity] <= ({ error: 0, warn: 1, info: 2 })[f.severity]), "findings are worst first");
-expect(r.not_yet.length === 3, "the result says what it does not check yet");
+expect(r.not_yet.length === 2 && !r.not_yet.some((n) => n.check === "state coverage"), "the result says what it does not check yet (states are checked now)");
+expect(find("rig.expression.no_raw_hex", 7)?.examples?.do?.markup && find("rig.expression.no_raw_hex", 7)?.examples?.dont, "a RIG finding carries its rule's do example and the closest don't");
+
+// CB1b: states and ARIA. An invalid Field with an unlinked, unannounced message breaks the contract; the fixed one passes.
+const fixture = (f) => ({ html: readFileSync(join(here, "fixtures", f), "utf8"), name: f });
+const unlinked = checkDraft(fixture("field-unlinked.html"));
+const aria = unlinked.findings.filter((f) => f.source === "aria");
+const link = aria.find((f) => f.fix.replace?.to.includes('aria-errormessage="email-error"'));
+expect(aria.length === 2 && unlinked.by_source.states === 0, `field-unlinked: 2 aria findings and no state finding: ${formatCheck(unlinked)}`);
+expect(link?.rule === "rig.interaction.aria_invalid_linked" && link.state === "invalid" && link.unit === "FLD-1.1" && link.location.line === 4 && link.standard === "wcag-error-identification", "the unlinked input: aria_invalid_linked on line 4, citing WCAG error identification");
+expect(link?.fix.replace.to.includes('aria-describedby="email-error"') && link.fix.also === 'id="email-error" on the message', "the fix links by aria-errormessage and aria-describedby and gives the message its id");
+expect(aria.some((f) => f.location.line === 5 && f.fix.replace?.to.includes('role="alert"')), "the message is announced: role=alert on line 5");
+expect(aria.every((f) => f.severity === "warn" && f.examples?.do?.markup.includes("aria-errormessage")), "ARIA findings are warnings with the rule's do example");
+const linked = checkDraft(fixture("field-linked.html"));
+expect(linked.ok && linked.counts.total === 0, `field-linked passes: ${formatCheck(linked)}`);
+
+// A table that builds loading and error in its CSS but not empty: one missing state, with the markup to add.
+const table = checkDraft(fixture("table-no-empty.html"));
+const empty = table.findings.find((f) => f.source === "states");
+expect(table.ok && table.by_source.states === 1 && empty?.state === "empty", `table-no-empty: only the empty state is missing: ${formatCheck(table)}`);
+expect(empty?.severity === "warn" && empty.rule === "rig.interaction.required_states" && empty.facet === "composites.kind.collection" && empty.standard === "wcag-status-messages", "missing empty: a warning from required_states, its facet and citation");
+expect(empty?.fix.markup?.includes("data-empty") && empty.fix.markup.includes('role="status"'), "missing empty: the markup to add (data-empty and a status message)");
+const noCss = checkDraft({ html: fixture("table-no-empty.html").html.replace(/<style>[\s\S]*<\/style>/, "") });
+expect(["loading", "error", "empty"].every((s) => noCss.findings.some((f) => f.state === s)), "without its CSS the table misses loading, error and empty");
+
+// ST2's markup of a Field in each of its states checks clean.
+const { unitStates, stateMarkup } = await import("../scripts/states-section.mjs");
+const fld = tools.get_component("FLD-1.1");
+for (const s of unitStates("FLD-1.1").filter((x) => ["default", "invalid", "disabled"].includes(x.key))) {
+  const c = checkDraft({ html: stateMarkup(fld.markup, s).html, name: `field-${s.key}.html` });
+  expect(c.ok && c.counts.total === 0, `ST2's Field in ${s.key} should be clean: ${formatCheck(c)}`);
+}
+
+// Token budget: the compact output stays short (counts first, one line per finding); full adds the examples.
+const budget = (s) => Math.ceil(s.length / 4);
+for (const [label, d] of [["draft", draft], ["field", fixture("field-unlinked.html")], ["table", fixture("table-no-empty.html")]]) {
+  const out = tools.check(d);
+  expect(budget(out) <= 900 && out.split("\n").length <= 28, `${label}: compact output ${budget(out)} tokens, ${out.split("\n").length} lines (budget 900 tokens, 28 lines)`);
+  expect(/· rig \d+, conformance \d+, index \d+, states \d+, aria \d+/.test(out.split("\n")[0]), `${label}: the head counts each section`);
+}
+expect(formatCheck(unlinked, { full: true }).includes("      do: "), "full output shows the do example");
+
+// match_component: each match says which required states the agent must build.
+const tbl = tools.match_component({ semantic_type: "entity_reference", many: true, limit: 40 }).matches.find((m) => m.id === "TBL");
+expect(tbl?.check?.build.some((b) => b.state === "empty" && b.trigger === "[data-empty]" && b.aria?.some((x) => x.includes('role="status"'))), "match_component TBL: build empty, [data-empty], role=status");
 
 // Firehorse's own markup and token-only CSS check clean.
 const page = tools.compose_page({ ids: ["BTN", "CRD"] });
@@ -50,6 +94,8 @@ expect(tools.check({ ...draft, full: true }).findings?.length === r.findings.len
 let exit = 0;
 try { execFileSync(process.execPath, [join(here, "cli.mjs"), join(here, "fixtures/draft.html")], { stdio: "pipe" }); } catch (e) { exit = e.status; }
 expect(exit === 1, `firehorse-check exits 1 on the fixture, got ${exit}`);
+const cliTable = JSON.parse(execFileSync(process.execPath, [join(here, "cli.mjs"), join(here, "fixtures/table-no-empty.html"), "--json"], { encoding: "utf8" }));
+expect(cliTable.by_source.states === 1 && cliTable.findings[0].state === "empty", "firehorse-check --json: the table's missing empty state (exit 0: a warning)");
 
 // An npm install has no site/rig-rules.json: the shipped draft part is current and names no held family.
 execFileSync(process.execPath, [join(here, "export-rules.mjs"), "--check"], { stdio: "pipe" });
@@ -65,6 +111,12 @@ try {
   copyFileSync(join(here, "rules.json"), join(stage, "check/rules.json"));
   const pub = loadDraftRules(stage);
   expect(pub.source === "check/rules.json" && pub.rules.length === loadDraftRules(root).rules.length, "without site/rig-rules.json the shipped draft rules load");
+  // The state part ships too: units from site/match-data.json, the catalog, ARIA and examples from check/rules.json.
+  mkdirSync(join(stage, "site"));
+  copyFileSync(join(root, "site/match-data.json"), join(stage, "site/match-data.json"));
+  const st = loadStateData(stage);
+  expect(st.catalog.get("empty")?.mechanisms.includes("[data-empty]") && st.aria["composites.kind.form"]?.length && st.rules.size === 4 && st.examples["rig.interaction.aria_invalid_linked"]?.length, "without the repo's exports the shipped state data loads (catalog, ARIA, rules, examples)");
+  expect(stateHints("TBL", stage)?.build.some((b) => b.state === "empty"), "an npm install still hints TBL's empty state");
 } finally { rmSync(stage, { recursive: true, force: true }); }
 
 const pkg = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
@@ -75,4 +127,4 @@ if (errors.length) {
   console.error(`✗ check: ${errors.length} failed\n  ${errors.join("\n  ")}`);
   process.exit(1);
 }
-console.log(`✓ check: fixture ${r.counts.error} errors and ${r.counts.warn} warnings with exact fixes (rig ${r.by_source.rig}, conformance ${r.by_source.conformance}, index ${r.by_source.index}); a composed page and token-only CSS are clean; MCP check compact and full; firehorse-check exits 1; ${r.checked.rules.length} draft rules ship without held families`);
+console.log(`✓ check: fixture ${r.counts.error} errors and ${r.counts.warn} warnings with exact fixes (rig ${r.by_source.rig}, conformance ${r.by_source.conformance}, index ${r.by_source.index}); a composed page and token-only CSS are clean; states: the unlinked Field ${unlinked.by_source.aria} aria findings, fixed clean, the table misses empty, ST2's Field states clean; MCP check compact and full; firehorse-check exits 1; ${r.checked.rules.length} draft rules and the state part ship without held families`);
