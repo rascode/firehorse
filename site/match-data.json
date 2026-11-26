@@ -138,12 +138,36 @@
       "namespace": "pattern"
     },
     {
+      "key": "segments.pattern.selectable",
+      "namespace": "pattern"
+    },
+    {
       "key": "templates.scope.theme",
       "namespace": "scope"
     },
     {
+      "key": "segments.pattern.disclosure",
+      "namespace": "pattern"
+    },
+    {
       "key": "templates.scope.page",
       "namespace": "scope"
+    },
+    {
+      "key": "segments.pattern.toggle",
+      "namespace": "pattern"
+    },
+    {
+      "key": "segments.value.input",
+      "namespace": "value"
+    },
+    {
+      "key": "components.kind.async",
+      "namespace": "kind"
+    },
+    {
+      "key": "segments.kind.presentational",
+      "namespace": "kind"
     },
     {
       "key": "components.value.tabular",
@@ -878,112 +902,388 @@
       "name": "Neutral ramp",
       "layer": "setting",
       "semantic_type_key": "css_color",
-      "facets": []
+      "facets": [],
+      "states": [
+        {
+          "key": "default",
+          "requirement": null,
+          "coverage": "present",
+          "markup": null
+        }
+      ]
     },
     {
       "id": "TON",
       "name": "Tones",
       "layer": "setting",
       "semantic_type_key": "css_color",
-      "facets": []
+      "facets": [],
+      "states": [
+        {
+          "key": "default",
+          "requirement": null,
+          "coverage": "present",
+          "markup": null
+        }
+      ]
     },
     {
       "id": "TYP",
       "name": "Type",
       "layer": "setting",
       "semantic_type_key": "design_token_ref",
-      "facets": []
+      "facets": [],
+      "states": [
+        {
+          "key": "default",
+          "requirement": null,
+          "coverage": "present",
+          "markup": null
+        }
+      ]
     },
     {
       "id": "SPC",
       "name": "Space",
       "layer": "setting",
       "semantic_type_key": "css_length",
-      "facets": []
+      "facets": [],
+      "states": [
+        {
+          "key": "default",
+          "requirement": null,
+          "coverage": "present",
+          "markup": null
+        }
+      ]
     },
     {
       "id": "RAD",
       "name": "Radius",
       "layer": "setting",
       "semantic_type_key": "css_length",
-      "facets": []
+      "facets": [],
+      "states": [
+        {
+          "key": "default",
+          "requirement": null,
+          "coverage": "present",
+          "markup": null
+        }
+      ]
     },
     {
       "id": "ELV",
       "name": "Elevation",
       "layer": "setting",
       "semantic_type_key": "design_token_ref",
-      "facets": []
+      "facets": [],
+      "states": [
+        {
+          "key": "default",
+          "requirement": null,
+          "coverage": "present",
+          "markup": null
+        }
+      ]
     },
     {
       "id": "SZS",
       "name": "Size scale",
       "layer": "setting",
       "semantic_type_key": "css_length",
-      "facets": []
+      "facets": [],
+      "states": [
+        {
+          "key": "default",
+          "requirement": null,
+          "coverage": "present",
+          "markup": null
+        }
+      ]
     },
     {
       "id": "DEN",
       "name": "Density and spacers",
       "layer": "setting",
       "semantic_type_key": "css_length",
-      "facets": []
+      "facets": [],
+      "states": [
+        {
+          "key": "default",
+          "requirement": null,
+          "coverage": "present",
+          "markup": null
+        }
+      ]
     },
     {
       "id": "WTR",
       "name": "Width tiers",
       "layer": "setting",
       "semantic_type_key": "css_length",
-      "facets": []
+      "facets": [],
+      "states": [
+        {
+          "key": "default",
+          "requirement": null,
+          "coverage": "present",
+          "markup": null
+        }
+      ]
     },
     {
       "id": "TGT",
       "name": "Target floor",
       "layer": "setting",
       "semantic_type_key": "css_length",
-      "facets": []
+      "facets": [
+        "segments.pattern.selectable",
+        "segments.value.input"
+      ],
+      "states": [
+        {
+          "key": "default",
+          "requirement": "required",
+          "coverage": "present",
+          "markup": null
+        },
+        {
+          "key": "hover",
+          "requirement": "optional",
+          "coverage": "optional",
+          "markup": null
+        },
+        {
+          "key": "focus-visible",
+          "requirement": "required",
+          "coverage": "missing",
+          "markup": null
+        },
+        {
+          "key": "disabled",
+          "requirement": "required",
+          "coverage": "missing",
+          "markup": null
+        },
+        {
+          "key": "selected",
+          "requirement": "required",
+          "coverage": "missing",
+          "markup": null
+        },
+        {
+          "key": "checked",
+          "requirement": null,
+          "coverage": "present",
+          "markup": null
+        },
+        {
+          "key": "invalid",
+          "requirement": "required",
+          "coverage": "missing",
+          "markup": null
+        },
+        {
+          "key": "long-text",
+          "requirement": "optional",
+          "coverage": "optional",
+          "markup": null
+        }
+      ]
     },
     {
       "id": "WRT",
       "name": "Word rotator",
       "layer": "segment",
       "semantic_type_key": "short_text",
-      "facets": []
+      "facets": [],
+      "states": [
+        {
+          "key": "default",
+          "requirement": null,
+          "coverage": "present",
+          "markup": null
+        }
+      ]
     },
     {
       "id": "MOT",
       "name": "Motion",
       "layer": "setting",
       "semantic_type_key": "design_token_ref",
-      "facets": []
+      "facets": [],
+      "states": [
+        {
+          "key": "default",
+          "requirement": null,
+          "coverage": "present",
+          "markup": null
+        }
+      ]
     },
     {
       "id": "SPT",
       "name": "Spacer",
       "layer": "segment",
       "semantic_type_key": "css_length",
-      "facets": []
+      "facets": [],
+      "states": [
+        {
+          "key": "default",
+          "requirement": null,
+          "coverage": "present",
+          "markup": null
+        }
+      ]
     },
     {
       "id": "MST",
       "name": "Masthead",
       "layer": "composite",
       "semantic_type_key": "title",
-      "facets": []
+      "facets": [
+        "segments.value.input"
+      ],
+      "states": [
+        {
+          "key": "default",
+          "requirement": "required",
+          "coverage": "present",
+          "markup": null
+        },
+        {
+          "key": "hover",
+          "requirement": "optional",
+          "coverage": "present",
+          "markup": null
+        },
+        {
+          "key": "focus-visible",
+          "requirement": "required",
+          "coverage": "present",
+          "markup": null
+        },
+        {
+          "key": "disabled",
+          "requirement": "required",
+          "coverage": "missing",
+          "markup": null
+        },
+        {
+          "key": "checked",
+          "requirement": null,
+          "coverage": "present",
+          "markup": null
+        },
+        {
+          "key": "loading",
+          "requirement": null,
+          "coverage": "present",
+          "markup": null
+        },
+        {
+          "key": "invalid",
+          "requirement": "required",
+          "coverage": "missing",
+          "markup": null
+        },
+        {
+          "key": "long-text",
+          "requirement": "optional",
+          "coverage": "optional",
+          "markup": null
+        }
+      ]
     },
     {
       "id": "BKD",
       "name": "Backdrop",
       "layer": "composite",
       "semantic_type_key": "image_asset",
-      "facets": []
+      "facets": [
+        "segments.kind.presentational"
+      ],
+      "states": [
+        {
+          "key": "default",
+          "requirement": "required",
+          "coverage": "present",
+          "markup": null
+        }
+      ]
     },
     {
       "id": "AUT",
       "name": "Sign in & sign up",
       "layer": "composite",
       "semantic_type_key": "email",
-      "facets": []
+      "facets": [
+        "segments.pattern.toggle",
+        "segments.value.input"
+      ],
+      "states": [
+        {
+          "key": "default",
+          "requirement": "required",
+          "coverage": "present",
+          "markup": null
+        },
+        {
+          "key": "hover",
+          "requirement": "optional",
+          "coverage": "present",
+          "markup": null
+        },
+        {
+          "key": "focus-visible",
+          "requirement": "required",
+          "coverage": "missing",
+          "markup": null
+        },
+        {
+          "key": "pressed",
+          "requirement": "required",
+          "coverage": "missing",
+          "markup": null
+        },
+        {
+          "key": "disabled",
+          "requirement": "required",
+          "coverage": "missing",
+          "markup": null
+        },
+        {
+          "key": "checked",
+          "requirement": null,
+          "coverage": "present",
+          "markup": null
+        },
+        {
+          "key": "loading",
+          "requirement": null,
+          "coverage": "present",
+          "markup": null
+        },
+        {
+          "key": "invalid",
+          "requirement": "required",
+          "coverage": "present",
+          "markup": null
+        },
+        {
+          "key": "valid",
+          "requirement": null,
+          "coverage": "present",
+          "markup": null
+        },
+        {
+          "key": "long-text",
+          "requirement": "optional",
+          "coverage": "optional",
+          "markup": null
+        }
+      ]
     },
     {
       "id": "FLD",
@@ -995,7 +1295,58 @@
         "composites.a11y.label",
         "composites.kind.form",
         "segments.a11y.focus",
-        "segments.surface.interactive"
+        "segments.surface.interactive",
+        "segments.value.input"
+      ],
+      "states": [
+        {
+          "key": "default",
+          "requirement": "required",
+          "coverage": "present",
+          "markup": null
+        },
+        {
+          "key": "hover",
+          "requirement": "required",
+          "coverage": "missing",
+          "markup": null
+        },
+        {
+          "key": "focus-visible",
+          "requirement": "required",
+          "coverage": "missing",
+          "markup": null
+        },
+        {
+          "key": "pressed",
+          "requirement": "required",
+          "coverage": "missing",
+          "markup": null
+        },
+        {
+          "key": "disabled",
+          "requirement": "required",
+          "coverage": "present",
+          "markup": null
+        },
+        {
+          "key": "invalid",
+          "requirement": "required",
+          "coverage": "present",
+          "markup": null
+        },
+        {
+          "key": "valid",
+          "requirement": "optional",
+          "coverage": "optional",
+          "markup": null
+        },
+        {
+          "key": "long-text",
+          "requirement": "optional",
+          "coverage": "optional",
+          "markup": null
+        }
       ]
     },
     {
@@ -1003,35 +1354,243 @@
       "name": "Segment switch",
       "layer": "segment",
       "semantic_type_key": "choice",
-      "facets": []
+      "facets": [],
+      "states": [
+        {
+          "key": "default",
+          "requirement": null,
+          "coverage": "present",
+          "markup": null
+        },
+        {
+          "key": "hover",
+          "requirement": null,
+          "coverage": "present",
+          "markup": null
+        },
+        {
+          "key": "focus-visible",
+          "requirement": null,
+          "coverage": "present",
+          "markup": null
+        },
+        {
+          "key": "pressed",
+          "requirement": null,
+          "coverage": "present",
+          "markup": null
+        },
+        {
+          "key": "disabled",
+          "requirement": null,
+          "coverage": "present",
+          "markup": null
+        },
+        {
+          "key": "checked",
+          "requirement": null,
+          "coverage": "present",
+          "markup": null
+        },
+        {
+          "key": "current",
+          "requirement": null,
+          "coverage": "present",
+          "markup": null
+        },
+        {
+          "key": "rtl",
+          "requirement": null,
+          "coverage": "present",
+          "markup": null
+        }
+      ]
     },
     {
       "id": "CHO",
       "name": "Choices",
       "layer": "segment",
       "semantic_type_key": "choice",
-      "facets": []
+      "facets": [
+        "segments.pattern.toggle"
+      ],
+      "states": [
+        {
+          "key": "default",
+          "requirement": "required",
+          "coverage": "present",
+          "markup": null
+        },
+        {
+          "key": "focus-visible",
+          "requirement": "required",
+          "coverage": "present",
+          "markup": null
+        },
+        {
+          "key": "pressed",
+          "requirement": "required",
+          "coverage": "present",
+          "markup": null
+        },
+        {
+          "key": "disabled",
+          "requirement": null,
+          "coverage": "present",
+          "markup": null
+        },
+        {
+          "key": "checked",
+          "requirement": null,
+          "coverage": "present",
+          "markup": null
+        }
+      ]
     },
     {
       "id": "OPT",
       "name": "Option",
       "layer": "composite",
       "semantic_type_key": "choice",
-      "facets": []
+      "facets": [],
+      "states": [
+        {
+          "key": "default",
+          "requirement": null,
+          "coverage": "present",
+          "markup": null
+        },
+        {
+          "key": "hover",
+          "requirement": null,
+          "coverage": "present",
+          "markup": null
+        },
+        {
+          "key": "focus-visible",
+          "requirement": null,
+          "coverage": "present",
+          "markup": null
+        },
+        {
+          "key": "pressed",
+          "requirement": null,
+          "coverage": "present",
+          "markup": null
+        },
+        {
+          "key": "disabled",
+          "requirement": null,
+          "coverage": "present",
+          "markup": null
+        },
+        {
+          "key": "checked",
+          "requirement": null,
+          "coverage": "present",
+          "markup": null
+        },
+        {
+          "key": "current",
+          "requirement": null,
+          "coverage": "present",
+          "markup": null
+        }
+      ]
     },
     {
       "id": "UPD",
       "name": "Upload",
       "layer": "segment",
       "semantic_type_key": "document_file",
-      "facets": []
+      "facets": [
+        "segments.value.input"
+      ],
+      "states": [
+        {
+          "key": "default",
+          "requirement": "required",
+          "coverage": "present",
+          "markup": null
+        },
+        {
+          "key": "hover",
+          "requirement": "optional",
+          "coverage": "present",
+          "markup": null
+        },
+        {
+          "key": "focus-visible",
+          "requirement": "required",
+          "coverage": "present",
+          "markup": null
+        },
+        {
+          "key": "disabled",
+          "requirement": "required",
+          "coverage": "present",
+          "markup": null
+        },
+        {
+          "key": "invalid",
+          "requirement": "required",
+          "coverage": "missing",
+          "markup": null
+        },
+        {
+          "key": "long-text",
+          "requirement": "optional",
+          "coverage": "optional",
+          "markup": null
+        }
+      ]
     },
     {
       "id": "TAG",
       "name": "Tag field",
       "layer": "segment",
       "semantic_type_key": "tags",
-      "facets": []
+      "facets": [
+        "segments.value.input"
+      ],
+      "states": [
+        {
+          "key": "default",
+          "requirement": "required",
+          "coverage": "present",
+          "markup": null
+        },
+        {
+          "key": "hover",
+          "requirement": "optional",
+          "coverage": "present",
+          "markup": null
+        },
+        {
+          "key": "focus-visible",
+          "requirement": "required",
+          "coverage": "present",
+          "markup": null
+        },
+        {
+          "key": "disabled",
+          "requirement": "required",
+          "coverage": "missing",
+          "markup": null
+        },
+        {
+          "key": "invalid",
+          "requirement": "required",
+          "coverage": "missing",
+          "markup": null
+        },
+        {
+          "key": "long-text",
+          "requirement": "optional",
+          "coverage": "optional",
+          "markup": null
+        }
+      ]
     },
     {
       "id": "DTB",
@@ -1039,7 +1598,100 @@
       "layer": "composite",
       "semantic_type_key": "entity_reference",
       "facets": [
-        "composites.kind.collection"
+        "composites.kind.collection",
+        "segments.kind.presentational"
+      ],
+      "states": [
+        {
+          "key": "default",
+          "requirement": "required",
+          "coverage": "present",
+          "markup": null
+        },
+        {
+          "key": "hover",
+          "requirement": null,
+          "coverage": "present",
+          "markup": null
+        },
+        {
+          "key": "focus-visible",
+          "requirement": null,
+          "coverage": "present",
+          "markup": null
+        },
+        {
+          "key": "disabled",
+          "requirement": null,
+          "coverage": "present",
+          "markup": null
+        },
+        {
+          "key": "selected",
+          "requirement": "optional",
+          "coverage": "present",
+          "markup": null
+        },
+        {
+          "key": "expanded",
+          "requirement": null,
+          "coverage": "present",
+          "markup": null
+        },
+        {
+          "key": "closed",
+          "requirement": null,
+          "coverage": "present",
+          "markup": null
+        },
+        {
+          "key": "loading",
+          "requirement": "required",
+          "coverage": "missing",
+          "markup": null
+        },
+        {
+          "key": "error",
+          "requirement": "required",
+          "coverage": "missing",
+          "markup": null
+        },
+        {
+          "key": "empty",
+          "requirement": "required",
+          "coverage": "missing",
+          "markup": null
+        },
+        {
+          "key": "overflow",
+          "requirement": "optional",
+          "coverage": "optional",
+          "markup": null
+        },
+        {
+          "key": "rtl",
+          "requirement": null,
+          "coverage": "present",
+          "markup": null
+        },
+        {
+          "key": "zero",
+          "requirement": "optional",
+          "coverage": "optional",
+          "markup": null
+        },
+        {
+          "key": "one",
+          "requirement": "optional",
+          "coverage": "optional",
+          "markup": null
+        },
+        {
+          "key": "many",
+          "requirement": "optional",
+          "coverage": "optional",
+          "markup": null
+        }
       ]
     },
     {
@@ -1049,6 +1701,92 @@
       "semantic_type_key": "entity_reference",
       "facets": [
         "composites.kind.collection"
+      ],
+      "states": [
+        {
+          "key": "default",
+          "requirement": "required",
+          "coverage": "present",
+          "markup": null
+        },
+        {
+          "key": "hover",
+          "requirement": null,
+          "coverage": "present",
+          "markup": null
+        },
+        {
+          "key": "focus-visible",
+          "requirement": null,
+          "coverage": "present",
+          "markup": null
+        },
+        {
+          "key": "selected",
+          "requirement": "optional",
+          "coverage": "present",
+          "markup": null
+        },
+        {
+          "key": "checked",
+          "requirement": null,
+          "coverage": "present",
+          "markup": null
+        },
+        {
+          "key": "expanded",
+          "requirement": null,
+          "coverage": "present",
+          "markup": null
+        },
+        {
+          "key": "closed",
+          "requirement": null,
+          "coverage": "present",
+          "markup": null
+        },
+        {
+          "key": "loading",
+          "requirement": "required",
+          "coverage": "missing",
+          "markup": null
+        },
+        {
+          "key": "error",
+          "requirement": "required",
+          "coverage": "missing",
+          "markup": null
+        },
+        {
+          "key": "empty",
+          "requirement": "required",
+          "coverage": "missing",
+          "markup": null
+        },
+        {
+          "key": "overflow",
+          "requirement": "optional",
+          "coverage": "optional",
+          "markup": null
+        },
+        {
+          "key": "zero",
+          "requirement": "optional",
+          "coverage": "optional",
+          "markup": null
+        },
+        {
+          "key": "one",
+          "requirement": "optional",
+          "coverage": "optional",
+          "markup": null
+        },
+        {
+          "key": "many",
+          "requirement": "optional",
+          "coverage": "optional",
+          "markup": null
+        }
       ]
     },
     {
@@ -1056,63 +1794,265 @@
       "name": "Metric tiles",
       "layer": "composite",
       "semantic_type_key": "number_(decimal)",
-      "facets": []
+      "facets": [],
+      "states": [
+        {
+          "key": "default",
+          "requirement": null,
+          "coverage": "present",
+          "markup": null
+        },
+        {
+          "key": "hover",
+          "requirement": null,
+          "coverage": "present",
+          "markup": null
+        },
+        {
+          "key": "focus-visible",
+          "requirement": null,
+          "coverage": "present",
+          "markup": null
+        },
+        {
+          "key": "expanded",
+          "requirement": null,
+          "coverage": "present",
+          "markup": null
+        }
+      ]
     },
     {
       "id": "MED",
       "name": "Media",
       "layer": "segment",
       "semantic_type_key": "media_file",
-      "facets": []
+      "facets": [],
+      "states": [
+        {
+          "key": "default",
+          "requirement": null,
+          "coverage": "present",
+          "markup": null
+        },
+        {
+          "key": "focus-visible",
+          "requirement": null,
+          "coverage": "present",
+          "markup": null
+        }
+      ]
     },
     {
       "id": "STS",
       "name": "Stat",
       "layer": "segment",
       "semantic_type_key": "number_(decimal)",
-      "facets": []
+      "facets": [],
+      "states": [
+        {
+          "key": "default",
+          "requirement": null,
+          "coverage": "present",
+          "markup": null
+        }
+      ]
     },
     {
       "id": "INV",
       "name": "Invoice",
       "layer": "composite",
       "semantic_type_key": "fiat_amount",
-      "facets": []
+      "facets": [],
+      "states": [
+        {
+          "key": "default",
+          "requirement": null,
+          "coverage": "present",
+          "markup": null
+        },
+        {
+          "key": "hover",
+          "requirement": null,
+          "coverage": "present",
+          "markup": null
+        },
+        {
+          "key": "expanded",
+          "requirement": null,
+          "coverage": "present",
+          "markup": null
+        }
+      ]
     },
     {
       "id": "THM",
       "name": "Brand theme file",
       "layer": "setting",
       "semantic_type_key": "json_object",
-      "facets": []
+      "facets": [],
+      "states": [
+        {
+          "key": "default",
+          "requirement": null,
+          "coverage": "present",
+          "markup": null
+        }
+      ]
     },
     {
       "id": "THS",
       "name": "Theme select",
       "layer": "segment",
       "semantic_type_key": "choice",
-      "facets": []
+      "facets": [
+        "segments.value.input"
+      ],
+      "states": [
+        {
+          "key": "default",
+          "requirement": "required",
+          "coverage": "present",
+          "markup": null
+        },
+        {
+          "key": "hover",
+          "requirement": "optional",
+          "coverage": "present",
+          "markup": null
+        },
+        {
+          "key": "focus-visible",
+          "requirement": "required",
+          "coverage": "present",
+          "markup": null
+        },
+        {
+          "key": "pressed",
+          "requirement": null,
+          "coverage": "present",
+          "markup": null
+        },
+        {
+          "key": "disabled",
+          "requirement": "required",
+          "coverage": "present",
+          "markup": null
+        },
+        {
+          "key": "checked",
+          "requirement": null,
+          "coverage": "present",
+          "markup": null
+        },
+        {
+          "key": "invalid",
+          "requirement": "required",
+          "coverage": "missing",
+          "markup": null
+        },
+        {
+          "key": "long-text",
+          "requirement": "optional",
+          "coverage": "optional",
+          "markup": null
+        }
+      ]
     },
     {
       "id": "TML",
       "name": "Timelines",
       "layer": "composite",
       "semantic_type_key": "timestamp",
-      "facets": []
+      "facets": [],
+      "states": [
+        {
+          "key": "default",
+          "requirement": null,
+          "coverage": "present",
+          "markup": null
+        },
+        {
+          "key": "current",
+          "requirement": null,
+          "coverage": "present",
+          "markup": null
+        },
+        {
+          "key": "done",
+          "requirement": null,
+          "coverage": "present",
+          "markup": null
+        }
+      ]
     },
     {
       "id": "CAL",
       "name": "Calendar pickers",
       "layer": "composite",
       "semantic_type_key": "date",
-      "facets": []
+      "facets": [
+        "segments.value.input"
+      ],
+      "states": [
+        {
+          "key": "default",
+          "requirement": "required",
+          "coverage": "present",
+          "markup": null
+        },
+        {
+          "key": "hover",
+          "requirement": "optional",
+          "coverage": "present",
+          "markup": null
+        },
+        {
+          "key": "focus-visible",
+          "requirement": "required",
+          "coverage": "present",
+          "markup": null
+        },
+        {
+          "key": "pressed",
+          "requirement": null,
+          "coverage": "present",
+          "markup": null
+        },
+        {
+          "key": "disabled",
+          "requirement": "required",
+          "coverage": "missing",
+          "markup": null
+        },
+        {
+          "key": "invalid",
+          "requirement": "required",
+          "coverage": "missing",
+          "markup": null
+        },
+        {
+          "key": "long-text",
+          "requirement": "optional",
+          "coverage": "optional",
+          "markup": null
+        }
+      ]
     },
     {
       "id": "KEY",
       "name": "Key fields",
       "layer": "segment",
       "semantic_type_key": "api_key_secret_ref",
-      "facets": []
+      "facets": [],
+      "states": [
+        {
+          "key": "default",
+          "requirement": null,
+          "coverage": "present",
+          "markup": null
+        }
+      ]
     },
     {
       "id": "BTN",
@@ -1126,6 +2066,50 @@
         "segments.kind.control",
         "segments.pattern.icon_only",
         "segments.surface.interactive"
+      ],
+      "states": [
+        {
+          "key": "default",
+          "requirement": "required",
+          "coverage": "present",
+          "markup": null
+        },
+        {
+          "key": "hover",
+          "requirement": "required",
+          "coverage": "present",
+          "markup": null
+        },
+        {
+          "key": "focus-visible",
+          "requirement": "required",
+          "coverage": "present",
+          "markup": null
+        },
+        {
+          "key": "pressed",
+          "requirement": "required",
+          "coverage": "present",
+          "markup": null
+        },
+        {
+          "key": "disabled",
+          "requirement": "required",
+          "coverage": "present",
+          "markup": null
+        },
+        {
+          "key": "expanded",
+          "requirement": null,
+          "coverage": "present",
+          "markup": null
+        },
+        {
+          "key": "loading",
+          "requirement": "optional",
+          "coverage": "present",
+          "markup": null
+        }
       ]
     },
     {
@@ -1133,49 +2117,177 @@
       "name": "Action & link",
       "layer": "segment",
       "semantic_type_key": "url",
-      "facets": []
+      "facets": [],
+      "states": [
+        {
+          "key": "default",
+          "requirement": null,
+          "coverage": "present",
+          "markup": null
+        },
+        {
+          "key": "hover",
+          "requirement": null,
+          "coverage": "present",
+          "markup": null
+        }
+      ]
     },
     {
       "id": "MRK",
       "name": "Markers",
       "layer": "segment",
       "semantic_type_key": "url",
-      "facets": []
+      "facets": [],
+      "states": [
+        {
+          "key": "default",
+          "requirement": null,
+          "coverage": "present",
+          "markup": null
+        },
+        {
+          "key": "hover",
+          "requirement": null,
+          "coverage": "present",
+          "markup": null
+        },
+        {
+          "key": "current",
+          "requirement": null,
+          "coverage": "present",
+          "markup": null
+        }
+      ]
     },
     {
       "id": "BDG",
       "name": "Badge",
       "layer": "segment",
       "semantic_type_key": "status",
-      "facets": []
+      "facets": [],
+      "states": [
+        {
+          "key": "default",
+          "requirement": null,
+          "coverage": "present",
+          "markup": null
+        }
+      ]
     },
     {
       "id": "HDL",
       "name": "Handle",
       "layer": "segment",
       "semantic_type_key": "username",
-      "facets": []
+      "facets": [],
+      "states": [
+        {
+          "key": "default",
+          "requirement": null,
+          "coverage": "present",
+          "markup": null
+        },
+        {
+          "key": "hover",
+          "requirement": null,
+          "coverage": "present",
+          "markup": null
+        },
+        {
+          "key": "focus-visible",
+          "requirement": null,
+          "coverage": "present",
+          "markup": null
+        }
+      ]
     },
     {
       "id": "ACR",
       "name": "Action rail",
       "layer": "composite",
       "semantic_type_key": "computed_button",
-      "facets": []
+      "facets": [],
+      "states": [
+        {
+          "key": "default",
+          "requirement": null,
+          "coverage": "present",
+          "markup": null
+        }
+      ]
     },
     {
       "id": "EYE",
       "name": "Eyebrow pill",
       "layer": "segment",
       "semantic_type_key": "short_text",
-      "facets": []
+      "facets": [],
+      "states": [
+        {
+          "key": "default",
+          "requirement": null,
+          "coverage": "present",
+          "markup": null
+        },
+        {
+          "key": "hover",
+          "requirement": null,
+          "coverage": "present",
+          "markup": null
+        },
+        {
+          "key": "current",
+          "requirement": null,
+          "coverage": "present",
+          "markup": null
+        }
+      ]
     },
     {
       "id": "CHP",
       "name": "Chips",
       "layer": "segment",
       "semantic_type_key": "tags",
-      "facets": []
+      "facets": [],
+      "states": [
+        {
+          "key": "default",
+          "requirement": null,
+          "coverage": "present",
+          "markup": null
+        },
+        {
+          "key": "hover",
+          "requirement": null,
+          "coverage": "present",
+          "markup": null
+        },
+        {
+          "key": "focus-visible",
+          "requirement": null,
+          "coverage": "present",
+          "markup": null
+        },
+        {
+          "key": "pressed",
+          "requirement": null,
+          "coverage": "present",
+          "markup": null
+        },
+        {
+          "key": "checked",
+          "requirement": null,
+          "coverage": "present",
+          "markup": null
+        },
+        {
+          "key": "current",
+          "requirement": null,
+          "coverage": "present",
+          "markup": null
+        }
+      ]
     },
     {
       "id": "CUB",
@@ -1184,6 +2296,26 @@
       "semantic_type_key": "short_code",
       "facets": [
         "composites.kind.content"
+      ],
+      "states": [
+        {
+          "key": "default",
+          "requirement": null,
+          "coverage": "present",
+          "markup": null
+        },
+        {
+          "key": "hover",
+          "requirement": null,
+          "coverage": "present",
+          "markup": null
+        },
+        {
+          "key": "focus-visible",
+          "requirement": null,
+          "coverage": "present",
+          "markup": null
+        }
       ]
     },
     {
@@ -1191,14 +2323,60 @@
       "name": "Avatars",
       "layer": "segment",
       "semantic_type_key": "image_asset",
-      "facets": []
+      "facets": [],
+      "states": [
+        {
+          "key": "default",
+          "requirement": null,
+          "coverage": "present",
+          "markup": null
+        },
+        {
+          "key": "hover",
+          "requirement": null,
+          "coverage": "present",
+          "markup": null
+        },
+        {
+          "key": "focus-visible",
+          "requirement": null,
+          "coverage": "present",
+          "markup": null
+        }
+      ]
     },
     {
       "id": "HGR",
       "name": "Heading group",
       "layer": "composite",
       "semantic_type_key": "title",
-      "facets": []
+      "facets": [],
+      "states": [
+        {
+          "key": "default",
+          "requirement": null,
+          "coverage": "present",
+          "markup": null
+        },
+        {
+          "key": "hover",
+          "requirement": null,
+          "coverage": "present",
+          "markup": null
+        },
+        {
+          "key": "focus-visible",
+          "requirement": null,
+          "coverage": "present",
+          "markup": null
+        },
+        {
+          "key": "expanded",
+          "requirement": null,
+          "coverage": "present",
+          "markup": null
+        }
+      ]
     },
     {
       "id": "MLN",
@@ -1207,6 +2385,62 @@
       "semantic_type_key": "json_object",
       "facets": [
         "composites.kind.collection"
+      ],
+      "states": [
+        {
+          "key": "default",
+          "requirement": "required",
+          "coverage": "present",
+          "markup": null
+        },
+        {
+          "key": "selected",
+          "requirement": "optional",
+          "coverage": "optional",
+          "markup": null
+        },
+        {
+          "key": "loading",
+          "requirement": "required",
+          "coverage": "missing",
+          "markup": null
+        },
+        {
+          "key": "error",
+          "requirement": "required",
+          "coverage": "missing",
+          "markup": null
+        },
+        {
+          "key": "empty",
+          "requirement": "required",
+          "coverage": "missing",
+          "markup": null
+        },
+        {
+          "key": "overflow",
+          "requirement": "optional",
+          "coverage": "optional",
+          "markup": null
+        },
+        {
+          "key": "zero",
+          "requirement": "optional",
+          "coverage": "optional",
+          "markup": null
+        },
+        {
+          "key": "one",
+          "requirement": "optional",
+          "coverage": "optional",
+          "markup": null
+        },
+        {
+          "key": "many",
+          "requirement": "optional",
+          "coverage": "optional",
+          "markup": null
+        }
       ]
     },
     {
@@ -1215,7 +2449,40 @@
       "layer": "composite",
       "semantic_type_key": "design_ref",
       "facets": [
-        "composites.kind.container"
+        "composites.kind.container",
+        "segments.pattern.toggle"
+      ],
+      "states": [
+        {
+          "key": "default",
+          "requirement": "required",
+          "coverage": "present",
+          "markup": null
+        },
+        {
+          "key": "hover",
+          "requirement": null,
+          "coverage": "present",
+          "markup": null
+        },
+        {
+          "key": "focus-visible",
+          "requirement": "required",
+          "coverage": "present",
+          "markup": null
+        },
+        {
+          "key": "pressed",
+          "requirement": "required",
+          "coverage": "present",
+          "markup": null
+        },
+        {
+          "key": "rtl",
+          "requirement": null,
+          "coverage": "present",
+          "markup": null
+        }
       ]
     },
     {
@@ -1223,7 +2490,21 @@
       "name": "Logo strip",
       "layer": "composite",
       "semantic_type_key": "image_asset",
-      "facets": []
+      "facets": [],
+      "states": [
+        {
+          "key": "default",
+          "requirement": null,
+          "coverage": "present",
+          "markup": null
+        },
+        {
+          "key": "hover",
+          "requirement": null,
+          "coverage": "present",
+          "markup": null
+        }
+      ]
     },
     {
       "id": "CRD",
@@ -1232,6 +2513,14 @@
       "semantic_type_key": "entity_reference",
       "facets": [
         "composites.kind.container"
+      ],
+      "states": [
+        {
+          "key": "default",
+          "requirement": null,
+          "coverage": "present",
+          "markup": null
+        }
       ]
     },
     {
@@ -1241,6 +2530,26 @@
       "semantic_type_key": "entity_reference",
       "facets": [
         "composites.kind.container"
+      ],
+      "states": [
+        {
+          "key": "default",
+          "requirement": null,
+          "coverage": "present",
+          "markup": null
+        },
+        {
+          "key": "hover",
+          "requirement": null,
+          "coverage": "present",
+          "markup": null
+        },
+        {
+          "key": "focus-visible",
+          "requirement": null,
+          "coverage": "present",
+          "markup": null
+        }
       ]
     },
     {
@@ -1250,6 +2559,14 @@
       "semantic_type_key": "status",
       "facets": [
         "composites.kind.content"
+      ],
+      "states": [
+        {
+          "key": "default",
+          "requirement": null,
+          "coverage": "present",
+          "markup": null
+        }
       ]
     },
     {
@@ -1257,28 +2574,60 @@
       "name": "Stamp",
       "layer": "segment",
       "semantic_type_key": "status",
-      "facets": []
+      "facets": [],
+      "states": [
+        {
+          "key": "default",
+          "requirement": null,
+          "coverage": "present",
+          "markup": null
+        }
+      ]
     },
     {
       "id": "STA",
       "name": "Stats strip",
       "layer": "composite",
       "semantic_type_key": "number_(decimal)",
-      "facets": []
+      "facets": [],
+      "states": [
+        {
+          "key": "default",
+          "requirement": null,
+          "coverage": "present",
+          "markup": null
+        }
+      ]
     },
     {
       "id": "CKL",
       "name": "Checklist",
       "layer": "composite",
       "semantic_type_key": "checkbox",
-      "facets": []
+      "facets": [],
+      "states": [
+        {
+          "key": "default",
+          "requirement": null,
+          "coverage": "present",
+          "markup": null
+        }
+      ]
     },
     {
       "id": "STP",
       "name": "Steps",
       "layer": "segment",
       "semantic_type_key": "lifecycle_stage",
-      "facets": []
+      "facets": [],
+      "states": [
+        {
+          "key": "default",
+          "requirement": null,
+          "coverage": "present",
+          "markup": null
+        }
+      ]
     },
     {
       "id": "CAR",
@@ -1287,6 +2636,80 @@
       "semantic_type_key": "image_asset",
       "facets": [
         "composites.kind.collection"
+      ],
+      "states": [
+        {
+          "key": "default",
+          "requirement": "required",
+          "coverage": "present",
+          "markup": null
+        },
+        {
+          "key": "focus-visible",
+          "requirement": null,
+          "coverage": "present",
+          "markup": null
+        },
+        {
+          "key": "disabled",
+          "requirement": null,
+          "coverage": "present",
+          "markup": null
+        },
+        {
+          "key": "selected",
+          "requirement": "optional",
+          "coverage": "optional",
+          "markup": null
+        },
+        {
+          "key": "current",
+          "requirement": null,
+          "coverage": "present",
+          "markup": null
+        },
+        {
+          "key": "loading",
+          "requirement": "required",
+          "coverage": "missing",
+          "markup": null
+        },
+        {
+          "key": "error",
+          "requirement": "required",
+          "coverage": "missing",
+          "markup": null
+        },
+        {
+          "key": "empty",
+          "requirement": "required",
+          "coverage": "missing",
+          "markup": null
+        },
+        {
+          "key": "overflow",
+          "requirement": "optional",
+          "coverage": "optional",
+          "markup": null
+        },
+        {
+          "key": "zero",
+          "requirement": "optional",
+          "coverage": "optional",
+          "markup": null
+        },
+        {
+          "key": "one",
+          "requirement": "optional",
+          "coverage": "optional",
+          "markup": null
+        },
+        {
+          "key": "many",
+          "requirement": "optional",
+          "coverage": "optional",
+          "markup": null
+        }
       ]
     },
     {
@@ -1296,6 +2719,74 @@
       "semantic_type_key": "entity_reference",
       "facets": [
         "composites.kind.collection"
+      ],
+      "states": [
+        {
+          "key": "default",
+          "requirement": "required",
+          "coverage": "present",
+          "markup": null
+        },
+        {
+          "key": "hover",
+          "requirement": null,
+          "coverage": "present",
+          "markup": null
+        },
+        {
+          "key": "focus-visible",
+          "requirement": null,
+          "coverage": "present",
+          "markup": null
+        },
+        {
+          "key": "selected",
+          "requirement": "optional",
+          "coverage": "optional",
+          "markup": null
+        },
+        {
+          "key": "loading",
+          "requirement": "required",
+          "coverage": "missing",
+          "markup": null
+        },
+        {
+          "key": "error",
+          "requirement": "required",
+          "coverage": "missing",
+          "markup": null
+        },
+        {
+          "key": "empty",
+          "requirement": "required",
+          "coverage": "missing",
+          "markup": null
+        },
+        {
+          "key": "overflow",
+          "requirement": "optional",
+          "coverage": "optional",
+          "markup": null
+        },
+        {
+          "key": "zero",
+          "requirement": "optional",
+          "coverage": "optional",
+          "markup": null
+        },
+        {
+          "key": "one",
+          "requirement": "optional",
+          "coverage": "optional",
+          "markup": null
+        },
+        {
+          "key": "many",
+          "requirement": "optional",
+          "coverage": "optional",
+          "markup": null
+        }
       ]
     },
     {
@@ -1303,14 +2794,80 @@
       "name": "Text fold",
       "layer": "segment",
       "semantic_type_key": "long_text",
-      "facets": []
+      "facets": [
+        "segments.pattern.disclosure"
+      ],
+      "states": [
+        {
+          "key": "default",
+          "requirement": "required",
+          "coverage": "present",
+          "markup": null
+        },
+        {
+          "key": "focus-visible",
+          "requirement": "required",
+          "coverage": "missing",
+          "markup": null
+        },
+        {
+          "key": "expanded",
+          "requirement": "required",
+          "coverage": "missing",
+          "markup": null
+        },
+        {
+          "key": "closed",
+          "requirement": "optional",
+          "coverage": "optional",
+          "markup": null
+        }
+      ]
     },
     {
       "id": "IMS",
       "name": "Image stack",
       "layer": "composite",
       "semantic_type_key": "image_asset",
-      "facets": []
+      "facets": [],
+      "states": [
+        {
+          "key": "default",
+          "requirement": null,
+          "coverage": "present",
+          "markup": null
+        },
+        {
+          "key": "hover",
+          "requirement": null,
+          "coverage": "present",
+          "markup": null
+        },
+        {
+          "key": "focus-visible",
+          "requirement": null,
+          "coverage": "present",
+          "markup": null
+        },
+        {
+          "key": "disabled",
+          "requirement": null,
+          "coverage": "present",
+          "markup": null
+        },
+        {
+          "key": "expanded",
+          "requirement": null,
+          "coverage": "present",
+          "markup": null
+        },
+        {
+          "key": "rtl",
+          "requirement": null,
+          "coverage": "present",
+          "markup": null
+        }
+      ]
     },
     {
       "id": "DET",
@@ -1319,6 +2876,14 @@
       "semantic_type_key": "code",
       "facets": [
         "composites.kind.content"
+      ],
+      "states": [
+        {
+          "key": "default",
+          "requirement": null,
+          "coverage": "present",
+          "markup": null
+        }
       ]
     },
     {
@@ -1326,7 +2891,15 @@
       "name": "Pricing tiers",
       "layer": "composite",
       "semantic_type_key": "fiat_amount",
-      "facets": []
+      "facets": [],
+      "states": [
+        {
+          "key": "default",
+          "requirement": null,
+          "coverage": "present",
+          "markup": null
+        }
+      ]
     },
     {
       "id": "FEA",
@@ -1335,6 +2908,62 @@
       "semantic_type_key": "entity_reference",
       "facets": [
         "composites.kind.collection"
+      ],
+      "states": [
+        {
+          "key": "default",
+          "requirement": "required",
+          "coverage": "present",
+          "markup": null
+        },
+        {
+          "key": "selected",
+          "requirement": "optional",
+          "coverage": "optional",
+          "markup": null
+        },
+        {
+          "key": "loading",
+          "requirement": "required",
+          "coverage": "missing",
+          "markup": null
+        },
+        {
+          "key": "error",
+          "requirement": "required",
+          "coverage": "missing",
+          "markup": null
+        },
+        {
+          "key": "empty",
+          "requirement": "required",
+          "coverage": "missing",
+          "markup": null
+        },
+        {
+          "key": "overflow",
+          "requirement": "optional",
+          "coverage": "optional",
+          "markup": null
+        },
+        {
+          "key": "zero",
+          "requirement": "optional",
+          "coverage": "optional",
+          "markup": null
+        },
+        {
+          "key": "one",
+          "requirement": "optional",
+          "coverage": "optional",
+          "markup": null
+        },
+        {
+          "key": "many",
+          "requirement": "optional",
+          "coverage": "optional",
+          "markup": null
+        }
       ]
     },
     {
@@ -1342,7 +2971,15 @@
       "name": "Testimonial",
       "layer": "composite",
       "semantic_type_key": "long_text",
-      "facets": []
+      "facets": [],
+      "states": [
+        {
+          "key": "default",
+          "requirement": null,
+          "coverage": "present",
+          "markup": null
+        }
+      ]
     },
     {
       "id": "TAB",
@@ -1350,7 +2987,58 @@
       "layer": "composite",
       "semantic_type_key": "choice",
       "facets": [
-        "segments.kind.control"
+        "segments.kind.control",
+        "segments.pattern.selectable"
+      ],
+      "states": [
+        {
+          "key": "default",
+          "requirement": "required",
+          "coverage": "present",
+          "markup": null
+        },
+        {
+          "key": "hover",
+          "requirement": "required",
+          "coverage": "present",
+          "markup": null
+        },
+        {
+          "key": "focus-visible",
+          "requirement": "required",
+          "coverage": "present",
+          "markup": null
+        },
+        {
+          "key": "pressed",
+          "requirement": "required",
+          "coverage": "missing",
+          "markup": null
+        },
+        {
+          "key": "disabled",
+          "requirement": "required",
+          "coverage": "missing",
+          "markup": null
+        },
+        {
+          "key": "selected",
+          "requirement": "required",
+          "coverage": "present",
+          "markup": null
+        },
+        {
+          "key": "current",
+          "requirement": null,
+          "coverage": "present",
+          "markup": null
+        },
+        {
+          "key": "loading",
+          "requirement": "optional",
+          "coverage": "optional",
+          "markup": null
+        }
       ]
     },
     {
@@ -1358,14 +3046,78 @@
       "name": "Navigation",
       "layer": "composite",
       "semantic_type_key": "url",
-      "facets": []
+      "facets": [],
+      "states": [
+        {
+          "key": "default",
+          "requirement": null,
+          "coverage": "present",
+          "markup": null
+        },
+        {
+          "key": "hover",
+          "requirement": null,
+          "coverage": "present",
+          "markup": null
+        },
+        {
+          "key": "focus-visible",
+          "requirement": null,
+          "coverage": "present",
+          "markup": null
+        },
+        {
+          "key": "disabled",
+          "requirement": null,
+          "coverage": "present",
+          "markup": null
+        },
+        {
+          "key": "current",
+          "requirement": null,
+          "coverage": "present",
+          "markup": null
+        },
+        {
+          "key": "expanded",
+          "requirement": null,
+          "coverage": "present",
+          "markup": null
+        },
+        {
+          "key": "done",
+          "requirement": null,
+          "coverage": "present",
+          "markup": null
+        }
+      ]
     },
     {
       "id": "MEG",
       "name": "Mega panel",
       "layer": "composite",
       "semantic_type_key": "url",
-      "facets": []
+      "facets": [],
+      "states": [
+        {
+          "key": "default",
+          "requirement": null,
+          "coverage": "present",
+          "markup": null
+        },
+        {
+          "key": "hover",
+          "requirement": null,
+          "coverage": "present",
+          "markup": null
+        },
+        {
+          "key": "focus-visible",
+          "requirement": null,
+          "coverage": "present",
+          "markup": null
+        }
+      ]
     },
     {
       "id": "DRW",
@@ -1374,6 +3126,26 @@
       "semantic_type_key": "url",
       "facets": [
         "composites.kind.container"
+      ],
+      "states": [
+        {
+          "key": "default",
+          "requirement": null,
+          "coverage": "present",
+          "markup": null
+        },
+        {
+          "key": "hover",
+          "requirement": null,
+          "coverage": "present",
+          "markup": null
+        },
+        {
+          "key": "expanded",
+          "requirement": null,
+          "coverage": "present",
+          "markup": null
+        }
       ]
     },
     {
@@ -1381,14 +3153,86 @@
       "name": "Menu",
       "layer": "component",
       "semantic_type_key": "choice",
-      "facets": []
+      "facets": [],
+      "states": [
+        {
+          "key": "default",
+          "requirement": null,
+          "coverage": "present",
+          "markup": null
+        },
+        {
+          "key": "hover",
+          "requirement": null,
+          "coverage": "present",
+          "markup": null
+        },
+        {
+          "key": "focus-visible",
+          "requirement": null,
+          "coverage": "present",
+          "markup": null
+        },
+        {
+          "key": "disabled",
+          "requirement": null,
+          "coverage": "present",
+          "markup": null
+        },
+        {
+          "key": "selected",
+          "requirement": null,
+          "coverage": "present",
+          "markup": null
+        },
+        {
+          "key": "checked",
+          "requirement": null,
+          "coverage": "present",
+          "markup": null
+        },
+        {
+          "key": "expanded",
+          "requirement": null,
+          "coverage": "present",
+          "markup": null
+        }
+      ]
     },
     {
       "id": "ACC",
       "name": "Accordion",
       "layer": "composite",
       "semantic_type_key": "long_text",
-      "facets": []
+      "facets": [
+        "segments.pattern.disclosure"
+      ],
+      "states": [
+        {
+          "key": "default",
+          "requirement": "required",
+          "coverage": "present",
+          "markup": null
+        },
+        {
+          "key": "focus-visible",
+          "requirement": "required",
+          "coverage": "present",
+          "markup": null
+        },
+        {
+          "key": "expanded",
+          "requirement": "required",
+          "coverage": "present",
+          "markup": null
+        },
+        {
+          "key": "closed",
+          "requirement": "optional",
+          "coverage": "optional",
+          "markup": null
+        }
+      ]
     },
     {
       "id": "DLG",
@@ -1396,7 +3240,58 @@
       "layer": "composite",
       "semantic_type_key": "rich_text",
       "facets": [
-        "composites.kind.container"
+        "composites.kind.container",
+        "segments.value.input"
+      ],
+      "states": [
+        {
+          "key": "default",
+          "requirement": "required",
+          "coverage": "present",
+          "markup": null
+        },
+        {
+          "key": "hover",
+          "requirement": "optional",
+          "coverage": "optional",
+          "markup": null
+        },
+        {
+          "key": "focus-visible",
+          "requirement": "required",
+          "coverage": "missing",
+          "markup": null
+        },
+        {
+          "key": "disabled",
+          "requirement": "required",
+          "coverage": "missing",
+          "markup": null
+        },
+        {
+          "key": "expanded",
+          "requirement": null,
+          "coverage": "present",
+          "markup": null
+        },
+        {
+          "key": "invalid",
+          "requirement": "required",
+          "coverage": "missing",
+          "markup": null
+        },
+        {
+          "key": "long-text",
+          "requirement": "optional",
+          "coverage": "optional",
+          "markup": null
+        },
+        {
+          "key": "rtl",
+          "requirement": null,
+          "coverage": "present",
+          "markup": null
+        }
       ]
     },
     {
@@ -1404,7 +3299,15 @@
       "name": "Indicator",
       "layer": "segment",
       "semantic_type_key": "status",
-      "facets": []
+      "facets": [],
+      "states": [
+        {
+          "key": "default",
+          "requirement": null,
+          "coverage": "present",
+          "markup": null
+        }
+      ]
     },
     {
       "id": "FBK",
@@ -1413,6 +3316,20 @@
       "semantic_type_key": "percentage",
       "facets": [
         "components.kind.feedback"
+      ],
+      "states": [
+        {
+          "key": "default",
+          "requirement": "required",
+          "coverage": "present",
+          "markup": null
+        },
+        {
+          "key": "loading",
+          "requirement": "optional",
+          "coverage": "optional",
+          "markup": null
+        }
       ]
     },
     {
@@ -1422,6 +3339,26 @@
       "semantic_type_key": "rich_text",
       "facets": [
         "composites.kind.container"
+      ],
+      "states": [
+        {
+          "key": "default",
+          "requirement": null,
+          "coverage": "present",
+          "markup": null
+        },
+        {
+          "key": "hover",
+          "requirement": null,
+          "coverage": "present",
+          "markup": null
+        },
+        {
+          "key": "focus-visible",
+          "requirement": null,
+          "coverage": "present",
+          "markup": null
+        }
       ]
     }
   ]

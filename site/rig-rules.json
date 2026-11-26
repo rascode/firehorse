@@ -1,6 +1,6 @@
 {
   "note": "RIG export. Hierarchy: l(int)er → rule → standard; facets subscribe units. Facet keys: {level} or {level}.{descendant…}.",
-  "exported_at": "2026-11-26T00:06:09.309Z",
+  "exported_at": "2026-11-26T05:48:18.220Z",
   "key_grammar": "rig.{tier_key}.{slug}; facets {recording_level}[.{ns}.{slug}]",
   "facet_key_grammar": "{level} or {level}.{descendant…} (same inheritance model as levers)",
   "hierarchy": [
@@ -2583,6 +2583,44 @@
       ]
     },
     {
+      "key": "rig.interaction.required_states",
+      "rubric_id": "5.12",
+      "tier_key": "interaction",
+      "title": "Every required state has a row",
+      "description": "A unit's required states come from its effective facets (firehorse.unit_required_states); each must have a present or not-applicable row in firehorse.component_states on the unit or its chain.",
+      "ensures": "Ensures that agents and designers build every state a unit needs, not only the happy path",
+      "human_body": "A control has hover, focus, pressed and disabled; a data unit has loading, empty and error; an overlay opens and closes. Helm lists each unit's states under it and flags the required ones with no row.",
+      "agent_body": "Before finishing a unit, read its required states (match_component, Helm › Firehorse › Components › [id] › States) and give each a rendering. A missing required state is a finding.",
+      "check": {
+        "kind": "state_coverage",
+        "mode": "flag",
+        "view": "firehorse.unit_state_coverage"
+      },
+      "severity": "warn",
+      "status": "active",
+      "owner_level_key": "segments",
+      "linter_pack": "05-interaction",
+      "enforcer_ref": "required_states",
+      "sort_order": 12,
+      "standards": [
+        {
+          "rule_key": "rig.interaction.required_states",
+          "reference_key": "wcag-name-role-value",
+          "cite_role": "primary",
+          "sort_order": 10,
+          "note": ""
+        },
+        {
+          "rule_key": "rig.interaction.required_states",
+          "reference_key": "wcag-status-messages",
+          "cite_role": "supporting",
+          "sort_order": 20,
+          "note": ""
+        }
+      ],
+      "facets": []
+    },
+    {
       "key": "rig.expression.tabular_values",
       "rubric_id": "2.13",
       "tier_key": "expression",
@@ -2641,6 +2679,263 @@
       ]
     },
     {
+      "key": "rig.interaction.states_interactive",
+      "rubric_id": "5.13",
+      "tier_key": "interaction",
+      "title": "Interactive units have hover, focus-visible, pressed and disabled",
+      "description": "A unit wearing segments.surface.interactive or segments.kind.control has a row for each of hover, focus-visible, pressed and disabled.",
+      "ensures": "Ensures that every control shows it can be pointed at, focused, pressed and switched off",
+      "human_body": "A button that never shows focus fails keyboard users; one with no disabled look gets clicked when it cannot act.",
+      "agent_body": "Give each interactive unit hover, focus-visible, pressed and disabled renders. Style them through the attribute or pseudo-class (:focus-visible, [aria-disabled=\"true\"]), never a class of your own.",
+      "check": {
+        "kind": "state_coverage",
+        "facets": [
+          "segments.surface.interactive",
+          "segments.kind.control"
+        ],
+        "states": [
+          "hover",
+          "focus-visible",
+          "pressed",
+          "disabled"
+        ]
+      },
+      "severity": "warn",
+      "status": "active",
+      "owner_level_key": "segments",
+      "linter_pack": "05-interaction",
+      "enforcer_ref": "state_coverage",
+      "sort_order": 13,
+      "standards": [
+        {
+          "rule_key": "rig.interaction.states_interactive",
+          "reference_key": "wcag-focus-appearance",
+          "cite_role": "primary",
+          "sort_order": 10,
+          "note": ""
+        },
+        {
+          "rule_key": "rig.interaction.states_interactive",
+          "reference_key": "wai-aria-12",
+          "cite_role": "supporting",
+          "sort_order": 20,
+          "note": ""
+        }
+      ],
+      "facets": [
+        {
+          "rule_key": "rig.interaction.states_interactive",
+          "facet_key": "segments.surface.interactive",
+          "requirement": "required",
+          "sort_order": 10
+        },
+        {
+          "rule_key": "rig.interaction.states_interactive",
+          "facet_key": "segments.kind.control",
+          "requirement": "optional",
+          "sort_order": 20
+        }
+      ]
+    },
+    {
+      "key": "rig.interaction.states_selectable",
+      "rubric_id": "5.14",
+      "tier_key": "interaction",
+      "title": "Selectable items have a selected state",
+      "description": "A unit wearing segments.pattern.selectable has a selected row, set by aria-selected.",
+      "ensures": "Ensures that the chosen item in a set looks and reads chosen",
+      "human_body": "Tabs, options and rows show which one is chosen, and assistive technology hears it.",
+      "agent_body": "Draw the selected state with [aria-selected=\"true\"]; a radio uses aria-checked and a nav link aria-current instead.",
+      "check": {
+        "kind": "state_coverage",
+        "facets": [
+          "segments.pattern.selectable"
+        ],
+        "states": [
+          "selected"
+        ]
+      },
+      "severity": "warn",
+      "status": "active",
+      "owner_level_key": "segments",
+      "linter_pack": "05-interaction",
+      "enforcer_ref": "state_coverage",
+      "sort_order": 14,
+      "standards": [
+        {
+          "rule_key": "rig.interaction.states_selectable",
+          "reference_key": "apg-listbox",
+          "cite_role": "primary",
+          "sort_order": 10,
+          "note": ""
+        },
+        {
+          "rule_key": "rig.interaction.states_selectable",
+          "reference_key": "wai-aria-12",
+          "cite_role": "supporting",
+          "sort_order": 20,
+          "note": ""
+        }
+      ],
+      "facets": [
+        {
+          "rule_key": "rig.interaction.states_selectable",
+          "facet_key": "segments.pattern.selectable",
+          "requirement": "required",
+          "sort_order": 10
+        }
+      ]
+    },
+    {
+      "key": "rig.interaction.states_disclosure",
+      "rubric_id": "5.15",
+      "tier_key": "interaction",
+      "title": "Disclosures have an expanded state",
+      "description": "A unit wearing segments.pattern.disclosure has an expanded row, set by aria-expanded on its trigger.",
+      "ensures": "Ensures that a trigger says whether its panel is shown",
+      "human_body": "An accordion, a menu button and a details element each show and announce open and closed.",
+      "agent_body": "Set aria-expanded on the trigger and aria-controls to the panel; style [aria-expanded=\"true\"]. details and summary carry it natively.",
+      "check": {
+        "kind": "state_coverage",
+        "facets": [
+          "segments.pattern.disclosure"
+        ],
+        "states": [
+          "expanded"
+        ]
+      },
+      "severity": "warn",
+      "status": "active",
+      "owner_level_key": "segments",
+      "linter_pack": "05-interaction",
+      "enforcer_ref": "state_coverage",
+      "sort_order": 15,
+      "standards": [
+        {
+          "rule_key": "rig.interaction.states_disclosure",
+          "reference_key": "apg-disclosure",
+          "cite_role": "primary",
+          "sort_order": 10,
+          "note": ""
+        }
+      ],
+      "facets": [
+        {
+          "rule_key": "rig.interaction.states_disclosure",
+          "facet_key": "segments.pattern.disclosure",
+          "requirement": "required",
+          "sort_order": 10
+        }
+      ]
+    },
+    {
+      "key": "rig.interaction.states_toggle",
+      "rubric_id": "5.16",
+      "tier_key": "interaction",
+      "title": "Toggles have a pressed state",
+      "description": "A unit wearing segments.pattern.toggle has a pressed row, set by aria-pressed.",
+      "ensures": "Ensures that a toggle shows whether it is on without changing its name",
+      "human_body": "A bold button, a mute button and a filter chip show on and off.",
+      "agent_body": "Set aria-pressed=\"true\" or \"false\" and style the attribute; keep the name the same in both states.",
+      "check": {
+        "kind": "state_coverage",
+        "facets": [
+          "segments.pattern.toggle"
+        ],
+        "states": [
+          "pressed"
+        ]
+      },
+      "severity": "warn",
+      "status": "active",
+      "owner_level_key": "segments",
+      "linter_pack": "05-interaction",
+      "enforcer_ref": "state_coverage",
+      "sort_order": 16,
+      "standards": [
+        {
+          "rule_key": "rig.interaction.states_toggle",
+          "reference_key": "apg-button",
+          "cite_role": "primary",
+          "sort_order": 10,
+          "note": ""
+        }
+      ],
+      "facets": [
+        {
+          "rule_key": "rig.interaction.states_toggle",
+          "facet_key": "segments.pattern.toggle",
+          "requirement": "required",
+          "sort_order": 10
+        }
+      ]
+    },
+    {
+      "key": "rig.interaction.states_data",
+      "rubric_id": "5.17",
+      "tier_key": "interaction",
+      "title": "Collections and data-bound units have empty, loading and error",
+      "description": "A unit wearing composites.kind.collection, components.kind.data or components.kind.async has empty, loading and error rows.",
+      "ensures": "Ensures that a list, table or data view is built for no data, slow data and failed data, not only the happy path",
+      "human_body": "Agents reliably build the full table and forget the rest. An empty table says so; a loading one is busy; a failed one says what failed.",
+      "agent_body": "Before finishing a collection or data view, draw its empty, loading and error states (match_component returns them) and announce the empty and error messages.",
+      "check": {
+        "kind": "state_coverage",
+        "facets": [
+          "composites.kind.collection",
+          "components.kind.data",
+          "components.kind.async"
+        ],
+        "states": [
+          "empty",
+          "loading",
+          "error"
+        ]
+      },
+      "severity": "warn",
+      "status": "active",
+      "owner_level_key": "composites",
+      "linter_pack": "05-interaction",
+      "enforcer_ref": "state_coverage",
+      "sort_order": 17,
+      "standards": [
+        {
+          "rule_key": "rig.interaction.states_data",
+          "reference_key": "wcag-status-messages",
+          "cite_role": "primary",
+          "sort_order": 10,
+          "note": ""
+        },
+        {
+          "rule_key": "rig.interaction.states_data",
+          "reference_key": "wcag-error-identification",
+          "cite_role": "supporting",
+          "sort_order": 20,
+          "note": ""
+        }
+      ],
+      "facets": [
+        {
+          "rule_key": "rig.interaction.states_data",
+          "facet_key": "composites.kind.collection",
+          "requirement": "required",
+          "sort_order": 10
+        },
+        {
+          "rule_key": "rig.interaction.states_data",
+          "facet_key": "components.kind.data",
+          "requirement": "optional",
+          "sort_order": 20
+        },
+        {
+          "rule_key": "rig.interaction.states_data",
+          "facet_key": "components.kind.async",
+          "requirement": "optional",
+          "sort_order": 30
+        }
+      ]
+    },
+    {
       "key": "rig.stewardship.semantic_type",
       "rubric_id": "6.17",
       "tier_key": "stewardship",
@@ -2663,6 +2958,1209 @@
       "enforcer_ref": "check-gates:component-semantic-type",
       "sort_order": 17,
       "standards": [],
+      "facets": []
+    },
+    {
+      "key": "rig.interaction.states_text",
+      "rubric_id": "5.18",
+      "tier_key": "interaction",
+      "title": "Text-bearing units have long-text and rtl",
+      "description": "A unit wearing components.value.short_text or components.value.long_form has long-text and rtl rows.",
+      "ensures": "Ensures that text that runs long, or right to left, does not break the unit",
+      "human_body": "Names, titles and bodies are drawn at many times the sample length and in a right-to-left script.",
+      "agent_body": "Use logical properties (inline, block) and let text wrap or truncate with a full value on hover or in the sidecar; draw both renders.",
+      "check": {
+        "kind": "state_coverage",
+        "facets": [
+          "components.value.short_text",
+          "components.value.long_form"
+        ],
+        "states": [
+          "long-text",
+          "rtl"
+        ]
+      },
+      "severity": "warn",
+      "status": "active",
+      "owner_level_key": "components",
+      "linter_pack": "05-interaction",
+      "enforcer_ref": "state_coverage",
+      "sort_order": 18,
+      "standards": [
+        {
+          "rule_key": "rig.interaction.states_text",
+          "reference_key": "wcag-text-spacing",
+          "cite_role": "primary",
+          "sort_order": 10,
+          "note": ""
+        },
+        {
+          "rule_key": "rig.interaction.states_text",
+          "reference_key": "html-living-standard",
+          "cite_role": "supporting",
+          "sort_order": 20,
+          "note": ""
+        }
+      ],
+      "facets": [
+        {
+          "rule_key": "rig.interaction.states_text",
+          "facet_key": "components.value.short_text",
+          "requirement": "required",
+          "sort_order": 10
+        },
+        {
+          "rule_key": "rig.interaction.states_text",
+          "facet_key": "components.value.long_form",
+          "requirement": "optional",
+          "sort_order": 20
+        }
+      ]
+    },
+    {
+      "key": "rig.stewardship.level_settings",
+      "rubric_id": "6.18",
+      "tier_key": "stewardship",
+      "title": "Raw values are settings",
+      "description": "A decomposed block's raw CSS values (colour, spacing, radius, type) map to tokens, or are flagged as new.",
+      "ensures": "Ensures that a block taken into Firehorse brings no loose values with it: each is a token or becomes one",
+      "human_body": "Settings have no markup. Every colour, space, radius and type value a block's CSS uses either is a Firehorse token already or is listed as a new one to make before anything is built on it.",
+      "agent_body": "Each node's own declarations for the properties in check_spec.properties become TreeValue rows; var(--x) and values in the token map resolve to a token, the rest have token null and lead the brief's build.",
+      "check": {
+        "kind": "decompose_level",
+        "level": "settings",
+        "properties": [
+          "color",
+          "background",
+          "background-color",
+          "border-color",
+          "fill",
+          "stroke",
+          "outline-color",
+          "padding",
+          "padding-inline",
+          "padding-block",
+          "padding-top",
+          "padding-bottom",
+          "padding-left",
+          "padding-right",
+          "margin",
+          "margin-block",
+          "margin-inline",
+          "margin-top",
+          "margin-bottom",
+          "gap",
+          "row-gap",
+          "column-gap",
+          "border-radius",
+          "font-size",
+          "font-weight",
+          "line-height",
+          "font-family",
+          "letter-spacing"
+        ]
+      },
+      "severity": "warn",
+      "status": "active",
+      "owner_level_key": "settings",
+      "linter_pack": "06-stewardship",
+      "enforcer_ref": "decompose_level:settings",
+      "sort_order": 18,
+      "standards": [
+        {
+          "rule_key": "rig.stewardship.level_settings",
+          "reference_key": "atomic-design",
+          "cite_role": "primary",
+          "sort_order": 86,
+          "note": "Each level is made of the one below; values come first."
+        }
+      ],
+      "facets": []
+    },
+    {
+      "key": "rig.interaction.states_input",
+      "rubric_id": "5.19",
+      "tier_key": "interaction",
+      "title": "Inputs have focus-visible, disabled and invalid",
+      "description": "A unit wearing segments.value.input or composites.kind.form has focus-visible, disabled and invalid rows.",
+      "ensures": "Ensures that a field shows focus, can be switched off, and shows an error",
+      "human_body": "A field that never shows invalid leaves the user guessing what went wrong.",
+      "agent_body": "Style :focus-visible, [disabled] and [aria-invalid=\"true\"]; link the error message (rig.interaction.aria_invalid_linked).",
+      "check": {
+        "kind": "state_coverage",
+        "facets": [
+          "segments.value.input",
+          "composites.kind.form"
+        ],
+        "states": [
+          "focus-visible",
+          "disabled",
+          "invalid"
+        ]
+      },
+      "severity": "warn",
+      "status": "active",
+      "owner_level_key": "segments",
+      "linter_pack": "05-interaction",
+      "enforcer_ref": "state_coverage",
+      "sort_order": 19,
+      "standards": [
+        {
+          "rule_key": "rig.interaction.states_input",
+          "reference_key": "wcag-error-identification",
+          "cite_role": "primary",
+          "sort_order": 10,
+          "note": ""
+        },
+        {
+          "rule_key": "rig.interaction.states_input",
+          "reference_key": "wcag-focus-appearance",
+          "cite_role": "supporting",
+          "sort_order": 20,
+          "note": ""
+        }
+      ],
+      "facets": [
+        {
+          "rule_key": "rig.interaction.states_input",
+          "facet_key": "segments.value.input",
+          "requirement": "required",
+          "sort_order": 10
+        },
+        {
+          "rule_key": "rig.interaction.states_input",
+          "facet_key": "composites.kind.form",
+          "requirement": "optional",
+          "sort_order": 20
+        }
+      ]
+    },
+    {
+      "key": "rig.stewardship.level_segments",
+      "rubric_id": "6.19",
+      "tier_key": "stewardship",
+      "title": "A segment has one purpose",
+      "description": "A node is a segment when it has one purpose, at most one value and no inner structure: a button, badge, avatar, label, icon or a text line.",
+      "ensures": "Ensures that the smallest parts of a block are found and built once, so everything above them reuses them",
+      "human_body": "A segment is a leaf: a button, a badge, an avatar, a label, an icon, one line of text. It may hold an icon beside its text, nothing more. Semantic HTML says so too: button, img, a and h1 to h6 lean to a segment.",
+      "agent_body": "Signals: leaf (no element children), tag (one of check_spec.tags or a role that means one), short_text (80 characters or fewer), inline_children (only inline leaves inside). The weights are in check_spec.weights.",
+      "check": {
+        "kind": "decompose_level",
+        "tags": [
+          "button",
+          "a",
+          "img",
+          "picture",
+          "svg",
+          "i",
+          "label",
+          "span",
+          "input",
+          "select",
+          "textarea",
+          "h1",
+          "h2",
+          "h3",
+          "h4",
+          "h5",
+          "h6",
+          "p",
+          "small",
+          "strong",
+          "em",
+          "b",
+          "code",
+          "kbd",
+          "time",
+          "abbr",
+          "mark",
+          "output",
+          "progress",
+          "meter",
+          "hr",
+          "dt",
+          "dd"
+        ],
+        "level": "segments",
+        "weights": {
+          "tag": 2,
+          "leaf": 3,
+          "short_text": 1,
+          "inline_children": 2
+        }
+      },
+      "severity": "warn",
+      "status": "active",
+      "owner_level_key": "segments",
+      "linter_pack": "06-stewardship",
+      "enforcer_ref": "decompose_level:segments",
+      "sort_order": 19,
+      "standards": [
+        {
+          "rule_key": "rig.stewardship.level_segments",
+          "reference_key": "atomic-design",
+          "cite_role": "primary",
+          "sort_order": 87,
+          "note": "Atoms: the smallest parts."
+        }
+      ],
+      "facets": []
+    },
+    {
+      "key": "rig.interaction.aria_field_described",
+      "rubric_id": "5.20",
+      "tier_key": "interaction",
+      "title": "A field links its help and error text",
+      "description": "A field with help or error text points to it with aria-describedby or aria-errormessage.",
+      "ensures": "Ensures that a screen reader reads the help and the error with the field",
+      "human_body": "Help under a field is read when the field is focused, not found later by accident.",
+      "agent_body": "Give the help and the message an id and reference it from the input: aria-describedby for help, aria-errormessage (or aria-describedby) for the error.",
+      "check": {
+        "kind": "aria_markup",
+        "requires": "input_with_help_links",
+        "attributes": [
+          "aria-describedby",
+          "aria-errormessage"
+        ]
+      },
+      "severity": "warn",
+      "status": "active",
+      "owner_level_key": "segments",
+      "linter_pack": "05-interaction",
+      "enforcer_ref": "aria_markup",
+      "sort_order": 20,
+      "standards": [
+        {
+          "rule_key": "rig.interaction.aria_field_described",
+          "reference_key": "wcag-info-relationships",
+          "cite_role": "primary",
+          "sort_order": 10,
+          "note": ""
+        },
+        {
+          "rule_key": "rig.interaction.aria_field_described",
+          "reference_key": "wai-tutorial-forms",
+          "cite_role": "supporting",
+          "sort_order": 20,
+          "note": ""
+        }
+      ],
+      "facets": [
+        {
+          "rule_key": "rig.interaction.aria_field_described",
+          "facet_key": "segments.value.input",
+          "requirement": "required",
+          "sort_order": 10
+        },
+        {
+          "rule_key": "rig.interaction.aria_field_described",
+          "facet_key": "composites.kind.form",
+          "requirement": "optional",
+          "sort_order": 20
+        }
+      ]
+    },
+    {
+      "key": "rig.stewardship.level_composites",
+      "rubric_id": "6.20",
+      "tier_key": "stewardship",
+      "title": "A composite is segments that go together",
+      "description": "A node is a composite when it is two or more segments that co-occur across pages, with no boundary of its own: an avatar with a name and role, a title with a meta line.",
+      "ensures": "Ensures that the pairings a site repeats (avatar and name, title and meta) become one part instead of being rebuilt in every component",
+      "human_body": "A composite groups segments that always appear together. It has no border or background of its own; when it does, it is a component. A composite may hold a composite (a name and role beside an avatar).",
+      "agent_body": "Signals: segment_children (two or more children, at least one a segment, none above composites), no_boundary (no border, background, shadow or padding), co_occurs (its shape repeats in the capture), tag.",
+      "check": {
+        "kind": "decompose_level",
+        "tags": [
+          "figure",
+          "li",
+          "label",
+          "hgroup",
+          "dl",
+          "fieldset",
+          "blockquote"
+        ],
+        "level": "composites",
+        "weights": {
+          "tag": 1,
+          "co_occurs": 1,
+          "no_boundary": 1,
+          "segment_children": 3
+        }
+      },
+      "severity": "warn",
+      "status": "active",
+      "owner_level_key": "composites",
+      "linter_pack": "06-stewardship",
+      "enforcer_ref": "decompose_level:composites",
+      "sort_order": 20,
+      "standards": [
+        {
+          "rule_key": "rig.stewardship.level_composites",
+          "reference_key": "atomic-design",
+          "cite_role": "primary",
+          "sort_order": 89,
+          "note": "Molecules: atoms that work together."
+        }
+      ],
+      "facets": []
+    },
+    {
+      "key": "rig.interaction.aria_invalid_linked",
+      "rubric_id": "5.21",
+      "tier_key": "interaction",
+      "title": "An invalid field says so and links its message",
+      "description": "An invalid state sets aria-invalid=\"true\" on the input and links a visible message.",
+      "ensures": "Ensures that an error is perceivable without colour and read with the field",
+      "human_body": "A red border alone is not an error message.",
+      "agent_body": "Set aria-invalid=\"true\" only when the value fails, and link the message with aria-errormessage.",
+      "check": {
+        "kind": "aria_markup",
+        "requires": "invalid_has_message",
+        "attributes": [
+          "aria-invalid",
+          "aria-errormessage"
+        ]
+      },
+      "severity": "warn",
+      "status": "active",
+      "owner_level_key": "segments",
+      "linter_pack": "05-interaction",
+      "enforcer_ref": "aria_markup",
+      "sort_order": 21,
+      "standards": [
+        {
+          "rule_key": "rig.interaction.aria_invalid_linked",
+          "reference_key": "wcag-error-identification",
+          "cite_role": "primary",
+          "sort_order": 10,
+          "note": ""
+        },
+        {
+          "rule_key": "rig.interaction.aria_invalid_linked",
+          "reference_key": "wai-aria-12",
+          "cite_role": "supporting",
+          "sort_order": 20,
+          "note": ""
+        }
+      ],
+      "facets": [
+        {
+          "rule_key": "rig.interaction.aria_invalid_linked",
+          "facet_key": "segments.value.input",
+          "requirement": "required",
+          "sort_order": 10
+        },
+        {
+          "rule_key": "rig.interaction.aria_invalid_linked",
+          "facet_key": "composites.kind.form",
+          "requirement": "optional",
+          "sort_order": 20
+        }
+      ]
+    },
+    {
+      "key": "rig.stewardship.level_components",
+      "rubric_id": "6.21",
+      "tier_key": "stewardship",
+      "title": "A component has its own boundary",
+      "description": "A node is a component when it is a self-contained unit with its own boundary (border, background, padding or a landmark) that repeats.",
+      "ensures": "Ensures that cards, panels and rows are recognised as the reusable units they are, with their parts beneath them",
+      "human_body": "A component stands on its own: a card, a panel, a row with its own edge. It repeats, and it holds composites and segments. An article leans to a component.",
+      "agent_body": "Signals: boundary (border, background, shadow, radius or padding, with children), tag (article, form, details, dialog, table, aside), and only when bounded: repeats (its shape occurs twice or more), inner_structure (a composite inside, or nested children).",
+      "check": {
+        "kind": "decompose_level",
+        "tags": [
+          "article",
+          "form",
+          "details",
+          "dialog",
+          "table",
+          "aside"
+        ],
+        "level": "components",
+        "weights": {
+          "tag": 2,
+          "repeats": 1,
+          "boundary": 2,
+          "inner_structure": 2
+        }
+      },
+      "severity": "warn",
+      "status": "active",
+      "owner_level_key": "components",
+      "linter_pack": "06-stewardship",
+      "enforcer_ref": "decompose_level:components",
+      "sort_order": 21,
+      "standards": [
+        {
+          "rule_key": "rig.stewardship.level_components",
+          "reference_key": "atomic-design",
+          "cite_role": "primary",
+          "sort_order": 90,
+          "note": "Organisms: self-contained sections of an interface."
+        }
+      ],
+      "facets": []
+    },
+    {
+      "key": "rig.interaction.aria_announce_late",
+      "rubric_id": "5.22",
+      "tier_key": "interaction",
+      "title": "A message that appears later is announced",
+      "description": "An error or status that appears after the page renders sits in a live region (role=\"status\", role=\"alert\" or aria-live).",
+      "ensures": "Ensures that a late message reaches someone who cannot see it appear",
+      "human_body": "A toast, a saved note and a failed load are heard, not only seen.",
+      "agent_body": "Render the region empty first and put the message in it when it appears; role=\"alert\" for errors, role=\"status\" otherwise.",
+      "check": {
+        "kind": "aria_markup",
+        "requires": "late_message_live",
+        "attributes": [
+          "aria-live",
+          "role=status",
+          "role=alert"
+        ]
+      },
+      "severity": "warn",
+      "status": "active",
+      "owner_level_key": "components",
+      "linter_pack": "05-interaction",
+      "enforcer_ref": "aria_markup",
+      "sort_order": 22,
+      "standards": [
+        {
+          "rule_key": "rig.interaction.aria_announce_late",
+          "reference_key": "wcag-status-messages",
+          "cite_role": "primary",
+          "sort_order": 10,
+          "note": ""
+        }
+      ],
+      "facets": [
+        {
+          "rule_key": "rig.interaction.aria_announce_late",
+          "facet_key": "components.kind.async",
+          "requirement": "required",
+          "sort_order": 10
+        },
+        {
+          "rule_key": "rig.interaction.aria_announce_late",
+          "facet_key": "components.kind.feedback",
+          "requirement": "optional",
+          "sort_order": 20
+        },
+        {
+          "rule_key": "rig.interaction.aria_announce_late",
+          "facet_key": "components.a11y.status",
+          "requirement": "optional",
+          "sort_order": 30
+        }
+      ]
+    },
+    {
+      "key": "rig.stewardship.level_structures",
+      "rubric_id": "6.22",
+      "tier_key": "stewardship",
+      "title": "A structure arranges components",
+      "description": "A node is a structure (a section) when it arranges components: a grid, a list, a section with a heading and a collection, including the header, nav and footer a page template applies.",
+      "ensures": "Ensures that the sections of a page are found as arrangements, so a template is made of sections and a section of components",
+      "human_body": "A section arranges: a grid of cards, a list of rows, a heading over a collection. The header, the nav and the footer are sections too. A section may hold a section (a heading over a grid). section, ul, ol, header, nav and footer lean to a structure.",
+      "agent_body": "Signals: tag (check_spec.tags), landmark (header, nav, footer, aside or their roles), repeated_children (two or more children of one shape, composites or above), heading_and_collection, layout (grid or flex over repeated children).",
+      "check": {
+        "kind": "decompose_level",
+        "tags": [
+          "section",
+          "ul",
+          "ol",
+          "header",
+          "nav",
+          "footer",
+          "menu"
+        ],
+        "level": "structures",
+        "weights": {
+          "tag": 3,
+          "layout": 1,
+          "landmark": 3,
+          "repeated_children": 2,
+          "heading_and_collection": 2
+        }
+      },
+      "severity": "warn",
+      "status": "active",
+      "owner_level_key": "structures",
+      "linter_pack": "06-stewardship",
+      "enforcer_ref": "decompose_level:structures",
+      "sort_order": 22,
+      "standards": [
+        {
+          "rule_key": "rig.stewardship.level_structures",
+          "reference_key": "atomic-design",
+          "cite_role": "primary",
+          "sort_order": 91,
+          "note": "Organisms arranged into sections."
+        },
+        {
+          "rule_key": "rig.stewardship.level_structures",
+          "reference_key": "wai-aria-landmarks",
+          "cite_role": "supporting",
+          "sort_order": 92,
+          "note": "Header, nav and footer are landmarks."
+        }
+      ],
+      "facets": []
+    },
+    {
+      "key": "rig.interaction.aria_menu_pattern",
+      "rubric_id": "5.23",
+      "tier_key": "interaction",
+      "title": "role=\"menu\" only with the menu keyboard pattern",
+      "description": "role=\"menu\" and role=\"menuitem\" require the APG menu keyboard pattern (arrow keys, Home, End, type-ahead, Escape); otherwise drop the role.",
+      "ensures": "Ensures that a menu role promises only what the keyboard delivers",
+      "human_body": "Most \"menus\" on the web are lists of links or a disclosure; the menu role turns off the screen reader's browse keys.",
+      "agent_body": "Use a disclosure (button with aria-expanded and a list of links) unless you build the full menu pattern; each role=\"menu\" without it is a finding.",
+      "check": {
+        "kind": "aria_markup",
+        "roles": [
+          "menu",
+          "menuitem",
+          "menuitemcheckbox",
+          "menuitemradio"
+        ],
+        "requires": "menu_keyboard_pattern"
+      },
+      "severity": "warn",
+      "status": "active",
+      "owner_level_key": "components",
+      "linter_pack": "05-interaction",
+      "enforcer_ref": "aria_markup",
+      "sort_order": 23,
+      "standards": [
+        {
+          "rule_key": "rig.interaction.aria_menu_pattern",
+          "reference_key": "apg-menu-button",
+          "cite_role": "primary",
+          "sort_order": 10,
+          "note": ""
+        },
+        {
+          "rule_key": "rig.interaction.aria_menu_pattern",
+          "reference_key": "wai-tutorial-menus",
+          "cite_role": "supporting",
+          "sort_order": 20,
+          "note": ""
+        }
+      ],
+      "facets": [
+        {
+          "rule_key": "rig.interaction.aria_menu_pattern",
+          "facet_key": "components.kind.overlay",
+          "requirement": "required",
+          "sort_order": 10
+        },
+        {
+          "rule_key": "rig.interaction.aria_menu_pattern",
+          "facet_key": "segments.pattern.disclosure",
+          "requirement": "optional",
+          "sort_order": 20
+        }
+      ]
+    },
+    {
+      "key": "rig.stewardship.level_templates",
+      "rubric_id": "6.23",
+      "tier_key": "stewardship",
+      "title": "A template is the page arrangement",
+      "description": "A node is a template when it is the page arrangement itself: which sections a page uses and where they sit (the page shell).",
+      "ensures": "Ensures that a page layout becomes a template made of sections, and never a component that happens to be large",
+      "human_body": "A template is the page shell: body or main, holding the header, the sections and the footer. A shell may hold a shell (main in body).",
+      "agent_body": "Signals: tag (body, main), page_root (the root is a whole page), has_structures (two or more children at structures or above), landmarks (two or more landmark children). Where the top two levels are within check_spec.close (0.15 by default), Jev decides, banded 0.9 / 0.8.",
+      "check": {
+        "kind": "decompose_level",
+        "tags": [
+          "body",
+          "main",
+          "#fragment"
+        ],
+        "close": 0.15,
+        "level": "templates",
+        "weights": {
+          "tag": 2,
+          "landmarks": 2,
+          "page_root": 3,
+          "has_structures": 2
+        },
+        "match_min": 0.9,
+        "sharpness": 1.5
+      },
+      "severity": "warn",
+      "status": "active",
+      "owner_level_key": "templates",
+      "linter_pack": "06-stewardship",
+      "enforcer_ref": "decompose_level:templates",
+      "sort_order": 23,
+      "standards": [
+        {
+          "rule_key": "rig.stewardship.level_templates",
+          "reference_key": "atomic-design",
+          "cite_role": "primary",
+          "sort_order": 93,
+          "note": "Templates: the page arrangement."
+        }
+      ],
+      "facets": []
+    },
+    {
+      "key": "rig.interaction.aria_hidden_unfocusable",
+      "rubric_id": "5.24",
+      "tier_key": "interaction",
+      "title": "Nothing focusable inside aria-hidden",
+      "description": "No focusable element (a, button, input, select, textarea, [tabindex]) sits inside an element with aria-hidden=\"true\".",
+      "ensures": "Ensures that keyboard focus never lands on something a screen reader cannot see",
+      "human_body": "A hidden decorative block with a link inside traps a screen reader user on an unnamed stop.",
+      "agent_body": "Mark only decorative content aria-hidden; use inert or remove focusable children otherwise.",
+      "check": {
+        "kind": "aria_markup",
+        "requires": "no_focusable_in_hidden"
+      },
+      "severity": "warn",
+      "status": "active",
+      "owner_level_key": "segments",
+      "linter_pack": "05-interaction",
+      "enforcer_ref": "aria_markup",
+      "sort_order": 24,
+      "standards": [
+        {
+          "rule_key": "rig.interaction.aria_hidden_unfocusable",
+          "reference_key": "wai-aria-12",
+          "cite_role": "primary",
+          "sort_order": 10,
+          "note": ""
+        },
+        {
+          "rule_key": "rig.interaction.aria_hidden_unfocusable",
+          "reference_key": "wcag-name-role-value",
+          "cite_role": "supporting",
+          "sort_order": 20,
+          "note": ""
+        }
+      ],
+      "facets": [
+        {
+          "rule_key": "rig.interaction.aria_hidden_unfocusable",
+          "facet_key": "segments.kind.presentational",
+          "requirement": "required",
+          "sort_order": 10
+        }
+      ]
+    },
+    {
+      "key": "rig.stewardship.facet_coverage",
+      "rubric_id": "6.24",
+      "tier_key": "stewardship",
+      "title": "Every unit has an effective facet",
+      "description": "Every family, group and variant has at least one facet, its own or inherited (firehorse.unit_effective_facets), besides its layer root.",
+      "ensures": "Ensures that facets, the one input to states, ARIA and rules, reach every unit",
+      "human_body": "A unit with no facet gets no required states and no ARIA contract, so nothing checks it. Decorative units get presentational; layout-only units get their layout facet.",
+      "agent_body": "Assign a facet by rule from the markup signals (rig.stewardship.facet_signal_*); where the signals are unclear, flag it for review rather than guess.",
+      "check": {
+        "kind": "facet_coverage",
+        "view": "firehorse.unit_facet_coverage",
+        "orphans": "firehorse.rig_unit_facet_orphans"
+      },
+      "severity": "warn",
+      "status": "active",
+      "owner_level_key": "settings",
+      "linter_pack": "06-stewardship",
+      "enforcer_ref": "facet_coverage",
+      "sort_order": 24,
+      "standards": [
+        {
+          "rule_key": "rig.stewardship.facet_coverage",
+          "reference_key": "wcag-name-role-value",
+          "cite_role": "primary",
+          "sort_order": 10,
+          "note": ""
+        }
+      ],
+      "facets": []
+    },
+    {
+      "key": "rig.interaction.aria_native_first",
+      "rubric_id": "5.25",
+      "tier_key": "interaction",
+      "title": "Native HTML before ARIA",
+      "description": "A role that duplicates a native element (role=\"button\" on a div, role=\"link\", role=\"checkbox\" on an input) is a finding: use the element.",
+      "ensures": "Ensures that controls get keyboard and semantics from the browser, not from patches",
+      "human_body": "A div with role=\"button\" needs tabindex, Enter and Space handling and still misses form behaviour; a button has all of it.",
+      "agent_body": "Use button, a href, input, select, details and dialog; reach for a role only where HTML has no element.",
+      "check": {
+        "kind": "aria_markup",
+        "roles": [
+          "button",
+          "link",
+          "checkbox",
+          "radio",
+          "textbox",
+          "heading",
+          "list",
+          "listitem"
+        ],
+        "requires": "native_first"
+      },
+      "severity": "warn",
+      "status": "active",
+      "owner_level_key": "segments",
+      "linter_pack": "05-interaction",
+      "enforcer_ref": "aria_markup",
+      "sort_order": 25,
+      "standards": [
+        {
+          "rule_key": "rig.interaction.aria_native_first",
+          "reference_key": "aria-first-rule",
+          "cite_role": "primary",
+          "sort_order": 10,
+          "note": ""
+        },
+        {
+          "rule_key": "rig.interaction.aria_native_first",
+          "reference_key": "html-living-standard",
+          "cite_role": "supporting",
+          "sort_order": 20,
+          "note": ""
+        }
+      ],
+      "facets": [
+        {
+          "rule_key": "rig.interaction.aria_native_first",
+          "facet_key": "segments.surface.interactive",
+          "requirement": "required",
+          "sort_order": 10
+        },
+        {
+          "rule_key": "rig.interaction.aria_native_first",
+          "facet_key": "segments.kind.control",
+          "requirement": "optional",
+          "sort_order": 20
+        }
+      ]
+    },
+    {
+      "key": "rig.stewardship.facet_signal_disclosure",
+      "rubric_id": "6.25",
+      "tier_key": "stewardship",
+      "title": "aria-expanded or details gives disclosure",
+      "description": "A unit whose markup carries aria-expanded, or a details element, wears segments.pattern.disclosure.",
+      "ensures": "Ensures that a unit's facets come from what its markup does, not from a guess",
+      "human_body": "Facets are assigned from signals in the markup, CSS and ARIA. A strong signal is applied; a weak one waits for review.",
+      "agent_body": "Read the signal in check_spec; when it matches, propose the facet with the given confidence. Never assign a facet with no signal.",
+      "check": {
+        "any": [
+          {
+            "attribute": "aria-expanded"
+          },
+          {
+            "element": "details"
+          }
+        ],
+        "kind": "facet_signal",
+        "facet": "segments.pattern.disclosure",
+        "confidence": 95
+      },
+      "severity": "warn",
+      "status": "active",
+      "owner_level_key": "settings",
+      "linter_pack": "06-stewardship",
+      "enforcer_ref": "facet_signal",
+      "sort_order": 25,
+      "standards": [
+        {
+          "rule_key": "rig.stewardship.facet_signal_disclosure",
+          "reference_key": "apg-disclosure",
+          "cite_role": "primary",
+          "sort_order": 10,
+          "note": ""
+        }
+      ],
+      "facets": []
+    },
+    {
+      "key": "rig.stewardship.facet_signal_toggle",
+      "rubric_id": "6.26",
+      "tier_key": "stewardship",
+      "title": "aria-pressed gives toggle",
+      "description": "A unit whose markup carries aria-pressed wears segments.pattern.toggle.",
+      "ensures": "Ensures that a unit's facets come from what its markup does, not from a guess",
+      "human_body": "Facets are assigned from signals in the markup, CSS and ARIA. A strong signal is applied; a weak one waits for review.",
+      "agent_body": "Read the signal in check_spec; when it matches, propose the facet with the given confidence. Never assign a facet with no signal.",
+      "check": {
+        "any": [
+          {
+            "attribute": "aria-pressed"
+          }
+        ],
+        "kind": "facet_signal",
+        "facet": "segments.pattern.toggle",
+        "confidence": 95
+      },
+      "severity": "warn",
+      "status": "active",
+      "owner_level_key": "settings",
+      "linter_pack": "06-stewardship",
+      "enforcer_ref": "facet_signal",
+      "sort_order": 26,
+      "standards": [
+        {
+          "rule_key": "rig.stewardship.facet_signal_toggle",
+          "reference_key": "apg-button",
+          "cite_role": "primary",
+          "sort_order": 10,
+          "note": ""
+        }
+      ],
+      "facets": []
+    },
+    {
+      "key": "rig.stewardship.facet_signal_selectable",
+      "rubric_id": "6.27",
+      "tier_key": "stewardship",
+      "title": "aria-selected, option or tab gives selectable",
+      "description": "A unit whose markup carries aria-selected, role=\"option\" or role=\"tab\" wears segments.pattern.selectable.",
+      "ensures": "Ensures that a unit's facets come from what its markup does, not from a guess",
+      "human_body": "Facets are assigned from signals in the markup, CSS and ARIA. A strong signal is applied; a weak one waits for review.",
+      "agent_body": "Read the signal in check_spec; when it matches, propose the facet with the given confidence. Never assign a facet with no signal.",
+      "check": {
+        "any": [
+          {
+            "attribute": "aria-selected"
+          },
+          {
+            "role": "option"
+          },
+          {
+            "role": "tab"
+          }
+        ],
+        "kind": "facet_signal",
+        "facet": "segments.pattern.selectable",
+        "confidence": 92
+      },
+      "severity": "warn",
+      "status": "active",
+      "owner_level_key": "settings",
+      "linter_pack": "06-stewardship",
+      "enforcer_ref": "facet_signal",
+      "sort_order": 27,
+      "standards": [
+        {
+          "rule_key": "rig.stewardship.facet_signal_selectable",
+          "reference_key": "apg-listbox",
+          "cite_role": "primary",
+          "sort_order": 10,
+          "note": ""
+        }
+      ],
+      "facets": []
+    },
+    {
+      "key": "rig.stewardship.facet_signal_input",
+      "rubric_id": "6.28",
+      "tier_key": "stewardship",
+      "title": "An input element gives input value",
+      "description": "A unit whose markup holds an input (not hidden, button or submit), a select or a textarea wears segments.value.input.",
+      "ensures": "Ensures that a unit's facets come from what its markup does, not from a guess",
+      "human_body": "Facets are assigned from signals in the markup, CSS and ARIA. A strong signal is applied; a weak one waits for review.",
+      "agent_body": "Read the signal in check_spec; when it matches, propose the facet with the given confidence. Never assign a facet with no signal.",
+      "check": {
+        "any": [
+          {
+            "element": "input"
+          },
+          {
+            "element": "select"
+          },
+          {
+            "element": "textarea"
+          }
+        ],
+        "kind": "facet_signal",
+        "facet": "segments.value.input",
+        "confidence": 92
+      },
+      "severity": "warn",
+      "status": "active",
+      "owner_level_key": "settings",
+      "linter_pack": "06-stewardship",
+      "enforcer_ref": "facet_signal",
+      "sort_order": 28,
+      "standards": [
+        {
+          "rule_key": "rig.stewardship.facet_signal_input",
+          "reference_key": "wcag-labels-instructions",
+          "cite_role": "primary",
+          "sort_order": 10,
+          "note": ""
+        }
+      ],
+      "facets": []
+    },
+    {
+      "key": "rig.stewardship.facet_signal_control",
+      "rubric_id": "6.29",
+      "tier_key": "stewardship",
+      "title": "A button or a link gives interactive",
+      "description": "A unit whose root is a button or a link wears segments.surface.interactive; one that only holds them is reviewed.",
+      "ensures": "Ensures that a unit's facets come from what its markup does, not from a guess",
+      "human_body": "Facets are assigned from signals in the markup, CSS and ARIA. A strong signal is applied; a weak one waits for review.",
+      "agent_body": "Read the signal in check_spec; when it matches, propose the facet with the given confidence. Never assign a facet with no signal.",
+      "check": {
+        "any": [
+          {
+            "root": true,
+            "element": "button"
+          },
+          {
+            "root": true,
+            "element": "a"
+          }
+        ],
+        "kind": "facet_signal",
+        "facet": "segments.surface.interactive",
+        "inside": 82,
+        "confidence": 92
+      },
+      "severity": "warn",
+      "status": "active",
+      "owner_level_key": "settings",
+      "linter_pack": "06-stewardship",
+      "enforcer_ref": "facet_signal",
+      "sort_order": 29,
+      "standards": [
+        {
+          "rule_key": "rig.stewardship.facet_signal_control",
+          "reference_key": "wcag-name-role-value",
+          "cite_role": "primary",
+          "sort_order": 10,
+          "note": ""
+        }
+      ],
+      "facets": []
+    },
+    {
+      "key": "rig.stewardship.facet_signal_collection",
+      "rubric_id": "6.30",
+      "tier_key": "stewardship",
+      "title": "Repeated children give collection",
+      "description": "A unit whose root is a list or table, or holds three or more siblings of the same class, wears composites.kind.collection.",
+      "ensures": "Ensures that a unit's facets come from what its markup does, not from a guess",
+      "human_body": "Facets are assigned from signals in the markup, CSS and ARIA. A strong signal is applied; a weak one waits for review.",
+      "agent_body": "Read the signal in check_spec; when it matches, propose the facet with the given confidence. Never assign a facet with no signal.",
+      "check": {
+        "any": [
+          {
+            "root": true,
+            "element": "ul"
+          },
+          {
+            "root": true,
+            "element": "ol"
+          },
+          {
+            "element": "table"
+          },
+          {
+            "repeat": 3
+          }
+        ],
+        "kind": "facet_signal",
+        "facet": "composites.kind.collection",
+        "confidence": 85
+      },
+      "severity": "warn",
+      "status": "active",
+      "owner_level_key": "settings",
+      "linter_pack": "06-stewardship",
+      "enforcer_ref": "facet_signal",
+      "sort_order": 30,
+      "standards": [
+        {
+          "rule_key": "rig.stewardship.facet_signal_collection",
+          "reference_key": "wcag-info-relationships",
+          "cite_role": "primary",
+          "sort_order": 10,
+          "note": ""
+        }
+      ],
+      "facets": []
+    },
+    {
+      "key": "rig.stewardship.facet_signal_async",
+      "rubric_id": "6.31",
+      "tier_key": "stewardship",
+      "title": "aria-busy or a loading state gives data-bound",
+      "description": "A unit whose markup carries aria-busy on a region (not a button, link or input) wears components.kind.async; one with only a loading state is proposed for review.",
+      "ensures": "Ensures that a unit's facets come from what its markup does, not from a guess",
+      "human_body": "Facets are assigned from signals in the markup, CSS and ARIA. A strong signal is applied; a weak one waits for review.",
+      "agent_body": "Read the signal in check_spec; when it matches, propose the facet with the given confidence. Never assign a facet with no signal.",
+      "check": {
+        "any": [
+          {
+            "exclude": [
+              "button",
+              "a",
+              "input"
+            ],
+            "attribute": "aria-busy"
+          },
+          {
+            "state": "loading",
+            "confidence": 82
+          }
+        ],
+        "kind": "facet_signal",
+        "facet": "components.kind.async",
+        "confidence": 90
+      },
+      "severity": "warn",
+      "status": "active",
+      "owner_level_key": "settings",
+      "linter_pack": "06-stewardship",
+      "enforcer_ref": "facet_signal",
+      "sort_order": 31,
+      "standards": [
+        {
+          "rule_key": "rig.stewardship.facet_signal_async",
+          "reference_key": "wai-aria-12",
+          "cite_role": "primary",
+          "sort_order": 10,
+          "note": ""
+        }
+      ],
+      "facets": []
+    },
+    {
+      "key": "rig.stewardship.facet_signal_presentational",
+      "rubric_id": "6.32",
+      "tier_key": "stewardship",
+      "title": "A decorative root gives presentational",
+      "description": "A unit whose root is aria-hidden, role=\"presentation\" or \"none\", an hr, or an empty element with no text wears segments.kind.presentational.",
+      "ensures": "Ensures that a unit's facets come from what its markup does, not from a guess",
+      "human_body": "Facets are assigned from signals in the markup, CSS and ARIA. A strong signal is applied; a weak one waits for review.",
+      "agent_body": "Read the signal in check_spec; when it matches, propose the facet with the given confidence. Never assign a facet with no signal.",
+      "check": {
+        "any": [
+          {
+            "root": true,
+            "value": "true",
+            "attribute": "aria-hidden"
+          },
+          {
+            "role": "presentation",
+            "root": true
+          },
+          {
+            "role": "none",
+            "root": true
+          },
+          {
+            "root": true,
+            "element": "hr"
+          },
+          {
+            "empty": true
+          }
+        ],
+        "kind": "facet_signal",
+        "facet": "segments.kind.presentational",
+        "confidence": 90
+      },
+      "severity": "warn",
+      "status": "active",
+      "owner_level_key": "settings",
+      "linter_pack": "06-stewardship",
+      "enforcer_ref": "facet_signal",
+      "sort_order": 32,
+      "standards": [
+        {
+          "rule_key": "rig.stewardship.facet_signal_presentational",
+          "reference_key": "wai-aria-12",
+          "cite_role": "primary",
+          "sort_order": 10,
+          "note": ""
+        }
+      ],
+      "facets": []
+    },
+    {
+      "key": "rig.stewardship.facet_signal_text",
+      "rubric_id": "6.33",
+      "tier_key": "stewardship",
+      "title": "Text content gives short text",
+      "description": "A unit that draws text and no control wears components.value.short_text; the confidence is low, so it waits for review.",
+      "ensures": "Ensures that a unit's facets come from what its markup does, not from a guess",
+      "human_body": "Facets are assigned from signals in the markup, CSS and ARIA. A strong signal is applied; a weak one waits for review.",
+      "agent_body": "Read the signal in check_spec; when it matches, propose the facet with the given confidence. Never assign a facet with no signal.",
+      "check": {
+        "any": [
+          {
+            "text": true
+          }
+        ],
+        "kind": "facet_signal",
+        "facet": "components.value.short_text",
+        "confidence": 70
+      },
+      "severity": "warn",
+      "status": "active",
+      "owner_level_key": "settings",
+      "linter_pack": "06-stewardship",
+      "enforcer_ref": "facet_signal",
+      "sort_order": 33,
+      "standards": [
+        {
+          "rule_key": "rig.stewardship.facet_signal_text",
+          "reference_key": "wcag-text-spacing",
+          "cite_role": "primary",
+          "sort_order": 10,
+          "note": ""
+        }
+      ],
+      "facets": []
+    },
+    {
+      "key": "rig.stewardship.facet_signal_layout",
+      "rubric_id": "6.34",
+      "tier_key": "stewardship",
+      "title": "A wrapper of other units gives layout",
+      "description": "A unit whose markup is only wrappers around other Firehorse units, with no text of its own, wears segments.kind.layout.",
+      "ensures": "Ensures that a unit's facets come from what its markup does, not from a guess",
+      "human_body": "Facets are assigned from signals in the markup, CSS and ARIA. A strong signal is applied; a weak one waits for review.",
+      "agent_body": "Read the signal in check_spec; when it matches, propose the facet with the given confidence. Never assign a facet with no signal.",
+      "check": {
+        "any": [
+          {
+            "layout": true
+          }
+        ],
+        "kind": "facet_signal",
+        "facet": "segments.kind.layout",
+        "confidence": 75
+      },
+      "severity": "warn",
+      "status": "active",
+      "owner_level_key": "settings",
+      "linter_pack": "06-stewardship",
+      "enforcer_ref": "facet_signal",
+      "sort_order": 34,
+      "standards": [
+        {
+          "rule_key": "rig.stewardship.facet_signal_layout",
+          "reference_key": "wcag-meaningful-sequence",
+          "cite_role": "primary",
+          "sort_order": 10,
+          "note": ""
+        }
+      ],
       "facets": []
     }
   ],
@@ -3264,6 +4762,83 @@
       "note": "Tabular figures for numbers read in columns."
     },
     {
+      "rule_key": "rig.interaction.aria_announce_late",
+      "reference_key": "wcag-status-messages",
+      "cite_role": "primary",
+      "sort_order": 10,
+      "note": ""
+    },
+    {
+      "rule_key": "rig.interaction.aria_field_described",
+      "reference_key": "wcag-info-relationships",
+      "cite_role": "primary",
+      "sort_order": 10,
+      "note": ""
+    },
+    {
+      "rule_key": "rig.interaction.aria_field_described",
+      "reference_key": "wai-tutorial-forms",
+      "cite_role": "supporting",
+      "sort_order": 20,
+      "note": ""
+    },
+    {
+      "rule_key": "rig.interaction.aria_hidden_unfocusable",
+      "reference_key": "wai-aria-12",
+      "cite_role": "primary",
+      "sort_order": 10,
+      "note": ""
+    },
+    {
+      "rule_key": "rig.interaction.aria_hidden_unfocusable",
+      "reference_key": "wcag-name-role-value",
+      "cite_role": "supporting",
+      "sort_order": 20,
+      "note": ""
+    },
+    {
+      "rule_key": "rig.interaction.aria_invalid_linked",
+      "reference_key": "wcag-error-identification",
+      "cite_role": "primary",
+      "sort_order": 10,
+      "note": ""
+    },
+    {
+      "rule_key": "rig.interaction.aria_invalid_linked",
+      "reference_key": "wai-aria-12",
+      "cite_role": "supporting",
+      "sort_order": 20,
+      "note": ""
+    },
+    {
+      "rule_key": "rig.interaction.aria_menu_pattern",
+      "reference_key": "apg-menu-button",
+      "cite_role": "primary",
+      "sort_order": 10,
+      "note": ""
+    },
+    {
+      "rule_key": "rig.interaction.aria_menu_pattern",
+      "reference_key": "wai-tutorial-menus",
+      "cite_role": "supporting",
+      "sort_order": 20,
+      "note": ""
+    },
+    {
+      "rule_key": "rig.interaction.aria_native_first",
+      "reference_key": "aria-first-rule",
+      "cite_role": "primary",
+      "sort_order": 10,
+      "note": ""
+    },
+    {
+      "rule_key": "rig.interaction.aria_native_first",
+      "reference_key": "html-living-standard",
+      "cite_role": "supporting",
+      "sort_order": 20,
+      "note": ""
+    },
+    {
       "rule_key": "rig.interaction.masked_reveal",
       "reference_key": "owasp-secrets-management",
       "cite_role": "primary",
@@ -3276,6 +4851,230 @@
       "cite_role": "supporting",
       "sort_order": 85,
       "note": "The reveal control has a name and a pressed state."
+    },
+    {
+      "rule_key": "rig.interaction.required_states",
+      "reference_key": "wcag-name-role-value",
+      "cite_role": "primary",
+      "sort_order": 10,
+      "note": ""
+    },
+    {
+      "rule_key": "rig.interaction.required_states",
+      "reference_key": "wcag-status-messages",
+      "cite_role": "supporting",
+      "sort_order": 20,
+      "note": ""
+    },
+    {
+      "rule_key": "rig.interaction.states_data",
+      "reference_key": "wcag-status-messages",
+      "cite_role": "primary",
+      "sort_order": 10,
+      "note": ""
+    },
+    {
+      "rule_key": "rig.interaction.states_data",
+      "reference_key": "wcag-error-identification",
+      "cite_role": "supporting",
+      "sort_order": 20,
+      "note": ""
+    },
+    {
+      "rule_key": "rig.interaction.states_disclosure",
+      "reference_key": "apg-disclosure",
+      "cite_role": "primary",
+      "sort_order": 10,
+      "note": ""
+    },
+    {
+      "rule_key": "rig.interaction.states_input",
+      "reference_key": "wcag-error-identification",
+      "cite_role": "primary",
+      "sort_order": 10,
+      "note": ""
+    },
+    {
+      "rule_key": "rig.interaction.states_input",
+      "reference_key": "wcag-focus-appearance",
+      "cite_role": "supporting",
+      "sort_order": 20,
+      "note": ""
+    },
+    {
+      "rule_key": "rig.interaction.states_interactive",
+      "reference_key": "wcag-focus-appearance",
+      "cite_role": "primary",
+      "sort_order": 10,
+      "note": ""
+    },
+    {
+      "rule_key": "rig.interaction.states_interactive",
+      "reference_key": "wai-aria-12",
+      "cite_role": "supporting",
+      "sort_order": 20,
+      "note": ""
+    },
+    {
+      "rule_key": "rig.interaction.states_selectable",
+      "reference_key": "apg-listbox",
+      "cite_role": "primary",
+      "sort_order": 10,
+      "note": ""
+    },
+    {
+      "rule_key": "rig.interaction.states_selectable",
+      "reference_key": "wai-aria-12",
+      "cite_role": "supporting",
+      "sort_order": 20,
+      "note": ""
+    },
+    {
+      "rule_key": "rig.interaction.states_text",
+      "reference_key": "wcag-text-spacing",
+      "cite_role": "primary",
+      "sort_order": 10,
+      "note": ""
+    },
+    {
+      "rule_key": "rig.interaction.states_text",
+      "reference_key": "html-living-standard",
+      "cite_role": "supporting",
+      "sort_order": 20,
+      "note": ""
+    },
+    {
+      "rule_key": "rig.interaction.states_toggle",
+      "reference_key": "apg-button",
+      "cite_role": "primary",
+      "sort_order": 10,
+      "note": ""
+    },
+    {
+      "rule_key": "rig.stewardship.facet_coverage",
+      "reference_key": "wcag-name-role-value",
+      "cite_role": "primary",
+      "sort_order": 10,
+      "note": ""
+    },
+    {
+      "rule_key": "rig.stewardship.facet_signal_async",
+      "reference_key": "wai-aria-12",
+      "cite_role": "primary",
+      "sort_order": 10,
+      "note": ""
+    },
+    {
+      "rule_key": "rig.stewardship.facet_signal_collection",
+      "reference_key": "wcag-info-relationships",
+      "cite_role": "primary",
+      "sort_order": 10,
+      "note": ""
+    },
+    {
+      "rule_key": "rig.stewardship.facet_signal_control",
+      "reference_key": "wcag-name-role-value",
+      "cite_role": "primary",
+      "sort_order": 10,
+      "note": ""
+    },
+    {
+      "rule_key": "rig.stewardship.facet_signal_disclosure",
+      "reference_key": "apg-disclosure",
+      "cite_role": "primary",
+      "sort_order": 10,
+      "note": ""
+    },
+    {
+      "rule_key": "rig.stewardship.facet_signal_input",
+      "reference_key": "wcag-labels-instructions",
+      "cite_role": "primary",
+      "sort_order": 10,
+      "note": ""
+    },
+    {
+      "rule_key": "rig.stewardship.facet_signal_layout",
+      "reference_key": "wcag-meaningful-sequence",
+      "cite_role": "primary",
+      "sort_order": 10,
+      "note": ""
+    },
+    {
+      "rule_key": "rig.stewardship.facet_signal_presentational",
+      "reference_key": "wai-aria-12",
+      "cite_role": "primary",
+      "sort_order": 10,
+      "note": ""
+    },
+    {
+      "rule_key": "rig.stewardship.facet_signal_selectable",
+      "reference_key": "apg-listbox",
+      "cite_role": "primary",
+      "sort_order": 10,
+      "note": ""
+    },
+    {
+      "rule_key": "rig.stewardship.facet_signal_text",
+      "reference_key": "wcag-text-spacing",
+      "cite_role": "primary",
+      "sort_order": 10,
+      "note": ""
+    },
+    {
+      "rule_key": "rig.stewardship.facet_signal_toggle",
+      "reference_key": "apg-button",
+      "cite_role": "primary",
+      "sort_order": 10,
+      "note": ""
+    },
+    {
+      "rule_key": "rig.stewardship.level_components",
+      "reference_key": "atomic-design",
+      "cite_role": "primary",
+      "sort_order": 90,
+      "note": "Organisms: self-contained sections of an interface."
+    },
+    {
+      "rule_key": "rig.stewardship.level_composites",
+      "reference_key": "atomic-design",
+      "cite_role": "primary",
+      "sort_order": 89,
+      "note": "Molecules: atoms that work together."
+    },
+    {
+      "rule_key": "rig.stewardship.level_segments",
+      "reference_key": "atomic-design",
+      "cite_role": "primary",
+      "sort_order": 87,
+      "note": "Atoms: the smallest parts."
+    },
+    {
+      "rule_key": "rig.stewardship.level_settings",
+      "reference_key": "atomic-design",
+      "cite_role": "primary",
+      "sort_order": 86,
+      "note": "Each level is made of the one below; values come first."
+    },
+    {
+      "rule_key": "rig.stewardship.level_structures",
+      "reference_key": "atomic-design",
+      "cite_role": "primary",
+      "sort_order": 91,
+      "note": "Organisms arranged into sections."
+    },
+    {
+      "rule_key": "rig.stewardship.level_structures",
+      "reference_key": "wai-aria-landmarks",
+      "cite_role": "supporting",
+      "sort_order": 92,
+      "note": "Header, nav and footer are landmarks."
+    },
+    {
+      "rule_key": "rig.stewardship.level_templates",
+      "reference_key": "atomic-design",
+      "cite_role": "primary",
+      "sort_order": 93,
+      "note": "Templates: the page arrangement."
     }
   ],
   "facets": [
@@ -3544,6 +5343,14 @@
       "sort_order": 520
     },
     {
+      "key": "segments.pattern.selectable",
+      "namespace": "pattern",
+      "label": "Selectable",
+      "description": "An item chosen within a set: an option, a tab, a row (aria-selected). Requires the selected state.",
+      "recording_level_key": "segments",
+      "sort_order": 610
+    },
+    {
       "key": "templates.scope.theme",
       "namespace": "scope",
       "label": "Theme scope",
@@ -3552,12 +5359,52 @@
       "sort_order": 610
     },
     {
+      "key": "segments.pattern.disclosure",
+      "namespace": "pattern",
+      "label": "Disclosure",
+      "description": "A trigger that shows and hides a region it controls (aria-expanded, aria-controls; details and summary). Requires the expanded state.",
+      "recording_level_key": "segments",
+      "sort_order": 620
+    },
+    {
       "key": "templates.scope.page",
       "namespace": "scope",
       "label": "Page scope",
       "description": "Full page / template frame.",
       "recording_level_key": "templates",
       "sort_order": 620
+    },
+    {
+      "key": "segments.pattern.toggle",
+      "namespace": "pattern",
+      "label": "Toggle",
+      "description": "A button that is on or off and keeps its name (aria-pressed). Requires the pressed state.",
+      "recording_level_key": "segments",
+      "sort_order": 630
+    },
+    {
+      "key": "segments.value.input",
+      "namespace": "value",
+      "label": "Input value",
+      "description": "Takes a typed or chosen value: input, select, textarea. Requires focus-visible, disabled and invalid, and links its help and error text.",
+      "recording_level_key": "segments",
+      "sort_order": 640
+    },
+    {
+      "key": "components.kind.async",
+      "namespace": "kind",
+      "label": "Data-bound",
+      "description": "Loads or saves its data after it renders (aria-busy, a loading state). Requires empty, loading and error.",
+      "recording_level_key": "components",
+      "sort_order": 650
+    },
+    {
+      "key": "segments.kind.presentational",
+      "namespace": "kind",
+      "label": "Presentational",
+      "description": "Decorative only: a divider, spacer or ornament. Its contract is aria-hidden=\"true\" or role=\"presentation\"; nothing inside is focusable.",
+      "recording_level_key": "segments",
+      "sort_order": 660
     },
     {
       "key": "components.value.tabular",
@@ -4114,10 +5961,154 @@
       "sort_order": 72
     },
     {
+      "rule_key": "rig.interaction.aria_announce_late",
+      "facet_key": "components.kind.async",
+      "requirement": "required",
+      "sort_order": 10
+    },
+    {
+      "rule_key": "rig.interaction.aria_announce_late",
+      "facet_key": "components.kind.feedback",
+      "requirement": "optional",
+      "sort_order": 20
+    },
+    {
+      "rule_key": "rig.interaction.aria_announce_late",
+      "facet_key": "components.a11y.status",
+      "requirement": "optional",
+      "sort_order": 30
+    },
+    {
+      "rule_key": "rig.interaction.aria_field_described",
+      "facet_key": "segments.value.input",
+      "requirement": "required",
+      "sort_order": 10
+    },
+    {
+      "rule_key": "rig.interaction.aria_field_described",
+      "facet_key": "composites.kind.form",
+      "requirement": "optional",
+      "sort_order": 20
+    },
+    {
+      "rule_key": "rig.interaction.aria_hidden_unfocusable",
+      "facet_key": "segments.kind.presentational",
+      "requirement": "required",
+      "sort_order": 10
+    },
+    {
+      "rule_key": "rig.interaction.aria_invalid_linked",
+      "facet_key": "segments.value.input",
+      "requirement": "required",
+      "sort_order": 10
+    },
+    {
+      "rule_key": "rig.interaction.aria_invalid_linked",
+      "facet_key": "composites.kind.form",
+      "requirement": "optional",
+      "sort_order": 20
+    },
+    {
+      "rule_key": "rig.interaction.aria_menu_pattern",
+      "facet_key": "components.kind.overlay",
+      "requirement": "required",
+      "sort_order": 10
+    },
+    {
+      "rule_key": "rig.interaction.aria_menu_pattern",
+      "facet_key": "segments.pattern.disclosure",
+      "requirement": "optional",
+      "sort_order": 20
+    },
+    {
+      "rule_key": "rig.interaction.aria_native_first",
+      "facet_key": "segments.surface.interactive",
+      "requirement": "required",
+      "sort_order": 10
+    },
+    {
+      "rule_key": "rig.interaction.aria_native_first",
+      "facet_key": "segments.kind.control",
+      "requirement": "optional",
+      "sort_order": 20
+    },
+    {
       "rule_key": "rig.interaction.masked_reveal",
       "facet_key": "components.value.masked",
       "requirement": "required",
       "sort_order": 73
+    },
+    {
+      "rule_key": "rig.interaction.states_data",
+      "facet_key": "composites.kind.collection",
+      "requirement": "required",
+      "sort_order": 10
+    },
+    {
+      "rule_key": "rig.interaction.states_data",
+      "facet_key": "components.kind.data",
+      "requirement": "optional",
+      "sort_order": 20
+    },
+    {
+      "rule_key": "rig.interaction.states_data",
+      "facet_key": "components.kind.async",
+      "requirement": "optional",
+      "sort_order": 30
+    },
+    {
+      "rule_key": "rig.interaction.states_disclosure",
+      "facet_key": "segments.pattern.disclosure",
+      "requirement": "required",
+      "sort_order": 10
+    },
+    {
+      "rule_key": "rig.interaction.states_input",
+      "facet_key": "segments.value.input",
+      "requirement": "required",
+      "sort_order": 10
+    },
+    {
+      "rule_key": "rig.interaction.states_input",
+      "facet_key": "composites.kind.form",
+      "requirement": "optional",
+      "sort_order": 20
+    },
+    {
+      "rule_key": "rig.interaction.states_interactive",
+      "facet_key": "segments.surface.interactive",
+      "requirement": "required",
+      "sort_order": 10
+    },
+    {
+      "rule_key": "rig.interaction.states_interactive",
+      "facet_key": "segments.kind.control",
+      "requirement": "optional",
+      "sort_order": 20
+    },
+    {
+      "rule_key": "rig.interaction.states_selectable",
+      "facet_key": "segments.pattern.selectable",
+      "requirement": "required",
+      "sort_order": 10
+    },
+    {
+      "rule_key": "rig.interaction.states_text",
+      "facet_key": "components.value.short_text",
+      "requirement": "required",
+      "sort_order": 10
+    },
+    {
+      "rule_key": "rig.interaction.states_text",
+      "facet_key": "components.value.long_form",
+      "requirement": "optional",
+      "sort_order": 20
+    },
+    {
+      "rule_key": "rig.interaction.states_toggle",
+      "facet_key": "segments.pattern.toggle",
+      "requirement": "required",
+      "sort_order": 10
     }
   ],
   "layer_default_facets": {
@@ -4155,18 +6146,24 @@
       "rig.interaction.focus_ring",
       "rig.stewardship.fh_class_prefix",
       "rig.stewardship.no_important",
-      "rig.stewardship.size_via_data_attr"
+      "rig.stewardship.size_via_data_attr",
+      "rig.interaction.required_states",
+      "rig.stewardship.facet_coverage"
     ],
     "composites": [
       "rig.foundations.inside_tighter",
       "rig.foundations.one_gap_per_relationship",
       "rig.foundations.one_left_edge",
-      "rig.interaction.item_chrome"
+      "rig.interaction.item_chrome",
+      "rig.interaction.required_states",
+      "rig.stewardship.facet_coverage"
     ],
     "segments": [
       "rig.interaction.target_minimum",
       "rig.interaction.focus_ring",
-      "rig.interaction.icon_only_name"
+      "rig.interaction.icon_only_name",
+      "rig.interaction.required_states",
+      "rig.stewardship.facet_coverage"
     ],
     "settings": [
       "rig.expression.ui_type_floor",
@@ -4176,11 +6173,14 @@
       "rig.stewardship.defined_vars",
       "rig.stewardship.naming_role",
       "rig.stewardship.w3c_tokens_publish",
-      "rig.stewardship.bidirectional_layout"
+      "rig.stewardship.bidirectional_layout",
+      "rig.stewardship.facet_coverage"
     ],
     "structures": [
       "rig.edges.containers_before_dividers",
-      "rig.expression.measure"
+      "rig.expression.measure",
+      "rig.interaction.required_states",
+      "rig.stewardship.facet_coverage"
     ],
     "templates": [
       "rig.foundations.page_frame",
@@ -4190,7 +6190,8 @@
       "rig.stewardship.landmarks_headings",
       "rig.stewardship.bypass_blocks",
       "rig.stewardship.no_private_library",
-      "rig.stewardship.enforcer_present"
+      "rig.stewardship.enforcer_present",
+      "rig.stewardship.facet_coverage"
     ]
   },
   "semantic_type_facets": {
@@ -5519,5 +7520,1542 @@
       "tokens/size.css"
     ]
   },
-  "source": "helm"
+  "source": "helm",
+  "states": [
+    {
+      "key": "default",
+      "label": "Default",
+      "group_key": "interaction",
+      "kind": "unit",
+      "scope": "universal",
+      "mechanisms": [],
+      "aliases": [],
+      "expressed_by": [
+        "content"
+      ],
+      "standard_key": "html-living-standard",
+      "description": "The resting render. Every unit has it.",
+      "sort_order": 10
+    },
+    {
+      "key": "hover",
+      "label": "Hover",
+      "group_key": "interaction",
+      "kind": "unit",
+      "scope": "universal",
+      "mechanisms": [
+        ":hover"
+      ],
+      "aliases": [],
+      "expressed_by": [
+        "pseudo_class"
+      ],
+      "standard_key": "wcag-22",
+      "description": "A pointer is over the unit (CSS Selectors 4 :hover).",
+      "sort_order": 20
+    },
+    {
+      "key": "focus-visible",
+      "label": "Focus visible",
+      "group_key": "interaction",
+      "kind": "unit",
+      "scope": "universal",
+      "mechanisms": [
+        ":focus-visible",
+        ":focus-within"
+      ],
+      "aliases": [
+        "focus"
+      ],
+      "expressed_by": [
+        "pseudo_class"
+      ],
+      "standard_key": "wcag-focus-appearance",
+      "description": "The unit or a descendant has keyboard focus and shows it (WCAG 2.4.7, :focus-visible).",
+      "sort_order": 30
+    },
+    {
+      "key": "pressed",
+      "label": "Pressed",
+      "group_key": "interaction",
+      "kind": "unit",
+      "scope": "universal",
+      "mechanisms": [
+        ":active",
+        "[aria-pressed=\"true\"]"
+      ],
+      "aliases": [],
+      "expressed_by": [
+        "pseudo_class",
+        "aria"
+      ],
+      "standard_key": "wai-aria-12",
+      "description": "Being activated, or a toggle that is on (WAI-ARIA 1.2 aria-pressed).",
+      "sort_order": 40
+    },
+    {
+      "key": "disabled",
+      "label": "Disabled",
+      "group_key": "interaction",
+      "kind": "unit",
+      "scope": "universal",
+      "mechanisms": [
+        ":disabled",
+        "[disabled]",
+        "[aria-disabled=\"true\"]"
+      ],
+      "aliases": [],
+      "expressed_by": [
+        "pseudo_class",
+        "html",
+        "aria"
+      ],
+      "standard_key": "wai-aria-12",
+      "description": "Perceivable but not operable (HTML disabled, WAI-ARIA aria-disabled).",
+      "sort_order": 50
+    },
+    {
+      "key": "selected",
+      "label": "Selected",
+      "group_key": "interaction",
+      "kind": "item",
+      "scope": "universal",
+      "mechanisms": [
+        "[aria-selected=\"true\"]"
+      ],
+      "aliases": [],
+      "expressed_by": [
+        "aria"
+      ],
+      "standard_key": "wai-aria-12",
+      "description": "The chosen option in a listbox, grid or tab list (WAI-ARIA aria-selected).",
+      "sort_order": 60
+    },
+    {
+      "key": "checked",
+      "label": "Checked",
+      "group_key": "interaction",
+      "kind": "item",
+      "scope": "universal",
+      "mechanisms": [
+        ":checked",
+        "[aria-checked=\"true\"]",
+        "[data-state=\"checked\"]"
+      ],
+      "aliases": [
+        "checked"
+      ],
+      "expressed_by": [
+        "pseudo_class",
+        "html",
+        "aria",
+        "data_state"
+      ],
+      "standard_key": "wai-aria-12",
+      "description": "A checkbox, radio or menu item that is on (HTML checked, WAI-ARIA aria-checked).",
+      "sort_order": 70
+    },
+    {
+      "key": "indeterminate",
+      "label": "Indeterminate",
+      "group_key": "interaction",
+      "kind": "item",
+      "scope": "universal",
+      "mechanisms": [
+        ":indeterminate",
+        "[aria-checked=\"mixed\"]"
+      ],
+      "aliases": [
+        "mixed"
+      ],
+      "expressed_by": [
+        "pseudo_class",
+        "aria"
+      ],
+      "standard_key": "wai-aria-12",
+      "description": "Neither on nor off: a parent checkbox with some children checked (HTML indeterminate, aria-checked=mixed).",
+      "sort_order": 75
+    },
+    {
+      "key": "current",
+      "label": "Current",
+      "group_key": "interaction",
+      "kind": "item",
+      "scope": "universal",
+      "mechanisms": [
+        "[aria-current]",
+        "[data-state=\"now\"]"
+      ],
+      "aliases": [
+        "now",
+        "active"
+      ],
+      "expressed_by": [
+        "aria",
+        "data_state"
+      ],
+      "standard_key": "wai-aria-12",
+      "description": "The current item in a set: page, step, caption (WAI-ARIA aria-current).",
+      "sort_order": 80
+    },
+    {
+      "key": "expanded",
+      "label": "Expanded",
+      "group_key": "interaction",
+      "kind": "unit",
+      "scope": "universal",
+      "mechanisms": [
+        "[open]",
+        "[aria-expanded=\"true\"]",
+        "[data-state=\"open\"]"
+      ],
+      "aliases": [
+        "open"
+      ],
+      "expressed_by": [
+        "html",
+        "aria",
+        "data_state"
+      ],
+      "standard_key": "apg-disclosure",
+      "description": "A disclosure that is shown (HTML open, WAI-ARIA aria-expanded=true on its trigger).",
+      "sort_order": 90
+    },
+    {
+      "key": "closed",
+      "label": "Closed",
+      "group_key": "interaction",
+      "kind": "unit",
+      "scope": "universal",
+      "mechanisms": [
+        "[aria-expanded=\"false\"]",
+        "[data-state=\"closed\"]"
+      ],
+      "aliases": [
+        "closed"
+      ],
+      "expressed_by": [
+        "aria",
+        "data_state"
+      ],
+      "standard_key": "apg-disclosure",
+      "description": "Collapsed or hidden (WAI-ARIA aria-expanded=false).",
+      "sort_order": 100
+    },
+    {
+      "key": "idle",
+      "label": "Idle",
+      "group_key": "data",
+      "kind": "unit",
+      "scope": "universal",
+      "mechanisms": [
+        "[data-state=\"idle\"]"
+      ],
+      "aliases": [
+        "idle"
+      ],
+      "expressed_by": [
+        "data_state"
+      ],
+      "standard_key": "wai-aria-12",
+      "description": "Nothing started yet.",
+      "sort_order": 110
+    },
+    {
+      "key": "loading",
+      "label": "Loading",
+      "group_key": "data",
+      "kind": "unit",
+      "scope": "universal",
+      "mechanisms": [
+        "[aria-busy=\"true\"]",
+        "[data-state=\"loading\"]"
+      ],
+      "aliases": [
+        "loading",
+        "checking"
+      ],
+      "expressed_by": [
+        "aria",
+        "data_state"
+      ],
+      "standard_key": "wai-aria-12",
+      "description": "Working; content is on its way (WAI-ARIA aria-busy).",
+      "sort_order": 120
+    },
+    {
+      "key": "ready",
+      "label": "Ready",
+      "group_key": "data",
+      "kind": "unit",
+      "scope": "universal",
+      "mechanisms": [
+        "[data-state=\"ready\"]"
+      ],
+      "aliases": [
+        "ready"
+      ],
+      "expressed_by": [
+        "data_state"
+      ],
+      "standard_key": "wai-aria-12",
+      "description": "Finished loading; content shown.",
+      "sort_order": 130
+    },
+    {
+      "key": "error",
+      "label": "Error",
+      "group_key": "data",
+      "kind": "unit",
+      "scope": "universal",
+      "mechanisms": [
+        "[data-state=\"error\"]"
+      ],
+      "aliases": [
+        "error",
+        "failed"
+      ],
+      "expressed_by": [
+        "data_state",
+        "content"
+      ],
+      "standard_key": "wcag-error-identification",
+      "description": "Something failed, and the unit says what (WCAG 3.3.1).",
+      "sort_order": 140
+    },
+    {
+      "key": "empty",
+      "label": "Empty",
+      "group_key": "data",
+      "kind": "unit",
+      "scope": "universal",
+      "mechanisms": [
+        "[data-empty]"
+      ],
+      "aliases": [
+        "empty"
+      ],
+      "expressed_by": [
+        "data_state",
+        "content"
+      ],
+      "standard_key": "wcag-status-messages",
+      "description": "Loaded with nothing to show, and says so with a status message.",
+      "sort_order": 150
+    },
+    {
+      "key": "partial",
+      "label": "Partial",
+      "group_key": "data",
+      "kind": "unit",
+      "scope": "universal",
+      "mechanisms": [
+        "[data-state=\"partial\"]"
+      ],
+      "aliases": [
+        "partial"
+      ],
+      "expressed_by": [
+        "data_state",
+        "content"
+      ],
+      "standard_key": "wcag-status-messages",
+      "description": "Some of the data arrived; the unit shows what it has and says what is missing.",
+      "sort_order": 155
+    },
+    {
+      "key": "success",
+      "label": "Success",
+      "group_key": "data",
+      "kind": "unit",
+      "scope": "universal",
+      "mechanisms": [
+        "[data-state=\"success\"]"
+      ],
+      "aliases": [
+        "success",
+        "saved"
+      ],
+      "expressed_by": [
+        "data_state",
+        "content"
+      ],
+      "standard_key": "wcag-status-messages",
+      "description": "An action finished; the unit confirms it (a status message).",
+      "sort_order": 156
+    },
+    {
+      "key": "no-permission",
+      "label": "No permission",
+      "group_key": "data",
+      "kind": "unit",
+      "scope": "universal",
+      "mechanisms": [
+        "[data-state=\"forbidden\"]"
+      ],
+      "aliases": [
+        "forbidden",
+        "denied"
+      ],
+      "expressed_by": [
+        "data_state",
+        "content"
+      ],
+      "standard_key": "wcag-error-identification",
+      "description": "The viewer may not see or change this; the unit says so instead of looking empty.",
+      "sort_order": 157
+    },
+    {
+      "key": "offline",
+      "label": "Offline",
+      "group_key": "data",
+      "kind": "unit",
+      "scope": "universal",
+      "mechanisms": [
+        "[data-state=\"offline\"]"
+      ],
+      "aliases": [
+        "offline"
+      ],
+      "expressed_by": [
+        "data_state",
+        "content"
+      ],
+      "standard_key": "wcag-status-messages",
+      "description": "The source cannot be reached; the unit shows the last data with that note.",
+      "sort_order": 158
+    },
+    {
+      "key": "stale",
+      "label": "Stale",
+      "group_key": "data",
+      "kind": "unit",
+      "scope": "universal",
+      "mechanisms": [
+        "[data-state=\"stale\"]"
+      ],
+      "aliases": [
+        "stale"
+      ],
+      "expressed_by": [
+        "data_state",
+        "content"
+      ],
+      "standard_key": "wcag-status-messages",
+      "description": "The data shown is out of date and a refresh is due or running.",
+      "sort_order": 159
+    },
+    {
+      "key": "invalid",
+      "label": "Invalid",
+      "group_key": "validation",
+      "kind": "unit",
+      "scope": "universal",
+      "mechanisms": [
+        ":user-invalid",
+        "[aria-invalid=\"true\"]"
+      ],
+      "aliases": [
+        "unmet"
+      ],
+      "expressed_by": [
+        "pseudo_class",
+        "aria"
+      ],
+      "standard_key": "wcag-error-identification",
+      "description": "A value fails validation (WAI-ARIA aria-invalid, :user-invalid).",
+      "sort_order": 160
+    },
+    {
+      "key": "valid",
+      "label": "Valid",
+      "group_key": "validation",
+      "kind": "unit",
+      "scope": "universal",
+      "mechanisms": [
+        "[data-state=\"met\"]"
+      ],
+      "aliases": [
+        "met"
+      ],
+      "expressed_by": [
+        "data_state"
+      ],
+      "standard_key": "wcag-error-identification",
+      "description": "A value or requirement is met.",
+      "sort_order": 170
+    },
+    {
+      "key": "pending",
+      "label": "Pending",
+      "group_key": "progress",
+      "kind": "item",
+      "scope": "universal",
+      "mechanisms": [
+        "[data-state=\"pending\"]"
+      ],
+      "aliases": [
+        "pending"
+      ],
+      "expressed_by": [
+        "data_state"
+      ],
+      "standard_key": "wai-aria-12",
+      "description": "An item not reached yet.",
+      "sort_order": 180
+    },
+    {
+      "key": "done",
+      "label": "Done",
+      "group_key": "progress",
+      "kind": "item",
+      "scope": "universal",
+      "mechanisms": [
+        "[data-state=\"done\"]"
+      ],
+      "aliases": [
+        "done"
+      ],
+      "expressed_by": [
+        "data_state"
+      ],
+      "standard_key": "wai-aria-12",
+      "description": "An item completed.",
+      "sort_order": 190
+    },
+    {
+      "key": "before-enter",
+      "label": "Before enter",
+      "group_key": "motion",
+      "kind": "unit",
+      "scope": "universal",
+      "mechanisms": [
+        "[data-state=\"before\"]"
+      ],
+      "aliases": [
+        "before"
+      ],
+      "expressed_by": [
+        "data_state"
+      ],
+      "standard_key": "wcag-technique-c39-reduced-motion",
+      "description": "The frame before an entrance transition runs.",
+      "sort_order": 200
+    },
+    {
+      "key": "live",
+      "label": "Live",
+      "group_key": "lifecycle",
+      "kind": "unit",
+      "scope": "local",
+      "mechanisms": [
+        "[data-state=\"live\"]"
+      ],
+      "aliases": [
+        "live"
+      ],
+      "expressed_by": [
+        "data_state"
+      ],
+      "standard_key": "wai-aria-12",
+      "description": "Record header: the record is published and live.",
+      "sort_order": 300
+    },
+    {
+      "key": "paused",
+      "label": "Paused",
+      "group_key": "lifecycle",
+      "kind": "unit",
+      "scope": "local",
+      "mechanisms": [
+        "[data-state=\"paused\"]"
+      ],
+      "aliases": [
+        "paused"
+      ],
+      "expressed_by": [
+        "data_state"
+      ],
+      "standard_key": "wai-aria-12",
+      "description": "Virtual card: the card is paused.",
+      "sort_order": 310
+    },
+    {
+      "key": "long-text",
+      "label": "Long text",
+      "group_key": "content",
+      "kind": "unit",
+      "scope": "universal",
+      "mechanisms": [],
+      "aliases": [],
+      "expressed_by": [
+        "content"
+      ],
+      "standard_key": "wcag-text-spacing",
+      "description": "Text far longer than the sample: it wraps or truncates without breaking the layout (WCAG 1.4.12).",
+      "sort_order": 400
+    },
+    {
+      "key": "overflow",
+      "label": "Overflow",
+      "group_key": "content",
+      "kind": "unit",
+      "scope": "universal",
+      "mechanisms": [],
+      "aliases": [],
+      "expressed_by": [
+        "content"
+      ],
+      "standard_key": "wcag-reflow",
+      "description": "More items or content than the space holds: it scrolls, wraps or folds without clipping (WCAG 1.4.10).",
+      "sort_order": 410
+    },
+    {
+      "key": "rtl",
+      "label": "Right to left",
+      "group_key": "content",
+      "kind": "unit",
+      "scope": "universal",
+      "mechanisms": [
+        "[dir=\"rtl\"]",
+        ":dir(rtl)"
+      ],
+      "aliases": [],
+      "expressed_by": [
+        "html",
+        "content"
+      ],
+      "standard_key": "html-living-standard",
+      "description": "Drawn in a right-to-left script: logical properties mirror the layout (HTML dir).",
+      "sort_order": 420
+    },
+    {
+      "key": "zero",
+      "label": "Zero",
+      "group_key": "content",
+      "kind": "unit",
+      "scope": "universal",
+      "mechanisms": [],
+      "aliases": [],
+      "expressed_by": [
+        "content"
+      ],
+      "standard_key": "wcag-info-relationships",
+      "description": "A count of none (0 items, 0 results) reads as a count, not as a blank.",
+      "sort_order": 430
+    },
+    {
+      "key": "one",
+      "label": "One",
+      "group_key": "content",
+      "kind": "unit",
+      "scope": "universal",
+      "mechanisms": [],
+      "aliases": [],
+      "expressed_by": [
+        "content"
+      ],
+      "standard_key": "wcag-info-relationships",
+      "description": "A single item: singular wording, and a layout that still holds with one.",
+      "sort_order": 440
+    },
+    {
+      "key": "many",
+      "label": "Many",
+      "group_key": "content",
+      "kind": "unit",
+      "scope": "universal",
+      "mechanisms": [],
+      "aliases": [],
+      "expressed_by": [
+        "content"
+      ],
+      "standard_key": "wcag-info-relationships",
+      "description": "A large count: numbers that grow (1,284) and lists that page or virtualise.",
+      "sort_order": 450
+    }
+  ],
+  "facet_states": [
+    {
+      "facet_key": "components.a11y.status",
+      "state_key": "loading",
+      "requirement": "required",
+      "citation_key": "wai-aria-12",
+      "sort_order": 10
+    },
+    {
+      "facet_key": "components.a11y.status",
+      "state_key": "error",
+      "requirement": "required",
+      "citation_key": "wcag-error-identification",
+      "sort_order": 20
+    },
+    {
+      "facet_key": "components.kind.async",
+      "state_key": "default",
+      "requirement": "required",
+      "citation_key": "wai-aria-12",
+      "sort_order": 10
+    },
+    {
+      "facet_key": "components.kind.async",
+      "state_key": "loading",
+      "requirement": "required",
+      "citation_key": "wai-aria-12",
+      "sort_order": 20
+    },
+    {
+      "facet_key": "components.kind.async",
+      "state_key": "empty",
+      "requirement": "required",
+      "citation_key": "wcag-status-messages",
+      "sort_order": 30
+    },
+    {
+      "facet_key": "components.kind.async",
+      "state_key": "error",
+      "requirement": "required",
+      "citation_key": "wcag-error-identification",
+      "sort_order": 40
+    },
+    {
+      "facet_key": "components.kind.async",
+      "state_key": "success",
+      "requirement": "optional",
+      "citation_key": "wcag-status-messages",
+      "sort_order": 50
+    },
+    {
+      "facet_key": "components.kind.async",
+      "state_key": "offline",
+      "requirement": "optional",
+      "citation_key": "wcag-status-messages",
+      "sort_order": 60
+    },
+    {
+      "facet_key": "components.kind.async",
+      "state_key": "stale",
+      "requirement": "optional",
+      "citation_key": "wcag-status-messages",
+      "sort_order": 70
+    },
+    {
+      "facet_key": "components.kind.async",
+      "state_key": "no-permission",
+      "requirement": "optional",
+      "citation_key": "wcag-error-identification",
+      "sort_order": 80
+    },
+    {
+      "facet_key": "components.kind.async",
+      "state_key": "partial",
+      "requirement": "optional",
+      "citation_key": "wcag-status-messages",
+      "sort_order": 90
+    },
+    {
+      "facet_key": "components.kind.data",
+      "state_key": "default",
+      "requirement": "required",
+      "citation_key": "wcag-info-relationships",
+      "sort_order": 10
+    },
+    {
+      "facet_key": "components.kind.data",
+      "state_key": "loading",
+      "requirement": "required",
+      "citation_key": "wai-aria-12",
+      "sort_order": 20
+    },
+    {
+      "facet_key": "components.kind.data",
+      "state_key": "empty",
+      "requirement": "required",
+      "citation_key": "wcag-status-messages",
+      "sort_order": 30
+    },
+    {
+      "facet_key": "components.kind.data",
+      "state_key": "error",
+      "requirement": "required",
+      "citation_key": "wcag-error-identification",
+      "sort_order": 40
+    },
+    {
+      "facet_key": "components.kind.data",
+      "state_key": "partial",
+      "requirement": "optional",
+      "citation_key": "wcag-status-messages",
+      "sort_order": 50
+    },
+    {
+      "facet_key": "components.kind.data",
+      "state_key": "stale",
+      "requirement": "optional",
+      "citation_key": "wcag-status-messages",
+      "sort_order": 60
+    },
+    {
+      "facet_key": "components.kind.feedback",
+      "state_key": "default",
+      "requirement": "required",
+      "citation_key": "html-living-standard",
+      "sort_order": 10
+    },
+    {
+      "facet_key": "components.kind.feedback",
+      "state_key": "loading",
+      "requirement": "optional",
+      "citation_key": "wai-aria-12",
+      "sort_order": 20
+    },
+    {
+      "facet_key": "components.kind.overlay",
+      "state_key": "expanded",
+      "requirement": "required",
+      "citation_key": "apg-disclosure",
+      "sort_order": 10
+    },
+    {
+      "facet_key": "components.kind.overlay",
+      "state_key": "closed",
+      "requirement": "required",
+      "citation_key": "apg-disclosure",
+      "sort_order": 20
+    },
+    {
+      "facet_key": "components.motion.enter",
+      "state_key": "before-enter",
+      "requirement": "required",
+      "citation_key": "wcag-technique-c39-reduced-motion",
+      "sort_order": 10
+    },
+    {
+      "facet_key": "components.motion.enter",
+      "state_key": "default",
+      "requirement": "required",
+      "citation_key": "html-living-standard",
+      "sort_order": 20
+    },
+    {
+      "facet_key": "components.value.long_form",
+      "state_key": "default",
+      "requirement": "required",
+      "citation_key": "wcag-info-relationships",
+      "sort_order": 10
+    },
+    {
+      "facet_key": "components.value.long_form",
+      "state_key": "long-text",
+      "requirement": "required",
+      "citation_key": "wcag-text-spacing",
+      "sort_order": 20
+    },
+    {
+      "facet_key": "components.value.long_form",
+      "state_key": "rtl",
+      "requirement": "required",
+      "citation_key": "html-living-standard",
+      "sort_order": 30
+    },
+    {
+      "facet_key": "components.value.short_text",
+      "state_key": "default",
+      "requirement": "required",
+      "citation_key": "wcag-info-relationships",
+      "sort_order": 10
+    },
+    {
+      "facet_key": "components.value.short_text",
+      "state_key": "long-text",
+      "requirement": "required",
+      "citation_key": "wcag-text-spacing",
+      "sort_order": 20
+    },
+    {
+      "facet_key": "components.value.short_text",
+      "state_key": "rtl",
+      "requirement": "required",
+      "citation_key": "html-living-standard",
+      "sort_order": 30
+    },
+    {
+      "facet_key": "components.value.short_text",
+      "state_key": "overflow",
+      "requirement": "optional",
+      "citation_key": "wcag-reflow",
+      "sort_order": 40
+    },
+    {
+      "facet_key": "composites.kind.collection",
+      "state_key": "default",
+      "requirement": "required",
+      "citation_key": "wcag-info-relationships",
+      "sort_order": 10
+    },
+    {
+      "facet_key": "composites.kind.collection",
+      "state_key": "empty",
+      "requirement": "required",
+      "citation_key": "wcag-status-messages",
+      "sort_order": 20
+    },
+    {
+      "facet_key": "composites.kind.collection",
+      "state_key": "loading",
+      "requirement": "required",
+      "citation_key": "wai-aria-12",
+      "sort_order": 30
+    },
+    {
+      "facet_key": "composites.kind.collection",
+      "state_key": "error",
+      "requirement": "required",
+      "citation_key": "wcag-error-identification",
+      "sort_order": 40
+    },
+    {
+      "facet_key": "composites.kind.collection",
+      "state_key": "selected",
+      "requirement": "optional",
+      "citation_key": "apg-listbox",
+      "sort_order": 50
+    },
+    {
+      "facet_key": "composites.kind.collection",
+      "state_key": "overflow",
+      "requirement": "optional",
+      "citation_key": "wcag-reflow",
+      "sort_order": 60
+    },
+    {
+      "facet_key": "composites.kind.collection",
+      "state_key": "zero",
+      "requirement": "optional",
+      "citation_key": "wcag-info-relationships",
+      "sort_order": 70
+    },
+    {
+      "facet_key": "composites.kind.collection",
+      "state_key": "one",
+      "requirement": "optional",
+      "citation_key": "wcag-info-relationships",
+      "sort_order": 80
+    },
+    {
+      "facet_key": "composites.kind.collection",
+      "state_key": "many",
+      "requirement": "optional",
+      "citation_key": "wcag-info-relationships",
+      "sort_order": 90
+    },
+    {
+      "facet_key": "composites.kind.form",
+      "state_key": "default",
+      "requirement": "required",
+      "citation_key": "html-living-standard",
+      "sort_order": 10
+    },
+    {
+      "facet_key": "composites.kind.form",
+      "state_key": "focus-visible",
+      "requirement": "required",
+      "citation_key": "wcag-focus-appearance",
+      "sort_order": 20
+    },
+    {
+      "facet_key": "composites.kind.form",
+      "state_key": "invalid",
+      "requirement": "required",
+      "citation_key": "wcag-error-identification",
+      "sort_order": 30
+    },
+    {
+      "facet_key": "composites.kind.form",
+      "state_key": "disabled",
+      "requirement": "required",
+      "citation_key": "html-living-standard",
+      "sort_order": 40
+    },
+    {
+      "facet_key": "composites.kind.form",
+      "state_key": "valid",
+      "requirement": "optional",
+      "citation_key": "wcag-error-identification",
+      "sort_order": 50
+    },
+    {
+      "facet_key": "segments.a11y.focus",
+      "state_key": "focus-visible",
+      "requirement": "required",
+      "citation_key": "wcag-focus-appearance",
+      "sort_order": 10
+    },
+    {
+      "facet_key": "segments.kind.control",
+      "state_key": "default",
+      "requirement": "required",
+      "citation_key": "wcag-name-role-value",
+      "sort_order": 10
+    },
+    {
+      "facet_key": "segments.kind.control",
+      "state_key": "hover",
+      "requirement": "required",
+      "citation_key": "wcag-22",
+      "sort_order": 20
+    },
+    {
+      "facet_key": "segments.kind.control",
+      "state_key": "focus-visible",
+      "requirement": "required",
+      "citation_key": "wcag-focus-appearance",
+      "sort_order": 30
+    },
+    {
+      "facet_key": "segments.kind.control",
+      "state_key": "pressed",
+      "requirement": "required",
+      "citation_key": "wai-aria-12",
+      "sort_order": 40
+    },
+    {
+      "facet_key": "segments.kind.control",
+      "state_key": "disabled",
+      "requirement": "required",
+      "citation_key": "wai-aria-12",
+      "sort_order": 50
+    },
+    {
+      "facet_key": "segments.kind.control",
+      "state_key": "loading",
+      "requirement": "optional",
+      "citation_key": "wai-aria-12",
+      "sort_order": 60
+    },
+    {
+      "facet_key": "segments.kind.layout",
+      "state_key": "default",
+      "requirement": "required",
+      "citation_key": "wcag-meaningful-sequence",
+      "sort_order": 10
+    },
+    {
+      "facet_key": "segments.kind.layout",
+      "state_key": "overflow",
+      "requirement": "optional",
+      "citation_key": "wcag-reflow",
+      "sort_order": 20
+    },
+    {
+      "facet_key": "segments.kind.layout",
+      "state_key": "rtl",
+      "requirement": "optional",
+      "citation_key": "html-living-standard",
+      "sort_order": 30
+    },
+    {
+      "facet_key": "segments.kind.presentational",
+      "state_key": "default",
+      "requirement": "required",
+      "citation_key": "wai-aria-12",
+      "sort_order": 10
+    },
+    {
+      "facet_key": "segments.pattern.disclosure",
+      "state_key": "default",
+      "requirement": "required",
+      "citation_key": "apg-disclosure",
+      "sort_order": 10
+    },
+    {
+      "facet_key": "segments.pattern.disclosure",
+      "state_key": "expanded",
+      "requirement": "required",
+      "citation_key": "apg-disclosure",
+      "sort_order": 20
+    },
+    {
+      "facet_key": "segments.pattern.disclosure",
+      "state_key": "closed",
+      "requirement": "optional",
+      "citation_key": "apg-disclosure",
+      "sort_order": 30
+    },
+    {
+      "facet_key": "segments.pattern.disclosure",
+      "state_key": "focus-visible",
+      "requirement": "required",
+      "citation_key": "wcag-focus-appearance",
+      "sort_order": 40
+    },
+    {
+      "facet_key": "segments.pattern.icon_only",
+      "state_key": "focus-visible",
+      "requirement": "required",
+      "citation_key": "wcag-focus-appearance",
+      "sort_order": 10
+    },
+    {
+      "facet_key": "segments.pattern.selectable",
+      "state_key": "default",
+      "requirement": "required",
+      "citation_key": "apg-listbox",
+      "sort_order": 10
+    },
+    {
+      "facet_key": "segments.pattern.selectable",
+      "state_key": "selected",
+      "requirement": "required",
+      "citation_key": "apg-listbox",
+      "sort_order": 20
+    },
+    {
+      "facet_key": "segments.pattern.selectable",
+      "state_key": "focus-visible",
+      "requirement": "required",
+      "citation_key": "wcag-focus-appearance",
+      "sort_order": 30
+    },
+    {
+      "facet_key": "segments.pattern.toggle",
+      "state_key": "default",
+      "requirement": "required",
+      "citation_key": "apg-button",
+      "sort_order": 10
+    },
+    {
+      "facet_key": "segments.pattern.toggle",
+      "state_key": "pressed",
+      "requirement": "required",
+      "citation_key": "apg-button",
+      "sort_order": 20
+    },
+    {
+      "facet_key": "segments.pattern.toggle",
+      "state_key": "focus-visible",
+      "requirement": "required",
+      "citation_key": "wcag-focus-appearance",
+      "sort_order": 30
+    },
+    {
+      "facet_key": "segments.surface.interactive",
+      "state_key": "default",
+      "requirement": "required",
+      "citation_key": "wcag-name-role-value",
+      "sort_order": 10
+    },
+    {
+      "facet_key": "segments.surface.interactive",
+      "state_key": "hover",
+      "requirement": "required",
+      "citation_key": "wcag-22",
+      "sort_order": 20
+    },
+    {
+      "facet_key": "segments.surface.interactive",
+      "state_key": "focus-visible",
+      "requirement": "required",
+      "citation_key": "wcag-focus-appearance",
+      "sort_order": 30
+    },
+    {
+      "facet_key": "segments.surface.interactive",
+      "state_key": "pressed",
+      "requirement": "required",
+      "citation_key": "wai-aria-12",
+      "sort_order": 40
+    },
+    {
+      "facet_key": "segments.surface.interactive",
+      "state_key": "disabled",
+      "requirement": "required",
+      "citation_key": "wai-aria-12",
+      "sort_order": 50
+    },
+    {
+      "facet_key": "segments.value.input",
+      "state_key": "default",
+      "requirement": "required",
+      "citation_key": "wcag-labels-instructions",
+      "sort_order": 10
+    },
+    {
+      "facet_key": "segments.value.input",
+      "state_key": "focus-visible",
+      "requirement": "required",
+      "citation_key": "wcag-focus-appearance",
+      "sort_order": 20
+    },
+    {
+      "facet_key": "segments.value.input",
+      "state_key": "disabled",
+      "requirement": "required",
+      "citation_key": "html-living-standard",
+      "sort_order": 30
+    },
+    {
+      "facet_key": "segments.value.input",
+      "state_key": "invalid",
+      "requirement": "required",
+      "citation_key": "wcag-error-identification",
+      "sort_order": 40
+    },
+    {
+      "facet_key": "segments.value.input",
+      "state_key": "hover",
+      "requirement": "optional",
+      "citation_key": "wcag-22",
+      "sort_order": 50
+    },
+    {
+      "facet_key": "segments.value.input",
+      "state_key": "long-text",
+      "requirement": "optional",
+      "citation_key": "wcag-text-spacing",
+      "sort_order": 60
+    },
+    {
+      "facet_key": "structures.kind.nav",
+      "state_key": "default",
+      "requirement": "required",
+      "citation_key": "html-living-standard",
+      "sort_order": 10
+    },
+    {
+      "facet_key": "structures.kind.nav",
+      "state_key": "current",
+      "requirement": "required",
+      "citation_key": "wai-aria-12",
+      "sort_order": 20
+    },
+    {
+      "facet_key": "structures.kind.nav",
+      "state_key": "expanded",
+      "requirement": "optional",
+      "citation_key": "apg-disclosure",
+      "sort_order": 30
+    },
+    {
+      "facet_key": "structures.kind.nav",
+      "state_key": "closed",
+      "requirement": "optional",
+      "citation_key": "apg-disclosure",
+      "sort_order": 40
+    }
+  ],
+  "facet_state_aria": [
+    {
+      "facet_key": "components.kind.async",
+      "state_key": "empty",
+      "attribute": "role",
+      "value": "status",
+      "part": "message",
+      "linked_part": null,
+      "linked_attribute": null,
+      "announced": true,
+      "citation_key": "wcag-status-messages",
+      "note": null
+    },
+    {
+      "facet_key": "components.kind.async",
+      "state_key": "error",
+      "attribute": "role",
+      "value": "alert",
+      "part": "message",
+      "linked_part": null,
+      "linked_attribute": null,
+      "announced": true,
+      "citation_key": "wcag-status-messages",
+      "note": null
+    },
+    {
+      "facet_key": "components.kind.async",
+      "state_key": "loading",
+      "attribute": "aria-busy",
+      "value": "true",
+      "part": "region",
+      "linked_part": null,
+      "linked_attribute": null,
+      "announced": false,
+      "citation_key": "wai-aria-12",
+      "note": null
+    },
+    {
+      "facet_key": "components.kind.data",
+      "state_key": "empty",
+      "attribute": "role",
+      "value": "status",
+      "part": "message",
+      "linked_part": null,
+      "linked_attribute": null,
+      "announced": true,
+      "citation_key": "wcag-status-messages",
+      "note": null
+    },
+    {
+      "facet_key": "components.kind.data",
+      "state_key": "error",
+      "attribute": "role",
+      "value": "alert",
+      "part": "message",
+      "linked_part": null,
+      "linked_attribute": null,
+      "announced": true,
+      "citation_key": "wcag-status-messages",
+      "note": null
+    },
+    {
+      "facet_key": "components.kind.data",
+      "state_key": "loading",
+      "attribute": "aria-busy",
+      "value": "true",
+      "part": "region",
+      "linked_part": null,
+      "linked_attribute": null,
+      "announced": false,
+      "citation_key": "wai-aria-12",
+      "note": null
+    },
+    {
+      "facet_key": "components.value.long_form",
+      "state_key": "rtl",
+      "attribute": "dir",
+      "value": "rtl",
+      "part": "root",
+      "linked_part": null,
+      "linked_attribute": null,
+      "announced": false,
+      "citation_key": "html-living-standard",
+      "note": "Or dir=\"auto\" for user text."
+    },
+    {
+      "facet_key": "components.value.short_text",
+      "state_key": "rtl",
+      "attribute": "dir",
+      "value": "rtl",
+      "part": "root",
+      "linked_part": null,
+      "linked_attribute": null,
+      "announced": false,
+      "citation_key": "html-living-standard",
+      "note": "Or dir=\"auto\" for user text."
+    },
+    {
+      "facet_key": "composites.kind.collection",
+      "state_key": "empty",
+      "attribute": "role",
+      "value": "status",
+      "part": "message",
+      "linked_part": null,
+      "linked_attribute": null,
+      "announced": true,
+      "citation_key": "wcag-status-messages",
+      "note": null
+    },
+    {
+      "facet_key": "composites.kind.collection",
+      "state_key": "error",
+      "attribute": "role",
+      "value": "alert",
+      "part": "message",
+      "linked_part": null,
+      "linked_attribute": null,
+      "announced": true,
+      "citation_key": "wcag-status-messages",
+      "note": null
+    },
+    {
+      "facet_key": "composites.kind.collection",
+      "state_key": "loading",
+      "attribute": "aria-busy",
+      "value": "true",
+      "part": "region",
+      "linked_part": null,
+      "linked_attribute": null,
+      "announced": false,
+      "citation_key": "wai-aria-12",
+      "note": null
+    },
+    {
+      "facet_key": "composites.kind.form",
+      "state_key": "invalid",
+      "attribute": "aria-invalid",
+      "value": "true",
+      "part": "input",
+      "linked_part": "message",
+      "linked_attribute": "aria-errormessage",
+      "announced": true,
+      "citation_key": "wcag-error-identification",
+      "note": null
+    },
+    {
+      "facet_key": "segments.kind.control",
+      "state_key": "disabled",
+      "attribute": "aria-disabled",
+      "value": "true",
+      "part": "control",
+      "linked_part": null,
+      "linked_attribute": null,
+      "announced": false,
+      "citation_key": "wai-aria-12",
+      "note": "Or the native disabled attribute on a button, input or select."
+    },
+    {
+      "facet_key": "segments.kind.presentational",
+      "state_key": "default",
+      "attribute": "aria-hidden",
+      "value": "true",
+      "part": "root",
+      "linked_part": null,
+      "linked_attribute": null,
+      "announced": false,
+      "citation_key": "wai-aria-12",
+      "note": "Or role=\"presentation\" on an element with no content to hide."
+    },
+    {
+      "facet_key": "segments.pattern.disclosure",
+      "state_key": "closed",
+      "attribute": "aria-expanded",
+      "value": "false",
+      "part": "trigger",
+      "linked_part": "panel",
+      "linked_attribute": "aria-controls",
+      "announced": false,
+      "citation_key": "apg-disclosure",
+      "note": null
+    },
+    {
+      "facet_key": "segments.pattern.disclosure",
+      "state_key": "default",
+      "attribute": "aria-expanded",
+      "value": "false",
+      "part": "trigger",
+      "linked_part": "panel",
+      "linked_attribute": "aria-controls",
+      "announced": false,
+      "citation_key": "apg-disclosure",
+      "note": null
+    },
+    {
+      "facet_key": "segments.pattern.disclosure",
+      "state_key": "expanded",
+      "attribute": "aria-expanded",
+      "value": "true",
+      "part": "trigger",
+      "linked_part": "panel",
+      "linked_attribute": "aria-controls",
+      "announced": false,
+      "citation_key": "apg-disclosure",
+      "note": "details and summary carry it natively with the open attribute."
+    },
+    {
+      "facet_key": "segments.pattern.selectable",
+      "state_key": "default",
+      "attribute": "aria-selected",
+      "value": "false",
+      "part": "item",
+      "linked_part": null,
+      "linked_attribute": null,
+      "announced": false,
+      "citation_key": "apg-listbox",
+      "note": null
+    },
+    {
+      "facet_key": "segments.pattern.selectable",
+      "state_key": "selected",
+      "attribute": "aria-selected",
+      "value": "true",
+      "part": "item",
+      "linked_part": null,
+      "linked_attribute": null,
+      "announced": false,
+      "citation_key": "apg-listbox",
+      "note": "Tabs and grid cells too; a radio uses aria-checked, a nav link aria-current."
+    },
+    {
+      "facet_key": "segments.pattern.toggle",
+      "state_key": "default",
+      "attribute": "aria-pressed",
+      "value": "false",
+      "part": "control",
+      "linked_part": null,
+      "linked_attribute": null,
+      "announced": false,
+      "citation_key": "apg-button",
+      "note": null
+    },
+    {
+      "facet_key": "segments.pattern.toggle",
+      "state_key": "pressed",
+      "attribute": "aria-pressed",
+      "value": "true",
+      "part": "control",
+      "linked_part": null,
+      "linked_attribute": null,
+      "announced": false,
+      "citation_key": "apg-button",
+      "note": "The name stays the same; the attribute is the state."
+    },
+    {
+      "facet_key": "segments.surface.interactive",
+      "state_key": "disabled",
+      "attribute": "aria-disabled",
+      "value": "true",
+      "part": "control",
+      "linked_part": null,
+      "linked_attribute": null,
+      "announced": false,
+      "citation_key": "wai-aria-12",
+      "note": "Or the native disabled attribute on a button, input or select."
+    },
+    {
+      "facet_key": "segments.value.input",
+      "state_key": "default",
+      "attribute": "aria-describedby",
+      "value": null,
+      "part": "input",
+      "linked_part": "help",
+      "linked_attribute": "aria-describedby",
+      "announced": false,
+      "citation_key": "wcag-info-relationships",
+      "note": "Only when the field has help text."
+    },
+    {
+      "facet_key": "segments.value.input",
+      "state_key": "disabled",
+      "attribute": "disabled",
+      "value": null,
+      "part": "input",
+      "linked_part": null,
+      "linked_attribute": null,
+      "announced": false,
+      "citation_key": "html-living-standard",
+      "note": null
+    },
+    {
+      "facet_key": "segments.value.input",
+      "state_key": "invalid",
+      "attribute": "aria-invalid",
+      "value": "true",
+      "part": "input",
+      "linked_part": "message",
+      "linked_attribute": "aria-errormessage",
+      "announced": true,
+      "citation_key": "wcag-error-identification",
+      "note": "The message is visible and linked; aria-describedby is accepted."
+    },
+    {
+      "facet_key": "structures.kind.nav",
+      "state_key": "current",
+      "attribute": "aria-current",
+      "value": "page",
+      "part": "item",
+      "linked_part": null,
+      "linked_attribute": null,
+      "announced": false,
+      "citation_key": "wai-aria-12",
+      "note": "step, location or true outside a page list."
+    }
+  ]
 }

@@ -23,7 +23,10 @@ const SQL = `select json_build_object(
   'rule_facets', (select coalesce(json_agg(json_build_object('rule_key',rule_key,'facet_key',facet_key,'requirement',requirement,'sort_order',sort_order) order by rule_key, sort_order, facet_key),'[]') from firehorse.rig_rule_facets),
   'layer_default_facets', (select coalesce(json_agg(json_build_object('level_key',level_key,'key',facet_key) order by level_key, sort_order),'[]') from firehorse.rig_layer_default_facets),
   'layer_default_rules', (select coalesce(json_agg(json_build_object('level_key',level_key,'key',rule_key) order by level_key, sort_order),'[]') from firehorse.rig_layer_default_rules),
-  'semantic_type_facets', (select coalesce(json_agg(json_build_object('semantic_type_key',unit_id,'key',facet_key,'source',source) order by unit_id, facet_key),'[]') from firehorse.rig_unit_facets where unit_level_key = 'semantic_types')
+  'semantic_type_facets', (select coalesce(json_agg(json_build_object('semantic_type_key',unit_id,'key',facet_key,'source',source) order by unit_id, facet_key),'[]') from firehorse.rig_unit_facets where unit_level_key = 'semantic_types'),
+  'states', (select coalesce(json_agg(json_build_object('key',key,'label',label,'group_key',group_key,'kind',kind,'scope',scope,'mechanisms',mechanisms,'aliases',aliases,'expressed_by',expressed_by,'standard_key',standard_key,'description',description,'sort_order',sort_order) order by sort_order, key),'[]') from firehorse.states),
+  'facet_states', (select coalesce(json_agg(json_build_object('facet_key',facet_key,'state_key',state_key,'requirement',requirement,'citation_key',citation_key,'sort_order',sort_order) order by facet_key, sort_order, state_key),'[]') from firehorse.state_facet_requirements),
+  'facet_state_aria', (select coalesce(json_agg(json_build_object('facet_key',facet_key,'state_key',state_key,'attribute',attribute,'value',value,'part',part,'linked_part',linked_part,'linked_attribute',linked_attribute,'announced',announced,'citation_key',citation_key,'note',note) order by facet_key, state_key, sort_order, attribute),'[]') from firehorse.facet_state_aria)
 )`;
 
 function group(rows) {
@@ -64,6 +67,10 @@ if (helm.data) {
       (m[semantic_type_key] ??= []).push({ key, source });
       return m;
     }, {}),
+    // Component states (ST1, migration 536): the catalog, the states each facet requires, and the ARIA contract.
+    states: d.states,
+    facet_states: d.facet_states,
+    facet_state_aria: d.facet_state_aria,
   };
 } else if (helm.error !== "--seed" && existsSync(out)) {
   // No Helm here (CI, offline): keep the committed export rather than overwrite Helm's rules with the seed.

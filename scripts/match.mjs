@@ -162,6 +162,8 @@ export function matchComponents(data, { semanticType, context = {}, many = false
       match: type === 1 ? "type" : "value",
       confidence,
       band: bandOf(confidence),
+      // ST1: the unit's states (key, requirement, coverage, markup), so asking for a table brings its empty, loading and error.
+      states: c.states ?? [],
       explain: {
         type: type === 1 ? `semantic type is ${semanticType}` : `shares ${shared.join(", ")} with ${semanticType} (jaccard ${round(jaccard)})`,
         type_score: round(type),

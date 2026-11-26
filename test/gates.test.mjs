@@ -19,9 +19,11 @@ const allFail = (data) => ({ ...data, gates: data.gates.map((g) => ({ ...g, fail
 let n = 0;
 const t = (name, fn) => { fn(); n++; };
 
-t("today's export has the four gates, a template per depth and per page type, and the rules", () => {
-  assert.deepEqual(today.gates.map((g) => g.key), ["page-template", "page-listed", "component-semantic-type", "class-conformance"]);
+t("today's export has the six gates, a template per depth and per page type, and the rules", () => {
+  assert.deepEqual(today.gates.map((g) => g.key), ["page-template", "page-listed", "component-semantic-type", "class-conformance", "state-coverage", "facet-coverage"]);
   assert.equal(today.gates.find((g) => g.key === "class-conformance").fails_build, false, "class-conformance reports first (migration 525)");
+  for (const key of ["state-coverage", "facet-coverage"]) assert.equal(today.gates.find((g) => g.key === key).fails_build, false, `${key} warns first (migration 536)`);
+  assert.ok(Array.isArray(today.state_gaps) && Array.isArray(today.facet_gaps) && Array.isArray(today.facet_orphans), "ST1 exports the gaps");
   assert.deepEqual(today.templates.filter((x) => x.kind === "depth").map((x) => x.depth), [1, 2, 3, 4, 5, 6, 7]);
   for (const key of ["landing", "article", "legal", "form", "index", "system", "demo"]) {
     assert.ok(today.templates.some((x) => x.key === key && x.kind === "page_type"), `page type ${key} is seeded`);
@@ -99,6 +101,27 @@ t("component-semantic-type: passes on today's data; fails on a live family with 
   const off = { ...fixture, gates: fixture.gates.map((g) => (g.key === "component-semantic-type" ? { ...g, fails_build: false } : g)) };
   assert.deepEqual(failing("component-semantic-type", off), []);
   assert.ok(checkGates(off, onDisk).reports.get("component-semantic-type").some((l) => l.startsWith("ZZZ ") && l.endsWith("[live]")));
+});
+
+t("state-coverage and facet-coverage warn now: every gap is reported, none fails the build until Helm sets the gate to fail", () => {
+  const gaps = {
+    ...today,
+    state_gaps: [{ id: "TBL-1", status: "live", states: ["empty", "error", "loading"] }, { id: "TBL-2", status: null, states: ["empty"] }],
+    facet_gaps: [{ id: "DIV-1", kind: "family", status: "live", pending: 2 }],
+    facet_orphans: [{ unit_level_key: "components", unit_id: "GONE", facet_key: "segments.kind.control" }],
+  };
+  assert.deepEqual(failing("state-coverage", gaps), []);
+  assert.deepEqual(failing("facet-coverage", gaps), []);
+  const r = checkGates(gaps, onDisk).reports;
+  assert.deepEqual(r.get("state-coverage").map((l) => l.split(" ")[0]), ["TBL-1", "TBL-2"]);
+  assert.ok(r.get("state-coverage")[0].includes("missing required states empty, error, loading") && r.get("state-coverage")[0].endsWith("[live]"));
+  assert.ok(r.get("facet-coverage").some((l) => l.startsWith("DIV-1 ") && l.includes("2 proposals waiting for review")));
+  assert.ok(r.get("facet-coverage").some((l) => l.startsWith("GONE ") && l.includes("names no unit")));
+  const on = { ...gaps, gates: gaps.gates.map((g) => (["state-coverage", "facet-coverage"].includes(g.key) ? { ...g, fails_build: true } : g)) };
+  assert.deepEqual(failing("state-coverage", on), [
+    "state-coverage: TBL-1 (live) is missing required states empty, error, loading; draw them or mark them not applicable in Helm › Firehorse › Components › TBL-1 › States",
+  ], "set to fail, a live unit's gap fails and a unit that follows its family is reported");
+  assert.equal(failing("facet-coverage", on).length, 2, "a live unit with no facet and an orphan row fail once the gate fails");
 });
 
 t("the script exits 1 with one line per problem on the fixture, 0 on today's export", () => {

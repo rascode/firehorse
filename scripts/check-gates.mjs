@@ -2,7 +2,8 @@
 /**
  * Build gates (migrations 515, 516; Helm › Firehorse holds them, site/gates.json is the export). Fails (exit 1,
  * one line per problem) when a live page resolves to no template, a page on disk is missing from firehorse.pages,
- * or a live family has no semantic type. Held pages and held families are reported, not failed; a gate Helm has
+ * or a live family has no semantic type; it reports (ST1) a unit missing a required state (state-coverage) and a unit
+ * with no effective facet or a facet row naming no unit (facet-coverage) until Helm sets those to fail. Held pages and held families are reported, not failed; a gate Helm has
  * set not to fail the build (firehorse.build_gates.fails_build) is reported too. Run by the build after the
  * Index is written (the family pages come from it), and as `pnpm check:gates`. `--gates <file>` reads another
  * export (the tests).
@@ -138,6 +139,17 @@ export function checkGates(gates, onDisk, census = []) {
     if ((c.facets ?? []).some((f) => exempt.has(f))) continue;
     if (!c.semantic_type_key) add("component-semantic-type", c.status === "live", `${c.id} ${c.name} (${c.status}) has no semantic type; set it, or the segments.kind.layout facet, in Helm › Firehorse › Components`);
   }
+  // ST1 (migration 536): every required state drawn (rig.interaction.required_states), every unit faceted
+  // (rig.stewardship.facet_coverage), no facet row naming an unknown unit. Both report until Helm sets them to fail.
+  for (const g of gates.state_gaps ?? []) {
+    add("state-coverage", g.status === "live", `${g.id} (${g.status ?? "follows family"}) is missing required states ${g.states.join(", ")}; draw them or mark them not applicable in Helm › Firehorse › Components › ${g.id} › States`);
+  }
+  for (const g of gates.facet_gaps ?? []) {
+    add("facet-coverage", g.status === "live", `${g.id} (${g.kind}, ${g.status ?? "follows family"}) has no effective facet${g.pending ? ` (${g.pending} proposals waiting for review)` : ""}; assign one in Helm › Firehorse › Components › ${g.id}`);
+  }
+  for (const o of gates.facet_orphans ?? []) {
+    add("facet-coverage", true, `${o.unit_id} (${o.unit_level_key}) carries ${o.facet_key} but names no unit; remove the row in Helm › Firehorse › RIG`);
+  }
   return { failures, reports, resolved };
 }
 
@@ -203,7 +215,8 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
   for (const [gate, lines] of reports) {
     const live = lines.filter((l) => l.endsWith(" [live]")).length;
     const note = live ? `, ${live} live (Helm has this gate report, not fail)` : "";
-    console.warn(`check-gates: report ${gate}, ${lines.length}${note}: ${lines.map((l) => l.split(" ")[0]).join(", ")}`);
+    const ids = lines.map((l) => l.split(" ")[0]);
+    console.warn(`check-gates: report ${gate}, ${lines.length}${note}: ${ids.slice(0, 40).join(", ")}${ids.length > 40 ? `, and ${ids.length - 40} more` : ""}`);
   }
   if (failures.length) {
     console.error(`check-gates: ${failures.length} problem(s)\n  ${failures.join("\n  ")}`);
