@@ -1,6 +1,6 @@
 # Firehorse — component markup
 
-> Canonical markup for every Firehorse component, v1.1.3. Generated from the
+> Canonical markup for every Firehorse component, v1.0.0-beta.1. Generated from the
 > live demos on https://firehorse.design — copy these exactly, then change
 > the copy. Rules live in [system.md](system.md).
 
@@ -301,6 +301,8 @@ Five tiers, measured on containers, never the screen. A container query may only
 
 The smallest hit area on a fine pointer is --fh-target-floor (1rem), in both directions. A control drawn smaller keeps its size and grows the hit area around it. Coarse pointers keep --fh-tap-target. Each family is at its smallest size.
 
+States, on its page at `#state-<key>` with sub-ID `TGT.<key>`: `default`, `hover` (`:hover`), `checked` (`:checked` or `[aria-checked="true"]` or `[data-state="checked"]`), `long-text`. Missing (no CSS yet): `focus-visible`, `disabled`, `selected`, `invalid`.
+
 ```html
 <div class="fh-target-floor" data-fh="TGT">
   
@@ -545,6 +547,8 @@ The rolling word, without the usual wiring: no library, no word array in a scrip
 
 `.fh-vcluster · --2xs … --2xl`
 
+States, on its page at `#state-<key>` with sub-ID `STK.<key>`: `default`, `overflow`, `rtl` (`[dir="rtl"]` or `:dir(rtl)`).
+
 ```html
 <!-- STK-1.1 · Vcluster › 2xs -->
 <div class="fh-vcluster fh-vcluster--2xs">
@@ -569,6 +573,8 @@ The rolling word, without the usual wiring: no library, no word array in a scrip
 ### CLS · Hcluster
 
 `.fh-hcluster · --between · --end`
+
+States, on its page at `#state-<key>` with sub-ID `CLS.<key>`: `default`, `overflow`, `rtl` (`[dir="rtl"]` or `:dir(rtl)`).
 
 ```html
 <!-- CLS-1.1 · Hcluster › Default -->
@@ -596,6 +602,8 @@ The rolling word, without the usual wiring: no library, no word array in a scrip
 
 `.fh-grid[data-cols]`
 
+States, on its page at `#state-<key>` with sub-ID `GRD.<key>`: `default`, `overflow`, `rtl` (`[dir="rtl"]` or `:dir(rtl)`).
+
 ```html
 <div class="fh-grid" data-cols="3" style="--fh-grid-min: 4rem; --fh-gap: 8px">
   <div class="fh-card fh-card--solid" data-fh="CRD">1</div>
@@ -622,6 +630,8 @@ The rolling word, without the usual wiring: no library, no word array in a scrip
 ### COL · Columns
 
 The grid itself. `data-cols="16"` for the finer one; a child `.fh-cols[data-subgrid]` keeps nested content on the parent's lines.
+
+States, on its page at `#state-<key>` with sub-ID `COL.<key>`: `default`, `overflow`, `rtl` (`[dir="rtl"]` or `:dir(rtl)`).
 
 ```html
 <!-- COL-1.1 · Columns › 12 columns -->
@@ -676,6 +686,8 @@ The grid itself. `data-cols="16"` for the finer one; a child `.fh-cols[data-subg
 ### MST · Masthead
 
 The head of a page or app. The header is a glass panel with a large caption: number left in the tone, title right, an etched rule under both. --bar is the one-line top bar, the client's round logo first (__mark); --split puts the caption and the tools in two pills with the page between them. The lockup is a hero's sign-off: the wordmark, an etched line from it to the edge, and the headline split by the line, its rolling word in the root colour's family. --app is the app bar on the sidebar's frost panel: a lead with the sidebar cube, summary chips with cards, and tools. Three layouts of it share that panel and content: centred (as is), --app-inline (a one-line readout after the lead, etched rules between items) and --app-tiles (each item a sidebar row tile with its cube, the tools past an etched rule). --app-crumbs puts a crumb trail where the lead was, with no summary: an area crumb that opens the areas and one record crumb (its cube and name) that opens a switcher; two levels at most, a soft progress arrow between them, the drop-down chevron on hover only. Shown over a picture so the frost reads.
+
+States, on its page at `#state-<key>` with sub-ID `MST.<key>`: `default`, `hover` (`:hover`), `focus-visible` (`:focus-visible` or `:focus-within`), `checked` (`:checked` or `[aria-checked="true"]` or `[data-state="checked"]`), `loading` (`[aria-busy="true"]` or `[data-state="loading"]`), `long-text`. Missing (no CSS yet): `disabled`, `invalid`.
 
 ```html
 <!-- MST-1.1 · Header › Bar -->
@@ -1003,6 +1015,8 @@ A quiet abstract picture behind a whole page or app: soft tone fields under the 
 
 Four layouts, all container-sized. Split puts the art beside the form and moves it on top in narrow slots; Card floats the form over full-bleed art; Glass frosts the form over the art; Plain is the form alone.
 
+States, on its page at `#state-<key>` with sub-ID `AUT.<key>`: `default`, `hover` (`:hover`), `checked` (`:checked` or `[aria-checked="true"]` or `[data-state="checked"]`), `loading` (`[aria-busy="true"]` or `[data-state="loading"]`), `invalid` (`:user-invalid` or `[aria-invalid="true"]`), `valid` (`[data-state="met"]`), `long-text`. Missing (no CSS yet): `focus-visible`, `pressed`, `disabled`.
+
 ```html
 <!-- AUT-1.1 · Layouts › Split · etched art -->
 <section class="fh-auth" data-tone="teal" aria-label="Sign in or create an account" data-fh="AUT-1.1">
@@ -1034,7 +1048,7 @@ Four layouts, all container-sized. Split puts the art beside the form and moves 
     <form class="fh-auth__form" data-fh-auth="up" method="post" action="/auth/sign-up">
       <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="fields"><label for="auth-split-name">Name</label><input data-fh-slot="input" class="fh-input" id="auth-split-name" name="name" autocomplete="name" required placeholder="Ada Lovelace" data-fh="FLD"></div>
       <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="fields"><label for="auth-split-new-email">Email</label><input data-fh-slot="input" class="fh-input" id="auth-split-new-email" name="email" type="email" autocomplete="email" required placeholder="you@company.com" data-fh="FLD"></div>
-      <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="fields"><label for="auth-split-new-pass">Password</label><div data-fh-slot="input" class="fh-input-group" data-fh="FLD"><input class="fh-input" id="auth-split-new-pass" name="password" type="password" autocomplete="new-password" required minlength="8" data-fh="FLD"><button class="fh-input-reveal" type="button" aria-label="Show password" aria-pressed="false"></button></div><p class="fh-field__hint">8 characters or more.</p></div>
+      <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="fields"><label for="auth-split-new-pass">Password</label><div data-fh-slot="input" class="fh-input-group" data-fh="FLD"><input class="fh-input" id="auth-split-new-pass" name="password" type="password" autocomplete="new-password" required minlength="8" data-fh="FLD" aria-describedby="auth-split-new-pass-hint"><button class="fh-input-reveal" type="button" aria-label="Show password" aria-pressed="false"></button></div><p class="fh-field__hint" id="auth-split-new-pass-hint">8 characters or more.</p></div>
       <label class="fh-check" data-fh="CHO" data-fh-slot="fields"><input type="checkbox" name="terms" required> I agree to the terms and privacy policy</label>
       <button class="fh-button" type="submit" data-fh="BTN" data-fh-slot="actions">Create account</button>
       <p class="fh-divider" data-fh="DET" data-fh-slot="body">or</p>
@@ -1078,7 +1092,7 @@ Four layouts, all container-sized. Split puts the art beside the form and moves 
     <form class="fh-auth__form" data-fh-auth="up" method="post" action="/auth/sign-up">
       <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="fields"><label for="auth-card-name">Name</label><input data-fh-slot="input" class="fh-input" id="auth-card-name" name="name" autocomplete="name" required placeholder="Ada Lovelace" data-fh="FLD"></div>
       <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="fields"><label for="auth-card-new-email">Email</label><input data-fh-slot="input" class="fh-input" id="auth-card-new-email" name="email" type="email" autocomplete="email" required placeholder="you@company.com" data-fh="FLD"></div>
-      <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="fields"><label for="auth-card-new-pass">Password</label><div data-fh-slot="input" class="fh-input-group" data-fh="FLD"><input class="fh-input" id="auth-card-new-pass" name="password" type="password" autocomplete="new-password" required minlength="8" data-fh="FLD"><button class="fh-input-reveal" type="button" aria-label="Show password" aria-pressed="false"></button></div><p class="fh-field__hint">8 characters or more.</p></div>
+      <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="fields"><label for="auth-card-new-pass">Password</label><div data-fh-slot="input" class="fh-input-group" data-fh="FLD"><input class="fh-input" id="auth-card-new-pass" name="password" type="password" autocomplete="new-password" required minlength="8" data-fh="FLD" aria-describedby="auth-card-new-pass-hint"><button class="fh-input-reveal" type="button" aria-label="Show password" aria-pressed="false"></button></div><p class="fh-field__hint" id="auth-card-new-pass-hint">8 characters or more.</p></div>
       <label class="fh-check" data-fh="CHO" data-fh-slot="fields"><input type="checkbox" name="terms" required> I agree to the terms and privacy policy</label>
       <button class="fh-button" type="submit" data-fh="BTN" data-fh-slot="actions">Create account</button>
       <p class="fh-divider" data-fh="DET" data-fh-slot="body">or</p>
@@ -1121,7 +1135,7 @@ Four layouts, all container-sized. Split puts the art beside the form and moves 
     <form class="fh-auth__form" data-fh-auth="up" method="post" action="/auth/sign-up">
       <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="fields"><label for="auth-plain-name">Name</label><input data-fh-slot="input" class="fh-input" id="auth-plain-name" name="name" autocomplete="name" required placeholder="Ada Lovelace" data-fh="FLD"></div>
       <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="fields"><label for="auth-plain-new-email">Email</label><input data-fh-slot="input" class="fh-input" id="auth-plain-new-email" name="email" type="email" autocomplete="email" required placeholder="you@company.com" data-fh="FLD"></div>
-      <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="fields"><label for="auth-plain-new-pass">Password</label><div data-fh-slot="input" class="fh-input-group" data-fh="FLD"><input class="fh-input" id="auth-plain-new-pass" name="password" type="password" autocomplete="new-password" required minlength="8" data-fh="FLD"><button class="fh-input-reveal" type="button" aria-label="Show password" aria-pressed="false"></button></div><p class="fh-field__hint">8 characters or more.</p></div>
+      <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="fields"><label for="auth-plain-new-pass">Password</label><div data-fh-slot="input" class="fh-input-group" data-fh="FLD"><input class="fh-input" id="auth-plain-new-pass" name="password" type="password" autocomplete="new-password" required minlength="8" data-fh="FLD" aria-describedby="auth-plain-new-pass-hint"><button class="fh-input-reveal" type="button" aria-label="Show password" aria-pressed="false"></button></div><p class="fh-field__hint" id="auth-plain-new-pass-hint">8 characters or more.</p></div>
       <label class="fh-check" data-fh="CHO" data-fh-slot="fields"><input type="checkbox" name="terms" required> I agree to the terms and privacy policy</label>
       <button class="fh-button" type="submit" data-fh="BTN" data-fh-slot="actions">Create account</button>
       <p class="fh-divider" data-fh="DET" data-fh-slot="body">or</p>
@@ -1205,7 +1219,7 @@ Four layouts, all container-sized. Split puts the art beside the form and moves 
       </form>
     </details>
     <form class="fh-auth__form" data-fh-auth="in" data-fh-method="link" method="post" action="/auth/link">
-      <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="fields"><label for="auth-method-link">Username or email</label><input data-fh-slot="input" class="fh-input" id="auth-method-link" name="identifier" autocomplete="username" autocapitalize="none" spellcheck="false" required placeholder="yourname" data-fh="FLD"><p class="fh-field__hint">We email a one-time link to the address on your account.</p></div>
+      <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="fields"><label for="auth-method-link">Username or email</label><input data-fh-slot="input" class="fh-input" id="auth-method-link" name="identifier" autocomplete="username" autocapitalize="none" spellcheck="false" required placeholder="yourname" data-fh="FLD" aria-describedby="auth-method-link-hint"><p class="fh-field__hint" id="auth-method-link-hint">We email a one-time link to the address on your account.</p></div>
       <button class="fh-button" type="submit" data-fh="BTN" data-fh-slot="actions">Email me a link</button>
     </form>
     <form class="fh-auth__form" data-fh-auth="up" method="post" action="/auth/sign-up">
@@ -1224,6 +1238,8 @@ Four layouts, all container-sized. Split puts the art beside the form and moves 
 
 The "Required" chip comes from the input's own `required` attribute and settles to "Done" once the field is valid. Errors only show after the visitor has interacted, or at once with `aria-invalid="true"` (for errors the server sends back).
 
+States, on its page at `#state-<key>` with sub-ID `FLD.<key>`: `default`, `hover` (`:hover`), `focus-visible` (`:focus-visible` or `:focus-within`), `pressed` (`:active` or `[aria-pressed="true"]`), `disabled` (`:disabled` or `[disabled]` or `[aria-disabled="true"]`), `invalid` (`:user-invalid` or `[aria-invalid="true"]`), `valid` (`[data-state="met"]`), `long-text`.
+
 ```html
 <!-- FLD-1.1 · Labelled field › Required -->
 <div class="fh-hcluster" style="flex-wrap: nowrap; align-items: flex-start"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-1.1"><label for="f11-xs">Work email</label><input data-fh-slot="input" class="fh-input" id="f11-xs" type="email" required placeholder="you@company.com" data-fh="FLD"></div></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-1.1"><label for="f11-sm">Work email</label><input data-fh-slot="input" class="fh-input" id="f11-sm" type="email" required placeholder="you@company.com" data-fh="FLD"></div></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-1.1"><label for="f11-md">Work email</label><input data-fh-slot="input" class="fh-input" id="f11-md" type="email" required placeholder="you@company.com" data-fh="FLD"></div></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-1.1"><label for="f11-lg">Work email</label><input data-fh-slot="input" class="fh-input" id="f11-lg" type="email" required placeholder="you@company.com" data-fh="FLD"></div></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-1.1"><label for="f11-xl">Work email</label><input data-fh-slot="input" class="fh-input" id="f11-xl" type="email" required placeholder="you@company.com" data-fh="FLD"></div></div></div>
@@ -1232,10 +1248,10 @@ The "Required" chip comes from the input's own `required` attribute and settles 
 <div class="fh-hcluster" style="flex-wrap: nowrap; align-items: flex-start"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field fh-field--optional" data-fh="FLD-1.2"><label for="f12-xs">Website</label><div data-fh-slot="input" class="fh-input-group" data-fh="FLD"><span>https://</span><input class="fh-input" id="f12-xs" placeholder="company.com" data-fh="FLD"></div></div></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field fh-field--optional" data-fh="FLD-1.2"><label for="f12-sm">Website</label><div data-fh-slot="input" class="fh-input-group" data-fh="FLD"><span>https://</span><input class="fh-input" id="f12-sm" placeholder="company.com" data-fh="FLD"></div></div></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field fh-field--optional" data-fh="FLD-1.2"><label for="f12-md">Website</label><div data-fh-slot="input" class="fh-input-group" data-fh="FLD"><span>https://</span><input class="fh-input" id="f12-md" placeholder="company.com" data-fh="FLD"></div></div></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field fh-field--optional" data-fh="FLD-1.2"><label for="f12-lg">Website</label><div data-fh-slot="input" class="fh-input-group" data-fh="FLD"><span>https://</span><input class="fh-input" id="f12-lg" placeholder="company.com" data-fh="FLD"></div></div></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field fh-field--optional" data-fh="FLD-1.2"><label for="f12-xl">Website</label><div data-fh-slot="input" class="fh-input-group" data-fh="FLD"><span>https://</span><input class="fh-input" id="f12-xl" placeholder="company.com" data-fh="FLD"></div></div></div></div>
 
 <!-- FLD-1.3 · Labelled field › With a hint -->
-<div class="fh-hcluster" style="flex-wrap: nowrap; align-items: flex-start"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-1.3"><label for="f13-xs">What's going on?</label><textarea data-fh-slot="input" class="fh-textarea" id="f13-xs" rows="2" placeholder="A few lines is plenty." data-fh="FLD"></textarea><p class="fh-field__hint">We reply within one business day.</p></div></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-1.3"><label for="f13-sm">What's going on?</label><textarea data-fh-slot="input" class="fh-textarea" id="f13-sm" rows="2" placeholder="A few lines is plenty." data-fh="FLD"></textarea><p class="fh-field__hint">We reply within one business day.</p></div></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-1.3"><label for="f13-md">What's going on?</label><textarea data-fh-slot="input" class="fh-textarea" id="f13-md" rows="2" placeholder="A few lines is plenty." data-fh="FLD"></textarea><p class="fh-field__hint">We reply within one business day.</p></div></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-1.3"><label for="f13-lg">What's going on?</label><textarea data-fh-slot="input" class="fh-textarea" id="f13-lg" rows="2" placeholder="A few lines is plenty." data-fh="FLD"></textarea><p class="fh-field__hint">We reply within one business day.</p></div></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-1.3"><label for="f13-xl">What's going on?</label><textarea data-fh-slot="input" class="fh-textarea" id="f13-xl" rows="2" placeholder="A few lines is plenty." data-fh="FLD"></textarea><p class="fh-field__hint">We reply within one business day.</p></div></div></div>
+<div class="fh-hcluster" style="flex-wrap: nowrap; align-items: flex-start"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-1.3"><label for="f13-xs">What's going on?</label><textarea data-fh-slot="input" class="fh-textarea" id="f13-xs" rows="2" placeholder="A few lines is plenty." data-fh="FLD" aria-describedby="f13-xs-hint"></textarea><p class="fh-field__hint" id="f13-xs-hint">We reply within one business day.</p></div></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-1.3"><label for="f13-sm">What's going on?</label><textarea data-fh-slot="input" class="fh-textarea" id="f13-sm" rows="2" placeholder="A few lines is plenty." data-fh="FLD" aria-describedby="f13-sm-hint"></textarea><p class="fh-field__hint" id="f13-sm-hint">We reply within one business day.</p></div></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-1.3"><label for="f13-md">What's going on?</label><textarea data-fh-slot="input" class="fh-textarea" id="f13-md" rows="2" placeholder="A few lines is plenty." data-fh="FLD" aria-describedby="f13-md-hint"></textarea><p class="fh-field__hint" id="f13-md-hint">We reply within one business day.</p></div></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-1.3"><label for="f13-lg">What's going on?</label><textarea data-fh-slot="input" class="fh-textarea" id="f13-lg" rows="2" placeholder="A few lines is plenty." data-fh="FLD" aria-describedby="f13-lg-hint"></textarea><p class="fh-field__hint" id="f13-lg-hint">We reply within one business day.</p></div></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-1.3"><label for="f13-xl">What's going on?</label><textarea data-fh-slot="input" class="fh-textarea" id="f13-xl" rows="2" placeholder="A few lines is plenty." data-fh="FLD" aria-describedby="f13-xl-hint"></textarea><p class="fh-field__hint" id="f13-xl-hint">We reply within one business day.</p></div></div></div>
 
 <!-- FLD-1.4 · Labelled field › Error -->
-<div class="fh-hcluster" style="flex-wrap: nowrap; align-items: flex-start"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-1.4"><label for="f14-xs">Work email</label><input data-fh-slot="input" class="fh-input" id="f14-xs" type="email" value="ava@" aria-invalid="true" data-fh="FLD"><p class="fh-field__error">Enter an email like name@company.com.</p></div></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-1.4"><label for="f14-sm">Work email</label><input data-fh-slot="input" class="fh-input" id="f14-sm" type="email" value="ava@" aria-invalid="true" data-fh="FLD"><p class="fh-field__error">Enter an email like name@company.com.</p></div></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-1.4"><label for="f14-md">Work email</label><input data-fh-slot="input" class="fh-input" id="f14-md" type="email" value="ava@" aria-invalid="true" data-fh="FLD"><p class="fh-field__error">Enter an email like name@company.com.</p></div></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-1.4"><label for="f14-lg">Work email</label><input data-fh-slot="input" class="fh-input" id="f14-lg" type="email" value="ava@" aria-invalid="true" data-fh="FLD"><p class="fh-field__error">Enter an email like name@company.com.</p></div></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-1.4"><label for="f14-xl">Work email</label><input data-fh-slot="input" class="fh-input" id="f14-xl" type="email" value="ava@" aria-invalid="true" data-fh="FLD"><p class="fh-field__error">Enter an email like name@company.com.</p></div></div></div>
+<div class="fh-hcluster" style="flex-wrap: nowrap; align-items: flex-start"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-1.4"><label for="f14-xs">Work email</label><input data-fh-slot="input" class="fh-input" id="f14-xs" type="email" value="ava@" aria-invalid="true" data-fh="FLD" aria-errormessage="f14-xs-error" aria-describedby="f14-xs-error"><p class="fh-field__error" id="f14-xs-error" role="alert">Enter an email like name@company.com.</p></div></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-1.4"><label for="f14-sm">Work email</label><input data-fh-slot="input" class="fh-input" id="f14-sm" type="email" value="ava@" aria-invalid="true" data-fh="FLD" aria-errormessage="f14-sm-error" aria-describedby="f14-sm-error"><p class="fh-field__error" id="f14-sm-error" role="alert">Enter an email like name@company.com.</p></div></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-1.4"><label for="f14-md">Work email</label><input data-fh-slot="input" class="fh-input" id="f14-md" type="email" value="ava@" aria-invalid="true" data-fh="FLD" aria-errormessage="f14-md-error" aria-describedby="f14-md-error"><p class="fh-field__error" id="f14-md-error" role="alert">Enter an email like name@company.com.</p></div></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-1.4"><label for="f14-lg">Work email</label><input data-fh-slot="input" class="fh-input" id="f14-lg" type="email" value="ava@" aria-invalid="true" data-fh="FLD" aria-errormessage="f14-lg-error" aria-describedby="f14-lg-error"><p class="fh-field__error" id="f14-lg-error" role="alert">Enter an email like name@company.com.</p></div></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-1.4"><label for="f14-xl">Work email</label><input data-fh-slot="input" class="fh-input" id="f14-xl" type="email" value="ava@" aria-invalid="true" data-fh="FLD" aria-errormessage="f14-xl-error" aria-describedby="f14-xl-error"><p class="fh-field__error" id="f14-xl-error" role="alert">Enter an email like name@company.com.</p></div></div></div>
 
 <!-- FLD-1.5 · Labelled field › With a value -->
 <div class="fh-hcluster" style="flex-wrap: nowrap; align-items: flex-start"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-1.5"><label for="f15-xs">Headline</label><output class="fh-field__value" for="f15-xs">24 / 60</output><input data-fh-slot="input" class="fh-input" id="f15-xs" value="Data architecture, done" data-fh="FLD"></div></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-1.5"><label for="f15-sm">Headline</label><output class="fh-field__value" for="f15-sm">24 / 60</output><input data-fh-slot="input" class="fh-input" id="f15-sm" value="Data architecture, done" data-fh="FLD"></div></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-1.5"><label for="f15-md">Headline</label><output class="fh-field__value" for="f15-md">24 / 60</output><input data-fh-slot="input" class="fh-input" id="f15-md" value="Data architecture, done" data-fh="FLD"></div></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-1.5"><label for="f15-lg">Headline</label><output class="fh-field__value" for="f15-lg">24 / 60</output><input data-fh-slot="input" class="fh-input" id="f15-lg" value="Data architecture, done" data-fh="FLD"></div></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-field" data-fh="FLD-1.5"><label for="f15-xl">Headline</label><output class="fh-field__value" for="f15-xl">24 / 60</output><input data-fh-slot="input" class="fh-input" id="f15-xl" value="Data architecture, done" data-fh="FLD"></div></div></div>
@@ -1332,6 +1348,8 @@ The "Required" chip comes from the input's own `required` attribute and settles 
 
 One etched pill of choices, or a toggle between states. The switch is links, buttons or real radios with one current, tinted; its entity chips match it. The rolling toggle is one solid pill whose word rolls; the mode toggle fills the pressed one, with buttons, icons or radios, and stacks only when told to. On the control rail: as tall as a button or a field beside it. It never wraps or stacks on its own; it scrolls inside itself. Neutral. Each row runs extra small to extra large.
 
+States, on its page at `#state-<key>` with sub-ID `SEG.<key>`: `default`, `hover` (`:hover`), `focus-visible` (`:focus-visible` or `:focus-within`), `pressed` (`:active` or `[aria-pressed="true"]`), `disabled` (`:disabled` or `[disabled]` or `[aria-disabled="true"]`), `checked` (`:checked` or `[aria-checked="true"]` or `[data-state="checked"]`), `current` (`[aria-current]` or `[data-state="now"]`), `rtl` (`[dir="rtl"]` or `:dir(rtl)`).
+
 ```html
 <!-- SEG-1.1 · Switch › Switch -->
 <div class="fh-hcluster"><span data-fh-size="xs"><nav class="fh-segment" data-fh="SEG-1.1" aria-label="Segment"><a href="#c-segment" aria-current="true">All <b>9</b></a><a href="#c-segment" data-tone="amber">Business <b>5</b></a><a href="#c-segment" data-tone="sky">Personal <b>4</b></a></nav></span><span data-fh-size="sm"><nav class="fh-segment" data-fh="SEG-1.1" aria-label="Segment"><a href="#c-segment" aria-current="true">All <b>9</b></a><a href="#c-segment" data-tone="amber">Business <b>5</b></a><a href="#c-segment" data-tone="sky">Personal <b>4</b></a></nav></span><span data-fh-size="md"><nav class="fh-segment" data-fh="SEG-1.1" aria-label="Segment"><a href="#c-segment" aria-current="true">All <b>9</b></a><a href="#c-segment" data-tone="amber">Business <b>5</b></a><a href="#c-segment" data-tone="sky">Personal <b>4</b></a></nav></span><span data-fh-size="lg"><nav class="fh-segment" data-fh="SEG-1.1" aria-label="Segment"><a href="#c-segment" aria-current="true">All <b>9</b></a><a href="#c-segment" data-tone="amber">Business <b>5</b></a><a href="#c-segment" data-tone="sky">Personal <b>4</b></a></nav></span><span data-fh-size="xl"><nav class="fh-segment" data-fh="SEG-1.1" aria-label="Segment"><a href="#c-segment" aria-current="true">All <b>9</b></a><a href="#c-segment" data-tone="amber">Business <b>5</b></a><a href="#c-segment" data-tone="sky">Personal <b>4</b></a></nav></span></div>
@@ -1362,6 +1380,8 @@ One etched pill of choices, or a toggle between states. The switch is links, but
 
 Real radios and checkboxes under the styling, so they submit with the form and work with the keyboard. The radio switch is the Segment switch (SEG-1.3, SEG-2.4).
 
+States, on its page at `#state-<key>` with sub-ID `CHO.<key>`: `default`, `focus-visible` (`:focus-visible` or `:focus-within`), `pressed` (`:active` or `[aria-pressed="true"]`), `disabled` (`:disabled` or `[disabled]` or `[aria-disabled="true"]`), `checked` (`:checked` or `[aria-checked="true"]` or `[data-state="checked"]`).
+
 ```html
 <!-- CHO-1.1 · Choice row › Several -->
 <div class="fh-choice-row" role="group" aria-label="Days" onclick="const b = event.target.closest('.fh-choice'); if (b) b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true')" data-fh="CHO-1.1">
@@ -1384,6 +1404,8 @@ Real radios and checkboxes under the styling, so they submit with the form and w
 
 A pick: a preview, a name, a quiet note and a check when it is the one picked. A row (the Display menu, the level switcher, sort, fields and filters: in a list the rows share their columns) or a tile (a backdrop, a typeface, a photo, a colour). Neutral unless it takes a tone; hover never turns the accent. Each row runs extra small to extra large.
 
+States, on its page at `#state-<key>` with sub-ID `OPT.<key>`: `default`, `hover` (`:hover`), `focus-visible` (`:focus-visible` or `:focus-within`), `pressed` (`:active` or `[aria-pressed="true"]`), `disabled` (`:disabled` or `[disabled]` or `[aria-disabled="true"]`), `checked` (`:checked` or `[aria-checked="true"]` or `[data-state="checked"]`), `current` (`[aria-current]` or `[data-state="now"]`).
+
 ```html
 <!-- OPT-1.1 · Option › Row -->
 <div class="fh-hcluster" style="flex-wrap: nowrap; align-items: flex-start"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-options" data-fh="OPT-1.1" role="menu" aria-label="Show as"><button class="fh-option" type="button" role="menuitemradio" aria-checked="true" data-fh="OPT" data-fh-slot="items"><span class="fh-cube fh-cube--icon fh-cube--soft" data-fh="CUB" data-fh-slot="mark"><i class="fh-icon fh-icon--table-2" aria-hidden="true"></i></span><span class="fh-option__name" data-fh-slot="name">Data</span><small class="fh-option__note" data-fh-slot="note">Every field</small></button><button class="fh-option" type="button" role="menuitemradio" aria-checked="false" data-fh="OPT" data-fh-slot="items"><span class="fh-cube fh-cube--icon fh-cube--soft" data-fh="CUB" data-fh-slot="mark"><i class="fh-icon fh-icon--list" aria-hidden="true"></i></span><span class="fh-option__name" data-fh-slot="name">List</span><small class="fh-option__note" data-fh-slot="note">A title and a line</small></button><button class="fh-option" type="button" role="menuitemradio" aria-checked="false" data-fh="OPT" data-fh-slot="items"><span class="fh-cube fh-cube--icon fh-cube--soft" data-fh="CUB" data-fh-slot="mark"><i class="fh-icon fh-icon--layout-grid" aria-hidden="true"></i></span><span class="fh-option__name" data-fh-slot="name">Gallery</span><small class="fh-option__note" data-fh-slot="note">Records as tiles</small></button></div></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-options" data-fh="OPT-1.1" role="menu" aria-label="Show as"><button class="fh-option" type="button" role="menuitemradio" aria-checked="true" data-fh="OPT" data-fh-slot="items"><span class="fh-cube fh-cube--icon fh-cube--soft" data-fh="CUB" data-fh-slot="mark"><i class="fh-icon fh-icon--table-2" aria-hidden="true"></i></span><span class="fh-option__name" data-fh-slot="name">Data</span><small class="fh-option__note" data-fh-slot="note">Every field</small></button><button class="fh-option" type="button" role="menuitemradio" aria-checked="false" data-fh="OPT" data-fh-slot="items"><span class="fh-cube fh-cube--icon fh-cube--soft" data-fh="CUB" data-fh-slot="mark"><i class="fh-icon fh-icon--list" aria-hidden="true"></i></span><span class="fh-option__name" data-fh-slot="name">List</span><small class="fh-option__note" data-fh-slot="note">A title and a line</small></button><button class="fh-option" type="button" role="menuitemradio" aria-checked="false" data-fh="OPT" data-fh-slot="items"><span class="fh-cube fh-cube--icon fh-cube--soft" data-fh="CUB" data-fh-slot="mark"><i class="fh-icon fh-icon--layout-grid" aria-hidden="true"></i></span><span class="fh-option__name" data-fh-slot="name">Gallery</span><small class="fh-option__note" data-fh-slot="note">Records as tiles</small></button></div></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-options" data-fh="OPT-1.1" role="menu" aria-label="Show as"><button class="fh-option" type="button" role="menuitemradio" aria-checked="true" data-fh="OPT" data-fh-slot="items"><span class="fh-cube fh-cube--icon fh-cube--soft" data-fh="CUB" data-fh-slot="mark"><i class="fh-icon fh-icon--table-2" aria-hidden="true"></i></span><span class="fh-option__name" data-fh-slot="name">Data</span><small class="fh-option__note" data-fh-slot="note">Every field</small></button><button class="fh-option" type="button" role="menuitemradio" aria-checked="false" data-fh="OPT" data-fh-slot="items"><span class="fh-cube fh-cube--icon fh-cube--soft" data-fh="CUB" data-fh-slot="mark"><i class="fh-icon fh-icon--list" aria-hidden="true"></i></span><span class="fh-option__name" data-fh-slot="name">List</span><small class="fh-option__note" data-fh-slot="note">A title and a line</small></button><button class="fh-option" type="button" role="menuitemradio" aria-checked="false" data-fh="OPT" data-fh-slot="items"><span class="fh-cube fh-cube--icon fh-cube--soft" data-fh="CUB" data-fh-slot="mark"><i class="fh-icon fh-icon--layout-grid" aria-hidden="true"></i></span><span class="fh-option__name" data-fh-slot="name">Gallery</span><small class="fh-option__note" data-fh-slot="note">Records as tiles</small></button></div></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-options" data-fh="OPT-1.1" role="menu" aria-label="Show as"><button class="fh-option" type="button" role="menuitemradio" aria-checked="true" data-fh="OPT" data-fh-slot="items"><span class="fh-cube fh-cube--icon fh-cube--soft" data-fh="CUB" data-fh-slot="mark"><i class="fh-icon fh-icon--table-2" aria-hidden="true"></i></span><span class="fh-option__name" data-fh-slot="name">Data</span><small class="fh-option__note" data-fh-slot="note">Every field</small></button><button class="fh-option" type="button" role="menuitemradio" aria-checked="false" data-fh="OPT" data-fh-slot="items"><span class="fh-cube fh-cube--icon fh-cube--soft" data-fh="CUB" data-fh-slot="mark"><i class="fh-icon fh-icon--list" aria-hidden="true"></i></span><span class="fh-option__name" data-fh-slot="name">List</span><small class="fh-option__note" data-fh-slot="note">A title and a line</small></button><button class="fh-option" type="button" role="menuitemradio" aria-checked="false" data-fh="OPT" data-fh-slot="items"><span class="fh-cube fh-cube--icon fh-cube--soft" data-fh="CUB" data-fh-slot="mark"><i class="fh-icon fh-icon--layout-grid" aria-hidden="true"></i></span><span class="fh-option__name" data-fh-slot="name">Gallery</span><small class="fh-option__note" data-fh-slot="note">Records as tiles</small></button></div></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-options" data-fh="OPT-1.1" role="menu" aria-label="Show as"><button class="fh-option" type="button" role="menuitemradio" aria-checked="true" data-fh="OPT" data-fh-slot="items"><span class="fh-cube fh-cube--icon fh-cube--soft" data-fh="CUB" data-fh-slot="mark"><i class="fh-icon fh-icon--table-2" aria-hidden="true"></i></span><span class="fh-option__name" data-fh-slot="name">Data</span><small class="fh-option__note" data-fh-slot="note">Every field</small></button><button class="fh-option" type="button" role="menuitemradio" aria-checked="false" data-fh="OPT" data-fh-slot="items"><span class="fh-cube fh-cube--icon fh-cube--soft" data-fh="CUB" data-fh-slot="mark"><i class="fh-icon fh-icon--list" aria-hidden="true"></i></span><span class="fh-option__name" data-fh-slot="name">List</span><small class="fh-option__note" data-fh-slot="note">A title and a line</small></button><button class="fh-option" type="button" role="menuitemradio" aria-checked="false" data-fh="OPT" data-fh-slot="items"><span class="fh-cube fh-cube--icon fh-cube--soft" data-fh="CUB" data-fh-slot="mark"><i class="fh-icon fh-icon--layout-grid" aria-hidden="true"></i></span><span class="fh-option__name" data-fh-slot="name">Gallery</span><small class="fh-option__note" data-fh-slot="note">Records as tiles</small></button></div></div></div>
@@ -1404,6 +1426,8 @@ A pick: a preview, a name, a quiet note and a check when it is the one picked. A
 ### UPD · Upload
 
 A dropzone over a real file input. Compact is one control tall, as tall as a field beside it; the full dropzone takes its inset from twice the control inset and its icon at twice the icon rail. data-fh-size sets both, density never does. Neutral: with no tone the icon is the muted ink and hover deepens the etch in the ink, never the accent; data-tone colours it. No ground unless data-fh-field-bg sets one. Busy turns the icon into the spinner; invalid draws a solid danger edge and the error line.
+
+States, on its page at `#state-<key>` with sub-ID `UPD.<key>`: `default`, `hover` (`:hover`), `focus-visible` (`:focus-visible` or `:focus-within`), `disabled` (`:disabled` or `[disabled]` or `[aria-disabled="true"]`), `long-text`. Missing (no CSS yet): `invalid`.
 
 ```html
 <!-- UPD-1.1 · Compact dropzone › Compact -->
@@ -1434,6 +1458,8 @@ A dropzone over a real file input. Compact is one control tall, as tall as a fie
 ### TAG · Tag field
 
 Toned chips with a remove button and an input in one field. The inline variant adds no chrome until it is used: a text link with no tags, then a small round plus that opens room for one more.
+
+States, on its page at `#state-<key>` with sub-ID `TAG.<key>`: `default`, `hover` (`:hover`), `focus-visible` (`:focus-visible` or `:focus-within`), `long-text`. Missing (no CSS yet): `disabled`, `invalid`.
 
 ```html
 <!-- TAG-1.1 · Field › Field -->
@@ -1473,6 +1499,8 @@ Toned chips with a remove button and an input in one field. The inline variant a
 
 Fields and rows in, a database out: search, filters, multi-sort, grouping with totals, three views and expandable rows. Every value is drawn by the data display contract (`renderValue()`, the Values parts): status as dot and word in a cell and a chip on a card or lane, money with its currency, people as avatars. Rest on a header, or press its Display as button, to show that column another way the contract allows; your pick stays in this browser. `expand: true` opens a row's other fields under it as a record table.
 
+States, on its page at `#state-<key>` with sub-ID `DTB.<key>`: `default`, `hover` (`:hover`), `focus-visible` (`:focus-visible` or `:focus-within`), `disabled` (`:disabled` or `[disabled]` or `[aria-disabled="true"]`), `selected` (`[aria-selected="true"]`), `expanded` (`[open]` or `[aria-expanded="true"]` or `[data-state="open"]`), `closed` (`[aria-expanded="false"]` or `[data-state="closed"]`), `overflow`, `rtl` (`[dir="rtl"]` or `:dir(rtl)`), `zero`, `one`, `many`. Missing (no CSS yet): `loading`, `error`, `empty`.
+
 ```html
 <!-- DTB-1.1 · Datatable › Datatable -->
 <div class="fh-dt" id="pipeline" style="--fh-dt-height: 36rem" data-tone="sky" aria-label="Client pipeline (sample data)" data-fh="DTB-1.1"></div>
@@ -1481,6 +1509,8 @@ Fields and rows in, a database out: search, filters, multi-sort, grouping with t
 ### TBL · Table
 
 Static markup, or `table.js` from the same fields and rows the datatable takes (fields mode, no toolbar): every cell a Values part, each header naming its field and each cell its raw value, so any viewer can re-display a column from its Display as button. With `fh-table--reflow`, rows turn into labelled cards when the slot is under 36rem. `fh-table__head` in the caption is a title with a count chip.
+
+States, on its page at `#state-<key>` with sub-ID `TBL.<key>`: `default`, `hover` (`:hover`), `focus-visible` (`:focus-visible` or `:focus-within`), `selected` (`[aria-selected="true"]`), `checked` (`:checked` or `[aria-checked="true"]` or `[data-state="checked"]`), `expanded` (`[open]` or `[aria-expanded="true"]` or `[data-state="open"]`), `closed` (`[aria-expanded="false"]` or `[data-state="closed"]`), `overflow`, `zero`, `one`, `many`. Missing (no CSS yet): `loading`, `error`, `empty`.
 
 ```html
 <!-- TBL-1.1 · Table › Table -->
@@ -1611,6 +1641,8 @@ Static markup, or `table.js` from the same fields and rows the datatable takes (
 ### MET · Metric tiles
 
 Drawn from data by `metrics.js`: the figure, its delta, a ratio and the people come from the data display contract's metric context, so an amount reads $48.2K with its change, a share is a ring, a bar or a meter against its target, and a team is a count beside its avatars. One fact per tile: label with an icon, the value, a line under it and where it came from. As many across as fit. Add an `fh-progress` for a share done, `--needed` for a fact still to fill in, or make the tile an `<a>` to open its area. `--spread` puts the label and description at the top and the value at the bottom, with a wide gap. `__row` holds avatars, counts and chips. `__more` is an etched line with a chevron: open, the tile grows in place and shows its detail, so the chevron stays under the pointer; use `--full` when the detail needs room. `__delta` shows the change (`data-trend`; `data-good="down"` where down is good), and a sparkline, ring or meter drops in as it is.
+
+States, on its page at `#state-<key>` with sub-ID `MET.<key>`: `default`, `hover` (`:hover`), `focus-visible` (`:focus-visible` or `:focus-within`), `expanded` (`[open]` or `[aria-expanded="true"]` or `[data-state="open"]`).
 
 ```html
 <!-- MET-1.1 · Metric tile › Metric -->
@@ -1814,6 +1846,8 @@ Drawn from data by `metrics.js`: the figure, its delta, a ratio and the people c
 
 A small framed picture of a file: the image, a portrait page, or a tile that names its kind; a row with +N after the limit, and a gallery that wraps. On the inline rail: side, corner and the tile's mono caps step together. Neutral. Each row runs extra small to extra large.
 
+States, on its page at `#state-<key>` with sub-ID `MED.<key>`: `default`, `focus-visible` (`:focus-visible` or `:focus-within`).
+
 ```html
 <!-- MED-1.1 · Thumbnail › Image -->
 <div class="fh-hcluster"><span data-fh-size="xs"><span class="fh-thumb" data-fh="MED-1.1"><img src="img/shop/ceramic-jar.svg" alt></span></span><span data-fh-size="sm"><span class="fh-thumb" data-fh="MED-1.1"><img src="img/shop/ceramic-jar.svg" alt></span></span><span data-fh-size="md"><span class="fh-thumb" data-fh="MED-1.1"><img src="img/shop/ceramic-jar.svg" alt></span></span><span data-fh-size="lg"><span class="fh-thumb" data-fh="MED-1.1"><img src="img/shop/ceramic-jar.svg" alt></span></span><span data-fh-size="xl"><span class="fh-thumb" data-fh="MED-1.1"><img src="img/shop/ceramic-jar.svg" alt></span></span></div>
@@ -1855,6 +1889,8 @@ A figure, its label and its change. The figure takes the title rail (H6 at XS to
 ### INV · Invoice
 
 The sheet: logo and number, title, from and bill-to with the dates, line items, totals, a signature, payment details and notes. `__cover` adds a picture band; `--classic` centres the logo and sets a small-caps title. `data-fh-scheme="light"` keeps it paper on a dark page, and it prints on its own. The pay bar (`fh-pay --float`) sticks to the bottom; Pay opens the payment panel up out of it.
+
+States, on its page at `#state-<key>` with sub-ID `INV.<key>`: `default`, `hover` (`:hover`), `expanded` (`[open]` or `[aria-expanded="true"]` or `[data-state="open"]`).
 
 ```html
 <!-- INV-1.1 · Sheet › Cover -->
@@ -1997,6 +2033,8 @@ The sheet: logo and number, title, from and bill-to with the dates, line items, 
 
 A native select, or a small colour menu: a dot and a mono caps label per colour, the picked dot ringed, a check in the accent. firehorse.js sets data-fh-theme (on <html>, or on data-fh-theme-target) and remembers it.
 
+States, on its page at `#state-<key>` with sub-ID `THS.<key>`: `default`, `hover` (`:hover`), `focus-visible` (`:focus-visible` or `:focus-within`), `pressed` (`:active` or `[aria-pressed="true"]`), `disabled` (`:disabled` or `[disabled]` or `[aria-disabled="true"]`), `checked` (`:checked` or `[aria-checked="true"]` or `[data-state="checked"]`), `long-text`. Missing (no CSS yet): `invalid`.
+
 ```html
 <!-- THS-1.1 · Select › Select -->
 <div class="fh-field" data-fh="THS-1.1"><label for="theme-select-demo">Theme</label><select class="fh-select" id="theme-select-demo" data-fh-theme-select data-fh="THS"><option value>Firehorse</option><option value="mustang">Mustang</option><option value="friesian">Friesian</option><option value="akhal-teke">Akhal-Teke</option></select></div>
@@ -2006,6 +2044,8 @@ A native select, or a small colour menu: a dot and a mono caps label per colour,
 ```
 
 ### TML · Timelines
+
+States, on its page at `#state-<key>` with sub-ID `TML.<key>`: `default`, `current` (`[aria-current]` or `[data-state="now"]`), `done` (`[data-state="done"]`).
 
 ```html
 <!-- TML-1.1 · Timelines › Milestones -->
@@ -2089,6 +2129,8 @@ Every check in `relay:verify -- --tier screen` passed:
 ```
 
 ### CAL · Calendar pickers
+
+States, on its page at `#state-<key>` with sub-ID `CAL.<key>`: `default`, `hover` (`:hover`), `focus-visible` (`:focus-visible` or `:focus-within`), `pressed` (`:active` or `[aria-pressed="true"]`), `long-text`. Missing (no CSS yet): `disabled`, `invalid`.
 
 ```html
 <!-- CAL-1.1 · Pickers › Date picker -->
@@ -2235,6 +2277,8 @@ Every check in `relay:verify -- --tier screen` passed:
 
 One button on the size scale's control rail. Four styles: Solid (the default, the text colour as the fill), `--soft` (the one gray), `--etched` (a frost inside the dashed etch) and `--ghost`. Three shapes: the flat 3px rect, `--pill` and `--icon` (with `--pill`, a disc). `data-tone` colours any style, held legible on light and dark. Size is `data-fh-size` on the button or any ancestor, XS to XL; there are no size classes. Busy, disabled and pressed are states. A `fh-button__menu` glyph makes it the menu button: three bars that cross while open.
 
+States, on its page at `#state-<key>` with sub-ID `BTN.<key>`: `default`, `hover` (`:hover`), `focus-visible` (`:focus-visible` or `:focus-within`), `pressed` (`:active` or `[aria-pressed="true"]`), `disabled` (`:disabled` or `[disabled]` or `[aria-disabled="true"]`), `expanded` (`[open]` or `[aria-expanded="true"]` or `[data-state="open"]`), `loading` (`[aria-busy="true"]` or `[data-state="loading"]`).
+
 ```html
 <!-- BTN-1.1 · Solid › Solid -->
 <a class="fh-button" href="#c-button" data-fh="BTN-1.1"><span class="fh-roll">Discuss a project</span></a>
@@ -2322,6 +2366,8 @@ One button on the size scale's control rail. Four styles: Solid (the default, th
 
 Section CTAs and card actions: mono caps with a dashed underline and an arrow, at the caption size or one step larger (`--lg`), each in the ink or a tone (`data-tone`). Text links for running copy. A scroll cue is a line of heavy mono caps that ends in a down arrow, for under a hero; underline a phrase in it with `fh-action__phrase`.
 
+States, on its page at `#state-<key>` with sub-ID `ACT.<key>`: `default`, `hover` (`:hover`).
+
 ```html
 <!-- ACT-1.1 · Action › Action -->
 <div class="fh-hcluster"><span data-fh-size="xs"><a class="fh-action" data-fh="ACT-1.1" href="#c-action">View all</a></span><span data-fh-size="sm"><a class="fh-action" data-fh="ACT-1.1" href="#c-action">View all</a></span><span data-fh-size="md"><a class="fh-action" data-fh="ACT-1.1" href="#c-action">View all</a></span><span data-fh-size="lg"><a class="fh-action" data-fh="ACT-1.1" href="#c-action">View all</a></span><span data-fh-size="xl"><a class="fh-action" data-fh="ACT-1.1" href="#c-action">View all</a></span></div>
@@ -2345,6 +2391,8 @@ Section CTAs and card actions: mono caps with a dashed underline and an arrow, a
 ### MRK · Markers
 
 The breadcrumb. Dots, counts, labels and keyboard keys are the Badge.
+
+States, on its page at `#state-<key>` with sub-ID `MRK.<key>`: `default`, `hover` (`:hover`), `current` (`[aria-current]` or `[data-state="now"]`).
 
 ```html
 <!-- MRK-1.1 · Markers › Breadcrumb -->
@@ -2419,6 +2467,8 @@ One part, four variants. A label holds a short metadata word, a count a number, 
 
 What you drag. A grip moves or reorders; a resize bar changes a width. Faint until hovered, focused or dragged, then full ink; neutral, never the accent. The component places it: the sidecar's edge, a column's edge, a header's start. Each row runs extra small to extra large.
 
+States, on its page at `#state-<key>` with sub-ID `HDL.<key>`: `default`, `hover` (`:hover`), `focus-visible` (`:focus-visible` or `:focus-within`).
+
 ```html
 <!-- HDL-1.1 · Handle › Grip -->
 <div class="fh-hcluster"><span data-fh-size="xs"><span class="fh-handle fh-handle--grip" data-fh="HDL-1.1" aria-hidden="true"><i class="fh-icon fh-icon--grip-vertical"></i></span></span><span data-fh-size="sm"><span class="fh-handle fh-handle--grip" data-fh="HDL-1.1" aria-hidden="true"><i class="fh-icon fh-icon--grip-vertical"></i></span></span><span data-fh-size="md"><span class="fh-handle fh-handle--grip" data-fh="HDL-1.1" aria-hidden="true"><i class="fh-icon fh-icon--grip-vertical"></i></span></span><span data-fh-size="lg"><span class="fh-handle fh-handle--grip" data-fh="HDL-1.1" aria-hidden="true"><i class="fh-icon fh-icon--grip-vertical"></i></span></span><span data-fh-size="xl"><span class="fh-handle fh-handle--grip" data-fh="HDL-1.1" aria-hidden="true"><i class="fh-icon fh-icon--grip-vertical"></i></span></span></div>
@@ -2445,6 +2495,8 @@ A row of actions with short etched separators between them, built from Ghost but
 ### EYE · Eyebrow pill
 
 The Doppler pill as a full component: a dot and a short label that sit above a heading. Combine a shape, a line and any of the parts. Every variant takes the tone from `data-tone`.
+
+States, on its page at `#state-<key>` with sub-ID `EYE.<key>`: `default`, `hover` (`:hover`), `current` (`[aria-current]` or `[data-state="now"]`).
 
 ```html
 <!-- EYE-1.1 · Lines › Solid line -->
@@ -2524,6 +2576,8 @@ The Doppler pill as a full component: a dot and a short label that sit above a h
 
 Chips filter or jump; the selected one fills with its tone. Icons replace the dot. Every variant takes the tone from `data-tone`. For the status of a record use `data-status` instead (merged, running, queued, failed, archived): the tone follows the value. A chip is for status, and sits only in a record's head, a collapsed section's summary and once per row; counts are an `fh-badge--count` and metadata words an `fh-badge--label`; inline status text is an `fh-status`.
 
+States, on its page at `#state-<key>` with sub-ID `CHP.<key>`: `default`, `hover` (`:hover`), `focus-visible` (`:focus-visible` or `:focus-within`), `pressed` (`:active` or `[aria-pressed="true"]`), `checked` (`:checked` or `[aria-checked="true"]` or `[data-state="checked"]`), `current` (`[aria-current]` or `[data-state="now"]`).
+
 ```html
 <!-- CHP-1.1 · Kinds › Filter -->
 <div class="fh-chips fh-chips--wrap" data-fh="CHP-1.1">
@@ -2599,6 +2653,8 @@ Chips filter or jump; the selected one fills with its tone. Icons replace the do
 
 Tone blocks. The value cube carries a short mono value, the icon cube (`fh-cube--icon`) one icon in a square. Solid is the default; `fh-cube--soft` is a tint, `fh-cube--outline` a dashed frame. No tone means neutral, never the accent. Both sit on the inline rail; each row runs extra small to extra large.
 
+States, on its page at `#state-<key>` with sub-ID `CUB.<key>`: `default`, `hover` (`:hover`), `focus-visible` (`:focus-visible` or `:focus-within`).
+
 ```html
 <!-- CUB-1.1 · Cubes › Value, Solid -->
 <div class="fh-hcluster"><span data-fh-size="xs"><b data-fh="CUB-1.1" class="fh-cube">14</b></span><span data-fh-size="sm"><b data-fh="CUB-1.1" class="fh-cube">14</b></span><span data-fh-size="md"><b data-fh="CUB-1.1" class="fh-cube">14</b></span><span data-fh-size="lg"><b data-fh="CUB-1.1" class="fh-cube">14</b></span><span data-fh-size="xl"><b data-fh="CUB-1.1" class="fh-cube">14</b></span></div>
@@ -2646,6 +2702,8 @@ Tone blocks. The value cube carries a short mono value, the icon cube (`fh-cube-
 ### AVT · Avatars
 
 Five sizes, XS to XL, on the avatar rail: shapes, presence, lines, generated faces, groups and kinds (shape by what the avatar stands for).
+
+States, on its page at `#state-<key>` with sub-ID `AVT.<key>`: `default`, `hover` (`:hover`), `focus-visible` (`:focus-visible` or `:focus-within`).
 
 ```html
 <!-- AVT-1.1 · Shapes › Rounded -->
@@ -2752,6 +2810,8 @@ Five sizes, XS to XL, on the avatar rail: shapes, presence, lines, generated fac
 
 A title and the line under it, pulled together, with an optional overline above and meta below. One `data-fh-size` sets both lines in step: H6 and body small at XS, H5 and body at S, H4 and subtitle 2 at M (the default), H2 and subtitle 2 at L, H1 and subtitle 1 at XL.
 
+States, on its page at `#state-<key>` with sub-ID `HGR.<key>`: `default`, `hover` (`:hover`), `focus-visible` (`:focus-visible` or `:focus-within`), `expanded` (`[open]` or `[aria-expanded="true"]` or `[data-state="open"]`).
+
 ```html
 <!-- HGR-1.1 · Heading group › Title and subtitle -->
 <hgroup class="fh-heading-group" data-fh="HGR-1.1"><h3 class="fh-heading-group__title">Data architecture</h3><p class="fh-heading-group__subtitle">Assess when you need the map. Build when the path is clear.</p></hgroup>
@@ -2785,6 +2845,8 @@ A title and the line under it, pulled together, with an optional overline above 
 
 The quiet line of facts beside or under a title: a time, a count, a state, who. Each fact is its own item and the line draws the dots, so nobody types them. Built from parts: a Stamp for a time, an Avatar and a name for who, a Badge for a state (parts get the gap, not a dot). One size sets the text and every part; a face never stands taller than the line. Neutral, never the accent. Each row runs extra small to extra large.
 
+States, on its page at `#state-<key>` with sub-ID `MLN.<key>`: `default`, `selected` (`[aria-selected="true"]`), `overflow`, `zero`, `one`, `many`. Missing (no CSS yet): `loading`, `error`, `empty`.
+
 ```html
 <!-- MLN-1.1 · Meta line › Line -->
 <div class="fh-hcluster" style="flex-wrap: nowrap; align-items: flex-start"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><p class="fh-meta-line" data-fh="MLN-1.1"><span>Legal intake</span><span>14 leads today</span><span>2 open</span></p></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><p class="fh-meta-line" data-fh="MLN-1.1"><span>Legal intake</span><span>14 leads today</span><span>2 open</span></p></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><p class="fh-meta-line" data-fh="MLN-1.1"><span>Legal intake</span><span>14 leads today</span><span>2 open</span></p></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><p class="fh-meta-line" data-fh="MLN-1.1"><span>Legal intake</span><span>14 leads today</span><span>2 open</span></p></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><p class="fh-meta-line" data-fh="MLN-1.1"><span>Legal intake</span><span>14 leads today</span><span>2 open</span></p></div></div>
@@ -2802,6 +2864,8 @@ The quiet line of facts beside or under a title: a time, a count, a state, who. 
 ### XPL · Exploded view
 
 A part taken apart into its layers, tilted and stacked top to bottom: Tokens, Classes and attributes, Markup, Anatomy, and the Rendered part, solid, at the bottom, with the ghosted layers above it. Each layer has a dot-and-line callout. Pick a callout or a plate and that layer lifts and slides left, a line sweeps across it once, its callout line draws in, a pill on the left names it, and the other layers dim. Every part page draws one. Motion is the motion contract only, and it is still under reduced motion. `exploded-view.js` (`@rascode/firehorse/exploded-view`) adds click-to-select and the arrow keys; without it the pressed callout's layer is shown.
+
+States, on its page at `#state-<key>` with sub-ID `XPL.<key>`: `default`, `hover` (`:hover`), `focus-visible` (`:focus-visible` or `:focus-within`), `pressed` (`:active` or `[aria-pressed="true"]`), `rtl` (`[dir="rtl"]` or `:dir(rtl)`).
 
 ```html
 <!-- XPL-1.1 · Exploded view › Exploded view -->
@@ -2848,6 +2912,8 @@ A part taken apart into its layers, tilted and stacked top to bottom: Tokens, Cl
 ### LGS · Logo strip
 
 Grayscale marks that come to full colour on hover. Add `fh-logos--marquee` for an endless scroll (duplicate the list once). Only show logos you have permission to use.
+
+States, on its page at `#state-<key>` with sub-ID `LGS.<key>`: `default`, `hover` (`:hover`).
 
 ```html
 <!-- LGS-1.1 · Logo strip › Logo strip -->
@@ -2898,6 +2964,8 @@ Dashed cells that share their rules, a tone-colored meta line, and a title link 
 ### TIL · Tiles
 
 Open tiles on one ruled grid: a solid icon block in the tile's tone, a numbered mono eyebrow, a large title and a muted note, the arrow top right. Index tiles go somewhere; launch tiles do something. A tile that picks one is an Option (OPT, on the Forms page).
+
+States, on its page at `#state-<key>` with sub-ID `TIL.<key>`: `default`, `hover` (`:hover`), `focus-visible` (`:focus-visible` or `:focus-within`).
 
 ```html
 <!-- TIL-1.1 · Index tiles › Index tile -->
@@ -2965,6 +3033,8 @@ The mark on a timeline, one per entry, joined by a rail: a dot (a status with da
 ### RAL · Rail
 
 The line that joins two nodes: Etched (the default hairline dash), Solid, Dashed (heavier), Done (solid in the ink, or the tone) and Remaining (dotted and faint). It fills its track and stops short of each node by the gap rail, so the space steps with the size; the line stays a hairline. fh-rail--across turns it horizontal. Neutral. Each row runs extra small to extra large.
+
+States, on its page at `#state-<key>` with sub-ID `RAL.<key>`: `default`, `overflow`, `rtl` (`[dir="rtl"]` or `:dir(rtl)`).
 
 ```html
 <!-- RAL-1.1 · Line › Etched -->
@@ -3059,6 +3129,8 @@ Numbered because order matters. Form steps live on Forms.
 
 Multi-panel slider modelled on X media posts: swipe or scroll, panels snap, and the current dot stretches into a longer bubble. Native CSS dots in Chromium; the enhancer draws the same dots elsewhere.
 
+States, on its page at `#state-<key>` with sub-ID `CAR.<key>`: `default`, `focus-visible` (`:focus-visible` or `:focus-within`), `disabled` (`:disabled` or `[disabled]` or `[aria-disabled="true"]`), `selected` (`[aria-selected="true"]`), `current` (`[aria-current]` or `[data-state="now"]`), `overflow`, `zero`, `one`, `many`. Missing (no CSS yet): `loading`, `error`, `empty`.
+
 ```html
 <section class="fh-carousel" aria-roledescription="carousel" aria-label="Firehorse in four panels" data-fh="CAR">
   <div class="fh-carousel__track" tabindex="0">
@@ -3085,6 +3157,8 @@ Multi-panel slider modelled on X media posts: swipe or scroll, panels snap, and 
 ### LST · List & timeline
 
 Rows with a visual, text and a trailing slot. A dashed timeline for activity.
+
+States, on its page at `#state-<key>` with sub-ID `LST.<key>`: `default`, `hover` (`:hover`), `focus-visible` (`:focus-visible` or `:focus-within`), `selected` (`[aria-selected="true"]`), `overflow`, `zero`, `one`, `many`. Missing (no CSS yet): `loading`, `error`, `empty`.
 
 ```html
 <!-- LST-1.1 · Row › Row -->
@@ -3116,6 +3190,8 @@ Rows with a visual, text and a trailing slot. A dashed timeline for activity.
 
 Long text (an agent's reply, an update, a note) folds to `--fh-fold-lines` lines (6 by default), the last line fading into whatever surface it sits on, with a ghost Show all / Show less button. `fold.js` (`@rascode/firehorse/fold`) sets the clamp and shows the button only when the text is taller than it, measured on load and when the width changes. Without the script it is plain full text.
 
+States, on its page at `#state-<key>` with sub-ID `FOL.<key>`: `default`, `closed` (`[aria-expanded="false"]` or `[data-state="closed"]`). Missing (no CSS yet): `focus-visible`, `expanded`.
+
 ```html
 <!-- FOL-1.1 · Text fold › Short text -->
 <div class="fh-fold" style="max-inline-size: 34rem" data-fh="FOL-1.1">
@@ -3145,6 +3221,8 @@ Long text (an agent's reply, an update, a note) folds to `--fh-fold-lines` lines
 ### IMS · Image stack
 
 Images that belong together sit as one card with the next two peeking out behind it and a count on its corner. Point at the stack, tab into it, or tap it once on a phone, and the cards fan out in a row to the right, floating over what sits there so nothing moves. Click a card to open the viewer: the full image, its details, a count and previous / next (arrow keys too). `image-stack.js` (`@rascode/firehorse/image-stack`) adds the tap and the viewer; without it the stack still opens on hover and focus and each card links to its image.
+
+States, on its page at `#state-<key>` with sub-ID `IMS.<key>`: `default`, `hover` (`:hover`), `focus-visible` (`:focus-visible` or `:focus-within`), `disabled` (`:disabled` or `[disabled]` or `[aria-disabled="true"]`), `expanded` (`[open]` or `[aria-expanded="true"]` or `[data-state="open"]`), `rtl` (`[dir="rtl"]` or `:dir(rtl)`).
 
 ```html
 <!-- IMS-1.1 · Image stack › Stack -->
@@ -3213,6 +3291,8 @@ Each tier is a card in the new look: an Icon cube in its tone, a numbered name a
 
 ### FEA · Features
 
+States, on its page at `#state-<key>` with sub-ID `FEA.<key>`: `default`, `selected` (`[aria-selected="true"]`), `overflow`, `zero`, `one`, `many`. Missing (no CSS yet): `loading`, `error`, `empty`.
+
 ```html
 <div class="fh-grid" data-cols="2" style="--fh-grid-min: 12rem; --fh-gap: var(--fh-space-9)">
   <div class="fh-feature" data-tone="teal" data-fh="FEA"><span class="fh-feature__icon" data-fh-slot="icon">CQ</span><h3>Container queries</h3><p>Every slot is a query container.</p></div>
@@ -3235,6 +3315,8 @@ Each tier is a card in the new look: an Icon cube in its tone, a numbered name a
 
 Underline tabs that scroll sideways when they run out of room. `fh-tabs--mono` for chrome.
 
+States, on its page at `#state-<key>` with sub-ID `TAB.<key>`: `default`, `hover` (`:hover`), `focus-visible` (`:focus-visible` or `:focus-within`), `selected` (`[aria-selected="true"]`), `current` (`[aria-current]` or `[data-state="now"]`), `loading` (`[aria-busy="true"]` or `[data-state="loading"]`). Missing (no CSS yet): `pressed`, `disabled`.
+
 ```html
 <div class="fh-vcluster fh-vcluster--lg">
   <div class="fh-tabs" role="tablist" aria-label="Portal" data-fh="TAB">
@@ -3254,6 +3336,8 @@ Underline tabs that scroll sideways when they run out of room. `fh-tabs--mono` f
 ### NAV · Navigation
 
 Pagination, a wizard stepper, search and a side nav. Nav links are a site's top links in mono caps: a pill wash on hover, a rolling label and an accent chevron on a link that opens a panel; `--tone` washes the current link in the nav's tone and `--lg` is the one size step. Every part reads one set of `--fh-nav-*` values.
+
+States, on its page at `#state-<key>` with sub-ID `NAV.<key>`: `default`, `hover` (`:hover`), `focus-visible` (`:focus-visible` or `:focus-within`), `disabled` (`:disabled` or `[disabled]` or `[aria-disabled="true"]`), `current` (`[aria-current]` or `[data-state="now"]`), `expanded` (`[open]` or `[aria-expanded="true"]` or `[data-state="open"]`), `done` (`[data-state="done"]`).
 
 ```html
 <!-- NAV-1.1 · Nav links › Nav links -->
@@ -3348,6 +3432,8 @@ Pagination, a wizard stepper, search and a side nav. Nav links are a site's top 
 
 Grouped links under the header, on a frost ruled with the dashed etch: a quiet mono label over each group, a soft rule between groups and a rail of link cells along the foot. Default holds plain links; `--headed` lines the labels up on one row and pairs with `fh-mega__link` for rich rows; `--tiles` adds a mono title and count head and holds groups of tiles.
 
+States, on its page at `#state-<key>` with sub-ID `MEG.<key>`: `default`, `hover` (`:hover`), `focus-visible` (`:focus-visible` or `:focus-within`).
+
 ```html
 <!-- MEG-1.1 · Default › Default -->
 <div class="fh-mega" style="position: relative; inset: auto; display: block; opacity: 1; translate: none; max-block-size: none; box-shadow: none" data-fh="MEG-1.1">
@@ -3394,6 +3480,8 @@ Grouped links under the header, on a frost ruled with the dashed etch: a quiet m
 
 The mobile menu: a full-width popover under the header with grouped links. Open it from the menu button below, or use the site header's drawer on a narrow viewport.
 
+States, on its page at `#state-<key>` with sub-ID `DRW.<key>`: `default`, `hover` (`:hover`), `expanded` (`[open]` or `[aria-expanded="true"]` or `[data-state="open"]`).
+
 ```html
 <!-- DRW-1.1 · Drawer › Drawer -->
 <div id="demo-drawer" popover class="fh-drawer" data-fh="DRW-1.1">
@@ -3418,6 +3506,8 @@ The mobile menu: a full-width popover under the header with grouped links. Open 
 ### DRP · Menu
 
 Every menu is rows on the size scale's control rail, one anatomy left to right: an icon, the name, a quiet note (`fh-menu__note`), a shortcut, then a check or a submenu's chevron. The context menu (`--context`, opened at the pointer by right-click, a long press or Shift+F10) is the basic menu; `data-fh-size` on any menu sets its rows. The Display menu and the Tile menu run their choices as rows too, one per line. `--rich` is the site header's short menus and every table's column display menu: a tinted tile per row, walking the root's colours (`--fh-walk-0` … `8`). On the etched frost: quiet mono labels, sans items in rows that run the menu's width, shortcuts, checkable items, soft rules between groups and a danger zone. `--inset` sets the rows in from the frame, each rounded. Positioned with CSS anchor positioning. `--context` is the same menu opened at the pointer (right-click, long press, Shift+F10) on whatever names it with `data-fh-context`, with submenus. `--tiles` is a wide menu of tiles: a mono caps head with a status pill, labelled tile grids run edge to edge, an etched pill action and an ask row that opens into a short form.
+
+States, on its page at `#state-<key>` with sub-ID `DRP.<key>`: `default`, `hover` (`:hover`), `focus-visible` (`:focus-visible` or `:focus-within`), `disabled` (`:disabled` or `[disabled]` or `[aria-disabled="true"]`), `selected` (`[aria-selected="true"]`), `checked` (`:checked` or `[aria-checked="true"]` or `[data-state="checked"]`), `expanded` (`[open]` or `[aria-expanded="true"]` or `[data-state="open"]`).
 
 ```html
 <!-- DRP-1.1 · Default › Default -->
@@ -3527,6 +3617,8 @@ Every menu is rows on the size scale's control rail, one anatomy left to right: 
 
 Native `<details>` with a shared `name`, so only one stays open. The height animates where the browser supports it.
 
+States, on its page at `#state-<key>` with sub-ID `ACC.<key>`: `default`, `focus-visible` (`:focus-visible` or `:focus-within`), `expanded` (`[open]` or `[aria-expanded="true"]` or `[data-state="open"]`), `closed` (`[aria-expanded="false"]` or `[data-state="closed"]`).
+
 ```html
 <div class="fh-accordion" data-fh="ACC">
   <details name="faq" open>
@@ -3547,6 +3639,8 @@ Native `<details>` with a shared `name`, so only one stays open. The height anim
 ### DLG · Dialog, menu, toast
 
 Native `<dialog>` and popovers, with enter and exit animations from `@starting-style`. A toast is neutral, success or danger: a title, an optional muted description, and an optional action that is the text link.
+
+States, on its page at `#state-<key>` with sub-ID `DLG.<key>`: `default`, `hover` (`:hover`), `expanded` (`[open]` or `[aria-expanded="true"]` or `[data-state="open"]`), `long-text`, `rtl` (`[dir="rtl"]` or `:dir(rtl)`). Missing (no CSS yet): `focus-visible`, `disabled`, `invalid`.
 
 ```html
 <div class="fh-hcluster" style="--fh-gap: var(--fh-space-6)">
@@ -3663,6 +3757,8 @@ What shows that something is loading, filling or full: the spinner, the skeleton
 
 Alerts, progress, meters, rings, spinners, skeletons, empty states and tooltips.
 
+States, on its page at `#state-<key>` with sub-ID `FBK.<key>`: `default`, `loading` (`[aria-busy="true"]` or `[data-state="loading"]`).
+
 ```html
 <div class="fh-grid" data-cols="2" style="--fh-grid-min: 18rem; --fh-gap: var(--fh-space-8)">
   <div class="fh-vcluster">
@@ -3693,6 +3789,8 @@ Alerts, progress, meters, rings, spinners, skeletons, empty states and tooltips.
 ### EMP · Empty state & banner
 
 Two banners on one recipe, the etched frost at one outer size: a plain line with a link, and the announcement with a tag, the news in bold and its links as ruled cells down the end, the last filled in the tone. The Notice, for a place with nothing to show yet, has its own demo below.
+
+States, on its page at `#state-<key>` with sub-ID `EMP.<key>`: `default`, `hover` (`:hover`), `focus-visible` (`:focus-visible` or `:focus-within`).
 
 ```html
 <!-- EMP-1.1 · Banner › Banner -->

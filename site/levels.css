@@ -636,6 +636,16 @@ body:has(.lv) .site-bar{background:var(--fh-color-canvas)}
 @media (max-width: 720px) { .vp-row{grid-template-columns:repeat(2,minmax(0,1fr))} }
 .sx-display--fam{overflow-wrap:normal;word-break:normal;hyphens:manual;font-size:clamp(64px,8.5vw,150px);line-height:.88}
 .vp-row--one{grid-template-columns:1fr}
+/* States (ST2, scripts/states-section.mjs): one cell per state; every stage host takes the section's levers. */
+.st-levers{display:flex;flex-wrap:wrap;gap:16px 28px;margin-block-end:20px}
+.vp-row.st-row{grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.st-cell{border-top:1px dashed var(--fh-color-etch-soft);margin-top:-1px;scroll-margin-block-start:96px}
+.st-stage{place-items:center}
+.st-host{inline-size:100%;max-inline-size:100%}
+.st-gap{text-align:center;color:var(--fh-color-text-muted)}
+.st-cell .vp-cell-h small{font-size:12px;color:var(--fh-color-text-muted)}
+.st-cell .st-aria{margin-block-start:8px}
+.st-says{margin:6px 0 0;font-size:13px}
 .vp-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
 .vp-li{display:flex;align-items:baseline;gap:10px;padding:14px 16px;border:1px dashed var(--fh-color-etch);border-radius:12px;text-decoration:none;color:inherit;background:var(--fh-color-surface)}
 .vp-li:hover{border-color:var(--fh-color-text-subtle)}

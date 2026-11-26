@@ -4,6 +4,7 @@ import { entriesOf, oneSize } from "./specimen.mjs";
 import { esc, icon, header, footer, work, familyPath, catalogPath, agentButton, agentDialog } from "./levels.mjs";
 import { itemHref, leversFromMarkup } from "./addresses.mjs";
 import { KIND } from "./levels-keys.mjs";
+import { statesSection } from "./states-section.mjs";
 
 const plain = (s = "") => String(s).replace(/<[^>]+>/g, "").replace(/&amp;/g, "&");
 const inert = (markup) => String(markup).replace(/<(a|button)\b(?![^>]*\stabindex=)/g, '<$1 tabindex="-1"');
@@ -54,6 +55,7 @@ ${crumb}
 <div class="sx-sec-h"><div><span class="sx-mono">Items</span><h2 class="sx-h3" id="cat-group-items">${siblings.length} named ${esc(g.name).toLowerCase()}</h2><p class="sx-p">Open one for the full specimen and its show levers.</p></div></div>
 <div class="vc-grid">${tiles}</div>
 </section>
+${statesSection(g.id, g.markup ?? siblings[0]?.markup ?? "", { name: g.name, links: { [whole.id]: familyPathStr, [g.id]: groupPath } })}
 ${work(l)}
 ${footer()}
 ${agentDialog()}

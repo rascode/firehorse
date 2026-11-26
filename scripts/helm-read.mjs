@@ -27,6 +27,7 @@ export function helmJson(sql) {
   if (!url) return { error: "no RASCODE__SUPABASE_DATABASE_URL" };
   const r = spawnSync("psql", [url, "-At", "-v", "ON_ERROR_STOP=1", "-c", sql], {
     encoding: "utf8",
+    maxBuffer: 64 * 1024 * 1024,
     env: { ...process.env, PGOPTIONS: "-c default_transaction_read_only=on", PGCONNECT_TIMEOUT: "5" },
   });
   if (r.error) return { error: `psql: ${r.error.code ?? r.error.message}` };

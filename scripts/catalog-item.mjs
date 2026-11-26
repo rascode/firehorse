@@ -7,6 +7,7 @@ import { LAYOUT } from "./fh-tag.mjs";
 import { esc, icon, header, footer, work, familyPath, catalogPath, agentButton, agentDialog } from "./levels.mjs";
 import { AVATAR_LEVERS, SIZE_LABELS, sizeLevers } from "./addresses.mjs";
 import { KIND } from "./levels-keys.mjs";
+import { statesSection } from "./states-section.mjs";
 
 const plain = (s = "") => String(s).replace(/<[^>]+>/g, "").replace(/&amp;/g, "&");
 const inert = (markup) => String(markup).replace(/<(a|button)\b(?![^>]*\stabindex=)/g, '<$1 tabindex="-1"');
@@ -128,6 +129,7 @@ ${dropHeldLinks(header(l))}
 ${hero}
 ${exploded ? `<div class="fam-x">${exploded}</div>` : ""}
 ${markup}
+${statesSection(v.id, unfigured, { name: v.name, links: { [famId]: familyPathStr, [g.id]: groupPath, [v.id]: itemPath } })}
 ${other}
 </div>
 ${catalogLevers(levers)}

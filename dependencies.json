@@ -38,6 +38,15 @@
       "url": "https://ajv.js.org"
     },
     {
+      "name": "axe-core",
+      "in": [
+        "core"
+      ],
+      "role": "test",
+      "why": "Accessibility check of every rendered state stage on the unit pages (test/states-site.test.mjs). Dev only; approved by Justin for ST2, 2026-11-25",
+      "url": "https://github.com/dequelabs/axe-core"
+    },
+    {
       "name": "browserslist",
       "in": [
         "core",

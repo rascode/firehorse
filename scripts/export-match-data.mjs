@@ -12,6 +12,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { writeExport } from "./helm-read.mjs";
+import { statesShown } from "./states-section.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const out = join(root, "site/match-data.json");
@@ -28,6 +29,9 @@ const valueFacets = Object.fromEntries(
 const components = (gates.components ?? [])
   .filter((c) => c.status === "live" && c.semantic_type_key)
   .map((c) => ({ id: c.id, name: c.name, layer: c.layer, semantic_type_key: c.semantic_type_key, facets: c.facets ?? [], states: c.states ?? [] }));
+// ST2: the states each family page shows in its States section, with the sub-ID and the anchor on that page. Its own
+// key, so a match from this file and one from the full exports stay the same.
+const statesShownOn = Object.fromEntries(components.map((c) => [c.id, statesShown(c.id).map(({ key, index_id, anchor, coverage }) => ({ key, index_id, anchor, coverage }))]).filter(([, s]) => s.length));
 
 const data = {
   note: "Public match data for firehorse-match and match_component, written from site/gates.json and site/rig-rules.json by scripts/export-match-data.mjs. Live families only. Do not edit; change it in Helm.",
@@ -37,6 +41,7 @@ const data = {
   layer_default_facets: rig.layer_default_facets ?? {},
   semantic_type_facets: valueFacets,
   components,
+  states_shown: statesShownOn,
 };
 const wrote = writeExport(out, data, writeFileSync);
 console.log(`export-match-data: ${components.length} live families, ${Object.keys(valueFacets).length} types with value facets → site/match-data.json${wrote ? "" : " (unchanged)"}`);

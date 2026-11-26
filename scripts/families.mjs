@@ -12,6 +12,7 @@ import { itemHref, leversFromMarkup } from "./addresses.mjs";
 import { catalogItemMain } from "./catalog-item.mjs";
 import { catalogGroupMain } from "./catalog-group.mjs";
 import { KIND } from "./levels-keys.mjs";
+import { statesSection } from "./states-section.mjs";
 
 const SIZES = [["xs", "XS"], ["sm", "S"], ["md", "M · default"], ["lg", "L"], ["xl", "XL"]];
 const plain = (s = "") => String(s).replace(/<[^>]+>/g, "").replace(/&amp;/g, "&");
@@ -215,6 +216,8 @@ ${tones}${rest}`;
 ${groups.length > 1 ? `<nav class="fh-segment" aria-label="Jump to a group" data-fh-size="sm">${groups.map((g) => `<a href="#vx-${g.id}">${esc(g.name)} <b>${g.items.length}</b></a>`).join("")}</nav>` : ""}</div>
 ${scope && !isSetting ? cards : `<div class="vx">${vgroups}</div>`}</section>`;
   const vsections = v ? variantSections() : "";
+  // States (ST2): every state of this unit from Helm, on the unit's own markup (states-section.mjs).
+  const states = statesSection(f.id, entries[0].markup, { name, links: { [whole.id]: familyPath(l, lf), ...(scope ? { [scope.g.id]: idPath(l, lf, scope.g) } : {}) } });
 
   // Notes: the agent entry's prose paragraphs (no code, no markup), less the summary the lede already shows.
   const lead = plain(f.summary).slice(0, 40);
@@ -253,6 +256,7 @@ ${ttl}
 </div>
 ${exploded ? `<div class="fam-x sx-bp">${exploded}</div>` : ""}
 ${v ? `<div class="fam-vars sx-bp">${vsections}</div>` : variants}
+${states}
 ${use}
 ${cascade}
 ${pn}
@@ -339,7 +343,7 @@ export const withFamilies = (list) => {
         file: null, rel: null, path, out: path.slice(1) + "index.html",
         meta: { path, name: lf.name, parent: p.path, tone: l.tone, icon: l.icon ?? "layers", order: p.meta.order, unlisted: true,
           title: `${lf.name} (${lf.id}) · ${l.name} · Firehorse`, description: `${plain(lf.blurb)} A Firehorse ${KIND[l.key].toLowerCase()} (${lf.id}).`,
-          styles: ["/levels.css"], scripts: ["/levels.js", "/families.js", ...(exploded ? ["/exploded-view.js"] : [])] },
+          styles: ["/levels.css"], scripts: ["/levels.js", "/families.js", "/states.js", ...(exploded ? ["/exploded-view.js"] : [])] },
         jsonld: "", after: "", release: shownStatus(lf.id), main: localAnchors(familyMain(index, l, lf, i)),
       };
       out.push(familyPage);
@@ -353,7 +357,7 @@ export const withFamilies = (list) => {
           file: null, rel: null, path: gp, out: gp.slice(1) + "index.html",
           meta: { path: gp, name: g.name, parent: path, tone: l.tone, icon: l.icon ?? "layers", order: p.meta.order, unlisted: true,
             title: `${g.name} (${g.id}) · ${lf.name} · Firehorse`, description: `${g.name}, a group of the Firehorse ${lf.name} (${g.id}).`,
-            styles: ["/levels.css"], scripts: ["/levels.js", "/families.js"] },
+            styles: ["/levels.css"], scripts: ["/levels.js", "/families.js", "/states.js"] },
           jsonld: "", after: "", release: shownStatus(g.id), main: localAnchors(catalogGroupMain(index, l, lf, g, gi, groups)),
         });
       });
@@ -366,7 +370,7 @@ export const withFamilies = (list) => {
           const vp = variantPath(l, lf, g, x);
           if (taken.has(vp)) throw new Error(`families: ${x.id} and another page share the address ${vp}`);
           taken.add(vp);
-          const itemScripts = ["/levels.js", "/families.js", "/catalog-levers.js", ...(exploded ? ["/exploded-view.js"] : [])];
+          const itemScripts = ["/levels.js", "/families.js", "/catalog-levers.js", "/states.js", ...(exploded ? ["/exploded-view.js"] : [])];
           // Page name is the item only — crumb already carries the family.
           out.push({
             file: null, rel: null, path: vp, out: vp.slice(1) + "index.html",

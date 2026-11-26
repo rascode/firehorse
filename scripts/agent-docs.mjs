@@ -4,6 +4,7 @@
 import { allMain, pages, indexSources } from "./pages.mjs";
 import { releasePages } from "./release.mjs";
 import { plan } from "./builds.mjs";
+import { statesShown } from "./states-section.mjs";
 import { readFileSync, writeFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -32,8 +33,18 @@ const familyBlock = (f) => {
   const code = f.variants?.length
     ? f.variants.map((v) => `<!-- ${v.id} · ${groupName.has(v.group) ? `${groupName.get(v.group)} › ` : ""}${v.name} -->\n${clean(v.markup)}`).join("\n\n")
     : clean(f.markup ?? blocks.find((b) => ids[b.title] === f.id)?.code ?? "");
-  return { title: f.name, id: f.id, note, code };
+  return { title: f.name, id: f.id, note: [note, statesLine(f.id)].filter(Boolean).join("\n\n"), code };
 };
+// States (ST2): what the unit page's States section shows, from Helm (site/unit-states.json): each state with what
+// switches it on, its anchor and sub-ID; missing ones named, so an agent builds every state, not the happy path.
+function statesLine(id) {
+  const shown = statesShown(id);
+  if (!shown.length) return "";
+  const on = (s) => (s.trigger.length ? ` (${s.trigger.map((t) => `\`${t}\``).join(" or ")})` : "");
+  const drawn = shown.filter((s) => s.coverage !== "missing");
+  const missing = shown.filter((s) => s.coverage === "missing");
+  return `States, on its page at \`#state-<key>\` with sub-ID \`${id}.<key>\`: ${drawn.map((s) => `\`${s.key}\`${on(s)}`).join(", ")}.${missing.length ? ` Missing (no CSS yet): ${missing.map((s) => `\`${s.key}\``).join(", ")}.` : ""}`;
+}
 const familyBlocks = fams.map(familyBlock);
 const extra = blocks.filter((b) => !ids[b.title]).map((b) => ({ ...b, code: clean(b.code) }));
 // Class index rows: a row every class of which is held (release.json, through the build plan) is not listed.

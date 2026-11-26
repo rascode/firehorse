@@ -5615,6 +5615,14 @@
       color: var(--fh-color-success);
     }
 
+    &:has(:where(input, textarea, select, .fh-input-group):where(:hover):where(:not(:disabled, :focus))) > :is(label, .fh-field__label) {
+      color: var(--fh-color-text);
+    }
+
+    &:has(:where(input, textarea, select, button):where(:focus-visible)) > :is(label, .fh-field__label), &:has(:where(input, textarea, select, .fh-input-group):where(:active):where(:not(:disabled))) > :is(label, .fh-field__label) {
+      color: var(--fh-color-text-strong);
+    }
+
     &:has(:user-invalid, [aria-invalid="true"]) > :is(label, .fh-field__label) {
       color: var(--fh-color-danger);
     }

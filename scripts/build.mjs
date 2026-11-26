@@ -15,6 +15,8 @@ execFileSync(process.execPath, [join(root, "scripts/export-rig.mjs")], { stdio: 
 execFileSync(process.execPath, [join(root, "scripts/check-deps.mjs")], { stdio: "inherit" });
 // Build gates from Helm: refresh site/gates.json now; they are checked once the Index is written (below).
 execFileSync(process.execPath, [join(root, "scripts/export-gates.mjs")], { stdio: "inherit" });
+// Every public unit's states (ST2): the States section of each unit page and the states the agent docs list.
+execFileSync(process.execPath, [join(root, "scripts/export-states.mjs")], { stdio: "inherit" });
 // The public part of the two exports (live families only) that firehorse-match and match_component read in an npm install.
 execFileSync(process.execPath, [join(root, "scripts/export-match-data.mjs")], { stdio: "inherit" });
 const src = join(root, "src");
