@@ -272,6 +272,16 @@ const RESOURCE_READS = {
     return { source: "release", total: items.length, items };
   },
   "firehorse.rig.tiers.list": async (env) => ({ source: "release", items: (await resources(env)).rig_tiers }),
+  "firehorse.states.list": async (env, input) => {
+    const items = (await resources(env)).states.filter((x) => matchesQuery(input.query, x.key, x.label, x.description, ...x.aliases)
+      && (!input.group || x.group_key === input.group) && (!input.kind || x.kind === input.kind) && (!input.scope || x.scope === input.scope));
+    return { source: "release", total: items.length, items };
+  },
+  "firehorse.states.get": async (env, { id }) => {
+    const state = (await resources(env)).states.find((x) => x.key === id);
+    if (!state) throw new EdgeError(404, `No state ${id}.`);
+    return { source: "release", state };
+  },
   "firehorse.levers.get": async (env, { id }) => {
     const l = (await resources(env)).levers.find((x) => x.key === id);
     if (!l) throw new EdgeError(404, `No Firehorse lever ${id} is live in the last published release.`);
