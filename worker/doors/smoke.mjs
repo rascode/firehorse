@@ -117,9 +117,9 @@ for (const op of reads) {
       lines.push(`ok   ${name}: refused as expected, 403 on REST and MCP (the key's person lacks the grant)`);
       continue;
     }
-    // A signed-in example names one person's row (an import, a board). Where this database does not have it, both doors
+    // An example names one row (an import, a board, a slot, a token). Where this database does not have it, both doors
     // answering 404 not_found the same way shows the operation works; the row is data, not the door (C6g, 2026-11-27).
-    if (op.access === "signed_in" && res.status === 404 && body?.code === "not_found" && viaMcp?.isError && viaMcp?._meta?.["rascode/problem"]?.status === 404) {
+    if (res.status === 404 && body?.code === "not_found" && viaMcp?.isError && viaMcp?._meta?.["rascode/problem"]?.status === 404) {
       absent.push(`${name}: the example's row is not in this database (404 not_found on REST and MCP)`);
       lines.push(`ok   ${name}: example row absent here, 404 not_found on REST and MCP`);
       continue;
