@@ -1,6 +1,6 @@
 # Firehorse Index
 
-> Every Firehorse component, group and variant has a stable ID, v1.0.0-beta.1. People
+> Every Firehorse component, group and variant has a stable ID, v1.0.0-beta.2. People
 > name what they want by ID instead of describing it ("use CHP-1.3", "swap the
 > pricing badge for TIR"). Look the ID up here and use the markup exactly.
 > Generated from https://firehorse.design. Rules: [system.md](system.md). Full markup for each
