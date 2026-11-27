@@ -122,7 +122,12 @@ const siteEnv = {
 };
 const served = loadManifest();
 const edgeReads = served.operations.filter((o) => o.runtime === "edge");
-expect(edgeReads.length === 21 && edgeReads.every((o) => o.access === "public" && o.signed_in_runtime === "core"), "21 public component reads are edge for public callers, core for signed-in ones");
+const componentReads = edgeReads.filter((o) => o.slug.startsWith("firehorse.components."));
+expect(componentReads.length === 21 && edgeReads.every((o) => o.access === "public" && o.signed_in_runtime === "core"), "21 public component reads (and every other edge read) are edge for public callers, core for signed-in ones");
+// C6f: the other resources' public reads at the edge too, from areas.json resources.
+for (const slug of ["firehorse.themes.list", "firehorse.themes.get", "firehorse.themes.lever_values.get", "firehorse.levers.list", "firehorse.levers.get"]) {
+  expect(edgeReads.some((o) => o.slug === slug), `${slug} is an edge read`);
+}
 calls.length = 0;
 for (const op of edgeReads) {
   for (const ex of op.examples) {
@@ -132,7 +137,9 @@ for (const op of edgeReads) {
     expect(res.status === 200 && body.source === "release", `${op.slug} [${ex.name}] at the edge: ${res.status} ${body.source ?? body.detail}`);
   }
 }
-expect(calls.length === 0, "no public component read reached the core");
+expect(calls.length === 0, "no public read reached the core");
+res = await routeDoors(req("/api/v1/firehorse/themes/no-such-theme"), siteEnv, {}, served);
+expect(res.status === 404 && res.headers.get("content-type") === "application/problem+json", "a theme not live in the release: 404 Problem Details at the edge");
 res = await routeDoors(req("/api/v1/firehorse/components/CAR/rules/effective"), siteEnv, {}, served);
 body = await res.json();
 expect(body.unit_id === "CAR" && body.rules.length > 0 && typeof body.rules[0].rule?.key === "string", "effective rules carry their rule rows from areas.json");

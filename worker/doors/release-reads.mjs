@@ -184,8 +184,56 @@ async function get(env, input) {
   return { source: "release", component: u.row, areas: AREAS.map(([key, label]) => ({ key, label, href: `${href}/${key}` })), included };
 }
 
+// ── the other resources (C6f): areas.json `resources`, as firehorse-themes-api.ts answers a public caller ─────────
+
+async function resources(env) {
+  const r = (await releaseAreas(env)).resources;
+  if (!r) throw new EdgeError(503, "The release's areas.json has no resources: run the Firehorse build (scripts/export-areas.mjs).");
+  return r;
+}
+const matchesQuery = (query, ...texts) => {
+  const q = typeof query === "string" ? query.trim().toLowerCase() : "";
+  return !q || texts.some((t) => (t ?? "").toLowerCase().includes(q));
+};
+function pageOf(rows, input) {
+  const limit = Math.min(Math.max(1, Math.trunc(input.limit ?? 100)), 1000);
+  const offset = Math.max(0, Math.trunc(input.offset ?? 0));
+  return { total: rows.length, items: rows.slice(offset, offset + limit) };
+}
+const themeRow = ({ lever_values: _v, templates: _t, ...row }) => row;
+const leverRow = ({ bindings: _b, ...row }) => row;
+async function releaseTheme(env, key) {
+  const t = (await resources(env)).themes.find((x) => x.key === key);
+  if (!t) throw new EdgeError(404, `No Firehorse theme ${key} is live in the last published release.`);
+  return t;
+}
+
+const RESOURCE_READS = {
+  "firehorse.themes.list": async (env, input) => {
+    const rows = (await resources(env)).themes.map(themeRow)
+      .filter((t) => matchesQuery(input.query, t.key, t.label, t.description) && (!input.kind || t.kind === input.kind) && (!input.status || t.status === input.status));
+    return { source: "release", ...pageOf(rows, input) };
+  },
+  "firehorse.themes.get": async (env, { id }) => {
+    const t = await releaseTheme(env, id);
+    return { source: "release", theme: themeRow(t), lever_values: t.lever_values, templates: t.templates };
+  },
+  "firehorse.themes.lever_values.get": async (env, { id }) => ({ key: id, source: "release", items: (await releaseTheme(env, id)).lever_values }),
+  "firehorse.levers.list": async (env, input) => {
+    const rows = (await resources(env)).levers.map(leverRow).filter((l) => matchesQuery(input.query, l.key, l.label, l.description)
+      && (!input.level_key || l.level_key === input.level_key) && (!input.family || l.family_slug === input.family) && (!input.status || l.status === input.status));
+    return { source: "release", ...pageOf(rows, input) };
+  },
+  "firehorse.levers.get": async (env, { id }) => {
+    const l = (await resources(env)).levers.find((x) => x.key === id);
+    if (!l) throw new EdgeError(404, `No Firehorse lever ${id} is live in the last published release.`);
+    return { source: "release", lever: leverRow(l), bindings: l.bindings };
+  },
+};
+
 /** The edge handlers by operation slug: each (env, input) to its answer, or an EdgeError. */
 export const releaseReads = {
+  ...RESOURCE_READS,
   "firehorse.components.list": list,
   "firehorse.components.get": get,
   "firehorse.components.code.get": code,
