@@ -1,112 +1,81 @@
-import { checkAccess, resolveRestCaller, callerFromMcpContext } from "./auth.mjs";
+// One path for both doors (C5b): the tier check, the public rate limit, then the operation's runtime: edge runs here
+// (edge-handlers.mjs), core is forwarded to the rascode-api Worker (core.mjs), whose C4 guard and C5 dispatcher decide
+// the rest and write the one call log.
+import { checkAccess, restCredential } from "./auth.mjs";
+import { callCore } from "./core.mjs";
 import { runEdgeHandler } from "./edge-handlers.mjs";
-import { notFound, unauthorized, methodNotAllowed } from "./problem.mjs";
-import { enforcePublicRateLimit } from "./rate-limit.mjs";
+import { findOperation } from "./manifest.mjs";
+import { badRequest, methodNotAllowed, notFound, problemResponse, rateLimited, unauthenticated } from "./problem.mjs";
+import { overPublicLimit } from "./rate-limit.mjs";
 
-const json = (body, status = 200) =>
-  new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json" } });
+const json = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json" } });
 
-/** @param {Record<string, unknown>} env @param {import("./manifest.mjs").loadManifest extends Function ? ReturnType<typeof import("./manifest.mjs").loadManifest> : unknown} manifest @param {{ slug: string, runtime?: string, access?: string, method?: string, segments?: string[] }} operation @param {{ kind: string, subject?: string }} caller @param {unknown} input @param {Request} request */
-export async function dispatchOperation(env, manifest, operation, caller, input, request) {
-  const access = checkAccess(operation, caller);
+/**
+ * Run one operation for a credential: { ok: true, status, output } or { ok: false, status, problem }.
+ * @param {{ door: "rest" | "mcp", confirmed?: boolean, idempotencyKey?: string | null }} options
+ */
+export async function runOperation(env, request, manifest, op, credential, input, options) {
+  const access = checkAccess(op, credential);
   if (!access.allow) {
-    if (access.status === 404) return notFound(env, manifest);
-    return unauthorized(env, manifest);
+    const p = access.status === 404 ? notFound(env) : unauthenticated(env, credential.kind === "invalid" ? "That bearer is not a Rascode API key (rascode_...)." : undefined);
+    return { ok: false, status: p.status, problem: p };
   }
-
-  const limited = await enforcePublicRateLimit(request, env, operation, manifest);
-  if (limited) return limited;
-
-  if (operation.runtime === "core") {
-    const base = String(env.CORE_API_URL || "https://api.rascode.dev").replace(/\/$/, "");
-    const path = (operation.segments || []).join("/");
-    const url = `${base}/v1/${path}`;
-    const headers = {
-      "content-type": "application/json",
-      "x-caller-kind": caller.kind,
-      ...(caller.subject ? { "x-caller-subject": caller.subject } : {}),
-      "user-agent": request.headers.get("user-agent") || "firehorse-doors",
-    };
-    try {
-      const init = {
-        method: operation.method || "GET",
-        headers,
-        ...(operation.method && operation.method !== "GET" ? { body: JSON.stringify(input ?? {}) } : {}),
-      };
-      const res = await fetch(url, init);
-      const body = await res.json().catch(() => ({}));
-      if (!res.ok) {
-        if (res.status === 401 || res.status === 403) return unauthorized(env, manifest);
-        return json(body, res.status);
-      }
-      return json(body, res.status);
-    } catch {
-      if (env.DOORS_CORE_STUB === "true" || !env.CORE_API_URL) {
-        return json({
-          subject: caller.subject || "sample-user",
-          tier: "signed_in",
-          stub: true,
-        });
-      }
-      return json({ error: "core_unreachable" }, 502);
-    }
+  if (await overPublicLimit(request, env, op)) return { ok: false, status: 429, problem: rateLimited(env) };
+  if (op.runtime === "edge") {
+    const output = await runEdgeHandler(op.slug, input);
+    return output ? { ok: true, status: 200, output } : { ok: false, status: 404, problem: notFound(env, `No edge handler for ${op.slug} in this Worker.`) };
   }
-
-  const output = await runEdgeHandler(operation.slug, input);
-  return json(output);
+  return callCore(env, request, { appKey: manifest.application, slug: op.slug, credential, input, door: options.door, confirmed: options.confirmed === true, idempotencyKey: options.idempotencyKey ?? null });
 }
 
-/** @param {import("./manifest.mjs").loadManifest extends Function ? ReturnType<typeof import("./manifest.mjs").loadManifest> : unknown} manifest @param {string} method @param {string} pathname */
-export function matchOperation(manifest, method, pathname) {
-  const prefix = "/api/v1/";
-  if (!pathname.startsWith(prefix)) return null;
-  const rest = pathname.slice(prefix.length).replace(/\/$/, "");
-  for (const op of manifest.operations || []) {
-    const segs = (op.segments || []).join("/");
-    const matchPath = rest === segs || (rest === "" && segs === "");
-    if (!matchPath) continue;
-    const opMethod = (op.method || "GET").toUpperCase();
-    if (opMethod !== method.toUpperCase() && method !== "OPTIONS") continue;
-    return op;
+/** A query value as JSON when it parses (numbers, booleans, objects), else the string. */
+function queryValue(v) {
+  try {
+    return JSON.parse(v);
+  } catch {
+    return v;
   }
-  return null;
 }
 
-/** @param {Request} request @param {Record<string, unknown>} env @param {ReturnType<typeof import("./manifest.mjs").loadManifest>} manifest */
-export async function handleRestOperation(request, env, manifest) {
-  const url = new URL(request.url);
-  if (url.pathname === "/api/v1/openapi.json") {
-    const { getOpenapiDocument } = await import("./manifest.mjs");
-    return json(getOpenapiDocument(manifest));
-  }
-
-  const operation = matchOperation(manifest, request.method, url.pathname);
-  if (!operation) return notFound(env, manifest);
-
-  if (request.method.toUpperCase() !== (operation.method || "GET").toUpperCase()) {
-    if (request.method === "OPTIONS") {
-      return new Response(null, {
-        status: 204,
-        headers: {
-          allow: operation.method || "GET",
-          "access-control-allow-methods": operation.method || "GET",
-          "access-control-allow-origin": "*",
-        },
-      });
-    }
-    return methodNotAllowed(env, manifest);
-  }
-
-  const caller = resolveRestCaller(request, env);
+/** The input of a GET, as the C5 REST door reads it: `input` as JSON, then any other parameter on top. */
+export function queryInput(params) {
   let input = {};
-  if (request.method !== "GET" && request.method !== "HEAD") {
-    try {
-      input = await request.json();
-    } catch {
-      input = {};
-    }
+  const raw = params.get("input");
+  if (raw !== null) {
+    const parsed = queryValue(raw);
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return null;
+    input = parsed;
   }
-  return dispatchOperation(env, manifest, operation, caller, input, request);
+  for (const [k, v] of params) if (k !== "input") input[k] = queryValue(v);
+  return input;
 }
 
-export { callerFromMcpContext, resolveRestCaller, checkAccess };
+async function bodyInput(request) {
+  const text = await request.text();
+  try {
+    const parsed = text.trim() ? JSON.parse(text) : {};
+    return parsed && typeof parsed === "object" && !Array.isArray(parsed) ? parsed : null;
+  } catch {
+    return null;
+  }
+}
+
+/** The REST door: /api/v1/openapi.json, then one route per served operation. */
+export async function handleRest(request, env, manifest) {
+  const url = new URL(request.url);
+  if (url.pathname === `${manifest.api_base}/openapi.json` && request.method === "GET") return json(manifest.openapi);
+  const found = findOperation(manifest, request.method, url.pathname);
+  if (!found) return problemResponse(notFound(env, `No operation at ${url.pathname}.`));
+  if (found.allow) {
+    if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: { allow: found.allow.join(", ") } });
+    return problemResponse(methodNotAllowed(env, found.allow), { allow: found.allow.join(", ") });
+  }
+  const input = request.method === "GET" ? queryInput(url.searchParams) : await bodyInput(request);
+  if (!input) return problemResponse(badRequest(env, "The input must be a JSON object."));
+  const result = await runOperation(env, request, manifest, found.op, restCredential(request), input, {
+    door: "rest",
+    confirmed: request.headers.get("confirm")?.toLowerCase() === "true",
+    idempotencyKey: request.headers.get("idempotency-key"),
+  });
+  return result.ok ? json(result.output) : problemResponse(result.problem);
+}

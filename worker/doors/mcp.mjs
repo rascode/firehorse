@@ -1,58 +1,45 @@
-import { McpServer } from "@modelcontextprotocol/server";
+// The MCP door (C5b): Streamable HTTP through the Cloudflare Agents SDK's stateless handler. tools/list is the
+// manifest's tools as generated (their JSON Schemas verbatim, so the low-level Server, not McpServer's zod tools);
+// tools/call runs the same path as REST (dispatch.mjs). As in C5, confirm and the idempotency key travel in _meta
+// (rascode/confirm, rascode/idempotencyKey), and a refusal is an isError result carrying the Problem Details.
+import { Server } from "@modelcontextprotocol/server";
 import { createMcpHandler } from "agents/mcp/server";
-import { z } from "zod/v4";
-import { callerFromMcpContext, checkAccess } from "./auth.mjs";
-import { dispatchOperation } from "./dispatch.mjs";
-import { servableOperations } from "./manifest.mjs";
+import { runOperation } from "./dispatch.mjs";
+import { operationByTool, servableOperations } from "./manifest.mjs";
 
-/**
- * @param {ReturnType<typeof import("./manifest.mjs").loadManifest>} manifest
- * @param {Record<string, unknown>} env
- */
-export function createDoorsMcpFactory(manifest, env) {
-  return function createServer(context) {
-    const server = new McpServer({
-      name: `${manifest.application || "firehorse"}-doors`,
-      version: "0.0.0-sample",
-    });
+export const CONFIRM_META = "rascode/confirm";
+export const IDEMPOTENCY_META = "rascode/idempotencyKey";
+export const PROBLEM_META = "rascode/problem";
 
-    const caller = callerFromMcpContext(context);
-
-    for (const op of servableOperations(manifest)) {
-      const toolName = op.mcp?.name;
-      if (!toolName) continue;
-      server.registerTool(
-        toolName,
+/** A Fetch handler for /mcp, for one caller's credential. */
+export function mcpHandler(env, manifest, credential) {
+  const tools = servableOperations(manifest).map((op) => op.tool);
+  return (request, workerEnv, ctx) => {
+    const factory = () => {
+      const server = new Server(
+        { name: `${manifest.application}-doors`, version: "1.0.0" },
         {
-          description: op.mcp.description || op.slug,
-          inputSchema: z.object({}).passthrough(),
-          annotations: op.mcp.annotations || {},
-        },
-        async (input) => {
-          const access = checkAccess(op, caller);
-          if (!access.allow) {
-            const msg =
-              access.reason === "unauthorized"
-                ? "This operation requires sign-in."
-                : "Operation not found.";
-            return { content: [{ type: "text", text: JSON.stringify({ error: msg, code: access.reason }) }], isError: true };
-          }
-          const fakeRequest = new Request("https://doors.internal/mcp", { method: "POST" });
-          const res = await dispatchOperation(env, manifest, op, caller, input, fakeRequest);
-          const text = await res.text();
-          return {
-            content: [{ type: "text", text }],
-            isError: res.status >= 400,
-          };
+          capabilities: { tools: { listChanged: false } },
+          instructions: `Every tool is a ${manifest.application} capability operation, generated from its rows. Destructive tools need _meta ${CONFIRM_META}: true; writes need _meta ${IDEMPOTENCY_META}.`,
         },
       );
-    }
-    return server;
+      server.setRequestHandler("tools/list", async () => ({ tools }));
+      server.setRequestHandler("tools/call", async (req) => {
+        const params = req.params || {};
+        const op = operationByTool(manifest, params.name);
+        if (!op) return { isError: true, content: [{ type: "text", text: `Unknown tool: ${params.name}` }] };
+        const meta = params._meta && typeof params._meta === "object" ? params._meta : {};
+        const args = params.arguments && typeof params.arguments === "object" && !Array.isArray(params.arguments) ? params.arguments : {};
+        const result = await runOperation(env, request, manifest, op, credential, args, {
+          door: "mcp",
+          confirmed: meta[CONFIRM_META] === true,
+          idempotencyKey: typeof meta[IDEMPOTENCY_META] === "string" ? meta[IDEMPOTENCY_META] : null,
+        });
+        if (result.ok) return { content: [{ type: "text", text: JSON.stringify(result.output) }], structuredContent: result.output };
+        return { isError: true, content: [{ type: "text", text: JSON.stringify(result.problem) }], _meta: { [PROBLEM_META]: result.problem } };
+      });
+      return server;
+    };
+    return createMcpHandler(factory, { route: "/mcp" })(request, workerEnv, ctx);
   };
-}
-
-/** @param {ReturnType<typeof import("./manifest.mjs").loadManifest>} manifest @param {Record<string, unknown>} env */
-export function createMcpHttpHandler(manifest, env) {
-  const factory = createDoorsMcpFactory(manifest, env);
-  return createMcpHandler(factory, { route: "/mcp" });
 }
