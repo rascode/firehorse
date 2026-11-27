@@ -34,6 +34,22 @@ export async function callCore(env, request, call) {
   return { ok: false, status: 503, problem: coreUnavailable(env) };
 }
 
+/**
+ * A contract route the site does not hold (C5d: older versions, the changes feed) from the core doors:
+ * { status, headers, body }, or null when the core is not reachable.
+ * @param {{ appKey: string, path: string, url: string, ifNoneMatch?: string | null }} req
+ */
+export async function contractCore(env, req) {
+  const dev = devUrl(env);
+  try {
+    if (dev) return await viaDev(dev, "contract", req);
+    if (env.CORE && typeof env.CORE.contract === "function") return await env.CORE.contract(req);
+  } catch {
+    return null;
+  }
+  return null;
+}
+
 /** The person behind a Rascode API key ({ personId }), or null: how the OAuth consent page signs the person in. */
 export async function identifyCore(env, request, token) {
   const dev = devUrl(env);

@@ -2,6 +2,7 @@
 // (edge-handlers.mjs), core is forwarded to the rascode-api Worker (core.mjs), whose C4 guard and C5 dispatcher decide
 // the rest and write the one call log.
 import { checkAccess, restCredential } from "./auth.mjs";
+import { handleContract } from "./contract.mjs";
 import { callCore } from "./core.mjs";
 import { runEdgeHandler } from "./edge-handlers.mjs";
 import { findOperation } from "./manifest.mjs";
@@ -60,10 +61,11 @@ async function bodyInput(request) {
   }
 }
 
-/** The REST door: /api/v1/openapi.json, then one route per served operation. */
+/** The REST door: the contract routes (contract.mjs: /api/v1/openapi.json, versions, changes), then one route per served operation. */
 export async function handleRest(request, env, manifest) {
   const url = new URL(request.url);
-  if (url.pathname === `${manifest.api_base}/openapi.json` && request.method === "GET") return json(manifest.openapi);
+  const contract = await handleContract(request, env, manifest);
+  if (contract) return contract;
   const found = findOperation(manifest, request.method, url.pathname);
   if (!found) return problemResponse(notFound(env, `No operation at ${url.pathname}.`));
   if (found.allow) {

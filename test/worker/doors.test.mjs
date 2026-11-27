@@ -31,6 +31,12 @@ const env = {
     async identify(token) {
       return token === KEY ? { personId: "p-1" } : null;
     },
+    async contract(c) {
+      calls.push({ contract: c.path });
+      if (c.path === "/openapi/2.json") return { status: 200, headers: { "content-type": "application/json" }, body: JSON.stringify({ openapi: "3.1.0", info: { version: "2" } }) };
+      if (c.path === "/changes") return { status: 200, headers: { "content-type": "application/json" }, body: JSON.stringify({ application: c.appKey, versions: [] }) };
+      return { status: 404, headers: { "content-type": "application/problem+json" }, body: "{}" };
+    },
   },
 };
 
@@ -73,6 +79,19 @@ res = await routeDoors(req("/api/v1/nothing"), env, {}, sample);
 expect(res.status === 404, "unknown: 404");
 res = await handleRest(req("/api/v1/openapi.json"), env, sample);
 expect(res.status === 200 && (await res.json()).openapi === "3.1.0", "openapi.json served from the manifest");
+// The contract (C5d): ETag and 304, this site's version from the manifest, others and the feed from the core.
+const etag = sample.contract.etag;
+expect(res.headers.get("etag") === etag && res.headers.get("x-contract-version") === "3", "openapi.json carries the contract ETag and version");
+res = await handleRest(req("/api/v1/openapi.json", { headers: { "if-none-match": etag } }), env, sample);
+expect(res.status === 304 && (await res.text()) === "", "If-None-Match with the ETag answers 304");
+res = await handleRest(req("/api/v1/openapi.json", { headers: { "if-none-match": '"other"' } }), env, sample);
+expect(res.status === 200, "another ETag gets the document");
+res = await handleRest(req("/api/v1/openapi/3.json"), env, sample);
+expect(res.status === 200 && res.headers.get("etag") === etag, "this site's version is served from the manifest");
+res = await handleRest(req("/api/v1/openapi/2.json"), env, sample);
+expect(res.status === 200 && (await res.json()).info.version === "2", "an older version comes from the core");
+res = await handleRest(req("/api/v1/changes"), env, sample);
+expect(res.status === 200 && (await res.json()).application === "firehorse", "the changes feed comes from the core");
 expect((await routeDoors(req("/elsewhere"), env, {}, sample)) === null, "other paths are not the doors'");
 
 // The served manifest passes the deploy check.
