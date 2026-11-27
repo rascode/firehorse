@@ -28,7 +28,8 @@ const check = (ok, line) => {
   lines.push(`${ok ? "ok  " : "FAIL"} ${line}`);
   if (!ok) failures.push(line);
 };
-const restUrl = (op, input) => `${base}${manifest.api_base}${op.path}${op.method === "GET" ? `?input=${encodeURIComponent(JSON.stringify(input))}` : ""}`;
+const fill = (op, input) => op.path.replace(/\{([^}]+)\}/g, (_m, f) => encodeURIComponent(String(input?.[f] ?? "")));
+const restUrl = (op, input) => `${base}${manifest.api_base}${fill(op, input)}${op.method === "GET" ? `?input=${encodeURIComponent(JSON.stringify(input))}` : ""}`;
 const rest = (op, input, auth) =>
   fetch(restUrl(op, input), {
     method: op.method,

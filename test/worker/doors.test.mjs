@@ -46,6 +46,19 @@ expect(servableOperations(sample).length === 2, "a held operation is not servabl
 expect(findOperation(sample, "GET", "/api/v1/catalog/summary")?.op?.slug === "index-summary", "GET route matches");
 expect(findOperation(sample, "POST", "/api/v1/catalog/summary")?.allow?.[0] === "GET", "wrong method gives allow");
 expect(findOperation(sample, "GET", "/api/v1/draft/spec") === null, "held route is not found");
+// C5f: a {id} route captures the id, and a literal route wins over a template.
+const templated = {
+  api_base: "/api/v1",
+  operations: [
+    { slug: "css-get", path: "/firehorse/components/{id}/code/css", method: "GET", access: "public" },
+    { slug: "get", path: "/firehorse/components/{id}", method: "GET", access: "public" },
+    { slug: "sets", path: "/firehorse/components/sets", method: "GET", access: "public" },
+  ],
+};
+expect(findOperation(templated, "GET", "/api/v1/firehorse/components/c%201/code/css")?.fields?.id === "c 1", "a {id} route captures the id");
+expect(findOperation(templated, "GET", "/api/v1/firehorse/components/sets")?.op?.slug === "sets", "a literal route wins over a template");
+expect(findOperation(templated, "GET", "/api/v1/firehorse/components/c2")?.op?.slug === "get", "a template matches any other id");
+expect(findOperation(templated, "DELETE", "/api/v1/firehorse/components/c2")?.allow?.[0] === "GET", "a template with the wrong method gives allow");
 expect(JSON.stringify(queryInput(new URLSearchParams("input=%7B%22a%22%3A1%7D&b=2"))) === '{"a":1,"b":2}', "GET input from input= and parameters");
 
 // The sign-in layer and the tier check.

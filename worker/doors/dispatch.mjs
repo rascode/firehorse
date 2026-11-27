@@ -72,8 +72,10 @@ export async function handleRest(request, env, manifest) {
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: { allow: found.allow.join(", ") } });
     return problemResponse(methodNotAllowed(env, found.allow), { allow: found.allow.join(", ") });
   }
-  const input = request.method === "GET" ? queryInput(url.searchParams) : await bodyInput(request);
+  // C5f: GET and DELETE read the query, writes the body; a path field ({id}) wins over the same key in either.
+  const input = request.method === "GET" || request.method === "DELETE" ? queryInput(url.searchParams) : await bodyInput(request);
   if (!input) return problemResponse(badRequest(env, "The input must be a JSON object."));
+  Object.assign(input, found.fields);
   const result = await runOperation(env, request, manifest, found.op, restCredential(request), input, {
     door: "rest",
     confirmed: request.headers.get("confirm")?.toLowerCase() === "true",
