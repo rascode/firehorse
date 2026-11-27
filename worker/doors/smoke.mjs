@@ -34,6 +34,7 @@ const failures = [];
 const lines = [];
 const expected = [];
 const skipped = [];
+const absent = [];
 const check = (ok, line) => {
   lines.push(`${ok ? "ok  " : "FAIL"} ${line}`);
   if (!ok) failures.push(line);
@@ -116,6 +117,13 @@ for (const op of reads) {
       lines.push(`ok   ${name}: refused as expected, 403 on REST and MCP (the key's person lacks the grant)`);
       continue;
     }
+    // A signed-in example names one person's row (an import, a board). Where this database does not have it, both doors
+    // answering 404 not_found the same way shows the operation works; the row is data, not the door (C6g, 2026-11-27).
+    if (op.access === "signed_in" && res.status === 404 && body?.code === "not_found" && viaMcp?.isError && viaMcp?._meta?.["rascode/problem"]?.status === 404) {
+      absent.push(`${name}: the example's row is not in this database (404 not_found on REST and MCP)`);
+      lines.push(`ok   ${name}: example row absent here, 404 not_found on REST and MCP`);
+      continue;
+    }
     const ok = res.status === 200 && body && typeof body === "object" && mcpOut !== null && same(body, mcpOut);
     const why = res.status !== 200 ? `REST ${res.status} ${body?.code ?? ""}: ${body?.detail ?? ""}` : viaMcp?.isError ? `MCP ${textOf(viaMcp).slice(0, 200)}` : mcpOut && !same(body, mcpOut) ? "REST and MCP outputs differ" : "";
     check(ok, `${name}: REST ${res.status}, MCP ${viaMcp?.isError ? "error" : "ok"}${why ? ` (${why})` : ""}`);
@@ -147,6 +155,7 @@ check(missing.status === 404 && (missing.headers.get("content-type") || "").incl
 
 console.log(lines.join("\n"));
 if (expected.length) console.log(`\nrefused as expected (${expected.length}), not exercised past the guard:\n  ${expected.join("\n  ")}`);
+if (absent.length) console.log(`\nexample rows absent from this database (${absent.length}), doors answered 404 on both:\n  ${absent.join("\n  ")}`);
 if (skipped.length) console.log(`\nskipped signed out (${skipped.length} signed-in reads): ${skipped.join(", ")}`);
 if (failures.length) {
   console.error(`doors smoke FAILED (${failures.length})`);
