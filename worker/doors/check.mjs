@@ -4,8 +4,9 @@
 // the Worker cannot serve. Exit 1 on any problem.
 //   - every operation: a path, a method, a tool named, runtime edge or core, access public or signed_in (never held);
 //   - routes and tool names unique; every read operation has an example (the smoke check runs them);
-//   - an edge operation is public and has its handler in edge-handlers.mjs;
-//   - core operations need the CORE service binding in wrangler.jsonc, and DOORS_CORE_DEV_URL is never a deployed var.
+//   - an edge operation is public and has its handler in edge-handlers.mjs; signed-in callers run on core (C6e);
+//   - core calls (core operations, and signed-in callers of edge ones) need the CORE service binding in wrangler.jsonc,
+//     and DOORS_CORE_DEV_URL is never a deployed var.
 import { readFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -36,9 +37,12 @@ for (const op of manifest.operations || []) {
   if (op.kind === "read" && !op.examples?.length) problems.push(`${at}: a read operation with no example`);
   if (op.runtime === "edge" && op.access !== "public") problems.push(`${at}: an edge operation must be public (the core guard does not see it)`);
   if (op.runtime === "edge" && !hasEdgeHandler(op.slug)) problems.push(`${at}: edge, but edge-handlers.mjs has no handler`);
+  if ((op.signed_in_runtime ?? "core") !== "core") problems.push(`${at}: signed_in_runtime ${op.signed_in_runtime}, not core (a signed-in caller always runs on core)`);
 }
 const core = (manifest.operations || []).filter((o) => o.runtime === "core").length;
-if (core && !/"binding"\s*:\s*"CORE"/.test(wrangler)) problems.push(`${core} core operation(s), but wrangler.jsonc binds no CORE service`);
+// Signed-in callers of an edge operation go to core too (C6e), so any served operation needs the binding.
+const forwarded = (manifest.operations || []).length;
+if (forwarded && !/"binding"\s*:\s*"CORE"/.test(wrangler)) problems.push(`${forwarded} operation(s) forward signed-in callers to core, but wrangler.jsonc binds no CORE service`);
 if (/"DOORS_CORE_DEV_URL"\s*:/.test(wrangler)) problems.push("wrangler.jsonc sets DOORS_CORE_DEV_URL: it is for wrangler dev --var only");
 
 if (problems.length) {
