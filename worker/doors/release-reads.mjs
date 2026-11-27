@@ -200,6 +200,7 @@ function pageOf(rows, input) {
   const offset = Math.max(0, Math.trunc(input.offset ?? 0));
   return { total: rows.length, items: rows.slice(offset, offset + limit) };
 }
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const themeRow = ({ lever_values: _v, templates: _t, ...row }) => row;
 const leverRow = ({ bindings: _b, ...row }) => row;
 async function releaseTheme(env, key) {
@@ -223,6 +224,28 @@ const RESOURCE_READS = {
     const rows = (await resources(env)).levers.map(leverRow).filter((l) => matchesQuery(input.query, l.key, l.label, l.description)
       && (!input.level_key || l.level_key === input.level_key) && (!input.family || l.family_slug === input.family) && (!input.status || l.status === input.status));
     return { source: "release", ...pageOf(rows, input) };
+  },
+  "firehorse.compositions.list": async (env, input) => {
+    const rows = (await resources(env)).compositions.filter((e) => (!input.parent_id || e.parent_id === input.parent_id) && (!input.child_id || e.child_id === input.child_id)
+      && (!input.slot_key || e.slot_key === input.slot_key) && (!input.source || e.source === input.source));
+    return { source: "release", ...pageOf(rows, input) };
+  },
+  "firehorse.compositions.get": async (env, { id }) => {
+    const found = UUID.test(id ?? "") ? (await resources(env)).compositions.find((e) => e.uuid === id.toLowerCase()) : null;
+    if (!found) throw new EdgeError(404, `No composition edge ${id} is in the last published release.`);
+    return { source: "release", composition: found };
+  },
+  // firehorse.composition.get keeps the held operation's slug (C6f migration 583).
+  "firehorse.composition.read": async (env) => ({ source: "release", ...(await resources(env)).composition_landing }),
+  "firehorse.slots.list": async (env, input) => {
+    const rows = (await resources(env)).slots.filter((x) => (!input.component_id || x.component_id === input.component_id) && (!input.slot_key || x.slot_key === input.slot_key)
+      && (!input.accepts || x.accepts.includes(input.accepts)));
+    return { source: "release", ...pageOf(rows, input) };
+  },
+  "firehorse.slots.get": async (env, { id }) => {
+    const slot = UUID.test(id ?? "") ? (await resources(env)).slots.find((x) => x.uuid === id.toLowerCase()) : null;
+    if (!slot) throw new EdgeError(404, `No slot ${id} is in the last published release.`);
+    return { source: "release", slot };
   },
   "firehorse.levers.get": async (env, { id }) => {
     const l = (await resources(env)).levers.find((x) => x.key === id);
