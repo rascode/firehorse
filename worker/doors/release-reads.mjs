@@ -282,6 +282,36 @@ const RESOURCE_READS = {
     if (!state) throw new EdgeError(404, `No state ${id}.`);
     return { source: "release", state };
   },
+  "firehorse.categories.list": async (env, input) => {
+    const items = (await resources(env)).categories.filter((c) => matchesQuery(input.query, c.key, c.name));
+    return { source: "release", total: items.length, items };
+  },
+  "firehorse.categories.get": async (env, { id }) => {
+    const category = (await resources(env)).categories.find((c) => c.key === id);
+    if (!category) throw new EdgeError(404, `No category ${id}.`);
+    return { source: "release", category };
+  },
+  "firehorse.levels.list": async (env, input) => {
+    const items = (await resources(env)).levels.filter((l) => !input.status || l.status === input.status);
+    return { source: "release", total: items.length, items };
+  },
+  "firehorse.levels.get": async (env, { id }) => {
+    const level = (await resources(env)).levels.find((l) => l.key === id);
+    if (!level) throw new EdgeError(404, `No level ${id}.`);
+    return { source: "release", level };
+  },
+  "firehorse.field_groups.list": async (env, input) => {
+    const items = (await resources(env)).field_groups.filter((f) => (!input.kind || f.kind === input.kind) && (!input.group || f.group_key === input.group) && (!input.status || f.status === input.status));
+    return { source: "release", total: items.length, items };
+  },
+  "firehorse.index.search": async (env, input) => {
+    const q = typeof input.query === "string" ? input.query.trim().toLowerCase() : "";
+    if (!q) throw new EdgeError(400, "Give the words to search for.");
+    const ix = await releaseIndex(env);
+    const rows = ix.order.map((id) => ix.units.get(id)).filter((u) => [u.row.id, u.row.name, u.row.summary ?? "", ...u.classes].join(" ").toLowerCase().includes(q));
+    const hits = rows.map(({ row: r }) => ({ id: r.id, kind: r.kind, name: r.name, family_id: r.family_id, summary: r.summary, href: `${API_BASE}/${encodeURIComponent(r.id)}` }));
+    return { source: "release", query: q, ...pageOf(hits, input) };
+  },
   "firehorse.levers.get": async (env, { id }) => {
     const l = (await resources(env)).levers.find((x) => x.key === id);
     if (!l) throw new EdgeError(404, `No Firehorse lever ${id} is live in the last published release.`);
