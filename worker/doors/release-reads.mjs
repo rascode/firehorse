@@ -312,6 +312,16 @@ const RESOURCE_READS = {
     const hits = rows.map(({ row: r }) => ({ id: r.id, kind: r.kind, name: r.name, family_id: r.family_id, summary: r.summary, href: `${API_BASE}/${encodeURIComponent(r.id)}` }));
     return { source: "release", query: q, ...pageOf(hits, input) };
   },
+  "firehorse.pro_plans.list": async (env) => ({ source: "release", items: (await resources(env)).pro_plans }),
+  "firehorse.pro_plans.get": async (env, { id }) => {
+    const plan = (await resources(env)).pro_plans.find((p) => p.key === id);
+    if (!plan) throw new EdgeError(404, `No Pro plan ${id}.`);
+    return { source: "release", plan };
+  },
+  "firehorse.samples.types.list": async (env, input) => {
+    const items = (await resources(env)).sample_types.filter((t) => !input.category || t.category === input.category);
+    return { source: "release", total: items.length, items };
+  },
   "firehorse.levers.get": async (env, { id }) => {
     const l = (await resources(env)).levers.find((x) => x.key === id);
     if (!l) throw new EdgeError(404, `No Firehorse lever ${id} is live in the last published release.`);
