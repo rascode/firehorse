@@ -205,6 +205,8 @@ cp("agent/index.md", "agent/index.md");
 cp("agent/patterns.md", "agent/patterns.md");
 // The Index the site's search reads: public, or (--all) every family with its status.
 cp(showAll && existsSync(join(root, "dist/full/index.json")) ? "dist/full/index.json" : "dist/index.json", "index.json");
+// The release's component areas beside the Index (C6e): the public component reads at the edge answer from it.
+if (!showAll && existsSync(join(root, "dist/areas.json"))) cp("dist/areas.json", "areas.json");
 cp("schema/mappings.json", "schema.json");
 if (existsSync(join(root, "site/data/references.json")) && isLivePage("/references/")) cp("site/data/references.json", "references.json");
 if (existsSync(join(root, "site/rig-rules.json"))) cp("site/rig-rules.json", "rig-rules.json");

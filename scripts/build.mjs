@@ -46,6 +46,9 @@ const sizes = {};
 // Index, so the Index is written first, straight from the docs pages (gen-index --dist: the two index.json files,
 // no ledger, no agent docs). That keeps `npm run build` working on a clean dist.
 execFileSync(process.execPath, [join(root, "scripts/gen-index.mjs"), "--dist"], { stdio: "inherit" });
+// The component areas beside the Index (C6e): rules, states, composition, tagged versions, facets and Pro of every live
+// unit, for the public reads at the edge (keeps the committed dist/areas.json when Helm or the server build is absent).
+execFileSync(process.execPath, [join(root, "scripts/export-areas.mjs")], { stdio: "inherit" });
 // Build gates: every live page resolves to a template (by depth in the level tree, else by page type; the family
 // pages come from the Index just written), every page on disk is in Helm, every live family has a semantic type.
 execFileSync(process.execPath, [join(root, "scripts/check-gates.mjs")], { stdio: "inherit" });

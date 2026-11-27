@@ -6,8 +6,11 @@ import { handleContract } from "./contract.mjs";
 import { callCore } from "./core.mjs";
 import { runEdgeHandler } from "./edge-handlers.mjs";
 import { findOperation } from "./manifest.mjs";
-import { badRequest, methodNotAllowed, notFound, problemResponse, rateLimited, unauthenticated } from "./problem.mjs";
+import { badRequest, coreUnavailable, methodNotAllowed, notFound, problemResponse, rateLimited, unauthenticated } from "./problem.mjs";
 import { overPublicLimit } from "./rate-limit.mjs";
+
+/** Where an operation runs for this caller: edge only for a caller with no credential, else signed_in_runtime (core). */
+export const runtimeFor = (op, credential) => (credential.kind === "anonymous" ? op.runtime : op.signed_in_runtime ?? "core");
 
 const json = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json" } });
 
@@ -22,9 +25,14 @@ export async function runOperation(env, request, manifest, op, credential, input
     return { ok: false, status: p.status, problem: p };
   }
   if (await overPublicLimit(request, env, op)) return { ok: false, status: 429, problem: rateLimited(env) };
-  if (op.runtime === "edge") {
-    const output = await runEdgeHandler(op.slug, input);
-    return output ? { ok: true, status: 200, output } : { ok: false, status: 404, problem: notFound(env, `No edge handler for ${op.slug} in this Worker.`) };
+  // C6e: an operation runs where its caller's runtime says, public callers on `runtime` and signed-in callers on
+  // `signed_in_runtime` (always core: the edge has no person, no grants and no database).
+  if (runtimeFor(op, credential) === "edge") {
+    const result = await runEdgeHandler(op.slug, input, env);
+    if (!result) return { ok: false, status: 404, problem: notFound(env, `No edge handler for ${op.slug} in this Worker.`) };
+    if (result.ok) return { ok: true, status: 200, output: result.output };
+    const p = result.status === 404 ? notFound(env, result.detail) : result.status === 400 ? badRequest(env, result.detail) : coreUnavailable(env, result.detail);
+    return { ok: false, status: p.status, problem: p };
   }
   return callCore(env, request, { appKey: manifest.application, slug: op.slug, credential, input, door: options.door, confirmed: options.confirmed === true, idempotencyKey: options.idempotencyKey ?? null });
 }
@@ -72,8 +80,10 @@ export async function handleRest(request, env, manifest) {
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: { allow: found.allow.join(", ") } });
     return problemResponse(methodNotAllowed(env, found.allow), { allow: found.allow.join(", ") });
   }
-  const input = request.method === "GET" ? queryInput(url.searchParams) : await bodyInput(request);
+  // C5f: GET and DELETE read the query, writes the body; a path field ({id}) wins over the same key in either.
+  const input = request.method === "GET" || request.method === "DELETE" ? queryInput(url.searchParams) : await bodyInput(request);
   if (!input) return problemResponse(badRequest(env, "The input must be a JSON object."));
+  Object.assign(input, found.fields);
   const result = await runOperation(env, request, manifest, found.op, restCredential(request), input, {
     door: "rest",
     confirmed: request.headers.get("confirm")?.toLowerCase() === "true",

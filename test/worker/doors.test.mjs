@@ -2,12 +2,13 @@
 // manifest, with the core stubbed (no wrangler, no network). The MCP door needs workerd (agents imports
 // cloudflare:workers), so dev-smoke.mjs checks it under wrangler dev. The served manifest gets worker/doors/check.mjs.
 import { spawnSync } from "node:child_process";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { checkAccess, oauthCredential, restCredential } from "../../worker/doors/auth.mjs";
 import { handleRest, queryInput } from "../../worker/doors/dispatch.mjs";
 import { findOperation, loadManifest, servableOperations } from "../../worker/doors/manifest.mjs";
+import { resetReleaseFiles } from "../../worker/doors/release-reads.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "../..");
 const sample = JSON.parse(readFileSync(join(root, "worker/doors/manifest.sample.json"), "utf8"));
@@ -46,6 +47,19 @@ expect(servableOperations(sample).length === 2, "a held operation is not servabl
 expect(findOperation(sample, "GET", "/api/v1/catalog/summary")?.op?.slug === "index-summary", "GET route matches");
 expect(findOperation(sample, "POST", "/api/v1/catalog/summary")?.allow?.[0] === "GET", "wrong method gives allow");
 expect(findOperation(sample, "GET", "/api/v1/draft/spec") === null, "held route is not found");
+// C5f: a {id} route captures the id, and a literal route wins over a template.
+const templated = {
+  api_base: "/api/v1",
+  operations: [
+    { slug: "css-get", path: "/firehorse/components/{id}/code/css", method: "GET", access: "public" },
+    { slug: "get", path: "/firehorse/components/{id}", method: "GET", access: "public" },
+    { slug: "sets", path: "/firehorse/components/sets", method: "GET", access: "public" },
+  ],
+};
+expect(findOperation(templated, "GET", "/api/v1/firehorse/components/c%201/code/css")?.fields?.id === "c 1", "a {id} route captures the id");
+expect(findOperation(templated, "GET", "/api/v1/firehorse/components/sets")?.op?.slug === "sets", "a literal route wins over a template");
+expect(findOperation(templated, "GET", "/api/v1/firehorse/components/c2")?.op?.slug === "get", "a template matches any other id");
+expect(findOperation(templated, "DELETE", "/api/v1/firehorse/components/c2")?.allow?.[0] === "GET", "a template with the wrong method gives allow");
 expect(JSON.stringify(queryInput(new URLSearchParams("input=%7B%22a%22%3A1%7D&b=2"))) === '{"a":1,"b":2}', "GET input from input= and parameters");
 
 // The sign-in layer and the tier check.
@@ -93,6 +107,54 @@ expect(res.status === 200 && (await res.json()).info.version === "2", "an older 
 res = await handleRest(req("/api/v1/changes"), env, sample);
 expect(res.status === 200 && (await res.json()).application === "firehorse", "the changes feed comes from the core");
 expect((await routeDoors(req("/elsewhere"), env, {}, sample)) === null, "other paths are not the doors'");
+
+// C6e: a signed-in caller of an edge operation runs on core; only a caller with no credential runs at the edge.
+calls.length = 0;
+res = await routeDoors(req("/api/v1/catalog/summary", { headers: { authorization: `Bearer ${KEY}` } }), env, {}, sample);
+expect(res.status === 200 && (await res.json()).slug === "index-summary" && calls.length === 1, "a signed-in caller of an edge operation is forwarded to core");
+
+// C6e: the public component reads at the edge, from the release files the site ships (the ASSETS binding, here read
+// from dist/), never from the core: the generated manifest, every read example, both doors' REST path.
+const DIST = join(root, "dist");
+const siteEnv = {
+  ...env,
+  ASSETS: { async fetch(r) { const p = new URL(r.url).pathname; return existsSync(join(DIST, p)) ? new Response(readFileSync(join(DIST, p), "utf8")) : new Response("", { status: 404 }); } },
+};
+const served = loadManifest();
+const edgeReads = served.operations.filter((o) => o.runtime === "edge");
+const componentReads = edgeReads.filter((o) => o.slug.startsWith("firehorse.components."));
+expect(componentReads.length === 21 && edgeReads.every((o) => o.access === "public" && o.signed_in_runtime === "core"), "21 public component reads (and every other edge read) are edge for public callers, core for signed-in ones");
+// C6f: the other resources' public reads at the edge too, from areas.json resources.
+for (const slug of ["firehorse.themes.list", "firehorse.themes.get", "firehorse.themes.lever_values.get", "firehorse.levers.list", "firehorse.levers.get"]) {
+  expect(edgeReads.some((o) => o.slug === slug), `${slug} is an edge read`);
+}
+calls.length = 0;
+for (const op of edgeReads) {
+  for (const ex of op.examples) {
+    const path = op.path.replace(/\{([^}]+)\}/g, (_m, f) => encodeURIComponent(String(ex.input[f] ?? "")));
+    res = await routeDoors(req(`/api/v1${path}?input=${encodeURIComponent(JSON.stringify(ex.input))}`), siteEnv, {}, served);
+    body = await res.json();
+    expect(res.status === 200 && body.source === "release", `${op.slug} [${ex.name}] at the edge: ${res.status} ${body.source ?? body.detail}`);
+  }
+}
+expect(calls.length === 0, "no public read reached the core");
+res = await routeDoors(req("/api/v1/firehorse/themes/no-such-theme"), siteEnv, {}, served);
+expect(res.status === 404 && res.headers.get("content-type") === "application/problem+json", "a theme not live in the release: 404 Problem Details at the edge");
+res = await routeDoors(req("/api/v1/firehorse/components/CAR/rules/effective"), siteEnv, {}, served);
+body = await res.json();
+expect(body.unit_id === "CAR" && body.rules.length > 0 && typeof body.rules[0].rule?.key === "string", "effective rules carry their rule rows from areas.json");
+res = await routeDoors(req("/api/v1/firehorse/components/CAR/code/css"), siteEnv, {}, served);
+body = await res.json();
+expect(body.rules.length > 0 && body.rules.every((r) => body.classes.some((c) => r.includes(`.${c}`))), "CSS rules from the shipped stylesheet");
+res = await routeDoors(req("/api/v1/firehorse/components/NO-SUCH/states"), siteEnv, {}, served);
+expect(res.status === 404 && res.headers.get("content-type") === "application/problem+json", "an id not live in the release: 404 Problem Details at the edge");
+res = await routeDoors(req("/api/v1/firehorse/components/CAR/versions?personId=p-1"), siteEnv, {}, served);
+expect(res.status === 200 && (await res.json()).source === "release" && calls.length === 0, "a personId in a public caller's input is ignored at the edge");
+res = await routeDoors(req("/api/v1/firehorse/components/CAR/versions", { headers: { authorization: `Bearer ${KEY}` } }), siteEnv, {}, served);
+expect(res.status === 200 && calls.length === 1 && calls[0].slug === "firehorse.components.versions.get", "a signed-in caller of a component read goes to core");
+resetReleaseFiles();
+res = await routeDoors(req("/api/v1/firehorse/components/CAR/versions"), { ...env, ASSETS: { fetch: async () => new Response("", { status: 404 }) } }, {}, served);
+expect(res.status === 503, "a deploy without the release files answers 503, not a guess");
 
 // The served manifest passes the deploy check.
 const check = spawnSync(process.execPath, [join(root, "worker/doors/check.mjs")], { encoding: "utf8" });
