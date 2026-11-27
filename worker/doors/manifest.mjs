@@ -41,7 +41,8 @@ const fieldCount = (op) => (op.path.match(/\{/g) || []).length;
  */
 export function findOperation(manifest, method, pathname) {
   const path = pathname.replace(/\/+$/, "");
-  const ops = [...servableOperations(manifest)].sort((a, b) => fieldCount(a) - fieldCount(b));
+  // The REST door's order (@rascode/capabilities routeTable): fewer path fields first, then by path.
+  const ops = [...servableOperations(manifest)].sort((a, b) => fieldCount(a) - fieldCount(b) || (a.path < b.path ? -1 : a.path > b.path ? 1 : 0));
   for (const candidate of ops) {
     const fields = matchPath(restPath(manifest, candidate), path);
     if (!fields) continue;
