@@ -203,6 +203,7 @@ function pageOf(rows, input) {
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const themeRow = ({ lever_values: _v, templates: _t, ...row }) => row;
 const leverRow = ({ bindings: _b, ...row }) => row;
+const ruleRow = ({ refs: _r, ...row }) => row;
 async function releaseTheme(env, key) {
   const t = (await resources(env)).themes.find((x) => x.key === key);
   if (!t) throw new EdgeError(404, `No Firehorse theme ${key} is live in the last published release.`);
@@ -247,6 +248,30 @@ const RESOURCE_READS = {
     if (!slot) throw new EdgeError(404, `No slot ${id} is in the last published release.`);
     return { source: "release", slot };
   },
+  "firehorse.tokens.list": async (env, input) => {
+    const rows = (await resources(env)).tokens.filter((t) => matchesQuery(input.query, t.key, t.value) && (!input.tier || t.tier === input.tier) && (!input.group || t.group_key === input.group));
+    return { source: "release", ...pageOf(rows, input) };
+  },
+  "firehorse.tokens.get": async (env, { id }) => {
+    const token = (await resources(env)).tokens.find((t) => t.key === id);
+    if (!token) throw new EdgeError(404, `No token ${id} is in the last published release.`);
+    return { source: "release", token };
+  },
+  "firehorse.rig.rules.list": async (env, input) => {
+    const rows = (await resources(env)).rig_rules.map(ruleRow).filter((r) => matchesQuery(input.query, r.key, r.title, r.ensures)
+      && (!input.tier_key || r.tier_key === input.tier_key) && (!input.severity || r.severity === input.severity) && (!input.status || r.status === input.status));
+    return { source: "release", ...pageOf(rows, input) };
+  },
+  "firehorse.rig.rules.get": async (env, { id }) => {
+    const r = (await resources(env)).rig_rules.find((x) => x.key === id);
+    if (!r) throw new EdgeError(404, `No RIG rule ${id} is active in the last published release.`);
+    return { source: "release", rule: ruleRow(r), refs: r.refs };
+  },
+  "firehorse.rig.facets.list": async (env, input) => {
+    const items = (await resources(env)).rig_facets.filter((f) => (!input.namespace || f.namespace === input.namespace) && (!input.level_key || f.recording_level_key === input.level_key) && matchesQuery(input.query, f.key, f.label));
+    return { source: "release", total: items.length, items };
+  },
+  "firehorse.rig.tiers.list": async (env) => ({ source: "release", items: (await resources(env)).rig_tiers }),
   "firehorse.levers.get": async (env, { id }) => {
     const l = (await resources(env)).levers.find((x) => x.key === id);
     if (!l) throw new EdgeError(404, `No Firehorse lever ${id} is live in the last published release.`);
