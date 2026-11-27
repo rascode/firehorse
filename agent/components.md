@@ -1,6 +1,6 @@
 # Firehorse — component markup
 
-> Canonical markup for every Firehorse component, v1.0.0-beta.4. Generated from the
+> Canonical markup for every Firehorse component, v1.0.0-beta.5. Generated from the
 > live demos on https://firehorse.design — copy these exactly, then change
 > the copy. Rules live in [system.md](system.md).
 

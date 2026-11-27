@@ -1,16 +1,16 @@
 {
   "name": "Firehorse Index",
-  "version": "1.0.0-beta.4",
+  "version": "1.0.0-beta.5",
   "url": "https://firehorse.design/agent/index.md",
   "system": {
     "key": "firehorse",
     "name": "Firehorse",
-    "version": "1.0.0-beta.4",
+    "version": "1.0.0-beta.5",
     "prefix": "fh-",
     "attribute": "data-fh",
     "site": "https://firehorse.design",
     "index": "https://firehorse.design/index.json",
-    "reference": "<meta name=\"design-system\" content=\"firehorse@1.0.0-beta.4\">\n<link rel=\"design-system\" href=\"https://firehorse.design/index.json\">"
+    "reference": "<meta name=\"design-system\" content=\"firehorse@1.0.0-beta.5\">\n<link rel=\"design-system\" href=\"https://firehorse.design/index.json\">"
   },
   "families": [
     {
