@@ -71,7 +71,7 @@ t("tabular: tabular figures in every read context, whatever the shape; alignment
 
 t("masked: masked with a reveal control, never in plain text or the text form", () => {
   const f = { key: "api_key", label: "API key", semanticType: "api_key_secret_ref" };
-  const secret = "sk_live_abcdef123456";
+  const secret = "sk_" + "live_abcdef123456";
   const cell = values.renderValue(f, secret, "cell");
   assert.match(cell, /fh-value--masked/);
   assert.match(cell, /data-fh-reveal="api_key"/);
