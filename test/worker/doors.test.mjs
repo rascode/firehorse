@@ -60,6 +60,20 @@ expect(findOperation(templated, "GET", "/api/v1/firehorse/components/c%201/code/
 expect(findOperation(templated, "GET", "/api/v1/firehorse/components/sets")?.op?.slug === "sets", "a literal route wins over a template");
 expect(findOperation(templated, "GET", "/api/v1/firehorse/components/c2")?.op?.slug === "get", "a template matches any other id");
 expect(findOperation(templated, "DELETE", "/api/v1/firehorse/components/c2")?.allow?.[0] === "GET", "a template with the wrong method gives allow");
+
+// C6g: the forward matches every generated path. Each served operation of the real manifest, its path filled from its
+// example (or a placeholder), resolves to itself, with the path fields it was filled with.
+{
+  const served = loadManifest();
+  for (const op of servableOperations(served)) {
+    const input = op.examples?.[0]?.input ?? {};
+    const want = {};
+    const path = op.path.replace(/\{([^}]+)\}/g, (_m, f) => ((want[f] = String(input[f] ?? `x-${f}`)), encodeURIComponent(want[f])));
+    const found = findOperation(served, op.method, `${served.api_base}${path}`);
+    expect(found?.op?.slug === op.slug, `${op.method} ${op.path} resolves to ${op.slug} (got ${found?.op?.slug ?? JSON.stringify(found)})`);
+    for (const [f, v] of Object.entries(want)) expect(found?.fields?.[f] === v, `${op.slug} captures ${f}`);
+  }
+}
 expect(JSON.stringify(queryInput(new URLSearchParams("input=%7B%22a%22%3A1%7D&b=2"))) === '{"a":1,"b":2}', "GET input from input= and parameters");
 
 // The sign-in layer and the tier check.
