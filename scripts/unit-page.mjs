@@ -1,5 +1,6 @@
-// unit-page — the whole story of a unit on its page (ST3, idea #227): ten sections of the unit page template, every
-// one generated from Helm through the join chain, nothing written per page. The family (families.mjs), group
+// unit-page — the whole story of a unit on its page (ST3, idea #227): the interface pair after the hero, then the
+// unit page template's sections, each with its code, every one generated from Helm through the join chain, nothing
+// written per page (#237). The family (families.mjs), group
 // (catalog-group.mjs) and item (catalog-item.mjs) templates call unitStory(); the same data is the page's JSON
 // (/<page>/<id>.json, written by site.mjs) and what match_component returns for a match (mcp/server.mjs).
 //
@@ -11,8 +12,8 @@
 //   examples  site/unit-pages.json examples: a rule's do and don't, joined to the rule;
 //   states    site/unit-states.json through states-section.mjs (ST2);
 //   standards site/data/references.json, by the rule's rule_refs.
-// A section with nothing to show says so (data-up-gap) instead of hiding; the page check (unit-page-check.mjs)
-// holds every unit page to that.
+// A section with nothing to show says so (data-up-gap) instead of hiding, drawn as its empty state: the reason, what
+// fills it and its code (emptyState). The page check (unit-page-check.mjs) holds every unit page to that.
 import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -30,12 +31,34 @@ const read = (rel) => (existsSync(join(root, rel)) ? JSON.parse(readFileSync(joi
 const byNum = (a, b) => a.localeCompare(b, "en", { numeric: true });
 const plural = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 
-/** The ten sections, in page order: key, label, the heading anchor. */
+/**
+ * The sections, in page order: key, label. The interface pair (unitInterfaces) comes first, straight after the hero;
+ * it replaces the old 09 Capabilities and 10 For agents (#237).
+ */
 export const SECTIONS = [
-  ["identity", "Identity"], ["facets", "Facets"], ["numbers", "How it is built"], ["states", "States"],
-  ["practices", "Best practices"], ["examples", "Do and don't"], ["levers", "Levers and tokens"],
-  ["composition", "Composition"], ["capabilities", "Capabilities"], ["agents", "For agents"],
+  ["interfaces", "Interfaces"], ["identity", "Identity"], ["facets", "Facets"], ["numbers", "How it is built"], ["states", "States"],
+  ["practices", "Best practices"], ["examples", "Do and don't"], ["levers", "Levers and tokens"], ["composition", "Composition"],
 ];
+
+// The live operations (#237): the public reads of firehorse.components, from the doors manifest (worker/doors/manifest.json,
+// generated from Helm's capability rows). The interface pair and every section's code show them; none is typed here.
+const API_BASE = "https://api.firehorse.design/v1";
+const MCP_URL = "https://firehorse.design/mcp";
+/** The operation that reads each section's data. */
+const SECTION_OPS = {
+  identity: "firehorse.components.versions.get", facets: "firehorse.components.facets.get", numbers: "firehorse.components.get",
+  states: "firehorse.components.states.get", practices: "firehorse.components.rules.get", examples: "firehorse.components.rules.get",
+  levers: "firehorse.components.tokens.get", composition: "firehorse.components.composition.get", variants: "firehorse.components.variants.get",
+  markup: "firehorse.components.code.markup.get",
+};
+let opsCache;
+/** Every public GET of one unit (a path with {id}), in manifest order. */
+function unitOperations() {
+  opsCache ??= (read("worker/doors/manifest.json")?.operations ?? [])
+    .filter((o) => o.slug.startsWith("firehorse.components.") && o.access === "public" && o.method === "GET" && o.path.includes("{id}"));
+  return opsCache;
+}
+const opUrl = (op, id) => `${API_BASE}${op.path.replace("{id}", encodeURIComponent(id))}`;
 
 let cache;
 function exportsRead() {
@@ -149,7 +172,9 @@ export function unitPage(id) {
     parts: (u.parts ?? []).map(([child, slot]) => ({ id: child, name: unitName(child), slot, page: unitRef(child) })),
     slots: (u.slots ?? []).map(([key, cardinality, required]) => ({ key, cardinality, required })),
     used_by: (u.used_by ?? []).map((pid) => ({ id: pid, name: unitName(pid), page: unitRef(pid) })),
-    capabilities: [], capabilities_note: "No capabilities or operations are attached to Firehorse units yet (the capabilities layer, idea #222).",
+    // The capability it is served by, and the operations that read it (the interface pair).
+    capabilities: ["firehorse.components"],
+    operations: unitOperations().map((o) => ({ operation: o.slug, method: o.method, url: opUrl(o, id), mcp_tool: o.tool.name })),
   };
 }
 
@@ -157,11 +182,33 @@ export function unitPage(id) {
 // The sections. Every one is a .sx-sec with data-up-section and either data-up-filled or data-up-gap.
 
 const ref = (p) => `<a href="${p.page}" data-up-ref="${esc(p.id)}">${esc(p.name)} <code>${esc(p.id)}</code></a>`;
+
+// The empty state (#237: empty sections show, never hide): Notice EMP-2.1 with the section's cube, the reason as its
+// title, what fills it as its text, and a way down to the section's code, which answers as soon as the data lands.
+const EMPTY = {
+  interfaces: ["server", "sky", "The API request and the MCP call appear here as soon as firehorse.components is deployed."],
+  facets: ["tag", "amber", "A facet lands when Helm infers it from the markup or someone sets it; each one brings its rules and states."],
+  states: ["toggle-right", "lime", "Each state Helm records gets its own render here, with its markup and ARIA, once Firehorse CSS draws it."],
+  practices: ["shield-check", "sky", "When a facet a RIG rule subscribes to reaches it, the rule shows here in plain language, with the standard it cites."],
+  examples: ["list-checks", "lime", "A rule's do and don't show here, side by side, as soon as they are added to the rule in Helm."],
+  levers: ["sliders-horizontal", "violet", "Bind a lever in Helm or record the tokens its CSS reads, and the controls and the tokens table show here."],
+  composition: ["layers", "fuchsia", "Its parts, slots and the units that use it show here once Helm records its composition."],
+};
+export const emptyState = (key, gap) => {
+  const [icon, tone, coming] = EMPTY[key] ?? ["box", "sky", "It fills in from Helm at the next build."];
+  const code = SECTION_OPS[key] && unitOperations().some((o) => o.slug === SECTION_OPS[key]);
+  return `<div class="fh-notice fh-notice--hatched up-empty" data-fh="EMP-2.1" role="note" data-up-empty="${key}">
+<span class="fh-cube fh-cube--icon fh-cube--outline" data-tone="${tone}" data-fh="CUB" data-fh-slot="icon"><i class="fh-icon fh-icon--${icon}" aria-hidden="true"></i></span>
+<p class="fh-notice__title">${esc(gap)}</p><p class="fh-notice__text">${esc(coming)}</p>${code ? `
+<a class="fh-button fh-button--etched" href="#up-${key}-api" data-fh="BTN" data-fh-slot="actions">See its code</a>` : ""}
+</div>`;
+};
+
 const section = (key, n, title, lede, body, gap) => {
   const label = SECTIONS.find(([k]) => k === key)[1];
   return `<section class="sx-sec sx-bp" id="up-${key}" aria-labelledby="up-${key}-title" data-up-section="${key}" ${gap ? `data-up-gap="${esc(gap)}"` : "data-up-filled"}>
 <div class="sx-sec-h"><div><span class="sx-mono">${String(n).padStart(2, "0")} · ${label}</span><h2 class="sx-h3" id="up-${key}-title">${title}</h2>${lede ? `<p class="sx-p">${lede}</p>` : ""}</div></div>
-${gap ? `<div class="vp-row vp-row--one"><div class="vp-cell-stage st-gap" role="note"><span class="sx-mono">${esc(gap)}</span></div></div>` : ""}${body}
+${gap ? emptyState(key, gap) : ""}${body}
 </section>`;
 };
 const kv = (rows) => `<div class="sx-kv">${rows.filter(Boolean).map(([k, v]) => `<div class="sx-kv-row"><span>${k}</span><b>${v}</b></div>`).join("")}</div>`;
@@ -253,7 +300,10 @@ function leversSec(p, markup) {
   const preview = markup ? `<div class="vp-row vp-row--one"><div class="vp-cell-stage st-stage"><div class="st-host" data-up-host data-fh-size="md">${inert(suffix(oneSize(markup), `up-${key}`))}</div></div></div>` : "";
   const toks = p.tokens.list.length ? tbl(["Token · W3C name", "Where its CSS reads it"], p.tokens.list.map((t) => [`<code>${esc(t.token)}</code>${t.w3c ? ` <small>${esc(t.w3c)}</small>` : ""}`, esc(t.uses.join(", "))])) : "";
   const gap = !p.levers.length && !p.tokens.list.length ? "It binds no lever of its own and no token is recorded for its CSS yet; it follows the universal levers." : null;
-  const lede = `${plural(p.levers.length, "lever")} bound${p.levers.some((l) => l.bound_on !== p.id) ? " (some through an ancestor)" : ""}, the universal levers every unit takes, and ${plural(p.tokens.list.length, "token")} its CSS reads${p.tokens.from && p.tokens.from !== p.id ? ` (from ${esc(p.tokens.from)})` : ""}, with their W3C Design Tokens names. Change a lever and the preview follows.`;
+  // Written for people: what you can change and what happens. The counts stay in the title.
+  const own = p.levers.length ? `Its own options change things only ${esc(p.name)} has${p.levers.some((l) => l.bound_on !== p.id) ? ", some of them handed down from the piece it belongs to" : ""}. ` : "";
+  const tokens = p.tokens.list.length ? ` Under it are the design tokens its styles read${p.tokens.from && p.tokens.from !== p.id ? `, shared with ${esc(p.tokens.from)}` : ""}: change one and every ${esc(p.name)} follows.` : "";
+  const lede = `Try ${esc(p.name)} your way. ${own}The shared options, like size and corners, work the same on every Firehorse piece. Pick one and the preview changes to match.${tokens}`;
   return section("levers", 7, "Levers and tokens", lede, `<div class="st-levers" data-up-levers>${bound}${universal}</div>${preview}${toks}`, gap);
 }
 
@@ -265,17 +315,64 @@ function composition(p) {
   return section("composition", 8, `${plural(p.parts.length, "part")}, ${plural(p.slots.length, "slot")}, used by ${p.used_by.length}`, "Its parts tree and where it is used, from Helm's compositions.", `<div class="vp-row st-row">${parts ? `<div class="vp-cell st-cell">${parts}</div>` : ""}${slots ? `<div class="vp-cell st-cell">${slots}</div>` : ""}${used}</div>`, gap);
 }
 
-function capabilities(p) {
-  return section("capabilities", 9, p.capabilities.length ? `${plural(p.capabilities.length, "capability")}` : "None attached yet", "The capabilities and operations it serves.", "", p.capabilities.length ? null : p.capabilities_note);
+// The code in every section (#237): the operation that reads the section's data, by REST and by MCP.
+const codeBlock = (label, code) => `<div class="sx-code"><div class="sx-code-h"><span class="sx-mono">${label}</span></div><div class="sx-code-b"><pre class="sx-pre sx-pre--wrap"><code>${esc(code)}</code></pre></div></div>`;
+function apiCode(id, key) {
+  const op = unitOperations().find((o) => o.slug === SECTION_OPS[key]);
+  if (!op) return "";
+  return `<div class="up-api" id="up-${key}-api" data-up-api="${esc(op.slug)}"><span class="sx-mono">The same, as data · <code>${esc(op.slug)}</code></span><div class="up-api__code">${codeBlock("API", `curl ${opUrl(op, id)}`)}${codeBlock("MCP", `${op.tool.name}(${JSON.stringify({ id })})`)}</div></div>`;
+}
+/** A section with its code added at its foot. */
+export function withCode(html, id, key) {
+  const code = apiCode(id, key);
+  return code ? String(html).replace(/<\/section>\s*$/, `${code}\n</section>`) : html;
 }
 
-function agents(p, json) {
-  const call = `match_component({ semantic_type: "${p.semantic_type ?? "…"}" })`;
-  return section("agents", 10, "The same page, as data", `An agent gets everything on this page in one call: facets, states and their ARIA, rules, examples, levers, tokens, parts and capabilities.`, kv([
-    ["JSON", json ? `<a href="${json}" data-up-json>${esc(json)}</a>` : "not published for this unit"],
-    ["MCP", `<code>${esc(call)}</code> returns it as <code>page</code> on the match`],
-    ["Counts", `${p.counts.facets} facets · ${p.counts.states} states · ${p.counts.rules} rules · ${p.counts.examples} examples · ${p.counts.levers} levers · ${p.counts.tokens} tokens · ${p.parts.length} parts`],
-  ]));
+const cube = (name, tone) => `<span class="fh-cube fh-cube--icon" data-tone="${tone}"><i class="fh-icon fh-icon--${name}" aria-hidden="true"></i></span>`;
+
+/**
+ * The interface pair (#237), straight after the hero: on the left the unit by API, for developers; on the right by
+ * MCP, for agents. Both come from the live operations, so a unit has them as soon as its capability is deployed.
+ */
+export function unitInterfaces(id, { json = null } = {}) {
+  const p = unitPage(id);
+  if (!p) return "";
+  const ops = p.operations;
+  const wrap = (body, gap) => `<div class="up-lead" data-up-lead data-up-unit="${esc(id)}">
+<section class="sx-sec sx-bp up-pair" id="up-interfaces" aria-labelledby="up-interfaces-title" data-up-section="interfaces" ${gap ? `data-up-gap="${esc(gap)}"` : "data-up-filled"}>
+<div class="sx-sec-h"><div><span class="sx-mono">Interfaces · API and MCP</span><h2 class="sx-h3" id="up-interfaces-title">${esc(p.name)} by API and by agent</h2><p class="sx-p">Everything on this page is live data. Developers read it over HTTP; agents call the same operations as MCP tools.</p></div></div>
+${gap ? emptyState("interfaces", gap) : ""}${body}
+</section></div>`;
+  if (!ops.length) return wrap("", "No firehorse.components operation is in the doors manifest yet.");
+  const get = ops.find((o) => o.operation === "firehorse.components.get") ?? ops[0];
+  // The areas get can include: each read one level under the unit (/{id}/rules, not /{id}/rules/effective).
+  const areas = unitOperations().map((o) => /\/\{id\}\/([a-z_]+)$/.exec(o.path)?.[1]).filter(Boolean);
+  const x = exportsRead();
+  const live = (p.status ?? (p.family ? x.pages.units[p.family.id]?.status : null)) === "live";
+  const held = live ? "" : `<p class="sx-p up-pair__note">${esc(p.name)} is not live yet. Public reads answer from the last published release, so they return 404 until it ships; a signed-in caller reads its draft.</p>`;
+  const response = JSON.stringify({
+    source: "release",
+    component: { id: p.id, kind: p.kind, family_id: p.family?.id ?? null, group_id: p.group?.id ?? null, name: p.name, status: "live", tier: p.tier },
+    areas: areas.slice(0, 2).map((key) => ({ key, href: `${API_BASE}/firehorse/components/${p.id}/${key}` })),
+  }, null, 2).replace(/\}\n {2}\]/, `},\n    "… ${areas.length - 2} more"\n  ]`);
+  const opRows = ops.map((o) => [`<code>${esc(o.operation)}</code>`, `<code>${esc(o.method)} ${esc(o.url.slice(API_BASE.length))}</code>`]);
+  const call = JSON.stringify({ method: "tools/call", params: { name: get.mcp_tool, arguments: { id: p.id, include: areas } } }, null, 2);
+  const match = `match_component({ semantic_type: "${p.semantic_type ?? "…"}" })`;
+  const api = `<article class="up-pair__col" data-up-interface="api">
+<div class="up-pair__h" data-fh-size="md">${cube("code", "sky")}<h3><small>(Personal)</small> Interface :: API</h3></div>
+<p class="sx-p">For developers. ${esc(p.name)} is available by API: ${plural(ops.length, "public read")} on the Rascode API, no key needed.${json ? ` This page's own data is at <a href="${json}" data-up-json><code>${esc(json)}</code></a>.` : ""}</p>${held}
+${codeBlock("Request", `curl ${get.url}`)}
+${codeBlock("Response (abridged)", response)}
+<details class="up-pair__ops"><summary class="sx-mono">All ${plural(ops.length, "operation")}</summary>${tbl(["Operation", "Address"], opRows)}</details>
+</article>`;
+  const mcp = `<article class="up-pair__col" data-up-interface="mcp">
+<div class="up-pair__h" data-fh-size="md">${cube("bot", "violet")}<h3><small>(Agentic)</small> Interface :: MCP agent tools</h3></div>
+<p class="sx-p">For agents. Connect to <code>${MCP_URL}</code> and one call returns the whole unit: its row, and every area it names in <code>include</code>.</p>
+${codeBlock("Call", call)}
+<div class="fh-chips fh-chips--wrap up-tools" aria-label="Its MCP tools">${ops.map((o) => `<code class="fh-chip">${esc(o.mcp_tool)}</code>`).join("")}</div>
+${codeBlock("Or locally · npx -p @rascode/firehorse firehorse-mcp", `${match}\n// returns this page's data as page on the match; also get_component, get_tokens, get_rules, compose_page, check`)}
+</article>`;
+  return wrap(`<div class="up-pair__cols">${api}${mcp}</div>`);
 }
 
 /** Mark the ST2 States section as the template's fourth, or show the gap where a unit has only its resting render. */
@@ -285,23 +382,15 @@ function statesSlot(p, statesHtml) {
 }
 
 /**
- * The ten sections for one unit, or "" when Helm has nothing on it. markup: its Index markup (the preview);
- * statesHtml: statesSection()'s output; json: this page's JSON address.
+ * The sections after the interface pair for one unit, or "" when Helm has nothing on it, each with its code at its
+ * foot. markup: its Index markup (the preview); statesHtml: statesSection()'s output.
  */
-export function unitStory(id, { markup = "", statesHtml = "", json = null } = {}) {
+export function unitStory(id, { markup = "", statesHtml = "" } = {}) {
   const p = unitPage(id);
   if (!p) return "";
+  const parts = { identity: identity(p), facets: facetsSec(p), numbers: numbers(p), states: statesSlot(p, statesHtml), practices: practices(p), examples: examples(p), levers: leversSec(p, markup), composition: composition(p) };
   return `<div class="up-story" data-up-story data-up-unit="${esc(id)}">
-${identity(p)}
-${facetsSec(p)}
-${numbers(p)}
-${statesSlot(p, statesHtml)}
-${practices(p)}
-${examples(p)}
-${leversSec(p, markup)}
-${composition(p)}
-${capabilities(p)}
-${agents(p, json)}
+${Object.entries(parts).map(([key, html]) => withCode(html, id, key)).join("\n")}
 </div>`;
 }
 

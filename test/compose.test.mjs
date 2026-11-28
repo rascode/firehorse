@@ -11,6 +11,7 @@ import { assemble, render, pageTemplates, loadTpls, tplOfItem } from "../scripts
 import { checkGates, censusOf, regionGaps } from "../scripts/check-gates.mjs";
 import { resolvePages } from "../scripts/page-resolve.mjs";
 import { crumbNav } from "../scripts/levels.mjs";
+import { emptyState } from "../scripts/unit-page.mjs";
 
 let failed = 0;
 const ok = (cond, msg) => { if (cond) console.log(`  ✓ ${msg}`); else { failed++; console.log(`  ✗ ${msg}`); } };
@@ -24,7 +25,7 @@ const gates = {
     { key: "level-4", kind: "depth", depth: 4, template_item_path: "item.templates.tpl.1.8", status: "live" },
     { key: "landing", kind: "page_type", depth: null, template_item_path: "item.templates.tpl.1.1", status: "live" },
   ],
-  pages: [{ path: "/", status: "live" }, { path: "/lvl/", status: "live" }, { path: "/lvl/a/", status: "live" }, { path: "/lvl/a/b/", status: "live" }, { path: "/lvl/a/b/c/", status: "live" }],
+  pages: [{ path: "/", status: "live" }, { path: "/lvl/", status: "live" }, { path: "/lvl/dir/", status: "live" }, { path: "/lvl/a/", status: "live" }, { path: "/lvl/a/b/", status: "live" }, { path: "/lvl/a/b/c/", status: "live" }],
   rules: [
     { glob: "/lvl/a/b/c/", depth: 4, sort_order: 5 },
     { glob: "/lvl/a/b/", depth: 3, sort_order: 4 },
@@ -39,8 +40,13 @@ const famParts = {
   header: `<div data-fh-region="header">${crumbNav([{ href: "/", label: "Firehorse" }, { href: "/lvl/", label: "Level" }, { label: "A" }])}<h1 class="sx-display" id="page-title">A<span>.</span></h1></div>`,
   pager: `<nav class="sx-pn" data-fh-region="pager" aria-label="Pager"><a href="/lvl/" rel="prev">Prev</a></nav>`,
   specimen: `<div class="fam-feature" data-fh-region="specimen"><p>Specimen.</p></div>`,
-  anatomy: `<div class="fam-x" data-fh-region="anatomy"><p>Anatomy.</p></div>`,
+  anatomy: emptyState("anatomy", "No exploded view for this unit yet"),
   index: `<section data-fh-region="index"><p>Index.</p></section>`,
+};
+const dirParts = {
+  header: `<section class="sx-hero sx-bp" data-fh-region="header"><h1 class="sx-display" id="page-title">Field<span>.</span></h1><p class="sx-lede">Directory shelf.</p></section>`,
+  pager: `<nav class="sx-pn" data-fh-region="pager" aria-label="Previous and next directory"><a href="/lvl/" rel="prev">Prev</a><a href="/lvl/a/" rel="next">Next</a></nav>`,
+  index: `<section class="sx-body" data-fh-region="index"><div class="sx-grid"><a class="sx-tile" href="/lvl/a/">Tile</a></div></section>`,
 };
 const grpParts = {
   header: `<div data-fh-region="header"><h1 class="sx-display" id="page-title">B<span>.</span></h1></div>`,
@@ -59,6 +65,7 @@ const list = [
     `    <section id="intro" class="fh-section" data-tone="sky" aria-label="Intro"><p>Landing body.</p></section>`),
   page("/lvl/", { tone: "teal", headline: "Fixture level", lede: "A Level 1 page.", icon: "layers", chips: [["one", "One"], ["two", "Two"]] },
     `    <section id="one" class="fh-section" aria-label="One"><p>One.</p></section>\n    <section id="two" class="fh-section" aria-label="Two"><p>Two.</p></section>`),
+  page("/lvl/dir/", { parent: "/lvl/", tone: "teal", headline: "Field directory" }, `    <section id="dir" class="fh-section" aria-label="Directory body"><p>Shelf body.</p></section>`, null, dirParts),
   page("/lvl/a/", { parent: "/lvl/", tone: "teal" }, `    <section id="a" class="fh-section" aria-label="A"><p>A.</p></section>`, null, famParts),
   page("/lvl/a/b/", { parent: "/lvl/a/", tone: "teal", headline: "Fixture group" }, `    <section id="b" class="fh-section" aria-label="B"><p>B.</p></section>`, null, grpParts),
   page("/lvl/a/b/c/", { parent: "/lvl/a/b/", tone: "teal" }, `    <section id="c" class="fh-section" aria-label="C"><p>C.</p></section>`, null, varParts),
@@ -109,6 +116,13 @@ ok(/<main [^>]*data-fh-template="level-2" data-fh-tpl="TPL-1\.9" data-fh-regions
 ok((fam.match(/<h1\b/g) ?? []).length === 1, "one <h1> in the composed shell");
 ok(!fam.includes("site-page-hero") && !fam.includes("site-dock"), "no hand-written head or dock");
 ok(/data-fh-region="header"[\s\S]*<nav class="sx-crumb" aria-label="Breadcrumb" data-schema="breadcrumb">/.test(fam), "header region carries the breadcrumb nav");
+ok(/data-fh-region="anatomy"[\s\S]*data-up-empty="anatomy"/.test(fam), "anatomy region draws the standard empty state when there is no exploded view");
+
+console.log("directory shelf (TPL-1.9), header index pager");
+const dir = mainOf(html["/lvl/dir/"]);
+ok(/data-fh-region="header"[\s\S]*id="page-title"/.test(dir), "directory header region carries the page title");
+ok(/data-fh-region="index"[\s\S]*sx-grid/.test(dir), "directory index region carries the tile grid");
+ok(/class="sx-pn"/.test(dir) && /data-fh-region="pager"/.test(dir), "directory pager region matches the family shelf pager");
 
 console.log("Level 3 (TPL-1.10), group parts");
 const grp = mainOf(html["/lvl/a/b/"]);
@@ -138,6 +152,7 @@ const resolved = resolvePages(gates, censusOf(list, roots));
 const drawn = new Map([
   ["/", "header metrics body"],
   ["/lvl/", "nav body"],
+  ["/lvl/dir/", "header pager index body"],
   ["/lvl/a/", "header pager specimen anatomy index body"],
   ["/lvl/a/b/", "header pager index body"],
   ["/lvl/a/b/c/", "header pager specimen anatomy markup body"],

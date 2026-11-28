@@ -8,7 +8,7 @@ import { esc, icon, crumbNav, header, footer, work, familyPath, catalogPath, age
 import { AVATAR_LEVERS, SIZE_LABELS, sizeLevers } from "./addresses.mjs";
 import { KIND } from "./levels-keys.mjs";
 import { statesSection } from "./states-section.mjs";
-import { unitInterfaces, unitStory, withCode } from "./unit-page.mjs";
+import { unitInterfaces, unitStory, withCode, emptyState } from "./unit-page.mjs";
 
 const plain = (s = "") => String(s).replace(/<[^>]+>/g, "").replace(/&amp;/g, "&");
 const inert = (markup) => String(markup).replace(/<(a|button)\b(?![^>]*\stabindex=)/g, '<$1 tabindex="-1"');
@@ -109,7 +109,9 @@ ${badges}
     ? explodedView({ ...whole, id: v.id, name: v.name, markup: v.markup }, entries, entries, tokens, values)
     : "";
 
-  const anatomyPart = exploded ? `<div class="fam-x" data-fh-region="anatomy">${exploded}</div>` : "";
+  const anatomyPart = exploded
+    ? `<div class="fam-x" data-fh-region="anatomy">${exploded}</div>`
+    : emptyState("anatomy", "No exploded view for this unit yet");
   const storyBlock = (() => { const st = statesSection(v.id, unfigured, { name: v.name, links: { [famId]: familyPathStr, [g.id]: groupPath, [v.id]: itemPath } }); return unitStory(v.id, { markup: unfigured, statesHtml: st }) || st; })();
   const parts = { header: headerPart, pager, specimen: specimenPart, anatomy: anatomyPart, markup: withCode(markupPart, v.id, "markup") };
   const main = `<!-- catalog-item: ${v.id} at ${itemPath} · item-address-plan.md -->
