@@ -14,7 +14,7 @@ import { releasePages, dropHeldLinks, chip, elements, cut, previewChip } from ".
 import { withFamilies } from "./families.mjs";
 import { withSpecimens, categoryGrid, redirectsFor, stageMode, readIndex } from "./specimen.mjs";
 import { levelsList, LEVEL } from "./levels-keys.mjs";
-import { censusOf, resolvePages } from "./page-resolve.mjs";
+import { censusOf, resolvePages, tplOfItem } from "./page-resolve.mjs";
 
 export const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const pagesDir = join(root, "site/pages");
@@ -264,7 +264,7 @@ ${chipHtml}
 const TPL_SOURCE = join(root, "site/index-sources/composites/sections/index.html");
 
 /** The TPL ID an item path names: item.templates.tpl.1.6 → TPL-1.6. */
-export const tplOfItem = (path) => { const m = /\btpl\.(\d+)\.(\d+)$/.exec(path ?? ""); return m ? `TPL-${m[1]}.${m[2]}` : null; };
+export { tplOfItem };
 
 /** Every TPL variant: { id, name, regions: [{ name, hint, optional }] }, regions in markup order. */
 export const loadTpls = (sections = JSON.parse(readFileSync(join(root, "sections.json"), "utf8")), markup = readFileSync(TPL_SOURCE, "utf8")) => {

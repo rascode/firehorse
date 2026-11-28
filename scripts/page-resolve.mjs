@@ -70,3 +70,7 @@ export function resolvePages(gates, census) {
     return { path: p.path, status: st, depth: null, type, from, template: types.has(type) ? type : null };
   });
 }
+
+// An item path names its TPL (item.templates.tpl.1.6 → TPL-1.6). Here, not in pages.mjs, so check-gates can use it
+// without loading pages.mjs (and release.mjs) before it sets FH_RELEASE=all for the census.
+export const tplOfItem = (path) => { const m = /\btpl\.(\d+)\.(\d+)$/.exec(path ?? ""); return m ? `TPL-${m[1]}.${m[2]}` : null; };

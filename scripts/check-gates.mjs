@@ -15,11 +15,13 @@
  *
  * Every page the build draws, with its depth or source type, is written to site/page-census.json (only when it
  * changes), so Helm › Firehorse › Templates can count pages per depth and type without building the site.
+ *
+ * The page-regions gate reports each built page that does not draw every required (non-optional) region of its TPL.
  */
 import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { DEFAULT_PAGE_TYPE, sourceType, globMatch, censusOf, resolvePages } from "./page-resolve.mjs";
+import { DEFAULT_PAGE_TYPE, sourceType, globMatch, censusOf, resolvePages, tplOfItem } from "./page-resolve.mjs";
 
 // The resolver lives in page-resolve.mjs (pages.mjs composes from it too); the gate's callers import it from here.
 export { DEFAULT_PAGE_TYPE, sourceType, globMatch, censusOf, resolvePages };
@@ -94,6 +96,74 @@ export function checkGates(gates, onDisk, census = []) {
   return { failures, reports, resolved };
 }
 
+/** The built HTML file for a site path (`/x/` → site/dist/x/index.html, `/404.html` → site/dist/404.html). */
+function distFile(base, path) {
+  const rel = path.startsWith("/") ? path.slice(1) : path;
+  return path.endsWith(".html") ? join(base, "site/dist", rel) : join(base, "site/dist", rel, "index.html");
+}
+
+/** Each resolved page's drawn regions from site/dist: a space-separated list, or null when the file or template attr is missing. */
+export function drawnRegions(resolved, base = root) {
+  const out = new Map();
+  const dist = join(base, "site/dist");
+  if (!existsSync(dist)) return null;
+  for (const p of resolved) {
+    const file = distFile(base, p.path);
+    if (!existsSync(file)) { out.set(p.path, null); continue; }
+    const tag = readFileSync(file, "utf8").match(/<main\b[^>]*>/)?.[0];
+    if (!tag?.includes("data-fh-template=")) { out.set(p.path, null); continue; }
+    out.set(p.path, tag.match(/data-fh-regions="([^"]*)"/)?.[1] ?? "");
+  }
+  return out;
+}
+
+/** One entry per page missing a required region: path, status, template key, TPL id, missing region names. */
+export function regionGaps(resolved, templates, shelf, drawn) {
+  const rows = new Map((templates ?? []).map((t) => [t.key, t]));
+  const gaps = [];
+  for (const p of resolved) {
+    if (!p.template) continue;
+    const tplId = tplOfItem(rows.get(p.template)?.template_item_path);
+    if (!tplId) continue;
+    const required = (shelf.get(tplId)?.regions ?? []).filter((r) => !r.optional).map((r) => r.name);
+    if (!required.length) continue;
+    const raw = drawn.get(p.path);
+    const have = raw === null || raw === undefined ? new Set() : new Set(raw.split(/\s+/).filter(Boolean));
+    const missing = required.filter((name) => !have.has(name));
+    if (missing.length) gaps.push({ path: p.path, status: p.status, template: p.template, tpl: tplId, missing });
+  }
+  return gaps;
+}
+
+/** Grouped page-regions lines: one summary per template, plus the gap page paths for the id list. */
+export function regionReportLines(gaps, resolved, templates, shelf) {
+  const rows = new Map((templates ?? []).map((t) => [t.key, t]));
+  const pages = new Map();
+  for (const p of resolved) {
+    if (!p.template) continue;
+    if (!tplOfItem(rows.get(p.template)?.template_item_path)) continue;
+    const g = pages.get(p.template) ?? { live: 0, total: 0 };
+    g.total++; if (p.status === "live") g.live++;
+    pages.set(p.template, g);
+  }
+  const byTpl = new Map();
+  for (const g of gaps) byTpl.set(g.template, [...(byTpl.get(g.template) ?? []), g]);
+  const summaries = [];
+  const paths = [];
+  for (const key of [...pages.keys()].sort()) {
+    const tplId = tplOfItem(rows.get(key)?.template_item_path);
+    const req = (shelf.get(tplId)?.regions ?? []).filter((r) => !r.optional).map((r) => r.name).join(" ");
+    const { total, live } = pages.get(key);
+    const tg = byTpl.get(key) ?? [];
+    const miss = new Map();
+    for (const g of tg) for (const r of g.missing) miss.set(r, (miss.get(r) ?? 0) + 1);
+    const missTxt = [...miss.entries()].sort((a, b) => a[0].localeCompare(b[0])).map(([r, n]) => `${r}:${n}`).join(", ");
+    summaries.push(`${key} → ${tplId}, required ${req}: ${total} pages (${live} live)${tg.length ? `, ${tg.length} with gaps${missTxt ? ` (${missTxt})` : ""}` : ", all regions drawn"}`);
+    paths.push(...tg.map((g) => `${g.path} (${g.status})`));
+  }
+  return { summaries, paths };
+}
+
 /** One line per depth and per page type: how many pages, and for a type, each page and where its type came from. */
 export function resolutionLines(resolved) {
   const lines = [];
@@ -132,7 +202,9 @@ async function buildCensus(gates) {
   const paths = new Set(list.map((p) => p.path));
   const categories = (readIndex()?.families ?? []).map((f) => f.page).filter((p) => paths.has(p));
   const status = new Map((gates.pages ?? []).map((p) => [p.path, p.status]));
-  const others = [...staticPages(), ...stablePages()].map((s) => ({ ...s, status: status.get(s.path) ?? s.status ?? "hold" }));
+  // /404.html is written by scripts/not-found.mjs, outside the page list; Helm types it (a rule, migration 602).
+  const notFound = { path: "/404.html", status: "live", source_type: null };
+  const others = [...staticPages(), ...stablePages(), notFound].map((s) => ({ ...s, status: status.get(s.path) ?? s.status ?? "hold" }));
   return censusOf(list, [...levels.map((l) => `/${l.key}/`), ...categories], others);
 }
 
@@ -153,6 +225,19 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
   }
   const { failures, reports, resolved } = checkGates(gates, onDisk, census);
   for (const line of resolutionLines(resolved)) console.log(`check-gates: ${line}`);
+  const { loadTpls } = await import("./pages.mjs");
+  const drawn = drawnRegions(resolved, root);
+  if (!drawn) console.warn("check-gates: page-regions skipped (site/dist missing)");
+  else {
+    const shelf = loadTpls();
+    const gaps = regionGaps(resolved, gates.templates, shelf, drawn);
+    const { summaries, paths } = regionReportLines(gaps, resolved, gates.templates, shelf);
+    for (const line of summaries) console.warn(`check-gates: page-regions ${line}`);
+    const live = gaps.filter((g) => g.status === "live").length;
+    const note = live ? `, ${live} live (report only until R7 of #237)` : "";
+    const ids = paths.length ? paths : ["none"];
+    console.warn(`check-gates: report page-regions, ${gaps.length}${note}: ${ids.slice(0, 40).join(", ")}${ids.length > 40 ? `, and ${ids.length - 40} more` : ""}`);
+  }
   for (const [gate, lines] of reports) {
     const live = lines.filter((l) => l.endsWith(" [live]")).length;
     const note = live ? `, ${live} live (Helm has this gate report, not fail)` : "";
