@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 // Unit pages tell the whole story (ST3, idea #227), drawn from the canvas unit template (#237, R5: the live canvas
 // Chip boards, scripts/unit-canvas.mjs): the Field page, in a real browser, on the built site.
-//   - the hero (header region) and every section of the boards, in the boards' order;
-//   - the interface pair, API then MCP, each with its code;
+//   - the hero (header region) and the seven sections, most used first (Variants, Code, Customize, States, Rules,
+//     Where it's used, About; Rascode, 2026-11-28);
+//   - the interface pair inside Code, API then MCP, and the code panel's API and MCP tabs;
 //   - a do and a don't side by side, the don't inert;
 //   - a rule link resolving to its rule on the RIG page;
 //   - the page's JSON (/segments/fields/FLD.json) matching what the page shows;
@@ -53,7 +54,8 @@ page.on("pageerror", (e) => errors.push(e.message));
 const open = (path) => page.goto(base + path, { waitUntil: "load" });
 const story = `[data-cv-unit-body="${FIELD}"]`;
 const hero = `[data-cv-unit="${FIELD}"]`;
-const ORDER = ["Levers and tokens", "The code", "Interfaces", "Variants", "States", "Facets", "Rules and examples", "Composition", "Identity and versions", "Cascade", "Build with Firehorse"];
+// Seven sections, most used first (Rascode, 2026-11-28), then the closing band.
+const ORDER = ["Variants", "Code", "Customize", "States", "Rules", "Where it's used", "About", "Build with Firehorse"];
 
 console.log(`unit-pages-site: ${FIELD_PAGE}`);
 await open(FIELD_PAGE);
@@ -65,12 +67,15 @@ ok(h.pills > 0 && h.facts === 6, `the lever tree (${h.pills} pills) and six fact
 
 // Every section of the boards, in order.
 const secs = await page.$$eval(`${story} > section`, (els) => els.map((e) => ({ label: e.getAttribute("aria-label"), text: e.textContent.trim().length })));
-ok(JSON.stringify(secs.map((x) => x.label)) === JSON.stringify(ORDER), `all ${ORDER.length} sections in the boards' order (${secs.map((x) => x.label).join(", ")})`);
+ok(JSON.stringify(secs.map((x) => x.label)) === JSON.stringify(ORDER), `all ${ORDER.length} sections in order (${secs.map((x) => x.label).join(", ")})`);
 for (const x of secs) ok(x.text > 0, `${x.label}: drawn`);
 
-// The interface pair: API on the left, MCP on the right, each with its cube and its code.
-const pair = await page.$$eval(`${story} section[aria-label="Interfaces"] .cv-ifc`, (cols) => cols.map((c) => ({ title: c.querySelector(".cv-ifc__t")?.textContent.replace(/\s+/g, " ").trim(), cube: !!c.querySelector(".cv-ifc__hd svg"), code: c.querySelectorAll(".cv-cb__p").length })));
-ok(pair.length === 2 && pair.every((c) => c.cube && c.code > 0), `the pair: ${pair.map((c) => `${c.title} (${c.code} code tabs)`).join(" | ")}`);
+// The interface pair, inside Code: API on the left, MCP on the right, each with its cube and its operations; the
+// code panel carries an API tab and an MCP tab beside the markup.
+const pair = await page.$$eval(`${story} section[aria-label="Code"] .cv-ifc`, (cols) => cols.map((c) => ({ title: c.querySelector(".cv-ifc__t")?.textContent.replace(/\s+/g, " ").trim(), cube: !!c.querySelector(".cv-ifc__hd svg"), rows: c.querySelectorAll(".cv-ifc__row").length })));
+ok(pair.length === 2 && pair.every((c) => c.cube && c.rows > 0), `the pair: ${pair.map((c) => `${c.title} (${c.rows} operations)`).join(" | ")}`);
+const tabs = await page.$$eval(`${story} section[aria-label="Code"] [data-fh-region="markup"] .cv-cb__tabs label`, (ls) => ls.map((l) => l.textContent.trim()));
+ok(tabs.includes("API") && tabs.includes("MCP"), `the code panel has the API and MCP tabs (${tabs.join(", ")})`);
 ok(/Personal/.test(pair[0]?.title) && /Agentic/.test(pair[1]?.title), "API for people first, MCP for agents second");
 
 // A do and a don't, side by side; the don't is inert.
@@ -93,12 +98,12 @@ await open(FIELD_PAGE);
 // The JSON matches the page.
 const j = await (await fetch(`${base}${FIELD_PAGE}${FIELD}.json`)).json();
 const shown = await page.$eval(story, (s) => ({
-  rules: [...s.querySelectorAll("section[aria-label='Rules and examples'] tr[data-cv-rule]")].map((e) => e.dataset.cvRule),
+  rules: [...s.querySelectorAll("section[aria-label='Rules'] tr[data-cv-rule]")].map((e) => e.dataset.cvRule),
   more: Number(s.querySelector("[data-cv-more]")?.dataset.cvMore ?? 0),
   states: s.querySelectorAll("section[aria-label='States'] .cv-kc[data-st-state]").length,
-  tokens: s.querySelectorAll("section[aria-label='The code'] .cv-tkl tbody tr").length,
-  used: s.querySelectorAll("section[aria-label='Composition'] .cv-ix__c[href]").length,
-  versions: Number(s.querySelector("section[aria-label='Identity and versions'] .cv-fp-h2 .cv-nc")?.textContent ?? -1),
+  tokens: s.querySelectorAll("section[aria-label='Customize'] .cv-tkl tbody tr").length,
+  used: s.querySelectorAll(`section[aria-label="Where it's used"] .cv-ix__c[href]`).length,
+  versions: Number(s.querySelector("section[aria-label='About'] .cv-fp-h2 .cv-nc")?.textContent ?? -1),
 }));
 ok(j.id === FIELD && j.page === FIELD_PAGE, `${FIELD_PAGE}${FIELD}.json is Field's, for this page`);
 ok(JSON.stringify(shown.rules) === JSON.stringify(j.rules.slice(0, shown.rules.length).map((r) => r.key)) && shown.rules.length + shown.more === j.rules.length, `the same ${j.rules.length} rules, in the same order (${shown.rules.length} shown, ${shown.more} more)`);

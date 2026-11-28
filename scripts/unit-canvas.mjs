@@ -243,8 +243,9 @@ ${leverTree(settings, segments, levelHex, unitHtml, wide)}
 ${factsRow(u)}`;
 }
 
-// ═════ 01 LEVERS AND TOKENS (board 1 of 2: Settings and Segments tabs, one row per lever, the unit on the right) ═════
-function leversSection(u) {
+// ═════ CUSTOMIZE (board 1 of 2 levers and tokens + board 2 of 2 cascade, one section since 2026-11-28) ═════
+// The levers to try, the tokens they read, then the cascade: change it once and follow it down.
+function customizeSection(u, no) {
   const { p } = u;
   const { settings, segments } = leverSets(u);
   const bound = p.counts?.levers ?? (p.levers ?? []).length, tokens = p.tokens?.list?.length ?? 0;
@@ -252,8 +253,8 @@ function leversSection(u) {
   const row = (lv) => `<div class="cv-spc__row" data-cv-lever="${esc(lv.key)}" data-cv-attr="${esc(lv.attr ?? "")}"><span class="cv-spc__k"><i></i><span class="cv-spc__n">${String(++n).padStart(2, "0")} · </span>${esc(lv.label)}<b data-cv-now>${esc(lv.labels[lv.def] ?? cap(lv.def) ?? "")}</b></span>
 <div class="cv-spc__o${lv.swatch ? " cv-spc__o--sw" : ""}" role="group" aria-label="${esc(lv.label)}">${lv.steps.map((s) => `<button type="button" class="cv-xo" data-cv-set="${esc(s)}"${s === lv.def ? " data-on" : ""}>${lv.swatch ? `<s style="background:${lv.swatch[s]}"></s><span>${esc(cap(s))}</span>` : esc(lv.labels[s] ?? cap(s))}</button>`).join("")}</div></div>`;
   const noun = u.noun;
-  return section("Levers and tokens", `${head("01", "Levers and tokens", LEVEL_HEX.settings, `${nc(bound)} lever${bound === 1 ? "" : "s"} bound, ${nc(tokens)} tokens read`,
-    `Try every way you can style a ${esc(noun)}. Settings are the choices every Firehorse part shares, like size and font. Segments are the ones that belong to ${esc(/s$/.test(noun) ? noun : `${noun}s`)}${segments.length ? `, like ${segments.map((s) => s.label.toLowerCase()).slice(0, 2).join(" and ")}` : ""}. Change any of them and the ${esc(noun)} on the right updates as you go.`,
+  return section("Customize", `${head(no, "Customize", LEVEL_HEX.settings, `${nc(bound)} lever${bound === 1 ? "" : "s"} bound, ${nc(tokens)} tokens read`,
+    `Try every way you can style a ${esc(noun)}. Settings are the choices every Firehorse part shares, like size and font. Segments are the ones that belong to ${esc(/s$/.test(noun) ? noun : `${noun}s`)}${segments.length ? `, like ${segments.map((s) => s.label.toLowerCase()).slice(0, 2).join(" and ")}` : ""}. Change any of them and the ${esc(noun)} on the right updates as you go; then see the tokens it reads and how one change reaches every page.`,
     [["api", opName(p, "firehorse.components.tokens.get")], ["mcp", "get_tokens"]])}
 <div class="cv-fp-split cv-lvs" data-cv-levers>
 <div class="cv-lvt">
@@ -263,11 +264,33 @@ function leversSection(u) {
 <div class="cv-spc cv-lvp cv-lvp--2">${segments.map(row).join("")}</div>
 </div>
 <div class="cv-lvstage${u.level?.key !== "segments" ? " cv-lvstage--wide" : ""}" data-cv-specimen data-fh-size="xl"><div class="cv-lvstage__in" data-cv-target>${u.heroMarkup}</div></div>
-</div>`, "cv-lvs-sec");
+</div>
+${tokensBox(u)}
+${cascadeBlock(u)}`, "cv-lvs-sec");
 }
 
-// ═════ 02 CODE (board 1 of 2: one panel with html, tsx, css, tokens.css, tokens.json; then the tokens table) ═════
-function codeSection(u) {
+/** The tokens the unit reads, as a table (board 1 of 2, under the code; in Customize since 2026-11-28). */
+function tokensBox(u) {
+  const { p } = u;
+  const toks = (p.tokens?.list ?? []);
+  const named = toks.filter((t) => t.w3c), rest = toks.filter((t) => !t.w3c);
+  const row = (t) => {
+    const use = tokenUse(t.uses);
+    return `<tr><td><span class="cv-tk">${esc(t.token)}<button type="button" class="cv-cpy" aria-label="Copy ${esc(t.token)}" data-cv-copy-text="${esc(t.token)}">${I.copyPlain}</button></span></td>
+<td><div class="cv-tkuse"><code><span class="cv-c-tg">.${esc(u.rootClass ?? u.noun)}</span> { ${use.props.map((x) => `<span class="cv-c-at">${esc(x)}</span>`).join("; ") || "…"} }</code><small>${esc(use.words)}</small></div></td>
+<td>${t.w3c ? `<a class="cv-w3c" href="https://www.designtokens.org/tr/drafts/format/" target="_blank" rel="noopener" title="W3C Design Tokens format: where this naming comes from">${I.globe}<span>${esc(t.w3c.replace(/[{}]/g, ""))}</span>${I.out11}</a>` : `<span class="cv-w3c cv-w3c--none">not in the W3C file yet</span>`}</td></tr>`;
+  };
+  const table = () => `<table class="cv-tkl"><colgroup><col class="cv-c1"><col class="cv-c2"><col class="cv-c3"></colgroup>`;
+  const first = [...named, ...rest].slice(0, 6), more = [...named, ...rest].slice(6);
+  return `<div style="margin-top:28px"><div class="cv-fp-box" style="padding:24px 26px">
+<div class="cv-tkh"><div><h3>Tokens ${esc(u.name)} reads</h3><p>Each variable its CSS uses, what it sets on the ${esc(u.noun)}, and its name in the W3C Design Tokens format. Copy a token to use it in your own CSS.</p></div></div>
+${toks.length ? `${table()}<thead><tr><th>Token</th><th>What it sets</th><th>W3C name</th></tr></thead><tbody>${first.map(row).join("\n")}</tbody></table>
+${more.length ? `<details class="cv-tkx"><summary>${I.chev("#F2F0EA")}${more.length} more token${more.length > 1 ? "s" : ""}</summary>${table()}<tbody>${more.map(row).join("\n")}</tbody></table></details>` : ""}` : `<p class="cv-fp-p">${esc(u.name)} reads no tokens of its own.</p>`}
+</div></div>`;
+}
+
+// ═════ CODE (board 1 of 2: one panel with html, tsx, css, tokens; the API and MCP pair joined it 2026-11-28) ═════
+function codeSection(u, no) {
   const { p } = u;
   const file = u.noun.replace(/\s+/g, "-");
   const Comp = u.name.replace(/[^A-Za-z0-9]/g, "");
@@ -287,28 +310,23 @@ function codeSection(u) {
     o[path[path.length - 1]] = { $value: valueOf(t.token) || null };
   }
   const tokJson = JSON.stringify(dtcg, null, 2);
-  const row = (t) => {
-    const use = tokenUse(t.uses);
-    return `<tr><td><span class="cv-tk">${esc(t.token)}<button type="button" class="cv-cpy" aria-label="Copy ${esc(t.token)}" data-cv-copy-text="${esc(t.token)}">${I.copyPlain}</button></span></td>
-<td><div class="cv-tkuse"><code><span class="cv-c-tg">.${esc(u.rootClass ?? u.noun)}</span> { ${use.props.map((x) => `<span class="cv-c-at">${esc(x)}</span>`).join("; ") || "…"} }</code><small>${esc(use.words)}</small></div></td>
-<td>${t.w3c ? `<a class="cv-w3c" href="https://www.designtokens.org/tr/drafts/format/" target="_blank" rel="noopener" title="W3C Design Tokens format: where this naming comes from">${I.globe}<span>${esc(t.w3c.replace(/[{}]/g, ""))}</span>${I.out11}</a>` : `<span class="cv-w3c cv-w3c--none">not in the W3C file yet</span>`}</td></tr>`;
-  };
-  const table = (list) => `<table class="cv-tkl"><colgroup><col class="cv-c1"><col class="cv-c2"><col class="cv-c3"></colgroup>`;
-  const first = [...named, ...rest].slice(0, 6), more = [...named, ...rest].slice(6);
-  return section("The code", `${head("02", "Code", u.levelHex, "Copy it. Paste it. It works.",
-    `Plain HTML with ${u.rootClass ? "one class" : "Firehorse classes"} and its attributes. It picks up your settings the moment the stylesheet loads. Every way to use ${esc(u.name)} is in one panel, and every token it reads is listed below it.`,
-    [["api", opName(p, "firehorse.components.code.markup.get")], ["api", opName(p, "firehorse.components.tokens.get")], ["mcp", "get_component"], ["mcp", "get_tokens"]])}
-<div class="cv-tkh"><div><h3>Markup, component and styles</h3><p>The HTML to paste, the React component, the CSS rule it ships with, and its tokens as CSS variables and as W3C JSON.</p></div></div>
-<div data-fh-region="markup">${codeBox([{ label: `${file}.html`, text: html, lang: "html" }, { label: `${Comp}.tsx`, text: tsx, lang: "js" }, { label: `${file}.css`, text: css, lang: "css" }, { label: "tokens.css", text: tokCss, lang: "css" }, { label: "tokens.json", text: tokJson, lang: "json" }], { style: "height:440px" })}</div>
-<div style="margin-top:28px"><div class="cv-fp-box" style="padding:24px 26px">
-<div class="cv-tkh"><div><h3>Tokens ${esc(u.name)} reads</h3><p>Each variable its CSS uses, what it sets on the ${esc(u.noun)}, and its name in the W3C Design Tokens format. Copy a token to use it in your own CSS.</p></div></div>
-${toks.length ? `${table()}<thead><tr><th>Token</th><th>What it sets</th><th>W3C name</th></tr></thead><tbody>${first.map(row).join("\n")}</tbody></table>
-${more.length ? `<details class="cv-tkx"><summary>${I.chev("#F2F0EA")}${more.length} more token${more.length > 1 ? "s" : ""}</summary>${table()}<tbody>${more.map(row).join("\n")}</tbody></table></details>` : ""}` : `<p class="cv-fp-p">${esc(u.name)} reads no tokens of its own.</p>`}
-</div></div>`, "cv-code-sec");
+  const ifc = interfaceParts(u);
+  return section("Code", `${head(no, "Code", u.levelHex, "Copy it. Paste it. It works.",
+    `Plain HTML with ${u.rootClass ? "one class" : "Firehorse classes"} and its attributes. It picks up your settings the moment the stylesheet loads. Every way to use ${esc(u.name)} is in one panel: the markup, the React component, its CSS and tokens, and the same data from the Rascode API or the Firehorse MCP server.`,
+    [["api", opName(p, "firehorse.components.code.markup.get")], ["mcp", "get_component"]])}
+<div data-fh-region="markup">${codeBox([{ label: `${file}.html`, text: html, lang: "html" }, { label: `${Comp}.tsx`, text: tsx, lang: "js" }, { label: `${file}.css`, text: css, lang: "css" }, { label: "tokens.css", text: tokCss, lang: "css" }, { label: "tokens.json", text: tokJson, lang: "json" }, { label: "API", text: ifc.apiText, lang: "js" }, { label: "MCP", text: ifc.mcpText, lang: "js" }], { style: "height:440px" })}</div>
+<div class="cv-fp-split cv-ifc-pair" style="align-items:stretch;margin-top:28px">
+<div class="cv-fp-box cv-ifc" style="--lv:#38BDF8"><div class="cv-ifc__hd">${I.cubeApi}<div style="display:flex;flex-direction:column;gap:6px"><span class="cv-ifc__aud">For people who build</span><h3 class="cv-ifc__t"><b>A</b> <span>(</span><em>Personal</em><span>)</span> Interface<s>::</s>API<s>::</s>Humans</h3></div></div>
+<p class="cv-fp-p" style="max-width:none">Read ${esc(u.name)}, or any one area of it, from your own code: the same data that draws this page.</p>
+${ifc.listApi}</div>
+<div class="cv-fp-box cv-ifc" style="--lv:#FF5A1F"><div class="cv-ifc__hd">${I.cubeMcp}<div style="display:flex;flex-direction:column;gap:6px"><span class="cv-ifc__aud">For agents</span><h3 class="cv-ifc__t">An <span>(</span><em>Agentic</em><span>)</span> Interface<s>::</s>MCP<s>::</s>Agents</h3></div></div>
+<p class="cv-fp-p" style="max-width:none">An agent gets everything on this page in one call, finds ${esc(u.name)} by meaning, places it and checks the result.</p>
+${ifc.listMcp}<div class="cv-ifc__note cv-ifc__note--mcp"><i></i>Works in Claude, Cursor, Codex and any agent that speaks MCP.</div></div>
+</div>`, "cv-code-sec");
 }
 
-// ═════ INTERFACES (board 1 of 2: the (Personal) API and (Agentic) MCP pair) ═════
-function interfaces(u) {
+// ═════ INTERFACES (board 1 of 2: the (Personal) API and (Agentic) MCP pair; inside Code since 2026-11-28) ═════
+function interfaceParts(u) {
   const { p } = u;
   const api = "https://api.firehorse.design/v1/components";
   const nVar = u.variantCount, states = p.states?.length ?? 0, tokens = p.tokens?.list?.length ?? 0, rules = p.rules?.length ?? 0;
@@ -319,21 +337,12 @@ function interfaces(u) {
   const rowsApi = [["firehorse.components.get", "the row and every area"], ["firehorse.components.variants.get", `${plural(nVar, "variant")}${u.groups.length > 1 ? `, ${plural(u.groups.length, "group")}` : ""}`], ["firehorse.components.states.get", `${plural(states, "state")} and their ARIA`], ["firehorse.components.tokens.get", `${tokens} tokens it reads`], ["firehorse.components.rules.effective.get", `${plural(rules, "rule")} that reach it`]];
   const rowsMcp = [["get_component", "the whole page, one call"], ["match_component", `find it by meaning: ${esc(p.semantic_type ?? p.layer)}`], ["get_tokens", "tokens with W3C names"], ["get_rules", "rules with do and don't"], ["compose_page · check", "place it, then check the page"]];
   const list = (rows) => `<div class="cv-ifc__list">${rows.map(([c, s]) => `<div class="cv-ifc__row"><code>${esc(c)}</code><span>${s}</span></div>`).join("")}</div>`;
-  return section("Interfaces", `<div class="cv-fp-split" style="align-items:stretch">
-<div class="cv-fp-box cv-ifc" style="--lv:#38BDF8"><div class="cv-ifc__hd">${I.cubeApi}<div style="display:flex;flex-direction:column;gap:6px"><span class="cv-ifc__aud">For people who build</span><h2 class="cv-ifc__t"><b>A</b> <span>(</span><em>Personal</em><span>)</span> Interface<s>::</s>API<s>::</s>Humans</h2></div></div>
-<p class="cv-fp-p" style="max-width:none">${esc(u.name)} is served by the Rascode API. Read the component, or any one area of it, from your own code: the same data that draws this page, with an address for every area.</p>
-${codeBox([{ label: "request", text: request, lang: "js" }, { label: "response", text: answer, lang: "json" }], { send: false, style: "height:300px" })}
-${list(rowsApi)}<div class="cv-ifc__note"><i></i>Each section below names the operation that serves it.</div></div>
-<div class="cv-fp-box cv-ifc" style="--lv:#FF5A1F"><div class="cv-ifc__hd">${I.cubeMcp}<div style="display:flex;flex-direction:column;gap:6px"><span class="cv-ifc__aud">For agents</span><h2 class="cv-ifc__t">An <span>(</span><em>Agentic</em><span>)</span> Interface<s>::</s>MCP<s>::</s>Agents</h2></div></div>
-<p class="cv-fp-p" style="max-width:none">An agent gets everything on this page in one call: facets, states and their ARIA, rules, examples, levers, tokens, parts and capabilities. It can find ${esc(u.name)} by meaning, then place it and check the result.</p>
-${codeBox([{ label: "call", text: call, lang: "js" }, { label: "answer", text: reply, lang: "json" }], { style: "height:300px" })}
-${list(rowsMcp)}<div class="cv-ifc__note cv-ifc__note--mcp"><i></i>Works in Claude, Cursor, Codex and any agent that speaks MCP.</div></div>
-</div>`, "cv-ifc-sec");
+  return { apiText: `${request}\n\n// response\n${answer}`, mcpText: `${call}\n\n// answer\n${reply}`, listApi: list(rowsApi), listMcp: list(rowsMcp) };
 }
 
-// ═════ 03 VARIANTS (board 1 of 2: index cards by group, one shared gap) ═════
-function variantsSection(u) {
-  if (u.scope === "variant") return sameGroup(u);
+// ═════ VARIANTS (board 1 of 2: index cards by group, one shared gap) ═════
+function variantsSection(u, no) {
+  if (u.scope === "variant") return sameGroup(u, no);
   const nVar = u.variantCount, nG = u.groups.length;
   // A div with a stretched link, not the board's <a>: the real markup inside can hold links of its own.
   const card = (e, g, k) => `<div class="cv-kc" style="--_c:${TONE_HEX[TONES[k % TONES.length]]};min-height:270px">${e.path ? `<a class="cv-kc__hit" href="${e.path}" aria-label="Open ${esc(e.name)}, ${e.id}"></a>` : ""}
@@ -341,21 +350,21 @@ function variantsSection(u) {
 <span><b class="cv-kc__n">${esc(e.name)}</b><small class="cv-kc__s"><code>${e.id}</code> · ${esc(g.name)}</small></span>
 <span class="cv-kc__spec"><span class="cv-kc__k"><span>VERSION</span><span>${e.version ? `v${e.version} · ` : ""}${esc(e.status ?? "live")}</span></span></span>
 <span class="cv-kc__go"><span>Open variant</span>${GO}</span></div>`;
-  return section("Variants", `${head("03", "Variants", u.levelHex, u.scope === "family" ? `${nc(nVar)} variant${nVar === 1 ? "" : "s"}, ${nc(nG)} group${nG === 1 ? "" : "s"}` : `${nc(nVar)} variant${nVar === 1 ? "" : "s"} in ${esc(u.name)}`,
+  return section("Variants", `${head(no, "Variants", u.levelHex, u.scope === "family" ? `${nc(nVar)} variant${nVar === 1 ? "" : "s"}, ${nc(nG)} group${nG === 1 ? "" : "s"}` : `${nc(nVar)} variant${nVar === 1 ? "" : "s"} in ${esc(u.name)}`,
     u.scope === "family" ? `Every ${esc(u.noun)} the family holds, filed by group. Each card opens its variant page. On a group page this index lists only that group; on a variant page it becomes a short strip of the same group.` : `Every variant in ${esc(u.name)}. Each card opens its variant page.`,
     [["api", "firehorse.components.variants.get"], ["mcp", "list_families"]])}
 ${u.groups.map((g) => `<div class="cv-grh"><span class="cv-grh__id">${g.id}</span><h3 class="cv-grh__t">${esc(g.name)}</h3><span class="cv-grh__n"><b>${g.items.length}</b> variant${g.items.length === 1 ? "" : "s"}</span></div>
 <div class="cv-kc-grid">${g.items.map((e, k) => card(e, g, k)).join("\n")}</div>`).join("\n")}`, "cv-var-sec", "index");
 }
 /** On a variant page the index becomes a short strip of the same group (board 1 of 2, Variants lede). */
-function sameGroup(u) {
+function sameGroup(u, no) {
   const g = u.group;
-  return section("Variants", `${head("03", "Same group", u.levelHex, `${esc(g.name)}: ${nc(g.items.length)} variant${g.items.length === 1 ? "" : "s"}`, `The rest of ${esc(g.name)}. Each has its own page like this one.`, [["api", "firehorse.components.variants.get"], ["mcp", "list_families"]])}
+  return section("Variants", `${head(no, "Same group", u.levelHex, `${esc(g.name)}: ${nc(g.items.length)} variant${g.items.length === 1 ? "" : "s"}`, `The rest of ${esc(g.name)}. Each has its own page like this one.`, [["api", "firehorse.components.variants.get"], ["mcp", "list_families"]])}
 <div class="cv-kc-grid">${g.items.map((e, k) => `<div class="cv-kc${e.id === u.id ? " cv-kc--here" : ""}" style="--_c:${TONE_HEX[TONES[k % TONES.length]]};min-height:220px">${e.path && e.id !== u.id ? `<a class="cv-kc__hit" href="${e.path}" aria-label="Open ${esc(e.name)}, ${e.id}"></a>` : ""}<span class="cv-kc__top"><span class="cv-kc__slot" data-fh-size="md">${e.render}</span><span class="cv-kc__arr">${ARR}</span></span><span><b class="cv-kc__n">${esc(e.name)}</b><small class="cv-kc__s"><code>${e.id}</code>${e.id === u.id ? " · this page" : ""}</small></span><span class="cv-kc__go"><span>${e.id === u.id ? "This page" : "Open variant"}</span>${GO}</span></div>`).join("")}</div>`, "cv-var-sec");
 }
 
-// ═════ 04 STATES (board 2 of 2: a card per state, trigger and what it announces; then states.html) ═════
-function statesSectionCv(u) {
+// ═════ STATES (board 2 of 2: a card per state, trigger and what it announces; then states.html) ═════
+function statesSectionCv(u, no) {
   const colour = LEVEL_HEX.composites;
   const states = unitStates(u.id);
   const drawn = states.filter((s) => s.coverage === "present").length, missing = states.filter((s) => s.coverage === "missing").length;
@@ -376,32 +385,16 @@ function statesSectionCv(u) {
   const cur = states.find((s) => s.key === "current" && s.coverage === "present");
   const code = `<!-- one markup, ${plural(states.length, "state")} -->\n${one}${cur ? `\n\n<!-- ${cur.cat.label.toLowerCase()} -->\n${stateMarkup(u.markup, cur).html.trim()}` : ""}`;
   const aria = states.filter((s) => s.aria?.length).map((s) => `${s.key}: ${s.aria.map((a) => `${a.attribute}${a.value ? `="${a.value}"` : ""}`).join(" ")}`).join("\n") || "// no ARIA set by a state";
-  return section("States", `${head("04", "States", colour, `Every state of ${esc(u.name)}: ${nc(drawn)} drawn, ${nc(missing)} missing`,
-    `Each stage is the same markup in one state, so it takes every lever: change one above and every state follows. The callout names what the state reads.`,
+  return section("States", `${head(no, "States", colour, `Every state of ${esc(u.name)}: ${nc(drawn)} drawn, ${nc(missing)} missing`,
+    `Each stage is the same markup in one state, so it takes every lever: change one in Customize and every state follows. The callout names what the state reads.`,
     [["api", "firehorse.components.states.get"], ["mcp", "get_component · states"]])}
 ${states.length ? `<div class="cv-kc-grid cv-kc-grid--3" style="--lv:${colour}" data-st-section data-st-unit="${esc(u.id)}">${cards}</div>
 <div style="margin-top:24px">${codeBox([{ label: "states.html", text: code, lang: "html" }, { label: "aria", text: aria, lang: "js" }])}</div>` : emptyBox(colour, "No states recorded yet", `Once Helm lists ${u.name}'s states, each shows here in its own stage with its trigger and what a screen reader says.`)}`, "cv-st-sec");
 }
 const emptyBox = (colour, title, text, extra = "") => `<div class="cv-fp-box"><div class="cv-emp"><span class="cv-emp__ic">${I.tag(colour)}</span><h3>${esc(title)}</h3><p>${esc(text)}</p>${extra}</div></div>`;
 
-// ═════ 05 FACETS (board 2 of 2: empty state with the shape of the data, or the facet chips; facets.json) ═════
-function facetsSection(u) {
-  const { p } = u;
-  const colour = LEVEL_HEX.components;
-  const facets = p.facets ?? [];
-  const json = JSON.stringify({ id: u.id, facets: facets.map((f) => f.key ?? f), from_level: facets.filter((f) => f.from && f.from !== u.id).map((f) => f.key ?? f), semantic_type: p.semantic_type ?? null, pending: p.counts?.facets_pending ?? 0 }, null, 2);
-  const chip = (t) => `<span class="cv-xchip cv-xchip--plain" style="--t:${u.levelHex}">${esc(t)}</span>`;
-  const left = facets.length
-    ? `<div class="cv-fp-box"><div class="cv-emp"><h3>${plural(facets.length, "facet")} on ${esc(u.name)}</h3><p>Each facet, with where it came from: set on ${esc(u.name)}, or brought down from its level. Agents read them through match_component.</p><div style="display:flex;gap:8px;flex-wrap:wrap">${facets.map((f) => chip(f.key ?? f)).join("")}</div></div></div>`
-    : emptyBox(colour, "Facets land with the capabilities layer", `Once attached, each facet shows here as a chip with where it came from: set on ${u.name}, or brought down from its level. Agents read them through match_component.`, `<div style="display:flex;gap:8px;flex-wrap:wrap;opacity:.55">${[`${u.level.key}.kind.${u.layer}`, `${u.level.key}.value.${p.semantic_type ?? "label"}`].map((t) => chip(t, true)).join("")}</div>`);
-  return section("Facets", `${head("05", "Facets", colour, facets.length ? `${nc(facets.length)} facet${facets.length === 1 ? "" : "s"}` : `${nc(0)} facets yet`,
-    `What ${esc(u.name)} means, as tags an agent can match on: kind, role, value.${facets.length ? "" : ` ${esc(u.name)} has none attached yet, so the section shows what will be here and the shape of the data.`}`,
-    [["api", "firehorse.components.facets.get"], ["mcp", "match_component"]])}
-<div class="cv-fp-split" style="min-height:300px">${left}${codeBox([{ label: "facets.json", text: json, lang: "json" }])}</div>`, "cv-fc-sec");
-}
-
-// ═════ 06 RULES AND EXAMPLES (board 2 of 2: the rules table, then each example as a do and a don't with code) ═════
-function rulesSection(u) {
+// ═════ RULES (board 2 of 2: the rules table, then each example as a do and a don't with code) ═════
+function rulesSection(u, no) {
   const { p } = u;
   const colour = LEVEL_HEX.structures;
   const rules = p.rules ?? [];
@@ -426,14 +419,14 @@ ${shown.map((r) => `<tr data-cv-rule="${esc(r.key)}"><td><a class="cv-tb__rule" 
     const side = (e, ok) => `<div data-cv-example="${ok ? "do" : "dont"}" data-cv-rule="${esc(r.key)}"${ok ? "" : " inert"}><div class="cv-ddr__h"><span class="cv-dd__k cv-dd__k--${ok ? "do" : "dont"}">${ok ? "Do" : "Don't"} · RIG ${esc(r.rubric_id)}</span></div>${e.lang === "css" ? stage(e.markup) : `<div class="cv-an" style="width:100%;height:150px"><div class="cv-an__c" data-fh-size="md">${u.inert(u.suffix(e.markup, `cvexm${++k}-${u.key}`))}</div></div>`}<p>${esc(e.why)}</p><pre>${esc(e.lang === "css" ? pretty(e.markup) : e.markup)}</pre></div>`;
     return `<div class="cv-ddr">${side(d, true)}${side(x, false)}</div>`;
   }).join("\n");
-  return section("Rules and examples", `${head("06", "Rules and examples", colour, `${nc(rules.length)} rule${rules.length === 1 ? "" : "s"} appl${rules.length === 1 ? "ies" : "y"}, shown by example`,
+  return section("Rules", `${head(no, "Rules", colour, `${nc(rules.length)} rule${rules.length === 1 ? "" : "s"} appl${rules.length === 1 ? "ies" : "y"}, shown by example`,
     `Every rule that reaches ${esc(u.name)}, in plain language, with the standard it cites; then each rule drawn as a do and a don't, with the code under each.${house ? ` ${house} ${house === 1 ? "is a Firehorse house rule" : "are Firehorse house rules"}.` : ""}`,
     [["api", "firehorse.components.rules.effective.get"], ["mcp", "get_rules"]])}
 ${rules.length ? `${table}\n<div style="display:flex;flex-direction:column;gap:20px">${examples}</div>` : emptyBox(colour, "No rules reach it yet", `Rules land here once Helm links them to ${u.name}'s level or facets.`)}`, "cv-ru-sec");
 }
 
-// ═════ 07 COMPOSITION (board 2 of 2: parts and slots, used by as cards, used-by.html) ═════
-function compositionSection(u) {
+// ═════ WHERE IT'S USED (was Composition) (board 2 of 2: parts and slots, used by as cards, used-by.html) ═════
+function compositionSection(u, no) {
   const { p } = u;
   const colour = LEVEL_HEX.templates;
   const parts = p.parts ?? [], slots = p.slots ?? [], used = p.used_by ?? [];
@@ -443,25 +436,30 @@ function compositionSection(u) {
   const usedHtml = used.length ? `<div><div class="cv-grh" style="margin-top:8px"><span class="cv-grh__id">${u.id}</span><h3 class="cv-grh__t">Used by</h3><span class="cv-grh__n"><b>${used.length}</b> place${used.length === 1 ? "" : "s"}</span></div>
 <div class="cv-ix" style="grid-template-columns:repeat(3,minmax(0,1fr))">${used.map((x) => `<a href="${x.page ?? "#"}" class="cv-ix__c" style="min-height:0;padding:14px 16px;gap:6px"><span class="cv-fp-k">${esc(x.id)}</span><b style="font-size:14px;font-weight:600">${esc(x.name)}</b></a>`).join("")}</div></div>` : "";
   const code = u.usedMarkup.length ? u.usedMarkup.map((x) => `<!-- ${x.id} · ${x.name} -->\n${x.markup}`).join("\n\n") : `<!-- nothing places ${u.name} yet -->`;
-  return section("Composition", `${head("07", "Composition", colour, `${nc(parts.length)} parts, ${nc(slots.length)} slots, used by ${nc(used.length)}`,
+  return section("Where it's used", `${head(no, "Where it's used", colour, `${nc(parts.length)} parts, ${nc(slots.length)} slots, used by ${nc(used.length)}`,
     `What ${esc(u.name)} is made of and where it is used.${!parts.length && u.layer === "segment" ? ` ${esc(u.name)} is a single part, so its parts tree is empty;` : ""} ${used.length ? `${used.length} composites and components place it.` : "Nothing places it yet."}`,
     [["api", "firehorse.components.composition.get"], ["mcp", "get_component · composition"]])}
 <div class="cv-fp-split"><div style="display:flex;flex-direction:column;gap:16px">${left}${usedHtml}</div>${codeBox([{ label: "used-by.html", text: code, lang: "html" }])}</div>`, "cv-co-sec");
 }
 
-// ═════ 08 IDENTITY AND VERSIONS (board 2 of 2) ═════
-function identitySection(u) {
+// ═════ ABOUT (board 2 of 2 identity and versions, with the facets; one reference section since 2026-11-28) ═════
+function aboutSection(u, no) {
   const { p } = u;
   const colour = LEVEL_HEX.segments;
   const hist = p.versions?.history ?? [], count = p.versions?.count ?? hist.length;
-  const rows = [["Name", p.name], ["Index ID", u.id], ["Level", `${u.level.name} · ${u.scope}`], ...(u.scope === "family" ? [["Groups", u.groups.map((g) => `${g.name} ${g.id}`).join(" · ")]] : u.group ? [["Group", `${u.group.name} ${u.group.id}`]] : []), ["Semantic type", p.semantic_type ?? "—"], ["Status", `${cap(u.status)} · ${u.tier}`]];
-  return section("Identity and versions", `${head("08", "Identity and versions", colour, `Who it is, and its ${nc(count)} versions`, "Its place in the Fireharchy and every version, newest first.", [["api", "firehorse.components.versions.get"], ["mcp", "get_component"]])}
-<div class="cv-fp-split"><div class="cv-fp-box" style="padding:20px 26px"><table class="cv-tb"><tbody>${rows.map(([k, v]) => `<tr><td class="cv-fp-k" style="padding-top:16px">${esc(k)}</td><td style="color:#F2F0EA">${esc(v)}</td></tr>`).join("")}</tbody></table></div>
+  const facets = p.facets ?? [];
+  const chip = (t) => `<span class="cv-xchip cv-xchip--plain" style="--t:${u.levelHex}">${esc(t)}</span>`;
+  const facetCell = facets.length
+    ? `<div style="display:flex;gap:8px;flex-wrap:wrap">${facets.map((f) => chip(f.key ?? f)).join("")}</div>`
+    : `<span style="color:#8F8D88">None attached yet. Facets land with the capabilities layer; agents match on them through match_component.</span>`;
+  const rows = [["Name", esc(p.name)], ["Index ID", esc(u.id)], ["Level", esc(`${u.level.name} · ${u.scope}`)], ...(u.scope === "family" ? [["Groups", esc(u.groups.map((g) => `${g.name} ${g.id}`).join(" · "))]] : u.group ? [["Group", esc(`${u.group.name} ${u.group.id}`)]] : []), ["Semantic type", esc(p.semantic_type ?? "—")], ["Status", esc(`${cap(u.status)} · ${u.tier}`)], ["Facets", facetCell]];
+  return section("About", `${head(no, "About", colour, `Who it is, and its ${nc(count)} versions`, `Its place in the Fireharchy, the facets an agent can match on, and every version, newest first.`, [["api", "firehorse.components.versions.get"], ["api", "firehorse.components.facets.get"], ["mcp", "get_component"]])}
+<div class="cv-fp-split"><div class="cv-fp-box" style="padding:20px 26px"><table class="cv-tb"><tbody>${rows.map(([k, v]) => `<tr><td class="cv-fp-k" style="padding-top:16px">${esc(k)}</td><td style="color:#F2F0EA">${v}</td></tr>`).join("")}</tbody></table></div>
 <div class="cv-fp-box" style="padding:22px 26px"><table class="cv-tb"><thead><tr><th>Variant</th><th>Version</th><th>Change</th><th>Date</th></tr></thead><tbody>${hist.slice(0, 6).map((v) => `<tr><td><code>${esc(v.id)}</code></td><td>v${v.version}</td><td>${esc(v.change)}</td><td>${esc(v.date)}</td></tr>`).join("")}${count > 6 ? `<tr><td colspan="4" style="color:#8A8A8A">${count - 6} earlier versions</td></tr>` : ""}</tbody></table></div></div>`, "cv-id-sec");
 }
 
-// ═════ 09 CASCADE (board 2 of 2: four steps with their own tone picker) ═════
-function cascadeSection(u) {
+// ═════ CASCADE (board 2 of 2: four steps with their own tone picker; the end of Customize since 2026-11-28) ═════
+function cascadeBlock(u) {
   const { p } = u;
   const used = p.used_by ?? [];
   const def = u.defaultTone ?? "violet";
@@ -470,16 +468,16 @@ function cascadeSection(u) {
   const step = (n, kicker, title, stage, foot, stageStyle = "") => `<div class="cv-ccstep"><span class="cv-ccstep__n"><span class="cv-nc">${n}</span><span class="cv-fp-k">${kicker}</span></span><h3>${title}</h3><div class="cv-ccstep__stage"${stageStyle ? ` style="${stageStyle}"` : ""}>${stage}</div><p>${foot}</p></div>`;
   const variants = u.allItems.slice(0, 12).map((e) => `<span data-fh-size="sm">${e.one ?? e.render}</span>`).join("");
   const places = u.usedMarkup.slice(0, 3).map((x) => `<div class="cv-ccm"><span class="cv-fp-k" style="color:#8F8D88">${esc(x.id)} · ${esc(x.name)}</span><div class="cv-ccm__row" data-fh-size="sm">${x.render}</div></div>`).join("");
-  return section("Cascade", `${head("09", "Cascade", "var(--t)", "Change it once. It changes everywhere.",
-    `Pick a tone and follow it down. One setting changes; ${esc(u.name)} reads it; ${u.variantCount > 1 ? `all ${u.variantCount} variants follow; ` : ""}${used.length ? `the ${used.length} places that use ${esc(u.name)} follow; ` : ""}every page that loads Firehorse shows it. Nothing to rebuild, nothing to hunt for.`,
-    [["api", "firehorse.components.composition.used_by.get"], ["mcp", "check"]])}
+  return `<div class="cv-csc" style="margin-top:56px">
+<div class="cv-tkh"><div><h3>Change it once. It changes everywhere.</h3><p>Pick a tone and follow it down. One setting changes; ${esc(u.name)} reads it; ${u.variantCount > 1 ? `all ${u.variantCount} variants follow; ` : ""}${used.length ? `the ${used.length} places that use ${esc(u.name)} follow; ` : ""}every page that loads Firehorse shows it. Nothing to rebuild, nothing to hunt for.</p></div></div>
 <div class="cv-ccflow" data-cv-cascade data-tone="${def}" style="--t:${TONE_HEX[def]}">
 ${step(1, "Settings", "One setting changes", `<div class="cv-ccsw" role="group" aria-label="Tone" style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center">${picker}</div><span class="cv-tk">--fh-tone: <span data-cv-tone-hex>${TONE_HEX[def]}</span><button type="button" class="cv-cpy" aria-label="Copy" data-cv-copy-text="--fh-tone">${I.copyPlain}</button></span>`, `The tone lives in settings, once. Here it is <b style="color:var(--t)" data-cv-tone-name>${def}</b>.`, "flex-direction:column;gap:16px")}
 ${step(2, `Segment · ${u.family.id}`, `${esc(u.name)} reads it`, `<span data-fh-size="lg">${u.heroRender}</span>`, `${esc(u.name)} holds no colour of its own. It takes the tone through data-tone.`)}
 ${u.variantCount > 1 ? step(u.variantCount, "Variants", `All ${u.variantCount} variants follow`, variants, `${esc(u.groups.map((g) => g.name.toLowerCase()).join(", "))}: each one is the same ${esc(u.noun)}, so each one moves.`) : ""}
 ${used.length ? step(used.length, "Composites and components", `The ${used.length} place${used.length === 1 ? "" : "s"} that use it follow`, places, `${esc(used.slice(0, 3).map((x) => x.name).join(", "))}${used.length > 3 ? ` and ${used.length - 3} more` : ""} pick up the change on their own.`, "flex-direction:column;align-items:stretch") : ""}
 </div>
-<div class="cv-ccend"><span><b>Every page that loads Firehorse shows it.</b><span style="color:#8F8D88;font-size:14px">No rebuild, no find and replace, no drift between the design and the site.</span></span>${op("mcp", "check · confirms every page still passes")}</div>`, "cv-csc");
+<div class="cv-ccend"><span><b>Every page that loads Firehorse shows it.</b><span style="color:#8F8D88;font-size:14px">No rebuild, no find and replace, no drift between the design and the site.</span></span>${op("mcp", "check · confirms every page still passes")}</div>
+</div>`;
 }
 
 // ═════ BUILD WITH FIREHORSE (board 2 of 2, closing) ═════
@@ -502,21 +500,18 @@ export function canvasUnitPage(u) {
   cbN = 0;
   return {
     // What the template draws, for the shell's region count (scripts/pages.mjs, R1's check): the hero is the header
-    // and holds the live specimen; section 02 is the markup; section 03 is the index (a strip on a variant page).
+    // and holds the live specimen; 01 Variants is the index (a strip on a variant page); 02 Code is the markup.
     regions: [...(u.pager?.prev || u.pager?.next ? ["pager"] : []), "specimen", "markup", ...(u.scope === "variant" ? [] : ["index"])],
     header: `<div class="cv-page cv-fp" data-fh-scheme="dark" data-fh-region="header" data-cv-unit="${u.id}" data-cv-root="${esc(u.rootClass ?? "")}">${u.levelRail ?? ""}${hero(u)}</div>`,
     body: `<div class="cv-page cv-fp" data-fh-scheme="dark" data-cv-unit-body="${u.id}">
 <i class="lv" data-lv="${u.level.tone}" hidden></i><!-- marker: the level pages' site-chrome rules (body:has(.lv), site/levels.css) without their tone remap on the units -->
-${leversSection(u)}
-${codeSection(u)}
-${interfaces(u)}
-${variantsSection(u)}
-${statesSectionCv(u)}
-${facetsSection(u)}
-${rulesSection(u)}
-${compositionSection(u)}
-${identitySection(u)}
-${cascadeSection(u)}
+${variantsSection(u, "01")}
+${codeSection(u, "02")}
+${customizeSection(u, "03")}
+${statesSectionCv(u, "04")}
+${rulesSection(u, "05")}
+${compositionSection(u, "06")}
+${aboutSection(u, "07")}
 ${pagerSection(u)}
 ${buildSection(u)}
 </div>`,

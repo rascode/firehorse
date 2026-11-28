@@ -454,3 +454,11 @@
 .cv-pn__c b { font-family: Geist, system-ui, sans-serif; font-size: 22px; font-weight: 700; letter-spacing: -.02em; }
 @media (max-width: 900px) { .cv-pn { padding-inline: 40px; } }
 @media (max-width: 760px) { .cv-pn { grid-template-columns: 1fr; padding-inline: 20px; } .cv-pn__c--next { align-items: flex-start; text-align: start; } .cv-pn__c--none { display: none; } }
+
+/* The code panel holds seven tabs since the API and MCP pair moved into Code (2026-11-28): tabs six and seven,
+ * and a bar that scrolls sideways when the tabs outgrow it. */
+.cv-cb:has(.cv-cb__r--6:checked) .cv-cb__p--6, .cv-cb:has(.cv-cb__r--7:checked) .cv-cb__p--7 { display: block; }
+.cv-cb:has(.cv-cb__r--6:checked) .cv-cb__tabs :is(label, button):nth-child(6), .cv-cb:has(.cv-cb__r--7:checked) .cv-cb__tabs :is(label, button):nth-child(7) { background: #1F1F23; color: #F2F0EA; }
+.cv-cb__tabs { min-inline-size: 0; overflow-x: auto; scrollbar-width: none; }
+.cv-cb__tabs :is(label, button) { flex: none; }
+.cv-ifc-pair .cv-ifc__t { font-size: 20px; }
