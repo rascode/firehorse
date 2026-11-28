@@ -383,11 +383,14 @@ ${cells.slice(0, 4).map((x) => `        <article class="fh-metric" data-tone="${
   const drawFilters = () => {
     if (!t.tpl.regions.some((r) => r.name === "filters")) return;
     if (parts.filters) { push("filters", shellRegion("filters", parts.filters)); return; }
+    if (t.tpl.id !== "TPL-1.11") return;
     push("filters", categoryFilters(p));
   };
   const drawIndex = () => {
     if (!t.tpl.regions.some((r) => r.name === "index")) return;
     if (parts.index) { push("index", shellRegion("index", parts.index)); return; }
+    // The shelf fallback is for level landings (TPL-1.11); a unit page draws its own index in its body (R5).
+    if (t.tpl.id !== "TPL-1.11") return;
     const chunk = categoryIndex(p, p.specimenRedirects ?? redirectsFor(p));
     if (chunk.trim()) {
       push("index", chunk);
@@ -449,6 +452,9 @@ ${cells.slice(0, 4).map((x) => `        <article class="fh-metric" data-tone="${
       drawNext();
     } else if (parts[name]) push(name, shellRegion(name, parts[name]));
   }
+  // Regions a template draws inside the body (the canvas unit template, #237: specimen in the hero, markup in
+  // section 02, index in section 03) are named by the builder and counted as drawn.
+  for (const name of p.bodyRegions ?? []) if (t.tpl.regions.some((r) => r.name === name) && !regions.includes(name)) regions.splice(regions.indexOf("body") >= 0 ? regions.indexOf("body") : regions.length, 0, name);
   if (!regions.includes("body")) regions.push("body");
   const from = `<!-- Page shell: composed by scripts/pages.mjs from ${t.tpl.id} (${t.item}), the ${t.key} template; @main is the body region. -->`;
   const labelled = regions.includes("header") && (!parts.header || /id="page-title"/.test(parts.header));

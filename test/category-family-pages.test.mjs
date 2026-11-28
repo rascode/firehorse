@@ -1,6 +1,7 @@
 #!/usr/bin/env node
-// Pageless families (relay fh-family-pages): every one has a generated category family page whose story passes axe
-// on its live examples and lever preview (state drawables are covered by test/states-site.test.mjs --all).
+// Pageless families (relay fh-family-pages): every one has a generated category family page, drawn from the canvas
+// unit template (scripts/unit-canvas.mjs, #237), whose live examples and lever preview pass axe (state drawables are
+// covered by test/states-site.test.mjs --all).
 import http from "node:http";
 import { createReadStream, existsSync, readFileSync, statSync } from "node:fs";
 import { dirname, extname, join } from "node:path";
@@ -44,17 +45,17 @@ let failed = 0;
 for (const { id, path } of pages) {
   await page.goto(base + path, { waitUntil: "load" });
   if (!(await page.evaluate(() => !!window.axe))) await page.addScriptTag({ content: axeSource });
-  const story = await page.$(`[data-up-story][data-up-unit="${id}"]`);
+  const story = await page.$(`[data-cv-unit-body="${id}"]`);
   if (!story) { failed++; console.log(`  ✗ ${path}: no story for ${id}`); continue; }
   const axe = await page.evaluate(async (unit) => {
-    const story = document.querySelector(`[data-up-story][data-up-unit="${unit}"]`);
+    const story = document.querySelector(`[data-cv-unit-body="${unit}"]`);
     const hosts = [
-      ...story.querySelectorAll("[data-up-example] .st-host"),
-      ...story.querySelectorAll("[data-up-host]"),
+      ...story.querySelectorAll("[data-cv-example='do'] .cv-an__c"),
+      ...story.querySelectorAll("[data-cv-specimen] [data-cv-target]"),
     ];
     const ids = new Set();
     for (const host of hosts) {
-      if (host.closest("[data-up-dont]")) continue;
+      if (host.closest("[data-cv-example='dont']")) continue;
       const drawn = host.firstElementChild?.getBoundingClientRect().height > 0;
       if (!drawn) continue;
       const r = await window.axe.run(host, { resultTypes: ["violations"] });

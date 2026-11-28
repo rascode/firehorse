@@ -14,6 +14,7 @@ import { catalogItemMain } from "./catalog-item.mjs";
 import { catalogGroupMain } from "./catalog-group.mjs";
 import { KIND } from "./levels-keys.mjs";
 import { statesSection } from "./states-section.mjs";
+import { canvasUnitPage, LEVEL_HEX, baseRuleOf } from "./unit-canvas.mjs";
 import { unitStory, unitInterfaces, unitPage, resolveUnitLinks, withCode, emptyState } from "./unit-page.mjs";
 
 const SIZES = [["xs", "XS"], ["sm", "S"], ["md", "M · default"], ["lg", "L"], ["xl", "XL"]];
@@ -281,8 +282,76 @@ ${work(l)}
 ${footer()}
 ${agentDialog()}
 </div>`;
+  // The canvas template (#237, R5): every unit page but a setting set is drawn from the live canvas Chip boards
+  // (scripts/unit-canvas.mjs, site/templates-canvas.css). The hero is the shell's header region; the rest is @main.
+  if (!isSetting) {
+    const p = unitPage(f.id) ?? {};
+    // The unit's own class (fh-chip), not the demo row around it (fh-chips): the class named for the unit, else the first.
+    const noun = (familyPath(l, lf).split("/").filter(Boolean).pop() ?? lf.name).replace(/-/g, " ").toLowerCase();
+    const own = (f.classes ?? []).find((c) => c === `fh-${noun.replace(/\s+/g, "-")}`) ?? root;
+    /** The first element that carries the unit's class, with everything inside it: one chip, not the row of chips. */
+    const single = (m) => {
+      const html = oneSize(m);
+      const at = own ? html.search(new RegExp(`<([a-z][a-z0-9-]*)\\b[^>]*\\sclass="(?:[^"]*\\s)?${own}(?=[\\s"])`)) : -1;
+      if (at < 0) return html;
+      const tag = /^<([a-z][a-z0-9-]*)/.exec(html.slice(at))[1];
+      const re = new RegExp(`<(/?)${tag}\\b[^>]*?(/?)>`, "g");
+      re.lastIndex = at;
+      let depth = 0, m2;
+      while ((m2 = re.exec(html))) { if (m2[1]) depth--; else if (!m2[2]) depth++; if (depth === 0) return html.slice(at, re.lastIndex); }
+      return html.slice(at);
+    };
+    const hist = new Map((p.versions?.history ?? []).map((x) => [x.id, x]));
+    const key = f.id.replace(/\./g, "-");
+    const toned = tokens.some((t) => /^--fh-tone(-fill)?$/.test(t)) || /\sdata-tone="/.test(entries[0].markup);
+    const defaultTone = /\sdata-tone="([\w-]+)"/.exec(entries[0].markup)?.[1] ?? "violet";
+    // A tone only for markup that has none: a unit that sets its own tones inside (pricing tiers) keeps them.
+    const withTone = (m) => (toned && !/\sdata-tone=/.test(m) ? m.replace(/^(\s*<[a-z][a-z0-9-]*)/, `$1 data-tone="${defaultTone}"`) : m);
+    const render = (m, k) => inert(suffix(withTone(oneSize(m)), k));
+    const gs = (groups.length ? groups : [{ id: f.id, name, items: entries }]).map((g) => ({ id: g.id, name: g.name, items: g.items.map((e) => ({ id: e.id, name: e.name, path: vpath(g, e) || undefined, render: render(e.markup, `cvk-${e.id.replace(/\./g, "-")}`), one: render(single(e.markup), `cvo-${e.id.replace(/\./g, "-")}`), version: hist.get(e.id)?.version, status: shownStatus(e.id) })) }));
+    const mods = own ? [...new Set(entries.flatMap((e) => [...String(e.markup).matchAll(/\sclass="([^"]*)"/g)].flatMap((x) => x[1].split(/\s+/))).filter((c) => c.startsWith(`${own}--`)).map((c) => c.slice(own.length + 2)))] : [];
+    const one = single(entries[0].markup);
+    const firstMod = own ? (new RegExp(`class="[^"]*${own}--([\\w-]+)`).exec(one)?.[1] ?? "") : "";
+    // Where it is used, as markup: usedBy() (small examples), else the first places in its used_by list, cut to the
+    // element that holds the unit.
+    const variantMarkup = (id) => { const fam = index.families.find((x) => x.id === id.split("-")[0]); return (fam?.variants ?? []).find((y) => y.id === id)?.markup ?? (id === fam?.id ? fam.markup : ""); };
+    const around = (m) => {
+      const html = oneSize(m);
+      const at = own ? html.search(new RegExp(`class="(?:[^"]*\\s)?${own}(?=[\\s"])`)) : -1;
+      if (at < 0 || html.length < 700) return html.trim();
+      const start = html.lastIndexOf("<", html.lastIndexOf("<", at) - 1);
+      const line0 = html.lastIndexOf("\n", start) + 1;
+      const lines = html.slice(line0).split("\n");
+      return lines.slice(0, 5).join("\n").trim();
+    };
+    const listed = (p.used_by ?? []).map((x) => ({ id: x.id, name: x.name, markup: variantMarkup(x.id) })).filter((x) => x.markup && (!own || x.markup.includes(own)));
+    const where = (usedBy(index, f, root).length ? usedBy(index, f, root) : listed.slice(0, 3).map((x) => ({ ...x, markup: around(x.markup) })))
+      .map((x) => ({ ...x, render: render(single(x.markup) || x.markup, `cvu-${x.id.replace(/\./g, "-")}`) }));
+    const scopeName = v ? "variant" : scope ? "group" : "family";
+    const u = {
+      id: f.id, key, scope: scopeName, name, noun,
+      eyebrow: `${p.name ?? lf.name} · ${f.id} · ${(f.layer ?? kind).replace(/^./, (c) => c.toUpperCase())} ${scopeName}`,
+      blurb: plain(lf.blurb), family: { id: lf.id, name: lf.name }, level: l, levelHex: LEVEL_HEX[l.key] ?? "#A78BFA", layer: f.layer ?? "", status, tier,
+      p, groups: gs, allItems: gs.flatMap((g) => g.items), variantCount: Math.max(items.length, 1),
+      group: scope ? { id: scope.g.id, name: scope.g.name, items: (v ? scope.siblings.map((x) => ({ id: x.id, name: x.name, path: variantPath(l, lf, scope.g, x), render: render(x.markup, `cvs-${x.id.replace(/\./g, "-")}`) })) : gs[0]?.items ?? []) } : null,
+      primary: entries[0], markup: withTone(one), markupText: withTone(one).trim(), primaryLabel: plain(one).trim() || name,
+      heroMarkup: inert(suffix(withTone(one), `cvh-${key}`)), heroRender: render(one, `cvc-${key}`),
+      toned, defaultTone, modifiers: mods, defaultModifier: firstMod, rootClass: own, cssRule: baseRuleOf(files, own),
+      usedMarkup: where, inert, suffix, levelRail: dropHeldLinks(header(l)),
+    };
+    const page = canvasUnitPage(u);
+    const canvasMain = `<!-- catalog-family: the canvas unit template (scripts/unit-canvas.mjs), from the Index and Helm. Do not edit. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&amp;family=Geist+Mono:wght@400;500;600;700;800&amp;family=Inter:wght@700&amp;family=Hanken+Grotesk:wght@700&amp;family=Archivo:wght@700&amp;display=swap">
+${page.body}
+<p id="agent-prompt" hidden>${esc(askLine(f.id, scope ? `${lf.name} › ${scope.g.name}` : name))} Read https://firehorse.design/llms.txt first and use only fh-* classes and --fh-* tokens.</p>
+${agentDialog()}`;
+    return { parts: { header: page.header }, main: canvasMain, canvas: true, bodyRegions: page.regions };
+  }
   return { parts, main };
 }
+
+/** The canvas template where familyMain drew it (every unit but a setting set); the older builder otherwise. */
+const canvasOr = (page, older) => (page.canvas ? page : older());
 
 /** Demo markup can point at anchors of the old docs pages (#c-button); on a family page those go nowhere, so any
  *  in-page link whose target is not on the page becomes a plain "#". */
@@ -290,9 +359,9 @@ const localAnchors = (html, ids = new Set([...html.matchAll(/\sid="([^"]+)"/g)].
   html.replace(/\shref="#([^"]+)"/g, (m, id) => (ids.has(id) ? m : ' href="#"'));
 
 /** localAnchors over a whole unit page: the shell parts (R2, #237) and @main share one set of ids, and both are cleaned. */
-const localPage = ({ parts = {}, main }) => {
+const localPage = ({ parts = {}, main, canvas, bodyRegions }) => {
   const ids = new Set([main, ...Object.values(parts)].flatMap((h) => [...String(h ?? "").matchAll(/\sid="([^"]+)"/g)].map((m) => m[1])));
-  return { parts: Object.fromEntries(Object.entries(parts).map(([k, v]) => [k, v ? localAnchors(v, ids) : v])), main: localAnchors(main, ids) };
+  return { ...(bodyRegions ? { bodyRegions } : {}), parts: Object.fromEntries(Object.entries(parts).map(([k, v]) => [k, v ? localAnchors(v, ids) : v])), main: localAnchors(main, ids) };
 };
 
 /** Directory pages (/parts/user/, /tokens/space/) before the families they list. */
@@ -376,7 +445,7 @@ export const withFamilies = (list) => {
         file: null, rel: null, path, out: path.slice(1) + "index.html",
         meta: { path, name: lf.name, parent: p.path, tone: l.tone, icon: l.icon ?? "layers", order: p.meta.order, unlisted: true,
           title: `${lf.name} (${lf.id}) · ${l.name} · Firehorse`, description: `${plain(lf.blurb)} A Firehorse ${KIND[l.key].toLowerCase()} (${lf.id}).`,
-          styles: ["/levels.css"], scripts: ["/levels.js", "/families.js", "/states.js", "/unit-page.js", ...(exploded ? ["/exploded-view.js"] : [])] },
+          styles: ["/levels.css"], scripts: ["/levels.js", "/families.js", "/states.js", "/unit-page.js", "/unit-canvas.js", ...(exploded ? ["/exploded-view.js"] : [])] },
         jsonld: "", after: "", release: shownStatus(lf.id), ...localPage(familyMain(index, l, lf, i)),
       };
       out.push(unitPageOf(lf.id, path, familyPage));
@@ -390,8 +459,8 @@ export const withFamilies = (list) => {
           file: null, rel: null, path: gp, out: gp.slice(1) + "index.html",
           meta: { path: gp, name: g.name, parent: path, tone: l.tone, icon: l.icon ?? "layers", order: p.meta.order, unlisted: true,
             title: `${g.name} (${g.id}) · ${lf.name} · Firehorse`, description: `${g.name}, a group of the Firehorse ${lf.name} (${g.id}).`,
-            styles: ["/levels.css"], scripts: ["/levels.js", "/families.js", "/states.js", "/unit-page.js"] },
-          jsonld: "", after: "", release: shownStatus(g.id), ...localPage(catalogGroupMain(index, l, lf, g, gi, groups)),
+            styles: ["/levels.css"], scripts: ["/levels.js", "/families.js", "/states.js", "/unit-page.js", "/unit-canvas.js"] },
+          jsonld: "", after: "", release: shownStatus(g.id), ...localPage(canvasOr(familyMain(index, l, lf, i, { g, gi, groups }), () => catalogGroupMain(index, l, lf, g, gi, groups))),
         }));
       });
       // Item pages: name-slug under group (or under family when the level family is a folded group).
@@ -399,18 +468,18 @@ export const withFamilies = (list) => {
       const parents = lf.id.includes("-") ? whole.groups.filter((g) => g.id === lf.id).map((g) => [g, path]) : groups.map((g) => [g, idPath(l, lf, g)]);
       for (const [g, parent] of parents) {
         const siblings = entriesOf({ ...whole, groups: [g] }).flatMap((x) => x.items).filter((x) => x.id.includes("."));
-        siblings.forEach((x) => {
+        siblings.forEach((x, vi) => {
           const vp = variantPath(l, lf, g, x);
           if (taken.has(vp)) throw new Error(`families: ${x.id} and another page share the address ${vp}`);
           taken.add(vp);
-          const itemScripts = ["/levels.js", "/families.js", "/catalog-levers.js", "/states.js", "/unit-page.js", ...(exploded ? ["/exploded-view.js"] : [])];
+          const itemScripts = ["/levels.js", "/families.js", "/catalog-levers.js", "/states.js", "/unit-page.js", "/unit-canvas.js", ...(exploded ? ["/exploded-view.js"] : [])];
           // Page name is the item only — crumb already carries the family.
           out.push(unitPageOf(x.id, vp, {
             file: null, rel: null, path: vp, out: vp.slice(1) + "index.html",
             meta: { path: vp, name: x.name, parent, tone: l.tone, icon: l.icon ?? "layers", order: p.meta.order, unlisted: true,
               title: `${x.name} (${x.id}) · ${l.name} · Firehorse`, description: `${x.name}, a variant of the Firehorse ${lf.name} (${x.id}).`,
               styles: ["/levels.css"], scripts: itemScripts },
-            jsonld: "", after: "", release: shownStatus(x.id), ...localPage(catalogItemMain(index, l, lf, g, x, siblings)),
+            jsonld: "", after: "", release: shownStatus(x.id), ...localPage(canvasOr(familyMain(index, l, lf, i, { g, v: x, siblings, vi, parent }), () => catalogItemMain(index, l, lf, g, x, siblings))),
           }));
         });
       }
@@ -496,7 +565,7 @@ function withCategoryFamilies(list, taken, unitPageOf) {
           path, name: lf.name, parent: p.path, tone: p.meta.tone ?? l.tone, icon: p.meta.icon ?? l.icon ?? "layers", order: p.meta.order, unlisted: true,
           title: `${lf.name} (${lf.id}) · ${p.meta.name} · Firehorse`,
           description: `${plain(f.summary ?? lf.blurb)} A Firehorse ${(KIND[l.key] ?? l.kind ?? l.name).toLowerCase()} (${lf.id}).`,
-          styles: ["/levels.css"], scripts: ["/levels.js", "/families.js", "/states.js", "/unit-page.js", ...(exploded ? ["/exploded-view.js"] : [])],
+          styles: ["/levels.css"], scripts: ["/levels.js", "/families.js", "/states.js", "/unit-page.js", "/unit-canvas.js", ...(exploded ? ["/exploded-view.js"] : [])],
         },
         jsonld: "", after: "", release: shownStatus(lf.id), ...localPage(familyMain(index, landing, lf, i)),
       });

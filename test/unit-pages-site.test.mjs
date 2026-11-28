@@ -1,11 +1,13 @@
 #!/usr/bin/env node
-// Unit pages tell the whole story (ST3, idea #227): the Field page, in a real browser, on the built site.
-//   - all ten sections of the unit page template, in order, each rendered or showing its gap;
-//   - a do and a don't rendered side by side, the don't inert;
+// Unit pages tell the whole story (ST3, idea #227), drawn from the canvas unit template (#237, R5: the live canvas
+// Chip boards, scripts/unit-canvas.mjs): the Field page, in a real browser, on the built site.
+//   - the hero (header region) and every section of the boards, in the boards' order;
+//   - the interface pair, API then MCP, each with its code;
+//   - a do and a don't side by side, the don't inert;
 //   - a rule link resolving to its rule on the RIG page;
 //   - the page's JSON (/segments/fields/FLD.json) matching what the page shows;
-//   - a live lever reaching the preview;
-//   - axe-core finds no violation in the story (the failing examples, inert by design, are left out).
+//   - the levers reaching the live specimens;
+//   - axe-core finds no violation in the template (the failing examples, inert by design, are left out).
 // Serves site/dist itself (build it first: npm run build && node scripts/gen-index.mjs && node scripts/site.mjs).
 //   node test/unit-pages-site.test.mjs [--shots <dir>]
 //   --shots  write the Field page at 1440 and at 390 (mobile) into <dir>
@@ -15,7 +17,6 @@ import { dirname, extname, join, normalize } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
 import { chromium } from "playwright";
-import { SECTIONS } from "../scripts/unit-page.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const dist = join(root, "site/dist");
@@ -50,64 +51,66 @@ const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
 const errors = [];
 page.on("pageerror", (e) => errors.push(e.message));
 const open = (path) => page.goto(base + path, { waitUntil: "load" });
-const story = `[data-up-story][data-up-unit="${FIELD}"]`;
+const story = `[data-cv-unit-body="${FIELD}"]`;
+const hero = `[data-cv-unit="${FIELD}"]`;
+const ORDER = ["Levers and tokens", "The code", "Interfaces", "Variants", "States", "Facets", "Rules and examples", "Composition", "Identity and versions", "Cascade", "Build with Firehorse"];
 
 console.log(`unit-pages-site: ${FIELD_PAGE}`);
 await open(FIELD_PAGE);
 
-// Ten sections, in order, each rendered or a marked gap with its reason.
-const secs = await page.$$eval(`${story} [data-up-section]`, (els) => els.map((e) => ({ key: e.dataset.upSection, filled: e.hasAttribute("data-up-filled"), gap: e.dataset.upGap ?? null, text: e.textContent.trim().length })));
-ok(JSON.stringify(secs.map((s) => s.key)) === JSON.stringify(SECTIONS.map(([k]) => k)), `all ten sections in order (${secs.map((s) => s.key).join(", ")})`);
-for (const s of secs) ok((s.filled || (s.gap && s.gap.trim())) && s.text > 0, `${s.key}: ${s.filled ? "rendered" : `gap, “${s.gap}”`}`);
+// The hero is the shell's header region: one h1, the lever tree, six facts and their two actions.
+const h = await page.$eval(hero, (el) => ({ region: el.dataset.fhRegion, h1: document.querySelectorAll("h1").length, title: el.querySelector("h1")?.textContent.trim(), pills: el.querySelectorAll(".cv-cpw [data-cv-lever]").length, facts: el.querySelectorAll(".cv-ffs > .cv-ff:not(.cv-ff--acts)").length }));
+ok(h.region === "header" && h.h1 === 1, `the hero is the header region, with the page's one h1 (${h.title})`);
+ok(h.pills > 0 && h.facts === 6, `the lever tree (${h.pills} pills) and six facts`);
+
+// Every section of the boards, in order.
+const secs = await page.$$eval(`${story} > section`, (els) => els.map((e) => ({ label: e.getAttribute("aria-label"), text: e.textContent.trim().length })));
+ok(JSON.stringify(secs.map((x) => x.label)) === JSON.stringify(ORDER), `all ${ORDER.length} sections in the boards' order (${secs.map((x) => x.label).join(", ")})`);
+for (const x of secs) ok(x.text > 0, `${x.label}: drawn`);
+
+// The interface pair: API on the left, MCP on the right, each with its cube and its code.
+const pair = await page.$$eval(`${story} section[aria-label="Interfaces"] .cv-ifc`, (cols) => cols.map((c) => ({ title: c.querySelector(".cv-ifc__t")?.textContent.replace(/\s+/g, " ").trim(), cube: !!c.querySelector(".cv-ifc__hd svg"), code: c.querySelectorAll(".cv-cb__p").length })));
+ok(pair.length === 2 && pair.every((c) => c.cube && c.code > 0), `the pair: ${pair.map((c) => `${c.title} (${c.code} code tabs)`).join(" | ")}`);
+ok(/Personal/.test(pair[0]?.title) && /Agentic/.test(pair[1]?.title), "API for people first, MCP for agents second");
 
 // A do and a don't, side by side; the don't is inert.
-const ex = await page.$eval(`${story} [data-up-section="examples"]`, (sec) => {
-  const first = sec.querySelector("[data-up-example='do']");
-  const rule = first.dataset.upRule;
-  const cells = [...sec.querySelectorAll(`[data-up-example][data-up-rule="${rule}"]`)];
-  const box = (el) => el?.getBoundingClientRect();
-  const doCell = cells.find((c) => c.dataset.upExample === "do"), dont = cells.find((c) => c.dataset.upExample === "dont");
-  return { rule, kinds: cells.map((c) => c.dataset.upExample), side: box(doCell) && box(dont) && Math.abs(box(doCell).top - box(dont).top) < 2 && box(doCell).left < box(dont).left, why: [doCell, dont].map((c) => c?.querySelector(".sx-p")?.textContent.trim() ?? ""), code: [doCell, dont].every((c) => c?.querySelector("pre code")?.textContent.trim()) };
+const ex = await page.$eval(`${story} .cv-ddr`, (row) => {
+  const [d, x] = [row.querySelector("[data-cv-example='do']"), row.querySelector("[data-cv-example='dont']")];
+  const box = (el) => el.getBoundingClientRect();
+  return { rule: d?.dataset.cvRule, side: Math.abs(box(d).top - box(x).top) < 2 && box(d).left < box(x).left, why: [d, x].every((c) => c.querySelector("p")?.textContent.trim()), code: [d, x].every((c) => c.querySelector("pre")?.textContent.trim()), inert: x.hasAttribute("inert"), drawn: [d, x].every((c) => c.querySelector(".cv-an__c > *")?.getBoundingClientRect().height > 0) };
 });
-ok(ex.kinds.includes("do") && ex.kinds.includes("dont") && ex.why.every(Boolean) && ex.code, `${ex.rule}: a do and a don't with why and code`);
+ok(ex.why && ex.code && ex.drawn, `${ex.rule}: a do and a don't, each drawn live with why and code`);
 ok(ex.side, "the do and the don't sit side by side at 1440");
-const live = await page.$$eval(`${story} [data-up-example] .st-host`, (hosts) => hosts.map((h) => ({ dont: !!h.closest("[data-up-dont]"), inert: !!h.closest("[inert]"), drawn: h.firstElementChild && h.firstElementChild.getBoundingClientRect().height > 0 })));
-ok(live.some((h) => !h.dont && h.drawn) && live.some((h) => h.dont && h.drawn), `HTML examples render live (${live.filter((h) => !h.dont).length} do, ${live.filter((h) => h.dont).length} don't)`);
-ok(live.filter((h) => h.dont).every((h) => h.inert), "every failing example is inert");
+ok(ex.inert, "the failing example is inert");
 
 // A rule link resolves to that rule on the RIG page.
-const link = await page.$eval(`${story} [data-up-section="practices"] [data-up-rule-link]`, (a) => ({ href: a.getAttribute("href"), rule: a.closest("[data-up-rule]").dataset.upRule }));
+const link = await page.$eval(`${story} [data-cv-rule-link]`, (a) => ({ href: a.getAttribute("href"), rule: a.closest("[data-cv-rule]").dataset.cvRule }));
 await open(link.href);
 const target = await page.$eval(`#${new URL(link.href, base).hash.slice(1)}`, (el) => el.dataset.rigKey).catch(() => null);
 ok(target === link.rule, `the rule link ${link.href} lands on ${link.rule}`);
 await open(FIELD_PAGE);
 
 // The JSON matches the page.
-const jsonHref = await page.$eval(`${story} [data-up-json]`, (a) => a.getAttribute("href"));
-const j = await (await fetch(base + jsonHref)).json();
+const j = await (await fetch(`${base}${FIELD_PAGE}${FIELD}.json`)).json();
 const shown = await page.$eval(story, (s) => ({
-  facets: s.querySelectorAll("[data-up-section='facets'] .sx-tbl-r").length - 1,
-  rules: [...s.querySelectorAll("[data-up-section='practices'] [data-up-rule]")].map((e) => e.dataset.upRule),
-  examples: s.querySelectorAll("[data-up-section='examples'] [data-up-example]").length,
-  states: s.querySelectorAll("[data-up-section='states'] .st-cell").length,
-  levers: s.querySelectorAll("[data-up-section='levers'] [data-up-lever]").length,
-  tokens: Math.max(0, s.querySelectorAll("[data-up-section='levers'] .sx-tbl-r").length - 1),
-  used: s.querySelectorAll("[data-up-section='composition'] .fh-chip").length,
-  variants: s.querySelectorAll("[data-up-section='identity'] .fh-chip").length,
+  rules: [...s.querySelectorAll("section[aria-label='Rules and examples'] tr[data-cv-rule]")].map((e) => e.dataset.cvRule),
+  more: Number(s.querySelector("[data-cv-more]")?.dataset.cvMore ?? 0),
+  states: s.querySelectorAll("section[aria-label='States'] .cv-kc[data-st-state]").length,
+  tokens: s.querySelectorAll("section[aria-label='The code'] .cv-tkl tbody tr").length,
+  used: s.querySelectorAll("section[aria-label='Composition'] .cv-ix__c[href]").length,
+  versions: Number(s.querySelector("section[aria-label='Identity and versions'] .cv-fp-h2 .cv-nc")?.textContent ?? -1),
 }));
-ok(j.id === FIELD && j.page === FIELD_PAGE && j.json === jsonHref, `${jsonHref} is Field's, for this page`);
-ok(JSON.stringify(shown.rules) === JSON.stringify(j.rules.map((r) => r.key)), `the same ${j.rules.length} rules, in the same order`);
-ok(shown.facets === j.facets.length, `the same facets (${shown.facets})`);
-ok(shown.examples === j.rules.reduce((n, r) => n + r.examples.length, 0), `the same examples (${shown.examples})`);
+ok(j.id === FIELD && j.page === FIELD_PAGE, `${FIELD_PAGE}${FIELD}.json is Field's, for this page`);
+ok(JSON.stringify(shown.rules) === JSON.stringify(j.rules.slice(0, shown.rules.length).map((r) => r.key)) && shown.rules.length + shown.more === j.rules.length, `the same ${j.rules.length} rules, in the same order (${shown.rules.length} shown, ${shown.more} more)`);
 ok(shown.states === j.states.length, `the same states (${shown.states})`);
-ok(shown.levers === j.levers.length + j.universal_levers.filter((l) => l.attribute && !j.levers.some((b) => b.level === "settings" && `data-fh-${b.family}` === l.attribute)).length, `the same levers (${shown.levers})`);
 ok(shown.tokens === j.tokens.list.length, `the same tokens (${shown.tokens}), each with its W3C name where it has one (${j.tokens.list.filter((t) => t.w3c).length})`);
-ok(shown.used === j.used_by.length && shown.variants === j.variants.length, `the same users (${shown.used}) and variants (${shown.variants})`);
+ok(shown.used === j.used_by.length, `the same users (${shown.used})`);
+ok(shown.versions === j.versions.count, `the same version count (${shown.versions})`);
 ok(j.rules.every((r) => r.standard && r.href && r.body), "every rule in the JSON has its standard (or house rule), link and body");
-ok(Array.isArray(j.capabilities) && j.capabilities_note, "capabilities: none attached yet, said rather than hidden");
+ok(j.capabilities.includes("firehorse.components") && j.operations.length && j.operations.every((o) => o.url.includes(`/${FIELD}`) && o.mcp_tool), `the operations that read it (${j.operations.length}), each with its address and MCP tool`);
 
-// No reference on the story is dead: every link resolves to a page or an anchor that exists.
-const hrefs = await page.$$eval(`${story} a[href^="/"]`, (as) => [...new Set(as.map((a) => a.getAttribute("href")))]);
+// No reference on the page is dead: every link resolves to a page or an anchor that exists.
+const hrefs = await page.$$eval(`${story} a[href^="/"], ${hero} a[href^="/"]`, (as) => [...new Set(as.map((a) => a.getAttribute("href")))]);
 const dead = [];
 for (const h of hrefs) {
   const u = new URL(h, base);
@@ -115,40 +118,32 @@ for (const h of hrefs) {
   if (!existsSync(file)) { dead.push(h); continue; }
   if (u.hash && file.endsWith(".html") && !readFileSync(file, "utf8").includes(`id="${u.hash.slice(1)}"`)) dead.push(h);
 }
-ok(!dead.length, `${hrefs.length} links on the story resolve${dead.length ? `; dead: ${dead.slice(0, 6).join(" ")}` : ""}`);
+ok(!dead.length, `${hrefs.length} links on the page resolve${dead.length ? `; dead: ${dead.slice(0, 6).join(" ")}` : ""}`);
 
-// A live lever: size and a colour reach the preview.
-const lev = `${story} [data-up-section="levers"]`;
-await page.click(`${lev} [data-up-attr="data-fh-size"][data-up-value="xl"]`);
-const size = await page.$eval(`${lev} [data-up-host]`, (h) => h.getAttribute("data-fh-size"));
-ok(size === "xl", "the size lever sets data-fh-size on the preview");
-const colour = await page.$(`${lev} input[type=color][data-up-var]`);
-if (colour) {
-  const name = await colour.getAttribute("data-up-var");
-  await colour.evaluate((i) => { i.value = "#ff0066"; i.dispatchEvent(new Event("input", { bubbles: true })); });
-  const set = await page.$eval(`${lev} [data-up-host]`, (h, n) => h.style.getPropertyValue(n), name);
-  ok(set === "#ff0066", `the colour lever sets ${name} on the preview`);
-}
+// The levers reach every live specimen (the hero's unit and section 01's stage).
+await page.click(`${story} .cv-spc__row[data-cv-lever="size"] [data-cv-set="sm"]`);
+const sizes = await page.$$eval("[data-cv-specimen]", (els) => els.map((e) => e.getAttribute("data-fh-size")));
+ok(sizes.length >= 2 && sizes.every((x) => x === "sm"), `the size lever sets data-fh-size on every specimen (${sizes.join(", ")})`);
+const now = await page.$eval(`${hero} .cv-sgc[data-cv-lever="size"] [data-cv-now]`, (e) => e.textContent.trim());
+ok(now === "S", "the hero's size pill follows");
 
-// axe-core over the story; the failing examples are inert on purpose and left out.
+// axe-core over the template; the failing examples are inert on purpose and left out.
 await page.addScriptTag({ content: axeSource });
-const axe = await page.evaluate(async (sel) => {
-  const r = await window.axe.run({ include: [sel], exclude: [`${sel} [data-up-dont]`] }, { resultTypes: ["violations"] });
+const axe = await page.evaluate(async ([sel, lead]) => {
+  const r = await window.axe.run({ include: [[sel], [lead]], exclude: [[`${sel} [data-cv-example="dont"]`]] }, { resultTypes: ["violations"] });
   return r.violations.map((v) => `${v.id} (${v.impact}, ${v.nodes.length}) ${v.help}: ${v.nodes.slice(0, 4).map((n) => `${n.target.join(" ")} ${(n.any[0]?.message ?? "").slice(0, 140)}`).join(" | ")}`);
-}, story);
-ok(!axe.length, `axe-core: no violations in the story${axe.length ? `\n      ${axe.join("\n      ")}` : ""}`);
-const whole = await page.evaluate(async () => (await window.axe.run(document, { resultTypes: ["violations"], exclude: [["[data-up-dont]"]] })).violations.map((v) => `${v.id} ${v.nodes.length}`));
-console.log(`  · axe-core on the whole page, outside the story too: ${whole.length ? whole.join(", ") : "no violations"}`);
+}, [story, hero]);
+ok(!axe.length, `axe-core: no violations in the template${axe.length ? `\n      ${axe.join("\n      ")}` : ""}`);
+const whole = await page.evaluate(async () => (await window.axe.run(document, { resultTypes: ["violations"], exclude: [["[data-cv-example='dont']"]] })).violations.map((v) => `${v.id} ${v.nodes.length}`));
+console.log(`  · axe-core on the whole page: ${whole.length ? whole.join(", ") : "no violations"}`);
 ok(!errors.length, `no page errors${errors.length ? `: ${errors.join("; ")}` : ""}`);
 
 if (shots) {
   for (const [w, name] of [[1440, "1440"], [390, "390"]]) {
     await page.setViewportSize({ width: w, height: 900 });
     await open(FIELD_PAGE);
-    // The story in its own page context: the page's other sections are hidden (they render lazily as they scroll).
-    await page.$eval(story, (s) => { for (const el of s.parentElement.children) if (el !== s && !el.matches("nav, header")) el.style.display = "none"; });
-    await page.waitForTimeout(300);
-    await page.screenshot({ path: join(shots, `st3-field-story-${name}.png`), fullPage: true });
+    await page.waitForTimeout(1500);
+    await page.screenshot({ path: join(shots, `r5-field-${name}.png`), fullPage: true });
   }
   console.log(`  · screenshots in ${shots}`);
 }
@@ -156,4 +151,4 @@ if (shots) {
 await browser.close();
 server.close();
 if (failed) { console.log(`✗ unit-pages-site: ${failed} failed`); process.exit(1); }
-console.log("✓ unit-pages-site: the Field page tells the whole story, from data, linked, as JSON and accessible");
+console.log("✓ unit-pages-site: the Field page, drawn from the canvas template, tells the whole story, from data, linked, as JSON and accessible");
