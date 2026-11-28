@@ -32,6 +32,8 @@ function setLever(page, key, value) {
   }
 }
 
+// The settings travel in the address (?size=xl&density=compress), the names the States section has always used.
+const IN_ADDRESS = new Set(["size", "density", "radius", "type"]);
 function wireLevers(page) {
   page.addEventListener("click", (e) => {
     const b = e.target.closest("[data-cv-set]");
@@ -39,7 +41,17 @@ function wireLevers(page) {
     const l = b.closest("[data-cv-lever]");
     setLever(page, l.dataset.cvLever, b.dataset.cvSet);
     b.closest(".cv-sgc")?.blur();
+    if (IN_ADDRESS.has(l.dataset.cvLever)) {
+      const url = new URL(location.href);
+      url.searchParams.set(l.dataset.cvLever, b.dataset.cvSet);
+      history.replaceState(null, "", url);
+    }
   });
+  const q = new URLSearchParams(location.search);
+  for (const key of IN_ADDRESS) {
+    const v = q.get(key);
+    if (v && page.querySelector(`[data-cv-lever="${CSS.escape(key)}"] [data-cv-set="${CSS.escape(v)}"]`)) setLever(page, key, v);
+  }
 }
 
 function wireCascade(page) {
@@ -94,14 +106,18 @@ function drawLinks(page) {
 }
 
 // Wider units (composites and up): lay the real unit out at its own width, then scale it to fit the hero slot.
-function fitUnit(page) {
-  const unit = page.querySelector(".cv-hunit--wide");
-  const inner = unit?.querySelector(".cv-hunit__in");
+function fit(inner, maxW, maxH) {
   if (!inner) return;
   inner.style.setProperty("--hz", "1");
   const w = inner.scrollWidth, h = inner.scrollHeight;
-  const maxW = Math.min(330, innerWidth - 80), maxH = 270;
-  inner.style.setProperty("--hz", Math.min(1, maxW / w, maxH / h).toFixed(3));
+  if (w && h) inner.style.setProperty("--hz", Math.min(1, maxW / w, maxH / h).toFixed(3));
+}
+function fitUnit(page) {
+  fit(page.querySelector(".cv-hunit--wide .cv-hunit__in"), Math.min(330, innerWidth - 80), 270);
+  // The levers stage (section 01) for the same wider units: the unit at its own width, scaled into the stage.
+  const body = document.querySelector(`[data-cv-unit-body="${CSS.escape(page.dataset.cvUnit)}"]`);
+  const stage = body?.querySelector(".cv-lvstage--wide");
+  if (stage) fit(stage.querySelector(".cv-lvstage__in"), stage.clientWidth - 64, Math.max(stage.clientHeight, 380) - 64);
 }
 
 function init() {
@@ -115,6 +131,7 @@ function init() {
     const lay = () => { fitUnit(page); drawLinks(page); };
     lay();
     addEventListener("resize", lay);
+    scope.addEventListener("click", (e) => { if (e.target.closest("[data-cv-set]")) requestAnimationFrame(() => fitUnit(page)); });
     document.fonts?.ready.then(lay);
   }
 }

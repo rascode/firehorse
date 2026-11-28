@@ -148,7 +148,7 @@ const pill = (lv, colour, at) => `<div class="cv-eye cv-eye--xs cv-in-ch cv-sgc"
 
 /** The lever tree: a trunk from the unit, one branch for Settings and one for Segments, a pill per lever, dashed
  *  leaders, and one dot at a time travelling from each pill to the unit (board: .cpw, .in-ln, .fpl). */
-function leverTree(settings, segments, colour, unitHtml) {
+function leverTree(settings, segments, colour, unitHtml, wide = false) {
   const ROW = 38, TOP = 24;
   const sY = settings.map((_, k) => TOP + k * ROW);
   const gY = segments.map((_, k) => TOP + (settings.length + 1.4) * ROW + k * ROW);
@@ -157,7 +157,11 @@ function leverTree(settings, segments, colour, unitHtml) {
   const unitY = Math.round((Math.min(...all) + Math.max(...all)) / 2);
   const bS = settings.length ? Math.round((sY[0] + sY[sY.length - 1]) / 2) : unitY;
   const bG = segments.length ? Math.round((gY[0] + gY[gY.length - 1]) / 2) : unitY;
-  const TRUNK = 140, NODE = 160, BRANCH = 292, PILL = 318, UNIT_X = 117;
+  // A segment sits on the tree's left edge (the board). A wider unit (composites and up) gets its own slot, left of a
+  // tighter tree, so it never crosses the title: the leader starts under the unit's centre, hidden by its frame.
+  const OFF = wide ? 400 : 0, UNIT_AT = wide ? 190 : 20;
+  const [TRUNK, NODE, BRANCH, PILL, UNIT_X] = wide ? [OFF + 20, OFF + 40, OFF + 150, OFF + 172, UNIT_AT] : [140, 160, 292, 318, 117];
+  const WIDTH = wide ? PILL + 210 : 696;
   const ln = (d, at) => `<g class="cv-in-ln" style="--d:${at.toFixed(2)}s"><path d="${d}" style="fill:none;stroke:rgba(242,240,234,.24);stroke-width:.8;stroke-dasharray:3 4"></path></g>`;
   let lines = ln(`M${UNIT_X} ${unitY} H${TRUNK}`, 0.45) + ln(`M${TRUNK} ${Math.min(bS, bG)} V${Math.max(bS, bG)}`, 0.45);
   if (settings.length) lines += ln(`M${TRUNK} ${bS} H${NODE}`, 0.5) + ln(`M${NODE} ${bS} H${BRANCH}`, 0.5) + ln(`M${BRANCH} ${sY[0]} V${sY[sY.length - 1]}`, 0.5) + sY.map((y, k) => ln(`M${BRANCH} ${y} H${PILL}`, 0.65 + k * 0.05)).join("");
@@ -166,10 +170,10 @@ function leverTree(settings, segments, colour, unitHtml) {
   const paths = [...sY.map((y) => `M${PILL} ${y} H${BRANCH} V${bS} H${TRUNK} V${unitY} H${UNIT_X}`), ...gY.map((y) => `M${PILL} ${y} H${BRANCH} V${bG} H${TRUNK} V${unitY} H${UNIT_X}`)];
   const slot = 100 / Math.max(paths.length, 1), cycle = Math.max(paths.length * 6, 30);
   const dots = paths.map((d, k) => `<span class="cv-fpl" style="offset-path:path('${d}');animation:cv-fpl-go ${cycle}s ease-in-out infinite;animation-delay:${(1.9 + (k * cycle * slot) / 100).toFixed(2)}s;--c:${k < sY.length ? "#38BDF8" : colour}" aria-hidden="true"></span>`).join("");
-  return `<div class="cv-cpw" style="height:${height}px" data-fh-region="specimen">
-<svg width="696" height="${height}" style="position:absolute;left:0;top:0;overflow:visible" aria-hidden="true">${lines}</svg>
+  return `<div class="cv-cpw" style="height:${height}px${wide ? `;inline-size:${WIDTH}px` : ""}" data-fh-region="specimen">
+<svg width="${WIDTH}" height="${height}" style="position:absolute;left:0;top:0;overflow:visible" aria-hidden="true">${lines}</svg>
 ${dots}
-<div class="cv-in-av" style="top:${unitY}px">${unitHtml}</div>
+<div class="cv-in-av" style="top:${unitY}px${wide ? `;left:${UNIT_AT}px` : ""}">${unitHtml}</div>
 ${settings.length ? `<div class="cv-eye cv-eye--xs cv-tnode cv-in-ch" style="--d:0.55s;left:${NODE}px;top:${bS - 15}px">${I.settings}<span style="color:#F2F0EA;letter-spacing:.1em">SETTINGS</span></div>` : ""}
 ${settings.map((lv, k) => `<div class="cv-tree-at" style="left:${PILL}px;top:${sY[k] - 15}px">${pill(lv, "#38BDF8", 0.7 + k * 0.05)}</div>`).join("")}
 ${segments.length ? `<div class="cv-eye cv-eye--xs cv-tnode cv-in-ch" style="--d:0.65s;left:${NODE}px;top:${bG - 15}px">${I.segments(colour)}<span style="color:#F2F0EA;letter-spacing:.1em">SEGMENTS</span></div>` : ""}
@@ -222,9 +226,9 @@ export function leverSets(u) {
 export function hero(u) {
   const { levelHex } = u;
   const { settings, segments } = leverSets(u);
-  const wide = !["settings", "segments"].includes(u.level?.key);
+  const wide = u.level?.key !== "segments"; // a setting set is a scale, wider than one segment
   const unitHtml = `<div class="cv-hunit${wide ? " cv-hunit--wide" : ""}" data-cv-specimen${wide ? "" : ' data-fh-size="xl" data-fh-radius="round"'}><span class="cv-hring" aria-hidden="true"></span><svg class="cv-hce" aria-hidden="true"><rect></rect></svg><div class="cv-hunit__in" data-cv-target>${u.heroMarkup}</div></div>`;
-  return `<div class="cv-hero" style="--lv:${levelHex}">
+  return `<div class="cv-hero${wide ? " cv-hero--wide" : ""}" style="--lv:${levelHex}">
 <div class="cv-hero__copy">
 <div class="cv-in-tt">
 <div class="cv-hero__eye"><i style="background:${levelHex};box-shadow:0 0 0 3px ${levelHex}26" data-cv-from="eye"></i><span>${esc(u.eyebrow)}</span></div>
@@ -233,7 +237,7 @@ export function hero(u) {
 </div>
 <h1 class="cv-hero__title" id="page-title"><span style="color:${levelHex}">${esc(u.name)}</span><span class="cv-hero__dot" data-cv-from="title" aria-hidden="true"></span></h1>
 </div>
-${leverTree(settings, segments, levelHex, unitHtml)}
+${leverTree(settings, segments, levelHex, unitHtml, wide)}
 <svg class="cv-hero__links" aria-hidden="true" data-cv-links></svg>
 </div>
 ${factsRow(u)}`;
@@ -249,7 +253,7 @@ function leversSection(u) {
 <div class="cv-spc__o${lv.swatch ? " cv-spc__o--sw" : ""}" role="group" aria-label="${esc(lv.label)}">${lv.steps.map((s) => `<button type="button" class="cv-xo" data-cv-set="${esc(s)}"${s === lv.def ? " data-on" : ""}>${lv.swatch ? `<s style="background:${lv.swatch[s]}"></s><span>${esc(cap(s))}</span>` : esc(lv.labels[s] ?? cap(s))}</button>`).join("")}</div></div>`;
   const noun = u.noun;
   return section("Levers and tokens", `${head("01", "Levers and tokens", LEVEL_HEX.settings, `${nc(bound)} lever${bound === 1 ? "" : "s"} bound, ${nc(tokens)} tokens read`,
-    `Try every way you can style a ${esc(noun)}. Settings are the choices every Firehorse part shares, like size and font. Segments are the ones that belong to ${esc(noun)}s${segments.length ? `, like ${segments.map((s) => s.label.toLowerCase()).slice(0, 2).join(" and ")}` : ""}. Change any of them and the ${esc(noun)} on the right updates as you go.`,
+    `Try every way you can style a ${esc(noun)}. Settings are the choices every Firehorse part shares, like size and font. Segments are the ones that belong to ${esc(/s$/.test(noun) ? noun : `${noun}s`)}${segments.length ? `, like ${segments.map((s) => s.label.toLowerCase()).slice(0, 2).join(" and ")}` : ""}. Change any of them and the ${esc(noun)} on the right updates as you go.`,
     [["api", opName(p, "firehorse.components.tokens.get")], ["mcp", "get_tokens"]])}
 <div class="cv-fp-split cv-lvs" data-cv-levers>
 <div class="cv-lvt">
@@ -258,7 +262,7 @@ function leversSection(u) {
 <div class="cv-spc cv-lvp cv-lvp--1">${settings.map(row).join("")}</div>
 <div class="cv-spc cv-lvp cv-lvp--2">${segments.map(row).join("")}</div>
 </div>
-<div class="cv-lvstage" data-cv-specimen data-fh-size="xl"><div class="cv-lvstage__in" data-cv-target>${u.heroMarkup}</div></div>
+<div class="cv-lvstage${u.level?.key !== "segments" ? " cv-lvstage--wide" : ""}" data-cv-specimen data-fh-size="xl"><div class="cv-lvstage__in" data-cv-target>${u.heroMarkup}</div></div>
 </div>`, "cv-lvs-sec");
 }
 
@@ -361,9 +365,9 @@ function statesSectionCv(u) {
     const said = st ? announces(st.dom) : "";
     const stage = gap
       ? `<div class="cv-an cv-an--gap" style="width:100%;height:112px"></div>`
-      : `<div class="cv-an" style="width:100%;height:112px;background:transparent"><div class="cv-an__c" data-st-host data-fh-size="md">${u.inert(u.suffix(st.html, `cvst-${s.key}-${u.key}`))}</div></div>`;
+      : `<div class="cv-an" style="width:100%;height:112px;background:transparent"><div class="cv-an__c" data-st-host data-cv-specimen data-fh-size="md">${u.inert(u.suffix(st.html, `cvst-${s.key}-${u.key}`))}</div></div>`;
     const trig = st?.trigger ? st.trigger : (s.cat.mechanisms ?? [])[0] ?? "none";
-    return `<div class="cv-kc" id="${s.anchor}" data-st-state="${s.key}" style="--_c:${colour};min-height:0"><span class="cv-kc__slot" style="min-height:112px;display:block">${stage}</span>
+    return `<div class="cv-kc" id="${s.anchor}" data-st-cell data-st-state="${s.key}" data-index-id="${esc(s.index_id)}" data-st-coverage="${esc(s.coverage)}" style="--_c:${colour};min-height:0"><span class="cv-kc__slot" style="min-height:112px;display:block">${stage}</span>
 <span><b class="cv-kc__n" style="font-size:19px">${esc(s.cat.label)}</b><small class="cv-kc__s"><code>${s.index_id}</code></small></span>
 <span class="cv-kc__spec"><span class="cv-kc__k"><span>TRIGGER</span><span>${esc(trig)}</span></span>${said ? `<span class="cv-kc__k"><span>ANNOUNCED</span><span>“${esc(said)}”</span></span>` : ""}</span>
 <span class="cv-kc__go"><span>${gap ? "A gap to fill" : "Copy markup"}</span>${GO}</span></div>`;
@@ -375,7 +379,7 @@ function statesSectionCv(u) {
   return section("States", `${head("04", "States", colour, `Every state of ${esc(u.name)}: ${nc(drawn)} drawn, ${nc(missing)} missing`,
     `Each stage is the same markup in one state, so it takes every lever: change one above and every state follows. The callout names what the state reads.`,
     [["api", "firehorse.components.states.get"], ["mcp", "get_component · states"]])}
-${states.length ? `<div class="cv-kc-grid cv-kc-grid--3" style="--lv:${colour}">${cards}</div>
+${states.length ? `<div class="cv-kc-grid cv-kc-grid--3" style="--lv:${colour}" data-st-section data-st-unit="${esc(u.id)}">${cards}</div>
 <div style="margin-top:24px">${codeBox([{ label: "states.html", text: code, lang: "html" }, { label: "aria", text: aria, lang: "js" }])}</div>` : emptyBox(colour, "No states recorded yet", `Once Helm lists ${u.name}'s states, each shows here in its own stage with its trigger and what a screen reader says.`)}`, "cv-st-sec");
 }
 const emptyBox = (colour, title, text, extra = "") => `<div class="cv-fp-box"><div class="cv-emp"><span class="cv-emp__ic">${I.tag(colour)}</span><h3>${esc(title)}</h3><p>${esc(text)}</p>${extra}</div></div>`;
@@ -414,7 +418,7 @@ ${shown.map((r) => `<tr data-cv-rule="${esc(r.key)}"><td><a class="cv-tb__rule" 
   const stage = (css) => {
     const cls = `cv-ex-${u.key}-${++k}`;
     const scoped = /\{/.test(css) ? own(css).replace(/:(focus-visible|focus|hover|active)\b/g, "").split("}").filter((x) => x.trim()).map((x) => `.${cls} ${x.trim()}}`).join(" ") : "";
-    return `<div class="cv-an ${cls}" style="width:100%;height:150px">${scoped ? `<style>${scoped}</style>` : ""}<div class="cv-an__c" data-fh-size="md">${u.inert(u.suffix(u.markup, `cvex${k}-${u.key}`))}</div></div>`;
+    return `<div class="cv-an ${cls}" style="width:100%;height:150px">${scoped ? `<style>@layer cv.examples { ${scoped} }</style>` : ""}<div class="cv-an__c" data-fh-size="md">${u.inert(u.suffix(u.markup, `cvex${k}-${u.key}`))}</div></div>`;
   };
   const pretty = (css) => own(css).replace(/\{\s*/g, "{\n  ").replace(/;\s*(?=[^\s}])/g, ";\n  ").replace(/;\s*\}/g, ";\n}");
   const examples = rules.filter((r) => (r.examples ?? []).some((e) => e.kind === "do") && (r.examples ?? []).some((e) => e.kind === "dont")).slice(0, 3).map((r) => {
@@ -484,6 +488,14 @@ const buildSection = (u) => section("Build with Firehorse", `<div class="cv-fp-s
 <div class="cv-fp-box" style="padding:32px"><h2 class="cv-fp-h2">Want a custom design system, site or agent?</h2><p class="cv-fp-p" style="margin-top:12px">Hire the studio that built Firehorse.</p><div style="margin-top:22px"><a href="https://rascode.dev" class="cv-fha"><span class="cv-fha__l">Talk to Rascode</span></a></div></div>
 </div>`, "cv-build-sec");
 
+// ═════ PAGER (Rascode, 2026-11-28: the boards draw none; previous and next in the boards' card language) ═════
+function pagerSection(u) {
+  const { prev, next, kind } = u.pager ?? {};
+  if (!prev && !next) return "";
+  const card = (x, rel) => x ? `<a class="cv-pn__c cv-pn__c--${rel}" href="${esc(x.path)}" rel="${rel}"><span class="cv-pn__k">${rel === "prev" ? `<span aria-hidden="true">←</span> Previous` : `Next`} ${esc(kind)}${rel === "next" ? ` <span aria-hidden="true">→</span>` : ""}</span><b>${x.name}</b></a>` : `<span class="cv-pn__c cv-pn__c--none" aria-hidden="true"></span>`;
+  return `<nav class="cv-pn" data-fh-region="pager" aria-label="Previous and next ${esc(kind)}">${card(prev, "prev")}${card(next, "next")}</nav>`;
+}
+
 /** The whole unit page in the canvas template: { header, body } — header is the hero and facts row (the shell's
  *  header region), body is every section after it. */
 export function canvasUnitPage(u) {
@@ -491,9 +503,9 @@ export function canvasUnitPage(u) {
   return {
     // What the template draws, for the shell's region count (scripts/pages.mjs, R1's check): the hero is the header
     // and holds the live specimen; section 02 is the markup; section 03 is the index (a strip on a variant page).
-    regions: ["specimen", "markup", ...(u.scope === "variant" ? [] : ["index"])],
-    header: `<div class="cv-page cv-fp" data-fh-region="header" data-cv-unit="${u.id}" data-cv-root="${esc(u.rootClass ?? "")}">${u.levelRail ?? ""}${hero(u)}</div>`,
-    body: `<div class="cv-page cv-fp" data-cv-unit-body="${u.id}">
+    regions: [...(u.pager?.prev || u.pager?.next ? ["pager"] : []), "specimen", "markup", ...(u.scope === "variant" ? [] : ["index"])],
+    header: `<div class="cv-page cv-fp" data-fh-scheme="dark" data-fh-region="header" data-cv-unit="${u.id}" data-cv-root="${esc(u.rootClass ?? "")}">${u.levelRail ?? ""}${hero(u)}</div>`,
+    body: `<div class="cv-page cv-fp" data-fh-scheme="dark" data-cv-unit-body="${u.id}">
 <i class="lv" data-lv="${u.level.tone}" hidden></i><!-- marker: the level pages' site-chrome rules (body:has(.lv), site/levels.css) without their tone remap on the units -->
 ${leversSection(u)}
 ${codeSection(u)}
@@ -505,6 +517,7 @@ ${rulesSection(u)}
 ${compositionSection(u)}
 ${identitySection(u)}
 ${cascadeSection(u)}
+${pagerSection(u)}
 ${buildSection(u)}
 </div>`,
   };

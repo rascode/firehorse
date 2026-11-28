@@ -35,3 +35,5 @@ The classes below are the two live Chip boards' own, prefixed `cv-` (scripts/uni
 | `cv-ix`, `cv-ix__c` | Used-by grid | 2 of 2 · 07 Composition (used by) | Card in a ruled grid (CRD) compact variant | R5 | canvas |
 | `cv-ccend`, `cv-ccflow`, `cv-ccm`, `cv-ccm__row`, `cv-ccs`, `cv-ccstep`, `cv-ccstep__n`, `cv-ccstep__stage`, `cv-ccsw`, `cv-csc`, `cv-vh` | Cascade | 2 of 2 · 09 Cascade (four steps, tone picker) | a Steps / flow composite (expected) | R5 | canvas |
 | `cv-xchip`, `cv-xchip--plain` | Tag chips (facets) | 2 of 2 · 05 Facets | Chip (CHP) plain variant | R5 | canvas |
+| `cv-pn`, `cv-pn__c`, `cv-pn__c--prev`, `cv-pn__c--next`, `cv-pn__c--none`, `cv-pn__k` | Pager (previous and next) | none: added by Rascode 2026-11-28 in the boards' card language | Pager (sx-pn) restyled, or a Pager composite (expected) | R5 | added |
+| `cv-hero--wide`, `cv-hunit--wide` | Hero for wider units (composites and up) | none: added by Rascode 2026-11-28; unit beside the copy, title on its own row | Hero composite variant (expected) | R5 | added |

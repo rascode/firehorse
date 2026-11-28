@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// States on the site (ST2, idea #227): the Field page's States section, in a real browser, on the built site.
+// States on the site (ST2, idea #227): the Field page's States section (the canvas template, #237 R5), in a real browser, on the built site.
 //   - every state of Field (FLD) in site/unit-states.json has its stage, anchor and sub-ID; drawn ones render the
 //     unit, missing ones are marked gaps;
 //   - each stage follows the section's levers, checked at two settings (size sm, then size xl with density compress);
@@ -63,7 +63,7 @@ async function axeStages(unit) {
   if (!(await page.evaluate(() => !!window.axe))) await page.addScriptTag({ content: axeSource });
   return page.evaluate(async (u) => {
     const out = {};
-    for (const cell of document.querySelectorAll(`[data-st-unit="${u}"] .st-cell`)) {
+    for (const cell of document.querySelectorAll(`[data-st-unit="${u}"] [data-st-cell]`)) {
       const host = cell.querySelector("[data-st-host]");
       if (!host) continue;
       const r = await window.axe.run(host, { resultTypes: ["violations"] });
@@ -76,7 +76,7 @@ async function axeStages(unit) {
 console.log(`states-site: ${FIELD_PAGE}`);
 await open(FIELD_PAGE);
 const want = data.units[FIELD].states;
-const cells = await page.$$eval(`[data-st-unit="${FIELD}"] .st-cell`, (els) => els.map((e) => ({ key: e.dataset.stState, id: e.id, sub: e.dataset.indexId, coverage: e.dataset.stCoverage, drawn: !!e.querySelector("[data-st-host] > *"), gap: !!e.querySelector(".st-gap") })));
+const cells = await page.$$eval(`[data-st-unit="${FIELD}"] [data-st-cell]`, (els) => els.map((e) => ({ key: e.dataset.stState, id: e.id, sub: e.dataset.indexId, coverage: e.dataset.stCoverage, drawn: !!e.querySelector("[data-st-host] > *"), gap: !!e.querySelector(".cv-an--gap") })));
 ok(cells.length === want.length, `${cells.length} state stages for ${want.length} states in Helm (${want.map(([k]) => k).join(", ")})`);
 for (const [key, , coverage] of want) {
   const c = cells.find((x) => x.key === key);
@@ -86,11 +86,11 @@ for (const [key, , coverage] of want) {
 // Two lever settings: every drawn stage takes the setting, and the control grows from sm to xl.
 const height = () => page.$eval(`[data-st-unit="${FIELD}"] #state-default [data-st-host] input`, (el) => el.getBoundingClientRect().height);
 const hosts = (attr) => page.$$eval(`[data-st-unit="${FIELD}"] [data-st-host]`, (els, a) => [...new Set(els.map((e) => e.getAttribute(a)))], attr);
-await page.click(`[data-st-unit="${FIELD}"] [data-st-lever="size"][data-st-value="sm"]`);
+await page.click(`[data-cv-levers] [data-cv-lever="size"] [data-cv-set="sm"]`);
 const small = await height();
 ok(JSON.stringify(await hosts("data-fh-size")) === '["sm"]', "size sm reaches every stage");
-await page.click(`[data-st-unit="${FIELD}"] [data-st-lever="size"][data-st-value="xl"]`);
-await page.click(`[data-st-unit="${FIELD}"] [data-st-lever="density"][data-st-value="compress"]`);
+await page.click(`[data-cv-levers] [data-cv-lever="size"] [data-cv-set="xl"]`);
+await page.click(`[data-cv-levers] [data-cv-lever="density"] [data-cv-set="compress"]`);
 const large = await height();
 ok(JSON.stringify(await hosts("data-fh-size")) === '["xl"]' && JSON.stringify(await hosts("data-fh-density")) === '["compress"]', "size xl and density compress reach every stage");
 ok(large > small, `the control is taller at xl (${large.toFixed(1)}px) than at sm (${small.toFixed(1)}px)`);

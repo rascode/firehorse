@@ -19,7 +19,7 @@ import { unitStory, unitInterfaces, unitPage, resolveUnitLinks, withCode, emptyS
 
 const SIZES = [["xs", "XS"], ["sm", "S"], ["md", "M · default"], ["lg", "L"], ["xl", "XL"]];
 const plain = (s = "") => String(s).replace(/<[^>]+>/g, "").replace(/&amp;/g, "&");
-const suffix = (markup, k) => String(markup).replace(/\s(id|for|name|aria-controls|aria-labelledby|aria-describedby|popovertarget|list|form)="([^"]+)"/g, (m, a, v) => ` ${a}="${v.split(/\s+/).map((x) => `${x}-${k}`).join(" ")}"`);
+const suffix = (markup, k) => String(markup).replace(/\s(id|for|name|aria-controls|aria-labelledby|aria-describedby|aria-errormessage|aria-details|aria-owns|aria-activedescendant|popovertarget|list|form)="([^"]+)"/g, (m, a, v) => ` ${a}="${v.split(/\s+/).map((x) => `${x}-${k}`).join(" ")}"`);
 const inert = (markup) => String(markup).replace(/<(a|button)\b(?![^>]*\stabindex=)/g, '<$1 tabindex="-1"');
 
 // Token families the CSS reads, from the token names (--fh-radius-sm reads Radius).
@@ -282,9 +282,10 @@ ${work(l)}
 ${footer()}
 ${agentDialog()}
 </div>`;
-  // The canvas template (#237, R5): every unit page but a setting set is drawn from the live canvas Chip boards
+  // The canvas template (#237, R5): every unit page is drawn from the live canvas Chip boards
   // (scripts/unit-canvas.mjs, site/templates-canvas.css). The hero is the shell's header region; the rest is @main.
-  if (!isSetting) {
+  // Every unit, setting sets included (Rascode, 2026-11-28), is drawn by the canvas template.
+  {
     const p = unitPage(f.id) ?? {};
     // The unit's own class (fh-chip), not the demo row around it (fh-chips): the class named for the unit, else the first.
     const noun = (familyPath(l, lf).split("/").filter(Boolean).pop() ?? lf.name).replace(/-/g, " ").toLowerCase();
@@ -310,7 +311,13 @@ ${agentDialog()}
     const render = (m, k) => inert(suffix(withTone(oneSize(m)), k));
     const gs = (groups.length ? groups : [{ id: f.id, name, items: entries }]).map((g) => ({ id: g.id, name: g.name, items: g.items.map((e) => ({ id: e.id, name: e.name, path: vpath(g, e) || undefined, render: render(e.markup, `cvk-${e.id.replace(/\./g, "-")}`), one: render(single(e.markup), `cvo-${e.id.replace(/\./g, "-")}`), version: hist.get(e.id)?.version, status: shownStatus(e.id) })) }));
     const mods = own ? [...new Set(entries.flatMap((e) => [...String(e.markup).matchAll(/\sclass="([^"]*)"/g)].flatMap((x) => x[1].split(/\s+/))).filter((c) => c.startsWith(`${own}--`)).map((c) => c.slice(own.length + 2)))] : [];
-    const one = single(entries[0].markup);
+    // A setting set shows the whole set, not one row: its rows inside the set's own frame (fh-spacer-grid), or the
+    // family markup as it is when that already holds the set (fh-radius-scale, fh-swatch-cards).
+    const frame = (f.stageClasses ?? [])[0];
+    const setMarkup = isSetting
+      ? (entries.length > 1 && frame && !String(entries[0].markup).includes(frame) ? `<div class="${frame}">\n${entries.map((e) => String(e.markup).trim()).join("\n")}\n</div>` : String(entries[0].markup))
+      : null;
+    const one = setMarkup ?? single(entries[0].markup);
     const firstMod = own ? (new RegExp(`class="[^"]*${own}--([\\w-]+)`).exec(one)?.[1] ?? "") : "";
     // Where it is used, as markup: usedBy() (small examples), else the first places in its used_by list, cut to the
     // element that holds the unit.
@@ -338,6 +345,7 @@ ${agentDialog()}
       heroMarkup: inert(suffix(withTone(one), `cvh-${key}`)), heroRender: render(one, `cvc-${key}`),
       toned, defaultTone, modifiers: mods, defaultModifier: firstMod, rootClass: own, cssRule: baseRuleOf(files, own),
       usedMarkup: where, inert, suffix, levelRail: dropHeldLinks(header(l)),
+      pager: { prev, next, kind: v ? "variant" : scope ? "group" : String(kind).toLowerCase() },
     };
     const page = canvasUnitPage(u);
     const canvasMain = `<!-- catalog-family: the canvas unit template (scripts/unit-canvas.mjs), from the Index and Helm. Do not edit. -->

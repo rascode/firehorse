@@ -79,7 +79,7 @@ ok(shelf.get("TPL-1.1")?.regions.find((r) => r.name === "nav")?.optional === tru
 ok(shelf.get("TPL-1.6")?.regions.map((r) => r.name).join(" ") === "nav", "TPL-1.6 is the nav region alone");
 // The docs site templates (idea #237): one per depth of the level tree and one per page type outside it.
 for (const [id, regions] of [
-  ["TPL-1.8", "header pager specimen anatomy markup body"], ["TPL-1.9", "header pager specimen anatomy index body"],
+  ["TPL-1.8", "header pager specimen markup body"], ["TPL-1.9", "header pager specimen index body"],
   ["TPL-1.10", "header pager index body"], ["TPL-1.11", "header nav facts filters index body"],
   ["TPL-1.12", "header nav body next"], ["TPL-1.13", "header specimen facts"], ["TPL-1.14", "header body"],
 ]) ok(shelf.get(id)?.regions.map((r) => r.name).join(" ") === regions, `${id} ${shelf.get(id)?.name ?? "(missing)"}: ${regions}`);
@@ -112,11 +112,11 @@ for (const [path, m] of [["/", land], ["/lvl/", lvl]]) {
 
 console.log("Level 2 (TPL-1.9), shell draws builder parts");
 const fam = mainOf(html["/lvl/a/"]);
-ok(/<main [^>]*data-fh-template="level-2" data-fh-tpl="TPL-1\.9" data-fh-regions="header pager specimen anatomy index body"/.test(fam), "<main> names level-2, TPL-1.9 and every drawn region");
+ok(/<main [^>]*data-fh-template="level-2" data-fh-tpl="TPL-1\.9" data-fh-regions="header pager specimen index body"/.test(fam), "<main> names level-2, TPL-1.9 and every drawn region");
 ok((fam.match(/<h1\b/g) ?? []).length === 1, "one <h1> in the composed shell");
 ok(!fam.includes("site-page-hero") && !fam.includes("site-dock"), "no hand-written head or dock");
 ok(/data-fh-region="header"[\s\S]*<nav class="sx-crumb" aria-label="Breadcrumb" data-schema="breadcrumb">/.test(fam), "header region carries the breadcrumb nav");
-ok(/data-fh-region="anatomy"[\s\S]*data-up-empty="anatomy"/.test(fam), "anatomy region draws the standard empty state when there is no exploded view");
+ok(!/data-fh-region="anatomy"/.test(fam), "no anatomy region: TPL-1.9 follows the canvas boards, which draw none (Rascode, 2026-11-28)");
 
 console.log("directory shelf (TPL-1.9), header index pager");
 const dir = mainOf(html["/lvl/dir/"]);
@@ -130,7 +130,7 @@ ok(/<main [^>]*data-fh-template="level-3" data-fh-tpl="TPL-1\.10" data-fh-region
 
 console.log("Level 4 (TPL-1.8), variant parts");
 const vari = mainOf(html["/lvl/a/b/c/"]);
-ok(/<main [^>]*data-fh-template="level-4" data-fh-tpl="TPL-1\.8" data-fh-regions="header pager specimen anatomy markup body"/.test(vari), "<main> names level-4, TPL-1.8 and the regions drawn");
+ok(/<main [^>]*data-fh-template="level-4" data-fh-tpl="TPL-1\.8" data-fh-regions="header pager specimen markup body"/.test(vari), "<main> names level-4, TPL-1.8 and the regions drawn");
 
 console.log("Level 3 fixture depth without item (legacy)");
 const legacyGates = {
@@ -153,16 +153,16 @@ const drawn = new Map([
   ["/", "header metrics body"],
   ["/lvl/", "nav body"],
   ["/lvl/dir/", "header pager index body"],
-  ["/lvl/a/", "header pager specimen anatomy index body"],
+  ["/lvl/a/", "header pager specimen index body"],
   ["/lvl/a/b/", "header pager index body"],
-  ["/lvl/a/b/c/", "header pager specimen anatomy markup body"],
+  ["/lvl/a/b/c/", "header pager specimen markup body"],
 ]);
 ok(!regionGaps(resolved.filter((p) => p.path === "/"), gates.templates, shelf, drawn).length, "all drawn required regions: no gap");
 ok(!regionGaps(resolved.filter((p) => p.path === "/lvl/a/"), gates.templates, shelf, drawn).length, "TPL-1.9 fixture: every required region drawn");
 ok(!regionGaps(resolved.filter((p) => p.path === "/lvl/a/b/"), gates.templates, shelf, drawn).length, "TPL-1.10 fixture: every required region drawn");
 ok(!regionGaps(resolved.filter((p) => p.path === "/lvl/a/b/c/"), gates.templates, shelf, drawn).length, "TPL-1.8 fixture: every required region drawn");
 const famGaps = regionGaps(resolved.filter((p) => p.path === "/lvl/a/"), gates.templates, shelf, new Map([["/lvl/a/", "body"]]));
-ok(famGaps.length === 1 && famGaps[0].missing.join(" ") === "header pager specimen anatomy index", `body only on TPL-1.9: missing ${famGaps[0]?.missing.join(" ")}`);
+ok(famGaps.length === 1 && famGaps[0].missing.join(" ") === "header pager specimen index", `body only on TPL-1.9: missing ${famGaps[0]?.missing.join(" ")}`);
 const landPartial = regionGaps(resolved.filter((p) => p.path === "/"), gates.templates, shelf, new Map([["/", "header body"]]));
 ok(landPartial[0]?.missing.includes("metrics") && !landPartial[0]?.missing.includes("nav"), "optional nav on TPL-1.1 is never required");
 const noDraw = regionGaps(resolved.filter((p) => p.path === "/"), gates.templates, shelf, new Map([["/", null]]));
