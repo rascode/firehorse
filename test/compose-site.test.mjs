@@ -21,8 +21,8 @@ const shots = arg("--shots") && resolve(arg("--shots"));
 const label = arg("--label") ?? "after";
 const PAGES = [
   { path: "/", slug: "home", template: "landing", tpl: "TPL-1.1" },
-  { path: "/foundations/", slug: "foundations", template: "level-1", tpl: "TPL-1.6" },
-  { path: "/guidelines/", slug: "guidelines", template: "article", tpl: "TPL-1.3" },
+  { path: "/foundations/", slug: "foundations", template: "level-1", tpl: "TPL-1.11" },
+  { path: "/guidelines/", slug: "guidelines", template: "article", tpl: "TPL-1.12" },
 ];
 const WIDTHS = [1440, 390];
 

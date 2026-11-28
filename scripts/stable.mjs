@@ -154,7 +154,11 @@ const stablePaths = ["/stable/", ...posts.map((p) => `/stable/${p.slug}/`)];
 const ctx = await buildCtx(stablePaths);
 
 // —— Post pages ——
-for (const p of posts) {
+const postsByDate = [...posts].sort((a, b) => a.date.localeCompare(b.date));
+for (let pi = 0; pi < posts.length; pi++) {
+  const p = posts[pi];
+  const chron = postsByDate.findIndex((x) => x.slug === p.slug);
+  const older = chron >= 0 ? postsByDate[chron + 1] : null;
   const { html, toc } = renderMarkdown(p.body.replace(/\(\.\.\/img\//g, "(/stable/img/"));
   const topic = TOPICS[p.topics?.[0]] ?? { name: "Field note", tone: "accent" };
   const path = `/stable/${p.slug}/`;
@@ -221,8 +225,12 @@ ${subscribe(`stable:${p.slug}`, "stable-post-footer")}`;
       name: "The Stable",
       title: `${p.title} · The Stable`,
       description: p.description,
+      lede: p.description,
       styles: [stableCss],
       scripts: [stableJs],
+      nextRead: older
+        ? { path: `/stable/${older.slug}/`, title: older.title, lede: older.description, eyebrow: "The Stable" }
+        : { path: "/stable/", title: "The Stable", lede: "Every post from the blog.", eyebrow: "Firehorse" },
     },
     main,
     built: main,

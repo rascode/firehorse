@@ -7,7 +7,7 @@
 //   - a Level 3 page, whose template has no item path, falls back to today's fh-section opener with a warning,
 //     and check-gates reports it under page-template without failing.
 //   node test/compose.test.mjs
-import { assemble, render, pageTemplates, loadTpls, tplOfItem } from "../scripts/pages.mjs";
+import { assemble, render, composeShell, pageTemplates, loadTpls, tplOfItem } from "../scripts/pages.mjs";
 import { checkGates, censusOf, regionGaps } from "../scripts/check-gates.mjs";
 import { resolvePages } from "../scripts/page-resolve.mjs";
 import { crumbNav } from "../scripts/levels.mjs";
@@ -169,6 +169,47 @@ const noDraw = regionGaps(resolved.filter((p) => p.path === "/"), gates.template
 ok(noDraw.length === 1 && noDraw[0].missing.join(" ") === "header metrics body", "no regions drawn: every required one is missing");
 const gapGates = { ...gates, gates: [...(gates.gates ?? []), { key: "page-regions", fails_build: false }] };
 ok(!checkGates(gapGates, [], censusOf(list, roots)).failures.length, "checkGates still passes when pages have region gaps");
+
+console.log("level landing (TPL-1.11)");
+const lvl11Gates = {
+  ...gates,
+  templates: gates.templates.map((t) => (t.key === "level-1" ? { ...t, template_item_path: "item.templates.tpl.1.11" } : t)),
+};
+const specimenFam = {
+  id: "BTN", name: "Button", summary: "A pressable control.", markup: '<button class="fh-button" data-fh="BTN">Label</button>', layer: "segment",
+  groups: [{ id: "BTN-1", name: "Sizes", anchor: "c-button", variants: ["BTN-1.1"] }],
+  variants: [{ id: "BTN-1.1", name: "Md", markup: '<button class="fh-button" data-fh="BTN">Md</button>' }],
+};
+const lvlSub = page("/lvl/cat/", { parent: "/lvl/", tone: "teal", headline: "Fixture category", summary: [{ value: "1", label: "Families", blurb: "Button only in this fixture." }] }, `    <section id="only" class="fh-section" aria-label="Only"><p>Body.</p></section>`);
+lvlSub.specimenGrid = [{ path: "/lvl/cat/button/", specimen: specimenFam }];
+lvlSub.specimenRedirects = new Map([["BTN", "/lvl/cat/button/"]]);
+const lvl11List = [...list, lvlSub];
+const lvl11Tpl = pageTemplates(lvl11List, lvl11Gates, ["/lvl/", "/lvl/cat/"], shelf).get("/lvl/cat/");
+lvlSub.chips = [];
+lvlSub.built = `    <section id="only" class="fh-section" aria-label="Only"><p>Body.</p></section>`;
+const subLand = composeShell(lvlSub, lvl11Tpl, lvl11List).head + lvlSub.built;
+ok(/^(header )?facts filters index body$/.test(composeShell(lvlSub, lvl11Tpl, lvl11List).regions.join(" ")), "TPL-1.11 draws facts, filters and index");
+ok(/data-fh-region="facts"[\s\S]*Families/.test(subLand), "facts region carries summary counts");
+ok(/data-fh-region="filters"[\s\S]*data-lv-filter/.test(subLand), "filters region carries the family filter row");
+ok(/data-fh-region="index"[\s\S]*site-family/.test(subLand), "index region carries the family cards");
+ok(!subLand.includes('id="families"'), "the category grid is not duplicated in the body");
+
+console.log("article (TPL-1.12), next");
+const articleGates = {
+  ...gates,
+  templates: [...gates.templates, { key: "article", kind: "page_type", depth: null, template_item_path: "item.templates.tpl.1.12", status: "live" }],
+  pages: [...gates.pages, { path: "/read/a/", status: "live" }, { path: "/read/b/", status: "live" }],
+};
+const readA = page("/read/a/", { order: 1, headline: "Article A", lede: "First in the pair." }, `    <article class="fh-prose"><p>Article A body.</p></article>`);
+const readB = page("/read/b/", { order: 2, headline: "Article B", lede: "Second in the pair." }, `    <article class="fh-prose"><p>Article B body.</p></article>`);
+const articleList = [...list, readA, readB];
+const readTpl = pageTemplates(articleList, articleGates, roots, shelf).get("/read/a/");
+readA.built = readA.main;
+const readShell = composeShell(readA, readTpl, articleList);
+const readAHtml = readShell.head + readA.built + readShell.tail;
+ok(readShell.regions.join(" ") === "header body next", `TPL-1.12 draws header, body, then next (${readShell.regions.join(" ")})`);
+ok(readAHtml.indexOf("data-fh-region=\"next\"") > readAHtml.indexOf(readA.built.trim().slice(0, 40)), "next is drawn after the body, as TPL-1.12 orders it");
+ok(/data-fh-region="next"[\s\S]*Article B/.test(readAHtml), "next region links to the next sibling by order");
 
 if (failed) { console.error(`✗ compose: ${failed} check(s) failed`); process.exit(1); }
 console.log("✓ compose: landing, Level 1 and unit pages draw every TPL region from the shell; a depth with no item falls back with a warning");

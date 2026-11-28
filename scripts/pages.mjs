@@ -12,7 +12,7 @@ import { fileURLToPath } from "node:url";
 import { expandGenerated, summaryCells } from "./developer.mjs";
 import { releasePages, dropHeldLinks, chip, elements, cut, previewChip } from "./release.mjs";
 import { withFamilies } from "./families.mjs";
-import { withSpecimens, categoryGrid, redirectsFor, stageMode, readIndex } from "./specimen.mjs";
+import { withSpecimens, categoryGrid, categoryFilters, categoryIndex, redirectsFor, stageMode, readIndex } from "./specimen.mjs";
 import { levelsList, LEVEL } from "./levels-keys.mjs";
 import { censusOf, resolvePages, tplOfItem } from "./page-resolve.mjs";
 
@@ -263,6 +263,13 @@ ${chipHtml}
 // in data-fh-region. A row with no path keeps today's head (the fh-section opener) and the gate reports it.
 const TPL_SOURCE = join(root, "site/index-sources/composites/sections/index.html");
 
+/** The four main level landings stay on today's in-body grid until R5b. */
+const MAIN_LEVEL_LANDINGS = new Set(["/settings/", "/segments/", "/composites/", "/components/"]);
+
+/** Pages that skip the reading next region (legal waits on a decision). */
+const SKIP_READING_NEXT = new Set(["/legal/", "/licensing/"]);
+const skipReadingNext = (path) => [...SKIP_READING_NEXT].some((p) => path.startsWith(p));
+
 /** The TPL ID an item path names: item.templates.tpl.1.6 → TPL-1.6. */
 export { tplOfItem };
 
@@ -328,9 +335,10 @@ export const composeShell = (p, t, all = []) => {
   const parts = p.parts ?? {};
   const regions = [];
   let inner = "";
+  let tail = "", afterBody = false;
   const push = (name, chunk) => {
     if (!chunk?.trim()) return;
-    inner += chunk;
+    if (afterBody) tail += chunk; else inner += chunk;
     if (!regions.includes(name)) regions.push(name);
   };
   const drawHeader = () => {
@@ -362,8 +370,65 @@ ${cells.slice(0, 4).map((x) => `        <article class="fh-metric" data-tone="${
       </div>
 `);
   };
+  const metricCells = () => summaryFacts(p, p.chips ?? [], all.filter((x) => x.meta.parent === p.path && !x.specimen), all);
+  const drawFacts = () => {
+    if (!t.tpl.regions.some((r) => r.name === "facts")) return;
+    const { cells, fill } = metricCells();
+    if (!cells.length) return;
+    push("facts", `      <div class="fh-metrics fh-metrics--four" data-fh-region="facts">
+${cells.slice(0, 4).map((x) => `        <article class="fh-metric" data-tone="${tone}"><p class="fh-metric__label">${x.label}</p><p class="fh-metric__value">${fill(x.value)}</p><p class="fh-metric__sub">${fill(x.blurb)}</p></article>`).join("\n")}
+      </div>
+`);
+  };
+  const drawFilters = () => {
+    if (!t.tpl.regions.some((r) => r.name === "filters")) return;
+    if (parts.filters) { push("filters", shellRegion("filters", parts.filters)); return; }
+    push("filters", categoryFilters(p));
+  };
+  const drawIndex = () => {
+    if (!t.tpl.regions.some((r) => r.name === "index")) return;
+    if (parts.index) { push("index", shellRegion("index", parts.index)); return; }
+    const chunk = categoryIndex(p, p.specimenRedirects ?? redirectsFor(p));
+    if (chunk.trim()) {
+      push("index", chunk);
+      return;
+    }
+    push("index", `      <p class="fh-body-sm fh-muted" data-fh-region="index">No families on this shelf yet.</p>
+`);
+  };
+  const readingNext = () => {
+    if (p.meta.nextRead) return p.meta.nextRead;
+    if (skipReadingNext(p.path)) return null;
+    const parent = p.meta.parent;
+    const peers = all.filter((x) => !x.specimen && x.path !== "/" && !x.meta.unlisted && (parent ? x.meta.parent === parent : !x.meta.parent));
+    let order = [...peers].sort((a, b) => (a.meta.order ?? 0) - (b.meta.order ?? 0) || a.path.localeCompare(b.path));
+    let i = order.findIndex((x) => x.path === p.path);
+    let nxt = i >= 0 ? order[i + 1] : null;
+    if (!nxt) {
+      const site = all.filter((x) => x.path !== "/" && !x.specimen && !x.meta.unlisted);
+      order = [...site].sort((a, b) => (a.meta.order ?? 0) - (b.meta.order ?? 0) || a.path.localeCompare(b.path));
+      i = order.findIndex((x) => x.path === p.path);
+      nxt = i >= 0 ? order[i + 1] : null;
+    }
+    return nxt ? { path: nxt.path, title: nxt.meta.headline ?? nxt.meta.name, lede: nxt.meta.lede ?? nxt.meta.description ?? "", eyebrow: nxt.meta.parent ? all.find((x) => x.path === nxt.meta.parent)?.meta.name ?? "Firehorse" : "Firehorse" } : null;
+  };
+  const drawNext = () => {
+    if (!t.tpl.regions.some((r) => r.name === "next")) return;
+    if (parts.next) { push("next", shellRegion("next", parts.next)); return; }
+    const nxt = readingNext();
+    if (!nxt) return;
+    push("next", `      <section class="fh-section-card" data-tone="${tone}" data-fh-region="next" aria-labelledby="read-next-title">
+        <header class="fh-head" data-fh-size="sm">
+          <div class="fh-head__text"><h3 class="fh-head__title" id="read-next-title"><i class="fh-icon fh-icon--link" aria-hidden="true"></i>Read next</h3></div>
+        </header>
+        <a class="fh-link" href="${nxt.path}"><i class="fh-icon fh-icon--file-text" aria-hidden="true"></i><span>${escHtml(nxt.title)}</span></a>
+        ${nxt.lede ? `<p class="fh-body-sm fh-muted">${escHtml(nxt.lede)}</p>` : ""}
+      </section>
+`);
+  };
+  // Regions after body in the TPL (next on TPL-1.12) are drawn after @main, not in the head (#237).
   for (const { name } of t.tpl.regions) {
-    if (name === "body") continue;
+    if (name === "body") { regions.push("body"); afterBody = true; continue; }
     if (name === "header") {
       if (parts.header) push("header", shellRegion("header", parts.header));
       else drawHeader();
@@ -373,13 +438,23 @@ ${cells.slice(0, 4).map((x) => `        <article class="fh-metric" data-tone="${
     } else if (name === "metrics") {
       if (parts.metrics) push("metrics", shellRegion("metrics", parts.metrics));
       else drawMetrics();
+    } else if (name === "facts") {
+      if (parts.facts) push("facts", shellRegion("facts", parts.facts));
+      else drawFacts();
+    } else if (name === "filters") {
+      drawFilters();
+    } else if (name === "index") {
+      drawIndex();
+    } else if (name === "next") {
+      drawNext();
     } else if (parts[name]) push(name, shellRegion(name, parts[name]));
   }
-  regions.push("body");
+  if (!regions.includes("body")) regions.push("body");
   const from = `<!-- Page shell: composed by scripts/pages.mjs from ${t.tpl.id} (${t.item}), the ${t.key} template; @main is the body region. -->`;
   const labelled = regions.includes("header") && (!parts.header || /id="page-title"/.test(parts.header));
   const head = inner ? `    ${from}\n    <section id="top" class="fh-section" data-tone="${tone}"${labelled ? ' aria-labelledby="page-title"' : ""}>\n${inner}    </section>\n` : `    ${from}\n`;
-  return { head, regions };
+  const after = tail ? `    <section class="fh-section" data-tone="${tone}" aria-label="After the page">\n${tail}    </section>\n` : "";
+  return { head, tail: after, regions };
 };
 
 /** Cards for a set of pages: name, lede, family IDs. Fills {{GROUP_CARDS}} (hub children) and {{CATEGORY_CARDS}} (top level). */
@@ -477,13 +552,14 @@ const cutFamilyDemos = (main, ids) => {
  *  shows (CAL-3 on Forms while Pro has none, or a demo with no ID like Theming's harmony) keeps its section, with
  *  the demos that have a specimen cut from it. A dropped section's anchor (#menus, or its data-fh-was) opens the
  *  category page, so links to it land. specOf: family ID → its specimen path in this build. */
-const gridMain = (p, main, redirects, moved, specOf) => {
+const gridMain = (p, main, redirects, moved, specOf, omitGrid = false) => {
   const secs = elements(main, /^<section\b/);
   const top = secs.filter((s) => !secs.some((o) => o !== s && o.start < s.start && o.end >= s.end));
   const fams = top.filter((s) => /\sdata-fh-id="[A-Z]{3}"/.test(main.slice(s.start, s.end)));
   if (!fams.length) {
     const tail = p.specimenGrid?.length ? cutFamilyDemos(main, new Set(p.specimenGrid.map((s) => s.specimen.id))) : main;
-    return "{{PAGE_HEAD}}\n" + categoryGrid(p, redirects) + (tail.trim() ? `\n\n${tail.trim()}` : "");
+    const grid = omitGrid ? "" : categoryGrid(p, redirects);
+    return "{{PAGE_HEAD}}\n" + grid + (grid && tail.trim() ? "\n\n" : "") + (tail.trim() ? tail.trim() : "");
   }
   const left = (s) => {
     const html = main.slice(s.start, s.end);
@@ -497,7 +573,7 @@ const gridMain = (p, main, redirects, moved, specOf) => {
   for (const s of fams) {
     const kept = left(s);
     if (!kept) for (const id of [s.open.match(/\sid="([^"]+)"/)?.[1], s.open.match(/\sdata-fh-was="([^"]+)"/)?.[1]]) if (id && !moved.has(id)) moved.set(id, p.path);
-    out += main.slice(last, s.start) + (grid ? "" : categoryGrid(p, redirects)) + (kept ? "\n\n" + kept : "");
+    out += main.slice(last, s.start) + (grid || omitGrid ? "" : categoryGrid(p, redirects)) + (kept ? "\n\n" + kept : "");
     grid = true; last = s.end;
   }
   out += main.slice(last);
@@ -522,6 +598,11 @@ export const assemble = (list = sitePages(), templates = pageTemplates(list)) =>
       // the Index). The dock keeps one chip per family; their #anchors resolve to the specimens below.
       if (p.specimenGrid) {
         const redirects = redirectsFor(p);
+        p.specimenRedirects = redirects;
+        const shellLanding = templates.get(p.path)?.tpl?.id === "TPL-1.11" && !MAIN_LEVEL_LANDINGS.has(p.path);
+        if (shellLanding && !p.meta.scripts?.includes("/levels.js")) {
+          p.meta = { ...p.meta, scripts: [...(p.meta.scripts ?? []), "/levels.js"] };
+        }
         // A demo of another family's group (STP-2 on Forms) opens that family's specimen, when it has one.
         for (const c of chips) {
           const own = c.fid && specOf.get(c.fid.slice(0, 3));
@@ -532,8 +613,8 @@ export const assemble = (list = sitePages(), templates = pageTemplates(list)) =>
         for (const [id, to] of redirects) moved.set(id, to);
         // keepSections (Motion): the page keeps its live demos; the specimen cards go under its head.
         main = p.meta.keepSections
-          ? "{{PAGE_HEAD}}\n" + categoryGrid(p, redirects) + "\n" + main.replace("{{PAGE_HEAD}}", "")
-          : gridMain(p, main, redirects, moved, specOf);
+          ? "{{PAGE_HEAD}}\n" + (shellLanding ? "" : categoryGrid(p, redirects) + "\n") + main.replace("{{PAGE_HEAD}}", "")
+          : gridMain(p, main, redirects, moved, specOf, shellLanding);
       }
       // A page whose template has a TPL gets its shell in render() (composeShell); the rest keep today's head.
       p.chips = chips;
@@ -568,7 +649,11 @@ export const render = (p, ctx, base = "https://firehorse.design") => {
   const t = ctx?.templates?.get(p.path) ?? null;
   p.template = t;
   const shell = t?.tpl ? composeShell(p, t, ctx.list) : null;
-  const body = shell ? shell.head + (p.built ?? p.main) : p.built ?? p.main;
+  let mainContent = p.built ?? p.main;
+  if (shell?.regions.includes("index")) {
+    mainContent = mainContent.replace(/\s*<section id="families"[\s\S]*?<\/section>\s*/m, "");
+  }
+  const body = shell ? shell.head + mainContent + (shell.tail ?? "") : mainContent;
   const scripts = (m.scripts ?? []).map((s) => `<script type="module" src="${s}"></script>`).join("\n");
   // meta.styles: page-only stylesheets (e.g. Firehorse Pro), loaded after Firehorse and before site.css.
   // A composed page also loads the canvas styles (site/templates-canvas.css, cv-): a template rule there reaches

@@ -20,7 +20,7 @@ import { showAll, isPublic, shownStatus, tierOf, categoryOf, chip, stageOf, prev
 import { PAGELESS_FAMILY_IDS } from "./pageless-families.mjs";
 import { LAYOUT, isBlock } from "./fh-tag.mjs";
 import { statesSection } from "./states-section.mjs";
-import { unitStory } from "./unit-page.mjs";
+import { unitInterfaces, unitStory } from "./unit-page.mjs";
 
 /** release.json category keys whose families get specimen pages. Two live categories are not here yet:
  *  motion (its variants are data-fh-enter and scroll classes on site helper tiles, art and cards: the helper is the
@@ -486,9 +486,9 @@ export const withSpecimens = (list) => {
     for (const s of specs) {
       const f = s.specimen;
       const markup = entriesOf(f).flatMap((g) => g.items)[0]?.markup ?? f.markup ?? "";
-      const story = unitStory(f.id, { markup, statesHtml: statesSection(f.id, markup, { name: f.name }), json: `${s.path}${f.id}.json` });
+      const story = unitStory(f.id, { markup, statesHtml: statesSection(f.id, markup, { name: f.name }) });
       if (!story) continue;
-      s.main += `\n<div class="sx" data-fh-type="geist" data-lv="${p.meta.tone ?? "accent"}">\n${story}\n</div>`;
+      s.main += `\n<div class="sx" data-fh-type="geist" data-lv="${p.meta.tone ?? "accent"}">\n${unitInterfaces(f.id, { json: `${s.path}${f.id}.json` })}\n${story}\n</div>`;
       s.meta.styles.push("/levels.css");
       s.meta.scripts.push("/states.js", "/unit-page.js");
       s.json = { id: f.id, out: `${s.path.slice(1)}${f.id}.json` };
@@ -595,14 +595,13 @@ const CARD_PREVIEW = { DRW: openDrawer, DRP: closedControl };
  *  name, summary, a small live preview from the family's clean markup (CARD_PREVIEW when the card
  *  must differ), and the link. Old addresses (#BTN, #c-button, #BTN-1.2) go to the specimen:
  *  site/specimen.js reads the map, noscript lists the links. */
-export const categoryGrid = (p, redirects) => {
-  const tone = p.meta.tone ?? "accent";
-  const cards = p.specimenGrid.map((s) => {
-    const f = s.specimen, st = shownStatus(f.id);
-    const n = entriesOf(f), vs = n.reduce((t, g) => t + g.items.length, 0);
-    const meta = [n.length ? `${n.length} group${n.length > 1 ? "s" : ""}` : "", vs ? `${vs} variant${vs > 1 ? "s" : ""}` : ""].filter(Boolean).join(" · ") || "One component";
-    const preview = previewForCard(p, f);
-    return `        <article class="site-family"${st !== "live" ? ` data-fh-release="${st}"` : ""} data-specimen-card="${f.id}">
+const familyCard = (p, s) => {
+  const f = s.specimen, st = shownStatus(f.id);
+  const n = entriesOf(f), vs = n.reduce((t, g) => t + g.items.length, 0);
+  const meta = [n.length ? `${n.length} group${n.length > 1 ? "s" : ""}` : "", vs ? `${vs} variant${vs > 1 ? "s" : ""}` : ""].filter(Boolean).join(" · ") || "One component";
+  const preview = previewForCard(p, f);
+  const search = esc(`${f.name} ${f.id}`.toLowerCase());
+  return `        <article class="site-family"${st !== "live" ? ` data-fh-release="${st}"` : ""} data-specimen-card="${f.id}" data-lv-group="" data-lv-name="${search}">
           <div class="site-family__preview site-stage site-stage--card" data-stage="${stageMode(preview)}" inert aria-hidden="true">
 ${preview}
           </div>
@@ -611,12 +610,50 @@ ${preview}
           <p class="site-family__summary">${esc(firstSentence(f.summary))}</p>
           <p class="site-family__id">${f.id}</p>
         </article>`;
-  }).join("\n");
+};
+
+/** Filter row for a category grid: chip groups when meta.filterGroups is set, else All + search. */
+export const categoryFilters = (p) => {
+  const noun = p.meta.filterNoun ?? "families";
+  const n = p.specimenGrid?.length ?? 0;
+  const buttons = (p.meta.filterGroups ?? []).map(([g, label, count]) =>
+    `<button type="button" aria-pressed="false" data-lv-group="${esc(g)}">${esc(label)} <b>${count}</b></button>`
+  ).join("");
+  const segment = `<div class="fh-segment" role="group" aria-label="Filter ${esc(noun)}" data-lv-filter><button type="button" aria-pressed="true" data-lv-group="">All <b>${n}</b></button>${buttons}</div>`;
+  // Firehorse families only (fh-hcluster, fh-segment, fh-input, fh-sr-only): sub-landings don't load levels.css.
+  return `      <div class="fh-hcluster" data-fh-region="filters" style="justify-content: space-between; align-items: center; flex-wrap: wrap">
+        <div data-fh-size="md">${segment}</div>
+        <label data-fh-size="sm" style="inline-size: min(100%, 300px)"><span class="fh-sr-only">Search ${esc(noun)}</span><input class="fh-input" type="search" placeholder="Search ${esc(noun)}" data-lv-search></label>
+      </div>
+`;
+};
+
+/** The family card grid and redirect map, for the level landing index region or the in-body category section. */
+export const categoryIndex = (p, redirects) => {
+  if (!p.specimenGrid?.length) return "";
+  const tone = p.meta.tone ?? "accent";
+  const cards = p.specimenGrid.map((s) => familyCard(p, s)).join("\n");
+  const map = JSON.stringify(Object.fromEntries([...redirects].sort()));
+  return `      <div class="fh-section fh-section--ruled site-anchor" data-tone="${tone}" data-fh-region="index" aria-label="${esc(p.meta.name)} ${esc(p.meta.filterNoun ?? "families")}">
+        <div class="fh-grid fh-grid--ruled fh-grid--etched site-page-cards" data-cols="3" data-lv-grid>
+${cards}
+        </div>
+        <noscript>
+          <p class="fh-body-sm">Each family has its own page now. An old link to a demo on this page lands here; follow it on:</p>
+          <ul class="site-specimen__codes">${p.specimenGrid.map((s) => `<li><a class="fh-link" href="${s.path}">${s.specimen.id} · ${esc(s.specimen.name)}</a></li>`).join("")}</ul>
+        </noscript>
+        <script type="application/json" id="site-specimen-map">${map.replace(/</g, "\\u003c")}</script>
+      </div>
+`;
+};
+
+export const categoryGrid = (p, redirects) => {
+  const tone = p.meta.tone ?? "accent";
   const map = JSON.stringify(Object.fromEntries([...redirects].sort()));
   return `    <section id="families" class="fh-section fh-section--ruled site-anchor" data-tone="${tone}" data-fh-label="Families" aria-label="${esc(p.meta.name)} families">
       <!-- Generated by scripts/specimen.mjs: one card per family, each opening its specimen page. -->
       <div class="fh-grid fh-grid--ruled fh-grid--etched site-page-cards" data-cols="3">
-${cards}
+${p.specimenGrid.map((s) => familyCard(p, s)).join("\n")}
       </div>
       <noscript>
         <p class="fh-body-sm">Each family has its own page now. An old link to a demo on this page lands here; follow it on:</p>
