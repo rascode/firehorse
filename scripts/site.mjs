@@ -4,7 +4,7 @@ import { createHash } from "node:crypto";
 // Run after `npm run build`. Deploy site/dist to any static host.
 import { existsSync, mkdirSync, copyFileSync, readFileSync, writeFileSync, readdirSync, rmSync } from "node:fs";
 import { join, dirname } from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { sitePages, assemble, render, absolutize, frameDemoStages, proRoot } from "./pages.mjs";
 import { sourceFiles } from "./developer.mjs";
 // release.json decides what is built: the public build (default) leaves held pages, demos, links and field types
@@ -107,7 +107,9 @@ const { siteChrome, plan } = await import("./builds.mjs");
 const { resolveUnitLinks } = await import("./unit-page.mjs");
 const buildPlan = plan();
 const chromeCss = showAll ? "/* --all build: firehorse.css is the full build, nothing to add. */\n" : (await siteChrome({}, buildPlan)).code;
+// Every site/*.css a page links (levels.css, home.css, …) is stamped too, or a page stylesheet stays cached for an hour.
 const busted = {
+  ...Object.fromEntries(readdirSync(join(root, "site")).filter((f) => f.endsWith(".css")).map((f) => [f, stamp(`site/${f}`)])),
   "firehorse.css": stamp(`${cssDir}/firehorse.css`), "site-chrome.css": createHash("sha1").update(chromeCss).digest("hex").slice(0, 8), "themes.css": stamp("dist/themes.css"), "icons.css": stamp("dist/icons.css"),
   "themes/rascode.css": stamp("dist/themes/rascode.css"), "site.css": stamp("site/site.css"), "playground.css": stamp("site/playground.css"),
 };
@@ -283,3 +285,8 @@ if (!showAll) {
   if (bad.length) { console.error(`✗ site: ${bad.length} link(s) point at held content (release.json):\n  ` + bad.join("\n  ")); process.exit(1); }
 }
 console.log(`site/dist ready (${showAll ? "--all: everything, held marked" : "public"}):`, readdirSync(out).join(" "));
+// When site.mjs runs alone (not the full `npm run site` chain), still write The Stable and 404.
+if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
+  await import("./stable.mjs");
+  await import("./not-found.mjs");
+}

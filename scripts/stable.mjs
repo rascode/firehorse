@@ -3,35 +3,25 @@
 //   stable/index.html          the blog front page
 //   stable/<slug>/index.html   each post
 //   stable/feed.xml            RSS
-// Run after scripts/site.mjs (it writes into site/dist).
+// Composed through render() (Index and Article templates). Run after scripts/site.mjs.
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, copyFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { marked } from "marked";
-import { assemble, part, absolutize } from "./pages.mjs";
+import { sitePages, assemble, render, pageTemplates, absolutize } from "./pages.mjs";
 import { dropHeldLinks } from "./release.mjs";
+
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const out = join(root, "site/dist/stable");
 const BASE = "https://firehorse.design";
-// Cache stamps so a deploy never serves a stale stylesheet or script.
-const stamp = (f) => createHash("sha1").update(readFileSync(join(root, "site/stable", f))).digest("hex").slice(0, 8);
+
+const stampStable = (f) => createHash("sha1").update(readFileSync(join(root, "site/stable", f))).digest("hex").slice(0, 8);
+const stamp = (f) => createHash("sha1").update(readFileSync(join(root, f))).digest("hex").slice(0, 8);
 const pkg = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
 const horse = readFileSync(join(root, "site/parts/horse.svg"), "utf8").trim();
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
-// The site header is shared: site/parts/header.html, same as every docs page.
-const ctx = assemble();
-const header = (() => {
-  let h = part("header");
-  for (const [k, v] of Object.entries(ctx.nav)) h = h.replace(k, () => v);
-  h = absolutize(h).replace(/href="#([^"]+)"/g, (t, id) => {
-    const to = ctx.where.get(id) ?? "/";
-    return to.endsWith("#") ? `href="${to.slice(0, -1)}"` : `href="${to}#${id}"`;
-  });
-  return h.replace(/(<a class="site-nav__link") (href="\/stable\/")/, '$1 aria-current="page" $2')
-    .replace(/(<li><a) (href="\/stable\/")/, '$1 aria-current="page" $2');
-})();
 const TOPICS = {
   release: { name: "Release", tone: "accent" },
   agents: { name: "Agents", tone: "sky" },
@@ -46,7 +36,6 @@ const posts = readdirSync(join(root, "site/stable/posts")).filter((f) => f.endsW
   const [, fm, body] = src.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
   const meta = Object.fromEntries(fm.split("\n").map((l) => l.match(/^(\w+):\s*(.*)$/)).filter(Boolean).map(([, k, v]) => [k, v.startsWith("[") ? v.slice(1, -1).split(",").map((x) => x.trim()) : v]));
   const words = body.replace(/```[\s\S]*?```/g, "").split(/\s+/).length;
-  // Release posts carry the version they announce (front matter `version: 1.1`).
   if (meta.topics?.includes("release") && !meta.version) throw new Error(`stable: ${f} is a release post but has no \`version:\` in its front matter`);
   return { ...meta, body, minutes: Math.max(1, Math.round(words / 230)), words };
 }).sort((a, b) => b.date.localeCompare(a.date));
@@ -55,9 +44,7 @@ const fmtDate = (d, opt = { month: "long", day: "numeric", year: "numeric" }) =>
 const unent = (t) => t.replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
 const slugify = (t) => unent(t).toLowerCase().replace(/<[^>]+>/g, "").replace(/&[a-z]+;/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
-// Markdown → Firehorse prose: section ids for the table of contents,
-// figures for images, an aside for the TL;DR list.
-function render(md) {
+function renderMarkdown(md) {
   const toc = [];
   const r = new marked.Renderer();
   r.heading = ({ tokens, depth }) => {
@@ -67,11 +54,7 @@ function render(md) {
     return `<h${depth} id="${id}">${html}</h${depth}>\n`;
   };
   r.image = ({ href, text }) => `</p><figure class="stable-figure"><img src="${href}" alt="${esc(text)}" loading="lazy" decoding="async"></figure><p>`;
-  // Links to held pages or families (release.json) are written as <a data-fh-release-for="…"> in the post; the
-  // public build drops them (data-fh-release-as="text" keeps the words).
   let html = dropHeldLinks(marked.parse(md, { renderer: r }).replace(/<p><\/p>/g, "").replace(/<p>\s*<\/p>/g, ""));
-  // TL;DR → "In short": a ruled table of numbered rows. Each item may lead
-  // with an icon name in colons (`- :palette: Themes …`).
   html = html.replace(/<p><strong>TL;DR<\/strong><\/p>\s*<ul>([\s\S]*?)<\/ul>/, (_, list) => {
     const items = [...list.matchAll(/<li>([\s\S]*?)<\/li>/g)].map(([, t]) => t.trim());
     const rows = items.map((t, i) => {
@@ -80,55 +63,10 @@ function render(md) {
     }).join("");
     return `<aside class="stable-tldr" aria-labelledby="tldr-title"><header class="stable-tldr__head"><p class="fh-label" id="tldr-title">In short</p><span class="fh-label stable-tldr__count">${items.length} points</span></header><ol class="stable-tldr__rows">${rows}</ol></aside>`;
   });
-  // Section rhythm: a rule before every h2 except the first.
   let first = true;
   html = html.replace(/<h2 /g, (m) => (first ? ((first = false), m) : `<hr class="stable-rule">\n${m}`));
   return { html, toc };
 }
-
-// —— Shared chrome ——
-const head = ({ title, description, path, type = "website", image, jsonld }) => `<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="design-system" content="firehorse@${pkg.version}">
-<link rel="design-system" href="https://firehorse.design/index.json">
-<title>${esc(title)}</title>
-<meta name="description" content="${esc(description)}">
-<meta name="theme-color" content="#161616">
-<!-- Subscribe endpoint (POST JSON {fields:{name,email,list,source}}). Empty: the form explains it isn't open yet. -->
-<meta name="fh-subscribe-endpoint" content="/api/subscribe">
-<link rel="canonical" href="${BASE}${path}">
-<link rel="alternate" type="application/rss+xml" title="The Stable" href="${BASE}/stable/feed.xml">
-<meta property="og:type" content="${type}">
-<meta property="og:title" content="${esc(title)}">
-<meta property="og:description" content="${esc(description)}">
-<meta property="og:url" content="${BASE}${path}">
-<meta property="og:site_name" content="Firehorse">
-<meta property="og:image" content="${BASE}${image || "/img/og/firehorse.png"}">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="${BASE}${image || "/img/og/firehorse.png"}">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Geist+Mono:wght@400;500;600;700&family=Inter:wght@300..700&display=swap">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/firehorse.css">
-<link rel="stylesheet" href="/site-chrome.css?v=${createHash("sha1").update(readFileSync(join(root, "site/dist/site-chrome.css"))).digest("hex").slice(0, 8)}">
-<link rel="stylesheet" href="/themes/rascode.css">
-<link rel="stylesheet" href="/themes.css">
-<script>try{var t=localStorage.getItem("fh-theme");if(t!==null)t?document.documentElement.setAttribute("data-fh-theme",t):document.documentElement.removeAttribute("data-fh-theme")}catch(e){}</script>
-<link rel="stylesheet" href="/icons.css">
-<link rel="stylesheet" href="/site.css?v=${createHash("sha1").update(readFileSync(join(root, "site/site.css"))).digest("hex").slice(0, 8)}">
-<link rel="stylesheet" href="/stable/stable.css?v=${stamp("stable.css")}">
-${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld)}</script>` : ""}
-</head>
-<body>
-<a class="fh-skip" href="#main">Skip to content</a>
-<div class="fh-page">
-${horse}
-${header}
-<main id="main" class="fh-main">`;
 
 const subscribe = (source, placement) => `
 <section class="fh-section fh-section--ruled stable-subscribe" id="subscribe" data-tone="accent" aria-labelledby="subscribe-title">
@@ -153,42 +91,81 @@ const subscribe = (source, placement) => `
   </div>
 </section>`;
 
-const foot = () => `</main>
-<footer class="fh-footer fh-frame">
-  <div class="fh-footer__base"><p>The Stable · the Firehorse blog · <a href="/">firehorse.design</a> · <a href="/stable/feed.xml">RSS</a></p><p>© Rascode · KC's face traced from <a href="https://commons.wikimedia.org/wiki/File:Frison_au_galop_dans_la_neige.JPG">a photo by Fchosson</a>, CC BY-SA 3.0</p></div>
-</footer>
-</div>
-<div class="fh-toaster" role="region" aria-label="Notifications" id="toaster"></div>
-<script type="module" src="/firehorse.js"></script>
-<script src="/attribution.js" defer></script>
-<script src="/site.js?v=${createHash("sha1").update(readFileSync(join(root, "site/site.js"))).digest("hex").slice(0, 8)}" defer></script>
-<script src="/stable/stable.js?v=${stamp("stable.js")}" defer></script>
-<script type="module" src="/site-index.js"></script>
-</body>
-</html>
-`;
-
-// The post's eyebrow pill: The Stable · Topic · vX.Y (release posts).
 const postPill = (p, topic) => `<p class="fh-eyebrow-pill" data-tone="${topic.tone}"><span class="fh-badge fh-badge--dot fh-badge--live"></span><span class="fh-eyebrow-pill__seg"><a href="/stable/">The Stable</a></span><span class="fh-eyebrow-pill__seg"><strong>${esc(topic.name)}</strong></span>${p.version ? `<span class="fh-eyebrow-pill__seg">v${esc(String(p.version).replace(/^v/i, ""))}</span>` : ""}</p>`;
 const topicChips = (keys = []) => `<ul class="fh-chips fh-chips--wrap stable-topics" aria-label="Topics">${keys.map((k) => TOPICS[k] ?? { name: k, tone: "neutral" }).map((t) => `<li><span class="fh-chip fh-chip--sm" data-tone="${t.tone}">${esc(t.name)}</span></li>`).join("")}</ul>`;
 const initials = (n) => n.split(/\s+/).filter((w) => /^[A-Z]/.test(w)).slice(-2).map((w) => w[0]).join("");
+
+const stableCss = `/stable/stable.css?v=${stampStable("stable.css")}`;
+const stableJs = `/stable/stable.js?v=${stampStable("stable.js")}`;
+
+async function buildCtx(paths) {
+  const { readIndex } = await import("./specimen.mjs");
+  const { levels } = await import("./levels.mjs");
+  const list = sitePages();
+  const known = new Set(list.map((p) => p.path));
+  const categories = (readIndex()?.families ?? []).map((f) => f.page).filter((p) => known.has(p));
+  const roots = [...levels.map((l) => `/${l.key}/`), ...categories];
+  const phantom = paths.map((path) => ({
+    path,
+    out: "x",
+    file: "x",
+    rel: "x",
+    meta: { name: "The Stable", title: "The Stable", description: "" },
+    main: "",
+    jsonld: "",
+    after: "",
+    release: "live",
+  }));
+  const ctx = assemble(list);
+  for (const [path, tpl] of pageTemplates([...list, ...phantom], undefined, roots)) {
+    if (path.startsWith("/stable/")) ctx.templates.set(path, tpl);
+  }
+  return ctx;
+}
+
+function finish(html, { rss = true, ogImage, ogType } = {}) {
+  const siteJs = stamp("site/site.js");
+  let out = html
+    .replaceAll("{{HORSE}}", horse)
+    .replaceAll("{{DS_VERSION}}", pkg.version)
+    .replaceAll('src="site.js"', `src="site.js?v=${siteJs}`)
+    .replaceAll('src="/site.js"', `src="/site.js?v=${siteJs}`);
+  const headExtra = [
+    '<meta name="fh-subscribe-endpoint" content="/api/subscribe">',
+    rss ? '<link rel="alternate" type="application/rss+xml" title="The Stable" href="https://firehorse.design/stable/feed.xml">' : "",
+    ogType ? `<meta property="og:type" content="${ogType}">` : "",
+    ogImage ? `<meta property="og:image" content="${BASE}${ogImage}"><meta name="twitter:image" content="${BASE}${ogImage}">` : "",
+  ].filter(Boolean).join("\n");
+  if (headExtra) out = out.replace("</head>", `${headExtra}\n</head>`);
+  return out;
+}
+
+function writePage(page, ctx, file, opts = {}) {
+  const html = finish(absolutize(render(page, ctx, BASE)), opts);
+  writeFileSync(file, html);
+}
 
 mkdirSync(out, { recursive: true });
 for (const f of ["stable.css", "stable.js"]) copyFileSync(join(root, "site/stable", f), join(out, f));
 mkdirSync(join(out, "img"), { recursive: true });
 for (const f of readdirSync(join(root, "site/stable/img"))) copyFileSync(join(root, "site/stable/img", f), join(out, "img", f));
 
+const stablePaths = ["/stable/", ...posts.map((p) => `/stable/${p.slug}/`)];
+const ctx = await buildCtx(stablePaths);
+
 // —— Post pages ——
 for (const p of posts) {
-  const { html, toc } = render(p.body.replace(/\(\.\.\/img\//g, "(/stable/img/"));
+  const { html, toc } = renderMarkdown(p.body.replace(/\(\.\.\/img\//g, "(/stable/img/"));
   const topic = TOPICS[p.topics?.[0]] ?? { name: "Field note", tone: "accent" };
   const path = `/stable/${p.slug}/`;
-  const jsonld = { "@context": "https://schema.org", "@graph": [
-    { "@type": "BlogPosting", headline: p.title, description: p.description, datePublished: p.date, url: `${BASE}${path}`, image: p.cover ? `${BASE}/stable/img/${p.cover}.webp` : undefined, author: { "@type": "Person", name: p.author }, publisher: { "@type": "Organization", name: "Rascode", url: "https://rascode.dev" }, isPartOf: { "@type": "Blog", name: "The Stable", url: `${BASE}/stable/` } },
-    { "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Firehorse", item: `${BASE}/` }, { "@type": "ListItem", position: 2, name: "The Stable", item: `${BASE}/stable/` }, { "@type": "ListItem", position: 3, name: p.title, item: `${BASE}${path}` }] },
-  ] };
-  const page = head({ title: `${p.title} · The Stable`, description: p.description, path, type: "article", image: p.cover ? `/stable/img/${p.cover}.webp` : null, jsonld }) + `
-<script>document.documentElement.toggleAttribute("data-stable-top", scrollY < 1)</script>
+  const jsonld = {
+    "@context": "https://schema.org",
+    "@graph": [
+      { "@type": "BlogPosting", headline: p.title, description: p.description, datePublished: p.date, url: `${BASE}${path}`, image: p.cover ? `${BASE}/stable/img/${p.cover}.webp` : undefined, author: { "@type": "Person", name: p.author }, publisher: { "@type": "Organization", name: "Rascode", url: "https://rascode.dev" }, isPartOf: { "@type": "Blog", name: "The Stable", url: `${BASE}/stable/` } },
+      { "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Firehorse", item: `${BASE}/` }, { "@type": "ListItem", position: 2, name: "The Stable", item: `${BASE}/stable/` }, { "@type": "ListItem", position: 3, name: p.title, item: `${BASE}${path}` }] },
+    ],
+  };
+  const main = `<script>document.documentElement.toggleAttribute("data-stable-top", scrollY < 1)</script>
 <article class="stable-post" data-tone="${topic.tone}">
   <div class="site-dock fh-frame stable-dock" data-tone="${topic.tone}" data-follow>
     <div class="site-dock__bar">
@@ -234,15 +211,43 @@ ${html}
     </footer>
   </div>
 </article>
-` + subscribe(`stable:${p.slug}`, "stable-post-footer") + foot();
+${subscribe(`stable:${p.slug}`, "stable-post-footer")}`;
+  const page = {
+    path,
+    out: `stable/${p.slug}/index.html`,
+    file: null,
+    rel: "",
+    meta: {
+      name: "The Stable",
+      title: `${p.title} · The Stable`,
+      description: p.description,
+      styles: [stableCss],
+      scripts: [stableJs],
+    },
+    main,
+    built: main,
+    jsonld: `<script type="application/ld+json">${JSON.stringify(jsonld)}</script>`,
+    after: "",
+    release: "live",
+  };
   mkdirSync(join(out, p.slug), { recursive: true });
-  writeFileSync(join(out, p.slug, "index.html"), page);
+  writePage(page, ctx, join(out, p.slug, "index.html"), {
+    ogType: "article",
+    ogImage: p.cover ? `/stable/img/${p.cover}.webp` : null,
+  });
 }
 
 // —— Front page ——
 const [lead, ...rest] = posts;
-const index = head({ title: "The Stable · Firehorse blog", description: "News, release notes and deep dives from Firehorse, the design system from Rascode.", path: "/stable/", jsonld: { "@context": "https://schema.org", "@type": "Blog", name: "The Stable", url: `${BASE}/stable/`, publisher: { "@type": "Organization", name: "Rascode" }, blogPost: posts.map((p) => ({ "@type": "BlogPosting", headline: p.title, url: `${BASE}/stable/${p.slug}/`, datePublished: p.date })) } }) + `
-<section class="fh-section stable-hero" data-tone="accent" aria-labelledby="stable-title">
+const indexJsonld = {
+  "@context": "https://schema.org",
+  "@type": "Blog",
+  name: "The Stable",
+  url: `${BASE}/stable/`,
+  publisher: { "@type": "Organization", name: "Rascode" },
+  blogPost: posts.map((p) => ({ "@type": "BlogPosting", headline: p.title, url: `${BASE}/stable/${p.slug}/`, datePublished: p.date })),
+};
+const indexMain = `<section class="fh-section stable-hero" data-tone="accent" aria-labelledby="stable-title">
   <div class="fh-vcluster fh-vcluster--lg">
     <p class="fh-eyebrow-pill" data-tone="accent"><span class="fh-badge fh-badge--dot fh-badge--live"></span><span class="fh-eyebrow-pill__seg">Firehorse</span><span class="fh-eyebrow-pill__seg"><strong>The blog</strong></span></p>
     <h1 class="fh-display-2" id="stable-title">The Stable</h1>
@@ -265,8 +270,26 @@ ${lead ? `<section class="fh-section fh-section--ruled" aria-labelledby="latest-
   <header class="fh-section-head"><div><p class="fh-label">Archive</p><h2 class="fh-h2" id="archive-title">Earlier posts</h2></div></header>
   ${rest.length ? `<ul class="stable-list">${rest.map((p) => `<li><a href="/stable/${p.slug}/"><time datetime="${p.date}">${fmtDate(p.date)}</time><b>${esc(p.title)}</b><span>${esc(p.description)}</span></a></li>`).join("")}</ul>` : `<div class="fh-notice fh-notice--hatched stable-empty" data-fh="EMP-2.1"><p class="fh-notice__title">More are on the way</p><p class="fh-notice__text">The next posts cover the Firehorse Index in depth, and how KC turns a description into an ID. Subscribe and they'll come to you.</p></div>`}
 </section>
-` + subscribe("stable:index", "stable-index-footer") + foot();
-writeFileSync(join(out, "index.html"), index);
+${subscribe("stable:index", "stable-index-footer")}`;
+const indexPage = {
+  path: "/stable/",
+  out: "stable/index.html",
+  file: null,
+  rel: "",
+  meta: {
+    name: "The Stable",
+    title: "The Stable · Firehorse blog",
+    description: "News, release notes and deep dives from Firehorse, the design system from Rascode.",
+    styles: [stableCss],
+    scripts: [stableJs],
+  },
+  main: indexMain,
+  built: indexMain,
+  jsonld: `<script type="application/ld+json">${JSON.stringify(indexJsonld)}</script>`,
+  after: "",
+  release: "live",
+};
+writePage(indexPage, ctx, join(out, "index.html"));
 
 // —— RSS ——
 const rss = `<?xml version="1.0" encoding="UTF-8"?>
