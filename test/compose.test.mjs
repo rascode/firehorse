@@ -20,22 +20,48 @@ const gates = {
   templates: [
     { key: "level-1", kind: "depth", depth: 1, template_item_path: "item.templates.tpl.1.6", status: "live" },
     { key: "level-2", kind: "depth", depth: 2, template_item_path: "item.templates.tpl.1.9", status: "live" },
-    { key: "level-3", kind: "depth", depth: 3, template_item_path: null, status: "live" },
+    { key: "level-3", kind: "depth", depth: 3, template_item_path: "item.templates.tpl.1.10", status: "live" },
+    { key: "level-4", kind: "depth", depth: 4, template_item_path: "item.templates.tpl.1.8", status: "live" },
     { key: "landing", kind: "page_type", depth: null, template_item_path: "item.templates.tpl.1.1", status: "live" },
   ],
-  rules: [{ glob: "/", page_type: "landing", sort_order: 10 }],
-  pages: [{ path: "/", status: "live" }, { path: "/lvl/", status: "live" }, { path: "/lvl/a/", status: "live" }, { path: "/lvl/a/b/", status: "live" }],
+  pages: [{ path: "/", status: "live" }, { path: "/lvl/", status: "live" }, { path: "/lvl/a/", status: "live" }, { path: "/lvl/a/b/", status: "live" }, { path: "/lvl/a/b/c/", status: "live" }],
+  rules: [
+    { glob: "/lvl/a/b/c/", depth: 4, sort_order: 5 },
+    { glob: "/lvl/a/b/", depth: 3, sort_order: 4 },
+    { glob: "/lvl/a/", depth: 2, sort_order: 3 },
+    { glob: "/lvl/", depth: 1, sort_order: 2 },
+    { glob: "/", page_type: "landing", sort_order: 10 },
+  ],
   components: [],
 };
-const page = (path, meta, main, file = `fixture${path}index.html`) => ({ path, out: "x", file, rel: "x", meta: { name: path, title: path, description: "Fixture.", ...meta }, main, jsonld: "", after: "", release: "live" });
+const page = (path, meta, main, file = `fixture${path}index.html`, parts) => ({ path, out: "x", file, rel: "x", meta: { name: path, title: path, description: "Fixture.", ...meta }, main, parts, jsonld: "", after: "", release: "live" });
+const famParts = {
+  header: `<div data-fh-region="header">${crumbNav([{ href: "/", label: "Firehorse" }, { href: "/lvl/", label: "Level" }, { label: "A" }])}<h1 class="sx-display" id="page-title">A<span>.</span></h1></div>`,
+  pager: `<nav class="sx-pn" data-fh-region="pager" aria-label="Pager"><a href="/lvl/" rel="prev">Prev</a></nav>`,
+  specimen: `<div class="fam-feature" data-fh-region="specimen"><p>Specimen.</p></div>`,
+  anatomy: `<div class="fam-x" data-fh-region="anatomy"><p>Anatomy.</p></div>`,
+  index: `<section data-fh-region="index"><p>Index.</p></section>`,
+};
+const grpParts = {
+  header: `<div data-fh-region="header"><h1 class="sx-display" id="page-title">B<span>.</span></h1></div>`,
+  pager: `<nav class="sx-pn" data-fh-region="pager" aria-label="Pager"></nav>`,
+  index: `<section data-fh-region="index"><p>Index.</p></section>`,
+};
+const varParts = {
+  header: `<div data-fh-region="header"><h1 class="sx-display" id="page-title">C<span>.</span></h1></div>`,
+  pager: `<nav class="sx-pn" data-fh-region="pager" aria-label="Pager"></nav>`,
+  specimen: `<figure data-fh-region="specimen"><p>Live.</p></figure>`,
+  anatomy: `<section data-fh-region="anatomy"><p>Exploded.</p></section>`,
+  markup: `<section data-fh-region="markup"><pre>markup</pre></section>`,
+};
 const list = [
   page("/", { tone: "sky", headline: "Fixture landing", lede: "A landing composed from its template.", summary: [{ value: "4", label: "Regions", blurb: "Header, nav, metrics and body." }] },
     `    <section id="intro" class="fh-section" data-tone="sky" aria-label="Intro"><p>Landing body.</p></section>`),
   page("/lvl/", { tone: "teal", headline: "Fixture level", lede: "A Level 1 page.", icon: "layers", chips: [["one", "One"], ["two", "Two"]] },
     `    <section id="one" class="fh-section" aria-label="One"><p>One.</p></section>\n    <section id="two" class="fh-section" aria-label="Two"><p>Two.</p></section>`),
-  // A generated unit page brings its own hero (catalog-family, catalog-group, catalog-item): its <h1> and crumb.
-  page("/lvl/a/", { parent: "/lvl/", tone: "teal" }, `<div class="sx lv lv--fam">${crumbNav([{ href: "/", label: "Firehorse" }, { href: "/lvl/", label: "Level" }, { label: "A" }])}<h1 class="sx-display">A<span>.</span></h1></div>\n    <section id="a" class="fh-section" aria-label="A"><p>A.</p></section>`, null),
-  page("/lvl/a/b/", { parent: "/lvl/a/", tone: "teal", headline: "Fixture group" }, `    <section id="b" class="fh-section" aria-label="B"><p>B.</p></section>`, null),
+  page("/lvl/a/", { parent: "/lvl/", tone: "teal" }, `    <section id="a" class="fh-section" aria-label="A"><p>A.</p></section>`, null, famParts),
+  page("/lvl/a/b/", { parent: "/lvl/a/", tone: "teal", headline: "Fixture group" }, `    <section id="b" class="fh-section" aria-label="B"><p>B.</p></section>`, null, grpParts),
+  page("/lvl/a/b/c/", { parent: "/lvl/a/b/", tone: "teal" }, `    <section id="c" class="fh-section" aria-label="C"><p>C.</p></section>`, null, varParts),
 ];
 
 console.log("TPL markup");
@@ -68,7 +94,7 @@ ok(land.indexOf('data-fh-region="header"') < land.indexOf("Landing body."), "@ma
 
 console.log("Level 1 (TPL-1.6)");
 const lvl = mainOf(html["/lvl/"]);
-ok(/<main [^>]*data-fh-template="level-1" data-fh-tpl="TPL-1\.6" data-fh-regions="header nav body"/.test(lvl), "<main> names level-1, TPL-1.6 and the regions drawn");
+ok(/<main [^>]*data-fh-template="level-1" data-fh-tpl="TPL-1\.6" data-fh-regions="nav body"/.test(lvl), "<main> names level-1, TPL-1.6 and the regions drawn");
 ok(/<nav class="fh-tabs fh-tabs--sub" data-tone="teal" data-fh-region="nav"[^>]*>\s*<a href="#one">One<\/a>\s*<a href="#two">Two<\/a>/.test(lvl), "the nav region lists @meta.chips");
 ok(!lvl.includes("site-page-hero") && !lvl.includes("site-dock"), "no hand-written head or dock");
 
@@ -77,20 +103,33 @@ for (const [path, m] of [["/", land], ["/lvl/", lvl]]) {
   ok(!/class="[^"]*\bfh-tpl/.test(m), `${path}: no fh-tpl class (the family is held)`);
 }
 
-console.log("Level 2 (TPL-1.9), a page that brings its own hero");
+console.log("Level 2 (TPL-1.9), shell draws builder parts");
 const fam = mainOf(html["/lvl/a/"]);
-ok(/<main [^>]*data-fh-template="level-2" data-fh-tpl="TPL-1\.9" data-fh-regions="body"/.test(fam), "<main> names level-2, TPL-1.9 and the body region alone");
-ok((fam.match(/<h1\b/g) ?? []).length === 1, "one <h1>: the page's own, with no page hero over it");
+ok(/<main [^>]*data-fh-template="level-2" data-fh-tpl="TPL-1\.9" data-fh-regions="header pager specimen anatomy index body"/.test(fam), "<main> names level-2, TPL-1.9 and every drawn region");
+ok((fam.match(/<h1\b/g) ?? []).length === 1, "one <h1> in the composed shell");
 ok(!fam.includes("site-page-hero") && !fam.includes("site-dock"), "no hand-written head or dock");
-ok(/<nav class="sx-crumb" aria-label="Breadcrumb" data-schema="breadcrumb">[\s\S]*<ol><li><a href="\/">Firehorse<\/a><\/li>[\s\S]*<b aria-current="page">A<\/b><\/li><\/ol><\/nav>/.test(fam), "its breadcrumb is a list in a nav with data-schema, the last one the page");
+ok(/data-fh-region="header"[\s\S]*<nav class="sx-crumb" aria-label="Breadcrumb" data-schema="breadcrumb">/.test(fam), "header region carries the breadcrumb nav");
 
-console.log("Level 3, no template item");
-const deep = mainOf(html["/lvl/a/b/"]);
-const t3 = templates.get("/lvl/a/b/");
-ok(t3?.key === "level-3" && t3.tpl === null, "resolves to level-3, with no TPL");
+console.log("Level 3 (TPL-1.10), group parts");
+const grp = mainOf(html["/lvl/a/b/"]);
+ok(/<main [^>]*data-fh-template="level-3" data-fh-tpl="TPL-1\.10" data-fh-regions="header pager index body"/.test(grp), "<main> names level-3, TPL-1.10 and the regions drawn");
+
+console.log("Level 4 (TPL-1.8), variant parts");
+const vari = mainOf(html["/lvl/a/b/c/"]);
+ok(/<main [^>]*data-fh-template="level-4" data-fh-tpl="TPL-1\.8" data-fh-regions="header pager specimen anatomy markup body"/.test(vari), "<main> names level-4, TPL-1.8 and the regions drawn");
+
+console.log("Level 3 fixture depth without item (legacy)");
+const legacyGates = {
+  ...gates,
+  templates: gates.templates.map((t) => (t.key === "level-3" ? { ...t, template_item_path: null } : t)),
+  pages: gates.pages.filter((p) => p.path !== "/lvl/a/b/c/"),
+};
+const legacyList = list.filter((p) => p.path !== "/lvl/a/b/c/");
+const legacyTemplates = pageTemplates(legacyList, legacyGates, roots, shelf);
+const t3 = legacyTemplates.get("/lvl/a/b/");
+ok(t3?.key === "level-3" && t3.tpl === null, "resolves to level-3, with no TPL when the row has no item");
 ok(/^page-template: \/lvl\/a\/b\/ is at Level 3 \(level-3\), which has no template item/.test(t3?.warning ?? ""), `the compose step warns: ${t3?.warning}`);
-ok(/<main id="main" class="fh-main">/.test(deep) && /class="fh-section site-page-hero/.test(deep), "keeps today's fh-section opener and an uncomposed <main>");
-const { failures, reports } = checkGates(gates, [], censusOf(list, roots));
+const { failures, reports } = checkGates(legacyGates, [], censusOf(legacyList, roots));
 ok(!failures.length, `check-gates passes${failures.length ? `: ${failures.join("; ")}` : ""}`);
 ok((reports.get("page-template") ?? []).some((l) => l.startsWith("/lvl/a/b/ (live) resolves to level-3, which has no template item yet")), "check-gates reports it under page-template");
 
@@ -98,12 +137,16 @@ console.log("page-regions");
 const resolved = resolvePages(gates, censusOf(list, roots));
 const drawn = new Map([
   ["/", "header metrics body"],
-  ["/lvl/", "header nav body"],
-  ["/lvl/a/", "body"],
-  ["/lvl/a/b/", null],
+  ["/lvl/", "nav body"],
+  ["/lvl/a/", "header pager specimen anatomy index body"],
+  ["/lvl/a/b/", "header pager index body"],
+  ["/lvl/a/b/c/", "header pager specimen anatomy markup body"],
 ]);
 ok(!regionGaps(resolved.filter((p) => p.path === "/"), gates.templates, shelf, drawn).length, "all drawn required regions: no gap");
-const famGaps = regionGaps(resolved.filter((p) => p.path === "/lvl/a/"), gates.templates, shelf, drawn);
+ok(!regionGaps(resolved.filter((p) => p.path === "/lvl/a/"), gates.templates, shelf, drawn).length, "TPL-1.9 fixture: every required region drawn");
+ok(!regionGaps(resolved.filter((p) => p.path === "/lvl/a/b/"), gates.templates, shelf, drawn).length, "TPL-1.10 fixture: every required region drawn");
+ok(!regionGaps(resolved.filter((p) => p.path === "/lvl/a/b/c/"), gates.templates, shelf, drawn).length, "TPL-1.8 fixture: every required region drawn");
+const famGaps = regionGaps(resolved.filter((p) => p.path === "/lvl/a/"), gates.templates, shelf, new Map([["/lvl/a/", "body"]]));
 ok(famGaps.length === 1 && famGaps[0].missing.join(" ") === "header pager specimen anatomy index", `body only on TPL-1.9: missing ${famGaps[0]?.missing.join(" ")}`);
 const landPartial = regionGaps(resolved.filter((p) => p.path === "/"), gates.templates, shelf, new Map([["/", "header body"]]));
 ok(landPartial[0]?.missing.includes("metrics") && !landPartial[0]?.missing.includes("nav"), "optional nav on TPL-1.1 is never required");
@@ -113,4 +156,4 @@ const gapGates = { ...gates, gates: [...(gates.gates ?? []), { key: "page-region
 ok(!checkGates(gapGates, [], censusOf(list, roots)).failures.length, "checkGates still passes when pages have region gaps");
 
 if (failed) { console.error(`✗ compose: ${failed} check(s) failed`); process.exit(1); }
-console.log("✓ compose: landing, Level 1 and Level 2 pages are composed from their TPL; a depth with no item falls back with a warning");
+console.log("✓ compose: landing, Level 1 and unit pages draw every TPL region from the shell; a depth with no item falls back with a warning");

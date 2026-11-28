@@ -309,48 +309,76 @@ export const pageTemplates = (list, gates = JSON.parse(readFileSync(join(root, "
   return out;
 };
 
-/** The shell a template composes around @main: its regions before the body, from @meta (title, tone, nav) and
- *  the page's section chips. The body region is @main itself, left in place so main > section rules still hold.
- *  A region with nothing to show is left out; the header is always drawn unless @main brings its own <h1>.
+/** Indent a block for the composed shell section (six spaces inside fh-section). */
+const shellBlock = (html) => html.trim().split("\n").map((line) => (line ? `      ${line}` : "")).join("\n") + "\n";
+
+/** One TPL region from builder HTML; keeps an existing data-fh-region on the root element. */
+const shellRegion = (name, html) => {
+  const t = html.trim();
+  if (!t) return "";
+  if (new RegExp(`data-fh-region="${name}"`).test(t)) return shellBlock(t);
+  return shellBlock(`<div data-fh-region="${name}">\n${t.split("\n").join("\n")}\n</div>`);
+};
+
+/** The shell a template composes around @main: every region the TPL names, in markup order, from @meta or p.parts.
+ *  The body region is @main itself. A region with nothing to show is left out.
  *  Returns { head, regions } (regions: the names drawn, body last). */
 export const composeShell = (p, t, all = []) => {
   const m = p.meta, tone = m.tone ?? "accent";
-  const has = (name) => t.tpl.regions.some((r) => r.name === name);
+  const parts = p.parts ?? {};
   const regions = [];
   let inner = "";
-  if (!/<h1\b/.test(p.built ?? p.main)) {
+  const push = (name, chunk) => {
+    if (!chunk?.trim()) return;
+    inner += chunk;
+    if (!regions.includes(name)) regions.push(name);
+  };
+  const drawHeader = () => {
+    if (parts.header || /<h1\b/.test(p.built ?? p.main)) return;
     const chips = [m.stage === "preview" ? previewChip("preview") : ""].filter(Boolean).join("");
     const actions = [m.heroCta, m.dockCta].filter(Boolean).join("");
-    inner += `      <div class="fh-record" data-tone="${tone}" data-fh-region="header">
+    push("header", `      <div class="fh-record" data-tone="${tone}" data-fh-region="header">
         <div class="fh-record__mark"><i class="fh-icon fh-icon--${m.icon ?? "file-text"}" aria-hidden="true"></i></div>
         <div class="fh-record__id">
           <h1 class="fh-record__title" id="page-title">${m.headline ?? escHtml(m.name)}</h1>
 ${m.lede ? `          <p class="fh-record__sub">${m.lede}</p>\n` : ""}${chips ? `          <p class="fh-record__chips">${chips}</p>\n` : ""}        </div>
 ${actions ? `        <div class="fh-record__actions">${actions}</div>\n` : ""}      </div>
-`;
-    regions.push("header");
-  }
+`);
+  };
   const chips = m.dockCta ? [] : p.chips ?? [];
-  if (has("nav") && chips.length) {
-    inner += `      <nav class="fh-tabs fh-tabs--sub" data-tone="${tone}" data-fh-region="nav" data-spy aria-label="On this page">
+  const drawNav = () => {
+    if (!t.tpl.regions.some((r) => r.name === "nav") || !chips.length) return;
+    push("nav", `      <nav class="fh-tabs fh-tabs--sub" data-tone="${tone}" data-fh-region="nav" data-spy aria-label="On this page">
 ${chips.map((ch) => `        <a href="#${ch.id}">${textOf(ch.label)}</a>`).join("\n")}
       </nav>
-`;
-    regions.push("nav");
-  }
-  if (has("metrics")) {
+`);
+  };
+  const drawMetrics = () => {
+    if (!t.tpl.regions.some((r) => r.name === "metrics")) return;
     const { cells, fill } = summaryFacts(p, p.chips ?? [], all.filter((x) => x.meta.parent === p.path && !x.specimen), all);
-    if (cells.length) {
-      inner += `      <div class="fh-metrics fh-metrics--four" data-fh-region="metrics">
+    if (!cells.length) return;
+    push("metrics", `      <div class="fh-metrics fh-metrics--four" data-fh-region="metrics">
 ${cells.slice(0, 4).map((x) => `        <article class="fh-metric" data-tone="${tone}"><p class="fh-metric__label">${x.label}</p><p class="fh-metric__value">${fill(x.value)}</p><p class="fh-metric__sub">${fill(x.blurb)}</p></article>`).join("\n")}
       </div>
-`;
-      regions.push("metrics");
-    }
+`);
+  };
+  for (const { name } of t.tpl.regions) {
+    if (name === "body") continue;
+    if (name === "header") {
+      if (parts.header) push("header", shellRegion("header", parts.header));
+      else drawHeader();
+    } else if (name === "nav") {
+      if (parts.nav) push("nav", shellRegion("nav", parts.nav));
+      else drawNav();
+    } else if (name === "metrics") {
+      if (parts.metrics) push("metrics", shellRegion("metrics", parts.metrics));
+      else drawMetrics();
+    } else if (parts[name]) push(name, shellRegion(name, parts[name]));
   }
   regions.push("body");
   const from = `<!-- Page shell: composed by scripts/pages.mjs from ${t.tpl.id} (${t.item}), the ${t.key} template; @main is the body region. -->`;
-  const head = inner ? `    ${from}\n    <section id="top" class="fh-section" data-tone="${tone}"${regions.includes("header") ? ' aria-labelledby="page-title"' : ""}>\n${inner}    </section>\n` : `    ${from}\n`;
+  const labelled = regions.includes("header") && (!parts.header || /id="page-title"/.test(parts.header));
+  const head = inner ? `    ${from}\n    <section id="top" class="fh-section" data-tone="${tone}"${labelled ? ' aria-labelledby="page-title"' : ""}>\n${inner}    </section>\n` : `    ${from}\n`;
   return { head, regions };
 };
 
@@ -543,7 +571,9 @@ export const render = (p, ctx, base = "https://firehorse.design") => {
   const body = shell ? shell.head + (p.built ?? p.main) : p.built ?? p.main;
   const scripts = (m.scripts ?? []).map((s) => `<script type="module" src="${s}"></script>`).join("\n");
   // meta.styles: page-only stylesheets (e.g. Firehorse Pro), loaded after Firehorse and before site.css.
-  const styles = (m.styles ?? []).map((s) => `<link rel="stylesheet" href="${s}">`).join("\n");
+  // A composed page also loads the canvas styles (site/templates-canvas.css, cv-): a template rule there reaches
+  // every page of that template until R8 lifts it into Firehorse (relay plan, "Canvas styles").
+  const styles = [...(m.styles ?? []), ...(shell ? ["/templates-canvas.css"] : [])].map((s) => `<link rel="stylesheet" href="${s}">`).join("\n");
   const jsonld = p.jsonld || (p.path === "/" ? "" : `<script type="application/ld+json">
 ${JSON.stringify({ "@context": "https://schema.org", "@type": "CollectionPage", "@id": base + p.path, name: m.title, description: m.description, url: base + p.path, isPartOf: { "@id": base + "/#website" } }, null, 2)}
 </script>`);

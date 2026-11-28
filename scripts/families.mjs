@@ -7,14 +7,14 @@
 import { dropHeldLinks, isPublic, shownStatus, tierOf } from "./release.mjs";
 import { readIndex, entriesOf, tokensOf, familyValues, agentEntry, oneSize, renderedCopy, codeHtml, explodedView, highlight, askLine, EXPLODED_LAYERS } from "./specimen.mjs";
 import { LAYOUT } from "./fh-tag.mjs";
-import { levels, esc, icon, cube, header, footer, work, familyPath, catalogPath, hasFamilyPage, agentButton, agentDialog, directories } from "./levels.mjs";
+import { levels, esc, icon, crumbNav, cube, header, footer, work, familyPath, catalogPath, hasFamilyPage, agentButton, agentDialog, directories } from "./levels.mjs";
 import { itemHref, leversFromMarkup, nameSlug } from "./addresses.mjs";
 import { PAGELESS_FAMILY_IDS } from "./pageless-families.mjs";
 import { catalogItemMain } from "./catalog-item.mjs";
 import { catalogGroupMain } from "./catalog-group.mjs";
 import { KIND } from "./levels-keys.mjs";
 import { statesSection } from "./states-section.mjs";
-import { unitStory, unitPage, resolveUnitLinks } from "./unit-page.mjs";
+import { unitStory, unitInterfaces, unitPage, resolveUnitLinks, withCode } from "./unit-page.mjs";
 
 const SIZES = [["xs", "XS"], ["sm", "S"], ["md", "M · default"], ["lg", "L"], ["xl", "XL"]];
 const plain = (s = "") => String(s).replace(/<[^>]+>/g, "").replace(/&amp;/g, "&");
@@ -91,8 +91,8 @@ function familyMain(index, l, lf, i, scope) {
   const forAttr = (e, k) => items.length ? ` data-specimen-for="${e.id}"${k ? " hidden" : ""}` : "";
 
   // Variant crumb is Parts › Avatar › Shapes (group name), not the old avt-1-1 leaf.
-  const top = `<div class="sx-ttl-top"><span class="sx-crumb"><i class="sx-dot" aria-hidden="true"></i><a href="/">Firehorse</a>${icon("chevron-right")}<a href="/${l.key}/">${l.name}</a>${icon("chevron-right")}${v ? `<a href="${familyPath(l, lf)}">${lf.name}</a>${icon("chevron-right")}<b>${esc(scope.g.name)}</b>` : scope ? `<a href="${familyPath(l, lf)}">${lf.name}</a>${icon("chevron-right")}<b>${esc(scope.g.name)}</b>` : `<b>${name}</b>`}</span>
-<nav class="sx-pn" aria-label="Previous and next ${v ? "variant" : scope ? "group" : String(kind).toLowerCase()}">${prev ? `<a href="${prev.path}" rel="prev">${icon("arrow-left")}${prev.name}</a>` : ""}${next ? `<a href="${next.path}" rel="next">${next.name}${icon("arrow-right")}</a>` : ""}</nav></div>`;
+  const trail = [{ href: "/", label: "Firehorse" }, { href: `/${l.key}/`, label: l.name }, ...(scope ? [{ href: familyPath(l, lf), label: lf.name }, { label: esc(scope.g.name) }] : [{ label: name }])];
+  const pager = `<nav class="sx-pn" data-fh-region="pager" aria-label="Previous and next ${v ? "variant" : scope ? "group" : String(kind).toLowerCase()}">${prev ? `<a href="${prev.path}" rel="prev">${icon("arrow-left")}${prev.name}</a>` : ""}${next ? `<a href="${next.path}" rel="next">${next.name}${icon("arrow-right")}</a>` : ""}</nav>`;
 
   // The hero's right side: the picked variant, large, with pointers to what makes it (Rascode, 2026-11-20).
   const own = new Set(values.map((v) => v.name));
@@ -137,13 +137,17 @@ ${pointer("r", "02", "Size", "xs to xl", 2)}
     ["git-branch", "Level", marks(levels.length, (k) => levels[k] === l, " fam-g--ladder"), l.name, `level ${Number(l.n)} of ${levels.length}`],
     [isSetting ? "palette" : "sliders-horizontal", isSetting ? "Tokens" : "Knobs", marks(Math.min(Math.max(nKnobs, 1), 10), () => nKnobs > 0, " fam-g--ticks"), nKnobs || "None", isSetting ? "in the set" : nKnobs ? "settings to theme" : "reads the tokens"],
   ];
-  const ttl = `<section class="sx-ttl" aria-labelledby="fam-title"><div>
+  const ttlHead = `<div class="sx-badges" data-fh-size="md"><span class="fh-badge fh-badge--label">${f.id}</span><span class="fh-badge fh-badge--label">${scope ? `${kind} · ${lf.name}` : kind}</span><span class="fh-badge fh-badge--label">${esc(plain(lf.meta).split(" · ")[0])}</span><span class="fh-badge fh-badge--label" data-tone="${tier === "pro" ? "fuchsia" : "sky"}">${tier === "pro" ? "Pro" : "Free"}</span>${status === "live" ? `<span class="fh-badge fh-badge--label" data-tone="lime">Live</span>` : `<span class="fh-badge fh-badge--label">${status === "hold" ? "On hold" : "Draft"}</span>`}</div>
+<p class="sx-lede sx-lede--fam">${esc(f.summary || plain(lf.blurb))}</p>`;
+  const factsRow = `<div class="fam-facts" data-fh-size="sm" style="--fam-n: ${facts.length}">${facts.map(([ic, k, g, v, sub]) => `<div class="fam-fact"><span class="sx-mono">${icon(ic)}${k}</span><div class="fam-fact__v">${g}<span><b>${v}</b><small>${sub}</small></span></div></div>`).join("")}<div class="fam-fact fam-fact--acts"><button class="fh-button fh-button--etched" type="button" data-fam-copy>${icon("copy")}Copy markup</button>${agentButton()}</div></div>`;
+  const headerPart = `<div class="fam-hero sx-bp" data-fh-region="header">
+${crumbNav(trail)}
+<section class="sx-ttl" aria-labelledby="fam-title"><div>
 <h1 class="sx-display sx-display--fam" id="fam-title">${name}<span>.</span></h1>
-<div class="sx-badges" data-fh-size="md"><span class="fh-badge fh-badge--label">${f.id}</span><span class="fh-badge fh-badge--label">${scope ? `${kind} · ${lf.name}` : kind}</span><span class="fh-badge fh-badge--label">${esc(plain(lf.meta).split(" · ")[0])}</span><span class="fh-badge fh-badge--label" data-tone="${tier === "pro" ? "fuchsia" : "sky"}">${tier === "pro" ? "Pro" : "Free"}</span>${status === "live" ? `<span class="fh-badge fh-badge--label" data-tone="lime">Live</span>` : `<span class="fh-badge fh-badge--label">${status === "hold" ? "On hold" : "Draft"}</span>`}</div>
-<p class="sx-lede sx-lede--fam">${esc(f.summary || plain(lf.blurb))}</p></div>
-${feature}</section>
-<div class="fam-facts" data-fh-size="sm" style="--fam-n: ${facts.length}">${facts.map(([ic, k, g, v, sub]) => `<div class="fam-fact"><span class="sx-mono">${icon(ic)}${k}</span><div class="fam-fact__v">${g}<span><b>${v}</b><small>${sub}</small></span></div></div>`).join("")}<div class="fam-fact fam-fact--acts"><button class="fh-button fh-button--etched" type="button" data-fam-copy>${icon("copy")}Copy markup</button>${agentButton()}</div></div>
-<p id="agent-prompt" hidden>${esc(askLine(f.id, scope ? `${lf.name} › ${scope.g.name}` : name))} Read https://firehorse.design/llms.txt first and use only fh-* classes and --fh-* tokens.</p>`;
+${ttlHead}</div></section>
+${factsRow}
+<p id="agent-prompt" hidden>${esc(askLine(f.id, scope ? `${lf.name} › ${scope.g.name}` : name))} Read https://firehorse.design/llms.txt first and use only fh-* classes and --fh-* tokens.</p>
+</div>`;
 
   const exploded = EXPLODED_LAYERS.has(f.layer) ? explodedView(f, entries, items, tokens, values) : "";
 
@@ -222,7 +226,9 @@ ${scope && !isSetting ? cards : `<div class="vx">${vgroups}</div>`}</section>`;
   const states = statesSection(f.id, entries[0].markup, { name, links: { [whole.id]: familyPath(l, lf), ...(scope ? { [scope.g.id]: idPath(l, lf, scope.g) } : {}) } });
   // The whole story (ST3): ten sections from Helm, the States section fourth (unit-page.mjs).
   const here = v ? variantPath(l, lf, scope.g, v) : scope ? idPath(l, lf, scope.g) : familyPath(l, lf);
-  const story = unitStory(f.id, { markup: entries[0].markup, statesHtml: states, json: `${here}${f.id}.json` }) || states;
+  const story = unitStory(f.id, { markup: entries[0].markup, statesHtml: states }) || states;
+  // The interface pair (#237): API for developers, MCP for agents, straight after the hero.
+  const pair = unitInterfaces(f.id, { json: `${here}${f.id}.json` });
 
   // Notes: the agent entry's prose paragraphs (no code, no markup), less the summary the lede already shows.
   const lead = plain(f.summary).slice(0, 40);
@@ -251,16 +257,20 @@ ${rows.map((r, k) => `<div class="cx-where"><span><b>${esc(r.name)}</b><small cl
 
   const pn = `<nav class="sx-pnx" aria-label="Previous and next ${v ? "variant" : scope ? "group" : kind.toLowerCase()}">${prev ? `<a class="sx-pnc" href="${prev.path}" rel="prev">${icon("arrow-left")}<div><span class="sx-mono">Previous · ${prev.id}</span><h2>${prev.name}</h2><p>${plain(prev.blurb)}</p></div></a>` : "<span></span>"}${next ? `<a class="sx-pnc sx-pnc--next" href="${next.path}" rel="next"><div><span class="sx-mono">Next · ${next.id}</span><h2>${next.name}</h2><p>${plain(next.blurb)}</p></div>${icon("arrow-right")}</a>` : v ? `<a class="sx-pnc sx-pnc--next" href="${scope.parent}"><div><span class="sx-mono">${scope.g.id} · every variant</span><h2>${esc(scope.g.name)}</h2><p>Back to the group.</p></div>${icon("arrow-right")}</a>` : scope ? `<a class="sx-pnc sx-pnc--next" href="${familyPath(l, lf)}"><div><span class="sx-mono">${lf.id} · every group</span><h2>${lf.name}</h2><p>Back to the family.</p></div>${icon("arrow-right")}</a>` : `<a class="sx-pnc sx-pnc--next" href="/${l.key}/"><div><span class="sx-mono">${l.n} · ${l.name}</span><h2>All ${l.name.toLowerCase()}</h2><p>Back to the level.</p></div>${icon("arrow-right")}</a>`}</nav>`;
 
-  return `<!-- catalog-family: generated by scripts/families.mjs from site/levels.json and the Index. Do not edit. -->
+  const indexPart = v ? "" : withCode(variants, f.id, "variants");
+  const parts = {
+    header: headerPart,
+    pager,
+    specimen: feature,
+    anatomy: exploded ? `<div class="fam-x sx-bp">${exploded}</div>` : "",
+    index: indexPart,
+  };
+  const main = `<!-- catalog-family: generated by scripts/families.mjs from site/levels.json and the Index. Do not edit. -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&amp;family=Geist+Mono:wght@400;500;600;700;800&amp;display=swap">
 <div class="sx lv lv--fam" data-fh-type="geist" data-lv="${l.tone}" data-fam="${lf.id}" data-catalog-family>
 ${dropHeldLinks(header(l))}
-<div class="fam-hero sx-bp">
-${top}
-${ttl}
-</div>
-${exploded ? `<div class="fam-x sx-bp">${exploded}</div>` : ""}
-${v ? `<div class="fam-vars sx-bp">${vsections}</div>` : variants}
+${pair}
+${v ? `<div class="fam-vars sx-bp">${vsections}</div>` : ""}
 ${story}
 ${use}
 ${cascade}
@@ -269,13 +279,18 @@ ${work(l)}
 ${footer()}
 ${agentDialog()}
 </div>`;
+  return { parts, main };
 }
 
 /** Demo markup can point at anchors of the old docs pages (#c-button); on a family page those go nowhere, so any
  *  in-page link whose target is not on the page becomes a plain "#". */
-const localAnchors = (html) => {
-  const ids = new Set([...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]));
-  return html.replace(/\shref="#([^"]+)"/g, (m, id) => (ids.has(id) ? m : ' href="#"'));
+const localAnchors = (html, ids = new Set([...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]))) =>
+  html.replace(/\shref="#([^"]+)"/g, (m, id) => (ids.has(id) ? m : ' href="#"'));
+
+/** localAnchors over a whole unit page: the shell parts (R2, #237) and @main share one set of ids, and both are cleaned. */
+const localPage = ({ parts = {}, main }) => {
+  const ids = new Set([main, ...Object.values(parts)].flatMap((h) => [...String(h ?? "").matchAll(/\sid="([^"]+)"/g)].map((m) => m[1])));
+  return { parts: Object.fromEntries(Object.entries(parts).map(([k, v]) => [k, v ? localAnchors(v, ids) : v])), main: localAnchors(main, ids) };
 };
 
 /** Directory pages (/parts/user/, /tokens/space/) before the families they list. */
@@ -306,12 +321,12 @@ function withDirectories(list) {
 ${dropHeldLinks(header(l))}
 <section class="sx-hero sx-bp" aria-labelledby="dir-title">
 <div class="sx-hero__copy">
-<div><span class="sx-crumb"><i class="sx-dot" aria-hidden="true"></i><a href="/">Firehorse</a>${icon("chevron-right")}<a href="/${l.key}/">${l.name}</a>${icon("chevron-right")}<b>${esc(d.name)}</b></span></div>
+<div>${crumbNav([{ href: "/", label: "Firehorse" }, { href: `/${l.key}/`, label: l.name }, { label: esc(d.name) }])}</div>
 <h1 class="sx-display" id="dir-title">${esc(d.name)}<span>.</span></h1>
 <p class="sx-lede">Families filed under ${esc(d.name)} on the ${l.name.toLowerCase()} level.</p>
 </div>
 </section>
-<main class="sx-body"><div class="sx-grid">${tiles || `<p class="sx-empty">No families on this shelf yet.</p>`}</div></main>
+<section class="sx-body" aria-label="${esc(d.name)} families"><div class="sx-grid">${tiles || `<p class="sx-empty">No families on this shelf yet.</p>`}</div></section>
 ${work(l)}
 ${footer()}
 </div>`;
@@ -354,7 +369,7 @@ export const withFamilies = (list) => {
         meta: { path, name: lf.name, parent: p.path, tone: l.tone, icon: l.icon ?? "layers", order: p.meta.order, unlisted: true,
           title: `${lf.name} (${lf.id}) · ${l.name} · Firehorse`, description: `${plain(lf.blurb)} A Firehorse ${KIND[l.key].toLowerCase()} (${lf.id}).`,
           styles: ["/levels.css"], scripts: ["/levels.js", "/families.js", "/states.js", "/unit-page.js", ...(exploded ? ["/exploded-view.js"] : [])] },
-        jsonld: "", after: "", release: shownStatus(lf.id), main: localAnchors(familyMain(index, l, lf, i)),
+        jsonld: "", after: "", release: shownStatus(lf.id), ...localPage(familyMain(index, l, lf, i)),
       };
       out.push(unitPageOf(lf.id, path, familyPage));
       // Wave 3: an ID page for each group of the family, /parts/buttons/btn-2/ (the page shows BTN-2).
@@ -368,7 +383,7 @@ export const withFamilies = (list) => {
           meta: { path: gp, name: g.name, parent: path, tone: l.tone, icon: l.icon ?? "layers", order: p.meta.order, unlisted: true,
             title: `${g.name} (${g.id}) · ${lf.name} · Firehorse`, description: `${g.name}, a group of the Firehorse ${lf.name} (${g.id}).`,
             styles: ["/levels.css"], scripts: ["/levels.js", "/families.js", "/states.js", "/unit-page.js"] },
-          jsonld: "", after: "", release: shownStatus(g.id), main: localAnchors(catalogGroupMain(index, l, lf, g, gi, groups)),
+          jsonld: "", after: "", release: shownStatus(g.id), ...localPage(catalogGroupMain(index, l, lf, g, gi, groups)),
         }));
       });
       // Item pages: name-slug under group (or under family when the level family is a folded group).
@@ -387,7 +402,7 @@ export const withFamilies = (list) => {
             meta: { path: vp, name: x.name, parent, tone: l.tone, icon: l.icon ?? "layers", order: p.meta.order, unlisted: true,
               title: `${x.name} (${x.id}) · ${l.name} · Firehorse`, description: `${x.name}, a variant of the Firehorse ${lf.name} (${x.id}).`,
               styles: ["/levels.css"], scripts: itemScripts },
-            jsonld: "", after: "", release: shownStatus(x.id), main: localAnchors(catalogItemMain(index, l, lf, g, x, siblings)),
+            jsonld: "", after: "", release: shownStatus(x.id), ...localPage(catalogItemMain(index, l, lf, g, x, siblings)),
           }));
         });
       }
@@ -475,7 +490,7 @@ function withCategoryFamilies(list, taken, unitPageOf) {
           description: `${plain(f.summary ?? lf.blurb)} A Firehorse ${(KIND[l.key] ?? l.kind ?? l.name).toLowerCase()} (${lf.id}).`,
           styles: ["/levels.css"], scripts: ["/levels.js", "/families.js", "/states.js", "/unit-page.js", ...(exploded ? ["/exploded-view.js"] : [])],
         },
-        jsonld: "", after: "", release: shownStatus(lf.id), main: localAnchors(familyMain(index, landing, lf, i)),
+        jsonld: "", after: "", release: shownStatus(lf.id), ...localPage(familyMain(index, landing, lf, i)),
       });
       specs.push({ path, specimen: f, meta: page.meta, release: page.release });
       list.push(page);

@@ -1,0 +1,14 @@
+/* Canvas styles for the page templates (Helm idea #237, relay plan "Canvas styles").
+ *
+ * Linked by render() (scripts/pages.mjs) on every page drawn from a template, so a rule here reaches every
+ * page of that template at once: adjust the template, the cascade does the rest.
+ *
+ * Firehorse first: use an existing Firehorse class or token (etch is --fh-color-etch*, eyebrows are
+ * fh-eyebrow-pill, cubes are fh-cube). Only where none matches, copy the style from the canvas
+ * ("Firehorse · Level pages", repo copy design/level-pages/) into this file:
+ *   - class names start with cv-;
+ *   - each rule is commented with the board and section it came from;
+ *   - each class has a row in templates-canvas.ledger.md (what it draws, the Firehorse family it becomes).
+ *
+ * R8 lifts every rule here into Firehorse and deletes it. Done when this file holds only this comment.
+ */

@@ -4,11 +4,11 @@
 import { dropHeldLinks, shownStatus, tierOf } from "./release.mjs";
 import { tokensOf, familyValues, oneSize, renderedCopy, explodedView, askLine, EXPLODED_LAYERS } from "./specimen.mjs";
 import { LAYOUT } from "./fh-tag.mjs";
-import { esc, icon, header, footer, work, familyPath, catalogPath, agentButton, agentDialog } from "./levels.mjs";
+import { esc, icon, crumbNav, header, footer, work, familyPath, catalogPath, agentButton, agentDialog } from "./levels.mjs";
 import { AVATAR_LEVERS, SIZE_LABELS, sizeLevers } from "./addresses.mjs";
 import { KIND } from "./levels-keys.mjs";
 import { statesSection } from "./states-section.mjs";
-import { unitStory } from "./unit-page.mjs";
+import { unitInterfaces, unitStory, withCode } from "./unit-page.mjs";
 
 const plain = (s = "") => String(s).replace(/<[^>]+>/g, "").replace(/&amp;/g, "&");
 const inert = (markup) => String(markup).replace(/<(a|button)\b(?![^>]*\stabindex=)/g, '<$1 tabindex="-1"');
@@ -83,34 +83,22 @@ export function catalogItemMain(index, l, lf, g, v, siblings) {
   if (g.name !== lf.name) crumbParts.push({ href: groupPath, label: g.name });
   if (v.name !== g.name && v.name !== lf.name) crumbParts.push({ label: v.name, current: true });
   else crumbParts[crumbParts.length - 1] = { label: crumbParts[crumbParts.length - 1].label, current: true };
-  const crumbInner = crumbParts.map((p, i) => {
-    const bit = p.current || i === crumbParts.length - 1
-      ? `<b>${esc(p.label)}</b>`
-      : `<a href="${p.href}">${esc(p.label)}</a>`;
-    return i === 0 ? bit : `${icon("chevron-right")}${bit}`;
-  }).join("");
-  const crumb = `<div class="sx-ttl-top"><span class="sx-crumb"><i class="sx-dot" aria-hidden="true"></i>${crumbInner}</span>
-<nav class="sx-pn" aria-label="Previous and next item">${prev ? `<a href="${catalogPath(l.key, lf, { group: g, variant: prev })}" rel="prev">${icon("arrow-left")}${esc(prev.name)}</a>` : ""}${next ? `<a href="${catalogPath(l.key, lf, { group: g, variant: next })}" rel="next">${esc(next.name)}${icon("arrow-right")}</a>` : ""}</nav></div>`;
-
+  const pager = `<nav class="sx-pn" data-fh-region="pager" aria-label="Previous and next item">${prev ? `<a href="${catalogPath(l.key, lf, { group: g, variant: prev })}" rel="prev">${icon("arrow-left")}${esc(prev.name)}</a>` : ""}${next ? `<a href="${catalogPath(l.key, lf, { group: g, variant: next })}" rel="next">${esc(next.name)}${icon("arrow-right")}</a>` : ""}</nav>`;
   const badges = `<div class="sx-badges" data-fh-size="sm"><span class="fh-badge fh-badge--label" data-tone="${l.tone}">${v.id}</span><span class="fh-badge fh-badge--label">${kind}</span><span class="fh-badge fh-badge--label">${esc(g.name)}</span>${tier === "pro" ? `<span class="fh-badge fh-badge--label" data-tone="violet">Pro</span>` : `<span class="fh-badge fh-badge--label">Free</span>`}${status === "live" ? `<span class="fh-badge fh-badge--label" data-tone="lime">Live</span>` : `<span class="fh-badge fh-badge--label">${status}</span>`}</div>`;
-
-  const hero = `<div class="cat-item-hero">
-<div class="cat-item-hero__copy">
-${crumb}
-<h1 class="sx-display" style="--lv-display: 64px">${esc(v.name)}<span>.</span></h1>
+  const headerPart = `<div class="cat-item-hero__copy" data-fh-region="header">
+${crumbNav(crumbParts.map((p) => ({ href: p.href, label: esc(p.label) })))}
+<h1 class="sx-display" id="page-title" style="--lv-display: 64px">${esc(v.name)}<span>.</span></h1>
 ${badges}
 <p class="sx-lede">${esc(plain(lf.blurb))}</p>
 <div class="sx-acts" data-fh-size="md">${agentButton()}<button class="fh-button fh-button--ghost" type="button" data-fam-copy>${icon("copy")}Copy markup</button></div>
-</div>
-<figure class="fam-fig cat-item-stage" data-catalog-specimen data-specimen-for="${v.id}">
+<p id="agent-prompt" hidden>${esc(askLine(v.id, [...new Set([lf.name, g.name, v.name])].join(" › ")))} Read https://firehorse.design/llms.txt first and use only fh-* classes and --fh-* tokens.</p>
+</div>`;
+  const specimenPart = `<figure class="fam-fig cat-item-stage" data-catalog-specimen data-specimen-for="${v.id}" data-fh-region="specimen">
 <div class="fam-stage" data-fh-size="md" data-lever-size-host>${stage}</div>
 <figcaption class="sx-mono">${v.id} · ${esc(v.name)}</figcaption>
-</figure>
-</div>`;
-
-  const markup = `<section class="sx-sec" aria-labelledby="cat-markup"><div class="sx-sec-h"><div><span class="sx-mono">Markup</span><h2 class="sx-h3" id="cat-markup">Copy into your page</h2></div></div>
+</figure>`;
+  const markupPart = `<section class="sx-sec" aria-labelledby="cat-markup" data-fh-region="markup"><div class="sx-sec-h"><div><span class="sx-mono">Markup</span><h2 class="sx-h3" id="cat-markup">Copy into your page</h2></div></div>
 <pre class="sx-code" data-fam-code="html">${esc(renderedCopy(v.markup ?? ""))}</pre>
-<p id="agent-prompt" hidden>${esc(askLine(v.id, [...new Set([lf.name, g.name, v.name])].join(" › ")))} Read https://firehorse.design/llms.txt first and use only fh-* classes and --fh-* tokens.</p>
 </section>`;
 
   const other = others.length ? `<section class="sx-sec" aria-labelledby="cat-sibs"><div class="sx-sec-h"><div><span class="sx-mono">Other ${esc(g.name).toLowerCase()}</span><h2 class="sx-h3" id="cat-sibs">Same group</h2></div><a class="fh-action" href="${groupPath}">All of ${esc(g.name)}</a></div>
@@ -121,16 +109,17 @@ ${badges}
     ? explodedView({ ...whole, id: v.id, name: v.name, markup: v.markup }, entries, entries, tokens, values)
     : "";
 
-  return `<!-- catalog-item: ${v.id} at ${itemPath} · item-address-plan.md -->
+  const anatomyPart = exploded ? `<div class="fam-x" data-fh-region="anatomy">${exploded}</div>` : "";
+  const storyBlock = (() => { const st = statesSection(v.id, unfigured, { name: v.name, links: { [famId]: familyPathStr, [g.id]: groupPath, [v.id]: itemPath } }); return unitStory(v.id, { markup: unfigured, statesHtml: st }) || st; })();
+  const parts = { header: headerPart, pager, specimen: specimenPart, anatomy: anatomyPart, markup: withCode(markupPart, v.id, "markup") };
+  const main = `<!-- catalog-item: ${v.id} at ${itemPath} · item-address-plan.md -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&amp;family=Geist+Mono:wght@400;500;600;700;800&amp;display=swap">
 <div class="sx lv lv--fam lv--item" data-fh-type="geist" data-lv="${l.tone}" data-fam="${lf.id}" data-catalog-item data-item-id="${v.id}" data-item-root="${root ?? ""}">
 ${dropHeldLinks(header(l))}
 <div class="cat-item sx-bp">
-<div class="cat-item__main">
-${hero}
-${exploded ? `<div class="fam-x">${exploded}</div>` : ""}
-${markup}
-${(() => { const st = statesSection(v.id, unfigured, { name: v.name, links: { [famId]: familyPathStr, [g.id]: groupPath, [v.id]: itemPath } }); return unitStory(v.id, { markup: unfigured, statesHtml: st, json: `${itemPath}${v.id}.json` }) || st; })()}
+<div class="cat-item__main cat-item-hero">
+${unitInterfaces(v.id, { json: `${itemPath}${v.id}.json` })}
+${storyBlock}
 ${other}
 </div>
 ${catalogLevers(levers)}
@@ -139,4 +128,5 @@ ${work(l)}
 ${footer()}
 ${agentDialog()}
 </div>`;
+  return { parts, main };
 }
