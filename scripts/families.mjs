@@ -22,6 +22,56 @@ const plain = (s = "") => String(s).replace(/<[^>]+>/g, "").replace(/&amp;/g, "&
 const suffix = (markup, k) => String(markup).replace(/\s(id|for|name|aria-controls|aria-labelledby|aria-describedby|aria-errormessage|aria-details|aria-owns|aria-activedescendant|popovertarget|list|form)="([^"]+)"/g, (m, a, v) => ` ${a}="${v.split(/\s+/).map((x) => `${x}-${k}`).join(" ")}"`);
 const inert = (markup) => String(markup).replace(/<(a|button)\b(?![^>]*\stabindex=)/g, '<$1 tabindex="-1"');
 
+/** The child elements of the first element in some markup: { open, close, kids } (kids as markup strings). */
+const VOID = new Set(["area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"]);
+function childrenOf(html) {
+  const s = String(html).trim();
+  const open = /^<([a-z][a-z0-9-]*)\b[^>]*>/i.exec(s);
+  if (!open) return null;
+  const tag = open[1].toLowerCase(), re = /<(\/?)([a-z][a-z0-9-]*)\b[^>]*?(\/?)>/gi;
+  re.lastIndex = open[0].length;
+  const kids = [];
+  let depth = 0, start = -1, m;
+  while ((m = re.exec(s))) {
+    const name = m[2].toLowerCase(), closing = !!m[1], self = !!m[3] || VOID.has(name);
+    if (!closing && depth === 0) start = m.index;
+    if (closing) depth--; else if (!self) depth++;
+    if (depth < 0) return { open: open[0], close: `</${tag}>`, kids };
+    if (depth === 0 && start >= 0 && (closing || self)) { kids.push(s.slice(start, re.lastIndex)); start = -1; }
+  }
+  return { open: open[0], close: `</${tag}>`, kids };
+}
+const PICK_ATTRS = ["data-tone", "data-fh-size", "data-fh-density", "data-fh-radius", "data-fh-type"];
+/** A setting set as examples: the items, how to draw one in the set's frame, a picker holding all of them (one shown,
+ *  the levers choose), and the attributes that tell them apart (the levers that apply). */
+function settingSet(entries, frame, v) {
+  let items, wrap, virtual = false;
+  const split = entries.length === 1 ? childrenOf(entries[0].markup) : null;
+  if (entries.length > 1) {
+    items = entries.map((e) => String(e.markup).trim());
+    wrap = (m) => (frame && !m.includes(frame) ? `<div class="${frame}">${m}</div>` : m);
+  } else if (split && split.kids.length > 1) {
+    items = split.kids; virtual = true;
+    wrap = (m) => `${split.open}${m}${split.close}`;
+  } else {
+    items = [String(entries[0].markup).trim()]; wrap = (m) => m;
+  }
+  const attrOf = (m, a) => new RegExp(`^<[a-z][a-z0-9-]*\\b[^>]*\\s${a}="([^"]*)"`, "i").exec(m)?.[1];
+  const attrs = PICK_ATTRS.filter((a) => new Set(items.map((m) => attrOf(m, a)).filter(Boolean)).size > 1);
+  const names = items.map((m, k) => {
+    const named = /class="[^"]*__name[^"]*"[^>]*>([^<]+)</.exec(m)?.[1];
+    const tone = attrOf(m, "data-tone");
+    return (named ?? (tone ? tone.replace(/^./, (c) => c.toUpperCase()) : `Example ${k + 1}`)).trim();
+  });
+  const first = v ? Math.max(0, entries.findIndex((e) => e.id === v.id)) : 0;
+  const tag = (m, on) => m.replace(/^<([a-z][a-z0-9-]*)/i, `<$1 data-cv-item${on ? "" : " hidden"}`);
+  const picker = (fix) => {
+    const all = items.map((m, k) => tag(m, k === first)).join("\n");
+    return fix(entries.length > 1 ? `<div${frame ? ` class="${frame}"` : ""} data-cv-pick>${all}</div>` : split && split.kids.length > 1 ? `${split.open.replace(/>$/, " data-cv-pick>")}${all}${split.close}` : items[0]);
+  };
+  return { items, wrap, virtual, attrs, names, first, picker };
+}
+
 // Token families the CSS reads, from the token names (--fh-radius-sm reads Radius).
 const READS = [[/-(color|fill|tone)-|-neutral-/, "Neutral ramp and tones"], [/-size-/, "Size scale"], [/-(space|gap)-?/, "Space"], [/-density|-spacer/, "Density and spacers"],
   [/-radius-/, "Radius"], [/-(shadow|elevation)-/, "Elevation"], [/-(font|text|type|leading|tracking)-/, "Type"], [/-width-|-measure/, "Width tiers"]];
@@ -309,15 +359,14 @@ ${agentDialog()}
     // A tone only for markup that has none: a unit that sets its own tones inside (pricing tiers) keeps them.
     const withTone = (m) => (toned && !/\sdata-tone=/.test(m) ? m.replace(/^(\s*<[a-z][a-z0-9-]*)/, `$1 data-tone="${defaultTone}"`) : m);
     const render = (m, k) => inert(suffix(withTone(oneSize(m)), k));
-    const gs = (groups.length ? groups : [{ id: f.id, name, items: entries }]).map((g) => ({ id: g.id, name: g.name, items: g.items.map((e) => ({ id: e.id, name: e.name, path: vpath(g, e) || undefined, render: render(e.markup, `cvk-${e.id.replace(/\./g, "-")}`), one: render(single(e.markup), `cvo-${e.id.replace(/\./g, "-")}`), version: hist.get(e.id)?.version, status: shownStatus(e.id) })) }));
-    const mods = own ? [...new Set(entries.flatMap((e) => [...String(e.markup).matchAll(/\sclass="([^"]*)"/g)].flatMap((x) => x[1].split(/\s+/))).filter((c) => c.startsWith(`${own}--`)).map((c) => c.slice(own.length + 2)))] : [];
-    // A setting set shows the whole set, not one row: its rows inside the set's own frame (fh-spacer-grid), or the
-    // family markup as it is when that already holds the set (fh-radius-scale, fh-swatch-cards).
+    // A setting set (Rascode, 2026-11-28): the hero, Customize, States and Rules show one example, and the levers that
+    // name it pick which; every example is its own card in Variants. The examples are the set's variants, or, when
+    // the set is one piece of markup (fh-swatch-cards), the elements inside it. Each is drawn in the set's own frame.
     const frame = (f.stageClasses ?? [])[0];
-    const setMarkup = isSetting
-      ? (entries.length > 1 && frame && !String(entries[0].markup).includes(frame) ? `<div class="${frame}">\n${entries.map((e) => String(e.markup).trim()).join("\n")}\n</div>` : String(entries[0].markup))
-      : null;
-    const one = setMarkup ?? single(entries[0].markup);
+    const set = isSetting ? settingSet(entries, frame, v) : null;
+    const gs = (set?.virtual ? [{ id: f.id, name, items: set.items.map((m, k) => ({ id: `${f.id}·${set.names[k].toLowerCase().replace(/\W+/g, "-").replace(/^-|-$/g, "")}`, name: set.names[k], markup: set.wrap(m), virtual: true })) }] : groups.length ? groups : [{ id: f.id, name, items: entries }]).map((g) => ({ id: g.id, name: g.name, items: g.items.map((e) => ({ id: e.id, name: e.name, path: e.virtual ? undefined : vpath(g, e) || undefined, render: render(e.markup, `cvk-${e.id.replace(/\./g, "-")}`), one: render(single(e.markup), `cvo-${e.id.replace(/\./g, "-")}`), version: hist.get(e.id)?.version, status: shownStatus(e.id) })) }));
+    const mods = own ? [...new Set(entries.flatMap((e) => [...String(e.markup).matchAll(/\sclass="([^"]*)"/g)].flatMap((x) => x[1].split(/\s+/))).filter((c) => c.startsWith(`${own}--`)).map((c) => c.slice(own.length + 2)))] : [];
+    const one = set ? set.wrap(set.items[set.first]) : single(entries[0].markup);
     const firstMod = own ? (new RegExp(`class="[^"]*${own}--([\\w-]+)`).exec(one)?.[1] ?? "") : "";
     // Where it is used, as markup: usedBy() (small examples), else the first places in its used_by list, cut to the
     // element that holds the unit.
@@ -339,10 +388,11 @@ ${agentDialog()}
       id: f.id, key, scope: scopeName, name, noun,
       eyebrow: `${p.name ?? lf.name} · ${f.id} · ${(f.layer ?? kind).replace(/^./, (c) => c.toUpperCase())} ${scopeName}`,
       blurb: plain(lf.blurb), family: { id: lf.id, name: lf.name }, level: l, levelHex: LEVEL_HEX[l.key] ?? "#A78BFA", layer: f.layer ?? "", status, tier,
-      p, groups: gs, allItems: gs.flatMap((g) => g.items), variantCount: Math.max(items.length, 1),
+      p, groups: gs, allItems: gs.flatMap((g) => g.items), variantCount: set?.virtual ? set.items.length : Math.max(items.length, 1),
       group: scope ? { id: scope.g.id, name: scope.g.name, items: (v ? scope.siblings.map((x) => ({ id: x.id, name: x.name, path: variantPath(l, lf, scope.g, x), render: render(x.markup, `cvs-${x.id.replace(/\./g, "-")}`) })) : gs[0]?.items ?? []) } : null,
       primary: entries[0], markup: withTone(one), markupText: withTone(one).trim(), primaryLabel: plain(one).trim() || name,
-      heroMarkup: inert(suffix(withTone(one), `cvh-${key}`)), heroRender: render(one, `cvc-${key}`),
+      heroMarkup: set ? set.picker((m) => inert(suffix(m, `cvh-${key}`))) : inert(suffix(withTone(one), `cvh-${key}`)), heroRender: render(one, `cvc-${key}`),
+      setAttrs: set?.attrs ?? null,
       toned, defaultTone, modifiers: mods, defaultModifier: firstMod, rootClass: own, cssRule: baseRuleOf(files, own),
       usedMarkup: where, inert, suffix, levelRail: dropHeldLinks(header(l)),
       pager: { prev, next, kind: v ? "variant" : scope ? "group" : String(kind).toLowerCase() },

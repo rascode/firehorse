@@ -34,12 +34,30 @@ function setLever(page, key, value) {
 
 // The settings travel in the address (?size=xl&density=compress), the names the States section has always used.
 const IN_ADDRESS = new Set(["size", "density", "radius", "type"]);
+// A setting set holds every example and shows one: the one whose attributes match the levers' current steps
+// (tone → data-tone, size → data-fh-size…). An example without that attribute matches any step.
+function pickSet(page) {
+  const want = {};
+  for (const l of $$("[data-cv-lever]", page)) {
+    const attr = l.dataset.cvLever === "tone" ? "data-tone" : l.dataset.cvAttr;
+    const on = l.querySelector("[data-cv-set][data-on]");
+    if (attr && on) want[attr] = on.dataset.cvSet;
+  }
+  for (const set of $$("[data-cv-pick]", page)) {
+    const items = $$(":scope > [data-cv-item]", set);
+    const fits = (el) => Object.entries(want).every(([a, v]) => !el.hasAttribute(a) || el.getAttribute(a) === v);
+    const pick = items.find(fits) ?? items.find((el) => !el.hidden) ?? items[0];
+    for (const el of items) el.hidden = el !== pick;
+  }
+}
+
 function wireLevers(page) {
   page.addEventListener("click", (e) => {
     const b = e.target.closest("[data-cv-set]");
     if (!b) return;
     const l = b.closest("[data-cv-lever]");
     setLever(page, l.dataset.cvLever, b.dataset.cvSet);
+    pickSet(page);
     b.closest(".cv-sgc")?.blur();
     if (IN_ADDRESS.has(l.dataset.cvLever)) {
       const url = new URL(location.href);
@@ -52,6 +70,7 @@ function wireLevers(page) {
     const v = q.get(key);
     if (v && page.querySelector(`[data-cv-lever="${CSS.escape(key)}"] [data-cv-set="${CSS.escape(v)}"]`)) setLever(page, key, v);
   }
+  pickSet(page);
 }
 
 function wireCascade(page) {

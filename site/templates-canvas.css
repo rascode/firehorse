@@ -360,7 +360,7 @@
  * (a{color:inherit}, .cv-ccstep p, .cv-ddr p…) would beat the layered component styles. Every real unit (it carries
  * data-fh) and everything inside it rolls back to the Firehorse layers. The :not(#\#) lifts it over every board
  * rule; a rule example's own CSS sits in @layer cv.examples (unit-canvas.mjs), above Firehorse's, so it still applies. */
-:where(.cv-page) :is([data-fh], [data-fh] *):not(#\#) { all: revert-layer; }
+:where(.cv-page) :is([data-fh], [data-fh] *):not(#\#):not(.hx-meter *) { all: revert-layer; } /* the level rail is site chrome, styled below */
 
 .cv-lvstage--wide .cv-lvstage__in { zoom: var(--hz, .6); inline-size: 760px; } /* --hz set by unit-canvas.js */
 @media (max-width: 1240px) { .cv-lvstage--wide .cv-lvstage__in { zoom: var(--hz, .5); } }
@@ -462,3 +462,51 @@
 .cv-cb__tabs { min-inline-size: 0; overflow-x: auto; scrollbar-width: none; }
 .cv-cb__tabs :is(label, button) { flex: none; }
 .cv-ifc-pair .cv-ifc__t { font-size: 20px; }
+
+
+/* Page chrome on unit pages (Rascode, 2026-11-28): the boards' flat page. One flat black from the global header down,
+ * dark whatever the site's Light/Dark choice (the canvas is drawn dark), no backdrop grid, no side rules, and the
+ * level rail edge to edge with only the current level in colour. */
+html:has(.cv-page), html:has(.cv-page) body, html:has(.cv-page) .fh-page { background: #161616; color-scheme: dark; }
+html:has(.cv-page) .site-backdrop, html:has(.cv-page) .fh-page::before { display: none; }
+html:has(.cv-page) .site-bar { background: #161616; background-image: none; }
+.fh-section:has(> .cv-page) { padding-block: 0; }
+:is(.fh-main, .fh-section) > .cv-page { grid-column: full-start / full-end; }
+.cv-page .hx-meter { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0 12px; padding: 14px 40px; background: #161616; border-bottom: 1px dashed rgba(242,240,234,.14); }
+.cv-page .hx-meter a { justify-self: start; gap: 12px; padding: 0 12px 0 0; border-radius: 0; color: #8A8A8A; background: transparent; min-block-size: 38px; }
+.cv-page .hx-meter a::before { display: none; }
+.cv-page .hx-meter a > b { font-weight: 500; }
+.cv-page .hx-meter a:not([aria-current]) .fh-cube { background-color: transparent; color: inherit; min-inline-size: 0; padding-inline: 0; font-weight: 500; }
+.cv-page .hx-meter a:not([aria-current]):hover { color: #F2F0EA; }
+.cv-page .hx-meter a[aria-current] { justify-self: stretch; padding: 0 14px 0 0; border: 1px dashed rgba(242,240,234,.3); color: #F2F0EA; background: transparent; }
+.cv-page .hx-meter a[aria-current] .fh-cube { block-size: 38px; min-inline-size: 46px; border-radius: 0; }
+.cv-page .hx-meter a[aria-current] > b { font-weight: 700; }
+@media (max-width: 900px) { .cv-page .hx-meter { grid-template-columns: repeat(3, minmax(0, 1fr)); padding-inline: 20px; gap: 6px 10px; } }
+
+/* Build with Firehorse (Rascode, 2026-11-28): two cards that carry meaning, the cube and who it is for, what you
+ * get, and the header's square button (label, subheading, arrow). */
+.cv-bld { display: flex; flex-direction: column; gap: 16px; padding: 32px; border-color: color-mix(in oklab, var(--lv) 35%, rgba(242,240,234,.14)); background: linear-gradient(180deg, color-mix(in oklab, var(--lv) 7%, #161616), #161616 60%); }
+.cv-bld__hd { display: flex; align-items: center; gap: 14px; }
+.cv-bld__hd svg { flex: none; inline-size: 44px; block-size: 44px; }
+.cv-bld__eye { font-family: 'Geist Mono', ui-monospace, monospace; font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--lv); }
+.cv-bld .cv-fp-h2 { margin: 0; font-size: 28px; }
+.cv-bld .cv-fp-p { margin: 0; }
+.cv-bld__pts { display: flex; flex-direction: column; gap: 10px; margin: 4px 0 0; padding: 0; list-style: none; }
+.cv-bld__pts li { display: flex; align-items: baseline; gap: 12px; font-family: Geist, system-ui, sans-serif; font-size: 14.5px; line-height: 1.5; color: #D9D7D1; }
+.cv-bld__pts i { flex: none; inline-size: 7px; block-size: 7px; border-radius: 1px; background: var(--lv); transform: translateY(-1px); }
+.cv-bld__go { margin-block-start: auto; padding-block-start: 12px; }
+.cv-bld-pair { align-items: stretch; }
+
+/* Setting pages: one example per stage, at the stage's full width (a set like fh-swatch-cards sizes from its
+ * container, so its stage is a plain block, not a centring flex or grid); stages grow to their example. */
+[data-cv-setting] .cv-kc .cv-kc__slot { display: block; }
+[data-cv-setting] .cv-an .cv-an__c { position: relative; inset: auto; display: block; min-block-size: inherit; padding: 18px; }
+.cv-hunit--set .cv-hunit__in { inline-size: 340px; }
+.cv-lvstage--set .cv-lvstage__in { inline-size: 420px; }
+[data-cv-item][hidden] { display: none !important; }
+/* A set like fh-swatch-cards sizes itself from its container and collapses to nothing at an auto width, so on setting
+ * pages every stage's example is given the stage's width (above the real-unit rollback, which would reset it). */
+[data-cv-setting] :is(.cv-kc__slot, .cv-an__c, .cv-ccstep__stage > span) > *:not(#\#):not(#\#) { inline-size: 100%; }
+[data-cv-setting] .cv-ccstep__stage { flex-direction: column; align-items: stretch; justify-content: center; gap: 10px; block-size: auto; padding: 16px; }
+[data-cv-setting] .cv-ccstep__stage > span { display: block; inline-size: 100%; }
+.cv-bld .cv-fha.cv-fha--xl .cv-fha__d { opacity: 1; } /* the subheading at full strength: 10.5px text needs 4.5:1 */
