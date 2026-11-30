@@ -96,6 +96,7 @@ if (isMain && args.has("--report")) {
 // ── Write ──────────────────────────────────────────────────────────────────────────────────────────────────────
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const icon = (name) => `<i class="fh-icon fh-icon--${name}" aria-hidden="true"></i>`;
+const crumbNav = (parts, dot = "sx-dot") => `<nav class="sx-crumb" aria-label="Breadcrumb" data-schema="breadcrumb"><i class="${dot}" aria-hidden="true"></i><ol>${parts.map((p, i) => `<li>${i ? icon("chevron-right") : ""}${i === parts.length - 1 ? `<b aria-current="page">${p.label}</b>` : `<a href="${p.href}">${p.label}</a>`}</li>`).join("")}</ol></nav>`;
 const cube = (name, tone) => `<span class="fh-cube fh-cube--icon" data-tone="${tone}">${icon(name)}</span>`;
 const href = (l) => `/${l.key}/`;
 const label = (l) => l.v1 ? l.name : `${l.name} · soon`;
@@ -364,4 +365,4 @@ if (isMain && (args.has("--write") || args.has("--check"))) levels.forEach((l, i
 if (stale) process.exit(1);
 if (isMain) console.log(`✓ levels: ${levels.length} levels, ${levels.reduce((n, l) => n + (l.families?.length ?? 0), 0)} families, every ID issued and every slug a plain word`);
 
-export { levels, home, byKey, esc, icon, cube, label, href, statusBadge, header, footer, work };
+export { levels, home, byKey, esc, icon, crumbNav, cube, label, href, statusBadge, header, footer, work };
