@@ -43,11 +43,6 @@
     backdrop-filter: blur(var(--fh-blur-chrome));
   }
 
-  @container fh-app-dock scroll-state(stuck: top) {
-    .fh-app-dock__bar::before {
-      border-block-end-color: var(--fh-color-etch);
-      background-color: color-mix(in oklab, var(--fh-color-canvas) 86%, transparent);
-      backdrop-filter: blur(var(--fh-blur-chrome));
-    }
-  }
+  /* Native engage (scroll-state queries): src/edge/admin-dock.edge.css, in the built admin sheet only (see
+   * components/navigation/dock.css). From source, set data-active="true" while the dock is pinned. */
 }

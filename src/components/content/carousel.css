@@ -7,8 +7,9 @@
   /* —— Carousel ——
    * Scroll-snapping panels in the style of X media posts: swipe or
    * scroll, panels snap, and the current dot stretches into a bar.
-   * Chromium draws the dots natively with ::scroll-marker; the
-   * enhancer adds the same dots and a 1/N counter elsewhere.
+   * Chromium draws the dots natively with ::scroll-marker (src/edge/carousel.edge.css,
+   * in the built sheets only); the enhancer adds the same dots and a 1/N counter
+   * elsewhere, including wherever that file isn't loaded.
    *   <section class="fh-carousel" aria-roledescription="carousel" aria-label="…">
    *     <div class="fh-carousel__track" tabindex="0">
    *       <figure class="fh-carousel__slide" aria-label="1 of 4">…</figure> …
@@ -33,7 +34,6 @@
     scroll-behavior: smooth;
     scrollbar-width: none;
     border-radius: var(--fh-radius-lg);
-    scroll-marker-group: after;
 
     &::-webkit-scrollbar {
       display: none;
@@ -41,14 +41,6 @@
 
     &:focus-visible {
       outline-offset: 3px;
-    }
-
-    /* Native dots (Chromium 135+) */
-    &::scroll-marker-group {
-      display: flex;
-      justify-content: center;
-      gap: var(--fh-gap-bound);
-      padding-block-start: var(--fh-inset-tight);
     }
   }
 
@@ -61,22 +53,6 @@
     border-radius: var(--fh-radius-lg);
     background-color: var(--fh-color-surface);
     scroll-snap-align: start;
-
-    &::scroll-marker {
-      content: "";
-      inline-size: 0.45rem;
-      block-size: 0.45rem;
-      border-radius: var(--fh-radius-pill);
-      background-color: color-mix(in oklab, var(--fh-color-text) 28%, transparent);
-      transition:
-        inline-size var(--fh-duration-base) var(--fh-ease-out),
-        background-color var(--fh-duration-base) var(--fh-ease-standard);
-    }
-
-    &::scroll-marker:target-current {
-      inline-size: 1.25rem;
-      background-color: var(--fh-color-text);
-    }
   }
 
   /* Wider slots show a peek of the next panel. */

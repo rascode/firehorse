@@ -1,0 +1,43 @@
+/*
+ * Firehorse — Carousel (CAR), native dots
+ * edge · layer fh.components · see components/content/carousel.css
+ *
+ * Chromium 135+ draws the dots itself with ::scroll-marker. Kept out of the source entry (firehorse.css) for
+ * bundlers that don't accept ::scroll-marker yet (Turbopack); the built sheets include it. --fh-edge-markers tells
+ * the enhancer these rules are loaded; without them it draws the dots itself.
+ */
+
+@layer fh.components {
+  :root {
+    --fh-edge-markers: 1;
+  }
+
+  .fh-carousel__track {
+    scroll-marker-group: after;
+
+    &::scroll-marker-group {
+      display: flex;
+      justify-content: center;
+      gap: var(--fh-gap-bound);
+      padding-block-start: var(--fh-inset-tight);
+    }
+  }
+
+  .fh-carousel__slide {
+    &::scroll-marker {
+      content: "";
+      inline-size: 0.45rem;
+      block-size: 0.45rem;
+      border-radius: var(--fh-radius-pill);
+      background-color: color-mix(in oklab, var(--fh-color-text) 28%, transparent);
+      transition:
+        inline-size var(--fh-duration-base) var(--fh-ease-out),
+        background-color var(--fh-duration-base) var(--fh-ease-standard);
+    }
+
+    &::scroll-marker:target-current {
+      inline-size: 1.25rem;
+      background-color: var(--fh-color-text);
+    }
+  }
+}

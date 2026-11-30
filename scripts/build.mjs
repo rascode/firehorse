@@ -13,6 +13,8 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 execFileSync(process.execPath, [join(root, "scripts/export-rig.mjs")], { stdio: "inherit" });
 // Dependency gate: only approved packages, and src imports nothing from outside Firehorse.
 execFileSync(process.execPath, [join(root, "scripts/check-deps.mjs")], { stdio: "inherit" });
+// Edge gate: syntax Turbopack can't parse (scroll-state(), ::scroll-marker, :stuck) stays in src/edge/.
+execFileSync(process.execPath, [join(root, "scripts/check-edge.mjs")], { stdio: "inherit" });
 // Build gates from Helm: refresh site/gates.json now; they are checked once the Index is written (below).
 execFileSync(process.execPath, [join(root, "scripts/export-gates.mjs")], { stdio: "inherit" });
 // Every public unit's states (ST2): the States section of each unit page and the states the agent docs list.
@@ -39,6 +41,19 @@ function build(entry, out, targets, minify) {
   return code.length;
 }
 
+// Edge rules (src/edge/edge.css): CSS some bundlers can't parse yet (scroll-state() queries, ::scroll-marker). The
+// source entries leave them out so Turbopack can read Firehorse's source; every built sheet gets them appended here,
+// so dist/ is unchanged for the sites that use it.
+const edgeEntry = join(src, "edge/edge.css");
+const adminEdgeEntry = join(src, "edge/admin-dock.edge.css");
+function appendEdge(out, edge, targets, minify, visitor = rebaseArt) {
+  const { code, warnings } = bundle({ filename: edge, targets, minify, sourceMap: false, visitor });
+  for (const w of warnings) if (!/scroll-(marker|button)/.test(w.message)) console.warn(`warn ${basename(edge)}: ${w.message}`);
+  const joined = Buffer.concat([readFileSync(out), Buffer.from("\n"), Buffer.from(code)]);
+  writeFileSync(out, joined);
+  return joined.length;
+}
+
 const sizes = {};
 // —— Two builds (scripts/builds.mjs) ——
 // Full, under dist/full/: everything in src, admin included (Helm, rascode.dev and the UI audit import it).
@@ -56,12 +71,15 @@ const { plan, publicEntry, stripHeld, rebaseArt, bundleFrom, PUBLIC_ENTRY } = aw
 const full = join(dist, "full");
 mkdirSync(full, { recursive: true });
 const entry = join(src, "firehorse.css");
-sizes["full/firehorse.css"] = build(entry, join(full, "firehorse.css"), modern, false);
-sizes["full/firehorse.min.css"] = build(entry, join(full, "firehorse.min.css"), modern, true);
-sizes["full/firehorse.compat.min.css"] = build(entry, join(full, "firehorse.compat.min.css"), compat, true);
+for (const [name, targets, minify] of [["firehorse.css", modern, false], ["firehorse.min.css", modern, true], ["firehorse.compat.min.css", compat, true]]) {
+  build(entry, join(full, name), targets, minify);
+  sizes[`full/${name}`] = appendEdge(join(full, name), edgeEntry, targets, minify);
+}
 // Admin category: operator UI, its own stylesheet (load after firehorse.css), in the full build only.
-sizes["full/admin.css"] = build(join(src, "admin/admin.css"), join(full, "admin.css"), modern, false);
-sizes["full/admin.min.css"] = build(join(src, "admin/admin.css"), join(full, "admin.min.css"), modern, true);
+for (const [name, minify] of [["admin.css", false], ["admin.min.css", true]]) {
+  build(join(src, "admin/admin.css"), join(full, name), modern, minify);
+  sizes[`full/${name}`] = appendEdge(join(full, name), adminEdgeEntry, modern, minify);
+}
 // Public: the generated entry (left-out files commented out), held rules stripped as it bundles.
 const p = plan();
 const pubCss = publicEntry(p);
@@ -70,7 +88,9 @@ async function buildPublic(out, targets, minify) {
   const { code, warnings } = await bundleFrom(PUBLIC_ENTRY, pubCss, { targets, minify, visitor: { ...stripHeld(p.heldClasses, stats), ...rebaseArt } });
   for (const w of warnings) if (!/scroll-(marker|button)/.test(w.message)) console.warn(`warn firehorse.css (public): ${w.message}`);
   writeFileSync(out, code);
-  return { size: code.length, stats };
+  // The edge rules of held families are stripped the same way.
+  const size = appendEdge(out, edgeEntry, targets, minify, { ...stripHeld(p.heldClasses, { rules: 0, selectors: 0 }), ...rebaseArt });
+  return { size, stats };
 }
 let stripped;
 sizes["firehorse.css"] = (stripped = await buildPublic(join(dist, "firehorse.css"), modern, false)).size;

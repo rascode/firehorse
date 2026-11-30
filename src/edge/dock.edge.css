@@ -1,0 +1,53 @@
+/*
+ * Firehorse — Dock (DCK), native engage
+ * edge · layer fh.components · see components/navigation/dock.css
+ *
+ * Engages the dock with scroll-state container queries, no JavaScript. Kept out of the source entry
+ * (firehorse.css) because some bundlers can't parse scroll-state() yet (Turbopack); the built sheets in
+ * dist/ include it. Without it, the enhancer engages the dock with data-active="true".
+ */
+
+@layer fh.components {
+  @container scroll-state(stuck: top) {
+    .fh-dock__title {
+      max-inline-size: min(48cqi, 36rem);
+      opacity: 1;
+      translate: 0 0;
+    }
+
+    .fh-dock :is(.fh-cubes, .fh-chips) {
+      opacity: 1;
+      visibility: visible;
+      translate: 0 0;
+      transition-delay: 0.1s, 0.1s, 0s;
+    }
+
+    .fh-dock__actions .fh-button--etched {
+      --_bg: var(--fh-color-primary);
+      --_fg: var(--fh-color-on-primary);
+      /* Depth comes from the theme's button style (data-fh-button), like every other CTA. */
+      --_shadow: var(--fh-button-shadow, none);
+      --_shadow-hover: var(--fh-button-shadow-hover, var(--_shadow));
+      --_shadow-active: var(--fh-button-shadow-active, var(--_shadow));
+
+      transition-delay: 0.35s;
+    }
+  }
+
+  /* The scroll-state container can't style itself, so when stuck its
+   * surface is painted by the bar's ::after, widened from the content
+   * column to the frame's full width. */
+  @container scroll-state(stuck: top) {
+    .fh-dock__bar::after {
+      content: "";
+      position: absolute;
+      inset-block: 0;
+      inset-inline: calc((100% - 100cqi) / 2);
+      z-index: var(--fh-z-under);
+      border-block-end: var(--fh-border-thin) var(--fh-card-border-style, solid) color-mix(in oklab, var(--fh-color-text) 12%, transparent);
+      background-color: color-mix(in oklab, var(--fh-color-canvas) 92%, transparent);
+      backdrop-filter: blur(var(--fh-blur-chrome));
+      pointer-events: none;
+    }
+  }
+}
