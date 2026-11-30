@@ -27730,6 +27730,41 @@
     min-block-size: 16rem;
   }
 
+  .fh-tpl__specimen, .fh-tpl__markup, .fh-tpl__index, .fh-tpl__next {
+    gap: var(--fh-tpl-gap, var(--fh-gap-sectioned));
+    align-content: start;
+    min-inline-size: 0;
+    display: grid;
+  }
+
+  .fh-tpl__pager {
+    gap: var(--fh-gap-related);
+    flex-wrap: wrap;
+    min-inline-size: 0;
+    display: flex;
+
+    & > [rel="next"] {
+      margin-inline-start: auto;
+    }
+  }
+
+  .fh-tpl__specimen .fh-panel-section__stage {
+    --fh-panel-section-stage-min: var(--fh-tpl-stage, 12rem);
+  }
+
+  .fh-tpl--view > .fh-tpl__specimen .fh-panel-section__stage {
+    --fh-panel-section-stage-min: var(--fh-tpl-stage, 24rem);
+  }
+
+  .fh-tpl--reading > :is(.fh-tpl__header, .fh-tpl__nav, .fh-tpl__body, .fh-tpl__next) {
+    inline-size: min(100%, var(--fh-tpl-measure, 44rem));
+    justify-self: center;
+  }
+
+  .fh-tpl--demo > .fh-tpl__body {
+    display: block;
+  }
+
   .fh-metrics--four {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }

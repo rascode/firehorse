@@ -5,7 +5,8 @@
 
 @layer fh.components {
   /* —— Page templates ——
-   * Five fixed layouts for the content of a page, placed in the fh-main of
+   * Fixed layouts for the content of a page (five for app pages, seven for
+   * a docs site, below), placed in the fh-main of
    * the page shell. A template is the order and spacing of its regions;
    * the regions hold Firehorse parts (fh-record, fh-metrics, fh-dt,
    * fh-section-card, fh-panel-section, fh-notice). A page picks one
@@ -226,6 +227,57 @@
   .fh-tpl--empty > .fh-tpl__body {
     place-content: center;
     min-block-size: 16rem;
+  }
+
+  /* —— Docs site templates (TPL-1.8 to 1.14) ——
+   * The pages of a design system's own site, one per depth of its level
+   * tree and one per kind of page outside it. Regions, in order:
+   *   variant  header · pager · specimen · markup · body (the unit sections)
+   *   family   header · pager · specimen (every variant) · index (its groups) · body
+   *   group    header · pager · index (its variants) · body
+   *   level    header · nav (the levels) · facts · filters · index (its families) · body
+   *   reading  header · nav (on this page, optional) · body (one prose column) · next
+   *   view     header (the levers set, as chips) · specimen · facts (each lever)
+   *   demo     header · body (the demo's own layout)
+   * The header's eyebrow says where the page sits (a site draws its
+   * breadcrumb there). The pager is the previous and next sibling, one
+   * link each side. Knobs:
+   * --fh-tpl-measure (the reading column, 44rem), --fh-tpl-stage (the
+   * specimen's least height, 12rem; 24rem on a view). */
+  .fh-tpl__specimen,
+  .fh-tpl__markup,
+  .fh-tpl__index,
+  .fh-tpl__next {
+    display: grid;
+    gap: var(--fh-tpl-gap, var(--fh-gap-sectioned));
+    align-content: start;
+    min-inline-size: 0;
+  }
+
+  .fh-tpl__pager {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--fh-gap-related);
+    min-inline-size: 0;
+
+    & > [rel="next"] { margin-inline-start: auto; }
+  }
+
+  .fh-tpl__specimen .fh-panel-section__stage {
+    --fh-panel-section-stage-min: var(--fh-tpl-stage, 12rem);
+  }
+
+  .fh-tpl--view > .fh-tpl__specimen .fh-panel-section__stage {
+    --fh-panel-section-stage-min: var(--fh-tpl-stage, 24rem);
+  }
+
+  .fh-tpl--reading > :is(.fh-tpl__header, .fh-tpl__nav, .fh-tpl__body, .fh-tpl__next) {
+    inline-size: min(100%, var(--fh-tpl-measure, 44rem));
+    justify-self: center;
+  }
+
+  .fh-tpl--demo > .fh-tpl__body {
+    display: block;
   }
 
   /* —— Landing metric row (TMR) ——

@@ -77,6 +77,55 @@
       "class": "fh-tpl fh-tpl--empty",
       "regions": ["header (fh-record)", "nav (fh-tpl__nav, optional)", "body (one fh-notice with an action)"],
       "use": "An area with nothing in it yet."
+    },
+    "variant": {
+      "id": "TPL-1.8",
+      "members": ["REC", "CHP", "BTN", "SCT", "SEC"],
+      "class": "fh-tpl fh-tpl--variant",
+      "regions": ["header (fh-record: the breadcrumb in its eyebrow row, the name, one line, chips for the ID, status and tier, the send and copy actions)", "pager (the previous and next variant of the group)", "specimen (one Stage section: the variant, live)", "markup (one Code section: the markup to copy)", "body (the ten unit sections in order: identity, facets, how it is built, states, best practices, do and don't, levers and tokens, composition, capabilities, for agents)"],
+      "use": "Level 4 of a level tree: one variant."
+    },
+    "family": {
+      "id": "TPL-1.9",
+      "members": ["REC", "CHP", "BTN", "SCT", "SEC", "DTB-2", "REF"],
+      "class": "fh-tpl fh-tpl--family",
+      "regions": ["header (fh-record: the breadcrumb, the name, one line, chips for the ID and the group and variant counts)", "pager (the previous and next family of the level)", "specimen (one plate per variant, the picked one large)", "index (the groups and their variants, each a link to its page)", "body (the ten unit sections, then how to use it and what changing it once changes)"],
+      "use": "Level 2 of a level tree: one family."
+    },
+    "group": {
+      "id": "TPL-1.10",
+      "members": ["REC", "CHP", "DTB-2", "REF", "SEC"],
+      "class": "fh-tpl fh-tpl--group",
+      "regions": ["header (fh-record: the breadcrumb, the name, chips for the ID and the variant count)", "pager (the previous and next group of the family)", "index (its variants, each live and a link to its page)", "body (the ten unit sections for the group)"],
+      "use": "Level 3 of a level tree: one group."
+    },
+    "level": {
+      "id": "TPL-1.11",
+      "members": ["REC", "BTN", "TPL-1.6", "TAB", "CHP", "DTB-2", "REF", "SEC"],
+      "class": "fh-tpl fh-tpl--level",
+      "regions": ["header (fh-record: the breadcrumb, the level's name and line, the send action)", "nav (fh-tpl__nav, optional: the levels, this one current)", "facts (fh-tpl__facts: families, groups, variants, what it is made of)", "filters (search and the family groups)", "index (its families, each live and a link to its page)", "body (fh-section-card: levers, facets, the level above, what changing one part changes)"],
+      "use": "Level 1 of a level tree: a level or a category landing."
+    },
+    "reading": {
+      "id": "TPL-1.12",
+      "members": ["REC", "TAB", "SEC"],
+      "class": "fh-tpl fh-tpl--reading",
+      "regions": ["header (fh-record: the breadcrumb, the title, the lede, the date and reading time in fh-record__meta)", "nav (fh-tpl__nav, optional: on this page)", "body (one fh-prose column at the reading measure)", "next (fh-section-card: what to read next)"],
+      "use": "A page to read: a guide, a post, docs prose."
+    },
+    "view": {
+      "id": "TPL-1.13",
+      "members": ["REC", "CHP", "BTN", "SCT", "REF"],
+      "class": "fh-tpl fh-tpl--view",
+      "regions": ["header (fh-record: the variant's name, the levers its address sets as chips, a link back to the variant)", "specimen (one Stage section: the variant alone, large)", "facts (fh-tpl__facts: each lever and its value)"],
+      "use": "Level 5 of a level tree: a variant with levers set by its address."
+    },
+    "demo": {
+      "id": "TPL-1.14",
+      "members": ["REC", "CHP", "BTN", "EMP"],
+      "class": "fh-tpl fh-tpl--demo",
+      "regions": ["header (fh-record: the demo's name, a Demo chip, a link back)", "body (the demo, in its own layout)"],
+      "use": "A concept or demo built with the system, not a part of it."
     }
   },
   "cells": {

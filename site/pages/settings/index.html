@@ -23,7 +23,7 @@
 <section class="sx-hero sx-bp" aria-labelledby="lv-title">
 <span class="sx-cross" style="inset-inline-start: 45px; inset-block-start: 45px"></span><span class="sx-cross" style="inset-inline-end: 45px; inset-block-start: 45px"></span><span class="sx-cross" style="inset-inline-start: 45px; inset-block-end: 45px"></span><span class="sx-cross" style="inset-inline-end: 45px; inset-block-end: 45px"></span>
 <div class="sx-hero__copy">
-<div><span class="sx-crumb"><i class="sx-dot" aria-hidden="true"></i><a href="/">Firehorse</a><i class="fh-icon fh-icon--chevron-right" aria-hidden="true"></i><b>Settings</b></span></div>
+<div><nav class="sx-crumb" aria-label="Breadcrumb" data-schema="breadcrumb"><i class="sx-dot" aria-hidden="true"></i><ol><li><a href="/">Firehorse</a></li><li><i class="fh-icon fh-icon--chevron-right" aria-hidden="true"></i><b aria-current="page">Settings</b></li></ol></nav></div>
 <h1 class="sx-display" id="lv-title" style="--lv-display: 184px">Settings<span>.</span></h1>
 <p class="sx-lede">The decisions under everything. <b>Settings</b> set once and read by every segment.</p>
 <div class="sx-acts" data-fh-size="md"><button class="fh-button fh-button--etched" type="button" data-lv-agents-open aria-haspopup="dialog"><i class="fh-icon fh-icon--send" aria-hidden="true"></i>Send to an agent</button><a class="fh-button fh-button--ghost" href="/agent/index.md">Open the Index</a></div><p id="agent-prompt" hidden>Build with the Firehorse settings (SPC, SZS, DEN, WTR, NEU, TON, TYP, RAD, ELV). Read https://firehorse.design/llms.txt first and use only fh-* classes and --fh-* tokens.</p>
@@ -88,7 +88,7 @@
 </tr></tbody>
 </table></div>
 </section>
-<main class="sx-body">
+<section class="sx-body" aria-label="Settings settings">
 <div class="sx-tools"><div data-fh-size="md"><div class="fh-segment" role="group" aria-label="Filter settings" data-lv-filter><button type="button" aria-pressed="true" data-lv-group="">All <b>9</b></button><button type="button" aria-pressed="false" data-lv-group="colour">Colour and type <b>3</b></button><button type="button" aria-pressed="false" data-lv-group="space">Space and size <b>4</b></button><button type="button" aria-pressed="false" data-lv-group="shape">Shape <b>2</b></button></div></div><div class="sx-tools-r"><label class="sx-search" data-fh-size="sm"><span class="lv-sr">Search settings</span><input class="fh-input" type="search" placeholder="Search settings" data-lv-search></label></div></div>
 <div class="sx-grid" data-lv-grid>
 <a href="/settings/spacing/" class="sx-tile" data-lv-group="space" data-lv-name="space spc spacing">
@@ -138,7 +138,7 @@
 </a>
 </div>
 <p class="sx-empty" data-lv-empty hidden>Nothing matches. Clear the search or pick All.</p>
-</main>
+</section>
 <section class="up sx-bp" aria-label="Up one level: Segments" data-fh-release-for="/segments/" data-lv-up="violet"><div class="up-l"><div><span class="sx-mono">Up one level · 02</span><h2>Segments</h2><p>Settings put to work. A button reads the space, size, radius and tone settings; change a setting and every segment that reads it follows.</p></div><div data-fh-size="md"><a class="fh-button fh-button--etched" href="/segments/">See the segments</a></div></div>
 <div class="up-r"><a class="up-card" href="/segments/"><div class="sx-stage" data-fh-size="md"><span class="sx-mono sx-stage__id">BTN-1.1</span><span class="fh-button">Discuss a project</span></div><div class="sx-blk"><span class="fh-cube fh-cube--icon" data-tone="teal"><i class="fh-icon fh-icon--mouse-pointer-click" aria-hidden="true"></i></span><div><h3>Button</h3><p>Solid, Soft, Etched and Ghost.</p></div></div><div class="up-made"><span class="sx-mono">Made of</span><span data-fh-size="sm" class="lv-row"><span class="fh-badge fh-badge--label">Space</span><span class="fh-badge fh-badge--label">Radius</span><span class="fh-badge fh-badge--label">Tone</span></span></div></a><a class="up-card" href="/segments/"><div class="sx-stage" data-fh-size="md"><span class="sx-mono sx-stage__id">BDG</span><span class="fh-badge fh-badge--label" data-tone="violet">Pro</span><span class="fh-badge fh-badge--label" data-tone="lime">Live</span></div><div class="sx-blk"><span class="fh-cube fh-cube--icon" data-tone="violet"><i class="fh-icon fh-icon--tag" aria-hidden="true"></i></span><div><h3>Badge</h3><p>Label, count, dot and key.</p></div></div><div class="up-made"><span class="sx-mono">Made of</span><span data-fh-size="sm" class="lv-row"><span class="fh-badge fh-badge--label">Type</span><span class="fh-badge fh-badge--label">Tone</span></span></div></a><a class="up-card up-all sx-bp" href="/segments/"><span class="sx-mono">02 · Segments</span><div><h3>Every segment, A to Z</h3><p>Seventeen segments, each on one rail of the size scale.</p></div><span data-fh-size="sm"><span class="fh-button fh-button--pill">Open the list</span></span></a></div></section>
 <section class="sx-band"><div><span class="sx-mono">Change a setting, everything follows</span><h2 class="sx-h2">One value. Every segment that reads it.</h2><p class="sx-p">Settings are the only place a raw value lives. Segments read them by name, so a theme is just a different set of setting values.</p></div>

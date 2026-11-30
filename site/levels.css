@@ -58,6 +58,8 @@ body:has(.lv) .fh-main { padding: 0; margin: 0; }
 .sx-hero{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 660px;gap:24px;padding:64px var(--lv-pad) 72px;border-bottom:1px dashed var(--fh-color-etch-soft)}
 .sx-hero__copy{position:relative;display:flex;flex-direction:column;justify-content:center;min-inline-size:0}
 .sx-crumb{display:inline-flex;align-items:center;gap:10px;padding:7px 14px;border:1px dashed var(--fh-color-etch);border-radius:999px;font-family:var(--fh-font-mono);font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--fh-color-text-subtle);background:var(--fh-color-canvas)}
+.sx-crumb ol{display:contents;list-style:none;margin:0;padding:0}
+.sx-crumb li{display:inline-flex;align-items:center;gap:10px}
 .sx-crumb a{text-decoration:none}
 .sx-crumb a:hover{color:var(--fh-color-text-strong)}
 .sx-crumb b{color:var(--fh-color-text-strong);font-weight:600}
@@ -646,6 +648,28 @@ body:has(.lv) .site-bar{background:var(--fh-color-canvas)}
 .st-cell .vp-cell-h small{font-size:12px;color:var(--fh-color-text-muted)}
 .st-cell .st-aria{margin-block-start:8px}
 .st-says{margin:6px 0 0;font-size:13px}
+/* The interface pair (#237, scripts/unit-page.mjs): after the hero, the unit by API (developers) and by MCP (agents). */
+.up-pair__cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px dashed var(--fh-color-etch);border-radius:14px}
+.up-pair__col{display:flex;flex-direction:column;gap:16px;padding:24px;min-inline-size:0}
+.up-pair__col + .up-pair__col{border-inline-start:1px dashed var(--fh-color-etch-soft)}
+.up-pair__h{display:flex;align-items:center;gap:12px}
+.up-pair__h h3{margin:0;font-size:20px;font-weight:650;letter-spacing:-.02em;line-height:1.2;color:var(--fh-color-text-strong)}
+.up-pair__h h3 small{display:block;font-family:var(--fh-font-mono);font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--fh-color-text-muted)}
+.up-pair__note{margin:0;font-size:13px;color:var(--fh-color-text-muted)}
+.up-pair .sx-tbl-r{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}
+.up-pair__ops summary{cursor:pointer;padding-block:4px;color:var(--fh-color-text-muted)}
+.up-pair__ops[open] summary{margin-block-end:10px}
+.up-tools{gap:6px}
+.up-tools code{font-family:var(--fh-font-mono);font-size:11px}
+@media (max-width: 900px) { .up-pair__cols{grid-template-columns:1fr} .up-pair__col + .up-pair__col{border-inline-start:0;border-top:1px dashed var(--fh-color-etch-soft)} }
+/* Code in every section (#237): the operation that reads it, by REST and by MCP. */
+.up-api{display:grid;gap:10px;margin-block-start:24px;padding-block-start:16px;border-top:1px dashed var(--fh-color-etch-soft)}
+.up-api__code{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px}
+.up-api .sx-code-h{min-block-size:36px}
+.up-api .sx-code-b{padding:14px 18px}
+/* Empty sections show (#237): Notice EMP-2.1, the section's cube, the reason, what's coming, a way to its code. */
+.up-empty{margin-block:8px 16px}
+.up-empty .fh-notice__text{max-inline-size:60ch}
 .vp-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
 .vp-li{display:flex;align-items:baseline;gap:10px;padding:14px 16px;border:1px dashed var(--fh-color-etch);border-radius:12px;text-decoration:none;color:inherit;background:var(--fh-color-surface)}
 .vp-li:hover{border-color:var(--fh-color-text-subtle)}
@@ -799,7 +823,8 @@ a.fam-stage--link:focus-visible{outline:2px solid var(--fh-color-text-strong);ou
 .cat-rail__head .sx-p{margin:0;font-size:13px;color:var(--fh-color-text-muted)}
 .cat-levers__rows{display:flex;flex-direction:column;gap:14px}
 .cat-lever{display:flex;flex-direction:column;gap:8px}
-.cat-lever__k{color:var(--fh-color-text-muted);letter-spacing:.06em;text-transform:uppercase;font-size:11px}
+.cat-lever .cat-lever__k{color:var(--fh-color-text-strong);letter-spacing:.06em;text-transform:uppercase;font-size:11px}
+.cat-lever .cat-lever__k code{color:var(--fh-color-text-muted)}
 .cat-lever .fh-chips{display:flex;flex-wrap:wrap;gap:6px}
 .cat-lever .fh-chip{cursor:pointer;border:1px solid var(--fh-color-etch);background:var(--fh-color-canvas);color:var(--fh-color-text);padding:5px 10px;border-radius:999px;font:inherit;font-size:12px;font-weight:500}
 .cat-lever .fh-chip:hover{border-color:color-mix(in oklab,var(--lv) 50%,var(--fh-color-etch))}
