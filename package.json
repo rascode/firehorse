@@ -91,6 +91,11 @@
       "default": "./dist/firehorse.js"
     },
     "./schema/mappings.json": "./schema/mappings.json",
+    "./schema/page-templates.json": "./schema/page-templates.json",
+    "./page-templates": {
+      "types": "./schema/page-templates.d.ts",
+      "default": "./schema/page-templates.mjs"
+    },
     "./admin.css": {
       "development": "./src/admin/admin.css",
       "default": "./dist/full/admin.css"
