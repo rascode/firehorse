@@ -294,7 +294,8 @@ ready(() => {
   }
 
   /* —— 3. Carousel fallback —— */
-  const nativeMarkers = CSS.supports?.("selector(::scroll-marker)");
+  // Native dots need the browser and the edge rules (src/edge/carousel.edge.css, in the built sheets).
+  const nativeMarkers = CSS.supports?.("selector(::scroll-marker)") && getComputedStyle(root).getPropertyValue("--fh-edge-markers").trim() === "1";
   for (const car of document.querySelectorAll(".fh-carousel")) {
     const track = car.querySelector(".fh-carousel__track");
     const slides = track ? [...track.children] : [];
