@@ -1,10 +1,18 @@
-// Firehorse docs, live: builds the site (npm run site), serves site/dist and rebuilds on a change.
+// Firehorse docs, live: builds the site, serves site/dist and rebuilds on a change.
 //   node scripts/site-dev.mjs [--port 3030]   (npm run site:dev; pnpm dev runs it on 3030 in the platform)
 // A change under src/ rebuilds the library first (npm run build), then the site; a change to the docs (site/,
 // scripts/, release.json, schema/) rebuilds the site only. Pro pages and Pro source (../firehorse-pro) are watched
 // when Pro is beside Firehorse. Reload the page to see the result; the server answers 503 while a build runs.
+//
+// Lighter than publishing (Helm #241, 2026-12-01; a save used to run all of `npm run site`, about 59 s):
+// - A saved site/*.css or site/*.js file, or a file under site/img/ or site/fonts/, that the build already copied
+//   into site/dist is copied again on its own: no page rebuild. The server sends no-cache, so a reload shows it.
+// - Anything else runs DEV_SITE: the generators the pages are built from, site.mjs (which also writes The Stable and
+//   the 404 page), the email previews and the npm tarball (pages link to it), about 31 s. It skips what only
+//   publishing and CI need: the levels and unit-page checks, schema --write, the link report, and the second run of
+//   stable.mjs and not-found.mjs. Run `npm run site` for the full publish build.
 import http from "node:http";
-import { createReadStream, existsSync, statSync, watch } from "node:fs";
+import { copyFileSync, createReadStream, existsSync, statSync, watch } from "node:fs";
 import { spawn } from "node:child_process";
 import { dirname, extname, join, normalize, relative } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -25,12 +33,25 @@ let building = false;
 let lastEnd = 0;
 let pending = null; // "lib" (library + site) or "site"
 const sh = (command) => new Promise((done) => spawn(command, { cwd: root, shell: true, stdio: "inherit" }).on("close", (code) => done(code ?? 1)));
+// The dev build: `npm run site` without the publish-only steps (see the note at the top). site.mjs wipes site/dist,
+// so the email previews and the tarball run after it.
+const DEV_SITE = [
+  "node scripts/gen-horse.mjs", "node scripts/gen-index.mjs", "node scripts/agent-docs.mjs", "node scripts/patterns-docs.mjs",
+  "node scripts/templates.mjs", "node scripts/site.mjs", "node scripts/email-previews.mjs", "node scripts/pack-site.mjs",
+].join(" && ");
+/** site/x.css → site/dist/x.css when the build copies it there unchanged (site.mjs: top-level site/*.css and *.js,
+ * site/img/**, site/fonts/**). Anything else, or a file the build hasn't placed yet, returns null: rebuild. */
+const assetTarget = (rel) => {
+  if (!/^site\/([^/]+\.(css|js)|(img|fonts)\/.+)$/.test(rel)) return null;
+  const target = join(out, rel.slice("site/".length));
+  return existsSync(join(root, rel)) && existsSync(target) ? target : null;
+};
 async function build(kind, why) {
   if (building) { pending = pending === "lib" || kind === "lib" ? "lib" : "site"; return; }
   building = true;
   const started = Date.now();
   console.log(`\n[site-dev] ${kind === "lib" ? "library + site" : "site"} build (${why})`);
-  const code = (kind === "lib" && (await sh("npm run build"))) || (await sh("npm run site"));
+  const code = (kind === "lib" && (await sh("npm run build"))) || (await sh(DEV_SITE));
   console.log(code ? `[site-dev] build failed (exit ${code}); serving what is there` : `[site-dev] built in ${((Date.now() - started) / 1000).toFixed(1)} s · http://127.0.0.1:${port}`);
   building = false;
   lastEnd = Date.now();
@@ -60,6 +81,11 @@ for (const [path, kind] of watched) {
     // The build itself writes into watched folders (agent/*.md, generated pages, themes): ignore what happens
     // while it runs and just after, or every build would start the next one.
     if (building || Date.now() - lastEnd < 1500 || rel.startsWith("site/dist") || rel.includes("node_modules")) return;
+    const target = kind === "site" ? assetTarget(rel) : null;
+    if (target) {
+      try { copyFileSync(join(root, rel), target); console.log(`[site-dev] ${rel} copied, no rebuild · reload to see it`); return; }
+      catch { /* fall through to a rebuild */ }
+    }
     queued = queued === "lib" || kind === "lib" ? "lib" : "site";
     clearTimeout(timer);
     timer = setTimeout(() => { const k = queued; queued = null; build(k, rel); }, 300);
