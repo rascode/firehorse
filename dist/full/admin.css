@@ -1942,15 +1942,6 @@
     backdrop-filter: blur(var(--fh-blur-chrome));
   }
 
-  @container fh-app-dock scroll-state(stuck: top) {
-    .fh-app-dock__bar:before {
-      border-block-end-color: var(--fh-color-etch);
-      background-color: color-mix(in oklab, var(--fh-color-canvas) 86%, transparent);
-      -webkit-backdrop-filter: blur(var(--fh-blur-chrome));
-      backdrop-filter: blur(var(--fh-blur-chrome));
-    }
-  }
-
   .fh-app-empty {
     --_title: var(--fh-empty-title, var(--fh-type-h5));
     --_title-weight: var(--fh-empty-title-weight, var(--fh-weight-bold));
@@ -2853,6 +2844,17 @@
   @container fh-app (inline-size >= 48rem) {
     .fh-app.fh-app--rail > .fh-app__side[popover]:not(:popover-open) {
       display: block;
+    }
+  }
+}
+
+@layer fh.components {
+  @container fh-app-dock scroll-state(stuck: top) {
+    .fh-app-dock__bar:before {
+      border-block-end-color: var(--fh-color-etch);
+      background-color: color-mix(in oklab, var(--fh-color-canvas) 86%, transparent);
+      -webkit-backdrop-filter: blur(var(--fh-blur-chrome));
+      backdrop-filter: blur(var(--fh-blur-chrome));
     }
   }
 }

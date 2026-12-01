@@ -8,6 +8,12 @@
    "source_type": null
   },
   {
+   "path": "/404.html",
+   "status": "live",
+   "depth": null,
+   "source_type": null
+  },
+  {
    "path": "/admin/",
    "status": "hold",
    "depth": 1,

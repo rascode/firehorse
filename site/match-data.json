@@ -210,6 +210,10 @@
       "namespace": "code"
     },
     {
+      "key": "operations.sensitivity.person_only",
+      "namespace": "sensitivity"
+    },
+    {
       "key": "segments.pattern.icon_only",
       "namespace": "pattern"
     },

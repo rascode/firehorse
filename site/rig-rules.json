@@ -1,6 +1,6 @@
 {
   "note": "RIG export. Hierarchy: l(int)er → rule → standard; facets subscribe units. Facet keys: {level} or {level}.{descendant…}.",
-  "exported_at": "2026-11-26T16:33:30.609Z",
+  "exported_at": "2026-12-01T16:56:20.633Z",
   "key_grammar": "rig.{tier_key}.{slug}; facets {recording_level}[.{ns}.{slug}]",
   "facet_key_grammar": "{level} or {level}.{descendant…} (same inheritance model as levers)",
   "hierarchy": [
@@ -5588,6 +5588,14 @@
       "label": "TypeScript",
       "description": "The function is written in TypeScript; the base TypeScript pack applies.",
       "recording_level_key": "code",
+      "sort_order": 510
+    },
+    {
+      "key": "operations.sensitivity.person_only",
+      "namespace": "sensitivity",
+      "label": "Signed-in person only",
+      "description": "Only the signed-in person may call it: no agent, API key or OAuth client, even one holding their delegation.",
+      "recording_level_key": "operations",
       "sort_order": 510
     },
     {

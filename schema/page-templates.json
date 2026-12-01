@@ -1,0 +1,227 @@
+{
+  "$comment": "Firehorse page templates: what every page built in a template publishes for search and social. Site-agnostic; a site assigns each of its pages one template (keyed by site) and may override any default per page. Read by schema/page-templates.mjs (resolvePage) and by firehorse-audit's metadata check. Mirrors firehorse.page_templates in Helm.",
+  "version": 1,
+  "defaults": {
+    "locale": "en_US",
+    "twitterCard": "summary_large_image",
+    "image": {
+      "width": 1200,
+      "height": 630
+    },
+    "required": [
+      "title",
+      "description",
+      "path"
+    ]
+  },
+  "templates": [
+    {
+      "key": "home",
+      "label": "Home",
+      "description": "The site's front page.",
+      "pageType": "WebPage",
+      "ogType": "website",
+      "index": true,
+      "graph": [
+        "WebPage"
+      ],
+      "mainEntity": null,
+      "breadcrumbs": false
+    },
+    {
+      "key": "collection",
+      "label": "Collection / index",
+      "description": "A list of items: services, articles, products, a category.",
+      "pageType": "CollectionPage",
+      "ogType": "website",
+      "index": true,
+      "graph": [
+        "CollectionPage",
+        "BreadcrumbList",
+        "ItemList"
+      ],
+      "mainEntity": "ItemList",
+      "breadcrumbs": true,
+      "requires": [
+        "items"
+      ]
+    },
+    {
+      "key": "service",
+      "label": "Service / offer detail",
+      "description": "One service, product or offer with its price.",
+      "pageType": "WebPage",
+      "ogType": "website",
+      "index": true,
+      "graph": [
+        "WebPage",
+        "BreadcrumbList",
+        "Service"
+      ],
+      "mainEntity": "Service",
+      "breadcrumbs": true
+    },
+    {
+      "key": "article",
+      "label": "Article / post",
+      "description": "A blog post or article.",
+      "pageType": "WebPage",
+      "ogType": "article",
+      "index": true,
+      "graph": [
+        "WebPage",
+        "BreadcrumbList",
+        "BlogPosting"
+      ],
+      "mainEntity": "BlogPosting",
+      "breadcrumbs": true,
+      "requires": [
+        "publishedTime"
+      ]
+    },
+    {
+      "key": "about",
+      "label": "About",
+      "description": "Who the organization or person is.",
+      "pageType": "AboutPage",
+      "ogType": "profile",
+      "index": true,
+      "graph": [
+        "AboutPage",
+        "BreadcrumbList"
+      ],
+      "mainEntity": "Organization",
+      "breadcrumbs": true
+    },
+    {
+      "key": "contact",
+      "label": "Contact",
+      "description": "How to get in touch; the inquiry form.",
+      "pageType": "ContactPage",
+      "ogType": "website",
+      "index": true,
+      "graph": [
+        "ContactPage",
+        "BreadcrumbList"
+      ],
+      "mainEntity": "Organization",
+      "breadcrumbs": true
+    },
+    {
+      "key": "faq",
+      "label": "FAQ",
+      "description": "Questions and answers.",
+      "pageType": "FAQPage",
+      "ogType": "website",
+      "index": true,
+      "graph": [
+        "FAQPage",
+        "BreadcrumbList"
+      ],
+      "mainEntity": "Question",
+      "breadcrumbs": true,
+      "requires": [
+        "faq"
+      ]
+    },
+    {
+      "key": "howto",
+      "label": "How-to / process",
+      "description": "Steps in order.",
+      "pageType": "WebPage",
+      "ogType": "website",
+      "index": true,
+      "graph": [
+        "WebPage",
+        "BreadcrumbList",
+        "HowTo"
+      ],
+      "mainEntity": "HowTo",
+      "breadcrumbs": true
+    },
+    {
+      "key": "booking",
+      "label": "Booking",
+      "description": "Book a call or appointment.",
+      "pageType": "WebPage",
+      "ogType": "website",
+      "index": true,
+      "graph": [
+        "WebPage",
+        "BreadcrumbList"
+      ],
+      "mainEntity": null,
+      "potentialAction": "ReserveAction",
+      "breadcrumbs": true
+    },
+    {
+      "key": "form",
+      "label": "Form / sign-up",
+      "description": "A public form: join, apply, intake, request a sample.",
+      "pageType": "WebPage",
+      "ogType": "website",
+      "index": true,
+      "graph": [
+        "WebPage",
+        "BreadcrumbList"
+      ],
+      "mainEntity": null,
+      "breadcrumbs": true
+    },
+    {
+      "key": "course",
+      "label": "Course / learning",
+      "description": "A course or learning programme.",
+      "pageType": "WebPage",
+      "ogType": "website",
+      "index": true,
+      "graph": [
+        "WebPage",
+        "BreadcrumbList",
+        "Course"
+      ],
+      "mainEntity": "Course",
+      "breadcrumbs": true
+    },
+    {
+      "key": "legal",
+      "label": "Legal",
+      "description": "Terms, privacy, refund and other policy text.",
+      "pageType": "WebPage",
+      "ogType": "website",
+      "index": true,
+      "graph": [
+        "WebPage",
+        "BreadcrumbList"
+      ],
+      "mainEntity": null,
+      "breadcrumbs": true
+    },
+    {
+      "key": "private",
+      "label": "Private / transactional",
+      "description": "Checkout, portal, client and admin pages: never indexed.",
+      "pageType": "WebPage",
+      "ogType": "website",
+      "index": false,
+      "graph": [
+        "WebPage"
+      ],
+      "mainEntity": null,
+      "breadcrumbs": false
+    },
+    {
+      "key": "not-found",
+      "label": "Not found",
+      "description": "The page for an address that has no page.",
+      "pageType": "WebPage",
+      "ogType": "website",
+      "index": false,
+      "graph": [
+        "WebPage"
+      ],
+      "mainEntity": null,
+      "breadcrumbs": false
+    }
+  ]
+}
