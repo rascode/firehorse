@@ -167,7 +167,8 @@ for (const page of catGrids) {
     const href = categoryFamilyPath(page, f);
     expect(main.includes(`<a href="${href}">`), `${page}: no link to ${href}`);
     expect(existsSync(fileOf(href)), `${f.id}: category family page at ${href}`);
-    expect(readFileSync(fileOf(href), "utf8").includes("data-up-story"), `${href}: no unit story`);
+    // The canvas unit template (R5, #237) draws the unit's body as [data-cv-unit-body="<id>"]; it replaced data-up-story.
+    expect(readFileSync(fileOf(href), "utf8").includes(`data-cv-unit-body="${f.id}"`), `${href}: no unit body for ${f.id}`);
   }
   for (const f of fams) expect(!main.includes(`data-fh-id="${f.id}`), `${page}: still shows the ${f.id} demo`);
 }
