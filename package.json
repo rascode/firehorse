@@ -1,6 +1,6 @@
 {
   "name": "@rascode/firehorse",
-  "version": "1.0.0-beta.8",
+  "version": "1.0.0-beta.9",
   "description": "Firehorse — a dark-first, container-native CSS design system. Cascade layers, container queries, light-dark() theming, no JavaScript required.",
   "license": "MIT",
   "author": "Rascode (https://rascode.dev)",
