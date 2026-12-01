@@ -2658,7 +2658,7 @@ The report ends when the checks have a result.</code></pre>
       <div class="fh-vcluster fh-vcluster--xl">
 
         <div class="site-demo site-anchor" id="c-tpl" data-fh-id="TPL" data-fh-groups="Page templates">
-          <div class="site-demo__head"><h3>Page templates</h3><p>Five fixed layouts, <code>fh-tpl--landing</code>, <code>list</code>, <code>detail</code>, <code>form</code> and <code>empty</code>, placed in the page's <code>fh-main</code>. A page picks one and fills its regions with Firehorse parts; it never sets its own layout. Spacing between regions is one step on every template, and each template responds to its own width, so every one holds at 1440 and at 375. Page templates use the record header and section card, which ship in <code>firehorse.css</code>.</p></div>
+          <div class="site-demo__head"><h3>Page templates</h3><p>Fixed layouts placed in the page's <code>fh-main</code>: five for app pages, <code>fh-tpl--landing</code>, <code>list</code>, <code>detail</code>, <code>form</code> and <code>empty</code>, and seven for a docs site, <code>variant</code>, <code>family</code>, <code>group</code>, <code>level</code>, <code>reading</code>, <code>view</code> and <code>demo</code>. A page picks one and fills its regions with Firehorse parts; it never sets its own layout. Spacing between regions is one step on every template, and each template responds to its own width, so every one holds at 1440 and at 375. Page templates use the record header and section card, which ship in <code>firehorse.css</code>.</p></div>
           <div class="site-demo__stage" data-demo>
 <div class="fh-vcluster fh-vcluster--xl">
 
@@ -2855,6 +2855,276 @@ The report ends when the checks have a result.</code></pre>
       <a href="#c-tpl" aria-current="page">Reviews</a>
       <a href="#c-tpl">Settings</a>
     </nav>
+  </div>
+</div>
+
+<div class="fh-tpl fh-tpl--variant" data-fh-id="TPL-1.8" data-fh-name="Variant page">
+  <header class="fh-tpl__header">
+    <div class="fh-record" data-tone="violet" data-fh="REC-1.1" data-fh-slot="sections">
+      <p class="fh-eyebrow-pill" data-fh="EYE-1.1" data-fh-slot="eyebrow"><span class="fh-eyebrow-pill__seg">Segments › Chip › Kinds › Fill</span></p>
+      <div class="fh-record__mark" data-fh-slot="mark"><i class="fh-icon fh-icon--box" aria-hidden="true"></i></div>
+      <div class="fh-record__id">
+        <h2 class="fh-record__title" data-fh-slot="title">Fill</h2>
+        <p class="fh-record__sub" data-fh-slot="sub">Solid, soft and plain chips.</p>
+        <p class="fh-record__chips"><span class="fh-chip fh-chip--sm" data-tone="violet" data-fh="CHP" data-fh-slot="chips">CHP-1.3</span><span class="fh-chip fh-chip--sm" data-tone="lime" data-fh="CHP" data-fh-slot="chips">Live</span><span class="fh-chip fh-chip--sm" data-fh="CHP" data-fh-slot="chips">Free</span></p>
+      </div>
+      <div class="fh-record__actions"><button class="fh-button fh-button--etched" type="button" data-fh="BTN-2.1" data-fh-slot="actions">Send to an agent</button><button class="fh-button" type="button" data-fh="BTN" data-fh-slot="actions">Copy markup</button></div>
+    </div>
+  </header>
+  <nav class="fh-tpl__pager" aria-label="Previous and next variant">
+    <a class="fh-button fh-button--ghost" href="#c-tpl" data-fh="BTN" data-fh-slot="actions" rel="prev"><i class="fh-icon fh-icon--arrow-left" aria-hidden="true"></i>Choice</a>
+    <a class="fh-button fh-button--ghost" href="#c-tpl" data-fh="BTN" data-fh-slot="actions" rel="next">Tabs<i class="fh-icon fh-icon--arrow-right" aria-hidden="true"></i></a>
+  </nav>
+  <div class="fh-tpl__specimen">
+    <details class="fh-panel-section fh-panel-section--stage" data-tone="violet" open data-fh="SCT" data-fh-slot="sections">
+      <summary class="fh-head fh-head--toggle" data-fh="HGR-2.5" data-fh-size="sm" data-fh-slot="head">
+        <i class="fh-icon fh-icon--box" aria-hidden="true" data-fh-slot="icon"></i>
+        <div class="fh-head__text"><h3 class="fh-head__title" data-fh-slot="title">Live</h3></div>
+        <span class="fh-head__end"><span class="fh-chip" data-tone="violet" data-fh="CHP" data-fh-slot="chips">CHP-1.3</span></span>
+      </summary>
+      <div class="fh-panel-section__body">
+        <div class="fh-panel-section__stage"><p class="fh-subtitle-1">The variant, live, at the page's size and tone.</p></div>
+        <p class="fh-panel-section__caption"><code>CHP-1.3</code></p>
+      </div>
+    </details>
+  </div>
+  <div class="fh-tpl__markup">
+    <details class="fh-panel-section fh-panel-section--code" data-tone="orange" open data-fh="SCT" data-fh-slot="sections">
+      <summary class="fh-head fh-head--toggle" data-fh="HGR-2.5" data-fh-size="sm" data-fh-slot="head">
+        <i class="fh-icon fh-icon--code" aria-hidden="true" data-fh-slot="icon"></i>
+        <div class="fh-head__text"><h3 class="fh-head__title" data-fh-slot="title">Copy into your page</h3></div>
+        <span class="fh-head__end"><span class="fh-chip" data-tone="orange" data-fh="CHP" data-fh-slot="chips">HTML</span></span>
+      </summary>
+      <div class="fh-panel-section__body">
+        <pre class="fh-code"><code>&lt;div class="fh-chips fh-chips--wrap" data-fh="CHP-1.3"&gt;…&lt;/div&gt;</code></pre>
+      </div>
+    </details>
+  </div>
+  <div class="fh-tpl__body">
+    <section class="fh-section-card" data-tone="sky" aria-labelledby="tpl-var-story" data-fh="SEC-1.1" data-fh-slot="body">
+      <header class="fh-head" data-fh="HGR-2.1" data-fh-size="sm" data-fh-slot="head"><div class="fh-head__text"><h3 class="fh-head__title" id="tpl-var-story" data-fh-slot="title"><i class="fh-icon fh-icon--file-text" aria-hidden="true"></i>01 · Identity</h3></div></header>
+      <p class="fh-section-card__lede" data-fh-slot="sub">Then, in this order: facets, how it is built, states, best practices, do and don't, levers and tokens, composition, capabilities, for agents. A section with nothing to show says so.</p>
+    </section>
+  </div>
+</div>
+
+<div class="fh-tpl fh-tpl--family" data-fh-id="TPL-1.9" data-fh-name="Family page">
+  <header class="fh-tpl__header">
+    <div class="fh-record" data-tone="violet" data-fh="REC-1.1" data-fh-slot="sections">
+      <p class="fh-eyebrow-pill" data-fh="EYE-1.1" data-fh-slot="eyebrow"><span class="fh-eyebrow-pill__seg">Firehorse › Segments › Chip</span></p>
+      <div class="fh-record__mark" data-fh-slot="mark"><i class="fh-icon fh-icon--folder" aria-hidden="true"></i></div>
+      <div class="fh-record__id">
+        <h2 class="fh-record__title" data-fh-slot="title">Chip</h2>
+        <p class="fh-record__sub" data-fh-slot="sub">Chips, the eyebrow pill and the block chip.</p>
+        <p class="fh-record__chips"><span class="fh-chip fh-chip--sm" data-tone="violet" data-fh="CHP" data-fh-slot="chips">CHP</span><span class="fh-chip fh-chip--sm" data-fh="CHP" data-fh-slot="chips">3 groups</span><span class="fh-chip fh-chip--sm" data-fh="CHP" data-fh-slot="chips">12 variants</span><span class="fh-chip fh-chip--sm" data-tone="lime" data-fh="CHP" data-fh-slot="chips">Live</span></p>
+      </div>
+      <div class="fh-record__actions"><button class="fh-button fh-button--etched" type="button" data-fh="BTN-2.1" data-fh-slot="actions">Send to an agent</button></div>
+    </div>
+  </header>
+  <nav class="fh-tpl__pager" aria-label="Previous and next family">
+    <a class="fh-button fh-button--ghost" href="#c-tpl" data-fh="BTN" data-fh-slot="actions" rel="prev"><i class="fh-icon fh-icon--arrow-left" aria-hidden="true"></i>Button</a>
+    <a class="fh-button fh-button--ghost" href="#c-tpl" data-fh="BTN" data-fh-slot="actions" rel="next">Choice<i class="fh-icon fh-icon--arrow-right" aria-hidden="true"></i></a>
+  </nav>
+  <div class="fh-tpl__specimen">
+    <details class="fh-panel-section fh-panel-section--stage" data-tone="violet" open data-fh="SCT" data-fh-slot="sections">
+      <summary class="fh-head fh-head--toggle" data-fh="HGR-2.5" data-fh-size="sm" data-fh-slot="head">
+        <i class="fh-icon fh-icon--box" aria-hidden="true" data-fh-slot="icon"></i>
+        <div class="fh-head__text"><h3 class="fh-head__title" data-fh-slot="title">Every variant</h3></div>
+        <span class="fh-head__end"><span class="fh-chip" data-tone="violet" data-fh="CHP" data-fh-slot="chips">12</span></span>
+      </summary>
+      <div class="fh-panel-section__body">
+        <div class="fh-panel-section__stage"><p class="fh-subtitle-1">One plate per variant, the picked one large; a plate opens its variant page.</p></div>
+      </div>
+    </details>
+  </div>
+  <div class="fh-tpl__index">
+    <div class="fh-dt fh-dt--records" aria-label="Chip groups" data-fh="DTB-2.4" data-fh-slot="body">
+      <div class="fh-dt__scroll"><table class="fh-dt__table">
+        <thead><tr><th scope="col">Group</th><th scope="col">Variants</th><th scope="col">Status</th></tr></thead>
+        <tbody>
+          <tr tabindex="0"><td data-label="Group"><a class="fh-ref" href="#c-tpl" data-fh="REF-1.2" data-fh-slot="body"><span class="fh-ref__label">Kinds</span><code class="fh-ref__key">CHP-1</code></a></td><td data-label="Variants">4</td><td data-label="Status">Live</td></tr>
+          <tr tabindex="0"><td data-label="Group"><a class="fh-ref" href="#c-tpl" data-fh="REF-1.2" data-fh-slot="body"><span class="fh-ref__label">Parts</span><code class="fh-ref__key">CHP-2</code></a></td><td data-label="Variants">3</td><td data-label="Status">Live</td></tr>
+          <tr tabindex="0"><td data-label="Group"><a class="fh-ref" href="#c-tpl" data-fh="REF-1.2" data-fh-slot="body"><span class="fh-ref__label">Chip cards</span><code class="fh-ref__key">CHP-3</code></a></td><td data-label="Variants">5</td><td data-label="Status">Live</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </div>
+  <div class="fh-tpl__body">
+    <section class="fh-section-card" data-tone="sky" aria-labelledby="tpl-fam-story" data-fh="SEC-1.1" data-fh-slot="body">
+      <header class="fh-head" data-fh="HGR-2.1" data-fh-size="sm" data-fh-slot="head"><div class="fh-head__text"><h3 class="fh-head__title" id="tpl-fam-story" data-fh-slot="title"><i class="fh-icon fh-icon--file-text" aria-hidden="true"></i>01 · Identity</h3></div></header>
+      <p class="fh-section-card__lede" data-fh-slot="sub">The ten unit sections, as on a variant page, then how to use it and what changing it once changes.</p>
+    </section>
+  </div>
+</div>
+
+<div class="fh-tpl fh-tpl--group" data-fh-id="TPL-1.10" data-fh-name="Group page">
+  <header class="fh-tpl__header">
+    <div class="fh-record" data-tone="violet" data-fh="REC-1.1" data-fh-slot="sections">
+      <p class="fh-eyebrow-pill" data-fh="EYE-1.1" data-fh-slot="eyebrow"><span class="fh-eyebrow-pill__seg">Segments › Chip › Kinds</span></p>
+      <div class="fh-record__mark" data-fh-slot="mark"><i class="fh-icon fh-icon--table-2" aria-hidden="true"></i></div>
+      <div class="fh-record__id">
+        <h2 class="fh-record__title" data-fh-slot="title">Kinds</h2>
+        <p class="fh-record__sub" data-fh-slot="sub">Four named kinds of chip.</p>
+        <p class="fh-record__chips"><span class="fh-chip fh-chip--sm" data-tone="violet" data-fh="CHP" data-fh-slot="chips">CHP-1</span><span class="fh-chip fh-chip--sm" data-fh="CHP" data-fh-slot="chips">4 variants</span></p>
+      </div>
+    </div>
+  </header>
+  <nav class="fh-tpl__pager" aria-label="Previous and next group">
+    <a class="fh-button fh-button--ghost" href="#c-tpl" data-fh="BTN" data-fh-slot="actions" rel="next">Parts<i class="fh-icon fh-icon--arrow-right" aria-hidden="true"></i></a>
+  </nav>
+  <div class="fh-tpl__index">
+    <div class="fh-dt fh-dt--records" aria-label="Kinds variants" data-fh="DTB-2.4" data-fh-slot="body">
+      <div class="fh-dt__scroll"><table class="fh-dt__table">
+        <thead><tr><th scope="col">Variant</th><th scope="col">Status</th></tr></thead>
+        <tbody>
+          <tr tabindex="0"><td data-label="Variant"><a class="fh-ref" href="#c-tpl" data-fh="REF-1.2" data-fh-slot="body"><span class="fh-ref__label">Choice</span><code class="fh-ref__key">CHP-1.2</code></a></td><td data-label="Status">Live</td></tr>
+          <tr tabindex="0"><td data-label="Variant"><a class="fh-ref" href="#c-tpl" data-fh="REF-1.2" data-fh-slot="body"><span class="fh-ref__label">Fill</span><code class="fh-ref__key">CHP-1.3</code></a></td><td data-label="Status">Live</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </div>
+  <div class="fh-tpl__body">
+    <section class="fh-section-card" data-tone="sky" aria-labelledby="tpl-grp-story" data-fh="SEC-1.1" data-fh-slot="body">
+      <header class="fh-head" data-fh="HGR-2.1" data-fh-size="sm" data-fh-slot="head"><div class="fh-head__text"><h3 class="fh-head__title" id="tpl-grp-story" data-fh-slot="title"><i class="fh-icon fh-icon--file-text" aria-hidden="true"></i>01 · Identity</h3></div></header>
+      <p class="fh-section-card__lede" data-fh-slot="sub">The ten unit sections for the group: what its variants share.</p>
+    </section>
+  </div>
+</div>
+
+<div class="fh-tpl fh-tpl--level" data-fh-id="TPL-1.11" data-fh-name="Level landing">
+  <header class="fh-tpl__header">
+    <div class="fh-record" data-tone="violet" data-fh="REC-1.1" data-fh-slot="sections">
+      <p class="fh-eyebrow-pill" data-fh="EYE-1.1" data-fh-slot="eyebrow"><span class="fh-eyebrow-pill__seg">Firehorse › Segments</span></p>
+      <div class="fh-record__mark" data-fh-slot="mark"><i class="fh-icon fh-icon--folder" aria-hidden="true"></i></div>
+      <div class="fh-record__id">
+        <h2 class="fh-record__title" data-fh-slot="title">Segments</h2>
+        <p class="fh-record__sub" data-fh-slot="sub">The smallest parts with a job of their own, made only of settings.</p>
+      </div>
+      <div class="fh-record__actions"><button class="fh-button fh-button--etched" type="button" data-fh="BTN-2.1" data-fh-slot="actions">Send to an agent</button></div>
+    </div>
+  </header>
+  <div class="fh-tpl__nav">
+    <nav class="fh-tabs fh-tabs--sub" aria-label="Firehorse levels" data-fh="TAB" data-fh-slot="sections">
+      <a href="#c-tpl">Settings</a>
+      <a href="#c-tpl" aria-current="page">Segments</a>
+      <a href="#c-tpl">Composites</a>
+      <a href="#c-tpl">Components</a>
+    </nav>
+  </div>
+  <dl class="fh-tpl__facts">
+    <div><dt>Families</dt><dd>26</dd></div>
+    <div><dt>Groups</dt><dd>45</dd></div>
+    <div><dt>Variants</dt><dd>163</dd></div>
+    <div><dt>Made of</dt><dd>Settings</dd></div>
+  </dl>
+  <div class="fh-tpl__filters">
+    <select class="fh-select" aria-label="Group" data-fh="THS" data-fh-slot="fields"><option>All groups</option><option>Actions</option><option>Labels</option></select>
+    <select class="fh-select" aria-label="Preview size" data-fh="THS" data-fh-slot="fields"><option>Medium preview</option><option>Small preview</option><option>Large preview</option></select>
+  </div>
+  <div class="fh-tpl__index">
+    <div class="fh-dt fh-dt--records" aria-label="Segments families" data-fh="DTB-2.4" data-fh-slot="body">
+      <div class="fh-dt__scroll"><table class="fh-dt__table">
+        <thead><tr><th scope="col">Family</th><th scope="col">Variants</th><th scope="col">Status</th></tr></thead>
+        <tbody>
+          <tr tabindex="0"><td data-label="Family"><a class="fh-ref" href="#c-tpl" data-fh="REF-1.2" data-fh-slot="body"><span class="fh-ref__label">Button</span><code class="fh-ref__key">BTN</code></a></td><td data-label="Variants">14</td><td data-label="Status">Live</td></tr>
+          <tr tabindex="0"><td data-label="Family"><a class="fh-ref" href="#c-tpl" data-fh="REF-1.2" data-fh-slot="body"><span class="fh-ref__label">Chip</span><code class="fh-ref__key">CHP</code></a></td><td data-label="Variants">12</td><td data-label="Status">Live</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </div>
+  <div class="fh-tpl__body">
+    <section class="fh-section-card" data-tone="teal" aria-labelledby="tpl-lvl-levers" data-fh="SEC-1.1" data-fh-slot="body">
+      <header class="fh-head" data-fh="HGR-2.1" data-fh-size="sm" data-fh-slot="head"><div class="fh-head__text"><h3 class="fh-head__title" id="tpl-lvl-levers" data-fh-slot="title"><i class="fh-icon fh-icon--list-checks" aria-hidden="true"></i>Levers and facets</h3></div></header>
+      <p class="fh-section-card__lede" data-fh-slot="sub">The level's levers and RIG facets, then the level above it and what changing one part changes.</p>
+    </section>
+  </div>
+</div>
+
+<div class="fh-tpl fh-tpl--reading" data-fh-id="TPL-1.12" data-fh-name="Reading page">
+  <header class="fh-tpl__header">
+    <div class="fh-record" data-tone="amber" data-fh="REC-1.1" data-fh-slot="sections">
+      <p class="fh-eyebrow-pill" data-fh="EYE-1.1" data-fh-slot="eyebrow"><span class="fh-eyebrow-pill__seg">The Stable › Announcing Firehorse</span></p>
+      <div class="fh-record__mark" data-fh-slot="mark"><i class="fh-icon fh-icon--file-text" aria-hidden="true"></i></div>
+      <div class="fh-record__id">
+        <h2 class="fh-record__title" data-fh-slot="title">Announcing Firehorse</h2>
+        <p class="fh-record__sub" data-fh-slot="sub">A design system written for people and agents alike.</p>
+        <p class="fh-record__meta"><span>Nov 27</span><span>6 min read</span></p>
+      </div>
+    </div>
+  </header>
+  <div class="fh-tpl__nav">
+    <nav class="fh-tabs fh-tabs--sub" aria-label="On this page" data-fh="TAB" data-fh-slot="sections">
+      <a href="#c-tpl" aria-current="page">Why</a>
+      <a href="#c-tpl">How it works</a>
+      <a href="#c-tpl">What is next</a>
+    </nav>
+  </div>
+  <div class="fh-tpl__body">
+    <article class="fh-prose">
+      <h3>Why</h3>
+      <p>One column at a reading measure, headings stepped under the title, nothing beside it. Tables, code and figures sit in the column; a wide one scrolls inside it.</p>
+    </article>
+  </div>
+  <div class="fh-tpl__next">
+    <section class="fh-section-card" data-tone="amber" aria-labelledby="tpl-read-next" data-fh="SEC-1.1" data-fh-slot="sections">
+      <header class="fh-head" data-fh="HGR-2.1" data-fh-size="sm" data-fh-slot="head"><div class="fh-head__text"><h3 class="fh-head__title" id="tpl-read-next" data-fh-slot="title"><i class="fh-icon fh-icon--link" aria-hidden="true"></i>Read next</h3></div></header>
+      <ul class="fh-links" data-fh="SLK-2.1" data-fh-slot="body">
+        <li><a href="#c-tpl"><i class="fh-icon fh-icon--file-text" aria-hidden="true"></i><span>Theme or design system?</span><small>The Stable</small></a></li>
+      </ul>
+    </section>
+  </div>
+</div>
+
+<div class="fh-tpl fh-tpl--view" data-fh-id="TPL-1.13" data-fh-name="Variant view">
+  <header class="fh-tpl__header">
+    <div class="fh-record" data-tone="teal" data-fh="REC-1.1" data-fh-slot="sections">
+      <div class="fh-record__mark" data-fh-slot="mark"><i class="fh-icon fh-icon--box" aria-hidden="true"></i></div>
+      <div class="fh-record__id">
+        <h2 class="fh-record__title" data-fh-slot="title">Fill</h2>
+        <p class="fh-record__sub" data-fh-slot="sub">CHP-1.3 with the levers in its address.</p>
+        <p class="fh-record__chips"><span class="fh-chip fh-chip--sm" data-tone="teal" data-fh="CHP" data-fh-slot="chips">size xl</span><span class="fh-chip fh-chip--sm" data-tone="teal" data-fh="CHP" data-fh-slot="chips">color teal</span></p>
+      </div>
+      <div class="fh-record__actions"><button class="fh-button fh-button--etched" type="button" data-fh="BTN-2.1" data-fh-slot="actions">Open the variant</button></div>
+    </div>
+  </header>
+  <div class="fh-tpl__specimen">
+    <details class="fh-panel-section fh-panel-section--stage" data-tone="teal" open data-fh="SCT" data-fh-slot="sections">
+      <summary class="fh-head fh-head--toggle" data-fh="HGR-2.5" data-fh-size="sm" data-fh-slot="head">
+        <i class="fh-icon fh-icon--box" aria-hidden="true" data-fh-slot="icon"></i>
+        <div class="fh-head__text"><h3 class="fh-head__title" data-fh-slot="title">Live</h3></div>
+        <span class="fh-head__end"><span class="fh-chip" data-tone="teal" data-fh="CHP" data-fh-slot="chips">CHP-1.3</span></span>
+      </summary>
+      <div class="fh-panel-section__body">
+        <div class="fh-panel-section__stage"><p class="fh-subtitle-1">The variant alone, large, drawn with the levers the address sets.</p></div>
+        <p class="fh-panel-section__caption"><code>?size=xl&amp;color=teal</code></p>
+      </div>
+    </details>
+  </div>
+  <dl class="fh-tpl__facts">
+    <div><dt>Size</dt><dd>xl</dd></div>
+    <div><dt>Color</dt><dd>teal</dd></div>
+    <div><dt>Density</dt><dd>default</dd></div>
+    <div><dt>Variant</dt><dd><a class="fh-ref" href="#c-tpl" data-fh="REF-1.2" data-fh-slot="body"><span class="fh-ref__label">Fill</span><code class="fh-ref__key">CHP-1.3</code></a></dd></div>
+  </dl>
+</div>
+
+<div class="fh-tpl fh-tpl--demo" data-fh-id="TPL-1.14" data-fh-name="Demo">
+  <header class="fh-tpl__header">
+    <div class="fh-record" data-tone="fuchsia" data-fh="REC-1.1" data-fh-slot="sections">
+      <div class="fh-record__mark" data-fh-slot="mark"><i class="fh-icon fh-icon--sparkles" aria-hidden="true"></i></div>
+      <div class="fh-record__id">
+        <h2 class="fh-record__title" data-fh-slot="title">Home concept</h2>
+        <p class="fh-record__sub" data-fh-slot="sub">A concept built with Firehorse; not a part of it.</p>
+        <p class="fh-record__chips"><span class="fh-chip fh-chip--sm" data-tone="fuchsia" data-fh="CHP" data-fh-slot="chips">Demo</span></p>
+      </div>
+      <div class="fh-record__actions"><button class="fh-button fh-button--etched" type="button" data-fh="BTN-2.1" data-fh-slot="actions">Back to Firehorse</button></div>
+    </div>
+  </header>
+  <div class="fh-tpl__body">
+    <div class="fh-notice fh-notice--hatched" data-tone="fuchsia" data-fh="EMP-2.1" data-fh-slot="body">
+      <h3 class="fh-notice__title">The demo fills this region</h3>
+      <p class="fh-notice__text">Edge to edge, with its own layout. The header above stays, so a visitor always knows it is a demo.</p>
+    </div>
   </div>
 </div>
 

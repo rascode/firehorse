@@ -16,6 +16,8 @@ Design work for the Fireharchy level landing pages: 01 Settings, 02 Segments, 03
 | `02-segments.dc.html` | 02 Segments | 02 Segments (lead page: hero, code, story, details, closing) |
 | `02-segments-details-cards.dc.html` | 02 Segments | 02 Segments · Details · Cards |
 | `02-segments-details-table.dc.html` | 02 Segments | 02 Segments · Details · Table |
+| `02-segments-chip-template.dc.html` | 02 Segments | 02 Segments · Unit page template · Chip · 1 of 2 (hero to States; unit page spec, idea #237; built by `generators/chip-template.mjs` from the built `CHP.json`) |
+| `02-segments-chip-template-2.dc.html` | 02 Segments | 02 Segments · Unit page template · Chip · 2 of 2 (Facets down to the footer; stacked under 1 of 2, since the canvas caps a board at 8000px) |
 | `03-composites.dc.html` | 03 Composites | 03 Composites (newest layout: no rail, live card deck) |
 | `04-components.dc.html` | 04 Components | 04 Components |
 | `05-structures.dc.html` | 05 Structures | 05 Structures |

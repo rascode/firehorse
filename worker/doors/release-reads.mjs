@@ -5,7 +5,7 @@
 // tests compare them with the stored examples). A signed-in caller is not served here: dispatch.mjs sends them to core.
 // The files are read once per isolate through the ASSETS binding and kept.
 
-const API_BASE = "https://firehorse.design/api/v1/firehorse/components";
+const API_BASE = "https://api.firehorse.design/v1/firehorse/components";
 const INDEX_REF = "@rascode/firehorse/index.json";
 const AREAS = [
   ["code", "Code"], ["rules", "Rules (RIG)"], ["states", "States"], ["tokens", "Tokens"], ["composition", "Composition"],

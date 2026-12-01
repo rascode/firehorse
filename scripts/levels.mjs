@@ -96,6 +96,8 @@ if (isMain && args.has("--report")) {
 // ── Write ──────────────────────────────────────────────────────────────────────────────────────────────────────
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const icon = (name) => `<i class="fh-icon fh-icon--${name}" aria-hidden="true"></i>`;
+/** The header region's breadcrumb on a tree page (TPL-1.8 to 1.11): [{ href, label }], the last one the page itself.
+ *  A list in a nav with data-schema, so schema.mjs publishes it as the page's BreadcrumbList. Labels are HTML. */
 const crumbNav = (parts, dot = "sx-dot") => `<nav class="sx-crumb" aria-label="Breadcrumb" data-schema="breadcrumb"><i class="${dot}" aria-hidden="true"></i><ol>${parts.map((p, i) => `<li>${i ? icon("chevron-right") : ""}${i === parts.length - 1 ? `<b aria-current="page">${p.label}</b>` : `<a href="${p.href}">${p.label}</a>`}</li>`).join("")}</ol></nav>`;
 const cube = (name, tone) => `<span class="fh-cube fh-cube--icon" data-tone="${tone}">${icon(name)}</span>`;
 const href = (l) => `/${l.key}/`;
@@ -155,7 +157,7 @@ function hero(l) {
   return `<section class="sx-hero sx-bp" aria-labelledby="lv-title">
 <span class="sx-cross" style="inset-inline-start: 45px; inset-block-start: 45px"></span><span class="sx-cross" style="inset-inline-end: 45px; inset-block-start: 45px"></span><span class="sx-cross" style="inset-inline-start: 45px; inset-block-end: 45px"></span><span class="sx-cross" style="inset-inline-end: 45px; inset-block-end: 45px"></span>
 <div class="sx-hero__copy">
-<div><span class="sx-crumb"><i class="sx-dot" aria-hidden="true"></i><a href="${home}">Firehorse</a>${icon("chevron-right")}<b>${l.name}</b></span></div>
+<div>${crumbNav([{ href: home, label: "Firehorse" }, { label: l.name }])}</div>
 <h1 class="sx-display" id="lv-title" style="--lv-display: ${l.displaySize}px">${l.name}<span>.</span></h1>
 <p class="sx-lede">${l.lede}</p>
 ${acts}
@@ -194,13 +196,14 @@ function body(l) {
   const count = (g) => l.families.filter((f) => f.group === g).length;
   const filters = `<div class="fh-segment" role="group" aria-label="Filter ${l.noun}" data-lv-filter><button type="button" aria-pressed="true" data-lv-group="">All <b>${l.families.length}</b></button>${l.groups.map(([g, name]) => `<button type="button" aria-pressed="false" data-lv-group="${g}">${name} <b>${count(g)}</b></button>`).join("")}</div>`;
   const size = l.previewSize ? `<span class="sx-mono" id="lv-size-label">Preview size</span><div data-fh-size="sm"><div class="fh-segment" role="group" aria-labelledby="lv-size-label" data-lv-size>${["xs", "sm", "md", "lg", "xl"].map((s) => `<button type="button" aria-pressed="false" data-lv-size="${s}">${s === "sm" ? "S" : s === "md" ? "M" : s === "lg" ? "L" : s.toUpperCase()}</button>`).join("")}</div></div>` : "";
-  return `<main class="sx-body">
+  // The level landing's families region (TPL-1.11). A section: the page's one <main> is fh-main.
+  return `<section class="sx-body" aria-label="${l.name} ${l.noun}">
 <div class="sx-tools"><div data-fh-size="md">${filters}</div><div class="sx-tools-r">${size}<label class="sx-search" data-fh-size="sm"><span class="lv-sr">Search ${l.noun}</span><input class="fh-input" type="search" placeholder="Search ${l.noun}" data-lv-search></label></div></div>
 <div class="sx-grid${l.wide ? " sx-grid--wide" : ""}" data-lv-grid>
 ${l.families.map((f) => tile(f, l)).join("\n")}
 </div>
 <p class="sx-empty" data-lv-empty hidden>Nothing matches. Clear the search or pick All.</p>
-</main>`;
+</section>`;
 }
 
 function upNext(l) {
