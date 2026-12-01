@@ -7,7 +7,8 @@ import { fileURLToPath } from "node:url";
 import { sitePages, assemble, render, pageTemplates, absolutize } from "./pages.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const out = join(root, "site/dist");
+// Same folder site.mjs built into: test/release.test.mjs builds with FH_SITE_OUT, and a clean checkout has no site/dist.
+const out = process.env.FH_SITE_OUT ?? join(root, "site/dist");
 const BASE = "https://firehorse.design";
 
 const horse = readFileSync(join(root, "site/parts/horse.svg"), "utf8").trim();
