@@ -1,6 +1,6 @@
 {
   "note": "RIG export. Hierarchy: l(int)er → rule → standard; facets subscribe units. Facet keys: {level} or {level}.{descendant…}.",
-  "exported_at": "2026-12-02T03:28:33.555Z",
+  "exported_at": "2026-12-02T03:49:29.425Z",
   "key_grammar": "rig.{tier_key}.{slug}; facets {recording_level}[.{ns}.{slug}]",
   "facet_key_grammar": "{level} or {level}.{descendant…} (same inheritance model as levers)",
   "hierarchy": [
@@ -4327,6 +4327,27 @@
       "linter_pack": "06-stewardship",
       "enforcer_ref": "",
       "sort_order": 36,
+      "standards": [],
+      "facets": []
+    },
+    {
+      "key": "rig.stewardship.assemble_from_ous",
+      "rubric_id": "6.37",
+      "tier_key": "stewardship",
+      "title": "Assemble from operational units",
+      "description": "A shared capability (blog, store, newsletter, booking…) is built by attaching its operational unit, never by hand on one site.",
+      "ensures": "Ensures that every site gets the same tested capability from one recipe, and improvements reach every site that adopts them",
+      "human_body": "Operational units (OUs) are recipes of existing pieces: ontology classes, design units, forms, automations and settings. A blog page, an article card or a subscribe form comes from the Blog OU and its design units, themed by the site, not drawn again for each site. Each site is its own tenant with its own data; the OU and its design units are the shared blueprint.",
+      "agent_body": "Before building a page, unit or flow for a capability that other sites also have, check whether an OU provides it and attach that OU instead. Flag units, pages or forms that rebuild an OU part locally.",
+      "check": {
+        "kind": "registry_only"
+      },
+      "severity": "warn",
+      "status": "active",
+      "owner_level_key": "templates",
+      "linter_pack": "06-stewardship",
+      "enforcer_ref": "",
+      "sort_order": 37,
       "standards": [],
       "facets": []
     }
