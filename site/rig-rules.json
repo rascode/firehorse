@@ -1,6 +1,6 @@
 {
   "note": "RIG export. Hierarchy: l(int)er → rule → standard; facets subscribe units. Facet keys: {level} or {level}.{descendant…}.",
-  "exported_at": "2026-12-02T03:04:14.515Z",
+  "exported_at": "2026-12-02T03:20:19.844Z",
   "key_grammar": "rig.{tier_key}.{slug}; facets {recording_level}[.{ns}.{slug}]",
   "facet_key_grammar": "{level} or {level}.{descendant…} (same inheritance model as levers)",
   "hierarchy": [
@@ -4306,6 +4306,27 @@
       "linter_pack": "06-stewardship",
       "enforcer_ref": "",
       "sort_order": 35,
+      "standards": [],
+      "facets": []
+    },
+    {
+      "key": "rig.stewardship.define_once",
+      "rubric_id": "6.36",
+      "tier_key": "stewardship",
+      "title": "Define once",
+      "description": "Every token, unit, theme, setting, list and rule is defined exactly once and reused everywhere; a second definition is a defect.",
+      "ensures": "Ensures that the system has one canonical source for each thing, so a change in one place reaches everywhere",
+      "human_body": "DRY is a core tenet. One definition, many uses: a colour is one token, a card is one unit with variants, a list of states is one reference set. Before adding anything, find the existing one and reuse it, extend it with a variant, or point at it. Two definitions of the same thing always drift apart.",
+      "agent_body": "Before creating a unit, token, theme, setting, reference list or rule, search for an existing one (ontology, glossary aliases, design registry) and reuse or extend it. Flag any new definition whose name, aliases or shape match an existing one.",
+      "check": {
+        "kind": "registry_only"
+      },
+      "severity": "error",
+      "status": "active",
+      "owner_level_key": "settings",
+      "linter_pack": "06-stewardship",
+      "enforcer_ref": "",
+      "sort_order": 36,
       "standards": [],
       "facets": []
     }
