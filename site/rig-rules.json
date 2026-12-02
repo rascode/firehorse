@@ -1,6 +1,6 @@
 {
   "note": "RIG export. Hierarchy: l(int)er → rule → standard; facets subscribe units. Facet keys: {level} or {level}.{descendant…}.",
-  "exported_at": "2026-12-02T07:09:36.779Z",
+  "exported_at": "2026-12-02T07:51:36.363Z",
   "key_grammar": "rig.{tier_key}.{slug}; facets {recording_level}[.{ns}.{slug}]",
   "facet_key_grammar": "{level} or {level}.{descendant…} (same inheritance model as levers)",
   "hierarchy": [
@@ -4575,6 +4575,27 @@
         }
       ],
       "facets": []
+    },
+    {
+      "key": "rig.stewardship.fix_the_barn_then_the_house",
+      "rubric_id": "6.42",
+      "tier_key": "stewardship",
+      "title": "Fix the barn, then fix the house",
+      "description": "Fix the foundation before the finish: the ontology and systems first, everything built on them second. Back end first, front end second.",
+      "ensures": "Ensures that every site, app, report and agent stands on data whose meaning is defined and in order",
+      "human_body": "Fix the foundation before the finish. The barn is the business's ontology and systems: everything it holds (people, tools, materials, inventory, money) put in order and defined, so materials flow cleanly out of it. The house is everything built on that flow: sites, apps, reports and agents. Back end first, front end second: no interface is built on data whose meaning isn't defined.",
+      "agent_body": "Before any front-end work (a page, screen, report, form or agent), check the barn: every class and property it shows exists in the ontology with its meaning (people text and agent text), its semantic type and, where a standard exists, its reference set. If any is missing, fix that first, as its own change, then build the interface. An interface built on undefined data is a finding. Twin of agent.agents.fix-the-barn-then-the-house.",
+      "check": {
+        "kind": "registry_only"
+      },
+      "severity": "error",
+      "status": "active",
+      "owner_level_key": "settings",
+      "linter_pack": "06-stewardship",
+      "enforcer_ref": "",
+      "sort_order": 42,
+      "standards": [],
+      "facets": []
     }
   ],
   "overrides": [
@@ -7425,6 +7446,12 @@
         "source": "manual"
       }
     ],
+    "duration_hours": [
+      {
+        "key": "components.value.temporal",
+        "source": "inferred"
+      }
+    ],
     "duration_iso8601": [
       {
         "key": "components.value.temporal",
@@ -8040,6 +8067,12 @@
     "rating": [
       {
         "key": "components.value.tabular",
+        "source": "inferred"
+      }
+    ],
+    "reference_code": [
+      {
+        "key": "components.value.short_text",
         "source": "inferred"
       }
     ],
