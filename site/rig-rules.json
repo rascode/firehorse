@@ -1,6 +1,6 @@
 {
   "note": "RIG export. Hierarchy: l(int)er → rule → standard; facets subscribe units. Facet keys: {level} or {level}.{descendant…}.",
-  "exported_at": "2026-12-02T06:14:40.614Z",
+  "exported_at": "2026-12-02T06:17:58.218Z",
   "key_grammar": "rig.{tier_key}.{slug}; facets {recording_level}[.{ns}.{slug}]",
   "facet_key_grammar": "{level} or {level}.{descendant…} (same inheritance model as levers)",
   "hierarchy": [
@@ -4390,6 +4390,27 @@
       "linter_pack": "06-stewardship",
       "enforcer_ref": "",
       "sort_order": 39,
+      "standards": [],
+      "facets": []
+    },
+    {
+      "key": "rig.stewardship.business_stays_sovereign",
+      "rubric_id": "6.40",
+      "tier_key": "stewardship",
+      "title": "Your business stays sovereign",
+      "description": "A client's ontology defines its own business; platforms plug into it through connectors and never define it.",
+      "ensures": "Ensures that a business is never held captive by a platform: switching one updates a connector, not the business",
+      "human_body": "A client's ontology defines its own business model, structure, practices and priorities. Platforms plug into it through connectors and never define it. Switching a platform means updating a connector, never upending the client's operations, payments or flow.",
+      "agent_body": "Model the client's business in its own ontology first; a platform's model is mapped onto it in that platform's connector, never adopted as the client's model. A change that would make a platform's structure the client's is a finding. Twin of the agent rule agent.agents.business-stays-sovereign.",
+      "check": {
+        "kind": "registry_only"
+      },
+      "severity": "error",
+      "status": "active",
+      "owner_level_key": "settings",
+      "linter_pack": "06-stewardship",
+      "enforcer_ref": "",
+      "sort_order": 40,
       "standards": [],
       "facets": []
     }
