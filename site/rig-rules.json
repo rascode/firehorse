@@ -1,6 +1,6 @@
 {
   "note": "RIG export. Hierarchy: l(int)er → rule → standard; facets subscribe units. Facet keys: {level} or {level}.{descendant…}.",
-  "exported_at": "2026-12-02T06:56:26.072Z",
+  "exported_at": "2026-12-02T07:09:36.779Z",
   "key_grammar": "rig.{tier_key}.{slug}; facets {recording_level}[.{ns}.{slug}]",
   "facet_key_grammar": "{level} or {level}.{descendant…} (same inheritance model as levers)",
   "hierarchy": [
@@ -4413,6 +4413,168 @@
       "sort_order": 40,
       "standards": [],
       "facets": []
+    },
+    {
+      "key": "rig.stewardship.build_on_published_standards",
+      "rubric_id": "6.41",
+      "tier_key": "stewardship",
+      "title": "Build on published standards",
+      "description": "Every class, property, reference set and exchange format follows a published, widely used standard where one exists, and cites it.",
+      "ensures": "Ensures that Rascode builds on proven industry rules, conditions, standards and practices, and can prove it",
+      "human_body": "Every class, property, reference set and exchange format follows a published, widely used standard where one exists, and cites it. Rascode's ontology builds on top of them, never instead of them; where an industry standard exists (LEDES and UTBMS for law), the standard dictates the model.",
+      "agent_body": "Before modelling anything, look for the published standard (schema.org, W3C JSON-LD, RDF, OWL 2, SHACL, SKOS; ISO 8601, 3166, 4217, 639 and BCP 47; Unicode CLDR; IANA time zones; ITU E.164; UN M49; NAICS; LEDES and UTBMS; JSON Schema; OpenAPI) and follow it; cite it on the class, property or reference set. Codes from a standard live in the reference library, never inside one model. A model that invents what a standard already defines is a finding. Twin of agent.agents.build-on-published-standards.",
+      "check": {
+        "kind": "registry_only"
+      },
+      "severity": "error",
+      "status": "active",
+      "owner_level_key": "settings",
+      "linter_pack": "06-stewardship",
+      "enforcer_ref": "",
+      "sort_order": 41,
+      "standards": [
+        {
+          "rule_key": "rig.stewardship.build_on_published_standards",
+          "reference_key": "schema-org",
+          "cite_role": "primary",
+          "sort_order": 1,
+          "note": "Class and property names follow schema.org types wherever one exists."
+        },
+        {
+          "rule_key": "rig.stewardship.build_on_published_standards",
+          "reference_key": "w3c-json-ld-1-1",
+          "cite_role": "primary",
+          "sort_order": 2,
+          "note": "Records carry their meaning as JSON-LD for agents and search engines."
+        },
+        {
+          "rule_key": "rig.stewardship.build_on_published_standards",
+          "reference_key": "w3c-owl-2",
+          "cite_role": "primary",
+          "sort_order": 3,
+          "note": "Classes, properties and relations map to OWL 2 terms."
+        },
+        {
+          "rule_key": "rig.stewardship.build_on_published_standards",
+          "reference_key": "w3c-rdf-1-1",
+          "cite_role": "supporting",
+          "sort_order": 4,
+          "note": "The ontology is a graph of statements, as RDF defines."
+        },
+        {
+          "rule_key": "rig.stewardship.build_on_published_standards",
+          "reference_key": "w3c-shacl",
+          "cite_role": "supporting",
+          "sort_order": 5,
+          "note": "Validation rules are expressible as SHACL shapes."
+        },
+        {
+          "rule_key": "rig.stewardship.build_on_published_standards",
+          "reference_key": "w3c-skos",
+          "cite_role": "supporting",
+          "sort_order": 6,
+          "note": "Reference sets and glossaries follow SKOS labels and broader/narrower terms."
+        },
+        {
+          "rule_key": "rig.stewardship.build_on_published_standards",
+          "reference_key": "iso-8601",
+          "cite_role": "supporting",
+          "sort_order": 7,
+          "note": "Dates, times and durations."
+        },
+        {
+          "rule_key": "rig.stewardship.build_on_published_standards",
+          "reference_key": "iso-3166",
+          "cite_role": "supporting",
+          "sort_order": 8,
+          "note": "Countries and subdivisions."
+        },
+        {
+          "rule_key": "rig.stewardship.build_on_published_standards",
+          "reference_key": "iso-4217",
+          "cite_role": "supporting",
+          "sort_order": 9,
+          "note": "Currencies and their minor units."
+        },
+        {
+          "rule_key": "rig.stewardship.build_on_published_standards",
+          "reference_key": "iso-639",
+          "cite_role": "supporting",
+          "sort_order": 10,
+          "note": "Languages."
+        },
+        {
+          "rule_key": "rig.stewardship.build_on_published_standards",
+          "reference_key": "ietf-bcp-47",
+          "cite_role": "supporting",
+          "sort_order": 11,
+          "note": "Locale tags such as en-US."
+        },
+        {
+          "rule_key": "rig.stewardship.build_on_published_standards",
+          "reference_key": "unicode-cldr",
+          "cite_role": "supporting",
+          "sort_order": 12,
+          "note": "Locale names and formats."
+        },
+        {
+          "rule_key": "rig.stewardship.build_on_published_standards",
+          "reference_key": "iana-time-zones",
+          "cite_role": "supporting",
+          "sort_order": 13,
+          "note": "Time zones."
+        },
+        {
+          "rule_key": "rig.stewardship.build_on_published_standards",
+          "reference_key": "itu-e164",
+          "cite_role": "supporting",
+          "sort_order": 14,
+          "note": "Phone numbers."
+        },
+        {
+          "rule_key": "rig.stewardship.build_on_published_standards",
+          "reference_key": "un-m49",
+          "cite_role": "supporting",
+          "sort_order": 15,
+          "note": "World regions."
+        },
+        {
+          "rule_key": "rig.stewardship.build_on_published_standards",
+          "reference_key": "naics",
+          "cite_role": "supporting",
+          "sort_order": 16,
+          "note": "Industries, for pre-built Helms by industry."
+        },
+        {
+          "rule_key": "rig.stewardship.build_on_published_standards",
+          "reference_key": "ledes",
+          "cite_role": "supporting",
+          "sort_order": 17,
+          "note": "Legal e-billing: the standard dictates the legal model."
+        },
+        {
+          "rule_key": "rig.stewardship.build_on_published_standards",
+          "reference_key": "utbms",
+          "cite_role": "supporting",
+          "sort_order": 18,
+          "note": "Legal task, activity and expense codes, kept in the reference library."
+        },
+        {
+          "rule_key": "rig.stewardship.build_on_published_standards",
+          "reference_key": "json-schema-2020-12",
+          "cite_role": "supporting",
+          "sort_order": 19,
+          "note": "Generated validation schemas."
+        },
+        {
+          "rule_key": "rig.stewardship.build_on_published_standards",
+          "reference_key": "openapi-3-1",
+          "cite_role": "supporting",
+          "sort_order": 20,
+          "note": "Generated API descriptions."
+        }
+      ],
+      "facets": []
     }
   ],
   "overrides": [
@@ -5200,6 +5362,146 @@
       "cite_role": "primary",
       "sort_order": 10,
       "note": ""
+    },
+    {
+      "rule_key": "rig.stewardship.build_on_published_standards",
+      "reference_key": "schema-org",
+      "cite_role": "primary",
+      "sort_order": 1,
+      "note": "Class and property names follow schema.org types wherever one exists."
+    },
+    {
+      "rule_key": "rig.stewardship.build_on_published_standards",
+      "reference_key": "w3c-json-ld-1-1",
+      "cite_role": "primary",
+      "sort_order": 2,
+      "note": "Records carry their meaning as JSON-LD for agents and search engines."
+    },
+    {
+      "rule_key": "rig.stewardship.build_on_published_standards",
+      "reference_key": "w3c-owl-2",
+      "cite_role": "primary",
+      "sort_order": 3,
+      "note": "Classes, properties and relations map to OWL 2 terms."
+    },
+    {
+      "rule_key": "rig.stewardship.build_on_published_standards",
+      "reference_key": "w3c-rdf-1-1",
+      "cite_role": "supporting",
+      "sort_order": 4,
+      "note": "The ontology is a graph of statements, as RDF defines."
+    },
+    {
+      "rule_key": "rig.stewardship.build_on_published_standards",
+      "reference_key": "w3c-shacl",
+      "cite_role": "supporting",
+      "sort_order": 5,
+      "note": "Validation rules are expressible as SHACL shapes."
+    },
+    {
+      "rule_key": "rig.stewardship.build_on_published_standards",
+      "reference_key": "w3c-skos",
+      "cite_role": "supporting",
+      "sort_order": 6,
+      "note": "Reference sets and glossaries follow SKOS labels and broader/narrower terms."
+    },
+    {
+      "rule_key": "rig.stewardship.build_on_published_standards",
+      "reference_key": "iso-8601",
+      "cite_role": "supporting",
+      "sort_order": 7,
+      "note": "Dates, times and durations."
+    },
+    {
+      "rule_key": "rig.stewardship.build_on_published_standards",
+      "reference_key": "iso-3166",
+      "cite_role": "supporting",
+      "sort_order": 8,
+      "note": "Countries and subdivisions."
+    },
+    {
+      "rule_key": "rig.stewardship.build_on_published_standards",
+      "reference_key": "iso-4217",
+      "cite_role": "supporting",
+      "sort_order": 9,
+      "note": "Currencies and their minor units."
+    },
+    {
+      "rule_key": "rig.stewardship.build_on_published_standards",
+      "reference_key": "iso-639",
+      "cite_role": "supporting",
+      "sort_order": 10,
+      "note": "Languages."
+    },
+    {
+      "rule_key": "rig.stewardship.build_on_published_standards",
+      "reference_key": "ietf-bcp-47",
+      "cite_role": "supporting",
+      "sort_order": 11,
+      "note": "Locale tags such as en-US."
+    },
+    {
+      "rule_key": "rig.stewardship.build_on_published_standards",
+      "reference_key": "unicode-cldr",
+      "cite_role": "supporting",
+      "sort_order": 12,
+      "note": "Locale names and formats."
+    },
+    {
+      "rule_key": "rig.stewardship.build_on_published_standards",
+      "reference_key": "iana-time-zones",
+      "cite_role": "supporting",
+      "sort_order": 13,
+      "note": "Time zones."
+    },
+    {
+      "rule_key": "rig.stewardship.build_on_published_standards",
+      "reference_key": "itu-e164",
+      "cite_role": "supporting",
+      "sort_order": 14,
+      "note": "Phone numbers."
+    },
+    {
+      "rule_key": "rig.stewardship.build_on_published_standards",
+      "reference_key": "un-m49",
+      "cite_role": "supporting",
+      "sort_order": 15,
+      "note": "World regions."
+    },
+    {
+      "rule_key": "rig.stewardship.build_on_published_standards",
+      "reference_key": "naics",
+      "cite_role": "supporting",
+      "sort_order": 16,
+      "note": "Industries, for pre-built Helms by industry."
+    },
+    {
+      "rule_key": "rig.stewardship.build_on_published_standards",
+      "reference_key": "ledes",
+      "cite_role": "supporting",
+      "sort_order": 17,
+      "note": "Legal e-billing: the standard dictates the legal model."
+    },
+    {
+      "rule_key": "rig.stewardship.build_on_published_standards",
+      "reference_key": "utbms",
+      "cite_role": "supporting",
+      "sort_order": 18,
+      "note": "Legal task, activity and expense codes, kept in the reference library."
+    },
+    {
+      "rule_key": "rig.stewardship.build_on_published_standards",
+      "reference_key": "json-schema-2020-12",
+      "cite_role": "supporting",
+      "sort_order": 19,
+      "note": "Generated validation schemas."
+    },
+    {
+      "rule_key": "rig.stewardship.build_on_published_standards",
+      "reference_key": "openapi-3-1",
+      "cite_role": "supporting",
+      "sort_order": 20,
+      "note": "Generated API descriptions."
     },
     {
       "rule_key": "rig.stewardship.facet_coverage",
