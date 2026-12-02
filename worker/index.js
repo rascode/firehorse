@@ -2,18 +2,18 @@
 // www.firehorse.design and firehorse.rascode.dev 301 here.
 // The lead is forwarded to whichever destinations are configured as secrets:
 //   LEAD_WEBHOOK_URL       any JSON webhook (Slack, Discord, n8n, Zapier, your CRM)
-//   RESEND_API_KEY + LEAD_TO (+ LEAD_FROM, EMAIL_THEME)   an email via Resend,
+//   EMAIL binding + LEAD_TO (+ LEAD_FROM, EMAIL_THEME)    an email via Cloudflare Email Service,
 //                          drawn with the Firehorse email templates (src/email)
 // Set them with `npx wrangler secret put <NAME>`.
 //
 // POST /api/agent-request — "Don't see your agent?" from the Send to an agent menu: an agent
 // (or agent system) someone uses and wants in Firehorse's list. Delivered like a lead (webhook
-// and/or Resend to LEAD_TO) so the team can open a PR adding it to AGENTS in site-features.js.
+// and/or Cloudflare email to LEAD_TO) so the team can open a PR adding it to AGENTS in site-features.js.
 //
 // POST /api/subscribe — The Stable mailing list. Forwarded server-to-server to
 // the Rascode forms API (api.rascode.dev/v1/forms/firehorse/stable-subscribe),
 // so sign-ups and their campaign attribution land in Rascode admin and the
-// browser never needs CORS. Optional: STABLE_WELCOME_FROM (a verified Resend
+// browser never needs CORS. Optional: STABLE_WELCOME_FROM (an onboarded Cloudflare email
 // sender) sends the Firehorse "welcome" email after a successful sign-up.
 
 import { leadNotification, stableWelcome } from "../src/email/email.js";
@@ -80,20 +80,16 @@ export default {
         body: JSON.stringify({ text: `New lead from ${lead.name} <${lead.email}>: ${lead.plan ? `Pro plan: ${lead.plan}${lead.billing ? ` (${lead.billing})` : ""}` : lead.needs.join(", ") || "general"}`, lead }),
       }));
     }
-    if (env.RESEND_API_KEY && env.LEAD_TO) {
-      // Eat our own hay: the notification is a Firehorse email template (src/email).
+    if (env.EMAIL && env.LEAD_TO) {
+      // Eat our own hay: the notification is a Firehorse email template (src/email), sent through Cloudflare Email Service.
       const mail = leadNotification(lead, { theme: env.EMAIL_THEME || "firehorse" });
-      jobs.push(fetch("https://api.resend.com/emails", {
-        method: "POST",
-        headers: { authorization: `Bearer ${env.RESEND_API_KEY}`, "content-type": "application/json" },
-        body: JSON.stringify({
-          from: env.LEAD_FROM ?? "Firehorse <leads@rascode.dev>",
-          to: env.LEAD_TO.split(","),
-          reply_to: lead.email,
-          subject: mail.subject,
-          html: mail.html,
-          text: mail.text,
-        }),
+      jobs.push(sendEmail(env, {
+        from: env.LEAD_FROM ?? "Firehorse <leads@rascode.dev>",
+        to: env.LEAD_TO.split(","),
+        replyTo: lead.email,
+        subject: mail.subject,
+        html: mail.html,
+        text: mail.text,
       }));
     }
     if (!jobs.length) return json({ error: "Lead delivery isn't configured." }, 503);
@@ -145,14 +141,10 @@ async function subscribe(request, env) {
     return json({ error: msg }, res.status === 400 || res.status === 429 ? res.status : 502);
   }
 
-  if (env.RESEND_API_KEY && env.STABLE_WELCOME_FROM) {
+  if (env.EMAIL && env.STABLE_WELCOME_FROM) {
     const mail = stableWelcome({ name: fields.name, list: fields.list }, { theme: env.EMAIL_THEME || "firehorse" });
     // A welcome that fails to send doesn't undo the sign-up.
-    await fetch("https://api.resend.com/emails", {
-      method: "POST",
-      headers: { authorization: `Bearer ${env.RESEND_API_KEY}`, "content-type": "application/json" },
-      body: JSON.stringify({ from: env.STABLE_WELCOME_FROM, to: [email], subject: mail.subject, html: mail.html, text: mail.text }),
-    }).catch(() => {});
+    await sendEmail(env, { from: env.STABLE_WELCOME_FROM, to: [email], subject: mail.subject, html: mail.html, text: mail.text });
   }
   return json({ ok: true });
 }
@@ -180,22 +172,31 @@ async function agentRequest(request, env) {
   if (env.LEAD_WEBHOOK_URL) {
     jobs.push(fetch(env.LEAD_WEBHOOK_URL, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ text: line, agentRequest: req }) }));
   }
-  if (env.RESEND_API_KEY && env.LEAD_TO) {
+  if (env.EMAIL && env.LEAD_TO) {
     const rows = Object.entries(req).filter(([, v]) => v).map(([k, v]) => `<tr><td style="padding:4px 12px 4px 0;color:#666">${esc(k)}</td><td style="padding:4px 0">${esc(String(v))}</td></tr>`).join("");
-    jobs.push(fetch("https://api.resend.com/emails", {
-      method: "POST",
-      headers: { authorization: `Bearer ${env.RESEND_API_KEY}`, "content-type": "application/json" },
-      body: JSON.stringify({
-        from: env.LEAD_FROM ?? "Firehorse <leads@rascode.dev>",
-        to: env.LEAD_TO.split(","),
-        ...(req.email ? { reply_to: req.email } : {}),
-        subject: `Firehorse agent request: ${req.agent}`,
-        html: `<p>Someone wants an agent added to the Send to an agent list. Add it to <code>AGENTS</code> in <code>site/site-features.js</code> and open a PR.</p><table>${rows}</table>`,
-        text: `${line}\n\n${Object.entries(req).filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`).join("\n")}`,
-      }),
+    jobs.push(sendEmail(env, {
+      from: env.LEAD_FROM ?? "Firehorse <leads@rascode.dev>",
+      to: env.LEAD_TO.split(","),
+      ...(req.email ? { replyTo: req.email } : {}),
+      subject: `Firehorse agent request: ${req.agent}`,
+      html: `<p>Someone wants an agent added to the Send to an agent list. Add it to <code>AGENTS</code> in <code>site/site-features.js</code> and open a PR.</p><table>${rows}</table>`,
+      text: `${line}\n\n${Object.entries(req).filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`).join("\n")}`,
     }));
   }
   if (!jobs.length) return json({ error: "Requests aren't connected here yet." }, 503);
   const results = await Promise.allSettled(jobs);
   return results.some((r) => r.status === "fulfilled" && r.value.ok) ? json({ ok: true }) : json({ error: "Couldn't send that. Try again in a minute." }, 502);
+}
+
+// Cloudflare Email Service (the EMAIL send_email binding in wrangler.jsonc). Accepts "Name <address>" senders and
+// resolves to { ok } like a fetch Response, so callers can treat every delivery job the same way.
+async function sendEmail(env, message) {
+  const m = /^(.*?)\s*<([^>]+)>$/u.exec(message.from || "");
+  const from = m ? { email: m[2].trim(), name: m[1].trim() || m[2].trim() } : message.from;
+  try {
+    await env.EMAIL.send({ ...message, from });
+    return { ok: true };
+  } catch {
+    return { ok: false };
+  }
 }
