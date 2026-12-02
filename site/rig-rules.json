@@ -1,6 +1,6 @@
 {
   "note": "RIG export. Hierarchy: l(int)er → rule → standard; facets subscribe units. Facet keys: {level} or {level}.{descendant…}.",
-  "exported_at": "2026-12-01T16:56:20.633Z",
+  "exported_at": "2026-12-02T02:36:39.259Z",
   "key_grammar": "rig.{tier_key}.{slug}; facets {recording_level}[.{ns}.{slug}]",
   "facet_key_grammar": "{level} or {level}.{descendant…} (same inheritance model as levers)",
   "hierarchy": [
@@ -4265,6 +4265,27 @@
           "note": ""
         }
       ],
+      "facets": []
+    },
+    {
+      "key": "rig.stewardship.agnostic_first",
+      "rubric_id": "6.35",
+      "tier_key": "stewardship",
+      "title": "Agnostic first",
+      "description": "Units, tokens, levers, themes and their settings are named and built for what they are, never for one vendor, platform or service.",
+      "ensures": "Ensures that the system is built for the ontology, not for a connector, so any vendor maps onto it by formula",
+      "human_body": "We build for the ontology, not for the connector. A unit is a \"code repository card\", not a \"GitHub card\"; a \"store product list\", not an \"Etsy list\"; a \"data table\", not an \"Airtable grid\"; an \"AI model picker\", not a \"Claude picker\". Vendor names, logos and quirks live only in adapters, mappings and brand assets. Our model is our model: define it first, and every mapping becomes a formula.",
+      "agent_body": "Name and shape every unit, token, lever, theme and setting for the generic concept. Put vendor specifics only in an adapter, a mapping or a brand asset. Flag any unit, slot, prop or token whose name contains a vendor or product name.",
+      "check": {
+        "kind": "registry_only"
+      },
+      "severity": "warn",
+      "status": "active",
+      "owner_level_key": "settings",
+      "linter_pack": "06-stewardship",
+      "enforcer_ref": "",
+      "sort_order": 35,
+      "standards": [],
       "facets": []
     }
   ],
