@@ -1,6 +1,6 @@
 {
   "note": "RIG export. Hierarchy: l(int)er → rule → standard; facets subscribe units. Facet keys: {level} or {level}.{descendant…}.",
-  "exported_at": "2026-12-02T03:49:29.425Z",
+  "exported_at": "2026-12-02T04:59:56.086Z",
   "key_grammar": "rig.{tier_key}.{slug}; facets {recording_level}[.{ns}.{slug}]",
   "facet_key_grammar": "{level} or {level}.{descendant…} (same inheritance model as levers)",
   "hierarchy": [
@@ -4348,6 +4348,27 @@
       "linter_pack": "06-stewardship",
       "enforcer_ref": "",
       "sort_order": 37,
+      "standards": [],
+      "facets": []
+    },
+    {
+      "key": "rig.stewardship.say_it_in_full",
+      "rubric_id": "6.38",
+      "tier_key": "stewardship",
+      "title": "Say it in full",
+      "description": "Explanations, labels, help text, remarks and handoffs name things in full; a shorthand identifier appears only beside its full name.",
+      "ensures": "Ensures that every reader, person or agent, understands a sentence without having seen the conversation it came from",
+      "human_body": "Write \"build group C0 (facets and shared spend classes)\", not \"C0\". Identifiers are for lookup; words carry the meaning. Well-known terms such as DNS or API need no expansion.",
+      "agent_body": "Never leave a coined abbreviation, group code or section number standing alone in text a person or a later agent will read. Pair it with its full name every time it appears in a new message, remark, plan section or closeout. Flag bare identifiers in review.",
+      "check": {
+        "kind": "registry_only"
+      },
+      "severity": "error",
+      "status": "active",
+      "owner_level_key": "settings",
+      "linter_pack": "06-stewardship",
+      "enforcer_ref": "",
+      "sort_order": 38,
       "standards": [],
       "facets": []
     }
