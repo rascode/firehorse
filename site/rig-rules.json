@@ -1,6 +1,6 @@
 {
   "note": "RIG export. Hierarchy: l(int)er → rule → standard; facets subscribe units. Facet keys: {level} or {level}.{descendant…}.",
-  "exported_at": "2026-12-02T04:59:56.086Z",
+  "exported_at": "2026-12-02T05:02:22.637Z",
   "key_grammar": "rig.{tier_key}.{slug}; facets {recording_level}[.{ns}.{slug}]",
   "facet_key_grammar": "{level} or {level}.{descendant…} (same inheritance model as levers)",
   "hierarchy": [
@@ -4369,6 +4369,27 @@
       "linter_pack": "06-stewardship",
       "enforcer_ref": "",
       "sort_order": 38,
+      "standards": [],
+      "facets": []
+    },
+    {
+      "key": "rig.stewardship.fix_blocks_head_on",
+      "rubric_id": "6.39",
+      "tier_key": "stewardship",
+      "title": "Fix blocks head on",
+      "description": "When something stops the work, stop, find the cause, fix it at its source and record it; never bypass it.",
+      "ensures": "Ensures that problems are resolved once at their source instead of returning in another form",
+      "human_body": "A refused command, a failing check or a missing permission is information. Name the cause plainly, propose the fix and where it is made, record it, and resolve it. A workaround hides the problem and it comes back.",
+      "agent_body": "On any block: stop; state the cause; ask with the fix as the recommended option and where it is made (app setting, CLI or runner permission, key, account, configuration); record it as a note; never switch tools or paths to get past it unless the owner chooses that. List every block, cause, fix and status in the closeout.",
+      "check": {
+        "kind": "registry_only"
+      },
+      "severity": "error",
+      "status": "active",
+      "owner_level_key": "settings",
+      "linter_pack": "06-stewardship",
+      "enforcer_ref": "",
+      "sort_order": 39,
       "standards": [],
       "facets": []
     }
