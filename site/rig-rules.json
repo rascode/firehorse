@@ -1,6 +1,6 @@
 {
   "note": "RIG export. Hierarchy: l(int)er → rule → standard; facets subscribe units. Facet keys: {level} or {level}.{descendant…}.",
-  "exported_at": "2026-12-02T07:51:36.363Z",
+  "exported_at": "2026-12-02T16:29:11.275Z",
   "key_grammar": "rig.{tier_key}.{slug}; facets {recording_level}[.{ns}.{slug}]",
   "facet_key_grammar": "{level} or {level}.{descendant…} (same inheritance model as levers)",
   "hierarchy": [
@@ -4594,6 +4594,48 @@
       "linter_pack": "06-stewardship",
       "enforcer_ref": "",
       "sort_order": 42,
+      "standards": [],
+      "facets": []
+    },
+    {
+      "key": "rig.stewardship.cache_in_on_every_rem_cycle",
+      "rubric_id": "6.43",
+      "tier_key": "stewardship",
+      "title": "$CACHE in on every REM cycle",
+      "description": "Every session's close writes a routine event memory (REM) in separate items; each night agents consolidate them, so what is learned compounds instead of being re-read.",
+      "ensures": "Ensures nothing learned in a session is lost, and that memory can be found, tagged and archived item by item, for fewer tokens every cycle",
+      "human_body": "Every session ends by writing its routine event memory (REM): what happened, broken into separate items (each decision, idea, done, open item, error and fix, commit and timeline entry), each with a category, tags and facets so it can be searched and archived on its own. The REM is published to the database first, then exported as Markdown to disk. The closeout (EOT) stays light: summary, progress, actions, next prompt, and a link to the REM. Each night, agents consolidate the day's REMs into memory, never writing over what they read. Every cycle banks more cache: the next session starts from what the last ones learned, for fewer tokens.",
+      "agent_body": "At a session's close, write the REM before the EOT, with the rem skill: one item per decision, idea or contribution, done (with proof), open (with owner), error and fix (root cause and where the fix is made), commit (hash) and timeline entry (with its date). Never one block. Publish to the database, then export the Markdown from the rows. Until build groups C2 (sessions and events) and C3 (memory and consolidation) are built, write the Markdown in the export's shape to platform/memory/rem/. Then write the light EOT, linking the REM. Model: ontology plan section 58.12. Twin of agent.agents.cache-in-on-every-rem-cycle.",
+      "check": {
+        "kind": "registry_only"
+      },
+      "severity": "error",
+      "status": "active",
+      "owner_level_key": "settings",
+      "linter_pack": "06-stewardship",
+      "enforcer_ref": "",
+      "sort_order": 43,
+      "standards": [],
+      "facets": []
+    },
+    {
+      "key": "rig.stewardship.the_golden_egg",
+      "rubric_id": "6.44",
+      "tier_key": "stewardship",
+      "title": "The golden EGG",
+      "description": "Ontology is the goose that laid the golden EGG: Explicit meaning, and the six G's that protect and prove it (Gates, Guardians, Guardrails, Grants, Guidelines, Guarantees).",
+      "ensures": "Ensures every class is not only defined but protected, permitted and proven",
+      "human_body": "Ontology is the goose that laid the golden EGG. E is Explicit: every thing, rule and relationship is written down, so an agent never mistakes the Easter egg for breakfast. Then the six G's. Gates: row-level security, API proxies and other controls that decide what gets through. Guardians: identity and access (IAM) roles, and the people and agents who hold them. Guardrails: protections that stop harm before it happens (validation, limits, approvals). Grants: the permissions each role holds, and nothing more. Guidelines: the RIG itself, how everything is built. Guarantees: improvement you can prove in numbers, through benchmarks on sample and open-source datasets, plus real results from Rascode and its clients.",
+      "agent_body": "When a class is added or changed, check its EGG, all seven parts. Explicit: meaning in people text and agent text, a semantic type, and a reference set where a standard exists. Gates: its row-level security policy and the API or MCP route that serves it. Guardians: the IAM roles that may act on it. Guardrails: validation, limits and approval steps. Grants: the exact permissions per role, least privilege. Guidelines: the RIG rules that apply. Guarantees: a benchmark or certification that proves it (sample data from the formulas, the ontology benchmark). A missing part is a finding. Twin of agent.agents.the-golden-egg.",
+      "check": {
+        "kind": "registry_only"
+      },
+      "severity": "error",
+      "status": "active",
+      "owner_level_key": "settings",
+      "linter_pack": "06-stewardship",
+      "enforcer_ref": "",
+      "sort_order": 44,
       "standards": [],
       "facets": []
     }
