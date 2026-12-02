@@ -288,9 +288,9 @@
    "key": "rig.stewardship.fh_class_prefix",
    "rubric_id": "6.2",
    "tier_key": "stewardship",
-   "title": "fh- class prefix",
-   "ensures": "Ensures that Firehorse classes stay namespaced and searchable",
-   "agent_body": "Forbid non-fh- class selectors outside integrations/.",
+   "title": "One class prefix per design system",
+   "ensures": "Ensures that a design system's classes stay namespaced and searchable",
+   "agent_body": "Forbid class selectors without fh- outside integrations/.",
    "severity": "error",
    "status": "active",
    "check": {
@@ -339,9 +339,9 @@
    "key": "rig.stewardship.size_via_data_attr",
    "rubric_id": "6.5",
    "tier_key": "stewardship",
-   "title": "Size via data-fh-size",
+   "title": "Size through the design system's size attribute",
    "ensures": "Ensures that size variants stay one attribute, not a forest of --xs class forks",
-   "agent_body": "Warn (or error with --strict-size) on .fh-*--(xs|sm|md|lg|xl|2xl) selectors.",
+   "agent_body": "Set a size with data-fh-size. Warn (or error with --strict-size) on .fh-*--(xs|sm|md|lg|xl|2xl) selectors.",
    "severity": "warn",
    "status": "active",
    "check": {
@@ -1502,7 +1502,7 @@
    "tier_key": "interaction",
    "title": "Every required state has a row",
    "ensures": "Ensures that agents and designers build every state a unit needs, not only the happy path",
-   "agent_body": "Before finishing a unit, read its required states (match_component, Helm › Firehorse › Components › [id] › States) and give each a rendering. A missing required state is a finding.",
+   "agent_body": "Before finishing a unit, read its required states (match_component, the unit's States tab in Helm) and give each a rendering. A missing required state is a finding.",
    "severity": "warn",
    "status": "active",
    "standards": [

@@ -5,7 +5,7 @@
  * database down): then the committed export is kept, and the seed is written only when
  * there is no export yet or with --seed. The output shape is the same either way.
  */
-import { existsSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { helmJson, writeExport } from "./helm-read.mjs";
@@ -13,9 +13,21 @@ import { buildExport } from "./linters/seed-data.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const out = join(root, "site/rig-rules.json");
+// This package's design system, matched by package name in Helm (devops.design_systems.package_name).
+const PACKAGE = JSON.parse(readFileSync(join(root, "package.json"), "utf8")).name;
+
+// RIG rules are agnostic (migration 638): agent text and lint checks hold placeholders such as {class_prefix},
+// filled here with this design system's bindings (devops.design_system_bindings). Unknown names are left as written.
+function fillBindings(value, bindings) {
+  if (typeof value === "string") return value.replace(/\{([a-z][a-z0-9_]*)\}/g, (m, k) => (Object.hasOwn(bindings, k) ? bindings[k] : m));
+  if (Array.isArray(value)) return value.map((v) => fillBindings(v, bindings));
+  if (value && typeof value === "object") return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, fillBindings(v, bindings)]));
+  return value;
+}
 
 const SQL = `select json_build_object(
   'tiers', (select coalesce(json_agg(json_build_object('key',key,'rubric',rubric,'label',label,'sort_order',sort_order,'ensurer',ensurer) order by sort_order, key),'[]') from firehorse.rig_tiers),
+  'bindings', (select coalesce(json_object_agg(b.binding_key, b.value), '{}') from devops.design_system_bindings b join devops.design_systems s on s.key = b.design_system_key where s.package_name = '${PACKAGE}'),
   'rules', (select coalesce(json_agg(json_build_object('key',key,'rubric_id',rubric_id,'tier_key',tier_key,'title',title,'description',description,'ensures',ensures,'human_body',human_body,'agent_body',agent_body,'check',check_spec,'severity',severity,'status',status,'owner_level_key',owner_level_key,'linter_pack',linter_pack,'enforcer_ref',enforcer_ref,'sort_order',sort_order) order by sort_order, key),'[]') from firehorse.rig_rules),
   'overrides', (select coalesce(json_agg(json_build_object('unit_level_key',unit_level_key,'unit_id',unit_id,'base_rule_key',base_rule_key,'override_key',override_key,'title',title,'ensures',ensures,'human_body',human_body,'agent_body',agent_body,'severity',severity,'status',status,'check',check_spec,'sort_order',sort_order) order by sort_order, override_key),'[]') from firehorse.rig_overrides),
   'rule_refs', (select coalesce(json_agg(json_build_object('rule_key',rule_key,'reference_key',reference_key,'cite_role',cite_role,'sort_order',sort_order,'note',note) order by rule_key, sort_order, reference_key),'[]') from firehorse.rig_rule_refs),
@@ -72,6 +84,9 @@ if (helm.data) {
     facet_states: d.facet_states,
     facet_state_aria: d.facet_state_aria,
   };
+  data.design_system = { package: PACKAGE, bindings: d.bindings };
+  data.rules = fillBindings(data.rules, d.bindings);
+  data.overrides = fillBindings(data.overrides, d.bindings);
 } else if (helm.error !== "--seed" && existsSync(out)) {
   // No Helm here (CI, offline): keep the committed export rather than overwrite Helm's rules with the seed.
   console.warn(`export-rig: Helm not read (${helm.error}); keeping site/rig-rules.json as committed`);

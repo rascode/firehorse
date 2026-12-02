@@ -1,6 +1,6 @@
 {
   "note": "RIG export. Hierarchy: l(int)er → rule → standard; facets subscribe units. Facet keys: {level} or {level}.{descendant…}.",
-  "exported_at": "2026-12-02T05:02:22.637Z",
+  "exported_at": "2026-12-02T05:55:58.078Z",
   "key_grammar": "rig.{tier_key}.{slug}; facets {recording_level}[.{ns}.{slug}]",
   "facet_key_grammar": "{level} or {level}.{descendant…} (same inheritance model as levers)",
   "hierarchy": [
@@ -395,7 +395,7 @@
       "title": "Page frame",
       "description": "One page margin from the viewport (or sidebar) to the content line.",
       "ensures": "Ensures that page content sits on one shared frame so header, sections and tables align",
-      "human_body": "One page margin, --fh-inset-page, from the viewport edge to the content line. Full-bleed bands may run past; cards and tables sit on it.",
+      "human_body": "One page margin, the design system's page inset, from the viewport edge to the content line. Full-bleed bands may run past; cards and tables sit on it.",
       "agent_body": "Templates/layout should use --fh-inset-page (or page frame tokens) for the content line.",
       "check": {
         "kind": "registry_only",
@@ -440,7 +440,7 @@
       "title": "Density scales every relationship together",
       "description": "Density rescales spacing steps together; it does not invent a second ramp.",
       "ensures": "Ensures that dense and roomy modes keep the same relationships, only the scale changes",
-      "human_body": "data-fh-density rescales the spacing steps; data-fh-rows sets row spacing for every table at once.",
+      "human_body": "The design system's density setting rescales the spacing steps; its rows setting sets row spacing for every table at once.",
       "agent_body": "Density must remap --fh-gap-* / --fh-inset-* as a set. Compact must not invent one-off lengths.",
       "check": {
         "kind": "registry_only",
@@ -522,7 +522,7 @@
       "description": "Body text on reading surfaces stays at an industry-readable floor.",
       "ensures": "Ensures that reading surfaces keep body copy large enough that reading does not slow",
       "human_body": "Body text is at least 16px on reading surfaces. Apple, GOV.UK and Butterick land between 16 and 19px.",
-      "agent_body": "Audit --fh-type-body against ≥16px intent. Current Firehorse body may be below; treat as debt until raised.",
+      "agent_body": "Audit --fh-type-body against ≥16px intent. Where a design system's body is below, treat it as debt until raised.",
       "check": {
         "kind": "registry_only",
         "note": "type scale audit"
@@ -765,7 +765,7 @@
       "rubric_id": "2.7",
       "tier_key": "expression",
       "title": "No primitive palette in components",
-      "description": "Components use role tokens, not primitive ramps like --fh-gray-500.",
+      "description": "Components use role tokens, not primitive ramps such as a gray-500 step.",
       "ensures": "Ensures that components stay on semantic roles so light/dark and themes remap in one place",
       "human_body": "Colors are named by role, not hue. Primitives live in settings; components use roles.",
       "agent_body": "Forbid --fh-(gray|ember|sky|lime|orange|teal|fuchsia|violet|rose|amber|green|red)-\\d+ outside tokens/themes.",
@@ -1212,7 +1212,7 @@
       "title": "One frost lever",
       "description": "How much glass clouds is one theme setting.",
       "ensures": "Ensures that blur amount is themed from one lever, not per-component inventiveness",
-      "human_body": "How much glass clouds is one theme setting: --fh-frost, 0 to 1.",
+      "human_body": "How much glass clouds is one theme setting: the design system's frost token, 0 to 1.",
       "agent_body": "Components reference --fh-frost; themes set it. No per-file blur inventiveness.",
       "check": {
         "kind": "registry_only",
@@ -1580,7 +1580,7 @@
       "title": "Shared item chrome",
       "description": "Menu, select, segment and picker options share one item padding family.",
       "ensures": "Ensures that fields and menus line up because items are one family",
-      "human_body": "A menu item, select option, picker option and segmented option are built the same way with --fh-item-*.",
+      "human_body": "A menu item, select option, picker option and segmented option are built the same way with the design system's item tokens.",
       "agent_body": "Item patterns use --fh-item-block, --fh-item-inline, --fh-item-gap, --fh-item-frame.",
       "check": {
         "kind": "registry_only",
@@ -1944,7 +1944,7 @@
       "rubric_id": "6.1",
       "tier_key": "stewardship",
       "title": "No private library",
-      "description": "Each Firehorse level pulls only from the asset library of the level immediately below.",
+      "description": "Each design-system level pulls only from the asset library of the level immediately below.",
       "ensures": "Ensures that the system stays interlocked and DRY — no skip-layer or one-off asset libraries",
       "human_body": "Each level uses only assets from the level below. No private component library, twin set, or one-off designs at this rung.",
       "agent_body": "Compose with adjacent-only checks (composition.mjs / private-check). Cite RIG · 6.1 on skip-layer / private library / one-off assets. Overrides are rules, not libraries.",
@@ -1980,11 +1980,11 @@
       "key": "rig.stewardship.fh_class_prefix",
       "rubric_id": "6.2",
       "tier_key": "stewardship",
-      "title": "fh- class prefix",
-      "description": "Public classes are fh- prefixed.",
-      "ensures": "Ensures that Firehorse classes stay namespaced and searchable",
-      "human_body": "Public CSS classes start with fh- so the system owns its namespace.",
-      "agent_body": "Forbid non-fh- class selectors outside integrations/.",
+      "title": "One class prefix per design system",
+      "description": "Public classes carry the design system's class prefix.",
+      "ensures": "Ensures that a design system's classes stay namespaced and searchable",
+      "human_body": "Public CSS classes start with the design system's class prefix, so the system owns its namespace.",
+      "agent_body": "Forbid class selectors without fh- outside integrations/.",
       "check": {
         "kind": "css_fh_prefix",
         "exempt_path_prefixes": [
@@ -2098,11 +2098,11 @@
       "key": "rig.stewardship.size_via_data_attr",
       "rubric_id": "6.5",
       "tier_key": "stewardship",
-      "title": "Size via data-fh-size",
-      "description": "One way to set a size: data-fh-size.",
+      "title": "Size through the design system's size attribute",
+      "description": "One way to set a size: the design system's size attribute.",
       "ensures": "Ensures that size variants stay one attribute, not a forest of --xs class forks",
-      "human_body": "Per-part size classes are gone. Set a size with data-fh-size.",
-      "agent_body": "Warn (or error with --strict-size) on .fh-*--(xs|sm|md|lg|xl|2xl) selectors.",
+      "human_body": "Per-part size classes are gone. Set a size with the design system's size attribute.",
+      "agent_body": "Set a size with data-fh-size. Warn (or error with --strict-size) on .fh-*--(xs|sm|md|lg|xl|2xl) selectors.",
       "check": {
         "kind": "css_size_data_attr"
       },
@@ -2606,7 +2606,7 @@
       "title": "Secrets are masked, with a reveal",
       "description": "A value faceted masked shows masked by default, with a control to reveal it on request, and never in plain text.",
       "ensures": "Ensures that keys, tokens and secret references never show over a shoulder, in a screenshot or in an export, yet the person who needs one can still see it",
-      "human_body": "A key, a token or a reference to a secret is masked wherever it shows: dots and its last four characters, so it can be told apart. A reveal control beside it shows the whole value to the person who asks, and hides it again. Plain-text uses (search, export, a copy of the row) get no text form at all. This follows the value: any field whose semantic type is faceted masked gets it in Firehorse, Helm and DBUI alike.",
+      "human_body": "A key, a token or a reference to a secret is masked wherever it shows: dots and its last four characters, so it can be told apart. A reveal control beside it shows the whole value to the person who asks, and hides it again. Plain-text uses (search, export, a copy of the row) get no text form at all. This follows the value: any field whose semantic type is faceted masked gets it on every surface alike.",
       "agent_body": "A semantic type with the value facet components.value.masked renders as .fh-value--masked in every read context: the last four characters after a mask, and a reveal button (data-fh-reveal, aria-pressed) that toggles a hidden [data-fh-secret] span or, when the surface did not pass the value, dispatches the fh:reveal event for the host's audited reveal path. textOf() returns null for it (no text form, export included). Pass opts.reveal = false where no reveal is allowed; never print the raw value yourself.",
       "check": {
         "css": [],
@@ -2659,10 +2659,10 @@
       "rubric_id": "5.12",
       "tier_key": "interaction",
       "title": "Every required state has a row",
-      "description": "A unit's required states come from its effective facets (firehorse.unit_required_states); each must have a present or not-applicable row in firehorse.component_states on the unit or its chain.",
+      "description": "A unit's required states come from its effective facets; each must have a present or not-applicable state row on the unit or its chain.",
       "ensures": "Ensures that agents and designers build every state a unit needs, not only the happy path",
       "human_body": "A control has hover, focus, pressed and disabled; a data unit has loading, empty and error; an overlay opens and closes. Helm lists each unit's states under it and flags the required ones with no row.",
-      "agent_body": "Before finishing a unit, read its required states (match_component, Helm › Firehorse › Components › [id] › States) and give each a rendering. A missing required state is a finding.",
+      "agent_body": "Before finishing a unit, read its required states (match_component, the unit's States tab in Helm) and give each a rendering. A missing required state is a finding.",
       "check": {
         "kind": "state_coverage",
         "mode": "flag",
@@ -2701,7 +2701,7 @@
       "title": "Tabular values line up",
       "description": "A value faceted tabular uses tabular figures everywhere it shows.",
       "ensures": "Ensures that money, counts and measures line up digit for digit down a column, in every table that shows them",
-      "human_body": "Money, counts and measures are read down a column and compared. Their figures are all the same width (tabular figures), so the units, tens and cents line up. They align left like every other value (Rascode 2026-11-15). This follows the value, not the table: any field whose semantic type is faceted tabular gets it in Firehorse, Helm and DBUI alike.",
+      "human_body": "Money, counts and measures are read down a column and compared. Their figures are all the same width (tabular figures), so the units, tens and cents line up. They align left like every other value (Rascode 2026-11-15). This follows the value, not the table: any field whose semantic type is faceted tabular gets it on every surface alike.",
       "agent_body": "A semantic type with the value facet components.value.tabular renders with .fh-value--tabular (font-variant-numeric: tabular-nums) in every read context. Alignment stays the grid's (start); render.align in this rule's check (for example {\"cell\": \"end\"}) would move it, for every such value at once. Do not set alignment or figures per table: draw the value with renderValue() and the rule applies. Change the facet on the type in Helm, not the markup.",
       "check": {
         "css": [
@@ -3026,7 +3026,7 @@
       "title": "Every component has a semantic type",
       "description": "A family in the Index carries a semantic type from the registry, unless it is faceted as layout.",
       "ensures": "Every component says what kind of value it presents, so data can be bound to it.",
-      "human_body": "Set the semantic type on Helm › Firehorse › Components. A family that only arranges parts gets the segments.kind.layout facet instead. A collection is typed by one item.",
+      "human_body": "Set the semantic type on the unit's page in Helm. A family that only arranges parts gets the segments.kind.layout facet instead. A collection is typed by one item.",
       "agent_body": "Before adding a family, set semantic_type_key from devops.semantic_types, or tag it segments.kind.layout if it presents no value. Collections take their item's type plus composites.kind.collection.",
       "check": {
         "gate": "component-semantic-type",
@@ -3109,8 +3109,8 @@
       "tier_key": "stewardship",
       "title": "Raw values are settings",
       "description": "A decomposed block's raw CSS values (colour, spacing, radius, type) map to tokens, or are flagged as new.",
-      "ensures": "Ensures that a block taken into Firehorse brings no loose values with it: each is a token or becomes one",
-      "human_body": "Settings have no markup. Every colour, space, radius and type value a block's CSS uses either is a Firehorse token already or is listed as a new one to make before anything is built on it.",
+      "ensures": "Ensures that a block taken into a design system brings no loose values with it: each is a token or becomes one",
+      "human_body": "Settings have no markup. Every colour, space, radius and type value a block's CSS uses either is already one of the design system's tokens or is listed as a new one to make before anything is built on it.",
       "agent_body": "Each node's own declarations for the properties in check_spec.properties become TreeValue rows; var(--x) and values in the token map resolve to a token, the rest have token null and lead the brief's build.",
       "check": {
         "kind": "decompose_level",
@@ -3761,7 +3761,7 @@
       "rubric_id": "6.24",
       "tier_key": "stewardship",
       "title": "Every unit has an effective facet",
-      "description": "Every family, group and variant has at least one facet, its own or inherited (firehorse.unit_effective_facets), besides its layer root.",
+      "description": "Every family, group and variant has at least one facet, its own or inherited, besides its layer root.",
       "ensures": "Ensures that facets, the one input to states, ARIA and rules, reach every unit",
       "human_body": "A unit with no facet gets no required states and no ARIA contract, so nothing checks it. Decorative units get presentational; layout-only units get their layout facet.",
       "agent_body": "Assign a facet by rule from the markup signals (rig.stewardship.facet_signal_*); where the signals are unclear, flag it for review rather than guess.",
@@ -4257,7 +4257,7 @@
       "rubric_id": "6.34",
       "tier_key": "stewardship",
       "title": "A wrapper of other units gives layout",
-      "description": "A unit whose markup is only wrappers around other Firehorse units, with no text of its own, wears segments.kind.layout.",
+      "description": "A unit whose markup is only wrappers around other units of the same design system, with no text of its own, wears segments.kind.layout.",
       "ensures": "Ensures that a unit's facets come from what its markup does, not from a guess",
       "human_body": "Facets are assigned from signals in the markup, CSS and ARIA. A strong signal is applied; a weak one waits for review.",
       "agent_body": "Read the signal in check_spec; when it matches, propose the facet with the given confidence. Never assign a facet with no signal.",
@@ -9736,5 +9736,16 @@
       "citation_key": "wai-aria-12",
       "note": "step, location or true outside a page list."
     }
-  ]
+  ],
+  "design_system": {
+    "package": "@rascode/firehorse",
+    "bindings": {
+      "class_prefix": "fh-",
+      "attribute_prefix": "data-fh",
+      "token_prefix": "--fh-",
+      "event_prefix": "fh:",
+      "primitive_palette": "gray|ember|sky|lime|orange|teal|fuchsia|violet|rose|amber|green|red",
+      "level_ladder_name": "Fireharchy"
+    }
+  }
 }
