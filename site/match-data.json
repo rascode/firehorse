@@ -546,6 +546,9 @@
     "duration": [
       "components.value.temporal"
     ],
+    "duration_hours": [
+      "components.value.temporal"
+    ],
     "duration_iso8601": [
       "components.value.temporal"
     ],
@@ -854,6 +857,9 @@
     ],
     "rating": [
       "components.value.tabular"
+    ],
+    "reference_code": [
+      "components.value.short_text"
     ],
     "rich_text": [
       "components.value.long_form"
