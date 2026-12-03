@@ -1,6 +1,6 @@
 {
   "note": "RIG export. Hierarchy: l(int)er → rule → standard; facets subscribe units. Facet keys: {level} or {level}.{descendant…}.",
-  "exported_at": "2026-12-02T16:29:11.275Z",
+  "exported_at": "2026-12-03T20:32:59.317Z",
   "key_grammar": "rig.{tier_key}.{slug}; facets {recording_level}[.{ns}.{slug}]",
   "facet_key_grammar": "{level} or {level}.{descendant…} (same inheritance model as levers)",
   "hierarchy": [
@@ -4636,6 +4636,48 @@
       "linter_pack": "06-stewardship",
       "enforcer_ref": "",
       "sort_order": 44,
+      "standards": [],
+      "facets": []
+    },
+    {
+      "key": "rig.stewardship.close_the_loop_in_helm",
+      "rubric_id": "6.45",
+      "tier_key": "stewardship",
+      "title": "Close the loop in Helm",
+      "description": "Everything an agent creates can be seen, checked, changed and shared in Helm. Files in the repo are exports of Helm, never the only copy.",
+      "ensures": "Ensures that agents never build things people can't see, audit, change and share",
+      "human_body": "Whatever an agent makes or changes for keeps (code and scripts, migrations, database rows, documents and runbooks, keys, cloud resources such as projects, datasets and robots, connections, settings, skills and agent rules) is shown in Helm, where you can check it, change it and share it. A file in the repo is an export of Helm, made by a command, never the only copy. When Helm has no page for something yet, the agent says so and names the plan section or Helm idea that will show it. Every thread's closeout (the EOT) has a section, \"Closed loop: created, kept, shown in Helm\", that lists each thing with where it is kept and its Helm link. Example: the Google Cloud robot's key is kept in the keys vault and shown in Helm › Keys › Helm; the Google Cloud runbook is the Helm document helm/google-cloud-provisioning, and platform/tooling/gcp/RUNBOOK.md is generated from it.",
+      "agent_body": "For everything you create or change for keeps, record where it is stored and where Helm shows it, and make Helm the source: a repo file is generated from Helm (for example `pnpm --filter @rascode/helm document:export`), never hand-kept alone. A key goes into the keys vault and is declared on its application so Helm › Keys lists it. A thing with no Helm page yet is a gap: name the plan section or Helm idea that will show it, or create the idea, and carry it as an open item. The EOT section \"Closed loop: created, kept, shown in Helm\" lists every row.",
+      "check": {
+        "kind": "registry_only"
+      },
+      "severity": "error",
+      "status": "active",
+      "owner_level_key": "settings",
+      "linter_pack": "06-stewardship",
+      "enforcer_ref": "",
+      "sort_order": 45,
+      "standards": [],
+      "facets": []
+    },
+    {
+      "key": "rig.stewardship.rules_reach_every_run",
+      "rubric_id": "6.46",
+      "tier_key": "stewardship",
+      "title": "Rules reach every run",
+      "description": "Every rule in Helm is in front of every agent run, wherever it runs, and a check proves it. Found as a flaw on Thu, Dec 3, 2026: CLAUDE.md loads only when a session runs inside the repo.",
+      "ensures": "Ensures that rules assumed to apply are in fact applied, in every place an agent runs",
+      "human_body": "The flaw: CLAUDE.md and AGENTS.md load only when a session runs inside the repo. A chat in the Claude app (desktop, web or phone) that reaches the Mac through claude-runner, a scheduled agent started from a temporary folder, or a session on another machine never sees them, so the rules we assumed were followed were not. Many repeated slips came from this. The fix: each surface gets Helm's rules its own way. Claude Code and Cursor in the repo read CLAUDE.md, AGENTS.md and the Cursor rules, all generated from Helm. Chats reach them through claude-runner, which sends CLAUDE.md as its instructions, and the rascode-house-rules skill. Scheduled agents run in the repo or carry the rules in their prompt. Memory (platform/memory/current.md) is imported by CLAUDE.md. `pnpm --filter @rascode/helm rules:parity` checks every surface and lists the ones it can't reach, so nothing is assumed.",
+      "agent_body": "At the start of any work on Rascode's repo from outside it, read CLAUDE.md, AGENTS.md and platform/memory/current.md through claude-runner before anything else. When you add or change a rule, run agent-docs build so every export matches Helm, then `pnpm --filter @rascode/helm rules:parity`. When you create a scheduled task or a headless agent run, make its prompt start by reading CLAUDE.md, or run it in the repo. A surface that can't get the rules is a gap: fix it at the source and record it.",
+      "check": {
+        "kind": "registry_only"
+      },
+      "severity": "error",
+      "status": "active",
+      "owner_level_key": "settings",
+      "linter_pack": "06-stewardship",
+      "enforcer_ref": "",
+      "sort_order": 46,
       "standards": [],
       "facets": []
     }
