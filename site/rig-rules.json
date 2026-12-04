@@ -1,6 +1,6 @@
 {
   "note": "RIG export. Hierarchy: l(int)er → rule → standard; facets subscribe units. Facet keys: {level} or {level}.{descendant…}.",
-  "exported_at": "2026-12-04T06:14:22.656Z",
+  "exported_at": "2026-12-04T06:48:29.140Z",
   "key_grammar": "rig.{tier_key}.{slug}; facets {recording_level}[.{ns}.{slug}]",
   "facet_key_grammar": "{level} or {level}.{descendant…} (same inheritance model as levers)",
   "hierarchy": [
@@ -3449,7 +3449,7 @@
           "note": "Each level is made of the one below; values come first.",
           "title": "Atomic Design",
           "source_url": "https://atomicdesign.bradfrost.com/chapter-2/",
-          "page_url": null
+          "page_url": "/references/books/atomic-design/"
         }
       ],
       "facets": []
@@ -3593,7 +3593,7 @@
           "note": "Atoms: the smallest parts.",
           "title": "Atomic Design",
           "source_url": "https://atomicdesign.bradfrost.com/chapter-2/",
-          "page_url": null
+          "page_url": "/references/books/atomic-design/"
         }
       ],
       "facets": []
@@ -3703,7 +3703,7 @@
           "note": "Molecules: atoms that work together.",
           "title": "Atomic Design",
           "source_url": "https://atomicdesign.bradfrost.com/chapter-2/",
-          "page_url": null
+          "page_url": "/references/books/atomic-design/"
         }
       ],
       "facets": []
@@ -3812,7 +3812,7 @@
           "note": "Organisms: self-contained sections of an interface.",
           "title": "Atomic Design",
           "source_url": "https://atomicdesign.bradfrost.com/chapter-2/",
-          "page_url": null
+          "page_url": "/references/books/atomic-design/"
         }
       ],
       "facets": []
@@ -3921,7 +3921,7 @@
           "note": "Organisms arranged into sections.",
           "title": "Atomic Design",
           "source_url": "https://atomicdesign.bradfrost.com/chapter-2/",
-          "page_url": null
+          "page_url": "/references/books/atomic-design/"
         },
         {
           "rule_key": "rig.stewardship.level_structures",
@@ -4042,7 +4042,7 @@
           "note": "Templates: the page arrangement.",
           "title": "Atomic Design",
           "source_url": "https://atomicdesign.bradfrost.com/chapter-2/",
-          "page_url": null
+          "page_url": "/references/books/atomic-design/"
         }
       ],
       "facets": []
@@ -4781,7 +4781,7 @@
           "note": "Model the business in its own language first; vendors are translations at the boundary.",
           "title": "Domain-Driven Design",
           "source_url": "https://www.domainlanguage.com/ddd/",
-          "page_url": null
+          "page_url": "/references/books/domain-driven-design/"
         }
       ],
       "facets": []
@@ -4813,7 +4813,7 @@
           "note": "Where Don't Repeat Yourself (DRY) was first named.",
           "title": "The Pragmatic Programmer",
           "source_url": "https://pragprog.com/titles/tpp20/the-pragmatic-programmer-20th-anniversary-edition/",
-          "page_url": null
+          "page_url": "/references/books/pragmatic-programmer/"
         }
       ],
       "facets": []
@@ -4845,7 +4845,7 @@
           "note": "Larger units are assembled from smaller, proven ones.",
           "title": "Atomic Design",
           "source_url": "https://atomicdesign.bradfrost.com/chapter-2/",
-          "page_url": null
+          "page_url": "/references/books/atomic-design/"
         },
         {
           "rule_key": "rig.stewardship.assemble_from_ous",
@@ -4855,7 +4855,7 @@
           "note": "Proven, reusable patterns, each solving one recurring problem.",
           "title": "A Pattern Language",
           "source_url": "https://global.oup.com/academic/product/a-pattern-language-9780195019193",
-          "page_url": null
+          "page_url": "/references/books/a-pattern-language/"
         }
       ],
       "facets": []
@@ -4919,7 +4919,7 @@
           "note": "Confront the brutal facts (the Stockdale Paradox).",
           "title": "Good to Great",
           "source_url": "https://www.jimcollins.com/books/good-to-great.html",
-          "page_url": null
+          "page_url": "/references/books/good-to-great/"
         }
       ],
       "facets": []
@@ -4951,7 +4951,7 @@
           "note": "The Hedgehog Concept: the business sets its own core; technology accelerates and never defines it.",
           "title": "Good to Great",
           "source_url": "https://www.jimcollins.com/books/good-to-great.html",
-          "page_url": null
+          "page_url": "/references/books/good-to-great/"
         }
       ],
       "facets": []
@@ -5215,7 +5215,7 @@
           "note": "The Flywheel: momentum comes from foundations pushed in one direction.",
           "title": "Good to Great",
           "source_url": "https://www.jimcollins.com/books/good-to-great.html",
-          "page_url": null
+          "page_url": "/references/books/good-to-great/"
         }
       ],
       "facets": []
@@ -5279,7 +5279,7 @@
           "note": "A short checklist of the seven parts that must never be missed.",
           "title": "The Checklist Manifesto",
           "source_url": "https://atulgawande.com/book/the-checklist-manifesto/",
-          "page_url": null
+          "page_url": "/references/books/checklist-manifesto/"
         },
         {
           "rule_key": "rig.stewardship.the_golden_egg",
@@ -5289,7 +5289,7 @@
           "note": "A culture of discipline keeps the check honest.",
           "title": "Good to Great",
           "source_url": "https://www.jimcollins.com/books/good-to-great.html",
-          "page_url": null
+          "page_url": "/references/books/good-to-great/"
         }
       ],
       "facets": []
@@ -6869,7 +6869,7 @@
       "note": "Model the business in its own language first; vendors are translations at the boundary.",
       "title": "Domain-Driven Design",
       "source_url": "https://www.domainlanguage.com/ddd/",
-      "page_url": null
+      "page_url": "/references/books/domain-driven-design/"
     },
     {
       "rule_key": "rig.stewardship.assemble_from_ous",
@@ -6879,7 +6879,7 @@
       "note": "Larger units are assembled from smaller, proven ones.",
       "title": "Atomic Design",
       "source_url": "https://atomicdesign.bradfrost.com/chapter-2/",
-      "page_url": null
+      "page_url": "/references/books/atomic-design/"
     },
     {
       "rule_key": "rig.stewardship.assemble_from_ous",
@@ -6889,7 +6889,7 @@
       "note": "Proven, reusable patterns, each solving one recurring problem.",
       "title": "A Pattern Language",
       "source_url": "https://global.oup.com/academic/product/a-pattern-language-9780195019193",
-      "page_url": null
+      "page_url": "/references/books/a-pattern-language/"
     },
     {
       "rule_key": "rig.stewardship.build_on_published_standards",
@@ -7099,7 +7099,7 @@
       "note": "The Hedgehog Concept: the business sets its own core; technology accelerates and never defines it.",
       "title": "Good to Great",
       "source_url": "https://www.jimcollins.com/books/good-to-great.html",
-      "page_url": null
+      "page_url": "/references/books/good-to-great/"
     },
     {
       "rule_key": "rig.stewardship.cache_in_on_every_rem_cycle",
@@ -7139,7 +7139,7 @@
       "note": "Where Don't Repeat Yourself (DRY) was first named.",
       "title": "The Pragmatic Programmer",
       "source_url": "https://pragprog.com/titles/tpp20/the-pragmatic-programmer-20th-anniversary-edition/",
-      "page_url": null
+      "page_url": "/references/books/pragmatic-programmer/"
     },
     {
       "rule_key": "rig.stewardship.facet_coverage",
@@ -7259,7 +7259,7 @@
       "note": "Confront the brutal facts (the Stockdale Paradox).",
       "title": "Good to Great",
       "source_url": "https://www.jimcollins.com/books/good-to-great.html",
-      "page_url": null
+      "page_url": "/references/books/good-to-great/"
     },
     {
       "rule_key": "rig.stewardship.fix_the_barn_then_the_house",
@@ -7279,7 +7279,7 @@
       "note": "The Flywheel: momentum comes from foundations pushed in one direction.",
       "title": "Good to Great",
       "source_url": "https://www.jimcollins.com/books/good-to-great.html",
-      "page_url": null
+      "page_url": "/references/books/good-to-great/"
     },
     {
       "rule_key": "rig.stewardship.level_components",
@@ -7289,7 +7289,7 @@
       "note": "Organisms: self-contained sections of an interface.",
       "title": "Atomic Design",
       "source_url": "https://atomicdesign.bradfrost.com/chapter-2/",
-      "page_url": null
+      "page_url": "/references/books/atomic-design/"
     },
     {
       "rule_key": "rig.stewardship.level_composites",
@@ -7299,7 +7299,7 @@
       "note": "Molecules: atoms that work together.",
       "title": "Atomic Design",
       "source_url": "https://atomicdesign.bradfrost.com/chapter-2/",
-      "page_url": null
+      "page_url": "/references/books/atomic-design/"
     },
     {
       "rule_key": "rig.stewardship.level_segments",
@@ -7309,7 +7309,7 @@
       "note": "Atoms: the smallest parts.",
       "title": "Atomic Design",
       "source_url": "https://atomicdesign.bradfrost.com/chapter-2/",
-      "page_url": null
+      "page_url": "/references/books/atomic-design/"
     },
     {
       "rule_key": "rig.stewardship.level_settings",
@@ -7319,7 +7319,7 @@
       "note": "Each level is made of the one below; values come first.",
       "title": "Atomic Design",
       "source_url": "https://atomicdesign.bradfrost.com/chapter-2/",
-      "page_url": null
+      "page_url": "/references/books/atomic-design/"
     },
     {
       "rule_key": "rig.stewardship.level_structures",
@@ -7329,7 +7329,7 @@
       "note": "Organisms arranged into sections.",
       "title": "Atomic Design",
       "source_url": "https://atomicdesign.bradfrost.com/chapter-2/",
-      "page_url": null
+      "page_url": "/references/books/atomic-design/"
     },
     {
       "rule_key": "rig.stewardship.level_structures",
@@ -7349,7 +7349,7 @@
       "note": "Templates: the page arrangement.",
       "title": "Atomic Design",
       "source_url": "https://atomicdesign.bradfrost.com/chapter-2/",
-      "page_url": null
+      "page_url": "/references/books/atomic-design/"
     },
     {
       "rule_key": "rig.stewardship.on_writing_well",
@@ -7589,7 +7589,7 @@
       "note": "A short checklist of the seven parts that must never be missed.",
       "title": "The Checklist Manifesto",
       "source_url": "https://atulgawande.com/book/the-checklist-manifesto/",
-      "page_url": null
+      "page_url": "/references/books/checklist-manifesto/"
     },
     {
       "rule_key": "rig.stewardship.the_golden_egg",
@@ -7599,7 +7599,7 @@
       "note": "A culture of discipline keeps the check honest.",
       "title": "Good to Great",
       "source_url": "https://www.jimcollins.com/books/good-to-great.html",
-      "page_url": null
+      "page_url": "/references/books/good-to-great/"
     }
   ],
   "facets": [

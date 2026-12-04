@@ -1,5 +1,5 @@
 {
-  "exported_at": "2026-12-04T05:18:14.172Z",
+  "exported_at": "2026-12-04T06:48:29.469Z",
   "source": "helm",
   "books": [
     {
@@ -198,6 +198,163 @@
           ]
         }
       ]
+    },
+    {
+      "key": "a-pattern-language",
+      "sort_order": 100,
+      "reference_title": "A Pattern Language",
+      "summary": "Towns, buildings and rooms are assembled from proven, reusable patterns, each solving one recurring problem.",
+      "title": "A Pattern Language",
+      "subtitle": null,
+      "edition": null,
+      "isbn_13": "9780195019193",
+      "isbn_10": null,
+      "published_date": null,
+      "published_year": 1977,
+      "page_count": null,
+      "cover_url": "https://covers.openlibrary.org/b/isbn/9780195019193-L.jpg",
+      "amazon_uri": null,
+      "direct_purchase_url": null,
+      "description": "Towns, buildings and rooms assembled from 253 proven patterns.",
+      "authors": [
+        "Christopher Alexander",
+        "Sara Ishikawa",
+        "Murray Silverstein"
+      ],
+      "quotes": []
+    },
+    {
+      "key": "atomic-habits",
+      "sort_order": 100,
+      "reference_title": "Atomic Habits",
+      "summary": "Small habits compound: get 1% better every day, build systems instead of chasing goals, and never miss twice.",
+      "title": "Atomic Habits",
+      "subtitle": "An Easy & Proven Way to Build Good Habits & Break Bad Ones",
+      "edition": null,
+      "isbn_13": null,
+      "isbn_10": null,
+      "published_date": null,
+      "published_year": null,
+      "page_count": 253,
+      "cover_url": "https://archive.org/services/img/atomic-habits-pdfdrive",
+      "amazon_uri": null,
+      "direct_purchase_url": null,
+      "description": null,
+      "authors": [
+        "James Clear"
+      ],
+      "quotes": []
+    },
+    {
+      "key": "checklist-manifesto",
+      "sort_order": 100,
+      "reference_title": "The Checklist Manifesto",
+      "summary": "A short checklist of the steps that must never be missed catches the failures that expertise alone lets through.",
+      "title": "The Checklist Manifesto",
+      "subtitle": null,
+      "edition": null,
+      "isbn_13": "9780805091748",
+      "isbn_10": null,
+      "published_date": null,
+      "published_year": 2009,
+      "page_count": null,
+      "cover_url": "https://covers.openlibrary.org/b/isbn/9780805091748-L.jpg",
+      "amazon_uri": null,
+      "direct_purchase_url": null,
+      "description": "How short checklists catch the failures expertise alone lets through.",
+      "authors": [
+        "Atul Gawande"
+      ],
+      "quotes": []
+    },
+    {
+      "key": "domain-driven-design",
+      "sort_order": 100,
+      "reference_title": "Domain-Driven Design",
+      "summary": "Model the business in its own language first; outside systems connect through translations at the boundary.",
+      "title": "Domain-Driven Design",
+      "subtitle": null,
+      "edition": null,
+      "isbn_13": "9780321125217",
+      "isbn_10": null,
+      "published_date": null,
+      "published_year": 2003,
+      "page_count": null,
+      "cover_url": "https://covers.openlibrary.org/b/isbn/9780321125217-L.jpg",
+      "amazon_uri": null,
+      "direct_purchase_url": null,
+      "description": "Model software on the business domain and its own language.",
+      "authors": [
+        "Eric Evans"
+      ],
+      "quotes": []
+    },
+    {
+      "key": "good-to-great",
+      "sort_order": 100,
+      "reference_title": "Good to Great",
+      "summary": "Great companies confront the brutal facts, hold to one Hedgehog Concept, use technology only as an accelerator, and build momentum like a flywheel.",
+      "title": "Good to Great",
+      "subtitle": null,
+      "edition": null,
+      "isbn_13": "9780066620992",
+      "isbn_10": null,
+      "published_date": null,
+      "published_year": 2001,
+      "page_count": null,
+      "cover_url": "https://covers.openlibrary.org/b/isbn/9780066620992-L.jpg",
+      "amazon_uri": null,
+      "direct_purchase_url": null,
+      "description": "Why some companies make the leap from good to great: Level 5 leadership, the Hedgehog Concept, the Flywheel.",
+      "authors": [
+        "Jim Collins"
+      ],
+      "quotes": []
+    },
+    {
+      "key": "pragmatic-programmer",
+      "sort_order": 100,
+      "reference_title": "The Pragmatic Programmer",
+      "summary": "Names the DRY principle: every piece of knowledge has a single, unambiguous, authoritative representation in a system.",
+      "title": "The Pragmatic Programmer",
+      "subtitle": null,
+      "edition": null,
+      "isbn_13": "9780201616224",
+      "isbn_10": null,
+      "published_date": null,
+      "published_year": 1999,
+      "page_count": null,
+      "cover_url": "https://covers.openlibrary.org/b/isbn/9780201616224-L.jpg",
+      "amazon_uri": null,
+      "direct_purchase_url": null,
+      "description": "Practical software craft; names the DRY principle (Don't Repeat Yourself).",
+      "authors": [
+        "Andrew Hunt",
+        "David Thomas"
+      ],
+      "quotes": []
+    },
+    {
+      "key": "atomic-design",
+      "sort_order": 1077,
+      "reference_title": "Atomic Design",
+      "summary": "Brad Frost's method for design systems: interfaces built from small parts upward, each level made of the one below.",
+      "title": "Atomic Design",
+      "subtitle": null,
+      "edition": null,
+      "isbn_13": null,
+      "isbn_10": null,
+      "published_date": null,
+      "published_year": 2016,
+      "page_count": null,
+      "cover_url": "https://covers.openlibrary.org/b/id/12750057-L.jpg",
+      "amazon_uri": null,
+      "direct_purchase_url": null,
+      "description": "Build interfaces from atoms, molecules, organisms, templates and pages.",
+      "authors": [
+        "Brad Frost"
+      ],
+      "quotes": []
     }
   ]
 }

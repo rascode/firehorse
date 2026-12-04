@@ -220,6 +220,42 @@
     },
     {
       "path": "/references/",
+      "status": "live"
+    },
+    {
+      "path": "/references/books/rework/",
+      "status": "live"
+    },
+    {
+      "path": "/references/books/dont-make-me-think/",
+      "status": "live"
+    },
+    {
+      "path": "/references/books/a-pattern-language/",
+      "status": "hold"
+    },
+    {
+      "path": "/references/books/atomic-design/",
+      "status": "hold"
+    },
+    {
+      "path": "/references/books/atomic-habits/",
+      "status": "hold"
+    },
+    {
+      "path": "/references/books/checklist-manifesto/",
+      "status": "hold"
+    },
+    {
+      "path": "/references/books/domain-driven-design/",
+      "status": "hold"
+    },
+    {
+      "path": "/references/books/good-to-great/",
+      "status": "hold"
+    },
+    {
+      "path": "/references/books/pragmatic-programmer/",
       "status": "hold"
     },
     {

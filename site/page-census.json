@@ -1370,6 +1370,60 @@
    "source_type": null
   },
   {
+   "path": "/references/books/a-pattern-language/",
+   "status": "hold",
+   "depth": null,
+   "source_type": null
+  },
+  {
+   "path": "/references/books/atomic-design/",
+   "status": "hold",
+   "depth": null,
+   "source_type": null
+  },
+  {
+   "path": "/references/books/atomic-habits/",
+   "status": "hold",
+   "depth": null,
+   "source_type": null
+  },
+  {
+   "path": "/references/books/checklist-manifesto/",
+   "status": "hold",
+   "depth": null,
+   "source_type": null
+  },
+  {
+   "path": "/references/books/domain-driven-design/",
+   "status": "hold",
+   "depth": null,
+   "source_type": null
+  },
+  {
+   "path": "/references/books/dont-make-me-think/",
+   "status": "hold",
+   "depth": null,
+   "source_type": null
+  },
+  {
+   "path": "/references/books/good-to-great/",
+   "status": "hold",
+   "depth": null,
+   "source_type": null
+  },
+  {
+   "path": "/references/books/pragmatic-programmer/",
+   "status": "hold",
+   "depth": null,
+   "source_type": null
+  },
+  {
+   "path": "/references/books/rework/",
+   "status": "hold",
+   "depth": null,
+   "source_type": null
+  },
+  {
    "path": "/segments/",
    "status": "live",
    "depth": 1,

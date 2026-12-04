@@ -239,6 +239,20 @@
         "why": "Compact mode shrinks the field below 24px, so it fails WCAG 2.5.8 target size."
       }
     ],
+    "rig.interaction.do_it_for_me": [
+      {
+        "kind": "do",
+        "lang": "html",
+        "markup": "<p>Three skill updates are ready: house rules, RIG and EOT.</p><button type=\"button\">Approve house rules</button><button type=\"button\">Approve RIG</button><button type=\"button\">Approve EOT</button>",
+        "why": "The agent did the work; the person gives three yeses."
+      },
+      {
+        "kind": "dont",
+        "lang": "html",
+        "markup": "<p>Your Claude account changes only when you upload new packages. Download rascode-house-rules.skill, rig.skill and eot.skill from the file cards, then upload each one in your settings.</p>",
+        "why": "Three downloads and three uploads that an agent could have prepared as approval cards."
+      }
+    ],
     "rig.interaction.feedback_states": [
       {
         "kind": "do",
@@ -321,6 +335,20 @@
         "lang": "html",
         "markup": "<div class=\"fh-field\"><label for=\"ex-first\">First name</label><input class=\"fh-input\" id=\"ex-first\" tabindex=\"2\"></div><div class=\"fh-field\"><label for=\"ex-last\">Last name</label><input class=\"fh-input\" id=\"ex-last\" tabindex=\"1\"></div>",
         "why": "Positive tabindex values jump focus out of the reading order."
+      }
+    ],
+    "rig.interaction.no_dead_ends": [
+      {
+        "kind": "do",
+        "lang": "html",
+        "markup": "<p>Where we are: the rule is written; the export is blocked because the local database is stopped.</p><button type=\"button\">Start the database and rerun the export (recommended)</button><button type=\"button\">Commit the rule now, export later</button>",
+        "why": "Status in one line, the blocker named, and two outlets with one recommended."
+      },
+      {
+        "kind": "dont",
+        "lang": "html",
+        "markup": "<p>The export failed because the database was not reachable.</p>",
+        "why": "A bare blocker: no status beyond the failure, no fix, no choice of what happens next."
       }
     ],
     "rig.interaction.real_elements": [
@@ -475,6 +503,56 @@
         "lang": "css",
         "markup": ".fh-input { border-color: var(--fh-color-border) !important; }",
         "why": "!important wins over every theme and every state rule after it."
+      }
+    ],
+    "rig.stewardship.on_writing_well": [
+      {
+        "kind": "do",
+        "lang": "html",
+        "markup": "<p>When the API gateway passes the authentication token to the microservice, the microservice validates the signature before the token expires.</p>",
+        "why": "Every reference names its noun, so the reader knows which part validates and what expires."
+      },
+      {
+        "kind": "do",
+        "lang": "html",
+        "markup": "<p>Engineering delayed the release to investigate the dependencies, and this delay frustrated stakeholders.</p>",
+        "why": "A direct verb, and \"this\" paired with the noun it means."
+      },
+      {
+        "kind": "do",
+        "lang": "html",
+        "markup": "<p>Configure the cache to evict old keys automatically to prevent latency spikes. Manual cache flushes clear memory temporarily, whereas automatic eviction keeps the cache below capacity without ongoing intervention.</p>",
+        "why": "The answer comes first, the cache keeps one name, and the advice is stated positively."
+      },
+      {
+        "kind": "do",
+        "lang": "html",
+        "markup": "<ul><li>Enable two-factor authentication.</li><li>Update your password every 90 days.</li><li>Review active sessions weekly.</li></ul>",
+        "why": "Every item opens with an imperative verb, and the reader is the actor."
+      },
+      {
+        "kind": "dont",
+        "lang": "html",
+        "markup": "<p>It is important to note that when the API gateway passes the authentication token to the microservice, it validates the signature before it expires.</p>",
+        "why": "An empty opener, and three uses of \"it\" that could each mean the gateway, the token or the microservice."
+      },
+      {
+        "kind": "dont",
+        "lang": "html",
+        "markup": "<p>Engineering delayed the release to conduct an investigation into the dependencies, and it frustrated stakeholders.</p>",
+        "why": "A heavy noun (\"conduct an investigation\") and an \"it\" standing for a whole clause."
+      },
+      {
+        "kind": "dont",
+        "lang": "html",
+        "markup": "<p>Because latency spikes when the cache fills up, we have a few options. You can flush the memory store manually, or configure the buffer to evict old keys automatically. Do not fail to pick the second option if you want uptime.</p>",
+        "why": "The answer comes last, one cache gets three names, and a double negative hides the advice."
+      },
+      {
+        "kind": "dont",
+        "lang": "html",
+        "markup": "<ul><li>You should enable two-factor authentication.</li><li>Updating your password every 90 days.</li><li>Active sessions need to be reviewed weekly by the user.</li></ul>",
+        "why": "Three items in three grammatical shapes, one of them passive."
       }
     ],
     "rig.stewardship.size_via_data_attr": [
