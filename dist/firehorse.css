@@ -23261,3 +23261,79 @@
     }
   }
 }
+
+@layer fh.components {
+  @container scroll-state(stuck: top) {
+    
+  }
+
+  :root {
+    --fh-edge-markers: 1;
+  }
+
+  .fh-carousel__track {
+    scroll-marker-group: after;
+
+    &::scroll-marker-group {
+      justify-content: center;
+      gap: var(--fh-gap-bound);
+      padding-block-start: var(--fh-inset-tight);
+      display: flex;
+    }
+  }
+
+  .fh-carousel__slide {
+    &::scroll-marker {
+      content: "";
+      border-radius: var(--fh-radius-pill);
+      background-color: color-mix(in oklab, var(--fh-color-text) 28%, transparent);
+      block-size: .45rem;
+      inline-size: .45rem;
+      transition: inline-size var(--fh-duration-base) var(--fh-ease-out),
+        background-color var(--fh-duration-base) var(--fh-ease-standard);
+    }
+
+    &::scroll-marker:target-current {
+      background-color: var(--fh-color-text);
+      inline-size: 1.25rem;
+    }
+  }
+}
+
+@layer fh.components {
+  @container scroll-state(stuck: top) {
+    
+  }
+
+  :root {
+    --fh-edge-markers: 1;
+  }
+
+  .fh-carousel__track {
+    scroll-marker-group: after;
+
+    &::scroll-marker-group {
+      justify-content: center;
+      gap: var(--fh-gap-bound);
+      padding-block-start: var(--fh-inset-tight);
+      display: flex;
+    }
+  }
+
+  .fh-carousel__slide {
+    &::scroll-marker {
+      content: "";
+      border-radius: var(--fh-radius-pill);
+      background-color: color-mix(in oklab, var(--fh-color-text) 28%, transparent);
+      block-size: .45rem;
+      inline-size: .45rem;
+      transition: inline-size var(--fh-duration-base) var(--fh-ease-out),
+        background-color var(--fh-duration-base) var(--fh-ease-standard);
+    }
+
+    &::scroll-marker:target-current {
+      background-color: var(--fh-color-text);
+      inline-size: 1.25rem;
+    }
+  }
+}
