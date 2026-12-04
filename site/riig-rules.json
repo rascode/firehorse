@@ -1,6 +1,6 @@
 {
   "note": "RIIG export. Hierarchy: l(int)er → rule → standard; facets subscribe units. Facet keys: {level} or {level}.{descendant…}.",
-  "exported_at": "2026-12-04T06:48:29.140Z",
+  "exported_at": "2026-12-04T17:20:42.658Z",
   "key_grammar": "riig.{tier_key}.{slug}; facets {recording_level}[.{ns}.{slug}]",
   "facet_key_grammar": "{level} or {level}.{descendant…} (same inheritance model as levers)",
   "hierarchy": [
@@ -7612,6 +7612,14 @@
       "sort_order": 10
     },
     {
+      "key": "riig_rules.strength.error",
+      "namespace": "strength",
+      "label": "Error",
+      "description": "The rule must hold: a finding refuses the build, the commit or the status check.",
+      "recording_level_key": "riig_rules",
+      "sort_order": 10
+    },
+    {
       "key": "settings",
       "namespace": "layer",
       "label": "Settings",
@@ -7625,6 +7633,14 @@
       "label": "Create",
       "description": "Creates a new resource or sends a new outbound message.",
       "recording_level_key": "operations",
+      "sort_order": 20
+    },
+    {
+      "key": "riig_rules.strength.warn",
+      "namespace": "strength",
+      "label": "Warning",
+      "description": "The rule should hold: a finding is reported and counted; nothing is refused.",
+      "recording_level_key": "riig_rules",
       "sort_order": 20
     },
     {
@@ -7649,6 +7665,14 @@
       "label": "Update",
       "description": "Changes an existing resource.",
       "recording_level_key": "operations",
+      "sort_order": 30
+    },
+    {
+      "key": "riig_rules.strength.info",
+      "namespace": "strength",
+      "label": "Info",
+      "description": "The rule informs: a finding is listed for reading only.",
+      "recording_level_key": "riig_rules",
       "sort_order": 30
     },
     {
