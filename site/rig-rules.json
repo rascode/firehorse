@@ -1,6 +1,6 @@
 {
   "note": "RIG export. Hierarchy: l(int)er → rule → standard; facets subscribe units. Facet keys: {level} or {level}.{descendant…}.",
-  "exported_at": "2026-12-04T00:35:53.397Z",
+  "exported_at": "2026-12-04T01:56:36.593Z",
   "key_grammar": "rig.{tier_key}.{slug}; facets {recording_level}[.{ns}.{slug}]",
   "facet_key_grammar": "{level} or {level}.{descendant…} (same inheritance model as levers)",
   "hierarchy": [
@@ -3896,7 +3896,7 @@
       "description": "Every unit, page and flow is obvious at a glance: known values are filled, defaults are chosen, and there is one clear next step.",
       "ensures": "Ensures that people never have to stop and work out what something is or what to do next",
       "human_body": "The second assertion after Agnostic first, about our clients first. A client defines their business, avatar, description, facets and tone once, and every surface stays current from that one definition; their agent, if they have hired one, scouts for drift and fixes it, asking only for a yes. A person should understand any screen without reading instructions: labels say what things are, the primary action is obvious, known values are pre-filled, defaults are chosen and visible, decisions are choices with a recommended option. Anything that makes someone stop and puzzle is a defect.",
-      "agent_body": "Before shipping a unit, page or flow: pre-fill what is known, pick and show defaults, give one clear primary action, phrase questions as choices with a recommendation, and remove anything a person would have to work out. Flag instructions that explain what a better design would make obvious.",
+      "agent_body": "Before shipping a unit, page or flow: pre-fill what is known, pick and show defaults, give one clear primary action, phrase questions as choices with a recommendation, and remove anything a person would have to work out. Flag instructions that explain what a better design would make obvious. Questions to Rascode get better every thread: log each one, and each rephrase as before and after (agent rule Learn how Rascode wants to be asked).",
       "check": {
         "kind": "registry_only"
       },
@@ -4741,6 +4741,27 @@
       "linter_pack": "06-stewardship",
       "enforcer_ref": "",
       "sort_order": 49,
+      "standards": [],
+      "facets": []
+    },
+    {
+      "key": "rig.stewardship.codify_it_or_it_wont_repeat",
+      "rubric_id": "6.50",
+      "tier_key": "stewardship",
+      "title": "Codify it, or it won't repeat",
+      "description": "Anything that should happen the same way again is codified in Helm, a skill, a blocking check or the agent harness; an agent asked once will not remember it.",
+      "ensures": "Ensures that what Rascode asks for once keeps happening the same way, in every thread and for every agent and developer",
+      "human_body": "A note from Rascode to every developer: \"Do not assume that an agent, when you ask an agent to do something one time, is going to do that same thing the same way again, unless you define and document. Let's never assume that the way that a thing is supposed to be done, documented, or distributed will follow your intended design unless you explicitly codify it into either your back end, your back office processes, your skills, and your agent harnesses and runtimes. Agents are good at doing. Agents are not good at remembering and doing the same thing over and over again the way that you expect, unless you are explicit in your definition and your intent.\" (Rascode, Thu, Dec 3, 2026.)",
+      "agent_body": "Anything Rascode asks for that should happen the same way again (a format, a step, a check, a way of asking or showing) is not done until it is codified where every run will meet it: in Helm (a rule, a setting, a template, a class in the ontology), in a skill (written in Helm first), in a check that blocks (pre-commit, migrate.mts status, a linter), or in the agent harness and runtime. Doing it well once is not enough: an agent never remembers it next time. Before a thread closes, list each such request and where it was codified; a request asked for twice that is still not codified is a defect. Twin of agent.agents.codify-it-or-it-wont-repeat; see also Every rule reaches its agents (RIG 6.49) and Learn how Rascode wants to be asked.",
+      "check": {
+        "kind": "registry_only"
+      },
+      "severity": "error",
+      "status": "active",
+      "owner_level_key": "settings",
+      "linter_pack": "06-stewardship",
+      "enforcer_ref": "",
+      "sort_order": 50,
       "standards": [],
       "facets": []
     }
