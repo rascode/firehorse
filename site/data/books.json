@@ -1,5 +1,5 @@
 {
-  "exported_at": "2026-12-04T05:08:20.156Z",
+  "exported_at": "2026-12-04T05:18:14.172Z",
   "source": "helm",
   "books": [
     {
@@ -15,7 +15,7 @@
       "published_date": "2013-12-24",
       "published_year": 2013,
       "page_count": 216,
-      "cover_url": "https://jgqnoysrzxsoklenlixe.supabase.co/storage/v1/object/public/library-covers/b78e26e9-c4ff-4c6f-92ac-e8c0ad4d3f7c/b78e26e9-c4ff-4c6f-92ac-e8c0ad4d3f7c.jpg",
+      "cover_url": "https://covers.openlibrary.org/b/isbn/9780321965516-L.jpg",
       "amazon_uri": "https://www.amazon.com/dp/0321965515",
       "direct_purchase_url": "https://www.sensible.com/buythebook.html",
       "description": "Krug's guide to web and mobile usability: a page should be self-evident, people scan rather than read, and every question a design makes them stop and answer costs them.",
@@ -124,7 +124,7 @@
       "published_date": "2010-03-09",
       "published_year": 2010,
       "page_count": 288,
-      "cover_url": "https://jgqnoysrzxsoklenlixe.supabase.co/storage/v1/object/public/library-covers/03bb4d3f-6f89-4541-98d0-7883374f214e/03bb4d3f-6f89-4541-98d0-7883374f214e.jpg",
+      "cover_url": "https://covers.openlibrary.org/b/isbn/9780307463746-L.jpg",
       "amazon_uri": "https://www.amazon.com/dp/0307463745",
       "direct_purchase_url": "https://www.penguinrandomhouse.com/books/56502/rework-by-jason-fried-and-david-heinemeier-hansson/9780307463746/",
       "description": "Fried and Hansson, the founders of 37signals (now Basecamp), argue for building a business on less: less planning, fewer meetings, smaller teams and only the features that matter.",
