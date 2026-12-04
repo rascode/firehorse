@@ -1,6 +1,6 @@
 {
   "note": "RIG export. Hierarchy: l(int)er → rule → standard; facets subscribe units. Facet keys: {level} or {level}.{descendant…}.",
-  "exported_at": "2026-12-04T03:08:49.967Z",
+  "exported_at": "2026-12-04T03:10:53.266Z",
   "key_grammar": "rig.{tier_key}.{slug}; facets {recording_level}[.{ns}.{slug}]",
   "facet_key_grammar": "{level} or {level}.{descendant…} (same inheritance model as levers)",
   "hierarchy": [
@@ -80,14 +80,18 @@
           "reference_key": "nngroup-gestalt-proximity",
           "cite_role": "primary",
           "sort_order": 1,
-          "note": ""
+          "note": "",
+          "title": "Proximity Principle in Visual Design",
+          "source_url": "https://www.nngroup.com/articles/gestalt-proximity/"
         },
         {
           "rule_key": "rig.foundations.inside_tighter",
           "reference_key": "ant-proximity",
           "cite_role": "supporting",
           "sort_order": 2,
-          "note": ""
+          "note": "",
+          "title": "Ant Design: Proximity",
+          "source_url": "https://ant.design/docs/spec/proximity/"
         }
       ],
       "facets": [
@@ -125,7 +129,9 @@
           "reference_key": "spectrum-spacing",
           "cite_role": "primary",
           "sort_order": 3,
-          "note": ""
+          "note": "",
+          "title": "Spectrum: Spacing",
+          "source_url": "https://spectrum.adobe.com/page/spacing/"
         }
       ],
       "facets": [
@@ -163,7 +169,9 @@
           "reference_key": "nngroup-common-region",
           "cite_role": "primary",
           "sort_order": 4,
-          "note": ""
+          "note": "",
+          "title": "The Principle of Common Region: Containers Create Groupings",
+          "source_url": "https://www.nngroup.com/articles/common-region/"
         }
       ],
       "facets": [
@@ -201,14 +209,18 @@
           "reference_key": "css-box-alignment-3",
           "cite_role": "primary",
           "sort_order": 5,
-          "note": ""
+          "note": "",
+          "title": "CSS Box Alignment Module Level 3",
+          "source_url": "https://www.w3.org/TR/css-align-3/"
         },
         {
           "rule_key": "rig.foundations.one_gap_per_relationship",
           "reference_key": "every-layout",
           "cite_role": "supporting",
           "sort_order": 6,
-          "note": ""
+          "note": "",
+          "title": "Every Layout",
+          "source_url": "https://every-layout.dev/"
         }
       ],
       "facets": [
@@ -246,7 +258,9 @@
           "reference_key": "ant-proximity",
           "cite_role": "supporting",
           "sort_order": 7,
-          "note": ""
+          "note": "",
+          "title": "Ant Design: Proximity",
+          "source_url": "https://ant.design/docs/spec/proximity/"
         }
       ],
       "facets": [
@@ -284,7 +298,9 @@
           "reference_key": "apple-hig-layout",
           "cite_role": "primary",
           "sort_order": 8,
-          "note": ""
+          "note": "",
+          "title": "Apple Human Interface Guidelines: Layout",
+          "source_url": "https://developer.apple.com/design/human-interface-guidelines/layout"
         }
       ],
       "facets": [
@@ -330,14 +346,18 @@
           "reference_key": "carbon-spacing",
           "cite_role": "primary",
           "sort_order": 9,
-          "note": ""
+          "note": "",
+          "title": "Carbon Design System: Spacing",
+          "source_url": "https://carbondesignsystem.com/elements/spacing/overview/"
         },
         {
           "rule_key": "rig.foundations.no_odd_spacing_steps",
           "reference_key": "material-layout-spacing",
           "cite_role": "supporting",
           "sort_order": 10,
-          "note": ""
+          "note": "",
+          "title": "Material Design 3: Grids and spacing",
+          "source_url": "https://m3.material.io/foundations/layout/understanding-layout/spacing"
         }
       ],
       "facets": [
@@ -375,7 +395,9 @@
           "reference_key": "carbon-spacing",
           "cite_role": "primary",
           "sort_order": 11,
-          "note": ""
+          "note": "",
+          "title": "Carbon Design System: Spacing",
+          "source_url": "https://carbondesignsystem.com/elements/spacing/overview/"
         }
       ],
       "facets": [
@@ -413,7 +435,9 @@
           "reference_key": "apple-hig-layout",
           "cite_role": "primary",
           "sort_order": 12,
-          "note": ""
+          "note": "",
+          "title": "Apple Human Interface Guidelines: Layout",
+          "source_url": "https://developer.apple.com/design/human-interface-guidelines/layout"
         }
       ],
       "facets": [
@@ -458,7 +482,9 @@
           "reference_key": "slds-density-settings",
           "cite_role": "primary",
           "sort_order": 13,
-          "note": ""
+          "note": "",
+          "title": "New Density Settings for the Lightning Experience UI",
+          "source_url": "https://developer.salesforce.com/blogs/2018/08/new-density-settings-for-the-lightning-experience-ui-in-winter-19"
         }
       ],
       "facets": [
@@ -501,7 +527,9 @@
           "reference_key": "utopia",
           "cite_role": "supporting",
           "sort_order": 14,
-          "note": ""
+          "note": "",
+          "title": "Utopia: fluid type and space",
+          "source_url": "https://utopia.fyi/"
         }
       ],
       "facets": [
@@ -539,14 +567,18 @@
           "reference_key": "apple-hig-typography",
           "cite_role": "primary",
           "sort_order": 15,
-          "note": ""
+          "note": "",
+          "title": "Apple Human Interface Guidelines: Typography",
+          "source_url": "https://developer.apple.com/design/human-interface-guidelines/typography"
         },
         {
           "rule_key": "rig.expression.body_readable",
           "reference_key": "govuk-type-scale",
           "cite_role": "supporting",
           "sort_order": 16,
-          "note": ""
+          "note": "",
+          "title": "GOV.UK Design System: Type scale",
+          "source_url": "https://design-system.service.gov.uk/styles/type-scale/"
         }
       ],
       "facets": [
@@ -585,7 +617,9 @@
           "reference_key": "apple-hig-typography",
           "cite_role": "primary",
           "sort_order": 17,
-          "note": ""
+          "note": "",
+          "title": "Apple Human Interface Guidelines: Typography",
+          "source_url": "https://developer.apple.com/design/human-interface-guidelines/typography"
         }
       ],
       "facets": [
@@ -623,14 +657,18 @@
           "reference_key": "bringhurst-elements",
           "cite_role": "primary",
           "sort_order": 18,
-          "note": ""
+          "note": "",
+          "title": "The Elements of Typographic Style",
+          "source_url": "https://en.wikipedia.org/wiki/The_Elements_of_Typographic_Style"
         },
         {
           "rule_key": "rig.expression.measure",
           "reference_key": "butterick-practical-typography",
           "cite_role": "supporting",
           "sort_order": 19,
-          "note": ""
+          "note": "",
+          "title": "Butterick's Practical Typography: Summary of key rules",
+          "source_url": "https://practicaltypography.com/summary-of-key-rules.html"
         }
       ],
       "facets": [
@@ -668,7 +706,9 @@
           "reference_key": "wcag-text-spacing",
           "cite_role": "primary",
           "sort_order": 20,
-          "note": ""
+          "note": "",
+          "title": "Understanding WCAG 2.2 SC 1.4.12: Text Spacing",
+          "source_url": "https://www.w3.org/WAI/WCAG22/Understanding/text-spacing.html"
         }
       ],
       "facets": [
@@ -706,7 +746,9 @@
           "reference_key": "butterick-practical-typography",
           "cite_role": "supporting",
           "sort_order": 21,
-          "note": ""
+          "note": "",
+          "title": "Butterick's Practical Typography: Summary of key rules",
+          "source_url": "https://practicaltypography.com/summary-of-key-rules.html"
         }
       ],
       "facets": [
@@ -747,7 +789,9 @@
           "reference_key": "material-color-roles",
           "cite_role": "primary",
           "sort_order": 22,
-          "note": ""
+          "note": "",
+          "title": "Material Design 3: Color roles",
+          "source_url": "https://m3.material.io/styles/color/roles"
         }
       ],
       "facets": [
@@ -789,7 +833,9 @@
           "reference_key": "apple-hig-color",
           "cite_role": "primary",
           "sort_order": 23,
-          "note": ""
+          "note": "",
+          "title": "Apple Human Interface Guidelines: Color",
+          "source_url": "https://developer.apple.com/design/human-interface-guidelines/color"
         }
       ],
       "facets": [
@@ -828,7 +874,9 @@
           "reference_key": "wcag-contrast-minimum",
           "cite_role": "primary",
           "sort_order": 24,
-          "note": ""
+          "note": "",
+          "title": "Understanding WCAG 2.2 SC 1.4.3: Contrast (Minimum)",
+          "source_url": "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html"
         }
       ],
       "facets": [
@@ -867,7 +915,9 @@
           "reference_key": "wcag-non-text-contrast",
           "cite_role": "primary",
           "sort_order": 25,
-          "note": ""
+          "note": "",
+          "title": "Understanding WCAG 2.2 SC 1.4.11: Non-text Contrast",
+          "source_url": "https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html"
         }
       ],
       "facets": [
@@ -905,14 +955,18 @@
           "reference_key": "material-color-roles",
           "cite_role": "primary",
           "sort_order": 26,
-          "note": ""
+          "note": "",
+          "title": "Material Design 3: Color roles",
+          "source_url": "https://m3.material.io/styles/color/roles"
         },
         {
           "rule_key": "rig.expression.color_by_role",
           "reference_key": "apple-hig-color",
           "cite_role": "supporting",
           "sort_order": 27,
-          "note": ""
+          "note": "",
+          "title": "Apple Human Interface Guidelines: Color",
+          "source_url": "https://developer.apple.com/design/human-interface-guidelines/color"
         }
       ],
       "facets": [
@@ -950,7 +1004,9 @@
           "reference_key": "apple-hig-color",
           "cite_role": "primary",
           "sort_order": 28,
-          "note": ""
+          "note": "",
+          "title": "Apple Human Interface Guidelines: Color",
+          "source_url": "https://developer.apple.com/design/human-interface-guidelines/color"
         }
       ],
       "facets": [
@@ -988,14 +1044,18 @@
           "reference_key": "wcag-contrast-minimum",
           "cite_role": "supporting",
           "sort_order": 29,
-          "note": ""
+          "note": "",
+          "title": "Understanding WCAG 2.2 SC 1.4.3: Contrast (Minimum)",
+          "source_url": "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html"
         },
         {
           "rule_key": "rig.expression.not_color_alone",
           "reference_key": "apple-hig-color",
           "cite_role": "primary",
           "sort_order": 30,
-          "note": ""
+          "note": "",
+          "title": "Apple Human Interface Guidelines: Color",
+          "source_url": "https://developer.apple.com/design/human-interface-guidelines/color"
         }
       ],
       "facets": [
@@ -1033,7 +1093,9 @@
           "reference_key": "nngroup-common-region",
           "cite_role": "primary",
           "sort_order": 31,
-          "note": ""
+          "note": "",
+          "title": "The Principle of Common Region: Containers Create Groupings",
+          "source_url": "https://www.nngroup.com/articles/common-region/"
         }
       ],
       "facets": [
@@ -1071,7 +1133,9 @@
           "reference_key": "fluent-layout",
           "cite_role": "supporting",
           "sort_order": 32,
-          "note": ""
+          "note": "",
+          "title": "Fluent 2 Design System: Layout",
+          "source_url": "https://fluent2.microsoft.design/layout"
         }
       ],
       "facets": [
@@ -1109,7 +1173,9 @@
           "reference_key": "nngroup-common-region",
           "cite_role": "primary",
           "sort_order": 33,
-          "note": ""
+          "note": "",
+          "title": "The Principle of Common Region: Containers Create Groupings",
+          "source_url": "https://www.nngroup.com/articles/common-region/"
         }
       ],
       "facets": [
@@ -1147,14 +1213,18 @@
           "reference_key": "material-elevation",
           "cite_role": "primary",
           "sort_order": 34,
-          "note": ""
+          "note": "",
+          "title": "Material Design 3: Elevation",
+          "source_url": "https://m3.material.io/styles/elevation/overview"
         },
         {
           "rule_key": "rig.edges.four_elevations",
           "reference_key": "fluent-elevation",
           "cite_role": "supporting",
           "sort_order": 35,
-          "note": ""
+          "note": "",
+          "title": "Fluent 2 Design System: Elevation",
+          "source_url": "https://fluent2.microsoft.design/elevation"
         }
       ],
       "facets": [
@@ -1192,7 +1262,9 @@
           "reference_key": "apple-hig-materials",
           "cite_role": "primary",
           "sort_order": 36,
-          "note": ""
+          "note": "",
+          "title": "Apple Human Interface Guidelines: Materials",
+          "source_url": "https://developer.apple.com/design/human-interface-guidelines/materials"
         }
       ],
       "facets": [
@@ -1230,7 +1302,9 @@
           "reference_key": "apple-hig-materials",
           "cite_role": "primary",
           "sort_order": 37,
-          "note": ""
+          "note": "",
+          "title": "Apple Human Interface Guidelines: Materials",
+          "source_url": "https://developer.apple.com/design/human-interface-guidelines/materials"
         }
       ],
       "facets": [
@@ -1268,7 +1342,9 @@
           "reference_key": "fluent-layout",
           "cite_role": "supporting",
           "sort_order": 38,
-          "note": ""
+          "note": "",
+          "title": "Fluent 2 Design System: Layout",
+          "source_url": "https://fluent2.microsoft.design/layout"
         }
       ],
       "facets": [
@@ -1306,14 +1382,18 @@
           "reference_key": "material-motion-easing-duration",
           "cite_role": "primary",
           "sort_order": 39,
-          "note": ""
+          "note": "",
+          "title": "Material Design 3: Easing and duration",
+          "source_url": "https://m3.material.io/styles/motion/easing-and-duration"
         },
         {
           "rule_key": "rig.motion.duration_band",
           "reference_key": "carbon-motion",
           "cite_role": "supporting",
           "sort_order": 40,
-          "note": ""
+          "note": "",
+          "title": "Carbon Design System: Motion",
+          "source_url": "https://carbondesignsystem.com/elements/motion/overview/"
         }
       ],
       "facets": [
@@ -1351,7 +1431,9 @@
           "reference_key": "material-motion-easing-duration",
           "cite_role": "primary",
           "sort_order": 41,
-          "note": ""
+          "note": "",
+          "title": "Material Design 3: Easing and duration",
+          "source_url": "https://m3.material.io/styles/motion/easing-and-duration"
         }
       ],
       "facets": [
@@ -1388,14 +1470,18 @@
           "reference_key": "wcag-technique-c39-reduced-motion",
           "cite_role": "primary",
           "sort_order": 42,
-          "note": ""
+          "note": "",
+          "title": "WCAG Technique C39: Using the CSS prefers-reduced-motion query to prevent motion",
+          "source_url": "https://www.w3.org/WAI/WCAG21/Techniques/css/C39"
         },
         {
           "rule_key": "rig.motion.reduced_motion",
           "reference_key": "apple-hig-motion",
           "cite_role": "supporting",
           "sort_order": 43,
-          "note": ""
+          "note": "",
+          "title": "Apple Human Interface Guidelines: Motion",
+          "source_url": "https://developer.apple.com/design/human-interface-guidelines/motion"
         }
       ],
       "facets": [
@@ -1433,7 +1519,9 @@
           "reference_key": "apple-hig-motion",
           "cite_role": "primary",
           "sort_order": 44,
-          "note": ""
+          "note": "",
+          "title": "Apple Human Interface Guidelines: Motion",
+          "source_url": "https://developer.apple.com/design/human-interface-guidelines/motion"
         }
       ],
       "facets": [
@@ -1470,7 +1558,9 @@
           "reference_key": "apple-hig-motion",
           "cite_role": "primary",
           "sort_order": 45,
-          "note": ""
+          "note": "",
+          "title": "Apple Human Interface Guidelines: Motion",
+          "source_url": "https://developer.apple.com/design/human-interface-guidelines/motion"
         }
       ],
       "facets": [
@@ -1515,7 +1605,9 @@
           "reference_key": "wcag-target-size-minimum",
           "cite_role": "primary",
           "sort_order": 46,
-          "note": ""
+          "note": "",
+          "title": "Understanding WCAG 2.2 SC 2.5.8: Target Size (Minimum)",
+          "source_url": "https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html"
         }
       ],
       "facets": [
@@ -1553,14 +1645,18 @@
           "reference_key": "wcag-target-size-enhanced",
           "cite_role": "primary",
           "sort_order": 47,
-          "note": ""
+          "note": "",
+          "title": "Understanding WCAG 2.2 SC 2.5.5: Target Size (Enhanced)",
+          "source_url": "https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced.html"
         },
         {
           "rule_key": "rig.interaction.target_touch_goal",
           "reference_key": "apple-hig-buttons",
           "cite_role": "supporting",
           "sort_order": 48,
-          "note": ""
+          "note": "",
+          "title": "Apple Human Interface Guidelines: Buttons",
+          "source_url": "https://developer.apple.com/design/human-interface-guidelines/buttons"
         }
       ],
       "facets": [
@@ -1598,14 +1694,18 @@
           "reference_key": "apg-listbox",
           "cite_role": "supporting",
           "sort_order": 49,
-          "note": ""
+          "note": "",
+          "title": "ARIA Authoring Practices Guide: Listbox Pattern",
+          "source_url": "https://www.w3.org/WAI/ARIA/apg/patterns/listbox/"
         },
         {
           "rule_key": "rig.interaction.item_chrome",
           "reference_key": "apple-hig-menus",
           "cite_role": "primary",
           "sort_order": 50,
-          "note": ""
+          "note": "",
+          "title": "Apple Human Interface Guidelines: Menus",
+          "source_url": "https://developer.apple.com/design/human-interface-guidelines/menus"
         }
       ],
       "facets": [
@@ -1642,7 +1742,9 @@
           "reference_key": "wcag-focus-appearance",
           "cite_role": "primary",
           "sort_order": 51,
-          "note": ""
+          "note": "",
+          "title": "Understanding WCAG 2.2 SC 2.4.13: Focus Appearance",
+          "source_url": "https://www.w3.org/WAI/WCAG22/Understanding/focus-appearance.html"
         }
       ],
       "facets": [
@@ -1687,7 +1789,9 @@
           "reference_key": "wcag-22",
           "cite_role": "supporting",
           "sort_order": 52,
-          "note": ""
+          "note": "",
+          "title": "Web Content Accessibility Guidelines (WCAG) 2.2",
+          "source_url": "https://www.w3.org/TR/WCAG22/"
         }
       ],
       "facets": [
@@ -1725,7 +1829,9 @@
           "reference_key": "apg-disclosure",
           "cite_role": "supporting",
           "sort_order": 53,
-          "note": ""
+          "note": "",
+          "title": "ARIA Authoring Practices Guide: Disclosure (Show/Hide) Pattern",
+          "source_url": "https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/"
         }
       ],
       "facets": [
@@ -1763,7 +1869,9 @@
           "reference_key": "wcag-target-size-minimum",
           "cite_role": "primary",
           "sort_order": 54,
-          "note": ""
+          "note": "",
+          "title": "Understanding WCAG 2.2 SC 2.5.8: Target Size (Minimum)",
+          "source_url": "https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html"
         }
       ],
       "facets": [
@@ -1801,14 +1909,18 @@
           "reference_key": "wcag-labels-instructions",
           "cite_role": "primary",
           "sort_order": 55,
-          "note": ""
+          "note": "",
+          "title": "WCAG 2.2 SC 3.3.2: Labels or Instructions",
+          "source_url": "https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions.html"
         },
         {
           "rule_key": "rig.interaction.form_labels",
           "reference_key": "wai-tutorial-forms",
           "cite_role": "supporting",
           "sort_order": 56,
-          "note": ""
+          "note": "",
+          "title": "W3C WAI Tutorials: Forms",
+          "source_url": "https://www.w3.org/WAI/tutorials/forms/"
         }
       ],
       "facets": [
@@ -1853,14 +1965,18 @@
           "reference_key": "wcag-name-role-value",
           "cite_role": "primary",
           "sort_order": 57,
-          "note": ""
+          "note": "",
+          "title": "WCAG 2.2 SC 4.1.2: Name, Role, Value",
+          "source_url": "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html"
         },
         {
           "rule_key": "rig.interaction.icon_only_name",
           "reference_key": "apple-hig-buttons",
           "cite_role": "supporting",
           "sort_order": 58,
-          "note": ""
+          "note": "",
+          "title": "Apple Human Interface Guidelines: Buttons",
+          "source_url": "https://developer.apple.com/design/human-interface-guidelines/buttons"
         }
       ],
       "facets": [
@@ -1912,14 +2028,18 @@
           "reference_key": "wcag-error-identification",
           "cite_role": "primary",
           "sort_order": 59,
-          "note": ""
+          "note": "",
+          "title": "WCAG 2.2 SC 3.3.1: Error Identification",
+          "source_url": "https://www.w3.org/WAI/WCAG22/Understanding/error-identification.html"
         },
         {
           "rule_key": "rig.interaction.feedback_states",
           "reference_key": "wcag-status-messages",
           "cite_role": "supporting",
           "sort_order": 60,
-          "note": ""
+          "note": "",
+          "title": "WCAG 2.2 SC 4.1.3: Status Messages",
+          "source_url": "https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html"
         }
       ],
       "facets": [
@@ -1963,7 +2083,9 @@
           "reference_key": "apple-hig-design-principles",
           "cite_role": "supporting",
           "sort_order": 61,
-          "note": ""
+          "note": "",
+          "title": "Apple Human Interface Guidelines: Design principles",
+          "source_url": "https://developer.apple.com/design/human-interface-guidelines/design-principles"
         }
       ],
       "facets": [
@@ -2003,7 +2125,9 @@
           "reference_key": "material-design-tokens",
           "cite_role": "supporting",
           "sort_order": 67,
-          "note": ""
+          "note": "",
+          "title": "Material Design 3: Design tokens",
+          "source_url": "https://m3.material.io/foundations/design-tokens"
         }
       ],
       "facets": [
@@ -2044,7 +2168,9 @@
           "reference_key": "css-box-alignment-3",
           "cite_role": "supporting",
           "sort_order": 62,
-          "note": ""
+          "note": "",
+          "title": "CSS Box Alignment Module Level 3",
+          "source_url": "https://www.w3.org/TR/css-align-3/"
         }
       ],
       "facets": [
@@ -2081,7 +2207,9 @@
           "reference_key": "material-design-tokens",
           "cite_role": "supporting",
           "sort_order": 63,
-          "note": ""
+          "note": "",
+          "title": "Material Design 3: Design tokens",
+          "source_url": "https://m3.material.io/foundations/design-tokens"
         }
       ],
       "facets": [
@@ -2118,7 +2246,9 @@
           "reference_key": "material-design-tokens",
           "cite_role": "supporting",
           "sort_order": 64,
-          "note": ""
+          "note": "",
+          "title": "Material Design 3: Design tokens",
+          "source_url": "https://m3.material.io/foundations/design-tokens"
         }
       ],
       "facets": [
@@ -2155,7 +2285,9 @@
           "reference_key": "utopia",
           "cite_role": "supporting",
           "sort_order": 65,
-          "note": ""
+          "note": "",
+          "title": "Utopia: fluid type and space",
+          "source_url": "https://utopia.fyi/"
         }
       ],
       "facets": [
@@ -2193,14 +2325,18 @@
           "reference_key": "material-design-tokens",
           "cite_role": "primary",
           "sort_order": 68,
-          "note": ""
+          "note": "",
+          "title": "Material Design 3: Design tokens",
+          "source_url": "https://m3.material.io/foundations/design-tokens"
         },
         {
           "rule_key": "rig.stewardship.naming_role",
           "reference_key": "apple-hig-color",
           "cite_role": "supporting",
           "sort_order": 69,
-          "note": ""
+          "note": "",
+          "title": "Apple Human Interface Guidelines: Color",
+          "source_url": "https://developer.apple.com/design/human-interface-guidelines/color"
         }
       ],
       "facets": [
@@ -2241,7 +2377,9 @@
           "reference_key": "material-design-tokens",
           "cite_role": "primary",
           "sort_order": 70,
-          "note": ""
+          "note": "",
+          "title": "Material Design 3: Design tokens",
+          "source_url": "https://m3.material.io/foundations/design-tokens"
         }
       ],
       "facets": [
@@ -2279,7 +2417,9 @@
           "reference_key": "wcag-reflow",
           "cite_role": "primary",
           "sort_order": 71,
-          "note": ""
+          "note": "",
+          "title": "Understanding WCAG 2.2 SC 1.4.10: Reflow",
+          "source_url": "https://www.w3.org/WAI/WCAG22/Understanding/reflow"
         }
       ],
       "facets": [
@@ -2316,7 +2456,9 @@
           "reference_key": "wcag-22",
           "cite_role": "supporting",
           "sort_order": 66,
-          "note": ""
+          "note": "",
+          "title": "Web Content Accessibility Guidelines (WCAG) 2.2",
+          "source_url": "https://www.w3.org/TR/WCAG22/"
         }
       ],
       "facets": [
@@ -2354,14 +2496,18 @@
           "reference_key": "apg-menubar",
           "cite_role": "primary",
           "sort_order": 72,
-          "note": ""
+          "note": "",
+          "title": "ARIA Authoring Practices Guide: Menu and Menubar Pattern",
+          "source_url": "https://www.w3.org/WAI/ARIA/apg/patterns/menubar/"
         },
         {
           "rule_key": "rig.stewardship.keyboard_apg",
           "reference_key": "apg-dialog-modal",
           "cite_role": "supporting",
           "sort_order": 73,
-          "note": ""
+          "note": "",
+          "title": "ARIA Authoring Practices Guide: Dialog (Modal) Pattern",
+          "source_url": "https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/"
         }
       ],
       "facets": [
@@ -2399,21 +2545,27 @@
           "reference_key": "wcag-info-relationships",
           "cite_role": "primary",
           "sort_order": 74,
-          "note": ""
+          "note": "",
+          "title": "WCAG 2.2 SC 1.3.1: Info and Relationships",
+          "source_url": "https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships.html"
         },
         {
           "rule_key": "rig.stewardship.landmarks_headings",
           "reference_key": "wcag-headings-labels",
           "cite_role": "supporting",
           "sort_order": 75,
-          "note": ""
+          "note": "",
+          "title": "WCAG 2.2 SC 2.4.6: Headings and Labels",
+          "source_url": "https://www.w3.org/WAI/WCAG22/Understanding/headings-and-labels.html"
         },
         {
           "rule_key": "rig.stewardship.landmarks_headings",
           "reference_key": "wai-aria-landmarks",
           "cite_role": "supporting",
           "sort_order": 76,
-          "note": ""
+          "note": "",
+          "title": "WAI-ARIA: Landmark Regions",
+          "source_url": "https://www.w3.org/WAI/ARIA/apg/patterns/landmarks/examples/general-principles.html"
         }
       ],
       "facets": [
@@ -2458,7 +2610,9 @@
           "reference_key": "wcag-status-messages",
           "cite_role": "primary",
           "sort_order": 77,
-          "note": ""
+          "note": "",
+          "title": "WCAG 2.2 SC 4.1.3: Status Messages",
+          "source_url": "https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html"
         }
       ],
       "facets": [
@@ -2496,7 +2650,9 @@
           "reference_key": "wcag-pointer-cancellation",
           "cite_role": "primary",
           "sort_order": 78,
-          "note": ""
+          "note": "",
+          "title": "WCAG 2.2 SC 2.5.2: Pointer Cancellation",
+          "source_url": "https://www.w3.org/WAI/WCAG22/Understanding/pointer-cancellation.html"
         }
       ],
       "facets": [
@@ -2534,7 +2690,9 @@
           "reference_key": "wcag-bypass-blocks",
           "cite_role": "primary",
           "sort_order": 79,
-          "note": ""
+          "note": "",
+          "title": "WCAG 2.2 SC 2.4.1: Bypass Blocks",
+          "source_url": "https://www.w3.org/WAI/WCAG22/Understanding/bypass-blocks.html"
         }
       ],
       "facets": [
@@ -2579,14 +2737,18 @@
           "reference_key": "wcag-meaningful-sequence",
           "cite_role": "primary",
           "sort_order": 80,
-          "note": ""
+          "note": "",
+          "title": "WCAG 2.2 SC 1.3.2: Meaningful Sequence",
+          "source_url": "https://www.w3.org/WAI/WCAG22/Understanding/meaningful-sequence.html"
         },
         {
           "rule_key": "rig.stewardship.bidirectional_layout",
           "reference_key": "css-logical-1",
           "cite_role": "supporting",
           "sort_order": 81,
-          "note": ""
+          "note": "",
+          "title": "CSS Logical Properties and Values Level 1",
+          "source_url": "https://www.w3.org/TR/css-logical-1/"
         }
       ],
       "facets": [
@@ -2634,14 +2796,18 @@
           "reference_key": "owasp-secrets-management",
           "cite_role": "primary",
           "sort_order": 84,
-          "note": "Secrets are not shown or logged by default."
+          "note": "Secrets are not shown or logged by default.",
+          "title": "OWASP Secrets Management Cheat Sheet",
+          "source_url": "https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html"
         },
         {
           "rule_key": "rig.interaction.masked_reveal",
           "reference_key": "wcag-name-role-value",
           "cite_role": "supporting",
           "sort_order": 85,
-          "note": "The reveal control has a name and a pressed state."
+          "note": "The reveal control has a name and a pressed state.",
+          "title": "WCAG 2.2 SC 4.1.2: Name, Role, Value",
+          "source_url": "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html"
         }
       ],
       "facets": [
@@ -2682,14 +2848,18 @@
           "reference_key": "wcag-name-role-value",
           "cite_role": "primary",
           "sort_order": 10,
-          "note": ""
+          "note": "",
+          "title": "WCAG 2.2 SC 4.1.2: Name, Role, Value",
+          "source_url": "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html"
         },
         {
           "rule_key": "rig.interaction.required_states",
           "reference_key": "wcag-status-messages",
           "cite_role": "supporting",
           "sort_order": 20,
-          "note": ""
+          "note": "",
+          "title": "WCAG 2.2 SC 4.1.3: Status Messages",
+          "source_url": "https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html"
         }
       ],
       "facets": []
@@ -2734,7 +2904,9 @@
           "reference_key": "butterick-practical-typography",
           "cite_role": "primary",
           "sort_order": 82,
-          "note": "Tabular figures for numbers read in columns."
+          "note": "Tabular figures for numbers read in columns.",
+          "title": "Butterick's Practical Typography: Summary of key rules",
+          "source_url": "https://practicaltypography.com/summary-of-key-rules.html"
         }
       ],
       "facets": [
@@ -2788,14 +2960,18 @@
           "reference_key": "wcag-focus-appearance",
           "cite_role": "primary",
           "sort_order": 10,
-          "note": ""
+          "note": "",
+          "title": "Understanding WCAG 2.2 SC 2.4.13: Focus Appearance",
+          "source_url": "https://www.w3.org/WAI/WCAG22/Understanding/focus-appearance.html"
         },
         {
           "rule_key": "rig.interaction.states_interactive",
           "reference_key": "wai-aria-12",
           "cite_role": "supporting",
           "sort_order": 20,
-          "note": ""
+          "note": "",
+          "title": "WAI-ARIA 1.2",
+          "source_url": "https://www.w3.org/TR/wai-aria-1.2/"
         }
       ],
       "facets": [
@@ -2845,14 +3021,18 @@
           "reference_key": "apg-listbox",
           "cite_role": "primary",
           "sort_order": 10,
-          "note": ""
+          "note": "",
+          "title": "ARIA Authoring Practices Guide: Listbox Pattern",
+          "source_url": "https://www.w3.org/WAI/ARIA/apg/patterns/listbox/"
         },
         {
           "rule_key": "rig.interaction.states_selectable",
           "reference_key": "wai-aria-12",
           "cite_role": "supporting",
           "sort_order": 20,
-          "note": ""
+          "note": "",
+          "title": "WAI-ARIA 1.2",
+          "source_url": "https://www.w3.org/TR/wai-aria-1.2/"
         }
       ],
       "facets": [
@@ -2895,7 +3075,9 @@
           "reference_key": "apg-disclosure",
           "cite_role": "primary",
           "sort_order": 10,
-          "note": ""
+          "note": "",
+          "title": "ARIA Authoring Practices Guide: Disclosure (Show/Hide) Pattern",
+          "source_url": "https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/"
         }
       ],
       "facets": [
@@ -2938,7 +3120,9 @@
           "reference_key": "apg-button",
           "cite_role": "primary",
           "sort_order": 10,
-          "note": ""
+          "note": "",
+          "title": "ARIA Authoring Practices Guide: Button Pattern",
+          "source_url": "https://www.w3.org/WAI/ARIA/apg/patterns/button/"
         }
       ],
       "facets": [
@@ -2985,14 +3169,18 @@
           "reference_key": "wcag-status-messages",
           "cite_role": "primary",
           "sort_order": 10,
-          "note": ""
+          "note": "",
+          "title": "WCAG 2.2 SC 4.1.3: Status Messages",
+          "source_url": "https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html"
         },
         {
           "rule_key": "rig.interaction.states_data",
           "reference_key": "wcag-error-identification",
           "cite_role": "supporting",
           "sort_order": 20,
-          "note": ""
+          "note": "",
+          "title": "WCAG 2.2 SC 3.3.1: Error Identification",
+          "source_url": "https://www.w3.org/WAI/WCAG22/Understanding/error-identification.html"
         }
       ],
       "facets": [
@@ -3076,14 +3264,18 @@
           "reference_key": "wcag-text-spacing",
           "cite_role": "primary",
           "sort_order": 10,
-          "note": ""
+          "note": "",
+          "title": "Understanding WCAG 2.2 SC 1.4.12: Text Spacing",
+          "source_url": "https://www.w3.org/WAI/WCAG22/Understanding/text-spacing.html"
         },
         {
           "rule_key": "rig.interaction.states_text",
           "reference_key": "html-living-standard",
           "cite_role": "supporting",
           "sort_order": 20,
-          "note": ""
+          "note": "",
+          "title": "HTML Living Standard",
+          "source_url": "https://html.spec.whatwg.org/multipage/"
         }
       ],
       "facets": [
@@ -3158,7 +3350,9 @@
           "reference_key": "atomic-design",
           "cite_role": "primary",
           "sort_order": 86,
-          "note": "Each level is made of the one below; values come first."
+          "note": "Each level is made of the one below; values come first.",
+          "title": "Atomic Design",
+          "source_url": "https://atomicdesign.bradfrost.com/chapter-2/"
         }
       ],
       "facets": []
@@ -3200,14 +3394,18 @@
           "reference_key": "wcag-error-identification",
           "cite_role": "primary",
           "sort_order": 10,
-          "note": ""
+          "note": "",
+          "title": "WCAG 2.2 SC 3.3.1: Error Identification",
+          "source_url": "https://www.w3.org/WAI/WCAG22/Understanding/error-identification.html"
         },
         {
           "rule_key": "rig.interaction.states_input",
           "reference_key": "wcag-focus-appearance",
           "cite_role": "supporting",
           "sort_order": 20,
-          "note": ""
+          "note": "",
+          "title": "Understanding WCAG 2.2 SC 2.4.13: Focus Appearance",
+          "source_url": "https://www.w3.org/WAI/WCAG22/Understanding/focus-appearance.html"
         }
       ],
       "facets": [
@@ -3293,7 +3491,9 @@
           "reference_key": "atomic-design",
           "cite_role": "primary",
           "sort_order": 87,
-          "note": "Atoms: the smallest parts."
+          "note": "Atoms: the smallest parts.",
+          "title": "Atomic Design",
+          "source_url": "https://atomicdesign.bradfrost.com/chapter-2/"
         }
       ],
       "facets": []
@@ -3327,14 +3527,18 @@
           "reference_key": "wcag-info-relationships",
           "cite_role": "primary",
           "sort_order": 10,
-          "note": ""
+          "note": "",
+          "title": "WCAG 2.2 SC 1.3.1: Info and Relationships",
+          "source_url": "https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships.html"
         },
         {
           "rule_key": "rig.interaction.aria_field_described",
           "reference_key": "wai-tutorial-forms",
           "cite_role": "supporting",
           "sort_order": 20,
-          "note": ""
+          "note": "",
+          "title": "W3C WAI Tutorials: Forms",
+          "source_url": "https://www.w3.org/WAI/tutorials/forms/"
         }
       ],
       "facets": [
@@ -3394,7 +3598,9 @@
           "reference_key": "atomic-design",
           "cite_role": "primary",
           "sort_order": 89,
-          "note": "Molecules: atoms that work together."
+          "note": "Molecules: atoms that work together.",
+          "title": "Atomic Design",
+          "source_url": "https://atomicdesign.bradfrost.com/chapter-2/"
         }
       ],
       "facets": []
@@ -3428,14 +3634,18 @@
           "reference_key": "wcag-error-identification",
           "cite_role": "primary",
           "sort_order": 10,
-          "note": ""
+          "note": "",
+          "title": "WCAG 2.2 SC 3.3.1: Error Identification",
+          "source_url": "https://www.w3.org/WAI/WCAG22/Understanding/error-identification.html"
         },
         {
           "rule_key": "rig.interaction.aria_invalid_linked",
           "reference_key": "wai-aria-12",
           "cite_role": "supporting",
           "sort_order": 20,
-          "note": ""
+          "note": "",
+          "title": "WAI-ARIA 1.2",
+          "source_url": "https://www.w3.org/TR/wai-aria-1.2/"
         }
       ],
       "facets": [
@@ -3494,7 +3704,9 @@
           "reference_key": "atomic-design",
           "cite_role": "primary",
           "sort_order": 90,
-          "note": "Organisms: self-contained sections of an interface."
+          "note": "Organisms: self-contained sections of an interface.",
+          "title": "Atomic Design",
+          "source_url": "https://atomicdesign.bradfrost.com/chapter-2/"
         }
       ],
       "facets": []
@@ -3529,7 +3741,9 @@
           "reference_key": "wcag-status-messages",
           "cite_role": "primary",
           "sort_order": 10,
-          "note": ""
+          "note": "",
+          "title": "WCAG 2.2 SC 4.1.3: Status Messages",
+          "source_url": "https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html"
         }
       ],
       "facets": [
@@ -3597,14 +3811,18 @@
           "reference_key": "atomic-design",
           "cite_role": "primary",
           "sort_order": 91,
-          "note": "Organisms arranged into sections."
+          "note": "Organisms arranged into sections.",
+          "title": "Atomic Design",
+          "source_url": "https://atomicdesign.bradfrost.com/chapter-2/"
         },
         {
           "rule_key": "rig.stewardship.level_structures",
           "reference_key": "wai-aria-landmarks",
           "cite_role": "supporting",
           "sort_order": 92,
-          "note": "Header, nav and footer are landmarks."
+          "note": "Header, nav and footer are landmarks.",
+          "title": "WAI-ARIA: Landmark Regions",
+          "source_url": "https://www.w3.org/WAI/ARIA/apg/patterns/landmarks/examples/general-principles.html"
         }
       ],
       "facets": []
@@ -3640,14 +3858,18 @@
           "reference_key": "apg-menu-button",
           "cite_role": "primary",
           "sort_order": 10,
-          "note": ""
+          "note": "",
+          "title": "ARIA Authoring Practices Guide: Menu Button Pattern",
+          "source_url": "https://www.w3.org/WAI/ARIA/apg/patterns/menu-button/"
         },
         {
           "rule_key": "rig.interaction.aria_menu_pattern",
           "reference_key": "wai-tutorial-menus",
           "cite_role": "supporting",
           "sort_order": 20,
-          "note": ""
+          "note": "",
+          "title": "W3C WAI Tutorials: Menus",
+          "source_url": "https://www.w3.org/WAI/tutorials/menus/"
         }
       ],
       "facets": [
@@ -3706,7 +3928,9 @@
           "reference_key": "atomic-design",
           "cite_role": "primary",
           "sort_order": 93,
-          "note": "Templates: the page arrangement."
+          "note": "Templates: the page arrangement.",
+          "title": "Atomic Design",
+          "source_url": "https://atomicdesign.bradfrost.com/chapter-2/"
         }
       ],
       "facets": []
@@ -3736,14 +3960,18 @@
           "reference_key": "wai-aria-12",
           "cite_role": "primary",
           "sort_order": 10,
-          "note": ""
+          "note": "",
+          "title": "WAI-ARIA 1.2",
+          "source_url": "https://www.w3.org/TR/wai-aria-1.2/"
         },
         {
           "rule_key": "rig.interaction.aria_hidden_unfocusable",
           "reference_key": "wcag-name-role-value",
           "cite_role": "supporting",
           "sort_order": 20,
-          "note": ""
+          "note": "",
+          "title": "WCAG 2.2 SC 4.1.2: Name, Role, Value",
+          "source_url": "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html"
         }
       ],
       "facets": [
@@ -3782,7 +4010,9 @@
           "reference_key": "wcag-name-role-value",
           "cite_role": "primary",
           "sort_order": 10,
-          "note": ""
+          "note": "",
+          "title": "WCAG 2.2 SC 4.1.2: Name, Role, Value",
+          "source_url": "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html"
         }
       ],
       "facets": []
@@ -3822,14 +4052,18 @@
           "reference_key": "aria-first-rule",
           "cite_role": "primary",
           "sort_order": 10,
-          "note": ""
+          "note": "",
+          "title": "Using ARIA: the first rule",
+          "source_url": "https://www.w3.org/TR/using-aria/#rule1"
         },
         {
           "rule_key": "rig.interaction.aria_native_first",
           "reference_key": "html-living-standard",
           "cite_role": "supporting",
           "sort_order": 20,
-          "note": ""
+          "note": "",
+          "title": "HTML Living Standard",
+          "source_url": "https://html.spec.whatwg.org/multipage/"
         }
       ],
       "facets": [
@@ -3883,7 +4117,9 @@
           "reference_key": "apg-disclosure",
           "cite_role": "primary",
           "sort_order": 10,
-          "note": ""
+          "note": "",
+          "title": "ARIA Authoring Practices Guide: Disclosure (Show/Hide) Pattern",
+          "source_url": "https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/"
         }
       ],
       "facets": []
@@ -3940,7 +4176,9 @@
           "reference_key": "apg-button",
           "cite_role": "primary",
           "sort_order": 10,
-          "note": ""
+          "note": "",
+          "title": "ARIA Authoring Practices Guide: Button Pattern",
+          "source_url": "https://www.w3.org/WAI/ARIA/apg/patterns/button/"
         }
       ],
       "facets": []
@@ -3982,7 +4220,9 @@
           "reference_key": "apg-listbox",
           "cite_role": "primary",
           "sort_order": 10,
-          "note": ""
+          "note": "",
+          "title": "ARIA Authoring Practices Guide: Listbox Pattern",
+          "source_url": "https://www.w3.org/WAI/ARIA/apg/patterns/listbox/"
         }
       ],
       "facets": []
@@ -4024,7 +4264,9 @@
           "reference_key": "wcag-labels-instructions",
           "cite_role": "primary",
           "sort_order": 10,
-          "note": ""
+          "note": "",
+          "title": "WCAG 2.2 SC 3.3.2: Labels or Instructions",
+          "source_url": "https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions.html"
         }
       ],
       "facets": []
@@ -4066,7 +4308,9 @@
           "reference_key": "wcag-name-role-value",
           "cite_role": "primary",
           "sort_order": 10,
-          "note": ""
+          "note": "",
+          "title": "WCAG 2.2 SC 4.1.2: Name, Role, Value",
+          "source_url": "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html"
         }
       ],
       "facets": []
@@ -4113,7 +4357,9 @@
           "reference_key": "wcag-info-relationships",
           "cite_role": "primary",
           "sort_order": 10,
-          "note": ""
+          "note": "",
+          "title": "WCAG 2.2 SC 1.3.1: Info and Relationships",
+          "source_url": "https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships.html"
         }
       ],
       "facets": []
@@ -4158,7 +4404,9 @@
           "reference_key": "wai-aria-12",
           "cite_role": "primary",
           "sort_order": 10,
-          "note": ""
+          "note": "",
+          "title": "WAI-ARIA 1.2",
+          "source_url": "https://www.w3.org/TR/wai-aria-1.2/"
         }
       ],
       "facets": []
@@ -4211,7 +4459,9 @@
           "reference_key": "wai-aria-12",
           "cite_role": "primary",
           "sort_order": 10,
-          "note": ""
+          "note": "",
+          "title": "WAI-ARIA 1.2",
+          "source_url": "https://www.w3.org/TR/wai-aria-1.2/"
         }
       ],
       "facets": []
@@ -4247,7 +4497,9 @@
           "reference_key": "wcag-text-spacing",
           "cite_role": "primary",
           "sort_order": 10,
-          "note": ""
+          "note": "",
+          "title": "Understanding WCAG 2.2 SC 1.4.12: Text Spacing",
+          "source_url": "https://www.w3.org/WAI/WCAG22/Understanding/text-spacing.html"
         }
       ],
       "facets": []
@@ -4283,7 +4535,9 @@
           "reference_key": "wcag-meaningful-sequence",
           "cite_role": "primary",
           "sort_order": 10,
-          "note": ""
+          "note": "",
+          "title": "WCAG 2.2 SC 1.3.2: Meaningful Sequence",
+          "source_url": "https://www.w3.org/WAI/WCAG22/Understanding/meaningful-sequence.html"
         }
       ],
       "facets": []
@@ -4438,140 +4692,180 @@
           "reference_key": "schema-org",
           "cite_role": "primary",
           "sort_order": 1,
-          "note": "Class and property names follow schema.org types wherever one exists."
+          "note": "Class and property names follow schema.org types wherever one exists.",
+          "title": "Schema.org vocabulary",
+          "source_url": "https://schema.org/"
         },
         {
           "rule_key": "rig.stewardship.build_on_published_standards",
           "reference_key": "w3c-json-ld-1-1",
           "cite_role": "primary",
           "sort_order": 2,
-          "note": "Records carry their meaning as JSON-LD for agents and search engines."
+          "note": "Records carry their meaning as JSON-LD for agents and search engines.",
+          "title": "JSON-LD 1.1",
+          "source_url": "https://www.w3.org/TR/json-ld11/"
         },
         {
           "rule_key": "rig.stewardship.build_on_published_standards",
           "reference_key": "w3c-owl-2",
           "cite_role": "primary",
           "sort_order": 3,
-          "note": "Classes, properties and relations map to OWL 2 terms."
+          "note": "Classes, properties and relations map to OWL 2 terms.",
+          "title": "OWL 2 Web Ontology Language",
+          "source_url": "https://www.w3.org/TR/owl2-overview/"
         },
         {
           "rule_key": "rig.stewardship.build_on_published_standards",
           "reference_key": "w3c-rdf-1-1",
           "cite_role": "supporting",
           "sort_order": 4,
-          "note": "The ontology is a graph of statements, as RDF defines."
+          "note": "The ontology is a graph of statements, as RDF defines.",
+          "title": "RDF 1.1 Concepts",
+          "source_url": "https://www.w3.org/TR/rdf11-concepts/"
         },
         {
           "rule_key": "rig.stewardship.build_on_published_standards",
           "reference_key": "w3c-shacl",
           "cite_role": "supporting",
           "sort_order": 5,
-          "note": "Validation rules are expressible as SHACL shapes."
+          "note": "Validation rules are expressible as SHACL shapes.",
+          "title": "SHACL Shapes Constraint Language",
+          "source_url": "https://www.w3.org/TR/shacl/"
         },
         {
           "rule_key": "rig.stewardship.build_on_published_standards",
           "reference_key": "w3c-skos",
           "cite_role": "supporting",
           "sort_order": 6,
-          "note": "Reference sets and glossaries follow SKOS labels and broader/narrower terms."
+          "note": "Reference sets and glossaries follow SKOS labels and broader/narrower terms.",
+          "title": "SKOS Simple Knowledge Organization System",
+          "source_url": "https://www.w3.org/TR/skos-reference/"
         },
         {
           "rule_key": "rig.stewardship.build_on_published_standards",
           "reference_key": "iso-8601",
           "cite_role": "supporting",
           "sort_order": 7,
-          "note": "Dates, times and durations."
+          "note": "Dates, times and durations.",
+          "title": "ISO 8601 Date and time format",
+          "source_url": "https://www.iso.org/iso-8601-date-and-time-format.html"
         },
         {
           "rule_key": "rig.stewardship.build_on_published_standards",
           "reference_key": "iso-3166",
           "cite_role": "supporting",
           "sort_order": 8,
-          "note": "Countries and subdivisions."
+          "note": "Countries and subdivisions.",
+          "title": "ISO 3166 Country codes",
+          "source_url": "https://www.iso.org/iso-3166-country-codes.html"
         },
         {
           "rule_key": "rig.stewardship.build_on_published_standards",
           "reference_key": "iso-4217",
           "cite_role": "supporting",
           "sort_order": 9,
-          "note": "Currencies and their minor units."
+          "note": "Currencies and their minor units.",
+          "title": "ISO 4217 Currency codes",
+          "source_url": "https://www.iso.org/iso-4217-currency-codes.html"
         },
         {
           "rule_key": "rig.stewardship.build_on_published_standards",
           "reference_key": "iso-639",
           "cite_role": "supporting",
           "sort_order": 10,
-          "note": "Languages."
+          "note": "Languages.",
+          "title": "ISO 639 Language codes",
+          "source_url": "https://www.iso.org/iso-639-language-code"
         },
         {
           "rule_key": "rig.stewardship.build_on_published_standards",
           "reference_key": "ietf-bcp-47",
           "cite_role": "supporting",
           "sort_order": 11,
-          "note": "Locale tags such as en-US."
+          "note": "Locale tags such as en-US.",
+          "title": "BCP 47 Language tags",
+          "source_url": "https://www.rfc-editor.org/info/bcp47"
         },
         {
           "rule_key": "rig.stewardship.build_on_published_standards",
           "reference_key": "unicode-cldr",
           "cite_role": "supporting",
           "sort_order": 12,
-          "note": "Locale names and formats."
+          "note": "Locale names and formats.",
+          "title": "Unicode CLDR",
+          "source_url": "https://cldr.unicode.org/"
         },
         {
           "rule_key": "rig.stewardship.build_on_published_standards",
           "reference_key": "iana-time-zones",
           "cite_role": "supporting",
           "sort_order": 13,
-          "note": "Time zones."
+          "note": "Time zones.",
+          "title": "IANA Time Zone Database",
+          "source_url": "https://www.iana.org/time-zones"
         },
         {
           "rule_key": "rig.stewardship.build_on_published_standards",
           "reference_key": "itu-e164",
           "cite_role": "supporting",
           "sort_order": 14,
-          "note": "Phone numbers."
+          "note": "Phone numbers.",
+          "title": "ITU-T E.164",
+          "source_url": "https://www.itu.int/rec/T-REC-E.164"
         },
         {
           "rule_key": "rig.stewardship.build_on_published_standards",
           "reference_key": "un-m49",
           "cite_role": "supporting",
           "sort_order": 15,
-          "note": "World regions."
+          "note": "World regions.",
+          "title": "UN M49 Standard country or area codes",
+          "source_url": "https://unstats.un.org/unsd/methodology/m49/"
         },
         {
           "rule_key": "rig.stewardship.build_on_published_standards",
           "reference_key": "naics",
           "cite_role": "supporting",
           "sort_order": 16,
-          "note": "Industries, for pre-built Helms by industry."
+          "note": "Industries, for pre-built Helms by industry.",
+          "title": "NAICS North American Industry Classification System",
+          "source_url": "https://www.census.gov/naics/"
         },
         {
           "rule_key": "rig.stewardship.build_on_published_standards",
           "reference_key": "ledes",
           "cite_role": "supporting",
           "sort_order": 17,
-          "note": "Legal e-billing: the standard dictates the legal model."
+          "note": "Legal e-billing: the standard dictates the legal model.",
+          "title": "LEDES Legal Electronic Data Exchange Standard",
+          "source_url": "https://ledes.org/"
         },
         {
           "rule_key": "rig.stewardship.build_on_published_standards",
           "reference_key": "utbms",
           "cite_role": "supporting",
           "sort_order": 18,
-          "note": "Legal task, activity and expense codes, kept in the reference library."
+          "note": "Legal task, activity and expense codes, kept in the reference library.",
+          "title": "UTBMS Uniform Task-Based Management System",
+          "source_url": "https://utbms.com/"
         },
         {
           "rule_key": "rig.stewardship.build_on_published_standards",
           "reference_key": "json-schema-2020-12",
           "cite_role": "supporting",
           "sort_order": 19,
-          "note": "Generated validation schemas."
+          "note": "Generated validation schemas.",
+          "title": "JSON Schema (2020-12)",
+          "source_url": "https://json-schema.org/draft/2020-12/json-schema-core"
         },
         {
           "rule_key": "rig.stewardship.build_on_published_standards",
           "reference_key": "openapi-3-1",
           "cite_role": "supporting",
           "sort_order": 20,
-          "note": "Generated API descriptions."
+          "note": "Generated API descriptions.",
+          "title": "OpenAPI Specification",
+          "source_url": "https://spec.openapis.org/oas/v3.1.0"
         }
       ],
       "facets": []
@@ -4789,140 +5083,180 @@
           "reference_key": "zinsser-on-writing-well",
           "cite_role": "primary",
           "sort_order": 1,
-          "note": "All seven rules: the namesake. Clarity, simplicity, brevity and humanity; strip every sentence to its cleanest parts."
+          "note": "All seven rules: the namesake. Clarity, simplicity, brevity and humanity; strip every sentence to its cleanest parts.",
+          "title": "On Writing Well: The Classic Guide to Writing Nonfiction",
+          "source_url": "https://openlibrary.org/works/OL2742255W"
         },
         {
           "rule_key": "rig.stewardship.on_writing_well",
           "reference_key": "strunk-elements-of-style-1918",
           "cite_role": "primary",
           "sort_order": 2,
-          "note": "Rules 3, 6 and 7: \"Use the active voice\", \"Put statements in positive form\", \"Express co-ordinate ideas in similar form\" (public domain)."
+          "note": "Rules 3, 6 and 7: \"Use the active voice\", \"Put statements in positive form\", \"Express co-ordinate ideas in similar form\" (public domain).",
+          "title": "The Elements of Style (1918 original)",
+          "source_url": "https://www.gutenberg.org/ebooks/37134"
         },
         {
           "rule_key": "rig.stewardship.on_writing_well",
           "reference_key": "google-style-pronouns",
           "cite_role": "primary",
           "sort_order": 10,
-          "note": "Rule 1, Name the noun: a pronoun points clearly to its noun; \"this\" and \"these\" take a noun."
+          "note": "Rule 1, Name the noun: a pronoun points clearly to its noun; \"this\" and \"these\" take a noun.",
+          "title": "Google developer documentation style guide: Pronouns",
+          "source_url": "https://developers.google.com/style/pronouns"
         },
         {
           "rule_key": "rig.stewardship.on_writing_well",
           "reference_key": "google-tech-writing-words",
           "cite_role": "supporting",
           "sort_order": 11,
-          "note": "Rule 1, Name the noun: reuse the noun when another noun intervenes; replace an unclear \"this\" or \"that\"."
+          "note": "Rule 1, Name the noun: reuse the noun when another noun intervenes; replace an unclear \"this\" or \"that\".",
+          "title": "Google Technical Writing One: Words",
+          "source_url": "https://developers.google.com/tech-writing/one/words"
         },
         {
           "rule_key": "rig.stewardship.on_writing_well",
           "reference_key": "chicago-manual-of-style",
           "cite_role": "supporting",
           "sort_order": 12,
-          "note": "Rule 1, Name the noun: clear pronoun antecedents."
+          "note": "Rule 1, Name the noun: clear pronoun antecedents.",
+          "title": "The Chicago Manual of Style",
+          "source_url": "https://www.chicagomanualofstyle.org/"
         },
         {
           "rule_key": "rig.stewardship.on_writing_well",
           "reference_key": "plain-language-same-term",
           "cite_role": "primary",
           "sort_order": 20,
-          "note": "Rule 2, One term per thing: keep one term for a concept throughout."
+          "note": "Rule 2, One term per thing: keep one term for a concept throughout.",
+          "title": "Federal Plain Language Guidelines: Use the same term consistently",
+          "source_url": "https://webarchive.library.unt.edu/web/20120915090140mp_/http:/www.plainlanguage.gov/howto/guidelines/FederalPLGuidelines/writeTermUse.cfm"
         },
         {
           "rule_key": "rig.stewardship.on_writing_well",
           "reference_key": "google-style-global-audience",
           "cite_role": "supporting",
           "sort_order": 21,
-          "note": "Rule 2, One term per thing: never one word for different things."
+          "note": "Rule 2, One term per thing: never one word for different things.",
+          "title": "Google developer documentation style guide: Write for a global audience",
+          "source_url": "https://developers.google.com/style/translation"
         },
         {
           "rule_key": "rig.stewardship.on_writing_well",
           "reference_key": "microsoft-writing-style-guide",
           "cite_role": "supporting",
           "sort_order": 22,
-          "note": "Rule 2, One term per thing: consistent terminology across a product."
+          "note": "Rule 2, One term per thing: consistent terminology across a product.",
+          "title": "Microsoft Writing Style Guide",
+          "source_url": "https://learn.microsoft.com/en-us/style-guide/welcome/"
         },
         {
           "rule_key": "rig.stewardship.on_writing_well",
           "reference_key": "google-style-active-voice",
           "cite_role": "primary",
           "sort_order": 30,
-          "note": "Rule 3, Active voice: make the doer the subject."
+          "note": "Rule 3, Active voice: make the doer the subject.",
+          "title": "Google developer documentation style guide: Active voice",
+          "source_url": "https://developers.google.com/style/voice"
         },
         {
           "rule_key": "rig.stewardship.on_writing_well",
           "reference_key": "microsoft-style-verbs",
           "cite_role": "supporting",
           "sort_order": 31,
-          "note": "Rule 3, Active voice: keep the voice active whenever possible."
+          "note": "Rule 3, Active voice: keep the voice active whenever possible.",
+          "title": "Microsoft Writing Style Guide: Verbs",
+          "source_url": "https://learn.microsoft.com/en-us/style-guide/grammar/verbs"
         },
         {
           "rule_key": "rig.stewardship.on_writing_well",
           "reference_key": "strunk-white-elements-of-style",
           "cite_role": "supporting",
           "sort_order": 32,
-          "note": "Rules 3 and 6: active voice and positive form, as revised by E. B. White."
+          "note": "Rules 3 and 6: active voice and positive form, as revised by E. B. White.",
+          "title": "The Elements of Style",
+          "source_url": null
         },
         {
           "rule_key": "rig.stewardship.on_writing_well",
           "reference_key": "plain-language-writing",
           "cite_role": "primary",
           "sort_order": 40,
-          "note": "Rules 3 and 4: use the active voice; avoid hidden verbs."
+          "note": "Rules 3 and 4: use the active voice; avoid hidden verbs.",
+          "title": "Plain Language Guide Series: Writing for understanding",
+          "source_url": "https://digital.gov/guides/plain-language/writing"
         },
         {
           "rule_key": "rig.stewardship.on_writing_well",
           "reference_key": "williams-style-clarity-grace",
           "cite_role": "primary",
           "sort_order": 41,
-          "note": "Rules 3 and 4: actor as subject, action as verb, nominalizations unpacked."
+          "note": "Rules 3 and 4: actor as subject, action as verb, nominalizations unpacked.",
+          "title": "Style: Toward Clarity and Grace",
+          "source_url": null
         },
         {
           "rule_key": "rig.stewardship.on_writing_well",
           "reference_key": "federal-plain-language-guidelines",
           "cite_role": "primary",
           "sort_order": 50,
-          "note": "Rule 5, Bottom line up front, and the whole rule: the official guidelines behind the Plain Writing Act of 2010."
+          "note": "Rule 5, Bottom line up front, and the whole rule: the official guidelines behind the Plain Writing Act of 2010.",
+          "title": "Federal Plain Language Guidelines",
+          "source_url": "https://digital.gov/guides/plain-language"
         },
         {
           "rule_key": "rig.stewardship.on_writing_well",
           "reference_key": "plain-language-principles",
           "cite_role": "primary",
           "sort_order": 51,
-          "note": "Rule 5, Bottom line up front: topic sentence first; summarize up front."
+          "note": "Rule 5, Bottom line up front: topic sentence first; summarize up front.",
+          "title": "Plain Language Guide Series: Principles of plain language",
+          "source_url": "https://digital.gov/guides/plain-language/principles"
         },
         {
           "rule_key": "rig.stewardship.on_writing_well",
           "reference_key": "microsoft-windows-writing-style",
           "cite_role": "supporting",
           "sort_order": 52,
-          "note": "Rule 5, Bottom line up front: lead with what is important."
+          "note": "Rule 5, Bottom line up front: lead with what is important.",
+          "title": "Microsoft: Writing style for Windows apps",
+          "source_url": "https://learn.microsoft.com/en-us/windows/apps/design/style/writing-style"
         },
         {
           "rule_key": "rig.stewardship.on_writing_well",
           "reference_key": "plain-language-style",
           "cite_role": "primary",
           "sort_order": 60,
-          "note": "Rule 6, Say what is: use positive language."
+          "note": "Rule 6, Say what is: use positive language.",
+          "title": "Plain Language Guide Series: Style",
+          "source_url": "https://digital.gov/guides/plain-language/writing/style"
         },
         {
           "rule_key": "rig.stewardship.on_writing_well",
           "reference_key": "google-style-lists",
           "cite_role": "primary",
           "sort_order": 70,
-          "note": "Rule 7, Parallel form: the same grammatical structure for every list item."
+          "note": "Rule 7, Parallel form: the same grammatical structure for every list item.",
+          "title": "Google developer documentation style guide: Lists",
+          "source_url": "https://developers.google.com/style/lists"
         },
         {
           "rule_key": "rig.stewardship.on_writing_well",
           "reference_key": "google-tech-writing-lists",
           "cite_role": "supporting",
           "sort_order": 71,
-          "note": "Rule 7, Parallel form: numbered steps start with an imperative verb."
+          "note": "Rule 7, Parallel form: numbered steps start with an imperative verb.",
+          "title": "Google Technical Writing One: Lists and tables",
+          "source_url": "https://developers.google.com/tech-writing/one/lists-and-tables"
         },
         {
           "rule_key": "rig.stewardship.on_writing_well",
           "reference_key": "google-developer-documentation-style-guide",
           "cite_role": "supporting",
           "sort_order": 72,
-          "note": "Rules 1, 3 and 7: the guide these pages belong to."
+          "note": "Rules 1, 3 and 7: the guide these pages belong to.",
+          "title": "Google developer documentation style guide",
+          "source_url": "https://developers.google.com/style"
         }
       ],
       "facets": []
@@ -4956,1169 +5290,1503 @@
       "reference_key": "nngroup-gestalt-proximity",
       "cite_role": "primary",
       "sort_order": 1,
-      "note": ""
+      "note": "",
+      "title": "Proximity Principle in Visual Design",
+      "source_url": "https://www.nngroup.com/articles/gestalt-proximity/"
     },
     {
       "rule_key": "rig.foundations.inside_tighter",
       "reference_key": "ant-proximity",
       "cite_role": "supporting",
       "sort_order": 2,
-      "note": ""
+      "note": "",
+      "title": "Ant Design: Proximity",
+      "source_url": "https://ant.design/docs/spec/proximity/"
     },
     {
       "rule_key": "rig.foundations.padding_gte_gap",
       "reference_key": "spectrum-spacing",
       "cite_role": "primary",
       "sort_order": 3,
-      "note": ""
+      "note": "",
+      "title": "Spectrum: Spacing",
+      "source_url": "https://spectrum.adobe.com/page/spacing/"
     },
     {
       "rule_key": "rig.foundations.rule_replaces_space",
       "reference_key": "nngroup-common-region",
       "cite_role": "primary",
       "sort_order": 4,
-      "note": ""
+      "note": "",
+      "title": "The Principle of Common Region: Containers Create Groupings",
+      "source_url": "https://www.nngroup.com/articles/common-region/"
     },
     {
       "rule_key": "rig.foundations.one_gap_per_relationship",
       "reference_key": "css-box-alignment-3",
       "cite_role": "primary",
       "sort_order": 5,
-      "note": ""
+      "note": "",
+      "title": "CSS Box Alignment Module Level 3",
+      "source_url": "https://www.w3.org/TR/css-align-3/"
     },
     {
       "rule_key": "rig.foundations.one_gap_per_relationship",
       "reference_key": "every-layout",
       "cite_role": "supporting",
       "sort_order": 6,
-      "note": ""
+      "note": "",
+      "title": "Every Layout",
+      "source_url": "https://every-layout.dev/"
     },
     {
       "rule_key": "rig.foundations.numbers_line_up",
       "reference_key": "ant-proximity",
       "cite_role": "supporting",
       "sort_order": 7,
-      "note": ""
+      "note": "",
+      "title": "Ant Design: Proximity",
+      "source_url": "https://ant.design/docs/spec/proximity/"
     },
     {
       "rule_key": "rig.foundations.one_left_edge",
       "reference_key": "apple-hig-layout",
       "cite_role": "primary",
       "sort_order": 8,
-      "note": ""
+      "note": "",
+      "title": "Apple Human Interface Guidelines: Layout",
+      "source_url": "https://developer.apple.com/design/human-interface-guidelines/layout"
     },
     {
       "rule_key": "rig.foundations.no_odd_spacing_steps",
       "reference_key": "carbon-spacing",
       "cite_role": "primary",
       "sort_order": 9,
-      "note": ""
+      "note": "",
+      "title": "Carbon Design System: Spacing",
+      "source_url": "https://carbondesignsystem.com/elements/spacing/overview/"
     },
     {
       "rule_key": "rig.foundations.no_odd_spacing_steps",
       "reference_key": "material-layout-spacing",
       "cite_role": "supporting",
       "sort_order": 10,
-      "note": ""
+      "note": "",
+      "title": "Material Design 3: Grids and spacing",
+      "source_url": "https://m3.material.io/foundations/layout/understanding-layout/spacing"
     },
     {
       "rule_key": "rig.foundations.spacing_tokens_only",
       "reference_key": "carbon-spacing",
       "cite_role": "primary",
       "sort_order": 11,
-      "note": ""
+      "note": "",
+      "title": "Carbon Design System: Spacing",
+      "source_url": "https://carbondesignsystem.com/elements/spacing/overview/"
     },
     {
       "rule_key": "rig.foundations.page_frame",
       "reference_key": "apple-hig-layout",
       "cite_role": "primary",
       "sort_order": 12,
-      "note": ""
+      "note": "",
+      "title": "Apple Human Interface Guidelines: Layout",
+      "source_url": "https://developer.apple.com/design/human-interface-guidelines/layout"
     },
     {
       "rule_key": "rig.foundations.density_scales_together",
       "reference_key": "slds-density-settings",
       "cite_role": "primary",
       "sort_order": 13,
-      "note": ""
+      "note": "",
+      "title": "New Density Settings for the Lightning Experience UI",
+      "source_url": "https://developer.salesforce.com/blogs/2018/08/new-density-settings-for-the-lightning-experience-ui-in-winter-19"
     },
     {
       "rule_key": "rig.foundations.container_tiers",
       "reference_key": "utopia",
       "cite_role": "supporting",
       "sort_order": 14,
-      "note": ""
+      "note": "",
+      "title": "Utopia: fluid type and space",
+      "source_url": "https://utopia.fyi/"
     },
     {
       "rule_key": "rig.expression.body_readable",
       "reference_key": "apple-hig-typography",
       "cite_role": "primary",
       "sort_order": 15,
-      "note": ""
+      "note": "",
+      "title": "Apple Human Interface Guidelines: Typography",
+      "source_url": "https://developer.apple.com/design/human-interface-guidelines/typography"
     },
     {
       "rule_key": "rig.expression.body_readable",
       "reference_key": "govuk-type-scale",
       "cite_role": "supporting",
       "sort_order": 16,
-      "note": ""
+      "note": "",
+      "title": "GOV.UK Design System: Type scale",
+      "source_url": "https://design-system.service.gov.uk/styles/type-scale/"
     },
     {
       "rule_key": "rig.expression.ui_type_floor",
       "reference_key": "apple-hig-typography",
       "cite_role": "primary",
       "sort_order": 17,
-      "note": ""
+      "note": "",
+      "title": "Apple Human Interface Guidelines: Typography",
+      "source_url": "https://developer.apple.com/design/human-interface-guidelines/typography"
     },
     {
       "rule_key": "rig.expression.measure",
       "reference_key": "bringhurst-elements",
       "cite_role": "primary",
       "sort_order": 18,
-      "note": ""
+      "note": "",
+      "title": "The Elements of Typographic Style",
+      "source_url": "https://en.wikipedia.org/wiki/The_Elements_of_Typographic_Style"
     },
     {
       "rule_key": "rig.expression.measure",
       "reference_key": "butterick-practical-typography",
       "cite_role": "supporting",
       "sort_order": 19,
-      "note": ""
+      "note": "",
+      "title": "Butterick's Practical Typography: Summary of key rules",
+      "source_url": "https://practicaltypography.com/summary-of-key-rules.html"
     },
     {
       "rule_key": "rig.expression.text_spacing_zoom",
       "reference_key": "wcag-text-spacing",
       "cite_role": "primary",
       "sort_order": 20,
-      "note": ""
+      "note": "",
+      "title": "Understanding WCAG 2.2 SC 1.4.12: Text Spacing",
+      "source_url": "https://www.w3.org/WAI/WCAG22/Understanding/text-spacing.html"
     },
     {
       "rule_key": "rig.expression.tabular_figures",
       "reference_key": "butterick-practical-typography",
       "cite_role": "supporting",
       "sort_order": 21,
-      "note": ""
+      "note": "",
+      "title": "Butterick's Practical Typography: Summary of key rules",
+      "source_url": "https://practicaltypography.com/summary-of-key-rules.html"
     },
     {
       "rule_key": "rig.expression.no_raw_hex",
       "reference_key": "material-color-roles",
       "cite_role": "primary",
       "sort_order": 22,
-      "note": ""
+      "note": "",
+      "title": "Material Design 3: Color roles",
+      "source_url": "https://m3.material.io/styles/color/roles"
     },
     {
       "rule_key": "rig.expression.no_primitive_palette",
       "reference_key": "apple-hig-color",
       "cite_role": "primary",
       "sort_order": 23,
-      "note": ""
+      "note": "",
+      "title": "Apple Human Interface Guidelines: Color",
+      "source_url": "https://developer.apple.com/design/human-interface-guidelines/color"
     },
     {
       "rule_key": "rig.expression.contrast_text",
       "reference_key": "wcag-contrast-minimum",
       "cite_role": "primary",
       "sort_order": 24,
-      "note": ""
+      "note": "",
+      "title": "Understanding WCAG 2.2 SC 1.4.3: Contrast (Minimum)",
+      "source_url": "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html"
     },
     {
       "rule_key": "rig.expression.contrast_nontext",
       "reference_key": "wcag-non-text-contrast",
       "cite_role": "primary",
       "sort_order": 25,
-      "note": ""
+      "note": "",
+      "title": "Understanding WCAG 2.2 SC 1.4.11: Non-text Contrast",
+      "source_url": "https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html"
     },
     {
       "rule_key": "rig.expression.color_by_role",
       "reference_key": "material-color-roles",
       "cite_role": "primary",
       "sort_order": 26,
-      "note": ""
+      "note": "",
+      "title": "Material Design 3: Color roles",
+      "source_url": "https://m3.material.io/styles/color/roles"
     },
     {
       "rule_key": "rig.expression.color_by_role",
       "reference_key": "apple-hig-color",
       "cite_role": "supporting",
       "sort_order": 27,
-      "note": ""
+      "note": "",
+      "title": "Apple Human Interface Guidelines: Color",
+      "source_url": "https://developer.apple.com/design/human-interface-guidelines/color"
     },
     {
       "rule_key": "rig.expression.one_accent",
       "reference_key": "apple-hig-color",
       "cite_role": "primary",
       "sort_order": 28,
-      "note": ""
+      "note": "",
+      "title": "Apple Human Interface Guidelines: Color",
+      "source_url": "https://developer.apple.com/design/human-interface-guidelines/color"
     },
     {
       "rule_key": "rig.expression.not_color_alone",
       "reference_key": "wcag-contrast-minimum",
       "cite_role": "supporting",
       "sort_order": 29,
-      "note": ""
+      "note": "",
+      "title": "Understanding WCAG 2.2 SC 1.4.3: Contrast (Minimum)",
+      "source_url": "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html"
     },
     {
       "rule_key": "rig.expression.not_color_alone",
       "reference_key": "apple-hig-color",
       "cite_role": "primary",
       "sort_order": 30,
-      "note": ""
+      "note": "",
+      "title": "Apple Human Interface Guidelines: Color",
+      "source_url": "https://developer.apple.com/design/human-interface-guidelines/color"
     },
     {
       "rule_key": "rig.edges.etched_structure",
       "reference_key": "nngroup-common-region",
       "cite_role": "primary",
       "sort_order": 31,
-      "note": ""
+      "note": "",
+      "title": "The Principle of Common Region: Containers Create Groupings",
+      "source_url": "https://www.nngroup.com/articles/common-region/"
     },
     {
       "rule_key": "rig.edges.rule_not_plus_gap",
       "reference_key": "fluent-layout",
       "cite_role": "supporting",
       "sort_order": 32,
-      "note": ""
+      "note": "",
+      "title": "Fluent 2 Design System: Layout",
+      "source_url": "https://fluent2.microsoft.design/layout"
     },
     {
       "rule_key": "rig.edges.containers_before_dividers",
       "reference_key": "nngroup-common-region",
       "cite_role": "primary",
       "sort_order": 33,
-      "note": ""
+      "note": "",
+      "title": "The Principle of Common Region: Containers Create Groupings",
+      "source_url": "https://www.nngroup.com/articles/common-region/"
     },
     {
       "rule_key": "rig.edges.four_elevations",
       "reference_key": "material-elevation",
       "cite_role": "primary",
       "sort_order": 34,
-      "note": ""
+      "note": "",
+      "title": "Material Design 3: Elevation",
+      "source_url": "https://m3.material.io/styles/elevation/overview"
     },
     {
       "rule_key": "rig.edges.four_elevations",
       "reference_key": "fluent-elevation",
       "cite_role": "supporting",
       "sort_order": 35,
-      "note": ""
+      "note": "",
+      "title": "Fluent 2 Design System: Elevation",
+      "source_url": "https://fluent2.microsoft.design/elevation"
     },
     {
       "rule_key": "rig.edges.glass_for_chrome",
       "reference_key": "apple-hig-materials",
       "cite_role": "primary",
       "sort_order": 36,
-      "note": ""
+      "note": "",
+      "title": "Apple Human Interface Guidelines: Materials",
+      "source_url": "https://developer.apple.com/design/human-interface-guidelines/materials"
     },
     {
       "rule_key": "rig.edges.frost_one_lever",
       "reference_key": "apple-hig-materials",
       "cite_role": "primary",
       "sort_order": 37,
-      "note": ""
+      "note": "",
+      "title": "Apple Human Interface Guidelines: Materials",
+      "source_url": "https://developer.apple.com/design/human-interface-guidelines/materials"
     },
     {
       "rule_key": "rig.edges.card_anatomy",
       "reference_key": "fluent-layout",
       "cite_role": "supporting",
       "sort_order": 38,
-      "note": ""
+      "note": "",
+      "title": "Fluent 2 Design System: Layout",
+      "source_url": "https://fluent2.microsoft.design/layout"
     },
     {
       "rule_key": "rig.motion.duration_band",
       "reference_key": "material-motion-easing-duration",
       "cite_role": "primary",
       "sort_order": 39,
-      "note": ""
+      "note": "",
+      "title": "Material Design 3: Easing and duration",
+      "source_url": "https://m3.material.io/styles/motion/easing-and-duration"
     },
     {
       "rule_key": "rig.motion.duration_band",
       "reference_key": "carbon-motion",
       "cite_role": "supporting",
       "sort_order": 40,
-      "note": ""
+      "note": "",
+      "title": "Carbon Design System: Motion",
+      "source_url": "https://carbondesignsystem.com/elements/motion/overview/"
     },
     {
       "rule_key": "rig.motion.easing_roles",
       "reference_key": "material-motion-easing-duration",
       "cite_role": "primary",
       "sort_order": 41,
-      "note": ""
+      "note": "",
+      "title": "Material Design 3: Easing and duration",
+      "source_url": "https://m3.material.io/styles/motion/easing-and-duration"
     },
     {
       "rule_key": "rig.motion.reduced_motion",
       "reference_key": "wcag-technique-c39-reduced-motion",
       "cite_role": "primary",
       "sort_order": 42,
-      "note": ""
+      "note": "",
+      "title": "WCAG Technique C39: Using the CSS prefers-reduced-motion query to prevent motion",
+      "source_url": "https://www.w3.org/WAI/WCAG21/Techniques/css/C39"
     },
     {
       "rule_key": "rig.motion.reduced_motion",
       "reference_key": "apple-hig-motion",
       "cite_role": "supporting",
       "sort_order": 43,
-      "note": ""
+      "note": "",
+      "title": "Apple Human Interface Guidelines: Motion",
+      "source_url": "https://developer.apple.com/design/human-interface-guidelines/motion"
     },
     {
       "rule_key": "rig.motion.no_move_under_pointer",
       "reference_key": "apple-hig-motion",
       "cite_role": "primary",
       "sort_order": 44,
-      "note": ""
+      "note": "",
+      "title": "Apple Human Interface Guidelines: Motion",
+      "source_url": "https://developer.apple.com/design/human-interface-guidelines/motion"
     },
     {
       "rule_key": "rig.motion.purpose_not_decoration",
       "reference_key": "apple-hig-motion",
       "cite_role": "primary",
       "sort_order": 45,
-      "note": ""
+      "note": "",
+      "title": "Apple Human Interface Guidelines: Motion",
+      "source_url": "https://developer.apple.com/design/human-interface-guidelines/motion"
     },
     {
       "rule_key": "rig.interaction.target_minimum",
       "reference_key": "wcag-target-size-minimum",
       "cite_role": "primary",
       "sort_order": 46,
-      "note": ""
+      "note": "",
+      "title": "Understanding WCAG 2.2 SC 2.5.8: Target Size (Minimum)",
+      "source_url": "https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html"
     },
     {
       "rule_key": "rig.interaction.target_touch_goal",
       "reference_key": "wcag-target-size-enhanced",
       "cite_role": "primary",
       "sort_order": 47,
-      "note": ""
+      "note": "",
+      "title": "Understanding WCAG 2.2 SC 2.5.5: Target Size (Enhanced)",
+      "source_url": "https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced.html"
     },
     {
       "rule_key": "rig.interaction.target_touch_goal",
       "reference_key": "apple-hig-buttons",
       "cite_role": "supporting",
       "sort_order": 48,
-      "note": ""
+      "note": "",
+      "title": "Apple Human Interface Guidelines: Buttons",
+      "source_url": "https://developer.apple.com/design/human-interface-guidelines/buttons"
     },
     {
       "rule_key": "rig.interaction.item_chrome",
       "reference_key": "apg-listbox",
       "cite_role": "supporting",
       "sort_order": 49,
-      "note": ""
+      "note": "",
+      "title": "ARIA Authoring Practices Guide: Listbox Pattern",
+      "source_url": "https://www.w3.org/WAI/ARIA/apg/patterns/listbox/"
     },
     {
       "rule_key": "rig.interaction.item_chrome",
       "reference_key": "apple-hig-menus",
       "cite_role": "primary",
       "sort_order": 50,
-      "note": ""
+      "note": "",
+      "title": "Apple Human Interface Guidelines: Menus",
+      "source_url": "https://developer.apple.com/design/human-interface-guidelines/menus"
     },
     {
       "rule_key": "rig.interaction.focus_ring",
       "reference_key": "wcag-focus-appearance",
       "cite_role": "primary",
       "sort_order": 51,
-      "note": ""
+      "note": "",
+      "title": "Understanding WCAG 2.2 SC 2.4.13: Focus Appearance",
+      "source_url": "https://www.w3.org/WAI/WCAG22/Understanding/focus-appearance.html"
     },
     {
       "rule_key": "rig.interaction.keyboard_order",
       "reference_key": "wcag-22",
       "cite_role": "supporting",
       "sort_order": 52,
-      "note": ""
+      "note": "",
+      "title": "Web Content Accessibility Guidelines (WCAG) 2.2",
+      "source_url": "https://www.w3.org/TR/WCAG22/"
     },
     {
       "rule_key": "rig.interaction.real_elements",
       "reference_key": "apg-disclosure",
       "cite_role": "supporting",
       "sort_order": 53,
-      "note": ""
+      "note": "",
+      "title": "ARIA Authoring Practices Guide: Disclosure (Show/Hide) Pattern",
+      "source_url": "https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/"
     },
     {
       "rule_key": "rig.interaction.compact_keeps_targets",
       "reference_key": "wcag-target-size-minimum",
       "cite_role": "primary",
       "sort_order": 54,
-      "note": ""
+      "note": "",
+      "title": "Understanding WCAG 2.2 SC 2.5.8: Target Size (Minimum)",
+      "source_url": "https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html"
     },
     {
       "rule_key": "rig.interaction.form_labels",
       "reference_key": "wcag-labels-instructions",
       "cite_role": "primary",
       "sort_order": 55,
-      "note": ""
+      "note": "",
+      "title": "WCAG 2.2 SC 3.3.2: Labels or Instructions",
+      "source_url": "https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions.html"
     },
     {
       "rule_key": "rig.interaction.form_labels",
       "reference_key": "wai-tutorial-forms",
       "cite_role": "supporting",
       "sort_order": 56,
-      "note": ""
+      "note": "",
+      "title": "W3C WAI Tutorials: Forms",
+      "source_url": "https://www.w3.org/WAI/tutorials/forms/"
     },
     {
       "rule_key": "rig.interaction.icon_only_name",
       "reference_key": "wcag-name-role-value",
       "cite_role": "primary",
       "sort_order": 57,
-      "note": ""
+      "note": "",
+      "title": "WCAG 2.2 SC 4.1.2: Name, Role, Value",
+      "source_url": "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html"
     },
     {
       "rule_key": "rig.interaction.icon_only_name",
       "reference_key": "apple-hig-buttons",
       "cite_role": "supporting",
       "sort_order": 58,
-      "note": ""
+      "note": "",
+      "title": "Apple Human Interface Guidelines: Buttons",
+      "source_url": "https://developer.apple.com/design/human-interface-guidelines/buttons"
     },
     {
       "rule_key": "rig.interaction.feedback_states",
       "reference_key": "wcag-error-identification",
       "cite_role": "primary",
       "sort_order": 59,
-      "note": ""
+      "note": "",
+      "title": "WCAG 2.2 SC 3.3.1: Error Identification",
+      "source_url": "https://www.w3.org/WAI/WCAG22/Understanding/error-identification.html"
     },
     {
       "rule_key": "rig.interaction.feedback_states",
       "reference_key": "wcag-status-messages",
       "cite_role": "supporting",
       "sort_order": 60,
-      "note": ""
+      "note": "",
+      "title": "WCAG 2.2 SC 4.1.3: Status Messages",
+      "source_url": "https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html"
     },
     {
       "rule_key": "rig.stewardship.no_private_library",
       "reference_key": "apple-hig-design-principles",
       "cite_role": "supporting",
       "sort_order": 61,
-      "note": ""
+      "note": "",
+      "title": "Apple Human Interface Guidelines: Design principles",
+      "source_url": "https://developer.apple.com/design/human-interface-guidelines/design-principles"
     },
     {
       "rule_key": "rig.stewardship.no_important",
       "reference_key": "css-box-alignment-3",
       "cite_role": "supporting",
       "sort_order": 62,
-      "note": ""
+      "note": "",
+      "title": "CSS Box Alignment Module Level 3",
+      "source_url": "https://www.w3.org/TR/css-align-3/"
     },
     {
       "rule_key": "rig.stewardship.defined_vars",
       "reference_key": "material-design-tokens",
       "cite_role": "supporting",
       "sort_order": 63,
-      "note": ""
+      "note": "",
+      "title": "Material Design 3: Design tokens",
+      "source_url": "https://m3.material.io/foundations/design-tokens"
     },
     {
       "rule_key": "rig.stewardship.size_via_data_attr",
       "reference_key": "material-design-tokens",
       "cite_role": "supporting",
       "sort_order": 64,
-      "note": ""
+      "note": "",
+      "title": "Material Design 3: Design tokens",
+      "source_url": "https://m3.material.io/foundations/design-tokens"
     },
     {
       "rule_key": "rig.stewardship.container_not_viewport",
       "reference_key": "utopia",
       "cite_role": "supporting",
       "sort_order": 65,
-      "note": ""
+      "note": "",
+      "title": "Utopia: fluid type and space",
+      "source_url": "https://utopia.fyi/"
     },
     {
       "rule_key": "rig.stewardship.enforcer_present",
       "reference_key": "wcag-22",
       "cite_role": "supporting",
       "sort_order": 66,
-      "note": ""
+      "note": "",
+      "title": "Web Content Accessibility Guidelines (WCAG) 2.2",
+      "source_url": "https://www.w3.org/TR/WCAG22/"
     },
     {
       "rule_key": "rig.stewardship.fh_class_prefix",
       "reference_key": "material-design-tokens",
       "cite_role": "supporting",
       "sort_order": 67,
-      "note": ""
+      "note": "",
+      "title": "Material Design 3: Design tokens",
+      "source_url": "https://m3.material.io/foundations/design-tokens"
     },
     {
       "rule_key": "rig.stewardship.naming_role",
       "reference_key": "material-design-tokens",
       "cite_role": "primary",
       "sort_order": 68,
-      "note": ""
+      "note": "",
+      "title": "Material Design 3: Design tokens",
+      "source_url": "https://m3.material.io/foundations/design-tokens"
     },
     {
       "rule_key": "rig.stewardship.naming_role",
       "reference_key": "apple-hig-color",
       "cite_role": "supporting",
       "sort_order": 69,
-      "note": ""
+      "note": "",
+      "title": "Apple Human Interface Guidelines: Color",
+      "source_url": "https://developer.apple.com/design/human-interface-guidelines/color"
     },
     {
       "rule_key": "rig.stewardship.w3c_tokens_publish",
       "reference_key": "material-design-tokens",
       "cite_role": "primary",
       "sort_order": 70,
-      "note": ""
+      "note": "",
+      "title": "Material Design 3: Design tokens",
+      "source_url": "https://m3.material.io/foundations/design-tokens"
     },
     {
       "rule_key": "rig.stewardship.a11y_reflow",
       "reference_key": "wcag-reflow",
       "cite_role": "primary",
       "sort_order": 71,
-      "note": ""
+      "note": "",
+      "title": "Understanding WCAG 2.2 SC 1.4.10: Reflow",
+      "source_url": "https://www.w3.org/WAI/WCAG22/Understanding/reflow"
     },
     {
       "rule_key": "rig.stewardship.keyboard_apg",
       "reference_key": "apg-menubar",
       "cite_role": "primary",
       "sort_order": 72,
-      "note": ""
+      "note": "",
+      "title": "ARIA Authoring Practices Guide: Menu and Menubar Pattern",
+      "source_url": "https://www.w3.org/WAI/ARIA/apg/patterns/menubar/"
     },
     {
       "rule_key": "rig.stewardship.keyboard_apg",
       "reference_key": "apg-dialog-modal",
       "cite_role": "supporting",
       "sort_order": 73,
-      "note": ""
+      "note": "",
+      "title": "ARIA Authoring Practices Guide: Dialog (Modal) Pattern",
+      "source_url": "https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/"
     },
     {
       "rule_key": "rig.stewardship.landmarks_headings",
       "reference_key": "wcag-info-relationships",
       "cite_role": "primary",
       "sort_order": 74,
-      "note": ""
+      "note": "",
+      "title": "WCAG 2.2 SC 1.3.1: Info and Relationships",
+      "source_url": "https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships.html"
     },
     {
       "rule_key": "rig.stewardship.landmarks_headings",
       "reference_key": "wcag-headings-labels",
       "cite_role": "supporting",
       "sort_order": 75,
-      "note": ""
+      "note": "",
+      "title": "WCAG 2.2 SC 2.4.6: Headings and Labels",
+      "source_url": "https://www.w3.org/WAI/WCAG22/Understanding/headings-and-labels.html"
     },
     {
       "rule_key": "rig.stewardship.landmarks_headings",
       "reference_key": "wai-aria-landmarks",
       "cite_role": "supporting",
       "sort_order": 76,
-      "note": ""
+      "note": "",
+      "title": "WAI-ARIA: Landmark Regions",
+      "source_url": "https://www.w3.org/WAI/ARIA/apg/patterns/landmarks/examples/general-principles.html"
     },
     {
       "rule_key": "rig.stewardship.status_live_regions",
       "reference_key": "wcag-status-messages",
       "cite_role": "primary",
       "sort_order": 77,
-      "note": ""
+      "note": "",
+      "title": "WCAG 2.2 SC 4.1.3: Status Messages",
+      "source_url": "https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html"
     },
     {
       "rule_key": "rig.stewardship.pointer_cancellation",
       "reference_key": "wcag-pointer-cancellation",
       "cite_role": "primary",
       "sort_order": 78,
-      "note": ""
+      "note": "",
+      "title": "WCAG 2.2 SC 2.5.2: Pointer Cancellation",
+      "source_url": "https://www.w3.org/WAI/WCAG22/Understanding/pointer-cancellation.html"
     },
     {
       "rule_key": "rig.stewardship.bypass_blocks",
       "reference_key": "wcag-bypass-blocks",
       "cite_role": "primary",
       "sort_order": 79,
-      "note": ""
+      "note": "",
+      "title": "WCAG 2.2 SC 2.4.1: Bypass Blocks",
+      "source_url": "https://www.w3.org/WAI/WCAG22/Understanding/bypass-blocks.html"
     },
     {
       "rule_key": "rig.stewardship.bidirectional_layout",
       "reference_key": "wcag-meaningful-sequence",
       "cite_role": "primary",
       "sort_order": 80,
-      "note": ""
+      "note": "",
+      "title": "WCAG 2.2 SC 1.3.2: Meaningful Sequence",
+      "source_url": "https://www.w3.org/WAI/WCAG22/Understanding/meaningful-sequence.html"
     },
     {
       "rule_key": "rig.stewardship.bidirectional_layout",
       "reference_key": "css-logical-1",
       "cite_role": "supporting",
       "sort_order": 81,
-      "note": ""
+      "note": "",
+      "title": "CSS Logical Properties and Values Level 1",
+      "source_url": "https://www.w3.org/TR/css-logical-1/"
     },
     {
       "rule_key": "rig.expression.tabular_values",
       "reference_key": "butterick-practical-typography",
       "cite_role": "primary",
       "sort_order": 82,
-      "note": "Tabular figures for numbers read in columns."
+      "note": "Tabular figures for numbers read in columns.",
+      "title": "Butterick's Practical Typography: Summary of key rules",
+      "source_url": "https://practicaltypography.com/summary-of-key-rules.html"
     },
     {
       "rule_key": "rig.interaction.aria_announce_late",
       "reference_key": "wcag-status-messages",
       "cite_role": "primary",
       "sort_order": 10,
-      "note": ""
+      "note": "",
+      "title": "WCAG 2.2 SC 4.1.3: Status Messages",
+      "source_url": "https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html"
     },
     {
       "rule_key": "rig.interaction.aria_field_described",
       "reference_key": "wcag-info-relationships",
       "cite_role": "primary",
       "sort_order": 10,
-      "note": ""
+      "note": "",
+      "title": "WCAG 2.2 SC 1.3.1: Info and Relationships",
+      "source_url": "https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships.html"
     },
     {
       "rule_key": "rig.interaction.aria_field_described",
       "reference_key": "wai-tutorial-forms",
       "cite_role": "supporting",
       "sort_order": 20,
-      "note": ""
+      "note": "",
+      "title": "W3C WAI Tutorials: Forms",
+      "source_url": "https://www.w3.org/WAI/tutorials/forms/"
     },
     {
       "rule_key": "rig.interaction.aria_hidden_unfocusable",
       "reference_key": "wai-aria-12",
       "cite_role": "primary",
       "sort_order": 10,
-      "note": ""
+      "note": "",
+      "title": "WAI-ARIA 1.2",
+      "source_url": "https://www.w3.org/TR/wai-aria-1.2/"
     },
     {
       "rule_key": "rig.interaction.aria_hidden_unfocusable",
       "reference_key": "wcag-name-role-value",
       "cite_role": "supporting",
       "sort_order": 20,
-      "note": ""
+      "note": "",
+      "title": "WCAG 2.2 SC 4.1.2: Name, Role, Value",
+      "source_url": "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html"
     },
     {
       "rule_key": "rig.interaction.aria_invalid_linked",
       "reference_key": "wcag-error-identification",
       "cite_role": "primary",
       "sort_order": 10,
-      "note": ""
+      "note": "",
+      "title": "WCAG 2.2 SC 3.3.1: Error Identification",
+      "source_url": "https://www.w3.org/WAI/WCAG22/Understanding/error-identification.html"
     },
     {
       "rule_key": "rig.interaction.aria_invalid_linked",
       "reference_key": "wai-aria-12",
       "cite_role": "supporting",
       "sort_order": 20,
-      "note": ""
+      "note": "",
+      "title": "WAI-ARIA 1.2",
+      "source_url": "https://www.w3.org/TR/wai-aria-1.2/"
     },
     {
       "rule_key": "rig.interaction.aria_menu_pattern",
       "reference_key": "apg-menu-button",
       "cite_role": "primary",
       "sort_order": 10,
-      "note": ""
+      "note": "",
+      "title": "ARIA Authoring Practices Guide: Menu Button Pattern",
+      "source_url": "https://www.w3.org/WAI/ARIA/apg/patterns/menu-button/"
     },
     {
       "rule_key": "rig.interaction.aria_menu_pattern",
       "reference_key": "wai-tutorial-menus",
       "cite_role": "supporting",
       "sort_order": 20,
-      "note": ""
+      "note": "",
+      "title": "W3C WAI Tutorials: Menus",
+      "source_url": "https://www.w3.org/WAI/tutorials/menus/"
     },
     {
       "rule_key": "rig.interaction.aria_native_first",
       "reference_key": "aria-first-rule",
       "cite_role": "primary",
       "sort_order": 10,
-      "note": ""
+      "note": "",
+      "title": "Using ARIA: the first rule",
+      "source_url": "https://www.w3.org/TR/using-aria/#rule1"
     },
     {
       "rule_key": "rig.interaction.aria_native_first",
       "reference_key": "html-living-standard",
       "cite_role": "supporting",
       "sort_order": 20,
-      "note": ""
+      "note": "",
+      "title": "HTML Living Standard",
+      "source_url": "https://html.spec.whatwg.org/multipage/"
     },
     {
       "rule_key": "rig.interaction.masked_reveal",
       "reference_key": "owasp-secrets-management",
       "cite_role": "primary",
       "sort_order": 84,
-      "note": "Secrets are not shown or logged by default."
+      "note": "Secrets are not shown or logged by default.",
+      "title": "OWASP Secrets Management Cheat Sheet",
+      "source_url": "https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html"
     },
     {
       "rule_key": "rig.interaction.masked_reveal",
       "reference_key": "wcag-name-role-value",
       "cite_role": "supporting",
       "sort_order": 85,
-      "note": "The reveal control has a name and a pressed state."
+      "note": "The reveal control has a name and a pressed state.",
+      "title": "WCAG 2.2 SC 4.1.2: Name, Role, Value",
+      "source_url": "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html"
     },
     {
       "rule_key": "rig.interaction.required_states",
       "reference_key": "wcag-name-role-value",
       "cite_role": "primary",
       "sort_order": 10,
-      "note": ""
+      "note": "",
+      "title": "WCAG 2.2 SC 4.1.2: Name, Role, Value",
+      "source_url": "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html"
     },
     {
       "rule_key": "rig.interaction.required_states",
       "reference_key": "wcag-status-messages",
       "cite_role": "supporting",
       "sort_order": 20,
-      "note": ""
+      "note": "",
+      "title": "WCAG 2.2 SC 4.1.3: Status Messages",
+      "source_url": "https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html"
     },
     {
       "rule_key": "rig.interaction.states_data",
       "reference_key": "wcag-status-messages",
       "cite_role": "primary",
       "sort_order": 10,
-      "note": ""
+      "note": "",
+      "title": "WCAG 2.2 SC 4.1.3: Status Messages",
+      "source_url": "https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html"
     },
     {
       "rule_key": "rig.interaction.states_data",
       "reference_key": "wcag-error-identification",
       "cite_role": "supporting",
       "sort_order": 20,
-      "note": ""
+      "note": "",
+      "title": "WCAG 2.2 SC 3.3.1: Error Identification",
+      "source_url": "https://www.w3.org/WAI/WCAG22/Understanding/error-identification.html"
     },
     {
       "rule_key": "rig.interaction.states_disclosure",
       "reference_key": "apg-disclosure",
       "cite_role": "primary",
       "sort_order": 10,
-      "note": ""
+      "note": "",
+      "title": "ARIA Authoring Practices Guide: Disclosure (Show/Hide) Pattern",
+      "source_url": "https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/"
     },
     {
       "rule_key": "rig.interaction.states_input",
       "reference_key": "wcag-error-identification",
       "cite_role": "primary",
       "sort_order": 10,
-      "note": ""
+      "note": "",
+      "title": "WCAG 2.2 SC 3.3.1: Error Identification",
+      "source_url": "https://www.w3.org/WAI/WCAG22/Understanding/error-identification.html"
     },
     {
       "rule_key": "rig.interaction.states_input",
       "reference_key": "wcag-focus-appearance",
       "cite_role": "supporting",
       "sort_order": 20,
-      "note": ""
+      "note": "",
+      "title": "Understanding WCAG 2.2 SC 2.4.13: Focus Appearance",
+      "source_url": "https://www.w3.org/WAI/WCAG22/Understanding/focus-appearance.html"
     },
     {
       "rule_key": "rig.interaction.states_interactive",
       "reference_key": "wcag-focus-appearance",
       "cite_role": "primary",
       "sort_order": 10,
-      "note": ""
+      "note": "",
+      "title": "Understanding WCAG 2.2 SC 2.4.13: Focus Appearance",
+      "source_url": "https://www.w3.org/WAI/WCAG22/Understanding/focus-appearance.html"
     },
     {
       "rule_key": "rig.interaction.states_interactive",
       "reference_key": "wai-aria-12",
       "cite_role": "supporting",
       "sort_order": 20,
-      "note": ""
+      "note": "",
+      "title": "WAI-ARIA 1.2",
+      "source_url": "https://www.w3.org/TR/wai-aria-1.2/"
     },
     {
       "rule_key": "rig.interaction.states_selectable",
       "reference_key": "apg-listbox",
       "cite_role": "primary",
       "sort_order": 10,
-      "note": ""
+      "note": "",
+      "title": "ARIA Authoring Practices Guide: Listbox Pattern",
+      "source_url": "https://www.w3.org/WAI/ARIA/apg/patterns/listbox/"
     },
     {
       "rule_key": "rig.interaction.states_selectable",
       "reference_key": "wai-aria-12",
       "cite_role": "supporting",
       "sort_order": 20,
-      "note": ""
+      "note": "",
+      "title": "WAI-ARIA 1.2",
+      "source_url": "https://www.w3.org/TR/wai-aria-1.2/"
     },
     {
       "rule_key": "rig.interaction.states_text",
       "reference_key": "wcag-text-spacing",
       "cite_role": "primary",
       "sort_order": 10,
-      "note": ""
+      "note": "",
+      "title": "Understanding WCAG 2.2 SC 1.4.12: Text Spacing",
+      "source_url": "https://www.w3.org/WAI/WCAG22/Understanding/text-spacing.html"
     },
     {
       "rule_key": "rig.interaction.states_text",
       "reference_key": "html-living-standard",
       "cite_role": "supporting",
       "sort_order": 20,
-      "note": ""
+      "note": "",
+      "title": "HTML Living Standard",
+      "source_url": "https://html.spec.whatwg.org/multipage/"
     },
     {
       "rule_key": "rig.interaction.states_toggle",
       "reference_key": "apg-button",
       "cite_role": "primary",
       "sort_order": 10,
-      "note": ""
+      "note": "",
+      "title": "ARIA Authoring Practices Guide: Button Pattern",
+      "source_url": "https://www.w3.org/WAI/ARIA/apg/patterns/button/"
     },
     {
       "rule_key": "rig.stewardship.build_on_published_standards",
       "reference_key": "schema-org",
       "cite_role": "primary",
       "sort_order": 1,
-      "note": "Class and property names follow schema.org types wherever one exists."
+      "note": "Class and property names follow schema.org types wherever one exists.",
+      "title": "Schema.org vocabulary",
+      "source_url": "https://schema.org/"
     },
     {
       "rule_key": "rig.stewardship.build_on_published_standards",
       "reference_key": "w3c-json-ld-1-1",
       "cite_role": "primary",
       "sort_order": 2,
-      "note": "Records carry their meaning as JSON-LD for agents and search engines."
+      "note": "Records carry their meaning as JSON-LD for agents and search engines.",
+      "title": "JSON-LD 1.1",
+      "source_url": "https://www.w3.org/TR/json-ld11/"
     },
     {
       "rule_key": "rig.stewardship.build_on_published_standards",
       "reference_key": "w3c-owl-2",
       "cite_role": "primary",
       "sort_order": 3,
-      "note": "Classes, properties and relations map to OWL 2 terms."
+      "note": "Classes, properties and relations map to OWL 2 terms.",
+      "title": "OWL 2 Web Ontology Language",
+      "source_url": "https://www.w3.org/TR/owl2-overview/"
     },
     {
       "rule_key": "rig.stewardship.build_on_published_standards",
       "reference_key": "w3c-rdf-1-1",
       "cite_role": "supporting",
       "sort_order": 4,
-      "note": "The ontology is a graph of statements, as RDF defines."
+      "note": "The ontology is a graph of statements, as RDF defines.",
+      "title": "RDF 1.1 Concepts",
+      "source_url": "https://www.w3.org/TR/rdf11-concepts/"
     },
     {
       "rule_key": "rig.stewardship.build_on_published_standards",
       "reference_key": "w3c-shacl",
       "cite_role": "supporting",
       "sort_order": 5,
-      "note": "Validation rules are expressible as SHACL shapes."
+      "note": "Validation rules are expressible as SHACL shapes.",
+      "title": "SHACL Shapes Constraint Language",
+      "source_url": "https://www.w3.org/TR/shacl/"
     },
     {
       "rule_key": "rig.stewardship.build_on_published_standards",
       "reference_key": "w3c-skos",
       "cite_role": "supporting",
       "sort_order": 6,
-      "note": "Reference sets and glossaries follow SKOS labels and broader/narrower terms."
+      "note": "Reference sets and glossaries follow SKOS labels and broader/narrower terms.",
+      "title": "SKOS Simple Knowledge Organization System",
+      "source_url": "https://www.w3.org/TR/skos-reference/"
     },
     {
       "rule_key": "rig.stewardship.build_on_published_standards",
       "reference_key": "iso-8601",
       "cite_role": "supporting",
       "sort_order": 7,
-      "note": "Dates, times and durations."
+      "note": "Dates, times and durations.",
+      "title": "ISO 8601 Date and time format",
+      "source_url": "https://www.iso.org/iso-8601-date-and-time-format.html"
     },
     {
       "rule_key": "rig.stewardship.build_on_published_standards",
       "reference_key": "iso-3166",
       "cite_role": "supporting",
       "sort_order": 8,
-      "note": "Countries and subdivisions."
+      "note": "Countries and subdivisions.",
+      "title": "ISO 3166 Country codes",
+      "source_url": "https://www.iso.org/iso-3166-country-codes.html"
     },
     {
       "rule_key": "rig.stewardship.build_on_published_standards",
       "reference_key": "iso-4217",
       "cite_role": "supporting",
       "sort_order": 9,
-      "note": "Currencies and their minor units."
+      "note": "Currencies and their minor units.",
+      "title": "ISO 4217 Currency codes",
+      "source_url": "https://www.iso.org/iso-4217-currency-codes.html"
     },
     {
       "rule_key": "rig.stewardship.build_on_published_standards",
       "reference_key": "iso-639",
       "cite_role": "supporting",
       "sort_order": 10,
-      "note": "Languages."
+      "note": "Languages.",
+      "title": "ISO 639 Language codes",
+      "source_url": "https://www.iso.org/iso-639-language-code"
     },
     {
       "rule_key": "rig.stewardship.build_on_published_standards",
       "reference_key": "ietf-bcp-47",
       "cite_role": "supporting",
       "sort_order": 11,
-      "note": "Locale tags such as en-US."
+      "note": "Locale tags such as en-US.",
+      "title": "BCP 47 Language tags",
+      "source_url": "https://www.rfc-editor.org/info/bcp47"
     },
     {
       "rule_key": "rig.stewardship.build_on_published_standards",
       "reference_key": "unicode-cldr",
       "cite_role": "supporting",
       "sort_order": 12,
-      "note": "Locale names and formats."
+      "note": "Locale names and formats.",
+      "title": "Unicode CLDR",
+      "source_url": "https://cldr.unicode.org/"
     },
     {
       "rule_key": "rig.stewardship.build_on_published_standards",
       "reference_key": "iana-time-zones",
       "cite_role": "supporting",
       "sort_order": 13,
-      "note": "Time zones."
+      "note": "Time zones.",
+      "title": "IANA Time Zone Database",
+      "source_url": "https://www.iana.org/time-zones"
     },
     {
       "rule_key": "rig.stewardship.build_on_published_standards",
       "reference_key": "itu-e164",
       "cite_role": "supporting",
       "sort_order": 14,
-      "note": "Phone numbers."
+      "note": "Phone numbers.",
+      "title": "ITU-T E.164",
+      "source_url": "https://www.itu.int/rec/T-REC-E.164"
     },
     {
       "rule_key": "rig.stewardship.build_on_published_standards",
       "reference_key": "un-m49",
       "cite_role": "supporting",
       "sort_order": 15,
-      "note": "World regions."
+      "note": "World regions.",
+      "title": "UN M49 Standard country or area codes",
+      "source_url": "https://unstats.un.org/unsd/methodology/m49/"
     },
     {
       "rule_key": "rig.stewardship.build_on_published_standards",
       "reference_key": "naics",
       "cite_role": "supporting",
       "sort_order": 16,
-      "note": "Industries, for pre-built Helms by industry."
+      "note": "Industries, for pre-built Helms by industry.",
+      "title": "NAICS North American Industry Classification System",
+      "source_url": "https://www.census.gov/naics/"
     },
     {
       "rule_key": "rig.stewardship.build_on_published_standards",
       "reference_key": "ledes",
       "cite_role": "supporting",
       "sort_order": 17,
-      "note": "Legal e-billing: the standard dictates the legal model."
+      "note": "Legal e-billing: the standard dictates the legal model.",
+      "title": "LEDES Legal Electronic Data Exchange Standard",
+      "source_url": "https://ledes.org/"
     },
     {
       "rule_key": "rig.stewardship.build_on_published_standards",
       "reference_key": "utbms",
       "cite_role": "supporting",
       "sort_order": 18,
-      "note": "Legal task, activity and expense codes, kept in the reference library."
+      "note": "Legal task, activity and expense codes, kept in the reference library.",
+      "title": "UTBMS Uniform Task-Based Management System",
+      "source_url": "https://utbms.com/"
     },
     {
       "rule_key": "rig.stewardship.build_on_published_standards",
       "reference_key": "json-schema-2020-12",
       "cite_role": "supporting",
       "sort_order": 19,
-      "note": "Generated validation schemas."
+      "note": "Generated validation schemas.",
+      "title": "JSON Schema (2020-12)",
+      "source_url": "https://json-schema.org/draft/2020-12/json-schema-core"
     },
     {
       "rule_key": "rig.stewardship.build_on_published_standards",
       "reference_key": "openapi-3-1",
       "cite_role": "supporting",
       "sort_order": 20,
-      "note": "Generated API descriptions."
+      "note": "Generated API descriptions.",
+      "title": "OpenAPI Specification",
+      "source_url": "https://spec.openapis.org/oas/v3.1.0"
     },
     {
       "rule_key": "rig.stewardship.facet_coverage",
       "reference_key": "wcag-name-role-value",
       "cite_role": "primary",
       "sort_order": 10,
-      "note": ""
+      "note": "",
+      "title": "WCAG 2.2 SC 4.1.2: Name, Role, Value",
+      "source_url": "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html"
     },
     {
       "rule_key": "rig.stewardship.facet_signal_async",
       "reference_key": "wai-aria-12",
       "cite_role": "primary",
       "sort_order": 10,
-      "note": ""
+      "note": "",
+      "title": "WAI-ARIA 1.2",
+      "source_url": "https://www.w3.org/TR/wai-aria-1.2/"
     },
     {
       "rule_key": "rig.stewardship.facet_signal_collection",
       "reference_key": "wcag-info-relationships",
       "cite_role": "primary",
       "sort_order": 10,
-      "note": ""
+      "note": "",
+      "title": "WCAG 2.2 SC 1.3.1: Info and Relationships",
+      "source_url": "https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships.html"
     },
     {
       "rule_key": "rig.stewardship.facet_signal_control",
       "reference_key": "wcag-name-role-value",
       "cite_role": "primary",
       "sort_order": 10,
-      "note": ""
+      "note": "",
+      "title": "WCAG 2.2 SC 4.1.2: Name, Role, Value",
+      "source_url": "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html"
     },
     {
       "rule_key": "rig.stewardship.facet_signal_disclosure",
       "reference_key": "apg-disclosure",
       "cite_role": "primary",
       "sort_order": 10,
-      "note": ""
+      "note": "",
+      "title": "ARIA Authoring Practices Guide: Disclosure (Show/Hide) Pattern",
+      "source_url": "https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/"
     },
     {
       "rule_key": "rig.stewardship.facet_signal_input",
       "reference_key": "wcag-labels-instructions",
       "cite_role": "primary",
       "sort_order": 10,
-      "note": ""
+      "note": "",
+      "title": "WCAG 2.2 SC 3.3.2: Labels or Instructions",
+      "source_url": "https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions.html"
     },
     {
       "rule_key": "rig.stewardship.facet_signal_layout",
       "reference_key": "wcag-meaningful-sequence",
       "cite_role": "primary",
       "sort_order": 10,
-      "note": ""
+      "note": "",
+      "title": "WCAG 2.2 SC 1.3.2: Meaningful Sequence",
+      "source_url": "https://www.w3.org/WAI/WCAG22/Understanding/meaningful-sequence.html"
     },
     {
       "rule_key": "rig.stewardship.facet_signal_presentational",
       "reference_key": "wai-aria-12",
       "cite_role": "primary",
       "sort_order": 10,
-      "note": ""
+      "note": "",
+      "title": "WAI-ARIA 1.2",
+      "source_url": "https://www.w3.org/TR/wai-aria-1.2/"
     },
     {
       "rule_key": "rig.stewardship.facet_signal_selectable",
       "reference_key": "apg-listbox",
       "cite_role": "primary",
       "sort_order": 10,
-      "note": ""
+      "note": "",
+      "title": "ARIA Authoring Practices Guide: Listbox Pattern",
+      "source_url": "https://www.w3.org/WAI/ARIA/apg/patterns/listbox/"
     },
     {
       "rule_key": "rig.stewardship.facet_signal_text",
       "reference_key": "wcag-text-spacing",
       "cite_role": "primary",
       "sort_order": 10,
-      "note": ""
+      "note": "",
+      "title": "Understanding WCAG 2.2 SC 1.4.12: Text Spacing",
+      "source_url": "https://www.w3.org/WAI/WCAG22/Understanding/text-spacing.html"
     },
     {
       "rule_key": "rig.stewardship.facet_signal_toggle",
       "reference_key": "apg-button",
       "cite_role": "primary",
       "sort_order": 10,
-      "note": ""
+      "note": "",
+      "title": "ARIA Authoring Practices Guide: Button Pattern",
+      "source_url": "https://www.w3.org/WAI/ARIA/apg/patterns/button/"
     },
     {
       "rule_key": "rig.stewardship.level_components",
       "reference_key": "atomic-design",
       "cite_role": "primary",
       "sort_order": 90,
-      "note": "Organisms: self-contained sections of an interface."
+      "note": "Organisms: self-contained sections of an interface.",
+      "title": "Atomic Design",
+      "source_url": "https://atomicdesign.bradfrost.com/chapter-2/"
     },
     {
       "rule_key": "rig.stewardship.level_composites",
       "reference_key": "atomic-design",
       "cite_role": "primary",
       "sort_order": 89,
-      "note": "Molecules: atoms that work together."
+      "note": "Molecules: atoms that work together.",
+      "title": "Atomic Design",
+      "source_url": "https://atomicdesign.bradfrost.com/chapter-2/"
     },
     {
       "rule_key": "rig.stewardship.level_segments",
       "reference_key": "atomic-design",
       "cite_role": "primary",
       "sort_order": 87,
-      "note": "Atoms: the smallest parts."
+      "note": "Atoms: the smallest parts.",
+      "title": "Atomic Design",
+      "source_url": "https://atomicdesign.bradfrost.com/chapter-2/"
     },
     {
       "rule_key": "rig.stewardship.level_settings",
       "reference_key": "atomic-design",
       "cite_role": "primary",
       "sort_order": 86,
-      "note": "Each level is made of the one below; values come first."
+      "note": "Each level is made of the one below; values come first.",
+      "title": "Atomic Design",
+      "source_url": "https://atomicdesign.bradfrost.com/chapter-2/"
     },
     {
       "rule_key": "rig.stewardship.level_structures",
       "reference_key": "atomic-design",
       "cite_role": "primary",
       "sort_order": 91,
-      "note": "Organisms arranged into sections."
+      "note": "Organisms arranged into sections.",
+      "title": "Atomic Design",
+      "source_url": "https://atomicdesign.bradfrost.com/chapter-2/"
     },
     {
       "rule_key": "rig.stewardship.level_structures",
       "reference_key": "wai-aria-landmarks",
       "cite_role": "supporting",
       "sort_order": 92,
-      "note": "Header, nav and footer are landmarks."
+      "note": "Header, nav and footer are landmarks.",
+      "title": "WAI-ARIA: Landmark Regions",
+      "source_url": "https://www.w3.org/WAI/ARIA/apg/patterns/landmarks/examples/general-principles.html"
     },
     {
       "rule_key": "rig.stewardship.level_templates",
       "reference_key": "atomic-design",
       "cite_role": "primary",
       "sort_order": 93,
-      "note": "Templates: the page arrangement."
+      "note": "Templates: the page arrangement.",
+      "title": "Atomic Design",
+      "source_url": "https://atomicdesign.bradfrost.com/chapter-2/"
     },
     {
       "rule_key": "rig.stewardship.on_writing_well",
       "reference_key": "zinsser-on-writing-well",
       "cite_role": "primary",
       "sort_order": 1,
-      "note": "All seven rules: the namesake. Clarity, simplicity, brevity and humanity; strip every sentence to its cleanest parts."
+      "note": "All seven rules: the namesake. Clarity, simplicity, brevity and humanity; strip every sentence to its cleanest parts.",
+      "title": "On Writing Well: The Classic Guide to Writing Nonfiction",
+      "source_url": "https://openlibrary.org/works/OL2742255W"
     },
     {
       "rule_key": "rig.stewardship.on_writing_well",
       "reference_key": "strunk-elements-of-style-1918",
       "cite_role": "primary",
       "sort_order": 2,
-      "note": "Rules 3, 6 and 7: \"Use the active voice\", \"Put statements in positive form\", \"Express co-ordinate ideas in similar form\" (public domain)."
+      "note": "Rules 3, 6 and 7: \"Use the active voice\", \"Put statements in positive form\", \"Express co-ordinate ideas in similar form\" (public domain).",
+      "title": "The Elements of Style (1918 original)",
+      "source_url": "https://www.gutenberg.org/ebooks/37134"
     },
     {
       "rule_key": "rig.stewardship.on_writing_well",
       "reference_key": "google-style-pronouns",
       "cite_role": "primary",
       "sort_order": 10,
-      "note": "Rule 1, Name the noun: a pronoun points clearly to its noun; \"this\" and \"these\" take a noun."
+      "note": "Rule 1, Name the noun: a pronoun points clearly to its noun; \"this\" and \"these\" take a noun.",
+      "title": "Google developer documentation style guide: Pronouns",
+      "source_url": "https://developers.google.com/style/pronouns"
     },
     {
       "rule_key": "rig.stewardship.on_writing_well",
       "reference_key": "google-tech-writing-words",
       "cite_role": "supporting",
       "sort_order": 11,
-      "note": "Rule 1, Name the noun: reuse the noun when another noun intervenes; replace an unclear \"this\" or \"that\"."
+      "note": "Rule 1, Name the noun: reuse the noun when another noun intervenes; replace an unclear \"this\" or \"that\".",
+      "title": "Google Technical Writing One: Words",
+      "source_url": "https://developers.google.com/tech-writing/one/words"
     },
     {
       "rule_key": "rig.stewardship.on_writing_well",
       "reference_key": "chicago-manual-of-style",
       "cite_role": "supporting",
       "sort_order": 12,
-      "note": "Rule 1, Name the noun: clear pronoun antecedents."
+      "note": "Rule 1, Name the noun: clear pronoun antecedents.",
+      "title": "The Chicago Manual of Style",
+      "source_url": "https://www.chicagomanualofstyle.org/"
     },
     {
       "rule_key": "rig.stewardship.on_writing_well",
       "reference_key": "plain-language-same-term",
       "cite_role": "primary",
       "sort_order": 20,
-      "note": "Rule 2, One term per thing: keep one term for a concept throughout."
+      "note": "Rule 2, One term per thing: keep one term for a concept throughout.",
+      "title": "Federal Plain Language Guidelines: Use the same term consistently",
+      "source_url": "https://webarchive.library.unt.edu/web/20120915090140mp_/http:/www.plainlanguage.gov/howto/guidelines/FederalPLGuidelines/writeTermUse.cfm"
     },
     {
       "rule_key": "rig.stewardship.on_writing_well",
       "reference_key": "google-style-global-audience",
       "cite_role": "supporting",
       "sort_order": 21,
-      "note": "Rule 2, One term per thing: never one word for different things."
+      "note": "Rule 2, One term per thing: never one word for different things.",
+      "title": "Google developer documentation style guide: Write for a global audience",
+      "source_url": "https://developers.google.com/style/translation"
     },
     {
       "rule_key": "rig.stewardship.on_writing_well",
       "reference_key": "microsoft-writing-style-guide",
       "cite_role": "supporting",
       "sort_order": 22,
-      "note": "Rule 2, One term per thing: consistent terminology across a product."
+      "note": "Rule 2, One term per thing: consistent terminology across a product.",
+      "title": "Microsoft Writing Style Guide",
+      "source_url": "https://learn.microsoft.com/en-us/style-guide/welcome/"
     },
     {
       "rule_key": "rig.stewardship.on_writing_well",
       "reference_key": "google-style-active-voice",
       "cite_role": "primary",
       "sort_order": 30,
-      "note": "Rule 3, Active voice: make the doer the subject."
+      "note": "Rule 3, Active voice: make the doer the subject.",
+      "title": "Google developer documentation style guide: Active voice",
+      "source_url": "https://developers.google.com/style/voice"
     },
     {
       "rule_key": "rig.stewardship.on_writing_well",
       "reference_key": "microsoft-style-verbs",
       "cite_role": "supporting",
       "sort_order": 31,
-      "note": "Rule 3, Active voice: keep the voice active whenever possible."
+      "note": "Rule 3, Active voice: keep the voice active whenever possible.",
+      "title": "Microsoft Writing Style Guide: Verbs",
+      "source_url": "https://learn.microsoft.com/en-us/style-guide/grammar/verbs"
     },
     {
       "rule_key": "rig.stewardship.on_writing_well",
       "reference_key": "strunk-white-elements-of-style",
       "cite_role": "supporting",
       "sort_order": 32,
-      "note": "Rules 3 and 6: active voice and positive form, as revised by E. B. White."
+      "note": "Rules 3 and 6: active voice and positive form, as revised by E. B. White.",
+      "title": "The Elements of Style",
+      "source_url": null
     },
     {
       "rule_key": "rig.stewardship.on_writing_well",
       "reference_key": "plain-language-writing",
       "cite_role": "primary",
       "sort_order": 40,
-      "note": "Rules 3 and 4: use the active voice; avoid hidden verbs."
+      "note": "Rules 3 and 4: use the active voice; avoid hidden verbs.",
+      "title": "Plain Language Guide Series: Writing for understanding",
+      "source_url": "https://digital.gov/guides/plain-language/writing"
     },
     {
       "rule_key": "rig.stewardship.on_writing_well",
       "reference_key": "williams-style-clarity-grace",
       "cite_role": "primary",
       "sort_order": 41,
-      "note": "Rules 3 and 4: actor as subject, action as verb, nominalizations unpacked."
+      "note": "Rules 3 and 4: actor as subject, action as verb, nominalizations unpacked.",
+      "title": "Style: Toward Clarity and Grace",
+      "source_url": null
     },
     {
       "rule_key": "rig.stewardship.on_writing_well",
       "reference_key": "federal-plain-language-guidelines",
       "cite_role": "primary",
       "sort_order": 50,
-      "note": "Rule 5, Bottom line up front, and the whole rule: the official guidelines behind the Plain Writing Act of 2010."
+      "note": "Rule 5, Bottom line up front, and the whole rule: the official guidelines behind the Plain Writing Act of 2010.",
+      "title": "Federal Plain Language Guidelines",
+      "source_url": "https://digital.gov/guides/plain-language"
     },
     {
       "rule_key": "rig.stewardship.on_writing_well",
       "reference_key": "plain-language-principles",
       "cite_role": "primary",
       "sort_order": 51,
-      "note": "Rule 5, Bottom line up front: topic sentence first; summarize up front."
+      "note": "Rule 5, Bottom line up front: topic sentence first; summarize up front.",
+      "title": "Plain Language Guide Series: Principles of plain language",
+      "source_url": "https://digital.gov/guides/plain-language/principles"
     },
     {
       "rule_key": "rig.stewardship.on_writing_well",
       "reference_key": "microsoft-windows-writing-style",
       "cite_role": "supporting",
       "sort_order": 52,
-      "note": "Rule 5, Bottom line up front: lead with what is important."
+      "note": "Rule 5, Bottom line up front: lead with what is important.",
+      "title": "Microsoft: Writing style for Windows apps",
+      "source_url": "https://learn.microsoft.com/en-us/windows/apps/design/style/writing-style"
     },
     {
       "rule_key": "rig.stewardship.on_writing_well",
       "reference_key": "plain-language-style",
       "cite_role": "primary",
       "sort_order": 60,
-      "note": "Rule 6, Say what is: use positive language."
+      "note": "Rule 6, Say what is: use positive language.",
+      "title": "Plain Language Guide Series: Style",
+      "source_url": "https://digital.gov/guides/plain-language/writing/style"
     },
     {
       "rule_key": "rig.stewardship.on_writing_well",
       "reference_key": "google-style-lists",
       "cite_role": "primary",
       "sort_order": 70,
-      "note": "Rule 7, Parallel form: the same grammatical structure for every list item."
+      "note": "Rule 7, Parallel form: the same grammatical structure for every list item.",
+      "title": "Google developer documentation style guide: Lists",
+      "source_url": "https://developers.google.com/style/lists"
     },
     {
       "rule_key": "rig.stewardship.on_writing_well",
       "reference_key": "google-tech-writing-lists",
       "cite_role": "supporting",
       "sort_order": 71,
-      "note": "Rule 7, Parallel form: numbered steps start with an imperative verb."
+      "note": "Rule 7, Parallel form: numbered steps start with an imperative verb.",
+      "title": "Google Technical Writing One: Lists and tables",
+      "source_url": "https://developers.google.com/tech-writing/one/lists-and-tables"
     },
     {
       "rule_key": "rig.stewardship.on_writing_well",
       "reference_key": "google-developer-documentation-style-guide",
       "cite_role": "supporting",
       "sort_order": 72,
-      "note": "Rules 1, 3 and 7: the guide these pages belong to."
+      "note": "Rules 1, 3 and 7: the guide these pages belong to.",
+      "title": "Google developer documentation style guide",
+      "source_url": "https://developers.google.com/style"
     }
   ],
   "facets": [

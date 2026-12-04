@@ -34,7 +34,12 @@ const sections = byTier
       .map((r) => {
         const standards = (r.standards ?? []).map((s) => {
           const role = s.cite_role === "primary" ? "primary" : "supporting";
-          return `<span class="fh-chip" data-cite="${role}"><a href="/references/#ref-${esc(s.reference_key)}" data-fh-release-for="/references/" data-fh-release-as="text">${esc(s.reference_key)}</a></span>`;
+          // A citation opens its source page when Helm holds one (reference.entries.source_url); the note names the rule it governs.
+          const tip = [s.title, s.note].filter(Boolean).join(": ");
+          const link = s.source_url
+            ? `<a href="${esc(s.source_url)}" rel="noopener" target="_blank">${esc(s.title || s.reference_key)}</a>`
+            : `<a href="/references/#ref-${esc(s.reference_key)}" data-fh-release-for="/references/" data-fh-release-as="text">${esc(s.title || s.reference_key)}</a>`;
+          return `<span class="fh-chip" data-cite="${role}" title="${esc(tip || s.reference_key)}">${link}</span>`;
         });
         const facets = (r.facets ?? []).map((f) => {
           const meta = facetMeta[f.facet_key];
