@@ -1,6 +1,6 @@
 {
   "note": "RIG export. Hierarchy: l(int)er → rule → standard; facets subscribe units. Facet keys: {level} or {level}.{descendant…}.",
-  "exported_at": "2026-12-04T01:58:53.712Z",
+  "exported_at": "2026-12-04T03:01:36.091Z",
   "key_grammar": "rig.{tier_key}.{slug}; facets {recording_level}[.{ns}.{slug}]",
   "facet_key_grammar": "{level} or {level}.{descendant…} (same inheritance model as levers)",
   "hierarchy": [
@@ -4764,6 +4764,77 @@
       "sort_order": 50,
       "standards": [],
       "facets": []
+    },
+    {
+      "key": "rig.stewardship.on_writing_well",
+      "rubric_id": "6.51",
+      "tier_key": "stewardship",
+      "title": "On Writing Well",
+      "description": "Write so a reader can act on the first read: name the noun, one term per thing, active voice, verbs over nouns, bottom line first, say what is, and parallel lists.",
+      "ensures": "Ensures that every reader, person or agent, acts on what is written the first time, without guessing what a word points to",
+      "human_body": "Rascode asked on Thu, Dec 3, 2026 for one set of writing rules that every agent follows in everything it writes, so communication stays sharp and free of vague language. The seven rules come from published style guides: The Chicago Manual of Style, Strunk and White's The Elements of Style, Joseph Williams's Style: Toward Clarity and Grace, the Microsoft Writing Style Guide, the Google developer documentation style guide and the Federal Plain Language Guidelines. The title honours William Zinsser's On Writing Well.\n\n1. Name the noun. A reader should never wonder what \"it\" or \"this\" means. Write \"this delay frustrated stakeholders\", not \"it frustrated stakeholders\".\n2. One term per thing. Call the same thing by the same name every time. Calling one part a webhook, then a callback URL, then an event listener suggests three parts.\n3. Active voice. The one who acts is the subject: \"the admin clears the cache\", not \"the cache needs to be cleared\".\n4. Verbs, not nouns. \"Decide\", not \"make a decision\".\n5. Bottom line first. The first sentence gives the answer; the background follows.\n6. Say what is. \"Common\", not \"not uncommon\"; \"save\", not \"don't forget to save\".\n7. Parallel lists. Every item in a list has the same shape, for example every step starts with a verb.\n\nFor messages to Rascode, Plain words first (RIG 6.48) decides what the first sentence says, and Say it in full (RIG 6.38) decides how names appear.",
+      "agent_body": "Everything a person or an agent will read (replies, questions, progress notes, Helm remarks, plans, closeouts, handoff prompts, commit messages, skills, docs) follows seven composition rules. (1) Name the noun: use \"it\" only when its referent sits in the same clause and nothing else could match (\"Validate the token before storing it\"); never open a paragraph or bullet with \"It\" or a bare \"This\"; pair \"this\", \"that\", \"these\" and \"those\" with a noun (\"this delay\"); repeat the noun when more than one sentence separates the noun from its reference; cut empty openers (\"It is important to note that\", \"It appears that\", \"There are several reasons why\"). (2) One term per thing: give each object, concept, role and step one name and keep that name for the whole text; never swap in a synonym for variety. (3) Active voice: put the actor in the subject and give the actor a direct verb; use the passive only when the actor is unknown or does not matter. (4) Verbs, not nouns: \"decide\", not \"make a decision\"; \"analyze\", not \"conduct an analysis\". (5) Bottom line up front: the first sentence of every reply and every major section gives the answer, the recommendation or the conclusion; context, caveats and evidence follow. (6) Say what is: \"common\", not \"not uncommon\"; \"save\", not \"don't forget to save\"; keep a real prohibition as one (\"never push without Rascode's go-ahead\"). (7) Parallel form: every item in a list, a set of steps, a set of headings or a comparison has the same grammatical form, for example each step opens with an imperative verb. Before sending, reread once against all seven. For messages to Rascode, Plain words first (RIG 6.48) decides what the first sentence says and Say it in full (RIG 6.38) decides how names appear. Twin of agent.agents.on-writing-well.",
+      "check": {
+        "kind": "registry_only"
+      },
+      "severity": "error",
+      "status": "active",
+      "owner_level_key": "settings",
+      "linter_pack": "06-stewardship",
+      "enforcer_ref": "",
+      "sort_order": 51,
+      "standards": [
+        {
+          "rule_key": "rig.stewardship.on_writing_well",
+          "reference_key": "williams-style-clarity-grace",
+          "cite_role": "primary",
+          "sort_order": 1,
+          "note": "Actor as subject, action as verb, nominalizations unpacked, known before new."
+        },
+        {
+          "rule_key": "rig.stewardship.on_writing_well",
+          "reference_key": "federal-plain-language-guidelines",
+          "cite_role": "primary",
+          "sort_order": 2,
+          "note": "Bottom line first, direct verbs, scannable structure."
+        },
+        {
+          "rule_key": "rig.stewardship.on_writing_well",
+          "reference_key": "chicago-manual-of-style",
+          "cite_role": "supporting",
+          "sort_order": 3,
+          "note": "Clear pronoun antecedents."
+        },
+        {
+          "rule_key": "rig.stewardship.on_writing_well",
+          "reference_key": "strunk-white-elements-of-style",
+          "cite_role": "supporting",
+          "sort_order": 4,
+          "note": "Active voice, positive form, concrete subjects."
+        },
+        {
+          "rule_key": "rig.stewardship.on_writing_well",
+          "reference_key": "microsoft-writing-style-guide",
+          "cite_role": "supporting",
+          "sort_order": 5,
+          "note": "Consistent terms, active voice, no filler."
+        },
+        {
+          "rule_key": "rig.stewardship.on_writing_well",
+          "reference_key": "google-developer-documentation-style-guide",
+          "cite_role": "supporting",
+          "sort_order": 6,
+          "note": "One term per concept, parallel lists."
+        },
+        {
+          "rule_key": "rig.stewardship.on_writing_well",
+          "reference_key": "zinsser-on-writing-well",
+          "cite_role": "supporting",
+          "sort_order": 7,
+          "note": "The rule's namesake: clarity, simplicity, brevity."
+        }
+      ],
+      "facets": []
     }
   ],
   "overrides": [
@@ -5817,6 +5888,55 @@
       "cite_role": "primary",
       "sort_order": 93,
       "note": "Templates: the page arrangement."
+    },
+    {
+      "rule_key": "rig.stewardship.on_writing_well",
+      "reference_key": "williams-style-clarity-grace",
+      "cite_role": "primary",
+      "sort_order": 1,
+      "note": "Actor as subject, action as verb, nominalizations unpacked, known before new."
+    },
+    {
+      "rule_key": "rig.stewardship.on_writing_well",
+      "reference_key": "federal-plain-language-guidelines",
+      "cite_role": "primary",
+      "sort_order": 2,
+      "note": "Bottom line first, direct verbs, scannable structure."
+    },
+    {
+      "rule_key": "rig.stewardship.on_writing_well",
+      "reference_key": "chicago-manual-of-style",
+      "cite_role": "supporting",
+      "sort_order": 3,
+      "note": "Clear pronoun antecedents."
+    },
+    {
+      "rule_key": "rig.stewardship.on_writing_well",
+      "reference_key": "strunk-white-elements-of-style",
+      "cite_role": "supporting",
+      "sort_order": 4,
+      "note": "Active voice, positive form, concrete subjects."
+    },
+    {
+      "rule_key": "rig.stewardship.on_writing_well",
+      "reference_key": "microsoft-writing-style-guide",
+      "cite_role": "supporting",
+      "sort_order": 5,
+      "note": "Consistent terms, active voice, no filler."
+    },
+    {
+      "rule_key": "rig.stewardship.on_writing_well",
+      "reference_key": "google-developer-documentation-style-guide",
+      "cite_role": "supporting",
+      "sort_order": 6,
+      "note": "One term per concept, parallel lists."
+    },
+    {
+      "rule_key": "rig.stewardship.on_writing_well",
+      "reference_key": "zinsser-on-writing-well",
+      "cite_role": "supporting",
+      "sort_order": 7,
+      "note": "The rule's namesake: clarity, simplicity, brevity."
     }
   ],
   "facets": [
