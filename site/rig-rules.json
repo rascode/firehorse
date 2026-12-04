@@ -1,6 +1,6 @@
 {
   "note": "RIG export. Hierarchy: l(int)er → rule → standard; facets subscribe units. Facet keys: {level} or {level}.{descendant…}.",
-  "exported_at": "2026-12-04T03:10:53.266Z",
+  "exported_at": "2026-12-04T03:16:14.358Z",
   "key_grammar": "rig.{tier_key}.{slug}; facets {recording_level}[.{ns}.{slug}]",
   "facet_key_grammar": "{level} or {level}.{descendant…} (same inheritance model as levers)",
   "hierarchy": [
@@ -4132,7 +4132,7 @@
       "description": "Every unit, page and flow is obvious at a glance: known values are filled, defaults are chosen, and there is one clear next step.",
       "ensures": "Ensures that people never have to stop and work out what something is or what to do next",
       "human_body": "The second assertion after Agnostic first, about our clients first. A client defines their business, avatar, description, facets and tone once, and every surface stays current from that one definition; their agent, if they have hired one, scouts for drift and fixes it, asking only for a yes. A person should understand any screen without reading instructions: labels say what things are, the primary action is obvious, known values are pre-filled, defaults are chosen and visible, decisions are choices with a recommended option. Anything that makes someone stop and puzzle is a defect.",
-      "agent_body": "Before shipping a unit, page or flow: pre-fill what is known, pick and show defaults, give one clear primary action, phrase questions as choices with a recommendation, and remove anything a person would have to work out. Flag instructions that explain what a better design would make obvious. Questions to Rascode get better every thread: log each one, and each rephrase as before and after (agent rule Learn how Rascode wants to be asked).",
+      "agent_body": "Before shipping a unit, page or flow: pre-fill what is known, pick and show defaults, give one clear primary action, phrase questions as choices with a recommendation, and remove anything a person would have to work out. Flag instructions that explain what a better design would make obvious. Questions to Rascode get better every thread: log each one, and each rephrase as before and after (agent rule Learn how Rascode wants to be asked). Never ask a person to do a step an agent can do for them: RIG 5.27, Do it for me.",
       "check": {
         "kind": "registry_only"
       },
@@ -4179,6 +4179,37 @@
           "note": "",
           "title": "ARIA Authoring Practices Guide: Button Pattern",
           "source_url": "https://www.w3.org/WAI/ARIA/apg/patterns/button/"
+        }
+      ],
+      "facets": []
+    },
+    {
+      "key": "rig.interaction.do_it_for_me",
+      "rubric_id": "5.27",
+      "tier_key": "interaction",
+      "title": "Do it for me",
+      "description": "Never ask a person to do a step an agent can do for them: do the step, then ask only for the yes.",
+      "ensures": "Ensures that a person spends effort only on decisions, never on steps an agent could have done for them",
+      "human_body": "Rascode, Thu, Dec 3, 2026: \"Never ask a user to perform an action that you yourself can perform on the user's behalf and simply gain their approval.\" Part of Don't make me think (RIG 5.26).\n\nThe person decides; the agent does the work. When a step needs the person's approval, the agent prepares everything and asks for one yes: an approval card, a dialog option or a confirm button.\n\nThe example that made the rule: three updated skills were ready for Rascode's Claude account. The agent sent three files and asked him to download each one and upload it in his settings. The agent could have sent three approval cards instead, so Rascode only had to approve, approve, approve.\n\nA step only the person can take, such as a sign-in, a payment or a permission prompt, still goes to them: as one clear action with a direct link, never as a list of chores.",
+      "agent_body": "Never ask a person (Rascode, a client, a user) to do a step that an agent can do for them. Do the step, then ask only for the yes: an approval card (for skills, propose_skills), a dialog option or a confirm button. Before writing any instruction for the person (\"download\", \"upload\", \"open\", \"copy\", \"paste\", \"run\", \"click\"), ask whether an agent tool can do that step; if one can, do it and ask for approval instead. A step only the person can take (a sign-in, a payment, a permission prompt, an action a safety rule reserves for them) goes to them as one clear action with a direct link. Example, Thu, Dec 3, 2026: don't send three .skill files and ask Rascode to download and upload each one; send three approval cards. Part of Don't make me think (RIG 5.26). Twin of agent.agents.do-it-for-me.",
+      "check": {
+        "kind": "registry_only"
+      },
+      "severity": "error",
+      "status": "active",
+      "owner_level_key": "templates",
+      "linter_pack": "05-interaction",
+      "enforcer_ref": "",
+      "sort_order": 27,
+      "standards": [
+        {
+          "rule_key": "rig.interaction.do_it_for_me",
+          "reference_key": "dont-make-me-think",
+          "cite_role": "primary",
+          "sort_order": 1,
+          "note": "The parent idea: remove every step a person would have to work out or do for themselves.",
+          "title": "Don't Make Me Think",
+          "source_url": "https://sensible.com/dont-make-me-think/"
         }
       ],
       "facets": []
@@ -6121,6 +6152,15 @@
       "note": "",
       "title": "HTML Living Standard",
       "source_url": "https://html.spec.whatwg.org/multipage/"
+    },
+    {
+      "rule_key": "rig.interaction.do_it_for_me",
+      "reference_key": "dont-make-me-think",
+      "cite_role": "primary",
+      "sort_order": 1,
+      "note": "The parent idea: remove every step a person would have to work out or do for themselves.",
+      "title": "Don't Make Me Think",
+      "source_url": "https://sensible.com/dont-make-me-think/"
     },
     {
       "rule_key": "rig.interaction.masked_reveal",
