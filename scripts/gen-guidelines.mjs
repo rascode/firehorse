@@ -36,7 +36,10 @@ const sections = byTier
           const role = s.cite_role === "primary" ? "primary" : "supporting";
           // A citation opens its source page when Helm holds one (reference.entries.source_url); the note names the rule it governs.
           const tip = [s.title, s.note].filter(Boolean).join(": ");
-          const link = s.source_url
+          // A book the library holds opens its book page (/references/books/<key>/, scripts/gen-books.mjs) in the same tab.
+          const link = s.page_url
+            ? `<a href="${esc(s.page_url)}" data-fh-release-for="${esc(s.page_url)}" data-fh-release-as="text">${esc(s.title || s.reference_key)}</a>`
+            : s.source_url
             ? `<a href="${esc(s.source_url)}" rel="noopener" target="_blank">${esc(s.title || s.reference_key)}</a>`
             : `<a href="/references/#ref-${esc(s.reference_key)}" data-fh-release-for="/references/" data-fh-release-as="text">${esc(s.title || s.reference_key)}</a>`;
           return `<span class="fh-chip" data-cite="${role}" title="${esc(tip || s.reference_key)}">${link}</span>`;

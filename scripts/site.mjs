@@ -125,6 +125,7 @@ const fill = (s) => bustJs(bust(s)).replaceAll('src="site.js"', `src="site.js?v=
 // Docs pages: site/pages/**/*.html wrapped in site/parts/layout.html (see scripts/pages.mjs).
 await import("./gen-guidelines.mjs");
 await import("./gen-references.mjs");
+await import("./gen-books.mjs");
 const docPages = sitePages();
 const ctx = assemble(docPages);
 // Unit links the family pages could not place (a unit shown on a docs page, /forms/): the page that shows its Index
