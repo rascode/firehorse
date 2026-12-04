@@ -1,6 +1,6 @@
 {
   "note": "RIG export. Hierarchy: l(int)er → rule → standard; facets subscribe units. Facet keys: {level} or {level}.{descendant…}.",
-  "exported_at": "2026-12-03T23:56:46.687Z",
+  "exported_at": "2026-12-04T00:00:54.305Z",
   "key_grammar": "rig.{tier_key}.{slug}; facets {recording_level}[.{ns}.{slug}]",
   "facet_key_grammar": "{level} or {level}.{descendant…} (same inheritance model as levers)",
   "hierarchy": [
@@ -4359,7 +4359,7 @@
       "description": "Explanations, labels, help text, remarks and handoffs name things in full; a shorthand identifier appears only beside its full name.",
       "ensures": "Ensures that every reader, person or agent, understands a sentence without having seen the conversation it came from",
       "human_body": "Write \"build group C0 (facets and shared spend classes)\", not \"C0\". Identifiers are for lookup; words carry the meaning. Well-known terms such as DNS or API need no expansion.",
-      "agent_body": "Never leave a coined abbreviation, group code or section number standing alone in text a person or a later agent will read. Pair it with its full name every time it appears in a new message, remark, plan section or closeout. Flag bare identifiers in review.",
+      "agent_body": "Never leave a coined abbreviation, group code or section number standing alone in text a person or a later agent will read. Pair it with its full name every time it appears in a new message, remark, plan section or closeout. Flag bare identifiers in review. For messages to Rascode, Plain words first (RIG 6.48) also applies: the meaning for him comes before any name.",
       "check": {
         "kind": "registry_only"
       },
@@ -4699,6 +4699,27 @@
       "linter_pack": "06-stewardship",
       "enforcer_ref": "",
       "sort_order": 47,
+      "standards": [],
+      "facets": []
+    },
+    {
+      "key": "rig.stewardship.plain_words_first",
+      "rubric_id": "6.48",
+      "tier_key": "stewardship",
+      "title": "Plain words first",
+      "description": "Every reply, update, question and closeout for Rascode opens with what changes for him, in everyday words with a concrete example; internal labels come last or not at all.",
+      "ensures": "Ensures that Rascode understands every message the first time, without knowing the system's internal names",
+      "human_body": "Say what it means for you before what it is called. Write \"Helm can now show which Google project each charge came from (for example $0.42 on rascode-helm on Dec 3)\", not \"applied change set g2-036 (cloud_project_id on devops.usage_records)\". File numbers, table names and tool words go last, in brackets, only when you need them to look something up.",
+      "agent_body": "In every message Rascode will read (replies, progress notes, questions, Helm remarks, REM and EOT text, handoffs): (1) open with the outcome for him in everyday words and one concrete example from his own data; (2) never make an internal label the subject of a sentence: change set or migration numbers, file names, table, column and module names, and tool jargon (add-only, rolled-back transaction, rehearsal, adapter) go last in brackets, or are left out; (3) every question says what happens if he says yes and what happens if he says no; (4) before sending, reread as someone who has not seen the code: if a sentence needs the codebase to make sense, rewrite it. Twin of agent.agents.plain-words-first; see also RIG 6.38 (Say it in full) and the question rule (Ask with the dialog).",
+      "check": {
+        "kind": "registry_only"
+      },
+      "severity": "error",
+      "status": "active",
+      "owner_level_key": "settings",
+      "linter_pack": "06-stewardship",
+      "enforcer_ref": "",
+      "sort_order": 48,
       "standards": [],
       "facets": []
     }
