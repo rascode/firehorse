@@ -1,6 +1,6 @@
 {
   "note": "RIG export. Hierarchy: l(int)er → rule → standard; facets subscribe units. Facet keys: {level} or {level}.{descendant…}.",
-  "exported_at": "2026-12-04T04:49:13.470Z",
+  "exported_at": "2026-12-04T04:59:39.500Z",
   "key_grammar": "rig.{tier_key}.{slug}; facets {recording_level}[.{ns}.{slug}]",
   "facet_key_grammar": "{level} or {level}.{descendant…} (same inheritance model as levers)",
   "hierarchy": [
@@ -5290,6 +5290,27 @@
           "source_url": "https://developers.google.com/style"
         }
       ],
+      "facets": []
+    },
+    {
+      "key": "rig.stewardship.clean_up_on_aisle_yesterday",
+      "rubric_id": "6.52",
+      "tier_key": "stewardship",
+      "title": "Clean up on aisle yesterday",
+      "description": "The first and only task of each workday is fixing what went wrong the day before, as dream time found it; then the Advisory Board gives its advice.",
+      "ensures": "Ensures that errors become fixes and rules within a day, so the system grows quieter with every interaction",
+      "human_body": "Rascode, Thu, Dec 3, 2026: every error is an opportunity to fine-tune the system, until errors are few and far between.\n\nAt the start of each workday, the first task and the only task is fixing the bugs, issues and errors found the day before: the failure queue (Helm › Agent failures) and everything the nightly consolidation (dream time) surfaced. New work starts only once each of yesterday's items is fixed, or has an owner and a decision. Each fix ends in a rule, a check or a setting in Helm, so the same error never comes back.\n\nThe Advisory Board comes next. After dream time, every agent that dreamed posts its recommendations to the Advisory Board. The name works both ways: a board in Helm that Rascode views and acts on, and a board of agents reporting what they found overnight. Until Helm has the board's page, the nightly morning report holds the recommendations.\n\nBuilds on Fix blocks head on (RIG 6.39) and $CACHE in on every REM cycle (RIG 6.43).",
+      "agent_body": "The first task of each workday, and the only one until it is done, is yesterday's cleanup: every item in the failure queue (devops.agent_failures with status new) and every error, block or issue the nightly consolidation (dream time) surfaced. Work each item to a fix at the source, or give it an owner and a decision Rascode made; each fix ends in a rule, check or setting in Helm so it cannot repeat. The first thread of a day opens with this cleanup before any new work, including work a handoff prompt carries. Then the Advisory Board: after dream time, every agent that dreamed posts its recommendations there; Rascode reviews them as the second item of the day. Until Helm has the Advisory Board page, the consolidation's morning report holds them. Builds on RIG 6.39 (Fix blocks head on) and RIG 6.43 ($CACHE in on every REM cycle). Twin of agent.agents.clean-up-on-aisle-yesterday.",
+      "check": {
+        "kind": "registry_only"
+      },
+      "severity": "error",
+      "status": "active",
+      "owner_level_key": "settings",
+      "linter_pack": "06-stewardship",
+      "enforcer_ref": "",
+      "sort_order": 52,
+      "standards": [],
       "facets": []
     }
   ],
