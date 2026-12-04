@@ -1,6 +1,6 @@
 {
   "note": "RIG export. Hierarchy: l(int)er → rule → standard; facets subscribe units. Facet keys: {level} or {level}.{descendant…}.",
-  "exported_at": "2026-12-04T01:56:36.593Z",
+  "exported_at": "2026-12-04T01:58:53.712Z",
   "key_grammar": "rig.{tier_key}.{slug}; facets {recording_level}[.{ns}.{slug}]",
   "facet_key_grammar": "{level} or {level}.{descendant…} (same inheritance model as levers)",
   "hierarchy": [
@@ -3764,7 +3764,7 @@
       "description": "Every family, group and variant has at least one facet, its own or inherited, besides its layer root.",
       "ensures": "Ensures that facets, the one input to states, ARIA and rules, reach every unit",
       "human_body": "A unit with no facet gets no required states and no ARIA contract, so nothing checks it. Decorative units get presentational; layout-only units get their layout facet.",
-      "agent_body": "Assign a facet by rule from the markup signals (rig.stewardship.facet_signal_*); where the signals are unclear, flag it for review rather than guess.",
+      "agent_body": "Assign a facet by rule from the markup signals (rig.stewardship.facet_signal_*); where the signals are unclear, flag it for review rather than guess. The unit-level check of RIG 6.47, Facets as philosophy.",
       "check": {
         "kind": "facet_coverage",
         "view": "firehorse.unit_facet_coverage",
@@ -4685,10 +4685,10 @@
       "key": "rig.stewardship.shared_behaviour_on_facets",
       "rubric_id": "6.47",
       "tier_key": "stewardship",
-      "title": "Shared behaviour lives on a facet",
-      "description": "When classes, columns or semantic types share a behaviour or a set of columns (stamps, owner, status, order, a look, API settings, an option list), it is defined once on a facet and inherited, never set row by row. A check refuses new repeats.",
-      "ensures": "Ensures that a change made once reaches everything that shares it, so the ontology gets simpler as it grows instead of heavier",
-      "human_body": "A facet is a named piece of meaning, such as auditable, owned or phone number, that brings its columns, its look, its API settings and its rules with it. When 700 tables share created and updated stamps, the stamps belong to one facet those tables carry, not to 700 copies typed three different ways. Changing the facet changes every table at once. A row keeps its own setting only when it is a real exception, and says why. The facet repeats check counts what is still set row by row; its ceilings only go down, and anything new set row by row is refused.",
+      "title": "Facets as philosophy",
+      "description": "Facets are how Rascode stays DRY everywhere: in the ontology, operations, design systems and every other system. Shared behaviour or columns (stamps, owner, status, order, a look, API settings, an option list, a check, a strength) are defined once on a facet and inherited, never set row by row. A check refuses new repeats.",
+      "ensures": "Ensures that everything Rascode builds stays DRY, agile and scalable: a change made once on a facet reaches everything that carries it",
+      "human_body": "Rascode: \"This is a core philosophy of Rascode. We believe in dry, dry, dry. And facets help to keep things dry, agile, and scalable every single time.\" A facet is a named piece of meaning, such as auditable, owned or phone number, that brings its columns, its look, its API settings and its rules with it. When 700 tables share created and updated stamps, the stamps belong to one facet those tables carry, not to 700 copies typed three different ways. Changing the facet changes every table at once. A row keeps its own setting only when it is a real exception, and says why. The facet repeats check counts what is still set row by row; its ceilings only go down, and anything new set row by row is refused.",
       "agent_body": "Before you write the same setting, column or rule onto more than a few rows, classes, columns or semantic types, stop and find what they share. Put it on a facet in platform/ontology/rascode/index.yaml (new or existing) and attach the facet; keep a row-level setting only for a real exception, with its reason. This covers loads and change sets alike: a script that generates many rows is still row by row. Run `npx tsx namespaces/rascode/helm/web/scripts/facet-repeats.mts` (also part of `migrate.mts status`): a count above its ceiling in platform/ontology/rascode/facet-repeats.yaml fails; when a count drops, lower its ceiling. Never raise a ceiling without Rascode's yes. Twin of RIG 6.36, Define once. Build from the ontology plan (platform/docs/plans/2026-12-01-ontology-schema.md): read section 24 (facets) and section 65 (the facet catalog and how every thread builds from the plan) before any ontology work, use the facet names written there, and when the plan is silent or contradicts itself, ask Rascode and write the answer into the plan before building.",
       "check": {
         "kind": "registry_only"
