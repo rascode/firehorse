@@ -1,6 +1,6 @@
 {
   "note": "RIG export. Hierarchy: l(int)er → rule → standard; facets subscribe units. Facet keys: {level} or {level}.{descendant…}.",
-  "exported_at": "2026-12-04T06:12:08.842Z",
+  "exported_at": "2026-12-04T06:14:22.656Z",
   "key_grammar": "rig.{tier_key}.{slug}; facets {recording_level}[.{ns}.{slug}]",
   "facet_key_grammar": "{level} or {level}.{descendant…} (same inheritance model as levers)",
   "hierarchy": [
@@ -5354,7 +5354,18 @@
       "linter_pack": "06-stewardship",
       "enforcer_ref": "",
       "sort_order": 47,
-      "standards": [],
+      "standards": [
+        {
+          "rule_key": "rig.stewardship.shared_behaviour_on_facets",
+          "reference_key": "atomic-habits",
+          "cite_role": "supporting",
+          "sort_order": 20,
+          "note": "Make it easy to repeat: a behaviour defined once on a facet is repeated everywhere without effort.",
+          "title": "Atomic Habits",
+          "source_url": "https://jamesclear.com/atomic-habits",
+          "page_url": "/references/books/atomic-habits/"
+        }
+      ],
       "facets": []
     },
     {
@@ -5375,7 +5386,18 @@
       "linter_pack": "06-stewardship",
       "enforcer_ref": "",
       "sort_order": 48,
-      "standards": [],
+      "standards": [
+        {
+          "rule_key": "rig.stewardship.plain_words_first",
+          "reference_key": "atomic-habits",
+          "cite_role": "supporting",
+          "sort_order": 20,
+          "note": "Every question is asked a little better than the last: 1% better each time, logged so the gain compounds.",
+          "title": "Atomic Habits",
+          "source_url": "https://jamesclear.com/atomic-habits",
+          "page_url": "/references/books/atomic-habits/"
+        }
+      ],
       "facets": []
     },
     {
@@ -7530,6 +7552,16 @@
       "page_url": null
     },
     {
+      "rule_key": "rig.stewardship.plain_words_first",
+      "reference_key": "atomic-habits",
+      "cite_role": "supporting",
+      "sort_order": 20,
+      "note": "Every question is asked a little better than the last: 1% better each time, logged so the gain compounds.",
+      "title": "Atomic Habits",
+      "source_url": "https://jamesclear.com/atomic-habits",
+      "page_url": "/references/books/atomic-habits/"
+    },
+    {
       "rule_key": "rig.stewardship.say_it_in_full",
       "reference_key": "federal-plain-language-guidelines",
       "cite_role": "primary",
@@ -7538,6 +7570,16 @@
       "title": "Federal Plain Language Guidelines",
       "source_url": "https://digital.gov/guides/plain-language",
       "page_url": null
+    },
+    {
+      "rule_key": "rig.stewardship.shared_behaviour_on_facets",
+      "reference_key": "atomic-habits",
+      "cite_role": "supporting",
+      "sort_order": 20,
+      "note": "Make it easy to repeat: a behaviour defined once on a facet is repeated everywhere without effort.",
+      "title": "Atomic Habits",
+      "source_url": "https://jamesclear.com/atomic-habits",
+      "page_url": "/references/books/atomic-habits/"
     },
     {
       "rule_key": "rig.stewardship.the_golden_egg",
