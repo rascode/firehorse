@@ -129,7 +129,7 @@ expect(new Set(want.map(specimenPath)).size === want.length, "two families share
 // A built landing page: every demo stage carries the frame (class site-stage, data-stage fill or inline).
 const guidelines = readFileSync(fileOf("/guidelines/"), "utf8");
 const demoOpens = [...guidelines.matchAll(/<div\b[^>]*\bclass="[^"]*\bsite-demo__stage\b[^"]*"[^>]*>/g)];
-// As many as the source page has (gen-guidelines writes it from the RIG rules in Helm).
+// As many as the source page has (gen-guidelines writes it from the RIIG rules in Helm).
 const demoSources = (readFileSync(join(root, "site/pages/guidelines/index.html"), "utf8").match(/\bsite-demo__stage\b/g) ?? []).length;
 expect(
   demoOpens.length > 0 && demoOpens.length === demoSources && demoOpens.every((m) => /\bsite-stage\b/.test(m[0]) && /\sdata-stage="(?:fill|inline)"/.test(m[0])),

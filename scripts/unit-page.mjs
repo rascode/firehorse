@@ -7,8 +7,8 @@
 // The chain, read from the exports and never copied onto a unit:
 //   unit      site/unit-pages.json (export-unit-pages.mjs): identity, facets with where each comes from, the lever
 //             bindings and tokens of the unit or its nearest ancestor, parts, used by, versions;
-//   rules     site/rig-rules.json: a rule reaches a unit when the unit wears one of its facets (a facet satisfies
-//             itself and every ancestor key), by its level's default rules, or as the unit's own RIG override;
+//   rules     site/riig-rules.json: a rule reaches a unit when the unit wears one of its facets (a facet satisfies
+//             itself and every ancestor key), by its level's default rules, or as the unit's own RIIG override;
 //   examples  site/unit-pages.json examples: a rule's do and don't, joined to the rule;
 //   states    site/unit-states.json through states-section.mjs (ST2);
 //   standards site/data/references.json, by the rule's rule_refs.
@@ -64,8 +64,8 @@ let cache;
 function exportsRead() {
   if (cache !== undefined) return cache;
   const pages = read("site/unit-pages.json");
-  const rig = read("site/rig-rules.json");
-  if (!pages || !rig) return (cache = null);
+  const riig = read("site/riig-rules.json");
+  if (!pages || !riig) return (cache = null);
   const refs = read("site/data/references.json")?.references ?? [];
   // W3C (DTCG) names from TK1's dist/tokens.json: --fh-gap-related → {semantic.gap.related}.
   const dtcg = new Map();
@@ -80,10 +80,10 @@ function exportsRead() {
   const children = new Map();
   for (const [id, u] of Object.entries(pages.units)) if (u.chain?.[0]) (children.get(u.chain[0]) ?? children.set(u.chain[0], []).get(u.chain[0])).push(id);
   cache = {
-    pages, rig, dtcg, children,
-    rules: new Map(rig.rules.map((r) => [r.key, r])),
-    tiers: new Map(rig.tiers.map((t) => [t.key, t])),
-    facets: new Map(rig.facets.map((f) => [f.key, f])),
+    pages, riig, dtcg, children,
+    rules: new Map(riig.rules.map((r) => [r.key, r])),
+    tiers: new Map(riig.tiers.map((t) => [t.key, t])),
+    facets: new Map(riig.facets.map((f) => [f.key, f])),
     refs: new Map(refs.map((r) => [r.key, r])),
   };
   return cache;
@@ -91,8 +91,8 @@ function exportsRead() {
 
 /** Where a facet is described: its row on the level page it is recorded at. */
 export const facetHref = (f) => `/${f.recording_level_key ?? f.key.split(".")[0]}/#facet-${f.key.replace(/\./g, "-")}`;
-/** Where a rule is: its line on the RIG page. */
-export const ruleHref = (r) => `/guidelines/#rig-${r.rubric_id.replace(/\./g, "-")}`;
+/** Where a rule is: its line on the RIIG page. */
+export const ruleHref = (r) => `/guidelines/#riig-${r.rubric_id.replace(/\./g, "-")}`;
 /** A unit's page, resolved after every page's address is known (families.mjs resolveUnitLinks). */
 const unitRef = (id) => `{{unit:${id}}}`;
 
@@ -105,11 +105,11 @@ const STANDARD_OF = (ref) => {
 
 /** The rules that reach a unit, each with the facets that bring it and the standards it cites. */
 function rulesOf(x, id, u, facetKeys, level) {
-  const own = (x.rig.overrides ?? []).filter((o) => o.unit_id === id || (u.chain ?? []).includes(o.unit_id));
+  const own = (x.riig.overrides ?? []).filter((o) => o.unit_id === id || (u.chain ?? []).includes(o.unit_id));
   const via = new Map();
-  for (const rf of x.rig.rule_facets) if (hasFacet(facetKeys, rf.facet_key)) (via.get(rf.rule_key) ?? via.set(rf.rule_key, []).get(rf.rule_key)).push({ facet: rf.facet_key, requirement: rf.requirement });
-  for (const k of x.rig.layer_default_rules?.[level] ?? []) if (!via.has(k)) via.set(k, [{ facet: null, requirement: "layer default" }]);
-  const refsOf = (key) => (x.rig.rule_refs ?? []).filter((r) => r.rule_key === key).sort((a, b) => (a.cite_role === "primary" ? -1 : 0) - (b.cite_role === "primary" ? -1 : 0) || a.sort_order - b.sort_order);
+  for (const rf of x.riig.rule_facets) if (hasFacet(facetKeys, rf.facet_key)) (via.get(rf.rule_key) ?? via.set(rf.rule_key, []).get(rf.rule_key)).push({ facet: rf.facet_key, requirement: rf.requirement });
+  for (const k of x.riig.layer_default_rules?.[level] ?? []) if (!via.has(k)) via.set(k, [{ facet: null, requirement: "layer default" }]);
+  const refsOf = (key) => (x.riig.rule_refs ?? []).filter((r) => r.rule_key === key).sort((a, b) => (a.cite_role === "primary" ? -1 : 0) - (b.cite_role === "primary" ? -1 : 0) || a.sort_order - b.sort_order);
   return [...via].map(([key, by]) => x.rules.get(key)).filter((r) => r && r.status === "active").map((r) => {
     const cites = refsOf(r.key).map((c) => ({ key: c.reference_key, role: c.cite_role, ...(x.refs.get(c.reference_key) ? { title: x.refs.get(c.reference_key).title, category: x.refs.get(c.reference_key).category, url: x.refs.get(c.reference_key).source_url } : {}) }));
     const standard = cites.map((c) => STANDARD_OF(c)).find(Boolean) ?? null;
@@ -117,7 +117,7 @@ function rulesOf(x, id, u, facetKeys, level) {
     return {
       key: r.key, rubric_id: r.rubric_id, tier: r.tier_key, title: r.title, body: r.human_body, ensures: r.ensures, agent: r.agent_body, severity: r.severity,
       href: ruleHref(r), via: via.get(r.key), standard: standard ?? "Firehorse house rule", house_rule: !standard, cites,
-      ...(override ? { own_rig: { key: override.override_key, title: override.title, body: override.human_body, on: override.unit_id } } : {}),
+      ...(override ? { own_riig: { key: override.override_key, title: override.title, body: override.human_body, on: override.unit_id } } : {}),
       examples: (x.pages.examples[r.key] ?? []).map((e) => ({ kind: e.kind, lang: e.lang, markup: e.markup, why: e.why })),
     };
   }).sort((a, b) => byNum(a.rubric_id, b.rubric_id));
@@ -154,7 +154,7 @@ export function unitPage(id) {
     .sort((a, b) => b.date.localeCompare(a.date) || byNum(a.id, b.id) || b.version - a.version);
   const counts = {
     facets: facets.length, facets_own: facets.filter((f) => f.origin === "own").length,
-    rules: rules.length, rules_own: rules.filter((r) => r.own_rig).length,
+    rules: rules.length, rules_own: rules.filter((r) => r.own_riig).length,
     aria_own: unitStates(id).reduce((n, s) => n + s.aria.filter((a) => a.facet === "own" && a.at === id).length, 0),
     states: states.length, states_own: states.filter((s) => s.from === id).length, aria,
     levers: levers.length, levers_own: levers.filter((l) => l.bound_on === id).length,
@@ -189,7 +189,7 @@ const EMPTY = {
   interfaces: ["server", "sky", "The API request and the MCP call appear here as soon as firehorse.components is deployed."],
   facets: ["tag", "amber", "A facet lands when Helm infers it from the markup or someone sets it; each one brings its rules and states."],
   states: ["toggle-right", "lime", "Each state Helm records gets its own render here, with its markup and ARIA, once Firehorse CSS draws it."],
-  practices: ["shield-check", "sky", "When a facet a RIG rule subscribes to reaches it, the rule shows here in plain language, with the standard it cites."],
+  practices: ["shield-check", "sky", "When a facet a RIIG rule subscribes to reaches it, the rule shows here in plain language, with the standard it cites."],
   examples: ["list-checks", "lime", "A rule's do and don't show here, side by side, as soon as they are added to the rule in Helm."],
   levers: ["sliders-horizontal", "violet", "Bind a lever in Helm or record the tokens its CSS reads, and the controls and the tokens table show here."],
   composition: ["layers", "fuchsia", "Its parts, slots and the units that use it show here once Helm records its composition."],
@@ -237,12 +237,12 @@ function facetsSec(p) {
 
 function numbers(p) {
   const c = p.counts;
-  // Defined here: the rules and ARIA the unit declares itself (its own RIG, its own ARIA overrides); the rest it inherits.
+  // Defined here: the rules and ARIA the unit declares itself (its own RIIG, its own ARIA overrides); the rest it inherits.
   const own = c.rules_own + c.aria_own;
   const inherited = `${plural(c.rules, "rule")}, ${plural(c.states, "state")} and their ARIA (${plural(c.aria, "attribute")}) from ${plural(c.facets, "facet")}`;
   const cell = (n, label, sub) => `<div class="sx-note"><b>${n} ${label}</b>${sub}</div>`;
   const body = `<div class="sx-notes">${[
-    cell(c.rules, "rules", `${c.rules - c.rules_own} inherited through facets and the level, ${c.rules_own} its own RIG`),
+    cell(c.rules, "rules", `${c.rules - c.rules_own} inherited through facets and the level, ${c.rules_own} its own RIIG`),
     cell(c.states, "states", `${c.states - c.states_own} drawn by an ancestor or required, ${c.states_own} drawn here; ${c.aria} ARIA attributes`),
     cell(c.levers + c.tokens, "levers and tokens", `${c.levers} levers (${c.levers_own} bound here), ${c.tokens} tokens${c.tokens_own ? " read by its own CSS" : p.tokens.from ? ` from ${esc(p.tokens.from)}` : ""}`),
     cell(c.facets, "facets", `${c.facets - c.facets_own} inherited, ${c.facets_own} its own`),
@@ -251,20 +251,20 @@ function numbers(p) {
 }
 
 function practices(p) {
-  if (!p.rules.length) return section("practices", 5, "No rules reach it yet", "", "", "No RIG rule reaches this unit through its facets yet.");
+  if (!p.rules.length) return section("practices", 5, "No rules reach it yet", "", "", "No RIIG rule reaches this unit through its facets yet.");
   const tiers = [...new Set(p.rules.map((r) => r.tier))];
   const x = exportsRead();
   const body = tiers.map((t) => {
     const list = p.rules.filter((r) => r.tier === t);
     const cards = list.map((r) => `<article class="vp-cell st-cell" id="practice-${esc(r.rubric_id.replace(/\./g, "-"))}" data-up-rule="${esc(r.key)}">
-<div class="vp-cell-h"><b><a href="${r.href}" data-up-rule-link>RIG ${esc(r.rubric_id)} · ${esc(r.title)}</a></b><span class="sx-badges" data-fh-size="sm">${r.house_rule ? badge("Firehorse house rule", "amber") : badge(esc(r.standard), "sky")}${badge(esc(r.severity))}</span>
+<div class="vp-cell-h"><b><a href="${r.href}" data-up-rule-link>RIIG ${esc(r.rubric_id)} · ${esc(r.title)}</a></b><span class="sx-badges" data-fh-size="sm">${r.house_rule ? badge("Firehorse house rule", "amber") : badge(esc(r.standard), "sky")}${badge(esc(r.severity))}</span>
 <p class="sx-p">${esc(r.body)}</p><small>${esc(r.ensures)}</small>
-${r.own_rig ? `<p class="sx-p st-says"><b>Its own RIG</b> ${esc(r.own_rig.title)}: ${esc(r.own_rig.body)}</p>` : ""}
+${r.own_riig ? `<p class="sx-p st-says"><b>Its own RIIG</b> ${esc(r.own_riig.title)}: ${esc(r.own_riig.body)}</p>` : ""}
 <small>Brought by ${r.via.map((v) => (v.facet ? `<code>${esc(v.facet)}</code>` : esc(v.requirement))).join(" ")}${r.cites.length ? ` · cites ${r.cites.map((c) => (c.url ? `<a href="${esc(c.url)}" rel="noopener">${esc(c.title ?? c.key)}</a>` : `<code>${esc(c.key)}</code>`)).join(", ")}` : ""}</small></div></article>`).join("");
     return `<h3 class="sx-mono" id="practices-${esc(t)}">${esc(x.tiers.get(t)?.label ?? t)} · ${list.length}</h3><div class="vp-row st-row">${cards}</div>`;
   }).join("\n");
   const house = p.rules.filter((r) => r.house_rule).length;
-  return section("practices", 5, `${plural(p.rules.length, "rule")} apply`, `Every RIG rule that reaches it, grouped by tier, in plain language, with the standard it cites. ${house ? `${house} ${house === 1 ? "is a" : "are"} Firehorse house rule${house === 1 ? "" : "s"}, marked as such.` : ""}`, body);
+  return section("practices", 5, `${plural(p.rules.length, "rule")} apply`, `Every RIIG rule that reaches it, grouped by tier, in plain language, with the standard it cites. ${house ? `${house} ${house === 1 ? "is a" : "are"} Firehorse house rule${house === 1 ? "" : "s"}, marked as such.` : ""}`, body);
 }
 
 function examples(p) {
@@ -278,7 +278,7 @@ function examples(p) {
     return `<div class="vp-cell-stage st-stage"${e.kind === "dont" ? ` data-up-dont inert aria-label="A failing example, shown as an image of what not to do"` : ""}><div class="st-host" data-fh-size="md">${e.kind === "dont" ? inert(html) : html}</div></div>`;
   };
   // One grid for every pair, the do then its don't, so two rules share a row on a wide screen and a pair never splits.
-  const cards = `<div class="vp-row st-row">${withEx.map((r) => ["do", "dont"].map((k) => r.examples.filter((e) => e.kind === k).map((e) => `<div class="vp-cell st-cell" data-up-example="${e.kind}" data-up-rule="${esc(r.key)}"${e.kind === "do" ? ` id="example-${esc(r.rubric_id.replace(/\./g, "-"))}"` : ""}>${stage(e, r)}<div class="vp-cell-h"><span class="sx-mono"><a href="${r.href}" data-up-rule-link>RIG ${esc(r.rubric_id)} · ${esc(r.title)}</a></span><b>${e.kind === "do" ? "Do" : "Don't"}</b><p class="sx-p">${esc(e.why)}</p><div class="sx-code"><pre class="sx-pre sx-pre--wrap"><code>${esc(e.markup)}</code></pre></div></div></div>`).join("")).join("")).join("\n")}</div>`;
+  const cards = `<div class="vp-row st-row">${withEx.map((r) => ["do", "dont"].map((k) => r.examples.filter((e) => e.kind === k).map((e) => `<div class="vp-cell st-cell" data-up-example="${e.kind}" data-up-rule="${esc(r.key)}"${e.kind === "do" ? ` id="example-${esc(r.rubric_id.replace(/\./g, "-"))}"` : ""}>${stage(e, r)}<div class="vp-cell-h"><span class="sx-mono"><a href="${r.href}" data-up-rule-link>RIIG ${esc(r.rubric_id)} · ${esc(r.title)}</a></span><b>${e.kind === "do" ? "Do" : "Don't"}</b><p class="sx-p">${esc(e.why)}</p><div class="sx-code"><pre class="sx-pre sx-pre--wrap"><code>${esc(e.markup)}</code></pre></div></div></div>`).join("")).join("")).join("\n")}</div>`;
   const gaps = without.length ? `<div class="sx-notes"><div class="sx-note" data-up-gap-list><b>${plural(without.length, "rule")} with no example yet</b>${without.map((r) => `<a href="${r.href}"><code>${esc(r.rubric_id)}</code> ${esc(r.title)}</a>`).join(" · ")}</div></div>` : "";
   if (!withEx.length) return section("examples", 6, "No examples yet", "", gaps, p.rules.length ? `None of its ${p.rules.length} rules has a do or a don't yet.` : "No rule reaches it, so there is nothing to show.");
   return section("examples", 6, `${plural(withEx.length, "rule")} shown by example`, "A don't is the rule's failing example and a do its passing one, side by side with why. They belong to the rule, so every unit the rule reaches shows the same pair. A failing example is inert: it is there to look at, not to use.", `${cards}${gaps}`);

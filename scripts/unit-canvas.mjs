@@ -416,7 +416,7 @@ function rulesSection(u, no) {
   const LEVEL = { error: "ERROR", warn: "WARN", warning: "WARN", info: "INFO" };
   const shown = rules.slice(0, 4);
   const table = `<div class="cv-fp-box" style="padding:24px 26px;margin-bottom:24px"><table class="cv-tb"><thead><tr><th>Rule</th><th>What it asks</th><th>Cites</th><th>Level</th></tr></thead><tbody>
-${shown.map((r) => `<tr data-cv-rule="${esc(r.key)}"><td><a class="cv-tb__rule" href="${esc(r.href ?? "#")}" data-cv-rule-link><code>RIG ${esc(r.rubric_id)}</code></a></td><td><b style="color:#F2F0EA;font-weight:600">${esc(r.title)}</b><small>${esc(r.body)}</small></td><td>${cites(r)}</td><td><span class="cv-sev cv-sev--${r.severity === "error" ? "err" : "warn"}">${esc(r.severity === "error" ? "error" : "warn")}</span></td></tr>`).join("\n")}
+${shown.map((r) => `<tr data-cv-rule="${esc(r.key)}"><td><a class="cv-tb__rule" href="${esc(r.href ?? "#")}" data-cv-rule-link><code>RIIG ${esc(r.rubric_id)}</code></a></td><td><b style="color:#F2F0EA;font-weight:600">${esc(r.title)}</b><small>${esc(r.body)}</small></td><td>${cites(r)}</td><td><span class="cv-sev cv-sev--${r.severity === "error" ? "err" : "warn"}">${esc(r.severity === "error" ? "error" : "warn")}</span></td></tr>`).join("\n")}
 </tbody></table>${rules.length > shown.length ? `<p class="cv-tb__more" data-cv-more="${rules.length - shown.length}">${plural(rules.length - shown.length, "more rule")}</p>` : ""}</div>`;
   // The board rewrites each example for the unit's own class; the stage applies the example's CSS to the real unit.
   const own = (css) => (u.rootClass ? css.replace(/\.fh-(input|field)\b/g, `.${u.rootClass}`) : css);
@@ -429,7 +429,7 @@ ${shown.map((r) => `<tr data-cv-rule="${esc(r.key)}"><td><a class="cv-tb__rule" 
   const pretty = (css) => own(css).replace(/\{\s*/g, "{\n  ").replace(/;\s*(?=[^\s}])/g, ";\n  ").replace(/;\s*\}/g, ";\n}");
   const examples = rules.filter((r) => (r.examples ?? []).some((e) => e.kind === "do") && (r.examples ?? []).some((e) => e.kind === "dont")).slice(0, 3).map((r) => {
     const d = r.examples.find((e) => e.kind === "do"), x = r.examples.find((e) => e.kind === "dont");
-    const side = (e, ok) => `<div data-cv-example="${ok ? "do" : "dont"}" data-cv-rule="${esc(r.key)}"${ok ? "" : " inert"}><div class="cv-ddr__h"><span class="cv-dd__k cv-dd__k--${ok ? "do" : "dont"}">${ok ? "Do" : "Don't"} · RIG ${esc(r.rubric_id)}</span></div>${e.lang === "css" ? stage(e.markup) : `<div class="cv-an" style="width:100%;min-height:150px"><div class="cv-an__c" data-fh-size="md">${u.inert(u.suffix(e.markup, `cvexm${++k}-${u.key}`))}</div></div>`}<p>${esc(e.why)}</p><pre>${esc(e.lang === "css" ? pretty(e.markup) : e.markup)}</pre></div>`;
+    const side = (e, ok) => `<div data-cv-example="${ok ? "do" : "dont"}" data-cv-rule="${esc(r.key)}"${ok ? "" : " inert"}><div class="cv-ddr__h"><span class="cv-dd__k cv-dd__k--${ok ? "do" : "dont"}">${ok ? "Do" : "Don't"} · RIIG ${esc(r.rubric_id)}</span></div>${e.lang === "css" ? stage(e.markup) : `<div class="cv-an" style="width:100%;min-height:150px"><div class="cv-an__c" data-fh-size="md">${u.inert(u.suffix(e.markup, `cvexm${++k}-${u.key}`))}</div></div>`}<p>${esc(e.why)}</p><pre>${esc(e.lang === "css" ? pretty(e.markup) : e.markup)}</pre></div>`;
     return `<div class="cv-ddr">${side(d, true)}${side(x, false)}</div>`;
   }).join("\n");
   return section("Rules", `${head(no, "Rules", colour, `${nc(rules.length)} rule${rules.length === 1 ? "" : "s"} appl${rules.length === 1 ? "ies" : "y"}, shown by example`,

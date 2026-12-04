@@ -2,7 +2,7 @@
 /**
  * Write site/data/books.json from Helm: every reference entry that is a book (reference.entries.library_book),
  * with the book's record from the library (cover, ISBN, edition, buy links, authors) and its quote lines
- * (chapter, page, wording, length and the RIG rules each one backs, firehorse.rig_rule_quotes).
+ * (chapter, page, wording, length and the RIIG rules each one backs, firehorse.riig_rule_quotes).
  * Library References thread 1 (Helm idea 298). Keeps the committed export when Helm can't be read.
  */
 import { existsSync, mkdirSync, writeFileSync } from "node:fs";
@@ -24,7 +24,7 @@ const SQL = `select json_build_object('books', coalesce((select json_agg(x order
               'word_count', q.word_count, 'text', q.text,
               'rules', (select coalesce(json_agg(json_build_object('key', r.key, 'rubric_id', r.rubric_id, 'title', r.title, 'note', rq.note)
                           order by r.rubric_id), '[]')
-                        from firehorse.rig_rule_quotes rq join firehorse.rig_rules r on r.key = rq.rule_key where rq.quote = q.uuid)
+                        from firehorse.riig_rule_quotes rq join firehorse.riig_rules r on r.key = rq.rule_key where rq.quote = q.uuid)
             ) order by q.chapter), '[]')
             from library.quotes q where q.book = b.uuid and q.is_active) as quotes
     from reference.entries e join library.books b on b.uuid = e.library_book) x), '[]'))`;

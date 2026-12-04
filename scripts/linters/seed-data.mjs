@@ -1,4 +1,4 @@
-/** RIG seed: tiers + rules. Stable keys: rig.{tier}.{snake_slug}. */
+/** RIIG seed: tiers + rules. Stable keys: riig.{tier}.{snake_slug}. */
 import { ruleRefRows } from "./rule-refs.mjs";
 import {
   FACETS,
@@ -22,7 +22,7 @@ const pack = (tier) => `0${tier}-${TIERS[tier - 1].key}`;
 function rule(p) {
   const tier = TIERS.find((t) => t.key === p.tier_key);
   return {
-    key: `rig.${p.tier_key}.${p.slug}`,
+    key: `riig.${p.tier_key}.${p.slug}`,
     rubric_id: p.rubric_id,
     tier_key: p.tier_key,
     title: p.title,
@@ -110,7 +110,7 @@ export const RULES = [
     description: "Components space by relationship, never by a raw spacing step.",
     ensures: "every control uses named relationships (gap / inset / item) so themes and density can rescale the whole UI together",
     human_body: "A button never picks “8px.” It picks related, bound, or grouped — and that relationship looks the same in every product. 2px, 6px, 10px, 14px, 20px and 28px are not relationships.",
-    agent_body: "In non-token CSS, forbid var(--fh-space-*). Exempt tokens/, themes/, layout/, base/, utilities/, integrations/. Finding cites RIG · 1.7.",
+    agent_body: "In non-token CSS, forbid var(--fh-space-*). Exempt tokens/, themes/, layout/, base/, utilities/, integrations/. Finding cites RIIG · 1.7.",
     check: {
       kind: "css_forbid_var_prefix",
       prefix: "--fh-space-",
@@ -176,7 +176,7 @@ export const RULES = [
     description: "UI text is never under 11px.",
     ensures: "no label or caption drops below the readable UI floor",
     human_body: "UI text is never under 11px. Apple sets 11pt as the floor for any text.",
-    agent_body: "Forbid font-size under 11px / 0.6875rem outside tokens/themes. Cite RIG · 2.2.",
+    agent_body: "Forbid font-size under 11px / 0.6875rem outside tokens/themes. Cite RIIG · 2.2.",
     check: { kind: "css_font_size_floor", min_px: 11, min_rem: 0.6875 },
     owner_level_key: "settings",
   }),
@@ -302,7 +302,7 @@ export const RULES = [
     description: "A rule replaces space; it never adds to it.",
     ensures: "edges and gaps do not double-count separation",
     human_body: "A rule replaces space; it never adds to it. See Foundations 1.3.",
-    agent_body: "Same law as rig.foundations.rule_replaces_space at the edges layer.",
+    agent_body: "Same law as riig.foundations.rule_replaces_space at the edges layer.",
     check: registry("cross-cite 1.3"),
     owner_level_key: "components", severity: "warn",
   }),
@@ -518,7 +518,7 @@ export const RULES = [
     description: "Each Firehorse level pulls only from the asset library of the level immediately below.",
     ensures: "the system stays interlocked and DRY — no skip-layer or one-off asset libraries",
     human_body: "Each level uses only assets from the level below. No private component library, twin set, or one-off designs at this rung.",
-    agent_body: "Compose with adjacent-only checks (composition.mjs / private-check). Cite RIG · 6.1 on skip-layer / private library / one-off assets. Overrides are rules, not libraries.",
+    agent_body: "Compose with adjacent-only checks (composition.mjs / private-check). Cite RIIG · 6.1 on skip-layer / private library / one-off assets. Overrides are rules, not libraries.",
     check: { kind: "composition_adjacent" },
     owner_level_key: "templates",
   }),
@@ -696,12 +696,12 @@ export const SAMPLE_OVERRIDES = [
   {
     unit_level_key: "components",
     unit_id: "BTN",
-    base_rule_key: "rig.foundations.no_odd_spacing_steps",
-    override_key: "rig.override.components.BTN.no_odd_spacing_steps",
-    title: "Button spacing (own RIG)",
+    base_rule_key: "riig.foundations.no_odd_spacing_steps",
+    override_key: "riig.override.components.BTN.no_odd_spacing_steps",
+    title: "Button spacing (own RIIG)",
     ensures: "Ensures that buttons only use relationship tokens so density can rescale actions with the rest of the UI",
-    human_body: "Buttons inherit Foundations 1.7 and state it in their own RIG so the action family cannot drift.",
-    agent_body: "Same check as rig.foundations.no_odd_spacing_steps scoped to components/actions/button.css.",
+    human_body: "Buttons inherit Foundations 1.7 and state it in their own RIIG so the action family cannot drift.",
+    agent_body: "Same check as riig.foundations.no_odd_spacing_steps scoped to components/actions/button.css.",
     severity: "error",
     status: "active",
     check: {
@@ -729,11 +729,11 @@ export function buildExport({ exported_at = new Date().toISOString() } = {}) {
     facetsByRule.set(row.rule_key, list);
   }
   return {
-    note: "RIG export. Hierarchy: l(int)er → rule → standard; facets subscribe units. Facet keys: {level} or {level}.{descendant…}.",
+    note: "RIIG export. Hierarchy: l(int)er → rule → standard; facets subscribe units. Facet keys: {level} or {level}.{descendant…}.",
     exported_at,
-    key_grammar: "rig.{tier_key}.{slug}; facets {recording_level}[.{ns}.{slug}]",
+    key_grammar: "riig.{tier_key}.{slug}; facets {recording_level}[.{ns}.{slug}]",
     facet_key_grammar: "{level} or {level}.{descendant…} (same inheritance model as levers)",
-    hierarchy: ["linter_pack + enforcer_ref", "rig_rules.key", "reference.entries.key"],
+    hierarchy: ["linter_pack + enforcer_ref", "riig_rules.key", "reference.entries.key"],
     match_policy: "required_facets_all_match; optional_boost_only",
     rule_facet_match:
       "A rule reaches a unit when the unit wears every required facet with match all and, if the rule has required facets with match any, at least one of them. Optional facets never gate.",

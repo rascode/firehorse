@@ -32,13 +32,13 @@
           "text": "A page should be obvious at a glance; every moment a person spends working out what something is or what to do next is a cost.",
           "rules": [
             {
-              "key": "rig.interaction.dont_make_me_think",
+              "key": "riig.interaction.dont_make_me_think",
               "rubric_id": "5.26",
               "title": "Don't make me think",
               "note": "Krug's first law, and the rule's name: nothing should make a person stop and work it out."
             },
             {
-              "key": "rig.interaction.do_it_for_me",
+              "key": "riig.interaction.do_it_for_me",
               "rubric_id": "5.27",
               "title": "Do it for me",
               "note": "A step an agent could have done is thinking the person should not have to do."
@@ -54,7 +54,7 @@
           "text": "People scan instead of reading, take the first option that looks good enough, and muddle through without learning how things work.",
           "rules": [
             {
-              "key": "rig.interaction.dont_make_me_think",
+              "key": "riig.interaction.dont_make_me_think",
               "rubric_id": "5.26",
               "title": "Don't make me think",
               "note": "Why defaults, pre-filled values and one clear primary action matter: people take the first reasonable option."
@@ -70,7 +70,7 @@
           "text": "Design for scanning: a clear order of importance, conventions people already know, obvious things to click, and little noise.",
           "rules": [
             {
-              "key": "rig.interaction.dont_make_me_think",
+              "key": "riig.interaction.dont_make_me_think",
               "rubric_id": "5.26",
               "title": "Don't make me think",
               "note": "Pages are built for scanning: one obvious next step and familiar patterns."
@@ -86,7 +86,7 @@
           "text": "Several easy choices cost people less than one choice they have to stop and puzzle over.",
           "rules": [
             {
-              "key": "rig.interaction.dont_make_me_think",
+              "key": "riig.interaction.dont_make_me_think",
               "rubric_id": "5.26",
               "title": "Don't make me think",
               "note": "Questions are phrased as easy choices with a recommendation, never as open puzzles."
@@ -102,7 +102,7 @@
           "text": "Cut most of the words on a page, starting with welcome text and instructions that a clearer design would make unnecessary.",
           "rules": [
             {
-              "key": "rig.interaction.dont_make_me_think",
+              "key": "riig.interaction.dont_make_me_think",
               "rubric_id": "5.26",
               "title": "Don't make me think",
               "note": "Flag instructions that explain what a better design would make obvious."
@@ -142,7 +142,7 @@
           "text": "Cut the scope until what remains can be done properly; a smaller thing built well beats a bigger thing built badly.",
           "rules": [
             {
-              "key": "rig.stewardship.fix_the_barn_then_the_house",
+              "key": "riig.stewardship.fix_the_barn_then_the_house",
               "rubric_id": "6.42",
               "title": "Fix the barn, then fix the house",
               "note": "Build less on a firm base rather than more on a shaky one that brings rework later."
@@ -158,7 +158,7 @@
           "text": "Put the most effort into what people will still need years from now, not into what is in fashion this season.",
           "rules": [
             {
-              "key": "rig.stewardship.fix_the_barn_then_the_house",
+              "key": "riig.stewardship.fix_the_barn_then_the_house",
               "rubric_id": "6.42",
               "title": "Fix the barn, then fix the house",
               "note": "Meanings, classes and standards are what won't change, so the foundation gets the effort before any interface."
@@ -174,7 +174,7 @@
           "text": "Settle a question when it comes up instead of leaving it open; open questions pile up and stall everything built on them.",
           "rules": [
             {
-              "key": "rig.stewardship.fix_the_barn_then_the_house",
+              "key": "riig.stewardship.fix_the_barn_then_the_house",
               "rubric_id": "6.42",
               "title": "Fix the barn, then fix the house",
               "note": "Fix an issue at its source when it is found, rather than leaving it open and working around it."
@@ -190,7 +190,7 @@
           "text": "Begin with the core that the thing cannot exist without, and build outward from it; the trimmings wait until the core works.",
           "rules": [
             {
-              "key": "rig.stewardship.fix_the_barn_then_the_house",
+              "key": "riig.stewardship.fix_the_barn_then_the_house",
               "rubric_id": "6.42",
               "title": "Fix the barn, then fix the house",
               "note": "The data model is the epicenter: define it first, then build pages, reports and agents on it."

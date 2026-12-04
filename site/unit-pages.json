@@ -1,7 +1,7 @@
 {
-  "note": "Every public unit's page data from Helm (firehorse.components, unit_chain, unit_effective_facets, lever_bindings, levers, component_tokens, compositions, slots, variant_versions, rig_rule_examples), exported by scripts/export-unit-pages.mjs for the unit page template (scripts/unit-page.mjs). Each fact is stored once, on the unit that owns it: a unit's levers are the bindings on it and its chain, its tokens those of tokens_from. A facet is [key, from unit, source]; a binding [lever, required]; a token row [element, property, token]; a part [child, slot]; a version [version, change, date, note]. Do not edit; change it in Helm.",
+  "note": "Every public unit's page data from Helm (firehorse.components, unit_chain, unit_effective_facets, lever_bindings, levers, component_tokens, compositions, slots, variant_versions, riig_rule_examples), exported by scripts/export-unit-pages.mjs for the unit page template (scripts/unit-page.mjs). Each fact is stored once, on the unit that owns it: a unit's levers are the bindings on it and its chain, its tokens those of tokens_from. A facet is [key, from unit, source]; a binding [lever, required]; a token row [element, property, token]; a part [child, slot]; a version [version, change, date, note]. Do not edit; change it in Helm.",
   "examples": {
-    "rig.edges.card_anatomy": [
+    "riig.edges.card_anatomy": [
       {
         "kind": "do",
         "lang": "css",
@@ -15,7 +15,7 @@
         "why": "A one-off border: no theme reaches it, and it drifts from every other card."
       }
     ],
-    "rig.edges.etched_structure": [
+    "riig.edges.etched_structure": [
       {
         "kind": "do",
         "lang": "css",
@@ -29,7 +29,7 @@
         "why": "An ad-hoc solid border on structure, with a raw colour the preset cannot change."
       }
     ],
-    "rig.edges.rule_not_plus_gap": [
+    "riig.edges.rule_not_plus_gap": [
       {
         "kind": "do",
         "lang": "css",
@@ -43,7 +43,7 @@
         "why": "A rule plus a full gap on both sides: the line adds space instead of replacing it."
       }
     ],
-    "rig.expression.contrast_nontext": [
+    "riig.expression.contrast_nontext": [
       {
         "kind": "do",
         "lang": "css",
@@ -57,7 +57,7 @@
         "why": "A ring in the border colour is too faint to see against the field and fails 3:1 non-text contrast."
       }
     ],
-    "rig.expression.no_primitive_palette": [
+    "riig.expression.no_primitive_palette": [
       {
         "kind": "do",
         "lang": "css",
@@ -71,7 +71,7 @@
         "why": "A primitive palette step in a component skips the semantic layer, so no theme or scheme can change it."
       }
     ],
-    "rig.expression.no_raw_hex": [
+    "riig.expression.no_raw_hex": [
       {
         "kind": "do",
         "lang": "css",
@@ -85,7 +85,7 @@
         "why": "Raw hex and rgb() in a component: invisible to themes and to the light scheme."
       }
     ],
-    "rig.foundations.inside_tighter": [
+    "riig.foundations.inside_tighter": [
       {
         "kind": "do",
         "lang": "css",
@@ -99,7 +99,7 @@
         "why": "More space inside a field than between fields: labels float toward the wrong input."
       }
     ],
-    "rig.foundations.no_odd_spacing_steps": [
+    "riig.foundations.no_odd_spacing_steps": [
       {
         "kind": "do",
         "lang": "css",
@@ -113,7 +113,7 @@
         "why": "A raw scale step says nothing about the relationship and does not follow density."
       }
     ],
-    "rig.foundations.one_gap_per_relationship": [
+    "riig.foundations.one_gap_per_relationship": [
       {
         "kind": "do",
         "lang": "css",
@@ -127,7 +127,7 @@
         "why": "A margin on each child stacks on top of the parent gap: two values for one relationship."
       }
     ],
-    "rig.foundations.one_left_edge": [
+    "riig.foundations.one_left_edge": [
       {
         "kind": "do",
         "lang": "html",
@@ -141,7 +141,7 @@
         "why": "The hint is pushed off the field's edge, so it reads as a separate column."
       }
     ],
-    "rig.foundations.padding_gte_gap": [
+    "riig.foundations.padding_gte_gap": [
       {
         "kind": "do",
         "lang": "css",
@@ -155,7 +155,7 @@
         "why": "Fields sit further from each other than from the edge, so the group looks crammed into its box."
       }
     ],
-    "rig.foundations.rule_replaces_space": [
+    "riig.foundations.rule_replaces_space": [
       {
         "kind": "do",
         "lang": "css",
@@ -169,7 +169,7 @@
         "why": "A divider and the same gap again: the separation is said twice."
       }
     ],
-    "rig.foundations.spacing_tokens_only": [
+    "riig.foundations.spacing_tokens_only": [
       {
         "kind": "do",
         "lang": "css",
@@ -183,7 +183,7 @@
         "why": "Bare px and rem lengths: density and the size scale cannot reach them."
       }
     ],
-    "rig.interaction.aria_field_described": [
+    "riig.interaction.aria_field_described": [
       {
         "kind": "do",
         "lang": "html",
@@ -197,7 +197,7 @@
         "why": "The hint is only next to the input visually; nothing links it, so a screen reader never says it."
       }
     ],
-    "rig.interaction.aria_invalid_linked": [
+    "riig.interaction.aria_invalid_linked": [
       {
         "kind": "do",
         "lang": "html",
@@ -211,7 +211,7 @@
         "why": "Only a red border says something is wrong: no aria-invalid, no link to the message, and the message does not say how to fix it."
       }
     ],
-    "rig.interaction.aria_native_first": [
+    "riig.interaction.aria_native_first": [
       {
         "kind": "do",
         "lang": "html",
@@ -225,7 +225,7 @@
         "why": "A hand-built listbox where HTML has an element: the keyboard, typeahead and form value all have to be rebuilt."
       }
     ],
-    "rig.interaction.compact_keeps_targets": [
+    "riig.interaction.compact_keeps_targets": [
       {
         "kind": "do",
         "lang": "css",
@@ -239,21 +239,21 @@
         "why": "Compact mode shrinks the field below 24px, so it fails WCAG 2.5.8 target size."
       }
     ],
-    "rig.interaction.do_it_for_me": [
+    "riig.interaction.do_it_for_me": [
       {
         "kind": "do",
         "lang": "html",
-        "markup": "<p>Three skill updates are ready: house rules, RIG and EOT.</p><button type=\"button\">Approve house rules</button><button type=\"button\">Approve RIG</button><button type=\"button\">Approve EOT</button>",
+        "markup": "<p>Three skill updates are ready: house rules, RIIG and EOT.</p><button type=\"button\">Approve house rules</button><button type=\"button\">Approve RIIG</button><button type=\"button\">Approve EOT</button>",
         "why": "The agent did the work; the person gives three yeses."
       },
       {
         "kind": "dont",
         "lang": "html",
-        "markup": "<p>Your Claude account changes only when you upload new packages. Download rascode-house-rules.skill, rig.skill and eot.skill from the file cards, then upload each one in your settings.</p>",
+        "markup": "<p>Your Claude account changes only when you upload new packages. Download rascode-house-rules.skill, riig.skill and eot.skill from the file cards, then upload each one in your settings.</p>",
         "why": "Three downloads and three uploads that an agent could have prepared as approval cards."
       }
     ],
-    "rig.interaction.feedback_states": [
+    "riig.interaction.feedback_states": [
       {
         "kind": "do",
         "lang": "html",
@@ -267,7 +267,7 @@
         "why": "A warning glyph in a colour is the only feedback: no text, nothing announced."
       }
     ],
-    "rig.interaction.focus_ring": [
+    "riig.interaction.focus_ring": [
       {
         "kind": "do",
         "lang": "css",
@@ -281,7 +281,7 @@
         "why": "The outline is removed with nothing in its place, so keyboard users lose their place."
       }
     ],
-    "rig.interaction.form_labels": [
+    "riig.interaction.form_labels": [
       {
         "kind": "do",
         "lang": "html",
@@ -295,7 +295,7 @@
         "why": "A placeholder is not a label: it disappears on typing and many screen readers do not use it as the name."
       }
     ],
-    "rig.interaction.icon_only_name": [
+    "riig.interaction.icon_only_name": [
       {
         "kind": "do",
         "lang": "html",
@@ -309,7 +309,7 @@
         "why": "An icon-only button with no name is announced as a bare button, or as the symbol."
       }
     ],
-    "rig.interaction.item_chrome": [
+    "riig.interaction.item_chrome": [
       {
         "kind": "do",
         "lang": "css",
@@ -323,7 +323,7 @@
         "why": "Private item spacing: the row no longer matches any other list in the system."
       }
     ],
-    "rig.interaction.keyboard_order": [
+    "riig.interaction.keyboard_order": [
       {
         "kind": "do",
         "lang": "html",
@@ -337,7 +337,7 @@
         "why": "Positive tabindex values jump focus out of the reading order."
       }
     ],
-    "rig.interaction.no_dead_ends": [
+    "riig.interaction.no_dead_ends": [
       {
         "kind": "do",
         "lang": "html",
@@ -351,7 +351,7 @@
         "why": "A bare blocker: no status beyond the failure, no fix, no choice of what happens next."
       }
     ],
-    "rig.interaction.real_elements": [
+    "riig.interaction.real_elements": [
       {
         "kind": "do",
         "lang": "html",
@@ -365,7 +365,7 @@
         "why": "A div that acts like a control: no role, no focus, no keyboard."
       }
     ],
-    "rig.interaction.required_states": [
+    "riig.interaction.required_states": [
       {
         "kind": "do",
         "lang": "css",
@@ -379,7 +379,7 @@
         "why": "Only the resting render: hover, focus-visible, disabled and invalid all look the same as default."
       }
     ],
-    "rig.interaction.states_input": [
+    "riig.interaction.states_input": [
       {
         "kind": "do",
         "lang": "html",
@@ -393,7 +393,7 @@
         "why": "A look-alike class and opacity instead of the state: it looks disabled, but a screen reader hears an ordinary field."
       }
     ],
-    "rig.interaction.states_interactive": [
+    "riig.interaction.states_interactive": [
       {
         "kind": "do",
         "lang": "css",
@@ -407,7 +407,7 @@
         "why": "A script toggles a class for one state; focus-visible, pressed and disabled have no rendering."
       }
     ],
-    "rig.interaction.states_toggle": [
+    "riig.interaction.states_toggle": [
       {
         "kind": "do",
         "lang": "html",
@@ -421,7 +421,7 @@
         "why": "The label flips between Show and Hide with no pressed state, so a reader cannot tell which state it is in."
       }
     ],
-    "rig.interaction.target_minimum": [
+    "riig.interaction.target_minimum": [
       {
         "kind": "do",
         "lang": "css",
@@ -435,7 +435,7 @@
         "why": "A fixed 20px field is below the 24px minimum target."
       }
     ],
-    "rig.interaction.target_touch_goal": [
+    "riig.interaction.target_touch_goal": [
       {
         "kind": "do",
         "lang": "css",
@@ -449,7 +449,7 @@
         "why": "The comfortable density still has small targets, so touch users mis-tap."
       }
     ],
-    "rig.stewardship.facet_coverage": [
+    "riig.stewardship.facet_coverage": [
       {
         "kind": "do",
         "lang": "html",
@@ -463,7 +463,7 @@
         "why": "An untagged unit has no Index ID to hang facets on, so no rule reaches it."
       }
     ],
-    "rig.stewardship.fh_class_prefix": [
+    "riig.stewardship.fh_class_prefix": [
       {
         "kind": "do",
         "lang": "css",
@@ -477,7 +477,7 @@
         "why": "An unprefixed class is outside the system: nothing checks it and it collides with page CSS."
       }
     ],
-    "rig.stewardship.keyboard_apg": [
+    "riig.stewardship.keyboard_apg": [
       {
         "kind": "do",
         "lang": "html",
@@ -491,7 +491,7 @@
         "why": "A combobox role with none of the APG wiring: no aria-expanded, no aria-controls, no arrow keys."
       }
     ],
-    "rig.stewardship.no_important": [
+    "riig.stewardship.no_important": [
       {
         "kind": "do",
         "lang": "css",
@@ -505,7 +505,7 @@
         "why": "!important wins over every theme and every state rule after it."
       }
     ],
-    "rig.stewardship.on_writing_well": [
+    "riig.stewardship.on_writing_well": [
       {
         "kind": "do",
         "lang": "html",
@@ -555,7 +555,7 @@
         "why": "Three items in three grammatical shapes, one of them passive."
       }
     ],
-    "rig.stewardship.size_via_data_attr": [
+    "riig.stewardship.size_via_data_attr": [
       {
         "kind": "do",
         "lang": "html",

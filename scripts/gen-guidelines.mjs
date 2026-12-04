@@ -1,4 +1,4 @@
-// Guidelines page (/guidelines/) from site/rig-rules.json — Helm/export is SSOT.
+// Guidelines page (/guidelines/) from site/riig-rules.json — Helm/export is SSOT.
 // Run by scripts/site.mjs. Do not hand-author rule prose in the HTML.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, dirname } from "node:path";
@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 import { buildExport } from "./linters/seed-data.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const src = join(root, "site/rig-rules.json");
+const src = join(root, "site/riig-rules.json");
 
 const data = existsSync(src) ? JSON.parse(readFileSync(src, "utf8")) : buildExport();
 const esc = (v) =>
@@ -59,13 +59,13 @@ const sections = byTier
             ? `<p class="fh-body-sm fh-muted" style="margin-block-start: var(--fh-gap-bound)"><b>Standards.</b> <span class="fh-chips fh-chips--wrap">${standards.join("")}</span></p>`
             : "",
         ].join("");
-        return `<li id="rig-${esc(r.rubric_id.replace(/\./g, "-"))}" data-rig-key="${esc(r.key)}"><b>RIG · ${esc(r.rubric_id)} · ${esc(r.title)}.</b> <span>${esc(r.human_body)}</span><p class="fh-body-sm fh-muted" style="margin-block-start: var(--fh-gap-bound)">${esc(r.ensures)}</p><p class="fh-body-sm fh-muted"><code>${esc(r.key)}</code> · ${esc(r.linter_pack)} · owner ${esc(r.owner_level_key)}</p>${chips}</li>`;
+        return `<li id="riig-${esc(r.rubric_id.replace(/\./g, "-"))}" data-riig-key="${esc(r.key)}"><b>RIIG · ${esc(r.rubric_id)} · ${esc(r.title)}.</b> <span>${esc(r.human_body)}</span><p class="fh-body-sm fh-muted" style="margin-block-start: var(--fh-gap-bound)">${esc(r.ensures)}</p><p class="fh-body-sm fh-muted"><code>${esc(r.key)}</code> · ${esc(r.linter_pack)} · owner ${esc(r.owner_level_key)}</p>${chips}</li>`;
       })
       .join("\n");
     return `    <section id="${esc(t.key)}" class="fh-section fh-section--ruled site-anchor" data-tone="${tone}" aria-labelledby="${esc(t.key)}-title" data-fh-label="${esc(t.label)}" data-fh-index="${idx}">
-      <header class="fh-section-head"><div><p class="fh-overline">RIG · ${idx}</p><h2 id="${esc(t.key)}-title" class="fh-h2">${esc(t.label)}</h2><p class="fh-subtitle-2">Ensures that ${esc(t.ensurer)}.</p></div></header>
+      <header class="fh-section-head"><div><p class="fh-overline">RIIG · ${idx}</p><h2 id="${esc(t.key)}-title" class="fh-h2">${esc(t.label)}</h2><p class="fh-subtitle-2">Ensures that ${esc(t.ensurer)}.</p></div></header>
       <div class="site-demo site-anchor" id="g-${esc(t.key)}-rules">
-        <div class="site-demo__head"><h3>Rules</h3><p>From Helm <code>firehorse.rig_rules</code> export. Human copy below; agents and l(int)ers use the same keys.</p></div>
+        <div class="site-demo__head"><h3>Rules</h3><p>From Helm <code>firehorse.riig_rules</code> export. Human copy below; agents and l(int)ers use the same keys.</p></div>
         <div class="site-demo__stage">
 <ol class="fh-steps">
 ${steps}
@@ -76,11 +76,11 @@ ${steps}
   })
   .join("\n\n");
 
-const opening = `    <section id="why-rig" class="fh-section fh-section--ruled site-anchor" data-tone="lime" aria-labelledby="why-rig-title" data-fh-label="Why RIG" data-fh-index="00">
+const opening = `    <section id="why-riig" class="fh-section fh-section--ruled site-anchor" data-tone="lime" aria-labelledby="why-riig-title" data-fh-label="Why RIIG" data-fh-index="00">
       <div class="fh-split">
         <header class="fh-vcluster fh-vcluster--sm">
           <p class="fh-overline">Opening</p>
-          <h2 class="fh-h1" id="why-rig-title">Not a skin. A system you can hold to.</h2>
+          <h2 class="fh-h1" id="why-riig-title">Not a skin. A system you can hold to.</h2>
           <p class="fh-subtitle-1">Firehorse is not a design template judged by how the surface looks. It is a design system grounded in real standards and rules — adhered to in the product, adjusted when modern UI, UX and development practice demand it. In effect, a new form of SDLC: the same contract for design, engineering and agents.</p>
         </header>
         <ol class="fh-steps">
@@ -97,10 +97,10 @@ const page = `<!--@meta {
   "order": 5,
   "name": "Guidelines",
   "tone": "lime",
-  "title": "Guidelines · Rascode RIG",
-  "description": "Firehorse is not a surface-level design template. The Rascode RIG grounds the system in real standards and rules — adhered to, and adjusted as modern UI, UX and development practice demand. A design-system SDLC.",
+  "title": "Guidelines · Rascode RIIG",
+  "description": "Firehorse is not a surface-level design template. The Rascode RIIG grounds the system in real standards and rules — adhered to, and adjusted as modern UI, UX and development practice demand. A design-system SDLC.",
   "headline": "Not a template. <em>A discipline.</em>",
-  "lede": "Firehorse is a design system grounded in real standards and rules — not chrome judged from the surface. The Rascode RIG is how those rules are written, enforced and adapted: l(int)er → rule → <a class=\\"fh-link\\" href=\\"/references/\\" data-fh-release-for=\\"/references/\\" data-fh-release-as=\\"text\\">standard</a>. Six tiers. One contract for people, agents and CI.",
+  "lede": "Firehorse is a design system grounded in real standards and rules — not chrome judged from the surface. The Rascode RIIG is how those rules are written, enforced and adapted: l(int)er → rule → <a class=\\"fh-link\\" href=\\"/references/\\" data-fh-release-for=\\"/references/\\" data-fh-release-as=\\"text\\">standard</a>. Six tiers. One contract for people, agents and CI.",
   "scripts": [],
   "icon": "book-open",
   "summary": [

@@ -142,7 +142,7 @@ function rootOpen(tag, r, variant, opts, extra = {}) {
   const cls = ["fh-value", `fh-value--${name}`];
   if (extra.cls) cls.push(...[].concat(extra.cls));
   const numeric = ["number", "money", "series"].includes(r.shape) || (r.shape === "ratio" && variant === "text") || ["time", "duration", "count", "phone"].includes(variant);
-  // r.figures is "tabular" for a type faceted tabular (rig.expression.tabular_values), whatever its shape.
+  // r.figures is "tabular" for a type faceted tabular (riig.expression.tabular_values), whatever its shape.
   if (numeric || r.figures === "tabular") cls.push("fh-value--tabular");
   if ((r.shape === "money" && !String(variant).startsWith("figure")) || (r.shape === "code" && ["mono", "input-mono", "textarea-mono", "branch", "path", "path-copy"].includes(variant)) || (r.shape === "file" && variant === "type-chip")) if (!cls.includes("fh-value--mono")) cls.push("fh-value--mono");
   if (opts.align ?? r.align === "end") cls.push("fh-value--end");
@@ -176,7 +176,7 @@ export function renderValue(field = {}, value, context = "cell", opts = {}) {
   if ((isEmpty(value) || (r.shape === "place" && !placeLines(value).length)) && !(r.shape === "flag") && !edit) {
     return `${rootOpen("span", r, variant, opts, { id, empty: true })}<span aria-hidden="true">${esc(rules.empty.text)}</span><span class="fh-sr-only">Empty</span></span>`;
   }
-  // A type faceted masked draws masked with reveal in every read context, whatever its shape (rig.interaction.masked_reveal).
+  // A type faceted masked draws masked with reveal in every read context, whatever its shape (riig.interaction.masked_reveal).
   if (r.masked && !edit) return code.masked({ field, value, r, variant: "masked", id: rules.variants.code.variants.masked.id, opts, label, edit, context });
   const draw = DRAW[r.shape]?.[variant] ?? DRAW.text.line;
   return draw({ field, value, r, variant, id, opts, label, edit, context });
@@ -514,7 +514,7 @@ function pathName(s) {
   const short = parts.length > 2 ? `…/${parts.slice(-2).join("/")}` : s;
   return `<span class="fh-value__name" title="${esc(s)}">${esc(short)}</span>`;
 }
-// Reveal (rig.interaction.masked_reveal): toggles the hidden [data-fh-secret] against the mask; with no secret in
+// Reveal (riig.interaction.masked_reveal): toggles the hidden [data-fh-secret] against the mask; with no secret in
 // the markup it asks the host (fh:reveal, detail.field), which adds the [data-fh-secret] span and clicks again.
 const REVEAL = "const v = this.closest('.fh-value'), s = v.querySelector('[data-fh-secret]'); if (!s) { this.dispatchEvent(new CustomEvent('fh:reveal', { bubbles: true, detail: { field: this.dataset.fhReveal } })); return; } const on = s.hidden; s.hidden = !on; v.querySelector('[data-fh-mask]').hidden = on; this.setAttribute('aria-pressed', String(on)); this.querySelector('.fh-icon').className = 'fh-icon fh-icon--' + (on ? 'eye-off' : 'eye')";
 function revealButton(o) { return `<button class="fh-value__action" type="button" data-fh-reveal="${esc(o.field.key ?? "")}" aria-pressed="false" aria-label="${esc(`Reveal ${o.label}`.trim())}" title="Reveal" onclick="${REVEAL}">${icon("eye")}</button>`; }

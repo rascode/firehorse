@@ -182,7 +182,7 @@ t("numbers and money align left like every other value, with tabular figures; mo
   assert.equal(q.variant, "unit");
   assert.equal(q.unit, "kbps");
   assert.equal(q.align, "start");
-  // A type faceted tabular has tabular figures in every read context (rig.expression.tabular_values, idea #220).
+  // A type faceted tabular has tabular figures in every read context (riig.expression.tabular_values, idea #220).
   assert.equal(resolveValue({ semanticType: "quantity" }, "card").figures, "tabular");
   assert.equal(resolveValue({ semanticType: "quantity" }, "form").figures, null);
 });

@@ -1,4 +1,4 @@
-// Book pages (/references/books/<key>/) from site/data/books.json (scripts/export-books.mjs): a book the RIG cites,
+// Book pages (/references/books/<key>/) from site/data/books.json (scripts/export-books.mjs): a book the RIIG cites,
 // with its cover, ISBN, edition and buy links, then each quote line with its chapter, page, wording, length and the
 // rules it backs. Library References thread 1 (Helm idea 298). Run by scripts/site.mjs.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -21,7 +21,7 @@ if (existsSync(src)) {
             <td>${esc(q.chapter)}</td>
             <td>${q.page ? esc(q.page) : '<span class="fh-muted">to add</span>'}</td>
             <td>${q.wording_kind === "exact" ? `“${esc(q.text)}”` : esc(q.text)}<br><span class="fh-body-sm fh-muted">${q.wording_kind === "exact" ? "Exact words" : "In our own words"} · ${esc(q.word_count)} words</span></td>
-            <td><div class="fh-chips fh-chips--wrap">${q.rules.map((r) => `<a class="fh-chip fh-chip--sm" href="/guidelines/#rig-${esc(String(r.rubric_id).replace(/\./g, "-"))}" title="${esc(r.note)}">RIG ${esc(r.rubric_id)} · ${esc(r.title)}</a>`).join("")}</div></td>
+            <td><div class="fh-chips fh-chips--wrap">${q.rules.map((r) => `<a class="fh-chip fh-chip--sm" href="/guidelines/#riig-${esc(String(r.rubric_id).replace(/\./g, "-"))}" title="${esc(r.note)}">RIIG ${esc(r.rubric_id)} · ${esc(r.title)}</a>`).join("")}</div></td>
           </tr>`).join("\n");
     const buy = [
       b.amazon_uri && `<a class="fh-button" href="${esc(b.amazon_uri)}" rel="noopener sponsored" target="_blank">Buy on Amazon</a>`,
@@ -33,15 +33,15 @@ if (existsSync(src)) {
   "name": "${json(b.title)}",
   "parent": "/references/",
   "tone": "sky",
-  "title": "${json(b.title)} by ${json(by)} · Rascode RIG references",
-  "description": "${json(b.title)} (${json(b.edition)}, ISBN ${json(isbn13(b.isbn_13))}) and the ${b.quotes.length} lines from it that the Rascode RIG cites, each with its chapter, page and the rule it backs.",
+  "title": "${json(b.title)} by ${json(by)} · Rascode RIIG references",
+  "description": "${json(b.title)} (${json(b.edition)}, ISBN ${json(isbn13(b.isbn_13))}) and the ${b.quotes.length} lines from it that the Rascode RIIG cites, each with its chapter, page and the rule it backs.",
   "headline": "${json(b.title)}<em>, ${json(by)}</em>",
   "lede": "${json(b.summary)}",
   "scripts": [],
   "icon": "book",
   "summary": [
     { "value": "${b.quotes.length}", "label": "Lines cited", "blurb": "${exact ? `${exact} in the authors' exact words, the rest in our own.` : "Each idea in our own words."}" },
-    { "value": "${ruleCount}", "label": "Rules backed", "blurb": "Rascode RIG rules that cite this book." }
+    { "value": "${ruleCount}", "label": "Rules backed", "blurb": "Rascode RIIG rules that cite this book." }
   ]
 }-->
 <!--@main-->
@@ -67,7 +67,7 @@ if (existsSync(src)) {
     </section>
 
     <section id="lines" class="fh-section fh-section--ruled site-anchor" data-tone="sky" aria-labelledby="lines-title" data-fh-label="Lines cited" data-fh-index="02">
-      <header class="fh-section-head"><div><p class="fh-overline">Quote lines · ${b.quotes.length}</p><h2 id="lines-title" class="fh-h2">What the RIG takes from it</h2><p class="fh-subtitle-2">Page numbers refer to the ${esc(b.edition)}; a blank page is still to be read from the book, never guessed.</p></div></header>
+      <header class="fh-section-head"><div><p class="fh-overline">Quote lines · ${b.quotes.length}</p><h2 id="lines-title" class="fh-h2">What the RIIG takes from it</h2><p class="fh-subtitle-2">Page numbers refer to the ${esc(b.edition)}; a blank page is still to be read from the book, never guessed.</p></div></header>
       <div class="fh-table-wrap">
         <table class="fh-table">
           <thead><tr><th scope="col">Chapter</th><th scope="col">Page</th><th scope="col">The idea</th><th scope="col">Rule it backs</th></tr></thead>

@@ -8,7 +8,7 @@
 const API_BASE = "https://api.firehorse.design/v1/firehorse/components";
 const INDEX_REF = "@rascode/firehorse/index.json";
 const AREAS = [
-  ["code", "Code"], ["rules", "Rules (RIG)"], ["states", "States"], ["tokens", "Tokens"], ["composition", "Composition"],
+  ["code", "Code"], ["rules", "Rules (RIIG)"], ["states", "States"], ["tokens", "Tokens"], ["composition", "Composition"],
   ["variants", "Variants"], ["versions", "Versions"], ["implementations", "Implementations"], ["facets", "Facets"], ["pro", "Pro"],
 ];
 
@@ -115,12 +115,12 @@ async function areasOf(env, id) {
   await unit(env, id);
   const all = await releaseAreas(env);
   const areas = all.units[id];
-  const rig = areas && all.rig[areas.rig];
-  if (!areas || !rig) throw new EdgeError(503, `The release's areas.json has no ${id}.`);
-  return { areas, rig, rules: all.rules };
+  const riig = areas && all.riig[areas.riig];
+  if (!areas || !riig) throw new EdgeError(503, `The release's areas.json has no ${id}.`);
+  return { areas, riig, rules: all.rules };
 }
 
-const effectiveOf = (rig, rules) => rig.effective.map((e) => ({ rule: rules[e.rule], reasons: e.reasons, matched: e.matched, optional_hits: e.optional_hits }));
+const effectiveOf = (riig, rules) => riig.effective.map((e) => ({ rule: rules[e.rule], reasons: e.reasons, matched: e.matched, optional_hits: e.optional_hits }));
 
 async function code(env, { id }) {
   const u = await unit(env, id);
@@ -128,13 +128,13 @@ async function code(env, { id }) {
 }
 
 async function rulesEffective(env, { id }) {
-  const { rig, rules } = await areasOf(env, id);
-  return { id, source: "release", unit_level_key: rig.unit_level_key, unit_id: rig.unit_id, facets: rig.facets, rules: effectiveOf(rig, rules) };
+  const { riig, rules } = await areasOf(env, id);
+  return { id, source: "release", unit_level_key: riig.unit_level_key, unit_id: riig.unit_id, facets: riig.facets, rules: effectiveOf(riig, rules) };
 }
 
 async function rules(env, { id }) {
-  const { areas, rig, rules: rows } = await areasOf(env, id);
-  return { id, source: "release", unit_level_key: rig.unit_level_key, unit_id: rig.unit_id, effective: effectiveOf(rig, rows), assigned: areas.assigned, overrides: rig.overrides };
+  const { areas, riig, rules: rows } = await areasOf(env, id);
+  return { id, source: "release", unit_level_key: riig.unit_level_key, unit_id: riig.unit_id, effective: effectiveOf(riig, rows), assigned: areas.assigned, overrides: riig.overrides };
 }
 
 async function variants(env, { id }) {
@@ -154,7 +154,7 @@ const AREA_READS = {
   variants,
   versions: area(({ areas }) => ({ items: areas.versions })),
   implementations: area(({ areas }) => ({ items: areas.composition.platforms })),
-  facets: area(({ areas, rig }) => ({ effective: areas.states.facets, rig: rig.facets_rig })),
+  facets: area(({ areas, riig }) => ({ effective: areas.states.facets, riig: riig.facets_riig })),
   pro: async (env, { id }) => {
     const u = await unit(env, id);
     const { areas } = await areasOf(env, id);
@@ -257,21 +257,21 @@ const RESOURCE_READS = {
     if (!token) throw new EdgeError(404, `No token ${id} is in the last published release.`);
     return { source: "release", token };
   },
-  "firehorse.rig.rules.list": async (env, input) => {
-    const rows = (await resources(env)).rig_rules.map(ruleRow).filter((r) => matchesQuery(input.query, r.key, r.title, r.ensures)
+  "firehorse.riig.rules.list": async (env, input) => {
+    const rows = (await resources(env)).riig_rules.map(ruleRow).filter((r) => matchesQuery(input.query, r.key, r.title, r.ensures)
       && (!input.tier_key || r.tier_key === input.tier_key) && (!input.severity || r.severity === input.severity) && (!input.status || r.status === input.status));
     return { source: "release", ...pageOf(rows, input) };
   },
-  "firehorse.rig.rules.get": async (env, { id }) => {
-    const r = (await resources(env)).rig_rules.find((x) => x.key === id);
-    if (!r) throw new EdgeError(404, `No RIG rule ${id} is active in the last published release.`);
+  "firehorse.riig.rules.get": async (env, { id }) => {
+    const r = (await resources(env)).riig_rules.find((x) => x.key === id);
+    if (!r) throw new EdgeError(404, `No RIIG rule ${id} is active in the last published release.`);
     return { source: "release", rule: ruleRow(r), refs: r.refs };
   },
-  "firehorse.rig.facets.list": async (env, input) => {
-    const items = (await resources(env)).rig_facets.filter((f) => (!input.namespace || f.namespace === input.namespace) && (!input.level_key || f.recording_level_key === input.level_key) && matchesQuery(input.query, f.key, f.label));
+  "firehorse.riig.facets.list": async (env, input) => {
+    const items = (await resources(env)).riig_facets.filter((f) => (!input.namespace || f.namespace === input.namespace) && (!input.level_key || f.recording_level_key === input.level_key) && matchesQuery(input.query, f.key, f.label));
     return { source: "release", total: items.length, items };
   },
-  "firehorse.rig.tiers.list": async (env) => ({ source: "release", items: (await resources(env)).rig_tiers }),
+  "firehorse.riig.tiers.list": async (env) => ({ source: "release", items: (await resources(env)).riig_tiers }),
   "firehorse.states.list": async (env, input) => {
     const items = (await resources(env)).states.filter((x) => matchesQuery(input.query, x.key, x.label, x.description, ...x.aliases)
       && (!input.group || x.group_key === input.group) && (!input.kind || x.kind === input.kind) && (!input.scope || x.scope === input.scope));
@@ -347,7 +347,7 @@ export const releaseReads = {
   "firehorse.components.rules.get": rules,
   "firehorse.components.rules.effective.get": rulesEffective,
   "firehorse.components.rules.assigned.get": area(({ areas }) => ({ items: areas.assigned })),
-  "firehorse.components.rules.overrides.get": area(({ rig }) => ({ unit_level_key: rig.unit_level_key, unit_id: rig.unit_id, items: rig.overrides })),
+  "firehorse.components.rules.overrides.get": area(({ riig }) => ({ unit_level_key: riig.unit_level_key, unit_id: riig.unit_id, items: riig.overrides })),
   "firehorse.components.states.get": AREA_READS.states,
   "firehorse.components.tokens.get": AREA_READS.tokens,
   "firehorse.components.composition.get": AREA_READS.composition,

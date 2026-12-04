@@ -297,7 +297,7 @@ function checkFileExists(rule, check, ctx) {
 }
 
 /*
- * RIG rules on value facets (idea #220, migration 521): check.facet names a value facet, check.render what the
+ * RIIG rules on value facets (idea #220, migration 521): check.facet names a value facet, check.render what the
  * value renderer does for every semantic type wearing it, check.css the declarations that make it show.
  * The renderer (ctx.values, default src/js/values.js) draws a sample of each such type in each check.contexts
  * context, and the markup must carry the render; a Helm type that Firehorse does not publish is skipped.

@@ -4,9 +4,9 @@
  * writes nothing; agents call it on their draft (MCP tool check, firehorse-check) before anything lands.
  *
  * Sources, each a check that already exists, run here on text instead of on a tree:
- *   rig          the RIG rules whose check reads CSS (scripts/linters/checks.mjs), on the draft's CSS: a css input,
+ *   riig          the RIIG rules whose check reads CSS (scripts/linters/checks.mjs), on the draft's CSS: a css input,
  *                its <style> blocks and its style="" attributes, at their line in the draft. Rules come from Helm's
- *                export site/rig-rules.json, or in an npm install from its draft part check/rules.json
+ *                export site/riig-rules.json, or in an npm install from its draft part check/rules.json
  *                (check/export-rules.mjs). Registry, package and render checks do not read a draft and are left out.
  *   conformance  class conformance (scripts/conformance.mjs): every class that is not a Firehorse class, with the
  *                nearest Firehorse unit as the fix; a class only the full CSS defines is a held family leaking.
@@ -20,9 +20,9 @@
  *   aria         (CB1b) for each state the draft uses, the ARIA contract its facets bring (facet_state_aria):
  *                attribute and value on the right part, the linked part (aria-errormessage to the message) and
  *                the announcement, one finding per break, citing WAI-ARIA 1.2, WCAG or the APG pattern.
- * Findings from a rule with do and don't examples (Helm's rig_rule_examples) carry the do example and the closest
+ * Findings from a rule with do and don't examples (Helm's riig_rule_examples) carry the do example and the closest
  * don't. Unit states come from site/unit-states.json (the repo) or site/match-data.json (an npm install); the state
- * catalog, ARIA contract and examples from site/rig-rules.json and site/unit-pages.json, or check/rules.json.
+ * catalog, ARIA contract and examples from site/riig-rules.json and site/unit-pages.json, or check/rules.json.
  *
  * Not yet: the dependency gate on a package.json, and code and operation rules (capabilities C4, #222). NOT_YET
  * lists them so a clean result never reads as more than it is.
@@ -44,14 +44,14 @@ import { loadMatchData } from "../scripts/match.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 
-/** RIG check kinds that read CSS text, so they apply to a draft. */
+/** RIIG check kinds that read CSS text, so they apply to a draft. */
 export const DRAFT_KINDS = [
   "css_forbid_var_prefix", "css_spacing_tokens", "css_container_tiers", "css_font_size_floor", "css_no_raw_color",
   "css_no_primitive_palette", "css_fh_prefix", "css_no_important", "css_defined_vars", "css_size_data_attr",
   "css_no_viewport_width_mq", "css_focus_ring", "css_reduced_motion_gate", "css_no_infinite_decorative",
 ];
 
-export const SOURCES = ["rig", "conformance", "index", "states", "aria"];
+export const SOURCES = ["riig", "conformance", "index", "states", "aria"];
 
 export const NOT_YET = [
   { check: "dependency gate", note: "a package.json against dependencies.json" },
@@ -66,7 +66,7 @@ const IGNORED_PREFIXES = ["js-", "is-", "has-"];
 // Rules
 // ---------------------------------------------------------------------------
 
-/** The draft rules of a RIG export: active standard rules whose check reads CSS, each with its standards. */
+/** The draft rules of a RIIG export: active standard rules whose check reads CSS, each with its standards. */
 export function draftRulesOf(exp) {
   return (exp.rules ?? [])
     .filter((r) => r.status === "active" && DRAFT_KINDS.includes((r.check ?? r.check_spec)?.kind))
@@ -80,8 +80,8 @@ export function draftRulesOf(exp) {
 
 /** Draft rules from Helm's export when present (the repo), else the shipped draft part (an npm install). */
 export function loadDraftRules(base = root) {
-  const full = join(base, "site/rig-rules.json");
-  if (existsSync(full)) return { source: "site/rig-rules.json", rules: draftRulesOf(JSON.parse(readFileSync(full, "utf8"))) };
+  const full = join(base, "site/riig-rules.json");
+  if (existsSync(full)) return { source: "site/riig-rules.json", rules: draftRulesOf(JSON.parse(readFileSync(full, "utf8"))) };
   const part = join(base, "check/rules.json");
   return { source: "check/rules.json", rules: JSON.parse(readFileSync(part, "utf8")).rules };
 }
@@ -92,10 +92,10 @@ export function loadDraftRules(base = root) {
 
 /** The rules the states and aria sections report under. A contract row no rule names reports as aria.contract. */
 export const STATE_RULES = {
-  missing: "rig.interaction.required_states",
-  invalid: "rig.interaction.aria_invalid_linked",
-  help: "rig.interaction.aria_field_described",
-  feedback: "rig.interaction.feedback_states",
+  missing: "riig.interaction.required_states",
+  invalid: "riig.interaction.aria_invalid_linked",
+  help: "riig.interaction.aria_field_described",
+  feedback: "riig.interaction.feedback_states",
 };
 const ARIA_CONTRACT = { key: "aria.contract", title: "The ARIA contract of the state", severity: "warn", standards: [] };
 
@@ -106,7 +106,7 @@ const ruleOf = (r, exp) => ({
 });
 
 /**
- * The state part of a RIG export: the catalog (how each state is switched on), the facet-state chain (which facet
+ * The state part of a RIIG export: the catalog (how each state is switched on), the facet-state chain (which facet
  * requires which state, and its citation), each facet's ARIA contract per state, and the rules the sections cite.
  */
 export function stateDataOf(exp) {
@@ -121,7 +121,7 @@ export function stateDataOf(exp) {
   };
 }
 
-/** The do and don't examples of the given rules, from the unit pages export (Helm's rig_rule_examples). */
+/** The do and don't examples of the given rules, from the unit pages export (Helm's riig_rule_examples). */
 export const examplesOf = (all, keys) =>
   Object.fromEntries(keys.filter((k) => all?.[k]?.length).map((k) => [k, all[k].map(({ kind, lang, markup, why }) => ({ kind, lang, markup, why }))]));
 
@@ -133,10 +133,10 @@ let stateCache;
  */
 export function loadStateData(base = root, ruleKeys = []) {
   if (stateCache?.base === base) return stateCache;
-  const rig = join(base, "site/rig-rules.json");
+  const riig = join(base, "site/riig-rules.json");
   const pages = join(base, "site/unit-pages.json");
-  const part = existsSync(rig) ? null : readJson(join(base, "check/rules.json"));
-  const data = part ? { states: part.states ?? [], facet_states: part.facet_states ?? [], aria: part.aria ?? {}, state_rules: part.state_rules ?? [] } : stateDataOf(readJson(rig));
+  const part = existsSync(riig) ? null : readJson(join(base, "check/rules.json"));
+  const data = part ? { states: part.states ?? [], facet_states: part.facet_states ?? [], aria: part.aria ?? {}, state_rules: part.state_rules ?? [] } : stateDataOf(readJson(riig));
   const examples = part ? part.examples ?? {} : existsSync(pages) ? examplesOf(readJson(pages).examples, [...ruleKeys, ...Object.values(STATE_RULES)]) : {};
   const match = existsSync(join(base, "site/match-data.json")) ? readJson(join(base, "site/match-data.json")) : { components: [] };
   const names = new Map(match.components.map((c) => [c.id, c.name]));
@@ -179,7 +179,7 @@ const lineAt = (text, i) => text.slice(0, i).split("\n").length;
 const stripComments = (css) => css.replace(/\/\*[\s\S]*?\*\//g, (m) => m.replace(/[^\n]/g, " "));
 
 /**
- * One CSS source of a draft, one declaration or rule head per line (the RIG checks read lines, as Firehorse's own
+ * One CSS source of a draft, one declaration or rule head per line (the RIIG checks read lines, as Firehorse's own
  * CSS is written), with map[i] the draft line that line i came from, so findings point into the draft as written.
  */
 const sourceOf = (rel, file, css, startLine) => {
@@ -240,8 +240,8 @@ const distance = (a, b) => {
   return d[a.length][b.length];
 };
 
-/** The exact fix for one RIG finding where the line says it; else the rule's own instruction. */
-function rigFix(rule, line, detail, tokens) {
+/** The exact fix for one RIIG finding where the line says it; else the rule's own instruction. */
+function riigFix(rule, line, detail, tokens) {
   const kind = rule.check?.kind;
   const general = { text: rule.agent_body };
   if (kind === "css_spacing_tokens") {
@@ -302,7 +302,7 @@ function rigFix(rule, line, detail, tokens) {
 
 const primaryStandard = (rule) => ((rule.standards ?? []).find((s) => s.cite_role === "primary") ?? (rule.standards ?? [])[0])?.reference_key ?? null;
 
-function rigFindings(sources, rules, tokens, cssOnly) {
+function riigFindings(sources, rules, tokens, cssOnly) {
   const defined = new Set(tokens.defined);
   for (const f of sources) for (const m of f.css.matchAll(/(--[\w-]+)\s*:/g)) defined.add(m[1]);
   const ctx = { files: sources, defined, meta: {}, flags: { listSpacing: true, spacing: true }, packageRoot: root };
@@ -315,9 +315,9 @@ function rigFindings(sources, rules, tokens, cssOnly) {
       const src = sources.find((s) => s.rel === rel);
       const text = ln ? src?.lines[Number(ln) - 1] : undefined;
       out.push({
-        source: "rig", rule: rule.key, rubric_id: rule.rubric_id, title: rule.title, standard: primaryStandard(rule),
+        source: "riig", rule: rule.key, rubric_id: rule.rubric_id, title: rule.title, standard: primaryStandard(rule),
         severity: f.severity, location: { file: src?.file ?? rel, line: ln ? src?.map[Number(ln) - 1] ?? null : src?.map[0] ?? null, text },
-        why: `${f.detail}. ${rule.ensures ?? ""}`.trim(), fix: rigFix(rule, text, f.detail, tokens),
+        why: `${f.detail}. ${rule.ensures ?? ""}`.trim(), fix: riigFix(rule, text, f.detail, tokens),
       });
     }
   }
@@ -678,7 +678,7 @@ const byWorst = (a, b) =>
 /**
  * Check a draft without writing anything.
  * @param {{ html?: string, css?: string, name?: string }} draft markup, CSS or both; name labels locations (a file name)
- * @param {{ base?: string, sources?: ("rig"|"conformance"|"index"|"states"|"aria")[] }} [opts]
+ * @param {{ base?: string, sources?: ("riig"|"conformance"|"index"|"states"|"aria")[] }} [opts]
  */
 export function checkDraft(draft = {}, { base = root, sources: only = SOURCES } = {}) {
   const html = String(draft.html ?? "");
@@ -688,7 +688,7 @@ export function checkDraft(draft = {}, { base = root, sources: only = SOURCES } 
   const { source: rulesSource, rules } = loadDraftRules(base);
   const cssSources = cssSourcesOf({ html, css, name });
   const findings = [];
-  if (only.includes("rig") && cssSources.length) findings.push(...rigFindings(cssSources, rules, tokensOf(base), !html.trim()));
+  if (only.includes("riig") && cssSources.length) findings.push(...riigFindings(cssSources, rules, tokensOf(base), !html.trim()));
   if (only.includes("conformance") && html.trim()) findings.push(...conformanceFindings(html, name, base));
   if (only.includes("index") && html.trim()) findings.push(...indexFindings(html, name, base));
   if ((only.includes("states") || only.includes("aria")) && html.trim()) {
@@ -714,8 +714,8 @@ export function checkDraft(draft = {}, { base = root, sources: only = SOURCES } 
 export function formatCheck(result, { full = false, limit = 25 } = {}) {
   if (result.error) return result.error;
   const { counts, findings, checked } = result;
-  const sections = checked.markup ? SOURCES : ["rig", "conformance"];
-  const head = `${result.ok ? "ok" : "fix before commit"}: ${counts.error} error${counts.error === 1 ? "" : "s"}, ${counts.warn} warning${counts.warn === 1 ? "" : "s"}, ${counts.info} note${counts.info === 1 ? "" : "s"} · ${sections.map((s) => `${s} ${result.by_source[s] ?? 0}`).join(", ")} (${checked.rules.length} RIG rules)`;
+  const sections = checked.markup ? SOURCES : ["riig", "conformance"];
+  const head = `${result.ok ? "ok" : "fix before commit"}: ${counts.error} error${counts.error === 1 ? "" : "s"}, ${counts.warn} warning${counts.warn === 1 ? "" : "s"}, ${counts.info} note${counts.info === 1 ? "" : "s"} · ${sections.map((s) => `${s} ${result.by_source[s] ?? 0}`).join(", ")} (${checked.rules.length} RIIG rules)`;
   const shown = full ? findings : findings.slice(0, limit);
   const lines = shown.map((f) => {
     const at = `${f.location.file}${f.location.line ? `:${f.location.line}` : ""}`;

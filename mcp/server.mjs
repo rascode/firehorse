@@ -3,7 +3,7 @@
  * Firehorse MCP server — phase 1 free guide tools.
  * Data only from the package: dist/index.json, agent/*, dist/tokens.js (the flat map beside the DTCG
  * dist/tokens.json), dist/themes.json, index-ledger.json. No network calls.
- * match_component reads the Helm exports site/gates.json and site/rig-rules.json, or in an npm install their public
+ * match_component reads the Helm exports site/gates.json and site/riig-rules.json, or in an npm install their public
  * part site/match-data.json (scripts/match.mjs).
  */
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
@@ -314,7 +314,7 @@ server.registerTool("match_component", {
 }, async (args) => text(tools.match_component(args || {})));
 
 server.registerTool("check", {
-  description: "Check a draft before you commit it: markup, CSS or both. Runs the RIG rules that read CSS, class conformance (every class not Firehorse's, with the nearest unit), the Index audit (data-fh tags, the design-system declaration), states (every state each unit's facets require, with the markup to add) and aria (the ARIA contract of each state the draft uses: attribute on the right part, linked message, announcement). Writes nothing. Returns the counts by section, then every finding worst first with its rule, location and exact fix; full returns JSON with why, standard, the replacement and the rule's do and don't examples.",
+  description: "Check a draft before you commit it: markup, CSS or both. Runs the RIIG rules that read CSS, class conformance (every class not Firehorse's, with the nearest unit), the Index audit (data-fh tags, the design-system declaration), states (every state each unit's facets require, with the markup to add) and aria (the ARIA contract of each state the draft uses: attribute on the right part, linked message, announcement). Writes nothing. Returns the counts by section, then every finding worst first with its rule, location and exact fix; full returns JSON with why, standard, the replacement and the rule's do and don't examples.",
   inputSchema: z.object({
     html: z.string().optional().describe("Markup: a page or a fragment. Its <style> blocks and style attributes are checked as CSS too."),
     css: z.string().optional().describe("CSS on its own"),

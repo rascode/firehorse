@@ -94,7 +94,7 @@ t("component-semantic-type: passes on today's data; fails on a live family with 
   const typed = { ...today, components: today.components.filter((c) => c.semantic_type_key) };
   const fixture = allFail({ ...typed, components: [...typed.components, { id: "ZZZ", name: "Fixture", status: "live", layer: "component", semantic_type_key: null }, { id: "ZZY", name: "Held", status: "hold", layer: "component", semantic_type_key: null }] });
   assert.deepEqual(failing("component-semantic-type", fixture), ["component-semantic-type: ZZZ Fixture (live) has no semantic type; set it, or the segments.kind.layout facet, in Helm › Firehorse › Components"]);
-  // A family faceted as layout needs no semantic type (rig.stewardship.semantic_type, migration 518).
+  // A family faceted as layout needs no semantic type (riig.stewardship.semantic_type, migration 518).
   const layout = { ...fixture, semantic_exempt_facets: ["segments.kind.layout"], components: fixture.components.map((c) => (c.id === "ZZZ" ? { ...c, facets: ["segments.kind.layout"] } : c)) };
   assert.deepEqual(failing("component-semantic-type", layout), []);
   // A gate Helm set not to fail the build reports the same row instead.

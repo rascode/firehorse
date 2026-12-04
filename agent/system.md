@@ -354,7 +354,7 @@ chrome yourself from these rules.
 ## Self-check before you finish
 
 - [ ] Check the draft before you commit it: the MCP tool `check` (send `html`, `css` or both) or
-      `npx firehorse-check <file.html | file.css>`. It runs the RIG rules, class conformance and the
+      `npx firehorse-check <file.html | file.css>`. It runs the RIIG rules, class conformance and the
       Index audit, and gives each finding its exact fix. Apply them until it reports 0 errors.
 - [ ] No hex / rgb / px spacing in your CSS
 - [ ] No viewport-width media queries

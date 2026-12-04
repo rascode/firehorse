@@ -34,7 +34,7 @@ export function createReporter(opts) {
   const results = [];
 
   const header = () => {
-    const title = `RIG l(int)ers · ${opts.packageLabel}`;
+    const title = `RIIG l(int)ers · ${opts.packageLabel}`;
     if (plain) console.log(title);
     else console.log(paint(c.bold, title));
   };
@@ -83,14 +83,14 @@ export function createReporter(opts) {
       console.log("");
       for (const f of errors) {
         const std = f.standard ? paint(c.dim, ` · ${f.standard}`) : "";
-        console.error(paint(c.red, `✗ RIG · ${f.rubric_id}`) + `  ${f.ensures}${std}`);
+        console.error(paint(c.red, `✗ RIIG · ${f.rubric_id}`) + `  ${f.ensures}${std}`);
         console.error(paint(c.dim, `  ${f.path}  ${f.detail}`));
       }
     }
     if (warns.length && (process.argv.includes("--verbose") || errors.length)) {
       console.log("");
       for (const f of warns.slice(0, 40)) {
-        console.warn(paint(c.yellow, `! RIG · ${f.rubric_id}`) + `  ${f.ensures}`);
+        console.warn(paint(c.yellow, `! RIIG · ${f.rubric_id}`) + `  ${f.ensures}`);
         console.warn(paint(c.dim, `  ${f.path}  ${f.detail}`));
       }
       if (warns.length > 40) console.warn(paint(c.dim, `  … ${warns.length - 40} more warnings`));
@@ -98,7 +98,7 @@ export function createReporter(opts) {
       // show warn summary only
       const by = new Map();
       for (const w of warns) by.set(w.rubric_id, (by.get(w.rubric_id) ?? 0) + 1);
-      console.log(paint(c.yellow, `! ${warns.length} warning(s): `) + [...by.entries()].map(([k, n]) => `RIG · ${k}×${n}`).join(", "));
+      console.log(paint(c.yellow, `! ${warns.length} warning(s): `) + [...by.entries()].map(([k, n]) => `RIIG · ${k}×${n}`).join(", "));
     }
     if (!errors.length) {
       console.log(paint(c.green, `✓ lint: ${opts.label}`));

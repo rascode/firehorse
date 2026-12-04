@@ -1,5 +1,5 @@
 /**
- * Read Helm for the build: one read-only psql query that returns JSON. Shared by export-rig.mjs and
+ * Read Helm for the build: one read-only psql query that returns JSON. Shared by export-riig.mjs and
  * export-gates.mjs. Returns { data } or { error } (no psql, no database URL, database down); the caller
  * then keeps its committed export.
  */

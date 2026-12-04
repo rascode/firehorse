@@ -2,7 +2,7 @@ import { dirname, isAbsolute, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { buildCssContext } from "./css-context.mjs";
 import { runCheck } from "./checks.mjs";
-import { loadRigExport, resolveEffective } from "./load-rules.mjs";
+import { loadRiigExport, resolveEffective } from "./load-rules.mjs";
 import { createReporter } from "./ui.mjs";
 import * as p01 from "./packs/01-foundations.mjs";
 import * as p02 from "./packs/02-expression.mjs";
@@ -15,7 +15,7 @@ const PACKS = [p01, p02, p03, p04, p05, p06];
 const root = join(dirname(fileURLToPath(import.meta.url)), "../..");
 
 /**
- * Bottom-up RIG roll-up.
+ * Bottom-up RIIG roll-up.
  * @param {{ target?: string, themeKey?: string, unitLevelKey?: string, unitId?: string, json?: boolean }} opts
  */
 export async function rollup(opts = {}) {
@@ -26,7 +26,7 @@ export async function rollup(opts = {}) {
       ? opts.target
       : resolve(process.cwd(), opts.target)
     : coreDir;
-  const exp = loadRigExport();
+  const exp = loadRiigExport();
   const effective = resolveEffective(exp, {
     unitLevelKey: opts.unitLevelKey,
     unitId: opts.unitId,
@@ -55,9 +55,9 @@ export async function rollup(opts = {}) {
       // --loose-spacing: trees still migrating (e.g. Firehorse Pro) keep exit 0 on ramp/tier debt
       if (flags.looseSpacing) {
         const soft = new Set([
-          "rig.foundations.no_odd_spacing_steps",
-          "rig.foundations.container_tiers",
-          "rig.foundations.spacing_tokens_only",
+          "riig.foundations.no_odd_spacing_steps",
+          "riig.foundations.container_tiers",
+          "riig.foundations.spacing_tokens_only",
         ]);
         for (const f of findings) {
           if (soft.has(f.key) && f.severity === "error") f.severity = "warn";

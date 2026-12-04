@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Write dist/areas.json (C6e, Helm #222): the component areas of the release, beside the Index. For every live unit of
- * the public Index (dist/index.json): its RIG rules (effective, assigned, overrides, by RIG unit; each rule row once),
+ * the public Index (dist/index.json): its RIIG rules (effective, assigned, overrides, by RIIG unit; each rule row once),
  * states, composition (tokens, slots, made of, used by, platforms), tagged versions, facets and Pro gap. Public reads on
  * firehorse.design answer from it at the edge (worker/doors/release-reads.mjs), so no public read goes to the database.
  *
@@ -46,8 +46,10 @@ try {
 }
 await sql.end({ timeout: 5 });
 
-const text = `${JSON.stringify(data)}\n`;
+// Rule text in Helm writes platform names as tokens ({name.riig.short}); the release carries them filled (plan 68.1).
+const { fillNamesDeep } = await import("@rascode/names");
+const text = `${JSON.stringify(fillNamesDeep(data))}\n`;
 const same = existsSync(out) && readFileSync(out, "utf8") === text;
 if (!same) writeFileSync(out, text);
 const units = Object.keys(data.units).length;
-console.log(`export-areas: ${units} units, ${Object.keys(data.rig).length} RIG units, ${Object.keys(data.rules).length} rules, ${(text.length / 1024).toFixed(0)} KB → dist/areas.json${same ? " (unchanged)" : ""}`);
+console.log(`export-areas: ${units} units, ${Object.keys(data.riig).length} RIIG units, ${Object.keys(data.rules).length} rules, ${(text.length / 1024).toFixed(0)} KB → dist/areas.json${same ? " (unchanged)" : ""}`);

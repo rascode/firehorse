@@ -2295,7 +2295,7 @@
         },
         "operations_firehorse.components.facets.get_input": {
           "additionalProperties": false,
-          "description": "Read the component's effective facets and its RIG unit facets.",
+          "description": "Read the component's effective facets and its RIIG unit facets.",
           "properties": {
             "id": {
               "description": "The component, group or variant code, for example BTN or BTN-1.1. Ids come from firehorse_components_list (GET /firehorse/components).",
@@ -2320,7 +2320,7 @@
         },
         "operations_firehorse.components.facets.get_output": {
           "additionalProperties": false,
-          "description": "Read the component's effective facets and its RIG unit facets.",
+          "description": "Read the component's effective facets and its RIIG unit facets.",
           "properties": {
             "effective": {
               "description": "Facets the unit wears, own or inherited from its group or family (firehorse.unit_effective_facets).",
@@ -2348,8 +2348,8 @@
               "type": "string",
               "x-semantic-type": "long_text"
             },
-            "rig": {
-              "description": "Facets recorded on its RIG unit (firehorse.rig_unit_facets).",
+            "riig": {
+              "description": "Facets recorded on its RIIG unit (firehorse.riig_unit_facets).",
               "items": {
                 "additionalProperties": false,
                 "properties": {
@@ -2383,7 +2383,7 @@
           "required": [
             "effective",
             "id",
-            "rig",
+            "riig",
             "source"
           ],
           "title": "Get a component's facets (output)",
@@ -3236,8 +3236,8 @@
                       "type": "string",
                       "x-semantic-type": "long_text"
                     },
-                    "rig": {
-                      "description": "Facets recorded on its RIG unit (firehorse.rig_unit_facets).",
+                    "riig": {
+                      "description": "Facets recorded on its RIIG unit (firehorse.riig_unit_facets).",
                       "items": {
                         "additionalProperties": false,
                         "properties": {
@@ -3271,7 +3271,7 @@
                   "required": [
                     "effective",
                     "id",
-                    "rig",
+                    "riig",
                     "source"
                   ],
                   "type": "object"
@@ -5058,7 +5058,7 @@
         },
         "operations_firehorse.components.rules.assigned.get_input": {
           "additionalProperties": false,
-          "description": "List RIG rule assignments whose unit target is the component, its group or its family.",
+          "description": "List RIIG rule assignments whose unit target is the component, its group or its family.",
           "properties": {
             "id": {
               "description": "The component, group or variant code, for example BTN or BTN-1.1. Ids come from firehorse_components_list (GET /firehorse/components).",
@@ -5083,7 +5083,7 @@
         },
         "operations_firehorse.components.rules.assigned.get_output": {
           "additionalProperties": false,
-          "description": "List RIG rule assignments whose unit target is the component, its group or its family.",
+          "description": "List RIIG rule assignments whose unit target is the component, its group or its family.",
           "properties": {
             "id": {
               "type": "string",
@@ -5155,7 +5155,7 @@
         },
         "operations_firehorse.components.rules.effective.get_input": {
           "additionalProperties": false,
-          "description": "Resolve the effective RIG of the component: layer defaults, facet matches, subscriptions and overrides, with reasons.",
+          "description": "Resolve the effective RIIG of the component: layer defaults, facet matches, subscriptions and overrides, with reasons.",
           "properties": {
             "id": {
               "description": "The component, group or variant code, for example BTN or BTN-1.1. Ids come from firehorse_components_list (GET /firehorse/components).",
@@ -5180,7 +5180,7 @@
         },
         "operations_firehorse.components.rules.effective.get_output": {
           "additionalProperties": false,
-          "description": "Resolve the effective RIG of the component: layer defaults, facet matches, subscriptions and overrides, with reasons.",
+          "description": "Resolve the effective RIIG of the component: layer defaults, facet matches, subscriptions and overrides, with reasons.",
           "properties": {
             "facets": {
               "items": {
@@ -5361,7 +5361,7 @@
         },
         "operations_firehorse.components.rules.get_input": {
           "additionalProperties": false,
-          "description": "Read the whole rules area of the component's RIG unit (its layer's level and its family code).",
+          "description": "Read the whole rules area of the component's RIIG unit (its layer's level and its family code).",
           "properties": {
             "id": {
               "description": "The component, group or variant code, for example BTN or BTN-1.1. Ids come from firehorse_components_list (GET /firehorse/components).",
@@ -5386,7 +5386,7 @@
         },
         "operations_firehorse.components.rules.get_output": {
           "additionalProperties": false,
-          "description": "Read the whole rules area of the component's RIG unit (its layer's level and its family code).",
+          "description": "Read the whole rules area of the component's RIIG unit (its layer's level and its family code).",
           "properties": {
             "assigned": {
               "items": {
@@ -5702,7 +5702,7 @@
         },
         "operations_firehorse.components.rules.overrides.get_input": {
           "additionalProperties": false,
-          "description": "List the RIG overrides recorded on the component's RIG unit.",
+          "description": "List the RIIG overrides recorded on the component's RIIG unit.",
           "properties": {
             "id": {
               "description": "The component, group or variant code, for example BTN or BTN-1.1. Ids come from firehorse_components_list (GET /firehorse/components).",
@@ -5727,7 +5727,7 @@
         },
         "operations_firehorse.components.rules.overrides.get_output": {
           "additionalProperties": false,
-          "description": "List the RIG overrides recorded on the component's RIG unit.",
+          "description": "List the RIIG overrides recorded on the component's RIIG unit.",
           "properties": {
             "id": {
               "type": "string",
@@ -8567,7 +8567,7 @@
                         "type": "number",
                         "x-semantic-type": "number_(decimal)"
                       },
-                      "rig_rule": {
+                      "riig_rule": {
                         "type": "string",
                         "x-semantic-type": "long_text"
                       }
@@ -8605,7 +8605,7 @@
                   ],
                   "type": "object"
                 },
-                "rig_findings": {
+                "riig_findings": {
                   "items": {
                     "additionalProperties": false,
                     "properties": {
@@ -9028,7 +9028,7 @@
                             "type": "number",
                             "x-semantic-type": "number_(decimal)"
                           },
-                          "rig_rule": {
+                          "riig_rule": {
                             "type": "string",
                             "x-semantic-type": "long_text"
                           }
@@ -9066,7 +9066,7 @@
                       ],
                       "type": "object"
                     },
-                    "rig_findings": {
+                    "riig_findings": {
                       "items": {
                         "additionalProperties": false,
                         "properties": {
@@ -9659,7 +9659,7 @@
                             "type": "number",
                             "x-semantic-type": "number_(decimal)"
                           },
-                          "rig_rule": {
+                          "riig_rule": {
                             "type": "string",
                             "x-semantic-type": "long_text"
                           }
@@ -9697,7 +9697,7 @@
                       ],
                       "type": "object"
                     },
-                    "rig_findings": {
+                    "riig_findings": {
                       "items": {
                         "additionalProperties": false,
                         "properties": {
@@ -10214,7 +10214,7 @@
                               "type": "number",
                               "x-semantic-type": "number_(decimal)"
                             },
-                            "rig_rule": {
+                            "riig_rule": {
                               "type": "string",
                               "x-semantic-type": "long_text"
                             }
@@ -10252,7 +10252,7 @@
                         ],
                         "type": "object"
                       },
-                      "rig_findings": {
+                      "riig_findings": {
                         "items": {
                           "additionalProperties": false,
                           "properties": {
@@ -11938,7 +11938,7 @@
                             "type": "number",
                             "x-semantic-type": "number_(decimal)"
                           },
-                          "rig_rule": {
+                          "riig_rule": {
                             "type": "string",
                             "x-semantic-type": "long_text"
                           }
@@ -11976,7 +11976,7 @@
                       ],
                       "type": "object"
                     },
-                    "rig_findings": {
+                    "riig_findings": {
                       "items": {
                         "additionalProperties": false,
                         "properties": {
@@ -18170,12 +18170,12 @@
           "x-operation": "firehorse.releases.publish",
           "x-version": 1
         },
-        "operations_firehorse.rig.facets.delete_input": {
+        "operations_firehorse.riig.facets.delete_input": {
           "additionalProperties": false,
           "description": "Remove facet id from unit_level_key/unit_id (operations refused, 403). Irreversible: send the confirm step. Admin.",
           "properties": {
             "id": {
-              "description": "The facet key. Ids come from firehorse_rig_tiers_list (GET /firehorse/rig/tiers).",
+              "description": "The facet key. Ids come from firehorse_riig_tiers_list (GET /firehorse/riig/tiers).",
               "type": "string",
               "x-semantic-type": "long_text"
             },
@@ -18202,12 +18202,12 @@
           ],
           "title": "Take a facet off a unit (input)",
           "type": "object",
-          "x-capability": "firehorse_rig_facets",
+          "x-capability": "firehorse_riig_facets",
           "x-lifecycle": "live",
-          "x-operation": "firehorse.rig.facets.delete",
+          "x-operation": "firehorse.riig.facets.delete",
           "x-version": 1
         },
-        "operations_firehorse.rig.facets.delete_output": {
+        "operations_firehorse.riig.facets.delete_output": {
           "additionalProperties": false,
           "description": "Remove facet id from unit_level_key/unit_id (operations refused, 403). Irreversible: send the confirm step. Admin.",
           "properties": {
@@ -18236,14 +18236,14 @@
           ],
           "title": "Take a facet off a unit (output)",
           "type": "object",
-          "x-capability": "firehorse_rig_facets",
+          "x-capability": "firehorse_riig_facets",
           "x-lifecycle": "live",
-          "x-operation": "firehorse.rig.facets.delete",
+          "x-operation": "firehorse.riig.facets.delete",
           "x-version": 1
         },
-        "operations_firehorse.rig.facets.list_input": {
+        "operations_firehorse.riig.facets.list_input": {
           "additionalProperties": false,
-          "description": "List the RIG facet catalog (key, namespace, label, recording level).",
+          "description": "List the RIIG facet catalog (key, namespace, label, recording level).",
           "properties": {
             "level_key": {
               "description": "The level that records the facet.",
@@ -18266,16 +18266,16 @@
               "x-semantic-type": "long_text"
             }
           },
-          "title": "List RIG facets (input)",
+          "title": "List RIIG facets (input)",
           "type": "object",
-          "x-capability": "firehorse_rig_facets",
+          "x-capability": "firehorse_riig_facets",
           "x-lifecycle": "live",
-          "x-operation": "firehorse.rig.facets.list",
+          "x-operation": "firehorse.riig.facets.list",
           "x-version": 1
         },
-        "operations_firehorse.rig.facets.list_output": {
+        "operations_firehorse.riig.facets.list_output": {
           "additionalProperties": false,
-          "description": "List the RIG facet catalog (key, namespace, label, recording level).",
+          "description": "List the RIIG facet catalog (key, namespace, label, recording level).",
           "properties": {
             "items": {
               "items": {
@@ -18337,19 +18337,19 @@
             "source",
             "total"
           ],
-          "title": "List RIG facets (output)",
+          "title": "List RIIG facets (output)",
           "type": "object",
-          "x-capability": "firehorse_rig_facets",
+          "x-capability": "firehorse_riig_facets",
           "x-lifecycle": "live",
-          "x-operation": "firehorse.rig.facets.list",
+          "x-operation": "firehorse.riig.facets.list",
           "x-version": 1
         },
-        "operations_firehorse.rig.facets.update_input": {
+        "operations_firehorse.riig.facets.update_input": {
           "additionalProperties": false,
           "description": "Tag unit_level_key/unit_id with facet id (source manual). A unit of level operations is refused (403): those facets are the guard's. Admin.",
           "properties": {
             "id": {
-              "description": "The facet key. Ids come from firehorse_rig_tiers_list (GET /firehorse/rig/tiers).",
+              "description": "The facet key. Ids come from firehorse_riig_tiers_list (GET /firehorse/riig/tiers).",
               "type": "string",
               "x-semantic-type": "long_text"
             },
@@ -18376,12 +18376,12 @@
           ],
           "title": "Tag a unit with a facet (input)",
           "type": "object",
-          "x-capability": "firehorse_rig_facets",
+          "x-capability": "firehorse_riig_facets",
           "x-lifecycle": "live",
-          "x-operation": "firehorse.rig.facets.update",
+          "x-operation": "firehorse.riig.facets.update",
           "x-version": 1
         },
-        "operations_firehorse.rig.facets.update_output": {
+        "operations_firehorse.riig.facets.update_output": {
           "additionalProperties": false,
           "description": "Tag unit_level_key/unit_id with facet id (source manual). A unit of level operations is refused (403): those facets are the guard's. Admin.",
           "properties": {
@@ -18413,14 +18413,14 @@
           ],
           "title": "Tag a unit with a facet (output)",
           "type": "object",
-          "x-capability": "firehorse_rig_facets",
+          "x-capability": "firehorse_riig_facets",
           "x-lifecycle": "live",
-          "x-operation": "firehorse.rig.facets.update",
+          "x-operation": "firehorse.riig.facets.update",
           "x-version": 1
         },
-        "operations_firehorse.rig.overrides.list_input": {
+        "operations_firehorse.riig.overrides.list_input": {
           "additionalProperties": false,
-          "description": "List RIG overrides by rule_key, unit_level_key or unit_id. Admin; database.",
+          "description": "List RIIG overrides by rule_key, unit_level_key or unit_id. Admin; database.",
           "properties": {
             "personId": {
               "description": "Filled by the doors from the signed-in person.",
@@ -18443,16 +18443,16 @@
               "x-semantic-type": "long_text"
             }
           },
-          "title": "List RIG overrides (input)",
+          "title": "List RIIG overrides (input)",
           "type": "object",
-          "x-capability": "firehorse_rig_overrides",
+          "x-capability": "firehorse_riig_overrides",
           "x-lifecycle": "live",
-          "x-operation": "firehorse.rig.overrides.list",
+          "x-operation": "firehorse.riig.overrides.list",
           "x-version": 1
         },
-        "operations_firehorse.rig.overrides.list_output": {
+        "operations_firehorse.riig.overrides.list_output": {
           "additionalProperties": false,
-          "description": "List RIG overrides by rule_key, unit_level_key or unit_id. Admin; database.",
+          "description": "List RIIG overrides by rule_key, unit_level_key or unit_id. Admin; database.",
           "properties": {
             "items": {
               "items": {
@@ -18567,19 +18567,19 @@
             "items",
             "source"
           ],
-          "title": "List RIG overrides (output)",
+          "title": "List RIIG overrides (output)",
           "type": "object",
-          "x-capability": "firehorse_rig_overrides",
+          "x-capability": "firehorse_riig_overrides",
           "x-lifecycle": "live",
-          "x-operation": "firehorse.rig.overrides.list",
+          "x-operation": "firehorse.riig.overrides.list",
           "x-version": 1
         },
-        "operations_firehorse.rig.rules.get_input": {
+        "operations_firehorse.riig.rules.get_input": {
           "additionalProperties": false,
-          "description": "Read one RIG rule by key (id, rig.<tier>.<slug>) with its references.",
+          "description": "Read one RIIG rule by key (id, riig.<tier>.<slug>) with its references.",
           "properties": {
             "id": {
-              "description": "The key of the item. Ids come from firehorse_rig_tiers_list (GET /firehorse/rig/tiers).",
+              "description": "The key of the item. Ids come from firehorse_riig_tiers_list (GET /firehorse/riig/tiers).",
               "type": "string",
               "x-semantic-type": "long_text"
             },
@@ -18592,16 +18592,16 @@
           "required": [
             "id"
           ],
-          "title": "Get a RIG rule (input)",
+          "title": "Get a RIIG rule (input)",
           "type": "object",
-          "x-capability": "firehorse_rig_rules",
+          "x-capability": "firehorse_riig_rules",
           "x-lifecycle": "live",
-          "x-operation": "firehorse.rig.rules.get",
+          "x-operation": "firehorse.riig.rules.get",
           "x-version": 1
         },
-        "operations_firehorse.rig.rules.get_output": {
+        "operations_firehorse.riig.rules.get_output": {
           "additionalProperties": false,
-          "description": "Read one RIG rule by key (id, rig.<tier>.<slug>) with its references.",
+          "description": "Read one RIIG rule by key (id, riig.<tier>.<slug>) with its references.",
           "properties": {
             "refs": {
               "items": {
@@ -18782,16 +18782,16 @@
             "rule",
             "source"
           ],
-          "title": "Get a RIG rule (output)",
+          "title": "Get a RIIG rule (output)",
           "type": "object",
-          "x-capability": "firehorse_rig_rules",
+          "x-capability": "firehorse_riig_rules",
           "x-lifecycle": "live",
-          "x-operation": "firehorse.rig.rules.get",
+          "x-operation": "firehorse.riig.rules.get",
           "x-version": 1
         },
-        "operations_firehorse.rig.rules.list_input": {
+        "operations_firehorse.riig.rules.list_input": {
           "additionalProperties": false,
-          "description": "List RIG rules. Public: the active rules of the last published release. Signed in: every rule, drafts and retired included.",
+          "description": "List RIIG rules. Public: the active rules of the last published release. Signed in: every rule, drafts and retired included.",
           "properties": {
             "limit": {
               "type": "number",
@@ -18831,21 +18831,21 @@
               "x-semantic-type": "short_text"
             },
             "tier_key": {
-              "description": "The RIG tier (rig.<tier>.…).",
+              "description": "The RIIG tier (riig.<tier>.…).",
               "type": "string",
               "x-semantic-type": "long_text"
             }
           },
-          "title": "List RIG rules (input)",
+          "title": "List RIIG rules (input)",
           "type": "object",
-          "x-capability": "firehorse_rig_rules",
+          "x-capability": "firehorse_riig_rules",
           "x-lifecycle": "live",
-          "x-operation": "firehorse.rig.rules.list",
+          "x-operation": "firehorse.riig.rules.list",
           "x-version": 1
         },
-        "operations_firehorse.rig.rules.list_output": {
+        "operations_firehorse.riig.rules.list_output": {
           "additionalProperties": false,
-          "description": "List RIG rules. Public: the active rules of the last published release. Signed in: every rule, drafts and retired included.",
+          "description": "List RIIG rules. Public: the active rules of the last published release. Signed in: every rule, drafts and retired included.",
           "properties": {
             "items": {
               "items": {
@@ -18966,16 +18966,16 @@
             "source",
             "total"
           ],
-          "title": "List RIG rules (output)",
+          "title": "List RIIG rules (output)",
           "type": "object",
-          "x-capability": "firehorse_rig_rules",
+          "x-capability": "firehorse_riig_rules",
           "x-lifecycle": "live",
-          "x-operation": "firehorse.rig.rules.list",
+          "x-operation": "firehorse.riig.rules.list",
           "x-version": 1
         },
-        "operations_firehorse.rig.rules.update_input": {
+        "operations_firehorse.riig.rules.update_input": {
           "additionalProperties": false,
-          "description": "Patch one RIG rule (id): title, description, ensures, human_body, agent_body, severity, status, owner_level_key, enforcer_ref, sort_order. Admin.",
+          "description": "Patch one RIIG rule (id): title, description, ensures, human_body, agent_body, severity, status, owner_level_key, enforcer_ref, sort_order. Admin.",
           "properties": {
             "agent_body": {
               "type": "string",
@@ -18998,7 +18998,7 @@
               "x-semantic-type": "long_text"
             },
             "id": {
-              "description": "The rule key (rig.<tier>.<slug>). Ids come from firehorse_rig_tiers_list (GET /firehorse/rig/tiers).",
+              "description": "The rule key (riig.<tier>.<slug>). Ids come from firehorse_riig_tiers_list (GET /firehorse/riig/tiers).",
               "type": "string",
               "x-semantic-type": "long_text"
             },
@@ -19040,16 +19040,16 @@
           "required": [
             "id"
           ],
-          "title": "Update a RIG rule (input)",
+          "title": "Update a RIIG rule (input)",
           "type": "object",
-          "x-capability": "firehorse_rig_rules",
+          "x-capability": "firehorse_riig_rules",
           "x-lifecycle": "live",
-          "x-operation": "firehorse.rig.rules.update",
+          "x-operation": "firehorse.riig.rules.update",
           "x-version": 1
         },
-        "operations_firehorse.rig.rules.update_output": {
+        "operations_firehorse.riig.rules.update_output": {
           "additionalProperties": false,
-          "description": "Patch one RIG rule (id): title, description, ensures, human_body, agent_body, severity, status, owner_level_key, enforcer_ref, sort_order. Admin.",
+          "description": "Patch one RIIG rule (id): title, description, ensures, human_body, agent_body, severity, status, owner_level_key, enforcer_ref, sort_order. Admin.",
           "properties": {
             "refs": {
               "items": {
@@ -19230,16 +19230,16 @@
             "rule",
             "source"
           ],
-          "title": "Update a RIG rule (output)",
+          "title": "Update a RIIG rule (output)",
           "type": "object",
-          "x-capability": "firehorse_rig_rules",
+          "x-capability": "firehorse_riig_rules",
           "x-lifecycle": "live",
-          "x-operation": "firehorse.rig.rules.update",
+          "x-operation": "firehorse.riig.rules.update",
           "x-version": 1
         },
-        "operations_firehorse.rig.subscriptions.list_input": {
+        "operations_firehorse.riig.subscriptions.list_input": {
           "additionalProperties": false,
-          "description": "List a unit's RIG subscriptions (unit_level_key, unit_id). Admin; database.",
+          "description": "List a unit's RIIG subscriptions (unit_level_key, unit_id). Admin; database.",
           "properties": {
             "personId": {
               "description": "Filled by the doors from the signed-in person.",
@@ -19261,16 +19261,16 @@
             "unit_id",
             "unit_level_key"
           ],
-          "title": "List RIG subscriptions (input)",
+          "title": "List RIIG subscriptions (input)",
           "type": "object",
-          "x-capability": "firehorse_rig_subscriptions",
+          "x-capability": "firehorse_riig_subscriptions",
           "x-lifecycle": "live",
-          "x-operation": "firehorse.rig.subscriptions.list",
+          "x-operation": "firehorse.riig.subscriptions.list",
           "x-version": 1
         },
-        "operations_firehorse.rig.subscriptions.list_output": {
+        "operations_firehorse.riig.subscriptions.list_output": {
           "additionalProperties": false,
-          "description": "List a unit's RIG subscriptions (unit_level_key, unit_id). Admin; database.",
+          "description": "List a unit's RIIG subscriptions (unit_level_key, unit_id). Admin; database.",
           "properties": {
             "items": {
               "items": {
@@ -19316,16 +19316,16 @@
             "items",
             "source"
           ],
-          "title": "List RIG subscriptions (output)",
+          "title": "List RIIG subscriptions (output)",
           "type": "object",
-          "x-capability": "firehorse_rig_subscriptions",
+          "x-capability": "firehorse_riig_subscriptions",
           "x-lifecycle": "live",
-          "x-operation": "firehorse.rig.subscriptions.list",
+          "x-operation": "firehorse.riig.subscriptions.list",
           "x-version": 1
         },
-        "operations_firehorse.rig.tiers.list_input": {
+        "operations_firehorse.riig.tiers.list_input": {
           "additionalProperties": false,
-          "description": "List the RIG tiers (key, rubric, label, ensurer, sort_order).",
+          "description": "List the RIIG tiers (key, rubric, label, ensurer, sort_order).",
           "properties": {
             "personId": {
               "description": "Filled by the doors from the signed-in person.",
@@ -19333,16 +19333,16 @@
               "x-semantic-type": "long_text"
             }
           },
-          "title": "List RIG tiers (input)",
+          "title": "List RIIG tiers (input)",
           "type": "object",
-          "x-capability": "firehorse_rig_tiers",
+          "x-capability": "firehorse_riig_tiers",
           "x-lifecycle": "live",
-          "x-operation": "firehorse.rig.tiers.list",
+          "x-operation": "firehorse.riig.tiers.list",
           "x-version": 1
         },
-        "operations_firehorse.rig.tiers.list_output": {
+        "operations_firehorse.riig.tiers.list_output": {
           "additionalProperties": false,
-          "description": "List the RIG tiers (key, rubric, label, ensurer, sort_order).",
+          "description": "List the RIIG tiers (key, rubric, label, ensurer, sort_order).",
           "properties": {
             "items": {
               "items": {
@@ -19394,11 +19394,11 @@
             "items",
             "source"
           ],
-          "title": "List RIG tiers (output)",
+          "title": "List RIIG tiers (output)",
           "type": "object",
-          "x-capability": "firehorse_rig_tiers",
+          "x-capability": "firehorse_riig_tiers",
           "x-lifecycle": "live",
-          "x-operation": "firehorse.rig.tiers.list",
+          "x-operation": "firehorse.riig.tiers.list",
           "x-version": 1
         },
         "operations_firehorse.sample_runs.delete_input": {
@@ -25456,7 +25456,7 @@
                           {
                             "href": "https://firehorse.design/api/v1/firehorse/components/CAR/rules",
                             "key": "rules",
-                            "label": "Rules (RIG)"
+                            "label": "Rules (RIIG)"
                           },
                           {
                             "href": "https://firehorse.design/api/v1/firehorse/components/CAR/states",
@@ -29130,7 +29130,7 @@
       },
       "/firehorse/components/{id}/facets": {
         "get": {
-          "description": "Read the component's effective facets and its RIG unit facets.",
+          "description": "Read the component's effective facets and its RIIG unit facets.",
           "operationId": "firehorse.components.facets.get",
           "parameters": [
             {
@@ -29186,7 +29186,7 @@
                           }
                         ],
                         "id": "CAR",
-                        "rig": [],
+                        "riig": [],
                         "source": "release"
                       }
                     }
@@ -29196,7 +29196,7 @@
                   }
                 }
               },
-              "description": "The facets a component wears, own or inherited, and those on its RIG unit."
+              "description": "The facets a component wears, own or inherited, and those on its RIIG unit."
             },
             "400": {
               "content": {
@@ -30212,7 +30212,7 @@
       },
       "/firehorse/components/{id}/rules": {
         "get": {
-          "description": "Read the whole rules area of the component's RIG unit (its layer's level and its family code).",
+          "description": "Read the whole rules area of the component's RIIG unit (its layer's level and its family code).",
           "operationId": "firehorse.components.rules.get",
           "parameters": [
             {
@@ -30282,7 +30282,7 @@
                               "enforcer_ref": "inside_tighter",
                               "ensures": "Ensures that the eye can tell where one group ends and the next begins",
                               "human_body": "The space inside a thing is smaller than the space around it. That is how the eye knows where one thing ends.",
-                              "key": "rig.foundations.inside_tighter",
+                              "key": "riig.foundations.inside_tighter",
                               "linter_pack": "01-foundations",
                               "owner_level_key": "composites",
                               "rubric_id": "1.1",
@@ -30312,7 +30312,7 @@
                               "enforcer_ref": "padding_gte_gap",
                               "ensures": "Ensures that children do not look like they spill out of the container",
                               "human_body": "A container's padding is at least as large as the gap between its children, or the children look like they spill out.",
-                              "key": "rig.foundations.padding_gte_gap",
+                              "key": "riig.foundations.padding_gte_gap",
                               "linter_pack": "01-foundations",
                               "owner_level_key": "composites",
                               "rubric_id": "1.2",
@@ -30342,7 +30342,7 @@
                               "enforcer_ref": "rule_replaces_space",
                               "ensures": "Ensures that dividers substitute for space instead of stacking with it",
                               "human_body": "An etched rule stands in for a gap; it never adds one. Two rules in a row, or a rule plus a gap, reads as a mistake.",
-                              "key": "rig.foundations.rule_replaces_space",
+                              "key": "riig.foundations.rule_replaces_space",
                               "linter_pack": "01-foundations",
                               "owner_level_key": "composites",
                               "rubric_id": "1.3",
@@ -30373,7 +30373,7 @@
                               "enforcer_ref": "one_gap_per_relationship",
                               "ensures": "Ensures that sibling spacing cannot double up from stacked margins",
                               "human_body": "Space comes from the parent's gap, not from stacked margins, so it can't double up.",
-                              "key": "rig.foundations.one_gap_per_relationship",
+                              "key": "riig.foundations.one_gap_per_relationship",
                               "linter_pack": "01-foundations",
                               "owner_level_key": "composites",
                               "rubric_id": "1.4",
@@ -30404,7 +30404,7 @@
                               "enforcer_ref": "one_left_edge",
                               "ensures": "Ensures that tile content shares one left edge so a row of tiles reads as one",
                               "human_body": "Title, description, figure and source all start at the same edge; an icon or cube sits inline in the title. Indent only where a row has a leading column.",
-                              "key": "rig.foundations.one_left_edge",
+                              "key": "riig.foundations.one_left_edge",
                               "linter_pack": "01-foundations",
                               "owner_level_key": "composites",
                               "rubric_id": "1.6",
@@ -30432,7 +30432,7 @@
                               "enforcer_ref": "item_chrome",
                               "ensures": "Ensures that fields and menus line up because items are one family",
                               "human_body": "A menu item, select option, picker option and segmented option are built the same way with --fh-item-*.",
-                              "key": "rig.interaction.item_chrome",
+                              "key": "riig.interaction.item_chrome",
                               "linter_pack": "05-interaction",
                               "owner_level_key": "composites",
                               "rubric_id": "5.3",
@@ -30463,7 +30463,7 @@
                               "enforcer_ref": "required_states",
                               "ensures": "Ensures that agents and designers build every state a unit needs, not only the happy path",
                               "human_body": "A control has hover, focus, pressed and disabled; a data unit has loading, empty and error; an overlay opens and closes. Helm lists each unit's states under it and flags the required ones with no row.",
-                              "key": "rig.interaction.required_states",
+                              "key": "riig.interaction.required_states",
                               "linter_pack": "05-interaction",
                               "owner_level_key": "segments",
                               "rubric_id": "5.12",
@@ -30482,17 +30482,17 @@
                               "layer_default"
                             ],
                             "rule": {
-                              "agent_body": "Assign a facet by rule from the markup signals (rig.stewardship.facet_signal_*); where the signals are unclear, flag it for review rather than guess.",
+                              "agent_body": "Assign a facet by rule from the markup signals (riig.stewardship.facet_signal_*); where the signals are unclear, flag it for review rather than guess.",
                               "check_spec": {
                                 "kind": "facet_coverage",
-                                "orphans": "firehorse.rig_unit_facet_orphans",
+                                "orphans": "firehorse.riig_unit_facet_orphans",
                                 "view": "firehorse.unit_facet_coverage"
                               },
                               "description": "Every family, group and variant has at least one facet, its own or inherited (firehorse.unit_effective_facets), besides its layer root.",
                               "enforcer_ref": "facet_coverage",
                               "ensures": "Ensures that facets, the one input to states, ARIA and rules, reach every unit",
                               "human_body": "A unit with no facet gets no required states and no ARIA contract, so nothing checks it. Decorative units get presentational; layout-only units get their layout facet.",
-                              "key": "rig.stewardship.facet_coverage",
+                              "key": "riig.stewardship.facet_coverage",
                               "linter_pack": "06-stewardship",
                               "owner_level_key": "settings",
                               "rubric_id": "6.24",
@@ -30518,7 +30518,7 @@
                   }
                 }
               },
-              "description": "The RIG rules on a component: those in force, those assigned by hand, and its overrides."
+              "description": "The RIIG rules on a component: those in force, those assigned by hand, and its overrides."
             },
             "400": {
               "content": {
@@ -30807,7 +30807,7 @@
       },
       "/firehorse/components/{id}/rules/assigned": {
         "get": {
-          "description": "List RIG rule assignments whose unit target is the component, its group or its family.",
+          "description": "List RIIG rule assignments whose unit target is the component, its group or its family.",
           "operationId": "firehorse.components.rules.assigned.get",
           "parameters": [
             {
@@ -30867,7 +30867,7 @@
                   }
                 }
               },
-              "description": "RIG rules assigned to a component, its group or its family by hand."
+              "description": "RIIG rules assigned to a component, its group or its family by hand."
             },
             "400": {
               "content": {
@@ -31156,7 +31156,7 @@
       },
       "/firehorse/components/{id}/rules/effective": {
         "get": {
-          "description": "Resolve the effective RIG of the component: layer defaults, facet matches, subscriptions and overrides, with reasons.",
+          "description": "Resolve the effective RIIG of the component: layer defaults, facet matches, subscriptions and overrides, with reasons.",
           "operationId": "firehorse.components.rules.effective.get",
           "parameters": [
             {
@@ -31229,7 +31229,7 @@
                               "enforcer_ref": "inside_tighter",
                               "ensures": "Ensures that the eye can tell where one group ends and the next begins",
                               "human_body": "The space inside a thing is smaller than the space around it. That is how the eye knows where one thing ends.",
-                              "key": "rig.foundations.inside_tighter",
+                              "key": "riig.foundations.inside_tighter",
                               "linter_pack": "01-foundations",
                               "owner_level_key": "composites",
                               "rubric_id": "1.1",
@@ -31259,7 +31259,7 @@
                               "enforcer_ref": "padding_gte_gap",
                               "ensures": "Ensures that children do not look like they spill out of the container",
                               "human_body": "A container's padding is at least as large as the gap between its children, or the children look like they spill out.",
-                              "key": "rig.foundations.padding_gte_gap",
+                              "key": "riig.foundations.padding_gte_gap",
                               "linter_pack": "01-foundations",
                               "owner_level_key": "composites",
                               "rubric_id": "1.2",
@@ -31289,7 +31289,7 @@
                               "enforcer_ref": "rule_replaces_space",
                               "ensures": "Ensures that dividers substitute for space instead of stacking with it",
                               "human_body": "An etched rule stands in for a gap; it never adds one. Two rules in a row, or a rule plus a gap, reads as a mistake.",
-                              "key": "rig.foundations.rule_replaces_space",
+                              "key": "riig.foundations.rule_replaces_space",
                               "linter_pack": "01-foundations",
                               "owner_level_key": "composites",
                               "rubric_id": "1.3",
@@ -31320,7 +31320,7 @@
                               "enforcer_ref": "one_gap_per_relationship",
                               "ensures": "Ensures that sibling spacing cannot double up from stacked margins",
                               "human_body": "Space comes from the parent's gap, not from stacked margins, so it can't double up.",
-                              "key": "rig.foundations.one_gap_per_relationship",
+                              "key": "riig.foundations.one_gap_per_relationship",
                               "linter_pack": "01-foundations",
                               "owner_level_key": "composites",
                               "rubric_id": "1.4",
@@ -31351,7 +31351,7 @@
                               "enforcer_ref": "one_left_edge",
                               "ensures": "Ensures that tile content shares one left edge so a row of tiles reads as one",
                               "human_body": "Title, description, figure and source all start at the same edge; an icon or cube sits inline in the title. Indent only where a row has a leading column.",
-                              "key": "rig.foundations.one_left_edge",
+                              "key": "riig.foundations.one_left_edge",
                               "linter_pack": "01-foundations",
                               "owner_level_key": "composites",
                               "rubric_id": "1.6",
@@ -31379,7 +31379,7 @@
                               "enforcer_ref": "item_chrome",
                               "ensures": "Ensures that fields and menus line up because items are one family",
                               "human_body": "A menu item, select option, picker option and segmented option are built the same way with --fh-item-*.",
-                              "key": "rig.interaction.item_chrome",
+                              "key": "riig.interaction.item_chrome",
                               "linter_pack": "05-interaction",
                               "owner_level_key": "composites",
                               "rubric_id": "5.3",
@@ -31410,7 +31410,7 @@
                               "enforcer_ref": "required_states",
                               "ensures": "Ensures that agents and designers build every state a unit needs, not only the happy path",
                               "human_body": "A control has hover, focus, pressed and disabled; a data unit has loading, empty and error; an overlay opens and closes. Helm lists each unit's states under it and flags the required ones with no row.",
-                              "key": "rig.interaction.required_states",
+                              "key": "riig.interaction.required_states",
                               "linter_pack": "05-interaction",
                               "owner_level_key": "segments",
                               "rubric_id": "5.12",
@@ -31429,17 +31429,17 @@
                               "layer_default"
                             ],
                             "rule": {
-                              "agent_body": "Assign a facet by rule from the markup signals (rig.stewardship.facet_signal_*); where the signals are unclear, flag it for review rather than guess.",
+                              "agent_body": "Assign a facet by rule from the markup signals (riig.stewardship.facet_signal_*); where the signals are unclear, flag it for review rather than guess.",
                               "check_spec": {
                                 "kind": "facet_coverage",
-                                "orphans": "firehorse.rig_unit_facet_orphans",
+                                "orphans": "firehorse.riig_unit_facet_orphans",
                                 "view": "firehorse.unit_facet_coverage"
                               },
                               "description": "Every family, group and variant has at least one facet, its own or inherited (firehorse.unit_effective_facets), besides its layer root.",
                               "enforcer_ref": "facet_coverage",
                               "ensures": "Ensures that facets, the one input to states, ARIA and rules, reach every unit",
                               "human_body": "A unit with no facet gets no required states and no ARIA contract, so nothing checks it. Decorative units get presentational; layout-only units get their layout facet.",
-                              "key": "rig.stewardship.facet_coverage",
+                              "key": "riig.stewardship.facet_coverage",
                               "linter_pack": "06-stewardship",
                               "owner_level_key": "settings",
                               "rubric_id": "6.24",
@@ -31463,7 +31463,7 @@
                   }
                 }
               },
-              "description": "The RIG rules in force on a component, with why each applies."
+              "description": "The RIIG rules in force on a component, with why each applies."
             },
             "400": {
               "content": {
@@ -31752,7 +31752,7 @@
       },
       "/firehorse/components/{id}/rules/overrides": {
         "get": {
-          "description": "List the RIG overrides recorded on the component's RIG unit.",
+          "description": "List the RIIG overrides recorded on the component's RIIG unit.",
           "operationId": "firehorse.components.rules.overrides.get",
           "parameters": [
             {
@@ -31814,7 +31814,7 @@
                   }
                 }
               },
-              "description": "A component's own versions of RIG rules."
+              "description": "A component's own versions of RIIG rules."
             },
             "400": {
               "content": {
@@ -37854,7 +37854,7 @@
                             "sort_order": 20
                           },
                           {
-                            "description": "A live family in the Index with no semantic_type_key and no segments.kind.layout facet (rule rig.stewardship.semantic_type). Set the type, or the facet, on Helm › Firehorse › Components.",
+                            "description": "A live family in the Index with no semantic_type_key and no segments.kind.layout facet (rule riig.stewardship.semantic_type). Set the type, or the facet, on Helm › Firehorse › Components.",
                             "fails_build": true,
                             "key": "component-semantic-type",
                             "label": "Every component has a semantic type",
@@ -37868,14 +37868,14 @@
                             "sort_order": 40
                           },
                           {
-                            "description": "Every required state of a unit (from its facets) has a present or not-applicable row (rig.interaction.required_states, 5.13 to 5.19). Reports now; set it to fail once the missing list is drawn.",
+                            "description": "Every required state of a unit (from its facets) has a present or not-applicable row (riig.interaction.required_states, 5.13 to 5.19). Reports now; set it to fail once the missing list is drawn.",
                             "fails_build": false,
                             "key": "state-coverage",
                             "label": "State coverage",
                             "sort_order": 50
                           },
                           {
-                            "description": "Every unit has an effective facet, its own or inherited, and no rig_unit_facets row names an unknown unit (rig.stewardship.facet_coverage). Reports now; set it to fail once the review queue is cleared.",
+                            "description": "Every unit has an effective facet, its own or inherited, and no riig_unit_facets row names an unknown unit (riig.stewardship.facet_coverage). Reports now; set it to fail once the review queue is cleared.",
                             "fails_build": false,
                             "key": "facet-coverage",
                             "label": "Facet coverage",
@@ -57625,10 +57625,10 @@
           "x-version": 1
         }
       },
-      "/firehorse/rig/facets": {
+      "/firehorse/riig/facets": {
         "get": {
-          "description": "List the RIG facet catalog (key, namespace, label, recording level).",
-          "operationId": "firehorse.rig.facets.list",
+          "description": "List the RIIG facet catalog (key, namespace, label, recording level).",
+          "operationId": "firehorse.riig.facets.list",
           "parameters": [
             {
               "description": "The level that records the facet.",
@@ -57636,7 +57636,7 @@
               "name": "level_key",
               "required": false,
               "schema": {
-                "$ref": "#/components/schemas/operations_firehorse.rig.facets.list_input/properties/level_key"
+                "$ref": "#/components/schemas/operations_firehorse.riig.facets.list_input/properties/level_key"
               }
             },
             {
@@ -57645,7 +57645,7 @@
               "name": "namespace",
               "required": false,
               "schema": {
-                "$ref": "#/components/schemas/operations_firehorse.rig.facets.list_input/properties/namespace"
+                "$ref": "#/components/schemas/operations_firehorse.riig.facets.list_input/properties/namespace"
               }
             },
             {
@@ -57654,7 +57654,7 @@
               "name": "personId",
               "required": false,
               "schema": {
-                "$ref": "#/components/schemas/operations_firehorse.rig.facets.list_input/properties/personId"
+                "$ref": "#/components/schemas/operations_firehorse.riig.facets.list_input/properties/personId"
               }
             },
             {
@@ -57663,7 +57663,7 @@
               "name": "query",
               "required": false,
               "schema": {
-                "$ref": "#/components/schemas/operations_firehorse.rig.facets.list_input/properties/query"
+                "$ref": "#/components/schemas/operations_firehorse.riig.facets.list_input/properties/query"
               }
             },
             {
@@ -57677,7 +57677,7 @@
                     }
                   },
                   "schema": {
-                    "$ref": "#/components/schemas/operations_firehorse.rig.facets.list_input"
+                    "$ref": "#/components/schemas/operations_firehorse.riig.facets.list_input"
                   }
                 }
               },
@@ -57750,7 +57750,7 @@
                     }
                   },
                   "schema": {
-                    "$ref": "#/components/schemas/operations_firehorse.rig.facets.list_output"
+                    "$ref": "#/components/schemas/operations_firehorse.riig.facets.list_output"
                   }
                 }
               },
@@ -58031,20 +58031,20 @@
               "description": "Setup incomplete; Unavailable"
             }
           },
-          "summary": "List RIG facets",
+          "summary": "List RIIG facets",
           "tags": [
-            "firehorse_rig_facets"
+            "firehorse_riig_facets"
           ],
           "x-lifecycle": "live",
-          "x-mcp-tool": "firehorse_rig_facets_list",
-          "x-rascode-slug": "firehorse.rig.facets.list",
+          "x-mcp-tool": "firehorse_riig_facets_list",
+          "x-rascode-slug": "firehorse.riig.facets.list",
           "x-version": 1
         }
       },
-      "/firehorse/rig/overrides": {
+      "/firehorse/riig/overrides": {
         "get": {
-          "description": "List RIG overrides by rule_key, unit_level_key or unit_id. Admin; database.",
-          "operationId": "firehorse.rig.overrides.list",
+          "description": "List RIIG overrides by rule_key, unit_level_key or unit_id. Admin; database.",
+          "operationId": "firehorse.riig.overrides.list",
           "parameters": [
             {
               "description": "Filled by the doors from the signed-in person.",
@@ -58052,7 +58052,7 @@
               "name": "personId",
               "required": false,
               "schema": {
-                "$ref": "#/components/schemas/operations_firehorse.rig.overrides.list_input/properties/personId"
+                "$ref": "#/components/schemas/operations_firehorse.riig.overrides.list_input/properties/personId"
               }
             },
             {
@@ -58061,7 +58061,7 @@
               "name": "rule_key",
               "required": false,
               "schema": {
-                "$ref": "#/components/schemas/operations_firehorse.rig.overrides.list_input/properties/rule_key"
+                "$ref": "#/components/schemas/operations_firehorse.riig.overrides.list_input/properties/rule_key"
               }
             },
             {
@@ -58070,7 +58070,7 @@
               "name": "unit_id",
               "required": false,
               "schema": {
-                "$ref": "#/components/schemas/operations_firehorse.rig.overrides.list_input/properties/unit_id"
+                "$ref": "#/components/schemas/operations_firehorse.riig.overrides.list_input/properties/unit_id"
               }
             },
             {
@@ -58079,7 +58079,7 @@
               "name": "unit_level_key",
               "required": false,
               "schema": {
-                "$ref": "#/components/schemas/operations_firehorse.rig.overrides.list_input/properties/unit_level_key"
+                "$ref": "#/components/schemas/operations_firehorse.riig.overrides.list_input/properties/unit_level_key"
               }
             },
             {
@@ -58091,7 +58091,7 @@
                     }
                   },
                   "schema": {
-                    "$ref": "#/components/schemas/operations_firehorse.rig.overrides.list_input"
+                    "$ref": "#/components/schemas/operations_firehorse.riig.overrides.list_input"
                   }
                 }
               },
@@ -58110,8 +58110,8 @@
                       "value": {
                         "items": [
                           {
-                            "agent_body": "Same check as rig.foundations.no_odd_spacing_steps scoped to components/actions/button.css.",
-                            "base_rule_key": "rig.foundations.no_odd_spacing_steps",
+                            "agent_body": "Same check as riig.foundations.no_odd_spacing_steps scoped to components/actions/button.css.",
+                            "base_rule_key": "riig.foundations.no_odd_spacing_steps",
                             "check_spec": {
                               "kind": "css_forbid_var_prefix",
                               "path_prefixes": [
@@ -58120,12 +58120,12 @@
                               "prefix": "--fh-space-"
                             },
                             "ensures": "Ensures that buttons only use relationship tokens so density can rescale actions with the rest of the UI",
-                            "human_body": "Buttons inherit Foundations 1.7 and state it in their own RIG so the action family cannot drift.",
-                            "override_key": "rig.override.components.BTN.no_odd_spacing_steps",
+                            "human_body": "Buttons inherit Foundations 1.7 and state it in their own RIIG so the action family cannot drift.",
+                            "override_key": "riig.override.components.BTN.no_odd_spacing_steps",
                             "severity": "error",
                             "sort_order": 1,
                             "status": "active",
-                            "title": "Button spacing (own RIG)",
+                            "title": "Button spacing (own RIIG)",
                             "unit_id": "BTN",
                             "unit_level_key": "components",
                             "uuid": "f36e29ec-b941-4812-b79b-12427daa29d5"
@@ -58136,11 +58136,11 @@
                     }
                   },
                   "schema": {
-                    "$ref": "#/components/schemas/operations_firehorse.rig.overrides.list_output"
+                    "$ref": "#/components/schemas/operations_firehorse.riig.overrides.list_output"
                   }
                 }
               },
-              "description": "Units' own versions of RIG rules. Firehorse administrators."
+              "description": "Units' own versions of RIIG rules. Firehorse administrators."
             },
             "400": {
               "content": {
@@ -58417,27 +58417,27 @@
               "description": "Setup incomplete; Unavailable"
             }
           },
-          "summary": "List RIG overrides",
+          "summary": "List RIIG overrides",
           "tags": [
-            "firehorse_rig_overrides"
+            "firehorse_riig_overrides"
           ],
           "x-lifecycle": "live",
-          "x-mcp-tool": "firehorse_rig_overrides_list",
-          "x-rascode-slug": "firehorse.rig.overrides.list",
+          "x-mcp-tool": "firehorse_riig_overrides_list",
+          "x-rascode-slug": "firehorse.riig.overrides.list",
           "x-version": 1
         }
       },
-      "/firehorse/rig/rules": {
+      "/firehorse/riig/rules": {
         "get": {
-          "description": "List RIG rules. Public: the active rules of the last published release. Signed in: every rule, drafts and retired included.",
-          "operationId": "firehorse.rig.rules.list",
+          "description": "List RIIG rules. Public: the active rules of the last published release. Signed in: every rule, drafts and retired included.",
+          "operationId": "firehorse.riig.rules.list",
           "parameters": [
             {
               "in": "query",
               "name": "limit",
               "required": false,
               "schema": {
-                "$ref": "#/components/schemas/operations_firehorse.rig.rules.list_input/properties/limit"
+                "$ref": "#/components/schemas/operations_firehorse.riig.rules.list_input/properties/limit"
               }
             },
             {
@@ -58445,7 +58445,7 @@
               "name": "offset",
               "required": false,
               "schema": {
-                "$ref": "#/components/schemas/operations_firehorse.rig.rules.list_input/properties/offset"
+                "$ref": "#/components/schemas/operations_firehorse.riig.rules.list_input/properties/offset"
               }
             },
             {
@@ -58454,7 +58454,7 @@
               "name": "personId",
               "required": false,
               "schema": {
-                "$ref": "#/components/schemas/operations_firehorse.rig.rules.list_input/properties/personId"
+                "$ref": "#/components/schemas/operations_firehorse.riig.rules.list_input/properties/personId"
               }
             },
             {
@@ -58463,7 +58463,7 @@
               "name": "query",
               "required": false,
               "schema": {
-                "$ref": "#/components/schemas/operations_firehorse.rig.rules.list_input/properties/query"
+                "$ref": "#/components/schemas/operations_firehorse.riig.rules.list_input/properties/query"
               }
             },
             {
@@ -58472,7 +58472,7 @@
               "name": "severity",
               "required": false,
               "schema": {
-                "$ref": "#/components/schemas/operations_firehorse.rig.rules.list_input/properties/severity"
+                "$ref": "#/components/schemas/operations_firehorse.riig.rules.list_input/properties/severity"
               }
             },
             {
@@ -58481,16 +58481,16 @@
               "name": "status",
               "required": false,
               "schema": {
-                "$ref": "#/components/schemas/operations_firehorse.rig.rules.list_input/properties/status"
+                "$ref": "#/components/schemas/operations_firehorse.riig.rules.list_input/properties/status"
               }
             },
             {
-              "description": "The RIG tier (rig.<tier>.…).",
+              "description": "The RIIG tier (riig.<tier>.…).",
               "in": "query",
               "name": "tier_key",
               "required": false,
               "schema": {
-                "$ref": "#/components/schemas/operations_firehorse.rig.rules.list_input/properties/tier_key"
+                "$ref": "#/components/schemas/operations_firehorse.riig.rules.list_input/properties/tier_key"
               }
             },
             {
@@ -58504,7 +58504,7 @@
                     }
                   },
                   "schema": {
-                    "$ref": "#/components/schemas/operations_firehorse.rig.rules.list_input"
+                    "$ref": "#/components/schemas/operations_firehorse.riig.rules.list_input"
                   }
                 }
               },
@@ -58532,7 +58532,7 @@
                             "enforcer_ref": "etched_structure",
                             "ensures": "Ensures that structure is drawn only where space cannot do the job",
                             "human_body": "Etched, dashed rules mark structure: rows, card edges, a section foot.",
-                            "key": "rig.edges.etched_structure",
+                            "key": "riig.edges.etched_structure",
                             "linter_pack": "03-edges",
                             "owner_level_key": "components",
                             "rubric_id": "3.1",
@@ -58544,7 +58544,7 @@
                             "uuid": "a3361869-271e-41ff-bb3a-971cfcb322c9"
                           },
                           {
-                            "agent_body": "Same law as rig.foundations.rule_replaces_space at the edges layer.",
+                            "agent_body": "Same law as riig.foundations.rule_replaces_space at the edges layer.",
                             "check_spec": {
                               "kind": "registry_only",
                               "note": "cross-cite 1.3"
@@ -58553,7 +58553,7 @@
                             "enforcer_ref": "rule_not_plus_gap",
                             "ensures": "Ensures that edges and gaps do not double-count separation",
                             "human_body": "A rule replaces space; it never adds to it. See Foundations 1.3.",
-                            "key": "rig.edges.rule_not_plus_gap",
+                            "key": "riig.edges.rule_not_plus_gap",
                             "linter_pack": "03-edges",
                             "owner_level_key": "components",
                             "rubric_id": "3.2",
@@ -58571,11 +58571,11 @@
                     }
                   },
                   "schema": {
-                    "$ref": "#/components/schemas/operations_firehorse.rig.rules.list_output"
+                    "$ref": "#/components/schemas/operations_firehorse.riig.rules.list_output"
                   }
                 }
               },
-              "description": "The RIG rules in tier order, by text, tier, severity or status."
+              "description": "The RIIG rules in tier order, by text, tier, severity or status."
             },
             "400": {
               "content": {
@@ -58852,20 +58852,20 @@
               "description": "Setup incomplete; Unavailable"
             }
           },
-          "summary": "List RIG rules",
+          "summary": "List RIIG rules",
           "tags": [
-            "firehorse_rig_rules"
+            "firehorse_riig_rules"
           ],
           "x-lifecycle": "live",
-          "x-mcp-tool": "firehorse_rig_rules_list",
-          "x-rascode-slug": "firehorse.rig.rules.list",
+          "x-mcp-tool": "firehorse_riig_rules_list",
+          "x-rascode-slug": "firehorse.riig.rules.list",
           "x-version": 1
         }
       },
-      "/firehorse/rig/subscriptions": {
+      "/firehorse/riig/subscriptions": {
         "get": {
-          "description": "List a unit's RIG subscriptions (unit_level_key, unit_id). Admin; database.",
-          "operationId": "firehorse.rig.subscriptions.list",
+          "description": "List a unit's RIIG subscriptions (unit_level_key, unit_id). Admin; database.",
+          "operationId": "firehorse.riig.subscriptions.list",
           "parameters": [
             {
               "description": "Filled by the doors from the signed-in person.",
@@ -58873,7 +58873,7 @@
               "name": "personId",
               "required": false,
               "schema": {
-                "$ref": "#/components/schemas/operations_firehorse.rig.subscriptions.list_input/properties/personId"
+                "$ref": "#/components/schemas/operations_firehorse.riig.subscriptions.list_input/properties/personId"
               }
             },
             {
@@ -58882,7 +58882,7 @@
               "name": "unit_id",
               "required": true,
               "schema": {
-                "$ref": "#/components/schemas/operations_firehorse.rig.subscriptions.list_input/properties/unit_id"
+                "$ref": "#/components/schemas/operations_firehorse.riig.subscriptions.list_input/properties/unit_id"
               }
             },
             {
@@ -58891,7 +58891,7 @@
               "name": "unit_level_key",
               "required": true,
               "schema": {
-                "$ref": "#/components/schemas/operations_firehorse.rig.subscriptions.list_input/properties/unit_level_key"
+                "$ref": "#/components/schemas/operations_firehorse.riig.subscriptions.list_input/properties/unit_level_key"
               }
             },
             {
@@ -58906,7 +58906,7 @@
                     }
                   },
                   "schema": {
-                    "$ref": "#/components/schemas/operations_firehorse.rig.subscriptions.list_input"
+                    "$ref": "#/components/schemas/operations_firehorse.riig.subscriptions.list_input"
                   }
                 }
               },
@@ -58929,7 +58929,7 @@
                     }
                   },
                   "schema": {
-                    "$ref": "#/components/schemas/operations_firehorse.rig.subscriptions.list_output"
+                    "$ref": "#/components/schemas/operations_firehorse.riig.subscriptions.list_output"
                   }
                 }
               },
@@ -59210,20 +59210,20 @@
               "description": "Setup incomplete; Unavailable"
             }
           },
-          "summary": "List RIG subscriptions",
+          "summary": "List RIIG subscriptions",
           "tags": [
-            "firehorse_rig_subscriptions"
+            "firehorse_riig_subscriptions"
           ],
           "x-lifecycle": "live",
-          "x-mcp-tool": "firehorse_rig_subscriptions_list",
-          "x-rascode-slug": "firehorse.rig.subscriptions.list",
+          "x-mcp-tool": "firehorse_riig_subscriptions_list",
+          "x-rascode-slug": "firehorse.riig.subscriptions.list",
           "x-version": 1
         }
       },
-      "/firehorse/rig/tiers": {
+      "/firehorse/riig/tiers": {
         "get": {
-          "description": "List the RIG tiers (key, rubric, label, ensurer, sort_order).",
-          "operationId": "firehorse.rig.tiers.list",
+          "description": "List the RIIG tiers (key, rubric, label, ensurer, sort_order).",
+          "operationId": "firehorse.riig.tiers.list",
           "parameters": [
             {
               "description": "Filled by the doors from the signed-in person.",
@@ -59231,7 +59231,7 @@
               "name": "personId",
               "required": false,
               "schema": {
-                "$ref": "#/components/schemas/operations_firehorse.rig.tiers.list_input/properties/personId"
+                "$ref": "#/components/schemas/operations_firehorse.riig.tiers.list_input/properties/personId"
               }
             },
             {
@@ -59243,7 +59243,7 @@
                     }
                   },
                   "schema": {
-                    "$ref": "#/components/schemas/operations_firehorse.rig.tiers.list_input"
+                    "$ref": "#/components/schemas/operations_firehorse.riig.tiers.list_input"
                   }
                 }
               },
@@ -59309,11 +59309,11 @@
                     }
                   },
                   "schema": {
-                    "$ref": "#/components/schemas/operations_firehorse.rig.tiers.list_output"
+                    "$ref": "#/components/schemas/operations_firehorse.riig.tiers.list_output"
                   }
                 }
               },
-              "description": "The six RIG tiers."
+              "description": "The six RIIG tiers."
             },
             "400": {
               "content": {
@@ -59590,28 +59590,28 @@
               "description": "Setup incomplete; Unavailable"
             }
           },
-          "summary": "List RIG tiers",
+          "summary": "List RIIG tiers",
           "tags": [
-            "firehorse_rig_tiers"
+            "firehorse_riig_tiers"
           ],
           "x-lifecycle": "live",
-          "x-mcp-tool": "firehorse_rig_tiers_list",
-          "x-rascode-slug": "firehorse.rig.tiers.list",
+          "x-mcp-tool": "firehorse_riig_tiers_list",
+          "x-rascode-slug": "firehorse.riig.tiers.list",
           "x-version": 1
         }
       },
-      "/firehorse/rig/{id}/facets": {
+      "/firehorse/riig/{id}/facets": {
         "delete": {
           "description": "Remove facet id from unit_level_key/unit_id (operations refused, 403). Irreversible: send the confirm step. Admin.",
-          "operationId": "firehorse.rig.facets.delete",
+          "operationId": "firehorse.riig.facets.delete",
           "parameters": [
             {
-              "description": "The facet key. Ids come from firehorse_rig_tiers_list (GET /firehorse/rig/tiers).",
+              "description": "The facet key. Ids come from firehorse_riig_tiers_list (GET /firehorse/riig/tiers).",
               "in": "path",
               "name": "id",
               "required": true,
               "schema": {
-                "$ref": "#/components/schemas/operations_firehorse.rig.facets.delete_input/properties/id"
+                "$ref": "#/components/schemas/operations_firehorse.riig.facets.delete_input/properties/id"
               }
             },
             {
@@ -59620,7 +59620,7 @@
               "name": "personId",
               "required": false,
               "schema": {
-                "$ref": "#/components/schemas/operations_firehorse.rig.facets.delete_input/properties/personId"
+                "$ref": "#/components/schemas/operations_firehorse.riig.facets.delete_input/properties/personId"
               }
             },
             {
@@ -59629,7 +59629,7 @@
               "name": "unit_id",
               "required": true,
               "schema": {
-                "$ref": "#/components/schemas/operations_firehorse.rig.facets.delete_input/properties/unit_id"
+                "$ref": "#/components/schemas/operations_firehorse.riig.facets.delete_input/properties/unit_id"
               }
             },
             {
@@ -59638,14 +59638,14 @@
               "name": "unit_level_key",
               "required": true,
               "schema": {
-                "$ref": "#/components/schemas/operations_firehorse.rig.facets.delete_input/properties/unit_level_key"
+                "$ref": "#/components/schemas/operations_firehorse.riig.facets.delete_input/properties/unit_level_key"
               }
             },
             {
               "content": {
                 "application/json": {
                   "schema": {
-                    "$ref": "#/components/schemas/operations_firehorse.rig.facets.delete_input"
+                    "$ref": "#/components/schemas/operations_firehorse.riig.facets.delete_input"
                   }
                 }
               },
@@ -59682,7 +59682,7 @@
               "content": {
                 "application/json": {
                   "schema": {
-                    "$ref": "#/components/schemas/operations_firehorse.rig.facets.delete_output"
+                    "$ref": "#/components/schemas/operations_firehorse.riig.facets.delete_output"
                   }
                 }
               },
@@ -59965,24 +59965,24 @@
           },
           "summary": "Take a facet off a unit",
           "tags": [
-            "firehorse_rig_facets"
+            "firehorse_riig_facets"
           ],
           "x-lifecycle": "live",
-          "x-mcp-tool": "firehorse_rig_facets_delete",
-          "x-rascode-slug": "firehorse.rig.facets.delete",
+          "x-mcp-tool": "firehorse_riig_facets_delete",
+          "x-rascode-slug": "firehorse.riig.facets.delete",
           "x-version": 1
         },
         "patch": {
           "description": "Tag unit_level_key/unit_id with facet id (source manual). A unit of level operations is refused (403): those facets are the guard's. Admin.",
-          "operationId": "firehorse.rig.facets.update",
+          "operationId": "firehorse.riig.facets.update",
           "parameters": [
             {
-              "description": "The facet key. Ids come from firehorse_rig_tiers_list (GET /firehorse/rig/tiers).",
+              "description": "The facet key. Ids come from firehorse_riig_tiers_list (GET /firehorse/riig/tiers).",
               "in": "path",
               "name": "id",
               "required": true,
               "schema": {
-                "$ref": "#/components/schemas/operations_firehorse.rig.facets.update_input/properties/id"
+                "$ref": "#/components/schemas/operations_firehorse.riig.facets.update_input/properties/id"
               }
             },
             {
@@ -60000,7 +60000,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/operations_firehorse.rig.facets.update_input"
+                  "$ref": "#/components/schemas/operations_firehorse.riig.facets.update_input"
                 }
               }
             },
@@ -60011,7 +60011,7 @@
               "content": {
                 "application/json": {
                   "schema": {
-                    "$ref": "#/components/schemas/operations_firehorse.rig.facets.update_output"
+                    "$ref": "#/components/schemas/operations_firehorse.riig.facets.update_output"
                   }
                 }
               },
@@ -60294,26 +60294,26 @@
           },
           "summary": "Tag a unit with a facet",
           "tags": [
-            "firehorse_rig_facets"
+            "firehorse_riig_facets"
           ],
           "x-lifecycle": "live",
-          "x-mcp-tool": "firehorse_rig_facets_update",
-          "x-rascode-slug": "firehorse.rig.facets.update",
+          "x-mcp-tool": "firehorse_riig_facets_update",
+          "x-rascode-slug": "firehorse.riig.facets.update",
           "x-version": 1
         }
       },
-      "/firehorse/rig/{id}/rules": {
+      "/firehorse/riig/{id}/rules": {
         "get": {
-          "description": "Read one RIG rule by key (id, rig.<tier>.<slug>) with its references.",
-          "operationId": "firehorse.rig.rules.get",
+          "description": "Read one RIIG rule by key (id, riig.<tier>.<slug>) with its references.",
+          "operationId": "firehorse.riig.rules.get",
           "parameters": [
             {
-              "description": "The key of the item. Ids come from firehorse_rig_tiers_list (GET /firehorse/rig/tiers).",
+              "description": "The key of the item. Ids come from firehorse_riig_tiers_list (GET /firehorse/riig/tiers).",
               "in": "path",
               "name": "id",
               "required": true,
               "schema": {
-                "$ref": "#/components/schemas/operations_firehorse.rig.rules.get_input/properties/id"
+                "$ref": "#/components/schemas/operations_firehorse.riig.rules.get_input/properties/id"
               }
             },
             {
@@ -60322,21 +60322,21 @@
               "name": "personId",
               "required": false,
               "schema": {
-                "$ref": "#/components/schemas/operations_firehorse.rig.rules.get_input/properties/personId"
+                "$ref": "#/components/schemas/operations_firehorse.riig.rules.get_input/properties/personId"
               }
             },
             {
               "content": {
                 "application/json": {
                   "examples": {
-                    "rig.edges.etched_structure": {
+                    "riig.edges.etched_structure": {
                       "value": {
-                        "id": "rig.edges.etched_structure"
+                        "id": "riig.edges.etched_structure"
                       }
                     }
                   },
                   "schema": {
-                    "$ref": "#/components/schemas/operations_firehorse.rig.rules.get_input"
+                    "$ref": "#/components/schemas/operations_firehorse.riig.rules.get_input"
                   }
                 }
               },
@@ -60351,14 +60351,14 @@
               "content": {
                 "application/json": {
                   "examples": {
-                    "rig.edges.etched_structure": {
+                    "riig.edges.etched_structure": {
                       "value": {
                         "refs": [
                           {
                             "cite_role": "primary",
                             "note": "",
                             "reference_key": "nngroup-common-region",
-                            "rule_key": "rig.edges.etched_structure",
+                            "rule_key": "riig.edges.etched_structure",
                             "sort_order": 31,
                             "standard_title": "The Principle of Common Region: Containers Create Groupings",
                             "standard_url": "https://www.nngroup.com/articles/common-region/",
@@ -60375,7 +60375,7 @@
                           "enforcer_ref": "etched_structure",
                           "ensures": "Ensures that structure is drawn only where space cannot do the job",
                           "human_body": "Etched, dashed rules mark structure: rows, card edges, a section foot.",
-                          "key": "rig.edges.etched_structure",
+                          "key": "riig.edges.etched_structure",
                           "linter_pack": "03-edges",
                           "owner_level_key": "components",
                           "rubric_id": "3.1",
@@ -60391,11 +60391,11 @@
                     }
                   },
                   "schema": {
-                    "$ref": "#/components/schemas/operations_firehorse.rig.rules.get_output"
+                    "$ref": "#/components/schemas/operations_firehorse.riig.rules.get_output"
                   }
                 }
               },
-              "description": "One RIG rule and the standards it cites."
+              "description": "One RIIG rule and the standards it cites."
             },
             "400": {
               "content": {
@@ -60672,26 +60672,26 @@
               "description": "Setup incomplete; Unavailable"
             }
           },
-          "summary": "Get a RIG rule",
+          "summary": "Get a RIIG rule",
           "tags": [
-            "firehorse_rig_rules"
+            "firehorse_riig_rules"
           ],
           "x-lifecycle": "live",
-          "x-mcp-tool": "firehorse_rig_rules_get",
-          "x-rascode-slug": "firehorse.rig.rules.get",
+          "x-mcp-tool": "firehorse_riig_rules_get",
+          "x-rascode-slug": "firehorse.riig.rules.get",
           "x-version": 1
         },
         "patch": {
-          "description": "Patch one RIG rule (id): title, description, ensures, human_body, agent_body, severity, status, owner_level_key, enforcer_ref, sort_order. Admin.",
-          "operationId": "firehorse.rig.rules.update",
+          "description": "Patch one RIIG rule (id): title, description, ensures, human_body, agent_body, severity, status, owner_level_key, enforcer_ref, sort_order. Admin.",
+          "operationId": "firehorse.riig.rules.update",
           "parameters": [
             {
-              "description": "The rule key (rig.<tier>.<slug>). Ids come from firehorse_rig_tiers_list (GET /firehorse/rig/tiers).",
+              "description": "The rule key (riig.<tier>.<slug>). Ids come from firehorse_riig_tiers_list (GET /firehorse/riig/tiers).",
               "in": "path",
               "name": "id",
               "required": true,
               "schema": {
-                "$ref": "#/components/schemas/operations_firehorse.rig.rules.update_input/properties/id"
+                "$ref": "#/components/schemas/operations_firehorse.riig.rules.update_input/properties/id"
               }
             },
             {
@@ -60709,7 +60709,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/operations_firehorse.rig.rules.update_input"
+                  "$ref": "#/components/schemas/operations_firehorse.riig.rules.update_input"
                 }
               }
             },
@@ -60720,11 +60720,11 @@
               "content": {
                 "application/json": {
                   "schema": {
-                    "$ref": "#/components/schemas/operations_firehorse.rig.rules.update_output"
+                    "$ref": "#/components/schemas/operations_firehorse.riig.rules.update_output"
                   }
                 }
               },
-              "description": "Change a RIG rule's texts, severity, status, owner level, enforcer or order. Firehorse administrators."
+              "description": "Change a RIIG rule's texts, severity, status, owner level, enforcer or order. Firehorse administrators."
             },
             "400": {
               "content": {
@@ -61001,13 +61001,13 @@
               "description": "Setup incomplete; Unavailable"
             }
           },
-          "summary": "Update a RIG rule",
+          "summary": "Update a RIIG rule",
           "tags": [
-            "firehorse_rig_rules"
+            "firehorse_riig_rules"
           ],
           "x-lifecycle": "live",
-          "x-mcp-tool": "firehorse_rig_rules_update",
-          "x-rascode-slug": "firehorse.rig.rules.update",
+          "x-mcp-tool": "firehorse_riig_rules_update",
+          "x-rascode-slug": "firehorse.riig.rules.update",
           "x-version": 1
         }
       },
@@ -70662,22 +70662,22 @@
         "x-displayName": "Component Pro"
       },
       {
-        "description": "The RIG rules on a component: in force, assigned and overridden.",
+        "description": "The RIIG rules on a component: in force, assigned and overridden.",
         "name": "firehorse_components_rules",
         "x-displayName": "Component rules"
       },
       {
-        "description": "RIG rules assigned to a component by hand.",
+        "description": "RIIG rules assigned to a component by hand.",
         "name": "firehorse_components_rules_assigned",
         "x-displayName": "Assigned rules"
       },
       {
-        "description": "The RIG rules in force on a component, with why each applies.",
+        "description": "The RIIG rules in force on a component, with why each applies.",
         "name": "firehorse_components_rules_effective",
         "x-displayName": "Effective rules"
       },
       {
-        "description": "A component's own versions of RIG rules.",
+        "description": "A component's own versions of RIIG rules.",
         "name": "firehorse_components_rules_overrides",
         "x-displayName": "Rule overrides"
       },
@@ -70818,28 +70818,28 @@
       },
       {
         "description": "The facets a unit can wear, which the rules match on.",
-        "name": "firehorse_rig_facets",
-        "x-displayName": "RIG facets"
+        "name": "firehorse_riig_facets",
+        "x-displayName": "RIIG facets"
       },
       {
-        "description": "A unit's own versions of RIG rules.",
-        "name": "firehorse_rig_overrides",
-        "x-displayName": "RIG overrides"
+        "description": "A unit's own versions of RIIG rules.",
+        "name": "firehorse_riig_overrides",
+        "x-displayName": "RIIG overrides"
       },
       {
-        "description": "The RIG rules (rig.<tier>.<slug>) and the standards each cites.",
-        "name": "firehorse_rig_rules",
-        "x-displayName": "RIG rules"
+        "description": "The RIIG rules (riig.<tier>.<slug>) and the standards each cites.",
+        "name": "firehorse_riig_rules",
+        "x-displayName": "RIIG rules"
       },
       {
         "description": "Rules a unit subscribes to or unsubscribes from.",
-        "name": "firehorse_rig_subscriptions",
-        "x-displayName": "RIG subscriptions"
+        "name": "firehorse_riig_subscriptions",
+        "x-displayName": "RIIG subscriptions"
       },
       {
-        "description": "The six RIG tiers and their l(int)ers.",
-        "name": "firehorse_rig_tiers",
-        "x-displayName": "RIG tiers"
+        "description": "The six RIIG tiers and their l(int)ers.",
+        "name": "firehorse_riig_tiers",
+        "x-displayName": "RIIG tiers"
       },
       {
         "description": "The log of sample data a person made.",
@@ -73090,12 +73090,12 @@
           "openWorldHint": false,
           "readOnlyHint": true
         },
-        "description": "Read the component's effective facets and its RIG unit facets.",
+        "description": "Read the component's effective facets and its RIIG unit facets.",
         "inputSchema": {
           "$id": "https://firehorse.design/schemas/operations/firehorse.components.facets.get/input.json",
           "$schema": "https://json-schema.org/draft/2020-12/schema",
           "additionalProperties": false,
-          "description": "Read the component's effective facets and its RIG unit facets.",
+          "description": "Read the component's effective facets and its RIIG unit facets.",
           "properties": {
             "id": {
               "description": "The component, group or variant code, for example BTN or BTN-1.1. Ids come from firehorse_components_list (GET /firehorse/components).",
@@ -73123,7 +73123,7 @@
           "$id": "https://firehorse.design/schemas/operations/firehorse.components.facets.get/output.json",
           "$schema": "https://json-schema.org/draft/2020-12/schema",
           "additionalProperties": false,
-          "description": "Read the component's effective facets and its RIG unit facets.",
+          "description": "Read the component's effective facets and its RIIG unit facets.",
           "properties": {
             "effective": {
               "description": "Facets the unit wears, own or inherited from its group or family (firehorse.unit_effective_facets).",
@@ -73151,8 +73151,8 @@
               "type": "string",
               "x-semantic-type": "long_text"
             },
-            "rig": {
-              "description": "Facets recorded on its RIG unit (firehorse.rig_unit_facets).",
+            "riig": {
+              "description": "Facets recorded on its RIIG unit (firehorse.riig_unit_facets).",
               "items": {
                 "additionalProperties": false,
                 "properties": {
@@ -73186,7 +73186,7 @@
           "required": [
             "effective",
             "id",
-            "rig",
+            "riig",
             "source"
           ],
           "title": "Get a component's facets (output)",
@@ -74071,8 +74071,8 @@
                       "type": "string",
                       "x-semantic-type": "long_text"
                     },
-                    "rig": {
-                      "description": "Facets recorded on its RIG unit (firehorse.rig_unit_facets).",
+                    "riig": {
+                      "description": "Facets recorded on its RIIG unit (firehorse.riig_unit_facets).",
                       "items": {
                         "additionalProperties": false,
                         "properties": {
@@ -74106,7 +74106,7 @@
                   "required": [
                     "effective",
                     "id",
-                    "rig",
+                    "riig",
                     "source"
                   ],
                   "type": "object"
@@ -76014,12 +76014,12 @@
           "openWorldHint": false,
           "readOnlyHint": true
         },
-        "description": "List RIG rule assignments whose unit target is the component, its group or its family.",
+        "description": "List RIIG rule assignments whose unit target is the component, its group or its family.",
         "inputSchema": {
           "$id": "https://firehorse.design/schemas/operations/firehorse.components.rules.assigned.get/input.json",
           "$schema": "https://json-schema.org/draft/2020-12/schema",
           "additionalProperties": false,
-          "description": "List RIG rule assignments whose unit target is the component, its group or its family.",
+          "description": "List RIIG rule assignments whose unit target is the component, its group or its family.",
           "properties": {
             "id": {
               "description": "The component, group or variant code, for example BTN or BTN-1.1. Ids come from firehorse_components_list (GET /firehorse/components).",
@@ -76047,7 +76047,7 @@
           "$id": "https://firehorse.design/schemas/operations/firehorse.components.rules.assigned.get/output.json",
           "$schema": "https://json-schema.org/draft/2020-12/schema",
           "additionalProperties": false,
-          "description": "List RIG rule assignments whose unit target is the component, its group or its family.",
+          "description": "List RIIG rule assignments whose unit target is the component, its group or its family.",
           "properties": {
             "id": {
               "type": "string",
@@ -76143,12 +76143,12 @@
           "openWorldHint": false,
           "readOnlyHint": true
         },
-        "description": "Resolve the effective RIG of the component: layer defaults, facet matches, subscriptions and overrides, with reasons.",
+        "description": "Resolve the effective RIIG of the component: layer defaults, facet matches, subscriptions and overrides, with reasons.",
         "inputSchema": {
           "$id": "https://firehorse.design/schemas/operations/firehorse.components.rules.effective.get/input.json",
           "$schema": "https://json-schema.org/draft/2020-12/schema",
           "additionalProperties": false,
-          "description": "Resolve the effective RIG of the component: layer defaults, facet matches, subscriptions and overrides, with reasons.",
+          "description": "Resolve the effective RIIG of the component: layer defaults, facet matches, subscriptions and overrides, with reasons.",
           "properties": {
             "id": {
               "description": "The component, group or variant code, for example BTN or BTN-1.1. Ids come from firehorse_components_list (GET /firehorse/components).",
@@ -76176,7 +76176,7 @@
           "$id": "https://firehorse.design/schemas/operations/firehorse.components.rules.effective.get/output.json",
           "$schema": "https://json-schema.org/draft/2020-12/schema",
           "additionalProperties": false,
-          "description": "Resolve the effective RIG of the component: layer defaults, facet matches, subscriptions and overrides, with reasons.",
+          "description": "Resolve the effective RIIG of the component: layer defaults, facet matches, subscriptions and overrides, with reasons.",
           "properties": {
             "facets": {
               "items": {
@@ -76381,12 +76381,12 @@
           "openWorldHint": false,
           "readOnlyHint": true
         },
-        "description": "Read the whole rules area of the component's RIG unit (its layer's level and its family code).",
+        "description": "Read the whole rules area of the component's RIIG unit (its layer's level and its family code).",
         "inputSchema": {
           "$id": "https://firehorse.design/schemas/operations/firehorse.components.rules.get/input.json",
           "$schema": "https://json-schema.org/draft/2020-12/schema",
           "additionalProperties": false,
-          "description": "Read the whole rules area of the component's RIG unit (its layer's level and its family code).",
+          "description": "Read the whole rules area of the component's RIIG unit (its layer's level and its family code).",
           "properties": {
             "id": {
               "description": "The component, group or variant code, for example BTN or BTN-1.1. Ids come from firehorse_components_list (GET /firehorse/components).",
@@ -76414,7 +76414,7 @@
           "$id": "https://firehorse.design/schemas/operations/firehorse.components.rules.get/output.json",
           "$schema": "https://json-schema.org/draft/2020-12/schema",
           "additionalProperties": false,
-          "description": "Read the whole rules area of the component's RIG unit (its layer's level and its family code).",
+          "description": "Read the whole rules area of the component's RIIG unit (its layer's level and its family code).",
           "properties": {
             "assigned": {
               "items": {
@@ -76754,12 +76754,12 @@
           "openWorldHint": false,
           "readOnlyHint": true
         },
-        "description": "List the RIG overrides recorded on the component's RIG unit.",
+        "description": "List the RIIG overrides recorded on the component's RIIG unit.",
         "inputSchema": {
           "$id": "https://firehorse.design/schemas/operations/firehorse.components.rules.overrides.get/input.json",
           "$schema": "https://json-schema.org/draft/2020-12/schema",
           "additionalProperties": false,
-          "description": "List the RIG overrides recorded on the component's RIG unit.",
+          "description": "List the RIIG overrides recorded on the component's RIIG unit.",
           "properties": {
             "id": {
               "description": "The component, group or variant code, for example BTN or BTN-1.1. Ids come from firehorse_components_list (GET /firehorse/components).",
@@ -76787,7 +76787,7 @@
           "$id": "https://firehorse.design/schemas/operations/firehorse.components.rules.overrides.get/output.json",
           "$schema": "https://json-schema.org/draft/2020-12/schema",
           "additionalProperties": false,
-          "description": "List the RIG overrides recorded on the component's RIG unit.",
+          "description": "List the RIIG overrides recorded on the component's RIIG unit.",
           "properties": {
             "id": {
               "type": "string",
@@ -80197,7 +80197,7 @@
                         "type": "number",
                         "x-semantic-type": "number_(decimal)"
                       },
-                      "rig_rule": {
+                      "riig_rule": {
                         "type": "string",
                         "x-semantic-type": "long_text"
                       }
@@ -80235,7 +80235,7 @@
                   ],
                   "type": "object"
                 },
-                "rig_findings": {
+                "riig_findings": {
                   "items": {
                     "additionalProperties": false,
                     "properties": {
@@ -80661,7 +80661,7 @@
                             "type": "number",
                             "x-semantic-type": "number_(decimal)"
                           },
-                          "rig_rule": {
+                          "riig_rule": {
                             "type": "string",
                             "x-semantic-type": "long_text"
                           }
@@ -80699,7 +80699,7 @@
                       ],
                       "type": "object"
                     },
-                    "rig_findings": {
+                    "riig_findings": {
                       "items": {
                         "additionalProperties": false,
                         "properties": {
@@ -81349,7 +81349,7 @@
                             "type": "number",
                             "x-semantic-type": "number_(decimal)"
                           },
-                          "rig_rule": {
+                          "riig_rule": {
                             "type": "string",
                             "x-semantic-type": "long_text"
                           }
@@ -81387,7 +81387,7 @@
                       ],
                       "type": "object"
                     },
-                    "rig_findings": {
+                    "riig_findings": {
                       "items": {
                         "additionalProperties": false,
                         "properties": {
@@ -81934,7 +81934,7 @@
                               "type": "number",
                               "x-semantic-type": "number_(decimal)"
                             },
-                            "rig_rule": {
+                            "riig_rule": {
                               "type": "string",
                               "x-semantic-type": "long_text"
                             }
@@ -81972,7 +81972,7 @@
                         ],
                         "type": "object"
                       },
-                      "rig_findings": {
+                      "riig_findings": {
                         "items": {
                           "additionalProperties": false,
                           "properties": {
@@ -83772,7 +83772,7 @@
                             "type": "number",
                             "x-semantic-type": "number_(decimal)"
                           },
-                          "rig_rule": {
+                          "riig_rule": {
                             "type": "string",
                             "x-semantic-type": "long_text"
                           }
@@ -83810,7 +83810,7 @@
                       ],
                       "type": "object"
                     },
-                    "rig_findings": {
+                    "riig_findings": {
                       "items": {
                         "additionalProperties": false,
                         "properties": {
@@ -91192,10 +91192,10 @@
       "examples": [],
       "kind": "destructive",
       "method": "DELETE",
-      "path": "/firehorse/rig/{id}/facets",
+      "path": "/firehorse/riig/{id}/facets",
       "runtime": "core",
       "signed_in_runtime": "core",
-      "slug": "firehorse.rig.facets.delete",
+      "slug": "firehorse.riig.facets.delete",
       "tool": {
         "annotations": {
           "destructiveHint": true,
@@ -91205,13 +91205,13 @@
         },
         "description": "Remove facet id from unit_level_key/unit_id (operations refused, 403). Irreversible: send the confirm step. Admin.",
         "inputSchema": {
-          "$id": "https://firehorse.design/schemas/operations/firehorse.rig.facets.delete/input.json",
+          "$id": "https://firehorse.design/schemas/operations/firehorse.riig.facets.delete/input.json",
           "$schema": "https://json-schema.org/draft/2020-12/schema",
           "additionalProperties": false,
           "description": "Remove facet id from unit_level_key/unit_id (operations refused, 403). Irreversible: send the confirm step. Admin.",
           "properties": {
             "id": {
-              "description": "The facet key. Ids come from firehorse_rig_tiers_list (GET /firehorse/rig/tiers).",
+              "description": "The facet key. Ids come from firehorse_riig_tiers_list (GET /firehorse/riig/tiers).",
               "type": "string",
               "x-semantic-type": "long_text"
             },
@@ -91238,14 +91238,14 @@
           ],
           "title": "Take a facet off a unit (input)",
           "type": "object",
-          "x-capability": "firehorse_rig_facets",
+          "x-capability": "firehorse_riig_facets",
           "x-lifecycle": "live",
-          "x-operation": "firehorse.rig.facets.delete",
+          "x-operation": "firehorse.riig.facets.delete",
           "x-version": 1
         },
-        "name": "firehorse_rig_facets_delete",
+        "name": "firehorse_riig_facets_delete",
         "outputSchema": {
-          "$id": "https://firehorse.design/schemas/operations/firehorse.rig.facets.delete/output.json",
+          "$id": "https://firehorse.design/schemas/operations/firehorse.riig.facets.delete/output.json",
           "$schema": "https://json-schema.org/draft/2020-12/schema",
           "additionalProperties": false,
           "description": "Remove facet id from unit_level_key/unit_id (operations refused, 403). Irreversible: send the confirm step. Admin.",
@@ -91275,9 +91275,9 @@
           ],
           "title": "Take a facet off a unit (output)",
           "type": "object",
-          "x-capability": "firehorse_rig_facets",
+          "x-capability": "firehorse_riig_facets",
           "x-lifecycle": "live",
-          "x-operation": "firehorse.rig.facets.delete",
+          "x-operation": "firehorse.riig.facets.delete",
           "x-version": 1
         },
         "title": "Take a facet off a unit"
@@ -91295,10 +91295,10 @@
       ],
       "kind": "read",
       "method": "GET",
-      "path": "/firehorse/rig/facets",
+      "path": "/firehorse/riig/facets",
       "runtime": "edge",
       "signed_in_runtime": "core",
-      "slug": "firehorse.rig.facets.list",
+      "slug": "firehorse.riig.facets.list",
       "tool": {
         "annotations": {
           "destructiveHint": false,
@@ -91306,12 +91306,12 @@
           "openWorldHint": false,
           "readOnlyHint": true
         },
-        "description": "List the RIG facet catalog (key, namespace, label, recording level).",
+        "description": "List the RIIG facet catalog (key, namespace, label, recording level).",
         "inputSchema": {
-          "$id": "https://firehorse.design/schemas/operations/firehorse.rig.facets.list/input.json",
+          "$id": "https://firehorse.design/schemas/operations/firehorse.riig.facets.list/input.json",
           "$schema": "https://json-schema.org/draft/2020-12/schema",
           "additionalProperties": false,
-          "description": "List the RIG facet catalog (key, namespace, label, recording level).",
+          "description": "List the RIIG facet catalog (key, namespace, label, recording level).",
           "properties": {
             "level_key": {
               "description": "The level that records the facet.",
@@ -91334,19 +91334,19 @@
               "x-semantic-type": "long_text"
             }
           },
-          "title": "List RIG facets (input)",
+          "title": "List RIIG facets (input)",
           "type": "object",
-          "x-capability": "firehorse_rig_facets",
+          "x-capability": "firehorse_riig_facets",
           "x-lifecycle": "live",
-          "x-operation": "firehorse.rig.facets.list",
+          "x-operation": "firehorse.riig.facets.list",
           "x-version": 1
         },
-        "name": "firehorse_rig_facets_list",
+        "name": "firehorse_riig_facets_list",
         "outputSchema": {
-          "$id": "https://firehorse.design/schemas/operations/firehorse.rig.facets.list/output.json",
+          "$id": "https://firehorse.design/schemas/operations/firehorse.riig.facets.list/output.json",
           "$schema": "https://json-schema.org/draft/2020-12/schema",
           "additionalProperties": false,
-          "description": "List the RIG facet catalog (key, namespace, label, recording level).",
+          "description": "List the RIIG facet catalog (key, namespace, label, recording level).",
           "properties": {
             "items": {
               "items": {
@@ -91408,14 +91408,14 @@
             "source",
             "total"
           ],
-          "title": "List RIG facets (output)",
+          "title": "List RIIG facets (output)",
           "type": "object",
-          "x-capability": "firehorse_rig_facets",
+          "x-capability": "firehorse_riig_facets",
           "x-lifecycle": "live",
-          "x-operation": "firehorse.rig.facets.list",
+          "x-operation": "firehorse.riig.facets.list",
           "x-version": 1
         },
-        "title": "List RIG facets"
+        "title": "List RIIG facets"
       }
     },
     {
@@ -91423,10 +91423,10 @@
       "examples": [],
       "kind": "write",
       "method": "PATCH",
-      "path": "/firehorse/rig/{id}/facets",
+      "path": "/firehorse/riig/{id}/facets",
       "runtime": "core",
       "signed_in_runtime": "core",
-      "slug": "firehorse.rig.facets.update",
+      "slug": "firehorse.riig.facets.update",
       "tool": {
         "annotations": {
           "destructiveHint": false,
@@ -91436,13 +91436,13 @@
         },
         "description": "Tag unit_level_key/unit_id with facet id (source manual). A unit of level operations is refused (403): those facets are the guard's. Admin.",
         "inputSchema": {
-          "$id": "https://firehorse.design/schemas/operations/firehorse.rig.facets.update/input.json",
+          "$id": "https://firehorse.design/schemas/operations/firehorse.riig.facets.update/input.json",
           "$schema": "https://json-schema.org/draft/2020-12/schema",
           "additionalProperties": false,
           "description": "Tag unit_level_key/unit_id with facet id (source manual). A unit of level operations is refused (403): those facets are the guard's. Admin.",
           "properties": {
             "id": {
-              "description": "The facet key. Ids come from firehorse_rig_tiers_list (GET /firehorse/rig/tiers).",
+              "description": "The facet key. Ids come from firehorse_riig_tiers_list (GET /firehorse/riig/tiers).",
               "type": "string",
               "x-semantic-type": "long_text"
             },
@@ -91469,14 +91469,14 @@
           ],
           "title": "Tag a unit with a facet (input)",
           "type": "object",
-          "x-capability": "firehorse_rig_facets",
+          "x-capability": "firehorse_riig_facets",
           "x-lifecycle": "live",
-          "x-operation": "firehorse.rig.facets.update",
+          "x-operation": "firehorse.riig.facets.update",
           "x-version": 1
         },
-        "name": "firehorse_rig_facets_update",
+        "name": "firehorse_riig_facets_update",
         "outputSchema": {
-          "$id": "https://firehorse.design/schemas/operations/firehorse.rig.facets.update/output.json",
+          "$id": "https://firehorse.design/schemas/operations/firehorse.riig.facets.update/output.json",
           "$schema": "https://json-schema.org/draft/2020-12/schema",
           "additionalProperties": false,
           "description": "Tag unit_level_key/unit_id with facet id (source manual). A unit of level operations is refused (403): those facets are the guard's. Admin.",
@@ -91509,9 +91509,9 @@
           ],
           "title": "Tag a unit with a facet (output)",
           "type": "object",
-          "x-capability": "firehorse_rig_facets",
+          "x-capability": "firehorse_riig_facets",
           "x-lifecycle": "live",
-          "x-operation": "firehorse.rig.facets.update",
+          "x-operation": "firehorse.riig.facets.update",
           "x-version": 1
         },
         "title": "Tag a unit with a facet"
@@ -91527,10 +91527,10 @@
       ],
       "kind": "read",
       "method": "GET",
-      "path": "/firehorse/rig/overrides",
+      "path": "/firehorse/riig/overrides",
       "runtime": "core",
       "signed_in_runtime": "core",
-      "slug": "firehorse.rig.overrides.list",
+      "slug": "firehorse.riig.overrides.list",
       "tool": {
         "annotations": {
           "destructiveHint": false,
@@ -91538,12 +91538,12 @@
           "openWorldHint": false,
           "readOnlyHint": true
         },
-        "description": "List RIG overrides by rule_key, unit_level_key or unit_id. Admin; database.",
+        "description": "List RIIG overrides by rule_key, unit_level_key or unit_id. Admin; database.",
         "inputSchema": {
-          "$id": "https://firehorse.design/schemas/operations/firehorse.rig.overrides.list/input.json",
+          "$id": "https://firehorse.design/schemas/operations/firehorse.riig.overrides.list/input.json",
           "$schema": "https://json-schema.org/draft/2020-12/schema",
           "additionalProperties": false,
-          "description": "List RIG overrides by rule_key, unit_level_key or unit_id. Admin; database.",
+          "description": "List RIIG overrides by rule_key, unit_level_key or unit_id. Admin; database.",
           "properties": {
             "personId": {
               "description": "Filled by the doors from the signed-in person.",
@@ -91566,19 +91566,19 @@
               "x-semantic-type": "long_text"
             }
           },
-          "title": "List RIG overrides (input)",
+          "title": "List RIIG overrides (input)",
           "type": "object",
-          "x-capability": "firehorse_rig_overrides",
+          "x-capability": "firehorse_riig_overrides",
           "x-lifecycle": "live",
-          "x-operation": "firehorse.rig.overrides.list",
+          "x-operation": "firehorse.riig.overrides.list",
           "x-version": 1
         },
-        "name": "firehorse_rig_overrides_list",
+        "name": "firehorse_riig_overrides_list",
         "outputSchema": {
-          "$id": "https://firehorse.design/schemas/operations/firehorse.rig.overrides.list/output.json",
+          "$id": "https://firehorse.design/schemas/operations/firehorse.riig.overrides.list/output.json",
           "$schema": "https://json-schema.org/draft/2020-12/schema",
           "additionalProperties": false,
-          "description": "List RIG overrides by rule_key, unit_level_key or unit_id. Admin; database.",
+          "description": "List RIIG overrides by rule_key, unit_level_key or unit_id. Admin; database.",
           "properties": {
             "items": {
               "items": {
@@ -91693,14 +91693,14 @@
             "items",
             "source"
           ],
-          "title": "List RIG overrides (output)",
+          "title": "List RIIG overrides (output)",
           "type": "object",
-          "x-capability": "firehorse_rig_overrides",
+          "x-capability": "firehorse_riig_overrides",
           "x-lifecycle": "live",
-          "x-operation": "firehorse.rig.overrides.list",
+          "x-operation": "firehorse.riig.overrides.list",
           "x-version": 1
         },
-        "title": "List RIG overrides"
+        "title": "List RIIG overrides"
       }
     },
     {
@@ -91708,17 +91708,17 @@
       "examples": [
         {
           "input": {
-            "id": "rig.edges.etched_structure"
+            "id": "riig.edges.etched_structure"
           },
-          "name": "rig.edges.etched_structure"
+          "name": "riig.edges.etched_structure"
         }
       ],
       "kind": "read",
       "method": "GET",
-      "path": "/firehorse/rig/{id}/rules",
+      "path": "/firehorse/riig/{id}/rules",
       "runtime": "edge",
       "signed_in_runtime": "core",
-      "slug": "firehorse.rig.rules.get",
+      "slug": "firehorse.riig.rules.get",
       "tool": {
         "annotations": {
           "destructiveHint": false,
@@ -91726,15 +91726,15 @@
           "openWorldHint": false,
           "readOnlyHint": true
         },
-        "description": "Read one RIG rule by key (id, rig.<tier>.<slug>) with its references.",
+        "description": "Read one RIIG rule by key (id, riig.<tier>.<slug>) with its references.",
         "inputSchema": {
-          "$id": "https://firehorse.design/schemas/operations/firehorse.rig.rules.get/input.json",
+          "$id": "https://firehorse.design/schemas/operations/firehorse.riig.rules.get/input.json",
           "$schema": "https://json-schema.org/draft/2020-12/schema",
           "additionalProperties": false,
-          "description": "Read one RIG rule by key (id, rig.<tier>.<slug>) with its references.",
+          "description": "Read one RIIG rule by key (id, riig.<tier>.<slug>) with its references.",
           "properties": {
             "id": {
-              "description": "The key of the item. Ids come from firehorse_rig_tiers_list (GET /firehorse/rig/tiers).",
+              "description": "The key of the item. Ids come from firehorse_riig_tiers_list (GET /firehorse/riig/tiers).",
               "type": "string",
               "x-semantic-type": "long_text"
             },
@@ -91747,19 +91747,19 @@
           "required": [
             "id"
           ],
-          "title": "Get a RIG rule (input)",
+          "title": "Get a RIIG rule (input)",
           "type": "object",
-          "x-capability": "firehorse_rig_rules",
+          "x-capability": "firehorse_riig_rules",
           "x-lifecycle": "live",
-          "x-operation": "firehorse.rig.rules.get",
+          "x-operation": "firehorse.riig.rules.get",
           "x-version": 1
         },
-        "name": "firehorse_rig_rules_get",
+        "name": "firehorse_riig_rules_get",
         "outputSchema": {
-          "$id": "https://firehorse.design/schemas/operations/firehorse.rig.rules.get/output.json",
+          "$id": "https://firehorse.design/schemas/operations/firehorse.riig.rules.get/output.json",
           "$schema": "https://json-schema.org/draft/2020-12/schema",
           "additionalProperties": false,
-          "description": "Read one RIG rule by key (id, rig.<tier>.<slug>) with its references.",
+          "description": "Read one RIIG rule by key (id, riig.<tier>.<slug>) with its references.",
           "properties": {
             "refs": {
               "items": {
@@ -91940,14 +91940,14 @@
             "rule",
             "source"
           ],
-          "title": "Get a RIG rule (output)",
+          "title": "Get a RIIG rule (output)",
           "type": "object",
-          "x-capability": "firehorse_rig_rules",
+          "x-capability": "firehorse_riig_rules",
           "x-lifecycle": "live",
-          "x-operation": "firehorse.rig.rules.get",
+          "x-operation": "firehorse.riig.rules.get",
           "x-version": 1
         },
-        "title": "Get a RIG rule"
+        "title": "Get a RIIG rule"
       }
     },
     {
@@ -91962,10 +91962,10 @@
       ],
       "kind": "read",
       "method": "GET",
-      "path": "/firehorse/rig/rules",
+      "path": "/firehorse/riig/rules",
       "runtime": "edge",
       "signed_in_runtime": "core",
-      "slug": "firehorse.rig.rules.list",
+      "slug": "firehorse.riig.rules.list",
       "tool": {
         "annotations": {
           "destructiveHint": false,
@@ -91973,12 +91973,12 @@
           "openWorldHint": false,
           "readOnlyHint": true
         },
-        "description": "List RIG rules. Public: the active rules of the last published release. Signed in: every rule, drafts and retired included.",
+        "description": "List RIIG rules. Public: the active rules of the last published release. Signed in: every rule, drafts and retired included.",
         "inputSchema": {
-          "$id": "https://firehorse.design/schemas/operations/firehorse.rig.rules.list/input.json",
+          "$id": "https://firehorse.design/schemas/operations/firehorse.riig.rules.list/input.json",
           "$schema": "https://json-schema.org/draft/2020-12/schema",
           "additionalProperties": false,
-          "description": "List RIG rules. Public: the active rules of the last published release. Signed in: every rule, drafts and retired included.",
+          "description": "List RIIG rules. Public: the active rules of the last published release. Signed in: every rule, drafts and retired included.",
           "properties": {
             "limit": {
               "type": "number",
@@ -92018,24 +92018,24 @@
               "x-semantic-type": "short_text"
             },
             "tier_key": {
-              "description": "The RIG tier (rig.<tier>.…).",
+              "description": "The RIIG tier (riig.<tier>.…).",
               "type": "string",
               "x-semantic-type": "long_text"
             }
           },
-          "title": "List RIG rules (input)",
+          "title": "List RIIG rules (input)",
           "type": "object",
-          "x-capability": "firehorse_rig_rules",
+          "x-capability": "firehorse_riig_rules",
           "x-lifecycle": "live",
-          "x-operation": "firehorse.rig.rules.list",
+          "x-operation": "firehorse.riig.rules.list",
           "x-version": 1
         },
-        "name": "firehorse_rig_rules_list",
+        "name": "firehorse_riig_rules_list",
         "outputSchema": {
-          "$id": "https://firehorse.design/schemas/operations/firehorse.rig.rules.list/output.json",
+          "$id": "https://firehorse.design/schemas/operations/firehorse.riig.rules.list/output.json",
           "$schema": "https://json-schema.org/draft/2020-12/schema",
           "additionalProperties": false,
-          "description": "List RIG rules. Public: the active rules of the last published release. Signed in: every rule, drafts and retired included.",
+          "description": "List RIIG rules. Public: the active rules of the last published release. Signed in: every rule, drafts and retired included.",
           "properties": {
             "items": {
               "items": {
@@ -92156,14 +92156,14 @@
             "source",
             "total"
           ],
-          "title": "List RIG rules (output)",
+          "title": "List RIIG rules (output)",
           "type": "object",
-          "x-capability": "firehorse_rig_rules",
+          "x-capability": "firehorse_riig_rules",
           "x-lifecycle": "live",
-          "x-operation": "firehorse.rig.rules.list",
+          "x-operation": "firehorse.riig.rules.list",
           "x-version": 1
         },
-        "title": "List RIG rules"
+        "title": "List RIIG rules"
       }
     },
     {
@@ -92171,10 +92171,10 @@
       "examples": [],
       "kind": "write",
       "method": "PATCH",
-      "path": "/firehorse/rig/{id}/rules",
+      "path": "/firehorse/riig/{id}/rules",
       "runtime": "core",
       "signed_in_runtime": "core",
-      "slug": "firehorse.rig.rules.update",
+      "slug": "firehorse.riig.rules.update",
       "tool": {
         "annotations": {
           "destructiveHint": false,
@@ -92182,12 +92182,12 @@
           "openWorldHint": false,
           "readOnlyHint": false
         },
-        "description": "Patch one RIG rule (id): title, description, ensures, human_body, agent_body, severity, status, owner_level_key, enforcer_ref, sort_order. Admin.",
+        "description": "Patch one RIIG rule (id): title, description, ensures, human_body, agent_body, severity, status, owner_level_key, enforcer_ref, sort_order. Admin.",
         "inputSchema": {
-          "$id": "https://firehorse.design/schemas/operations/firehorse.rig.rules.update/input.json",
+          "$id": "https://firehorse.design/schemas/operations/firehorse.riig.rules.update/input.json",
           "$schema": "https://json-schema.org/draft/2020-12/schema",
           "additionalProperties": false,
-          "description": "Patch one RIG rule (id): title, description, ensures, human_body, agent_body, severity, status, owner_level_key, enforcer_ref, sort_order. Admin.",
+          "description": "Patch one RIIG rule (id): title, description, ensures, human_body, agent_body, severity, status, owner_level_key, enforcer_ref, sort_order. Admin.",
           "properties": {
             "agent_body": {
               "type": "string",
@@ -92210,7 +92210,7 @@
               "x-semantic-type": "long_text"
             },
             "id": {
-              "description": "The rule key (rig.<tier>.<slug>). Ids come from firehorse_rig_tiers_list (GET /firehorse/rig/tiers).",
+              "description": "The rule key (riig.<tier>.<slug>). Ids come from firehorse_riig_tiers_list (GET /firehorse/riig/tiers).",
               "type": "string",
               "x-semantic-type": "long_text"
             },
@@ -92252,19 +92252,19 @@
           "required": [
             "id"
           ],
-          "title": "Update a RIG rule (input)",
+          "title": "Update a RIIG rule (input)",
           "type": "object",
-          "x-capability": "firehorse_rig_rules",
+          "x-capability": "firehorse_riig_rules",
           "x-lifecycle": "live",
-          "x-operation": "firehorse.rig.rules.update",
+          "x-operation": "firehorse.riig.rules.update",
           "x-version": 1
         },
-        "name": "firehorse_rig_rules_update",
+        "name": "firehorse_riig_rules_update",
         "outputSchema": {
-          "$id": "https://firehorse.design/schemas/operations/firehorse.rig.rules.update/output.json",
+          "$id": "https://firehorse.design/schemas/operations/firehorse.riig.rules.update/output.json",
           "$schema": "https://json-schema.org/draft/2020-12/schema",
           "additionalProperties": false,
-          "description": "Patch one RIG rule (id): title, description, ensures, human_body, agent_body, severity, status, owner_level_key, enforcer_ref, sort_order. Admin.",
+          "description": "Patch one RIIG rule (id): title, description, ensures, human_body, agent_body, severity, status, owner_level_key, enforcer_ref, sort_order. Admin.",
           "properties": {
             "refs": {
               "items": {
@@ -92445,14 +92445,14 @@
             "rule",
             "source"
           ],
-          "title": "Update a RIG rule (output)",
+          "title": "Update a RIIG rule (output)",
           "type": "object",
-          "x-capability": "firehorse_rig_rules",
+          "x-capability": "firehorse_riig_rules",
           "x-lifecycle": "live",
-          "x-operation": "firehorse.rig.rules.update",
+          "x-operation": "firehorse.riig.rules.update",
           "x-version": 1
         },
-        "title": "Update a RIG rule"
+        "title": "Update a RIIG rule"
       }
     },
     {
@@ -92468,10 +92468,10 @@
       ],
       "kind": "read",
       "method": "GET",
-      "path": "/firehorse/rig/subscriptions",
+      "path": "/firehorse/riig/subscriptions",
       "runtime": "core",
       "signed_in_runtime": "core",
-      "slug": "firehorse.rig.subscriptions.list",
+      "slug": "firehorse.riig.subscriptions.list",
       "tool": {
         "annotations": {
           "destructiveHint": false,
@@ -92479,12 +92479,12 @@
           "openWorldHint": false,
           "readOnlyHint": true
         },
-        "description": "List a unit's RIG subscriptions (unit_level_key, unit_id). Admin; database.",
+        "description": "List a unit's RIIG subscriptions (unit_level_key, unit_id). Admin; database.",
         "inputSchema": {
-          "$id": "https://firehorse.design/schemas/operations/firehorse.rig.subscriptions.list/input.json",
+          "$id": "https://firehorse.design/schemas/operations/firehorse.riig.subscriptions.list/input.json",
           "$schema": "https://json-schema.org/draft/2020-12/schema",
           "additionalProperties": false,
-          "description": "List a unit's RIG subscriptions (unit_level_key, unit_id). Admin; database.",
+          "description": "List a unit's RIIG subscriptions (unit_level_key, unit_id). Admin; database.",
           "properties": {
             "personId": {
               "description": "Filled by the doors from the signed-in person.",
@@ -92506,19 +92506,19 @@
             "unit_id",
             "unit_level_key"
           ],
-          "title": "List RIG subscriptions (input)",
+          "title": "List RIIG subscriptions (input)",
           "type": "object",
-          "x-capability": "firehorse_rig_subscriptions",
+          "x-capability": "firehorse_riig_subscriptions",
           "x-lifecycle": "live",
-          "x-operation": "firehorse.rig.subscriptions.list",
+          "x-operation": "firehorse.riig.subscriptions.list",
           "x-version": 1
         },
-        "name": "firehorse_rig_subscriptions_list",
+        "name": "firehorse_riig_subscriptions_list",
         "outputSchema": {
-          "$id": "https://firehorse.design/schemas/operations/firehorse.rig.subscriptions.list/output.json",
+          "$id": "https://firehorse.design/schemas/operations/firehorse.riig.subscriptions.list/output.json",
           "$schema": "https://json-schema.org/draft/2020-12/schema",
           "additionalProperties": false,
-          "description": "List a unit's RIG subscriptions (unit_level_key, unit_id). Admin; database.",
+          "description": "List a unit's RIIG subscriptions (unit_level_key, unit_id). Admin; database.",
           "properties": {
             "items": {
               "items": {
@@ -92564,14 +92564,14 @@
             "items",
             "source"
           ],
-          "title": "List RIG subscriptions (output)",
+          "title": "List RIIG subscriptions (output)",
           "type": "object",
-          "x-capability": "firehorse_rig_subscriptions",
+          "x-capability": "firehorse_riig_subscriptions",
           "x-lifecycle": "live",
-          "x-operation": "firehorse.rig.subscriptions.list",
+          "x-operation": "firehorse.riig.subscriptions.list",
           "x-version": 1
         },
-        "title": "List RIG subscriptions"
+        "title": "List RIIG subscriptions"
       }
     },
     {
@@ -92584,10 +92584,10 @@
       ],
       "kind": "read",
       "method": "GET",
-      "path": "/firehorse/rig/tiers",
+      "path": "/firehorse/riig/tiers",
       "runtime": "edge",
       "signed_in_runtime": "core",
-      "slug": "firehorse.rig.tiers.list",
+      "slug": "firehorse.riig.tiers.list",
       "tool": {
         "annotations": {
           "destructiveHint": false,
@@ -92595,12 +92595,12 @@
           "openWorldHint": false,
           "readOnlyHint": true
         },
-        "description": "List the RIG tiers (key, rubric, label, ensurer, sort_order).",
+        "description": "List the RIIG tiers (key, rubric, label, ensurer, sort_order).",
         "inputSchema": {
-          "$id": "https://firehorse.design/schemas/operations/firehorse.rig.tiers.list/input.json",
+          "$id": "https://firehorse.design/schemas/operations/firehorse.riig.tiers.list/input.json",
           "$schema": "https://json-schema.org/draft/2020-12/schema",
           "additionalProperties": false,
-          "description": "List the RIG tiers (key, rubric, label, ensurer, sort_order).",
+          "description": "List the RIIG tiers (key, rubric, label, ensurer, sort_order).",
           "properties": {
             "personId": {
               "description": "Filled by the doors from the signed-in person.",
@@ -92608,19 +92608,19 @@
               "x-semantic-type": "long_text"
             }
           },
-          "title": "List RIG tiers (input)",
+          "title": "List RIIG tiers (input)",
           "type": "object",
-          "x-capability": "firehorse_rig_tiers",
+          "x-capability": "firehorse_riig_tiers",
           "x-lifecycle": "live",
-          "x-operation": "firehorse.rig.tiers.list",
+          "x-operation": "firehorse.riig.tiers.list",
           "x-version": 1
         },
-        "name": "firehorse_rig_tiers_list",
+        "name": "firehorse_riig_tiers_list",
         "outputSchema": {
-          "$id": "https://firehorse.design/schemas/operations/firehorse.rig.tiers.list/output.json",
+          "$id": "https://firehorse.design/schemas/operations/firehorse.riig.tiers.list/output.json",
           "$schema": "https://json-schema.org/draft/2020-12/schema",
           "additionalProperties": false,
-          "description": "List the RIG tiers (key, rubric, label, ensurer, sort_order).",
+          "description": "List the RIIG tiers (key, rubric, label, ensurer, sort_order).",
           "properties": {
             "items": {
               "items": {
@@ -92672,14 +92672,14 @@
             "items",
             "source"
           ],
-          "title": "List RIG tiers (output)",
+          "title": "List RIIG tiers (output)",
           "type": "object",
-          "x-capability": "firehorse_rig_tiers",
+          "x-capability": "firehorse_riig_tiers",
           "x-lifecycle": "live",
-          "x-operation": "firehorse.rig.tiers.list",
+          "x-operation": "firehorse.riig.tiers.list",
           "x-version": 1
         },
-        "title": "List RIG tiers"
+        "title": "List RIIG tiers"
       }
     },
     {

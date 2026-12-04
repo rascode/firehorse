@@ -5,7 +5,7 @@
 //     Where it's used, About; Rascode, 2026-11-28);
 //   - the interface pair inside Code, API then MCP, and the code panel's API and MCP tabs;
 //   - a do and a don't side by side, the don't inert;
-//   - a rule link resolving to its rule on the RIG page;
+//   - a rule link resolving to its rule on the RIIG page;
 //   - the page's JSON (/segments/fields/FLD.json) matching what the page shows;
 //   - the levers reaching the live specimens;
 //   - axe-core finds no violation in the template (the failing examples, inert by design, are left out).
@@ -88,10 +88,10 @@ ok(ex.why && ex.code && ex.drawn, `${ex.rule}: a do and a don't, each drawn live
 ok(ex.side, "the do and the don't sit side by side at 1440");
 ok(ex.inert, "the failing example is inert");
 
-// A rule link resolves to that rule on the RIG page.
+// A rule link resolves to that rule on the RIIG page.
 const link = await page.$eval(`${story} [data-cv-rule-link]`, (a) => ({ href: a.getAttribute("href"), rule: a.closest("[data-cv-rule]").dataset.cvRule }));
 await open(link.href);
-const target = await page.$eval(`#${new URL(link.href, base).hash.slice(1)}`, (el) => el.dataset.rigKey).catch(() => null);
+const target = await page.$eval(`#${new URL(link.href, base).hash.slice(1)}`, (el) => el.dataset.riigKey).catch(() => null);
 ok(target === link.rule, `the rule link ${link.href} lands on ${link.rule}`);
 await open(FIELD_PAGE);
 
