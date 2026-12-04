@@ -324,6 +324,7 @@
     "private-check": "node scripts/private-check.mjs"
   },
   "devDependencies": {
+    "@rascode/names": "workspace:*",
     "ajv": "^8.20.0",
     "axe-core": "^4.14.1",
     "browserslist": "4.29.5",

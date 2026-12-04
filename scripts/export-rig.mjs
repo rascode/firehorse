@@ -10,6 +10,8 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { helmJson, writeExport } from "./helm-read.mjs";
 import { buildExport } from "./linters/seed-data.mjs";
+// Platform names are tokens in Helm text ({name.riig.short}), filled here like the bindings (plan 68.1).
+import { fillNamesDeep } from "@rascode/names";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const out = join(root, "site/rig-rules.json");
@@ -95,5 +97,6 @@ if (helm.data) {
   data = { ...seed, source: "seed" };
   console.warn(`export-rig: Helm not read (${helm.error}); writing from the in-repo seed`);
 }
+data = fillNamesDeep(data);
 writeExport(out, data, writeFileSync);
 console.log(`export-rig: ${data.rules.length} rules from ${data.source} → site/rig-rules.json`);
