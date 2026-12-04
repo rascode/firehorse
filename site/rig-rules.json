@@ -1,6 +1,6 @@
 {
   "note": "RIG export. Hierarchy: l(int)er → rule → standard; facets subscribe units. Facet keys: {level} or {level}.{descendant…}.",
-  "exported_at": "2026-12-04T05:08:33.058Z",
+  "exported_at": "2026-12-04T06:07:49.828Z",
   "key_grammar": "rig.{tier_key}.{slug}; facets {recording_level}[.{ns}.{slug}]",
   "facet_key_grammar": "{level} or {level}.{descendant…} (same inheritance model as levers)",
   "hierarchy": [
@@ -4250,7 +4250,7 @@
       "description": "Every unit, page and flow is obvious at a glance: known values are filled, defaults are chosen, and there is one clear next step.",
       "ensures": "Ensures that people never have to stop and work out what something is or what to do next",
       "human_body": "The second assertion after Agnostic first, about our clients first. A client defines their business, avatar, description, facets and tone once, and every surface stays current from that one definition; their agent, if they have hired one, scouts for drift and fixes it, asking only for a yes. A person should understand any screen without reading instructions: labels say what things are, the primary action is obvious, known values are pre-filled, defaults are chosen and visible, decisions are choices with a recommended option. Anything that makes someone stop and puzzle is a defect.",
-      "agent_body": "Before shipping a unit, page or flow: pre-fill what is known, pick and show defaults, give one clear primary action, phrase questions as choices with a recommendation, and remove anything a person would have to work out. Flag instructions that explain what a better design would make obvious. Questions to Rascode get better every thread: log each one, and each rephrase as before and after (agent rule Learn how Rascode wants to be asked). Never ask a person to do a step an agent can do for them: RIG 5.27, Do it for me.",
+      "agent_body": "Before shipping a unit, page or flow: pre-fill what is known, pick and show defaults, give one clear primary action, phrase questions as choices with a recommendation, and remove anything a person would have to work out. Flag instructions that explain what a better design would make obvious. Questions to Rascode get better every thread: log each one, and each rephrase as before and after (agent rule Learn how Rascode wants to be asked). Never ask a person to do a step an agent can do for them: RIG 5.27, Do it for me. End every reply with where we are and a way forward: RIG 5.28, No dead ends.",
       "check": {
         "kind": "registry_only"
       },
@@ -4386,6 +4386,38 @@
           "title": "ARIA Authoring Practices Guide: Listbox Pattern",
           "source_url": "https://www.w3.org/WAI/ARIA/apg/patterns/listbox/",
           "page_url": null
+        }
+      ],
+      "facets": []
+    },
+    {
+      "key": "rig.interaction.no_dead_ends",
+      "rubric_id": "5.28",
+      "tier_key": "interaction",
+      "title": "No dead ends",
+      "description": "Every reply ends with where the work stands and a way forward: options to pick from, ready to close, or blockers each with a way around them.",
+      "ensures": "Ensures that Rascode always knows the next move when he reaches the end of a reply",
+      "human_body": "Rascode, Fri, Dec 4, 2026: at the end of a reply, from Claude or any other agent, he wants to know where we are and what we do next, or that we are ready to close. Part of Don't make me think (RIG 5.26).\n\nEvery reply ends with two things:\n\n1. Where we are: one plain line on what is done.\n2. An outlet, one of three:\n   - Next steps: options to pick from, one marked recommended, asked as an interactive prompt.\n   - Ready to close: nothing is left to do, and the reply says so.\n   - Blockers: what is stopping the work, each with at least one way around it.\n\nA reply never ends on a bare summary, a bare blocker or an instruction with no choice. Even a blocker gets outlets: the fix, who makes it and where, and what can go on meanwhile. Fix blocks head on (RIG 6.39) says how to handle the blocker itself.",
+      "agent_body": "End every reply with two parts. (1) Where we are: one plain line on what is done. (2) Exactly one outlet: (a) next steps, as options in the question dialog with one marked recommended; (b) ready to close, stated plainly when nothing is left to do; or (c) blockers, each named with its cause and at least one way around it (the fix and where it is made, an alternative Rascode can pick, or the work that can continue meanwhile), asked in the question dialog. Never end on a bare summary, a bare blocker or an instruction with no choice. Applies to every agent and every long report, review or relay result. Part of Don't make me think (RIG 5.26); blockers follow Fix blocks head on (RIG 6.39). Twin of agent.agents.no-dead-ends.",
+      "check": {
+        "kind": "registry_only"
+      },
+      "severity": "error",
+      "status": "active",
+      "owner_level_key": "templates",
+      "linter_pack": "05-interaction",
+      "enforcer_ref": "",
+      "sort_order": 28,
+      "standards": [
+        {
+          "rule_key": "rig.interaction.no_dead_ends",
+          "reference_key": "dont-make-me-think",
+          "cite_role": "primary",
+          "sort_order": 1,
+          "note": "The parent idea: a reader should never have to work out what to do next.",
+          "title": "Don't Make Me Think",
+          "source_url": "https://sensible.com/dont-make-me-think/",
+          "page_url": "/references/books/dont-make-me-think/"
         }
       ],
       "facets": []
@@ -6496,6 +6528,16 @@
       "title": "WCAG 2.2 SC 4.1.2: Name, Role, Value",
       "source_url": "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html",
       "page_url": null
+    },
+    {
+      "rule_key": "rig.interaction.no_dead_ends",
+      "reference_key": "dont-make-me-think",
+      "cite_role": "primary",
+      "sort_order": 1,
+      "note": "The parent idea: a reader should never have to work out what to do next.",
+      "title": "Don't Make Me Think",
+      "source_url": "https://sensible.com/dont-make-me-think/",
+      "page_url": "/references/books/dont-make-me-think/"
     },
     {
       "rule_key": "rig.interaction.required_states",

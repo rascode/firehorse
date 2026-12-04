@@ -11,7 +11,7 @@
   "icon": "book-open",
   "summary": [
     { "value": "6", "label": "Tiers", "blurb": "Foundations through Stewardship." },
-    { "value": "115", "label": "Rules", "blurb": "Each with human, agent and machine check copy." },
+    { "value": "116", "label": "Rules", "blurb": "Each with human, agent and machine check copy." },
     { "value": "SDLC", "label": "Loop", "blurb": "Design → rule → lint → ship — one contract." }
   ]
 }-->
@@ -151,6 +151,17 @@ The person decides; the agent does the work. When a step needs the person's appr
 The example that made the rule: three updated skills were ready for Rascode's Claude account. The agent sent three files and asked him to download each one and upload it in his settings. The agent could have sent three approval cards instead, so Rascode only had to approve, approve, approve.
 
 A step only the person can take, such as a sign-in, a payment or a permission prompt, still goes to them: as one clear action with a direct link, never as a list of chores.</span><p class="fh-body-sm fh-muted" style="margin-block-start: var(--fh-gap-bound)">Ensures that a person spends effort only on decisions, never on steps an agent could have done for them</p><p class="fh-body-sm fh-muted"><code>rig.interaction.do_it_for_me</code> · 05-interaction · owner templates</p><p class="fh-body-sm fh-muted" style="margin-block-start: var(--fh-gap-bound)"><b>Standards.</b> <span class="fh-chips fh-chips--wrap"><span class="fh-chip" data-cite="primary" title="Don't Make Me Think: The parent idea: remove every step a person would have to work out or do for themselves."><a href="/references/books/dont-make-me-think/" data-fh-release-for="/references/books/dont-make-me-think/" data-fh-release-as="text">Don't Make Me Think</a></span></span></p></li>
+<li id="rig-5-28" data-rig-key="rig.interaction.no_dead_ends"><b>RIG · 5.28 · No dead ends.</b> <span>Rascode, Fri, Dec 4, 2026: at the end of a reply, from Claude or any other agent, he wants to know where we are and what we do next, or that we are ready to close. Part of Don't make me think (RIG 5.26).
+
+Every reply ends with two things:
+
+1. Where we are: one plain line on what is done.
+2. An outlet, one of three:
+   - Next steps: options to pick from, one marked recommended, asked as an interactive prompt.
+   - Ready to close: nothing is left to do, and the reply says so.
+   - Blockers: what is stopping the work, each with at least one way around it.
+
+A reply never ends on a bare summary, a bare blocker or an instruction with no choice. Even a blocker gets outlets: the fix, who makes it and where, and what can go on meanwhile. Fix blocks head on (RIG 6.39) says how to handle the blocker itself.</span><p class="fh-body-sm fh-muted" style="margin-block-start: var(--fh-gap-bound)">Ensures that Rascode always knows the next move when he reaches the end of a reply</p><p class="fh-body-sm fh-muted"><code>rig.interaction.no_dead_ends</code> · 05-interaction · owner templates</p><p class="fh-body-sm fh-muted" style="margin-block-start: var(--fh-gap-bound)"><b>Standards.</b> <span class="fh-chips fh-chips--wrap"><span class="fh-chip" data-cite="primary" title="Don't Make Me Think: The parent idea: a reader should never have to work out what to do next."><a href="/references/books/dont-make-me-think/" data-fh-release-for="/references/books/dont-make-me-think/" data-fh-release-as="text">Don't Make Me Think</a></span></span></p></li>
 </ol>
         </div>
       </div>
