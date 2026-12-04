@@ -10,12 +10,20 @@
       "namespace": "action"
     },
     {
+      "key": "riig_rules.strength.error",
+      "namespace": "strength"
+    },
+    {
       "key": "settings",
       "namespace": "layer"
     },
     {
       "key": "operations.action.create",
       "namespace": "action"
+    },
+    {
+      "key": "riig_rules.strength.warn",
+      "namespace": "strength"
     },
     {
       "key": "segments",
@@ -28,6 +36,10 @@
     {
       "key": "operations.action.update",
       "namespace": "action"
+    },
+    {
+      "key": "riig_rules.strength.info",
+      "namespace": "strength"
     },
     {
       "key": "components",
