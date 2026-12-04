@@ -1,6 +1,6 @@
 {
   "note": "RIIG export. Hierarchy: l(int)er → rule → standard; facets subscribe units. Facet keys: {level} or {level}.{descendant…}.",
-  "exported_at": "2026-12-04T17:20:42.658Z",
+  "exported_at": "2026-12-04T17:51:15.890Z",
   "key_grammar": "riig.{tier_key}.{slug}; facets {recording_level}[.{ns}.{slug}]",
   "facet_key_grammar": "{level} or {level}.{descendant…} (same inheritance model as levers)",
   "hierarchy": [
@@ -4897,7 +4897,7 @@
       "rubric_id": "6.39",
       "tier_key": "stewardship",
       "title": "Fix blocks head on",
-      "description": "When something stops the work, stop, find the cause, fix it at its source and record it; never bypass it.",
+      "description": "Retired Dec 4, 2026: merged into RIIG 6.55, The juice is worth the squeeze. When something stops the work, stop, find the cause, fix it at its source and record it; never bypass it.",
       "ensures": "Ensures that problems are resolved once at their source instead of returning in another form",
       "human_body": "A refused command, a failing check or a missing permission is information. Name the cause plainly, propose the fix and where it is made, record it, and resolve it. A workaround hides the problem and it comes back. Every closeout (EOT) lists each block and each failed or stuck Claude run: what was being attempted, the root cause, the fix at the source and where it is made, and its status. A block seen in an earlier closeout is marked REPEATED and is fixed in that thread or given its own Helm idea before the thread closes; it is never just listed again. Every error is an opportunity for enhancement and efficiency, not an issue: each one, the agent's own included, ends in a root fix (a script, a check or a rule) so it never costs time, tokens or loops again.",
       "agent_body": "On any block: stop; state the cause; ask with the fix as the recommended option and where it is made (app setting, CLI or runner permission, key, account, configuration); record it as a note; never switch tools or paths to get past it unless the owner chooses that. List every block, cause, fix and status in the closeout.",
@@ -4905,7 +4905,7 @@
         "kind": "registry_only"
       },
       "severity": "error",
-      "status": "active",
+      "status": "retired",
       "owner_level_key": "settings",
       "linter_pack": "06-stewardship",
       "enforcer_ref": "",
@@ -5705,6 +5705,69 @@
           "page_url": "/references/books/atomic-habits/"
         }
       ],
+      "facets": []
+    },
+    {
+      "key": "riig.stewardship.focus_first",
+      "rubric_id": "6.53",
+      "tier_key": "stewardship",
+      "title": "Focus first and foremost",
+      "description": "Finish the task in front of you before starting another; a new idea that comes up midway is saved in one step, then the work goes back to the task.",
+      "ensures": "Ensures that work gets finished and that no idea is lost while it does",
+      "human_body": "Rascode, Fri, Dec 4, 2026: focus first and foremost.\n\n\"You can't hit a target that you do not see.\" (Rascode)\n\nIt tags along with older lines on the same idea:\n- \"You can't hit a target you cannot see, and you cannot see a target you do not have.\" (Zig Ziglar)\n- \"In the long run, men hit only what they aim at.\" (Henry David Thoreau)\n- \"You can't hit what you can't see.\" (a baseball saying from about 1907, told of Walter Johnson's pitching)\n\nOne task at a time. The task in front of you is finished, or stopped on purpose with a note on where it stands, before the next one begins.\n\nNew ideas will come up midway. Do not chase them and do not drop them:\n\n1. Save the idea in one step, in the person's own words, on the Helm idea it belongs to.\n2. Go back to the task.\n3. Offer the saved ideas as next steps when the task is done (RIIG 5.28, No dead ends).\n\nSaving takes a minute; chasing takes the evening. Works with Clean up on aisle yesterday (RIIG 6.52), which sets the first task of the day.\n\nClaude's take (Rascode asked for it, Fri, Dec 4, 2026):\n\n- Saving has to be faster than chasing. If parking an idea takes more than a few seconds, people chase it instead. One step, one place, every time.\n- Not every new idea is a side idea. If it changes the goal of the task in front of you, the target has moved: stop and re-aim on purpose rather than finishing the wrong thing well.\n- Parked ideas go stale unless someone looks at them. The options at the end of each task are that look, and Clean up on aisle yesterday (RIIG 6.52) is the second.\n- For agents, the usual slip is the \"while I'm here\" fix: a small unrelated edit that rides along in the current change. It is a side task like any other; park it.",
+      "agent_body": "Work on one task at a time. Finish the current task, or stop it on purpose with one line on where it stands, before starting another. When a new idea, request or side issue comes up midway: (1) save it in one step as a remark on the matching Helm idea, in the requester's own words, with a full link; (2) return to the current task without acting on it; (3) list the saved items as options when the task ends (RIIG 5.28, No dead ends). Switch tasks midway only when Rascode says so in the dialog, or when a block makes the current task impossible (RIIG 6.55, The juice is worth the squeeze). Treat a \"while I'm here\" fix (an unrelated edit, cleanup or refactor) as a side task: park it; never slip it into the current change. If a new idea changes the current task's goal, it is not a side idea: stop, say so, and ask Rascode which target to aim at. Twin of agent.agents.focus-first.",
+      "check": {
+        "kind": "registry_only"
+      },
+      "severity": "warn",
+      "status": "active",
+      "owner_level_key": "settings",
+      "linter_pack": "06-stewardship",
+      "enforcer_ref": "",
+      "sort_order": 53,
+      "standards": [],
+      "facets": []
+    },
+    {
+      "key": "riig.stewardship.guard_your_time",
+      "rubric_id": "6.54",
+      "tier_key": "stewardship",
+      "title": "Guard your most precious resource: time",
+      "description": "Every plan is cut into time blocks, each with a goal, a length and one focus, and each ends with a check on where the work stands.",
+      "ensures": "Ensures that work fits the time given to it and gets finished",
+      "human_body": "Rascode, Fri, Dec 4, 2026: guard your most precious resource: time.\n\nWork conforms to the time allotted. You must set limits. Without them, work never gets done. When you put boundaries around your output, you make that output real, and often, against the odds and the logic, the plan comes together just as you architected it. (Rascode)\n\nThe same idea, from others:\n- \"Work expands so as to fill the time available for its completion.\" (C. Northcote Parkinson, The Economist, 1955)\n- \"Work contracts to fit in the time we give it.\" (Mark Horstman's corollary)\n\nEvery plan is cut into time blocks. Each block has four parts:\n\n1. Goal: what done looks like.\n2. Length: how long the block runs, for example 45 minutes.\n3. Focus: the one task the block is for (RIIG 6.53, Focus first and foremost).\n4. Check at the end: when time is up, the work is done, extended once on purpose, or parked with a note on where it stands.\n\nClaude's take (Rascode asked for it, Fri, Dec 4, 2026):\n\n- The check at the end matters more than the length. A limit nobody checks is decoration; the check turns the time into a decision.\n- Estimates run short. People reliably underrate how long work takes (the planning fallacy). So treat the first blocks as measurements: write down planned and actual length, and size the next plan from the actuals.\n- For agents, the scarce time is not the agent's. It is Rascode's attention. An agent's block should end where Rascode needs to see or decide something, not where the agent gets tired.\n- A tight limit tempts quiet corner-cutting. When a block ends short of the goal, say what was cut; never ship less and call it done.",
+      "agent_body": "Cut every plan into time blocks. Give each block a goal (what done looks like), a length (for example 45 minutes) and one focus (one task; RIIG 6.53, Focus first and foremost). When a block's time is up, check and say which of three it is: done; extended once, on purpose, with a new length; or parked, with one line on where it stands. Show plans to Rascode as a list of blocks with all four parts. Log each block's planned and actual length, and size the next plan from the actuals. End a block where Rascode needs to see or decide something. When a block ends short of its goal, name what was cut; never call reduced work done. Twin of agent.agents.guard-your-time.",
+      "check": {
+        "kind": "registry_only"
+      },
+      "severity": "warn",
+      "status": "active",
+      "owner_level_key": "settings",
+      "linter_pack": "06-stewardship",
+      "enforcer_ref": "",
+      "sort_order": 54,
+      "standards": [],
+      "facets": []
+    },
+    {
+      "key": "riig.stewardship.juice_worth_the_squeeze",
+      "rubric_id": "6.55",
+      "tier_key": "stewardship",
+      "title": "The juice is worth the squeeze",
+      "description": "Do the hard thing up front: fix each problem at its source when it arrives, and do each setup once, so the payoff compounds downstream.",
+      "ensures": "Ensures that problems are fixed once, everywhere and for good, and that one-time setup frees every later job from repeating it",
+      "human_body": "Rascode, Fri, Dec 4, 2026: the juice is worth the squeeze.\n\nIt is worth taking the time to do the hard thing on the front end, because it pays dividends on the back end. A fix made now can feel like it is putting you behind your target date. In the long run it saves time and money, and the savings compound. So do it now; don't put it off if you don't need to. Don't paper over it or whistle past the graveyard. Fix it once, you fix it everywhere, you fix it forever, and that problem never arises again. (Rascode)\n\nThe same idea, from others:\n- \"An ounce of prevention is worth a pound of cure.\" (Benjamin Franklin, 1735)\n- \"A stitch in time saves nine.\" (English proverb)\n\nThe rule has three parts.\n\n1. Fix problems as they arrive. A defect, a failing check or a recurring annoyance is fixed at its source when it shows up, not later. Then look for the same problem elsewhere and fix it there too, and add a check so it cannot come back (RIIG 6.36, Define once).\n\n2. Fix blocks head on; never work around them. When something stops the work (a command is refused, a tool or page fails, access is denied, a check fails, a site won't load), stop. Name the cause in plain words, propose the fix and say exactly where it is made, record it on the idea it belongs to, and resolve it. A workaround hides the problem and it comes back. (This part was RIIG 6.39, Fix blocks head on.)\n\n3. Do the setup once. For a system that needs heavy integration or daily operation, do the setup work one time, with an agent guiding: sign in once, create the application, the keys, the billing and the access an agent needs, and hand that access to the agent you authorize. From then on, new keys, new users and billing changes flow downstream without you (RIIG 5.27, Do it for me). Two hours of fumbling through documentation, once per system, is the squeeze; every job after it is the juice.\n\nClaude's take (Rascode asked for it, Fri, Dec 4, 2026):\n\n- This and Focus first (RIIG 6.53) meet at one question: will it come back? A problem that will recur or that blocks the task gets fixed now. A new idea gets parked. A fix bigger than the current block gets its own block (RIIG 6.54), named, not slipped in.\n- Do the arithmetic, briefly. How often will this bite, and what does each bite cost, against what the fix costs once? Most recurring problems pay back within weeks. A true one-off may not, and saying so is allowed.\n- \"Forever\" takes a check. A fix without a linter rule, audit or test is a fix until the next person repeats the mistake. The check is what makes it permanent.\n- Setup once, safely. Access handed to an agent goes into the keys library, scoped to the least the job needs, with an owner and a renewal date, and never pasted into a chat. Broad keys turn one-time effort into one-time risk; scoped keys keep the juice without the spill.",
+      "agent_body": "Do the hard thing up front. (1) Fix problems as they arrive: when a defect, failing check or recurring annoyance shows up, fix it at its source now, search for the same problem elsewhere and fix every instance, and add a check (linter rule, audit or test) so it cannot return (RIIG 6.36, Define once). If the fix is bigger than the current time block, give it its own block (RIIG 6.54) and say so; a new idea that is not a problem is parked (RIIG 6.53). (2) Fix blocks head on: on any block (refused command, failing tool or page, denied access, failing check), stop; state the cause in plain words; ask Rascode in the dialog with the fix as the recommended option and where it is made (Claude app setting, CLI or runner permission, key in the keys library, account or plan, Helm configuration); record the block as a note on its idea; never switch tools, paths or commands to get past it unless Rascode picks that. Every closeout (EOT) lists each block with its cause, fix and status. (3) Do the setup once: when a task needs repeated access to a system, propose a one-time setup that Rascode does once with you guiding (application, scoped keys, billing, agent access), store the keys in the keys library with the least scope the work needs, and use that access for every later job instead of asking him to repeat steps (RIIG 5.27, Do it for me). Never ask for keys or passwords in a chat. Twin of agent.agents.juice-worth-the-squeeze; replaces RIIG 6.39.",
+      "check": {
+        "kind": "registry_only"
+      },
+      "severity": "error",
+      "status": "active",
+      "owner_level_key": "settings",
+      "linter_pack": "06-stewardship",
+      "enforcer_ref": "",
+      "sort_order": 55,
+      "standards": [],
       "facets": []
     }
   ],
