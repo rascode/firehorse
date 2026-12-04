@@ -1,6 +1,6 @@
 {
   "note": "RIG export. Hierarchy: l(int)er → rule → standard; facets subscribe units. Facet keys: {level} or {level}.{descendant…}.",
-  "exported_at": "2026-12-04T00:00:54.305Z",
+  "exported_at": "2026-12-04T00:14:15.790Z",
   "key_grammar": "rig.{tier_key}.{slug}; facets {recording_level}[.{ns}.{slug}]",
   "facet_key_grammar": "{level} or {level}.{descendant…} (same inheritance model as levers)",
   "hierarchy": [
@@ -4720,6 +4720,27 @@
       "linter_pack": "06-stewardship",
       "enforcer_ref": "",
       "sort_order": 48,
+      "standards": [],
+      "facets": []
+    },
+    {
+      "key": "rig.stewardship.every_rule_reaches_its_agents",
+      "rubric_id": "6.49",
+      "tier_key": "stewardship",
+      "title": "Every rule reaches its agents",
+      "description": "A rule for agents is written in Helm, placed in an agent file in the same change, and the agent files are rebuilt from Helm; nothing is written into CLAUDE.md, AGENTS.md or the Cursor rules by hand.",
+      "ensures": "Ensures that Rascode says a rule once and every agent follows it from the next thread on",
+      "human_body": "When you add a rule, it goes into Helm (Configurations › Agents) and is placed in the file agents read, then CLAUDE.md and AGENTS.md are rebuilt from Helm. A commit is refused while those files differ from Helm or while a rule is placed nowhere, so a rule can never sit in Helm unread again.",
+      "agent_body": "For every new or changed agent rule, in one change: (1) write it in Helm (devops.code_rules, through a migration), never in CLAUDE.md, AGENTS.md, .cursor/rules or platform/docs/agents, which are generated; (2) place it with devops.agent_config_rules in the right section of the right output (AGENTS.md for every agent, CLAUDE.md for Claude only); (3) run pnpm agent-docs:build in namespaces/rascode/helm/web and commit the regenerated files with the migration; (4) pnpm agent-docs:check must pass: it fails when a file differs from Helm or an active agent rule is placed in no output, and the pre-commit hook runs it whenever agent files or migrations are committed. A RIG rule that changes how agents work gets its agent twin the same way. Twin of agent.agents.every-rule-reaches-its-agents.",
+      "check": {
+        "kind": "registry_only"
+      },
+      "severity": "error",
+      "status": "active",
+      "owner_level_key": "settings",
+      "linter_pack": "06-stewardship",
+      "enforcer_ref": "",
+      "sort_order": 49,
       "standards": [],
       "facets": []
     }
