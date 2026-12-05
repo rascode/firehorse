@@ -68,6 +68,24 @@
       ]
     },
     {
+      "key": "color_scheme",
+      "label": "Color scheme",
+      "kind": "choice",
+      "description": "Dark or light.",
+      "options": [
+        {
+          "value": "dark",
+          "label": "Dark",
+          "tone": "neutral"
+        },
+        {
+          "value": "light",
+          "label": "Light",
+          "tone": "accent"
+        }
+      ]
+    },
+    {
       "key": "crypto_currency",
       "label": "Crypto currency",
       "kind": "code",
@@ -85,6 +103,623 @@
         {
           "value": "SOL",
           "label": "Solana"
+        }
+      ]
+    },
+    {
+      "key": "design.asset_role",
+      "label": "Design asset role",
+      "kind": "choice",
+      "description": "What a file a canvas version needs is for.",
+      "options": [
+        {
+          "value": "stylesheet",
+          "label": "Stylesheet",
+          "tone": "teal"
+        },
+        {
+          "value": "image",
+          "label": "Image",
+          "tone": "violet"
+        },
+        {
+          "value": "font",
+          "label": "Font",
+          "tone": "fuchsia"
+        },
+        {
+          "value": "runtime",
+          "label": "Runtime",
+          "tone": "orange",
+          "description": "The canvas type's runtime, pinned with the version, served only into the sandboxed board frame."
+        }
+      ]
+    },
+    {
+      "key": "design.board_action",
+      "label": "Board action",
+      "kind": "choice",
+      "description": "The operation a board designs, when it designs one.",
+      "options": [
+        {
+          "value": "create",
+          "label": "Create",
+          "tone": "teal"
+        },
+        {
+          "value": "edit",
+          "label": "Edit",
+          "tone": "violet"
+        },
+        {
+          "value": "delete",
+          "label": "Delete",
+          "tone": "fuchsia"
+        },
+        {
+          "value": "archive",
+          "label": "Archive",
+          "tone": "neutral"
+        },
+        {
+          "value": "cancel",
+          "label": "Cancel",
+          "tone": "orange"
+        },
+        {
+          "value": "log",
+          "label": "Log",
+          "tone": "accent"
+        }
+      ]
+    },
+    {
+      "key": "design.board_kind",
+      "label": "Board kind",
+      "kind": "choice",
+      "description": "The surface a board shows (D0 board kinds v1).",
+      "options": [
+        {
+          "value": "screen",
+          "label": "Screen",
+          "tone": "teal",
+          "description": "A whole screen of the app."
+        },
+        {
+          "value": "sheet",
+          "label": "Sheet",
+          "tone": "violet",
+          "description": "A record sheet over a screen."
+        },
+        {
+          "value": "menu",
+          "label": "Menu",
+          "tone": "fuchsia",
+          "description": "A menu opened over a screen."
+        },
+        {
+          "value": "form",
+          "label": "Form",
+          "tone": "orange",
+          "description": "A form to create or change a record."
+        },
+        {
+          "value": "confirm",
+          "label": "Confirm",
+          "tone": "accent",
+          "description": "A confirmation before a change that is hard to take back."
+        },
+        {
+          "value": "state",
+          "label": "State",
+          "tone": "teal",
+          "description": "A screen in one of its states (recording, activity, empty)."
+        },
+        {
+          "value": "interaction",
+          "label": "Interaction",
+          "tone": "violet",
+          "description": "A gesture and what it opens (hold, swipe)."
+        },
+        {
+          "value": "pattern",
+          "label": "Pattern",
+          "tone": "neutral",
+          "description": "A shared pattern other boards import."
+        }
+      ]
+    },
+    {
+      "key": "design.canvas_status",
+      "label": "Canvas status",
+      "kind": "status",
+      "description": "Where a design canvas stands: drafted, in review, approved, replaced by a newer canvas, archived.",
+      "options": [
+        {
+          "value": "draft",
+          "label": "Draft",
+          "tone": "amber",
+          "state": "waiting"
+        },
+        {
+          "value": "in_review",
+          "label": "In review",
+          "tone": "sky",
+          "state": "moving"
+        },
+        {
+          "value": "approved",
+          "label": "Approved",
+          "tone": "lime",
+          "state": "done"
+        },
+        {
+          "value": "superseded",
+          "label": "Superseded",
+          "tone": "neutral",
+          "state": "ended"
+        },
+        {
+          "value": "archived",
+          "label": "Archived",
+          "tone": "neutral",
+          "state": "ended"
+        }
+      ]
+    },
+    {
+      "key": "design.gate_verdict",
+      "label": "Gate verdict",
+      "kind": "status",
+      "description": "What a gate decided about a canvas version.",
+      "options": [
+        {
+          "value": "pending",
+          "label": "Pending",
+          "tone": "amber",
+          "state": "waiting",
+          "description": "Not decided yet."
+        },
+        {
+          "value": "changes_asked",
+          "label": "Changes asked",
+          "tone": "amber",
+          "state": "waiting",
+          "description": "Sent back with changes to make."
+        },
+        {
+          "value": "passed",
+          "label": "Approved",
+          "tone": "lime",
+          "state": "done",
+          "description": "This version is the reference."
+        },
+        {
+          "value": "failed",
+          "label": "Not approved",
+          "tone": "rose",
+          "state": "failed"
+        },
+        {
+          "value": "waived",
+          "label": "Waived",
+          "tone": "neutral",
+          "state": "ended"
+        }
+      ]
+    },
+    {
+      "key": "design.link_kind",
+      "label": "Design link kind",
+      "kind": "choice",
+      "description": "What a canvas or version is linked to.",
+      "options": [
+        {
+          "value": "idea",
+          "label": "Idea",
+          "tone": "teal"
+        },
+        {
+          "value": "relay",
+          "label": "Relay",
+          "tone": "violet"
+        },
+        {
+          "value": "plan_doc",
+          "label": "Plan doc",
+          "tone": "fuchsia"
+        },
+        {
+          "value": "application",
+          "label": "Application",
+          "tone": "orange"
+        },
+        {
+          "value": "mood_board",
+          "label": "Mood board",
+          "tone": "accent"
+        },
+        {
+          "value": "prompt",
+          "label": "Prompt",
+          "tone": "neutral"
+        }
+      ]
+    },
+    {
+      "key": "design.node_kind",
+      "label": "Board node kind",
+      "kind": "choice",
+      "description": "What a node of a design board is: an element, an import of another board, or a template directive.",
+      "options": [
+        {
+          "value": "element",
+          "label": "Element",
+          "tone": "teal",
+          "description": "An HTML element. Coverage counts these only."
+        },
+        {
+          "value": "import",
+          "label": "Import",
+          "tone": "violet",
+          "description": "A dc-import of another board."
+        },
+        {
+          "value": "directive",
+          "label": "Directive",
+          "tone": "neutral",
+          "description": "An sc-if or sc-for directive."
+        }
+      ]
+    },
+    {
+      "key": "design.node_status",
+      "label": "Board node status",
+      "kind": "status",
+      "description": "Whether a board node is drawn by a Firehorse code, a candidate, nothing (raw), or is document scaffolding.",
+      "options": [
+        {
+          "value": "firehorse",
+          "label": "Firehorse",
+          "tone": "lime",
+          "state": "done",
+          "description": "Drawn by a Firehorse code."
+        },
+        {
+          "value": "candidate",
+          "label": "Candidate",
+          "tone": "amber",
+          "state": "waiting",
+          "description": "Drawn by a candidate (local:<block>)."
+        },
+        {
+          "value": "raw",
+          "label": "Raw",
+          "tone": "rose",
+          "state": "failed",
+          "description": "Drawn by neither: a lint failure."
+        },
+        {
+          "value": "scaffold",
+          "label": "Scaffold",
+          "tone": "neutral",
+          "state": "ended",
+          "description": "Document scaffolding; left out of coverage."
+        }
+      ]
+    },
+    {
+      "key": "design.platform",
+      "label": "Design platform",
+      "kind": "choice",
+      "description": "What a canvas designs for.",
+      "options": [
+        {
+          "value": "ios",
+          "label": "iOS",
+          "tone": "teal"
+        },
+        {
+          "value": "web",
+          "label": "Web",
+          "tone": "violet"
+        },
+        {
+          "value": "print",
+          "label": "Print",
+          "tone": "orange"
+        },
+        {
+          "value": "any",
+          "label": "Any",
+          "tone": "neutral"
+        }
+      ]
+    },
+    {
+      "key": "firehorse.cardinality",
+      "label": "Slot cardinality",
+      "kind": "choice",
+      "description": "How many children a slot holds.",
+      "options": [
+        {
+          "value": "one",
+          "label": "One",
+          "tone": "teal",
+          "description": "The slot holds one child."
+        },
+        {
+          "value": "many",
+          "label": "Many",
+          "tone": "violet",
+          "description": "The slot holds any number of children, in order."
+        }
+      ]
+    },
+    {
+      "key": "firehorse.change_kind",
+      "label": "Change kind",
+      "kind": "choice",
+      "description": "The kind of change a variant version makes. Today only patch.",
+      "options": [
+        {
+          "value": "patch",
+          "label": "Patch",
+          "tone": "neutral"
+        }
+      ]
+    },
+    {
+      "key": "firehorse.composition_source",
+      "label": "Composition source",
+      "kind": "choice",
+      "description": "What a composition row was read from.",
+      "options": [
+        {
+          "value": "specimen",
+          "label": "Specimen",
+          "tone": "teal",
+          "description": "Read from a Firehorse specimen's markup."
+        },
+        {
+          "value": "sections",
+          "label": "Sections",
+          "tone": "violet",
+          "description": "Read from sections.json."
+        },
+        {
+          "value": "display_rules",
+          "label": "Display rules",
+          "tone": "fuchsia",
+          "description": "Read from the display-rules grid (a bound slot's Values variant)."
+        },
+        {
+          "value": "class_map",
+          "label": "Class map",
+          "tone": "orange",
+          "description": "Read from a class map (apps/helm-ios/design/class-map.json)."
+        },
+        {
+          "value": "manual",
+          "label": "Manual",
+          "description": "An edge a person made through the API or Helm; the Index sync leaves it alone.",
+          "live": true
+        }
+      ]
+    },
+    {
+      "key": "firehorse.display_context",
+      "label": "Display context",
+      "kind": "choice",
+      "description": "Where a field is drawn; the display-rules grid picks the Values variant per context.",
+      "options": [
+        {
+          "value": "cell",
+          "label": "Cell",
+          "tone": "teal",
+          "description": "A table or list row."
+        },
+        {
+          "value": "record",
+          "label": "Record",
+          "tone": "violet",
+          "description": "Label and value rows: the sidecar, a record table."
+        },
+        {
+          "value": "card",
+          "label": "Card",
+          "tone": "fuchsia",
+          "description": "A gallery, board or tile."
+        },
+        {
+          "value": "metric",
+          "label": "Metric",
+          "tone": "orange",
+          "description": "The big figure."
+        },
+        {
+          "value": "form",
+          "label": "Form",
+          "tone": "accent",
+          "description": "Editing."
+        }
+      ]
+    },
+    {
+      "key": "firehorse.layer",
+      "label": "Component layer",
+      "kind": "choice",
+      "ordinal": true,
+      "description": "Where a Firehorse component sits, in rank order: token 0, part 1, field 2, composite 3, section 4, template 5 (C0 section 1, Q5).",
+      "options": [
+        {
+          "value": "setting",
+          "label": "Setting",
+          "tone": "neutral",
+          "description": "Fireharchy rank 0. A value or decision. Never fills a slot."
+        },
+        {
+          "value": "segment",
+          "label": "Segment",
+          "tone": "teal",
+          "description": "Fireharchy rank 1. Core drawn piece."
+        },
+        {
+          "value": "field",
+          "label": "Field",
+          "tone": "sky",
+          "description": "Index intermediate rank 2. One value of one field type."
+        },
+        {
+          "value": "composite",
+          "label": "Composite",
+          "tone": "violet",
+          "description": "Fireharchy rank 3. Group of segments."
+        },
+        {
+          "value": "component",
+          "label": "Component",
+          "tone": "violet",
+          "description": "Fireharchy rank 4. Group of composites."
+        },
+        {
+          "value": "structure",
+          "label": "Structure",
+          "tone": "fuchsia",
+          "description": "Fireharchy rank 5. Group of components."
+        },
+        {
+          "value": "template",
+          "label": "Template",
+          "tone": "orange",
+          "description": "Fireharchy rank 6. Group of structures."
+        }
+      ]
+    },
+    {
+      "key": "firehorse.origin",
+      "label": "Component origin",
+      "kind": "choice",
+      "description": "Whether a component or token ships in Firehorse, is a candidate (local:<block>) waiting to be built, or is a local token Firehorse does not ship.",
+      "options": [
+        {
+          "value": "firehorse",
+          "label": "Firehorse",
+          "tone": "lime",
+          "description": "Ships in Firehorse under an Index code."
+        },
+        {
+          "value": "candidate",
+          "label": "Candidate",
+          "tone": "amber",
+          "description": "A component built locally (local:<block>) that Firehorse does not have yet. Components only."
+        },
+        {
+          "value": "local",
+          "label": "Local",
+          "tone": "rose",
+          "description": "A token defined locally that Firehorse does not ship. Tokens only."
+        }
+      ]
+    },
+    {
+      "key": "firehorse.platform",
+      "label": "Implementation platform",
+      "kind": "choice",
+      "description": "Where a component is implemented in code. Not design.platform, which is what a canvas designs for.",
+      "options": [
+        {
+          "value": "web",
+          "label": "Web",
+          "tone": "violet",
+          "description": "Firehorse CSS and HTML."
+        },
+        {
+          "value": "react",
+          "label": "React",
+          "tone": "sky"
+        },
+        {
+          "value": "swiftui",
+          "label": "SwiftUI",
+          "tone": "teal",
+          "description": "FireKit and the iOS apps."
+        }
+      ]
+    },
+    {
+      "key": "firehorse.token_tier",
+      "label": "Token tier",
+      "kind": "choice",
+      "description": "The tier of a Firehorse design token (dist/tokens.json).",
+      "options": [
+        {
+          "value": "primitives",
+          "label": "Primitives",
+          "tone": "neutral"
+        },
+        {
+          "value": "semantic",
+          "label": "Semantic",
+          "tone": "teal"
+        },
+        {
+          "value": "config",
+          "label": "Config",
+          "tone": "violet"
+        }
+      ]
+    },
+    {
+      "key": "firehorse.token_type",
+      "label": "Token type",
+      "kind": "choice",
+      "description": "The $type of a Firehorse design token.",
+      "options": [
+        {
+          "value": "color",
+          "label": "Color",
+          "tone": "fuchsia"
+        },
+        {
+          "value": "dimension",
+          "label": "Dimension",
+          "tone": "teal"
+        },
+        {
+          "value": "number",
+          "label": "Number",
+          "tone": "neutral"
+        },
+        {
+          "value": "fontWeight",
+          "label": "Font weight",
+          "tone": "violet"
+        },
+        {
+          "value": "shadow",
+          "label": "Shadow",
+          "tone": "neutral"
+        },
+        {
+          "value": "asset",
+          "label": "Asset",
+          "tone": "orange"
+        },
+        {
+          "value": "duration",
+          "label": "Duration",
+          "tone": "sky"
+        },
+        {
+          "value": "cubicBezier",
+          "label": "Cubic bezier",
+          "tone": "sky"
+        },
+        {
+          "value": "fontFamily",
+          "label": "Font family",
+          "tone": "violet"
         }
       ]
     },
@@ -379,6 +1014,606 @@
         {
           "value": "video/mp4",
           "label": "MP4 video"
+        }
+      ]
+    },
+    {
+      "key": "moodboard.analysis_stage",
+      "label": "Analysis stage",
+      "kind": "choice",
+      "ordinal": true,
+      "description": "The stage of item analysis a run belongs to (A to D, in order).",
+      "options": [
+        {
+          "value": "A",
+          "label": "Stage A",
+          "tone": "teal"
+        },
+        {
+          "value": "B",
+          "label": "Stage B",
+          "tone": "violet"
+        },
+        {
+          "value": "C",
+          "label": "Stage C",
+          "tone": "fuchsia",
+          "description": "Takes the item's platform tags as context."
+        },
+        {
+          "value": "D",
+          "label": "Stage D",
+          "tone": "orange"
+        }
+      ]
+    },
+    {
+      "key": "moodboard.board_status",
+      "label": "Mood board status",
+      "kind": "status",
+      "description": "Where a mood board stands.",
+      "options": [
+        {
+          "value": "draft",
+          "label": "Draft",
+          "tone": "amber",
+          "state": "waiting"
+        },
+        {
+          "value": "active",
+          "label": "Active",
+          "tone": "lime",
+          "state": "done"
+        },
+        {
+          "value": "archived",
+          "label": "Archived",
+          "tone": "neutral",
+          "state": "ended"
+        }
+      ]
+    },
+    {
+      "key": "moodboard.connector",
+      "label": "Mood board connector",
+      "kind": "choice",
+      "description": "The platform a source is read from.",
+      "options": [
+        {
+          "value": "pinterest",
+          "label": "Pinterest",
+          "tone": "rose"
+        },
+        {
+          "value": "x",
+          "label": "X",
+          "tone": "neutral"
+        },
+        {
+          "value": "instagram",
+          "label": "Instagram",
+          "tone": "fuchsia"
+        },
+        {
+          "value": "link",
+          "label": "Link",
+          "tone": "sky",
+          "description": "Any other URL: an image, or a page whose images and links are read."
+        }
+      ]
+    },
+    {
+      "key": "moodboard.event_origin",
+      "label": "Source event origin",
+      "kind": "choice",
+      "description": "Who reported a change on a source: the platform, treg, or Helm's watcher.",
+      "options": [
+        {
+          "value": "platform",
+          "label": "Platform",
+          "tone": "rose",
+          "description": "A platform webhook."
+        },
+        {
+          "value": "treg",
+          "label": "treg",
+          "tone": "teal",
+          "description": "A treg notification."
+        },
+        {
+          "value": "watcher",
+          "label": "Watcher",
+          "tone": "neutral",
+          "description": "Helm's watcher, signed with the Helm moodboard webhook key."
+        }
+      ]
+    },
+    {
+      "key": "moodboard.focus_origin",
+      "label": "Post focus origin",
+      "kind": "choice",
+      "description": "Who set a post's focus: the expander's rules, the source's override, a model (stage C) or a person; pending waits for stage C.",
+      "options": [
+        {
+          "value": "rules",
+          "label": "Rules",
+          "tone": "teal",
+          "description": "Set by the expander's rules."
+        },
+        {
+          "value": "override",
+          "label": "Source setting",
+          "tone": "neutral",
+          "description": "Set by the source's focus override."
+        },
+        {
+          "value": "pending",
+          "label": "Pending",
+          "tone": "amber",
+          "description": "The rules could not tell; stage C decides."
+        },
+        {
+          "value": "model",
+          "label": "Model",
+          "tone": "fuchsia",
+          "description": "Set by stage C."
+        },
+        {
+          "value": "human",
+          "label": "Person",
+          "tone": "violet"
+        }
+      ]
+    },
+    {
+      "key": "moodboard.focus_override",
+      "label": "Post focus override",
+      "kind": "choice",
+      "description": "A source's focus setting: let the rules decide, or always media, link or both.",
+      "options": [
+        {
+          "value": "auto",
+          "label": "Auto",
+          "tone": "neutral",
+          "description": "The expander's rules decide, and stage C where they can't."
+        },
+        {
+          "value": "media",
+          "label": "Media",
+          "tone": "teal"
+        },
+        {
+          "value": "link",
+          "label": "Links",
+          "tone": "orange"
+        },
+        {
+          "value": "both",
+          "label": "Both",
+          "tone": "violet"
+        }
+      ]
+    },
+    {
+      "key": "moodboard.item_origin",
+      "label": "Item origin",
+      "kind": "choice",
+      "description": "Where an image in a mood board came from.",
+      "options": [
+        {
+          "value": "post_media",
+          "label": "Post media",
+          "tone": "teal",
+          "description": "An image or video frame attached to a post."
+        },
+        {
+          "value": "linked_image",
+          "label": "Linked image",
+          "tone": "violet",
+          "description": "An image a post links to directly."
+        },
+        {
+          "value": "linked_page",
+          "label": "Linked page",
+          "tone": "orange",
+          "description": "A screenshot of a page a post links to."
+        },
+        {
+          "value": "linked_page_image",
+          "label": "Linked page image",
+          "tone": "orange",
+          "description": "An image found on a page a post links to."
+        },
+        {
+          "value": "linked_post_media",
+          "label": "Linked post media",
+          "tone": "sky",
+          "description": "Media of another post a post links to or quotes."
+        },
+        {
+          "value": "collection",
+          "label": "Collection",
+          "tone": "neutral",
+          "description": "Added to the board by hand or from another board."
+        }
+      ]
+    },
+    {
+      "key": "moodboard.link_outcome",
+      "label": "Link outcome",
+      "kind": "choice",
+      "description": "What following a link a post carries found.",
+      "options": [
+        {
+          "value": "image",
+          "label": "Image",
+          "tone": "teal",
+          "description": "The link is an image file."
+        },
+        {
+          "value": "connector",
+          "label": "Connector",
+          "tone": "rose",
+          "description": "A connector's patterns match it; that connector read it."
+        },
+        {
+          "value": "post",
+          "label": "Post",
+          "tone": "sky",
+          "description": "A social post no connector reads, read through oEmbed or Open Graph."
+        },
+        {
+          "value": "page",
+          "label": "Page",
+          "tone": "orange",
+          "description": "A web page, captured."
+        },
+        {
+          "value": "checkout",
+          "label": "Checkout",
+          "tone": "neutral",
+          "description": "A checkout or cart page: not captured."
+        },
+        {
+          "value": "login_wall",
+          "label": "Login wall",
+          "tone": "amber",
+          "description": "The page asks to sign in."
+        },
+        {
+          "value": "dead",
+          "label": "Dead end",
+          "tone": "rose",
+          "description": "The link did not open, or answered an error."
+        },
+        {
+          "value": "text_only",
+          "label": "Text only",
+          "tone": "neutral",
+          "description": "A page with no images worth keeping."
+        },
+        {
+          "value": "too_deep",
+          "label": "Too deep",
+          "tone": "neutral",
+          "description": "Past the source's link depth: recorded, not followed."
+        },
+        {
+          "value": "refused",
+          "label": "Refused",
+          "tone": "rose",
+          "description": "A private or local address, or not a web link."
+        }
+      ]
+    },
+    {
+      "key": "moodboard.owner_kind",
+      "label": "Mood board owner kind",
+      "kind": "choice",
+      "description": "What owns a mood board: a brand, an application or an organization.",
+      "options": [
+        {
+          "value": "brand",
+          "label": "Brand",
+          "tone": "teal"
+        },
+        {
+          "value": "application",
+          "label": "Application",
+          "tone": "violet"
+        },
+        {
+          "value": "organization",
+          "label": "Organization",
+          "tone": "orange"
+        }
+      ]
+    },
+    {
+      "key": "moodboard.post_focus",
+      "label": "Post focus",
+      "kind": "choice",
+      "description": "What a post is about: its media, the link it carries, or both.",
+      "options": [
+        {
+          "value": "media",
+          "label": "Media",
+          "tone": "teal"
+        },
+        {
+          "value": "link",
+          "label": "Link",
+          "tone": "orange"
+        },
+        {
+          "value": "both",
+          "label": "Both",
+          "tone": "violet"
+        }
+      ]
+    },
+    {
+      "key": "moodboard.route_kind",
+      "label": "Connector route kind",
+      "kind": "choice",
+      "description": "How a connector route reads a source: through treg, the vendor's API, a list of links, or a Playwright page capture.",
+      "options": [
+        {
+          "value": "treg",
+          "label": "treg",
+          "tone": "teal",
+          "description": "A treg endpoint, paid per call."
+        },
+        {
+          "value": "vendor",
+          "label": "Vendor API",
+          "tone": "violet",
+          "description": "The platform's own API on the owner's connection."
+        },
+        {
+          "value": "link_list",
+          "label": "Link list",
+          "tone": "neutral",
+          "description": "No reader: the person pastes the links, and each is read as a link."
+        },
+        {
+          "value": "playwright",
+          "label": "Playwright",
+          "tone": "orange",
+          "description": "The self-hosted Playwright worker captures the page."
+        }
+      ]
+    },
+    {
+      "key": "moodboard.route_operation",
+      "label": "Connector route operation",
+      "kind": "choice",
+      "description": "What a connector route reads (MB0 route table v1).",
+      "options": [
+        {
+          "value": "board_pins",
+          "label": "Board pins",
+          "tone": "rose",
+          "description": "The pins of a Pinterest board or board section."
+        },
+        {
+          "value": "pin",
+          "label": "Pin",
+          "tone": "rose"
+        },
+        {
+          "value": "user_boards",
+          "label": "User boards",
+          "tone": "rose"
+        },
+        {
+          "value": "secret_board",
+          "label": "Secret board",
+          "tone": "rose",
+          "description": "A secret Pinterest board: the vendor API with boards:read_secret and pins:read_secret only."
+        },
+        {
+          "value": "bookmark_folder",
+          "label": "Bookmark folder",
+          "tone": "neutral"
+        },
+        {
+          "value": "bookmarks",
+          "label": "Bookmarks",
+          "tone": "neutral"
+        },
+        {
+          "value": "list",
+          "label": "List",
+          "tone": "neutral"
+        },
+        {
+          "value": "post",
+          "label": "Post",
+          "tone": "sky"
+        },
+        {
+          "value": "profile_media",
+          "label": "Profile media",
+          "tone": "neutral"
+        },
+        {
+          "value": "reel",
+          "label": "Reel",
+          "tone": "fuchsia"
+        },
+        {
+          "value": "profile",
+          "label": "Profile",
+          "tone": "fuchsia"
+        },
+        {
+          "value": "page_capture",
+          "label": "Page capture",
+          "tone": "orange",
+          "description": "A web page: its screenshot, images, links and text."
+        }
+      ]
+    },
+    {
+      "key": "moodboard.source_status",
+      "label": "Source status",
+      "kind": "status",
+      "description": "Where a mood board source stands.",
+      "options": [
+        {
+          "value": "pending",
+          "label": "Pending",
+          "tone": "amber",
+          "state": "waiting",
+          "description": "Added, not read yet."
+        },
+        {
+          "value": "syncing",
+          "label": "Syncing",
+          "tone": "sky",
+          "state": "moving"
+        },
+        {
+          "value": "active",
+          "label": "Active",
+          "tone": "lime",
+          "state": "done",
+          "description": "Read, and watched for new items."
+        },
+        {
+          "value": "paused",
+          "label": "Paused",
+          "tone": "amber",
+          "state": "waiting"
+        },
+        {
+          "value": "unreadable",
+          "label": "Unreadable",
+          "tone": "rose",
+          "state": "failed",
+          "description": "No route can read it; a Link list can stand in."
+        },
+        {
+          "value": "failed",
+          "label": "Failed",
+          "tone": "rose",
+          "state": "failed"
+        },
+        {
+          "value": "archived",
+          "label": "Archived",
+          "tone": "neutral",
+          "state": "ended"
+        }
+      ]
+    },
+    {
+      "key": "moodboard.tag_origin",
+      "label": "Tag origin",
+      "kind": "choice",
+      "description": "Who gave an item a tag: analysis, the platform, or a person.",
+      "options": [
+        {
+          "value": "auto",
+          "label": "Analysis",
+          "tone": "teal",
+          "description": "Given by item analysis."
+        },
+        {
+          "value": "platform",
+          "label": "Platform",
+          "tone": "rose",
+          "description": "Came with the item from the platform (Pinterest visual annotations)."
+        },
+        {
+          "value": "human",
+          "label": "Person",
+          "tone": "violet",
+          "description": "Given by a person."
+        }
+      ]
+    },
+    {
+      "key": "moodboard.target_type",
+      "label": "Source target type",
+      "kind": "choice",
+      "description": "What a source URL points at (MB0 URL patterns v1).",
+      "options": [
+        {
+          "value": "short_link",
+          "label": "Short link",
+          "tone": "neutral",
+          "description": "Followed server side (at most 5 hops), then matched again."
+        },
+        {
+          "value": "board",
+          "label": "Board",
+          "tone": "rose"
+        },
+        {
+          "value": "board_section",
+          "label": "Board section",
+          "tone": "rose"
+        },
+        {
+          "value": "pin",
+          "label": "Pin",
+          "tone": "rose"
+        },
+        {
+          "value": "bookmark_folder",
+          "label": "Bookmark folder",
+          "tone": "neutral"
+        },
+        {
+          "value": "bookmarks",
+          "label": "All bookmarks",
+          "tone": "neutral"
+        },
+        {
+          "value": "list",
+          "label": "List",
+          "tone": "neutral"
+        },
+        {
+          "value": "post",
+          "label": "Post",
+          "tone": "sky",
+          "description": "A post; an X post can be expanded to its thread."
+        },
+        {
+          "value": "reel",
+          "label": "Reel",
+          "tone": "fuchsia"
+        },
+        {
+          "value": "profile_media",
+          "label": "Profile media",
+          "tone": "neutral"
+        },
+        {
+          "value": "profile",
+          "label": "Profile grid",
+          "tone": "fuchsia"
+        },
+        {
+          "value": "saved_collection",
+          "label": "Saved collection",
+          "tone": "amber",
+          "description": "An Instagram saved collection: no route reads it, so the person is asked for a Link list."
+        },
+        {
+          "value": "image",
+          "label": "Image",
+          "tone": "teal",
+          "description": "A URL with an image extension or an image content type."
+        },
+        {
+          "value": "page",
+          "label": "Page",
+          "tone": "orange",
+          "description": "Any other URL, read by the post expander."
         }
       ]
     },

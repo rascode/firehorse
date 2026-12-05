@@ -2,13 +2,13 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://firehorse.rascode.dev/schema/semantic-types.schema.json",
   "title": "Semantic types",
-  "description": "The one field list, as published from devops.semantic_types by the platform's publish-firehorse-codex.mts into schema/semantic-types.json. Every type has a display shape from display-rules.json (migrations 434, 435): no type is left without one.",
+  "description": "The one field list, published from ontology.semantic_types (rascode_next) by publish-firehorse-codex.mts into schema/semantic-types.json. Every type has a display shape from display-rules.json (migrations 434, 435): no type is left without one.",
   "type": "object",
   "required": ["publishedFrom", "types"],
   "additionalProperties": false,
   "properties": {
     "publishedFrom": {
-      "const": "devops.semantic_types"
+      "enum": ["devops.semantic_types", "ontology.semantic_types (rascode_next)"]
     },
     "types": {
       "type": "array",
@@ -30,8 +30,36 @@
         "label": {
           "type": ["string", "null"]
         },
+        "placeholder": {
+          "type": ["string", "null"]
+        },
+        "help": {
+          "type": ["string", "null"]
+        },
+        "htmlInputType": {
+          "type": ["string", "null"]
+        },
+        "inputMode": {
+          "type": ["string", "null"]
+        },
+        "autocomplete": {
+          "type": ["string", "null"]
+        },
+        "example": {
+          "type": ["string", "null"]
+        },
+        "options": {
+          "type": ["object", "null"]
+        },
         "display": {
           "$ref": "#/$defs/display"
+        },
+        "surfaces": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
         }
       }
     },
