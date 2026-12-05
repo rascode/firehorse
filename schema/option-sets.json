@@ -502,6 +502,7 @@
         {
           "value": "manual",
           "label": "Manual",
+          "tone": "sky",
           "description": "An edge a person made through the API or Helm; the Index sync leaves it alone.",
           "live": true
         }
@@ -605,19 +606,19 @@
         {
           "value": "firehorse",
           "label": "Firehorse",
-          "tone": "lime",
+          "tone": "sky",
           "description": "Ships in Firehorse under an Index code."
         },
         {
           "value": "candidate",
           "label": "Candidate",
-          "tone": "amber",
+          "tone": "sky",
           "description": "A component built locally (local:<block>) that Firehorse does not have yet. Components only."
         },
         {
           "value": "local",
           "label": "Local",
-          "tone": "rose",
+          "tone": "sky",
           "description": "A token defined locally that Firehorse does not ship. Tokens only."
         }
       ]
@@ -1082,7 +1083,7 @@
         {
           "value": "pinterest",
           "label": "Pinterest",
-          "tone": "rose"
+          "tone": "sky"
         },
         {
           "value": "x",
@@ -1111,7 +1112,7 @@
         {
           "value": "platform",
           "label": "Platform",
-          "tone": "rose",
+          "tone": "sky",
           "description": "A platform webhook."
         },
         {
@@ -1149,7 +1150,7 @@
         {
           "value": "pending",
           "label": "Pending",
-          "tone": "amber",
+          "tone": "sky",
           "description": "The rules could not tell; stage C decides."
         },
         {
@@ -1253,7 +1254,7 @@
         {
           "value": "connector",
           "label": "Connector",
-          "tone": "rose",
+          "tone": "sky",
           "description": "A connector's patterns match it; that connector read it."
         },
         {
@@ -1277,13 +1278,13 @@
         {
           "value": "login_wall",
           "label": "Login wall",
-          "tone": "amber",
+          "tone": "sky",
           "description": "The page asks to sign in."
         },
         {
           "value": "dead",
           "label": "Dead end",
-          "tone": "rose",
+          "tone": "sky",
           "description": "The link did not open, or answered an error."
         },
         {
@@ -1301,7 +1302,7 @@
         {
           "value": "refused",
           "label": "Refused",
-          "tone": "rose",
+          "tone": "sky",
           "description": "A private or local address, or not a web link."
         }
       ]
@@ -1393,23 +1394,23 @@
         {
           "value": "board_pins",
           "label": "Board pins",
-          "tone": "rose",
+          "tone": "sky",
           "description": "The pins of a Pinterest board or board section."
         },
         {
           "value": "pin",
           "label": "Pin",
-          "tone": "rose"
+          "tone": "sky"
         },
         {
           "value": "user_boards",
           "label": "User boards",
-          "tone": "rose"
+          "tone": "sky"
         },
         {
           "value": "secret_board",
           "label": "Secret board",
-          "tone": "rose",
+          "tone": "sky",
           "description": "A secret Pinterest board: the vendor API with boards:read_secret and pins:read_secret only."
         },
         {
@@ -1523,7 +1524,7 @@
         {
           "value": "platform",
           "label": "Platform",
-          "tone": "rose",
+          "tone": "sky",
           "description": "Came with the item from the platform (Pinterest visual annotations)."
         },
         {
@@ -1549,17 +1550,17 @@
         {
           "value": "board",
           "label": "Board",
-          "tone": "rose"
+          "tone": "sky"
         },
         {
           "value": "board_section",
           "label": "Board section",
-          "tone": "rose"
+          "tone": "sky"
         },
         {
           "value": "pin",
           "label": "Pin",
-          "tone": "rose"
+          "tone": "sky"
         },
         {
           "value": "bookmark_folder",
@@ -1600,7 +1601,7 @@
         {
           "value": "saved_collection",
           "label": "Saved collection",
-          "tone": "amber",
+          "tone": "sky",
           "description": "An Instagram saved collection: no route reads it, so the person is asked for a Link list."
         },
         {

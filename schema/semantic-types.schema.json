@@ -8,7 +8,18 @@
   "additionalProperties": false,
   "properties": {
     "publishedFrom": {
-      "enum": ["devops.semantic_types", "ontology.semantic_types (rascode_next)"]
+      "oneOf": [
+        { "const": "devops.semantic_types" },
+        {
+          "type": "object",
+          "required": ["source", "types"],
+          "additionalProperties": false,
+          "properties": {
+            "source": { "const": "ontology.semantic_types (rascode_next)" },
+            "types": { "type": "integer", "minimum": 1 }
+          }
+        }
+      ]
     },
     "types": {
       "type": "array",

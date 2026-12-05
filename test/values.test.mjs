@@ -1,6 +1,7 @@
 // Data display contract (W1, W2b): resolveValue(), textOf(), schema/display-rules.json and the published option sets.
 //   node test/values.test.mjs
 import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -8,7 +9,9 @@ import Ajv from "ajv/dist/2020.js";
 import { resolveValue, describeField, optionSetFor, toneOf, rampOf, defaultTone, isEmpty, textOf, isoDuration, SHAPES, CONTEXTS, DRAWN_CONTEXTS, STATES, EMPTY, rules, optionSets, renderValue, variants, CHOICE_CONTEXTS, avatarOf, initialsOf, avatarMarkup, avatarImageOf, stackMarkup, AVATAR_KINDS } from "../src/js/values.js";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const types = JSON.parse(readFileSync(join(root, "schema/semantic-types.json"), "utf8")).types;
+const codex = JSON.parse(readFileSync(join(root, "schema/semantic-types.json"), "utf8"));
+const types = codex.types;
+const publishedFrom = codex.publishedFrom;
 const ledger = JSON.parse(readFileSync(join(root, "index-ledger.json"), "utf8")).issued;
 let n = 0;
 const t = (name, fn) => { fn(); n++; };
@@ -19,8 +22,18 @@ t("fifteen shapes (series is the 14th, place the 15th), six contexts (text is th
   assert.deepEqual([...DRAWN_CONTEXTS], ["cell", "record", "card", "metric", "form"]);
 });
 
-t("every one of the 129 semantic types has a shape and resolves in every context", () => {
-  assert.equal(types.length, 129);
+t("every published semantic type has a shape and resolves in every context", () => {
+  assert.equal(types.length, publishedFrom.types);
+  assert.equal(new Set(types.map((type) => type.key)).size, types.length);
+  const baselineTypes = JSON.parse(
+    execFileSync("git", ["show", "98d6c549:namespaces/firehorse/core/schema/semantic-types.json"], { cwd: root, encoding: "utf8" }),
+  ).types;
+  const legacyNumber = { "number_(decimal)": "decimal_number", "number_(whole)": "whole_number" };
+  const publishedKeys = new Set(types.map((type) => type.key));
+  for (const base of baselineTypes) {
+    const key = legacyNumber[base.key] ?? base.key;
+    assert.ok(publishedKeys.has(key), `${base.key} must still publish as ${key}`);
+  }
   const used = new Set();
   for (const type of types) {
     assert.ok(SHAPES.includes(type.display?.shape), `${type.key} has no valid shape`);
@@ -269,7 +282,7 @@ t("published option sets: valid against the schema, every option type has one, s
   const published = JSON.parse(readFileSync(join(root, "schema/option-sets.json"), "utf8"));
   check(JSON.parse(readFileSync(join(root, "schema/option-sets.schema.json"), "utf8")), published, "schema/option-sets.json");
   check(JSON.parse(readFileSync(join(root, "schema/semantic-types.schema.json"), "utf8")), JSON.parse(readFileSync(join(root, "schema/semantic-types.json"), "utf8")), "schema/semantic-types.json");
-  assert.equal(published.sets.length, 23);
+  assert.equal(published.sets.length, Object.keys(optionSets).length);
   for (const type of types) if (["option", "options"].includes(type.display.shape)) assert.ok(optionSets[type.display.optionSet], `${type.key} has a published set`);
   for (const set of published.sets) for (const o of set.options) {
     if (set.kind === "status") assert.equal(o.tone, STATES[o.state], `${set.key}.${o.value}`);
@@ -468,7 +481,7 @@ t("a branch and a path draw in mono with the full value as their title (VAL-11.1
 });
 
 t("a place (VAL-12): two lines, hours today and the match chip on the status states, a map link from the host, one line in a cell", () => {
-  const field = { key: "address", label: "Address", semanticType: "street_address" };
+  const field = { key: "address", label: "Address", semanticType: "postal_address_snapshot" };
   const v = { lines: ["2200 NE MLK Blvd", "Suite 140", "Portland, OR 97212"], hours: { state: "open", until: "18:00" }, mapUrl: "https://maps.example/?q=2200", match: "review" };
   assert.equal(resolveValue(field, "cell").variant, "cell");
   assert.equal(resolveValue(field, "record").id, "VAL-12.1");

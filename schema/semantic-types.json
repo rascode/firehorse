@@ -1,5 +1,8 @@
 {
-  "publishedFrom": "ontology.semantic_types (rascode_next)",
+  "publishedFrom": {
+    "source": "ontology.semantic_types (rascode_next)",
+    "types": 243
+  },
   "types": [
     {
       "key": "access_token_ref",
@@ -1439,8 +1442,9 @@
       "example": null,
       "options": null,
       "display": {
-        "shape": "text",
-        "kind": "choice"
+        "shape": "option",
+        "kind": "choice",
+        "optionSet": "workflow_status"
       },
       "surfaces": {
         "api": [
@@ -1453,7 +1457,7 @@
           "status_chip"
         ],
         "data_table": [
-          "text"
+          "tone_dot_text"
         ],
         "email": [
           "text"
@@ -2797,11 +2801,13 @@
       "example": null,
       "options": null,
       "display": {
-        "shape": "text"
+        "shape": "option",
+        "kind": "token",
+        "optionSet": "firehorse.token_type"
       },
       "surfaces": {
         "data_table": [
-          "text"
+          "tone_dot_text"
         ]
       }
     },
@@ -7428,144 +7434,6 @@
         ],
         "form": [
           "input_number"
-        ]
-      }
-    },
-    {
-      "key": "number_(decimal)",
-      "label": "Decimal number",
-      "placeholder": null,
-      "help": null,
-      "htmlInputType": "number",
-      "inputMode": "decimal",
-      "autocomplete": null,
-      "example": "87.28",
-      "options": null,
-      "display": {
-        "shape": "number",
-        "kind": "measure"
-      },
-      "surfaces": {
-        "api": [
-          "raw"
-        ],
-        "calendar_entry": [
-          "number"
-        ],
-        "card": [
-          "number"
-        ],
-        "data_table": [
-          "number_with_unit"
-        ],
-        "email": [
-          "number"
-        ],
-        "export": [
-          "number"
-        ],
-        "form": [
-          "input_number"
-        ],
-        "json_ld": [
-          "raw"
-        ],
-        "kanban_card": [
-          "number"
-        ],
-        "link_preview": [
-          "number"
-        ],
-        "list_item": [
-          "number"
-        ],
-        "mcp": [
-          "raw"
-        ],
-        "mention": [
-          "number"
-        ],
-        "pdf": [
-          "number"
-        ],
-        "record_page": [
-          "number_with_unit",
-          "number"
-        ],
-        "search_result": [
-          "number"
-        ],
-        "simple_table": [
-          "number"
-        ]
-      }
-    },
-    {
-      "key": "number_(whole)",
-      "label": "Whole number",
-      "placeholder": null,
-      "help": null,
-      "htmlInputType": "number",
-      "inputMode": "decimal",
-      "autocomplete": null,
-      "example": "93",
-      "options": null,
-      "display": {
-        "shape": "number",
-        "kind": "count"
-      },
-      "surfaces": {
-        "api": [
-          "raw"
-        ],
-        "calendar_entry": [
-          "number"
-        ],
-        "card": [
-          "number"
-        ],
-        "data_table": [
-          "number"
-        ],
-        "email": [
-          "number"
-        ],
-        "export": [
-          "number"
-        ],
-        "form": [
-          "input_number"
-        ],
-        "json_ld": [
-          "raw"
-        ],
-        "kanban_card": [
-          "number"
-        ],
-        "link_preview": [
-          "number"
-        ],
-        "list_item": [
-          "number"
-        ],
-        "mcp": [
-          "raw"
-        ],
-        "mention": [
-          "number"
-        ],
-        "pdf": [
-          "number"
-        ],
-        "record_page": [
-          "number_with_unit",
-          "number"
-        ],
-        "search_result": [
-          "number"
-        ],
-        "simple_table": [
-          "number"
         ]
       }
     },
