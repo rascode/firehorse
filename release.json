@@ -2296,12 +2296,12 @@
       "status": "hold"
     },
     {
-      "key": "number_(decimal)",
+      "key": "decimal_number",
       "group": "text-numbers",
       "status": "live"
     },
     {
-      "key": "number_(whole)",
+      "key": "whole_number",
       "group": "text-numbers",
       "status": "live"
     },
