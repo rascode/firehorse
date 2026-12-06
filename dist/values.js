@@ -354,6 +354,13 @@ export function resolveValue(field = {}, context = "cell", mode, opts = {}) {
   const facetRules = valueFacetRulesOf(d.semanticType);
   const render = Object.assign({}, ...facetRules.map((x) => x.render));
   const drawn = context !== "form" && context !== "text";
+  let resolvedVariant = variant;
+  let resolvedMeta = meta;
+  let resolvedGroup = group;
+  if (render.mask && drawn && family.variants.masked) {
+    resolvedVariant = "masked";
+    ({ meta: resolvedMeta, group: resolvedGroup } = variantMeta(d.shape, resolvedVariant));
+  }
   return {
     shape: d.shape,
     kind: d.kind,
@@ -361,11 +368,11 @@ export function resolveValue(field = {}, context = "cell", mode, opts = {}) {
     row: row.row,
     context,
     mode,
-    variant,
-    id: meta?.id ?? null,
-    label: context === "text" ? (variant ? rules.textFormats[variant] ?? null : null) : (meta?.label ?? null),
-    group,
-    parts: meta?.parts ?? [],
+    variant: resolvedVariant,
+    id: resolvedMeta?.id ?? null,
+    label: context === "text" ? (resolvedVariant ? rules.textFormats[resolvedVariant] ?? null : null) : (resolvedMeta?.label ?? null),
+    group: resolvedGroup,
+    parts: resolvedMeta?.parts ?? [],
     editable,
     control,
     readOnly,
