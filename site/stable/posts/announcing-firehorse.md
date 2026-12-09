@@ -28,7 +28,7 @@ Today we're open-sourcing it. Firehorse is the design system that scales, adapts
 
 ## Don't make me think
 
-Steve Krug's [Don't Make Me Think](https://en.wikipedia.org/wiki/Don%27t_Make_Me_Think) has one law: a page should be obvious. People don't read pages. They scan, pick the first reasonable option and muddle through. Good design removes the questions.
+Steve Krug's [Don't Make Me Think](https://firehorse.design/references/books/dont-make-me-think/) has one law: a page should be obvious. People don't read pages. They scan, pick the first reasonable option and muddle through. Good design removes the questions.
 
 We built Firehorse so every Rascode page passes that test without anyone having to think about it: a [frame and slot grid](/layout/), a consistent rhythm, and [type](/foundations/) that makes the hierarchy clear before you read a word.
 

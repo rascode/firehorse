@@ -196,6 +196,15 @@
       "role": "internal",
       "why": "Firehorse core itself",
       "url": "https://firehorse.design"
+    },
+    {
+      "name": "@rascode/names",
+      "in": [
+        "core"
+      ],
+      "role": "build",
+      "why": "The rule export (scripts/export-riig.mjs) fills platform name tokens such as {name.riig.short} from the names registry in Helm (ontology plan section 68.1); a dev dependency, never shipped",
+      "url": "https://github.com/rascode/platform/tree/main/packages/names"
     }
   ],
   "integrations": {

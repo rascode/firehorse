@@ -1,5 +1,5 @@
 {
-  "note": "Public match data for firehorse-match and match_component, written from site/gates.json and site/rig-rules.json by scripts/export-match-data.mjs. Live families only. Do not edit; change it in Helm.",
+  "note": "Public match data for firehorse-match and match_component, written from site/gates.json and site/riig-rules.json by scripts/export-match-data.mjs. Live families only. Do not edit; change it in Helm.",
   "policy": "required_facets_all_match; optional_boost_only",
   "exempt_facets": [
     "segments.kind.layout"
@@ -10,12 +10,20 @@
       "namespace": "action"
     },
     {
+      "key": "riig_rules.strength.error",
+      "namespace": "strength"
+    },
+    {
       "key": "settings",
       "namespace": "layer"
     },
     {
       "key": "operations.action.create",
       "namespace": "action"
+    },
+    {
+      "key": "riig_rules.strength.warn",
+      "namespace": "strength"
     },
     {
       "key": "segments",
@@ -28,6 +36,10 @@
     {
       "key": "operations.action.update",
       "namespace": "action"
+    },
+    {
+      "key": "riig_rules.strength.info",
+      "namespace": "strength"
     },
     {
       "key": "components",
@@ -546,6 +558,9 @@
     "duration": [
       "components.value.temporal"
     ],
+    "duration_hours": [
+      "components.value.temporal"
+    ],
     "duration_iso8601": [
       "components.value.temporal"
     ],
@@ -854,6 +869,9 @@
     ],
     "rating": [
       "components.value.tabular"
+    ],
+    "reference_code": [
+      "components.value.short_text"
     ],
     "rich_text": [
       "components.value.long_form"

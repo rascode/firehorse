@@ -76,14 +76,14 @@ export function checkGates(gates, onDisk, census = []) {
   for (const path of onDisk) {
     if (!listed.has(path)) add("page-listed", true, `${path} is on disk but not in firehorse.pages; add it in Helm`);
   }
-  // rig.stewardship.semantic_type (migration 518): a family faceted as layout needs no semantic type.
+  // riig.stewardship.semantic_type (migration 518): a family faceted as layout needs no semantic type.
   const exempt = new Set(gates.semantic_exempt_facets ?? []);
   for (const c of gates.components ?? []) {
     if ((c.facets ?? []).some((f) => exempt.has(f))) continue;
     if (!c.semantic_type_key) add("component-semantic-type", c.status === "live", `${c.id} ${c.name} (${c.status}) has no semantic type; set it, or the segments.kind.layout facet, in Helm › Firehorse › Components`);
   }
-  // ST1 (migration 536): every required state drawn (rig.interaction.required_states), every unit faceted
-  // (rig.stewardship.facet_coverage), no facet row naming an unknown unit. Both report until Helm sets them to fail.
+  // ST1 (migration 536): every required state drawn (riig.interaction.required_states), every unit faceted
+  // (riig.stewardship.facet_coverage), no facet row naming an unknown unit. Both report until Helm sets them to fail.
   for (const g of gates.state_gaps ?? []) {
     add("state-coverage", g.status === "live", `${g.id} (${g.status ?? "follows family"}) is missing required states ${g.states.join(", ")}; draw them or mark them not applicable in Helm › Firehorse › Components › ${g.id} › States`);
   }
@@ -91,7 +91,7 @@ export function checkGates(gates, onDisk, census = []) {
     add("facet-coverage", g.status === "live", `${g.id} (${g.kind}, ${g.status ?? "follows family"}) has no effective facet${g.pending ? ` (${g.pending} proposals waiting for review)` : ""}; assign one in Helm › Firehorse › Components › ${g.id}`);
   }
   for (const o of gates.facet_orphans ?? []) {
-    add("facet-coverage", true, `${o.unit_id} (${o.unit_level_key}) carries ${o.facet_key} but names no unit; remove the row in Helm › Firehorse › RIG`);
+    add("facet-coverage", true, `${o.unit_id} (${o.unit_level_key}) carries ${o.facet_key} but names no unit; remove the row in Helm › Firehorse › RIIG`);
   }
   return { failures, reports, resolved };
 }

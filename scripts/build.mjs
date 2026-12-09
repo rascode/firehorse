@@ -9,8 +9,10 @@ import { execFileSync } from "node:child_process";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 
-// RIG rules come from Helm: refresh site/rig-rules.json first (keeps the committed export when Helm is unreachable).
-execFileSync(process.execPath, [join(root, "scripts/export-rig.mjs")], { stdio: "inherit" });
+// RIIG rules come from Helm: refresh site/riig-rules.json first (keeps the committed export when Helm is unreachable).
+execFileSync(process.execPath, [join(root, "scripts/export-riig.mjs")], { stdio: "inherit" });
+// Books the RIIG cites, from the library (site/data/books.json), for the book pages under /references/books/.
+execFileSync(process.execPath, [join(root, "scripts/export-books.mjs")], { stdio: "inherit" });
 // Dependency gate: only approved packages, and src imports nothing from outside Firehorse.
 execFileSync(process.execPath, [join(root, "scripts/check-deps.mjs")], { stdio: "inherit" });
 // Edge gate: syntax Turbopack can't parse (scroll-state(), ::scroll-marker, :stuck) stays in src/edge/.

@@ -2340,7 +2340,7 @@
       "semanticType": "long_text"
     },
     "number": {
-      "semanticType": "number_(decimal)"
+      "semanticType": "decimal_number"
     },
     "currency": {
       "semanticType": "fiat_amount"

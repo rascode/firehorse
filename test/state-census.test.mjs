@@ -20,8 +20,8 @@ const STATES = [
   { key: "rtl", group_key: "content", aliases: [] },
 ];
 const aliases = stateAliasMap(STATES);
-const rig = JSON.parse(readFileSync(join(root, "site/rig-rules.json"), "utf8"));
-const RULES = rig.rules.filter((r) => r.check?.kind === "facet_signal");
+const riig = JSON.parse(readFileSync(join(root, "site/riig-rules.json"), "utf8"));
+const RULES = riig.rules.filter((r) => r.check?.kind === "facet_signal");
 let n = 0;
 const t = (name, fn) => { fn(); n++; };
 
@@ -62,7 +62,7 @@ t("parses markup into a tree with each element's own text", () => {
   assert.deepEqual(els.map((e) => [e.tag, e.parent, e.text]), [["ul", null, ""], ["li", 0, "One"], ["li", 0, "Two"], ["b", 2, "!"], ["br", 0, ""]]);
 });
 
-t("proposes facets from the RIG's signal rules, with each rule's confidence and evidence", () => {
+t("proposes facets from the RIIG's signal rules, with each rule's confidence and evidence", () => {
   const keys = (m, states) => facetSignals(m, RULES, states).map((s) => [s.facet_key, s.confidence]);
   assert.deepEqual(keys('<button class="fh-accordion__trigger" aria-expanded="false" aria-controls="p">More</button>'),
     [["segments.pattern.disclosure", 95], ["segments.surface.interactive", 92]]);
@@ -80,7 +80,7 @@ t("proposes facets from the RIG's signal rules, with each rule's confidence and 
 });
 
 t("finds the ARIA rules' problems in markup", () => {
-  const rules = (m) => ariaFindings(m).findings.map((f) => f.rule_key.replace("rig.interaction.", ""));
+  const rules = (m) => ariaFindings(m).findings.map((f) => f.rule_key.replace("riig.interaction.", ""));
   assert.deepEqual(rules('<div role="menu"><a role="menuitem" href="#">A</a></div>'), ["aria_menu_pattern"]);
   assert.deepEqual(ariaFindings('<div role="menu"><a role="menuitem" href="#">A</a><a role="menuitem" href="#">B</a></div>').counts.menuitems, 2);
   assert.deepEqual(rules('<label class="fh-field"><input class="fh-input"><span class="fh-field__help">Use your work email</span></label>'), ["aria_field_described"]);

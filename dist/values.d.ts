@@ -64,7 +64,7 @@ export interface ResolvedValue {
   variant: string | null; /** The variant's Firehorse Index ID (VAL-1.1), the part to draw; null in the text context. */ id: string | null; label: string | null; group: string; parts: string[];
   editable: boolean; control: string | null; readOnly: boolean;
   align: "start" | "end"; figures: "tabular" | null;
-  /** RIG rules on value facets (idea #220): masked with reveal (rig.interaction.masked_reveal); the type's value facets; the value_facet_render rules in scope. */
+  /** RIIG rules on value facets (idea #220): masked with reveal (riig.interaction.masked_reveal); the type's value facets; the value_facet_render rules in scope. */
   masked: boolean; reveal: boolean; facets: string[]; facetRules: string[]; /** Thousands separators: false for an identifier-like number (chain_id). */ grouping: boolean | null;
   mono: boolean; max: number | null; /** An entity: data-kind, size step and stack max (DR2); null for other shapes. */ avatar: Avatar | null; multiple: boolean;
   unit: string | null; currency: string | null; currencyFrom: string | null; optionSet: OptionSet | null;
@@ -90,7 +90,7 @@ export const optionSets: Record<string, PublishedOptionSet>;
 export const EMPTY: { readonly text: string; readonly tone: string };
 export const rules: Record<string, any>;
 export const semanticTypes: Record<string, { label: string; shape: Shape; kind: string | null; unit: string | null; optionSet: string | null; currencyFrom: string | null; options: string[] | null; facets: string[] }>;
-/** The RIG rules that render by value facet (check kind value_facet_render), from site/rig-rules.json. */
+/** The RIIG rules that render by value facet (check kind value_facet_render), from site/riig-rules.json. */
 export const valueFacetRules: Array<{ key: string; facet: string; render: { figures?: "tabular"; align?: Partial<Record<Context, "start" | "end">>; mask?: boolean; reveal?: boolean } }>;
 export function valueFacetRulesOf(semanticType: string | null | undefined): typeof valueFacetRules;
 export function resolveValue(field: ValueField, context?: Context, mode?: Mode, opts?: { optionSets?: Record<string, PublishedOptionSet> }): ResolvedValue;

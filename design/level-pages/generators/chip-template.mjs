@@ -427,7 +427,7 @@ const facets = section(
   "facets",
   "Facets",
   "",
-  empty("tag", "No facet reaches this unit yet, so no rule does either.", "When Helm assigns a facet (interactive, for a chip), its required states and ARIA contract show here as chips, with the facet JSON. RIG rule Every unit has an effective facet flags the gap.", "up-facets-api"),
+  empty("tag", "No facet reaches this unit yet, so no rule does either.", "When Helm assigns a facet (interactive, for a chip), its required states and ARIA contract show here as chips, with the facet JSON. RIIG rule Every unit has an effective facet flags the gap.", "up-facets-api"),
   "firehorse.components.facets.get",
 );
 
@@ -436,23 +436,23 @@ const facets = section(
 const v = TONE.violet;
 const tc = (label, cls = "", style = "") => `<span class="chip chip--tone ${cls}" style="--t:${v};${style}"><i></i>${label}</span>`;
 const RENDER = {
-  "rig.interaction.target_minimum": {
+  "riig.interaction.target_minimum": {
     do: `<span class="target">${tc("Design")}</span>`,
     dont: noted(tc("Design", "", "height:18px;font-size:10px;padding:0 7px;gap:5px"), "block-size: 20px"),
   },
-  "rig.interaction.focus_ring": {
+  "riig.interaction.focus_ring": {
     do: tc("Design", "is-focus"),
     dont: noted(tc("Design", "is-kbd"), "outline: none"),
   },
-  "rig.interaction.icon_only_name": {
+  "riig.interaction.icon_only_name": {
     do: noted(`<span class="chip chip--tone" style="--t:${v}"><i></i>Design<span class="x">×</span></span>`, 'aria-label="Remove Design"'),
     dont: noted(`<span class="chip chip--tone" style="--t:${v};padding:0 10px"><span class="x" style="margin:0">×</span></span>`, "no name"),
   },
-  "rig.interaction.required_states": {
+  "riig.interaction.required_states": {
     do: `<span class="strip">${[["", "default"], ["is-hover", "hover"], ["is-focus", "focus"], ["is-off", "disabled"]].map(([c, l]) => `<span class="strip__c">${tc("A", c)}<small>${l}</small></span>`).join("")}</span>`,
     dont: `<span class="strip">${["default", "hover", "focus", "disabled"].map((l) => `<span class="strip__c">${tc("A")}<small>${l}</small></span>`).join("")}</span>`,
   },
-  "rig.stewardship.facet_coverage": {
+  "riig.stewardship.facet_coverage": {
     do: noted(tc("Design"), 'data-fh="CHP-1.1"'),
     dont: noted(tc("Design"), "no data-fh"),
   },
@@ -471,7 +471,7 @@ const rules = section(
   "07",
   "rules",
   "Rules and examples",
-  `${fam.rules.length} RIG rules reach chips by layer default. Each rule, then its do and don't, each with code.`,
+  `${fam.rules.length} RIIG rules reach chips by layer default. Each rule, then its do and don't, each with code.`,
   `<div class="rules">${fam.rules.map(rule).join("")}</div>`,
   "firehorse.components.rules.effective.get",
 );

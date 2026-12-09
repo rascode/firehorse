@@ -186,9 +186,28 @@ no tone takes the default tone map (the Status chip's words).
 <!-- option-sets:start -->
 | Set | Kind | Used by | Options (state or tone) |
 |---|---|---|---|
-| `barcode_format` Barcode format | choice | `barcode_format` | `qr` teal, `ean13` violet, `ean8` fuchsia, `code128` orange, `upc` accent |
+| `barcode_format` Barcode format | choice | `arrival_action`, `arrival_workout`, `barcode_format`, `body_metric`, `goal_direction`, `goal_kind`, `load_spec_kind`, `mass_unit`, `nutrition_timing`, `place_kind`, `scheduled_by`, `set_logging`, `set_structure_family`, `share_visibility`, `workout_kind`, `workout_setting` | `qr` teal, `ean13` violet, `ean8` fuchsia, `code128` orange, `upc` accent |
 | `codec` Codec | choice | `codec` | `h264` teal, `aac` violet, `opus` fuchsia, `vp9` orange, `flac` accent |
+| `color_scheme` Color scheme | choice | `color_scheme` | `dark` neutral, `light` accent |
 | `crypto_currency` Crypto currency | code, generated (crypto_ticker; samples) | `crypto_currency_code` | `BTC`, `ETH`, `SOL` |
+| `design.asset_role` Design asset role | choice | `design_asset_role` | `stylesheet` teal, `image` violet, `font` fuchsia, `runtime` orange |
+| `design.board_action` Board action | choice | `board_action` | `create` teal, `edit` violet, `delete` fuchsia, `archive` neutral, `cancel` orange, `log` accent |
+| `design.board_kind` Board kind | choice | `board_kind` | `screen` teal, `sheet` violet, `menu` fuchsia, `form` orange, `confirm` accent, `state` teal, `interaction` violet, `pattern` neutral |
+| `design.canvas_status` Canvas status | status | `design_canvas_status` | `draft` waiting, `in_review` moving, `approved` done, `superseded` ended, `archived` ended |
+| `design.gate_verdict` Gate verdict | status | `gate_verdict` | `pending` waiting, `changes_asked` waiting, `passed` done, `failed` failed, `waived` ended |
+| `design.link_kind` Design link kind | choice | `design_link_kind` | `idea` teal, `relay` violet, `plan_doc` fuchsia, `application` orange, `mood_board` accent, `prompt` neutral |
+| `design.node_kind` Board node kind | choice | `design_node_kind` | `element` teal, `import` violet, `directive` neutral |
+| `design.node_status` Board node status | status | `design_node_status` | `firehorse` done, `candidate` waiting, `raw` failed, `scaffold` ended |
+| `design.platform` Design platform | choice | `design_platform` | `ios` teal, `web` violet, `print` orange, `any` neutral |
+| `firehorse.cardinality` Slot cardinality | choice | `fh_cardinality` | `one` teal, `many` violet |
+| `firehorse.change_kind` Change kind | choice | `fh_change_kind` | `patch` neutral |
+| `firehorse.composition_source` Composition source | choice | `fh_composition_source` | `specimen` teal, `sections` violet, `display_rules` fuchsia, `class_map` orange, `manual` sky |
+| `firehorse.display_context` Display context | choice | `fh_display_context` | `cell` teal, `record` violet, `card` fuchsia, `metric` orange, `form` accent |
+| `firehorse.layer` Component layer | choice, ordinal | `fh_layer` | `setting` neutral, `segment` teal, `field` sky, `composite` violet, `component` violet, `structure` fuchsia, `template` orange · ramp in this order |
+| `firehorse.origin` Component origin | choice | `fh_origin` | `firehorse` sky, `candidate` sky, `local` sky |
+| `firehorse.platform` Implementation platform | choice | `fh_platform` | `web` violet, `react` sky, `swiftui` teal |
+| `firehorse.token_tier` Token tier | choice | `fh_token_tier` | `primitives` neutral, `semantic` teal, `config` violet |
+| `firehorse.token_type` Token type | choice | `design_token_ref`, `fh_token_type` | `color` fuchsia, `dimension` teal, `number` neutral, `fontWeight` violet, `shadow` neutral, `asset` orange, `duration` sky, `cubicBezier` sky, `fontFamily` violet |
 | `honorific` Honorific | choice | `honorific` | `Mx` teal, `Ms` violet, `Mr` fuchsia, `Dr` orange |
 | `iana_timezone` Timezone | code, generated (iana_tz; samples) | `timezone_id` | `America/New_York`, `America/Los_Angeles`, `Europe/London`, `UTC` |
 | `iso_country` Country | code, generated (iso_3166_1_alpha2; samples) | `country_code`, `nationality_code` | `US`, `GB`, `CA`, `DE`, `FR`, `JP`, `MX`, `BR` |
@@ -198,6 +217,21 @@ no tone takes the default tone map (the Status chip's words).
 | `lifecycle_stage` Lifecycle stage | status, ordinal | `lifecycle_stage` | `idea` waiting, `planned` waiting, `building` moving, `live` done, `sunset` ended |
 | `media_format` Media format | choice | `media_format` | `image` teal, `audio` violet, `video` fuchsia, `document` orange |
 | `mime_type` MIME type | code, generated (iana_media_types; samples) | `mime_type` | `image/jpeg`, `image/png`, `image/webp`, `application/pdf`, `text/plain`, `audio/mpeg`, `video/mp4` |
+| `moodboard.analysis_stage` Analysis stage | choice, ordinal | `analysis_stage` | `A` teal, `B` violet, `C` fuchsia, `D` orange · ramp in this order |
+| `moodboard.board_status` Mood board status | status | `moodboard_board_status` | `draft` waiting, `active` done, `archived` ended |
+| `moodboard.connector` Mood board connector | choice | `moodboard_connector` | `pinterest` sky, `x` neutral, `instagram` fuchsia, `link` sky |
+| `moodboard.event_origin` Source event origin | choice | `event_origin` | `platform` sky, `treg` teal, `watcher` neutral |
+| `moodboard.focus_origin` Post focus origin | choice | `focus_origin` | `rules` teal, `override` neutral, `pending` sky, `model` fuchsia, `human` violet |
+| `moodboard.focus_override` Post focus override | choice | `focus_override` | `auto` neutral, `media` teal, `link` orange, `both` violet |
+| `moodboard.item_origin` Item origin | choice | `item_origin` | `post_media` teal, `linked_image` violet, `linked_page` orange, `linked_page_image` orange, `linked_post_media` sky, `collection` neutral |
+| `moodboard.link_outcome` Link outcome | choice | `link_outcome` | `image` teal, `connector` sky, `post` sky, `page` orange, `checkout` neutral, `login_wall` sky, `dead` sky, `text_only` neutral, `too_deep` neutral, `refused` sky |
+| `moodboard.owner_kind` Mood board owner kind | choice | `moodboard_owner_kind` | `brand` teal, `application` violet, `organization` orange |
+| `moodboard.post_focus` Post focus | choice | `post_focus` | `media` teal, `link` orange, `both` violet |
+| `moodboard.route_kind` Connector route kind | choice | `route_kind` | `treg` teal, `vendor` violet, `link_list` neutral, `playwright` orange |
+| `moodboard.route_operation` Connector route operation | choice | `route_operation` | `board_pins` sky, `pin` sky, `user_boards` sky, `secret_board` sky, `bookmark_folder` neutral, `bookmarks` neutral, `list` neutral, `post` sky, `profile_media` neutral, `reel` fuchsia, `profile` fuchsia, `page_capture` orange |
+| `moodboard.source_status` Source status | status | `moodboard_source_status` | `pending` waiting, `syncing` moving, `active` done, `paused` waiting, `unreadable` failed, `failed` failed, `archived` ended |
+| `moodboard.tag_origin` Tag origin | choice | `tag_origin` | `auto` teal, `platform` sky, `human` violet |
+| `moodboard.target_type` Source target type | choice | `source_target_type` | `short_link` neutral, `board` sky, `board_section` sky, `pin` sky, `bookmark_folder` neutral, `bookmarks` neutral, `list` neutral, `post` sky, `reel` fuchsia, `profile_media` neutral, `profile` fuchsia, `saved_collection` sky, `image` teal, `page` orange |
 | `name_prefix` Name prefix | choice | `name_prefix` | `Mx` teal, `Dr` violet |
 | `name_suffix` Name suffix | choice | `name_suffix` | `Jr` teal, `Sr` violet, `III` fuchsia |
 | `network` Network | choice | `network_name` | `ethereum` teal, `polygon` violet, `solana` fuchsia, `bitcoin` orange |
@@ -208,7 +242,7 @@ no tone takes the default tone map (the Status chip's words).
 | `token_standard` Token standard | choice | `token_standard` | `erc20` teal, `erc721` violet, `erc1155` fuchsia |
 | `transaction_status` Transaction status | status | `transaction_status` | `pending` moving, `confirmed` done, `failed` failed |
 | `us_state` US state | code, generated (usps_state; samples) | `state_region_code` | `OR`, `CA`, `NY`, `TX`, `WA` |
-| `workflow_status` Workflow status | status | `status` | `draft` waiting, `active` moving, `paused` waiting, `archived` ended |
+| `workflow_status` Workflow status | status | `choice`, `plan_status`, `status` | `draft` waiting, `active` moving, `paused` waiting, `archived` ended |
 <!-- option-sets:end -->
 
 An **entity** is `{ id, kind?, label, description?, image?, initials?, tone?, key?, href?, sidecar?, stat? }`.
@@ -221,7 +255,7 @@ Every relation cell and picker row reads this object and shows as much as its va
 |---|---|---|---|
 | `text` | `short_text` | text |  |
 | `long` | `long_text` | prose |  |
-| `number` | `number_(decimal)` | number |  |
+| `number` | `decimal_number` | number |  |
 | `currency` | `fiat_amount` | money |  |
 | `percent` | `percentage` | ratio |  |
 | `progress` | `percentage` | ratio | keeps bar in cell, bar in record |
@@ -251,28 +285,35 @@ Every relation cell and picker row reads this object and shows as much as its va
 <!-- types:start -->
 | Shape | Kind | Semantic types |
 |---|---|---|
-| text | · | `city`, `display_name`, `family_name`, `first_name`, `full_name`, `given_name`, `initials`, `last_name`, `legal_name`, `middle_name`, `nickname`, `postal_code`, `preferred_name`, `query`, `short_text`, `title`, `username` |
+| text | · | `city`, `code`, `contact_point`, `display_name`, `dns_name`, `duration`, `family_name`, `first_name`, `full_name`, `given_name`, `initials`, `last_name`, `legal_name`, `middle_name`, `nickname`, `postal_code`, `preferred_name`, `query`, `short_text`, `street_address`, `title`, `username` |
 | text | action | `computed_button` |
+| text | color | `css_color` |
 | text | formula | `computed_formula` |
 | prose | markdown | `markdown` |
-| prose | plain | `description`, `long_text`, `transcript` |
+| prose | plain | `description`, `long_text`, `polyline`, `transcript` |
 | prose | rich | `rich_text` |
+| number | · | `big_whole_number`, `birth_year`, `byte_size`, `duration_milliseconds`, `http_status_code` |
 | number | coordinate | `latitude` (°), `longitude` (°) |
-| number | count | `block_number`, `channels`, `gas_used`, `nonce`, `number_(whole)`, `quantity`, `sort_order` |
-| number | duration | `duration_iso8601` (s), `duration_minutes` (min), `duration_seconds` (s) |
+| number | count | `block_number`, `channels`, `count`, `gas_used`, `heart_rate`, `nonce`, `points`, `quantity`, `sort_order`, `whole_number` |
+| number | duration | `duration_hours` (h), `duration_iso8601` (s), `duration_minutes` (min), `duration_seconds` (s) |
 | number | id | `chain_id` |
-| number | measure | `bitrate_kbps` (kbps), `number_(decimal)`, `sample_rate_hz` (Hz) |
+| number | length | `css_length` |
+| number | measure | `bitrate_kbps` (kbps), `cost_usd`, `decimal_number`, `length`, `macro_grams`, `mass`, `rating`, `sample_rate_hz` (Hz) |
 | number | rollup | `computed_rollup` |
+| money | · | `price_amount` |
 | money | crypto | `crypto_amount`, `gas_price` (gwei) |
 | money | fiat | `fiat_amount` |
 | ratio | percent | `percentage` |
-| temporal | date | `date` |
-| temporal | datetime | `created_at`, `deleted_at`, `local_datetime`, `system_created_time`, `system_modified_time`, `timestamp`, `updated_at` |
+| temporal | · | `time_of_day` |
+| temporal | date | `birth_date`, `date` |
+| temporal | datetime | `created_at`, `date_time`, `deleted_at`, `local_datetime`, `system_created_time`, `system_modified_time`, `timestamp`, `updated_at` |
 | temporal | time | `time` |
-| option | choice | `barcode_format`, `codec`, `country_code`, `crypto_currency_code`, `fiat_currency_code`, `honorific`, `language_code`, `media_format`, `mime_type`, `name_prefix`, `name_suffix`, `nationality_code`, `network_name`, `pronouns`, `state_region_code`, `timezone_id`, `token_standard` |
+| option | choice | `analysis_stage`, `arrival_action`, `arrival_workout`, `barcode_format`, `board_action`, `board_kind`, `body_metric`, `choice`, `codec`, `color_scheme`, `country_code`, `crypto_currency_code`, `design_asset_role`, `design_link_kind`, `design_node_kind`, `design_platform`, `event_origin`, `fh_cardinality`, `fh_change_kind`, `fh_composition_source`, `fh_display_context`, `fh_layer`, `fh_origin`, `fh_platform`, `fh_token_tier`, `fh_token_type`, `fiat_currency_code`, `focus_origin`, `focus_override`, `goal_direction`, `goal_kind`, `honorific`, `item_origin`, `language_code`, `link_outcome`, `load_spec_kind`, `mass_unit`, `media_format`, `mime_type`, `moodboard_connector`, `moodboard_owner_kind`, `name_prefix`, `name_suffix`, `nationality_code`, `network_name`, `nutrition_timing`, `place_kind`, `post_focus`, `pronouns`, `route_kind`, `route_operation`, `scheduled_by`, `set_logging`, `set_structure_family`, `share_visibility`, `source_target_type`, `state_region_code`, `tag_origin`, `timezone_id`, `token_standard`, `workout_kind`, `workout_setting` |
 | option | ordinal | `priority` |
-| option | status | `barcode_scan_status`, `key_status`, `lifecycle_stage`, `status`, `transaction_status` |
+| option | status | `barcode_scan_status`, `design_canvas_status`, `design_node_status`, `gate_verdict`, `key_status`, `lifecycle_stage`, `moodboard_board_status`, `moodboard_source_status`, `plan_status`, `status`, `transaction_status` |
+| option | token | `design_token_ref` |
 | options | choice | `tags` |
+| entity | · | `key_reference` |
 | entity | person | `owner_reference` |
 | entity | record | `computed_lookup`, `entity_reference`, `parent_reference` |
 | file | document | `document_file` |
@@ -280,18 +321,20 @@ Every relation cell and picker row reads this object and shows as much as its va
 | file | media | `media_file` |
 | link | email | `email` |
 | link | phone | `phone_e164` |
-| link | url | `domain_name`, `url` |
+| link | url | `domain_name`, `source_url`, `url` |
 | flag | · | `checkbox` |
+| code | · | `json`, `key`, `name_ending`, `scoped_key`, `sequence_id` |
 | code | address | `btc_wallet_address`, `eth_wallet_address`, `public_key`, `smart_contract_address`, `sol_wallet_address`, `token_contract_address`, `wallet_address` |
 | code | branch | `git_branch` |
-| code | hash | `block_hash`, `permaweb_data_hash`, `transaction_hash`, `wallet_signature` |
-| code | id | `assigned_id`, `computed_slug`, `external_id`, `qr_payload`, `short_code`, `slug`, `system_id`, `system_uuid`, `token_id` |
+| code | hash | `block_hash`, `git_commit`, `permaweb_data_hash`, `phash`, `sha256`, `transaction_hash`, `wallet_signature` |
+| code | id | `address_key`, `artifact_ref`, `artifact_version`, `assigned_id`, `computed_slug`, `design_ref`, `external_id`, `gate_key`, `qr_payload`, `reference_code`, `score_key`, `set_structure`, `share_token`, `short_code`, `slug`, `source_ref`, `system_id`, `system_uuid`, `token_id`, `webhook_event_id` |
 | code | identifier | `barcode_value`, `duns_number`, `ein`, `gtin`, `isbn_10`, `isbn_13`, `tax_id_number`, `vat_number` |
-| code | json | `barcode_metadata`, `json_object` |
+| code | json | `barcode_metadata`, `body_measures`, `embedding_vector`, `geofence`, `json_object`, `load`, `palette`, `percent_complete` |
 | code | path | `file_path` |
-| code | secret | `access_token_ref`, `api_key_secret_ref`, `private_key_ref`, `secret_key_ref` |
+| code | secret | `access_token_ref`, `api_key_secret_ref`, `bearer_token`, `bearer_uuid`, `encrypted_token`, `private_key_ref`, `secret_key_ref` |
 | series | · | `waveform_data` |
-| place | · | `street_address` |
+| series | list | `email_list`, `id_list`, `json_list`, `text_list`, `whole_number_list` |
+| place | address | `birth_place`, `postal_address_snapshot` |
 <!-- types:end -->
 
 ## Parts

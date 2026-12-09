@@ -5,10 +5,10 @@ import { buildExport } from "./seed-data.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "../..");
 
-/** Load RIG export (site JSON) or fall back to in-repo seed. */
-export function loadRigExport() {
+/** Load RIIG export (site JSON) or fall back to in-repo seed. */
+export function loadRiigExport() {
   const candidates = [
-    join(root, "site/rig-rules.json"),
+    join(root, "site/riig-rules.json"),
   ];
   for (const p of candidates) {
     if (existsSync(p)) {
@@ -19,8 +19,8 @@ export function loadRigExport() {
 }
 
 /**
- * Effective RIG for a surface: standard rules, with overrides for matching unit/theme winning.
- * @param {ReturnType<typeof loadRigExport>} exp
+ * Effective RIIG for a surface: standard rules, with overrides for matching unit/theme winning.
+ * @param {ReturnType<typeof loadRiigExport>} exp
  * @param {{ unitLevelKey?: string, unitId?: string, themeKey?: string }} [scope]
  */
 export function resolveEffective(exp, scope = {}) {

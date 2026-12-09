@@ -87,7 +87,7 @@ const SKIP = new Set(["script", "style"]);
 const TAG = /<!--[\s\S]*?-->|<(\/?)([a-zA-Z][\w:-]*)((?:[^>"']|"[^"]*"|'[^']*')*)>/g;
 const attr = (s, name) => new RegExp(`\\s${name}\\s*=\\s*(?:"([^"]*)"|'([^']*)'|([^\\s>]+))`, "i").exec(s)?.slice(1).find((v) => v != null) ?? null;
 
-/** Facets a tag or role says about its element (rig_facets keys). */
+/** Facets a tag or role says about its element (riig_facets keys). */
 export const CONTEXT_OF_TAG = {
   table: ["composites.kind.collection"], ul: ["composites.kind.collection"], ol: ["composites.kind.collection"], dl: ["composites.kind.collection"],
   form: ["composites.kind.form"], fieldset: ["composites.kind.form"], label: ["composites.a11y.label", "composites.kind.form"],
@@ -463,7 +463,7 @@ export function summarize(findings) {
 /** Scan a built site directory with the build's exports. */
 export async function scanSite(dir = join(root, "site/dist"), { base = root } = {}) {
   const gates = JSON.parse(readFileSync(join(base, "site/gates.json"), "utf8"));
-  const data = loadMatchData({ gates: join(base, "site/gates.json"), rig: join(base, "site/rig-rules.json") });
+  const data = loadMatchData({ gates: join(base, "site/gates.json"), riig: join(base, "site/riig-rules.json") });
   const { readIndex } = await import("./specimen.mjs");
   const index = readIndex();
   const fhClasses = firehorseClasses(base);

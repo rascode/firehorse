@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Write site/unit-pages.json (ST3, idea #227): what Helm knows about every public unit that its page shows and that
- * site/rig-rules.json and site/unit-states.json do not already carry. Read through the join chain, never copied
+ * site/riig-rules.json and site/unit-states.json do not already carry. Read through the join chain, never copied
  * onto a unit:
  *   units     identity (name, kind, layer, family, group, status, tier, semantic type), its chain (unit_chain), its
  *             effective facets with where each comes from (unit_effective_facets), which unit's tokens its CSS reads
@@ -10,8 +10,8 @@
  *   bindings  the levers bound on each unit (lever_bindings), once; a unit takes those on it and on its chain;
  *   tokens    the tokens each unit's CSS reads (component_tokens), once;
  *   levers    each bound lever once (firehorse.levers);
- *   examples  every RIG rule's do and don't (firehorse.rig_rule_examples), joined to the rule, never to a unit.
- * The rules a unit gets are joined at build (unit-page.mjs) from rig-rules.json through these facets. Held units are
+ *   examples  every RIIG rule's do and don't (firehorse.riig_rule_examples), joined to the rule, never to a unit.
+ * The rules a unit gets are joined at build (unit-page.mjs) from riig-rules.json through these facets. Held units are
  * left out. Without a database the committed export is kept, so the site builds offline and in CI.
  * Run: node scripts/export-unit-pages.mjs   (by scripts/build.mjs after export-states)
  */
@@ -25,7 +25,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const out = join(root, "site/unit-pages.json");
 
 const SQL = `select json_build_object(
-  'examples', (select coalesce(json_object_agg(x.rule_key, x.rows),'{}') from (select e.rule_key, json_agg(json_build_object('kind',e.kind,'lang',e.lang,'markup',e.markup,'why',e.why) order by e.kind, e.sort_order) as rows from firehorse.rig_rule_examples e group by e.rule_key) x),
+  'examples', (select coalesce(json_object_agg(x.rule_key, x.rows),'{}') from (select e.rule_key, json_agg(json_build_object('kind',e.kind,'lang',e.lang,'markup',e.markup,'why',e.why) order by e.kind, e.sort_order) as rows from firehorse.riig_rule_examples e group by e.rule_key) x),
   'levers', (select coalesce(json_object_agg(l.key, json_strip_nulls(json_build_object('label',l.label,'description',nullif(l.description,''),'level',l.level_key,'family',l.family_slug,'lever',l.lever,'value_type',l.value_type,'control',l.control,'options',nullif(l.options,'[]'::jsonb),'range',l.range,'default',l.default_value,'css_var',l.css_var,'token',l.token_key,'status',l.status))),'{}')
     from firehorse.levers l where exists (select 1 from firehorse.lever_bindings b where b.lever_key = l.key)),
   'bindings', (select coalesce(json_object_agg(x.component_id, x.rows),'{}') from (select b.component_id, json_agg(json_build_array(b.lever_key, b.required) order by b.lever_key) as rows from firehorse.lever_bindings b group by b.component_id) x),
@@ -57,7 +57,7 @@ const units = Object.fromEntries(Object.entries(r.data.units).filter(([id]) => i
 const ids = new Set(Object.keys(units));
 const sorted = (o) => Object.fromEntries(Object.entries(o).sort(([a], [b]) => a.localeCompare(b)));
 const data = {
-  note: "Every public unit's page data from Helm (firehorse.components, unit_chain, unit_effective_facets, lever_bindings, levers, component_tokens, compositions, slots, variant_versions, rig_rule_examples), exported by scripts/export-unit-pages.mjs for the unit page template (scripts/unit-page.mjs). Each fact is stored once, on the unit that owns it: a unit's levers are the bindings on it and its chain, its tokens those of tokens_from. A facet is [key, from unit, source]; a binding [lever, required]; a token row [element, property, token]; a part [child, slot]; a version [version, change, date, note]. Do not edit; change it in Helm.",
+  note: "Every public unit's page data from Helm (firehorse.components, unit_chain, unit_effective_facets, lever_bindings, levers, component_tokens, compositions, slots, variant_versions, riig_rule_examples), exported by scripts/export-unit-pages.mjs for the unit page template (scripts/unit-page.mjs). Each fact is stored once, on the unit that owns it: a unit's levers are the bindings on it and its chain, its tokens those of tokens_from. A facet is [key, from unit, source]; a binding [lever, required]; a token row [element, property, token]; a part [child, slot]; a version [version, change, date, note]. Do not edit; change it in Helm.",
   examples: sorted(r.data.examples),
   levers: sorted(r.data.levers),
   bindings: sorted(Object.fromEntries(Object.entries(r.data.bindings).filter(([id]) => ids.has(id)))),

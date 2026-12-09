@@ -220,6 +220,42 @@
     },
     {
       "path": "/references/",
+      "status": "live"
+    },
+    {
+      "path": "/references/books/rework/",
+      "status": "live"
+    },
+    {
+      "path": "/references/books/dont-make-me-think/",
+      "status": "live"
+    },
+    {
+      "path": "/references/books/a-pattern-language/",
+      "status": "hold"
+    },
+    {
+      "path": "/references/books/atomic-design/",
+      "status": "hold"
+    },
+    {
+      "path": "/references/books/atomic-habits/",
+      "status": "hold"
+    },
+    {
+      "path": "/references/books/checklist-manifesto/",
+      "status": "hold"
+    },
+    {
+      "path": "/references/books/domain-driven-design/",
+      "status": "hold"
+    },
+    {
+      "path": "/references/books/good-to-great/",
+      "status": "hold"
+    },
+    {
+      "path": "/references/books/pragmatic-programmer/",
       "status": "hold"
     },
     {
@@ -44020,6 +44056,591 @@
       "unit_level_key": "application_functions",
       "unit_id": "ffef4695-924b-4e0c-abb9-09ffccd92f74",
       "facet_key": "code.lang.typescript"
+    },
+    {
+      "unit_level_key": "riig_rules",
+      "unit_id": "riig.edges.card_anatomy",
+      "facet_key": "riig_rules.strength.warn"
+    },
+    {
+      "unit_level_key": "riig_rules",
+      "unit_id": "riig.edges.containers_before_dividers",
+      "facet_key": "riig_rules.strength.warn"
+    },
+    {
+      "unit_level_key": "riig_rules",
+      "unit_id": "riig.edges.etched_structure",
+      "facet_key": "riig_rules.strength.warn"
+    },
+    {
+      "unit_level_key": "riig_rules",
+      "unit_id": "riig.edges.four_elevations",
+      "facet_key": "riig_rules.strength.warn"
+    },
+    {
+      "unit_level_key": "riig_rules",
+      "unit_id": "riig.edges.frost_one_lever",
+      "facet_key": "riig_rules.strength.warn"
+    },
+    {
+      "unit_level_key": "riig_rules",
+      "unit_id": "riig.edges.glass_for_chrome",
+      "facet_key": "riig_rules.strength.warn"
+    },
+    {
+      "unit_level_key": "riig_rules",
+      "unit_id": "riig.edges.rule_not_plus_gap",
+      "facet_key": "riig_rules.strength.warn"
+    },
+    {
+      "unit_level_key": "riig_rules",
+      "unit_id": "riig.expression.body_readable",
+      "facet_key": "riig_rules.strength.warn"
+    },
+    {
+      "unit_level_key": "riig_rules",
+      "unit_id": "riig.expression.color_by_role",
+      "facet_key": "riig_rules.strength.warn"
+    },
+    {
+      "unit_level_key": "riig_rules",
+      "unit_id": "riig.expression.contrast_nontext",
+      "facet_key": "riig_rules.strength.warn"
+    },
+    {
+      "unit_level_key": "riig_rules",
+      "unit_id": "riig.expression.contrast_text",
+      "facet_key": "riig_rules.strength.warn"
+    },
+    {
+      "unit_level_key": "riig_rules",
+      "unit_id": "riig.expression.measure",
+      "facet_key": "riig_rules.strength.warn"
+    },
+    {
+      "unit_level_key": "riig_rules",
+      "unit_id": "riig.expression.no_primitive_palette",
+      "facet_key": "riig_rules.strength.error"
+    },
+    {
+      "unit_level_key": "riig_rules",
+      "unit_id": "riig.expression.no_raw_hex",
+      "facet_key": "riig_rules.strength.error"
+    },
+    {
+      "unit_level_key": "riig_rules",
+      "unit_id": "riig.expression.not_color_alone",
+      "facet_key": "riig_rules.strength.warn"
+    },
+    {
+      "unit_level_key": "riig_rules",
+      "unit_id": "riig.expression.one_accent",
+      "facet_key": "riig_rules.strength.warn"
+    },
+    {
+      "unit_level_key": "riig_rules",
+      "unit_id": "riig.expression.tabular_figures",
+      "facet_key": "riig_rules.strength.warn"
+    },
+    {
+      "unit_level_key": "riig_rules",
+      "unit_id": "riig.expression.tabular_values",
+      "facet_key": "riig_rules.strength.error"
+    },
+    {
+      "unit_level_key": "riig_rules",
+      "unit_id": "riig.expression.text_spacing_zoom",
+      "facet_key": "riig_rules.strength.warn"
+    },
+    {
+      "unit_level_key": "riig_rules",
+      "unit_id": "riig.expression.ui_type_floor",
+      "facet_key": "riig_rules.strength.error"
+    },
+    {
+      "unit_level_key": "riig_rules",
+      "unit_id": "riig.foundations.container_tiers",
+      "facet_key": "riig_rules.strength.error"
+    },
+    {
+      "unit_level_key": "riig_rules",
+      "unit_id": "riig.foundations.density_scales_together",
+      "facet_key": "riig_rules.strength.warn"
+    },
+    {
+      "unit_level_key": "riig_rules",
+      "unit_id": "riig.foundations.inside_tighter",
+      "facet_key": "riig_rules.strength.warn"
+    },
+    {
+      "unit_level_key": "riig_rules",
+      "unit_id": "riig.foundations.no_odd_spacing_steps",
+      "facet_key": "riig_rules.strength.error"
+    },
+    {
+      "unit_level_key": "riig_rules",
+      "unit_id": "riig.foundations.numbers_line_up",
+      "facet_key": "riig_rules.strength.warn"
+    },
+    {
+      "unit_level_key": "riig_rules",
+      "unit_id": "riig.foundations.one_gap_per_relationship",
+      "facet_key": "riig_rules.strength.warn"
+    },
+    {
+      "unit_level_key": "riig_rules",
+      "unit_id": "riig.foundations.one_left_edge",
+      "facet_key": "riig_rules.strength.warn"
+    },
+    {
+      "unit_level_key": "riig_rules",
+      "unit_id": "riig.foundations.padding_gte_gap",
+      "facet_key": "riig_rules.strength.warn"
+    },
+    {
+      "unit_level_key": "riig_rules",
+      "unit_id": "riig.foundations.page_frame",
+      "facet_key": "riig_rules.strength.warn"
+    },
+    {
+      "unit_level_key": "riig_rules",
+      "unit_id": "riig.foundations.rule_replaces_space",
+      "facet_key": "riig_rules.strength.warn"
+    },
+    {
+      "unit_level_key": "riig_rules",
+      "unit_id": "riig.foundations.spacing_tokens_only",
+      "facet_key": "riig_rules.strength.error"
+    },
+    {
+      "unit_level_key": "riig_rules",
+      "unit_id": "riig.interaction.aria_announce_late",
+      "facet_key": "riig_rules.strength.warn"
+    },
+    {
+      "unit_level_key": "riig_rules",
+      "unit_id": "riig.interaction.aria_field_described",
+      "facet_key": "riig_rules.strength.warn"
+    },
+    {
+      "unit_level_key": "riig_rules",
+      "unit_id": "riig.interaction.aria_hidden_unfocusable",
+      "facet_key": "riig_rules.strength.warn"
+    },
+    {
+      "unit_level_key": "riig_rules",
+      "unit_id": "riig.interaction.aria_invalid_linked",
+      "facet_key": "riig_rules.strength.warn"
+    },
+    {
+      "unit_level_key": "riig_rules",
+      "unit_id": "riig.interaction.aria_menu_pattern",
+      "facet_key": "riig_rules.strength.warn"
+    },
+    {
+      "unit_level_key": "riig_rules",
+      "unit_id": "riig.interaction.aria_native_first",
+      "facet_key": "riig_rules.strength.warn"
+    },
+    {
+      "unit_level_key": "riig_rules",
+      "unit_id": "riig.interaction.compact_keeps_targets",
+      "facet_key": "riig_rules.strength.warn"
+    },
+    {
+      "unit_level_key": "riig_rules",
+      "unit_id": "riig.interaction.do_it_for_me",
+      "facet_key": "riig_rules.strength.error"
+    },
+    {
+      "unit_level_key": "riig_rules",
+      "unit_id": "riig.interaction.dont_make_me_think",
+      "facet_key": "riig_rules.strength.warn"
+    },
+    {
+      "unit_level_key": "riig_rules",
+      "unit_id": "riig.interaction.feedback_states",
+      "facet_key": "riig_rules.strength.warn"
+    },
+    {
+      "unit_level_key": "riig_rules",
+      "unit_id": "riig.interaction.focus_ring",
+      "facet_key": "riig_rules.strength.error"
+    },
+    {
+      "unit_level_key": "riig_rules",
+      "unit_id": "riig.interaction.form_labels",
+      "facet_key": "riig_rules.strength.warn"
+    },
+    {
+      "unit_level_key": "riig_rules",
+      "unit_id": "riig.interaction.icon_only_name",
+      "facet_key": "riig_rules.strength.warn"
+    },
+    {
+      "unit_level_key": "riig_rules",
+      "unit_id": "riig.interaction.item_chrome",
+      "facet_key": "riig_rules.strength.warn"
+    },
+    {
+      "unit_level_key": "riig_rules",
+      "unit_id": "riig.interaction.keyboard_order",
+      "facet_key": "riig_rules.strength.warn"
+    },
+    {
+      "unit_level_key": "riig_rules",
+      "unit_id": "riig.interaction.masked_reveal",
+      "facet_key": "riig_rules.strength.error"
+    },
+    {
+      "unit_level_key": "riig_rules",
+      "unit_id": "riig.interaction.no_dead_ends",
+      "facet_key": "riig_rules.strength.error"
+    },
+    {
+      "unit_level_key": "riig_rules",
+      "unit_id": "riig.interaction.real_elements",
+      "facet_key": "riig_rules.strength.warn"
+    },
+    {
+      "unit_level_key": "riig_rules",
+      "unit_id": "riig.interaction.required_states",
+      "facet_key": "riig_rules.strength.warn"
+    },
+    {
+      "unit_level_key": "riig_rules",
+      "unit_id": "riig.interaction.states_data",
+      "facet_key": "riig_rules.strength.warn"
+    },
+    {
+      "unit_level_key": "riig_rules",
+      "unit_id": "riig.interaction.states_disclosure",
+      "facet_key": "riig_rules.strength.warn"
+    },
+    {
+      "unit_level_key": "riig_rules",
+      "unit_id": "riig.interaction.states_input",
+      "facet_key": "riig_rules.strength.warn"
+    },
+    {
+      "unit_level_key": "riig_rules",
+      "unit_id": "riig.interaction.states_interactive",
+      "facet_key": "riig_rules.strength.warn"
+    },
+    {
+      "unit_level_key": "riig_rules",
+      "unit_id": "riig.interaction.states_selectable",
+      "facet_key": "riig_rules.strength.warn"
+    },
+    {
+      "unit_level_key": "riig_rules",
+      "unit_id": "riig.interaction.states_text",
+      "facet_key": "riig_rules.strength.warn"
+    },
+    {
+      "unit_level_key": "riig_rules",
+      "unit_id": "riig.interaction.states_toggle",
+      "facet_key": "riig_rules.strength.warn"
+    },
+    {
+      "unit_level_key": "riig_rules",
+      "unit_id": "riig.interaction.target_minimum",
+      "facet_key": "riig_rules.strength.warn"
+    },
+    {
+      "unit_level_key": "riig_rules",
+      "unit_id": "riig.interaction.target_touch_goal",
+      "facet_key": "riig_rules.strength.warn"
+    },
+    {
+      "unit_level_key": "riig_rules",
+      "unit_id": "riig.motion.duration_band",
+      "facet_key": "riig_rules.strength.warn"
+    },
+    {
+      "unit_level_key": "riig_rules",
+      "unit_id": "riig.motion.easing_roles",
+      "facet_key": "riig_rules.strength.warn"
+    },
+    {
+      "unit_level_key": "riig_rules",
+      "unit_id": "riig.motion.no_move_under_pointer",
+      "facet_key": "riig_rules.strength.warn"
+    },
+    {
+      "unit_level_key": "riig_rules",
+      "unit_id": "riig.motion.purpose_not_decoration",
+      "facet_key": "riig_rules.strength.warn"
+    },
+    {
+      "unit_level_key": "riig_rules",
+      "unit_id": "riig.motion.reduced_motion",
+      "facet_key": "riig_rules.strength.error"
+    },
+    {
+      "unit_level_key": "riig_overrides",
+      "unit_id": "riig.override.components.BTN.no_odd_spacing_steps",
+      "facet_key": "riig_rules.strength.error"
+    },
+    {
+      "unit_level_key": "riig_rules",
+      "unit_id": "riig.stewardship.a11y_reflow",
+      "facet_key": "riig_rules.strength.warn"
+    },
+    {
+      "unit_level_key": "riig_rules",
+      "unit_id": "riig.stewardship.agnostic_first",
+      "facet_key": "riig_rules.strength.warn"
+    },
+    {
+      "unit_level_key": "riig_rules",
+      "unit_id": "riig.stewardship.assemble_from_ous",
+      "facet_key": "riig_rules.strength.warn"
+    },
+    {
+      "unit_level_key": "riig_rules",
+      "unit_id": "riig.stewardship.bidirectional_layout",
+      "facet_key": "riig_rules.strength.warn"
+    },
+    {
+      "unit_level_key": "riig_rules",
+      "unit_id": "riig.stewardship.build_on_published_standards",
+      "facet_key": "riig_rules.strength.error"
+    },
+    {
+      "unit_level_key": "riig_rules",
+      "unit_id": "riig.stewardship.business_stays_sovereign",
+      "facet_key": "riig_rules.strength.error"
+    },
+    {
+      "unit_level_key": "riig_rules",
+      "unit_id": "riig.stewardship.bypass_blocks",
+      "facet_key": "riig_rules.strength.warn"
+    },
+    {
+      "unit_level_key": "riig_rules",
+      "unit_id": "riig.stewardship.cache_in_on_every_rem_cycle",
+      "facet_key": "riig_rules.strength.error"
+    },
+    {
+      "unit_level_key": "riig_rules",
+      "unit_id": "riig.stewardship.clean_up_on_aisle_yesterday",
+      "facet_key": "riig_rules.strength.error"
+    },
+    {
+      "unit_level_key": "riig_rules",
+      "unit_id": "riig.stewardship.close_the_loop_in_helm",
+      "facet_key": "riig_rules.strength.error"
+    },
+    {
+      "unit_level_key": "riig_rules",
+      "unit_id": "riig.stewardship.codify_it_or_it_wont_repeat",
+      "facet_key": "riig_rules.strength.error"
+    },
+    {
+      "unit_level_key": "riig_rules",
+      "unit_id": "riig.stewardship.container_not_viewport",
+      "facet_key": "riig_rules.strength.error"
+    },
+    {
+      "unit_level_key": "riig_rules",
+      "unit_id": "riig.stewardship.define_once",
+      "facet_key": "riig_rules.strength.error"
+    },
+    {
+      "unit_level_key": "riig_rules",
+      "unit_id": "riig.stewardship.defined_vars",
+      "facet_key": "riig_rules.strength.error"
+    },
+    {
+      "unit_level_key": "riig_rules",
+      "unit_id": "riig.stewardship.enforcer_present",
+      "facet_key": "riig_rules.strength.error"
+    },
+    {
+      "unit_level_key": "riig_rules",
+      "unit_id": "riig.stewardship.every_rule_reaches_its_agents",
+      "facet_key": "riig_rules.strength.error"
+    },
+    {
+      "unit_level_key": "riig_rules",
+      "unit_id": "riig.stewardship.facet_coverage",
+      "facet_key": "riig_rules.strength.warn"
+    },
+    {
+      "unit_level_key": "riig_rules",
+      "unit_id": "riig.stewardship.facet_signal_async",
+      "facet_key": "riig_rules.strength.warn"
+    },
+    {
+      "unit_level_key": "riig_rules",
+      "unit_id": "riig.stewardship.facet_signal_collection",
+      "facet_key": "riig_rules.strength.warn"
+    },
+    {
+      "unit_level_key": "riig_rules",
+      "unit_id": "riig.stewardship.facet_signal_control",
+      "facet_key": "riig_rules.strength.warn"
+    },
+    {
+      "unit_level_key": "riig_rules",
+      "unit_id": "riig.stewardship.facet_signal_disclosure",
+      "facet_key": "riig_rules.strength.warn"
+    },
+    {
+      "unit_level_key": "riig_rules",
+      "unit_id": "riig.stewardship.facet_signal_input",
+      "facet_key": "riig_rules.strength.warn"
+    },
+    {
+      "unit_level_key": "riig_rules",
+      "unit_id": "riig.stewardship.facet_signal_layout",
+      "facet_key": "riig_rules.strength.warn"
+    },
+    {
+      "unit_level_key": "riig_rules",
+      "unit_id": "riig.stewardship.facet_signal_presentational",
+      "facet_key": "riig_rules.strength.warn"
+    },
+    {
+      "unit_level_key": "riig_rules",
+      "unit_id": "riig.stewardship.facet_signal_selectable",
+      "facet_key": "riig_rules.strength.warn"
+    },
+    {
+      "unit_level_key": "riig_rules",
+      "unit_id": "riig.stewardship.facet_signal_text",
+      "facet_key": "riig_rules.strength.warn"
+    },
+    {
+      "unit_level_key": "riig_rules",
+      "unit_id": "riig.stewardship.facet_signal_toggle",
+      "facet_key": "riig_rules.strength.warn"
+    },
+    {
+      "unit_level_key": "riig_rules",
+      "unit_id": "riig.stewardship.fh_class_prefix",
+      "facet_key": "riig_rules.strength.error"
+    },
+    {
+      "unit_level_key": "riig_rules",
+      "unit_id": "riig.stewardship.fix_blocks_head_on",
+      "facet_key": "riig_rules.strength.error"
+    },
+    {
+      "unit_level_key": "riig_rules",
+      "unit_id": "riig.stewardship.fix_the_barn_then_the_house",
+      "facet_key": "riig_rules.strength.error"
+    },
+    {
+      "unit_level_key": "riig_rules",
+      "unit_id": "riig.stewardship.keyboard_apg",
+      "facet_key": "riig_rules.strength.warn"
+    },
+    {
+      "unit_level_key": "riig_rules",
+      "unit_id": "riig.stewardship.landmarks_headings",
+      "facet_key": "riig_rules.strength.warn"
+    },
+    {
+      "unit_level_key": "riig_rules",
+      "unit_id": "riig.stewardship.level_components",
+      "facet_key": "riig_rules.strength.warn"
+    },
+    {
+      "unit_level_key": "riig_rules",
+      "unit_id": "riig.stewardship.level_composites",
+      "facet_key": "riig_rules.strength.warn"
+    },
+    {
+      "unit_level_key": "riig_rules",
+      "unit_id": "riig.stewardship.level_segments",
+      "facet_key": "riig_rules.strength.warn"
+    },
+    {
+      "unit_level_key": "riig_rules",
+      "unit_id": "riig.stewardship.level_settings",
+      "facet_key": "riig_rules.strength.warn"
+    },
+    {
+      "unit_level_key": "riig_rules",
+      "unit_id": "riig.stewardship.level_structures",
+      "facet_key": "riig_rules.strength.warn"
+    },
+    {
+      "unit_level_key": "riig_rules",
+      "unit_id": "riig.stewardship.level_templates",
+      "facet_key": "riig_rules.strength.warn"
+    },
+    {
+      "unit_level_key": "riig_rules",
+      "unit_id": "riig.stewardship.naming_role",
+      "facet_key": "riig_rules.strength.warn"
+    },
+    {
+      "unit_level_key": "riig_rules",
+      "unit_id": "riig.stewardship.no_important",
+      "facet_key": "riig_rules.strength.error"
+    },
+    {
+      "unit_level_key": "riig_rules",
+      "unit_id": "riig.stewardship.no_private_library",
+      "facet_key": "riig_rules.strength.error"
+    },
+    {
+      "unit_level_key": "riig_rules",
+      "unit_id": "riig.stewardship.on_writing_well",
+      "facet_key": "riig_rules.strength.error"
+    },
+    {
+      "unit_level_key": "riig_rules",
+      "unit_id": "riig.stewardship.plain_words_first",
+      "facet_key": "riig_rules.strength.error"
+    },
+    {
+      "unit_level_key": "riig_rules",
+      "unit_id": "riig.stewardship.pointer_cancellation",
+      "facet_key": "riig_rules.strength.warn"
+    },
+    {
+      "unit_level_key": "riig_rules",
+      "unit_id": "riig.stewardship.rules_reach_every_run",
+      "facet_key": "riig_rules.strength.error"
+    },
+    {
+      "unit_level_key": "riig_rules",
+      "unit_id": "riig.stewardship.say_it_in_full",
+      "facet_key": "riig_rules.strength.error"
+    },
+    {
+      "unit_level_key": "riig_rules",
+      "unit_id": "riig.stewardship.semantic_type",
+      "facet_key": "riig_rules.strength.error"
+    },
+    {
+      "unit_level_key": "riig_rules",
+      "unit_id": "riig.stewardship.shared_behaviour_on_facets",
+      "facet_key": "riig_rules.strength.error"
+    },
+    {
+      "unit_level_key": "riig_rules",
+      "unit_id": "riig.stewardship.size_via_data_attr",
+      "facet_key": "riig_rules.strength.warn"
+    },
+    {
+      "unit_level_key": "riig_rules",
+      "unit_id": "riig.stewardship.status_live_regions",
+      "facet_key": "riig_rules.strength.warn"
+    },
+    {
+      "unit_level_key": "riig_rules",
+      "unit_id": "riig.stewardship.the_golden_egg",
+      "facet_key": "riig_rules.strength.error"
+    },
+    {
+      "unit_level_key": "riig_rules",
+      "unit_id": "riig.stewardship.w3c_tokens_publish",
+      "facet_key": "riig_rules.strength.warn"
     }
   ],
   "semantic_exempt_facets": [

@@ -17,8 +17,8 @@ import { rules, semanticTypes, optionSets, valueFacetRules } from "./value-rules
 export { rules, semanticTypes, optionSets, valueFacetRules };
 
 /**
- * The RIG rules that render by value facet (check kind value_facet_render: rig.expression.tabular_values,
- * rig.interaction.masked_reveal) a semantic type is in scope for: every required facet is one of its value facets.
+ * The RIIG rules that render by value facet (check kind value_facet_render: riig.expression.tabular_values,
+ * riig.interaction.masked_reveal) a semantic type is in scope for: every required facet is one of its value facets.
  */
 export function valueFacetRulesOf(semanticType) {
   const facets = (semanticType && semanticTypes[semanticType]?.facets) || [];
@@ -350,10 +350,17 @@ export function resolveValue(field = {}, context = "cell", mode, opts = {}) {
   const { meta, group } = context === "text" ? { meta: null, group: family.group } : variantMeta(d.shape, variant);
   if (d.shape === "money" && !field.currency && !d.currencyFrom) warnings.push("money without a currency (rule 4): send field.currency or field.currencyFrom");
   const numeric = d.shape === "number" || d.shape === "money" || d.shape === "ratio";
-  // RIG rules on value facets (idea #220): the type's facets put it in scope, the rule's render says what changes.
+  // RIIG rules on value facets (idea #220): the type's facets put it in scope, the rule's render says what changes.
   const facetRules = valueFacetRulesOf(d.semanticType);
   const render = Object.assign({}, ...facetRules.map((x) => x.render));
   const drawn = context !== "form" && context !== "text";
+  let resolvedVariant = variant;
+  let resolvedMeta = meta;
+  let resolvedGroup = group;
+  if (render.mask && drawn && family.variants.masked) {
+    resolvedVariant = "masked";
+    ({ meta: resolvedMeta, group: resolvedGroup } = variantMeta(d.shape, resolvedVariant));
+  }
   return {
     shape: d.shape,
     kind: d.kind,
@@ -361,11 +368,11 @@ export function resolveValue(field = {}, context = "cell", mode, opts = {}) {
     row: row.row,
     context,
     mode,
-    variant,
-    id: meta?.id ?? null,
-    label: context === "text" ? (variant ? rules.textFormats[variant] ?? null : null) : (meta?.label ?? null),
-    group,
-    parts: meta?.parts ?? [],
+    variant: resolvedVariant,
+    id: resolvedMeta?.id ?? null,
+    label: context === "text" ? (resolvedVariant ? rules.textFormats[resolvedVariant] ?? null : null) : (resolvedMeta?.label ?? null),
+    group: resolvedGroup,
+    parts: resolvedMeta?.parts ?? [],
     editable,
     control,
     readOnly,

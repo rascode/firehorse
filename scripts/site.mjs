@@ -125,6 +125,7 @@ const fill = (s) => bustJs(bust(s)).replaceAll('src="site.js"', `src="site.js?v=
 // Docs pages: site/pages/**/*.html wrapped in site/parts/layout.html (see scripts/pages.mjs).
 await import("./gen-guidelines.mjs");
 await import("./gen-references.mjs");
+await import("./gen-books.mjs");
 const docPages = sitePages();
 const ctx = assemble(docPages);
 // Unit links the family pages could not place (a unit shown on a docs page, /forms/): the page that shows its Index
@@ -211,7 +212,7 @@ cp(showAll && existsSync(join(root, "dist/full/index.json")) ? "dist/full/index.
 if (!showAll && existsSync(join(root, "dist/areas.json"))) cp("dist/areas.json", "areas.json");
 cp("schema/mappings.json", "schema.json");
 if (existsSync(join(root, "site/data/references.json")) && isLivePage("/references/")) cp("site/data/references.json", "references.json");
-if (existsSync(join(root, "site/rig-rules.json"))) cp("site/rig-rules.json", "rig-rules.json");
+if (existsSync(join(root, "site/riig-rules.json"))) cp("site/riig-rules.json", "riig-rules.json");
 
 const pkg = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
 const base = "https://firehorse.design";

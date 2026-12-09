@@ -1,5 +1,5 @@
-// RIG rules on value facets (idea #220, semantic facets T4, migration 521):
-// rig.expression.tabular_values and rig.interaction.masked_reveal. Each passes on today's tree and fails on a fixture.
+// RIIG rules on value facets (idea #220, semantic facets T4, migration 521):
+// riig.expression.tabular_values and riig.interaction.masked_reveal. Each passes on today's tree and fails on a fixture.
 //   node test/value-facet-rules.test.mjs
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -7,13 +7,13 @@ import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { buildCssContext } from "../scripts/linters/css-context.mjs";
 import { runCheck } from "../scripts/linters/checks.mjs";
-import { resolveEffectiveRigOffline, valueFacetsOf } from "../scripts/linters/facets-data.mjs";
+import { resolveEffectiveRiigOffline, valueFacetsOf } from "../scripts/linters/facets-data.mjs";
 import * as values from "../src/js/values.js";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const exp = JSON.parse(readFileSync(join(root, "site/rig-rules.json"), "utf8"));
-const TABULAR = "rig.expression.tabular_values";
-const MASKED = "rig.interaction.masked_reveal";
+const exp = JSON.parse(readFileSync(join(root, "site/riig-rules.json"), "utf8"));
+const TABULAR = "riig.expression.tabular_values";
+const MASKED = "riig.interaction.masked_reveal";
 const rule = (key) => {
   const r = exp.rules.find((x) => x.key === key);
   return { ...r, check: r.check ?? r.check_spec };
@@ -29,7 +29,7 @@ const lines = (text) => ({ css: text, lines: text.split("\n") });
 t("both rules are in the export: active, required on their value facet, with a standard and a value_facet_render check", () => {
   for (const [key, facet] of [[TABULAR, "components.value.tabular"], [MASKED, "components.value.masked"]]) {
     const r = rule(key);
-    assert.ok(r, `${key} in site/rig-rules.json`);
+    assert.ok(r, `${key} in site/riig-rules.json`);
     assert.equal(r.status, "active");
     assert.equal(r.check.kind, "value_facet_render");
     assert.equal(r.check.facet, facet);
@@ -40,7 +40,7 @@ t("both rules are in the export: active, required on their value facet, with a s
 });
 
 t("matching: a unit presenting a type with the value facet is in scope; one without is not", () => {
-  const keys = (unit) => resolveEffectiveRigOffline(exp, unit).rules.map((r) => r.rule.key);
+  const keys = (unit) => resolveEffectiveRiigOffline(exp, unit).rules.map((r) => r.rule.key);
   assert.ok(valueFacetsOf(exp, "fiat_amount").includes("components.value.tabular"));
   assert.ok(keys({ unitLevelKey: "semantic_types", unitId: "fiat_amount", facets: [] }).includes(TABULAR));
   assert.ok(keys({ unitLevelKey: "components", unitId: "INV", facets: [], semanticType: "fiat_amount" }).includes(TABULAR));

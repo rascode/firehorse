@@ -1,8 +1,8 @@
 {
- "note": "What checkDraft reads in an npm install: the active rules of site/rig-rules.json (Helm's export) whose check reads CSS, and the state part (catalog, facet states, ARIA contract, state rules) with the rules' examples. Written by check/export-rules.mjs; do not edit.",
+ "note": "What checkDraft reads in an npm install: the active rules of site/riig-rules.json (Helm's export) whose check reads CSS, and the state part (catalog, facet states, ARIA contract, state rules) with the rules' examples. Written by check/export-rules.mjs; do not edit.",
  "rules": [
   {
-   "key": "rig.expression.no_primitive_palette",
+   "key": "riig.expression.no_primitive_palette",
    "rubric_id": "2.7",
    "tier_key": "expression",
    "title": "No primitive palette in components",
@@ -20,16 +20,19 @@
    },
    "standards": [
     {
-     "rule_key": "rig.expression.no_primitive_palette",
+     "rule_key": "riig.expression.no_primitive_palette",
      "reference_key": "apple-hig-color",
      "cite_role": "primary",
      "sort_order": 23,
-     "note": ""
+     "note": "",
+     "title": "Apple Human Interface Guidelines: Color",
+     "source_url": "https://developer.apple.com/design/human-interface-guidelines/color",
+     "page_url": null
     }
    ]
   },
   {
-   "key": "rig.expression.no_raw_hex",
+   "key": "riig.expression.no_raw_hex",
    "rubric_id": "2.6",
    "tier_key": "expression",
    "title": "No raw hex in components",
@@ -46,21 +49,24 @@
    },
    "standards": [
     {
-     "rule_key": "rig.expression.no_raw_hex",
+     "rule_key": "riig.expression.no_raw_hex",
      "reference_key": "material-color-roles",
      "cite_role": "primary",
      "sort_order": 22,
-     "note": ""
+     "note": "",
+     "title": "Material Design 3: Color roles",
+     "source_url": "https://m3.material.io/styles/color/roles",
+     "page_url": null
     }
    ]
   },
   {
-   "key": "rig.expression.ui_type_floor",
+   "key": "riig.expression.ui_type_floor",
    "rubric_id": "2.2",
    "tier_key": "expression",
    "title": "UI type floor",
    "ensures": "Ensures that no label or caption drops below the readable UI floor",
-   "agent_body": "Forbid font-size under 11px / 0.6875rem outside tokens/themes. Cite RIG · 2.2.",
+   "agent_body": "Forbid font-size under 11px / 0.6875rem outside tokens/themes. Cite RIIG · 2.2.",
    "severity": "error",
    "status": "active",
    "check": {
@@ -70,16 +76,19 @@
    },
    "standards": [
     {
-     "rule_key": "rig.expression.ui_type_floor",
+     "rule_key": "riig.expression.ui_type_floor",
      "reference_key": "apple-hig-typography",
      "cite_role": "primary",
      "sort_order": 17,
-     "note": ""
+     "note": "",
+     "title": "Apple Human Interface Guidelines: Typography",
+     "source_url": "https://developer.apple.com/design/human-interface-guidelines/typography",
+     "page_url": null
     }
    ]
   },
   {
-   "key": "rig.foundations.container_tiers",
+   "key": "riig.foundations.container_tiers",
    "rubric_id": "1.11",
    "tier_key": "foundations",
    "title": "Container width tiers",
@@ -98,21 +107,24 @@
    },
    "standards": [
     {
-     "rule_key": "rig.foundations.container_tiers",
+     "rule_key": "riig.foundations.container_tiers",
      "reference_key": "utopia",
      "cite_role": "supporting",
      "sort_order": 14,
-     "note": ""
+     "note": "",
+     "title": "Utopia: fluid type and space",
+     "source_url": "https://utopia.fyi/",
+     "page_url": null
     }
    ]
   },
   {
-   "key": "rig.foundations.no_odd_spacing_steps",
+   "key": "riig.foundations.no_odd_spacing_steps",
    "rubric_id": "1.7",
    "tier_key": "foundations",
    "title": "No odd spacing steps",
    "ensures": "Ensures that every control uses named relationships (gap / inset / item) so themes and density can rescale the whole UI together",
-   "agent_body": "In non-token CSS, forbid var(--fh-space-*). Exempt tokens/, themes/, layout/, base/, utilities/, integrations/. Finding cites RIG · 1.7.",
+   "agent_body": "In non-token CSS, forbid var(--fh-space-*). Exempt tokens/, themes/, layout/, base/, utilities/, integrations/. Finding cites RIIG · 1.7.",
    "severity": "error",
    "status": "active",
    "check": {
@@ -129,23 +141,29 @@
    },
    "standards": [
     {
-     "rule_key": "rig.foundations.no_odd_spacing_steps",
+     "rule_key": "riig.foundations.no_odd_spacing_steps",
      "reference_key": "carbon-spacing",
      "cite_role": "primary",
      "sort_order": 9,
-     "note": ""
+     "note": "",
+     "title": "Carbon Design System: Spacing",
+     "source_url": "https://carbondesignsystem.com/elements/spacing/overview/",
+     "page_url": null
     },
     {
-     "rule_key": "rig.foundations.no_odd_spacing_steps",
+     "rule_key": "riig.foundations.no_odd_spacing_steps",
      "reference_key": "material-layout-spacing",
      "cite_role": "supporting",
      "sort_order": 10,
-     "note": ""
+     "note": "",
+     "title": "Material Design 3: Grids and spacing",
+     "source_url": "https://m3.material.io/foundations/layout/understanding-layout/spacing",
+     "page_url": null
     }
    ]
   },
   {
-   "key": "rig.foundations.spacing_tokens_only",
+   "key": "riig.foundations.spacing_tokens_only",
    "rubric_id": "1.8",
    "tier_key": "foundations",
    "title": "Spacing properties use tokens",
@@ -159,16 +177,19 @@
    },
    "standards": [
     {
-     "rule_key": "rig.foundations.spacing_tokens_only",
+     "rule_key": "riig.foundations.spacing_tokens_only",
      "reference_key": "carbon-spacing",
      "cite_role": "primary",
      "sort_order": 11,
-     "note": ""
+     "note": "",
+     "title": "Carbon Design System: Spacing",
+     "source_url": "https://carbondesignsystem.com/elements/spacing/overview/",
+     "page_url": null
     }
    ]
   },
   {
-   "key": "rig.interaction.focus_ring",
+   "key": "riig.interaction.focus_ring",
    "rubric_id": "5.4",
    "tier_key": "interaction",
    "title": "Focus ring",
@@ -181,16 +202,19 @@
    },
    "standards": [
     {
-     "rule_key": "rig.interaction.focus_ring",
+     "rule_key": "riig.interaction.focus_ring",
      "reference_key": "wcag-focus-appearance",
      "cite_role": "primary",
      "sort_order": 51,
-     "note": ""
+     "note": "",
+     "title": "Understanding WCAG 2.2 SC 2.4.13: Focus Appearance",
+     "source_url": "https://www.w3.org/WAI/WCAG22/Understanding/focus-appearance.html",
+     "page_url": null
     }
    ]
   },
   {
-   "key": "rig.motion.purpose_not_decoration",
+   "key": "riig.motion.purpose_not_decoration",
    "rubric_id": "4.5",
    "tier_key": "motion",
    "title": "Purpose, not decoration",
@@ -203,16 +227,19 @@
    },
    "standards": [
     {
-     "rule_key": "rig.motion.purpose_not_decoration",
+     "rule_key": "riig.motion.purpose_not_decoration",
      "reference_key": "apple-hig-motion",
      "cite_role": "primary",
      "sort_order": 45,
-     "note": ""
+     "note": "",
+     "title": "Apple Human Interface Guidelines: Motion",
+     "source_url": "https://developer.apple.com/design/human-interface-guidelines/motion",
+     "page_url": null
     }
    ]
   },
   {
-   "key": "rig.motion.reduced_motion",
+   "key": "riig.motion.reduced_motion",
    "rubric_id": "4.3",
    "tier_key": "motion",
    "title": "Reduced motion",
@@ -225,23 +252,29 @@
    },
    "standards": [
     {
-     "rule_key": "rig.motion.reduced_motion",
+     "rule_key": "riig.motion.reduced_motion",
      "reference_key": "wcag-technique-c39-reduced-motion",
      "cite_role": "primary",
      "sort_order": 42,
-     "note": ""
+     "note": "",
+     "title": "WCAG Technique C39: Using the CSS prefers-reduced-motion query to prevent motion",
+     "source_url": "https://www.w3.org/WAI/WCAG21/Techniques/css/C39",
+     "page_url": null
     },
     {
-     "rule_key": "rig.motion.reduced_motion",
+     "rule_key": "riig.motion.reduced_motion",
      "reference_key": "apple-hig-motion",
      "cite_role": "supporting",
      "sort_order": 43,
-     "note": ""
+     "note": "",
+     "title": "Apple Human Interface Guidelines: Motion",
+     "source_url": "https://developer.apple.com/design/human-interface-guidelines/motion",
+     "page_url": null
     }
    ]
   },
   {
-   "key": "rig.stewardship.container_not_viewport",
+   "key": "riig.stewardship.container_not_viewport",
    "rubric_id": "6.6",
    "tier_key": "stewardship",
    "title": "Container, not viewport",
@@ -254,16 +287,19 @@
    },
    "standards": [
     {
-     "rule_key": "rig.stewardship.container_not_viewport",
+     "rule_key": "riig.stewardship.container_not_viewport",
      "reference_key": "utopia",
      "cite_role": "supporting",
      "sort_order": 65,
-     "note": ""
+     "note": "",
+     "title": "Utopia: fluid type and space",
+     "source_url": "https://utopia.fyi/",
+     "page_url": null
     }
    ]
   },
   {
-   "key": "rig.stewardship.defined_vars",
+   "key": "riig.stewardship.defined_vars",
    "rubric_id": "6.4",
    "tier_key": "stewardship",
    "title": "Defined custom properties",
@@ -276,21 +312,24 @@
    },
    "standards": [
     {
-     "rule_key": "rig.stewardship.defined_vars",
+     "rule_key": "riig.stewardship.defined_vars",
      "reference_key": "material-design-tokens",
      "cite_role": "supporting",
      "sort_order": 63,
-     "note": ""
+     "note": "",
+     "title": "Material Design 3: Design tokens",
+     "source_url": "https://m3.material.io/foundations/design-tokens",
+     "page_url": null
     }
    ]
   },
   {
-   "key": "rig.stewardship.fh_class_prefix",
+   "key": "riig.stewardship.fh_class_prefix",
    "rubric_id": "6.2",
    "tier_key": "stewardship",
-   "title": "fh- class prefix",
-   "ensures": "Ensures that Firehorse classes stay namespaced and searchable",
-   "agent_body": "Forbid non-fh- class selectors outside integrations/.",
+   "title": "One class prefix per design system",
+   "ensures": "Ensures that a design system's classes stay namespaced and searchable",
+   "agent_body": "Forbid class selectors without fh- outside integrations/.",
    "severity": "error",
    "status": "active",
    "check": {
@@ -301,16 +340,19 @@
    },
    "standards": [
     {
-     "rule_key": "rig.stewardship.fh_class_prefix",
+     "rule_key": "riig.stewardship.fh_class_prefix",
      "reference_key": "material-design-tokens",
      "cite_role": "supporting",
      "sort_order": 67,
-     "note": ""
+     "note": "",
+     "title": "Material Design 3: Design tokens",
+     "source_url": "https://m3.material.io/foundations/design-tokens",
+     "page_url": null
     }
    ]
   },
   {
-   "key": "rig.stewardship.no_important",
+   "key": "riig.stewardship.no_important",
    "rubric_id": "6.3",
    "tier_key": "stewardship",
    "title": "No !important",
@@ -327,21 +369,24 @@
    },
    "standards": [
     {
-     "rule_key": "rig.stewardship.no_important",
+     "rule_key": "riig.stewardship.no_important",
      "reference_key": "css-box-alignment-3",
      "cite_role": "supporting",
      "sort_order": 62,
-     "note": ""
+     "note": "",
+     "title": "CSS Box Alignment Module Level 3",
+     "source_url": "https://www.w3.org/TR/css-align-3/",
+     "page_url": null
     }
    ]
   },
   {
-   "key": "rig.stewardship.size_via_data_attr",
+   "key": "riig.stewardship.size_via_data_attr",
    "rubric_id": "6.5",
    "tier_key": "stewardship",
-   "title": "Size via data-fh-size",
+   "title": "Size through the design system's size attribute",
    "ensures": "Ensures that size variants stay one attribute, not a forest of --xs class forks",
-   "agent_body": "Warn (or error with --strict-size) on .fh-*--(xs|sm|md|lg|xl|2xl) selectors.",
+   "agent_body": "Set a size with data-fh-size. Warn (or error with --strict-size) on .fh-*--(xs|sm|md|lg|xl|2xl) selectors.",
    "severity": "warn",
    "status": "active",
    "check": {
@@ -349,11 +394,14 @@
    },
    "standards": [
     {
-     "rule_key": "rig.stewardship.size_via_data_attr",
+     "rule_key": "riig.stewardship.size_via_data_attr",
      "reference_key": "material-design-tokens",
      "cite_role": "supporting",
      "sort_order": 64,
-     "note": ""
+     "note": "",
+     "title": "Material Design 3: Design tokens",
+     "source_url": "https://m3.material.io/foundations/design-tokens",
+     "page_url": null
     }
    ]
   }
@@ -1497,33 +1545,39 @@
  },
  "state_rules": [
   {
-   "key": "rig.interaction.required_states",
+   "key": "riig.interaction.required_states",
    "rubric_id": "5.12",
    "tier_key": "interaction",
    "title": "Every required state has a row",
    "ensures": "Ensures that agents and designers build every state a unit needs, not only the happy path",
-   "agent_body": "Before finishing a unit, read its required states (match_component, Helm › Firehorse › Components › [id] › States) and give each a rendering. A missing required state is a finding.",
+   "agent_body": "Before finishing a unit, read its required states (match_component, the unit's States tab in Helm) and give each a rendering. A missing required state is a finding.",
    "severity": "warn",
    "status": "active",
    "standards": [
     {
-     "rule_key": "rig.interaction.required_states",
+     "rule_key": "riig.interaction.required_states",
      "reference_key": "wcag-name-role-value",
      "cite_role": "primary",
      "sort_order": 10,
-     "note": ""
+     "note": "",
+     "title": "WCAG 2.2 SC 4.1.2: Name, Role, Value",
+     "source_url": "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html",
+     "page_url": null
     },
     {
-     "rule_key": "rig.interaction.required_states",
+     "rule_key": "riig.interaction.required_states",
      "reference_key": "wcag-status-messages",
      "cite_role": "supporting",
      "sort_order": 20,
-     "note": ""
+     "note": "",
+     "title": "WCAG 2.2 SC 4.1.3: Status Messages",
+     "source_url": "https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html",
+     "page_url": null
     }
    ]
   },
   {
-   "key": "rig.interaction.aria_invalid_linked",
+   "key": "riig.interaction.aria_invalid_linked",
    "rubric_id": "5.21",
    "tier_key": "interaction",
    "title": "An invalid field says so and links its message",
@@ -1533,23 +1587,29 @@
    "status": "active",
    "standards": [
     {
-     "rule_key": "rig.interaction.aria_invalid_linked",
+     "rule_key": "riig.interaction.aria_invalid_linked",
      "reference_key": "wcag-error-identification",
      "cite_role": "primary",
      "sort_order": 10,
-     "note": ""
+     "note": "",
+     "title": "WCAG 2.2 SC 3.3.1: Error Identification",
+     "source_url": "https://www.w3.org/WAI/WCAG22/Understanding/error-identification.html",
+     "page_url": null
     },
     {
-     "rule_key": "rig.interaction.aria_invalid_linked",
+     "rule_key": "riig.interaction.aria_invalid_linked",
      "reference_key": "wai-aria-12",
      "cite_role": "supporting",
      "sort_order": 20,
-     "note": ""
+     "note": "",
+     "title": "WAI-ARIA 1.2",
+     "source_url": "https://www.w3.org/TR/wai-aria-1.2/",
+     "page_url": null
     }
    ]
   },
   {
-   "key": "rig.interaction.aria_field_described",
+   "key": "riig.interaction.aria_field_described",
    "rubric_id": "5.20",
    "tier_key": "interaction",
    "title": "A field links its help and error text",
@@ -1559,23 +1619,29 @@
    "status": "active",
    "standards": [
     {
-     "rule_key": "rig.interaction.aria_field_described",
+     "rule_key": "riig.interaction.aria_field_described",
      "reference_key": "wcag-info-relationships",
      "cite_role": "primary",
      "sort_order": 10,
-     "note": ""
+     "note": "",
+     "title": "WCAG 2.2 SC 1.3.1: Info and Relationships",
+     "source_url": "https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships.html",
+     "page_url": null
     },
     {
-     "rule_key": "rig.interaction.aria_field_described",
+     "rule_key": "riig.interaction.aria_field_described",
      "reference_key": "wai-tutorial-forms",
      "cite_role": "supporting",
      "sort_order": 20,
-     "note": ""
+     "note": "",
+     "title": "W3C WAI Tutorials: Forms",
+     "source_url": "https://www.w3.org/WAI/tutorials/forms/",
+     "page_url": null
     }
    ]
   },
   {
-   "key": "rig.interaction.feedback_states",
+   "key": "riig.interaction.feedback_states",
    "rubric_id": "5.10",
    "tier_key": "interaction",
    "title": "Error, disabled and loading feedback",
@@ -1585,24 +1651,30 @@
    "status": "active",
    "standards": [
     {
-     "rule_key": "rig.interaction.feedback_states",
+     "rule_key": "riig.interaction.feedback_states",
      "reference_key": "wcag-error-identification",
      "cite_role": "primary",
      "sort_order": 59,
-     "note": ""
+     "note": "",
+     "title": "WCAG 2.2 SC 3.3.1: Error Identification",
+     "source_url": "https://www.w3.org/WAI/WCAG22/Understanding/error-identification.html",
+     "page_url": null
     },
     {
-     "rule_key": "rig.interaction.feedback_states",
+     "rule_key": "riig.interaction.feedback_states",
      "reference_key": "wcag-status-messages",
      "cite_role": "supporting",
      "sort_order": 60,
-     "note": ""
+     "note": "",
+     "title": "WCAG 2.2 SC 4.1.3: Status Messages",
+     "source_url": "https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html",
+     "page_url": null
     }
    ]
   }
  ],
  "examples": {
-  "rig.expression.no_primitive_palette": [
+  "riig.expression.no_primitive_palette": [
    {
     "kind": "do",
     "lang": "css",
@@ -1616,7 +1688,7 @@
     "why": "A primitive palette step in a component skips the semantic layer, so no theme or scheme can change it."
    }
   ],
-  "rig.expression.no_raw_hex": [
+  "riig.expression.no_raw_hex": [
    {
     "kind": "do",
     "lang": "css",
@@ -1630,7 +1702,7 @@
     "why": "Raw hex and rgb() in a component: invisible to themes and to the light scheme."
    }
   ],
-  "rig.foundations.no_odd_spacing_steps": [
+  "riig.foundations.no_odd_spacing_steps": [
    {
     "kind": "do",
     "lang": "css",
@@ -1644,7 +1716,7 @@
     "why": "A raw scale step says nothing about the relationship and does not follow density."
    }
   ],
-  "rig.foundations.spacing_tokens_only": [
+  "riig.foundations.spacing_tokens_only": [
    {
     "kind": "do",
     "lang": "css",
@@ -1658,7 +1730,7 @@
     "why": "Bare px and rem lengths: density and the size scale cannot reach them."
    }
   ],
-  "rig.interaction.focus_ring": [
+  "riig.interaction.focus_ring": [
    {
     "kind": "do",
     "lang": "css",
@@ -1672,7 +1744,7 @@
     "why": "The outline is removed with nothing in its place, so keyboard users lose their place."
    }
   ],
-  "rig.stewardship.fh_class_prefix": [
+  "riig.stewardship.fh_class_prefix": [
    {
     "kind": "do",
     "lang": "css",
@@ -1686,7 +1758,7 @@
     "why": "An unprefixed class is outside the system: nothing checks it and it collides with page CSS."
    }
   ],
-  "rig.stewardship.no_important": [
+  "riig.stewardship.no_important": [
    {
     "kind": "do",
     "lang": "css",
@@ -1700,7 +1772,7 @@
     "why": "!important wins over every theme and every state rule after it."
    }
   ],
-  "rig.stewardship.size_via_data_attr": [
+  "riig.stewardship.size_via_data_attr": [
    {
     "kind": "do",
     "lang": "html",
@@ -1714,7 +1786,7 @@
     "why": "Size classes on each element: the size scale and the levers cannot reach them."
    }
   ],
-  "rig.interaction.required_states": [
+  "riig.interaction.required_states": [
    {
     "kind": "do",
     "lang": "css",
@@ -1728,7 +1800,7 @@
     "why": "Only the resting render: hover, focus-visible, disabled and invalid all look the same as default."
    }
   ],
-  "rig.interaction.aria_invalid_linked": [
+  "riig.interaction.aria_invalid_linked": [
    {
     "kind": "do",
     "lang": "html",
@@ -1742,7 +1814,7 @@
     "why": "Only a red border says something is wrong: no aria-invalid, no link to the message, and the message does not say how to fix it."
    }
   ],
-  "rig.interaction.aria_field_described": [
+  "riig.interaction.aria_field_described": [
    {
     "kind": "do",
     "lang": "html",
@@ -1756,7 +1828,7 @@
     "why": "The hint is only next to the input visually; nothing links it, so a screen reader never says it."
    }
   ],
-  "rig.interaction.feedback_states": [
+  "riig.interaction.feedback_states": [
    {
     "kind": "do",
     "lang": "html",
