@@ -65,6 +65,7 @@
     "./compat.css": "./dist/firehorse.compat.min.css",
     "./tokens.css": "./dist/tokens.css",
     "./colors.css": "./dist/colors.css",
+    "./reset.css": "./dist/reset.css",
     "./base.css": "./dist/base.css",
     "./typography.css": "./dist/typography.css",
     "./layout.css": "./dist/layout.css",

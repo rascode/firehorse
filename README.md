@@ -77,6 +77,7 @@ Or link Firehorse from a CDN, pinned to a version:
 | --- | --- | --- |
 | `tokens.css` | Every token: colors, space, type, size, motion and the theme switches | |
 | `colors.css` | Only the color tokens, for a palette without the rest | |
+| `reset.css` | Only the reset, which clears browser defaults (margins, box sizing, form fonts) | |
 | `base.css` | The reset, page defaults and text styles | ✓ |
 | `typography.css` | Only the text styles (headings, prose, lists) | ✓ |
 | `layout.css` | Grids, columns and the page frame | ✓ |

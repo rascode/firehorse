@@ -108,6 +108,7 @@ export const publicEntry = (p = plan()) => {
 export const AREAS = [
   { name: "tokens.css", from: ["src/tokens/"] },
   { name: "colors.css", from: ["src/tokens/"], only: "color" },
+  { name: "reset.css", from: ["src/base/reset.css"] },
   { name: "base.css", from: ["src/base/"] },
   { name: "typography.css", from: ["src/base/type.css", "src/base/typography.css"] },
   { name: "layout.css", from: ["src/layout/"] },
