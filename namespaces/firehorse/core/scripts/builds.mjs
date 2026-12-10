@@ -98,6 +98,60 @@ export const publicEntry = (p = plan()) => {
   return css;
 };
 
+// —— Area sheets: one public stylesheet per area of the source, beside the bundled firehorse.css ——
+// Each sheet is the public entry cut down to one area's @import lines, so it keeps the public build's left-out files
+// and held-class stripping, and the source order inside the area. Each one opens with the entry's @layer statement,
+// so the sheets can load in any order and still stack the way firehorse.css does. Every sheet but tokens.css and
+// colors.css reads the token variables: load tokens.css first (or firehorse.css).
+//   from  path prefixes under the package root; only  "color" keeps only the color tokens (dist/tokens.js $type);
+//   blocks  keeps only the rules that style these blocks (their modifiers and elements included)
+export const AREAS = [
+  { name: "tokens.css", from: ["src/tokens/"] },
+  { name: "colors.css", from: ["src/tokens/"], only: "color" },
+  { name: "reset.css", from: ["src/base/reset.css"] },
+  { name: "base.css", from: ["src/base/"] },
+  { name: "typography.css", from: ["src/base/type.css", "src/base/typography.css"] },
+  { name: "layout.css", from: ["src/layout/"] },
+  { name: "grid.css", from: ["src/layout/"], blocks: ["fh-grid", "fh-cols"] },
+  { name: "components.css", from: ["src/components/"] },
+  { name: "patterns.css", from: ["src/patterns/"] },
+  { name: "utilities.css", from: ["src/utilities/"] },
+];
+/** The area sheets of a plan: AREAS, then one components/<category>.css per src/components folder that keeps a
+ *  public file. An area with no public file has no sheet. Each has its in-memory entry (css) and its classes. */
+export const areaSheets = (p = plan()) => {
+  const layers = readFileSync(ENTRY, "utf8").match(/^@layer [^{;]+;$/m)?.[0];
+  if (!layers) throw new Error("builds: src/firehorse.css has no @layer order statement");
+  const cats = [...new Set(p.kept.map((f) => /^src\/components\/([^/]+)\//.exec(f.path)?.[1]).filter(Boolean))].sort();
+  const all = [...AREAS, ...cats.map((c) => ({ name: `components/${c}.css`, from: [`src/components/${c}/`] }))];
+  return all.map((a) => {
+    const files = p.kept.filter((f) => a.from.some((x) => f.path === x || f.path.startsWith(x)));
+    return { ...a, files, classes: new Set(files.flatMap((f) => f.classes)), css: `${layers}\n${files.map((f) => f.line).join("\n")}\n` };
+  }).filter((a) => a.files.length);
+};
+/** The custom properties a token sheet's color tokens need: the color tokens, then every variable they read, and
+ *  every variable those read, and so on (the adaptive tones read lightness, chroma and hue numbers). Bundles the
+ *  sheet once with a visitor that only records which variables each custom property reads. */
+export const colorClosure = async (css, colors, opts) => {
+  const reads = new Map();
+  await bundleFrom(PUBLIC_ENTRY, css, { ...opts, visitor: { Declaration: { custom(d) {
+    const set = reads.get(d.name) ?? reads.set(d.name, new Set()).get(d.name);
+    for (const m of JSON.stringify(d.value).matchAll(/"(--fh-[\w-]+)"/g)) set.add(m[1]);
+  } } } });
+  const keep = new Set(), todo = [...colors];
+  while (todo.length) { const v = todo.pop(); if (keep.has(v)) continue; keep.add(v); todo.push(...(reads.get(v) ?? [])); }
+  return keep;
+};
+/** A lightningcss visitor that keeps only the custom properties (and @property rules) named in keep, plus
+ *  color-scheme, which light-dark() needs. Rules left empty drop out of the bundle. */
+export const keepTokens = (keep) => ({
+  Declaration(d) {
+    if (d.property === "custom") return keep.has(d.value.name) ? undefined : [];
+    return d.property === "color-scheme" ? undefined : [];
+  },
+  Rule: { property: (r) => (keep.has(r.value.name) ? undefined : []) },
+});
+
 // —— Selector walking (lightningcss AST) ——
 // A selector that names a held class goes. Inside :not() only the held alternatives go (".fh-x:not(.fh-held)"
 // still styles .fh-x); inside :is(), :where() and :has() the held alternatives go, and the selector goes when none
@@ -135,6 +189,8 @@ export const dropNulls = (n) => {
  *  (src/components/forms/auth.css: ../../art/…), which is what the development export condition serves; the
  *  built sheets sit beside dist/art and dist/full/art, so a bundled sheet names art/…. */
 export const rebaseArt = { Url: (u) => ({ ...u, url: u.url.replace(/^(\.\.\/)+art\//, "art/") }) };
+/** rebaseArt for a sheet in a folder under dist/ (dist/components/forms.css names ../art/…). */
+export const rebaseArtFrom = (depth) => (depth ? { Url: (u) => ({ ...u, url: u.url.replace(/^(\.\.\/)+art\//, `${"../".repeat(depth)}art/`) }) } : rebaseArt);
 /** A lightningcss visitor that removes every selector naming a held class. stats counts what went. */
 export const stripHeld = (held, stats = { rules: 0, selectors: 0 }) => ({
   Rule: {
