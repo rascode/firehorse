@@ -1,11 +1,11 @@
-// LEVEL cake: site/levels.json is the builders' snapshot of firehorse.levels.
+// LEVEL cake: data/levels.json is the builders' snapshot of firehorse.levels.
  // Import LEVEL / KIND / LEVEL_TO_DB — never hardcode level keys or singular badges.
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const manifest = JSON.parse(readFileSync(join(root, "site/levels.json"), "utf8"));
+const manifest = JSON.parse(readFileSync(join(root, "data/levels.json"), "utf8"));
 
 /** @type {Record<string, string>} key → key (LEVEL.stacks === "stacks") */
 export const LEVEL = Object.fromEntries((manifest.levels ?? []).map((l) => [l.key, l.key]));

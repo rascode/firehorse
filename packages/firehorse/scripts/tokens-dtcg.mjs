@@ -221,10 +221,10 @@ export function readTokenSources(root) {
     for (const [n, v] of options.get(def) ?? []) tokens.get(n).css = v;
   }
   for (const [n, v] of Object.entries(theme.tokens ?? {})) if (tokens.has(n)) tokens.get(n).css = v;
-  // Helm's lever registry (site/levers.json, exported from firehorse.levers): the lever key whose CSS variable is a
+  // Helm's lever registry (data/levers.json, exported from firehorse.levers): the lever key whose CSS variable is a
   // token, and the Index IDs of the components the lever is bound to.
   const leverKeys = new Map(), index = new Map();
-  const leversFile = join(root, "site", "levers.json");
+  const leversFile = join(root, "data", "levers.json");
   if (existsSync(leversFile)) {
     const { levers = [], bindings = [] } = JSON.parse(readFileSync(leversFile, "utf8"));
     for (const l of levers) if (l.css_var && tokens.has(l.css_var)) leverKeys.set(l.css_var, l.key);

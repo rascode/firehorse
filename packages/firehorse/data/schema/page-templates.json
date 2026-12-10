@@ -1,5 +1,5 @@
 {
-  "$comment": "Firehorse page templates: what every page built in a template publishes for search and social. Site-agnostic; a site assigns each of its pages one template (keyed by site) and may override any default per page. Read by schema/page-templates.mjs (resolvePage) and by firehorse-audit's metadata check. Mirrors firehorse.page_templates in Helm.",
+  "$comment": "Firehorse page templates: what every page built in a template publishes for search and social. Site-agnostic; a site assigns each of its pages one template (keyed by site) and may override any default per page. Read by data/schema/page-templates.mjs (resolvePage) and by firehorse-audit's metadata check. Mirrors firehorse.page_templates in Helm.",
   "version": 1,
   "defaults": {
     "locale": "en_US",

@@ -35,7 +35,7 @@ export const publicApi = () => {
 };
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const file = join(root, "public-api.json");
+  const file = join(root, "data/public-api.json");
   const want = publicApi();
   const body = `${JSON.stringify(want, null, 2)}\n`;
   const have = existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : {};
@@ -49,7 +49,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
       if (added.length) console.error(`  ${k} added: ${added.slice(0, 20).join(" ")}${added.length > 20 ? ` (+${added.length - 20} more)` : ""}`);
       if (removed.length) console.error(`  ${k} REMOVED (a breaking change, see PUBLIC-API.md): ${removed.slice(0, 20).join(" ")}${removed.length > 20 ? ` (+${removed.length - 20} more)` : ""}`);
     }
-    console.error("public-api.json is not current: run node scripts/public-api.mjs after the build, and commit it.");
+    console.error("data/public-api.json is not current: run node scripts/public-api.mjs after the build, and commit it.");
     process.exit(1);
   }
   writeFileSync(file, body);

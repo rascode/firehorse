@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // States on the site (ST2, idea #227): the Field page's States section (the canvas template, #237 R5), in a real browser, on the built site.
-//   - every state of Field (FLD) in site/unit-states.json has its stage, anchor and sub-ID; drawn ones render the
+//   - every state of Field (FLD) in data/unit-states.json has its stage, anchor and sub-ID; drawn ones render the
 //     unit, missing ones are marked gaps;
 //   - each stage follows the section's levers, checked at two settings (size sm, then size xl with density compress);
 //   - the invalid stage shows its error message, visible, and linked from the input by aria-describedby and
@@ -24,7 +24,7 @@ const arg = (k) => { const i = process.argv.indexOf(k); return i > 0 ? process.a
 const shots = arg("--shots");
 const all = process.argv.includes("--all");
 const axeSource = readFileSync(createRequire(import.meta.url).resolve("axe-core/axe.min.js"), "utf8");
-const data = JSON.parse(readFileSync(join(root, "site/unit-states.json"), "utf8"));
+const data = JSON.parse(readFileSync(join(root, "data/unit-states.json"), "utf8"));
 const FIELD = "FLD";
 const FIELD_PAGE = "/segments/fields/";
 

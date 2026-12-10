@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Write site/riig-rules.json from Helm (firehorse.riig_* tables), the source of truth.
+ * Write data/riig-rules.json from Helm (firehorse.riig_* tables), the source of truth.
  * Falls back to the in-repo seed when Helm can't be read (no psql, no database URL,
  * database down): then the committed export is kept, and the seed is written only when
  * there is no export yet or with --seed. The output shape is the same either way.
@@ -14,7 +14,7 @@ import { buildExport } from "./linters/seed-data.mjs";
 import { fillNamesDeep } from "@rascode/names";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const out = join(root, "site/riig-rules.json");
+const out = join(root, "data/riig-rules.json");
 // This package's design system, matched by package name in Helm (devops.design_systems.package_name).
 const PACKAGE = JSON.parse(readFileSync(join(root, "package.json"), "utf8")).name;
 
@@ -94,7 +94,7 @@ if (helm.data) {
   data.overrides = fillBindings(data.overrides, d.bindings);
 } else if (helm.error !== "--seed" && existsSync(out)) {
   // No Helm here (CI, offline): keep the committed export rather than overwrite Helm's rules with the seed.
-  console.warn(`export-riig: Helm not read (${helm.error}); keeping site/riig-rules.json as committed`);
+  console.warn(`export-riig: Helm not read (${helm.error}); keeping data/riig-rules.json as committed`);
   process.exit(0);
 } else {
   data = { ...seed, source: "seed" };
@@ -102,4 +102,4 @@ if (helm.data) {
 }
 data = fillNamesDeep(data);
 writeExport(out, data, writeFileSync);
-console.log(`export-riig: ${data.rules.length} rules from ${data.source} → site/riig-rules.json`);
+console.log(`export-riig: ${data.rules.length} rules from ${data.source} → data/riig-rules.json`);

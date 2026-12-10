@@ -1,4 +1,4 @@
-// Firehorse page templates → search and social metadata (schema/page-templates.json).
+// Firehorse page templates → search and social metadata (data/schema/page-templates.json).
 //
 //   import { resolvePage } from "firehorse/page-templates";
 //   const out = resolvePage({ site, template: "service", page: { path, title, description, ... } });

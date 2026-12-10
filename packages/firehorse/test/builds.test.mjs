@@ -133,13 +133,13 @@ for (const [, t] of devSheets) devUrls(t.replace(/^\.\//, ""));
 expect(seen.has("src/components/forms/auth.css") && seen.has("src/components/content/backdrop.css"), "the development url() check did not reach auth.css and backdrop.css");
 for (const [k, t] of targets(pkg.exports)) expect(t.includes("*") ? exists(dir, t) : listed.includes(t.replace(/^\.\//, "")), `tarball export ${k}: ${t} is not in the tarball`);
 
-// Match data (T7): the tarball has the public site/match-data.json and neither full export; it names no held family.
-expect(listed.includes("site/match-data.json"), "tarball has no site/match-data.json");
-for (const f of ["site/gates.json", "site/riig-rules.json"]) expect(!listed.includes(f), `tarball has ${f} (it names held families)`);
-const matchText = existsSync(join(dir, "site/match-data.json")) ? readFileSync(join(dir, "site/match-data.json"), "utf8") : "";
-const heldFamilies = JSON.parse(read("site/gates.json")).components.filter((c) => c.status !== "live");
+// Match data (T7): the tarball has the public data/match-data.json and neither full export; it names no held family.
+expect(listed.includes("data/match-data.json"), "tarball has no data/match-data.json");
+for (const f of ["data/gates.json", "data/riig-rules.json"]) expect(!listed.includes(f), `tarball has ${f} (it names held families)`);
+const matchText = existsSync(join(dir, "data/match-data.json")) ? readFileSync(join(dir, "data/match-data.json"), "utf8") : "";
+const heldFamilies = JSON.parse(read("data/gates.json")).components.filter((c) => c.status !== "live");
 const named = heldFamilies.filter((h) => new RegExp(`\\b${h.id}\\b`).test(matchText) || matchText.includes(`"${h.name}"`));
-expect(!named.length, `tarball site/match-data.json names held families: ${named.map((h) => h.id).join(" ")}`);
+expect(!named.length, `tarball data/match-data.json names held families: ${named.map((h) => h.id).join(" ")}`);
 // The tarball ships no command code: the commands are firehorse-cli and firehorse-mcp (test/packages.test.mjs).
 expect(!pkg.bin, "the firehorse package.json names commands (bin); they ship in firehorse-cli and firehorse-mcp");
 expect(!pkg.dependencies || !Object.keys(pkg.dependencies).length, `the firehorse package has dependencies: ${Object.keys(pkg.dependencies ?? {}).join(" ")}`);

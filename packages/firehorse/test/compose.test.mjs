@@ -75,7 +75,7 @@ console.log("TPL markup");
 const shelf = loadTpls();
 ok(tplOfItem("item.templates.tpl.1.6") === "TPL-1.6" && tplOfItem(null) === null, "an item path names its TPL (item.templates.tpl.1.6 → TPL-1.6)");
 ok(shelf.get("TPL-1.1")?.regions.map((r) => r.name).join(" ") === "header nav metrics body", `TPL-1.1 regions from the Index source: ${shelf.get("TPL-1.1")?.regions.map((r) => r.name).join(" ")}`);
-ok(shelf.get("TPL-1.1")?.regions.find((r) => r.name === "nav")?.optional === true, "sections.json marks the landing nav optional");
+ok(shelf.get("TPL-1.1")?.regions.find((r) => r.name === "nav")?.optional === true, "data/sections.json marks the landing nav optional");
 ok(shelf.get("TPL-1.6")?.regions.map((r) => r.name).join(" ") === "nav", "TPL-1.6 is the nav region alone");
 // The docs site templates (idea #237): one per depth of the level tree and one per page type outside it.
 for (const [id, regions] of [

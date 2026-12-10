@@ -1,4 +1,4 @@
-// The firehorse package folder, where the data the commands read lives (dist/, src/, agent/, schema/, site/ and
+// The firehorse package folder, where the data the commands read lives (dist/, src/, agent/, data/schema/, site/ and
 // check/rules.json). Run from this repo, that is this folder's parent. firehorse-cli and firehorse-mcp ship copies of
 // the command code and no data, so from one of them it is the firehorse package they depend on.
 import { readFileSync } from "node:fs";

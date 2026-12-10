@@ -1,5 +1,5 @@
 // states-section — the States section of every unit page (ST2, idea #227), generated from Helm's unit states
-// (site/unit-states.json, written by export-states.mjs from firehorse.unit_state_coverage and the ST1 chain).
+// (data/unit-states.json, written by export-states.mjs from firehorse.unit_state_coverage and the ST1 chain).
 // Part of the component page template: the family (families.mjs), group (catalog-group.mjs) and item
 // (catalog-item.mjs) pages call statesSection(); a unit with only `default` gets nothing.
 //
@@ -27,7 +27,7 @@ let cache;
 /** The export, read once; null when it has not been written yet. */
 export function stateData() {
   if (cache !== undefined) return cache;
-  const file = join(root, "site/unit-states.json");
+  const file = join(root, "data/unit-states.json");
   cache = existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : null;
   if (cache) cache.byKey = new Map(cache.catalog.map((s) => [s.key, s]));
   return cache;

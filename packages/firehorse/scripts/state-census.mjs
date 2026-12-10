@@ -2,8 +2,8 @@
 /**
  * State census (ST1, idea #227): every state the Firehorse CSS and markup express, mapped to the state catalog in
  * Helm, and the facet signals and ARIA findings in each unit's markup. Reads no database: the catalog and the
- * facet-signal rules come from site/riig-rules.json (scripts/export-riig.mjs), the markup from dist/full/index.json.
- * Writes site/state-census.json; Helm loads it (namespaces/rascode/helm/web/scripts/state-census.mts).
+ * facet-signal rules come from data/riig-rules.json (scripts/export-riig.mjs), the markup from dist/full/index.json.
+ * Writes data/state-census.json; Helm loads it (namespaces/rascode/helm/web/scripts/state-census.mts).
  *
  *   - A CSS selector's state goes on the family that owns the class it sits on (Index owners, then root classes,
  *     then a block exactly one family uses). A state a variant's markup renders goes on the variant, with its markup.
@@ -14,7 +14,7 @@
  *     only the signals its family does not already carry.
  *   - ARIA findings for rules 5.20 to 5.25, each with the unit and what was seen.
  *
- *   node scripts/state-census.mjs [--check]     (--check: fail if site/state-census.json is out of date)
+ *   node scripts/state-census.mjs [--check]     (--check: fail if data/state-census.json is out of date)
  */
 import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join, relative } from "node:path";
@@ -497,9 +497,9 @@ export function censusText(census) {
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
-  const riig = JSON.parse(readFileSync(join(root, "site/riig-rules.json"), "utf8"));
+  const riig = JSON.parse(readFileSync(join(root, "data/riig-rules.json"), "utf8"));
   if (!riig.states?.length) {
-    console.error("state-census: site/riig-rules.json has no states; run scripts/export-riig.mjs with Helm reachable");
+    console.error("state-census: data/riig-rules.json has no states; run scripts/export-riig.mjs with Helm reachable");
     process.exit(1);
   }
   const index = JSON.parse(readFileSync(join(root, "dist/full/index.json"), "utf8"));
@@ -507,11 +507,11 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
   const css = Object.fromEntries(walk(cssDir, ".css").sort().map((p) => [relative(cssDir, p), readFileSync(p, "utf8")]));
   const rules = signalRulesOf(riig);
   const census = stateCensus({ index, css, states: riig.states, rules });
-  const out = join(root, "site/state-census.json");
+  const out = join(root, "data/state-census.json");
   const text = censusText({ note: "Every state the Firehorse CSS and Index markup express, mapped to the catalog in Helm, with each unit's facet signals and ARIA findings. A row's markup_from is the unit whose Index markup draws it. Written by scripts/state-census.mjs; Helm loads it (scripts/state-census.mts). Do not edit.", ...census });
   const same = existsSync(out) && readFileSync(out, "utf8") === text;
   if (process.argv.includes("--check")) {
-    if (!same) { console.error("state-census: site/state-census.json is out of date; run node scripts/state-census.mjs"); process.exit(1); }
+    if (!same) { console.error("state-census: data/state-census.json is out of date; run node scripts/state-census.mjs"); process.exit(1); }
   } else if (!same) writeFileSync(out, text);
   const c = census.counts;
   console.log(`state-census: ${c.css_files} css files, ${c.state_selectors} state selectors, ${c.rows} rows on ${c.units} units; by group ${Object.entries(c.by_group).map(([g, n]) => `${g} ${n}`).join(", ")}`);

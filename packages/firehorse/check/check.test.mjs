@@ -102,11 +102,11 @@ expect(exit === 1, `firehorse-check exits 1 on the fixture, got ${exit}`);
 const cliTable = JSON.parse(execFileSync(process.execPath, [join(here, "cli.mjs"), join(here, "fixtures/table-no-empty.html"), "--json"], { encoding: "utf8" }));
 expect(cliTable.by_source.states === 1 && cliTable.findings[0].state === "empty", "firehorse-check --json: the table's missing empty state (exit 0: a warning)");
 
-// An npm install has no site/riig-rules.json: the shipped draft part is current and names no held family.
+// An npm install has no data/riig-rules.json: the shipped draft part is current and names no held family.
 execFileSync(process.execPath, [join(here, "export-rules.mjs"), "--check"], { stdio: "pipe" });
 const part = readFileSync(join(here, "rules.json"), "utf8");
-if (existsSync(join(root, "site/gates.json"))) {
-  const held = JSON.parse(readFileSync(join(root, "site/gates.json"), "utf8")).components.filter((c) => c.status !== "live");
+if (existsSync(join(root, "data/gates.json"))) {
+  const held = JSON.parse(readFileSync(join(root, "data/gates.json"), "utf8")).components.filter((c) => c.status !== "live");
   const named = held.filter((h) => new RegExp(`\\b${h.id}\\b`).test(part) || part.includes(`"${h.name}"`));
   expect(!named.length, `check/rules.json names held families: ${named.map((h) => h.id).join(" ")}`);
 }
@@ -115,10 +115,10 @@ try {
   mkdirSync(join(stage, "check"));
   copyFileSync(join(here, "rules.json"), join(stage, "check/rules.json"));
   const pub = loadDraftRules(stage);
-  expect(pub.source === "check/rules.json" && pub.rules.length === loadDraftRules(root).rules.length, "without site/riig-rules.json the shipped draft rules load");
-  // The state part ships too: units from site/match-data.json, the catalog, ARIA and examples from check/rules.json.
-  mkdirSync(join(stage, "site"));
-  copyFileSync(join(root, "site/match-data.json"), join(stage, "site/match-data.json"));
+  expect(pub.source === "check/rules.json" && pub.rules.length === loadDraftRules(root).rules.length, "without data/riig-rules.json the shipped draft rules load");
+  // The state part ships too: units from data/match-data.json, the catalog, ARIA and examples from check/rules.json.
+  mkdirSync(join(stage, "data"));
+  copyFileSync(join(root, "data/match-data.json"), join(stage, "data/match-data.json"));
   const st = loadStateData(stage);
   expect(st.catalog.get("empty")?.mechanisms.includes("[data-empty]") && st.aria["composites.kind.form"]?.length && st.rules.size === 4 && st.examples["riig.interaction.aria_invalid_linked"]?.length, "without the repo's exports the shipped state data loads (catalog, ARIA, rules, examples)");
   expect(stateHints("TBL", stage)?.build.some((b) => b.state === "empty"), "an npm install still hints TBL's empty state");

@@ -18,7 +18,7 @@ const errors = [];
 const expect = (ok, msg) => { if (!ok) errors.push(msg); };
 const walk = (d) => readdirSync(d).flatMap((f) => { const p = join(d, f); return statSync(p).isDirectory() ? walk(p) : f.endsWith(".html") ? [p] : []; });
 const fileOf = (path) => join(dist, path.replace(/^\//, ""), "index.html");
-const levels = JSON.parse(readFileSync(join(root, "site/levels.json"), "utf8"));
+const levels = JSON.parse(readFileSync(join(root, "data/levels.json"), "utf8"));
 // A family on a level has its family page there (scripts/families.mjs), not a specimen page.
 const familyPage = Object.fromEntries(levels.levels.flatMap((l) => (l.families ?? []).map((f) => [f.id, catalogPath(l.key, f)])));
 const attrs = (html, name) => [...html.matchAll(new RegExp(`\\s${name}="([^"]+)"`, "g"))].map((m) => m[1]);
@@ -174,7 +174,7 @@ for (const page of catGrids) {
 }
 // The stack pages (their card grids, the Drawer and Dropdown cards, the old-address map) left the site with
 // wave 1: their markup is an Index-only source (site/index-sources), never published. A family on a level has
-// its family page at the level address instead (site/levels.json, scripts/families.mjs); Menus as rows (DRP)
+// its family page at the level address instead (data/levels.json, scripts/families.mjs); Menus as rows (DRP)
 // sits on Components.
 for (const l of levels.levels) for (const f of l.families ?? []) {
   const path = catalogPath(l.key, f);

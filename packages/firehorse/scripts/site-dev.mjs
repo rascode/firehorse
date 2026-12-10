@@ -1,7 +1,7 @@
 // Firehorse docs, live: builds the site, serves site/dist and rebuilds on a change.
 //   node scripts/site-dev.mjs [--port 3030]   (npm run site:dev; pnpm dev runs it on 3030 in the platform)
 // A change under src/ rebuilds the library first (npm run build), then the site; a change to the docs (site/,
-// scripts/, release.json, schema/) rebuilds the site only. Pro pages and Pro source (../firehorse-pro) are watched
+// scripts/, release.json, data/schema/) rebuilds the site only. Pro pages and Pro source (../firehorse-pro) are watched
 // when Pro is beside Firehorse. Reload the page to see the result; the server answers 503 while a build runs.
 //
 // Lighter than publishing (Helm #241, 2026-12-01; a save used to run all of `npm run site`, about 59 s):
@@ -74,7 +74,7 @@ async function build(kind, why) {
 // —— watch ——————————————————————————————————————————————————————————————————
 const watched = [
   [join(root, "src"), "lib"], [join(pro, "src"), "lib"],
-  [join(root, "site"), "site"], [join(root, "scripts"), "site"], [join(root, "schema"), "site"], [join(root, "agent"), "site"], [join(root, "release.json"), "site"], [join(pro, "site"), "site"],
+  [join(root, "site"), "site"], [join(root, "scripts"), "site"], [join(root, "data/schema"), "site"], [join(root, "agent"), "site"], [join(root, "data/release.json"), "site"], [join(pro, "site"), "site"],
 ].filter(([p]) => existsSync(p));
 let timer;
 let queued = null;

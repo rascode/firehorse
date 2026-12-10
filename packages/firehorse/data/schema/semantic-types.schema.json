@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://firehorse.rascode.dev/schema/semantic-types.schema.json",
   "title": "Semantic types",
-  "description": "The one field list, published from ontology.semantic_types (rascode_next) by publish-firehorse-codex.mts into schema/semantic-types.json. Every type has a display shape from display-rules.json (migrations 434, 435): no type is left without one.",
+  "description": "The one field list, published from ontology.semantic_types (rascode_next) by publish-firehorse-codex.mts into data/schema/semantic-types.json. Every type has a display shape from display-rules.json (migrations 434, 435): no type is left without one.",
   "type": "object",
   "required": ["publishedFrom", "types"],
   "additionalProperties": false,
@@ -92,7 +92,7 @@
           "type": ["string", "null"]
         },
         "optionSet": {
-          "description": "The option set the type draws from (schema/option-sets.json); every option and options type has one.",
+          "description": "The option set the type draws from (data/schema/option-sets.json); every option and options type has one.",
           "type": ["string", "null"]
         },
         "currencyFrom": {

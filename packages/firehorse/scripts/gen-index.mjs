@@ -4,7 +4,7 @@
 //   dist/full/index.json: every family and variant, each with its release status and tier (release.json)
 //   dist/index.json: the public registry, public families and variants only (shipped in the package, read by the MCP server)
 //   agent/index.md: the lookup table agents read when a person names an ID (public set)
-// Each family carries its layer, transparent flag and slots (schema/composition.json) and the compositions its
+// Each family carries its layer, transparent flag and slots (data/schema/composition.json) and the compositions its
 // specimens hold (data-fh on every component root, data-fh-slot on every filler); rules M1 to M10
 // (scripts/composition.mjs) fail the build.
 // Validation and the ledger always read every family, held or not.
@@ -15,13 +15,13 @@ import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parse } from "./dom.mjs";
 import { allMain, pageOf, inSource } from "./pages.mjs";
-// A family on a level links to its family page (site/levels.json, scripts/families.mjs); one only in an Index-only
+// A family on a level links to its family page (data/levels.json, scripts/families.mjs); one only in an Index-only
 // source and on no level links to the landing of its own layer's level (set once composition gives the layer).
 import { catalogPath } from "./addresses.mjs";
 import { categoryFamilyLevelPaths } from "./families.mjs";
 import { PAGELESS_FAMILY_IDS } from "./pageless-families.mjs";
 const levelOf = {
-  ...Object.fromEntries(JSON.parse(readFileSync(new URL("../site/levels.json", import.meta.url), "utf8")).levels.flatMap((l) => (l.families ?? []).map((f) => [f.id, catalogPath(l.key, f)]))),
+  ...Object.fromEntries(JSON.parse(readFileSync(new URL("../data/levels.json", import.meta.url), "utf8")).levels.flatMap((l) => (l.families ?? []).map((f) => [f.id, catalogPath(l.key, f)]))),
   ...categoryFamilyLevelPaths(),
 };
 import { snippet as snip, ownersOf, NON_ROOT } from "./fh-tag.mjs";
@@ -186,7 +186,7 @@ for (const f of families.values()) {
 }
 // Ledger: every ID ever issued. An ID may be retired, never removed or reused.
 // "moved" forwards a retired ID to its replacement, so old links and old prompts still resolve.
-const ledgerPath = join(root, "index-ledger.json");
+const ledgerPath = join(root, "data/index-ledger.json");
 let ledger = { issued: {}, retired: {}, moved: {}, reserved: {} };
 try { ledger = { moved: {}, reserved: {}, ...JSON.parse(readFileSync(ledgerPath, "utf8")) }; } catch {}
 // "reserved": IDs that belong to Firehorse Pro. Firehorse never issues them, so they are never live here.
@@ -212,7 +212,7 @@ if (lintErrors.length) errors.push(`composition lint: ${lintErrors.length} failu
 const byEdge = (a, b) => a.parent.localeCompare(b.parent) || a.slot.localeCompare(b.slot) || a.order - b.order || a.child.localeCompare(b.child);
 for (const f of list) {
   const c = comp.families[f.id];
-  if (!c) { errors.push(`composition: ${f.id} has no entry in schema/composition.json`); continue; }
+  if (!c) { errors.push(`composition: ${f.id} has no entry in data/schema/composition.json`); continue; }
   Object.assign(f, { layer: c.layer, transparent: c.transparent, slots: c.slots ?? [], compositions: [...edges.values()].filter((e) => e.parent.split("-")[0] === f.id).sort(byEdge) });
   // A group or variant ranked apart from its family (a split segment, or a group one level up) carries its own layer.
   for (const x of [...f.groups, ...f.variants]) { const l = layerOf(comp, x.id); if (l !== c.layer) x.layer = l; }
@@ -238,7 +238,7 @@ const publicList = list.filter((f) => isPublic(f.id)).map((f) => {
 const pV = publicList.reduce((n, f) => n + f.variants.length, 0);
 const pG = publicList.reduce((n, f) => n + f.groups.length, 0);
 const ids = new Set(list.flatMap((f) => [f.id, ...f.groups.map((g) => g.id), ...f.variants.map((v) => v.id)]));
-for (const id of releaseIds()) if (!ids.has(id)) errors.push(`release.json lists ${id}, which the Index doesn't have`);
+for (const id of releaseIds()) if (!ids.has(id)) errors.push(`data/release.json lists ${id}, which the Index doesn't have`);
 if (errors.length) { console.error("✗ index:\n  " + errors.join("\n  ")); process.exit(1); }
 if (check) {
   // A group with no markup of its own and no variant markup is a warning, not an error.

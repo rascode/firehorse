@@ -1,5 +1,5 @@
 {
- "note": "What checkDraft reads in an npm install: the active rules of site/riig-rules.json (Helm's export) whose check reads CSS, and the state part (catalog, facet states, ARIA contract, state rules) with the rules' examples. Written by check/export-rules.mjs; do not edit.",
+ "note": "What checkDraft reads in an npm install: the active rules of data/riig-rules.json (Helm's export) whose check reads CSS, and the state part (catalog, facet states, ARIA contract, state rules) with the rules' examples. Written by check/export-rules.mjs; do not edit.",
  "rules": [
   {
    "key": "riig.expression.no_primitive_palette",

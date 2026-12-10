@@ -10,7 +10,7 @@ import { fileURLToPath } from "node:url";
 import { gzipSync } from "node:zlib";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const budget = JSON.parse(readFileSync(join(root, "size-budget.json"), "utf8"));
+const budget = JSON.parse(readFileSync(join(root, "data/size-budget.json"), "utf8"));
 
 /** Gzipped size of a built file, in kB (1,000 bytes), to one decimal. */
 export const gzipKb = (rel) => Math.round(gzipSync(readFileSync(join(root, rel)), { level: 9 }).length / 100) / 10;

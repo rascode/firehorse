@@ -1,4 +1,4 @@
-// References page (/references/) from site/data/references.json, the Rascode
+// References page (/references/) from data/references.json, the Rascode
 // HIG's sources exported from the platform's reference schema
 // (pnpm db seed:references --export …). Run by scripts/site.mjs.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -6,7 +6,7 @@ import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const src = join(root, "site/data/references.json");
+const src = join(root, "data/references.json");
 if (existsSync(src)) {
   const { references } = JSON.parse(readFileSync(src, "utf8"));
   const esc = (v) => String(v ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Build gates (migrations 515, 516; Helm › Firehorse holds them, site/gates.json is the export). Fails (exit 1,
+ * Build gates (migrations 515, 516; Helm › Firehorse holds them, data/gates.json is the export). Fails (exit 1,
  * one line per problem) when a live page resolves to no template, a page on disk is missing from firehorse.pages,
  * or a live family has no semantic type; it reports (ST1) a unit missing a required state (state-coverage) and a unit
  * with no effective facet or a facet row naming no unit (facet-coverage) until Helm sets those to fail. Held pages and held families are reported, not failed; a gate Helm has
@@ -13,7 +13,7 @@
  * is built in the template of its page type: the type set in its own source (data-fh-page-type, or "pageType" in
  * its @meta), else the first path rule in Helm that matches (firehorse.page_type_rules), else Article.
  *
- * Every page the build draws, with its depth or source type, is written to site/page-census.json (only when it
+ * Every page the build draws, with its depth or source type, is written to data/page-census.json (only when it
  * changes), so Helm › Firehorse › Templates can count pages per depth and type without building the site.
  *
  * The page-regions gate reports each built page that does not draw every required (non-optional) region of its TPL.
@@ -210,7 +210,7 @@ async function buildCensus(gates) {
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
   const i = process.argv.indexOf("--gates");
-  const file = i >= 0 ? resolve(process.argv[i + 1]) : join(root, "site/gates.json");
+  const file = i >= 0 ? resolve(process.argv[i + 1]) : join(root, "data/gates.json");
   if (!existsSync(file)) {
     console.error(`check-gates: ${relative(root, file)} not found; run scripts/export-gates.mjs with Helm reachable`);
     process.exit(1);
@@ -219,7 +219,7 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
   const onDisk = diskPages();
   const census = await buildCensus(gates);
   if (i < 0) {
-    const out = join(root, "site/page-census.json");
+    const out = join(root, "data/page-census.json");
     const text = JSON.stringify({ note: "Every page the Firehorse build draws, with its depth in the level tree or the page type its source sets. Written by scripts/check-gates.mjs; Helm › Firehorse › Templates reads it. Do not edit.", pages: census }, null, 1) + "\n";
     if (!existsSync(out) || readFileSync(out, "utf8") !== text) writeFileSync(out, text);
   }

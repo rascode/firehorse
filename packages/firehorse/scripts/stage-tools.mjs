@@ -84,18 +84,18 @@ export const dataTypes = async (dir) => {
   if (!config.dataTypes) return null;
   const { compile } = await import("json-schema-to-typescript");
   const read = (f) => JSON.parse(readFileSync(join(core, f), "utf8"));
-  const opts = { bannerComment: "", cwd: join(core, "schema"), additionalProperties: false, declareExternallyReferenced: true };
+  const opts = { bannerComment: "", cwd: join(core, "data/schema"), additionalProperties: false, declareExternallyReferenced: true };
   const parts = [];
   // Names for the definitions inside each schema, so a type reads well where it is imported ("SemanticType", not "Type").
   const names = { SemanticTypes: { type: "SemanticType", display: "SemanticTypeDisplay" }, Entity: { fallback: "EntityFallback" } };
-  for (const [file, name] of [["schema/semantic-types.schema.json", "SemanticTypes"], ["schema/option-sets.schema.json", "OptionSets"], ["schema/entity.schema.json", "Entity"]]) {
+  for (const [file, name] of [["data/schema/semantic-types.schema.json", "SemanticTypes"], ["data/schema/option-sets.schema.json", "OptionSets"], ["data/schema/entity.schema.json", "Entity"]]) {
     const schema = { ...read(file), $id: undefined, title: name };
     for (const [def, title] of Object.entries(names[name] ?? {})) schema.$defs = { ...schema.$defs, [def]: { ...schema.$defs[def], title } };
     parts.push(await compile(schema, name, opts));
   }
   const union = (keys) => keys.map((k) => `  | ${JSON.stringify(k)}`).join("\n");
-  const types = read("schema/semantic-types.json").types.map((t) => t.key);
-  const sets = Object.keys(read("schema/option-sets.json").sets ?? {});
+  const types = read("data/schema/semantic-types.json").types.map((t) => t.key);
+  const sets = Object.keys(read("data/schema/option-sets.json").sets ?? {});
   const version = JSON.parse(readFileSync(join(dir, "package.json"), "utf8")).version;
   const body = [
     `/** firehorse-data ${version}. Generated from the JSON schemas and the data; do not edit. */`,

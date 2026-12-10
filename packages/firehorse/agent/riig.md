@@ -27,7 +27,7 @@ Required facets must all match; optional never gates. Resolve: `npm run lint -- 
 |------|--------|
 | Policy | `platform/docs/sdf/policies/riig.md` |
 | Helm SSOT | http://helm.rascode.local/firehorse/riig |
-| Export | `site/riig-rules.json` (also `/riig-rules.json` on the site) |
+| Export | `data/riig-rules.json` (also `/riig-rules.json` on the site) |
 | Human page | http://firehorse.rascode.local/guidelines/ (generated from export) |
 | l(int)ers | `scripts/linters/` — `npm run lint` |
 

@@ -6,7 +6,7 @@
  * Sources, each a check that already exists, run here on text instead of on a tree:
  *   riig          the RIIG rules whose check reads CSS (scripts/linters/checks.mjs), on the draft's CSS: a css input,
  *                its <style> blocks and its style="" attributes, at their line in the draft. Rules come from Helm's
- *                export site/riig-rules.json, or in an npm install from its draft part check/rules.json
+ *                export data/riig-rules.json, or in an npm install from its draft part check/rules.json
  *                (check/export-rules.mjs). Registry, package and render checks do not read a draft and are left out.
  *   conformance  class conformance (scripts/conformance.mjs): every class that is not a Firehorse class, with the
  *                nearest Firehorse unit as the fix; a class only the full CSS defines is a held family leaking.
@@ -21,8 +21,8 @@
  *                attribute and value on the right part, the linked part (aria-errormessage to the message) and
  *                the announcement, one finding per break, citing WAI-ARIA 1.2, WCAG or the APG pattern.
  * Findings from a rule with do and don't examples (Helm's riig_rule_examples) carry the do example and the closest
- * don't. Unit states come from site/unit-states.json (the repo) or site/match-data.json (an npm install); the state
- * catalog, ARIA contract and examples from site/riig-rules.json and site/unit-pages.json, or check/rules.json.
+ * don't. Unit states come from data/unit-states.json (the repo) or data/match-data.json (an npm install); the state
+ * catalog, ARIA contract and examples from data/riig-rules.json and data/unit-pages.json, or check/rules.json.
  *
  * Not yet: the dependency gate on a package.json, and code and operation rules (capabilities C4, #222). NOT_YET
  * lists them so a clean result never reads as more than it is.
@@ -83,8 +83,8 @@ export function draftRulesOf(exp) {
 
 /** Draft rules from Helm's export when present (the repo), else the shipped draft part (an npm install). */
 export function loadDraftRules(base = root) {
-  const full = join(base, "site/riig-rules.json");
-  if (existsSync(full)) return { source: "site/riig-rules.json", rules: draftRulesOf(JSON.parse(readFileSync(full, "utf8"))) };
+  const full = join(base, "data/riig-rules.json");
+  if (existsSync(full)) return { source: "data/riig-rules.json", rules: draftRulesOf(JSON.parse(readFileSync(full, "utf8"))) };
   const part = join(base, "check/rules.json");
   return { source: "check/rules.json", rules: JSON.parse(readFileSync(part, "utf8")).rules };
 }
@@ -132,20 +132,20 @@ const readJson = (f) => JSON.parse(readFileSync(f, "utf8"));
 let stateCache;
 /**
  * The state data a check reads, with no database: units (each with its effective facets and states) from
- * site/unit-states.json, else the families of site/match-data.json; the rest from Helm's exports, else check/rules.json.
+ * data/unit-states.json, else the families of data/match-data.json; the rest from Helm's exports, else check/rules.json.
  */
 export function loadStateData(base = root, ruleKeys = []) {
   if (stateCache?.base === base) return stateCache;
-  const riig = join(base, "site/riig-rules.json");
-  const pages = join(base, "site/unit-pages.json");
+  const riig = join(base, "data/riig-rules.json");
+  const pages = join(base, "data/unit-pages.json");
   const part = existsSync(riig) ? null : readJson(join(base, "check/rules.json"));
   const data = part ? { states: part.states ?? [], facet_states: part.facet_states ?? [], aria: part.aria ?? {}, state_rules: part.state_rules ?? [] } : stateDataOf(readJson(riig));
   const examples = part ? part.examples ?? {} : existsSync(pages) ? examplesOf(readJson(pages).examples, [...ruleKeys, ...Object.values(STATE_RULES)]) : {};
-  const match = existsSync(join(base, "site/match-data.json")) ? readJson(join(base, "site/match-data.json")) : { components: [] };
+  const match = existsSync(join(base, "data/match-data.json")) ? readJson(join(base, "data/match-data.json")) : { components: [] };
   const names = new Map(match.components.map((c) => [c.id, c.name]));
   const asking = (facets, key) => data.facet_states.filter(([f, s]) => s === key && facets.includes(f)).map(([f]) => f);
   let units;
-  const statesFile = join(base, "site/unit-states.json");
+  const statesFile = join(base, "data/unit-states.json");
   if (existsSync(statesFile)) {
     units = Object.fromEntries(Object.entries(readJson(statesFile).units).map(([id, u]) => {
       const facets = u.facets.map(([f]) => f);

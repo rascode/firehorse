@@ -100,7 +100,7 @@ try {
   expect(/has no context "sepia"\. Contexts: dark, light/.test(got.unknown), `firehorse-tokens/resolve: an unknown scheme said "${got.unknown}"`);
   expect(got.status === "Active" && got.shape === "money", `firehorse-js/values: status reads ${got.status}, a price is ${got.shape}`);
   expect(/1,234\.56/.test(got.cents), `firehorse-js/money: 123456 cents reads ${got.cents}`);
-  const sourceTypes = JSON.parse(readFileSync(join(root, "schema/semantic-types.json"), "utf8")).types.length;
+  const sourceTypes = JSON.parse(readFileSync(join(root, "data/schema/semantic-types.json"), "utf8")).types.length;
   expect(got.types === sourceTypes && got.sets > 0 && got.rules > 0, `firehorse-data: ${got.types} semantic types (source has ${sourceTypes}), ${got.sets} option sets`);
   // The types, the way a TypeScript app reads them: a typo in a token name must fail, the rest must pass.
   writeFileSync(join(app, "addons.ts"), `

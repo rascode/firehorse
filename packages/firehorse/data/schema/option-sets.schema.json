@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://firehorse.rascode.dev/schema/option-sets.schema.json",
   "title": "Option sets",
-  "description": "Every option set, as published from devops.option_sets (migration 435) by the platform's publish-firehorse-codex.mts into schema/option-sets.json. Sorted by key; options in their order.",
+  "description": "Every option set, as published from devops.option_sets (migration 435) by the platform's publish-firehorse-codex.mts into data/schema/option-sets.json. Sorted by key; options in their order.",
   "type": "object",
   "required": ["publishedFrom", "sets"],
   "additionalProperties": false,

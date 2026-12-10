@@ -1,4 +1,4 @@
-// Firehorse data display contract (values.js). Rules: schema/display-rules.json. Doc: agent/components/values.md.
+// Firehorse data display contract (values.js). Rules: data/schema/display-rules.json. Doc: agent/components/values.md.
 export type Shape = "text" | "prose" | "number" | "money" | "ratio" | "temporal" | "option" | "options" | "entity" | "file" | "link" | "flag" | "code" | "series" | "place";
 /** Where a value sits. text is never drawn: it names the plain string for CSV export, aria-label, copy and search. */
 export type Context = "cell" | "record" | "card" | "metric" | "form" | "text";
@@ -9,7 +9,7 @@ export type Mode = "read" | "edit";
 export type Tone = "neutral" | "accent" | "lime" | "sky" | "amber" | "rose" | "teal" | "violet" | "fuchsia" | "orange";
 
 export interface Option { value: string | number | boolean; label?: string; tone?: Tone; state?: State; icon?: string; description?: string; live?: boolean }
-/** An option set as published in schema/option-sets.json (devops.option_sets), without its key. */
+/** An option set as published in data/schema/option-sets.json (devops.option_sets), without its key. */
 export interface PublishedOptionSet { label?: string; kind?: "status" | "choice" | "code"; ordinal?: boolean; generator?: string; description?: string; options: (Option | string)[] }
 export interface OptionSet {
   key: string | null; label?: string; kind: "status" | "choice" | "code"; ordinal: boolean; generator?: string;
@@ -31,7 +31,7 @@ export interface EntityFallback { image?: string; label?: string; fallback?: Ent
 export interface ValueField {
   key?: string;
   label?: string;
-  /** A devops.semantic_types key (schema/semantic-types.json). */
+  /** A devops.semantic_types key (data/schema/semantic-types.json). */
   semanticType?: string;
   /** One of the datatable's 22 type names (kept as aliases). */
   type?: string;
@@ -90,7 +90,7 @@ export const optionSets: Record<string, PublishedOptionSet>;
 export const EMPTY: { readonly text: string; readonly tone: string };
 export const rules: Record<string, any>;
 export const semanticTypes: Record<string, { label: string; shape: Shape; kind: string | null; unit: string | null; optionSet: string | null; currencyFrom: string | null; options: string[] | null; facets: string[] }>;
-/** The RIIG rules that render by value facet (check kind value_facet_render), from site/riig-rules.json. */
+/** The RIIG rules that render by value facet (check kind value_facet_render), from data/riig-rules.json. */
 export const valueFacetRules: Array<{ key: string; facet: string; render: { figures?: "tabular"; align?: Partial<Record<Context, "start" | "end">>; mask?: boolean; reveal?: boolean } }>;
 export function valueFacetRulesOf(semanticType: string | null | undefined): typeof valueFacetRules;
 export function resolveValue(field: ValueField, context?: Context, mode?: Mode, opts?: { optionSets?: Record<string, PublishedOptionSet> }): ResolvedValue;

@@ -256,7 +256,7 @@ ${chipHtml}
 
 // —— Page templates (LP1, idea #218) ——
 // A page is composed from the template its depth or page type resolves to (scripts/check-gates.mjs resolves it,
-// from site/gates.json, the Helm export). A template row's template_item_path names a TPL variant
+// from data/gates.json, the Helm export). A template row's template_item_path names a TPL variant
 // (item.templates.tpl.1.6 → TPL-1.6): its regions come from sections.json and, in order, from its markup in the
 // Index source (site/index-sources/composites/sections). The TPL family is held, so the shell never wears an
 // fh-tpl class: each region is drawn with public families (fh-section, fh-record, fh-tabs, fh-metrics) and named
@@ -274,7 +274,7 @@ const skipReadingNext = (path) => [...SKIP_READING_NEXT].some((p) => path.starts
 export { tplOfItem };
 
 /** Every TPL variant: { id, name, regions: [{ name, hint, optional }] }, regions in markup order. */
-export const loadTpls = (sections = JSON.parse(readFileSync(join(root, "sections.json"), "utf8")), markup = readFileSync(TPL_SOURCE, "utf8")) => {
+export const loadTpls = (sections = JSON.parse(readFileSync(join(root, "data/sections.json"), "utf8")), markup = readFileSync(TPL_SOURCE, "utf8")) => {
   const info = new Map(Object.values(sections.templates ?? {}).filter((t) => t?.id).map((t) => [t.id, t]));
   const out = new Map();
   for (const el of elements(markup, /\sdata-fh-id="TPL-\d+\.\d+"/)) {
@@ -302,7 +302,7 @@ const treeRoots = (list) => {
 
 /** Each page's template: path → { key, item, tpl, warning }. tpl is the TPL variant the shell is composed from,
  *  null when the template has no item path (the page keeps today's head; warning says so). */
-export const pageTemplates = (list, gates = JSON.parse(readFileSync(join(root, "site/gates.json"), "utf8")), roots = treeRoots(list), shelf = tpls()) => {
+export const pageTemplates = (list, gates = JSON.parse(readFileSync(join(root, "data/gates.json"), "utf8")), roots = treeRoots(list), shelf = tpls()) => {
   const rows = new Map((gates.templates ?? []).map((t) => [t.key, t]));
   const out = new Map();
   for (const r of resolvePages(gates, censusOf(list, roots))) {
@@ -642,7 +642,7 @@ export const assemble = (list = sitePages(), templates = pageTemplates(list)) =>
   // Groups named on their family (CAT-2) live where their variants do; retired IDs live where their replacement does.
   for (const [id, path] of [...where]) { const g = /^([A-Z]{3}-\d+)\.\d+$/.exec(id)?.[1]; if (g && !where.has(g)) where.set(g, path); }
   try {
-    const moved = JSON.parse(readFileSync(join(dirname(fileURLToPath(import.meta.url)), "../index-ledger.json"), "utf8")).moved ?? {};
+    const moved = JSON.parse(readFileSync(join(dirname(fileURLToPath(import.meta.url)), "../data/index-ledger.json"), "utf8")).moved ?? {};
     for (const [old, to] of Object.entries(moved)) if (!where.has(old) && where.has(to)) where.set(old, where.get(to));
   } catch {}
   return { list, where, nav: navParts(list), templates };

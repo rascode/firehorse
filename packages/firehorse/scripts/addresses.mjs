@@ -129,7 +129,7 @@ export function emitDirectories(directories, levels) {
 }
 
 export function loadDirectories() {
-  return JSON.parse(readFileSync(join(root, "site/directories.json"), "utf8")).directories;
+  return JSON.parse(readFileSync(join(root, "data/directories.json"), "utf8")).directories;
 }
 
 /** Size rail: canonical data-fh-size values. Short query aliases: s→sm, m→md, l→lg. */

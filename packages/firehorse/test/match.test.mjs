@@ -112,9 +112,9 @@ t("CLI: firehorse-match entity_reference --many", () => {
   assert.equal(spawnSync(process.execPath, [join(root, "scripts/match.mjs")], { encoding: "utf8" }).status, 1, "no type is a usage error");
 });
 
-t("public site/match-data.json (T7) ranks exactly as the full exports, and names no held family", () => {
+t("public data/match-data.json (T7) ranks exactly as the full exports, and names no held family", () => {
   const full = loadMatchData();
-  const pub = loadMatchData({ data: join(root, "site/match-data.json") });
+  const pub = loadMatchData({ data: join(root, "data/match-data.json") });
   const types = new Set([...Object.keys(full.typeFacets), ...full.components.map((c) => c.semantic_type_key).filter(Boolean)]);
   for (const type of types) {
     for (const many of [true, false]) {
@@ -124,8 +124,8 @@ t("public site/match-data.json (T7) ranks exactly as the full exports, and names
       assert.deepEqual(b.query, a.query, `${type}${many ? " many" : ""} query`);
     }
   }
-  const gates = JSON.parse(readFileSync(join(root, "site/gates.json"), "utf8"));
-  const text = readFileSync(join(root, "site/match-data.json"), "utf8");
+  const gates = JSON.parse(readFileSync(join(root, "data/gates.json"), "utf8"));
+  const text = readFileSync(join(root, "data/match-data.json"), "utf8");
   const ids = new Set(JSON.parse(text).components.map((c) => c.id));
   for (const h of gates.components.filter((c) => c.status !== "live")) {
     assert.ok(!ids.has(h.id) && !new RegExp(`\\b${h.id}\\b`).test(text), `held ${h.id} is in match-data.json`);

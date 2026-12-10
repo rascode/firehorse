@@ -111,7 +111,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   writeFileSync(join(dir, "conformance.json"), JSON.stringify(reportOf(scan), null, 1) + "\n");
   for (const line of scanLines(scan)) console.log(`${GATE_KEY}: ${line}`);
   if (scan.findings.length && scan.gate.fails_build) errors.push(`${GATE_KEY}: ${scan.findings.length} non-Firehorse classes on public pages; decide them in Helm › Firehorse › Conformance`);
-  else if (scan.findings.length) console.warn(`${GATE_KEY}: report, ${scan.findings.length} (${scan.gate.in_helm ? "Helm sets this gate to report" : "not in site/gates.json yet, so it reports"}); the queue is Helm › Firehorse › Conformance`);
+  else if (scan.findings.length) console.warn(`${GATE_KEY}: report, ${scan.findings.length} (${scan.gate.in_helm ? "Helm sets this gate to report" : "not in data/gates.json yet, so it reports"}); the queue is Helm › Firehorse › Conformance`);
   if (errors.length) { console.error(errors.join("\n") + `\n\n✗ lint-site: ${errors.length} error(s)`); process.exit(1); }
   console.log(`✓ lint-site: ${stages} specimen stages, no site-* class inside one, every stage is site-stage fill or inline, no retired preview class, every demo stage carries the frame, no held class outside a stage`);
 }

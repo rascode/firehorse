@@ -57,7 +57,7 @@ const pagesDir = join(root, "site/pages");
 for (const f of walk(pagesDir).filter((x) => x.endsWith(".html"))) if (/data-up-(section|story)/.test(readFileSync(f, "utf8"))) fail(f.slice(root.length + 1), "a story section written by hand");
 
 // Rules with examples: every rule that reaches at least one unit page.
-const pages = JSON.parse(readFileSync(join(root, "site/unit-pages.json"), "utf8"));
+const pages = JSON.parse(readFileSync(join(root, "data/unit-pages.json"), "utf8"));
 const reached = new Set();
 for (const u of units) { const j = JSON.parse(readFileSync(join(dist, u.path.slice(1), `${u.id}.json`), "utf8")); for (const r of j.rules) reached.add(r.key); }
 const withEx = [...reached].filter((k) => pages.examples[k]?.length);

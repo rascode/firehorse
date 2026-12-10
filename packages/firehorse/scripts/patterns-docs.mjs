@@ -1,4 +1,4 @@
-// Generates agent/patterns.md from the Components level (site/levels.json, the /components/ landing): every
+// Generates agent/patterns.md from the Components level (data/levels.json, the /components/ landing): every
 // family there by Index ID with what it is, what it is made of, and its markup from agent/components.md, so agents
 // build it from the same pieces the page shows. A held family (release.json) is not in the agent file. The words
 // (level name, singular kind, noun, the level below) come from the manifest, so a rename rewrites the header.
@@ -11,7 +11,7 @@ import { KIND, LEVEL, levelByKey, levelsList } from "./levels-keys.mjs";
 
 const pkg = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
 const level = levelByKey[LEVEL.components];
-if (!level) { console.error("✗ patterns-docs: no components level in site/levels.json"); process.exit(1); }
+if (!level) { console.error("✗ patterns-docs: no components level in data/levels.json"); process.exit(1); }
 const below = levelsList[levelsList.indexOf(level) - 1];
 const noun = level.noun ?? level.key;
 const kind = KIND[level.key].toLowerCase();

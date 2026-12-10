@@ -1,4 +1,4 @@
-// Build gates (migrations 515, 516): scripts/check-gates.mjs passes on today's site/gates.json, pages on disk and
+// Build gates (migrations 515, 516): scripts/check-gates.mjs passes on today's data/gates.json, pages on disk and
 // page census, and fails on a fixture with a live page that resolves to no template, a page on disk Helm does
 // not list and a live family with no semantic type. Templates resolve by depth in the level tree, else by page
 // type: the page's own source, else the first path rule, else Article.
@@ -11,9 +11,9 @@ import { fileURLToPath } from "node:url";
 import { censusOf, checkGates, diskPages, globMatch, resolvePages } from "../scripts/check-gates.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const today = JSON.parse(readFileSync(join(root, "site/gates.json"), "utf8"));
+const today = JSON.parse(readFileSync(join(root, "data/gates.json"), "utf8"));
 const onDisk = diskPages();
-const census = JSON.parse(readFileSync(join(root, "site/page-census.json"), "utf8")).pages;
+const census = JSON.parse(readFileSync(join(root, "data/page-census.json"), "utf8")).pages;
 const failing = (gate, data, disk = onDisk, pages = census) => checkGates(data, disk, pages).failures.filter((f) => f.startsWith(`${gate}: `));
 const allFail = (data) => ({ ...data, gates: data.gates.map((g) => ({ ...g, fails_build: true })) });
 let n = 0;

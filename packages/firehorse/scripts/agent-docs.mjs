@@ -35,7 +35,7 @@ const familyBlock = (f) => {
     : clean(f.markup ?? blocks.find((b) => ids[b.title] === f.id)?.code ?? "");
   return { title: f.name, id: f.id, note: [note, statesLine(f.id)].filter(Boolean).join("\n\n"), code };
 };
-// States (ST2): what the unit page's States section shows, from Helm (site/unit-states.json): each state with what
+// States (ST2): what the unit page's States section shows, from Helm (data/unit-states.json): each state with what
 // switches it on, its anchor and sub-ID; missing ones named, so an agent builds every state, not the happy path.
 function statesLine(id) {
   const shown = statesShown(id);
@@ -185,8 +185,8 @@ const familyDoc = (f) => {
 for (const f of fams) writeFileSync(join(famDir, `${f.id.toLowerCase()}.md`), familyDoc(f));
 console.log(`agent/components.md: shared markup, ${extra.length} more demos; agent/families: ${fams.length} files, ${fams.reduce((n, f) => n + (f.variants?.length ?? 0), 0)} variants`);
 
-// agent/schema.md: the Schema.org contract, generated from schema/mappings.json.
-const map = JSON.parse(readFileSync(join(root, "schema/mappings.json"), "utf8"));
+// agent/schema.md: the Schema.org contract, generated from data/schema/mappings.json.
+const map = JSON.parse(readFileSync(join(root, "data/schema/mappings.json"), "utf8"));
 let sm = `# Firehorse structured data (Schema.org)
 
 Firehorse publishes Schema.org JSON-LD from the components on the page.

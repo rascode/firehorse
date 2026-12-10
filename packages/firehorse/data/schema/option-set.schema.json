@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://firehorse.rascode.dev/schema/option-set.schema.json",
   "title": "Option set",
-  "description": "One known list of values, shared by every field that points at it (field.optionSet, or a semantic type's display.optionSet), so every endpoint draws the same value with the same label, tone and order. Data display contract, layer 1; the sets themselves are data in devops.option_sets (migration 435), published as schema/option-sets.json. A status option takes its state's tone; a value with no tone falls back to the default tone map in display-rules.json (toneMap).",
+  "description": "One known list of values, shared by every field that points at it (field.optionSet, or a semantic type's display.optionSet), so every endpoint draws the same value with the same label, tone and order. Data display contract, layer 1; the sets themselves are data in devops.option_sets (migration 435), published as data/schema/option-sets.json. A status option takes its state's tone; a value with no tone falls back to the default tone map in display-rules.json (toneMap).",
   "type": "object",
   "required": ["key", "options"],
   "additionalProperties": false,

@@ -5,13 +5,13 @@
 // (/<page>/<id>.json, written by site.mjs) and what match_component returns for a match (mcp/server.mjs).
 //
 // The chain, read from the exports and never copied onto a unit:
-//   unit      site/unit-pages.json (export-unit-pages.mjs): identity, facets with where each comes from, the lever
+//   unit      data/unit-pages.json (export-unit-pages.mjs): identity, facets with where each comes from, the lever
 //             bindings and tokens of the unit or its nearest ancestor, parts, used by, versions;
-//   rules     site/riig-rules.json: a rule reaches a unit when the unit wears one of its facets (a facet satisfies
+//   rules     data/riig-rules.json: a rule reaches a unit when the unit wears one of its facets (a facet satisfies
 //             itself and every ancestor key), by its level's default rules, or as the unit's own RIIG override;
-//   examples  site/unit-pages.json examples: a rule's do and don't, joined to the rule;
-//   states    site/unit-states.json through states-section.mjs (ST2);
-//   standards site/data/references.json, by the rule's rule_refs.
+//   examples  data/unit-pages.json examples: a rule's do and don't, joined to the rule;
+//   states    data/unit-states.json through states-section.mjs (ST2);
+//   standards data/references.json, by the rule's rule_refs.
 // A section with nothing to show says so (data-up-gap) instead of hiding, drawn as its empty state: the reason, what
 // fills it and its code (emptyState). The page check (unit-page-check.mjs) holds every unit page to that.
 import { existsSync, readFileSync } from "node:fs";
@@ -63,10 +63,10 @@ const opUrl = (op, id) => `${API_BASE}${op.path.replace("{id}", encodeURICompone
 let cache;
 function exportsRead() {
   if (cache !== undefined) return cache;
-  const pages = read("site/unit-pages.json");
-  const riig = read("site/riig-rules.json");
+  const pages = read("data/unit-pages.json");
+  const riig = read("data/riig-rules.json");
   if (!pages || !riig) return (cache = null);
-  const refs = read("site/data/references.json")?.references ?? [];
+  const refs = read("data/references.json")?.references ?? [];
   // W3C (DTCG) names from TK1's dist/tokens.json: --fh-gap-related → {semantic.gap.related}.
   const dtcg = new Map();
   const walk = (o, path) => {

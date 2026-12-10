@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const read = (f) => JSON.parse(readFileSync(join(root, f), "utf8"));
-const sections = read("sections.json");
+const sections = read("data/sections.json");
 const index = read("dist/full/index.json");
 const errors = [];
 const expect = (ok, msg) => { if (!ok) errors.push(msg); };
@@ -40,7 +40,7 @@ for (const s of surfaces) {
     expect(!related(s.id, m), `${where}: member ${m} is the surface itself`);
   }
 }
-expect(surfaces.length > 0, "sections.json: no surface with an id");
+expect(surfaces.length > 0, "data/sections.json: no surface with an id");
 
 if (errors.length) { console.error(`✗ sections: ${errors.length} problem(s)\n  ` + errors.join("\n  ")); process.exit(1); }
 console.log(`✓ sections: ${surfaces.length} surfaces, ${total} members, every one an Index code and none the surface itself; no member: ${[...NONE].join(" ")}`);

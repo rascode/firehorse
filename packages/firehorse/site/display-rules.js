@@ -1,5 +1,5 @@
 // Firehorse site: the display rules specimen (data display contract W1, approved by Rascode 2026-11-14; updated
-// for W2b, plan section 7). Every row of schema/display-rules.json in every context, the text context as the
+// for W2b, plan section 7). Every row of data/schema/display-rules.json in every context, the text context as the
 // string textOf() makes, every option set published from devops.option_sets, then all 127 semantic types as
 // resolveValue() resolves them. Everything on this page is read from the contract at load: change
 // display-rules.json (or publish the platform's option sets), run node scripts/value-rules.mjs, reload.

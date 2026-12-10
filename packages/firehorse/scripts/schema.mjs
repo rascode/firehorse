@@ -4,7 +4,7 @@
  *
  *   npx firehorse-schema page.html [more.html…] [--write] [--base https://example.com/page] [--quiet]
  *
- * Reads components marked with data-schema (see schema/mappings.json),
+ * Reads components marked with data-schema (see data/schema/mappings.json),
  * builds the matching JSON-LD from the visible content, and checks that
  * every JSON-LD block on the page is valid and agrees with what's shown.
  *
@@ -22,7 +22,7 @@ import { parse } from "./dom.mjs";
 
 import { root } from "./package-root.mjs";
 
-const MAP = JSON.parse(readFileSync(join(root, "schema/mappings.json"), "utf8"));
+const MAP = JSON.parse(readFileSync(join(root, "data/schema/mappings.json"), "utf8"));
 const RULES = MAP.rules;
 const CTX = MAP.context;
 

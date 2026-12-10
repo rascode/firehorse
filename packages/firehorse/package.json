@@ -99,7 +99,7 @@
       "default": "./src/email/email.js"
     },
     "./index.json": "./dist/index.json",
-    "./public-api.json": "./public-api.json",
+    "./public-api.json": "./data/public-api.json",
     "./tokens": {
       "types": "./dist/tokens.d.ts",
       "default": "./dist/tokens.js"
@@ -116,11 +116,11 @@
       "development": "./src/js/firehorse.js",
       "default": "./dist/firehorse.js"
     },
-    "./schema/mappings.json": "./schema/mappings.json",
-    "./schema/page-templates.json": "./schema/page-templates.json",
+    "./schema/mappings.json": "./data/schema/mappings.json",
+    "./schema/page-templates.json": "./data/schema/page-templates.json",
     "./page-templates": {
-      "types": "./schema/page-templates.d.ts",
-      "default": "./schema/page-templates.mjs"
+      "types": "./data/schema/page-templates.d.ts",
+      "default": "./data/schema/page-templates.mjs"
     },
     "./admin.css": {
       "development": "./src/admin/admin.css",
@@ -225,34 +225,34 @@
       "development": "./src/js/metrics.js",
       "default": "./dist/metrics.js"
     },
-    "./schema/display-rules.json": "./schema/display-rules.json",
-    "./schema/option-set.schema.json": "./schema/option-set.schema.json",
-    "./schema/option-sets.json": "./schema/option-sets.json",
-    "./schema/option-sets.schema.json": "./schema/option-sets.schema.json",
-    "./schema/semantic-types.schema.json": "./schema/semantic-types.schema.json",
-    "./schema/entity.schema.json": "./schema/entity.schema.json",
-    "./sections.json": "./sections.json",
-    "./levels.json": "./site/levels.export.json",
-    "./levels.manifest.json": "./site/levels.json"
+    "./schema/display-rules.json": "./data/schema/display-rules.json",
+    "./schema/option-set.schema.json": "./data/schema/option-set.schema.json",
+    "./schema/option-sets.json": "./data/schema/option-sets.json",
+    "./schema/option-sets.schema.json": "./data/schema/option-sets.schema.json",
+    "./schema/semantic-types.schema.json": "./data/schema/semantic-types.schema.json",
+    "./schema/entity.schema.json": "./data/schema/entity.schema.json",
+    "./sections.json": "./data/sections.json",
+    "./levels.json": "./data/levels.export.json",
+    "./levels.manifest.json": "./data/levels.json"
   },
   "files": [
     "dist",
     "src",
     "agent",
-    "index-ledger.json",
-    "sections.json",
+    "data/index-ledger.json",
+    "data/sections.json",
     "README.md",
     "DESIGN.md",
     "LICENSE",
     "PUBLIC-API.md",
-    "public-api.json",
+    "data/public-api.json",
     "CHANGELOG.md",
-    "schema",
+    "data/schema",
     "scripts/tokens-dtcg.mjs",
     "check/rules.json",
-    "site/match-data.json",
-    "site/levels.json",
-    "site/levels.export.json",
+    "data/match-data.json",
+    "data/levels.json",
+    "data/levels.export.json",
     "templates"
   ],
   "scripts": {

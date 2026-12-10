@@ -9,7 +9,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "../..");
 /** Load RIIG export (site JSON) or fall back to in-repo seed. */
 export function loadRiigExport() {
   const candidates = [
-    join(root, "site/riig-rules.json"),
+    join(root, "data/riig-rules.json"),
   ];
   for (const p of candidates) {
     if (existsSync(p)) {

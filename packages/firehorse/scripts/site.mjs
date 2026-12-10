@@ -20,14 +20,14 @@ const cp = (from, to = from) => copyFileSync(join(root, from), join(out, to));
 const { flattenDtcg } = await import("./tokens-dtcg.mjs");
 const tokenCount = Object.keys(flattenDtcg(JSON.parse(readFileSync(join(root, "dist/tokens.json"), "utf8")))).length;
 const gzipKb = (gzipSync(readFileSync(join(root, "dist/firehorse.min.css"))).length / 1024).toFixed(1);
-const schemaMap = JSON.parse(readFileSync(join(root, "schema/mappings.json"), "utf8"));
+const schemaMap = JSON.parse(readFileSync(join(root, "data/schema/mappings.json"), "utf8"));
 const esc = (v) => String(v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const schemaRows = schemaMap.components.map((c) =>
   `            <tr><td data-label="Component"><code>${esc(c.component)}</code></td><td data-label="Attribute"><code>${esc(c.attribute)}</code></td><td data-label="Schema.org type">${esc(c.type)}</td><td data-label="Built from">${esc(c.from)}</td></tr>`).join("\n");
-// Semantic types (schema/semantic-types.json, published from the platform's devops.semantic_types): every
+// Semantic types (data/schema/semantic-types.json, published from the platform's devops.semantic_types): every
 // type rendered as the field it becomes. Standard types go on the Forms page; vault-reference types are
 // Firehorse Pro key fields and go on the Pro Keys page.
-const semanticTypes = JSON.parse(readFileSync(join(root, "schema/semantic-types.json"), "utf8")).types;
+const semanticTypes = JSON.parse(readFileSync(join(root, "data/schema/semantic-types.json"), "utf8")).types;
 const isKeyType = (t) => t.htmlInputType === "password" || /^vault:/.test(t.example ?? "");
 const at = (k, v) => (v == null || v === "" ? "" : ` ${k}="${esc(v)}"`);
 const slug = (k) => `st-${k.replace(/[^a-z0-9]+/gi, "-").replace(/-+$/, "")}`;
@@ -145,7 +145,7 @@ for (const p of docPages) {
 if (process.argv.includes("--check") && docPages.some((p) => p.missing?.length)) { console.error("✗ site: dead links (above)"); process.exit(1); }
 // Old single-page links (/#c-button) land on the right page: site.js looks the hash up here. A retired ID that moved
 // (index-ledger.json) lands on its replacement: the value carries the new ID as its own hash (KVL-1.1 → /data/table/#TBL-3.1).
-const ledgerMoved = JSON.parse(readFileSync(join(root, "index-ledger.json"), "utf8")).moved ?? {};
+const ledgerMoved = JSON.parse(readFileSync(join(root, "data/index-ledger.json"), "utf8")).moved ?? {};
 // Every unit page and its JSON by Index ID (ST3): match_component reads it to link a match to its page.
 writeFileSync(join(out, "unit-pages.json"), JSON.stringify(Object.fromEntries(docPages.filter((p) => p.json?.text).map((p) => [p.json.id, { page: p.path, json: `/${p.json.out}` }]))));
 writeFileSync(join(out, "anchors.json"),JSON.stringify(Object.fromEntries([...ctx.where].filter(([, path]) => path !== "/").map(([id, path]) => [id, ledgerMoved[id] && ctx.where.has(ledgerMoved[id]) ? `${ctx.where.get(ledgerMoved[id]).replace(/#$/, "")}#${ledgerMoved[id]}` : path.replace(/#$/, "")]))));
@@ -213,9 +213,9 @@ if (existsSync(join(root, "DESIGN.md"))) cp("DESIGN.md", "DESIGN.md");
 cp(showAll && existsSync(join(root, "dist/full/index.json")) ? "dist/full/index.json" : "dist/index.json", "index.json");
 // The release's component areas beside the Index (C6e): the public component reads at the edge answer from it.
 if (!showAll && existsSync(join(root, "dist/areas.json"))) cp("dist/areas.json", "areas.json");
-cp("schema/mappings.json", "schema.json");
-if (existsSync(join(root, "site/data/references.json")) && isLivePage("/references/")) cp("site/data/references.json", "references.json");
-if (existsSync(join(root, "site/riig-rules.json"))) cp("site/riig-rules.json", "riig-rules.json");
+cp("data/schema/mappings.json", "schema.json");
+if (existsSync(join(root, "data/references.json")) && isLivePage("/references/")) cp("data/references.json", "references.json");
+if (existsSync(join(root, "data/riig-rules.json"))) cp("data/riig-rules.json", "riig-rules.json");
 
 const pkg = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
 const base = "https://firehorse.design";

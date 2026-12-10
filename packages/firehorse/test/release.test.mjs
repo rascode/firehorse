@@ -86,7 +86,7 @@ for (const id of commented) if (!isPublic(id)) errors.push(`agent/families lists
 // release.json). ALLOW: held family names that are also plain words in a sentence.
 const ALLOW = new Set(["Guides", "Captions", "Values", "Sidebar"]);
 const heldNames = new Map([...full.families.filter((f) => !isPublic(f.id)).map((f) => [f.name, f.id]),
-  ...JSON.parse(readFileSync(join(root, "release.json"), "utf8")).components.filter((c) => c.name && !isPublic(c.id)).map((c) => [c.name, c.id])]);
+  ...JSON.parse(readFileSync(join(root, "data/release.json"), "utf8")).components.filter((c) => c.name && !isPublic(c.id)).map((c) => [c.name, c.id])]);
 const wordRe = (name) => { const l = name.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); return new RegExp(`\\b(?:${l}|${l.endsWith("s") ? l.slice(0, -1) : l + "s"})\\b`, "i"); };
 const plain = (s = "") => s.replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#39;/g, "'");
 let copyChecked = 0;
@@ -112,7 +112,7 @@ for (const path of heldPages) if (sitemap.includes(`<loc>https://firehorse.desig
 // Forms shows exactly the live field types (credential types live on the Pro Keys page, not here).
 const forms = readFileSync(join(dist, "forms/index.html"), "utf8");
 const shown = [...forms.matchAll(/data-fh-sample-type="([^"]+)"/g)].map((m) => m[1]);
-const keyTypes = new Set(JSON.parse(readFileSync(join(root, "schema/semantic-types.json"), "utf8")).types.filter((t) => t.htmlInputType === "password" || /^vault:/.test(t.example ?? "")).map((t) => t.key));
+const keyTypes = new Set(JSON.parse(readFileSync(join(root, "data/schema/semantic-types.json"), "utf8")).types.filter((t) => t.htmlInputType === "password" || /^vault:/.test(t.example ?? "")).map((t) => t.key));
 const live = liveFieldTypes().filter((k) => !keyTypes.has(k));
 expect(shown.slice().sort().join(" ") === live.slice().sort().join(" "), `Forms field types differ from the live set: ${shown.length} shown, ${live.length} live`);
 expect(forms.includes(`publishes, ${live.length} in all`), `Forms field types text does not say ${live.length}`);

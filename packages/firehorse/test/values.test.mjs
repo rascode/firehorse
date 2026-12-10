@@ -1,4 +1,4 @@
-// Data display contract (W1, W2b): resolveValue(), textOf(), schema/display-rules.json and the published option sets.
+// Data display contract (W1, W2b): resolveValue(), textOf(), data/schema/display-rules.json and the published option sets.
 //   node test/values.test.mjs
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -8,11 +8,11 @@ import Ajv from "ajv/dist/2020.js";
 import { resolveValue, describeField, optionSetFor, toneOf, rampOf, defaultTone, isEmpty, textOf, isoDuration, SHAPES, CONTEXTS, DRAWN_CONTEXTS, STATES, EMPTY, rules, optionSets, renderValue, variants, CHOICE_CONTEXTS, avatarOf, initialsOf, avatarMarkup, avatarImageOf, stackMarkup, AVATAR_KINDS } from "../src/js/values.js";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const codex = JSON.parse(readFileSync(join(root, "schema/semantic-types.json"), "utf8"));
+const codex = JSON.parse(readFileSync(join(root, "data/schema/semantic-types.json"), "utf8"));
 const types = codex.types;
 const publishedFrom = codex.publishedFrom;
 // Parts may be Firehorse Pro parts (reserved): the key field is built from KEY.
-const { issued, reserved = {} } = JSON.parse(readFileSync(join(root, "index-ledger.json"), "utf8"));
+const { issued, reserved = {} } = JSON.parse(readFileSync(join(root, "data/index-ledger.json"), "utf8"));
 const ledger = { ...issued, ...reserved };
 let n = 0;
 const t = (name, fn) => { fn(); n++; };
@@ -272,15 +272,15 @@ t("every variant is a Values part: its ID is in the Index, with the same name, i
 
 t("published option sets: valid against the schema, every option type has one, states carry their tones (decision 7)", () => {
   const ajv = new Ajv({ allErrors: true, allowUnionTypes: true });
-  const one = JSON.parse(readFileSync(join(root, "schema/option-set.schema.json"), "utf8"));
+  const one = JSON.parse(readFileSync(join(root, "data/schema/option-set.schema.json"), "utf8"));
   ajv.addSchema(one, "option-set.schema.json");
   const check = (schema, data, what) => {
     const ok = ajv.validate(schema, data);
     assert.ok(ok, `${what}: ${ajv.errorsText()}`);
   };
-  const published = JSON.parse(readFileSync(join(root, "schema/option-sets.json"), "utf8"));
-  check(JSON.parse(readFileSync(join(root, "schema/option-sets.schema.json"), "utf8")), published, "schema/option-sets.json");
-  check(JSON.parse(readFileSync(join(root, "schema/semantic-types.schema.json"), "utf8")), JSON.parse(readFileSync(join(root, "schema/semantic-types.json"), "utf8")), "schema/semantic-types.json");
+  const published = JSON.parse(readFileSync(join(root, "data/schema/option-sets.json"), "utf8"));
+  check(JSON.parse(readFileSync(join(root, "data/schema/option-sets.schema.json"), "utf8")), published, "data/schema/option-sets.json");
+  check(JSON.parse(readFileSync(join(root, "data/schema/semantic-types.schema.json"), "utf8")), JSON.parse(readFileSync(join(root, "data/schema/semantic-types.json"), "utf8")), "data/schema/semantic-types.json");
   assert.equal(published.sets.length, 57); // 23 until Dec 5, 2026; 34 option lists added in Helm that day (thread 21)
   for (const type of types) if (["option", "options"].includes(type.display.shape)) assert.ok(optionSets[type.display.optionSet], `${type.key} has a published set`);
   for (const set of published.sets) for (const o of set.options) {

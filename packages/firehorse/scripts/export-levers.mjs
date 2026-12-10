@@ -1,4 +1,4 @@
-// Export firehorse.levers (+ bindings) into site/levers.json for level landings.
+// Export firehorse.levers (+ bindings) into data/levers.json for level landings.
 //   RASCODE__SUPABASE_DATABASE_URL=… node scripts/export-levers.mjs
 // Helm remains SSOT; landings consume this snapshot. Roll-up / override cascade
 // is computed in levels.mjs from level sort order + overrides_lever_key.
@@ -8,7 +8,7 @@ import { fileURLToPath } from "node:url";
 import { spawnSync } from "node:child_process";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const out = join(root, "site/levers.json");
+const out = join(root, "data/levers.json");
 const url = process.env.RASCODE__SUPABASE_DATABASE_URL || process.env.DATABASE_URL;
 if (!url) {
   console.error("export-levers: set RASCODE__SUPABASE_DATABASE_URL (or DATABASE_URL)");
@@ -42,4 +42,4 @@ if (r.status !== 0) {
 }
 const snap = JSON.parse(r.stdout.trim());
 writeFileSync(out, `${JSON.stringify(snap, null, 2)}\n`);
-console.log(`wrote site/levers.json · ${snap.levers.length} levers · ${snap.bindings.length} bindings`);
+console.log(`wrote data/levers.json · ${snap.levers.length} levers · ${snap.bindings.length} bindings`);

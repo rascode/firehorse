@@ -4,7 +4,7 @@
  *
  * One part per way of drawing a single value, so a status, a person, an amount or a file looks the same on
  * every surface (datatable, table, record table, metric, card, sidecar, form). Which variant a surface draws
- * is never its own choice: resolveValue() (src/js/values.js) reads schema/display-rules.json and returns it.
+ * is never its own choice: resolveValue() (src/js/values.js) reads data/schema/display-rules.json and returns it.
  * Values are built from the system's existing parts (chips, dots, avatars, entity rows, references, progress,
  * ring, meter, sparkline, fields, tag field, checks and switches, range, dropzone, files, key fields); this
  * file only lays them out and adds what no part has: alignment, figures, the empty dash, the edit affordance

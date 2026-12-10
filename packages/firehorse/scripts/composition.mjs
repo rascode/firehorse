@@ -1,5 +1,5 @@
 // Composition: what every Firehorse family is made of (#210, C0 composition spec sections 1, 2 and 8).
-// schema/composition.json holds each family's layer, transparent flag and slots; the specimens say the rest with
+// data/schema/composition.json holds each family's layer, transparent flag and slots; the specimens say the rest with
 // data-fh on every component root (children included) and data-fh-slot on every element that fills a slot.
 // gen-index.mjs reads both: it emits layer, transparent, slots and compositions per family, and fails the build on
 //   M1 an element in a specimen carries a component root class and no data-fh (a class the surrounding
@@ -26,9 +26,9 @@ const fam = (id) => id.split("-")[0];
  *  and variants inherit their family's layer unless a row overrides it; a split segment ranks segment in a composite family). */
 export const layerOf = (comp, id) => { const f = comp.families[fam(id)]; return f?.layers?.[id] ?? f?.layers?.[id.split(".")[0]] ?? f?.layer; };
 
-/** schema/composition.json, checked against the rules of schema/composition.schema.json. */
+/** data/schema/composition.json, checked against the rules of data/schema/composition.schema.json. */
 export function readComposition(root, errors) {
-  const c = JSON.parse(readFileSync(join(root, "schema/composition.json"), "utf8"));
+  const c = JSON.parse(readFileSync(join(root, "data/schema/composition.json"), "utf8"));
   const contexts = new Set(c.contexts);
   for (const [code, f] of Object.entries(c.families)) {
     if (!(f.layer in RANK)) errors.push(`composition: ${code} has layer ${f.layer}`);

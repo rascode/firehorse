@@ -1,4 +1,4 @@
-// Guidelines page (/guidelines/) from site/riig-rules.json — Helm/export is SSOT.
+// Guidelines page (/guidelines/) from data/riig-rules.json — Helm/export is SSOT.
 // Run by scripts/site.mjs. Do not hand-author rule prose in the HTML.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, dirname } from "node:path";
@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 import { buildExport } from "./linters/seed-data.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const src = join(root, "site/riig-rules.json");
+const src = join(root, "data/riig-rules.json");
 
 const data = existsSync(src) ? JSON.parse(readFileSync(src, "utf8")) : buildExport();
 const esc = (v) =>

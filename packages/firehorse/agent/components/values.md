@@ -3,11 +3,11 @@
 One rulebook for drawing a single value (a status, a person, an amount, a file) the same way in every part
 and from every endpoint. Plan: platform `platform/docs/relays/2026-11-14-data-display-contract-plan.md`.
 
-- **Rules (machine):** `schema/display-rules.json` (`firehorse/schema/display-rules.json`)
+- **Rules (machine):** `data/schema/display-rules.json` (`firehorse/schema/display-rules.json`)
 - **Function:** `resolveValue(field, context, mode)` and `textOf(field, value)` in `firehorse/values`
-- **Field list:** `schema/semantic-types.json` (published from `devops.semantic_types`; every type has `display.shape`, and `display.optionSet` for options)
-- **Option sets:** `schema/option-sets.json` (published from `devops.option_sets`, migration 435), one entry per set, checked by `schema/option-sets.schema.json`
-- **Shared shapes:** `schema/option-set.schema.json`, `schema/entity.schema.json`
+- **Field list:** `data/schema/semantic-types.json` (published from `devops.semantic_types`; every type has `display.shape`, and `display.optionSet` for options)
+- **Option sets:** `data/schema/option-sets.json` (published from `devops.option_sets`, migration 435), one entry per set, checked by `data/schema/option-sets.schema.json`
+- **Shared shapes:** `data/schema/option-set.schema.json`, `data/schema/entity.schema.json`
 - **Parts:** the Values family, VAL-1 to VAL-11 (wave W2): one part per variant, `r.id` names it (`VAL-1.1`).
   Specimen: https://firehorse.design/data/values/ (held until Helm makes VAL live). CSS: `src/components/data/values.css`.
 
@@ -69,7 +69,7 @@ Read `warnings`: an unknown semantic type, money without a currency, a refused o
 6. Editable is the same part with a chevron or a control, never a different-looking part. Read and edit share size, colour and position.
 7. Empty is a muted em dash, never a blank cell or null.
 8. An ordinal set sorts by its order, never the alphabet, and draws its tones as a ramp in that order. Status tones are for states only.
-9. Option sets are data: a field points at its set (devops.option_sets, published as schema/option-sets.json). A status option's tone is its state's: done lime, moving sky, waiting amber, failed rose, ended neutral.
+9. Option sets are data: a field points at its set (devops.option_sets, published as data/schema/option-sets.json). A status option's tone is its state's: done lime, moving sky, waiting amber, failed rose, ended neutral.
 10. Every value has a text form, the plain string for CSV export, aria-label, copy and search. A secret has none, export included.
 11. A viewer may re-display a column with the variants its grid row lists under choices, and nothing else; a secret offers none. The metric and form contexts offer no choice.
 12. A record with its own logo or icon (an application, an organization, a brand, an AI model) draws its avatar beside its reference, in cells, records, cards and summary tiles: the square avatar, or its initials, then the link that opens it.
@@ -341,7 +341,7 @@ Every relation cell and picker row reads this object and shows as much as its va
 
 ### VAL · Values
 
-One part per variant in `schema/display-rules.json`: call `resolveValue(field, context, mode)`, take `r.id`, copy that part's markup and fill in the value. The root is `fh-value` plus `fh-value--<variant>`; the part inside is the existing Firehorse part the variant lists (chip, dot, avatar, entity row, reference, progress, ring, gauge, sparkline, field, tag field, check, switch, range, dropzone, files, key field). Never draw a look-alike.
+One part per variant in `data/schema/display-rules.json`: call `resolveValue(field, context, mode)`, take `r.id`, copy that part's markup and fill in the value. The root is `fh-value` plus `fh-value--<variant>`; the part inside is the existing Firehorse part the variant lists (chip, dot, avatar, entity row, reference, progress, ring, gauge, sparkline, field, tag field, check, switch, range, dropzone, files, key field). Never draw a look-alike.
 
 Read and edit (rule 6): read is the value as drawn; edit is `data-mode="edit"` on the root, at the same size and position. A value chosen from a list keeps its part and adds `fh-value--chevron` and a control: `<select class="fh-value__select">` (options carry `data-tone`; `data-tone="option"` on the root recolours as it changes, no script), or `<button class="fh-value__trigger" popovertarget>` that opens the entity picker's list. Open, a select's list is the Menu (DRP-1.1 rows in the Rich frame, the check on the chosen option in its tone) where the browser has customizable select, and the native list elsewhere. The select with search (VAL-1.6) is `<input class="fh-value__select" type="search" list="…">` and its `<datalist>`: firehorse.js opens the same Menu as a listbox, filtered as you type (a combobox: arrows, Home, End, Enter, Escape), and without script the datalist opens as it is. A value you type becomes `<input class="fh-value__input">`. An editable variant (select, picker, the inputs, switch, dropzone) is the live control in edit and the same control, `readonly` or `disabled`, in read. Computed values (delta, sparkline, action, a flag count) stay as they are in edit.
 

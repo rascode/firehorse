@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Write site/data/books.json from Helm: every reference entry that is a book (reference.entries.library_book),
+ * Write data/books.json from Helm: every reference entry that is a book (reference.entries.library_book),
  * with the book's record from the library (cover, ISBN, edition, buy links, authors) and its quote lines
  * (chapter, page, wording, length and the RIIG rules each one backs, firehorse.riig_rule_quotes).
  * Library References thread 1 (Helm idea 298). Keeps the committed export when Helm can't be read.
@@ -11,7 +11,7 @@ import { fileURLToPath } from "node:url";
 import { helmJson, writeExport } from "./helm-read.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const out = join(root, "site/data/books.json");
+const out = join(root, "data/books.json");
 
 const SQL = `select json_build_object('books', coalesce((select json_agg(x order by x.sort_order, x.key) from (
   select e.key, e.sort_order, e.title as reference_title, e.summary,
@@ -32,7 +32,7 @@ const SQL = `select json_build_object('books', coalesce((select json_agg(x order
 const helm = helmJson(SQL);
 if (!helm.data) {
   if (existsSync(out)) {
-    console.warn(`export-books: Helm not read (${helm.error}); keeping site/data/books.json as committed`);
+    console.warn(`export-books: Helm not read (${helm.error}); keeping data/books.json as committed`);
     process.exit(0);
   }
   console.warn(`export-books: Helm not read (${helm.error}); no books exported`);
@@ -41,4 +41,4 @@ if (!helm.data) {
 mkdirSync(dirname(out), { recursive: true });
 const data = { exported_at: new Date().toISOString(), source: "helm", ...helm.data };
 writeExport(out, data, writeFileSync);
-console.log(`export-books: ${data.books.length} books from Helm → site/data/books.json`);
+console.log(`export-books: ${data.books.length} books from Helm → data/books.json`);

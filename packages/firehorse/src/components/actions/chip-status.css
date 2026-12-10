@@ -13,7 +13,7 @@
    * failed (failed, error, rejected, blocked) rose; finished without a
    * result (archived, cancelled, skipped, idle) neutral. An unknown value
    * stays neutral. The word lists are the default tone map of the data
-   * display contract (schema/display-rules.json toneMap); the two must agree
+   * display contract (data/schema/display-rules.json toneMap); the two must agree
    * (test/values.test.mjs checks), so the semantic types' own status words
    * (paused, confirmed, revoked, planned, priority levels) are here too.
    * The chip is a label, not a control. The groups read the status tokens (--fh-status-done,

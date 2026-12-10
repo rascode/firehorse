@@ -382,7 +382,7 @@ function clip(s) {
 }
 
 function loadLedger() {
-  const ledger = JSON.parse(readFileSync(join(root, "index-ledger.json"), "utf8"));
+  const ledger = JSON.parse(readFileSync(join(root, "data/index-ledger.json"), "utf8"));
   const issued = ledger.issued || {};
   const retired = ledger.retired || {};
   const familySet = new Set(
@@ -671,7 +671,7 @@ function render(files, familyOrder, issued, titles, breaches, forks, sharedFiles
   lines.push("");
   lines.push(files.length + " CSS files under `src/`, excluding `src/tokens/` and `src/themes/`. " + measured + " families. " + breaches.length + " breaches. Exit code is always 0.");
   lines.push("");
-  lines.push("A family code comes from the file header, resolved through `index-ledger.json`. A retired code follows the replacement in `retired`. A code that starts with `?` is a file whose header names no Index family. A file that names several families counts each breach toward every one of them. The script cannot tell which part of that file belongs to which family. " + sharedFiles.length + " files name more than one family.");
+  lines.push("A family code comes from the file header, resolved through `data/index-ledger.json`. A retired code follows the replacement in `retired`. A code that starts with `?` is a file whose header names no Index family. A file that names several families counts each breach toward every one of them. The script cannot tell which part of that file belongs to which family. " + sharedFiles.length + " files name more than one family.");
   lines.push("");
   lines.push("## Summary");
   lines.push("");

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Write site/unit-states.json (ST2, idea #227): every public unit's states from Helm, for the States section of the
+ * Write data/unit-states.json (ST2, idea #227): every public unit's states from Helm, for the States section of the
  * unit pages (states-section.mjs, called by the family, group and item templates), the agent docs and match data.
  * Read through the ST1 chain, never copied onto a unit:
  *   units  each unit's states (firehorse.unit_state_coverage: required or optional by its facets, drawn ones
@@ -17,7 +17,7 @@ import { helmJson, writeExport } from "./helm-read.mjs";
 import { isPublic } from "./release.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const out = join(root, "site/unit-states.json");
+const out = join(root, "data/unit-states.json");
 
 const SQL = `select json_build_object(
   'catalog', (select coalesce(json_agg(json_build_object('key',s.key,'label',s.label,'group',s.group_key,'expressed_by',s.expressed_by,'mechanisms',s.mechanisms,'standard',s.standard_key,'description',s.description) order by s.sort_order, s.key),'[]') from firehorse.states s),
@@ -32,7 +32,7 @@ const SQL = `select json_build_object(
 
 const r = helmJson(SQL);
 if (r.error) {
-  console.log(`export-states: ${r.error}; ${existsSync(out) ? "kept the committed site/unit-states.json" : "no site/unit-states.json yet"}`);
+  console.log(`export-states: ${r.error}; ${existsSync(out) ? "kept the committed data/unit-states.json" : "no data/unit-states.json yet"}`);
   process.exit(0);
 }
 const units = Object.fromEntries(Object.entries(r.data.units).filter(([id]) => isPublic(id)).sort(([a], [b]) => a.localeCompare(b, "en", { numeric: true })));
@@ -47,4 +47,4 @@ const data = {
 };
 const wrote = writeExport(out, data, writeFileSync);
 const list = Object.values(units);
-console.log(`export-states: ${data.catalog.length} states, ${list.length} units (${list.filter((u) => u.states.length > 1).length} with more than one state), ${list.reduce((n, u) => n + u.states.length, 0)} unit states → site/unit-states.json${wrote ? "" : " (unchanged)"}`);
+console.log(`export-states: ${data.catalog.length} states, ${list.length} units (${list.filter((u) => u.states.length > 1).length} with more than one state), ${list.reduce((n, u) => n + u.states.length, 0)} unit states → data/unit-states.json${wrote ? "" : " (unchanged)"}`);

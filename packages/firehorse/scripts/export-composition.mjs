@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Write every family's level into schema/composition.json from Helm (firehorse.components), the source of each
+ * Write every family's level into data/schema/composition.json from Helm (firehorse.components), the source of each
  * piece's level since thread 11 (Helm idea 354). Only level fields change: a family's layer and transparent flag, and
  * "layers" for each group or variant whose level differs from the one it inherits (its group's, else its family's).
  * Slots, pieces and layer exceptions stay as written. A family Helm has in the Index and the file lacks is added.
@@ -15,7 +15,7 @@ import { fileURLToPath } from "node:url";
 import { helmJson } from "./helm-read.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const file = join(root, "schema/composition.json");
+const file = join(root, "data/schema/composition.json");
 
 const SQL = `select coalesce(json_agg(json_build_object('id', id, 'kind', kind,
   'family', case when kind = 'family' then id else family_id end, 'group', group_id,
@@ -55,7 +55,7 @@ if (isMain) {
   const check = process.argv.includes("--check");
   const helm = helmJson(SQL);
   if (!helm.data) {
-    console.log(`export-composition: Helm not read (${helm.error}); kept schema/composition.json`);
+    console.log(`export-composition: Helm not read (${helm.error}); kept data/schema/composition.json`);
     process.exit(0);
   }
   const text = readFileSync(file, "utf8");
@@ -70,6 +70,6 @@ if (isMain) {
     console.log(`✓ export-composition: levels of ${families} families match Helm${note}`);
   } else {
     if (changed.length) writeFileSync(file, JSON.stringify(comp, null, 2) + "\n");
-    console.log(`export-composition: levels of ${families} families from helm → schema/composition.json${changed.length ? ` (${changed.length} changed: ${changed.slice(0, 20).join(" ")})` : ""}${note}`);
+    console.log(`export-composition: levels of ${families} families from helm → data/schema/composition.json${changed.length ? ` (${changed.length} changed: ${changed.slice(0, 20).join(" ")})` : ""}${note}`);
   }
 }

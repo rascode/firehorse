@@ -5,7 +5,7 @@
 //   - A family is public only if it is live and its category is live. tier is free or pro.
 //   - A docs page is live when "pages" says so; if it is not listed, when it shows at least one public family.
 // showAll (--all on the command line, or FH_RELEASE=all) builds everything, with a Held / Draft / Pro chip.
-// Run: node scripts/release.mjs --check   validates release.json against the docs pages and schema/semantic-types.json
+// Run: node scripts/release.mjs --check   validates release.json against the docs pages and data/schema/semantic-types.json
 //      node scripts/release.mjs --links   fails if a link in site/dist points at a held page or a held family
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { join, dirname, relative } from "node:path";
@@ -14,7 +14,7 @@ import { fileURLToPath } from "node:url";
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 export const STATUSES = ["live", "hold", "draft"];
 export const TIERS = ["free", "pro"];
-export const release = JSON.parse(readFileSync(join(root, "release.json"), "utf8"));
+export const release = JSON.parse(readFileSync(join(root, "data/release.json"), "utf8"));
 export const showAll = process.argv.includes("--all") || process.env.FH_RELEASE === "all";
 
 const categories = new Map((release.categories ?? []).map((c) => [c.key, c]));
@@ -253,7 +253,7 @@ const validate = async () => {
   const list = pages();
   // The Index reads the Index-only sources too (pages.mjs): a family whose markup is only there is still on a docs source.
   const ids = new Set([...list, ...indexSources()].flatMap((p) => [...p.main.matchAll(/data-fh-id="([A-Z]{3}(?:-\d+(?:\.\d+)?)?)"/g)].map((m) => m[1])));
-  const semantic = new Set(JSON.parse(readFileSync(join(root, "schema/semantic-types.json"), "utf8")).types.map((t) => t.key));
+  const semantic = new Set(JSON.parse(readFileSync(join(root, "data/schema/semantic-types.json"), "utf8")).types.map((t) => t.key));
   const statics = new Set(readdirSync(join(root, "site")).filter((f) => f.endsWith(".html") && f !== "index.html").map((f) => "/" + f));
   const paths = new Set([...list.map((p) => p.path), ...statics, "/stable/"]);
   const status = (where, s) => { if (!STATUSES.includes(s)) errors.push(`${where}: unknown status "${s}" (use ${STATUSES.join(", ")})`); };
@@ -277,7 +277,7 @@ const validate = async () => {
   for (const g of groups.values()) status(`field group ${g.key}`, g.status);
   for (const t of types.values()) {
     status(`field type ${t.key}`, t.status);
-    if (!semantic.has(t.key)) errors.push(`field type ${t.key}: not in schema/semantic-types.json`);
+    if (!semantic.has(t.key)) errors.push(`field type ${t.key}: not in data/schema/semantic-types.json`);
     if (!groups.has(t.group)) errors.push(`field type ${t.key}: group "${t.group}" is not listed`);
   }
   for (const p of pageList.values()) {

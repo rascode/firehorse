@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Write site/gates.json from Helm (migrations 515, 516): the build gates, the page template catalog (one per
+ * Write data/gates.json from Helm (migrations 515, 516): the build gates, the page template catalog (one per
  * depth, one per page type), the page type rules, every page with its status and every family in the Index with
  * its semantic type and states, and (ST1) the units with a missing required state, the units with no effective facet
  * and the facet rows that name no unit. check-gates.mjs reads it and resolves each page's template.
@@ -12,7 +12,7 @@ import { fileURLToPath } from "node:url";
 import { helmJson, writeExport } from "./helm-read.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const out = join(root, "site/gates.json");
+const out = join(root, "data/gates.json");
 
 // unit_states: each unit's states (ST1), resolved in one pass over the coverage view (slow per unit, cheap at once).
 const SQL = `with unit_states as materialized (select v.unit_id, json_agg(json_build_object('key',v.state_key,'requirement',v.requirement,'coverage',v.coverage,'markup',case when v.state_key = 'default' then null else s.markup end) order by st.sort_order, v.state_key) as states from firehorse.unit_state_coverage v join firehorse.states st on st.key = v.state_key left join firehorse.component_states s on s.component_id = v.row_unit_id and s.state_key = v.state_key group by v.unit_id)
@@ -31,10 +31,10 @@ select json_build_object(
 const helm = helmJson(SQL);
 if (!helm.data) {
   if (existsSync(out)) {
-    console.warn(`export-gates: Helm not read (${helm.error}); keeping site/gates.json as committed`);
+    console.warn(`export-gates: Helm not read (${helm.error}); keeping data/gates.json as committed`);
     process.exit(0);
   }
-  console.error(`export-gates: Helm not read (${helm.error}) and there is no site/gates.json to keep`);
+  console.error(`export-gates: Helm not read (${helm.error}) and there is no data/gates.json to keep`);
   process.exit(1);
 }
 const data = {
@@ -43,4 +43,4 @@ const data = {
   ...helm.data,
 };
 writeExport(out, data, writeFileSync);
-console.log(`export-gates: ${data.pages.length} pages, ${data.templates.length} templates, ${data.rules.length} rules, ${data.components.length} families, ${data.state_gaps.length} units missing a required state, ${data.facet_gaps.length} units with no facet from helm → site/gates.json`);
+console.log(`export-gates: ${data.pages.length} pages, ${data.templates.length} templates, ${data.rules.length} rules, ${data.components.length} families, ${data.state_gaps.length} units missing a required state, ${data.facet_gaps.length} units with no facet from helm → data/gates.json`);

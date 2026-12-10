@@ -69,7 +69,7 @@ expect(full.owners["fh-row"] === "LST", `fh-row is owned by ${full.owners["fh-ro
 // expanding row holds its stage's parts, not a Stage section).
 const members = [];
 const walkMembers = (o) => { if (!o || typeof o !== "object") return; if (!Array.isArray(o) && typeof o.id === "string" && Array.isArray(o.members)) for (const m of o.members) members.push({ parent: o.id, child: m, slot: "(members)", order: 1 }); for (const v of Object.values(o)) walkMembers(v); };
-walkMembers(JSON.parse(readFileSync(join(root, "sections.json"), "utf8")));
+walkMembers(JSON.parse(readFileSync(join(root, "data/sections.json"), "utf8")));
 const helm = []; guard([...full.families.flatMap((f) => f.compositions), ...members], comp, helm);
 const refused = [...helm.filter((e) => /^M(9|10) /.test(e)), ...members.filter((e) => RANK[layerOf(comp, e.child)] > RANK[layerOf(comp, e.parent)]).map((e) => `${e.parent} lists ${e.child}, which outranks it`)];
 expect(members.length > 0 && !refused.length, `Helm would refuse: ${refused.join("; ")}`);

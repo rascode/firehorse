@@ -3,8 +3,8 @@
  * Firehorse MCP server — phase 1 free guide tools.
  * Data only from the package: dist/index.json, agent/*, dist/tokens.js (the flat map beside the DTCG
  * dist/tokens.json), dist/themes.json, index-ledger.json. No network calls.
- * match_component reads the Helm exports site/gates.json and site/riig-rules.json, or in an npm install their public
- * part site/match-data.json (scripts/match.mjs).
+ * match_component reads the Helm exports data/gates.json and data/riig-rules.json, or in an npm install their public
+ * part data/match-data.json (scripts/match.mjs).
  */
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
@@ -22,7 +22,7 @@ const loadJson = (rel) => JSON.parse(readFileSync(join(root, rel), "utf8"));
 const loadText = (rel) => readFileSync(join(root, rel), "utf8");
 
 const index = loadJson("dist/index.json");
-const ledger = loadJson("index-ledger.json");
+const ledger = loadJson("data/index-ledger.json");
 const themesDoc = loadJson("dist/themes.json");
 const systemMd = loadText("agent/system.md");
 
@@ -234,7 +234,7 @@ const unitPages = () => {
   unitPageData = { index, paths, unitPage: unitPageMod?.unitPage, resolve: unitPageMod?.resolveUnitLinks };
   return unitPageData;
 };
-const unitPageMod = existsSync(join(root, "site/unit-pages.json")) ? await import("../scripts/unit-page.mjs").catch(() => null) : null;
+const unitPageMod = existsSync(join(root, "data/unit-pages.json")) ? await import("../scripts/unit-page.mjs").catch(() => null) : null;
 
 // Check before commit (idea #228, CB2): compact text by default (counts, then findings worst first), the full
 // result as JSON with full.

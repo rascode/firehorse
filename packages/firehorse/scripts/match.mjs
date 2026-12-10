@@ -2,10 +2,10 @@
 /**
  * firehorse-match: which components can present a semantic type (idea #220, semantic facets T2).
  *
- * The pure core reads only the exports (site/gates.json for families, their semantic type and facets;
- * site/riig-rules.json for the facet catalog, layer default facets, value facets per type and the match policy),
+ * The pure core reads only the exports (data/gates.json for families, their semantic type and facets;
+ * data/riig-rules.json for the facet catalog, layer default facets, value facets per type and the match policy),
  * so scripts and the MCP server run it without a database. An npm install has neither export: it reads
- * site/match-data.json, their public part (live families only, scripts/export-match-data.mjs, T7). @rascode/server firehorse-match.ts is the same
+ * data/match-data.json, their public part (live families only, scripts/export-match-data.mjs, T7). @rascode/server firehorse-match.ts is the same
  * function over Helm (and adds variants that carry their own type); its test runs both on the exports.
  *
  * Policy (riig-rules.json match_policy: required_facets_all_match; optional_boost_only):
@@ -80,7 +80,7 @@ export function matchDataFromExports(gates, riig) {
   };
 }
 
-/** Match data from the public file site/match-data.json (scripts/export-match-data.mjs; live families only). */
+/** Match data from the public file data/match-data.json (scripts/export-match-data.mjs; live families only). */
 export function matchDataFromPublic(pub) {
   return {
     policy: pub.policy ?? MATCH_POLICY,
@@ -92,10 +92,10 @@ export function matchDataFromPublic(pub) {
   };
 }
 
-export const MATCH_FILES = { gates: "site/gates.json", riig: "site/riig-rules.json", data: "site/match-data.json" };
+export const MATCH_FILES = { gates: "data/gates.json", riig: "data/riig-rules.json", data: "data/match-data.json" };
 
 /**
- * The full exports when both are there (the repo, a git install), else the public site/match-data.json (an npm
+ * The full exports when both are there (the repo, a git install), else the public data/match-data.json (an npm
  * install). Pass data to read a public file, or gates and riig to read those exports. Throws when neither is there.
  */
 export function loadMatchData({ gates, riig, data, base = root } = {}) {

@@ -1,6 +1,6 @@
 // Starts firehorse-mcp over stdio and calls every phase-1 tool. Run: node test/mcp.test.mjs [installed firehorse-mcp folder]
 // With a folder (packages.test.mjs passes the firehorse-mcp it installed from tarballs) the server runs from there, as in an npm
-// install, where match_component has only the public site/match-data.json.
+// install, where match_component has only the public data/match-data.json.
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js";
 import { dirname, join, resolve } from "node:path";
@@ -10,7 +10,7 @@ import { fileURLToPath } from "node:url";
 const installed = process.argv[2] ? resolve(process.argv[2]) : null;
 // The firehorse data the server reads: this repo's core, or the firehorse package installed beside firehorse-mcp.
 const root = installed ? realpathSync(join(installed, "../firehorse")) : join(dirname(fileURLToPath(import.meta.url)), "..");
-const publicOnly = !existsSync(join(root, "site/gates.json"));
+const publicOnly = !existsSync(join(root, "data/gates.json"));
 const errors = [];
 const expect = (ok, msg) => { if (!ok) errors.push(msg); };
 const parse = (result) => {
@@ -41,7 +41,7 @@ expect(Array.isArray(families) && families.length > 50, `list_families got ${fam
 // dist/index.json is the public Index (release.json): only public families, so the checks use live ones.
 expect(families.some((f) => f.id === "BTN"), "list_families includes BTN");
 // A held family stays out: the first one release.json holds (CUB was the example until it went live).
-const heldFamily = JSON.parse(readFileSync(new URL("../release.json", import.meta.url), "utf8")).components.find((c) => c.status === "hold")?.id;
+const heldFamily = JSON.parse(readFileSync(new URL("../data/release.json", import.meta.url), "utf8")).components.find((c) => c.status === "hold")?.id;
 expect(heldFamily && !families.some((f) => f.id === heldFamily), `list_families leaves out ${heldFamily} (held in release.json)`);
 
 const button = parse(await client.callTool({ name: "get_component", arguments: { id: "BTN-01" } }));
@@ -71,7 +71,7 @@ const match = parse(await client.callTool({ name: "match_component", arguments: 
 expect(JSON.stringify(match.matches?.slice(0, 3).map((m) => m.id)) === '["DTB","TBL","LST"]', `match_component entity_reference many lists DTB, TBL, LST first (got ${match.matches?.map((m) => m.id)})`);
 expect(match.matches?.every((m) => m.confidence >= 0 && m.confidence <= 1 && m.band && m.explain), "match_component explains each score");
 // ST3: in the repo the best match carries its whole unit page as data.
-if (existsSync(join(root, "site/unit-pages.json"))) {
+if (existsSync(join(root, "data/unit-pages.json"))) {
   const field = parse(await client.callTool({ name: "match_component", arguments: { semantic_type: "short_text", limit: 3 } }));
   const p = field.matches?.[0]?.page;
   expect(p && p.id === field.matches[0].id && ["facets", "states", "rules", "levers", "tokens", "parts", "capabilities"].every((k) => k in p) && p.rules.every((r) => r.standard && r.href), `match_component short_text returns the best match's page data (got ${p ? Object.keys(p).length + " keys" : "none"})`);

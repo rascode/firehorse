@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
- * Write site/unit-pages.json (ST3, idea #227): what Helm knows about every public unit that its page shows and that
- * site/riig-rules.json and site/unit-states.json do not already carry. Read through the join chain, never copied
+ * Write data/unit-pages.json (ST3, idea #227): what Helm knows about every public unit that its page shows and that
+ * data/riig-rules.json and data/unit-states.json do not already carry. Read through the join chain, never copied
  * onto a unit:
  *   units     identity (name, kind, layer, family, group, status, tier, semantic type), its chain (unit_chain), its
  *             effective facets with where each comes from (unit_effective_facets), which unit's tokens its CSS reads
@@ -22,7 +22,7 @@ import { helmJson, writeExport } from "./helm-read.mjs";
 import { isPublic } from "./release.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const out = join(root, "site/unit-pages.json");
+const out = join(root, "data/unit-pages.json");
 
 const SQL = `select json_build_object(
   'examples', (select coalesce(json_object_agg(x.rule_key, x.rows),'{}') from (select e.rule_key, json_agg(json_build_object('kind',e.kind,'lang',e.lang,'markup',e.markup,'why',e.why) order by e.kind, e.sort_order) as rows from firehorse.riig_rule_examples e group by e.rule_key) x),
@@ -45,7 +45,7 @@ const SQL = `select json_build_object(
 
 const r = helmJson(SQL);
 if (r.error) {
-  console.log(`export-unit-pages: ${r.error}; ${existsSync(out) ? "kept the committed site/unit-pages.json" : "no site/unit-pages.json yet"}`);
+  console.log(`export-unit-pages: ${r.error}; ${existsSync(out) ? "kept the committed data/unit-pages.json" : "no data/unit-pages.json yet"}`);
   process.exit(0);
 }
 const units = Object.fromEntries(Object.entries(r.data.units).filter(([id]) => isPublic(id)).sort(([a], [b]) => a.localeCompare(b, "en", { numeric: true })).map(([id, u]) => {
@@ -66,4 +66,4 @@ const data = {
 };
 const wrote = writeExport(out, data, writeFileSync);
 const list = Object.values(units);
-console.log(`export-unit-pages: ${list.length} units, ${Object.keys(data.examples).length} rules with examples (${Object.values(data.examples).reduce((n, x) => n + x.length, 0)} examples), ${Object.keys(data.bindings).length} units binding levers, ${Object.keys(data.tokens).length} with tokens → site/unit-pages.json${wrote ? "" : " (unchanged)"}`);
+console.log(`export-unit-pages: ${list.length} units, ${Object.keys(data.examples).length} rules with examples (${Object.values(data.examples).reduce((n, x) => n + x.length, 0)} examples), ${Object.keys(data.bindings).length} units binding levers, ${Object.keys(data.tokens).length} with tokens → data/unit-pages.json${wrote ? "" : " (unchanged)"}`);

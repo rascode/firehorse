@@ -1,6 +1,6 @@
 // State census (ST1, idea #227): scripts/state-census.mjs maps the CSS and Index markup's states to the catalog,
 // flags what it cannot map, proposes facets from the facet_signal rules, and finds the ARIA rules' problems. Runs on
-// fixtures, then checks today's site/state-census.json is current.
+// fixtures, then checks today's data/state-census.json is current.
 //   node test/state-census.test.mjs
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
@@ -20,7 +20,7 @@ const STATES = [
   { key: "rtl", group_key: "content", aliases: [] },
 ];
 const aliases = stateAliasMap(STATES);
-const riig = JSON.parse(readFileSync(join(root, "site/riig-rules.json"), "utf8"));
+const riig = JSON.parse(readFileSync(join(root, "data/riig-rules.json"), "utf8"));
 const RULES = signalRulesOf(riig);
 let n = 0;
 const t = (name, fn) => { fn(); n++; };
@@ -124,7 +124,7 @@ t("the census attaches CSS states to the owning family and markup states to the 
   assert.deepEqual(sig("BTN-1.1"), ["segments.surface.interactive"]);
 });
 
-t("today's site/state-census.json is current", () => {
+t("today's data/state-census.json is current", () => {
   const r = spawnSync(process.execPath, [join(root, "scripts/state-census.mjs"), "--check"], { encoding: "utf8" });
   assert.equal(r.status, 0, r.stderr);
 });

@@ -1,4 +1,4 @@
-// Book pages (/references/books/<key>/) from site/data/books.json (scripts/export-books.mjs): a book the RIIG cites,
+// Book pages (/references/books/<key>/) from data/books.json (scripts/export-books.mjs): a book the RIIG cites,
 // with its cover, ISBN, edition and buy links, then each quote line with its chapter, page, wording, length and the
 // rules it backs. Library References thread 1 (Helm idea 298). Run by scripts/site.mjs.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -6,7 +6,7 @@ import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const src = join(root, "site/data/books.json");
+const src = join(root, "data/books.json");
 if (existsSync(src)) {
   const { books } = JSON.parse(readFileSync(src, "utf8"));
   const esc = (v) => String(v ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");

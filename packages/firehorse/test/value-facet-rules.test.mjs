@@ -11,7 +11,7 @@ import { resolveEffectiveRiigOffline, valueFacetsOf } from "../scripts/linters/f
 import * as values from "../src/js/values.js";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const exp = JSON.parse(readFileSync(join(root, "site/riig-rules.json"), "utf8"));
+const exp = JSON.parse(readFileSync(join(root, "data/riig-rules.json"), "utf8"));
 const TABULAR = "riig.expression.tabular_values";
 const MASKED = "riig.interaction.masked_reveal";
 const rule = (key) => {
@@ -29,7 +29,7 @@ const lines = (text) => ({ css: text, lines: text.split("\n") });
 t("both rules are in the export: active, required on their value facet, with a standard and a value_facet_render check", () => {
   for (const [key, facet] of [[TABULAR, "components.value.tabular"], [MASKED, "components.value.masked"]]) {
     const r = rule(key);
-    assert.ok(r, `${key} in site/riig-rules.json`);
+    assert.ok(r, `${key} in data/riig-rules.json`);
     assert.equal(r.status, "active");
     assert.equal(r.check.kind, "value_facet_render");
     assert.equal(r.check.facet, facet);

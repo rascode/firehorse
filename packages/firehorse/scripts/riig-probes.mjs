@@ -13,7 +13,7 @@
  *   layout_probe          scripts/riig-layout-probe.mjs: gaps, line length, reflow and controls that open, measured in a
  *                         browser on every family's specimen with dist/firehorse.css
  *   composition_adjacent  scripts/gen-index.mjs --check must finish; then every composition it emits (dist/full/index.json)
- *                         must hold only the level directly below (schema/composition.json gives each unit's level)
+ *                         must hold only the level directly below (data/schema/composition.json gives each unit's level)
  *
  * decompose_level needs the decomposer in @rascode/server, so Helm supplies that probe. A probe never passes a rule it
  * could not run: a checker that does not finish is itself a finding.
@@ -64,12 +64,12 @@ const fromLinter = (f) => ({ location: f.path, message: f.detail });
 const LEVEL_KEY = { setting: "settings", segment: "segments", field: "segments", composite: "composites", component: "components", structure: "structures", template: "templates" };
 
 /**
- * Firehorse's units as @rascode/riig reads them (subject.units), from the Helm export site/gates.json: each family
+ * Firehorse's units as @rascode/riig reads them (subject.units), from the Helm export data/gates.json: each family
  * with its level, its facets and the states it draws (coverage "present").
  * @param {{ root?: string }} [options]
  */
 export function firehorseUnits(options = {}) {
-  const gates = JSON.parse(readFileSync(join(options.root ?? ROOT, "site/gates.json"), "utf8"));
+  const gates = JSON.parse(readFileSync(join(options.root ?? ROOT, "data/gates.json"), "utf8"));
   return (gates.components ?? []).filter((c) => LEVEL_KEY[c.layer]).map((c) => ({
     id: c.id,
     level_key: LEVEL_KEY[c.layer],
@@ -84,7 +84,7 @@ export function firehorseProbes(options = {}) {
   const root = options.root ?? ROOT;
   const verify = once(() => runScript(root, ["scripts/verify.mjs"]));
   const index = once(() => runScript(root, ["scripts/gen-index.mjs", "--check"]));
-  const gatesFile = once(() => JSON.parse(readFileSync(join(root, "site/gates.json"), "utf8")));
+  const gatesFile = once(() => JSON.parse(readFileSync(join(root, "data/gates.json"), "utf8")));
   const pages = once(() => diskPages(root));
   const linterCtx = once(() => ({
     ...buildCssContext(join(root, "src"), join(root, "src")),
@@ -138,7 +138,7 @@ export function firehorseProbes(options = {}) {
     build_gate(rule, settings) {
       const gate = String(settings.gate ?? "");
       const { known, failed, reported } = gateLines(gate, settings);
-      if (!known) return [{ location: "site/gates.json", message: `Firehorse has no build gate named "${gate}"` }];
+      if (!known) return [{ location: "data/gates.json", message: `Firehorse has no build gate named "${gate}"` }];
       // The gate passes when it fails nothing, and, for a gate Helm set only to report, when it reports nothing live.
       const live = reported.filter((l) => l.endsWith("[live]")).map((l) => l.replace(/\s*\[live\]$/, ""));
       return [...failed, ...live].map((message) => ({ location: `gate ${gate}`, message }));

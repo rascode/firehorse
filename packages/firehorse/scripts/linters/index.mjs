@@ -29,8 +29,8 @@ if (unitRef) {
     process.exit(2);
   }
   const exp = loadRiigExport();
-  // A family presents its semantic type (site/gates.json); --type names one for any other unit.
-  const gatesPath = join(dirname(fileURLToPath(import.meta.url)), "../../site/gates.json");
+  // A family presents its semantic type (data/gates.json); --type names one for any other unit.
+  const gatesPath = join(dirname(fileURLToPath(import.meta.url)), "../../data/gates.json");
   const family = existsSync(gatesPath)
     ? (JSON.parse(readFileSync(gatesPath, "utf8")).components ?? []).find((c) => c.id === unitId)
     : null;

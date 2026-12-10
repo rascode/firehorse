@@ -11,7 +11,7 @@ import { dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const { approved, integrations = {} } = JSON.parse(readFileSync(join(root, "dependencies.json"), "utf8"));
+const { approved, integrations = {} } = JSON.parse(readFileSync(join(root, "data/dependencies.json"), "utf8"));
 const byName = new Map(approved.map((d) => [d.name, d]));
 const packages = { core: join(root, "package.json"), react: join(root, "../firehorse-react/package.json"), cli: join(root, "../firehorse-cli/package.json"), mcp: join(root, "../firehorse-mcp/package.json"), pro: join(root, "../pro/package.json") };
 const problems = [];
