@@ -187,12 +187,14 @@ for (const f of families.values()) {
 // Ledger: every ID ever issued. An ID may be retired, never removed or reused.
 // "moved" forwards a retired ID to its replacement, so old links and old prompts still resolve.
 const ledgerPath = join(root, "index-ledger.json");
-let ledger = { issued: {}, retired: {}, moved: {} };
-try { ledger = { moved: {}, ...JSON.parse(readFileSync(ledgerPath, "utf8")) }; } catch {}
+let ledger = { issued: {}, retired: {}, moved: {}, reserved: {} };
+try { ledger = { moved: {}, reserved: {}, ...JSON.parse(readFileSync(ledgerPath, "utf8")) }; } catch {}
+// "reserved": IDs that belong to Firehorse Pro. Firehorse never issues them, so they are never live here.
 const list = [...families.values()];
 const live = new Map(list.flatMap((f) => [[f.id, f.name], ...f.groups.map((g) => [g.id, `${f.name} › ${g.name}`]), ...f.variants.map((v) => [v.id, `${f.name} › ${f.groups.find((g) => g.id === v.group)?.name} › ${v.name}`])]));
 for (const id of Object.keys(ledger.issued)) if (!live.has(id) && !ledger.retired[id]) errors.push(`${id} (${ledger.issued[id]}) was issued but is gone: restore it or list it under "retired" in index-ledger.json`);
 for (const id of live.keys()) if (ledger.retired[id]) errors.push(`${id} is retired and can't be reused`);
+for (const id of live.keys()) if (ledger.reserved[id]) errors.push(`${id} belongs to Firehorse Pro (reserved in index-ledger.json); Firehorse can't issue it`);
 for (const [old, to] of Object.entries(ledger.moved)) { if (!ledger.retired[old]) errors.push(`moved ${old} → ${to}, but ${old} isn't retired`); if (!live.has(to)) errors.push(`moved ${old} → ${to}, but ${to} isn't live`); }
 // Composition: layer, slots and what each specimen holds. A lint failure (M1 to M10) is an error like any other.
 const comp = readComposition(root, errors);
@@ -200,7 +202,7 @@ const idSet = new Set(live.keys());
 const specimens = list.flatMap((f) => [{ id: f.id, html: familyStage.get(f.id) ?? "" }, ...f.groups.filter((g) => g.markupFrom === "group").map((g) => ({ id: g.id, html: g.markup })), ...f.variants.map((v) => ({ id: v.id, html: v.markup }))]).filter((m) => m.html);
 const lint = [];
 const edges = new Map();
-for (const e of compose({ markups: specimens, comp, ids: idSet, roots: rootClasses(root, owners, specimens.map((m) => m.html)), owners, errors: lint })) edges.set(`${e.parent}|${e.child}|${e.slot}|${e.order}`, e);
+for (const e of compose({ markups: specimens, comp, ids: idSet, external: new Set(Object.keys(ledger.reserved).filter((id) => !id.includes("-"))), roots: rootClasses(root, owners, specimens.map((m) => m.html)), owners, errors: lint })) edges.set(`${e.parent}|${e.child}|${e.slot}|${e.order}`, e);
 guard([...edges.values()], comp, lint);
 // FireKit (private, the iOS parts) sits beside Firehorse in the platform monorepo: namespaces/firehorse/kit, like Pro.
 // Only its counts reach the console; nothing from it is written to the Index, the agent docs or the site.
@@ -249,7 +251,7 @@ if (check) {
 
 for (const [id, name] of live) ledger.issued[id] ??= name;
 const sortIds = (o) => Object.fromEntries(Object.entries(o).sort(([a], [b]) => a.slice(0, 3).localeCompare(b.slice(0, 3)) || byNum(a, b)));
-if (!distOnly) writeFileSync(ledgerPath, JSON.stringify({ note: "Every Firehorse Index ID ever issued. Never delete an entry; move retired IDs to \"retired\" with the date, and to \"moved\" when they have a replacement.", issued: sortIds(ledger.issued), retired: sortIds(ledger.retired), moved: sortIds(ledger.moved) }, null, 2) + "\n");
+if (!distOnly) writeFileSync(ledgerPath, JSON.stringify({ note: "Every Firehorse Index ID ever issued. Never delete an entry; move retired IDs to \"retired\" with the date, and to \"moved\" when they have a replacement.", issued: sortIds(ledger.issued), retired: sortIds(ledger.retired), moved: sortIds(ledger.moved), reserved: sortIds(ledger.reserved) }, null, 2) + "\n");
 // Component classes the stylesheet defines: the audit flags any of them that the Index has no ID for.
 const cssIn = (d) => readdirSync(d).flatMap((n) => { const p = join(d, n); return statSync(p).isDirectory() ? cssIn(p) : n.endsWith(".css") ? [readFileSync(p, "utf8")] : []; });
 const components = [...new Set(["src/components", "src/patterns"].flatMap((d) => cssIn(join(root, d))).join("\n").replace(/\/\*[\s\S]*?\*\//g, "").match(/\.fh-[a-z0-9-]+(?![\w-])/g).map((c) => c.slice(1)).filter((c) => !c.includes("--") && !/^fh-icon/.test(c) && !NON_ROOT.has(c)))].sort();

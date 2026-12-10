@@ -82,7 +82,6 @@
 @import "./components/forms/entity-picker.css";
 @import "./components/forms/dictation-field.css";
 @import "./components/forms/form-step.css";
-@import "./components/forms/booking-calendar.css";
 @import "./components/forms/auth.css";
 @import "./components/forms/auth-page.css";
 
@@ -147,6 +146,7 @@
 @import "./components/content/fold.css";
 @import "./components/content/image-stack.css";
 @import "./components/content/activity-log.css";
+@import "./components/content/timeline.css";
 @import "./components/content/heading-group.css";
 @import "./components/content/head.css";
 @import "./components/content/meta-line.css";

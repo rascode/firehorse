@@ -61,7 +61,7 @@ function* walk(n) { for (const c of elements(n)) { yield c; yield* walk(c); } }
 const classes = (n) => (n.getAttribute?.("class") || "").split(/\s+/).filter(Boolean);
 
 /** Lint one family's specimen markup (M1 to M6) and return its compositions: parent, child, slot, order. */
-export function compose({ markups, comp, ids, roots, owners = {}, errors }) {
+export function compose({ markups, comp, ids, roots, owners = {}, errors, external = new Set() }) {
   const layer = (id) => layerOf(comp, id);
   // A transparent family passes its children through; so does a setting family's demo frame (a motion card
   // shows other components, it never holds them).
@@ -78,6 +78,8 @@ export function compose({ markups, comp, ids, roots, owners = {}, errors }) {
     for (const n of walk(doc)) {
       if (docs.has(n)) continue;
       const id = n.getAttribute("data-fh"), key = n.getAttribute("data-fh-slot");
+      // A Firehorse Pro part (reserved in index-ledger.json) inside a held demo: known, but checked by Pro, not here.
+      if (id && external.has(fam(id))) continue;
       const at = `${where}: <${n.rawTagName} class="${classes(n).join(" ")}">`;
       const P = parentOf(n), pid = P?.getAttribute("data-fh");
       // A class the surrounding component's own family owns, or lists as a piece, is that component's markup

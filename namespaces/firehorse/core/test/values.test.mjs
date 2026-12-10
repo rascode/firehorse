@@ -1,7 +1,6 @@
 // Data display contract (W1, W2b): resolveValue(), textOf(), schema/display-rules.json and the published option sets.
 //   node test/values.test.mjs
 import assert from "node:assert/strict";
-import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -12,7 +11,9 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const codex = JSON.parse(readFileSync(join(root, "schema/semantic-types.json"), "utf8"));
 const types = codex.types;
 const publishedFrom = codex.publishedFrom;
-const ledger = JSON.parse(readFileSync(join(root, "index-ledger.json"), "utf8")).issued;
+// Parts may be Firehorse Pro parts (reserved): the key field is built from KEY.
+const { issued, reserved = {} } = JSON.parse(readFileSync(join(root, "index-ledger.json"), "utf8"));
+const ledger = { ...issued, ...reserved };
 let n = 0;
 const t = (name, fn) => { fn(); n++; };
 
@@ -25,9 +26,7 @@ t("fifteen shapes (series is the 14th, place the 15th), six contexts (text is th
 t("every published semantic type has a shape and resolves in every context", () => {
   assert.equal(types.length, publishedFrom.types);
   assert.equal(new Set(types.map((type) => type.key)).size, types.length);
-  const baselineTypes = JSON.parse(
-    execFileSync("git", ["show", "98d6c549:namespaces/firehorse/core/schema/semantic-types.json"], { cwd: root, encoding: "utf8" }),
-  ).types;
+  const baselineTypes = JSON.parse(readFileSync(join(root, "test/fixtures/semantic-types-baseline.json"), "utf8")).keys.map((key) => ({ key }));
   const legacyNumber = { "number_(decimal)": "decimal_number", "number_(whole)": "whole_number" };
   const publishedKeys = new Set(types.map((type) => type.key));
   for (const base of baselineTypes) {

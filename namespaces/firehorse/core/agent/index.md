@@ -57,9 +57,6 @@
 | `INV` | Invoice | composite | Invoice | 1 Sheet (3) · 2 Pay (1) | [open](https://firehorse.design/commerce/invoice/) |
 | `THM` | Brand theme file | setting | Theming | — | [open](https://firehorse.design/theming/brand-theme-file/) |
 | `THS` | Theme select | segment | Themes | 1 Select (1) · 2 Colour menu (1) | [open](https://firehorse.design/theming/theme-select/) |
-| `TML` | Timelines | composite | Timelines | 1 Timelines (4) · 2 Activity log (1) · 3 Entry (3) | [open](https://firehorse.design/pro/project-management/timelines/) |
-| `CAL` | Calendar pickers | composite | Calendar | 1 Pickers (3) · 2 Inline (1) · 3 Booking (1) | [open](https://firehorse.design/pro/project-management/calendar-pickers/) |
-| `KEY` | Key fields | segment | Key fields | 1 Fields (4) · 2 Groups (1) | [open](https://firehorse.design/pro/keys/key-fields/) |
 | `BTN` | Button | segment | Actions | 1 Solid (7) · 2 Quiet (6) · 3 States (3) · 4 Icon (4) · 5 Pill (2) · 6 Menu (5) | [open](https://firehorse.design/segments/button/) |
 | `ACT` | Action & link | segment | Actions | 1 Action (2) · 2 Link (2) · 3 Cue (2) | [open](https://firehorse.design/segments/link/) |
 | `MRK` | Markers | segment | Actions | 1 Markers (1) | [open](https://firehorse.design/composites/actions/markers/) |
@@ -90,6 +87,7 @@
 | `TIR` | Pricing tiers | composite | Content | — | [open](https://firehorse.design/composites/content/pricing-tiers/) |
 | `FEA` | Features | composite | Content | — | [open](https://firehorse.design/composites/content/features/) |
 | `TST` | Testimonial | composite | Content | — | [open](https://firehorse.design/composites/content/testimonial/) |
+| `TML` | Timelines | composite | Timelines | 1 Timelines (4) · 2 Activity log (1) · 3 Entry (3) | [open](https://firehorse.design/composites/content/timelines/) |
 | `TAB` | Tabs | composite | Bars & tabs | — | [open](https://firehorse.design/composites/navigation/tabs/) |
 | `NAV` | Navigation | composite | Bars & tabs | 1 Nav links (4) · 2 Search (1) · 3 Stepper (1) · 4 Pagination (1) · 5 Sidenav (2) | [open](https://firehorse.design/composites/navigation/navigation/) |
 | `MEG` | Mega panel | composite | Drawers & menus | 1 Default (1) · 2 Headed (1) · 3 Tile panel (1) | [open](https://firehorse.design/composites/navigation/mega-panel/) |
@@ -2753,312 +2751,6 @@ Classes: `fh-field` `fh-select` `fh-theme-menu` `fh-theme-menu__head` `fh-theme-
 <div class="fh-theme-menu" id="ths-colours-demo" role="radiogroup" aria-label="Theme (preview)" data-fh="THS-2.1"><header class="fh-theme-menu__head"><span class="fh-theme-menu__title">Theme</span><span class="fh-theme-menu__count">4</span></header><ul class="fh-theme-menu__list"><li><label class="fh-theme-menu__item" style="--fh-theme-dot: light-dark(#b33000, #da3a00)"><input type="radio" name="ths-colours-demo" value data-fh-theme-select data-fh-theme-target="#ths-colours-demo" data-fh-theme-persist="false" checked><i class="fh-theme-menu__dot" aria-hidden="true"></i>Firehorse</label></li><li><label class="fh-theme-menu__item" style="--fh-theme-dot: light-dark(#2b579a, #6f9fe8)"><input type="radio" name="ths-colours-demo" value="mustang" data-fh-theme-select data-fh-theme-target="#ths-colours-demo" data-fh-theme-persist="false"><i class="fh-theme-menu__dot" aria-hidden="true"></i>Mustang</label></li><li><label class="fh-theme-menu__item" style="--fh-theme-dot: light-dark(#161616, #ece8df)"><input type="radio" name="ths-colours-demo" value="friesian" data-fh-theme-select data-fh-theme-target="#ths-colours-demo" data-fh-theme-persist="false"><i class="fh-theme-menu__dot" aria-hidden="true"></i>Friesian</label></li><li><label class="fh-theme-menu__item" style="--fh-theme-dot: light-dark(#7a5200, #d6a640)"><input type="radio" name="ths-colours-demo" value="akhal-teke" data-fh-theme-select data-fh-theme-target="#ths-colours-demo" data-fh-theme-persist="false"><i class="fh-theme-menu__dot" aria-hidden="true"></i>Akhal-Teke</label></li></ul></div>
 ```
 
-## TML · Timelines
-
-Layer: composite. Slots: `date` `label` `stage` `title` `chips` `media` `count` `who` `kind` `time` `summary` `links` `body` `actions` `mark` `rail` `items`.
-
-Classes: `fh-milestones` `fh-milestones__item` `fh-milestones__date` `fh-milestones__body` `fh-milestones__title` `fh-phases` `fh-phases__stop` `fh-phases__date` `fh-phases__title` `fh-phases__items` `fh-badge` `fh-badge--dot` `fh-badge--live` `fh-schedule` `fh-schedule__grid` `fh-schedule__head` `fh-schedule__row` `fh-schedule__label` `fh-schedule__bar` `fh-activity` `fh-activity__day` `fh-activity__item` `fh-avatar` `fh-activity__body` `fh-activity__line` `fh-status` `fh-activity__time` `fh-activity__remark` `fh-progress` `fh-activity-log` `fh-activity-log__bar` `fh-activity-log__title` `fh-segment` `fh-segment--mode` `fh-activity-log__render` `fh-entries` `fh-entry` `fh-entry__lane` `fh-icon` `fh-rail` `fh-entry__main` `fh-entry__row` `fh-badge--label` `fh-stamp` `fh-entry__summary` `fh-fold` `fh-fold__body` `fh-activity-log__text` `fh-button` `fh-button--ghost` `fh-fold__toggle` `fh-activity-log__links` `fh-chip` `fh-chip--sm` `fh-avatar--circle` `fh-avatar--generated` `fh-activity-log--media` `fh-entry__media` `fh-image-stack` `fh-image-stack__list` `fh-image-stack__item` `fh-image-stack__shot` `fh-image-stack__open` `fh-image-stack__file` `fh-image-stack__meta` `fh-image-stack__count` `fh-activity-log--compact` `fh-activity-log__more` `fh-activity-log__body` `fh-activity-log--grouped` `fh-activity-log__groups` `fh-activity-log__group` `fh-activity-log__group-title` `fh-chip--tone` `fh-activity-log__count` `fh-hcluster` `fh-node` `fh-entry__body` `fh-entry--when` `fh-stamp--caps`
-
-### TML-1 · Timelines
-
-#### TML-1.1 · Milestones
-
-```html
-<div>
-<ol class="fh-milestones" data-tone="sky" data-fh="TML-1.1">
-  <li class="fh-milestones__item" data-state="done"><time class="fh-milestones__date" datetime="2026-11-01" data-fh-slot="date">Nov 1</time><div class="fh-milestones__body"><p class="fh-milestones__title" data-fh-slot="title">Shell</p><p>Side navigation, environment band and selector.</p></div></li>
-  <li class="fh-milestones__item" data-state="done"><time class="fh-milestones__date" datetime="2026-11-01" data-fh-slot="date">Nov 1</time><div class="fh-milestones__body"><p class="fh-milestones__title" data-fh-slot="title">Sign-in</p><p>Glass sign-in with username or email.</p></div></li>
-  <li class="fh-milestones__item" data-state="now"><time class="fh-milestones__date" datetime="2026-11-15" data-fh-slot="date">Nov 15</time><div class="fh-milestones__body"><p class="fh-milestones__title" data-fh-slot="title">Applications</p><p>The registry everything maps back to.</p></div></li>
-  <li class="fh-milestones__item"><time class="fh-milestones__date" datetime="2026-12-01" data-fh-slot="date">Dec 1</time><div class="fh-milestones__body"><p class="fh-milestones__title" data-fh-slot="title">Enterprise</p><p>Organisations, their people and sites.</p></div></li>
-  <li class="fh-milestones__item"><time class="fh-milestones__date" datetime="2026-12-15" data-fh-slot="date">Dec 15</time><div class="fh-milestones__body"><p class="fh-milestones__title" data-fh-slot="title">Identity &amp; access</p><p>People, accounts and roles.</p></div></li>
-</ol>
-</div>
-```
-
-#### TML-1.2 · Horizontal track
-
-```html
-<div style="min-inline-size: 0">
-<ol class="fh-phases" data-tone="violet" aria-label="Project phases" data-fh="TML-1.2">
-  <li class="fh-phases__stop" data-state="done"><time class="fh-phases__date" data-fh-slot="date">Oct 6</time><p class="fh-phases__title" data-fh-slot="title">Discovery</p><p>Scope signed.</p></li>
-  <li class="fh-phases__stop" data-state="done"><time class="fh-phases__date" data-fh-slot="date">Oct 20</time><p class="fh-phases__title" data-fh-slot="title">Design</p><p>System approved.</p></li>
-  <li class="fh-phases__stop" data-state="now"><time class="fh-phases__date" data-fh-slot="date">Nov 3</time><p class="fh-phases__title" data-fh-slot="title">Build</p><p>Sprint 2 of 3.</p><ul class="fh-phases__items"><li><span class="fh-badge fh-badge--dot fh-badge--live" data-tone="amber" aria-hidden="true"></span><span>Checkout</span></li><li><span class="fh-badge fh-badge--dot" data-tone="violet" aria-hidden="true"></span><span>Order emails</span></li></ul></li>
-  <li class="fh-phases__stop"><time class="fh-phases__date" data-fh-slot="date">Dec 1</time><p class="fh-phases__title" data-fh-slot="title">Launch</p><p>Go-live and handover.</p></li>
-</ol>
-</div>
-```
-
-#### TML-1.3 · Schedule
-
-```html
-<div class="fh-schedule" data-fh="TML-1.3">
-  <div class="fh-schedule__grid" style="--fh-schedule-cols: 6; --fh-schedule-now: 1.03" data-now="Today">
-    <div class="fh-schedule__head"><span></span><span>Nov</span><span>Dec</span><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span></div>
-    <div class="fh-schedule__row" data-tone="lime"><span class="fh-schedule__label" data-fh-slot="label">Shell &amp; sign-in</span><span class="fh-schedule__bar" data-state="done" style="--start: 1; --span: 1">Done</span></div>
-    <div class="fh-schedule__row" data-tone="orange"><span class="fh-schedule__label" data-fh-slot="label">Applications</span><span class="fh-schedule__bar" data-state="now" style="--start: 1; --span: 2">Registry, domains, deploys</span></div>
-    <div class="fh-schedule__row" data-tone="sky"><span class="fh-schedule__label" data-fh-slot="label">Enterprise</span><span class="fh-schedule__bar" style="--start: 2; --span: 2">Organisations</span></div>
-    <div class="fh-schedule__row" data-tone="amber"><span class="fh-schedule__label" data-fh-slot="label">Business</span><span class="fh-schedule__bar" style="--start: 3; --span: 2">Entities, money</span></div>
-    <div class="fh-schedule__row" data-tone="violet"><span class="fh-schedule__label" data-fh-slot="label">Identity &amp; access</span><span class="fh-schedule__bar" style="--start: 4; --span: 2">People, roles</span></div>
-    <div class="fh-schedule__row" data-tone="teal"><span class="fh-schedule__label" data-fh-slot="label">Settings</span><span class="fh-schedule__bar" style="--start: 6; --span: 1">Preferences</span></div>
-  </div>
-</div>
-```
-
-#### TML-1.4 · Activity feed
-
-```html
-<ol class="fh-activity" data-fh="TML-1.4">
-  <li class="fh-activity__day" data-fh-slot="date">Today</li>
-  <li class="fh-activity__item"><span class="fh-avatar" data-tone="sky" data-fh="AVT" data-fh-slot="media"><img src="/img/avatars/ava.webp" alt></span><div class="fh-activity__body"><p class="fh-activity__line"><b>Ava</b> moved <a href="#timelines">Northwind Labs</a> to <span class="fh-status" data-tone="lime" data-fh="SCR-1.3" data-fh-slot="body">Won</span></p><time class="fh-activity__time" datetime="2026-11-01T14:10" data-fh-slot="time">2h ago</time></div></li>
-  <li class="fh-activity__item" data-tone="amber"><span class="fh-avatar" data-tone="amber" data-fh="AVT" data-fh-slot="media"><img src="/img/avatars/mateo.webp" alt></span><div class="fh-activity__body"><p class="fh-activity__line" data-fh-slot="body"><b>Mateo</b> commented on <a href="#timelines">Launch checklist</a></p><time class="fh-activity__time" datetime="2026-11-01T11:42" data-fh-slot="time">4h ago</time><blockquote class="fh-activity__remark" data-fh-slot="body">DNS is ready; we can flip it Monday morning.</blockquote></div></li>
-  <li class="fh-activity__item"><span class="fh-avatar" data-tone="violet" data-fh="AVT" data-fh-slot="media"><img src="/img/avatars/ruth.webp" alt></span><div class="fh-activity__body"><p class="fh-activity__line" data-fh-slot="body"><b>Ruth</b> is uploading the brand kit</p><time class="fh-activity__time" datetime="2026-11-01T09:05" data-fh-slot="time">7h ago</time><progress class="fh-progress" value="64" max="100" data-fh="FBK" data-fh-slot="body">64%</progress></div></li>
-  <li class="fh-activity__day" data-fh-slot="date">Yesterday</li>
-  <li class="fh-activity__item"><span class="fh-avatar" data-tone="teal" data-fh="AVT" data-fh-slot="media">SL</span><div class="fh-activity__body"><p class="fh-activity__line" data-fh-slot="body"><b>Sam</b> created the project <a href="#timelines">Halcyon Health site</a></p><time class="fh-activity__time" datetime="2026-10-31T16:20" data-fh-slot="time">Oct 31, 4:20 PM</time></div></li>
-</ol>
-```
-
-### TML-2 · Activity log
-
-#### TML-2.1 · Thread log
-
-```html
-<div style="max-inline-size: 52rem">
-<section class="fh-activity-log" data-fh="TML-2.1" aria-label="Relay #696 · Button tokens"><header class="fh-activity-log__bar"><p class="fh-activity-log__title" data-fh-slot="title">Relay #696 · Button tokens</p><div class="fh-segment fh-segment--mode fh-activity-log__render" role="group" aria-label="Show text as" hidden data-fh="SEG-2" data-fh-slot="stage"><button type="button" data-render="rendered" aria-pressed="true">Rendered</button><button type="button" data-render="plain" aria-pressed="false">Plain text</button></div></header><ol class="fh-entries"><li class="fh-entry" data-fh="TML-3.2" data-fh-slot="items"><div class="fh-entry__lane"><span class="fh-avatar" data-kind="agent" data-tone="violet" role="img" aria-label="Claude" data-fh="AVT" data-fh-slot="media"><i class="fh-icon fh-icon--sparkles" aria-hidden="true"></i></span><span class="fh-rail" aria-hidden="true" data-fh="RAL" data-fh-slot="rail"></span></div><div class="fh-entry__main"><p class="fh-entry__row"><b data-fh-slot="who">Claude</b><span class="fh-badge fh-badge--label" data-tone="sky" data-fh="BDG" data-fh-slot="kind">Action</span><time class="fh-stamp" data-fh="STM" datetime="2026-11-15T20:12" title="Sun 15 Nov 2026, 8:12 PM EST" data-fh-slot="time">8:12 PM</time></p><p class="fh-entry__summary" data-fh-slot="summary">Dispatched the relay to Grok CLI</p><div class="fh-fold" style="--fh-fold-lines: 6" data-fh="FOL-1"><div class="fh-fold__body fh-activity-log__text" id="tml21-0" data-fh-slot="body">Sent **L6 · Button tokens** to Grok CLI.
-
-- Spec: `relay/2026-11-15-button-tokens.md`
-- Model: `grok-code-fast-1`
-- Tier: screen</div><button class="fh-button fh-button--ghost fh-fold__toggle" type="button" aria-expanded="false" aria-controls="tml21-0" hidden data-fh="BTN-2.2" data-fh-slot="actions">Show all</button></div><ul class="fh-activity-log__links"><li><a class="fh-chip fh-chip--sm" href="#activity-log" data-fh="CHP" data-fh-slot="links"><i class="fh-icon fh-icon--link" aria-hidden="true"></i>Spec</a></li></ul></div></li><li class="fh-entry" data-fh="TML-3.2" data-fh-slot="items"><div class="fh-entry__lane"><span class="fh-avatar" data-kind="agent" data-tone="teal" role="img" aria-label="Grok" data-fh="AVT" data-fh-slot="media"><i class="fh-icon fh-icon--bot" aria-hidden="true"></i></span><span class="fh-rail" aria-hidden="true" data-fh="RAL" data-fh-slot="rail"></span></div><div class="fh-entry__main"><p class="fh-entry__row"><b data-fh-slot="who">Grok</b><span class="fh-badge fh-badge--label" data-tone="violet" data-fh="BDG" data-fh-slot="kind">Update</span><time class="fh-stamp" data-fh="STM" datetime="2026-11-15T20:19" title="Sun 15 Nov 2026, 8:19 PM EST" data-fh-slot="time">8:19 PM</time></p><p class="fh-entry__summary" data-fh-slot="summary">Update from Grok: three files changed, checks passed</p><div class="fh-fold" style="--fh-fold-lines: 6" data-fh="FOL-1"><div class="fh-fold__body fh-activity-log__text" id="tml21-1" data-fh-slot="body">## Changes
-
-1. `src/components/actions/button.css`: padding and gap now read the family values.
-2. `src/components/actions/button-group.css`: the joined edge uses `--fh-border-thin`.
-3. `site/pages/components/actions/index.html`: demo updated to the new sizes.
-
-```css
-- padding: 0.5rem 0.875rem;
-+ padding: var(--fh-inset-tight) var(--fh-inset-control);
-```
-
-Every check in `relay:verify -- --tier screen` passed:
-
-- typecheck: ok
-- lint:css: ok
-- leak scan: ok
-
-&gt; No JavaScript added; the change is CSS only.</div><button class="fh-button fh-button--ghost fh-fold__toggle" type="button" aria-expanded="false" aria-controls="tml21-1" hidden data-fh="BTN-2.2" data-fh-slot="actions">Show all</button></div></div></li><li class="fh-entry" data-fh="TML-3.2" data-fh-slot="items"><div class="fh-entry__lane"><span class="fh-avatar" data-kind="agent" data-tone="violet" role="img" aria-label="Claude" data-fh="AVT" data-fh-slot="media"><i class="fh-icon fh-icon--sparkles" aria-hidden="true"></i></span><span class="fh-rail" aria-hidden="true" data-fh="RAL" data-fh-slot="rail"></span></div><div class="fh-entry__main"><p class="fh-entry__row"><b data-fh-slot="who">Claude</b><span class="fh-badge fh-badge--label" data-tone="teal" data-fh="BDG" data-fh-slot="kind">Verify</span><time class="fh-stamp" data-fh="STM" datetime="2026-11-15T20:24" title="Sun 15 Nov 2026, 8:24 PM EST" data-fh-slot="time">8:24 PM</time></p><p class="fh-entry__summary" data-fh-slot="summary">Checked the button pages in light and dark</p><div class="fh-fold" style="--fh-fold-lines: 6" data-fh="FOL-1"><div class="fh-fold__body fh-activity-log__text" id="tml21-2" data-fh-slot="body">Both modes look right on the *Actions* and *Forms* pages. One thing for Rascode: the ghost button reads heavier in light.</div><button class="fh-button fh-button--ghost fh-fold__toggle" type="button" aria-expanded="false" aria-controls="tml21-2" hidden data-fh="BTN-2.2" data-fh-slot="actions">Show all</button></div></div></li><li class="fh-entry" data-fh="TML-3.2" data-fh-slot="items"><div class="fh-entry__lane"><span class="fh-avatar fh-avatar--circle fh-avatar--generated" data-kind="person" data-tone="sky" role="img" aria-label="Rascode" data-fh="AVT" data-fh-slot="media">JR</span><span class="fh-rail" aria-hidden="true" data-fh="RAL" data-fh-slot="rail"></span></div><div class="fh-entry__main"><p class="fh-entry__row"><b data-fh-slot="who">Rascode</b><span class="fh-badge fh-badge--label" data-tone="amber" data-fh="BDG" data-fh-slot="kind">Note</span><time class="fh-stamp" data-fh="STM" datetime="2026-11-15T20:27" title="Sun 15 Nov 2026, 8:27 PM EST" data-fh-slot="time">8:27 PM</time></p><p class="fh-entry__summary" data-fh-slot="summary">Ghost button is too heavy in light</p><div class="fh-fold" style="--fh-fold-lines: 6" data-fh="FOL-1"><div class="fh-fold__body fh-activity-log__text" id="tml21-3" data-fh-slot="body">Take its border through the **preset**, like every other card edge. No one-off colour.</div><button class="fh-button fh-button--ghost fh-fold__toggle" type="button" aria-expanded="false" aria-controls="tml21-3" hidden data-fh="BTN-2.2" data-fh-slot="actions">Show all</button></div></div></li><li class="fh-entry" data-fh="TML-3.2" data-fh-slot="items"><div class="fh-entry__lane"><span class="fh-avatar" data-kind="agent" data-tone="violet" role="img" aria-label="Claude" data-fh="AVT" data-fh-slot="media"><i class="fh-icon fh-icon--sparkles" aria-hidden="true"></i></span><span class="fh-rail" aria-hidden="true" data-fh="RAL" data-fh-slot="rail"></span></div><div class="fh-entry__main"><p class="fh-entry__row"><b data-fh-slot="who">Claude</b><span class="fh-badge fh-badge--label" data-tone="orange" data-fh="BDG" data-fh-slot="kind">Fix</span><time class="fh-stamp" data-fh="STM" datetime="2026-11-15T20:31" title="Sun 15 Nov 2026, 8:31 PM EST" data-fh-slot="time">8:31 PM</time></p><p class="fh-entry__summary" data-fh-slot="summary">Ghost border now follows the preset</p><div class="fh-fold" style="--fh-fold-lines: 6" data-fh="FOL-1"><div class="fh-fold__body fh-activity-log__text" id="tml21-4" data-fh-slot="body">Changed `fh-button--ghost` to read `--fh-card-border-style` and `--fh-card-border-color`. Rechecked light and dark.</div><button class="fh-button fh-button--ghost fh-fold__toggle" type="button" aria-expanded="false" aria-controls="tml21-4" hidden data-fh="BTN-2.2" data-fh-slot="actions">Show all</button></div></div></li><li class="fh-entry" data-fh="TML-3.2" data-fh-slot="items"><div class="fh-entry__lane"><span class="fh-avatar" data-kind="agent" data-tone="violet" role="img" aria-label="Claude" data-fh="AVT" data-fh-slot="media"><i class="fh-icon fh-icon--sparkles" aria-hidden="true"></i></span><span class="fh-rail" aria-hidden="true" data-fh="RAL" data-fh-slot="rail"></span></div><div class="fh-entry__main"><p class="fh-entry__row"><b data-fh-slot="who">Claude</b><span class="fh-badge fh-badge--label" data-tone="lime" data-fh="BDG" data-fh-slot="kind">Commit</span><time class="fh-stamp" data-fh="STM" datetime="2026-11-15T20:33" title="Sun 15 Nov 2026, 8:33 PM EST" data-fh-slot="time">8:33 PM</time></p><p class="fh-entry__summary" data-fh-slot="summary">Landed in the main checkout</p><div class="fh-fold" style="--fh-fold-lines: 6" data-fh="FOL-1"><div class="fh-fold__body fh-activity-log__text" id="tml21-5" data-fh-slot="body">One commit for the part, one for the demo. Logged on the work log.</div><button class="fh-button fh-button--ghost fh-fold__toggle" type="button" aria-expanded="false" aria-controls="tml21-5" hidden data-fh="BTN-2.2" data-fh-slot="actions">Show all</button></div><ul class="fh-activity-log__links"><li><a class="fh-chip fh-chip--sm" href="#activity-log" data-fh="CHP" data-fh-slot="links"><i class="fh-icon fh-icon--link" aria-hidden="true"></i>Commit</a></li><li><a class="fh-chip fh-chip--sm" href="#activity-log" data-fh="CHP" data-fh-slot="links"><i class="fh-icon fh-icon--link" aria-hidden="true"></i>Work log</a></li></ul></div></li></ol></section>
-</div>
-```
-
-### TML-3 · Entry
-
-One step in a story told top to bottom: a lane with the mark and the rail down to the next entry, then who, what kind and when, the summary and the body. Built from parts: a Node or the Avatar of who did it, a Rail, a Stamp and a Badge for the kind. The timeline and the activity log only list entries. One size on the entry or its list sets every part; density moves the space between entries. Neutral, never the accent. Each row runs extra small to extra large.
-
-#### TML-3.1 · Node
-
-```html
-<div class="fh-hcluster" style="flex-wrap: nowrap; align-items: flex-start"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><div><div class="fh-entry" data-fh="TML-3.1"><div class="fh-entry__lane"><span class="fh-node" data-tone="lime" aria-hidden="true" data-fh="NOD" data-fh-slot="mark"></span><span class="fh-rail" aria-hidden="true" data-fh="RAL" data-fh-slot="rail"></span></div><div class="fh-entry__main"><p class="fh-entry__row"><b data-fh-slot="who">Wes</b><span class="fh-badge fh-badge--label" data-tone="lime" data-fh="BDG" data-fh-slot="kind">Booked</span><time class="fh-stamp" datetime="2026-11-19T09:41" data-fh="STM" data-fh-slot="time">9:41 AM</time></p><p class="fh-entry__summary" data-fh-slot="summary">An estimate for 14 Oak Lane</p></div></div></div></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><div><div class="fh-entry" data-fh="TML-3.1"><div class="fh-entry__lane"><span class="fh-node" data-tone="lime" aria-hidden="true" data-fh="NOD" data-fh-slot="mark"></span><span class="fh-rail" aria-hidden="true" data-fh="RAL" data-fh-slot="rail"></span></div><div class="fh-entry__main"><p class="fh-entry__row"><b data-fh-slot="who">Wes</b><span class="fh-badge fh-badge--label" data-tone="lime" data-fh="BDG" data-fh-slot="kind">Booked</span><time class="fh-stamp" datetime="2026-11-19T09:41" data-fh="STM" data-fh-slot="time">9:41 AM</time></p><p class="fh-entry__summary" data-fh-slot="summary">An estimate for 14 Oak Lane</p></div></div></div></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><div><div class="fh-entry" data-fh="TML-3.1"><div class="fh-entry__lane"><span class="fh-node" data-tone="lime" aria-hidden="true" data-fh="NOD" data-fh-slot="mark"></span><span class="fh-rail" aria-hidden="true" data-fh="RAL" data-fh-slot="rail"></span></div><div class="fh-entry__main"><p class="fh-entry__row"><b data-fh-slot="who">Wes</b><span class="fh-badge fh-badge--label" data-tone="lime" data-fh="BDG" data-fh-slot="kind">Booked</span><time class="fh-stamp" datetime="2026-11-19T09:41" data-fh="STM" data-fh-slot="time">9:41 AM</time></p><p class="fh-entry__summary" data-fh-slot="summary">An estimate for 14 Oak Lane</p></div></div></div></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><div><div class="fh-entry" data-fh="TML-3.1"><div class="fh-entry__lane"><span class="fh-node" data-tone="lime" aria-hidden="true" data-fh="NOD" data-fh-slot="mark"></span><span class="fh-rail" aria-hidden="true" data-fh="RAL" data-fh-slot="rail"></span></div><div class="fh-entry__main"><p class="fh-entry__row"><b data-fh-slot="who">Wes</b><span class="fh-badge fh-badge--label" data-tone="lime" data-fh="BDG" data-fh-slot="kind">Booked</span><time class="fh-stamp" datetime="2026-11-19T09:41" data-fh="STM" data-fh-slot="time">9:41 AM</time></p><p class="fh-entry__summary" data-fh-slot="summary">An estimate for 14 Oak Lane</p></div></div></div></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><div><div class="fh-entry" data-fh="TML-3.1"><div class="fh-entry__lane"><span class="fh-node" data-tone="lime" aria-hidden="true" data-fh="NOD" data-fh-slot="mark"></span><span class="fh-rail" aria-hidden="true" data-fh="RAL" data-fh-slot="rail"></span></div><div class="fh-entry__main"><p class="fh-entry__row"><b data-fh-slot="who">Wes</b><span class="fh-badge fh-badge--label" data-tone="lime" data-fh="BDG" data-fh-slot="kind">Booked</span><time class="fh-stamp" datetime="2026-11-19T09:41" data-fh="STM" data-fh-slot="time">9:41 AM</time></p><p class="fh-entry__summary" data-fh-slot="summary">An estimate for 14 Oak Lane</p></div></div></div></div></div>
-```
-
-#### TML-3.2 · Who
-
-```html
-<div class="fh-hcluster" style="flex-wrap: nowrap; align-items: flex-start"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><div><div class="fh-entry" data-fh="TML-3.2"><div class="fh-entry__lane"><span class="fh-avatar" data-kind="agent" data-tone="violet" role="img" aria-label="Claude" data-fh="AVT" data-fh-slot="media"><i class="fh-icon fh-icon--sparkles" aria-hidden="true"></i></span><span class="fh-rail" aria-hidden="true" data-fh="RAL" data-fh-slot="rail"></span></div><div class="fh-entry__main"><p class="fh-entry__row"><b data-fh-slot="who">Claude</b><span class="fh-badge fh-badge--label" data-tone="sky" data-fh="BDG" data-fh-slot="kind">Action</span><time class="fh-stamp" datetime="2026-11-19T09:41" data-fh="STM" data-fh-slot="time">8:12 PM</time></p><p class="fh-entry__summary" data-fh-slot="summary">Dispatched the relay</p><p class="fh-entry__body">Sent the spec and the checks.</p></div></div></div></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><div><div class="fh-entry" data-fh="TML-3.2"><div class="fh-entry__lane"><span class="fh-avatar" data-kind="agent" data-tone="violet" role="img" aria-label="Claude" data-fh="AVT" data-fh-slot="media"><i class="fh-icon fh-icon--sparkles" aria-hidden="true"></i></span><span class="fh-rail" aria-hidden="true" data-fh="RAL" data-fh-slot="rail"></span></div><div class="fh-entry__main"><p class="fh-entry__row"><b data-fh-slot="who">Claude</b><span class="fh-badge fh-badge--label" data-tone="sky" data-fh="BDG" data-fh-slot="kind">Action</span><time class="fh-stamp" datetime="2026-11-19T09:41" data-fh="STM" data-fh-slot="time">8:12 PM</time></p><p class="fh-entry__summary" data-fh-slot="summary">Dispatched the relay</p><p class="fh-entry__body">Sent the spec and the checks.</p></div></div></div></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><div><div class="fh-entry" data-fh="TML-3.2"><div class="fh-entry__lane"><span class="fh-avatar" data-kind="agent" data-tone="violet" role="img" aria-label="Claude" data-fh="AVT" data-fh-slot="media"><i class="fh-icon fh-icon--sparkles" aria-hidden="true"></i></span><span class="fh-rail" aria-hidden="true" data-fh="RAL" data-fh-slot="rail"></span></div><div class="fh-entry__main"><p class="fh-entry__row"><b data-fh-slot="who">Claude</b><span class="fh-badge fh-badge--label" data-tone="sky" data-fh="BDG" data-fh-slot="kind">Action</span><time class="fh-stamp" datetime="2026-11-19T09:41" data-fh="STM" data-fh-slot="time">8:12 PM</time></p><p class="fh-entry__summary" data-fh-slot="summary">Dispatched the relay</p><p class="fh-entry__body">Sent the spec and the checks.</p></div></div></div></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><div><div class="fh-entry" data-fh="TML-3.2"><div class="fh-entry__lane"><span class="fh-avatar" data-kind="agent" data-tone="violet" role="img" aria-label="Claude" data-fh="AVT" data-fh-slot="media"><i class="fh-icon fh-icon--sparkles" aria-hidden="true"></i></span><span class="fh-rail" aria-hidden="true" data-fh="RAL" data-fh-slot="rail"></span></div><div class="fh-entry__main"><p class="fh-entry__row"><b data-fh-slot="who">Claude</b><span class="fh-badge fh-badge--label" data-tone="sky" data-fh="BDG" data-fh-slot="kind">Action</span><time class="fh-stamp" datetime="2026-11-19T09:41" data-fh="STM" data-fh-slot="time">8:12 PM</time></p><p class="fh-entry__summary" data-fh-slot="summary">Dispatched the relay</p><p class="fh-entry__body">Sent the spec and the checks.</p></div></div></div></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><div><div class="fh-entry" data-fh="TML-3.2"><div class="fh-entry__lane"><span class="fh-avatar" data-kind="agent" data-tone="violet" role="img" aria-label="Claude" data-fh="AVT" data-fh-slot="media"><i class="fh-icon fh-icon--sparkles" aria-hidden="true"></i></span><span class="fh-rail" aria-hidden="true" data-fh="RAL" data-fh-slot="rail"></span></div><div class="fh-entry__main"><p class="fh-entry__row"><b data-fh-slot="who">Claude</b><span class="fh-badge fh-badge--label" data-tone="sky" data-fh="BDG" data-fh-slot="kind">Action</span><time class="fh-stamp" datetime="2026-11-19T09:41" data-fh="STM" data-fh-slot="time">8:12 PM</time></p><p class="fh-entry__summary" data-fh-slot="summary">Dispatched the relay</p><p class="fh-entry__body">Sent the spec and the checks.</p></div></div></div></div></div>
-```
-
-#### TML-3.3 · When
-
-```html
-<div class="fh-hcluster" style="flex-wrap: nowrap; align-items: flex-start"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><div><div class="fh-entry fh-entry--when" data-fh="TML-3.3"><time class="fh-stamp fh-stamp--caps" data-fh="STM" data-fh-slot="time">Today</time><div class="fh-entry__lane"><span class="fh-node" data-tone="lime" aria-hidden="true" data-fh="NOD" data-fh-slot="mark"></span><span class="fh-rail" aria-hidden="true" data-fh="RAL" data-fh-slot="rail"></span></div><div class="fh-entry__main"><p class="fh-entry__body"><strong>Wes</strong> booked.</p></div></div></div></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><div><div class="fh-entry fh-entry--when" data-fh="TML-3.3"><time class="fh-stamp fh-stamp--caps" data-fh="STM" data-fh-slot="time">Today</time><div class="fh-entry__lane"><span class="fh-node" data-tone="lime" aria-hidden="true" data-fh="NOD" data-fh-slot="mark"></span><span class="fh-rail" aria-hidden="true" data-fh="RAL" data-fh-slot="rail"></span></div><div class="fh-entry__main"><p class="fh-entry__body"><strong>Wes</strong> booked.</p></div></div></div></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><div><div class="fh-entry fh-entry--when" data-fh="TML-3.3"><time class="fh-stamp fh-stamp--caps" data-fh="STM" data-fh-slot="time">Today</time><div class="fh-entry__lane"><span class="fh-node" data-tone="lime" aria-hidden="true" data-fh="NOD" data-fh-slot="mark"></span><span class="fh-rail" aria-hidden="true" data-fh="RAL" data-fh-slot="rail"></span></div><div class="fh-entry__main"><p class="fh-entry__body"><strong>Wes</strong> booked.</p></div></div></div></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><div><div class="fh-entry fh-entry--when" data-fh="TML-3.3"><time class="fh-stamp fh-stamp--caps" data-fh="STM" data-fh-slot="time">Today</time><div class="fh-entry__lane"><span class="fh-node" data-tone="lime" aria-hidden="true" data-fh="NOD" data-fh-slot="mark"></span><span class="fh-rail" aria-hidden="true" data-fh="RAL" data-fh-slot="rail"></span></div><div class="fh-entry__main"><p class="fh-entry__body"><strong>Wes</strong> booked.</p></div></div></div></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><div><div class="fh-entry fh-entry--when" data-fh="TML-3.3"><time class="fh-stamp fh-stamp--caps" data-fh="STM" data-fh-slot="time">Today</time><div class="fh-entry__lane"><span class="fh-node" data-tone="lime" aria-hidden="true" data-fh="NOD" data-fh-slot="mark"></span><span class="fh-rail" aria-hidden="true" data-fh="RAL" data-fh-slot="rail"></span></div><div class="fh-entry__main"><p class="fh-entry__body"><strong>Wes</strong> booked.</p></div></div></div></div></div>
-```
-
-## CAL · Calendar pickers
-
-Layer: composite. Slots: `label` `fields` `actions` `date` `chips`.
-
-Classes: `fh-field` `fh-datepicker` `fh-input` `fh-field--full` `fh-cal-book` `fh-cal-book__layout` `fh-cal-book__month` `fh-cal-book__head` `fh-cal-book__label` `fh-hcluster` `fh-button` `fh-button--ghost` `fh-cal-book__week` `fh-cal-book__grid` `fh-cal-book__day` `fh-cal-book__times` `fh-cal-book__group` `fh-label` `fh-chips` `fh-cal-book__chips` `fh-chip`
-
-### CAL-1 · Pickers
-
-#### CAL-1.1 · Date picker
-
-```html
-<div class="fh-field" data-fh-slot="fields" data-fh="CAL-1.1">
-  <label for="pm-due">Due date</label>
-  <div class="fh-datepicker" data-fh-datepicker data-mode="single"><input class="fh-input" type="date" id="pm-due" name="due" value="2026-11-14" data-fh="FLD" data-fh-slot="fields"></div>
-</div>
-```
-
-#### CAL-1.2 · Date and time picker
-
-```html
-<div class="fh-field" data-fh-slot="fields" data-fh="CAL-1.2">
-  <label for="pm-kickoff">Kickoff call</label>
-  <div class="fh-datepicker" data-fh-datepicker data-mode="datetime"><input class="fh-input" type="datetime-local" id="pm-kickoff" name="kickoff" data-fh="FLD" data-fh-slot="fields"></div>
-</div>
-```
-
-#### CAL-1.3 · Date range picker
-
-```html
-<div class="fh-field fh-field--full" data-fh-slot="fields" data-fh="CAL-1.3">
-  <label for="pm-from">Reporting period</label>
-  <div class="fh-datepicker" data-fh-datepicker data-mode="range"><input class="fh-input" type="date" id="pm-from" name="from" aria-label="Start" data-fh="FLD" data-fh-slot="fields"><input class="fh-input" type="date" id="pm-to" name="to" aria-label="End" data-fh="FLD" data-fh-slot="fields"></div>
-</div>
-```
-
-### CAL-2 · Inline
-
-#### CAL-2.1 · Inline calendar
-
-```html
-<div data-fh-calendar data-mode="single" data-value="2026-11-14" data-min="2026-11-01" aria-label="Pick a day"></div>
-```
-
-### CAL-3 · Booking
-
-A quiet month grid beside the chosen day's times. Open days take a faint fill; the picked day and time take the primary. Under Calendar pickers (CAL).
-
-#### CAL-3.1 · Booking calendar
-
-```html
-<div class="fh-cal-book" data-fh="CAL-3.1">
-  <div class="fh-cal-book__layout">
-    <div class="fh-cal-book__month">
-      <div class="fh-cal-book__head">
-        <p class="fh-cal-book__label" data-fh-slot="label">November 2026</p>
-        <div class="fh-hcluster" style="gap: var(--fh-gap-bound)"><button type="button" class="fh-button fh-button--ghost" aria-label="Previous month" data-fh="BTN-2.2" data-fh-slot="actions">‹</button><button type="button" class="fh-button fh-button--ghost" aria-label="Next month" data-fh="BTN-2.2" data-fh-slot="actions">›</button></div>
-      </div>
-      <div class="fh-cal-book__week" aria-hidden="true" data-fh-slot="date"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div>
-      <div class="fh-cal-book__grid" role="group" aria-label="November 2026">
-        <span></span><span></span><span></span><span></span><span></span><span></span>
-        <button type="button" class="fh-cal-book__day" disabled data-fh-slot="date">1</button>
-        <button type="button" class="fh-cal-book__day" data-open="true" data-fh-slot="date">2</button>
-        <button type="button" class="fh-cal-book__day" data-open="true" data-today="true" aria-pressed="true" data-fh-slot="date">3</button>
-        <button type="button" class="fh-cal-book__day" data-open="true" data-fh-slot="date">4</button>
-        <button type="button" class="fh-cal-book__day" data-open="true" data-fh-slot="date">5</button>
-        <button type="button" class="fh-cal-book__day" disabled data-fh-slot="date">6</button>
-        <button type="button" class="fh-cal-book__day" disabled data-fh-slot="date">7</button>
-      </div>
-    </div>
-    <div class="fh-cal-book__times">
-      <p class="fh-cal-book__label" data-fh-slot="label">Tue 3 Nov</p>
-      <div class="fh-cal-book__group">
-        <p class="fh-label">Morning</p>
-        <div class="fh-chips fh-cal-book__chips" role="group" aria-label="Morning times" data-fh="CHP" data-fh-slot="chips">
-          <button type="button" class="fh-chip" data-tone="sky" aria-pressed="true" data-fh="CHP">10:00</button>
-          <button type="button" class="fh-chip" data-fh="CHP">11:30</button>
-        </div>
-      </div>
-      <div class="fh-cal-book__group">
-        <p class="fh-label">Afternoon</p>
-        <div class="fh-chips fh-cal-book__chips" role="group" aria-label="Afternoon times" data-fh="CHP" data-fh-slot="chips">
-          <button type="button" class="fh-chip" data-fh="CHP">14:00</button>
-          <button type="button" class="fh-chip" data-fh="CHP">16:30</button>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-```
-
-## KEY · Key fields
-
-Layer: segment.
-
-Classes: `fh-keyfield` `fh-keyfield__head` `fh-keyfield__label` `fh-keyfield__type` `fh-keyfield__name` `fh-keyfield__value` `fh-keyfield__mask` `fh-keyfield__dots` `fh-keyfield__last` `fh-keyfield__action` `fh-icon` `fh-keyfield__editor` `fh-input` `fh-button` `fh-keyfield__hint` `fh-select` `fh-keyset` `fh-keyset__head` `fh-keyset__name` `fh-keyset__count`
-
-### KEY-1 · Fields
-
-#### KEY-1.1 · Key field (copy-only)
-
-```html
-<div>
-<div class="fh-keyfield" data-fh-keyfield data-kind="credential" data-key-id="demo-secret" data-fh="KEY-1.1">
-  <div class="fh-keyfield__head"><span class="fh-keyfield__label" id="kf-1">Secret key</span><span class="fh-keyfield__type" data-kind="credential">Stripe secret</span></div>
-  <code class="fh-keyfield__name">ACME__STRIPE_SECRET_KEY</code>
-  <div class="fh-keyfield__value">
-    <output class="fh-keyfield__mask" aria-labelledby="kf-1"><span class="fh-keyfield__dots" aria-hidden="true"></span><span class="fh-keyfield__last">4f2a</span></output>
-    <button class="fh-keyfield__action" type="button" data-keyfield-copy aria-label="Copy secret key" title="Copy"><i class="fh-icon fh-icon--copy" aria-hidden="true"></i></button>
-  </div>
-</div>
-</div>
-```
-
-#### KEY-1.2 · Key field with reveal
-
-```html
-<div>
-<div class="fh-keyfield" data-fh-keyfield data-kind="identifier" data-revealable data-key-id="demo-publishable" data-fh="KEY-1.2">
-  <div class="fh-keyfield__head"><span class="fh-keyfield__label" id="kf-2">Publishable key</span><span class="fh-keyfield__type" data-kind="identifier">Stripe publishable</span></div>
-  <code class="fh-keyfield__name">ACME__STRIPE_PUBLISHABLE_KEY</code>
-  <div class="fh-keyfield__value">
-    <output class="fh-keyfield__mask" aria-labelledby="kf-2"><span class="fh-keyfield__dots" aria-hidden="true"></span><span class="fh-keyfield__last">9c1e</span></output>
-    <button class="fh-keyfield__action" type="button" data-keyfield-reveal aria-pressed="false" aria-label="Show value" title="Show"><i class="fh-icon fh-icon--eye" aria-hidden="true"></i></button>
-    <button class="fh-keyfield__action" type="button" data-keyfield-copy aria-label="Copy publishable key" title="Copy"><i class="fh-icon fh-icon--copy" aria-hidden="true"></i></button>
-  </div>
-</div>
-</div>
-```
-
-#### KEY-1.3 · Key field, not set
-
-```html
-<div>
-<div class="fh-keyfield" data-fh-keyfield data-kind="credential" data-state="empty" data-required data-fh="KEY-1.3">
-  <div class="fh-keyfield__head"><span class="fh-keyfield__label" id="kf-3">Webhook signing secret</span><span class="fh-keyfield__type" data-kind="credential">Stripe webhook</span></div>
-  <code class="fh-keyfield__name">ACME__STRIPE_WEBHOOK_SECRET</code>
-  <div class="fh-keyfield__value">
-    <output class="fh-keyfield__mask" aria-labelledby="kf-3">Not set</output>
-    <button class="fh-keyfield__action" type="button" aria-label="Set webhook signing secret" title="Set"><i class="fh-icon fh-icon--pencil" aria-hidden="true"></i></button>
-  </div>
-  <form class="fh-keyfield__editor" hidden>
-    <input class="fh-input" type="password" autocomplete="off" spellcheck="false" placeholder="whsec_…" aria-label="Webhook signing secret" data-fh="FLD">
-    <button class="fh-button" type="submit" data-fh="BTN">Save</button>
-    <p class="fh-keyfield__hint">Starts with whsec_. Stored sealed; only the last four show.</p>
-  </form>
-</div>
-</div>
-```
-
-#### KEY-1.4 · Key field, needs a type
-
-```html
-<div>
-<div class="fh-keyfield" data-fh-keyfield data-fh="KEY-1.4">
-  <div class="fh-keyfield__head"><span class="fh-keyfield__label" id="kf-4">Team ID</span><span class="fh-keyfield__type">Needs a type</span></div>
-  <code class="fh-keyfield__name">ACME__XAI_TEAM_ID</code>
-  <form class="fh-keyfield__editor">
-    <select class="fh-select" aria-label="Type for ACME__XAI_TEAM_ID" data-fh="THS"><option value>Choose a type…</option><option>ID</option><option>API key</option><option>Secret</option></select>
-    <button class="fh-button" type="submit" data-fh="BTN">Set type</button>
-    <p class="fh-keyfield__hint">Nothing about its value shows until it has a type.</p>
-  </form>
-</div>
-</div>
-```
-
-### KEY-2 · Groups
-
-#### KEY-2.1 · Service keys
-
-```html
-<section class="fh-keyset" aria-labelledby="ks-1" data-fh="KEY-2.1">
-  <header class="fh-keyset__head"><i class="fh-icon fh-icon--video" aria-hidden="true"></i><span class="fh-keyset__name" id="ks-1">Zoom</span><span class="fh-keyset__count">1 of 2 set</span></header>
-  <div class="fh-keyfield" data-fh-keyfield data-kind="identifier" data-revealable data-key-id="demo-zoom-id" data-fh="KEY-1">
-    <div class="fh-keyfield__head"><span class="fh-keyfield__label" id="kf-5">Client ID</span><span class="fh-keyfield__type" data-kind="identifier">OAuth client ID</span></div>
-    <code class="fh-keyfield__name">ACME__ZOOM_CLIENT_ID</code>
-    <div class="fh-keyfield__value">
-      <output class="fh-keyfield__mask" aria-labelledby="kf-5"><span class="fh-keyfield__dots" aria-hidden="true"></span><span class="fh-keyfield__last">Qx7w</span></output>
-      <button class="fh-keyfield__action" type="button" data-keyfield-reveal aria-pressed="false" aria-label="Show value" title="Show"><i class="fh-icon fh-icon--eye" aria-hidden="true"></i></button>
-      <button class="fh-keyfield__action" type="button" data-keyfield-copy aria-label="Copy client ID" title="Copy"><i class="fh-icon fh-icon--copy" aria-hidden="true"></i></button>
-    </div>
-  </div>
-  <div class="fh-keyfield" data-fh-keyfield data-kind="credential" data-state="empty" data-required data-fh="KEY-1">
-    <div class="fh-keyfield__head"><span class="fh-keyfield__label" id="kf-6">Client secret</span><span class="fh-keyfield__type" data-kind="credential">OAuth client secret</span></div>
-    <code class="fh-keyfield__name">ACME__ZOOM_CLIENT_SECRET</code>
-    <div class="fh-keyfield__value"><output class="fh-keyfield__mask" aria-labelledby="kf-6">Not set</output></div>
-  </div>
-</section>
-```
-
 ## BTN · Button
 
 One button on the size scale's control rail. Four styles: Solid (the default, the text colour as the fill), --soft (the one gray), --etched (a frost inside the dashed etch) and --ghost. Three shapes: the flat 3px rect, --pill and --icon (with --pill, a disc). data-tone colours any style, held legible on light and dark. Size is data-fh-size on the button or any ancestor, XS to XL; there are no size classes. Busy, disabled and pressed are states. A fh-button__menu glyph makes it the menu button: three bars that cross while open.
@@ -4738,6 +4430,123 @@ Classes: `fh-testimonial` `fh-person` `fh-avatar` `fh-avatar--circle` `fh-person
 
 Markup: see [components.md](components.md) or copy from https://firehorse.design/composites/content/testimonial/.
 
+## TML · Timelines
+
+Layer: composite. Slots: `date` `label` `stage` `title` `chips` `media` `count` `who` `kind` `time` `summary` `links` `body` `actions` `mark` `rail` `items`.
+
+Classes: `fh-milestones` `fh-milestones__item` `fh-milestones__date` `fh-milestones__body` `fh-milestones__title` `fh-phases` `fh-phases__stop` `fh-phases__date` `fh-phases__title` `fh-phases__items` `fh-badge` `fh-badge--dot` `fh-badge--live` `fh-schedule` `fh-schedule__grid` `fh-schedule__head` `fh-schedule__row` `fh-schedule__label` `fh-schedule__bar` `fh-activity` `fh-activity__day` `fh-activity__item` `fh-avatar` `fh-activity__body` `fh-activity__line` `fh-status` `fh-activity__time` `fh-activity__remark` `fh-progress` `fh-activity-log` `fh-activity-log__bar` `fh-activity-log__title` `fh-segment` `fh-segment--mode` `fh-activity-log__render` `fh-entries` `fh-entry` `fh-entry__lane` `fh-icon` `fh-rail` `fh-entry__main` `fh-entry__row` `fh-badge--label` `fh-stamp` `fh-entry__summary` `fh-fold` `fh-fold__body` `fh-activity-log__text` `fh-button` `fh-button--ghost` `fh-fold__toggle` `fh-activity-log__links` `fh-chip` `fh-chip--sm` `fh-avatar--circle` `fh-avatar--generated` `fh-activity-log--media` `fh-entry__media` `fh-image-stack` `fh-image-stack__list` `fh-image-stack__item` `fh-image-stack__shot` `fh-image-stack__open` `fh-image-stack__file` `fh-image-stack__meta` `fh-image-stack__count` `fh-activity-log--compact` `fh-activity-log__more` `fh-activity-log__body` `fh-activity-log--grouped` `fh-activity-log__groups` `fh-activity-log__group` `fh-activity-log__group-title` `fh-chip--tone` `fh-activity-log__count` `fh-hcluster` `fh-node` `fh-entry__body` `fh-entry--when` `fh-stamp--caps`
+
+### TML-1 · Timelines
+
+#### TML-1.1 · Milestones
+
+```html
+<div>
+<ol class="fh-milestones" data-tone="sky" data-fh="TML-1.1">
+  <li class="fh-milestones__item" data-state="done"><time class="fh-milestones__date" datetime="2026-11-01" data-fh-slot="date">Nov 1</time><div class="fh-milestones__body"><p class="fh-milestones__title" data-fh-slot="title">Shell</p><p>Side navigation, environment band and selector.</p></div></li>
+  <li class="fh-milestones__item" data-state="done"><time class="fh-milestones__date" datetime="2026-11-01" data-fh-slot="date">Nov 1</time><div class="fh-milestones__body"><p class="fh-milestones__title" data-fh-slot="title">Sign-in</p><p>Glass sign-in with username or email.</p></div></li>
+  <li class="fh-milestones__item" data-state="now"><time class="fh-milestones__date" datetime="2026-11-15" data-fh-slot="date">Nov 15</time><div class="fh-milestones__body"><p class="fh-milestones__title" data-fh-slot="title">Applications</p><p>The registry everything maps back to.</p></div></li>
+  <li class="fh-milestones__item"><time class="fh-milestones__date" datetime="2026-12-01" data-fh-slot="date">Dec 1</time><div class="fh-milestones__body"><p class="fh-milestones__title" data-fh-slot="title">Enterprise</p><p>Organisations, their people and sites.</p></div></li>
+  <li class="fh-milestones__item"><time class="fh-milestones__date" datetime="2026-12-15" data-fh-slot="date">Dec 15</time><div class="fh-milestones__body"><p class="fh-milestones__title" data-fh-slot="title">Identity &amp; access</p><p>People, accounts and roles.</p></div></li>
+</ol>
+</div>
+```
+
+#### TML-1.2 · Horizontal track
+
+```html
+<div style="min-inline-size: 0">
+<ol class="fh-phases" data-tone="violet" aria-label="Project phases" data-fh="TML-1.2">
+  <li class="fh-phases__stop" data-state="done"><time class="fh-phases__date" data-fh-slot="date">Oct 6</time><p class="fh-phases__title" data-fh-slot="title">Discovery</p><p>Scope signed.</p></li>
+  <li class="fh-phases__stop" data-state="done"><time class="fh-phases__date" data-fh-slot="date">Oct 20</time><p class="fh-phases__title" data-fh-slot="title">Design</p><p>System approved.</p></li>
+  <li class="fh-phases__stop" data-state="now"><time class="fh-phases__date" data-fh-slot="date">Nov 3</time><p class="fh-phases__title" data-fh-slot="title">Build</p><p>Sprint 2 of 3.</p><ul class="fh-phases__items"><li><span class="fh-badge fh-badge--dot fh-badge--live" data-tone="amber" aria-hidden="true"></span><span>Checkout</span></li><li><span class="fh-badge fh-badge--dot" data-tone="violet" aria-hidden="true"></span><span>Order emails</span></li></ul></li>
+  <li class="fh-phases__stop"><time class="fh-phases__date" data-fh-slot="date">Dec 1</time><p class="fh-phases__title" data-fh-slot="title">Launch</p><p>Go-live and handover.</p></li>
+</ol>
+</div>
+```
+
+#### TML-1.3 · Schedule
+
+```html
+<div class="fh-schedule" data-fh="TML-1.3">
+  <div class="fh-schedule__grid" style="--fh-schedule-cols: 6; --fh-schedule-now: 1.03" data-now="Today">
+    <div class="fh-schedule__head"><span></span><span>Nov</span><span>Dec</span><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span></div>
+    <div class="fh-schedule__row" data-tone="lime"><span class="fh-schedule__label" data-fh-slot="label">Shell &amp; sign-in</span><span class="fh-schedule__bar" data-state="done" style="--start: 1; --span: 1">Done</span></div>
+    <div class="fh-schedule__row" data-tone="orange"><span class="fh-schedule__label" data-fh-slot="label">Applications</span><span class="fh-schedule__bar" data-state="now" style="--start: 1; --span: 2">Registry, domains, deploys</span></div>
+    <div class="fh-schedule__row" data-tone="sky"><span class="fh-schedule__label" data-fh-slot="label">Enterprise</span><span class="fh-schedule__bar" style="--start: 2; --span: 2">Organisations</span></div>
+    <div class="fh-schedule__row" data-tone="amber"><span class="fh-schedule__label" data-fh-slot="label">Business</span><span class="fh-schedule__bar" style="--start: 3; --span: 2">Entities, money</span></div>
+    <div class="fh-schedule__row" data-tone="violet"><span class="fh-schedule__label" data-fh-slot="label">Identity &amp; access</span><span class="fh-schedule__bar" style="--start: 4; --span: 2">People, roles</span></div>
+    <div class="fh-schedule__row" data-tone="teal"><span class="fh-schedule__label" data-fh-slot="label">Settings</span><span class="fh-schedule__bar" style="--start: 6; --span: 1">Preferences</span></div>
+  </div>
+</div>
+```
+
+#### TML-1.4 · Activity feed
+
+```html
+<ol class="fh-activity" data-fh="TML-1.4">
+  <li class="fh-activity__day" data-fh-slot="date">Today</li>
+  <li class="fh-activity__item"><span class="fh-avatar" data-tone="sky" data-fh="AVT" data-fh-slot="media"><img src="/img/avatars/ava.webp" alt></span><div class="fh-activity__body"><p class="fh-activity__line"><b>Ava</b> moved <a href="#timelines">Northwind Labs</a> to <span class="fh-status" data-tone="lime" data-fh="SCR-1.3" data-fh-slot="body">Won</span></p><time class="fh-activity__time" datetime="2026-11-01T14:10" data-fh-slot="time">2h ago</time></div></li>
+  <li class="fh-activity__item" data-tone="amber"><span class="fh-avatar" data-tone="amber" data-fh="AVT" data-fh-slot="media"><img src="/img/avatars/mateo.webp" alt></span><div class="fh-activity__body"><p class="fh-activity__line" data-fh-slot="body"><b>Mateo</b> commented on <a href="#timelines">Launch checklist</a></p><time class="fh-activity__time" datetime="2026-11-01T11:42" data-fh-slot="time">4h ago</time><blockquote class="fh-activity__remark" data-fh-slot="body">DNS is ready; we can flip it Monday morning.</blockquote></div></li>
+  <li class="fh-activity__item"><span class="fh-avatar" data-tone="violet" data-fh="AVT" data-fh-slot="media"><img src="/img/avatars/ruth.webp" alt></span><div class="fh-activity__body"><p class="fh-activity__line" data-fh-slot="body"><b>Ruth</b> is uploading the brand kit</p><time class="fh-activity__time" datetime="2026-11-01T09:05" data-fh-slot="time">7h ago</time><progress class="fh-progress" value="64" max="100" data-fh="FBK" data-fh-slot="body">64%</progress></div></li>
+  <li class="fh-activity__day" data-fh-slot="date">Yesterday</li>
+  <li class="fh-activity__item"><span class="fh-avatar" data-tone="teal" data-fh="AVT" data-fh-slot="media">SL</span><div class="fh-activity__body"><p class="fh-activity__line" data-fh-slot="body"><b>Sam</b> created the project <a href="#timelines">Halcyon Health site</a></p><time class="fh-activity__time" datetime="2026-10-31T16:20" data-fh-slot="time">Oct 31, 4:20 PM</time></div></li>
+</ol>
+```
+
+### TML-2 · Activity log
+
+#### TML-2.1 · Thread log
+
+```html
+<div style="max-inline-size: 52rem">
+<section class="fh-activity-log" data-fh="TML-2.1" aria-label="Relay #696 · Button tokens"><header class="fh-activity-log__bar"><p class="fh-activity-log__title" data-fh-slot="title">Relay #696 · Button tokens</p><div class="fh-segment fh-segment--mode fh-activity-log__render" role="group" aria-label="Show text as" hidden data-fh="SEG-2" data-fh-slot="stage"><button type="button" data-render="rendered" aria-pressed="true">Rendered</button><button type="button" data-render="plain" aria-pressed="false">Plain text</button></div></header><ol class="fh-entries"><li class="fh-entry" data-fh="TML-3.2" data-fh-slot="items"><div class="fh-entry__lane"><span class="fh-avatar" data-kind="agent" data-tone="violet" role="img" aria-label="Claude" data-fh="AVT" data-fh-slot="media"><i class="fh-icon fh-icon--sparkles" aria-hidden="true"></i></span><span class="fh-rail" aria-hidden="true" data-fh="RAL" data-fh-slot="rail"></span></div><div class="fh-entry__main"><p class="fh-entry__row"><b data-fh-slot="who">Claude</b><span class="fh-badge fh-badge--label" data-tone="sky" data-fh="BDG" data-fh-slot="kind">Action</span><time class="fh-stamp" data-fh="STM" datetime="2026-11-15T20:12" title="Sun 15 Nov 2026, 8:12 PM EST" data-fh-slot="time">8:12 PM</time></p><p class="fh-entry__summary" data-fh-slot="summary">Dispatched the relay to Grok CLI</p><div class="fh-fold" style="--fh-fold-lines: 6" data-fh="FOL-1"><div class="fh-fold__body fh-activity-log__text" id="tml21-0" data-fh-slot="body">Sent **L6 · Button tokens** to Grok CLI.
+
+- Spec: `relay/2026-11-15-button-tokens.md`
+- Model: `grok-code-fast-1`
+- Tier: screen</div><button class="fh-button fh-button--ghost fh-fold__toggle" type="button" aria-expanded="false" aria-controls="tml21-0" hidden data-fh="BTN-2.2" data-fh-slot="actions">Show all</button></div><ul class="fh-activity-log__links"><li><a class="fh-chip fh-chip--sm" href="#activity-log" data-fh="CHP" data-fh-slot="links"><i class="fh-icon fh-icon--link" aria-hidden="true"></i>Spec</a></li></ul></div></li><li class="fh-entry" data-fh="TML-3.2" data-fh-slot="items"><div class="fh-entry__lane"><span class="fh-avatar" data-kind="agent" data-tone="teal" role="img" aria-label="Grok" data-fh="AVT" data-fh-slot="media"><i class="fh-icon fh-icon--bot" aria-hidden="true"></i></span><span class="fh-rail" aria-hidden="true" data-fh="RAL" data-fh-slot="rail"></span></div><div class="fh-entry__main"><p class="fh-entry__row"><b data-fh-slot="who">Grok</b><span class="fh-badge fh-badge--label" data-tone="violet" data-fh="BDG" data-fh-slot="kind">Update</span><time class="fh-stamp" data-fh="STM" datetime="2026-11-15T20:19" title="Sun 15 Nov 2026, 8:19 PM EST" data-fh-slot="time">8:19 PM</time></p><p class="fh-entry__summary" data-fh-slot="summary">Update from Grok: three files changed, checks passed</p><div class="fh-fold" style="--fh-fold-lines: 6" data-fh="FOL-1"><div class="fh-fold__body fh-activity-log__text" id="tml21-1" data-fh-slot="body">## Changes
+
+1. `src/components/actions/button.css`: padding and gap now read the family values.
+2. `src/components/actions/button-group.css`: the joined edge uses `--fh-border-thin`.
+3. `site/pages/components/actions/index.html`: demo updated to the new sizes.
+
+```css
+- padding: 0.5rem 0.875rem;
++ padding: var(--fh-inset-tight) var(--fh-inset-control);
+```
+
+Every check in `relay:verify -- --tier screen` passed:
+
+- typecheck: ok
+- lint:css: ok
+- leak scan: ok
+
+&gt; No JavaScript added; the change is CSS only.</div><button class="fh-button fh-button--ghost fh-fold__toggle" type="button" aria-expanded="false" aria-controls="tml21-1" hidden data-fh="BTN-2.2" data-fh-slot="actions">Show all</button></div></div></li><li class="fh-entry" data-fh="TML-3.2" data-fh-slot="items"><div class="fh-entry__lane"><span class="fh-avatar" data-kind="agent" data-tone="violet" role="img" aria-label="Claude" data-fh="AVT" data-fh-slot="media"><i class="fh-icon fh-icon--sparkles" aria-hidden="true"></i></span><span class="fh-rail" aria-hidden="true" data-fh="RAL" data-fh-slot="rail"></span></div><div class="fh-entry__main"><p class="fh-entry__row"><b data-fh-slot="who">Claude</b><span class="fh-badge fh-badge--label" data-tone="teal" data-fh="BDG" data-fh-slot="kind">Verify</span><time class="fh-stamp" data-fh="STM" datetime="2026-11-15T20:24" title="Sun 15 Nov 2026, 8:24 PM EST" data-fh-slot="time">8:24 PM</time></p><p class="fh-entry__summary" data-fh-slot="summary">Checked the button pages in light and dark</p><div class="fh-fold" style="--fh-fold-lines: 6" data-fh="FOL-1"><div class="fh-fold__body fh-activity-log__text" id="tml21-2" data-fh-slot="body">Both modes look right on the *Actions* and *Forms* pages. One thing for Rascode: the ghost button reads heavier in light.</div><button class="fh-button fh-button--ghost fh-fold__toggle" type="button" aria-expanded="false" aria-controls="tml21-2" hidden data-fh="BTN-2.2" data-fh-slot="actions">Show all</button></div></div></li><li class="fh-entry" data-fh="TML-3.2" data-fh-slot="items"><div class="fh-entry__lane"><span class="fh-avatar fh-avatar--circle fh-avatar--generated" data-kind="person" data-tone="sky" role="img" aria-label="Rascode" data-fh="AVT" data-fh-slot="media">JR</span><span class="fh-rail" aria-hidden="true" data-fh="RAL" data-fh-slot="rail"></span></div><div class="fh-entry__main"><p class="fh-entry__row"><b data-fh-slot="who">Rascode</b><span class="fh-badge fh-badge--label" data-tone="amber" data-fh="BDG" data-fh-slot="kind">Note</span><time class="fh-stamp" data-fh="STM" datetime="2026-11-15T20:27" title="Sun 15 Nov 2026, 8:27 PM EST" data-fh-slot="time">8:27 PM</time></p><p class="fh-entry__summary" data-fh-slot="summary">Ghost button is too heavy in light</p><div class="fh-fold" style="--fh-fold-lines: 6" data-fh="FOL-1"><div class="fh-fold__body fh-activity-log__text" id="tml21-3" data-fh-slot="body">Take its border through the **preset**, like every other card edge. No one-off colour.</div><button class="fh-button fh-button--ghost fh-fold__toggle" type="button" aria-expanded="false" aria-controls="tml21-3" hidden data-fh="BTN-2.2" data-fh-slot="actions">Show all</button></div></div></li><li class="fh-entry" data-fh="TML-3.2" data-fh-slot="items"><div class="fh-entry__lane"><span class="fh-avatar" data-kind="agent" data-tone="violet" role="img" aria-label="Claude" data-fh="AVT" data-fh-slot="media"><i class="fh-icon fh-icon--sparkles" aria-hidden="true"></i></span><span class="fh-rail" aria-hidden="true" data-fh="RAL" data-fh-slot="rail"></span></div><div class="fh-entry__main"><p class="fh-entry__row"><b data-fh-slot="who">Claude</b><span class="fh-badge fh-badge--label" data-tone="orange" data-fh="BDG" data-fh-slot="kind">Fix</span><time class="fh-stamp" data-fh="STM" datetime="2026-11-15T20:31" title="Sun 15 Nov 2026, 8:31 PM EST" data-fh-slot="time">8:31 PM</time></p><p class="fh-entry__summary" data-fh-slot="summary">Ghost border now follows the preset</p><div class="fh-fold" style="--fh-fold-lines: 6" data-fh="FOL-1"><div class="fh-fold__body fh-activity-log__text" id="tml21-4" data-fh-slot="body">Changed `fh-button--ghost` to read `--fh-card-border-style` and `--fh-card-border-color`. Rechecked light and dark.</div><button class="fh-button fh-button--ghost fh-fold__toggle" type="button" aria-expanded="false" aria-controls="tml21-4" hidden data-fh="BTN-2.2" data-fh-slot="actions">Show all</button></div></div></li><li class="fh-entry" data-fh="TML-3.2" data-fh-slot="items"><div class="fh-entry__lane"><span class="fh-avatar" data-kind="agent" data-tone="violet" role="img" aria-label="Claude" data-fh="AVT" data-fh-slot="media"><i class="fh-icon fh-icon--sparkles" aria-hidden="true"></i></span><span class="fh-rail" aria-hidden="true" data-fh="RAL" data-fh-slot="rail"></span></div><div class="fh-entry__main"><p class="fh-entry__row"><b data-fh-slot="who">Claude</b><span class="fh-badge fh-badge--label" data-tone="lime" data-fh="BDG" data-fh-slot="kind">Commit</span><time class="fh-stamp" data-fh="STM" datetime="2026-11-15T20:33" title="Sun 15 Nov 2026, 8:33 PM EST" data-fh-slot="time">8:33 PM</time></p><p class="fh-entry__summary" data-fh-slot="summary">Landed in the main checkout</p><div class="fh-fold" style="--fh-fold-lines: 6" data-fh="FOL-1"><div class="fh-fold__body fh-activity-log__text" id="tml21-5" data-fh-slot="body">One commit for the part, one for the demo. Logged on the work log.</div><button class="fh-button fh-button--ghost fh-fold__toggle" type="button" aria-expanded="false" aria-controls="tml21-5" hidden data-fh="BTN-2.2" data-fh-slot="actions">Show all</button></div><ul class="fh-activity-log__links"><li><a class="fh-chip fh-chip--sm" href="#activity-log" data-fh="CHP" data-fh-slot="links"><i class="fh-icon fh-icon--link" aria-hidden="true"></i>Commit</a></li><li><a class="fh-chip fh-chip--sm" href="#activity-log" data-fh="CHP" data-fh-slot="links"><i class="fh-icon fh-icon--link" aria-hidden="true"></i>Work log</a></li></ul></div></li></ol></section>
+</div>
+```
+
+### TML-3 · Entry
+
+One step in a story told top to bottom: a lane with the mark and the rail down to the next entry, then who, what kind and when, the summary and the body. Built from parts: a Node or the Avatar of who did it, a Rail, a Stamp and a Badge for the kind. The timeline and the activity log only list entries. One size on the entry or its list sets every part; density moves the space between entries. Neutral, never the accent. Each row runs extra small to extra large.
+
+#### TML-3.1 · Node
+
+```html
+<div class="fh-hcluster" style="flex-wrap: nowrap; align-items: flex-start"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><div><div class="fh-entry" data-fh="TML-3.1"><div class="fh-entry__lane"><span class="fh-node" data-tone="lime" aria-hidden="true" data-fh="NOD" data-fh-slot="mark"></span><span class="fh-rail" aria-hidden="true" data-fh="RAL" data-fh-slot="rail"></span></div><div class="fh-entry__main"><p class="fh-entry__row"><b data-fh-slot="who">Wes</b><span class="fh-badge fh-badge--label" data-tone="lime" data-fh="BDG" data-fh-slot="kind">Booked</span><time class="fh-stamp" datetime="2026-11-19T09:41" data-fh="STM" data-fh-slot="time">9:41 AM</time></p><p class="fh-entry__summary" data-fh-slot="summary">An estimate for 14 Oak Lane</p></div></div></div></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><div><div class="fh-entry" data-fh="TML-3.1"><div class="fh-entry__lane"><span class="fh-node" data-tone="lime" aria-hidden="true" data-fh="NOD" data-fh-slot="mark"></span><span class="fh-rail" aria-hidden="true" data-fh="RAL" data-fh-slot="rail"></span></div><div class="fh-entry__main"><p class="fh-entry__row"><b data-fh-slot="who">Wes</b><span class="fh-badge fh-badge--label" data-tone="lime" data-fh="BDG" data-fh-slot="kind">Booked</span><time class="fh-stamp" datetime="2026-11-19T09:41" data-fh="STM" data-fh-slot="time">9:41 AM</time></p><p class="fh-entry__summary" data-fh-slot="summary">An estimate for 14 Oak Lane</p></div></div></div></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><div><div class="fh-entry" data-fh="TML-3.1"><div class="fh-entry__lane"><span class="fh-node" data-tone="lime" aria-hidden="true" data-fh="NOD" data-fh-slot="mark"></span><span class="fh-rail" aria-hidden="true" data-fh="RAL" data-fh-slot="rail"></span></div><div class="fh-entry__main"><p class="fh-entry__row"><b data-fh-slot="who">Wes</b><span class="fh-badge fh-badge--label" data-tone="lime" data-fh="BDG" data-fh-slot="kind">Booked</span><time class="fh-stamp" datetime="2026-11-19T09:41" data-fh="STM" data-fh-slot="time">9:41 AM</time></p><p class="fh-entry__summary" data-fh-slot="summary">An estimate for 14 Oak Lane</p></div></div></div></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><div><div class="fh-entry" data-fh="TML-3.1"><div class="fh-entry__lane"><span class="fh-node" data-tone="lime" aria-hidden="true" data-fh="NOD" data-fh-slot="mark"></span><span class="fh-rail" aria-hidden="true" data-fh="RAL" data-fh-slot="rail"></span></div><div class="fh-entry__main"><p class="fh-entry__row"><b data-fh-slot="who">Wes</b><span class="fh-badge fh-badge--label" data-tone="lime" data-fh="BDG" data-fh-slot="kind">Booked</span><time class="fh-stamp" datetime="2026-11-19T09:41" data-fh="STM" data-fh-slot="time">9:41 AM</time></p><p class="fh-entry__summary" data-fh-slot="summary">An estimate for 14 Oak Lane</p></div></div></div></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><div><div class="fh-entry" data-fh="TML-3.1"><div class="fh-entry__lane"><span class="fh-node" data-tone="lime" aria-hidden="true" data-fh="NOD" data-fh-slot="mark"></span><span class="fh-rail" aria-hidden="true" data-fh="RAL" data-fh-slot="rail"></span></div><div class="fh-entry__main"><p class="fh-entry__row"><b data-fh-slot="who">Wes</b><span class="fh-badge fh-badge--label" data-tone="lime" data-fh="BDG" data-fh-slot="kind">Booked</span><time class="fh-stamp" datetime="2026-11-19T09:41" data-fh="STM" data-fh-slot="time">9:41 AM</time></p><p class="fh-entry__summary" data-fh-slot="summary">An estimate for 14 Oak Lane</p></div></div></div></div></div>
+```
+
+#### TML-3.2 · Who
+
+```html
+<div class="fh-hcluster" style="flex-wrap: nowrap; align-items: flex-start"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><div><div class="fh-entry" data-fh="TML-3.2"><div class="fh-entry__lane"><span class="fh-avatar" data-kind="agent" data-tone="violet" role="img" aria-label="Claude" data-fh="AVT" data-fh-slot="media"><i class="fh-icon fh-icon--sparkles" aria-hidden="true"></i></span><span class="fh-rail" aria-hidden="true" data-fh="RAL" data-fh-slot="rail"></span></div><div class="fh-entry__main"><p class="fh-entry__row"><b data-fh-slot="who">Claude</b><span class="fh-badge fh-badge--label" data-tone="sky" data-fh="BDG" data-fh-slot="kind">Action</span><time class="fh-stamp" datetime="2026-11-19T09:41" data-fh="STM" data-fh-slot="time">8:12 PM</time></p><p class="fh-entry__summary" data-fh-slot="summary">Dispatched the relay</p><p class="fh-entry__body">Sent the spec and the checks.</p></div></div></div></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><div><div class="fh-entry" data-fh="TML-3.2"><div class="fh-entry__lane"><span class="fh-avatar" data-kind="agent" data-tone="violet" role="img" aria-label="Claude" data-fh="AVT" data-fh-slot="media"><i class="fh-icon fh-icon--sparkles" aria-hidden="true"></i></span><span class="fh-rail" aria-hidden="true" data-fh="RAL" data-fh-slot="rail"></span></div><div class="fh-entry__main"><p class="fh-entry__row"><b data-fh-slot="who">Claude</b><span class="fh-badge fh-badge--label" data-tone="sky" data-fh="BDG" data-fh-slot="kind">Action</span><time class="fh-stamp" datetime="2026-11-19T09:41" data-fh="STM" data-fh-slot="time">8:12 PM</time></p><p class="fh-entry__summary" data-fh-slot="summary">Dispatched the relay</p><p class="fh-entry__body">Sent the spec and the checks.</p></div></div></div></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><div><div class="fh-entry" data-fh="TML-3.2"><div class="fh-entry__lane"><span class="fh-avatar" data-kind="agent" data-tone="violet" role="img" aria-label="Claude" data-fh="AVT" data-fh-slot="media"><i class="fh-icon fh-icon--sparkles" aria-hidden="true"></i></span><span class="fh-rail" aria-hidden="true" data-fh="RAL" data-fh-slot="rail"></span></div><div class="fh-entry__main"><p class="fh-entry__row"><b data-fh-slot="who">Claude</b><span class="fh-badge fh-badge--label" data-tone="sky" data-fh="BDG" data-fh-slot="kind">Action</span><time class="fh-stamp" datetime="2026-11-19T09:41" data-fh="STM" data-fh-slot="time">8:12 PM</time></p><p class="fh-entry__summary" data-fh-slot="summary">Dispatched the relay</p><p class="fh-entry__body">Sent the spec and the checks.</p></div></div></div></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><div><div class="fh-entry" data-fh="TML-3.2"><div class="fh-entry__lane"><span class="fh-avatar" data-kind="agent" data-tone="violet" role="img" aria-label="Claude" data-fh="AVT" data-fh-slot="media"><i class="fh-icon fh-icon--sparkles" aria-hidden="true"></i></span><span class="fh-rail" aria-hidden="true" data-fh="RAL" data-fh-slot="rail"></span></div><div class="fh-entry__main"><p class="fh-entry__row"><b data-fh-slot="who">Claude</b><span class="fh-badge fh-badge--label" data-tone="sky" data-fh="BDG" data-fh-slot="kind">Action</span><time class="fh-stamp" datetime="2026-11-19T09:41" data-fh="STM" data-fh-slot="time">8:12 PM</time></p><p class="fh-entry__summary" data-fh-slot="summary">Dispatched the relay</p><p class="fh-entry__body">Sent the spec and the checks.</p></div></div></div></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><div><div class="fh-entry" data-fh="TML-3.2"><div class="fh-entry__lane"><span class="fh-avatar" data-kind="agent" data-tone="violet" role="img" aria-label="Claude" data-fh="AVT" data-fh-slot="media"><i class="fh-icon fh-icon--sparkles" aria-hidden="true"></i></span><span class="fh-rail" aria-hidden="true" data-fh="RAL" data-fh-slot="rail"></span></div><div class="fh-entry__main"><p class="fh-entry__row"><b data-fh-slot="who">Claude</b><span class="fh-badge fh-badge--label" data-tone="sky" data-fh="BDG" data-fh-slot="kind">Action</span><time class="fh-stamp" datetime="2026-11-19T09:41" data-fh="STM" data-fh-slot="time">8:12 PM</time></p><p class="fh-entry__summary" data-fh-slot="summary">Dispatched the relay</p><p class="fh-entry__body">Sent the spec and the checks.</p></div></div></div></div></div>
+```
+
+#### TML-3.3 · When
+
+```html
+<div class="fh-hcluster" style="flex-wrap: nowrap; align-items: flex-start"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><div><div class="fh-entry fh-entry--when" data-fh="TML-3.3"><time class="fh-stamp fh-stamp--caps" data-fh="STM" data-fh-slot="time">Today</time><div class="fh-entry__lane"><span class="fh-node" data-tone="lime" aria-hidden="true" data-fh="NOD" data-fh-slot="mark"></span><span class="fh-rail" aria-hidden="true" data-fh="RAL" data-fh-slot="rail"></span></div><div class="fh-entry__main"><p class="fh-entry__body"><strong>Wes</strong> booked.</p></div></div></div></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><div><div class="fh-entry fh-entry--when" data-fh="TML-3.3"><time class="fh-stamp fh-stamp--caps" data-fh="STM" data-fh-slot="time">Today</time><div class="fh-entry__lane"><span class="fh-node" data-tone="lime" aria-hidden="true" data-fh="NOD" data-fh-slot="mark"></span><span class="fh-rail" aria-hidden="true" data-fh="RAL" data-fh-slot="rail"></span></div><div class="fh-entry__main"><p class="fh-entry__body"><strong>Wes</strong> booked.</p></div></div></div></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><div><div class="fh-entry fh-entry--when" data-fh="TML-3.3"><time class="fh-stamp fh-stamp--caps" data-fh="STM" data-fh-slot="time">Today</time><div class="fh-entry__lane"><span class="fh-node" data-tone="lime" aria-hidden="true" data-fh="NOD" data-fh-slot="mark"></span><span class="fh-rail" aria-hidden="true" data-fh="RAL" data-fh-slot="rail"></span></div><div class="fh-entry__main"><p class="fh-entry__body"><strong>Wes</strong> booked.</p></div></div></div></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><div><div class="fh-entry fh-entry--when" data-fh="TML-3.3"><time class="fh-stamp fh-stamp--caps" data-fh="STM" data-fh-slot="time">Today</time><div class="fh-entry__lane"><span class="fh-node" data-tone="lime" aria-hidden="true" data-fh="NOD" data-fh-slot="mark"></span><span class="fh-rail" aria-hidden="true" data-fh="RAL" data-fh-slot="rail"></span></div><div class="fh-entry__main"><p class="fh-entry__body"><strong>Wes</strong> booked.</p></div></div></div></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><div><div class="fh-entry fh-entry--when" data-fh="TML-3.3"><time class="fh-stamp fh-stamp--caps" data-fh="STM" data-fh-slot="time">Today</time><div class="fh-entry__lane"><span class="fh-node" data-tone="lime" aria-hidden="true" data-fh="NOD" data-fh-slot="mark"></span><span class="fh-rail" aria-hidden="true" data-fh="RAL" data-fh-slot="rail"></span></div><div class="fh-entry__main"><p class="fh-entry__body"><strong>Wes</strong> booked.</p></div></div></div></div></div>
+```
+
 ## TAB · Tabs
 
 Underline tabs that scroll sideways when they run out of room. fh-tabs--mono for chrome.
@@ -5344,10 +5153,6 @@ IDs retired before or since release, and what replaced them. Use the new ID.
 | `BTN-07` | `BTN-3.1` |
 | `BTN-08` | `BTN-3.2` |
 | `BTN-09` | `BTN-1.1` |
-| `CAL-01` | `CAL-1.1` |
-| `CAL-02` | `CAL-1.3` |
-| `CAL-03` | `CAL-1.2` |
-| `CAL-04` | `CAL-2.1` |
 | `CHC` | `CHP-3` |
 | `CHC-01` | `CHP-3.1` |
 | `CHC-02` | `CHP-3.2` |

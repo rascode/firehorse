@@ -7,3 +7,6 @@ react/dist
 .wrangler
 _backup/
 .audit/
+# Build outputs the platform never committed either; npm run build writes them before a publish.
+dist/table-surface.js
+dist/themes/page-inferred.levers.css

@@ -350,6 +350,12 @@
    "source_type": null
   },
   {
+   "path": "/composites/content/timelines/",
+   "status": "live",
+   "depth": 2,
+   "source_type": null
+  },
+  {
    "path": "/composites/cube/cube-cards/",
    "status": "live",
    "depth": 3,
@@ -1337,36 +1343,6 @@
    "path": "/pro/",
    "status": "live",
    "depth": null,
-   "source_type": null
-  },
-  {
-   "path": "/pro/keys/",
-   "status": "live",
-   "depth": 1,
-   "source_type": null
-  },
-  {
-   "path": "/pro/keys/key-fields/",
-   "status": "live",
-   "depth": 2,
-   "source_type": null
-  },
-  {
-   "path": "/pro/project-management/",
-   "status": "live",
-   "depth": 1,
-   "source_type": null
-  },
-  {
-   "path": "/pro/project-management/calendar-pickers/",
-   "status": "live",
-   "depth": 2,
-   "source_type": null
-  },
-  {
-   "path": "/pro/project-management/timelines/",
-   "status": "live",
-   "depth": 2,
    "source_type": null
   },
   {

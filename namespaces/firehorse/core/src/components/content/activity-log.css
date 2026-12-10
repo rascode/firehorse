@@ -232,3 +232,25 @@
     .fh-activity-log :is(.fh-icon--chevron-down) { transition: none; }
   }
 }
+
+/* Media log (TML-2.2): each entry's Image stack in a gutter level with the entry. */
+@layer fh.components {
+  /* TML-2.2 Media log: images move into a gutter level with their entry once there is room. */
+  @container (inline-size >= 48rem) {
+    .fh-activity-log--media .fh-entry {
+      grid-template-columns: [lane] auto [main] minmax(0, 1fr) [media] var(--_media);
+    }
+
+    .fh-activity-log--media .fh-entry__media {
+      grid-column: media;
+      grid-row: 1 / span 3;
+      align-self: start;
+      max-inline-size: none;
+      padding-block-end: 0;
+    }
+
+    .fh-activity-log--media .fh-entry:has(> .fh-entry__media) > .fh-entry__main {
+      padding-block-end: var(--fh-entry-space, var(--fh-inset-tile));
+    }
+  }
+}
