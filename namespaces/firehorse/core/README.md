@@ -3,7 +3,7 @@
 <h1 align="center">Firehorse</h1>
 
 <p align="center">
-  <strong>The agent-first CSS design system. Every component fits the box it's in, not the screen.</strong>
+  <strong>The agent-first CSS design system. Every component fits its container, not the screen.</strong>
 </p>
 
 <p align="center">
@@ -22,31 +22,35 @@
 
 ---
 
-Firehorse is a design system built so a person or an AI coding agent can build on-system the first time, without guessing. It ships an MCP server, stable component IDs, written rules and checks, alongside plain CSS. Link one stylesheet, write ordinary HTML with `fh-` classes, and you get a dark-first, accessible interface that works in any framework, or none. A card dropped into a narrow sidebar lays itself out for the sidebar; the same card in a wide grid lays itself out for the grid. No breakpoints to tune, no JavaScript to load.
+Firehorse is a CSS design system that a person or an AI coding agent can build with correctly the first time. Firehorse gives agents what most design systems give only people: a Model Context Protocol (MCP) server, a stable ID for every component, and written rules that every build checks. Link one stylesheet and write ordinary HTML with `fh-` classes. You get a dark-first, accessible interface that works in any framework or in none.
 
-> **Status:** `1.0.0-beta.1`. The class names are settling; pin your version while Firehorse is in beta.
+Every component fits its container, not the screen. A card in a narrow sidebar lays itself out for the sidebar, and the same card in a wide grid lays itself out for the grid. You tune no breakpoints and load no JavaScript.
+
+> **Status:** Firehorse is in beta (`1.0.0-beta.1`). Class names can still change before 1.0, so pin your version.
 
 ## Why Firehorse
 
-- **Components respond to their container, not the window.** Every page slot is a container query box. The CSS has no screen-width breakpoints at all, and the build fails if one sneaks in.
-- **Your CSS always wins, without `!important`.** Firehorse sits in nine named cascade layers, so any style you write outside them overrides it.
-- **Contrast is checked, not promised.** Every text color passes WCAG AA in light and dark, and the build fails if one drops below.
-- **Light and dark from one attribute.** Every color is a light and dark pair. `data-fh-scheme="light"` flips a page, or a single card.
-- **Native HTML does the work.** Accordions are `<details>`, modals are `<dialog>`, menus use `popover`. They work before any script runs.
+- **Components fit their container.** Every page slot is a container query box. The CSS holds no screen-width breakpoints, and the build fails if one appears.
+- **Your CSS wins without `!important`.** Firehorse sits in nine cascade layers, so any style you write outside those layers overrides Firehorse.
+- **The build checks contrast.** Every text color meets Web Content Accessibility Guidelines (WCAG) AA in light and dark, and the build fails if one falls short.
+- **One attribute switches light and dark.** Every color is a light and dark pair. `data-fh-scheme="light"` switches a page or a single card.
+- **Native HTML does the work.** Accordions use `<details>`, modals use `<dialog>` and menus use `popover`, so they work before any script runs.
 
 ## Install
+
+Install the package:
 
 ```sh
 npm i firehorse
 ```
 
-Then import it once, at the top of your app:
+Import Firehorse once, at the top of your app:
 
 ```js
 import "firehorse";
 ```
 
-Or link it straight from a CDN, pinned to a version:
+Or link Firehorse from a CDN, pinned to a version:
 
 ```html
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/firehorse@1.0.0-beta.1/dist/firehorse.min.css">
@@ -66,68 +70,68 @@ Or link it straight from a CDN, pinned to a version:
 
 <div class="fh-accordion">
   <details name="faq" open>
-    <summary>Does it need JavaScript?</summary>
-    <p>No. This accordion is plain HTML.</p>
+    <summary>Does this accordion need JavaScript?</summary>
+    <p>No. The accordion is plain HTML.</p>
   </details>
 </div>
 
 <a class="fh-button" href="/contact">Get in touch</a>
 ```
 
-Narrow the grid's container and the cards stack. Add `data-fh-scheme="light"` to any element to see it in light mode.
+Narrow the grid's container and the cards stack. Add `data-fh-scheme="light"` to any element to see that element in light mode.
 
-Copy any component's markup from [firehorse.design/components](https://firehorse.design/components/).
+Copy the markup for any component from [firehorse.design/components](https://firehorse.design/components/).
 
-## Key features
+## Agents
 
-| | |
-| --- | --- |
-| **75 component families** | Buttons, cards, forms, tables, navigation, dialogs, timelines, commerce, media and more |
-| **Themes** | Three built in (Mustang, Friesian, Akhal-Teke). Make your own from one JSON file; the compiler rejects any theme that fails contrast |
-| **Design tokens** | `tokens.json` in the W3C Design Tokens format, ready for Style Dictionary and Figma tools |
-| **Tailwind and shadcn/ui** | `@import "firehorse/tailwind.css"` puts Firehorse in order with Tailwind CSS v4 and adds its tokens as utilities |
-| **Motion** | Scroll-driven entrances and rolling labels, all opt-in, all respecting reduced-motion settings |
-| **Structured data** | Mark a component `data-schema="faq"` and generate the matching Schema.org JSON-LD |
-
-**Browsers:** Chrome and Edge 123+, Firefox 128+, Safari 17.5+. `firehorse/compat.css` reaches back to Chrome 108, Firefox 115 and Safari 16.4.
-
-**Size:** `firehorse.min.css` is about 84 kB gzipped and covers every public component. Themes are a separate 6 kB.
-
-## Built for agents
-
-**An MCP server comes in the package.** Connect it and your agent looks up real components and tokens instead of inventing markup:
+**The MCP server ships in the package.** Connect the server, and your agent looks up real components and tokens instead of inventing markup. In Claude Code, run:
 
 ```sh
 claude mcp add firehorse -- npx -y -p firehorse firehorse-mcp
 ```
 
-For other MCP clients, the command is `npx -y -p firehorse firehorse-mcp`. It has ten tools, including `get_component` (exact markup for any ID), `get_tokens`, `compose_page`, `match_component` (which component can show a given kind of data) and `check` (review a draft before committing it).
+Other MCP clients run the same command: `npx -y -p firehorse firehorse-mcp`. The server offers ten MCP tools, among them `get_component` (exact markup for any ID), `get_tokens`, `compose_page`, `match_component` (finds the component for a semantic type) and `check` (reviews a draft before you commit it).
 
-**Every component has a stable ID.** `CHP-1.3` is always "filled chip with an icon", so people and agents can name UI instead of describing it.
+**Every component has a stable ID.** `CHP-1.3` always means "filled chip with an icon", so people and agents name a component instead of describing it.
 
-**Agent files ship too.** [`agent/system.md`](https://github.com/rascode/firehorse/blob/main/namespaces/firehorse/core/agent/system.md) is the rule sheet an agent reads first, and [firehorse.design/llms.txt](https://firehorse.design/llms.txt) points to the rest.
+**Agent files ship in the package.** An agent reads [`agent/system.md`](https://github.com/rascode/firehorse/blob/main/namespaces/firehorse/core/agent/system.md) first, and [firehorse.design/llms.txt](https://firehorse.design/llms.txt) lists the rest.
 
-## A system, not a stylesheet
+## The system
 
-- **Six levels.** Settings, Segments, Composites, Components, Structures and Templates. Each level is built only from the one below it, and themes wrap a template without changing what it's made of.
-- **243 semantic types.** A date, a price, a person or a status each has rules for how it's displayed, so "show this order's total" leads to the right component.
-- **356 tokens** in the W3C Design Tokens format, in three tiers: raw values, named roles and component settings. Components read only named roles, so light, dark and every theme change in one place.
-- **80 written rules** in six tiers, each citing the standard behind it, at [firehorse.design/guidelines](https://firehorse.design/guidelines/). Every build fails on low contrast, screen-width breakpoints, stray `!important` or raw colors in components.
+- **Six levels.** Settings, Segments, Composites, Components, Structures and Templates. Each level uses only the level below it. A theme wraps a template and changes how the template looks, never what the template holds.
+- **243 semantic types.** A semantic type is a kind of data, such as a date, a price, a person or a status. Each semantic type carries display rules, so "show this order's total" leads to the right component.
+- **356 tokens.** The tokens follow the W3C Design Tokens format in three tiers: raw values feed roles, and roles feed component settings. Components read only roles, so light, dark and every theme change in one place.
+- **80 rules.** The Rascode Infrastructure and Interface Guide (RIIG) holds the rules in six tiers, and each rule cites the standard behind it. Read the rules at [firehorse.design/guidelines](https://firehorse.design/guidelines/). Every build fails on low contrast, a screen-width breakpoint, a stray `!important` or a raw color inside a component.
 
 ## Commands
 
-Install `firehorse`, then run these with `npx`. Without installing, use `npx -p firehorse <command>`.
+Install `firehorse`, then run each command with `npx`. Without a local install, run `npx -p firehorse <command>`.
 
-| Command | What it does |
+| Command | What the command does |
 | --- | --- |
 | `firehorse-mcp` | Starts the MCP server for your agent |
-| `firehorse-check draft.html` | Checks markup or CSS against the Firehorse rules before you commit |
-| `firehorse-audit https://your-site.com` | Lists which parts of a site use Firehorse, which don't, and what to fix |
-| `firehorse-match` | Finds the components that can show a kind of data |
-| `firehorse-theme theme.json` | Builds a theme from one file and rejects it if any color fails contrast |
+| `firehorse-check draft.html` | Checks markup or CSS against the RIIG rules before you commit |
+| `firehorse-audit https://your-site.com` | Lists the parts of a site that use Firehorse, the parts that don't, and the fixes |
+| `firehorse-match` | Finds the components that can show a semantic type |
+| `firehorse-theme theme.json` | Builds a theme from one file and rejects any color that fails contrast |
 | `firehorse-schema page.html` | Writes and validates Schema.org structured data |
 
-These tools ship inside `firehorse` today. They are moving to their own packages, `firehorse-cli` and `firehorse-mcp`, so the CSS install stays small.
+The commands ship inside `firehorse` today. We are moving the commands into their own packages, `firehorse-cli` and `firehorse-mcp`, so the CSS install stays small.
+
+## Features
+
+| Feature | What you get |
+| --- | --- |
+| **Components** | 75 components: buttons, cards, forms, tables, navigation, dialogs, timelines, commerce, media and more |
+| **Themes** | Three built-in themes (Mustang, Friesian, Akhal-Teke), plus your own from one JSON file. The theme compiler rejects any theme that fails contrast |
+| **Tokens** | `tokens.json` in the W3C Design Tokens format, read as is by Style Dictionary and Figma tools |
+| **Tailwind and shadcn/ui** | One import, `@import "firehorse/tailwind.css"`, orders Firehorse with Tailwind CSS v4 and adds the Firehorse tokens as utilities |
+| **Motion** | Scroll-driven entrances and rolling labels, all opt-in, all honoring reduced-motion settings |
+| **Structured data** | Schema.org JSON-LD generated from components marked `data-schema="faq"` and the like |
+
+**Browsers:** Chrome and Edge 123+, Firefox 128+ and Safari 17.5+. The compatibility build, `firehorse/compat.css`, reaches back to Chrome 108, Firefox 115 and Safari 16.4.
+
+**Size:** `firehorse.min.css` weighs about 84 kB gzipped and holds every public component. The themes add 6 kB.
 
 ## Free and Pro
 
@@ -135,21 +139,21 @@ These tools ship inside `firehorse` today. They are moving to their own packages
 | --- | --- | --- |
 | Every public component, theme and token | ✓ | ✓ |
 | Timelines | ✓ | ✓ |
-| Agent files, MCP server and command-line tools | ✓ | ✓ |
+| Agent files, MCP server and commands | ✓ | ✓ |
 | Calendar pickers (date, date and time, range) | | ✓ |
 | Board | | ✓ |
 | Key fields (masked secrets with copy and reveal) | | ✓ |
 
-Pro is a paid layer you load after Firehorse. It is in early access: see [firehorse.design/pro](https://firehorse.design/pro/).
+Firehorse Pro is a paid layer that loads after Firehorse. Firehorse Pro is in early access at [firehorse.design/pro](https://firehorse.design/pro/).
 
-## Documentation
+## Docs
 
-Everything else lives at **[firehorse.design](https://firehorse.design)**: every component with live demos, theming, tokens, the developer portal, and the agent guide.
+[firehorse.design](https://firehorse.design) holds the rest: every component with a live demo, theming, tokens, the developer portal and the agent guide.
 
 ## Contributing
 
-Bug reports and ideas are welcome in [GitHub issues](https://github.com/rascode/firehorse/issues). To work on Firehorse itself, read [CONTRIBUTING.md](https://github.com/rascode/firehorse/blob/main/namespaces/firehorse/core/CONTRIBUTING.md) and the [reference](https://github.com/rascode/firehorse/blob/main/namespaces/firehorse/core/REFERENCE.md) (how the Index, builds, audit and themes work); `npm install` and `npm test` from the repo root build and check everything.
+Report bugs and ideas in [GitHub issues](https://github.com/rascode/firehorse/issues). To work on Firehorse itself, read [CONTRIBUTING.md](https://github.com/rascode/firehorse/blob/main/namespaces/firehorse/core/CONTRIBUTING.md) and the [reference](https://github.com/rascode/firehorse/blob/main/namespaces/firehorse/core/REFERENCE.md), which explains the Index, the builds, the audit and the themes. From the repo root, `npm install` and `npm test` build and check everything.
 
 ## License
 
-[MIT](https://github.com/rascode/firehorse/blob/main/LICENSE) © Rascode. Firehorse Pro is licensed separately; see [firehorse.design/licensing](https://firehorse.design/licensing/).
+[MIT](https://github.com/rascode/firehorse/blob/main/LICENSE) © Rascode. Firehorse Pro carries its own license; see [firehorse.design/licensing](https://firehorse.design/licensing/).
