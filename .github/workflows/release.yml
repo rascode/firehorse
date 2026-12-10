@@ -36,7 +36,14 @@ jobs:
             if npm view "$name@$version" version >/dev/null 2>&1; then echo "$name@$version is already on npm"; continue; fi
             stable=$(npm view "$name@latest" version 2>/dev/null || echo 0.0.0)
             if [[ "$version" == *-* && "${stable%%.*}" -ge 1 ]]; then TAG=next; else TAG=latest; fi
-            (cd "$pkg" && npm publish --access public --provenance --tag "$TAG")
+            dir="$pkg"; flags=""
+            if [ "$name" = "firehorse" ]; then
+              # npm gets the finished parts only: the staged public package (no dist/full, no admin CSS, no held source).
+              dir="$RUNNER_TEMP/firehorse-public"
+              (cd "$pkg" && node -e 'import("./scripts/pack-site.mjs").then((m) => m.stage(process.argv[1]))' "$dir")
+              flags="--ignore-scripts" # npm test above already built and checked it
+            fi
+            (cd "$dir" && npm publish --access public --provenance --tag "$TAG" $flags)
           done
         env:
           # Trusted publishing (no token) covers a package once it exists on npm and lists this workflow as its
