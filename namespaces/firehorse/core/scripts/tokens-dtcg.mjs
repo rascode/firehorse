@@ -14,7 +14,8 @@ import { join } from "node:path";
 
 export const FORMAT_SCHEMA = "https://www.designtokens.org/schemas/2025.10/format.json";
 export const RESOLVER_SCHEMA = "https://www.designtokens.org/schemas/2025.10/resolver.json";
-export const EXT = "design.firehorse";
+import { EXT } from "./tokens-resolve.mjs";
+export { EXT };
 const TIERS = ["primitives", "semantic", "config"];
 const STROKE_STYLES = new Set(["solid", "dashed", "dotted", "double", "groove", "ridge", "outset", "inset"]);
 const EASINGS = { ease: [0.25, 0.1, 0.25, 1], linear: [0, 0, 1, 1], "ease-in": [0.42, 0, 1, 1], "ease-out": [0, 0, 0.58, 1], "ease-in-out": [0.42, 0, 0.58, 1] };
@@ -432,17 +433,4 @@ export function buildDtcg(root, version) {
 }
 
 /** tokens.json (or a resolved tree) back to the flat map: CSS variable → { $value, $type, tier, group, path }. */
-export function flattenDtcg(doc) {
-  const out = {};
-  const walk = (o, path) => {
-    for (const [k, v] of Object.entries(o)) {
-      if (k.startsWith("$") && k !== "$root") continue;
-      if (v && typeof v === "object" && "$value" in v) {
-        const f = v.$extensions?.[EXT] ?? {};
-        out[f.var ?? [...path, k].join("-")] = { $value: "css" in f ? f.css : v.$value, $type: v.$type ?? null, tier: f.tier, group: f.group, path: [...path, k].join(".") };
-      } else if (v && typeof v === "object") walk(v, [...path, k]);
-    }
-  };
-  walk(doc, []);
-  return out;
-}
+export { flattenTokens as flattenDtcg } from "./tokens-resolve.mjs";

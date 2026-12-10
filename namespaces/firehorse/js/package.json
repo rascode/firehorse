@@ -1,0 +1,121 @@
+{
+  "name": "firehorse-js",
+  "version": "1.0.0-beta.3",
+  "description": "Optional Firehorse behavior: data tables, folds, menus, money inputs, the record sidecar and the rest, for pages that use the firehorse CSS. Plain ES modules with types, no dependencies.",
+  "license": "MIT",
+  "author": "Rascode (https://rascode.dev)",
+  "homepage": "https://firehorse.design",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rascode/firehorse.git",
+    "directory": "namespaces/firehorse/js"
+  },
+  "bugs": "https://github.com/rascode/firehorse/issues",
+  "keywords": [
+    "firehorse",
+    "design-system",
+    "vanilla-js",
+    "datatable",
+    "progressive-enhancement",
+    "esm"
+  ],
+  "type": "module",
+  "sideEffects": [
+    "./dist/firehorse.js",
+    "./dist/sidecar.js",
+    "./dist/records.js",
+    "./dist/money.js",
+    "./dist/tabs-nav.js",
+    "./dist/fold.js",
+    "./dist/account-menu.js",
+    "./dist/crumb-menu.js",
+    "./dist/image-stack.js",
+    "./dist/exploded-view.js",
+    "./dist/activity-log.js",
+    "./dist/image-field.js"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/firehorse.d.ts",
+      "default": "./dist/firehorse.js"
+    },
+    "./datatable": {
+      "types": "./dist/datatable.d.ts",
+      "default": "./dist/datatable.js"
+    },
+    "./table-surface": {
+      "types": "./dist/table-surface.d.ts",
+      "default": "./dist/table-surface.js"
+    },
+    "./audio": {
+      "types": "./dist/audio.d.ts",
+      "default": "./dist/audio.js"
+    },
+    "./sidecar": {
+      "types": "./dist/sidecar.d.ts",
+      "default": "./dist/sidecar.js"
+    },
+    "./records": {
+      "types": "./dist/records.d.ts",
+      "default": "./dist/records.js"
+    },
+    "./money": {
+      "types": "./dist/money.d.ts",
+      "default": "./dist/money.js"
+    },
+    "./tabs-nav": {
+      "types": "./dist/tabs-nav.d.ts",
+      "default": "./dist/tabs-nav.js"
+    },
+    "./fold": {
+      "types": "./dist/fold.d.ts",
+      "default": "./dist/fold.js"
+    },
+    "./account-menu": {
+      "types": "./dist/account-menu.d.ts",
+      "default": "./dist/account-menu.js"
+    },
+    "./crumb-menu": {
+      "types": "./dist/crumb-menu.d.ts",
+      "default": "./dist/crumb-menu.js"
+    },
+    "./exploded-view": {
+      "types": "./dist/exploded-view.d.ts",
+      "default": "./dist/exploded-view.js"
+    },
+    "./image-stack": {
+      "types": "./dist/image-stack.d.ts",
+      "default": "./dist/image-stack.js"
+    },
+    "./activity-log": {
+      "types": "./dist/activity-log.d.ts",
+      "default": "./dist/activity-log.js"
+    },
+    "./image-field": {
+      "types": "./dist/image-field.d.ts",
+      "default": "./dist/image-field.js"
+    },
+    "./values": {
+      "types": "./dist/values.d.ts",
+      "default": "./dist/values.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "stage": "node ../core/scripts/stage-tools.mjs .",
+    "prepack": "npm run stage"
+  },
+  "peerDependencies": {
+    "firehorse": "^1.0.0-beta.3"
+  },
+  "peerDependenciesMeta": {
+    "firehorse": {
+      "optional": true
+    }
+  }
+}

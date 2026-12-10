@@ -6,6 +6,9 @@
   "workspaces": [
     "namespaces/firehorse/core",
     "namespaces/firehorse/core/react",
+    "namespaces/firehorse/tokens",
+    "namespaces/firehorse/js",
+    "namespaces/firehorse/data",
     "namespaces/firehorse/cli",
     "namespaces/firehorse/mcp"
   ],

@@ -186,10 +186,11 @@
     {
       "name": "typescript",
       "in": [
+        "core",
         "react"
       ],
       "role": "build",
-      "why": "Builds the React adapter",
+      "why": "Builds the React adapter; core: writes the types of firehorse-js modules that have no hand-written .d.ts, and type-checks the add-on packages in test/packages.test.mjs",
       "url": "https://www.typescriptlang.org"
     },
     {
@@ -212,6 +213,15 @@
       "role": "build",
       "why": "The rule export (scripts/export-riig.mjs) fills platform name tokens such as {name.riig.short} from the names registry in Helm (ontology plan section 68.1); a dev dependency, never shipped",
       "url": "https://github.com/rascode/platform/tree/main/packages/names"
+    },
+    {
+      "name": "json-schema-to-typescript",
+      "in": [
+        "core"
+      ],
+      "role": "build",
+      "why": "Writes firehorse-data's TypeScript types from its JSON schemas when the package is staged (scripts/stage-tools.mjs). Dev only",
+      "url": "https://github.com/bcherny/json-schema-to-typescript"
     }
   ],
   "integrations": {

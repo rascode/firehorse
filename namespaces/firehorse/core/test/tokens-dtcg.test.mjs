@@ -10,6 +10,7 @@ import Ajv from "ajv";
 import StyleDictionary from "style-dictionary";
 import { chromium } from "playwright";
 import { EXT, FORMAT_SCHEMA, RESOLVER_SCHEMA, flattenDtcg } from "../scripts/tokens-dtcg.mjs";
+import { resolveTokens } from "../scripts/tokens-resolve.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const doc = JSON.parse(readFileSync(join(root, "dist/tokens.json"), "utf8"));
@@ -124,29 +125,8 @@ const order = resolver.resolutionOrder ?? [];
 for (const r of order) expect(at(resolver, r.$ref.replace(/^#\//, "").replaceAll("/", ".")), `resolutionOrder ${r.$ref} does not resolve`);
 expect(order.length === Object.keys(resolver.modifiers).length + 1, "every modifier is in resolutionOrder");
 
-const clone = (o) => structuredClone(o);
-/** Lays a source over a tree: tokens replace tokens, groups merge. */
-function merge(into, src) {
-  for (const [k, v] of Object.entries(src)) {
-    if (k === "$extensions" && into !== src) continue;
-    if (v && typeof v === "object" && !("$value" in v) && !Array.isArray(v)) merge((into[k] ??= {}), v);
-    else into[k] = clone(v);
-  }
-  return into;
-}
-/** The tree for a choice per modifier (defaults otherwise). */
-function resolve(inputs = {}) {
-  const tree = {};
-  for (const r of order) {
-    const [kind, name] = r.$ref.replace(/^#\//, "").split("/");
-    if (kind === "sets") for (const s of resolver.sets[name].sources) merge(tree, s.$ref === "tokens.json" ? doc : s);
-    else {
-      const m = resolver.modifiers[name];
-      for (const s of m.contexts[inputs[name] ?? m.default]) merge(tree, s);
-    }
-  }
-  return tree;
-}
+/** The tree for a choice per modifier (defaults otherwise), through the resolver firehorse-tokens ships. */
+const resolve = (inputs = {}) => resolveTokens(doc, resolver, inputs);
 const contexts = [{}];
 for (const [name, m] of Object.entries(resolver.modifiers)) {
   expect(m.default in m.contexts, `modifier ${name}: default ${m.default} is not a context`);

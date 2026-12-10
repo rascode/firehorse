@@ -197,6 +197,11 @@ export class FirehorsePlayer {
 
   get progress() { const d = this.audio.duration; return d ? this.audio.currentTime / d : 0; }
 
+  /**
+   * Loads a track into the player.
+   * @param {string} src the audio URL
+   * @param {{ title?: string, by?: string, art?: string, peaks?: number[], autoplay?: boolean, keep?: boolean }} [opts]
+   */
   async load(src, { title, by, art, peaks, autoplay = false, keep = false } = {}) {
     if (!src) return;
     const a = this.audio;
