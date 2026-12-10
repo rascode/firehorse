@@ -3,7 +3,7 @@
 // No dependencies. Progressive: without this file every body shows its markdown source as typed
 // and the switch stays hidden; with it, the switch shows and bodies render.
 //
-//   import { boot, renderMarkdown, setLogRender } from "@rascode/firehorse/activity-log";
+//   import { boot, renderMarkdown, setLogRender } from "firehorse/activity-log";
 //   boot();                              // every .fh-activity-log on the page (runs on load by itself)
 //   boot(el);                            // a log added later, or one whose entries changed
 //   setLogRender(log, "plain");          // "rendered" | "plain"

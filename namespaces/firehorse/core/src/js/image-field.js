@@ -16,8 +16,8 @@
  * request the address. The host sets data-state on the URL pane
  * (idle, loading, error, ready) and, when it is ready, the preview.
  *
- *   import "@rascode/firehorse/image-field";
- *   import { initImageField, setImageFieldPane } from "@rascode/firehorse/image-field";
+ *   import "firehorse/image-field";
+ *   import { initImageField, setImageFieldPane } from "firehorse/image-field";
  */
 
 const SELECTOR = ".fh-image-field";

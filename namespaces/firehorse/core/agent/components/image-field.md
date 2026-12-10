@@ -2,7 +2,7 @@
 
 One image for a record: a person's photo, an org's logo, a goal's icon. Held until Helm makes IMF live; its specimen
 reads this file. CSS: `src/components/forms/image-field.css`. Script: `src/js/image-field.js`
-(`@rascode/firehorse/image-field`). React: `ImageField` in `@rascode/firehorse-react`.
+(`firehorse/image-field`). React: `ImageField` in `firehorse-react`.
 
 ### IMF · Image field
 
@@ -50,7 +50,7 @@ the tone. It adds no colour, radius or shadow of its own.
 - A field-wide error: a `fh-field__error` directly in the field shows at once.
 - Narrow (the field under 26rem, a 375 page): the preview sits above the panes, the icon grid wraps, nothing scrolls sideways.
 
-Load `@rascode/firehorse/image-field` (`/image-field.js` on a page). It switches panes, takes a drop, a paste or a
+Load `firehorse/image-field` (`/image-field.js` on a page). It switches panes, takes a drop, a paste or a
 browse into the dropzone (an image of up to 10 MB, else `data-invalid` on the dropzone), previews it from an object
 URL, filters the icon grid and paints the chosen icon and tone, and dispatches `fh-image-field:change` (bubbling)
 with `{ kind: "file"|"url"|"icon"|"remove"|"reset", file?, url?, icon?, tone? }`. Fetch does not request the

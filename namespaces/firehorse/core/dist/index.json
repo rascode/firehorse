@@ -1,16 +1,16 @@
 {
   "name": "Firehorse Index",
-  "version": "1.0.0-beta.11",
+  "version": "1.0.0-beta.1",
   "url": "https://firehorse.design/agent/index.md",
   "system": {
     "key": "firehorse",
     "name": "Firehorse",
-    "version": "1.0.0-beta.11",
+    "version": "1.0.0-beta.1",
     "prefix": "fh-",
     "attribute": "data-fh",
     "site": "https://firehorse.design",
     "index": "https://firehorse.design/index.json",
-    "reference": "<meta name=\"design-system\" content=\"firehorse@1.0.0-beta.11\">\n<link rel=\"design-system\" href=\"https://firehorse.design/index.json\">"
+    "reference": "<meta name=\"design-system\" content=\"firehorse@1.0.0-beta.1\">\n<link rel=\"design-system\" href=\"https://firehorse.design/index.json\">"
   },
   "families": [
     {
@@ -12986,7 +12986,7 @@
       "anchor": "c-exploded-view",
       "page": "/composites/content/",
       "url": "https://firehorse.design/composites/content/exploded-view/",
-      "summary": "A part taken apart into its layers, tilted and stacked top to bottom: Tokens, Classes and attributes, Markup, Anatomy, and the Rendered part, solid, at the bottom, with the ghosted layers above it. Each layer has a dot-and-line callout. Pick a callout or a plate and that layer lifts and slides left, a line sweeps across it once, its callout line draws in, a pill on the left names it, and the other layers dim. Every part page draws one. Motion is the motion contract only, and it is still under reduced motion. exploded-view.js (@rascode/firehorse/exploded-view) adds click-to-select and the arrow keys; without it the pressed callout's layer is shown.",
+      "summary": "A part taken apart into its layers, tilted and stacked top to bottom: Tokens, Classes and attributes, Markup, Anatomy, and the Rendered part, solid, at the bottom, with the ghosted layers above it. Each layer has a dot-and-line callout. Pick a callout or a plate and that layer lifts and slides left, a line sweeps across it once, its callout line draws in, a pill on the left names it, and the other layers dim. Every part page draws one. Motion is the motion contract only, and it is still under reduced motion. exploded-view.js (firehorse/exploded-view) adds click-to-select and the arrow keys; without it the pressed callout's layer is shown.",
       "classes": [
         "fh-exploded",
         "fh-exploded__head",
@@ -14936,7 +14936,7 @@
       "anchor": "c-fold",
       "page": "/composites/content/",
       "url": "https://firehorse.design/composites/content/text-fold/",
-      "summary": "Long text (an agent's reply, an update, a note) folds to --fh-fold-lines lines (6 by default), the last line fading into whatever surface it sits on, with a ghost Show all / Show less button. fold.js (@rascode/firehorse/fold) sets the clamp and shows the button only when the text is taller than it, measured on load and when the width changes. Without the script it is plain full text.",
+      "summary": "Long text (an agent's reply, an update, a note) folds to --fh-fold-lines lines (6 by default), the last line fading into whatever surface it sits on, with a ghost Show all / Show less button. fold.js (firehorse/fold) sets the clamp and shows the button only when the text is taller than it, measured on load and when the width changes. Without the script it is plain full text.",
       "classes": [
         "fh-fold",
         "fh-fold__body",
@@ -15032,7 +15032,7 @@
       "anchor": "c-image-stack",
       "page": "/composites/content/",
       "url": "https://firehorse.design/composites/content/image-stack/",
-      "summary": "Images that belong together sit as one card with the next two peeking out behind it and a count on its corner. Point at the stack, tab into it, or tap it once on a phone, and the cards fan out in a row to the right, floating over what sits there so nothing moves. Click a card to open the viewer: the full image, its details, a count and previous / next (arrow keys too). image-stack.js (@rascode/firehorse/image-stack) adds the tap and the viewer; without it the stack still opens on hover and focus and each card links to its image.",
+      "summary": "Images that belong together sit as one card with the next two peeking out behind it and a count on its corner. Point at the stack, tab into it, or tap it once on a phone, and the cards fan out in a row to the right, floating over what sits there so nothing moves. Click a card to open the viewer: the full image, its details, a count and previous / next (arrow keys too). image-stack.js (firehorse/image-stack) adds the tap and the viewer; without it the stack still opens on hover and focus and each card links to its image.",
       "classes": [
         "fh-image-stack",
         "fh-image-stack__list",

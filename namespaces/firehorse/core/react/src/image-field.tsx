@@ -1,6 +1,6 @@
 /**
  * Firehorse ImageField — one image (IMF): a preview in the avatar part, then
- * Upload, From a URL and (with icons) Icon. Style from @rascode/firehorse
+ * Upload, From a URL and (with icons) Icon. Style from firehorse
  * image-field.css; the same markup as the plain script (dist/image-field.js),
  * with the behaviour held in React state instead.
  *
@@ -31,7 +31,7 @@ export type ImageFieldProps = {
   value: ImageFieldValue;
   /** The value comes from another record: shows "From <name>'s photo" and Reset. */
   inherited?: { name: string };
-  /** Icon names for the Icon pane (from @rascode/firehorse icons.json). No list, no Icon pane. */
+  /** Icon names for the Icon pane (from firehorse icons.json). No list, no Icon pane. */
   icons?: string[];
   onChange?: (change: ImageFieldChange) => void;
   onFetchUrl?: (url: string) => Promise<{ image: string } | { error: string }>;

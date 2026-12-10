@@ -12,7 +12,7 @@
  *   </div>
  *   <script type="module" src="datatable.js"></script>
  *
- * or:  import { FirehorseTable } from "@rascode/firehorse/datatable";
+ * or:  import { FirehorseTable } from "firehorse/datatable";
  *      new FirehorseTable(el, { fields, rows });
  *
  * Every value is drawn by the data display contract (values.js): a field's type is an alias for a

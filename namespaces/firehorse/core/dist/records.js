@@ -21,8 +21,8 @@
  *   fh:record-toggle   after the state has changed: fill the detail here
  *                      the first time it opens, if the page loads it late.
  *
- *   import "@rascode/firehorse/records";
- *   import { setExpanded } from "@rascode/firehorse/records";
+ *   import "firehorse/records";
+ *   import { setExpanded } from "firehorse/records";
  *
  * Tree table (fh-dt--tree, DTB-2.5): a records table with role="treegrid"
  * whose rows sit flat in one tbody at any depth. Each row says its depth
@@ -35,7 +35,7 @@
  * record (a click on its first data-sidecar link). The row keeps
  * data-sidecar off itself: sidecar.js sets aria-expanded on its opener.
  *
- *   import { setRowExpanded } from "@rascode/firehorse/records";
+ *   import { setRowExpanded } from "firehorse/records";
  *
  * Event (bubbling, on the row), detail { open, row }:
  *   fh:tree-toggle     after a row opened or closed.

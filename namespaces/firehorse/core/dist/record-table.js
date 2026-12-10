@@ -10,7 +10,7 @@
  *   stacked  TBL-3.5  the label over its value in a narrow slot, beside it from 28rem
  * The Key value list (KVL), Review rows (RVW) and the description list (DET) moved here; their classes still work.
  *
- *   import { recordTable, RecordTable } from "@rascode/firehorse/record-table";
+ *   import { recordTable, RecordTable } from "firehorse/record-table";
  *   el.innerHTML = recordTable(fields, record, { variant: "read" });   // static markup
  *   new RecordTable(el, { fields, record, variant: "mixed" });         // with the column display menu
  *   <div data-fh-record><script type="application/json">{ "fields": [...], "record": {...}, "variant": "read" }</script></div>

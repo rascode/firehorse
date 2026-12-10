@@ -1,6 +1,6 @@
 # Firehorse Index
 
-> Every Firehorse component, group and variant has a stable ID, v1.0.0-beta.11. People
+> Every Firehorse component, group and variant has a stable ID, v1.0.0-beta.1. People
 > name what they want by ID instead of describing it ("use CHP-1.3", "swap the
 > pricing badge for TIR"). Look the ID up here and use the markup exactly.
 > Generated from https://firehorse.design. Rules: [system.md](system.md). Full markup for each
@@ -3913,7 +3913,7 @@ Classes: `fh-hcluster` `fh-meta-line` `fh-meta-line--caps` `fh-meta-line__who` `
 
 ## XPL · Exploded view
 
-A part taken apart into its layers, tilted and stacked top to bottom: Tokens, Classes and attributes, Markup, Anatomy, and the Rendered part, solid, at the bottom, with the ghosted layers above it. Each layer has a dot-and-line callout. Pick a callout or a plate and that layer lifts and slides left, a line sweeps across it once, its callout line draws in, a pill on the left names it, and the other layers dim. Every part page draws one. Motion is the motion contract only, and it is still under reduced motion. exploded-view.js (@rascode/firehorse/exploded-view) adds click-to-select and the arrow keys; without it the pressed callout's layer is shown.
+A part taken apart into its layers, tilted and stacked top to bottom: Tokens, Classes and attributes, Markup, Anatomy, and the Rendered part, solid, at the bottom, with the ghosted layers above it. Each layer has a dot-and-line callout. Pick a callout or a plate and that layer lifts and slides left, a line sweeps across it once, its callout line draws in, a pill on the left names it, and the other layers dim. Every part page draws one. Motion is the motion contract only, and it is still under reduced motion. exploded-view.js (firehorse/exploded-view) adds click-to-select and the arrow keys; without it the pressed callout's layer is shown.
 
 Layer: composite. Slots: `stage`.
 
@@ -4323,7 +4323,7 @@ One record on one line, the iOS table cell: a select box, a lead (an Avatar, a C
 
 ## FOL · Text fold
 
-Long text (an agent's reply, an update, a note) folds to --fh-fold-lines lines (6 by default), the last line fading into whatever surface it sits on, with a ghost Show all / Show less button. fold.js (@rascode/firehorse/fold) sets the clamp and shows the button only when the text is taller than it, measured on load and when the width changes. Without the script it is plain full text.
+Long text (an agent's reply, an update, a note) folds to --fh-fold-lines lines (6 by default), the last line fading into whatever surface it sits on, with a ghost Show all / Show less button. fold.js (firehorse/fold) sets the clamp and shows the button only when the text is taller than it, measured on load and when the width changes. Without the script it is plain full text.
 
 Layer: segment (transparent).
 
@@ -4366,7 +4366,7 @@ Classes: `fh-fold` `fh-fold__body` `fh-body` `fh-button` `fh-button--ghost` `fh-
 
 ## IMS · Image stack
 
-Images that belong together sit as one card with the next two peeking out behind it and a count on its corner. Point at the stack, tab into it, or tap it once on a phone, and the cards fan out in a row to the right, floating over what sits there so nothing moves. Click a card to open the viewer: the full image, its details, a count and previous / next (arrow keys too). image-stack.js (@rascode/firehorse/image-stack) adds the tap and the viewer; without it the stack still opens on hover and focus and each card links to its image.
+Images that belong together sit as one card with the next two peeking out behind it and a count on its corner. Point at the stack, tab into it, or tap it once on a phone, and the cards fan out in a row to the right, floating over what sits there so nothing moves. Click a card to open the viewer: the full image, its details, a count and previous / next (arrow keys too). image-stack.js (firehorse/image-stack) adds the tap and the viewer; without it the stack still opens on hover and focus and each card links to its image.
 
 Layer: composite. Slots: `count` `close` `media` `actions`.
 

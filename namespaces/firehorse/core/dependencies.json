@@ -188,7 +188,7 @@
       "url": "https://www.typescriptlang.org"
     },
     {
-      "name": "@rascode/firehorse",
+      "name": "firehorse",
       "in": [
         "react",
         "pro"

@@ -7,7 +7,7 @@ Components size themselves to the box they're in, not the screen.
 
 ```
 npm i https://firehorse.design/npm/firehorse-1.1.0.tgz
-# installs as @rascode/firehorse; npm registry release to follow
+# installs as firehorse; npm registry release to follow
 ```
 
 Firehorse is the system behind [rascode.dev](https://rascode.dev), extracted from production and rebuilt as a standalone package:
@@ -54,10 +54,10 @@ import "@rascode/design-system/firehorse/themes/rascode.css";
 With a bundler, directly:
 
 ```js
-import "@rascode/firehorse";                  // dist/firehorse.css
-import "@rascode/firehorse/themes.css";         // optional: Mustang, Friesian, Akhal-Teke
-import "@rascode/firehorse/themes/rascode.css"; // optional brand layer
-import { tokens } from "@rascode/firehorse/tokens";
+import "firehorse";                  // dist/firehorse.css
+import "firehorse/themes.css";         // optional: Mustang, Friesian, Akhal-Teke
+import "firehorse/themes/rascode.css"; // optional brand layer
+import { tokens } from "firehorse/tokens";
 ```
 
 ## What's in the box
@@ -73,8 +73,8 @@ import { tokens } from "@rascode/firehorse/tokens";
 | `dist/themes/rascode.css` | Rascode brand layer (Inter, Geist Mono, Caveat) |
 | `dist/tokens.json` · `tokens.resolver.json` | Every token in the W3C Design Tokens format (2025.10), read as is by Style Dictionary and Figma-side tools; the resolver adds light, density and every lever preset as contexts. CSS variable, tier, group, lever and CSS value in `$extensions["design.firehorse"]` |
 | `dist/tokens.js` · `tokens.d.ts` | The same tokens as a flat map by CSS variable: CSS value, format type, tier, group and path in tokens.json |
-| `dist/fold.js` · `fold.d.ts` | Optional text fold script (`@rascode/firehorse/fold`, FOL): folds long text to a few lines with Show all / Show less; without it the text shows in full |
-| `dist/image-field.js` · `image-field.d.ts` | Optional image field script (`@rascode/firehorse/image-field`, IMF, held): pane switching, drop / paste / browse with a preview, icon search, and a `fh-image-field:change` event; fetching a URL stays with the host |
+| `dist/fold.js` · `fold.d.ts` | Optional text fold script (`firehorse/fold`, FOL): folds long text to a few lines with Show all / Show less; without it the text shows in full |
+| `dist/image-field.js` · `image-field.d.ts` | Optional image field script (`firehorse/image-field`, IMF, held): pane switching, drop / paste / browse with a preview, icon search, and a `fh-image-field:change` event; fetching a URL stays with the host |
 | `src/` | Source, one file per concern, native CSS nesting |
 | `agent/` | Agent contract and canonical component markup |
 | `site/` | The firehorse.design documentation site |
@@ -88,7 +88,7 @@ before the dot groups related variants, so siblings are easy to spot. On the sit
 ID; click it to copy the ID with its markup and a note for your agent.
 
 - [agent/index.md](agent/index.md): every ID with its markup, for agents
-- `@rascode/firehorse/index.json`: the same registry as JSON
+- `firehorse/index.json`: the same registry as JSON
 - `index-ledger.json`: every ID ever issued. IDs are never reused; `npm test`
   fails if one disappears without being retired.
 - KC, the Firehorse guide ([agent/kc.md](agent/kc.md)), turns a description
@@ -130,7 +130,7 @@ is not listed is live when it shows at least one public family.
 - **Full** (`dist/full/`: `firehorse.css`, `.min.css`, `.compat.min.css`,
   `admin.css`, `admin.min.css`, `index.json`): everything, admin included, for
   Helm and other tools that install from git. Import it as
-  `@rascode/firehorse/full.css` (`full.min.css`, `full.compat.css`,
+  `firehorse/full.css` (`full.min.css`, `full.compat.css`,
   `full/admin.css`); `admin.css` and `admin.min.css` point here too.
 
 Themes, tokens, icons, reveal and the JS modules are built once and ship in both.
@@ -263,7 +263,7 @@ To avoid a flash of the default theme, restore it in `<head>`:
 <script>try{var t=localStorage.getItem("fh-theme");if(t!==null)t?document.documentElement.setAttribute("data-fh-theme",t):document.documentElement.removeAttribute("data-fh-theme")}catch(e){}</script>
 ```
 
-React: `<ThemeSelect />` and `useFirehorseTheme()` in `@rascode/firehorse-react`.
+React: `<ThemeSelect />` and `useFirehorseTheme()` in `firehorse-react`.
 
 **Make your own.** Start from `src/themes/_template.json`:
 

@@ -6,7 +6,7 @@
 // The files are read once per isolate through the ASSETS binding and kept.
 
 const API_BASE = "https://api.firehorse.design/v1/firehorse/components";
-const INDEX_REF = "@rascode/firehorse/index.json";
+const INDEX_REF = "firehorse/index.json";
 const AREAS = [
   ["code", "Code"], ["rules", "Rules (RIIG)"], ["states", "States"], ["tokens", "Tokens"], ["composition", "Composition"],
   ["variants", "Variants"], ["versions", "Versions"], ["implementations", "Implementations"], ["facets", "Facets"], ["pro", "Pro"],

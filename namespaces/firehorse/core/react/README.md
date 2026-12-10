@@ -1,18 +1,18 @@
-# @rascode/firehorse-react
+# firehorse-react
 
 Optional React components for [Firehorse](https://firehorse.design). **Radix** primitives do the behavior (focus trapping, keyboard and typeahead, collision-aware positioning, ARIA); **Firehorse** classes do every pixel, so these components follow your theme, tones and adaptive color like the rest of the system.
 
 The core Firehorse package stays framework-agnostic and never depends on Radix. Reach for this only in React apps that want Radix's behavior for menus, selects, popovers, tooltips and toasts.
 
 ```sh
-npm i @rascode/firehorse @rascode/firehorse-react
+npm i firehorse firehorse-react
 ```
 
 ```tsx
-import "@rascode/firehorse";
-import "@rascode/firehorse/icons.css";
-import "@rascode/firehorse-react/src/firehorse-react.css";
-import { Button, Dialog, DialogTrigger, DialogContent, DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem } from "@rascode/firehorse-react";
+import "firehorse";
+import "firehorse/icons.css";
+import "firehorse-react/src/firehorse-react.css";
+import { Button, Dialog, DialogTrigger, DialogContent, DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem } from "firehorse-react";
 
 <Dialog>
   <DialogTrigger asChild><Button>Open</Button></DialogTrigger>
@@ -25,7 +25,7 @@ Included: Button, Chip, Icon, Avatar, Dialog (modal, sheet, float), DropdownMenu
 Toasts (DLG). Mount one `<Toaster />`. `toast(title, options)` returns an id. `toast.success` and `toast.error` set the tone. `toast.dismiss(id)` removes one. Tones are `neutral` (default), `success` and `danger`. Duration is 5000ms, or 8000ms for danger. Success and neutral are a polite live region; danger is assertive. An action is `{ label, href }` or `{ label, onClick }`. An `href` that starts with `http://` or `https://` opens in a new tab (`target="_blank"` `rel="noreferrer"`). The close button is `aria-label="Dismiss"`.
 
 ```tsx
-import { Toaster, toast } from "@rascode/firehorse-react";
+import { Toaster, toast } from "firehorse-react";
 
 <Toaster />
 toast("Saved.");
@@ -40,7 +40,7 @@ toast.error("Could not publish", {
 Sidebar (SBR):
 
 ```tsx
-import { Sidebar } from "@rascode/firehorse-react";
+import { Sidebar } from "firehorse-react";
 
 <Sidebar
   label="Helm"
@@ -92,8 +92,8 @@ metric={{ value: 3, max: 5, kind: "ratio", label: "goals", cap: true }}
 Themes:
 
 ```tsx
-import "@rascode/firehorse/themes.css";
-import { ThemeSelect, useFirehorseTheme } from "@rascode/firehorse-react";
+import "firehorse/themes.css";
+import { ThemeSelect, useFirehorseTheme } from "firehorse-react";
 
 <ThemeSelect />                                  // Firehorse, Mustang, Friesian, Akhal-Teke
 const [theme, setTheme] = useFirehorseTheme();   // build your own control
@@ -104,11 +104,11 @@ Pass `themes={[{ value: "appaloosa", label: "Appaloosa" }]}` to offer your own. 
 Money input:
 
 ```tsx
-import "@rascode/firehorse";
-import { MoneyInput } from "@rascode/firehorse-react";
+import "firehorse";
+import { MoneyInput } from "firehorse-react";
 
 <MoneyInput label="Amount" name="amount" currency="USD" defaultValueMinor="125000" />   // posts amount=125000
 <MoneyInput label="Price" name="price" currencies={["USD", "EUR", "JPY"]} value={minor} onValueChange={(m, cur) => setMinor(m)} />
 ```
 
-`value` and `onValueChange` are whole minor units as a digit string (`"-"` first when negative, `""` when empty), never a float. The hidden input posts them under `name`; the visible input has no name. It formats with the same functions as `@rascode/firehorse/money`, so `money.js` is not needed, and the markup has no `data-fh-money`, so the script never touches it. Also: `allowNegative`, `minorDigits`, `locale`, `hint`, `error`, `currencyName`, `onCurrencyChange`.
+`value` and `onValueChange` are whole minor units as a digit string (`"-"` first when negative, `""` when empty), never a float. The hidden input posts them under `name`; the visible input has no name. It formats with the same functions as `firehorse/money`, so `money.js` is not needed, and the markup has no `data-fh-money`, so the script never touches it. Also: `allowNegative`, `minorDigits`, `locale`, `hint`, `error`, `currencyName`, `onCurrencyChange`.

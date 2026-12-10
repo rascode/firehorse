@@ -8,7 +8,7 @@
  * lines, a flat button, no gradients, no images (the mark is drawn with
  * table cells, so it shows even with images blocked).
  *
- *   import { renderEmail, leadNotification } from "@rascode/firehorse/email";
+ *   import { renderEmail, leadNotification } from "firehorse/email";
  *   const { subject, html, text } = leadNotification(lead, { theme: "friesian" });
  *
  * Themes: firehorse (default), mustang, friesian, akhal-teke.

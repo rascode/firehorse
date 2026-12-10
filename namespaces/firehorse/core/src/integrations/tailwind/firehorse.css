@@ -1,7 +1,7 @@
 /*!
  * Firehorse for Tailwind CSS v4 — https://firehorse.design/guidelines/other-systems/
  *
- *   @import "@rascode/firehorse/tailwind.css";   ← this file, first
+ *   @import "firehorse/tailwind.css";   ← this file, first
  *   @import "tailwindcss";
  *
  * One import, before Tailwind's, does three things:

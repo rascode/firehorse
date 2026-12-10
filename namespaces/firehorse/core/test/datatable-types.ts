@@ -1,8 +1,8 @@
 /**
- * Scratch type-check for @rascode/firehorse/datatable.
+ * Scratch type-check for firehorse/datatable.
  * Run: npx tsc --noEmit -p test/datatable-types.tsconfig.json
  */
-import FirehorseTable, { type DatatableConfig } from "@rascode/firehorse/datatable";
+import FirehorseTable, { type DatatableConfig } from "firehorse/datatable";
 
 const el = document.createElement("div");
 const config: DatatableConfig = {

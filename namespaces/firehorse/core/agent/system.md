@@ -7,7 +7,7 @@
 > `$extensions["design.firehorse"].var`), with light, density and the lever presets in
 > [`tokens.resolver.json`](https://firehorse.design/tokens.resolver.json).
 
-kind: system-index · version: 1.1.0 · package: `@rascode/firehorse`
+kind: system-index · version: 1.1.0 · package: `firehorse`
 home: https://firehorse.design · source: https://github.com/rascode/firehorse
 
 ## Install
@@ -21,11 +21,11 @@ home: https://firehorse.design · source: https://github.com/rascode/firehorse
 ```
 
 ```js
-import "@rascode/firehorse";              // dist/firehorse.css (modern browsers)
-import "@rascode/firehorse/compat.css";   // lowers nesting + light-dark() for 2022–23 browsers
-import "@rascode/firehorse/themes.css";            // every built-in theme
-import "@rascode/firehorse/themes/friesian.css";  // or just the one you use
-import { tokens } from "@rascode/firehorse/tokens";
+import "firehorse";              // dist/firehorse.css (modern browsers)
+import "firehorse/compat.css";   // lowers nesting + light-dark() for 2022–23 browsers
+import "firehorse/themes.css";            // every built-in theme
+import "firehorse/themes/friesian.css";  // or just the one you use
+import { tokens } from "firehorse/tokens";
 ```
 
 Through the Rascode design library (installable from GitHub):
@@ -226,7 +226,7 @@ keyframes, milliseconds or curves.
 
 ## Optional enhancer
 
-`<script type="module" src="…/firehorse.js">` (or `import "@rascode/firehorse/js"`)
+`<script type="module" src="…/firehorse.js">` (or `import "firehorse/js"`)
 adds: dock engage + header hand-off, tone follow, scroll spy for chips / `.fh-toc`
 / `[data-spy]`, carousel dots and counter where `::scroll-marker` is missing,
 dropzone drag state, in-page link scrolling, rollover headings, off-screen
@@ -311,9 +311,9 @@ set the color and add `data-fh-surface`; never hand-pick text colors for it:
 
 ## Optional modules
 
-- Icons: `@rascode/firehorse/icons.css`, then `<i class="fh-icon fh-icon--name" aria-hidden="true">`.
+- Icons: `firehorse/icons.css`, then `<i class="fh-icon fh-icon--name" aria-hidden="true">`.
   Inside a chip the icon replaces the dot. Tiles: `fh-icon-tile`, `fh-icon-tile--solid`.
-- Datatable: `@rascode/firehorse/datatable` renders `fh-dt` from `{ fields, rows }`.
+- Datatable: `firehorse/datatable` renders `fh-dt` from `{ fields, rows }`.
   Field types: text, long, number, currency, percent, progress, select, status, multi,
   tags, date, check, rating, user, users, url, email, phone, link, attachment, formula,
   sparkline; add more with `FirehorseTable.defineType`. Listen for `fh:row-open` to
@@ -322,7 +322,7 @@ set the color and add `data-fh-surface`; never hand-pick text colors for it:
   `fh-play` (+ `--sm|--lg|--solid`, `aria-pressed` = playing), `fh-wave` (`data-peaks`,
   `data-fh-wave-style="mirror|bottom|line"`), `fh-scrub`, `fh-volume`, `fh-audio-btn`,
   `fh-eq`, `fh-tracks` + `fh-track`, `fh-captions`, `fh-line-reel`, `fh-mixer` + `fh-channel`,
-  `fh-meter-level`, `fh-params` + `fh-param`, `fh-stages`. Load `@rascode/firehorse/audio`
+  `fh-meter-level`, `fh-params` + `fh-param`, `fh-stages`. Load `firehorse/audio`
   to wire them; it sets `--p` (progress) and `--level` (live level). Use `data-fh-play`,
   `data-fh-wave`, `data-fh-time`, `data-fh-duration`, `data-fh-volume`, `data-fh-mute`,
   `data-fh-loop`, `data-fh-skip="10"`, `data-fh-speed`, `data-fh-playlist="#player"`,

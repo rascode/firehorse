@@ -1,5 +1,5 @@
 /* Bridges Radix data-state attributes to Firehorse looks. Import once:
- *   import "@rascode/firehorse-react/src/firehorse-react.css"; */
+ *   import "firehorse-react/src/firehorse-react.css"; */
 @layer fh.components {
   .fh-rx-overlay { position: fixed; inset: 0; background: var(--fh-color-scrim); }
   .fh-rx-dialog { position: fixed; inset: 0; margin: auto; block-size: fit-content; opacity: 1; translate: 0; z-index: 50; }

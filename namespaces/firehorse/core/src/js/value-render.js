@@ -1,6 +1,6 @@
 // Firehorse data display contract: the Values (VAL) parts as markup.
 //
-//   import { renderValue } from "@rascode/firehorse/values";
+//   import { renderValue } from "firehorse/values";
 //   renderValue({ key: "state", semanticType: "status" }, "running", "cell");
 //   // → <span class="fh-value fh-value--dot" data-tone="sky" data-fh="VAL-1.1"><span class="fh-badge fh-badge--dot"></span>Running</span>
 //

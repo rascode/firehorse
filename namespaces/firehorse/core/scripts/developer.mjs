@@ -153,13 +153,13 @@ ${list(b)}
   /** What ships in dist/, with sizes. The full build's sheets (admin, reveal) are listed in the --all build only. */
   bundles() {
     const files = [
-      ["dist/firehorse.css", "Core: every token, base, layout, component, design pattern and utility module.", "@import \"@rascode/firehorse/css\";"],
-      ["dist/firehorse.min.css", "The core, minified.", "@import \"@rascode/firehorse/min.css\";"],
-      ["dist/firehorse.compat.min.css", "The core lowered for 2022–23 browsers (no nesting, no light-dark()).", "@import \"@rascode/firehorse/compat.css\";"],
-      ["dist/full/admin.css", "Admin: app shell, environment selector, composer, dock. Load after the core. Full build.", "@import \"@rascode/firehorse/admin.css\";"],
-      ["dist/themes.css", "Every built-in theme in one sheet, for a theme select.", "@import \"@rascode/firehorse/themes.css\";"],
-      ["dist/icons.css", "The optional icon set.", "@import \"@rascode/firehorse/icons.css\";"],
-      ["dist/full/reveal.css", "reveal.js adapter for slide decks. Full build.", "@import \"@rascode/firehorse/full/reveal.css\";"],
+      ["dist/firehorse.css", "Core: every token, base, layout, component, design pattern and utility module.", "@import \"firehorse/css\";"],
+      ["dist/firehorse.min.css", "The core, minified.", "@import \"firehorse/min.css\";"],
+      ["dist/firehorse.compat.min.css", "The core lowered for 2022–23 browsers (no nesting, no light-dark()).", "@import \"firehorse/compat.css\";"],
+      ["dist/full/admin.css", "Admin: app shell, environment selector, composer, dock. Load after the core. Full build.", "@import \"firehorse/admin.css\";"],
+      ["dist/themes.css", "Every built-in theme in one sheet, for a theme select.", "@import \"firehorse/themes.css\";"],
+      ["dist/icons.css", "The optional icon set.", "@import \"firehorse/icons.css\";"],
+      ["dist/full/reveal.css", "reveal.js adapter for slide decks. Full build.", "@import \"firehorse/full/reveal.css\";"],
     ].filter(([f]) => existsSync(join(root, f)) && served(f));
     return `<div class="fh-table-wrap"><table class="fh-table">
   <thead><tr><th scope="col">File</th><th scope="col">What it is</th><th scope="col" class="fh-num">Size</th><th scope="col" class="fh-num">Gzipped</th></tr></thead>

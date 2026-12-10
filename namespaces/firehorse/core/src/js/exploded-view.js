@@ -12,8 +12,8 @@
  *   - Keys: on a callout, Arrow Up / Arrow Down select the layer above or
  *     below and move focus with it; Home and End go to the top and the bottom.
  *
- *   import "@rascode/firehorse/exploded-view";
- *   import { initExplodedView, selectLayer, selectedLayer } from "@rascode/firehorse/exploded-view";
+ *   import "firehorse/exploded-view";
+ *   import { initExplodedView, selectLayer, selectedLayer } from "firehorse/exploded-view";
  *
  * "fh:layer-select" fires on the view (detail: { index, layer }), where layer is
  * the li's data-layer ("tokens", "classes", "markup", "anatomy", "rendered")

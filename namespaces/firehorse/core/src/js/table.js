@@ -5,7 +5,7 @@
  * toolbar (TBL-1.2). Every cell goes through the data display contract (renderValue in the cell context), so a
  * status, a person or an amount looks the same here as in the datatable and the record table.
  *
- *   import { table, FieldsTable } from "@rascode/firehorse/table";
+ *   import { table, FieldsTable } from "firehorse/table";
  *   el.innerHTML = table(fields, rows, { caption: "Invoices" });   // static markup, for a server
  *   new FieldsTable(el, { fields, rows });                         // with the column display menu
  *   <div data-fh-table><script type="application/json">{ "fields": [...], "rows": [...] }</script></div>

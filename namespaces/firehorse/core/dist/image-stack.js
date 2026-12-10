@@ -15,8 +15,8 @@
  *     its details, a count, previous / next buttons and arrow keys. Escape or
  *     a click on the backdrop closes it, and focus goes back to the card.
  *
- *   import "@rascode/firehorse/image-stack";
- *   import { initImageStack, openImageViewer, closeImageStacks, fitImageStack } from "@rascode/firehorse/image-stack";
+ *   import "firehorse/image-stack";
+ *   import { initImageStack, openImageViewer, closeImageStacks, fitImageStack } from "firehorse/image-stack";
  *
  * A card's details come from its figcaption: .fh-image-stack__file and each
  * .fh-image-stack__meta. Set data-full on the link for a different full-size

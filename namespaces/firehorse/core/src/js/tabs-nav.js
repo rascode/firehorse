@@ -19,8 +19,8 @@
  * Only the nav's own scrollLeft is set, with no animation. It never calls
  * scrollIntoView, which can move the page as well.
  *
- *   import "@rascode/firehorse/tabs-nav";
- *   import { revealCurrentTab } from "@rascode/firehorse/tabs-nav";
+ *   import "firehorse/tabs-nav";
+ *   import { revealCurrentTab } from "firehorse/tabs-nav";
  */
 
 const SELECTOR = ".fh-tpl__nav > .fh-tabs";

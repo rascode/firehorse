@@ -21,8 +21,8 @@
  * real button, so focus stays on it after a toggle. Dispatch
  * `fh:fold-refresh` on a fold (or inside one) after its text changes.
  *
- *   import "@rascode/firehorse/fold";
- *   import { initFold, measureFold, setFoldOpen } from "@rascode/firehorse/fold";
+ *   import "firehorse/fold";
+ *   import { initFold, measureFold, setFoldOpen } from "firehorse/fold";
  */
 
 const SELECTOR = ".fh-fold";

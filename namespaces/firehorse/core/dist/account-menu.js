@@ -24,8 +24,8 @@
  *   Closing the menu puts it back on the main list. Each change fires `fh:account-panel` on the menu
  *   (detail: { panel, row }), where panel is the shown panel's name ("main" for the list).
  *
- *   import "@rascode/firehorse/account-menu";
- *   import { initAccountMenu, showAccountPanel } from "@rascode/firehorse/account-menu";
+ *   import "firehorse/account-menu";
+ *   import { initAccountMenu, showAccountPanel } from "firehorse/account-menu";
  *
  * A row with data-fh-now fills its value from the row's datetime attribute and data-fh-summary
  * (parts separated by |). The value is "Tue 17 Nov", or that date plus the parts joined
