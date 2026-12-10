@@ -1,6 +1,6 @@
 {
   "name": "firehorse-tokens",
-  "version": "1.0.0-beta.3",
+  "version": "1.0.0-beta.4",
   "description": "Firehorse design tokens in the W3C Design Tokens format (2025.10): tokens.json, its resolver for light, dark, density and theme levers, and a typed map by CSS variable.",
   "license": "MIT",
   "author": "Rascode (https://rascode.dev)",

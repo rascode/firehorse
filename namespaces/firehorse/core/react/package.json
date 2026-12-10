@@ -1,6 +1,6 @@
 {
   "name": "firehorse-react",
-  "version": "1.0.0-beta.3",
+  "version": "1.0.0-beta.4",
   "description": "Optional React components for Firehorse: Radix primitives for behavior, Firehorse classes for style.",
   "license": "MIT",
   "type": "module",
@@ -27,7 +27,7 @@
     "prepublishOnly": "npm run build"
   },
   "peerDependencies": {
-    "firehorse": ">=1.0.0-beta.1",
+    "firehorse": ">=1.0.0-beta.4",
     "react": ">=18",
     "react-dom": ">=18"
   },
@@ -40,7 +40,7 @@
     "radix-ui": "^1.4.0"
   },
   "devDependencies": {
-    "firehorse": "^1.0.0-beta.1",
+    "firehorse": "^1.0.0-beta.4",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
     "react": "^19.0.0",

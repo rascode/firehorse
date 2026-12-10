@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.0-beta.4
+
+### Minor Changes
+
+- 09a7903: Breaking (beta): `firehorse` drops the `firehorse/src/*` import and the `.js` twin of every module import (`firehorse/fold.js` is now only `firehorse/fold`; `firehorse/firehorse.js` is `firehorse/js`). The package's `main` and `types` fields are gone, because `import "firehorse"` has always meant the CSS. The npm package no longer swaps in raw source files in a development build. New: `firehorse/metrics` and `firehorse-js/metrics` (metric tiles), types for every JavaScript module, and `public-api.json`, the list of every name Firehorse promises to keep (see PUBLIC-API.md). Every module that sets itself up on load is now marked as having side effects, so a bundler keeps `import "firehorse-js/datatable"`.
+
 ## Unreleased
 
 - **One sheet per area:** the package ships `tokens.css`, `colors.css`, `reset.css`, `base.css`, `typography.css`, `layout.css`, `grid.css` (only `fh-grid` and `fh-cols`), `components.css`, `patterns.css`, `utilities.css` and one `components/<group>.css` per component group (`firehorse/components/forms.css`), beside the bundled `firehorse.css`. Each sheet is a slice of the public build, so held parts stay out, and each opens with the full layer order, so the sheets load in any order. `colors.css` keeps the color tokens (picked by their token type) and the numbers the adaptive tones read. Loaded together, tokens through utilities render the same as `firehorse.css`. The build makes them (`scripts/builds.mjs` `AREAS`); `test/builds.test.mjs` checks each one.
