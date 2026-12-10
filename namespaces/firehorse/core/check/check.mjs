@@ -34,7 +34,7 @@
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { dirname, join } from "node:path";
+import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parse } from "node-html-parser";
 
@@ -43,7 +43,7 @@ import { testsOf } from "../scripts/linters/tests-of.mjs";
 import { auditPages, classGroups, firehorseClasses } from "../scripts/conformance.mjs";
 import { loadMatchData } from "../scripts/match.mjs";
 
-const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+import { root } from "../scripts/package-root.mjs";
 
 /** RIIG check kinds that read CSS text, so they apply to a draft. */
 export const DRAFT_KINDS = [
@@ -368,6 +368,8 @@ function conformanceFindings(html, name, base) {
   return out;
 }
 
+// firehorse-audit ships beside this file (the repo, firehorse-cli and firehorse-mcp), not in the firehorse package.
+const AUDIT = fileURLToPath(new URL("../scripts/audit.mjs", import.meta.url));
 const AUDIT_SEVERITY = { unknown: "error", mismatch: "error", retired: "error", untagged: "warn", "no-id": "info", "custom-inside": "info" };
 
 function indexFindings(html, name, base) {
@@ -376,7 +378,7 @@ function indexFindings(html, name, base) {
   let report;
   try {
     writeFileSync(file, html);
-    report = JSON.parse(execFileSync(process.execPath, [join(base, "scripts/audit.mjs"), file, "--json"], { encoding: "utf8", cwd: dir, maxBuffer: 32 << 20 }));
+    report = JSON.parse(execFileSync(process.execPath, [AUDIT, file, "--json"], { encoding: "utf8", cwd: dir, maxBuffer: 32 << 20 }));
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }

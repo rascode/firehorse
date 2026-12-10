@@ -9,13 +9,13 @@
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import * as z from "zod/v4";
-import { existsSync, readFileSync } from "node:fs";
-import { dirname, join } from "node:path";
+import { existsSync, readFileSync, realpathSync } from "node:fs";
+import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { loadMatchData, matchComponents } from "../scripts/match.mjs";
 import { checkDraft, formatCheck, stateHints } from "../check/check.mjs";
-import { tokens as flatTokens } from "../dist/tokens.js";
-const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+import { importFromRoot, root } from "../scripts/package-root.mjs";
+const { tokens: flatTokens } = await importFromRoot("dist/tokens.js");
 const pkg = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
 
 const loadJson = (rel) => JSON.parse(readFileSync(join(root, rel), "utf8"));
@@ -328,7 +328,8 @@ async function main() {
   await server.connect(transport);
 }
 
-const isMain = process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1];
+// realpathSync: npm starts a command through a link in node_modules/.bin, and argv[1] is that link.
+const isMain = process.argv[1] && realpathSync(process.argv[1]) === fileURLToPath(import.meta.url);
 if (isMain) {
   main().catch((err) => {
     console.error(err);

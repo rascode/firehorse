@@ -1,10 +1,9 @@
 // The Index the specimens read, in a file of its own so the shipped checker (scripts/conformance.mjs) reads it
 // without importing the site builder behind scripts/specimen.mjs.
 import { existsSync, readFileSync } from "node:fs";
-import { dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
+import { join } from "node:path";
 
-const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+import { root } from "./package-root.mjs";
 
 /** The Index the specimens read: every family with status and tier (gen-index.mjs); null before a full build. */
 export const readIndex = () => {

@@ -16,12 +16,12 @@
 //   npx firehorse-theme ./themes/appaloosa.json --out dist
 //
 // Fails (exit 1) when a theme's text or accent drops below WCAG AA.
-import { readFileSync, writeFileSync, readdirSync, mkdirSync, existsSync } from "node:fs";
+import { readFileSync, writeFileSync, readdirSync, mkdirSync, existsSync, realpathSync } from "node:fs";
 import { join, dirname, basename, resolve as resolvePath } from "node:path";
 import { fileURLToPath } from "node:url";
 import { ladder, roleTokenNames } from "./type-scale.mjs";
 
-const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+import { inFirehorse, root } from "./package-root.mjs";
 const strip = (s) => s.replace(/\/\*[\s\S]*?\*\//g, "");
 const read = (f) => strip(readFileSync(join(root, "src/tokens", f), "utf8"));
 const decls = (block) => [...block.matchAll(/(--fh-[\w-]+)\s*:\s*([^;]+);/g)].map((m) => [m[1], m[2].replace(/\s+/g, " ").trim()]);
@@ -285,13 +285,19 @@ ${pad(fallback).replace(/^ {4}/gm, "      ")}
 }
 
 /* —— CLI ———————————————————————————————————————————————————— */
-const isMain = process.argv[1] && resolvePath(process.argv[1]) === fileURLToPath(import.meta.url);
+// realpathSync: npm starts a command through a link in node_modules/.bin, and argv[1] is that link.
+const isMain = process.argv[1] && realpathSync(process.argv[1]) === fileURLToPath(import.meta.url);
 if (isMain) {
   const args = process.argv.slice(2);
   const outIdx = args.indexOf("--out");
   const outDir = outIdx >= 0 ? args[outIdx + 1] : null;
-  const files = args.filter((a, i) => a.endsWith(".json") && i !== outIdx + 1);
+  const files = args.filter((a, i) => a.endsWith(".json") && (outIdx < 0 || i !== outIdx + 1));
+  // With no theme file, the repo rebuilds its own themes; an installed firehorse-theme never writes into firehorse.
   const repoMode = files.length === 0;
+  if (repoMode && !inFirehorse) {
+    console.error("usage: firehorse-theme <theme.json …> [--out dir]");
+    process.exit(2);
+  }
   const srcDir = join(root, "src/themes");
   const list = repoMode ? readdirSync(srcDir).filter((f) => f.endsWith(".json") && !f.startsWith("_")).sort().map((f) => join(srcDir, f)) : files.map((f) => resolvePath(f));
   const manifests = [];

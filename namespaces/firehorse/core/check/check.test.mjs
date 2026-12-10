@@ -124,9 +124,12 @@ try {
   expect(stateHints("TBL", stage)?.build.some((b) => b.state === "empty"), "an npm install still hints TBL's empty state");
 } finally { rmSync(stage, { recursive: true, force: true }); }
 
+// firehorse ships the rules (data); firehorse-cli ships the checker and the firehorse-check command.
 const pkg = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
-for (const f of ["check/check.mjs", "check/cli.mjs", "check/rules.json", "scripts/conformance.mjs", "scripts/linters/checks.mjs", "scripts/linters/css-context.mjs"]) expect(pkg.files.includes(f), `package.json files lacks ${f}`);
-expect(pkg.bin["firehorse-check"] === "check/cli.mjs", "bin firehorse-check");
+expect(pkg.files.includes("check/rules.json"), "package.json files lacks check/rules.json");
+const cliPkg = JSON.parse(readFileSync(join(root, "../cli/package.json"), "utf8"));
+for (const f of ["check/check.mjs", "check/cli.mjs", "scripts/conformance.mjs", "scripts/linters/checks.mjs", "scripts/linters/css-context.mjs"]) expect(cliPkg.files.includes(f), `firehorse-cli files lacks ${f}`);
+expect(cliPkg.bin["firehorse-check"] === "check/cli.mjs", "firehorse-cli bin firehorse-check");
 
 if (errors.length) {
   console.error(`✗ check: ${errors.length} failed\n  ${errors.join("\n  ")}`);

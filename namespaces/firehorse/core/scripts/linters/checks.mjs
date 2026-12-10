@@ -1,7 +1,9 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { exempt, finding } from "./css-context.mjs";
-import * as VALUES from "../../src/js/values.js";
+import { importFromRoot } from "../package-root.mjs";
+
+const VALUES = await importFromRoot("src/js/values.js");
 
 /**
  * Run one rule's check against CSS context.

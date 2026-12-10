@@ -157,7 +157,7 @@ or adapt a block. Parts (`fh-card__title`), layout primitives (`fh-vcluster`,
 doesn't have gets `data-fh="local:<name>"`, never an invented ID: that marks it
 as deliberate custom work and puts it on the list of components to add.
 
-Check a page with `npx firehorse-audit <file | folder | url>`. It reports
+Check a page with `npx firehorse-cli audit <file | folder | url>`. It reports
 untagged component roots (and names their ID), tags that disagree with their
 classes, retired or unknown IDs, and elements that aren't connected to
 Firehorse at all. `--fix` writes the missing tags; `--json` is for you.
@@ -263,7 +263,7 @@ switches the theme and remembers it (`localStorage["fh-theme"]`):
 
 To make a theme, write `themes/<name>.json` (see `src/themes/_template.json`) with
 `config`, `color` (`neutral` hue/chroma, `accent`/`accentHover`/`accentText`/`onAccent`
-as `{ light, dark }`), `font` and `tokens`, then `npx firehorse-theme themes/<name>.json`.
+as `{ light, dark }`), `font` and `tokens`, then `npx firehorse-cli theme themes/<name>.json`.
 It writes `themes/<name>.css` and fails if text or accent drops below AA. Never
 hand-edit a generated theme CSS file.
 
@@ -298,7 +298,7 @@ Public component knobs: `--fh-button-bg`, `--fh-button-fg`, `--fh-button-border`
 Read `agent/schema.md`. In short: put `data-schema` on components that hold
 real content (`breadcrumb`, `faq`, `offers`, `service`, `review`, `howto`,
 `person`, `article`), hand-write one `Organization` with an `@id` in
-`<head>`, then run `npx firehorse-schema <file.html> --write`. Never mark
+`<head>`, then run `npx firehorse-cli schema <file.html> --write`. Never mark
 demo or sample content, never invent reviews or ratings, and never
 hand-edit the generated `#fh-schema` block.
 
@@ -354,14 +354,14 @@ chrome yourself from these rules.
 ## Self-check before you finish
 
 - [ ] Check the draft before you commit it: the MCP tool `check` (send `html`, `css` or both) or
-      `npx firehorse-check <file.html | file.css>`. It runs the RIIG rules, class conformance and the
+      `npx firehorse-cli check <file.html | file.css>`. It runs the RIIG rules, class conformance and the
       Index audit, and gives each finding its exact fix. Apply them until it reports 0 errors.
 - [ ] No hex / rgb / px spacing in your CSS
 - [ ] No viewport-width media queries
 - [ ] Every class is `fh-*` (or your own app-prefixed class with token-only values)
 - [ ] `<head>` declares the design system (`<meta name="design-system">` and `<link rel="design-system">`)
-- [ ] Every component root has `data-fh`; custom blocks are `data-fh="local:<name>"`; `npx firehorse-audit` is clean
+- [ ] Every component root has `data-fh`; custom blocks are `data-fh="local:<name>"`; `npx firehorse-cli audit` is clean
 - [ ] One accent per view
 - [ ] Narrow the container to ~320px: nothing overflows
 - [ ] Tab through: every control shows focus
-- [ ] `npx firehorse-schema <file.html>` passes (real content marked with `data-schema`, nothing invented)
+- [ ] `npx firehorse-cli schema <file.html>` passes (real content marked with `data-schema`, nothing invented)

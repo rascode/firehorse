@@ -3762,7 +3762,7 @@ One root colour in, a balanced family out. Set `--fh-root` on any element and Fi
 
 ### MCP server
 
-Phase 1 free guide tools over stdio: list and search the Index, fetch markup and tokens, read the agent rules, compose a page. No network. Install the package, then point Claude Code, Claude Desktop or Cursor at `npx firehorse-mcp`.
+Phase 1 free guide tools over stdio: list and search the Index, fetch markup and tokens, read the agent rules, compose a page. No network. Point Claude Code, Claude Desktop or Cursor at `npx -y firehorse-mcp`; npx fetches the firehorse-mcp package the first time.
 
 ```html
 <figure class="fh-window">

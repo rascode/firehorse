@@ -78,11 +78,11 @@ already has it, and the React components render it. Custom blocks you build
 yourself get `data-fh="local:<name>"`.
 
 ```sh
-npx firehorse-audit dist/            # a build folder, a file, or a URL
-npx firehorse-audit dist/ --fix      # write the missing tags, rewrite retired IDs
-npx firehorse-audit dist/ --strict --min 95 --json   # for CI and agents
-npx firehorse-audit https://example.com --crawl 25 --report md   # a deployed site, as an action report
-npx firehorse-mcp                    # MCP guide tools (Index, tokens, compose)
+npx firehorse-cli audit dist/            # a build folder, a file, or a URL
+npx firehorse-cli audit dist/ --fix      # write the missing tags, rewrite retired IDs
+npx firehorse-cli audit dist/ --strict --min 95 --json   # for CI and agents
+npx firehorse-cli audit https://example.com --crawl 25 --report md   # a deployed site, as an action report
+npx -y firehorse-mcp                 # MCP guide tools (Index, tokens, compose)
 ```
 
 Every finding becomes an action, split by who does it (the app or Firehorse)
@@ -206,7 +206,7 @@ React: `<ThemeSelect />` and `useFirehorseTheme()` in `firehorse-react`.
 ```
 
 ```sh
-npx firehorse-theme themes/appaloosa.json   # → themes/appaloosa.css
+npx firehorse-cli theme themes/appaloosa.json   # → themes/appaloosa.css
 ```
 
 The compiler expands each `config` choice from the same presets the attributes use (`tokens/config.css`), tints the neutral ramp, re-derives every semantic role against the new palette, and fails if any text, accent or on-accent pair drops below WCAG AA in either scheme. `config` keys: `avatar`, `card`, `cardMedia`, `cardContent`, `button`, `chip`, `radius`, `density`, `table`. `tokens` takes any other `--fh-*` value.
@@ -240,8 +240,8 @@ Mark components that hold real content with `data-schema`, then generate and che
 ```
 
 ```sh
-npx firehorse-schema dist/index.html --write   # writes <script type="application/ld+json" id="fh-schema">
-npx firehorse-schema dist/index.html           # CI: exits 1 if JSON-LD is invalid or doesn't match the page
+npx firehorse-cli schema dist/index.html --write   # writes <script type="application/ld+json" id="fh-schema">
+npx firehorse-cli schema dist/index.html           # CI: exits 1 if JSON-LD is invalid or doesn't match the page
 ```
 
 Supported: `breadcrumb` → BreadcrumbList, `faq` → FAQPage, `offers` → Service + Offer, `service` → Service, `review` → Review, `howto` → HowTo, `person` → Person, `article` → Article. Hand-write one `Organization` with an `@id` in `<head>` and generated nodes link to it. Full mapping: [`schema/mappings.json`](schema/mappings.json) and [`agent/schema.md`](agent/schema.md).
