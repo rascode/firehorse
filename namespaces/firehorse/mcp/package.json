@@ -1,6 +1,6 @@
 {
   "name": "firehorse-mcp",
-  "version": "1.0.0-beta.2",
+  "version": "1.0.0-beta.3",
   "description": "The Firehorse MCP server: your agent looks up real Firehorse components, tokens and rules instead of inventing markup.",
   "license": "MIT",
   "author": "Rascode (https://rascode.dev)",
@@ -42,7 +42,7 @@
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.2",
-    "firehorse": "^1.0.0-beta.2",
+    "firehorse": "^1.0.0-beta.3",
     "node-html-parser": "^7.0.1",
     "zod": "^4.6.7"
   },

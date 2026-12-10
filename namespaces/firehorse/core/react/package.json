@@ -1,6 +1,6 @@
 {
   "name": "firehorse-react",
-  "version": "1.0.0-beta.2",
+  "version": "1.0.0-beta.3",
   "description": "Optional React components for Firehorse: Radix primitives for behavior, Firehorse classes for style.",
   "license": "MIT",
   "type": "module",
