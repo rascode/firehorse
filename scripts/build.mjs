@@ -9,22 +9,14 @@ import { execFileSync } from "node:child_process";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 
-// RIIG rules come from Helm: refresh site/riig-rules.json first (keeps the committed export when Helm is unreachable).
-execFileSync(process.execPath, [join(root, "scripts/export-riig.mjs")], { stdio: "inherit" });
-// Each piece's level comes from Helm (thread 11, idea 354): write it into schema/composition.json before the Index reads it.
-execFileSync(process.execPath, [join(root, "scripts/export-composition.mjs")], { stdio: "inherit" });
-// Books the RIIG cites, from the library (site/data/books.json), for the book pages under /references/books/.
-execFileSync(process.execPath, [join(root, "scripts/export-books.mjs")], { stdio: "inherit" });
+// The build reads only files in this repo. Data that Helm owns (RIIG rules, levels, gates, states, unit pages, books,
+// component areas) is committed here and refreshed by `npm run helm:export`, which runs where Helm can be read and
+// arrives as a pull request. Nothing in a build reads a database.
+
 // Dependency gate: only approved packages, and src imports nothing from outside Firehorse.
 execFileSync(process.execPath, [join(root, "scripts/check-deps.mjs")], { stdio: "inherit" });
 // Edge gate: syntax Turbopack can't parse (scroll-state(), ::scroll-marker, :stuck) stays in src/edge/.
 execFileSync(process.execPath, [join(root, "scripts/check-edge.mjs")], { stdio: "inherit" });
-// Build gates from Helm: refresh site/gates.json now; they are checked once the Index is written (below).
-execFileSync(process.execPath, [join(root, "scripts/export-gates.mjs")], { stdio: "inherit" });
-// Every public unit's states (ST2): the States section of each unit page and the states the agent docs list.
-execFileSync(process.execPath, [join(root, "scripts/export-states.mjs")], { stdio: "inherit" });
-// Every public unit's page data (ST3): the rest of the unit page template's ten sections, and the rules' examples.
-execFileSync(process.execPath, [join(root, "scripts/export-unit-pages.mjs")], { stdio: "inherit" });
 // The public part of the two exports (live families only) that firehorse-match and match_component read in an npm install.
 execFileSync(process.execPath, [join(root, "scripts/export-match-data.mjs")], { stdio: "inherit" });
 const src = join(root, "src");
@@ -65,9 +57,6 @@ const sizes = {};
 // Index, so the Index is written first, straight from the docs pages (gen-index --dist: the two index.json files,
 // no ledger, no agent docs). That keeps `npm run build` working on a clean dist.
 execFileSync(process.execPath, [join(root, "scripts/gen-index.mjs"), "--dist"], { stdio: "inherit" });
-// The component areas beside the Index (C6e): rules, states, composition, tagged versions, facets and Pro of every live
-// unit, for the public reads at the edge (keeps the committed dist/areas.json when Helm or the server build is absent).
-execFileSync(process.execPath, [join(root, "scripts/export-areas.mjs")], { stdio: "inherit" });
 // Build gates: every live page resolves to a template (by depth in the level tree, else by page type; the family
 // pages come from the Index just written), every page on disk is in Helm, every live family has a semantic type.
 execFileSync(process.execPath, [join(root, "scripts/check-gates.mjs")], { stdio: "inherit" });
