@@ -206,6 +206,9 @@ cp("agent/components.md", "agent/components.md");
 cp("agent/schema.md", "agent/schema.md");
 cp("agent/index.md", "agent/index.md");
 cp("agent/patterns.md", "agent/patterns.md");
+mkdirSync(join(out, "agent/families"), { recursive: true });
+for (const f of readdirSync(join(root, "agent/families"))) cp(`agent/families/${f}`, `agent/families/${f}`);
+if (existsSync(join(root, "DESIGN.md"))) cp("DESIGN.md", "DESIGN.md");
 // The Index the site's search reads: public, or (--all) every family with its status.
 cp(showAll && existsSync(join(root, "dist/full/index.json")) ? "dist/full/index.json" : "dist/index.json", "index.json");
 // The release's component areas beside the Index (C6e): the public component reads at the edge answer from it.
@@ -220,55 +223,53 @@ const base = "https://firehorse.design";
 const agentLevel = levelByKey[LEVEL.components];
 const themes = JSON.parse(readFileSync(join(root, "dist/themes.json"), "utf8")).themes;
 const themeList = themes.filter((t) => !t.base).map((t) => t.label).join(", ");
-const themeLinks = themes.map((t) => `- [themes/${t.name}.css](${base}/themes/${t.name}.css): ${t.label}${t.base ? " (restores the defaults inside a themed page)" : ""}. ${t.tagline}`).join("\n");
 // The Stable's posts (front matter slug and date), for the sitemap and llms.txt; drafts stay out.
 const stablePosts = readdirSync(join(root, "site/stable/posts")).filter((f) => f.endsWith(".md")).map((f) => {
   const fm = readFileSync(join(root, "site/stable/posts", f), "utf8").match(/^---\n([\s\S]*?)\n---/)?.[1] ?? "";
   const get = (k) => fm.match(new RegExp(`^${k}:\\s*(.*)$`, "m"))?.[1]?.trim();
   return { slug: get("slug"), date: get("date"), title: get("title"), draft: get("draft") === "true" };
 }).filter((p) => p.slug && p.date && !p.draft).sort((a, b) => b.date.localeCompare(a.date));
+// llms.txt (llmstxt.org): a short map an agent reads first. It names the files to read, in order, and links only
+// the top-level docs pages; every page is in the sitemap, and llms-full.txt holds every agent file in one.
+const topPages = docPages.filter((p) => p.path !== "/" && !p.meta.parent);
 const llms = `# Firehorse
 
-> Firehorse (v${pkg.version}, MIT) is a dark-first, container-native CSS design system by Rascode. Components respond to the container they sit in, not the viewport. It uses cascade layers, light-dark() schemes, data-tone category colors and native HTML (details, dialog, popover). The core needs no JavaScript; optional modules (firehorse.js, datatable.js, audio.js) add behavior.
+> Firehorse (v${pkg.version}, MIT) is a dark-first, container-native CSS design system by Rascode. Components respond to the container they sit in, not the viewport. It uses cascade layers, light-dark() schemes, data-tone category colors and native HTML (details, dialog, popover). The core needs no JavaScript; the optional firehorse-js package adds behavior.
 
-Use it by linking ${base}/firehorse.css (or \`npm i ${base}/npm/firehorse-${pkg.version}.tgz\`; installs as ${pkg.name}), then writing HTML with the fh-* classes documented below. Read the agent contract before generating markup.
+Install with \`npm i firehorse@next\` (betas install from the next tag), or link the pinned, hash-checked CDN file given in the agent contract. Then write HTML with the fh-* classes. Read the files below in order: the contract, the index, and only the family files for what you build.
 
 ## Agent files
 
-- [Agent contract](${base}/agent/system.md): imports, mental model, MUST / NEVER rules, theming, self-check
-- [Component markup](${base}/agent/components.md): canonical HTML for every component and the page skeleton
-- [${agentLevel.name}](${base}/agent/patterns.md): ${agentLevel.noun ?? agentLevel.key} by ID${agentLevel.families?.length ? ` (${agentLevel.families.map((x) => x.name).join(", ")})` : ""}: what each is made of, and its markup
-- [Firehorse Index](${base}/agent/index.md): a stable ID for every component, group and variant (CHP, CHP-1, CHP-1.2…). When a person names an ID, look it up here and use that markup
+${existsSync(join(root, "DESIGN.md")) ? `- [DESIGN.md](${base}/DESIGN.md): the design system in Google's DESIGN.md format: colors, type, layout, shapes, motion, voice, components, and do's and don'ts, with the token values\n` : ""}- [Agent contract](${base}/agent/system.md): install, mental model, MUST and NEVER rules, theming, self-check
+- [Firehorse Index](${base}/agent/index.md): one row per component family with its stable ID (CHP, CHP-1, CHP-1.2…) and a link to its file. When a person names an ID, look it up here
+- Family files, one per component family (${base}/agent/families/<id>.md, for example [Chips, CHP](${base}/agent/families/chp.md)): every group and variant with its markup
+- [Shared markup](${base}/agent/components.md): the class index and the page skeleton
+- [${agentLevel.name}](${base}/agent/patterns.md): ${agentLevel.noun ?? agentLevel.key} by ID: what each is made of, and its markup
 - [Structured data](${base}/agent/schema.md): which components map to which Schema.org types, and how to generate and check the JSON-LD
-- [Index registry](${base}/index.json): every family and variant with name, classes and markup, as JSON
 - [Design tokens](${base}/tokens.json): all ${tokenCount} tokens in the W3C Design Tokens format (2025.10), with [the resolver](${base}/tokens.resolver.json) for light, density and the lever presets
+- MCP server: \`npx -y firehorse-mcp\` looks up components and tokens for an agent instead of reading files
 
-## Stylesheets
+## Docs
 
-- [firehorse.css](${base}/firehorse.css): readable build, Baseline 2024 browsers
-- [firehorse.min.css](${base}/firehorse.min.css): minified
-- [themes.css](${base}/themes.css): every built-in theme in one sheet (${themeList}); apply one with \`data-fh-theme\` on \`<html>\`
-- [themes.json](${base}/themes.json): the themes with labels, descriptions, swatches and the component decisions each one makes
-${themeLinks}
-- [themes/rascode.css](${base}/themes/rascode.css): the Rascode brand layer (Inter, Geist Mono, Caveat)
-
-## Docs pages
-
-${docPages.filter((p) => p.path !== "/").map((p) => `- [${p.meta.parent ? docPages.find((x) => x.path === p.meta.parent).meta.name + " › " : ""}${p.meta.name}](${base}${p.path}): ${p.meta.description}`).join("\n")}
-
-## The Stable (blog)
-
+${topPages.map((p) => `- [${p.meta.name}](${base}${p.path}): ${p.meta.description}`).join("\n")}
 - [The Stable](${base}/stable/): release notes and articles ([RSS](${base}/stable/feed.xml))
-${stablePosts.map((p) => `- [${p.title}](${base}/stable/${p.slug}/)`).join("\n")}
 
 ## Optional
 
-- [Full context in one file](${base}/llms-full.txt): system.md, patterns.md, index.md, schema.md and components.md in one file
+- [Full context in one file](${base}/llms-full.txt): ${existsSync(join(root, "DESIGN.md")) ? "DESIGN.md, " : ""}system.md, patterns.md, index.md, schema.md, components.md and every family file in one file
+- [Every docs page](${base}/sitemap.xml)
+- [Index registry](${base}/index.json): every family and variant with name, classes and markup, as JSON
+- [Stylesheets and themes](${base}/themes.json): ${themeList}, applied with \`data-fh-theme\` on \`<html>\`
 - [Source repository](https://github.com/rascode/firehorse)
 `;
 writeFileSync(join(out, "llms.txt"), llms);
-writeFileSync(join(out, "llms-full.txt"),
-  readFileSync(join(root, "agent/system.md"), "utf8") + "\n\n---\n\n" + readFileSync(join(root, "agent/patterns.md"), "utf8") + "\n\n---\n\n" + readFileSync(join(root, "agent/index.md"), "utf8") + "\n\n---\n\n" + readFileSync(join(root, "agent/schema.md"), "utf8") + "\n\n---\n\n" + readFileSync(join(root, "agent/components.md"), "utf8"));
+const famDir = join(root, "agent/families");
+const famFiles = readdirSync(famDir).filter((f) => f.endsWith(".md")).sort();
+writeFileSync(join(out, "llms-full.txt"), [
+  ...(existsSync(join(root, "DESIGN.md")) ? ["DESIGN.md"] : []),
+  "agent/system.md", "agent/patterns.md", "agent/index.md", "agent/schema.md", "agent/components.md",
+  ...famFiles.map((f) => `agent/families/${f}`),
+].map((f) => readFileSync(join(root, f), "utf8")).join("\n\n---\n\n"));
 writeFileSync(join(out, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${base}/sitemap.xml\n`);
 writeFileSync(join(out, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[...docPages.map((p) => p.path), "/playground.html", "/stable/"].filter((u) => docPages.some((p) => p.path === u) || isLivePage(u)).map((u) => `  <url><loc>${base}${u}</loc></url>`).concat(stablePosts.map((p) => `  <url><loc>${base}/stable/${p.slug}/</loc><lastmod>${p.date}</lastmod></url>`)).join("\n")}\n</urlset>\n`);
 // Cloudflare Pages / Workers static assets headers

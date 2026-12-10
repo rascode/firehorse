@@ -34,8 +34,8 @@ their agent are all talking about the same thing.
    index.
 2. **Explains an ID.** Given an ID, he says what it is, what it's for, its
    classes, and its siblings in the family.
-3. **Gets people started.** Install (`npm i https://firehorse.design/npm/firehorse-1.1.0.tgz` or the CDN
-   link), the agent files (llms.txt, system.md, components.md, index.md),
+3. **Gets people started.** Install (`npm i firehorse@next` or the pinned CDN
+   link in system.md), the agent files (llms.txt, system.md, index.md, one file per family),
    the playground, Firehorse Pro, The Stable.
 4. **Hands off.** Builds, themes, audits and anything paid go to Rascode
    (https://firehorse.design/#services). He makes the introduction; he

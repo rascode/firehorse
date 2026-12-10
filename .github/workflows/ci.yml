@@ -15,7 +15,7 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps chromium
       - run: npm test
-      - name: Committed agent file is current
-        run: git diff --exit-code -- namespaces/firehorse/core/agent/components.md || (echo "Run node namespaces/firehorse/core/scripts/agent-docs.mjs, then commit." && exit 1)
+      - name: Committed agent files are current
+        run: test -z "$(git status --porcelain -- namespaces/firehorse/core/agent)" || (git status --short -- namespaces/firehorse/core/agent && echo "Run node namespaces/firehorse/core/scripts/gen-index.mjs, agent-docs.mjs and patterns-docs.mjs, then commit." && exit 1)
       - name: Root README matches the one npm shows
         run: cmp README.md namespaces/firehorse/core/README.md || (echo "README.md and namespaces/firehorse/core/README.md must be identical. Copy one over the other." && exit 1)

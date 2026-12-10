@@ -1,40 +1,44 @@
 # Firehorse — agent contract
 
-> Firehorse is a dark-first, container-native CSS design system (v1.1, MIT).
-> Read this file before writing any markup or CSS with it. Component markup
-> lives in [`components.md`](components.md). Every token is in
+> Firehorse is a dark-first, container-native CSS design system (v1.0.0-beta.4, MIT).
+> Read this file before writing any markup or CSS with it. Then look up what you
+> build in [`index.md`](index.md) (one row per component family, with its ID) and
+> read only that family's file, [`families/<id>.md`](families/chp.md), for its
+> markup. Shared markup (page skeleton, class index) is in
+> [`components.md`](components.md). Every token is in
 > [`tokens.json`](https://firehorse.design/tokens.json) (W3C Design Tokens format 2025.10; the CSS variable is
 > `$extensions["design.firehorse"].var`), with light, density and the lever presets in
 > [`tokens.resolver.json`](https://firehorse.design/tokens.resolver.json).
 
-kind: system-index · version: 1.1.0 · package: `firehorse`
+kind: system-index · version: 1.0.0-beta.4 · package: `firehorse`
 home: https://firehorse.design · source: https://github.com/rascode/firehorse
 
 ## Install
 
+Pin the version. The CDN link carries an integrity hash, so the browser loads this exact file or nothing:
+
 ```html
-<link rel="stylesheet" href="https://firehorse.design/firehorse.css">
-<!-- optional: the built-in themes (Mustang, Friesian, Akhal-Teke), after the core -->
-<link rel="stylesheet" href="https://firehorse.design/themes.css">
-<!-- optional brand layer -->
-<link rel="stylesheet" href="https://firehorse.design/themes/rascode.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/firehorse@1.0.0-beta.4/dist/firehorse.min.css" integrity="sha384-lHFHIEFC/8Kc/5X+aKlWr7rKdWY7BrlT93UmJkFiiq80Qp1yRMMRUzzvqaYPsGXS" crossorigin="anonymous">
+```
+
+From npm (betas install from the `next` tag):
+
+```sh
+npm i firehorse@next
 ```
 
 ```js
-import "firehorse";              // dist/firehorse.css (modern browsers)
-import "firehorse/compat.css";   // lowers nesting + light-dark() for 2022–23 browsers
-import "firehorse/themes.css";            // every built-in theme
+import "firehorse";                      // dist/firehorse.css (modern browsers)
+import "firehorse/compat.css";           // lowers nesting + light-dark() for 2022–23 browsers
+import "firehorse/themes.css";           // every built-in theme (Mustang, Friesian, Akhal-Teke)
 import "firehorse/themes/friesian.css";  // or just the one you use
-import { tokens } from "firehorse/tokens";
+import "firehorse/tokens.css";           // or one sheet per area: tokens first, then what you need
+import "firehorse/components/forms.css";
 ```
 
-Through the Rascode design library (installable from GitHub):
-
-```js
-// npm i github:rascode/design
-import "@rascode/design-system/firehorse";                    // CSS + tokens
-import "@rascode/design-system/firehorse/themes/rascode.css";
-```
+Optional packages beside it: `firehorse-js` (behavior: data tables, folds, menus), `firehorse-react`,
+`firehorse-tokens` (tokens and the resolver as data), `firehorse-data` (semantic types and display rules),
+`firehorse-cli` (`npx firehorse-cli check page.html`) and `firehorse-mcp` (`npx -y firehorse-mcp`, the agent server).
 
 Browser floor for the default build: Chrome/Edge 123, Firefox 128, Safari 17.5.
 
@@ -57,7 +61,7 @@ Browser floor for the default build: Chrome/Edge 123, Firefox 128, Safari 17.5.
 ## Priority order when making a decision
 
 1. Accessibility and keyboard behavior
-2. An existing `fh-*` component or design pattern (see components.md)
+2. An existing `fh-*` component or design pattern (see index.md, then its family file)
 3. Layout primitives (`fh-vcluster`, `fh-hcluster`, `fh-grid`, `fh-split`)
 4. Semantic tokens
 5. New CSS (last resort, and only with tokens)
@@ -68,7 +72,7 @@ Browser floor for the default build: Chrome/Edge 123, Firefox 128, Safari 17.5.
 <head>
   …
   <!-- Required: the design system this page is built on (audits and agents read it). -->
-  <meta name="design-system" content="firehorse@1.1.0">
+  <meta name="design-system" content="firehorse@1.0.0-beta.4">
   <link rel="design-system" href="https://firehorse.design/index.json">
 </head>
 <body>
@@ -97,7 +101,7 @@ same height.
 ## MUST
 
 1. **fh-classes-only** — Style with `fh-*` classes and `data-*` attributes from
-   components.md. Do not invent component class names.
+   the family files and components.md. Do not invent component class names.
 2. **tokens-only** — Colors, spacing, radius, type and motion come from
    `--fh-*` tokens. Never write a hex, `rgb()` or a raw pixel spacing value in
    product CSS.
@@ -150,8 +154,8 @@ KC (the Firehorse guide, [kc.md](kc.md)) turns plain descriptions into IDs.
 ### data-fh: the reference on the page
 
 Every component root you ship carries `data-fh="<ID>"`: the variant when you
-know it (`data-fh="EYE-5.2"`), else the group or family (`data-fh="BTN"`).
-The markup in index.md and components.md already has it; keep it when you copy
+know it (`data-fh="EYE-5.2"`, the segmented eyebrow pill), else the group or family (`data-fh="BTN"`, buttons).
+The markup in the family files and components.md already has it; keep it when you copy
 or adapt a block. Parts (`fh-card__title`), layout primitives (`fh-vcluster`,
 `fh-grid`) and utilities need none. Something you had to build that Firehorse
 doesn't have gets `data-fh="local:<name>"`, never an invented ID: that marks it
