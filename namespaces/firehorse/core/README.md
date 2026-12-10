@@ -116,7 +116,7 @@ Copy the markup for any component from [firehorse.design/components](https://fir
 
 ## Agents
 
-**The MCP server ships in the package.** Connect the server, and your agent looks up real components and tokens instead of inventing markup. In Claude Code, run:
+**The MCP server ships inside the `firehorse` package.** There is no separate MCP package on npm yet. Connect the server, and your agent looks up real components and tokens instead of inventing markup. In Claude Code, run:
 
 ```sh
 claude mcp add firehorse -- npx -y -p firehorse firehorse-mcp
@@ -148,7 +148,7 @@ Install `firehorse`, then run each command with `npx`. Without a local install, 
 | `firehorse-theme theme.json` | Builds a theme from one file and rejects any color that fails contrast |
 | `firehorse-schema page.html` | Writes and validates Schema.org structured data |
 
-The commands ship inside `firehorse` today. We are moving the commands into their own packages, `firehorse-cli` and `firehorse-mcp`, so the CSS install stays small.
+Every command, `firehorse-mcp` included, is a command inside the `firehorse` package, not a package of its own. Running `npx firehorse-mcp` without `-p firehorse` fails, because npm has no package by that name. Separate `firehorse-cli` and `firehorse-mcp` packages are planned, not published, so the CSS install can stay small later.
 
 ## Features
 
