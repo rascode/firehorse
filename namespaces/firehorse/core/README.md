@@ -26,7 +26,7 @@ Firehorse is a CSS design system that a person or an AI coding agent can build w
 
 Every component fits its container, not the screen. A card in a narrow sidebar lays itself out for the sidebar, and the same card in a wide grid lays itself out for the grid. You tune no breakpoints and load no JavaScript.
 
-> **Status:** Firehorse is in beta (`1.0.0-beta.2`). Class names can still change before 1.0, so pin your version.
+> **Status:** Firehorse is in beta (`1.0.0-beta.3`). Class names can still change before 1.0, so pin your version.
 
 ## Why Firehorse
 
@@ -59,7 +59,7 @@ npm i firehorse-react
 Or link Firehorse from a CDN, pinned to a version:
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/firehorse@1.0.0-beta.2/dist/firehorse.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/firehorse@1.0.0-beta.3/dist/firehorse.min.css">
 ```
 
 ### Import one area at a time
