@@ -4,7 +4,7 @@
 // The docs mark demos with data-fh-id; this turns those marks into data-fh on
 // the element that is actually the component (not the demo wrapper).
 // Shared rule, mirrored in site/site-index.js (tagSnippet) for the copy button.
-import { parse } from "node-html-parser";
+import { parse } from "./dom.mjs";
 
 // Layout primitives wrap components; they identify themselves by class and never take the tag
 // on a component's behalf.

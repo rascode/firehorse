@@ -39,17 +39,6 @@
       "url": "https://github.com/cloudflare/workers-oauth-provider"
     },
     {
-      "name": "node-html-parser",
-      "in": [
-        "core",
-        "cli",
-        "mcp"
-      ],
-      "role": "runtime-tooling",
-      "why": "The audit and site lint read HTML",
-      "url": "https://github.com/taoqf/node-html-parser"
-    },
-    {
       "name": "zod",
       "in": [
         "core",
@@ -222,6 +211,50 @@
       "role": "build",
       "why": "Writes firehorse-data's TypeScript types from its JSON schemas when the package is staged (scripts/stage-tools.mjs). Dev only",
       "url": "https://github.com/bcherny/json-schema-to-typescript"
+    },
+    {
+      "name": "htmlparser2",
+      "in": [
+        "core",
+        "cli",
+        "mcp"
+      ],
+      "role": "runtime-tooling",
+      "why": "Parses HTML for the audit, the draft check, the Schema.org writer and the build (scripts/dom.mjs)",
+      "url": "https://github.com/fb55/htmlparser2"
+    },
+    {
+      "name": "css-select",
+      "in": [
+        "core",
+        "cli",
+        "mcp"
+      ],
+      "role": "runtime-tooling",
+      "why": "CSS selectors over the parsed HTML (scripts/dom.mjs)",
+      "url": "https://github.com/fb55/css-select"
+    },
+    {
+      "name": "dom-serializer",
+      "in": [
+        "core",
+        "cli",
+        "mcp"
+      ],
+      "role": "runtime-tooling",
+      "why": "Writes parsed HTML back out (scripts/dom.mjs)",
+      "url": "https://github.com/fb55/dom-serializer"
+    },
+    {
+      "name": "entities",
+      "in": [
+        "core",
+        "cli",
+        "mcp"
+      ],
+      "role": "runtime-tooling",
+      "why": "Decodes and escapes HTML entities in text and attributes (scripts/dom.mjs)",
+      "url": "https://github.com/fb55/entities"
     }
   ],
   "integrations": {

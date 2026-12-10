@@ -49,7 +49,7 @@
 import { readFileSync, writeFileSync, readdirSync, statSync, existsSync } from "node:fs";
 import { join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
-import { parse } from "node-html-parser";
+import { parse } from "./dom.mjs";
 
 import { root } from "./package-root.mjs";
 

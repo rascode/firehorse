@@ -5,7 +5,7 @@
 // Run: node scripts/templates.mjs   (part of `npm run site`)
 import { writeFileSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
-import { parse } from "node-html-parser";
+import { parse } from "./dom.mjs";
 import { pages, root } from "./pages.mjs";
 
 const page = pages().find((p) => p.path === "/media/");

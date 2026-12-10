@@ -17,7 +17,7 @@
 //   M10 a self edge (the same ID as parent and child) or a cycle
 import { readFileSync, readdirSync, statSync, existsSync } from "node:fs";
 import { join } from "node:path";
-import { parse } from "node-html-parser";
+import { parse } from "./dom.mjs";
 import { LAYOUT, NON_ROOT, isBlock } from "./fh-tag.mjs";
 
 export const RANK = { setting: 0, segment: 1, field: 2, composite: 3, component: 4, structure: 5, template: 6 };

@@ -3,7 +3,7 @@
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { parse } from "node-html-parser";
+import { parse } from "../scripts/dom.mjs";
 import { isPublic, categoryOf, release, pageStatus, heldLinks } from "../scripts/release.mjs";
 import { SPECIMEN_CATEGORIES, specimenPath, hasSpecimen, stageMode, NARROW_STAGE, entriesOf } from "../scripts/specimen.mjs";
 import { catalogPath } from "../scripts/addresses.mjs";

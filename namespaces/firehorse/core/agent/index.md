@@ -40,7 +40,7 @@
 | `GRD` | Auto grid | segment | Layout | — | [open](https://firehorse.design/layout/auto-grid/) |
 | `SPT` | Spacer | segment | Columns | 1 Spacer (3) | [open](https://firehorse.design/layout/spacer/) |
 | `COL` | Columns | segment | Columns | 1 Columns (3) · 2 Compositions (3) | [open](https://firehorse.design/layout/columns/) |
-| `MST` | Masthead | composite |  | 1 Header (3) · 2 Lockup (1) · 3 App bar (4) · 4 App bar layouts (4) · 5 Crumb trail (3) | [open](https://firehorse.design/layout/masthead/) |
+| `MST` | Masthead | composite | Masthead | 1 Header (3) · 2 Lockup (1) · 3 App bar (4) · 4 App bar layouts (4) · 5 Crumb trail (3) | [open](https://firehorse.design/layout/masthead/) |
 | `BKD` | Backdrop | composite | Backdrop | 1 Backdrop (2) · 2 Frost (1) · 3 Blueprint (1) · 4 Chooser (1) | [open](https://firehorse.design/layout/backdrop/) |
 | `AUT` | Sign in & sign up | composite | Forms | 1 Layouts (4) · 2 Method (1) | [open](https://firehorse.design/forms/sign-in-and-sign-up/) |
 | `FLD` | Fields | segment | Fields & choices | 1 Labelled field (7) · 2 Dictation (3) · 3 Quiet (3) · 4 Password reveal (1) · 6 Controls (13) · 7 Range field (3) · 8 Progress field (4) | [open](https://firehorse.design/segments/fields/) |
