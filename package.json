@@ -4,11 +4,12 @@
   "description": "Firehorse, a dark-first, container-native CSS design system. The published packages live under namespaces/firehorse/.",
   "license": "MIT",
   "workspaces": [
-    "namespaces/firehorse/core"
+    "namespaces/firehorse/core",
+    "namespaces/firehorse/core/react"
   ],
   "scripts": {
-    "build": "npm run build -w firehorse",
-    "test": "npm test -w firehorse",
+    "build": "npm run build -w firehorse && npm run build -w firehorse-react",
+    "test": "npm test -w firehorse && npm run typecheck -w firehorse-react",
     "lint": "npm run lint -w firehorse"
   },
   "engines": {
