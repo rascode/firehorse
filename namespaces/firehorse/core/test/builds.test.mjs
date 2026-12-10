@@ -6,7 +6,7 @@ import { createHash } from "node:crypto";
 import { existsSync, readFileSync, readdirSync, rmSync } from "node:fs";
 import { join, dirname, relative } from "node:path";
 import { fileURLToPath } from "node:url";
-import { plan, classesIn, markupClasses, heldPackagePath } from "../scripts/builds.mjs";
+import { plan, classesIn, markupClasses, heldPackagePath, areaSheets, AREAS } from "../scripts/builds.mjs";
 import { stage } from "../scripts/pack-site.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -50,6 +50,36 @@ for (const f of index.families) for (const x of [f, ...f.groups, ...f.variants])
 }
 for (const [min, full] of [["dist/firehorse.min.css", "dist/full/firehorse.min.css"], ["dist/firehorse.compat.min.css", "dist/full/firehorse.compat.min.css"]])
   expect(read(min).length < read(full).length, `${min} is not smaller than ${full}`);
+
+// Area sheets (tokens.css, colors.css, typography.css, layout.css, components/forms.css, …): each one is built,
+// opens with the entry's full @layer order (so the sheets load in any order), is exported by name and holds no
+// held class (the dist/*.css check above, and the tarball check below for dist/components/). colors.css holds
+// every color token and only custom properties, and every variable it reads that a token sheet defines.
+const layers = read("src/firehorse.css").match(/^@layer [^{;]+;$/m)[0];
+const pkgExports = JSON.parse(read("package.json")).exports;
+const areas = areaSheets(p);
+expect(AREAS.every((a) => areas.some((x) => x.name === a.name)), `an area has no public file: ${AREAS.filter((a) => !areas.some((x) => x.name === a.name)).map((a) => a.name).join(" ")}`);
+for (const a of areas) {
+  const f = `dist/${a.name}`;
+  if (!existsSync(join(root, f))) { expect(a.name.startsWith("components/"), `missing ${f}`); continue; }
+  const css = read(f);
+  const order = [...new Set([...css.matchAll(/@layer ([\w.]+(?:, [\w.]+)*)\s*[;{]/g)].flatMap((m) => m[1].split(", ")))];
+  expect(order.join(", ") === layers.replace(/^@layer |;$/g, ""), `${f} does not open with the @layer order of src/firehorse.css`);
+  expect(pkgExports[`./${a.name}`] === `./${f}` || (a.name.startsWith("components/") && pkgExports["./components/*"] === "./dist/components/*"), `${f} has no export`);
+  if (a.name.includes("/")) leaks(f, css);
+  for (const m of css.matchAll(/url\(["']?(?!data:|https?:|#)([^"')]+)["']?\)/g)) expect(existsSync(join(root, dirname(f), m[1])), `${f}: url(${m[1]}) does not exist`);
+}
+const { tokens: tokenData } = await import(join(root, "dist/tokens.js"));
+const colors = read("dist/colors.css"), tokenCss = read("dist/tokens.css");
+const definedIn = (css) => new Set([...css.matchAll(/(--fh-[\w-]+)\s*:/g)].map((m) => m[1]));
+const colorDefs = definedIn(colors), tokenDefs = definedIn(tokenCss);
+const missingColors = Object.entries(tokenData).filter(([k, t]) => t.$type === "color" && tokenDefs.has(k) && !colorDefs.has(k)).map(([k]) => k);
+expect(!missingColors.length, `dist/colors.css leaves out color tokens: ${missingColors.slice(0, 8).join(" ")}`);
+const unread = [...new Set([...colors.matchAll(/var\((--fh-[\w-]+)/g)].map((m) => m[1]))].filter((v) => tokenDefs.has(v) && !colorDefs.has(v));
+expect(!unread.length, `dist/colors.css reads variables it does not define: ${unread.slice(0, 8).join(" ")}`);
+const notTokens = [...colors.replace(/\/\*[\s\S]*?\*\//g, "").matchAll(/^\s*([a-z][a-z-]*)\s*:/gm)].map((m) => m[1]).filter((n) => !["color-scheme", "syntax", "inherits", "initial-value"].includes(n));
+expect(!notTokens.length, `dist/colors.css sets properties other than tokens: ${[...new Set(notTokens)].join(" ")}`);
+expect(colorDefs.size < tokenDefs.size, "dist/colors.css is not smaller than dist/tokens.css");
 
 // The tarball: the staged public package, listed by npm pack --dry-run.
 const dir = join(root, "site/dist/.builds-test-stage");
@@ -138,4 +168,4 @@ if (existsSync(join(site, "firehorse.css"))) {
 
 if (errors.length) { console.error(`✗ builds: ${errors.length} problem(s)\n  ` + errors.slice(0, 60).join("\n  ")); process.exit(1); }
 const kb = (f) => (readFileSync(join(root, f)).length / 1024).toFixed(1);
-console.log(`✓ builds: full build matches the base; public CSS ${kb("dist/firehorse.min.css")} KB min (full ${kb("dist/full/firehorse.min.css")} KB), ${p.heldClasses.size} held classes in no public sheet, ${checked} public markup classes defined, ${p.left.length} source files left out, full build only: ${p.integrations.filter((i) => i.out).map((i) => i.name).join(" ") || "none"}; tarball ${listed.length} files, no full build, admin, held integration or held source; every export exists; match-data.json ${(matchText.length / 1024).toFixed(1)} KB names none of ${heldFamilies.length} held families and ranks DTB first by CLI and MCP; the portal serves ${served} source files, none left out`);
+console.log(`✓ builds: full build matches the base; public CSS ${kb("dist/firehorse.min.css")} KB min (full ${kb("dist/full/firehorse.min.css")} KB), ${p.heldClasses.size} held classes in no public sheet, ${checked} public markup classes defined, ${p.left.length} source files left out, full build only: ${p.integrations.filter((i) => i.out).map((i) => i.name).join(" ") || "none"}; tarball ${listed.length} files, no full build, admin, held integration or held source; ${areas.filter((a) => existsSync(join(root, "dist", a.name))).length} area sheets; every export exists; match-data.json ${(matchText.length / 1024).toFixed(1)} KB names none of ${heldFamilies.length} held families and ranks DTB first by CLI and MCP; the portal serves ${served} source files, none left out`);

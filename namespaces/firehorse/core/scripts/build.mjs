@@ -2,7 +2,7 @@
 // Zero config: `node scripts/build.mjs`
 import { bundle, browserslistToTargets } from "lightningcss";
 import browserslist from "browserslist";
-import { mkdirSync, writeFileSync, readFileSync, readdirSync, statSync } from "node:fs";
+import { mkdirSync, writeFileSync, readFileSync, readdirSync, statSync, rmSync } from "node:fs";
 import { join, dirname, basename } from "node:path";
 import { fileURLToPath } from "node:url";
 import { execFileSync } from "node:child_process";
@@ -60,7 +60,7 @@ execFileSync(process.execPath, [join(root, "scripts/gen-index.mjs"), "--dist"], 
 // Build gates: every live page resolves to a template (by depth in the level tree, else by page type; the family
 // pages come from the Index just written), every page on disk is in Helm, every live family has a semantic type.
 execFileSync(process.execPath, [join(root, "scripts/check-gates.mjs")], { stdio: "inherit" });
-const { plan, publicEntry, stripHeld, rebaseArt, bundleFrom, PUBLIC_ENTRY } = await import("./builds.mjs");
+const { plan, publicEntry, stripHeld, rebaseArt, bundleFrom, PUBLIC_ENTRY, areaSheets, keepTokens, colorClosure, classesIn, rebaseArtFrom } = await import("./builds.mjs");
 const full = join(dist, "full");
 mkdirSync(full, { recursive: true });
 const entry = join(src, "firehorse.css");
@@ -89,6 +89,30 @@ let stripped;
 sizes["firehorse.css"] = (stripped = await buildPublic(join(dist, "firehorse.css"), modern, false)).size;
 sizes["firehorse.min.css"] = (await buildPublic(join(dist, "firehorse.min.css"), modern, true)).size;
 sizes["firehorse.compat.min.css"] = (await buildPublic(join(dist, "firehorse.compat.min.css"), compat, true)).size;
+// Area sheets (builds.mjs AREAS): tokens.css, colors.css, typography.css, layout.css, components/forms.css and the
+// rest, each a slice of the public build to import on its own. Color tokens come from the token data, so colors.css
+// needs no hand-kept list. Edge rules go only to the sheets that style their classes.
+const pkg = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
+const { buildDtcg } = await import("./tokens-dtcg.mjs");
+const { doc, resolver, flat: tokens, report } = buildDtcg(root, pkg.version);
+const colorTokens = new Set(Object.entries(tokens).filter(([, t]) => t.$type === "color").map(([k]) => k));
+const edgeImports = [...readFileSync(edgeEntry, "utf8").matchAll(/^@import\s+"([^"]+)";/gm)].map((m) => join(src, "edge", m[1]));
+const edgeClasses = new Set(edgeImports.flatMap((f) => classesIn(readFileSync(f, "utf8"))));
+const areas = areaSheets(p);
+rmSync(join(dist, "components"), { recursive: true, force: true }); // a category that loses its last public file loses its sheet
+for (const a of areas) {
+  const out = join(dist, a.name);
+  mkdirSync(dirname(out), { recursive: true });
+  const art = rebaseArtFrom(a.name.split("/").length - 1);
+  const only = a.only === "color" ? keepTokens(await colorClosure(a.css, colorTokens, { targets: modern })) : {};
+  const { code, warnings } = await bundleFrom(PUBLIC_ENTRY, a.css, { targets: modern, minify: false, visitor: { ...stripHeld(p.heldClasses), ...art, ...only } });
+  for (const w of warnings) if (!/scroll-(marker|button)/.test(w.message)) console.warn(`warn ${a.name}: ${w.message}`);
+  // An area whose public rules were all stripped (audio keeps only held classes) gets no sheet.
+  if (!code.toString().replace(/\/\*[\s\S]*?\*\//g, "").replace(/@layer[^{;]*;/g, "").replace(/@layer[^{;]*\{\s*\}/g, "").trim()) { a.empty = true; continue; }
+  writeFileSync(out, code);
+  const edgeHere = [...edgeClasses].some((c) => a.classes.has(c));
+  sizes[a.name] = edgeHere ? appendEdge(out, edgeEntry, modern, false, { ...stripHeld(new Set([...p.heldClasses, ...[...edgeClasses].filter((c) => !a.classes.has(c))])), ...art }) : code.length;
+}
 // Optional icon set, shipped as its own stylesheet.
 sizes["icons.css"] = build(join(src, "icons/icons.css"), join(dist, "icons.css"), modern, true);
 writeFileSync(join(dist, "icons.json"), readFileSync(join(src, "icons/icons.json")));
@@ -128,9 +152,6 @@ for (const f of readdirSync(join(src, "js"))) {
 }
 
 // —— Tokens: W3C Design Tokens format 2025.10 (tokens.json + tokens.resolver.json), and the flat map by CSS variable ——
-const pkg = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
-const { buildDtcg } = await import("./tokens-dtcg.mjs");
-const { doc, resolver, flat: tokens, report } = buildDtcg(root, pkg.version);
 writeFileSync(join(dist, "tokens.json"), `${JSON.stringify(doc, null, 2)}\n`);
 writeFileSync(join(dist, "tokens.resolver.json"), `${JSON.stringify(resolver, null, 2)}\n`);
 writeFileSync(join(dist, "tokens.d.ts"),
