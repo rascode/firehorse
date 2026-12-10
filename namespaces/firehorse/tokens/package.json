@@ -1,0 +1,46 @@
+{
+  "name": "firehorse-tokens",
+  "version": "1.0.0-beta.3",
+  "description": "Firehorse design tokens in the W3C Design Tokens format (2025.10): tokens.json, its resolver for light, dark, density and theme levers, and a typed map by CSS variable.",
+  "license": "MIT",
+  "author": "Rascode (https://rascode.dev)",
+  "homepage": "https://firehorse.design",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rascode/firehorse.git",
+    "directory": "namespaces/firehorse/tokens"
+  },
+  "bugs": "https://github.com/rascode/firehorse/issues",
+  "keywords": [
+    "firehorse",
+    "design-tokens",
+    "dtcg",
+    "w3c-design-tokens",
+    "style-dictionary",
+    "figma"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./resolve": {
+      "types": "./dist/resolve.d.ts",
+      "default": "./dist/resolve.js"
+    },
+    "./tokens.json": "./dist/tokens.json",
+    "./tokens.resolver.json": "./dist/tokens.resolver.json",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "stage": "node ../core/scripts/stage-tools.mjs .",
+    "prepack": "npm run stage"
+  }
+}

@@ -24,7 +24,7 @@ jobs:
         run: test -s "namespaces/firehorse/core/release-notes/${GITHUB_REF_NAME}.md" || (echo "Write namespaces/firehorse/core/release-notes/${GITHUB_REF_NAME}.md first." && exit 1)
       - name: Tag matches every package version
         run: |
-          for pkg in namespaces/firehorse/core namespaces/firehorse/core/react namespaces/firehorse/cli namespaces/firehorse/mcp; do
+          for pkg in namespaces/firehorse/core namespaces/firehorse/tokens namespaces/firehorse/js namespaces/firehorse/data namespaces/firehorse/core/react namespaces/firehorse/cli namespaces/firehorse/mcp; do
             v=$(node -p "require('./$pkg/package.json').version")
             test "v$v" = "${GITHUB_REF_NAME}" || { echo "::error::$pkg is $v, tag is ${GITHUB_REF_NAME}"; exit 1; }
           done
@@ -33,13 +33,16 @@ jobs:
             dep=$(node -p "require('./$pkg/package.json').dependencies.firehorse")
             test "$dep" = "^${GITHUB_REF_NAME#v}" || { echo "::error::$pkg depends on firehorse $dep, not ^${GITHUB_REF_NAME#v}"; exit 1; }
           done
-      - name: Publish firehorse, firehorse-react, firehorse-cli and firehorse-mcp
+          # firehorse-js styles nothing itself, so it asks for the firehorse CSS of its own release.
+          peer=$(node -p "require('./namespaces/firehorse/js/package.json').peerDependencies.firehorse")
+          test "$peer" = "^${GITHUB_REF_NAME#v}" || { echo "::error::firehorse-js wants firehorse $peer, not ^${GITHUB_REF_NAME#v}"; exit 1; }
+      - name: Publish firehorse and its six add-on packages
         run: |
-          # All four packages share one version and ship from one tag, firehorse first, because the others depend on it.
+          # All seven packages share one version and ship from one tag, firehorse first, because the others depend on it.
           # A package whose version is already on npm is skipped, so a rerun after a partial failure publishes only what is missing.
           # A prerelease goes to "next", except while no stable 1.0.0 or later has shipped: then it is the newest
           # release, so it takes "latest" (otherwise npm i firehorse would keep installing the older beta).
-          for pkg in namespaces/firehorse/core namespaces/firehorse/core/react namespaces/firehorse/cli namespaces/firehorse/mcp; do
+          for pkg in namespaces/firehorse/core namespaces/firehorse/tokens namespaces/firehorse/js namespaces/firehorse/data namespaces/firehorse/core/react namespaces/firehorse/cli namespaces/firehorse/mcp; do
             name=$(node -p "require('./$pkg/package.json').name")
             version=$(node -p "require('./$pkg/package.json').version")
             if npm view "$name@$version" version >/dev/null 2>&1; then echo "$name@$version is already on npm"; continue; fi
@@ -56,7 +59,7 @@ jobs:
             (cd "$dir" && npm publish --access public --provenance --tag "$TAG" $flags)
           done
         # No token: every package publishes through npm trusted publishing (this repo, this workflow).
-        # firehorse-cli and firehorse-mcp stage their command code from core before they pack (prepack).
+        # firehorse-tokens, firehorse-js, firehorse-data, firehorse-cli and firehorse-mcp stage their files from core before they pack (prepack).
         # A brand-new package must be published once by hand, then given this workflow as its trusted publisher.
       - name: GitHub release with the written notes
         env: { GH_TOKEN: "${{ github.token }}" }

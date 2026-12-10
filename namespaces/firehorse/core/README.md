@@ -56,6 +56,16 @@ In a React app, add the optional React components. Radix handles focus, keyboard
 npm i firehorse-react
 ```
 
+Add the other packages only when you need them. Each one ships with `firehorse` from the same release and has the same version:
+
+| Package | What the package adds |
+| --- | --- |
+| `firehorse-js` | Optional behavior: data tables, text folds, menus, money fields and the record sidecar |
+| `firehorse-tokens` | The tokens as `tokens.json` in the W3C Design Tokens format, with a resolver for light, dark and density |
+| `firehorse-data` | The 243 semantic types, their display rules and the shared option sets, with TypeScript types |
+| `firehorse-cli` | The commands (see Commands) |
+| `firehorse-mcp` | The MCP server for agents (see Agents) |
+
 Or link Firehorse from a CDN, pinned to a version:
 
 ```html

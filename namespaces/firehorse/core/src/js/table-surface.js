@@ -418,6 +418,12 @@ export class TableSurface {
   }
   /** The end column: the quiet plus in the header (show a hidden field), a more-actions button per row. */
   endTh() { return `<th class="fh-tbl__end" scope="col"><button class="fh-tbl__plus" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="Show a hidden field" data-open="fields">${icon("plus")}</button></th>`; }
+  /**
+   * One row's cells.
+   * @param {object} r the row
+   * @param {object[]} cols the fields shown
+   * @param {{ tree?: object }} [opts] the row's tree node, at the tree level
+   */
   rowCells(r, cols, { tree } = {}) {
     return cols.map((f, ci) => `<td data-key="${esc(f.key)}">${ci === 0 ? `${tree ?? ""}${this.frozenMark(r)}` : ""}${this.cell(f, r, "cell", this.state.level === "sidecar" ? "narrow" : "wide")}</td>`).join("");
   }
