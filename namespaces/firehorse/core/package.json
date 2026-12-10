@@ -80,6 +80,7 @@
     },
     "./tokens.json": "./dist/tokens.json",
     "./tokens.resolver.json": "./dist/tokens.resolver.json",
+    "./tokens-dtcg": "./scripts/tokens-dtcg.mjs",
     "./agent/*": "./agent/*",
     "./package.json": "./package.json",
     "./js": {
@@ -297,6 +298,7 @@
     "scripts/linters/tests-of.mjs",
     "scripts/read-index.mjs",
     "scripts/type-scale.mjs",
+    "scripts/tokens-dtcg.mjs",
     "check/check.mjs",
     "check/cli.mjs",
     "check/rules.json",
