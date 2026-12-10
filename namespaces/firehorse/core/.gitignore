@@ -7,6 +7,7 @@ react/dist
 .wrangler
 _backup/
 .audit/
-# Build outputs the platform never committed either; npm run build writes them before a publish.
-dist/table-surface.js
-dist/themes/page-inferred.levers.css
+# Built files: npm run build writes them, and CI builds them before every publish and deploy.
+# areas.json is the exception: Helm writes it (scripts/export-areas.mjs) from its database, which no build can reach.
+dist/*
+!dist/areas.json
