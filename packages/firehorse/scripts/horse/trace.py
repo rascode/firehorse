@@ -3,13 +3,13 @@
 Source: "Frison au galop dans la neige" by Fchosson, CC BY-SA 3.0,
 https://commons.wikimedia.org/wiki/File:Frison_au_galop_dans_la_neige.JPG
 (downscaled to 1800px). The traced artwork is a derivative and is
-licensed CC BY-SA 3.0 (see site/parts/HORSE-CREDIT.md).
+licensed CC BY-SA 3.0 (see ../../apps/site/src/parts/HORSE-CREDIT.md).
 
 Mirrors the photo so the horse runs left to right, masks the horse,
 then engraves it: parallel lines displaced by the coat's light (a relief
 engraving), split into three weights by brightness, plus the silhouette.
 Run once (needs opencv-python-headless, scikit-image); writes
-site/parts/horse-art.json, which scripts/gen-horse.mjs turns into SVG.
+../../apps/site/src/parts/horse-art.json, which scripts/gen-horse.mjs turns into SVG.
 """
 import json, os, cv2, numpy as np
 from skimage import measure
@@ -74,6 +74,6 @@ for c in measure.find_contours(mb, 0.5):
 x, y, w, h = cv2.boundingRect(m)
 art = {"source": "Frison au galop dans la neige, Fchosson, CC BY-SA 3.0, Wikimedia Commons (mirrored, traced)", "width": W, "height": H, "bbox": [x, y, w, h],
        "dark": weights[0], "mid": weights[1], "light": weights[2], "outline": outline}
-out = os.path.join(root, "site/parts/horse-art.json")
+out = os.path.join(root, "../../apps/site/src/parts/horse-art.json")
 json.dump(art, open(out, "w"), separators=(",", ":"))
 print("horse-art.json", os.path.getsize(out) // 1024, "KB", {k: len(v) for k, v in weights.items()}, "bbox", art["bbox"])

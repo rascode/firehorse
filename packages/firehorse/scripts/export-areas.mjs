@@ -3,7 +3,7 @@
  * Write dist/areas.json (C6e, Helm #222): the component areas of the release, beside the Index. For every live unit of
  * the public Index (dist/index.json): its RIIG rules (effective, assigned, overrides, by RIIG unit; each rule row once),
  * states, composition (tokens, slots, made of, used by, platforms), tagged versions, facets and Pro gap. Public reads on
- * firehorse.design answer from it at the edge (worker/doors/release-reads.mjs), so no public read goes to the database.
+ * firehorse.design answer from it at the edge (apps/site/worker/doors/release-reads.mjs), so no public read goes to the database.
  *
  * The rows are read from Helm by the same functions the signed-in reads use (buildFirehorseReleaseAreas in
  * @rascode/server, built: packages/server/dist). Without them (no server build, no database: CI, offline) the committed

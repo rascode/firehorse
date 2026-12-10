@@ -1,4 +1,4 @@
-// Starter files built from the live media demos (site/pages/media), so they can't drift:
+// Starter files built from the live media demos (../../apps/site/src/pages/media), so they can't drift:
 //   templates/media.html   every social / cover / card format, ready to edit and export (npx firehorse-cli export)
 //   templates/slides.html  a reveal.js deck with the ten slide layouts
 //   templates/wallpapers.html  home screen wallpapers, one per Focus per device (npx firehorse-cli export)

@@ -4,7 +4,7 @@
 //   node scripts/levels.mjs --check    check, and fail if a written landing is out of date (lint and test run this)
 //   node scripts/levels.mjs --report   also list the ledger families that are in no level yet (reported, never guessed)
 // Rules it holds: every ID is issued in the ledger; family slugs are plain lowercase English words, never an Index code
-// (buttons, not btn); slugs are unique within a level. The landings are written to site/pages/<level>/index.html.
+// (buttons, not btn); slugs are unique within a level. The landings are written to ../../apps/site/src/pages/<level>/index.html.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -169,7 +169,7 @@ ${labs}
 </section>`;
 }
 
-// The site header (site/parts/header.html) is drawn by the page layout on every page, levels included (wave 6);
+// The site header (../../apps/site/src/parts/header.html) is drawn by the page layout on every page, levels included (wave 6);
 // a level, family, ID or variant page adds only the level ladder under it.
 const header = (l) => `<nav class="hx-meter" aria-label="Firehorse levels">${levels.map((x, j) => {
   const cur = x === l;
@@ -329,7 +329,7 @@ ${l.work === "full" ? `<div class="wr-cards">${WORK_CARDS.map(([n, ic, tone, h, 
 <div class="wr-steps">${[["01", "lime", "Tell us the job", "Two minutes in the form."], ["02", "sky", "Get a reply", "Within one business day."], ["03", "amber", "Get a fixed scope", "Price and dates before any work starts."]].map(([n, tone, b, s]) => `<div class="wr-step"><span data-fh-size="lg"><b class="fh-cube lv-num" data-tone="${tone}" data-fh="CUB-1.2">${n}</b></span><div><b>${b}</b><small>${s}</small></div></div>`).join("")}<div class="wr-step wr-step--go"><span data-fh-size="md"><a class="fh-button fh-button--etched fh-button--pill" href="https://rascode.dev">Tell us what you're building</a></span></div></div>` : ""}
 </section>`;
 
-// The site footer (site/parts/footer.html) is drawn by the page layout on every page, levels included.
+// The site footer (../../apps/site/src/parts/footer.html) is drawn by the page layout on every page, levels included.
 const footer = () => "";
 
 function page(l, order) {
@@ -356,14 +356,14 @@ ${agentDialog()}
 
 let stale = 0;
 if (isMain && (args.has("--write") || args.has("--check"))) levels.forEach((l, i) => {
-  const file = join(root, "site/pages", l.key, "index.html");
+  const file = join(root, "../../apps/site/src/pages", l.key, "index.html");
   const html = page(l, 6 + i * 0.5); // between Guidelines (5) and Foundations (10)
   const now = existsSync(file) ? readFileSync(file, "utf8") : "";
   if (now === html) return;
-  if (args.has("--check")) { stale++; console.error(`✗ levels: site/pages/${l.key}/index.html is out of date; run node scripts/levels.mjs --write`); return; }
+  if (args.has("--check")) { stale++; console.error(`✗ levels: ../../apps/site/src/pages/${l.key}/index.html is out of date; run node scripts/levels.mjs --write`); return; }
   mkdirSync(dirname(file), { recursive: true });
   writeFileSync(file, html);
-  console.log(`  wrote site/pages/${l.key}/index.html`);
+  console.log(`  wrote ../../apps/site/src/pages/${l.key}/index.html`);
 });
 if (stale) process.exit(1);
 if (isMain) console.log(`✓ levels: ${levels.length} levels, ${levels.reduce((n, l) => n + (l.families?.length ?? 0), 0)} families, every ID issued and every slug a plain word`);

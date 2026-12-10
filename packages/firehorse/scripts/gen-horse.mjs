@@ -1,15 +1,15 @@
-// Builds the hero backdrop symbols from the traced horse (site/parts/horse-art.json,
-// made by scripts/horse/trace.py from a CC BY-SA 3.0 photo: see site/parts/HORSE-CREDIT.md).
+// Builds the hero backdrop symbols from the traced horse (../../apps/site/src/parts/horse-art.json,
+// made by scripts/horse/trace.py from a CC BY-SA 3.0 photo: see ../../apps/site/src/parts/HORSE-CREDIT.md).
 //   #fh-horse          the engraved horse (relief lines in three weights + silhouette)
 //   #fh-horse-outline  the silhouette only, for the motion echoes
 //   #fh-horse-sheet    the blueprint sheet: ground, dimensions, callouts, construction
 //   #fh-kc             KC's face, cropped from the head
-// Output: site/parts/horse.svg (inlined by scripts/site.mjs at {{HORSE}}).
+// Output: ../../apps/site/src/parts/horse.svg (inlined by scripts/site.mjs at {{HORSE}}).
 import { readFileSync, writeFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const art = JSON.parse(readFileSync(join(root, "site/parts/horse-art.json"), "utf8"));
+const art = JSON.parse(readFileSync(join(root, "../../apps/site/src/parts/horse-art.json"), "utf8"));
 
 // Photo coordinates → the 1600 × 900 sheet.
 const S = 0.9, TX = 296, TY = -131;
@@ -78,6 +78,6 @@ sym.push(`<symbol id="fh-horse-sheet" viewBox="0 0 1600 900">${sg("dash", 'fill=
 sym.push(`<symbol id="fh-kc" viewBox="1110 210 260 260"><g fill="none" stroke="currentColor" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"><g clip-path="url(#fh-kc-clip)">${paths(art.outline)}</g></g><circle cx="${P.eye[0]}" cy="${P.eye[1]}" r="9" fill="currentColor"/><clipPath id="fh-kc-clip"><rect x="1110" y="210" width="260" height="260"/></clipPath></symbol>`);
 
 const out = `<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><!-- Horse: traced from "Frison au galop dans la neige" by Fchosson (CC BY-SA 3.0, Wikimedia Commons). This artwork: CC BY-SA 3.0. -->${sym.join("")}</svg>`;
-writeFileSync(join(root, "site/parts/horse.svg"), out + "\n");
-writeFileSync(join(root, "site/parts/horse-preview.svg"), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="background:#0b0f14;color:#cfe3ff">${sym.join("")}<use href="#fh-horse-sheet"/><use href="#fh-horse"/></svg>\n`);
+writeFileSync(join(root, "../../apps/site/src/parts/horse.svg"), out + "\n");
+writeFileSync(join(root, "../../apps/site/src/parts/horse-preview.svg"), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" style="background:#0b0f14;color:#cfe3ff">${sym.join("")}<use href="#fh-horse-sheet"/><use href="#fh-horse"/></svg>\n`);
 console.log(`horse: ${(out.length / 1024).toFixed(0)} KB`);

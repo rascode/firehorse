@@ -55,6 +55,6 @@ ${index}
 
 ${sections}
 `;
-  mkdirSync(join(root, "site/pages/references"), { recursive: true });
-  writeFileSync(join(root, "site/pages/references/index.html"), page);
+  mkdirSync(join(root, "../../apps/site/src/pages/references"), { recursive: true });
+  writeFileSync(join(root, "../../apps/site/src/pages/references/index.html"), page);
 }

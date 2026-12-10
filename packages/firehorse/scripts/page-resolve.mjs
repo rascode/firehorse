@@ -25,7 +25,7 @@ export function globMatch(glob, path) {
  * filed in a directory (/composites/cube/cube-cards/) sits a level below the directory. A hand-written page is never
  * put in the tree by its parent (/guidelines/other-systems/ under /guidelines/ is an Article).
  * pages: the build's page objects ({ path, file, meta: { parent }, release, main }); others: pages the build
- * writes outside that list (the static site/*.html pages, the Stable), as census rows without a depth.
+ * writes outside that list (the static ../../apps/site/src/*.html pages, the Stable), as census rows without a depth.
  */
 export function censusOf(pages, rootPaths = [], others = []) {
   const generated = (p) => !p.file;

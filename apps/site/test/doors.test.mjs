@@ -5,12 +5,12 @@ import { spawnSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { checkAccess, oauthCredential, restCredential } from "../../worker/doors/auth.mjs";
-import { handleRest, queryInput } from "../../worker/doors/dispatch.mjs";
-import { findOperation, loadManifest, servableOperations } from "../../worker/doors/manifest.mjs";
-import { resetReleaseFiles } from "../../worker/doors/release-reads.mjs";
+import { checkAccess, oauthCredential, restCredential } from "../worker/doors/auth.mjs";
+import { handleRest, queryInput } from "../worker/doors/dispatch.mjs";
+import { findOperation, loadManifest, servableOperations } from "../worker/doors/manifest.mjs";
+import { resetReleaseFiles } from "../worker/doors/release-reads.mjs";
 
-const root = join(dirname(fileURLToPath(import.meta.url)), "../..");
+const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const sample = JSON.parse(readFileSync(join(root, "worker/doors/manifest.sample.json"), "utf8"));
 const errors = [];
 const expect = (ok, msg) => {
@@ -129,7 +129,8 @@ expect(res.status === 200 && (await res.json()).slug === "index-summary" && call
 
 // C6e: the public component reads at the edge, from the release files the site ships (the ASSETS binding, here read
 // from dist/), never from the core: the generated manifest, every read example, both doors' REST path.
-const DIST = join(root, "dist");
+// The firehorse package's build stands in for the files the site serves.
+const DIST = dirname(fileURLToPath(import.meta.resolve("firehorse/index.json")));
 const siteEnv = {
   ...env,
   ASSETS: { async fetch(r) { const p = new URL(r.url).pathname; return existsSync(join(DIST, p)) ? new Response(readFileSync(join(DIST, p), "utf8")) : new Response("", { status: 404 }); } },

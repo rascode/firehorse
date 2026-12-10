@@ -9,7 +9,7 @@
 //   - the page's JSON (/segments/fields/FLD.json) matching what the page shows;
 //   - the levers reaching the live specimens;
 //   - axe-core finds no violation in the template (the failing examples, inert by design, are left out).
-// Serves site/dist itself (build it first: npm run build && node scripts/gen-index.mjs && node scripts/site.mjs).
+// Serves ../../apps/site/dist itself (build it first: npm run build && node scripts/gen-index.mjs && node scripts/site.mjs).
 //   node test/unit-pages-site.test.mjs [--shots <dir>]
 //   --shots  write the Field page at 1440 and at 390 (mobile) into <dir>
 import http from "node:http";
@@ -20,7 +20,7 @@ import { createRequire } from "node:module";
 import { chromium } from "playwright";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const dist = join(root, "site/dist");
+const dist = join(root, "../../apps/site/dist");
 const arg = (k) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : null; };
 const shots = arg("--shots");
 const axeSource = readFileSync(createRequire(import.meta.url).resolve("axe-core/axe.min.js"), "utf8");

@@ -1,8 +1,8 @@
 // Unit page template from the canvas (Helm idea #237, relay plan R5, built by Claude 2026-11-28).
 // Source of truth: the live canvas "Firehorse · Level pages", boards "02 Segments · Family page template · Chip ·
 // 1 of 2" and "· 2 of 2" (repo copies in docs/design/level-pages/live/ at the repo root). The markup below follows those boards section by
-// section; every class is the board's own with the cv- prefix, styled by site/templates-canvas.css (each rule notes its
-// board and section; site/templates-canvas.ledger.md lists them for R8). Every value comes from the unit's data
+// section; every class is the board's own with the cv- prefix, styled by ../../apps/site/src/templates-canvas.css (each rule notes its
+// board and section; ../../apps/site/src/templates-canvas.ledger.md lists them for R8). Every value comes from the unit's data
 // (unitPage(id), the same object that writes <path>/<ID>.json) and from its real Firehorse markup: the board drew a
 // stand-in chip, the site renders the real component, so one template serves every family, group and variant.
 //
@@ -527,7 +527,7 @@ export function canvasUnitPage(u) {
     regions: [...(u.pager?.prev || u.pager?.next ? ["pager"] : []), "specimen", "markup", ...(u.scope === "variant" ? [] : ["index"])],
     header: `<div class="cv-page cv-fp" data-fh-scheme="dark" data-fh-region="header" data-cv-unit="${u.id}" data-cv-root="${esc(u.rootClass ?? "")}">${u.levelRail ?? ""}${hero(u)}</div>`,
     body: `<div class="cv-page cv-fp" data-fh-scheme="dark" data-cv-unit-body="${u.id}"${u.setAttrs ? " data-cv-setting" : ""}>
-<i class="lv" data-lv="${u.level.tone}" hidden></i><!-- marker: the level pages' site-chrome rules (body:has(.lv), site/levels.css) without their tone remap on the units -->
+<i class="lv" data-lv="${u.level.tone}" hidden></i><!-- marker: the level pages' site-chrome rules (body:has(.lv), ../../apps/site/src/levels.css) without their tone remap on the units -->
 ${variantsSection(u, "01")}
 ${codeSection(u, "02")}
 ${customizeSection(u, "03")}

@@ -8,10 +8,10 @@ import { sitePages, assemble, render, pageTemplates, absolutize } from "./pages.
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 // Same folder site.mjs built into: test/release.test.mjs builds with FH_SITE_OUT, and a clean checkout has no site/dist.
-const out = process.env.FH_SITE_OUT ?? join(root, "site/dist");
+const out = process.env.FH_SITE_OUT ?? join(root, "../../apps/site/dist");
 const BASE = "https://firehorse.design";
 
-const horse = readFileSync(join(root, "site/parts/horse.svg"), "utf8").trim();
+const horse = readFileSync(join(root, "../../apps/site/src/parts/horse.svg"), "utf8").trim();
 const stamp = (f) => createHash("sha1").update(readFileSync(join(root, f))).digest("hex").slice(0, 8);
 
 async function ctxFor(path) {
@@ -41,7 +41,7 @@ async function ctxFor(path) {
 
 function finish(html) {
   const pkg = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
-  const siteJs = stamp("site/site.js");
+  const siteJs = stamp("../../apps/site/src/site.js");
   return html
     .replaceAll("{{HORSE}}", horse)
     .replaceAll("{{DS_VERSION}}", pkg.version)
@@ -68,7 +68,7 @@ const main = `
 `;
 
 if (!existsSync(join(out, "firehorse.css"))) {
-  console.error("✗ not-found: site/dist missing (run scripts/site.mjs first)");
+  console.error("✗ not-found: ../../apps/site/dist missing (run scripts/site.mjs first)");
   process.exit(1);
 }
 
@@ -92,4 +92,4 @@ const page = {
 const ctx = await ctxFor("/404.html");
 let html = finish(absolutize(render(page, ctx, BASE)));
 writeFileSync(join(out, "404.html"), html);
-console.log("404: site/dist/404.html");
+console.log("404: ../../apps/site/dist/404.html");

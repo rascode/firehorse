@@ -118,6 +118,6 @@ ${opening}
 ${sections}
 `;
 
-mkdirSync(join(root, "site/pages/guidelines"), { recursive: true });
-writeFileSync(join(root, "site/pages/guidelines/index.html"), page);
-console.log(`gen-guidelines: ${rules.length} rules → site/pages/guidelines/index.html`);
+mkdirSync(join(root, "../../apps/site/src/pages/guidelines"), { recursive: true });
+writeFileSync(join(root, "../../apps/site/src/pages/guidelines/index.html"), page);
+console.log(`gen-guidelines: ${rules.length} rules → ../../apps/site/src/pages/guidelines/index.html`);

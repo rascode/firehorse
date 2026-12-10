@@ -1,7 +1,7 @@
 import { gzipSync } from "node:zlib";
 import { createHash } from "node:crypto";
 // Builds the firehorse.design static site into site/dist.
-// Run after `npm run build`. Deploy site/dist to any static host.
+// Run after `npm run build`. Deploy ../../apps/site/dist to any static host.
 import { existsSync, mkdirSync, copyFileSync, readFileSync, writeFileSync, readdirSync, rmSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -12,7 +12,7 @@ import { sourceFiles } from "./developer.mjs";
 import { showAll, fieldGroups, fieldTypeStatus, chip, isLivePage, heldLinks, isPublic } from "./release.mjs";
 import { LEVEL, levelByKey } from "./levels-keys.mjs";
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const out = process.env.FH_SITE_OUT ?? join(root, "site/dist"); // FH_SITE_OUT: build elsewhere (e.g. where site/dist can't be cleared)
+const out = process.env.FH_SITE_OUT ?? join(root, "../../apps/site/dist"); // FH_SITE_OUT: build elsewhere (e.g. where ../../apps/site/dist can't be cleared)
 rmSync(out, { recursive: true, force: true });
 for (const d of ["", "themes", "agent"]) mkdirSync(join(out, d), { recursive: true });
 
@@ -96,7 +96,7 @@ ${keyTypes.map((t, i) => `<div class="fh-keyfield" data-fh-keyfield data-kind="c
           </div>
         </div>
 `;
-const horse = readFileSync(join(root, "site/parts/horse.svg"), "utf8").trim();
+const horse = readFileSync(join(root, "../../apps/site/src/parts/horse.svg"), "utf8").trim();
 // Cache-bust local stylesheets and site.js (CSS is served with max-age=3600) so edits show on the next load.
 const stamp = (f) => createHash("sha1").update(readFileSync(join(root, f))).digest("hex").slice(0, 8);
 // The stylesheet the site loads: the public build, or (--all) the full one. In the public build the site's own
@@ -107,22 +107,22 @@ const { siteChrome, plan } = await import("./builds.mjs");
 const { resolveUnitLinks } = await import("./unit-page.mjs");
 const buildPlan = plan();
 const chromeCss = showAll ? "/* --all build: firehorse.css is the full build, nothing to add. */\n" : (await siteChrome({}, buildPlan)).code;
-// Every site/*.css a page links (levels.css, home.css, …) is stamped too, or a page stylesheet stays cached for an hour.
+// Every ../../apps/site/src/*.css a page links (levels.css, home.css, …) is stamped too, or a page stylesheet stays cached for an hour.
 const busted = {
-  ...Object.fromEntries(readdirSync(join(root, "site")).filter((f) => f.endsWith(".css")).map((f) => [f, stamp(`site/${f}`)])),
+  ...Object.fromEntries(readdirSync(join(root, "../../apps/site/src")).filter((f) => f.endsWith(".css")).map((f) => [f, stamp(`../../apps/site/src/${f}`)])),
   "firehorse.css": stamp(`${cssDir}/firehorse.css`), "site-chrome.css": createHash("sha1").update(chromeCss).digest("hex").slice(0, 8), "themes.css": stamp("dist/themes.css"), "icons.css": stamp("dist/icons.css"),
-  "themes/rascode.css": stamp("dist/themes/rascode.css"), "site.css": stamp("site/site.css"), "playground.css": stamp("site/playground.css"),
+  "themes/rascode.css": stamp("dist/themes/rascode.css"), "site.css": stamp("../../apps/site/src/site.css"), "playground.css": stamp("../../apps/site/src/playground.css"),
 };
-const siteJs = stamp("site/site.js");
+const siteJs = stamp("../../apps/site/src/site.js");
 // The library modules the site serves at its root (dist/*.js): the demos import them by name.
 const SITE_MODULES = ["firehorse.js", "audio.js", "datatable.js", "sidecar.js", "records.js", "money.js", "tabs-nav.js", "fold.js", "account-menu.js", "crumb-menu.js", "image-field.js", "image-stack.js", "exploded-view.js", "activity-log.js", "values.js", "value-rules.js", "value-render.js", "column-menu.js", "table.js", "record-table.js", "table-surface.js", "metrics.js"];
 const bust = (s) => Object.entries(busted).reduce((acc, [f, v]) => acc.replaceAll(`href="${f}"`, `href="${f}?v=${v}"`).replaceAll(`href="/${f}"`, `href="/${f}?v=${v}"`), s);
 // Every local script gets a content stamp too (module scripts are cached hard by browsers).
-const jsStamp = Object.fromEntries([...readdirSync(join(root, "site")).filter((f) => f.endsWith(".js")).map((f) => [f, stamp(`site/${f}`)]),
+const jsStamp = Object.fromEntries([...readdirSync(join(root, "../../apps/site/src")).filter((f) => f.endsWith(".js")).map((f) => [f, stamp(`../../apps/site/src/${f}`)]),
   ...SITE_MODULES.map((f) => [f, stamp(`dist/${f}`)])]);
 const bustJs = (s) => s.replace(/src="(\/?)([\w-]+\.js)"/g, (m, slash, f) => (jsStamp[f] ? `src="${slash}${f}?v=${jsStamp[f]}"` : m));
 const fill = (s) => bustJs(bust(s)).replaceAll('src="site.js"', `src="site.js?v=${siteJs}"`).replaceAll('src="/site.js"', `src="/site.js?v=${siteJs}"`).replaceAll("{{HORSE}}", horse).replaceAll("{{TOKENS}}", String(tokenCount)).replaceAll("{{GZIP}}", gzipKb).replaceAll("{{SCHEMA_ROWS}}", schemaRows).replaceAll("{{SEMANTIC_FIELDS}}", semanticFields).replaceAll("{{SEMANTIC_KEY_FIELDS}}", semanticKeyFields).replaceAll("{{DS_VERSION}}", JSON.parse(readFileSync(join(root, "package.json"), "utf8")).version);
-// Docs pages: site/pages/**/*.html wrapped in site/parts/layout.html (see scripts/pages.mjs).
+// Docs pages: ../../apps/site/src/pages/**/*.html wrapped in ../../apps/site/src/parts/layout.html (see scripts/pages.mjs).
 await import("./gen-guidelines.mjs");
 await import("./gen-references.mjs");
 await import("./gen-books.mjs");
@@ -149,9 +149,9 @@ const ledgerMoved = JSON.parse(readFileSync(join(root, "data/index-ledger.json")
 // Every unit page and its JSON by Index ID (ST3): match_component reads it to link a match to its page.
 writeFileSync(join(out, "unit-pages.json"), JSON.stringify(Object.fromEntries(docPages.filter((p) => p.json?.text).map((p) => [p.json.id, { page: p.path, json: `/${p.json.out}` }]))));
 writeFileSync(join(out, "anchors.json"),JSON.stringify(Object.fromEntries([...ctx.where].filter(([, path]) => path !== "/").map(([id, path]) => [id, ledgerMoved[id] && ctx.where.has(ledgerMoved[id]) ? `${ctx.where.get(ledgerMoved[id]).replace(/#$/, "")}#${ledgerMoved[id]}` : path.replace(/#$/, "")]))));
-cp("site/site.css", "site.css");
-cp("site/site.js", "site.js");
-for (const f of readdirSync(join(root, "site"))) if (/\.(js|css)$/.test(f) && !["site.js", "site.css"].includes(f)) cp(`site/${f}`, f);
+cp("../../apps/site/src/site.css", "site.css");
+cp("../../apps/site/src/site.js", "site.js");
+for (const f of readdirSync(join(root, "../../apps/site/src"))) if (/\.(js|css)$/.test(f) && !["site.js", "site.css"].includes(f)) cp(`../../apps/site/src/${f}`, f);
 for (const f of [...SITE_MODULES.filter((m) => m !== "firehorse.js"), "icons.css", "icons.json"]) cp(`dist/${f}`, f);
 // Integration sheets (reveal.css): the public site serves the ones the public build ships; --all serves every one.
 for (const i of buildPlan.integrations) if (showAll || !i.out) cp(i.out ? `dist/full/${i.name}` : `dist/${i.name}`, i.name);
@@ -166,12 +166,12 @@ if (existsSync(join(proDist, "firehorse-pro.min.css"))) {
   cpPro("keyfield.js", "keyfield.js");
   if (existsSync(join(proDist, "motion.js"))) cpPro("motion.js", "motion-pro.js");
 }
-// site/audio (the Audio demo tracks) goes with Audio: held, so only --all copies it.
+// ../../apps/site/src/audio (the Audio demo tracks) goes with Audio: held, so only --all copies it.
 for (const dir of ["img/supply", "img/backdrop", "img/og", "img/brand", "img/theme-horses", ...(showAll || isLivePage("/audio/") ? ["audio"] : [])]) {
   mkdirSync(join(out, dir), { recursive: true });
-  for (const f of readdirSync(join(root, `site/${dir}`))) cp(`site/${dir}/${f}`, `${dir}/${f}`);
+  for (const f of readdirSync(join(root, `../../apps/site/src/${dir}`))) cp(`../../apps/site/src/${dir}/${f}`, `${dir}/${f}`);
 }
-for (const f of readdirSync(join(root, "site"))) if (f.endsWith(".html") && f !== "index.html" && isLivePage(`/${f}`)) writeFileSync(join(out, f), fill(readFileSync(join(root, "site", f), "utf8")));
+for (const f of readdirSync(join(root, "../../apps/site/src"))) if (f.endsWith(".html") && f !== "index.html" && isLivePage(`/${f}`)) writeFileSync(join(out, f), fill(readFileSync(join(root, "../../apps/site/src", f), "utf8")));
 // Developer portal: the CSS source and folder READMEs, served raw at /src/… for the viewer. sourceFiles() is the
 // source this build serves: in the public build only what the public package keeps (developer.mjs served).
 for (const f of sourceFiles()) { mkdirSync(join(out, "src", dirname(f)), { recursive: true }); cp(`src/${f}`, `src/${f}`); }
@@ -180,22 +180,22 @@ cp(`${cssDir}/firehorse.min.css`, "firehorse.min.css");
 writeFileSync(join(out, "site-chrome.css"), chromeCss);
 cp("dist/firehorse.js", "firehorse.js");
 mkdirSync(join(out, "fonts"), { recursive: true });
-for (const f of readdirSync(join(root, "site/fonts"))) cp(`site/fonts/${f}`, `fonts/${f}`);
+for (const f of readdirSync(join(root, "../../apps/site/src/fonts"))) cp(`../../apps/site/src/fonts/${f}`, `fonts/${f}`);
 mkdirSync(join(out, "img/avatars"), { recursive: true });
-for (const f of readdirSync(join(root, "site/img/avatars"), { withFileTypes: true })) {
-  if (f.isFile()) cp(`site/img/avatars/${f.name}`, `img/avatars/${f.name}`);
+for (const f of readdirSync(join(root, "../../apps/site/src/img/avatars"), { withFileTypes: true })) {
+  if (f.isFile()) cp(`../../apps/site/src/img/avatars/${f.name}`, `img/avatars/${f.name}`);
 }
 mkdirSync(join(out, "img/avatars/kinds"), { recursive: true });
-for (const f of readdirSync(join(root, "site/img/avatars/kinds"))) {
-  cp(`site/img/avatars/kinds/${f}`, `img/avatars/kinds/${f}`);
+for (const f of readdirSync(join(root, "../../apps/site/src/img/avatars/kinds"))) {
+  cp(`../../apps/site/src/img/avatars/kinds/${f}`, `img/avatars/kinds/${f}`);
 }
 mkdirSync(join(out, "img/samples"), { recursive: true });
-if (existsSync(join(root, "site/img/samples"))) {
-  for (const f of readdirSync(join(root, "site/img/samples"))) cp(`site/img/samples/${f}`, `img/samples/${f}`);
+if (existsSync(join(root, "../../apps/site/src/img/samples"))) {
+  for (const f of readdirSync(join(root, "../../apps/site/src/img/samples"))) cp(`../../apps/site/src/img/samples/${f}`, `img/samples/${f}`);
 }
 cp("dist/tokens.json", "tokens.json");
 cp("dist/tokens.resolver.json", "tokens.resolver.json");
-cp("site/favicon.svg", "favicon.svg");
+cp("../../apps/site/src/favicon.svg", "favicon.svg");
 cp("dist/themes.css", "themes.css");
 cp("dist/themes.json", "themes.json");
 for (const f of readdirSync(join(root, "dist/themes"))) cp(`dist/themes/${f}`, `themes/${f}`);
@@ -224,8 +224,8 @@ const agentLevel = levelByKey[LEVEL.components];
 const themes = JSON.parse(readFileSync(join(root, "dist/themes.json"), "utf8")).themes;
 const themeList = themes.filter((t) => !t.base).map((t) => t.label).join(", ");
 // The Stable's posts (front matter slug and date), for the sitemap and llms.txt; drafts stay out.
-const stablePosts = readdirSync(join(root, "site/stable/posts")).filter((f) => f.endsWith(".md")).map((f) => {
-  const fm = readFileSync(join(root, "site/stable/posts", f), "utf8").match(/^---\n([\s\S]*?)\n---/)?.[1] ?? "";
+const stablePosts = readdirSync(join(root, "../../apps/site/src/stable/posts")).filter((f) => f.endsWith(".md")).map((f) => {
+  const fm = readFileSync(join(root, "../../apps/site/src/stable/posts", f), "utf8").match(/^---\n([\s\S]*?)\n---/)?.[1] ?? "";
   const get = (k) => fm.match(new RegExp(`^${k}:\\s*(.*)$`, "m"))?.[1]?.trim();
   return { slug: get("slug"), date: get("date"), title: get("title"), draft: get("draft") === "true" };
 }).filter((p) => p.slug && p.date && !p.draft).sort((a, b) => b.date.localeCompare(a.date));
@@ -286,7 +286,7 @@ if (!showAll) {
   const bad = await heldLinks(out);
   if (bad.length) { console.error(`✗ site: ${bad.length} link(s) point at held content (release.json):\n  ` + bad.join("\n  ")); process.exit(1); }
 }
-console.log(`site/dist ready (${showAll ? "--all: everything, held marked" : "public"}):`, readdirSync(out).join(" "));
+console.log(`../../apps/site/dist ready (${showAll ? "--all: everything, held marked" : "public"}):`, readdirSync(out).join(" "));
 // When site.mjs runs alone (not the full `npm run site` chain), still write The Stable and 404.
 if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
   await import("./stable.mjs");

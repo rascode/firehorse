@@ -1,4 +1,4 @@
-// Site lint: rules on the built site (site/dist), run by npm test after the site is built.
+// Site lint: rules on the built site (../../apps/site/dist), run by npm test after the site is built.
 //   Stage rule: a specimen stage ([data-specimen-stage], scripts/specimen.mjs) holds only the component's
 //   markup. Any element inside it with a site-* class is an error, named with its page and class.
 //   Frame rule: that stage carries class site-stage and data-stage="fill" or data-stage="inline".
@@ -8,7 +8,7 @@
 //   Held frame rule: outside a stage (.site-stage, [data-specimen-stage], [data-demo]) no element carries a held
 //   class (heldClasses from plan() in scripts/builds.mjs). Every page but the home page (index.html, home-concept/, artifact.html) and admin/**.
 //   Class conformance (build gate class-conformance, scripts/conformance.mjs): every class on a public page is a
-//   Firehorse class. Each other class is a finding with its nearest Firehorse unit, written to site/dist/conformance.json
+//   Firehorse class. Each other class is a finding with its nearest Firehorse unit, written to ../../apps/site/dist/conformance.json
 //   for Helm › Firehorse › Conformance. It reports until Helm sets the gate to fail the build.
 // node scripts/lint-site.mjs [dir]   (default site/dist; exits 1 on any error)
 import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
@@ -81,7 +81,7 @@ export const heldFrameClasses = (html, held) => {
 const frameRuleSkips = (rel) => rel === "index.html" || rel === "home-concept/index.html" || rel === "artifact.html" || rel.startsWith("admin/");
 
 /** Every stage-rule error in a built site: "path: <tag class="site-x"> inside a specimen stage". */
-export const lintSite = (dir = join(root, "site/dist"), held = plan().heldClasses) => {
+export const lintSite = (dir = join(root, "../../apps/site/dist"), held = plan().heldClasses) => {
   const walk = (d) => readdirSync(d).flatMap((f) => { const p = join(d, f); return statSync(p).isDirectory() ? walk(p) : f.endsWith(".html") ? [p] : []; });
   const errors = [];
   let stages = 0;
@@ -103,11 +103,11 @@ export const lintSite = (dir = join(root, "site/dist"), held = plan().heldClasse
 };
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const dir = process.argv[2] ? join(root, process.argv[2]) : join(root, "site/dist");
+  const dir = process.argv[2] ? join(root, process.argv[2]) : join(root, "../../apps/site/dist");
   if (!existsSync(dir)) { console.error(`✗ lint-site: no ${relative(root, dir)} (run npm run site)`); process.exit(1); }
   const { errors, stages } = lintSite(dir);
   const scan = await scanSite(dir);
-  // The report sits in the build it describes (site/dist is rebuilt by npm run site and by test/release.test.mjs).
+  // The report sits in the build it describes (../../apps/site/dist is rebuilt by npm run site and by test/release.test.mjs).
   writeFileSync(join(dir, "conformance.json"), JSON.stringify(reportOf(scan), null, 1) + "\n");
   for (const line of scanLines(scan)) console.log(`${GATE_KEY}: ${line}`);
   if (scan.findings.length && scan.gate.fails_build) errors.push(`${GATE_KEY}: ${scan.findings.length} non-Firehorse classes on public pages; decide them in Helm › Firehorse › Conformance`);

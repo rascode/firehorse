@@ -9,8 +9,8 @@
 // category page plus its name as a slug: /components/actions/button/. A category gets specimens when its
 // release.json key is in SPECIMEN_CATEGORIES; its category page then shows a grid of cards instead of its demos
 // (pages.mjs, categoryGrid). Without script the switcher is a list of anchors to every variant's section;
-// site/specimen.js shows one variant at a time and keeps the address (#BTN-1.2) in step.
-// Specimen chrome is the site-specimen block in site/site.css. The component sits in .site-stage
+// ../../apps/site/src/specimen.js shows one variant at a time and keeps the address (#BTN-1.2) in step.
+// Specimen chrome is the site-specimen block in ../../apps/site/src/site.css. The component sits in .site-stage
 // (an opaque frame, fill or inline). Nothing with a site-* class goes inside a stage
 // (scripts/lint-site.mjs fails the build if it does).
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
@@ -121,7 +121,7 @@ export const stageMode = (markup) => {
   if (INLINE_CLASSES.test(String(markup))) return "inline";
   return tags.length > 0 && tags.every((tag) => INLINE_ROOTS.has(tag)) ? "inline" : "fill";
 };
-// The same highlighter the demo Markup panels use (site/site.js), run at build time.
+// The same highlighter the demo Markup panels use (../../apps/site/src/site.js), run at build time.
 export const highlight = (html) => esc(html).replace(/&quot;/g, '"')
   .replace(/([a-z][a-z0-9-:]*)="([^"]*)"/g, '<span class="a">$1</span>=<span class="v">"$2"</span>')
   .replace(/(&lt;\/?)([a-z0-9-]+)/g, '$1<span class="t">$2</span>');
@@ -219,7 +219,7 @@ const crumbsOf = (list, path) => {
 
 // Exploded view (XPL): every part page draws its part taken apart into five layers, top to bottom (Tokens, Classes
 // and attributes, Markup, Anatomy, Rendered). The plates that change with the variant carry data-specimen-for, so
-// site/specimen.js shows the picked variant's plates the same way it shows its stage. Part and field families only
+// ../../apps/site/src/specimen.js shows the picked variant's plates the same way it shows its stage. Part and field families only
 // (Rascode 2026-11-19: "used by every part page"); the copy of the part on the base plate has its ids and names
 // suffixed, so it never collides with the stage. exploded-view.js joins those pages' scripts (withSpecimens).
 export const EXPLODED_LAYERS = new Set(["segment", "field"]);
@@ -595,7 +595,7 @@ const CARD_PREVIEW = { DRW: openDrawer, DRP: closedControl };
 /** The category grid: the page's hero stays; one Explore card per specimen (the Components hub card) with ID,
  *  name, summary, a small live preview from the family's clean markup (CARD_PREVIEW when the card
  *  must differ), and the link. Old addresses (#BTN, #c-button, #BTN-1.2) go to the specimen:
- *  site/specimen.js reads the map, noscript lists the links. */
+ *  ../../apps/site/src/specimen.js reads the map, noscript lists the links. */
 const familyCard = (p, s) => {
   const f = s.specimen, st = shownStatus(f.id);
   const n = entriesOf(f), vs = n.reduce((t, g) => t + g.items.length, 0);

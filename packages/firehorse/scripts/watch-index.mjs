@@ -9,7 +9,7 @@ import { dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const dirs = [join(root, "src/components"), join(root, "src/patterns"), join(root, "src/admin"), join(root, "site/pages"), join(root, "data/release.json"), join(root, "data/schema/composition.json"), join(root, "..", "firehorse-pro/site/pages")].filter(existsSync);
+const dirs = [join(root, "src/components"), join(root, "src/patterns"), join(root, "src/admin"), join(root, "../../apps/site/src/pages"), join(root, "data/release.json"), join(root, "data/schema/composition.json"), join(root, "..", "firehorse-pro/site/pages")].filter(existsSync);
 
 let running = false;
 let again = false;

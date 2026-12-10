@@ -1,5 +1,5 @@
 // Release manifest (release.json): the public build shows live items only, --all still builds everything.
-// Builds the site twice (no browser): --all into site/dist/.release-all, then the public site into site/dist
+// Builds the site twice (no browser): --all into ../../apps/site/dist/.release-all, then the public site into ../../apps/site/dist
 // (which clears the first). Run: node test/release.test.mjs   (part of npm test)
 import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
@@ -9,14 +9,14 @@ import { pages, indexSources } from "../scripts/pages.mjs";
 import { isPublic, pageStatus, familiesIn, liveFieldTypes, heldPagePaths } from "../scripts/release.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const dist = join(root, "site/dist");
+const dist = join(root, "../../apps/site/dist");
 const errors = [];
 const expect = (ok, msg) => { if (!ok) errors.push(msg); };
 const run = (script, args = [], env = {}) => execFileSync(process.execPath, [join(root, script), ...args], { cwd: root, env: { ...process.env, ...env, FH_RELEASE: "" }, stdio: ["ignore", "ignore", "inherit"] });
 const walk = (d) => readdirSync(d).flatMap((f) => { const p = join(d, f); return statSync(p).isDirectory() ? walk(p) : [p]; });
 
 const list = pages();
-// The Index reads the Index-only sources too (site/index-sources): their families are in it, on no published page.
+// The Index reads the Index-only sources too (../../apps/site/src/index-sources): their families are in it, on no published page.
 const families = [...new Set([...list, ...indexSources()].flatMap((p) => familiesIn(p.main)))];
 const held = families.filter((id) => !isPublic(id));
 const publicFams = families.filter(isPublic);
@@ -33,12 +33,12 @@ for (const path of heldPages.filter((x) => x.endsWith(".html"))) expect(existsSy
 const marked = list.some((p) => existsSync(fileOf(allOut, p.path)) && /data-fh-release="(hold|draft)"/.test(readFileSync(fileOf(allOut, p.path), "utf8")));
 expect(held.length === 0 || marked, "--all: held demos carry data-fh-release");
 
-expect(existsSync(join(allOut, "audio")) && readdirSync(join(allOut, "audio")).some((f) => f.endsWith(".mp3")), "--all: site/audio/*.mp3 not copied");
+expect(existsSync(join(allOut, "audio")) && readdirSync(join(allOut, "audio")).some((f) => f.endsWith(".mp3")), "--all: ../../apps/site/src/audio/*.mp3 not copied");
 
 // The public build.
 run("scripts/site.mjs", ["--check"]);
 // Audio is held: its demo tracks stay out of the public site (unless Helm sets /audio/ live).
-if (pageStatus("/audio/", []) !== "live") expect(!existsSync(join(dist, "audio")), "public site serves site/audio (Audio is held)");
+if (pageStatus("/audio/", []) !== "live") expect(!existsSync(join(dist, "audio")), "public site serves ../../apps/site/src/audio (Audio is held)");
 const files = walk(dist).filter((f) => f.endsWith(".html"));
 const heldSet = new Set(held);
 for (const f of files) {
@@ -46,7 +46,7 @@ for (const f of files) {
   for (const m of html.matchAll(/data-fh-id="([A-Z]{3})(?:-[\d.]+)?"/g)) if (heldSet.has(m[1])) errors.push(`${rel}: held family ${m[1]} as data-fh-id`);
   for (const m of html.matchAll(/href="[^"]*#([A-Z]{3})(?:-[\d.]+)?"/g)) if (heldSet.has(m[1])) errors.push(`${rel}: link to held #${m[1]}`);
 }
-for (const path of heldPages) expect(!existsSync(fileOf(dist, path)), `held page ${path} is in site/dist`);
+for (const path of heldPages) expect(!existsSync(fileOf(dist, path)), `held page ${path} is in ../../apps/site/dist`);
 
 // The public Index holds exactly the public families.
 const index = JSON.parse(readFileSync(join(root, "dist/index.json"), "utf8"));
@@ -82,7 +82,7 @@ for (const f of index.families) for (const v of f.variants) {
 }
 for (const id of commented) if (!isPublic(id)) errors.push(`agent/families lists held variant ${id}`);
 
-// The description and lede of a live page in site/dist name no held family (names from the full Index and
+// The description and lede of a live page in ../../apps/site/dist name no held family (names from the full Index and
 // release.json). ALLOW: held family names that are also plain words in a sentence.
 const ALLOW = new Set(["Guides", "Captions", "Values", "Sidebar"]);
 const heldNames = new Map([...full.families.filter((f) => !isPublic(f.id)).map((f) => [f.name, f.id]),
@@ -101,7 +101,7 @@ for (const f of files) {
     for (const [what, text] of [["description", description], ["lede", lede]]) if (wordRe(name).test(plain(text))) errors.push(`${rel}: ${what} names held family ${name} (${id})`);
   }
 }
-expect(copyChecked > 0, "no page in site/dist has a meta description");
+expect(copyChecked > 0, "no page in ../../apps/site/dist has a meta description");
 
 const llms = readFileSync(join(dist, "llms.txt"), "utf8");
 for (const path of heldPages) if (llms.includes(`https://firehorse.design${path}`)) errors.push(`llms.txt lists held page ${path}`);

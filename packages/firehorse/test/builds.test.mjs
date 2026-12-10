@@ -88,7 +88,7 @@ expect(!notTokens.length, `dist/colors.css sets properties other than tokens: ${
 expect(colorDefs.size < tokenDefs.size, "dist/colors.css is not smaller than dist/tokens.css");
 
 // The tarball: the staged public package, listed by npm pack --dry-run.
-const dir = join(root, "site/dist/.builds-test-stage");
+const dir = join(root, "../../apps/site/dist/.builds-test-stage");
 const pkg = stage(dir);
 const packed = JSON.parse(execFileSync("npm", ["pack", "--dry-run", "--json"], { cwd: dir, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }));
 // npm 11 prints an array of results, later npm one object keyed by package name.
@@ -146,21 +146,21 @@ expect(!pkg.dependencies || !Object.keys(pkg.dependencies).length, `the firehors
 for (const tool of ["../firehorse-cli", "../firehorse-mcp"]) for (const f of copiedFiles(JSON.parse(read(`${tool}/package.json`)))) expect(!listed.includes(f), `tarball has command code ${f}`);
 rmSync(dir, { recursive: true, force: true });
 
-// The public site (release.test.mjs builds it into site/dist) serves the public CSS and the chrome sheet.
-const site = join(root, "site/dist");
+// The public site (release.test.mjs builds it into ../../apps/site/dist) serves the public CSS and the chrome sheet.
+const site = join(root, "../../apps/site/dist");
 let served = 0;
 if (existsSync(join(site, "firehorse.css"))) {
-  expect(readFileSync(join(site, "firehorse.css"), "utf8") === read("dist/firehorse.css"), "site/dist/firehorse.css is not the public build");
-  expect(existsSync(join(site, "site-chrome.css")), "site/dist has no site-chrome.css");
-  for (const i of p.integrations.filter((i) => i.out)) expect(!existsSync(join(site, i.name)), `site/dist serves held integration ${i.name}`);
-  expect(!existsSync(join(site, "templates")), "site/dist serves templates/ (full build only)");
-  // The developer portal serves (site/dist/src) and links only the source the public package keeps.
+  expect(readFileSync(join(site, "firehorse.css"), "utf8") === read("dist/firehorse.css"), "../../apps/site/dist/firehorse.css is not the public build");
+  expect(existsSync(join(site, "site-chrome.css")), "../../apps/site/dist has no site-chrome.css");
+  for (const i of p.integrations.filter((i) => i.out)) expect(!existsSync(join(site, i.name)), `../../apps/site/dist serves held integration ${i.name}`);
+  expect(!existsSync(join(site, "templates")), "../../apps/site/dist serves templates/ (full build only)");
+  // The developer portal serves (../../apps/site/dist/src) and links only the source the public package keeps.
   const walk = (d) => readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(join(d, e.name)) : [join(d, e.name)]));
   const srcDir = join(site, "src");
   const servedFiles = existsSync(srcDir) ? walk(srcDir).map((f) => relative(site, f)) : [];
   served = servedFiles.length;
-  for (const f of servedFiles) expect(!heldPackagePath(f, p), `site/dist serves left-out source ${f}`);
-  for (const f of [...p.left, ...p.integrations.filter((i) => i.out)]) expect(!existsSync(join(site, f.path)), `site/dist serves left-out source ${f.path}`);
+  for (const f of servedFiles) expect(!heldPackagePath(f, p), `../../apps/site/dist serves left-out source ${f}`);
+  for (const f of [...p.left, ...p.integrations.filter((i) => i.out)]) expect(!existsSync(join(site, f.path)), `../../apps/site/dist serves left-out source ${f.path}`);
   for (const f of walk(site).filter((f) => f.endsWith(".html"))) {
     for (const m of readFileSync(f, "utf8").matchAll(/\s(href|src|data-dev-src)="([^"#?]+)/g)) {
       const path = m[1] === "data-dev-src" ? `src/${m[2].replace(/^\/+/, "")}` : m[2].replace(/^(https:\/\/firehorse\.rascode\.dev)?\//, "");

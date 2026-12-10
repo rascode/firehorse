@@ -35,7 +35,7 @@ t("today's export has the six gates, a template per depth and per page type, and
 
 // A small tree: a level landing, a category landing a hand page sits under, and pages the build drew below them.
 const drawn = (path, parent) => ({ path, file: null, meta: { parent }, release: "live", main: "" });
-const hand = (path, meta = {}, main = "") => ({ path, file: `site/pages${path}index.html`, meta, release: "live", main });
+const hand = (path, meta = {}, main = "") => ({ path, file: `../../apps/site/src/pages${path}index.html`, meta, release: "live", main });
 const tree = censusOf([
   hand("/settings/"), drawn("/settings/density/", "/settings/"), drawn("/settings/density/spacers/", "/settings/density/"),
   drawn("/settings/density/spacers/sm/", "/settings/density/spacers/"),

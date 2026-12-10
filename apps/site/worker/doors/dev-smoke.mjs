@@ -9,7 +9,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "../..");
-const dist = join(root, "site/dist");
+const dist = join(root, "dist");
 if (!existsSync(dist)) {
   mkdirSync(dist, { recursive: true });
   writeFileSync(join(dist, "index.html"), "<!doctype html><title>firehorse</title>");

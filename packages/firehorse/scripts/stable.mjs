@@ -1,5 +1,5 @@
-// The Stable — the Firehorse blog. Builds site/dist/stable/ from Markdown
-// posts in site/stable/posts/*.md (front matter + body):
+// The Stable — the Firehorse blog. Builds ../../apps/site/dist/stable/ from Markdown
+// posts in ../../apps/site/src/stable/posts/*.md (front matter + body):
 //   stable/index.html          the blog front page
 //   stable/<slug>/index.html   each post
 //   stable/feed.xml            RSS
@@ -13,13 +13,13 @@ import { sitePages, assemble, render, pageTemplates, absolutize } from "./pages.
 import { dropHeldLinks } from "./release.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const out = join(root, "site/dist/stable");
+const out = join(root, "../../apps/site/dist/stable");
 const BASE = "https://firehorse.design";
 
-const stampStable = (f) => createHash("sha1").update(readFileSync(join(root, "site/stable", f))).digest("hex").slice(0, 8);
+const stampStable = (f) => createHash("sha1").update(readFileSync(join(root, "../../apps/site/src/stable", f))).digest("hex").slice(0, 8);
 const stamp = (f) => createHash("sha1").update(readFileSync(join(root, f))).digest("hex").slice(0, 8);
 const pkg = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
-const horse = readFileSync(join(root, "site/parts/horse.svg"), "utf8").trim();
+const horse = readFileSync(join(root, "../../apps/site/src/parts/horse.svg"), "utf8").trim();
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 const TOPICS = {
@@ -31,8 +31,8 @@ const TOPICS = {
 };
 
 // —— Posts ——
-const posts = readdirSync(join(root, "site/stable/posts")).filter((f) => f.endsWith(".md")).map((f) => {
-  const src = readFileSync(join(root, "site/stable/posts", f), "utf8");
+const posts = readdirSync(join(root, "../../apps/site/src/stable/posts")).filter((f) => f.endsWith(".md")).map((f) => {
+  const src = readFileSync(join(root, "../../apps/site/src/stable/posts", f), "utf8");
   const [, fm, body] = src.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
   const meta = Object.fromEntries(fm.split("\n").map((l) => l.match(/^(\w+):\s*(.*)$/)).filter(Boolean).map(([, k, v]) => [k, v.startsWith("[") ? v.slice(1, -1).split(",").map((x) => x.trim()) : v]));
   const words = body.replace(/```[\s\S]*?```/g, "").split(/\s+/).length;
@@ -124,7 +124,7 @@ async function buildCtx(paths) {
 }
 
 function finish(html, { rss = true, ogImage, ogType } = {}) {
-  const siteJs = stamp("site/site.js");
+  const siteJs = stamp("../../apps/site/src/site.js");
   let out = html
     .replaceAll("{{HORSE}}", horse)
     .replaceAll("{{DS_VERSION}}", pkg.version)
@@ -146,9 +146,9 @@ function writePage(page, ctx, file, opts = {}) {
 }
 
 mkdirSync(out, { recursive: true });
-for (const f of ["stable.css", "stable.js"]) copyFileSync(join(root, "site/stable", f), join(out, f));
+for (const f of ["stable.css", "stable.js"]) copyFileSync(join(root, "../../apps/site/src/stable", f), join(out, f));
 mkdirSync(join(out, "img"), { recursive: true });
-for (const f of readdirSync(join(root, "site/stable/img"))) copyFileSync(join(root, "site/stable/img", f), join(out, "img", f));
+for (const f of readdirSync(join(root, "../../apps/site/src/stable/img"))) copyFileSync(join(root, "../../apps/site/src/stable/img", f), join(out, "img", f));
 
 const stablePaths = ["/stable/", ...posts.map((p) => `/stable/${p.slug}/`)];
 const ctx = await buildCtx(stablePaths);
@@ -313,4 +313,4 @@ ${posts.map((p) => `<item><title>${esc(p.title)}</title><link>${BASE}/stable/${p
 </rss>
 `;
 writeFileSync(join(out, "feed.xml"), rss);
-console.log(`stable: ${posts.length} post(s) → site/dist/stable`);
+console.log(`stable: ${posts.length} post(s) → ../../apps/site/dist/stable`);

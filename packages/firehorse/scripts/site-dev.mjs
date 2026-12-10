@@ -1,12 +1,12 @@
-// Firehorse docs, live: builds the site, serves site/dist and rebuilds on a change.
+// Firehorse docs, live: builds the site, serves ../../apps/site/dist and rebuilds on a change.
 //   node scripts/site-dev.mjs [--port 3030]   (npm run site:dev; pnpm dev runs it on 3030 in the platform)
-// A change under src/ rebuilds the library first (npm run build), then the site; a change to the docs (site/,
+// A change under src/ rebuilds the library first (npm run build), then the site; a change to the docs (../../apps/site/src/,
 // scripts/, release.json, data/schema/) rebuilds the site only. Pro pages and Pro source (../firehorse-pro) are watched
 // when Pro is beside Firehorse. Reload the page to see the result; the server answers 503 while a build runs.
 //
 // Lighter than publishing (Helm #241, 2026-12-01; a save used to run all of `npm run site`, about 59 s):
-// - A saved site/*.css or site/*.js file, or a file under site/img/ or site/fonts/, that the build already copied
-//   into site/dist is copied again on its own: no page rebuild. The server sends no-cache, so a reload shows it.
+// - A saved ../../apps/site/src/*.css or ../../apps/site/src/*.js file, or a file under ../../apps/site/src/img/ or ../../apps/site/src/fonts/, that the build already copied
+//   into ../../apps/site/dist is copied again on its own: no page rebuild. The server sends no-cache, so a reload shows it.
 // - Anything else runs DEV_SITE: the generators the pages are built from, site.mjs (which also writes The Stable and
 //   the 404 page), the email previews and the npm tarball (pages link to it), about 31 s. It skips what only
 //   publishing and CI need: the levels and unit-page checks, schema --write, the link report, and the second run of
@@ -19,7 +19,7 @@ import { fileURLToPath } from "node:url";
 import { holdLock, lockHolder, releaseLock } from "./build-lock.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const out = join(root, "site/dist");
+const out = join(root, "../../apps/site/dist");
 const arg = (name, fallback) => { const i = process.argv.indexOf(`--${name}`); return i > 0 ? process.argv[i + 1] : fallback; };
 const port = Number(arg("port", process.env.PORT ?? 3030));
 const pro = join(root, "..", "pro");
@@ -40,11 +40,11 @@ const DEV_SITE = [
   "node scripts/gen-horse.mjs", "node scripts/gen-index.mjs", "node scripts/agent-docs.mjs", "node scripts/patterns-docs.mjs",
   "node scripts/templates.mjs", "node scripts/site.mjs", "node scripts/email-previews.mjs", "node scripts/pack-site.mjs",
 ].join(" && ");
-/** site/x.css → site/dist/x.css when the build copies it there unchanged (site.mjs: top-level site/*.css and *.js,
- * site/img/**, site/fonts/**). Anything else, or a file the build hasn't placed yet, returns null: rebuild. */
+/** ../../apps/site/src/x.css → ../../apps/site/dist/x.css when the build copies it there unchanged (site.mjs: top-level ../../apps/site/src/*.css and *.js,
+ * ../../apps/site/src/img/**, ../../apps/site/src/fonts/**). Anything else, or a file the build hasn't placed yet, returns null: rebuild. */
 const assetTarget = (rel) => {
-  if (!/^site\/([^/]+\.(css|js)|(img|fonts)\/.+)$/.test(rel)) return null;
-  const target = join(out, rel.slice("site/".length));
+  if (!/^\.\.\/\.\.\/apps\/site\/src\/([^/]+\.(css|js)|(img|fonts)\/.+)$/.test(rel)) return null;
+  const target = join(out, rel.slice("../../apps/site/src/".length));
   return existsSync(join(root, rel)) && existsSync(target) ? target : null;
 };
 let waiting = null; // a retry timer while another build (npm test) holds the build lock
@@ -74,7 +74,7 @@ async function build(kind, why) {
 // —— watch ——————————————————————————————————————————————————————————————————
 const watched = [
   [join(root, "src"), "lib"], [join(pro, "src"), "lib"],
-  [join(root, "site"), "site"], [join(root, "scripts"), "site"], [join(root, "data/schema"), "site"], [join(root, "agent"), "site"], [join(root, "data/release.json"), "site"], [join(pro, "site"), "site"],
+  [join(root, "../../apps/site/src"), "site"], [join(root, "scripts"), "site"], [join(root, "data/schema"), "site"], [join(root, "agent"), "site"], [join(root, "data/release.json"), "site"], [join(pro, "../../apps/site/src"), "site"],
 ].filter(([p]) => existsSync(p));
 let timer;
 let queued = null;
@@ -93,7 +93,7 @@ for (const [path, kind] of watched) {
     const rel = relative(root, isDir ? join(path, file ?? "") : path);
     // The build itself writes into watched folders (agent/*.md, generated pages, themes): ignore what happens
     // while it runs and just after, or every build would start the next one.
-    if (building || Date.now() - lastEnd < 1500 || rel.startsWith("site/dist") || rel.includes("node_modules")) return;
+    if (building || Date.now() - lastEnd < 1500 || rel.startsWith("../../apps/site/dist") || rel.includes("node_modules")) return;
     const target = kind === "site" ? assetTarget(rel) : null;
     if (target) {
       try { copyFileSync(join(root, rel), target); console.log(`[site-dev] ${rel} copied, no rebuild · reload to see it`); return; }

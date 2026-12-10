@@ -6,7 +6,7 @@
 //   - A docs page is live when "pages" says so; if it is not listed, when it shows at least one public family.
 // showAll (--all on the command line, or FH_RELEASE=all) builds everything, with a Held / Draft / Pro chip.
 // Run: node scripts/release.mjs --check   validates release.json against the docs pages and data/schema/semantic-types.json
-//      node scripts/release.mjs --links   fails if a link in site/dist points at a held page or a held family
+//      node scripts/release.mjs --links   fails if a link in ../../apps/site/dist points at a held page or a held family
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { join, dirname, relative } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -85,7 +85,7 @@ export const fieldTypeStatus = (key) => {
 export const liveFieldTypes = () => fieldGroups({ live: true }).flatMap((g) => g.types);
 
 /** A release-for target is held: a page path ("/commerce/"), a category key ("motion") or a family ID ("CUB").
- *  Several targets: held when any one is. Hand-written nav links (site/parts) name their category, so a category
+ *  Several targets: held when any one is. Hand-written nav links (../../apps/site/src/parts) name their category, so a category
  *  Helm holds leaves the header, drawer and footer on the next build. */
 export const isHeldTarget = (v) => String(v).split(/\s+/).filter(Boolean)
   .some((t) => (t.startsWith("/") ? pageStatus(t.split("#")[0]) !== "live" : categories.has(t) ? categories.get(t).status !== "live" : !isPublic(t)));
@@ -205,15 +205,15 @@ export const releasePages = (list, opts = {}) => list
 const walk = (d) => readdirSync(d).flatMap((f) => { const p = join(d, f); return statSync(p).isDirectory() ? walk(p) : [p]; });
 const ID_RE = /^[A-Z]{3}(?:-\d+(?:\.\d+)?)?$/;
 
-/** Every held page path: docs pages and the static site/*.html pages. */
+/** Every held page path: docs pages and the static ../../apps/site/src/*.html pages. */
 export const heldPagePaths = (list) => {
-  const statics = readdirSync(join(root, "site")).filter((f) => f.endsWith(".html") && f !== "index.html").map((f) => "/" + f);
+  const statics = readdirSync(join(root, "../../apps/site/src")).filter((f) => f.endsWith(".html") && f !== "index.html").map((f) => "/" + f);
   return [...list.map((p) => p.path), ...statics].filter((path) => pageStatus(path, familiesIn(list.find((p) => p.path === path)?.main ?? "")) !== "live");
 };
 
 /** Links in a built site that point at a held page, at a held family's ID (#CUB, #CUB-1.2) or at the anchor a held
  *  family's demo has in the full build (#c-cubes) when the public page has no such id. */
-export const heldLinks = async (dir = join(root, "site/dist")) => {
+export const heldLinks = async (dir = join(root, "../../apps/site/dist")) => {
   const { pages, assemble } = await import("./pages.mjs");
   const list = pages();
   const known = new Set(list.flatMap((p) => familiesIn(p.main)));
@@ -254,7 +254,7 @@ const validate = async () => {
   // The Index reads the Index-only sources too (pages.mjs): a family whose markup is only there is still on a docs source.
   const ids = new Set([...list, ...indexSources()].flatMap((p) => [...p.main.matchAll(/data-fh-id="([A-Z]{3}(?:-\d+(?:\.\d+)?)?)"/g)].map((m) => m[1])));
   const semantic = new Set(JSON.parse(readFileSync(join(root, "data/schema/semantic-types.json"), "utf8")).types.map((t) => t.key));
-  const statics = new Set(readdirSync(join(root, "site")).filter((f) => f.endsWith(".html") && f !== "index.html").map((f) => "/" + f));
+  const statics = new Set(readdirSync(join(root, "../../apps/site/src")).filter((f) => f.endsWith(".html") && f !== "index.html").map((f) => "/" + f));
   const paths = new Set([...list.map((p) => p.path), ...statics, "/stable/"]);
   const status = (where, s) => { if (!STATUSES.includes(s)) errors.push(`${where}: unknown status "${s}" (use ${STATUSES.join(", ")})`); };
   for (const c of categories.values()) status(`category ${c.key}`, c.status);
@@ -298,9 +298,9 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) (async () => {
   }
   if (process.argv.includes("--links")) {
     if (showAll) { console.log("release: --all build, link check skipped"); return; }
-    if (!existsSync(join(root, "site/dist"))) { console.error("✗ release: no site/dist (run npm run site)"); process.exit(1); }
+    if (!existsSync(join(root, "../../apps/site/dist"))) { console.error("✗ release: no ../../apps/site/dist (run npm run site)"); process.exit(1); }
     const bad = await heldLinks();
-    if (bad.length) { console.error(`✗ release: ${bad.length} link(s) in site/dist point at held content:\n  ` + bad.join("\n  ")); process.exit(1); }
-    console.log("✓ release: no link in site/dist points at a held page or family");
+    if (bad.length) { console.error(`✗ release: ${bad.length} link(s) in ../../apps/site/dist point at held content:\n  ` + bad.join("\n  ")); process.exit(1); }
+    console.log("✓ release: no link in ../../apps/site/dist points at a held page or family");
   }
 })();

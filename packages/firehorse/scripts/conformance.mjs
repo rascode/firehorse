@@ -2,7 +2,7 @@
 /**
  * Class conformance (idea #220, semantic facets T5): every public Firehorse page uses Firehorse classes only.
  *
- * The scan reads the built site (site/dist) and lists every class on a live page that is not a Firehorse class
+ * The scan reads the built site (../../apps/site/dist) and lists every class on a live page that is not a Firehorse class
  * (one the Firehorse CSS defines: dist/full/firehorse.css, dist/icons.css, dist/themes.css). For each it proposes
  * the nearest Firehorse unit (a live family) with a confidence, using the T2 matcher (scripts/match.mjs) on the
  * element's context facets:
@@ -30,9 +30,9 @@
  *
  * The build gate class-conformance (firehorse.build_gates, migration 525) is a break per finding; it reports
  * until Helm sets it to fail. scripts/lint-site.mjs runs the scan on the built site; Helm › Firehorse ›
- * Conformance loads site/dist/conformance.json into firehorse.conformance_findings, where the queue is decided.
+ * Conformance loads ../../apps/site/dist/conformance.json into firehorse.conformance_findings, where the queue is decided.
  *
- *   node scripts/conformance.mjs [dir] [--json] [--write]   (dir defaults to site/dist; --write saves site/dist/conformance.json)
+ *   node scripts/conformance.mjs [dir] [--json] [--write]   (dir defaults to site/dist; --write saves ../../apps/site/dist/conformance.json)
  */
 import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import { join, relative, resolve, sep } from "node:path";
@@ -276,7 +276,7 @@ export function propose(data, units, fhClasses, cls, facets, cache) {
 // The scan
 // ---------------------------------------------------------------------------
 
-// Dot directories are other builds (test/release.test.mjs writes the --all site to site/dist/.release-all).
+// Dot directories are other builds (test/release.test.mjs writes the --all site to ../../apps/site/dist/.release-all).
 const walk = (d) => readdirSync(d).filter((f) => !f.startsWith(".")).flatMap((f) => {
   const p = join(d, f);
   return statSync(p).isDirectory() ? walk(p) : f.endsWith(".html") ? [p] : [];
@@ -461,7 +461,7 @@ export function summarize(findings) {
 }
 
 /** Scan a built site directory with the build's exports. */
-export async function scanSite(dir = join(root, "site/dist"), { base = root } = {}) {
+export async function scanSite(dir = join(root, "../../apps/site/dist"), { base = root } = {}) {
   const gates = JSON.parse(readFileSync(join(base, "data/gates.json"), "utf8"));
   const data = loadMatchData({ gates: join(base, "data/gates.json"), riig: join(base, "data/riig-rules.json") });
   const { readIndex } = await import("./read-index.mjs");
@@ -479,7 +479,7 @@ export async function scanSite(dir = join(root, "site/dist"), { base = root } = 
   };
 }
 
-/** The report written next to the pages it describes (site/dist/conformance.json, build output, not committed). */
+/** The report written next to the pages it describes (../../apps/site/dist/conformance.json, build output, not committed). */
 export const reportOf = (scan) => ({
   note: "Classes on the public Firehorse pages that are not Firehorse classes, each with the nearest Firehorse unit (scripts/conformance.mjs, the T2 matcher), and the inventory of every class by group, page and block. Helm › Firehorse › Conformance loads it into firehorse.conformance_findings, conformance_classes, conformance_pages and conformance_blocks. Do not edit.",
   ...scan,
@@ -500,7 +500,7 @@ const isMain = process.argv[1] && resolve(process.argv[1]) === fileURLToPath(imp
 if (isMain) {
   const args = process.argv.slice(2);
   const dirArg = args.find((a) => !a.startsWith("--"));
-  const dir = dirArg ? resolve(dirArg) : join(root, "site/dist");
+  const dir = dirArg ? resolve(dirArg) : join(root, "../../apps/site/dist");
   if (!existsSync(dir)) { console.error(`conformance: no ${relative(root, dir)} (run npm run site)`); process.exit(1); }
   const scan = await scanSite(dir);
   if (args.includes("--write")) writeFileSync(join(dir, "conformance.json"), JSON.stringify(reportOf(scan), null, 1) + "\n");

@@ -1,5 +1,5 @@
 """Etch a cut-out horse photo into Firehorse hero linework (white on alpha).
-Matches site/img/backdrop/firehorse-horse.webp: 1453x920, pencil hatching that
+Matches ../../apps/site/src/img/backdrop/firehorse-horse.webp: 1453x920, pencil hatching that
 follows the form, contour, joint circles, dash-dot construction, dimensions."""
 import math, random, sys
 import cv2, numpy as np

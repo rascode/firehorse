@@ -30,7 +30,7 @@ export const stage = (dir) => {
 };
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const out = join(root, "site/dist/npm");
+  const out = join(root, "../../apps/site/dist/npm");
   const dir = join(out, ".stage");
   mkdirSync(out, { recursive: true });
   const pkg = stage(dir);
@@ -44,5 +44,5 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   renameSync(join(out, filename), join(out, versioned));
   copyFileSync(join(out, versioned), join(out, "firehorse-latest.tgz"));
   writeFileSync(join(out, "index.json"), JSON.stringify({ name: pkg.name, version: pkg.version, tarball: `https://firehorse.design/npm/${versioned}`, integrity, size }, null, 2) + "\n");
-  console.log(`npm: ${versioned} (${(size / 1024).toFixed(0)} KB, ${entryCount} files, public package) → site/dist/npm/`);
+  console.log(`npm: ${versioned} (${(size / 1024).toFixed(0)} KB, ${entryCount} files, public package) → ../../apps/site/dist/npm/`);
 }

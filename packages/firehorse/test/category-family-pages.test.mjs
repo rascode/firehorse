@@ -12,7 +12,7 @@ import { PAGELESS_FAMILY_IDS } from "../scripts/pageless-families.mjs";
 import { categoryFamilyPath } from "../scripts/families.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const dist = join(root, "site/dist");
+const dist = join(root, "../../apps/site/dist");
 const index = JSON.parse(readFileSync(join(root, "dist/full/index.json"), "utf8"));
 const axeSource = readFileSync(createRequire(import.meta.url).resolve("axe-core/axe.min.js"), "utf8");
 const TYPES = { ".html": "text/html", ".css": "text/css", ".js": "text/javascript", ".json": "application/json" };

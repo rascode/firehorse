@@ -10,11 +10,12 @@
     "packages/firehorse-js",
     "packages/firehorse-data",
     "packages/firehorse-cli",
-    "packages/firehorse-mcp"
+    "packages/firehorse-mcp",
+    "apps/site"
   ],
   "scripts": {
     "build": "npm run build -w firehorse && npm run build -w firehorse-react",
-    "test": "npm test -w firehorse && npm run typecheck -w firehorse-react",
+    "test": "npm test -w firehorse && npm run typecheck -w firehorse-react && npm test -w firehorse-site",
     "lint": "npm run lint -w firehorse",
     "changeset": "changeset",
     "version": "changeset version && npm install --package-lock-only --no-audit --no-fund"

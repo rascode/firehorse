@@ -29,7 +29,7 @@ const files = execFileSync("git", ["ls-files", "--cached", "--others", "--exclud
 const REFERENCES = [/@rascode\/firehorse-pro\b/, /rascode\/firehorse-pro\b/, /firehorse-pro\.git\b/];
 const FIREKIT_SOURCE = /Sources\/FireKit\/[\w./-]+\.swift\b/;
 const MARKERS = [/licensed to Pro subscribers/i];
-const PUBLIC_PRO = new Set(["site/pages/pro/index.html"]);
+const PUBLIC_PRO = new Set(["../../apps/site/src/pages/pro/index.html"]);
 const TEXT = /\.(css|js|mjs|cjs|ts|tsx|jsx|json|jsonc|html|md|txt|yml|yaml|svg|sh)$/;
 
 const walk = (d) => readdirSync(d).flatMap((n) => {

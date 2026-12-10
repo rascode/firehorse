@@ -227,7 +227,7 @@ const matchComponent = ({ semantic_type, many, kind, surface, display, facets, r
 let unitPageData;
 const unitPages = () => {
   if (unitPageData) return unitPageData;
-  const built = (f) => (existsSync(join(root, "site/dist", f)) ? JSON.parse(readFileSync(join(root, "site/dist", f), "utf8")) : {});
+  const built = (f) => (existsSync(join(root, "../../apps/site/dist", f)) ? JSON.parse(readFileSync(join(root, "../../apps/site/dist", f), "utf8")) : {});
   const index = built("unit-pages.json");
   // A unit's own page first, else the page that shows its Index ID (a docs page), as the site build resolves them.
   const paths = new Map([...Object.entries(built("anchors.json")), ...Object.entries(index).map(([id, p]) => [id, p.page])]);

@@ -40,7 +40,7 @@ export const SECTIONS = [
   ["practices", "Best practices"], ["examples", "Do and don't"], ["levers", "Levers and tokens"], ["composition", "Composition"],
 ];
 
-// The live operations (#237): the public reads of firehorse.components, from the doors manifest (worker/doors/manifest.json,
+// The live operations (#237): the public reads of firehorse.components, from the doors manifest (apps/site/worker/doors/manifest.json,
 // generated from Helm's capability rows). The interface pair and every section's code show them; none is typed here.
 const API_BASE = "https://api.firehorse.design/v1";
 const MCP_URL = "https://firehorse.design/mcp";
@@ -54,7 +54,7 @@ const SECTION_OPS = {
 let opsCache;
 /** Every public GET of one unit (a path with {id}), in manifest order. */
 function unitOperations() {
-  opsCache ??= (read("worker/doors/manifest.json")?.operations ?? [])
+  opsCache ??= (read("../../apps/site/worker/doors/manifest.json")?.operations ?? [])
     .filter((o) => o.slug.startsWith("firehorse.components.") && o.access === "public" && o.method === "GET" && o.path.includes("{id}"));
   return opsCache;
 }

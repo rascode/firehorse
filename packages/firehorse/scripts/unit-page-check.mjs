@@ -7,7 +7,7 @@
  *   - every section after the pair carries its code: the operation that reads it, by API and MCP (data-up-api, #237);
  *   - no unit link is left unresolved ({{unit:…}}), and the page's JSON sits beside it, for the same unit, with the
  *     same counts the page shows;
- *   - nothing is written by hand: no source page under site/pages carries a story section.
+ *   - nothing is written by hand: no source page under ../../apps/site/src/pages carries a story section.
  * Prints the counts: units with every section filled, rules with examples, gaps by section.
  * Run after the site build: node scripts/unit-page-check.mjs [--json]
  */
@@ -17,7 +17,7 @@ import { fileURLToPath } from "node:url";
 import { SECTIONS } from "./unit-page.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const dist = join(root, "site/dist");
+const dist = join(root, "../../apps/site/dist");
 if (!existsSync(dist)) { console.error("✗ unit-page-check: no site/dist; build the site first"); process.exit(1); }
 
 const walk = (dir) => readdirSync(dir).flatMap((f) => { const p = join(dir, f); return statSync(p).isDirectory() ? walk(p) : [p]; });
@@ -53,7 +53,7 @@ for (const file of walk(dist).filter((f) => f.endsWith("index.html"))) {
   units.push({ id, path, gaps: found.filter((s) => s.gap).map((s) => s.key) });
 }
 
-const pagesDir = join(root, "site/pages");
+const pagesDir = join(root, "../../apps/site/src/pages");
 for (const f of walk(pagesDir).filter((x) => x.endsWith(".html"))) if (/data-up-(section|story)/.test(readFileSync(f, "utf8"))) fail(f.slice(root.length + 1), "a story section written by hand");
 
 // Rules with examples: every rule that reaches at least one unit page.

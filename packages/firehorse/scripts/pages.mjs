@@ -1,11 +1,11 @@
-// Docs-site pages. Each site/pages/**/*.html file is one page:
+// Docs-site pages. Each ../../apps/site/src/pages/**/*.html file is one page:
 //   <!--@meta {json}-->   path, order, name, tone, title, description, headline, lede, scripts[], styles[], heroCta (raw HTML under the lede), dockCta (raw HTML: replaces the dock's chips and Next button), dockBadge (raw HTML: replaces the dock pill's section count)
 //                         panel: true → the offset panel from [data-fh-panel-start] down, with a tall footer
 //                         optional: parent (hub path), hub, chips [[id, label]], labels {id: label}, aliases [old ids → this page]
 //   <!--@jsonld-->        the page's JSON-LD <script> (optional)
 //   <!--@main-->          everything inside <main>
 //   <!--@after-->         page-only dialogs/popovers that live after the footer (optional)
-// site/parts/layout.html wraps it; {{> name}} pulls in site/parts/name.html.
+// ../../apps/site/src/parts/layout.html wraps it; {{> name}} pulls in ../../apps/site/src/parts/name.html.
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { join, relative, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -17,10 +17,10 @@ import { levelsList, LEVEL } from "./levels-keys.mjs";
 import { censusOf, resolvePages, tplOfItem } from "./page-resolve.mjs";
 
 export const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const pagesDir = join(root, "site/pages");
-const partsDir = join(root, "site/parts");
+const pagesDir = join(root, "../../apps/site/src/pages");
+const partsDir = join(root, "../../apps/site/src/parts");
 // Firehorse Pro (private) sits beside Firehorse in the platform monorepo: packages/firehorse-pro. Its docs pages
-// (site/pages/pro/**) join the site when it is there; the public repo has no Pro, so they are simply left out.
+// (../../apps/site/src/pages/pro/**) join the site when it is there; the public repo has no Pro, so they are simply left out.
 export const proRoot = join(root, "..", "pro");
 const proPagesDir = join(proRoot, "site/pages");
 
@@ -51,10 +51,10 @@ export const pages = () => [...walk(pagesDir), ...(existsSync(proPagesDir) ? wal
  *  (or FH_RELEASE=all) every page, held and draft demos marked. Each page carries .release (its status).
  *  Generated specimen pages (scripts/specimen.mjs) follow their category page; they are not in pages(), so the
  *  Index and the release checks never read them as sources. */
-// Category sources (site/index-sources/composites/**): composite category pages the Index still reads with
+// Category sources (../../apps/site/src/index-sources/composites/**): composite category pages the Index still reads with
 // data-fh-source so links to #c-markers land on the family page, not on a held stacks demo. Each public family on
 // them gets a generated family page (scripts/families.mjs, withCategoryFamilies).
-const sourcesDir = join(root, "site/index-sources");
+const sourcesDir = join(root, "../../apps/site/src/index-sources");
 const COMPOSITE_CATEGORY_DIRS = new Set(["actions", "content", "navigation", "overlays", "avatars", "sections"]);
 /** Composite category pages at their declared paths (e.g. /composites/actions/), published in the site build. */
 export const categorySourcePages = () => (existsSync(sourcesDir) ? walk(sourcesDir) : [])
@@ -258,10 +258,10 @@ ${chipHtml}
 // A page is composed from the template its depth or page type resolves to (scripts/check-gates.mjs resolves it,
 // from data/gates.json, the Helm export). A template row's template_item_path names a TPL variant
 // (item.templates.tpl.1.6 → TPL-1.6): its regions come from sections.json and, in order, from its markup in the
-// Index source (site/index-sources/composites/sections). The TPL family is held, so the shell never wears an
+// Index source (../../apps/site/src/index-sources/composites/sections). The TPL family is held, so the shell never wears an
 // fh-tpl class: each region is drawn with public families (fh-section, fh-record, fh-tabs, fh-metrics) and named
 // in data-fh-region. A row with no path keeps today's head (the fh-section opener) and the gate reports it.
-const TPL_SOURCE = join(root, "site/index-sources/composites/sections/index.html");
+const TPL_SOURCE = join(root, "../../apps/site/src/index-sources/composites/sections/index.html");
 
 /** The four main level landings stay on today's in-body grid until R5b. */
 const MAIN_LEVEL_LANDINGS = new Set(["/settings/", "/segments/", "/composites/", "/components/"]);
@@ -662,7 +662,7 @@ export const render = (p, ctx, base = "https://firehorse.design") => {
   const body = shell ? shell.head + mainContent + (shell.tail ?? "") : mainContent;
   const scripts = (m.scripts ?? []).map((s) => `<script type="module" src="${s}"></script>`).join("\n");
   // meta.styles: page-only stylesheets (e.g. Firehorse Pro), loaded after Firehorse and before site.css.
-  // A composed page also loads the canvas styles (site/templates-canvas.css, cv-): a template rule there reaches
+  // A composed page also loads the canvas styles (../../apps/site/src/templates-canvas.css, cv-): a template rule there reaches
   // every page of that template until R8 lifts it into Firehorse (relay plan, "Canvas styles").
   const styles = [...(m.styles ?? []), ...(shell ? ["/templates-canvas.css"] : [])].map((s) => `<link rel="stylesheet" href="${s}">`).join("\n");
   const jsonld = p.jsonld || (p.path === "/" ? "" : `<script type="application/ld+json">
@@ -675,7 +675,7 @@ ${JSON.stringify({ "@context": "https://schema.org", "@type": "CollectionPage", 
     // and the footer runs tall under it.
     // Every other page gets the same footer: tall, with the panel starting at the footer itself.
     .replace("{{PANEL}}", () => `  <div class="fh-panel" aria-hidden="true"></div>\n`)
-    // The footer part (site/parts/footer.html) is the home page footer; the panel starts at it unless meta.panel.
+    // The footer part (../../apps/site/src/parts/footer.html) is the home page footer; the panel starts at it unless meta.panel.
     .replace(/<footer class="(ft[^"]*site-footer[^"]*)"/, (_, cls) => (m.panel ? `<footer class="${cls}"` : `<footer class="${cls}" data-fh-panel-start`))
     .replaceAll("{{TITLE}}", m.title)
     .replaceAll("{{DESCRIPTION}}", escHtml(m.description))
@@ -712,4 +712,4 @@ export const absolutize = (html) =>
 // `node scripts/pages.mjs --dist` prints each built page's path (for the schema step): the pages this build
 // writes (release.json; FH_RELEASE=all for every page).
 if (process.argv[1] === fileURLToPath(import.meta.url) && process.argv.includes("--dist"))
-  console.log(sitePages().map((p) => "site/dist/" + p.out).join(" "));
+  console.log(sitePages().map((p) => "../../apps/site/dist/" + p.out).join(" "));

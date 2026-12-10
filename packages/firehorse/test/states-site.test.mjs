@@ -7,7 +7,7 @@
 //     aria-errormessage, with aria-invalid="true";
 //   - a forced pseudo-class state draws (the hover stage's label differs from the default stage's);
 //   - axe-core finds no violation on any Field state stage.
-// Serves site/dist itself (build it first: npm run build && node scripts/gen-index.mjs && node scripts/site.mjs).
+// Serves ../../apps/site/dist itself (build it first: npm run build && node scripts/gen-index.mjs && node scripts/site.mjs).
 //   node test/states-site.test.mjs [--shots <dir>] [--all]
 //   --shots  write the Field page at 1440 and at 390 (mobile) into <dir>
 //   --all    run axe on every unit page with a States section and print the violation count per unit
@@ -19,7 +19,7 @@ import { createRequire } from "node:module";
 import { chromium } from "playwright";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const dist = join(root, "site/dist");
+const dist = join(root, "../../apps/site/dist");
 const arg = (k) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : null; };
 const shots = arg("--shots");
 const all = process.argv.includes("--all");

@@ -178,7 +178,7 @@ t("a block's proposals: the units its classes name, best confidence first, at mo
   assert.ok(of("site-table").candidates.length >= 1 && of("site-table").candidates[0].unit === "TBL");
 });
 
-const report = join(root, "site/dist/conformance.json");
+const report = join(root, "../../apps/site/dist/conformance.json");
 if (existsSync(report)) {
   t("today's report: one finding per class, each with the status of its band", () => {
     const r = JSON.parse(readFileSync(report, "utf8"));

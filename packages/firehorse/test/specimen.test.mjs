@@ -12,7 +12,7 @@ import { categoryFamilyPath } from "../scripts/families.mjs";
 import { stageViolations, lintSite, stageFrameViolations, demoStageFrameViolations, retiredSpecimenClasses } from "../scripts/lint-site.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const dist = join(root, "site/dist");
+const dist = join(root, "../../apps/site/dist");
 const base = "https://firehorse.design";
 const errors = [];
 const expect = (ok, msg) => { if (!ok) errors.push(msg); };
@@ -130,7 +130,7 @@ expect(new Set(want.map(specimenPath)).size === want.length, "two families share
 const guidelines = readFileSync(fileOf("/guidelines/"), "utf8");
 const demoOpens = [...guidelines.matchAll(/<div\b[^>]*\bclass="[^"]*\bsite-demo__stage\b[^"]*"[^>]*>/g)];
 // As many as the source page has (gen-guidelines writes it from the RIIG rules in Helm).
-const demoSources = (readFileSync(join(root, "site/pages/guidelines/index.html"), "utf8").match(/\bsite-demo__stage\b/g) ?? []).length;
+const demoSources = (readFileSync(join(root, "../../apps/site/src/pages/guidelines/index.html"), "utf8").match(/\bsite-demo__stage\b/g) ?? []).length;
 expect(
   demoOpens.length > 0 && demoOpens.length === demoSources && demoOpens.every((m) => /\bsite-stage\b/.test(m[0]) && /\sdata-stage="(?:fill|inline)"/.test(m[0])),
   `guidelines: ${demoOpens.length} demo stages, one is missing the frame`);
@@ -146,7 +146,7 @@ for (const page of gridPages) {
   const fams = want.filter((f) => f.page === page);
   expect(attrs(html, "data-specimen-card").join(" ") === fams.map((f) => f.id).join(" "), `${page} grid cards: ${attrs(html, "data-specimen-card").join(" ")}, want ${fams.map((f) => f.id).join(" ")}`);
   for (const f of fams) expect(main.includes(`<a href="${specimenPath(f)}">`), `${page} grid: no link to ${specimenPath(f)}`);
-  const src = [join(root, "site/pages", page, "index.html"), join(root, "site/index-sources", ...page.split("/").filter(Boolean).slice(1), "index.html")]
+  const src = [join(root, "../../apps/site/src/pages", page, "index.html"), join(root, "../../apps/site/src/index-sources", ...page.split("/").filter(Boolean).slice(1), "index.html")]
     .map((p) => (existsSync(p) ? readFileSync(p, "utf8") : "")).find((h) => h.includes("@meta"));
   const keeps = /"keepSections":\s*true/.test(src ?? "");
   for (const f of fams) expect(keeps || !main.includes(`data-fh-id="${f.id}`), `${page}: grid page still shows the ${f.id} demo`);
@@ -173,7 +173,7 @@ for (const page of catGrids) {
   for (const f of fams) expect(!main.includes(`data-fh-id="${f.id}`), `${page}: still shows the ${f.id} demo`);
 }
 // The stack pages (their card grids, the Drawer and Dropdown cards, the old-address map) left the site with
-// wave 1: their markup is an Index-only source (site/index-sources), never published. A family on a level has
+// wave 1: their markup is an Index-only source (../../apps/site/src/index-sources), never published. A family on a level has
 // its family page at the level address instead (data/levels.json, scripts/families.mjs); Menus as rows (DRP)
 // sits on Components.
 for (const l of levels.levels) for (const f of l.families ?? []) {

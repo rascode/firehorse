@@ -4,7 +4,7 @@
 //     naming the template it was composed from (data-fh-template, data-fh-tpl);
 //   - no element outside a stage wears a TPL class (the family is held);
 //   - the first body section starts one section gap below the composed shell (no doubled gap under the nav).
-// Serves site/dist itself (build it first: npm run build && node scripts/site.mjs).
+// Serves ../../apps/site/dist itself (build it first: npm run build && node scripts/site.mjs).
 //   node test/compose-site.test.mjs [--shots <dir>] [--label <name>]
 //   --shots  write each page at 1440 and 390 into <dir> as <slug>-<label>.png and <slug>-<label>-390.png
 //            (label defaults to "after")
@@ -15,7 +15,7 @@ import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const dist = join(root, "site/dist");
+const dist = join(root, "../../apps/site/dist");
 const arg = (k) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : null; };
 const shots = arg("--shots") && resolve(arg("--shots"));
 const label = arg("--label") ?? "after";
@@ -27,7 +27,7 @@ const PAGES = [
 const WIDTHS = [1440, 390];
 
 if (!existsSync(join(dist, "index.html"))) {
-  console.error("✗ compose-site: no site/dist/index.html; build the site first");
+  console.error("✗ compose-site: no ../../apps/site/dist/index.html; build the site first");
   process.exit(1);
 }
 

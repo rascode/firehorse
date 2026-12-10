@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Value inventory (data contract W0, relay dc0-inventory).
-// Lists every place a value is drawn in Firehorse src/ and site/ and in Helm namespaces/rascode/helm/web/src:
+// Lists every place a value is drawn in Firehorse src/ and ../../apps/site/src/ and in Helm namespaces/rascode/helm/web/src:
 // file, line, the shape (plan section 2.2, inferred from the line) and the component or class used.
 // For each Helm file with a raw <table> it also lists the columns with an inferred shape.
 //

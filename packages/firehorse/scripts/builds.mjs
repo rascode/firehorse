@@ -14,7 +14,7 @@
 //     class are stripped at bundle time (stripHeld, a lightningcss visitor).
 // The source stays whole: nothing under src is split or deleted.
 // The docs site loads the public CSS. Its own chrome (header, dock, search, command menu) is built from a few held
-// families; siteChrome() cuts those rules out of the full build into a site-only sheet (site/dist/site-chrome.css).
+// families; siteChrome() cuts those rules out of the full build into a site-only sheet (../../apps/site/dist/site-chrome.css).
 // Run: node scripts/builds.mjs   prints the plan (files left out and why, rules stripped, the site chrome families)
 import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { join, dirname, relative, resolve } from "node:path";
@@ -34,7 +34,7 @@ export const INTEGRATIONS = join(root, "src/integrations");
 // write count as used by the datatable, the table, the record table and the metric tiles that mount them.
 export const RUNTIME = { "src/js/datatable.js": "DTB", "src/js/value-render.js": "DTB", "src/js/column-menu.js": "DTB", "src/js/table.js": "TBL", "src/js/record-table.js": "TBL", "src/js/table-surface.js": "TBL", "src/js/metrics.js": "MET" };
 /** The site's own chrome: the parts and scripts every docs page carries. The site-only sheet also covers held parts the home page uses. */
-export const CHROME = ["site/parts/layout.html", "site/parts/header.html", "site/parts/dock.html", "site/parts/bar.html", "site/parts/cmdk.html", "site/parts/footer.html", "site/site.js", "site/site-index.js", "scripts/pages.mjs", "site/pages/index.html"];
+export const CHROME = ["../../apps/site/src/parts/layout.html", "../../apps/site/src/parts/header.html", "../../apps/site/src/parts/dock.html", "../../apps/site/src/parts/bar.html", "../../apps/site/src/parts/cmdk.html", "../../apps/site/src/parts/footer.html", "../../apps/site/src/site.js", "../../apps/site/src/site-index.js", "scripts/pages.mjs", "../../apps/site/src/pages/index.html"];
 
 export const blockOf = (c) => c.replace(/(__|--).*$/, "");
 const uncomment = (css) => css.replace(/\/\*[\s\S]*?\*\//g, "");

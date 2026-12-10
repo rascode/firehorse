@@ -253,7 +253,7 @@ npm install
 npm test        # lint → build → verify (contrast + artifacts)
 npm run build   # dist/
 node scripts/agent-docs.mjs   # regenerate agent/components.md from the site demos
-node scripts/site.mjs         # build site/dist for firehorse.design
+node scripts/site.mjs         # build ../../apps/site/dist for firehorse.design
 ```
 
 `npm run lint` fails on raw colors outside tokens, primitives used in components, viewport-width media queries, `!important` outside the reset, undefined custom properties, and classes without the `fh-` prefix.
@@ -264,10 +264,10 @@ The default build targets browsers with native nesting, `light-dark()`, `@starti
 
 ## The Stable
 
-News, release notes and deep dives: [firehorse.design/stable/](https://firehorse.design/stable/) ([RSS](https://firehorse.design/stable/feed.xml)). Posts are Markdown in `site/stable/posts/`, built by `scripts/stable.mjs`.
+News, release notes and deep dives: [firehorse.design/stable/](https://firehorse.design/stable/) ([RSS](https://firehorse.design/stable/feed.xml)). Posts are Markdown in `../../apps/site/src/stable/posts/`, built by `scripts/stable.mjs`.
 
 ## License
 
 MIT © Rascode. See [LICENSE](LICENSE).
 
-The hero horse artwork (`site/parts/horse-art.json`, `site/parts/horse.svg`) is traced from a photo by Fchosson and licensed CC BY-SA 3.0; see `site/parts/HORSE-CREDIT.md`.
+The hero horse artwork (`../../apps/site/src/parts/horse-art.json`, `../../apps/site/src/parts/horse.svg`) is traced from a photo by Fchosson and licensed CC BY-SA 3.0; see `../../apps/site/src/parts/HORSE-CREDIT.md`.

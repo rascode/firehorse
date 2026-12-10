@@ -4,7 +4,7 @@
 // (catalog-item.mjs) pages call statesSection(); a unit with only `default` gets nothing.
 //
 // Each state is a stage: the unit's default markup with the state switched on the way the catalog says it is
-// expressed (an attribute, a data-state value, content, or a pseudo-class, which site/states.js forces with
+// expressed (an attribute, a data-state value, content, or a pseudo-class, which ../../apps/site/src/states.js forces with
 // data-st-force), then the ARIA contract its facets bring for that state (facet_state_aria, through
 // unit_effective_facets). A required state no CSS draws (coverage missing) is a marked gap, never hidden.
 // Every stage sits in one lever host, so the section's lever controls (size, density, radius, type, width) reach
@@ -42,7 +42,7 @@ export const STATE_LEVERS = [
   ["width", "Width", null, ["narrow", "medium", "wide"], "wide"],
 ];
 
-// Pseudo-classes site/states.js forces: each rule that names one is copied with [data-st-force~="<state>"].
+// Pseudo-classes ../../apps/site/src/states.js forces: each rule that names one is copied with [data-st-force~="<state>"].
 const FORCED = { ":hover": "hover", ":focus-visible": "focus-visible", ":focus-within": "focus-visible", ":active": "pressed" };
 const NATIVE = new Set(["button", "input", "select", "textarea", "fieldset", "optgroup", "option"]);
 const CONTROL = "input:not([type=hidden]), textarea, select, button, a[href], summary, [role=button], [role=switch], [role=tab], [role=option], [role=menuitem], [role=checkbox], [role=radio], [tabindex]";

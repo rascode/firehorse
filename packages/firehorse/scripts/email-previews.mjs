@@ -1,4 +1,4 @@
-// Renders the Firehorse email templates (src/email) into site/dist/email/
+// Renders the Firehorse email templates (src/email) into ../../apps/site/dist/email/
 // with sample data, one file per template per theme, plus an index page
 // that shows them side by side. Run after site.mjs (part of `npm run site`).
 import { mkdirSync, writeFileSync } from "node:fs";
@@ -8,7 +8,7 @@ import { leadNotification, stableWelcome } from "../src/email/email.js";
 import { palette } from "../src/email/palette.js";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const out = join(root, "site/dist/email");
+const out = join(root, "../../apps/site/dist/email");
 mkdirSync(out, { recursive: true });
 
 const sampleLead = {
@@ -56,4 +56,4 @@ writeFileSync(join(out, "index.html"), `<!doctype html>
 </body>
 </html>
 `);
-console.log(`email: ${templates.length} templates × ${themes.length} themes → site/dist/email/`);
+console.log(`email: ${templates.length} templates × ${themes.length} themes → ../../apps/site/dist/email/`);

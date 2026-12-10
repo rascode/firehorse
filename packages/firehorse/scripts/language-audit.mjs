@@ -772,7 +772,7 @@ function render(files, familyOrder, issued, titles, breaches, forks, sharedFiles
     "Hard-coded solid",
     forks.solid,
   );
-  lines.push("A border that reads `var(--fh-card-border-style, dashed)` is not counted, because the style is the preset (`src/tokens/config.css:51-78`). A leftover keyword after those variables are removed is hard-coded. The guidelines want etched dashed rules (`site/pages/guidelines/index.html:139`) and the theme presets include both dashed and solid.");
+  lines.push("A border that reads `var(--fh-card-border-style, dashed)` is not counted, because the style is the preset (`src/tokens/config.css:51-78`). A leftover keyword after those variables are removed is hard-coded. The guidelines want etched dashed rules (`../../apps/site/src/pages/guidelines/index.html:139`) and the theme presets include both dashed and solid.");
   lines.push("");
   fork(
     "Reduced motion: gated, or left to the kill switch",
@@ -781,11 +781,11 @@ function render(files, familyOrder, issued, titles, breaches, forks, sharedFiles
     "Animation or transition not inside that query",
     forks.open,
   );
-  lines.push("`site/pages/guidelines/index.html:156` says every animation sits inside `no-preference`. `src/base/document.css:120-122` says an animation is either gated that way or neutralised by the global kill switch. Families with no animation and no transition are in neither count.");
+  lines.push("`../../apps/site/src/pages/guidelines/index.html:156` says every animation sits inside `no-preference`. `src/base/document.css:120-122` says an animation is either gated that way or neutralised by the global kill switch. Families with no animation and no transition are in neither count.");
   lines.push("");
   lines.push("### The type floor, guidelines against the token file");
   lines.push("");
-  lines.push("`site/pages/guidelines/index.html:119` says body text is at least 16px and UI text is never under 11px. The same page, line 117, says Firehorse body is 15.2px and that labels and micro sit below that floor. `src/tokens/primitives.css:88` sets `--fh-type-body` to `1rem`, and lines 84-85 set `--fh-type-fine` and `--fh-type-label` to `0.6875rem`. The script does not score `src/tokens/`. There is no family split to count. No preference is stated here.");
+  lines.push("`../../apps/site/src/pages/guidelines/index.html:119` says body text is at least 16px and UI text is never under 11px. The same page, line 117, says Firehorse body is 15.2px and that labels and micro sit below that floor. `src/tokens/primitives.css:88` sets `--fh-type-body` to `1rem`, and lines 84-85 set `--fh-type-fine` and `--fh-type-label` to `0.6875rem`. The script does not score `src/tokens/`. There is no family split to count. No preference is stated here.");
   lines.push("");
   lines.push("## What the script cannot see");
   lines.push("");

@@ -1,6 +1,6 @@
 // Firehorse Index: every component family and variant on the docs site
 // carries a stable ID: family "CHP", group "CHP-2", variant "CHP-2.3". This script reads them
-// from every docs page (site/pages/**), validates them and writes:
+// from every docs page (../../apps/site/src/pages/**), validates them and writes:
 //   dist/full/index.json: every family and variant, each with its release status and tier (release.json)
 //   dist/index.json: the public registry, public families and variants only (shipped in the package, read by the MCP server)
 //   agent/index.md: the lookup table agents read when a person names an ID (public set)

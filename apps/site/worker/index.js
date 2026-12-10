@@ -16,8 +16,8 @@
 // browser never needs CORS. Optional: STABLE_WELCOME_FROM (an onboarded Cloudflare email
 // sender) sends the Firehorse "welcome" email after a successful sign-up.
 
-import { leadNotification, stableWelcome } from "../src/email/email.js";
-import { ALIAS_HOSTS, HOST } from "../scripts/origin.mjs";
+import { leadNotification, stableWelcome } from "firehorse/email";
+import { ALIAS_HOSTS, HOST } from "./origin.mjs";
 import { routeDoors } from "./doors/router.mjs";
 
 const NEEDS = new Set(["design-system", "website", "product-ui", "ai-agents", "automation", "architecture", "consulting", "firehorse-pro", "system-from-url"]);
@@ -62,7 +62,7 @@ export default {
       at: new Date().toISOString(),
       country: request.cf?.country ?? "",
     };
-    // Campaign attribution from site/attribution.js: UTMs, first touch, placement, page.
+    // Campaign attribution from src/attribution.js: UTMs, first touch, placement, page.
     const ATTR = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "utm_id", "ref", "first_utm_source", "first_utm_medium", "first_utm_campaign", "landing_page", "referrer", "placement", "page_path", "page_title"];
     const attr = input.attribution && typeof input.attribution === "object" ? input.attribution : {};
     for (const k of ATTR) { const v = clean(attr[k], 500); if (v) lead[k] = v; }
@@ -179,7 +179,7 @@ async function agentRequest(request, env) {
       to: env.LEAD_TO.split(","),
       ...(req.email ? { replyTo: req.email } : {}),
       subject: `Firehorse agent request: ${req.agent}`,
-      html: `<p>Someone wants an agent added to the Send to an agent list. Add it to <code>AGENTS</code> in <code>site/site-features.js</code> and open a PR.</p><table>${rows}</table>`,
+      html: `<p>Someone wants an agent added to the Send to an agent list. Add it to <code>AGENTS</code> in <code>apps/site/src/site-features.js</code> and open a PR.</p><table>${rows}</table>`,
       text: `${line}\n\n${Object.entries(req).filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`).join("\n")}`,
     }));
   }

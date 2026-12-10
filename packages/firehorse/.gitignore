@@ -1,8 +1,6 @@
 node_modules/
-site/dist/
 .DS_Store
 *.log
-.wrangler
 _backup/
 .audit/
 # Built files: npm run build writes them, and CI builds them before every publish and deploy.

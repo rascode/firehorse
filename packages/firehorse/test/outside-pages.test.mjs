@@ -11,9 +11,9 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 let failed = 0;
 const ok = (cond, msg) => { if (cond) console.log(`  ✓ ${msg}`); else { failed++; console.log(`  ✗ ${msg}`); } };
 
-const dist = join(root, "site/dist");
+const dist = join(root, "../../apps/site/dist");
 if (!existsSync(join(dist, "index.html"))) {
-  console.log("outside-pages: building site/dist (minimal)");
+  console.log("outside-pages: building ../../apps/site/dist (minimal)");
   const code = spawnSync("node", ["scripts/site.mjs"], { cwd: root, stdio: "inherit" }).status;
   if (code) process.exit(code);
 }
@@ -39,9 +39,9 @@ for (const path of ["/stable/", "/stable/announcing-firehorse/", "/stable/theme-
 }
 
 console.log("render() without dist");
-const posts = readdirSync(join(root, "site/stable/posts")).filter((f) => f.endsWith(".md"));
+const posts = readdirSync(join(root, "../../apps/site/src/stable/posts")).filter((f) => f.endsWith(".md"));
 const stablePaths = ["/stable/", ...posts.map((f) => {
-  const fm = readFileSync(join(root, "site/stable/posts", f), "utf8").match(/^---\n([\s\S]*?)\n---\n/)?.[1] ?? "";
+  const fm = readFileSync(join(root, "../../apps/site/src/stable/posts", f), "utf8").match(/^---\n([\s\S]*?)\n---\n/)?.[1] ?? "";
   const slug = fm.match(/^slug:\s*(.*)$/m)?.[1]?.trim() ?? f.replace(/\.md$/, "");
   return `/stable/${slug}/`;
 })];

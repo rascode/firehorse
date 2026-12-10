@@ -78,7 +78,7 @@ ${rows}
       </div>
     </section>
 `;
-    const dir = join(root, "site/pages/references/books", b.key);
+    const dir = join(root, "../../apps/site/src/pages/references/books", b.key);
     mkdirSync(dir, { recursive: true });
     writeFileSync(join(dir, "index.html"), page);
   }

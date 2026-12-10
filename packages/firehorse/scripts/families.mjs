@@ -333,7 +333,7 @@ ${footer()}
 ${agentDialog()}
 </div>`;
   // The canvas template (#237, R5): every unit page is drawn from the live canvas Chip boards
-  // (scripts/unit-canvas.mjs, site/templates-canvas.css). The hero is the shell's header region; the rest is @main.
+  // (scripts/unit-canvas.mjs, ../../apps/site/src/templates-canvas.css). The hero is the shell's header region; the rest is @main.
   // Every unit, setting sets included (Rascode, 2026-11-28), is drawn by the canvas template.
   {
     const p = unitPage(f.id) ?? {};

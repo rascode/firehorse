@@ -33,10 +33,10 @@ const walk = (d) => readdirSync(d).flatMap((f) => {
   return statSync(p).isDirectory() ? walk(p) : f.endsWith(".html") ? [p] : [];
 });
 
-/** Site paths of every page on disk: site/pages/** (and Pro's, when it is there), as pages.mjs names them,
- *  and the static site/*.html pages. */
+/** Site paths of every page on disk: ../../apps/site/src/pages/** (and Pro's, when it is there), as pages.mjs names them,
+ *  and the static ../../apps/site/src/*.html pages. */
 export function diskPages(base = root) {
-  const dirs = [join(base, "site/pages"), join(base, "../pro/site/pages")].filter(existsSync);
+  const dirs = [join(base, "../../apps/site/src/pages"), join(base, "../pro/site/pages")].filter(existsSync);
   const docs = dirs.flatMap((dir) => walk(dir).map((file) => {
     const meta = JSON.parse(readFileSync(file, "utf8").match(/<!--@meta ([\s\S]*?)-->/)?.[1] ?? "{}");
     const rel = relative(dir, file).replace(/\\/g, "/");
@@ -45,10 +45,10 @@ export function diskPages(base = root) {
   return [...new Set([...docs, ...staticPages(base).map((s) => s.path)])].sort();
 }
 
-/** The static site/*.html pages (not index.html), with the page type their markup sets. */
+/** The static ../../apps/site/src/*.html pages (not index.html), with the page type their markup sets. */
 function staticPages(base = root) {
-  return readdirSync(join(base, "site")).filter((f) => f.endsWith(".html") && f !== "index.html")
-    .map((f) => ({ path: "/" + f, source_type: sourceType({}, readFileSync(join(base, "site", f), "utf8")) }));
+  return readdirSync(join(base, "../../apps/site/src")).filter((f) => f.endsWith(".html") && f !== "index.html")
+    .map((f) => ({ path: "/" + f, source_type: sourceType({}, readFileSync(join(base, "../../apps/site/src", f), "utf8")) }));
 }
 
 /** Every break, by gate: { failures: string[], reports: Map<gateKey, string[]>, resolved }. */
@@ -96,16 +96,16 @@ export function checkGates(gates, onDisk, census = []) {
   return { failures, reports, resolved };
 }
 
-/** The built HTML file for a site path (`/x/` → site/dist/x/index.html, `/404.html` → site/dist/404.html). */
+/** The built HTML file for a site path (`/x/` → ../../apps/site/dist/x/index.html, `/404.html` → ../../apps/site/dist/404.html). */
 function distFile(base, path) {
   const rel = path.startsWith("/") ? path.slice(1) : path;
-  return path.endsWith(".html") ? join(base, "site/dist", rel) : join(base, "site/dist", rel, "index.html");
+  return path.endsWith(".html") ? join(base, "../../apps/site/dist", rel) : join(base, "../../apps/site/dist", rel, "index.html");
 }
 
 /** Each resolved page's drawn regions from site/dist: a space-separated list, or null when the file or template attr is missing. */
 export function drawnRegions(resolved, base = root) {
   const out = new Map();
-  const dist = join(base, "site/dist");
+  const dist = join(base, "../../apps/site/dist");
   if (!existsSync(dist)) return null;
   for (const p of resolved) {
     const file = distFile(base, p.path);
@@ -182,7 +182,7 @@ export function resolutionLines(resolved) {
 
 /** The Stable (scripts/stable.mjs): its front page and one page per Markdown post, typed by front matter. */
 function stablePages(base = root) {
-  const dir = join(base, "site/stable/posts");
+  const dir = join(base, "../../apps/site/src/stable/posts");
   if (!existsSync(dir)) return [];
   const posts = readdirSync(dir).filter((f) => f.endsWith(".md")).map((f) => {
     const fm = readFileSync(join(dir, f), "utf8").match(/^---\n([\s\S]*?)\n---\n/)?.[1] ?? "";
@@ -227,7 +227,7 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
   for (const line of resolutionLines(resolved)) console.log(`check-gates: ${line}`);
   const { loadTpls } = await import("./pages.mjs");
   const drawn = drawnRegions(resolved, root);
-  if (!drawn) console.warn("check-gates: page-regions skipped (site/dist missing)");
+  if (!drawn) console.warn("check-gates: page-regions skipped (../../apps/site/dist missing)");
   else {
     const shelf = loadTpls();
     const gaps = regionGaps(resolved, gates.templates, shelf, drawn);
