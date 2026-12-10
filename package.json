@@ -19,5 +19,10 @@
   },
   "engines": {
     "node": ">=22"
+  },
+  "overrides": {
+    "glob": "^15.0.3",
+    "minimatch": "^11.0.12",
+    "css-select": "^7.0.0"
   }
 }
