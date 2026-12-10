@@ -34,6 +34,7 @@ import "firehorse-js/fold";     // one module: long text folds with a Show all b
 | `firehorse-js/image-stack` | Opens the image stack toward the side with room, on touch too, and shows each image in a viewer |
 | `firehorse-js/activity-log` | The Rendered and Plain text switch for an activity log, with a small, safe Markdown renderer |
 | `firehorse-js/image-field` | Upload, paste a URL or pick an icon in the image field |
+| `firehorse-js/metrics` | Metric tiles (a figure, its change, a ring or a meter) drawn from a field and its value |
 
 Each module's markup is on its component page at [firehorse.design](https://firehorse.design). A module that changes the page when it loads (the enhancer, the openers and the field modules) is listed under `sideEffects`, so a bundler keeps it; the others are pure and tree-shake.
 

@@ -150,6 +150,12 @@ for (const f of readdirSync(join(src, "js"))) {
     sizes[f] = statSync(join(src, "js", f)).size;
   }
 }
+// Every module without hand-written types gets them from its code and JSDoc (TypeScript), so every JS export is typed.
+{
+  const { declareJs } = await import("./declare-js.mjs");
+  const untyped = readdirSync(join(src, "js")).filter((f) => f.endsWith(".js") && !readdirSync(join(src, "js")).includes(f.replace(/\.js$/, ".d.ts")));
+  for (const d of declareJs(untyped.map((f) => join(dist, f)))) sizes[basename(d)] = statSync(d).size;
+}
 
 // —— Tokens: W3C Design Tokens format 2025.10 (tokens.json + tokens.resolver.json), and the flat map by CSS variable ——
 writeFileSync(join(dist, "tokens.json"), `${JSON.stringify(doc, null, 2)}\n`);

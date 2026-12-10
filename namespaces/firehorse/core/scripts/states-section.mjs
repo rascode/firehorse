@@ -12,7 +12,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { parse } from "node-html-parser";
+import { parse, VOID } from "./dom.mjs";
 import { oneSize } from "./specimen.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -141,6 +141,7 @@ export function stateMarkup(markup, s) {
   const set = [];
   const unmet = [];
   const done = new Set();
+  let messageAfter = null;
   const marks = new Map();
   const note = (el, row) => { const m = marks.get(el) ?? new Set(); const k = `${row.attribute}=${row.value}`; if (m.has(k)) return; m.add(k); marks.set(el, m); set.push(row); };
   const label = plain(partOf(r, "label")?.text ?? "") || plain(r.getAttribute("aria-label") ?? "");
@@ -172,7 +173,8 @@ export function stateMarkup(markup, s) {
     if (!linked && a.linked_part === "message") {
       const block = (r.getAttribute("class") ?? "").split(/\s+/).find((c) => /^fh-[a-z-]+$/.test(c));
       const p = parse(`<p${block ? ` class="${block}__error"` : ""}>Enter a valid ${esc((label || "value").toLowerCase())}.</p>`).firstChild;
-      r.appendChild(p);
+      // A control such as <input> holds no content, so its message follows it.
+      if (VOID.has(r.rawTagName?.toLowerCase())) { r.after(p); messageAfter = p; } else r.appendChild(p);
       linked = p;
     }
     if (!linked) continue;
@@ -209,7 +211,9 @@ export function stateMarkup(markup, s) {
   if (s.key === "rtl" && !r.getAttribute("dir")) { r.setAttribute("dir", "rtl"); trigger = '[dir="rtl"]'; }
   if (trigger === null && s.key !== "default" && (s.cat.expressed_by ?? []).includes("content")) trigger = "content";
   r.setAttribute("data-st-state", s.key);
-  return { html: r.outerHTML, set, trigger, dom: r, unmet: [...new Set(unmet)].filter((x) => !done.has(x)) };
+  // A message placed after a control that holds no content (<input>) ships with it: the stage shows both, and the
+  // readout finds the message the control points at.
+  return { html: messageAfter ? r.outerHTML + messageAfter.outerHTML : r.outerHTML, set, trigger, dom: messageAfter ? r.parentNode : r, unmet: [...new Set(unmet)].filter((x) => !done.has(x)) };
 }
 
 const ROLE = (el) => {

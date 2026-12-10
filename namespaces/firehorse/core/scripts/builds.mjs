@@ -228,11 +228,17 @@ export const heldPackagePath = (path, p = plan()) => {
     || path === "templates" || path.startsWith("templates/")
     || path === "src/admin" || path.startsWith("src/admin/") || held.has(path) || (css.length > 0 && css.every((f) => held.has(f.path)));
 };
-/** The exports map without the full build and admin entries, and without an entry whose every target is held. */
+/** The exports map without the full build and admin entries, and without an entry whose every target is held.
+ *  The "development" condition goes too: it serves raw source to this repo's own apps, and on npm it would hand a
+ *  bundler's dev server (Vite sets "development") different files from the production build. */
 export const publicExports = (exports, p = plan()) => Object.fromEntries(Object.entries(exports).filter(([k, v]) => {
   if (/^\.\/(full|admin)/.test(k)) return false;
   const targets = (typeof v === "string" ? [v] : Object.values(v)).filter((t) => !t.includes("*"));
   return !targets.length || !targets.every((t) => heldPackagePath(t.replace(/^\.\//, ""), p));
+}).map(([k, v]) => {
+  if (typeof v === "string" || !("development" in v)) return [k, v];
+  const { development, ...rest } = v;
+  return [k, Object.keys(rest).length === 1 ? rest.default : rest];
 }));
 
 // —— The docs site's chrome sheet ——

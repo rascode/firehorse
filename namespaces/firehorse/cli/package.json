@@ -37,6 +37,7 @@
     "scripts/conformance.mjs",
     "scripts/export-media.mjs",
     "scripts/gen-themes.mjs",
+    "scripts/dom.mjs",
     "scripts/linters/checks.mjs",
     "scripts/linters/css-context.mjs",
     "scripts/linters/tests-of.mjs",
@@ -53,8 +54,11 @@
     "prepack": "npm run stage"
   },
   "dependencies": {
+    "css-select": "^7.0.0",
+    "dom-serializer": "^3.2.0",
+    "entities": "^9.0.0",
     "firehorse": "^1.0.0-beta.3",
-    "node-html-parser": "^9.0.17"
+    "htmlparser2": "^12.0.0"
   },
   "engines": {
     "node": ">=22"

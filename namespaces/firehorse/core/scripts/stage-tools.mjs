@@ -10,9 +10,8 @@
 //       "types": true writes a .d.ts beside every copied .js file that has none, from its code and JSDoc (TypeScript)
 //       "dataTypes": "<file>" writes that .d.ts for firehorse-data from the JSON schemas and the data's own keys
 //     Every .js file copied must have its relative imports copied too.
-import { execFileSync } from "node:child_process";
 import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import { createRequire } from "node:module";
+import { declareJs } from "./declare-js.mjs";
 import { dirname, join, normalize, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -48,9 +47,7 @@ export const stage = (dir) => {
   return { name: pkg.name, files };
 };
 
-const require = createRequire(import.meta.url);
-/** The tsc command of the installed TypeScript (TypeScript 7 exports no bin/ path, so it is found beside package.json). */
-export const tscBin = () => join(dirname(require.resolve("typescript/package.json")), "bin/tsc");
+export { tscBin } from "./declare-js.mjs";
 
 /** firehorse-tokens, firehorse-js and firehorse-data: copy, check imports, write types (see the top of this file). */
 const stageFromConfig = (dir, pkg, config) => {
@@ -75,13 +72,7 @@ const stageFromConfig = (dir, pkg, config) => {
   const written = [];
   if (config.types) {
     const untyped = copy.map(([to]) => to).filter((f) => f.endsWith(".js") && !existsSync(join(dir, f.replace(/\.js$/, ".d.ts"))));
-    if (untyped.length) {
-      const outDir = dirname(join(dir, untyped[0]));
-      if (untyped.some((f) => dirname(join(dir, f)) !== outDir)) throw new Error(`${pkg.name}: "types" needs every module in one folder`);
-      execFileSync(process.execPath, [tscBin(), "--allowJs", "--declaration", "--emitDeclarationOnly", "--skipLibCheck",
-        "--target", "es2022", "--module", "nodenext", "--moduleResolution", "nodenext", "--outDir", outDir, ...untyped.map((f) => join(dir, f))], { stdio: ["ignore", "pipe", "inherit"] });
-      for (const f of untyped) written.push(f.replace(/\.js$/, ".d.ts"));
-    }
+    written.push(...declareJs(untyped.map((f) => join(dir, f))).map((f) => relative(dir, f)));
   }
   return { name: pkg.name, files: [...copy.map(([to]) => to), ...written], config };
 };

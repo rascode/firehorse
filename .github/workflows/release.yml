@@ -40,15 +40,14 @@ jobs:
         run: |
           # All seven packages share one version and ship from one tag, firehorse first, because the others depend on it.
           # A package whose version is already on npm is skipped, so a rerun after a partial failure publishes only what is missing.
-          # A prerelease goes to "next", except while no stable 1.0.0 or later has shipped: then it is the newest
-          # release, so it takes "latest" (otherwise npm i firehorse would keep installing the older beta).
+          # A prerelease (any version with a dash, such as 1.0.0-beta.4) goes to the "next" tag, so npm i firehorse
+          # keeps installing the build on "latest" (today 1.0.0-beta.3, the last beta published there) and
+          # npm i firehorse@next installs the newest beta. A stable version (1.0.0) goes to "latest".
           for pkg in namespaces/firehorse/core namespaces/firehorse/tokens namespaces/firehorse/js namespaces/firehorse/data namespaces/firehorse/core/react namespaces/firehorse/cli namespaces/firehorse/mcp; do
             name=$(node -p "require('./$pkg/package.json').name")
             version=$(node -p "require('./$pkg/package.json').version")
             if npm view "$name@$version" version >/dev/null 2>&1; then echo "$name@$version is already on npm"; continue; fi
-            stable=$(npm view "$name@latest" version 2>/dev/null || echo 0.0.0)
-            # "latest" counts as a real release only when it is 1.0.0 or later and not itself a prerelease.
-            if [[ "$version" == *-* && "${stable%%.*}" -ge 1 && "$stable" != *-* ]]; then TAG=next; else TAG=latest; fi
+            if [[ "$version" == *-* ]]; then TAG=next; else TAG=latest; fi
             dir="$pkg"; flags=""
             if [ "$name" = "firehorse" ]; then
               # npm gets the finished parts only: the staged public package (no dist/full, no admin CSS, no held source).

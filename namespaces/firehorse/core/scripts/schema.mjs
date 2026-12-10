@@ -18,7 +18,7 @@
  */
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { parse } from "node-html-parser";
+import { parse } from "./dom.mjs";
 
 import { root } from "./package-root.mjs";
 

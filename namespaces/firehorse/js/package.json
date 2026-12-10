@@ -22,17 +22,23 @@
   "type": "module",
   "sideEffects": [
     "./dist/firehorse.js",
-    "./dist/sidecar.js",
-    "./dist/records.js",
-    "./dist/money.js",
-    "./dist/tabs-nav.js",
-    "./dist/fold.js",
     "./dist/account-menu.js",
-    "./dist/crumb-menu.js",
-    "./dist/image-stack.js",
-    "./dist/exploded-view.js",
     "./dist/activity-log.js",
-    "./dist/image-field.js"
+    "./dist/audio.js",
+    "./dist/crumb-menu.js",
+    "./dist/datatable.js",
+    "./dist/exploded-view.js",
+    "./dist/fold.js",
+    "./dist/image-field.js",
+    "./dist/image-stack.js",
+    "./dist/metrics.js",
+    "./dist/money.js",
+    "./dist/record-table.js",
+    "./dist/records.js",
+    "./dist/sidecar.js",
+    "./dist/table.js",
+    "./dist/table-surface.js",
+    "./dist/tabs-nav.js"
   ],
   "exports": {
     ".": {
@@ -98,6 +104,10 @@
     "./values": {
       "types": "./dist/values.d.ts",
       "default": "./dist/values.js"
+    },
+    "./metrics": {
+      "types": "./dist/metrics.d.ts",
+      "default": "./dist/metrics.js"
     },
     "./package.json": "./package.json"
   },

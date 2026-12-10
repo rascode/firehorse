@@ -13,7 +13,7 @@
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, statSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { parse } from "node-html-parser";
+import { parse } from "./dom.mjs";
 import { allMain, pageOf, inSource } from "./pages.mjs";
 // A family on a level links to its family page (site/levels.json, scripts/families.mjs); one only in an Index-only
 // source and on no level links to the landing of its own layer's level (set once composition gives the layer).

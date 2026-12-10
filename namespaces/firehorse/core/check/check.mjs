@@ -36,7 +36,7 @@ import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "no
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { parse } from "node-html-parser";
+import { parse } from "../scripts/dom.mjs";
 
 import { runCheck } from "../scripts/linters/checks.mjs";
 import { testsOf } from "../scripts/linters/tests-of.mjs";
