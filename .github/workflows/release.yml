@@ -45,7 +45,5 @@ jobs:
             fi
             (cd "$dir" && npm publish --access public --provenance --tag "$TAG" $flags)
           done
-        env:
-          # Trusted publishing (no token) covers a package once it exists on npm and lists this workflow as its
-          # trusted publisher. A brand-new package needs NPM_TOKEN for its first publish only.
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        # No token: both packages publish through npm trusted publishing (this repo, this workflow).
+        # A brand-new package must be published once by hand, then given this workflow as its trusted publisher.
