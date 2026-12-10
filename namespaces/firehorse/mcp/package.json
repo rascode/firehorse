@@ -43,7 +43,7 @@
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.2",
     "firehorse": "^1.0.0-beta.3",
-    "node-html-parser": "^7.0.1",
+    "node-html-parser": "^9.0.17",
     "zod": "^4.6.7"
   },
   "engines": {

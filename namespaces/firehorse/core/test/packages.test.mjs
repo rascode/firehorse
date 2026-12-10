@@ -8,8 +8,8 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, 
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { createRequire } from "node:module";
 import { stage } from "../scripts/pack-site.mjs";
+import { tscBin } from "../scripts/stage-tools.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const errors = [];
@@ -127,7 +127,7 @@ try {
     export const used = [ok, typo, key, who, flat, renderValue, initFold, TableSurface, FirehorsePlayer, semanticTypes.types[0].key];
   `.replace(/^    /gm, ""));
   writeFileSync(join(app, "tsconfig.json"), JSON.stringify({ compilerOptions: { module: "nodenext", moduleResolution: "nodenext", target: "es2022", strict: true, noEmit: true, lib: ["es2022", "dom"], types: [] }, files: ["addons.ts"] }));
-  const tsc = createRequire(import.meta.url).resolve("typescript/bin/tsc");
+  const tsc = tscBin();
   try { execFileSync(process.execPath, [tsc, "-p", app], { cwd: app, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }); }
   catch (e) { errors.push(`TypeScript on firehorse-tokens, firehorse-js and firehorse-data:\n${e.stdout}`); }
 } catch (e) {

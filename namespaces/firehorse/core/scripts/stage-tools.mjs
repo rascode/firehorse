@@ -49,6 +49,8 @@ export const stage = (dir) => {
 };
 
 const require = createRequire(import.meta.url);
+/** The tsc command of the installed TypeScript (TypeScript 7 exports no bin/ path, so it is found beside package.json). */
+export const tscBin = () => join(dirname(require.resolve("typescript/package.json")), "bin/tsc");
 
 /** firehorse-tokens, firehorse-js and firehorse-data: copy, check imports, write types (see the top of this file). */
 const stageFromConfig = (dir, pkg, config) => {
@@ -76,7 +78,7 @@ const stageFromConfig = (dir, pkg, config) => {
     if (untyped.length) {
       const outDir = dirname(join(dir, untyped[0]));
       if (untyped.some((f) => dirname(join(dir, f)) !== outDir)) throw new Error(`${pkg.name}: "types" needs every module in one folder`);
-      execFileSync(process.execPath, [require.resolve("typescript/bin/tsc"), "--allowJs", "--declaration", "--emitDeclarationOnly", "--skipLibCheck",
+      execFileSync(process.execPath, [tscBin(), "--allowJs", "--declaration", "--emitDeclarationOnly", "--skipLibCheck",
         "--target", "es2022", "--module", "nodenext", "--moduleResolution", "nodenext", "--outDir", outDir, ...untyped.map((f) => join(dir, f))], { stdio: ["ignore", "pipe", "inherit"] });
       for (const f of untyped) written.push(f.replace(/\.js$/, ".d.ts"));
     }
