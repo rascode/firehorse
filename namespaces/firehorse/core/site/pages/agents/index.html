@@ -4,16 +4,16 @@
   "name": "Agents",
   "tone": "violet",
   "title": "Agents · Firehorse",
-  "description": "Firehorse for agents: the agent contract, the Index, llms.txt and Schema.org structured data from your components.",
+  "description": "Firehorse for agents: DESIGN.md, the agent contract, the Index, llms.txt and Schema.org structured data from your components.",
   "headline": "Built for agents: hand over the contract, not a screenshot",
   "lede": "Firehorse publishes the rules an agent needs: what to import, which classes exist, what never to do, and every token with its value. Point the agent at one URL and it can follow the rest.",
   "scripts": [],
   "icon": "bot",
   "summary": [
     {
-      "value": "3",
+      "value": "4",
       "label": "Agent files",
-      "blurb": "The contract, the markup and the Index."
+      "blurb": "DESIGN.md, the contract, the Index and one markup file per family."
     },
     {
       "value": "{{FAMILIES_TOTAL}}",
@@ -40,7 +40,8 @@ Before writing markup, read:
 
 Rules:
 - Import firehorse (dist/firehorse.css), then the brand theme.
-- Use only fh-* classes from agent/components.md.
+- Use only fh-* classes from the family files that
+  agent/index.md links to.
 - Never hard-code colors; use --fh-color-* and data-tone.
 - No viewport media queries for layout. Put content in a
   frame slot and let components respond to their container.
@@ -48,8 +49,9 @@ Rules:
         </figure>
         <div class="site-files">
           <a href="llms.txt"><code>llms.txt</code><em>start here</em><span>Index for language models: what Firehorse is and which files to read.</span></a>
+          <a href="DESIGN.md"><code>DESIGN.md</code><em>design</em><span>The whole design system in Google's DESIGN.md format: colors, type, layout, shapes, motion, voice and the rules, with every token value. Any tool that reads DESIGN.md reads Firehorse.</span></a>
           <a href="agent/system.md"><code>agent/system.md</code><em>rules</em><span>The agent contract: imports, priorities, MUST and NEVER rules.</span></a>
-          <a href="agent/components.md"><code>agent/components.md</code><em>markup</em><span>Every component with its canonical markup and variants.</span></a>
+          <a href="agent/index.md"><code>agent/index.md</code><em>markup</em><span>Every component family by ID, each linking to its own markup file with every variant.</span></a>
           <a href="tokens.json"><code>tokens.json</code><em>data</em><span>All {{TOKENS}} tokens in the W3C Design Tokens format (2025.10), with tokens.resolver.json for light, density and the lever presets.</span></a>
           <a href="firehorse.css"><code>firehorse.css</code><em>source</em><span>The built stylesheet, layered and readable.</span></a>
         </div>

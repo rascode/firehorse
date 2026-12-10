@@ -1,6 +1,8 @@
 # Firehorse — agent contract
 
 > Firehorse is a dark-first, container-native CSS design system (v1.0.0-beta.4, MIT).
+> For the design itself (colors, type, layout, shapes, motion, voice and every rule,
+> with the token values), read [`DESIGN.md`](../DESIGN.md) in Google's DESIGN.md format.
 > Read this file before writing any markup or CSS with it. Then look up what you
 > build in [`index.md`](index.md) (one row per component family, with its ID) and
 > read only that family's file, [`families/<id>.md`](families/chp.md), for its
