@@ -51,6 +51,7 @@
         transition:
           rotate var(--fh-duration-base) var(--fh-ease-standard),
           border-color var(--fh-duration-fast) var(--fh-ease-standard);
+        @media (prefers-reduced-motion: reduce) { transition: none; }
       }
 
       &:focus-visible {
@@ -77,6 +78,7 @@
       transition:
         block-size var(--fh-duration-base) var(--fh-ease-out),
         content-visibility var(--fh-duration-base) allow-discrete;
+      @media (prefers-reduced-motion: reduce) { transition: none; }
     }
 
     & details[open]::details-content {

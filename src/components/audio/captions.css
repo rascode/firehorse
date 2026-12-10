@@ -25,7 +25,7 @@
     line-height: var(--fh-leading-snug);
     text-wrap: balance;
 
-    & > [data-state] { transition: color var(--fh-duration-base), opacity var(--fh-duration-base); }
+    & > [data-state] { transition: color var(--fh-duration-base), opacity var(--fh-duration-base);  @media (prefers-reduced-motion: reduce) { transition: none; } }
     & > [data-state="pending"] { color: var(--fh-color-text-subtle); }
     & > [data-state="done"] { color: var(--fh-color-text); }
     & > [data-state="active"] { color: var(--fh-tone, var(--fh-color-accent-text)); }

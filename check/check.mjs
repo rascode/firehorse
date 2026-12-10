@@ -39,6 +39,7 @@ import { fileURLToPath } from "node:url";
 import { parse } from "node-html-parser";
 
 import { runCheck } from "../scripts/linters/checks.mjs";
+import { testsOf } from "../scripts/linters/tests-of.mjs";
 import { auditPages, classGroups, firehorseClasses } from "../scripts/conformance.mjs";
 import { loadMatchData } from "../scripts/match.mjs";
 
@@ -68,11 +69,13 @@ const IGNORED_PREFIXES = ["js-", "is-", "has-"];
 
 /** The draft rules of a RIIG export: active standard rules whose check reads CSS, each with its standards. */
 export function draftRulesOf(exp) {
+  // One entry per test that reads CSS: a rule with two such tests (1.5 Spacing properties use tokens) gives two.
   return (exp.rules ?? [])
-    .filter((r) => r.status === "active" && DRAFT_KINDS.includes((r.check ?? r.check_spec)?.kind))
-    .map((r) => ({
+    .filter((r) => r.status === "active")
+    .flatMap((r) => testsOf(r).filter((check) => DRAFT_KINDS.includes(check.kind)).map((check) => ({ r, check })))
+    .map(({ r, check }) => ({
       key: r.key, rubric_id: r.rubric_id, tier_key: r.tier_key, title: r.title, ensures: r.ensures, agent_body: r.agent_body,
-      severity: r.severity ?? "error", status: r.status, check: r.check ?? r.check_spec,
+      severity: r.severity ?? "error", status: r.status, check,
       standards: r.standards ?? (exp.rule_refs ?? []).filter((x) => x.rule_key === r.key).map(({ reference_key, cite_role }) => ({ reference_key, cite_role })),
     }))
     .sort((a, b) => a.key.localeCompare(b.key));
@@ -95,7 +98,7 @@ export const STATE_RULES = {
   missing: "riig.interaction.required_states",
   invalid: "riig.interaction.aria_invalid_linked",
   help: "riig.interaction.aria_field_described",
-  feedback: "riig.interaction.feedback_states",
+  feedback: "riig.interaction.aria_announce_late",
 };
 const ARIA_CONTRACT = { key: "aria.contract", title: "The ARIA contract of the state", severity: "warn", standards: [] };
 

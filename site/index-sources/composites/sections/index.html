@@ -94,9 +94,9 @@
             </div>
             <div class="fh-panel-section__slot" data-slot="field" data-fh-slot="fields"></div>
           </fieldset>
-          <div class="fh-panel-section__actions">
+          <div class="fh-section-footer" data-fh="SFT" data-fh-slot="actions"><div class="fh-action-rail fh-action-rail--form" data-fh="ACR-1.4" data-fh-slot="actions">
             <button class="fh-button" type="submit" data-fh="BTN" data-fh-slot="actions">Save</button><button class="fh-button fh-button--etched" type="reset" data-fh="BTN-2.1" data-fh-slot="actions">Discard</button>
-          </div>
+          </div></div>
         </form>
         </div>
       </details>
@@ -504,9 +504,9 @@
               <div class="fh-value fh-value--picker fh-value--field" data-mode="edit" data-fh="VAL-3.10"><div class="fh-entity-picker" data-fh-entity data-fh="ENT"><button class="fh-entity" type="button" aria-haspopup="listbox" aria-label="Fallback model" data-fh="ENT"><span class="fh-entity__value"><span class="fh-avatar" data-kind="agent" data-fh="AVT"><img src="/img/samples/rs1-family-mark.svg" alt=""></span><span class="fh-entity__who"><b title="Claude Sonnet 5.5">Claude Sonnet 5.5</b><small title="claude-sonnet-5-5">claude-sonnet-5-5</small></span></span></button></div></div>
             </div>
           </fieldset>
-          <div class="fh-panel-section__actions">
+          <div class="fh-section-footer" data-fh="SFT" data-fh-slot="actions"><div class="fh-action-rail fh-action-rail--form" data-fh="ACR-1.4" data-fh-slot="actions">
             <button class="fh-button" type="submit" data-fh="BTN" data-fh-slot="actions">Save</button><span class="fh-status" data-tone="lime" role="status" data-fh="SCR-1.3" data-fh-slot="actions">Saved at 15:58</span>
-          </div>
+          </div></div>
         </form>
         </div>
       </details>
@@ -620,15 +620,17 @@
           <div class="site-demo__head"><h3>Profile page</h3><p>One person on the detail template: the record header with the xl person avatar, the name, the @handle, a presence dot and role chips; four metric tiles; sub tabs Profile, Photo and Activity; then Identity, Contact, Photo (the image field), Goals (one goal with its own icon, one inheriting the person's photo, with its source line) and Activity.</p></div>
           <div class="site-demo__stage" data-demo>
 <div class="fh-tpl fh-tpl--detail" data-fh-id="SDC-3.1" data-fh-name="Profile page">
-  <header class="fh-tpl__header">
-    <div class="fh-record" data-tone="sky" data-fh="REC-1.1" data-fh-slot="sections">
-      <span class="fh-avatar" data-fh-size="xl" data-kind="person" data-status="online" style="grid-area: mark" data-fh="AVT" data-fh-slot="media"><img src="/img/avatars/ava.webp" alt=""></span>
-      <div class="fh-record__id">
-        <h2 class="fh-record__title" data-fh-slot="title">Ava Moreno</h2>
-        <p class="fh-record__sub" data-fh-slot="sub">@ava · online</p>
-        <p class="fh-record__chips"><span class="fh-chip fh-chip--sm" data-tone="rose" data-fh="CHP" data-fh-slot="chips">Admin</span><span class="fh-chip fh-chip--sm" data-tone="sky" data-fh="CHP" data-fh-slot="chips">Design</span><span class="fh-chip fh-chip--tone fh-chip--sm" data-tone="lime" data-fh="CHP" data-fh-slot="chips">active</span></p>
+  <header class="fh-tpl__header" data-fh="PHD" data-fh-slot="sections">
+    <div class="fh-page-head" data-fh="PHE" data-fh-slot="head">
+      <div class="fh-record" data-tone="sky" data-fh="REC-1.1" data-fh-slot="sections">
+        <span class="fh-avatar" data-fh-size="xl" data-kind="person" data-status="online" style="grid-area: mark" data-fh="AVT" data-fh-slot="media"><img src="/img/avatars/ava.webp" alt=""></span>
+        <div class="fh-record__id">
+          <h2 class="fh-record__title" data-fh-slot="title">Ava Moreno</h2>
+          <p class="fh-record__sub" data-fh-slot="sub">@ava · online</p>
+          <p class="fh-record__chips"><span class="fh-chip fh-chip--sm" data-tone="rose" data-fh="CHP" data-fh-slot="chips">Admin</span><span class="fh-chip fh-chip--sm" data-tone="sky" data-fh="CHP" data-fh-slot="chips">Design</span><span class="fh-chip fh-chip--tone fh-chip--sm" data-tone="lime" data-fh="CHP" data-fh-slot="chips">active</span></p>
+        </div>
+        <div class="fh-record__actions"><button class="fh-button fh-button--etched" type="button" data-fh="BTN-2.1" data-fh-slot="actions">Edit</button></div>
       </div>
-      <div class="fh-record__actions"><button class="fh-button fh-button--etched" type="button" data-fh="BTN-2.1" data-fh-slot="actions">Edit</button></div>
     </div>
   </header>
   <div class="fh-metrics" data-fh="TMR" data-fh-slot="sections">
@@ -680,7 +682,7 @@
     <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="body"><label for="pf-user">Username</label><input data-fh-slot="input" class="fh-input" id="pf-user" type="text" value="ava" autocomplete="username" data-fh="FLD"><p class="fh-field__hint">Shown as @ava</p></div>
     <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="body"><label for="pf-tz">Time zone</label><div data-fh-slot="input" class="fh-select-wrap" data-fh="FLD"><select class="fh-select" id="pf-tz" data-fh="FLD"><option selected>America/New_York (ET)</option><option>America/Chicago (CT)</option><option>Europe/London (GMT)</option></select></div></div>
   </fieldset>
-  <div class="fh-panel-section__actions"><button class="fh-button" type="submit" data-fh="BTN" data-fh-slot="actions">Save</button><button class="fh-button fh-button--etched" type="reset" data-fh="BTN-2.1" data-fh-slot="actions">Discard</button></div>
+  <div class="fh-section-footer" data-fh="SFT" data-fh-slot="actions"><div class="fh-action-rail fh-action-rail--form" data-fh="ACR-1.4" data-fh-slot="actions"><button class="fh-button" type="submit" data-fh="BTN" data-fh-slot="actions">Save</button><button class="fh-button fh-button--etched" type="reset" data-fh="BTN-2.1" data-fh-slot="actions">Discard</button></div></div>
 </form>
   </div>
 </details>
@@ -696,7 +698,7 @@
     <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="body"><label for="pf-email">Email</label><input data-fh-slot="input" class="fh-input" id="pf-email" type="email" value="ava@rascode.dev" readonly data-fh="FLD"><p class="fh-field__hint">From the sign-in account</p></div>
     <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="body"><label for="pf-phone">Phone</label><input data-fh-slot="input" class="fh-input" id="pf-phone" type="tel" value="+1 212 555 0142" autocomplete="tel" data-fh="FLD"></div>
   </fieldset>
-  <div class="fh-panel-section__actions"><button class="fh-button" type="submit" data-fh="BTN" data-fh-slot="actions">Save</button></div>
+  <div class="fh-section-footer" data-fh="SFT" data-fh-slot="actions"><div class="fh-action-rail fh-action-rail--form" data-fh="ACR-1.4" data-fh-slot="actions"><button class="fh-button" type="submit" data-fh="BTN" data-fh-slot="actions">Save</button></div></div>
 </form>
   </div>
 </details>
@@ -774,14 +776,16 @@
           <div class="site-demo__stage" data-demo>
 <div class="fh-vcluster fh-vcluster--xl">
 <div class="fh-tpl fh-tpl--list" data-fh-id="SDC-4.1" data-fh-name="People list">
-  <header class="fh-tpl__header">
-    <div class="fh-record" data-tone="sky" data-fh="REC-1.1" data-fh-slot="sections">
-      <div class="fh-record__mark" data-fh-slot="mark"><i class="fh-icon fh-icon--users" aria-hidden="true"></i></div>
-      <div class="fh-record__id">
-        <h2 class="fh-record__title" data-fh-slot="title">People</h2>
-        <p class="fh-record__sub" data-fh-slot="sub">Everyone with an account, newest first.</p>
+  <header class="fh-tpl__header" data-fh="PHD" data-fh-slot="sections">
+    <div class="fh-page-head" data-fh="PHE" data-fh-slot="head">
+      <div class="fh-record" data-tone="sky" data-fh="REC-1.1" data-fh-slot="sections">
+        <div class="fh-record__mark" data-fh-slot="mark"><i class="fh-icon fh-icon--users" aria-hidden="true"></i></div>
+        <div class="fh-record__id">
+          <h2 class="fh-record__title" data-fh-slot="title">People</h2>
+          <p class="fh-record__sub" data-fh-slot="sub">Everyone with an account, newest first.</p>
+        </div>
+        <div class="fh-record__actions"><button class="fh-button" type="button" data-fh="BTN" data-fh-slot="actions">Invite</button></div>
       </div>
-      <div class="fh-record__actions"><button class="fh-button" type="button" data-fh="BTN" data-fh-slot="actions">Invite</button></div>
     </div>
   </header>
   <div class="fh-metrics" data-fh="TMR" data-fh-slot="sections">
@@ -815,7 +819,7 @@
     <div class="fh-select-wrap" data-fh="THS" data-fh-slot="fields"><select class="fh-select" aria-label="Role" data-fh="THS"><option>All roles</option><option>Admin</option><option>Engineer</option><option>Operator</option></select></div>
     <div class="fh-segment fh-segment--mode" role="group" aria-label="View" onclick="const b = event.target.closest('button'); if (!b) return; for (const x of this.querySelectorAll('button')) x.setAttribute('aria-pressed', String(x === b)); for (const v of this.closest('.fh-tpl').querySelectorAll('[data-view]')) v.hidden = v.dataset.view !== b.value" data-fh="SEG-2" data-fh-slot="fields"><button type="button" value="table" aria-pressed="true"><i class="fh-icon fh-icon--table-2" aria-hidden="true"></i>Table</button><button type="button" value="cards" aria-pressed="false"><i class="fh-icon fh-icon--layout-grid" aria-hidden="true"></i>Cards</button></div>
   </div>
-  <div class="fh-tpl__body">
+  <div class="fh-tpl__body" data-fh="PBD" data-fh-slot="body">
     <div class="fh-dt fh-dt--records" aria-label="People" data-view="table" data-fh="DTB-1.1" data-fh-slot="body">
       <div class="fh-dt__scroll"><table class="fh-dt__table">
         <thead><tr><th scope="col">Name</th><th scope="col">Username</th><th scope="col">Email</th><th scope="col">Roles</th><th scope="col">Status</th><th scope="col">Last seen</th></tr></thead>
@@ -942,7 +946,7 @@
     <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="body"><label for="ps-user">Username</label><input data-fh-slot="input" class="fh-input" id="ps-user" type="text" value="ava" autocomplete="username" data-fh="FLD"><p class="fh-field__hint">Shown as @ava</p></div>
     <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="body"><label for="ps-tz">Time zone</label><div data-fh-slot="input" class="fh-select-wrap" data-fh="FLD"><select class="fh-select" id="ps-tz" data-fh="FLD"><option selected>America/New_York (ET)</option><option>America/Chicago (CT)</option><option>Europe/London (GMT)</option></select></div></div>
   </fieldset>
-  <div class="fh-panel-section__actions"><button class="fh-button" type="submit" data-fh="BTN" data-fh-slot="actions">Save</button><button class="fh-button fh-button--etched" type="reset" data-fh="BTN-2.1" data-fh-slot="actions">Discard</button></div>
+  <div class="fh-section-footer" data-fh="SFT" data-fh-slot="actions"><div class="fh-action-rail fh-action-rail--form" data-fh="ACR-1.4" data-fh-slot="actions"><button class="fh-button" type="submit" data-fh="BTN" data-fh-slot="actions">Save</button><button class="fh-button fh-button--etched" type="reset" data-fh="BTN-2.1" data-fh-slot="actions">Discard</button></div></div>
 </form>
   </div>
 </details>
@@ -958,7 +962,7 @@
     <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="body"><label for="ps-email">Email</label><input data-fh-slot="input" class="fh-input" id="ps-email" type="email" value="ava@rascode.dev" readonly data-fh="FLD"><p class="fh-field__hint">From the sign-in account</p></div>
     <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="body"><label for="ps-phone">Phone</label><input data-fh-slot="input" class="fh-input" id="ps-phone" type="tel" value="+1 212 555 0142" autocomplete="tel" data-fh="FLD"></div>
   </fieldset>
-  <div class="fh-panel-section__actions"><button class="fh-button" type="submit" data-fh="BTN" data-fh-slot="actions">Save</button></div>
+  <div class="fh-section-footer" data-fh="SFT" data-fh-slot="actions"><div class="fh-action-rail fh-action-rail--form" data-fh="ACR-1.4" data-fh-slot="actions"><button class="fh-button" type="submit" data-fh="BTN" data-fh-slot="actions">Save</button></div></div>
 </form>
   </div>
 </details>
@@ -1060,7 +1064,7 @@
     <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="body"><label for="pd-user">Username</label><input data-fh-slot="input" class="fh-input" id="pd-user" type="text" value="ava" autocomplete="username" data-fh="FLD"><p class="fh-field__hint">Shown as @ava</p></div>
     <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="body"><label for="pd-tz">Time zone</label><div data-fh-slot="input" class="fh-select-wrap" data-fh="FLD"><select class="fh-select" id="pd-tz" data-fh="FLD"><option selected>America/New_York (ET)</option><option>America/Chicago (CT)</option><option>Europe/London (GMT)</option></select></div></div>
   </fieldset>
-  <div class="fh-panel-section__actions"><button class="fh-button" type="submit" data-fh="BTN" data-fh-slot="actions">Save</button><button class="fh-button fh-button--etched" type="reset" data-fh="BTN-2.1" data-fh-slot="actions">Discard</button></div>
+  <div class="fh-section-footer" data-fh="SFT" data-fh-slot="actions"><div class="fh-action-rail fh-action-rail--form" data-fh="ACR-1.4" data-fh-slot="actions"><button class="fh-button" type="submit" data-fh="BTN" data-fh-slot="actions">Save</button><button class="fh-button fh-button--etched" type="reset" data-fh="BTN-2.1" data-fh-slot="actions">Discard</button></div></div>
 </form>
   </div>
 </details>
@@ -1076,7 +1080,7 @@
     <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="body"><label for="pd-email">Email</label><input data-fh-slot="input" class="fh-input" id="pd-email" type="email" value="ava@rascode.dev" readonly data-fh="FLD"><p class="fh-field__hint">From the sign-in account</p></div>
     <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="body"><label for="pd-phone">Phone</label><input data-fh-slot="input" class="fh-input" id="pd-phone" type="tel" value="+1 212 555 0142" autocomplete="tel" data-fh="FLD"></div>
   </fieldset>
-  <div class="fh-panel-section__actions"><button class="fh-button" type="submit" data-fh="BTN" data-fh-slot="actions">Save</button></div>
+  <div class="fh-section-footer" data-fh="SFT" data-fh-slot="actions"><div class="fh-action-rail fh-action-rail--form" data-fh="ACR-1.4" data-fh-slot="actions"><button class="fh-button" type="submit" data-fh="BTN" data-fh-slot="actions">Save</button></div></div>
 </form>
   </div>
 </details>
@@ -1649,17 +1653,17 @@ Every check in `relay:verify -- --tier screen` passed.
         </summary>
         <div class="fh-panel-section__body">
         <form>
-          <fieldset>
-            <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="body">
+          <fieldset class="fh-form" data-fh="FBD" data-fh-slot="body">
+            <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="fields">
               <label for="fs-clean-name">Display name</label>
               <input data-fh-slot="input" class="fh-input" id="fs-clean-name" name="name" value="Harbor index refresh" required data-fh="FLD">
             </div>
-            <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="body">
+            <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="fields">
               <label for="fs-clean-note">Note</label>
               <textarea data-fh-slot="input" class="fh-textarea" id="fs-clean-note" name="note" rows="2" data-fh="FLD">Reviewed each quarter.</textarea>
               <p class="fh-field__hint">Key ends in 4f2a</p>
             </div>
-            <div class="fh-field fh-money" data-fh-money data-currency="USD" data-fh="FLD-5" data-fh-slot="body">
+            <div class="fh-field fh-money" data-fh-money data-currency="USD" data-fh="FLD-5" data-fh-slot="fields">
               <label for="fs-clean-limit">Spend limit</label>
               <div data-fh-slot="input" class="fh-input-group" data-fh="FLD">
                 <span class="fh-money__currency">USD</span>
@@ -1670,9 +1674,9 @@ Every check in `relay:verify -- --tier screen` passed.
             </div>
             <div class="fh-panel-section__slot" data-slot="field" data-fh-slot="fields"></div>
           </fieldset>
-          <div class="fh-panel-section__actions">
+          <div class="fh-section-footer" data-fh="SFT" data-fh-slot="actions"><div class="fh-action-rail fh-action-rail--form" data-fh="ACR-1.4" data-fh-slot="actions">
             <button class="fh-button" type="submit" data-fh="BTN" data-fh-slot="actions">Save</button><button class="fh-button fh-button--etched" type="reset" data-fh="BTN-2.1" data-fh-slot="actions">Discard</button>
-          </div>
+          </div></div>
         </form>
         </div>
       </details>
@@ -1684,17 +1688,17 @@ Every check in `relay:verify -- --tier screen` passed.
         </summary>
         <div class="fh-panel-section__body">
         <form>
-          <fieldset>
-            <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="body">
+          <fieldset class="fh-form" data-fh="FBD" data-fh-slot="body">
+            <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="fields">
               <label for="fs-chg-name">Display name</label>
               <input data-fh-slot="input" class="fh-input" id="fs-chg-name" name="name" value="Harbor index rebuild" required data-fh="FLD">
             </div>
-            <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="body">
+            <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="fields">
               <label for="fs-chg-note">Note</label>
               <textarea data-fh-slot="input" class="fh-textarea" id="fs-chg-note" name="note" rows="2" data-fh="FLD">Reviewed each quarter.</textarea>
               <p class="fh-field__hint">Key ends in 4f2a</p>
             </div>
-            <div class="fh-field fh-money" data-fh-money data-currency="USD" data-fh="FLD-5" data-fh-slot="body">
+            <div class="fh-field fh-money" data-fh-money data-currency="USD" data-fh="FLD-5" data-fh-slot="fields">
               <label for="fs-chg-limit">Spend limit</label>
               <div data-fh-slot="input" class="fh-input-group" data-fh="FLD">
                 <span class="fh-money__currency">USD</span>
@@ -1705,9 +1709,9 @@ Every check in `relay:verify -- --tier screen` passed.
             </div>
             <div class="fh-panel-section__slot" data-slot="field" data-fh-slot="fields"></div>
           </fieldset>
-          <div class="fh-panel-section__actions">
+          <div class="fh-section-footer" data-fh="SFT" data-fh-slot="actions"><div class="fh-action-rail fh-action-rail--form" data-fh="ACR-1.4" data-fh-slot="actions">
             <button class="fh-button" type="submit" data-fh="BTN" data-fh-slot="actions">Save</button><button class="fh-button fh-button--etched" type="reset" data-fh="BTN-2.1" data-fh-slot="actions">Discard</button>
-          </div>
+          </div></div>
         </form>
         </div>
       </details>
@@ -1719,17 +1723,17 @@ Every check in `relay:verify -- --tier screen` passed.
         </summary>
         <div class="fh-panel-section__body">
         <form aria-busy="true">
-          <fieldset>
-            <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="body">
+          <fieldset class="fh-form" data-fh="FBD" data-fh-slot="body">
+            <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="fields">
               <label for="fs-sav-name">Display name</label>
               <input data-fh-slot="input" class="fh-input" id="fs-sav-name" name="name" value="Harbor index rebuild" required data-fh="FLD">
             </div>
-            <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="body">
+            <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="fields">
               <label for="fs-sav-note">Note</label>
               <textarea data-fh-slot="input" class="fh-textarea" id="fs-sav-note" name="note" rows="2" data-fh="FLD">Reviewed each quarter.</textarea>
               <p class="fh-field__hint">Key ends in 4f2a</p>
             </div>
-            <div class="fh-field fh-money" data-fh-money data-currency="USD" data-fh="FLD-5" data-fh-slot="body">
+            <div class="fh-field fh-money" data-fh-money data-currency="USD" data-fh="FLD-5" data-fh-slot="fields">
               <label for="fs-sav-limit">Spend limit</label>
               <div data-fh-slot="input" class="fh-input-group" data-fh="FLD">
                 <span class="fh-money__currency">USD</span>
@@ -1740,9 +1744,9 @@ Every check in `relay:verify -- --tier screen` passed.
             </div>
             <div class="fh-panel-section__slot" data-slot="field" data-fh-slot="fields"></div>
           </fieldset>
-          <div class="fh-panel-section__actions">
+          <div class="fh-section-footer" data-fh="SFT" data-fh-slot="actions"><div class="fh-action-rail fh-action-rail--form" data-fh="ACR-1.4" data-fh-slot="actions">
             <button class="fh-button" type="submit" disabled data-fh="BTN" data-fh-slot="actions">Saving</button><button class="fh-button fh-button--etched" type="reset" disabled data-fh="BTN-2.1" data-fh-slot="actions">Discard</button>
-          </div>
+          </div></div>
         </form>
         </div>
       </details>
@@ -1754,17 +1758,17 @@ Every check in `relay:verify -- --tier screen` passed.
         </summary>
         <div class="fh-panel-section__body">
         <form>
-          <fieldset>
-            <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="body">
+          <fieldset class="fh-form" data-fh="FBD" data-fh-slot="body">
+            <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="fields">
               <label for="fs-ok-name">Display name</label>
               <input data-fh-slot="input" class="fh-input" id="fs-ok-name" name="name" value="Harbor index rebuild" required data-fh="FLD">
             </div>
-            <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="body">
+            <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="fields">
               <label for="fs-ok-note">Note</label>
               <textarea data-fh-slot="input" class="fh-textarea" id="fs-ok-note" name="note" rows="2" data-fh="FLD">Reviewed each quarter.</textarea>
               <p class="fh-field__hint">Key ends in 4f2a</p>
             </div>
-            <div class="fh-field fh-money" data-fh-money data-currency="USD" data-fh="FLD-5" data-fh-slot="body">
+            <div class="fh-field fh-money" data-fh-money data-currency="USD" data-fh="FLD-5" data-fh-slot="fields">
               <label for="fs-ok-limit">Spend limit</label>
               <div data-fh-slot="input" class="fh-input-group" data-fh="FLD">
                 <span class="fh-money__currency">USD</span>
@@ -1775,9 +1779,9 @@ Every check in `relay:verify -- --tier screen` passed.
             </div>
             <div class="fh-panel-section__slot" data-slot="field" data-fh-slot="fields"></div>
           </fieldset>
-          <div class="fh-panel-section__actions">
+          <div class="fh-section-footer" data-fh="SFT" data-fh-slot="actions"><div class="fh-action-rail fh-action-rail--form" data-fh="ACR-1.4" data-fh-slot="actions">
             <button class="fh-button" type="submit" data-fh="BTN" data-fh-slot="actions">Save</button><button class="fh-button fh-button--etched" type="reset" data-fh="BTN-2.1" data-fh-slot="actions">Discard</button><span class="fh-status" data-tone="lime" role="status" data-fh="SCR-1.3" data-fh-slot="actions">Saved just now</span>
-          </div>
+          </div></div>
         </form>
         </div>
       </details>
@@ -1789,18 +1793,18 @@ Every check in `relay:verify -- --tier screen` passed.
         </summary>
         <div class="fh-panel-section__body">
         <form>
-          <fieldset>
-            <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="body">
+          <fieldset class="fh-form" data-fh="FBD" data-fh-slot="body">
+            <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="fields">
               <label for="fs-err-name">Display name</label>
               <input data-fh-slot="input" class="fh-input" id="fs-err-name" name="name" value=""  required aria-invalid="true" aria-describedby="fs-err-name-msg" data-fh="FLD">
               <p class="fh-field__error" id="fs-err-name-msg">Enter a display name.</p>
             </div>
-            <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="body">
+            <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="fields">
               <label for="fs-err-note">Note</label>
               <textarea data-fh-slot="input" class="fh-textarea" id="fs-err-note" name="note" rows="2" data-fh="FLD">Reviewed each quarter.</textarea>
               <p class="fh-field__hint">Key ends in 4f2a</p>
             </div>
-            <div class="fh-field fh-money" data-fh-money data-currency="USD" data-fh="FLD-5.3" data-fh-slot="body">
+            <div class="fh-field fh-money" data-fh-money data-currency="USD" data-fh="FLD-5.3" data-fh-slot="fields">
               <label for="fs-err-limit">Spend limit</label>
               <div data-fh-slot="input" class="fh-input-group" data-fh="FLD">
                 <span class="fh-money__currency">USD</span>
@@ -1811,9 +1815,9 @@ Every check in `relay:verify -- --tier screen` passed.
             </div>
             <div class="fh-panel-section__slot" data-slot="field" data-fh-slot="fields"></div>
           </fieldset>
-          <div class="fh-panel-section__actions">
+          <div class="fh-section-footer" data-fh="SFT" data-fh-slot="actions"><div class="fh-action-rail fh-action-rail--form" data-fh="ACR-1.4" data-fh-slot="actions">
             <button class="fh-button" type="submit" data-fh="BTN" data-fh-slot="actions">Save</button><button class="fh-button fh-button--etched" type="reset" data-fh="BTN-2.1" data-fh-slot="actions">Discard</button><span class="fh-status" data-tone="danger" role="alert" data-fh="SCR-1.3" data-fh-slot="actions">The record could not be saved. Try again.</span>
-          </div>
+          </div></div>
         </form>
         </div>
       </details>
@@ -1826,17 +1830,17 @@ Every check in `relay:verify -- --tier screen` passed.
         <div class="fh-panel-section__body">
         <form>
           <p class="fh-panel-section__note" data-fh-slot="note">Locked while the relay is running. It opens again when the run ends.</p>
-          <fieldset disabled>
-            <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="body">
+          <fieldset class="fh-form" disabled data-fh="FBD" data-fh-slot="body">
+            <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="fields">
               <label for="fs-lock-name">Display name</label>
               <input data-fh-slot="input" class="fh-input" id="fs-lock-name" name="name" value="Harbor index refresh" required data-fh="FLD">
             </div>
-            <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="body">
+            <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="fields">
               <label for="fs-lock-note">Note</label>
               <textarea data-fh-slot="input" class="fh-textarea" id="fs-lock-note" name="note" rows="2" data-fh="FLD">Reviewed each quarter.</textarea>
               <p class="fh-field__hint">Key ends in 4f2a</p>
             </div>
-            <div class="fh-field fh-money" data-fh-money data-currency="USD" data-fh="FLD-5" data-fh-slot="body">
+            <div class="fh-field fh-money" data-fh-money data-currency="USD" data-fh="FLD-5" data-fh-slot="fields">
               <label for="fs-lock-limit">Spend limit</label>
               <div data-fh-slot="input" class="fh-input-group" data-fh="FLD">
                 <span class="fh-money__currency">USD</span>
@@ -1847,9 +1851,9 @@ Every check in `relay:verify -- --tier screen` passed.
             </div>
             <div class="fh-panel-section__slot" data-slot="field" data-fh-slot="fields"></div>
           </fieldset>
-          <div class="fh-panel-section__actions">
+          <div class="fh-section-footer" data-fh="SFT" data-fh-slot="actions"><div class="fh-action-rail fh-action-rail--form" data-fh="ACR-1.4" data-fh-slot="actions">
             <button class="fh-button" type="submit" disabled data-fh="BTN" data-fh-slot="actions">Save</button>
-          </div>
+          </div></div>
         </form>
         </div>
       </details>
@@ -1861,17 +1865,17 @@ Every check in `relay:verify -- --tier screen` passed.
         </summary>
         <div class="fh-panel-section__body">
         <form>
-          <fieldset>
-            <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="body">
+          <fieldset class="fh-form" data-fh="FBD" data-fh-slot="body">
+            <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="fields">
               <label for="fs-coll-name">Display name</label>
               <input data-fh-slot="input" class="fh-input" id="fs-coll-name" name="name" value="Harbor index refresh" required data-fh="FLD">
             </div>
-            <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="body">
+            <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="fields">
               <label for="fs-coll-note">Note</label>
               <textarea data-fh-slot="input" class="fh-textarea" id="fs-coll-note" name="note" rows="2" data-fh="FLD">Reviewed each quarter.</textarea>
               <p class="fh-field__hint">Key ends in 4f2a</p>
             </div>
-            <div class="fh-field fh-money" data-fh-money data-currency="USD" data-fh="FLD-5" data-fh-slot="body">
+            <div class="fh-field fh-money" data-fh-money data-currency="USD" data-fh="FLD-5" data-fh-slot="fields">
               <label for="fs-coll-limit">Spend limit</label>
               <div data-fh-slot="input" class="fh-input-group" data-fh="FLD">
                 <span class="fh-money__currency">USD</span>
@@ -1882,9 +1886,9 @@ Every check in `relay:verify -- --tier screen` passed.
             </div>
             <div class="fh-panel-section__slot" data-slot="field" data-fh-slot="fields"></div>
           </fieldset>
-          <div class="fh-panel-section__actions">
+          <div class="fh-section-footer" data-fh="SFT" data-fh-slot="actions"><div class="fh-action-rail fh-action-rail--form" data-fh="ACR-1.4" data-fh-slot="actions">
             <button class="fh-button" type="submit" data-fh="BTN" data-fh-slot="actions">Save</button><button class="fh-button fh-button--etched" type="reset" data-fh="BTN-2.1" data-fh-slot="actions">Discard</button>
-          </div>
+          </div></div>
         </form>
         </div>
       </details>
@@ -1896,7 +1900,7 @@ Every check in `relay:verify -- --tier screen` passed.
         </summary>
         <div class="fh-panel-section__body">
         <div class="fh-panel-section__form" role="group" aria-labelledby="fs-host-title">
-          <fieldset>
+          <fieldset class="fh-form" data-fh="FBD" data-fh-slot="body">
             <div class="fh-panel-section__slot" data-slot="field">
               <form class="fh-field" aria-label="Sample token" data-fh="FLD-4.1" data-fh-slot="fields">
                 <label for="fs-host-token">Sample token</label>
@@ -1908,12 +1912,47 @@ Every check in `relay:verify -- --tier screen` passed.
               </form>
             </div>
           </fieldset>
-          <div class="fh-panel-section__actions">
+          <div class="fh-section-footer" data-fh="SFT" data-fh-slot="actions"><div class="fh-action-rail fh-action-rail--form" data-fh="ACR-1.4" data-fh-slot="actions">
             <button class="fh-button fh-button--etched" type="button" data-fh="BTN-2.1" data-fh-slot="actions">Close</button>
-          </div>
+          </div></div>
         </div>
         </div>
       </details>
+</div>
+          </div>
+        </div>
+
+        <div class="site-demo site-anchor" id="c-sec-form-body" data-fh-id="FBD" data-fh-groups="Form body">
+          <div class="site-demo__head"><h3>Form body</h3><p><code>fh-form</code>. The fields of a form, in order: labelled fields, money fields and date pickers, with <code>fh-form__row</code> putting two fields side by side once the form is 30rem wide. The form section holds one form body; the form body holds the fields. Put it on the <code>fieldset</code> of a form section, so <code>disabled</code> locks every field at once.</p></div>
+          <div class="site-demo__stage" data-demo>
+<div class="fh-vcluster" style="max-inline-size: 34rem">
+      <fieldset class="fh-form" data-fh-id="FBD-1.1" data-fh-name="Form body">
+        <div class="fh-form__row">
+          <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="fields">
+            <label for="fb-name">Display name</label>
+            <input data-fh-slot="input" class="fh-input" id="fb-name" name="name" value="Harbor index refresh" data-fh="FLD">
+          </div>
+          <div class="fh-field fh-money" data-fh-money data-currency="USD" data-fh="FLD-5" data-fh-slot="fields">
+            <label for="fb-limit">Spend limit</label>
+            <div data-fh-slot="input" class="fh-input-group" data-fh="FLD">
+              <span class="fh-money__currency">USD</span>
+              <input class="fh-input" id="fb-limit" name="limit" inputmode="decimal" autocomplete="off" value="500" data-fh="FLD">
+              <input type="hidden" data-fh-money-value>
+            </div>
+            <p class="fh-field__hint">Posts whole cents.</p>
+          </div>
+          </div>
+      </fieldset>
+</div>
+          </div>
+        </div>
+
+        <div class="site-demo site-anchor" id="c-sec-footer" data-fh-id="SFT" data-fh-groups="Section footer">
+          <div class="site-demo__head"><h3>Section footer</h3><p><code>fh-section-footer</code>. The last row of a section, form or card: one action rail in its Form actions style (ACR-1.4) with the section's actions. Plain sits under a form's fields; <code>fh-section-footer--ruled</code> is a section card's foot, the rail at the end under a soft etched rule, after an optional note.</p></div>
+          <div class="site-demo__stage" data-demo>
+<div class="fh-vcluster" style="max-inline-size: 34rem">
+      <div class="fh-section-footer" data-fh-id="SFT-1.1" data-fh-name="Plain"><div class="fh-action-rail fh-action-rail--form" data-fh="ACR-1.4" data-fh-slot="actions"><button class="fh-button" type="submit" data-fh="BTN" data-fh-slot="actions">Save</button><button class="fh-button fh-button--etched" type="reset" data-fh="BTN-2.1" data-fh-slot="actions">Discard</button><span class="fh-status" data-tone="lime" role="status" data-fh="SCR-1.3" data-fh-slot="actions">Saved just now</span></div></div>
+      <footer class="fh-section-footer fh-section-footer--ruled" data-fh-id="SFT-1.2" data-fh-name="Ruled"><p class="fh-section-card__note" data-fh-slot="note">Saved Oct 28 by Eleanor Vance</p><div class="fh-action-rail fh-action-rail--form" data-fh="ACR-1.4" data-fh-slot="actions"><button class="fh-button" type="button" data-fh="BTN" data-fh-slot="actions">Save</button><button class="fh-button fh-button--etched" type="button" data-fh="BTN-2.1" data-fh-slot="actions">Discard</button><span class="fh-status" data-tone="lime" role="status" data-fh="SCR-1.3" data-fh-slot="actions">Saved just now</span></div></footer>
 </div>
           </div>
         </div>
@@ -2657,20 +2696,72 @@ The report ends when the checks have a result.</code></pre>
     <section id="templates" class="fh-section fh-section--ruled site-anchor" data-tone="violet" data-fh-label="Templates" aria-label="Templates">
       <div class="fh-vcluster fh-vcluster--xl">
 
+        <div class="site-demo site-anchor" id="c-page-header" data-fh-id="PHD" data-fh-groups="Page header">
+          <div class="site-demo__head"><h3>Page header</h3><p><code>fh-tpl__header</code>. The page template's header row. It holds one page head.</p></div>
+          <div class="site-demo__stage" data-demo>
+<div class="fh-vcluster" style="max-inline-size: 40rem">
+  <header class="fh-tpl__header" data-fh-id="PHD-1.1" data-fh-name="Page header">
+    <div class="fh-page-head" data-fh="PHE" data-fh-slot="head">
+      <div class="fh-record" data-tone="sky" data-fh="REC-1.1" data-fh-slot="sections">
+        <div class="fh-record__mark" data-fh-slot="mark"><i class="fh-icon fh-icon--target" aria-hidden="true"></i></div>
+        <div class="fh-record__id">
+          <h2 class="fh-record__title" data-fh-slot="title">Harbor index refresh</h2>
+          <p class="fh-record__sub" data-fh-slot="sub">Rebuild the search index from the nightly export.</p>
+        </div>
+      </div>
+    </div>
+  </header>
+</div>
+          </div>
+        </div>
+
+        <div class="site-demo site-anchor" id="c-page-head" data-fh-id="PHE" data-fh-groups="Page head">
+          <div class="site-demo__head"><h3>Page head</h3><p><code>fh-page-head</code>. Inside the page header: the record header, then the tabs or crumbs under it. It adds no frame of its own.</p></div>
+          <div class="site-demo__stage" data-demo>
+<div class="fh-vcluster" style="max-inline-size: 40rem">
+  <div class="fh-page-head" data-fh-id="PHE-1.1" data-fh-name="Page head">
+      <div class="fh-record" data-tone="sky" data-fh="REC-1.1" data-fh-slot="sections">
+        <div class="fh-record__mark" data-fh-slot="mark"><i class="fh-icon fh-icon--target" aria-hidden="true"></i></div>
+        <div class="fh-record__id">
+          <h2 class="fh-record__title" data-fh-slot="title">Harbor index refresh</h2>
+          <p class="fh-record__sub" data-fh-slot="sub">Rebuild the search index from the nightly export.</p>
+        </div>
+      </div>
+  </div>
+</div>
+          </div>
+        </div>
+
+        <div class="site-demo site-anchor" id="c-page-body" data-fh-id="PBD" data-fh-groups="Page body">
+          <div class="site-demo__head"><h3>Page body</h3><p><code>fh-tpl__body</code>. The page template's body row: section cards and other components, one under the other.</p></div>
+          <div class="site-demo__stage" data-demo>
+<div class="fh-vcluster" style="max-inline-size: 40rem">
+  <div class="fh-tpl__body" data-fh-id="PBD-1.1" data-fh-name="Page body">
+      <section class="fh-section-card" data-tone="sky" aria-labelledby="pg-body-plan" data-fh="SEC-1.1" data-fh-slot="sections">
+        <header class="fh-head" data-fh="HGR-2.1" data-fh-size="sm" data-fh-slot="head"><div class="fh-head__text"><h3 class="fh-head__title" id="pg-body-plan" data-fh-slot="title">Plan</h3></div></header>
+        <p class="fh-section-card__lede" data-fh-slot="sub">Three steps, in order. The export runs first; the index swaps last.</p>
+      </section>
+  </div>
+</div>
+          </div>
+        </div>
+
         <div class="site-demo site-anchor" id="c-tpl" data-fh-id="TPL" data-fh-groups="Page templates">
           <div class="site-demo__head"><h3>Page templates</h3><p>Fixed layouts placed in the page's <code>fh-main</code>: five for app pages, <code>fh-tpl--landing</code>, <code>list</code>, <code>detail</code>, <code>form</code> and <code>empty</code>, and seven for a docs site, <code>variant</code>, <code>family</code>, <code>group</code>, <code>level</code>, <code>reading</code>, <code>view</code> and <code>demo</code>. A page picks one and fills its regions with Firehorse parts; it never sets its own layout. Spacing between regions is one step on every template, and each template responds to its own width, so every one holds at 1440 and at 375. Page templates use the record header and section card, which ship in <code>firehorse.css</code>.</p></div>
           <div class="site-demo__stage" data-demo>
 <div class="fh-vcluster fh-vcluster--xl">
 
 <div class="fh-tpl fh-tpl--landing" data-fh-id="TPL-1.1" data-fh-name="Landing" data-fh="TPL-1.1">
-  <header class="fh-tpl__header">
-    <div class="fh-record" data-tone="sky" data-fh="REC-1.1" data-fh-slot="sections">
-      <div class="fh-record__mark" data-fh-slot="mark"><i class="fh-icon fh-icon--target" aria-hidden="true"></i></div>
-      <div class="fh-record__id">
-        <h2 class="fh-record__title" data-fh-slot="title">Goals</h2>
-        <p class="fh-record__sub" data-fh-slot="sub">What the team is working toward this cycle.</p>
+  <header class="fh-tpl__header" data-fh="PHD" data-fh-slot="sections">
+    <div class="fh-page-head" data-fh="PHE" data-fh-slot="head">
+      <div class="fh-record" data-tone="sky" data-fh="REC-1.1" data-fh-slot="sections">
+        <div class="fh-record__mark" data-fh-slot="mark"><i class="fh-icon fh-icon--target" aria-hidden="true"></i></div>
+        <div class="fh-record__id">
+          <h2 class="fh-record__title" data-fh-slot="title">Goals</h2>
+          <p class="fh-record__sub" data-fh-slot="sub">What the team is working toward this cycle.</p>
+        </div>
+        <div class="fh-record__actions"><button class="fh-button" type="button" data-fh="BTN" data-fh-slot="actions">New goal</button></div>
       </div>
-      <div class="fh-record__actions"><button class="fh-button" type="button" data-fh="BTN" data-fh-slot="actions">New goal</button></div>
     </div>
   </header>
   <div class="fh-tpl__nav">
@@ -2691,7 +2782,7 @@ The report ends when the checks have a result.</code></pre>
       <article class="fh-metric" data-tone="rose" data-fh="MET" data-fh-slot="items"><p class="fh-metric__label"><span class="fh-cube fh-cube--icon" data-fh="CUB" data-fh-slot="media"><i class="fh-icon fh-icon--circle-alert" aria-hidden="true"></i></span>Blocked</p><p class="fh-metric__value" data-fh-slot="value">2</p><p class="fh-metric__sub" data-fh-slot="sub">Need a decision</p><p class="fh-metric__source" data-fh-slot="source">Goals</p></article>
     </div>
   </div>
-  <div class="fh-tpl__body">
+  <div class="fh-tpl__body" data-fh="PBD" data-fh-slot="body">
     <section class="fh-section-card" data-tone="teal" aria-labelledby="tpl-land-recent" data-fh="SEC-1.1" data-fh-slot="body">
       <header class="fh-head" data-fh="HGR-2.1" data-fh-size="sm" data-fh-slot="head"><div class="fh-head__text"><h3 class="fh-head__title" id="tpl-land-recent" data-fh-slot="title"><i class="fh-icon fh-icon--table-2" aria-hidden="true"></i>Recent goals</h3></div></header>
       <div class="fh-table-wrap" data-fh="TBL" data-fh-slot="body"><table class="fh-table">
@@ -2706,12 +2797,14 @@ The report ends when the checks have a result.</code></pre>
 </div>
 
 <div class="fh-tpl fh-tpl--list" data-fh-id="TPL-1.2" data-fh-name="List" data-fh="TPL-1.2">
-  <header class="fh-tpl__header">
-    <div class="fh-record" data-tone="teal" data-fh="REC-1.1" data-fh-slot="sections">
-      <div class="fh-record__mark" data-fh-slot="mark"><i class="fh-icon fh-icon--table-2" aria-hidden="true"></i></div>
-      <div class="fh-record__id">
-        <h2 class="fh-record__title" data-fh-slot="title">All goals</h2>
-        <p class="fh-record__sub" data-fh-slot="sub">Every goal, newest first.</p>
+  <header class="fh-tpl__header" data-fh="PHD" data-fh-slot="sections">
+    <div class="fh-page-head" data-fh="PHE" data-fh-slot="head">
+      <div class="fh-record" data-tone="teal" data-fh="REC-1.1" data-fh-slot="sections">
+        <div class="fh-record__mark" data-fh-slot="mark"><i class="fh-icon fh-icon--table-2" aria-hidden="true"></i></div>
+        <div class="fh-record__id">
+          <h2 class="fh-record__title" data-fh-slot="title">All goals</h2>
+          <p class="fh-record__sub" data-fh-slot="sub">Every goal, newest first.</p>
+        </div>
       </div>
     </div>
   </header>
@@ -2738,7 +2831,7 @@ The report ends when the checks have a result.</code></pre>
       <a class="fh-chip" data-tone="rose" href="#c-tpl" data-fh="CHP" data-fh-slot="chips">Blocked</a>
     </div>
   </div>
-  <div class="fh-tpl__body">
+  <div class="fh-tpl__body" data-fh="PBD" data-fh-slot="body">
     <div class="fh-dt fh-dt--records" aria-label="Goals" data-fh="DTB-2.4" data-fh-slot="body">
       <div class="fh-dt__scroll"><table class="fh-dt__table">
         <thead><tr><th scope="col">Goal</th><th scope="col">Owner</th><th scope="col">Updated</th><th scope="col">Status</th></tr></thead>
@@ -2753,15 +2846,17 @@ The report ends when the checks have a result.</code></pre>
 </div>
 
 <div class="fh-tpl fh-tpl--detail" data-fh-id="TPL-1.3" data-fh-name="Detail">
-  <header class="fh-tpl__header">
-    <div class="fh-record" data-tone="sky" data-fh="REC-1.1" data-fh-slot="sections">
-      <div class="fh-record__mark" data-state="live" data-fh-slot="mark"><i class="fh-icon fh-icon--target" aria-hidden="true"></i></div>
-      <div class="fh-record__id">
-        <h2 class="fh-record__title" data-fh-slot="title">Harbor index refresh</h2>
-        <p class="fh-record__sub" data-fh-slot="sub">Rebuild the search index from the nightly export.</p>
-        <p class="fh-record__chips"><span class="fh-chip fh-chip--tone fh-chip--sm" data-status="running" data-fh="CHP" data-fh-slot="chips">running</span><span class="fh-chip fh-chip--sm" data-tone="teal" data-fh="CHP" data-fh-slot="chips">GL-014</span></p>
+  <header class="fh-tpl__header" data-fh="PHD" data-fh-slot="sections">
+    <div class="fh-page-head" data-fh="PHE" data-fh-slot="head">
+      <div class="fh-record" data-tone="sky" data-fh="REC-1.1" data-fh-slot="sections">
+        <div class="fh-record__mark" data-state="live" data-fh-slot="mark"><i class="fh-icon fh-icon--target" aria-hidden="true"></i></div>
+        <div class="fh-record__id">
+          <h2 class="fh-record__title" data-fh-slot="title">Harbor index refresh</h2>
+          <p class="fh-record__sub" data-fh-slot="sub">Rebuild the search index from the nightly export.</p>
+          <p class="fh-record__chips"><span class="fh-chip fh-chip--tone fh-chip--sm" data-status="running" data-fh="CHP" data-fh-slot="chips">running</span><span class="fh-chip fh-chip--sm" data-tone="teal" data-fh="CHP" data-fh-slot="chips">GL-014</span></p>
+        </div>
+        <div class="fh-record__actions"><button class="fh-button fh-button--etched" type="button" data-fh="BTN-2.1" data-fh-slot="actions">Edit</button></div>
       </div>
-      <div class="fh-record__actions"><button class="fh-button fh-button--etched" type="button" data-fh="BTN-2.1" data-fh-slot="actions">Edit</button></div>
     </div>
   </header>
   <dl class="fh-tpl__facts">
@@ -2803,16 +2898,18 @@ The report ends when the checks have a result.</code></pre>
 </div>
 
 <div class="fh-tpl fh-tpl--form" data-fh-id="TPL-1.4" data-fh-name="Form">
-  <header class="fh-tpl__header">
-    <div class="fh-record" data-tone="orange" data-fh="REC-1.1" data-fh-slot="sections">
-      <div class="fh-record__mark" data-fh-slot="mark"><i class="fh-icon fh-icon--pencil" aria-hidden="true"></i></div>
-      <div class="fh-record__id">
-        <h2 class="fh-record__title" data-fh-slot="title">New goal</h2>
-        <p class="fh-record__sub" data-fh-slot="sub">A goal needs a name and an owner.</p>
+  <header class="fh-tpl__header" data-fh="PHD" data-fh-slot="sections">
+    <div class="fh-page-head" data-fh="PHE" data-fh-slot="head">
+      <div class="fh-record" data-tone="orange" data-fh="REC-1.1" data-fh-slot="sections">
+        <div class="fh-record__mark" data-fh-slot="mark"><i class="fh-icon fh-icon--pencil" aria-hidden="true"></i></div>
+        <div class="fh-record__id">
+          <h2 class="fh-record__title" data-fh-slot="title">New goal</h2>
+          <p class="fh-record__sub" data-fh-slot="sub">A goal needs a name and an owner.</p>
+        </div>
       </div>
     </div>
   </header>
-  <div class="fh-tpl__body">
+  <div class="fh-tpl__body" data-fh="PBD" data-fh-slot="body">
     <section class="fh-section-card" data-tone="orange" aria-labelledby="tpl-form-basics" data-fh="SEC-1.1" data-fh-slot="body">
       <header class="fh-head" data-fh="HGR-2.1" data-fh-size="sm" data-fh-slot="head"><div class="fh-head__text"><h3 class="fh-head__title" id="tpl-form-basics" data-fh-slot="title"><i class="fh-icon fh-icon--list-checks" aria-hidden="true"></i>Basics</h3></div></header>
       <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="fields"><label for="tpl-form-name">Name</label><input data-fh-slot="input" class="fh-input" id="tpl-form-name" placeholder="Harbor index refresh" data-fh="FLD"></div>
@@ -2826,16 +2923,18 @@ The report ends when the checks have a result.</code></pre>
 </div>
 
 <div class="fh-tpl fh-tpl--empty" data-fh-id="TPL-1.5" data-fh-name="Empty">
-  <header class="fh-tpl__header">
-    <div class="fh-record" data-tone="violet" data-fh="REC-1.1" data-fh-slot="sections">
-      <div class="fh-record__mark" data-fh-slot="mark"><i class="fh-icon fh-icon--target" aria-hidden="true"></i></div>
-      <div class="fh-record__id">
-        <h2 class="fh-record__title" data-fh-slot="title">Goals</h2>
-        <p class="fh-record__sub" data-fh-slot="sub">What the team is working toward.</p>
+  <header class="fh-tpl__header" data-fh="PHD" data-fh-slot="sections">
+    <div class="fh-page-head" data-fh="PHE" data-fh-slot="head">
+      <div class="fh-record" data-tone="violet" data-fh="REC-1.1" data-fh-slot="sections">
+        <div class="fh-record__mark" data-fh-slot="mark"><i class="fh-icon fh-icon--target" aria-hidden="true"></i></div>
+        <div class="fh-record__id">
+          <h2 class="fh-record__title" data-fh-slot="title">Goals</h2>
+          <p class="fh-record__sub" data-fh-slot="sub">What the team is working toward.</p>
+        </div>
       </div>
     </div>
   </header>
-  <div class="fh-tpl__body">
+  <div class="fh-tpl__body" data-fh="PBD" data-fh-slot="body">
     <div class="fh-notice fh-notice--hatched" data-tone="violet" data-fh="EMP-2.1" data-fh-slot="body">
       <span class="fh-cube fh-cube--icon fh-cube--outline" data-fh-slot="icon" data-fh="CUB"><i class="fh-icon fh-icon--mailbox" aria-hidden="true"></i></span>
       <h3 class="fh-notice__title">No goals yet</h3>
@@ -2859,16 +2958,18 @@ The report ends when the checks have a result.</code></pre>
 </div>
 
 <div class="fh-tpl fh-tpl--variant" data-fh-id="TPL-1.8" data-fh-name="Variant page">
-  <header class="fh-tpl__header">
-    <div class="fh-record" data-tone="violet" data-fh="REC-1.1" data-fh-slot="sections">
-      <p class="fh-eyebrow-pill" data-fh="EYE-1.1" data-fh-slot="eyebrow"><span class="fh-eyebrow-pill__seg">Segments › Chip › Kinds › Fill</span></p>
-      <div class="fh-record__mark" data-fh-slot="mark"><i class="fh-icon fh-icon--box" aria-hidden="true"></i></div>
-      <div class="fh-record__id">
-        <h2 class="fh-record__title" data-fh-slot="title">Fill</h2>
-        <p class="fh-record__sub" data-fh-slot="sub">Solid, soft and plain chips.</p>
-        <p class="fh-record__chips"><span class="fh-chip fh-chip--sm" data-tone="violet" data-fh="CHP" data-fh-slot="chips">CHP-1.3</span><span class="fh-chip fh-chip--sm" data-tone="lime" data-fh="CHP" data-fh-slot="chips">Live</span><span class="fh-chip fh-chip--sm" data-fh="CHP" data-fh-slot="chips">Free</span></p>
+  <header class="fh-tpl__header" data-fh="PHD" data-fh-slot="sections">
+    <div class="fh-page-head" data-fh="PHE" data-fh-slot="head">
+      <div class="fh-record" data-tone="violet" data-fh="REC-1.1" data-fh-slot="sections">
+        <p class="fh-eyebrow-pill" data-fh="EYE-1.1" data-fh-slot="eyebrow"><span class="fh-eyebrow-pill__seg">Segments › Chip › Kinds › Fill</span></p>
+        <div class="fh-record__mark" data-fh-slot="mark"><i class="fh-icon fh-icon--box" aria-hidden="true"></i></div>
+        <div class="fh-record__id">
+          <h2 class="fh-record__title" data-fh-slot="title">Fill</h2>
+          <p class="fh-record__sub" data-fh-slot="sub">Solid, soft and plain chips.</p>
+          <p class="fh-record__chips"><span class="fh-chip fh-chip--sm" data-tone="violet" data-fh="CHP" data-fh-slot="chips">CHP-1.3</span><span class="fh-chip fh-chip--sm" data-tone="lime" data-fh="CHP" data-fh-slot="chips">Live</span><span class="fh-chip fh-chip--sm" data-fh="CHP" data-fh-slot="chips">Free</span></p>
+        </div>
+        <div class="fh-record__actions"><button class="fh-button fh-button--etched" type="button" data-fh="BTN-2.1" data-fh-slot="actions">Send to an agent</button><button class="fh-button" type="button" data-fh="BTN" data-fh-slot="actions">Copy markup</button></div>
       </div>
-      <div class="fh-record__actions"><button class="fh-button fh-button--etched" type="button" data-fh="BTN-2.1" data-fh-slot="actions">Send to an agent</button><button class="fh-button" type="button" data-fh="BTN" data-fh-slot="actions">Copy markup</button></div>
     </div>
   </header>
   <nav class="fh-tpl__pager" aria-label="Previous and next variant">
@@ -2900,7 +3001,7 @@ The report ends when the checks have a result.</code></pre>
       </div>
     </details>
   </div>
-  <div class="fh-tpl__body">
+  <div class="fh-tpl__body" data-fh="PBD" data-fh-slot="body">
     <section class="fh-section-card" data-tone="sky" aria-labelledby="tpl-var-story" data-fh="SEC-1.1" data-fh-slot="body">
       <header class="fh-head" data-fh="HGR-2.1" data-fh-size="sm" data-fh-slot="head"><div class="fh-head__text"><h3 class="fh-head__title" id="tpl-var-story" data-fh-slot="title"><i class="fh-icon fh-icon--file-text" aria-hidden="true"></i>01 · Identity</h3></div></header>
       <p class="fh-section-card__lede" data-fh-slot="sub">Then, in this order: facets, how it is built, states, best practices, do and don't, levers and tokens, composition, capabilities, for agents. A section with nothing to show says so.</p>
@@ -2909,16 +3010,18 @@ The report ends when the checks have a result.</code></pre>
 </div>
 
 <div class="fh-tpl fh-tpl--family" data-fh-id="TPL-1.9" data-fh-name="Family page">
-  <header class="fh-tpl__header">
-    <div class="fh-record" data-tone="violet" data-fh="REC-1.1" data-fh-slot="sections">
-      <p class="fh-eyebrow-pill" data-fh="EYE-1.1" data-fh-slot="eyebrow"><span class="fh-eyebrow-pill__seg">Firehorse › Segments › Chip</span></p>
-      <div class="fh-record__mark" data-fh-slot="mark"><i class="fh-icon fh-icon--folder" aria-hidden="true"></i></div>
-      <div class="fh-record__id">
-        <h2 class="fh-record__title" data-fh-slot="title">Chip</h2>
-        <p class="fh-record__sub" data-fh-slot="sub">Chips, the eyebrow pill and the block chip.</p>
-        <p class="fh-record__chips"><span class="fh-chip fh-chip--sm" data-tone="violet" data-fh="CHP" data-fh-slot="chips">CHP</span><span class="fh-chip fh-chip--sm" data-fh="CHP" data-fh-slot="chips">3 groups</span><span class="fh-chip fh-chip--sm" data-fh="CHP" data-fh-slot="chips">12 variants</span><span class="fh-chip fh-chip--sm" data-tone="lime" data-fh="CHP" data-fh-slot="chips">Live</span></p>
+  <header class="fh-tpl__header" data-fh="PHD" data-fh-slot="sections">
+    <div class="fh-page-head" data-fh="PHE" data-fh-slot="head">
+      <div class="fh-record" data-tone="violet" data-fh="REC-1.1" data-fh-slot="sections">
+        <p class="fh-eyebrow-pill" data-fh="EYE-1.1" data-fh-slot="eyebrow"><span class="fh-eyebrow-pill__seg">Firehorse › Segments › Chip</span></p>
+        <div class="fh-record__mark" data-fh-slot="mark"><i class="fh-icon fh-icon--folder" aria-hidden="true"></i></div>
+        <div class="fh-record__id">
+          <h2 class="fh-record__title" data-fh-slot="title">Chip</h2>
+          <p class="fh-record__sub" data-fh-slot="sub">Chips, the eyebrow pill and the block chip.</p>
+          <p class="fh-record__chips"><span class="fh-chip fh-chip--sm" data-tone="violet" data-fh="CHP" data-fh-slot="chips">CHP</span><span class="fh-chip fh-chip--sm" data-fh="CHP" data-fh-slot="chips">3 groups</span><span class="fh-chip fh-chip--sm" data-fh="CHP" data-fh-slot="chips">12 variants</span><span class="fh-chip fh-chip--sm" data-tone="lime" data-fh="CHP" data-fh-slot="chips">Live</span></p>
+        </div>
+        <div class="fh-record__actions"><button class="fh-button fh-button--etched" type="button" data-fh="BTN-2.1" data-fh-slot="actions">Send to an agent</button></div>
       </div>
-      <div class="fh-record__actions"><button class="fh-button fh-button--etched" type="button" data-fh="BTN-2.1" data-fh-slot="actions">Send to an agent</button></div>
     </div>
   </header>
   <nav class="fh-tpl__pager" aria-label="Previous and next family">
@@ -2949,7 +3052,7 @@ The report ends when the checks have a result.</code></pre>
       </table></div>
     </div>
   </div>
-  <div class="fh-tpl__body">
+  <div class="fh-tpl__body" data-fh="PBD" data-fh-slot="body">
     <section class="fh-section-card" data-tone="sky" aria-labelledby="tpl-fam-story" data-fh="SEC-1.1" data-fh-slot="body">
       <header class="fh-head" data-fh="HGR-2.1" data-fh-size="sm" data-fh-slot="head"><div class="fh-head__text"><h3 class="fh-head__title" id="tpl-fam-story" data-fh-slot="title"><i class="fh-icon fh-icon--file-text" aria-hidden="true"></i>01 · Identity</h3></div></header>
       <p class="fh-section-card__lede" data-fh-slot="sub">The ten unit sections, as on a variant page, then how to use it and what changing it once changes.</p>
@@ -2958,14 +3061,16 @@ The report ends when the checks have a result.</code></pre>
 </div>
 
 <div class="fh-tpl fh-tpl--group" data-fh-id="TPL-1.10" data-fh-name="Group page">
-  <header class="fh-tpl__header">
-    <div class="fh-record" data-tone="violet" data-fh="REC-1.1" data-fh-slot="sections">
-      <p class="fh-eyebrow-pill" data-fh="EYE-1.1" data-fh-slot="eyebrow"><span class="fh-eyebrow-pill__seg">Segments › Chip › Kinds</span></p>
-      <div class="fh-record__mark" data-fh-slot="mark"><i class="fh-icon fh-icon--table-2" aria-hidden="true"></i></div>
-      <div class="fh-record__id">
-        <h2 class="fh-record__title" data-fh-slot="title">Kinds</h2>
-        <p class="fh-record__sub" data-fh-slot="sub">Four named kinds of chip.</p>
-        <p class="fh-record__chips"><span class="fh-chip fh-chip--sm" data-tone="violet" data-fh="CHP" data-fh-slot="chips">CHP-1</span><span class="fh-chip fh-chip--sm" data-fh="CHP" data-fh-slot="chips">4 variants</span></p>
+  <header class="fh-tpl__header" data-fh="PHD" data-fh-slot="sections">
+    <div class="fh-page-head" data-fh="PHE" data-fh-slot="head">
+      <div class="fh-record" data-tone="violet" data-fh="REC-1.1" data-fh-slot="sections">
+        <p class="fh-eyebrow-pill" data-fh="EYE-1.1" data-fh-slot="eyebrow"><span class="fh-eyebrow-pill__seg">Segments › Chip › Kinds</span></p>
+        <div class="fh-record__mark" data-fh-slot="mark"><i class="fh-icon fh-icon--table-2" aria-hidden="true"></i></div>
+        <div class="fh-record__id">
+          <h2 class="fh-record__title" data-fh-slot="title">Kinds</h2>
+          <p class="fh-record__sub" data-fh-slot="sub">Four named kinds of chip.</p>
+          <p class="fh-record__chips"><span class="fh-chip fh-chip--sm" data-tone="violet" data-fh="CHP" data-fh-slot="chips">CHP-1</span><span class="fh-chip fh-chip--sm" data-fh="CHP" data-fh-slot="chips">4 variants</span></p>
+        </div>
       </div>
     </div>
   </header>
@@ -2983,7 +3088,7 @@ The report ends when the checks have a result.</code></pre>
       </table></div>
     </div>
   </div>
-  <div class="fh-tpl__body">
+  <div class="fh-tpl__body" data-fh="PBD" data-fh-slot="body">
     <section class="fh-section-card" data-tone="sky" aria-labelledby="tpl-grp-story" data-fh="SEC-1.1" data-fh-slot="body">
       <header class="fh-head" data-fh="HGR-2.1" data-fh-size="sm" data-fh-slot="head"><div class="fh-head__text"><h3 class="fh-head__title" id="tpl-grp-story" data-fh-slot="title"><i class="fh-icon fh-icon--file-text" aria-hidden="true"></i>01 · Identity</h3></div></header>
       <p class="fh-section-card__lede" data-fh-slot="sub">The ten unit sections for the group: what its variants share.</p>
@@ -2992,15 +3097,17 @@ The report ends when the checks have a result.</code></pre>
 </div>
 
 <div class="fh-tpl fh-tpl--level" data-fh-id="TPL-1.11" data-fh-name="Level landing">
-  <header class="fh-tpl__header">
-    <div class="fh-record" data-tone="violet" data-fh="REC-1.1" data-fh-slot="sections">
-      <p class="fh-eyebrow-pill" data-fh="EYE-1.1" data-fh-slot="eyebrow"><span class="fh-eyebrow-pill__seg">Firehorse › Segments</span></p>
-      <div class="fh-record__mark" data-fh-slot="mark"><i class="fh-icon fh-icon--folder" aria-hidden="true"></i></div>
-      <div class="fh-record__id">
-        <h2 class="fh-record__title" data-fh-slot="title">Segments</h2>
-        <p class="fh-record__sub" data-fh-slot="sub">The smallest parts with a job of their own, made only of settings.</p>
+  <header class="fh-tpl__header" data-fh="PHD" data-fh-slot="sections">
+    <div class="fh-page-head" data-fh="PHE" data-fh-slot="head">
+      <div class="fh-record" data-tone="violet" data-fh="REC-1.1" data-fh-slot="sections">
+        <p class="fh-eyebrow-pill" data-fh="EYE-1.1" data-fh-slot="eyebrow"><span class="fh-eyebrow-pill__seg">Firehorse › Segments</span></p>
+        <div class="fh-record__mark" data-fh-slot="mark"><i class="fh-icon fh-icon--folder" aria-hidden="true"></i></div>
+        <div class="fh-record__id">
+          <h2 class="fh-record__title" data-fh-slot="title">Segments</h2>
+          <p class="fh-record__sub" data-fh-slot="sub">The smallest parts with a job of their own, made only of settings.</p>
+        </div>
+        <div class="fh-record__actions"><button class="fh-button fh-button--etched" type="button" data-fh="BTN-2.1" data-fh-slot="actions">Send to an agent</button></div>
       </div>
-      <div class="fh-record__actions"><button class="fh-button fh-button--etched" type="button" data-fh="BTN-2.1" data-fh-slot="actions">Send to an agent</button></div>
     </div>
   </header>
   <div class="fh-tpl__nav">
@@ -3032,7 +3139,7 @@ The report ends when the checks have a result.</code></pre>
       </table></div>
     </div>
   </div>
-  <div class="fh-tpl__body">
+  <div class="fh-tpl__body" data-fh="PBD" data-fh-slot="body">
     <section class="fh-section-card" data-tone="teal" aria-labelledby="tpl-lvl-levers" data-fh="SEC-1.1" data-fh-slot="body">
       <header class="fh-head" data-fh="HGR-2.1" data-fh-size="sm" data-fh-slot="head"><div class="fh-head__text"><h3 class="fh-head__title" id="tpl-lvl-levers" data-fh-slot="title"><i class="fh-icon fh-icon--list-checks" aria-hidden="true"></i>Levers and facets</h3></div></header>
       <p class="fh-section-card__lede" data-fh-slot="sub">The level's levers and RIIG facets, then the level above it and what changing one part changes.</p>
@@ -3041,14 +3148,16 @@ The report ends when the checks have a result.</code></pre>
 </div>
 
 <div class="fh-tpl fh-tpl--reading" data-fh-id="TPL-1.12" data-fh-name="Reading page">
-  <header class="fh-tpl__header">
-    <div class="fh-record" data-tone="amber" data-fh="REC-1.1" data-fh-slot="sections">
-      <p class="fh-eyebrow-pill" data-fh="EYE-1.1" data-fh-slot="eyebrow"><span class="fh-eyebrow-pill__seg">The Stable › Announcing Firehorse</span></p>
-      <div class="fh-record__mark" data-fh-slot="mark"><i class="fh-icon fh-icon--file-text" aria-hidden="true"></i></div>
-      <div class="fh-record__id">
-        <h2 class="fh-record__title" data-fh-slot="title">Announcing Firehorse</h2>
-        <p class="fh-record__sub" data-fh-slot="sub">A design system written for people and agents alike.</p>
-        <p class="fh-record__meta"><span>Nov 27</span><span>6 min read</span></p>
+  <header class="fh-tpl__header" data-fh="PHD" data-fh-slot="sections">
+    <div class="fh-page-head" data-fh="PHE" data-fh-slot="head">
+      <div class="fh-record" data-tone="amber" data-fh="REC-1.1" data-fh-slot="sections">
+        <p class="fh-eyebrow-pill" data-fh="EYE-1.1" data-fh-slot="eyebrow"><span class="fh-eyebrow-pill__seg">The Stable › Announcing Firehorse</span></p>
+        <div class="fh-record__mark" data-fh-slot="mark"><i class="fh-icon fh-icon--file-text" aria-hidden="true"></i></div>
+        <div class="fh-record__id">
+          <h2 class="fh-record__title" data-fh-slot="title">Announcing Firehorse</h2>
+          <p class="fh-record__sub" data-fh-slot="sub">A design system written for people and agents alike.</p>
+          <p class="fh-record__meta"><span>Nov 27</span><span>6 min read</span></p>
+        </div>
       </div>
     </div>
   </header>
@@ -3059,7 +3168,7 @@ The report ends when the checks have a result.</code></pre>
       <a href="#c-tpl">What is next</a>
     </nav>
   </div>
-  <div class="fh-tpl__body">
+  <div class="fh-tpl__body" data-fh="PBD" data-fh-slot="body">
     <article class="fh-prose">
       <h3>Why</h3>
       <p>One column at a reading measure, headings stepped under the title, nothing beside it. Tables, code and figures sit in the column; a wide one scrolls inside it.</p>
@@ -3076,15 +3185,17 @@ The report ends when the checks have a result.</code></pre>
 </div>
 
 <div class="fh-tpl fh-tpl--view" data-fh-id="TPL-1.13" data-fh-name="Variant view">
-  <header class="fh-tpl__header">
-    <div class="fh-record" data-tone="teal" data-fh="REC-1.1" data-fh-slot="sections">
-      <div class="fh-record__mark" data-fh-slot="mark"><i class="fh-icon fh-icon--box" aria-hidden="true"></i></div>
-      <div class="fh-record__id">
-        <h2 class="fh-record__title" data-fh-slot="title">Fill</h2>
-        <p class="fh-record__sub" data-fh-slot="sub">CHP-1.3 with the levers in its address.</p>
-        <p class="fh-record__chips"><span class="fh-chip fh-chip--sm" data-tone="teal" data-fh="CHP" data-fh-slot="chips">size xl</span><span class="fh-chip fh-chip--sm" data-tone="teal" data-fh="CHP" data-fh-slot="chips">color teal</span></p>
+  <header class="fh-tpl__header" data-fh="PHD" data-fh-slot="sections">
+    <div class="fh-page-head" data-fh="PHE" data-fh-slot="head">
+      <div class="fh-record" data-tone="teal" data-fh="REC-1.1" data-fh-slot="sections">
+        <div class="fh-record__mark" data-fh-slot="mark"><i class="fh-icon fh-icon--box" aria-hidden="true"></i></div>
+        <div class="fh-record__id">
+          <h2 class="fh-record__title" data-fh-slot="title">Fill</h2>
+          <p class="fh-record__sub" data-fh-slot="sub">CHP-1.3 with the levers in its address.</p>
+          <p class="fh-record__chips"><span class="fh-chip fh-chip--sm" data-tone="teal" data-fh="CHP" data-fh-slot="chips">size xl</span><span class="fh-chip fh-chip--sm" data-tone="teal" data-fh="CHP" data-fh-slot="chips">color teal</span></p>
+        </div>
+        <div class="fh-record__actions"><button class="fh-button fh-button--etched" type="button" data-fh="BTN-2.1" data-fh-slot="actions">Open the variant</button></div>
       </div>
-      <div class="fh-record__actions"><button class="fh-button fh-button--etched" type="button" data-fh="BTN-2.1" data-fh-slot="actions">Open the variant</button></div>
     </div>
   </header>
   <div class="fh-tpl__specimen">
@@ -3109,18 +3220,20 @@ The report ends when the checks have a result.</code></pre>
 </div>
 
 <div class="fh-tpl fh-tpl--demo" data-fh-id="TPL-1.14" data-fh-name="Demo">
-  <header class="fh-tpl__header">
-    <div class="fh-record" data-tone="fuchsia" data-fh="REC-1.1" data-fh-slot="sections">
-      <div class="fh-record__mark" data-fh-slot="mark"><i class="fh-icon fh-icon--sparkles" aria-hidden="true"></i></div>
-      <div class="fh-record__id">
-        <h2 class="fh-record__title" data-fh-slot="title">Home concept</h2>
-        <p class="fh-record__sub" data-fh-slot="sub">A concept built with Firehorse; not a part of it.</p>
-        <p class="fh-record__chips"><span class="fh-chip fh-chip--sm" data-tone="fuchsia" data-fh="CHP" data-fh-slot="chips">Demo</span></p>
+  <header class="fh-tpl__header" data-fh="PHD" data-fh-slot="sections">
+    <div class="fh-page-head" data-fh="PHE" data-fh-slot="head">
+      <div class="fh-record" data-tone="fuchsia" data-fh="REC-1.1" data-fh-slot="sections">
+        <div class="fh-record__mark" data-fh-slot="mark"><i class="fh-icon fh-icon--sparkles" aria-hidden="true"></i></div>
+        <div class="fh-record__id">
+          <h2 class="fh-record__title" data-fh-slot="title">Home concept</h2>
+          <p class="fh-record__sub" data-fh-slot="sub">A concept built with Firehorse; not a part of it.</p>
+          <p class="fh-record__chips"><span class="fh-chip fh-chip--sm" data-tone="fuchsia" data-fh="CHP" data-fh-slot="chips">Demo</span></p>
+        </div>
+        <div class="fh-record__actions"><button class="fh-button fh-button--etched" type="button" data-fh="BTN-2.1" data-fh-slot="actions">Back to Firehorse</button></div>
       </div>
-      <div class="fh-record__actions"><button class="fh-button fh-button--etched" type="button" data-fh="BTN-2.1" data-fh-slot="actions">Back to Firehorse</button></div>
     </div>
   </header>
-  <div class="fh-tpl__body">
+  <div class="fh-tpl__body" data-fh="PBD" data-fh-slot="body">
     <div class="fh-notice fh-notice--hatched" data-tone="fuchsia" data-fh="EMP-2.1" data-fh-slot="body">
       <h3 class="fh-notice__title">The demo fills this region</h3>
       <p class="fh-notice__text">Edge to edge, with its own layout. The header above stays, so a visitor always knows it is a demo.</p>

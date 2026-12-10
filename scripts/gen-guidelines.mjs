@@ -17,7 +17,8 @@ const esc = (v) =>
     .replace(/"/g, "&quot;");
 
 const tiers = data.tiers ?? [];
-const rules = data.rules ?? [];
+// Retired rules (merged into another, migration 731) stay in Helm for history and are left off the page.
+const rules = (data.rules ?? []).filter((r) => r.status !== "retired");
 const byTier = tiers.map((t) => ({
   ...t,
   rules: rules.filter((r) => r.tier_key === t.key).sort((a, b) => a.sort_order - b.sort_order),
@@ -59,7 +60,9 @@ const sections = byTier
             ? `<p class="fh-body-sm fh-muted" style="margin-block-start: var(--fh-gap-bound)"><b>Standards.</b> <span class="fh-chips fh-chips--wrap">${standards.join("")}</span></p>`
             : "",
         ].join("");
-        return `<li id="riig-${esc(r.rubric_id.replace(/\./g, "-"))}" data-riig-key="${esc(r.key)}"><b>RIIG · ${esc(r.rubric_id)} · ${esc(r.title)}.</b> <span>${esc(r.human_body)}</span><p class="fh-body-sm fh-muted" style="margin-block-start: var(--fh-gap-bound)">${esc(r.ensures)}</p><p class="fh-body-sm fh-muted"><code>${esc(r.key)}</code> · ${esc(r.linter_pack)} · owner ${esc(r.owner_level_key)}</p>${chips}</li>`;
+        // Two anchors: the number (#riig-6-24) for today's links, and the stable key (#riig.stewardship.fix_the_barn_then_the_house)
+        // for links that must survive a renumber.
+        return `<li id="riig-${esc(r.rubric_id.replace(/\./g, "-"))}" data-riig-key="${esc(r.key)}"><a id="${esc(r.key)}"></a><b>RIIG · ${esc(r.rubric_id)} · ${esc(r.title)}.</b> <span>${esc(r.human_body)}</span><p class="fh-body-sm fh-muted" style="margin-block-start: var(--fh-gap-bound)">${esc(r.ensures)}</p><p class="fh-body-sm fh-muted"><code>${esc(r.key)}</code> · ${esc(r.linter_pack)} · owner ${esc(r.owner_level_key)}</p>${chips}</li>`;
       })
       .join("\n");
     return `    <section id="${esc(t.key)}" class="fh-section fh-section--ruled site-anchor" data-tone="${tone}" aria-labelledby="${esc(t.key)}-title" data-fh-label="${esc(t.label)}" data-fh-index="${idx}">

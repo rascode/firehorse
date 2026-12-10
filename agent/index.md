@@ -65,7 +65,7 @@
 | `MRK` | Markers | segment | Actions | 1 Markers (1) | [open](https://firehorse.design/composites/actions/markers/) |
 | `BDG` | Badge | segment | Actions | 1 Label (4) · 2 Count (4) · 3 Dot (6) · 4 Key (3) | [open](https://firehorse.design/segments/badge/) |
 | `HDL` | Handle | segment | Actions | 1 Handle (2) | [open](https://firehorse.design/segments/handle/) |
-| `ACR` | Action rail | composite | Actions | 1 Action rail (3) | [open](https://firehorse.design/composites/action-rail/) |
+| `ACR` | Action rail | composite | Actions | 1 Action rail (4) | [open](https://firehorse.design/composites/action-rail/) |
 | `EYE` | Eyebrow pill | segment | Actions | 1 Lines (7) · 2 Shapes (4) · 3 Fills (4) · 4 Edges (2) · 5 Parts (4) · 6 Sentences (3) | [open](https://firehorse.design/composites/actions/eyebrow-pill/) |
 | `CHP` | Chips | segment | Actions | 1 Kinds (4) · 2 Parts (3) · 3 Chip cards (5) | [open](https://firehorse.design/segments/chip/) |
 | `CUB` | Cubes | segment | Actions | 1 Cubes (9) · 2 Cube cards (4) · 3 Facts list (1) | [open](https://firehorse.design/segments/cube/) |
@@ -2881,7 +2881,7 @@ Classes: `fh-field` `fh-datepicker` `fh-input` `fh-field--full` `fh-cal-book` `f
 #### CAL-1.1 · Date picker
 
 ```html
-<div class="fh-field" data-fh-slot="body" data-fh="CAL-1.1">
+<div class="fh-field" data-fh-slot="fields" data-fh="CAL-1.1">
   <label for="pm-due">Due date</label>
   <div class="fh-datepicker" data-fh-datepicker data-mode="single"><input class="fh-input" type="date" id="pm-due" name="due" value="2026-11-14" data-fh="FLD" data-fh-slot="fields"></div>
 </div>
@@ -2890,7 +2890,7 @@ Classes: `fh-field` `fh-datepicker` `fh-input` `fh-field--full` `fh-cal-book` `f
 #### CAL-1.2 · Date and time picker
 
 ```html
-<div class="fh-field" data-fh-slot="body" data-fh="CAL-1.2">
+<div class="fh-field" data-fh-slot="fields" data-fh="CAL-1.2">
   <label for="pm-kickoff">Kickoff call</label>
   <div class="fh-datepicker" data-fh-datepicker data-mode="datetime"><input class="fh-input" type="datetime-local" id="pm-kickoff" name="kickoff" data-fh="FLD" data-fh-slot="fields"></div>
 </div>
@@ -2899,7 +2899,7 @@ Classes: `fh-field` `fh-datepicker` `fh-input` `fh-field--full` `fh-cal-book` `f
 #### CAL-1.3 · Date range picker
 
 ```html
-<div class="fh-field fh-field--full" data-fh-slot="body" data-fh="CAL-1.3">
+<div class="fh-field fh-field--full" data-fh-slot="fields" data-fh="CAL-1.3">
   <label for="pm-from">Reporting period</label>
   <div class="fh-datepicker" data-fh-datepicker data-mode="range"><input class="fh-input" type="date" id="pm-from" name="from" aria-label="Start" data-fh="FLD" data-fh-slot="fields"><input class="fh-input" type="date" id="pm-to" name="to" aria-label="End" data-fh="FLD" data-fh-slot="fields"></div>
 </div>
@@ -3460,7 +3460,7 @@ A row of actions with short etched separators between them, built from Ghost but
 
 Layer: composite. Slots: `count` `actions` `close`.
 
-Classes: `fh-hcluster` `fh-action-rail` `fh-action-rail--fill` `fh-button` `fh-button--ghost` `fh-icon` `fh-action-rail--float` `fh-badge` `fh-badge--count` `fh-badge--fill` `fh-button--etched` `fh-button--icon` `fh-close`
+Classes: `fh-hcluster` `fh-action-rail` `fh-action-rail--fill` `fh-button` `fh-button--ghost` `fh-icon` `fh-action-rail--float` `fh-badge` `fh-badge--count` `fh-badge--fill` `fh-button--etched` `fh-button--icon` `fh-close` `fh-action-rail--form` `fh-status`
 
 ### ACR-1 · Action rail
 
@@ -3480,6 +3480,12 @@ Classes: `fh-hcluster` `fh-action-rail` `fh-action-rail--fill` `fh-button` `fh-b
 
 ```html
 <div class="fh-hcluster" style="flex-wrap: nowrap; align-items: flex-start"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-action-rail fh-action-rail--float" data-fh="ACR-1.3"><span data-fh="BDG" data-fh-slot="count" class="fh-badge fh-badge--count fh-badge--fill" aria-label="3 selected">3</span><button class="fh-button fh-button--etched fh-button--icon" type="button" aria-label="Copy" data-fh="BTN" data-fh-slot="actions"><i class="fh-icon fh-icon--copy" aria-hidden="true"></i></button><button class="fh-close" data-fh-slot="close" type="button" aria-label="Clear selection"></button></div></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-action-rail fh-action-rail--float" data-fh="ACR-1.3"><span data-fh="BDG" data-fh-slot="count" class="fh-badge fh-badge--count fh-badge--fill" aria-label="3 selected">3</span><button class="fh-button fh-button--etched fh-button--icon" type="button" aria-label="Copy" data-fh="BTN" data-fh-slot="actions"><i class="fh-icon fh-icon--copy" aria-hidden="true"></i></button><button class="fh-close" data-fh-slot="close" type="button" aria-label="Clear selection"></button></div></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-action-rail fh-action-rail--float" data-fh="ACR-1.3"><span data-fh="BDG" data-fh-slot="count" class="fh-badge fh-badge--count fh-badge--fill" aria-label="3 selected">3</span><button class="fh-button fh-button--etched fh-button--icon" type="button" aria-label="Copy" data-fh="BTN" data-fh-slot="actions"><i class="fh-icon fh-icon--copy" aria-hidden="true"></i></button><button class="fh-close" data-fh-slot="close" type="button" aria-label="Clear selection"></button></div></div><div data-fh-size="lg" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-action-rail fh-action-rail--float" data-fh="ACR-1.3"><span data-fh="BDG" data-fh-slot="count" class="fh-badge fh-badge--count fh-badge--fill" aria-label="3 selected">3</span><button class="fh-button fh-button--etched fh-button--icon" type="button" aria-label="Copy" data-fh="BTN" data-fh-slot="actions"><i class="fh-icon fh-icon--copy" aria-hidden="true"></i></button><button class="fh-close" data-fh-slot="close" type="button" aria-label="Clear selection"></button></div></div><div data-fh-size="xl" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-action-rail fh-action-rail--float" data-fh="ACR-1.3"><span data-fh="BDG" data-fh-slot="count" class="fh-badge fh-badge--count fh-badge--fill" aria-label="3 selected">3</span><button class="fh-button fh-button--etched fh-button--icon" type="button" aria-label="Copy" data-fh="BTN" data-fh-slot="actions"><i class="fh-icon fh-icon--copy" aria-hidden="true"></i></button><button class="fh-close" data-fh-slot="close" type="button" aria-label="Clear selection"></button></div></div></div>
+```
+
+#### ACR-1.4 · Form actions
+
+```html
+<div class="fh-hcluster" style="flex-wrap: nowrap; align-items: flex-start"><div data-fh-size="xs" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-action-rail fh-action-rail--form" data-fh="ACR-1.4"><button class="fh-button" type="button" data-fh="BTN" data-fh-slot="actions">Save</button><button class="fh-button fh-button--etched" type="button" data-fh="BTN-2.1" data-fh-slot="actions">Discard</button><span class="fh-status" data-tone="lime" role="status" data-fh="SCR-1.3" data-fh-slot="actions">Saved just now</span></div></div><div data-fh-size="sm" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-action-rail fh-action-rail--form" data-fh="ACR-1.4"><button class="fh-button" type="button" data-fh="BTN" data-fh-slot="actions">Save</button><button class="fh-button fh-button--etched" type="button" data-fh="BTN-2.1" data-fh-slot="actions">Discard</button><span class="fh-status" data-tone="lime" role="status" data-fh="SCR-1.3" data-fh-slot="actions">Saved just now</span></div></div><div data-fh-size="md" style="flex: 1 1 0; min-inline-size: 0"><div class="fh-action-rail fh-action-rail--form" data-fh="ACR-1.4"><button class="fh-button" type="button" data-fh="BTN" data-fh-slot="actions">Save</button><button class="fh-button fh-button--etched" type="button" data-fh="BTN-2.1" data-fh-slot="actions">Discard</button><span class="fh-status" data-tone="lime" role="status" data-fh="SCR-1.3" data-fh-slot="actions">Saved just now</span></div></div></div>
 ```
 
 ## EYE · Eyebrow pill
@@ -4546,7 +4552,7 @@ Numbered form sections with outline-cube heads (CUB-1.4). Wide slots put the hea
       <p class="fh-muted" style="margin:0">Who we are talking to.</p>
     </div>
   </header>
-  <div data-fh-slot="body" class="fh-form-step__body fh-form" data-fh="SFM">
+  <div data-fh-slot="body" class="fh-form-step__body fh-form" data-fh="FBD">
     <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="fields"><label for="fs-name">Name</label><input data-fh-slot="input" class="fh-input" id="fs-name" value="Ada Lovelace" data-fh="FLD"></div>
     <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="fields"><label for="fs-email">Email</label><input data-fh-slot="input" class="fh-input" id="fs-email" type="email" value="ada@analytical.engine" data-fh="FLD"></div>
   </div>

@@ -2,6 +2,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { buildExport } from "./seed-data.mjs";
+import { testsOf } from "./tests-of.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "../..");
 
@@ -18,6 +19,8 @@ export function loadRiigExport() {
   return { ...buildExport(), _source: "seed-data.mjs" };
 }
 
+export { testsOf };
+
 /**
  * Effective RIIG for a surface: standard rules, with overrides for matching unit/theme winning.
  * @param {ReturnType<typeof loadRiigExport>} exp
@@ -27,12 +30,14 @@ export function resolveEffective(exp, scope = {}) {
   const byKey = new Map();
   for (const r of exp.rules ?? []) {
     if (r.status === "retired") continue;
-    byKey.set(r.key, {
+    // A rule carries a list of tests (Helm: firehorse.riig_rule_checks); the linters read one check per entry, so a
+    // rule with two tests becomes two entries under the same rule key.
+    testsOf(r).forEach((check, i) => byKey.set(i ? `${r.key}#${i}` : r.key, {
       ...r,
-      check: r.check ?? r.check_spec,
+      check,
       standards: r.standards ?? (exp.rule_refs ?? []).filter((x) => x.rule_key === r.key),
       source: "standard",
-    });
+    }));
   }
   for (const o of exp.overrides ?? []) {
     if (o.status === "retired") continue;

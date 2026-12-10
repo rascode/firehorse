@@ -65,6 +65,7 @@
       &:hover {
         color: var(--fh-tone);
       }
+      @media (prefers-reduced-motion: reduce) { transition: none; }
     }
   }
 

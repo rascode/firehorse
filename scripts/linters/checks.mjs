@@ -379,7 +379,7 @@ function checkRegistryIntegrity(rule, ctx) {
   const out = [];
   for (const r of ctx.effective.rules) {
     if (r.status !== "active") continue;
-    const c = r.check ?? r.check_spec;
+    const c = r.check;
     if (!c?.kind) out.push(finding(rule, r.key, "active rule has no check.kind"));
   }
   return out;

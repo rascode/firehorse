@@ -256,19 +256,19 @@
           <div class="site-demo site-anchor" id="c-form" data-fh-id="FLD" data-fh-groups="Labelled field|Dictation|Quiet|Password reveal|Money input|Controls|Range field|Progress field">
             <div class="site-demo__head"><h3>Fields</h3><p>The "Required" chip comes from the input's own <code>required</code> attribute and settles to "Done" once the field is valid. Errors only show after the visitor has interacted, or at once with <code>aria-invalid="true"</code> (for errors the server sends back).</p></div>
             <div class="site-demo__stage" data-demo>
-<form class="fh-form" novalidate onsubmit="event.preventDefault()" data-fh="FLD">
+<form class="fh-form" novalidate onsubmit="event.preventDefault()" data-fh="FBD">
   <div class="fh-form__row">
-    <div class="fh-field" data-fh="FLD-1">
+    <div class="fh-field" data-fh="FLD-1" data-fh-slot="fields">
       <label for="f-email">Work email</label>
       <input class="fh-input" id="f-email" type="email" required placeholder="you@company.com" data-fh="FLD" aria-errormessage="f-email-error">
       <p class="fh-field__error" id="f-email-error" role="alert">Enter an email like name@company.com.</p>
     </div>
-    <div class="fh-field fh-field--optional" data-fh="FLD-1">
+    <div class="fh-field fh-field--optional" data-fh="FLD-1" data-fh-slot="fields">
       <label for="f-site">Website</label>
       <div class="fh-input-group" data-fh="FLD"><span>https://</span><input class="fh-input" id="f-site" placeholder="company.com" data-fh="FLD"></div>
     </div>
   </div>
-  <div class="fh-field" data-fh="FLD-1">
+  <div class="fh-field" data-fh="FLD-1" data-fh-slot="fields">
     <label for="f-service">Service</label>
     <div class="fh-select-wrap" data-fh="THS">
       <select class="fh-select" id="f-service" required data-fh="THS">
@@ -279,14 +279,12 @@
       </select>
     </div>
   </div>
-  <div class="fh-field fh-field--optional" data-fh="FLD-1">
+  <div class="fh-field fh-field--optional" data-fh="FLD-1" data-fh-slot="fields">
     <label for="f-msg">What's going on?</label>
     <textarea class="fh-textarea" id="f-msg" placeholder="A few lines is plenty." data-fh="FLD" aria-describedby="f-msg-hint"></textarea>
     <p class="fh-field__hint" id="f-msg-hint">We reply within one business day.</p>
   </div>
-  <div class="fh-form__actions">
-    <button class="fh-button" type="submit" data-fh="BTN">Send inquiry</button>
-  </div>
+  <div class="fh-section-footer" data-fh="SFT" data-fh-slot="actions"><div class="fh-action-rail fh-action-rail--form" data-fh="ACR-1.4" data-fh-slot="actions"><button class="fh-button" type="submit" data-fh="BTN" data-fh-slot="actions">Send inquiry</button></div></div>
 </form>
             </div>
           </div>
@@ -507,7 +505,7 @@
         <p class="fh-muted" style="margin:0">Who we are talking to.</p>
       </div>
     </header>
-    <div data-fh-slot="body" class="fh-form-step__body fh-form" data-fh="SFM">
+    <div data-fh-slot="body" class="fh-form-step__body fh-form" data-fh="FBD">
       <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="fields"><label for="fs-name">Name</label><input data-fh-slot="input" class="fh-input" id="fs-name" value="Ada Lovelace" data-fh="FLD"></div>
       <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="fields"><label for="fs-email">Email</label><input data-fh-slot="input" class="fh-input" id="fs-email" type="email" value="ada@analytical.engine" data-fh="FLD"></div>
     </div>
@@ -520,7 +518,7 @@
         <p class="fh-muted" style="margin:0">What you need done.</p>
       </div>
     </header>
-    <div data-fh-slot="body" class="fh-form-step__body fh-form" data-fh="SFM">
+    <div data-fh-slot="body" class="fh-form-step__body fh-form" data-fh="FBD">
       <div class="fh-field" data-fh="FLD-4.1" data-fh-slot="fields"><label for="fs-job">Brief</label><textarea data-fh-slot="input" class="fh-textarea" id="fs-job" rows="3" data-fh="FLD">Connect the warehouse to the agent inbox.</textarea></div>
     </div>
   </section>

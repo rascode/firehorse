@@ -1,5 +1,5 @@
 {
-  "exported_at": "2026-12-04T06:48:29.469Z",
+  "exported_at": "2026-12-09T18:37:06.408Z",
   "source": "helm",
   "books": [
     {
@@ -33,13 +33,13 @@
           "rules": [
             {
               "key": "riig.interaction.dont_make_me_think",
-              "rubric_id": "5.26",
+              "rubric_id": "5.14",
               "title": "Don't make me think",
               "note": "Krug's first law, and the rule's name: nothing should make a person stop and work it out."
             },
             {
               "key": "riig.interaction.do_it_for_me",
-              "rubric_id": "5.27",
+              "rubric_id": "5.15",
               "title": "Do it for me",
               "note": "A step an agent could have done is thinking the person should not have to do."
             }
@@ -55,7 +55,7 @@
           "rules": [
             {
               "key": "riig.interaction.dont_make_me_think",
-              "rubric_id": "5.26",
+              "rubric_id": "5.14",
               "title": "Don't make me think",
               "note": "Why defaults, pre-filled values and one clear primary action matter: people take the first reasonable option."
             }
@@ -71,7 +71,7 @@
           "rules": [
             {
               "key": "riig.interaction.dont_make_me_think",
-              "rubric_id": "5.26",
+              "rubric_id": "5.14",
               "title": "Don't make me think",
               "note": "Pages are built for scanning: one obvious next step and familiar patterns."
             }
@@ -87,7 +87,7 @@
           "rules": [
             {
               "key": "riig.interaction.dont_make_me_think",
-              "rubric_id": "5.26",
+              "rubric_id": "5.14",
               "title": "Don't make me think",
               "note": "Questions are phrased as easy choices with a recommendation, never as open puzzles."
             }
@@ -103,7 +103,7 @@
           "rules": [
             {
               "key": "riig.interaction.dont_make_me_think",
-              "rubric_id": "5.26",
+              "rubric_id": "5.14",
               "title": "Don't make me think",
               "note": "Flag instructions that explain what a better design would make obvious."
             }
@@ -143,7 +143,7 @@
           "rules": [
             {
               "key": "riig.stewardship.fix_the_barn_then_the_house",
-              "rubric_id": "6.42",
+              "rubric_id": "6.24",
               "title": "Fix the barn, then fix the house",
               "note": "Build less on a firm base rather than more on a shaky one that brings rework later."
             }
@@ -159,7 +159,7 @@
           "rules": [
             {
               "key": "riig.stewardship.fix_the_barn_then_the_house",
-              "rubric_id": "6.42",
+              "rubric_id": "6.24",
               "title": "Fix the barn, then fix the house",
               "note": "Meanings, classes and standards are what won't change, so the foundation gets the effort before any interface."
             }
@@ -175,7 +175,7 @@
           "rules": [
             {
               "key": "riig.stewardship.fix_the_barn_then_the_house",
-              "rubric_id": "6.42",
+              "rubric_id": "6.24",
               "title": "Fix the barn, then fix the house",
               "note": "Fix an issue at its source when it is found, rather than leaving it open and working around it."
             }
@@ -191,7 +191,7 @@
           "rules": [
             {
               "key": "riig.stewardship.fix_the_barn_then_the_house",
-              "rubric_id": "6.42",
+              "rubric_id": "6.24",
               "title": "Fix the barn, then fix the house",
               "note": "The data model is the epicenter: define it first, then build pages, reports and agents on it."
             }

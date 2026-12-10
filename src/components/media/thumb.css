@@ -156,6 +156,7 @@
     gap: var(--fh-gap-bound);
     opacity: 0;
     transition: opacity var(--fh-duration-fast) var(--fh-ease-standard);
+    @media (prefers-reduced-motion: reduce) { transition: none; }
   }
 
   .fh-cell__file:hover .fh-cell__file-actions,

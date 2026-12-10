@@ -54,6 +54,7 @@
     &:hover { background-color: color-mix(in oklab, var(--fh-color-text) 4%, transparent); }
     &[aria-current="true"] b { color: var(--fh-tone, var(--fh-color-text)); }
     &:focus-visible { outline: var(--fh-focus-width) solid var(--fh-color-focus); outline-offset: -2px; }
+    @media (prefers-reduced-motion: reduce) { transition: none; }
   }
 
 }

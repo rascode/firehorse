@@ -107,7 +107,8 @@
     background: none;
     color: var(--fh-color-text);
     font: inherit;
-    outline: none;
+
+    &:focus-visible { outline: var(--fh-focus-width) solid var(--fh-color-focus); outline-offset: calc(-1 * var(--fh-focus-width)); }
   }
   /* A separator is the resize handle (HDL-1.2): it resizes the part on its left. */
   .fh-tbl__grip {

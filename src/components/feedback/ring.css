@@ -30,6 +30,7 @@
     font-variant-numeric: tabular-nums;
     color: var(--fh-color-text);
     transition: --fh-value var(--fh-duration-slow) var(--fh-ease-out);
+    @media (prefers-reduced-motion: reduce) { transition: none; }
   }
 
 }

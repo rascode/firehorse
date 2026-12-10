@@ -43,6 +43,7 @@
         background-color var(--fh-duration-base) var(--fh-ease-standard),
         overlay var(--fh-duration-base) allow-discrete,
         display var(--fh-duration-base) allow-discrete;
+      @media (prefers-reduced-motion: reduce) { transition: none; }
     }
 
     &[open]::backdrop {
@@ -52,6 +53,7 @@
         background-color: transparent;
       }
     }
+    @media (prefers-reduced-motion: reduce) { transition: none; }
   }
 
   .fh-dialog__header,

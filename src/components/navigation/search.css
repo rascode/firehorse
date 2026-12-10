@@ -27,7 +27,7 @@
     }
 
     &:focus-within {
-      box-shadow: 0 0 0 var(--fh-border-heavy) color-mix(in oklab, var(--fh-color-text) 18%, transparent);
+      outline: var(--fh-focus-width) solid var(--fh-color-focus); outline-offset: var(--fh-focus-offset);
     }
 
     & > input {
@@ -38,7 +38,9 @@
       background: none;
       color: var(--fh-color-text);
       font-size: var(--fh-type-body);
-      outline: none;
+
+      /* The search box carries the ring, so the input shows none of its own. */
+      &:focus-visible { outline: none; }
     }
 
     & > input::-webkit-search-cancel-button {

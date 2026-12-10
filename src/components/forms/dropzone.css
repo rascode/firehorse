@@ -85,6 +85,7 @@
         background: none;
         mask: none;
         animation: fh-spin var(--fh-duration-reveal) linear infinite;
+        @media (prefers-reduced-motion: reduce) { animation: none; }
       }
 
       &,
@@ -107,6 +108,7 @@
       border-color: var(--fh-color-etch);
       background-color: var(--_ground);
     }
+    @media (prefers-reduced-motion: reduce) { transition: none; }
   }
 
   /* UPL-2 Compact: one control tall. */

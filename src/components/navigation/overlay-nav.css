@@ -51,6 +51,7 @@
       opacity: 0;
       translate: 0 0.75rem;
       transition: opacity var(--fh-duration-slow) var(--fh-ease-out), translate var(--fh-duration-slow) var(--fh-ease-out);
+      @media (prefers-reduced-motion: reduce) { transition: none; }
     }
     &:popover-open li { opacity: 1; translate: 0 0; @starting-style { opacity: 0; translate: 0 0.75rem; } }
     & li:nth-child(2) { transition-delay: 40ms; }
@@ -81,10 +82,12 @@
       }
       &:hover,
       &[aria-current="page"] { color: var(--fh-tone); }
+      @media (prefers-reduced-motion: reduce) { transition: none; }
     }
 
     /* Dim the others while hovering one. */
     & ol:has(a:hover) a:not(:hover) { color: color-mix(in oklab, var(--fh-color-text) 35%, transparent); }
+    @media (prefers-reduced-motion: reduce) { transition: none; }
   }
 
   @container fh-overlay (inline-size >= 64rem) {

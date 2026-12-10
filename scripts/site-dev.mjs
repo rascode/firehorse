@@ -16,6 +16,7 @@ import { copyFileSync, createReadStream, existsSync, statSync, watch } from "nod
 import { spawn } from "node:child_process";
 import { dirname, extname, join, normalize, relative } from "node:path";
 import { fileURLToPath } from "node:url";
+import { holdLock, lockHolder, releaseLock } from "./build-lock.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const out = join(root, "site/dist");
@@ -46,14 +47,26 @@ const assetTarget = (rel) => {
   const target = join(out, rel.slice("site/".length));
   return existsSync(join(root, rel)) && existsSync(target) ? target : null;
 };
+let waiting = null; // a retry timer while another build (npm test) holds the build lock
 async function build(kind, why) {
-  if (building) { pending = pending === "lib" || kind === "lib" ? "lib" : "site"; return; }
+  if (building || waiting) { pending = pending === "lib" || kind === "lib" ? "lib" : "site"; return; }
+  // One build at a time (scripts/build-lock.mjs): while npm test builds, wait and build once it is done.
+  const other = lockHolder();
+  if (other) {
+    pending = pending === "lib" || kind === "lib" ? "lib" : "site";
+    console.log(`[site-dev] waiting: ${other.by} (pid ${other.pid}) is building`);
+    const retry = () => { if (lockHolder()) { waiting = setTimeout(retry, 1000); return; } waiting = null; const next = pending; pending = null; build(next, why); };
+    waiting = setTimeout(retry, 1000);
+    return;
+  }
   building = true;
+  holdLock("site-dev");
   const started = Date.now();
   console.log(`\n[site-dev] ${kind === "lib" ? "library + site" : "site"} build (${why})`);
   const code = (kind === "lib" && (await sh("npm run build"))) || (await sh(DEV_SITE));
   console.log(code ? `[site-dev] build failed (exit ${code}); serving what is there` : `[site-dev] built in ${((Date.now() - started) / 1000).toFixed(1)} s · http://127.0.0.1:${port}`);
   building = false;
+  releaseLock();
   lastEnd = Date.now();
   if (pending) { const next = pending; pending = null; build(next, "queued change"); }
 }

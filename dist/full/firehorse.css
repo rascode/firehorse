@@ -3266,6 +3266,10 @@
     &:hover {
       background-color: color-mix(in oklab, var(--fh-color-text) 8%, transparent);
     }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
   }
 
   .fh-badge, .fh-menu kbd {
@@ -3553,6 +3557,10 @@
     &:has(.fh-card__title a:focus-visible) {
       outline: var(--fh-focus-width) solid var(--fh-color-focus);
       outline-offset: var(--fh-focus-offset);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
     }
   }
 
@@ -4507,6 +4515,10 @@
           border-color var(--fh-duration-fast) var(--fh-ease-standard);
         background: linear-gradient(currentColor, currentColor) center / .75rem 1.5px no-repeat, linear-gradient(currentColor, currentColor) center / 1.5px .75rem no-repeat;
         flex: none;
+
+        @media (prefers-reduced-motion: reduce) {
+          transition: none;
+        }
       }
 
       &:focus-visible {
@@ -4531,6 +4543,10 @@
       transition: block-size var(--fh-duration-base) var(--fh-ease-out),
         content-visibility var(--fh-duration-base) allow-discrete;
       overflow: clip;
+
+      @media (prefers-reduced-motion: reduce) {
+        transition: none;
+      }
     }
 
     & details[open]::details-content {
@@ -4574,6 +4590,10 @@
 
       &:focus-visible {
         outline-offset: -2px;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        transition: none;
       }
     }
   }
@@ -4630,6 +4650,10 @@
         overlay var(--fh-duration-base) allow-discrete,
         display var(--fh-duration-base) allow-discrete;
       background-color: #0000;
+
+      @media (prefers-reduced-motion: reduce) {
+        transition: none;
+      }
     }
 
     &[open]::backdrop {
@@ -4638,6 +4662,10 @@
       @starting-style {
         background-color: #0000;
       }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
     }
   }
 
@@ -5827,6 +5855,10 @@
     @media (forced-colors: active) {
       border-color: fieldtext;
     }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
   }
 
   :is(.fh-input, .fh-textarea, .fh-select):is([inputmode="decimal"], [inputmode="numeric"], [type="number"], [type="time"], [type="date"], [type="datetime-local"]) {
@@ -5928,6 +5960,10 @@
           overlay var(--fh-duration-fast) allow-discrete,
           display var(--fh-duration-fast) allow-discrete;
         overflow: auto;
+
+        @media (prefers-reduced-motion: reduce) {
+          transition: none;
+        }
       }
 
       &:open::picker(select) {
@@ -6063,6 +6099,10 @@
         forced-color-adjust: none;
         background-color: buttontext;
       }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
     }
   }
 
@@ -6588,6 +6628,10 @@
         background-color var(--fh-duration-base) var(--fh-ease-standard);
       position: absolute;
       inset-inline-start: var(--fh-gap-bound);
+
+      @media (prefers-reduced-motion: reduce) {
+        transition: none;
+      }
     }
 
     &:checked {
@@ -6610,6 +6654,10 @@
 
     @media (forced-colors: active) {
       border: var(--fh-border-thin) solid ButtonText;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
     }
   }
 
@@ -7009,14 +7057,6 @@
     }
   }
 
-  .fh-form__actions {
-    align-items: center;
-    gap: var(--fh-gap-grouped);
-    flex-wrap: wrap;
-    padding-block-start: var(--fh-inset-tight);
-    display: flex;
-  }
-
   .fh-dropzone {
     --_ink: var(--fh-tone-fill, var(--fh-tone, var(--fh-color-text)));
     --_ground: color-mix(in oklab, var(--fh-field-bg, var(--fh-color-field)) var(--fh-field-bg-opacity, 0%), transparent);
@@ -7072,6 +7112,10 @@
         background: none;
         border-block-start-color: currentColor;
         mask: none;
+
+        @media (prefers-reduced-motion: reduce) {
+          animation: none;
+        }
       }
 
       &, & > input {
@@ -7096,6 +7140,10 @@
     &:is([data-busy], :has(:disabled)):is(:hover, [data-dragging]) {
       border-color: var(--fh-color-etch);
       background-color: var(--_ground);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
     }
   }
 
@@ -7379,7 +7427,8 @@
     display: flex;
 
     &:focus-within {
-      box-shadow: 0 0 0 2px color-mix(in oklab, var(--fh-color-text) 18%, transparent);
+      outline: var(--fh-focus-width) solid var(--fh-color-focus);
+      outline-offset: var(--fh-focus-offset);
     }
 
     & > input {
@@ -7392,8 +7441,11 @@
       letter-spacing: var(--fh-type-value-tracking);
       background: none;
       border: 0;
-      outline: 0;
       flex: 6rem;
+
+      &:focus-visible {
+        outline: none;
+      }
     }
 
     & > .fh-chip {
@@ -7415,6 +7467,8 @@
 
     &:focus-within {
       box-shadow: none;
+      outline: var(--fh-focus-width) solid var(--fh-color-focus);
+      outline-offset: var(--fh-focus-offset);
     }
 
     & > input {
@@ -7425,8 +7479,11 @@
       box-shadow: none;
       background: none;
       border: 0;
-      outline: none;
       flex: none;
+
+      &:focus-visible {
+        outline: none;
+      }
     }
 
     &:focus-within {
@@ -7438,6 +7495,10 @@
       transition: border-color var(--fh-duration-fast) var(--fh-ease-standard);
       background-color: #0000;
       border-color: #0000;
+
+      @media (prefers-reduced-motion: reduce) {
+        transition: none;
+      }
     }
 
     & > .fh-chip:hover, & > .fh-chip:focus-within {
@@ -7481,6 +7542,10 @@
       outline: var(--fh-focus-width) solid var(--fh-color-focus);
       outline-offset: var(--fh-focus-offset);
     }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
   }
 
   .fh-tags__entry {
@@ -7497,8 +7562,11 @@
       font-size: var(--fh-type-label);
       background: none;
       border: 0;
-      outline: 0;
       flex: 1;
+
+      &:focus-visible {
+        outline: none;
+      }
     }
   }
 
@@ -8154,8 +8222,12 @@
 
   .fh-cal-book {
     gap: var(--fh-gap-grouped-wide);
-    outline: none;
     display: grid;
+
+    &:focus-visible {
+      outline: var(--fh-focus-width) solid var(--fh-color-focus);
+      outline-offset: var(--fh-focus-offset);
+    }
   }
 
   .fh-cal-book__layout {
@@ -9152,9 +9224,13 @@
     font: inherit;
     background: none;
     border: 0;
-    outline: none;
     grid-column: 1 / -1;
     margin: 0;
+
+    &:focus-visible {
+      outline: var(--fh-focus-width) solid var(--fh-color-focus);
+      outline-offset: calc(-1 * var(--fh-focus-width));
+    }
   }
 
   .fh-tbl__grip {
@@ -9493,8 +9569,12 @@
     background: var(--fh-color-canvas);
     color: var(--fh-color-text);
     font: inherit;
-    outline: none;
     margin: 0;
+
+    &:focus-visible {
+      outline: var(--fh-focus-width) solid var(--fh-color-focus);
+      outline-offset: calc(-1 * var(--fh-focus-width));
+    }
   }
 
   .fh-tbl__rename {
@@ -11004,6 +11084,10 @@
       font-size: inherit;
       padding-block: 0;
     }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
   }
 
   @container fh-dt (inline-size < 30rem) {
@@ -11279,6 +11363,10 @@
       transition: opacity var(--fh-duration-fast), rotate var(--fh-duration-fast);
       background-color: currentColor;
       flex: none;
+
+      @media (prefers-reduced-motion: reduce) {
+        transition: none;
+      }
     }
 
     &:hover:after {
@@ -11344,6 +11432,10 @@
       mask: var(--fh-icon-chevron-down) center / contain no-repeat;
       transition: rotate var(--fh-duration-fast);
       background-color: currentColor;
+
+      @media (prefers-reduced-motion: reduce) {
+        transition: none;
+      }
     }
 
     &[aria-expanded="false"]:before {
@@ -11391,6 +11483,10 @@
     @starting-style {
       opacity: 0;
       translate: 0 1rem;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
     }
   }
 
@@ -11701,6 +11797,10 @@
         transition: rotate var(--fh-duration-fast) var(--fh-ease-standard);
         background-color: currentColor;
         rotate: -90deg;
+
+        @media (prefers-reduced-motion: reduce) {
+          transition: none;
+        }
       }
 
       &:dir(rtl):before {
@@ -12096,6 +12196,10 @@
         rotate var(--fh-duration-base) var(--fh-ease-out);
       background-color: currentColor;
       grid-area: 1 / 1;
+
+      @media (prefers-reduced-motion: reduce) {
+        transition: none;
+      }
     }
 
     &:before {
@@ -12271,6 +12375,10 @@
     &::backdrop {
       background: none;
     }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
   }
 
   .fh-drawer__group {
@@ -12341,6 +12449,10 @@
         opacity: .7;
         transition: rotate var(--fh-duration-base) var(--fh-ease-standard);
         background-color: currentColor;
+
+        @media (prefers-reduced-motion: reduce) {
+          transition: none;
+        }
       }
 
       &:hover {
@@ -12812,6 +12924,10 @@
       &:hover {
         color: var(--fh-tone);
       }
+
+      @media (prefers-reduced-motion: reduce) {
+        transition: none;
+      }
     }
   }
 
@@ -12873,6 +12989,10 @@
       --fh-icon-size: var(--fh-size-icon, 1em);
       flex: none;
     }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
   }
 
   .fh-cube--icon {
@@ -12928,6 +13048,10 @@
     &:focus-visible {
       outline: var(--fh-focus-width) solid var(--fh-color-focus);
       outline-offset: calc(-1 * var(--fh-focus-width));
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
     }
   }
 
@@ -13279,6 +13403,10 @@
       border-color: color-mix(in oklab, var(--fh-tone-fill, var(--fh-tone)) 70%, transparent);
       background-color: color-mix(in oklab, var(--fh-tone-fill, var(--fh-tone)) 10%, transparent);
     }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
   }
 
   .fh-chip-card__block {
@@ -13407,6 +13535,10 @@
       outline: var(--fh-focus-width) solid var(--fh-color-focus);
       outline-offset: var(--fh-focus-offset);
     }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
   }
 
   .fh-cube-card__text {
@@ -13533,6 +13665,17 @@
     }
   }
 
+  .fh-action-rail--form {
+    & > * + :not(.fh-close):after {
+      content: none;
+    }
+
+    & > .fh-status {
+      flex: 8rem;
+      min-inline-size: 0;
+    }
+  }
+
   @media (forced-colors: active) {
     .fh-action-rail > * + :not(.fh-close):after {
       border-color: canvastext;
@@ -13547,6 +13690,10 @@
       border-color var(--fh-duration-base) var(--fh-ease-standard);
     position: sticky;
     inset-block-start: var(--fh-dock-offset, var(--fh-header-height));
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
   }
 
   .fh-dock__bar {
@@ -13632,6 +13779,10 @@
     margin: 0;
     overflow: hidden;
     translate: -.35rem;
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
   }
 
   .fh-dock__meta {
@@ -13655,6 +13806,10 @@
       translate var(--fh-duration-base) var(--fh-ease-out) var(--fh-duration-instant),
       visibility 0s linear var(--fh-duration-slow);
     translate: -.35rem;
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
   }
 
   .fh-dock__actions {
@@ -13675,6 +13830,10 @@
     inset-block-end: calc(var(--fh-border-thin) * -1);
     inset-inline: 0;
     scale: 0 1;
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
   }
 
   .fh-dock[data-active="true"] > .fh-dock__progress {
@@ -13685,6 +13844,10 @@
     .fh-dock:not([data-fh-progress="off"], [data-mode="reader"]) .fh-dock__progress {
       animation: linear both fh-progress;
       animation-timeline: scroll(root);
+
+      @media (prefers-reduced-motion: reduce) {
+        animation: none;
+      }
     }
   }
 
@@ -13735,6 +13898,10 @@
     --fh-button-shadow-hover: none;
     --fh-button-sheen: 0;
     transition: background-color var(--fh-duration-slow) var(--fh-ease-out), color var(--fh-duration-slow) var(--fh-ease-out), border-color var(--fh-duration-slow) var(--fh-ease-out);
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
   }
 
   @container fh-frame (inline-size < 48rem) {
@@ -13839,6 +14006,14 @@
 
     & .fh-badge--dot {
       transition: background-color var(--fh-duration-base) var(--fh-ease-standard);
+
+      @media (prefers-reduced-motion: reduce) {
+        transition: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
     }
   }
 
@@ -13874,6 +14049,10 @@
       animation: linear both fh-float-in;
       animation-timeline: scroll(root);
       animation-range: 40vh 70vh;
+
+      @media (prefers-reduced-motion: reduce) {
+        animation: none;
+      }
     }
   }
 
@@ -14164,6 +14343,10 @@
       border-radius: inherit;
       background-color: var(--_fill);
       transition: inline-size var(--fh-duration-slow) var(--fh-ease-out);
+
+      @media (prefers-reduced-motion: reduce) {
+        transition: none;
+      }
     }
 
     &::-moz-progress-bar {
@@ -14176,6 +14359,10 @@
       animation: fh-sweep var(--fh-progress-sweep, var(--fh-duration-scene)) var(--fh-ease-in-out) infinite;
       background-repeat: no-repeat;
       background-size: 40% 100%;
+
+      @media (prefers-reduced-motion: reduce) {
+        animation: none;
+      }
     }
 
     &:indeterminate::-moz-progress-bar {
@@ -14259,6 +14446,10 @@
     place-items: center;
     display: inline-grid;
     position: relative;
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
   }
 
   .fh-spinner {
@@ -14270,6 +14461,10 @@
     border-radius: var(--fh-radius-round);
     animation: fh-spin var(--fh-duration-reveal) linear infinite;
     display: inline-block;
+
+    @media (prefers-reduced-motion: reduce) {
+      animation: none;
+    }
   }
 
   .fh-skeleton {
@@ -14420,6 +14615,10 @@
       inset-block-end: calc(100% + var(--fh-gap-related));
       inset-inline-start: 50%;
       translate: -50% .25rem;
+
+      @media (prefers-reduced-motion: reduce) {
+        transition: none;
+      }
     }
 
     &:is(:hover, :focus-visible):after {
@@ -17034,6 +17233,10 @@
         border-inline-start-color: var(--fh-tone, var(--fh-color-text));
         color: var(--fh-color-text);
       }
+
+      @media (prefers-reduced-motion: reduce) {
+        transition: none;
+      }
     }
   }
 
@@ -17056,7 +17259,8 @@
     }
 
     &:focus-within {
-      box-shadow: 0 0 0 var(--fh-border-heavy) color-mix(in oklab, var(--fh-color-text) 18%, transparent);
+      outline: var(--fh-focus-width) solid var(--fh-color-focus);
+      outline-offset: var(--fh-focus-offset);
     }
 
     & > input {
@@ -17066,8 +17270,11 @@
       font-size: var(--fh-type-body);
       background: none;
       border: 0;
-      outline: none;
       flex: 1;
+
+      &:focus-visible {
+        outline: none;
+      }
     }
 
     & > input::-webkit-search-cancel-button {
@@ -17468,6 +17675,10 @@
       font-size: var(--fh-type-body);
       transition: translate var(--fh-duration-fast) var(--fh-ease-standard);
       flex: none;
+
+      @media (prefers-reduced-motion: reduce) {
+        transition: none;
+      }
     }
 
     &:is(:hover, :focus-visible) {
@@ -17481,6 +17692,10 @@
     &:focus-visible {
       outline: var(--fh-focus-width) solid var(--fh-color-focus);
       outline-offset: calc(var(--fh-focus-width) * -1);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
     }
   }
 
@@ -17749,6 +17964,10 @@
       &[aria-current="true"] {
         background-color: var(--fh-color-text);
         inline-size: 1.25rem;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        transition: none;
       }
     }
   }
@@ -18921,6 +19140,10 @@
       --fh-icon-size: var(--fh-size-sm-icon);
       opacity: .7;
       transition: opacity var(--fh-duration-fast) var(--fh-ease-standard), color var(--fh-duration-fast) var(--fh-ease-standard);
+
+      @media (prefers-reduced-motion: reduce) {
+        transition: none;
+      }
     }
 
     &:is(:hover, :focus-visible) {
@@ -19606,6 +19829,10 @@
       opacity: 0;
       transition: opacity var(--fh-duration-slow) var(--fh-ease-out), translate var(--fh-duration-slow) var(--fh-ease-out);
       translate: 0 .75rem;
+
+      @media (prefers-reduced-motion: reduce) {
+        transition: none;
+      }
     }
 
     &:popover-open li {
@@ -19665,10 +19892,18 @@
       &:hover, &[aria-current="page"] {
         color: var(--fh-tone);
       }
+
+      @media (prefers-reduced-motion: reduce) {
+        transition: none;
+      }
     }
 
     & ol:has(a:hover) a:not(:hover) {
       color: color-mix(in oklab, var(--fh-color-text) 35%, transparent);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
     }
   }
 
@@ -20394,8 +20629,16 @@
       font-size: var(--fh-type-body);
       background: none;
       border: 0;
-      outline: none;
       flex: 1;
+
+      &:focus-visible {
+        outline: none;
+      }
+    }
+
+    &:focus-within {
+      outline: var(--fh-focus-width) solid var(--fh-color-focus);
+      outline-offset: calc(-1 * var(--fh-focus-width));
     }
   }
 
@@ -21069,6 +21312,10 @@
   [data-fh-private] :is(.fh-balance__figure, .fh-balance__meta dd, .fh-balance__legend b, .fh-account__figure, .fh-account__meta dd, .fh-ledger__amount) {
     filter: blur(.4em);
     transition: filter var(--fh-duration-fast) var(--fh-ease-out, ease-out);
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
   }
 
   [data-fh-private] :is(.fh-balance, .fh-account, .fh-ledger > li):is(:hover, :focus-within) :is(.fh-balance__figure, .fh-balance__meta dd, .fh-balance__legend b, .fh-account__figure, .fh-account__meta dd, .fh-ledger__amount) {
@@ -21840,6 +22087,10 @@
       transition: clip-path var(--fh-duration-base) var(--fh-ease-standard), translate var(--fh-duration-base) var(--fh-ease-standard);
       background-color: currentColor;
       translate: 8%;
+
+      @media (prefers-reduced-motion: reduce) {
+        transition: none;
+      }
     }
 
     &[aria-pressed="true"]:after {
@@ -21863,6 +22114,14 @@
     &[data-loading]:before {
       animation: fh-play-spin var(--fh-duration-intro) linear infinite;
       background: conic-gradient(var(--fh-tone, var(--fh-color-accent)) .25turn, transparent 0);
+
+      @media (prefers-reduced-motion: reduce) {
+        animation: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
     }
   }
 
@@ -21911,6 +22170,10 @@
       pointer-events: none;
       position: absolute;
       inset: 0;
+
+      @media (prefers-reduced-motion: reduce) {
+        transition: none;
+      }
     }
 
     &:hover > .fh-wave__hover {
@@ -21929,6 +22192,10 @@
       position: absolute;
       inset-inline-start: calc(var(--p) * 100%);
       translate: -50%;
+
+      @media (prefers-reduced-motion: reduce) {
+        transition: none;
+      }
     }
 
     &:is(:hover, :focus-visible, [data-playing]) > .fh-wave__head {
@@ -21952,6 +22219,10 @@
       inset-block-end: calc(100% + var(--fh-gap-related));
       inset-inline-start: calc(var(--hover, 0) * 100%);
       translate: -50%;
+
+      @media (prefers-reduced-motion: reduce) {
+        transition: none;
+      }
     }
 
     &:hover > .fh-wave__tip {
@@ -21965,6 +22236,10 @@
 
     &[data-loading] > .fh-wave__bars {
       animation: fh-wave-load var(--fh-duration-pulse) var(--fh-ease-in-out) infinite alternate;
+
+      @media (prefers-reduced-motion: reduce) {
+        animation: none;
+      }
     }
   }
 
@@ -22071,6 +22346,10 @@
     &:focus-visible {
       outline: var(--fh-focus-width) solid var(--fh-color-focus);
       outline-offset: 2px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
     }
   }
 
@@ -22228,6 +22507,10 @@
       outline: var(--fh-focus-width) solid var(--fh-color-focus);
       outline-offset: -2px;
     }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
   }
 
   .fh-captions {
@@ -22250,6 +22533,10 @@
 
     & > [data-state] {
       transition: color var(--fh-duration-base), opacity var(--fh-duration-base);
+
+      @media (prefers-reduced-motion: reduce) {
+        transition: none;
+      }
     }
 
     & > [data-state="pending"] {
@@ -22359,6 +22646,10 @@
       gap: var(--fh-gap-bound);
       grid-area: buttons;
       display: flex;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
     }
   }
 
@@ -24123,16 +24414,29 @@
     margin: 0;
   }
 
-  .fh-panel-section__actions {
+  .fh-section-footer {
     align-items: center;
     gap: var(--fh-gap-related);
     flex-wrap: wrap;
     min-inline-size: 0;
     display: flex;
 
-    & > .fh-status {
-      flex: 8rem;
-      min-inline-size: 0;
+    & > .fh-action-rail {
+      flex: auto;
+    }
+  }
+
+  .fh-section-footer--ruled {
+    border-block-start: var(--fh-border-thin) var(--fh-card-border-style, dashed) var(--fh-color-etch-soft);
+    justify-content: end;
+    padding-block-start: var(--fh-inset-tile);
+
+    & > .fh-action-rail {
+      flex: 0 auto;
+    }
+
+    & > :not(.fh-action-rail) {
+      margin-inline-end: auto;
     }
   }
 
@@ -24148,7 +24452,7 @@
   }
 
   @container fh-panel-section (inline-size < 30rem) {
-    .fh-panel-section__actions {
+    .fh-section-footer > .fh-action-rail--form {
       flex-direction: column;
       align-items: stretch;
 
@@ -25703,6 +26007,10 @@
       outline: var(--fh-focus-width) solid var(--fh-color-focus);
       outline-offset: var(--fh-focus-offset);
     }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
   }
 
   .fh-value:is(.fh-value--place-address, .fh-value--place-hours) {
@@ -25829,7 +26137,11 @@
     &:focus {
       border-block-end-style: solid;
       border-block-end-color: var(--fh-color-focus);
-      outline: none;
+    }
+
+    &:focus-visible {
+      outline: var(--fh-focus-width) solid var(--fh-color-focus);
+      outline-offset: var(--fh-focus-offset);
     }
 
     &::placeholder {
@@ -26137,6 +26449,10 @@
     opacity: 0;
     transition: opacity var(--fh-duration-fast) var(--fh-ease-standard);
     display: inline-flex;
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
   }
 
   .fh-cell__file:hover .fh-cell__file-actions, .fh-cell__file:focus-within .fh-cell__file-actions {
@@ -26402,20 +26718,6 @@
     max-inline-size: 72ch;
   }
 
-  .fh-section-card__foot {
-    justify-content: end;
-    align-items: center;
-    gap: var(--fh-gap-related);
-    border-block-start: var(--fh-border-thin) var(--fh-card-border-style, dashed) var(--fh-color-etch-soft);
-    flex-wrap: wrap;
-    padding-block-start: var(--fh-inset-tile);
-    display: flex;
-
-    & > .fh-section-card__note {
-      margin-inline-end: auto;
-    }
-  }
-
   .fh-section-card--inset {
     --_pad: var(--fh-section-card-pad, var(--fh-inset-card));
     gap: var(--fh-section-card-gap, var(--fh-gap-grouped));
@@ -26524,6 +26826,10 @@
       background-color: var(--fh-tone, var(--fh-color-accent));
       transition: inline-size var(--fh-duration-slow) var(--fh-ease-out);
       display: block;
+
+      @media (prefers-reduced-motion: reduce) {
+        transition: none;
+      }
     }
   }
 
@@ -27517,6 +27823,11 @@
     }
   }
 
+  .fh-page-head {
+    min-inline-size: 0;
+    display: grid;
+  }
+
   .fh-tpl__header, .fh-tpl__nav, .fh-tpl__filters, .fh-tpl__body, .fh-tpl__facts, .fh-tpl__main, .fh-tpl__side {
     min-inline-size: 0;
   }
@@ -27757,6 +28068,10 @@
     text-decoration-color: var(--fh-color-etch);
     transition: text-decoration-color var(--fh-duration-fast) var(--fh-ease-standard);
     overflow: hidden;
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
   }
 
   a.fh-ref {
@@ -29712,6 +30027,10 @@
       inline-size: .45rem;
       transition: inline-size var(--fh-duration-base) var(--fh-ease-out),
         background-color var(--fh-duration-base) var(--fh-ease-standard);
+
+      @media (prefers-reduced-motion: reduce) {
+        transition: none;
+      }
     }
 
     &::scroll-marker:target-current {

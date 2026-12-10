@@ -25,7 +25,7 @@ select json_build_object(
   'state_gaps', (select coalesce(json_agg(json_build_object('id',g.unit_id,'status',c.status,'states',g.states) order by c.sort_order, g.unit_id),'[]') from (select unit_id, array_agg(state_key order by state_key) as states from firehorse.unit_state_coverage where coverage = 'missing' and requirement = 'required' group by unit_id) g join firehorse.components c on c.id = g.unit_id),
   'facet_gaps', (select coalesce(json_agg(json_build_object('id',u.unit_id,'kind',u.kind,'status',u.status,'pending',u.pending_proposals) order by u.unit_id),'[]') from firehorse.unit_facet_coverage u where u.facet_count = 0),
   'facet_orphans', (select coalesce(json_agg(json_build_object('unit_level_key',o.unit_level_key,'unit_id',o.unit_id,'facet_key',o.facet_key) order by o.unit_id, o.facet_key),'[]') from firehorse.riig_unit_facet_orphans o),
-  'semantic_exempt_facets', (select coalesce(check_spec->'exempt_facets','[]'::jsonb) from firehorse.riig_rules where key = 'riig.stewardship.semantic_type' and status = 'active')
+  'semantic_exempt_facets', coalesce((select c.settings->'exempt_facets' from firehorse.riig_rule_checks c join firehorse.riig_rules r on r.key = c.rule_key where r.key = 'riig.stewardship.semantic_type' and r.status = 'active' and c.settings ? 'exempt_facets' limit 1),'[]'::jsonb)
 )`;
 
 const helm = helmJson(SQL);

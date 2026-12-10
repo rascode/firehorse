@@ -41,6 +41,7 @@
     & > .fh-wave { grid-area: wave; --fh-wave-height: 1.75rem; }
     & > .fh-channel__gain { grid-area: gain; display: flex; align-items: center; gap: var(--fh-gap-related); }
     & > .fh-channel__buttons { grid-area: buttons; display: flex; gap: var(--fh-gap-bound); }
+    @media (prefers-reduced-motion: reduce) { transition: none; }
   }
   .fh-channel__name {
     grid-area: name;

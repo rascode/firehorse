@@ -33,6 +33,7 @@
       transition:
         inline-size var(--fh-duration-base) var(--fh-ease-out),
         background-color var(--fh-duration-base) var(--fh-ease-standard);
+      @media (prefers-reduced-motion: reduce) { transition: none; }
     }
 
     &::scroll-marker:target-current {

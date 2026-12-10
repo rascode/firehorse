@@ -15,7 +15,8 @@
   .fh-cal-book {
     display: grid;
     gap: var(--fh-gap-grouped-wide);
-    outline: none;
+
+    &:focus-visible { outline: var(--fh-focus-width) solid var(--fh-color-focus); outline-offset: var(--fh-focus-offset); }
   }
 
   .fh-cal-book__layout {

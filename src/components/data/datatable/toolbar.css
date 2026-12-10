@@ -36,6 +36,7 @@
     block-size: var(--_ctl);
     &:focus-within { border-color: color-mix(in oklab, var(--fh-tone-fill, var(--fh-tone)) 60%, transparent); }
     & input { block-size: 100%; padding-block: 0; font-size: inherit; }
+    @media (prefers-reduced-motion: reduce) { transition: none; }
   }
 
   /* Narrow: title and count, then views, then a full-width search, then tools. */

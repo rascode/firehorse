@@ -33,7 +33,7 @@ Required facets must all match; optional never gates. Resolve: `npm run lint -- 
 
 ## Copy on one row
 
-Each rule has `description` (canonical), `ensures` (purpose: “Ensures that …”), `human_body`, `agent_body`, and `check` jsonb. Findings cite **`RIIG · 1.7`** and lead with purpose.
+Each rule has `description` (canonical), `ensures` (purpose: “Ensures that …”), `human_body`, `agent_body`, and `check` jsonb. Findings cite **`RIIG · <number>`** and lead with purpose.
 
 ## Roll-up
 

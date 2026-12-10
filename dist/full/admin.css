@@ -1898,6 +1898,10 @@
     background-color: var(--fh-color-danger);
     inline-size: .4rem;
     animation: fh-dictate-blink var(--fh-duration-scene) var(--fh-ease-in-out) infinite;
+
+    @media (prefers-reduced-motion: reduce) {
+      animation: none;
+    }
   }
 
   @container fh-app (inline-size < 48rem) {
@@ -1932,6 +1936,10 @@
         border-color var(--fh-duration-base) var(--fh-ease-standard);
       background-color: #0000;
       position: absolute;
+
+      @media (prefers-reduced-motion: reduce) {
+        transition: none;
+      }
     }
   }
 

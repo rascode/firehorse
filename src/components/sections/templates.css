@@ -12,7 +12,7 @@
    * fh-section-card, fh-panel-section, fh-notice). A page picks one
    * template and fills its regions; it never sets its own layout.
    *   <div class="fh-tpl fh-tpl--landing">
-   *     <header class="fh-tpl__header"><div class="fh-record">…</div></header>
+   *     <header class="fh-tpl__header"><div class="fh-page-head"><div class="fh-record">…</div></div></header>
    *     <div class="fh-tpl__metrics"><div class="fh-metrics fh-metrics--four">…four fh-metric…</div></div>
    *     <div class="fh-tpl__body">…fh-section-card, one per detail section…</div>
    *   </div>
@@ -40,6 +40,13 @@
     /* Top-layer children (a sidecar dialog, a popover) keep their own margins:
      * the margin is what places them at the edge of the page. */
     & > :where(:not(dialog, [popover])) { margin: 0; min-inline-size: 0; }
+  }
+
+  /* Page head (PHE): inside the page header (PHD, fh-tpl__header), the record header and the tabs or crumbs
+   * under it. It adds no frame of its own. The page body (PBD) is fh-tpl__body. */
+  .fh-page-head {
+    display: grid;
+    min-inline-size: 0;
   }
 
   .fh-tpl__header,

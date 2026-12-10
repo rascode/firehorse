@@ -44,6 +44,7 @@
     transition:
       background-color var(--fh-duration-base) var(--fh-ease-standard),
       border-color var(--fh-duration-base) var(--fh-ease-standard);
+    @media (prefers-reduced-motion: reduce) { transition: none; }
   }
 
   .fh-dock__bar {
@@ -131,6 +132,7 @@
       max-inline-size var(--fh-duration-base) var(--fh-ease-out),
       opacity var(--fh-duration-base) var(--fh-ease-standard),
       translate var(--fh-duration-base) var(--fh-ease-out);
+    @media (prefers-reduced-motion: reduce) { transition: none; }
   }
 
   .fh-dock__meta {
@@ -156,6 +158,7 @@
       opacity var(--fh-duration-base) var(--fh-ease-standard) var(--fh-duration-instant),
       translate var(--fh-duration-base) var(--fh-ease-out) var(--fh-duration-instant),
       visibility 0s linear var(--fh-duration-slow);
+    @media (prefers-reduced-motion: reduce) { transition: none; }
   }
 
   .fh-dock__actions {
@@ -179,6 +182,7 @@
     opacity: 0;
     pointer-events: none;
     transition: opacity var(--fh-duration-base) var(--fh-ease-standard);
+    @media (prefers-reduced-motion: reduce) { transition: none; }
   }
 
   .fh-dock[data-active="true"] > .fh-dock__progress {
@@ -189,6 +193,7 @@
     .fh-dock:not([data-fh-progress="off"], [data-mode="reader"]) .fh-dock__progress {
       animation: fh-progress linear both;
       animation-timeline: scroll(root block);
+      @media (prefers-reduced-motion: reduce) { animation: none; }
     }
   }
 
@@ -251,6 +256,7 @@
     --fh-button-shadow-hover: none;
     --fh-button-sheen: 0;
     transition: background-color var(--fh-duration-slow) var(--fh-ease-out), color var(--fh-duration-slow) var(--fh-ease-out), border-color var(--fh-duration-slow) var(--fh-ease-out);
+    @media (prefers-reduced-motion: reduce) { transition: none; }
   }
 
   /* Narrow docks: the pill yields to the small title, cubes hide,
@@ -345,7 +351,8 @@
 
     & > .fh-eyebrow-pill__seg { min-inline-size: 0; }
     & > .fh-eyebrow-pill__seg:last-child { flex: none; }
-    & .fh-badge--dot { transition: background-color var(--fh-duration-base) var(--fh-ease-standard); }
+    & .fh-badge--dot { transition: background-color var(--fh-duration-base) var(--fh-ease-standard);  @media (prefers-reduced-motion: reduce) { transition: none; } }
+    @media (prefers-reduced-motion: reduce) { transition: none; }
   }
 
 }

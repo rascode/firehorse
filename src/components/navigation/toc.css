@@ -55,6 +55,7 @@
         border-inline-start-color: var(--fh-tone, var(--fh-color-text));
         color: var(--fh-color-text);
       }
+      @media (prefers-reduced-motion: reduce) { transition: none; }
     }
   }
 

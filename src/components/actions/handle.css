@@ -43,6 +43,7 @@
       outline: var(--fh-focus-width) solid var(--fh-color-focus);
       outline-offset: calc(-1 * var(--fh-focus-width));
     }
+    @media (prefers-reduced-motion: reduce) { transition: none; }
   }
 
   /* —— Grip (HDL-1.1) —— */

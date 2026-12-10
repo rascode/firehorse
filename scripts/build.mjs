@@ -11,6 +11,8 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 
 // RIIG rules come from Helm: refresh site/riig-rules.json first (keeps the committed export when Helm is unreachable).
 execFileSync(process.execPath, [join(root, "scripts/export-riig.mjs")], { stdio: "inherit" });
+// Each piece's level comes from Helm (thread 11, idea 354): write it into schema/composition.json before the Index reads it.
+execFileSync(process.execPath, [join(root, "scripts/export-composition.mjs")], { stdio: "inherit" });
 // Books the RIIG cites, from the library (site/data/books.json), for the book pages under /references/books/.
 execFileSync(process.execPath, [join(root, "scripts/export-books.mjs")], { stdio: "inherit" });
 // Dependency gate: only approved packages, and src imports nothing from outside Firehorse.

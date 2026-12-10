@@ -102,6 +102,7 @@
       --fh-icon-size: var(--fh-size-sm-icon);
       opacity: 0.7;
       transition: opacity var(--fh-duration-fast) var(--fh-ease-standard), color var(--fh-duration-fast) var(--fh-ease-standard);
+      @media (prefers-reduced-motion: reduce) { transition: none; }
     }
 
     &:is(:hover, :focus-visible) {

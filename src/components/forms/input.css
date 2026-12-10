@@ -95,6 +95,7 @@
     @media (forced-colors: active) {
       border-color: FieldText;
     }
+    @media (prefers-reduced-motion: reduce) { transition: none; }
   }
 
   :is(.fh-input, .fh-textarea, .fh-select):is([inputmode="decimal"], [inputmode="numeric"], [type="number"], [type="time"], [type="date"], [type="datetime-local"]) {
@@ -205,6 +206,7 @@
           translate var(--fh-duration-fast) var(--fh-ease-out),
           overlay var(--fh-duration-fast) allow-discrete,
           display var(--fh-duration-fast) allow-discrete;
+        @media (prefers-reduced-motion: reduce) { transition: none; }
       }
 
       &:open::picker(select) {

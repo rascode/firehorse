@@ -22,7 +22,7 @@
     cursor: text;
 
     &:focus-within {
-      box-shadow: 0 0 0 2px color-mix(in oklab, var(--fh-color-text) 18%, transparent);
+      outline: var(--fh-focus-width) solid var(--fh-color-focus); outline-offset: var(--fh-focus-offset);
     }
 
     & > input {
@@ -30,13 +30,15 @@
       min-inline-size: 6rem;
       padding-inline: var(--fh-inset-tight);
       border: 0;
-      outline: 0;
       background: none;
       color: var(--fh-color-text);
       font-family: var(--fh-type-value-family, var(--fh-font-sans));
       font-size: var(--fh-type-value);
       font-weight: var(--fh-type-value-weight);
       letter-spacing: var(--fh-type-value-tracking);
+
+      /* The group carries the ring, so the entry shows none of its own. */
+      &:focus-visible { outline: none; }
     }
 
     & > .fh-chip {
@@ -66,7 +68,7 @@
     background-color: color-mix(in oklab, var(--fh-color-text) 6%, transparent);
     cursor: var(--fh-cursor);
 
-    &:focus-within { box-shadow: none; }
+    &:focus-within { box-shadow: none; outline: var(--fh-focus-width) solid var(--fh-color-focus); outline-offset: var(--fh-focus-offset); }
 
     /* The entry is part of the wash: no box of its own, chip-sized text. */
     & > input {
@@ -78,7 +80,9 @@
       background: none;
       font-size: var(--fh-type-label);
       box-shadow: none;
-      outline: none;
+
+      /* The group carries the ring, so the entry shows none of its own. */
+      &:focus-visible { outline: none; }
     }
 
     /* Focus shows on the group: a slightly deeper wash. */
@@ -89,6 +93,7 @@
       border-color: transparent;
       background-color: transparent;
       transition: border-color var(--fh-duration-fast) var(--fh-ease-standard);
+      @media (prefers-reduced-motion: reduce) { transition: none; }
     }
     /* Hovered or focused, a tag is etched in its own colour (TAG-2.3). */
     & > .fh-chip:hover,
@@ -120,6 +125,7 @@
 
     &:hover, &:focus-visible { border-style: var(--fh-card-border-style, solid); border-color: var(--fh-color-border-strong); color: var(--fh-color-text); }
     &:focus-visible { outline: var(--fh-focus-width) solid var(--fh-color-focus); outline-offset: var(--fh-focus-offset); }
+    @media (prefers-reduced-motion: reduce) { transition: none; }
   }
 
   /* —— Entry with a prefix (__entry, __prefix): a link field's protocol ——
@@ -138,10 +144,12 @@
       min-inline-size: 0;
       padding: var(--fh-gap-bound) var(--fh-inset-tight) var(--fh-gap-bound) var(--fh-tags-input-nudge, 0.1rem);
       border: 0;
-      outline: 0;
       background: none;
       color: var(--fh-color-text);
       font-size: var(--fh-type-label);
+
+      /* The group carries the ring, so the entry shows none of its own. */
+      &:focus-visible { outline: none; }
     }
   }
 

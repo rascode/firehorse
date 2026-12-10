@@ -529,6 +529,7 @@
       outline: var(--fh-focus-width) solid var(--fh-color-focus);
       outline-offset: var(--fh-focus-offset);
     }
+    @media (prefers-reduced-motion: reduce) { transition: none; }
   }
 
   /* —— VAL-12 Place: the address, its hours today, a map link, the Places match chip ——
@@ -635,7 +636,8 @@
     field-sizing: content;
 
     &:hover { border-block-end-color: var(--fh-color-border-strong); }
-    &:focus { border-block-end-style: solid; border-block-end-color: var(--fh-color-focus); outline: none; }
+    &:focus { border-block-end-style: solid; border-block-end-color: var(--fh-color-focus); }
+    &:focus-visible { outline: var(--fh-focus-width) solid var(--fh-color-focus); outline-offset: var(--fh-focus-offset); }
     &::placeholder { color: var(--fh-color-text-placeholder); }
   }
 

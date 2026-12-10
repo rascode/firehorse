@@ -27,6 +27,7 @@
       border-radius: inherit;
       background-color: var(--_fill);
       transition: inline-size var(--fh-duration-slow) var(--fh-ease-out);
+      @media (prefers-reduced-motion: reduce) { transition: none; }
     }
 
     &::-moz-progress-bar {
@@ -40,6 +41,7 @@
       background-size: 40% 100%;
       background-repeat: no-repeat;
       animation: fh-sweep var(--fh-progress-sweep, var(--fh-duration-scene)) var(--fh-ease-in-out) infinite;
+      @media (prefers-reduced-motion: reduce) { animation: none; }
     }
 
     &:indeterminate::-moz-progress-bar {

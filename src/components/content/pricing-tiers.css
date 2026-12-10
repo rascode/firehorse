@@ -209,10 +209,11 @@
     cursor: var(--fh-cursor-action);
     transition: background-color var(--fh-duration-fast) var(--fh-ease-standard);
 
-    & > .fh-icon { flex: none; color: var(--_ink); font-size: var(--fh-type-body); transition: translate var(--fh-duration-fast) var(--fh-ease-standard); }
+    & > .fh-icon { flex: none; color: var(--_ink); font-size: var(--fh-type-body); transition: translate var(--fh-duration-fast) var(--fh-ease-standard);  @media (prefers-reduced-motion: reduce) { transition: none; } }
     &:is(:hover, :focus-visible) { background-color: color-mix(in oklab, var(--_c) 10%, transparent); }
     &:is(:hover, :focus-visible) > .fh-icon { translate: var(--fh-gap-bound) 0; }
     &:focus-visible { outline: var(--fh-focus-width) solid var(--fh-color-focus); outline-offset: calc(var(--fh-focus-width) * -1); }
+    @media (prefers-reduced-motion: reduce) { transition: none; }
   }
   .fh-tier:is([data-featured], .fh-tier--featured) > .fh-tier__foot {
     background-color: var(--_c);

@@ -119,6 +119,7 @@
       mask: var(--fh-icon-chevron-down) center / contain no-repeat;
       opacity: 0;
       transition: opacity var(--fh-duration-fast), rotate var(--fh-duration-fast);
+      @media (prefers-reduced-motion: reduce) { transition: none; }
     }
     &:hover::after { opacity: 0.4; }
     &:focus-visible { outline: var(--fh-focus-width) solid var(--fh-color-focus); outline-offset: -2px; }
@@ -166,6 +167,7 @@
       background-color: currentColor;
       mask: var(--fh-icon-chevron-down) center / contain no-repeat;
       transition: rotate var(--fh-duration-fast);
+      @media (prefers-reduced-motion: reduce) { transition: none; }
     }
     &[aria-expanded="false"]::before { rotate: -90deg; }
   }

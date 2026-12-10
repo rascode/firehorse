@@ -40,6 +40,7 @@
       animation: fh-float-in linear both;
       animation-timeline: scroll(root block);
       animation-range: 40vh 70vh;
+      @media (prefers-reduced-motion: reduce) { animation: none; }
     }
   }
 

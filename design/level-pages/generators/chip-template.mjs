@@ -444,7 +444,7 @@ const RENDER = {
     do: tc("Design", "is-focus"),
     dont: noted(tc("Design", "is-kbd"), "outline: none"),
   },
-  "riig.interaction.icon_only_name": {
+  "riig.interaction.control_has_name": {
     do: noted(`<span class="chip chip--tone" style="--t:${v}"><i></i>Design<span class="x">×</span></span>`, 'aria-label="Remove Design"'),
     dont: noted(`<span class="chip chip--tone" style="--t:${v};padding:0 10px"><span class="x" style="margin:0">×</span></span>`, "no name"),
   },

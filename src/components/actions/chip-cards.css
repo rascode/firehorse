@@ -30,6 +30,7 @@
       border-color: color-mix(in oklab, var(--fh-tone-fill, var(--fh-tone)) 70%, transparent);
       background-color: color-mix(in oklab, var(--fh-tone-fill, var(--fh-tone)) 10%, transparent);
     }
+    @media (prefers-reduced-motion: reduce) { transition: none; }
   }
 
   .fh-chip-card__block {

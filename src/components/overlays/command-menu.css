@@ -23,7 +23,11 @@
     color: var(--fh-color-text-muted);
 
     &::before { content: ""; inline-size: 1rem; aspect-ratio: 1; background-color: currentColor; mask: var(--fh-icon-search) center / contain no-repeat; }
-    & > input { flex: 1; min-inline-size: 0; padding: var(--fh-gap-bound) 0; border: 0; background: none; color: var(--fh-color-text); font: inherit; font-size: var(--fh-type-body); outline: none; }
+    & > input { flex: 1; min-inline-size: 0; padding: var(--fh-gap-bound) 0; border: 0; background: none; color: var(--fh-color-text); font: inherit; font-size: var(--fh-type-body);
+      /* The search row carries the ring, so the input shows none of its own. */
+      &:focus-visible { outline: none; }
+    }
+    &:focus-within { outline: var(--fh-focus-width) solid var(--fh-color-focus); outline-offset: calc(-1 * var(--fh-focus-width)); }
   }
   .fh-command__list {
     display: grid;

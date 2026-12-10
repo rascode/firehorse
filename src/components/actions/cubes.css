@@ -65,6 +65,7 @@
     transition: background-color var(--fh-duration-base) var(--fh-ease-standard);
 
     & > .fh-icon { --fh-icon-size: var(--fh-size-icon, 1em); flex: none; }
+    @media (prefers-reduced-motion: reduce) { transition: none; }
   }
 
   /* —— Icon cube (CUB-4): a square holding one icon —— */

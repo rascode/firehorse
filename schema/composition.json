@@ -1,7 +1,7 @@
 {
   "$schema": "./composition.schema.json",
   "name": "Firehorse composition",
-  "note": "What every Firehorse family is made of (#210, C0 sections 1, 2 and 8). layer: setting < segment < field < composite < component < structure < template (option set firehorse.layer); a child's layer never outranks its parent's and a field never holds a field. transparent: layout primitives and the text fold; their children count as children of the nearest non-transparent ancestor. slots: the named places a family's children fill, keyed by slotKeys (data-fh-slot on the filler). layers: a group or variant ranked apart from its family (a split segment, MET-4 in the metric tiles; a group one level above its family, CUB-2 in the cubes). pieces: root classes that are a family's own markup inside its component (fh-tier in fh-tiers), with no ID of their own, so no data-fh and no composition. gen-index.mjs reads this file, emits layer, transparent, slots and compositions per family into both index files, and fails the build on rules M1 to M10 (M8 to M10 are Helm's composition guards: accepts, one slots, no self edge or cycle).",
+  "note": "What every Firehorse family is made of (#210, C0 sections 1, 2 and 8). Levels (layer, transparent, layers) come from Helm (Firehorse › Components) and the build writes them here (scripts/export-composition.mjs, idea 354): change a level in Helm, never here. layer: setting < segment < field < composite < component < structure < template (option set firehorse.layer); a child's layer never outranks its parent's and a field never holds a field. transparent: layout primitives and the text fold; their children count as children of the nearest non-transparent ancestor. slots: the named places a family's children fill, keyed by slotKeys (data-fh-slot on the filler). layers: a group or variant ranked apart from its family (a split segment, MET-4 in the metric tiles; a group one level above its family, CUB-2 in the cubes). pieces: root classes that are a family's own markup inside its component (fh-tier in fh-tiers), with no ID of their own, so no data-fh and no composition. gen-index.mjs reads this file, emits layer, transparent, slots and compositions per family into both index files, and fails the build on rules M1 to M10 (M8 to M10 are Helm's composition guards: accepts, one slots, no self edge or cycle).",
   "layers": [
     "setting",
     "segment",
@@ -1680,6 +1680,33 @@
         }
       ]
     },
+    "FBD": {
+      "layer": "component",
+      "transparent": false,
+      "slots": [
+        {
+          "key": "fields",
+          "order": 1,
+          "cardinality": "many",
+          "required": false,
+          "accepts": [
+            "CAL",
+            "FLD"
+          ],
+          "default": "FLD"
+        },
+        {
+          "key": "actions",
+          "order": 2,
+          "cardinality": "one",
+          "required": false,
+          "accepts": [
+            "SFT"
+          ],
+          "default": "SFT"
+        }
+      ]
+    },
     "FBK": {
       "layer": "segment",
       "transparent": false
@@ -1844,7 +1871,8 @@
           "cardinality": "many",
           "required": true,
           "accepts": [
-            "BTN"
+            "BTN",
+            "SCR"
           ],
           "default": "BTN"
         },
@@ -1933,6 +1961,9 @@
     },
     "HGR": {
       "layer": "composite",
+      "layers": {
+        "HGR-2.5": "component"
+      },
       "transparent": false,
       "slots": [
         {
@@ -2051,6 +2082,104 @@
       ],
       "pieces": [
         "fh-meta-line"
+      ]
+    },
+    "PBD": {
+      "layer": "structure",
+      "transparent": false,
+      "slots": [
+        {
+          "key": "sections",
+          "order": 1,
+          "cardinality": "many",
+          "required": false,
+          "accepts": [
+            "CRD",
+            "DTB",
+            "EMP",
+            "REF",
+            "SCT",
+            "SEC",
+            "TMR"
+          ],
+          "default": "SEC"
+        },
+        {
+          "key": "body",
+          "order": 2,
+          "cardinality": "many",
+          "required": false,
+          "accepts": [
+            "CRD",
+            "DTB",
+            "EMP",
+            "REF",
+            "SCT",
+            "SEC",
+            "SFL",
+            "SLG",
+            "SLK",
+            "SPM"
+          ],
+          "default": "SEC"
+        }
+      ]
+    },
+    "PHD": {
+      "layer": "structure",
+      "transparent": false,
+      "slots": [
+        {
+          "key": "head",
+          "order": 1,
+          "cardinality": "one",
+          "required": true,
+          "accepts": [
+            "PHE"
+          ],
+          "default": "PHE"
+        }
+      ]
+    },
+    "PHE": {
+      "layer": "component",
+      "transparent": false,
+      "slots": [
+        {
+          "key": "sections",
+          "order": 1,
+          "cardinality": "many",
+          "required": false,
+          "accepts": [
+            "REC",
+            "TAB"
+          ],
+          "default": "REC"
+        }
+      ]
+    },
+    "SFT": {
+      "layer": "component",
+      "transparent": false,
+      "slots": [
+        {
+          "key": "note",
+          "order": 1,
+          "cardinality": "one",
+          "required": false,
+          "fieldType": "short_text",
+          "context": "card"
+        },
+        {
+          "key": "actions",
+          "order": 2,
+          "cardinality": "one",
+          "required": true,
+          "accepts": [
+            "ACR"
+          ],
+          "default": "ACR"
+        }
       ]
     },
     "XPL": {
@@ -4031,7 +4160,8 @@
           "accepts": [
             "ACT",
             "BTN",
-            "SCR"
+            "SCR",
+            "SFT"
           ],
           "default": "BTN"
         },
@@ -4203,6 +4333,7 @@
           "accepts": [
             "CRD",
             "DTB",
+            "PBD",
             "REF",
             "SCT",
             "SFL",
@@ -4227,6 +4358,7 @@
           "cardinality": "many",
           "required": false,
           "accepts": [
+            "PHD",
             "REC",
             "TAB",
             "TMR"
@@ -4401,7 +4533,7 @@
       ]
     },
     "SEC": {
-      "layer": "composite",
+      "layer": "component",
       "transparent": false,
       "slots": [
         {
@@ -4482,13 +4614,12 @@
         {
           "key": "actions",
           "order": 8,
-          "cardinality": "many",
+          "cardinality": "one",
           "required": false,
           "accepts": [
-            "ACT",
-            "BTN"
+            "SFT"
           ],
-          "default": "BTN"
+          "default": "SFT"
         }
       ]
     },
@@ -4618,15 +4749,12 @@
         {
           "key": "body",
           "order": 5,
-          "cardinality": "many",
+          "cardinality": "one",
           "required": false,
-          "fieldType": "long_text",
-          "context": "form",
           "accepts": [
-            "CAL",
-            "FLD"
+            "FBD"
           ],
-          "default": "FLD"
+          "default": "FBD"
         },
         {
           "key": "note",
@@ -4650,14 +4778,12 @@
         {
           "key": "actions",
           "order": 8,
-          "cardinality": "many",
+          "cardinality": "one",
           "required": false,
           "accepts": [
-            "ACT",
-            "BTN",
-            "SCR"
+            "SFT"
           ],
-          "default": "BTN"
+          "default": "SFT"
         }
       ]
     },
@@ -5718,7 +5844,7 @@
           "cardinality": "one",
           "required": false,
           "accepts": [
-            "SFM"
+            "FBD"
           ]
         }
       ]
@@ -6454,7 +6580,7 @@
       ]
     },
     "TMR": {
-      "layer": "composite",
+      "layer": "component",
       "transparent": false,
       "slots": [
         {
@@ -6543,6 +6669,7 @@
           "cardinality": "many",
           "required": false,
           "accepts": [
+            "PHD",
             "REC",
             "SCT",
             "SEC",
@@ -6573,6 +6700,7 @@
           "accepts": [
             "DTB",
             "EMP",
+            "PBD",
             "REF",
             "SEC"
           ],
@@ -6940,8 +7068,8 @@
     },
     {
       "parent": "STP",
-      "child": "SFM",
-      "reason": "STP-2.1 form steps hold a form section body (fh-form-step__body fh-form), with its fields: a part holding a form is a composite by role, so it needs a layer ruling on STP-2, not a split part (FC2)"
+      "child": "FBD",
+      "reason": "STP-2.1 form steps hold a form body (fh-form-step__body fh-form) with its fields: a step holding a form is a composite by role, so it needs a layer ruling on STP-2, not a split part (FC2; the child was the form section until the form body, FBD, took over fh-form on Dec 9, 2026)"
     }
   ]
 }

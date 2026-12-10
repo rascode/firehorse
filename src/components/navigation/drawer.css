@@ -42,6 +42,7 @@
     &::backdrop {
       background: transparent;
     }
+    @media (prefers-reduced-motion: reduce) { transition: none; }
   }
 
   .fh-drawer__group {
@@ -121,6 +122,7 @@
         mask: var(--fh-icon-chevron-down) center / contain no-repeat;
         opacity: 0.7;
         transition: rotate var(--fh-duration-base) var(--fh-ease-standard);
+        @media (prefers-reduced-motion: reduce) { transition: none; }
       }
 
       &:hover {

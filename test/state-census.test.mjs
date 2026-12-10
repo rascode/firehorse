@@ -7,7 +7,7 @@ import { spawnSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { ariaFindings, bemBlock, cssSelectors, facetSignals, markupStates, parseMarkup, selectorStates, stateAliasMap, stateCensus } from "../scripts/state-census.mjs";
+import { ariaFindings, bemBlock, cssSelectors, facetSignals, markupStates, parseMarkup, selectorStates, signalRulesOf, stateAliasMap, stateCensus } from "../scripts/state-census.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const STATES = [
@@ -21,7 +21,7 @@ const STATES = [
 ];
 const aliases = stateAliasMap(STATES);
 const riig = JSON.parse(readFileSync(join(root, "site/riig-rules.json"), "utf8"));
-const RULES = riig.rules.filter((r) => r.check?.kind === "facet_signal");
+const RULES = signalRulesOf(riig);
 let n = 0;
 const t = (name, fn) => { fn(); n++; };
 
@@ -73,7 +73,8 @@ t("proposes facets from the RIIG's signal rules, with each rule's confidence and
   assert.deepEqual(keys('<span class="fh-ornament" aria-hidden="true"></span>'), [["segments.kind.presentational", 90]]);
   assert.deepEqual(keys('<div class="fh-card"><a class="fh-link" href="#">Open</a></div>'), [["segments.surface.interactive", 82]], "a link inside, not at the root, waits for review");
   const list = '<ul class="fh-list"><li class="fh-list__item">A</li><li class="fh-list__item">B</li><li class="fh-list__item">C</li></ul>';
-  assert.deepEqual(keys(list).map(([f]) => f), ["composites.kind.collection", "components.value.short_text"]);
+  // Facets come in facet-key order since the signals are data (migration 730), not in rule order.
+  assert.deepEqual(keys(list).map(([f]) => f).sort(), ["components.value.short_text", "composites.kind.collection"]);
   assert.deepEqual(keys('<div class="fh-table" aria-busy="true"></div>').map(([f]) => f), ["components.kind.async", "segments.kind.presentational"]);
   assert.deepEqual(keys('<div class="fh-x"><p>Hi</p></div>', new Set(["loading"])).map(([f]) => f), ["components.kind.async", "components.value.short_text"]);
   assert.ok(facetSignals('<p class="fh-body">Some words.</p>', RULES).every((s) => s.confidence < 80), "text alone is flagged, never applied");

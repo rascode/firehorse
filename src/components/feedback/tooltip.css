@@ -36,6 +36,7 @@
       transition:
         opacity var(--fh-duration-fast) var(--fh-ease-standard),
         translate var(--fh-duration-fast) var(--fh-ease-out);
+      @media (prefers-reduced-motion: reduce) { transition: none; }
     }
 
     &:is(:hover, :focus-visible)::after {

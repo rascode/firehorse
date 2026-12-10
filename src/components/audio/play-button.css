@@ -43,6 +43,7 @@
       background-color: currentColor;
       clip-path: polygon(12% 4%, 96% 50%, 12% 96%);
       transition: clip-path var(--fh-duration-base) var(--fh-ease-standard), translate var(--fh-duration-base) var(--fh-ease-standard);
+      @media (prefers-reduced-motion: reduce) { transition: none; }
     }
     &[aria-pressed="true"]::after {
       translate: 0 0;
@@ -51,7 +52,8 @@
     &:hover { scale: 1.04; }
     &:active { scale: 0.97; }
     &:focus-visible { outline: var(--fh-focus-width) solid var(--fh-color-focus); outline-offset: 3px; }
-    &[data-loading]::before { animation: fh-play-spin var(--fh-duration-intro) linear infinite; background: conic-gradient(var(--fh-tone, var(--fh-color-accent)) 0.25turn, transparent 0); }
+    &[data-loading]::before { animation: fh-play-spin var(--fh-duration-intro) linear infinite; background: conic-gradient(var(--fh-tone, var(--fh-color-accent)) 0.25turn, transparent 0);  @media (prefers-reduced-motion: reduce) { animation: none; } }
+    @media (prefers-reduced-motion: reduce) { transition: none; }
   }
   .fh-play--sm { --fh-play-size: 2.25rem; }
   .fh-play--lg { --fh-play-size: 4rem; }

@@ -1,6 +1,6 @@
 /*
- * Firehorse — Form layout (FLD)
- * components/forms · layer fh.components · docs /forms/#FLD
+ * Firehorse — Form layout: the form body (FBD)
+ * components/forms · layer fh.components · docs /composites/sections/#FBD
  */
 
 @layer fh.components {
@@ -24,11 +24,4 @@
     }
   }
 
-  .fh-form__actions {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--fh-gap-grouped);
-    padding-block-start: var(--fh-inset-tight);
-  }
 }

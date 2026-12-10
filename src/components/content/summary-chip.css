@@ -104,6 +104,7 @@
       border-radius: inherit;
       background-color: var(--fh-tone, var(--fh-color-accent));
       transition: inline-size var(--fh-duration-slow) var(--fh-ease-out);
+      @media (prefers-reduced-motion: reduce) { transition: none; }
     }
   }
 

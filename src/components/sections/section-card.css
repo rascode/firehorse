@@ -17,7 +17,7 @@
    *     …metric tiles, property list, table…
    *     <h3 class="fh-section-card__subhead">Sales history</h3>
    *     …
-   *     <footer class="fh-section-card__foot">…buttons…</footer>
+   *     <footer class="fh-section-footer fh-section-footer--ruled">…note, then the action rail…</footer>
    *   </section>
    * Modifiers: fh-section-card--inset (a sunken sub-card inside another,
    * e.g. one address role; frosted; its head names it with an eyebrow, fh-head__eyebrow), fh-section-card--aside (the lede sits on the
@@ -61,18 +61,6 @@
     color: var(--fh-color-text-subtle);
     font-size: var(--fh-type-body-sm);
     max-inline-size: 72ch;
-  }
-
-  .fh-section-card__foot {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: end;
-    gap: var(--fh-gap-related);
-    padding-block-start: var(--fh-inset-tile);
-    border-block-start: var(--fh-border-thin) var(--fh-card-border-style, dashed) var(--fh-color-etch-soft);
-
-    & > .fh-section-card__note { margin-inline-end: auto; }
   }
 
   /* Inset: a sub-card inside a section (one address role, one channel). */

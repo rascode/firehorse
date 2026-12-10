@@ -47,6 +47,7 @@
       outline: var(--fh-focus-width) solid var(--fh-color-focus);
       outline-offset: var(--fh-focus-offset);
     }
+    @media (prefers-reduced-motion: reduce) { transition: none; }
   }
 
   /* Cards inside a ruled grid drop their own border: the grid draws it. */

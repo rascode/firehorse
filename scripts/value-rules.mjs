@@ -7,6 +7,7 @@
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
+import { testsOf } from "./linters/load-rules.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const rules = JSON.parse(readFileSync(join(root, "schema/display-rules.json"), "utf8"));
@@ -18,8 +19,8 @@ const sets = JSON.parse(readFileSync(join(root, "schema/option-sets.json"), "utf
 const riig = JSON.parse(readFileSync(join(root, "site/riig-rules.json"), "utf8"));
 const typeFacets = Object.fromEntries(Object.entries(riig.semantic_type_facets ?? {}).map(([k, fs]) => [k, fs.map((f) => f.key ?? f).sort()]));
 const facetRules = (riig.rules ?? [])
-  .filter((r) => r.status === "active" && r.check?.kind === "value_facet_render")
-  .map((r) => ({ key: r.key, facet: r.check.facet, render: r.check.render ?? {} }));
+  .filter((r) => r.status === "active")
+  .flatMap((r) => testsOf(r).filter((c) => c.kind === "value_facet_render").map((c) => ({ key: r.key, facet: c.facet, render: c.render ?? {} })));
 const { $comment, ...contract } = rules;
 const optionSets = {};
 for (const { key, ...set } of sets) optionSets[key] = set;

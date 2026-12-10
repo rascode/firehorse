@@ -464,7 +464,7 @@ export function summarize(findings) {
 export async function scanSite(dir = join(root, "site/dist"), { base = root } = {}) {
   const gates = JSON.parse(readFileSync(join(base, "site/gates.json"), "utf8"));
   const data = loadMatchData({ gates: join(base, "site/gates.json"), riig: join(base, "site/riig-rules.json") });
-  const { readIndex } = await import("./specimen.mjs");
+  const { readIndex } = await import("./read-index.mjs");
   const index = readIndex();
   const fhClasses = firehorseClasses(base);
   const groups = classGroups(base);

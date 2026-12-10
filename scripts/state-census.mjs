@@ -275,6 +275,25 @@ export function markupStates(markup, aliases, file) {
  * best confidence of its matching conditions. `states` is the set of state keys the census found on the unit (for
  * { state } conditions).
  */
+/**
+ * The facet signal rules in the shape facetSignals reads, from the export's facet signals (Helm: firehorse.riig_facet_signals,
+ * migration 730): one entry per facet under the one rule that reads them all (riig.stewardship.markup_signals_facet).
+ */
+export function signalRulesOf(exp) {
+  const byFacet = new Map();
+  for (const s of exp.facet_signals ?? []) {
+    const c = { [s.signal_kind]: s.signal_kind === "repeat" ? Number(s.match) : ["empty", "text", "layout"].includes(s.signal_kind) ? true : s.match, confidence: s.confidence };
+    if (s.value !== null && s.value !== undefined) c.value = s.value;
+    if (s.root_only) c.root = true;
+    if (s.except_tags?.length) c.exclude = s.except_tags;
+    const r = byFacet.get(s.facet_key) ?? { key: "riig.stewardship.markup_signals_facet", status: "active", check: { kind: "facet_signal", facet: s.facet_key, any: [] } };
+    r.check.any.push(c);
+    if (s.inside_confidence !== null && s.inside_confidence !== undefined) r.check.inside = s.inside_confidence;
+    byFacet.set(s.facet_key, r);
+  }
+  return [...byFacet.values()];
+}
+
 export function facetSignals(markup, rules, states = new Set()) {
   const els = parseMarkup(markup);
   if (!els.length) return [];
@@ -486,7 +505,7 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
   const index = JSON.parse(readFileSync(join(root, "dist/full/index.json"), "utf8"));
   const cssDir = join(root, "src/components");
   const css = Object.fromEntries(walk(cssDir, ".css").sort().map((p) => [relative(cssDir, p), readFileSync(p, "utf8")]));
-  const rules = (riig.rules ?? []).filter((r) => r.status === "active" && r.check?.kind === "facet_signal");
+  const rules = signalRulesOf(riig);
   const census = stateCensus({ index, css, states: riig.states, rules });
   const out = join(root, "site/state-census.json");
   const text = censusText({ note: "Every state the Firehorse CSS and Index markup express, mapped to the catalog in Helm, with each unit's facet signals and ARIA findings. A row's markup_from is the unit whose Index markup draws it. Written by scripts/state-census.mjs; Helm loads it (scripts/state-census.mts). Do not edit.", ...census });

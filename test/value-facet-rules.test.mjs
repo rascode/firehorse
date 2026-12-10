@@ -16,7 +16,7 @@ const TABULAR = "riig.expression.tabular_values";
 const MASKED = "riig.interaction.masked_reveal";
 const rule = (key) => {
   const r = exp.rules.find((x) => x.key === key);
-  return { ...r, check: r.check ?? r.check_spec };
+  return { ...r, check: { kind: r.checks[0].kind, ...r.checks[0].settings } };
 };
 let n = 0;
 const t = (name, fn) => { fn(); n++; };

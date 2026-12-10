@@ -21,6 +21,7 @@ import { PAGELESS_FAMILY_IDS } from "./pageless-families.mjs";
 import { LAYOUT, isBlock } from "./fh-tag.mjs";
 import { statesSection } from "./states-section.mjs";
 import { unitInterfaces, unitStory } from "./unit-page.mjs";
+import { readIndex } from "./read-index.mjs";
 
 /** release.json category keys whose families get specimen pages. Two live categories are not here yet:
  *  motion (its variants are data-fh-enter and scroll classes on site helper tiles, art and cards: the helper is the
@@ -128,12 +129,7 @@ export const highlight = (html) => esc(html).replace(/&quot;/g, '"')
 const key = (id) => id.replace(/\./g, "-");
 const firstSentence = (t = "") => t.split(/(?<=\.)\s/)[0];
 
-/** The Index the specimens read: every family with status and tier (gen-index.mjs). */
-export const readIndex = () => {
-  const file = join(root, "dist/full/index.json");
-  if (!existsSync(file)) return null;
-  return JSON.parse(readFileSync(file, "utf8"));
-};
+export { readIndex };
 
 /** A family's entries, by group: its shown variants, or a group's own markup when the group has no variants. */
 export const entriesOf = (f) => f.groups.map((g) => ({

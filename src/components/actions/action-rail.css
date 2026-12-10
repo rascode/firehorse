@@ -13,6 +13,8 @@
  *   ACR-1.1 Fill (fh-action-rail--fill): the actions share the width, edge to edge, under an etched rule; the
  *     bottom of a menu, a card or a sheet.
  *   ACR-1.2 Inline (fh-action-rail, no modifier): the actions at their own widths, side by side; a toolbar's tools.
+ *   ACR-1.4 Form actions (fh-action-rail--form): a form's own actions in a section footer (SFT). Only the first may be
+ *     the main button (Save); the rest stay quiet (Discard); a status may close the row ("Saved just now").
  *   ACR-1.3 Floating (fh-action-rail--float): a raised pill with a lead (what is selected), the actions and a Close
  *     at the end; the bulk bar. Where it floats is the host's job (the data table pins it to the bottom of its rows).
  *
@@ -81,6 +83,13 @@
       white-space: nowrap;
     }
     & > :is(b, strong, .fh-badge, .fh-action-rail__lead) + *::after { content: none; }
+  }
+
+  /* —— ACR-1.4 Form actions ——————————————————————————————————————————————————————————————————————————————————— */
+  /* No separators: the buttons' own frames part them. The status takes the rest of the row. */
+  .fh-action-rail--form {
+    & > * + :not(.fh-close)::after { content: none; }
+    & > .fh-status { flex: 1 1 8rem; min-inline-size: 0; }
   }
 
   @media (forced-colors: active) {

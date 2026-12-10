@@ -76,7 +76,8 @@
     background: var(--fh-color-canvas);
     color: var(--fh-color-text);
     font: inherit;
-    outline: none;
+
+    &:focus-visible { outline: var(--fh-focus-width) solid var(--fh-color-focus); outline-offset: calc(-1 * var(--fh-focus-width)); }
   }
   .fh-tbl__rename { inline-size: max(14rem, 24ch); padding: 0.1rem 0.5rem; margin-inline-start: -0.5rem; }
   .fh-tbl__edit { inline-size: 100%; padding: 0.3rem 0.5rem; font-family: var(--fh-font-mono); }

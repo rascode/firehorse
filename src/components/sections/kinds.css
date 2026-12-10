@@ -281,10 +281,10 @@
    *           <div class="fh-field">…</div>
    *           <div class="fh-panel-section__slot" data-slot="field"></div>
    *         </fieldset>
-   *         <div class="fh-panel-section__actions">
+   *         <div class="fh-section-footer"><div class="fh-action-rail fh-action-rail--form">
    *           <button class="fh-button" type="submit">Save</button>
    *           <span class="fh-status" data-tone="lime" role="status">Saved</span>
-   *         </div>
+   *         </div></div>
    *       </form>
    *     </div>
    *   </details>
@@ -341,17 +341,28 @@
     line-height: var(--fh-leading-normal);
   }
 
-  .fh-panel-section__actions {
+  /* —— Section footer (SFT) ——
+   * The last row of a section, form or card: one action rail in its Form actions style (ACR-1.4) with the
+   * section's actions. Took over the form section's actions row (fh-panel-section__actions), the section card's
+   * foot (fh-section-card__foot) and the form layout's actions row (fh-form__actions) on Dec 9, 2026.
+   * --ruled is a section card's foot: an optional note, then the rail at the end, under a soft etched rule. */
+  .fh-section-footer {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: var(--fh-gap-related);
     min-inline-size: 0;
 
-    & > .fh-status {
-      flex: 1 1 8rem;
-      min-inline-size: 0;
-    }
+    & > .fh-action-rail { flex: 1 1 auto; }
+  }
+
+  .fh-section-footer--ruled {
+    justify-content: end;
+    padding-block-start: var(--fh-inset-tile);
+    border-block-start: var(--fh-border-thin) var(--fh-card-border-style, dashed) var(--fh-color-etch-soft);
+
+    & > .fh-action-rail { flex: 0 1 auto; }
+    & > :not(.fh-action-rail) { margin-inline-end: auto; }
   }
 
   /* Changed: a dot after the title, in the section's tone. */
@@ -368,7 +379,7 @@
 
   /* Narrow slot: the actions stack, each button the full width. */
   @container fh-panel-section (inline-size < 30rem) {
-    .fh-panel-section__actions {
+    .fh-section-footer > .fh-action-rail--form {
       flex-direction: column;
       align-items: stretch;
 

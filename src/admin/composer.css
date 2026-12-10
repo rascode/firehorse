@@ -113,6 +113,7 @@
     border-radius: var(--fh-radius-round);
     background-color: var(--fh-color-danger);
     animation: fh-dictate-blink var(--fh-duration-scene) var(--fh-ease-in-out) infinite;
+    @media (prefers-reduced-motion: reduce) { animation: none; }
   }
 
   @container fh-app (inline-size < 48rem) {

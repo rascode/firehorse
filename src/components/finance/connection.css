@@ -48,6 +48,7 @@
   [data-fh-private] :is(.fh-balance__figure, .fh-balance__meta dd, .fh-balance__legend b, .fh-account__figure, .fh-account__meta dd, .fh-ledger__amount) {
     filter: blur(0.4em);
     transition: filter var(--fh-duration-fast) var(--fh-ease-out, ease-out);
+    @media (prefers-reduced-motion: reduce) { transition: none; }
   }
   [data-fh-private] :is(.fh-balance, .fh-account, .fh-ledger > li):is(:hover, :focus-within) :is(.fh-balance__figure, .fh-balance__meta dd, .fh-balance__legend b, .fh-account__figure, .fh-account__meta dd, .fh-ledger__amount) {
     filter: none;
