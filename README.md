@@ -1,4 +1,4 @@
-<!-- This file and namespaces/firehorse/core/README.md (the one npm shows) are kept identical. Edit both. -->
+<!-- This file and packages/firehorse/README.md (the one npm shows) are kept identical. Edit both. -->
 
 <h1 align="center">Firehorse</h1>
 
@@ -38,7 +38,7 @@ Or link it from a CDN. The link is pinned to one version and carries an integrit
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/firehorse@1.0.0-beta.4/dist/firehorse.min.css" integrity="sha384-lHFHIEFC/8Kc/5X+aKlWr7rKdWY7BrlT93UmJkFiiq80Qp1yRMMRUzzvqaYPsGXS" crossorigin="anonymous">
 ```
 
-Step-by-step guides: [plain HTML](https://github.com/rascode/firehorse/blob/main/namespaces/firehorse/core/docs/getting-started/html.md), [Vite](https://github.com/rascode/firehorse/blob/main/namespaces/firehorse/core/docs/getting-started/vite.md), [Next.js](https://github.com/rascode/firehorse/blob/main/namespaces/firehorse/core/docs/getting-started/nextjs.md), [Astro](https://github.com/rascode/firehorse/blob/main/namespaces/firehorse/core/docs/getting-started/astro.md), and [importing one area at a time](https://github.com/rascode/firehorse/blob/main/namespaces/firehorse/core/docs/getting-started/areas.md).
+Step-by-step guides: [plain HTML](https://github.com/rascode/firehorse/blob/main/packages/firehorse/docs/getting-started/html.md), [Vite](https://github.com/rascode/firehorse/blob/main/packages/firehorse/docs/getting-started/vite.md), [Next.js](https://github.com/rascode/firehorse/blob/main/packages/firehorse/docs/getting-started/nextjs.md), [Astro](https://github.com/rascode/firehorse/blob/main/packages/firehorse/docs/getting-started/astro.md), and [importing one area at a time](https://github.com/rascode/firehorse/blob/main/packages/firehorse/docs/getting-started/areas.md).
 
 ## A first page
 
@@ -78,22 +78,22 @@ All seven ship from one release with one version. Add the others only when you n
 
 ## For agents
 
-**Firehorse ships a [`DESIGN.md`](https://github.com/rascode/firehorse/blob/main/namespaces/firehorse/core/DESIGN.md)** in Google's open DESIGN.md format: the whole design system in one file (colors, type, layout, shapes, motion, voice, every component and every rule), with the real token values. Any agent or design tool that reads DESIGN.md reads Firehorse, and Google's own checker passes it on every build.
+**Firehorse ships a [`DESIGN.md`](https://github.com/rascode/firehorse/blob/main/packages/firehorse/DESIGN.md)** in Google's open DESIGN.md format: the whole design system in one file (colors, type, layout, shapes, motion, voice, every component and every rule), with the real token values. Any agent or design tool that reads DESIGN.md reads Firehorse, and Google's own checker passes it on every build.
 
 Connect the MCP server, and your agent looks up real components and tokens instead of inventing markup. In Claude Code: `claude mcp add firehorse -- npx -y firehorse-mcp`. Other clients run `npx -y firehorse-mcp`.
 
-Every component has a stable ID: `CHP-1.3` always means "filled chip with an icon". An agent reads [`agent/system.md`](https://github.com/rascode/firehorse/blob/main/namespaces/firehorse/core/agent/system.md) first, looks the ID up in [`agent/index.md`](https://github.com/rascode/firehorse/blob/main/namespaces/firehorse/core/agent/index.md), and opens only that family's file. [firehorse.design/llms.txt](https://firehorse.design/llms.txt) maps the rest.
+Every component has a stable ID: `CHP-1.3` always means "filled chip with an icon". An agent reads [`agent/system.md`](https://github.com/rascode/firehorse/blob/main/packages/firehorse/agent/system.md) first, looks the ID up in [`agent/index.md`](https://github.com/rascode/firehorse/blob/main/packages/firehorse/agent/index.md), and opens only that family's file. [firehorse.design/llms.txt](https://firehorse.design/llms.txt) maps the rest.
 
 ## More
 
 - **Browsers:** Chrome and Edge 123+, Firefox 128+, Safari 17.5+. `firehorse/compat.css` reaches back to Chrome 108, Firefox 115 and Safari 16.4.
 - **Size:** `firehorse.min.css` is 84 kB gzipped with every public component; the themes add 6 kB.
 - **Rules:** the [Rascode Infrastructure and Interface Guide (RIIG)](https://firehorse.design/guidelines/) holds the 80 rules, each citing its standard.
-- **What never changes without a major version:** [PUBLIC-API.md](https://github.com/rascode/firehorse/blob/main/namespaces/firehorse/core/PUBLIC-API.md).
+- **What never changes without a major version:** [PUBLIC-API.md](https://github.com/rascode/firehorse/blob/main/packages/firehorse/PUBLIC-API.md).
 - **Firehorse Pro** adds calendar pickers, a board and key fields, in early access at [firehorse.design/pro](https://firehorse.design/pro/).
 
 ## Contributing and license
 
-Report bugs and ideas in [GitHub issues](https://github.com/rascode/firehorse/issues). To work on Firehorse itself, read [CONTRIBUTING.md](https://github.com/rascode/firehorse/blob/main/namespaces/firehorse/core/CONTRIBUTING.md). From the repo root, `npm install` and `npm test` build and check everything.
+Report bugs and ideas in [GitHub issues](https://github.com/rascode/firehorse/issues). To work on Firehorse itself, read [CONTRIBUTING.md](https://github.com/rascode/firehorse/blob/main/packages/firehorse/CONTRIBUTING.md). From the repo root, `npm install` and `npm test` build and check everything.
 
 [MIT](https://github.com/rascode/firehorse/blob/main/LICENSE) © Rascode. Firehorse Pro carries its own license; see [firehorse.design/licensing](https://firehorse.design/licensing/).

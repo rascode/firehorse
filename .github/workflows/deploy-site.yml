@@ -17,7 +17,7 @@ jobs:
       # The whole site: docs pages, The Stable, email previews and generated JSON-LD.
       - run: npm run site -w firehorse
       - name: Deploy to Cloudflare Workers (static assets)
-        working-directory: namespaces/firehorse/core
+        working-directory: packages/firehorse
         run: npx wrangler@4 deploy
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.RASCODE__CLOUDFLARE_GOVERNANCE_API_TOKEN }}
