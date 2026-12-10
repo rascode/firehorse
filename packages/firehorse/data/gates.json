@@ -1,5 +1,5 @@
 {
-  "note": "Exported from Helm (firehorse.build_gates, page_templates, page_type_rules, pages, components, and the state and facet coverage views) by scripts/export-gates.mjs. Do not edit; change it in Helm.",
+  "note": "Exported from Helm (firehorse.build_gates, page_templates, page_type_rules, pages, components, and the state and facet coverage views) by tools/export-gates.mjs. Do not edit; change it in Helm.",
   "source": "helm",
   "gates": [
     {

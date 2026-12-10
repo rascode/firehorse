@@ -6,9 +6,9 @@ import { createHash } from "node:crypto";
 import { existsSync, readFileSync, readdirSync, rmSync } from "node:fs";
 import { join, dirname, relative } from "node:path";
 import { fileURLToPath } from "node:url";
-import { plan, classesIn, markupClasses, heldPackagePath, areaSheets, AREAS } from "../scripts/builds.mjs";
-import { stage } from "../scripts/pack-site.mjs";
-import { copiedFiles } from "../scripts/stage-tools.mjs";
+import { plan, classesIn, markupClasses, heldPackagePath, areaSheets, AREAS } from "../tools/builds.mjs";
+import { stage } from "../tools/pack-site.mjs";
+import { copiedFiles } from "../tools/stage-tools.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const errors = [];

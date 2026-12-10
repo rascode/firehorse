@@ -25,7 +25,7 @@
  *   value cube's height and the icon cube's square; the inset, inner gap, text and icon follow the same rail.
  *   There are no size classes. A component that needs a cube of its own size sets --fh-cube-size (the sidebar,
  *   the crumb trail and the metric tiles do).
- * Spacing reads tokens only (scripts/lint.mjs, SPACING_STRICT).
+ * Spacing reads tokens only (tools/lint.mjs, SPACING_STRICT).
  *
  * Knobs: --fh-cube-size (the height, and the icon cube's side), --fh-cube-radius, --fh-cube-text,
  *   --fh-cube-max (the widest a value cube gets before it ellipses), --_cube (the colour).

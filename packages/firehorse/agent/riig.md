@@ -29,7 +29,7 @@ Required facets must all match; optional never gates. Resolve: `npm run lint -- 
 | Helm SSOT | http://helm.rascode.local/firehorse/riig |
 | Export | `data/riig-rules.json` (also `/riig-rules.json` on the site) |
 | Human page | http://firehorse.rascode.local/guidelines/ (generated from export) |
-| l(int)ers | `scripts/linters/` — `npm run lint` |
+| l(int)ers | `tools/linters/` — `npm run lint` |
 
 ## Copy on one row
 

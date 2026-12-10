@@ -21,7 +21,7 @@ jobs:
       - name: Release notes are written
         # GitHub shows the commit message (with its attribution lines) when a release has no notes,
         # so every release needs its own notes file, written for people who use Firehorse.
-        run: test -s "packages/firehorse/release-notes/${GITHUB_REF_NAME}.md" || (echo "Write packages/firehorse/release-notes/${GITHUB_REF_NAME}.md first." && exit 1)
+        run: test -s "packages/firehorse/docs/release-notes/${GITHUB_REF_NAME}.md" || (echo "Write packages/firehorse/docs/release-notes/${GITHUB_REF_NAME}.md first." && exit 1)
       - name: Tag matches every package version
         run: |
           for pkg in packages/firehorse packages/firehorse-tokens packages/firehorse-js packages/firehorse-data packages/firehorse-react packages/firehorse-cli packages/firehorse-mcp; do
@@ -52,7 +52,7 @@ jobs:
             if [ "$name" = "firehorse" ]; then
               # npm gets the finished parts only: the staged public package (no dist/full, no admin CSS, no held source).
               dir="$RUNNER_TEMP/firehorse-public"
-              (cd "$pkg" && node -e 'import("./scripts/pack-site.mjs").then((m) => m.stage(process.argv[1]))' "$dir")
+              (cd "$pkg" && node -e 'import("./tools/pack-site.mjs").then((m) => m.stage(process.argv[1]))' "$dir")
               flags="--ignore-scripts" # npm test above already built and checked it
             fi
             (cd "$dir" && npm publish --access public --provenance --tag "$TAG" $flags)
@@ -63,7 +63,7 @@ jobs:
       - name: GitHub release with the written notes
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
-          notes="packages/firehorse/release-notes/${GITHUB_REF_NAME}.md"
+          notes="packages/firehorse/docs/release-notes/${GITHUB_REF_NAME}.md"
           pre=""; [[ "${GITHUB_REF_NAME}" == *-* ]] && pre="--prerelease"
           if gh release view "${GITHUB_REF_NAME}" >/dev/null 2>&1; then
             gh release edit "${GITHUB_REF_NAME}" --notes-file "$notes"

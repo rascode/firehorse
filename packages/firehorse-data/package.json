@@ -43,7 +43,7 @@
     "LICENSE"
   ],
   "scripts": {
-    "stage": "node ../firehorse/scripts/stage-tools.mjs .",
+    "stage": "node ../firehorse/tools/stage-tools.mjs .",
     "prepack": "npm run stage"
   }
 }

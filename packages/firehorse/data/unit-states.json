@@ -1,5 +1,5 @@
 {
-  "note": "Every public unit's states, exported from Helm (firehorse.unit_state_coverage, unit_effective_facets, component_states, facet_state_aria) by scripts/export-states.mjs. A unit's state is [key, requirement, coverage, drawn by, facets asking]. Do not edit; change it in Helm.",
+  "note": "Every public unit's states, exported from Helm (firehorse.unit_state_coverage, unit_effective_facets, component_states, facet_state_aria) by tools/export-states.mjs. A unit's state is [key, requirement, coverage, drawn by, facets asking]. Do not edit; change it in Helm.",
   "catalog": [
     {
       "key": "default",

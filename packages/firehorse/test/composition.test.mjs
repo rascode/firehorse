@@ -1,9 +1,9 @@
-// Composition rules M1 to M10 (scripts/composition.mjs) catch what they say they catch, and the built Index carries
+// Composition rules M1 to M10 (tools/composition.mjs) catch what they say they catch, and the built Index carries
 // layer, transparent, slots and compositions. Run: node test/composition.test.mjs   (part of npm test)
 import { readFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { readComposition, compose, guard, lintFireKit, layerOf, RANK } from "../scripts/composition.mjs";
+import { readComposition, compose, guard, lintFireKit, layerOf, RANK } from "../tools/composition.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const fails = [];

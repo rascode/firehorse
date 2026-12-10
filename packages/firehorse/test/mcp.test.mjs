@@ -22,7 +22,7 @@ const parse = (result) => {
 const transport = new StdioClientTransport({
   command: process.execPath,
   // Installed: through the npm link in node_modules/.bin, the way npx starts it.
-  args: [installed ? join(installed, "../.bin/firehorse-mcp") : join(root, "mcp/server.mjs")],
+  args: [installed ? join(installed, "../.bin/firehorse-mcp") : join(root, "tools/mcp/server.mjs")],
   cwd: installed ?? root,
   stderr: "pipe",
 });

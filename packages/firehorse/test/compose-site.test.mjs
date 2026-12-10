@@ -4,7 +4,7 @@
 //     naming the template it was composed from (data-fh-template, data-fh-tpl);
 //   - no element outside a stage wears a TPL class (the family is held);
 //   - the first body section starts one section gap below the composed shell (no doubled gap under the nav).
-// Serves ../../apps/site/dist itself (build it first: npm run build && node scripts/site.mjs).
+// Serves ../../apps/site/dist itself (build it first: npm run build && node tools/site.mjs).
 //   node test/compose-site.test.mjs [--shots <dir>] [--label <name>]
 //   --shots  write each page at 1440 and 390 into <dir> as <slug>-<label>.png and <slug>-<label>-390.png
 //            (label defaults to "after")

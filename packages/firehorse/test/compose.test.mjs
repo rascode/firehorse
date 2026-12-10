@@ -7,11 +7,11 @@
 //   - a Level 3 page, whose template has no item path, falls back to today's fh-section opener with a warning,
 //     and check-gates reports it under page-template without failing.
 //   node test/compose.test.mjs
-import { assemble, render, composeShell, pageTemplates, loadTpls, tplOfItem } from "../scripts/pages.mjs";
-import { checkGates, censusOf, regionGaps } from "../scripts/check-gates.mjs";
-import { resolvePages } from "../scripts/page-resolve.mjs";
-import { crumbNav } from "../scripts/levels.mjs";
-import { emptyState } from "../scripts/unit-page.mjs";
+import { assemble, render, composeShell, pageTemplates, loadTpls, tplOfItem } from "../tools/pages.mjs";
+import { checkGates, censusOf, regionGaps } from "../tools/check-gates.mjs";
+import { resolvePages } from "../tools/page-resolve.mjs";
+import { crumbNav } from "../tools/levels.mjs";
+import { emptyState } from "../tools/unit-page.mjs";
 
 let failed = 0;
 const ok = (cond, msg) => { if (cond) console.log(`  ✓ ${msg}`); else { failed++; console.log(`  ✗ ${msg}`); } };

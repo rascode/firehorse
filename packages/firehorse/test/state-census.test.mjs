@@ -1,4 +1,4 @@
-// State census (ST1, idea #227): scripts/state-census.mjs maps the CSS and Index markup's states to the catalog,
+// State census (ST1, idea #227): tools/state-census.mjs maps the CSS and Index markup's states to the catalog,
 // flags what it cannot map, proposes facets from the facet_signal rules, and finds the ARIA rules' problems. Runs on
 // fixtures, then checks today's data/state-census.json is current.
 //   node test/state-census.test.mjs
@@ -7,7 +7,7 @@ import { spawnSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { ariaFindings, bemBlock, cssSelectors, facetSignals, markupStates, parseMarkup, selectorStates, signalRulesOf, stateAliasMap, stateCensus } from "../scripts/state-census.mjs";
+import { ariaFindings, bemBlock, cssSelectors, facetSignals, markupStates, parseMarkup, selectorStates, signalRulesOf, stateAliasMap, stateCensus } from "../tools/state-census.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const STATES = [
@@ -125,7 +125,7 @@ t("the census attaches CSS states to the owning family and markup states to the 
 });
 
 t("today's data/state-census.json is current", () => {
-  const r = spawnSync(process.execPath, [join(root, "scripts/state-census.mjs"), "--check"], { encoding: "utf8" });
+  const r = spawnSync(process.execPath, [join(root, "tools/state-census.mjs"), "--check"], { encoding: "utf8" });
   assert.equal(r.status, 0, r.stderr);
 });
 

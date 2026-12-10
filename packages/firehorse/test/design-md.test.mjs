@@ -1,4 +1,4 @@
-// DESIGN.md: both copies are what Helm's definition and Firehorse's data give (scripts/design-md.mjs --check: order,
+// DESIGN.md: both copies are what Helm's definition and Firehorse's data give (tools/design-md.mjs --check: order,
 // missing sections, references), and Google's own linter finds no error and no warning in either copy (bad token
 // values, broken token or file references, a section out of order).
 import { execFileSync } from "node:child_process";
@@ -9,7 +9,7 @@ import { fileURLToPath } from "node:url";
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 
 const cli = toPath(import.meta.resolve("@google/design.md"));
-execFileSync(process.execPath, [join(root, "scripts/design-md.mjs"), "--check"], { stdio: "inherit" });
+execFileSync(process.execPath, [join(root, "tools/design-md.mjs"), "--check"], { stdio: "inherit" });
 const errors = [];
 for (const file of [join(root, "DESIGN.md"), join(root, "../../DESIGN.md")]) {
   let out;

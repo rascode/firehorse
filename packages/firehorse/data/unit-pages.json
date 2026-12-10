@@ -1,5 +1,5 @@
 {
-  "note": "Every public unit's page data from Helm (firehorse.components, unit_chain, unit_effective_facets, lever_bindings, levers, component_tokens, compositions, slots, variant_versions, riig_rule_examples), exported by scripts/export-unit-pages.mjs for the unit page template (scripts/unit-page.mjs). Each fact is stored once, on the unit that owns it: a unit's levers are the bindings on it and its chain, its tokens those of tokens_from. A facet is [key, from unit, source]; a binding [lever, required]; a token row [element, property, token]; a part [child, slot]; a version [version, change, date, note]. Do not edit; change it in Helm.",
+  "note": "Every public unit's page data from Helm (firehorse.components, unit_chain, unit_effective_facets, lever_bindings, levers, component_tokens, compositions, slots, variant_versions, riig_rule_examples), exported by tools/export-unit-pages.mjs for the unit page template (tools/unit-page.mjs). Each fact is stored once, on the unit that owns it: a unit's levers are the bindings on it and its chain, its tokens those of tokens_from. A facet is [key, from unit, source]; a binding [lever, required]; a token row [element, property, token]; a part [child, slot]; a version [version, change, date, note]. Do not edit; change it in Helm.",
   "examples": {
     "riig.edges.card_anatomy": [
       {

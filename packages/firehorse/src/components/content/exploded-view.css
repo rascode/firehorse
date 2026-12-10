@@ -5,7 +5,7 @@
  * are ghosted plates. Each layer has a dot-and-line callout card on the end side. Pick a callout (or click a plate)
  * and that layer is selected: it lifts and slides toward the start, a line sweeps across it once, its callout line
  * draws in, a pill on the start side names it, and the other ghosted layers dim. Every part page on the Firehorse
- * site draws one (scripts/specimen.mjs). Built from parts: the rendered layer holds any live component (stage slot).
+ * site draws one (tools/specimen.mjs). Built from parts: the rendered layer holds any live component (stage slot).
  *
  *   <section class="fh-exploded" data-fh="XPL-1.1" aria-label="Exploded view of the Button">
  *     <header class="fh-exploded__head"><p class="fh-exploded__title">Exploded view</p>

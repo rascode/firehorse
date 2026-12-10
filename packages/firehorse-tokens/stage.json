@@ -4,7 +4,7 @@
     "dist/tokens.resolver.json": "dist/tokens.resolver.json",
     "dist/index.js": "dist/tokens.js",
     "dist/index.d.ts": "dist/tokens.d.ts",
-    "dist/resolve.js": "scripts/tokens-resolve.mjs"
+    "dist/resolve.js": "tools/tokens-resolve.mjs"
   },
   "types": true
 }

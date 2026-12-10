@@ -5,7 +5,7 @@ import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { spawnSync } from "node:child_process";
-import { sitePages, assemble, render, pageTemplates } from "../scripts/pages.mjs";
+import { sitePages, assemble, render, pageTemplates } from "../tools/pages.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 let failed = 0;
@@ -14,7 +14,7 @@ const ok = (cond, msg) => { if (cond) console.log(`  ✓ ${msg}`); else { failed
 const dist = join(root, "../../apps/site/dist");
 if (!existsSync(join(dist, "index.html"))) {
   console.log("outside-pages: building ../../apps/site/dist (minimal)");
-  const code = spawnSync("node", ["scripts/site.mjs"], { cwd: root, stdio: "inherit" }).status;
+  const code = spawnSync("node", ["tools/site.mjs"], { cwd: root, stdio: "inherit" }).status;
   if (code) process.exit(code);
 }
 
@@ -45,8 +45,8 @@ const stablePaths = ["/stable/", ...posts.map((f) => {
   const slug = fm.match(/^slug:\s*(.*)$/m)?.[1]?.trim() ?? f.replace(/\.md$/, "");
   return `/stable/${slug}/`;
 })];
-const { readIndex } = await import("../scripts/specimen.mjs");
-const { levels } = await import("../scripts/levels.mjs");
+const { readIndex } = await import("../tools/specimen.mjs");
+const { levels } = await import("../tools/levels.mjs");
 const list = sitePages();
 const known = new Set(list.map((p) => p.path));
 const categories = (readIndex()?.families ?? []).map((f) => f.page).filter((p) => known.has(p));

@@ -1,11 +1,11 @@
 // Packs the Firehorse packages into one folder the way npm publish packs them, for the tests that install or
-// lint the tarballs: firehorse from its staged public copy (scripts/pack-site.mjs stage()), the others from their
+// lint the tarballs: firehorse from its staged public copy (tools/pack-site.mjs stage()), the others from their
 // folders (prepack stages their files). firehorse-react is built first, as its prepublishOnly does.
 import { execFileSync } from "node:child_process";
 import { mkdirSync, readdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { stage } from "../scripts/pack-site.mjs";
+import { stage } from "../tools/pack-site.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const npm = (args, cwd) => execFileSync("npm", args, { cwd, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] });

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Pageless families (relay fh-family-pages): every one has a generated category family page, drawn from the canvas
-// unit template (scripts/unit-canvas.mjs, #237), whose live examples and lever preview pass axe (state drawables are
+// unit template (tools/unit-canvas.mjs, #237), whose live examples and lever preview pass axe (state drawables are
 // covered by test/states-site.test.mjs --all).
 import http from "node:http";
 import { createReadStream, existsSync, readFileSync, statSync } from "node:fs";
@@ -8,8 +8,8 @@ import { dirname, extname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
 import { chromium } from "playwright";
-import { PAGELESS_FAMILY_IDS } from "../scripts/pageless-families.mjs";
-import { categoryFamilyPath } from "../scripts/families.mjs";
+import { PAGELESS_FAMILY_IDS } from "../tools/pageless-families.mjs";
+import { categoryFamilyPath } from "../tools/families.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const dist = join(root, "../../apps/site/dist");

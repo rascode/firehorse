@@ -1,5 +1,5 @@
 {
-  "note": "The most each built file may weigh, gzipped (level 9), in kB of 1,000 bytes. scripts/size.mjs measures the build against these on every npm test and writes the measured size of firehorse.min.css and themes.css into the README. Raise a budget only on purpose, in the same pull request as the growth, and say why.",
+  "note": "The most each built file may weigh, gzipped (level 9), in kB of 1,000 bytes. tools/size.mjs measures the build against these on every npm test and writes the measured size of firehorse.min.css and themes.css into the README. Raise a budget only on purpose, in the same pull request as the growth, and say why.",
   "files": {
     "dist/firehorse.min.css": 88,
     "dist/firehorse.compat.min.css": 92,

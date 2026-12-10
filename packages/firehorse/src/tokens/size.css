@@ -20,11 +20,11 @@
  * Layouts read --fh-density-pad-block, --fh-density-pad-inline, --fh-density-gap.
  * Spacers: --fh-spacer-<xs..xl>-<compress|standard|spacious> (fifteen, each a step of the space scale) and
  * --fh-spacer (the one in effect). Every inset, gap and margin a part sets reads a space, size, density or spacer
- * token, never a raw length (scripts/lint.mjs checks).
+ * token, never a raw length (tools/lint.mjs checks).
  *
  * Width tiers (measured on containers, never the screen): Compact under 30rem, Narrow 30 to 48rem, Regular 48 to
  * 64rem, Wide 64 to 80rem, Expanded from 80rem. CSS can't read a variable inside a container condition, so a
- * container query writes the width itself and may only use 30rem, 48rem, 64rem or 80rem (scripts/lint.mjs). The
+ * container query writes the width itself and may only use 30rem, 48rem, 64rem or 80rem (tools/lint.mjs). The
  * --fh-tier-* tokens carry the same widths for scripts and docs.
  * Named containers: fh-page, fh-region, fh-panel, fh-card, fh-tbl. Small parts are never containers.
  * Touch: under (pointer: coarse) a control keeps its look and its hit area grows to --fh-tap-target (44px).

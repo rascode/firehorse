@@ -1,5 +1,5 @@
 {
-"note": "Every state the Firehorse CSS and Index markup express, mapped to the catalog in Helm, with each unit's facet signals and ARIA findings. A row's markup_from is the unit whose Index markup draws it. Written by scripts/state-census.mjs; Helm loads it (scripts/state-census.mts). Do not edit.",
+"note": "Every state the Firehorse CSS and Index markup express, mapped to the catalog in Helm, with each unit's facet signals and ARIA findings. A row's markup_from is the unit whose Index markup draws it. Written by tools/state-census.mjs; Helm loads it (tools/state-census.mts). Do not edit.",
 "counts": {"css_files":173,"state_selectors":696,"rows":1485,"units":968,"by_group":{"interaction":1395,"validation":27,"data":43,"progress":9,"content":6,"motion":1,"lifecycle":4},"aria":{"describedby":23,"errormessage":13,"live_regions":100,"menus":41,"menuitems":140}},
 "rows": [
 {"unit_id":"ACC","state_key":"default","selectors":[],"css_files":[],"observed":["index"],"markup_from":"ACC"},

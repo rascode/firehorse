@@ -1,7 +1,7 @@
-// Firehorse's RIIG probes (scripts/riig-probes.mjs) never pass a rule they could not run, and report what they find.
+// Firehorse's RIIG probes (tools/riig-probes.mjs) never pass a rule they could not run, and report what they find.
 // Run: node test/riig-probes.test.mjs   (part of npm test)
-import { measureLayout } from "../scripts/riig-layout-probe.mjs";
-import { firehorseProbes } from "../scripts/riig-probes.mjs";
+import { measureLayout } from "../tools/riig-layout-probe.mjs";
+import { firehorseProbes } from "../tools/riig-probes.mjs";
 
 const fails = [];
 const expect = (ok, msg) => { if (!ok) fails.push(msg); };

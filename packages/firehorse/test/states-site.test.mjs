@@ -7,7 +7,7 @@
 //     aria-errormessage, with aria-invalid="true";
 //   - a forced pseudo-class state draws (the hover stage's label differs from the default stage's);
 //   - axe-core finds no violation on any Field state stage.
-// Serves ../../apps/site/dist itself (build it first: npm run build && node scripts/gen-index.mjs && node scripts/site.mjs).
+// Serves ../../apps/site/dist itself (build it first: npm run build && node tools/gen-index.mjs && node tools/site.mjs).
 //   node test/states-site.test.mjs [--shots <dir>] [--all]
 //   --shots  write the Field page at 1440 and at 390 (mobile) into <dir>
 //   --all    run axe on every unit page with a States section and print the violation count per unit

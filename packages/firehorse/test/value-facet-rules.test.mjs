@@ -5,9 +5,9 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { buildCssContext } from "../scripts/linters/css-context.mjs";
-import { runCheck } from "../scripts/linters/checks.mjs";
-import { resolveEffectiveRiigOffline, valueFacetsOf } from "../scripts/linters/facets-data.mjs";
+import { buildCssContext } from "../tools/linters/css-context.mjs";
+import { runCheck } from "../tools/linters/checks.mjs";
+import { resolveEffectiveRiigOffline, valueFacetsOf } from "../tools/linters/facets-data.mjs";
 import * as values from "../src/js/values.js";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");

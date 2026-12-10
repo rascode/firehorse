@@ -20,25 +20,25 @@
   ],
   "type": "module",
   "bin": {
-    "firehorse-mcp": "mcp/server.mjs"
+    "firehorse-mcp": "tools/mcp/server.mjs"
   },
   "files": [
-    "mcp/server.mjs",
-    "check/check.mjs",
-    "scripts/audit.mjs",
-    "scripts/conformance.mjs",
-    "scripts/dom.mjs",
-    "scripts/linters/checks.mjs",
-    "scripts/linters/css-context.mjs",
-    "scripts/linters/tests-of.mjs",
-    "scripts/match.mjs",
-    "scripts/package-root.mjs",
-    "scripts/read-index.mjs",
+    "tools/mcp/server.mjs",
+    "tools/check/check.mjs",
+    "tools/audit.mjs",
+    "tools/conformance.mjs",
+    "tools/dom.mjs",
+    "tools/linters/checks.mjs",
+    "tools/linters/css-context.mjs",
+    "tools/linters/tests-of.mjs",
+    "tools/match.mjs",
+    "tools/package-root.mjs",
+    "tools/read-index.mjs",
     "README.md",
     "LICENSE"
   ],
   "scripts": {
-    "stage": "node ../firehorse/scripts/stage-tools.mjs .",
+    "stage": "node ../firehorse/tools/stage-tools.mjs .",
     "prepack": "npm run stage"
   },
   "dependencies": {

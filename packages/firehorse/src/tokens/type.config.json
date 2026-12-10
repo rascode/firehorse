@@ -1,5 +1,5 @@
 {
-  "$comment": "The Firehorse type system. scripts/gen-type.mjs writes src/tokens/type.css (the ladder and the role tokens) and src/base/type.css (one class per role) from this file. Another design system gets its own type system by changing the scale and the roles here, or by setting type.scale and type.roles in a theme file.",
+  "$comment": "The Firehorse type system. tools/gen-type.mjs writes src/tokens/type.css (the ladder and the role tokens) and src/base/type.css (one class per role) from this file. Another design system gets its own type system by changing the scale and the roles here, or by setting type.scale and type.roles in a theme file.",
   "scale": {
     "base": 1,
     "textRatio": 1.125,

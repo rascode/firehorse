@@ -1,4 +1,4 @@
-// Build gates (migrations 515, 516): scripts/check-gates.mjs passes on today's data/gates.json, pages on disk and
+// Build gates (migrations 515, 516): tools/check-gates.mjs passes on today's data/gates.json, pages on disk and
 // page census, and fails on a fixture with a live page that resolves to no template, a page on disk Helm does
 // not list and a live family with no semantic type. Templates resolve by depth in the level tree, else by page
 // type: the page's own source, else the first path rule, else Article.
@@ -8,7 +8,7 @@ import { spawnSync } from "node:child_process";
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { censusOf, checkGates, diskPages, globMatch, resolvePages } from "../scripts/check-gates.mjs";
+import { censusOf, checkGates, diskPages, globMatch, resolvePages } from "../tools/check-gates.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const today = JSON.parse(readFileSync(join(root, "data/gates.json"), "utf8"));
@@ -125,7 +125,7 @@ t("state-coverage and facet-coverage warn now: every gap is reported, none fails
 });
 
 t("the script exits 1 with one line per problem on the fixture, 0 on today's export", () => {
-  const ok = spawnSync(process.execPath, [join(root, "scripts/check-gates.mjs")], { encoding: "utf8" });
+  const ok = spawnSync(process.execPath, [join(root, "tools/check-gates.mjs")], { encoding: "utf8" });
   assert.equal(ok.status, 0, ok.stderr);
   const dir = join(root, "test/.gates-fixture");
   mkdirSync(dir, { recursive: true });
@@ -133,7 +133,7 @@ t("the script exits 1 with one line per problem on the fixture, 0 on today's exp
   const fixture = allFail({ ...today, templates: today.templates.filter((x) => x.depth !== 4),
     components: [...today.components.filter((c) => c.semantic_type_key), { id: "ZZZ", name: "Fixture", status: "live", layer: "component", semantic_type_key: null }] });
   writeFileSync(file, JSON.stringify(fixture));
-  const bad = spawnSync(process.execPath, [join(root, "scripts/check-gates.mjs"), "--gates", file], { encoding: "utf8" });
+  const bad = spawnSync(process.execPath, [join(root, "tools/check-gates.mjs"), "--gates", file], { encoding: "utf8" });
   rmSync(dir, { recursive: true, force: true });
   assert.equal(bad.status, 1);
   assert.match(bad.stderr, /check-gates: \d+ problem\(s\)\n  page-template: \/[^\n]* is at Level 4, which has no template[^]*\n  component-semantic-type: ZZZ /);
@@ -142,5 +142,5 @@ t("the script exits 1 with one line per problem on the fixture, 0 on today's exp
 
 console.log(`gates: ${n} tests pass`);
 
-// The class-conformance gate's own tests (scripts/conformance.mjs), run with the other gates.
+// The class-conformance gate's own tests (tools/conformance.mjs), run with the other gates.
 await import("./conformance.test.mjs");

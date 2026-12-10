@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Unit pages tell the whole story (ST3, idea #227), drawn from the canvas unit template (#237, R5: the live canvas
-// Chip boards, scripts/unit-canvas.mjs): the Field page, in a real browser, on the built site.
+// Chip boards, tools/unit-canvas.mjs): the Field page, in a real browser, on the built site.
 //   - the hero (header region) and the seven sections, most used first (Variants, Code, Customize, States, Rules,
 //     Where it's used, About; Rascode, 2026-11-28);
 //   - the interface pair inside Code, API then MCP, and the code panel's API and MCP tabs;
@@ -9,7 +9,7 @@
 //   - the page's JSON (/segments/fields/FLD.json) matching what the page shows;
 //   - the levers reaching the live specimens;
 //   - axe-core finds no violation in the template (the failing examples, inert by design, are left out).
-// Serves ../../apps/site/dist itself (build it first: npm run build && node scripts/gen-index.mjs && node scripts/site.mjs).
+// Serves ../../apps/site/dist itself (build it first: npm run build && node tools/gen-index.mjs && node tools/site.mjs).
 //   node test/unit-pages-site.test.mjs [--shots <dir>]
 //   --shots  write the Field page at 1440 and at 390 (mobile) into <dir>
 import http from "node:http";

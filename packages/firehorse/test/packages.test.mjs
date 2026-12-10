@@ -9,7 +9,7 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { packAll } from "./pack.mjs";
-import { tscBin } from "../scripts/stage-tools.mjs";
+import { tscBin } from "../tools/stage-tools.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const errors = [];

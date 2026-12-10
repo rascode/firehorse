@@ -3,7 +3,7 @@
  * The build appends these to the built sheets in dist/, so sites using dist/ get them unchanged. The source
  * entries (firehorse.css, admin/admin.css) leave them out, so Turbopack and Lightning CSS can read Firehorse's
  * source. Every rule here has a fallback that works without it (the enhancer, or data-active="true").
- * scripts/check-edge.mjs fails the lint if such syntax appears anywhere else in src/.
+ * tools/check-edge.mjs fails the lint if such syntax appears anywhere else in src/.
  */
 
 @import "./dock.edge.css";

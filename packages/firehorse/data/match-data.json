@@ -1,5 +1,5 @@
 {
-  "note": "Public match data for firehorse-match and match_component, written from data/gates.json and data/riig-rules.json by scripts/export-match-data.mjs. Live families only. Do not edit; change it in Helm.",
+  "note": "Public match data for firehorse-match and match_component, written from data/gates.json and data/riig-rules.json by tools/export-match-data.mjs. Live families only. Do not edit; change it in Helm.",
   "policy": "required_facets_all_match; optional_boost_only",
   "exempt_facets": [
     "segments.kind.layout"

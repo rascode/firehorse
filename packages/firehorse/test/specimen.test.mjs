@@ -1,15 +1,15 @@
-// Specimen pages (scripts/specimen.mjs) and the stage rule (scripts/lint-site.mjs), on the public build that
+// Specimen pages (tools/specimen.mjs) and the stage rule (tools/lint-site.mjs), on the public build that
 // test/release.test.mjs leaves in site/dist. No browser. Run: node test/specimen.test.mjs   (part of npm test)
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { parse } from "../scripts/dom.mjs";
-import { isPublic, categoryOf, release, pageStatus, heldLinks } from "../scripts/release.mjs";
-import { SPECIMEN_CATEGORIES, specimenPath, hasSpecimen, stageMode, NARROW_STAGE, entriesOf } from "../scripts/specimen.mjs";
-import { catalogPath } from "../scripts/addresses.mjs";
-import { PAGELESS_FAMILY_IDS } from "../scripts/pageless-families.mjs";
-import { categoryFamilyPath } from "../scripts/families.mjs";
-import { stageViolations, lintSite, stageFrameViolations, demoStageFrameViolations, retiredSpecimenClasses } from "../scripts/lint-site.mjs";
+import { parse } from "../tools/dom.mjs";
+import { isPublic, categoryOf, release, pageStatus, heldLinks } from "../tools/release.mjs";
+import { SPECIMEN_CATEGORIES, specimenPath, hasSpecimen, stageMode, NARROW_STAGE, entriesOf } from "../tools/specimen.mjs";
+import { catalogPath } from "../tools/addresses.mjs";
+import { PAGELESS_FAMILY_IDS } from "../tools/pageless-families.mjs";
+import { categoryFamilyPath } from "../tools/families.mjs";
+import { stageViolations, lintSite, stageFrameViolations, demoStageFrameViolations, retiredSpecimenClasses } from "../tools/lint-site.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const dist = join(root, "../../apps/site/dist");
@@ -19,7 +19,7 @@ const expect = (ok, msg) => { if (!ok) errors.push(msg); };
 const walk = (d) => readdirSync(d).flatMap((f) => { const p = join(d, f); return statSync(p).isDirectory() ? walk(p) : f.endsWith(".html") ? [p] : []; });
 const fileOf = (path) => join(dist, path.replace(/^\//, ""), "index.html");
 const levels = JSON.parse(readFileSync(join(root, "data/levels.json"), "utf8"));
-// A family on a level has its family page there (scripts/families.mjs), not a specimen page.
+// A family on a level has its family page there (tools/families.mjs), not a specimen page.
 const familyPage = Object.fromEntries(levels.levels.flatMap((l) => (l.families ?? []).map((f) => [f.id, catalogPath(l.key, f)])));
 const attrs = (html, name) => [...html.matchAll(new RegExp(`\\s${name}="([^"]+)"`, "g"))].map((m) => m[1]);
 
@@ -174,7 +174,7 @@ for (const page of catGrids) {
 }
 // The stack pages (their card grids, the Drawer and Dropdown cards, the old-address map) left the site with
 // wave 1: their markup is an Index-only source (../../apps/site/src/index-sources), never published. A family on a level has
-// its family page at the level address instead (data/levels.json, scripts/families.mjs); Menus as rows (DRP)
+// its family page at the level address instead (data/levels.json, tools/families.mjs); Menus as rows (DRP)
 // sits on Components.
 for (const l of levels.levels) for (const f of l.families ?? []) {
   const path = catalogPath(l.key, f);

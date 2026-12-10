@@ -1,5 +1,5 @@
 {
- "note": "Every page the Firehorse build draws, with its depth in the level tree or the page type its source sets. Written by scripts/check-gates.mjs; Helm › Firehorse › Templates reads it. Do not edit.",
+ "note": "Every page the Firehorse build draws, with its depth in the level tree or the page type its source sets. Written by tools/check-gates.mjs; Helm › Firehorse › Templates reads it. Do not edit.",
  "pages": [
   {
    "path": "/",

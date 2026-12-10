@@ -1,4 +1,4 @@
-// dist/tokens.json and dist/tokens.resolver.json (W3C Design Tokens format 2025.10, scripts/tokens-dtcg.mjs):
+// dist/tokens.json and dist/tokens.resolver.json (W3C Design Tokens format 2025.10, tools/tokens-dtcg.mjs):
 // both validate against the official 2025.10 JSON schemas (vendored in test/dtcg, see SOURCE.md); the file keeps the
 // format's rules (names, $ keys, value shapes per type); every alias resolves (in the file and in every resolver
 // context); the token count holds; and Style Dictionary builds CSS from the file plus each resolver context whose
@@ -9,8 +9,8 @@ import { fileURLToPath } from "node:url";
 import Ajv from "ajv";
 import StyleDictionary from "style-dictionary";
 import { chromium } from "playwright";
-import { EXT, FORMAT_SCHEMA, RESOLVER_SCHEMA, flattenDtcg } from "../scripts/tokens-dtcg.mjs";
-import { resolveTokens } from "../scripts/tokens-resolve.mjs";
+import { EXT, FORMAT_SCHEMA, RESOLVER_SCHEMA, flattenDtcg } from "../tools/tokens-dtcg.mjs";
+import { resolveTokens } from "../tools/tokens-resolve.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const doc = JSON.parse(readFileSync(join(root, "dist/tokens.json"), "utf8"));

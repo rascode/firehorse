@@ -5,8 +5,8 @@ import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { pages, indexSources } from "../scripts/pages.mjs";
-import { isPublic, pageStatus, familiesIn, liveFieldTypes, heldPagePaths } from "../scripts/release.mjs";
+import { pages, indexSources } from "../tools/pages.mjs";
+import { isPublic, pageStatus, familiesIn, liveFieldTypes, heldPagePaths } from "../tools/release.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const dist = join(root, "../../apps/site/dist");
@@ -24,9 +24,9 @@ const heldPages = heldPagePaths(list);
 const fileOf = (dir, path) => join(dir, path.endsWith(".html") ? path.slice(1) : path.replace(/^\//, "") + "index.html");
 
 // --all: every page builds.
-for (const s of ["scripts/gen-index.mjs", "scripts/agent-docs.mjs", "scripts/patterns-docs.mjs"]) run(s);
+for (const s of ["tools/gen-index.mjs", "tools/agent-docs.mjs", "tools/patterns-docs.mjs"]) run(s);
 const allOut = join(dist, ".release-all");
-run("scripts/site.mjs", ["--all"], { FH_SITE_OUT: allOut });
+run("tools/site.mjs", ["--all"], { FH_SITE_OUT: allOut });
 for (const p of list) expect(existsSync(fileOf(allOut, p.path)), `--all: ${p.path} was not built`);
 for (const path of heldPages.filter((x) => x.endsWith(".html"))) expect(existsSync(fileOf(allOut, path)), `--all: ${path} was not built`);
 // Some built page shows a held demo, marked (the Actions page was the example until Cubes went live).
@@ -36,7 +36,7 @@ expect(held.length === 0 || marked, "--all: held demos carry data-fh-release");
 expect(existsSync(join(allOut, "audio")) && readdirSync(join(allOut, "audio")).some((f) => f.endsWith(".mp3")), "--all: ../../apps/site/src/audio/*.mp3 not copied");
 
 // The public build.
-run("scripts/site.mjs", ["--check"]);
+run("tools/site.mjs", ["--check"]);
 // Audio is held: its demo tracks stay out of the public site (unless Helm sets /audio/ live).
 if (pageStatus("/audio/", []) !== "live") expect(!existsSync(join(dist, "audio")), "public site serves ../../apps/site/src/audio (Audio is held)");
 const files = walk(dist).filter((f) => f.endsWith(".html"));

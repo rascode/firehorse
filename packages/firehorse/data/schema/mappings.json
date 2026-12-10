@@ -1,5 +1,5 @@
 {
-  "$comment": "Firehorse → Schema.org. Source of truth for scripts/schema.mjs and agent/schema.md. Components opt in with data-schema; nothing is published unless the visible content is real.",
+  "$comment": "Firehorse → Schema.org. Source of truth for tools/schema.mjs and agent/schema.md. Components opt in with data-schema; nothing is published unless the visible content is real.",
   "version": 1,
   "context": "https://schema.org",
   "page": [

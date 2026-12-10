@@ -1,5 +1,5 @@
 {
-  "note": "Approved dependencies for Firehorse core, the React adapter and Pro. scripts/check-deps.mjs fails the build on any package not listed here. The CSS itself has no dependencies: no CSS framework may be imported by src.",
+  "note": "Approved dependencies for Firehorse core, the React adapter and Pro. tools/check-deps.mjs fails the build on any package not listed here. The CSS itself has no dependencies: no CSS framework may be imported by src.",
   "approved": [
     {
       "name": "@modelcontextprotocol/sdk",
@@ -201,7 +201,7 @@
         "core"
       ],
       "role": "build",
-      "why": "The rule export (scripts/export-riig.mjs) fills platform name tokens such as {name.riig.short} from the names registry in Helm (ontology plan section 68.1); a dev dependency, never shipped",
+      "why": "The rule export (tools/export-riig.mjs) fills platform name tokens such as {name.riig.short} from the names registry in Helm (ontology plan section 68.1); a dev dependency, never shipped",
       "url": "https://github.com/rascode/platform/tree/main/packages/names"
     },
     {
@@ -210,7 +210,7 @@
         "core"
       ],
       "role": "build",
-      "why": "Writes firehorse-data's TypeScript types from its JSON schemas when the package is staged (scripts/stage-tools.mjs). Dev only",
+      "why": "Writes firehorse-data's TypeScript types from its JSON schemas when the package is staged (tools/stage-tools.mjs). Dev only",
       "url": "https://github.com/bcherny/json-schema-to-typescript"
     },
     {
@@ -221,7 +221,7 @@
         "mcp"
       ],
       "role": "runtime-tooling",
-      "why": "Parses HTML for the audit, the draft check, the Schema.org writer and the build (scripts/dom.mjs)",
+      "why": "Parses HTML for the audit, the draft check, the Schema.org writer and the build (tools/dom.mjs)",
       "url": "https://github.com/fb55/htmlparser2"
     },
     {
@@ -232,7 +232,7 @@
         "mcp"
       ],
       "role": "runtime-tooling",
-      "why": "CSS selectors over the parsed HTML (scripts/dom.mjs)",
+      "why": "CSS selectors over the parsed HTML (tools/dom.mjs)",
       "url": "https://github.com/fb55/css-select"
     },
     {
@@ -243,7 +243,7 @@
         "mcp"
       ],
       "role": "runtime-tooling",
-      "why": "Writes parsed HTML back out (scripts/dom.mjs)",
+      "why": "Writes parsed HTML back out (tools/dom.mjs)",
       "url": "https://github.com/fb55/dom-serializer"
     },
     {
@@ -254,7 +254,7 @@
         "mcp"
       ],
       "role": "runtime-tooling",
-      "why": "Decodes and escapes HTML entities in text and attributes (scripts/dom.mjs)",
+      "why": "Decodes and escapes HTML entities in text and attributes (tools/dom.mjs)",
       "url": "https://github.com/fb55/entities"
     },
     {

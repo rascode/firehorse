@@ -1,4 +1,4 @@
-// Matcher (idea #220, semantic facets T2): scripts/match.mjs ranks the components that can present a semantic
+// Matcher (idea #220, semantic facets T2): tools/match.mjs ranks the components that can present a semantic
 // type. Fixtures for a value, a collection, a container and a layout (layout never matches a value), the
 // required/optional policy, stable order, the confidence bands T5 reads, today's exports and the CLI.
 //   node test/match.test.mjs
@@ -7,7 +7,7 @@ import { spawnSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { BANDS, bandOf, hasFacet, loadMatchData, matchComponents, resolveFacet } from "../scripts/match.mjs";
+import { BANDS, bandOf, hasFacet, loadMatchData, matchComponents, resolveFacet } from "../tools/match.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 let n = 0;
@@ -106,10 +106,10 @@ t("today's exports: entity_reference many lists DTB, TBL, LST first; every confi
 });
 
 t("CLI: firehorse-match entity_reference --many", () => {
-  const run = spawnSync(process.execPath, [join(root, "scripts/match.mjs"), "entity_reference", "--many", "--json"], { encoding: "utf8" });
+  const run = spawnSync(process.execPath, [join(root, "tools/match.mjs"), "entity_reference", "--many", "--json"], { encoding: "utf8" });
   assert.equal(run.status, 0, run.stderr);
   assert.deepEqual(JSON.parse(run.stdout).matches.slice(0, 3).map((m) => m.id), ["DTB", "TBL", "LST"]);
-  assert.equal(spawnSync(process.execPath, [join(root, "scripts/match.mjs")], { encoding: "utf8" }).status, 1, "no type is a usage error");
+  assert.equal(spawnSync(process.execPath, [join(root, "tools/match.mjs")], { encoding: "utf8" }).status, 1, "no type is a usage error");
 });
 
 t("public data/match-data.json (T7) ranks exactly as the full exports, and names no held family", () => {

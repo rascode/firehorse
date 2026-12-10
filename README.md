@@ -89,7 +89,7 @@ Every component has a stable ID: `CHP-1.3` always means "filled chip with an ico
 - **Browsers:** Chrome and Edge 123+, Firefox 128+, Safari 17.5+. `firehorse/compat.css` reaches back to Chrome 108, Firefox 115 and Safari 16.4.
 - **Size:** `firehorse.min.css` is 84 kB gzipped with every public component; the themes add 6 kB.
 - **Rules:** the [Rascode Infrastructure and Interface Guide (RIIG)](https://firehorse.design/guidelines/) holds the 80 rules, each citing its standard.
-- **What never changes without a major version:** [PUBLIC-API.md](https://github.com/rascode/firehorse/blob/main/packages/firehorse/PUBLIC-API.md).
+- **What never changes without a major version:** [PUBLIC-API.md](https://github.com/rascode/firehorse/blob/main/packages/firehorse/docs/PUBLIC-API.md).
 - **Firehorse Pro** adds calendar pickers, a board and key fields, in early access at [firehorse.design/pro](https://firehorse.design/pro/).
 
 ## Contributing and license

@@ -1,4 +1,4 @@
-// Class conformance (idea #220, semantic facets T5): scripts/conformance.mjs on a fixture page with one
+// Class conformance (idea #220, semantic facets T5): tools/conformance.mjs on a fixture page with one
 // non-Firehorse class in each band (strong 0.90 and above assigned, fair 0.80 to 0.90 provisional, weak below
 // 0.80 queued), over fixture match data so the bands do not move with Helm. Then today's report, when the site
 // has been built: every finding carries the status its band gives it.
@@ -10,8 +10,8 @@ import { fileURLToPath } from "node:url";
 import {
   STATUS_OF_BAND, auditPages, bemOf, blockProposals, blocksOf, classesOfCss, elementsOf, groupSummary, isPublic, isShortPrefix, nameScore,
   parseClass, pathOfFile, scanPages, summarize, unitsOf,
-} from "../scripts/conformance.mjs";
-import { matchDataFromExports } from "../scripts/match.mjs";
+} from "../tools/conformance.mjs";
+import { matchDataFromExports } from "../tools/match.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 let n = 0;
