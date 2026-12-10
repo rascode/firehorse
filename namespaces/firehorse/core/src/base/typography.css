@@ -1,0 +1,148 @@
+/*
+ * Firehorse — typography beyond the roles.
+ * The roles themselves (fh-display-1 to 3, fh-h1 to fh-h6, fh-subtitle-1 and 2, fh-body-lg, fh-body,
+ * fh-body-sm, fh-caption, fh-fine, fh-overline, fh-label, fh-meta, fh-quote, fh-pull-quote, fh-code,
+ * fh-figure, fh-stat, fh-signature) are generated into src/base/type.css from src/tokens/type.config.json.
+ * This file holds what reads those roles: code blocks, colour helpers and long-form prose.
+ */
+
+@layer fh.base {
+  /* Inline code sits in the line around it, a step smaller in proportion. */
+  .fh-code {
+    font-size: 0.92em;
+  }
+
+  /* A code block: the code role at its own size, in an etched panel. */
+  .fh-code-block {
+    margin: 0;
+    padding: var(--fh-space-6);
+    border: var(--fh-border-thin) var(--fh-card-border-style, dashed) var(--fh-color-etch);
+    border-radius: var(--fh-radius-md);
+    overflow-x: auto;
+    font-family: var(--fh-type-code-family);
+    font-size: var(--fh-type-code);
+    font-weight: var(--fh-type-code-weight);
+    line-height: var(--fh-type-code-leading);
+    letter-spacing: var(--fh-type-code-tracking);
+    color: var(--fh-type-code-color);
+  }
+
+  /* A block quotation's rule, and a pull quote's open mark. */
+  .fh-quote {
+    padding-inline-start: var(--fh-space-7);
+    border-inline-start: var(--fh-border-thin) var(--fh-card-border-style, dashed) var(--fh-color-etch);
+  }
+
+  /* Colour helpers for text that keeps its role but steps back. */
+  .fh-muted {
+    color: var(--fh-color-text-muted);
+  }
+
+  .fh-subtle {
+    color: var(--fh-color-text-subtle);
+  }
+
+  /* Long-form reading (articles, legal, docs): bare elements take the roles, so prose needs no classes.
+   * h1 to h6 read fh-h1 to fh-h6, p and li read body-lg (or --fh-prose-text), blockquote reads quote,
+   * code and pre read code, small reads fine, figcaption reads caption. The rhythm is in em, so it
+   * follows the prose's text size; each step is a knob: --fh-prose-text, --fh-prose-leading,
+   * --fh-prose-measure (42rem), --fh-prose-flow (between blocks, 1.15em), --fh-prose-section (above a
+   * heading, 2em), --fh-prose-after-head (under a heading, 0.65em), --fh-prose-indent (a list's indent,
+   * 1.25em), --fh-prose-item (between list items, 0.4em), --fh-prose-code-pad (inline code). */
+  .fh-prose {
+    --_flow: var(--fh-prose-flow, 1.15em);
+    --_section: var(--fh-prose-section, 2em);
+    --_after-head: var(--fh-prose-after-head, 0.65em);
+    --_indent: var(--fh-prose-indent, 1.25em);
+    --_item: var(--fh-prose-item, 0.4em);
+    --_code-pad: var(--fh-prose-code-pad, 0.1em 0.35em);
+
+    max-inline-size: var(--fh-prose-measure, 42rem);
+    font-family: var(--fh-type-body-lg-family);
+    font-size: var(--fh-prose-text, var(--fh-type-body-lg));
+    line-height: var(--fh-prose-leading, var(--fh-type-body-lg-leading));
+    letter-spacing: var(--fh-type-body-lg-tracking);
+    color: var(--fh-type-body-lg-color);
+
+    & > * + * {
+      margin-block-start: var(--_flow);
+    }
+
+    & :is(h1, h2, h3, h4, h5, h6) {
+      margin-block-start: var(--_section);
+      text-wrap: balance;
+    }
+
+    & :is(h1, h2, h3, h4, h5, h6):first-child {
+      margin-block-start: 0;
+    }
+
+    & :is(h1, h2, h3, h4, h5, h6) + * {
+      margin-block-start: var(--_after-head);
+    }
+
+    & h1 { font: var(--fh-type-h1-weight) var(--fh-type-h1) / var(--fh-type-h1-leading) var(--fh-type-h1-family); letter-spacing: var(--fh-type-h1-tracking); color: var(--fh-type-h1-color); }
+    & h2 { font: var(--fh-type-h2-weight) var(--fh-type-h2) / var(--fh-type-h2-leading) var(--fh-type-h2-family); letter-spacing: var(--fh-type-h2-tracking); color: var(--fh-type-h2-color); }
+    & h3 { font: var(--fh-type-h3-weight) var(--fh-type-h3) / var(--fh-type-h3-leading) var(--fh-type-h3-family); letter-spacing: var(--fh-type-h3-tracking); color: var(--fh-type-h3-color); }
+    & h4 { font: var(--fh-type-h4-weight) var(--fh-type-h4) / var(--fh-type-h4-leading) var(--fh-type-h4-family); letter-spacing: var(--fh-type-h4-tracking); color: var(--fh-type-h4-color); }
+    & h5 { font: var(--fh-type-h5-weight) var(--fh-type-h5) / var(--fh-type-h5-leading) var(--fh-type-h5-family); letter-spacing: var(--fh-type-h5-tracking); color: var(--fh-type-h5-color); }
+    & h6 { font: var(--fh-type-h6-weight) var(--fh-type-h6) / var(--fh-type-h6-leading) var(--fh-type-h6-family); letter-spacing: var(--fh-type-h6-tracking); color: var(--fh-type-h6-color); }
+
+    & strong {
+      color: var(--fh-color-text);
+    }
+
+    & a {
+      color: var(--fh-color-text);
+      text-decoration-line: underline;
+      text-underline-offset: 0.18em;
+      text-decoration-color: var(--fh-color-etch);
+    }
+
+    & :is(ul, ol) {
+      padding-inline-start: var(--_indent);
+    }
+
+    & li + li {
+      margin-block-start: var(--_item);
+    }
+
+    & small {
+      font-size: var(--fh-type-fine);
+      color: var(--fh-type-fine-color);
+    }
+
+    & figcaption {
+      font-size: var(--fh-type-caption);
+      line-height: var(--fh-type-caption-leading);
+      color: var(--fh-type-caption-color);
+    }
+
+    & blockquote {
+      padding-inline-start: var(--fh-space-7);
+      border-inline-start: var(--fh-border-thin) var(--fh-card-border-style, dashed) var(--fh-color-etch);
+      font-size: var(--fh-type-quote);
+      line-height: var(--fh-type-quote-leading);
+      color: var(--fh-type-quote-color);
+    }
+
+    & :not(pre) > code {
+      padding: var(--_code-pad);
+      border-radius: var(--fh-radius-sm);
+      background: var(--fh-color-surface-raised);
+      font-family: var(--fh-type-code-family);
+      font-size: 0.92em;
+      color: var(--fh-type-code-color);
+    }
+
+    & pre {
+      padding: var(--fh-space-6);
+      border: var(--fh-border-thin) var(--fh-card-border-style, dashed) var(--fh-color-etch);
+      border-radius: var(--fh-radius-md);
+      overflow-x: auto;
+      font-family: var(--fh-type-code-family);
+      font-size: var(--fh-type-code);
+      line-height: var(--fh-type-code-leading);
+    }
+  }
+}

@@ -1,0 +1,77 @@
+/*
+ * Firehorse — Reference cell (REF)
+ * components/sections · layer fh.components · docs /components/sections/#REF
+ * The records table (RDT) moved into the datatable as DTB-2 (data/datatable/records.css, data display contract W3).
+ */
+
+@layer fh.components {
+  /* —— Reference cell ——
+   * Every mention of another record is one of these: a label, an optional
+   * key in mono, and data-sidecar so the sidecar opener (dist/sidecar.js)
+   * opens the record. The href is the record's own page, kept for a new
+   * tab and for no script.
+   *   <a class="fh-ref" href="/goals/harbor" data-sidecar="goal-harbor">
+   *     <span class="fh-ref__label">Harbor index refresh</span>
+   *     <code class="fh-ref__key">GL-014</code>
+   *   </a>
+   * A target that is gone says so, and is not a link:
+   *   <span class="fh-ref fh-ref--gone" title="This record was removed">
+   *     <span class="fh-ref__label">GL-009</span>
+   *     <span class="fh-ref__note">removed</span>
+   *   </span> */
+  .fh-ref {
+    display: inline-flex;
+    align-items: baseline;
+    gap: var(--fh-gap-related);
+    max-inline-size: 100%;
+    min-inline-size: 0;
+    color: var(--fh-color-text);
+    text-decoration: none;
+    vertical-align: baseline;
+  }
+
+  .fh-ref__label {
+    min-inline-size: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
+    text-decoration-color: var(--fh-color-etch);
+    transition: text-decoration-color var(--fh-duration-fast) var(--fh-ease-standard);
+    @media (prefers-reduced-motion: reduce) { transition: none; }
+  }
+
+  a.fh-ref {
+    cursor: var(--fh-cursor-action);
+
+    &:is(:hover, :focus-visible) > .fh-ref__label { text-decoration-color: currentColor; }
+    &:focus-visible {
+      outline: var(--fh-focus-width) solid var(--fh-color-focus);
+      outline-offset: 2px;
+      border-radius: var(--fh-radius-sm);
+    }
+  }
+
+  .fh-ref__key {
+    flex: none;
+    color: var(--fh-color-text-subtle);
+    font-family: var(--fh-font-mono);
+    font-size: var(--fh-type-label);
+    letter-spacing: var(--fh-tracking-wide);
+  }
+
+  .fh-ref--gone {
+    color: var(--fh-color-text-muted);
+    cursor: default;
+
+    & > .fh-ref__label { text-decoration-line: line-through; text-decoration-color: var(--fh-color-text-subtle); }
+  }
+
+  .fh-ref__note {
+    flex: none;
+    color: var(--fh-color-danger);
+    font-size: var(--fh-type-caption);
+  }
+}

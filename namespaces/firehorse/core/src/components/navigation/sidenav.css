@@ -1,0 +1,240 @@
+/*
+ * Firehorse — Sidenav (NAV-5)
+ * components/navigation · layer fh.components · docs /components/navigation/#NAV
+ *
+ * Parts (NAV-5.1 Grouped links, NAV-5.2 Collapsible areas; NAV-1 is Nav links, nav.css):
+ *   flat      flat grouped links
+ *   area      collapsible area (SideNavSection)
+ *   child     child link row (no icon)
+ *   flyout    rail flyout
+ *   badge     nav count badge (NavBadge)
+ *   item      icon plus fh-sidenav__label (fh-sidenav__item), used by SHL-1.2
+ */
+
+@layer fh.components {
+  /* —— Sidebar nav ——
+   * Grouped app navigation (portal, admin, docs).
+   *   <nav class="fh-sidenav" aria-label="Portal" data-fh="NAV">
+   *     <section><p class="fh-label">Portal</p>
+   *       <a href="…" aria-current="page">Overview</a>
+   *       <a href="…">Invoices <span class="fh-badge fh-badge--count">2</span></a>
+   *     </section>
+   *   </nav> */
+  /* Rows on the item recipe (--fh-item-block by --fh-item-inline); section heads in the family's
+     quiet mono caps (--fh-nav-text, --fh-nav-tracking, --fh-nav-label-weight); the current row
+     washes in its tone with a heavy bar; child rows at caption with gap-bound block padding. */
+  .fh-sidenav {
+    display: grid;
+    gap: var(--fh-gap-sectioned);
+    min-inline-size: 12rem;
+
+    & > section {
+      display: grid;
+      gap: var(--fh-gap-bound);
+    }
+
+    & .fh-label {
+      margin-block-end: var(--fh-gap-related);
+      padding-inline: var(--fh-item-inline);
+      font-size: var(--fh-nav-text, var(--fh-type-label));
+      font-weight: var(--fh-nav-label-weight, var(--fh-weight-regular));
+      letter-spacing: var(--fh-nav-tracking, var(--fh-tracking-caps));
+    }
+
+    & a,
+    & .fh-sidenav__row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--fh-gap-grouped);
+      padding: var(--fh-item-block) var(--fh-item-inline);
+      border-radius: var(--fh-radius-sm);
+      color: var(--fh-color-text-muted);
+      font-size: var(--fh-type-body-sm);
+      text-decoration: none;
+      background: transparent;
+      border: 0;
+      inline-size: 100%;
+      text-align: start;
+      cursor: pointer;
+      transition:
+        background-color var(--fh-duration-fast) var(--fh-ease-standard),
+        color var(--fh-duration-fast) var(--fh-ease-standard);
+
+      &:hover {
+        background-color: color-mix(in oklab, var(--fh-color-text) 6%, transparent);
+        color: var(--fh-color-text);
+      }
+
+      &[aria-current]:not([aria-current="false"]),
+      &[data-active="true"] {
+        background-color: color-mix(in oklab, var(--fh-tone-fill, var(--fh-tone)) 12%, transparent);
+        box-shadow: inset var(--fh-border-heavy) 0 0 var(--fh-tone-fill, var(--fh-tone));
+        color: var(--fh-color-text);
+      }
+
+      /* Parent of the active child — lighter wash, no inset bar */
+      &[data-contains-active="true"]:not([aria-current]):not([data-active="true"]) {
+        background-color: color-mix(in oklab, var(--fh-tone-fill, var(--fh-tone)) 6%, transparent);
+        color: var(--fh-color-text);
+      }
+    }
+
+    /* Icon and label sit together. The plain link above uses space-between
+       so a trailing badge can hang at the end. fh-sidenav__label was already
+       named by the app shell; this is the missing item class. */
+    & a.fh-sidenav__item {
+      justify-content: flex-start;
+    }
+  }
+
+  /* —— Collapsible area —— */
+  .fh-sidenav__area {
+    display: grid;
+    gap: 0;
+  }
+
+  .fh-sidenav__area-head {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    min-inline-size: 0;
+  }
+
+  .fh-sidenav__area-head > a,
+  .fh-sidenav__area-head > .fh-sidenav__row {
+    flex: 1 1 auto;
+    min-inline-size: 0;
+  }
+
+  .fh-sidenav__chevron {
+    flex: 0 0 auto;
+    display: inline-grid;
+    place-items: center;
+    align-self: stretch;
+    aspect-ratio: 1;
+    margin-block: var(--fh-item-frame);
+    margin-inline-end: var(--fh-item-frame);
+    border: 0;
+    border-radius: var(--fh-radius-sm);
+    background: transparent;
+    color: var(--fh-color-text-subtle);
+    cursor: pointer;
+  }
+
+  .fh-sidenav__chevron:hover {
+    background-color: color-mix(in oklab, var(--fh-color-text) 6%, transparent);
+    color: var(--fh-color-text);
+  }
+
+  .fh-sidenav__chevron > .fh-icon {
+    transition: rotate var(--fh-duration-fast) var(--fh-ease-out);
+  }
+
+  .fh-sidenav__area[data-open="true"] .fh-sidenav__chevron > .fh-icon {
+    rotate: 90deg;
+  }
+
+  .fh-sidenav__area[data-open="false"] .fh-sidenav__chevron > .fh-icon {
+    rotate: 0deg;
+  }
+
+  /* Child list with vertical guide */
+  .fh-sidenav__children {
+    display: grid;
+    gap: 0;
+    margin-inline-start: var(--fh-gap-grouped);
+    padding-inline-start: var(--fh-inset-control);
+    border-inline-start: var(--fh-border-thin) var(--fh-card-border-style, solid) color-mix(in oklab, var(--fh-color-etch) 70%, transparent);
+    overflow: hidden;
+  }
+
+  .fh-sidenav__children[data-state="closed"] {
+    block-size: 0;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .fh-sidenav__children[data-state="open"] {
+    block-size: auto;
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .fh-sidenav__children {
+      transition:
+        block-size var(--fh-duration-fast) var(--fh-ease-out),
+        opacity var(--fh-duration-fast) var(--fh-ease-out);
+    }
+  }
+
+  /* Child items: caption, gap-bound block padding, no icons. Scoped under the nav so it outranks
+     the row rule (.fh-sidenav a). */
+  .fh-sidenav .fh-sidenav__child {
+    padding-block: var(--fh-gap-bound);
+    font-size: var(--fh-type-caption);
+    justify-content: flex-start;
+  }
+
+  /* —— Nav badge —— */
+  .fh-sidenav__badge {
+    margin-inline-start: auto;
+  }
+
+  .fh-sidenav__badge[data-tone="rose"],
+  .fh-sidenav__badge[data-alert="true"] {
+    /* red when count > 0 — rose tone */
+  }
+
+  /* —— Rail flyout —— */
+  .fh-sidenav-flyout {
+    position: fixed;
+    z-index: var(--fh-z-dropdown);
+    min-inline-size: 12rem;
+    max-inline-size: 18rem;
+    padding: var(--fh-inset-control);
+    border-radius: var(--fh-radius-md);
+    background: var(--fh-color-surface-menu, var(--fh-color-surface-raised));
+    box-shadow: var(--fh-shadow-menu, 0 0 transparent);
+    border: var(--fh-border-thin) var(--fh-card-border-style, solid) color-mix(in oklab, var(--fh-color-etch) 60%, transparent);
+  }
+
+  .fh-sidenav-flyout__title {
+    margin: 0 0 var(--fh-gap-related);
+    padding-inline: var(--fh-inset-tight);
+    font-size: var(--fh-type-body-sm);
+    font-weight: var(--fh-weight-bold);
+    color: var(--fh-color-text);
+  }
+
+  .fh-sidenav-flyout__list {
+    display: grid;
+    gap: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .fh-sidenav-flyout__list a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--fh-gap-grouped);
+    padding: var(--fh-item-block) var(--fh-item-inline);
+    border-radius: var(--fh-radius-sm);
+    color: var(--fh-color-text-muted);
+    font-size: var(--fh-type-body-sm);
+    text-decoration: none;
+  }
+
+  .fh-sidenav-flyout__list a:hover {
+    background-color: color-mix(in oklab, var(--fh-color-text) 6%, transparent);
+    color: var(--fh-color-text);
+  }
+
+  .fh-sidenav-flyout__list a[aria-current]:not([aria-current="false"]) {
+    background-color: color-mix(in oklab, var(--fh-tone-fill, var(--fh-tone)) 12%, transparent);
+    box-shadow: inset var(--fh-border-heavy) 0 0 var(--fh-tone-fill, var(--fh-tone));
+    color: var(--fh-color-text);
+  }
+}

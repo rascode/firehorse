@@ -1,0 +1,18 @@
+/*
+ * Firehorse — Admin dock (ADK), native engage
+ * edge · layer fh.components · see admin/dock.css
+ *
+ * Engages the admin dock with a scroll-state container query. Kept out of the source entry (admin/admin.css)
+ * for bundlers that can't parse scroll-state() yet (Turbopack); the built admin sheet includes it. Without it,
+ * set data-active="true" on .fh-app-dock while it is pinned.
+ */
+
+@layer fh.components {
+  @container fh-app-dock scroll-state(stuck: top) {
+    .fh-app-dock__bar::before {
+      border-block-end-color: var(--fh-color-etch);
+      background-color: color-mix(in oklab, var(--fh-color-canvas) 86%, transparent);
+      backdrop-filter: blur(var(--fh-blur-chrome));
+    }
+  }
+}

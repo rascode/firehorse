@@ -1,0 +1,75 @@
+{
+  "name": "appaloosa",
+  "label": "Appaloosa",
+  "breed": "Appaloosa",
+  "tagline": "One line that says what this theme is for.",
+  "description": "Two sentences for the theme picker and the docs.",
+  "config": {
+    "avatar": "rounded | circle | square | squircle | oval",
+    "card": "etched | solid | elevated | outline | glass | minimal | tonal",
+    "cardMedia": "wide | classic | square | portrait",
+    "cardContent": "plain | frost",
+    "button": "convex | flat | soft | pill | sharp",
+    "shadow": "none | hint | soft | full",
+    "chip": "dashed | solid | soft | underline",
+    "radius": "default | sharp | soft | round",
+    "table": "lined | zebra | borderless",
+    "type": "default | geist | inter | hanken | archivo",
+    "avatarPerson": "circle | rounded | square | squircle",
+    "avatarEntity": "rounded | circle | square | squircle"
+  },
+  "type": {
+    "value": {
+      "weight": "var(--fh-weight-regular)",
+      "tracking": "var(--fh-tracking-body)",
+      "step": 3
+    },
+    "figure": {
+      "tracking": "var(--fh-tracking-mono)"
+    },
+    "name": {
+      "weight": "var(--fh-weight-medium)"
+    },
+    "meta": {
+      "weight": "var(--fh-weight-regular)",
+      "tracking": "var(--fh-tracking-body)",
+      "step": 2
+    },
+    "label": {
+      "weight": "var(--fh-weight-medium)",
+      "tracking": "var(--fh-tracking-wide)",
+      "case": "uppercase",
+      "step": 1
+    },
+    "fieldFloor": "1rem"
+  },
+  "color": {
+    "neutral": {
+      "hue": 250,
+      "chroma": 0.012
+    },
+    "accent": {
+      "light": "#1d4ed8",
+      "dark": "#60a5fa"
+    },
+    "accentHover": {
+      "light": "#1e40af",
+      "dark": "#93c5fd"
+    },
+    "accentText": {
+      "light": "#1d4ed8",
+      "dark": "#7cb4fb"
+    },
+    "onAccent": {
+      "light": "#ffffff",
+      "dark": "#0b1220"
+    },
+    "roles": {}
+  },
+  "font": {
+    "sans": "\"Your Sans\", ui-sans-serif, system-ui, sans-serif",
+    "display": "var(--fh-font-sans)",
+    "mono": "ui-monospace, monospace"
+  },
+  "tokens": {}
+}

@@ -1,0 +1,360 @@
+{
+  "exported_at": "2026-12-09T18:37:06.408Z",
+  "source": "helm",
+  "books": [
+    {
+      "key": "dont-make-me-think",
+      "sort_order": 10,
+      "reference_title": "Don't Make Me Think",
+      "summary": "A page or screen should be self-evident — people should grasp what it is and how to use it without stopping to puzzle it out.",
+      "title": "Don't Make Me Think, Revisited",
+      "subtitle": "A Common Sense Approach to Web Usability",
+      "edition": "3rd edition (Revisited), paperback",
+      "isbn_13": "9780321965516",
+      "isbn_10": "0321965515",
+      "published_date": "2013-12-24",
+      "published_year": 2013,
+      "page_count": 216,
+      "cover_url": "https://covers.openlibrary.org/b/isbn/9780321965516-L.jpg",
+      "amazon_uri": "https://www.amazon.com/dp/0321965515",
+      "direct_purchase_url": "https://www.sensible.com/buythebook.html",
+      "description": "Krug's guide to web and mobile usability: a page should be self-evident, people scan rather than read, and every question a design makes them stop and answer costs them.",
+      "authors": [
+        "Steve Krug"
+      ],
+      "quotes": [
+        {
+          "uuid": "6f1c2a10-4e2b-4b0a-9c11-000000005261",
+          "chapter": "Chapter 1. Don't make me think!",
+          "page": null,
+          "wording_kind": "own_words",
+          "word_count": 26,
+          "text": "A page should be obvious at a glance; every moment a person spends working out what something is or what to do next is a cost.",
+          "rules": [
+            {
+              "key": "riig.interaction.dont_make_me_think",
+              "rubric_id": "5.14",
+              "title": "Don't make me think",
+              "note": "Krug's first law, and the rule's name: nothing should make a person stop and work it out."
+            },
+            {
+              "key": "riig.interaction.do_it_for_me",
+              "rubric_id": "5.15",
+              "title": "Do it for me",
+              "note": "A step an agent could have done is thinking the person should not have to do."
+            }
+          ]
+        },
+        {
+          "uuid": "6f1c2a10-4e2b-4b0a-9c11-000000005262",
+          "chapter": "Chapter 2. How we really use the Web",
+          "page": null,
+          "wording_kind": "own_words",
+          "word_count": 21,
+          "text": "People scan instead of reading, take the first option that looks good enough, and muddle through without learning how things work.",
+          "rules": [
+            {
+              "key": "riig.interaction.dont_make_me_think",
+              "rubric_id": "5.14",
+              "title": "Don't make me think",
+              "note": "Why defaults, pre-filled values and one clear primary action matter: people take the first reasonable option."
+            }
+          ]
+        },
+        {
+          "uuid": "6f1c2a10-4e2b-4b0a-9c11-000000005263",
+          "chapter": "Chapter 3. Billboard Design 101",
+          "page": null,
+          "wording_kind": "own_words",
+          "word_count": 19,
+          "text": "Design for scanning: a clear order of importance, conventions people already know, obvious things to click, and little noise.",
+          "rules": [
+            {
+              "key": "riig.interaction.dont_make_me_think",
+              "rubric_id": "5.14",
+              "title": "Don't make me think",
+              "note": "Pages are built for scanning: one obvious next step and familiar patterns."
+            }
+          ]
+        },
+        {
+          "uuid": "6f1c2a10-4e2b-4b0a-9c11-000000005264",
+          "chapter": "Chapter 4. Animal, vegetable, or mineral?",
+          "page": null,
+          "wording_kind": "own_words",
+          "word_count": 16,
+          "text": "Several easy choices cost people less than one choice they have to stop and puzzle over.",
+          "rules": [
+            {
+              "key": "riig.interaction.dont_make_me_think",
+              "rubric_id": "5.14",
+              "title": "Don't make me think",
+              "note": "Questions are phrased as easy choices with a recommendation, never as open puzzles."
+            }
+          ]
+        },
+        {
+          "uuid": "6f1c2a10-4e2b-4b0a-9c11-000000005265",
+          "chapter": "Chapter 5. Omit words",
+          "page": null,
+          "wording_kind": "own_words",
+          "word_count": 21,
+          "text": "Cut most of the words on a page, starting with welcome text and instructions that a clearer design would make unnecessary.",
+          "rules": [
+            {
+              "key": "riig.interaction.dont_make_me_think",
+              "rubric_id": "5.14",
+              "title": "Don't make me think",
+              "note": "Flag instructions that explain what a better design would make obvious."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "rework",
+      "sort_order": 20,
+      "reference_title": "Rework",
+      "summary": "Build less, on a firm core: start with the part that cannot be left out, invest in what will not change, decide and move on, and do a smaller thing well rather than a bigger thing badly.",
+      "title": "Rework",
+      "subtitle": null,
+      "edition": "1st edition, hardcover",
+      "isbn_13": "9780307463746",
+      "isbn_10": "0307463745",
+      "published_date": "2010-03-09",
+      "published_year": 2010,
+      "page_count": 288,
+      "cover_url": "https://covers.openlibrary.org/b/isbn/9780307463746-L.jpg",
+      "amazon_uri": "https://www.amazon.com/dp/0307463745",
+      "direct_purchase_url": "https://www.penguinrandomhouse.com/books/56502/rework-by-jason-fried-and-david-heinemeier-hansson/9780307463746/",
+      "description": "Fried and Hansson, the founders of 37signals (now Basecamp), argue for building a business on less: less planning, fewer meetings, smaller teams and only the features that matter.",
+      "authors": [
+        "Jason Fried",
+        "David Heinemeier Hansson"
+      ],
+      "quotes": [
+        {
+          "uuid": "6f1c2a10-4e2b-4b0a-9c11-000000006424",
+          "chapter": "Build half a product, not a half-assed product",
+          "page": null,
+          "wording_kind": "own_words",
+          "word_count": 21,
+          "text": "Cut the scope until what remains can be done properly; a smaller thing built well beats a bigger thing built badly.",
+          "rules": [
+            {
+              "key": "riig.stewardship.fix_the_barn_then_the_house",
+              "rubric_id": "6.24",
+              "title": "Fix the barn, then fix the house",
+              "note": "Build less on a firm base rather than more on a shaky one that brings rework later."
+            }
+          ]
+        },
+        {
+          "uuid": "6f1c2a10-4e2b-4b0a-9c11-000000006422",
+          "chapter": "Focus on what won't change",
+          "page": null,
+          "wording_kind": "own_words",
+          "word_count": 21,
+          "text": "Put the most effort into what people will still need years from now, not into what is in fashion this season.",
+          "rules": [
+            {
+              "key": "riig.stewardship.fix_the_barn_then_the_house",
+              "rubric_id": "6.24",
+              "title": "Fix the barn, then fix the house",
+              "note": "Meanings, classes and standards are what won't change, so the foundation gets the effort before any interface."
+            }
+          ]
+        },
+        {
+          "uuid": "6f1c2a10-4e2b-4b0a-9c11-000000006423",
+          "chapter": "Making the call is making progress",
+          "page": null,
+          "wording_kind": "own_words",
+          "word_count": 22,
+          "text": "Settle a question when it comes up instead of leaving it open; open questions pile up and stall everything built on them.",
+          "rules": [
+            {
+              "key": "riig.stewardship.fix_the_barn_then_the_house",
+              "rubric_id": "6.24",
+              "title": "Fix the barn, then fix the house",
+              "note": "Fix an issue at its source when it is found, rather than leaving it open and working around it."
+            }
+          ]
+        },
+        {
+          "uuid": "6f1c2a10-4e2b-4b0a-9c11-000000006421",
+          "chapter": "Start at the epicenter",
+          "page": null,
+          "wording_kind": "own_words",
+          "word_count": 22,
+          "text": "Begin with the core that the thing cannot exist without, and build outward from it; the trimmings wait until the core works.",
+          "rules": [
+            {
+              "key": "riig.stewardship.fix_the_barn_then_the_house",
+              "rubric_id": "6.24",
+              "title": "Fix the barn, then fix the house",
+              "note": "The data model is the epicenter: define it first, then build pages, reports and agents on it."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "a-pattern-language",
+      "sort_order": 100,
+      "reference_title": "A Pattern Language",
+      "summary": "Towns, buildings and rooms are assembled from proven, reusable patterns, each solving one recurring problem.",
+      "title": "A Pattern Language",
+      "subtitle": null,
+      "edition": null,
+      "isbn_13": "9780195019193",
+      "isbn_10": null,
+      "published_date": null,
+      "published_year": 1977,
+      "page_count": null,
+      "cover_url": "https://covers.openlibrary.org/b/isbn/9780195019193-L.jpg",
+      "amazon_uri": null,
+      "direct_purchase_url": null,
+      "description": "Towns, buildings and rooms assembled from 253 proven patterns.",
+      "authors": [
+        "Christopher Alexander",
+        "Sara Ishikawa",
+        "Murray Silverstein"
+      ],
+      "quotes": []
+    },
+    {
+      "key": "atomic-habits",
+      "sort_order": 100,
+      "reference_title": "Atomic Habits",
+      "summary": "Small habits compound: get 1% better every day, build systems instead of chasing goals, and never miss twice.",
+      "title": "Atomic Habits",
+      "subtitle": "An Easy & Proven Way to Build Good Habits & Break Bad Ones",
+      "edition": null,
+      "isbn_13": null,
+      "isbn_10": null,
+      "published_date": null,
+      "published_year": null,
+      "page_count": 253,
+      "cover_url": "https://archive.org/services/img/atomic-habits-pdfdrive",
+      "amazon_uri": null,
+      "direct_purchase_url": null,
+      "description": null,
+      "authors": [
+        "James Clear"
+      ],
+      "quotes": []
+    },
+    {
+      "key": "checklist-manifesto",
+      "sort_order": 100,
+      "reference_title": "The Checklist Manifesto",
+      "summary": "A short checklist of the steps that must never be missed catches the failures that expertise alone lets through.",
+      "title": "The Checklist Manifesto",
+      "subtitle": null,
+      "edition": null,
+      "isbn_13": "9780805091748",
+      "isbn_10": null,
+      "published_date": null,
+      "published_year": 2009,
+      "page_count": null,
+      "cover_url": "https://covers.openlibrary.org/b/isbn/9780805091748-L.jpg",
+      "amazon_uri": null,
+      "direct_purchase_url": null,
+      "description": "How short checklists catch the failures expertise alone lets through.",
+      "authors": [
+        "Atul Gawande"
+      ],
+      "quotes": []
+    },
+    {
+      "key": "domain-driven-design",
+      "sort_order": 100,
+      "reference_title": "Domain-Driven Design",
+      "summary": "Model the business in its own language first; outside systems connect through translations at the boundary.",
+      "title": "Domain-Driven Design",
+      "subtitle": null,
+      "edition": null,
+      "isbn_13": "9780321125217",
+      "isbn_10": null,
+      "published_date": null,
+      "published_year": 2003,
+      "page_count": null,
+      "cover_url": "https://covers.openlibrary.org/b/isbn/9780321125217-L.jpg",
+      "amazon_uri": null,
+      "direct_purchase_url": null,
+      "description": "Model software on the business domain and its own language.",
+      "authors": [
+        "Eric Evans"
+      ],
+      "quotes": []
+    },
+    {
+      "key": "good-to-great",
+      "sort_order": 100,
+      "reference_title": "Good to Great",
+      "summary": "Great companies confront the brutal facts, hold to one Hedgehog Concept, use technology only as an accelerator, and build momentum like a flywheel.",
+      "title": "Good to Great",
+      "subtitle": null,
+      "edition": null,
+      "isbn_13": "9780066620992",
+      "isbn_10": null,
+      "published_date": null,
+      "published_year": 2001,
+      "page_count": null,
+      "cover_url": "https://covers.openlibrary.org/b/isbn/9780066620992-L.jpg",
+      "amazon_uri": null,
+      "direct_purchase_url": null,
+      "description": "Why some companies make the leap from good to great: Level 5 leadership, the Hedgehog Concept, the Flywheel.",
+      "authors": [
+        "Jim Collins"
+      ],
+      "quotes": []
+    },
+    {
+      "key": "pragmatic-programmer",
+      "sort_order": 100,
+      "reference_title": "The Pragmatic Programmer",
+      "summary": "Names the DRY principle: every piece of knowledge has a single, unambiguous, authoritative representation in a system.",
+      "title": "The Pragmatic Programmer",
+      "subtitle": null,
+      "edition": null,
+      "isbn_13": "9780201616224",
+      "isbn_10": null,
+      "published_date": null,
+      "published_year": 1999,
+      "page_count": null,
+      "cover_url": "https://covers.openlibrary.org/b/isbn/9780201616224-L.jpg",
+      "amazon_uri": null,
+      "direct_purchase_url": null,
+      "description": "Practical software craft; names the DRY principle (Don't Repeat Yourself).",
+      "authors": [
+        "Andrew Hunt",
+        "David Thomas"
+      ],
+      "quotes": []
+    },
+    {
+      "key": "atomic-design",
+      "sort_order": 1077,
+      "reference_title": "Atomic Design",
+      "summary": "Brad Frost's method for design systems: interfaces built from small parts upward, each level made of the one below.",
+      "title": "Atomic Design",
+      "subtitle": null,
+      "edition": null,
+      "isbn_13": null,
+      "isbn_10": null,
+      "published_date": null,
+      "published_year": 2016,
+      "page_count": null,
+      "cover_url": "https://covers.openlibrary.org/b/id/12750057-L.jpg",
+      "amazon_uri": null,
+      "direct_purchase_url": null,
+      "description": "Build interfaces from atoms, molecules, organisms, templates and pages.",
+      "authors": [
+        "Brad Frost"
+      ],
+      "quotes": []
+    }
+  ]
+}

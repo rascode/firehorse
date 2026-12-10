@@ -1,0 +1,86 @@
+/*
+ * Firehorse — Rail (RAL)
+ * components/content · layer fh.components · docs /components/content/#RAL
+ * New part (Rascode, 2026-11-19: "Rail (the line that joins nodes: solid, etched, dashed, done and remaining)",
+ * on the gap rail).
+ *
+ * The line between two nodes. It fills its track and stops short of each node by the gap rail.
+ *
+ *   <span class="fh-rail" aria-hidden="true"></span>                       RAL-1.1 Etched (the default: a hairline dash)
+ *   <span class="fh-rail fh-rail--solid" aria-hidden="true"></span>        RAL-1.2 Solid
+ *   <span class="fh-rail fh-rail--dashed" aria-hidden="true"></span>       RAL-1.3 Dashed (heavier, longer dashes)
+ *   <span class="fh-rail fh-rail--done" aria-hidden="true"></span>         RAL-2.1 Done (solid, in the ink or the tone)
+ *   <span class="fh-rail fh-rail--remaining" aria-hidden="true"></span>    RAL-2.2 Remaining (dotted, faint)
+ *   fh-rail--across (an orientation, not a look): the same line, horizontal, for a horizontal track.
+ *
+ * Size: data-fh-size (xs to xl) moves the space between the rail and its nodes (the gap rail: 4, 6, 8, 12 and
+ * 16px); the line itself stays a hairline (Dashed, a heavy one). Neutral: the etch, or with data-tone the tone
+ * for Done. Density never moves it.
+ * Entries (TML-3, the timeline and the activity log) place it in their lane; the activity feed and milestones (TML-1) draw their rails from
+ * this stylesheet; their own markup only places the line.
+ * Knobs: --fh-rail-width, --fh-rail-style, --fh-rail-color, --fh-rail-gap.
+ */
+
+@layer fh.components {
+  .fh-rail {
+    display: block;
+    flex: 1 1 auto;
+    align-self: stretch;
+    justify-self: center;
+    inline-size: 0;
+    min-block-size: var(--fh-size-control, 2.25rem);
+    margin-block: var(--fh-rail-gap, var(--fh-size-gap, var(--fh-gap-bound)));
+    margin-inline: auto;
+  }
+
+  .fh-rail--across {
+    inline-size: auto;
+    block-size: 0;
+    min-block-size: 0;
+    min-inline-size: var(--fh-size-control, 2.25rem);
+    align-self: center;
+    margin-block: auto;
+    margin-inline: var(--fh-rail-gap, var(--fh-size-gap, var(--fh-gap-bound)));
+  }
+
+  /* The line: the rail's own, and the ones the timeline patterns draw between entries. */
+  .fh-rail,
+  .fh-activity__item:not(:last-child)::before,
+  .fh-milestones__item:not(:last-child)::after,
+  .fh-phases__stop:not(:last-child)::after {
+    --_w: var(--fh-rail-width, var(--fh-border-thin));
+    --_style: var(--fh-rail-style, var(--fh-card-border-style, dashed));
+    --_c: var(--fh-rail-color, var(--fh-color-etch));
+    border: 0;
+    border-inline-start: var(--_w) var(--_style) var(--_c);
+  }
+
+  .fh-rail--across,
+  .fh-phases__stop:not(:last-child)::after { border-inline-start: 0; border-block-start: var(--_w) var(--_style) var(--_c); }
+
+  .fh-rail--solid { --_style: var(--fh-rail-style, solid); }
+
+  .fh-rail--dashed,
+  .fh-milestones__item:not(:last-child)::after,
+  .fh-phases__stop:not(:last-child)::after {
+    --_w: var(--fh-rail-width, var(--fh-border-heavy));
+    --_style: var(--fh-rail-style, dashed);
+  }
+
+  .fh-rail--done,
+  .fh-milestones__item[data-state="done"]:not(:last-child)::after,
+  .fh-phases__stop[data-state="done"]:not(:last-child)::after {
+    --_style: var(--fh-rail-style, solid);
+    --_c: var(--fh-rail-color, color-mix(in oklab, var(--fh-tone-fill, var(--fh-tone, var(--fh-color-text))) 55%, transparent));
+  }
+
+  .fh-rail--remaining {
+    --_style: var(--fh-rail-style, dotted);
+    --_w: var(--fh-rail-width, var(--fh-border-heavy));
+    --_c: var(--fh-rail-color, var(--fh-color-etch-soft));
+  }
+
+  @media (forced-colors: active) {
+    .fh-rail { --_c: CanvasText; }
+  }
+}

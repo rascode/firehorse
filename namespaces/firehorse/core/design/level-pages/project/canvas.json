@@ -1,0 +1,133 @@
+{
+  "v": 3,
+  "attachments": {},
+  "createdOnFiles": {
+    "at": "2026-11-25T01:40:00Z",
+    "v": 1
+  },
+  "designSystems": [],
+  "launch": {
+    "view": "canvas",
+    "page": "segments"
+  },
+  "pages": [
+    {
+      "id": "settings",
+      "name": "01 Settings"
+    },
+    {
+      "id": "segments",
+      "name": "02 Segments"
+    },
+    {
+      "id": "composites",
+      "name": "03 Composites"
+    },
+    {
+      "id": "components",
+      "name": "04 Components"
+    },
+    {
+      "id": "structures",
+      "name": "05 Structures"
+    },
+    {
+      "id": "templates",
+      "name": "06 Templates"
+    }
+  ],
+  "title": "Firehorse · Level pages",
+  "boards": {
+    "01-settings.dc.html": {
+      "page": "settings",
+      "x": 0,
+      "y": 0,
+      "h": 986,
+      "w": 1440,
+      "title": "01 Settings"
+    },
+    "02-segments.dc.html": {
+      "page": "segments",
+      "x": 0,
+      "y": 0,
+      "h": 5186,
+      "w": 1440,
+      "title": "02 Segments"
+    },
+    "02-segments-details-cards.dc.html": {
+      "page": "segments",
+      "x": 1520,
+      "y": 0,
+      "h": 1080,
+      "w": 1440,
+      "title": "02 Segments · Details · Cards"
+    },
+    "02-segments-details-table.dc.html": {
+      "page": "segments",
+      "x": 1520,
+      "y": 1200,
+      "h": 1060,
+      "w": 1440,
+      "title": "02 Segments · Details · Table"
+    },
+    "02-segments-chip-template.dc.html": {
+      "page": "segments",
+      "x": 3040,
+      "y": 0,
+      "h": 7106,
+      "w": 1440,
+      "title": "02 Segments · Unit page template · Chip · 1 of 2"
+    },
+    "02-segments-chip-template-2.dc.html": {
+      "page": "segments",
+      "x": 3040,
+      "y": 7186,
+      "h": 6455,
+      "w": 1440,
+      "title": "02 Segments · Unit page template · Chip · 2 of 2"
+    },
+    "03-composites.dc.html": {
+      "page": "composites",
+      "x": 0,
+      "y": 0,
+      "h": 934,
+      "w": 1440,
+      "title": "03 Composites"
+    },
+    "04-components.dc.html": {
+      "page": "components",
+      "x": 0,
+      "y": 0,
+      "h": 1038,
+      "w": 1440,
+      "title": "04 Components"
+    },
+    "05-structures.dc.html": {
+      "page": "structures",
+      "x": 0,
+      "y": 0,
+      "h": 986,
+      "w": 1440,
+      "title": "05 Structures"
+    },
+    "06-templates.dc.html": {
+      "page": "templates",
+      "x": 0,
+      "y": 0,
+      "h": 1114,
+      "w": 1440,
+      "title": "06 Templates"
+    }
+  },
+  "notes": {},
+  "order": [
+    "01-settings.dc.html",
+    "02-segments.dc.html",
+    "02-segments-details-cards.dc.html",
+    "02-segments-details-table.dc.html",
+    "03-composites.dc.html",
+    "04-components.dc.html",
+    "05-structures.dc.html",
+    "06-templates.dc.html"
+  ]
+}

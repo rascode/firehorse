@@ -1,0 +1,68 @@
+/*
+ * Firehorse — tones
+ * ---------------------------------------------------------------
+ * One mechanism for every category color in the system.
+ * Set `data-tone` on any element; everything inside that reads
+ * `var(--fh-tone)` (dots, marks, card meta, action links, tone
+ * edges) picks it up. Each tone is two colours: --fh-tone, the ink
+ * for text (vivid, held at 4.5:1 on the canvas in both schemes), and
+ * --fh-tone-fill, the fill for dots, cubes, bars and solid blocks
+ * (the same vivid colour on light and dark).
+ *
+ *   <article class="fh-card" data-tone="teal">…</article>
+ *
+ * Available: neutral sky lime orange teal fuchsia violet rose amber
+ * accent. Map product categories to tones in your app, not in CSS.
+ * An ordered set (priority) uses data-ramp="1"…"4" instead: steps of one hue.
+ */
+
+@layer fh.utilities {
+  :root {
+    --fh-tone: var(--fh-tone-neutral);
+    --fh-tone-fill: var(--fh-fill-neutral);
+  }
+
+  [data-tone="neutral"] { --fh-tone: var(--fh-tone-neutral); --fh-tone-fill: var(--fh-fill-neutral); }
+  [data-tone="sky"] { --fh-tone: var(--fh-tone-sky); --fh-tone-fill: var(--fh-fill-sky); }
+  [data-tone="lime"] { --fh-tone: var(--fh-tone-lime); --fh-tone-fill: var(--fh-fill-lime); }
+  [data-tone="orange"] { --fh-tone: var(--fh-tone-orange); --fh-tone-fill: var(--fh-fill-orange); }
+  [data-tone="teal"] { --fh-tone: var(--fh-tone-teal); --fh-tone-fill: var(--fh-fill-teal); }
+  [data-tone="fuchsia"] { --fh-tone: var(--fh-tone-fuchsia); --fh-tone-fill: var(--fh-fill-fuchsia); }
+  [data-tone="violet"] { --fh-tone: var(--fh-tone-violet); --fh-tone-fill: var(--fh-fill-violet); }
+  [data-tone="rose"] { --fh-tone: var(--fh-tone-rose); --fh-tone-fill: var(--fh-fill-rose); }
+  [data-tone="amber"] { --fh-tone: var(--fh-tone-amber); --fh-tone-fill: var(--fh-fill-amber); }
+  [data-tone="accent"] { --fh-tone: var(--fh-tone-accent); --fh-tone-fill: var(--fh-fill-accent); }
+  [data-tone="live"] { --fh-tone: var(--fh-color-live); --fh-tone-fill: var(--fh-fill-live); }
+  [data-tone="danger"] { --fh-tone: var(--fh-color-danger); --fh-tone-fill: var(--fh-fill-danger); }
+
+  /* The tone of the chosen option: data-tone="option" on an element whose select options or radios carry
+   * data-tone takes the tone of the one that is checked, so a status changes colour as it changes word,
+   * with no script (the Values edit state, VAL-1).
+   *   <span class="fh-value fh-value--dot" data-mode="edit" data-tone="option">…<select><option data-tone="lime">done</option>…</select></span> */
+  [data-tone="option"] { --fh-tone: var(--fh-tone-neutral); --fh-tone-fill: var(--fh-fill-neutral); }
+  [data-tone="option"]:has(:checked[data-tone="neutral"]) { --fh-tone: var(--fh-tone-neutral); --fh-tone-fill: var(--fh-fill-neutral); }
+  [data-tone="option"]:has(:checked[data-tone="sky"]) { --fh-tone: var(--fh-tone-sky); --fh-tone-fill: var(--fh-fill-sky); }
+  [data-tone="option"]:has(:checked[data-tone="lime"]) { --fh-tone: var(--fh-tone-lime); --fh-tone-fill: var(--fh-fill-lime); }
+  [data-tone="option"]:has(:checked[data-tone="orange"]) { --fh-tone: var(--fh-tone-orange); --fh-tone-fill: var(--fh-fill-orange); }
+  [data-tone="option"]:has(:checked[data-tone="teal"]) { --fh-tone: var(--fh-tone-teal); --fh-tone-fill: var(--fh-fill-teal); }
+  [data-tone="option"]:has(:checked[data-tone="fuchsia"]) { --fh-tone: var(--fh-tone-fuchsia); --fh-tone-fill: var(--fh-fill-fuchsia); }
+  [data-tone="option"]:has(:checked[data-tone="violet"]) { --fh-tone: var(--fh-tone-violet); --fh-tone-fill: var(--fh-fill-violet); }
+  [data-tone="option"]:has(:checked[data-tone="rose"]) { --fh-tone: var(--fh-tone-rose); --fh-tone-fill: var(--fh-fill-rose); }
+  [data-tone="option"]:has(:checked[data-tone="amber"]) { --fh-tone: var(--fh-tone-amber); --fh-tone-fill: var(--fh-fill-amber); }
+  [data-tone="option"]:has(:checked[data-tone="accent"]) { --fh-tone: var(--fh-tone-accent); --fh-tone-fill: var(--fh-fill-accent); }
+
+  /* An ordinal set's tone ramp (data display contract, decision 6): one hue, stepped in the set's order, so
+   * low to urgent reads as more of the same colour, never as a status. resolveValue() gives each option its
+   * step (r.optionSet.options[].ramp, 1 to 4). The hue is --fh-ramp-hue (orange by default, display-rules.json
+   * ramp.hue); step 4 also takes a heavier weight.
+   *   <span class="fh-value fh-value--dot" data-ramp="3" data-fh="VAL-1.1"><span class="fh-badge fh-badge--dot"></span>High</span> */
+  [data-ramp] { --fh-tone: color-mix(in oklab, var(--fh-ramp-hue, var(--fh-tone-orange)) var(--_ramp, 100%), var(--fh-tone-neutral)); --fh-tone-fill: color-mix(in oklab, var(--fh-ramp-fill, var(--fh-fill-orange)) var(--_ramp, 100%), var(--fh-fill-neutral)); }
+  [data-ramp="1"] { --_ramp: 30%; }
+  [data-ramp="2"] { --_ramp: 60%; }
+  [data-ramp="3"] { --_ramp: 85%; }
+  [data-ramp="4"] { --_ramp: 100%; font-weight: var(--fh-weight-semibold); }
+
+  .fh-tone-text {
+    color: var(--fh-tone);
+  }
+}

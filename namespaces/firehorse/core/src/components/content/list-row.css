@@ -1,0 +1,183 @@
+/*
+ * Firehorse — Row (LST-1) · component · layer fh.components · docs /components/content/#LST
+ * One record on one line, the iOS table cell: a select box, a lead (an Avatar, a Cube or an icon), the title and its
+ * line (or a Meta line), then the end: a value, a Badge, a Button, a figure over a bar, a switch, or the chevron or
+ * more button that says where it goes. fh-rows lists them, split by the soft etch. Built from parts: Field (the
+ * checkbox and the switch), Avatar (AVT), Cube (CUB), Meta line (MLN), Badge (BDG), Button (BTN), Indicator (IND, the
+ * bar). Replaces the list (fh-list, list.css) and the table surface's list items (fh-tbl__item).
+ *
+ *   <ul class="fh-rows">
+ *     <li class="fh-row" data-fh="LST-1.1">
+ *       <span class="fh-cube fh-cube--icon" data-tone="orange" data-fh="CUB" data-fh-slot="media"><i class="fh-icon fh-icon--flame" aria-hidden="true"></i></span>
+ *       <div class="fh-row__text"><p class="fh-row__title" data-fh-slot="title">Push-ups</p><p class="fh-row__sub" data-fh-slot="sub">50 of 100 reps</p></div>
+ *       <div class="fh-row__end"><button class="fh-button" type="button" data-fh="BTN" data-fh-slot="end">Log</button></div>
+ *     </li>
+ *   </ul>
+ *
+ *   LST-1.1 Row: a lead, the title and line, a Button at the end.
+ *   LST-1.2 Done (fh-row--done): the title goes light and is struck through.
+ *   LST-1.3 End bar: a figure over a progress bar at the end (fh-row__bar).
+ *   LST-1.4 Rows: the list, fh-rows, an etch above and below and a soft etch between.
+ *   LST-1.5 Select: a checkbox first, the way a table's List level picks records.
+ *   LST-1.6 Link (an a.fh-row): a value and the chevron at the end; the whole row is the link.
+ *   LST-1.7 Switch: a setting, its switch at the end.
+ *   LST-1.8 Meta: an Avatar, the title, a Meta line under it, a Badge for the state.
+ *
+ * Size: data-fh-size (xs to xl) on the row, the list or any ancestor. The row stands on the control rail (its
+ * height; the lead Cube or Avatar at the control square; the title at the control text, the line at the inline
+ * text; the chevron on the icon rail); its parts take the same step. The row sets no lengths of its own; density
+ * moves the space between its parts and its block inset (--fh-gap-*, --fh-inset-*). Neutral: no tone, no accent;
+ * a lead takes its own tone.
+ * Knobs: --fh-row-gap (between the parts), --fh-row-inset (top and bottom), --fh-row-done-line (the strike).
+ */
+
+@layer fh.components {
+  .fh-rows {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-block: var(--fh-border-thin) var(--fh-card-border-style, dashed) var(--fh-color-etch-soft);
+  }
+
+  .fh-row {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: var(--fh-row-gap, var(--fh-gap-grouped));
+    min-block-size: var(--fh-size-control);
+    margin: 0;
+    padding-block: var(--fh-row-inset, var(--fh-inset-tight));
+    color: inherit;
+    font-size: var(--fh-size-control-text);
+    line-height: var(--fh-leading-snug);
+    text-decoration: none;
+
+    & + & {
+      border-block-start: var(--fh-border-thin) var(--fh-card-border-style, dashed) var(--fh-color-etch-soft);
+    }
+
+    & > :not(.fh-row__text) { flex: none; }
+
+    /* The lead: a Cube or an Avatar at the control square, an icon on the icon rail. */
+    & > .fh-cube { --fh-cube-size: var(--fh-size-control); }
+    & > .fh-avatar { --fh-avatar-size: var(--fh-size-control); }
+    & > .fh-icon {
+      --fh-icon-size: var(--fh-size-icon);
+      inline-size: var(--fh-size-icon);
+      block-size: var(--fh-size-icon);
+      color: var(--fh-tone, var(--fh-color-text-muted));
+    }
+    /* The select box: the Field checkbox on the icon rail, in the primary colour (never the accent). */
+    & > :is(input[type="checkbox"], label:has(> input[type="checkbox"])) { margin: 0; }
+    & > input[type="checkbox"], & > label > input[type="checkbox"] {
+      inline-size: var(--fh-size-icon);
+      block-size: var(--fh-size-icon);
+      margin: 0;
+      accent-color: var(--fh-color-primary);
+    }
+
+    &:is(a) {
+      cursor: var(--fh-cursor-action);
+
+      &:hover { background-color: color-mix(in oklab, var(--fh-color-text) 4%, transparent); }
+      &:focus-visible {
+        outline: var(--fh-focus-width) solid var(--fh-color-focus);
+        outline-offset: calc(-1 * var(--fh-focus-width));
+      }
+    }
+  }
+
+  /* A title link stretched over the whole row (a row holding other controls stays a list item). */
+  .fh-row__link {
+    color: inherit;
+    text-decoration: none;
+
+    &::after { content: ""; position: absolute; inset: 0; }
+    &:focus-visible { outline: none; }
+  }
+  .fh-row:has(.fh-row__link:hover) { background-color: color-mix(in oklab, var(--fh-color-text) 4%, transparent); }
+  .fh-row:has(.fh-row__link:focus-visible) {
+    outline: var(--fh-focus-width) solid var(--fh-color-focus);
+    outline-offset: calc(-1 * var(--fh-focus-width));
+  }
+
+  .fh-row__text {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: var(--fh-gap-bound);
+    min-inline-size: 0;
+  }
+
+  .fh-row__title,
+  .fh-row__sub {
+    margin: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .fh-row__title {
+    color: var(--fh-color-text-strong);
+    font-size: var(--fh-size-control-text);
+    font-weight: var(--fh-weight-medium);
+  }
+
+  .fh-row__sub {
+    color: var(--fh-color-text-light);
+    font-size: var(--fh-size-inline-text);
+  }
+
+  .fh-row__end {
+    display: flex;
+    align-items: center;
+    gap: var(--fh-gap-related);
+    margin-inline-start: auto;
+    color: var(--fh-color-text-light);
+
+    /* The accessory: the chevron, on the icon rail, quiet. */
+    & > .fh-icon {
+      --fh-icon-size: var(--fh-size-icon);
+      inline-size: var(--fh-size-icon);
+      block-size: var(--fh-size-icon);
+      color: var(--fh-color-text-subtle);
+    }
+  }
+
+  /* A value at the end: a figure in the figure face. */
+  .fh-row__value {
+    color: var(--fh-color-text);
+    font-family: var(--fh-font-figure);
+    font-size: var(--fh-size-control-text);
+    font-variant-numeric: tabular-nums;
+    font-weight: var(--fh-weight-semibold);
+  }
+
+  /* —— LST-1.2 Done: the title goes light and is struck through ———————————————————————————————————————————————— */
+  .fh-row--done .fh-row__title {
+    color: var(--fh-color-text-light);
+    text-decoration: line-through;
+    text-decoration-color: var(--fh-row-done-line, var(--fh-color-etch));
+  }
+
+  /* —— LST-1.3 End bar: a figure over a progress bar, flush to the end ———————————————————————————————————————— */
+  .fh-row__bar {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: var(--fh-gap-bound);
+    inline-size: calc(2 * var(--fh-size-control));
+
+    & > b {
+      color: var(--fh-color-text-strong);
+      font-family: var(--fh-font-figure);
+      font-size: var(--fh-size-inline-text);
+      font-variant-numeric: tabular-nums;
+      font-weight: var(--fh-weight-semibold);
+    }
+
+    & > .fh-progress { inline-size: 100%; }
+  }
+}

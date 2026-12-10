@@ -1,0 +1,55 @@
+/*
+ * Firehorse — Window frame
+ * patterns · layer fh.patterns
+ */
+
+@layer fh.patterns {
+  /* —— Window frame ——
+   * Product evidence in browser chrome (three dots + bar).
+   *   <figure class="fh-window"><div class="fh-window__bar"></div>…</figure>
+   * Values: --fh-window-dot (0.6rem) and --fh-window-dot-gap (0.35rem), the three bar dots in the
+   * danger, warning and success colours; --fh-window-pad (tile to card on the container). */
+  .fh-window {
+    margin: 0;
+    overflow: hidden;
+    border: var(--fh-border-thin) var(--fh-card-border-style, solid) var(--fh-color-border-strong);
+    border-radius: var(--fh-radius-lg);
+    background-color: var(--fh-color-surface);
+    box-shadow: var(--fh-shadow-overlay);
+    container: fh-window / inline-size;
+  }
+
+  .fh-window__bar {
+    display: flex;
+    align-items: center;
+    gap: var(--fh-gap-grouped);
+    min-block-size: var(--fh-control-height);
+    padding-inline: var(--fh-inset-control);
+    background-color: var(--fh-color-surface-chrome);
+    border-block-end: var(--fh-border-thin) var(--fh-card-border-style, solid) var(--fh-color-border);
+    color: var(--fh-color-text-subtle);
+    font-family: var(--fh-font-mono);
+    font-size: var(--fh-type-fine);
+    letter-spacing: var(--fh-tracking-wide);
+
+    &::before {
+      --_dot: var(--fh-window-dot, 0.6rem);
+      --_step: calc(var(--_dot) + var(--fh-window-dot-gap, 0.35rem));
+      content: "";
+      flex: none;
+      inline-size: var(--_dot);
+      aspect-ratio: 1;
+      border-radius: var(--fh-radius-round);
+      background-color: var(--fh-color-danger);
+      box-shadow:
+        var(--_step) 0 0 var(--fh-color-warning),
+        calc(var(--_step) * 2) 0 0 var(--fh-color-success);
+      margin-inline-end: calc(var(--_step) * 2);
+    }
+  }
+
+  .fh-window__body {
+    padding: var(--fh-window-pad, clamp(var(--fh-inset-tile), 4cqi, var(--fh-inset-card)));
+  }
+
+}

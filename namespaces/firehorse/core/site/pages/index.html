@@ -1,0 +1,309 @@
+<!--@meta {
+  "path": "/",
+  "name": "Home",
+  "tone": "accent",
+  "title": "Firehorse Design System",
+  "description": "Firehorse is the design system that scales: six levels from tokens to layouts, built to clone and make your own.",
+  "headline": "Home",
+  "lede": "Firehorse, the design system that scales.",
+  "styles": [
+    "/home.css"
+  ],
+  "scripts": [
+    "/home.js"
+  ],
+  "icon": "layout"
+}-->
+<!--@jsonld-->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://rascode.dev/#org",
+      "name": "Rascode and Company",
+      "url": "https://rascode.dev"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://firehorse.design/#website",
+      "name": "Firehorse Design System",
+      "url": "https://firehorse.design/",
+      "publisher": { "@id": "https://rascode.dev/#org" }
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "https://firehorse.design/#software",
+      "name": "Firehorse",
+      "description": "A dark-first, container-native CSS design system with cascade layers, container queries, light-dark() theming and Schema.org structured data tooling.",
+      "url": "https://firehorse.design/",
+      "codeRepository": "https://github.com/rascode/firehorse",
+      "programmingLanguage": "CSS",
+      "license": "https://opensource.org/licenses/MIT",
+      "version": "1.1.0",
+      "author": { "@id": "https://rascode.dev/#org" }
+    }
+  ]
+}
+</script>
+<!--@main-->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&amp;family=Geist+Mono:wght@400;500;600;700;800&amp;display=swap">
+<div class="sx hv3" data-fh-type="geist">
+
+<!-- ═══ HERO: the home concept above the fold, as it stands (no announcement banner) ═══ -->
+<section class="hc sx-bp" data-site-reveal aria-labelledby="hc-title">
+<div class="hc-art" aria-hidden="true"><div class="hc-sweep"><div class="hc-glint"></div><div class="hc-glint hc-glint--b"></div></div></div>
+<div class="hc-top">
+<nav class="hc-nav" aria-label="Site">
+<div class="fh-nav fh-nav--links" data-fh="NAV-1.1">
+<a class="fh-nav__link" href="/" aria-current="page"><span class="fh-roll">Docs</span></a>
+<a class="fh-nav__link" href="#build"><span class="fh-roll">Build with Firehorse</span></a>
+<a class="fh-nav__link" href="/components/"><span class="fh-roll">Design patterns</span></a>
+</div>
+</nav>
+<div class="hc-right"><p class="fh-eyebrow-pill fh-eyebrow-pill--filled-end hc-chip" data-tone="accent" data-fh="EYE-5.4" style="margin: 0" tabindex="0" aria-label="Firehorse v1.1, open source, 82.6 KB gzip. Download from GitHub"><span class="fh-badge fh-badge--dot" aria-hidden="true"></span><span class="fh-eyebrow-pill__seg"><strong>v1.1</strong></span><span class="fh-eyebrow-pill__seg">Open source</span><span class="fh-eyebrow-pill__seg"><strong>82.6 KB</strong> gzip</span><a class="fh-eyebrow-pill__seg" href="https://github.com/rascode/firehorse" rel="noopener"><strong class="hc-dl">Download</strong><i class="fh-icon fh-icon--arrow-right hc-dl-go" aria-hidden="true"></i></a></p><button type="button" class="site-mode" data-site-mode data-mode="dark" aria-label="Theme: dark"><span class="site-mode__opt" data-mode="dark">Dark</span><span class="site-mode__opt" data-mode="light">Light</span><span class="site-mode__opt" data-mode="auto">Auto</span></button></div>
+</div>
+<div class="hc-lock fh-masthead fh-masthead--lockup" data-fh="MST-2.1">
+<div class="hc-row">
+<svg class="site-join" aria-hidden="true" hidden><line></line></svg>
+<p class="hc-tag"><span class="hc-tag-top">The design system</span><span class="hc-tag-turn">that <span class="hc-loop" data-hc-loop><span class="fh-sr-only">scales</span><span class="hc-loop__w" aria-hidden="true">scales</span><span class="hc-loop__w" aria-hidden="true">grows</span><span class="hc-loop__w" aria-hidden="true">ships</span><span class="hc-loop__w" aria-hidden="true">adapts</span><span class="hc-loop__w" aria-hidden="true">lasts</span></span><span data-site-stop>.</span></span></p>
+<span class="hc-etch" aria-hidden="true"></span>
+<h1 id="hc-title" class="hc-mark"><span class="hc-pick"><button class="hc-bar" type="button" aria-haspopup="true" aria-label="Theme colour"></button><span class="hc-menu" role="menu" aria-label="Theme colour"><button class="hc-opt" type="button" role="menuitemradio" aria-checked="false" data-root="#ff5a1f" aria-label="Firehorse" title="Firehorse · #ff5a1f" style="--_c: #ff5a1f"></button><button class="hc-opt" type="button" role="menuitemradio" aria-checked="false" data-root="#f59e0b" aria-label="Amber" title="Amber · #f59e0b" style="--_c: #f59e0b"></button><button class="hc-opt" type="button" role="menuitemradio" aria-checked="false" data-root="#10b981" aria-label="Emerald" title="Emerald · #10b981" style="--_c: #10b981"></button><button class="hc-opt" type="button" role="menuitemradio" aria-checked="false" data-root="#3b82f6" aria-label="Blue" title="Blue · #3b82f6" style="--_c: #3b82f6"></button><button class="hc-opt" type="button" role="menuitemradio" aria-checked="false" data-root="#8b5cf6" aria-label="Violet" title="Violet · #8b5cf6" style="--_c: #8b5cf6"></button></span></span>firehorse</h1>
+</div>
+<div class="hc-below">
+<span class="hc-link" aria-hidden="true"><i class="hc-live"></i></span>
+<span class="site-agents" data-agent-menu="hero" data-agent-tiles="launch" data-agent-button="etched"></span>
+</div>
+</div>
+</section>
+
+<!-- ═══ BELOW THE FOLD ═══ -->
+<!-- The six levels, straight under the hero: their top halves sit above the fold -->
+<section class="lyx" data-site-reveal aria-label="The six levels of Firehorse">
+<header class="site-section-head">
+<b class="fh-cube" data-fh="CUB-1" data-tone="sky" data-fh-size="md">01</b>
+<h2 class="site-section-head__title">Build with Firehorse</h2>
+<p class="site-section-head__desc">Six levels. One system.</p>
+</header>
+<!-- The six levels, one tall numbered card each, in build order -->
+<div class="ly">
+<div class="ly-col" style="--_t: var(--fh-tone-sky)"><a class="ly-card ly-card--on" href="/settings/" style="height: 900px; --_t: var(--fh-tone-sky)" aria-label="Level 01, Settings">
+<div class="ly-head"><span class="ly-num">01</span><b class="ly-label">Settings</b></div>
+<div class="ly-viz" aria-hidden="true"><span class="ly-guide"></span><span class="ly-plate ly-plate--on" style="top: 150px"></span><div class="ly-rev"><span class="rv-row"><i class="rv-sw"></i>--fh-tone-sky</span><span class="rv-row"><i class="rv-steps"><b></b><b></b><b></b><b></b></i>--fh-space-*</span><span class="rv-row"><i class="rv-corner"></i>--fh-radius-*</span><span class="rv-row"><i class="rv-aa">Aa</i>--fh-font-sans</span></div></div>
+<span class="ly-title"><i class="fh-icon fh-icon--arrow-up-right ly-go" aria-hidden="true"></i><b class="ly-name">Settings</b></span>
+</a>
+<p class="ly-desc"><span class="ly-dn" aria-hidden="true">01</span><span class="ly-dt">Your <b>basic choices</b>, like colours, spacing and fonts, <b>set once and used everywhere</b>.</span></p>
+</div>
+<div class="ly-col" style="--_t: var(--fh-tone-violet)"><a class="ly-card" href="/segments/" style="height: 900px; --_t: var(--fh-tone-violet)" aria-label="Level 02, Segments">
+<div class="ly-head"><span class="ly-num">02</span><b class="ly-label">Segments</b></div>
+<div class="ly-viz" aria-hidden="true"><span class="ly-guide"></span><span class="ly-plate" style="top: 150px"></span><span class="ly-plate ly-plate--on" style="top: 124px"></span><div class="ly-rev" style="align-items: center"><span class="rv-btn">Button</span><span class="rv-inline"><span class="rv-cube">14</span><span class="rv-badge">Live</span><span class="rv-dot"></span></span><span class="rv-cap">fh-button · fh-cube · fh-badge</span></div></div>
+<span class="ly-title"><i class="fh-icon fh-icon--arrow-up-right ly-go" aria-hidden="true"></i><b class="ly-name">Segments</b></span>
+</a>
+<p class="ly-desc"><span class="ly-dn" aria-hidden="true">02</span><span class="ly-dt"><b>Small building blocks</b>, like buttons, labels and badges.</span></p>
+</div>
+<div class="ly-col" style="--_t: var(--fh-tone-teal)"><a class="ly-card" href="/composites/" style="height: 900px; --_t: var(--fh-tone-teal)" aria-label="Level 03, Composites">
+<div class="ly-head"><span class="ly-num">03</span><b class="ly-label">Composites</b></div>
+<div class="ly-viz" aria-hidden="true"><span class="ly-guide"></span><span class="ly-plate" style="top: 150px"></span><span class="ly-plate" style="top: 124px"></span><span class="ly-plate ly-plate--on" style="top: 98px"></span><div class="ly-rev"><span class="rv-label">Work email</span><span class="rv-input">you@company.com</span><span class="rv-cap">fh-field · FLD-1</span></div></div>
+<span class="ly-title"><i class="fh-icon fh-icon--arrow-up-right ly-go" aria-hidden="true"></i><b class="ly-name">Composites</b></span>
+</a>
+<p class="ly-desc"><span class="ly-dn" aria-hidden="true">03</span><span class="ly-dt"><b>A few parts put together</b>, like a form box with its label.</span></p>
+</div>
+<div class="ly-col" style="--_t: var(--fh-tone-amber)"><a class="ly-card" href="/components/" style="height: 900px; --_t: var(--fh-tone-amber)" aria-label="Level 04, Components">
+<div class="ly-head"><span class="ly-num">04</span><b class="ly-label">Components</b></div>
+<div class="ly-viz" aria-hidden="true"><span class="ly-guide"></span><span class="ly-plate" style="top: 150px"></span><span class="ly-plate" style="top: 124px"></span><span class="ly-plate" style="top: 98px"></span><span class="ly-plate ly-plate--on" style="top: 72px"></span><div class="ly-rev"><span class="rv-menu"><i></i><b></b><em></em></span><span class="rv-menu"><i></i><b style="width: 46%"></b><em></em></span><span class="rv-menu"><i></i><b style="width: 58%"></b><em></em></span><span class="rv-cap">DRP · Menus as rows</span></div></div>
+<span class="ly-title"><i class="fh-icon fh-icon--arrow-up-right ly-go" aria-hidden="true"></i><b class="ly-name">Components</b></span>
+</a>
+<p class="ly-desc"><span class="ly-dn" aria-hidden="true">04</span><span class="ly-dt"><b>Ready-made answers</b> to common needs, like a menu or a list of facts.</span></p>
+</div>
+<div class="ly-col" style="--_t: var(--fh-root)"><a class="ly-card" href="/structures/" data-fh-release-for="/structures/" style="height: 900px; --_t: var(--fh-root)" aria-label="Level 05, Structures">
+<div class="ly-head"><span class="ly-num">05</span><b class="ly-label">Structures</b></div>
+<div class="ly-viz" aria-hidden="true"><span class="ly-guide"></span><span class="ly-plate" style="top: 150px"></span><span class="ly-plate" style="top: 124px"></span><span class="ly-plate" style="top: 98px"></span><span class="ly-plate" style="top: 72px"></span><span class="ly-plate ly-plate--on" style="top: 46px"></span><div class="ly-rev"><span class="rv-bar" style="width: 70%"></span><span class="rv-cols"><b></b><b></b><b></b></span><span class="rv-cap">Work with Rascode</span></div></div>
+<span class="ly-title"><i class="fh-icon fh-icon--arrow-up-right ly-go" aria-hidden="true"></i><b class="ly-name">Structures</b></span>
+</a>
+<p class="ly-desc"><span class="ly-dn" aria-hidden="true">05</span><span class="ly-dt"><b>Full strips of a page</b>, like a welcome banner or a contact area.</span></p>
+</div>
+<div class="ly-col" style="--_t: var(--fh-tone-lime)"><a class="ly-card" href="/templates/" data-fh-release-for="/templates/" style="height: 900px; --_t: var(--fh-tone-lime)" aria-label="Level 06, Templates">
+<div class="ly-head"><span class="ly-num">06</span><b class="ly-label">Templates</b></div>
+<div class="ly-viz" aria-hidden="true"><span class="ly-guide"></span><span class="ly-plate" style="top: 150px"></span><span class="ly-plate" style="top: 124px"></span><span class="ly-plate" style="top: 98px"></span><span class="ly-plate" style="top: 72px"></span><span class="ly-plate" style="top: 46px"></span><span class="ly-plate ly-plate--on" style="top: 20px"></span><div class="ly-rev"><span class="rv-page"><b style="height: 8px"></b><b style="height: 34px"></b><span class="rv-cols" style="height: 26px"><b></b><b></b></span><b style="height: 6px"></b></span><span class="rv-cap">Home page</span></div></div>
+<span class="ly-title"><i class="fh-icon fh-icon--arrow-up-right ly-go" aria-hidden="true"></i><b class="ly-name">Templates</b></span>
+</a>
+<p class="ly-desc"><span class="ly-dn" aria-hidden="true">06</span><span class="ly-dt"><b>Complete pages</b>, built from sections and <b>ready to publish</b>.</span></p>
+</div>
+</div>
+
+<div class="ly-rail" aria-hidden="true"><span class="sx-mono" style="--_t: var(--fh-tone-sky)">Change it here</span><span class="sx-mono" style="--_t: var(--fh-tone-violet)">Segments follow</span><span class="sx-mono" style="--_t: var(--fh-tone-teal)">Composites follow</span><span class="sx-mono" style="--_t: var(--fh-tone-amber)">Components follow</span><span class="sx-mono" style="--_t: var(--fh-root)">Structures follow</span><span class="sx-mono" style="--_t: var(--fh-tone-lime)">Every page follows</span></div>
+</section>
+
+
+<!-- 02 · Clone it: the quote, exact wording from the current landing page -->
+<section class="cq sx-bp" data-site-reveal aria-labelledby="cq-title">
+<header class="site-section-head">
+<b class="fh-cube" data-fh="CUB-1" data-tone="violet" data-fh-size="md">02</b>
+<h2 class="site-section-head__title">Clone it</h2>
+<p class="site-section-head__desc">MIT licensed. Clone it, change it, ship it.</p>
+</header>
+<span class="sx-cross" style="left: 45px; top: 45px"></span>
+<span class="sx-cross" style="right: 45px; top: 45px"></span>
+<span class="sx-cross" style="left: 45px; bottom: 45px"></span>
+<span class="sx-cross" style="right: 45px; bottom: 45px"></span>
+<figure style="margin: 0">
+<blockquote id="cq-title" class="cq-quote">Good artists copy.<br><em><span class="cq-great">Great</span> artists <button class="cq-mark cq-cmd" type="button" data-cq-copy="git clone https://github.com/rascode/firehorse.git" aria-label="Copy the command: git clone firehorse"><span class="cq-ps" aria-hidden="true">$</span><span class="cq-git">git clone</span><span class="cq-repo"><i aria-hidden="true"></i>firehorse</span><span class="cq-caret" aria-hidden="true"></span></button> and make it theirs.</em></blockquote>
+<figcaption class="cq-cite"><span class="fh-eyebrow-pill fh-eyebrow-pill--etched cq-pill" data-fh-size="md"><span class="fh-badge fh-badge--dot fh-badge--live cq-live" aria-hidden="true"></span><span class="fh-eyebrow-pill__seg sx-mono">MIT licensed</span><a class="fh-eyebrow-pill__seg fh-action cq-pr" href="https://github.com/rascode/firehorse/pulls" rel="noopener">Pull requests welcome</a></span></figcaption>
+</figure>
+<div class="cq-acts">
+<span data-fh-size="lg"><a class="fh-button fh-button--plain fh-button--pill" href="https://github.com/rascode/firehorse" rel="noopener"><i class="fh-icon fh-icon--github" aria-hidden="true"></i>Download from Git</a></span>
+<a class="fh-action" href="https://github.com/rascode/firehorse/archive/refs/heads/main.zip">Download ZIP</a>
+</div>
+</section>
+
+<!-- 03 · Send to an Agent -->
+<section class="ag" aria-labelledby="ag-title">
+<header class="site-section-head">
+<b class="fh-cube" data-fh="CUB-1" data-tone="teal" data-fh-size="md">03</b>
+<h2 class="site-section-head__title" id="ag-title">Send to an Agent</h2>
+<p class="site-section-head__desc">Build with Firehorse in the agent you already use.</p>
+</header>
+<div class="ag-view">
+<div class="ag-track">
+<button class="ag-card" type="button" data-agent-send="claude" style="--_c: #D97757"><span class="ag-top"><span class="ag-block"><i class="fh-icon fh-icon--sparkles" aria-hidden="true"></i></span><span class="sx-mono">Chat app</span></span><span><b>Claude</b><small>Anthropic</small></span><span class="ag-go"><span>Send to Claude</span><i class="fh-icon fh-icon--arrow-up-right" aria-hidden="true"></i></span></button>
+<button class="ag-card" type="button" data-agent-send="chatgpt" style="--_c: #10A37F"><span class="ag-top"><span class="ag-block"><i class="fh-icon fh-icon--bot" aria-hidden="true"></i></span><span class="sx-mono">Chat app</span></span><span><b>ChatGPT</b><small>OpenAI</small></span><span class="ag-go"><span>Send to ChatGPT</span><i class="fh-icon fh-icon--arrow-up-right" aria-hidden="true"></i></span></button>
+<button class="ag-card" type="button" data-agent-send="cursor" style="--_c: #6B7280"><span class="ag-top"><span class="ag-block"><i class="fh-icon fh-icon--mouse-pointer-2" aria-hidden="true"></i></span><span class="sx-mono">Chat app</span></span><span><b>Cursor</b><small>In your editor</small></span><span class="ag-go"><span>Send to Cursor</span><i class="fh-icon fh-icon--arrow-up-right" aria-hidden="true"></i></span></button>
+<button class="ag-card" type="button" data-agent-send="lovable" style="--_c: #F2557E"><span class="ag-top"><span class="ag-block"><i class="fh-icon fh-icon--heart" aria-hidden="true"></i></span><span class="sx-mono">Chat app</span></span><span><b>Lovable</b><small>Builds the app</small></span><span class="ag-go"><span>Send to Lovable</span><i class="fh-icon fh-icon--arrow-up-right" aria-hidden="true"></i></span></button>
+<button class="ag-card" type="button" data-agent-send="bolt" style="--_c: #1389FD"><span class="ag-top"><span class="ag-block"><i class="fh-icon fh-icon--zap" aria-hidden="true"></i></span><span class="sx-mono">Chat app</span></span><span><b>Bolt</b><small>StackBlitz</small></span><span class="ag-go"><span>Send to Bolt</span><i class="fh-icon fh-icon--arrow-up-right" aria-hidden="true"></i></span></button>
+<button class="ag-card" type="button" data-agent-send="claude-code" style="--_c: #C15F3C"><span class="ag-top"><span class="ag-block"><i class="fh-icon fh-icon--terminal" aria-hidden="true"></i></span><span class="sx-mono">Command line</span></span><span><b>Claude Code</b><small>Anthropic</small></span><span class="ag-go"><code>claude "…"</code><i class="fh-icon fh-icon--copy" aria-hidden="true"></i></span></button>
+<button class="ag-card" type="button" data-agent-send="codex" style="--_c: #0E8A6B"><span class="ag-top"><span class="ag-block"><i class="fh-icon fh-icon--code" aria-hidden="true"></i></span><span class="sx-mono">Command line</span></span><span><b>Codex CLI</b><small>OpenAI</small></span><span class="ag-go"><code>codex "…"</code><i class="fh-icon fh-icon--copy" aria-hidden="true"></i></span></button>
+<button class="ag-card" type="button" data-agent-send="gemini-cli" style="--_c: #7B6CF6"><span class="ag-top"><span class="ag-block"><i class="fh-icon fh-icon--sparkle" aria-hidden="true"></i></span><span class="sx-mono">Command line</span></span><span><b>Gemini CLI</b><small>Google</small></span><span class="ag-go"><code>gemini -p "…"</code><i class="fh-icon fh-icon--copy" aria-hidden="true"></i></span></button>
+<button class="ag-card" type="button" data-agent-send="claude" style="--_c: #D97757" aria-hidden="true" tabindex="-1"><span class="ag-top"><span class="ag-block"><i class="fh-icon fh-icon--sparkles" aria-hidden="true"></i></span><span class="sx-mono">Chat app</span></span><span><b>Claude</b><small>Anthropic</small></span><span class="ag-go"><span>Send to Claude</span><i class="fh-icon fh-icon--arrow-up-right" aria-hidden="true"></i></span></button>
+<button class="ag-card" type="button" data-agent-send="chatgpt" style="--_c: #10A37F" aria-hidden="true" tabindex="-1"><span class="ag-top"><span class="ag-block"><i class="fh-icon fh-icon--bot" aria-hidden="true"></i></span><span class="sx-mono">Chat app</span></span><span><b>ChatGPT</b><small>OpenAI</small></span><span class="ag-go"><span>Send to ChatGPT</span><i class="fh-icon fh-icon--arrow-up-right" aria-hidden="true"></i></span></button>
+<button class="ag-card" type="button" data-agent-send="cursor" style="--_c: #6B7280" aria-hidden="true" tabindex="-1"><span class="ag-top"><span class="ag-block"><i class="fh-icon fh-icon--mouse-pointer-2" aria-hidden="true"></i></span><span class="sx-mono">Chat app</span></span><span><b>Cursor</b><small>In your editor</small></span><span class="ag-go"><span>Send to Cursor</span><i class="fh-icon fh-icon--arrow-up-right" aria-hidden="true"></i></span></button>
+<button class="ag-card" type="button" data-agent-send="lovable" style="--_c: #F2557E" aria-hidden="true" tabindex="-1"><span class="ag-top"><span class="ag-block"><i class="fh-icon fh-icon--heart" aria-hidden="true"></i></span><span class="sx-mono">Chat app</span></span><span><b>Lovable</b><small>Builds the app</small></span><span class="ag-go"><span>Send to Lovable</span><i class="fh-icon fh-icon--arrow-up-right" aria-hidden="true"></i></span></button>
+<button class="ag-card" type="button" data-agent-send="bolt" style="--_c: #1389FD" aria-hidden="true" tabindex="-1"><span class="ag-top"><span class="ag-block"><i class="fh-icon fh-icon--zap" aria-hidden="true"></i></span><span class="sx-mono">Chat app</span></span><span><b>Bolt</b><small>StackBlitz</small></span><span class="ag-go"><span>Send to Bolt</span><i class="fh-icon fh-icon--arrow-up-right" aria-hidden="true"></i></span></button>
+<button class="ag-card" type="button" data-agent-send="claude-code" style="--_c: #C15F3C" aria-hidden="true" tabindex="-1"><span class="ag-top"><span class="ag-block"><i class="fh-icon fh-icon--terminal" aria-hidden="true"></i></span><span class="sx-mono">Command line</span></span><span><b>Claude Code</b><small>Anthropic</small></span><span class="ag-go"><code>claude "…"</code><i class="fh-icon fh-icon--copy" aria-hidden="true"></i></span></button>
+<button class="ag-card" type="button" data-agent-send="codex" style="--_c: #0E8A6B" aria-hidden="true" tabindex="-1"><span class="ag-top"><span class="ag-block"><i class="fh-icon fh-icon--code" aria-hidden="true"></i></span><span class="sx-mono">Command line</span></span><span><b>Codex CLI</b><small>OpenAI</small></span><span class="ag-go"><code>codex "…"</code><i class="fh-icon fh-icon--copy" aria-hidden="true"></i></span></button>
+<button class="ag-card" type="button" data-agent-send="gemini-cli" style="--_c: #7B6CF6" aria-hidden="true" tabindex="-1"><span class="ag-top"><span class="ag-block"><i class="fh-icon fh-icon--sparkle" aria-hidden="true"></i></span><span class="sx-mono">Command line</span></span><span><b>Gemini CLI</b><small>Google</small></span><span class="ag-go"><code>gemini -p "…"</code><i class="fh-icon fh-icon--copy" aria-hidden="true"></i></span></button>
+</div>
+</div>
+</section>
+
+
+
+<!-- 04 · The system: six levels, then the rest, on Index tiles (TIL-1.1) -->
+<section id="build" class="hm ly-sec" aria-labelledby="lv-title">
+<header class="site-section-head">
+<b class="fh-cube" data-fh="CUB-1" data-tone="amber" data-fh-size="md">04</b>
+<h2 class="site-section-head__title">The system</h2>
+<p class="site-section-head__desc">Six levels, from tokens to layouts.</p>
+</header>
+<div class="hm-head">
+<div>
+<h2 id="lv-title" class="hm-h2">Every part.<br><em>One click to copy.</em></h2>
+</div>
+<div class="hm-side">
+<p class="hm-lede">Open any level to see its live parts and components, copy any one's markup with its Index ID in a click, or clone the whole system and make it yours. <a href="/fireharchy/">Fireharchy</a> tells the theme cascade story.</p>
+<span class="fh-action">42 families · six levels</span>
+<button class="cq-mark cq-cmd" type="button" data-cq-copy="git clone https://github.com/rascode/firehorse.git" aria-label="Copy the command: git clone firehorse"><span class="cq-ps" aria-hidden="true">$</span><span class="cq-git">git clone</span><span class="cq-repo"><i aria-hidden="true"></i>firehorse</span><span class="cq-caret" aria-hidden="true"></span></button>
+</div>
+</div>
+<div class="site-system-grids">
+<ul class="fh-tiles fh-tiles--lg site-system-levels" data-fh="TIL-1.1">
+<li><a class="fh-tile" href="/settings/" data-tone="sky" data-fh="TIL"><span class="fh-tile__cube"><i class="fh-icon fh-icon--layers" aria-hidden="true"></i></span><small class="fh-tile__eyebrow">01 · 9 setting sets</small><b class="fh-tile__title">Settings</b><span class="fh-tile__note">Colour, space, size, radius and type as custom properties.</span></a></li>
+<li><a class="fh-tile" href="/segments/" data-tone="violet" data-fh="TIL"><span class="fh-tile__cube"><i class="fh-icon fh-icon--box" aria-hidden="true"></i></span><small class="fh-tile__eyebrow">02 · 17 segments</small><b class="fh-tile__title">Segments</b><span class="fh-tile__note">Button, Cube, Badge, Node and Stamp among 17 segments, each on one rail of the size scale, set with data-fh-size.</span></a></li>
+<li><a class="fh-tile" href="/composites/" data-tone="teal" data-fh="TIL"><span class="fh-tile__cube"><i class="fh-icon fh-icon--panels-top-left" aria-hidden="true"></i></span><small class="fh-tile__eyebrow">03 · 14 composites</small><b class="fh-tile__title">Composites</b><span class="fh-tile__note">A labelled field is fh-field holding a label and an fh-input, with its Index ID in data-fh.</span></a></li>
+<li><a class="fh-tile" href="/components/" data-tone="amber" data-fh="TIL"><span class="fh-tile__cube"><i class="fh-icon fh-icon--layout-grid" aria-hidden="true"></i></span><small class="fh-tile__eyebrow">04 · 2 components</small><b class="fh-tile__title">Components</b><span class="fh-tile__note">Composites arranged so a common task looks the same everywhere: menus as rows, the facts list.</span></a></li>
+<li><a class="fh-tile" href="/structures/" data-fh-release-for="/structures/" data-tone="accent" data-fh="TIL"><span class="fh-tile__cube"><i class="fh-icon fh-icon--rows-3" aria-hidden="true"></i></span><small class="fh-tile__eyebrow">05 · Coming soon</small><b class="fh-tile__title">Structures</b><span class="fh-tile__note">Components grouped into one band of a page, with its own heading and one job, like Work with Rascode.</span></a></li>
+<li><a class="fh-tile" href="/templates/" data-fh-release-for="/templates/" data-tone="lime" data-fh="TIL"><span class="fh-tile__cube"><i class="fh-icon fh-icon--columns-3" aria-hidden="true"></i></span><small class="fh-tile__eyebrow">06 · Coming soon</small><b class="fh-tile__title">Templates</b><span class="fh-tile__note">Structures stacked into a whole page.</span></a></li>
+</ul>
+<ul class="fh-tiles fh-tiles--lg site-system-more" data-fh="TIL-1.1">
+<li><a class="fh-tile" href="/agents/" data-tone="sky" data-fh="TIL"><span class="fh-tile__cube"><i class="fh-icon fh-icon--bot" aria-hidden="true"></i></span><small class="fh-tile__eyebrow">07 · Guide</small><b class="fh-tile__title">Agents</b><span class="fh-tile__note">The agent contract, the Index, llms.txt and Schema.org data from your components.</span></a></li>
+<li><a class="fh-tile" href="/developer/" data-tone="rose" data-fh="TIL"><span class="fh-tile__cube"><i class="fh-icon fh-icon--code" aria-hidden="true"></i></span><small class="fh-tile__eyebrow">08 · Coming soon</small><b class="fh-tile__title">Developer portal</b><span class="fh-tile__note">How the source is organised, every CSS module and the cascade order.</span></a></li>
+<li><a class="fh-tile" href="/pro/" data-tone="lime" data-fh="TIL"><span class="fh-tile__cube"><i class="fh-icon fh-icon--sparkles" aria-hidden="true"></i></span><small class="fh-tile__eyebrow">09 · Accepting early access requests</small><b class="fh-tile__title">Pro</b><span class="fh-tile__note">Firehorse Pro, priced per project, with model usage kept separate.</span></a></li>
+<li><a class="fh-tile" href="/stable/" data-tone="rose" data-fh="TIL"><span class="fh-tile__cube"><i class="fh-icon fh-icon--file-text" aria-hidden="true"></i></span><small class="fh-tile__eyebrow">10 · Articles</small><b class="fh-tile__title">The Stable</b><span class="fh-tile__note">Articles on how Firehorse is built and used.</span></a></li>
+</ul>
+</div>
+</section>
+
+<!-- 05 · Asked and answered -->
+<section id="faq" class="hm" aria-labelledby="faq-title">
+<header class="site-section-head">
+<b class="fh-cube" data-fh="CUB-1" data-tone="accent" data-fh-size="md">05</b>
+<h2 class="site-section-head__title" id="faq-title">Asked and answered</h2>
+<p class="site-section-head__desc">Five things people ask first.</p>
+</header>
+<div class="fh-accordion" data-schema="faq">
+<details name="faq">
+<summary>What is Firehorse?</summary>
+<p>An open source design system built in six levels: tokens, parts, components, patterns, sections and layouts. Every piece is specified, motion included, so people and agents build from the same contract instead of guessing.</p>
+</details>
+<details name="faq">
+<summary>What is an Index ID?</summary>
+<p>Every family and variant has a short ID, like BTN-2.1. Copy a part and its ID comes with it, so you, your team and your agents can name exactly the piece you mean.</p>
+</details>
+<details name="faq">
+<summary>How do I use it with an AI agent?</summary>
+<p>Send a level or a part to your agent, or copy its markup with its Index ID. The agent works from the Firehorse spec rather than inventing styles, so what it builds matches the rest of your site.</p>
+</details>
+<details name="faq">
+<summary>Is Firehorse free?</summary>
+<p>Yes. The core is open source under the MIT license: clone it, change it, ship it. Firehorse Pro adds a larger library and is accepting early access requests.</p>
+</details>
+<details name="faq">
+<summary>Does it work with Tailwind or shadcn?</summary>
+<p>Yes. Firehorse ships bridge files for both, and <a class="fh-link" href="/guidelines/other-systems/">the guide on working with other systems</a> shows how to run them side by side.</p>
+</details>
+<details name="faq">
+<summary>Does it use Radix?</summary>
+<p>Only if you want it. The core never depends on Radix. The optional React adapter, <code>@rascode/firehorse-react</code>, uses Radix for behaviour and Firehorse classes for the look. <a class="fh-link" href="/guidelines/other-systems/#radix">See how to use it</a>.</p>
+</details>
+<details name="faq">
+<summary>Does Firehorse use JavaScript?</summary>
+<p>The styling is CSS and works without it: accordions, dialogs and menus are native HTML. A few interactive components (data tables, menus, the exploded view, the app shell) add small optional scripts, bundled as <code>firehorse.js</code>.</p>
+</details>
+<details name="faq">
+<summary>What does Firehorse depend on?</summary>
+<p>The CSS has no dependencies: no Tailwind, no CSS library. The package's command line tools and MCP server use the MCP SDK, an HTML parser and zod. The React adapter adds React and Radix.</p>
+</details>
+</div>
+</section>
+
+<!-- 06 · Work with Rascode, above the footer (as on the Segments landing) -->
+<section id="services" class="wr" aria-label="Work with Rascode" style="border-top: 0">
+<header class="site-section-head">
+<b class="fh-cube" data-fh="CUB-1" data-tone="lime" data-fh-size="md">06</b>
+<h2 class="site-section-head__title">Work with Rascode</h2>
+<p class="site-section-head__desc">Hire the studio that built Firehorse.</p>
+</header>
+<div class="wr-head">
+<div>
+<h2>Want a custom design system, site or agent?</h2>
+<p>Firehorse came out of real client work at Rascode and Company. We design systems and sites, build AI agents and automation, and help teams make the call before they write the code.</p>
+</div>
+<div class="wr-go">
+<span data-fh-size="lg"><button class="fh-button" type="button" data-lead>Start a project</button></span>
+</div>
+</div>
+<div class="wr-cards">
+<article class="wr-card">
+<div class="wr-card-top"><span class="sx-mono">01 · Design</span><span data-fh-size="sm"><span class="fh-cube fh-cube--icon" data-tone="fuchsia"><i class="fh-icon fh-icon--palette" aria-hidden="true"></i></span></span></div>
+<div class="wr-card-body"><h3>Design systems and sites</h3><p>Your brand as tokens, components and pages that stay consistent, whoever builds the next screen.</p><ul class="wr-list"><li><i class="fh-icon fh-icon--check" aria-hidden="true"></i>Design systems on Firehorse or from scratch</li><li><i class="fh-icon fh-icon--check" aria-hidden="true"></i>Marketing sites and landing pages</li><li><i class="fh-icon fh-icon--check" aria-hidden="true"></i>Product UI and dashboards</li></ul></div>
+<div class="wr-card-foot"><span>Scoped <b>in one call</b></span><span data-fh-size="sm"><button class="fh-button fh-button--etched" type="button">Start design<i class="fh-icon fh-icon--arrow-right" aria-hidden="true"></i></button></span></div>
+</article><article class="wr-card">
+<div class="wr-card-top"><span class="sx-mono">02 · AI</span><span data-fh-size="sm"><span class="fh-cube fh-cube--icon" data-tone="violet"><i class="fh-icon fh-icon--bot" aria-hidden="true"></i></span></span></div>
+<div class="wr-card-body"><h3>Agents and automation</h3><p>Agents that answer, book and follow up on your channels, plus the pipelines that keep your data moving.</p><ul class="wr-list"><li><i class="fh-icon fh-icon--check" aria-hidden="true"></i>Voice and text agents for your business</li><li><i class="fh-icon fh-icon--check" aria-hidden="true"></i>Workflow and data automation</li><li><i class="fh-icon fh-icon--check" aria-hidden="true"></i>AI visibility audits</li></ul></div>
+<div class="wr-card-foot"><span>Live <b>in days</b></span><span data-fh-size="sm"><button class="fh-button fh-button--etched" type="button">Start AI<i class="fh-icon fh-icon--arrow-right" aria-hidden="true"></i></button></span></div>
+</article><article class="wr-card">
+<div class="wr-card-top"><span class="sx-mono">03 · Consulting</span><span data-fh-size="sm"><span class="fh-cube fh-cube--icon" data-tone="teal"><i class="fh-icon fh-icon--scale" aria-hidden="true"></i></span></span></div>
+<div class="wr-card-body"><h3>Architecture and advisory</h3><p>A senior second opinion on data, APIs and platform choices, written up so your team can act on it.</p><ul class="wr-list"><li><i class="fh-icon fh-icon--check" aria-hidden="true"></i>Backend and API reviews</li><li><i class="fh-icon fh-icon--check" aria-hidden="true"></i>Data modeling and schema design</li><li><i class="fh-icon fh-icon--check" aria-hidden="true"></i>Design system adoption plans</li></ul></div>
+<div class="wr-card-foot"><span>Fixed <b>scope</b></span><span data-fh-size="sm"><button class="fh-button fh-button--etched" type="button">Start consulting<i class="fh-icon fh-icon--arrow-right" aria-hidden="true"></i></button></span></div>
+</article>
+</div>
+<div class="wr-steps">
+<div class="wr-step"><span data-fh-size="lg"><b class="fh-cube" data-tone="lime" data-fh="CUB-1.2" style="--fh-size-inline-pad: 0">01</b></span><div><b>Tell us the job</b><small>Two minutes in the form.</small></div></div>
+<div class="wr-step"><span data-fh-size="lg"><b class="fh-cube" data-tone="sky" data-fh="CUB-1.2" style="--fh-size-inline-pad: 0">02</b></span><div><b>Get a reply</b><small>Within one business day.</small></div></div>
+<div class="wr-step"><span data-fh-size="lg"><b class="fh-cube" data-tone="amber" data-fh="CUB-1.2" style="--fh-size-inline-pad: 0">03</b></span><div><b>Get a fixed scope</b><small>Price and dates before any work starts.</small></div></div>
+<div class="wr-step wr-step--go"><span data-fh-size="md"><button class="fh-button fh-button--etched fh-button--pill" type="button">Tell us what you're building</button></span></div>
+</div>
+</section>
+
+<!-- Footer: the large wordmark, then one etched link grid -->
+</div>

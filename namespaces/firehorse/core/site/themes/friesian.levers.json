@@ -1,0 +1,18 @@
+{
+  "uuid": "051ce118-f1bc-42dc-b92b-78ed8a2d7b55",
+  "key": "friesian",
+  "label": "Friesian",
+  "description": "Friesian structured theme (top-down).",
+  "kind": "structured",
+  "status": "live",
+  "sort_order": 20,
+  "captured_from": null,
+  "captured_at": null,
+  "contributor": null,
+  "agent_attribution": "",
+  "origin": "core",
+  "lever_values": [],
+  "templates": [
+    "item.templates.page.1"
+  ]
+}

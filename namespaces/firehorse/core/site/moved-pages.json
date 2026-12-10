@@ -1,0 +1,4 @@
+{
+  "$comment": "Catalog path forwards retired (stacks-rename clean slate). Do not add rename ghosts. Update source links instead. Index-ledger ID moves stay in index-ledger.json.",
+  "pages": {}
+}

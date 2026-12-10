@@ -1,0 +1,51 @@
+/*
+ * Firehorse — Search (NAV-2)
+ * components/navigation · layer fh.components · docs /components/navigation/#NAV
+ */
+
+@layer fh.components {
+  /* —— Search field ——
+   *   <label class="fh-search"><span class="fh-sr-only">Search</span>
+   *     <input type="search" placeholder="Search docs"><kbd class="fh-badge fh-badge--key">/</kbd></label>
+   * At the family height (--fh-nav-height, control height); the glass at --fh-nav-icon. */
+  .fh-search {
+    display: flex;
+    align-items: center;
+    gap: var(--fh-gap-related);
+    min-block-size: var(--fh-nav-height, var(--fh-control-height));
+    padding-inline: var(--fh-inset-control);
+    border-radius: var(--fh-radius-sm);
+    color: var(--fh-color-text-muted);
+
+    &::before {
+      content: "";
+      flex: none;
+      inline-size: var(--fh-nav-icon, 1em);
+      aspect-ratio: 1;
+      background-color: currentColor;
+      mask: var(--fh-icon-search) center / contain no-repeat;
+    }
+
+    &:focus-within {
+      outline: var(--fh-focus-width) solid var(--fh-color-focus); outline-offset: var(--fh-focus-offset);
+    }
+
+    & > input {
+      flex: 1;
+      min-inline-size: 0;
+      block-size: var(--fh-nav-height, var(--fh-control-height));
+      border: 0;
+      background: none;
+      color: var(--fh-color-text);
+      font-size: var(--fh-type-body);
+
+      /* The search box carries the ring, so the input shows none of its own. */
+      &:focus-visible { outline: none; }
+    }
+
+    & > input::-webkit-search-cancel-button {
+      appearance: none;
+    }
+  }
+
+}

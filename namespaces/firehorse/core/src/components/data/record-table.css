@@ -1,0 +1,214 @@
+/*
+ * Firehorse — Record table (TBL-3)
+ * components/data · layer fh.components · docs /data/table/#TBL-3
+ *
+ * One record as a table turned on its side: a row per field, the label on the left and the value on the right,
+ * every value a Values part (VAL) in the record context, or a field in the form context. The Key value list (KVL),
+ * Review rows (RVW) and the description list of DET moved here (data display contract W3, D6); their classes
+ * (fh-kv, fh-kv--single, fh-kv--fields, fh-kv__full, fh-review, fh-review__row, fh-review__edit, fh-dl) still work.
+ * Script (optional): record-table.js draws it from fields + a record and adds the column display menu.
+ *
+ *   <dl class="fh-record-table fh-record-table--read" data-fh="TBL-3.1">
+ *     <div><dt>Owner</dt><dd><span class="fh-value fh-value--full" data-fh="VAL-3.5">…</span></dd></div>
+ *   </dl>
+ *
+ * Variants (the class on the dl):
+ *   fh-record-table--read     TBL-3.1  one column of rows on etched rules, the value on the right
+ *   fh-record-table--fields   TBL-3.2  a field beside each label, filling the right; it drops under its label when narrow
+ *   fh-record-table--mixed    TBL-3.3  two columns of rows once each can be 19rem; fh-record-table__full spans both
+ *   fh-record-table--review   TBL-3.4  label, value, and an Edit action (fh-record-table__edit) on the right of each row
+ *   fh-record-table--stacked  TBL-3.5  the label over its value in a narrow slot, beside it from 28rem
+ * A row narrower than 18rem stacks in Read, Fields and Mixed: the value goes under its label, flush left.
+ * Row spacing (TBL-4.1) comes from data-fh-rows on the page (--fh-row-pad), as for every table.
+ * Knobs: --fh-record-table-label (the label column, 11rem), --fh-kv-label (its old name).
+ */
+@layer fh.components {
+  .fh-record-table,
+  .fh-kv,
+  .fh-review,
+  .fh-dl { margin: 0; }
+
+  /* —— Read, Fields and Mixed: the label, then the value just after it in one column, on etched rules (values align
+   * left like every other value, Rascode 2026-11-15) —— */
+  :is(.fh-record-table--read, .fh-record-table--fields, .fh-record-table--mixed, .fh-kv) {
+    --_gap: var(--fh-gap-sectioned);
+
+    display: grid;
+    /* Mixed: two rows across once each column can be 19rem, never more than two. */
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, max(19rem, calc(50% - var(--_gap) / 2))), 1fr));
+    column-gap: var(--_gap);
+
+    & > div {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: flex-start;
+      gap: var(--fh-gap-bound) var(--fh-gap-grouped-wide);
+      min-inline-size: 0;
+      padding-block: var(--fh-row-pad, var(--fh-inset-control));
+      border-block-end: var(--fh-border-thin) var(--fh-card-border-style, dashed) var(--fh-color-etch-soft);
+      /* Each row knows its own width, so a value that has to drop under its label goes flush left. */
+      container: fh-kv-row / inline-size;
+    }
+
+    & dt {
+      display: inline-flex;
+      flex: 0 0 var(--fh-record-table-label, var(--fh-kv-label, 11rem));
+      align-items: center;
+      gap: var(--fh-gap-bound);
+      color: var(--fh-color-text-muted);
+      font-family: var(--fh-font-mono);
+      font-size: var(--fh-type-label);
+      letter-spacing: var(--fh-tracking-wider);
+      text-transform: uppercase;
+    }
+
+    /* A content icon before the label says what the value is. It takes the label's colour. */
+    & dt .fh-icon { margin-inline-end: var(--fh-gap-related); }
+
+    & dd {
+      flex: 1 1 12ch;
+      min-inline-size: 0;
+      margin: 0;
+      overflow-wrap: anywhere;
+      color: var(--fh-color-text);
+      font-size: var(--fh-type-body-sm);
+      font-variant-numeric: tabular-nums;
+      text-align: start;
+      text-wrap: pretty;
+    }
+
+    & dd:empty::before { content: "—"; color: var(--fh-color-text-subtle); }
+
+    /* Restricted room: the value sits under its label, flush left. */
+    @container fh-kv-row (width < 30rem) {
+      & dt { flex: 0 1 auto; min-inline-size: 0; }
+      & dd { flex-basis: 100%; text-align: start; }
+      & dd > .fh-value { justify-content: flex-start; }
+    }
+  }
+
+  /* One column of rows: the last row has no rule under it (Rascode, 2026-11-19); the row keeps its padding. */
+  :is(.fh-record-table--read, .fh-kv--single) > div:last-child { border-block-end: 0; }
+
+  /* In a sidecar (Rascode, 2026-11-18): the rows run the full width of the sidecar, the text keeps its inset and the
+     rules reach both edges; the last row has no rule. Each label's display menu stays subtle, a small chevron on hover
+     or focus (always on touch), and opens a compact Display menu sized to the sidecar, two columns of tiles.
+     Knob: --fh-record-table-bleed (how far the rules reach past the text, the sidecar body's inset). */
+  .fh-sidecar__body :is(.fh-record-table--read, .fh-record-table--review, .fh-record-table--stacked, .fh-kv--single) {
+    margin-inline: calc(-1 * var(--fh-record-table-bleed, var(--fh-inset-card)));
+    & > div { padding-inline: var(--fh-record-table-bleed, var(--fh-inset-card)); }
+  }
+  .fh-sidecar .fh-colmenu__menu { --fh-menu-display-columns: 2; --fh-menu-display-width: 26rem; }
+  :is(.fh-record-table--mixed, .fh-kv) > :is(.fh-record-table__full, .fh-kv__full) { grid-column: 1 / -1; }
+  :is(.fh-record-table--mixed, .fh-kv) > :is(.fh-record-table__full, .fh-kv__full) > dd { flex-basis: 100%; text-align: start; }
+  :is(.fh-record-table--read, .fh-kv--single) { grid-template-columns: minmax(0, 1fr); }
+
+  /* Fields: label on the left, the field filling the right; the field drops under its label when the row runs out of room. */
+  :is(.fh-record-table--fields, .fh-kv--fields) {
+    grid-template-columns: minmax(0, 1fr);
+
+    & > div { align-items: center; }
+    & dt { flex: 0 0 var(--fh-record-table-label, var(--fh-kv-label, 11rem)); }
+    & dd { flex: 1 1 14rem; text-align: start; }
+    & dd > :is(.fh-input, .fh-select, .fh-select-wrap, .fh-textarea, .fh-value--field) { inline-size: 100%; }
+    & dd > .fh-value:not(.fh-value--field) { justify-content: flex-start; }
+  }
+
+  .fh-kv--fields { grid-template-columns: repeat(auto-fit, minmax(min(100%, max(19rem, calc(50% - var(--_gap) / 2))), 1fr)); }
+
+  /* —— Review: label, value, Edit on the right —— */
+  :is(.fh-record-table--review, .fh-review) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    border-block-start: var(--fh-border-thin) var(--fh-card-border-style, solid) color-mix(in oklab, var(--fh-color-text) 10%, transparent);
+    container: fh-review / inline-size;
+
+    & > div {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--fh-gap-bound) var(--fh-gap-grouped-wide);
+      padding-block: var(--fh-gap-grouped-wide);
+      border-block-end: var(--fh-border-thin) var(--fh-card-border-style, solid) color-mix(in oklab, var(--fh-color-text) 10%, transparent);
+    }
+
+    & > div > dt {
+      display: inline-flex;
+      grid-column: 1;
+      align-items: center;
+      gap: var(--fh-gap-bound);
+      color: var(--fh-color-text-subtle);
+      font-size: var(--fh-type-caption);
+    }
+
+    & > div > dd {
+      display: grid;
+      grid-column: 1;
+      gap: calc(var(--fh-gap-bound) / 2);
+      margin: 0;
+      color: var(--fh-color-text);
+      font-size: var(--fh-type-body-sm);
+      line-height: var(--fh-leading-normal);
+      overflow-wrap: anywhere;
+    }
+  }
+
+  :is(.fh-record-table__edit, .fh-review__edit) {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-self: start;
+  }
+
+  .fh-review__muted { color: var(--fh-color-text-muted); }
+  .fh-review__quote { color: var(--fh-color-text); white-space: pre-line; }
+
+  @container fh-review (inline-size >= 30rem) {
+    :is(.fh-record-table--review, .fh-review) > div { grid-template-columns: 9rem minmax(0, 1fr) auto; }
+    :is(.fh-record-table--review, .fh-review) > div > dt { padding-block-start: calc(var(--fh-gap-bound) / 2); }
+    :is(.fh-record-table--review, .fh-review) > div > dd { grid-column: 2; }
+    :is(.fh-record-table__edit, .fh-review__edit) { grid-column: 3; grid-row: 1; }
+  }
+
+  /* —— Stacked: the label over its value, beside it from 28rem —— */
+  :is(.fh-record-table--stacked, .fh-dl) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    container: fh-dl / inline-size;
+
+    & > div {
+      display: grid;
+      gap: var(--fh-gap-bound);
+      padding-block: var(--fh-row-pad, var(--fh-inset-control));
+      border-block-end: var(--fh-border-thin) var(--fh-card-border-style, dashed) var(--fh-color-etch-soft);
+    }
+
+    & dt {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--fh-gap-bound);
+      color: var(--fh-color-text-muted);
+      font-family: var(--fh-font-mono);
+      font-size: var(--fh-type-label);
+      letter-spacing: var(--fh-tracking-wider);
+      text-transform: uppercase;
+    }
+
+    & dd {
+      margin: 0;
+      color: var(--fh-color-text);
+      font-size: var(--fh-type-body-sm);
+    }
+  }
+
+  @container fh-dl (inline-size >= 30rem) {
+    :is(.fh-record-table--stacked, .fh-dl) > div {
+      grid-template-columns: var(--fh-record-table-label, 11rem) minmax(0, 1fr);
+      gap: var(--fh-gap-grouped-wide);
+      align-items: baseline;
+    }
+  }
+
+  /* The column display menu's button sits after the label (column-menu.css). */
+  .fh-record-table dt > .fh-colmenu__button { margin-inline-start: 0; }
+}

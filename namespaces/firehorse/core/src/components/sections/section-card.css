@@ -1,0 +1,87 @@
+/*
+ * Firehorse — Section card (SEC)
+ * admin · layer fh.components · docs /admin/#SEC
+ */
+
+@layer fh.components {
+  /* —— Section card ——
+   * One area of a record page: a head (title, then chips or tools on the
+   * right), a lede, the body, and a foot for its actions. Cards sit in a
+   * stack, or side by side in an fh-grid for small areas.
+   *   <section class="fh-section-card" data-tone="teal" aria-labelledby="id">
+   *     <header class="fh-head" data-fh="HGR-2.1" data-fh-size="sm">
+   *       <div class="fh-head__text"><h2 class="fh-head__title" id="id"><i class="fh-icon fh-icon--building"></i>Identity</h2></div>
+   *       <div class="fh-head__end">…chips or buttons…</div>
+   *     </header>
+   *     <p class="fh-section-card__lede">What this area holds.</p>
+   *     …metric tiles, property list, table…
+   *     <h3 class="fh-section-card__subhead">Sales history</h3>
+   *     …
+   *     <footer class="fh-section-footer fh-section-footer--ruled">…note, then the action rail…</footer>
+   *   </section>
+   * Modifiers: fh-section-card--inset (a sunken sub-card inside another,
+   * e.g. one address role; frosted; its head names it with an eyebrow, fh-head__eyebrow), fh-section-card--aside (the lede sits on the
+   * right of the title on wide slots). The tone tints the head's icon.
+   * Knobs: --fh-section-card-pad, --fh-section-card-gap. */
+  .fh-section-card {
+    --_pad: var(--fh-section-card-pad, var(--fh-inset-card));
+    display: grid;
+    gap: var(--fh-section-card-gap, var(--fh-gap-sectioned));
+    align-content: start;
+    min-inline-size: 0;
+    padding: var(--_pad);
+    border: var(--fh-border-thin) var(--fh-card-border-style, dashed) var(--fh-card-border-color, var(--fh-color-etch-soft));
+    border-radius: var(--fh-radius-lg);
+    background-color: var(--fh-color-surface);
+    container: fh-section-card / inline-size;
+
+    & > * { margin: 0; min-inline-size: 0; }
+  }
+
+  .fh-section-card__lede {
+    max-inline-size: 72ch;
+    color: var(--fh-color-text-muted);
+    font-size: var(--fh-type-body-sm);
+    line-height: var(--fh-leading-normal);
+  }
+
+  .fh-section-card__subhead {
+    margin-block-start: var(--fh-gap-related);
+    padding-block-start: var(--fh-inset-tile);
+    border-block-start: var(--fh-border-thin) var(--fh-card-border-style, dashed) var(--fh-color-etch-soft);
+    font-family: var(--fh-font-mono);
+    font-size: var(--fh-type-label);
+    font-weight: var(--fh-weight-medium);
+    letter-spacing: var(--fh-tracking-wider);
+    text-transform: uppercase;
+    color: var(--fh-color-text-muted);
+  }
+
+  .fh-section-card__note {
+    color: var(--fh-color-text-subtle);
+    font-size: var(--fh-type-body-sm);
+    max-inline-size: 72ch;
+  }
+
+  /* Inset: a sub-card inside a section (one address role, one channel). */
+  .fh-section-card--inset {
+    --_pad: var(--fh-section-card-pad, var(--fh-inset-card));
+    gap: var(--fh-section-card-gap, var(--fh-gap-grouped));
+    border-color: var(--fh-color-etch-soft);
+    border-radius: var(--fh-radius-md);
+    /* Frosted, not sunken: a light veil of the text colour over whatever
+       is behind, blurred by --fh-frost. */
+    background-color: color-mix(in oklab, var(--fh-color-text) calc(3% + clamp(0, var(--fh-frost, 0.6), 1) * 4%), transparent);
+    backdrop-filter: blur(calc(clamp(0, var(--fh-frost, 0.6), 1) * 16px));
+
+  }
+
+  /* Aside: the lede sits on the right of the title once both fit at 20rem. */
+  .fh-section-card--aside {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+    column-gap: var(--fh-gap-sectioned);
+
+    & > :not(.fh-head, .fh-section-card__lede) { grid-column: 1 / -1; }
+    & > .fh-head { align-self: start; }
+  }
+}

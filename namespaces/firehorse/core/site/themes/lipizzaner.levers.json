@@ -1,0 +1,16 @@
+{
+  "uuid": "1f58f48c-cc75-4fc9-8053-80c9f1b53f86",
+  "key": "lipizzaner",
+  "label": "Lipizzaner",
+  "description": "Lipizzaner structured theme (top-down).",
+  "kind": "structured",
+  "status": "live",
+  "sort_order": 40,
+  "captured_from": null,
+  "captured_at": null,
+  "contributor": null,
+  "agent_attribution": "",
+  "origin": "core",
+  "lever_values": [],
+  "templates": []
+}

@@ -1,0 +1,18 @@
+{
+  "uuid": "bddd9c30-62a0-49b1-b76f-a02215b7d5a1",
+  "key": "mustang",
+  "label": "Mustang",
+  "description": "Mustang structured theme (top-down).",
+  "kind": "structured",
+  "status": "live",
+  "sort_order": 30,
+  "captured_from": null,
+  "captured_at": null,
+  "contributor": null,
+  "agent_attribution": "",
+  "origin": "core",
+  "lever_values": [],
+  "templates": [
+    "item.templates.page.1"
+  ]
+}

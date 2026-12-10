@@ -1,0 +1,648 @@
+/*
+ * Firehorse — Table surface (TBL-5)
+ * components/data · layer fh.components · docs /data/table/#TBL-5
+ * The Firehorse data tables relay (Rascode, 2026-11-18): one surface, many levels, the same fields and rows.
+ */
+
+/*
+ * One surface draws a set of records at any level: data (TBL-5.1), grid (5.2), simple (5.3), compact (5.4),
+ * list (5.5), card (5.6) and sidecar (5.7); wave 2 adds tree (5.8), timeline (5.9), gallery (5.10), board (5.11)
+ * and matrix (5.12), collapsible records, group headers, selecting, row actions, frozen rows and the empty and
+ * loading states. The level is one attribute (data-level); the viewer switches it from the
+ * level switcher, and table-surface.js redraws the same fields and rows. Built from parts: every value is a Values
+ * part (renderValue, the data display contract), every menu is the Display menu (DRP-4.2), the head's block is an
+ * icon tile; this file places them and never restyles them, so a change to a part reaches every level.
+ *
+ *   <section class="fh-tbl" data-level="data" data-frost="85">
+ *     <header class="fh-head fh-head--ruled">…cube · eyebrow · title (double-click to rename) · count · switcher · options</header>
+ *     <div class="fh-tbl__filters">…two-line parts, short etched separators, each resizable</div>
+ *     <div class="fh-tbl__scroll"><table class="fh-tbl__table">…</table></div>
+ *     <footer class="fh-tbl__foot">…</footer>
+ *   </section>
+ *
+ * Etch: the frame, the rule under the head and the rule over the table use the etch boosted toward the text
+ * (--fh-tbl-rule-boost, 22%); rules inside use the soft etch. No drop shadows; a pinned column is marked by a
+ * solid rule, not a shadow.
+ * Knobs: --fh-tbl-frost (0 to 100, the ground: clear to solid), --fh-tbl-radius, --fh-tbl-pad (the inset that
+ * lines the filter band up with the row checkboxes), --fh-tbl-row (cell block padding, set by row spacing),
+ * --fh-tbl-rule-boost, --fh-tbl-tone (the one gray shared by the filter band and the toned header).
+ */
+
+@layer fh.components {
+  .fh-tbl {
+    --_frost: var(--fh-tbl-frost, 85);
+    --_pad: var(--fh-tbl-pad, var(--fh-inset-card));
+    --_row: var(--fh-tbl-row, var(--fh-inset-control));
+    --_rule: color-mix(in oklab, var(--fh-color-etch), var(--fh-color-text) var(--fh-tbl-rule-boost, 22%));
+    --_soft: var(--fh-color-etch-soft);
+    /* One gray for the filter band and the toned header, so they always match (Rascode, 2026-11-18). */
+    --_tone: var(--fh-tbl-tone, color-mix(in oklab, var(--fh-color-text) 6%, var(--fh-color-canvas)));
+    --_etch: var(--fh-border-thin) var(--fh-card-border-style, dashed);
+
+    position: relative;
+    container: fh-tbl / inline-size;
+    border: var(--_etch) var(--fh-color-etch);
+    border-radius: var(--fh-tbl-radius, var(--fh-radius-xl, 1.125rem));
+    background-color: color-mix(in oklab, var(--fh-color-canvas) calc(var(--_frost) * 1%), transparent);
+    -webkit-backdrop-filter: blur(calc(var(--_frost) * 0.16px)) saturate(1.1);
+    backdrop-filter: blur(calc(var(--_frost) * 0.16px)) saturate(1.1);
+    color: var(--fh-color-text);
+    font-size: var(--fh-type-body-sm);
+    font-variant-numeric: tabular-nums;
+
+    &[data-spacing="sm"] { --_row: var(--fh-inset-tight); }
+    &[data-spacing="lg"] { --_row: var(--fh-inset-card); }
+    &[data-spacing="xl"] { --_row: calc(var(--fh-inset-card) * 1.4); }
+  }
+
+  /* —— Head: block, eyebrow, title, count; switcher and options at the end —— */
+  /* The head is a Ruled Head (HGR-2.4); the table only lines it up with the frame and boosts its rule. */
+  .fh-tbl > .fh-head {
+    --fh-head-rule: var(--_rule);
+    --fh-head-pad-block: calc(var(--fh-inset-card) * 1.4);
+    flex-wrap: nowrap;
+    padding-inline: var(--fh-inset-card);
+  }
+  .fh-tbl__name { cursor: text; border-radius: var(--fh-radius-sm); }
+  .fh-tbl__name:hover { outline: var(--_etch) var(--fh-color-etch); outline-offset: 3px; }
+  .fh-tbl__spacer { flex: 1; }
+
+  /* Rename in place, and edit a cell in place: an etched field in the accent. */
+  :is(.fh-tbl__rename, .fh-tbl__edit) {
+    box-sizing: border-box;
+    margin: 0;
+    border: var(--_etch) var(--fh-color-accent);
+    border-radius: var(--fh-radius-md);
+    background: var(--fh-color-canvas);
+    color: var(--fh-color-text);
+    font: inherit;
+
+    &:focus-visible { outline: var(--fh-focus-width) solid var(--fh-color-focus); outline-offset: calc(-1 * var(--fh-focus-width)); }
+  }
+  .fh-tbl__rename { inline-size: max(14rem, 24ch); padding: 0.1rem 0.5rem; margin-inline-start: -0.5rem; }
+  .fh-tbl__edit { inline-size: 100%; padding: 0.3rem 0.5rem; font-family: var(--fh-font-mono); }
+  .fh-tbl__hint { color: var(--fh-color-accent); font-family: var(--fh-font-mono); font-size: var(--fh-type-label); font-weight: var(--fh-weight-medium); letter-spacing: var(--fh-tracking-wider); text-transform: uppercase; }
+  .fh-tbl td[data-editing] { background: color-mix(in oklab, var(--fh-color-accent) 6%, transparent); }
+  .fh-tbl td[data-saved] { animation: fh-tbl-saved var(--fh-duration-slow, 0.6s) var(--fh-ease-out); }
+  .fh-tbl td[data-failed] { color: var(--fh-color-danger); }
+  @keyframes fh-tbl-saved { from { background: color-mix(in oklab, var(--fh-color-success) 18%, transparent); } }
+
+  /* The head's pill buttons: level switcher and options. */
+  .fh-tbl__switch,
+  .fh-tbl__tool {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--fh-gap-related);
+    min-block-size: var(--fh-size-control);
+    padding: 0 var(--fh-size-control-pad) 0 var(--fh-inset-tight);
+    border: var(--_etch) var(--fh-color-etch);
+    border-radius: var(--fh-radius-pill);
+    background: none;
+    color: var(--fh-color-text);
+    font: inherit;
+    cursor: var(--fh-cursor-action);
+
+    &:hover, &[aria-expanded="true"] { background-color: var(--fh-color-field-hover); }
+    &:focus-visible { outline: var(--fh-focus-width) solid var(--fh-color-focus); outline-offset: var(--fh-focus-offset); }
+  }
+  .fh-tbl__tool { inline-size: var(--fh-size-control); justify-content: center; padding: 0; }
+  .fh-tbl__switch small { color: var(--fh-color-text-subtle); font-family: var(--fh-font-mono); font-size: var(--fh-size-control-caps); letter-spacing: var(--fh-tracking-wider); text-transform: uppercase; }
+
+  /* —— Filter band (TBL-6.1, table-components.css): the surface lines it up with the row checkboxes —— */
+  .fh-tbl > .fh-tbl__filters { margin: var(--fh-inset-card) var(--_pad); }
+  .fh-tbl[data-filters="head"] .fh-tbl__filters {
+    flex: 1;
+    align-self: stretch;
+    margin: calc(-1 * var(--fh-inset-card)) calc(-1 * var(--fh-inset-card)) calc(-1 * var(--fh-inset-card)) 0;
+    border-radius: 0;
+    background: none;
+  }
+  .fh-tbl[data-filters="head"] .fh-tbl__filter { border-inline-start: var(--_etch) var(--fh-color-etch); }
+  .fh-tbl[data-filters="head"] .fh-tbl__filter::before { content: none; }
+  .fh-tbl[data-filters="hidden"] .fh-tbl__filters { display: none; }
+
+  /* —— The table: header cells, rows, cells —— */
+  .fh-tbl__scroll {
+    position: relative;
+    overflow: auto;
+    border-block-start: var(--_etch) var(--_rule);
+  }
+  .fh-tbl[data-filters="hidden"] .fh-tbl__scroll,
+  .fh-tbl[data-filters="head"] .fh-tbl__scroll { margin-block-start: var(--fh-inset-card); }
+  .fh-tbl[data-level="sidecar"] .fh-tbl__scroll { border-block-start: 0; }
+
+  /* The header row and the table rows are Table components (TBL-6.2, 6.3, table-components.css). */
+  /* Rules per level: grid has column rules and a toned header; simple has rows only and a flat header. */
+  .fh-tbl:is([data-level="data"], [data-level="grid"]) .fh-tbl__table :is(th, td) + :is(th, td) { border-inline-start: var(--_etch) var(--_soft); }
+  .fh-tbl:is([data-level="data"], [data-level="grid"]) .fh-tbl__table th { background-color: var(--_tone); }
+  .fh-tbl[data-rules="rows"] .fh-tbl__table :is(th, td) + :is(th, td) { border-inline-start: 0; }
+  .fh-tbl[data-rules="none"] .fh-tbl__table :is(th, td) { border-block-end-color: transparent; border-inline-start: 0; }
+  .fh-tbl[data-header="flat"] .fh-tbl__table th { background-color: var(--fh-color-canvas); }
+  .fh-tbl[data-header="hidden"] .fh-tbl__table thead { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); }
+  .fh-tbl[data-level="compact"] { --_row: var(--fh-inset-tight); }
+  .fh-tbl[data-level="compact"] .fh-tbl__table td { font-size: var(--fh-type-caption); }
+
+  /* —— Pinning: the primary field and any columns before the pin handle stay put —— */
+  .fh-tbl__table [data-pinned] { position: sticky; z-index: 1; background-color: var(--fh-color-canvas); }
+  .fh-tbl__table th[data-pinned] { z-index: 3; }
+  .fh-tbl__table [data-pin-edge] { border-inline-end: var(--fh-border-thin) solid var(--fh-color-border-strong); }
+  .fh-tbl__pin {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-end: -1px;
+    z-index: 5;
+    block-size: 100%;
+    inline-size: 0;
+    border-inline-start: var(--fh-border-thin) solid var(--fh-color-accent);
+    pointer-events: none;
+  }
+  .fh-tbl__pin-knob {
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-start: -0.7rem;
+    display: grid;
+    place-items: center;
+    inline-size: 1.4rem;
+    block-size: 1.4rem;
+    margin-block-start: -0.7rem;
+    border: 0;
+    border-radius: var(--fh-radius-pill);
+    background: var(--fh-color-accent);
+    color: var(--fh-color-on-accent, var(--fh-color-canvas));
+    cursor: ew-resize;
+    pointer-events: auto;
+    touch-action: none;
+    & .fh-icon { --fh-icon-size: 0.75rem; }
+  }
+
+  /* —— Footer (TBL-6.4, table-components.css): hidden on the lighter levels —— */
+  .fh-tbl:is([data-level="simple"], [data-level="compact"], [data-level="sidecar"], [data-level="list"], [data-level="card"]) .fh-tbl__foot { display: none; }
+
+  /* —— List: each record is a Row (LST-1.5): the select box, the title and its line, the status and more at the end —— */
+  .fh-tbl__list {
+    --fh-row-inset: var(--_row);
+    padding: 0 var(--fh-inset-control) 0 var(--fh-inset-tight);
+    border-block: 0;
+  }
+
+  /* —— Card: one record per row, labels move into the card —— */
+  /* Flush rows by default (Rascode, 2026-11-18): no frames, each record edge to edge between soft etched rules,
+     its block lined up with the head's block. data-rows="toned" is the alternative: a toned band per record (the same
+     gray as the filter band and the toned header, --_tone) with an etched rule above and below and a small gap between.
+     A select box on hover at the start, the more-actions button at the end. */
+  /* The card itself is a Table component (TBL-6.5, table-components.css). */
+  .fh-tbl[data-rows="toned"] .fh-tbl__cards { gap: var(--fh-gap-related); padding-block: 0 var(--fh-gap-related); }
+  .fh-tbl[data-rows="toned"] .fh-tbl__card {
+    border-block: var(--_etch) var(--fh-color-etch);
+    background-color: var(--_tone);
+    /* The first row meets the head's rule: no gap, no second line. */
+    &:first-child { border-block-start: 0; }
+  }
+  /* Collapsible records (Rascode, 2026-11-18): the summary line (the primary field, the status and the key figure) is a
+     grid, so the name, the status and the figure line up from one record to the next; a long name ends in an
+     ellipsis. Records › Collapsed sets it, and a narrow slot (a phone, a sidecar) always collapses. Inside an open
+     record the lines take the soft etch at half strength (Rascode, 2026-11-19: "A"); Lines inside › No line drops it. */
+  .fh-tbl[data-records="collapse"] {
+    & .fh-tbl__card { grid-template-columns: var(--fh-size-control) minmax(0, 1fr) 6.5rem 6rem var(--fh-size-inline) var(--fh-size-control); column-gap: var(--fh-gap-grouped); row-gap: 0; padding-block: var(--_row); cursor: var(--fh-cursor-action); }
+    & .fh-tbl__card > .fh-tbl__pick { grid-area: 1 / 1; }
+    & .fh-tbl__card-lead { grid-area: 1 / 2; font-size: inherit; overflow: hidden; }
+    & .fh-tbl__card dl > [data-sum] { display: flex; grid-row: 1; }
+    & .fh-tbl__card dl > [data-sum="status"] { grid-column: 3; }
+    & .fh-tbl__card dl > [data-sum="figure"] { grid-column: 4; }
+    & .fh-tbl__card dl > [data-sum] > dt { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); }
+    & .fh-tbl__toggle { display: grid; grid-area: 1 / 5; }
+    & .fh-tbl__card > .fh-tbl__more { grid-area: 1 / 6; }
+    & .fh-tbl__card dl > div:not([data-sum]) { display: none; }
+    & .fh-tbl__card[data-open] dl > div:not([data-sum]) { display: grid; grid-column: 2 / -1; grid-template-columns: 8rem minmax(0, 1fr); align-items: center; gap: var(--fh-gap-grouped); padding-block: var(--fh-inset-tight); cursor: auto; }
+    & .fh-tbl__card[data-open] dl > div:not([data-sum]) ~ div:not([data-sum]) { border-block-start: var(--_etch) color-mix(in oklab, var(--_soft) 55%, transparent); }
+    &[data-inner="none"] .fh-tbl__card[data-open] dl > div:not([data-sum]) ~ div:not([data-sum]) { border-block-start-color: transparent; }
+  }
+  @container fh-tbl (inline-size < 48rem) {
+    .fh-tbl__card { grid-template-columns: var(--fh-size-control) minmax(0, 1fr) 6.5rem 6rem var(--fh-size-inline) var(--fh-size-control); column-gap: var(--fh-gap-grouped); row-gap: 0; padding-block: var(--_row); cursor: var(--fh-cursor-action); }
+    .fh-tbl__card > .fh-tbl__pick { grid-area: 1 / 1; }
+    .fh-tbl__card-lead { grid-area: 1 / 2; font-size: inherit; overflow: hidden; }
+    .fh-tbl__card dl > [data-sum] { display: flex; grid-row: 1; }
+    .fh-tbl__card dl > [data-sum="status"] { grid-column: 3; }
+    .fh-tbl__card dl > [data-sum="figure"] { grid-column: 4; }
+    .fh-tbl__card dl > [data-sum] > dt { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); }
+    .fh-tbl__toggle { display: grid; grid-area: 1 / 5; }
+    .fh-tbl__card > .fh-tbl__more { grid-area: 1 / 6; }
+    .fh-tbl__card dl > div:not([data-sum]) { display: none; }
+    .fh-tbl__card[data-open] dl > div:not([data-sum]) { display: grid; grid-column: 2 / -1; grid-template-columns: 7rem minmax(0, 1fr); align-items: center; gap: var(--fh-gap-grouped); padding-block: var(--fh-inset-tight); cursor: auto; }
+    .fh-tbl__card[data-open] dl > div:not([data-sum]) ~ div:not([data-sum]) { border-block-start: var(--_etch) color-mix(in oklab, var(--_soft) 55%, transparent); }
+    .fh-tbl[data-inner="none"] .fh-tbl__card[data-open] dl > div:not([data-sum]) ~ div:not([data-sum]) { border-block-start-color: transparent; }
+  }
+  @container fh-tbl (inline-size < 30rem) {
+    .fh-tbl__card { grid-template-columns: var(--fh-size-control) minmax(0, 1fr) auto var(--fh-size-inline) var(--fh-size-control); }
+    .fh-tbl__card dl > [data-sum="status"] { display: none; }
+    .fh-tbl__card dl > [data-sum="figure"] { grid-column: 3; }
+    .fh-tbl__toggle { grid-area: 1 / 4; }
+    .fh-tbl__card > .fh-tbl__more { grid-area: 1 / 5; }
+  }
+
+  /* —— Selecting, actions, frozen rows (wave 2, Rascode 2026-11-18) ——
+     A select box shows on hover (always on touch, and once anything is picked), so cards bulk-act like data rows;
+     a quiet more-actions button sits at each record's end (open, copy link, freeze, archive). A frozen row shows a
+     lock and refuses in-place edits. */
+  .fh-tbl .fh-tbl__pick { opacity: 0; }
+  :is(.fh-tbl__card, .fh-tbl__list > .fh-row, .fh-tbl__tile, .fh-tbl__bcard):is(:hover, :focus-within) .fh-tbl__pick,
+  .fh-tbl[data-selecting] .fh-tbl__pick,
+  .fh-tbl__pick:has(:checked) { opacity: 1; }
+  :is(.fh-tbl__list > .fh-row, .fh-tbl__tile, .fh-tbl__bcard)[aria-selected="true"] { background-color: color-mix(in oklab, var(--fh-color-text) 7%, transparent); }
+  .fh-tbl .fh-tbl__more { opacity: 0.6; }
+  .fh-tbl .fh-tbl__more:is(:hover, :focus-visible, [aria-expanded="true"]) { opacity: 1; }
+  .fh-tbl [data-frozen] :is(td, dd)[data-key] { cursor: default; }
+  .fh-tbl [data-refused] { animation: fh-tbl-refused var(--fh-duration-slow, 0.6s) var(--fh-ease-out); }
+  @keyframes fh-tbl-refused { from { background-color: color-mix(in oklab, var(--fh-color-danger) 12%, transparent); } }
+  @media (hover: none) { .fh-tbl__pick { opacity: 1; } .fh-tbl__more { opacity: 1; } }
+
+  /* The bulk bar: selected records act together. Short etched separators between its actions. */
+  .fh-tbl__bulk {
+    display: flex;
+    align-items: center;
+    gap: var(--fh-gap-related);
+    margin: var(--fh-inset-control) var(--_pad) 0;
+    padding: 0.3rem 0.4rem 0.3rem var(--fh-inset-card);
+    border-radius: var(--fh-radius-md);
+    background: color-mix(in oklab, var(--fh-color-accent) 8%, transparent);
+    color: var(--fh-color-text-muted);
+    font-family: var(--fh-font-mono);
+    font-size: var(--fh-type-label);
+    letter-spacing: var(--fh-tracking-wider);
+    text-transform: uppercase;
+    & b { color: var(--fh-color-text); font-weight: var(--fh-weight-medium); }
+    & button { position: relative; display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.35rem 0.6rem; border: 0; border-radius: var(--fh-radius-pill); background: none; color: var(--fh-color-text); font: inherit; letter-spacing: inherit; text-transform: inherit; cursor: var(--fh-cursor-action); }
+    & button:hover { background-color: var(--fh-color-field-hover); }
+    & button + button::before { content: ""; position: absolute; inset-block: 30%; inset-inline-start: -0.2rem; border-inline-start: var(--_etch) var(--fh-color-etch); }
+  }
+
+  /* Empty and loading: a Notice (EMP-2.1) when filters match nothing; the Loading piece (TBL-6.6) while loading. */
+  .fh-tbl__state { padding: var(--fh-inset-card); }
+
+  /* —— Group headers: a mono header with a count over each group, each group folds —— */
+  .fh-tbl__group-head { margin: 0; }
+  .fh-tbl__group-head > button {
+    display: flex;
+    align-items: center;
+    gap: var(--fh-gap-related);
+    inline-size: 100%;
+    padding: var(--fh-inset-control) var(--fh-inset-card);
+    border: 0;
+    border-block: var(--_etch) var(--_soft);
+    background: var(--_tone);
+    color: var(--fh-color-text-muted);
+    font: inherit;
+    font-family: var(--fh-font-mono);
+    font-size: var(--fh-type-label);
+    letter-spacing: var(--fh-tracking-wider);
+    text-align: start;
+    text-transform: uppercase;
+    cursor: var(--fh-cursor-action);
+    & > .fh-icon { transition: rotate var(--fh-duration-fast, 0.15s) var(--fh-ease-out); }
+    &[aria-expanded="false"] > .fh-icon { rotate: -90deg; }
+    &:focus-visible { outline: var(--fh-focus-width) solid var(--fh-color-focus); outline-offset: -2px; }
+  }
+  .fh-tbl__group:first-child .fh-tbl__group-head > button { border-block-start: 0; }
+  .fh-tbl__group-count {
+    padding: 0 0.45rem;
+    border: var(--_etch) var(--fh-color-etch);
+    border-radius: var(--fh-radius-pill);
+    color: var(--fh-color-text-muted);
+    font-family: var(--fh-font-mono);
+    font-size: var(--fh-type-label);
+  }
+
+  /* —— Tree: rows nested under their parents, etched elbows, each branch folds —— */
+  .fh-tbl__node { position: relative; display: inline-flex; align-items: center; margin-inline-start: calc(var(--_depth, 0) * 1.25rem); vertical-align: middle; }
+  .fh-tbl__elbow {
+    position: absolute;
+    inset-block-end: 50%;
+    inset-inline-start: -0.85rem;
+    inline-size: 0.75rem;
+    block-size: calc(var(--_row) + 1.1rem);
+    border-inline-start: var(--_etch) var(--fh-color-etch);
+    border-block-end: var(--_etch) var(--fh-color-etch);
+    border-end-start-radius: 0.375rem;
+    pointer-events: none;
+  }
+  .fh-tbl__twist {
+    display: inline-grid;
+    place-items: center;
+    inline-size: 1.25rem;
+    block-size: 1.25rem;
+    margin-inline-end: 0.3rem;
+    padding: 0;
+    border: 0;
+    border-radius: var(--fh-radius-sm);
+    background: none;
+    color: var(--fh-color-text-subtle);
+    &:is(button) { cursor: var(--fh-cursor-action); }
+    &:is(button):hover { background-color: var(--fh-color-field-hover); color: var(--fh-color-text); }
+  }
+
+  /* —— Timeline: rows on a date axis (Rascode, 2026-11-18). Each bar is a chip card: the owner's solid block (a live
+     dot while moving), a full-height etched separator, the title over a mono date stamp, a compact progress bar the
+     width of a block. Remaining work is an etch hatch, done work fills solid. A bar too short for its label sets the
+     label just outside on the right. The grid lines are barely there (a quarter of the soft etch); bars carry no
+     etch. The blue today marker pulses. Records with no dates wait in the Unscheduled tray. —— */
+  .fh-tbl__timeline {
+    --_lane: var(--fh-tbl-lane, 5.25rem);
+    --_faint: color-mix(in oklab, var(--_soft) 28%, transparent);
+    --_today: var(--fh-tone-sky);
+    display: grid;
+    grid-template-columns: var(--fh-tbl-names, 18.75rem) minmax(0, 1fr);
+    border-block-start: var(--_etch) var(--_rule);
+  }
+  .fh-tbl__tl-names { min-inline-size: 0; border-inline-end: var(--fh-border-thin) solid var(--fh-color-border-strong); }
+  .fh-tbl__tl-corner {
+    display: flex;
+    align-items: flex-end;
+    gap: var(--fh-gap-related);
+    block-size: 4.875rem;
+    padding: 0 var(--fh-inset-card) 0.75rem;
+    border-block-end: var(--_etch) var(--_rule);
+    color: var(--fh-color-text-subtle);
+    font-family: var(--fh-font-mono);
+    font-size: var(--fh-type-label);
+    letter-spacing: var(--fh-tracking-wider);
+    text-transform: uppercase;
+  }
+  .fh-tbl__lane-name {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.3rem;
+    block-size: var(--_lane);
+    padding: 0 var(--fh-inset-card);
+    border-block-end: var(--_etch) var(--_faint);
+    min-inline-size: 0;
+    &:last-child { border-block-end: 0; }
+    & > .fh-value { max-inline-size: 100%; }
+  }
+  .fh-tbl__lane-meta { display: flex; align-items: center; gap: var(--fh-gap-grouped); min-inline-size: 0; }
+  .fh-tbl__lane-owner { color: var(--fh-color-text-subtle); font-family: var(--fh-font-mono); font-size: var(--fh-type-label); letter-spacing: var(--fh-tracking-wider); text-transform: uppercase; }
+  .fh-tbl__tl-scroll { overflow-x: auto; overscroll-behavior-x: contain; }
+  .fh-tbl__tl-track { inline-size: calc(var(--_day, 2.25rem) * var(--_days, 14)); min-inline-size: 100%; }
+  .fh-tbl__axis { display: grid; grid-template-rows: 1.875rem 1fr; block-size: 4.875rem; border-block-end: var(--_etch) var(--_rule); }
+  .fh-tbl__axis-top,
+  .fh-tbl__axis-bottom { display: grid; min-inline-size: 0; }
+  .fh-tbl__axis-top > span {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    overflow: hidden;
+    padding-inline-start: 0.75rem;
+    border-inline-start: var(--_etch) var(--fh-color-etch);
+    color: var(--fh-color-text-subtle);
+    font-family: var(--fh-font-mono);
+    font-size: var(--fh-type-label);
+    letter-spacing: var(--fh-tracking-wider);
+    text-transform: uppercase;
+    white-space: nowrap;
+    & b { color: var(--fh-color-text); font-weight: var(--fh-weight-semibold, 600); }
+  }
+  .fh-tbl__axis-bottom > span {
+    display: flex;
+    align-items: baseline;
+    gap: 0.375rem;
+    overflow: hidden;
+    padding: 0.6rem 0 0 0.5rem;
+    border-inline-start: var(--_etch) var(--_faint);
+    color: var(--fh-color-text-subtle);
+    font-family: var(--fh-font-mono);
+    font-size: var(--fh-type-label);
+    letter-spacing: var(--fh-tracking-wide, 0.04em);
+    text-transform: uppercase;
+    white-space: nowrap;
+    & b { color: var(--fh-color-text); font-family: var(--fh-font-sans); font-size: var(--fh-type-body-sm); font-weight: var(--fh-weight-semibold, 600); letter-spacing: 0; }
+    &[data-today] b { color: var(--_today); }
+  }
+  .fh-tbl__timeline[data-zoom="day"] .fh-tbl__axis-bottom > span b { font-size: 1.125rem; letter-spacing: var(--fh-tracking-heading, -0.02em); }
+  .fh-tbl__tl-body { position: relative; }
+  .fh-tbl__tl-cols { position: absolute; inset: 0; display: grid; pointer-events: none; }
+  .fh-tbl__tl-cols > span { border-inline-start: var(--_etch) var(--_faint); }
+  .fh-tbl__tl-cols > [data-weekend] { background: color-mix(in oklab, var(--fh-color-text) 1.5%, transparent); }
+  .fh-tbl__tl-cols > [data-today] { background: color-mix(in oklab, var(--_today) 8%, transparent); }
+  .fh-tbl__lane { position: relative; block-size: var(--_lane); border-block-end: var(--_etch) var(--_faint); &:last-child { border-block-end: 0; } }
+
+  .fh-tbl__bar {
+    position: absolute;
+    inset-block: 0.875rem;
+    z-index: 2;
+    display: flex;
+    align-items: stretch;
+    border-radius: 1rem;
+    background: repeating-linear-gradient(135deg, color-mix(in oklab, var(--fh-tone, var(--fh-color-accent)) 11%, var(--fh-color-canvas)) 0 7px, color-mix(in oklab, var(--fh-tone, var(--fh-color-accent)) 19%, var(--fh-color-canvas)) 7px 8px);
+    color: var(--fh-color-text);
+    cursor: grab;
+    touch-action: none;
+    &:hover, &:focus-visible { outline: 2px solid var(--fh-color-accent); outline-offset: 3px; }
+    &[data-dragging] { cursor: grabbing; opacity: 0.85; }
+    &[data-frozen] { cursor: default; }
+  }
+  .fh-tbl__bar-done { position: absolute; inset: 0 auto 0 0; border-radius: 1rem 0 0 1rem; background: color-mix(in oklab, var(--fh-tone, var(--fh-color-accent)) 34%, var(--fh-color-canvas)); pointer-events: none; }
+  .fh-tbl__bar-block {
+    position: relative;
+    display: grid;
+    flex: none;
+    place-items: center;
+    inline-size: 3.5rem;
+    border-radius: 1rem 0 0 1rem;
+    background: var(--fh-tone-fill, var(--fh-tone, var(--fh-color-accent)));
+    color: var(--fh-color-on-tone);
+    font-size: var(--fh-type-body);
+    font-weight: var(--fh-weight-black, 800);
+    & > .fh-badge--dot { position: absolute; inset-block-start: 0.5rem; inset-inline-end: 0.5rem; }
+  }
+  .fh-tbl__bar-seg {
+    position: relative;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.25rem;
+    min-inline-size: 0;
+    overflow: hidden;
+    padding: 0 0.75rem 0 1rem;
+    &::before { content: ""; position: absolute; inset-block: 0; inset-inline-start: 0; border-inline-start: var(--_etch) color-mix(in oklab, var(--fh-color-text) 30%, transparent); }
+  }
+  :is(.fh-tbl__bar-seg, .fh-tbl__bar-out) > b { overflow: hidden; font-size: var(--fh-type-body-sm); font-weight: var(--fh-weight-semibold, 600); letter-spacing: var(--fh-tracking-tight, -0.01em); text-overflow: ellipsis; white-space: nowrap; }
+  .fh-tbl__stamp {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-inline-size: 0;
+    overflow: hidden;
+    color: var(--fh-color-text-muted);
+    font-family: var(--fh-font-mono);
+    font-size: var(--fh-type-fine, 0.66rem);
+    letter-spacing: var(--fh-tracking-wide, 0.06em);
+    text-overflow: ellipsis;
+    text-transform: uppercase;
+    white-space: nowrap;
+    & i { font-style: normal; opacity: 0.6; }
+  }
+  .fh-tbl__bar-prog { position: relative; display: flex; flex: none; flex-direction: column; align-self: center; gap: 0.3rem; inline-size: 3.5rem; margin-inline-end: 0.75rem; & > b { font-family: var(--fh-font-mono); font-size: var(--fh-type-label); font-weight: var(--fh-weight-semibold, 600); } }
+  .fh-tbl__bar.is-done { background: var(--fh-tone-fill, var(--fh-tone, var(--fh-color-accent))); color: var(--fh-color-on-tone); }
+  .fh-tbl__bar.is-done .fh-tbl__bar-done { inline-size: 100%; border-radius: 1rem; background: none; }
+  .fh-tbl__bar.is-done .fh-tbl__bar-block { background: color-mix(in oklab, var(--fh-color-on-tone) 12%, transparent); color: inherit; }
+  .fh-tbl__bar.is-done .fh-tbl__bar-seg::before { border-color: color-mix(in oklab, var(--fh-color-on-tone) 35%, transparent); }
+  .fh-tbl__bar.is-done .fh-tbl__bar-seg .fh-tbl__stamp { color: inherit; opacity: 0.75; }
+  .fh-tbl__bar.is-planned .fh-tbl__bar-block { background: color-mix(in oklab, var(--fh-tone, var(--fh-color-accent)) 30%, var(--fh-color-canvas)); color: var(--fh-color-text); }
+  .fh-tbl__bar-out { position: absolute; inset-block-start: 50%; inset-inline-start: calc(100% + var(--_out, 12px)); display: none; flex-direction: column; gap: 0.25rem; color: var(--fh-color-text); white-space: nowrap; translate: 0 -50%; pointer-events: none; }
+  .fh-tbl__bar.is-narrow { & .fh-tbl__bar-seg, & .fh-tbl__bar-prog { display: none; } & .fh-tbl__bar-block { border-radius: 1rem; } & .fh-tbl__bar-out { display: flex; } }
+  .fh-tbl__bar-grip { position: absolute; inset-block-start: 50%; z-index: 3; inline-size: 0.5rem; block-size: 1.625rem; margin-block-start: -0.8125rem; border-radius: 0.25rem; background: var(--fh-color-accent); cursor: ew-resize; opacity: 0; }
+  .fh-tbl__bar-grip[data-grip-end="start"] { inset-inline-start: -0.25rem; }
+  .fh-tbl__bar-grip[data-grip-end="end"] { inset-inline-end: -0.25rem; }
+  .fh-tbl__bar:is(:hover, :focus-visible, [data-dragging]):not([data-frozen]) .fh-tbl__bar-grip { opacity: 1; }
+  .fh-tbl__milestone { position: absolute; inset-block-start: calc(50% - 0.625rem); z-index: 3; inline-size: 1.25rem; block-size: 1.25rem; margin-inline-start: -0.625rem; border-radius: 0.25rem; background: var(--fh-tone, var(--fh-color-accent)); rotate: 45deg; }
+  .fh-tbl__milestone-label { position: absolute; inset-block-start: 0.3rem; z-index: 3; translate: -50% 0; white-space: nowrap; }
+  .fh-tbl__link {
+    position: absolute;
+    z-index: 1;
+    border-block-start: var(--_etch) var(--fh-color-etch);
+    border-inline-end: var(--_etch) var(--fh-color-etch);
+    border-start-end-radius: 0.625rem;
+    pointer-events: none;
+    &::after { content: ""; position: absolute; inset-block-end: -1px; inset-inline-end: -0.27rem; border: 0.25rem solid transparent; border-block-start-color: var(--fh-color-etch); border-block-end: 0; }
+  }
+  .fh-tbl__today {
+    position: absolute;
+    inset-block: 0;
+    z-index: 4;
+    border-inline-start: 2px solid var(--_today);
+    pointer-events: none;
+    &::before { content: ""; position: absolute; inset-block-start: -0.45rem; inset-inline-start: -0.5rem; inline-size: 0.875rem; block-size: 0.875rem; border-radius: 50%; background: var(--_today); outline: 3px solid var(--fh-color-canvas); }
+    & > i { position: absolute; inset-block-start: -0.45rem; inset-inline-start: -0.5rem; inline-size: 0.875rem; block-size: 0.875rem; border: 2px solid var(--_today); border-radius: 50%; opacity: 0; animation: fh-tbl-pulse 2.4s cubic-bezier(0.2, 0.6, 0.3, 1) infinite; }
+    & > i:nth-child(2) { animation-delay: 0.8s; }
+    & > i:nth-child(3) { animation-delay: 1.6s; }
+  }
+  @keyframes fh-tbl-pulse { 0% { transform: scale(1); opacity: 0.7; } 100% { transform: scale(3.6); opacity: 0; } }
+  .fh-tbl__tray { padding: var(--fh-inset-card); border-block-start: var(--_etch) var(--_rule); }
+  .fh-tbl__tray-head {
+    display: flex;
+    align-items: center;
+    gap: var(--fh-gap-related);
+    margin: 0 0 var(--fh-gap-grouped);
+    color: var(--fh-color-text-muted);
+    font-family: var(--fh-font-mono);
+    font-size: var(--fh-type-label);
+    font-weight: var(--fh-weight-medium);
+    letter-spacing: var(--fh-tracking-wider);
+    text-transform: uppercase;
+    & small { margin-inline-start: auto; color: var(--fh-color-text-subtle); font-weight: var(--fh-weight-regular); }
+  }
+  .fh-tbl__tray-items { display: flex; flex-wrap: wrap; gap: var(--fh-gap-related); }
+  .fh-tbl__tray-item {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--fh-gap-related);
+    padding: 0.4rem 0.75rem 0.4rem 0.4rem;
+    border: var(--_etch) var(--fh-color-etch);
+    border-radius: var(--fh-radius-md);
+    background: var(--fh-color-canvas);
+    color: var(--fh-color-text);
+    font: inherit;
+    cursor: grab;
+    touch-action: none;
+    & > .fh-icon { color: var(--fh-color-text-subtle); }
+    & > small { color: var(--fh-color-text-subtle); font-family: var(--fh-font-mono); font-size: var(--fh-type-label); text-transform: uppercase; }
+    &[data-flag] { border-color: color-mix(in oklab, var(--fh-color-danger) 55%, transparent); & > small { color: var(--fh-color-danger); } }
+    &[data-frozen] { cursor: default; }
+  }
+  .fh-tbl__ghost { position: absolute; z-index: 10; padding: 0.4rem 0.75rem; border: var(--_etch) var(--fh-color-accent); border-radius: var(--fh-radius-md); background: var(--fh-color-canvas); pointer-events: none; rotate: -2deg; }
+  @container fh-tbl (inline-size < 48rem) { .fh-tbl__timeline { --fh-tbl-names: 11rem; } }
+
+  /* —— Gallery: records as tiles (a cover, the lead, a few values on soft rules) —— */
+  .fh-tbl__gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr)); gap: var(--fh-gap-sectioned, 1.25rem); padding: var(--fh-inset-card); }
+  .fh-tbl__tile { position: relative; display: flex; flex-direction: column; min-inline-size: 0; overflow: hidden; border: var(--_etch) var(--fh-color-etch); border-radius: var(--fh-radius-lg, 1rem); background-color: var(--fh-color-canvas); }
+  .fh-tbl__cover {
+    position: relative;
+    display: grid;
+    place-items: center;
+    block-size: 9.375rem;
+    border-block-end: var(--_etch) var(--fh-color-etch);
+    background-color: color-mix(in oklab, var(--fh-tone, var(--fh-color-accent)) 16%, transparent);
+    background-image: repeating-linear-gradient(135deg, transparent 0 14px, color-mix(in oklab, var(--fh-tone, var(--fh-color-accent)) 14%, transparent) 14px 15px);
+    & > .fh-value--media { position: absolute; inset: 0; }
+    & > .fh-tbl__pick { position: absolute; inset-block-start: 0.75rem; inset-inline-start: 0.75rem; }
+  }
+  .fh-tbl__cover-status { position: absolute; inset-block-start: 0.75rem; inset-inline-end: 0.75rem; }
+  .fh-tbl__tile-body { display: flex; flex-direction: column; gap: 0.6rem; padding: 0.875rem 0.75rem 1rem 1rem; }
+  .fh-tbl__tile-lead { display: flex; align-items: center; gap: var(--fh-gap-related); min-inline-size: 0; font-weight: var(--fh-weight-medium); & > .fh-value { flex: 1; min-inline-size: 0; } }
+  .fh-tbl__tile-row { display: flex; align-items: center; justify-content: space-between; gap: var(--fh-gap-related); min-inline-size: 0; padding-block-start: 0.6rem; border-block-start: var(--_etch) var(--_soft); & > span:last-child { min-inline-size: 0; } }
+  .fh-tbl__key { display: inline-flex; flex: none; align-items: center; gap: 0.2rem; color: var(--fh-color-text-subtle); font-family: var(--fh-font-mono); font-size: var(--fh-type-label); letter-spacing: var(--fh-tracking-wider); text-transform: uppercase; }
+
+  /* —— Board: cards in lanes by a single-choice field; drag a card to another lane —— */
+  .fh-tbl__board { display: grid; grid-auto-columns: minmax(16rem, 1fr); grid-auto-flow: column; align-items: start; gap: var(--fh-gap-grouped); overflow-x: auto; padding: var(--fh-inset-card); }
+  .fh-tbl__lane-col { display: flex; flex-direction: column; gap: 0.6rem; min-inline-size: 0; padding: 0.6rem; border-radius: var(--fh-radius-lg, 1rem); background: var(--_tone); }
+  .fh-tbl__lane-col[data-drop] { outline: 2px dashed var(--fh-color-accent); outline-offset: -2px; }
+  .fh-tbl__lane-head { display: flex; align-items: center; gap: var(--fh-gap-related); padding: 0.25rem 0.375rem; }
+  .fh-tbl__lane-total { margin-inline-start: auto; }
+  .fh-tbl__lane-cards { display: flex; flex-direction: column; gap: 0.5rem; min-block-size: 3rem; }
+  .fh-tbl__bcard {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 0.75rem 0.5rem 0.75rem 0.875rem;
+    border: var(--_etch) var(--fh-color-etch);
+    border-radius: var(--fh-radius-md);
+    background-color: var(--fh-color-canvas);
+    cursor: grab;
+    &[data-dragging] { opacity: 0.5; }
+    &[data-frozen] { cursor: default; }
+  }
+
+  /* —— Matrix: rows by one field, columns by another, a figure in each cell, totals at the ends —— */
+  .fh-tbl__table--matrix {
+    table-layout: auto;
+    & :is(tbody, tfoot) th { color: var(--fh-color-text); font-family: inherit; font-size: inherit; letter-spacing: 0; text-transform: none; white-space: normal; }
+    & tfoot :is(th, td) { border-block-start: var(--_etch) var(--_rule); border-block-end: 0; }
+    & tfoot th { color: var(--fh-color-text-subtle); font-family: var(--fh-font-mono); font-size: var(--fh-type-label); letter-spacing: var(--fh-tracking-wider); text-transform: uppercase; }
+    & .fh-tbl__total { background-color: var(--_tone); font-weight: var(--fh-weight-medium); }
+    & .fh-tbl__corner > span { display: block; }
+    & .fh-tbl__corner > span + span { color: var(--fh-color-text-muted); }
+  }
+  .fh-tbl[data-level="matrix"] .fh-tbl__table :is(th, td) + :is(th, td) { border-inline-start: var(--_etch) var(--_soft); }
+  .fh-tbl[data-level="matrix"][data-rules="rows"] .fh-tbl__table :is(th, td) + :is(th, td) { border-inline-start: 0; }
+  .fh-tbl:is([data-level="tree"]) .fh-tbl__table :is(th, td) + :is(th, td) { border-inline-start: var(--_etch) var(--_soft); }
+  .fh-tbl[data-level="tree"] .fh-tbl__table th { background-color: var(--_tone); }
+  .fh-tbl[data-level="tree"][data-rules="rows"] .fh-tbl__table :is(th, td) + :is(th, td) { border-inline-start: 0; }
+  .fh-tbl:is([data-level="tree"], [data-level="matrix"])[data-header="flat"] .fh-tbl__table th { background-color: var(--fh-color-canvas); }
+  .fh-tbl:is([data-level="tree"], [data-level="matrix"]) .fh-tbl__table thead th:not([data-pinned]) { background-color: var(--_tone); }
+  .fh-tbl:is([data-level="timeline"], [data-level="gallery"], [data-level="board"]) .fh-tbl__foot { display: none; }
+
+  /* —— Menus: Tiers in the display menu (Title and line), and the compact record actions menu —— */
+  .fh-tbl__tiers { border-block-start: var(--_etch, 1px dashed) var(--fh-color-etch); }
+  .fh-tbl__tier {
+    display: grid;
+    grid-template-columns: 4.5rem minmax(10rem, 13rem) minmax(0, 1fr);
+    gap: var(--fh-gap-grouped);
+    align-items: center;
+    padding: 0.6rem var(--fh-inset-card);
+    border-block-start: var(--fh-border-thin) var(--fh-card-border-style, dashed) var(--fh-color-etch-soft);
+  }
+  .fh-tbl__tier-n { color: var(--fh-color-text-subtle); font-family: var(--fh-font-mono); font-size: var(--fh-type-label); letter-spacing: var(--fh-tracking-wider); text-transform: uppercase; }
+  .fh-tbl__tier-what > .fh-select-wrap { inline-size: 100%; }
+  .fh-tbl__tier-how { min-inline-size: 0; overflow-x: auto; }
+  .fh-tbl__menu[data-compact] { --fh-menu-display-width: 26rem; --fh-menu-display-columns: 2; }
+  @container (inline-size < 30rem) { .fh-tbl__tier { grid-template-columns: 1fr; } }
+
+  /* —— Sidecar: the table at a sidecar's width —— */
+  .fh-tbl[data-level="sidecar"] { --_row: var(--fh-inset-tight); font-size: var(--fh-type-caption); }
+  .fh-tbl[data-level="sidecar"] > .fh-head { --fh-head-pad-block: var(--fh-inset-control); padding-inline: var(--fh-inset-control); }
+
+  /* Narrow slots: a wide level steps down to list on its own. */
+  @container fh-tbl (inline-size < 30rem) {
+    .fh-tbl > .fh-head { flex-wrap: wrap; }
+    .fh-tbl__filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .fh-tbl td[data-saved], .fh-tbl [data-refused], .fh-tbl__today > i { animation: none; }
+  }
+  @media (forced-colors: active) {
+    .fh-tbl__pin, .fh-tbl__insert { border-color: Highlight; }
+  }
+}

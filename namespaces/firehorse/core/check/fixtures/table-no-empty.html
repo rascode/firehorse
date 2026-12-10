@@ -1,0 +1,11 @@
+<!-- CB1b fixture: a Table whose draft CSS switches on loading and error, but nothing builds the empty state (states section). -->
+<style>
+.fh-table-wrap[data-state="loading"] { opacity: 0.6; }
+.fh-table-wrap[data-state="error"] { border-color: var(--fh-color-danger); }
+</style>
+<div class="fh-table-wrap" data-fh="TBL">
+  <table class="fh-table">
+    <thead><tr><th>Name</th></tr></thead>
+    <tbody><tr><td>Ana</td></tr></tbody>
+  </table>
+</div>

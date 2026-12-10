@@ -1,0 +1,2039 @@
+{
+ "note": "What checkDraft reads in an npm install: the active rules of site/riig-rules.json (Helm's export) whose check reads CSS, and the state part (catalog, facet states, ARIA contract, state rules) with the rules' examples. Written by check/export-rules.mjs; do not edit.",
+ "rules": [
+  {
+   "key": "riig.expression.no_primitive_palette",
+   "rubric_id": "2.5",
+   "tier_key": "expression",
+   "title": "No primitive palette in components",
+   "ensures": "Ensures that components stay on semantic roles so light/dark and themes remap in one place",
+   "agent_body": "Forbid --fh-(gray|ember|sky|lime|orange|teal|fuchsia|violet|rose|amber|green|red)-\\d+ outside tokens/themes.",
+   "severity": "error",
+   "status": "active",
+   "check": {
+    "kind": "css_no_primitive_palette",
+    "pattern": "--fh-(gray|ember|sky|lime|orange|teal|fuchsia|violet|rose|amber|green|red)-\\d+",
+    "exempt_path_prefixes": [
+     "tokens/",
+     "themes/"
+    ]
+   },
+   "standards": [
+    {
+     "rule_key": "riig.expression.no_primitive_palette",
+     "reference_key": "apple-hig-color",
+     "cite_role": "primary",
+     "sort_order": 23,
+     "note": "",
+     "title": "Apple Human Interface Guidelines: Color",
+     "source_url": "https://developer.apple.com/design/human-interface-guidelines/color",
+     "page_url": null
+    }
+   ]
+  },
+  {
+   "key": "riig.expression.no_raw_hex",
+   "rubric_id": "2.4",
+   "tier_key": "expression",
+   "title": "No raw hex in components",
+   "ensures": "Ensures that colour can be themed and verified for contrast without hunting hard-coded values",
+   "agent_body": "Forbid #hex and rgb()/rgba() outside tokens/ and themes/.",
+   "severity": "error",
+   "status": "active",
+   "check": {
+    "kind": "css_no_raw_color",
+    "exempt_path_prefixes": [
+     "tokens/",
+     "themes/"
+    ]
+   },
+   "standards": [
+    {
+     "rule_key": "riig.expression.no_raw_hex",
+     "reference_key": "material-color-roles",
+     "cite_role": "primary",
+     "sort_order": 22,
+     "note": "",
+     "title": "Material Design 3: Color roles",
+     "source_url": "https://m3.material.io/styles/color/roles",
+     "page_url": null
+    }
+   ]
+  },
+  {
+   "key": "riig.expression.ui_type_floor",
+   "rubric_id": "2.1",
+   "tier_key": "expression",
+   "title": "Type is readable",
+   "ensures": "Ensures that reading never slows and no label or caption drops below the readable floor",
+   "agent_body": "Forbid font-size under 11px (0.6875rem) outside tokens/ and themes/. Audit --fh-type-body against the 16px aim; a body size below it is debt until raised.",
+   "severity": "error",
+   "status": "active",
+   "check": {
+    "kind": "css_font_size_floor",
+    "min_px": 11,
+    "min_rem": 0.6875,
+    "floor_token": "--fh-type-fine",
+    "exempt_path_prefixes": [
+     "tokens/",
+     "themes/"
+    ]
+   },
+   "standards": [
+    {
+     "rule_key": "riig.expression.ui_type_floor",
+     "reference_key": "apple-hig-typography",
+     "cite_role": "primary",
+     "sort_order": 17,
+     "note": "",
+     "title": "Apple Human Interface Guidelines: Typography",
+     "source_url": "https://developer.apple.com/design/human-interface-guidelines/typography",
+     "page_url": null
+    },
+    {
+     "rule_key": "riig.expression.ui_type_floor",
+     "reference_key": "govuk-type-scale",
+     "cite_role": "supporting",
+     "sort_order": 16,
+     "note": "",
+     "title": "GOV.UK Design System: Type scale",
+     "source_url": "https://design-system.service.gov.uk/styles/type-scale/",
+     "page_url": null
+    }
+   ]
+  },
+  {
+   "key": "riig.foundations.container_tiers",
+   "rubric_id": "1.8",
+   "tier_key": "foundations",
+   "title": "Container width tiers",
+   "ensures": "Ensures that layout breaks only at the shared Narrow / Regular / Wide / Expanded tiers",
+   "agent_body": "In @container conditions, width values must be 30|48|64|80 rem.",
+   "severity": "error",
+   "status": "active",
+   "check": {
+    "kind": "css_container_tiers",
+    "tiers_rem": [
+     30,
+     48,
+     64,
+     80
+    ]
+   },
+   "standards": [
+    {
+     "rule_key": "riig.foundations.container_tiers",
+     "reference_key": "utopia",
+     "cite_role": "supporting",
+     "sort_order": 14,
+     "note": "",
+     "title": "Utopia: fluid type and space",
+     "source_url": "https://utopia.fyi/",
+     "page_url": null
+    }
+   ]
+  },
+  {
+   "key": "riig.foundations.spacing_tokens_only",
+   "rubric_id": "1.5",
+   "tier_key": "foundations",
+   "title": "Spacing properties use tokens",
+   "ensures": "Ensures that spacing always references named relationships, so themes and density rescale the whole UI together",
+   "agent_body": "Test raw-lengths: scan padding, margin, gap and inset properties for bare px or rem lengths; error on strict paths, warn elsewhere. Test raw-scale: in non-token CSS, forbid var(--fh-space-*). Both exempt tokens/, themes/, layout/, base/, utilities/ and integrations/.",
+   "severity": "error",
+   "status": "active",
+   "check": {
+    "kind": "css_spacing_tokens",
+    "hint": "use a gap, inset, size, density or spacer token",
+    "mode": "migrating",
+    "properties": [
+     "padding",
+     "margin",
+     "gap",
+     "row-gap",
+     "column-gap",
+     "inset"
+    ],
+    "strict_paths": [
+     "components/actions/button.css",
+     "components/people/avatar.css",
+     "components/people/avatar-group.css",
+     "components/overlays/menu.css",
+     "components/actions/badge.css",
+     "components/actions/cubes.css",
+     "components/actions/handle.css",
+     "components/actions/action-link.css",
+     "components/actions/text-link.css",
+     "components/feedback/spinner.css",
+     "components/feedback/skeleton.css",
+     "components/feedback/progress.css",
+     "components/feedback/meter.css",
+     "components/feedback/ring.css",
+     "components/forms/input.css",
+     "components/forms/input-group.css",
+     "components/forms/field-frame.css",
+     "components/forms/field.css",
+     "components/actions/cube-cards.css",
+     "components/actions/action-rail.css",
+     "components/content/entry.css",
+     "components/content/head.css",
+     "components/content/meta-line.css",
+     "components/feedback/notice.css",
+     "components/forms/option.css",
+     "components/content/list-row.css",
+     "components/data/table-components.css",
+     "patterns/facts-list.css",
+     "components/sections/section.css",
+     "components/data/datatable/bulk-actions.css",
+     "components/forms/dictation-field.css",
+     "components/content/token-specimens.css",
+     "components/content/heading-group.css",
+     "components/media/thumb.css",
+     "components/content/node.css",
+     "components/content/rail.css",
+     "components/forms/segment.css",
+     "components/content/stamp.css",
+     "components/data/stat.css",
+     "components/forms/dropzone.css",
+     "components/forms/range.css",
+     "tokens/size.css"
+    ],
+    "exempt_path_prefixes": [
+     "tokens/",
+     "themes/",
+     "layout/",
+     "base/",
+     "utilities/",
+     "integrations/"
+    ]
+   },
+   "standards": [
+    {
+     "rule_key": "riig.foundations.spacing_tokens_only",
+     "reference_key": "carbon-spacing",
+     "cite_role": "primary",
+     "sort_order": 11,
+     "note": "",
+     "title": "Carbon Design System: Spacing",
+     "source_url": "https://carbondesignsystem.com/elements/spacing/overview/",
+     "page_url": null
+    },
+    {
+     "rule_key": "riig.foundations.spacing_tokens_only",
+     "reference_key": "material-layout-spacing",
+     "cite_role": "supporting",
+     "sort_order": 10,
+     "note": "",
+     "title": "Material Design 3: Grids and spacing",
+     "source_url": "https://m3.material.io/foundations/layout/understanding-layout/spacing",
+     "page_url": null
+    }
+   ]
+  },
+  {
+   "key": "riig.foundations.spacing_tokens_only",
+   "rubric_id": "1.5",
+   "tier_key": "foundations",
+   "title": "Spacing properties use tokens",
+   "ensures": "Ensures that spacing always references named relationships, so themes and density rescale the whole UI together",
+   "agent_body": "Test raw-lengths: scan padding, margin, gap and inset properties for bare px or rem lengths; error on strict paths, warn elsewhere. Test raw-scale: in non-token CSS, forbid var(--fh-space-*). Both exempt tokens/, themes/, layout/, base/, utilities/ and integrations/.",
+   "severity": "error",
+   "status": "active",
+   "check": {
+    "kind": "css_forbid_var_prefix",
+    "hint": "use a gap, inset, size rail or item token",
+    "prefix": "--fh-space-",
+    "exempt_path_prefixes": [
+     "tokens/",
+     "themes/",
+     "layout/",
+     "base/",
+     "utilities/",
+     "integrations/"
+    ]
+   },
+   "standards": [
+    {
+     "rule_key": "riig.foundations.spacing_tokens_only",
+     "reference_key": "carbon-spacing",
+     "cite_role": "primary",
+     "sort_order": 11,
+     "note": "",
+     "title": "Carbon Design System: Spacing",
+     "source_url": "https://carbondesignsystem.com/elements/spacing/overview/",
+     "page_url": null
+    },
+    {
+     "rule_key": "riig.foundations.spacing_tokens_only",
+     "reference_key": "material-layout-spacing",
+     "cite_role": "supporting",
+     "sort_order": 10,
+     "note": "",
+     "title": "Material Design 3: Grids and spacing",
+     "source_url": "https://m3.material.io/foundations/layout/understanding-layout/spacing",
+     "page_url": null
+    }
+   ]
+  },
+  {
+   "key": "riig.interaction.focus_ring",
+   "rubric_id": "5.3",
+   "tier_key": "interaction",
+   "title": "Focus ring",
+   "ensures": "Ensures that keyboard users always see where they are",
+   "agent_body": "Forbid outline: none / outline: 0 without a visible :focus-visible replacement using focus tokens.",
+   "severity": "error",
+   "status": "active",
+   "check": {
+    "kind": "css_focus_ring",
+    "exempt_paths": [
+     "reset.css"
+    ],
+    "ring_markers": [
+     "focus-visible",
+     "fh-focus",
+     "--fh-focus"
+    ],
+    "exempt_path_prefixes": [
+     "tokens/",
+     "themes/"
+    ]
+   },
+   "standards": [
+    {
+     "rule_key": "riig.interaction.focus_ring",
+     "reference_key": "wcag-focus-appearance",
+     "cite_role": "primary",
+     "sort_order": 51,
+     "note": "",
+     "title": "Understanding WCAG 2.2 SC 2.4.13: Focus Appearance",
+     "source_url": "https://www.w3.org/WAI/WCAG22/Understanding/focus-appearance.html",
+     "page_url": null
+    }
+   ]
+  },
+  {
+   "key": "riig.motion.purpose_not_decoration",
+   "rubric_id": "4.4",
+   "tier_key": "motion",
+   "title": "Purpose, not decoration",
+   "ensures": "Ensures that animation always maps to a state change the user can name",
+   "agent_body": "Warn on infinite decorative loops (animation-iteration-count: infinite) outside feedback spinners.",
+   "severity": "warn",
+   "status": "active",
+   "check": {
+    "kind": "css_no_infinite_decorative",
+    "exempt_path_pattern": "spinner|progress|skeleton|loader"
+   },
+   "standards": [
+    {
+     "rule_key": "riig.motion.purpose_not_decoration",
+     "reference_key": "apple-hig-motion",
+     "cite_role": "primary",
+     "sort_order": 45,
+     "note": "",
+     "title": "Apple Human Interface Guidelines: Motion",
+     "source_url": "https://developer.apple.com/design/human-interface-guidelines/motion",
+     "page_url": null
+    }
+   ]
+  },
+  {
+   "key": "riig.motion.reduced_motion",
+   "rubric_id": "4.2",
+   "tier_key": "motion",
+   "title": "Reduced motion",
+   "ensures": "Ensures that people who need reduced motion get instant state changes",
+   "agent_body": "Animations/transitions should sit behind prefers-reduced-motion: no-preference (or equivalent gate).",
+   "severity": "error",
+   "status": "active",
+   "check": {
+    "kind": "css_reduced_motion_gate",
+    "exempt_paths": [
+     "reset"
+    ],
+    "exempt_path_prefixes": [
+     "tokens/",
+     "themes/"
+    ]
+   },
+   "standards": [
+    {
+     "rule_key": "riig.motion.reduced_motion",
+     "reference_key": "wcag-technique-c39-reduced-motion",
+     "cite_role": "primary",
+     "sort_order": 42,
+     "note": "",
+     "title": "WCAG Technique C39: Using the CSS prefers-reduced-motion query to prevent motion",
+     "source_url": "https://www.w3.org/WAI/WCAG21/Techniques/css/C39",
+     "page_url": null
+    },
+    {
+     "rule_key": "riig.motion.reduced_motion",
+     "reference_key": "apple-hig-motion",
+     "cite_role": "supporting",
+     "sort_order": 43,
+     "note": "",
+     "title": "Apple Human Interface Guidelines: Motion",
+     "source_url": "https://developer.apple.com/design/human-interface-guidelines/motion",
+     "page_url": null
+    }
+   ]
+  },
+  {
+   "key": "riig.stewardship.container_not_viewport",
+   "rubric_id": "6.6",
+   "tier_key": "stewardship",
+   "title": "Container, not viewport",
+   "ensures": "Ensures that layout responds to the component's container, not only the window",
+   "agent_body": "Forbid @media with min/max-width / width comparisons for layout.",
+   "severity": "error",
+   "status": "active",
+   "check": {
+    "kind": "css_no_viewport_width_mq"
+   },
+   "standards": [
+    {
+     "rule_key": "riig.stewardship.container_not_viewport",
+     "reference_key": "utopia",
+     "cite_role": "supporting",
+     "sort_order": 65,
+     "note": "",
+     "title": "Utopia: fluid type and space",
+     "source_url": "https://utopia.fyi/",
+     "page_url": null
+    }
+   ]
+  },
+  {
+   "key": "riig.stewardship.defined_vars",
+   "rubric_id": "6.4",
+   "tier_key": "stewardship",
+   "title": "Defined custom properties",
+   "ensures": "Ensures that components do not silently depend on missing tokens",
+   "agent_body": "Collect defined --* from target+core; flag var(--x) with no definition and no fallback (except the prefixes the rule's settings exempt).",
+   "severity": "error",
+   "status": "active",
+   "check": {
+    "kind": "css_defined_vars",
+    "exempt_prefixes": [
+     "--font-rascode"
+    ]
+   },
+   "standards": [
+    {
+     "rule_key": "riig.stewardship.defined_vars",
+     "reference_key": "material-design-tokens",
+     "cite_role": "supporting",
+     "sort_order": 63,
+     "note": "",
+     "title": "Material Design 3: Design tokens",
+     "source_url": "https://m3.material.io/foundations/design-tokens",
+     "page_url": null
+    }
+   ]
+  },
+  {
+   "key": "riig.stewardship.fh_class_prefix",
+   "rubric_id": "6.2",
+   "tier_key": "stewardship",
+   "title": "One class prefix per design system",
+   "ensures": "Ensures that a design system's classes stay namespaced and searchable",
+   "agent_body": "Forbid class selectors without fh- outside the folders the rule's settings exempt.",
+   "severity": "error",
+   "status": "active",
+   "check": {
+    "kind": "css_fh_prefix",
+    "class_prefix": "fh-",
+    "exempt_path_prefixes": [
+     "integrations/"
+    ]
+   },
+   "standards": [
+    {
+     "rule_key": "riig.stewardship.fh_class_prefix",
+     "reference_key": "material-design-tokens",
+     "cite_role": "supporting",
+     "sort_order": 67,
+     "note": "",
+     "title": "Material Design 3: Design tokens",
+     "source_url": "https://m3.material.io/foundations/design-tokens",
+     "page_url": null
+    }
+   ]
+  },
+  {
+   "key": "riig.stewardship.no_important",
+   "rubric_id": "6.3",
+   "tier_key": "stewardship",
+   "title": "No !important",
+   "ensures": "Ensures that cascade stays predictable and themeable",
+   "agent_body": "Forbid !important except reset.css / document.css.",
+   "severity": "error",
+   "status": "active",
+   "check": {
+    "kind": "css_no_important",
+    "allow_paths": [
+     "reset.css",
+     "document.css"
+    ]
+   },
+   "standards": [
+    {
+     "rule_key": "riig.stewardship.no_important",
+     "reference_key": "css-box-alignment-3",
+     "cite_role": "supporting",
+     "sort_order": 62,
+     "note": "",
+     "title": "CSS Box Alignment Module Level 3",
+     "source_url": "https://www.w3.org/TR/css-align-3/",
+     "page_url": null
+    }
+   ]
+  },
+  {
+   "key": "riig.stewardship.size_via_data_attr",
+   "rubric_id": "6.5",
+   "tier_key": "stewardship",
+   "title": "Size through the design system's size attribute",
+   "ensures": "Ensures that size variants stay one attribute, not a forest of --xs class forks",
+   "agent_body": "Set a size with data-fh-size. Warn on .fh-*--(xs|sm|md|lg|xl|2xl) selectors; the strict setting makes it an error.",
+   "severity": "warn",
+   "status": "active",
+   "check": {
+    "kind": "css_size_data_attr",
+    "sizes": [
+     "xs",
+     "sm",
+     "md",
+     "lg",
+     "xl",
+     "2xl"
+    ],
+    "class_prefix": "fh-",
+    "size_attribute": "data-fh-size"
+   },
+   "standards": [
+    {
+     "rule_key": "riig.stewardship.size_via_data_attr",
+     "reference_key": "material-design-tokens",
+     "cite_role": "supporting",
+     "sort_order": 64,
+     "note": "",
+     "title": "Material Design 3: Design tokens",
+     "source_url": "https://m3.material.io/foundations/design-tokens",
+     "page_url": null
+    }
+   ]
+  }
+ ],
+ "states": [
+  {
+   "key": "default",
+   "label": "Default",
+   "mechanisms": [],
+   "expressed_by": [
+    "content"
+   ],
+   "standard": "html-living-standard",
+   "description": "The resting render. Every unit has it."
+  },
+  {
+   "key": "hover",
+   "label": "Hover",
+   "mechanisms": [
+    ":hover"
+   ],
+   "expressed_by": [
+    "pseudo_class"
+   ],
+   "standard": "wcag-22",
+   "description": "A pointer is over the unit (CSS Selectors 4 :hover)."
+  },
+  {
+   "key": "focus-visible",
+   "label": "Focus visible",
+   "mechanisms": [
+    ":focus-visible",
+    ":focus-within"
+   ],
+   "expressed_by": [
+    "pseudo_class"
+   ],
+   "standard": "wcag-focus-appearance",
+   "description": "The unit or a descendant has keyboard focus and shows it (WCAG 2.4.7, :focus-visible)."
+  },
+  {
+   "key": "pressed",
+   "label": "Pressed",
+   "mechanisms": [
+    ":active",
+    "[aria-pressed=\"true\"]"
+   ],
+   "expressed_by": [
+    "pseudo_class",
+    "aria"
+   ],
+   "standard": "wai-aria-12",
+   "description": "Being activated, or a toggle that is on (WAI-ARIA 1.2 aria-pressed)."
+  },
+  {
+   "key": "disabled",
+   "label": "Disabled",
+   "mechanisms": [
+    ":disabled",
+    "[disabled]",
+    "[aria-disabled=\"true\"]"
+   ],
+   "expressed_by": [
+    "pseudo_class",
+    "html",
+    "aria"
+   ],
+   "standard": "wai-aria-12",
+   "description": "Perceivable but not operable (HTML disabled, WAI-ARIA aria-disabled)."
+  },
+  {
+   "key": "read-only",
+   "label": "Read only",
+   "mechanisms": [
+    ":read-only",
+    "[readonly]",
+    "[aria-readonly=\"true\"]"
+   ],
+   "expressed_by": [
+    "pseudo_class",
+    "html",
+    "aria"
+   ],
+   "standard": "html-living-standard",
+   "description": "Shows a value that can be focused and copied but not changed (HTML readonly, WAI-ARIA aria-readonly)."
+  },
+  {
+   "key": "selected",
+   "label": "Selected",
+   "mechanisms": [
+    "[aria-selected=\"true\"]"
+   ],
+   "expressed_by": [
+    "aria"
+   ],
+   "standard": "wai-aria-12",
+   "description": "The chosen option in a listbox, grid or tab list (WAI-ARIA aria-selected)."
+  },
+  {
+   "key": "checked",
+   "label": "Checked",
+   "mechanisms": [
+    ":checked",
+    "[aria-checked=\"true\"]",
+    "[data-state=\"checked\"]"
+   ],
+   "expressed_by": [
+    "pseudo_class",
+    "html",
+    "aria",
+    "data_state"
+   ],
+   "standard": "wai-aria-12",
+   "description": "A checkbox, radio or menu item that is on (HTML checked, WAI-ARIA aria-checked)."
+  },
+  {
+   "key": "indeterminate",
+   "label": "Indeterminate",
+   "mechanisms": [
+    ":indeterminate",
+    "[aria-checked=\"mixed\"]"
+   ],
+   "expressed_by": [
+    "pseudo_class",
+    "aria"
+   ],
+   "standard": "wai-aria-12",
+   "description": "Neither on nor off: a parent checkbox with some children checked (HTML indeterminate, aria-checked=mixed)."
+  },
+  {
+   "key": "current",
+   "label": "Current",
+   "mechanisms": [
+    "[aria-current]",
+    "[data-state=\"now\"]"
+   ],
+   "expressed_by": [
+    "aria",
+    "data_state"
+   ],
+   "standard": "wai-aria-12",
+   "description": "The current item in a set: page, step, caption (WAI-ARIA aria-current)."
+  },
+  {
+   "key": "expanded",
+   "label": "Expanded",
+   "mechanisms": [
+    "[open]",
+    "[aria-expanded=\"true\"]",
+    "[data-state=\"open\"]"
+   ],
+   "expressed_by": [
+    "html",
+    "aria",
+    "data_state"
+   ],
+   "standard": "apg-disclosure",
+   "description": "A disclosure that is shown (HTML open, WAI-ARIA aria-expanded=true on its trigger)."
+  },
+  {
+   "key": "closed",
+   "label": "Closed",
+   "mechanisms": [
+    "[aria-expanded=\"false\"]",
+    "[data-state=\"closed\"]"
+   ],
+   "expressed_by": [
+    "aria",
+    "data_state"
+   ],
+   "standard": "apg-disclosure",
+   "description": "Collapsed or hidden (WAI-ARIA aria-expanded=false)."
+  },
+  {
+   "key": "idle",
+   "label": "Idle",
+   "mechanisms": [
+    "[data-state=\"idle\"]"
+   ],
+   "expressed_by": [
+    "data_state"
+   ],
+   "standard": "wai-aria-12",
+   "description": "Nothing started yet."
+  },
+  {
+   "key": "loading",
+   "label": "Loading",
+   "mechanisms": [
+    "[aria-busy=\"true\"]",
+    "[data-state=\"loading\"]"
+   ],
+   "expressed_by": [
+    "aria",
+    "data_state"
+   ],
+   "standard": "wai-aria-12",
+   "description": "Working; content is on its way (WAI-ARIA aria-busy)."
+  },
+  {
+   "key": "ready",
+   "label": "Ready",
+   "mechanisms": [
+    "[data-state=\"ready\"]"
+   ],
+   "expressed_by": [
+    "data_state"
+   ],
+   "standard": "wai-aria-12",
+   "description": "Finished loading; content shown."
+  },
+  {
+   "key": "error",
+   "label": "Error",
+   "mechanisms": [
+    "[data-state=\"error\"]"
+   ],
+   "expressed_by": [
+    "data_state",
+    "content"
+   ],
+   "standard": "wcag-error-identification",
+   "description": "Something failed, and the unit says what (WCAG 3.3.1)."
+  },
+  {
+   "key": "empty",
+   "label": "Empty",
+   "mechanisms": [
+    "[data-empty]"
+   ],
+   "expressed_by": [
+    "data_state",
+    "content"
+   ],
+   "standard": "wcag-status-messages",
+   "description": "Loaded with nothing to show, and says so with a status message."
+  },
+  {
+   "key": "partial",
+   "label": "Partial",
+   "mechanisms": [
+    "[data-state=\"partial\"]"
+   ],
+   "expressed_by": [
+    "data_state",
+    "content"
+   ],
+   "standard": "wcag-status-messages",
+   "description": "Some of the data arrived; the unit shows what it has and says what is missing."
+  },
+  {
+   "key": "success",
+   "label": "Success",
+   "mechanisms": [
+    "[data-state=\"success\"]"
+   ],
+   "expressed_by": [
+    "data_state",
+    "content"
+   ],
+   "standard": "wcag-status-messages",
+   "description": "An action finished; the unit confirms it (a status message)."
+  },
+  {
+   "key": "no-permission",
+   "label": "No permission",
+   "mechanisms": [
+    "[data-state=\"forbidden\"]"
+   ],
+   "expressed_by": [
+    "data_state",
+    "content"
+   ],
+   "standard": "wcag-error-identification",
+   "description": "The viewer may not see or change this; the unit says so instead of looking empty."
+  },
+  {
+   "key": "offline",
+   "label": "Offline",
+   "mechanisms": [
+    "[data-state=\"offline\"]"
+   ],
+   "expressed_by": [
+    "data_state",
+    "content"
+   ],
+   "standard": "wcag-status-messages",
+   "description": "The source cannot be reached; the unit shows the last data with that note."
+  },
+  {
+   "key": "stale",
+   "label": "Stale",
+   "mechanisms": [
+    "[data-state=\"stale\"]"
+   ],
+   "expressed_by": [
+    "data_state",
+    "content"
+   ],
+   "standard": "wcag-status-messages",
+   "description": "The data shown is out of date and a refresh is due or running."
+  },
+  {
+   "key": "invalid",
+   "label": "Invalid",
+   "mechanisms": [
+    ":user-invalid",
+    "[aria-invalid=\"true\"]"
+   ],
+   "expressed_by": [
+    "pseudo_class",
+    "aria"
+   ],
+   "standard": "wcag-error-identification",
+   "description": "A value fails validation (WAI-ARIA aria-invalid, :user-invalid)."
+  },
+  {
+   "key": "valid",
+   "label": "Valid",
+   "mechanisms": [
+    "[data-state=\"met\"]"
+   ],
+   "expressed_by": [
+    "data_state"
+   ],
+   "standard": "wcag-error-identification",
+   "description": "A value or requirement is met."
+  },
+  {
+   "key": "pending",
+   "label": "Pending",
+   "mechanisms": [
+    "[data-state=\"pending\"]"
+   ],
+   "expressed_by": [
+    "data_state"
+   ],
+   "standard": "wai-aria-12",
+   "description": "An item not reached yet."
+  },
+  {
+   "key": "done",
+   "label": "Done",
+   "mechanisms": [
+    "[data-state=\"done\"]"
+   ],
+   "expressed_by": [
+    "data_state"
+   ],
+   "standard": "wai-aria-12",
+   "description": "An item completed."
+  },
+  {
+   "key": "before-enter",
+   "label": "Before enter",
+   "mechanisms": [
+    "[data-state=\"before\"]"
+   ],
+   "expressed_by": [
+    "data_state"
+   ],
+   "standard": "wcag-technique-c39-reduced-motion",
+   "description": "The frame before an entrance transition runs."
+  },
+  {
+   "key": "required",
+   "label": "Required",
+   "mechanisms": [
+    ":required",
+    "[required]",
+    "[aria-required=\"true\"]"
+   ],
+   "expressed_by": [
+    "pseudo_class",
+    "html",
+    "aria"
+   ],
+   "standard": "wcag-labels-instructions",
+   "description": "Must have a value before the form submits, and says so visibly and to assistive tech (HTML required, WAI-ARIA aria-required)."
+  },
+  {
+   "key": "live",
+   "label": "Live",
+   "mechanisms": [
+    "[data-state=\"live\"]"
+   ],
+   "expressed_by": [
+    "data_state"
+   ],
+   "standard": "wai-aria-12",
+   "description": "Record header: the record is published and live."
+  },
+  {
+   "key": "paused",
+   "label": "Paused",
+   "mechanisms": [
+    "[data-state=\"paused\"]"
+   ],
+   "expressed_by": [
+    "data_state"
+   ],
+   "standard": "wai-aria-12",
+   "description": "Virtual card: the card is paused."
+  },
+  {
+   "key": "long-text",
+   "label": "Long text",
+   "mechanisms": [],
+   "expressed_by": [
+    "content"
+   ],
+   "standard": "wcag-text-spacing",
+   "description": "Text far longer than the sample: it wraps or truncates without breaking the layout (WCAG 1.4.12)."
+  },
+  {
+   "key": "overflow",
+   "label": "Overflow",
+   "mechanisms": [],
+   "expressed_by": [
+    "content"
+   ],
+   "standard": "wcag-reflow",
+   "description": "More items or content than the space holds: it scrolls, wraps or folds without clipping (WCAG 1.4.10)."
+  },
+  {
+   "key": "rtl",
+   "label": "Right to left",
+   "mechanisms": [
+    "[dir=\"rtl\"]",
+    ":dir(rtl)"
+   ],
+   "expressed_by": [
+    "html",
+    "content"
+   ],
+   "standard": "html-living-standard",
+   "description": "Drawn in a right-to-left script: logical properties mirror the layout (HTML dir)."
+  },
+  {
+   "key": "zero",
+   "label": "Zero",
+   "mechanisms": [],
+   "expressed_by": [
+    "content"
+   ],
+   "standard": "wcag-info-relationships",
+   "description": "A count of none (0 items, 0 results) reads as a count, not as a blank."
+  },
+  {
+   "key": "one",
+   "label": "One",
+   "mechanisms": [],
+   "expressed_by": [
+    "content"
+   ],
+   "standard": "wcag-info-relationships",
+   "description": "A single item: singular wording, and a layout that still holds with one."
+  },
+  {
+   "key": "many",
+   "label": "Many",
+   "mechanisms": [],
+   "expressed_by": [
+    "content"
+   ],
+   "standard": "wcag-info-relationships",
+   "description": "A large count: numbers that grow (1,284) and lists that page or virtualise."
+  }
+ ],
+ "facet_states": [
+  [
+   "components.a11y.status",
+   "loading",
+   "wai-aria-12"
+  ],
+  [
+   "components.a11y.status",
+   "error",
+   "wcag-error-identification"
+  ],
+  [
+   "components.kind.async",
+   "default",
+   "wai-aria-12"
+  ],
+  [
+   "components.kind.async",
+   "loading",
+   "wai-aria-12"
+  ],
+  [
+   "components.kind.async",
+   "empty",
+   "wcag-status-messages"
+  ],
+  [
+   "components.kind.async",
+   "error",
+   "wcag-error-identification"
+  ],
+  [
+   "components.kind.data",
+   "default",
+   "wcag-info-relationships"
+  ],
+  [
+   "components.kind.data",
+   "loading",
+   "wai-aria-12"
+  ],
+  [
+   "components.kind.data",
+   "empty",
+   "wcag-status-messages"
+  ],
+  [
+   "components.kind.data",
+   "error",
+   "wcag-error-identification"
+  ],
+  [
+   "components.kind.feedback",
+   "default",
+   "html-living-standard"
+  ],
+  [
+   "components.kind.overlay",
+   "expanded",
+   "apg-disclosure"
+  ],
+  [
+   "components.kind.overlay",
+   "closed",
+   "apg-disclosure"
+  ],
+  [
+   "components.motion.enter",
+   "before-enter",
+   "wcag-technique-c39-reduced-motion"
+  ],
+  [
+   "components.motion.enter",
+   "default",
+   "html-living-standard"
+  ],
+  [
+   "components.value.long_form",
+   "default",
+   "wcag-info-relationships"
+  ],
+  [
+   "components.value.long_form",
+   "long-text",
+   "wcag-text-spacing"
+  ],
+  [
+   "components.value.long_form",
+   "rtl",
+   "html-living-standard"
+  ],
+  [
+   "components.value.short_text",
+   "default",
+   "wcag-info-relationships"
+  ],
+  [
+   "components.value.short_text",
+   "long-text",
+   "wcag-text-spacing"
+  ],
+  [
+   "components.value.short_text",
+   "rtl",
+   "html-living-standard"
+  ],
+  [
+   "composites.kind.collection",
+   "default",
+   "wcag-info-relationships"
+  ],
+  [
+   "composites.kind.collection",
+   "empty",
+   "wcag-status-messages"
+  ],
+  [
+   "composites.kind.collection",
+   "loading",
+   "wai-aria-12"
+  ],
+  [
+   "composites.kind.collection",
+   "error",
+   "wcag-error-identification"
+  ],
+  [
+   "composites.kind.form",
+   "default",
+   "html-living-standard"
+  ],
+  [
+   "composites.kind.form",
+   "focus-visible",
+   "wcag-focus-appearance"
+  ],
+  [
+   "composites.kind.form",
+   "invalid",
+   "wcag-error-identification"
+  ],
+  [
+   "composites.kind.form",
+   "disabled",
+   "html-living-standard"
+  ],
+  [
+   "composites.kind.form",
+   "loading",
+   null
+  ],
+  [
+   "composites.kind.form",
+   "read-only",
+   null
+  ],
+  [
+   "composites.kind.form",
+   "required",
+   null
+  ],
+  [
+   "composites.kind.form",
+   "rtl",
+   null
+  ],
+  [
+   "segments.a11y.focus",
+   "focus-visible",
+   "wcag-focus-appearance"
+  ],
+  [
+   "segments.kind.control",
+   "default",
+   "wcag-name-role-value"
+  ],
+  [
+   "segments.kind.control",
+   "hover",
+   "wcag-22"
+  ],
+  [
+   "segments.kind.control",
+   "focus-visible",
+   "wcag-focus-appearance"
+  ],
+  [
+   "segments.kind.control",
+   "pressed",
+   "wai-aria-12"
+  ],
+  [
+   "segments.kind.control",
+   "disabled",
+   "wai-aria-12"
+  ],
+  [
+   "segments.kind.layout",
+   "default",
+   "wcag-meaningful-sequence"
+  ],
+  [
+   "segments.kind.presentational",
+   "default",
+   "wai-aria-12"
+  ],
+  [
+   "segments.pattern.disclosure",
+   "default",
+   "apg-disclosure"
+  ],
+  [
+   "segments.pattern.disclosure",
+   "expanded",
+   "apg-disclosure"
+  ],
+  [
+   "segments.pattern.disclosure",
+   "focus-visible",
+   "wcag-focus-appearance"
+  ],
+  [
+   "segments.pattern.icon_only",
+   "focus-visible",
+   "wcag-focus-appearance"
+  ],
+  [
+   "segments.pattern.selectable",
+   "default",
+   "apg-listbox"
+  ],
+  [
+   "segments.pattern.selectable",
+   "selected",
+   "apg-listbox"
+  ],
+  [
+   "segments.pattern.selectable",
+   "focus-visible",
+   "wcag-focus-appearance"
+  ],
+  [
+   "segments.pattern.toggle",
+   "default",
+   "apg-button"
+  ],
+  [
+   "segments.pattern.toggle",
+   "pressed",
+   "apg-button"
+  ],
+  [
+   "segments.pattern.toggle",
+   "focus-visible",
+   "wcag-focus-appearance"
+  ],
+  [
+   "segments.surface.interactive",
+   "default",
+   "wcag-name-role-value"
+  ],
+  [
+   "segments.surface.interactive",
+   "hover",
+   "wcag-22"
+  ],
+  [
+   "segments.surface.interactive",
+   "focus-visible",
+   "wcag-focus-appearance"
+  ],
+  [
+   "segments.surface.interactive",
+   "pressed",
+   "wai-aria-12"
+  ],
+  [
+   "segments.surface.interactive",
+   "disabled",
+   "wai-aria-12"
+  ],
+  [
+   "segments.value.input",
+   "default",
+   "wcag-labels-instructions"
+  ],
+  [
+   "segments.value.input",
+   "focus-visible",
+   "wcag-focus-appearance"
+  ],
+  [
+   "segments.value.input",
+   "disabled",
+   "html-living-standard"
+  ],
+  [
+   "segments.value.input",
+   "invalid",
+   "wcag-error-identification"
+  ],
+  [
+   "segments.value.input",
+   "read-only",
+   "html-living-standard"
+  ],
+  [
+   "segments.value.input",
+   "required",
+   "wcag-labels-instructions"
+  ],
+  [
+   "segments.value.input",
+   "loading",
+   "wai-aria-12"
+  ],
+  [
+   "segments.value.input",
+   "rtl",
+   "html-living-standard"
+  ],
+  [
+   "structures.kind.nav",
+   "default",
+   "html-living-standard"
+  ],
+  [
+   "structures.kind.nav",
+   "current",
+   "wai-aria-12"
+  ]
+ ],
+ "aria": {
+  "components.kind.async": [
+   {
+    "state": "empty",
+    "attribute": "role",
+    "value": "status",
+    "part": "message",
+    "linked_part": null,
+    "linked_attribute": null,
+    "announced": true,
+    "citation": "wcag-status-messages",
+    "note": null
+   },
+   {
+    "state": "error",
+    "attribute": "role",
+    "value": "alert",
+    "part": "message",
+    "linked_part": null,
+    "linked_attribute": null,
+    "announced": true,
+    "citation": "wcag-status-messages",
+    "note": null
+   },
+   {
+    "state": "loading",
+    "attribute": "aria-busy",
+    "value": "true",
+    "part": "region",
+    "linked_part": null,
+    "linked_attribute": null,
+    "announced": false,
+    "citation": "wai-aria-12",
+    "note": null
+   }
+  ],
+  "components.kind.data": [
+   {
+    "state": "empty",
+    "attribute": "role",
+    "value": "status",
+    "part": "message",
+    "linked_part": null,
+    "linked_attribute": null,
+    "announced": true,
+    "citation": "wcag-status-messages",
+    "note": null
+   },
+   {
+    "state": "error",
+    "attribute": "role",
+    "value": "alert",
+    "part": "message",
+    "linked_part": null,
+    "linked_attribute": null,
+    "announced": true,
+    "citation": "wcag-status-messages",
+    "note": null
+   },
+   {
+    "state": "loading",
+    "attribute": "aria-busy",
+    "value": "true",
+    "part": "region",
+    "linked_part": null,
+    "linked_attribute": null,
+    "announced": false,
+    "citation": "wai-aria-12",
+    "note": null
+   }
+  ],
+  "components.value.long_form": [
+   {
+    "state": "rtl",
+    "attribute": "dir",
+    "value": "rtl",
+    "part": "root",
+    "linked_part": null,
+    "linked_attribute": null,
+    "announced": false,
+    "citation": "html-living-standard",
+    "note": "Or dir=\"auto\" for user text."
+   }
+  ],
+  "components.value.short_text": [
+   {
+    "state": "rtl",
+    "attribute": "dir",
+    "value": "rtl",
+    "part": "root",
+    "linked_part": null,
+    "linked_attribute": null,
+    "announced": false,
+    "citation": "html-living-standard",
+    "note": "Or dir=\"auto\" for user text."
+   }
+  ],
+  "composites.kind.collection": [
+   {
+    "state": "empty",
+    "attribute": "role",
+    "value": "status",
+    "part": "message",
+    "linked_part": null,
+    "linked_attribute": null,
+    "announced": true,
+    "citation": "wcag-status-messages",
+    "note": null
+   },
+   {
+    "state": "error",
+    "attribute": "role",
+    "value": "alert",
+    "part": "message",
+    "linked_part": null,
+    "linked_attribute": null,
+    "announced": true,
+    "citation": "wcag-status-messages",
+    "note": null
+   },
+   {
+    "state": "loading",
+    "attribute": "aria-busy",
+    "value": "true",
+    "part": "region",
+    "linked_part": null,
+    "linked_attribute": null,
+    "announced": false,
+    "citation": "wai-aria-12",
+    "note": null
+   }
+  ],
+  "composites.kind.form": [
+   {
+    "state": "invalid",
+    "attribute": "aria-invalid",
+    "value": "true",
+    "part": "input",
+    "linked_part": "message",
+    "linked_attribute": "aria-errormessage",
+    "announced": true,
+    "citation": "wcag-error-identification",
+    "note": null
+   }
+  ],
+  "segments.kind.control": [
+   {
+    "state": "disabled",
+    "attribute": "aria-disabled",
+    "value": "true",
+    "part": "control",
+    "linked_part": null,
+    "linked_attribute": null,
+    "announced": false,
+    "citation": "wai-aria-12",
+    "note": "Or the native disabled attribute on a button, input or select."
+   }
+  ],
+  "segments.kind.presentational": [
+   {
+    "state": "default",
+    "attribute": "aria-hidden",
+    "value": "true",
+    "part": "root",
+    "linked_part": null,
+    "linked_attribute": null,
+    "announced": false,
+    "citation": "wai-aria-12",
+    "note": "Or role=\"presentation\" on an element with no content to hide."
+   }
+  ],
+  "segments.pattern.disclosure": [
+   {
+    "state": "closed",
+    "attribute": "aria-expanded",
+    "value": "false",
+    "part": "trigger",
+    "linked_part": "panel",
+    "linked_attribute": "aria-controls",
+    "announced": false,
+    "citation": "apg-disclosure",
+    "note": null
+   },
+   {
+    "state": "default",
+    "attribute": "aria-expanded",
+    "value": "false",
+    "part": "trigger",
+    "linked_part": "panel",
+    "linked_attribute": "aria-controls",
+    "announced": false,
+    "citation": "apg-disclosure",
+    "note": null
+   },
+   {
+    "state": "expanded",
+    "attribute": "aria-expanded",
+    "value": "true",
+    "part": "trigger",
+    "linked_part": "panel",
+    "linked_attribute": "aria-controls",
+    "announced": false,
+    "citation": "apg-disclosure",
+    "note": "details and summary carry it natively with the open attribute."
+   }
+  ],
+  "segments.pattern.selectable": [
+   {
+    "state": "default",
+    "attribute": "aria-selected",
+    "value": "false",
+    "part": "item",
+    "linked_part": null,
+    "linked_attribute": null,
+    "announced": false,
+    "citation": "apg-listbox",
+    "note": null
+   },
+   {
+    "state": "selected",
+    "attribute": "aria-selected",
+    "value": "true",
+    "part": "item",
+    "linked_part": null,
+    "linked_attribute": null,
+    "announced": false,
+    "citation": "apg-listbox",
+    "note": "Tabs and grid cells too; a radio uses aria-checked, a nav link aria-current."
+   }
+  ],
+  "segments.pattern.toggle": [
+   {
+    "state": "default",
+    "attribute": "aria-pressed",
+    "value": "false",
+    "part": "control",
+    "linked_part": null,
+    "linked_attribute": null,
+    "announced": false,
+    "citation": "apg-button",
+    "note": null
+   },
+   {
+    "state": "pressed",
+    "attribute": "aria-pressed",
+    "value": "true",
+    "part": "control",
+    "linked_part": null,
+    "linked_attribute": null,
+    "announced": false,
+    "citation": "apg-button",
+    "note": "The name stays the same; the attribute is the state."
+   }
+  ],
+  "segments.surface.interactive": [
+   {
+    "state": "disabled",
+    "attribute": "aria-disabled",
+    "value": "true",
+    "part": "control",
+    "linked_part": null,
+    "linked_attribute": null,
+    "announced": false,
+    "citation": "wai-aria-12",
+    "note": "Or the native disabled attribute on a button, input or select."
+   }
+  ],
+  "segments.value.input": [
+   {
+    "state": "default",
+    "attribute": "aria-describedby",
+    "value": null,
+    "part": "input",
+    "linked_part": "help",
+    "linked_attribute": "aria-describedby",
+    "announced": false,
+    "citation": "wcag-info-relationships",
+    "note": "Only when the field has help text."
+   },
+   {
+    "state": "disabled",
+    "attribute": "disabled",
+    "value": null,
+    "part": "input",
+    "linked_part": null,
+    "linked_attribute": null,
+    "announced": false,
+    "citation": "html-living-standard",
+    "note": null
+   },
+   {
+    "state": "invalid",
+    "attribute": "aria-invalid",
+    "value": "true",
+    "part": "input",
+    "linked_part": "message",
+    "linked_attribute": "aria-errormessage",
+    "announced": true,
+    "citation": "wcag-error-identification",
+    "note": "The message is visible and linked; aria-describedby is accepted."
+   },
+   {
+    "state": "loading",
+    "attribute": "aria-busy",
+    "value": "true",
+    "part": "input",
+    "linked_part": null,
+    "linked_attribute": null,
+    "announced": false,
+    "citation": "wai-aria-12",
+    "note": "As on components.kind.async: the field is busy while its value is fetched or checked."
+   },
+   {
+    "state": "read-only",
+    "attribute": "readonly",
+    "value": null,
+    "part": "input",
+    "linked_part": null,
+    "linked_attribute": null,
+    "announced": false,
+    "citation": "html-living-standard",
+    "note": "Or aria-readonly=\"true\" on a field that is not a native input (a grid cell, a custom textbox)."
+   },
+   {
+    "state": "required",
+    "attribute": "required",
+    "value": null,
+    "part": "input",
+    "linked_part": null,
+    "linked_attribute": null,
+    "announced": false,
+    "citation": "html-living-standard",
+    "note": "Or aria-required=\"true\" on a field that is not a native input; the label shows it too."
+   },
+   {
+    "state": "rtl",
+    "attribute": "dir",
+    "value": "rtl",
+    "part": "input",
+    "linked_part": null,
+    "linked_attribute": null,
+    "announced": false,
+    "citation": "html-living-standard",
+    "note": "As on components.value.short_text: or dir=\"auto\" for user text."
+   }
+  ],
+  "structures.kind.nav": [
+   {
+    "state": "current",
+    "attribute": "aria-current",
+    "value": "page",
+    "part": "item",
+    "linked_part": null,
+    "linked_attribute": null,
+    "announced": false,
+    "citation": "wai-aria-12",
+    "note": "step, location or true outside a page list."
+   }
+  ]
+ },
+ "state_rules": [
+  {
+   "key": "riig.interaction.required_states",
+   "rubric_id": "5.7",
+   "tier_key": "interaction",
+   "title": "Every required state has a row",
+   "ensures": "Ensures that agents and designers build every state a unit needs, not only the happy path",
+   "agent_body": "Before finishing a unit, read its required states and give each a rendering. A missing required state is a finding.",
+   "severity": "warn",
+   "status": "active",
+   "standards": [
+    {
+     "rule_key": "riig.interaction.required_states",
+     "reference_key": "apg-button",
+     "cite_role": "supporting",
+     "sort_order": 10,
+     "note": "",
+     "title": "ARIA Authoring Practices Guide: Button Pattern",
+     "source_url": "https://www.w3.org/WAI/ARIA/apg/patterns/button/",
+     "page_url": null
+    },
+    {
+     "rule_key": "riig.interaction.required_states",
+     "reference_key": "apg-disclosure",
+     "cite_role": "supporting",
+     "sort_order": 10,
+     "note": "",
+     "title": "ARIA Authoring Practices Guide: Disclosure (Show/Hide) Pattern",
+     "source_url": "https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/",
+     "page_url": null
+    },
+    {
+     "rule_key": "riig.interaction.required_states",
+     "reference_key": "apg-listbox",
+     "cite_role": "supporting",
+     "sort_order": 10,
+     "note": "",
+     "title": "ARIA Authoring Practices Guide: Listbox Pattern",
+     "source_url": "https://www.w3.org/WAI/ARIA/apg/patterns/listbox/",
+     "page_url": null
+    },
+    {
+     "rule_key": "riig.interaction.required_states",
+     "reference_key": "wcag-name-role-value",
+     "cite_role": "primary",
+     "sort_order": 10,
+     "note": "",
+     "title": "WCAG 2.2 SC 4.1.2: Name, Role, Value",
+     "source_url": "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html",
+     "page_url": null
+    },
+    {
+     "rule_key": "riig.interaction.required_states",
+     "reference_key": "wcag-text-spacing",
+     "cite_role": "supporting",
+     "sort_order": 10,
+     "note": "",
+     "title": "Understanding WCAG 2.2 SC 1.4.12: Text Spacing",
+     "source_url": "https://www.w3.org/WAI/WCAG22/Understanding/text-spacing.html",
+     "page_url": null
+    },
+    {
+     "rule_key": "riig.interaction.required_states",
+     "reference_key": "html-living-standard",
+     "cite_role": "supporting",
+     "sort_order": 20,
+     "note": "",
+     "title": "HTML Living Standard",
+     "source_url": "https://html.spec.whatwg.org/multipage/",
+     "page_url": null
+    },
+    {
+     "rule_key": "riig.interaction.required_states",
+     "reference_key": "wai-aria-12",
+     "cite_role": "supporting",
+     "sort_order": 20,
+     "note": "",
+     "title": "WAI-ARIA 1.2",
+     "source_url": "https://www.w3.org/TR/wai-aria-1.2/",
+     "page_url": null
+    },
+    {
+     "rule_key": "riig.interaction.required_states",
+     "reference_key": "wcag-error-identification",
+     "cite_role": "supporting",
+     "sort_order": 20,
+     "note": "",
+     "title": "WCAG 2.2 SC 3.3.1: Error Identification",
+     "source_url": "https://www.w3.org/WAI/WCAG22/Understanding/error-identification.html",
+     "page_url": null
+    },
+    {
+     "rule_key": "riig.interaction.required_states",
+     "reference_key": "wcag-focus-appearance",
+     "cite_role": "supporting",
+     "sort_order": 20,
+     "note": "",
+     "title": "Understanding WCAG 2.2 SC 2.4.13: Focus Appearance",
+     "source_url": "https://www.w3.org/WAI/WCAG22/Understanding/focus-appearance.html",
+     "page_url": null
+    },
+    {
+     "rule_key": "riig.interaction.required_states",
+     "reference_key": "wcag-status-messages",
+     "cite_role": "supporting",
+     "sort_order": 20,
+     "note": "",
+     "title": "WCAG 2.2 SC 4.1.3: Status Messages",
+     "source_url": "https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html",
+     "page_url": null
+    }
+   ]
+  },
+  {
+   "key": "riig.interaction.aria_invalid_linked",
+   "rubric_id": "5.9",
+   "tier_key": "interaction",
+   "title": "An invalid field says so and links its message",
+   "ensures": "Ensures that an error is perceivable without colour and read with the field",
+   "agent_body": "Set aria-invalid=\"true\" only when the value fails, and link the message with aria-errormessage.",
+   "severity": "warn",
+   "status": "active",
+   "standards": [
+    {
+     "rule_key": "riig.interaction.aria_invalid_linked",
+     "reference_key": "wcag-error-identification",
+     "cite_role": "primary",
+     "sort_order": 10,
+     "note": "",
+     "title": "WCAG 2.2 SC 3.3.1: Error Identification",
+     "source_url": "https://www.w3.org/WAI/WCAG22/Understanding/error-identification.html",
+     "page_url": null
+    },
+    {
+     "rule_key": "riig.interaction.aria_invalid_linked",
+     "reference_key": "wai-aria-12",
+     "cite_role": "supporting",
+     "sort_order": 20,
+     "note": "",
+     "title": "WAI-ARIA 1.2",
+     "source_url": "https://www.w3.org/TR/wai-aria-1.2/",
+     "page_url": null
+    }
+   ]
+  },
+  {
+   "key": "riig.interaction.aria_field_described",
+   "rubric_id": "5.8",
+   "tier_key": "interaction",
+   "title": "A field links its help and error text",
+   "ensures": "Ensures that a screen reader reads the help and the error with the field",
+   "agent_body": "Give the help and the message an id and reference it from the input: aria-describedby for help, aria-errormessage (or aria-describedby) for the error.",
+   "severity": "warn",
+   "status": "active",
+   "standards": [
+    {
+     "rule_key": "riig.interaction.aria_field_described",
+     "reference_key": "wcag-info-relationships",
+     "cite_role": "primary",
+     "sort_order": 10,
+     "note": "",
+     "title": "WCAG 2.2 SC 1.3.1: Info and Relationships",
+     "source_url": "https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships.html",
+     "page_url": null
+    },
+    {
+     "rule_key": "riig.interaction.aria_field_described",
+     "reference_key": "wai-tutorial-forms",
+     "cite_role": "supporting",
+     "sort_order": 20,
+     "note": "",
+     "title": "W3C WAI Tutorials: Forms",
+     "source_url": "https://www.w3.org/WAI/tutorials/forms/",
+     "page_url": null
+    }
+   ]
+  },
+  {
+   "key": "riig.interaction.aria_announce_late",
+   "rubric_id": "5.10",
+   "tier_key": "interaction",
+   "title": "Messages are announced",
+   "ensures": "Ensures that people know when something failed, is unavailable or is still working, even when they cannot see it appear",
+   "agent_body": "Render the region empty first and put the message in it when it appears: role=\"alert\" for errors, role=\"status\" or aria-live polite otherwise. WCAG 3.3.1 and 4.1.3.",
+   "severity": "warn",
+   "status": "active",
+   "standards": [
+    {
+     "rule_key": "riig.interaction.aria_announce_late",
+     "reference_key": "wcag-status-messages",
+     "cite_role": "primary",
+     "sort_order": 10,
+     "note": "",
+     "title": "WCAG 2.2 SC 4.1.3: Status Messages",
+     "source_url": "https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html",
+     "page_url": null
+    },
+    {
+     "rule_key": "riig.interaction.aria_announce_late",
+     "reference_key": "wcag-error-identification",
+     "cite_role": "supporting",
+     "sort_order": 59,
+     "note": "",
+     "title": "WCAG 2.2 SC 3.3.1: Error Identification",
+     "source_url": "https://www.w3.org/WAI/WCAG22/Understanding/error-identification.html",
+     "page_url": null
+    }
+   ]
+  }
+ ],
+ "examples": {
+  "riig.expression.no_primitive_palette": [
+   {
+    "kind": "do",
+    "lang": "css",
+    "markup": ".fh-field__error { color: var(--fh-color-danger); }",
+    "why": "A semantic colour role: themes and the light and dark schemes resolve it."
+   },
+   {
+    "kind": "dont",
+    "lang": "css",
+    "markup": ".fh-field__error { color: var(--fh-rose-500); }",
+    "why": "A primitive palette step in a component skips the semantic layer, so no theme or scheme can change it."
+   }
+  ],
+  "riig.expression.no_raw_hex": [
+   {
+    "kind": "do",
+    "lang": "css",
+    "markup": ".fh-input { background: var(--fh-color-surface); color: var(--fh-color-text); }",
+    "why": "Colours come from tokens, so the theme owns them."
+   },
+   {
+    "kind": "dont",
+    "lang": "css",
+    "markup": ".fh-input { background: #111111; color: rgb(240, 240, 240); }",
+    "why": "Raw hex and rgb() in a component: invisible to themes and to the light scheme."
+   }
+  ],
+  "riig.foundations.spacing_tokens_only": [
+   {
+    "kind": "do",
+    "lang": "css",
+    "markup": ".fh-field { padding-block: var(--fh-inset-tight); gap: var(--fh-gap-related); }",
+    "why": "Every spacing property reads a token."
+   },
+   {
+    "kind": "dont",
+    "lang": "css",
+    "markup": ".fh-field { padding-block: 6px; gap: 0.375rem; }",
+    "why": "Bare px and rem lengths: density and the size scale cannot reach them."
+   }
+  ],
+  "riig.interaction.focus_ring": [
+   {
+    "kind": "do",
+    "lang": "css",
+    "markup": ".fh-input:focus-visible { outline: var(--fh-focus-width) solid var(--fh-color-focus); outline-offset: var(--fh-focus-offset); }",
+    "why": "A visible ring on keyboard focus, drawn with the focus tokens."
+   },
+   {
+    "kind": "dont",
+    "lang": "css",
+    "markup": ".fh-input:focus { outline: none; }",
+    "why": "The outline is removed with nothing in its place, so keyboard users lose their place."
+   }
+  ],
+  "riig.stewardship.fh_class_prefix": [
+   {
+    "kind": "do",
+    "lang": "css",
+    "markup": ".fh-field__hint { color: var(--fh-color-text-muted); }",
+    "why": "An fh- block or element class: it lives in the system and the linters read it."
+   },
+   {
+    "kind": "dont",
+    "lang": "css",
+    "markup": ".form-hint { color: var(--fh-color-text-muted); }",
+    "why": "An unprefixed class is outside the system: nothing checks it and it collides with page CSS."
+   }
+  ],
+  "riig.stewardship.no_important": [
+   {
+    "kind": "do",
+    "lang": "css",
+    "markup": "@layer components { .fh-input { border-color: var(--fh-color-border); } }",
+    "why": "The cascade layer decides precedence, so a theme can still override it."
+   },
+   {
+    "kind": "dont",
+    "lang": "css",
+    "markup": ".fh-input { border-color: var(--fh-color-border) !important; }",
+    "why": "!important wins over every theme and every state rule after it."
+   }
+  ],
+  "riig.stewardship.size_via_data_attr": [
+   {
+    "kind": "do",
+    "lang": "html",
+    "markup": "<div class=\"fh-field\" data-fh-size=\"lg\"><label for=\"ex-big\">Amount</label><input class=\"fh-input\" id=\"ex-big\" inputmode=\"decimal\"></div>",
+    "why": "Size is set with data-fh-size, on the field or anything around it."
+   },
+   {
+    "kind": "dont",
+    "lang": "html",
+    "markup": "<div class=\"fh-field fh-field--lg\"><label for=\"ex-big\">Amount</label><input class=\"fh-input fh-input--lg\" id=\"ex-big\" inputmode=\"decimal\"></div>",
+    "why": "Size classes on each element: the size scale and the levers cannot reach them."
+   }
+  ],
+  "riig.interaction.required_states": [
+   {
+    "kind": "do",
+    "lang": "css",
+    "markup": ".fh-input:hover { border-color: var(--fh-color-border-strong); }\n.fh-input:focus-visible { outline: var(--fh-focus-width) solid var(--fh-color-focus); }\n.fh-input:disabled { opacity: 0.5; }\n.fh-input[aria-invalid=\"true\"] { border-color: var(--fh-color-danger); }",
+    "why": "Every state the unit's facets require has a rendering, through the attribute or pseudo-class."
+   },
+   {
+    "kind": "dont",
+    "lang": "css",
+    "markup": ".fh-input { border-color: var(--fh-color-border); }",
+    "why": "Only the resting render: hover, focus-visible, disabled and invalid all look the same as default."
+   }
+  ],
+  "riig.interaction.aria_invalid_linked": [
+   {
+    "kind": "do",
+    "lang": "html",
+    "markup": "<div class=\"fh-field\"><label for=\"ex-mail\">Email</label><input class=\"fh-input\" id=\"ex-mail\" type=\"email\" value=\"ana@\" aria-invalid=\"true\" aria-errormessage=\"ex-mail-err\" aria-describedby=\"ex-mail-err\"><p class=\"fh-field__error\" id=\"ex-mail-err\" role=\"alert\">Enter a full email address, like ana@company.com.</p></div>",
+    "why": "The input says it is invalid and points at its message, which is announced when it appears."
+   },
+   {
+    "kind": "dont",
+    "lang": "html",
+    "markup": "<div class=\"fh-field\"><label for=\"ex-mail\">Email</label><input class=\"fh-input\" id=\"ex-mail\" type=\"email\" value=\"ana@\" style=\"border-color: red\"><p class=\"fh-field__error\">Invalid.</p></div>",
+    "why": "Only a red border says something is wrong: no aria-invalid, no link to the message, and the message does not say how to fix it."
+   }
+  ],
+  "riig.interaction.aria_field_described": [
+   {
+    "kind": "do",
+    "lang": "html",
+    "markup": "<div class=\"fh-field\"><label for=\"ex-pw\">Password</label><input class=\"fh-input\" id=\"ex-pw\" type=\"password\" aria-describedby=\"ex-pw-hint\"><p class=\"fh-field__hint\" id=\"ex-pw-hint\">At least 12 characters.</p></div>",
+    "why": "The hint has an id and the input names it in aria-describedby, so a screen reader reads it with the field."
+   },
+   {
+    "kind": "dont",
+    "lang": "html",
+    "markup": "<div class=\"fh-field\"><label for=\"ex-pw\">Password</label><input class=\"fh-input\" id=\"ex-pw\" type=\"password\"><p class=\"fh-field__hint\">At least 12 characters.</p></div>",
+    "why": "The hint is only next to the input visually; nothing links it, so a screen reader never says it."
+   }
+  ]
+ }
+}

@@ -1,0 +1,52 @@
+{
+  "name": "firehorse",
+  "base": true,
+  "label": "Firehorse",
+  "breed": "Firehorse",
+  "tagline": "The base system. Etched lines, ember on charcoal.",
+  "description": "Firehorse as it ships: etched dashed cards, flat buttons, rounded avatars and dashed chips on a charcoal canvas with the ember accent. Use data-fh-theme=\"firehorse\" to restore the defaults inside a themed page.",
+  "type": {
+    "value": {
+      "weight": "var(--fh-weight-regular)",
+      "tracking": "var(--fh-tracking-body)",
+      "step": 3
+    },
+    "figure": {
+      "tracking": "var(--fh-tracking-mono)"
+    },
+    "name": {
+      "weight": "var(--fh-weight-medium)"
+    },
+    "meta": {
+      "weight": "var(--fh-weight-regular)",
+      "tracking": "var(--fh-tracking-body)",
+      "step": 2
+    },
+    "label": {
+      "weight": "var(--fh-weight-medium)",
+      "tracking": "var(--fh-tracking-wider)",
+      "case": "uppercase",
+      "step": 1
+    },
+    "fieldFloor": "1rem"
+  },
+  "config": {
+    "avatar": "rounded",
+    "avatarPerson": "circle",
+    "avatarEntity": "rounded",
+    "card": "etched",
+    "cardMedia": "wide",
+    "button": "flat",
+    "chip": "dashed",
+    "radius": "default",
+    "table": "lined",
+    "rows": "md"
+  },
+  "tokens": {
+    "--fh-type-h2-weight": "var(--fh-weight-heavy)",
+    "--fh-type-h2-tracking": "var(--fh-tracking-tight)",
+    "--fh-type-display-weight": "var(--fh-weight-heavy)",
+    "--fh-type-h5-weight": "var(--fh-weight-bold)",
+    "--fh-theme-root": "#ff5a1f"
+  }
+}

@@ -1,0 +1,73 @@
+/*
+ * Firehorse — Section shell (SCT)
+ * components/sections · layer fh.components · docs /components/sections/#SCT
+ */
+
+@layer fh.components {
+  /* —— Section shell ——
+   * A collapsible section: a Toggle Head (HGR-2.5: an icon, the title on the title rail, the chevron), its end holding
+   * the summary chips that show only while the section is collapsed, then the body.
+   *   <details class="fh-panel-section fh-panel-section--timetable" data-tone="sky" open>
+   *     <summary class="fh-head fh-head--toggle" data-fh="HGR-2.5" data-fh-size="sm">
+   *       <i class="fh-icon fh-icon--clock" aria-hidden="true"></i>
+   *       <div class="fh-head__text"><h3 class="fh-head__title">Timetable</h3></div>
+   *       <span class="fh-head__end"><span class="fh-chip">9 steps</span></span>
+   *     </summary>
+   *     <div class="fh-panel-section__body">…</div>
+   *   </details>
+   * The class fh-panel-section--<kind> names the data kind (see sections.json). The tone colours the head's icon. */
+  .fh-panel-section {
+    display: block;
+    min-inline-size: 0;
+    border-block-end: var(--fh-border-thin) var(--fh-card-border-style, dashed) var(--fh-color-etch-soft);
+    container: fh-panel-section / inline-size;
+
+    &:last-child {
+      border-block-end: 0;
+    }
+  }
+
+  /* The head is a Toggle Head (HGR-2.5) on the summary; the section only gives it room and shows its end (the
+     summary chips) while it is closed. */
+  .fh-panel-section > .fh-head {
+    min-block-size: var(--fh-size-control);
+    padding-block: var(--fh-inset-tile);
+
+    & > .fh-head__end { display: none; }
+  }
+  .fh-panel-section:not([open]) > .fh-head > .fh-head__end { display: flex; }
+
+  .fh-panel-section__body {
+    display: grid;
+    gap: var(--fh-gap-grouped);
+    min-inline-size: 0;
+    padding-block: 0 var(--fh-inset-card);
+  }
+
+  /* Narrow slot: the chips drop onto their own line under the title. */
+  @container fh-panel-section (inline-size < 30rem) {
+    .fh-panel-section > .fh-head > .fh-head__end {
+      order: 10;
+      flex: 1 1 100%;
+      justify-content: flex-start;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .fh-panel-section {
+      interpolate-size: allow-keywords;
+    }
+
+    .fh-panel-section::details-content {
+      block-size: 0;
+      overflow: clip;
+      transition:
+        block-size var(--fh-duration-fast) var(--fh-ease-out),
+        content-visibility var(--fh-duration-fast) allow-discrete;
+    }
+
+    .fh-panel-section[open]::details-content {
+      block-size: auto;
+    }
+  }
+}

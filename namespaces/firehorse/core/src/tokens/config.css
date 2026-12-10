@@ -1,0 +1,202 @@
+/*
+ * Firehorse — component presets
+ * ---------------------------------------------------------------
+ * The vocabulary themes are made of. A theme (src/themes/*.json) picks
+ * one preset per row below and the theme compiler expands it into the
+ * theme's CSS, so the whole decision set travels with the theme:
+ *
+ *   <html data-fh-theme="friesian">
+ *
+ * The same presets still work as attributes, as local overrides of the
+ * active theme. They sit in their own layer (fh.config) above fh.themes,
+ * so an attribute beats the theme on the element that carries it and on
+ * everything inside it:
+ *
+ *   <section data-fh-card="solid">…</section>
+ *
+ * Each preset only sets component tokens (--fh-avatar-radius,
+ * --fh-card-bg, …). A modifier class on one component
+ * (fh-avatar--square) still wins for that one component.
+ *
+ *   Attribute            Values
+ *   data-fh-avatar       rounded · circle · square · squircle · oval
+ *   data-fh-avatar-person   circle · rounded · square · squircle
+ *   data-fh-avatar-entity   rounded · circle · square · squircle
+ *   data-fh-card         etched · solid · elevated · outline · glass · minimal · tonal
+ *   data-fh-card-media   wide · classic · square · portrait
+ *   data-fh-card-content plain · frost
+ *   data-fh-button       convex · flat · soft · pill · sharp
+ *   data-fh-shadow       none · hint · soft · full   (hint is the default: no shadow on panels,
+ *                        bars, cards and rows, a barely visible one under menus and overlays)
+ *   data-fh-chip         dashed · solid · soft · underline
+ *   data-fh-radius       sharp · soft · round
+ *   data-fh-density      compress · standard · spacious (tokens/size.css: the space between, never a part's size)
+ *   data-fh-table        lined · zebra · borderless
+ *   data-fh-rows         sm · md · lg · xl   (row spacing in tables and key value lists)
+ *   data-fh-cursor       dot · system   (dot is the default: a white circle with an etch)
+ *   data-fh-type         geist · inter · hanken · archivo
+ *
+ * Type presets set the sans and display families and the heading tracking
+ * each face wants (Hanken Grotesk −5% at display size, Archivo −3%). They
+ * name the family only: load the font yourself (Google Fonts, or self-host);
+ * until it loads, the system stack stands in.
+ */
+
+@layer fh.config {
+  /* —— Avatars —— */
+  [data-fh-avatar="rounded"] { --fh-avatar-radius: var(--fh-radius-md); --fh-avatar-ratio: 1; }
+  [data-fh-avatar="circle"] { --fh-avatar-radius: var(--fh-radius-pill); --fh-avatar-ratio: 1; }
+  [data-fh-avatar="square"] { --fh-avatar-radius: var(--fh-radius-sm); --fh-avatar-ratio: 1; }
+  [data-fh-avatar="squircle"] { --fh-avatar-radius: 32%; --fh-avatar-ratio: 1; --fh-avatar-corner-shape: squircle; }
+  /* Oval: a portrait rectangle with a full half circle at the top and bottom. */
+  [data-fh-avatar="oval"] { --fh-avatar-radius: var(--fh-radius-pill); --fh-avatar-ratio: 3 / 4; }
+
+  [data-fh-avatar-person="circle"] { --fh-avatar-person-radius: var(--fh-radius-pill); }
+  [data-fh-avatar-person="rounded"] { --fh-avatar-person-radius: var(--fh-radius-md); }
+  [data-fh-avatar-person="square"] { --fh-avatar-person-radius: var(--fh-radius-sm); }
+  [data-fh-avatar-person="squircle"] { --fh-avatar-person-radius: 32%; --fh-avatar-corner-shape: squircle; }
+  [data-fh-avatar-entity="rounded"] { --fh-avatar-entity-radius: var(--fh-radius-md); }
+  [data-fh-avatar-entity="circle"] { --fh-avatar-entity-radius: var(--fh-radius-pill); }
+  [data-fh-avatar-entity="square"] { --fh-avatar-entity-radius: var(--fh-radius-sm); }
+  [data-fh-avatar-entity="squircle"] { --fh-avatar-entity-radius: 32%; --fh-avatar-corner-shape: squircle; }
+
+  /* —— Cards —— */
+  [data-fh-card="etched"] {
+    --fh-card-border-style: dashed; --fh-card-border-color: var(--fh-color-etch-soft);
+    --fh-card-bg: transparent; --fh-card-shadow: none; --fh-card-radius: var(--fh-radius-none);
+  }
+  [data-fh-card="solid"] {
+    --fh-card-border-style: solid; --fh-card-border-color: var(--fh-color-rule);
+    --fh-card-bg: var(--fh-color-surface); --fh-card-shadow: none; --fh-card-radius: var(--fh-radius-md);
+  }
+  [data-fh-card="elevated"] {
+    --fh-card-border-style: solid; --fh-card-border-color: var(--fh-color-border);
+    --fh-card-bg: var(--fh-color-surface-raised); --fh-card-shadow: var(--fh-shadow-elevated); --fh-card-radius: var(--fh-radius-lg);
+  }
+  [data-fh-card="outline"] {
+    --fh-card-border-style: solid; --fh-card-border-color: var(--fh-color-border-strong);
+    --fh-card-bg: transparent; --fh-card-shadow: none; --fh-card-radius: var(--fh-radius-lg);
+  }
+  [data-fh-card="glass"] {
+    --fh-card-border-style: solid; --fh-card-border-color: var(--fh-color-border);
+    --fh-card-bg: color-mix(in oklab, var(--fh-color-surface-raised) 62%, transparent);
+    --fh-card-backdrop: blur(14px) saturate(1.3); --fh-card-shadow: none; --fh-card-radius: var(--fh-radius-lg);
+  }
+  [data-fh-card="minimal"] {
+    --fh-card-border-style: none; --fh-card-border-color: transparent;
+    --fh-card-bg: transparent; --fh-card-shadow: none; --fh-card-radius: var(--fh-radius-none);
+  }
+  [data-fh-card="tonal"] {
+    --fh-card-border-style: solid; --fh-card-border-color: color-mix(in oklab, var(--fh-tone-fill, var(--fh-tone)) 30%, transparent);
+    --fh-card-bg: color-mix(in oklab, var(--fh-tone-fill, var(--fh-tone)) 8%, transparent); --fh-card-shadow: none; --fh-card-radius: var(--fh-radius-md);
+  }
+
+  /* —— Shadows ——
+     Drop shadows, for the whole theme: menus and popovers (menu), dialogs, toasts and floating bars
+     (overlay), the sidebar and app bar (panel), a hovered card or row (lift), a pinned column's
+     edge (edge). Shadows a preset asks for by name (convex and soft buttons, the elevated card)
+     stay. */
+  [data-fh-shadow="none"] { --fh-shadow-menu: 0 0 transparent; --fh-shadow-overlay: 0 0 transparent; --fh-shadow-panel: 0 0 transparent; --fh-shadow-lift: 0 0 transparent; --fh-shadow-edge: 0 0 transparent; }
+  [data-fh-shadow="hint"] { --fh-shadow-menu: 0 1px 2px rgb(0 0 0 / 0.05), 0 4px 12px rgb(0 0 0 / 0.06); --fh-shadow-overlay: 0 1px 3px rgb(0 0 0 / 0.06), 0 8px 20px rgb(0 0 0 / 0.08); --fh-shadow-panel: 0 0 transparent; --fh-shadow-lift: 0 0 transparent; --fh-shadow-edge: 0 0 transparent; }
+  [data-fh-shadow="soft"] { --fh-shadow-menu: 0 4px 14px rgb(0 0 0 / 0.16); --fh-shadow-overlay: 0 8px 24px rgb(0 0 0 / 0.2); --fh-shadow-panel: 0 2px 10px rgb(0 0 0 / 0.08); --fh-shadow-lift: 0 2px 6px rgb(0 0 0 / 0.12); --fh-shadow-edge: 6px 0 10px -8px var(--fh-color-scrim); }
+  [data-fh-shadow="full"] { --fh-shadow-menu: 0 12px 32px rgb(0 0 0 / 0.5); --fh-shadow-overlay: 0 18px 40px rgb(0 0 0 / 0.45); --fh-shadow-panel: 0 6px 24px rgb(0 0 0 / 0.16); --fh-shadow-lift: 0 1px 2px rgb(0 0 0 / 0.3), 0 3px 8px rgb(0 0 0 / 0.16); --fh-shadow-edge: 8px 0 12px -10px var(--fh-color-scrim); }
+
+  [data-fh-card-media="wide"] { --fh-card-media-ratio: 16 / 9; }
+  [data-fh-card-media="classic"] { --fh-card-media-ratio: 4 / 3; }
+  [data-fh-card-media="square"] { --fh-card-media-ratio: 1; }
+  [data-fh-card-media="portrait"] { --fh-card-media-ratio: 3 / 4; }
+
+  /* —— Card content ——
+   * frost: a card's content (fh-card__content, the story card's foot, the
+   * social and member card's body) sits on a pane of frosted glass over the
+   * card's art. The pane's tint is the opposite of the text it holds, so
+   * light text gets a dark pane and dark text a light one, on any surface.
+   * plain: back to no pane (cancels a frost set further up). */
+  [data-fh-card-content="plain"] {
+    --fh-card-content: plain; --fh-card-content-bg: initial; --fh-card-content-backdrop: initial;
+    --fh-card-content-border: initial; --fh-card-content-radius: initial; --fh-card-content-pad: initial;
+    --fh-card-content-inset: initial; --fh-card-content-overlap: initial; --fh-card-content-scrim: initial;
+  }
+  [data-fh-card-content="frost"] {
+    --fh-card-content: frost;
+    --fh-card-content-bg: oklch(from currentColor clamp(0.14, (0.55 - l) * 999, 0.99) calc(c * 0.2) h / 0.55);
+    --fh-card-content-backdrop: blur(18px) saturate(1.5);
+    --fh-card-content-border: oklch(from currentColor l c h / 0.16);
+    --fh-card-content-radius: var(--fh-radius-md);
+    --fh-card-content-pad: var(--fh-space-6);
+    --fh-card-content-inset: var(--fh-space-5);
+    --fh-card-content-overlap: 4.5rem;
+    --fh-card-content-scrim: none;
+  }
+
+  /* —— Buttons —— */
+  [data-fh-button="convex"] { --fh-button-radius: var(--fh-radius-sm); --fh-button-sheen: 1; --fh-button-shadow: var(--fh-shadow-convex); --fh-button-shadow-hover: var(--fh-shadow-convex-hover); --fh-button-shadow-active: var(--fh-shadow-convex-active); --fh-button-lift: -1px; }
+  [data-fh-button="flat"] { --fh-button-radius: var(--fh-radius-sm); --fh-button-sheen: 0; --fh-button-shadow: none; --fh-button-shadow-hover: none; --fh-button-shadow-active: none; --fh-button-lift: 0px; }
+  [data-fh-button="soft"] { --fh-button-radius: var(--fh-radius-md); --fh-button-sheen: 0.4; --fh-button-shadow: var(--fh-shadow-raised); --fh-button-shadow-hover: var(--fh-shadow-convex-hover); --fh-button-shadow-active: var(--fh-shadow-convex-active); --fh-button-lift: -1px; }
+  [data-fh-button="pill"] { --fh-button-radius: var(--fh-radius-pill); --fh-button-sheen: 0.6; --fh-button-shadow: var(--fh-shadow-convex); --fh-button-shadow-hover: var(--fh-shadow-convex-hover); --fh-button-shadow-active: var(--fh-shadow-convex-active); --fh-button-lift: -1px; }
+  [data-fh-button="sharp"] { --fh-button-radius: var(--fh-radius-none); --fh-button-sheen: 0; --fh-button-shadow: none; --fh-button-shadow-hover: none; --fh-button-shadow-active: none; --fh-button-lift: 0px; }
+
+  /* —— Chips —— */
+  [data-fh-chip="dashed"] { --fh-chip-border-style: dashed; --fh-chip-radius: var(--fh-radius-pill); --fh-chip-bg: transparent; }
+  [data-fh-chip="solid"] { --fh-chip-border-style: solid; --fh-chip-radius: var(--fh-radius-pill); --fh-chip-bg: transparent; }
+  [data-fh-chip="soft"] { --fh-chip-border-style: solid; --fh-chip-radius: var(--fh-radius-md); --fh-chip-bg: color-mix(in oklab, var(--fh-tone) 10%, transparent); }
+  [data-fh-chip="underline"] { --fh-chip-border-style: none; --fh-chip-radius: 0; --fh-chip-bg: transparent; --fh-chip-underline: 2px; }
+
+  /* —— Radius scale —— */
+  [data-fh-radius="sharp"] { --fh-radius-sm: 0; --fh-radius-md: 0; --fh-radius-lg: 0; --fh-radius-xl: 0; }
+  [data-fh-radius="soft"] { --fh-radius-sm: 6px; --fh-radius-md: 10px; --fh-radius-lg: 1rem; --fh-radius-xl: 1.25rem; }
+  [data-fh-radius="round"] { --fh-radius-sm: 999px; --fh-radius-md: 1rem; --fh-radius-lg: 1.5rem; --fh-radius-xl: 2rem; }
+
+  /* —— Cursor: a white circle with a thin etch, the Firehorse pointer.
+     A dark ring reads on light surfaces, a faint light ring on dark ones.
+     Actions (links, buttons, summaries) get a slightly larger circle.
+     Text fields keep the text caret. data-fh-cursor="system" restores
+     the platform arrow and hand. —— */
+  :root {
+    --fh-cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'%3E%3Ccircle cx='10.0' cy='10.0' r='6.25' fill='none' stroke='white' stroke-opacity='.35'/%3E%3Ccircle cx='10.0' cy='10.0' r='5' fill='white' stroke='black' stroke-opacity='.3'/%3E%3C/svg%3E") 10 10, default;
+    --fh-cursor-action: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Ccircle cx='12.0' cy='12.0' r='8.25' fill='none' stroke='white' stroke-opacity='.35'/%3E%3Ccircle cx='12.0' cy='12.0' r='7' fill='white' stroke='black' stroke-opacity='.3'/%3E%3C/svg%3E") 12 12, pointer;
+  }
+  [data-fh-cursor="system"] { --fh-cursor: default; --fh-cursor-action: pointer; }
+
+  /* —— Row spacing: the room above and below each row of a table,
+     key value list or description list. md is the default. —— */
+  [data-fh-rows="sm"] { --fh-row-pad: var(--fh-space-4); --fh-row-media: 1.5rem; }
+  [data-fh-rows="md"] { --fh-row-pad: var(--fh-space-5); --fh-row-media: 2rem; }
+  [data-fh-rows="lg"] { --fh-row-pad: var(--fh-space-6); --fh-row-media: 2.75rem; }
+  [data-fh-rows="xl"] { --fh-row-pad: var(--fh-space-7); --fh-row-media: 3.5rem; }
+
+  :root {
+    --fh-media-lg: 5rem;
+  }
+
+  /* —— Tables —— */
+  [data-fh-table="lined"] { --fh-table-zebra: transparent; --fh-table-rule: var(--fh-color-rule); }
+  [data-fh-table="zebra"] { --fh-table-zebra: color-mix(in oklab, var(--fh-color-text) 4%, transparent); --fh-table-rule: transparent; }
+  [data-fh-table="borderless"] { --fh-table-zebra: transparent; --fh-table-rule: transparent; }
+
+  /* —— Type —— */
+  [data-fh-type="geist"] {
+    font-family: var(--fh-font-sans);
+    --fh-font-sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    --fh-font-display: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    --fh-tracking-tight: -0.04em; --fh-tracking-snug: -0.03em; --fh-tracking-heading: -0.02em;
+  }
+  [data-fh-type="inter"] {
+    font-family: var(--fh-font-sans);
+    --fh-font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    --fh-font-display: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    --fh-tracking-tight: -0.035em; --fh-tracking-snug: -0.025em; --fh-tracking-heading: -0.02em;
+  }
+  [data-fh-type="hanken"] {
+    font-family: var(--fh-font-sans);
+    --fh-font-sans: "Hanken Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    --fh-font-display: "Hanken Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    --fh-tracking-tight: -0.05em; --fh-tracking-snug: -0.04em; --fh-tracking-heading: -0.03em;
+  }
+  [data-fh-type="archivo"] {
+    font-family: var(--fh-font-sans);
+    --fh-font-sans: "Archivo", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    --fh-font-display: "Archivo", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    --fh-tracking-tight: -0.03em; --fh-tracking-snug: -0.025em; --fh-tracking-heading: -0.02em;
+  }
+}

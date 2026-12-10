@@ -1,0 +1,47 @@
+/*
+ * Firehorse — Facts list (CUB-3) · pattern · layer fh.patterns · docs /components/actions/#CUB
+ * A short row of facts, each a value Cube (CUB) and the word for what it counts: "$1,250 fixed · 14 days · 4
+ * deliverables". Built from parts only: the Cube draws the value; the list only places the facts and walks the hue
+ * from one to the next, so the facts read as one family. Used by the cube cards (CUB-2.3), the call to action band,
+ * the form step and the dock.
+ *
+ *   <ul class="fh-cubes" data-tone="teal" data-fh="CUB-3.1">
+ *     <li><b class="fh-cube" data-fh="CUB">$1,250</b> fixed</li>
+ *     <li><b class="fh-cube" data-fh="CUB">14</b> days</li>
+ *   </ul>
+ *
+ * Size: data-fh-size (xs to xl) on the list or any ancestor sets each Cube (the inline rail) and the word (the caps
+ * rail); the space between a cube and its word is the size rail's gap. Density moves the space between facts
+ * (--fh-gap-related, --fh-gap-grouped-wide). The list sets no lengths of its own. Tone: data-tone on the list starts
+ * the walk; with no tone the cubes stay neutral.
+ * Knobs: --fh-cubes-gap (between facts), --fh-cubes-walk (the hue step from one fact to the next, in degrees without a unit, 28).
+ */
+
+@layer fh.patterns {
+  .fh-cubes {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--fh-gap-related) var(--fh-cubes-gap, var(--fh-gap-grouped-wide));
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    & > li {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--fh-size-gap);
+      color: var(--fh-color-text-muted);
+      font-family: var(--fh-font-mono);
+      font-size: var(--fh-size-control-caps);
+      font-weight: var(--fh-weight-medium);
+      letter-spacing: var(--fh-tracking-wider);
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    /* The walk: each fact steps the hue on from the list's tone. */
+    &[data-tone] > li:nth-child(3n + 2) .fh-cube { --_cube: oklch(from var(--fh-tone) l c calc(h + var(--fh-cubes-walk, 28))); }
+    &[data-tone] > li:nth-child(3n + 3) .fh-cube { --_cube: oklch(from var(--fh-tone) l c calc(h + 2 * var(--fh-cubes-walk, 28))); }
+  }
+}

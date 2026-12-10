@@ -1,0 +1,76 @@
+<!--@meta {
+  "path": "/data/display-rules/",
+  "order": 1001,
+  "unlisted": true,
+  "name": "Display rules",
+  "tone": "sky",
+  "title": "Display rules · Firehorse",
+  "description": "The data display contract's rule grid: every shape in every context, the text form of each value, every option set, and all 129 semantic types as resolveValue() resolves them.",
+  "headline": "Display rules: one way to show a value",
+  "lede": "Every shape in every context, read live from schema/display-rules.json, with the option sets the platform publishes from devops.option_sets. Updated for the merged plan (section 7): series, the text context, option sets and priority's ramp.",
+  "styles": ["/display-rules.css"],
+  "scripts": ["display-rules.js"],
+  "icon": "table-2"
+}-->
+<!--@main-->
+    <!-- Data display contract W1: the specimen Rascode approves before W2 builds the Values family.
+         Everything below is filled by site/display-rules.js from the contract (values.js / value-rules.js). -->
+    <section id="dr-approve" class="fh-section fh-section--ruled" data-tone="amber" aria-labelledby="dr-approve-title" data-fh-label="Approve">
+      <div class="site-dr__modebar">
+        <div class="fh-segment fh-segment--mode" id="dr-mode" role="group" aria-label="Colour mode" data-fh="SEG-2.3">
+          <button type="button" data-mode="dark" aria-pressed="true"><i class="fh-icon fh-icon--moon" aria-hidden="true"></i>Dark</button>
+          <button type="button" data-mode="light" aria-pressed="false"><i class="fh-icon fh-icon--sun" aria-hidden="true"></i>Light</button>
+        </div>
+        <span class="site-dr__muted">Shows the grid and the types below in dark or light.</span>
+      </div>
+      <h2 id="dr-approve-title">Approved</h2>
+      <div class="site-dr__ask">
+        <p>The grid below has <b id="dr-count-rows">27</b> rows. Each row is one kind of value; each column is where it sits. The name under each sample is the variant <code>resolveValue()</code> returns for that row's sample field, so the page shows the contract itself, not a drawing of it.</p>
+        <p>Rascode approved the grid on 2026-11-14. The <b id="dr-count-new">7</b> rows marked <span class="fh-chip fh-chip--tone fh-chip--sm" data-tone="amber">Added</span> were not in the plan's grid: they fill gaps found while giving all 127 types a shape (text, time of day, 5 to 7 options, secrets, JSON), and were approved with it. Durations and actions, added then too, now come from section 7.</p>
+        <p>Use the Dark / Light toggle at the top to check every variant in both modes.</p>
+        <h3>Type tiers</h3>
+        <p>Every value renderer uses three type tiers only. Change a control to set the matching custom property on the page; the grid, form column and tables below follow. Reference samples: <span class="site-dr__type-sample site-dr__type-sample--value">2 hours ago</span>, <span class="site-dr__type-sample site-dr__type-sample--value"><span class="fh-num">9:27 AM</span></span>, <span class="site-dr__type-sample site-dr__type-sample--meta">Owner · Goal Q4</span>, <span class="site-dr__type-sample site-dr__type-sample--label">AMOUNT · GL-814</span>.</p>
+        <div class="site-dr__type-panel" id="dr-type-panel">
+          <div class="site-dr__type-toolbar fh-hcluster">
+            <div class="fh-field"><span class="fh-field__label" id="dr-type-scope-label">Scope</span>
+              <nav class="fh-segment fh-segment--mode site-dr__type-scope" id="dr-type-scope" role="group" aria-labelledby="dr-type-scope-label">
+                <button type="button" data-scope="frame" aria-pressed="true">Grid</button>
+                <button type="button" data-scope="root" aria-pressed="false">Whole page</button>
+              </nav>
+            </div>
+            <button type="button" class="fh-button fh-button--etched" id="dr-type-reset">Reset</button>
+            <button type="button" class="fh-button fh-button--etched" id="dr-type-copy-css">Copy CSS</button>
+            <button type="button" class="fh-button fh-button--etched" id="dr-type-copy-json">Copy as theme JSON</button>
+          </div>
+          <div class="site-dr__type-rows" id="dr-type-rows" aria-live="polite"></div>
+        </div>
+        <p>Avatars: inline 1.375rem, identity 2.25rem; circle for people, rounded square for orgs, agents and records; one hairline; stacks of 3 + N.</p>
+        <p>The avatar cascade: an entity with no <code>image</code> draws the first image down its <code>fallback</code> chain (a model's family, then its platform), then its initials. Drawn by <code>renderValue()</code> in the record context:</p>
+        <div class="site-dr__wrap" id="dr-cascade"></div>
+        <p>The <b id="dr-count-w2b">7</b> rows marked <span class="fh-chip fh-chip--tone fh-chip--sm" data-tone="violet">Section 7</span> come from the merged plan (Rascode, 2026-11-14 20:08 ET; the Sheet wins over migration 434): priority as an ordinal ramp, generated code sets, series as the 14th shape, durations and identifier-like numbers as numbers, and the computed button as an action. Status in a table cell is dot and word; chip in record, card and board. The <code>text</code> column is the sixth context: the plain string each value becomes for CSV export, <code>aria-label</code>, copy and search. A secret has none.</p>
+        <p>The Values family (VAL-1 to VAL-11) is built (W2). Next, wave W3 puts the surfaces on it.</p>
+      </div>
+    </section>
+
+    <section id="dr-grid" class="fh-section fh-section--ruled" data-tone="sky" aria-labelledby="dr-grid-title" data-fh-label="Grid">
+      <h2 id="dr-grid-title">The grid: every shape in every context</h2>
+      <p>Rows are matched in order: the first row whose shape and conditions fit the field wins. <code>·</code> means the field is not shown in that context.</p>
+      <div class="site-dr__frame" id="dr-grid-table" data-dr-frame data-fh-scheme="dark"><p class="site-dr__muted">Loading the grid…</p></div>
+    </section>
+
+    <section id="dr-rules" class="fh-section fh-section--ruled" data-tone="sky" aria-labelledby="dr-rules-title" data-fh-label="Rules">
+      <h2 id="dr-rules-title">The <span id="dr-count-rules">10</span> rules</h2>
+      <ol id="dr-rules-list"></ol>
+    </section>
+
+    <section id="dr-sets" class="fh-section fh-section--ruled" data-tone="sky" aria-labelledby="dr-sets-title" data-fh-label="Option sets">
+      <h2 id="dr-sets-title"><span id="dr-count-sets">23</span> option sets</h2>
+      <p>Option sets are data: <code>devops.option_sets</code> (migration 435), published to <code>schema/option-sets.json</code>. A status option is in one of five states and takes its tone: done lime, moving sky, waiting amber, failed rose, ended neutral. A category is toned with a hue no state uses. A code set is generated from a standard and holds samples until it is. Priority is ordinal: one hue stepped in order, low to urgent.</p>
+      <div class="site-dr__frame" id="dr-sets-table" data-dr-frame data-fh-scheme="dark"><p class="site-dr__muted">Loading the option sets…</p></div>
+    </section>
+
+    <section id="dr-types" class="fh-section fh-section--ruled" data-tone="sky" aria-labelledby="dr-types-title" data-fh-label="Semantic types">
+      <h2 id="dr-types-title">All <span id="dr-count-types">129</span> semantic types</h2>
+      <p>Each type's display shape comes from the platform database (<code>devops.semantic_types</code>, migrations 434 and 435), published to <code>schema/semantic-types.json</code>. The variant in each column is what <code>resolveValue()</code> returns for that type alone.</p>
+      <div class="site-dr__frame" id="dr-types-table" data-dr-frame data-fh-scheme="dark"><p class="site-dr__muted">Loading the types…</p></div>
+    </section>

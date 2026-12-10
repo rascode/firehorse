@@ -1,0 +1,140 @@
+/*
+ * Firehorse — Head (HGR-2) · component · layer fh.components · docs /components/content/#c-heading-group
+ * The head of anything that holds content: a table, a panel section, a section card, a data table. One shape at
+ * every size: a mark (a Cube or an icon tile), then the text (an eyebrow, the title with its count, a Meta line),
+ * then whatever sits at the end (actions, switches, chips). Built from parts: Cube (CUB), Badge (BDG, the count),
+ * Button and Action rail (BTN, ACR) at the end. Replaces fh-tbl__head, fh-panel-section__head, fh-section-card__head
+ * and the data table's title and count.
+ *
+ *   <header class="fh-head fh-head--ruled" data-fh="HGR-2.4" data-fh-size="sm">
+ *     <span class="fh-icon-tile" data-tone="sky"><i class="fh-icon fh-icon--table-2" aria-hidden="true"></i></span>
+ *     <div class="fh-head__text">
+ *       <p class="fh-head__eyebrow">Pipeline</p>
+ *       <h3 class="fh-head__title">Deals <span class="fh-badge fh-badge--count">24</span></h3>
+ *       <p class="fh-meta-line"><span>Updated 2 minutes ago</span></p>   (a Meta line, MLN)
+ *     </div>
+ *     <div class="fh-head__end">…buttons, a segment switch, chips…</div>
+ *   </header>
+ *
+ *   HGR-2.1 Head: the title (and its count), then the end.
+ *   HGR-2.2 Marked: a Cube or an icon tile leads.
+ *   HGR-2.3 Full: the mark, an eyebrow, the title and count, a meta line, the end.
+ *   HGR-2.4 Ruled (fh-head--ruled): an etched rule under it, the space above and below from density.
+ *   HGR-2.5 Toggle (fh-head--toggle, on a <summary>): a chevron at the very end turns when its <details> is open;
+ *     the end holds what shows while it is closed.
+ *
+ * Size (Rascode, 2026-11-19: "if it doesn't exist on paper, it doesn't exist"): data-fh-size on the head or an
+ * ancestor sets the title on the title rail (H6 at XS to H1 at XL, the same as the Heading group), the eyebrow and
+ * meta on the badge rail's text, the mark on the inline rail and every part at the end at the same step. The head
+ * sets no lengths of its own; density moves its gaps and a ruled head's space (--fh-gap-related,
+ * --fh-gap-grouped, --fh-inset-tile). Neutral, never the accent: a tone only colours the mark.
+ *
+ * Knobs: --fh-head-gap, --fh-head-rule (the ruled head's line), --fh-head-pad-block (a ruled head's space).
+ */
+
+@layer fh.components {
+  .fh-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--fh-gap-related) var(--fh-head-gap, var(--fh-gap-grouped));
+    min-inline-size: 0;
+    margin: 0;
+
+    & > :is(.fh-cube, .fh-icon-tile, .fh-avatar, .fh-icon) { flex: none; }
+
+    /* An icon as the mark, or in the title or the eyebrow: the icon rail, in the tone (the muted ink without one). */
+    & > .fh-icon,
+    & :is(.fh-head__title, .fh-head__eyebrow) > .fh-icon {
+      --fh-icon-size: var(--fh-size-icon);
+      inline-size: var(--fh-size-icon);
+      block-size: var(--fh-size-icon);
+      flex: none;
+      color: var(--fh-tone, var(--fh-color-text-muted));
+    }
+  }
+
+  .fh-head__text {
+    display: grid;
+    flex: 1 1 auto;
+    gap: var(--fh-gap-bound);
+    justify-items: start;
+    min-inline-size: 0;
+  }
+
+  .fh-head__eyebrow {
+    display: flex;
+    align-items: center;
+    gap: var(--fh-gap-bound);
+    margin: 0;
+    font-size: var(--fh-size-control-caps);
+    line-height: var(--fh-leading-snug);
+    color: var(--fh-color-text-subtle);
+    font-family: var(--fh-font-mono);
+    letter-spacing: var(--fh-tracking-wider);
+    text-transform: uppercase;
+  }
+
+  .fh-head__title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--fh-gap-related);
+    min-inline-size: 0;
+    margin: 0;
+    color: var(--fh-color-text);
+    font-family: var(--fh-type-h1-family);
+    font-size: var(--fh-size-title);
+    font-weight: var(--fh-size-title-weight);
+    line-height: var(--fh-size-title-leading);
+    letter-spacing: var(--fh-size-title-tracking);
+    text-transform: none;
+
+    & > .fh-badge { flex: none; }
+  }
+
+  .fh-head__end {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--fh-gap-related);
+    margin-inline-start: auto;
+    min-inline-size: 0;
+  }
+
+  /* —— HGR-2.4 Ruled ——————————————————————————————————————————————————————————————————————————————————————————— */
+  .fh-head--ruled {
+    padding-block: var(--fh-head-pad-block, var(--fh-inset-tile));
+    border-block-end: var(--fh-border-thin) var(--fh-card-border-style, dashed) var(--fh-head-rule, var(--fh-color-etch));
+  }
+
+  /* —— HGR-2.5 Toggle —————————————————————————————————————————————————————————————————————————————————————————— */
+  .fh-head--toggle {
+    cursor: var(--fh-cursor-action);
+    list-style: none;
+
+    &::-webkit-details-marker { display: none; }
+
+    &::after {
+      content: "";
+      flex: none;
+      order: 9;
+      inline-size: var(--fh-size-icon);
+      aspect-ratio: 1;
+      background-color: var(--fh-color-text-muted);
+      mask: var(--fh-icon-chevron-down) center / contain no-repeat;
+      transition: rotate var(--fh-duration-base) var(--fh-ease-standard);
+    }
+    &:hover::after { background-color: var(--fh-color-text); }
+    &:focus-visible { outline: var(--fh-focus-width) solid var(--fh-color-focus); outline-offset: var(--fh-focus-offset, 2px); border-radius: var(--fh-radius-sm); }
+  }
+  details[open] > .fh-head--toggle::after { rotate: 180deg; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .fh-head--toggle::after { transition: none; }
+  }
+  @media (forced-colors: active) {
+    .fh-head--toggle::after { background-color: CanvasText; }
+  }
+}

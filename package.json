@@ -1,0 +1,17 @@
+{
+  "name": "firehorse-workspace",
+  "private": true,
+  "description": "Firehorse, a dark-first, container-native CSS design system. The published packages live under namespaces/firehorse/.",
+  "license": "MIT",
+  "workspaces": [
+    "namespaces/firehorse/core"
+  ],
+  "scripts": {
+    "build": "npm run build -w @rascode/firehorse",
+    "test": "npm test -w @rascode/firehorse",
+    "lint": "npm run lint -w @rascode/firehorse"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

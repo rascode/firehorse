@@ -1,0 +1,51 @@
+/*
+ * Firehorse — Avatar group (AVK)
+ * components/people · layer fh.components · docs /components/avatars/#AVK
+ */
+
+@layer fh.components {
+  /* —— Avatar groups ——
+   * A stack shows at most three faces, then "+N": the same size and shape
+   * as the faces (it follows the first face's kind); its count grows with the plate.
+   * Same in every context. */
+  .fh-avatars__more {
+    background-color: var(--fh-color-surface-chrome);
+    color: var(--fh-color-text-muted);
+    font-family: var(--fh-font-mono);
+    font-size: max(var(--fh-type-label), calc(var(--_size) * 0.3));
+    font-weight: var(--fh-weight-medium);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: var(--fh-avatar-tracking, var(--fh-tracking-none));
+  }
+
+  .fh-avatars:has(> .fh-avatar:first-child[data-kind="person"]) > .fh-avatars__more { --fh-avatar-radius: var(--fh-radius-pill); }
+  .fh-avatars:has(> .fh-avatar:first-child:is([data-kind="org"], [data-kind="agent"], [data-kind="record"], [data-kind="image"])) > .fh-avatars__more { --fh-avatar-radius: var(--fh-avatar-plate-radius, var(--fh-radius-md)); }
+
+
+  /* Fans out on hover / focus: it snaps open (no layout transition, rule 31). */
+  .fh-avatars--spread:is(:hover, :focus-within, :focus-visible) > .fh-avatar + .fh-avatar {
+    margin-inline-start: var(--fh-gap-bound);
+  }
+
+  /* Packed cluster: a tight grid of small faces. */
+  .fh-avatars--grid {
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    gap: var(--fh-gap-bound);
+    inline-size: fit-content;
+
+    & > .fh-avatar + .fh-avatar {
+      margin-inline-start: 0;
+    }
+  }
+
+  /* Plain row with breathing room. */
+  .fh-avatars--row {
+    gap: var(--fh-gap-related);
+
+    & > .fh-avatar + .fh-avatar {
+      margin-inline-start: 0;
+    }
+  }
+
+}

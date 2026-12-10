@@ -1,0 +1,63 @@
+/*
+ * Firehorse — Stats (STA)
+ * components/content · layer fh.components · docs /components/content/#STA
+ */
+
+@layer fh.components {
+  /* —— Stats strip ——
+   * Grouped figures with shared dashed rules and a 7px outer radius.
+   *   <dl class="fh-stats">
+   *     <div><dt>Timeline</dt><dd>2–3 wk</dd></div> …
+   *   </dl>  */
+  .fh-stats {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    margin: 0;
+    border-block-start: var(--fh-border-thin) var(--fh-card-border-style, dashed) var(--fh-color-etch-soft);
+    border-inline-start: var(--fh-border-thin) var(--fh-card-border-style, dashed) var(--fh-color-etch-soft);
+    border-radius: var(--fh-radius-md);
+    overflow: hidden;
+
+    & > div {
+      display: flex;
+      flex-direction: column;
+      gap: var(--fh-gap-related);
+      padding: var(--fh-inset-card) var(--fh-inset-card) var(--fh-inset-card);
+      border-inline-end: var(--fh-border-thin) var(--fh-card-border-style, dashed) var(--fh-color-etch-soft);
+      border-block-end: var(--fh-border-thin) var(--fh-card-border-style, dashed) var(--fh-color-etch-soft);
+      background-color: color-mix(in oklab, var(--fh-tone-fill, var(--fh-tone)) 2.5%, transparent);
+    }
+
+    /* The label (dt) and the figure (the first dd) are the Stat part's (STS); the strip sets its figure size. */
+    --fh-stat-figure: var(--fh-type-stat);
+    --fh-stat-weight: var(--fh-type-display-weight);
+
+    & dd + dd {
+      font-family: var(--fh-font-sans);
+      font-size: var(--fh-type-body-sm);
+      font-weight: var(--fh-weight-regular);
+      letter-spacing: var(--fh-tracking-body);
+      line-height: var(--fh-leading-normal);
+      color: var(--fh-color-text-muted);
+    }
+  }
+
+  /* Two, three or four-plus figures: one row once there's room,
+   * otherwise pairs. Never leaves an orphan cell for 2 or 3 items. */
+  @container (inline-size >= 30rem) {
+    .fh-stats {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .fh-stats:not(:has(> :nth-child(4))) {
+      grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+    }
+  }
+
+  @container (inline-size >= 64rem) {
+    .fh-stats {
+      grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+    }
+  }
+
+}

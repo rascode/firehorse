@@ -1,0 +1,232 @@
+/*
+ * Firehorse — size scale, density and width tiers
+ * tokens · layer fh.tokens · plan platform/docs/relays/2026-11-19-firehorse-size-scale-plan.md
+ *
+ * One scale every part follows (Rascode, 2026-11-19). Five steps, XS, S, M (the default), L, XL, and three rails
+ * driven by the one step name: control height (button, field, segment switch, select), inline height (chip,
+ * badge, eyebrow pill, inline avatar, cube) and gap (stack, cluster, grid, columns). Text changes only at the ends.
+ *
+ *   <div data-fh-size="lg">…every part inside is large, until another sets its own…</div>
+ *   <a class="fh-button" data-fh-size="sm">…</a>         (the one way to set a size: no per-part size classes)
+ *   <section data-fh-density="compress">…</section>   (Compress, Standard, Spacious: how tight a layout packs)
+ *
+ * A part reads --fh-size-control, --fh-size-control-pad, --fh-size-control-text, --fh-size-control-caps (mono caps text: buttons,
+ * segment switches), --fh-size-inline,
+ * --fh-size-inline-pad, --fh-size-inline-text, --fh-size-badge, --fh-size-badge-pad (the badge rail: label, count, dot and key,
+ * the icon rail × 1.25, Rascode 2026-11-19), --fh-size-icon, --fh-size-gap, --fh-size-radius, --fh-size-avatar
+ * --fh-size-title, -title-weight, -title-leading, -title-tracking, -subtitle, -subtitle-weight, -subtitle-leading (the heading
+ * and subtitle pair: H6 and body small at XS, H5 and body, H4 and subtitle 2, H2 and subtitle 2, H1 and subtitle 1 at XL)
+ * (the step in effect) under its own knobs. A theme retunes the whole scale through --fh-size-<step>-<token>.
+ * Layouts read --fh-density-pad-block, --fh-density-pad-inline, --fh-density-gap.
+ * Spacers: --fh-spacer-<xs..xl>-<compress|standard|spacious> (fifteen, each a step of the space scale) and
+ * --fh-spacer (the one in effect). Every inset, gap and margin a part sets reads a space, size, density or spacer
+ * token, never a raw length (scripts/lint.mjs checks).
+ *
+ * Width tiers (measured on containers, never the screen): Compact under 30rem, Narrow 30 to 48rem, Regular 48 to
+ * 64rem, Wide 64 to 80rem, Expanded from 80rem. CSS can't read a variable inside a container condition, so a
+ * container query writes the width itself and may only use 30rem, 48rem, 64rem or 80rem (scripts/lint.mjs). The
+ * --fh-tier-* tokens carry the same widths for scripts and docs.
+ * Named containers: fh-page, fh-region, fh-panel, fh-card, fh-tbl. Small parts are never containers.
+ * Touch: under (pointer: coarse) a control keeps its look and its hit area grows to --fh-tap-target (44px).
+ */
+@layer fh.tokens {
+  :root {
+    --fh-size-xs-control: 1.5rem; --fh-size-sm-control: 1.875rem; --fh-size-md-control: 2.25rem; --fh-size-lg-control: 3rem; --fh-size-xl-control: 3.75rem;
+    --fh-size-xs-control-pad: var(--fh-space-4); --fh-size-sm-control-pad: var(--fh-space-5); --fh-size-md-control-pad: var(--fh-space-6); --fh-size-lg-control-pad: var(--fh-space-7); --fh-size-xl-control-pad: var(--fh-space-8);
+    --fh-size-xs-control-text: var(--fh-type-caption); --fh-size-sm-control-text: var(--fh-type-body-sm); --fh-size-md-control-text: var(--fh-type-body-sm); --fh-size-lg-control-text: var(--fh-type-body-sm); --fh-size-xl-control-text: var(--fh-type-body);
+    --fh-size-xs-control-caps: var(--fh-type-fine); --fh-size-sm-control-caps: var(--fh-type-fine); --fh-size-md-control-caps: var(--fh-type-fine); --fh-size-lg-control-caps: var(--fh-type-fine); --fh-size-xl-control-caps: var(--fh-type-caption);
+    --fh-size-xs-inline: 1.125rem; --fh-size-sm-inline: 1.375rem; --fh-size-md-inline: 1.75rem; --fh-size-lg-inline: 2.25rem; --fh-size-xl-inline: 2.75rem;
+    --fh-size-xs-inline-pad: var(--fh-space-3); --fh-size-sm-inline-pad: var(--fh-space-4); --fh-size-md-inline-pad: var(--fh-space-5); --fh-size-lg-inline-pad: var(--fh-space-6); --fh-size-xl-inline-pad: var(--fh-space-7);
+    --fh-size-xs-badge: 0.9375rem; --fh-size-sm-badge: 1.09375rem; --fh-size-md-badge: 1.25rem; --fh-size-lg-badge: 1.40625rem; --fh-size-xl-badge: 1.5625rem;
+    --fh-size-xs-badge-pad: var(--fh-space-2); --fh-size-sm-badge-pad: var(--fh-space-2); --fh-size-md-badge-pad: var(--fh-space-3); --fh-size-lg-badge-pad: var(--fh-space-4); --fh-size-xl-badge-pad: var(--fh-space-5);
+    --fh-size-xs-inline-text: var(--fh-type-label); --fh-size-sm-inline-text: var(--fh-type-caption); --fh-size-md-inline-text: var(--fh-type-caption); --fh-size-lg-inline-text: var(--fh-type-caption); --fh-size-xl-inline-text: var(--fh-type-body-sm);
+    --fh-size-xs-icon: 0.75rem; --fh-size-sm-icon: 0.875rem; --fh-size-md-icon: 1rem; --fh-size-lg-icon: 1.125rem; --fh-size-xl-icon: 1.25rem;
+    --fh-size-xs-gap: var(--fh-space-2); --fh-size-sm-gap: var(--fh-space-3); --fh-size-md-gap: var(--fh-space-4); --fh-size-lg-gap: var(--fh-space-5); --fh-size-xl-gap: var(--fh-space-6);
+    --fh-spacer-xs-compress: var(--fh-space-2); --fh-spacer-sm-compress: var(--fh-space-3); --fh-spacer-md-compress: var(--fh-space-4); --fh-spacer-lg-compress: var(--fh-space-5); --fh-spacer-xl-compress: var(--fh-space-6);
+    --fh-spacer-xs-standard: var(--fh-space-4); --fh-spacer-sm-standard: var(--fh-space-5); --fh-spacer-md-standard: var(--fh-space-6); --fh-spacer-lg-standard: var(--fh-space-8); --fh-spacer-xl-standard: var(--fh-space-9);
+    --fh-spacer-xs-spacious: var(--fh-space-5); --fh-spacer-sm-spacious: var(--fh-space-6); --fh-spacer-md-spacious: var(--fh-space-8); --fh-spacer-lg-spacious: var(--fh-space-9); --fh-spacer-xl-spacious: var(--fh-space-11);
+    --fh-size-xs-title: var(--fh-type-h6); --fh-size-sm-title: var(--fh-type-h5); --fh-size-md-title: var(--fh-type-h4); --fh-size-lg-title: var(--fh-type-h2); --fh-size-xl-title: var(--fh-type-h1);
+    --fh-size-xs-title-weight: var(--fh-type-h6-weight); --fh-size-sm-title-weight: var(--fh-type-h5-weight); --fh-size-md-title-weight: var(--fh-type-h4-weight); --fh-size-lg-title-weight: var(--fh-type-h2-weight); --fh-size-xl-title-weight: var(--fh-type-h1-weight);
+    --fh-size-xs-title-leading: var(--fh-type-h6-leading); --fh-size-sm-title-leading: var(--fh-type-h5-leading); --fh-size-md-title-leading: var(--fh-type-h4-leading); --fh-size-lg-title-leading: var(--fh-type-h2-leading); --fh-size-xl-title-leading: var(--fh-type-h1-leading);
+    --fh-size-xs-title-tracking: var(--fh-type-h6-tracking); --fh-size-sm-title-tracking: var(--fh-type-h5-tracking); --fh-size-md-title-tracking: var(--fh-type-h4-tracking); --fh-size-lg-title-tracking: var(--fh-type-h2-tracking); --fh-size-xl-title-tracking: var(--fh-type-h1-tracking);
+    --fh-size-xs-subtitle: var(--fh-type-body-sm); --fh-size-sm-subtitle: var(--fh-type-body); --fh-size-md-subtitle: var(--fh-type-subtitle-2); --fh-size-lg-subtitle: var(--fh-type-subtitle-2); --fh-size-xl-subtitle: var(--fh-type-subtitle-1);
+    --fh-size-xs-subtitle-weight: var(--fh-type-body-sm-weight); --fh-size-sm-subtitle-weight: var(--fh-type-body-weight); --fh-size-md-subtitle-weight: var(--fh-type-subtitle-2-weight); --fh-size-lg-subtitle-weight: var(--fh-type-subtitle-2-weight); --fh-size-xl-subtitle-weight: var(--fh-type-subtitle-1-weight);
+    --fh-size-xs-subtitle-leading: var(--fh-type-body-sm-leading); --fh-size-sm-subtitle-leading: var(--fh-type-body-leading); --fh-size-md-subtitle-leading: var(--fh-type-subtitle-2-leading); --fh-size-lg-subtitle-leading: var(--fh-type-subtitle-2-leading); --fh-size-xl-subtitle-leading: var(--fh-type-subtitle-1-leading);
+    --fh-size-xs-radius: 3px; --fh-size-sm-radius: 5px; --fh-size-md-radius: 7px; --fh-size-lg-radius: 10px; --fh-size-xl-radius: 14px;
+    --fh-size-xs-avatar: var(--fh-avatar-xs); --fh-size-sm-avatar: var(--fh-avatar-sm); --fh-size-md-avatar: var(--fh-avatar-md); --fh-size-lg-avatar: var(--fh-avatar-lg); --fh-size-xl-avatar: var(--fh-avatar-xl);
+    /* Width tiers: the container widths a query may use. */
+    --fh-tier-narrow: 30rem;
+    --fh-tier-regular: 48rem;
+    --fh-tier-wide: 64rem;
+    --fh-tier-expanded: 80rem;
+  }
+
+  /* The step in effect: medium, unless an element sets its own; it flows to the parts inside. */
+  [data-fh-size="xs"] {
+    --fh-size-control: var(--fh-size-xs-control);
+    --fh-size-control-pad: var(--fh-size-xs-control-pad);
+    --fh-size-control-text: var(--fh-size-xs-control-text);
+    --fh-size-control-caps: var(--fh-size-xs-control-caps);
+    --fh-size-inline: var(--fh-size-xs-inline);
+    --fh-size-inline-pad: var(--fh-size-xs-inline-pad);
+    --fh-size-badge: var(--fh-size-xs-badge);
+    --fh-size-badge-pad: var(--fh-size-xs-badge-pad);
+    --fh-size-inline-text: var(--fh-size-xs-inline-text);
+    --fh-size-icon: var(--fh-size-xs-icon);
+    --fh-size-gap: var(--fh-size-xs-gap);
+    --fh-size-spacer-compress: var(--fh-spacer-xs-compress);
+    --fh-size-spacer-standard: var(--fh-spacer-xs-standard);
+    --fh-size-spacer-spacious: var(--fh-spacer-xs-spacious);
+    --fh-size-title: var(--fh-size-xs-title);
+    --fh-size-title-weight: var(--fh-size-xs-title-weight);
+    --fh-size-title-leading: var(--fh-size-xs-title-leading);
+    --fh-size-title-tracking: var(--fh-size-xs-title-tracking);
+    --fh-size-subtitle: var(--fh-size-xs-subtitle);
+    --fh-size-subtitle-weight: var(--fh-size-xs-subtitle-weight);
+    --fh-size-subtitle-leading: var(--fh-size-xs-subtitle-leading);
+    --fh-size-radius: var(--fh-size-xs-radius);
+    --fh-size-avatar: var(--fh-size-xs-avatar);
+  }
+  [data-fh-size="sm"] {
+    --fh-size-control: var(--fh-size-sm-control);
+    --fh-size-control-pad: var(--fh-size-sm-control-pad);
+    --fh-size-control-text: var(--fh-size-sm-control-text);
+    --fh-size-control-caps: var(--fh-size-sm-control-caps);
+    --fh-size-inline: var(--fh-size-sm-inline);
+    --fh-size-inline-pad: var(--fh-size-sm-inline-pad);
+    --fh-size-badge: var(--fh-size-sm-badge);
+    --fh-size-badge-pad: var(--fh-size-sm-badge-pad);
+    --fh-size-inline-text: var(--fh-size-sm-inline-text);
+    --fh-size-icon: var(--fh-size-sm-icon);
+    --fh-size-gap: var(--fh-size-sm-gap);
+    --fh-size-spacer-compress: var(--fh-spacer-sm-compress);
+    --fh-size-spacer-standard: var(--fh-spacer-sm-standard);
+    --fh-size-spacer-spacious: var(--fh-spacer-sm-spacious);
+    --fh-size-title: var(--fh-size-sm-title);
+    --fh-size-title-weight: var(--fh-size-sm-title-weight);
+    --fh-size-title-leading: var(--fh-size-sm-title-leading);
+    --fh-size-title-tracking: var(--fh-size-sm-title-tracking);
+    --fh-size-subtitle: var(--fh-size-sm-subtitle);
+    --fh-size-subtitle-weight: var(--fh-size-sm-subtitle-weight);
+    --fh-size-subtitle-leading: var(--fh-size-sm-subtitle-leading);
+    --fh-size-radius: var(--fh-size-sm-radius);
+    --fh-size-avatar: var(--fh-size-sm-avatar);
+  }
+  :root,
+  [data-fh-size="md"] {
+    --fh-size-control: var(--fh-size-md-control);
+    --fh-size-control-pad: var(--fh-size-md-control-pad);
+    --fh-size-control-text: var(--fh-size-md-control-text);
+    --fh-size-control-caps: var(--fh-size-md-control-caps);
+    --fh-size-inline: var(--fh-size-md-inline);
+    --fh-size-inline-pad: var(--fh-size-md-inline-pad);
+    --fh-size-badge: var(--fh-size-md-badge);
+    --fh-size-badge-pad: var(--fh-size-md-badge-pad);
+    --fh-size-inline-text: var(--fh-size-md-inline-text);
+    --fh-size-icon: var(--fh-size-md-icon);
+    --fh-size-gap: var(--fh-size-md-gap);
+    --fh-size-spacer-compress: var(--fh-spacer-md-compress);
+    --fh-size-spacer-standard: var(--fh-spacer-md-standard);
+    --fh-size-spacer-spacious: var(--fh-spacer-md-spacious);
+    --fh-size-title: var(--fh-size-md-title);
+    --fh-size-title-weight: var(--fh-size-md-title-weight);
+    --fh-size-title-leading: var(--fh-size-md-title-leading);
+    --fh-size-title-tracking: var(--fh-size-md-title-tracking);
+    --fh-size-subtitle: var(--fh-size-md-subtitle);
+    --fh-size-subtitle-weight: var(--fh-size-md-subtitle-weight);
+    --fh-size-subtitle-leading: var(--fh-size-md-subtitle-leading);
+    --fh-size-radius: var(--fh-size-md-radius);
+    --fh-size-avatar: var(--fh-size-md-avatar);
+  }
+  [data-fh-size="lg"] {
+    --fh-size-control: var(--fh-size-lg-control);
+    --fh-size-control-pad: var(--fh-size-lg-control-pad);
+    --fh-size-control-text: var(--fh-size-lg-control-text);
+    --fh-size-control-caps: var(--fh-size-lg-control-caps);
+    --fh-size-inline: var(--fh-size-lg-inline);
+    --fh-size-inline-pad: var(--fh-size-lg-inline-pad);
+    --fh-size-badge: var(--fh-size-lg-badge);
+    --fh-size-badge-pad: var(--fh-size-lg-badge-pad);
+    --fh-size-inline-text: var(--fh-size-lg-inline-text);
+    --fh-size-icon: var(--fh-size-lg-icon);
+    --fh-size-gap: var(--fh-size-lg-gap);
+    --fh-size-spacer-compress: var(--fh-spacer-lg-compress);
+    --fh-size-spacer-standard: var(--fh-spacer-lg-standard);
+    --fh-size-spacer-spacious: var(--fh-spacer-lg-spacious);
+    --fh-size-title: var(--fh-size-lg-title);
+    --fh-size-title-weight: var(--fh-size-lg-title-weight);
+    --fh-size-title-leading: var(--fh-size-lg-title-leading);
+    --fh-size-title-tracking: var(--fh-size-lg-title-tracking);
+    --fh-size-subtitle: var(--fh-size-lg-subtitle);
+    --fh-size-subtitle-weight: var(--fh-size-lg-subtitle-weight);
+    --fh-size-subtitle-leading: var(--fh-size-lg-subtitle-leading);
+    --fh-size-radius: var(--fh-size-lg-radius);
+    --fh-size-avatar: var(--fh-size-lg-avatar);
+  }
+  [data-fh-size="xl"] {
+    --fh-size-control: var(--fh-size-xl-control);
+    --fh-size-control-pad: var(--fh-size-xl-control-pad);
+    --fh-size-control-text: var(--fh-size-xl-control-text);
+    --fh-size-control-caps: var(--fh-size-xl-control-caps);
+    --fh-size-inline: var(--fh-size-xl-inline);
+    --fh-size-inline-pad: var(--fh-size-xl-inline-pad);
+    --fh-size-badge: var(--fh-size-xl-badge);
+    --fh-size-badge-pad: var(--fh-size-xl-badge-pad);
+    --fh-size-inline-text: var(--fh-size-xl-inline-text);
+    --fh-size-icon: var(--fh-size-xl-icon);
+    --fh-size-gap: var(--fh-size-xl-gap);
+    --fh-size-spacer-compress: var(--fh-spacer-xl-compress);
+    --fh-size-spacer-standard: var(--fh-spacer-xl-standard);
+    --fh-size-spacer-spacious: var(--fh-spacer-xl-spacious);
+    --fh-size-title: var(--fh-size-xl-title);
+    --fh-size-title-weight: var(--fh-size-xl-title-weight);
+    --fh-size-title-leading: var(--fh-size-xl-title-leading);
+    --fh-size-title-tracking: var(--fh-size-xl-title-tracking);
+    --fh-size-subtitle: var(--fh-size-xl-subtitle);
+    --fh-size-subtitle-weight: var(--fh-size-xl-subtitle-weight);
+    --fh-size-subtitle-leading: var(--fh-size-xl-subtitle-leading);
+    --fh-size-radius: var(--fh-size-xl-radius);
+    --fh-size-avatar: var(--fh-size-xl-avatar);
+  }
+
+  /* Density: how tight a layout packs (Compress, Standard, Spacious). Separate from size: a tighter table never
+     shrinks its buttons. */
+  :root,
+  [data-fh-density="standard"] {
+    --fh-density-compress: 0;
+    --fh-density-standard: 1;
+    --fh-density-spacious: 0;
+    --fh-density-pad-block: var(--fh-space-5);
+    --fh-density-pad-inline: var(--fh-space-8);
+    --fh-density-gap: var(--fh-space-5);
+  }
+  [data-fh-density="compress"] {
+    --fh-density-compress: 1;
+    --fh-density-standard: 0;
+    --fh-density-spacious: 0;
+    --fh-density-pad-block: var(--fh-space-4);
+    --fh-density-pad-inline: var(--fh-space-5);
+    --fh-density-gap: var(--fh-space-4);
+  }
+  [data-fh-density="spacious"] {
+    --fh-density-compress: 0;
+    --fh-density-standard: 0;
+    --fh-density-spacious: 1;
+    --fh-density-pad-block: var(--fh-space-8);
+    --fh-density-pad-inline: var(--fh-space-8);
+    --fh-density-gap: var(--fh-space-7);
+  }
+
+  /* The standard spacer (Rascode, 2026-11-19: "a standard spacer for each one of the 5 levels and the densities, so
+     we never have to guess"). --fh-spacer-<step>-<density> names all fifteen; --fh-spacer is the one for the size
+     and the density in effect, worked out again wherever either changes. A part never picks a number. */
+  :root,
+  [data-fh-size],
+  [data-fh-density] {
+    --fh-spacer: calc(
+      var(--fh-size-spacer-compress) * var(--fh-density-compress) +
+      var(--fh-size-spacer-standard) * var(--fh-density-standard) +
+      var(--fh-size-spacer-spacious) * var(--fh-density-spacious)
+    );
+  }
+}

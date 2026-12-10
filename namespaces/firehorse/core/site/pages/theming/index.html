@@ -1,0 +1,151 @@
+<!--@meta {
+  "path": "/theming/",
+  "order": 80,
+  "name": "Theming",
+  "tone": "fuchsia",
+  "title": "Theming · Firehorse",
+  "description": "Firehorse theming: build a theme on top of the defaults, switch with data-fh-theme, and the built-in horse-breed themes.",
+  "headline": "One attribute per scheme, one file per brand",
+  "lede": "Schemes come from <code>light-dark()</code>, so a single attribute flips any subtree. Brands are small files that re-point tokens and never add component selectors; for a whole colour set in light and dark, start from a <a class=\"fh-link\" href=\"#themes\">theme</a>; type, shape and density are separate choices and never change with it. Firehorse is the base layer for every site built on it.",
+  "scripts": [],
+  "icon": "palette",
+  "summary": [
+    {
+      "value": "3",
+      "label": "Built-in themes",
+      "blurb": "Mustang, Friesian and Akhal-Teke, named after horse breeds."
+    },
+    {
+      "value": "1",
+      "label": "Attribute",
+      "blurb": "data-fh-theme on &lt;html&gt; switches the whole look."
+    }
+  ]
+}-->
+<!--@main-->
+    <!-- ═══════════════ THEMING ═══════════════ -->
+    <section id="theming" class="fh-section fh-section--ruled site-anchor" style="--site-h: 611px; --site-hn: 1194px" data-tone="fuchsia" aria-labelledby="theming-title" data-fh-label="Theming" data-fh-index="13">
+      <div class="fh-split">
+        <div class="fh-vcluster fh-vcluster--lg">
+          <div class="fh-grid" data-cols="2" style="--fh-grid-min: 12rem; --fh-gap: var(--fh-space-6)">
+            <div data-fh-scheme="dark" class="site-demo" style="background: var(--fh-color-canvas); color: var(--fh-color-text)">
+              <div class="site-demo__stage fh-vcluster">
+                <p class="fh-label">data-fh-scheme="dark"</p>
+                <p class="fh-h5">Schema design</p>
+                <a class="fh-button" href="#theming">View</a>
+              </div>
+            </div>
+            <div data-fh-scheme="light" class="site-demo" style="background: var(--fh-color-canvas); color: var(--fh-color-text)">
+              <div class="site-demo__stage fh-vcluster">
+                <p class="fh-label">data-fh-scheme="light"</p>
+                <p class="fh-h5">Schema design</p>
+                <a class="fh-button" href="#theming">View</a>
+              </div>
+            </div>
+          </div>
+          <div class="fh-vcluster fh-vcluster--sm">
+            <p class="fh-label">Built on Firehorse</p>
+            <div class="fh-table-wrap">
+              <table class="fh-table">
+                <tbody>
+                  <tr><td><a class="fh-link" href="https://rascode.dev">rascode.dev</a></td><td>Rascode theme</td><td><span class="fh-badge fh-badge--label" data-tone="lime">Live</span></td></tr>
+                  <tr><td>Apothecaraen Cowboy</td><td>Brand theme</td><td><span class="fh-badge fh-badge--label" data-tone="amber">In progress</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <div class="site-demo" data-fh-id="THM" data-fh-name="Brand theme file">
+          <div class="site-demo__head"><h3>themes/brand.css</h3><code>@layer fh.themes</code></div>
+          <div class="site-demo__stage">
+            <div class="fh-swatch-cards">
+              <figure class="fh-swatch-card" style="--sw: var(--fh-color-surface)"><span class="fh-swatch-card__cube" aria-hidden="true"></span><figcaption class="fh-swatch-card__body"><span class="fh-swatch-card__name">Sans face</span><span class="fh-swatch-card__role">Set in themes/brand.css</span><span class="fh-swatch-card__values"><button class="fh-swatch-card__value" type="button" data-copy-text="var(--fh-font-sans)" aria-label="Copy --fh-font-sans"><span class="fh-badge fh-badge--label">--fh-font-sans</span><i class="fh-icon fh-icon--copy" aria-hidden="true"></i></button></span></figcaption></figure>
+              <figure class="fh-swatch-card" style="--sw: var(--fh-color-surface-raised)"><span class="fh-swatch-card__cube" aria-hidden="true"></span><figcaption class="fh-swatch-card__body"><span class="fh-swatch-card__name">Mono face</span><span class="fh-swatch-card__role">Set in themes/brand.css</span><span class="fh-swatch-card__values"><button class="fh-swatch-card__value" type="button" data-copy-text="var(--fh-font-mono)" aria-label="Copy --fh-font-mono"><span class="fh-badge fh-badge--label">--fh-font-mono</span><i class="fh-icon fh-icon--copy" aria-hidden="true"></i></button></span></figcaption></figure>
+              <figure class="fh-swatch-card" style="--sw: var(--fh-color-accent)"><span class="fh-swatch-card__cube" aria-hidden="true"></span><figcaption class="fh-swatch-card__body"><span class="fh-swatch-card__name">Accent</span><span class="fh-swatch-card__role">Set in themes/brand.css</span><span class="fh-swatch-card__values"><button class="fh-swatch-card__value" type="button" data-copy-text="var(--fh-color-accent)" aria-label="Copy --fh-color-accent"><span class="fh-badge fh-badge--label">--fh-color-accent</span><i class="fh-icon fh-icon--copy" aria-hidden="true"></i></button></span></figcaption></figure>
+              <figure class="fh-swatch-card" style="--sw: var(--fh-color-field)"><span class="fh-swatch-card__cube" aria-hidden="true"></span><figcaption class="fh-swatch-card__body"><span class="fh-swatch-card__name">Button corner</span><span class="fh-swatch-card__role">Set in themes/brand.css</span><span class="fh-swatch-card__values"><button class="fh-swatch-card__value" type="button" data-copy-text="var(--fh-button-radius)" aria-label="Copy --fh-button-radius"><span class="fh-badge fh-badge--label">--fh-button-radius</span><i class="fh-icon fh-icon--copy" aria-hidden="true"></i></button></span></figcaption></figure>
+              <figure class="fh-swatch-card" style="--sw: var(--fh-color-surface-chrome)"><span class="fh-swatch-card__cube" aria-hidden="true"></span><figcaption class="fh-swatch-card__body"><span class="fh-swatch-card__name">Card corner</span><span class="fh-swatch-card__role">Set in themes/brand.css</span><span class="fh-swatch-card__values"><button class="fh-swatch-card__value" type="button" data-copy-text="var(--fh-card-radius)" aria-label="Copy --fh-card-radius"><span class="fh-badge fh-badge--label">--fh-card-radius</span><i class="fh-icon fh-icon--copy" aria-hidden="true"></i></button></span></figcaption></figure>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="site-demo site-anchor site-harmony" id="c-harmony" style="--fh-root: #e8590c">
+        <div class="site-demo__head"><h3>Harmony &amp; overlays</h3><p>One root colour in, a balanced family out. Set <code>--fh-root</code> on any element and Firehorse derives tints, shades and harmonies in OKLCH, so the steps look even on every hue. Overlays paint a layer built from the same family. Pick a root:</p></div>
+        <div class="site-demo__stage" data-demo>
+          <div class="fh-vcluster fh-vcluster--lg">
+            <label class="fh-field site-harmony__pick"><span>Root colour</span><input type="color" value="#e8590c" data-harmony-root aria-label="Root colour"></label>
+            <p class="fh-label">Tints and shades</p>
+            <div class="site-harmony__row"><div class="site-harmony__sw"><span style="background:var(--fh-root-shade-3)"></span><code>--fh-root-shade-3</code><small>Shade 3</small></div><div class="site-harmony__sw"><span style="background:var(--fh-root-shade-2)"></span><code>--fh-root-shade-2</code><small>Shade 2</small></div><div class="site-harmony__sw"><span style="background:var(--fh-root-shade-1)"></span><code>--fh-root-shade-1</code><small>Shade 1</small></div><div class="site-harmony__sw"><span style="background:var(--fh-root)"></span><code>--fh-root</code><small>Root</small></div><div class="site-harmony__sw"><span style="background:var(--fh-root-tint-1)"></span><code>--fh-root-tint-1</code><small>Tint 1</small></div><div class="site-harmony__sw"><span style="background:var(--fh-root-tint-2)"></span><code>--fh-root-tint-2</code><small>Tint 2</small></div><div class="site-harmony__sw"><span style="background:var(--fh-root-tint-3)"></span><code>--fh-root-tint-3</code><small>Tint 3</small></div></div>
+            <p class="fh-label">Harmony</p>
+            <div class="site-harmony__row"><div class="site-harmony__sw"><span style="background:var(--fh-root-analog-1)"></span><code>--fh-root-analog-1</code><small>Analogous −30°</small></div><div class="site-harmony__sw"><span style="background:var(--fh-root-analog-2)"></span><code>--fh-root-analog-2</code><small>Analogous +30°</small></div><div class="site-harmony__sw"><span style="background:var(--fh-root-complement)"></span><code>--fh-root-complement</code><small>Complement</small></div><div class="site-harmony__sw"><span style="background:var(--fh-root-split-1)"></span><code>--fh-root-split-1</code><small>Split 150°</small></div><div class="site-harmony__sw"><span style="background:var(--fh-root-split-2)"></span><code>--fh-root-split-2</code><small>Split 210°</small></div><div class="site-harmony__sw"><span style="background:var(--fh-root-triad-1)"></span><code>--fh-root-triad-1</code><small>Triad 120°</small></div><div class="site-harmony__sw"><span style="background:var(--fh-root-triad-2)"></span><code>--fh-root-triad-2</code><small>Triad 240°</small></div><div class="site-harmony__sw"><span style="background:var(--fh-root-muted)"></span><code>--fh-root-muted</code><small>Muted</small></div></div>
+            <p class="fh-label">Overlays · <code>data-fh-overlay</code></p>
+            <div class="fh-grid" style="--fh-grid-min: 12rem; --fh-grid-max-cols: 4">
+              <article class="fh-card site-harmony__card" data-fh-overlay="wash"><p class="fh-card__meta">wash</p><h4 class="fh-card__title">Flat and quiet</h4></article>
+              <article class="fh-card site-harmony__card" data-fh-overlay="glow"><p class="fh-card__meta">glow</p><h4 class="fh-card__title">Radial bloom</h4></article>
+              <article class="fh-card site-harmony__card" data-fh-overlay="aurora"><p class="fh-card__meta">aurora</p><h4 class="fh-card__title">Conic sweep</h4></article>
+              <figure class="fh-card site-harmony__card site-harmony__photo" data-fh-overlay="duotone"><img src="/img/backdrop/firehorse-horse.webp" alt="" loading="lazy"><figcaption class="fh-card__meta">duotone</figcaption></figure>
+            </div>
+            <pre class="fh-code"><code><span class="c">/* a palette from one colour */</span>
+.hero { <span class="a">--fh-root</span>: #3b82f6; }
+.hero .tag { background: var(<span class="a">--fh-root-tint-3</span>); color: var(<span class="a">--fh-root-shade-2</span>); }
+
+<span class="c">/* or the function, where the browser has @function */</span>
+.badge { background: --fh-harmony(var(--fh-root), 30deg, 0.15, 0.7); }
+
+<span class="c">/* an overlay from the element's own tone */</span>
+&lt;section data-tone="teal" data-fh-root="tone" data-fh-overlay="glow"&gt;</code></pre>
+          </div>
+        </div>
+      </div>
+<script type="module">
+  const demo = document.getElementById("c-harmony");
+  demo?.querySelector("[data-harmony-root]")?.addEventListener("input", (e) => demo.style.setProperty("--fh-root", e.target.value));
+</script>
+    </section>
+
+    <!-- ═══════════════ THEMES ═══════════════ -->
+    <section id="themes" class="fh-section fh-section--ruled site-anchor" style="--site-h: 808px; --site-hn: 2345px" data-tone="fuchsia" aria-labelledby="themes-title" data-fh-label="Themes" data-fh-index="14">
+      <span id="config" aria-hidden="true"></span>
+      <header class="fh-section-head">
+        <div>
+          <p class="site-chapter" data-tone="fuchsia"><b>02</b> Themes</p>
+          <h2 id="themes-title" class="fh-h2">Pick a horse. The whole site changes.</h2>
+          <p class="fh-subtitle-2">A theme is a colour set: neutrals and an accent, in light and dark. It never changes type, spacing, corner radius or layout, so switching themes recolours a page without moving anything. Apply it with one attribute, <code>data-fh-theme</code>, and switch it with a dropdown. Shape and density stay separate choices, set with their own <code>data-fh-*</code> attributes.</p>
+        </div>
+        <button class="fh-button fh-button--plain" type="button" data-opens="themes"><i class="fh-icon fh-icon--palette" aria-hidden="true"></i>Open the theme drawer</button>
+      </header>
+
+      <div class="fh-split fh-split--wide-end">
+        <div class="site-theme-panel" data-theme-panel>
+          <!-- filled by site-features.js from themes.json -->
+        </div>
+        <div class="fh-vcluster fh-vcluster--lg">
+          <div class="site-demo" data-fh-id="THS" data-fh-name="Theme select" data-fh-groups="Select|Colour menu">
+            <div class="site-demo__head"><h3>Theme select</h3><p>A native select, or a small colour menu: a dot and a mono caps label per colour, the picked dot ringed, a check in the accent. firehorse.js sets data-fh-theme (on &lt;html&gt;, or on data-fh-theme-target) and remembers it.</p></div>
+            <div class="site-demo__stage" data-demo>
+<div class="fh-vcluster fh-vcluster--lg">
+              <div class="fh-field" data-fh-id="THS-1.1" data-fh-name="Select"><label for="theme-select-demo">Theme</label><select class="fh-select" id="theme-select-demo" data-fh-theme-select data-fh="THS"><option value="">Firehorse</option><option value="mustang">Mustang</option><option value="friesian">Friesian</option><option value="akhal-teke">Akhal-Teke</option></select></div>
+              <div class="fh-theme-menu" id="ths-colours-demo" role="radiogroup" aria-label="Theme (preview)" data-fh-id="THS-2.1" data-fh-name="Colour menu"><header class="fh-theme-menu__head"><span class="fh-theme-menu__title">Theme</span><span class="fh-theme-menu__count">4</span></header><ul class="fh-theme-menu__list"><li><label class="fh-theme-menu__item" style="--fh-theme-dot: light-dark(#b33000, #da3a00)"><input type="radio" name="ths-colours-demo" value="" data-fh-theme-select data-fh-theme-target="#ths-colours-demo" data-fh-theme-persist="false" checked><i class="fh-theme-menu__dot" aria-hidden="true"></i>Firehorse</label></li><li><label class="fh-theme-menu__item" style="--fh-theme-dot: light-dark(#2b579a, #6f9fe8)"><input type="radio" name="ths-colours-demo" value="mustang" data-fh-theme-select data-fh-theme-target="#ths-colours-demo" data-fh-theme-persist="false"><i class="fh-theme-menu__dot" aria-hidden="true"></i>Mustang</label></li><li><label class="fh-theme-menu__item" style="--fh-theme-dot: light-dark(#161616, #ece8df)"><input type="radio" name="ths-colours-demo" value="friesian" data-fh-theme-select data-fh-theme-target="#ths-colours-demo" data-fh-theme-persist="false"><i class="fh-theme-menu__dot" aria-hidden="true"></i>Friesian</label></li><li><label class="fh-theme-menu__item" style="--fh-theme-dot: light-dark(#7a5200, #d6a640)"><input type="radio" name="ths-colours-demo" value="akhal-teke" data-fh-theme-select data-fh-theme-target="#ths-colours-demo" data-fh-theme-persist="false"><i class="fh-theme-menu__dot" aria-hidden="true"></i>Akhal-Teke</label></li></ul></div>
+</div>
+            </div>
+          </div>
+          <figure class="fh-window site-terminal">
+            <div class="fh-window__bar"><span>themes/appaloosa.json</span></div>
+            <div class="fh-window__body"><pre class="site-pre"><code>{
+  <span class="a">"name"</span>: <span class="v">"appaloosa"</span>,
+  <span class="a">"label"</span>: <span class="v">"Appaloosa"</span>,
+  <span class="a">"color"</span>: {
+    <span class="a">"neutral"</span>: { <span class="a">"hue"</span>: 250, <span class="a">"chroma"</span>: 0.012 },
+    <span class="a">"accent"</span>: { <span class="a">"light"</span>: <span class="v">"#1d4ed8"</span>, <span class="a">"dark"</span>: <span class="v">"#60a5fa"</span> },
+    <span class="a">"onAccent"</span>: { <span class="a">"light"</span>: <span class="v">"#ffffff"</span>, <span class="a">"dark"</span>: <span class="v">"#0b1220"</span> }
+  }
+}</code></pre></div>
+          </figure>
+          <pre class="site-pre site-config-code"><span class="c"># compile it (checks AA contrast in both schemes)</span>
+npx firehorse-theme themes/appaloosa.json
+<span class="c"># then</span>
+&lt;link rel="stylesheet" href="themes/appaloosa.css"&gt;
+&lt;html data-fh-theme="appaloosa"&gt;</pre>
+        </div>
+      </div>
+    </section>
