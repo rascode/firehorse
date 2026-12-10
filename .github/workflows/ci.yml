@@ -17,3 +17,5 @@ jobs:
       - run: npm test
       - name: Committed build files are current
         run: git diff --exit-code -- namespaces/firehorse/core/dist namespaces/firehorse/core/agent/components.md || (echo "Run npm run build and node namespaces/firehorse/core/scripts/agent-docs.mjs, then commit." && exit 1)
+      - name: Root README matches the one npm shows
+        run: cmp README.md namespaces/firehorse/core/README.md || (echo "README.md and namespaces/firehorse/core/README.md must be identical. Copy one over the other." && exit 1)
