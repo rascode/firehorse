@@ -19,8 +19,9 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: npm test
       - name: Tag matches package.json
-        run: test "v$(node -p "require('./package.json').version")" = "${GITHUB_REF_NAME}"
+        run: test "v$(node -p "require('./namespaces/firehorse/core/package.json').version")" = "${GITHUB_REF_NAME}"
       - name: Publish
+        working-directory: namespaces/firehorse/core
         run: |
           if [[ "${GITHUB_REF_NAME}" == *-* ]]; then TAG=next; else TAG=latest; fi
           npm publish --access public --provenance --tag "$TAG"

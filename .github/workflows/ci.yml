@@ -2,6 +2,9 @@ name: CI
 on:
   push: { branches: [main] }
   pull_request:
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -12,5 +15,5 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps chromium
       - run: npm test
-      - name: dist is committed and current
-        run: git diff --exit-code -- dist agent/components.md || (echo "Run npm run build and node scripts/agent-docs.mjs, then commit." && exit 1)
+      - name: Committed build files are current
+        run: git diff --exit-code -- namespaces/firehorse/core/dist namespaces/firehorse/core/agent/components.md || (echo "Run npm run build and node namespaces/firehorse/core/scripts/agent-docs.mjs, then commit." && exit 1)

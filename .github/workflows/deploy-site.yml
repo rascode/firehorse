@@ -1,7 +1,7 @@
 name: Deploy firehorse.design
+# Manual only for now: firehorse.design still deploys from the platform repo (firehorse-publish.yml).
+# The switch to deploying from here is its own change, made when the platform stops deploying.
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 jobs:
   deploy:
@@ -15,8 +15,9 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: npm test
       # The whole site: docs pages, The Stable, email previews and generated JSON-LD.
-      - run: npm run site
+      - run: npm run site -w @rascode/firehorse
       - name: Deploy to Cloudflare Workers (static assets)
+        working-directory: namespaces/firehorse/core
         run: npx wrangler@4 deploy
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.RASCODE__CLOUDFLARE_GOVERNANCE_API_TOKEN }}
