@@ -1,0 +1,126 @@
+/*
+ * Firehorse — Cube cards (CUB-2) · component · layer fh.components · docs /components/actions/#CUB
+ * A card led by a cube: the value is the headline, the text says what it measures. Built from parts: a Cube (CUB-1),
+ * a title and its note, and optionally a change (Stat, STS) or a facts list (CUB-3).
+ *
+ *   <div class="fh-cube-cards" data-tone="teal" data-fh-size="xl">
+ *     <article class="fh-cube-card"><b class="fh-cube">14</b>
+ *       <div class="fh-cube-card__text"><b>Days</b><small>From kickoff to handoff</small></div></article>
+ *   </div>
+ *
+ * Size (Rascode, 2026-11-19: "Same step as the card"): one data-fh-size on a card or its group sets every part inside
+ * it at the same step: the cube on the inline rail (18, 22, 28, 36 and 44px), the title on the control text rail, the
+ * note on the inline text rail, the change on the badge rail. The card sets no lengths of its own; density moves its
+ * inset and the gaps (--fh-inset-tile, --fh-gap-grouped, --fh-gap-bound). Today's look is the Extra large card.
+ *
+ * Tone: data-tone on the group or a card colours the cube, the edge and the faint ground; in a group the tones walk
+ * the hue wheel (+28 degrees a card). With no tone it is neutral, never the accent.
+ *
+ *   CUB-2.1 Row: the cube, then the title and its note.
+ *   CUB-2.2 Trend: a Stat change (fh-stat__change, data-trend="up | down | flat") at the end; in a narrow card it drops
+ *     to its own line rather than cutting the title short.
+ *   CUB-2.3 Stacked (fh-cube-card--stack): the cube on top, the title, then a facts list (fh-cubes) under a rule.
+ *   CUB-2.4 Strip (fh-cube-cards--strip): the cards joined into one etched strip, no grounds; the cubes are Outline
+ *     cubes (fh-cube--outline, named on the cube: the strip implies no part's look).
+ *
+ * Knobs: --fh-cube-card-min (a card's narrowest, 13rem; 14rem in a strip), --fh-cube-card-pad-block,
+ * --fh-cube-card-pad-inline, --fh-cube-card-gap, --fh-cube-card-line-gap.
+ */
+
+@layer fh.components {
+  .fh-cube-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--fh-cube-card-min, 13rem)), 1fr));
+    gap: var(--fh-gap, var(--fh-gap-grouped));
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    &[data-tone] > :nth-child(3n + 2):not([data-tone]) { --_cube: oklch(from var(--fh-tone) l c calc(h + 28)); }
+    &[data-tone] > :nth-child(3n + 3):not([data-tone]) { --_cube: oklch(from var(--fh-tone) l c calc(h + 56)); }
+  }
+
+  .fh-cube-card {
+    --_c: var(--_cube, var(--fh-tone, var(--fh-color-text-muted)));
+    --_cc-gap: var(--fh-cube-card-gap, var(--fh-gap-grouped));
+
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: var(--_cc-gap);
+    min-inline-size: 0;
+    padding: var(--fh-cube-card-pad-block, var(--fh-inset-tile)) var(--fh-cube-card-pad-inline, var(--fh-inset-tile));
+    border: var(--fh-border-thin) var(--fh-card-border-style, dashed) color-mix(in oklab, var(--_c) 40%, transparent);
+    border-radius: var(--fh-radius-md);
+    background-color: color-mix(in oklab, var(--_c) 5%, transparent);
+    color: var(--fh-color-text);
+    text-decoration: none;
+    transition: background-color var(--fh-duration-fast) var(--fh-ease-standard), border-color var(--fh-duration-fast) var(--fh-ease-standard);
+
+    & > .fh-cube { --_cube: var(--_c); flex: none; }
+    & > .fh-stat__change { align-self: flex-start; margin-inline-start: auto; }
+    &:is(a, button, label):hover { border-color: color-mix(in oklab, var(--_c) 70%, transparent); background-color: color-mix(in oklab, var(--_c) 10%, transparent); }
+    &:is(a, button, label):focus-visible { outline: var(--fh-focus-width) solid var(--fh-color-focus); outline-offset: var(--fh-focus-offset); }
+    @media (prefers-reduced-motion: reduce) { transition: none; }
+  }
+
+  /* The text keeps room for its title (about six characters at the card's size); when a change can't fit beside it,
+     the change drops to its own line, at the end. */
+  .fh-cube-card__text {
+    flex: 1 1 6em;
+    display: grid;
+    gap: var(--fh-cube-card-line-gap, var(--fh-gap-bound));
+    min-inline-size: 0;
+
+    & b {
+      overflow: hidden;
+      font-size: var(--fh-size-control-text, var(--fh-type-body-sm));
+      font-weight: var(--fh-weight-medium);
+      line-height: var(--fh-leading-snug);
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    & small {
+      color: var(--fh-color-text-subtle);
+      font-size: var(--fh-size-inline-text, var(--fh-type-caption));
+      line-height: var(--fh-leading-snug);
+    }
+  }
+
+  /* Strip: the cards joined into one etched strip, kept quiet. No grounds; only the cube carries the tone. */
+  .fh-cube-cards--strip {
+    --fh-cube-card-min: 14rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--fh-cube-card-min, 14rem)), 1fr));
+    gap: 0;
+    overflow: hidden;
+    border-block-start: var(--fh-border-thin) var(--fh-card-border-style, dashed) var(--fh-color-etch-soft);
+    border-inline-start: var(--fh-border-thin) var(--fh-card-border-style, dashed) var(--fh-color-etch-soft);
+    border-radius: var(--fh-radius-md);
+
+    & > .fh-cube-card {
+      border: 0;
+      border-inline-end: var(--fh-border-thin) var(--fh-card-border-style, dashed) var(--fh-color-etch-soft);
+      border-block-end: var(--fh-border-thin) var(--fh-card-border-style, dashed) var(--fh-color-etch-soft);
+      border-radius: 0;
+      background: none;
+    }
+    & .fh-cube-card__text b { color: var(--fh-color-text-strong); }
+  }
+
+  /* Stacked: the cube on top, the title, then a row of facts under a rule. */
+  .fh-cube-card--stack {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: start;
+
+    & > .fh-cube-card__text { flex: none; }
+
+    & > .fh-cubes {
+      inline-size: 100%;
+      margin-block-start: auto;
+      padding-block-start: var(--_cc-gap);
+      border-block-start: var(--fh-border-thin) var(--fh-card-border-style, dashed) color-mix(in oklab, var(--_c) 30%, transparent);
+    }
+  }
+}

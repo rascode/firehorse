@@ -1,0 +1,575 @@
+<!--@meta {
+  "path": "/admin/",
+  "order": 63,
+  "name": "Admin",
+  "tone": "amber",
+  "title": "Admin · Firehorse",
+  "description": "Firehorse admin: the pieces for back-office pages. Record headers, section cards, metric tiles, row spacing and the app shell, in admin.css.",
+  "headline": "Back office, <em>built to read</em>",
+  "lede": "Record headers, section cards and metric tiles for admin pages, shipped in <code>admin.css</code> after <code>firehorse.css</code>. They reuse the system's tokens, tables, key value lists and chips.",
+  "scripts": [],
+  "styles": ["admin.css"],
+  "icon": "layout-grid",
+  "summary": [
+    { "value": "4", "label": "Components", "blurb": "Record header, section card, metric tiles, gauge." },
+    { "value": "4", "label": "Row spacings", "blurb": "S, M, L and XL, for every table on the page." }
+  ]
+}-->
+<!--@main-->
+    <section id="admin" class="fh-section fh-section--ruled site-anchor" data-tone="amber" aria-labelledby="admin-title" data-fh-label="Admin" data-fh-index="09">
+      <header class="fh-section-head"><div>
+        <p class="fh-overline">Admin</p>
+        <h2 id="admin-title" class="fh-h2">Record pages</h2>
+        <p class="fh-subtitle-2">A record page is a header, then one section card per area. Inside a card: metric tiles, a key value list, a table, chips.</p>
+      </div></header>
+
+
+        <div class="site-demo site-anchor" id="a-record" data-fh-id="REC" data-fh-groups="Record header">
+          <div class="site-demo__head"><h3>Record header</h3><p>The top of a record page: eyebrow, mark, name, what it does, identifying facts and actions. <code>fh-record--cover</code> adds a band across the top, a picture or etched tone art, with the mark overlapping its edge.</p></div>
+          <div class="site-demo__stage" data-demo>
+<div class="fh-vcluster fh-vcluster--lg">
+<header class="fh-record" data-tone="orange" data-fh-id="REC-1.1" data-fh-name="Plain">
+  <p class="fh-eyebrow-pill" data-fh="EYE-1.1" data-fh-slot="eyebrow">API · 07</p>
+  <div class="fh-record__mark" data-state="live" data-fh-slot="mark"><i class="fh-icon fh-icon--code" aria-hidden="true"></i></div>
+  <div class="fh-record__id"><h2 class="fh-record__title" data-fh-slot="title">Ledger API</h2><p class="fh-record__sub" data-fh-slot="sub">Accounts, entries and balances over REST.</p><p class="fh-record__meta" data-fh-slot="meta"><span>ledger</span><span>api.example.com</span></p></div>
+  <div class="fh-record__actions"><a class="fh-button fh-button--etched" href="#a-record" data-fh="BTN-2.1" data-fh-slot="actions">Docs</a><a class="fh-button" href="#a-record" data-fh="BTN" data-fh-slot="actions">Open</a></div>
+</header>
+<header class="fh-record fh-record--cover" data-tone="teal" data-fh-id="REC-1.2" data-fh-name="Cover">
+  <div class="fh-record__cover" data-fh-slot="media"></div>
+  <p class="fh-eyebrow-pill" data-fh="EYE-1.1" data-fh-slot="eyebrow">Business · Client</p>
+  <div class="fh-record__mark" data-fh-slot="mark">AC</div>
+  <div class="fh-record__id"><h2 class="fh-record__title" data-fh-slot="title">Acme Supply Co.</h2><p class="fh-record__sub" data-fh-slot="sub">Tools and parts for small builders.</p><p class="fh-record__meta" data-fh-slot="meta"><span>acme</span><span>Austin, TX</span><span>Since 2019</span></p></div>
+  <div class="fh-record__actions"><a class="fh-button" href="#a-record" data-fh="BTN" data-fh-slot="actions">Edit</a></div>
+</header>
+</div>
+          </div>
+        </div>
+
+        <div class="site-demo site-anchor" id="a-section-card" data-fh-id="SEC" data-fh-groups="Section card">
+          <div class="site-demo__head"><h3>Section card</h3><p>One area of a record page: title with chips on the right, a lede, the body, and a foot for its actions. <code>--inset</code> is a sunken sub-card inside another; <code>--aside</code> puts the lede beside the title on wide slots.</p></div>
+          <div class="site-demo__stage" data-demo>
+<div class="fh-vcluster">
+<section class="fh-section-card" data-tone="teal" aria-labelledby="sec-demo-1" data-fh-id="SEC-1.1" data-fh-name="Default">
+  <header class="fh-head" data-fh="HGR-2.1" data-fh-size="sm" data-fh-slot="head">
+    <div class="fh-head__text"><h2 class="fh-head__title" id="sec-demo-1" data-fh-slot="title"><i class="fh-icon fh-icon--building-2" aria-hidden="true"></i>Identity</h2></div>
+    <div class="fh-head__end">
+      <span class="fh-chip" data-tone="lime" data-fh="CHP" data-fh-slot="chips">Complete</span>
+      <span class="fh-chip" data-tone="teal" data-fh="CHP" data-fh-slot="chips">7 fields</span>
+    </div>
+  </header>
+  <p class="fh-section-card__lede" data-fh-slot="sub">Who the business is: the names it files and trades under, its code across the platform, and how it describes itself on its site and profiles.</p>
+  <div class="fh-metrics" data-fh="TMR" data-fh-slot="body">
+    <article class="fh-metric" data-tone="teal" data-fh="MET" data-fh-slot="items"><p class="fh-metric__label"><span class="fh-cube fh-cube--icon" data-fh="CUB" data-fh-slot="media"><i class="fh-icon fh-icon--scale" aria-hidden="true"></i></span>Structure</p><p class="fh-metric__value" data-fh-slot="value">LLC</p><p class="fh-metric__sub" data-fh-slot="sub">Texas · Mar 2019</p></article>
+    <article class="fh-metric" data-tone="sky" data-fh="MET" data-fh-slot="items"><p class="fh-metric__label"><span class="fh-cube fh-cube--icon" data-fh="CUB" data-fh-slot="media"><i class="fh-icon fh-icon--tag" aria-hidden="true"></i></span>Brands</p><p class="fh-metric__value" data-fh-slot="value">3</p><p class="fh-metric__sub" data-fh-slot="sub">Acme, Acme Pro, Field Kit</p></article>
+    <article class="fh-metric" data-tone="orange" data-fh="MET" data-fh-slot="items"><p class="fh-metric__label"><span class="fh-cube fh-cube--icon" data-fh="CUB" data-fh-slot="media"><i class="fh-icon fh-icon--map-pin" aria-hidden="true"></i></span>Locations</p><p class="fh-metric__value" data-fh-slot="value">2</p><p class="fh-metric__sub" data-fh-slot="sub">Austin, San Marcos</p></article>
+  </div>
+  <h3 class="fh-section-card__subhead" data-fh-slot="sub">Names</h3>
+  <dl class="fh-kv fh-kv--fields" data-fh="TBL" data-fh-slot="body">
+    <div><dt><label for="sec-legal">Legal name</label></dt><dd><input class="fh-input" id="sec-legal" value="Acme Supply Co. LLC" data-fh="FLD" data-fh-slot="fields"></dd></div>
+    <div><dt><label for="sec-dba">Trades as</label></dt><dd><input class="fh-input" id="sec-dba" value="Acme" data-fh="FLD" data-fh-slot="fields"></dd></div>
+    <div><dt><label for="sec-code">Code</label></dt><dd><input class="fh-input" id="sec-code" value="acme" data-fh="FLD" data-fh-slot="fields"></dd></div>
+    <div><dt><label for="sec-site">Website</label></dt><dd><input class="fh-input" id="sec-site" type="url" value="https://acme-supply.example" data-fh="FLD" data-fh-slot="fields"></dd></div>
+    <div class="fh-kv__full"><dt><label for="sec-about">About</label></dt><dd><textarea class="fh-textarea" id="sec-about" rows="2" data-fh="FLD" data-fh-slot="fields">Tools, fasteners and parts for small builders across Central Texas. Same-day pickup in Austin.</textarea></dd></div>
+  </dl>
+  <p class="fh-section-card__note" data-fh-slot="note">The legal name comes from the state filing; change it there and it updates here.</p>
+  <footer class="fh-section-footer fh-section-footer--ruled" data-fh="SFT" data-fh-slot="actions">
+    <p class="fh-section-card__note" data-fh-slot="note">Saved Oct 28 by Eleanor Vance</p>
+    <div class="fh-action-rail fh-action-rail--form" data-fh="ACR-1.4" data-fh-slot="actions"><button class="fh-button" type="button" data-fh="BTN" data-fh-slot="actions">Save</button><button class="fh-button fh-button--etched" type="button" data-fh="BTN-2.1" data-fh-slot="actions">Reset</button></div>
+  </footer>
+</section>
+<section class="fh-section-card" aria-labelledby="sec-demo-2" data-fh="SEC-1.1">
+  <header class="fh-head" data-fh="HGR-2.1" data-fh-size="sm" data-fh-slot="head"><div class="fh-head__text"><h2 class="fh-head__title" id="sec-demo-2" data-fh-slot="title"><i class="fh-icon fh-icon--map-pin" aria-hidden="true"></i>Addresses</h2></div></header>
+  <div class="fh-grid" data-cols="2">
+    <section class="fh-section-card fh-section-card--inset" aria-labelledby="sec-demo-3" data-fh-id="SEC-1.2" data-fh-name="Inset" data-fh-slot="body">
+      <header class="fh-head" data-fh="HGR-2.1" data-fh-size="sm" data-fh-slot="head"><div class="fh-head__text"><p class="fh-head__eyebrow" id="sec-demo-3" data-fh-slot="title">Headquarters</p></div><div class="fh-head__end"><span class="fh-chip" data-tone="sky" data-fh="CHP" data-fh-slot="chips">Default</span></div></header>
+      <dl class="fh-kv fh-kv--single" data-fh="TBL" data-fh-slot="body"><div><dt>Street</dt><dd>400 Congress Ave, Suite 210</dd></div><div><dt>City</dt><dd>Austin, TX 78701</dd></div></dl>
+    </section>
+    <section class="fh-section-card fh-section-card--inset" aria-labelledby="sec-demo-4" data-fh="SEC-1.2" data-fh-slot="body">
+      <header class="fh-head" data-fh="HGR-2.1" data-fh-size="sm" data-fh-slot="head"><div class="fh-head__text"><p class="fh-head__eyebrow" id="sec-demo-4" data-fh-slot="title">Mailing</p></div></header>
+      <p class="fh-section-card__note" data-fh-slot="note">Same as default</p>
+    </section>
+  </div>
+</section>
+<section class="fh-section-card fh-section-card--aside" aria-labelledby="sec-demo-5" data-fh-id="SEC-1.3" data-fh-name="Aside">
+  <header class="fh-head" data-fh="HGR-2.1" data-fh-size="sm" data-fh-slot="head"><div class="fh-head__text"><h2 class="fh-head__title" id="sec-demo-5" data-fh-slot="title"><i class="fh-icon fh-icon--code" aria-hidden="true"></i>Property record</h2></div></header>
+  <p class="fh-section-card__lede" data-fh-slot="sub">The full record as stored, and as structured data for search engines.</p>
+</section>
+</div>
+          </div>
+        </div>
+
+        <div class="site-demo site-anchor" id="a-gauge" data-fh-id="GAU" data-fh-groups="Gauge">
+          <div class="site-demo__head"><h3>Gauge</h3><p>A full-circle meter from <code>--fh-value</code> (0–100): the figure in the middle, the caption under it, and an indicator with rounded ends running clockwise from the top. The indicator takes the tone; set it from the value. Sizes with <code>--fh-gauge-size</code>; thickness with <code>--fh-gauge-width</code>.</p></div>
+          <div class="site-demo__stage" data-demo>
+<div class="fh-hcluster" style="gap: var(--fh-space-9)">
+  <div class="fh-gauge" data-tone="lime" style="--fh-value: 82" role="img" aria-label="82% ready" data-fh-id="GAU-1.1" data-fh-name="Gauge"><b>82%</b><small>Ready</small></div>
+  <div class="fh-gauge" data-tone="amber" style="--fh-value: 64" role="img" aria-label="64% of the limit used" data-fh="GAU-1"><b>64%</b><small>Of limit</small></div>
+  <div class="fh-gauge" data-tone="danger" style="--fh-value: 93; --fh-gauge-size: 6rem; --fh-gauge-width: 0.45rem" role="img" aria-label="93% of storage used" data-fh-id="GAU-1.2" data-fh-name="Small"><b>93%</b><small>Storage</small></div>
+</div>
+          </div>
+        </div>
+
+        <div class="site-demo site-anchor" id="a-tracker" data-fh-id="TRA" data-fh-groups="Tracker">
+          <div class="site-demo__head"><h3>Tracker</h3><p>A day's check-offs as one section, as on Helm's Today: the title with the day's bar and the done items as chips flush right; a quick-add bar across the page; check-off cards (one height per row, text flush left, the action's icon large on the left, an etched check top right, a bar with a line above and below); the day's log beside them. Each card is a button that opens a check-off dialog.</p></div>
+          <div class="site-demo__stage" data-demo>
+<section class="fh-tracker" data-fh-id="TRA-1.1" data-fh-name="Tracker">
+  <header class="fh-tracker__head"><h3 class="fh-h3">Habits</h3>
+    <p class="fh-tracker__meter" data-tone="lime"><progress class="fh-progress" value="38" max="100" data-fh="IND" data-fh-slot="value">38%</progress><b>38%</b></p>
+    <ul class="fh-tracker__done"><li class="fh-chip" data-tone="orange" data-fh="CHP" data-fh-slot="chips"><i class="fh-icon fh-icon--check" aria-hidden="true"></i>Workout <b>+20</b></li><li class="fh-chip" data-tone="orange" data-fh="CHP" data-fh-slot="chips"><i class="fh-icon fh-icon--check" aria-hidden="true"></i>25 push-ups <b>+20</b></li><li class="fh-chip" data-tone="lime" data-fh="CHP" data-fh-slot="chips"><i class="fh-icon fh-icon--check" aria-hidden="true"></i>Haritaki <b>+20</b></li></ul>
+  </header>
+  <div class="fh-quick" role="group" aria-label="Quick add" data-fh="TRA" data-fh-slot="body"><p class="fh-quick__label" data-fh-slot="label">Quick add</p>
+    <button class="fh-quick__action" type="button" data-tone="orange" data-fh-slot="actions"><i class="fh-icon fh-icon--biceps-flexed" aria-hidden="true"></i>+25 push-ups</button>
+    <button class="fh-quick__action" type="button" data-tone="sky" data-fh-slot="actions"><i class="fh-icon fh-icon--phone" aria-hidden="true"></i>Log a phone call</button>
+    <button class="fh-quick__action" type="button" data-tone="sky" data-fh-slot="actions"><i class="fh-icon fh-icon--send" aria-hidden="true"></i>One outreach</button>
+    <button class="fh-quick__action" type="button" data-tone="violet" data-fh-slot="actions"><i class="fh-icon fh-icon--book-open" aria-hidden="true"></i>Read 30 pages</button>
+    <button class="fh-quick__action" type="button" data-tone="lime" data-fh-slot="actions"><i class="fh-icon fh-icon--droplet" aria-hidden="true"></i>Glass of water</button>
+  </div>
+  <div class="fh-tracker__body">
+    <ul class="fh-check-cards" data-fh="TRA" data-fh-slot="body">
+          <li><button class="fh-check-card" type="button" data-tone="orange" data-fh-slot="items"><span class="fh-check-card__check"></span><span class="fh-check-card__area"><i class="fh-icon fh-icon--flame" aria-hidden="true"></i>Fit</span><span class="fh-check-card__icon" data-fh-slot="icon"><i class="fh-icon fh-icon--person-standing" aria-hidden="true"></i></span><span class="fh-check-card__title" data-fh-slot="title"><small>Do</small>Cardio</span><span class="fh-check-card__meter"><span class="fh-check-card__above"><span>30 minutes</span><span>+20 pts</span></span><progress class="fh-progress" value="0" max="30" data-fh="IND" data-fh-slot="value"></progress><span class="fh-check-card__below">0 of 30 done</span></span></button></li>
+          <li><button class="fh-check-card" type="button" data-tone="lime" data-fh-slot="items"><span class="fh-check-card__check"></span><span class="fh-check-card__area"><i class="fh-icon fh-icon--leaf" aria-hidden="true"></i>Health</span><span class="fh-check-card__icon" data-fh-slot="icon"><i class="fh-icon fh-icon--pill" aria-hidden="true"></i></span><span class="fh-check-card__title" data-fh-slot="title"><small>Take</small>Ashwagandha</span><span class="fh-check-card__meter"><span class="fh-check-card__above"><span>1 tsp</span><span>+20 pts</span></span><progress class="fh-progress" value="0" max="1" data-fh="IND" data-fh-slot="value"></progress><span class="fh-check-card__below">0 of 1 done</span></span></button></li>
+          <li><button class="fh-check-card" type="button" data-tone="sky" data-fh-slot="items"><span class="fh-check-card__check"></span><span class="fh-check-card__area"><i class="fh-icon fh-icon--brain" aria-hidden="true"></i>Mind</span><span class="fh-check-card__icon" data-fh-slot="icon"><i class="fh-icon fh-icon--pen-line" aria-hidden="true"></i></span><span class="fh-check-card__title" data-fh-slot="title"><small>Write</small>Longform piece</span><span class="fh-check-card__meter"><span class="fh-check-card__above"><span>1000 words</span><span>+20 pts</span></span><progress class="fh-progress" value="350" max="1000" data-fh="IND" data-fh-slot="value"></progress><span class="fh-check-card__below">350 of 1000 done</span></span></button></li>
+          <li><button class="fh-check-card" type="button" data-tone="sky" data-fh-slot="items"><span class="fh-check-card__check"></span><span class="fh-check-card__area"><i class="fh-icon fh-icon--brain" aria-hidden="true"></i>Mind</span><span class="fh-check-card__icon" data-fh-slot="icon"><i class="fh-icon fh-icon--phone" aria-hidden="true"></i></span><span class="fh-check-card__title" data-fh-slot="title"><small>Make</small>Phone calls</span><span class="fh-check-card__meter"><span class="fh-check-card__above"><span>3 calls</span><span>+20 pts</span></span><progress class="fh-progress" value="1" max="3" data-fh="IND" data-fh-slot="value"></progress><span class="fh-check-card__below">1 of 3 done</span></span></button></li>
+          <li><button class="fh-check-card" type="button" data-tone="violet" data-fh-slot="items"><span class="fh-check-card__check"></span><span class="fh-check-card__area"><i class="fh-icon fh-icon--sparkles" aria-hidden="true"></i>Soul</span><span class="fh-check-card__icon" data-fh-slot="icon"><i class="fh-icon fh-icon--sunrise" aria-hidden="true"></i></span><span class="fh-check-card__title" data-fh-slot="title"><small>Practice</small>Rising Center</span><span class="fh-check-card__meter"><span class="fh-check-card__above"><span>7 times</span><span>+20 pts</span></span><progress class="fh-progress" value="0" max="7" data-fh="IND" data-fh-slot="value"></progress><span class="fh-check-card__below">0 of 7 done</span></span></button></li>
+    </ul>
+    <aside class="fh-tracker__log"><h4>Today’s log <span>3</span></h4><ol>
+      <li data-tone="orange"><time>7:10 AM</time><div><b>Workout</b><span>6 workouts</span></div></li>
+      <li data-tone="orange"><time>7:40 AM</time><div><b>25 push-ups</b><span>25 push-ups</span></div></li>
+      <li data-tone="lime"><time>8:05 AM</time><div><b>Haritaki</b><span>1 tbsp · with water</span></div></li>
+    </ol></aside>
+  </div>
+</section>
+          </div>
+        </div>
+
+        <div class="site-demo site-anchor" id="a-shell" data-fh-id="SHL" data-fh-groups="App shell">
+          <div class="site-demo__head"><h3>App shell</h3><p>Sidebar beside the work area: brand, focus, sidenav and foot on the left; sticky bar and content on the right. <code>data-fh-env</code> paints the environment band; <code>data-fh-side="rail"</code> collapses the sidebar to icons. <code>fh-app--rail</code> (SHL-1.2) is the collapsible sidebar: open at 15rem, rail at 3.5rem, and a sheet when the shell is under 49rem. Shown open, then in the rail. Each frame is 56rem wide so those two states sit beside the work area.</p></div>
+          <div class="site-demo__stage" data-demo>
+<div style="padding: 0; overflow: hidden; min-block-size: 22rem">
+<div class="fh-app" data-fh-env="local" data-fh-id="SHL-1.1" data-fh-name="App shell" style="min-block-size: 22rem; --fh-app-side: 12rem">
+  <aside class="fh-app__side"><div class="fh-app__side-inner">
+    <div class="fh-app__side-head"><a class="fh-app__brand" href="#a-shell" data-fh-slot="media"><i class="fh-icon fh-icon--layout-grid" aria-hidden="true"></i><span>Helm</span></a></div>
+    <nav class="fh-sidenav" aria-label="Demo" data-fh="NAV-5.1" data-fh-slot="sections"><a href="#a-shell" aria-current="page"><i class="fh-icon fh-icon--building-2" aria-hidden="true"></i><span class="fh-sidenav__label" data-fh-slot="label">Business</span></a><a href="#a-shell"><i class="fh-icon fh-icon--users" aria-hidden="true"></i><span class="fh-sidenav__label" data-fh-slot="label">People</span></a></nav>
+  </div></aside>
+  <div class="fh-app__main">
+    <header class="fh-app__bar"><h1 class="fh-app__title" data-fh-slot="title">Business</h1><div class="fh-app__bar-end"><span class="fh-chip" data-tone="lime" data-fh="CHP" data-fh-slot="chips">Local</span></div></header>
+    <main class="fh-app__content" style="padding: var(--fh-inset-card)"><p class="fh-muted" style="margin:0">Work area. The shell pins the sidebar and the bar.</p></main>
+  </div>
+</div>
+</div>
+<div class="fh-vcluster" data-fh-id="SHL-1.2" data-fh-name="Collapsible sidebar">
+<div class="fh-app fh-app--rail" data-fh-env="local" data-fh-side="open" style="inline-size: min(56rem, 100%); min-block-size: 22rem">
+  <aside class="fh-app__side" id="shl-12-open-side" popover><div class="fh-app__side-inner" style="min-block-size: 22rem">
+    <div class="fh-app__side-head">
+      <a class="fh-app__brand" href="#a-shell" data-fh-slot="media"><i class="fh-icon fh-icon--panels-top-left" aria-hidden="true"></i><span>Helm</span></a>
+      <div class="fh-app__side-switch">
+        <button class="fh-app__side-toggle" id="shl-12-open-toggle" type="button" tabindex="-1" aria-controls="shl-12-open-nav">
+          <span class="fh-app__side-toggle-label" data-when="open">Collapse sidebar</span>
+          <span class="fh-app__side-toggle-label" data-when="rail">Expand sidebar</span>
+          <i class="fh-icon fh-icon--panel-left" aria-hidden="true"></i>
+        </button>
+        <input class="fh-app__side-state" id="shl-12-open-state" type="checkbox" aria-labelledby="shl-12-open-toggle">
+      </div>
+    </div>
+    <nav class="fh-sidenav" id="shl-12-open-nav" aria-label="Helm" data-fh="NAV-5.1" data-fh-slot="sections">
+      <section class="fh-app__group"><details open>
+        <summary><span class="fh-app__group-label" data-fh-slot="label">Work</span></summary>
+        <a class="fh-sidenav__item" href="#a-shell" aria-current="page" data-tone="amber"><i class="fh-icon fh-icon--layout-grid" aria-hidden="true"></i><span class="fh-sidenav__label" data-fh-slot="label">Overview</span></a>
+        <a class="fh-sidenav__item" href="#a-shell"><i class="fh-icon fh-icon--users" aria-hidden="true"></i><span class="fh-sidenav__label" data-fh-slot="label">Clients</span></a>
+        <a class="fh-sidenav__item" href="#a-shell"><i class="fh-icon fh-icon--briefcase" aria-hidden="true"></i><span class="fh-sidenav__label" data-fh-slot="label">Projects</span></a>
+        <a class="fh-sidenav__item" href="#a-shell"><i class="fh-icon fh-icon--file-text" aria-hidden="true"></i><span class="fh-sidenav__label" data-fh-slot="label">Invoices</span></a>
+        <a class="fh-sidenav__item" href="#a-shell"><i class="fh-icon fh-icon--folder" aria-hidden="true"></i><span class="fh-sidenav__label" data-fh-slot="label">Files</span></a>
+      </details></section>
+      <section class="fh-app__group"><details open>
+        <summary><span class="fh-app__group-label" data-fh-slot="label">Account</span></summary>
+        <a class="fh-sidenav__item" href="#a-shell"><i class="fh-icon fh-icon--sparkles" aria-hidden="true"></i><span class="fh-sidenav__label" data-fh-slot="label">Agents</span></a>
+        <a class="fh-sidenav__item" href="#a-shell"><i class="fh-icon fh-icon--settings" aria-hidden="true"></i><span class="fh-sidenav__label" data-fh-slot="label">Settings</span></a>
+      </details></section>
+    </nav>
+    <div class="fh-app__side-foot">
+      <span class="fh-avatar fh-avatar--circle" data-fh-size="xs" aria-hidden="true" data-fh="AVT" data-fh-slot="media">R</span>
+      <span class="fh-app__side-who"><span class="fh-app__side-person">Rascode</span><span class="fh-app__side-env"><span class="fh-badge fh-badge--dot" data-tone="lime"></span> Local</span></span>
+    </div>
+  </div></aside>
+  <div class="fh-app__main" style="min-block-size: 22rem">
+    <header class="fh-app__bar">
+      <button class="fh-app__menu" type="button" popovertarget="shl-12-open-side" aria-controls="shl-12-open-side">
+        <span class="fh-app__menu-label" data-when="closed" data-fh-slot="label">Open menu</span>
+        <span class="fh-app__menu-label" data-when="open" data-fh-slot="label">Close menu</span>
+        <i class="fh-icon fh-icon--menu" aria-hidden="true"></i>
+      </button>
+      <h1 class="fh-app__title" data-fh-slot="title">Overview</h1>
+      <div class="fh-app__bar-end"><span class="fh-chip" data-tone="lime" data-fh="CHP" data-fh-slot="chips">Local</span></div>
+    </header>
+    <main class="fh-app__content" style="padding: var(--fh-inset-card)"><p class="fh-muted" style="margin:0">Open. The toggle collapses the sidebar to the rail. Under 49rem the menu opens it as a sheet.</p></main>
+  </div>
+</div>
+<div class="fh-app fh-app--rail" data-fh-env="local" data-fh-side="rail" style="inline-size: min(56rem, 100%); min-block-size: 22rem">
+  <aside class="fh-app__side" id="shl-12-rail-side" popover><div class="fh-app__side-inner" style="min-block-size: 22rem">
+    <div class="fh-app__side-head">
+      <a class="fh-app__brand" href="#a-shell" data-fh-slot="media"><i class="fh-icon fh-icon--panels-top-left" aria-hidden="true"></i><span>Helm</span></a>
+      <div class="fh-app__side-switch">
+        <button class="fh-app__side-toggle" id="shl-12-rail-toggle" type="button" tabindex="-1" aria-controls="shl-12-rail-nav">
+          <span class="fh-app__side-toggle-label" data-when="open">Collapse sidebar</span>
+          <span class="fh-app__side-toggle-label" data-when="rail">Expand sidebar</span>
+          <i class="fh-icon fh-icon--panel-left" aria-hidden="true"></i>
+        </button>
+        <input class="fh-app__side-state" id="shl-12-rail-state" type="checkbox" checked aria-labelledby="shl-12-rail-toggle">
+      </div>
+    </div>
+    <nav class="fh-sidenav" id="shl-12-rail-nav" aria-label="Helm" data-fh="NAV-5.1" data-fh-slot="sections">
+      <section class="fh-app__group"><details open>
+        <summary><span class="fh-app__group-label" data-fh-slot="label">Work</span></summary>
+        <a class="fh-sidenav__item" href="#a-shell" aria-current="page" data-tone="amber"><i class="fh-icon fh-icon--layout-grid" aria-hidden="true"></i><span class="fh-sidenav__label" data-fh-slot="label">Overview</span></a>
+        <a class="fh-sidenav__item" href="#a-shell"><i class="fh-icon fh-icon--users" aria-hidden="true"></i><span class="fh-sidenav__label" data-fh-slot="label">Clients</span></a>
+        <a class="fh-sidenav__item" href="#a-shell"><i class="fh-icon fh-icon--briefcase" aria-hidden="true"></i><span class="fh-sidenav__label" data-fh-slot="label">Projects</span></a>
+        <a class="fh-sidenav__item" href="#a-shell"><i class="fh-icon fh-icon--file-text" aria-hidden="true"></i><span class="fh-sidenav__label" data-fh-slot="label">Invoices</span></a>
+        <a class="fh-sidenav__item" href="#a-shell"><i class="fh-icon fh-icon--folder" aria-hidden="true"></i><span class="fh-sidenav__label" data-fh-slot="label">Files</span></a>
+      </details></section>
+      <section class="fh-app__group"><details open>
+        <summary><span class="fh-app__group-label" data-fh-slot="label">Account</span></summary>
+        <a class="fh-sidenav__item" href="#a-shell"><i class="fh-icon fh-icon--sparkles" aria-hidden="true"></i><span class="fh-sidenav__label" data-fh-slot="label">Agents</span></a>
+        <a class="fh-sidenav__item" href="#a-shell"><i class="fh-icon fh-icon--settings" aria-hidden="true"></i><span class="fh-sidenav__label" data-fh-slot="label">Settings</span></a>
+      </details></section>
+    </nav>
+    <div class="fh-app__side-foot">
+      <span class="fh-avatar fh-avatar--circle" data-fh-size="xs" aria-hidden="true" data-fh="AVT" data-fh-slot="media">R</span>
+      <span class="fh-app__side-who"><span class="fh-app__side-person">Rascode</span><span class="fh-app__side-env"><span class="fh-badge fh-badge--dot" data-tone="lime"></span> Local</span></span>
+    </div>
+  </div></aside>
+  <div class="fh-app__main" style="min-block-size: 22rem">
+    <header class="fh-app__bar">
+      <button class="fh-app__menu" type="button" popovertarget="shl-12-rail-side" aria-controls="shl-12-rail-side">
+        <span class="fh-app__menu-label" data-when="closed" data-fh-slot="label">Open menu</span>
+        <span class="fh-app__menu-label" data-when="open" data-fh-slot="label">Close menu</span>
+        <i class="fh-icon fh-icon--menu" aria-hidden="true"></i>
+      </button>
+      <h1 class="fh-app__title" data-fh-slot="title">Overview</h1>
+      <div class="fh-app__bar-end"><span class="fh-chip" data-tone="lime" data-fh="CHP" data-fh-slot="chips">Local</span></div>
+    </header>
+    <main class="fh-app__content" style="padding: var(--fh-inset-card)"><p class="fh-muted" style="margin:0">Rail. Labels stay the names of the links and show beside the icon. Groups are etched dividers.</p></main>
+  </div>
+</div>
+</div>
+          </div>
+        </div>
+
+        <div class="site-demo site-anchor" id="c-sidebar" data-fh-id="SBR" data-fh-groups="Sidebar|States|Metric">
+          <div class="site-demo__head"><h3>Sidebar</h3><p>The app shell sidebar with tile rows, etched panel and frost: three levels, a sliding area window, a drag handle with snap-to-rail, and a rail of cubes. <code>data-fh-side</code> is open or rail. Metrics use <code>fh-sidebar__metric</code> with <code>data-kind</code> count, ratio, dot or percent and <code>data-display</code> bubble, bar or dot.</p></div>
+          <div class="site-demo__stage" data-demo>
+<div class="fh-vcluster fh-vcluster--lg">
+<nav class="fh-sidebar" aria-label="Helm" data-fh-side="open" data-fh-id="SBR-1.1" data-fh-name="Open" style="container: fh-sidebar-host / inline-size">
+  <div class="fh-sidebar__head">
+    <a class="fh-app__brand" href="#c-sidebar"><i class="fh-icon fh-icon--panels-top-left" aria-hidden="true"></i><span>Helm</span></a>
+    <button class="fh-sidebar__toggle" type="button" aria-expanded="true" aria-label="Collapse sidebar"><i class="fh-icon fh-icon--panel-left" aria-hidden="true"></i></button>
+  </div>
+  <div class="fh-sidebar__body">
+    <ul class="fh-sidebar__list">
+      <li><a class="fh-sidebar__item" href="#c-sidebar" aria-current="page" data-tone="amber"><span class="fh-cube fh-cube--icon" data-fh="CUB"><i class="fh-icon fh-icon--layout-grid" aria-hidden="true"></i></span><span class="fh-sidebar__label">Overview</span></a></li>
+      <li><a class="fh-sidebar__item" href="#c-sidebar" data-tone="sky"><span class="fh-cube fh-cube--icon" data-fh="CUB"><i class="fh-icon fh-icon--calendar" aria-hidden="true"></i></span><span class="fh-sidebar__label">Today</span></a></li>
+      <li><a class="fh-sidebar__item" href="#c-sidebar" data-tone="lime"><span class="fh-cube fh-cube--icon" data-fh="CUB"><i class="fh-icon fh-icon--target" aria-hidden="true"></i></span><span class="fh-sidebar__label">Goals</span><span class="fh-sidebar__metric" data-kind="ratio" data-display="bar" style="--fh-metric-value: 60%" aria-label="3 of 5"><span class="fh-sidebar__metric-track" aria-hidden="true"><span class="fh-sidebar__metric-fill"></span></span><span class="fh-sidebar__metric-bubble">3<span class="fh-sidebar__metric-denom">/5</span></span></span></a></li>
+      <li><a class="fh-sidebar__item" href="#c-sidebar" data-tone="violet"><span class="fh-cube fh-cube--icon" data-fh="CUB"><i class="fh-icon fh-icon--smartphone" aria-hidden="true"></i></span><span class="fh-sidebar__label">Native</span></a></li>
+    </ul>
+    <section class="fh-sidebar__group">
+      <button class="fh-sidebar__group-head" type="button" aria-expanded="true"><span class="fh-sidebar__index">01</span><span>Work</span><i class="fh-icon fh-icon--chevron-down fh-sidebar__chevron" aria-hidden="true"></i></button>
+      <ul class="fh-sidebar__list">
+        <li><a class="fh-sidebar__item" href="#c-sidebar" data-tone="teal"><span class="fh-cube fh-cube--icon" data-fh="CUB"><i class="fh-icon fh-icon--map" aria-hidden="true"></i></span><span class="fh-sidebar__label">Roadmap</span></a></li>
+        <li><a class="fh-sidebar__item" href="#c-sidebar" data-tone="violet"><span class="fh-cube fh-cube--icon" data-fh="CUB"><i class="fh-icon fh-icon--workflow" aria-hidden="true"></i></span><span class="fh-sidebar__label">Flow</span></a></li>
+        <li><a class="fh-sidebar__item" href="#c-sidebar" data-tone="amber"><span class="fh-cube fh-cube--icon" data-fh="CUB"><i class="fh-icon fh-icon--zap" aria-hidden="true"></i></span><span class="fh-sidebar__label">Actions</span><span class="fh-sidebar__metric" data-kind="count" data-display="bubble" aria-label="7 actions">7</span></a></li>
+        <li><a class="fh-sidebar__item" href="#c-sidebar" data-tone="sky"><span class="fh-cube fh-cube--icon" data-fh="CUB"><i class="fh-icon fh-icon--repeat" aria-hidden="true"></i></span><span class="fh-sidebar__label">Relays</span><span class="fh-sidebar__metric" data-kind="count" data-display="bubble" aria-label="2 relays">2</span></a></li>
+      </ul>
+    </section>
+    <section class="fh-sidebar__group">
+      <button class="fh-sidebar__group-head" type="button" aria-expanded="true"><span class="fh-sidebar__index">02</span><span>Brands</span><i class="fh-icon fh-icon--chevron-down fh-sidebar__chevron" aria-hidden="true"></i></button>
+      <ul class="fh-sidebar__list">
+        <li><a class="fh-sidebar__item" href="#c-sidebar" data-tone="orange"><span class="fh-cube fh-cube--icon" data-fh="CUB"><i class="fh-icon fh-icon--store" aria-hidden="true"></i></span><span class="fh-sidebar__label">Store</span></a></li>
+        <li>
+          <button class="fh-sidebar__item" type="button" aria-expanded="true" data-tone="rose" data-contains-active="true"><span class="fh-cube fh-cube--icon" data-fh="CUB"><i class="fh-icon fh-icon--flame" aria-hidden="true"></i></span><span class="fh-sidebar__label">Firehorse</span></button>
+          <ul class="fh-sidebar__pages">
+            <li><a class="fh-sidebar__page" href="#c-sidebar" aria-current="page">Components</a></li>
+            <li><a class="fh-sidebar__page" href="#c-sidebar">Field types</a></li>
+            <li><a class="fh-sidebar__page" href="#c-sidebar">Releases</a></li>
+          </ul>
+        </li>
+      </ul>
+    </section>
+    <section class="fh-sidebar__group">
+      <button class="fh-sidebar__group-head" type="button" aria-expanded="true"><span class="fh-sidebar__index">08</span><span>Security</span><i class="fh-icon fh-icon--chevron-down fh-sidebar__chevron" aria-hidden="true"></i></button>
+      <ul class="fh-sidebar__list">
+        <li><button class="fh-sidebar__item" type="button" aria-expanded="false" data-tone="sky"><span class="fh-cube fh-cube--icon" data-fh="CUB"><i class="fh-icon fh-icon--lock" aria-hidden="true"></i></span><span class="fh-sidebar__label">Keys</span><span class="fh-sidebar__metric" data-kind="count" data-display="bubble" data-tone="danger" aria-label="4 keys">4</span></button></li>
+        <li><a class="fh-sidebar__item" href="#c-sidebar" data-tone="teal"><span class="fh-cube fh-cube--icon" data-fh="CUB"><i class="fh-icon fh-icon--lock-open" aria-hidden="true"></i></span><span class="fh-sidebar__label">Access</span></a></li>
+        <li><span class="fh-sidebar__item fh-sidebar__item--soon" data-tone="violet"><span class="fh-cube fh-cube--icon" data-fh="CUB"><i class="fh-icon fh-icon--shield-check" aria-hidden="true"></i></span><span class="fh-sidebar__label">IAM</span><span class="fh-badge fh-badge--label">Soon</span></span></li>
+      </ul>
+    </section>
+  </div>
+  <div class="fh-sidebar__foot">
+    <span class="fh-avatar fh-avatar--circle" data-fh-size="xs" aria-hidden="true">R</span>
+    <span class="fh-sidebar__who">
+      <span class="fh-sidebar__person">Rascode</span>
+      <span class="fh-eyebrow-pill fh-env-pill" data-fh-env="local">
+        <span class="fh-badge fh-badge--dot" data-tone="lime"></span>
+        <span class="fh-eyebrow-pill__seg"><strong>Local</strong></span>
+      </span>
+    </span>
+  </div>
+  <div class="fh-sidebar__resize" role="separator" aria-orientation="vertical" tabindex="0" aria-label="Resize sidebar"></div>
+</nav>
+
+<nav class="fh-sidebar" aria-label="Helm" data-fh-side="rail" data-fh-id="SBR-1.2" data-fh-name="Rail" style="container: fh-sidebar-host / inline-size">
+  <div class="fh-sidebar__head">
+    <a class="fh-app__brand" href="#c-sidebar"><i class="fh-icon fh-icon--panels-top-left" aria-hidden="true"></i><span>Helm</span></a>
+    <button class="fh-sidebar__toggle" type="button" aria-expanded="false" aria-label="Expand sidebar"><i class="fh-icon fh-icon--panel-left" aria-hidden="true"></i></button>
+  </div>
+  <div class="fh-sidebar__body">
+    <ul class="fh-sidebar__list">
+      <li><a class="fh-sidebar__item" href="#c-sidebar" aria-current="page" data-tone="amber"><span class="fh-cube fh-cube--icon" data-fh="CUB"><i class="fh-icon fh-icon--layout-grid" aria-hidden="true"></i></span><span class="fh-sidebar__label">Overview</span></a></li>
+      <li><a class="fh-sidebar__item" href="#c-sidebar" data-tone="sky"><span class="fh-cube fh-cube--icon" data-fh="CUB"><i class="fh-icon fh-icon--calendar" aria-hidden="true"></i></span><span class="fh-sidebar__label">Today</span></a></li>
+      <li><a class="fh-sidebar__item" href="#c-sidebar" data-tone="lime"><span class="fh-cube fh-cube--icon" data-fh="CUB"><i class="fh-icon fh-icon--target" aria-hidden="true"></i></span><span class="fh-sidebar__label">Goals</span><span class="fh-sidebar__metric" data-kind="ratio" data-display="bar" style="--fh-metric-value: 60%" aria-label="3 of 5"><span class="fh-sidebar__metric-track" aria-hidden="true"><span class="fh-sidebar__metric-fill"></span></span><span class="fh-sidebar__metric-bubble">3<span class="fh-sidebar__metric-denom">/5</span></span></span></a></li>
+      <li><a class="fh-sidebar__item" href="#c-sidebar" data-tone="violet"><span class="fh-cube fh-cube--icon" data-fh="CUB"><i class="fh-icon fh-icon--smartphone" aria-hidden="true"></i></span><span class="fh-sidebar__label">Native</span></a></li>
+    </ul>
+    <section class="fh-sidebar__group">
+      <button class="fh-sidebar__group-head" type="button" aria-expanded="true"><span class="fh-sidebar__index">01</span><span>Work</span><i class="fh-icon fh-icon--chevron-down fh-sidebar__chevron" aria-hidden="true"></i></button>
+      <ul class="fh-sidebar__list">
+        <li><a class="fh-sidebar__item" href="#c-sidebar" data-tone="teal"><span class="fh-cube fh-cube--icon" data-fh="CUB"><i class="fh-icon fh-icon--map" aria-hidden="true"></i></span><span class="fh-sidebar__label">Roadmap</span></a></li>
+        <li><a class="fh-sidebar__item" href="#c-sidebar" data-tone="violet"><span class="fh-cube fh-cube--icon" data-fh="CUB"><i class="fh-icon fh-icon--workflow" aria-hidden="true"></i></span><span class="fh-sidebar__label">Flow</span></a></li>
+        <li><a class="fh-sidebar__item" href="#c-sidebar" data-tone="amber"><span class="fh-cube fh-cube--icon" data-fh="CUB"><i class="fh-icon fh-icon--zap" aria-hidden="true"></i></span><span class="fh-sidebar__label">Actions</span><span class="fh-sidebar__metric" data-kind="count" data-display="bubble" aria-label="7 actions">7</span></a></li>
+        <li><a class="fh-sidebar__item" href="#c-sidebar" data-tone="sky"><span class="fh-cube fh-cube--icon" data-fh="CUB"><i class="fh-icon fh-icon--repeat" aria-hidden="true"></i></span><span class="fh-sidebar__label">Relays</span><span class="fh-sidebar__metric" data-kind="count" data-display="bubble" aria-label="2 relays">2</span></a></li>
+      </ul>
+    </section>
+    <section class="fh-sidebar__group">
+      <button class="fh-sidebar__group-head" type="button" aria-expanded="true"><span class="fh-sidebar__index">02</span><span>Brands</span><i class="fh-icon fh-icon--chevron-down fh-sidebar__chevron" aria-hidden="true"></i></button>
+      <ul class="fh-sidebar__list">
+        <li><a class="fh-sidebar__item" href="#c-sidebar" data-tone="orange"><span class="fh-cube fh-cube--icon" data-fh="CUB"><i class="fh-icon fh-icon--store" aria-hidden="true"></i></span><span class="fh-sidebar__label">Store</span></a></li>
+        <li><a class="fh-sidebar__item" href="#c-sidebar" data-tone="rose"><span class="fh-cube fh-cube--icon" data-fh="CUB"><i class="fh-icon fh-icon--flame" aria-hidden="true"></i></span><span class="fh-sidebar__label">Firehorse</span></a></li>
+      </ul>
+    </section>
+    <section class="fh-sidebar__group">
+      <button class="fh-sidebar__group-head" type="button" aria-expanded="true"><span class="fh-sidebar__index">08</span><span>Security</span><i class="fh-icon fh-icon--chevron-down fh-sidebar__chevron" aria-hidden="true"></i></button>
+      <ul class="fh-sidebar__list">
+        <li><a class="fh-sidebar__item" href="#c-sidebar" data-tone="sky"><span class="fh-cube fh-cube--icon" data-fh="CUB"><i class="fh-icon fh-icon--lock" aria-hidden="true"></i></span><span class="fh-sidebar__label">Keys</span><span class="fh-sidebar__metric" data-kind="count" data-display="bubble" data-tone="danger" aria-label="4 keys">4</span></a></li>
+        <li><a class="fh-sidebar__item" href="#c-sidebar" data-tone="teal"><span class="fh-cube fh-cube--icon" data-fh="CUB"><i class="fh-icon fh-icon--lock-open" aria-hidden="true"></i></span><span class="fh-sidebar__label">Access</span></a></li>
+        <li><span class="fh-sidebar__item fh-sidebar__item--soon" data-tone="violet"><span class="fh-cube fh-cube--icon" data-fh="CUB"><i class="fh-icon fh-icon--shield-check" aria-hidden="true"></i></span><span class="fh-sidebar__label">IAM</span></span></li>
+      </ul>
+    </section>
+  </div>
+  <div class="fh-sidebar__foot"><span class="fh-avatar fh-avatar--circle" data-fh-size="xs" aria-hidden="true">R</span></div>
+  <div class="fh-sidebar__resize" role="separator" aria-orientation="vertical" tabindex="0" aria-label="Resize sidebar"></div>
+</nav>
+
+<nav class="fh-sidebar" aria-label="Helm keys" data-fh-side="open" data-fh-id="SBR-1.3" data-fh-name="Window" style="container: fh-sidebar-host / inline-size; min-block-size: 22rem">
+  <div class="fh-sidebar__head">
+    <a class="fh-app__brand" href="#c-sidebar"><i class="fh-icon fh-icon--panels-top-left" aria-hidden="true"></i><span>Helm</span></a>
+    <button class="fh-sidebar__toggle" type="button" aria-expanded="true" aria-label="Collapse sidebar"><i class="fh-icon fh-icon--panel-left" aria-hidden="true"></i></button>
+  </div>
+  <div class="fh-sidebar__body">
+    <ul class="fh-sidebar__list" inert>
+      <li><a class="fh-sidebar__item" href="#c-sidebar" data-tone="amber"><span class="fh-cube fh-cube--icon" data-fh="CUB"><i class="fh-icon fh-icon--layout-grid" aria-hidden="true"></i></span><span class="fh-sidebar__label">Overview</span></a></li>
+      <li><a class="fh-sidebar__item" href="#c-sidebar" data-tone="sky"><span class="fh-cube fh-cube--icon" data-fh="CUB"><i class="fh-icon fh-icon--calendar" aria-hidden="true"></i></span><span class="fh-sidebar__label">Today</span></a></li>
+      <li><a class="fh-sidebar__item" href="#c-sidebar" data-tone="lime"><span class="fh-cube fh-cube--icon" data-fh="CUB"><i class="fh-icon fh-icon--target" aria-hidden="true"></i></span><span class="fh-sidebar__label">Goals</span><span class="fh-sidebar__metric" data-kind="ratio" data-display="bar" style="--fh-metric-value: 60%" aria-label="3 of 5"><span class="fh-sidebar__metric-track" aria-hidden="true"><span class="fh-sidebar__metric-fill"></span></span><span class="fh-sidebar__metric-bubble">3<span class="fh-sidebar__metric-denom">/5</span></span></span></a></li>
+    </ul>
+    <section class="fh-sidebar__group" inert>
+      <button class="fh-sidebar__group-head" type="button" aria-expanded="true"><span class="fh-sidebar__index">08</span><span>Security</span><i class="fh-icon fh-icon--chevron-down fh-sidebar__chevron" aria-hidden="true"></i></button>
+      <ul class="fh-sidebar__list">
+        <li><button class="fh-sidebar__item" type="button" aria-expanded="true" data-tone="sky"><span class="fh-cube fh-cube--icon" data-fh="CUB"><i class="fh-icon fh-icon--lock" aria-hidden="true"></i></span><span class="fh-sidebar__label">Keys</span><span class="fh-sidebar__metric" data-kind="count" data-tone="danger">4</span></button></li>
+      </ul>
+    </section>
+    <div class="fh-sidebar__window" data-open>
+      <div class="fh-sidebar__window-head"><button class="fh-sidebar__window-back" type="button" aria-label="Back"><i class="fh-icon fh-icon--arrow-left" aria-hidden="true"></i></button><div class="fh-sidebar__window-title"><span class="fh-cube fh-cube--icon" data-fh="CUB" data-tone="sky"><i class="fh-icon fh-icon--lock" aria-hidden="true"></i></span><span>Keys</span><span class="fh-sidebar__metric" data-kind="count" data-tone="danger">4</span></div></div>
+      <div class="fh-sidebar__window-body">
+        <section class="fh-sidebar__window-group">
+          <p class="fh-sidebar__window-label">Keys</p>
+          <ul class="fh-sidebar__pages">
+            <li><a class="fh-sidebar__page" href="#c-sidebar" aria-current="page">All keys</a></li>
+            <li><a class="fh-sidebar__page" href="#c-sidebar">Groups</a></li>
+            <li><a class="fh-sidebar__page" href="#c-sidebar">Passkeys</a></li>
+          </ul>
+        </section>
+        <section class="fh-sidebar__window-group">
+          <p class="fh-sidebar__window-label">By owner</p>
+          <ul class="fh-sidebar__pages">
+            <li><a class="fh-sidebar__page" href="#c-sidebar">Applications</a></li>
+            <li><a class="fh-sidebar__page" href="#c-sidebar">Integrations</a></li>
+            <li><a class="fh-sidebar__page" href="#c-sidebar">Agents</a></li>
+          </ul>
+        </section>
+        <section class="fh-sidebar__window-group">
+          <p class="fh-sidebar__window-label">Operate</p>
+          <ul class="fh-sidebar__pages">
+            <li><a class="fh-sidebar__page" href="#c-sidebar">Environment</a></li>
+            <li><a class="fh-sidebar__page" href="#c-sidebar">Audit</a></li>
+            <li><a class="fh-sidebar__page" href="#c-sidebar">Settings</a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </div>
+  <div class="fh-sidebar__foot">
+    <span class="fh-avatar fh-avatar--circle" data-fh-size="xs" aria-hidden="true">R</span>
+    <span class="fh-sidebar__who">
+      <span class="fh-sidebar__person">Rascode</span>
+      <span class="fh-eyebrow-pill fh-env-pill" data-fh-env="local">
+        <span class="fh-badge fh-badge--dot" data-tone="lime"></span>
+        <span class="fh-eyebrow-pill__seg"><strong>Local</strong></span>
+      </span>
+    </span>
+  </div>
+</nav>
+
+<div class="fh-hcluster" style="flex-wrap: wrap; gap: var(--fh-gap-sectioned); align-items: flex-start" data-fh-id="SBR-1.4" data-fh-name="Resize">
+<nav class="fh-sidebar" aria-label="13rem" data-fh-side="open" style="container: fh-sidebar-host / inline-size; --fh-sidebar-width: 13rem">
+  <div class="fh-sidebar__head"><span class="fh-sidebar__index">13</span><button class="fh-sidebar__toggle" type="button" aria-expanded="true" aria-label="Collapse sidebar"><i class="fh-icon fh-icon--panel-left" aria-hidden="true"></i></button></div>
+  <div class="fh-sidebar__body"><ul class="fh-sidebar__list"><li><a class="fh-sidebar__item" href="#c-sidebar" data-tone="amber"><span class="fh-cube fh-cube--icon" data-fh="CUB"><i class="fh-icon fh-icon--layout-grid" aria-hidden="true"></i></span><span class="fh-sidebar__label">Min width</span></a></li></ul></div>
+  <div class="fh-sidebar__resize" role="separator" aria-orientation="vertical" tabindex="0" aria-label="Resize sidebar"></div>
+</nav>
+<nav class="fh-sidebar" aria-label="15rem snap preview" data-fh-side="open" data-fh-snap style="container: fh-sidebar-host / inline-size; --fh-sidebar-width: 15rem">
+  <div class="fh-sidebar__head"><span class="fh-sidebar__index">15</span><button class="fh-sidebar__toggle" type="button" aria-expanded="true" aria-label="Collapse sidebar"><i class="fh-icon fh-icon--panel-left" aria-hidden="true"></i></button></div>
+  <div class="fh-sidebar__body"><ul class="fh-sidebar__list"><li><a class="fh-sidebar__item" href="#c-sidebar" data-tone="sky"><span class="fh-cube fh-cube--icon" data-fh="CUB"><i class="fh-icon fh-icon--calendar" aria-hidden="true"></i></span><span class="fh-sidebar__label">Default</span></a></li></ul></div>
+  <div class="fh-sidebar__resize" role="separator" aria-orientation="vertical" tabindex="0" aria-label="Resize sidebar"></div>
+</nav>
+<nav class="fh-sidebar" aria-label="24rem" data-fh-side="open" style="container: fh-sidebar-host / inline-size; --fh-sidebar-width: 24rem">
+  <div class="fh-sidebar__head"><span class="fh-sidebar__index">24</span><button class="fh-sidebar__toggle" type="button" aria-expanded="true" aria-label="Collapse sidebar"><i class="fh-icon fh-icon--panel-left" aria-hidden="true"></i></button></div>
+  <div class="fh-sidebar__body"><ul class="fh-sidebar__list"><li><a class="fh-sidebar__item" href="#c-sidebar" data-tone="violet"><span class="fh-cube fh-cube--icon" data-fh="CUB"><i class="fh-icon fh-icon--workflow" aria-hidden="true"></i></span><span class="fh-sidebar__label">Max width</span></a></li></ul></div>
+  <div class="fh-sidebar__resize" role="separator" aria-orientation="vertical" tabindex="0" aria-label="Resize sidebar"></div>
+</nav>
+</div>
+
+<div class="fh-hcluster" style="flex-wrap: wrap; gap: var(--fh-gap-related); align-items: stretch" data-fh-id="SBR-2.1" data-fh-name="States">
+  <a class="fh-sidebar__item" href="#c-sidebar" data-tone="amber" style="inline-size: 12rem"><span class="fh-cube fh-cube--icon" data-fh="CUB"><i class="fh-icon fh-icon--layout-grid" aria-hidden="true"></i></span><span class="fh-sidebar__label">Default</span></a>
+  <a class="fh-sidebar__item" href="#c-sidebar" data-tone="teal" data-contains-active="true" style="inline-size: 12rem"><span class="fh-cube fh-cube--icon" data-fh="CUB"><i class="fh-icon fh-icon--map" aria-hidden="true"></i></span><span class="fh-sidebar__label">Contains active</span></a>
+  <a class="fh-sidebar__item" href="#c-sidebar" aria-current="page" data-tone="amber" style="inline-size: 12rem"><span class="fh-cube fh-cube--icon" data-fh="CUB"><i class="fh-icon fh-icon--layout-grid" aria-hidden="true"></i></span><span class="fh-sidebar__label">Active page</span></a>
+  <span class="fh-sidebar__item fh-sidebar__item--soon" data-tone="violet" style="inline-size: 12rem"><span class="fh-cube fh-cube--icon" data-fh="CUB"><i class="fh-icon fh-icon--shield-check" aria-hidden="true"></i></span><span class="fh-sidebar__label">IAM</span><span class="fh-badge fh-badge--label">Soon</span></span>
+  <a class="fh-sidebar__item" href="#c-sidebar" data-tone="sky" style="inline-size: 12rem"><span class="fh-cube fh-cube--icon" data-fh="CUB"><i class="fh-icon fh-icon--lock" aria-hidden="true"></i></span><span class="fh-sidebar__label">Count</span><span class="fh-sidebar__metric" data-kind="count" data-display="bubble" data-tone="danger" aria-label="4 keys">4</span></a>
+  <a class="fh-sidebar__item" href="#c-sidebar" data-tone="lime" style="inline-size: 12rem"><span class="fh-cube fh-cube--icon" data-fh="CUB"><i class="fh-icon fh-icon--target" aria-hidden="true"></i></span><span class="fh-sidebar__label">Ratio</span><span class="fh-sidebar__metric" data-kind="ratio" data-display="bubble" aria-label="3 of 5">3<span class="fh-sidebar__metric-denom">/5</span></span></a>
+</div>
+
+<div class="fh-vcluster fh-vcluster--lg" data-fh-id="SBR-3" data-fh-name="Metric">
+<div class="fh-hcluster" style="flex-wrap: wrap; gap: var(--fh-gap-sectioned); align-items: flex-start" data-fh-id="SBR-3.1" data-fh-name="Bubble">
+<nav class="fh-sidebar" aria-label="Bubble open" data-fh-side="open" style="container: fh-sidebar-host / inline-size">
+  <div class="fh-sidebar__head"><span class="fh-sidebar__index">Open</span></div>
+  <div class="fh-sidebar__body"><ul class="fh-sidebar__list">
+    <li><a class="fh-sidebar__item" href="#c-sidebar" data-tone="sky"><span class="fh-cube fh-cube--icon" data-fh="CUB"><i class="fh-icon fh-icon--hash" aria-hidden="true"></i></span><span class="fh-sidebar__label">Count</span><span class="fh-sidebar__metric" data-kind="count" data-display="bubble" aria-label="12 items">12</span></a></li>
+    <li><a class="fh-sidebar__item" href="#c-sidebar" data-tone="lime"><span class="fh-cube fh-cube--icon" data-fh="CUB"><i class="fh-icon fh-icon--target" aria-hidden="true"></i></span><span class="fh-sidebar__label">Ratio</span><span class="fh-sidebar__metric" data-kind="ratio" data-display="bubble" aria-label="3 of 5">3<span class="fh-sidebar__metric-denom">/5</span></span></a></li>
+    <li><a class="fh-sidebar__item" href="#c-sidebar" data-tone="amber"><span class="fh-cube fh-cube--icon" data-fh="CUB"><i class="fh-icon fh-icon--triangle-alert" aria-hidden="true"></i></span><span class="fh-sidebar__label">Warn</span><span class="fh-sidebar__metric" data-kind="count" data-display="bubble" data-tone="warn" aria-label="3 warnings">3</span></a></li>
+    <li><a class="fh-sidebar__item" href="#c-sidebar" data-tone="rose"><span class="fh-cube fh-cube--icon" data-fh="CUB"><i class="fh-icon fh-icon--lock" aria-hidden="true"></i></span><span class="fh-sidebar__label">Danger</span><span class="fh-sidebar__metric" data-kind="count" data-display="bubble" data-tone="danger" aria-label="9 alerts">9</span></a></li>
+  </ul></div>
+</nav>
+<nav class="fh-sidebar" aria-label="Bubble rail" data-fh-side="rail" style="container: fh-sidebar-host / inline-size">
+  <div class="fh-sidebar__head"><button class="fh-sidebar__toggle" type="button" aria-expanded="false" aria-label="Expand sidebar"><i class="fh-icon fh-icon--panel-left" aria-hidden="true"></i></button></div>
+  <div class="fh-sidebar__body"><ul class="fh-sidebar__list">
+    <li><a class="fh-sidebar__item" href="#c-sidebar" data-tone="sky"><span class="fh-cube fh-cube--icon" data-fh="CUB"><i class="fh-icon fh-icon--hash" aria-hidden="true"></i></span><span class="fh-sidebar__label">Count</span><span class="fh-sidebar__metric" data-kind="count" data-display="bubble" aria-label="120 items">99+</span></a></li>
+    <li><a class="fh-sidebar__item" href="#c-sidebar" data-tone="lime"><span class="fh-cube fh-cube--icon" data-fh="CUB"><i class="fh-icon fh-icon--target" aria-hidden="true"></i></span><span class="fh-sidebar__label">Ratio</span><span class="fh-sidebar__metric" data-kind="ratio" data-display="bubble" aria-label="3 of 5">3<span class="fh-sidebar__metric-denom">/5</span></span></a></li>
+  </ul></div>
+  <div class="fh-sidebar__resize" role="separator" aria-orientation="vertical" tabindex="0" aria-label="Resize sidebar"></div>
+</nav>
+</div>
+<div class="fh-hcluster" style="flex-wrap: wrap; gap: var(--fh-gap-sectioned); align-items: flex-start" data-fh-id="SBR-3.2" data-fh-name="Bar">
+<nav class="fh-sidebar" aria-label="Bar open" data-fh-side="open" style="container: fh-sidebar-host / inline-size">
+  <div class="fh-sidebar__head"><span class="fh-sidebar__index">Open</span></div>
+  <div class="fh-sidebar__body"><ul class="fh-sidebar__list">
+    <li><a class="fh-sidebar__item" href="#c-sidebar" data-tone="neutral"><span class="fh-cube fh-cube--icon" data-fh="CUB"><i class="fh-icon fh-icon--activity" aria-hidden="true"></i></span><span class="fh-sidebar__label">Empty</span><span class="fh-sidebar__metric" data-kind="percent" data-display="bar" style="--fh-metric-value: 0%" aria-label="0 percent"><span class="fh-sidebar__metric-track" aria-hidden="true"><span class="fh-sidebar__metric-fill"></span></span><span class="fh-sidebar__metric-bubble">0%</span></span></a></li>
+    <li><a class="fh-sidebar__item" href="#c-sidebar" data-tone="lime"><span class="fh-cube fh-cube--icon" data-fh="CUB"><i class="fh-icon fh-icon--target" aria-hidden="true"></i></span><span class="fh-sidebar__label">Goals</span><span class="fh-sidebar__metric" data-kind="ratio" data-display="bar" style="--fh-metric-value: 60%" aria-label="3 of 5"><span class="fh-sidebar__metric-track" aria-hidden="true"><span class="fh-sidebar__metric-fill"></span></span><span class="fh-sidebar__metric-bubble">3<span class="fh-sidebar__metric-denom">/5</span></span></span></a></li>
+    <li><a class="fh-sidebar__item" href="#c-sidebar" data-tone="amber"><span class="fh-cube fh-cube--icon" data-fh="CUB"><i class="fh-icon fh-icon--gauge" aria-hidden="true"></i></span><span class="fh-sidebar__label">Warn</span><span class="fh-sidebar__metric" data-kind="percent" data-display="bar" data-tone="warn" style="--fh-metric-value: 80%" aria-label="80 percent"><span class="fh-sidebar__metric-track" aria-hidden="true"><span class="fh-sidebar__metric-fill"></span></span><span class="fh-sidebar__metric-bubble">80%</span></span></a></li>
+    <li><a class="fh-sidebar__item" href="#c-sidebar" data-tone="rose"><span class="fh-cube fh-cube--icon" data-fh="CUB"><i class="fh-icon fh-icon--flame" aria-hidden="true"></i></span><span class="fh-sidebar__label">Danger</span><span class="fh-sidebar__metric" data-kind="percent" data-display="bar" data-tone="danger" style="--fh-metric-value: 100%" aria-label="100 percent"><span class="fh-sidebar__metric-track" aria-hidden="true"><span class="fh-sidebar__metric-fill"></span></span><span class="fh-sidebar__metric-bubble">100%</span></span></a></li>
+  </ul></div>
+</nav>
+<nav class="fh-sidebar" aria-label="Bar rail" data-fh-side="rail" style="container: fh-sidebar-host / inline-size">
+  <div class="fh-sidebar__head"><button class="fh-sidebar__toggle" type="button" aria-expanded="false" aria-label="Expand sidebar"><i class="fh-icon fh-icon--panel-left" aria-hidden="true"></i></button></div>
+  <div class="fh-sidebar__body"><ul class="fh-sidebar__list">
+    <li><a class="fh-sidebar__item" href="#c-sidebar" data-tone="lime"><span class="fh-cube fh-cube--icon" data-fh="CUB"><i class="fh-icon fh-icon--target" aria-hidden="true"></i></span><span class="fh-sidebar__label">Goals</span><span class="fh-sidebar__metric" data-kind="ratio" data-display="bar" style="--fh-metric-value: 60%" aria-label="3 of 5"><span class="fh-sidebar__metric-track" aria-hidden="true"><span class="fh-sidebar__metric-fill"></span></span><span class="fh-sidebar__metric-bubble">3/5</span></span></a></li>
+    <li><a class="fh-sidebar__item" href="#c-sidebar" data-tone="rose"><span class="fh-cube fh-cube--icon" data-fh="CUB"><i class="fh-icon fh-icon--flame" aria-hidden="true"></i></span><span class="fh-sidebar__label">Full</span><span class="fh-sidebar__metric" data-kind="percent" data-display="bar" data-tone="danger" style="--fh-metric-value: 100%" aria-label="100 percent"><span class="fh-sidebar__metric-track" aria-hidden="true"><span class="fh-sidebar__metric-fill"></span></span><span class="fh-sidebar__metric-bubble">100%</span></span></a></li>
+  </ul></div>
+  <div class="fh-sidebar__resize" role="separator" aria-orientation="vertical" tabindex="0" aria-label="Resize sidebar"></div>
+</nav>
+</div>
+</div>
+</div>
+          </div>
+        </div>
+
+        <div class="site-demo site-anchor" id="a-env" data-fh-id="ENV" data-fh-groups="Selector|Pill">
+          <div class="site-demo__head"><h3>Environment selector</h3><p>Where the app is running: a mono pill with a live dot (<code>fh-env</code>), or the quieter eyebrow pill (<code>fh-env-pill</code>) that expands the host on hover. The menu reopens the same page in another environment.</p></div>
+          <div class="site-demo__stage" data-demo>
+<div class="fh-hcluster fh-hcluster--between" style="flex-wrap: wrap; gap: var(--fh-gap-sectioned)">
+  <button class="fh-env" type="button" data-fh-env="local" data-fh-id="ENV-1.1" data-fh-name="Selector" popovertarget="demo-env-menu">
+    <span class="fh-env__name" data-fh-slot="name">Local</span>
+    <span class="fh-env__host">helm.rascode.local</span>
+  </button>
+  <button class="fh-eyebrow-pill fh-env-pill" type="button" data-fh-env="local" data-fh-id="ENV-2.1" data-fh-name="Pill" popovertarget="demo-env-menu">
+    <span class="fh-badge fh-badge--dot"></span>
+    <span class="fh-eyebrow-pill__seg"><strong>Local</strong></span>
+    <span class="fh-eyebrow-pill__seg fh-env-pill__host">helm.rascode.local</span>
+    <span class="fh-env-pill__chevron" aria-hidden="true"></span>
+  </button>
+</div>
+<div id="demo-env-menu" popover class="fh-menu fh-env-menu" data-fh="DRP-1.1">
+  <p class="fh-menu__label" data-fh-slot="label">Open Helm in</p>
+  <a role="menuitemradio" aria-checked="true" data-fh-env="local" href="#a-env"><span>Local</span><small>helm.rascode.local</small></a>
+  <a role="menuitemradio" aria-checked="false" data-fh-env="staging" href="#a-env"><span>Staging</span><small>helm.rascode.dev</small></a>
+  <hr><p class="fh-env-menu__data" data-fh-env="local">Data · local Supabase</p>
+</div>
+          </div>
+        </div>
+
+        <div class="site-demo site-anchor" id="a-working" data-fh-id="WRK" data-fh-groups="Working">
+          <div class="site-demo__head"><h3>Working indicator</h3><p>An agent is on it: a thinking mark beside who is working and what on. The pill for a top bar; <code>__mark</code> alone for a row or cell.</p></div>
+          <div class="site-demo__stage" data-demo>
+<div class="fh-hcluster" style="gap: var(--fh-gap-grouped-wide)">
+  <a class="fh-working" data-tone="violet" href="#a-working" data-fh-id="WRK-1.1" data-fh-name="Working">
+    <i class="fh-icon fh-icon--sparkles fh-working__mark" aria-hidden="true" data-fh-slot="mark"></i>
+    <b>Claude</b><span class="fh-working__what" data-fh-slot="title">#64 · Editing Business</span>
+  </a>
+  <i class="fh-icon fh-icon--sparkles fh-working__mark" data-tone="violet" aria-label="Working" data-fh-id="WRK-1.2" data-fh-name="Mark"></i>
+</div>
+          </div>
+        </div>
+
+        <div class="site-demo site-anchor" id="a-empty-module" data-fh-id="EMP-3" data-fh-groups="Empty module" data-fh-name="Empty module">
+          <div class="site-demo__head"><h3>Empty module</h3><p>A section that has not been built yet: the Empty state's frame over the hatch, a title and a short note, to the start and with no icon. Under Empty state &amp; banner (EMP).</p></div>
+          <div class="site-demo__stage" data-demo>
+<div class="fh-app-empty" data-fh-id="EMP-3.1" data-fh-name="Empty module">
+  <h2>Finance</h2>
+  <p>This module is not wired yet. Numbers and ledgers will land here.</p>
+</div>
+          </div>
+        </div>
+
+        <div class="site-demo site-anchor" id="a-composer" data-fh-id="CPS" data-fh-groups="Composer">
+          <div class="site-demo__head"><h3>Composer</h3><p>A chat-style input for quick capture. Frosted like the chrome; grows with its text. <code>--attach</code> adds a row under the text for filing chips. Pair with the admin dock to keep it in reach.</p></div>
+          <div class="site-demo__stage" data-demo>
+<div class="fh-vcluster fh-vcluster--lg">
+<form class="fh-app-composer" data-fh-id="CPS-1.1" data-fh-name="Composer" onsubmit="event.preventDefault()">
+  <textarea class="fh-textarea" rows="1" placeholder="Add a remark…" aria-label="Remark" data-fh="FLD" data-fh-slot="fields"></textarea>
+  <button class="fh-button" type="submit" data-fh="BTN" data-fh-slot="actions">Add</button>
+</form>
+<form class="fh-app-composer fh-app-composer--attach" data-fh-id="CPS-1.2" data-fh-name="Attach" onsubmit="event.preventDefault()">
+  <textarea class="fh-textarea" rows="1" placeholder="Log a check-off…" aria-label="Check-off" data-fh="FLD" data-fh-slot="fields"></textarea>
+  <div class="fh-app-composer__actions"><button class="fh-button" type="submit" data-fh="BTN" data-fh-slot="actions">Log</button></div>
+  <div class="fh-app-composer__attach" aria-label="Filed under">
+    <span class="fh-chip" data-tone="orange" data-fh="CHP" data-fh-slot="actions">Fit</span>
+    <span class="fh-chip" data-tone="lime" data-fh="CHP" data-fh-slot="actions">Health</span>
+    <button class="fh-button fh-button--ghost" type="button" data-fh="BTN-2.2" data-fh-slot="actions">+ Area</button>
+  </div>
+</form>
+</div>
+          </div>
+        </div>
+
+        <div class="site-demo site-anchor" id="a-dock" data-fh-id="ADK" data-fh-groups="Admin dock">
+          <div class="site-demo__head"><h3>Admin dock</h3><p>A page's working bar that rides under the top bar. At rest it sits in the page; once it pins it engages: frosted surface edge to edge with a dashed rule under it. Force the engaged look with <code>data-active="true"</code>.</p></div>
+          <div class="site-demo__stage" data-demo>
+<div class="fh-app-dock" data-active="true" data-fh-id="ADK-1.1" data-fh-name="Admin dock">
+  <div class="fh-app-dock__bar">
+    <form class="fh-app-composer" onsubmit="event.preventDefault()" data-fh="CPS-1.1" data-fh-slot="body">
+      <textarea class="fh-textarea" rows="1" placeholder="Quick capture…" aria-label="Quick capture" data-fh="FLD" data-fh-slot="fields"></textarea>
+      <button class="fh-button" type="submit" data-fh="BTN" data-fh-slot="actions">Add</button>
+    </form>
+  </div>
+</div>
+          </div>
+        </div>
+
+        <div class="site-demo site-anchor" id="a-finance">
+          <div class="site-demo__head"><h3>Finance cards</h3><p>Balance, segment switch, account cards, ledger, virtual cards and connection health live on <a class="fh-link" href="/finance/">Finance</a> and work on any admin page.</p></div>
+        </div>
+
+    </section>
