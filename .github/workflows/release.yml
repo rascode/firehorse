@@ -28,14 +28,15 @@ jobs:
         run: |
           # Both packages share one version and ship from one tag. A package whose version is already on npm is
           # skipped, so a rerun after a partial failure publishes only what is missing.
-          # A prerelease goes to "next", except while no 1.0.0 or later has shipped: then it is the newest real
-          # release, so it takes "latest" (otherwise npm i firehorse would install the 0.0.1 placeholder).
+          # A prerelease goes to "next", except while no stable 1.0.0 or later has shipped: then it is the newest
+          # release, so it takes "latest" (otherwise npm i firehorse would keep installing the older beta).
           for pkg in namespaces/firehorse/core namespaces/firehorse/core/react; do
             name=$(node -p "require('./$pkg/package.json').name")
             version=$(node -p "require('./$pkg/package.json').version")
             if npm view "$name@$version" version >/dev/null 2>&1; then echo "$name@$version is already on npm"; continue; fi
             stable=$(npm view "$name@latest" version 2>/dev/null || echo 0.0.0)
-            if [[ "$version" == *-* && "${stable%%.*}" -ge 1 ]]; then TAG=next; else TAG=latest; fi
+            # "latest" counts as a real release only when it is 1.0.0 or later and not itself a prerelease.
+            if [[ "$version" == *-* && "${stable%%.*}" -ge 1 && "$stable" != *-* ]]; then TAG=next; else TAG=latest; fi
             dir="$pkg"; flags=""
             if [ "$name" = "firehorse" ]; then
               # npm gets the finished parts only: the staged public package (no dist/full, no admin CSS, no held source).
