@@ -1,6 +1,6 @@
 /**
  * Firehorse CrumbTrail (MST-5): the App bar's lead as a trail of two crumbs at most: an area crumb,
- * then one record crumb. A crumb's drop-down chevron shows only on hover, focus or while open. Style from @rascode/firehorse crumb-trail.css; the
+ * then one record crumb. A crumb's drop-down chevron shows only on hover, focus or while open. Style from firehorse crumb-trail.css; the
  * behaviour (hover intent, keys, filter) from dist/crumb-menu.js, which this file loads.
  *
  *   inside <header className="fh-masthead fh-masthead--app fh-masthead--app-crumbs"> (MST-4.4), tools after it:
@@ -14,8 +14,8 @@
  * changes the trail calls onLoadSiblings(source, parent, q) and shows the loading state until it resolves.
  */
 import * as React from "react";
-import "@rascode/firehorse/crumb-menu";
-import type { CrumbRow } from "@rascode/firehorse/crumb-menu";
+import "firehorse/crumb-menu";
+import type { CrumbRow } from "firehorse/crumb-menu";
 
 export type { CrumbRow };
 type Tone = "sky" | "teal" | "lime" | "amber" | "orange" | "accent" | "rose" | "fuchsia" | "violet" | "neutral";
@@ -46,13 +46,13 @@ export function CrumbTrail({ label = "Breadcrumb", onLoadSiblings, onSelect, chi
     const nav = ref.current;
     if (!nav) return;
     const onLoad = (event: Event) => {
-      const { source, parent, q, respond, fail } = (event as CustomEvent<import("@rascode/firehorse/crumb-menu").CrumbLoadDetail>).detail;
+      const { source, parent, q, respond, fail } = (event as CustomEvent<import("firehorse/crumb-menu").CrumbLoadDetail>).detail;
       if (!load.current) { fail(); return; }
       load.current(source, parent, q).then(respond, fail);
     };
     const onPick = (event: Event) => {
       if (!pick.current) return;
-      const { row, href } = (event as CustomEvent<import("@rascode/firehorse/crumb-menu").CrumbSelectDetail>).detail;
+      const { row, href } = (event as CustomEvent<import("firehorse/crumb-menu").CrumbSelectDetail>).detail;
       event.preventDefault();
       pick.current({ href, name: row.querySelector(".fh-crumb__name")?.textContent ?? "" });
     };

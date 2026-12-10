@@ -11,7 +11,7 @@
  * [data-fh-captions], [data-fh-reel], [data-fh-mixer] and .fh-param.
  * Without it, the native <audio controls> fallback stays visible.
  *
- *   import { FirehorsePlayer, FirehorseMixer, peaksFromBuffer } from "@rascode/firehorse/audio";
+ *   import { FirehorsePlayer, FirehorseMixer, peaksFromBuffer } from "firehorse/audio";
  */
 
 const $ = (s, r = document) => r.querySelector(s);

@@ -1,15 +1,15 @@
 /**
- * @rascode/firehorse-react
+ * firehorse-react
  * Radix primitives handle focus, keyboard, typeahead, collision-aware
  * positioning and ARIA; Firehorse classes handle every pixel. The core CSS
  * stays framework-free; this package is only for React apps that want those
  * behaviors (comboboxes, menus with typeahead, toasts with swipe) done for them.
  *
- *   import "@rascode/firehorse";
- *   import { Button, Dialog, DropdownMenu, ContextMenu, EntityPicker, Select, Tabs, SideNav } from "@rascode/firehorse-react";
+ *   import "firehorse";
+ *   import { Button, Dialog, DropdownMenu, ContextMenu, EntityPicker, Select, Tabs, SideNav } from "firehorse-react";
  */
 import * as React from "react";
-import { digitsFor, marksFor, formatTyped, parseMinor, formatMinor } from "@rascode/firehorse/money";
+import { digitsFor, marksFor, formatTyped, parseMinor, formatMinor } from "firehorse/money";
 import { Dialog as D, DropdownMenu as M, ContextMenu as CM, Popover as P, Tooltip as T, Tabs as Tb, Accordion as A, Select as S, Switch as Sw, Checkbox as C } from "radix-ui";
 
 export {
@@ -437,7 +437,7 @@ export {
 
 /* —— Themes ——
  * A theme is the whole look in one attribute: <html data-fh-theme="friesian">.
- * Load the theme CSS (import "@rascode/firehorse/themes.css"), then:
+ * Load the theme CSS (import "firehorse/themes.css"), then:
  *
  *   <ThemeSelect />                                   // the built-in themes
  *   const [theme, setTheme] = useFirehorseTheme();     // your own control

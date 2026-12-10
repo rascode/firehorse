@@ -40,7 +40,7 @@
       "max": "ten tabs at most, labels of one or two words",
       "narrow": "under 36rem the tabs stay on one line and scroll sideways inside the region, the current tab scrolled into view by CSS, and by tabs-nav.js where the browser does not snap on first layout; the page never scrolls sideways",
       "script": "tabs-nav.js",
-      "import": "@rascode/firehorse/tabs-nav"
+      "import": "firehorse/tabs-nav"
     },
     "landing": {
       "id": "TPL-1.1",
@@ -148,7 +148,7 @@
         "tree": "DTB-2.5, fh-dt--tree: role=\"treegrid\" on the table, the rows flat in one tbody at any depth. Each row: <tr role=\"row\" aria-level=\"<depth from 1>\" tabindex=\"0 on the first, -1 on the rest\">, plus aria-expanded on a row with children and hidden on the rows under a closed one. The first cell: <td role=\"gridcell\"><span class=\"fh-dt__node\"><button class=\"fh-dt__expand\" type=\"button\" tabindex=\"-1\" aria-hidden=\"true\"></button>the reference value</span></td> (a leaf has no button). data-sidecar stays on the reference link, not the row. records.js adds the treegrid keys and setRowExpanded.",
         "state": "aria-expanded on the toggle and hidden on the detail row. A server renders either state; nothing needs datatable.js.",
         "script": "records.js (optional): a click on the toggle flips aria-expanded and hidden (the row named in aria-controls, else the detail row right after) and fires fh:record-toggle { open, toggle, detail } on the toggle. sidecar.js never opens the row's sidecar from a click or key on the toggle.",
-        "import": "@rascode/firehorse/records"
+        "import": "firehorse/records"
       },
       "states": {
         "attribute": "data-state on a record row (tr)",
@@ -399,7 +399,7 @@
       "class": "fh-field fh-money",
       "input": "fh-input-group: a currency prefix (fh-money__currency) or a select (fh-money__select), a text input with inputmode=decimal, and a hidden input with data-fh-money-value",
       "script": "money.js",
-      "import": "@rascode/firehorse/money",
+      "import": "firehorse/money",
       "posts": "Whole minor units (cents) as a digit string. Without the script the visible input posts what was typed.",
       "options": ["data-currency", "data-minor", "data-locale", "data-allow-negative"],
       "slots": {"ref": "schema/composition.json#/families/FLD/slots", "keys": ["label", "currency", "input", "error", "hint"], "prose": {"label": "label", "currency": "currency", "input": "input", "error": "error (fh-field__error)", "hint": "hint (fh-field__hint)"}},

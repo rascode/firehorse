@@ -8,7 +8,7 @@
     "lib": ["ES2022", "DOM"],
     "skipLibCheck": true,
     "paths": {
-      "@rascode/firehorse/datatable": ["../dist/datatable.d.ts"]
+      "firehorse/datatable": ["../dist/datatable.d.ts"]
     },
     "baseUrl": "."
   },

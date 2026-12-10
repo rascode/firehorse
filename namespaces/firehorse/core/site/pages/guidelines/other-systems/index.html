@@ -41,7 +41,7 @@
         <div class="fh-vcluster">
           <figure class="fh-code">
             <figcaption><span>app.css</span></figcaption>
-            <pre><code>@import "@rascode/firehorse/tailwind.css";
+            <pre><code>@import "firehorse/tailwind.css";
 @import "tailwindcss";</code></pre>
           </figure>
           <ol class="fh-steps">
@@ -77,9 +77,9 @@
         <div class="fh-vcluster">
           <figure class="fh-code">
             <figcaption><span>globals.css</span></figcaption>
-            <pre><code>@import "@rascode/firehorse/tailwind.css";
+            <pre><code>@import "firehorse/tailwind.css";
 @import "tailwindcss";
-@import "@rascode/firehorse/shadcn.css";
+@import "firehorse/shadcn.css";
 
 /* keep shadcn's @custom-variant and @theme inline blocks;
    delete the :root and .dark colour blocks it generated */</code></pre>
@@ -102,9 +102,9 @@
         <div class="fh-vcluster">
           <figure class="fh-code">
             <figcaption><span>app.tsx</span></figcaption>
-            <pre><code>import "@rascode/firehorse";
-import "@rascode/firehorse-react/src/firehorse-react.css";
-import { Button, Dialog, DialogTrigger, DialogContent } from "@rascode/firehorse-react";
+            <pre><code>import "firehorse";
+import "firehorse-react/src/firehorse-react.css";
+import { Button, Dialog, DialogTrigger, DialogContent } from "firehorse-react";
 
 &lt;Dialog&gt;
   &lt;DialogTrigger asChild&gt;&lt;Button&gt;Open&lt;/Button&gt;&lt;/DialogTrigger&gt;
@@ -112,7 +112,7 @@ import { Button, Dialog, DialogTrigger, DialogContent } from "@rascode/firehorse
 &lt;/Dialog&gt;</code></pre>
           </figure>
           <ol class="fh-steps">
-            <li><b>Install the adapter</b><p><code>npm i @rascode/firehorse @rascode/firehorse-react</code>. It brings <code>radix-ui</code> with it; the core Firehorse package never depends on Radix.</p></li>
+            <li><b>Install the adapter</b><p><code>npm i firehorse firehorse-react</code>. It brings <code>radix-ui</code> with it; the core Firehorse package never depends on Radix.</p></li>
             <li><b>What's included</b><p>Dialog (modal, sheet, float), DropdownMenu, ContextMenu, Popover, Tooltip, Tabs, Accordion, Select, Switch, Checkbox and Toast, plus Button, Chip, Icon, Avatar and the side navigation.</p></li>
             <li><b>Your own Radix parts</b><p>Already using Radix directly? Put the Firehorse class for the part on the Radix element (for example <code>fh-menu</code> on <code>DropdownMenu.Content</code>) and it takes the Firehorse look.</p></li>
           </ol>

@@ -53,8 +53,8 @@
  *                      A page that cancels the submit and saves itself
  *                      removes data-dirty (section and sidecar) once it has.
  *
- *   import "@rascode/firehorse/sidecar";
- *   import { openSidecar, closeSidecar } from "@rascode/firehorse/sidecar";
+ *   import "firehorse/sidecar";
+ *   import { openSidecar, closeSidecar } from "firehorse/sidecar";
  */
 
 const ATTR = "data-sidecar";

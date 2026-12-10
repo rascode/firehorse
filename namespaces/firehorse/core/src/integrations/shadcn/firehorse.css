@@ -4,9 +4,9 @@
  * In your globals.css, after `@import "tailwindcss";` and in place of the :root and .dark
  * colour blocks shadcn generated:
  *
- *   @import "@rascode/firehorse/tailwind.css";   (first, if you also want fh- utilities)
+ *   @import "firehorse/tailwind.css";   (first, if you also want fh- utilities)
  *   @import "tailwindcss";
- *   @import "@rascode/firehorse/shadcn.css";     ← this file
+ *   @import "firehorse/shadcn.css";     ← this file
  *
  * It points shadcn's theme variables at Firehorse tokens, so shadcn components wear the
  * active Firehorse theme. Firehorse tokens follow the colour scheme on their own, so .dark

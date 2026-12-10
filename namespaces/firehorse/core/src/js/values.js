@@ -1,6 +1,6 @@
 // Firehorse data display contract: one way to show a value, everywhere.
 //
-//   import { resolveValue, textOf } from "@rascode/firehorse/values";
+//   import { resolveValue, textOf } from "firehorse/values";
 //   resolveValue({ key: "state", semanticType: "status" }, "cell");
 //   // → { shape: "option", row: "option.status", variant: "dot", id: "VAL-1.1", group: "VAL-1", ... }
 //   textOf({ key: "state", semanticType: "status" }, "active");   // → "Active" (CSV, aria-label, copy, search)

@@ -1,6 +1,6 @@
 /**
  * Firehorse SideNav — collapsible two-level sidebar (NAV-5 Sidenav).
- * Style from @rascode/firehorse sidenav.css; behavior here (expand, flyout, a11y).
+ * Style from firehorse sidenav.css; behavior here (expand, flyout, a11y).
  *
  *   <SideNav aria-label="Main">
  *     <SideNavSection …>

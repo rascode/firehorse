@@ -47,7 +47,7 @@
  *      and keyboard steps on .fh-sidebar demos.
  *
  *   <script type="module" src="https://firehorse.design/firehorse.js"></script>
- *   or: import "@rascode/firehorse/js";
+ *   or: import "firehorse/js";
  */
 const ready = (fn) =>
   document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", fn, { once: true }) : fn();

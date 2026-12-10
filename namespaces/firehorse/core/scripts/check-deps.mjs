@@ -3,7 +3,7 @@
  * Dependency gate. Fails (exit 1) when a Firehorse package declares a dependency that is not
  * approved in dependencies.json, when an approved package shows up in a package it isn't
  * approved for, or when src imports CSS or code from outside Firehorse (Firehorse's own
- * @rascode/firehorse paths are fine; src/integrations bridges may import what dependencies.json
+ * firehorse paths are fine; src/integrations bridges may import what dependencies.json
  * lists for them). Run by the build.
  */
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
@@ -38,7 +38,7 @@ for (const file of walk(join(root, "src"))) {
   const rel = relative(root, file);
   const bridge = /^src\/integrations\/([^/]+)\//.exec(rel)?.[1];
   const outside = (spec) =>
-    !/^\.{1,2}\//.test(spec) && !spec.startsWith("node:") && !/^@rascode\/firehorse(\/|$)/.test(spec) &&
+    !/^\.{1,2}\//.test(spec) && !spec.startsWith("node:") && !/^firehorse(\/|$)/.test(spec) &&
     !(bridge && (integrations[bridge] ?? []).includes(spec));
   if (file.endsWith(".css")) {
     for (const m of text.matchAll(/@import\s+(?:url\()?\s*["']?([^"')\s;]+)/g)) {

@@ -1,6 +1,6 @@
 // Firehorse page templates → search and social metadata (schema/page-templates.json).
 //
-//   import { resolvePage } from "@rascode/firehorse/page-templates";
+//   import { resolvePage } from "firehorse/page-templates";
 //   const out = resolvePage({ site, template: "service", page: { path, title, description, ... } });
 //
 // The template sets the defaults: Schema.org page type, the main entity it infers from the content,

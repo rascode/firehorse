@@ -7,9 +7,9 @@
     "namespaces/firehorse/core"
   ],
   "scripts": {
-    "build": "npm run build -w @rascode/firehorse",
-    "test": "npm test -w @rascode/firehorse",
-    "lint": "npm run lint -w @rascode/firehorse"
+    "build": "npm run build -w firehorse",
+    "test": "npm test -w firehorse",
+    "lint": "npm run lint -w firehorse"
   },
   "engines": {
     "node": ">=22"

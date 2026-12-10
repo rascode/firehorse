@@ -1,7 +1,7 @@
 # Text fold (content)
 
 Long text folds to a few lines with a Show all / Show less button. Held until Helm makes FOL live; its specimen
-reads this file. CSS: `src/components/content/fold.css`. Script: `src/js/fold.js` (`@rascode/firehorse/fold`).
+reads this file. CSS: `src/components/content/fold.css`. Script: `src/js/fold.js` (`firehorse/fold`).
 
 ### FOL · Text fold
 
@@ -18,7 +18,7 @@ through a mask, so the fade is always the surface the fold sits on. The toggle i
 </div>
 ```
 
-Load `@rascode/firehorse/fold` (`/fold.js` on a page). It adds `fh-fold--js` (the clamp only applies with it), shows
+Load `firehorse/fold` (`/fold.js` on a page). It adds `fh-fold--js` (the clamp only applies with it), shows
 the toggle only when the text is taller than the clamp (measured on load, when the width changes, after fonts load,
 and on `fh:fold-refresh` dispatched on or in a fold), sets `data-fits` on short text, and on click sets `data-open`,
 `aria-expanded` and the label. Without the script the text is shown in full and the toggle stays hidden. A fold with

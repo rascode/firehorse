@@ -11,7 +11,7 @@
  *   - remembers the choice in localStorage under the one key "fh-app-side"
  *   - toggles on Cmd+B or Ctrl+B (not while typing in a field)
  *
- *   import { initAppShell } from "@rascode/firehorse/src/js/app-shell.js";
+ *   import { initAppShell } from "firehorse/src/js/app-shell.js";
  *
  * The package exports map does not name this file (admin stays held).
  * The build still copies it to dist/app-shell.js.

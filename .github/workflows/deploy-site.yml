@@ -15,7 +15,7 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: npm test
       # The whole site: docs pages, The Stable, email previews and generated JSON-LD.
-      - run: npm run site -w @rascode/firehorse
+      - run: npm run site -w firehorse
       - name: Deploy to Cloudflare Workers (static assets)
         working-directory: namespaces/firehorse/core
         run: npx wrangler@4 deploy

@@ -31,7 +31,7 @@
  * (a frame, data-label on its top start and data-note on its bottom end, holding fh-exploded__part boxes and an
  * fh-exploded__rail dimension on its start side), or any live part on the base plate.
  * Selected: the callout with aria-pressed="true". Without script the markup's pressed callout is the selected layer;
- * exploded-view.js (@rascode/firehorse/exploded-view) adds click-to-select on callouts and plates, and the arrow keys.
+ * exploded-view.js (firehorse/exploded-view) adds click-to-select on callouts and plates, and the arrow keys.
  * Motion: only the motion contract: the lift and the callout on --fh-duration-enter and --fh-ease-spring, the dim and
  * the fills on --fh-duration-enter and --fh-ease-expo-out, the callout line on --fh-duration-reveal and
  * --fh-ease-expo-out, the sweep on --fh-duration-scene and --fh-ease-glide. Under reduced motion it is still: the

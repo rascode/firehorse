@@ -13,7 +13,7 @@ or pane it is placed in, not to the viewport.
 
 `fold.css` clamps long text (a chat message, a long reply, a note) to
 `--fh-fold-lines` lines, 6 by default, with a ghost Show all / Show less
-button. The clamp only applies once `fold.js` (`@rascode/firehorse/fold`)
+button. The clamp only applies once `fold.js` (`firehorse/fold`)
 sets `.fh-fold--js`; without it the text is shown in full. The script shows
 the button only when the text is taller than the clamp. Agent notes:
 `agent/components/fold.md`.

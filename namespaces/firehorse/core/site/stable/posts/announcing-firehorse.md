@@ -152,9 +152,9 @@ Copy any component from [the site](/stacks/): every demo copies its markup and I
 
 `npm i https://firehorse.design/npm/firehorse-1.1.0.tgz`
 
-`import "@rascode/firehorse";`
+`import "firehorse";`
 
-No build step? One `<link>` to [firehorse.css](/firehorse.css) works too. React teams can add `@rascode/firehorse-react`.
+No build step? One `<link>` to [firehorse.css](/firehorse.css) works too. React teams can add `firehorse-react`.
 
 ![Get started](../img/card-07.webp)
 

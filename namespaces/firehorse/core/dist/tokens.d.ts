@@ -1,4 +1,4 @@
-/** Firehorse 1.0.0-beta.11 — CSS custom property names. Generated. tokens.json is the same set in the W3C Design Tokens format (2025.10). */
+/** Firehorse 1.0.0-beta.1 — CSS custom property names. Generated. tokens.json is the same set in the W3C Design Tokens format (2025.10). */
 export type FirehorseToken =
   | "--fh-gray-1000"
   | "--fh-gray-950"

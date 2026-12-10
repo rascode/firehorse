@@ -2,8 +2,8 @@
  * Firehorse for reveal.js — https://firehorse.design/media/#slide-layouts
  *
  *   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@6/dist/reveal.css">
- *   <link rel="stylesheet" href="@rascode/firehorse/dist/firehorse.min.css">
- *   <link rel="stylesheet" href="@rascode/firehorse/dist/reveal.css">   ← this file, last
+ *   <link rel="stylesheet" href="firehorse/dist/firehorse.min.css">
+ *   <link rel="stylesheet" href="firehorse/dist/reveal.css">   ← this file, last
  *
  *   <div class="reveal"><div class="slides">
  *     <section class="fh-canvas fh-slide fh-slide--title" data-tone="accent">…</section>

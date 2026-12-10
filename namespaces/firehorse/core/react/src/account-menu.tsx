@@ -1,6 +1,6 @@
 /**
  * Firehorse AccountMenu (PRF-2): the profile picker's menu on the new look. A popover of rows (the sidebar's recipe) under an
- * identity row; a row with details opens its panel inside the same menu. Style from @rascode/firehorse
+ * identity row; a row with details opens its panel inside the same menu. Style from firehorse
  * profile-picker.css; the behaviour (slide, keys, focus) from dist/account-menu.js, which this file loads.
  *
  *   <button className="fh-profile" popovertarget="me" style={{ anchorName: "--me" }}>…</button>
@@ -19,9 +19,9 @@
  * Firehorse knows nothing about who is signed in: the host fills the identity, the rows and the panels.
  */
 import * as React from "react";
-import "@rascode/firehorse/account-menu";
-import { accountNowParts, accountNowValue, initAccountMenu } from "@rascode/firehorse/account-menu";
-import type { AccountPanelDetail } from "@rascode/firehorse/account-menu";
+import "firehorse/account-menu";
+import { accountNowParts, accountNowValue, initAccountMenu } from "firehorse/account-menu";
+import type { AccountPanelDetail } from "firehorse/account-menu";
 
 export type { AccountPanelDetail };
 type Tone = "sky" | "teal" | "lime" | "amber" | "orange" | "accent" | "rose" | "fuchsia" | "violet" | "neutral";

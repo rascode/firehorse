@@ -45,7 +45,7 @@ writeFileSync(join(out, "index.html"), `<!doctype html>
   <header class="fh-section-head"><div>
     <p class="fh-label">Firehorse · email</p>
     <h1 class="fh-h2">Email templates, drawn from the themes</h1>
-    <p class="fh-subtitle-1">The same palette, type and lines as the site, rendered as inline-styled tables so they hold up in every inbox. Light by default, dark where the client supports it. <code>import { leadNotification } from "@rascode/firehorse/email"</code></p>
+    <p class="fh-subtitle-1">The same palette, type and lines as the site, rendered as inline-styled tables so they hold up in every inbox. Light by default, dark where the client supports it. <code>import { leadNotification } from "firehorse/email"</code></p>
   </div></header>
   ${templates.map(([id, name]) => `<h2 class="fh-h5">${esc(name)}</h2>
   <div class="fh-grid" style="--fh-grid-min: 22rem; --fh-gap: var(--fh-space-7)">

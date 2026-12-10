@@ -28,7 +28,7 @@ let css = `/*
  *
  *   <i class="fh-icon fh-icon--search" aria-hidden="true"></i>
  *
- * Optional: import "@rascode/firehorse/icons.css" alongside the core.
+ * Optional: import "firehorse/icons.css" alongside the core.
  * Social marks are generic glyphs; follow each platform's brand rules.
  */
 @layer fh.components {

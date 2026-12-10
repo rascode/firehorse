@@ -11,7 +11,7 @@
  *   duration, temporal, options, files, flags: the metric variant the grid names (count, relative, duration)
  * A field that the grid leaves out of the metric context (text, a status) names its variant: display: { metric: "line" }.
  *
- *   import { metricTile } from "@rascode/firehorse/metrics";
+ *   import { metricTile } from "firehorse/metrics";
  *   metricTile({ key: "revenue", semanticType: "fiat_amount", currency: "USD" }, 48210,
  *     { label: "Revenue · 30 d", icon: "dollar-sign", tone: "lime", previous: 43000, sub: "vs September" });
  *   <div data-fh-metric><script type="application/json">{ "field": {…}, "value": 48210, "label": "Revenue" }</script></div>

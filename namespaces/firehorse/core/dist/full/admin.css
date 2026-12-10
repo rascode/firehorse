@@ -6,8 +6,8 @@
  * Shipped as its own entry so public sites don't carry it. Load it after
  * firehorse.css:
  *
- *   @import "@rascode/firehorse/css";
- *   @import "@rascode/firehorse/admin.css";
+ *   @import "firehorse/css";
+ *   @import "firehorse/admin.css";
  *
  * Everything sits in the existing fh.* layers and uses Firehorse tokens
  * only. Built for Helm, the Rascode admin; each piece has an ADM ID.

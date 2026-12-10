@@ -7,7 +7,7 @@
  * part (renderValue, the data display contract), every menu is the Display menu (DRP-4.2), the column display menu
  * is column-menu.js. Nothing here restyles a part.
  *
- *   import { TableSurface } from "@rascode/firehorse/table-surface";
+ *   import { TableSurface } from "firehorse/table-surface";
  *   const t = new TableSurface(el, { id: "pipeline", title: "Client pipeline", eyebrow: "Organizations",
  *     icon: "briefcase", tone: "sky", primary: "org", level: "data", fields, rows });
  *   <section data-fh-table-surface><script type="application/json">{ …the same config… }</script></section>

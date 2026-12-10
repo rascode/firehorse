@@ -28,8 +28,8 @@
  * where minor is a string of digits ("" when empty), kept as a string so no
  * amount passes through a float.
  *
- *   import "@rascode/firehorse/money";
- *   import { initMoney, parseMinor, formatMinor } from "@rascode/firehorse/money";
+ *   import "firehorse/money";
+ *   import { initMoney, parseMinor, formatMinor } from "firehorse/money";
  */
 
 const FIELD = "[data-fh-money]";

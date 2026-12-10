@@ -310,7 +310,7 @@ function codeSection(u, no) {
   const toks = (p.tokens?.list ?? []);
   const named = toks.filter((t) => t.w3c), rest = toks.filter((t) => !t.w3c);
   const html = `<!-- ${u.primary.id} · ${u.primary.name} -->\n${u.markupText}`;
-  const tsx = `import { ${Comp} } from "@rascode/firehorse/react";\n\n<${Comp}${u.defaultTone && u.toned ? ` tone="${u.defaultTone}"` : ""}>${esc(u.primaryLabel)}</${Comp}>`;
+  const tsx = `import { ${Comp} } from "firehorse/react";\n\n<${Comp}${u.defaultTone && u.toned ? ` tone="${u.defaultTone}"` : ""}>${esc(u.primaryLabel)}</${Comp}>`;
   const css = u.cssRule ? `/* the rule ${u.name} ships with */\n${u.cssRule}` : `/* ${u.name} has no rule of its own: it is composed from the parts it places */`;
   const pad = (s, w) => s + " ".repeat(Math.max(1, w - s.length));
   const w = Math.max(20, ...toks.map((t) => t.token.length + valueOf(t.token).length + 4));

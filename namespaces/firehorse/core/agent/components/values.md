@@ -3,8 +3,8 @@
 One rulebook for drawing a single value (a status, a person, an amount, a file) the same way in every part
 and from every endpoint. Plan: platform `platform/docs/relays/2026-11-14-data-display-contract-plan.md`.
 
-- **Rules (machine):** `schema/display-rules.json` (`@rascode/firehorse/schema/display-rules.json`)
-- **Function:** `resolveValue(field, context, mode)` and `textOf(field, value)` in `@rascode/firehorse/values`
+- **Rules (machine):** `schema/display-rules.json` (`firehorse/schema/display-rules.json`)
+- **Function:** `resolveValue(field, context, mode)` and `textOf(field, value)` in `firehorse/values`
 - **Field list:** `schema/semantic-types.json` (published from `devops.semantic_types`; every type has `display.shape`, and `display.optionSet` for options)
 - **Option sets:** `schema/option-sets.json` (published from `devops.option_sets`, migration 435), one entry per set, checked by `schema/option-sets.schema.json`
 - **Shared shapes:** `schema/option-set.schema.json`, `schema/entity.schema.json`
@@ -29,7 +29,7 @@ endpoint ──► FIELD ──► RULE GRID ──► VALUE PART ──► SURF
 ## How to use it (agents)
 
 ```js
-import { resolveValue } from "@rascode/firehorse/values";
+import { resolveValue } from "firehorse/values";
 
 const field = { key: "state", semanticType: "status", optionSet: "relay.status" };
 const r = resolveValue(field, "cell");           // read in a datatable row

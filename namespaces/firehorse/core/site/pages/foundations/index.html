@@ -474,7 +474,7 @@
           <h2 id="icons-title" class="fh-h2">183 icons that take the color and size of their text</h2>
           <p class="fh-subtitle-2">Lucide glyphs as CSS masks in an optional stylesheet. One class drops an icon into a chip, a heading, a button, a table header or a tile, and it inherits <code>currentColor</code> and <code>font-size</code>, so it always matches. Click an icon to copy its markup.</p>
         </div>
-        <code class="site-config-code">import "@rascode/firehorse/icons.css"</code>
+        <code class="site-config-code">import "firehorse/icons.css"</code>
       </header>
       <div class="fh-grid site-icon-uses" style="--fh-grid-min: 14rem; --fh-grid-max-cols: 4">
         <div class="site-demo"><div class="site-demo__stage fh-vcluster fh-vcluster--sm"><p class="fh-label">In chips</p><div class="fh-chips fh-chips--wrap"><span class="fh-chip fh-chip--tone" data-tone="sky"><i class="fh-icon fh-icon--bot" aria-hidden="true"></i>Agents</span><span class="fh-chip fh-chip--solid" data-tone="lime"><i class="fh-icon fh-icon--circle-check" aria-hidden="true"></i>Live</span><span class="fh-chip fh-chip--underline" data-tone="amber"><i class="fh-icon fh-icon--calendar" aria-hidden="true"></i>Today</span></div></div></div>
@@ -526,7 +526,7 @@
 import { readFileSync } from "node:fs";
 import StyleDictionary from "style-dictionary";
 
-const dir = "node_modules/@rascode/firehorse/dist/";
+const dir = "node_modules/firehorse/dist/";
 const read = (f) =&gt; JSON.parse(readFileSync(dir + f, "utf8"));
 const { modifiers } = read("tokens.resolver.json");
 

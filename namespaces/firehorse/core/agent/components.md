@@ -1,6 +1,6 @@
 # Firehorse — component markup
 
-> Canonical markup for every Firehorse component, v1.0.0-beta.11. Generated from the
+> Canonical markup for every Firehorse component, v1.0.0-beta.1. Generated from the
 > live demos on https://firehorse.design — copy these exactly, then change
 > the copy. Rules live in [system.md](system.md).
 
@@ -2636,7 +2636,7 @@ States, on its page at `#state-<key>` with sub-ID `MLN.<key>`: `default`, `selec
 
 ### XPL · Exploded view
 
-A part taken apart into its layers, tilted and stacked top to bottom: Tokens, Classes and attributes, Markup, Anatomy, and the Rendered part, solid, at the bottom, with the ghosted layers above it. Each layer has a dot-and-line callout. Pick a callout or a plate and that layer lifts and slides left, a line sweeps across it once, its callout line draws in, a pill on the left names it, and the other layers dim. Every part page draws one. Motion is the motion contract only, and it is still under reduced motion. `exploded-view.js` (`@rascode/firehorse/exploded-view`) adds click-to-select and the arrow keys; without it the pressed callout's layer is shown.
+A part taken apart into its layers, tilted and stacked top to bottom: Tokens, Classes and attributes, Markup, Anatomy, and the Rendered part, solid, at the bottom, with the ghosted layers above it. Each layer has a dot-and-line callout. Pick a callout or a plate and that layer lifts and slides left, a line sweeps across it once, its callout line draws in, a pill on the left names it, and the other layers dim. Every part page draws one. Motion is the motion contract only, and it is still under reduced motion. `exploded-view.js` (`firehorse/exploded-view`) adds click-to-select and the arrow keys; without it the pressed callout's layer is shown.
 
 States, on its page at `#state-<key>` with sub-ID `XPL.<key>`: `default`, `hover` (`:hover`), `focus-visible` (`:focus-visible` or `:focus-within`), `pressed` (`:active` or `[aria-pressed="true"]`), `rtl` (`[dir="rtl"]` or `:dir(rtl)`).
 
@@ -2961,7 +2961,7 @@ States, on its page at `#state-<key>` with sub-ID `LST.<key>`: `default`, `hover
 
 ### FOL · Text fold
 
-Long text (an agent's reply, an update, a note) folds to `--fh-fold-lines` lines (6 by default), the last line fading into whatever surface it sits on, with a ghost Show all / Show less button. `fold.js` (`@rascode/firehorse/fold`) sets the clamp and shows the button only when the text is taller than it, measured on load and when the width changes. Without the script it is plain full text.
+Long text (an agent's reply, an update, a note) folds to `--fh-fold-lines` lines (6 by default), the last line fading into whatever surface it sits on, with a ghost Show all / Show less button. `fold.js` (`firehorse/fold`) sets the clamp and shows the button only when the text is taller than it, measured on load and when the width changes. Without the script it is plain full text.
 
 States, on its page at `#state-<key>` with sub-ID `FOL.<key>`: `default`, `closed` (`[aria-expanded="false"]` or `[data-state="closed"]`). Missing (no CSS yet): `focus-visible`, `expanded`.
 
@@ -2993,7 +2993,7 @@ States, on its page at `#state-<key>` with sub-ID `FOL.<key>`: `default`, `close
 
 ### IMS · Image stack
 
-Images that belong together sit as one card with the next two peeking out behind it and a count on its corner. Point at the stack, tab into it, or tap it once on a phone, and the cards fan out in a row to the right, floating over what sits there so nothing moves. Click a card to open the viewer: the full image, its details, a count and previous / next (arrow keys too). `image-stack.js` (`@rascode/firehorse/image-stack`) adds the tap and the viewer; without it the stack still opens on hover and focus and each card links to its image.
+Images that belong together sit as one card with the next two peeking out behind it and a count on its corner. Point at the stack, tab into it, or tap it once on a phone, and the cards fan out in a row to the right, floating over what sits there so nothing moves. Click a card to open the viewer: the full image, its details, a count and previous / next (arrow keys too). `image-stack.js` (`firehorse/image-stack`) adds the tap and the viewer; without it the stack still opens on hover and focus and each card links to its image.
 
 States, on its page at `#state-<key>` with sub-ID `IMS.<key>`: `default`, `hover` (`:hover`), `focus-visible` (`:focus-visible` or `:focus-within`), `disabled` (`:disabled` or `[disabled]` or `[aria-disabled="true"]`), `expanded` (`[open]` or `[aria-expanded="true"]` or `[data-state="open"]`), `rtl` (`[dir="rtl"]` or `:dir(rtl)`).
 

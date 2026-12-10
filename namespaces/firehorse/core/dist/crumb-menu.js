@@ -31,8 +31,8 @@
  * text. Answers to an older request are dropped. The host filters by q; the script filters only menus with
  * no source.
  *
- *   import "@rascode/firehorse/crumb-menu";
- *   import { initCrumbMenu, openCrumb, closeCrumb, setCrumbRows } from "@rascode/firehorse/crumb-menu";
+ *   import "firehorse/crumb-menu";
+ *   import { initCrumbMenu, openCrumb, closeCrumb, setCrumbRows } from "firehorse/crumb-menu";
  */
 
 const CRUMB = "[data-fh-crumb]";

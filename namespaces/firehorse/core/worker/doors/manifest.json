@@ -25084,7 +25084,7 @@
                           }
                         ],
                         "release": {
-                          "index": "@rascode/firehorse/index.json",
+                          "index": "firehorse/index.json",
                           "version": "1.0.0-beta.1"
                         },
                         "source": "release",

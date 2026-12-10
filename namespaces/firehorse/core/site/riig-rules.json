@@ -12868,7 +12868,7 @@
     }
   ],
   "design_system": {
-    "package": "@rascode/firehorse",
+    "package": "firehorse",
     "bindings": {
       "class_prefix": "fh-",
       "attribute_prefix": "data-fh",

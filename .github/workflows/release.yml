@@ -23,7 +23,10 @@ jobs:
       - name: Publish
         working-directory: namespaces/firehorse/core
         run: |
-          if [[ "${GITHUB_REF_NAME}" == *-* ]]; then TAG=next; else TAG=latest; fi
+          # A prerelease goes to "next", except while no 1.0.0 or later has shipped: then it is the newest real
+          # release, so it takes "latest" (otherwise npm i firehorse would install the 0.0.1 placeholder).
+          stable=$(npm view firehorse@latest version 2>/dev/null || echo 0.0.0)
+          if [[ "${GITHUB_REF_NAME}" == *-* && "${stable%%.*}" -ge 1 ]]; then TAG=next; else TAG=latest; fi
           npm publish --access public --provenance --tag "$TAG"
         env:
           # Only needed for the first publish; after that, switch on trusted publishing

@@ -31,7 +31,7 @@ const head = (title, extra = "") => `<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${title}</title>
-<!-- Paths point into the package (node_modules/@rascode/firehorse/templates/).
+<!-- Paths point into the package (node_modules/firehorse/templates/).
      Moved the file? Use ${site}/firehorse.css instead. The deck's reveal.css is in the full build
      (dist/full/reveal.css, from a git install). -->
 ${fonts}${extra}
