@@ -94,7 +94,10 @@
     },
     "./themes.css": "./dist/themes.css",
     "./themes.json": "./dist/themes.json",
-    "./email": "./src/email/email.js",
+    "./email": {
+      "types": "./dist/types/email/email.d.ts",
+      "default": "./src/email/email.js"
+    },
     "./index.json": "./dist/index.json",
     "./public-api.json": "./public-api.json",
     "./tokens": {
@@ -103,7 +106,10 @@
     },
     "./tokens.json": "./dist/tokens.json",
     "./tokens.resolver.json": "./dist/tokens.resolver.json",
-    "./tokens-dtcg": "./scripts/tokens-dtcg.mjs",
+    "./tokens-dtcg": {
+      "types": "./dist/types/tokens-dtcg/tokens-dtcg.d.mts",
+      "default": "./scripts/tokens-dtcg.mjs"
+    },
     "./agent/*": "./agent/*",
     "./package.json": "./package.json",
     "./js": {
@@ -255,7 +261,8 @@
     "lint": "node scripts/lint.mjs",
     "helm:export": "node scripts/export-riig.mjs && node scripts/export-composition.mjs && node scripts/export-books.mjs && node scripts/export-gates.mjs && node scripts/export-states.mjs && node scripts/export-unit-pages.mjs && node scripts/export-areas.mjs",
     "export:riig": "node scripts/export-riig.mjs && node scripts/gen-guidelines.mjs && node check/export-rules.mjs",
-    "test": "node scripts/build-lock.mjs hold && npm run lint && npm run build && node scripts/verify.mjs && node scripts/verify-adaptive.mjs && node scripts/schema-test.mjs && node scripts/release.mjs --check && node scripts/public-api.mjs --check && node scripts/cdn-link.mjs --check && node scripts/gen-index.mjs --check && node test/composition.test.mjs && node scripts/audit-test.mjs && node test/mcp.test.mjs && node test/release.test.mjs && node test/sections.test.mjs && node scripts/lint-site.mjs && node scripts/levels.mjs --check && node test/specimen.test.mjs && node test/builds.test.mjs && node test/packages.test.mjs && node scripts/value-rules.mjs --check && node test/values.test.mjs && node test/value-facet-rules.test.mjs && node test/gates.test.mjs && node test/state-census.test.mjs && node test/match.test.mjs && node check/check.test.mjs && node test/riig-probes.test.mjs && node test/tokens-dtcg.test.mjs && node test/worker/doors.test.mjs && node scripts/build-lock.mjs release",
+    "test:consumers": "node test/consumers.test.mjs",
+    "test": "node scripts/build-lock.mjs hold && npm run lint && npm run build && node scripts/verify.mjs && node scripts/verify-adaptive.mjs && node scripts/schema-test.mjs && node scripts/release.mjs --check && node scripts/public-api.mjs --check && node scripts/cdn-link.mjs --check && node scripts/size.mjs --check && node scripts/gen-index.mjs --check && node test/composition.test.mjs && node scripts/audit-test.mjs && node test/mcp.test.mjs && node test/release.test.mjs && node test/sections.test.mjs && node scripts/lint-site.mjs && node scripts/levels.mjs --check && node test/specimen.test.mjs && node test/builds.test.mjs && node test/packages.test.mjs && node test/package-lint.test.mjs && node scripts/value-rules.mjs --check && node test/values.test.mjs && node test/value-facet-rules.test.mjs && node test/gates.test.mjs && node test/state-census.test.mjs && node test/match.test.mjs && node check/check.test.mjs && node test/riig-probes.test.mjs && node test/tokens-dtcg.test.mjs && node test/worker/doors.test.mjs && node scripts/build-lock.mjs release",
     "prepublishOnly": "npm test && node scripts/gen-index.mjs",
     "site": "node scripts/levels.mjs --check && node scripts/gen-horse.mjs && node scripts/gen-index.mjs && node scripts/agent-docs.mjs && node scripts/patterns-docs.mjs && node scripts/templates.mjs && node scripts/site.mjs --check && node scripts/unit-page-check.mjs && node scripts/stable.mjs && node scripts/email-previews.mjs && node scripts/pack-site.mjs && node scripts/not-found.mjs && node scripts/schema.mjs $(node scripts/pages.mjs --dist) --write && node scripts/release.mjs --links",
     "deploy:site": "npm test && node scripts/build-lock.mjs hold deploy:site && npm run site && pnpm dlx wrangler@4 deploy && node scripts/build-lock.mjs release",
@@ -271,6 +278,7 @@
     "private-check": "node scripts/private-check.mjs"
   },
   "devDependencies": {
+    "@arethetypeswrong/core": "^0.18.5",
     "@cloudflare/workers-oauth-provider": "^1.4.0",
     "@modelcontextprotocol/sdk": "^1.32.2",
     "@modelcontextprotocol/server": "2.4.0",
@@ -287,6 +295,7 @@
     "lucide-static": "^0.469.0",
     "marked": "^18.4.1",
     "playwright": "^1.56.1",
+    "publint": "^0.3.25",
     "style-dictionary": "^5.8.0",
     "typescript": "^7.0.2",
     "zod": "^4.6.7"
