@@ -1,22 +1,56 @@
 {
   "name": "firehorse-react",
-  "version": "0.1.0",
+  "version": "1.0.0-beta.2",
   "description": "Optional React components for Firehorse: Radix primitives for behavior, Firehorse classes for style.",
   "license": "MIT",
   "type": "module",
-  "main": "./src/index.tsx",
-  "types": "./src/index.tsx",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
   "exports": {
     ".": {
-      "types": "./src/index.tsx",
-      "default": "./src/index.tsx"
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./firehorse-react.css": "./dist/firehorse-react.css",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "sideEffects": [
+    "*.css"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json && cp src/firehorse-react.css dist/",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "prepublishOnly": "npm run build"
+  },
+  "peerDependencies": {
+    "firehorse": ">=1.0.0-beta.1",
+    "react": ">=18",
+    "react-dom": ">=18"
+  },
+  "peerDependenciesMeta": {
+    "firehorse": {
+      "optional": true
     }
   },
-  "files": ["dist", "src"],
-  "sideEffects": false,
-  "scripts": { "build": "tsc -p tsconfig.json", "typecheck": "tsc -p tsconfig.json --noEmit" },
-  "peerDependencies": { "firehorse": ">=1.0.0-beta.1", "react": ">=18", "react-dom": ">=18" },
-  "peerDependenciesMeta": { "firehorse": { "optional": true } },
-  "dependencies": { "radix-ui": "^1.4.0" },
-  "devDependencies": { "firehorse": "workspace:*", "@types/react": "^19.0.0", "@types/react-dom": "^19.0.0", "react": "^19.0.0", "react-dom": "^19.0.0", "typescript": "^5.6.0" }
+  "dependencies": {
+    "radix-ui": "^1.4.0"
+  },
+  "devDependencies": {
+    "firehorse": "^1.0.0-beta.1",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "typescript": "^5.6.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rascode/firehorse.git",
+    "directory": "namespaces/firehorse/core/react"
+  },
+  "homepage": "https://firehorse.design"
 }

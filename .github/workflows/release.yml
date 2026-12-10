@@ -18,17 +18,27 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps chromium
       - run: npm test
-      - name: Tag matches package.json
-        run: test "v$(node -p "require('./namespaces/firehorse/core/package.json').version")" = "${GITHUB_REF_NAME}"
-      - name: Publish
-        working-directory: namespaces/firehorse/core
+      - name: Tag matches every package version
         run: |
+          for pkg in namespaces/firehorse/core namespaces/firehorse/core/react; do
+            v=$(node -p "require('./$pkg/package.json').version")
+            test "v$v" = "${GITHUB_REF_NAME}" || { echo "::error::$pkg is $v, tag is ${GITHUB_REF_NAME}"; exit 1; }
+          done
+      - name: Publish firehorse and firehorse-react
+        run: |
+          # Both packages share one version and ship from one tag. A package whose version is already on npm is
+          # skipped, so a rerun after a partial failure publishes only what is missing.
           # A prerelease goes to "next", except while no 1.0.0 or later has shipped: then it is the newest real
           # release, so it takes "latest" (otherwise npm i firehorse would install the 0.0.1 placeholder).
-          stable=$(npm view firehorse@latest version 2>/dev/null || echo 0.0.0)
-          if [[ "${GITHUB_REF_NAME}" == *-* && "${stable%%.*}" -ge 1 ]]; then TAG=next; else TAG=latest; fi
-          npm publish --access public --provenance --tag "$TAG"
+          for pkg in namespaces/firehorse/core namespaces/firehorse/core/react; do
+            name=$(node -p "require('./$pkg/package.json').name")
+            version=$(node -p "require('./$pkg/package.json').version")
+            if npm view "$name@$version" version >/dev/null 2>&1; then echo "$name@$version is already on npm"; continue; fi
+            stable=$(npm view "$name@latest" version 2>/dev/null || echo 0.0.0)
+            if [[ "$version" == *-* && "${stable%%.*}" -ge 1 ]]; then TAG=next; else TAG=latest; fi
+            (cd "$pkg" && npm publish --access public --provenance --tag "$TAG")
+          done
         env:
-          # Only needed for the first publish; after that, switch on trusted publishing
-          # for this repo in the package's npm settings and delete the NPM_TOKEN secret.
+          # Trusted publishing (no token) covers a package once it exists on npm and lists this workflow as its
+          # trusted publisher. A brand-new package needs NPM_TOKEN for its first publish only.
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

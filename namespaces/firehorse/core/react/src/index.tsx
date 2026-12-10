@@ -23,7 +23,7 @@ export {
   type SideNavItemProps,
   type SideNavFlyoutProps,
   type NavBadgeProps,
-} from "./sidenav";
+} from "./sidenav.js";
 export {
   CrumbTrail,
   AreaCrumb,
@@ -33,7 +33,7 @@ export {
   type RecordCrumbProps,
   type CrumbRow,
   type CrumbGroup,
-} from "./crumb-trail";
+} from "./crumb-trail.js";
 export {
   AccountMenu,
   AccountIdentity,
@@ -49,14 +49,14 @@ export {
   type AccountNowPeriod,
   type AccountNowFact,
   type AccountNowLink,
-} from "./account-menu";
+} from "./account-menu.js";
 export {
   ImageField,
   type ImageFieldProps,
   type ImageFieldValue,
   type ImageFieldChange,
   type ImageFieldKind,
-} from "./image-field";
+} from "./image-field.js";
 export {
   Sidebar,
   resolveMetricDisplay,
@@ -69,7 +69,7 @@ export {
   type SidebarSide,
   type SidebarRenderLink,
   type SidebarLinkProps,
-} from "./sidebar";
+} from "./sidebar.js";
 
 type Tone = "sky" | "teal" | "lime" | "amber" | "orange" | "accent" | "rose" | "fuchsia" | "violet" | "neutral";
 const cx = (...c: Array<string | false | undefined | null>) => c.filter(Boolean).join(" ");
@@ -433,7 +433,7 @@ export {
   type ToastOptions,
   type ToastAction,
   type ToastTone,
-} from "./toaster";
+} from "./toaster.js";
 
 /* —— Themes ——
  * A theme is the whole look in one attribute: <html data-fh-theme="friesian">.

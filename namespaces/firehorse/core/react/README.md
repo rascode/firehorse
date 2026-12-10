@@ -11,7 +11,7 @@ npm i firehorse firehorse-react
 ```tsx
 import "firehorse";
 import "firehorse/icons.css";
-import "firehorse-react/src/firehorse-react.css";
+import "firehorse-react/firehorse-react.css";
 import { Button, Dialog, DialogTrigger, DialogContent, DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem } from "firehorse-react";
 
 <Dialog>
