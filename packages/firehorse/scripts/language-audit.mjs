@@ -1,6 +1,6 @@
 // Design language audit. Plain Node, no dependency.
 // node scripts/language-audit.mjs            summary
-// node scripts/language-audit.mjs --write    also writes design/language/audit.md
+// node scripts/language-audit.mjs --write    also writes docs/design/language/audit.md at the repo root
 // node scripts/language-audit.mjs --json     raw breach rows
 // Exit code is always 0. This is a report, not a gate.
 import { readFileSync, writeFileSync, readdirSync, statSync, mkdirSync } from "node:fs";
@@ -866,7 +866,7 @@ function main() {
   });
   if (wantWrite) {
     const md = render(files, familyOrder, ledger.issued, titles, breaches, forks, sharedFiles.sort());
-    const dest = join(root, "design", "language", "audit.md");
+    const dest = join(root, "../../docs/design/language/audit.md");
     mkdirSync(dirname(dest), { recursive: true });
     writeFileSync(dest, md);
   }
@@ -880,7 +880,7 @@ function main() {
     }))));
   } else {
     console.log(summary(files, familyOrder, ledger.issued, titles, breaches));
-    if (wantWrite) console.log("wrote design/language/audit.md");
+    if (wantWrite) console.log("wrote docs/design/language/audit.md");
   }
 }
 

@@ -1,6 +1,6 @@
 // Unit page template from the canvas (Helm idea #237, relay plan R5, built by Claude 2026-11-28).
 // Source of truth: the live canvas "Firehorse · Level pages", boards "02 Segments · Family page template · Chip ·
-// 1 of 2" and "· 2 of 2" (repo copies in design/level-pages/live/). The markup below follows those boards section by
+// 1 of 2" and "· 2 of 2" (repo copies in docs/design/level-pages/live/ at the repo root). The markup below follows those boards section by
 // section; every class is the board's own with the cv- prefix, styled by site/templates-canvas.css (each rule notes its
 // board and section; site/templates-canvas.ledger.md lists them for R8). Every value comes from the unit's data
 // (unitPage(id), the same object that writes <path>/<ID>.json) and from its real Firehorse markup: the board drew a

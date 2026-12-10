@@ -8,7 +8,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const dist = path.resolve(here, "../../../site/dist/segments/chip");
+const dist = path.resolve(here, "../../../../packages/firehorse/site/dist/segments/chip");
 const readUnit = (p) => JSON.parse(readFileSync(path.join(dist, p), "utf8"));
 const fam = readUnit("CHP.json");
 const groups = [readUnit("kinds/CHP-1.json"), readUnit("parts/CHP-2.json"), readUnit("chip-cards/CHP-3.json")];
@@ -491,7 +491,7 @@ const PROP_WORDS = {
 const uses = (t) => t.uses.map((u) => u.split(" ")).map(([part, prop]) => ({ part, prop, sel: PART[part] ?? `.fh-chip__${part}` }));
 // tokens.css is a real file: each token's value as firehorse.css first declares it, under :root,
 // then each part's rule reading them, one declaration a line.
-const fhCss = readFileSync(path.resolve(here, "../../../dist/full/firehorse.css"), "utf8");
+const fhCss = readFileSync(path.resolve(here, "../../../../packages/firehorse/dist/full/firehorse.css"), "utf8");
 const tokenValue = (token) => new RegExp(`(?:^|[\\s;{])${token}:\\s*([^;]+);`).exec(fhCss)?.[1].replace(/\s+/g, " ").trim();
 const rootLines = tokenRows.map((t) => [t.token, tokenValue(t.token)]).filter(([, val]) => val).map(([token, val]) => `  ${token}: ${val};`);
 const partRule = (part) => `${PART[part]} {\n${tokenRows.flatMap((t) => uses(t).filter((u) => u.part === part).map((u) => `  ${u.prop}: var(${t.token});`)).join("\n")}\n}`;
@@ -515,7 +515,7 @@ ${optGrid}${sectionCode("levers", "firehorse.components.tokens.get")}</section>`
 // ── 02 copy it, paste it, it works ────────────────────────────────────────
 // Every file a chip needs, in one panel under its own header: the markup, the component, the
 // family's CSS and the tokens it reads, each read from its source. Then the tokens table.
-const coreFile = (p) => readFileSync(path.resolve(here, "../../..", p), "utf8");
+const coreFile = (p) => readFileSync(path.resolve(here, "../../../../packages/firehorse", p), "utf8");
 const chipHtml = `<link rel="stylesheet" href="firehorse.css">\n\n${heroMarkup}`;
 const reactSrc = coreFile("react/src/index.tsx");
 const reactLine = (re) => reactSrc.split("\n").find((l) => re.test(l));

@@ -94,6 +94,6 @@ Every component has a stable ID: `CHP-1.3` always means "filled chip with an ico
 
 ## Contributing and license
 
-Report bugs and ideas in [GitHub issues](https://github.com/rascode/firehorse/issues). To work on Firehorse itself, read [CONTRIBUTING.md](https://github.com/rascode/firehorse/blob/main/packages/firehorse/CONTRIBUTING.md). From the repo root, `npm install` and `npm test` build and check everything.
+Report bugs and ideas in [GitHub issues](https://github.com/rascode/firehorse/issues). To work on Firehorse itself, read [CONTRIBUTING.md](https://github.com/rascode/firehorse/blob/main/.github/CONTRIBUTING.md). From the repo root, `npm install` and `npm test` build and check everything.
 
 [MIT](https://github.com/rascode/firehorse/blob/main/LICENSE) © Rascode. Firehorse Pro carries its own license; see [firehorse.design/licensing](https://firehorse.design/licensing/).
