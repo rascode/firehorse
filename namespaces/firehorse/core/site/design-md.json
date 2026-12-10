@@ -1,0 +1,142 @@
+{
+  "note": "Exported from Helm by handbooks.mts export firehorse/design-md; edit the document in Helm, never this file.",
+  "file": {
+    "repo": "rascode/firehorse",
+    "path": "namespaces/firehorse/core/DESIGN.md",
+    "standard": "Google Labs DESIGN.md format",
+    "standard_version": "alpha",
+    "standard_url": "https://github.com/google-labs-code/design.md/blob/main/docs/spec.md",
+    "name": "Firehorse",
+    "description": "A dark-first, container-native CSS design system: components size to the box they sit in, every color pair passes WCAG AA in light and dark, and every rule is written down and checked on every build."
+  },
+  "document": {
+    "app": "firehorse",
+    "slug": "design-md",
+    "version": 1,
+    "review_status": "approved",
+    "content_hash": "74e8a00ece7ad3fb9e450f251bcc169d18f765fba8898b2c36e63bceb760ce32",
+    "approved_at": "2026-12-10T21:53:30.534Z"
+  },
+  "sections": [
+    {
+      "key": "overview",
+      "position": 1,
+      "heading": "Overview",
+      "prose": "Firehorse is a dark-first CSS design system for sites and apps that people and AI coding agents build together. It is quiet and engineered: ink on charcoal, mono caps for chrome, etched rules instead of filled boxes, and one ember accent per view. It is dense where data lives and spacious where reading happens.\n\nThree ideas carry it. Components respond to the container they sit in, not the screen, so a card is right in a sidebar and in a hero alike. Tokens come in three tiers (primitives, semantic roles, component knobs), and components read only the semantic roles, so a theme changes the roles and everything follows. Every rule is written down as a RIIG rule (Rascode Infrastructure and Interface Guide) and checked on every build, so an agent can follow the same rules a person does.",
+      "data": {
+        "source": "package"
+      },
+      "omitted_reason": null
+    },
+    {
+      "key": "colors",
+      "position": 2,
+      "heading": "Colors",
+      "prose": "The palette is neutral first: a warm gray ramp from canvas to text, with color reserved for meaning. Dark is the default scheme and light is its pair; every role has both values, and every text pair passes WCAG AA in each.\n\n- **Primary:** the fill of the main call to action: the text color itself, so light ink on the dark scheme and dark ink on the light one, with on-primary text on it.\n- **Accent (ember):** the single highlighted action in a view, never more than one.\n- **Canvas, surface and raised surface:** the page and the layers on it, separated by etched rules rather than shadows.\n- **Text, muted and subtle:** three steps of emphasis for body copy, metadata and hints.\n- **Tones (sky, teal, lime, amber, orange, rose, fuchsia, violet):** category color, set with data-tone on any element so everything inside follows.\n- **Status (success, warning, danger, live):** state, never decoration.",
+      "data": {
+        "source": "tokens:semantic.color"
+      },
+      "omitted_reason": null
+    },
+    {
+      "key": "typography",
+      "position": 3,
+      "heading": "Typography",
+      "prose": "Type is one ladder of sizes and a set of named roles. Body text and small text sit on fixed steps; display sizes and headings are fluid and grow with the container, not the screen. The sm group gives each fluid role's size in a narrow (20rem) container and the lg group its size in a wide (80rem) one; in between the size scales smoothly.\n\n- **Display and headings:** the system sans, heavy and tight, in sentence case.\n- **Body:** the system sans at 16px with relaxed leading for long reading.\n- **Labels, overlines and meta:** mono, uppercase, widely tracked; for chrome only.\n- **Code, figures and stats:** mono with tabular numerals so numbers line up.",
+      "data": {
+        "source": "type:roles"
+      },
+      "omitted_reason": null
+    },
+    {
+      "key": "layout",
+      "position": 4,
+      "heading": "Layout",
+      "prose": "Pages are frames, and every direct child of a frame is a slot: a query container that sits on the content column. Components size to their slot with container queries; screen breakpoints are never used for layout. Content runs to 87.5rem, and slots fall into width tiers from a narrow rail to the full width.\n\nSpace is chosen by relationship, not by number: bound (parts of one thing), related, grouped, grouped-wide, sectioned and separated, with matching insets for controls, tiles, cards and the page. Density (compress, standard, spacious) moves every gap and inset one step at once. The spacing tokens below are the standard-density values.",
+      "data": {
+        "source": "tokens:space"
+      },
+      "omitted_reason": null
+    },
+    {
+      "key": "elevation",
+      "position": 5,
+      "heading": "Elevation & Depth",
+      "prose": "Depth comes from tonal layers and etched lines, not shadows. The default card is an etched outline on the canvas, with no fill and no shadow; solid cards step up to the raised surface. Shadows are kept for things that float above the page: menus, popovers, dialogs and toasts, plus the elevated card style a theme can choose. A card lever (etched, solid, elevated, outline, glass, minimal, tonal) changes every card at once.",
+      "data": {
+        "source": "tokens:shadow"
+      },
+      "omitted_reason": null
+    },
+    {
+      "key": "shapes",
+      "position": 6,
+      "heading": "Shapes",
+      "prose": "Corners are small and engineered: 3px on buttons and inputs, 7px on menus, drawers and solid cards, and full rounding only for pills, avatars and dots. The default etched card is square. One radius lever (default, sharp, soft, round) moves every corner together, so a brand changes the shape language in one place.",
+      "data": {
+        "source": "tokens:radius"
+      },
+      "omitted_reason": null
+    },
+    {
+      "key": "motion",
+      "position": 7,
+      "heading": "Motion",
+      "prose": "Motion is quick and understated. A control answers within 150ms; a surface that opens decelerates into place and closes faster than it opened. Content that reveals on scroll is visible with animation off, and every animation sits inside prefers-reduced-motion: no-preference. Only transform and opacity animate.",
+      "data": {
+        "source": "tokens:motion",
+        "purposes": {
+          "state-change": {
+            "ease": "standard",
+            "about": "hover, press and selection on a control",
+            "duration": "fast"
+          },
+          "surface-exit": {
+            "ease": "in",
+            "about": "the same surfaces closing",
+            "duration": "fast"
+          },
+          "content-enter": {
+            "ease": "expo-out",
+            "about": "content revealed as it scrolls into view",
+            "duration": "enter"
+          },
+          "surface-enter": {
+            "ease": "out",
+            "about": "a menu, popover or dialog opening",
+            "duration": "base"
+          }
+        }
+      },
+      "omitted_reason": null
+    },
+    {
+      "key": "voice",
+      "position": 8,
+      "heading": "Voice & Content Strategy",
+      "prose": "- **Tone of voice:** plain, direct and specific. The first sentence gives the answer; an example from the reader's own data beats a description.\n- **Capitalization:** sentence case for body text, headings and buttons. Mono uppercase is for chrome only: labels, eyebrows, calls to action and navigation.\n- **Terminology:** one name per thing, kept everywhere. A short code appears only beside its full name, as CHP (chips).\n- **Button and action labels:** a verb that names the outcome (\"Save changes\", \"Book a call\"), never \"OK\" or \"Submit\".\n- **Empty, loading and error states:** say what belongs here and how to add it; an error says what failed and the one next step.\n- **Numbers, dates and units:** tabular numerals in tables and stats; no emoji in interface chrome.",
+      "data": null,
+      "omitted_reason": null
+    },
+    {
+      "key": "components",
+      "position": 9,
+      "heading": "Components",
+      "prose": "Every component family has a stable three-letter ID (CHP is chips, BTN buttons, TIR pricing tiers), with a number for a group and a dot for a variant (CHP-1.3). IDs are never reused. Each family's canonical markup, with every group and variant, is in its own file; read only the files for what you build, keep the classes and structure, and change only the content. The table lists every public family with its file.",
+      "data": {
+        "source": "index:families"
+      },
+      "omitted_reason": null
+    },
+    {
+      "key": "dos_and_donts",
+      "position": 10,
+      "heading": "Do's and Don'ts",
+      "prose": "These are Firehorse's RIIG rules, grouped by tier. Each is checked on every build, and npx firehorse-cli check page.html runs the same checks on your page.",
+      "data": {
+        "source": "riig:rules"
+      },
+      "omitted_reason": null
+    }
+  ]
+}

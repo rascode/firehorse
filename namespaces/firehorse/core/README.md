@@ -78,6 +78,8 @@ All seven ship from one release with one version. Add the others only when you n
 
 ## For agents
 
+**Firehorse ships a [`DESIGN.md`](https://github.com/rascode/firehorse/blob/main/namespaces/firehorse/core/DESIGN.md)** in Google's open DESIGN.md format: the whole design system in one file (colors, type, layout, shapes, motion, voice, every component and every rule), with the real token values. Any agent or design tool that reads DESIGN.md reads Firehorse, and Google's own checker passes it on every build.
+
 Connect the MCP server, and your agent looks up real components and tokens instead of inventing markup. In Claude Code: `claude mcp add firehorse -- npx -y firehorse-mcp`. Other clients run `npx -y firehorse-mcp`.
 
 Every component has a stable ID: `CHP-1.3` always means "filled chip with an icon". An agent reads [`agent/system.md`](https://github.com/rascode/firehorse/blob/main/namespaces/firehorse/core/agent/system.md) first, looks the ID up in [`agent/index.md`](https://github.com/rascode/firehorse/blob/main/namespaces/firehorse/core/agent/index.md), and opens only that family's file. [firehorse.design/llms.txt](https://firehorse.design/llms.txt) maps the rest.
@@ -85,7 +87,7 @@ Every component has a stable ID: `CHP-1.3` always means "filled chip with an ico
 ## More
 
 - **Browsers:** Chrome and Edge 123+, Firefox 128+, Safari 17.5+. `firehorse/compat.css` reaches back to Chrome 108, Firefox 115 and Safari 16.4.
-- **Size:** `firehorse.min.css` is about 84 kB gzipped with every public component; the themes add 6 kB.
+- **Size:** `firehorse.min.css` is 84 kB gzipped with every public component; the themes add 6 kB.
 - **Rules:** the [Rascode Infrastructure and Interface Guide (RIIG)](https://firehorse.design/guidelines/) holds the 80 rules, each citing its standard.
 - **What never changes without a major version:** [PUBLIC-API.md](https://github.com/rascode/firehorse/blob/main/namespaces/firehorse/core/PUBLIC-API.md).
 - **Firehorse Pro** adds calendar pickers, a board and key fields, in early access at [firehorse.design/pro](https://firehorse.design/pro/).

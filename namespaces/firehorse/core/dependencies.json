@@ -255,6 +255,33 @@
       "role": "runtime-tooling",
       "why": "Decodes and escapes HTML entities in text and attributes (scripts/dom.mjs)",
       "url": "https://github.com/fb55/entities"
+    },
+    {
+      "name": "publint",
+      "in": [
+        "core"
+      ],
+      "role": "test",
+      "why": "Lints each packed tarball: package.json fields, exports and files agree with what ships (test/package-lint.test.mjs). Dev only",
+      "url": "https://github.com/publint/publint"
+    },
+    {
+      "name": "@arethetypeswrong/core",
+      "in": [
+        "core"
+      ],
+      "role": "test",
+      "why": "Checks that every JavaScript entry point of each packed tarball resolves to its code and its types (test/package-lint.test.mjs). Dev only",
+      "url": "https://github.com/arethetypeswrong/arethetypeswrong.github.io"
+    },
+    {
+      "name": "@google/design.md",
+      "in": [
+        "core"
+      ],
+      "role": "test",
+      "why": "Google's DESIGN.md linter: checks the generated DESIGN.md's format, token values and references (test/design-md.test.mjs). Dev only",
+      "url": "https://github.com/google-labs-code/design.md"
     }
   ],
   "integrations": {

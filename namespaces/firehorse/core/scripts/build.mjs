@@ -155,6 +155,11 @@ for (const f of readdirSync(join(src, "js"))) {
   const { declareJs } = await import("./declare-js.mjs");
   const untyped = readdirSync(join(src, "js")).filter((f) => f.endsWith(".js") && !readdirSync(join(src, "js")).includes(f.replace(/\.js$/, ".d.ts")));
   for (const d of declareJs(untyped.map((f) => join(dist, f)))) sizes[basename(d)] = statSync(d).size;
+  // The two package entry points that are not in src/js: firehorse/email and firehorse/tokens-dtcg. Their types go to
+  // dist/types/<name>/ with the modules they import, and package.json names them as each entry's types.
+  rmSync(join(dist, "types"), { recursive: true, force: true });
+  declareJs([join(src, "email/email.js")], join(dist, "types/email"));
+  declareJs([join(root, "scripts/tokens-dtcg.mjs")], join(dist, "types/tokens-dtcg"));
 }
 
 // —— Tokens: W3C Design Tokens format 2025.10 (tokens.json + tokens.resolver.json), and the flat map by CSS variable ——

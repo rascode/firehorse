@@ -4,11 +4,11 @@
 // node_modules/.bin; each add-on is imported by its public names and type-checked from a TypeScript file.
 // Dependencies come from the npm cache that npm ci filled. Run after the build: node test/packages.test.mjs
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { stage } from "../scripts/pack-site.mjs";
+import { packAll } from "./pack.mjs";
 import { tscBin } from "../scripts/stage-tools.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -18,14 +18,8 @@ const tmp = mkdtempSync(join(tmpdir(), "fh-packages-"));
 const npm = (args, cwd) => execFileSync("npm", args, { cwd, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] });
 
 try {
-  // Pack: firehorse from its staged public copy, the command packages from their folders (prepack stages their code).
-  const tarballs = join(tmp, "tarballs");
-  mkdirSync(tarballs);
-  const staged = join(tmp, "firehorse");
-  stage(staged);
-  const ADDONS = ["tokens", "js", "data"];
-  for (const dir of [staged, ...["cli", "mcp", ...ADDONS].map((p) => join(root, "..", p))]) npm(["pack", "--pack-destination", tarballs, "--silent"], dir);
-  const tgz = readdirSync(tarballs).map((f) => join(tarballs, f));
+  // Pack them the way npm publish does.
+  const tgz = Object.values(packAll(tmp, ["firehorse-cli", "firehorse-mcp", "firehorse-tokens", "firehorse-js", "firehorse-data"]));
   expect(tgz.length === 6, `packed ${tgz.length} tarballs, not 6`);
 
   // Install them into an empty project.
@@ -72,7 +66,7 @@ try {
   // firehorse-tokens, firehorse-js and firehorse-data: no dependencies, and every public name resolves to a file
   // that is in the tarball, with its types.
   const installed = (name) => join(app, "node_modules", name);
-  for (const name of ADDONS.map((p) => `firehorse-${p}`)) {
+  for (const name of ["firehorse-tokens", "firehorse-js", "firehorse-data"]) {
     const pkg = JSON.parse(readFileSync(join(installed(name), "package.json"), "utf8"));
     expect(!pkg.dependencies && !pkg.bin, `${name} has dependencies or commands`);
     for (const [key, target] of Object.entries(pkg.exports)) {
