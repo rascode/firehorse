@@ -56,7 +56,7 @@ Rules:
       </div>
 
       <div class="site-demo site-anchor" id="c-mcp" style="margin-block-start: var(--fh-gap-separated)">
-        <div class="site-demo__head"><h3>MCP server</h3><p>Phase 1 free guide tools over stdio: list and search the Index, fetch markup and tokens, read the agent rules, compose a page. No network. Install the package, then point Claude Code, Claude Desktop or Cursor at <code>npx firehorse-mcp</code>.</p></div>
+        <div class="site-demo__head"><h3>MCP server</h3><p>Phase 1 free guide tools over stdio: list and search the Index, fetch markup and tokens, read the agent rules, compose a page. No network. Point Claude Code, Claude Desktop or Cursor at <code>npx -y firehorse-mcp</code>; npx fetches the firehorse-mcp package the first time.</p></div>
         <div class="site-demo__stage" data-demo>
 <figure class="fh-window site-terminal">
   <div class="fh-window__bar"><span>mcp.json</span><button class="fh-button fh-button--ghost" type="button" data-copy="#mcp-config">Copy</button></div>
@@ -96,7 +96,7 @@ Rules:
           </figure>
           <figure class="site-window site-terminal">
             <div class="site-window__bar"><span>terminal</span><button class="fh-button fh-button--ghost" type="button" data-copy="#schema-cmd" style="margin-inline-start: auto">Copy</button></div>
-            <div class="site-window__body"><pre class="site-pre"><code><span id="schema-cmd">npx firehorse-schema dist/index.html --write</span>
+            <div class="site-window__body"><pre class="site-pre"><code><span id="schema-cmd">npx firehorse-cli schema dist/index.html --write</span>
 
 ✓ dist/index.html: Organization, WebSite,
   SoftwareSourceCode, FAQPage, Service
@@ -139,7 +139,7 @@ Rules:
             </details>
             <details name="fh-faq">
               <summary>Does it handle Schema.org structured data?</summary>
-              <p>Yes. Add data-schema to breadcrumbs, FAQs, pricing, service cards, steps, people or articles, then run npx firehorse-schema --write. It builds the JSON-LD from the page and checks that the two match.</p>
+              <p>Yes. Add data-schema to breadcrumbs, FAQs, pricing, service cards, steps, people or articles, then run npx firehorse-cli schema --write. It builds the JSON-LD from the page and checks that the two match.</p>
             </details>
           </div>
         </div>

@@ -1,13 +1,15 @@
-// Starts firehorse-mcp over stdio and calls every phase-1 tool. Run: node test/mcp.test.mjs [package root]
-// With a root (builds.test.mjs passes the staged public package) the server runs from there, as in an npm
+// Starts firehorse-mcp over stdio and calls every phase-1 tool. Run: node test/mcp.test.mjs [installed firehorse-mcp folder]
+// With a folder (packages.test.mjs passes the firehorse-mcp it installed from tarballs) the server runs from there, as in an npm
 // install, where match_component has only the public site/match-data.json.
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js";
 import { dirname, join, resolve } from "node:path";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync, realpathSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
-const root = process.argv[2] ? resolve(process.argv[2]) : join(dirname(fileURLToPath(import.meta.url)), "..");
+const installed = process.argv[2] ? resolve(process.argv[2]) : null;
+// The firehorse data the server reads: this repo's core, or the firehorse package installed beside firehorse-mcp.
+const root = installed ? realpathSync(join(installed, "../firehorse")) : join(dirname(fileURLToPath(import.meta.url)), "..");
 const publicOnly = !existsSync(join(root, "site/gates.json"));
 const errors = [];
 const expect = (ok, msg) => { if (!ok) errors.push(msg); };
@@ -19,8 +21,9 @@ const parse = (result) => {
 
 const transport = new StdioClientTransport({
   command: process.execPath,
-  args: [join(root, "mcp/server.mjs")],
-  cwd: root,
+  // Installed: through the npm link in node_modules/.bin, the way npx starts it.
+  args: [installed ? join(installed, "../.bin/firehorse-mcp") : join(root, "mcp/server.mjs")],
+  cwd: installed ?? root,
   stderr: "pipe",
 });
 const client = new Client({ name: "firehorse-mcp-test", version: "0.0.0" });

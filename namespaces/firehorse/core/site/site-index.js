@@ -23,7 +23,7 @@ const clean = (html) => {
 const classesOf = (html) => [...new Set([...html.matchAll(/class="([^"]*)"/g)].flatMap((m) => m[1].split(/\s+/)).filter((c) => /^fh-/.test(c) && !/^fh-icon--/.test(c)))];
 const txt = (el) => (el?.textContent ?? "").replace(/\s+/g, " ").trim();
 // data-fh: copied markup carries the Firehorse reference on each component root, so pages built
-// from it can be audited (npx firehorse-audit) and read by agents. Same rule as scripts/fh-tag.mjs.
+// from it can be audited (npx firehorse-cli audit) and read by agents. Same rule as scripts/fh-tag.mjs.
 // Never a component's root (layout, type, utilities); index.json lists them as nonRoot, this is the fallback.
 let NON_ROOT = new Set(["fh-vcluster", "fh-hcluster", "fh-grid", "fh-auto-grid", "fh-split", "fh-frame", "fh-container", "fh-section", "fh-center", "fh-cover", "fh-switcher", "fh-sidebar", "fh-page", "fh-full", "fh-bento", "fh-label", "fh-h1", "fh-h2", "fh-h5", "fh-subtitle-1", "fh-display-2", "fh-body", "fh-body-sm", "fh-meta", "fh-code", "fh-muted", "fh-subtle", "fh-tabular", "fh-nowrap", "fh-sr-only", "fh-prose", "fh-overline", "fh-roll", "fh-badge", "fh-dl", "fh-close", "fh-section-head"]);
 let OWNERS = {};
@@ -131,7 +131,7 @@ function payload(e) {
     parts ? "Markup, one block per variant:" : "Markup:",
     markup,
     "",
-    `Agent: use Firehorse ${e.id} exactly as marked up above. Keep its classes, structure and data-fh references (they connect the page to the Firehorse Index; audit with npx firehorse-audit); change only the text, links and images. Look up ${e.id} in ${BASE}/agent/index.md and follow ${BASE}/agent/system.md. Load ${BASE}/firehorse.css.`,
+    `Agent: use Firehorse ${e.id} exactly as marked up above. Keep its classes, structure and data-fh references (they connect the page to the Firehorse Index; audit with npx firehorse-cli audit); change only the text, links and images. Look up ${e.id} in ${BASE}/agent/index.md and follow ${BASE}/agent/system.md. Load ${BASE}/firehorse.css.`,
   ].filter((l, i, a) => l !== "" || a[i - 1] !== "").join("\n");
 }
 async function copyEntry(e) {

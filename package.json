@@ -5,7 +5,9 @@
   "license": "MIT",
   "workspaces": [
     "namespaces/firehorse/core",
-    "namespaces/firehorse/core/react"
+    "namespaces/firehorse/core/react",
+    "namespaces/firehorse/cli",
+    "namespaces/firehorse/mcp"
   ],
   "scripts": {
     "build": "npm run build -w firehorse && npm run build -w firehorse-react",

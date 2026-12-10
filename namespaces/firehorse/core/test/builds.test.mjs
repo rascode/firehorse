@@ -8,6 +8,7 @@ import { join, dirname, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import { plan, classesIn, markupClasses, heldPackagePath, areaSheets, AREAS } from "../scripts/builds.mjs";
 import { stage } from "../scripts/pack-site.mjs";
+import { copiedFiles } from "../scripts/stage-tools.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const errors = [];
@@ -139,13 +140,10 @@ const matchText = existsSync(join(dir, "site/match-data.json")) ? readFileSync(j
 const heldFamilies = JSON.parse(read("site/gates.json")).components.filter((c) => c.status !== "live");
 const named = heldFamilies.filter((h) => new RegExp(`\\b${h.id}\\b`).test(matchText) || matchText.includes(`"${h.name}"`));
 expect(!named.length, `tarball site/match-data.json names held families: ${named.map((h) => h.id).join(" ")}`);
-// firehorse-match and the MCP test, run from the tarball's contents alone.
-const cliRun = JSON.parse(execFileSync(process.execPath, [join(dir, "scripts/match.mjs"), "entity_reference", "--many", "--json"], { cwd: dir, encoding: "utf8" }));
-expect(cliRun.matches[0]?.id === "DTB", `tarball firehorse-match entity_reference --many ranks ${cliRun.matches[0]?.id} first, not DTB`);
-let mcpPublic = "";
-try { mcpPublic = execFileSync(process.execPath, [join(root, "test/mcp.test.mjs"), dir], { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }); }
-catch (e) { expect(false, `mcp.test.mjs on the tarball's contents: ${(e.stderr || e.stdout || e.message).trim()}`); }
-expect(/from the public match data alone/.test(mcpPublic), "mcp.test.mjs on the tarball's contents did not run on the public match data");
+// The tarball ships no command code: the commands are firehorse-cli and firehorse-mcp (test/packages.test.mjs).
+expect(!pkg.bin, "the firehorse package.json names commands (bin); they ship in firehorse-cli and firehorse-mcp");
+expect(!pkg.dependencies || !Object.keys(pkg.dependencies).length, `the firehorse package has dependencies: ${Object.keys(pkg.dependencies ?? {}).join(" ")}`);
+for (const tool of ["../cli", "../mcp"]) for (const f of copiedFiles(JSON.parse(read(`${tool}/package.json`)))) expect(!listed.includes(f), `tarball has command code ${f}`);
 rmSync(dir, { recursive: true, force: true });
 
 // The public site (release.test.mjs builds it into site/dist) serves the public CSS and the chrome sheet.

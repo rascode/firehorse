@@ -36,10 +36,10 @@
  *                   [--all] [--json] [--limit n] [--gates file] [--riig file] [--data file]
  */
 import { existsSync, readFileSync, realpathSync } from "node:fs";
-import { dirname, join, resolve } from "node:path";
+import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+import { root } from "./package-root.mjs";
 
 export const MATCH_POLICY = "required_facets_all_match; optional_boost_only";
 export const COLLECTION_FACET = "composites.kind.collection";

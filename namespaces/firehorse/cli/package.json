@@ -1,0 +1,70 @@
+{
+  "name": "firehorse-cli",
+  "version": "1.0.0-beta.2",
+  "description": "Firehorse commands: check a draft against the RIIG rules, audit a site, match components to semantic types, build themes, export media and write Schema.org data.",
+  "license": "MIT",
+  "author": "Rascode (https://rascode.dev)",
+  "homepage": "https://firehorse.design",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rascode/firehorse.git",
+    "directory": "namespaces/firehorse/cli"
+  },
+  "bugs": "https://github.com/rascode/firehorse/issues",
+  "keywords": [
+    "firehorse",
+    "cli",
+    "design-system",
+    "lint",
+    "themes",
+    "schema-org"
+  ],
+  "type": "module",
+  "bin": {
+    "firehorse-cli": "bin/firehorse-cli.mjs",
+    "firehorse-check": "check/cli.mjs",
+    "firehorse-audit": "scripts/audit.mjs",
+    "firehorse-match": "scripts/match.mjs",
+    "firehorse-theme": "scripts/gen-themes.mjs",
+    "firehorse-export": "scripts/export-media.mjs",
+    "firehorse-schema": "scripts/schema.mjs"
+  },
+  "files": [
+    "bin",
+    "check/check.mjs",
+    "check/cli.mjs",
+    "scripts/audit.mjs",
+    "scripts/conformance.mjs",
+    "scripts/export-media.mjs",
+    "scripts/gen-themes.mjs",
+    "scripts/linters/checks.mjs",
+    "scripts/linters/css-context.mjs",
+    "scripts/linters/tests-of.mjs",
+    "scripts/match.mjs",
+    "scripts/package-root.mjs",
+    "scripts/read-index.mjs",
+    "scripts/schema.mjs",
+    "scripts/type-scale.mjs",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "stage": "node ../core/scripts/stage-tools.mjs .",
+    "prepack": "npm run stage"
+  },
+  "dependencies": {
+    "firehorse": "^1.0.0-beta.2",
+    "node-html-parser": "^7.0.1"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "peerDependencies": {
+    "playwright": ">=1.40"
+  },
+  "peerDependenciesMeta": {
+    "playwright": {
+      "optional": true
+    }
+  }
+}

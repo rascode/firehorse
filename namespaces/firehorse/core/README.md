@@ -117,13 +117,13 @@ Copy the markup for any component from [firehorse.design/components](https://fir
 
 ## Agents
 
-**The MCP server ships inside the `firehorse` package.** There is no separate MCP package on npm yet. Connect the server, and your agent looks up real components and tokens instead of inventing markup. In Claude Code, run:
+**The MCP server is its own package, `firehorse-mcp`.** Connect the server, and your agent looks up real components and tokens instead of inventing markup. In Claude Code, run:
 
 ```sh
-claude mcp add firehorse -- npx -y -p firehorse firehorse-mcp
+claude mcp add firehorse -- npx -y firehorse-mcp
 ```
 
-Other MCP clients run the same command: `npx -y -p firehorse firehorse-mcp`. The server offers ten MCP tools, among them `get_component` (exact markup for any ID), `get_tokens`, `compose_page`, `match_component` (finds the component for a semantic type) and `check` (reviews a draft before you commit it).
+Other MCP clients run the same command: `npx -y firehorse-mcp`. The server offers ten MCP tools, among them `get_component` (exact markup for any ID), `get_tokens`, `compose_page`, `match_component` (finds the component for a semantic type) and `check` (reviews a draft before you commit it).
 
 **Every component has a stable ID.** `CHP-1.3` always means "filled chip with an icon", so people and agents name a component instead of describing it.
 
@@ -138,18 +138,24 @@ Other MCP clients run the same command: `npx -y -p firehorse firehorse-mcp`. The
 
 ## Commands
 
-Install `firehorse`, then run each command with `npx`. Without a local install, run `npx -p firehorse <command>`.
+The commands are their own package, `firehorse-cli`, so installing `firehorse` adds only the CSS and its data. Run any command without installing it first:
+
+```sh
+npx firehorse-cli check draft.html
+```
+
+Or add `firehorse-cli` to your project with `npm i -D firehorse-cli`, and each command runs by its own name, for example `npx firehorse-check draft.html`.
 
 | Command | What the command does |
 | --- | --- |
-| `firehorse-mcp` | Starts the MCP server for your agent |
 | `firehorse-check draft.html` | Checks markup or CSS against the RIIG rules before you commit |
 | `firehorse-audit https://your-site.com` | Lists the parts of a site that use Firehorse, the parts that don't, and the fixes |
 | `firehorse-match` | Finds the components that can show a semantic type |
 | `firehorse-theme theme.json` | Builds a theme from one file and rejects any color that fails contrast |
 | `firehorse-schema page.html` | Writes and validates Schema.org structured data |
+| `firehorse-export page.html` | Saves every canvas on a page as a PNG (needs Playwright) |
 
-Every command, `firehorse-mcp` included, is a command inside the `firehorse` package, not a package of its own. Running `npx firehorse-mcp` without `-p firehorse` fails, because npm has no package by that name. Separate `firehorse-cli` and `firehorse-mcp` packages are planned, not published, so the CSS install can stay small later.
+The MCP server is the `firehorse-mcp` package (see Agents).
 
 ## Features
 

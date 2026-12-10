@@ -47,11 +47,12 @@
  *   --limit <n>      findings shown per kind (default 12)
  */
 import { readFileSync, writeFileSync, readdirSync, statSync, existsSync } from "node:fs";
-import { dirname, join, relative } from "node:path";
+import { join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parse } from "node-html-parser";
 
-const here = dirname(fileURLToPath(import.meta.url));
+import { root } from "./package-root.mjs";
+
 const args = process.argv.slice(2);
 const flag = (n) => args.includes(n);
 const opt = (n, d) => { const i = args.indexOf(n); return i >= 0 && args[i + 1] ? args[i + 1] : d; };
@@ -133,7 +134,7 @@ const declOf = (html) => {
 };
 for (const page of pages) page.decl = declOf(page.html);
 const declared = pages.map((p) => p.decl).find((d) => d?.key || d?.href) ?? null;
-const localIndex = [join(here, "../dist/index.json"), join(process.cwd(), "node_modules/firehorse/dist/index.json")].find(existsSync);
+const localIndex = [join(root, "dist/index.json"), join(process.cwd(), "node_modules/firehorse/dist/index.json")].find(existsSync);
 const readIndex = async (src) => (/^https?:\/\//.test(src) ? (await fetch(src, { signal: AbortSignal.timeout(20000) })).json() : JSON.parse(readFileSync(src, "utf8")));
 const EXPECT = opt("--expect", "").toLowerCase() || null;
 async function loadIndex() {
