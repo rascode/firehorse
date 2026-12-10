@@ -187,16 +187,21 @@ export const familyValues = (files = [], id = "") => {
   return [...knobs.values()].sort((a, b) => a.name.localeCompare(b.name)).map((k) => ({ name: k.name, def: /var\(--_/.test(k.def) ? "follows the family" : k.def.replace(/^var\((--fh-[\w-]+)\)$/, "$1"), sets: [...k.sets].slice(0, 4) }));
 };
 
-// Agent notes: the family's entry in agent/components.md (### ID · Name, up to the next heading).
-let agentCache;
-// A family with its own agent doc (agent/components/<name>.md, such as values.md for VAL) is read there too, under the same
-// heading, so a held family's specimen still has its notes (agent/components.md lists public families only).
+// Agent notes: the opening of the family's own agent file, agent/families/<id>.md (its note, states, layer and
+// classes, up to its first group heading). A family with a hand-written agent doc (agent/components/<name>.md, such as
+// values.md for VAL) is read there under "### ID · Name", so a held family's specimen still has its notes (the
+// families folder holds public families only).
 let ownDocs;
+export const agentFile = (id) => `agent/families/${id.split("-")[0].toLowerCase()}.md`;
 export const agentEntry = (id) => {
-  agentCache ??= existsSync(join(root, "agent/components.md")) ? readFileSync(join(root, "agent/components.md"), "utf8") : "";
+  const file = join(root, agentFile(id));
+  if (!id.includes("-") && existsSync(file)) {
+    const body = readFileSync(file, "utf8").replace(/^# [^\n]*\n+(?:> [^\n]*\n+)?/, "");
+    return body.split(/^## /m)[0].trim();
+  }
   ownDocs ??= existsSync(join(root, "agent/components")) ? readdirSync(join(root, "agent/components")).filter((n) => n.endsWith(".md")).map((n) => readFileSync(join(root, "agent/components", n), "utf8")) : [];
   const re = new RegExp(`^### ${id} · [^\\n]*\\n([\\s\\S]*?)(?=^##+ |(?![\\s\\S]))`, "m");
-  for (const text of [agentCache, ...ownDocs]) { const m = text.match(re); if (m) return m[1].trim(); }
+  for (const text of ownDocs) { const m = text.match(re); if (m) return m[1].trim(); }
   return "";
 };
 export const mdToHtml = (md) => md.split(/(```html\n[\s\S]*?\n```)/).filter((s) => s.trim()).map((s) => {
@@ -419,7 +424,7 @@ ${values.map((v) => `            <tr><td><code>${esc(v.name)}</code></td><td><co
         <section class="site-specimen__panel" aria-labelledby="panel-agent" data-specimen-panel="agent">
           <h2 class="fh-h5" id="panel-agent">Agent notes</h2>
           <div class="fh-prose site-specimen__notes">
-            ${notes ? mdToHtml(notes) : `<p>No entry in <code>agent/components.md</code> for ${f.id} in this build.</p>`}
+            ${notes ? mdToHtml(notes) : `<p>No agent file for ${f.id} in this build.</p>`}
           </div>
           <p class="fh-body-sm fh-muted">To ask an agent for it by ID:</p>
             ${asks}

@@ -30,8 +30,8 @@ let out = `# Firehorse — ${noun}
 > ${level.name} by Index ID, v${pkg.version}. Generated from https://firehorse.design/${level.key}/.
 > A ${kind} is a ready-made answer to a common need, built only from the level directly below it
 > (${below.noun ?? below.key}). When a person names a ${kind}, build it from the markup here
-> and change only the content. Rules: [system.md](system.md). Every family's markup:
-> [components.md](components.md).
+> and change only the content. Rules: [system.md](system.md). Every family, with a link to
+> its markup file: [index.md](index.md).
 
 `;
 for (const f of shown) {

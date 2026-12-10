@@ -5,7 +5,7 @@ import { allMain, pages, indexSources } from "./pages.mjs";
 import { releasePages } from "./release.mjs";
 import { plan } from "./builds.mjs";
 import { statesShown } from "./states-section.mjs";
-import { readFileSync, writeFileSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, rmSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -53,9 +53,11 @@ const heldRow = (row) => { const cls = [...row.matchAll(/`(fh-[\w-]+)/g)].map((m
 const pkg = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
 let md = `# Firehorse — component markup
 
-> Canonical markup for every Firehorse component, v${pkg.version}. Generated from the
-> live demos on https://firehorse.design — copy these exactly, then change
-> the copy. Rules live in [system.md](system.md).
+> Markup shared by every Firehorse page, v${pkg.version}: the class index, the page
+> skeleton and demos that belong to no one family. Generated from the live demos on
+> https://firehorse.design; copy them exactly, then change the copy. Each component
+> family's markup is in its own file, \`families/<id>.md\`, listed in [index.md](index.md).
+> Rules live in [system.md](system.md).
 
 ## Class index
 
@@ -146,15 +148,42 @@ Attributes: \`data-tone\` (tone), \`data-fh-scheme\` (light | dark | auto),
 </section>
 \`\`\`
 
-## Components
-
 `;
 md = md.split("\n").filter((l) => !(l.startsWith("| ") && !l.startsWith("| Group") && heldRow(l))).join("\n");
 const write = (b) => `### ${b.id ? b.id + " · " : ""}${b.title}\n\n${b.note ? b.note + "\n\n" : ""}\`\`\`html\n${b.code}\n\`\`\`\n\n`;
-for (const b of familyBlocks) md += write(b);
 if (extra.length) md += `## More markup\n\nDemos on the docs pages that are no Index family or group of their own.\n\n` + extra.map(write).join("");
 writeFileSync(join(root, "agent/components.md"), md);
-console.log(`agent/components.md: ${familyBlocks.length} families, ${fams.reduce((n, f) => n + (f.variants?.length ?? 0), 0)} variants, ${extra.length} more demos`);
+
+// agent/families/<id>.md: one file per public family, so an agent loads only what it builds (CHP is
+// agent/families/chp.md). The family's note and states, then every group and variant with its markup, from the
+// public Index. The folder is rewritten whole, so a family that leaves the public set leaves no file behind.
+const famDir = join(root, "agent/families");
+rmSync(famDir, { recursive: true, force: true });
+mkdirSync(famDir, { recursive: true });
+const familyDoc = (f) => {
+  const b = familyBlocks.find((x) => x.id === f.id);
+  const vById = new Map((f.variants ?? []).map((v) => [v.id, v]));
+  let doc = `# ${f.id} · ${f.name}\n\n> Firehorse v${pkg.version}. Live demo: ${f.url}. Every ID: [index.md](../index.md). Rules: [system.md](../system.md).\n\n`;
+  if (b.note) doc += `${b.note}\n\n`;
+  doc += `Layer: ${f.layer}${f.transparent ? " (transparent)" : ""}.${f.slots?.length ? ` Slots: ${f.slots.map((s) => `\`${s.key}\``).join(" ")}.` : ""}\n\n`;
+  if (f.classes?.length) doc += `Classes: ${f.classes.map((c) => `\`${c}\``).join(" ")}\n\n`;
+  if (!f.groups?.length) return doc + (b.code ? "```html\n" + b.code + "\n```\n" : "");
+  for (const g of f.groups) {
+    doc += `## ${g.id} · ${g.name}\n\n`;
+    if (g.summary) doc += `${strip(g.summary)}\n\n`;
+    if (!g.variants.length) { if (g.markup) doc += "```html\n" + clean(g.markup) + "\n```\n\n"; continue; }
+    for (const id of g.variants) {
+      const v = vById.get(id);
+      doc += `### ${v.id} · ${v.name}\n\n`;
+      const cfg = Object.entries(v.config ?? {}).map(([k, val]) => `\`${k}="${val}"\``).join(" ");
+      if (cfg) doc += `Config on the parent: ${cfg}\n\n`;
+      doc += "```html\n" + clean(v.markup) + "\n```\n\n";
+    }
+  }
+  return doc.replace(/\n+$/, "\n");
+};
+for (const f of fams) writeFileSync(join(famDir, `${f.id.toLowerCase()}.md`), familyDoc(f));
+console.log(`agent/components.md: shared markup, ${extra.length} more demos; agent/families: ${fams.length} files, ${fams.reduce((n, f) => n + (f.variants?.length ?? 0), 0)} variants`);
 
 // agent/schema.md: the Schema.org contract, generated from schema/mappings.json.
 const map = JSON.parse(readFileSync(join(root, "schema/mappings.json"), "utf8"));

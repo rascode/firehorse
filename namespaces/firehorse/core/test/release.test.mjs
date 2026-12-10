@@ -62,16 +62,25 @@ for (const file of ["agent/index.md", "agent/components.md", "agent/patterns.md"
   const text = readFileSync(join(root, file), "utf8");
   for (const id of held) if (named(text, id)) errors.push(`${file} names held family ${id}`);
 }
-// agent/components.md lists every public variant of the Index exactly once, as "<!-- BTN-1.2 · Solid › Tone edge -->",
-// no held ID, and no docs-site (site-*) class.
-const components = readFileSync(join(root, "agent/components.md"), "utf8");
-const commented = [...components.matchAll(/<!-- ([A-Z]{3}-\d+\.\d+) · [^\n]*? -->/g)].map((m) => m[1]);
+// agent/families/<id>.md: one file per public family and no other; together they list every public variant of
+// the Index exactly once, as "### BTN-1.2 · Tone edge", no held ID, and no docs-site (site-*) class.
+const famDir = join(root, "agent/families");
+const famFiles = readdirSync(famDir).filter((n) => n.endsWith(".md"));
+const wantFiles = new Set(index.families.map((f) => `${f.id.toLowerCase()}.md`));
+for (const n of famFiles) if (!wantFiles.has(n)) errors.push(`agent/families/${n} is no public family`);
+for (const n of wantFiles) if (!famFiles.includes(n)) errors.push(`agent/families/${n} is missing`);
+const commented = [];
+for (const n of famFiles) {
+  const text = readFileSync(join(famDir, n), "utf8");
+  for (const id of held) if (named(text, id)) errors.push(`agent/families/${n} names held family ${id}`);
+  commented.push(...[...text.matchAll(/^### ([A-Z]{3}-\d+\.\d+) · /gm)].map((m) => m[1]));
+  for (const m of text.matchAll(/\sclass="([^"]*)"/g)) for (const c of m[1].split(/\s+/)) if (c.startsWith("site-")) errors.push(`agent/families/${n} has the site class ${c}`);
+}
 for (const f of index.families) for (const v of f.variants) {
   const n = commented.filter((id) => id === v.id).length;
-  if (n !== 1) errors.push(`agent/components.md has ${v.id} ${n} times as a variant comment (want 1)`);
+  if (n !== 1) errors.push(`agent/families lists ${v.id} ${n} times (want 1)`);
 }
-for (const id of commented) if (!isPublic(id)) errors.push(`agent/components.md lists held variant ${id}`);
-for (const m of components.matchAll(/\sclass="([^"]*)"/g)) for (const c of m[1].split(/\s+/)) if (c.startsWith("site-")) errors.push(`agent/components.md has the site class ${c}`);
+for (const id of commented) if (!isPublic(id)) errors.push(`agent/families lists held variant ${id}`);
 
 // The description and lede of a live page in site/dist name no held family (names from the full Index and
 // release.json). ALLOW: held family names that are also plain words in a sentence.
@@ -110,4 +119,4 @@ expect(forms.includes(`publishes, ${live.length} in all`), `Forms field types te
 expect(!/data-fh-release=/.test(forms), "Forms (public) carries a release marker");
 
 if (errors.length) { console.error(`✗ release: ${errors.length} problem(s)\n  ` + errors.slice(0, 60).join("\n  ")); process.exit(1); }
-console.log(`✓ release: ${publicFams.length} public families, ${list.filter((p) => pageStatus(p.path, familiesIn(p.main)) === "live").length} live docs pages, ${live.length} live field types; ${held.length} held families and ${heldPages.length} held pages kept out of site/dist; --all builds all ${list.length} pages; agent/components.md lists all ${commented.length} public variants once; ${copyChecked} pages' description and lede name no held family (allowed as plain words: ${[...ALLOW].join(", ")})`);
+console.log(`✓ release: ${publicFams.length} public families, ${list.filter((p) => pageStatus(p.path, familiesIn(p.main)) === "live").length} live docs pages, ${live.length} live field types; ${held.length} held families and ${heldPages.length} held pages kept out of site/dist; --all builds all ${list.length} pages; agent/families lists all ${commented.length} public variants once; ${copyChecked} pages' description and lede name no held family (allowed as plain words: ${[...ALLOW].join(", ")})`);

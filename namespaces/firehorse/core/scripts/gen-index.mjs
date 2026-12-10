@@ -275,13 +275,15 @@ writeFileSync(join(root, "dist/index.json"), JSON.stringify(publicRegistry, null
 if (distOnly) { console.log(`index: ${list.length} families → dist/full/index.json; public ${publicList.length} → dist/index.json`); process.exit(0); }
 
 const esc = (s) => s.replace(/\|/g, "\\|");
+// Each public family's markup lives in its own agent file (scripts/agent-docs.mjs writes it).
+const familyFile = (id) => `families/${id.toLowerCase()}.md`;
 let md = `# Firehorse Index
 
 > Every Firehorse component, group and variant has a stable ID, v${pkg.version}. People
 > name what they want by ID instead of describing it ("use CHP-1.3", "swap the
-> pricing badge for TIR"). Look the ID up here and use the markup exactly.
-> Generated from ${base}. Rules: [system.md](system.md). Full markup for each
-> family: [components.md](components.md). Machine-readable: [index.json](../index.json).
+> pricing badge for TIR"). Look the ID up here, then open that family's file for
+> its markup. Generated from ${base}. Rules: [system.md](system.md). Shared markup
+> (page chrome, class index): [components.md](components.md). Machine-readable: [index.json](../index.json).
 
 ## How IDs work
 
@@ -292,38 +294,19 @@ let md = `# Firehorse Index
 - IDs are stable. A retired ID is never reused; new variants take the next number
   in their group. Retired IDs that moved are listed under [Former IDs](#former-ids).
 - On the site, every demo shows its ID. Click an ID to copy it with its markup.
+- Each family has its own file, \`families/<id>.md\` (\`families/chp.md\` for \`CHP\`), with every
+  group and variant and its markup. Read only the files for what you build.
 - When a person gives you an ID, use that family, group or variant's markup and
   classes, keep its structure, and change only the content. If an ID isn't listed
   here (or under Former IDs), say so; don't guess.
 
 ## Families
 
-| ID | Name | Layer | Section | Groups | Demo |
-|---|---|---|---|---|---|
-${publicList.map((f) => `| \`${f.id}\` | ${esc(f.name)} | ${f.layer} | ${esc(f.section)} | ${f.groups.length ? f.groups.map((g) => `${g.id.slice(4)} ${esc(g.name)}${g.variants.length ? ` (${g.variants.length})` : ""}`).join(" · ") : "—"} | [open](${f.url}) |`).join("\n")}
+| ID | Name | Layer | Section | Groups | Markup | Demo |
+|---|---|---|---|---|---|---|
+${publicList.map((f) => `| \`${f.id}\` | ${esc(f.name)} | ${f.layer} | ${esc(f.section)} | ${f.groups.length ? f.groups.map((g) => `${g.id.slice(4)} ${esc(g.name)}${g.variants.length ? ` (${g.variants.length})` : ""}`).join(" · ") : "—"} | [${familyFile(f.id)}](${familyFile(f.id)}) | [open](${f.url}) |`).join("\n")}
 
 `;
-for (const f of publicList) {
-  md += `## ${f.id} · ${f.name}\n\n`;
-  if (f.summary) md += `${f.summary}\n\n`;
-  md += `Layer: ${f.layer}${f.transparent ? " (transparent)" : ""}.${f.slots.length ? ` Slots: ${f.slots.map((s) => `\`${s.key}\``).join(" ")}.` : ""}\n\n`;
-  md += `Classes: ${f.classes.map((c) => `\`${c}\``).join(" ")}\n\n`;
-  if (!f.groups.length) { md += `Markup: see [components.md](components.md) or copy from ${f.url}.\n\n`; continue; }
-  for (const g of f.groups) {
-    md += `### ${g.id} · ${g.name}\n\n`;
-    if (g.summary) md += `${g.summary}\n\n`;
-    // markup used to mean "this group has no variants". Groups with variants now carry markup too
-    // (their stage, or their first variant's), and each variant is still listed below.
-    if (g.markup && !g.variants.length) { md += "```html\n" + g.markup + "\n```\n\n"; continue; }
-    for (const id of g.variants) {
-      const v = f.variants.find((x) => x.id === id);
-      md += `#### ${v.id} · ${v.name}\n\n`;
-      const cfg = Object.entries(v.config).map(([k, val]) => `\`${k}="${val}"\``).join(" ");
-      if (cfg) md += `Config on the parent: ${cfg}\n\n`;
-      md += "```html\n" + v.markup + "\n```\n\n";
-    }
-  }
-}
 const moved = Object.entries(movedPublic);
 if (moved.length) md += `## Former IDs\n\nIDs retired before or since release, and what replaced them. Use the new ID.\n\n| Was | Now |\n|---|---|\n${moved.map(([a, b]) => `| \`${a}\` | \`${b}\` |`).join("\n")}\n`;
 writeFileSync(join(root, "agent/index.md"), md);
