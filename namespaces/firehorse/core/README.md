@@ -98,7 +98,7 @@ Other MCP clients run the same command: `npx -y -p firehorse firehorse-mcp`. The
 
 ## The system
 
-- **Six levels.** Settings, Segments, Composites, Components, Structures and Templates. Each level uses only the level below it. A theme wraps a template and changes how the template looks, never what the template holds.
+- **Six levels.** Each level builds only from the level below it. Follow one avatar up the stack: the size scale and radius **settings** shape the avatar **segment**; the masthead **composite** sets that avatar beside the page title; the menu **component** opens from the masthead; the app shell **structure** frames the page; and a page **template** fills the shell. Settings through components are live in this beta; structures and templates come after 1.0. A theme wraps a template and changes how the template looks, never what the template holds.
 - **243 semantic types.** A semantic type is a kind of data, such as a date, a price, a person or a status. Each semantic type carries display rules, so "show this order's total" leads to the right component.
 - **356 tokens.** The tokens follow the W3C Design Tokens format in three tiers: raw values feed roles, and roles feed component settings. Components read only roles, so light, dark and every theme change in one place.
 - **80 rules.** The [Rascode Infrastructure and Interface Guide (RIIG)](https://firehorse.design/guidelines/) holds the rules in six tiers, and each rule cites the standard behind it. Read the rules at [firehorse.design/guidelines](https://firehorse.design/guidelines/). Every build fails on low contrast, a screen-width breakpoint, a stray `!important` or a raw color inside a component.
