@@ -3,7 +3,7 @@
 <h1 align="center">Firehorse</h1>
 
 <p align="center">
-  <strong>A CSS design system where every component fits the box it's in, not the screen.</strong>
+  <strong>The agent-first CSS design system. Every component fits the box it's in, not the screen.</strong>
 </p>
 
 <p align="center">
@@ -22,7 +22,7 @@
 
 ---
 
-Firehorse is plain CSS. Link one stylesheet, write ordinary HTML with `fh-` classes, and you get a dark-first, accessible interface that works in any framework, or none. A card dropped into a narrow sidebar lays itself out for the sidebar; the same card in a wide grid lays itself out for the grid. No breakpoints to tune, no JavaScript to load.
+Firehorse is a design system built so a person or an AI coding agent can build on-system the first time, without guessing. It ships an MCP server, stable component IDs, written rules and checks, alongside plain CSS. Link one stylesheet, write ordinary HTML with `fh-` classes, and you get a dark-first, accessible interface that works in any framework, or none. A card dropped into a narrow sidebar lays itself out for the sidebar; the same card in a wide grid lays itself out for the grid. No breakpoints to tune, no JavaScript to load.
 
 > **Status:** `1.0.0-beta.1`. The class names are settling; pin your version while Firehorse is in beta.
 
@@ -33,7 +33,6 @@ Firehorse is plain CSS. Link one stylesheet, write ordinary HTML with `fh-` clas
 - **Contrast is checked, not promised.** Every text color passes WCAG AA in light and dark, and the build fails if one drops below.
 - **Light and dark from one attribute.** Every color is a light and dark pair. `data-fh-scheme="light"` flips a page, or a single card.
 - **Native HTML does the work.** Accordions are `<details>`, modals are `<dialog>`, menus use `popover`. They work before any script runs.
-- **Built so people and agents don't have to guess.** Every component has a stable ID (`CHP-1.3` is always "filled chip with an icon"), plain-language docs, and an MCP server, so a coding agent builds on-system the first time.
 
 ## Install
 
@@ -94,19 +93,41 @@ Copy any component's markup from [firehorse.design/components](https://firehorse
 
 **Size:** `firehorse.min.css` is about 84 kB gzipped and covers every public component. Themes are a separate 6 kB.
 
-## Tools for builders and agents
+## Built for agents
 
-These come with the package, free.
+**An MCP server comes in the package.** Connect it and your agent looks up real components and tokens instead of inventing markup:
+
+```sh
+claude mcp add firehorse -- npx -y -p firehorse firehorse-mcp
+```
+
+For other MCP clients, the command is `npx -y -p firehorse firehorse-mcp`. It has ten tools, including `get_component` (exact markup for any ID), `get_tokens`, `compose_page`, `match_component` (which component can show a given kind of data) and `check` (review a draft before committing it).
+
+**Every component has a stable ID.** `CHP-1.3` is always "filled chip with an icon", so people and agents can name UI instead of describing it.
+
+**Agent files ship too.** [`agent/system.md`](https://github.com/rascode/firehorse/blob/main/namespaces/firehorse/core/agent/system.md) is the rule sheet an agent reads first, and [firehorse.design/llms.txt](https://firehorse.design/llms.txt) points to the rest.
+
+## A system, not a stylesheet
+
+- **Six levels.** Settings, Segments, Composites, Components, Structures and Templates. Each level is built only from the one below it, and themes wrap a template without changing what it's made of.
+- **243 semantic types.** A date, a price, a person or a status each has rules for how it's displayed, so "show this order's total" leads to the right component.
+- **356 tokens** in the W3C Design Tokens format, in three tiers: raw values, named roles and component settings. Components read only named roles, so light, dark and every theme change in one place.
+- **80 written rules** in six tiers, each citing the standard behind it, at [firehorse.design/guidelines](https://firehorse.design/guidelines/). Every build fails on low contrast, screen-width breakpoints, stray `!important` or raw colors in components.
+
+## Commands
+
+Install `firehorse`, then run these with `npx`. Without installing, use `npx -p firehorse <command>`.
 
 | Command | What it does |
 | --- | --- |
-| `npx firehorse-mcp` | MCP server: lets an AI agent look up components, tokens and markup |
-| `npx firehorse-audit <url or folder>` | Lists which parts of a site use Firehorse, which don't, and what to fix |
-| `npx firehorse-check page.html` | Checks your markup against the Firehorse rules |
-| `npx firehorse-theme theme.json` | Builds a theme from one JSON file and checks its contrast |
-| `npx firehorse-schema page.html` | Writes and validates Schema.org JSON-LD |
+| `firehorse-mcp` | Starts the MCP server for your agent |
+| `firehorse-check draft.html` | Checks markup or CSS against the Firehorse rules before you commit |
+| `firehorse-audit https://your-site.com` | Lists which parts of a site use Firehorse, which don't, and what to fix |
+| `firehorse-match` | Finds the components that can show a kind of data |
+| `firehorse-theme theme.json` | Builds a theme from one file and rejects it if any color fails contrast |
+| `firehorse-schema page.html` | Writes and validates Schema.org structured data |
 
-The tools are moving into their own packages, `firehorse-cli` and `firehorse-mcp`, so the CSS install stays small.
+These tools ship inside `firehorse` today. They are moving to their own packages, `firehorse-cli` and `firehorse-mcp`, so the CSS install stays small.
 
 ## Free and Pro
 
