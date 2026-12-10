@@ -21,20 +21,20 @@ jobs:
       - name: Release notes are written
         # GitHub shows the commit message (with its attribution lines) when a release has no notes,
         # so every release needs its own notes file, written for people who use Firehorse.
-        run: test -s "namespaces/firehorse/core/release-notes/${GITHUB_REF_NAME}.md" || (echo "Write namespaces/firehorse/core/release-notes/${GITHUB_REF_NAME}.md first." && exit 1)
+        run: test -s "packages/firehorse/docs/release-notes/${GITHUB_REF_NAME}.md" || (echo "Write packages/firehorse/docs/release-notes/${GITHUB_REF_NAME}.md first." && exit 1)
       - name: Tag matches every package version
         run: |
-          for pkg in namespaces/firehorse/core namespaces/firehorse/tokens namespaces/firehorse/js namespaces/firehorse/data namespaces/firehorse/core/react namespaces/firehorse/cli namespaces/firehorse/mcp; do
+          for pkg in packages/firehorse packages/firehorse-tokens packages/firehorse-js packages/firehorse-data packages/firehorse-react packages/firehorse-cli packages/firehorse-mcp; do
             v=$(node -p "require('./$pkg/package.json').version")
             test "v$v" = "${GITHUB_REF_NAME}" || { echo "::error::$pkg is $v, tag is ${GITHUB_REF_NAME}"; exit 1; }
           done
           # firehorse-cli and firehorse-mcp read their data from firehorse, so each one depends on the firehorse of its own release.
-          for pkg in namespaces/firehorse/cli namespaces/firehorse/mcp; do
+          for pkg in packages/firehorse-cli packages/firehorse-mcp; do
             dep=$(node -p "require('./$pkg/package.json').dependencies.firehorse")
             test "$dep" = "^${GITHUB_REF_NAME#v}" || { echo "::error::$pkg depends on firehorse $dep, not ^${GITHUB_REF_NAME#v}"; exit 1; }
           done
           # firehorse-js styles nothing itself, so it asks for the firehorse CSS of its own release.
-          peer=$(node -p "require('./namespaces/firehorse/js/package.json').peerDependencies.firehorse")
+          peer=$(node -p "require('./packages/firehorse-js/package.json').peerDependencies.firehorse")
           test "$peer" = "^${GITHUB_REF_NAME#v}" || { echo "::error::firehorse-js wants firehorse $peer, not ^${GITHUB_REF_NAME#v}"; exit 1; }
       - name: Publish firehorse and its six add-on packages
         run: |
@@ -43,7 +43,7 @@ jobs:
           # A prerelease (any version with a dash, such as 1.0.0-beta.4) goes to the "next" tag, so npm i firehorse
           # keeps installing the build on "latest" (today 1.0.0-beta.3, the last beta published there) and
           # npm i firehorse@next installs the newest beta. A stable version (1.0.0) goes to "latest".
-          for pkg in namespaces/firehorse/core namespaces/firehorse/tokens namespaces/firehorse/js namespaces/firehorse/data namespaces/firehorse/core/react namespaces/firehorse/cli namespaces/firehorse/mcp; do
+          for pkg in packages/firehorse packages/firehorse-tokens packages/firehorse-js packages/firehorse-data packages/firehorse-react packages/firehorse-cli packages/firehorse-mcp; do
             name=$(node -p "require('./$pkg/package.json').name")
             version=$(node -p "require('./$pkg/package.json').version")
             if npm view "$name@$version" version >/dev/null 2>&1; then echo "$name@$version is already on npm"; continue; fi
@@ -52,7 +52,7 @@ jobs:
             if [ "$name" = "firehorse" ]; then
               # npm gets the finished parts only: the staged public package (no dist/full, no admin CSS, no held source).
               dir="$RUNNER_TEMP/firehorse-public"
-              (cd "$pkg" && node -e 'import("./scripts/pack-site.mjs").then((m) => m.stage(process.argv[1]))' "$dir")
+              (cd "$pkg" && node -e 'import("./tools/pack-site.mjs").then((m) => m.stage(process.argv[1]))' "$dir")
               flags="--ignore-scripts" # npm test above already built and checked it
             fi
             (cd "$dir" && npm publish --access public --provenance --tag "$TAG" $flags)
@@ -63,7 +63,7 @@ jobs:
       - name: GitHub release with the written notes
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
-          notes="namespaces/firehorse/core/release-notes/${GITHUB_REF_NAME}.md"
+          notes="packages/firehorse/docs/release-notes/${GITHUB_REF_NAME}.md"
           pre=""; [[ "${GITHUB_REF_NAME}" == *-* ]] && pre="--prerelease"
           if gh release view "${GITHUB_REF_NAME}" >/dev/null 2>&1; then
             gh release edit "${GITHUB_REF_NAME}" --notes-file "$notes"

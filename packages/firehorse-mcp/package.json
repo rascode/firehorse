@@ -1,0 +1,56 @@
+{
+  "name": "firehorse-mcp",
+  "version": "1.0.0-beta.4",
+  "description": "The Firehorse MCP server: your agent looks up real Firehorse components, tokens and rules instead of inventing markup.",
+  "license": "MIT",
+  "author": "Rascode (https://rascode.dev)",
+  "homepage": "https://firehorse.design",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rascode/firehorse.git",
+    "directory": "packages/firehorse-mcp"
+  },
+  "bugs": "https://github.com/rascode/firehorse/issues",
+  "keywords": [
+    "firehorse",
+    "mcp",
+    "model-context-protocol",
+    "design-system",
+    "agents"
+  ],
+  "type": "module",
+  "bin": {
+    "firehorse-mcp": "tools/mcp/server.mjs"
+  },
+  "files": [
+    "tools/mcp/server.mjs",
+    "tools/check/check.mjs",
+    "tools/audit.mjs",
+    "tools/conformance.mjs",
+    "tools/dom.mjs",
+    "tools/linters/checks.mjs",
+    "tools/linters/css-context.mjs",
+    "tools/linters/tests-of.mjs",
+    "tools/match.mjs",
+    "tools/package-root.mjs",
+    "tools/read-index.mjs",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "stage": "node ../firehorse/tools/stage-tools.mjs .",
+    "prepack": "npm run stage"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "css-select": "^7.0.0",
+    "dom-serializer": "^3.2.0",
+    "entities": "^9.0.0",
+    "firehorse": "^1.0.0-beta.4",
+    "htmlparser2": "^12.0.0",
+    "zod": "^4.6.7"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

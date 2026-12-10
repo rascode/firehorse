@@ -1,0 +1,12 @@
+{
+  "copy": {
+    "dist/semantic-types.json": "data/schema/semantic-types.json",
+    "dist/display-rules.json": "data/schema/display-rules.json",
+    "dist/option-sets.json": "data/schema/option-sets.json",
+    "dist/semantic-types.schema.json": "data/schema/semantic-types.schema.json",
+    "dist/option-sets.schema.json": "data/schema/option-sets.schema.json",
+    "dist/option-set.schema.json": "data/schema/option-set.schema.json",
+    "dist/entity.schema.json": "data/schema/entity.schema.json"
+  },
+  "dataTypes": "index.d.ts"
+}

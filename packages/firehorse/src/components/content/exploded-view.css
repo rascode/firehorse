@@ -1,0 +1,460 @@
+/*
+ * Firehorse — Exploded view (XPL) · component · layer fh.components · docs /components/content/#c-exploded-view
+ * A part or component taken apart into its layers, tilted in 3D and stacked top to bottom: Tokens, Classes and
+ * attributes, Markup, Anatomy, and the Rendered part at the bottom. The rendered layer is solid; the layers above it
+ * are ghosted plates. Each layer has a dot-and-line callout card on the end side. Pick a callout (or click a plate)
+ * and that layer is selected: it lifts and slides toward the start, a line sweeps across it once, its callout line
+ * draws in, a pill on the start side names it, and the other ghosted layers dim. Every part page on the Firehorse
+ * site draws one (tools/specimen.mjs). Built from parts: the rendered layer holds any live component (stage slot).
+ *
+ *   <section class="fh-exploded" data-fh="XPL-1.1" aria-label="Exploded view of the Button">
+ *     <header class="fh-exploded__head"><p class="fh-exploded__title">Exploded view</p>
+ *       <p class="fh-exploded__meta">BTN-1.1 Solid · M · 1 : 1</p><p class="fh-exploded__count">5 layers · top to bottom</p></header>
+ *     <ol class="fh-exploded__layers">
+ *       <li class="fh-exploded__layer" data-layer="tokens">
+ *         <span class="fh-exploded__pill" aria-hidden="true">05 · Tokens</span>
+ *         <div class="fh-exploded__plate"><span class="fh-exploded__plate-name">05 · Tokens</span>
+ *           <ul class="fh-exploded__chips"><li class="fh-exploded__chip"><i style="background: var(--fh-color-primary)"></i>--fh-color-primary</li></ul></div>
+ *         <span class="fh-exploded__lead" aria-hidden="true"></span>
+ *         <button class="fh-exploded__callout" type="button" aria-pressed="false">
+ *           <span class="fh-exploded__num">05</span><span class="fh-exploded__text">
+ *           <b class="fh-exploded__name">Tokens <small>What it reads</small></b><span class="fh-exploded__note">…</span></span></button></li>
+ *       …
+ *       <li class="fh-exploded__layer fh-exploded__layer--base" data-layer="rendered">… the live part, data-fh-slot="stage" …</li>
+ *     </ol>
+ *   </section>
+ *
+ *   XPL-1.1 Exploded view: ghosted plates over one solid rendered plate, callouts on the end side, one layer selected.
+ *
+ * Layer content: fh-exploded__chips of fh-exploded__chip (a token or a class; data-on marks the ones this variant
+ * uses, and the rest step back), fh-exploded__code (a pre: b for attribute names, em for values), fh-exploded__anatomy
+ * (a frame, data-label on its top start and data-note on its bottom end, holding fh-exploded__part boxes and an
+ * fh-exploded__rail dimension on its start side), or any live part on the base plate.
+ * Selected: the callout with aria-pressed="true". Without script the markup's pressed callout is the selected layer;
+ * exploded-view.js (firehorse/exploded-view) adds click-to-select on callouts and plates, and the arrow keys.
+ * Motion: only the motion contract: the lift and the callout on --fh-duration-enter and --fh-ease-spring, the dim and
+ * the fills on --fh-duration-enter and --fh-ease-expo-out, the callout line on --fh-duration-reveal and
+ * --fh-ease-expo-out, the sweep on --fh-duration-scene and --fh-ease-glide. Under reduced motion it is still: the
+ * selected layer is marked by its frame and fill, nothing lifts, slides, sweeps or draws.
+ * Widths: from the Wide tier (64rem) the pill lane shows; under the Regular tier (48rem) the plates lie flat in a
+ * list with each callout under its plate. Neutral, never the accent; light and dark both read from the etch tokens.
+ * Knobs: --fh-exploded-pitch (a layer's row, 8rem), --fh-exploded-plate (a plate's width, 32.5rem),
+ *   --fh-exploded-tilt-x (58deg), --fh-exploded-tilt-z (-34deg), --fh-exploded-lift (-1.875rem),
+ *   --fh-exploded-shift (-1.375rem), --fh-exploded-callout (the callout column's widest, 31.25rem).
+ */
+
+@layer fh.components {
+  .fh-exploded {
+    --_etch: var(--fh-border-thin) dashed var(--fh-color-etch);
+    --_etch-soft: var(--fh-border-thin) dashed var(--fh-color-etch-soft);
+    --_strong: var(--fh-border-thick) solid var(--fh-color-text-strong);
+    --_grid: color-mix(in oklab, var(--fh-color-scaffold) 50%, transparent);
+    --_grid-fine: color-mix(in oklab, var(--fh-color-scaffold) 20%, transparent);
+    --_pitch: var(--fh-exploded-pitch, 8rem);
+    --_plate: var(--fh-exploded-plate, 32.5rem);
+    --_tilt: rotateX(var(--fh-exploded-tilt-x, 58deg)) rotateZ(var(--fh-exploded-tilt-z, -34deg));
+    --_motion-lift: var(--fh-duration-enter) var(--fh-ease-spring);
+    --_motion-fill: var(--fh-duration-enter) var(--fh-ease-expo-out);
+    /* What selecting moves: zeroed under reduced motion and when the plates lie flat. */
+    --_lift-on: var(--fh-exploded-lift, -1.875rem);
+    --_shift-on: var(--fh-exploded-shift, -1.375rem);
+    --_lift-dim: 0.5rem;
+    --_nudge: -0.625rem;
+    --_ring: var(--fh-gap-related);
+
+    container: fh-exploded / inline-size;
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    gap: var(--fh-gap-grouped);
+    margin: 0;
+    padding: var(--fh-inset-card);
+    overflow: hidden;
+    border-block: var(--_etch-soft);
+    background-color: var(--fh-color-canvas);
+    background-image:
+      linear-gradient(var(--_grid) 1px, transparent 1px), linear-gradient(90deg, var(--_grid) 1px, transparent 1px),
+      linear-gradient(var(--_grid-fine) 1px, transparent 1px), linear-gradient(90deg, var(--_grid-fine) 1px, transparent 1px);
+    background-size: 7.5rem 7.5rem, 7.5rem 7.5rem, 1.5rem 1.5rem, 1.5rem 1.5rem;
+    background-position: -1px -1px;
+    color: var(--fh-color-text);
+    font-family: var(--fh-font-sans);
+  }
+
+  /* —— Head: the title, what is in view, the count ——————————————————————————————————————————————————————— */
+  .fh-exploded__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--fh-gap-related);
+
+    & > p { margin: 0; }
+    & > .fh-exploded__count { margin-inline-start: auto; }
+  }
+  .fh-exploded__title,
+  .fh-exploded__meta,
+  .fh-exploded__count,
+  .fh-exploded__plate-name,
+  .fh-exploded__pill,
+  .fh-exploded__name small {
+    font-family: var(--fh-font-mono);
+    font-size: var(--fh-type-fine);
+    font-weight: var(--fh-weight-medium);
+    letter-spacing: var(--fh-tracking-caps);
+    text-transform: uppercase;
+  }
+  .fh-exploded__title { color: var(--fh-color-text-strong); }
+  .fh-exploded__meta { color: var(--fh-color-text-subtle); }
+  .fh-exploded__count { color: var(--fh-color-text-subtle); }
+
+  /* —— Layers: one row per layer, the rows share columns —————————————————————————————————————————————————— */
+  .fh-exploded__layers {
+    display: grid;
+    grid-template-columns: [pill] auto [plate] minmax(0, 1fr) [lead] minmax(3rem, 6rem) [callout] minmax(0, var(--fh-exploded-callout, 31.25rem));
+    column-gap: var(--fh-gap-related);
+    margin: 0;
+    padding: var(--fh-gap-sectioned) 0 calc(var(--_plate) * 0.2);
+    list-style: none;
+  }
+  .fh-exploded__layer {
+    position: relative;
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: subgrid;
+    align-items: center;
+    block-size: var(--_pitch);
+
+    /* The guides: three dashed lines down the plate column, joined row to row. */
+    &::before {
+      content: "";
+      grid-area: 1 / plate;
+      justify-self: center;
+      align-self: stretch;
+      inline-size: min(100%, calc(var(--_plate) * 1.07));
+      border-inline: var(--_etch-soft);
+      background: repeating-linear-gradient(to bottom, var(--fh-color-etch-soft) 0 4px, transparent 4px 8px) center / 1px 100% no-repeat;
+    }
+  }
+
+  /* —— Plate: a ghosted layer, tilted; the base layer is solid ————————————————————————————————————————————— */
+  .fh-exploded__plate {
+    --_lift: 0rem;
+    --_shift: 0rem;
+
+    position: relative;
+    grid-area: 1 / plate;
+    justify-self: center;
+    display: flex;
+    flex-wrap: wrap;
+    align-content: center;
+    align-items: center;
+    justify-content: center;
+    gap: var(--fh-gap-bound);
+    box-sizing: border-box;
+    inline-size: min(100%, var(--_plate));
+    aspect-ratio: 52 / 22;
+    padding: var(--fh-inset-tile);
+    border: var(--_etch);
+    border-radius: var(--fh-radius-lg);
+    background: color-mix(in oklab, var(--fh-color-surface) 35%, transparent);
+    outline: var(--fh-border-thin) dashed transparent;
+    outline-offset: var(--fh-border-heavy);
+    opacity: 0.78;
+    transform: translate(var(--_shift), var(--_lift)) var(--_tilt);
+    cursor: pointer;
+    transition:
+      transform var(--_motion-lift),
+      opacity var(--_motion-fill),
+      border-color var(--_motion-fill),
+      background-color var(--_motion-fill),
+      outline-color var(--_motion-fill),
+      outline-offset var(--_motion-fill);
+  }
+  .fh-exploded__layer--base .fh-exploded__plate {
+    opacity: 1;
+    border: var(--_strong);
+    background: var(--fh-color-surface);
+  }
+  .fh-exploded__plate-name {
+    position: absolute;
+    inset-block-start: var(--fh-gap-bound);
+    inset-inline-start: var(--fh-inset-tight);
+    color: var(--fh-color-text-subtle);
+  }
+
+  /* —— Lead: the dot and the line out to the callout ——————————————————————————————————————————————————————— */
+  .fh-exploded__lead {
+    position: relative;
+    grid-area: 1 / lead;
+    block-size: 0;
+    border-block-start: var(--_etch);
+    transform-origin: left center;
+    transition: border-color var(--_motion-fill);
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset-block-start: -0.3rem;
+      inset-inline-start: -0.3rem;
+      inline-size: 0.5625rem;
+      block-size: 0.5625rem;
+      border-radius: var(--fh-radius-round);
+      background: var(--fh-color-text-strong);
+    }
+  }
+
+  /* —— Callout: the card that names a layer and picks it ——————————————————————————————————————————————————— */
+  .fh-exploded__callout {
+    grid-area: 1 / callout;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: start;
+    gap: var(--fh-gap-related);
+    inline-size: 100%;
+    margin: 0;
+    padding: var(--fh-inset-tight) var(--fh-inset-control);
+    border: var(--_etch);
+    border-radius: var(--fh-radius-lg);
+    background: var(--fh-color-canvas);
+    color: inherit;
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+    appearance: none;
+    transition: transform var(--_motion-lift), border-color var(--_motion-fill);
+
+    &:hover { border-color: var(--fh-color-text-muted); }
+    &:focus-visible { outline: var(--fh-border-heavy) solid var(--fh-color-text-strong); outline-offset: var(--fh-border-heavy); }
+    /* The eye on the end: drawn, so the callout needs no icon markup. */
+    &::after {
+      content: "";
+      inline-size: 1em;
+      block-size: 1em;
+      background: var(--fh-color-text-subtle);
+      mask: var(--fh-icon-eye) center / contain no-repeat;
+    }
+  }
+  .fh-exploded__num {
+    font-family: var(--fh-font-mono);
+    font-size: var(--fh-type-h4);
+    font-weight: var(--fh-weight-semibold);
+    line-height: var(--fh-leading-none);
+    letter-spacing: var(--fh-tracking-tight);
+    color: var(--fh-color-text-ghost);
+    transition: color var(--_motion-fill);
+  }
+  .fh-exploded__text { display: grid; gap: var(--fh-gap-bound); min-inline-size: 0; }
+  .fh-exploded__name {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--fh-gap-bound) var(--fh-gap-related);
+    font-size: var(--fh-type-body);
+    font-weight: var(--fh-weight-semibold);
+    letter-spacing: var(--fh-tracking-snug);
+    color: var(--fh-color-text-strong);
+
+    & small { color: var(--fh-color-text-subtle); }
+  }
+  .fh-exploded__note {
+    font-size: var(--fh-type-body-sm);
+    line-height: var(--fh-leading-normal);
+    color: var(--fh-color-text-muted);
+
+    & code { font-family: var(--fh-font-mono); font-size: 0.92em; color: var(--fh-color-text-strong); }
+  }
+
+  /* —— Pill: names the selected layer on the start side, with a line toward it ————————————————————————————— */
+  .fh-exploded__pill {
+    grid-area: 1 / pill;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--fh-gap-bound);
+    padding: var(--fh-gap-bound) var(--fh-inset-tight);
+    border: var(--_strong);
+    border-radius: var(--fh-radius-pill);
+    background: var(--fh-color-canvas);
+    font-weight: var(--fh-weight-semibold);
+    color: var(--fh-color-text-strong);
+    white-space: nowrap;
+    margin-inline-end: var(--fh-gap-sectioned);
+    visibility: hidden;
+    opacity: 0;
+
+    &::before {
+      content: "";
+      inline-size: 0.4375rem;
+      block-size: 0.4375rem;
+      border-radius: var(--fh-radius-round);
+      background: var(--fh-color-text-strong);
+    }
+  }
+
+  /* —— Layer content: chips, code, anatomy ————————————————————————————————————————————————————————————————— */
+  .fh-exploded__chips {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--fh-gap-bound);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .fh-exploded__chip {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--fh-gap-bound);
+    padding: var(--fh-border-heavy) var(--fh-gap-bound);
+    border: var(--_etch);
+    border-radius: var(--fh-radius-md);
+    background: var(--fh-color-canvas);
+    font-family: var(--fh-font-mono);
+    font-size: var(--fh-type-fine);
+    color: var(--fh-color-text);
+    white-space: nowrap;
+    transition: opacity var(--_motion-fill), border-color var(--_motion-fill), color var(--_motion-fill);
+
+    & > i { inline-size: 0.75rem; block-size: 0.75rem; flex: none; border: var(--fh-border-thin) solid var(--fh-color-etch); border-radius: var(--fh-radius-sm); }
+    &[data-on] { border: var(--fh-border-thin) solid var(--fh-color-text-strong); color: var(--fh-color-text-strong); }
+  }
+  .fh-exploded__chips:has(> [data-on]) > .fh-exploded__chip:not([data-on]) { opacity: 0.55; }
+  .fh-exploded__code {
+    margin: 0;
+    max-inline-size: 100%;
+    overflow: hidden;
+    font-family: var(--fh-font-mono);
+    font-size: var(--fh-type-caption);
+    line-height: var(--fh-leading-relaxed);
+    color: var(--fh-color-text);
+    white-space: pre;
+    text-align: start;
+
+    & b { font-weight: var(--fh-weight-medium); color: var(--fh-tone-sky); }
+    & em { font-style: normal; color: var(--fh-tone-lime); }
+  }
+  .fh-exploded__anatomy {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: var(--fh-gap-bound);
+    min-inline-size: 60%;
+    min-block-size: 4.75rem;
+    padding: var(--fh-inset-tight);
+    border: var(--fh-border-thick) dashed var(--fh-color-text-muted);
+    border-radius: var(--fh-radius-sm);
+
+    &[data-label]::before,
+    &[data-note]::after {
+      position: absolute;
+      font-family: var(--fh-font-mono);
+      font-size: var(--fh-type-fine);
+      letter-spacing: var(--fh-tracking-caps);
+      text-transform: uppercase;
+      color: var(--fh-color-text-muted);
+      white-space: nowrap;
+    }
+    &[data-label]::before { content: attr(data-label); inset-block-end: 100%; inset-inline-start: 0; padding-block-end: var(--fh-border-heavy); }
+    &[data-note]::after { content: attr(data-note); inset-block-start: 100%; inset-inline-end: 0; padding-block-start: var(--fh-border-heavy); }
+  }
+  .fh-exploded__part {
+    display: grid;
+    place-items: center;
+    min-block-size: 1.875rem;
+    padding: 0 var(--fh-inset-tight);
+    border: var(--fh-border-thin) dashed var(--fh-tone-sky);
+    border-radius: var(--fh-radius-sm);
+    font-family: var(--fh-font-mono);
+    font-size: var(--fh-type-fine);
+    letter-spacing: var(--fh-tracking-caps);
+    text-transform: uppercase;
+    color: var(--fh-tone-sky);
+  }
+  .fh-exploded__rail {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-end: calc(100% + var(--fh-gap-related));
+    display: flex;
+    align-items: center;
+    padding-inline-end: var(--fh-gap-related);
+    border-inline-end: var(--fh-border-thin) solid var(--fh-color-text-subtle);
+    font-family: var(--fh-font-mono);
+    font-size: var(--fh-type-fine);
+    letter-spacing: var(--fh-tracking-caps);
+    text-transform: uppercase;
+    color: var(--fh-color-text-muted);
+    white-space: nowrap;
+
+    &::before, &::after { content: ""; position: absolute; inset-inline-end: -0.3rem; inline-size: 0.5625rem; border-block-start: var(--fh-border-thin) solid var(--fh-color-text-subtle); }
+    &::before { inset-block-start: 0; }
+    &::after { inset-block-end: 0; }
+  }
+
+  /* —— Selected: the pressed callout's layer ——————————————————————————————————————————————————————————————— */
+  .fh-exploded:has(.fh-exploded__callout[aria-pressed="true"]) .fh-exploded__layer:not(.fh-exploded__layer--base):not(:has(> .fh-exploded__callout[aria-pressed="true"])) .fh-exploded__plate {
+    --_lift: var(--_lift-dim);
+    opacity: 0.4;
+  }
+  .fh-exploded__layer:has(> .fh-exploded__callout[aria-pressed="true"]) {
+    & .fh-exploded__plate {
+      --_lift: var(--_lift-on);
+      --_shift: var(--_shift-on);
+      opacity: 1;
+      border: var(--_strong);
+      background: color-mix(in oklab, var(--fh-color-text) 9%, var(--fh-color-surface));
+      outline-color: var(--fh-color-etch);
+      outline-offset: var(--_ring);
+    }
+    /* The sweep: one line across the layer, once. */
+    & .fh-exploded__plate::after {
+      content: "";
+      position: absolute;
+      inset-inline: 0;
+      inset-block-start: 0;
+      border-block-start: var(--_strong);
+      opacity: 0;
+      pointer-events: none;
+      animation: fh-exploded-sweep var(--fh-duration-scene) var(--fh-ease-glide) 1 both;
+    }
+    & .fh-exploded__lead {
+      border-block-start: var(--_strong);
+      animation: fh-exploded-draw var(--fh-duration-reveal) var(--fh-ease-expo-out) both;
+
+      &::before { box-shadow: 0 0 0 0.3rem color-mix(in oklab, var(--fh-color-text) 14%, transparent); }
+    }
+    & .fh-exploded__callout { transform: translateX(var(--_nudge)); border: var(--_strong); }
+    & .fh-exploded__num { color: var(--fh-color-text-strong); }
+    & .fh-exploded__pill { visibility: visible; opacity: 1; animation: fh-exploded-tag var(--fh-duration-enter) var(--fh-ease-expo-out) both; }
+  }
+  @keyframes fh-exploded-sweep {
+    0% { inset-block-start: 0; opacity: 0; }
+    12% { opacity: 0.9; }
+    88% { opacity: 0.9; }
+    100% { inset-block-start: 100%; opacity: 0; }
+  }
+  @keyframes fh-exploded-draw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  @keyframes fh-exploded-tag { from { opacity: 0; translate: -0.5rem 0; } to { opacity: 1; translate: 0 0; } }
+  [dir="rtl"] .fh-exploded__lead { transform-origin: right center; }
+
+  /* —— Widths: the pill lane from Wide; flat plates under Regular ——————————————————————————————————————————— */
+  @container fh-exploded (width < 64rem) {
+    .fh-exploded__layers { grid-template-columns: [pill] 0 [plate] minmax(0, 1fr) [lead] minmax(2rem, 4rem) [callout] minmax(0, 24rem); }
+    .fh-exploded__pill { display: none; }
+  }
+  @container fh-exploded (width < 48rem) {
+    .fh-exploded__layers { --_lift-on: 0rem; --_shift-on: 0rem; --_lift-dim: 0rem; --_nudge: 0rem; --_ring: var(--fh-gap-bound); grid-template-columns: [plate callout] minmax(0, 1fr); row-gap: var(--fh-gap-grouped); padding: 0; }
+    .fh-exploded__layer { grid-template-rows: auto auto; row-gap: var(--fh-gap-related); block-size: auto; }
+    .fh-exploded__layer::before, .fh-exploded__lead { display: none; }
+    .fh-exploded__plate { --_tilt: none; inline-size: 100%; aspect-ratio: auto; min-block-size: 8rem; }
+    .fh-exploded__layer .fh-exploded__callout { grid-area: 2 / callout; }
+  }
+
+  /* —— Reduced motion: still ———————————————————————————————————————————————————————————————————————————————— */
+  @media (prefers-reduced-motion: reduce) {
+    .fh-exploded { --_lift-on: 0rem; --_shift-on: 0rem; --_lift-dim: 0rem; --_nudge: 0rem; }
+    .fh-exploded__plate, .fh-exploded__lead, .fh-exploded__callout, .fh-exploded__num, .fh-exploded__chip { transition: none; }
+    .fh-exploded__layer:has(> .fh-exploded__callout[aria-pressed="true"]) :is(.fh-exploded__lead, .fh-exploded__pill) { animation: none; }
+    .fh-exploded__layer:has(> .fh-exploded__callout[aria-pressed="true"]) .fh-exploded__plate::after { display: none; }
+  }
+}

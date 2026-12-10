@@ -1,0 +1,49 @@
+{
+  "name": "firehorse-data",
+  "version": "1.0.0-beta.4",
+  "description": "The Firehorse data display contract: 243 semantic types, the display rules that say how each one is drawn, and the shared option sets, as JSON with schemas and TypeScript types.",
+  "license": "MIT",
+  "author": "Rascode (https://rascode.dev)",
+  "homepage": "https://firehorse.design",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rascode/firehorse.git",
+    "directory": "packages/firehorse-data"
+  },
+  "bugs": "https://github.com/rascode/firehorse/issues",
+  "keywords": [
+    "firehorse",
+    "semantic-types",
+    "data-display",
+    "option-sets",
+    "json-schema",
+    "design-system"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.js"
+    },
+    "./semantic-types.json": "./dist/semantic-types.json",
+    "./display-rules.json": "./dist/display-rules.json",
+    "./option-sets.json": "./dist/option-sets.json",
+    "./semantic-types.schema.json": "./dist/semantic-types.schema.json",
+    "./option-sets.schema.json": "./dist/option-sets.schema.json",
+    "./option-set.schema.json": "./dist/option-set.schema.json",
+    "./entity.schema.json": "./dist/entity.schema.json",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "index.js",
+    "index.d.ts",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "stage": "node ../firehorse/tools/stage-tools.mjs .",
+    "prepack": "npm run stage"
+  }
+}

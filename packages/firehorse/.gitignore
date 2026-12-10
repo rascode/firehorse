@@ -1,0 +1,9 @@
+node_modules/
+.DS_Store
+*.log
+_backup/
+.audit/
+# Built files: npm run build writes them, and CI builds them before every publish and deploy.
+# areas.json is the exception: Helm writes it (scripts/export-areas.mjs) from its database, which no build can reach.
+dist/*
+!dist/areas.json

@@ -1,0 +1,3137 @@
+{
+ "note": "Every page the Firehorse build draws, with its depth in the level tree or the page type its source sets. Written by tools/check-gates.mjs; Helm › Firehorse › Templates reads it. Do not edit.",
+ "pages": [
+  {
+   "path": "/",
+   "status": "live",
+   "depth": null,
+   "source_type": null
+  },
+  {
+   "path": "/404.html",
+   "status": "live",
+   "depth": null,
+   "source_type": null
+  },
+  {
+   "path": "/admin/",
+   "status": "hold",
+   "depth": 1,
+   "source_type": null
+  },
+  {
+   "path": "/agents/",
+   "status": "live",
+   "depth": null,
+   "source_type": null
+  },
+  {
+   "path": "/audio/",
+   "status": "hold",
+   "depth": 1,
+   "source_type": null
+  },
+  {
+   "path": "/business-concept.html",
+   "status": "hold",
+   "depth": null,
+   "source_type": null
+  },
+  {
+   "path": "/commerce/",
+   "status": "live",
+   "depth": 1,
+   "source_type": null
+  },
+  {
+   "path": "/commerce/invoice/",
+   "status": "live",
+   "depth": 2,
+   "source_type": null
+  },
+  {
+   "path": "/components/",
+   "status": "live",
+   "depth": 1,
+   "source_type": null
+  },
+  {
+   "path": "/components/menu/",
+   "status": "live",
+   "depth": 2,
+   "source_type": null
+  },
+  {
+   "path": "/components/menus-as-rows/",
+   "status": "live",
+   "depth": 2,
+   "source_type": null
+  },
+  {
+   "path": "/components/menus-as-rows/context-menu/",
+   "status": "live",
+   "depth": 3,
+   "source_type": null
+  },
+  {
+   "path": "/components/menus-as-rows/context-menu/context-menu/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/components/menus-as-rows/default/",
+   "status": "live",
+   "depth": 3,
+   "source_type": null
+  },
+  {
+   "path": "/components/menus-as-rows/default/default/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/components/menus-as-rows/default/inset/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/components/menus-as-rows/rich-menu/",
+   "status": "live",
+   "depth": 3,
+   "source_type": null
+  },
+  {
+   "path": "/components/menus-as-rows/rich-menu/display-menu/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/components/menus-as-rows/rich-menu/rich-menu/",
+   "status": "hold",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/components/menus-as-rows/tile-menu/",
+   "status": "live",
+   "depth": 3,
+   "source_type": null
+  },
+  {
+   "path": "/components/menus-as-rows/tile-menu/tile-menu/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/composites/",
+   "status": "live",
+   "depth": 1,
+   "source_type": null
+  },
+  {
+   "path": "/composites/action-rail/",
+   "status": "live",
+   "depth": 2,
+   "source_type": null
+  },
+  {
+   "path": "/composites/action-rail/action-rail/",
+   "status": "live",
+   "depth": 3,
+   "source_type": null
+  },
+  {
+   "path": "/composites/action-rail/action-rail/fill/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/composites/action-rail/action-rail/floating/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/composites/action-rail/action-rail/form-actions/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/composites/action-rail/action-rail/inline/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/composites/action/",
+   "status": "live",
+   "depth": 2,
+   "source_type": null
+  },
+  {
+   "path": "/composites/actions/",
+   "status": "live",
+   "depth": 1,
+   "source_type": null
+  },
+  {
+   "path": "/composites/actions/eyebrow-pill/",
+   "status": "live",
+   "depth": 2,
+   "source_type": null
+  },
+  {
+   "path": "/composites/actions/markers/",
+   "status": "live",
+   "depth": 2,
+   "source_type": null
+  },
+  {
+   "path": "/composites/avatars/",
+   "status": "live",
+   "depth": 1,
+   "source_type": null
+  },
+  {
+   "path": "/composites/avatars/social-card/",
+   "status": "hold",
+   "depth": 2,
+   "source_type": null
+  },
+  {
+   "path": "/composites/choice/",
+   "status": "live",
+   "depth": 2,
+   "source_type": null
+  },
+  {
+   "path": "/composites/content/",
+   "status": "live",
+   "depth": 1,
+   "source_type": null
+  },
+  {
+   "path": "/composites/content/card-catalog/",
+   "status": "hold",
+   "depth": 2,
+   "source_type": null
+  },
+  {
+   "path": "/composites/content/card-in-a-ruled-grid/",
+   "status": "live",
+   "depth": 2,
+   "source_type": null
+  },
+  {
+   "path": "/composites/content/carousel/",
+   "status": "live",
+   "depth": 2,
+   "source_type": null
+  },
+  {
+   "path": "/composites/content/chat/",
+   "status": "hold",
+   "depth": 2,
+   "source_type": null
+  },
+  {
+   "path": "/composites/content/checklist/",
+   "status": "live",
+   "depth": 2,
+   "source_type": null
+  },
+  {
+   "path": "/composites/content/code-and-divider/",
+   "status": "live",
+   "depth": 2,
+   "source_type": null
+  },
+  {
+   "path": "/composites/content/dither/",
+   "status": "hold",
+   "depth": 2,
+   "source_type": null
+  },
+  {
+   "path": "/composites/content/exploded-view/",
+   "status": "live",
+   "depth": 2,
+   "source_type": null
+  },
+  {
+   "path": "/composites/content/features/",
+   "status": "live",
+   "depth": 2,
+   "source_type": null
+  },
+  {
+   "path": "/composites/content/image-stack/",
+   "status": "live",
+   "depth": 2,
+   "source_type": null
+  },
+  {
+   "path": "/composites/content/list-and-timeline/",
+   "status": "live",
+   "depth": 2,
+   "source_type": null
+  },
+  {
+   "path": "/composites/content/logo-strip/",
+   "status": "live",
+   "depth": 2,
+   "source_type": null
+  },
+  {
+   "path": "/composites/content/member-card/",
+   "status": "hold",
+   "depth": 2,
+   "source_type": null
+  },
+  {
+   "path": "/composites/content/pricing-tiers/",
+   "status": "live",
+   "depth": 2,
+   "source_type": null
+  },
+  {
+   "path": "/composites/content/speed-blur/",
+   "status": "hold",
+   "depth": 2,
+   "source_type": null
+  },
+  {
+   "path": "/composites/content/stacking-deck/",
+   "status": "hold",
+   "depth": 2,
+   "source_type": null
+  },
+  {
+   "path": "/composites/content/stats-strip/",
+   "status": "live",
+   "depth": 2,
+   "source_type": null
+  },
+  {
+   "path": "/composites/content/steps/",
+   "status": "live",
+   "depth": 2,
+   "source_type": null
+  },
+  {
+   "path": "/composites/content/story-card/",
+   "status": "hold",
+   "depth": 2,
+   "source_type": null
+  },
+  {
+   "path": "/composites/content/testimonial/",
+   "status": "live",
+   "depth": 2,
+   "source_type": null
+  },
+  {
+   "path": "/composites/content/text-fold/",
+   "status": "live",
+   "depth": 2,
+   "source_type": null
+  },
+  {
+   "path": "/composites/content/tiles/",
+   "status": "live",
+   "depth": 2,
+   "source_type": null
+  },
+  {
+   "path": "/composites/content/timelines/",
+   "status": "live",
+   "depth": 2,
+   "source_type": null
+  },
+  {
+   "path": "/composites/cube/cube-cards/",
+   "status": "live",
+   "depth": 3,
+   "source_type": null
+  },
+  {
+   "path": "/composites/cube/cube-cards/row/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/composites/cube/cube-cards/stacked/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/composites/cube/cube-cards/strip/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/composites/cube/cube-cards/trend/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/composites/data/",
+   "status": "live",
+   "depth": 2,
+   "source_type": null
+  },
+  {
+   "path": "/composites/entry/",
+   "status": "live",
+   "depth": 2,
+   "source_type": null
+  },
+  {
+   "path": "/composites/entry/entry/node/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/composites/entry/entry/when/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/composites/entry/entry/who/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/composites/facts-list/",
+   "status": "live",
+   "depth": 2,
+   "source_type": null
+  },
+  {
+   "path": "/composites/facts-list/facts-list/facts-list/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/composites/field/",
+   "status": "live",
+   "depth": 2,
+   "source_type": null
+  },
+  {
+   "path": "/composites/field/controls/",
+   "status": "live",
+   "depth": 3,
+   "source_type": null
+  },
+  {
+   "path": "/composites/field/controls/input-group/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/composites/field/controls/range-disabled/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/composites/field/controls/range/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/composites/field/controls/select-disabled/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/composites/field/controls/select-error/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/composites/field/controls/select/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/composites/field/controls/text-disabled/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/composites/field/controls/text-error/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/composites/field/controls/text-with-a-background/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/composites/field/controls/text/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/composites/field/controls/textarea-disabled/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/composites/field/controls/textarea-error/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/composites/field/controls/textarea/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/composites/field/dictation/",
+   "status": "live",
+   "depth": 3,
+   "source_type": null
+  },
+  {
+   "path": "/composites/field/dictation/dictation-icons/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/composites/field/dictation/dictation/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/composites/field/dictation/listening/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/composites/field/labelled-field/",
+   "status": "live",
+   "depth": 3,
+   "source_type": null
+  },
+  {
+   "path": "/composites/field/labelled-field/beside/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/composites/field/labelled-field/disabled/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/composites/field/labelled-field/error/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/composites/field/labelled-field/optional/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/composites/field/labelled-field/required/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/composites/field/labelled-field/with-a-hint/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/composites/field/labelled-field/with-a-value/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/composites/field/money-input/",
+   "status": "hold",
+   "depth": 3,
+   "source_type": null
+  },
+  {
+   "path": "/composites/field/money-input/error/",
+   "status": "hold",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/composites/field/money-input/negative-allowed/",
+   "status": "hold",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/composites/field/money-input/one-currency/",
+   "status": "hold",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/composites/field/money-input/several-currencies/",
+   "status": "hold",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/composites/field/password-reveal/",
+   "status": "live",
+   "depth": 3,
+   "source_type": null
+  },
+  {
+   "path": "/composites/field/password-reveal/password-reveal/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/composites/field/progress-field/",
+   "status": "live",
+   "depth": 3,
+   "source_type": null
+  },
+  {
+   "path": "/composites/field/progress-field/meter-field/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/composites/field/progress-field/progress-field-indeterminate/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/composites/field/progress-field/progress-field-toned/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/composites/field/progress-field/progress-field/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/composites/field/quiet/",
+   "status": "live",
+   "depth": 3,
+   "source_type": null
+  },
+  {
+   "path": "/composites/field/quiet/select-quiet/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/composites/field/quiet/text-quiet/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/composites/field/quiet/textarea-quiet/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/composites/field/range-field/",
+   "status": "live",
+   "depth": 3,
+   "source_type": null
+  },
+  {
+   "path": "/composites/field/range-field/range-field-disabled/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/composites/field/range-field/range-field-toned/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/composites/field/range-field/range-field/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/composites/heading-group/",
+   "status": "live",
+   "depth": 2,
+   "source_type": null
+  },
+  {
+   "path": "/composites/heading-group/head/",
+   "status": "live",
+   "depth": 3,
+   "source_type": null
+  },
+  {
+   "path": "/composites/heading-group/head/full/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/composites/heading-group/head/head/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/composites/heading-group/head/marked/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/composites/heading-group/head/ruled/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/composites/heading-group/head/toggle/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/composites/heading-group/heading-group/",
+   "status": "live",
+   "depth": 3,
+   "source_type": null
+  },
+  {
+   "path": "/composites/heading-group/heading-group/overline-title-and-subtitle/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/composites/heading-group/heading-group/title-and-subtitle/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/composites/heading-group/heading-group/title-only/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/composites/heading-group/heading-group/title-subtitle-and-meta/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/composites/meta-line/",
+   "status": "live",
+   "depth": 2,
+   "source_type": null
+  },
+  {
+   "path": "/composites/meta-line/meta-line/",
+   "status": "live",
+   "depth": 3,
+   "source_type": null
+  },
+  {
+   "path": "/composites/meta-line/meta-line/caps/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/composites/meta-line/meta-line/line/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/composites/meta-line/meta-line/people/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/composites/meta-line/meta-line/state/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/composites/navigation/",
+   "status": "live",
+   "depth": 1,
+   "source_type": null
+  },
+  {
+   "path": "/composites/navigation/drawer/",
+   "status": "live",
+   "depth": 2,
+   "source_type": null
+  },
+  {
+   "path": "/composites/navigation/floating-action-bar/",
+   "status": "hold",
+   "depth": 2,
+   "source_type": null
+  },
+  {
+   "path": "/composites/navigation/floating-bar/",
+   "status": "hold",
+   "depth": 2,
+   "source_type": null
+  },
+  {
+   "path": "/composites/navigation/mega-panel/",
+   "status": "live",
+   "depth": 2,
+   "source_type": null
+  },
+  {
+   "path": "/composites/navigation/navigation/",
+   "status": "live",
+   "depth": 2,
+   "source_type": null
+  },
+  {
+   "path": "/composites/navigation/profile-picker/",
+   "status": "hold",
+   "depth": 2,
+   "source_type": null
+  },
+  {
+   "path": "/composites/navigation/tab-bar/",
+   "status": "hold",
+   "depth": 2,
+   "source_type": null
+  },
+  {
+   "path": "/composites/navigation/tabs/",
+   "status": "live",
+   "depth": 2,
+   "source_type": null
+  },
+  {
+   "path": "/composites/notice/",
+   "status": "live",
+   "depth": 2,
+   "source_type": null
+  },
+  {
+   "path": "/composites/notice/notice/empty/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/composites/notice/notice/error/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/composites/notice/notice/loading/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/composites/notice/notice/quiet/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/composites/option/",
+   "status": "live",
+   "depth": 2,
+   "source_type": null
+  },
+  {
+   "path": "/composites/option/option/",
+   "status": "live",
+   "depth": 3,
+   "source_type": null
+  },
+  {
+   "path": "/composites/option/option/colour/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/composites/option/option/row/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/composites/option/option/specimen/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/composites/option/option/swatch/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/composites/option/option/tile/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/composites/overlay/",
+   "status": "live",
+   "depth": 2,
+   "source_type": null
+  },
+  {
+   "path": "/composites/overlays/",
+   "status": "live",
+   "depth": 1,
+   "source_type": null
+  },
+  {
+   "path": "/composites/overlays/accordion/",
+   "status": "live",
+   "depth": 2,
+   "source_type": null
+  },
+  {
+   "path": "/composites/overlays/dialog-menu-toast/",
+   "status": "live",
+   "depth": 2,
+   "source_type": null
+  },
+  {
+   "path": "/composites/overlays/empty-state-and-banner/",
+   "status": "live",
+   "depth": 2,
+   "source_type": null
+  },
+  {
+   "path": "/composites/overlays/feedback/",
+   "status": "live",
+   "depth": 2,
+   "source_type": null
+  },
+  {
+   "path": "/composites/row/",
+   "status": "live",
+   "depth": 2,
+   "source_type": null
+  },
+  {
+   "path": "/composites/row/row/done/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/composites/row/row/end-bar/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/composites/row/row/link/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/composites/row/row/meta/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/composites/row/row/row/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/composites/row/row/rows/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/composites/row/row/select/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/composites/row/row/switch/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/composites/sections/",
+   "status": "hold",
+   "depth": 1,
+   "source_type": null
+  },
+  {
+   "path": "/composites/table-component/",
+   "status": "live",
+   "depth": 2,
+   "source_type": null
+  },
+  {
+   "path": "/composites/table-component/table-components/card/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/composites/table-component/table-components/filter-band/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/composites/table-component/table-components/footer/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/composites/table-component/table-components/header-row/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/composites/table-component/table-components/loading/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/composites/table-component/table-components/table-row/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/composites/text/",
+   "status": "live",
+   "depth": 2,
+   "source_type": null
+  },
+  {
+   "path": "/composites/time/",
+   "status": "live",
+   "depth": 2,
+   "source_type": null
+  },
+  {
+   "path": "/composites/value/",
+   "status": "live",
+   "depth": 2,
+   "source_type": null
+  },
+  {
+   "path": "/dashboard-v2.html",
+   "status": "hold",
+   "depth": null,
+   "source_type": null
+  },
+  {
+   "path": "/data/",
+   "status": "live",
+   "depth": 1,
+   "source_type": null
+  },
+  {
+   "path": "/data/datatable/",
+   "status": "live",
+   "depth": 2,
+   "source_type": null
+  },
+  {
+   "path": "/data/display-rules/",
+   "status": "hold",
+   "depth": null,
+   "source_type": null
+  },
+  {
+   "path": "/data/metric-tiles/",
+   "status": "live",
+   "depth": 2,
+   "source_type": null
+  },
+  {
+   "path": "/data/table/",
+   "status": "live",
+   "depth": 2,
+   "source_type": null
+  },
+  {
+   "path": "/data/values/",
+   "status": "hold",
+   "depth": 2,
+   "source_type": null
+  },
+  {
+   "path": "/developer/",
+   "status": "live",
+   "depth": null,
+   "source_type": null
+  },
+  {
+   "path": "/finance/",
+   "status": "hold",
+   "depth": 1,
+   "source_type": null
+  },
+  {
+   "path": "/fireharchy/",
+   "status": "live",
+   "depth": null,
+   "source_type": null
+  },
+  {
+   "path": "/forms/",
+   "status": "live",
+   "depth": 1,
+   "source_type": null
+  },
+  {
+   "path": "/forms/entity-picker/",
+   "status": "hold",
+   "depth": 2,
+   "source_type": null
+  },
+  {
+   "path": "/forms/image-field/",
+   "status": "hold",
+   "depth": 2,
+   "source_type": null
+  },
+  {
+   "path": "/forms/sign-in-and-sign-up/",
+   "status": "live",
+   "depth": 2,
+   "source_type": null
+  },
+  {
+   "path": "/forms/tag-field/",
+   "status": "live",
+   "depth": 2,
+   "source_type": null
+  },
+  {
+   "path": "/foundations/",
+   "status": "live",
+   "depth": 1,
+   "source_type": null
+  },
+  {
+   "path": "/foundations/target-floor/",
+   "status": "live",
+   "depth": 2,
+   "source_type": null
+  },
+  {
+   "path": "/foundations/text-align-helpers/",
+   "status": "hold",
+   "depth": 2,
+   "source_type": null
+  },
+  {
+   "path": "/foundations/the-motion-layer/",
+   "status": "hold",
+   "depth": 2,
+   "source_type": null
+  },
+  {
+   "path": "/foundations/word-rotator/",
+   "status": "live",
+   "depth": 2,
+   "source_type": null
+  },
+  {
+   "path": "/guidelines/",
+   "status": "live",
+   "depth": null,
+   "source_type": null
+  },
+  {
+   "path": "/guidelines/other-systems/",
+   "status": "live",
+   "depth": null,
+   "source_type": null
+  },
+  {
+   "path": "/helm-concept.html",
+   "status": "hold",
+   "depth": null,
+   "source_type": null
+  },
+  {
+   "path": "/home-concept/",
+   "status": "live",
+   "depth": null,
+   "source_type": null
+  },
+  {
+   "path": "/layout/",
+   "status": "live",
+   "depth": 1,
+   "source_type": null
+  },
+  {
+   "path": "/layout/auto-grid/",
+   "status": "live",
+   "depth": 2,
+   "source_type": null
+  },
+  {
+   "path": "/layout/backdrop/",
+   "status": "live",
+   "depth": 2,
+   "source_type": null
+  },
+  {
+   "path": "/layout/columns/",
+   "status": "live",
+   "depth": 2,
+   "source_type": null
+  },
+  {
+   "path": "/layout/guides/",
+   "status": "hold",
+   "depth": 2,
+   "source_type": null
+  },
+  {
+   "path": "/layout/hcluster/",
+   "status": "live",
+   "depth": 2,
+   "source_type": null
+  },
+  {
+   "path": "/layout/masthead/",
+   "status": "live",
+   "depth": 2,
+   "source_type": null
+  },
+  {
+   "path": "/layout/spacer/",
+   "status": "live",
+   "depth": 2,
+   "source_type": null
+  },
+  {
+   "path": "/layout/vcluster/",
+   "status": "live",
+   "depth": 2,
+   "source_type": null
+  },
+  {
+   "path": "/legal/",
+   "status": "live",
+   "depth": null,
+   "source_type": null
+  },
+  {
+   "path": "/licensing/",
+   "status": "live",
+   "depth": null,
+   "source_type": null
+  },
+  {
+   "path": "/media/",
+   "status": "hold",
+   "depth": 1,
+   "source_type": null
+  },
+  {
+   "path": "/motion/",
+   "status": "live",
+   "depth": 1,
+   "source_type": null
+  },
+  {
+   "path": "/motion/motion/",
+   "status": "live",
+   "depth": 2,
+   "source_type": null
+  },
+  {
+   "path": "/open/",
+   "status": "hold",
+   "depth": null,
+   "source_type": null
+  },
+  {
+   "path": "/playground.html",
+   "status": "hold",
+   "depth": null,
+   "source_type": null
+  },
+  {
+   "path": "/pro/",
+   "status": "live",
+   "depth": null,
+   "source_type": null
+  },
+  {
+   "path": "/references/",
+   "status": "hold",
+   "depth": null,
+   "source_type": null
+  },
+  {
+   "path": "/references/books/a-pattern-language/",
+   "status": "hold",
+   "depth": null,
+   "source_type": null
+  },
+  {
+   "path": "/references/books/atomic-design/",
+   "status": "hold",
+   "depth": null,
+   "source_type": null
+  },
+  {
+   "path": "/references/books/atomic-habits/",
+   "status": "hold",
+   "depth": null,
+   "source_type": null
+  },
+  {
+   "path": "/references/books/checklist-manifesto/",
+   "status": "hold",
+   "depth": null,
+   "source_type": null
+  },
+  {
+   "path": "/references/books/domain-driven-design/",
+   "status": "hold",
+   "depth": null,
+   "source_type": null
+  },
+  {
+   "path": "/references/books/dont-make-me-think/",
+   "status": "hold",
+   "depth": null,
+   "source_type": null
+  },
+  {
+   "path": "/references/books/good-to-great/",
+   "status": "hold",
+   "depth": null,
+   "source_type": null
+  },
+  {
+   "path": "/references/books/pragmatic-programmer/",
+   "status": "hold",
+   "depth": null,
+   "source_type": null
+  },
+  {
+   "path": "/references/books/rework/",
+   "status": "hold",
+   "depth": null,
+   "source_type": null
+  },
+  {
+   "path": "/segments/",
+   "status": "live",
+   "depth": 1,
+   "source_type": null
+  },
+  {
+   "path": "/segments/action/",
+   "status": "live",
+   "depth": 2,
+   "source_type": null
+  },
+  {
+   "path": "/segments/avatar/",
+   "status": "live",
+   "depth": 2,
+   "source_type": null
+  },
+  {
+   "path": "/segments/avatar/generated/",
+   "status": "live",
+   "depth": 3,
+   "source_type": null
+  },
+  {
+   "path": "/segments/avatar/generated/amber/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/avatar/generated/fuchsia/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/avatar/generated/lime/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/avatar/generated/orange/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/avatar/generated/rose/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/avatar/generated/sky/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/avatar/generated/teal/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/avatar/generated/violet/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/avatar/groups/",
+   "status": "live",
+   "depth": 3,
+   "source_type": null
+  },
+  {
+   "path": "/segments/avatar/groups/grid/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/avatar/groups/person/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/avatar/groups/row/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/avatar/groups/spread/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/avatar/groups/stack-with-count/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/avatar/groups/stack/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/avatar/kinds/",
+   "status": "live",
+   "depth": 3,
+   "source_type": null
+  },
+  {
+   "path": "/segments/avatar/kinds/add-slot/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/avatar/kinds/agent/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/avatar/kinds/organisation/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/avatar/kinds/person-initials/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/avatar/kinds/person-photo/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/avatar/kinds/record/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/avatar/lines/",
+   "status": "live",
+   "depth": 3,
+   "source_type": null
+  },
+  {
+   "path": "/segments/avatar/lines/etched/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/avatar/lines/no-line/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/avatar/lines/solid/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/avatar/presence/",
+   "status": "live",
+   "depth": 3,
+   "source_type": null
+  },
+  {
+   "path": "/segments/avatar/presence/away/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/avatar/presence/busy/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/avatar/presence/no-status/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/avatar/presence/offline/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/avatar/presence/online/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/avatar/shapes/",
+   "status": "live",
+   "depth": 3,
+   "source_type": null
+  },
+  {
+   "path": "/segments/avatar/shapes/circle/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/avatar/shapes/oval/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/avatar/shapes/rounded/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/avatar/shapes/square/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/avatar/shapes/squircle/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/badge/",
+   "status": "live",
+   "depth": 2,
+   "source_type": null
+  },
+  {
+   "path": "/segments/badge/count/",
+   "status": "live",
+   "depth": 3,
+   "source_type": null
+  },
+  {
+   "path": "/segments/badge/count/count-filled-toned/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/badge/count/count-filled/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/badge/count/count-toned/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/badge/count/count/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/badge/dot/",
+   "status": "live",
+   "depth": 3,
+   "source_type": null
+  },
+  {
+   "path": "/segments/badge/dot/dot-bar/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/badge/dot/dot-diamond/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/badge/dot/dot-live/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/badge/dot/dot-ring/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/badge/dot/dot-square/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/badge/dot/dot/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/badge/key/",
+   "status": "live",
+   "depth": 3,
+   "source_type": null
+  },
+  {
+   "path": "/segments/badge/key/key-filled/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/badge/key/key/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/badge/key/shortcut/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/badge/label/",
+   "status": "live",
+   "depth": 3,
+   "source_type": null
+  },
+  {
+   "path": "/segments/badge/label/label-filled-toned/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/badge/label/label-filled/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/badge/label/label-toned/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/badge/label/label/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/button/",
+   "status": "live",
+   "depth": 2,
+   "source_type": null
+  },
+  {
+   "path": "/segments/button/icon/",
+   "status": "live",
+   "depth": 3,
+   "source_type": null
+  },
+  {
+   "path": "/segments/button/icon/disc-tone/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/button/icon/disc/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/button/icon/icon-etched/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/button/icon/icon-ghost/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/button/menu/",
+   "status": "live",
+   "depth": 3,
+   "source_type": null
+  },
+  {
+   "path": "/segments/button/menu/back-arrow/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/button/menu/etched-menu/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/button/menu/menu-with-label/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/button/menu/menu/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/button/menu/soft-menu/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/button/pill/",
+   "status": "live",
+   "depth": 3,
+   "source_type": null
+  },
+  {
+   "path": "/segments/button/pill/etched-pill/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/button/pill/solid-pill/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/button/quiet/",
+   "status": "live",
+   "depth": 3,
+   "source_type": null
+  },
+  {
+   "path": "/segments/button/quiet/etched-toned/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/button/quiet/etched/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/button/quiet/ghost-toned/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/button/quiet/ghost/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/button/quiet/soft-toned/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/button/quiet/soft/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/button/solid/",
+   "status": "live",
+   "depth": 3,
+   "source_type": null
+  },
+  {
+   "path": "/segments/button/solid/accent/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/button/solid/extra-large/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/button/solid/large-toned/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/button/solid/large/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/button/solid/small/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/button/solid/solid-toned/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/button/solid/solid/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/button/states/",
+   "status": "live",
+   "depth": 3,
+   "source_type": null
+  },
+  {
+   "path": "/segments/button/states/busy/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/button/states/disabled/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/button/states/pressed/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/chip/",
+   "status": "live",
+   "depth": 2,
+   "source_type": null
+  },
+  {
+   "path": "/segments/chip/chip-cards/",
+   "status": "live",
+   "depth": 3,
+   "source_type": null
+  },
+  {
+   "path": "/segments/chip/chip-cards/automation/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/chip/chip-cards/cards-list/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/chip/chip-cards/data-architecture/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/chip/chip-cards/maya/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/chip/chip-cards/scope-of-work-pdf/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/chip/kinds/",
+   "status": "live",
+   "depth": 3,
+   "source_type": null
+  },
+  {
+   "path": "/segments/chip/kinds/choice/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/chip/kinds/fill/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/chip/kinds/filter/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/chip/kinds/tabs/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/chip/parts/",
+   "status": "live",
+   "depth": 3,
+   "source_type": null
+  },
+  {
+   "path": "/segments/chip/parts/counted/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/chip/parts/indexed/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/chip/parts/removable/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/chip/toggle-chip-set/",
+   "status": "hold",
+   "depth": 3,
+   "source_type": null
+  },
+  {
+   "path": "/segments/choice/",
+   "status": "live",
+   "depth": 2,
+   "source_type": null
+  },
+  {
+   "path": "/segments/choices/",
+   "status": "live",
+   "depth": 2,
+   "source_type": null
+  },
+  {
+   "path": "/segments/choices/choice-row/",
+   "status": "live",
+   "depth": 3,
+   "source_type": null
+  },
+  {
+   "path": "/segments/choices/choice-row/one-of-many/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/choices/choice-row/several/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/cube/",
+   "status": "live",
+   "depth": 2,
+   "source_type": null
+  },
+  {
+   "path": "/segments/cube/cubes/",
+   "status": "live",
+   "depth": 3,
+   "source_type": null
+  },
+  {
+   "path": "/segments/cube/cubes/icon-outline/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/cube/cubes/icon-soft/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/cube/cubes/icon-solid-neutral/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/cube/cubes/icon-solid/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/cube/cubes/value-outline/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/cube/cubes/value-soft/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/cube/cubes/value-solid-toned/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/cube/cubes/value-solid/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/cube/cubes/value-with-an-icon/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/feedback/",
+   "status": "live",
+   "depth": 2,
+   "source_type": null
+  },
+  {
+   "path": "/segments/field/",
+   "status": "live",
+   "depth": 2,
+   "source_type": null
+  },
+  {
+   "path": "/segments/fields/",
+   "status": "live",
+   "depth": 2,
+   "source_type": null
+  },
+  {
+   "path": "/segments/frame/",
+   "status": "live",
+   "depth": 2,
+   "source_type": null
+  },
+  {
+   "path": "/segments/handle/",
+   "status": "live",
+   "depth": 2,
+   "source_type": null
+  },
+  {
+   "path": "/segments/handle/handle/",
+   "status": "live",
+   "depth": 3,
+   "source_type": null
+  },
+  {
+   "path": "/segments/handle/handle/grip/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/handle/handle/resize/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/indicator/",
+   "status": "live",
+   "depth": 2,
+   "source_type": null
+  },
+  {
+   "path": "/segments/indicator/meter/",
+   "status": "live",
+   "depth": 3,
+   "source_type": null
+  },
+  {
+   "path": "/segments/indicator/meter/meter-good/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/indicator/meter/meter-high/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/indicator/meter/meter-over/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/indicator/progress/",
+   "status": "live",
+   "depth": 3,
+   "source_type": null
+  },
+  {
+   "path": "/segments/indicator/progress/progress-indeterminate/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/indicator/progress/progress-toned/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/indicator/progress/progress/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/indicator/ring/",
+   "status": "live",
+   "depth": 3,
+   "source_type": null
+  },
+  {
+   "path": "/segments/indicator/ring/ring-toned/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/indicator/ring/ring/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/indicator/skeleton/",
+   "status": "live",
+   "depth": 3,
+   "source_type": null
+  },
+  {
+   "path": "/segments/indicator/skeleton/skeleton-block/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/indicator/skeleton/skeleton-circle/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/indicator/skeleton/skeleton-lines/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/indicator/spinner/",
+   "status": "live",
+   "depth": 3,
+   "source_type": null
+  },
+  {
+   "path": "/segments/indicator/spinner/spinner-toned/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/indicator/spinner/spinner/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/link/",
+   "status": "live",
+   "depth": 2,
+   "source_type": null
+  },
+  {
+   "path": "/segments/link/action/",
+   "status": "live",
+   "depth": 3,
+   "source_type": null
+  },
+  {
+   "path": "/segments/link/action/action/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/link/action/toned/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/link/cue/",
+   "status": "live",
+   "depth": 3,
+   "source_type": null
+  },
+  {
+   "path": "/segments/link/cue/scroll-cue-toned/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/link/cue/scroll-cue/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/link/link/",
+   "status": "live",
+   "depth": 3,
+   "source_type": null
+  },
+  {
+   "path": "/segments/link/link/quiet-link/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/link/link/text-link/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/media-segment/",
+   "status": "live",
+   "depth": 2,
+   "source_type": null
+  },
+  {
+   "path": "/segments/media-segment/sets/",
+   "status": "live",
+   "depth": 3,
+   "source_type": null
+  },
+  {
+   "path": "/segments/media-segment/sets/gallery/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/media-segment/sets/row-n/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/media-segment/thumbnail/",
+   "status": "live",
+   "depth": 3,
+   "source_type": null
+  },
+  {
+   "path": "/segments/media-segment/thumbnail/image/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/media-segment/thumbnail/portrait/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/media-segment/thumbnail/tile/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/media/",
+   "status": "live",
+   "depth": 2,
+   "source_type": null
+  },
+  {
+   "path": "/segments/node/",
+   "status": "live",
+   "depth": 2,
+   "source_type": null
+  },
+  {
+   "path": "/segments/node/dot/",
+   "status": "live",
+   "depth": 3,
+   "source_type": null
+  },
+  {
+   "path": "/segments/node/dot/dot-toned/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/node/dot/dot/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/node/dot/live/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/node/dot/ring/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/node/icon/",
+   "status": "live",
+   "depth": 3,
+   "source_type": null
+  },
+  {
+   "path": "/segments/node/icon/icon-solid/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/node/icon/icon/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/rail/",
+   "status": "live",
+   "depth": 2,
+   "source_type": null
+  },
+  {
+   "path": "/segments/rail/line/",
+   "status": "live",
+   "depth": 3,
+   "source_type": null
+  },
+  {
+   "path": "/segments/rail/line/dashed/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/rail/line/etched/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/rail/line/solid/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/rail/state/",
+   "status": "live",
+   "depth": 3,
+   "source_type": null
+  },
+  {
+   "path": "/segments/rail/state/done/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/rail/state/remaining/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/segment-switch/",
+   "status": "live",
+   "depth": 2,
+   "source_type": null
+  },
+  {
+   "path": "/segments/segment-switch/switch/",
+   "status": "live",
+   "depth": 3,
+   "source_type": null
+  },
+  {
+   "path": "/segments/segment-switch/switch/entities/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/segment-switch/switch/switch-radios/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/segment-switch/switch/switch/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/segment-switch/toggle/",
+   "status": "live",
+   "depth": 3,
+   "source_type": null
+  },
+  {
+   "path": "/segments/segment-switch/toggle/mode-toggle-icons/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/segment-switch/toggle/mode-toggle-radios/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/segment-switch/toggle/mode-toggle-stacked/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/segment-switch/toggle/mode-toggle/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/segment-switch/toggle/rolling-toggle/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/stamp/",
+   "status": "live",
+   "depth": 2,
+   "source_type": null
+  },
+  {
+   "path": "/segments/stamp/look/",
+   "status": "live",
+   "depth": 3,
+   "source_type": null
+  },
+  {
+   "path": "/segments/stamp/look/caps/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/stamp/look/toned/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/stamp/time/",
+   "status": "live",
+   "depth": 3,
+   "source_type": null
+  },
+  {
+   "path": "/segments/stamp/time/absolute/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/stamp/time/range/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/stamp/time/relative/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/stat/",
+   "status": "live",
+   "depth": 2,
+   "source_type": null
+  },
+  {
+   "path": "/segments/stat/layout/",
+   "status": "live",
+   "depth": 3,
+   "source_type": null
+  },
+  {
+   "path": "/segments/stat/layout/end/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/stat/layout/inline/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/stat/stat/",
+   "status": "live",
+   "depth": 3,
+   "source_type": null
+  },
+  {
+   "path": "/segments/stat/stat/change-down-is-good/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/stat/stat/stat/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/stat/stat/with-change/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/time/",
+   "status": "live",
+   "depth": 2,
+   "source_type": null
+  },
+  {
+   "path": "/segments/upload/",
+   "status": "live",
+   "depth": 2,
+   "source_type": null
+  },
+  {
+   "path": "/segments/upload/compact-dropzone/",
+   "status": "live",
+   "depth": 3,
+   "source_type": null
+  },
+  {
+   "path": "/segments/upload/compact-dropzone/compact-busy/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/upload/compact-dropzone/compact-disabled/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/upload/compact-dropzone/compact-invalid/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/upload/compact-dropzone/compact/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/upload/dropzone/",
+   "status": "live",
+   "depth": 3,
+   "source_type": null
+  },
+  {
+   "path": "/segments/upload/dropzone/dropzone-busy/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/upload/dropzone/dropzone-invalid/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/upload/dropzone/dropzone-toned/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/upload/dropzone/dropzone/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/segments/user/",
+   "status": "live",
+   "depth": 2,
+   "source_type": null
+  },
+  {
+   "path": "/segments/value/",
+   "status": "live",
+   "depth": 2,
+   "source_type": null
+  },
+  {
+   "path": "/settings/",
+   "status": "live",
+   "depth": 1,
+   "source_type": null
+  },
+  {
+   "path": "/settings/color/",
+   "status": "live",
+   "depth": 2,
+   "source_type": null
+  },
+  {
+   "path": "/settings/density/",
+   "status": "live",
+   "depth": 2,
+   "source_type": null
+  },
+  {
+   "path": "/settings/density/spacers/",
+   "status": "live",
+   "depth": 3,
+   "source_type": null
+  },
+  {
+   "path": "/settings/density/spacers/l-compress/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/settings/density/spacers/l-spacious/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/settings/density/spacers/l-standard/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/settings/density/spacers/m-compress/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/settings/density/spacers/m-spacious/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/settings/density/spacers/m-standard/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/settings/density/spacers/s-compress/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/settings/density/spacers/s-spacious/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/settings/density/spacers/s-standard/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/settings/density/spacers/xl-compress/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/settings/density/spacers/xl-spacious/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/settings/density/spacers/xl-standard/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/settings/density/spacers/xs-compress/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/settings/density/spacers/xs-spacious/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/settings/density/spacers/xs-standard/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/settings/elevation/",
+   "status": "live",
+   "depth": 2,
+   "source_type": null
+  },
+  {
+   "path": "/settings/neutral/",
+   "status": "live",
+   "depth": 2,
+   "source_type": null
+  },
+  {
+   "path": "/settings/radius/",
+   "status": "live",
+   "depth": 2,
+   "source_type": null
+  },
+  {
+   "path": "/settings/size-scale/",
+   "status": "live",
+   "depth": 2,
+   "source_type": null
+  },
+  {
+   "path": "/settings/size-scale/steps/",
+   "status": "live",
+   "depth": 3,
+   "source_type": null
+  },
+  {
+   "path": "/settings/size-scale/steps/l/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/settings/size-scale/steps/m/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/settings/size-scale/steps/s/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/settings/size-scale/steps/xl/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/settings/size-scale/steps/xs/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/settings/space/",
+   "status": "live",
+   "depth": 2,
+   "source_type": null
+  },
+  {
+   "path": "/settings/spacing/",
+   "status": "live",
+   "depth": 2,
+   "source_type": null
+  },
+  {
+   "path": "/settings/tones/",
+   "status": "live",
+   "depth": 2,
+   "source_type": null
+  },
+  {
+   "path": "/settings/type/",
+   "status": "live",
+   "depth": 2,
+   "source_type": null
+  },
+  {
+   "path": "/settings/type/type-presets/",
+   "status": "live",
+   "depth": 3,
+   "source_type": null
+  },
+  {
+   "path": "/settings/type/type-presets/archivo/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/settings/type/type-presets/geist/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/settings/type/type-presets/hanken-grotesk/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/settings/type/type-presets/inter/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/settings/width-tiers/",
+   "status": "live",
+   "depth": 2,
+   "source_type": null
+  },
+  {
+   "path": "/settings/width-tiers/tiers/",
+   "status": "live",
+   "depth": 3,
+   "source_type": null
+  },
+  {
+   "path": "/settings/width-tiers/tiers/compact/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/settings/width-tiers/tiers/expanded/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/settings/width-tiers/tiers/narrow/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/settings/width-tiers/tiers/regular/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/settings/width-tiers/tiers/wide/",
+   "status": "live",
+   "depth": 4,
+   "source_type": null
+  },
+  {
+   "path": "/stable/",
+   "status": "live",
+   "depth": null,
+   "source_type": null
+  },
+  {
+   "path": "/stable/announcing-firehorse/",
+   "status": "live",
+   "depth": null,
+   "source_type": null
+  },
+  {
+   "path": "/stable/theme-vs-design-system/",
+   "status": "live",
+   "depth": null,
+   "source_type": null
+  },
+  {
+   "path": "/structures/",
+   "status": "hold",
+   "depth": 1,
+   "source_type": null
+  },
+  {
+   "path": "/templates/",
+   "status": "hold",
+   "depth": 1,
+   "source_type": null
+  },
+  {
+   "path": "/theming/",
+   "status": "live",
+   "depth": 1,
+   "source_type": null
+  },
+  {
+   "path": "/theming/brand-theme-file/",
+   "status": "live",
+   "depth": 2,
+   "source_type": null
+  },
+  {
+   "path": "/theming/theme-select/",
+   "status": "live",
+   "depth": 2,
+   "source_type": null
+  }
+ ]
+}

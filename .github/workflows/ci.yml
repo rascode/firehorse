@@ -16,8 +16,8 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: npm test
       - name: The getting-started guides build in fresh Vite, Next.js and Astro apps
-        run: node namespaces/firehorse/core/test/consumers.test.mjs
+        run: node packages/firehorse/test/consumers.test.mjs
       - name: Committed agent files are current
-        run: test -z "$(git status --porcelain -- namespaces/firehorse/core/agent)" || (git status --short -- namespaces/firehorse/core/agent && echo "Run node namespaces/firehorse/core/scripts/gen-index.mjs, agent-docs.mjs and patterns-docs.mjs, then commit." && exit 1)
+        run: test -z "$(git status --porcelain -- packages/firehorse/agent)" || (git status --short -- packages/firehorse/agent && echo "Run node packages/firehorse/tools/gen-index.mjs, agent-docs.mjs and patterns-docs.mjs, then commit." && exit 1)
       - name: Root README matches the one npm shows
-        run: cmp README.md namespaces/firehorse/core/README.md || (echo "README.md and namespaces/firehorse/core/README.md must be identical. Copy one over the other." && exit 1)
+        run: cmp README.md packages/firehorse/README.md || (echo "README.md and packages/firehorse/README.md must be identical. Copy one over the other." && exit 1)

@@ -1,0 +1,298 @@
+{
+  "note": "Approved dependencies for Firehorse core, the React adapter and Pro. tools/check-deps.mjs fails the build on any package not listed here. The CSS itself has no dependencies: no CSS framework may be imported by src.",
+  "approved": [
+    {
+      "name": "@modelcontextprotocol/sdk",
+      "in": [
+        "core",
+        "mcp"
+      ],
+      "role": "runtime-tooling",
+      "why": "The Firehorse MCP server (firehorse-mcp); core runs it in its tests",
+      "url": "https://github.com/modelcontextprotocol/typescript-sdk"
+    },
+    {
+      "name": "@modelcontextprotocol/server",
+      "in": [
+        "site"
+      ],
+      "role": "runtime-tooling",
+      "why": "Streamable HTTP MCP doors on the firehorse-site Worker (capabilities C5b)",
+      "url": "https://github.com/modelcontextprotocol/typescript-sdk"
+    },
+    {
+      "name": "agents",
+      "in": [
+        "site"
+      ],
+      "role": "runtime-tooling",
+      "why": "createMcpHandler for /mcp on firehorse.design (capabilities C5b)",
+      "url": "https://github.com/cloudflare/agents"
+    },
+    {
+      "name": "@cloudflare/workers-oauth-provider",
+      "in": [
+        "site"
+      ],
+      "role": "runtime-tooling",
+      "why": "OAuth 2.1 for MCP clients on firehorse.design (capabilities C5b)",
+      "url": "https://github.com/cloudflare/workers-oauth-provider"
+    },
+    {
+      "name": "zod",
+      "in": [
+        "core",
+        "mcp"
+      ],
+      "role": "runtime-tooling",
+      "why": "MCP tool input schemas",
+      "url": "https://zod.dev"
+    },
+    {
+      "name": "ajv",
+      "in": [
+        "core"
+      ],
+      "role": "test",
+      "why": "Validates the JSON schemas in tests",
+      "url": "https://ajv.js.org"
+    },
+    {
+      "name": "axe-core",
+      "in": [
+        "core"
+      ],
+      "role": "test",
+      "why": "Accessibility check of every rendered state stage on the unit pages (test/states-site.test.mjs). Dev only; approved by Justin for ST2, 2026-11-25",
+      "url": "https://github.com/dequelabs/axe-core"
+    },
+    {
+      "name": "browserslist",
+      "in": [
+        "core",
+        "pro"
+      ],
+      "role": "build",
+      "why": "Browser targets for the CSS build",
+      "url": "https://github.com/browserslist/browserslist"
+    },
+    {
+      "name": "lightningcss",
+      "in": [
+        "core",
+        "pro"
+      ],
+      "role": "build",
+      "why": "Bundles and minifies the CSS",
+      "url": "https://lightningcss.dev"
+    },
+    {
+      "name": "lucide-static",
+      "in": [
+        "core"
+      ],
+      "role": "build",
+      "why": "Source SVGs for the icon set (icons.css)",
+      "url": "https://lucide.dev"
+    },
+    {
+      "name": "marked",
+      "in": [
+        "core"
+      ],
+      "role": "build",
+      "why": "Renders Markdown for the docs site and agent files",
+      "url": "https://marked.js.org"
+    },
+    {
+      "name": "playwright",
+      "in": [
+        "core",
+        "cli"
+      ],
+      "role": "test",
+      "why": "Browser tests and screenshots; firehorse-cli lists it as an optional peer for firehorse-export",
+      "url": "https://playwright.dev"
+    },
+    {
+      "name": "style-dictionary",
+      "in": [
+        "core"
+      ],
+      "role": "test",
+      "why": "Builds CSS from dist/tokens.json and dist/tokens.resolver.json (DTCG 2025.10) in tests; approved by Justin, 2026-11-25 (dev and test only)",
+      "url": "https://styledictionary.com"
+    },
+    {
+      "name": "radix-ui",
+      "in": [
+        "react"
+      ],
+      "role": "adapter",
+      "why": "Behaviour for the optional React adapter; core never depends on it",
+      "url": "https://www.radix-ui.com"
+    },
+    {
+      "name": "react",
+      "in": [
+        "react",
+        "pro"
+      ],
+      "role": "peer",
+      "why": "The React adapter and Pro components",
+      "url": "https://react.dev"
+    },
+    {
+      "name": "react-dom",
+      "in": [
+        "react",
+        "pro"
+      ],
+      "role": "peer",
+      "why": "The React adapter and Pro components",
+      "url": "https://react.dev"
+    },
+    {
+      "name": "@types/react",
+      "in": [
+        "react",
+        "pro"
+      ],
+      "role": "types",
+      "why": "Type checking",
+      "url": "https://www.npmjs.com/package/@types/react"
+    },
+    {
+      "name": "@types/react-dom",
+      "in": [
+        "react",
+        "pro"
+      ],
+      "role": "types",
+      "why": "Type checking",
+      "url": "https://www.npmjs.com/package/@types/react-dom"
+    },
+    {
+      "name": "typescript",
+      "in": [
+        "core",
+        "react"
+      ],
+      "role": "build",
+      "why": "Builds the React adapter; core: writes the types of firehorse-js modules that have no hand-written .d.ts, and type-checks the add-on packages in test/packages.test.mjs",
+      "url": "https://www.typescriptlang.org"
+    },
+    {
+      "name": "firehorse",
+      "in": [
+        "react",
+        "pro",
+        "cli",
+        "mcp",
+        "site"
+      ],
+      "role": "internal",
+      "why": "Firehorse core itself",
+      "url": "https://firehorse.design"
+    },
+    {
+      "name": "@rascode/names",
+      "in": [
+        "core"
+      ],
+      "role": "build",
+      "why": "The rule export (tools/export-riig.mjs) fills platform name tokens such as {name.riig.short} from the names registry in Helm (ontology plan section 68.1); a dev dependency, never shipped",
+      "url": "https://github.com/rascode/platform/tree/main/packages/names"
+    },
+    {
+      "name": "json-schema-to-typescript",
+      "in": [
+        "core"
+      ],
+      "role": "build",
+      "why": "Writes firehorse-data's TypeScript types from its JSON schemas when the package is staged (tools/stage-tools.mjs). Dev only",
+      "url": "https://github.com/bcherny/json-schema-to-typescript"
+    },
+    {
+      "name": "htmlparser2",
+      "in": [
+        "core",
+        "cli",
+        "mcp"
+      ],
+      "role": "runtime-tooling",
+      "why": "Parses HTML for the audit, the draft check, the Schema.org writer and the build (tools/dom.mjs)",
+      "url": "https://github.com/fb55/htmlparser2"
+    },
+    {
+      "name": "css-select",
+      "in": [
+        "core",
+        "cli",
+        "mcp"
+      ],
+      "role": "runtime-tooling",
+      "why": "CSS selectors over the parsed HTML (tools/dom.mjs)",
+      "url": "https://github.com/fb55/css-select"
+    },
+    {
+      "name": "dom-serializer",
+      "in": [
+        "core",
+        "cli",
+        "mcp"
+      ],
+      "role": "runtime-tooling",
+      "why": "Writes parsed HTML back out (tools/dom.mjs)",
+      "url": "https://github.com/fb55/dom-serializer"
+    },
+    {
+      "name": "entities",
+      "in": [
+        "core",
+        "cli",
+        "mcp"
+      ],
+      "role": "runtime-tooling",
+      "why": "Decodes and escapes HTML entities in text and attributes (tools/dom.mjs)",
+      "url": "https://github.com/fb55/entities"
+    },
+    {
+      "name": "publint",
+      "in": [
+        "core"
+      ],
+      "role": "test",
+      "why": "Lints each packed tarball: package.json fields, exports and files agree with what ships (test/package-lint.test.mjs). Dev only",
+      "url": "https://github.com/publint/publint"
+    },
+    {
+      "name": "@arethetypeswrong/core",
+      "in": [
+        "core"
+      ],
+      "role": "test",
+      "why": "Checks that every JavaScript entry point of each packed tarball resolves to its code and its types (test/package-lint.test.mjs). Dev only",
+      "url": "https://github.com/arethetypeswrong/arethetypeswrong.github.io"
+    },
+    {
+      "name": "@google/design.md",
+      "in": [
+        "core"
+      ],
+      "role": "test",
+      "why": "Google's DESIGN.md linter: checks the generated DESIGN.md's format, token values and references (test/design-md.test.mjs). Dev only",
+      "url": "https://github.com/google-labs-code/design.md"
+    }
+  ],
+  "integrations": {
+    "note": "Opt-in bridge files under src/integrations/<name>/. They are not part of firehorse.css and may import only these packages, which the user's own project provides.",
+    "tailwind": [
+      "tailwindcss"
+    ],
+    "shadcn": [
+      "tailwindcss"
+    ]
+  },
+  "approved_by": "Justin, 2026-11-24"
+}

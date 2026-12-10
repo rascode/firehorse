@@ -1,0 +1,308 @@
+{
+  "name": "firehorse",
+  "version": "1.0.0-beta.4",
+  "description": "Firehorse — a dark-first, container-native CSS design system. Cascade layers, container queries, light-dark() theming, no JavaScript required.",
+  "license": "MIT",
+  "author": "Rascode (https://rascode.dev)",
+  "homepage": "https://firehorse.design",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rascode/firehorse.git"
+  },
+  "bugs": "https://github.com/rascode/firehorse/issues",
+  "keywords": [
+    "design-system",
+    "css",
+    "container-queries",
+    "cascade-layers",
+    "dark-mode",
+    "light-dark",
+    "design-tokens",
+    "firehorse",
+    "schema-org",
+    "structured-data",
+    "json-ld",
+    "themes",
+    "social-media",
+    "slides",
+    "reveal.js"
+  ],
+  "type": "module",
+  "sideEffects": [
+    "*.css",
+    "./dist/firehorse.js",
+    "./dist/account-menu.js",
+    "./dist/activity-log.js",
+    "./dist/app-shell.js",
+    "./dist/audio.js",
+    "./dist/crumb-menu.js",
+    "./dist/datatable.js",
+    "./dist/exploded-view.js",
+    "./dist/fold.js",
+    "./dist/image-field.js",
+    "./dist/image-stack.js",
+    "./dist/metrics.js",
+    "./dist/money.js",
+    "./dist/record-table.js",
+    "./dist/records.js",
+    "./dist/sidecar.js",
+    "./dist/table.js",
+    "./dist/table-surface.js",
+    "./dist/tabs-nav.js",
+    "./src/js/firehorse.js",
+    "./src/js/account-menu.js",
+    "./src/js/activity-log.js",
+    "./src/js/app-shell.js",
+    "./src/js/audio.js",
+    "./src/js/crumb-menu.js",
+    "./src/js/datatable.js",
+    "./src/js/exploded-view.js",
+    "./src/js/fold.js",
+    "./src/js/image-field.js",
+    "./src/js/image-stack.js",
+    "./src/js/metrics.js",
+    "./src/js/money.js",
+    "./src/js/record-table.js",
+    "./src/js/records.js",
+    "./src/js/sidecar.js",
+    "./src/js/table.js",
+    "./src/js/table-surface.js",
+    "./src/js/tabs-nav.js"
+  ],
+  "style": "./dist/firehorse.css",
+  "exports": {
+    ".": "./dist/firehorse.css",
+    "./css": "./dist/firehorse.css",
+    "./min.css": "./dist/firehorse.min.css",
+    "./compat.css": "./dist/firehorse.compat.min.css",
+    "./tokens.css": "./dist/tokens.css",
+    "./colors.css": "./dist/colors.css",
+    "./reset.css": "./dist/reset.css",
+    "./base.css": "./dist/base.css",
+    "./typography.css": "./dist/typography.css",
+    "./layout.css": "./dist/layout.css",
+    "./grid.css": "./dist/grid.css",
+    "./components.css": "./dist/components.css",
+    "./patterns.css": "./dist/patterns.css",
+    "./utilities.css": "./dist/utilities.css",
+    "./components/*": "./dist/components/*",
+    "./tailwind.css": "./src/integrations/tailwind/firehorse.css",
+    "./shadcn.css": "./src/integrations/shadcn/firehorse.css",
+    "./themes/*": {
+      "development": "./src/themes/*",
+      "default": "./dist/themes/*"
+    },
+    "./themes.css": "./dist/themes.css",
+    "./themes.json": "./dist/themes.json",
+    "./email": {
+      "types": "./dist/types/email/email.d.ts",
+      "default": "./src/email/email.js"
+    },
+    "./index.json": "./dist/index.json",
+    "./public-api.json": "./data/public-api.json",
+    "./tokens": {
+      "types": "./dist/tokens.d.ts",
+      "default": "./dist/tokens.js"
+    },
+    "./tokens.json": "./dist/tokens.json",
+    "./tokens.resolver.json": "./dist/tokens.resolver.json",
+    "./tokens-dtcg": {
+      "types": "./dist/types/tokens-dtcg/tokens-dtcg.d.mts",
+      "default": "./tools/tokens-dtcg.mjs"
+    },
+    "./agent/*": "./agent/*",
+    "./package.json": "./package.json",
+    "./js": {
+      "development": "./src/js/firehorse.js",
+      "default": "./dist/firehorse.js"
+    },
+    "./schema/mappings.json": "./data/schema/mappings.json",
+    "./schema/page-templates.json": "./data/schema/page-templates.json",
+    "./page-templates": {
+      "types": "./data/schema/page-templates.d.ts",
+      "default": "./data/schema/page-templates.mjs"
+    },
+    "./admin.css": {
+      "development": "./src/admin/admin.css",
+      "default": "./dist/full/admin.css"
+    },
+    "./admin.min.css": "./dist/full/admin.min.css",
+    "./full.css": {
+      "development": "./src/firehorse.css",
+      "default": "./dist/full/firehorse.css"
+    },
+    "./full.min.css": "./dist/full/firehorse.min.css",
+    "./full.compat.css": "./dist/full/firehorse.compat.min.css",
+    "./full/index.json": "./dist/full/index.json",
+    "./full/admin.css": {
+      "development": "./src/admin/admin.css",
+      "default": "./dist/full/admin.css"
+    },
+    "./full/admin.min.css": "./dist/full/admin.min.css",
+    "./icons.css": {
+      "development": "./src/icons/icons.css",
+      "default": "./dist/icons.css"
+    },
+    "./icons.json": "./dist/icons.json",
+    "./full/reveal.css": "./dist/full/reveal.css",
+    "./datatable": {
+      "types": "./dist/datatable.d.ts",
+      "development": "./src/js/datatable.js",
+      "default": "./dist/datatable.js"
+    },
+    "./table-surface": {
+      "types": "./dist/table-surface.d.ts",
+      "development": "./src/js/table-surface.js",
+      "default": "./dist/table-surface.js"
+    },
+    "./audio": {
+      "types": "./dist/audio.d.ts",
+      "development": "./src/js/audio.js",
+      "default": "./dist/audio.js"
+    },
+    "./sidecar": {
+      "types": "./dist/sidecar.d.ts",
+      "development": "./src/js/sidecar.js",
+      "default": "./dist/sidecar.js"
+    },
+    "./records": {
+      "types": "./dist/records.d.ts",
+      "development": "./src/js/records.js",
+      "default": "./dist/records.js"
+    },
+    "./money": {
+      "types": "./dist/money.d.ts",
+      "development": "./src/js/money.js",
+      "default": "./dist/money.js"
+    },
+    "./tabs-nav": {
+      "types": "./dist/tabs-nav.d.ts",
+      "development": "./src/js/tabs-nav.js",
+      "default": "./dist/tabs-nav.js"
+    },
+    "./fold": {
+      "types": "./dist/fold.d.ts",
+      "development": "./src/js/fold.js",
+      "default": "./dist/fold.js"
+    },
+    "./account-menu": {
+      "types": "./dist/account-menu.d.ts",
+      "development": "./src/js/account-menu.js",
+      "default": "./dist/account-menu.js"
+    },
+    "./crumb-menu": {
+      "types": "./dist/crumb-menu.d.ts",
+      "development": "./src/js/crumb-menu.js",
+      "default": "./dist/crumb-menu.js"
+    },
+    "./exploded-view": {
+      "types": "./dist/exploded-view.d.ts",
+      "development": "./src/js/exploded-view.js",
+      "default": "./dist/exploded-view.js"
+    },
+    "./image-stack": {
+      "types": "./dist/image-stack.d.ts",
+      "development": "./src/js/image-stack.js",
+      "default": "./dist/image-stack.js"
+    },
+    "./activity-log": {
+      "types": "./dist/activity-log.d.ts",
+      "development": "./src/js/activity-log.js",
+      "default": "./dist/activity-log.js"
+    },
+    "./image-field": {
+      "types": "./dist/image-field.d.ts",
+      "development": "./src/js/image-field.js",
+      "default": "./dist/image-field.js"
+    },
+    "./values": {
+      "types": "./dist/values.d.ts",
+      "development": "./src/js/values.js",
+      "default": "./dist/values.js"
+    },
+    "./metrics": {
+      "types": "./dist/metrics.d.ts",
+      "development": "./src/js/metrics.js",
+      "default": "./dist/metrics.js"
+    },
+    "./schema/display-rules.json": "./data/schema/display-rules.json",
+    "./schema/option-set.schema.json": "./data/schema/option-set.schema.json",
+    "./schema/option-sets.json": "./data/schema/option-sets.json",
+    "./schema/option-sets.schema.json": "./data/schema/option-sets.schema.json",
+    "./schema/semantic-types.schema.json": "./data/schema/semantic-types.schema.json",
+    "./schema/entity.schema.json": "./data/schema/entity.schema.json",
+    "./sections.json": "./data/sections.json",
+    "./levels.json": "./data/levels.export.json",
+    "./levels.manifest.json": "./data/levels.json"
+  },
+  "files": [
+    "dist",
+    "src",
+    "agent",
+    "data/index-ledger.json",
+    "data/sections.json",
+    "README.md",
+    "DESIGN.md",
+    "LICENSE",
+    "docs/PUBLIC-API.md",
+    "data/public-api.json",
+    "CHANGELOG.md",
+    "data/schema",
+    "tools/tokens-dtcg.mjs",
+    "tools/check/rules.json",
+    "data/match-data.json",
+    "data/levels.json",
+    "data/levels.export.json",
+    "templates"
+  ],
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "dev": "node tools/watch-index.mjs",
+    "site:dev": "node tools/site-dev.mjs",
+    "lint": "node tools/lint.mjs",
+    "helm:export": "node tools/export-riig.mjs && node tools/export-composition.mjs && node tools/export-books.mjs && node tools/export-gates.mjs && node tools/export-states.mjs && node tools/export-unit-pages.mjs && node tools/export-areas.mjs",
+    "export:riig": "node tools/export-riig.mjs && node tools/gen-guidelines.mjs && node tools/check/export-rules.mjs",
+    "test:consumers": "node test/consumers.test.mjs",
+    "test": "node tools/build-lock.mjs hold && npm run lint && npm run build && node tools/verify.mjs && node tools/verify-adaptive.mjs && node tools/schema-test.mjs && node tools/release.mjs --check && node tools/public-api.mjs --check && node tools/cdn-link.mjs --check && node tools/size.mjs --check && node test/design-md.test.mjs && node tools/gen-index.mjs --check && node test/composition.test.mjs && node tools/audit-test.mjs && node test/mcp.test.mjs && node test/release.test.mjs && node test/sections.test.mjs && node tools/lint-site.mjs && node tools/levels.mjs --check && node test/specimen.test.mjs && node test/builds.test.mjs && node test/packages.test.mjs && node test/package-lint.test.mjs && node tools/value-rules.mjs --check && node test/values.test.mjs && node test/value-facet-rules.test.mjs && node test/gates.test.mjs && node test/state-census.test.mjs && node test/match.test.mjs && node tools/check/check.test.mjs && node test/riig-probes.test.mjs && node test/tokens-dtcg.test.mjs && node tools/build-lock.mjs release",
+    "prepublishOnly": "npm test && node tools/gen-index.mjs",
+    "site": "node tools/levels.mjs --check && node tools/gen-horse.mjs && node tools/gen-index.mjs && node tools/agent-docs.mjs && node tools/patterns-docs.mjs && node tools/templates.mjs && node tools/site.mjs --check && node tools/unit-page-check.mjs && node tools/stable.mjs && node tools/email-previews.mjs && node tools/pack-site.mjs && node tools/not-found.mjs && node tools/schema.mjs $(node tools/pages.mjs --dist) --write && node tools/release.mjs --links",
+    "deploy:site": "npm test && node tools/build-lock.mjs hold deploy:site && npm run site && npm run deploy -w firehorse-site && node tools/build-lock.mjs release",
+    "schema": "node tools/schema.mjs $(node tools/pages.mjs --dist)",
+    "audit": "node tools/audit.mjs",
+    "check:deps": "node tools/check-deps.mjs",
+    "check:gates": "node tools/export-gates.mjs && node tools/check-gates.mjs",
+    "census:states": "node tools/state-census.mjs",
+    "test:states": "node test/states-site.test.mjs",
+    "test:unit-pages": "node test/unit-pages-site.test.mjs && node test/category-family-pages.test.mjs",
+    "check:unit-pages": "node tools/unit-page-check.mjs",
+    "tokens:adaptive": "node tools/gen-adaptive.mjs",
+    "private-check": "node tools/private-check.mjs"
+  },
+  "devDependencies": {
+    "@arethetypeswrong/core": "^0.18.5",
+    "@google/design.md": "^0.5.0",
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "ajv": "^8.20.0",
+    "axe-core": "^4.14.1",
+    "browserslist": "4.29.5",
+    "css-select": "^7.0.0",
+    "dom-serializer": "^3.2.0",
+    "entities": "^9.0.0",
+    "htmlparser2": "^12.0.0",
+    "json-schema-to-typescript": "^16.0.0",
+    "lightningcss": "1.33.0",
+    "lucide-static": "^0.469.0",
+    "marked": "^18.4.1",
+    "playwright": "^1.56.1",
+    "publint": "^0.3.25",
+    "style-dictionary": "^5.8.0",
+    "typescript": "^7.0.2",
+    "zod": "^4.6.7"
+  },
+  "browserslist": [
+    "chrome >= 123",
+    "edge >= 123",
+    "firefox >= 128",
+    "safari >= 17.5"
+  ]
+}

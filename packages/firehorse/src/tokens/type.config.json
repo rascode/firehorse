@@ -1,0 +1,345 @@
+{
+  "$comment": "The Firehorse type system. tools/gen-type.mjs writes src/tokens/type.css (the ladder and the role tokens) and src/base/type.css (one class per role) from this file. Another design system gets its own type system by changing the scale and the roles here, or by setting type.scale and type.roles in a theme file.",
+  "scale": {
+    "base": 1,
+    "textRatio": 1.125,
+    "bodyStep": 4,
+    "textSteps": 5,
+    "ratioMin": 1.2,
+    "ratioMax": 1.25,
+    "steps": 13,
+    "containerMin": 20,
+    "containerMax": 80
+  },
+  "groups": {
+    "Display": [
+      "display-1",
+      "display-2",
+      "display-3"
+    ],
+    "Headings": [
+      "h1",
+      "h2",
+      "h3",
+      "h4",
+      "h5",
+      "h6"
+    ],
+    "Subtitles": [
+      "subtitle-1",
+      "subtitle-2"
+    ],
+    "Body": [
+      "body-lg",
+      "body",
+      "body-sm"
+    ],
+    "Small text": [
+      "caption",
+      "fine"
+    ],
+    "Labels": [
+      "overline",
+      "label",
+      "meta"
+    ],
+    "Quotes": [
+      "quote",
+      "pull-quote"
+    ],
+    "Code and numbers": [
+      "code",
+      "kbd",
+      "figure",
+      "stat"
+    ],
+    "Script": [
+      "signature"
+    ],
+    "Values": [
+      "value",
+      "name"
+    ]
+  },
+  "roles": {
+    "display-1": {
+      "step": 13,
+      "family": "display",
+      "weight": "var(--fh-type-display-weight)",
+      "leading": "tight",
+      "tracking": "tight",
+      "color": "text",
+      "wrap": "balance",
+      "measure": "18ch",
+      "about": "The largest headline: a hero beside the wordmark."
+    },
+    "display-2": {
+      "step": 12,
+      "family": "display",
+      "weight": "var(--fh-type-display-weight)",
+      "leading": "tight",
+      "tracking": "tight",
+      "color": "text",
+      "wrap": "balance",
+      "measure": "18ch",
+      "about": "A home or campaign headline."
+    },
+    "display-3": {
+      "step": 11,
+      "family": "display",
+      "weight": "var(--fh-type-display-weight)",
+      "leading": "tight",
+      "tracking": "tight",
+      "color": "text",
+      "wrap": "balance",
+      "measure": "20ch",
+      "about": "A smaller headline: a section opener or a landing panel."
+    },
+    "h1": {
+      "step": 10,
+      "family": "display",
+      "weight": "heavy",
+      "leading": "tight",
+      "tracking": "tight",
+      "color": "text",
+      "wrap": "balance",
+      "measure": "var(--fh-measure-title)",
+      "about": "The page title, one per page."
+    },
+    "h2": {
+      "step": 9,
+      "family": "display",
+      "weight": "heavy",
+      "leading": "snug",
+      "tracking": "tight",
+      "color": "text",
+      "wrap": "balance",
+      "measure": "var(--fh-measure-title)",
+      "about": "A section title."
+    },
+    "h3": {
+      "step": 8,
+      "family": "display",
+      "weight": "heavy",
+      "leading": "snug",
+      "tracking": "snug",
+      "color": "text",
+      "wrap": "balance",
+      "measure": "var(--fh-measure-title)",
+      "about": "A subsection title."
+    },
+    "h4": {
+      "step": 7,
+      "family": "display",
+      "weight": "bold",
+      "leading": "heading",
+      "tracking": "heading",
+      "color": "text",
+      "wrap": "balance",
+      "about": "A group title inside a subsection."
+    },
+    "h5": {
+      "step": 6,
+      "family": "display",
+      "weight": "bold",
+      "leading": "heading",
+      "tracking": "heading",
+      "color": "text",
+      "wrap": "balance",
+      "about": "A card or block title."
+    },
+    "h6": {
+      "step": 5,
+      "family": "display",
+      "weight": "bold",
+      "leading": "heading",
+      "tracking": "heading",
+      "color": "text",
+      "wrap": "balance",
+      "about": "The smallest title: a list group, a panel, a field set."
+    },
+    "subtitle-1": {
+      "step": 6,
+      "family": "sans",
+      "weight": "medium",
+      "leading": "normal",
+      "tracking": "body",
+      "color": "text-muted",
+      "wrap": "pretty",
+      "measure": "var(--fh-measure)",
+      "about": "The line under a page title or a display headline."
+    },
+    "subtitle-2": {
+      "step": 5,
+      "family": "sans",
+      "weight": "regular",
+      "leading": "relaxed",
+      "tracking": "body",
+      "color": "text-muted",
+      "wrap": "pretty",
+      "measure": "var(--fh-measure)",
+      "about": "The line under a section or block title."
+    },
+    "body-lg": {
+      "step": 5,
+      "family": "sans",
+      "weight": "regular",
+      "leading": "relaxed",
+      "tracking": "body",
+      "color": "text-muted",
+      "wrap": "pretty",
+      "about": "A lead paragraph, long-form reading."
+    },
+    "body": {
+      "step": 4,
+      "family": "sans",
+      "weight": "regular",
+      "leading": "relaxed",
+      "tracking": "body",
+      "color": "text-muted",
+      "wrap": "pretty",
+      "about": "A paragraph."
+    },
+    "body-sm": {
+      "step": 3,
+      "family": "sans",
+      "weight": "regular",
+      "leading": "normal",
+      "tracking": "body",
+      "wrap": "pretty",
+      "about": "Dense text: a table cell, a sidecar, a control's help."
+    },
+    "caption": {
+      "step": 2,
+      "family": "sans",
+      "weight": "regular",
+      "leading": "normal",
+      "tracking": "body",
+      "color": "text-muted",
+      "wrap": "pretty",
+      "about": "A caption under an image, a chart or a table."
+    },
+    "fine": {
+      "step": 1,
+      "family": "sans",
+      "weight": "regular",
+      "leading": "normal",
+      "tracking": "body",
+      "color": "text-subtle",
+      "wrap": "pretty",
+      "about": "Fine print: legal lines, footnotes, credits."
+    },
+    "overline": {
+      "step": 2,
+      "family": "mono",
+      "weight": "medium",
+      "leading": "snug",
+      "tracking": "caps",
+      "case": "uppercase",
+      "color": "text-subtle",
+      "about": "The small capitals line above a title."
+    },
+    "label": {
+      "step": 1,
+      "family": "mono",
+      "weight": "medium",
+      "leading": "snug",
+      "tracking": "wider",
+      "case": "uppercase",
+      "color": "text-muted",
+      "about": "A mono capitals label: a field, a column, a key."
+    },
+    "meta": {
+      "step": 2,
+      "family": "sans",
+      "weight": "regular",
+      "leading": "snug",
+      "tracking": "body",
+      "color": "text-light",
+      "about": "The light line of facts beside a title: a date, a count, a state."
+    },
+    "quote": {
+      "step": 6,
+      "family": "sans",
+      "weight": "regular",
+      "leading": "normal",
+      "tracking": "body",
+      "color": "text",
+      "wrap": "pretty",
+      "measure": "var(--fh-measure)",
+      "about": "A block quotation."
+    },
+    "pull-quote": {
+      "step": 8,
+      "family": "display",
+      "weight": "bold",
+      "leading": "snug",
+      "tracking": "heading",
+      "color": "text",
+      "wrap": "balance",
+      "measure": "28ch",
+      "about": "A quotation pulled out large."
+    },
+    "code": {
+      "step": 3,
+      "family": "mono",
+      "weight": "regular",
+      "leading": "normal",
+      "tracking": "none",
+      "color": "text",
+      "about": "Code, inline or in a block."
+    },
+    "kbd": {
+      "step": 2,
+      "family": "mono",
+      "weight": "medium",
+      "leading": "none",
+      "tracking": "none",
+      "color": "text",
+      "about": "A keyboard key.",
+      "class": false
+    },
+    "figure": {
+      "family": "mono",
+      "tracking": "mono",
+      "numeric": "tabular-nums",
+      "about": "Numbers that line up in columns, at the size around them."
+    },
+    "stat": {
+      "step": 10,
+      "family": "figure",
+      "weight": "heavy",
+      "leading": "none",
+      "tracking": "tight",
+      "color": "text",
+      "numeric": "tabular-nums",
+      "about": "A big number: a metric, a price, a count."
+    },
+    "signature": {
+      "step": 10,
+      "family": "script",
+      "weight": "medium",
+      "leading": "tight",
+      "tracking": "mono",
+      "color": "text",
+      "about": "A handwritten sign-off."
+    },
+    "value": {
+      "step": 3,
+      "family": "sans",
+      "weight": "regular",
+      "tracking": "body",
+      "about": "A drawn data value (the value renderers).",
+      "class": false
+    },
+    "name": {
+      "weight": "medium",
+      "about": "The name in a value: a person, an entity, an option.",
+      "class": false
+    }
+  },
+  "shared": {
+    "--fh-type-display-weight": "var(--fh-weight-heavy)",
+    "--fh-type-field-floor": "1rem"
+  }
+}

@@ -1,20 +1,21 @@
 {
   "name": "firehorse-workspace",
   "private": true,
-  "description": "Firehorse, a dark-first, container-native CSS design system. The published packages live under namespaces/firehorse/.",
+  "description": "Firehorse, a dark-first, container-native CSS design system. The published packages live under packages/, one folder each.",
   "license": "MIT",
   "workspaces": [
-    "namespaces/firehorse/core",
-    "namespaces/firehorse/core/react",
-    "namespaces/firehorse/tokens",
-    "namespaces/firehorse/js",
-    "namespaces/firehorse/data",
-    "namespaces/firehorse/cli",
-    "namespaces/firehorse/mcp"
+    "packages/firehorse",
+    "packages/firehorse-react",
+    "packages/firehorse-tokens",
+    "packages/firehorse-js",
+    "packages/firehorse-data",
+    "packages/firehorse-cli",
+    "packages/firehorse-mcp",
+    "apps/site"
   ],
   "scripts": {
     "build": "npm run build -w firehorse && npm run build -w firehorse-react",
-    "test": "npm test -w firehorse && npm run typecheck -w firehorse-react",
+    "test": "npm test -w firehorse && npm run typecheck -w firehorse-react && npm test -w firehorse-site",
     "lint": "npm run lint -w firehorse",
     "changeset": "changeset",
     "version": "changeset version && npm install --package-lock-only --no-audit --no-fund"
