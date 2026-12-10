@@ -60,7 +60,7 @@ execFileSync(process.execPath, [join(root, "scripts/gen-index.mjs"), "--dist"], 
 // Build gates: every live page resolves to a template (by depth in the level tree, else by page type; the family
 // pages come from the Index just written), every page on disk is in Helm, every live family has a semantic type.
 execFileSync(process.execPath, [join(root, "scripts/check-gates.mjs")], { stdio: "inherit" });
-const { plan, publicEntry, stripHeld, rebaseArt, bundleFrom, PUBLIC_ENTRY, areaSheets, keepTokens, colorClosure, classesIn, rebaseArtFrom } = await import("./builds.mjs");
+const { plan, publicEntry, stripHeld, rebaseArt, bundleFrom, PUBLIC_ENTRY, areaSheets, keepTokens, colorClosure, classesIn, rebaseArtFrom, blockOf } = await import("./builds.mjs");
 const full = join(dist, "full");
 mkdirSync(full, { recursive: true });
 const entry = join(src, "firehorse.css");
@@ -105,7 +105,7 @@ for (const a of areas) {
   mkdirSync(dirname(out), { recursive: true });
   const art = rebaseArtFrom(a.name.split("/").length - 1);
   const only = a.only === "color" ? keepTokens(await colorClosure(a.css, colorTokens, { targets: modern })) : {};
-  const { code, warnings } = await bundleFrom(PUBLIC_ENTRY, a.css, { targets: modern, minify: false, visitor: { ...stripHeld(p.heldClasses), ...art, ...only } });
+  const { code, warnings } = await bundleFrom(PUBLIC_ENTRY, a.css, { targets: modern, minify: false, visitor: { ...stripHeld(a.blocks ? new Set([...p.heldClasses, ...[...a.classes].filter((c) => !a.blocks.includes(blockOf(c)))]) : p.heldClasses), ...art, ...only } });
   for (const w of warnings) if (!/scroll-(marker|button)/.test(w.message)) console.warn(`warn ${a.name}: ${w.message}`);
   // An area whose public rules were all stripped (audio keeps only held classes) gets no sheet.
   if (!code.toString().replace(/\/\*[\s\S]*?\*\//g, "").replace(/@layer[^{;]*;/g, "").replace(/@layer[^{;]*\{\s*\}/g, "").trim()) { a.empty = true; continue; }

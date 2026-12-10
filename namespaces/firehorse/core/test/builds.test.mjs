@@ -69,6 +69,11 @@ for (const a of areas) {
   if (a.name.includes("/")) leaks(f, css);
   for (const m of css.matchAll(/url\(["']?(?!data:|https?:|#)([^"')]+)["']?\)/g)) expect(existsSync(join(root, dirname(f), m[1])), `${f}: url(${m[1]}) does not exist`);
 }
+for (const a of areas.filter((a) => a.blocks && existsSync(join(root, "dist", a.name)))) {
+  const other = classesIn(read(`dist/${a.name}`)).filter((c) => !a.blocks.includes(c.replace(/(__|--).*$/, "")));
+  expect(!other.length, `dist/${a.name} styles classes outside ${a.blocks.join(" ")}: ${other.slice(0, 8).join(" ")}`);
+  expect(a.blocks.every((b) => classesIn(read(`dist/${a.name}`)).includes(b)), `dist/${a.name} leaves out one of ${a.blocks.join(" ")}`);
+}
 const { tokens: tokenData } = await import(join(root, "dist/tokens.js"));
 const colors = read("dist/colors.css"), tokenCss = read("dist/tokens.css");
 const definedIn = (css) => new Set([...css.matchAll(/(--fh-[\w-]+)\s*:/g)].map((m) => m[1]));

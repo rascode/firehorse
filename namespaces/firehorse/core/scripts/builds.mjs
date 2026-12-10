@@ -103,13 +103,15 @@ export const publicEntry = (p = plan()) => {
 // and held-class stripping, and the source order inside the area. Each one opens with the entry's @layer statement,
 // so the sheets can load in any order and still stack the way firehorse.css does. Every sheet but tokens.css and
 // colors.css reads the token variables: load tokens.css first (or firehorse.css).
-//   from  path prefixes under the package root; only  "color" keeps only the color tokens (dist/tokens.js $type)
+//   from  path prefixes under the package root; only  "color" keeps only the color tokens (dist/tokens.js $type);
+//   blocks  keeps only the rules that style these blocks (their modifiers and elements included)
 export const AREAS = [
   { name: "tokens.css", from: ["src/tokens/"] },
   { name: "colors.css", from: ["src/tokens/"], only: "color" },
   { name: "base.css", from: ["src/base/"] },
   { name: "typography.css", from: ["src/base/type.css", "src/base/typography.css"] },
   { name: "layout.css", from: ["src/layout/"] },
+  { name: "grid.css", from: ["src/layout/"], blocks: ["fh-grid", "fh-cols"] },
   { name: "components.css", from: ["src/components/"] },
   { name: "patterns.css", from: ["src/patterns/"] },
   { name: "utilities.css", from: ["src/utilities/"] },

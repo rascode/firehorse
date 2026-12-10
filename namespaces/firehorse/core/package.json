@@ -68,6 +68,7 @@
     "./base.css": "./dist/base.css",
     "./typography.css": "./dist/typography.css",
     "./layout.css": "./dist/layout.css",
+    "./grid.css": "./dist/grid.css",
     "./components.css": "./dist/components.css",
     "./patterns.css": "./dist/patterns.css",
     "./utilities.css": "./dist/utilities.css",

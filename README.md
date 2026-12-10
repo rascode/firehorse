@@ -80,6 +80,7 @@ Or link Firehorse from a CDN, pinned to a version:
 | `base.css` | The reset, page defaults and text styles | ✓ |
 | `typography.css` | Only the text styles (headings, prose, lists) | ✓ |
 | `layout.css` | Grids, columns and the page frame | ✓ |
+| `grid.css` | Only the two grids: `fh-grid` (auto-fit cards) and `fh-cols` (12 or 16 columns) | ✓ |
 | `components.css` | Every public component | ✓ |
 | `components/<group>.css` | One group of components: `actions`, `commerce`, `content`, `data`, `feedback`, `forms`, `media`, `navigation`, `overlays`, `people`, `sections` | ✓ |
 | `patterns.css` | Page sections such as the hero and the call-to-action band | ✓ |
