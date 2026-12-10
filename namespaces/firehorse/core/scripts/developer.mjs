@@ -21,7 +21,9 @@ const layerOrder = (/@layer ([^;{]+);/.exec(read("firehorse.css"))?.[1] ?? "").s
 // left-out component source, no admin source, no held integration sheet). --all serves everything.
 let buildPlan = null;
 /** Does this build serve the file (a path relative to the repo root, e.g. src/components/x.css or dist/reveal.css)? */
-export const served = (path) => showAll || !heldPackagePath(path, (buildPlan ??= plan()));
+// The plan reads the full Index, which gen-index writes from the pages that call this, so on a fresh checkout
+// (no dist/ yet) the first pass serves everything; gen-index then writes the Index and every later read uses it.
+export const served = (path) => showAll || !existsSync(join(root, "dist/full/index.json")) || !heldPackagePath(path, (buildPlan ??= plan()));
 
 let cache = null;
 /** Every source module this build serves, in the order the bundles import them. */
