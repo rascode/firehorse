@@ -35,12 +35,12 @@
  *   node scripts/conformance.mjs [dir] [--json] [--write]   (dir defaults to site/dist; --write saves site/dist/conformance.json)
  */
 import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
-import { dirname, join, relative, resolve, sep } from "node:path";
+import { join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { COLLECTION_FACET, bandOf, hasFacet, levelOf, loadMatchData, matchComponents } from "./match.mjs";
 
-const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+import { root } from "./package-root.mjs";
 
 export const GATE_KEY = "class-conformance";
 export const STATUS_OF_BAND = { strong: "assigned", fair: "provisional", weak: "queued" };

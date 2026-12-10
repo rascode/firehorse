@@ -4,10 +4,11 @@
     {
       "name": "@modelcontextprotocol/sdk",
       "in": [
-        "core"
+        "core",
+        "mcp"
       ],
       "role": "runtime-tooling",
-      "why": "The Firehorse MCP server (firehorse-mcp)",
+      "why": "The Firehorse MCP server (firehorse-mcp); core runs it in its tests",
       "url": "https://github.com/modelcontextprotocol/typescript-sdk"
     },
     {
@@ -40,7 +41,9 @@
     {
       "name": "node-html-parser",
       "in": [
-        "core"
+        "core",
+        "cli",
+        "mcp"
       ],
       "role": "runtime-tooling",
       "why": "The audit and site lint read HTML",
@@ -49,7 +52,8 @@
     {
       "name": "zod",
       "in": [
-        "core"
+        "core",
+        "mcp"
       ],
       "role": "runtime-tooling",
       "why": "MCP tool input schemas",
@@ -114,10 +118,11 @@
     {
       "name": "playwright",
       "in": [
-        "core"
+        "core",
+        "cli"
       ],
       "role": "test",
-      "why": "Browser tests and screenshots",
+      "why": "Browser tests and screenshots; firehorse-cli lists it as an optional peer for firehorse-export",
       "url": "https://playwright.dev"
     },
     {
@@ -191,7 +196,9 @@
       "name": "firehorse",
       "in": [
         "react",
-        "pro"
+        "pro",
+        "cli",
+        "mcp"
       ],
       "role": "internal",
       "why": "Firehorse core itself",

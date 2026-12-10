@@ -370,7 +370,7 @@ ${codeBlock("Response (abridged)", response)}
 <p class="sx-p">For agents. Connect to <code>${MCP_URL}</code> and one call returns the whole unit: its row, and every area it names in <code>include</code>.</p>
 ${codeBlock("Call", call)}
 <div class="fh-chips fh-chips--wrap up-tools" aria-label="Its MCP tools">${ops.map((o) => `<code class="fh-chip">${esc(o.mcp_tool)}</code>`).join("")}</div>
-${codeBlock("Or locally · npx -p firehorse firehorse-mcp", `${match}\n// returns this page's data as page on the match; also get_component, get_tokens, get_rules, compose_page, check`)}
+${codeBlock("Or locally · npx -y firehorse-mcp", `${match}\n// returns this page's data as page on the match; also get_component, get_tokens, get_rules, compose_page, check`)}
 </article>`;
   return wrap(`<div class="up-pair__cols">${api}${mcp}</div>`);
 }

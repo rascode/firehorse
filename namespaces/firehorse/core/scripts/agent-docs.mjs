@@ -170,10 +170,10 @@ content and fails the build if the two ever disagree.
 2. Hand-write the page-level nodes in \`<head>\`: one \`Organization\` with an
    \`@id\`, and \`WebSite\` on the home page. Generated nodes link to the
    Organization as provider or seller.
-3. Run \`npx firehorse-schema <file.html> --write\` after building the page.
+3. Run \`npx firehorse-cli schema <file.html> --write\` after building the page.
    It writes \`<script type="application/ld+json" id="fh-schema">\` and
    leaves your hand-written blocks alone.
-4. In CI run \`npx firehorse-schema <file.html>\` (no \`--write\`). It exits 1
+4. In CI run \`npx firehorse-cli schema <file.html>\` (no \`--write\`). It exits 1
    when JSON-LD is invalid, missing required properties, or doesn't match
    the page.
 

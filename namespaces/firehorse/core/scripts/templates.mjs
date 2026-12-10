@@ -1,7 +1,7 @@
 // Starter files built from the live media demos (site/pages/media), so they can't drift:
-//   templates/media.html   every social / cover / card format, ready to edit and export (npx firehorse-export)
+//   templates/media.html   every social / cover / card format, ready to edit and export (npx firehorse-cli export)
 //   templates/slides.html  a reveal.js deck with the ten slide layouts
-//   templates/wallpapers.html  home screen wallpapers, one per Focus per device (npx firehorse-export)
+//   templates/wallpapers.html  home screen wallpapers, one per Focus per device (npx firehorse-cli export)
 // Run: node scripts/templates.mjs   (part of `npm run site`)
 import { writeFileSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
@@ -48,7 +48,7 @@ const media = canvases(["THB", "SOC", "HDR", "CVR", "BIZ"]).map((el) => {
 });
 writeFileSync(join(root, "templates/media.html"), `${head("Firehorse media")}
 <style>
-  /* Preview layout only. Export: npx firehorse-export templates/media.html --out media */
+  /* Preview layout only. Export: npx firehorse-cli export templates/media.html --out media */
   body { display: grid; gap: 48px; max-inline-size: 960px; margin: 0 auto; padding: 48px 24px; }
   .fh-canvas { box-shadow: 0 0 0 1px var(--fh-color-rule); }
   :is(.fh-canvas--post, .fh-canvas--square, .fh-canvas--story, .fh-canvas--cover) { max-inline-size: 420px; }
@@ -63,7 +63,7 @@ ${media.join("\n\n")}
 
 // —— Home screen wallpapers: one titled PNG per Focus, per device ——
 // Edit FOCUS (titles and tones), keep the device presets, export:
-//   npx firehorse-export templates/wallpapers.html --out wallpapers
+//   npx firehorse-cli export templates/wallpapers.html --out wallpapers
 const FOCUS = [["Studio", "accent"], ["Work", "sky"], ["Personal", "lime"], ["Travel", "amber"]];
 const walls = canvases(["WAL"]).flatMap((el) => FOCUS.map(([title, tone], i) => {
   const c = parse(el.outerHTML).firstChild;
@@ -76,7 +76,7 @@ const walls = canvases(["WAL"]).flatMap((el) => FOCUS.map(([title, tone], i) => 
 }));
 writeFileSync(join(root, "templates/wallpapers.html"), `${head("Firehorse wallpapers")}
 <style>
-  /* Preview layout only. Export: npx firehorse-export templates/wallpapers.html --out wallpapers */
+  /* Preview layout only. Export: npx firehorse-cli export templates/wallpapers.html --out wallpapers */
   body { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 32px; margin: 0 auto; padding: 48px 24px; max-inline-size: 1200px; align-items: start; }
   .fh-canvas { box-shadow: 0 0 0 1px var(--fh-color-rule); }
 </style>

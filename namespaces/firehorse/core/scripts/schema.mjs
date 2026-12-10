@@ -17,12 +17,12 @@
  *              or og:url when the page has one.
  */
 import { readFileSync, writeFileSync } from "node:fs";
-import { dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
+import { join } from "node:path";
 import { parse } from "node-html-parser";
 
-const here = dirname(fileURLToPath(import.meta.url));
-const MAP = JSON.parse(readFileSync(join(here, "../schema/mappings.json"), "utf8"));
+import { root } from "./package-root.mjs";
+
+const MAP = JSON.parse(readFileSync(join(root, "schema/mappings.json"), "utf8"));
 const RULES = MAP.rules;
 const CTX = MAP.context;
 
