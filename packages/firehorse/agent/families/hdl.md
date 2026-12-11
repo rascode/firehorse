@@ -1,6 +1,6 @@
 # HDL · Handle
 
-> Firehorse v1.0.0-beta.4. Live demo: https://firehorse.design/segments/handle/. Every ID: [index.md](../index.md). Rules: [system.md](../system.md).
+> Firehorse v1.0.0-beta.5. Live demo: https://firehorse.design/segments/handle/. Every ID: [index.md](../index.md). Rules: [system.md](../system.md).
 
 What you drag. A grip moves or reorders; a resize bar changes a width. Faint until hovered, focused or dragged, then full ink; neutral, never the accent. The component places it: the sidecar's edge, a column's edge, a header's start. Each row runs extra small to extra large.
 

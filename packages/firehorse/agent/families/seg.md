@@ -1,6 +1,6 @@
 # SEG · Segment switch
 
-> Firehorse v1.0.0-beta.4. Live demo: https://firehorse.design/segments/segment-switch/. Every ID: [index.md](../index.md). Rules: [system.md](../system.md).
+> Firehorse v1.0.0-beta.5. Live demo: https://firehorse.design/segments/segment-switch/. Every ID: [index.md](../index.md). Rules: [system.md](../system.md).
 
 One etched pill of choices, or a toggle between states. The switch is links, buttons or real radios with one current, tinted; its entity chips match it. The rolling toggle is one solid pill whose word rolls; the mode toggle fills the pressed one, with buttons, icons or radios, and stacks only when told to. On the control rail: as tall as a button or a field beside it. It never wraps or stacks on its own; it scrolls inside itself. Neutral. Each row runs extra small to extra large.
 

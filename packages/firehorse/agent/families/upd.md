@@ -1,6 +1,6 @@
 # UPD · Upload
 
-> Firehorse v1.0.0-beta.4. Live demo: https://firehorse.design/segments/upload/. Every ID: [index.md](../index.md). Rules: [system.md](../system.md).
+> Firehorse v1.0.0-beta.5. Live demo: https://firehorse.design/segments/upload/. Every ID: [index.md](../index.md). Rules: [system.md](../system.md).
 
 A dropzone over a real file input. Compact is one control tall, as tall as a field beside it; the full dropzone takes its inset from twice the control inset and its icon at twice the icon rail. data-fh-size sets both, density never does. Neutral: with no tone the icon is the muted ink and hover deepens the etch in the ink, never the accent; data-tone colours it. No ground unless data-fh-field-bg sets one. Busy turns the icon into the spinner; invalid draws a solid danger edge and the error line.
 

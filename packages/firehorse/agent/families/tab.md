@@ -1,6 +1,6 @@
 # TAB · Tabs
 
-> Firehorse v1.0.0-beta.4. Live demo: https://firehorse.design/composites/navigation/tabs/. Every ID: [index.md](../index.md). Rules: [system.md](../system.md).
+> Firehorse v1.0.0-beta.5. Live demo: https://firehorse.design/composites/navigation/tabs/. Every ID: [index.md](../index.md). Rules: [system.md](../system.md).
 
 Underline tabs that scroll sideways when they run out of room. `fh-tabs--mono` for chrome.
 

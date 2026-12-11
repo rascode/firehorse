@@ -1,6 +1,6 @@
 # CHO · Choices
 
-> Firehorse v1.0.0-beta.4. Live demo: https://firehorse.design/segments/choices/. Every ID: [index.md](../index.md). Rules: [system.md](../system.md).
+> Firehorse v1.0.0-beta.5. Live demo: https://firehorse.design/segments/choices/. Every ID: [index.md](../index.md). Rules: [system.md](../system.md).
 
 Real radios and checkboxes under the styling, so they submit with the form and work with the keyboard. The radio switch is the Segment switch (SEG-1.3, SEG-2.4).
 

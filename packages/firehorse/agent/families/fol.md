@@ -1,6 +1,6 @@
 # FOL · Text fold
 
-> Firehorse v1.0.0-beta.4. Live demo: https://firehorse.design/composites/content/text-fold/. Every ID: [index.md](../index.md). Rules: [system.md](../system.md).
+> Firehorse v1.0.0-beta.5. Live demo: https://firehorse.design/composites/content/text-fold/. Every ID: [index.md](../index.md). Rules: [system.md](../system.md).
 
 Long text (an agent's reply, an update, a note) folds to `--fh-fold-lines` lines (6 by default), the last line fading into whatever surface it sits on, with a ghost Show all / Show less button. `fold.js` (`firehorse/fold`) sets the clamp and shows the button only when the text is taller than it, measured on load and when the width changes. Without the script it is plain full text.
 

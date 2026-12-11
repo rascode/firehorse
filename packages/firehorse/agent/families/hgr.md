@@ -1,6 +1,6 @@
 # HGR · Heading group
 
-> Firehorse v1.0.0-beta.4. Live demo: https://firehorse.design/composites/heading-group/. Every ID: [index.md](../index.md). Rules: [system.md](../system.md).
+> Firehorse v1.0.0-beta.5. Live demo: https://firehorse.design/composites/heading-group/. Every ID: [index.md](../index.md). Rules: [system.md](../system.md).
 
 A title and the line under it, pulled together, with an optional overline above and meta below. One `data-fh-size` sets both lines in step: H6 and body small at XS, H5 and body at S, H4 and subtitle 2 at M (the default), H2 and subtitle 2 at L, H1 and subtitle 1 at XL.
 

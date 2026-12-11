@@ -1,6 +1,6 @@
 # DET · Code and divider
 
-> Firehorse v1.0.0-beta.4. Live demo: https://firehorse.design/composites/content/code-and-divider/. Every ID: [index.md](../index.md). Rules: [system.md](../system.md).
+> Firehorse v1.0.0-beta.5. Live demo: https://firehorse.design/composites/content/code-and-divider/. Every ID: [index.md](../index.md). Rules: [system.md](../system.md).
 
 A code block with its copy button, a divider with a word in it, and keyboard keys (the key Badge). The description list that sat here moved to the Record table (TBL-3.5, Stacked).
 

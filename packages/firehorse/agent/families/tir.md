@@ -1,6 +1,6 @@
 # TIR · Pricing tiers
 
-> Firehorse v1.0.0-beta.4. Live demo: https://firehorse.design/composites/content/pricing-tiers/. Every ID: [index.md](../index.md). Rules: [system.md](../system.md).
+> Firehorse v1.0.0-beta.5. Live demo: https://firehorse.design/composites/content/pricing-tiers/. Every ID: [index.md](../index.md). Rules: [system.md](../system.md).
 
 Each tier is a card in the new look: an Icon cube in its tone, a numbered name and the price on the stat tier. The featured tier takes a tone wash and its tag; the cards stack or sit side by side by container.
 

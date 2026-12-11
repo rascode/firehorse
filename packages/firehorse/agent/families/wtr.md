@@ -1,6 +1,6 @@
 # WTR · Width tiers
 
-> Firehorse v1.0.0-beta.4. Live demo: https://firehorse.design/settings/width-tiers/. Every ID: [index.md](../index.md). Rules: [system.md](../system.md).
+> Firehorse v1.0.0-beta.5. Live demo: https://firehorse.design/settings/width-tiers/. Every ID: [index.md](../index.md). Rules: [system.md](../system.md).
 
 Five tiers, measured on containers, never the screen. A container query may only use 30rem, 48rem, 64rem or 80rem; tiers change layout, never the size of parts.
 

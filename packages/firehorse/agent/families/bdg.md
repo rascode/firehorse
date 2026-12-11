@@ -1,6 +1,6 @@
 # BDG · Badge
 
-> Firehorse v1.0.0-beta.4. Live demo: https://firehorse.design/segments/badge/. Every ID: [index.md](../index.md). Rules: [system.md](../system.md).
+> Firehorse v1.0.0-beta.5. Live demo: https://firehorse.design/segments/badge/. Every ID: [index.md](../index.md). Rules: [system.md](../system.md).
 
 One part, four variants. A label holds a short metadata word, a count a number, a dot a tone and a key one keyboard key. `fh-badge--fill` fills any of them one step, and `data-tone` sets the tone. The status of a record is an `fh-chip` with `data-status`, never a badge. Each row runs extra small to extra large.
 

@@ -1,6 +1,6 @@
 # FEA · Features
 
-> Firehorse v1.0.0-beta.4. Live demo: https://firehorse.design/composites/content/features/. Every ID: [index.md](../index.md). Rules: [system.md](../system.md).
+> Firehorse v1.0.0-beta.5. Live demo: https://firehorse.design/composites/content/features/. Every ID: [index.md](../index.md). Rules: [system.md](../system.md).
 
 States, on its page at `#state-<key>` with sub-ID `FEA.<key>`: `default`, `selected` (`[aria-selected="true"]`), `overflow`, `zero`, `one`, `many`. Missing (no CSS yet): `loading`, `error`, `empty`.
 

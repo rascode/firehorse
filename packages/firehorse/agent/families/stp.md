@@ -1,6 +1,6 @@
 # STP · Steps
 
-> Firehorse v1.0.0-beta.4. Live demo: https://firehorse.design/composites/content/steps/. Every ID: [index.md](../index.md). Rules: [system.md](../system.md).
+> Firehorse v1.0.0-beta.5. Live demo: https://firehorse.design/composites/content/steps/. Every ID: [index.md](../index.md). Rules: [system.md](../system.md).
 
 Numbered because order matters. Form steps live on Forms.
 

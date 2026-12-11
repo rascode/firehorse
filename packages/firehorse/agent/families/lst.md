@@ -1,6 +1,6 @@
 # LST · List & timeline
 
-> Firehorse v1.0.0-beta.4. Live demo: https://firehorse.design/composites/content/list-and-timeline/. Every ID: [index.md](../index.md). Rules: [system.md](../system.md).
+> Firehorse v1.0.0-beta.5. Live demo: https://firehorse.design/composites/content/list-and-timeline/. Every ID: [index.md](../index.md). Rules: [system.md](../system.md).
 
 Rows with a visual, text and a trailing slot. A dashed timeline for activity.
 

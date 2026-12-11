@@ -1,6 +1,6 @@
 # AUT · Sign in & sign up
 
-> Firehorse v1.0.0-beta.4. Live demo: https://firehorse.design/forms/sign-in-and-sign-up/. Every ID: [index.md](../index.md). Rules: [system.md](../system.md).
+> Firehorse v1.0.0-beta.5. Live demo: https://firehorse.design/forms/sign-in-and-sign-up/. Every ID: [index.md](../index.md). Rules: [system.md](../system.md).
 
 Four layouts, all container-sized. Split puts the art beside the form and moves it on top in narrow slots; Card floats the form over full-bleed art; Glass frosts the form over the art; Plain is the form alone.
 

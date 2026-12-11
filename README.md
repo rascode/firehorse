@@ -24,7 +24,7 @@
 
 Firehorse is a CSS design system that a person or an AI coding agent can build with correctly the first time. Link one stylesheet and write ordinary HTML with `fh-` classes: you get a dark-first, accessible interface that works in any framework or in none. Every component fits its container, not the screen, so a card in a narrow sidebar and the same card in a wide grid each lay themselves out, with no breakpoints and no JavaScript.
 
-> **Status:** Firehorse is in beta (`1.0.0-beta.4`), and betas install from the `next` tag. Class names can still change before 1.0, so pin your version.
+> **Status:** Firehorse is in beta (`1.0.0-beta.5`), and betas install from the `next` tag. Class names can still change before 1.0, so pin your version.
 
 ## Install
 
@@ -35,7 +35,7 @@ npm i firehorse@next          # then, once at the top of your app: import "fireh
 Or link it from a CDN. The link is pinned to one version and carries an integrity hash, so the browser loads that exact file or nothing:
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/firehorse@1.0.0-beta.4/dist/firehorse.min.css" integrity="sha384-lHFHIEFC/8Kc/5X+aKlWr7rKdWY7BrlT93UmJkFiiq80Qp1yRMMRUzzvqaYPsGXS" crossorigin="anonymous">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/firehorse@1.0.0-beta.5/dist/firehorse.min.css" integrity="sha384-lHFHIEFC/8Kc/5X+aKlWr7rKdWY7BrlT93UmJkFiiq80Qp1yRMMRUzzvqaYPsGXS" crossorigin="anonymous">
 ```
 
 Step-by-step guides: [plain HTML](https://github.com/rascode/firehorse/blob/main/packages/firehorse/docs/getting-started/html.md), [Vite](https://github.com/rascode/firehorse/blob/main/packages/firehorse/docs/getting-started/vite.md), [Next.js](https://github.com/rascode/firehorse/blob/main/packages/firehorse/docs/getting-started/nextjs.md), [Astro](https://github.com/rascode/firehorse/blob/main/packages/firehorse/docs/getting-started/astro.md), and [importing one area at a time](https://github.com/rascode/firehorse/blob/main/packages/firehorse/docs/getting-started/areas.md).

@@ -1,6 +1,6 @@
 # DRP · Menu
 
-> Firehorse v1.0.0-beta.4. Live demo: https://firehorse.design/components/menus-as-rows/. Every ID: [index.md](../index.md). Rules: [system.md](../system.md).
+> Firehorse v1.0.0-beta.5. Live demo: https://firehorse.design/components/menus-as-rows/. Every ID: [index.md](../index.md). Rules: [system.md](../system.md).
 
 Every menu is rows on the size scale's control rail, one anatomy left to right: an icon, the name, a quiet note (`fh-menu__note`), a shortcut, then a check or a submenu's chevron. The context menu (`--context`, opened at the pointer by right-click, a long press or Shift+F10) is the basic menu; `data-fh-size` on any menu sets its rows. The Display menu and the Tile menu run their choices as rows too, one per line. `--rich` is the site header's short menus and every table's column display menu: a tinted tile per row, walking the root's colours (`--fh-walk-0` … `8`). On the etched frost: quiet mono labels, sans items in rows that run the menu's width, shortcuts, checkable items, soft rules between groups and a danger zone. `--inset` sets the rows in from the frame, each rounded. Positioned with CSS anchor positioning. `--context` is the same menu opened at the pointer (right-click, long press, Shift+F10) on whatever names it with `data-fh-context`, with submenus. `--tiles` is a wide menu of tiles: a mono caps head with a status pill, labelled tile grids run edge to edge, an etched pill action and an ask row that opens into a short form.
 

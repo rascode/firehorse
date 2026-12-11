@@ -1,6 +1,6 @@
 # DTB · Datatable
 
-> Firehorse v1.0.0-beta.4. Live demo: https://firehorse.design/data/datatable/. Every ID: [index.md](../index.md). Rules: [system.md](../system.md).
+> Firehorse v1.0.0-beta.5. Live demo: https://firehorse.design/data/datatable/. Every ID: [index.md](../index.md). Rules: [system.md](../system.md).
 
 Fields and rows in, a database out: search, filters, multi-sort, grouping with totals, three views and expandable rows. Every value is drawn by the data display contract (`renderValue()`, the Values parts): status as dot and word in a cell and a chip on a card or lane, money with its currency, people as avatars. Rest on a header, or press its Display as button, to show that column another way the contract allows; your pick stays in this browser. `expand: true` opens a row's other fields under it as a record table.
 

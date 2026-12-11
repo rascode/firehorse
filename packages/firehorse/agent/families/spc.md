@@ -1,6 +1,6 @@
 # SPC · Space
 
-> Firehorse v1.0.0-beta.4. Live demo: https://firehorse.design/settings/spacing/. Every ID: [index.md](../index.md). Rules: [system.md](../system.md).
+> Firehorse v1.0.0-beta.5. Live demo: https://firehorse.design/settings/spacing/. Every ID: [index.md](../index.md). Rules: [system.md](../system.md).
 
 Fourteen steps, numbered in order: --fh-space-1 is the smallest (2px), --fh-space-14 the largest (96px). A hairline is --fh-border-thin, not a space. Every inset, gap and margin in Firehorse reads one of these, or a size, density or spacer token built on them: never a raw length.
 

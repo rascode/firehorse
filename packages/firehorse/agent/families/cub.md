@@ -1,6 +1,6 @@
 # CUB · Cubes
 
-> Firehorse v1.0.0-beta.4. Live demo: https://firehorse.design/segments/cube/. Every ID: [index.md](../index.md). Rules: [system.md](../system.md).
+> Firehorse v1.0.0-beta.5. Live demo: https://firehorse.design/segments/cube/. Every ID: [index.md](../index.md). Rules: [system.md](../system.md).
 
 Tone blocks. The value cube carries a short mono value, the icon cube (`fh-cube--icon`) one icon in a square. Solid is the default; `fh-cube--soft` is a tint, `fh-cube--outline` a dashed frame. No tone means neutral, never the accent. Both sit on the inline rail; each row runs extra small to extra large.
 

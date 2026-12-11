@@ -1,6 +1,6 @@
 # SZS · Size scale
 
-> Firehorse v1.0.0-beta.4. Live demo: https://firehorse.design/settings/size-scale/. Every ID: [index.md](../index.md). Rules: [system.md](../system.md).
+> Firehorse v1.0.0-beta.5. Live demo: https://firehorse.design/settings/size-scale/. Every ID: [index.md](../index.md). Rules: [system.md](../system.md).
 
 Five steps, XS to XL, set with data-fh-size on any element. Every part reads its step's control height, inline height, inset, icon, gap, corner and avatar; the text changes only at the ends. Each row below is drawn by the scale itself.
 

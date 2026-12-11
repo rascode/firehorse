@@ -1,6 +1,6 @@
 # TYP · Type
 
-> Firehorse v1.0.0-beta.4. Live demo: https://firehorse.design/settings/type/. Every ID: [index.md](../index.md). Rules: [system.md](../system.md).
+> Firehorse v1.0.0-beta.5. Live demo: https://firehorse.design/settings/type/. Every ID: [index.md](../index.md). Rules: [system.md](../system.md).
 
 One ladder of 13 steps and a role for every kind of text, generated from src/tokens/type.config.json. Steps 1 to 5 are fixed text sizes; steps 6 to 13 grow with the container they sit in. Every role names a step, a family, a weight, a leading, a tracking and a colour, as --fh-type- tokens; parts read roles, never steps.
 

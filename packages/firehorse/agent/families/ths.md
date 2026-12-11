@@ -1,6 +1,6 @@
 # THS · Theme select
 
-> Firehorse v1.0.0-beta.4. Live demo: https://firehorse.design/theming/theme-select/. Every ID: [index.md](../index.md). Rules: [system.md](../system.md).
+> Firehorse v1.0.0-beta.5. Live demo: https://firehorse.design/theming/theme-select/. Every ID: [index.md](../index.md). Rules: [system.md](../system.md).
 
 A native select, or a small colour menu: a dot and a mono caps label per colour, the picked dot ringed, a check in the accent. firehorse.js sets data-fh-theme (on <html>, or on data-fh-theme-target) and remembers it.
 

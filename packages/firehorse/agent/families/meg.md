@@ -1,6 +1,6 @@
 # MEG · Mega panel
 
-> Firehorse v1.0.0-beta.4. Live demo: https://firehorse.design/composites/navigation/mega-panel/. Every ID: [index.md](../index.md). Rules: [system.md](../system.md).
+> Firehorse v1.0.0-beta.5. Live demo: https://firehorse.design/composites/navigation/mega-panel/. Every ID: [index.md](../index.md). Rules: [system.md](../system.md).
 
 Grouped links under the header, on a frost ruled with the dashed etch: a quiet mono label over each group, a soft rule between groups and a rail of link cells along the foot. Default holds plain links; `--headed` lines the labels up on one row and pairs with `fh-mega__link` for rich rows; `--tiles` adds a mono title and count head and holds groups of tiles.
 

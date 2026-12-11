@@ -1,6 +1,6 @@
 # Firehorse — agent contract
 
-> Firehorse is a dark-first, container-native CSS design system (v1.0.0-beta.4, MIT).
+> Firehorse is a dark-first, container-native CSS design system (v1.0.0-beta.5, MIT).
 > For the design itself (colors, type, layout, shapes, motion, voice and every rule,
 > with the token values), read [`DESIGN.md`](../DESIGN.md) in Google's DESIGN.md format.
 > Read this file before writing any markup or CSS with it. Then look up what you
@@ -12,7 +12,7 @@
 > `$extensions["design.firehorse"].var`), with light, density and the lever presets in
 > [`tokens.resolver.json`](https://firehorse.design/tokens.resolver.json).
 
-kind: system-index · version: 1.0.0-beta.4 · package: `firehorse`
+kind: system-index · version: 1.0.0-beta.5 · package: `firehorse`
 home: https://firehorse.design · source: https://github.com/rascode/firehorse
 
 ## Install
@@ -20,7 +20,7 @@ home: https://firehorse.design · source: https://github.com/rascode/firehorse
 Pin the version. The CDN link carries an integrity hash, so the browser loads this exact file or nothing:
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/firehorse@1.0.0-beta.4/dist/firehorse.min.css" integrity="sha384-lHFHIEFC/8Kc/5X+aKlWr7rKdWY7BrlT93UmJkFiiq80Qp1yRMMRUzzvqaYPsGXS" crossorigin="anonymous">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/firehorse@1.0.0-beta.5/dist/firehorse.min.css" integrity="sha384-lHFHIEFC/8Kc/5X+aKlWr7rKdWY7BrlT93UmJkFiiq80Qp1yRMMRUzzvqaYPsGXS" crossorigin="anonymous">
 ```
 
 From npm (betas install from the `next` tag):
@@ -74,7 +74,7 @@ Browser floor for the default build: Chrome/Edge 123, Firefox 128, Safari 17.5.
 <head>
   …
   <!-- Required: the design system this page is built on (audits and agents read it). -->
-  <meta name="design-system" content="firehorse@1.0.0-beta.4">
+  <meta name="design-system" content="firehorse@1.0.0-beta.5">
   <link rel="design-system" href="https://firehorse.design/index.json">
 </head>
 <body>

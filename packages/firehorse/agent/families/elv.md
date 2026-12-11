@@ -1,6 +1,6 @@
 # ELV · Elevation
 
-> Firehorse v1.0.0-beta.4. Live demo: https://firehorse.design/settings/elevation/. Every ID: [index.md](../index.md). Rules: [system.md](../system.md).
+> Firehorse v1.0.0-beta.5. Live demo: https://firehorse.design/settings/elevation/. Every ID: [index.md](../index.md). Rules: [system.md](../system.md).
 
 Drop shadows are a theme setting, data-fh-shadow (or "shadow" in a theme's config): none, hint (the default: no shadow on panels, bars, cards and rows, a barely visible one under menus and overlays), soft or full. A style that asks for a shadow keeps it, like the convex button (data-fh-button="convex"): bends out at rest, the shadow inverts on hover, it sinks on press.
 

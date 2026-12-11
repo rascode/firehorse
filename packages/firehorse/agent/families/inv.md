@@ -1,6 +1,6 @@
 # INV · Invoice
 
-> Firehorse v1.0.0-beta.4. Live demo: https://firehorse.design/commerce/invoice/. Every ID: [index.md](../index.md). Rules: [system.md](../system.md).
+> Firehorse v1.0.0-beta.5. Live demo: https://firehorse.design/commerce/invoice/. Every ID: [index.md](../index.md). Rules: [system.md](../system.md).
 
 The sheet: logo and number, title, from and bill-to with the dates, line items, totals, a signature, payment details and notes. `__cover` adds a picture band; `--classic` centres the logo and sets a small-caps title. `data-fh-scheme="light"` keeps it paper on a dark page, and it prints on its own. The pay bar (`fh-pay --float`) sticks to the bottom; Pay opens the payment panel up out of it.
 

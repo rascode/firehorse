@@ -1,6 +1,6 @@
 # NAV · Navigation
 
-> Firehorse v1.0.0-beta.4. Live demo: https://firehorse.design/composites/navigation/navigation/. Every ID: [index.md](../index.md). Rules: [system.md](../system.md).
+> Firehorse v1.0.0-beta.5. Live demo: https://firehorse.design/composites/navigation/navigation/. Every ID: [index.md](../index.md). Rules: [system.md](../system.md).
 
 Pagination, a wizard stepper, search and a side nav. Nav links are a site's top links in mono caps: a pill wash on hover, a rolling label and an accent chevron on a link that opens a panel; `--tone` washes the current link in the nav's tone and `--lg` is the one size step. Every part reads one set of `--fh-nav-*` values.
 

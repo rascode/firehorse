@@ -1,6 +1,6 @@
 # ACR · Action rail
 
-> Firehorse v1.0.0-beta.4. Live demo: https://firehorse.design/composites/action-rail/. Every ID: [index.md](../index.md). Rules: [system.md](../system.md).
+> Firehorse v1.0.0-beta.5. Live demo: https://firehorse.design/composites/action-rail/. Every ID: [index.md](../index.md). Rules: [system.md](../system.md).
 
 A row of actions with short etched separators between them, built from Ghost buttons (Etched on a floating rail). Fill shares the width under an etched rule: the bottom of a menu or a card. Inline keeps each action its own width: a toolbar's tools. Floating is a raised pill with what is selected, the actions and a Close: the bulk bar. Neutral, never the accent. Each row runs extra small to extra large.
 

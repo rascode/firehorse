@@ -1,6 +1,6 @@
 # NOD · Node
 
-> Firehorse v1.0.0-beta.4. Live demo: https://firehorse.design/segments/node/. Every ID: [index.md](../index.md). Rules: [system.md](../system.md).
+> Firehorse v1.0.0-beta.5. Live demo: https://firehorse.design/segments/node/. Every ID: [index.md](../index.md). Rules: [system.md](../system.md).
 
 The mark on a timeline, one per entry, joined by a rail: a dot (a status with data-tone), a ring for what is still to come, a live pulse for what is happening now, or an icon. A square lane on the inline rail with a halo of the canvas, so a rail behind it stops short. Neutral. Each row runs extra small to extra large.
 

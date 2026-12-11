@@ -1,6 +1,6 @@
 # TAG · Tag field
 
-> Firehorse v1.0.0-beta.4. Live demo: https://firehorse.design/forms/tag-field/. Every ID: [index.md](../index.md). Rules: [system.md](../system.md).
+> Firehorse v1.0.0-beta.5. Live demo: https://firehorse.design/forms/tag-field/. Every ID: [index.md](../index.md). Rules: [system.md](../system.md).
 
 Toned chips with a remove button and an input in one field. The inline variant adds no chrome until it is used: a text link with no tags, then a small round plus that opens room for one more.
 

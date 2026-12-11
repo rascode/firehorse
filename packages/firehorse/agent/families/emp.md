@@ -1,6 +1,6 @@
 # EMP · Empty state & banner
 
-> Firehorse v1.0.0-beta.4. Live demo: https://firehorse.design/composites/overlays/empty-state-and-banner/. Every ID: [index.md](../index.md). Rules: [system.md](../system.md).
+> Firehorse v1.0.0-beta.5. Live demo: https://firehorse.design/composites/overlays/empty-state-and-banner/. Every ID: [index.md](../index.md). Rules: [system.md](../system.md).
 
 Two banners on one recipe, the etched frost at one outer size: a plain line with a link, and the announcement with a tag, the news in bold and its links as ruled cells down the end, the last filled in the tone. The Notice, for a place with nothing to show yet, has its own demo below.
 

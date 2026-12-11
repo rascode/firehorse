@@ -1,6 +1,6 @@
 # STS · Stat
 
-> Firehorse v1.0.0-beta.4. Live demo: https://firehorse.design/segments/stat/. Every ID: [index.md](../index.md). Rules: [system.md](../system.md).
+> Firehorse v1.0.0-beta.5. Live demo: https://firehorse.design/segments/stat/. Every ID: [index.md](../index.md). Rules: [system.md](../system.md).
 
 A figure, its label and its change. The figure takes the title rail (H6 at XS to H1 at XL), the label the caps rail, the change the badge rail; data-fh-size sets it and density never does. Neutral: the ink, never the accent; up is the success colour, down the danger colour, flipped by data-good="down". The metric tile, the stats strip and the Values figures draw their figures from it.
 

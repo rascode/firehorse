@@ -1,6 +1,6 @@
 # BTN · Button
 
-> Firehorse v1.0.0-beta.4. Live demo: https://firehorse.design/segments/button/. Every ID: [index.md](../index.md). Rules: [system.md](../system.md).
+> Firehorse v1.0.0-beta.5. Live demo: https://firehorse.design/segments/button/. Every ID: [index.md](../index.md). Rules: [system.md](../system.md).
 
 One button on the size scale's control rail. Four styles: Solid (the default, the text colour as the fill), `--soft` (the one gray), `--etched` (a frost inside the dashed etch) and `--ghost`. Three shapes: the flat 3px rect, `--pill` and `--icon` (with `--pill`, a disc). `data-tone` colours any style, held legible on light and dark. Size is `data-fh-size` on the button or any ancestor, XS to XL; there are no size classes. Busy, disabled and pressed are states. A `fh-button__menu` glyph makes it the menu button: three bars that cross while open.
 

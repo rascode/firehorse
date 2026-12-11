@@ -1,6 +1,6 @@
 # AVT · Avatars
 
-> Firehorse v1.0.0-beta.4. Live demo: https://firehorse.design/segments/avatar/. Every ID: [index.md](../index.md). Rules: [system.md](../system.md).
+> Firehorse v1.0.0-beta.5. Live demo: https://firehorse.design/segments/avatar/. Every ID: [index.md](../index.md). Rules: [system.md](../system.md).
 
 Five sizes, XS to XL, on the avatar rail: shapes, presence, lines, generated faces, groups and kinds (shape by what the avatar stands for).
 

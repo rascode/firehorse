@@ -1,6 +1,6 @@
 # TIL · Tiles
 
-> Firehorse v1.0.0-beta.4. Live demo: https://firehorse.design/composites/content/tiles/. Every ID: [index.md](../index.md). Rules: [system.md](../system.md).
+> Firehorse v1.0.0-beta.5. Live demo: https://firehorse.design/composites/content/tiles/. Every ID: [index.md](../index.md). Rules: [system.md](../system.md).
 
 Open tiles on one ruled grid: a solid icon block in the tile's tone, a numbered mono eyebrow, a large title and a muted note, the arrow top right. Index tiles go somewhere; launch tiles do something. A tile that picks one is an Option (OPT, on the Forms page).
 

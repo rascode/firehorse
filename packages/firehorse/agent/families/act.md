@@ -1,6 +1,6 @@
 # ACT · Action & link
 
-> Firehorse v1.0.0-beta.4. Live demo: https://firehorse.design/segments/link/. Every ID: [index.md](../index.md). Rules: [system.md](../system.md).
+> Firehorse v1.0.0-beta.5. Live demo: https://firehorse.design/segments/link/. Every ID: [index.md](../index.md). Rules: [system.md](../system.md).
 
 Section CTAs and card actions: mono caps with a dashed underline and an arrow, at the caption size or one step larger (`--lg`), each in the ink or a tone (`data-tone`). Text links for running copy. A scroll cue is a line of heavy mono caps that ends in a down arrow, for under a hero; underline a phrase in it with `fh-action__phrase`.
 

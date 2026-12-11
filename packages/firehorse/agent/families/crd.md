@@ -1,6 +1,6 @@
 # CRD · Card in a ruled grid
 
-> Firehorse v1.0.0-beta.4. Live demo: https://firehorse.design/composites/content/card-in-a-ruled-grid/. Every ID: [index.md](../index.md). Rules: [system.md](../system.md).
+> Firehorse v1.0.0-beta.5. Live demo: https://firehorse.design/composites/content/card-in-a-ruled-grid/. Every ID: [index.md](../index.md). Rules: [system.md](../system.md).
 
 Dashed cells that share their rules, a tone-colored meta line, and a title link that covers the whole card. Narrow cards stack their footer.
 

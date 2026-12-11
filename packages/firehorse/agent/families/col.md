@@ -1,6 +1,6 @@
 # COL · Columns
 
-> Firehorse v1.0.0-beta.4. Live demo: https://firehorse.design/layout/columns/. Every ID: [index.md](../index.md). Rules: [system.md](../system.md).
+> Firehorse v1.0.0-beta.5. Live demo: https://firehorse.design/layout/columns/. Every ID: [index.md](../index.md). Rules: [system.md](../system.md).
 
 The grid itself. `data-cols="16"` for the finer one; a child `.fh-cols[data-subgrid]` keeps nested content on the parent's lines.
 

@@ -1,6 +1,6 @@
 # RAL · Rail
 
-> Firehorse v1.0.0-beta.4. Live demo: https://firehorse.design/segments/rail/. Every ID: [index.md](../index.md). Rules: [system.md](../system.md).
+> Firehorse v1.0.0-beta.5. Live demo: https://firehorse.design/segments/rail/. Every ID: [index.md](../index.md). Rules: [system.md](../system.md).
 
 The line that joins two nodes: Etched (the default hairline dash), Solid, Dashed (heavier), Done (solid in the ink, or the tone) and Remaining (dotted and faint). It fills its track and stops short of each node by the gap rail, so the space steps with the size; the line stays a hairline. fh-rail--across turns it horizontal. Neutral. Each row runs extra small to extra large.
 

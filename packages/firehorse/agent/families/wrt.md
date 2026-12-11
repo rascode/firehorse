@@ -1,6 +1,6 @@
 # WRT · Word rotator
 
-> Firehorse v1.0.0-beta.4. Live demo: https://firehorse.design/foundations/word-rotator/. Every ID: [index.md](../index.md). Rules: [system.md](../system.md).
+> Firehorse v1.0.0-beta.5. Live demo: https://firehorse.design/foundations/word-rotator/. Every ID: [index.md](../index.md). Rules: [system.md](../system.md).
 
 The rolling word, without the usual wiring: no library, no word array in a script, no timers. Write the words in the markup and they take turns; change them by editing the HTML. `--walk` gives each word a step of the root colour's own family, held to a lightness that reads on each scheme. In a headline, or inside a paragraph.
 

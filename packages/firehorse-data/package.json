@@ -1,6 +1,6 @@
 {
   "name": "firehorse-data",
-  "version": "1.0.0-beta.4",
+  "version": "1.0.0-beta.5",
   "description": "The Firehorse data display contract: 243 semantic types, the display rules that say how each one is drawn, and the shared option sets, as JSON with schemas and TypeScript types.",
   "license": "MIT",
   "author": "Rascode (https://rascode.dev)",

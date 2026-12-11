@@ -1,6 +1,6 @@
 # Firehorse — component markup
 
-> Markup shared by every Firehorse page, v1.0.0-beta.4: the class index, the page
+> Markup shared by every Firehorse page, v1.0.0-beta.5: the class index, the page
 > skeleton and demos that belong to no one family. Generated from the live demos on
 > https://firehorse.design; copy them exactly, then change the copy. Each component
 > family's markup is in its own file, `families/<id>.md`, listed in [index.md](index.md).

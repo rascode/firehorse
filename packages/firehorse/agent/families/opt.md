@@ -1,6 +1,6 @@
 # OPT · Option
 
-> Firehorse v1.0.0-beta.4. Live demo: https://firehorse.design/composites/option/. Every ID: [index.md](../index.md). Rules: [system.md](../system.md).
+> Firehorse v1.0.0-beta.5. Live demo: https://firehorse.design/composites/option/. Every ID: [index.md](../index.md). Rules: [system.md](../system.md).
 
 A pick: a preview, a name, a quiet note and a check when it is the one picked. A row (the Display menu, the level switcher, sort, fields and filters: in a list the rows share their columns) or a tile (a backdrop, a typeface, a photo, a colour). Neutral unless it takes a tone; hover never turns the accent. Each row runs extra small to extra large.
 

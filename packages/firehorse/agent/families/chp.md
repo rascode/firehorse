@@ -1,6 +1,6 @@
 # CHP · Chips
 
-> Firehorse v1.0.0-beta.4. Live demo: https://firehorse.design/segments/chip/. Every ID: [index.md](../index.md). Rules: [system.md](../system.md).
+> Firehorse v1.0.0-beta.5. Live demo: https://firehorse.design/segments/chip/. Every ID: [index.md](../index.md). Rules: [system.md](../system.md).
 
 Chips filter or jump; the selected one fills with its tone. Icons replace the dot. Every variant takes the tone from `data-tone`. For the status of a record use `data-status` instead (merged, running, queued, failed, archived): the tone follows the value. A chip is for status, and sits only in a record's head, a collapsed section's summary and once per row; counts are an `fh-badge--count` and metadata words an `fh-badge--label`; inline status text is an `fh-status`.
 

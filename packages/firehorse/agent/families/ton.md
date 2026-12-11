@@ -1,6 +1,6 @@
 # TON · Tones
 
-> Firehorse v1.0.0-beta.4. Live demo: https://firehorse.design/settings/tones/. Every ID: [index.md](../index.md). Rules: [system.md](../system.md).
+> Firehorse v1.0.0-beta.5. Live demo: https://firehorse.design/settings/tones/. Every ID: [index.md](../index.md). Rules: [system.md](../system.md).
 
 Category colour. Set data-tone once; everything inside follows. Each tone is two colours: the fill (the cube: dots, cubes, bars and solid blocks), the same vivid colour on light and dark, and the ink (the name: text in the tone), held at 4.5:1 on the canvas. Click a value to copy it.
 

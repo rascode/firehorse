@@ -1,6 +1,6 @@
 # MLN · Meta line
 
-> Firehorse v1.0.0-beta.4. Live demo: https://firehorse.design/composites/meta-line/. Every ID: [index.md](../index.md). Rules: [system.md](../system.md).
+> Firehorse v1.0.0-beta.5. Live demo: https://firehorse.design/composites/meta-line/. Every ID: [index.md](../index.md). Rules: [system.md](../system.md).
 
 The quiet line of facts beside or under a title: a time, a count, a state, who. Each fact is its own item and the line draws the dots, so nobody types them. Built from parts: a Stamp for a time, an Avatar and a name for who, a Badge for a state (parts get the gap, not a dot). One size sets the text and every part; a face never stands taller than the line. Neutral, never the accent. Each row runs extra small to extra large.
 

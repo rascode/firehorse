@@ -1,6 +1,6 @@
 # MED · Media
 
-> Firehorse v1.0.0-beta.4. Live demo: https://firehorse.design/segments/media-segment/. Every ID: [index.md](../index.md). Rules: [system.md](../system.md).
+> Firehorse v1.0.0-beta.5. Live demo: https://firehorse.design/segments/media-segment/. Every ID: [index.md](../index.md). Rules: [system.md](../system.md).
 
 A small framed picture of a file: the image, a portrait page, or a tile that names its kind; a row with +N after the limit, and a gallery that wraps. On the inline rail: side, corner and the tile's mono caps step together. Neutral. Each row runs extra small to extra large.
 

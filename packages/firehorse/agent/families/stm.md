@@ -1,6 +1,6 @@
 # STM · Stamp
 
-> Firehorse v1.0.0-beta.4. Live demo: https://firehorse.design/segments/stamp/. Every ID: [index.md](../index.md). Rules: [system.md](../system.md).
+> Firehorse v1.0.0-beta.5. Live demo: https://firehorse.design/segments/stamp/. Every ID: [index.md](../index.md). Rules: [system.md](../system.md).
 
 A time or a date in mono with tabular figures, in the subtle ink: absolute, relative or a range; caps for a date that heads a timeline entry; toned for now, due or late. It takes the caps rail's text, like a badge. Neutral. Each row runs extra small to extra large.
 

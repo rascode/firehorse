@@ -1,6 +1,6 @@
 # TBL · Table
 
-> Firehorse v1.0.0-beta.4. Live demo: https://firehorse.design/data/table/. Every ID: [index.md](../index.md). Rules: [system.md](../system.md).
+> Firehorse v1.0.0-beta.5. Live demo: https://firehorse.design/data/table/. Every ID: [index.md](../index.md). Rules: [system.md](../system.md).
 
 Static markup, or `table.js` from the same fields and rows the datatable takes (fields mode, no toolbar): every cell a Values part, each header naming its field and each cell its raw value, so any viewer can re-display a column from its Display as button. With `fh-table--reflow`, rows turn into labelled cards when the slot is under 36rem. `fh-table__head` in the caption is a title with a count chip.
 

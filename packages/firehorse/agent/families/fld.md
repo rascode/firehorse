@@ -1,6 +1,6 @@
 # FLD · Fields
 
-> Firehorse v1.0.0-beta.4. Live demo: https://firehorse.design/segments/fields/. Every ID: [index.md](../index.md). Rules: [system.md](../system.md).
+> Firehorse v1.0.0-beta.5. Live demo: https://firehorse.design/segments/fields/. Every ID: [index.md](../index.md). Rules: [system.md](../system.md).
 
 The "Required" chip comes from the input's own `required` attribute and settles to "Done" once the field is valid. Errors only show after the visitor has interacted, or at once with `aria-invalid="true"` (for errors the server sends back).
 

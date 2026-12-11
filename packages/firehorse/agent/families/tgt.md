@@ -1,6 +1,6 @@
 # TGT · Target floor
 
-> Firehorse v1.0.0-beta.4. Live demo: https://firehorse.design/foundations/target-floor/. Every ID: [index.md](../index.md). Rules: [system.md](../system.md).
+> Firehorse v1.0.0-beta.5. Live demo: https://firehorse.design/foundations/target-floor/. Every ID: [index.md](../index.md). Rules: [system.md](../system.md).
 
 The smallest hit area on a fine pointer is --fh-target-floor (1rem), in both directions. A control drawn smaller keeps its size and grows the hit area around it. Coarse pointers keep --fh-tap-target. Each family is at its smallest size.
 

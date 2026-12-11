@@ -1,6 +1,6 @@
 # DEN · Density and spacers
 
-> Firehorse v1.0.0-beta.4. Live demo: https://firehorse.design/settings/density/. Every ID: [index.md](../index.md). Rules: [system.md](../system.md).
+> Firehorse v1.0.0-beta.5. Live demo: https://firehorse.design/settings/density/. Every ID: [index.md](../index.md). Rules: [system.md](../system.md).
 
 Three densities, Compress, Standard and Spacious, set with data-fh-density: how tight a layout packs, apart from the size of its parts. The standard spacer is fifteen tokens, one for each size step and density, each a step of the space scale; --fh-spacer is the one in effect wherever it is read. Each square below is --fh-spacer in its own cell.
 

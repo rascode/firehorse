@@ -1,6 +1,6 @@
 # DLG · Dialog, menu, toast
 
-> Firehorse v1.0.0-beta.4. Live demo: https://firehorse.design/composites/overlays/dialog-menu-toast/. Every ID: [index.md](../index.md). Rules: [system.md](../system.md).
+> Firehorse v1.0.0-beta.5. Live demo: https://firehorse.design/composites/overlays/dialog-menu-toast/. Every ID: [index.md](../index.md). Rules: [system.md](../system.md).
 
 Native `<dialog>` and popovers, with enter and exit animations from `@starting-style`. A toast is neutral, success or danger: a title, an optional muted description, and an optional action that is the text link.
 

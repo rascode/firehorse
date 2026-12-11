@@ -1,6 +1,6 @@
 # DRW · Drawer
 
-> Firehorse v1.0.0-beta.4. Live demo: https://firehorse.design/composites/navigation/drawer/. Every ID: [index.md](../index.md). Rules: [system.md](../system.md).
+> Firehorse v1.0.0-beta.5. Live demo: https://firehorse.design/composites/navigation/drawer/. Every ID: [index.md](../index.md). Rules: [system.md](../system.md).
 
 The mobile menu: a full-width popover under the header with grouped links. Open it from the menu button below, or use the site header's drawer on a narrow viewport.
 

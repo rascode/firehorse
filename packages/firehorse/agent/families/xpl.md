@@ -1,6 +1,6 @@
 # XPL · Exploded view
 
-> Firehorse v1.0.0-beta.4. Live demo: https://firehorse.design/composites/content/exploded-view/. Every ID: [index.md](../index.md). Rules: [system.md](../system.md).
+> Firehorse v1.0.0-beta.5. Live demo: https://firehorse.design/composites/content/exploded-view/. Every ID: [index.md](../index.md). Rules: [system.md](../system.md).
 
 A part taken apart into its layers, tilted and stacked top to bottom: Tokens, Classes and attributes, Markup, Anatomy, and the Rendered part, solid, at the bottom, with the ghosted layers above it. Each layer has a dot-and-line callout. Pick a callout or a plate and that layer lifts and slides left, a line sweeps across it once, its callout line draws in, a pill on the left names it, and the other layers dim. Every part page draws one. Motion is the motion contract only, and it is still under reduced motion. `exploded-view.js` (`firehorse/exploded-view`) adds click-to-select and the arrow keys; without it the pressed callout's layer is shown.
 

@@ -1,6 +1,6 @@
 # TML · Timelines
 
-> Firehorse v1.0.0-beta.4. Live demo: https://firehorse.design/composites/content/timelines/. Every ID: [index.md](../index.md). Rules: [system.md](../system.md).
+> Firehorse v1.0.0-beta.5. Live demo: https://firehorse.design/composites/content/timelines/. Every ID: [index.md](../index.md). Rules: [system.md](../system.md).
 
 States, on its page at `#state-<key>` with sub-ID `TML.<key>`: `default`, `current` (`[aria-current]` or `[data-state="now"]`), `done` (`[data-state="done"]`).
 

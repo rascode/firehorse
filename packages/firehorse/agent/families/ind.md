@@ -1,6 +1,6 @@
 # IND · Indicator
 
-> Firehorse v1.0.0-beta.4. Live demo: https://firehorse.design/segments/indicator/. Every ID: [index.md](../index.md). Rules: [system.md](../system.md).
+> Firehorse v1.0.0-beta.5. Live demo: https://firehorse.design/segments/indicator/. Every ID: [index.md](../index.md). Rules: [system.md](../system.md).
 
 What shows that something is loading, filling or full: the spinner, the skeleton, the progress bar, the meter and the ring. With no tone an indicator is neutral, never the accent; `data-tone` colours it, and the meter colours itself by its value. On the icon rail (the ring on the avatar rail). Each row runs extra small to extra large.
 

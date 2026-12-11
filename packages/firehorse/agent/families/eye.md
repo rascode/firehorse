@@ -1,6 +1,6 @@
 # EYE · Eyebrow pill
 
-> Firehorse v1.0.0-beta.4. Live demo: https://firehorse.design/composites/actions/eyebrow-pill/. Every ID: [index.md](../index.md). Rules: [system.md](../system.md).
+> Firehorse v1.0.0-beta.5. Live demo: https://firehorse.design/composites/actions/eyebrow-pill/. Every ID: [index.md](../index.md). Rules: [system.md](../system.md).
 
 The Doppler pill as a full component: a dot and a short label that sit above a heading. Combine a shape, a line and any of the parts. Every variant takes the tone from `data-tone`.
 

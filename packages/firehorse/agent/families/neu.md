@@ -1,6 +1,6 @@
 # NEU · Neutral ramp
 
-> Firehorse v1.0.0-beta.4. Live demo: https://firehorse.design/settings/neutral/. Every ID: [index.md](../index.md). Rules: [system.md](../system.md).
+> Firehorse v1.0.0-beta.5. Live demo: https://firehorse.design/settings/neutral/. Every ID: [index.md](../index.md). Rules: [system.md](../system.md).
 
 The one gray ramp every surface, line and text colour is mixed from, darkest first. Click a value to copy it.
 

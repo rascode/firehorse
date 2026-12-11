@@ -1,6 +1,6 @@
 # CAR · Carousel
 
-> Firehorse v1.0.0-beta.4. Live demo: https://firehorse.design/composites/content/carousel/. Every ID: [index.md](../index.md). Rules: [system.md](../system.md).
+> Firehorse v1.0.0-beta.5. Live demo: https://firehorse.design/composites/content/carousel/. Every ID: [index.md](../index.md). Rules: [system.md](../system.md).
 
 Multi-panel slider modelled on X media posts: swipe or scroll, panels snap, and the current dot stretches into a longer bubble. Native CSS dots in Chromium; the enhancer draws the same dots elsewhere.
 
