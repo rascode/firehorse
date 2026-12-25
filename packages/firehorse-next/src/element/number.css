@@ -1,0 +1,3 @@
+@layer fh.element {
+  .fh-input--number { inline-size: auto; min-inline-size: 6rem; text-align: end; font-variant-numeric: tabular-nums; }
+}

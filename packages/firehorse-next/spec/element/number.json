@@ -1,0 +1,21 @@
+{
+  "id": "number",
+  "code": "num",
+  "level": "element",
+  "name": "Number input",
+  "plain": "A box for typing a number, lined up on the right so digits stack. Example: \"Seats\" with 12, or \"Budget\" with 4,500.",
+  "agent": "<input class=\"fh-input fh-input--number\" type=\"number\" inputmode=\"decimal\" min max step> inside an fh-field. Set min, max and step. Put the unit in the label or an input group, never in the value. Never use type=text for numbers.",
+  "a11y": {
+    "name": "Named by its field label.",
+    "role": "Native spin button.",
+    "keyboard": "Up and Down arrows step; typing works as usual.",
+    "focus-visible": "Shows the focus ring from the focus family. Never outline: none.",
+    "target-size": "Same height as fh-input (at least 24px).",
+    "state-not-by-color-alone": "Out-of-range values use aria-invalid with error text, as for any input."
+  },
+  "classes": [
+    "fh-input--number"
+  ],
+  "tokens": {},
+  "css": "src/element/number.css"
+}

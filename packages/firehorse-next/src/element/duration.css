@@ -1,0 +1,3 @@
+@layer fh.element {
+  .fh-input--duration { inline-size: auto; min-inline-size: 8rem; font-variant-numeric: tabular-nums; }
+}

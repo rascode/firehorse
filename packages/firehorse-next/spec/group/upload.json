@@ -1,0 +1,22 @@
+{
+  "id": "upload",
+  "code": "upl",
+  "level": "group",
+  "name": "Upload",
+  "plain": "A drop zone for choosing a file by clicking or dragging, with the chosen file's name beneath. Example: \"Cover image\" showing \"harbor-view.jpg, 240 KB\".",
+  "agent": "<div class=\"fh-upload\"><label class=\"fh-upload__zone\"><input class=\"fh-upload__input\" type=\"file\" aria-describedby=\"ID-name\"><span class=\"fh-upload__prompt\">Drop a file or <strong>browse</strong></span></label><p class=\"fh-upload__name\" id=\"ID-name\" aria-live=\"polite\">No file chosen</p></div>. A script sets data-dragging on the zone while a file is over it and writes the file name into the name line. Keep the native input; never replace it with a div.",
+  "a11y": {
+    "grouping-label": "The zone label text names the control, and the name line is its description.",
+    "keyboard-order": "One tab stop: the file input inside the zone. Enter or Space opens the picker.",
+    "error-association": "The error line has an id and the input names it in aria-describedby; state is also shown by text, never color alone."
+  },
+  "classes": [
+    "fh-upload",
+    "fh-upload__zone",
+    "fh-upload__input",
+    "fh-upload__prompt",
+    "fh-upload__name"
+  ],
+  "tokens": {},
+  "css": "src/group/upload.css"
+}

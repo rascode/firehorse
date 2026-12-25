@@ -1,0 +1,4 @@
+@layer fh.element {
+  .fh-input--time { inline-size: auto; min-inline-size: 8rem; font-variant-numeric: tabular-nums; color-scheme: light dark; }
+  .fh-input--time:focus-within { outline: var(--fh-focus-width) solid var(--fh-focus-color); outline-offset: var(--fh-focus-offset); }
+}

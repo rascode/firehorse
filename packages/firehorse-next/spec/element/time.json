@@ -1,0 +1,21 @@
+{
+  "id": "time",
+  "code": "tim",
+  "level": "element",
+  "name": "Time input",
+  "plain": "A box for picking a time of day with the browser's own picker. Example: \"Starts at\" with 09:30.",
+  "agent": "<input class=\"fh-input fh-input--time\" type=\"time\"> inside an fh-field. For a duration use the duration input instead. Never build a time picker from selects.",
+  "a11y": {
+    "name": "Named by its field label.",
+    "role": "Native time group (hour, minute, period segments).",
+    "keyboard": "Arrow keys change a segment, Tab moves between segments; native.",
+    "focus-visible": "Shows the focus ring from the focus family. Never outline: none.",
+    "target-size": "Same height as fh-input (at least 24px).",
+    "state-not-by-color-alone": "Invalid values use aria-invalid with error text."
+  },
+  "classes": [
+    "fh-input--time"
+  ],
+  "tokens": {},
+  "css": "src/element/time.css"
+}

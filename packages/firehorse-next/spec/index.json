@@ -77,12 +77,19 @@
       "divider",
       "details",
       "eyebrow",
-      "loading"
+      "loading",
+      "range",
+      "number",
+      "time",
+      "duration"
     ],
     "group": [
       "choice-group",
       "tag-field",
-      "filter-row"
+      "filter-row",
+      "segmented",
+      "input-group",
+      "upload"
     ],
     "component": [
       "sidebar",
@@ -92,7 +99,8 @@
       "detail-list",
       "list",
       "calendar",
-      "date-picker"
+      "date-picker",
+      "combobox"
     ],
     "section": [
       "app-shell"

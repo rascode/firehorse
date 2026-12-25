@@ -1,0 +1,8 @@
+@layer fh.element {
+  .fh-range { -webkit-appearance: none; appearance: none; box-sizing: border-box; inline-size: 100%; block-size: var(--fh-target-min); margin: 0; background: transparent; cursor: pointer; }
+  .fh-range::-webkit-slider-runnable-track { block-size: 0.25rem; border-radius: var(--fh-radius-pill); background: var(--fh-color-edge); }
+  .fh-range::-moz-range-track { block-size: 0.25rem; border-radius: var(--fh-radius-pill); background: var(--fh-color-edge); }
+  .fh-range::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; inline-size: var(--fh-target-min); block-size: var(--fh-target-min); margin-block-start: -0.6875rem; border-radius: var(--fh-radius-pill); background: var(--fh-color-text); border: 2px solid var(--fh-color-raised); box-sizing: border-box; box-shadow: 0 0 0 1px var(--fh-color-edge); }
+  .fh-range::-moz-range-thumb { inline-size: var(--fh-target-min); block-size: var(--fh-target-min); border-radius: var(--fh-radius-pill); background: var(--fh-color-text); border: 2px solid var(--fh-color-raised); box-sizing: border-box; box-shadow: 0 0 0 1px var(--fh-color-edge); }
+  .fh-range:disabled { opacity: 0.5; cursor: not-allowed; }
+}

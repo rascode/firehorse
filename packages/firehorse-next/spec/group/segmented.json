@@ -1,0 +1,22 @@
+{
+  "id": "segmented",
+  "code": "seg",
+  "level": "group",
+  "name": "Segmented control",
+  "plain": "A bar of joined buttons where exactly one is on. Example: \"View\" with Day, Week, Month, and Week selected.",
+  "agent": "<fieldset class=\"fh-segmented\"><legend class=\"fh-segmented__legend\">View</legend><div class=\"fh-segmented__items\"><label class=\"fh-segmented__item\"><input type=\"radio\" name=\"view\" checked><span class=\"fh-segmented__face\">Day</span></label>\u2026</div></fieldset>. Radios sharing one name. Use choice buttons instead when there are more than five options or they wrap.",
+  "a11y": {
+    "grouping-label": "The legend is the group name.",
+    "keyboard-order": "Native radio order: Tab enters the set, arrow keys move the choice.",
+    "error-association": "Error text has an id and the fieldset names it in aria-describedby."
+  },
+  "classes": [
+    "fh-segmented",
+    "fh-segmented__legend",
+    "fh-segmented__items",
+    "fh-segmented__item",
+    "fh-segmented__face"
+  ],
+  "tokens": {},
+  "css": "src/group/segmented.css"
+}
