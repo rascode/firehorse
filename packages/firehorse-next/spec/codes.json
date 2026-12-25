@@ -541,6 +541,24 @@
       "name": "flow",
       "plain": "Flow",
       "aliases": []
+    },
+    "EBN": {
+      "kind": "unit",
+      "name": "edit-banner",
+      "plain": "Edit banner",
+      "aliases": []
+    },
+    "PFR": {
+      "kind": "unit",
+      "name": "part-frame",
+      "plain": "Part frame",
+      "aliases": []
+    },
+    "DOC": {
+      "kind": "unit",
+      "name": "document",
+      "plain": "Document",
+      "aliases": []
     }
   },
   "units": {
@@ -986,6 +1004,24 @@
       "family": "flow",
       "level": "component",
       "class": "fh-flow",
+      "accepts": {}
+    },
+    "EBN": {
+      "family": "edit-banner",
+      "level": "component",
+      "class": "fh-edit-banner",
+      "accepts": {}
+    },
+    "PFR": {
+      "family": "part-frame",
+      "level": "component",
+      "class": "fh-part-frame",
+      "accepts": {}
+    },
+    "DOC": {
+      "family": "document",
+      "level": "component",
+      "class": "fh-document",
       "accepts": {}
     }
   }

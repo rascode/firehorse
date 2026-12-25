@@ -111,7 +111,10 @@
       "card",
       "tabs",
       "stat",
-      "flow"
+      "flow",
+      "edit-banner",
+      "part-frame",
+      "document"
     ],
     "section": [
       "app-shell",

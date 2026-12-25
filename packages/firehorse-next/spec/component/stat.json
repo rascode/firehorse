@@ -4,7 +4,7 @@
   "level": "component",
   "name": "Stat",
   "plain": "A small panel that shows one number big, with a label above and a note below. Example: ROWS, 512,340, \"Counted, not read\" on the Hillsborough parcels dataset. A colored dot beside the label says which kind of number it is.",
-  "agent": "<div class=\"fh-stat\" style=\"--fh-stat-tone: var(--fh-color-sky)\"><p class=\"fh-stat__label\">Rows</p><p class=\"fh-stat__value\">512,340</p><p class=\"fh-stat__sub\">Counted, not read</p></div>. Put four or fewer in a grid of equal columns above the page body. The label, value and note read in that order for a screen reader, so write the label as a noun (Rows, Quality). The dot is decoration; never use its color as the only way to tell stats apart. Set the dot color per stat with --fh-stat-tone. For a flat row with no panels and thin dividers, add data-fh-look=\"strip\" to each stat (example: CONVERSATIONS 228, RESOLVED 87%, MEDIAN REPLY 41 s).",
+  "agent": "<div class=\"fh-stat\" style=\"--fh-stat-tone: var(--fh-color-sky)\"><p class=\"fh-stat__label\">Rows</p><p class=\"fh-stat__value\">512,340</p><p class=\"fh-stat__sub\">Counted, not read</p></div>. Put four or fewer in a grid of equal columns above the page body. The label, value and note read in that order for a screen reader, so write the label as a noun (Rows, Quality). The dot is decoration; never use its color as the only way to tell stats apart. Set the dot color per stat with --fh-stat-tone. For a flat row with no panels and thin dividers, add data-fh-look=\"strip\" to each stat (example: CONVERSATIONS 228, RESOLVED 87%, MEDIAN REPLY 41 s). For a big money figure (amount due) use data-fh-look=\"amount\" and put <span class=\"fh-stat__unit\">USD</span> inside the value.",
   "a11y": {
     "name": "The label text names the number; the value and note follow it in reading order.",
     "role": "Plain text; no role. A stat is not a control.",
@@ -16,7 +16,8 @@
     "fh-stat",
     "fh-stat__label",
     "fh-stat__value",
-    "fh-stat__sub"
+    "fh-stat__sub",
+    "fh-stat__unit"
   ],
   "tokens": {
     "--fh-stat-tone": {

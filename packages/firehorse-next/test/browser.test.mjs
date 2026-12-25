@@ -34,7 +34,7 @@ const inPage = () => {
   return out;
 };
 
-for (const [specimen, theme] of ["element", "group", "shell", "proof", "forms", "structure", "proof-goal", "new-project", "page-landing", "proof-dataset", "proof-cells"].flatMap((s) => ["dark", "light"].map((t) => [s, t]))) {
+for (const [specimen, theme] of ["element", "group", "shell", "proof", "forms", "structure", "proof-goal", "new-project", "page-landing", "proof-dataset", "proof-cells", "proof-invoice", "proof-editor"].flatMap((s) => ["dark", "light"].map((t) => [s, t]))) {
   test(`${specimen} specimen in a real browser, ${theme} theme`, { skip: !chromium && "playwright is not installed" }, async () => {
     const browser = await chromium.launch(); 
     try {
