@@ -72,8 +72,45 @@
     </div>
   </div>
 </form>
+<form data-fh-validate id="signup" aria-label="Sign-up form">
+  <div class="fh-field">
+    <label class="fh-field__label" for="su-name">Project name</label>
+    <span class="fh-field__note" id="su-name-note">required</span>
+    <input class="fh-input" id="su-name" name="name" required aria-describedby="su-name-note">
+  </div>
+  <fieldset class="fh-choice-group">
+    <legend class="fh-choice-group__legend">Area</legend>
+    <div class="fh-choice-group__items">
+      <label class="fh-choice"><input type="radio" name="area" required><span class="fh-choice__face">Estate</span></label>
+      <label class="fh-choice"><input type="radio" name="area"><span class="fh-choice__face">Business</span></label>
+    </div>
+  </fieldset>
+  <div>
+    <span class="fh-field__label" id="su-tags-label">Tags</span>
+    <div class="fh-tag-field" role="group" aria-labelledby="su-tags-label">
+      <ul class="fh-tag-field__list">
+        <li><span class="fh-chip">billing<button type="button" class="fh-chip__remove" aria-label="Remove billing"></button></span></li>
+        <li><span class="fh-chip">design<button type="button" class="fh-chip__remove" aria-label="Remove design"></button></span></li>
+        <li><label class="fh-tag-field__add"><span class="fh-tag-field__plus" aria-hidden="true"></span><input class="fh-tag-field__input" placeholder="Add tag" aria-label="Add tag"></label></li>
+      </ul>
+    </div>
+  </div>
+  <div data-fh-rows>
+    <div role="group" aria-label="Filter 1" class="fh-filter-row">
+      <select class="fh-input" aria-label="Field"><option>Market</option><option>Type</option></select>
+      <select class="fh-input" aria-label="Operator"><option>is any of</option></select>
+      <input class="fh-input" aria-label="Value" value="Tampa Bay">
+      <button type="button" class="fh-btn" data-fh-look="quiet" data-fh-remove-row aria-label="Remove filter 1">&times;</button>
+    </div>
+    <button type="button" class="fh-btn" data-fh-look="soft" data-fh-add-row>Add filter</button>
+  </div>
+  <button class="fh-btn" type="submit">Create project</button>
+</form>
 </main>
 <script type="module" src="../src/component/combobox.js"></script>
 <script type="module" src="../src/group/upload.js"></script>
+<script type="module" src="../src/element/field.js"></script>
+<script type="module" src="../src/group/tag-field.js"></script>
+<script type="module" src="../src/group/filter-row.js"></script>
 </body>
 </html>

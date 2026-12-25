@@ -4,15 +4,17 @@
   "level": "group",
   "name": "Filter row",
   "plain": "One condition in a filter: field, operator, value and a remove button. Example: \"Market\" \"is any of\" \"Tampa Bay\", with a button that removes the row. Several rows stack with the same widths.",
-  "agent": "<div class=\"fh-filter-row\" role=\"group\" aria-label=\"Filter 1\"><select class=\"fh-input\" aria-label=\"Field\">…</select><select class=\"fh-input\" aria-label=\"Operator\">…</select><input class=\"fh-input\" aria-label=\"Value\"><button class=\"fh-btn\" data-fh-look=\"quiet\" aria-label=\"Remove filter 1\">×</button></div>. Controls inside need aria-label because the visible words are the row itself.",
+  "agent": "<div class=\"fh-filter-row\" role=\"group\" aria-label=\"Filter 1\"><select class=\"fh-input\" aria-label=\"Field\">\u2026</select><select class=\"fh-input\" aria-label=\"Operator\">\u2026</select><input class=\"fh-input\" aria-label=\"Value\"><button class=\"fh-btn\" data-fh-look=\"quiet\" aria-label=\"Remove filter 1\">\u00d7</button></div>. Controls inside need aria-label because the visible words are the row itself. For a list of rows, wrap them in <div data-fh-rows> with <button type=\"button\" class=\"fh-btn\" data-fh-add-row>Add filter</button> after the rows, and mark each row's remove button data-fh-remove-row. Load filter-row.js; it adds and removes rows, renumbers the names (Filter 1, Filter 2), says \"Filter 2 removed, 1 filter left\" in a status line (class fh-filter-row__status, role=status), and after a removal moves focus to the next row's first control, else the previous row's, else the add button. Fires fh:rows-change.",
   "a11y": {
     "grouping-label": "Each row is a role=group named \"Filter N\"; each control inside has its own aria-label.",
     "keyboard-order": "Tab order follows reading order; nothing uses positive tabindex.",
     "error-association": "Error text has an id, the group or control names it in aria-describedby, and invalid controls carry aria-invalid."
   },
   "classes": [
-    "fh-filter-row"
+    "fh-filter-row",
+    "fh-filter-row__status"
   ],
   "tokens": {},
-  "css": "src/group/filter-row.css"
+  "css": "src/group/filter-row.css",
+  "js": "src/group/filter-row.js"
 }

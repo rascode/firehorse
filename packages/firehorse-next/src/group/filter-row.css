@@ -1,4 +1,7 @@
 @layer fh.group {
+  [data-fh-rows] { display: grid; gap: var(--fh-space-2); justify-items: start; }
+  [data-fh-rows] > .fh-filter-row { justify-self: stretch; }
   .fh-filter-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.5fr) auto; gap: var(--fh-space-2); align-items: center; }
   @container (max-width: 30rem) { .fh-filter-row { grid-template-columns: 1fr auto; } }
+  .fh-filter-row__status { position: absolute; inline-size: 1px; block-size: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }
