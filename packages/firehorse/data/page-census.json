@@ -1166,6 +1166,12 @@
    "source_type": null
   },
   {
+   "path": "/forms/calendar-pickers/",
+   "status": "hold",
+   "depth": 2,
+   "source_type": null
+  },
+  {
    "path": "/forms/entity-picker/",
    "status": "hold",
    "depth": 2,

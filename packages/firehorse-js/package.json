@@ -29,6 +29,7 @@
     "./dist/datatable.js",
     "./dist/exploded-view.js",
     "./dist/fold.js",
+    "./dist/calendar.js",
     "./dist/image-field.js",
     "./dist/image-stack.js",
     "./dist/metrics.js",
@@ -96,6 +97,10 @@
     "./activity-log": {
       "types": "./dist/activity-log.d.ts",
       "default": "./dist/activity-log.js"
+    },
+    "./calendar": {
+      "types": "./dist/calendar.d.ts",
+      "default": "./dist/calendar.js"
     },
     "./image-field": {
       "types": "./dist/image-field.d.ts",
