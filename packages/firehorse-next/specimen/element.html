@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Element specimen</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../src/firehorse.css">
+<style>
+  @layer fh.page { body { margin: 0; padding: 2rem; font-family: var(--fh-font-sans); background: var(--fh-color-bg); color: var(--fh-color-text); } form { display: grid; gap: 1.125rem; max-inline-size: 35rem; background: var(--fh-color-surface); padding: 1.5rem; } .row { display: flex; gap: .5rem; flex-wrap: wrap; } fieldset { border: 0; padding: 0; margin: 0; } legend { font-size: var(--fh-text-xs); font-weight: var(--fh-weight-semibold); padding: 0; margin-block-end: .375rem; } }
+</style>
+</head>
+<body>
+<main>
+<h1>Element specimen</h1>
+<form>
+  <div class="fh-field">
+    <label class="fh-field__label" for="name">Project name</label>
+    <span class="fh-field__note" id="name-note">required</span>
+    <input class="fh-input" id="name" required aria-describedby="name-note" value="Harbor View listings">
+  </div>
+  <div class="fh-field">
+    <label class="fh-field__label" for="notes">Notes</label>
+    <span class="fh-field__note" id="notes-note">optional</span>
+    <textarea class="fh-input" id="notes" aria-describedby="notes-note"></textarea>
+  </div>
+  <div class="fh-field">
+    <label class="fh-field__label" for="area">Area</label>
+    <span class="fh-field__note" id="area-note">pick one</span>
+    <select class="fh-input" id="area" aria-describedby="area-note"><option>Estate</option><option>Business</option></select>
+  </div>
+  <div class="fh-field">
+    <label class="fh-field__label" for="bad">Owner</label>
+    <span class="fh-field__note" id="bad-note">required</span>
+    <input class="fh-input" id="bad" aria-invalid="true" aria-describedby="bad-note bad-error">
+    <p class="fh-error" id="bad-error" role="alert">Enter an owner</p>
+  </div>
+  <fieldset>
+    <legend>Area choices</legend>
+    <div class="row">
+      <label class="fh-choice"><input type="radio" name="a" checked><span class="fh-choice__face"><span class="fh-choice__dot" style="--fh-choice-dot: var(--fh-color-sky)"></span>Estate</span></label>
+      <label class="fh-choice"><input type="radio" name="a"><span class="fh-choice__face"><span class="fh-choice__dot" style="--fh-choice-dot: var(--fh-color-violet)"></span>Business</span></label>
+      <label class="fh-choice"><input type="radio" name="a"><span class="fh-choice__face"><span class="fh-choice__dot" style="--fh-choice-dot: var(--fh-color-green)"></span>Schema</span></label>
+    </div>
+  </fieldset>
+  <fieldset>
+    <legend>Key belongs to</legend>
+    <div class="row">
+      <label class="fh-choice" data-fh-shape="pill"><input type="radio" name="k" checked><span class="fh-choice__face"><span class="fh-choice__dot" style="--fh-choice-dot: var(--fh-color-amber)"></span>One agent</span></label>
+      <label class="fh-choice" data-fh-shape="pill"><input type="radio" name="k"><span class="fh-choice__face"><span class="fh-choice__dot" style="--fh-choice-dot: var(--fh-color-green)"></span>Pool</span></label>
+      <label class="fh-choice" data-fh-shape="pill"><input type="radio" name="k"><span class="fh-choice__face"><span class="fh-choice__dot" style="--fh-choice-dot: var(--fh-color-red)"></span>One-off</span></label>
+    </div>
+  </fieldset>
+  <div class="row">
+    <span class="fh-chip"><span class="fh-chip__dot" style="--fh-choice-dot: var(--fh-color-sky)"></span>Design<button type="button" class="fh-chip__remove" aria-label="Remove Design"></button></span>
+    <button type="button" class="fh-chip">+ Add tag</button>
+  </div>
+  <div class="row">
+    <button class="fh-btn" type="submit">Create project</button>
+    <button class="fh-btn" type="button" data-fh-look="soft">Cancel</button>
+    <button class="fh-btn" type="button" data-fh-look="ghost">Learn more</button>
+    <button class="fh-btn" type="button" disabled>Disabled</button>
+  </div>
+</form>
+<section aria-labelledby="more-h">
+  <h2 id="more-h">Avatar, badge, switch and progress</h2>
+  <div class="row">
+    <span class="fh-avatar" role="img" aria-label="Ava Chen" data-fh-size="sm">AC</span>
+    <span class="fh-avatar" role="img" aria-label="Ben Ortiz">BO</span>
+    <span class="fh-avatar" role="img" aria-label="Agent Reggie" data-fh-size="lg" style="--fh-avatar-tone: var(--fh-dot-violet)">AR</span>
+    <span class="fh-avatar" role="img" aria-label="Amber team" style="--fh-avatar-tone: var(--fh-dot-amber)">AT</span>
+  </div>
+  <div class="row">
+    <span class="fh-badge" data-fh-tone="green"><span class="fh-badge__dot"></span>Live</span>
+    <span class="fh-badge" data-fh-tone="amber"><span class="fh-badge__dot"></span>Paused</span>
+    <span class="fh-badge" data-fh-tone="red"><span class="fh-badge__dot"></span>Error</span>
+    <span class="fh-badge" data-fh-tone="sky"><span class="fh-badge__dot"></span>Draft</span>
+    <span class="fh-badge" data-fh-tone="violet"><span class="fh-badge__dot"></span>Agent</span>
+  </div>
+  <div class="row">
+    <label class="fh-switch"><input type="checkbox" role="switch" checked><span class="fh-switch__track"></span><span class="fh-switch__label">Notify me about new keys</span></label>
+    <label class="fh-switch"><input type="checkbox" role="switch"><span class="fh-switch__track"></span><span class="fh-switch__label">Share with the team</span></label>
+    <label class="fh-switch"><input type="checkbox" role="switch" disabled><span class="fh-switch__track"></span><span class="fh-switch__label">Locked</span></label>
+  </div>
+  <div style="display:grid;gap:.5rem;max-inline-size:22rem">
+    <label for="p1" style="font-size:var(--fh-text-xs)">Setup, 68%</label>
+    <progress class="fh-progress" id="p1" max="100" value="68"></progress>
+    <label for="p2" style="font-size:var(--fh-text-xs)">Syncing</label>
+    <progress class="fh-progress" id="p2" aria-label="Syncing" style="--fh-progress-tone: var(--fh-color-sky)"></progress>
+  </div>
+</section>
+<section aria-labelledby="fb-h">
+  <h2 id="fb-h">Feedback, links and loading</h2>
+  <p class="fh-eyebrow">Settings</p>
+  <div style="display:grid;gap:.5rem;max-inline-size:34rem">
+    <div class="fh-alert" data-fh-tone="red" role="alert"><p class="fh-alert__title">Payment failed</p><p>Your card was declined. Update it to keep your agent on shift.</p><button type="button" class="fh-alert__close" aria-label="Dismiss"></button></div>
+    <div class="fh-alert" data-fh-tone="amber" role="alert"><p class="fh-alert__title">Key expires soon</p><p>Rotate it before Friday.</p></div>
+    <div class="fh-alert" data-fh-tone="green" role="status"><p class="fh-alert__title">Key saved</p></div>
+    <div class="fh-alert" data-fh-tone="sky" role="status"><p>Agents can read this page.</p></div>
+    <div class="fh-alert" role="status"><p>Nothing to review.</p></div>
+  </div>
+  <p>Read the <a class="fh-link" href="#fb-h">setup guide</a> or the <a class="fh-link" href="#fb-h" data-fh-external target="_blank" rel="noreferrer" aria-label="Release notes, opens in a new tab">release notes</a>.</p>
+  <hr class="fh-divider">
+  <details class="fh-details"><summary>Show the setup log</summary><div class="fh-details__body">Created project, added 3 keys.</div></details>
+  <details class="fh-details" open><summary>Billing details</summary><div class="fh-details__body">Invoices go to the owner.</div></details>
+  <div role="status" class="row"><span class="fh-spinner" aria-hidden="true"></span> Loading keys</div>
+  <div aria-busy="true" style="display:grid;gap:.5rem;max-inline-size:22rem"><span class="fh-skeleton" aria-hidden="true"></span><span class="fh-skeleton" data-fh-shape="block" aria-hidden="true"></span><span class="fh-skeleton" data-fh-shape="round" aria-hidden="true"></span></div>
+</section>
+<section aria-labelledby="sz-h">
+  <h2 id="sz-h">Button and input sizes</h2>
+  <div class="row" style="display:flex;flex-wrap:wrap;gap:.75rem;align-items:center">
+    <button class="fh-btn" type="button" data-fh-size="xs">Extra small</button>
+    <button class="fh-btn" type="button" data-fh-size="sm">Small</button>
+    <button class="fh-btn" type="button">Medium</button>
+    <button class="fh-btn" type="button" data-fh-size="lg">Large</button>
+    <button class="fh-btn" type="button" data-fh-size="xl">Extra large</button>
+  </div>
+  <div class="row" style="display:flex;flex-wrap:wrap;gap:.75rem;align-items:center">
+    <button class="fh-btn" type="button" data-fh-look="ghost" data-fh-size="sm">Ghost small</button>
+    <input class="fh-input" data-fh-size="sm" aria-label="Small input" value="Small" style="inline-size:8rem">
+    <input class="fh-input" aria-label="Medium input" value="Medium" style="inline-size:8rem">
+    <input class="fh-input" data-fh-size="lg" aria-label="Large input" value="Large" style="inline-size:8rem">
+  </div>
+</section>
+<section aria-labelledby="swc-h">
+  <h2 id="swc-h">Swatch</h2>
+  <ul id="swc-list" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(10rem,1fr));gap:.75rem;list-style:none;margin:0;padding:0">
+    <li><figure class="fh-swatch" style="--fh-swatch-color: var(--fh-color-sky)"><span class="fh-swatch__chip" aria-hidden="true"></span><figcaption><span class="fh-swatch__name">sky</span> <span class="fh-swatch__value">#38bdf8</span> <span class="fh-swatch__note">Link, focus, info</span></figcaption></figure></li>
+    <li><figure class="fh-swatch" style="--fh-swatch-color: var(--fh-color-green)"><span class="fh-swatch__chip" aria-hidden="true"></span><figcaption><span class="fh-swatch__name">green</span> <span class="fh-swatch__value">#22c55e</span> <span class="fh-swatch__note">Success</span></figcaption></figure></li>
+  </ul>
+  <table class="fh-table"><caption class="fh-sr-only">Screen reader only caption</caption><thead><tr><th scope="col">Idea</th></tr></thead><tbody><tr class="fh-table__row"><th scope="row">The caption above is only for screen readers</th></tr></tbody></table>
+</section>
+</main>
+</body>
+</html>

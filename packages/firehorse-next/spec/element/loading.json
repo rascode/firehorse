@@ -1,0 +1,21 @@
+{
+  "id": "loading",
+  "code": "ldn",
+  "level": "element",
+  "name": "Loading",
+  "plain": "Shows that something is on its way. A spinner is a small turning ring next to the words \"Loading keys\". A skeleton is a gray block in the shape of the content that will arrive.",
+  "agent": "Spinner: <div role=\"status\"><span class=\"fh-spinner\" aria-hidden=\"true\"></span> Loading keys</div>. The words are required. Skeleton: <div aria-busy=\"true\"><div class=\"fh-skeleton\" data-fh-shape=\"line|block|round\" aria-hidden=\"true\"></div></div>. Put the container in the page before the wait starts. When the content arrives, replace the skeleton and remove aria-busy, or change the status text to the result. Never show a spinner with no words.",
+  "a11y": {
+    "name": "The words next to the spinner. A skeleton is hidden from assistive technology; its container says it is busy.",
+    "role": "role=status on the container of a spinner, so a screen reader says the words and then the result when the text changes. aria-busy=true on the container of a skeleton until the content arrives.",
+    "keyboard": "Not interactive, not in the tab order.",
+    "focus-visible": "Not focusable.",
+    "target-size": "Not a target.",
+    "state-not-by-color-alone": "The spinner always has words. Motion stops under reduced motion and the words remain."
+  },
+  "classes": ["fh-spinner", "fh-skeleton"],
+  "tokens": {
+    "--fh-spinner-size": { "value": "1rem", "plain": "Width and height of the spinner ring" }
+  },
+  "css": "src/element/loading.css"
+}

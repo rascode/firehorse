@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Component specimen: calendar and date picker</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../src/firehorse.css">
+<style>
+  @layer fh.page { body { margin: 0; padding: clamp(0.5rem, 4vw, 2rem); font-family: var(--fh-font-sans); background: var(--fh-color-bg); color: var(--fh-color-text); } main { display: grid; gap: 2rem; max-inline-size: 48rem; } h1, h2 { margin: 0; font-size: var(--fh-text-lg); } section { display: grid; gap: 0.75rem; } }
+</style>
+</head>
+<body>
+<main>
+<h1>Component specimen: calendar and date picker</h1>
+<section>
+  <h2>Calendar, single day (December 25 is unavailable, nothing before Dec 1 2026)</h2>
+  <div class="fh-calendar" id="cal-single" data-mode="single" data-label="Due date" data-start="2026-12-10" data-min="2026-12-01" data-disabled="2026-12-25"></div>
+</section>
+<section>
+  <h2>Calendar, range</h2>
+  <div class="fh-calendar" id="cal-range" data-mode="range" data-label="Stay" data-start="2026-12-10" data-end="2026-12-14"></div>
+</section>
+<section>
+  <h2>Date picker</h2>
+  <div class="fh-datepicker" id="dp-single" data-mode="single">
+    <div class="fh-field"><label class="fh-field__label" for="due">Due date</label><span class="fh-field__note" id="due-note">required</span>
+    <input class="fh-input" type="date" id="due" name="due" value="2026-12-10" required aria-describedby="due-note"></div>
+  </div>
+  <div class="fh-datepicker" id="dp-time" data-mode="datetime">
+    <div class="fh-field"><label class="fh-field__label" for="kick">Kickoff call</label><span class="fh-field__note" id="kick-note">local time</span>
+    <input class="fh-input" type="datetime-local" id="kick" name="kick" aria-describedby="kick-note"></div>
+  </div>
+  <div class="fh-datepicker" id="dp-range" data-mode="range">
+    <div class="fh-field"><label class="fh-field__label" for="from">Check in</label><input class="fh-input" type="date" id="from" name="from"></div>
+    <div class="fh-field"><label class="fh-field__label" for="to">Check out</label><input class="fh-input" type="date" id="to" name="to"></div>
+  </div>
+</section>
+</main>
+<script type="module" src="../src/component/calendar.js"></script>
+</body>
+</html>

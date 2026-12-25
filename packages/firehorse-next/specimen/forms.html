@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Forms pack specimen</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../src/firehorse.css">
+<style>
+  @layer fh.page { body { margin: 0; padding: 2rem; font-family: var(--fh-font-sans); background: var(--fh-color-bg); color: var(--fh-color-text); } form { display: grid; gap: 1.5rem; max-inline-size: 35rem; background: var(--fh-color-surface); padding: 1.5rem; container-type: inline-size; } .fh-field__label { display: block; } }
+</style>
+</head>
+<body>
+<main>
+<h1>Forms pack specimen</h1>
+<form>
+  <div class="fh-field">
+    <label class="fh-field__label" for="ret">Retention</label>
+    <span class="fh-field__note" id="ret-note"><output for="ret">30</output> days</span>
+    <input class="fh-range" type="range" id="ret" min="1" max="90" value="30" aria-describedby="ret-note">
+  </div>
+  <div class="fh-field">
+    <label class="fh-field__label" for="seats">Seats</label>
+    <span class="fh-field__note" id="seats-note">whole number</span>
+    <input class="fh-input fh-input--number" type="number" id="seats" min="1" max="500" value="12" aria-describedby="seats-note">
+  </div>
+  <div class="fh-field">
+    <label class="fh-field__label" for="start">Starts at</label>
+    <span class="fh-field__note" id="start-note">local time</span>
+    <input class="fh-input fh-input--time" type="time" id="start" value="09:30" aria-describedby="start-note">
+  </div>
+  <div class="fh-field">
+    <label class="fh-field__label" for="eff">Estimated effort</label>
+    <span class="fh-field__note" id="eff-note">e.g. 1h 30m</span>
+    <input class="fh-input fh-input--duration" type="text" id="eff" pattern="(\d+h)?\s?(\d+m)?" placeholder="1h 30m" aria-describedby="eff-note">
+  </div>
+  <fieldset class="fh-segmented">
+    <legend class="fh-segmented__legend">View</legend>
+    <div class="fh-segmented__items">
+      <label class="fh-segmented__item"><input type="radio" name="view"><span class="fh-segmented__face">Day</span></label>
+      <label class="fh-segmented__item"><input type="radio" name="view" checked><span class="fh-segmented__face">Week</span></label>
+      <label class="fh-segmented__item"><input type="radio" name="view"><span class="fh-segmented__face">Month</span></label>
+    </div>
+  </fieldset>
+  <div class="fh-field">
+    <span class="fh-field__label" id="price-label">Price</span>
+    <span class="fh-field__note">USD</span>
+    <div class="fh-input-group" role="group" aria-labelledby="price-label"><span class="fh-input-group__addon">$</span><input class="fh-input fh-input--number" type="number" value="4500" aria-labelledby="price-label"><span class="fh-input-group__addon">per month</span></div>
+  </div>
+  <div class="fh-upload">
+    <span class="fh-field__label">Cover image</span>
+    <label class="fh-upload__zone"><input class="fh-upload__input" type="file" aria-describedby="up-name"><span class="fh-upload__prompt">Drop a file or <strong>browse</strong></span></label>
+    <p class="fh-upload__name" id="up-name" aria-live="polite">harbor-view.jpg, 240 KB</p>
+  </div>
+  <div class="fh-upload">
+    <span class="fh-field__label">Dragging state</span>
+    <label class="fh-upload__zone" data-dragging><input class="fh-upload__input" type="file" aria-label="Dragging state"><span class="fh-upload__prompt">Drop a file or <strong>browse</strong></span></label>
+    <p class="fh-upload__name" aria-live="polite">No file chosen</p>
+  </div>
+  <div class="fh-field">
+    <label class="fh-field__label" for="mkt">Market</label>
+    <span class="fh-field__note">type to search</span>
+    <div class="fh-combobox" data-name="market">
+      <input class="fh-input" id="mkt" role="combobox" aria-expanded="false" aria-controls="mkt-list" aria-autocomplete="list" placeholder="Search markets">
+      <ul class="fh-combobox__list" role="listbox" id="mkt-list" aria-label="Market">
+        <li class="fh-combobox__option" role="option" aria-selected="false" data-value="tpa">Tampa Bay</li>
+        <li class="fh-combobox__option" role="option" aria-selected="false" data-value="tph">Tampa Heights</li>
+        <li class="fh-combobox__option" role="option" aria-selected="false" data-value="orl">Orlando</li>
+        <li class="fh-combobox__option" role="option" aria-selected="false" data-value="mia">Miami</li>
+        <li class="fh-combobox__option" role="option" aria-selected="false" data-value="jax">Jacksonville</li>
+      </ul>
+      <p class="fh-combobox__status" role="status"></p>
+    </div>
+  </div>
+</form>
+<form data-fh-validate id="signup" aria-label="Sign-up form">
+  <div class="fh-field">
+    <label class="fh-field__label" for="su-name">Project name</label>
+    <span class="fh-field__note" id="su-name-note">required</span>
+    <input class="fh-input" id="su-name" name="name" required aria-describedby="su-name-note">
+  </div>
+  <fieldset class="fh-choice-group">
+    <legend class="fh-choice-group__legend">Area</legend>
+    <div class="fh-choice-group__items">
+      <label class="fh-choice"><input type="radio" name="area" required><span class="fh-choice__face">Estate</span></label>
+      <label class="fh-choice"><input type="radio" name="area"><span class="fh-choice__face">Business</span></label>
+    </div>
+  </fieldset>
+  <div>
+    <span class="fh-field__label" id="su-tags-label">Tags</span>
+    <div class="fh-tag-field" role="group" aria-labelledby="su-tags-label">
+      <ul class="fh-tag-field__list">
+        <li><span class="fh-chip">billing<button type="button" class="fh-chip__remove" aria-label="Remove billing"></button></span></li>
+        <li><span class="fh-chip">design<button type="button" class="fh-chip__remove" aria-label="Remove design"></button></span></li>
+        <li><label class="fh-tag-field__add"><span class="fh-tag-field__plus" aria-hidden="true"></span><input class="fh-tag-field__input" placeholder="Add tag" aria-label="Add tag"></label></li>
+      </ul>
+    </div>
+  </div>
+  <div data-fh-rows>
+    <div role="group" aria-label="Filter 1" class="fh-filter-row">
+      <select class="fh-input" aria-label="Field"><option>Market</option><option>Type</option></select>
+      <select class="fh-input" aria-label="Operator"><option>is any of</option></select>
+      <input class="fh-input" aria-label="Value" value="Tampa Bay">
+      <button type="button" class="fh-btn" data-fh-look="ghost" data-fh-remove-row aria-label="Remove filter 1">&times;</button>
+    </div>
+    <button type="button" class="fh-btn" data-fh-look="soft" data-fh-add-row>Add filter</button>
+  </div>
+  <button class="fh-btn" type="submit">Create project</button>
+</form>
+</main>
+<script type="module" src="../src/component/combobox.js"></script>
+<script type="module" src="../src/group/upload.js"></script>
+<script type="module" src="../src/element/field.js"></script>
+<script type="module" src="../src/group/tag-field.js"></script>
+<script type="module" src="../src/group/filter-row.js"></script>
+</body>
+</html>

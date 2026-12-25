@@ -1,0 +1,33 @@
+{
+  "id": "table",
+  "code": "tbl",
+  "level": "component",
+  "name": "Table",
+  "plain": "A real table for lists of records, with a header row, rows and cells. Example: the Ideas list with columns Idea, Owner, Due and Status; each row is one idea. Cells can hold text, a mono date, a chip, a progress bar or an agent name with avatar.",
+  "agent": "<table class=\"fh-table\"><caption class=\"fh-sr-only\">Ideas</caption><thead><tr><th scope=\"col\">Idea</th><th scope=\"col\">Due</th></tr></thead><tbody><tr class=\"fh-table__row\"><th scope=\"row\">Sidecar with history</th><td class=\"fh-table__cell\" data-fh-kind=\"mono\">Dec 30</td></tr></tbody></table>. Always use table, th scope and td; never divs. The first cell of a row is a th scope=row. Put numbers and dates in data-fh-kind=\"mono\". Wide tables sit in a <div class=\"fh-table__wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Ideas\"> so they scroll by keyboard. For a first cell with a small colored icon tile before the name: <th scope=\"row\"><span class=\"fh-table__name\"><span class=\"fh-table__tile\" style=\"--fh-table-tone: var(--fh-color-sky)\"><svg aria-hidden=\"true\">\u2026</svg></span>parcel_id</span></th>. More cell kinds: data-fh-kind=\"num\" (right-aligned mono count), \"money\" (mono amount then <span class=\"fh-table__unit\">USD</span>), \"date\" (<time> then <span class=\"fh-table__rel\">9 days ago</span>; put the long date in the time's title and datetime). A file is <a class=\"fh-link fh-table__file\" data-fh-look=\"plain\" href=\"\u2026\"><svg aria-hidden=\"true\"/>INV-1038.pdf</a>. A person is <span class=\"fh-avatar\" data-fh-size=\"sm\">R</span> plus a plain link. Right-aligned columns put the same data-fh-kind=\"num\" on the th.",
+  "a11y": {
+    "name": "A caption or aria-label names the table; every column has a th scope=col.",
+    "role": "Native table semantics: table, thead, tbody, th, td. Nothing is re-roled.",
+    "keyboard": "A scroll wrapper is focusable; links and buttons inside cells are reached with Tab in reading order.",
+    "focus-management": "Nothing moves focus.",
+    "live-updates": "Not live. When rows change, the table keeps its caption and the surrounding region announces the count."
+  },
+  "classes": [
+    "fh-table",
+    "fh-table__wrap",
+    "fh-table__row",
+    "fh-table__cell",
+    "fh-table__name",
+    "fh-table__tile",
+    "fh-table__unit",
+    "fh-table__rel",
+    "fh-table__file"
+  ],
+  "tokens": {
+    "--fh-table-tone": {
+      "value": "var(--fh-color-sky)",
+      "plain": "Color of the icon tile beside a row name."
+    }
+  },
+  "css": "src/component/table.css"
+}

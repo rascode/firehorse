@@ -1,0 +1,21 @@
+{
+  "id": "duration",
+  "code": "dur",
+  "level": "element",
+  "name": "Duration input",
+  "plain": "A box for typing a length of time as hours and minutes. Example: \"Estimated effort\" with 1h 30m.",
+  "agent": "<input class=\"fh-input fh-input--duration\" type=\"text\" inputmode=\"text\" pattern=\"(\\d+h)?\\s?(\\d+m)?\" placeholder=\"1h 30m\" aria-describedby=\"ID-note\"> inside an fh-field, with the note saying \"e.g. 1h 30m\". The script that reads it accepts hours and minutes only.",
+  "a11y": {
+    "name": "Named by its field label; the note gives the format.",
+    "role": "Native textbox.",
+    "keyboard": "Native.",
+    "focus-visible": "Shows the focus ring from the focus family. Never outline: none.",
+    "target-size": "Same height as fh-input (at least 24px).",
+    "state-not-by-color-alone": "A wrong format uses aria-invalid with error text that shows the format."
+  },
+  "classes": [
+    "fh-input--duration"
+  ],
+  "tokens": {},
+  "css": "src/element/duration.css"
+}

@@ -1,0 +1,21 @@
+@layer fh.component {
+  .fh-datepicker { display: grid; gap: var(--fh-space-3); }
+  .fh-datepicker__row { display: flex; flex-wrap: wrap; gap: var(--fh-space-2); align-items: center; }
+  .fh-datepicker__row > input { flex: 1 1 8rem; min-inline-size: 0; }
+  .fh-datepicker__trigger { flex: none; padding-inline: var(--fh-space-3); }
+  .fh-datepicker__icon {
+    inline-size: 1rem; block-size: 1rem; box-sizing: border-box; border: 2px solid currentcolor; border-block-start-width: 0.25rem; border-radius: 0.2rem;
+  }
+  .fh-datepicker__panel {
+    box-sizing: border-box; max-block-size: calc(100dvh - 1rem); max-inline-size: calc(100dvw - 1rem); overflow: auto;
+    margin: 0; padding: var(--fh-space-4); display: none; gap: var(--fh-space-3);
+    color: var(--fh-color-text); background: var(--fh-color-surface); border: 1px solid var(--fh-color-edge); border-radius: var(--fh-radius-control);
+    box-shadow: 0 0.5rem 1.5rem var(--fh-color-hairline);
+  }
+  .fh-datepicker__panel:popover-open { display: grid; }
+  .fh-datepicker__panel > [data-mode] { padding: 0; border: 0; background: transparent; }
+  @supports (position-area: bottom) {
+    .fh-datepicker__panel { position-area: block-end span-inline-start; position-try-fallbacks: flip-block, --fh-datepicker-centred; margin: var(--fh-space-1); }
+    @position-try --fh-datepicker-centred { position-area: none; inset: 0; margin: auto; }
+  }
+}

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ideas – proof page</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../src/firehorse.css">
+</head>
+<body style="margin:0;background:var(--fh-color-bg)">
+<div class="fh-app-shell">
+  <a class="fh-app-shell__skip" href="#main">Skip to content</a>
+  <div class="fh-app-shell__side">
+    <nav class="fh-sidebar" aria-label="Main">
+      <p class="fh-sidebar__brand">Helm</p>
+      <div class="fh-sidebar__group">
+        <p class="fh-sidebar__title" id="nav-work">Work</p>
+        <ul class="fh-sidebar__list" aria-labelledby="nav-work">
+          <li><a class="fh-sidebar__link" href="#overview">Overview</a></li>
+          <li><a class="fh-sidebar__link" href="#ideas" aria-current="page">Ideas</a></li>
+          <li><a class="fh-sidebar__link" href="#dispatch">Agent Dispatch</a></li>
+        </ul>
+      </div>
+    </nav>
+  </div>
+  <header class="fh-app-shell__bar">
+    <span class="fh-eyebrow">Helm</span>
+    <button class="fh-btn" type="button">New idea</button>
+  </header>
+  <main class="fh-app-shell__main" id="main" tabindex="-1">
+    <div class="fh-page-list">
+      <div class="fh-page-list__header">
+        <h1 style="margin:0;font-size:var(--fh-text-2xl)">Ideas</h1>
+      </div>
+      <div class="fh-page-list__filters">
+        <div class="fh-filter-row" role="group" aria-label="Filter 1">
+          <select class="fh-input" aria-label="Field"><option>Status</option></select>
+          <select class="fh-input" aria-label="Operator"><option>is</option></select>
+          <input class="fh-input" aria-label="Value" value="Active">
+          <button class="fh-btn" data-fh-look="ghost" type="button" aria-label="Remove filter 1">×</button>
+        </div>
+      </div>
+      <div class="fh-page-list__content">
+        <h2 class="fh-section-title" style="--fh-section-tone: var(--fh-color-sky)">All ideas<span class="fh-section-title__count">3</span></h2>
+        <div class="fh-table__wrap" tabindex="0" role="region" aria-label="Ideas table">
+          <table class="fh-table">
+            <caption style="position:absolute;inline-size:1px;block-size:1px;overflow:hidden">Ideas</caption>
+            <thead><tr><th scope="col">Idea</th><th scope="col">Owner</th><th scope="col">Due</th><th scope="col">Status</th></tr></thead>
+            <tbody>
+              <tr class="fh-table__row"><th scope="row">Sidecar with history</th><td class="fh-table__cell">Claude</td><td class="fh-table__cell" data-fh-kind="mono">Dec 30</td><td class="fh-table__cell"><span class="fh-badge">Active</span></td></tr>
+              <tr class="fh-table__row"><th scope="row">Interface builder</th><td class="fh-table__cell">Claude</td><td class="fh-table__cell" data-fh-kind="mono">Jan 5</td><td class="fh-table__cell"><span class="fh-badge">Active</span></td></tr>
+              <tr class="fh-table__row"><th scope="row">Data page in Helm</th><td class="fh-table__cell">Builder</td><td class="fh-table__cell" data-fh-kind="mono">Jan 8</td><td class="fh-table__cell"><span class="fh-badge">Next</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+</body>
+</html>

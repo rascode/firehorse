@@ -1,0 +1,23 @@
+{
+  "id": "page-overview",
+  "code": "pov",
+  "level": "page",
+  "name": "Overview page",
+  "plain": "A dashboard-style page: a header, a row of stat cards, then two columns of content. Example: Helm's Overview with Open ideas, Agents on shift and a recent activity list.",
+  "agent": "<div class=\"fh-page-overview\"><div class=\"fh-page-overview__header\">\u2026</div><div class=\"fh-page-overview__stats\">\u2026</div><div class=\"fh-page-overview__primary\">\u2026</div><div class=\"fh-page-overview__secondary\">\u2026</div></div>. Slots: header, stats, primary, secondary. Put it inside main of the app shell. The header slot holds the one h1. Leave a slot out and its area collapses; never add a slot that is not listed.",
+  "a11y": {
+    "title": "The page has one h1 in the header slot; the document title matches it.",
+    "skip-link": "The app shell provides the skip link to main; the template adds none.",
+    "landmarks": "Slots are plain divs; put real landmarks (nav, aside, section with a heading) inside them.",
+    "responsive-reflow": "The grid collapses to one column in a container narrower than 48rem, with no horizontal scrolling at 320px."
+  },
+  "classes": [
+    "fh-page-overview",
+    "fh-page-overview__header",
+    "fh-page-overview__stats",
+    "fh-page-overview__primary",
+    "fh-page-overview__secondary"
+  ],
+  "tokens": {},
+  "css": "src/page/page-overview.css"
+}

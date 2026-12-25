@@ -1,0 +1,26 @@
+{
+  "id": "eyebrow",
+  "code": "eyb",
+  "level": "element",
+  "name": "Eyebrow",
+  "plain": "A short small label above a title that says what kind of thing it is. Example: SETTINGS above \"Billing\". It is plain text, not a pill.",
+  "agent": "Use <p class=\"fh-eyebrow\">Settings</p> directly above a heading. One or two words. Never put it inside the heading and never use it for the only copy of important information. For a page type label with a small colored square before it, in mono type: <p class=\"fh-eyebrow\" data-fh-look=\"mono\" style=\"--fh-eyebrow-tone: var(--fh-color-sky)\">Helm \u00b7 Dataset</p>.",
+  "a11y": {
+    "name": "Its text, read before the heading.",
+    "role": "A paragraph. It is not a heading.",
+    "keyboard": "Not interactive, not in the tab order.",
+    "focus-visible": "Not focusable.",
+    "target-size": "Not a target.",
+    "state-not-by-color-alone": "It carries no state."
+  },
+  "classes": [
+    "fh-eyebrow"
+  ],
+  "tokens": {
+    "--fh-eyebrow-tone": {
+      "value": "var(--fh-color-sky)",
+      "plain": "Color of the small square in the mono look."
+    }
+  },
+  "css": "src/element/eyebrow.css"
+}

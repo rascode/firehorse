@@ -1,0 +1,21 @@
+{
+  "id": "switch",
+  "code": "swt",
+  "level": "element",
+  "name": "Switch",
+  "plain": "An on and off control that takes effect right away, like a light switch. Example: \"Notify me about new keys\" with the knob on the right when it is on.",
+  "agent": "Use <label class=\"fh-switch\"><input type=\"checkbox\" role=\"switch\"><span class=\"fh-switch__track\"></span><span class=\"fh-switch__label\">Notify me</span></label>. The input is real and only visually hidden. The label text is required and says what turns on. Use a checkbox, not a switch, for a choice that is saved later with a form. Never use a switch to pick between two named options: use choices.",
+  "a11y": {
+    "name": "The label text names it, because the input sits inside the label.",
+    "role": "role=switch on a native checkbox, so assistive technology says on or off.",
+    "keyboard": "Space toggles it (native checkbox).",
+    "focus-visible": "The track shows the focus ring from the focus family when the input has keyboard focus.",
+    "target-size": "The whole label is at least target-min tall, so the click and touch area is 24px or more.",
+    "state-not-by-color-alone": "On moves the knob to the right and fills the track; off keeps the knob left on an empty track. Disabled lowers opacity and changes the cursor."
+  },
+  "classes": ["fh-switch", "fh-switch__track", "fh-switch__label"],
+  "tokens": {
+    "--fh-switch-tone": { "value": "var(--fh-color-green)", "plain": "Track color when on." }
+  },
+  "css": "src/element/switch.css"
+}

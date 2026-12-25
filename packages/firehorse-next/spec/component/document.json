@@ -1,0 +1,42 @@
+{
+  "id": "document",
+  "code": "doc",
+  "level": "component",
+  "name": "Document",
+  "plain": "A printed-style sheet for a record such as an invoice: the issuer and the number at the top, then three blocks that say who it is from, who it is billed to and what it is for. Example: Rascode, LLC and INV-1042, then From, Bill to, For.",
+  "agent": "<article class=\"fh-document\" aria-labelledby=\"doc-n\"><header class=\"fh-document__head\"><div class=\"fh-document__issuer\"><svg aria-hidden=\"true\">logo</svg><div><p class=\"fh-document__name\">Rascode, LLC</p><p class=\"fh-document__tag\">Architect the foundation.</p></div></div><div class=\"fh-document__ref\"><h2 class=\"fh-document__number\" id=\"doc-n\">INV-1042</h2><p class=\"fh-document__tag\">Issued Dec 10, due Jan 5</p></div></header><dl class=\"fh-document__parties\"><div class=\"fh-document__party\"><dt>From</dt><dd><span class=\"fh-document__party-name\">Rascode, LLC</span><span class=\"fh-document__party-lines\">12 Palm Ave<br>Tampa, FL 33602</span></dd></div>\u2026</dl></article>. Use dl for the three blocks so each label is tied to its text. Three blocks at most; they stack on a narrow container. The logo is decoration.",
+  "a11y": {
+    "name": "An article named by the document number heading.",
+    "role": "article; the party blocks are a description list.",
+    "keyboard": "Not interactive.",
+    "focus-management": "Nothing moves focus.",
+    "live-updates": "Not live."
+  },
+  "classes": [
+    "fh-document",
+    "fh-document__head",
+    "fh-document__issuer",
+    "fh-document__name",
+    "fh-document__tag",
+    "fh-document__ref",
+    "fh-document__number",
+    "fh-document__parties",
+    "fh-document__party",
+    "fh-document__party-name",
+    "fh-document__party-lines"
+  ],
+  "tokens": {},
+  "pairs": [
+    {
+      "fg": "--fh-color-text",
+      "bg": "--fh-color-raised",
+      "min": 4.5
+    },
+    {
+      "fg": "--fh-color-muted",
+      "bg": "--fh-color-raised",
+      "min": 4.5
+    }
+  ],
+  "css": "src/component/document.css"
+}

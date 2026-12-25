@@ -1,0 +1,4 @@
+@layer fh.page {
+  .fh-page-empty { display: grid; gap: var(--fh-space-6); grid-template-areas:"body"; grid-template-columns:minmax(0,28rem); justify-content:center; align-content:center; }
+  .fh-page-empty__body { grid-area: body; min-inline-size: 0; }
+}

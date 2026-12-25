@@ -1,0 +1,15 @@
+@layer fh.element {
+  .fh-spinner {
+    display: inline-block; vertical-align: -0.2em; inline-size: var(--fh-spinner-size); block-size: var(--fh-spinner-size);
+    border: 2px solid var(--fh-color-hairline); border-block-start-color: var(--fh-color-text); border-radius: var(--fh-radius-pill);
+    animation: fh-spin calc(var(--fh-duration-slow) * 3) linear infinite;
+  }
+  .fh-skeleton {
+    display: block; inline-size: min(36rem, 100%); block-size: 1rem; background: var(--fh-color-hairline); border-radius: var(--fh-radius-control);
+    animation: fh-pulse calc(var(--fh-duration-slow) * 4) ease-in-out infinite;
+  }
+  .fh-skeleton[data-fh-shape="block"] { block-size: 4rem; }
+  .fh-skeleton[data-fh-shape="round"] { inline-size: 2rem; block-size: 2rem; border-radius: var(--fh-radius-pill); }
+  @keyframes fh-spin { to { transform: rotate(1turn); } }
+  @keyframes fh-pulse { 50% { opacity: 0.5; } }
+}

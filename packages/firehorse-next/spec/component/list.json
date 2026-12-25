@@ -1,0 +1,24 @@
+{
+  "id": "list",
+  "code": "lst",
+  "level": "component",
+  "name": "List",
+  "plain": "A vertical list of rows, each with a title, a muted second line and something on the right. Example: People list with Ava, Lead Capture Agent, and an On shift badge. Rows that go somewhere are links.",
+  "agent": "<ul class=\"fh-list\"><li class=\"fh-list__row\"><span class=\"fh-avatar\" aria-hidden=\"true\">AC</span><span class=\"fh-list__text\"><a class=\"fh-list__title\" href=\"/people/ava\">Ava Chen</a><span class=\"fh-list__sub\">Lead Capture Agent</span></span><span class=\"fh-badge\">On shift</span></li></ul>. Use ul and li. The title is the link; the whole row looks clickable but only the title link is the target, so there is one tab stop per row.",
+  "a11y": {
+    "name": "Each row is named by its title text.",
+    "role": "Native list; the title link is the control.",
+    "keyboard": "One tab stop per row; Enter follows the link.",
+    "focus-management": "Nothing moves focus.",
+    "live-updates": "Not live."
+  },
+  "classes": [
+    "fh-list",
+    "fh-list__row",
+    "fh-list__text",
+    "fh-list__title",
+    "fh-list__sub"
+  ],
+  "tokens": {},
+  "css": "src/component/list.css"
+}

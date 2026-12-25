@@ -1,0 +1,7 @@
+@layer fh.component {
+  .fh-tabs { border-block-end: 1px solid var(--fh-color-hairline); font-family: var(--fh-font-sans); }
+  .fh-tabs__list { display: flex; flex-wrap: wrap; gap: var(--fh-space-6); margin: 0; padding: 0; list-style: none; }
+  .fh-tabs__tab { display: inline-flex; align-items: center; min-block-size: var(--fh-target-comfort); margin-block-end: calc(-1 * 1px); border-block-end: 2px solid transparent; font-size: var(--fh-text-sm); color: var(--fh-color-muted); text-decoration: none; }
+  .fh-tabs__tab:hover { color: var(--fh-color-text); }
+  .fh-tabs__tab[aria-current="page"] { color: var(--fh-color-text); font-weight: var(--fh-weight-medium); border-block-end-color: var(--fh-color-text); }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "tabs",
+  "code": "tbs",
+  "level": "component",
+  "name": "Tabs",
+  "plain": "A row of links that switch between the parts of one page. Example: Overview, Objectives, Actions, Reviews and Activity under a goal's title, with the current one underlined.",
+  "agent": "<nav class=\"fh-tabs\" aria-label=\"Goal sections\"><ul class=\"fh-tabs__list\"><li><a class=\"fh-tabs__tab\" href=\"#overview\" aria-current=\"page\">Overview</a></li><li><a class=\"fh-tabs__tab\" href=\"#objectives\">Objectives</a></li></ul></nav>. These are links to parts of the page or to sibling pages, so no tab roles are needed; mark the current one with aria-current=\"page\". Never use role=\"tab\" without arrow-key handling.",
+  "a11y": {
+    "name": "The nav is named by aria-label; each tab is a link with text.",
+    "role": "A nav landmark with a list of links; the current one has aria-current=page.",
+    "keyboard": "Tab reaches each link in order; Enter follows it.",
+    "focus-management": "Following a link moves focus as the browser does.",
+    "live-updates": "Not live."
+  },
+  "classes": [
+    "fh-tabs",
+    "fh-tabs__list",
+    "fh-tabs__tab"
+  ],
+  "tokens": {},
+  "css": "src/component/tabs.css"
+}

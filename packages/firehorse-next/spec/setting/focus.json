@@ -1,0 +1,16 @@
+{
+  "id": "focus", "level": "setting", "name": "Focus ring",
+  "plain": "The outline shown around whatever the keyboard is on. It is always there and never removed. Example: tabbing to a button shows a 2px sky blue ring, 2px away from the button.",
+  "agent": "Every interactive element uses focus-visible with these three values. Never write outline: none without putting the ring back.",
+  "a11y": { "contrast": "The ring color is checked at 3:1 against bg and surface in both themes.", "scalable-units": "not applicable", "reduced-motion": "not applicable", "focus-visible": "This family defines it.", "target-size": "not applicable" },
+  "tokens": {
+    "--fh-focus-width": { "value": "2px", "plain": "Ring thickness" },
+    "--fh-focus-offset": { "value": "2px", "plain": "Gap between thing and ring" },
+    "--fh-focus-color": { "dark": "#38bdf8", "light": "#0369a1", "plain": "Ring color" }
+  },
+  "pairs": [
+    { "fg": "--fh-focus-color", "bg": "--fh-color-bg", "min": 3 },
+    { "fg": "--fh-focus-color", "bg": "--fh-color-surface", "min": 3 },
+    { "fg": "--fh-focus-color", "bg": "--fh-color-raised", "min": 3 }
+  ]
+}

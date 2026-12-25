@@ -1,0 +1,13 @@
+{
+  "id": "motion", "level": "setting", "name": "Motion",
+  "plain": "How long things take to move. When a person has asked their device for less motion, every duration becomes zero and things simply appear. Example: a menu opens in 200ms, or instantly with reduced motion on.",
+  "agent": "Use only these durations and easing. Never animate without them, so reduced motion switches everything off at once.",
+  "a11y": { "contrast": "not applicable", "scalable-units": "not applicable", "reduced-motion": "The generated CSS sets every duration to 0ms under prefers-reduced-motion: reduce. The check fails if that rule is missing.", "focus-visible": "not applicable", "target-size": "not applicable" },
+  "tokens": {
+    "--fh-duration-fast": { "value": "120ms", "plain": "Hover and press" },
+    "--fh-duration-base": { "value": "200ms", "plain": "Menus, tabs" },
+    "--fh-duration-slow": { "value": "400ms", "plain": "Rings drawing, large moves" },
+    "--fh-ease": { "value": "cubic-bezier(.2,.8,.2,1)", "plain": "The one easing curve" }
+  },
+  "reducedMotion": ["--fh-duration-fast", "--fh-duration-base", "--fh-duration-slow"]
+}

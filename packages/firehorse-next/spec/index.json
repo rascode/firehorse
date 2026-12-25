@@ -1,0 +1,177 @@
+{
+  "$comment": "The one source. Meaning lives in this folder; CSS, release data and agent docs are generated from it. Levels run from the bottom up.",
+  "system": "firehorse-next",
+  "levels": [
+    {
+      "key": "setting",
+      "number": 1,
+      "name": "Setting",
+      "plain": "A single named value, such as a color, a text size or a gap.",
+      "color": "--fh-level-setting"
+    },
+    {
+      "key": "element",
+      "number": 2,
+      "name": "Element",
+      "plain": "One thing a person can see or use, such as a button, a field or an avatar.",
+      "color": "--fh-level-element"
+    },
+    {
+      "key": "group",
+      "number": 3,
+      "name": "Group",
+      "plain": "Elements that belong together, such as choice buttons or a filter row.",
+      "color": "--fh-level-group"
+    },
+    {
+      "key": "component",
+      "number": 4,
+      "name": "Component",
+      "plain": "A finished piece with its own job, such as a card, a table or a dialog.",
+      "color": "--fh-level-component"
+    },
+    {
+      "key": "section",
+      "number": 5,
+      "name": "Section",
+      "plain": "A region of a page, such as a header, a stat strip or a sidecar.",
+      "color": "--fh-level-section"
+    },
+    {
+      "key": "page",
+      "number": 6,
+      "name": "Page",
+      "plain": "A whole screen built from a template with named slots.",
+      "color": "--fh-level-page"
+    }
+  ],
+  "published": [
+    "setting",
+    "element",
+    "group"
+  ],
+  "families": {
+    "setting": [
+      "color",
+      "level-colors",
+      "type",
+      "space",
+      "radius",
+      "motion",
+      "focus",
+      "target",
+      "screen-reader"
+    ],
+    "element": [
+      "button",
+      "field",
+      "input",
+      "choice",
+      "chip",
+      "avatar",
+      "badge",
+      "switch",
+      "progress",
+      "section-title",
+      "alert",
+      "link",
+      "divider",
+      "details",
+      "eyebrow",
+      "loading",
+      "range",
+      "number",
+      "time",
+      "duration",
+      "select",
+      "swatch"
+    ],
+    "group": [
+      "choice-group",
+      "tag-field",
+      "filter-row",
+      "segmented",
+      "input-group",
+      "upload",
+      "activity-entry",
+      "form-section",
+      "code-box"
+    ],
+    "component": [
+      "sidebar",
+      "profile-picker",
+      "sidecar-panel",
+      "table",
+      "detail-list",
+      "list",
+      "calendar",
+      "date-picker",
+      "combobox",
+      "rail",
+      "card",
+      "tabs",
+      "stat",
+      "flow",
+      "edit-banner",
+      "part-frame",
+      "document"
+    ],
+    "section": [
+      "app-shell",
+      "page-header"
+    ],
+    "page": [
+      "page-overview",
+      "page-list",
+      "page-detail",
+      "page-form",
+      "page-empty",
+      "page-editor",
+      "page-landing"
+    ]
+  },
+  "accessibility": {
+    "$comment": "Every level answers these. A family states how in its own a11y field. The check command enforces what a machine can: contrast, and that every family says something for each line that applies to its level.",
+    "standard": "WCAG 2.2 level AA, WAI-ARIA Authoring Practices",
+    "perLevel": {
+      "setting": [
+        "contrast",
+        "scalable-units",
+        "reduced-motion",
+        "focus-visible",
+        "target-size"
+      ],
+      "element": [
+        "name",
+        "role",
+        "keyboard",
+        "focus-visible",
+        "target-size",
+        "state-not-by-color-alone"
+      ],
+      "group": [
+        "grouping-label",
+        "keyboard-order",
+        "error-association"
+      ],
+      "component": [
+        "name",
+        "role",
+        "keyboard",
+        "focus-management",
+        "live-updates"
+      ],
+      "section": [
+        "landmark",
+        "heading-order",
+        "reading-order"
+      ],
+      "page": [
+        "title",
+        "skip-link",
+        "landmarks",
+        "responsive-reflow"
+      ]
+    }
+  }
+}

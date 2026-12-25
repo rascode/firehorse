@@ -1,0 +1,9 @@
+@layer fh.group {
+  .fh-tag-field { display: block; }
+  .fh-tag-field__list { display: flex; flex-wrap: wrap; align-items: center; gap: var(--fh-space-2); margin: 0; padding: 0; list-style: none; }
+  .fh-tag-field__add { display: inline-flex; align-items: center; gap: var(--fh-space-2); min-block-size: var(--fh-target-min); box-sizing: border-box; min-block-size: 1.75rem; padding: 0 var(--fh-space-3); border: 1px dashed var(--fh-color-field-edge); border-radius: var(--fh-radius-pill); color: var(--fh-color-muted); cursor: text; }
+  .fh-tag-field__plus { inline-size: 0.625rem; block-size: 0.625rem; background: linear-gradient(currentColor, currentColor) center / 100% 0.125rem no-repeat, linear-gradient(currentColor, currentColor) center / 0.125rem 100% no-repeat; }
+  .fh-tag-field__input { inline-size: 6rem; padding: 0; font: var(--fh-weight-medium) var(--fh-text-xs) / var(--fh-leading-tight) var(--fh-font-sans); color: var(--fh-color-text); background: transparent; border: 0; }
+  .fh-tag-field__input::placeholder { color: var(--fh-color-muted); opacity: 1; }
+  .fh-tag-field__status { position: absolute; inline-size: 1px; block-size: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}

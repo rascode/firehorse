@@ -1,0 +1,30 @@
+{
+  "id": "edit-banner",
+  "code": "ebn",
+  "level": "component",
+  "name": "Edit banner",
+  "plain": "A bar at the top of a page that is being edited. It says EDIT MODE, tells what to do, and holds Undo, Cancel and Save changes. Example: \"Editing Today. Drag a part by its handle, tap the eye to hide it.\"",
+  "agent": "<div class=\"fh-edit-banner\" role=\"region\" aria-label=\"Edit mode\"><p class=\"fh-edit-banner__text\"><span class=\"fh-edit-banner__mode\">Edit mode</span><span>Editing Today. Drag a part by its handle, tap the eye to hide it, tap the gear for its levers.</span></p><div class=\"fh-edit-banner__actions\"><button class=\"fh-btn\" data-fh-look=\"soft\" type=\"button\">Undo</button><button class=\"fh-btn\" data-fh-look=\"soft\" type=\"button\">Cancel</button><button class=\"fh-btn\" type=\"button\">Save changes</button></div></div>. Put it right under the page header while editing and remove it when editing ends. When it appears, move focus to Save changes' region heading or the first part's handle, and announce nothing else. Cancel and Save both end edit mode and return focus to the Edit button.",
+  "a11y": {
+    "name": "A region named Edit mode.",
+    "role": "region landmark; the mode word is text, so the state is not color alone.",
+    "keyboard": "Buttons in the order Undo, Cancel, Save changes. Escape cancels.",
+    "focus-management": "Opening moves focus into the banner or the first part handle; closing returns focus to the control that opened edit mode.",
+    "live-updates": "Not live; focus moves instead."
+  },
+  "classes": [
+    "fh-edit-banner",
+    "fh-edit-banner__text",
+    "fh-edit-banner__mode",
+    "fh-edit-banner__actions"
+  ],
+  "tokens": {},
+  "pairs": [
+    {
+      "fg": "--fh-color-bg",
+      "bg": "--fh-color-sky",
+      "min": 4.5
+    }
+  ],
+  "css": "src/component/edit-banner.css"
+}

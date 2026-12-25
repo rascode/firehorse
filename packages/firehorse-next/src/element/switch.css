@@ -1,0 +1,20 @@
+@layer fh.element {
+  .fh-switch { display: inline-flex; align-items: center; gap: var(--fh-space-3); position: relative; min-block-size: var(--fh-target-min); cursor: pointer; font: var(--fh-weight-medium) var(--fh-text-sm) / var(--fh-leading-tight) var(--fh-font-sans); color: var(--fh-color-text); }
+  .fh-switch > input { position: absolute; inline-size: 1px; block-size: 1px; opacity: 0; margin: 0; }
+  .fh-switch__track {
+    position: relative; flex: none; inline-size: 2rem; block-size: 1.125rem;
+    background: var(--fh-color-raised); border: 1px solid var(--fh-color-edge); border-radius: var(--fh-radius-pill);
+    transition: background-color var(--fh-duration-fast) var(--fh-ease);
+  }
+  .fh-switch__track::after {
+    content: ""; position: absolute; inset-block-start: 0.1875rem; inset-inline-start: 0.1875rem;
+    inline-size: 0.6875rem; block-size: 0.6875rem; border-radius: var(--fh-radius-pill); background: var(--fh-color-muted);
+    transition: transform var(--fh-duration-fast) var(--fh-ease), background-color var(--fh-duration-fast) var(--fh-ease);
+  }
+  .fh-switch > input:checked + .fh-switch__track { background: var(--fh-switch-tone); border-color: var(--fh-switch-tone); }
+  .fh-switch > input:checked + .fh-switch__track::after { transform: translateX(0.875rem); background: var(--fh-color-bg); }
+  .fh-switch > input:focus-visible + .fh-switch__track { outline: var(--fh-focus-width) solid var(--fh-focus-color); outline-offset: var(--fh-focus-offset); }
+  .fh-switch > input:disabled + .fh-switch__track { opacity: 0.5; cursor: not-allowed; }
+  .fh-switch > input:disabled ~ .fh-switch__label { opacity: 0.5; }
+  [dir="rtl"] .fh-switch > input:checked + .fh-switch__track::after { transform: translateX(-0.875rem); }
+}

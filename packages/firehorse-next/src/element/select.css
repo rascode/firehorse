@@ -1,0 +1,11 @@
+@layer fh.element {
+  .fh-select { --_lead: var(--fh-space-3); position: relative; display: block; }
+  .fh-select[data-fh-lead="dot"] { --_lead: var(--fh-select-lead-dot); }
+  .fh-select[data-fh-lead="icon"] { --_lead: var(--fh-select-lead-icon); }
+  .fh-select[data-fh-lead="avatar"] { --_lead: var(--fh-select-lead-avatar); }
+  .fh-select > select { appearance: none; padding-inline: var(--_lead) 2.25rem; text-overflow: ellipsis; }
+  .fh-select__lead { position: absolute; inset-block: 0; inset-inline-start: var(--fh-space-3); display: flex; align-items: center; gap: var(--fh-space-2); color: var(--fh-color-muted); pointer-events: none; }
+  .fh-select__lead > svg { inline-size: 0.9375rem; block-size: 0.9375rem; }
+  .fh-select__dot { inline-size: 0.4375rem; block-size: 0.4375rem; border-radius: var(--fh-radius-pill); background: var(--fh-choice-dot, var(--fh-color-muted)); }
+  .fh-select::after { content: ""; position: absolute; inset-block: 0; inset-inline-end: var(--fh-space-3); inline-size: 0.875rem; background: var(--fh-color-muted); pointer-events: none; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") center / contain no-repeat; }
+}

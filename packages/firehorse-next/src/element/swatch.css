@@ -1,0 +1,8 @@
+@layer fh.element {
+  .fh-swatch { display: grid; gap: var(--fh-space-1); margin: 0; padding: var(--fh-space-3); color: var(--fh-color-text); background: var(--fh-color-surface); border: 1px solid var(--fh-color-hairline); border-radius: var(--fh-radius-control); }
+  .fh-swatch__chip { display: block; block-size: 3rem; margin-block-end: var(--fh-space-2); background: var(--fh-swatch-color); border: 1px solid var(--fh-color-hairline); border-radius: var(--fh-radius-control); }
+  .fh-swatch figcaption { display: grid; gap: 0.125rem; }
+  .fh-swatch__name { font: var(--fh-weight-semibold) var(--fh-text-md) / var(--fh-leading-tight) var(--fh-font-sans); }
+  .fh-swatch__value { font: var(--fh-text-xs) / var(--fh-leading-tight) ui-monospace, "SF Mono", Menlo, monospace; color: var(--fh-color-muted); overflow-wrap: anywhere; }
+  .fh-swatch__note { font: var(--fh-text-xs) / var(--fh-leading-body) var(--fh-font-sans); color: var(--fh-color-muted); }
+}

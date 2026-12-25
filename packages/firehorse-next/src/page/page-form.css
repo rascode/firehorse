@@ -1,0 +1,7 @@
+@layer fh.page {
+  .fh-page-form { display: grid; gap: var(--fh-space-6); grid-template-areas:"header" "body" "footer"; grid-template-columns:minmax(0,40rem); }
+  .fh-page-form__header { grid-area: header; min-inline-size: 0; }
+  .fh-page-form__body { grid-area: body; min-inline-size: 0; }
+  .fh-page-form__footer { grid-area: footer; min-inline-size: 0; }
+  .fh-page-form__footer { position: sticky; inset-block-end: 0; display: flex; gap: var(--fh-space-3); padding: var(--fh-space-3) 0; background: var(--fh-color-bg); border-block-start: 1px solid var(--fh-color-hairline); }
+}

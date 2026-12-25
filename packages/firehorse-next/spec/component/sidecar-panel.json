@@ -1,0 +1,34 @@
+{
+  "id": "sidecar-panel",
+  "code": "scp",
+  "level": "component",
+  "name": "Sidecar panel",
+  "plain": "A panel that slides in beside the page to show details without leaving it. Example: the New key sidecar, with a title, a close button, and the form.",
+  "agent": "<aside class=\"fh-sidecar-panel\" aria-labelledby=\"scp-title\"><header class=\"fh-sidecar-panel__head\"><h2 class=\"fh-sidecar-panel__title\" id=\"scp-title\">New key</h2><button class=\"fh-btn\" data-fh-look=\"ghost\" type=\"button\" aria-label=\"Close New key\">×</button></header><div class=\"fh-sidecar-panel__body\">…</div></aside>. The panel is a complementary landmark named by its title. The close button names what it closes.",
+  "a11y": {
+    "name": "The aside is named by its title through aria-labelledby.",
+    "role": "A complementary landmark with a heading and a close button.",
+    "keyboard": "Tab reaches the close button first; Escape closes the panel.",
+    "focus-management": "When the panel opens, focus moves to its title or first field; on close it returns to the control that opened it.",
+    "live-updates": "Opening is announced by moving focus, not by aria-live."
+  },
+  "classes": [
+    "fh-sidecar-panel",
+    "fh-sidecar-panel__head",
+    "fh-sidecar-panel__title",
+    "fh-sidecar-panel__body",
+    "fh-sidecar-panel__intro",
+    "fh-sidecar-panel__intro-mark",
+    "fh-sidecar-panel__intro-text",
+    "fh-sidecar-panel__foot",
+    "fh-sidecar-panel__hint",
+    "fh-sidecar-panel__actions"
+  ],
+  "tokens": {
+    "--fh-sidecar-width": {
+      "value": "22rem",
+      "plain": "Width of the sidecar panel on wide screens."
+    }
+  },
+  "css": "src/component/sidecar-panel.css"
+}

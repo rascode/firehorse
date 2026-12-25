@@ -1,0 +1,14 @@
+{
+  "name": "firehorse-next",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "The fresh Firehorse library: one spec, six levels, accessibility as a layer. Built beside packages/firehorse, which stays as the backup until every consumer has switched.",
+  "license": "MIT",
+  "scripts": {
+    "check": "node tools/firehorse.mjs check",
+    "generate": "node tools/firehorse.mjs generate",
+    "test": "node --test"
+  },
+  "engines": { "node": ">=22" }
+}

@@ -1,0 +1,51 @@
+{
+  "id": "flow",
+  "code": "flw",
+  "level": "component",
+  "name": "Flow",
+  "plain": "A row of boxed steps joined by arrows that shows where something comes from and where it goes. Each box has a small colored label, a name and a note. Example: Source, County open data, then Load, Weekly import, then Dataset, then Mapped to, Property. On a narrow screen the steps stack top to bottom.",
+  "agent": "<ol class=\"fh-flow\" aria-label=\"Lineage\"><li class=\"fh-flow__step\" data-fh-tone=\"sky\"><p class=\"fh-flow__kind\">Source</p><p class=\"fh-flow__title\">County open data</p><p class=\"fh-flow__sub\">Parcel file, public</p></li><li class=\"fh-flow__step\" data-fh-tone=\"violet\">\u2026</li></ol>. Use an ol, because the order matters and a screen reader then says \"1 of 4\". Give the ol an aria-label or put it under a heading. The arrows are drawn by CSS and are decoration. Tones: sky, violet, green, amber; the kind label carries the meaning, so the color never stands alone. Two to five steps.",
+  "a11y": {
+    "name": "The ol is named by aria-label or the heading above it; each step is named by its kind and title text.",
+    "role": "Native ordered list; no role added.",
+    "keyboard": "Not interactive. Put a link in a step title if the step goes somewhere.",
+    "focus-management": "Nothing moves focus.",
+    "live-updates": "Not live."
+  },
+  "classes": [
+    "fh-flow",
+    "fh-flow__step",
+    "fh-flow__kind",
+    "fh-flow__title",
+    "fh-flow__sub"
+  ],
+  "tokens": {},
+  "pairs": [
+    {
+      "fg": "--fh-color-sky",
+      "bg": "--fh-color-raised",
+      "min": 4.5
+    },
+    {
+      "fg": "--fh-color-violet",
+      "bg": "--fh-color-raised",
+      "min": 4.5
+    },
+    {
+      "fg": "--fh-color-green",
+      "bg": "--fh-color-raised",
+      "min": 4.5
+    },
+    {
+      "fg": "--fh-color-amber",
+      "bg": "--fh-color-raised",
+      "min": 4.5
+    },
+    {
+      "fg": "--fh-color-muted",
+      "bg": "--fh-color-raised",
+      "min": 4.5
+    }
+  ],
+  "css": "src/component/flow.css"
+}

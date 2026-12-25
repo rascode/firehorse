@@ -1,0 +1,12 @@
+@layer fh.element {
+  .fh-details { font: var(--fh-weight-medium) var(--fh-text-sm) / var(--fh-leading-body) var(--fh-font-sans); color: var(--fh-color-text); border-block-end: 1px solid var(--fh-color-hairline); }
+  .fh-details > summary {
+    display: flex; align-items: center; justify-content: space-between; gap: var(--fh-space-3);
+    min-block-size: var(--fh-target-min); padding-block: var(--fh-space-2); cursor: pointer; list-style: none; font-weight: var(--fh-weight-semibold);
+  }
+  .fh-details > summary::-webkit-details-marker { display: none; }
+  .fh-details > summary::after { content: "+"; font-size: var(--fh-text-lg); color: var(--fh-color-muted); }
+  .fh-details[open] > summary::after { content: "\2212"; }
+  .fh-details > summary:focus-visible { outline: var(--fh-focus-width) solid var(--fh-focus-color); outline-offset: var(--fh-focus-offset); border-radius: var(--fh-radius-control); }
+  .fh-details__body { padding-block: var(--fh-space-2) var(--fh-space-4); color: var(--fh-color-muted); }
+}

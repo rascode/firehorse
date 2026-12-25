@@ -1,0 +1,16 @@
+{
+  "id": "space", "level": "setting", "name": "Space",
+  "plain": "The gaps and insets, in rem. Example: the gap between a label and its input is space-2 (0.5rem).",
+  "agent": "Use only these gaps and insets. Gaps between parts use space; never margin hacks.",
+  "a11y": { "contrast": "not applicable", "scalable-units": "Every value is in rem.", "reduced-motion": "not applicable", "focus-visible": "not applicable", "target-size": "see target" },
+  "tokens": {
+    "--fh-space-1": { "value": "0.25rem", "plain": "4px" },
+    "--fh-space-2": { "value": "0.5rem", "plain": "8px" },
+    "--fh-space-3": { "value": "0.75rem", "plain": "12px" },
+    "--fh-space-4": { "value": "1rem", "plain": "16px" },
+    "--fh-space-5": { "value": "1.25rem", "plain": "20px" },
+    "--fh-space-6": { "value": "1.5rem", "plain": "24px" },
+    "--fh-space-7": { "value": "1.75rem", "plain": "28px" },
+    "--fh-space-8": { "value": "2.5rem", "plain": "40px" }
+  }
+}

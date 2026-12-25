@@ -1,0 +1,23 @@
+@layer fh.component {
+  .fh-table__wrap { overflow-x: auto; padding: 0 var(--fh-space-5); border: 1px solid var(--fh-color-hairline); border-radius: var(--fh-radius-control); background: var(--fh-color-raised); }
+  .fh-table { inline-size: 100%; border-collapse: collapse; font-family: var(--fh-font-sans); font-size: var(--fh-text-sm); color: var(--fh-color-text); text-align: start; }
+  .fh-table caption { text-align: start; }
+  .fh-table thead th { padding: var(--fh-space-4) var(--fh-space-3) var(--fh-space-3) 0; font: var(--fh-weight-medium) var(--fh-text-2xs) / 1 ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: var(--fh-tracking-label); text-transform: uppercase; color: var(--fh-color-muted); text-align: start; border-block-end: 1px solid var(--fh-color-hairline); }
+  .fh-table thead th { white-space: nowrap; }
+  .fh-table tbody th, .fh-table__cell { padding: var(--fh-space-4) var(--fh-space-3) var(--fh-space-4) 0; text-align: start; vertical-align: middle; }
+  .fh-table tbody th { font-weight: normal; }
+  .fh-table__row + .fh-table__row > * { border-block-start: 1px dashed var(--fh-color-hairline); }
+  .fh-table__cell[data-fh-kind="mono"] { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: var(--fh-text-xs); color: var(--fh-color-muted); }
+  .fh-table__cell[data-fh-kind="muted"] { color: var(--fh-color-muted); }
+  .fh-table__cell[data-fh-kind="progress"] { display: table-cell; font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: var(--fh-text-xs); }
+  .fh-table__name { display: inline-flex; align-items: center; gap: var(--fh-space-3); }
+  .fh-table__tile { margin-block: -0.125rem; --_tone: var(--fh-table-tone, var(--fh-color-sky)); flex: none; display: grid; place-items: center; inline-size: 1.5rem; block-size: 1.5rem; border-radius: var(--fh-radius-control); color: var(--_tone); background: color-mix(in srgb, var(--_tone) 15%, transparent); }
+  .fh-table__tile > svg { inline-size: 0.875rem; block-size: 0.875rem; }
+  .fh-table__cell[data-fh-kind="num"] { text-align: end; font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: var(--fh-text-xs); color: var(--fh-color-muted); }
+  .fh-table__cell[data-fh-kind="money"] { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: var(--fh-text-xs); }
+  .fh-table__unit { margin-inline-start: var(--fh-space-2); font-size: var(--fh-text-2xs); color: var(--fh-color-muted); }
+  .fh-table__cell[data-fh-kind="date"] { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: var(--fh-text-xs); }
+  .fh-table__rel { margin-inline-start: var(--fh-space-2); color: var(--fh-color-muted); }
+  .fh-table__file { display: inline-flex; align-items: center; gap: var(--fh-space-2); font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: var(--fh-text-xs); }
+  .fh-table__file > svg { inline-size: 1rem; block-size: 1rem; }
+}

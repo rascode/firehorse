@@ -1,0 +1,6 @@
+@layer fh.group {
+  .fh-input-group { display: flex; align-items: center; box-sizing: border-box; min-block-size: max(var(--fh-input-height), var(--fh-target-min)); padding-inline: var(--fh-space-3); gap: var(--fh-space-2); color: var(--fh-color-text); background: var(--fh-color-field); border: 1px solid var(--fh-color-field-edge); border-radius: var(--fh-radius-control); }
+  .fh-input-group:focus-within { outline: var(--fh-focus-width) solid var(--fh-focus-color); outline-offset: var(--fh-focus-offset); }
+  .fh-input-group > input { flex: 1 1 auto; min-inline-size: 0; padding: 0; background: transparent; border: 0; outline-color: transparent; }
+  .fh-input-group__addon { flex: none; font: var(--fh-weight-medium) var(--fh-text-xs) / var(--fh-leading-tight) var(--fh-font-sans); color: var(--fh-color-muted); white-space: nowrap; }
+}

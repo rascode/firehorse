@@ -1,0 +1,33 @@
+{
+  "id": "page-landing",
+  "code": "pld",
+  "level": "page",
+  "name": "Landing page",
+  "plain": "A page that introduces one group of things and lists them: a big title, a live example, a few facts, an index of everything in the group, the rules they share and a link to what comes next. Example: the Element landing page, with a violet title, a row of live pieces and a tile for each of the 20 elements.",
+  "agent": "<div class=\"fh-page-landing\" style=\"--fh-page-landing-tone: var(--fh-level-element)\"><div class=\"fh-page-landing__header\"><p class=\"fh-eyebrow\">Level 2 of 6</p><h1 class=\"fh-page-landing__title\">Element.</h1><p class=\"fh-page-landing__lead\">…</p><div class=\"fh-page-landing__actions\">…</div></div><div class=\"fh-page-landing__live\">…</div><div class=\"fh-page-landing__facts\">…</div><div class=\"fh-page-landing__index\">…</div><div class=\"fh-page-landing__rules\">…</div><div class=\"fh-page-landing__next\">…</div></div>. Slots, in order: header, live, facts, index, rules, next. Set --fh-page-landing-tone to a level color token from the level-colors family, never a hex. The header slot holds the one h1. Facts takes stat cards, index takes cards, one per member; both wrap by themselves. Leave a slot out and nothing is drawn for it; never add a slot that is not listed.",
+  "a11y": {
+    "title": "One h1 in the header slot; the document title matches it. The big colored title is real text, not an image.",
+    "skip-link": "The page sits inside main of the app shell or a public site layout that provides the skip link; the template adds none.",
+    "landmarks": "Slots are plain divs; each slot after the header holds a section with its own heading (aria-labelledby) so the outline reads live example, facts, index, rules, next.",
+    "responsive-reflow": "Facts and index wrap into as many columns as fit, down to one at 320px, with no horizontal scrolling."
+  },
+  "classes": [
+    "fh-page-landing",
+    "fh-page-landing__header",
+    "fh-page-landing__title",
+    "fh-page-landing__lead",
+    "fh-page-landing__actions",
+    "fh-page-landing__live",
+    "fh-page-landing__facts",
+    "fh-page-landing__index",
+    "fh-page-landing__rules",
+    "fh-page-landing__next"
+  ],
+  "tokens": {
+    "--fh-page-landing-tone": {
+      "value": "var(--fh-color-edge)",
+      "plain": "The accent of the page: title color, rule under the header and the next-level frame. Set it from a level color token."
+    }
+  },
+  "css": "src/page/page-landing.css"
+}

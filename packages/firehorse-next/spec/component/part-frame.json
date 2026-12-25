@@ -1,0 +1,31 @@
+{
+  "id": "part-frame",
+  "code": "pfr",
+  "level": "component",
+  "name": "Part frame",
+  "plain": "The frame that wraps one page part while a page is being edited. A tab above it shows a drag handle, the part's name, an eye button to hide it and a gear button for its settings. Three states: normal (dashed edge), selected (blue edge) and hidden. A drop zone marks where a dragged part will land.",
+  "agent": "<section class=\"fh-part-frame\" aria-labelledby=\"pf-1\"><div class=\"fh-part-frame__bar\"><button class=\"fh-part-frame__tool\" type=\"button\" aria-label=\"Move Stat strip\"><svg aria-hidden=\"true\">\u2026</svg></button><h3 class=\"fh-part-frame__title\" id=\"pf-1\">Stat strip</h3><button class=\"fh-part-frame__tool\" type=\"button\" aria-pressed=\"false\" aria-label=\"Hide Stat strip\">\u2026</button><button class=\"fh-part-frame__tool\" type=\"button\" aria-label=\"Levers for Stat strip\">\u2026</button></div>\u2026the part\u2026</section>. Set data-fh-state=\"selected\" on the frame whose levers panel is open and data-fh-state=\"hidden\" on a hidden one (also set aria-pressed=\"true\" on its eye button and say \"hidden\" in text). A drop zone is <div class=\"fh-part-frame__drop\"><span>Drop Goals here</span></div>. Moving a part must also work with the keyboard: focus the move button, press Space, then arrow keys, then Space to drop, and announce each step in a polite live region.",
+  "a11y": {
+    "name": "Each frame is a section named by its title; each tool button has an aria-label that includes the part name.",
+    "role": "section with heading; buttons for the tools; the eye is a toggle button with aria-pressed.",
+    "keyboard": "Move: Space to pick up, arrows to move, Space to drop, Escape to cancel. Eye and gear are ordinary buttons.",
+    "focus-management": "Opening the gear moves focus to the levers panel title; closing returns it to the gear.",
+    "live-updates": "A polite live region announces pickup, each move and the drop."
+  },
+  "classes": [
+    "fh-part-frame",
+    "fh-part-frame__bar",
+    "fh-part-frame__title",
+    "fh-part-frame__tool",
+    "fh-part-frame__drop"
+  ],
+  "tokens": {},
+  "pairs": [
+    {
+      "fg": "--fh-color-bg",
+      "bg": "--fh-color-sky",
+      "min": 4.5
+    }
+  ],
+  "css": "src/component/part-frame.css"
+}

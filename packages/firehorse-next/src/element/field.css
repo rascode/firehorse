@@ -1,0 +1,10 @@
+@layer fh.element {
+  .fh-field { display: grid; grid-template-columns: 1fr auto; column-gap: var(--fh-space-2); row-gap: 0.375rem; align-items: baseline; }
+  .fh-field > :not(.fh-field__label, .fh-field__note) { grid-column: 1 / -1; }
+  .fh-field__label { font: var(--fh-weight-semibold) var(--fh-text-xs) / 1.25 var(--fh-font-sans); color: var(--fh-color-text); }
+  .fh-field__note { font: var(--fh-weight-medium) var(--fh-text-2xs) / var(--fh-leading-tight) var(--fh-font-sans); color: var(--fh-color-muted); text-align: end; }
+}
+@layer fh.element {
+  .fh-error { margin: var(--fh-space-1) 0 0; font: var(--fh-weight-medium) var(--fh-text-xs) / var(--fh-leading-body) var(--fh-font-sans); color: var(--fh-color-red); }
+  .fh-error::before { content: "\26A0\FE0E  "; }
+}

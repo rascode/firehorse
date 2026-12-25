@@ -1,0 +1,21 @@
+{
+  "id": "range",
+  "code": "rng",
+  "level": "element",
+  "name": "Range slider",
+  "plain": "A slider for picking a number between two ends. Example: \"Retention\" from 1 to 90 days, set to 30, with the number shown in the field note.",
+  "agent": "<input class=\"fh-range\" type=\"range\" id=ID min=\"1\" max=\"90\" value=\"30\" aria-describedby=\"ID-note\"> inside an fh-field. Put the current value in the note (<output> or text) so it is not only a position. Never build it from divs.",
+  "a11y": {
+    "name": "Named by its field label.",
+    "role": "Native slider (role slider).",
+    "keyboard": "Arrow keys step, Home and End jump to the ends, Page Up and Down take big steps. All native.",
+    "focus-visible": "Shows the focus ring from the focus family. Never outline: none.",
+    "target-size": "The thumb is 24px (target-min) square.",
+    "state-not-by-color-alone": "The value is shown as text in the note; the thumb position is never the only signal."
+  },
+  "classes": [
+    "fh-range"
+  ],
+  "tokens": {},
+  "css": "src/element/range.css"
+}

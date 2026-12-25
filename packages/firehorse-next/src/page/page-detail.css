@@ -1,0 +1,7 @@
+@layer fh.page {
+  .fh-page-detail { display: grid; gap: var(--fh-space-6); grid-template-areas:"header header" "main aside"; grid-template-columns:minmax(0,1fr) minmax(0,20rem); column-gap: var(--fh-space-8); }
+  .fh-page-detail__header { grid-area: header; min-inline-size: 0; }
+  .fh-page-detail__main { grid-area: main; min-inline-size: 0; }
+  .fh-page-detail__aside { grid-area: aside; min-inline-size: 0; }
+  @container (max-width: 48rem) { .fh-page-detail { grid-template-areas: "header" "main" "aside"; grid-template-columns: minmax(0, 1fr); } }
+}

@@ -1,0 +1,36 @@
+{
+  "id": "input",
+  "code": "inp",
+  "level": "element",
+  "name": "Text input, textarea and select",
+  "plain": "The box a person types in or picks from. It is 38px tall with a solid thin edge, dark enough to see (3:1), which the canvas's very pale ring is not. Example: the \"Project name\" box and the \"Area\" select on the New project form. Three sizes: small, medium, large.",
+  "agent": "Use native <input class=\"fh-input\">, <textarea class=\"fh-input\"> and <select class=\"fh-input\">. Keep the native select arrow. Invalid uses aria-invalid=\"true\", which turns the edge red and thicker; the error text comes from the Group level. Sizes: data-fh-size=\"sm|lg\" (medium has no attribute). Pair an input with the button of the same size.",
+  "a11y": {
+    "name": "Named by its label (see field).",
+    "role": "Native textbox, combobox or listbox.",
+    "keyboard": "Native.",
+    "focus-visible": "Shows the focus ring from the focus family. Never outline: none.",
+    "target-size": "At least target-min tall and wide, including padding.",
+    "state-not-by-color-alone": "Invalid adds a thicker edge and, at Group level, error text, so red is never the only signal."
+  },
+  "classes": [
+    "fh-input",
+    "fh-input--action",
+    "fh-input__stack"
+  ],
+  "tokens": {
+    "--fh-input-height": {
+      "value": "2.375rem",
+      "plain": "38px, as in the canvas"
+    },
+    "--fh-input-height-sm": {
+      "value": "2rem",
+      "plain": "32px, beside a small button"
+    },
+    "--fh-input-height-lg": {
+      "value": "2.75rem",
+      "plain": "44px, beside a large button on public pages"
+    }
+  },
+  "css": "src/element/input.css"
+}

@@ -1,0 +1,14 @@
+@layer fh.component {
+  .fh-part-frame { --_edge: var(--fh-color-hairline); position: relative; margin-block-start: 1.75rem; padding: 0.875rem; border: 1px dashed var(--_edge); border-start-start-radius: 0; border-radius: 0 var(--fh-radius-control) var(--fh-radius-control) var(--fh-radius-control); font-family: var(--fh-font-sans); color: var(--fh-color-text); }
+  .fh-part-frame__bar { position: absolute; inset-block-end: 100%; inset-inline-start: calc(-1 * 1px); display: flex; align-items: center; gap: var(--fh-space-2); block-size: 1.75rem; box-sizing: border-box; padding-inline: var(--fh-space-2); background: var(--fh-color-raised); border: 1px solid var(--fh-color-hairline); border-block-end: 0; border-radius: var(--fh-radius-control) var(--fh-radius-control) 0 0; font-size: var(--fh-text-xs); }
+  .fh-part-frame__title { margin: 0; font-size: var(--fh-text-xs); font-weight: var(--fh-weight-semibold); }
+  .fh-part-frame__tool { display: grid; place-items: center; inline-size: max(1.25rem, var(--fh-target-min)); block-size: max(1.25rem, var(--fh-target-min)); padding: 0; border: 0; border-radius: var(--fh-radius-control); background: transparent; color: var(--fh-color-muted); cursor: pointer; }
+  .fh-part-frame__tool:hover { color: var(--fh-color-text); }
+  .fh-part-frame__tool > svg { inline-size: 0.8125rem; block-size: 0.8125rem; }
+  .fh-part-frame[data-fh-state="selected"] { --_edge: var(--fh-color-sky); border-style: solid; }
+  .fh-part-frame[data-fh-state="selected"] > .fh-part-frame__bar { background: var(--fh-color-sky); border-color: var(--fh-color-sky); color: var(--fh-color-bg); }
+  .fh-part-frame[data-fh-state="selected"] > .fh-part-frame__bar .fh-part-frame__tool { color: inherit; }
+  .fh-part-frame[data-fh-state="hidden"] { color: var(--fh-color-muted); }
+  .fh-part-frame__drop { display: flex; align-items: center; margin-block-start: 1.75rem; padding-block-start: var(--fh-space-1); border-block-start: 2px solid var(--fh-color-sky); }
+  .fh-part-frame__drop > span { margin-block-start: calc(-1 * 1.375rem); padding: var(--fh-space-1) var(--fh-space-2); border-radius: var(--fh-radius-control) var(--fh-radius-control) 0 0; background: var(--fh-color-sky); color: var(--fh-color-bg); font: var(--fh-weight-medium) var(--fh-text-2xs) / 1 ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: var(--fh-tracking-label); text-transform: uppercase; }
+}

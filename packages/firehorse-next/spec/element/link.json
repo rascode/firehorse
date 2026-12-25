@@ -1,0 +1,33 @@
+{
+  "id": "link",
+  "code": "lnk",
+  "level": "element",
+  "name": "Link",
+  "plain": "Words that take a person to another place, shown in blue and underlined. Example: \"Read the setup guide\". Use a button for something that does an action; the big call-to-action styles of the old library are buttons now.",
+  "agent": "Use <a class=\"fh-link\" href=\"/guide\">Read the setup guide</a>. The words say where it goes, never \"click here\". For a link that opens a new tab add data-fh-external, target=\"_blank\", rel=\"noreferrer\" and aria-label=\"Setup guide, opens in a new tab\". Never use a link for an action that changes data. For a name inside a table or a sentence, data-fh-look=\"plain\" keeps the text color and only underlines it.",
+  "a11y": {
+    "name": "Its words. They make sense out of context.",
+    "role": "Native a element with href, so it is read as a link.",
+    "keyboard": "Enter follows it (native).",
+    "focus-visible": "Shows the focus ring from the focus family. Never outline: none.",
+    "target-size": "A link inside a sentence is exempt under WCAG 2.5.8. A link on its own line is at least target-min tall.",
+    "state-not-by-color-alone": "Always underlined, so it is not found by blue alone. Hover thickens the underline."
+  },
+  "classes": [
+    "fh-link"
+  ],
+  "tokens": {},
+  "pairs": [
+    {
+      "fg": "--fh-color-sky",
+      "bg": "--fh-color-bg",
+      "min": 4.5
+    },
+    {
+      "fg": "--fh-color-sky",
+      "bg": "--fh-color-raised",
+      "min": 4.5
+    }
+  ],
+  "css": "src/element/link.css"
+}

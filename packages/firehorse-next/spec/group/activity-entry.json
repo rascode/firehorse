@@ -1,0 +1,36 @@
+{
+  "id": "activity-entry",
+  "code": "ent",
+  "level": "group",
+  "name": "Activity entry",
+  "plain": "One line of a history, joined to the next by a dashed line: who did it, what kind of change it was, what happened, and when. Example: \"Rascode, Idea, Logged 'Rebuild the rail', Dec 24, 2026, 9:41 AM, today\". Optional parts are a small detail line, a note, a progress bar and a status chip. The last entry has no line below it.",
+  "agent": "<ol class=\"fh-entry-list\" aria-label=\"Activity\"><li class=\"fh-entry\"><span class=\"fh-entry__mark\"><span class=\"fh-avatar\" role=\"img\" aria-label=\"Rascode\">R</span></span><div class=\"fh-entry__body\"><p class=\"fh-entry__head\"><b class=\"fh-entry__who\">Rascode</b><span class=\"fh-badge\" data-fh-tone=\"sky\"><span class=\"fh-badge__dot\"></span>Idea</span></p><p class=\"fh-entry__summary\">Logged \"Rebuild the rail\"</p><p class=\"fh-entry__note\">Optional note.</p><time class=\"fh-entry__time\" datetime=\"2026-12-24T09:41\">Dec 24, 2026 \u00b7 9:41 AM \u00b7 today</time></div></li></ol>. Use ol because the order matters. The kind is a badge with a word. Add <progress class=\"fh-progress\" aria-label=\"\u2026\"> for a percentage and write the number as text beside it. Never draw the dashed line yourself: the entry does.",
+  "a11y": {
+    "grouping-label": "The entries are an ordered list named \"Activity\". Each entry's who and kind are text, so a screen reader reads \"Rascode, Idea, Logged\u2026\".",
+    "keyboard-order": "Entries are not interactive. If a part inside is a link, the tab order follows the reading order.",
+    "error-association": "Not applicable: an activity entry has no input, so there is no error text to tie to one."
+  },
+  "classes": [
+    "fh-entry-list",
+    "fh-entry",
+    "fh-entry__mark",
+    "fh-entry__body",
+    "fh-entry__head",
+    "fh-entry__who",
+    "fh-entry__summary",
+    "fh-entry__meta",
+    "fh-entry__note",
+    "fh-entry__time"
+  ],
+  "tokens": {
+    "--fh-entry-mark": {
+      "value": "1.75rem",
+      "plain": "28px: the avatar column the dashed line runs down"
+    },
+    "--fh-entry-mono": {
+      "value": "ui-monospace, \"SF Mono\", Menlo, monospace",
+      "plain": "Time and meta lines, as on the canvas"
+    }
+  },
+  "css": "src/group/activity-entry.css"
+}

@@ -1,0 +1,6 @@
+@layer fh.component {
+  .fh-edit-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--fh-space-3) var(--fh-space-4); box-sizing: border-box; padding: var(--fh-space-3) 0.875rem; background: var(--fh-color-raised); border: 1px solid var(--fh-color-sky); border-radius: var(--fh-radius-control); font-family: var(--fh-font-sans); font-size: var(--fh-text-sm); color: var(--fh-color-text); }
+  .fh-edit-banner__text { display: flex; flex: 1 1 18rem; align-items: center; gap: var(--fh-space-3); margin: 0; min-inline-size: 0; }
+  .fh-edit-banner__mode { flex: none; padding: var(--fh-space-1) var(--fh-space-2); border-radius: var(--fh-radius-control); background: var(--fh-color-sky); color: var(--fh-color-bg); font: var(--fh-weight-medium) var(--fh-text-2xs) / 1 ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: var(--fh-tracking-label); text-transform: uppercase; }
+  .fh-edit-banner__actions { display: flex; flex: none; gap: var(--fh-space-2); }
+}

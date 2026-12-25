@@ -1,0 +1,32 @@
+# firehorse-next
+
+The fresh Firehorse library. It is built next to `packages/firehorse`, which stays untouched as the backup until Helm, the Rascode site, Ringz and Pro have each switched over. Then this folder takes the name.
+
+## How it works
+
+- **One spec.** `spec/index.json` names the six levels (Setting, Element, Group, Component, Section, Page). Each family is one file under `spec/<level>/`. Meaning lives there. CSS is generated from it.
+- **Two readers for every family.** `plain` says what it is for a person, with an example. `agent` says exactly how to use it, so an agent can read the library and know what to do.
+- **Accessibility is a layer.** `spec/index.json` lists what each level must answer (contrast, scalable units, reduced motion, focus, target size at Setting; name, role and keyboard at Element; and so on). A family must say something for every line of its level. The check refuses a family that does not.
+- **Published levels.** V1 publishes Setting, Element and Group. The other three arrive in later weekly releases.
+
+```sh
+npm run check      # validates the spec, runs 46 contrast checks in dark and light, confirms the CSS is current
+npm run generate   # writes src/firehorse.css from the spec
+npm test
+```
+
+## Pulling a piece back from the old library
+
+Copy its file from the old code (`packages/firehorse`, or the legacy tag once it exists) into this package, then it must pass five checks before it counts:
+
+1. It has a spec entry with `plain` and `agent` text.
+2. The canvas or a live consumer uses it.
+3. It looks like the canvas.
+4. It passes the accessibility check.
+5. It has a test.
+
+Nothing unused is carried over. The audit lists what is not (`/mnt/project-files/firehorse/audit/unused-classes.md`).
+
+## Setting values come from the canvas
+
+Colors, sizes, weights, radii and gaps were read from the Helm shell canvas boards (the most-used values), then adjusted only where they fail contrast. Examples: the canvas muted text `#6f6f6c` is too dim as a control edge on dark, so edge is `#7a7a76`; the light amber `#a16207` was 4.47:1 on a card, so it is `#8f5806`.

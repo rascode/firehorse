@@ -1,0 +1,15 @@
+@layer fh.section {
+  .fh-page-header { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "icon main side" "meta meta side" "progress progress progress"; align-items: end; column-gap: var(--fh-space-5); row-gap: var(--fh-space-3); font-family: var(--fh-font-sans); color: var(--fh-color-text); }
+  .fh-page-header__icon { grid-area: icon; display: grid; place-items: center; inline-size: 4.5rem; block-size: 4.5rem; border-radius: var(--fh-radius-control); background: var(--fh-color-raised); box-shadow: 0 0 0 1px var(--fh-color-hairline); }
+  .fh-page-header__main { grid-area: main; min-inline-size: 0; }
+  .fh-page-header__title { margin: 0; font-size: var(--fh-text-2xl); font-weight: var(--fh-weight-bold); letter-spacing: var(--fh-tracking-title); line-height: var(--fh-leading-tight); }
+  .fh-page-header__sub { margin: var(--fh-space-1) 0 0; font-size: var(--fh-text-md); color: var(--fh-color-muted); }
+  .fh-page-header__side { grid-area: side; grid-row: 1 / 3; align-self: end; display: flex; flex-direction: column; align-items: flex-end; gap: var(--fh-space-3); }
+  .fh-page-header__meta { grid-area: meta; display: flex; flex-wrap: wrap; align-items: center; gap: var(--fh-space-2); }
+  .fh-page-header__progress { grid-area: progress; display: flex; align-items: center; gap: var(--fh-space-3); margin-block-start: var(--fh-space-1); font-size: var(--fh-text-sm); }
+  @container (max-width: 40rem) { .fh-page-header { grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "icon main" "side side" "meta meta" "progress progress"; } .fh-page-header__side { grid-row: auto; } .fh-page-header__side { align-items: flex-start; } }
+  .fh-page-header:not(:has(.fh-page-header__icon)) { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "main side" "meta meta" "progress progress"; align-items: start; }
+  .fh-page-header:not(:has(.fh-page-header__icon)) .fh-page-header__side { grid-row: 1; align-self: start; flex-direction: row; }
+  .fh-page-header[data-fh-look="mono"] .fh-page-header__title { margin-block-start: var(--fh-space-3); font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 1.875rem; font-weight: var(--fh-weight-semibold); letter-spacing: -0.02em; line-height: 1.2; }
+  .fh-page-header[data-fh-look="mono"] .fh-page-header__sub { margin-block-start: var(--fh-space-2); max-inline-size: 40rem; line-height: 1.6; }
+}

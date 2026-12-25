@@ -1,0 +1,30 @@
+{
+  "id": "swatch",
+  "code": "swc",
+  "level": "element",
+  "name": "Swatch",
+  "plain": "A color chip with its name, its value and what it is for. Example: a sky blue chip, the name \"sky\", the value #38bdf8 and the note \"Link, focus, info\". The words carry the meaning; the chip only shows it.",
+  "agent": "<figure class=\"fh-swatch\" style=\"--fh-swatch-color: var(--fh-color-sky)\"><span class=\"fh-swatch__chip\" aria-hidden=\"true\"></span><figcaption><span class=\"fh-swatch__name\">sky</span> <span class=\"fh-swatch__value\">#38bdf8</span> <span class=\"fh-swatch__note\">Link, focus, info</span></figcaption></figure>. Always write the name and the value as text; the chip is aria-hidden. Set the color with --fh-swatch-color on the figure, from a token, never a hex. Lay several swatches out in a list (ul with li), not loose figures. Never use a swatch as a button.",
+  "a11y": {
+    "name": "The figcaption text is the name: color name, then value. The chip is aria-hidden.",
+    "role": "figure with a figcaption, native elements.",
+    "keyboard": "Not interactive, so not in the tab order.",
+    "focus-visible": "Not focusable.",
+    "target-size": "Not a target. It has no action.",
+    "state-not-by-color-alone": "The name and the value are text, so a person who cannot tell the colors apart still gets the color. The chip adds nothing the words do not say."
+  },
+  "classes": [
+    "fh-swatch",
+    "fh-swatch__chip",
+    "fh-swatch__name",
+    "fh-swatch__value",
+    "fh-swatch__note"
+  ],
+  "tokens": {
+    "--fh-swatch-color": {
+      "value": "var(--fh-color-edge)",
+      "plain": "The color the chip shows. Set it from a color token on the figure."
+    }
+  },
+  "css": "src/element/swatch.css"
+}

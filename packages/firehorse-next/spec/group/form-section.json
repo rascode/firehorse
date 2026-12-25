@@ -1,0 +1,32 @@
+{
+  "id": "form-section",
+  "code": "fsc",
+  "level": "group",
+  "name": "Form section",
+  "plain": "A titled block of a form, with a note on the right and a thin rule above. Example: \"Timing\" with the note \"Dates and status\", holding Start date and Due date side by side.",
+  "agent": "<section class=\"fh-form-section\" aria-labelledby=ID><header class=\"fh-form-section__head\"><h3 class=\"fh-form-section__title\" id=ID>Timing</h3><span class=\"fh-form-section__note\">Dates and status</span></header><div class=\"fh-form-section__row\">two fh-field blocks</div><div class=\"fh-field\">\u2026</div><p class=\"fh-form-section__hint\">One line of help under a field.</p></section>. The title is an h3 under the panel's h2. Fields stack with the section's own gap; never add margins. The row puts two fields side by side and stacks them in a narrow container.",
+  "a11y": {
+    "grouping-label": "The section is named by its title through aria-labelledby.",
+    "keyboard-order": "Tab order follows reading order; nothing uses positive tabindex.",
+    "error-association": "Each field inside owns its error (see field); the section adds none."
+  },
+  "classes": [
+    "fh-form-section",
+    "fh-form-section__head",
+    "fh-form-section__title",
+    "fh-form-section__note",
+    "fh-form-section__row",
+    "fh-form-section__hint"
+  ],
+  "tokens": {
+    "--fh-form-gap": {
+      "value": "1.125rem",
+      "plain": "18px between fields"
+    },
+    "--fh-form-section-title-size": {
+      "value": "0.9375rem",
+      "plain": "15px, as in the canvas"
+    }
+  },
+  "css": "src/group/form-section.css"
+}

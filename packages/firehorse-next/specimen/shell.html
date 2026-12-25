@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Shell specimen</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../src/firehorse.css">
+</head>
+<body style="margin:0;background:var(--fh-color-bg)">
+<div class="fh-app-shell">
+  <a class="fh-app-shell__skip" href="#main">Skip to content</a>
+  <div class="fh-app-shell__side">
+    <nav class="fh-sidebar" aria-label="Main">
+      <p class="fh-sidebar__brand">Helm</p>
+      <div class="fh-sidebar__group">
+        <p class="fh-sidebar__title" id="nav-work">Work</p>
+        <ul class="fh-sidebar__list" aria-labelledby="nav-work">
+          <li><a class="fh-sidebar__link" href="#overview">Overview</a></li>
+          <li><a class="fh-sidebar__link" href="#ideas" aria-current="page">Ideas</a></li>
+          <li><a class="fh-sidebar__link" href="#dispatch">Agent Dispatch</a></li>
+        </ul>
+      </div>
+    </nav>
+  </div>
+  <header class="fh-app-shell__bar">
+    <span>Ideas</span>
+    <div class="fh-profile-picker">
+      <button class="fh-profile-picker__button" type="button" aria-expanded="false" aria-controls="ppk-1"><span class="fh-avatar" style="--fh-avatar-tone: var(--fh-dot-sky)" aria-hidden="true">D</span><span>Dana</span></button>
+      <ul class="fh-profile-picker__list" id="ppk-1" hidden>
+        <li><button class="fh-profile-picker__item" type="button">Rascode Studio</button></li>
+        <li><button class="fh-profile-picker__item" type="button">Sign out</button></li>
+      </ul>
+    </div>
+  </header>
+  <main class="fh-app-shell__main" id="main" tabindex="-1">
+    <h1 style="margin:0;font-size:var(--fh-text-2xl)">Ideas</h1>
+    <p style="color:var(--fh-color-muted)">Page content goes here.</p>
+  </main>
+  <div class="fh-app-shell__aside">
+    <aside class="fh-sidecar-panel" aria-labelledby="scp-title">
+      <header class="fh-sidecar-panel__head"><h2 class="fh-sidecar-panel__title" id="scp-title">New key</h2><button class="fh-btn" data-fh-look="ghost" type="button" aria-label="Close New key">×</button></header>
+      <div class="fh-sidecar-panel__body"><label class="fh-field"><span class="fh-field__label">Name</span><input class="fh-input"></label></div>
+    </aside>
+  </div>
+</div>
+<script>
+  const b = document.querySelector(".fh-profile-picker__button"), l = document.getElementById("ppk-1");
+  const set = (o) => { b.setAttribute("aria-expanded", o); l.hidden = !o; };
+  b.addEventListener("click", () => set(l.hidden));
+  document.addEventListener("click", (e) => { if (!l.hidden && !e.target.closest(".fh-profile-picker")) set(false); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !l.hidden) { set(false); b.focus(); } });
+</script>
+</body>
+</html>

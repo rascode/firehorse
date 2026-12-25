@@ -1,0 +1,10 @@
+@layer fh.section {
+  .fh-app-shell { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-rows: auto minmax(0, 1fr); grid-template-areas: "side bar bar" "side main aside"; min-block-size: 100vh; background: var(--fh-color-surface); color: var(--fh-color-text); font-family: var(--fh-font-sans); }
+  .fh-app-shell__side { grid-area: side; display: grid; box-sizing: border-box; padding: var(--fh-space-3) 0.375rem var(--fh-space-3) var(--fh-space-3); }
+  .fh-app-shell__bar { grid-area: bar; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--fh-space-3); min-block-size: 3rem; padding: 0 var(--fh-space-8) 0 var(--fh-space-7); }
+  .fh-app-shell__main { grid-area: main; min-inline-size: 0; container-type: inline-size; padding: var(--fh-space-3) var(--fh-space-8) var(--fh-space-6) var(--fh-space-7); }
+  .fh-app-shell__aside { grid-area: aside; }
+  .fh-app-shell__skip { position: absolute; inset-inline-start: var(--fh-space-3); inset-block-start: calc(-1 * var(--fh-space-8) * 2); z-index: 2; padding: var(--fh-space-2) var(--fh-space-3); border-radius: var(--fh-radius-control); background: var(--fh-color-text); color: var(--fh-color-bg); font-size: var(--fh-text-sm); }
+  .fh-app-shell__skip:focus { inset-block-start: var(--fh-space-3); }
+  @media (max-width: 48rem) { .fh-app-shell { grid-template-columns: minmax(0, 1fr); grid-template-areas: "bar" "main" "side" "aside"; } }
+}
