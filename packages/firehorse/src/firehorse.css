@@ -84,6 +84,7 @@
 @import "./components/forms/form-step.css";
 @import "./components/forms/auth.css";
 @import "./components/forms/auth-page.css";
+@import "./components/forms/form-plain.css";
 
 /* components/data */
 @import "./components/data/table.css";
