@@ -60,6 +60,33 @@
     <button class="fh-btn" type="button" disabled>Disabled</button>
   </div>
 </form>
+<section aria-labelledby="more-h">
+  <h2 id="more-h">Avatar, badge, switch and progress</h2>
+  <div class="row">
+    <span class="fh-avatar" role="img" aria-label="Ava Chen" data-fh-size="sm">AC</span>
+    <span class="fh-avatar" role="img" aria-label="Ben Ortiz">BO</span>
+    <span class="fh-avatar" role="img" aria-label="Agent Reggie" data-fh-size="lg" style="--fh-avatar-tone: var(--fh-color-violet)">AR</span>
+    <span class="fh-avatar" role="img" aria-label="Amber team" style="--fh-avatar-tone: var(--fh-color-amber)">AT</span>
+  </div>
+  <div class="row">
+    <span class="fh-badge" data-fh-tone="green"><span class="fh-badge__dot"></span>Live</span>
+    <span class="fh-badge" data-fh-tone="amber"><span class="fh-badge__dot"></span>Paused</span>
+    <span class="fh-badge" data-fh-tone="red"><span class="fh-badge__dot"></span>Error</span>
+    <span class="fh-badge" data-fh-tone="sky"><span class="fh-badge__dot"></span>Draft</span>
+    <span class="fh-badge" data-fh-tone="violet"><span class="fh-badge__dot"></span>Agent</span>
+  </div>
+  <div class="row">
+    <label class="fh-switch"><input type="checkbox" role="switch" checked><span class="fh-switch__track"></span><span class="fh-switch__label">Notify me about new keys</span></label>
+    <label class="fh-switch"><input type="checkbox" role="switch"><span class="fh-switch__track"></span><span class="fh-switch__label">Share with the team</span></label>
+    <label class="fh-switch"><input type="checkbox" role="switch" disabled><span class="fh-switch__track"></span><span class="fh-switch__label">Locked</span></label>
+  </div>
+  <div style="display:grid;gap:.5rem;max-inline-size:22rem">
+    <label for="p1" style="font-size:var(--fh-text-xs)">Setup, 68%</label>
+    <progress class="fh-progress" id="p1" max="100" value="68"></progress>
+    <label for="p2" style="font-size:var(--fh-text-xs)">Syncing</label>
+    <progress class="fh-progress" id="p2" aria-label="Syncing" style="--fh-progress-tone: var(--fh-color-sky)"></progress>
+  </div>
+</section>
 </main>
 </body>
 </html>

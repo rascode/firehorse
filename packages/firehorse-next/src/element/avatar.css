@@ -1,0 +1,13 @@
+@layer fh.element {
+  .fh-avatar {
+    --_size: 1.5rem;
+    display: inline-grid; place-items: center; flex: none; overflow: hidden;
+    inline-size: var(--_size); block-size: var(--_size);
+    font: var(--fh-weight-semibold) var(--fh-text-2xs) / 1 var(--fh-font-sans);
+    color: var(--fh-color-bg); background: var(--fh-avatar-tone);
+    border-radius: var(--fh-radius-pill);
+  }
+  .fh-avatar[data-fh-size="sm"] { --_size: 1.25rem; }
+  .fh-avatar[data-fh-size="lg"] { --_size: 2rem; font-size: var(--fh-text-xs); }
+  .fh-avatar > img { inline-size: 100%; block-size: 100%; object-fit: cover; }
+}

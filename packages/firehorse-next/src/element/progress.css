@@ -1,0 +1,14 @@
+@layer fh.element {
+  .fh-progress {
+    -webkit-appearance: none; appearance: none; display: block; inline-size: 100%; block-size: 0.25rem;
+    border: 0; border-radius: var(--fh-radius-pill); overflow: hidden; background: var(--fh-color-hairline); color: var(--fh-progress-tone);
+  }
+  .fh-progress::-webkit-progress-bar { background: var(--fh-color-hairline); }
+  .fh-progress::-webkit-progress-value { background: var(--fh-progress-tone); border-radius: var(--fh-radius-pill); transition: inline-size var(--fh-duration-base) var(--fh-ease); }
+  .fh-progress::-moz-progress-bar { background: var(--fh-progress-tone); border-radius: var(--fh-radius-pill); }
+  .fh-progress:indeterminate {
+    background: linear-gradient(90deg, transparent 0 30%, var(--fh-progress-tone) 30% 60%, transparent 60%) 0 0 / 200% 100% no-repeat, var(--fh-color-hairline);
+    animation: fh-progress-wait calc(var(--fh-duration-slow) * 3) linear infinite;
+  }
+  @keyframes fh-progress-wait { from { background-position: 100% 0; } to { background-position: -100% 0; } }
+}

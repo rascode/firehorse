@@ -1,0 +1,21 @@
+{
+  "id": "progress",
+  "code": "prg",
+  "level": "element",
+  "name": "Progress",
+  "plain": "A thin bar that shows how far along something is. Example: a green bar filled to 68% beside the text \"68% of setup done\". Without a value it shows that work is happening.",
+  "agent": "Use <progress class=\"fh-progress\" max=\"100\" value=\"68\" aria-label=\"Setup\"></progress> and write the amount as text beside it, for example 68%. Leave out value for an unknown wait. Set the color on one bar with style=\"--fh-progress-tone: var(--fh-color-sky)\". Never use a div that only looks like a bar.",
+  "a11y": {
+    "name": "aria-label, or a label element that points at it with for, names what is progressing.",
+    "role": "Native progress element, read as a progress bar with its value.",
+    "keyboard": "Not interactive, so not in the tab order.",
+    "focus-visible": "Not focusable.",
+    "target-size": "Not a target.",
+    "state-not-by-color-alone": "The fill length and the written amount carry the value. The color is decoration. An unknown wait shows a moving stripe that stops when the person asks for reduced motion."
+  },
+  "classes": ["fh-progress"],
+  "tokens": {
+    "--fh-progress-tone": { "value": "var(--fh-color-green)", "plain": "Fill color." }
+  },
+  "css": "src/element/progress.css"
+}

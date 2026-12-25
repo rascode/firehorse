@@ -1,0 +1,28 @@
+{
+  "id": "avatar",
+  "code": "avt",
+  "level": "element",
+  "name": "Avatar",
+  "plain": "A small round mark for a person or an agent: their initials on a colored circle, or their picture. Example: \"AC\" on sky blue for Ava Chen, or a violet circle for an agent. Three sizes: small, medium, large.",
+  "agent": "Use <span class=\"fh-avatar\" role=\"img\" aria-label=\"Ava Chen\">AC</span>. Two letters at most. Set the color on one avatar with style=\"--fh-avatar-tone: var(--fh-color-violet)\" (agents are violet). Set data-fh-size=\"sm|md|lg\". For a picture, put <img src alt=\"\"> inside and keep the aria-label on the span. Never put the only name of a person in an avatar; show the name in text next to it.",
+  "a11y": {
+    "name": "role=img with aria-label carrying the full name. The initials inside are decoration for sighted people.",
+    "role": "img, set on the span.",
+    "keyboard": "Not interactive, so not in the tab order. Wrap it in a button or link when it acts; the button then carries the name.",
+    "focus-visible": "Not focusable. A wrapping button or link shows the focus ring from the focus family.",
+    "target-size": "Not a target while it does nothing. When wrapped in a button, the button is at least target-min.",
+    "state-not-by-color-alone": "The color is a label for who it is, never a status. The name and initials say who."
+  },
+  "classes": ["fh-avatar"],
+  "tokens": {
+    "--fh-avatar-tone": { "value": "var(--fh-color-sky)", "plain": "Circle color. Use a tone color from the color family." }
+  },
+  "pairs": [
+    { "fg": "--fh-color-bg", "bg": "--fh-color-sky", "min": 4.5 },
+    { "fg": "--fh-color-bg", "bg": "--fh-color-green", "min": 4.5 },
+    { "fg": "--fh-color-bg", "bg": "--fh-color-amber", "min": 4.5 },
+    { "fg": "--fh-color-bg", "bg": "--fh-color-violet", "min": 4.5 },
+    { "fg": "--fh-color-bg", "bg": "--fh-color-red", "min": 4.5 }
+  ],
+  "css": "src/element/avatar.css"
+}

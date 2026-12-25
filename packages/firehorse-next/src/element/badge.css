@@ -1,0 +1,15 @@
+@layer fh.element {
+  .fh-badge {
+    display: inline-flex; align-items: center; gap: var(--fh-space-2);
+    padding: var(--fh-space-1) var(--fh-space-3);
+    font: var(--fh-weight-medium) var(--fh-text-xs) / var(--fh-leading-tight) var(--fh-font-sans);
+    color: var(--fh-color-text); background: transparent;
+    border: 1px solid var(--fh-color-edge); border-radius: var(--fh-radius-pill);
+  }
+  .fh-badge__dot { inline-size: 0.4375rem; block-size: 0.4375rem; border-radius: var(--fh-radius-pill); background: var(--fh-badge-tone); }
+  .fh-badge[data-fh-tone="sky"] { --fh-badge-tone: var(--fh-color-sky); }
+  .fh-badge[data-fh-tone="green"] { --fh-badge-tone: var(--fh-color-green); }
+  .fh-badge[data-fh-tone="amber"] { --fh-badge-tone: var(--fh-color-amber); }
+  .fh-badge[data-fh-tone="violet"] { --fh-badge-tone: var(--fh-color-violet); }
+  .fh-badge[data-fh-tone="red"] { --fh-badge-tone: var(--fh-color-red); }
+}
