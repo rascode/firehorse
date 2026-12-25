@@ -4,7 +4,7 @@
   "level": "component",
   "name": "Searchable select",
   "plain": "A select you can type into to narrow a long list. Example: \"Market\" where typing \"tam\" leaves Tampa Bay and Tampa Heights, and \"2 results\" is announced.",
-  "agent": "<div class=\"fh-combobox\"><input class=\"fh-input\" role=\"combobox\" aria-expanded=\"false\" aria-controls=\"ID-list\" aria-autocomplete=\"list\" aria-activedescendant=\"\" id=ID><ul class=\"fh-combobox__list\" role=\"listbox\" id=\"ID-list\" aria-label=\"Market\"><li class=\"fh-combobox__option\" role=\"option\" id=\"ID-1\" aria-selected=\"false\">Tampa Bay</li></ul><p class=\"fh-combobox__status\" role=\"status\">2 results</p></div>. The script sets aria-expanded=\"true\" to open the list, data-active=\"true\" on the highlighted option (and aria-activedescendant on the input), aria-selected=\"true\" on the chosen one, and writes the result count into the status line. Follow the ARIA Authoring Practices combobox pattern with list autocomplete. Use a native select for fewer than 8 options.",
+  "agent": "<div class=\"fh-combobox\"><input class=\"fh-input\" role=\"combobox\" aria-expanded=\"false\" aria-controls=\"ID-list\" aria-autocomplete=\"list\" aria-activedescendant=\"\" id=ID><ul class=\"fh-combobox__list\" role=\"listbox\" id=\"ID-list\" aria-label=\"Market\"><li class=\"fh-combobox__option\" role=\"option\" id=\"ID-1\" aria-selected=\"false\">Tampa Bay</li></ul><p class=\"fh-combobox__status\" role=\"status\">2 results</p></div>. Load combobox.js; it adds the behavior to this markup (typing filters, Down and Up move, Home and End jump, Enter picks, Escape closes, a second Escape clears, the result count goes in the status line). Mouse: click opens, hover highlights, click picks. Add data-name=\"market\" on the wrapper to submit the chosen value (each option's data-value, or its text) through a hidden input. Read the result from the fh:combobox-change event (detail.value, detail.label) or element.fhCombobox.selected. Follow the ARIA Authoring Practices combobox pattern with list autocomplete. Use a native select for fewer than 8 options.",
   "a11y": {
     "name": "The input is named by its field label and the list by aria-label with the same text.",
     "role": "combobox on the input, listbox and option on the list.",
@@ -19,5 +19,6 @@
     "fh-combobox__status"
   ],
   "tokens": {},
-  "css": "src/component/combobox.css"
+  "css": "src/component/combobox.css",
+  "js": "src/component/combobox.js"
 }

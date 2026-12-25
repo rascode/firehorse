@@ -31,7 +31,7 @@
   <div class="fh-field">
     <label class="fh-field__label" for="eff">Estimated effort</label>
     <span class="fh-field__note" id="eff-note">e.g. 1h 30m</span>
-    <input class="fh-input fh-input--duration" type="text" id="eff" pattern="(\\d+h)?\\s?(\\d+m)?" placeholder="1h 30m" aria-describedby="eff-note">
+    <input class="fh-input fh-input--duration" type="text" id="eff" pattern="(\d+h)?\s?(\d+m)?" placeholder="1h 30m" aria-describedby="eff-note">
   </div>
   <fieldset class="fh-segmented">
     <legend class="fh-segmented__legend">View</legend>
@@ -54,20 +54,26 @@
   <div class="fh-upload">
     <span class="fh-field__label">Dragging state</span>
     <label class="fh-upload__zone" data-dragging><input class="fh-upload__input" type="file" aria-label="Dragging state"><span class="fh-upload__prompt">Drop a file or <strong>browse</strong></span></label>
+    <p class="fh-upload__name" aria-live="polite">No file chosen</p>
   </div>
   <div class="fh-field">
     <label class="fh-field__label" for="mkt">Market</label>
     <span class="fh-field__note">type to search</span>
-    <div class="fh-combobox">
-      <input class="fh-input" id="mkt" role="combobox" aria-expanded="true" aria-controls="mkt-list" aria-autocomplete="list" aria-activedescendant="mkt-1" value="tam">
+    <div class="fh-combobox" data-name="market">
+      <input class="fh-input" id="mkt" role="combobox" aria-expanded="false" aria-controls="mkt-list" aria-autocomplete="list" placeholder="Search markets">
       <ul class="fh-combobox__list" role="listbox" id="mkt-list" aria-label="Market">
-        <li class="fh-combobox__option" role="option" id="mkt-1" aria-selected="false" data-active="true">Tampa Bay</li>
-        <li class="fh-combobox__option" role="option" id="mkt-2" aria-selected="true">Tampa Heights</li>
+        <li class="fh-combobox__option" role="option" aria-selected="false" data-value="tpa">Tampa Bay</li>
+        <li class="fh-combobox__option" role="option" aria-selected="false" data-value="tph">Tampa Heights</li>
+        <li class="fh-combobox__option" role="option" aria-selected="false" data-value="orl">Orlando</li>
+        <li class="fh-combobox__option" role="option" aria-selected="false" data-value="mia">Miami</li>
+        <li class="fh-combobox__option" role="option" aria-selected="false" data-value="jax">Jacksonville</li>
       </ul>
-      <p class="fh-combobox__status" role="status">2 results</p>
+      <p class="fh-combobox__status" role="status"></p>
     </div>
   </div>
 </form>
 </main>
+<script type="module" src="../src/component/combobox.js"></script>
+<script type="module" src="../src/group/upload.js"></script>
 </body>
 </html>

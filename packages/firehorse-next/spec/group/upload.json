@@ -4,7 +4,7 @@
   "level": "group",
   "name": "Upload",
   "plain": "A drop zone for choosing a file by clicking or dragging, with the chosen file's name beneath. Example: \"Cover image\" showing \"harbor-view.jpg, 240 KB\".",
-  "agent": "<div class=\"fh-upload\"><label class=\"fh-upload__zone\"><input class=\"fh-upload__input\" type=\"file\" aria-describedby=\"ID-name\"><span class=\"fh-upload__prompt\">Drop a file or <strong>browse</strong></span></label><p class=\"fh-upload__name\" id=\"ID-name\" aria-live=\"polite\">No file chosen</p></div>. A script sets data-dragging on the zone while a file is over it and writes the file name into the name line. Keep the native input; never replace it with a div.",
+  "agent": "<div class=\"fh-upload\"><label class=\"fh-upload__zone\"><input class=\"fh-upload__input\" type=\"file\" aria-describedby=\"ID-name\"><span class=\"fh-upload__prompt\">Drop a file or <strong>browse</strong></span></label><p class=\"fh-upload__name\" id=\"ID-name\" aria-live=\"polite\">No file chosen</p></div>. Load upload.js; it sets data-dragging on the zone while a file is over it, writes the file name and size into the name line, and checks data-max-size (bytes) on the wrapper. It fires fh:upload-change with detail.files. Keep the native input; never replace it with a div.",
   "a11y": {
     "grouping-label": "The zone label text names the control, and the name line is its description.",
     "keyboard-order": "One tab stop: the file input inside the zone. Enter or Space opens the picker.",
@@ -18,5 +18,6 @@
     "fh-upload__name"
   ],
   "tokens": {},
-  "css": "src/group/upload.css"
+  "css": "src/group/upload.css",
+  "js": "src/group/upload.js"
 }
