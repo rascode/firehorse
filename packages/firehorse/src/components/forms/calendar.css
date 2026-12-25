@@ -250,7 +250,8 @@
   .fh-datepicker__panel {
     margin: 0;
     padding: 0;
-    overflow: visible;
+    max-block-size: calc(100dvh - 1rem);
+    overflow: auto;
     border: 0;
     background: none;
     color: inherit;
@@ -280,10 +281,17 @@
     }
   }
 
+  /* Last resort, when the panel fits neither side of its field (a phone): centred in the window, scrolling inside. */
+  @position-try --fh-calendar-centred {
+    position-area: none;
+    inset: 0;
+    margin: auto;
+  }
+
   @supports (position-area: bottom) {
     .fh-datepicker__panel {
       position-area: block-end span-inline-end;
-      position-try-fallbacks: flip-block, flip-inline;
+      position-try-fallbacks: flip-block, flip-inline, --fh-calendar-centred;
       margin-block: var(--fh-gap-bound);
     }
   }

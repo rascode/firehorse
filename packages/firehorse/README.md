@@ -35,7 +35,7 @@ npm i firehorse@next          # then, once at the top of your app: import "fireh
 Or link it from a CDN. The link is pinned to one version and carries an integrity hash, so the browser loads that exact file or nothing:
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/firehorse@1.0.0-beta.5/dist/firehorse.min.css" integrity="sha384-nkLy2zs1apL33qKFbjPx9n0n7QcMAA8fbgBfzl83drjugtGt0BICM75RC/edHmQA" crossorigin="anonymous">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/firehorse@1.0.0-beta.5/dist/firehorse.min.css" integrity="sha384-CvBy8JbNJC/QiN+J1Fs2ZHAI3i2QSQEwUbJ2QQbfweK4tKXO/e8aE0R2AHfUnAe4" crossorigin="anonymous">
 ```
 
 Step-by-step guides: [plain HTML](https://github.com/rascode/firehorse/blob/main/packages/firehorse/docs/getting-started/html.md), [Vite](https://github.com/rascode/firehorse/blob/main/packages/firehorse/docs/getting-started/vite.md), [Next.js](https://github.com/rascode/firehorse/blob/main/packages/firehorse/docs/getting-started/nextjs.md), [Astro](https://github.com/rascode/firehorse/blob/main/packages/firehorse/docs/getting-started/astro.md), and [importing one area at a time](https://github.com/rascode/firehorse/blob/main/packages/firehorse/docs/getting-started/areas.md).
