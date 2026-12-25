@@ -4,6 +4,7 @@
 import { readFileSync, writeFileSync, readdirSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { checkCodes } from "../src/js/codes.js";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const read = (p) => JSON.parse(readFileSync(join(root, p), "utf8"));
@@ -71,6 +72,9 @@ export function check() {
     for (const m of bare.matchAll(/\.(fh-[\w-]+)/g)) if (!(f.classes ?? []).includes(m[1])) errors.push(`${f.css}: class ${m[1]} is styled but not listed in ${f.file}`);
     if (/outline:\s*none/.test(bare)) errors.push(`${f.css}: outline: none removes the focus ring`);
   }
+  // short codes agree with the specs and the CSS
+  const cssById = Object.fromEntries(families.filter((x) => x.css && existsSync(join(root, x.css))).map((x) => [x.id, readFileSync(join(root, x.css), "utf8")]));
+  errors.push(...checkCodes(families, cssById));
   // generated file in step with the spec
   const out = generate(false);
   if (!existsSync(join(root, "src/firehorse.css")) || readFileSync(join(root, "src/firehorse.css"), "utf8") !== out) errors.push("src/firehorse.css is out of date; run `npm run generate`");

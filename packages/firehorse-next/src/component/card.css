@@ -21,7 +21,7 @@
   .fh-card__rows { margin: var(--fh-space-3) 0 0; padding: 0; list-style: none; background: var(--fh-color-raised); border-block-start: 1px solid var(--fh-color-hairline); }
   .fh-card__row { display: flex; align-items: center; gap: var(--fh-space-3); padding: var(--fh-space-3) var(--fh-space-5); font: var(--fh-text-xs) / var(--fh-leading-tight) var(--fh-font-sans); }
   .fh-card__row + .fh-card__row { border-block-start: 1px dashed var(--fh-color-hairline); }
-  .fh-card__row-text { flex: 1; min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .fh-card__row-text { flex: 1; min-inline-size: 0; overflow-wrap: anywhere; }
   .fh-card__row-meta { font: var(--fh-text-2xs) / 1 var(--fh-card-mono); color: var(--fh-color-muted); white-space: nowrap; }
   .fh-card[data-fh-version="portrait"] { background: var(--fh-color-raised); }
   .fh-card__media { display: block; inline-size: 100%; block-size: var(--fh-card-media-height); object-fit: cover; object-position: 50% 20%; background: var(--fh-color-surface); }

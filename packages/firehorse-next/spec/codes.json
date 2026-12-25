@@ -1,0 +1,854 @@
+{
+  "$comment": "The one shared code list. Each code means one thing everywhere and appears once. A code of kind version or size can sit in the ID (BTN-SF-L); every kind can sit in the class list after a space. The value written to the attribute is the code's name.",
+  "kinds": {
+    "unit": "3 capital letters, the piece",
+    "version": "2 letters, the main variation, in the ID",
+    "size": "XS S M L XL, in the ID",
+    "shape": "2 letters, the outline",
+    "tone": "2 letters, the color role",
+    "option": "2 letters, a small switch"
+  },
+  "codes": {
+    "ALR": {
+      "kind": "unit",
+      "name": "alert",
+      "plain": "Alert",
+      "aliases": []
+    },
+    "AVT": {
+      "kind": "unit",
+      "name": "avatar",
+      "plain": "Avatar",
+      "aliases": []
+    },
+    "BDG": {
+      "kind": "unit",
+      "name": "badge",
+      "plain": "Badge",
+      "aliases": []
+    },
+    "BTN": {
+      "kind": "unit",
+      "name": "button",
+      "plain": "Button",
+      "aliases": []
+    },
+    "CHP": {
+      "kind": "unit",
+      "name": "chip",
+      "plain": "Chip",
+      "aliases": []
+    },
+    "CHO": {
+      "kind": "unit",
+      "name": "choice",
+      "plain": "Choice button",
+      "aliases": [
+        "choice button"
+      ]
+    },
+    "DTL": {
+      "kind": "unit",
+      "name": "details",
+      "plain": "Details",
+      "aliases": []
+    },
+    "DVD": {
+      "kind": "unit",
+      "name": "divider",
+      "plain": "Divider",
+      "aliases": []
+    },
+    "DUR": {
+      "kind": "unit",
+      "name": "duration",
+      "plain": "Duration input",
+      "aliases": [
+        "duration input"
+      ]
+    },
+    "EYB": {
+      "kind": "unit",
+      "name": "eyebrow",
+      "plain": "Eyebrow",
+      "aliases": []
+    },
+    "FLD": {
+      "kind": "unit",
+      "name": "field",
+      "plain": "Field label and note",
+      "aliases": [
+        "field label and note"
+      ]
+    },
+    "INP": {
+      "kind": "unit",
+      "name": "input",
+      "plain": "Text input, textarea and select",
+      "aliases": [
+        "text input, textarea and select"
+      ]
+    },
+    "LNK": {
+      "kind": "unit",
+      "name": "link",
+      "plain": "Link",
+      "aliases": []
+    },
+    "LDN": {
+      "kind": "unit",
+      "name": "loading",
+      "plain": "Loading",
+      "aliases": []
+    },
+    "NUM": {
+      "kind": "unit",
+      "name": "number",
+      "plain": "Number input",
+      "aliases": [
+        "number input"
+      ]
+    },
+    "PRG": {
+      "kind": "unit",
+      "name": "progress",
+      "plain": "Progress",
+      "aliases": []
+    },
+    "RNG": {
+      "kind": "unit",
+      "name": "range",
+      "plain": "Range slider",
+      "aliases": [
+        "range slider"
+      ]
+    },
+    "STL": {
+      "kind": "unit",
+      "name": "section-title",
+      "plain": "Section title",
+      "aliases": [
+        "section title"
+      ]
+    },
+    "SWT": {
+      "kind": "unit",
+      "name": "switch",
+      "plain": "Switch",
+      "aliases": []
+    },
+    "TIM": {
+      "kind": "unit",
+      "name": "time",
+      "plain": "Time input",
+      "aliases": [
+        "time input"
+      ]
+    },
+    "ENT": {
+      "kind": "unit",
+      "name": "activity-entry",
+      "plain": "Activity entry",
+      "aliases": [
+        "activity entry"
+      ]
+    },
+    "CHG": {
+      "kind": "unit",
+      "name": "choice-group",
+      "plain": "Choice group",
+      "aliases": [
+        "choice group"
+      ]
+    },
+    "FLT": {
+      "kind": "unit",
+      "name": "filter-row",
+      "plain": "Filter row",
+      "aliases": [
+        "filter row"
+      ]
+    },
+    "ING": {
+      "kind": "unit",
+      "name": "input-group",
+      "plain": "Input group",
+      "aliases": [
+        "input group"
+      ]
+    },
+    "SEG": {
+      "kind": "unit",
+      "name": "segmented",
+      "plain": "Segmented control",
+      "aliases": [
+        "segmented control"
+      ]
+    },
+    "TAG": {
+      "kind": "unit",
+      "name": "tag-field",
+      "plain": "Tag field",
+      "aliases": [
+        "tag field"
+      ]
+    },
+    "UPL": {
+      "kind": "unit",
+      "name": "upload",
+      "plain": "Upload",
+      "aliases": []
+    },
+    "CAL": {
+      "kind": "unit",
+      "name": "calendar",
+      "plain": "Calendar",
+      "aliases": []
+    },
+    "CRD": {
+      "kind": "unit",
+      "name": "card",
+      "plain": "Card",
+      "aliases": []
+    },
+    "CBX": {
+      "kind": "unit",
+      "name": "combobox",
+      "plain": "Searchable select",
+      "aliases": [
+        "searchable select"
+      ]
+    },
+    "DTP": {
+      "kind": "unit",
+      "name": "date-picker",
+      "plain": "Date picker",
+      "aliases": [
+        "date picker"
+      ]
+    },
+    "DLS": {
+      "kind": "unit",
+      "name": "detail-list",
+      "plain": "Detail list",
+      "aliases": [
+        "detail list"
+      ]
+    },
+    "LST": {
+      "kind": "unit",
+      "name": "list",
+      "plain": "List",
+      "aliases": []
+    },
+    "PPK": {
+      "kind": "unit",
+      "name": "profile-picker",
+      "plain": "Profile picker",
+      "aliases": [
+        "profile picker"
+      ]
+    },
+    "RAI": {
+      "kind": "unit",
+      "name": "rail",
+      "plain": "Rail",
+      "aliases": []
+    },
+    "SBR": {
+      "kind": "unit",
+      "name": "sidebar",
+      "plain": "Sidebar",
+      "aliases": []
+    },
+    "SCP": {
+      "kind": "unit",
+      "name": "sidecar-panel",
+      "plain": "Sidecar panel",
+      "aliases": [
+        "sidecar panel"
+      ]
+    },
+    "TBL": {
+      "kind": "unit",
+      "name": "table",
+      "plain": "Table",
+      "aliases": []
+    },
+    "SHL": {
+      "kind": "unit",
+      "name": "app-shell",
+      "plain": "App shell",
+      "aliases": [
+        "app shell"
+      ]
+    },
+    "PDT": {
+      "kind": "unit",
+      "name": "page-detail",
+      "plain": "Detail page",
+      "aliases": [
+        "detail page"
+      ]
+    },
+    "PED": {
+      "kind": "unit",
+      "name": "page-editor",
+      "plain": "Editor page",
+      "aliases": [
+        "editor page"
+      ]
+    },
+    "PEM": {
+      "kind": "unit",
+      "name": "page-empty",
+      "plain": "Empty page",
+      "aliases": [
+        "empty page"
+      ]
+    },
+    "PFM": {
+      "kind": "unit",
+      "name": "page-form",
+      "plain": "Form page",
+      "aliases": [
+        "form page"
+      ]
+    },
+    "PLS": {
+      "kind": "unit",
+      "name": "page-list",
+      "plain": "List page",
+      "aliases": [
+        "list page"
+      ]
+    },
+    "POV": {
+      "kind": "unit",
+      "name": "page-overview",
+      "plain": "Overview page",
+      "aliases": [
+        "overview page"
+      ]
+    },
+    "SO": {
+      "kind": "version",
+      "name": "solid",
+      "plain": "solid",
+      "aliases": [
+        "solid"
+      ]
+    },
+    "SF": {
+      "kind": "version",
+      "name": "soft",
+      "plain": "soft",
+      "aliases": [
+        "soft"
+      ]
+    },
+    "QT": {
+      "kind": "version",
+      "name": "quiet",
+      "plain": "quiet",
+      "aliases": [
+        "quiet"
+      ]
+    },
+    "PT": {
+      "kind": "version",
+      "name": "portrait",
+      "plain": "portrait",
+      "aliases": []
+    },
+    "XS": {
+      "kind": "size",
+      "name": "xs",
+      "plain": "extra small",
+      "aliases": [
+        "extra small"
+      ]
+    },
+    "S": {
+      "kind": "size",
+      "name": "sm",
+      "plain": "small",
+      "aliases": [
+        "small"
+      ]
+    },
+    "M": {
+      "kind": "size",
+      "name": "md",
+      "plain": "medium",
+      "aliases": [
+        "medium"
+      ]
+    },
+    "L": {
+      "kind": "size",
+      "name": "lg",
+      "plain": "large",
+      "aliases": [
+        "large"
+      ]
+    },
+    "XL": {
+      "kind": "size",
+      "name": "xl",
+      "plain": "extra large",
+      "aliases": [
+        "extra large"
+      ]
+    },
+    "PL": {
+      "kind": "shape",
+      "name": "pill",
+      "plain": "pill",
+      "aliases": []
+    },
+    "LN": {
+      "kind": "shape",
+      "name": "line",
+      "plain": "line",
+      "aliases": []
+    },
+    "BK": {
+      "kind": "shape",
+      "name": "block",
+      "plain": "block",
+      "aliases": []
+    },
+    "RN": {
+      "kind": "shape",
+      "name": "round",
+      "plain": "round",
+      "aliases": []
+    },
+    "SK": {
+      "kind": "tone",
+      "name": "sky",
+      "plain": "sky",
+      "aliases": []
+    },
+    "GN": {
+      "kind": "tone",
+      "name": "green",
+      "plain": "green",
+      "aliases": []
+    },
+    "AM": {
+      "kind": "tone",
+      "name": "amber",
+      "plain": "amber",
+      "aliases": []
+    },
+    "RD": {
+      "kind": "tone",
+      "name": "red",
+      "plain": "red",
+      "aliases": []
+    },
+    "VI": {
+      "kind": "tone",
+      "name": "violet",
+      "plain": "violet",
+      "aliases": []
+    },
+    "MO": {
+      "kind": "option",
+      "name": "mono",
+      "plain": "mono",
+      "aliases": []
+    },
+    "MU": {
+      "kind": "option",
+      "name": "muted",
+      "plain": "muted",
+      "aliases": []
+    },
+    "EX": {
+      "kind": "option",
+      "name": "external",
+      "plain": "external",
+      "aliases": []
+    },
+    "SD": {
+      "kind": "version",
+      "name": "standard",
+      "plain": "standard",
+      "aliases": []
+    }
+  },
+  "units": {
+    "ALR": {
+      "family": "alert",
+      "level": "element",
+      "class": "fh-alert",
+      "accepts": {
+        "tone": {
+          "attr": "data-fh-tone",
+          "codes": [
+            "SK",
+            "GN",
+            "AM",
+            "RD"
+          ]
+        }
+      }
+    },
+    "AVT": {
+      "family": "avatar",
+      "level": "element",
+      "class": "fh-avatar",
+      "accepts": {
+        "size": {
+          "attr": "data-fh-size",
+          "codes": [
+            "S",
+            "M",
+            "L"
+          ],
+          "default": "M"
+        }
+      }
+    },
+    "BDG": {
+      "family": "badge",
+      "level": "element",
+      "class": "fh-badge",
+      "accepts": {
+        "tone": {
+          "attr": "data-fh-tone",
+          "codes": [
+            "SK",
+            "GN",
+            "AM",
+            "RD",
+            "VI"
+          ]
+        }
+      }
+    },
+    "BTN": {
+      "family": "button",
+      "level": "element",
+      "class": "fh-btn",
+      "accepts": {
+        "version": {
+          "attr": "data-fh-look",
+          "codes": [
+            "SO",
+            "SF",
+            "QT"
+          ],
+          "default": "SO"
+        }
+      }
+    },
+    "CHP": {
+      "family": "chip",
+      "level": "element",
+      "class": "fh-chip",
+      "accepts": {}
+    },
+    "CHO": {
+      "family": "choice",
+      "level": "element",
+      "class": "fh-choice",
+      "accepts": {
+        "shape": {
+          "attr": "data-fh-shape",
+          "codes": [
+            "PL"
+          ]
+        }
+      }
+    },
+    "DTL": {
+      "family": "details",
+      "level": "element",
+      "class": "fh-details",
+      "accepts": {}
+    },
+    "DVD": {
+      "family": "divider",
+      "level": "element",
+      "class": "fh-divider",
+      "accepts": {}
+    },
+    "DUR": {
+      "family": "duration",
+      "level": "element",
+      "class": "fh-input--duration",
+      "accepts": {}
+    },
+    "EYB": {
+      "family": "eyebrow",
+      "level": "element",
+      "class": "fh-eyebrow",
+      "accepts": {}
+    },
+    "FLD": {
+      "family": "field",
+      "level": "element",
+      "class": "fh-field",
+      "accepts": {}
+    },
+    "INP": {
+      "family": "input",
+      "level": "element",
+      "class": "fh-input",
+      "accepts": {}
+    },
+    "LNK": {
+      "family": "link",
+      "level": "element",
+      "class": "fh-link",
+      "accepts": {
+        "option": {
+          "attr": "data-fh-external",
+          "codes": [
+            "EX"
+          ],
+          "boolean": true
+        }
+      }
+    },
+    "LDN": {
+      "family": "loading",
+      "level": "element",
+      "class": "fh-spinner",
+      "accepts": {
+        "shape": {
+          "attr": "data-fh-shape",
+          "codes": [
+            "LN",
+            "BK",
+            "RN"
+          ],
+          "default": "LN"
+        }
+      }
+    },
+    "NUM": {
+      "family": "number",
+      "level": "element",
+      "class": "fh-input--number",
+      "accepts": {}
+    },
+    "PRG": {
+      "family": "progress",
+      "level": "element",
+      "class": "fh-progress",
+      "accepts": {}
+    },
+    "RNG": {
+      "family": "range",
+      "level": "element",
+      "class": "fh-range",
+      "accepts": {}
+    },
+    "STL": {
+      "family": "section-title",
+      "level": "element",
+      "class": "fh-section-title",
+      "accepts": {}
+    },
+    "SWT": {
+      "family": "switch",
+      "level": "element",
+      "class": "fh-switch",
+      "accepts": {}
+    },
+    "TIM": {
+      "family": "time",
+      "level": "element",
+      "class": "fh-input--time",
+      "accepts": {}
+    },
+    "ENT": {
+      "family": "activity-entry",
+      "level": "group",
+      "class": "fh-entry-list",
+      "accepts": {}
+    },
+    "CHG": {
+      "family": "choice-group",
+      "level": "group",
+      "class": "fh-choice-group",
+      "accepts": {}
+    },
+    "FLT": {
+      "family": "filter-row",
+      "level": "group",
+      "class": "fh-filter-row",
+      "accepts": {}
+    },
+    "ING": {
+      "family": "input-group",
+      "level": "group",
+      "class": "fh-input-group",
+      "accepts": {}
+    },
+    "SEG": {
+      "family": "segmented",
+      "level": "group",
+      "class": "fh-segmented",
+      "accepts": {}
+    },
+    "TAG": {
+      "family": "tag-field",
+      "level": "group",
+      "class": "fh-tag-field",
+      "accepts": {}
+    },
+    "UPL": {
+      "family": "upload",
+      "level": "group",
+      "class": "fh-upload",
+      "accepts": {}
+    },
+    "CAL": {
+      "family": "calendar",
+      "level": "component",
+      "class": "fh-calendar",
+      "accepts": {}
+    },
+    "CRD": {
+      "family": "card",
+      "level": "component",
+      "class": "fh-card",
+      "accepts": {
+        "version": {
+          "attr": "data-fh-version",
+          "codes": [
+            "SD",
+            "PT"
+          ],
+          "default": "SD"
+        },
+        "tone": {
+          "attr": "data-fh-tone",
+          "codes": [
+            "SK",
+            "GN",
+            "AM",
+            "VI"
+          ]
+        }
+      }
+    },
+    "CBX": {
+      "family": "combobox",
+      "level": "component",
+      "class": "fh-combobox",
+      "accepts": {}
+    },
+    "DTP": {
+      "family": "date-picker",
+      "level": "component",
+      "class": "fh-datepicker",
+      "accepts": {}
+    },
+    "DLS": {
+      "family": "detail-list",
+      "level": "component",
+      "class": "fh-detail-list",
+      "accepts": {
+        "option": {
+          "attr": "data-fh-kind",
+          "codes": [
+            "MO"
+          ]
+        }
+      }
+    },
+    "LST": {
+      "family": "list",
+      "level": "component",
+      "class": "fh-list",
+      "accepts": {}
+    },
+    "PPK": {
+      "family": "profile-picker",
+      "level": "component",
+      "class": "fh-profile-picker",
+      "accepts": {}
+    },
+    "RAI": {
+      "family": "rail",
+      "level": "component",
+      "class": "fh-rail",
+      "accepts": {}
+    },
+    "SBR": {
+      "family": "sidebar",
+      "level": "component",
+      "class": "fh-sidebar",
+      "accepts": {}
+    },
+    "SCP": {
+      "family": "sidecar-panel",
+      "level": "component",
+      "class": "fh-sidecar-panel",
+      "accepts": {}
+    },
+    "TBL": {
+      "family": "table",
+      "level": "component",
+      "class": "fh-table",
+      "accepts": {
+        "option": {
+          "attr": "data-fh-kind",
+          "codes": [
+            "MO",
+            "MU"
+          ]
+        }
+      }
+    },
+    "SHL": {
+      "family": "app-shell",
+      "level": "section",
+      "class": "fh-app-shell",
+      "accepts": {}
+    },
+    "PDT": {
+      "family": "page-detail",
+      "level": "page",
+      "class": "fh-page-detail",
+      "accepts": {}
+    },
+    "PED": {
+      "family": "page-editor",
+      "level": "page",
+      "class": "fh-page-editor",
+      "accepts": {}
+    },
+    "PEM": {
+      "family": "page-empty",
+      "level": "page",
+      "class": "fh-page-empty",
+      "accepts": {}
+    },
+    "PFM": {
+      "family": "page-form",
+      "level": "page",
+      "class": "fh-page-form",
+      "accepts": {}
+    },
+    "PLS": {
+      "family": "page-list",
+      "level": "page",
+      "class": "fh-page-list",
+      "accepts": {}
+    },
+    "POV": {
+      "family": "page-overview",
+      "level": "page",
+      "class": "fh-page-overview",
+      "accepts": {}
+    }
+  }
+}
