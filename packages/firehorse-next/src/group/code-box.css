@@ -1,0 +1,8 @@
+@layer fh.group {
+  .fh-code-box { margin: 0; overflow: hidden; color: var(--fh-color-text); background: var(--fh-color-raised); border: 1px solid var(--fh-color-hairline); border-radius: var(--fh-radius-control); }
+  .fh-code-box__bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--fh-space-3); padding: var(--fh-space-2) var(--fh-space-3); border-block-end: 1px solid var(--fh-color-hairline); }
+  .fh-code-box__label { min-inline-size: 0; font: var(--fh-text-xs) / var(--fh-leading-tight) ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: 0.04em; color: var(--fh-color-muted); overflow-wrap: anywhere; }
+  .fh-code-box__status { margin-inline-start: auto; font: var(--fh-text-xs) / var(--fh-leading-tight) var(--fh-font-sans); color: var(--fh-color-muted); }
+  .fh-code-box__code { margin: 0; padding: var(--fh-space-3); overflow-x: auto; font: var(--fh-text-xs) / 1.6 ui-monospace, "SF Mono", Menlo, monospace; tab-size: 2; }
+  .fh-code-box__code code { font: inherit; white-space: pre; }
+}

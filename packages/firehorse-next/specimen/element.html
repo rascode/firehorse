@@ -57,7 +57,7 @@
   <div class="row">
     <button class="fh-btn" type="submit">Create project</button>
     <button class="fh-btn" type="button" data-fh-look="soft">Cancel</button>
-    <button class="fh-btn" type="button" data-fh-look="quiet">Learn more</button>
+    <button class="fh-btn" type="button" data-fh-look="ghost">Learn more</button>
     <button class="fh-btn" type="button" disabled>Disabled</button>
   </div>
 </form>
@@ -104,6 +104,30 @@
   <details class="fh-details" open><summary>Billing details</summary><div class="fh-details__body">Invoices go to the owner.</div></details>
   <div role="status" class="row"><span class="fh-spinner" aria-hidden="true"></span> Loading keys</div>
   <div aria-busy="true" style="display:grid;gap:.5rem;max-inline-size:22rem"><span class="fh-skeleton" aria-hidden="true"></span><span class="fh-skeleton" data-fh-shape="block" aria-hidden="true"></span><span class="fh-skeleton" data-fh-shape="round" aria-hidden="true"></span></div>
+</section>
+<section aria-labelledby="sz-h">
+  <h2 id="sz-h">Button and input sizes</h2>
+  <div class="row" style="display:flex;flex-wrap:wrap;gap:.75rem;align-items:center">
+    <button class="fh-btn" type="button" data-fh-size="xs">Extra small</button>
+    <button class="fh-btn" type="button" data-fh-size="sm">Small</button>
+    <button class="fh-btn" type="button">Medium</button>
+    <button class="fh-btn" type="button" data-fh-size="lg">Large</button>
+    <button class="fh-btn" type="button" data-fh-size="xl">Extra large</button>
+  </div>
+  <div class="row" style="display:flex;flex-wrap:wrap;gap:.75rem;align-items:center">
+    <button class="fh-btn" type="button" data-fh-look="ghost" data-fh-size="sm">Ghost small</button>
+    <input class="fh-input" data-fh-size="sm" aria-label="Small input" value="Small" style="inline-size:8rem">
+    <input class="fh-input" aria-label="Medium input" value="Medium" style="inline-size:8rem">
+    <input class="fh-input" data-fh-size="lg" aria-label="Large input" value="Large" style="inline-size:8rem">
+  </div>
+</section>
+<section aria-labelledby="swc-h">
+  <h2 id="swc-h">Swatch</h2>
+  <ul id="swc-list" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(10rem,1fr));gap:.75rem;list-style:none;margin:0;padding:0">
+    <li><figure class="fh-swatch" style="--fh-swatch-color: var(--fh-color-sky)"><span class="fh-swatch__chip" aria-hidden="true"></span><figcaption><span class="fh-swatch__name">sky</span> <span class="fh-swatch__value">#38bdf8</span> <span class="fh-swatch__note">Link, focus, info</span></figcaption></figure></li>
+    <li><figure class="fh-swatch" style="--fh-swatch-color: var(--fh-color-green)"><span class="fh-swatch__chip" aria-hidden="true"></span><figcaption><span class="fh-swatch__name">green</span> <span class="fh-swatch__value">#22c55e</span> <span class="fh-swatch__note">Success</span></figcaption></figure></li>
+  </ul>
+  <table class="fh-table"><caption class="fh-sr-only">Screen reader only caption</caption><thead><tr><th scope="col">Idea</th></tr></thead><tbody><tr class="fh-table__row"><th scope="row">The caption above is only for screen readers</th></tr></tbody></table>
 </section>
 </main>
 </body>

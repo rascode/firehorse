@@ -7,6 +7,8 @@
     color: var(--fh-color-text); background: var(--fh-color-field);
     border: 1px solid var(--fh-color-field-edge); border-radius: var(--fh-radius-control);
   }
+  .fh-input[data-fh-size="sm"] { min-block-size: max(var(--fh-input-height-sm), var(--fh-target-min)); font-size: var(--fh-text-sm); }
+  .fh-input[data-fh-size="lg"] { min-block-size: max(var(--fh-input-height-lg), var(--fh-target-min)); }
   textarea.fh-input { min-block-size: 5.75rem; padding-block: var(--fh-space-2); resize: vertical; }
   .fh-input::placeholder { color: var(--fh-color-muted); opacity: 1; }
   .fh-input[aria-invalid="true"] { border-color: var(--fh-color-red); border-width: 2px; }

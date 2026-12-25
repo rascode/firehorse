@@ -1,0 +1,23 @@
+{
+  "id": "code-box",
+  "code": "cdb",
+  "level": "group",
+  "name": "Code box",
+  "plain": "A block of code with a Copy button above it. Pressing Copy puts the code on the clipboard and the button says \"Copied\" for two seconds. Example: the line <button class=\"fh-btn\">Create project</button> with a Copy button on its right.",
+  "agent": "<figure class=\"fh-code-box\"><figcaption class=\"fh-code-box__bar\"><span class=\"fh-code-box__label\" id=\"ID\">BTN-SO, solid</span><button class=\"fh-btn\" type=\"button\" data-fh-look=\"soft\" data-fh-size=\"sm\" data-fh-copy>Copy</button><span class=\"fh-code-box__status\" role=\"status\"></span></figcaption><pre class=\"fh-code-box__code\" tabindex=\"0\" role=\"region\" aria-labelledby=\"ID\"><code>…</code></pre></figure>. Load src/group/code-box.js; it wires every [data-fh-copy] button. The label names the code, so give it the piece or version name, not \"Code\". Put the code in plain text inside code; escape < and &. Never use it for a secret or a key value. If the clipboard is blocked, the script selects the code and the status line says to press Ctrl+C or Cmd+C.",
+  "a11y": {
+    "grouping-label": "The figcaption label names the box, and the code region is labelled by it (aria-labelledby).",
+    "keyboard-order": "Tab goes to Copy first, then to the code, which is focusable so a keyboard user can scroll a long line. Enter or Space presses Copy (native button).",
+    "error-association": "The result is spoken, not only shown: a role=status line says \"Copied\" or \"Press Ctrl+C to copy\", so state is never the label change alone."
+  },
+  "classes": [
+    "fh-code-box",
+    "fh-code-box__bar",
+    "fh-code-box__label",
+    "fh-code-box__code",
+    "fh-code-box__status"
+  ],
+  "tokens": {},
+  "css": "src/group/code-box.css",
+  "js": "src/group/code-box.js"
+}

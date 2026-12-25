@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Element landing page specimen</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../src/firehorse.css">
+<style>
+  @layer fh.page { body { margin: 0; padding: 1.5rem; font-family: var(--fh-font-sans); background: var(--fh-color-bg); color: var(--fh-color-text); } main { container-type: inline-size; } }
+</style>
+</head>
+<body>
+<main>
+<div class="fh-page-landing" style="--fh-page-landing-tone: var(--fh-level-element)">
+  <div class="fh-page-landing__header">
+    <p class="fh-eyebrow">Level 2 of 6</p>
+    <h1 class="fh-page-landing__title">Element.</h1>
+    <p class="fh-page-landing__lead">One thing a person can see or use, such as a button, a field or an avatar.</p>
+    <div class="fh-page-landing__actions"><a class="fh-btn" href="#idx">Browse elements</a><a class="fh-btn" data-fh-look="soft" href="#">Read as data</a></div>
+  </div>
+  <div class="fh-page-landing__live"><section aria-labelledby="pl-live" style="display:contents"><h2 id="pl-live" class="fh-sr-only">Live example</h2><button class="fh-btn" type="button">Create project</button><span class="fh-chip">Design</span><span class="fh-badge" data-fh-tone="green"><span class="fh-badge__dot"></span>Live</span></section></div>
+  <div class="fh-page-landing__facts"><section aria-labelledby="pl-facts" style="display:contents"><h2 id="pl-facts" class="fh-sr-only">Facts</h2>
+    <article class="fh-card" data-fh-tone="violet" aria-labelledby="pl-s1"><div class="fh-card__body"><h3 class="fh-card__title" id="pl-s1"><span class="fh-card__dot" aria-hidden="true"></span>Pieces</h3><p class="fh-card__figure">21</p></div></article>
+    <article class="fh-card" data-fh-tone="violet" aria-labelledby="pl-s2"><div class="fh-card__body"><h3 class="fh-card__title" id="pl-s2"><span class="fh-card__dot" aria-hidden="true"></span>Tokens</h3><p class="fh-card__figure">12</p></div></article>
+  </section></div>
+  <div class="fh-page-landing__index" id="idx"><section aria-labelledby="pl-idx" style="display:contents"><h2 id="pl-idx" class="fh-sr-only">All elements</h2>
+    <article class="fh-card" aria-labelledby="pl-t1"><div class="fh-card__body"><p class="fh-eyebrow">BTN</p><h3 class="fh-card__name" id="pl-t1"><a class="fh-link" href="#">Button</a></h3><p class="fh-card__sub">A button that does something when pressed.</p></div></article>
+    <article class="fh-card" aria-labelledby="pl-t2"><div class="fh-card__body"><p class="fh-eyebrow">CHP</p><h3 class="fh-card__name" id="pl-t2"><a class="fh-link" href="#">Chip</a></h3><p class="fh-card__sub">A small rounded label.</p></div></article>
+  </section></div>
+  <div class="fh-page-landing__rules"><section aria-labelledby="pl-rules" style="display:contents"><h2 id="pl-rules" class="fh-sr-only">What every element promises</h2><span class="fh-chip">Name</span><span class="fh-chip">Role</span><span class="fh-chip">Keyboard</span></section></div>
+  <div class="fh-page-landing__next"><section aria-labelledby="pl-next" style="display:contents"><p class="fh-eyebrow">Next level</p><h2 id="pl-next">03 Group</h2><a class="fh-btn" data-fh-look="soft" href="#">Open Group</a></section></div>
+</div>
+</main>
+</body>
+</html>

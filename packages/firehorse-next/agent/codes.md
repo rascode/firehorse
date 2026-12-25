@@ -31,7 +31,12 @@ Write `data-code="BTN-SF-L PL"`. ID = UNIT[-VERSION][-SIZE]; shape, tone and opt
 |---|---|---|---|---|
 | version | SO | solid | data-fh-look="solid" | yes |
 | version | SF | soft | data-fh-look="soft" |  |
-| version | QT | quiet | data-fh-look="quiet" |  |
+| version | GH | ghost | data-fh-look="ghost" |  |
+| size | XS | xs | data-fh-size="xs" |  |
+| size | S | sm | data-fh-size="sm" |  |
+| size | M | md | data-fh-size="md" | yes |
+| size | L | lg | data-fh-size="lg" |  |
+| size | XL | xl | data-fh-size="xl" |  |
 
 ## CHP Chip (element, class fh-chip)
 No version, size, shape, tone or option codes. Write `data-code="CHP"`.
@@ -57,7 +62,11 @@ No version, size, shape, tone or option codes. Write `data-code="EYB"`.
 No version, size, shape, tone or option codes. Write `data-code="FLD"`.
 
 ## INP Text input, textarea and select (element, class fh-input)
-No version, size, shape, tone or option codes. Write `data-code="INP"`.
+| Slot | Code | Name | Attribute | Default |
+|---|---|---|---|---|
+| size | S | sm | data-fh-size="sm" |  |
+| size | M | md | data-fh-size="md" | yes |
+| size | L | lg | data-fh-size="lg" |  |
 
 ## LNK Link (element, class fh-link)
 | Slot | Code | Name | Attribute | Default |
@@ -175,3 +184,18 @@ No version, size, shape, tone or option codes. Write `data-code="PLS"`.
 
 ## POV Overview page (page, class fh-page-overview)
 No version, size, shape, tone or option codes. Write `data-code="POV"`.
+
+## TBS Tabs (component, class fh-tabs)
+No version, size, shape, tone or option codes. Write `data-code="TBS"`.
+
+## PHD Page header (section, class fh-page-header)
+No version, size, shape, tone or option codes. Write `data-code="PHD"`.
+
+## SWC Swatch (element, class fh-swatch)
+No version, size, shape, tone or option codes. Write `data-code="SWC"`.
+
+## CDB Code box (group, class fh-code-box)
+No version, size, shape, tone or option codes. Write `data-code="CDB"`.
+
+## PLD Landing page (page, class fh-page-landing)
+No version, size, shape, tone or option codes. Write `data-code="PLD"`.

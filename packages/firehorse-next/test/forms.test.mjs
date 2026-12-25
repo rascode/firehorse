@@ -15,7 +15,7 @@ const types = { ".html": "text/html", ".css": "text/css", ".js": "text/javascrip
 let server, base, browser;
 before(async () => {
   if (!chromium) return;
-  server = createServer(async (req, res) => { try { const f = join(root, decodeURIComponent(new URL(req.url, "http://x").pathname)); res.writeHead(200, { "content-type": types[extname(f)] ?? "text/plain" }); res.end(await readFile(f)); } catch { res.writeHead(404); res.end(); } });
+  server = createServer(async (req, res) => { if (req.url === "/favicon.ico") { res.writeHead(204); res.end(); return; } let body, f; try { f = join(root, decodeURIComponent(new URL(req.url, "http://x").pathname)); body = await readFile(f); } catch { res.writeHead(404); res.end(); return; } res.writeHead(200, { "content-type": types[extname(f)] ?? "text/plain" }); res.end(body); });
   await new Promise((r) => server.listen(0, r)); base = `http://localhost:${server.address().port}`;
   browser = await chromium.launch();
 });

@@ -347,10 +347,10 @@
         "soft"
       ]
     },
-    "QT": {
+    "GH": {
       "kind": "version",
-      "name": "quiet",
-      "plain": "quiet",
+      "name": "ghost",
+      "plain": "ghost",
       "aliases": [
         "quiet"
       ]
@@ -507,6 +507,28 @@
       "aliases": [
         "form section"
       ]
+    },
+    "SWC": {
+      "kind": "unit",
+      "name": "swatch",
+      "plain": "Swatch",
+      "aliases": []
+    },
+    "CDB": {
+      "kind": "unit",
+      "name": "code-box",
+      "plain": "Code box",
+      "aliases": [
+        "code box"
+      ]
+    },
+    "PLD": {
+      "kind": "unit",
+      "name": "page-landing",
+      "plain": "Landing page",
+      "aliases": [
+        "landing page"
+      ]
     }
   },
   "units": {
@@ -569,9 +591,20 @@
           "codes": [
             "SO",
             "SF",
-            "QT"
+            "GH"
           ],
           "default": "SO"
+        },
+        "size": {
+          "attr": "data-fh-size",
+          "codes": [
+            "XS",
+            "S",
+            "M",
+            "L",
+            "XL"
+          ],
+          "default": "M"
         }
       }
     },
@@ -628,7 +661,17 @@
       "family": "input",
       "level": "element",
       "class": "fh-input",
-      "accepts": {}
+      "accepts": {
+        "size": {
+          "attr": "data-fh-size",
+          "codes": [
+            "S",
+            "M",
+            "L"
+          ],
+          "default": "M"
+        }
+      }
     },
     "LNK": {
       "family": "link",
@@ -901,6 +944,24 @@
       "family": "form-section",
       "level": "group",
       "class": "fh-form-section",
+      "accepts": {}
+    },
+    "SWC": {
+      "family": "swatch",
+      "level": "element",
+      "class": "fh-swatch",
+      "accepts": {}
+    },
+    "CDB": {
+      "family": "code-box",
+      "level": "group",
+      "class": "fh-code-box",
+      "accepts": {}
+    },
+    "PLD": {
+      "family": "page-landing",
+      "level": "page",
+      "class": "fh-page-landing",
       "accepts": {}
     }
   }

@@ -3,14 +3,14 @@
   "code": "btn",
   "level": "element",
   "name": "Button",
-  "plain": "A button that does something when pressed. Three looks: solid (the main action), soft (secondary, like Cancel) and quiet (low emphasis). Example: \"Create project\" is solid, \"Cancel\" is soft. Labels are in sentence case.",
-  "agent": "Use <button class=\"fh-btn\" data-fh-look=\"solid|soft|quiet\">. Put the verb in the label. Use <a class=\"fh-btn\"> only for navigation. Never a div. An icon-only button must have aria-label. Disabled uses the disabled attribute.",
+  "plain": "A button that does something when pressed. Three looks: solid (the main action), soft (secondary, like Cancel) and ghost (low emphasis). Example: \"Create project\" is solid, \"Cancel\" is soft. Five sizes (XS to XL), medium by default. Labels are in sentence case.",
+  "agent": "Use <button class=\"fh-btn\" data-fh-look=\"solid|soft|ghost\" data-fh-size=\"xs|sm|md|lg|xl\">; leave out data-fh-size for medium. Ghost (GH) has no fill and no edge; \"quiet\" is its plain-name alias. Pick the size by the row it sits in, not by importance: sm beside inputs and in table toolbars, md in form footers, lg and xl on public pages. Put the verb in the label. Use <a class=\"fh-btn\"> only for navigation. Never a div. An icon-only button must have aria-label. Disabled uses the disabled attribute.",
   "a11y": {
     "name": "The visible label is the accessible name. Icon-only buttons need aria-label; the browser check fails a button with neither.",
     "role": "Native HTML element, so the role is built in.",
     "keyboard": "Enter and Space press it (native).",
     "focus-visible": "Shows the focus ring from the focus family. Never outline: none.",
-    "target-size": "At least target-min tall and wide, including padding.",
+    "target-size": "At least target-min (24px) tall and wide at every size, including xs, padding included. On touch screens every size is target-comfort (44px).",
     "state-not-by-color-alone": "Disabled lowers contrast (exempt under WCAG 1.4.3) and changes the cursor; pressed shows a visible inset."
   },
   "classes": [
@@ -19,11 +19,43 @@
   "tokens": {
     "--fh-btn-height": {
       "value": "2.125rem",
-      "plain": "34px, as in the canvas footer"
+      "plain": "34px medium, as in the canvas footer"
     },
     "--fh-btn-pad": {
       "value": "0.875rem",
       "plain": "Side padding"
+    },
+    "--fh-btn-height-xs": {
+      "value": "1.5rem",
+      "plain": "24px, the WCAG floor"
+    },
+    "--fh-btn-height-sm": {
+      "value": "1.75rem",
+      "plain": "28px, as the canvas Hide details button"
+    },
+    "--fh-btn-height-lg": {
+      "value": "2.5rem",
+      "plain": "40px, for public pages"
+    },
+    "--fh-btn-height-xl": {
+      "value": "3rem",
+      "plain": "48px, for public pages"
+    },
+    "--fh-btn-pad-xs": {
+      "value": "0.5rem",
+      "plain": "Side padding, extra small"
+    },
+    "--fh-btn-pad-sm": {
+      "value": "0.75rem",
+      "plain": "Side padding, small"
+    },
+    "--fh-btn-pad-lg": {
+      "value": "1.125rem",
+      "plain": "Side padding, large"
+    },
+    "--fh-btn-pad-xl": {
+      "value": "1.5rem",
+      "plain": "Side padding, extra large"
     }
   },
   "css": "src/element/button.css"

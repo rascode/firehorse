@@ -1,0 +1,19 @@
+{
+  "id": "screen-reader",
+  "level": "setting",
+  "name": "Screen reader only",
+  "plain": "A class that hides text from the eye but keeps it for screen readers. Example: the table caption \"Ideas\" names the table for a screen reader and takes no room on screen.",
+  "agent": "Add class fh-sr-only to an element whose text a screen reader needs and a sighted person does not, such as a table caption or the label of an icon-only control. Never use it to hide something a sighted keyboard user can reach, because the focus ring would sit on nothing. Never use display: none or hidden for this, because both remove the text from screen readers too.",
+  "a11y": {
+    "contrast": "not applicable: the text is not drawn",
+    "scalable-units": "The box is 1px, a clip, not a text size; the text inside keeps the size of its parent.",
+    "reduced-motion": "not applicable",
+    "focus-visible": "Do not put it on anything focusable; a hidden focus target is a failure under WCAG 2.4.7.",
+    "target-size": "not applicable: it is never a target"
+  },
+  "classes": [
+    "fh-sr-only"
+  ],
+  "tokens": {},
+  "css": "src/setting/screen-reader.css"
+}

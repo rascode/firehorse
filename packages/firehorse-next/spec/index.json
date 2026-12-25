@@ -59,7 +59,8 @@
       "radius",
       "motion",
       "focus",
-      "target"
+      "target",
+      "screen-reader"
     ],
     "element": [
       "button",
@@ -82,7 +83,8 @@
       "number",
       "time",
       "duration",
-      "select"
+      "select",
+      "swatch"
     ],
     "group": [
       "choice-group",
@@ -92,7 +94,8 @@
       "input-group",
       "upload",
       "activity-entry",
-      "form-section"
+      "form-section",
+      "code-box"
     ],
     "component": [
       "sidebar",
@@ -118,7 +121,8 @@
       "page-detail",
       "page-form",
       "page-empty",
-      "page-editor"
+      "page-editor",
+      "page-landing"
     ]
   },
   "accessibility": {
