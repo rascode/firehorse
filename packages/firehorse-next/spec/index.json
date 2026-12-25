@@ -70,7 +70,8 @@
       "avatar",
       "badge",
       "switch",
-      "progress"
+      "progress",
+      "section-title"
     ],
     "group": [
       "choice-group",
@@ -80,7 +81,10 @@
     "component": [
       "sidebar",
       "profile-picker",
-      "sidecar-panel"
+      "sidecar-panel",
+      "table",
+      "detail-list",
+      "list"
     ],
     "section": [
       "app-shell"

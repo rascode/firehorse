@@ -1,0 +1,27 @@
+{
+  "id": "section-title",
+  "code": "stl",
+  "level": "element",
+  "name": "Section title",
+  "plain": "The heading above a block of a page, with an optional count and a colored dot. Example: Agents on board with a green dot and the count 3. It is a real heading, so the page outline works.",
+  "agent": "<h2 class=\"fh-section-title\" style=\"--fh-section-tone: var(--fh-color-green)\">Agents on board<span class=\"fh-section-title__count\">3</span></h2>. Use h2 or h3 to match the page outline; never skip a level. The dot is decoration and carries no meaning alone.",
+  "a11y": {
+    "name": "The heading text is the name; the count follows it as text.",
+    "role": "A native heading element.",
+    "keyboard": "Not interactive.",
+    "focus-visible": "The global focus ring applies.",
+    "target-size": "Not a target.",
+    "state-not-by-color-alone": "The dot only decorates; the title and count say everything."
+  },
+  "classes": [
+    "fh-section-title",
+    "fh-section-title__count"
+  ],
+  "tokens": {
+    "--fh-section-tone": {
+      "value": "var(--fh-color-muted)",
+      "plain": "Color of the dot before the title. Use a tone color."
+    }
+  },
+  "css": "src/element/section-title.css"
+}

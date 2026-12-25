@@ -1,0 +1,5 @@
+@layer fh.element {
+  .fh-section-title { display: flex; align-items: center; gap: var(--fh-space-2); margin: 0; font-family: var(--fh-font-sans); font-size: var(--fh-text-md); font-weight: var(--fh-weight-semibold); letter-spacing: var(--fh-tracking-title); color: var(--fh-color-text); }
+  .fh-section-title::before { content: ""; inline-size: 0.5rem; block-size: 0.5rem; border-radius: var(--fh-radius-pill); background: var(--fh-section-tone, var(--fh-color-muted)); }
+  .fh-section-title__count { font-size: var(--fh-text-xs); font-weight: var(--fh-weight-medium); color: var(--fh-color-muted); }
+}

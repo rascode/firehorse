@@ -1,0 +1,11 @@
+@layer fh.component {
+  .fh-list { display: grid; margin: 0; padding: 0; list-style: none; font-family: var(--fh-font-sans); }
+  .fh-list__row { position: relative; display: flex; align-items: center; gap: var(--fh-space-3); min-block-size: var(--fh-target-min); padding: var(--fh-space-3) var(--fh-space-4); }
+  .fh-list__row + .fh-list__row { border-block-start: 1px solid var(--fh-color-hairline); }
+  .fh-list__row:hover { background: var(--fh-color-raised); }
+  .fh-list__text { display: grid; flex: 1; min-inline-size: 0; }
+  .fh-list__title { font-size: var(--fh-text-sm); font-weight: var(--fh-weight-semibold); color: var(--fh-color-text); text-decoration: none; }
+  .fh-list__title::after { content: ""; position: absolute; inset: 0; }
+  .fh-list__sub { font-size: var(--fh-text-xs); color: var(--fh-color-muted); }
+  .fh-list__row :is(button, a):not(.fh-list__title) { position: relative; z-index: 1; }
+}

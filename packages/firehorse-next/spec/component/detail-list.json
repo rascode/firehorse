@@ -1,0 +1,21 @@
+{
+  "id": "detail-list",
+  "code": "dls",
+  "level": "component",
+  "name": "Detail list",
+  "plain": "Label and value pairs for one record, using a real description list. Example: Owner / Dana, Due / Dec 30, Status / Active, one pair per line. Labels are muted, values are the main text.",
+  "agent": "<dl class=\"fh-detail-list\"><div class=\"fh-detail-list__row\"><dt>Owner</dt><dd>Dana</dd></div><div class=\"fh-detail-list__row\"><dt>Due</dt><dd data-fh-kind=\"mono\">Dec 30</dd></div></dl>. Use dl, dt and dd; wrap each pair in one div. Never use two spans.",
+  "a11y": {
+    "name": "Each value is paired to its label by dt and dd.",
+    "role": "Native description list.",
+    "keyboard": "Nothing in the list is interactive by itself; any link inside is reached with Tab.",
+    "focus-management": "Nothing moves focus.",
+    "live-updates": "Not live."
+  },
+  "classes": [
+    "fh-detail-list",
+    "fh-detail-list__row"
+  ],
+  "tokens": {},
+  "css": "src/component/detail-list.css"
+}
