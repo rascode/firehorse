@@ -3,4 +3,5 @@
   .fh-section-title::before { content: ""; flex: none; inline-size: 0; block-size: 0; margin-inline-end: var(--fh-space-1); border-inline: 0.25rem solid transparent; border-block-start: 0.3125rem solid var(--fh-color-muted); }
   .fh-section-title[data-fh-static]::before { display: none; }
   .fh-section-title__count { margin-inline-start: auto; min-inline-size: 1.5rem; min-block-size: 1.5rem; display: grid; place-items: center; padding: 0 var(--fh-space-2); box-sizing: border-box; border-radius: var(--fh-radius-control); background: var(--fh-color-lifted); font: var(--fh-weight-semibold) var(--fh-text-2xs) / 1 ui-monospace, "SF Mono", Menlo, monospace; text-align: center; color: var(--fh-section-tone, var(--fh-color-muted)); }
+  .fh-section-title[data-fh-size="sm"] { font-size: var(--fh-text-md); }
 }

@@ -109,7 +109,9 @@
       "combobox",
       "rail",
       "card",
-      "tabs"
+      "tabs",
+      "stat",
+      "flow"
     ],
     "section": [
       "app-shell",

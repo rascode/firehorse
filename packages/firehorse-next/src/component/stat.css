@@ -1,0 +1,7 @@
+@layer fh.component {
+  .fh-stat { --_tone: var(--fh-stat-tone, var(--fh-color-sky)); min-inline-size: 0; box-sizing: border-box; padding: var(--fh-space-4) 1.125rem 1.125rem; background: var(--fh-color-raised); border: 1px solid var(--fh-color-hairline); border-radius: var(--fh-radius-control); font-family: var(--fh-font-sans); color: var(--fh-color-text); }
+  .fh-stat__label { display: flex; align-items: center; gap: var(--fh-space-2); margin: 0; font: var(--fh-text-2xs) / 1 ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: var(--fh-tracking-label); text-transform: uppercase; color: var(--fh-color-muted); }
+  .fh-stat__label::before { content: ""; flex: none; inline-size: 0.5rem; block-size: 0.5rem; border-radius: var(--fh-radius-pill); background: var(--_tone); box-shadow: 0 0 0 0.1875rem color-mix(in srgb, var(--_tone) 15%, transparent); }
+  .fh-stat__value { margin: 0.875rem 0 0; font-size: 1.75rem; font-weight: var(--fh-weight-bold); letter-spacing: -0.03em; line-height: 1.1; }
+  .fh-stat__sub { margin: 0.375rem 0 0; font-size: var(--fh-text-xs); color: var(--fh-color-muted); }
+}

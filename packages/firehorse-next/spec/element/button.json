@@ -4,7 +4,7 @@
   "level": "element",
   "name": "Button",
   "plain": "A button that does something when pressed. Three looks: solid (the main action), soft (secondary, like Cancel) and ghost (low emphasis). Example: \"Create project\" is solid, \"Cancel\" is soft. Five sizes (XS to XL), medium by default. Labels are in sentence case.",
-  "agent": "Use <button class=\"fh-btn\" data-fh-look=\"solid|soft|ghost\" data-fh-size=\"xs|sm|md|lg|xl\">; leave out data-fh-size for medium. Ghost (GH) has no fill and no edge; \"quiet\" is its plain-name alias. Pick the size by the row it sits in, not by importance: sm beside inputs and in table toolbars, md in form footers, lg and xl on public pages. Put the verb in the label. Use <a class=\"fh-btn\"> only for navigation. Never a div. An icon-only button must have aria-label. Disabled uses the disabled attribute.",
+  "agent": "Use <button class=\"fh-btn\" data-fh-look=\"solid|soft|ghost\" data-fh-size=\"xs|sm|md|lg|xl\">; leave out data-fh-size for medium. Ghost (GH) has no fill and no edge; \"quiet\" is its plain-name alias. Pick the size by the row it sits in, not by importance: sm beside inputs and in table toolbars, md in form footers, lg and xl on public pages. Put the verb in the label. Use <a class=\"fh-btn\"> only for navigation. Never a div. An icon-only button must have aria-label. Disabled uses the disabled attribute. A bordered low-key button is data-fh-look=\"outline\" (panel fill, hairline edge). Add the data-fh-mono attribute for mono type on small utility buttons such as \"Hide details\".",
   "a11y": {
     "name": "The visible label is the accessible name. Icon-only buttons need aria-label; the browser check fails a button with neither.",
     "role": "Native HTML element, so the role is built in.",

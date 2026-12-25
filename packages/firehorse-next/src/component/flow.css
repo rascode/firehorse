@@ -1,0 +1,18 @@
+@layer fh.component {
+  .fh-flow { display: flex; align-items: stretch; margin: 0; padding: 0; list-style: none; font-family: var(--fh-font-sans); container-type: inline-size; }
+  .fh-flow__step { --_tone: var(--fh-color-hairline); position: relative; flex: 1; min-inline-size: 0; box-sizing: border-box; padding: 0.875rem; background: var(--fh-color-raised); border: 1px solid var(--_tone); border-radius: var(--fh-radius-control); }
+  .fh-flow__step[data-fh-tone="sky"] { --_tone: var(--fh-color-sky); }
+  .fh-flow__step[data-fh-tone="violet"] { --_tone: var(--fh-color-violet); }
+  .fh-flow__step[data-fh-tone="green"] { --_tone: var(--fh-color-green); }
+  .fh-flow__step[data-fh-tone="amber"] { --_tone: var(--fh-color-amber); }
+  .fh-flow__step + .fh-flow__step { margin-inline-start: 1.75rem; }
+  .fh-flow__step + .fh-flow__step::before { content: ""; position: absolute; inset-block: 0; inset-inline-end: 100%; inline-size: 1.75rem; background: var(--fh-color-muted); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center / 1rem no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center / 1rem no-repeat; }
+  .fh-flow__kind { margin: 0; font: var(--fh-text-2xs) / 1 ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: var(--fh-tracking-label); text-transform: uppercase; color: var(--_tone); }
+  .fh-flow__title { margin: 0.5rem 0 0; font-size: var(--fh-text-md); font-weight: var(--fh-weight-semibold); color: var(--fh-color-text); }
+  .fh-flow__sub { margin: 0.25rem 0 0; font-size: var(--fh-text-xs); line-height: 1.5; color: var(--fh-color-muted); }
+  @container (max-width: 36rem) {
+    .fh-flow { flex-direction: column; }
+    .fh-flow__step + .fh-flow__step { margin-inline-start: 0; margin-block-start: 1.75rem; }
+    .fh-flow__step + .fh-flow__step::before { inset: auto 0 100% 0; inline-size: auto; block-size: 1.75rem; transform: rotate(90deg); }
+  }
+}

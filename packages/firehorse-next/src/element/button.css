@@ -12,6 +12,8 @@
     transition: background-color var(--fh-duration-fast) var(--fh-ease);
   }
   .fh-btn[data-fh-look="soft"] { --_bg: color-mix(in oklab, var(--fh-color-text) 7%, transparent); --_fg: var(--fh-color-text); }
+  .fh-btn[data-fh-look="outline"] { --_bg: var(--fh-color-raised); --_fg: var(--fh-color-text); --_edge: var(--fh-color-hairline); }
+  .fh-btn[data-fh-mono] { font-family: ui-monospace, "SF Mono", Menlo, monospace; }
   .fh-btn[data-fh-look="ghost"] { --_bg: transparent; --_fg: var(--fh-color-text); }
   .fh-btn[data-fh-size="xs"] { --_h: var(--fh-btn-height-xs); --_pad: var(--fh-btn-pad-xs); font-size: var(--fh-text-2xs); }
   .fh-btn[data-fh-size="sm"] { --_h: var(--fh-btn-height-sm); --_pad: var(--fh-btn-pad-sm); font-size: var(--fh-text-xs); }

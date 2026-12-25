@@ -1,0 +1,40 @@
+{
+  "id": "stat",
+  "code": "stt",
+  "level": "component",
+  "name": "Stat",
+  "plain": "A small panel that shows one number big, with a label above and a note below. Example: ROWS, 512,340, \"Counted, not read\" on the Hillsborough parcels dataset. A colored dot beside the label says which kind of number it is.",
+  "agent": "<div class=\"fh-stat\" style=\"--fh-stat-tone: var(--fh-color-sky)\"><p class=\"fh-stat__label\">Rows</p><p class=\"fh-stat__value\">512,340</p><p class=\"fh-stat__sub\">Counted, not read</p></div>. Put four or fewer in a grid of equal columns above the page body. The label, value and note read in that order for a screen reader, so write the label as a noun (Rows, Quality). The dot is decoration; never use its color as the only way to tell stats apart. Set the dot color per stat with --fh-stat-tone.",
+  "a11y": {
+    "name": "The label text names the number; the value and note follow it in reading order.",
+    "role": "Plain text; no role. A stat is not a control.",
+    "keyboard": "Not interactive, so not in the tab order. To make one a link, wrap the value in an <a>.",
+    "focus-management": "Nothing moves focus.",
+    "live-updates": "Not live. When a stat updates on screen, put aria-live=\"polite\" on the value only."
+  },
+  "classes": [
+    "fh-stat",
+    "fh-stat__label",
+    "fh-stat__value",
+    "fh-stat__sub"
+  ],
+  "tokens": {
+    "--fh-stat-tone": {
+      "value": "var(--fh-color-sky)",
+      "plain": "Color of the dot beside the label."
+    }
+  },
+  "pairs": [
+    {
+      "fg": "--fh-color-text",
+      "bg": "--fh-color-raised",
+      "min": 4.5
+    },
+    {
+      "fg": "--fh-color-muted",
+      "bg": "--fh-color-raised",
+      "min": 4.5
+    }
+  ],
+  "css": "src/component/stat.css"
+}

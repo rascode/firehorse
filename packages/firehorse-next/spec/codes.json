@@ -529,6 +529,18 @@
       "aliases": [
         "landing page"
       ]
+    },
+    "STT": {
+      "kind": "unit",
+      "name": "stat",
+      "plain": "Stat",
+      "aliases": []
+    },
+    "FLW": {
+      "kind": "unit",
+      "name": "flow",
+      "plain": "Flow",
+      "aliases": []
     }
   },
   "units": {
@@ -962,6 +974,18 @@
       "family": "page-landing",
       "level": "page",
       "class": "fh-page-landing",
+      "accepts": {}
+    },
+    "STT": {
+      "family": "stat",
+      "level": "component",
+      "class": "fh-stat",
+      "accepts": {}
+    },
+    "FLW": {
+      "family": "flow",
+      "level": "component",
+      "class": "fh-flow",
       "accepts": {}
     }
   }

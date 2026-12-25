@@ -4,7 +4,7 @@
   "level": "component",
   "name": "Table",
   "plain": "A real table for lists of records, with a header row, rows and cells. Example: the Ideas list with columns Idea, Owner, Due and Status; each row is one idea. Cells can hold text, a mono date, a chip, a progress bar or an agent name with avatar.",
-  "agent": "<table class=\"fh-table\"><caption class=\"fh-sr-only\">Ideas</caption><thead><tr><th scope=\"col\">Idea</th><th scope=\"col\">Due</th></tr></thead><tbody><tr class=\"fh-table__row\"><th scope=\"row\">Sidecar with history</th><td class=\"fh-table__cell\" data-fh-kind=\"mono\">Dec 30</td></tr></tbody></table>. Always use table, th scope and td; never divs. The first cell of a row is a th scope=row. Put numbers and dates in data-fh-kind=\"mono\". Wide tables sit in a <div class=\"fh-table__wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Ideas\"> so they scroll by keyboard.",
+  "agent": "<table class=\"fh-table\"><caption class=\"fh-sr-only\">Ideas</caption><thead><tr><th scope=\"col\">Idea</th><th scope=\"col\">Due</th></tr></thead><tbody><tr class=\"fh-table__row\"><th scope=\"row\">Sidecar with history</th><td class=\"fh-table__cell\" data-fh-kind=\"mono\">Dec 30</td></tr></tbody></table>. Always use table, th scope and td; never divs. The first cell of a row is a th scope=row. Put numbers and dates in data-fh-kind=\"mono\". Wide tables sit in a <div class=\"fh-table__wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Ideas\"> so they scroll by keyboard. For a first cell with a small colored icon tile before the name: <th scope=\"row\"><span class=\"fh-table__name\"><span class=\"fh-table__tile\" style=\"--fh-table-tone: var(--fh-color-sky)\"><svg aria-hidden=\"true\">\u2026</svg></span>parcel_id</span></th>.",
   "a11y": {
     "name": "A caption or aria-label names the table; every column has a th scope=col.",
     "role": "Native table semantics: table, thead, tbody, th, td. Nothing is re-roled.",
@@ -16,8 +16,15 @@
     "fh-table",
     "fh-table__wrap",
     "fh-table__row",
-    "fh-table__cell"
+    "fh-table__cell",
+    "fh-table__name",
+    "fh-table__tile"
   ],
-  "tokens": {},
+  "tokens": {
+    "--fh-table-tone": {
+      "value": "var(--fh-color-sky)",
+      "plain": "Color of the icon tile beside a row name."
+    }
+  },
   "css": "src/component/table.css"
 }

@@ -4,7 +4,7 @@
   "level": "element",
   "name": "Alert",
   "plain": "A message that tells a person how something went, in a box with a colored edge. Example: a red box saying \"Payment failed. Your card was declined.\" or a green box saying \"Key saved.\" Banners and notices are alerts too.",
-  "agent": "Use <div class=\"fh-alert\" data-fh-tone=\"red\" role=\"alert\"><p class=\"fh-alert__title\">Payment failed</p><p>Your card was declined.</p></div>. data-fh-tone is neutral, sky, green, amber or red. Use role=\"alert\" for a problem that needs attention now (red, amber). Use role=\"status\" for news that can wait (neutral, sky, green). Put the box in the page empty first and fill its text after, so a screen reader announces the change; a box added with its text already inside may be missed. Never move focus to an alert. Add <button class=\"fh-alert__close\" aria-label=\"Dismiss\"> only when it can be dismissed.",
+  "agent": "Use <div class=\"fh-alert\" data-fh-tone=\"red\" role=\"alert\"><p class=\"fh-alert__title\">Payment failed</p><p>Your card was declined.</p></div>. data-fh-tone is neutral, sky, green, amber or red. Use role=\"alert\" for a problem that needs attention now (red, amber). Use role=\"status\" for news that can wait (neutral, sky, green). Put the box in the page empty first and fill its text after, so a screen reader announces the change; a box added with its text already inside may be missed. Never move focus to an alert. Add <button class=\"fh-alert__close\" aria-label=\"Dismiss\"> only when it can be dismissed. For a quiet notice that is not a warning, add data-fh-look=\"note\": a plain panel with a shield mark and no colored bar. Example: <div class=\"fh-alert\" data-fh-look=\"note\" role=\"status\"><p><b class=\"fh-alert__title\">Metadata only.</b> Helm shows column names, types and counts.</p></div>.",
   "a11y": {
     "name": "The title and text are its content; a dismiss button has aria-label.",
     "role": "role=alert (assertive) for problems, role=status (polite) for news. A screen reader reads the text when it changes inside the box.",
@@ -13,9 +13,16 @@
     "target-size": "The dismiss button is at least target-min wide and tall.",
     "state-not-by-color-alone": "Each tone also changes the leading symbol (! for red and amber, i for sky and neutral, a check for green) and the title says the kind of message. The edge color is only a repeat."
   },
-  "classes": ["fh-alert", "fh-alert__title", "fh-alert__close"],
+  "classes": [
+    "fh-alert",
+    "fh-alert__title",
+    "fh-alert__close"
+  ],
   "tokens": {
-    "--fh-alert-tone": { "value": "var(--fh-color-muted)", "plain": "Edge and symbol color. Set by data-fh-tone." }
+    "--fh-alert-tone": {
+      "value": "var(--fh-color-muted)",
+      "plain": "Edge and symbol color. Set by data-fh-tone."
+    }
   },
   "css": "src/element/alert.css"
 }
