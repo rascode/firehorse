@@ -2,6 +2,6 @@
   .fh-page-list { display: grid; gap: var(--fh-space-5); grid-template-areas:"header" "filters" "content" "footer"; grid-template-columns:minmax(0,1fr); }
   .fh-page-list__header { grid-area: header; min-inline-size: 0; }
   .fh-page-list__filters { grid-area: filters; min-inline-size: 0; }
-  .fh-page-list__content { grid-area: content; min-inline-size: 0; }
+  .fh-page-list__content { grid-area: content; min-inline-size: 0; display: grid; gap: var(--fh-space-3); align-content: start; }
   .fh-page-list__footer { grid-area: footer; min-inline-size: 0; }
 }
