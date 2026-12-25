@@ -147,7 +147,7 @@
 
   /* A ruled section that directly follows a hero/page header shares
    * the hero's trailing space instead of adding its own. */
-  :is(.fh-hero, .fh-section--hero) + .fh-section--ruled {
+  :is(.fh-hero,.fh-section--hero) + .fh-section--ruled {
     margin-block-start: 0;
   }
 
@@ -167,30 +167,9 @@
   }
 
   /* Stand-alone etched rule (e.g. inside a slot). */
-  .fh-rule {
-    block-size: 0;
-    border: 0;
-    border-block-start: var(--fh-border-thin) var(--fh-card-border-style, dashed) var(--fh-color-etch);
-  }
-
-  .fh-rule--solid {
-    border-block-start-style: var(--fh-card-border-style, solid);
-    border-block-start-color: var(--fh-color-border);
-  }
 
   /* —— Centered container (for use outside a frame) —— */
-  .fh-container {
-    inline-size: min(100% - 2 * var(--fh-page-margin), var(--fh-content-max));
-    margin-inline: auto;
-    container: fh-slot / inline-size;
-  }
-
-  .fh-container--narrow {
-    inline-size: min(100% - 2 * var(--fh-page-margin), var(--fh-content-narrow));
-  }
 
   /* Opt any element into being a query container. */
-  .fh-cq {
-    container-type: inline-size;
-  }
+
 }

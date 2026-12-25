@@ -163,107 +163,11 @@
     }
   }
 
-  .fh-profile-menu {
-    --fh-avatar-size: var(--fh-avatar-sm);
-    --fh-avatar-initials: var(--fh-type-label);
-    min-inline-size: 18rem;
-    max-inline-size: min(22rem, 100vi - 2rem);
-    max-block-size: min(36rem, 85dvh);
-  }
-
-  @supports (position-area: bottom) {
-    .fh-profile-menu { position-area: block-end span-inline-start; }
-  }
-
-  .fh-profile-menu__card {
-    --fh-avatar-size: var(--fh-avatar-lg);
-    --fh-avatar-initials: var(--fh-type-meta);
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr) auto;
-    align-items: center;
-    gap: var(--fh-gap-grouped);
-    margin: calc(-1 * var(--fh-gap-bound)) calc(-1 * var(--fh-gap-bound)) var(--fh-gap-bound);
-    padding: var(--fh-inset-tile) var(--fh-inset-control);
-    border-block-end: var(--fh-border-thin) var(--fh-card-border-style, dashed) var(--fh-color-etch);
-    background-color: color-mix(in oklab, var(--fh-tone, var(--fh-color-text)) 5%, transparent);
-  }
-
-  .fh-profile-menu__id {
-    display: grid;
-    min-inline-size: 0;
-    line-height: var(--fh-leading-snug);
-
-    & > b {
-      overflow: hidden;
-      font-weight: var(--fh-weight-medium);
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-
-    & > small {
-      overflow: hidden;
-      color: var(--fh-color-text-muted);
-      font-size: var(--fh-type-caption);
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-  }
-
-  .fh-profile-menu__card .fh-profile-menu__id > b { font-size: var(--fh-type-body); }
-
   /* A row of small facts under the card (member since, plan, role…). */
-  .fh-profile-menu__facts {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(5rem, 1fr));
-    margin: 0 0 var(--fh-gap-bound);
-    border: var(--fh-border-thin) var(--fh-card-border-style, dashed) var(--fh-color-etch);
-    border-radius: var(--fh-radius-sm);
-
-    & > div {
-      display: grid;
-      gap: var(--fh-gap-bound);
-      padding: var(--fh-inset-tight) var(--fh-inset-control);
-
-      & + div { border-inline-start: var(--fh-border-thin) var(--fh-card-border-style, dashed) var(--fh-color-etch); }
-    }
-
-    & dt {
-      color: var(--fh-color-text-subtle);
-      font-family: var(--fh-font-mono);
-      font-size: var(--fh-type-fine);
-      letter-spacing: var(--fh-tracking-wider);
-      text-transform: uppercase;
-    }
-
-    & dd {
-      margin: 0;
-      font-family: var(--fh-font-figure);
-      font-size: var(--fh-type-body-sm);
-      font-weight: var(--fh-weight-medium);
-      font-variant-numeric: tabular-nums;
-    }
-  }
 
   /* A setting that lives in the menu: label on one side, control on the other. */
-  .fh-profile-menu__row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--fh-gap-grouped);
-    padding: var(--fh-gap-bound) var(--fh-item-inline);
-    font-size: var(--fh-type-body-sm);
-
-    & > :first-child {
-      display: inline-flex;
-      align-items: center;
-      gap: var(--fh-gap-grouped);
-    }
-
-    & > :first-child > .fh-icon { color: var(--fh-color-text-subtle); }
-  }
 
   /* A profile to switch to: avatar and two lines, check when current. */
-  .fh-menu > .fh-profile-menu__option { gap: var(--fh-gap-related); padding-block: var(--fh-inset-tight); }
 
   /* —— Account menu (PRF-2) ——
    * The profile picker's menu on the new look: the App bar's frost with one etched edge and no shadow, the
@@ -554,79 +458,6 @@
   }
 
   /* Panel body: lines, a card, options with a line of help, meters. */
-  .fh-account-fact {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: var(--fh-gap-grouped);
-    padding: var(--fh-inset-tight) var(--fh-inset-control);
-    color: var(--fh-color-text-muted);
-
-    & > :last-child {
-      color: var(--fh-color-text);
-      font-family: var(--fh-font-mono);
-      font-size: var(--fh-type-label);
-      font-variant-numeric: tabular-nums;
-    }
-  }
-
-  .fh-account-card {
-    --_c: var(--fh-tone, var(--fh-color-accent));
-
-    display: grid;
-    gap: var(--fh-gap-related);
-    margin: var(--fh-gap-bound) var(--fh-inset-tight);
-    padding: var(--fh-inset-control);
-    border: var(--fh-border-thin) var(--fh-card-border-style, dashed) var(--fh-color-etch);
-    border-radius: var(--_cube-r);
-    background-color: color-mix(in oklab, var(--_c) 6%, transparent);
-
-    & > b { font-size: var(--fh-type-body); font-weight: var(--fh-weight-bold); }
-    & > small { color: var(--fh-color-text-muted); font-size: var(--fh-type-caption); }
-    & .fh-account-fact { padding-inline: 0; }
-    & .fh-progress { --fh-tone: var(--_c); --fh-tone-fill: var(--_c); }
-  }
-
-  .fh-account-option {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    align-items: start;
-    gap: var(--fh-gap-grouped-wide);
-    padding: var(--fh-inset-control);
-    border-radius: var(--fh-radius-sm);
-    cursor: var(--fh-cursor-action);
-    transition: background-color var(--fh-duration-fast) var(--fh-ease-standard);
-
-    &:hover { background-color: color-mix(in oklab, var(--fh-color-text) 6%, transparent); }
-    &:has(:focus-visible) { outline: var(--fh-focus-width) solid var(--fh-color-focus); outline-offset: -1px; }
-    & > input { margin: 0.15rem 0 0; accent-color: var(--fh-color-primary); }
-    & > span { display: grid; min-inline-size: 0; }
-    & > span > b { font-weight: var(--fh-weight-medium); }
-    & > span > small { color: var(--fh-color-text-muted); font-size: var(--fh-type-caption); }
-    &:has(> .fh-switch) { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
-  }
-
-  .fh-account-meter {
-    display: grid;
-    gap: var(--fh-gap-related);
-    padding: var(--fh-inset-control);
-
-    & > span {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: var(--fh-gap-grouped);
-      color: var(--fh-color-text-muted);
-    }
-
-    & > span > :last-child {
-      color: var(--fh-color-text);
-      font-family: var(--fh-font-mono);
-      font-size: var(--fh-type-label);
-      font-variant-numeric: tabular-nums;
-    }
-  }
-
 
   /* The Now panel's links sit in fh-menu__foot. That foot's gap and padding read the menu's
    * private values, which this menu does not set, so the foot would draw with none. */
@@ -638,7 +469,7 @@
 
   /* The Now panel's facts and its progress field take the rows' inline inset, so their text lines up
    * with the back row's label instead of meeting the menu's edge. */
-  .fh-account-menu__panel > :is(.fh-kv, .fh-field) { padding-inline: var(--fh-inset-control); }
+  .fh-account-menu__panel > :is(.fh-kv,.fh-field) { padding-inline: var(--fh-inset-control); }
 
   /* The Theme switch inside the account menu: the new look, not a pill. The cube's corner on each option and
    * the ring's corner on the track; the chosen option is a quiet tint, not a solid fill. */
@@ -654,7 +485,7 @@
 
   /* A choice row (AccountRow checked): a help line under the label, a check at the end when chosen. */
   .fh-account-row__hint { display: block; color: var(--fh-color-text-muted); font-size: var(--fh-type-caption); }
-  .fh-account-row:is([role="menuitemradio"], [role="menuitemcheckbox"])::after {
+  .fh-account-row:is([role="menuitemradio"],[role="menuitemcheckbox"])::after {
     content: "";
     inline-size: 1rem;
     block-size: 1rem;
@@ -663,5 +494,5 @@
     mask: var(--fh-icon-check) center / contain no-repeat;
     opacity: 0;
   }
-  .fh-account-row:is([role="menuitemradio"], [role="menuitemcheckbox"])[aria-checked="true"]::after { opacity: 1; }
+  .fh-account-row:is([role="menuitemradio"],[role="menuitemcheckbox"])[aria-checked="true"]::after { opacity: 1; }
 }

@@ -8,13 +8,7 @@
    *   <ol class="fh-tracks" data-fh-playlist="#player-id">
    *     <li><button class="fh-track" data-src="…" data-title="…" aria-current="true">…</button></li>
    *   </ol> */
-  .fh-tracks {
-    display: grid;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    counter-reset: fh-track;
-  }
+
   .fh-track {
     counter-increment: fh-track;
     display: grid;

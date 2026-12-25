@@ -44,10 +44,6 @@
 
   /* Page head (PHE): inside the page header (PHD, fh-tpl__header), the record header and the tabs or crumbs
    * under it. It adds no frame of its own. The page body (PBD) is fh-tpl__body. */
-  .fh-page-head {
-    display: grid;
-    min-inline-size: 0;
-  }
 
   .fh-tpl__header,
   .fh-tpl__nav,
@@ -217,7 +213,7 @@
   }
 
   /* —— Form: one narrow column, actions at the foot —— */
-  .fh-tpl--form > :is(.fh-tpl__body, .fh-tpl__actions) {
+  .fh-tpl--form > :is(.fh-tpl__body,.fh-tpl__actions) {
     inline-size: min(100%, var(--fh-tpl-form, 44rem));
   }
 
@@ -278,7 +274,7 @@
     --fh-panel-section-stage-min: var(--fh-tpl-stage, 24rem);
   }
 
-  .fh-tpl--reading > :is(.fh-tpl__header, .fh-tpl__nav, .fh-tpl__body, .fh-tpl__next) {
+  .fh-tpl--reading > :is(.fh-tpl__header,.fh-tpl__nav,.fh-tpl__body,.fh-tpl__next) {
     inline-size: min(100%, var(--fh-tpl-measure, 44rem));
     justify-self: center;
   }

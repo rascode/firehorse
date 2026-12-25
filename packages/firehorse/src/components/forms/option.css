@@ -40,28 +40,6 @@
 
 @layer fh.components {
   /* —— The list: rows share columns; a soft etch runs between them —————————————————————————————————————————— */
-  .fh-options {
-    --_cols: [lead] auto [name] minmax(0, 1fr) [note] auto [trail] auto [check] auto;
-    --_etch-soft: var(--fh-border-thin) var(--fh-card-border-style, dashed) var(--fh-color-etch-soft);
-
-    display: grid;
-    grid-template-columns: var(--_cols);
-    margin: 0;
-    padding: 0;
-    list-style: none;
-
-    & > :is(.fh-option, li) { grid-column: 1 / -1; }
-    & > .fh-option, & > li > .fh-option { grid-template-columns: subgrid; }
-    & > li { display: grid; grid-template-columns: subgrid; }
-    & > :is(.fh-option, li) + :is(.fh-option, li)::before {
-      content: "";
-      position: absolute;
-      inset-block-start: 0;
-      inset-inline: var(--fh-size-control-pad);
-      border-block-start: var(--_etch-soft);
-    }
-    & > li { position: relative; }
-  }
 
   /* —— OPT-1.1 Row ————————————————————————————————————————————————————————————————————————————————————————— */
   .fh-option {
@@ -145,31 +123,13 @@
   }
 
   /* Picked: the check shows, the name goes bold and the lead icon reads full strength. */
-  .fh-option:is([aria-pressed="true"], [aria-checked="true"], [aria-current]:not([aria-current="false"]), :has(input:checked)) {
+  .fh-option:is([aria-pressed="true"],[aria-checked="true"],[aria-current]:not([aria-current="false"]),:has(input:checked)) {
     &::after { opacity: 1; }
     & > .fh-option__name { font-weight: var(--fh-weight-bold); }
     & > .fh-icon { color: var(--fh-color-text); }
   }
 
   /* —— OPT-1.2 Tile: the preview on top ————————————————————————————————————————————————————————————————————— */
-  .fh-options--tiles {
-    --_rule: var(--fh-border-thin) var(--fh-card-border-style, dashed) var(--fh-color-etch-soft);
-
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--fh-options-min, 10rem)), 1fr));
-    overflow: hidden;
-    border-block-start: var(--_rule);
-
-    /* Each cell draws its own left and bottom rule, pulled one border so neighbours share one line. */
-    & > :is(.fh-option, li) {
-      grid-column: auto;
-      margin: 0 0 calc(-1 * var(--fh-border-thin)) calc(-1 * var(--fh-border-thin));
-      border-block-end: var(--_rule);
-      border-inline-start: var(--_rule);
-    }
-    & > li { display: block; }
-    & > li > .fh-option { block-size: 100%; }
-    & > :is(.fh-option, li) + :is(.fh-option, li)::before { content: none; }
-  }
 
   .fh-option--tile {
     display: grid;
@@ -221,7 +181,7 @@
     & > :is(img, video, svg, canvas) { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; }
   }
 
-  .fh-option--tile:is([aria-pressed="true"], [aria-checked="true"], [aria-current]:not([aria-current="false"]), :has(input:checked)) {
+  .fh-option--tile:is([aria-pressed="true"],[aria-checked="true"],[aria-current]:not([aria-current="false"]),:has(input:checked)) {
     background-color: color-mix(in oklab, var(--_c) 8%, transparent);
 
     &::after { scale: 1; }
@@ -241,18 +201,10 @@
     transform-origin: left bottom;
   }
   .fh-option--tile:has(> .fh-option__specimen)::after { inset-block-start: var(--fh-inset-tile); inset-inline-end: var(--fh-inset-tile); }
-  .fh-option--tile:is(a, button, label):is(:hover, :focus-visible) .fh-option__specimen { scale: 1.04; }
+  .fh-option--tile:is(a,button,label):is(:hover,:focus-visible) .fh-option__specimen { scale: 1.04; }
 
   /* —— OPT-1.4 Swatch: many across, a caption under each ———————————————————————————————————————————————————— */
-  .fh-options--swatches {
-    --fh-options-min: calc(4 * var(--fh-size-control));
 
-    gap: var(--fh-gap-related);
-    overflow: visible; /* the picked ring sits outside the preview */
-    border-block-start: 0;
-
-    & > :is(.fh-option, li) { margin: 0; border: 0; }
-  }
   .fh-option--swatch {
     padding: 0;
 
@@ -269,7 +221,7 @@
     &:is(a, button, label):is(:hover, :focus-visible) .fh-option__media { scale: 1.04; }
     &:is(a, button, label):is(:hover, :focus-visible) > .fh-option__name { color: var(--fh-color-text); }
   }
-  .fh-option--swatch:is([aria-pressed="true"], [aria-checked="true"], [aria-current]:not([aria-current="false"]), :has(input:checked)) {
+  .fh-option--swatch:is([aria-pressed="true"],[aria-checked="true"],[aria-current]:not([aria-current="false"]),:has(input:checked)) {
     background-color: transparent;
 
     & > .fh-option__name { color: var(--fh-color-text); font-weight: var(--fh-weight-regular); }

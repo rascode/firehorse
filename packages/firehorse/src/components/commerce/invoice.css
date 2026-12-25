@@ -87,9 +87,9 @@
   }
 
   .fh-invoice__label,
-  .fh-invoice__dates dt,
-  .fh-invoice__items th,
-  .fh-invoice__foot :is(h3, dt) {
+.fh-invoice__dates dt,
+.fh-invoice__items th,
+.fh-invoice__foot :is(h3,dt) {
     margin: 0 0 var(--fh-gap-related);
     color: var(--fh-color-text-subtle);
     font-family: var(--fh-font-mono);
@@ -134,8 +134,8 @@
     font-variant-numeric: tabular-nums;
   }
   .fh-invoice__items th { text-align: start; padding-block: 0 var(--fh-gap-grouped); }
-  .fh-invoice__items :is(th, td) { padding-inline: 0; }
-  .fh-invoice__items :is(th, td):not(:first-child) { padding-inline-start: var(--fh-gap-grouped-wide); text-align: end; white-space: nowrap; }
+  .fh-invoice__items :is(th,td) { padding-inline: 0; }
+  .fh-invoice__items :is(th,td):not(:first-child) { padding-inline-start: var(--fh-gap-grouped-wide); text-align: end; white-space: nowrap; }
   .fh-invoice__items td {
     padding-block: var(--fh-inset-tile);
     border-block-start: var(--fh-border-thin) var(--fh-card-border-style, solid) var(--fh-color-border);
@@ -145,7 +145,7 @@
   .fh-invoice__items td:last-child { color: var(--fh-color-text); font-weight: var(--fh-weight-bold); }
   .fh-invoice__items small { display: block; color: var(--fh-color-text-subtle); }
   @container fh-invoice (inline-size < 30rem) {
-    .fh-invoice__items :is(th, td):nth-child(3) { display: none; }
+    .fh-invoice__items :is(th,td):nth-child(3) { display: none; }
   }
 
   .fh-invoice__totals {
@@ -163,7 +163,7 @@
     border-block-start: var(--fh-border-thin) var(--fh-card-border-style, solid) var(--fh-color-text);
     font-weight: var(--fh-weight-bold);
   }
-  .fh-invoice__total :is(dt, dd) { color: var(--fh-color-text); }
+  .fh-invoice__total :is(dt,dd) { color: var(--fh-color-text); }
 
   .fh-invoice__sign {
     justify-self: end;
@@ -219,7 +219,7 @@
       border-radius: 0;
       box-shadow: none;
     }
-    .fh-pay { display: none; }
+
   }
 
   /* —— Pay bar (INV-2) ——
@@ -237,219 +237,14 @@
    *   </div>
    *   modifiers  --float (sticks to the bottom of its scroller, centred)
    *   knobs      --fh-pay-panel-width (24rem) */
-  .fh-pay {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--fh-gap-related);
-    padding: calc(var(--fh-gap-bound) + var(--fh-border-heavy));
-    anchor-name: --fh-pay;
-    anchor-scope: --fh-pay;
-    border-radius: var(--fh-radius-pill);
-    background-color: var(--fh-color-surface-raised);
-    color: var(--fh-color-text);
-    box-shadow: 0 0 0 var(--fh-border-thin) var(--fh-color-border), var(--fh-shadow-overlay);
-    font-size: var(--fh-type-body-sm);
-  }
-  .fh-pay--float {
-    position: sticky;
-    inset-block-end: var(--fh-gap-grouped-wide);
-    z-index: var(--fh-z-sticky);
-    justify-self: center;
-    margin-inline: auto;
-    inline-size: fit-content;
-  }
-
-  .fh-pay__mark {
-    display: inline-grid;
-    place-items: center;
-    inline-size: 2rem;
-    aspect-ratio: 1;
-    border-radius: var(--fh-radius-round);
-    background-color: var(--fh-color-text);
-    color: var(--fh-color-surface-raised);
-  }
-  .fh-pay__mark > svg { inline-size: 55%; block-size: auto; fill: currentColor; }
-
-  .fh-pay__doc {
-    display: grid;
-    padding-inline: var(--fh-inset-tight);
-    line-height: 1.2;
-  }
-  .fh-pay__doc small {
-    color: var(--fh-color-text-subtle);
-    font-family: var(--fh-font-mono);
-    font-size: var(--fh-type-fine);
-  }
-  .fh-pay__amount {
-    padding-inline: var(--fh-inset-tight);
-    font-variant-numeric: tabular-nums;
-  }
-  .fh-pay__icon {
-    display: inline-grid;
-    place-items: center;
-    inline-size: 2rem;
-    aspect-ratio: 1;
-    border: 0;
-    border-radius: var(--fh-radius-round);
-    background: transparent;
-    color: var(--fh-color-text-muted);
-    text-decoration: none;
-    cursor: var(--fh-cursor-action);
-  }
-  .fh-pay__icon:hover { background-color: color-mix(in oklab, var(--fh-color-text) 10%, transparent); color: var(--fh-color-text); }
-  .fh-pay > .fh-button { border-radius: var(--fh-radius-pill); }
-
-  .fh-pay { max-inline-size: 100%; }
-  @container (inline-size < 30rem) {
-    .fh-pay > .fh-pay__doc,
-    .fh-pay > .fh-pay__icon { display: none; }
-  }
 
   /* —— Payment panel ——
    * Opens up out of the bar and sits over it. Head, the from → to route,
    * the total with its dates, collapsible payment details, and actions. */
-  .fh-pay__panel {
-    inline-size: min(var(--fh-pay-panel-width, 24rem), calc(100vw - 2rem));
-    margin: 0;
-    padding: var(--fh-inset-tile);
-    border: 0;
-    border-radius: var(--fh-radius-xl);
-    background-color: var(--fh-color-surface-raised);
-    color: var(--fh-color-text);
-    box-shadow: 0 0 0 var(--fh-border-thin) var(--fh-color-border), var(--fh-shadow-overlay);
-    font-size: var(--fh-type-body-sm);
-  }
-  .fh-pay__panel:popover-open {
-    display: grid;
-    gap: var(--fh-gap-grouped-wide);
-  }
-  @supports (position-anchor: --fh-pay) {
-    .fh-pay__panel {
-      position-anchor: --fh-pay;
-      inset: auto;
-      inset-block-end: anchor(bottom);
-      justify-self: anchor-center;
-    }
-  }
-
-  .fh-pay__head {
-    display: flex;
-    align-items: start;
-    justify-content: space-between;
-    gap: var(--fh-gap-grouped);
-  }
-  .fh-pay__route {
-    display: grid;
-    grid-template-columns: 1fr auto 1fr;
-    align-items: center;
-    gap: var(--fh-gap-related);
-    margin: 0;
-  }
-  .fh-pay__party {
-    display: flex;
-    align-items: center;
-    gap: var(--fh-gap-related);
-    min-inline-size: 0;
-    padding: var(--fh-gap-bound);
-    border-radius: var(--fh-radius-pill);
-    background-color: color-mix(in oklab, var(--fh-color-text) 7%, transparent);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  .fh-pay__party > :is(img, .fh-pay__mark) {
-    flex: none;
-    inline-size: 1.75rem;
-    block-size: 1.75rem;
-    border-radius: var(--fh-radius-round);
-    object-fit: cover;
-  }
-  .fh-pay__route > [aria-hidden] { color: var(--fh-color-text-subtle); }
-
-  .fh-pay__sum {
-    display: flex;
-    align-items: end;
-    justify-content: space-between;
-    gap: var(--fh-gap-grouped-wide);
-  }
-  .fh-pay__total {
-    display: grid;
-    gap: var(--fh-gap-bound);
-  }
-  .fh-pay__total > span,
-  .fh-pay__sum dt,
-  .fh-pay__details dt {
-    color: var(--fh-color-text-subtle);
-    font-family: var(--fh-font-mono);
-    font-size: var(--fh-type-fine);
-    letter-spacing: var(--fh-tracking-wide);
-    text-transform: uppercase;
-  }
-  .fh-pay__total > b {
-    font-family: var(--fh-font-figure, var(--fh-font-display));
-    font-size: var(--fh-pay-total-text, var(--fh-type-stat));
-    font-weight: var(--fh-weight-bold);
-    line-height: var(--fh-leading-none);
-    letter-spacing: var(--fh-tracking-snug);
-  }
-  .fh-pay__sum dl { display: flex; gap: var(--fh-gap-grouped-wide); margin: 0; text-align: end; }
-  .fh-pay__sum dd { margin: 0; font-weight: var(--fh-weight-bold); }
-  .fh-pay__sum dd small { display: block; color: var(--fh-color-text-subtle); font-weight: var(--fh-weight-regular); }
-
-  .fh-pay__details {
-    border-radius: var(--fh-radius-md);
-    background-color: color-mix(in oklab, var(--fh-color-text) 6%, transparent);
-  }
-  .fh-pay__details > summary {
-    display: flex;
-    justify-content: space-between;
-    padding: var(--fh-inset-control) var(--fh-inset-tile);
-    color: var(--fh-color-text-muted);
-    font-family: var(--fh-font-mono);
-    font-size: var(--fh-type-fine);
-    letter-spacing: var(--fh-tracking-wide);
-    text-transform: uppercase;
-    cursor: var(--fh-cursor-action);
-    list-style: none;
-  }
-  .fh-pay__details > summary::-webkit-details-marker { display: none; }
-  .fh-pay__details > summary::after { content: "+"; }
-  .fh-pay__details[open] > summary::after { content: "−"; }
-  .fh-pay__details dl {
-    display: grid;
-    gap: var(--fh-gap-grouped);
-    margin: 0;
-    padding: 0 var(--fh-inset-tile) var(--fh-inset-tile);
-  }
-  .fh-pay__details dd { margin: var(--fh-gap-bound) 0 0; font-weight: var(--fh-weight-bold); font-variant-numeric: tabular-nums; }
-
-  .fh-pay__actions {
-    display: flex;
-    align-items: center;
-    gap: var(--fh-gap-related);
-  }
-  .fh-pay__actions > .fh-button {
-    flex: 1;
-    justify-content: center;
-    border-radius: var(--fh-radius-pill);
-  }
 
   /* —— Motion: the panel grows up out of the bar —— */
   @media (prefers-reduced-motion: no-preference) {
-    .fh-pay__panel {
-      transform-origin: 50% 100%;
-      transition:
-        opacity var(--fh-duration-base) var(--fh-ease-out),
-        scale var(--fh-duration-slow) var(--fh-ease-out),
-        translate var(--fh-duration-slow) var(--fh-ease-out),
-        overlay var(--fh-duration-slow) allow-discrete,
-        display var(--fh-duration-slow) allow-discrete;
-    }
-    .fh-pay__panel:not(:popover-open) {
-      opacity: 0;
-      scale: 0.6 0.2;
-      translate: 0 1rem;
-    }
+
     @starting-style {
       .fh-pay__panel:popover-open {
         opacity: 0;

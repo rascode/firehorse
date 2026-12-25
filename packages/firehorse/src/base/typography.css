@@ -38,10 +38,6 @@
     color: var(--fh-color-text-muted);
   }
 
-  .fh-subtle {
-    color: var(--fh-color-text-subtle);
-  }
-
   /* Long-form reading (articles, legal, docs): bare elements take the roles, so prose needs no classes.
    * h1 to h6 read fh-h1 to fh-h6, p and li read body-lg (or --fh-prose-text), blockquote reads quote,
    * code and pre read code, small reads fine, figcaption reads caption. The rhythm is in em, so it

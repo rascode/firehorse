@@ -30,17 +30,6 @@
   }
 
   /* A smaller headline: a section opener or a landing panel. */
-  .fh-display-3 {
-    margin: 0;
-    font-family: var(--fh-type-display-3-family);
-    font-size: var(--fh-type-display-3);
-    font-weight: var(--fh-type-display-3-weight);
-    line-height: var(--fh-type-display-3-leading);
-    letter-spacing: var(--fh-type-display-3-tracking);
-    color: var(--fh-type-display-3-color);
-    text-wrap: balance;
-    max-inline-size: 20ch;
-  }
 
   /* The page title, one per page. */
   .fh-h1 {

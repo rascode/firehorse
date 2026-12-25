@@ -56,12 +56,6 @@
     border-inline-start: 0;
   }
 
-  .fh-card--solid {
-    --fh-card-border-style: solid;
-    --fh-card-border-color: var(--fh-color-rule);
-    --fh-card-bg: var(--fh-color-surface);
-  }
-
   /* Media: an image (or any art) flush to the card's top edge.
    *   <article class="fh-card"><figure class="fh-card__media"><img …></figure>…</article>
    * Ratio follows --fh-card-media-ratio / data-fh-card-media. */
@@ -83,35 +77,6 @@
   }
 
   /* Cover: the media fills the card and the content sits on a scrim. */
-  .fh-card--cover {
-    --fh-card-border-style: solid;
-    --fh-card-border-color: transparent;
-    justify-content: flex-end;
-    min-block-size: max(100%, 18rem);
-    overflow: hidden;
-    color: var(--fh-color-on-media);
-    isolation: isolate;
-
-    & .fh-card__media {
-      position: absolute;
-      inset: 0;
-      z-index: var(--fh-z-under);
-      margin: 0;
-      aspect-ratio: auto;
-      border-radius: inherit;
-
-      &::after {
-        content: "";
-        position: absolute;
-        inset: 0;
-        display: var(--fh-card-content-scrim, block);
-        background: linear-gradient(180deg, transparent 30%, var(--fh-color-scrim));
-      }
-    }
-
-    & .fh-card__body { color: color-mix(in oklab, currentColor 80%, transparent); }
-    & .fh-card__content { flex-grow: 0; }
-  }
 
   /* Content: an optional wrapper for everything but the media. On its own
    * it changes nothing; with data-fh-card-content="frost" it becomes a pane

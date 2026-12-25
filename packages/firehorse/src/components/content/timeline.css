@@ -65,7 +65,6 @@
     padding-block-start: var(--fh-gap-bound);
   }
 
-
   .fh-milestones__body {
     grid-column: 3;
     grid-row: 1;
@@ -99,125 +98,6 @@
    * column position (1.5 = halfway through the first column) and draws
    * the today line labelled with data-now. Scrolls sideways when narrow;
    * the labels stay pinned. */
-  .fh-schedule {
-    --fh-schedule-label: 10rem;
-    --_col: var(--fh-schedule-col-min, 4.5rem);
-    overflow-x: auto;
-    border: var(--fh-border-thin) dashed var(--fh-color-etch-soft);
-    border-radius: var(--fh-radius-md);
-    background-color: var(--fh-color-surface);
-  }
-
-  .fh-schedule__grid {
-    --_cols: var(--fh-schedule-cols, 6);
-    position: relative;
-    display: grid;
-    grid-template-columns: var(--fh-schedule-label) repeat(var(--_cols), minmax(var(--_col), 1fr));
-    min-inline-size: calc(var(--fh-schedule-label) + var(--_cols) * var(--_col));
-  }
-
-  .fh-schedule__head,
-  .fh-schedule__row {
-    display: grid;
-    grid-column: 1 / -1;
-    grid-template-columns: subgrid;
-    align-items: center;
-  }
-
-  .fh-schedule__head > * {
-    padding: var(--fh-inset-tight) var(--fh-inset-control);
-    color: var(--fh-color-text-subtle);
-    font-family: var(--fh-font-mono);
-    font-size: var(--fh-type-label);
-    letter-spacing: var(--fh-tracking-wider);
-    text-transform: uppercase;
-
-    & + * { border-inline-start: var(--fh-border-thin) dashed var(--fh-color-etch-soft); }
-  }
-
-  .fh-schedule__row {
-    min-block-size: 2.75rem;
-    border-block-start: var(--fh-border-thin) dashed var(--fh-color-etch-soft);
-    /* period lines, one per column, starting after the label */
-    background-image: linear-gradient(90deg, var(--fh-color-etch-soft) 1px, transparent 1px);
-    background-size: calc((100% - var(--fh-schedule-label)) / var(--_cols)) 100%;
-    background-position: var(--fh-schedule-label) 0;
-  }
-
-  .fh-schedule__label {
-    position: sticky;
-    inset-inline-start: 0;
-    z-index: 1;
-    grid-column: 1;
-    grid-row: 1;
-    align-self: stretch;
-    display: flex;
-    align-items: center;
-    gap: var(--fh-gap-related);
-    min-inline-size: 0;
-    padding-inline: var(--fh-inset-control);
-    background-color: var(--fh-color-surface);
-    font-size: var(--fh-type-body-sm);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-
-    &::before {
-      content: "";
-      flex: none;
-      inline-size: 0.5rem;
-      aspect-ratio: 1;
-      border-radius: var(--fh-radius-round);
-      background-color: var(--fh-tone, var(--fh-color-text-subtle));
-    }
-  }
-
-  .fh-schedule__bar {
-    grid-column: calc(var(--start, 1) + 1) / span var(--span, 1);
-    grid-row: 1;
-    min-inline-size: 0;
-    margin: 0.35rem 0.2rem;
-    padding: 0.3rem 0.65rem;
-    overflow: hidden;
-    border: var(--fh-border-thin) solid color-mix(in oklab, var(--fh-tone, var(--fh-color-text)) 55%, transparent);
-    border-radius: var(--fh-radius-pill);
-    background-color: color-mix(in oklab, var(--fh-tone, var(--fh-color-text)) 16%, transparent);
-    color: var(--fh-color-text);
-    font-size: var(--fh-type-caption);
-    white-space: nowrap;
-    text-overflow: ellipsis;
-
-    &[data-state="done"] { background-color: color-mix(in oklab, var(--fh-tone, var(--fh-color-text)) 42%, transparent); }
-    &[data-state="next"] { border-style: dashed; background-color: transparent; color: var(--fh-color-text-muted); }
-  }
-
-  .fh-schedule__grid[data-now]::after,
-  .fh-schedule__grid[data-now]::before {
-    position: absolute;
-    z-index: 2;
-    inset-inline-start: calc(var(--fh-schedule-label) + (100% - var(--fh-schedule-label)) * (var(--fh-schedule-now, 1) - 1) / var(--_cols));
-    pointer-events: none;
-  }
-
-  .fh-schedule__grid[data-now]::after {
-    content: "";
-    inset-block: 0;
-    border-inline-start: 2px solid var(--fh-color-accent);
-  }
-
-  .fh-schedule__grid[data-now]::before {
-    content: attr(data-now);
-    inset-block-start: 0.35rem;
-    translate: -50% 0;
-    padding: 0.05rem 0.4rem;
-    border-radius: var(--fh-radius-pill);
-    background-color: var(--fh-color-accent);
-    color: var(--fh-color-on-accent);
-    font-family: var(--fh-font-mono);
-    font-size: var(--fh-type-fine);
-    letter-spacing: var(--fh-tracking-wider);
-    text-transform: uppercase;
-  }
 
   /* —— Activity feed (TML-1.4) ——————————————————————————————
    *   <ol class="fh-activity">
@@ -358,7 +238,6 @@
   }
 
   /* .fh-phases__date is a Stamp (STM, caps; toned when now). */
-
 
   /* What a stop holds: a short list of items, each with a status dot.
    *   <ul class="fh-phases__items"><li><span class="fh-badge fh-badge--dot" data-tone="amber"></span><a href="#x">Item</a></li></ul> */

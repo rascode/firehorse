@@ -69,11 +69,6 @@
 
   /* Content that starts on the panel's left edge steps off it, and stays
    * inside the panel's width, so text never runs across the edge line. */
-  .fh-panel-inset {
-    box-sizing: border-box;
-    max-inline-size: min(var(--fh-panel-size, 52rem), 100% - var(--fh-panel-gutter, 3rem));
-    padding-inline: var(--fh-panel-pad, var(--fh-inset-card));
-  }
 
   /* A footer that takes its time: the columns, then open room to the bottom of the page. */
   .fh-footer--tall {

@@ -27,10 +27,10 @@
 
 @layer fh.utilities {
   @media (prefers-reduced-motion: no-preference) {
-    :root.fh-js :is([data-fh-enter], [data-fh-enter-children] > *) {
+    :root.fh-js :is([data-fh-enter],[data-fh-enter-children] > *) {
       animation: var(--_fh-enter, fh-enter-rise) var(--_fh-enter-time, var(--fh-duration-intro)) var(--_fh-enter-ease, var(--fh-ease-out)) var(--fh-at, calc(var(--fh-step, 0) * var(--fh-intro-beat) + var(--_fh-i, 0) * var(--fh-stagger))) both;
     }
-    :root.fh-js:not(.fh-ready) :is([data-fh-enter], [data-fh-enter-children] > *) { animation-play-state: paused; }
+    :root.fh-js:not(.fh-ready) :is([data-fh-enter],[data-fh-enter-children] > *) { animation-play-state: paused; }
 
     [data-fh-enter="rise"], [data-fh-enter-children=""], [data-fh-enter-children="rise"] { --_fh-enter: fh-enter-rise; }
     [data-fh-enter="drop"], [data-fh-enter-children="drop"] { --_fh-enter: fh-enter-drop; }
@@ -107,7 +107,7 @@
   @media (prefers-reduced-motion: no-preference) {
     @supports (animation-timeline: scroll()) {
       .fh-recede { animation: fh-recede linear both; animation-timeline: scroll(root block); animation-range: 0 var(--fh-recede-range); will-change: scale; }
-      .fh-scroll-fade { animation: fh-scroll-fade linear both; animation-timeline: scroll(root block); animation-range: 0 var(--fh-recede-range); }
+
     }
   }
   @media (prefers-reduced-motion: reduce) { .fh-recede { scale: 1; } }

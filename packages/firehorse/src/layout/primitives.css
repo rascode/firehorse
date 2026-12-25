@@ -149,23 +149,8 @@
   }
 
   /* —— Center: constrain a measure and center it —— */
-  .fh-center {
-    box-sizing: content-box;
-    max-inline-size: var(--fh-measure-max, var(--fh-measure));
-    margin-inline: auto;
-  }
 
   /* —— Frame ratio: media that holds an aspect ratio —— */
-  .fh-ratio {
-    aspect-ratio: var(--fh-ratio, 16 / 9);
-    overflow: hidden;
-
-    & > :is(img, video, iframe) {
-      inline-size: 100%;
-      block-size: 100%;
-      object-fit: cover;
-    }
-  }
 
   /* —— Reel: horizontal scroller with snap —— */
   .fh-reel {
@@ -188,10 +173,5 @@
    * step and the density in effect (tokens/size.css), so it is never a guess.
    *   <div class="fh-spacer" aria-hidden="true"></div>
    * In a row it is that wide; in a column, that tall. */
-  .fh-spacer {
-    display: block;
-    flex: none;
-    inline-size: var(--fh-spacer);
-    block-size: var(--fh-spacer);
-  }
+
 }
