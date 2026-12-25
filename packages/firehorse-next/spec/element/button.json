@@ -1,0 +1,30 @@
+{
+  "id": "button",
+  "code": "btn",
+  "level": "element",
+  "name": "Button",
+  "plain": "A button that does something when pressed. Three looks: solid (the main action), soft (secondary, like Cancel) and quiet (low emphasis). Example: \"Create project\" is solid, \"Cancel\" is soft. Labels are in sentence case.",
+  "agent": "Use <button class=\"fh-btn\" data-fh-look=\"solid|soft|quiet\">. Put the verb in the label. Use <a class=\"fh-btn\"> only for navigation. Never a div. An icon-only button must have aria-label. Disabled uses the disabled attribute.",
+  "a11y": {
+    "name": "The visible label is the accessible name. Icon-only buttons need aria-label; the browser check fails a button with neither.",
+    "role": "Native HTML element, so the role is built in.",
+    "keyboard": "Enter and Space press it (native).",
+    "focus-visible": "Shows the focus ring from the focus family. Never outline: none.",
+    "target-size": "At least target-min tall and wide, including padding.",
+    "state-not-by-color-alone": "Disabled lowers contrast (exempt under WCAG 1.4.3) and changes the cursor; pressed shows a visible inset."
+  },
+  "classes": [
+    "fh-btn"
+  ],
+  "tokens": {
+    "--fh-btn-height": {
+      "value": "2.125rem",
+      "plain": "34px, as in the canvas footer"
+    },
+    "--fh-btn-pad": {
+      "value": "0.875rem",
+      "plain": "Side padding"
+    }
+  },
+  "css": "src/element/button.css"
+}

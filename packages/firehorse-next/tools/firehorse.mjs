@@ -59,9 +59,21 @@ export function check() {
     results.push({ theme, fg: p.fg, bg: p.bg, ratio: +r.toFixed(2), min: p.min });
     if (r < p.min) errors.push(`${f.file}: ${theme} ${p.fg} ${fg} on ${p.bg} ${bg} is ${r.toFixed(2)}:1, needs ${p.min}:1`);
   }
+  // hand-written CSS follows the rules
+  for (const f of families.filter((x) => x.css)) {
+    if (!existsSync(join(root, f.css))) { errors.push(`${f.file}: css file ${f.css} is missing`); continue; }
+    const css = readFileSync(join(root, f.css), "utf8");
+    const bare = css.replace(/\/\*[\s\S]*?\*\//g, "");
+    if (/#[0-9a-fA-F]{3,8}\b/.test(bare) || /\brgba?\(/.test(bare)) errors.push(`${f.css}: raw color; use a color token`);
+    for (const m of bare.matchAll(/(?<![\w-])(-?[\d.]+)px/g)) if (!["1", "2"].includes(m[1])) errors.push(`${f.css}: ${m[0]} is in px; use rem or a token (only 1px and 2px lines are allowed)`);
+    for (const m of bare.matchAll(/var\((--fh-[\w-]+)/g)) if (!tokens[m[1]] && !css.includes(`${m[1]}:`)) errors.push(`${f.css}: ${m[1]} is not defined in the spec`);
+    for (const c of f.classes ?? []) if (!bare.includes(`.${c}`)) errors.push(`${f.css}: class ${c} is listed in the spec but not styled`);
+    for (const m of bare.matchAll(/\.(fh-[\w-]+)/g)) if (!(f.classes ?? []).includes(m[1])) errors.push(`${f.css}: class ${m[1]} is styled but not listed in ${f.file}`);
+    if (/outline:\s*none/.test(bare)) errors.push(`${f.css}: outline: none removes the focus ring`);
+  }
   // generated file in step with the spec
   const out = generate(false);
-  if (!existsSync(join(root, "src/setting/setting.css")) || readFileSync(join(root, "src/setting/setting.css"), "utf8") !== out) errors.push("src/setting/setting.css is out of date; run `npm run generate`");
+  if (!existsSync(join(root, "src/firehorse.css")) || readFileSync(join(root, "src/firehorse.css"), "utf8") !== out) errors.push("src/firehorse.css is out of date; run `npm run generate`");
   return { errors, families: families.length, tokens: Object.keys(tokens).length, pairs: results.length };
 }
 
@@ -72,7 +84,8 @@ export function generate(write = true) {
     if ("dark" in t) { dark.push(`    ${n}: ${t.dark};`); light.push(`    ${n}: ${t.light};`); } else plain.push(`    ${n}: ${t.value};`);
   }
   const motion = families.find((f) => f.id === "motion");
-  const css = `/* Generated from spec/setting by tools/firehorse.mjs. Do not edit by hand. */
+  const css = `/* Generated from spec by tools/firehorse.mjs. Do not edit by hand. */
+@layer fh.setting, fh.element, fh.group, fh.component, fh.section, fh.page;
 @layer fh.setting {
   :root {
 ${plain.join("\n")}
@@ -102,13 +115,16 @@ ${motion.reducedMotion.map((n) => `      ${n}: 0ms;`).join("\n")}
   }
 }
 `;
-  if (write) writeFileSync(join(root, "src/setting/setting.css"), css);
-  return css;
+  const parts = [css];
+  for (const f of families.filter((x) => x.css)) parts.push(`/* ${f.level}/${f.id} */\n` + readFileSync(join(root, f.css), "utf8"));
+  const all = parts.join("\n");
+  if (write) writeFileSync(join(root, "src/firehorse.css"), all);
+  return all;
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const cmd = process.argv[2];
-  if (cmd === "generate") { generate(); console.log("wrote src/setting/setting.css"); }
+  if (cmd === "generate") { generate(); console.log("wrote src/firehorse.css"); }
   else if (cmd === "check") {
     const r = check();
     if (r.errors.length) { console.error(r.errors.join("\n")); console.error(`\n${r.errors.length} problem(s)`); process.exit(1); }

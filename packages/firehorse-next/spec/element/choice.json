@@ -1,0 +1,28 @@
+{
+  "id": "choice",
+  "code": "cho",
+  "level": "element",
+  "name": "Choice button",
+  "plain": "A square button for picking one option, or several, with a small color dot. Example: the area choices Estate, Business and Schema on the New project form. The picked one has a thicker ring and a check mark. The same choice can be a pill with a dashed edge (data-fh-shape=\"pill\"), used for pick-one chip groups such as Key belongs to: One agent, Pool, One-off. The picked pill has a solid edge, heavier text and a check mark.",
+  "agent": "Use <label class=\"fh-choice\"><input type=\"radio|checkbox\" name=...><span class=\"fh-choice__face\"><span class=\"fh-choice__dot\" style=\"--fh-choice-dot: var(--fh-color-sky)\"></span>Label</span></label>. The input is real and only visually hidden. A set of choices goes in a Group with a legend.",
+  "a11y": {
+    "name": "The text inside the label.",
+    "role": "Native radio or checkbox.",
+    "keyboard": "Arrow keys move inside a radio set, Space picks (native).",
+    "focus-visible": "Shows the focus ring from the focus family. Never outline: none.",
+    "target-size": "At least target-min tall and wide, including padding.",
+    "state-not-by-color-alone": "The picked choice gets a thicker ring and a check mark. The dot is decoration."
+  },
+  "classes": [
+    "fh-choice",
+    "fh-choice__face",
+    "fh-choice__dot"
+  ],
+  "tokens": {
+    "--fh-choice-dot": {
+      "value": "var(--fh-color-muted)",
+      "plain": "Color of the small dot. Set it on one choice or chip to mark it, for example var(--fh-color-sky)."
+    }
+  },
+  "css": "src/element/choice.css"
+}

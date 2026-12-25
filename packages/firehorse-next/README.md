@@ -11,7 +11,7 @@ The fresh Firehorse library. It is built next to `packages/firehorse`, which sta
 
 ```sh
 npm run check      # validates the spec, runs 46 contrast checks in dark and light, confirms the CSS is current
-npm run generate   # writes src/setting/setting.css from the spec
+npm run generate   # writes src/firehorse.css from the spec
 npm test
 ```
 

@@ -22,8 +22,7 @@ test("six levels, and only three are published for V1", () => {
   assert.deepEqual(index.published, ["setting", "element", "group"]);
 });
 
-test("a spec entry without accessibility text fails the check", () => {
+test("every family says something for each accessibility line of its level", () => {
   const { families, index } = loadSpec();
-  const lines = index.accessibility.perLevel.setting;
-  for (const f of families) for (const l of lines) assert.ok(f.a11y[l], `${f.id} says nothing for ${l}`);
+  for (const f of families) for (const l of index.accessibility.perLevel[f.level]) assert.ok(f.a11y[l], `${f.id} says nothing for ${l}`);
 });

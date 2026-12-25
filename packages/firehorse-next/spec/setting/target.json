@@ -1,7 +1,7 @@
 {
   "id": "target", "level": "setting", "name": "Target size",
-  "plain": "The smallest size of anything a finger or a mouse must hit. Example: a small icon button is still 1.5rem (24px) square, and primary buttons are 2.75rem (44px) tall.",
-  "agent": "Every clickable thing is at least target-min wide and tall, including its padding. Primary actions use target-comfort.",
+  "plain": "The smallest size of anything a finger or a mouse must hit. Example: a small icon button is still 1.5rem (24px) square, and buttons are 2.125rem (34px) tall, and 2.75rem (44px) on touch screens.",
+  "agent": "Every clickable thing is at least target-min wide and tall, including its padding. Buttons use target-comfort on touch screens (pointer: coarse).",
   "a11y": { "contrast": "not applicable", "scalable-units": "Both sizes are in rem.", "reduced-motion": "not applicable", "focus-visible": "not applicable", "target-size": "This family defines it: 24px is the WCAG 2.2 AA floor (2.5.8), 44px the comfortable size." },
   "tokens": {
     "--fh-target-min": { "value": "1.5rem", "plain": "24px floor" },

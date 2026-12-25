@@ -1,0 +1,6 @@
+@layer fh.element {
+  .fh-field { display: grid; grid-template-columns: 1fr auto; column-gap: var(--fh-space-2); row-gap: var(--fh-space-1); align-items: baseline; }
+  .fh-field > :not(.fh-field__label, .fh-field__note) { grid-column: 1 / -1; }
+  .fh-field__label { font: var(--fh-weight-semibold) var(--fh-text-xs) / var(--fh-leading-tight) var(--fh-font-sans); color: var(--fh-color-text); }
+  .fh-field__note { font: var(--fh-weight-medium) var(--fh-text-2xs) / var(--fh-leading-tight) var(--fh-font-sans); color: var(--fh-color-muted); text-align: end; }
+}

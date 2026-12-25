@@ -1,0 +1,23 @@
+{
+  "id": "field",
+  "code": "fld",
+  "level": "element",
+  "name": "Field label and note",
+  "plain": "The label above an input, with a small note on the right. Example: \"Project name\" on the left, \"optional\" or \"in 10 days\" on the right. The label is bold sentence case in the page's sans font, not small capitals.",
+  "agent": "Wrap each control as <div class=\"fh-field\"><label class=\"fh-field__label\" for=ID>Text</label><span class=\"fh-field__note\" id=ID-note>optional</span> then the control. The control gets aria-describedby pointing at the note. Never use placeholder text as the label. Required fields say \"required\" in the note and carry the required attribute.",
+  "a11y": {
+    "name": "Every control has a visible label tied by for and id. The browser check fails an input without one.",
+    "role": "Native label and control.",
+    "keyboard": "Clicking the label focuses the control.",
+    "focus-visible": "Shows the focus ring from the focus family. Never outline: none.",
+    "target-size": "The label is not itself a target.",
+    "state-not-by-color-alone": "Every state (selected, invalid, disabled) also changes shape, text or an icon."
+  },
+  "classes": [
+    "fh-field",
+    "fh-field__label",
+    "fh-field__note"
+  ],
+  "tokens": {},
+  "css": "src/element/field.css"
+}

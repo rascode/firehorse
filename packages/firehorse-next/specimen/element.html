@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Element specimen</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../src/firehorse.css">
+<style>
+  @layer fh.page { body { margin: 0; padding: 2rem; font-family: var(--fh-font-sans); background: var(--fh-color-bg); color: var(--fh-color-text); } form { display: grid; gap: 1.125rem; max-inline-size: 35rem; background: var(--fh-color-surface); padding: 1.5rem; } .row { display: flex; gap: .5rem; flex-wrap: wrap; } fieldset { border: 0; padding: 0; margin: 0; } legend { font-size: var(--fh-text-xs); font-weight: var(--fh-weight-semibold); padding: 0; margin-block-end: .375rem; } }
+</style>
+</head>
+<body>
+<main>
+<h1>Element specimen</h1>
+<form>
+  <div class="fh-field">
+    <label class="fh-field__label" for="name">Project name</label>
+    <span class="fh-field__note" id="name-note">required</span>
+    <input class="fh-input" id="name" required aria-describedby="name-note" value="Harbor View listings">
+  </div>
+  <div class="fh-field">
+    <label class="fh-field__label" for="notes">Notes</label>
+    <span class="fh-field__note" id="notes-note">optional</span>
+    <textarea class="fh-input" id="notes" aria-describedby="notes-note"></textarea>
+  </div>
+  <div class="fh-field">
+    <label class="fh-field__label" for="area">Area</label>
+    <span class="fh-field__note" id="area-note">pick one</span>
+    <select class="fh-input" id="area" aria-describedby="area-note"><option>Estate</option><option>Business</option></select>
+  </div>
+  <div class="fh-field">
+    <label class="fh-field__label" for="bad">Owner</label>
+    <span class="fh-field__note" id="bad-note">required</span>
+    <input class="fh-input" id="bad" aria-invalid="true" aria-describedby="bad-note">
+  </div>
+  <fieldset>
+    <legend>Area choices</legend>
+    <div class="row">
+      <label class="fh-choice"><input type="radio" name="a" checked><span class="fh-choice__face"><span class="fh-choice__dot" style="--fh-choice-dot: var(--fh-color-sky)"></span>Estate</span></label>
+      <label class="fh-choice"><input type="radio" name="a"><span class="fh-choice__face"><span class="fh-choice__dot" style="--fh-choice-dot: var(--fh-color-violet)"></span>Business</span></label>
+      <label class="fh-choice"><input type="radio" name="a"><span class="fh-choice__face"><span class="fh-choice__dot" style="--fh-choice-dot: var(--fh-color-green)"></span>Schema</span></label>
+    </div>
+  </fieldset>
+  <fieldset>
+    <legend>Key belongs to</legend>
+    <div class="row">
+      <label class="fh-choice" data-fh-shape="pill"><input type="radio" name="k" checked><span class="fh-choice__face"><span class="fh-choice__dot" style="--fh-choice-dot: var(--fh-color-amber)"></span>One agent</span></label>
+      <label class="fh-choice" data-fh-shape="pill"><input type="radio" name="k"><span class="fh-choice__face"><span class="fh-choice__dot" style="--fh-choice-dot: var(--fh-color-green)"></span>Pool</span></label>
+      <label class="fh-choice" data-fh-shape="pill"><input type="radio" name="k"><span class="fh-choice__face"><span class="fh-choice__dot" style="--fh-choice-dot: var(--fh-color-red)"></span>One-off</span></label>
+    </div>
+  </fieldset>
+  <div class="row">
+    <span class="fh-chip"><span class="fh-chip__dot" style="--fh-choice-dot: var(--fh-color-sky)"></span>Design<button type="button" class="fh-chip__remove" aria-label="Remove Design"></button></span>
+    <button type="button" class="fh-chip">+ Add tag</button>
+  </div>
+  <div class="row">
+    <button class="fh-btn" type="submit">Create project</button>
+    <button class="fh-btn" type="button" data-fh-look="soft">Cancel</button>
+    <button class="fh-btn" type="button" data-fh-look="quiet">Learn more</button>
+    <button class="fh-btn" type="button" disabled>Disabled</button>
+  </div>
+</form>
+</main>
+</body>
+</html>

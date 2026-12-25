@@ -1,0 +1,23 @@
+{
+  "id": "chip",
+  "code": "chp",
+  "level": "element",
+  "name": "Chip",
+  "plain": "A small rounded label, with an optional dot and an optional remove button. Example: the team chip \"Design\" or the tag chip \"billing\". An \"Add tag\" chip has a plus icon and words.",
+  "agent": "Use <span class=\"fh-chip\"> for a label, <button class=\"fh-chip\"> for one that does something, and add <button class=\"fh-chip__remove\" aria-label=\"Remove Design\"> when it can be removed.",
+  "a11y": {
+    "name": "Its text. The remove button names what it removes.",
+    "role": "Native span or button.",
+    "keyboard": "Buttons are native. Remove is reached after the chip text.",
+    "focus-visible": "Shows the focus ring from the focus family. Never outline: none.",
+    "target-size": "A chip that acts is at least target-min tall and wide. A plain label is not interactive and is exempt.",
+    "state-not-by-color-alone": "Every state (selected, invalid, disabled) also changes shape, text or an icon."
+  },
+  "classes": [
+    "fh-chip",
+    "fh-chip__dot",
+    "fh-chip__remove"
+  ],
+  "tokens": {},
+  "css": "src/element/chip.css"
+}
