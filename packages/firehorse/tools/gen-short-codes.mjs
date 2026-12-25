@@ -14,6 +14,7 @@ L.push("- An **ID** is `UNIT[-VERSION][-SIZE]`: `BTN-GH-L` is a large ghost butt
 L.push("- A version or size in the class list **replaces** the ID's: `BTN-SO-L ET` is `BTN-ET-L`. An `fh-` class already on the element also beats the ID.");
 L.push("- Each code means one thing everywhere. A plain name works in place of a code, in any case: `BTN-solid-large` is `BTN-SO-L`.");
 L.push("- Put the code on the element as `data-code`, beside the existing classes: `<button class=\"fh-button\" data-code=\"BTN-GH-L\">`. `applyCodes(document)` adds the classes and attributes.");
+L.push("- **The classes are added only when `applyCodes()` runs.** Without the script, `data-code` is only a label: nothing is expanded and the class-beats-ID rule does not happen. Write the `fh-` classes beside `data-code` when the page must not depend on the script.");
 L.push("- A code in no list, or in the wrong place, is an error that lists the codes that fit (`data-code-error`). **Stop and ask. Never guess.**");
 L.push("- An old code (`BTN-2.2`: letters, dash, digits, dot, digits) is not a short code. Look it up in the Index; do not interpret it.", "");
 for (const [unit, u] of Object.entries(UNITS)) {

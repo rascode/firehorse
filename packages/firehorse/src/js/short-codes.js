@@ -19,6 +19,12 @@
  * accepted when typed ("solid" is SO). An unknown code is an error that lists
  * the codes that fit, and the agent asks. It never guesses.
  *
+ * The classes are added only when applyCodes() runs. Without the script a page
+ * shows what its fh- classes show: data-code is then just a label, nothing is
+ * expanded, and the class-beats-ID rule does not happen (a button with only
+ * data-code="BTN-GH-L" looks like a plain solid button). Write the fh- classes
+ * beside data-code when the page must not depend on the script.
+ *
  *   import "firehorse/short-codes";               // nothing runs until you call it
  *   import { applyCodes, parseCode, listCodes } from "firehorse/short-codes";
  *   applyCodes(document);                          // every [data-code] gets its classes and attributes
