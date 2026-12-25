@@ -3,8 +3,8 @@
   "code": "avt",
   "level": "element",
   "name": "Avatar",
-  "plain": "A small round mark for a person or an agent: their initials on a colored circle, or their picture. Example: \"AC\" on sky blue for Ava Chen, or a violet circle for an agent. Three sizes: small, medium, large.",
-  "agent": "Use <span class=\"fh-avatar\" role=\"img\" aria-label=\"Ava Chen\">AC</span>. Two letters at most. Set the color on one avatar with style=\"--fh-avatar-tone: var(--fh-color-violet)\" (agents are violet). Set data-fh-size=\"sm|md|lg\". For a picture, put <img src alt=\"\"> inside and keep the aria-label on the span. Never put the only name of a person in an avatar; show the name in text next to it. An agent is a square tile with an icon: <span class=\"fh-avatar\" data-fh-kind=\"agent\" role=\"img\" aria-label=\"builder\"><svg aria-hidden=\"true\">…</svg></span>. A team is <ul class=\"fh-avatar-stack\" aria-label=\"Team: Rascode, Dana and 2 more\"><li><span class=\"fh-avatar\" role=\"img\" aria-label=\"Rascode\">R</span></li>…<li><span class=\"fh-avatar-stack__more\">+2</span></li></ul>; the list label names everyone.",
+  "plain": "A small round mark for a person or an agent: their initials on a colored circle, or their photo, with the initials behind it in case the photo does not load. Example: \"AC\" on sky blue for Ava Chen, or a violet circle for an agent. Four sizes: small, medium, large, extra large.",
+  "agent": "Use <span class=\"fh-avatar\" role=\"img\" aria-label=\"Ava Chen\">AC</span>. Two letters at most. Set the color on one avatar with style=\"--fh-avatar-tone: var(--fh-color-violet)\" (agents are violet). Set data-fh-size=\"sm|md|lg|xl\". For a photo, put the initials in the span and add <img src=\"\u2026\" alt=\"\"> before them: <span class=\"fh-avatar\" role=\"img\" aria-label=\"Ava Chen\"><img src=\"ava.jpg\" alt=\"\">AC</span>. The photo covers the initials; if it fails to load, the initials show. Always give the empty alt and keep the aria-label on the span. Never put the only name of a person in an avatar; show the name in text next to it. An agent is a square tile with an icon: <span class=\"fh-avatar\" data-fh-kind=\"agent\" role=\"img\" aria-label=\"builder\"><svg aria-hidden=\"true\">\u2026</svg></span>. A team is <ul class=\"fh-avatar-stack\" aria-label=\"Team: Rascode, Dana and 2 more\"><li><span class=\"fh-avatar\" role=\"img\" aria-label=\"Rascode\">R</span></li>\u2026<li><span class=\"fh-avatar-stack__more\">+2</span></li></ul>; the list label names everyone.",
   "a11y": {
     "name": "role=img with aria-label carrying the full name. The initials inside are decoration for sighted people.",
     "role": "img, set on the span.",
@@ -22,6 +22,10 @@
     "--fh-avatar-tone": {
       "value": "var(--fh-color-sky)",
       "plain": "Circle color. Use a tone color from the color family."
+    },
+    "--fh-avatar-ring": {
+      "value": "var(--fh-color-raised)",
+      "plain": "Ring around each avatar in a stack. Set it to the color behind the stack so the overlap looks cut out."
     }
   },
   "pairs": [

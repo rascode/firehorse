@@ -1,7 +1,7 @@
 @layer fh.element {
   .fh-avatar {
     --_size: 1.5rem;
-    display: inline-grid; place-items: center; flex: none; overflow: hidden;
+    position: relative; display: inline-grid; place-items: center; flex: none; overflow: hidden;
     inline-size: var(--_size); block-size: var(--_size);
     font: var(--fh-weight-semibold) var(--fh-text-2xs) / 1 var(--fh-font-sans);
     color: var(--fh-color-bg); background: var(--fh-avatar-tone);
@@ -9,13 +9,15 @@
   }
   .fh-avatar[data-fh-size="sm"] { --_size: 1.25rem; }
   .fh-avatar[data-fh-size="lg"] { --_size: 2rem; font-size: var(--fh-text-xs); }
-  .fh-avatar > img { inline-size: 100%; block-size: 100%; object-fit: cover; }
+  .fh-avatar[data-fh-size="xl"] { --_size: 2.25rem; font-size: var(--fh-text-sm); }
+  .fh-avatar > img { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; object-fit: cover; }
 }
 @layer fh.element {
   .fh-avatar[data-fh-kind="agent"] { border-radius: var(--fh-radius-control); color: var(--fh-avatar-tone); background: color-mix(in oklab, var(--fh-avatar-tone) 18%, transparent); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--fh-avatar-tone) 30%, transparent); }
   .fh-avatar[data-fh-kind="agent"] > svg { inline-size: 62%; block-size: 62%; }
   .fh-avatar-stack { display: inline-flex; margin: 0; padding: 0; list-style: none; }
   .fh-avatar-stack > li + li { margin-inline-start: calc(-1 * var(--fh-space-2)); }
-  .fh-avatar-stack .fh-avatar { box-shadow: 0 0 0 2px var(--fh-color-raised); }
+  .fh-avatar-stack .fh-avatar { box-shadow: 0 0 0 2px var(--fh-avatar-ring, var(--fh-color-raised)); }
+  .fh-avatar-stack[data-fh-size="xl"] > li + li { margin-inline-start: calc(-1 * 0.625rem); }
   .fh-avatar-stack__more { display: inline-grid; place-items: center; min-inline-size: 1.25rem; block-size: 1.25rem; padding-inline: var(--fh-space-1); box-sizing: border-box; border-radius: var(--fh-radius-pill); background: var(--fh-color-lifted); box-shadow: 0 0 0 2px var(--fh-color-raised); font: var(--fh-weight-semibold) var(--fh-text-2xs) / 1 var(--fh-font-sans); color: var(--fh-color-text); }
 }
