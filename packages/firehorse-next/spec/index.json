@@ -90,10 +90,20 @@
       "sidecar-panel",
       "table",
       "detail-list",
-      "list"
+      "list",
+      "calendar",
+      "date-picker"
     ],
     "section": [
       "app-shell"
+    ],
+    "page": [
+      "page-overview",
+      "page-list",
+      "page-detail",
+      "page-form",
+      "page-empty",
+      "page-editor"
     ]
   },
   "accessibility": {

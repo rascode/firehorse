@@ -1,0 +1,9 @@
+@layer fh.page {
+  .fh-page-overview { display: grid; gap: var(--fh-space-5); grid-template-areas:"header header" "stats stats" "primary secondary"; grid-template-columns:minmax(0,2fr) minmax(0,1fr); }
+  .fh-page-overview__header { grid-area: header; min-inline-size: 0; }
+  .fh-page-overview__stats { grid-area: stats; min-inline-size: 0; }
+  .fh-page-overview__primary { grid-area: primary; min-inline-size: 0; }
+  .fh-page-overview__secondary { grid-area: secondary; min-inline-size: 0; }
+  .fh-page-overview__stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: var(--fh-space-4); }
+  @container (max-width: 48rem) { .fh-page-overview { grid-template-areas: "header" "stats" "primary" "secondary"; grid-template-columns: minmax(0, 1fr); } }
+}

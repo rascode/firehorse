@@ -1,0 +1,22 @@
+{
+  "id": "page-detail",
+  "code": "pdt",
+  "level": "page",
+  "name": "Detail page",
+  "plain": "A page about one record: header, then the main sections with a narrow column of facts beside them. Example: Ava's agent page with her description on the left and a detail list on the right.",
+  "agent": "<div class=\"fh-page-detail\"><div class=\"fh-page-detail__header\">\u2026</div><div class=\"fh-page-detail__main\">\u2026</div><div class=\"fh-page-detail__aside\">\u2026</div></div>. Slots: header, main, aside. Put it inside main of the app shell. The header slot holds the one h1. Leave a slot out and its area collapses; never add a slot that is not listed.",
+  "a11y": {
+    "title": "The page has one h1 in the header slot; the document title matches it.",
+    "skip-link": "The app shell provides the skip link to main; the template adds none.",
+    "landmarks": "Slots are plain divs; put real landmarks (nav, aside, section with a heading) inside them.",
+    "responsive-reflow": "The grid collapses to one column in a container narrower than 48rem, with no horizontal scrolling at 320px."
+  },
+  "classes": [
+    "fh-page-detail",
+    "fh-page-detail__header",
+    "fh-page-detail__main",
+    "fh-page-detail__aside"
+  ],
+  "tokens": {},
+  "css": "src/page/page-detail.css"
+}

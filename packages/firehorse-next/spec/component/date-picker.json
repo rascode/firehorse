@@ -1,0 +1,25 @@
+{
+  "id": "date-picker",
+  "code": "dtp",
+  "level": "component",
+  "name": "Date picker",
+  "plain": "A date field with a button that opens a calendar. Example: \"Due date\" shows 2026-12-10, and the button opens the month so you can click the 10th. Also does date and time, and a range such as a stay.",
+  "agent": "Keep the native input as the value that submits: <div class=\"fh-datepicker\" data-mode=\"single\"><div class=\"fh-field\"><label class=\"fh-field__label\" for=\"due\">Due date</label><input class=\"fh-input\" type=\"date\" id=\"due\" name=\"due\"></div></div>. data-mode is single, datetime (use type=datetime-local) or range (two type=date inputs, start then end). Load calendar.js and it adds the button and popover. Without the script the browser's own date input still works. Never replace the native input with a div.",
+  "a11y": {
+    "name": "The date field keeps its visible label. The open button is named \"Choose due date\" from that label, and the popover dialog has the same name.",
+    "role": "The trigger has aria-haspopup=dialog and aria-expanded. The popover is a dialog.",
+    "keyboard": "Tab to the button, Enter or Space opens, Escape closes. Typing a date in the field still works and stays in step with the calendar.",
+    "focus-management": "Opening moves focus to the chosen day (or today). Closing returns focus to the open button, as the Radix Popover does.",
+    "live-updates": "Picking a date updates the field and the calendar status line says what was picked."
+  },
+  "classes": [
+    "fh-datepicker",
+    "fh-datepicker__row",
+    "fh-datepicker__trigger",
+    "fh-datepicker__icon",
+    "fh-datepicker__panel"
+  ],
+  "tokens": {},
+  "css": "src/component/date-picker.css",
+  "js": "src/component/calendar.js"
+}
