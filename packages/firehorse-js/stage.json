@@ -28,6 +28,8 @@
     "dist/image-stack.d.ts": "dist/image-stack.d.ts",
     "dist/activity-log.js": "dist/activity-log.js",
     "dist/activity-log.d.ts": "dist/activity-log.d.ts",
+    "dist/calendar.js": "dist/calendar.js",
+    "dist/calendar.d.ts": "dist/calendar.d.ts",
     "dist/image-field.js": "dist/image-field.js",
     "dist/image-field.d.ts": "dist/image-field.d.ts",
     "dist/values.js": "dist/values.js",

@@ -20,7 +20,7 @@ home: https://firehorse.design · source: https://github.com/rascode/firehorse
 Pin the version. The CDN link carries an integrity hash, so the browser loads this exact file or nothing:
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/firehorse@1.0.0-beta.5/dist/firehorse.min.css" integrity="sha384-lHFHIEFC/8Kc/5X+aKlWr7rKdWY7BrlT93UmJkFiiq80Qp1yRMMRUzzvqaYPsGXS" crossorigin="anonymous">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/firehorse@1.0.0-beta.5/dist/firehorse.min.css" integrity="sha384-CvBy8JbNJC/QiN+J1Fs2ZHAI3i2QSQEwUbJ2QQbfweK4tKXO/e8aE0R2AHfUnAe4" crossorigin="anonymous">
 ```
 
 From npm (betas install from the `next` tag):

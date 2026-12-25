@@ -1315,6 +1315,13 @@
       "tier": "free"
     },
     {
+      "id": "CAL",
+      "name": "Calendar pickers",
+      "category": "forms",
+      "status": "hold",
+      "tier": "free"
+    },
+    {
       "id": "DTB",
       "name": "Datatable",
       "category": "data",

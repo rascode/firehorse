@@ -35,7 +35,7 @@ npm i firehorse@next          # then, once at the top of your app: import "fireh
 Or link it from a CDN. The link is pinned to one version and carries an integrity hash, so the browser loads that exact file or nothing:
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/firehorse@1.0.0-beta.5/dist/firehorse.min.css" integrity="sha384-lHFHIEFC/8Kc/5X+aKlWr7rKdWY7BrlT93UmJkFiiq80Qp1yRMMRUzzvqaYPsGXS" crossorigin="anonymous">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/firehorse@1.0.0-beta.5/dist/firehorse.min.css" integrity="sha384-CvBy8JbNJC/QiN+J1Fs2ZHAI3i2QSQEwUbJ2QQbfweK4tKXO/e8aE0R2AHfUnAe4" crossorigin="anonymous">
 ```
 
 Step-by-step guides: [plain HTML](https://github.com/rascode/firehorse/blob/main/packages/firehorse/docs/getting-started/html.md), [Vite](https://github.com/rascode/firehorse/blob/main/packages/firehorse/docs/getting-started/vite.md), [Next.js](https://github.com/rascode/firehorse/blob/main/packages/firehorse/docs/getting-started/nextjs.md), [Astro](https://github.com/rascode/firehorse/blob/main/packages/firehorse/docs/getting-started/astro.md), and [importing one area at a time](https://github.com/rascode/firehorse/blob/main/packages/firehorse/docs/getting-started/areas.md).
@@ -87,7 +87,7 @@ Every component has a stable ID: `CHP-1.3` always means "filled chip with an ico
 ## More
 
 - **Browsers:** Chrome and Edge 123+, Firefox 128+, Safari 17.5+. `firehorse/compat.css` reaches back to Chrome 108, Firefox 115 and Safari 16.4.
-- **Size:** `firehorse.min.css` is 84 kB gzipped with every public component; the themes add 6 kB.
+- **Size:** `firehorse.min.css` is 85 kB gzipped with every public component; the themes add 6 kB.
 - **Rules:** the [Rascode Infrastructure and Interface Guide (RIIG)](https://firehorse.design/guidelines/) holds the 80 rules, each citing its standard.
 - **What never changes without a major version:** [PUBLIC-API.md](https://github.com/rascode/firehorse/blob/main/packages/firehorse/docs/PUBLIC-API.md).
 - **Firehorse Pro** adds calendar pickers, a board and key fields, in early access at [firehorse.design/pro](https://firehorse.design/pro/).

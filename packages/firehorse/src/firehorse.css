@@ -78,6 +78,8 @@
 @import "./components/forms/dropzone.css";
 @import "./components/forms/image-field.css";
 @import "./components/forms/range.css";
+@import "./components/forms/calendar.css";
+@import "./components/forms/booking-calendar.css";
 @import "./components/forms/tag-field.css";
 @import "./components/forms/entity-picker.css";
 @import "./components/forms/dictation-field.css";

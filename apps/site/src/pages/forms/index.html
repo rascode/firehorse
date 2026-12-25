@@ -7,7 +7,7 @@
   "description": "Firehorse forms: fields and selects, segmented controls, switches and checks, upload, range and tags, and sign-in and sign-up layouts.",
   "headline": "Sign in and sign up, <em>ready to drop in</em>",
   "lede": "One block holds both forms. The switch flips between them with no JavaScript, and the title, lede and footer follow it. The art is an etched contour sheet with the tone palette flowing through it, the same treatment as the horse up top. Point <code>--fh-auth-art</code> at your own linework to make it yours.",
-  "scripts": ["/sample-data.js", "/money.js", "/image-field.js"],
+  "scripts": ["/sample-data.js", "/money.js", "/image-field.js", "/calendar.js"],
   "icon": "square-pen",
   "summary": [
     {
@@ -245,6 +245,90 @@
   </div>
 </section>
           </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════ CALENDAR ═══════════════ -->
+    <section id="calendar" class="fh-section fh-section--ruled site-anchor" data-tone="amber" aria-labelledby="calendar-title" data-fh-label="Calendar" data-fh-index="01">
+      <div class="fh-vcluster fh-vcluster--xl">
+        <header class="fh-vcluster fh-vcluster--sm">
+          <p class="fh-overline">Forms · Calendar</p>
+          <h2 id="calendar-title">Calendar pickers</h2>
+          <p class="fh-subtitle-1">Write native date inputs; <code>calendar.js</code> turns them into the Firehorse calendar and keeps the native inputs as the values that submit. Without the script, the browser's own picker still works. Arrow keys move by day, Page Up and Down by month.</p>
+        </header>
+
+        <div class="fh-vcluster fh-vcluster--xl site-anchor" id="c-calendar" data-fh-id="CAL" data-fh-groups="Pickers|Inline|Booking" data-fh-name="Calendar pickers">
+        <div class="site-demo">
+          <div class="site-demo__head"><h3>Pickers</h3><p>Single date, a range with quick presets (pick a start, then an end; the days between preview as you hover), and date and time.</p></div>
+          <form class="fh-form" style="padding: var(--fh-space-8)" onsubmit="event.preventDefault()" data-fh="FBD">
+            <div class="fh-form__row">
+              <div class="fh-field" data-fh-id="CAL-1.1" data-fh-name="Date picker" data-fh-slot="fields">
+                <label for="pm-due">Due date</label>
+                <div class="fh-datepicker" data-fh="CAL-1.1" data-fh-datepicker data-mode="single"><input class="fh-input" type="date" id="pm-due" name="due" value="2026-11-14" data-fh="FLD" data-fh-slot="fields"></div>
+              </div>
+              <div class="fh-field" data-fh-id="CAL-1.2" data-fh-name="Date and time picker" data-fh-slot="fields">
+                <label for="pm-kickoff">Kickoff call</label>
+                <div class="fh-datepicker" data-fh="CAL-1.2" data-fh-datepicker data-mode="datetime"><input class="fh-input" type="datetime-local" id="pm-kickoff" name="kickoff" data-fh="FLD" data-fh-slot="fields"></div>
+              </div>
+            </div>
+            <div class="fh-field fh-field--full" data-fh-id="CAL-1.3" data-fh-name="Date range picker" data-fh-slot="fields">
+              <label for="pm-from">Reporting period</label>
+              <div class="fh-datepicker" data-fh="CAL-1.3" data-fh-datepicker data-mode="range"><input class="fh-input" type="date" id="pm-from" name="from" aria-label="Start" data-fh="FLD" data-fh-slot="fields"><input class="fh-input" type="date" id="pm-to" name="to" aria-label="End" data-fh="FLD" data-fh-slot="fields"></div>
+            </div>
+          </form>
+        </div>
+
+        <div class="site-demo" data-fh-id="CAL-2.1" data-fh-name="Inline calendar">
+          <div class="site-demo__head"><h3>Inline calendar</h3><p>The month grid on its own, for booking and scheduling screens. Listen for <code>fh:change</code>; set <code>data-mode="range"</code> and <code>data-months="2"</code> for ranges.</p></div>
+          <div style="padding: var(--fh-space-8)">
+            <div data-fh-calendar data-mode="single" data-value="2026-11-14" data-min="2026-11-01" aria-label="Pick a day"></div>
+          </div>
+        </div>
+
+        <div class="site-demo site-anchor" id="c-cal-book" data-fh-id="CAL-3" data-fh-name="Booking">
+          <div class="site-demo__head"><h3>Booking calendar</h3><p>A quiet month grid beside the chosen day's times. Open days take a faint fill; the picked day and time take the primary. Under Calendar pickers (CAL).</p></div>
+          <div class="site-demo__stage" data-demo>
+<div class="fh-cal-book" data-fh-id="CAL-3.1" data-fh-name="Booking calendar">
+  <div class="fh-cal-book__layout">
+    <div class="fh-cal-book__month">
+      <div class="fh-cal-book__head">
+        <p class="fh-cal-book__label" data-fh-slot="label">November 2026</p>
+        <div class="fh-hcluster" style="gap: var(--fh-gap-bound)"><button type="button" class="fh-button fh-button--ghost" aria-label="Previous month" data-fh="BTN-2.2" data-fh-slot="actions">‹</button><button type="button" class="fh-button fh-button--ghost" aria-label="Next month" data-fh="BTN-2.2" data-fh-slot="actions">›</button></div>
+      </div>
+      <div class="fh-cal-book__week" aria-hidden="true" data-fh-slot="date"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div>
+      <div class="fh-cal-book__grid" role="group" aria-label="November 2026">
+        <span></span><span></span><span></span><span></span><span></span><span></span>
+        <button type="button" class="fh-cal-book__day" disabled data-fh-slot="date">1</button>
+        <button type="button" class="fh-cal-book__day" data-open="true" data-fh-slot="date">2</button>
+        <button type="button" class="fh-cal-book__day" data-open="true" data-today="true" aria-pressed="true" data-fh-slot="date">3</button>
+        <button type="button" class="fh-cal-book__day" data-open="true" data-fh-slot="date">4</button>
+        <button type="button" class="fh-cal-book__day" data-open="true" data-fh-slot="date">5</button>
+        <button type="button" class="fh-cal-book__day" disabled data-fh-slot="date">6</button>
+        <button type="button" class="fh-cal-book__day" disabled data-fh-slot="date">7</button>
+      </div>
+    </div>
+    <div class="fh-cal-book__times">
+      <p class="fh-cal-book__label" data-fh-slot="label">Tue 3 Nov</p>
+      <div class="fh-cal-book__group">
+        <p class="fh-label">Morning</p>
+        <div class="fh-chips fh-cal-book__chips" role="group" aria-label="Morning times" data-fh="CHP" data-fh-slot="chips">
+          <button type="button" class="fh-chip" data-tone="sky" aria-pressed="true" data-fh="CHP">10:00</button>
+          <button type="button" class="fh-chip" data-fh="CHP">11:30</button>
+        </div>
+      </div>
+      <div class="fh-cal-book__group">
+        <p class="fh-label">Afternoon</p>
+        <div class="fh-chips fh-cal-book__chips" role="group" aria-label="Afternoon times" data-fh="CHP" data-fh-slot="chips">
+          <button type="button" class="fh-chip" data-fh="CHP">14:00</button>
+          <button type="button" class="fh-chip" data-fh="CHP">16:30</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+          </div>
+        </div>
         </div>
       </div>
     </section>
@@ -998,3 +1082,4 @@
 {{SEMANTIC_FIELDS}}
       </div>
     </section>
+

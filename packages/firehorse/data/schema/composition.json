@@ -1723,6 +1723,17 @@
         }
       ]
     },
+    "CAL": {
+      "layer": "segment",
+      "transparent": false,
+      "slots": [
+        { "key": "label", "order": 1, "cardinality": "one", "required": false },
+        { "key": "actions", "order": 2, "cardinality": "many", "required": false, "accepts": ["BTN"] },
+        { "key": "date", "order": 3, "cardinality": "many", "required": false },
+        { "key": "chips", "order": 4, "cardinality": "many", "required": false, "accepts": ["CHP"] },
+        { "key": "fields", "order": 5, "cardinality": "many", "required": false, "accepts": ["FLD"] }
+      ]
+    },
     "FLD": {
       "layer": "segment",
       "transparent": false,
