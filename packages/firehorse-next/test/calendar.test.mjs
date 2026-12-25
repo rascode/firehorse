@@ -122,6 +122,32 @@ test("a phone screen: the picker stays inside the window and scrolls", { skip },
   await page.close();
 });
 
+for (const theme of ["dark", "light"]) {
+  for (const [name, viewport, zoom] of [["320 px", { width: 320, height: 640 }, 1], ["200% zoom (160 CSS px)", { width: 160, height: 640 }, 1]]) {
+    test(`calendar never scrolls sideways at ${name}, ${theme}`, { skip }, async () => {
+      const { page } = await open(theme, viewport);
+      const out = await page.evaluate(() => {
+        const w = document.documentElement.clientWidth, bad = [];
+        document.querySelectorAll("#cal-single, #cal-range").forEach((c) => { const r = c.getBoundingClientRect(); if (r.right > w + 0.5 || c.scrollWidth > c.clientWidth + 0.5) bad.push(c.id + " " + Math.round(r.width) + " in " + w); });
+        return { bad, scroll: document.documentElement.scrollWidth - w };
+      });
+      assert.deepEqual(out.bad, []);
+      assert.ok(out.scroll <= 0, "page scrolls sideways by " + out.scroll);
+      const cell = await page.evaluate(() => document.querySelector("#cal-single .fh-calendar__day").getBoundingClientRect().width);
+      // Seven columns cannot each reach 24 px in 160 CSS px, so the floor there is 14 px; the grid still never scrolls sideways.
+      assert.ok(cell >= (viewport.width < 200 ? 14 : 24), "day cell " + cell);
+      await page.close();
+    });
+  }
+  test(`Tab out of the open date picker closes the panel, ${theme}`, { skip }, async () => {
+    const { page } = await open(theme);
+    await page.click("#dp-single .fh-datepicker__trigger"); await page.waitForTimeout(150);
+    await page.keyboard.press("Tab");
+    await page.waitForFunction(() => !document.querySelector("#dp-single .fh-datepicker__panel").matches(":popover-open"), null, { timeout: 2000 });
+    await page.close();
+  });
+}
+
 test("reduced motion removes the day transition", { skip }, async () => {
   const { page } = await open("dark"); await page.emulateMedia({ reducedMotion: "reduce" });
   assert.equal(await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue("--fh-duration-fast").trim()), "0ms");

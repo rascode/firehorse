@@ -1,12 +1,13 @@
 @layer fh.component {
   .fh-calendar {
     --fh-calendar-cell: max(2.5rem, var(--fh-target-min));
-    display: inline-grid; gap: var(--fh-space-3); box-sizing: border-box; inline-size: fit-content; max-inline-size: 100%;
+    display: grid; gap: var(--fh-space-3); box-sizing: border-box; min-inline-size: 0;
+    inline-size: min(100%, calc(7 * var(--fh-calendar-cell) + 2 * var(--fh-space-4)));
     padding: var(--fh-space-4); color: var(--fh-color-text); background: var(--fh-color-surface);
     border: 1px solid var(--fh-color-hairline); border-radius: var(--fh-radius-control);
     font: var(--fh-weight-medium) var(--fh-text-sm) / var(--fh-leading-tight) var(--fh-font-sans);
   }
-  .fh-calendar__head { display: grid; grid-template-columns: var(--fh-target-min) 1fr auto var(--fh-target-min); gap: var(--fh-space-2); align-items: center; }
+  .fh-calendar__head { display: grid; grid-template-columns: var(--fh-target-min) minmax(0, 1fr) auto var(--fh-target-min); gap: var(--fh-space-2); align-items: center; }
   .fh-calendar__nav {
     display: grid; place-items: center; box-sizing: border-box; min-block-size: var(--fh-target-min); min-inline-size: var(--fh-target-min);
     padding: 0; color: var(--fh-color-text); background: transparent; border: 1px solid transparent; border-radius: var(--fh-radius-control); cursor: pointer;
@@ -16,16 +17,16 @@
   .fh-calendar__nav [data-dir="prev"] { rotate: -45deg; margin-inline-start: 0.2rem; }
   .fh-calendar__nav [data-dir="next"] { rotate: 135deg; margin-inline-end: 0.2rem; }
   .fh-calendar__select {
-    box-sizing: border-box; min-block-size: var(--fh-target-min); padding-inline: var(--fh-space-2);
+    box-sizing: border-box; min-block-size: var(--fh-target-min); min-inline-size: 0; inline-size: 100%; padding-inline: var(--fh-space-2);
     font: inherit; color: var(--fh-color-text); background: var(--fh-color-raised); border: 1px solid var(--fh-color-edge); border-radius: var(--fh-radius-control);
   }
   .fh-calendar__title { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  .fh-calendar__grid { border-collapse: collapse; text-align: center; }
+  .fh-calendar__grid { inline-size: 100%; table-layout: fixed; border-collapse: collapse; text-align: center; }
   .fh-calendar__grid th { padding-block: var(--fh-space-1); font-size: var(--fh-text-xs); font-weight: var(--fh-weight-medium); color: var(--fh-color-muted); }
   .fh-calendar__grid td { padding: var(--fh-space-1) 0; position: relative; }
   .fh-calendar__day {
     position: relative; display: grid; place-items: center; box-sizing: border-box;
-    inline-size: var(--fh-calendar-cell); block-size: var(--fh-calendar-cell); margin: 0; padding: 0;
+    inline-size: 100%; max-inline-size: var(--fh-calendar-cell); min-inline-size: 0; block-size: var(--fh-calendar-cell); margin: 0 auto; padding: 0;
     font: inherit; color: var(--fh-color-text); background: transparent; border: 1px solid transparent; border-radius: var(--fh-radius-control); cursor: pointer;
   }
   .fh-calendar__day:hover { background: var(--fh-color-raised); border-color: var(--fh-color-edge); }

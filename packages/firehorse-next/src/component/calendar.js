@@ -154,10 +154,12 @@ export class DatePicker {
     const startVal = parse(first.value);
     this.cal = new Calendar(cal, { mode: this.mode === "range" ? "range" : "single", label: label, min: first.min || undefined, max: first.max || undefined, start: startVal ? iso(startVal) : undefined, end: this.inputs[1] ? iso(parse(this.inputs[1].value) ?? new Date(NaN)) : undefined });
     cal.addEventListener("fh:calendar-change", (e) => { this.write(); if (this.mode === "single" && e.detail.complete) { this.panel.hidePopover(); } else if (this.mode === "range" && e.detail.complete) { this.panel.hidePopover(); } });
+    // Tab out of the open panel closes it, so it never hangs open over the next field.
+    this.panel.addEventListener("focusout", (e) => { if (e.relatedTarget && !this.panel.contains(e.relatedTarget) && e.relatedTarget !== this.trigger) { this.leaving = true; this.panel.hidePopover(); this.leaving = false; } });
     this.trigger.addEventListener("click", () => { this.panel.togglePopover({ source: this.trigger }); });
     this.panel.addEventListener("toggle", (e) => {
       const open = e.newState === "open"; this.trigger.setAttribute("aria-expanded", String(open));
-      if (open) { this.sync(); this.cal.render(true); } else if (!this.el.contains(document.activeElement) || this.panel.contains(document.activeElement)) this.trigger.focus();
+      if (open) { this.sync(); this.cal.render(true); } else if (!this.leaving && (!this.el.contains(document.activeElement) || this.panel.contains(document.activeElement))) this.trigger.focus();
     });
     first.addEventListener("change", () => this.sync()); this.inputs[1]?.addEventListener("change", () => this.sync());
     el.dataset.ready = "true"; el.fhPicker = this;

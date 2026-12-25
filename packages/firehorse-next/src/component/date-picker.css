@@ -1,7 +1,7 @@
 @layer fh.component {
   .fh-datepicker { display: grid; gap: var(--fh-space-3); }
-  .fh-datepicker__row { display: flex; gap: var(--fh-space-2); align-items: center; }
-  .fh-datepicker__row > input { flex: 1 1 auto; }
+  .fh-datepicker__row { display: flex; flex-wrap: wrap; gap: var(--fh-space-2); align-items: center; }
+  .fh-datepicker__row > input { flex: 1 1 8rem; min-inline-size: 0; }
   .fh-datepicker__trigger { flex: none; padding-inline: var(--fh-space-3); }
   .fh-datepicker__icon {
     inline-size: 1rem; block-size: 1rem; box-sizing: border-box; border: 2px solid currentcolor; border-block-start-width: 0.25rem; border-radius: 0.2rem;
