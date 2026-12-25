@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Structure specimen</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../src/firehorse.css">
+<style>
+  @layer fh.page { body { margin: 0; padding: 1.5rem; font-family: var(--fh-font-sans); background: var(--fh-color-bg); color: var(--fh-color-text); } .row { display: flex; gap: 1.5rem; align-items: stretch; flex-wrap: wrap; } .col { inline-size: 17rem; } .list { inline-size: 35rem; } }
+</style>
+</head>
+<body>
+<main>
+<h1>Structure specimen</h1>
+<div class="row">
+  <nav class="fh-rail" aria-label="Areas">
+    <a class="fh-rail__brand" href="#top" aria-label="Helm home"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="3" fill="currentColor" opacity=".16"/><rect x="6" y="20" width="20" height="4.5" fill="currentColor"/></svg></a>
+    <ul class="fh-rail__list">
+        <li><a class="fh-rail__item" href="#home" aria-label="Home" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg></a></li>
+        <li><a class="fh-rail__item" href="#concepts" aria-label="Concepts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5"/></svg></a></li>
+        <li><a class="fh-rail__item" href="#ideas" aria-label="Ideas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 00-4 10c1 1 1 2 1 3h6c0-1 0-2 1-3a6 6 0 00-4-10z"/></svg></a></li>
+        <li><a class="fh-rail__item" href="#keys" aria-label="Keys"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3M14 9l2 2"/></svg></a></li>
+        <li><a class="fh-rail__item" href="#agents" aria-label="Agents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="8" width="16" height="11" rx="2"/><path d="M12 4v4M9 13h.01M15 13h.01"/></svg></a></li>
+        </ul>
+    <ul class="fh-rail__list fh-rail__list--end"><li><a class="fh-rail__item" href="#settings" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 00-.1-1.2l2-1.5-2-3.4-2.3.9a7 7 0 00-2-1.2L14 3h-4l-.6 2.6a7 7 0 00-2 1.2l-2.3-.9-2 3.4 2 1.5a7 7 0 000 2.4l-2 1.5 2 3.4 2.3-.9a7 7 0 002 1.2L10 21h4l.6-2.6a7 7 0 002-1.2l2.3.9 2-3.4-2-1.5c.1-.4.1-.8.1-1.2z"/></svg></a></li></ul>
+  </nav>
+  <div class="col">
+    <article class="fh-card" data-fh-version="stat" data-fh-tone="violet" aria-labelledby="leads-t">
+      <div class="fh-card__body">
+        <h3 class="fh-card__title" id="leads-t"><span class="fh-card__dot" aria-hidden="true"></span>Leads</h3>
+        <p class="fh-card__sub">Turned into requests.</p>
+        <p class="fh-card__figure">14 new</p>
+        <progress max="100" value="62" aria-label="62 percent of the goal" class="fh-progress"></progress>
+        <p class="fh-card__label">this month</p>
+      </div>
+      <ul class="fh-card__rows">
+        <li class="fh-card__row"><span class="fh-card__row-text">Dana at Halden Dental</span><span class="fh-card__row-meta">2 days ago</span></li>
+        <li class="fh-card__row"><span class="fh-card__row-text">Clinic IT audit</span><span class="fh-card__row-meta">4 days ago</span></li>
+      </ul>
+    </article>
+  </div>
+  <div class="col">
+    <article class="fh-card" data-fh-version="portrait" aria-labelledby="ava-t">
+      <img class="fh-card__media" alt="" src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300'%3E%3Crect width='400' height='300' fill='%23314a5c'/%3E%3Ccircle cx='200' cy='120' r='60' fill='%23a9c1d1'/%3E%3Crect x='110' y='190' width='180' height='120' rx='60' fill='%23a9c1d1'/%3E%3C/svg%3E">
+      <div class="fh-card__body">
+        <div class="fh-card__headline"><h3 class="fh-card__name" id="ava-t">Ava</h3><span class="fh-badge" data-fh-tone="sky"><span class="fh-badge__dot"></span>On shelf</span></div>
+        <p class="fh-card__sub">Lead Capture Agent</p>
+        <p class="fh-card__sub">The front door that never closes.</p>
+        <ul class="fh-card__chips"><li><span class="fh-chip">Website chat</span></li><li><span class="fh-chip">Voice</span></li></ul>
+        <p class="fh-card__footer"><span class="fh-card__price">$1,495</span> <span class="fh-card__period">/ month</span></p>
+      </div>
+    </article>
+  </div>
+  <div class="list">
+    <ol class="fh-entry-list" aria-label="Activity">
+      <li class="fh-entry"><span class="fh-entry__mark"><span class="fh-avatar" role="img" aria-label="Rascode">R</span></span><div class="fh-entry__body"><p class="fh-entry__head"><b class="fh-entry__who">Rascode</b><span class="fh-badge" data-fh-tone="sky"><span class="fh-badge__dot"></span>Idea</span></p><p class="fh-entry__summary">Logged "Rebuild the rail"</p><p class="fh-entry__note">Matches the canvas shell.</p><time class="fh-entry__time" datetime="2026-12-24T09:41">Dec 24, 2026 · 9:41 AM · today</time></div></li>
+      <li class="fh-entry"><span class="fh-entry__mark"><span class="fh-avatar" role="img" aria-label="Ava" style="--fh-avatar-tone: var(--fh-color-violet)">A</span></span><div class="fh-entry__body"><p class="fh-entry__head"><b class="fh-entry__who">Ava</b><span class="fh-badge" data-fh-tone="green"><span class="fh-badge__dot"></span>Goal</span></p><p class="fh-entry__summary">Moved "Ship the new shell" forward</p><progress class="fh-progress" max="100" value="68" aria-label="68 percent"></progress><time class="fh-entry__time" datetime="2026-12-23T16:05">Dec 23, 2026 · 4:05 PM · yesterday</time></div></li>
+      <li class="fh-entry"><span class="fh-entry__mark"><span class="fh-avatar" role="img" aria-label="Rascode">R</span></span><div class="fh-entry__body"><p class="fh-entry__head"><b class="fh-entry__who">Rascode</b><span class="fh-badge" data-fh-tone="amber"><span class="fh-badge__dot"></span>Key</span></p><p class="fh-entry__summary">Created a key</p><time class="fh-entry__time" datetime="2026-12-20T11:12">Dec 20, 2026 · 11:12 AM · 5 days ago</time></div></li>
+    </ol>
+  </div>
+</div>
+</main>
+</body>
+</html>

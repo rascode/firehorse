@@ -1,0 +1,33 @@
+{
+  "id": "rail",
+  "code": "rai",
+  "level": "component",
+  "name": "Rail",
+  "plain": "The narrow icon strip down the left edge of every admin page: the brand mark at the top, one icon for each area, and Settings at the bottom. The page you are on has a filled tile. Example: Helm's rail with Home, Concepts, Ideas, Keys and Agents, and Settings pinned to the bottom. It sits next to the sidebar and holds only links.",
+  "agent": "<nav class=\"fh-rail\" aria-label=\"Areas\"><a class=\"fh-rail__brand\" href=\"/\" aria-label=\"Helm home\"><svg aria-hidden=\"true\">\u2026</svg></a><ul class=\"fh-rail__list\"><li><a class=\"fh-rail__item\" href=\"/\" aria-current=\"page\" aria-label=\"Home\"><svg aria-hidden=\"true\">\u2026</svg></a></li><li><a class=\"fh-rail__item\" href=\"/ideas\" aria-label=\"Ideas\"><svg aria-hidden=\"true\">\u2026</svg></a></li></ul><ul class=\"fh-rail__list fh-rail__list--end\"><li><a class=\"fh-rail__item\" href=\"/settings\" aria-label=\"Settings\"><svg aria-hidden=\"true\">\u2026</svg></a></li></ul></nav>. Every item is a real link with aria-label, because it shows only an icon. Put aria-current=\"page\" on one item. Icons are decoration: aria-hidden. Use a second nav name if the page also has the sidebar (the sidebar is \"Main\", the rail is \"Areas\"). Never use buttons for navigation.",
+  "a11y": {
+    "name": "The rail is a nav named \"Areas\". Each icon link has an aria-label, because there is no visible text.",
+    "role": "Native nav, ul, li and a elements, so landmarks and links come for free. Icons are aria-hidden.",
+    "keyboard": "Tab moves through the links in reading order, top to bottom, brand first and Settings last. Enter follows a link. There is no custom key handling.",
+    "focus-management": "Focus never moves on its own. The focus ring comes from the focus family and is not clipped by the rail.",
+    "live-updates": "Nothing updates by itself. Marking a new current page happens on page load, so no live region is needed."
+  },
+  "classes": [
+    "fh-rail",
+    "fh-rail__brand",
+    "fh-rail__list",
+    "fh-rail__list--end",
+    "fh-rail__item"
+  ],
+  "tokens": {
+    "--fh-rail-width": {
+      "value": "3.5rem",
+      "plain": "56px: the width of the rail panel in the canvas"
+    },
+    "--fh-rail-item": {
+      "value": "2.25rem",
+      "plain": "36px: one icon tile, taller than the 24px target floor"
+    }
+  },
+  "css": "src/component/rail.css"
+}

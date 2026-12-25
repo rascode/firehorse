@@ -13,8 +13,8 @@
     <nav class="fh-sidebar" aria-label="Main">
       <p class="fh-sidebar__brand">Helm</p>
       <div class="fh-sidebar__group">
-        <h2 class="fh-sidebar__title">Work</h2>
-        <ul class="fh-sidebar__list">
+        <p class="fh-sidebar__title" id="nav-work">Work</p>
+        <ul class="fh-sidebar__list" aria-labelledby="nav-work">
           <li><a class="fh-sidebar__link" href="#overview">Overview</a></li>
           <li><a class="fh-sidebar__link" href="#ideas" aria-current="page">Ideas</a></li>
           <li><a class="fh-sidebar__link" href="#dispatch">Agent Dispatch</a></li>
@@ -32,7 +32,7 @@
       </ul>
     </div>
   </header>
-  <main class="fh-app-shell__main" id="main">
+  <main class="fh-app-shell__main" id="main" tabindex="-1">
     <h1 style="margin:0;font-size:var(--fh-text-2xl)">Ideas</h1>
     <p style="color:var(--fh-color-muted)">Page content goes here.</p>
   </main>
@@ -47,6 +47,7 @@
   const b = document.querySelector(".fh-profile-picker__button"), l = document.getElementById("ppk-1");
   const set = (o) => { b.setAttribute("aria-expanded", o); l.hidden = !o; };
   b.addEventListener("click", () => set(l.hidden));
+  document.addEventListener("click", (e) => { if (!l.hidden && !e.target.closest(".fh-profile-picker")) set(false); });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !l.hidden) { set(false); b.focus(); } });
 </script>
 </body>

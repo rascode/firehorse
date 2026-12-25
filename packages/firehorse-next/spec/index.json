@@ -89,7 +89,8 @@
       "filter-row",
       "segmented",
       "input-group",
-      "upload"
+      "upload",
+      "activity-entry"
     ],
     "component": [
       "sidebar",
@@ -100,7 +101,9 @@
       "list",
       "calendar",
       "date-picker",
-      "combobox"
+      "combobox",
+      "rail",
+      "card"
     ],
     "section": [
       "app-shell"

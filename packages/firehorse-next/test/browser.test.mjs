@@ -34,7 +34,7 @@ const inPage = () => {
   return out;
 };
 
-for (const [specimen, theme] of ["element", "group", "shell", "proof", "forms"].flatMap((s) => ["dark", "light"].map((t) => [s, t]))) {
+for (const [specimen, theme] of ["element", "group", "shell", "proof", "forms", "structure"].flatMap((s) => ["dark", "light"].map((t) => [s, t]))) {
   test(`${specimen} specimen in a real browser, ${theme} theme`, { skip: !chromium && "playwright is not installed" }, async () => {
     const browser = await chromium.launch(); 
     try {
@@ -43,6 +43,10 @@ for (const [specimen, theme] of ["element", "group", "shell", "proof", "forms"].
       await page.evaluate((t) => document.documentElement.setAttribute("data-fh-theme", t), theme);
       const picker = page.locator(".fh-profile-picker__button");
       if (await picker.count()) { await picker.click(); assert.equal(await picker.getAttribute("aria-expanded"), "true"); }
+      await page.setViewportSize({ width: 320, height: 800 });
+      const wide = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+      assert.ok(wide <= 0, `scrolls sideways at 320px by ${wide}px`);
+      await page.setViewportSize({ width: 1280, height: 800 });
       const r = await page.evaluate(inPage);
       assert.deepEqual(r, { unnamed: [], small: [], lowText: [], lowEdge: [], noLabel: [], noLegend: [] });
       // every focusable thing shows a ring when reached by keyboard

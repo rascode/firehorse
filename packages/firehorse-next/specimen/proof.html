@@ -13,8 +13,8 @@
     <nav class="fh-sidebar" aria-label="Main">
       <p class="fh-sidebar__brand">Helm</p>
       <div class="fh-sidebar__group">
-        <h2 class="fh-sidebar__title">Work</h2>
-        <ul class="fh-sidebar__list">
+        <p class="fh-sidebar__title" id="nav-work">Work</p>
+        <ul class="fh-sidebar__list" aria-labelledby="nav-work">
           <li><a class="fh-sidebar__link" href="#overview">Overview</a></li>
           <li><a class="fh-sidebar__link" href="#ideas" aria-current="page">Ideas</a></li>
           <li><a class="fh-sidebar__link" href="#dispatch">Agent Dispatch</a></li>
@@ -26,7 +26,7 @@
     <span class="fh-eyebrow">Helm</span>
     <button class="fh-btn" type="button">New idea</button>
   </header>
-  <main class="fh-app-shell__main" id="main">
+  <main class="fh-app-shell__main" id="main" tabindex="-1">
     <div class="fh-page-list">
       <div class="fh-page-list__header">
         <h1 style="margin:0;font-size:var(--fh-text-2xl)">Ideas</h1>
