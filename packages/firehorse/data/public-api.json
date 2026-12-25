@@ -44,6 +44,7 @@
     "firehorse/money",
     "firehorse/tabs-nav",
     "firehorse/fold",
+    "firehorse/short-codes",
     "firehorse/account-menu",
     "firehorse/crumb-menu",
     "firehorse/exploded-view",
