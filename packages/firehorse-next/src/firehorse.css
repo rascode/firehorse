@@ -704,6 +704,13 @@
   .fh-table__name { display: inline-flex; align-items: center; gap: var(--fh-space-3); }
   .fh-table__tile { margin-block: -0.125rem; --_tone: var(--fh-table-tone, var(--fh-color-sky)); flex: none; display: grid; place-items: center; inline-size: 1.5rem; block-size: 1.5rem; border-radius: var(--fh-radius-control); color: var(--_tone); background: color-mix(in srgb, var(--_tone) 15%, transparent); }
   .fh-table__tile > svg { inline-size: 0.875rem; block-size: 0.875rem; }
+  .fh-table__cell[data-fh-kind="num"] { text-align: end; font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: var(--fh-text-xs); color: var(--fh-color-muted); }
+  .fh-table__cell[data-fh-kind="money"] { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: var(--fh-text-xs); }
+  .fh-table__unit { margin-inline-start: var(--fh-space-2); font-size: var(--fh-text-2xs); color: var(--fh-color-muted); }
+  .fh-table__cell[data-fh-kind="date"] { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: var(--fh-text-xs); }
+  .fh-table__rel { margin-inline-start: var(--fh-space-2); color: var(--fh-color-muted); }
+  .fh-table__file { display: inline-flex; align-items: center; gap: var(--fh-space-2); font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: var(--fh-text-xs); }
+  .fh-table__file > svg { inline-size: 1rem; block-size: 1rem; }
 }
 
 /* component/detail-list */
@@ -718,6 +725,8 @@
   .fh-detail-list dd[data-fh-kind="mono"] { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: var(--fh-text-xs); }
   @container (max-width: 56rem) { .fh-detail-list[data-fh-columns="3"] { --fh-detail-columns: 2; } }
   @container (max-width: 36rem) { .fh-detail-list[data-fh-columns] { --fh-detail-columns: 1; } }
+  .fh-detail-list[data-fh-look="feed"] dt { color: var(--fh-color-text); }
+  .fh-detail-list[data-fh-look="feed"] dd { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: var(--fh-text-2xs); color: var(--fh-color-muted); }
 }
 
 /* component/list */
@@ -886,6 +895,8 @@
   .fh-stat__label::before { content: ""; flex: none; inline-size: 0.5rem; block-size: 0.5rem; border-radius: var(--fh-radius-pill); background: var(--_tone); box-shadow: 0 0 0 0.1875rem color-mix(in srgb, var(--_tone) 15%, transparent); }
   .fh-stat__value { margin: 0.875rem 0 0; font-size: 1.75rem; font-weight: var(--fh-weight-bold); letter-spacing: -0.03em; line-height: 1.1; }
   .fh-stat__sub { margin: 0.375rem 0 0; font-size: var(--fh-text-xs); color: var(--fh-color-muted); }
+  .fh-stat[data-fh-look="strip"] { padding-inline: 0; background: transparent; border-width: 0; border-inline-start: 1px solid var(--fh-color-hairline); border-radius: 0; padding-inline-start: var(--fh-space-5); }
+  .fh-stat[data-fh-look="strip"]:first-child { border-inline-start-width: 0; padding-inline-start: 0; }
 }
 
 /* component/flow */

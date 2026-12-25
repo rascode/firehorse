@@ -9,4 +9,6 @@
   .fh-detail-list dd[data-fh-kind="mono"] { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: var(--fh-text-xs); }
   @container (max-width: 56rem) { .fh-detail-list[data-fh-columns="3"] { --fh-detail-columns: 2; } }
   @container (max-width: 36rem) { .fh-detail-list[data-fh-columns] { --fh-detail-columns: 1; } }
+  .fh-detail-list[data-fh-look="feed"] dt { color: var(--fh-color-text); }
+  .fh-detail-list[data-fh-look="feed"] dd { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: var(--fh-text-2xs); color: var(--fh-color-muted); }
 }

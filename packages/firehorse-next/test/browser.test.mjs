@@ -34,13 +34,14 @@ const inPage = () => {
   return out;
 };
 
-for (const [specimen, theme] of ["element", "group", "shell", "proof", "forms", "structure", "proof-goal", "new-project", "page-landing", "proof-dataset"].flatMap((s) => ["dark", "light"].map((t) => [s, t]))) {
+for (const [specimen, theme] of ["element", "group", "shell", "proof", "forms", "structure", "proof-goal", "new-project", "page-landing", "proof-dataset", "proof-cells"].flatMap((s) => ["dark", "light"].map((t) => [s, t]))) {
   test(`${specimen} specimen in a real browser, ${theme} theme`, { skip: !chromium && "playwright is not installed" }, async () => {
     const browser = await chromium.launch(); 
     try {
       const page = await browser.newPage({ colorScheme: theme });
       await page.goto(url(`${specimen}.html`, theme));
       await page.evaluate((t) => document.documentElement.setAttribute("data-fh-theme", t), theme);
+      await page.waitForTimeout(250); // let color transitions from the theme switch finish before measuring
       const picker = page.locator(".fh-profile-picker__button");
       if (await picker.count()) { await picker.click(); assert.equal(await picker.getAttribute("aria-expanded"), "true"); }
       await page.setViewportSize({ width: 320, height: 800 });
