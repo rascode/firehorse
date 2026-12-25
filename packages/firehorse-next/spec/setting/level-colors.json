@@ -1,0 +1,22 @@
+{
+  "id": "level-colors", "level": "setting", "name": "Level colors",
+  "plain": "One color for each of the six levels, used by the home page dial and every level page. Example: Setting is sky blue, Element violet. A level is always shown with its name and number as well, so color is never the only clue.",
+  "agent": "Use a level color only to mark that level (dial stop, page accent, preview). Always print the level name and number beside it.",
+  "a11y": { "contrast": "Each color is checked at 4.5:1 against surface in both themes.", "scalable-units": "not applicable", "reduced-motion": "not applicable", "focus-visible": "not applicable", "target-size": "not applicable" },
+  "tokens": {
+    "--fh-level-setting": { "dark": "#38bdf8", "light": "#0369a1", "plain": "Level 1, Setting: sky blue" },
+    "--fh-level-element": { "dark": "#c084fc", "light": "#7e22ce", "plain": "Level 2, Element: violet" },
+    "--fh-level-group": { "dark": "#2dd4bf", "light": "#0f766e", "plain": "Level 3, Group: teal" },
+    "--fh-level-component": { "dark": "#fbbf24", "light": "#8f5806", "plain": "Level 4, Component: amber" },
+    "--fh-level-section": { "dark": "#fb923c", "light": "#c2410c", "plain": "Level 5, Section: orange" },
+    "--fh-level-page": { "dark": "#a3e635", "light": "#4d7c0f", "plain": "Level 6, Page: lime" }
+  },
+  "pairs": [
+    { "fg": "--fh-level-setting", "bg": "--fh-color-surface", "min": 4.5 },
+    { "fg": "--fh-level-element", "bg": "--fh-color-surface", "min": 4.5 },
+    { "fg": "--fh-level-group", "bg": "--fh-color-surface", "min": 4.5 },
+    { "fg": "--fh-level-component", "bg": "--fh-color-surface", "min": 4.5 },
+    { "fg": "--fh-level-section", "bg": "--fh-color-surface", "min": 4.5 },
+    { "fg": "--fh-level-page", "bg": "--fh-color-surface", "min": 4.5 }
+  ]
+}

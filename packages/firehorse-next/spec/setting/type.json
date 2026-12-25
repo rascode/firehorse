@@ -1,0 +1,24 @@
+{
+  "id": "type", "level": "setting", "name": "Type",
+  "plain": "The font, the sizes and the weights. Sizes are in rem, so they grow when a person raises their browser text size. Example: body text is 0.8125rem (13px at the default), page titles 1.75rem (28px).",
+  "agent": "Use only these sizes and weights. Never write a size in px. Labels are small uppercase with wide tracking; titles are bold with tight tracking.",
+  "a11y": { "contrast": "not applicable", "scalable-units": "Every size is in rem. The check fails any px size.", "reduced-motion": "not applicable", "focus-visible": "not applicable", "target-size": "not applicable" },
+  "tokens": {
+    "--fh-font-sans": { "value": "ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif", "plain": "The one font" },
+    "--fh-text-2xs": { "value": "0.6875rem", "plain": "11px: smallest label" },
+    "--fh-text-xs": { "value": "0.75rem", "plain": "12px: meta line" },
+    "--fh-text-sm": { "value": "0.8125rem", "plain": "13px: body in dense admin pages" },
+    "--fh-text-md": { "value": "0.875rem", "plain": "14px: body" },
+    "--fh-text-lg": { "value": "1rem", "plain": "16px: field text floor" },
+    "--fh-text-xl": { "value": "1.375rem", "plain": "22px: section title" },
+    "--fh-text-2xl": { "value": "1.75rem", "plain": "28px: page title" },
+    "--fh-text-3xl": { "value": "2.5rem", "plain": "40px: display" },
+    "--fh-weight-medium": { "value": "500", "plain": "Normal emphasis" },
+    "--fh-weight-semibold": { "value": "600", "plain": "Labels and names" },
+    "--fh-weight-bold": { "value": "700", "plain": "Titles" },
+    "--fh-leading-body": { "value": "1.5", "plain": "Line height for reading text" },
+    "--fh-leading-tight": { "value": "1.15", "plain": "Line height for titles" },
+    "--fh-tracking-label": { "value": "0.12em", "plain": "Space between letters of small uppercase labels" },
+    "--fh-tracking-title": { "value": "-0.03em", "plain": "Tight spacing for page titles" }
+  }
+}

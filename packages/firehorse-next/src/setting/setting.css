@@ -1,0 +1,116 @@
+/* Generated from spec/setting by tools/firehorse.mjs. Do not edit by hand. */
+@layer fh.setting {
+  :root {
+    --fh-font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --fh-text-2xs: 0.6875rem;
+    --fh-text-xs: 0.75rem;
+    --fh-text-sm: 0.8125rem;
+    --fh-text-md: 0.875rem;
+    --fh-text-lg: 1rem;
+    --fh-text-xl: 1.375rem;
+    --fh-text-2xl: 1.75rem;
+    --fh-text-3xl: 2.5rem;
+    --fh-weight-medium: 500;
+    --fh-weight-semibold: 600;
+    --fh-weight-bold: 700;
+    --fh-leading-body: 1.5;
+    --fh-leading-tight: 1.15;
+    --fh-tracking-label: 0.12em;
+    --fh-tracking-title: -0.03em;
+    --fh-space-1: 0.25rem;
+    --fh-space-2: 0.5rem;
+    --fh-space-3: 0.75rem;
+    --fh-space-4: 1rem;
+    --fh-space-5: 1.5rem;
+    --fh-space-6: 2.5rem;
+    --fh-radius-control: 0.1875rem;
+    --fh-radius-pill: 62rem;
+    --fh-duration-fast: 120ms;
+    --fh-duration-base: 200ms;
+    --fh-duration-slow: 400ms;
+    --fh-ease: cubic-bezier(.2,.8,.2,1);
+    --fh-focus-width: 2px;
+    --fh-focus-offset: 2px;
+    --fh-target-min: 1.5rem;
+    --fh-target-comfort: 2.75rem;
+    color-scheme: dark;
+  }
+  :root, [data-fh-theme="dark"] {
+    --fh-color-bg: #161616;
+    --fh-color-surface: #1b1b1a;
+    --fh-color-raised: #232323;
+    --fh-color-text: #f0f0f0;
+    --fh-color-muted: #989898;
+    --fh-color-edge: #7a7a76;
+    --fh-color-hairline: rgba(255,255,255,.10);
+    --fh-color-sky: #38bdf8;
+    --fh-color-green: #22c55e;
+    --fh-color-amber: #fbbf24;
+    --fh-color-violet: #c084fc;
+    --fh-color-red: #f87171;
+    --fh-level-setting: #38bdf8;
+    --fh-level-element: #c084fc;
+    --fh-level-group: #2dd4bf;
+    --fh-level-component: #fbbf24;
+    --fh-level-section: #fb923c;
+    --fh-level-page: #a3e635;
+    --fh-focus-color: #38bdf8;
+  }
+  [data-fh-theme="light"] {
+    --fh-color-bg: #fafaf9;
+    --fh-color-surface: #f4f4f2;
+    --fh-color-raised: #ffffff;
+    --fh-color-text: #1b1b1a;
+    --fh-color-muted: #5c5c58;
+    --fh-color-edge: #7d7d78;
+    --fh-color-hairline: rgba(0,0,0,.12);
+    --fh-color-sky: #0369a1;
+    --fh-color-green: #15803d;
+    --fh-color-amber: #8f5806;
+    --fh-color-violet: #7e22ce;
+    --fh-color-red: #b91c1c;
+    --fh-level-setting: #0369a1;
+    --fh-level-element: #7e22ce;
+    --fh-level-group: #0f766e;
+    --fh-level-component: #8f5806;
+    --fh-level-section: #c2410c;
+    --fh-level-page: #4d7c0f;
+    --fh-focus-color: #0369a1;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: light) {
+    :root:not([data-fh-theme]) {
+      --fh-color-bg: #fafaf9;
+      --fh-color-surface: #f4f4f2;
+      --fh-color-raised: #ffffff;
+      --fh-color-text: #1b1b1a;
+      --fh-color-muted: #5c5c58;
+      --fh-color-edge: #7d7d78;
+      --fh-color-hairline: rgba(0,0,0,.12);
+      --fh-color-sky: #0369a1;
+      --fh-color-green: #15803d;
+      --fh-color-amber: #8f5806;
+      --fh-color-violet: #7e22ce;
+      --fh-color-red: #b91c1c;
+      --fh-level-setting: #0369a1;
+      --fh-level-element: #7e22ce;
+      --fh-level-group: #0f766e;
+      --fh-level-component: #8f5806;
+      --fh-level-section: #c2410c;
+      --fh-level-page: #4d7c0f;
+      --fh-focus-color: #0369a1;
+      color-scheme: light;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :root {
+      --fh-duration-fast: 0ms;
+      --fh-duration-base: 0ms;
+      --fh-duration-slow: 0ms;
+    }
+  }
+  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: var(--fh-focus-width) solid var(--fh-focus-color);
+    outline-offset: var(--fh-focus-offset);
+  }
+}

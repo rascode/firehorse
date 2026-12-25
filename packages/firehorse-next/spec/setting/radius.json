@@ -1,0 +1,10 @@
+{
+  "id": "radius", "level": "setting", "name": "Radius",
+  "plain": "How round corners are. Controls have small corners (3px) and chips and badges are pills. Example: an input has radius-control, a status badge has radius-pill.",
+  "agent": "Use radius-control for inputs, buttons and cards, radius-pill for chips, badges and avatars.",
+  "a11y": { "contrast": "not applicable", "scalable-units": "Radii are in rem.", "reduced-motion": "not applicable", "focus-visible": "The focus ring follows the radius of the thing it surrounds.", "target-size": "not applicable" },
+  "tokens": {
+    "--fh-radius-control": { "value": "0.1875rem", "plain": "3px: inputs, buttons, cards" },
+    "--fh-radius-pill": { "value": "62rem", "plain": "Fully round: chips, badges" }
+  }
+}
