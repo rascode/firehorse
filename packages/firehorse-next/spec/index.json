@@ -76,6 +76,14 @@
       "choice-group",
       "tag-field",
       "filter-row"
+    ],
+    "component": [
+      "sidebar",
+      "profile-picker",
+      "sidecar-panel"
+    ],
+    "section": [
+      "app-shell"
     ]
   },
   "accessibility": {

@@ -34,13 +34,15 @@ const inPage = () => {
   return out;
 };
 
-for (const [specimen, theme] of ["element", "group"].flatMap((s) => ["dark", "light"].map((t) => [s, t]))) {
+for (const [specimen, theme] of ["element", "group", "shell"].flatMap((s) => ["dark", "light"].map((t) => [s, t]))) {
   test(`${specimen} specimen in a real browser, ${theme} theme`, { skip: !chromium && "playwright is not installed" }, async () => {
     const browser = await chromium.launch(); 
     try {
       const page = await browser.newPage({ colorScheme: theme });
       await page.goto(url(`${specimen}.html`, theme));
       await page.evaluate((t) => document.documentElement.setAttribute("data-fh-theme", t), theme);
+      const picker = page.locator(".fh-profile-picker__button");
+      if (await picker.count()) { await picker.click(); assert.equal(await picker.getAttribute("aria-expanded"), "true"); }
       const r = await page.evaluate(inPage);
       assert.deepEqual(r, { unnamed: [], small: [], lowText: [], lowEdge: [], noLabel: [], noLegend: [] });
       // every focusable thing shows a ring when reached by keyboard

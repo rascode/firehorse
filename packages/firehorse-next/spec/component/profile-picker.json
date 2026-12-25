@@ -1,0 +1,23 @@
+{
+  "id": "profile-picker",
+  "code": "ppk",
+  "level": "component",
+  "name": "Profile picker",
+  "plain": "A button showing who you are that opens a short list of people or workspaces to switch to. Example: \"Dana\" with her avatar, opening Dana, Rascode Studio and Sign out.",
+  "agent": "<div class=\"fh-profile-picker\"><button class=\"fh-profile-picker__button\" type=\"button\" aria-expanded=\"false\" aria-controls=\"ppk-1\"><span class=\"fh-avatar\" aria-hidden=\"true\">D</span><span>Dana</span></button><ul class=\"fh-profile-picker__list\" id=\"ppk-1\" hidden><li><button class=\"fh-profile-picker__item\" type=\"button\">Rascode Studio</button></li></ul></div>. Toggle the hidden attribute and aria-expanded together. Escape closes the list and returns focus to the button.",
+  "a11y": {
+    "name": "The button shows the person's name as text; the avatar is decorative.",
+    "role": "A disclosure: a button with aria-expanded controlling a list of buttons.",
+    "keyboard": "Enter or Space opens; Tab moves through items; Escape closes.",
+    "focus-management": "Opening does not move focus; Escape returns focus to the button.",
+    "live-updates": "Not live; the new profile name replaces the button text when picked."
+  },
+  "classes": [
+    "fh-profile-picker",
+    "fh-profile-picker__button",
+    "fh-profile-picker__list",
+    "fh-profile-picker__item"
+  ],
+  "tokens": {},
+  "css": "src/component/profile-picker.css"
+}

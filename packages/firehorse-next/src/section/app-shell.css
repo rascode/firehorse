@@ -1,0 +1,10 @@
+@layer fh.section {
+  .fh-app-shell { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-rows: auto minmax(0, 1fr); grid-template-areas: "side bar bar" "side main aside"; min-block-size: 100vh; background: var(--fh-color-bg); color: var(--fh-color-text); font-family: var(--fh-font-sans); }
+  .fh-app-shell__side { grid-area: side; }
+  .fh-app-shell__bar { grid-area: bar; display: flex; align-items: center; justify-content: space-between; gap: var(--fh-space-3); padding: var(--fh-space-3) var(--fh-space-5); border-block-end: 1px solid var(--fh-color-hairline); }
+  .fh-app-shell__main { grid-area: main; min-inline-size: 0; padding: var(--fh-space-5); }
+  .fh-app-shell__aside { grid-area: aside; }
+  .fh-app-shell__skip { position: absolute; inset-inline-start: var(--fh-space-3); inset-block-start: calc(-1 * var(--fh-space-6) * 2); z-index: 2; padding: var(--fh-space-2) var(--fh-space-3); border-radius: var(--fh-radius-control); background: var(--fh-color-text); color: var(--fh-color-bg); font-size: var(--fh-text-sm); }
+  .fh-app-shell__skip:focus { inset-block-start: var(--fh-space-3); }
+  @container (max-width: 48rem) { .fh-app-shell { grid-template-columns: minmax(0, 1fr); grid-template-areas: "bar" "main" "side" "aside"; } }
+}

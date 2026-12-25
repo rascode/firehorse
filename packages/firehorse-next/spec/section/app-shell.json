@@ -1,0 +1,23 @@
+{
+  "id": "app-shell",
+  "code": "shl",
+  "level": "section",
+  "name": "App shell",
+  "plain": "The frame of every admin page: a skip link, the sidebar on the left, a top bar, the main content, and an optional sidecar on the right. Example: Helm's Ideas page, with the sidebar, the page title bar and the ideas table.",
+  "agent": "<body class=\"fh-app-shell\"><a class=\"fh-app-shell__skip\" href=\"#main\">Skip to content</a><div class=\"fh-app-shell__side\">…fh-sidebar…</div><header class=\"fh-app-shell__bar\">…</header><main class=\"fh-app-shell__main\" id=\"main\">…</main><div class=\"fh-app-shell__aside\">…fh-sidecar-panel…</div></body>. Exactly one main and one h1 per page. The sidecar column collapses when empty (omit fh-app-shell__aside).",
+  "a11y": {
+    "landmark": "The shell provides one nav (in the sidebar), one header, one main and optionally one aside.",
+    "heading-order": "The page has one h1 inside main; the sidebar and sidecar use h2.",
+    "reading-order": "The source order is skip link, sidebar, bar, main, sidecar, which is also the visual order left to right."
+  },
+  "classes": [
+    "fh-app-shell",
+    "fh-app-shell__skip",
+    "fh-app-shell__side",
+    "fh-app-shell__bar",
+    "fh-app-shell__main",
+    "fh-app-shell__aside"
+  ],
+  "tokens": {},
+  "css": "src/section/app-shell.css"
+}

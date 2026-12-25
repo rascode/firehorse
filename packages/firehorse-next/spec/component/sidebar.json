@@ -1,0 +1,30 @@
+{
+  "id": "sidebar",
+  "code": "sbr",
+  "level": "component",
+  "name": "Sidebar",
+  "plain": "The left navigation of an admin page: the app name, groups of links, and the page you are on marked. Example: Helm's sidebar with Overview, Ideas and Agent Dispatch, where Ideas is marked as the current page.",
+  "agent": "<nav class=\"fh-sidebar\" aria-label=\"Main\"><p class=\"fh-sidebar__brand\">Helm</p><div class=\"fh-sidebar__group\"><h2 class=\"fh-sidebar__title\">Work</h2><ul class=\"fh-sidebar__list\"><li><a class=\"fh-sidebar__link\" href=\"/ideas\" aria-current=\"page\">Ideas</a></li></ul></div></nav>. Mark the current page with aria-current=\"page\" only on one link. Every group has a heading. Use a real a element for each link.",
+  "a11y": {
+    "name": "The nav has aria-label; each group is named by its heading.",
+    "role": "A nav landmark holding lists of links; the current link has aria-current=page.",
+    "keyboard": "Links are reached with Tab in reading order; Enter follows a link.",
+    "focus-management": "The sidebar never moves focus by itself.",
+    "live-updates": "Not live; changing the current page changes aria-current when the page loads."
+  },
+  "classes": [
+    "fh-sidebar",
+    "fh-sidebar__brand",
+    "fh-sidebar__group",
+    "fh-sidebar__title",
+    "fh-sidebar__list",
+    "fh-sidebar__link"
+  ],
+  "tokens": {
+    "--fh-sidebar-width": {
+      "value": "15rem",
+      "plain": "Width of the sidebar. Set it on the shell, for example 13rem for a tighter sidebar."
+    }
+  },
+  "css": "src/component/sidebar.css"
+}
