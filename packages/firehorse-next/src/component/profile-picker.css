@@ -1,6 +1,6 @@
 @layer fh.component {
   .fh-profile-picker { position: relative; display: inline-block; font-family: var(--fh-font-sans); }
-  .fh-profile-picker__button { display: inline-flex; align-items: center; gap: var(--fh-space-2); min-block-size: var(--fh-target-min); padding: var(--fh-space-1) var(--fh-space-3) var(--fh-space-1) var(--fh-space-1); border: 1px solid var(--fh-color-edge); border-radius: var(--fh-radius-pill); background: var(--fh-color-surface); color: var(--fh-color-text); font: inherit; font-size: var(--fh-text-sm); font-weight: var(--fh-weight-medium); cursor: pointer; }
+  .fh-profile-picker__button { display: inline-flex; align-items: center; gap: var(--fh-space-2); min-block-size: var(--fh-target-min); padding: var(--fh-space-1) var(--fh-space-3) var(--fh-space-1) var(--fh-space-1); border: 0; border-radius: var(--fh-radius-control); background: color-mix(in oklab, var(--fh-color-text) 7%, transparent); color: var(--fh-color-text); font: inherit; font-size: var(--fh-text-sm); cursor: pointer; }
   .fh-profile-picker__button:hover { background: var(--fh-color-raised); }
   .fh-profile-picker__list { position: absolute; inset-block-start: 100%; inset-inline-end: 0; z-index: 1; max-inline-size: calc(100vw - 2rem); display: grid; gap: 2px; min-inline-size: 12rem; margin: var(--fh-space-1) 0 0; padding: var(--fh-space-1); list-style: none; border: 1px solid var(--fh-color-edge); border-radius: var(--fh-radius-control); background: var(--fh-color-raised); }
   .fh-profile-picker__list[hidden] { display: none; }

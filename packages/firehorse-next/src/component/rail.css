@@ -4,7 +4,7 @@
     box-sizing: border-box; inline-size: var(--fh-rail-width); min-block-size: 100%;
     padding-block: var(--fh-space-4); background: var(--fh-color-raised); border-radius: var(--fh-radius-control);
   }
-  .fh-rail__brand { display: grid; place-items: center; inline-size: var(--fh-rail-item); block-size: var(--fh-rail-item); margin-block-end: var(--fh-space-4); color: var(--fh-color-text); border-radius: var(--fh-radius-control); }
+  .fh-rail__brand { display: grid; place-items: center; inline-size: var(--fh-rail-item); block-size: var(--fh-rail-item); margin-block-end: var(--fh-space-3); color: var(--fh-color-text); background: var(--fh-color-bg); border-radius: var(--fh-radius-control); }
   .fh-rail__list { display: flex; flex-direction: column; gap: var(--fh-space-2); margin: 0; padding: 0; list-style: none; }
   .fh-rail__list--end { margin-block-start: auto; }
   .fh-rail__item { display: grid; place-items: center; inline-size: var(--fh-rail-item); block-size: var(--fh-rail-item); color: var(--fh-color-muted); text-decoration: none; border-radius: var(--fh-radius-control); transition: color var(--fh-duration-fast) var(--fh-ease), background-color var(--fh-duration-fast) var(--fh-ease); }

@@ -8,7 +8,9 @@
     "--fh-space-2": { "value": "0.5rem", "plain": "8px" },
     "--fh-space-3": { "value": "0.75rem", "plain": "12px" },
     "--fh-space-4": { "value": "1rem", "plain": "16px" },
-    "--fh-space-5": { "value": "1.5rem", "plain": "24px" },
-    "--fh-space-6": { "value": "2.5rem", "plain": "40px" }
+    "--fh-space-5": { "value": "1.25rem", "plain": "20px" },
+    "--fh-space-6": { "value": "1.5rem", "plain": "24px" },
+    "--fh-space-7": { "value": "1.75rem", "plain": "28px" },
+    "--fh-space-8": { "value": "2.5rem", "plain": "40px" }
   }
 }

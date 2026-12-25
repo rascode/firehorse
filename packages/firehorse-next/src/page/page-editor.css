@@ -1,5 +1,5 @@
 @layer fh.page {
-  .fh-page-editor { display: grid; gap: var(--fh-space-5); grid-template-areas:"toolbar toolbar" "canvas inspector"; grid-template-columns:minmax(0,1fr) 20rem; }
+  .fh-page-editor { display: grid; gap: var(--fh-space-6); grid-template-areas:"toolbar toolbar" "canvas inspector"; grid-template-columns:minmax(0,1fr) 20rem; }
   .fh-page-editor__toolbar { grid-area: toolbar; min-inline-size: 0; }
   .fh-page-editor__canvas { grid-area: canvas; min-inline-size: 0; }
   .fh-page-editor__inspector { grid-area: inspector; min-inline-size: 0; }

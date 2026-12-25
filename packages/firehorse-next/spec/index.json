@@ -103,10 +103,12 @@
       "date-picker",
       "combobox",
       "rail",
-      "card"
+      "card",
+      "tabs"
     ],
     "section": [
-      "app-shell"
+      "app-shell",
+      "page-header"
     ],
     "page": [
       "page-overview",

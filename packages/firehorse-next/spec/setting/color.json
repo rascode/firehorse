@@ -1,36 +1,159 @@
 {
-  "id": "color", "level": "setting", "name": "Color",
+  "id": "color",
+  "level": "setting",
+  "name": "Color",
   "plain": "The page, card and text colors, in a dark and a light version. Dark is the default, as in the canvas. Example: card text on a card is #f0f0f0 on #1b1b1a in dark.",
   "agent": "Use only these custom properties for color. Never write a hex value in an element or group. Text goes on bg, surface or raised using text or muted. edge is the solid line around a control (3:1 needed); hairline is a decorative divider and carries no meaning.",
-  "a11y": { "contrast": "Every text pair in pairs is checked at 4.5:1 and every control edge at 3:1, in dark and light, by `npm run check`.", "scalable-units": "not applicable: colors have no size", "reduced-motion": "not applicable", "focus-visible": "see focus", "target-size": "not applicable" },
+  "a11y": {
+    "contrast": "Every text pair in pairs is checked at 4.5:1 and every control edge at 3:1, in dark and light, by `npm run check`.",
+    "scalable-units": "not applicable: colors have no size",
+    "reduced-motion": "not applicable",
+    "focus-visible": "see focus",
+    "target-size": "not applicable"
+  },
   "tokens": {
-    "--fh-color-bg": { "dark": "#161616", "light": "#fafaf9", "plain": "Page background" },
-    "--fh-color-surface": { "dark": "#1b1b1a", "light": "#f4f4f2", "plain": "Card background" },
-    "--fh-color-raised": { "dark": "#232323", "light": "#ffffff", "plain": "Menus and inputs sitting on a card" },
-    "--fh-color-text": { "dark": "#f0f0f0", "light": "#1b1b1a", "plain": "Main text" },
-    "--fh-color-muted": { "dark": "#989898", "light": "#5c5c58", "plain": "Secondary text such as labels and notes" },
-    "--fh-color-edge": { "dark": "#7a7a76", "light": "#7d7d78", "plain": "Solid line around an input or a choice button" },
-    "--fh-color-hairline": { "dark": "rgba(255,255,255,.10)", "light": "rgba(0,0,0,.12)", "plain": "Divider between rows. Decorative only.", "decorative": true },
-    "--fh-color-sky": { "dark": "#38bdf8", "light": "#0369a1", "plain": "Link, focus and info tone" },
-    "--fh-color-green": { "dark": "#22c55e", "light": "#15803d", "plain": "Success tone" },
-    "--fh-color-amber": { "dark": "#fbbf24", "light": "#8f5806", "plain": "Warning tone" },
-    "--fh-color-violet": { "dark": "#c084fc", "light": "#7e22ce", "plain": "Agent and highlight tone" },
-    "--fh-color-red": { "dark": "#f87171", "light": "#b91c1c", "plain": "Error tone" }
+    "--fh-color-bg": {
+      "dark": "#161616",
+      "light": "#fafaf9",
+      "plain": "Page background"
+    },
+    "--fh-color-surface": {
+      "dark": "#1c1c1c",
+      "light": "#f4f4f2",
+      "plain": "Card background"
+    },
+    "--fh-color-raised": {
+      "dark": "#232323",
+      "light": "#ffffff",
+      "plain": "Menus and inputs sitting on a card"
+    },
+    "--fh-color-text": {
+      "dark": "#f0f0f0",
+      "light": "#1b1b1a",
+      "plain": "Main text"
+    },
+    "--fh-color-muted": {
+      "dark": "#989898",
+      "light": "#5c5c58",
+      "plain": "Secondary text such as labels and notes"
+    },
+    "--fh-color-edge": {
+      "dark": "#7a7a76",
+      "light": "#7d7d78",
+      "plain": "Solid line around an input or a choice button"
+    },
+    "--fh-color-hairline": {
+      "dark": "rgba(255,255,255,.10)",
+      "light": "rgba(0,0,0,.12)",
+      "plain": "Divider between rows. Decorative only.",
+      "decorative": true
+    },
+    "--fh-color-sky": {
+      "dark": "#38bdf8",
+      "light": "#0369a1",
+      "plain": "Link, focus and info tone"
+    },
+    "--fh-color-green": {
+      "dark": "#22c55e",
+      "light": "#15803d",
+      "plain": "Success tone"
+    },
+    "--fh-color-amber": {
+      "dark": "#fbbf24",
+      "light": "#8f5806",
+      "plain": "Warning tone"
+    },
+    "--fh-color-violet": {
+      "dark": "#c084fc",
+      "light": "#7e22ce",
+      "plain": "Agent and highlight tone"
+    },
+    "--fh-color-red": {
+      "dark": "#f87171",
+      "light": "#b91c1c",
+      "plain": "Error tone"
+    },
+    "--fh-color-lifted": {
+      "dark": "#262626",
+      "light": "#fbfbfa",
+      "plain": "A card face one step above raised, as the canvas lead card body (#262626). Use it for the top of a card whose rows sit on raised."
+    },
+    "--fh-color-pink": {
+      "dark": "#f472b6",
+      "light": "#be185d",
+      "plain": "The designer agent's color on the canvas. Use it for tags and avatars of that role."
+    }
   },
   "pairs": [
-    { "fg": "--fh-color-text", "bg": "--fh-color-bg", "min": 4.5 },
-    { "fg": "--fh-color-text", "bg": "--fh-color-surface", "min": 4.5 },
-    { "fg": "--fh-color-text", "bg": "--fh-color-raised", "min": 4.5 },
-    { "fg": "--fh-color-muted", "bg": "--fh-color-bg", "min": 4.5 },
-    { "fg": "--fh-color-muted", "bg": "--fh-color-surface", "min": 4.5 },
-    { "fg": "--fh-color-muted", "bg": "--fh-color-raised", "min": 4.5 },
-    { "fg": "--fh-color-edge", "bg": "--fh-color-bg", "min": 3 },
-    { "fg": "--fh-color-edge", "bg": "--fh-color-surface", "min": 3 },
-    { "fg": "--fh-color-edge", "bg": "--fh-color-raised", "min": 3 },
-    { "fg": "--fh-color-sky", "bg": "--fh-color-surface", "min": 4.5 },
-    { "fg": "--fh-color-green", "bg": "--fh-color-surface", "min": 4.5 },
-    { "fg": "--fh-color-amber", "bg": "--fh-color-surface", "min": 4.5 },
-    { "fg": "--fh-color-violet", "bg": "--fh-color-surface", "min": 4.5 },
-    { "fg": "--fh-color-red", "bg": "--fh-color-surface", "min": 4.5 }
+    {
+      "fg": "--fh-color-text",
+      "bg": "--fh-color-bg",
+      "min": 4.5
+    },
+    {
+      "fg": "--fh-color-text",
+      "bg": "--fh-color-surface",
+      "min": 4.5
+    },
+    {
+      "fg": "--fh-color-text",
+      "bg": "--fh-color-raised",
+      "min": 4.5
+    },
+    {
+      "fg": "--fh-color-muted",
+      "bg": "--fh-color-bg",
+      "min": 4.5
+    },
+    {
+      "fg": "--fh-color-muted",
+      "bg": "--fh-color-surface",
+      "min": 4.5
+    },
+    {
+      "fg": "--fh-color-muted",
+      "bg": "--fh-color-raised",
+      "min": 4.5
+    },
+    {
+      "fg": "--fh-color-edge",
+      "bg": "--fh-color-bg",
+      "min": 3
+    },
+    {
+      "fg": "--fh-color-edge",
+      "bg": "--fh-color-surface",
+      "min": 3
+    },
+    {
+      "fg": "--fh-color-edge",
+      "bg": "--fh-color-raised",
+      "min": 3
+    },
+    {
+      "fg": "--fh-color-sky",
+      "bg": "--fh-color-surface",
+      "min": 4.5
+    },
+    {
+      "fg": "--fh-color-green",
+      "bg": "--fh-color-surface",
+      "min": 4.5
+    },
+    {
+      "fg": "--fh-color-amber",
+      "bg": "--fh-color-surface",
+      "min": 4.5
+    },
+    {
+      "fg": "--fh-color-violet",
+      "bg": "--fh-color-surface",
+      "min": 4.5
+    },
+    {
+      "fg": "--fh-color-red",
+      "bg": "--fh-color-surface",
+      "min": 4.5
+    }
   ]
 }

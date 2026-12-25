@@ -478,6 +478,18 @@
       "name": "standard",
       "plain": "standard",
       "aliases": []
+    },
+    "TBS": {
+      "kind": "unit",
+      "name": "tabs",
+      "plain": "Tabs",
+      "aliases": []
+    },
+    "PHD": {
+      "kind": "unit",
+      "name": "page header",
+      "plain": "Page header",
+      "aliases": []
     }
   },
   "units": {
@@ -848,6 +860,18 @@
       "family": "page-overview",
       "level": "page",
       "class": "fh-page-overview",
+      "accepts": {}
+    },
+    "TBS": {
+      "family": "tabs",
+      "level": "component",
+      "class": "fh-tabs",
+      "accepts": {}
+    },
+    "PHD": {
+      "family": "page-header",
+      "level": "section",
+      "class": "fh-page-header",
       "accepts": {}
     }
   }

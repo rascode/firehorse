@@ -13,9 +13,18 @@
     "target-size": "Not a target.",
     "state-not-by-color-alone": "The fill length and the written amount carry the value. The color is decoration. An unknown wait shows a moving stripe that stops when the person asks for reduced motion."
   },
-  "classes": ["fh-progress"],
+  "classes": [
+    "fh-progress"
+  ],
   "tokens": {
-    "--fh-progress-tone": { "value": "var(--fh-color-green)", "plain": "Fill color." }
+    "--fh-progress-tone": {
+      "value": "var(--fh-color-green)",
+      "plain": "Fill color."
+    },
+    "--fh-progress-size": {
+      "value": "0.25rem",
+      "plain": "Thickness of the bar. A card sets 0.375rem."
+    }
   },
   "css": "src/element/progress.css"
 }

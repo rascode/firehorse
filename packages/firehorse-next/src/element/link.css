@@ -3,6 +3,7 @@
     color: var(--fh-color-sky); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em;
     font: inherit; border-radius: var(--fh-radius-control);
   }
+  .fh-link[data-fh-look="plain"] { color: inherit; }
   .fh-link:hover { text-decoration-thickness: 2px; }
   .fh-link[data-fh-external]::after { content: "\2197" / ""; margin-inline-start: 0.15em; text-decoration: none; display: inline-block; }
 }

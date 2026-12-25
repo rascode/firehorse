@@ -1,5 +1,5 @@
 @layer fh.page {
-  .fh-page-overview { display: grid; gap: var(--fh-space-5); grid-template-areas:"header header" "stats stats" "primary secondary"; grid-template-columns:minmax(0,2fr) minmax(0,1fr); }
+  .fh-page-overview { display: grid; gap: var(--fh-space-6); grid-template-areas:"header header" "stats stats" "primary secondary"; grid-template-columns:minmax(0,2fr) minmax(0,1fr); }
   .fh-page-overview__header { grid-area: header; min-inline-size: 0; }
   .fh-page-overview__stats { grid-area: stats; min-inline-size: 0; }
   .fh-page-overview__primary { grid-area: primary; min-inline-size: 0; }

@@ -5,13 +5,13 @@
     min-block-size: max(var(--fh-btn-height), var(--fh-target-min));
     min-inline-size: var(--fh-target-min);
     padding-inline: var(--fh-btn-pad);
-    font: var(--fh-weight-medium) var(--fh-text-sm) / var(--fh-leading-tight) var(--fh-font-sans);
+    font: var(--fh-weight-medium) var(--fh-text-xs) / var(--fh-leading-tight) var(--fh-font-sans);
     color: var(--_fg); background: var(--_bg);
     border: 1px solid var(--_edge); border-radius: var(--fh-radius-control);
     cursor: pointer; text-decoration: none;
     transition: background-color var(--fh-duration-fast) var(--fh-ease);
   }
-  .fh-btn[data-fh-look="soft"] { --_bg: var(--fh-color-raised); --_fg: var(--fh-color-text); --_edge: var(--fh-color-edge); }
+  .fh-btn[data-fh-look="soft"] { --_bg: color-mix(in oklab, var(--fh-color-text) 7%, transparent); --_fg: var(--fh-color-text); }
   .fh-btn[data-fh-look="quiet"] { --_bg: transparent; --_fg: var(--fh-color-text); }
   .fh-btn:active { box-shadow: inset 0 0.125rem 0.25rem var(--fh-color-hairline); }
   .fh-btn:disabled, .fh-btn[aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; }

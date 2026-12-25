@@ -1,6 +1,6 @@
 @layer fh.element {
   .fh-progress {
-    -webkit-appearance: none; appearance: none; display: block; inline-size: 100%; block-size: 0.25rem;
+    -webkit-appearance: none; appearance: none; display: block; inline-size: 100%; block-size: var(--fh-progress-size, 0.25rem);
     border: 0; border-radius: var(--fh-radius-pill); overflow: hidden; background: var(--fh-color-hairline); color: var(--fh-progress-tone);
   }
   .fh-progress::-webkit-progress-bar { background: var(--fh-color-hairline); }

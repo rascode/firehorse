@@ -1,12 +1,12 @@
 @layer fh.component {
-  .fh-table__wrap { overflow-x: auto; border: 1px solid var(--fh-color-hairline); border-radius: var(--fh-radius-control); background: var(--fh-color-surface); }
+  .fh-table__wrap { overflow-x: auto; padding: 0 var(--fh-space-6); border: 1px solid var(--fh-color-hairline); border-radius: var(--fh-radius-control); background: var(--fh-color-raised); }
   .fh-table { inline-size: 100%; border-collapse: collapse; font-family: var(--fh-font-sans); font-size: var(--fh-text-sm); color: var(--fh-color-text); text-align: start; }
   .fh-table caption { text-align: start; }
-  .fh-table thead th { padding: var(--fh-space-2) var(--fh-space-4); font-size: var(--fh-text-2xs); font-weight: var(--fh-weight-semibold); letter-spacing: var(--fh-tracking-label); text-transform: uppercase; color: var(--fh-color-muted); text-align: start; border-block-end: 1px solid var(--fh-color-hairline); }
-  .fh-table tbody th, .fh-table__cell { padding: var(--fh-space-3) var(--fh-space-4); text-align: start; vertical-align: middle; }
-  .fh-table tbody th { font-weight: var(--fh-weight-semibold); }
-  .fh-table__row + .fh-table__row > * { border-block-start: 1px solid var(--fh-color-hairline); }
-  .fh-table__row:hover { background: var(--fh-color-raised); }
-  .fh-table__cell[data-fh-kind="mono"] { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: var(--fh-text-xs); }
+  .fh-table thead th { padding: var(--fh-space-4) var(--fh-space-3) var(--fh-space-3) 0; font: var(--fh-weight-medium) var(--fh-text-2xs) / 1 ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: var(--fh-tracking-label); text-transform: uppercase; color: var(--fh-color-muted); text-align: start; border-block-end: 1px solid var(--fh-color-hairline); }
+  .fh-table tbody th, .fh-table__cell { padding: var(--fh-space-4) var(--fh-space-3) var(--fh-space-4) 0; text-align: start; vertical-align: middle; }
+  .fh-table tbody th { font-weight: normal; }
+  .fh-table__row + .fh-table__row > * { border-block-start: 1px dashed var(--fh-color-hairline); }
+  .fh-table__cell[data-fh-kind="mono"] { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: var(--fh-text-xs); color: var(--fh-color-muted); }
   .fh-table__cell[data-fh-kind="muted"] { color: var(--fh-color-muted); }
+  .fh-table__cell[data-fh-kind="progress"] { display: table-cell; font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: var(--fh-text-xs); }
 }
