@@ -185,6 +185,11 @@
       "development": "./src/js/fold.js",
       "default": "./dist/fold.js"
     },
+    "./short-codes": {
+      "types": "./dist/short-codes.d.ts",
+      "development": "./src/js/short-codes.js",
+      "default": "./dist/short-codes.js"
+    },
     "./account-menu": {
       "types": "./dist/account-menu.d.ts",
       "development": "./src/js/account-menu.js",
@@ -263,7 +268,7 @@
     "helm:export": "node tools/export-riig.mjs && node tools/export-composition.mjs && node tools/export-books.mjs && node tools/export-gates.mjs && node tools/export-states.mjs && node tools/export-unit-pages.mjs && node tools/export-areas.mjs",
     "export:riig": "node tools/export-riig.mjs && node tools/gen-guidelines.mjs && node tools/check/export-rules.mjs",
     "test:consumers": "node test/consumers.test.mjs",
-    "test": "node tools/build-lock.mjs hold && npm run lint && npm run build && node tools/verify.mjs && node tools/verify-adaptive.mjs && node tools/schema-test.mjs && node tools/release.mjs --check && node tools/public-api.mjs --check && node tools/cdn-link.mjs --check && node tools/size.mjs --check && node test/design-md.test.mjs && node tools/gen-index.mjs --check && node test/composition.test.mjs && node tools/audit-test.mjs && node test/mcp.test.mjs && node test/release.test.mjs && node test/sections.test.mjs && node tools/lint-site.mjs && node tools/levels.mjs --check && node test/specimen.test.mjs && node test/builds.test.mjs && node test/packages.test.mjs && node test/package-lint.test.mjs && node tools/value-rules.mjs --check && node test/values.test.mjs && node test/value-facet-rules.test.mjs && node test/gates.test.mjs && node test/state-census.test.mjs && node test/match.test.mjs && node tools/check/check.test.mjs && node test/riig-probes.test.mjs && node test/tokens-dtcg.test.mjs && node tools/build-lock.mjs release",
+    "test": "node tools/build-lock.mjs hold && npm run lint && npm run build && node tools/verify.mjs && node tools/verify-adaptive.mjs && node tools/schema-test.mjs && node tools/release.mjs --check && node tools/public-api.mjs --check && node tools/cdn-link.mjs --check && node tools/size.mjs --check && node test/design-md.test.mjs && node tools/gen-index.mjs --check && node test/composition.test.mjs && node tools/audit-test.mjs && node test/mcp.test.mjs && node test/release.test.mjs && node test/sections.test.mjs && node tools/lint-site.mjs && node tools/levels.mjs --check && node test/specimen.test.mjs && node test/builds.test.mjs && node test/packages.test.mjs && node test/package-lint.test.mjs && node tools/value-rules.mjs --check && node test/values.test.mjs && node test/value-facet-rules.test.mjs && node test/gates.test.mjs && node test/short-codes.test.mjs && node tools/gen-short-codes.mjs --check && node test/state-census.test.mjs && node test/match.test.mjs && node tools/check/check.test.mjs && node test/riig-probes.test.mjs && node test/tokens-dtcg.test.mjs && node tools/build-lock.mjs release",
     "prepublishOnly": "npm test && node tools/gen-index.mjs",
     "site": "node tools/levels.mjs --check && node tools/gen-horse.mjs && node tools/gen-index.mjs && node tools/agent-docs.mjs && node tools/patterns-docs.mjs && node tools/templates.mjs && node tools/site.mjs --check && node tools/unit-page-check.mjs && node tools/stable.mjs && node tools/email-previews.mjs && node tools/pack-site.mjs && node tools/not-found.mjs && node tools/schema.mjs $(node tools/pages.mjs --dist) --write && node tools/release.mjs --links",
     "deploy:site": "npm test && node tools/build-lock.mjs hold deploy:site && npm run site && npm run deploy -w firehorse-site && node tools/build-lock.mjs release",
