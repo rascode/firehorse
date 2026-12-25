@@ -25,5 +25,6 @@
 @import "./working.css";
 @import "./tone-stack.css";
 @import "./tracker.css";
+@import "./panes.css";
 /* Last, so frost wins over the surfaces it clouds. */
 @import "./backdrop.css";

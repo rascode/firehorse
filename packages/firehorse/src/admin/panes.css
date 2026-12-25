@@ -1,0 +1,98 @@
+/*
+ * Firehorse — App panes (SHL-1.3)
+ * admin · layer fh.components
+ * Icon rail and glass sidebar beside one rounded content pane, set in by an equal gap on all four sides.
+ */
+
+@layer fh.components {
+  /* —— App panes (SHL-1.3) ——
+   *   <div class="fh-app fh-app--panes">
+   *     <nav class="fh-app__rail" aria-label="Areas"><a class="fh-app__rail-item" href="/" aria-current="page">…</a></nav>
+   *     <aside class="fh-app__side">…</aside>
+   *     <div class="fh-app__main">
+   *       <div class="fh-app__pane">
+   *         <header class="fh-app__bar">…title… <div class="fh-app__bar-end">search</div></header>
+   *         <main class="fh-app__content">…</main>
+   *       </div>
+   *     </div>
+   *   </div>
+   * The rail and the sidebar take the app's frost (the glass tokens, over a backdrop or the canvas). The pane is a
+   * solid surface with the large radius. --fh-app-pane-gap (default: the related gap) is the one gap between the
+   * pane and the window edges and between the pane and the sidebar, so all four sides match.
+   * Values: --fh-app-rail (3.5rem), --fh-app-side (15rem), --fh-app-pane-gap. */
+  .fh-app.fh-app--panes {
+    --fh-app-rail: 3.5rem;
+    --fh-app-pane-gap: var(--fh-gap-related);
+    flex-wrap: nowrap;
+    align-items: stretch;
+  }
+
+  .fh-app--panes > :is(.fh-app__rail, .fh-app__side) {
+    box-sizing: border-box;
+    border-inline-end: var(--fh-border-thin) solid var(--fh-color-border);
+    background-color: var(--fh-frost-panel-fill);
+    backdrop-filter: var(--fh-frost-panel-filter);
+  }
+
+  .fh-app--panes > .fh-app__rail {
+    flex: 0 0 var(--fh-app-rail);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--fh-gap-related);
+    padding-block: var(--fh-inset-control);
+  }
+
+  .fh-app--panes > .fh-app__side {
+    position: static;
+    flex: 0 0 var(--fh-app-side, 15rem);
+    inline-size: var(--fh-app-side, 15rem);
+    max-inline-size: var(--fh-app-side, 15rem);
+    margin: 0;
+    padding: 0;
+    border-block: 0;
+    border-inline-start: 0;
+    color: var(--fh-color-text);
+    overflow: auto;
+  }
+
+  .fh-app--panes > .fh-app__main {
+    display: flex;
+    flex: 1 1 0;
+    min-inline-size: 0;
+    padding: var(--fh-app-pane-gap);
+  }
+
+  .fh-app__pane {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-inline-size: 0;
+    overflow: clip;
+    border: var(--fh-border-thin) solid var(--fh-color-border-strong);
+    border-radius: var(--fh-radius-lg);
+    background-color: var(--fh-color-surface);
+  }
+
+  .fh-app__pane > .fh-app__bar {
+    position: static;
+    border-block-end-color: var(--fh-color-rule);
+    background-color: transparent;
+    backdrop-filter: none;
+  }
+
+  .fh-app__rail-item {
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    inline-size: var(--fh-control-height);
+    block-size: var(--fh-control-height);
+    border-radius: var(--fh-radius-md);
+    color: var(--fh-color-text-muted);
+    text-decoration: none;
+
+    &:hover { background-color: var(--fh-color-field-hover); color: var(--fh-color-text); }
+    &[aria-current] { background-color: var(--fh-color-field); color: var(--fh-color-text-strong); }
+    &:focus-visible { outline: var(--fh-focus-width) solid var(--fh-color-focus); outline-offset: var(--fh-focus-offset, 2px); }
+  }
+}
