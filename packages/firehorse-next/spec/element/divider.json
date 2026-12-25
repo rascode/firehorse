@@ -1,0 +1,19 @@
+{
+  "id": "divider",
+  "code": "dvd",
+  "level": "element",
+  "name": "Divider",
+  "plain": "A thin line that separates two parts of a page. Example: the line between the profile form and the danger zone.",
+  "agent": "Use <hr class=\"fh-divider\">. Use it only where the break in topic matters; use space to group things otherwise. Never put text inside it.",
+  "a11y": {
+    "name": "None needed. It has no name.",
+    "role": "Native hr, read as a separator.",
+    "keyboard": "Not interactive, not in the tab order.",
+    "focus-visible": "Not focusable.",
+    "target-size": "Not a target.",
+    "state-not-by-color-alone": "It carries no state. It is a decorative hairline, so it needs no contrast ratio."
+  },
+  "classes": ["fh-divider"],
+  "tokens": {},
+  "css": "src/element/divider.css"
+}

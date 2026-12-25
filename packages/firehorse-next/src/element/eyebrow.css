@@ -1,0 +1,3 @@
+@layer fh.element {
+  .fh-eyebrow { margin: 0; font: var(--fh-weight-semibold) var(--fh-text-2xs) / var(--fh-leading-tight) var(--fh-font-sans); letter-spacing: var(--fh-tracking-label); text-transform: uppercase; color: var(--fh-color-muted); }
+}

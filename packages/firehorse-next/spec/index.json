@@ -71,7 +71,13 @@
       "badge",
       "switch",
       "progress",
-      "section-title"
+      "section-title",
+      "alert",
+      "link",
+      "divider",
+      "details",
+      "eyebrow",
+      "loading"
     ],
     "group": [
       "choice-group",

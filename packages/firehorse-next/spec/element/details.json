@@ -1,0 +1,19 @@
+{
+  "id": "details",
+  "code": "dtl",
+  "level": "element",
+  "name": "Details",
+  "plain": "A heading that opens and closes a block of text underneath it. Example: \"Show the full setup log\" that opens the log. A plus sign means it can open, a minus sign means it is open.",
+  "agent": "Use <details class=\"fh-details\"><summary>Show the setup log</summary><div class=\"fh-details__body\">...</div></details>. The summary is the label, in sentence case. Add the open attribute to start open. Never hide something a person must read to finish their task.",
+  "a11y": {
+    "name": "The summary text names the control.",
+    "role": "Native details and summary, read as a disclosure with its expanded state.",
+    "keyboard": "Enter and Space open and close it (native).",
+    "focus-visible": "The summary shows the focus ring from the focus family.",
+    "target-size": "The summary row is at least target-min tall and as wide as the block.",
+    "state-not-by-color-alone": "A plus sign turns into a minus sign when open; color does not change."
+  },
+  "classes": ["fh-details", "fh-details__body"],
+  "tokens": {},
+  "css": "src/element/details.css"
+}

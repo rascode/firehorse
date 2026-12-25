@@ -1,0 +1,19 @@
+{
+  "id": "eyebrow",
+  "code": "eyb",
+  "level": "element",
+  "name": "Eyebrow",
+  "plain": "A short small label above a title that says what kind of thing it is. Example: SETTINGS above \"Billing\". It is plain text, not a pill.",
+  "agent": "Use <p class=\"fh-eyebrow\">Settings</p> directly above a heading. One or two words. Never put it inside the heading and never use it for the only copy of important information.",
+  "a11y": {
+    "name": "Its text, read before the heading.",
+    "role": "A paragraph. It is not a heading.",
+    "keyboard": "Not interactive, not in the tab order.",
+    "focus-visible": "Not focusable.",
+    "target-size": "Not a target.",
+    "state-not-by-color-alone": "It carries no state."
+  },
+  "classes": ["fh-eyebrow"],
+  "tokens": {},
+  "css": "src/element/eyebrow.css"
+}

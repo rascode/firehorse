@@ -87,6 +87,23 @@
     <progress class="fh-progress" id="p2" aria-label="Syncing" style="--fh-progress-tone: var(--fh-color-sky)"></progress>
   </div>
 </section>
+<section aria-labelledby="fb-h">
+  <h2 id="fb-h">Feedback, links and loading</h2>
+  <p class="fh-eyebrow">Settings</p>
+  <div style="display:grid;gap:.5rem;max-inline-size:34rem">
+    <div class="fh-alert" data-fh-tone="red" role="alert"><p class="fh-alert__title">Payment failed</p><p>Your card was declined. Update it to keep your agent on shift.</p><button type="button" class="fh-alert__close" aria-label="Dismiss"></button></div>
+    <div class="fh-alert" data-fh-tone="amber" role="alert"><p class="fh-alert__title">Key expires soon</p><p>Rotate it before Friday.</p></div>
+    <div class="fh-alert" data-fh-tone="green" role="status"><p class="fh-alert__title">Key saved</p></div>
+    <div class="fh-alert" data-fh-tone="sky" role="status"><p>Agents can read this page.</p></div>
+    <div class="fh-alert" role="status"><p>Nothing to review.</p></div>
+  </div>
+  <p>Read the <a class="fh-link" href="#fb-h">setup guide</a> or the <a class="fh-link" href="#fb-h" data-fh-external target="_blank" rel="noreferrer" aria-label="Release notes, opens in a new tab">release notes</a>.</p>
+  <hr class="fh-divider">
+  <details class="fh-details"><summary>Show the setup log</summary><div class="fh-details__body">Created project, added 3 keys.</div></details>
+  <details class="fh-details" open><summary>Billing details</summary><div class="fh-details__body">Invoices go to the owner.</div></details>
+  <div role="status" class="row"><span class="fh-spinner" aria-hidden="true"></span> Loading keys</div>
+  <div aria-busy="true" style="display:grid;gap:.5rem;max-inline-size:22rem"><span class="fh-skeleton" aria-hidden="true"></span><span class="fh-skeleton" data-fh-shape="block" aria-hidden="true"></span><span class="fh-skeleton" data-fh-shape="round" aria-hidden="true"></span></div>
+</section>
 </main>
 </body>
 </html>
