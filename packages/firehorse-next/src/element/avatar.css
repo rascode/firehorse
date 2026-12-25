@@ -4,7 +4,7 @@
     position: relative; display: inline-grid; place-items: center; flex: none; overflow: hidden;
     inline-size: var(--_size); block-size: var(--_size);
     font: var(--fh-weight-semibold) var(--fh-text-2xs) / 1 var(--fh-font-sans);
-    color: var(--fh-color-bg); background: var(--fh-avatar-tone);
+    color: var(--fh-color-on-dot); background: var(--fh-avatar-tone);
     border-radius: var(--fh-radius-pill);
   }
   .fh-avatar[data-fh-size="sm"] { --_size: 1.25rem; }

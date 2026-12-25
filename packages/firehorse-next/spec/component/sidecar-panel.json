@@ -4,7 +4,7 @@
   "level": "component",
   "name": "Sidecar panel",
   "plain": "A panel that slides in beside the page to show details without leaving it. Example: the New key sidecar, with a title, a close button, and the form.",
-  "agent": "<aside class=\"fh-sidecar-panel\" aria-labelledby=\"scp-title\"><header class=\"fh-sidecar-panel__head\"><h2 class=\"fh-sidecar-panel__title\" id=\"scp-title\">New key</h2><button class=\"fh-btn\" data-fh-look=\"quiet\" type=\"button\" aria-label=\"Close New key\">×</button></header><div class=\"fh-sidecar-panel__body\">…</div></aside>. The panel is a complementary landmark named by its title. The close button names what it closes.",
+  "agent": "<aside class=\"fh-sidecar-panel\" aria-labelledby=\"scp-title\"><header class=\"fh-sidecar-panel__head\"><h2 class=\"fh-sidecar-panel__title\" id=\"scp-title\">New key</h2><button class=\"fh-btn\" data-fh-look=\"quiet\" type=\"button\" aria-label=\"Close New key\">\u00d7</button></header><div class=\"fh-sidecar-panel__body\">\u2026</div></aside>. The panel is a complementary landmark named by its title. The close button names what it closes. For a create form: after the head, add <div class=\"fh-sidecar-panel__intro\"><span class=\"fh-sidecar-panel__intro-mark\" aria-hidden=\"true\">icon</span><div><h2 class=\"fh-sidecar-panel__title\" id=ID>New project</h2><p class=\"fh-sidecar-panel__intro-text\">One line of help.</p></div></div> (the title moves here and the head holds an fh-eyebrow and the close button). Put the buttons in <div class=\"fh-sidecar-panel__foot\"><span class=\"fh-sidecar-panel__hint\">Press \u2318 Enter to create</span><div class=\"fh-sidecar-panel__actions\">\u2026buttons\u2026</div></div> as the last child of the panel, outside the body.",
   "a11y": {
     "name": "The aside is named by its title through aria-labelledby.",
     "role": "A complementary landmark with a heading and a close button.",
@@ -16,7 +16,13 @@
     "fh-sidecar-panel",
     "fh-sidecar-panel__head",
     "fh-sidecar-panel__title",
-    "fh-sidecar-panel__body"
+    "fh-sidecar-panel__body",
+    "fh-sidecar-panel__intro",
+    "fh-sidecar-panel__intro-mark",
+    "fh-sidecar-panel__intro-text",
+    "fh-sidecar-panel__foot",
+    "fh-sidecar-panel__hint",
+    "fh-sidecar-panel__actions"
   ],
   "tokens": {
     "--fh-sidecar-width": {

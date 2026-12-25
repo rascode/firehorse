@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>New project form specimen</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../src/firehorse.css">
+<style>
+  @layer fh.page { body { margin: 0; padding: 1.5rem; font-family: var(--fh-font-sans); background: var(--fh-color-bg); color: var(--fh-color-text); } .fh-sidecar-panel { --fh-sidecar-width: 32.5rem; border: 0; border-radius: var(--fh-radius-control); box-shadow: 0 0 0 1px var(--fh-color-hairline); } .fh-sidecar-panel__body { overflow: visible; } }
+</style>
+</head>
+<body>
+<main>
+<h1 class="fh-eyebrow">New project form</h1>
+<aside class="fh-sidecar-panel" aria-labelledby="np-title">
+  <header class="fh-sidecar-panel__head"><p class="fh-eyebrow" style="font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-weight: 400">Create · Project</p><button class="fh-btn" data-fh-look="quiet" type="button" aria-label="Close New project">&times;</button></header>
+  <div class="fh-sidecar-panel__intro">
+    <span class="fh-sidecar-panel__intro-mark" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--fh-dot-sky)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span>
+    <div><h2 class="fh-sidecar-panel__title" id="np-title">New project</h2><p class="fh-sidecar-panel__intro-text">Start a project with a team and a due date.</p></div>
+  </div>
+  <form class="fh-sidecar-panel__body" id="np-form" data-fh-validate aria-labelledby="np-title">
+    <section class="fh-form-section" aria-labelledby="np-basics">
+      <header class="fh-form-section__head"><h3 class="fh-form-section__title" id="np-basics">Basics</h3><span class="fh-form-section__note"></span></header>
+      <div class="fh-field"><label class="fh-field__label" for="np-name">Name</label><input class="fh-input" id="np-name" name="name" value="Spring launch campaign" required></div>
+      <fieldset class="fh-choice-group">
+        <legend class="fh-choice-group__legend">Area</legend>
+        <div class="fh-choice-group__items">
+          <label class="fh-choice"><input type="radio" name="area" checked><span class="fh-choice__face"><span class="fh-choice__dot" style="--fh-choice-dot: var(--fh-dot-green)"></span>Motion</span></label>
+          <label class="fh-choice"><input type="radio" name="area"><span class="fh-choice__face"><span class="fh-choice__dot" style="--fh-choice-dot: var(--fh-dot-amber)"></span>Identity</span></label>
+          <label class="fh-choice"><input type="radio" name="area"><span class="fh-choice__face"><span class="fh-choice__dot" style="--fh-choice-dot: var(--fh-dot-sky)"></span>Website</span></label>
+          <label class="fh-choice"><input type="radio" name="area"><span class="fh-choice__face"><span class="fh-choice__dot" style="--fh-choice-dot: var(--fh-dot-violet)"></span>Other</span></label>
+        </div>
+      </fieldset>
+      <div class="fh-field"><label class="fh-field__label" for="np-desc">Description</label><textarea class="fh-input" id="np-desc" name="description" placeholder="What should this project deliver? Add a sentence or two."></textarea></div>
+    </section>
+    <section class="fh-form-section" aria-labelledby="np-timing">
+      <header class="fh-form-section__head"><h3 class="fh-form-section__title" id="np-timing">Timing</h3><span class="fh-form-section__note">Dates and status</span></header>
+      <div class="fh-form-section__row">
+        <div class="fh-datepicker" data-mode="single"><div class="fh-field"><label class="fh-field__label" for="np-start">Start date</label><span class="fh-field__note" id="np-start-note">in 10 days</span><input class="fh-input" id="np-start" name="np-start" type="date" value="2027-01-04" aria-describedby="np-start-note"></div></div>
+        <div class="fh-datepicker" data-mode="single"><div class="fh-field"><label class="fh-field__label" for="np-due">Due date</label><span class="fh-field__note" id="np-due-note">4 weeks</span><input class="fh-input" id="np-due" name="np-due" type="date" value="2027-01-29" aria-describedby="np-due-note"></div></div>
+      </div>
+      <div class="fh-form-section__row">
+        <div class="fh-field"><label class="fh-field__label" for="np-status">Status</label><div class="fh-select" data-fh-lead="dot"><span class="fh-select__lead" aria-hidden="true"><span class="fh-select__dot" style="--fh-choice-dot: var(--fh-dot-sky)"></span></span><select class="fh-input" id="np-status"><option>Planned</option><option>Active</option><option>Done</option></select></div></div>
+        <div class="fh-field"><label class="fh-field__label" for="np-priority">Priority</label><div class="fh-select" data-fh-lead="dot"><span class="fh-select__lead" aria-hidden="true"><span class="fh-select__dot" style="--fh-choice-dot: var(--fh-dot-amber)"></span></span><select class="fh-input" id="np-priority"><option>Low</option><option selected>Medium</option><option>High</option></select></div></div>
+      </div>
+    </section>
+    <section class="fh-form-section" aria-labelledby="np-fit">
+      <header class="fh-form-section__head"><h3 class="fh-form-section__title" id="np-fit">Where it fits</h3><span class="fh-form-section__note">Parent goal</span></header>
+      <div class="fh-field"><label class="fh-field__label" for="np-goal">Parent goal</label><span class="fh-field__note" id="np-goal-note">62% done</span><div class="fh-select" data-fh-lead="icon"><span class="fh-select__lead" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/></svg></span><select class="fh-input" id="np-goal" aria-describedby="np-goal-note"><option>Ship Helm new shell</option></select></div></div>
+      <p class="fh-form-section__hint">This project will count toward the parent goal's progress.</p>
+      <div class="fh-field"><label class="fh-field__label" for="np-obj">Objective</label><span class="fh-field__note" id="np-obj-note">optional</span><div class="fh-select" data-fh-lead="icon"><span class="fh-select__lead" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><select class="fh-input" id="np-obj" aria-describedby="np-obj-note"><option>Launch the new shell</option></select></div></div>
+      <div class="fh-field"><label class="fh-field__label" for="np-client">Client</label><span class="fh-field__note" id="np-client-note">optional</span><div class="fh-select"><select class="fh-input" id="np-client" aria-describedby="np-client-note"><option>Solutions R Us</option></select></div></div>
+    </section>
+    <section class="fh-form-section" aria-labelledby="np-people">
+      <header class="fh-form-section__head"><h3 class="fh-form-section__title" id="np-people">People</h3><span class="fh-form-section__note">Owner and team</span></header>
+      <div class="fh-form-section__row">
+        <div class="fh-field"><label class="fh-field__label" for="np-owner">Owner</label><div class="fh-select" data-fh-lead="avatar"><span class="fh-select__lead" aria-hidden="true"><span class="fh-avatar" data-fh-size="sm">R</span></span><select class="fh-input" id="np-owner"><option>Rascode</option></select></div></div>
+        <div class="fh-field"><label class="fh-field__label" for="np-reviewer">Reviewer</label><span class="fh-field__note" id="np-reviewer-note">optional</span><div class="fh-select" data-fh-lead="avatar"><span class="fh-select__lead" aria-hidden="true"><span class="fh-avatar" data-fh-size="sm">D</span></span><select class="fh-input" id="np-reviewer" aria-describedby="np-reviewer-note"><option>Dana Reyes</option></select></div></div>
+      </div>
+      <div class="fh-field"><span class="fh-field__label" id="np-team-label">Team</span><button type="button" class="fh-input fh-input--action" aria-labelledby="np-team-label np-team-names"><span class="fh-input__stack" aria-hidden="true"><span class="fh-avatar" data-fh-size="sm">R</span><span class="fh-avatar" data-fh-size="sm" style="--fh-avatar-tone: var(--fh-dot-violet)">R</span><span class="fh-avatar" data-fh-size="sm" style="--fh-avatar-tone: var(--fh-dot-green)">D</span></span><span id="np-team-names">Rascode, Reginald, Dana</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
+      <div>
+        <span class="fh-field__label" id="np-agents-label">Agents on it</span>
+        <div class="fh-tag-field" role="group" aria-labelledby="np-agents-label">
+          <ul class="fh-tag-field__list">
+            <li><span class="fh-chip"><span class="fh-chip__dot" style="--fh-choice-dot: var(--fh-dot-sky)"></span>Reginald<button type="button" class="fh-chip__remove" aria-label="Remove Reginald"></button></span></li>
+            <li><span class="fh-chip"><span class="fh-chip__dot" style="--fh-choice-dot: var(--fh-dot-violet)"></span>Builder<button type="button" class="fh-chip__remove" aria-label="Remove Builder"></button></span></li>
+            <li><label class="fh-tag-field__add"><span class="fh-tag-field__plus" aria-hidden="true"></span><input class="fh-tag-field__input" placeholder="Add agent" aria-label="Add agent"></label></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+    <section class="fh-form-section" aria-labelledby="np-size">
+      <header class="fh-form-section__head"><h3 class="fh-form-section__title" id="np-size">Size and tracking</h3><span class="fh-form-section__note">Optional</span></header>
+      <div class="fh-form-section__row">
+        <div class="fh-field"><span class="fh-field__label" id="np-budget-label">Budget</span><div class="fh-input-group" role="group" aria-labelledby="np-budget-label"><input class="fh-input" inputmode="decimal" value="$12,000" aria-labelledby="np-budget-label"><span class="fh-input-group__addon">USD</span></div></div>
+        <div class="fh-field"><label class="fh-field__label" for="np-progress">Progress from</label><div class="fh-select"><select class="fh-input" id="np-progress"><option>Its actions</option></select></div></div>
+      </div>
+      <div class="fh-field"><label class="fh-field__label" for="np-template">Start from template</label><div class="fh-select"><select class="fh-input" id="np-template"><option>Blank project</option></select></div></div>
+    </section>
+    <section class="fh-form-section" aria-labelledby="np-tags">
+      <header class="fh-form-section__head"><h3 class="fh-form-section__title" id="np-tags">Tags</h3><span class="fh-form-section__note"></span></header>
+      <div>
+        <span class="fh-field__label" id="np-tags-label">Tags</span>
+        <div class="fh-tag-field" role="group" aria-labelledby="np-tags-label">
+          <ul class="fh-tag-field__list">
+            <li><span class="fh-chip"><span class="fh-chip__dot" style="--fh-choice-dot: var(--fh-dot-sky)"></span>launch<button type="button" class="fh-chip__remove" aria-label="Remove launch"></button></span></li>
+            <li><span class="fh-chip"><span class="fh-chip__dot" style="--fh-choice-dot: var(--fh-dot-violet)"></span>marketing<button type="button" class="fh-chip__remove" aria-label="Remove marketing"></button></span></li>
+            <li><label class="fh-tag-field__add"><span class="fh-tag-field__plus" aria-hidden="true"></span><input class="fh-tag-field__input" placeholder="Add tag" aria-label="Add tag"></label></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </form>
+  <div class="fh-sidecar-panel__foot"><span class="fh-sidecar-panel__hint">Press ⌘ Enter to create</span><div class="fh-sidecar-panel__actions"><button class="fh-btn" data-fh-look="soft" type="button">Cancel</button><button class="fh-btn" type="submit" form="np-form">Create project</button></div></div>
+</aside>
+</main>
+<script type="module" src="../src/component/calendar.js"></script>
+<script type="module" src="../src/element/field.js"></script>
+<script type="module" src="../src/group/tag-field.js"></script>
+</body>
+</html>

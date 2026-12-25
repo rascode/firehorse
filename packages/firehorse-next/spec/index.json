@@ -81,7 +81,8 @@
       "range",
       "number",
       "time",
-      "duration"
+      "duration",
+      "select"
     ],
     "group": [
       "choice-group",
@@ -90,7 +91,8 @@
       "segmented",
       "input-group",
       "upload",
-      "activity-entry"
+      "activity-entry",
+      "form-section"
     ],
     "component": [
       "sidebar",

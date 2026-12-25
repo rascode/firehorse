@@ -3,7 +3,7 @@
   "code": "ing",
   "level": "group",
   "name": "Input group",
-  "plain": "An input joined to a fixed word or symbol on one side. Example: \"$\" before a price, or \"days\" after 30.",
+  "plain": "An input with a fixed word or symbol inside the same box. Example: \"USD\" after a budget of $12,000, or \"$\" before a price.",
   "agent": "<div class=\"fh-input-group\" role=\"group\" aria-labelledby=\"ID-label\"><span class=\"fh-input-group__addon\">$</span><input class=\"fh-input\" aria-labelledby=\"ID-label\"></div> inside an fh-field. Addons are plain text, never buttons; a button next to an input goes in a filter row.",
   "a11y": {
     "grouping-label": "The group and the input both take the field label by aria-labelledby; the addon text is read in order.",

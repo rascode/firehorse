@@ -5,8 +5,8 @@
     display: inline-flex; align-items: center; gap: var(--fh-space-2);
     min-block-size: 2rem; min-inline-size: var(--fh-target-min); padding-inline: var(--fh-space-3);
     font: var(--fh-weight-medium) var(--fh-text-sm) / var(--fh-leading-tight) var(--fh-font-sans);
-    color: var(--fh-color-text); background: var(--fh-color-raised);
-    border: 1px solid var(--fh-color-edge); border-radius: var(--fh-radius-control); cursor: pointer;
+    color: var(--fh-color-text); background: var(--fh-color-field);
+    border: 1px solid var(--fh-color-field-edge); border-radius: var(--fh-radius-control); cursor: pointer;
   }
   .fh-choice__dot { inline-size: 0.4375rem; block-size: 0.4375rem; border-radius: var(--fh-radius-pill); background: var(--fh-choice-dot, var(--fh-color-muted)); }
   .fh-choice > input:checked + .fh-choice__face { border-color: var(--fh-color-text); box-shadow: inset 0 0 0 1px var(--fh-color-text); }
@@ -17,4 +17,6 @@
 @layer fh.element {
   .fh-choice[data-fh-shape="pill"] .fh-choice__face { min-block-size: var(--fh-target-min); padding-block: var(--fh-space-1); font-size: var(--fh-text-xs); border-style: dashed; border-radius: var(--fh-radius-pill); background: transparent; }
   .fh-choice[data-fh-shape="pill"] > input:checked + .fh-choice__face { border-style: solid; box-shadow: none; font-weight: var(--fh-weight-semibold); }
+  .fh-choice > input:not(:checked) + .fh-choice__face { color: var(--fh-color-muted); }
+  .fh-choice > input:checked + .fh-choice__face { font-weight: var(--fh-weight-semibold); }
 }

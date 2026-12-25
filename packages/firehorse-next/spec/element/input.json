@@ -4,7 +4,7 @@
   "level": "element",
   "name": "Text input, textarea and select",
   "plain": "The box a person types in or picks from. It is 38px tall with a solid thin edge, dark enough to see (3:1), which the canvas's very pale ring is not. Example: the \"Project name\" box and the \"Area\" select on the New project form.",
-  "agent": "Use native <input class=\"fh-input\">, <textarea class=\"fh-input\"> and <select class=\"fh-input\">. Keep the native select arrow. Invalid uses aria-invalid=\"true\", which turns the edge red and thicker; the error text comes from the Group level.",
+  "agent": "Use native <input class=\"fh-input\">, <textarea class=\"fh-input\"> and <select class=\"fh-input\">. Keep the native select arrow. Invalid uses aria-invalid=\"true\", which turns the edge red and thicker; the error text comes from the Group level. For a field that opens a picker (a team of people), use <button type=\"button\" class=\"fh-input fh-input--action\" aria-labelledby=\"LABEL-ID NAMES-ID\"> with an <span class=\"fh-input__stack\"> of fh-avatar, the names in text, and an inline plus or arrow icon last.",
   "a11y": {
     "name": "Named by its label (see field).",
     "role": "Native textbox, combobox or listbox.",
@@ -14,7 +14,9 @@
     "state-not-by-color-alone": "Invalid adds a thicker edge and, at Group level, error text, so red is never the only signal."
   },
   "classes": [
-    "fh-input"
+    "fh-input",
+    "fh-input--action",
+    "fh-input__stack"
   ],
   "tokens": {
     "--fh-input-height": {

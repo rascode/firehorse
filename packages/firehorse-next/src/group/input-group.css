@@ -1,10 +1,6 @@
 @layer fh.group {
-  .fh-input-group { display: flex; align-items: stretch; }
-  .fh-input-group > input { flex: 1 1 auto; min-inline-size: 0; }
-  .fh-input-group__addon { display: inline-flex; align-items: center; padding-inline: var(--fh-space-3); font: var(--fh-weight-medium) var(--fh-text-md) / var(--fh-leading-body) var(--fh-font-sans); color: var(--fh-color-muted); background: var(--fh-color-surface); border: 1px solid var(--fh-color-edge); white-space: nowrap; }
-  .fh-input-group > input:not(:first-child) { border-start-start-radius: 0; border-end-start-radius: 0; border-inline-start-width: 0; }
-  .fh-input-group > input:not(:last-child) { border-start-end-radius: 0; border-end-end-radius: 0; }
-  .fh-input-group > input:focus-visible { position: relative; z-index: 1; }
-  .fh-input-group > .fh-input-group__addon:first-child { border-start-start-radius: var(--fh-radius-control); border-end-start-radius: var(--fh-radius-control); }
-  .fh-input-group > .fh-input-group__addon:last-child { border-inline-start-width: 0; border-start-end-radius: var(--fh-radius-control); border-end-end-radius: var(--fh-radius-control); }
+  .fh-input-group { display: flex; align-items: center; box-sizing: border-box; min-block-size: max(var(--fh-input-height), var(--fh-target-min)); padding-inline: var(--fh-space-3); gap: var(--fh-space-2); color: var(--fh-color-text); background: var(--fh-color-field); border: 1px solid var(--fh-color-field-edge); border-radius: var(--fh-radius-control); }
+  .fh-input-group:focus-within { outline: var(--fh-focus-width) solid var(--fh-focus-color); outline-offset: var(--fh-focus-offset); }
+  .fh-input-group > input { flex: 1 1 auto; min-inline-size: 0; padding: 0; background: transparent; border: 0; outline-color: transparent; }
+  .fh-input-group__addon { flex: none; font: var(--fh-weight-medium) var(--fh-text-xs) / var(--fh-leading-tight) var(--fh-font-sans); color: var(--fh-color-muted); white-space: nowrap; }
 }

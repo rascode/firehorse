@@ -490,6 +490,23 @@
       "name": "page header",
       "plain": "Page header",
       "aliases": []
+    },
+    "SEL": {
+      "kind": "unit",
+      "name": "select",
+      "plain": "Select with a leading dot, avatar or icon",
+      "aliases": [
+        "select with a leading dot, avatar or icon",
+        "leading select"
+      ]
+    },
+    "FSC": {
+      "kind": "unit",
+      "name": "form-section",
+      "plain": "Form section",
+      "aliases": [
+        "form section"
+      ]
     }
   },
   "units": {
@@ -872,6 +889,18 @@
       "family": "page-header",
       "level": "section",
       "class": "fh-page-header",
+      "accepts": {}
+    },
+    "SEL": {
+      "family": "select",
+      "level": "element",
+      "class": "fh-select",
+      "accepts": {}
+    },
+    "FSC": {
+      "family": "form-section",
+      "level": "group",
+      "class": "fh-form-section",
       "accepts": {}
     }
   }

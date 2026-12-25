@@ -1,0 +1,36 @@
+{
+  "id": "select",
+  "code": "sel",
+  "level": "element",
+  "name": "Select with a leading dot, avatar or icon",
+  "plain": "A select that starts with a small picture, so the choice is easy to spot. Example: \"Status\" with a green dot before Planned, \"Owner\" with an avatar before Rascode, \"Parent goal\" with a target icon.",
+  "agent": "<div class=\"fh-select\" data-fh-lead=\"dot\"><span class=\"fh-select__lead\" aria-hidden=\"true\"><span class=\"fh-select__dot\" style=\"--fh-choice-dot: var(--fh-color-sky)\"></span></span><select class=\"fh-input\" id=ID aria-describedby=ID-note>\u2026</select></div> inside an fh-field. data-fh-lead is dot, icon or avatar (put an fh-avatar or an inline svg in the lead). The lead is decoration: the choice is always also in words. Keep the real select; never build the list from divs. For a long list use the searchable select.",
+  "a11y": {
+    "name": "Named by its field label (see field).",
+    "role": "Native select; the lead and the arrow are decoration and hidden from assistive tech.",
+    "keyboard": "Native.",
+    "focus-visible": "Shows the focus ring from the focus family. Never outline: none.",
+    "target-size": "At least target-min tall and wide, like fh-input.",
+    "state-not-by-color-alone": "The dot color never carries meaning alone: the option text says the same thing (Planned, Medium)."
+  },
+  "classes": [
+    "fh-select",
+    "fh-select__lead",
+    "fh-select__dot"
+  ],
+  "tokens": {
+    "--fh-select-lead-dot": {
+      "value": "1.75rem",
+      "plain": "Room for a dot before the text"
+    },
+    "--fh-select-lead-icon": {
+      "value": "2.125rem",
+      "plain": "Room for an icon"
+    },
+    "--fh-select-lead-avatar": {
+      "value": "2.5rem",
+      "plain": "Room for an avatar"
+    }
+  },
+  "css": "src/element/select.css"
+}

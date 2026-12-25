@@ -1,6 +1,6 @@
 @layer fh.group {
   .fh-upload { display: grid; gap: var(--fh-space-2); }
-  .fh-upload__zone { position: relative; display: flex; align-items: center; justify-content: center; min-block-size: 5rem; padding: var(--fh-space-4); text-align: center; font: var(--fh-weight-medium) var(--fh-text-md) / var(--fh-leading-body) var(--fh-font-sans); color: var(--fh-color-text); background: var(--fh-color-raised); border: 1px dashed var(--fh-color-edge); border-radius: var(--fh-radius-control); cursor: pointer; }
+  .fh-upload__zone { position: relative; display: flex; align-items: center; justify-content: center; min-block-size: 5rem; padding: var(--fh-space-4); text-align: center; font: var(--fh-weight-medium) var(--fh-text-md) / var(--fh-leading-body) var(--fh-font-sans); color: var(--fh-color-text); background: var(--fh-color-raised); border: 1px dashed var(--fh-color-field-edge); border-radius: var(--fh-radius-control); cursor: pointer; }
   .fh-upload__zone[data-dragging] { border-style: solid; border-width: 2px; background: var(--fh-color-surface); }
   .fh-upload__zone[data-dragging] .fh-upload__prompt::after { content: " (release to upload)"; }
   .fh-upload__zone:has(.fh-upload__input:focus-visible) { outline: var(--fh-focus-width) solid var(--fh-focus-color); outline-offset: var(--fh-focus-offset); }

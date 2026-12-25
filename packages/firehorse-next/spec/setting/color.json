@@ -82,6 +82,57 @@
       "dark": "#f472b6",
       "light": "#be185d",
       "plain": "The designer agent's color on the canvas. Use it for tags and avatars of that role."
+    },
+    "--fh-color-field": {
+      "dark": "#1f1f1f",
+      "light": "#ffffff",
+      "plain": "Fill of an input, a little darker than the panel it sits on in dark"
+    },
+    "--fh-color-panel": {
+      "dark": "#262626",
+      "light": "#ffffff",
+      "plain": "Side panel and sidecar background"
+    },
+    "--fh-dot-sky": {
+      "dark": "#38bdf8",
+      "light": "#38bdf8",
+      "plain": "Bright blue for dots and avatars. Decoration only: the words say the same thing"
+    },
+    "--fh-dot-green": {
+      "dark": "#22c55e",
+      "light": "#22c55e",
+      "plain": "Bright green for dots and avatars"
+    },
+    "--fh-dot-amber": {
+      "dark": "#fbbf24",
+      "light": "#fbbf24",
+      "plain": "Bright amber for dots and avatars"
+    },
+    "--fh-dot-violet": {
+      "dark": "#c084fc",
+      "light": "#c084fc",
+      "plain": "Bright violet for dots and avatars (agents)"
+    },
+    "--fh-dot-red": {
+      "dark": "#f87171",
+      "light": "#f87171",
+      "plain": "Bright red for dots and avatars"
+    },
+    "--fh-color-on-dot": {
+      "dark": "#161616",
+      "light": "#161616",
+      "plain": "Letters on a bright avatar"
+    },
+    "--fh-dot-pink": {
+      "dark": "#f472b6",
+      "light": "#f472b6",
+      "plain": "Bright pink for dots and avatars (designer agent)"
+    },
+    "--fh-color-field-edge": {
+      "dark": "rgba(255,255,255,.11)",
+      "light": "rgba(0,0,0,.12)",
+      "plain": "Pale outline around an input or a choice button, as on the canvas. Below 3:1 on purpose; people who ask for more contrast get --fh-color-edge instead.",
+      "decorative": true
     }
   },
   "pairs": [
@@ -153,6 +204,66 @@
     {
       "fg": "--fh-color-red",
       "bg": "--fh-color-surface",
+      "min": 4.5
+    },
+    {
+      "fg": "--fh-color-text",
+      "bg": "--fh-color-field",
+      "min": 4.5
+    },
+    {
+      "fg": "--fh-color-muted",
+      "bg": "--fh-color-field",
+      "min": 4.5
+    },
+    {
+      "fg": "--fh-color-edge",
+      "bg": "--fh-color-field",
+      "min": 3
+    },
+    {
+      "fg": "--fh-color-text",
+      "bg": "--fh-color-panel",
+      "min": 4.5
+    },
+    {
+      "fg": "--fh-color-muted",
+      "bg": "--fh-color-panel",
+      "min": 4.5
+    },
+    {
+      "fg": "--fh-color-edge",
+      "bg": "--fh-color-panel",
+      "min": 3
+    },
+    {
+      "fg": "--fh-color-on-dot",
+      "bg": "--fh-dot-sky",
+      "min": 4.5
+    },
+    {
+      "fg": "--fh-color-on-dot",
+      "bg": "--fh-dot-green",
+      "min": 4.5
+    },
+    {
+      "fg": "--fh-color-on-dot",
+      "bg": "--fh-dot-amber",
+      "min": 4.5
+    },
+    {
+      "fg": "--fh-color-on-dot",
+      "bg": "--fh-dot-violet",
+      "min": 4.5
+    },
+    {
+      "fg": "--fh-color-on-dot",
+      "bg": "--fh-dot-red",
+      "min": 4.5
+    },
+    {
+      "fg": "--fh-color-on-dot",
+      "bg": "--fh-dot-pink",
       "min": 4.5
     }
   ]
