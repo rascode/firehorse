@@ -16,11 +16,12 @@ const inPage = () => {
   const L = ({ r, g, b }) => 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
   const ratio = (a, b) => { const [x, y] = [L(a), L(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
   const bgOf = (el) => { for (let n = el; n; n = n.parentElement) { const c = parse(getComputedStyle(n).backgroundColor); if (c && c.a > 0.99) return c; } return parse(getComputedStyle(document.body).backgroundColor); };
-  const out = { unnamed: [], small: [], lowText: [], lowEdge: [], noLabel: [] };
+  const out = { unnamed: [], small: [], lowText: [], lowEdge: [], noLabel: [], noLegend: [] };
+  document.querySelectorAll("fieldset").forEach((f) => { const l = f.querySelector(":scope > legend"); if (!l || !l.textContent.trim()) out.noLegend.push(f.className); });
   const name = (el) => (el.getAttribute("aria-label") || el.textContent || "").trim();
   document.querySelectorAll("button").forEach((b) => { if (!name(b)) out.unnamed.push(b.outerHTML.slice(0, 60)); });
-  document.querySelectorAll("input,select,textarea").forEach((i) => { if (!i.labels || !i.labels.length) out.noLabel.push(i.outerHTML.slice(0, 60)); });
-  const targets = document.querySelectorAll("button, input:not([type=radio]):not([type=checkbox]), select, textarea, .fh-choice__face");
+  document.querySelectorAll("input,select,textarea").forEach((i) => { if ((!i.labels || !i.labels.length) && !(i.getAttribute("aria-label") || "").trim() && !i.getAttribute("aria-labelledby")) out.noLabel.push(i.outerHTML.slice(0, 60)); });
+  const targets = document.querySelectorAll("button, input:not([type=radio]):not([type=checkbox]):not(.fh-tag-field__input), select, textarea, .fh-choice__face, .fh-tag-field__add");
   targets.forEach((t) => { const r = t.getBoundingClientRect(); if (r.width < 24 || r.height < 24) out.small.push(t.className + " " + Math.round(r.width) + "x" + Math.round(r.height)); });
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   for (let n = walker.nextNode(); n; n = walker.nextNode()) {
@@ -33,15 +34,15 @@ const inPage = () => {
   return out;
 };
 
-for (const theme of ["dark", "light"]) {
-  test(`element specimen in a real browser, ${theme} theme`, { skip: !chromium && "playwright is not installed" }, async () => {
+for (const [specimen, theme] of ["element", "group"].flatMap((s) => ["dark", "light"].map((t) => [s, t]))) {
+  test(`${specimen} specimen in a real browser, ${theme} theme`, { skip: !chromium && "playwright is not installed" }, async () => {
     const browser = await chromium.launch(); 
     try {
       const page = await browser.newPage({ colorScheme: theme });
-      await page.goto(url("element.html", theme));
+      await page.goto(url(`${specimen}.html`, theme));
       await page.evaluate((t) => document.documentElement.setAttribute("data-fh-theme", t), theme);
       const r = await page.evaluate(inPage);
-      assert.deepEqual(r, { unnamed: [], small: [], lowText: [], lowEdge: [], noLabel: [] });
+      assert.deepEqual(r, { unnamed: [], small: [], lowText: [], lowEdge: [], noLabel: [], noLegend: [] });
       // every focusable thing shows a ring when reached by keyboard
       const count = await page.evaluate(() => document.querySelectorAll("button:not(:disabled), input, select, textarea").length);
       const missing = [];

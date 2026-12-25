@@ -1,0 +1,22 @@
+{
+  "id": "tag-field",
+  "code": "tag",
+  "level": "group",
+  "name": "Tag field",
+  "plain": "A box of chips with an \"Add tag\" pill at the end. The pill has a plus icon and words. Example: the Tags field on New project showing billing and design chips and \"+ Add tag\". Pressing Enter in the pill adds a chip (script comes with the behavior release).",
+  "agent": "<div class=\"fh-tag-field\" role=\"group\" aria-labelledby=LABEL-ID><ul class=\"fh-tag-field__list\"><li><span class=\"fh-chip\">…with a remove button…</span></li></ul><label class=\"fh-tag-field__add\"><span class=\"fh-tag-field__plus\" aria-hidden=\"true\"></span><input class=\"fh-tag-field__input\" placeholder=\"Add tag\" aria-label=\"Add tag\"></label></div>. Each remove button names its tag.",
+  "a11y": {
+    "grouping-label": "role=group named by the visible field label through aria-labelledby.",
+    "keyboard-order": "Tab order follows reading order; nothing uses positive tabindex.",
+    "error-association": "Error text has an id, the group or control names it in aria-describedby, and invalid controls carry aria-invalid."
+  },
+  "classes": [
+    "fh-tag-field",
+    "fh-tag-field__list",
+    "fh-tag-field__add",
+    "fh-tag-field__plus",
+    "fh-tag-field__input"
+  ],
+  "tokens": {},
+  "css": "src/group/tag-field.css"
+}

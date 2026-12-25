@@ -67,6 +67,11 @@
       "input",
       "choice",
       "chip"
+    ],
+    "group": [
+      "choice-group",
+      "tag-field",
+      "filter-row"
     ]
   },
   "accessibility": {

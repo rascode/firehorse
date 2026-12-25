@@ -1,0 +1,20 @@
+{
+  "id": "choice-group",
+  "code": "chg",
+  "level": "group",
+  "name": "Choice group",
+  "plain": "A labeled set of choice buttons, with an optional hint and error line. Example: \"Area\" with Estate, Business and Schema, or \"Key belongs to\" with One agent, Pool, One-off. If nothing is picked and it is required, the error line says \"Pick an area\".",
+  "agent": "<fieldset class=\"fh-choice-group\"><legend class=\"fh-choice-group__legend\">Area</legend><div class=\"fh-choice-group__items\">…fh-choice items sharing one name…</div><p class=\"fh-error\" id=ID>Pick an area</p></fieldset>. Add aria-describedby to the fieldset when there is an error. Radio sets pick one, checkbox sets pick many. Never build the set from divs.",
+  "a11y": {
+    "grouping-label": "The legend is the group name; the check fails a fieldset without one.",
+    "keyboard-order": "Tab order follows reading order; nothing uses positive tabindex.",
+    "error-association": "Error text has an id, the group or control names it in aria-describedby, and invalid controls carry aria-invalid."
+  },
+  "classes": [
+    "fh-choice-group",
+    "fh-choice-group__legend",
+    "fh-choice-group__items"
+  ],
+  "tokens": {},
+  "css": "src/group/choice-group.css"
+}

@@ -1,0 +1,4 @@
+@layer fh.group {
+  .fh-filter-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.5fr) auto; gap: var(--fh-space-2); align-items: center; }
+  @container (max-width: 30rem) { .fh-filter-row { grid-template-columns: 1fr auto; } }
+}

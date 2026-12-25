@@ -3,8 +3,8 @@
   "code": "fld",
   "level": "element",
   "name": "Field label and note",
-  "plain": "The label above an input, with a small note on the right. Example: \"Project name\" on the left, \"optional\" or \"in 10 days\" on the right. The label is bold sentence case in the page's sans font, not small capitals.",
-  "agent": "Wrap each control as <div class=\"fh-field\"><label class=\"fh-field__label\" for=ID>Text</label><span class=\"fh-field__note\" id=ID-note>optional</span> then the control. The control gets aria-describedby pointing at the note. Never use placeholder text as the label. Required fields say \"required\" in the note and carry the required attribute.",
+  "plain": "The label above an input, with a small note on the right. Example: \"Project name\" on the left, \"optional\" or \"in 10 days\" on the right. The label is bold sentence case in the page's sans font, not small capitals. An error line (class fh-error) sits under the control, starts with a warning mark and says what to fix, so red is never the only signal.",
+  "agent": "Wrap each control as <div class=\"fh-field\"><label class=\"fh-field__label\" for=ID>Text</label><span class=\"fh-field__note\" id=ID-note>optional</span> then the control. The control gets aria-describedby pointing at the note. Never use placeholder text as the label. Required fields say \"required\" in the note and carry the required attribute. Error text uses <p class=\"fh-error\" id=ID-error> and the control adds aria-invalid=\"true\" and aria-describedby naming the error.",
   "a11y": {
     "name": "Every control has a visible label tied by for and id. The browser check fails an input without one.",
     "role": "Native label and control.",
@@ -16,7 +16,8 @@
   "classes": [
     "fh-field",
     "fh-field__label",
-    "fh-field__note"
+    "fh-field__note",
+    "fh-error"
   ],
   "tokens": {},
   "css": "src/element/field.css"

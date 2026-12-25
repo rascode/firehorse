@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Group specimen</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../src/firehorse.css">
+<style>
+  @layer fh.page { body { margin: 0; padding: 2rem; font-family: var(--fh-font-sans); background: var(--fh-color-bg); color: var(--fh-color-text); } form { display: grid; gap: 1.5rem; max-inline-size: 35rem; background: var(--fh-color-surface); padding: 1.5rem; container-type: inline-size; } .fh-field__label { display: block; } }
+</style>
+</head>
+<body>
+<main>
+<h1>Group specimen</h1>
+<form>
+  <fieldset class="fh-choice-group" aria-describedby="area-error">
+    <legend class="fh-choice-group__legend">Area</legend>
+    <div class="fh-choice-group__items">
+      <label class="fh-choice"><input type="radio" name="a" required><span class="fh-choice__face"><span class="fh-choice__dot" style="--fh-choice-dot: var(--fh-color-sky)"></span>Estate</span></label>
+      <label class="fh-choice"><input type="radio" name="a"><span class="fh-choice__face"><span class="fh-choice__dot" style="--fh-choice-dot: var(--fh-color-violet)"></span>Business</span></label>
+    </div>
+    <p class="fh-error" id="area-error">Pick an area</p>
+  </fieldset>
+  <div>
+    <span class="fh-field__label" id="tags-label">Tags</span>
+    <div class="fh-tag-field" role="group" aria-labelledby="tags-label">
+      <ul class="fh-tag-field__list">
+        <li><span class="fh-chip">billing<button type="button" class="fh-chip__remove" aria-label="Remove billing"></button></span></li>
+        <li><span class="fh-chip">design<button type="button" class="fh-chip__remove" aria-label="Remove design"></button></span></li>
+        <li><label class="fh-tag-field__add"><span class="fh-tag-field__plus" aria-hidden="true"></span><input class="fh-tag-field__input" placeholder="Add tag" aria-label="Add tag"></label></li>
+      </ul>
+    </div>
+  </div>
+  <div role="group" aria-label="Filter 1" class="fh-filter-row">
+    <select class="fh-input" aria-label="Field"><option>Market</option><option>Type</option></select>
+    <select class="fh-input" aria-label="Operator"><option>is any of</option></select>
+    <input class="fh-input" aria-label="Value" value="Tampa Bay">
+    <button type="button" class="fh-btn" data-fh-look="quiet" aria-label="Remove filter 1">&times;</button>
+  </div>
+</form>
+</main>
+</body>
+</html>
