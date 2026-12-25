@@ -95,4 +95,32 @@
     &[aria-current] { background-color: var(--fh-color-field); color: var(--fh-color-text-strong); }
     &:focus-visible { outline: var(--fh-focus-width) solid var(--fh-color-focus); outline-offset: var(--fh-focus-offset, 2px); }
   }
+
+  /* Flat and quiet: solid hairlines (no dashed etching) and no gradient behind the glass unless a backdrop is chosen. */
+  .fh-app.fh-app--panes { --fh-card-border-style: solid; }
+  .fh-app--panes > .fh-backdrop:not([data-fh-backdrop]) { display: none; }
+
+  /* The sidebar is one flat column of rows: the active row is a solid light pill, its count a small cube. */
+  .fh-app--panes .fh-sidebar {
+    block-size: 100%;
+    margin: 0;
+    border-radius: 0;
+    background-color: transparent;
+    box-shadow: none;
+    backdrop-filter: none;
+  }
+
+  .fh-app--panes .fh-sidebar__foot { border-block-start-color: var(--fh-color-border); }
+
+  .fh-app--panes .fh-sidebar__item { border-radius: var(--fh-radius-md); }
+
+  .fh-app--panes .fh-sidebar__item[aria-current="page"] {
+    background-color: var(--fh-color-primary);
+    color: var(--fh-color-on-primary);
+  }
+
+  .fh-app--panes .fh-sidebar__item[aria-current="page"]::before { content: none; }
+  .fh-app--panes .fh-sidebar__item[aria-current="page"] .fh-cube { --_cube: var(--fh-color-on-primary); }
+  .fh-app--panes .fh-app__bar .fh-input { border-style: solid; outline-style: solid; }
+  .fh-app--panes .fh-sidebar__item[aria-current="page"] { box-shadow: none; }
 }
