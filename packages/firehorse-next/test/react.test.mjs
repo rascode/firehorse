@@ -37,5 +37,6 @@ test("the page check catches what a page may not do", () => {
   assert.match(says(ok.replace("Hello", "<div>Hello</div>")), /raw <div>/);
   assert.match(says(`import "./page.css";\n${ok}`), /its own styles/);
   assert.match(says(ok.replace("<F.Card>", "<F.Tabs /><F.Card>")), /draws Tabs itself/);
+  assert.equal(says(`import { View } from "./view";\nexport default async function Page() { return <View people={await list()} />; }`), "", "a page may load data and hand it to its view");
   assert.match(says("export const P = () => <F.Card>Hello</F.Card>;"), /does not start from a layout/);
 });

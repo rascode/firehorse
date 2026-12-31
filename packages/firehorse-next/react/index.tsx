@@ -95,9 +95,9 @@ export function ProgressUprights({ items, label, tone }: { items: { name: string
   return <ul className="fh-progress-uprights" aria-label={label} style={progressTone(tone)}>{items.map((i) => <li key={i.name} aria-label={`${i.name}, ${i.value} percent`}><i style={v({ "--_v": pct(i.value) })} /><span>{i.name}</span></li>)}</ul>;
 }
 
-export function TextInput({ label, note, error, id, name, type = "text", value, placeholder, required, size, long }: { label: string; id: string; note?: string; error?: string; name?: string; type?: "text" | "email" | "tel" | "url" | "password"; value?: string; placeholder?: string; required?: boolean; size?: "sm" | "lg"; long?: boolean }) {
+export function TextInput({ label, note, error, id, name, type = "text", value, placeholder, required, size, long, onChange }: { label: string; id: string; note?: string; error?: string; name?: string; type?: "text" | "email" | "tel" | "url" | "password"; value?: string; placeholder?: string; required?: boolean; size?: "sm" | "lg"; long?: boolean; onChange?: (value: string) => void }) {
   const said = [note && `${id}-note`, error && `${id}-error`].filter(Boolean).join(" ") || undefined;
-  const shared = { className: "fh-input", id, name: name ?? id, defaultValue: value, placeholder, required, "data-fh-size": size, "aria-describedby": said, "aria-invalid": error ? true : undefined };
+  const shared = { className: "fh-input", id, name: name ?? id, defaultValue: value, placeholder, required, "data-fh-size": size, "aria-describedby": said, "aria-invalid": error ? true : undefined, onChange: onChange && ((e: { target: { value: string } }) => onChange(e.target.value)) };
   return (
     <div className="fh-field">
       <label className="fh-field__label" htmlFor={id}>{label}</label>
@@ -314,7 +314,7 @@ export function AddCard({ id, title, text, people, facts, action }: { id: string
 
 export type ListItem = { title: string; sub?: string; href?: string; person?: Person; icon?: IconName; tone?: Tone; end?: ReactNode };
 export function List({ items, label }: { items: ListItem[]; label: string }) {
-  return <ul className="fh-list" aria-label={label}>{items.map((i) => <li className="fh-list__row" key={i.title}>{i.person && <Avatar {...i.person} size="2xl" shape="square" quiet />}{i.icon && <IconTile name={i.icon} tone={i.tone} />}<span className="fh-list__text">{i.href ? <a className="fh-list__title" href={i.href}>{i.title}</a> : <span className="fh-list__title">{i.title}</span>}{i.sub && <span className="fh-list__sub">{i.sub}</span>}</span>{i.end}</li>)}</ul>;
+  return <ul className="fh-list" aria-label={label}>{items.map((i, n) => <li className="fh-list__row" key={`${i.title}-${n}`}>{i.person && <Avatar {...i.person} size="2xl" shape="square" quiet />}{i.icon && <IconTile name={i.icon} tone={i.tone} />}<span className="fh-list__text">{i.href ? <a className="fh-list__title" href={i.href}>{i.title}</a> : <span className="fh-list__title">{i.title}</span>}{i.sub && <span className="fh-list__sub">{i.sub}</span>}</span>{i.end}</li>)}</ul>;
 }
 export type Choice = { value: string; name: string; sub?: string; person?: Person; dot?: Tone };
 /** Pick one of a few. rows: one under another with a photo and a second line, for people and agents. */

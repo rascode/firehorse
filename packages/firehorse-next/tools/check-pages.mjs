@@ -20,7 +20,10 @@ export function checkPage(source) {
   // <strong> inside a sentence is the one tag a page may write.
   find(/import\s*(?:[^"';]*from\s*)?["']([^"']+\.(?:css|scss|sass|less))["']/g, (m) => `loads its own styles (${m[1]}).`);
   find(new RegExp(`<(?:\\w+\\.)?(${frame.join("|")})\\b`, "g"), (m) => `draws ${m[1]} itself. The layout does that.`);
-  if (/<[A-Za-z]/.test(text) && !new RegExp(`<(?:\\w+\\.)?(${layouts.join("|")})\\b`).test(text)) wrong.push([1, `does not start from a layout. Use one of ${layouts.join(", ")}.`]);
+  // A page that only loads data may hand everything to the view beside it: then the view is the one that starts from a layout.
+  const beside = new Set([...text.matchAll(/import\s*\{([^}]*)\}\s*from\s*["']\.\/[\w-]+["']/g)].flatMap((m) => m[1].split(",").map((n) => n.trim().split(/\s+as\s+/).pop())));
+  const drawn = [...text.matchAll(/(?<![\w$)\].])<([A-Z][\w.]*)/g)].map((m) => m[1]);
+  if (drawn.some((n) => !beside.has(n)) && !new RegExp(`<(?:\\w+\\.)?(${layouts.join("|")})\\b`).test(text)) wrong.push([1, `does not start from a layout. Use one of ${layouts.join(", ")}.`]);
   return wrong.sort((a, b) => a[0] - b[0]);
 }
 const pages = (at) => !statSync(at).isDirectory() ? [at] : readdirSync(at, { withFileTypes: true }).flatMap((e) => e.name === "node_modules" || e.name.startsWith(".") ? [] : e.isDirectory() ? pages(join(at, e.name)) : /\.(tsx|jsx)$/.test(e.name) ? [join(at, e.name)] : []);
