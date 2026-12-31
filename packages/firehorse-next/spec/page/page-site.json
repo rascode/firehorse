@@ -1,0 +1,22 @@
+{
+  "id": "page-site",
+  "code": "pws",
+  "level": "page",
+  "name": "Site page",
+  "plain": "A website page that explains or sells: the top bar, an opening with the page's title, its parts one under another, and the footer. Examples: home, services, one service, about, questions, contact.",
+  "agent": "React: <SitePage header={…} opening={…} footer={…} talk={<ChatDock … />}>SiteSections</SitePage> in react/layouts.tsx. opening takes what Banner takes, and draws the one h1. Children are SiteSections. ReadingPage uses the same frame.",
+  "a11y": {
+    "title": "The opening holds the one h1; the document title matches it.",
+    "skip-link": "The layout draws one; it lands on main.",
+    "landmarks": "header, main and footer, each once; every SiteSection is named by its title.",
+    "responsive-reflow": "Cards fall to two columns, then one; nothing scrolls sideways at 320px."
+  },
+  "classes": [
+    "fh-page-site",
+    "fh-page-site__skip",
+    "fh-page-site__main",
+    "fh-page-site__talk"
+  ],
+  "tokens": {},
+  "css": "src/page/page-site.css"
+}

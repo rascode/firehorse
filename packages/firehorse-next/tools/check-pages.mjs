@@ -4,8 +4,8 @@ import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
 import { pathToFileURL } from "node:url";
 
-export const layouts = ["Overview", "ListPage", "Record", "Workspace", "Focus"];
-const frame = ["AppShell", "PageStack", "PageHeader", "TopBar", "Rail", "Tabs"]; // a layout draws these
+export const layouts = ["Overview", "ListPage", "Record", "Workspace", "Focus", "SitePage", "ReadingPage"];
+const frame = ["AppShell", "PageStack", "PageHeader", "TopBar", "Rail", "Tabs", "SiteHeader", "SiteFooter"]; // a layout draws these
 /** What is wrong with one page file, each as [line, words]. Empty when the page follows the rules. */
 export function checkPage(source) {
   // Blank out comments, keeping line numbers.

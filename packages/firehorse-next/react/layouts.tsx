@@ -1,9 +1,11 @@
 "use client";
 // The page layouts. A page picks one, fills its named parts with library pieces and stops there: a layout has no part for anything else.
-import type { ReactNode } from "react";
-import { AppShell, AskButton, Badge, Button, Band, EditBanner, FindButton, LeadCard, Loading, Notice, PageHeader, type PageHeaderProps, PageStack, Rail, State, Tabs, TopBar, type BadgeProps, type IconName, type LeadCardProps, type Person, type RailItem, type Tone } from "./index";
+import type { ComponentProps, ReactNode } from "react";
+import { AppShell, AskButton, Avatar, Badge, Button, Band, DataLine, EditBanner, FindButton, LeadCard, Loading, Notice, PageHeader, type PageHeaderProps, PageStack, Rail, State, Tabs, TopBar, type BadgeProps, type Fact, type IconName, type LeadCardProps, type Person, type RailItem, type Tone } from "./index";
 import { ProfilePicker } from "./interactive";
 import { Collection, type CollectionProps } from "./collection";
+import { Banner, SiteFooter, SiteHeader } from "./website";
+import { Markdown } from "./writing";
 
 /** What stays the same on every page of Helm, or of a client's side. */
 export type FrameProps = {
@@ -81,4 +83,29 @@ export type FocusProps = { theme?: "dark" | "light"; view?: "client"; /** A phot
 /** One thing in the middle and nothing else to press: sign in, a first visit, an address that is not a page. */
 export function Focus({ theme, view, mark, title, text, children, foot, step }: FocusProps) {
   return <main className="fh-page-empty" data-fh-theme={theme} data-fh-view={view}><div className="fh-page-empty__body">{mark}<h1 className="fh-page-empty__title">{title}</h1><p className="fh-page-empty__text">{text}</p><div className="fh-page-empty__do">{children}</div></div><footer className="fh-page-empty__foot">{step ? <span className="fh-page-empty__steps" role="img" aria-label={`Step ${step.now} of ${step.of}`}>{Array.from({ length: step.of }, (_, n) => <i key={n} data-fh-on={n < step.now ? "" : undefined} />)}</span> : foot}</footer></main>;
+}
+
+/** What stays the same on every page of a website. */
+export type SiteFrameProps = { theme?: "dark" | "light"; header: ComponentProps<typeof SiteHeader>; footer: ComponentProps<typeof SiteFooter>; /** A ChatDock, or the talk it opens. It stays in the corner. */ talk?: ReactNode };
+function Site({ theme, header, footer, talk, children }: SiteFrameProps & { children: ReactNode }) {
+  return <div className="fh-page-site" data-fh-theme={theme} data-fh-view="client"><a className="fh-page-site__skip" href="#main">Skip to content</a><SiteHeader {...header} /><main className="fh-page-site__main" id="main" tabIndex={-1}>{children}</main><SiteFooter {...footer} />{talk && <div className="fh-page-site__talk">{talk}</div>}</div>;
+}
+export type SitePageProps = SiteFrameProps & { opening: ComponentProps<typeof Banner>; /** SiteSections, in the order they matter. */ children?: ReactNode };
+/** A website page that explains or sells: home, services, one service, agents, about, questions, contact. */
+export function SitePage({ opening, children, ...frame }: SitePageProps) {
+  return <Site {...frame}><Banner {...opening} />{children}</Site>;
+}
+export type ReadingPageProps = SiteFrameProps & { title: string; /** One or two sentences under the title. */ text?: string; /** Where this page belongs: "Articles". */ back?: { name: string; href: string }; writer?: Person; /** The date, and how long it takes to read. */ facts?: Fact[]; /** The words, as Markdown. */ words: string; /** What to read or do next: a Card, or a few CoverCards. */ next?: ReactNode };
+/** A page people read from top to bottom: an article, privacy, terms, refunds. */
+export function ReadingPage({ title, text, back, writer, facts, words, next, ...frame }: ReadingPageProps) {
+  return (
+    <Site {...frame}>
+      <article className="fh-page-reading" aria-labelledby="reading-title">
+        <header className="fh-page-reading__head">{back && <Button look="soft" size="sm" icon="left" href={back.href}>{back.name}</Button>}<h1 className="fh-page-reading__title" id="reading-title">{title}</h1>{text && <p className="fh-page-reading__text">{text}</p>}
+          {(writer || facts) && <div className="fh-page-reading__by">{writer && <span className="fh-page-reading__writer"><Avatar {...writer} size="lg" shape="square" quiet />{writer.name}</span>}{facts && <DataLine items={facts} />}</div>}</header>
+        <Markdown look="article" text={words} />
+        {next && <footer className="fh-page-reading__next">{next}</footer>}
+      </article>
+    </Site>
+  );
 }

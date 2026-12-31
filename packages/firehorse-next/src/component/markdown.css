@@ -19,8 +19,17 @@
   .fh-markdown blockquote { padding: var(--fh-space-3) var(--fh-space-4); border-radius: var(--fh-radius-inner); background: var(--fh-color-soft); color: var(--fh-color-muted); }
   .fh-markdown > div { overflow-x: auto; border-radius: var(--fh-radius-inner); background: var(--fh-color-soft); }
   .fh-markdown table { inline-size: 100%; border-spacing: 0; font-size: var(--fh-text-sm); }
-  .fh-markdown :is(th, td) { padding: var(--fh-space-2) var(--fh-space-4); text-align: start; }
+  .fh-markdown :is(th, td) { overflow-wrap: normal; padding: var(--fh-space-2) var(--fh-space-4); text-align: start; }
   .fh-markdown th { font-weight: var(--fh-weight-medium); color: var(--fh-color-muted); }
   .fh-markdown td { border-block-start: 1px solid var(--fh-color-soft); }
+  /* an article: words to read, not to scan */
+  .fh-markdown[data-fh-look="article"] { font-size: 1.125rem; line-height: 1.7; text-wrap: pretty; }
+  .fh-markdown[data-fh-look="article"] > * + * { margin-block-start: var(--fh-space-5); }
+  .fh-markdown[data-fh-look="article"] h2 { font-family: var(--fh-font-head); font-size: var(--fh-text-2xl); font-weight: var(--fh-weight-head); line-height: 1.1; letter-spacing: var(--fh-tracking-display); text-wrap: balance; }
+  .fh-markdown[data-fh-look="article"] > * + h2 { margin-block-start: 3rem; }
+  .fh-markdown[data-fh-look="article"] > * + h3 { margin-block-start: var(--fh-space-7); }
+  .fh-markdown[data-fh-look="article"] :is(ul, ol) { gap: var(--fh-space-2); }
+  .fh-markdown[data-fh-look="article"] :is(blockquote, pre) { padding: var(--fh-space-4) var(--fh-space-5); }
+  .fh-markdown[data-fh-look="article"] table { font-size: var(--fh-text-md); }
   @media (pointer: coarse) { .fh-markdown [data-task] > label { min-block-size: 2.25rem; } }
 }

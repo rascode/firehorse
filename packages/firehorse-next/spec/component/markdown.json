@@ -4,7 +4,7 @@
   "level": "component",
   "name": "Markdown",
   "plain": "Written words with headings, bold, lists, boxes to tick, quotes, tables and links, as a reader sees them. Example: a checklist of three things to try on a phone, the first one ticked.",
-  "agent": "React: <Markdown text={text} onTick={tick} />. Only web, page and in-page links become links; no HTML inside the text is ever run.",
+  "agent": "React: <Markdown text={text} onTick={tick} />. look=\"article\" for a page people read from top to bottom: larger words, and headings that follow the page's title. Only web, page and in-page links become links; no HTML inside the text is ever run.",
   "a11y": {
     "name": "Headings, lists and tables come from the text; each box is named by its words.",
     "role": "Native headings, lists, tables, links and checkboxes.",

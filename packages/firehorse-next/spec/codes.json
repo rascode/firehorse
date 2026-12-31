@@ -299,6 +299,18 @@
         "editor page"
       ]
     },
+    "PWS": {
+      "kind": "unit",
+      "name": "page-site",
+      "plain": "Site page",
+      "aliases": []
+    },
+    "PRD": {
+      "kind": "unit",
+      "name": "page-reading",
+      "plain": "Reading page",
+      "aliases": []
+    },
     "PEM": {
       "kind": "unit",
       "name": "page-empty",
@@ -1238,6 +1250,18 @@
       "family": "page-editor",
       "level": "page",
       "class": "fh-page-editor",
+      "accepts": {}
+    },
+    "PWS": {
+      "family": "page-site",
+      "level": "page",
+      "class": "fh-page-site",
+      "accepts": {}
+    },
+    "PRD": {
+      "family": "page-reading",
+      "level": "page",
+      "class": "fh-page-reading",
       "accepts": {}
     },
     "PEM": {

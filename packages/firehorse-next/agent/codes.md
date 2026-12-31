@@ -173,6 +173,12 @@ No version, size, shape, tone or option codes. Write `data-code="PDT"`.
 ## PED Editor page (page, class fh-page-editor)
 No version, size, shape, tone or option codes. Write `data-code="PED"`.
 
+## PWS Site page (page, class fh-page-site)
+No version, size, shape, tone or option codes. Write `data-code="PWS"`.
+
+## PRD Reading page (page, class fh-page-reading)
+No version, size, shape, tone or option codes. Write `data-code="PRD"`.
+
 ## PEM Empty page (page, class fh-page-empty)
 No version, size, shape, tone or option codes. Write `data-code="PEM"`.
 

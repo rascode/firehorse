@@ -24,7 +24,7 @@ test("no piece accepts a class or a style from a page", () => {
   assert.doesNotMatch(read("react/index.tsx") + read("react/interactive.tsx") + read("react/layouts.tsx") + read("react/collection.tsx") + read("react/website.tsx") + read("react/writing.tsx") + read("react/keys.tsx"), /className\?:|style\?:|className: string|style: CSS/);
 });
 
-const pages = ["client-page", "today-page", "record-page", "list-page", "workspace-page", "focus-page", "asking-page"];
+const pages = ["client-page", "today-page", "record-page", "list-page", "workspace-page", "focus-page", "asking-page", "site-page"];
 for (const name of pages) test(`${name} starts from a layout and holds only library pieces`, () => assert.deepEqual(checkPage(read(`specimen/${name}.tsx`)), []));
 
 test("the page check catches what a page may not do", () => {

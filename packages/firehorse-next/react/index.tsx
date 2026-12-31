@@ -436,7 +436,7 @@ export function SetupSteps({ label, steps }: { label: string; steps: { title: st
 }
 export function Gallery({ items, label, look, add, ring }: { items: { src: string; alt: string; href?: string; name?: string; sub?: string; status?: Status }[]; label: string; look?: "carousel" | "stack"; add?: { title: string; sub?: string; href: string }; /** What the stack sits on, so the gap between photos matches it. */ ring?: "card" | "page" }) {
   return (
-    <ul className="fh-gallery" aria-label={label} data-fh-look={look} tabIndex={look === "carousel" ? 0 : undefined} style={ring === "page" ? v({ "--fh-gallery-ring": "var(--fh-color-bg)" }) : undefined}>
+    <ul className="fh-gallery" aria-label={label} data-fh-look={look} data-fh-on={ring} tabIndex={look === "carousel" ? 0 : undefined} style={ring === "page" ? v({ "--fh-gallery-ring": "var(--fh-color-bg)" }) : undefined}>
       {items.map((i) => {
         const inside = <><img src={i.src} alt={i.name ? "" : i.alt} />{i.name && <span className="fh-gallery__words"><span className="fh-gallery__name">{i.name}</span>{i.sub && <small>{i.sub}</small>}</span>}</>;
         return <li className="fh-gallery__item" key={i.src + i.alt}><a {...(i.href ? { href: i.href } : {})}>{inside}</a>{i.status && <span className="fh-gallery__state" data-fh-presence={i.status} role="img" aria-label={i.status} />}</li>;

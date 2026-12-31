@@ -1,0 +1,10 @@
+@layer fh.page {
+  .fh-page-reading { box-sizing: border-box; inline-size: 100%; max-inline-size: 48rem; margin-inline: auto; padding: 4rem var(--fh-space-7) 2rem; }
+  .fh-page-reading__head { display: grid; justify-items: start; gap: var(--fh-space-5); margin-block-end: 2.5rem; padding-block-end: var(--fh-space-6); border-block-end: 1px dashed var(--fh-color-edge); }
+  .fh-page-reading__title { margin: 0; font: var(--fh-weight-head) clamp(2.25rem, 7vw, 3.5rem) / 1 var(--fh-font-head); letter-spacing: var(--fh-tracking-display); text-wrap: balance; }
+  .fh-page-reading__text { margin: 0; font-size: 1.25rem; line-height: 1.5; color: var(--fh-color-muted); text-wrap: pretty; }
+  .fh-page-reading__by { display: flex; flex-wrap: wrap; align-items: center; gap: var(--fh-space-3) var(--fh-space-5); font-size: var(--fh-text-sm); }
+  .fh-page-reading__writer { display: inline-flex; align-items: center; gap: var(--fh-space-2); font-weight: var(--fh-weight-semibold); }
+  .fh-page-reading__next { margin-block-start: 3.5rem; }
+  @media (max-width: 36rem) { .fh-page-reading { padding: var(--fh-space-7) var(--fh-space-5) var(--fh-space-5); } .fh-page-reading__text { font-size: var(--fh-text-lg); } }
+}

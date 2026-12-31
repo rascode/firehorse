@@ -10,6 +10,9 @@
   /* stack: photos overlap, the first in front */
   .fh-gallery[data-fh-look="stack"] { display: flex; gap: 0; isolation: isolate; --_lap: 2.125rem; }
   .fh-gallery[data-fh-look="stack"] > .fh-gallery__item { flex: 0 1 13.25rem; overflow: visible; border-radius: var(--fh-radius-frame); box-shadow: 0 0 0 0.3125rem var(--fh-gallery-ring); }
+  /* two people on a website page stand larger: there is room for both */
+  @media (min-width: 48.01rem) { .fh-gallery[data-fh-look="stack"][data-fh-on="page"]:not(:has(> :nth-child(3))) { --fh-gallery-height: 24rem; } }
+  .fh-gallery[data-fh-look="stack"][data-fh-on="page"]:not(:has(> :nth-child(3))) > .fh-gallery__item { flex-basis: 20rem; }
   .fh-gallery[data-fh-look="stack"] > .fh-gallery__item + .fh-gallery__item { margin-inline-start: calc(-1 * var(--_lap)); }
   .fh-gallery[data-fh-look="stack"] > .fh-gallery__item:nth-child(1) { z-index: 5; }
   .fh-gallery[data-fh-look="stack"] > .fh-gallery__item:nth-child(2) { z-index: 4; }

@@ -72,14 +72,14 @@ function inline(text: string): ReactNode[] {
 }
 const BLOCK = /^(#{1,3} |```|> |\s*[-*] |\s*\d+\. |\|)/, ITEM = /^\s*(?:[-*]|\d+\.) /;
 const cells = (r: string) => r.trim().replace(/^\||\|$/g, "").split("|").map((c) => c.trim());
-function blocks(src: string, onTick?: (n: number) => void): ReactNode[] {
+function blocks(src: string, onTick?: (n: number) => void, tags: readonly ["h2" | "h3", "h2" | "h4", "h3" | "h5"] = ["h3", "h4", "h5"]): ReactNode[] {
   const lines = src.split(/\r?\n/), out: ReactNode[] = [];
   let i = 0, tick = 0;
   const take = (yes: (l: string) => boolean) => { const b: string[] = []; while (i < lines.length && yes(lines[i]!)) b.push(lines[i++]!); return b; };
   while (i < lines.length) {
     const l = lines[i]!, key = i, head = l.match(/^(#{1,3}) (.*)/);
     if (!l.trim()) { i++; continue; }
-    if (head) { const H = (["h3", "h4", "h5"] as const)[head[1]!.length - 1]!; out.push(<H key={key}>{inline(head[2]!)}</H>); i++; continue; }
+    if (head) { const H = tags[head[1]!.length - 1]!; out.push(<H key={key}>{inline(head[2]!)}</H>); i++; continue; }
     if (l.startsWith("```")) { i++; const b = take((x) => !x.startsWith("```")); i++; out.push(<pre key={key} tabIndex={0}><code>{b.join("\n")}</code></pre>); continue; }
     if (l.startsWith("> ")) { out.push(<blockquote key={key}>{inline(take((x) => x.startsWith("> ")).map((x) => x.slice(2)).join(" "))}</blockquote>); continue; }
     if (l.startsWith("|")) {
@@ -100,8 +100,8 @@ function blocks(src: string, onTick?: (n: number) => void): ReactNode[] {
   return out;
 }
 /** Markdown as a reader sees it: headings, bold, lists, boxes to tick, quotes, tables, links and code. */
-export function Markdown({ text, onTick }: { text: string; /** The number of the box that was pressed, from 0. Without it the boxes only show. */ onTick?: (n: number) => void }) {
-  return <div className="fh-markdown">{blocks(text, onTick)}</div>;
+export function Markdown({ text, onTick, look }: { text: string; /** An article: larger words, and headings that come right under the page's title. */ look?: "article"; /** The number of the box that was pressed, from 0. Without it the boxes only show. */ onTick?: (n: number) => void }) {
+  return <div className="fh-markdown" data-fh-look={look}>{blocks(text, onTick, look ? ["h2", "h2", "h3"] : undefined)}</div>;
 }
 const tickAt = (text: string, at: number) => { let n = -1; return text.replace(/^(\s*[-*] \[)([ xX])(\])/gm, (m, a: string, x: string, z: string) => (++n === at ? a + (x === " " ? "x" : " ") + z : m)); };
 
