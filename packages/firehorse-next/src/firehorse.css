@@ -1242,7 +1242,7 @@
   .fh-card__row-text { flex: 1; min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: inherit; text-decoration: none; }
   a.fh-card__row-text::after { content: ""; position: absolute; inset: 0; }
   .fh-card__row > :is(button, label) { position: relative; z-index: 1; }
-  .fh-card__row-meta { color: var(--fh-color-muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .fh-card__row-meta { flex: 0 1 auto; max-inline-size: 45%; overflow: hidden; text-overflow: ellipsis; color: var(--fh-color-muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
   .fh-card__row-meta[data-fh-late] { color: var(--fh-color-red); }
   /* record card: a title bar, gray blocks and an action row, any number of blocks */
   .fh-card__bar { padding: var(--fh-space-4) var(--fh-space-4) 0; }

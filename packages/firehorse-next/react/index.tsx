@@ -284,24 +284,24 @@ export function GoalCard({ id, title, sub, icon, tone, done, note, objectives, h
   return <article className="fh-card" data-fh-version="goal" aria-labelledby={id}><div className="fh-card__bar"><TitleBar id={id} title={title} sub={sub} icon={icon} tone={tone} end={href && <Button look="ghost" size="xs" icon="open" href={href} label={`Open ${title}`} />} /></div><div className="fh-card__body"><p className="fh-card__figure">{done}%</p><p className="fh-card__sub">{note}</p><div className="fh-card__under"><ProgressSteps done={objectives.done} of={objectives.of} label={`${said} done`} tone={tone} /></div><p className="fh-card__sub">{said}</p></div></article>;
 }
 
-export type LeadRow = { text: string; meta?: string; /** The date has passed. */ late?: boolean; /** Who does it, as a small photo before the words. */ who?: Who; href?: string; action?: ReactNode; tick?: { label: string; onChange?: (on: boolean) => void } };
+export type LeadRow = { text: string; meta?: string; /** The date has passed. */ late?: boolean; /** Who does it, as a small photo before the words. */ who?: Who; /** A plain icon or a company mark before the words, when nobody is behind the row. */ icon?: IconName; tone?: Tone; logo?: string; href?: string; action?: ReactNode; tick?: { label: string; onChange?: (on: boolean) => void } };
 export type LeadCardProps = {
-  id: string; title: string; sub?: string; /** One photo, or a few overlapping: who is behind the figure. */ person?: Who | Who[]; tone?: "sky" | "green" | "amber" | "violet";
+  id: string; title: string; sub?: string; /** One photo, or a few overlapping: who is behind the figure. */ person?: Who | Who[]; /** A plain icon in the card's color, when nobody is behind the figure. */ icon?: IconName; tone?: "sky" | "green" | "amber" | "violet";
   /** Text, or what stands in its place while it loads or when it is not known. A zero is an answer: write "0". */ figure: string | "loading" | { unknown: string };
   label?: string; progress?: { value: number; max?: number; label: string }; chart?: ReactNode; rows?: LeadRow[];
 };
-export function LeadCard({ id, title, sub, person, tone, figure, label, progress, chart, rows }: LeadCardProps) {
+export function LeadCard({ id, title, sub, person, icon, tone, figure, label, progress, chart, rows }: LeadCardProps) {
   return (
     <article className="fh-card" data-fh-tone={tone} aria-labelledby={id}>
       <div className="fh-card__body">
-        <h3 className="fh-card__title" id={id}>{Array.isArray(person) ? <AvatarStack people={person} shape="square" /> : person ? <Avatar {...person} status={undefined} shape="square" /> : <span className="fh-card__dot" aria-hidden="true" />}{title}</h3>
+        <h3 className="fh-card__title" id={id}>{Array.isArray(person) ? <AvatarStack people={person} shape="square" /> : person ? <Avatar {...person} status={undefined} shape="square" /> : icon ? <Icon name={icon} size="lg" tone={tone} /> : <span className="fh-card__dot" aria-hidden="true" />}{title}</h3>
         {sub && <p className="fh-card__sub">{sub}</p>}
         {figure === "loading" ? <Loading shape="figure" label={`Loading ${title}`} /> : typeof figure === "string" ? <p className="fh-card__figure">{figure}</p> : <p className="fh-card__unknown"><Icon name="warning" tone="red" />{figure.unknown}</p>}
         {progress && <progress className="fh-progress" value={progress.value} max={progress.max ?? 100} aria-label={progress.label} />}
         {label && <p className="fh-card__label">{label}</p>}
         {chart && <div className="fh-card__aside">{chart}</div>}
       </div>
-      {rows && <ul className="fh-card__rows">{rows.map((r) => <li className="fh-card__row" key={r.text}>{r.tick && <Checkbox label={r.tick.label} shape="round" showLabel={false} onChange={r.tick.onChange} />}{r.who && <Avatar {...r.who} status={undefined} size="sm" shape="square" />}{r.href ? <a className="fh-card__row-text" href={r.href}>{r.text}</a> : <span className="fh-card__row-text">{r.text}</span>}{r.meta && <span className="fh-card__row-meta" data-fh-late={r.late ? "" : undefined}>{r.meta}</span>}{r.action}</li>)}</ul>}
+      {rows && <ul className="fh-card__rows">{rows.map((r, n) => <li className="fh-card__row" key={`${n}-${r.text}`}>{r.tick && <Checkbox label={r.tick.label} shape="round" showLabel={false} onChange={r.tick.onChange} />}{r.who && <Avatar {...r.who} status={undefined} size="sm" shape="square" />}{r.logo ? <Logo name={r.text} src={r.logo} size="xs" quiet /> : r.icon && <Icon name={r.icon} tone={r.tone} />}{r.href ? <a className="fh-card__row-text" href={r.href}>{r.text}</a> : <span className="fh-card__row-text">{r.text}</span>}{r.meta && <span className="fh-card__row-meta" data-fh-late={r.late ? "" : undefined}>{r.meta}</span>}{r.action}</li>)}</ul>}
     </article>
   );
 }

@@ -36,7 +36,7 @@ export type OverviewProps = FrameProps & {
 };
 /** Many things at a glance: Today, an area's front page, the client's Agents page. */
 export function Overview({ head, tabs, opening, first, leads, children, talk, instead, ...frame }: OverviewProps) {
-  return <Frame {...frame} instead={instead}><PageStack><PageHeader {...head} />{tabs && <Tabs label={head.title} items={tabs} />}{opening && <Band framed cols="wide-side">{opening[0]}{opening[1]}</Band>}{first && <Band cols={first.length === 2 ? 2 : undefined}>{first[0]}{first[1]}</Band>}{leads && <LeadRow leads={leads} />}{children}{talk}</PageStack></Frame>;
+  return <Frame {...frame} instead={instead}><PageStack><PageHeader {...head} />{tabs && <Tabs label={head.title} items={tabs} />}{opening && <Band framed cols="wide-side">{opening[0]}{opening[1]}</Band>}{leads && <LeadRow leads={leads} framed />}{first && <Band cols={first.length === 2 ? 2 : undefined}>{first[0]}{first[1]}</Band>}{children}{talk}</PageStack></Frame>;
 }
 
 export type RecordProps = FrameProps & {
