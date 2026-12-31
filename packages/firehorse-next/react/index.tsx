@@ -401,7 +401,7 @@ export function Permissions({ rules, look, label }: { rules: { title: string; su
   return <ul className="fh-permissions" data-fh-look={look} aria-label={label}>{rules.map((r) => <li className="fh-permissions__rule" key={r.title}><IconTile name={r.icon} tone={r.tone} /><span className="fh-permissions__words">{r.title}{r.sub && <small>{r.sub}</small>}</span>{r.end}</li>)}</ul>;
 }
 export type Lane = { way: "in" | "out"; what: string; off?: string };
-export type ConnectionRow = { id: string; name: string; sub: string; logo?: string; icon?: IconName; tone?: Tone; state?: string; /** Green unless the system is off or needs someone; null is gray. */ stateTone?: Tone | null; source?: { name: string; logo?: string; icon?: IconName }; lanes: Lane[]; action?: ReactNode };
+export type ConnectionRow = { id: string; name: string; sub: string; logo?: string; icon?: IconName; tone?: Tone; state?: string; /** Green unless the system is off or needs someone; null is gray. */ stateTone?: BadgeProps["tone"] | null; source?: { name: string; logo?: string; icon?: IconName }; lanes: Lane[]; action?: ReactNode };
 export function Connections({ rows, agents, label, side, chooses }: { rows: ConnectionRow[]; agents: Person[]; label: string; side?: { title: string; text?: string; faces: Person[]; children?: ReactNode }; /** Name of the group when picking a row opens its details below. */ chooses?: { name: string; value: string; onChange?: (id: string) => void } }) {
   return (
     <div className="fh-connections"><ul className="fh-connections__list" aria-label={label}>{rows.map((r) => {
