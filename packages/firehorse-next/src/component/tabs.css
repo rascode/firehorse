@@ -4,5 +4,5 @@
   .fh-tabs__tab { display: inline-flex; align-items: center; gap: var(--fh-space-2); min-block-size: var(--fh-target-comfort); box-sizing: border-box; border-block-end: 2px solid transparent; font-size: var(--fh-text-sm); white-space: nowrap; color: var(--fh-color-muted); text-decoration: none; }
   .fh-tabs__tab:focus-visible { outline-offset: calc(-1 * var(--fh-focus-width)); }
   .fh-tabs__tab:hover { color: var(--fh-color-text); }
-  .fh-tabs__tab[aria-current="page"] { color: var(--fh-color-text); font-weight: var(--fh-weight-semibold); border-block-end-color: var(--fh-color-text); }
+  .fh-tabs__tab[aria-current="page"] { scroll-initial-target: nearest; color: var(--fh-color-text); font-weight: var(--fh-weight-semibold); border-block-end-color: var(--fh-color-text); }
 }

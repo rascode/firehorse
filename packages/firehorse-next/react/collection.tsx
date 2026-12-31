@@ -48,6 +48,15 @@ export function Collection(p: CollectionProps) {
 /** A short table inside a card: no search, no views. It goes in a CardBlock with the flush look. */
 export function CardTable({ first, ...p }: Pick<CollectionProps, "what" | "items" | "columns" | "groups"> & { /** Heading of the first column. */ first: string }) { return <TableView {...p} first={first} on={[]} pick={() => {}} />; }
 
+/** A card that holds one short table, or says why there is nothing in it. The count stands beside the title. */
+export function TableCard({ id, icon, tone, title, sub, none, end, actions, ...table }: Parameters<typeof CardTable>[0] & { id: string; icon: IconName; tone: Tone; title: string; sub?: string; /** What stands there when the table is empty. */ none: { title: string; text: string }; end?: ReactNode; actions?: ReactNode }) {
+  return (
+    <Card id={id} bar={{ icon, tone, title, sub, count: table.items.length, end }} actions={actions}>
+      {table.items.length ? <CardBlock look="flush"><CardTable {...table} /></CardBlock> : <State kind="empty" icon={icon} title={none.title} text={none.text} />}
+    </Card>
+  );
+}
+
 const right = (kind: Column["kind"]) => (kind === "money" || kind === "num" ? kind : undefined);
 function TableView({ what, first = "Name", items, columns = [], groups, picked, on, pick }: Pick<CollectionProps, "what" | "items" | "columns" | "groups" | "picked"> & { first?: string; on: string[]; pick: (ids: string[], yes: boolean) => void }) {
   const names = [...new Set(items.map((i) => i.group ?? ""))];
