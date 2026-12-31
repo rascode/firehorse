@@ -8,7 +8,7 @@
   .fh-app-shell__skip:focus { inset-block-start: var(--fh-space-3); }
   @media (max-width: 48rem) {
     .fh-app-shell { grid-template-columns: minmax(0, 1fr); grid-template-areas: "bar" "main" "aside" "side"; }
-    .fh-app-shell__side { inset-block: auto 0; z-index: 3; align-self: end; block-size: auto; padding: var(--fh-space-2); }
+    .fh-app-shell__side { inset-block: auto 0; z-index: 3; align-self: end; grid-template-columns: minmax(0, 1fr); block-size: auto; padding: var(--fh-space-2); }
     .fh-app-shell__bar, .fh-app-shell__main { padding-inline: var(--fh-space-4); }
   }
 }
