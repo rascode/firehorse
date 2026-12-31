@@ -302,6 +302,18 @@ No version, size, shape, tone or option codes. Write `data-code="ADL"`.
 ## RMK Remarks (component, class fh-remarks)
 No version, size, shape, tone or option codes. Write `data-code="RMK"`.
 
+## EDT Edit text (component, class fh-edit-text)
+No version, size, shape, tone or option codes. Write `data-code="EDT"`.
+
+## MDN Markdown (component, class fh-markdown)
+No version, size, shape, tone or option codes. Write `data-code="MDN"`.
+
+## MDE Markdown editor (component, class fh-markdown-editor)
+No version, size, shape, tone or option codes. Write `data-code="MDE"`.
+
+## RMT Remark thread (component, class fh-remark-thread)
+No version, size, shape, tone or option codes. Write `data-code="RMT"`.
+
 ## LDR Ladder (component, class fh-ladder)
 No version, size, shape, tone or option codes. Write `data-code="LDR"`.
 

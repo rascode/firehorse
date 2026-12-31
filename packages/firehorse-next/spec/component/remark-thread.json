@@ -1,0 +1,21 @@
+{
+  "id": "remark-thread",
+  "code": "rmt",
+  "level": "component",
+  "name": "Remark thread",
+  "plain": "Remarks on one thing in the order they were written, with the box for the next one at the end. Example: three remarks on an action, then \"Write a remark\".",
+  "agent": "React: <RemarkThread label=\"Remarks\" items={[{ id, who, text, time }]} me={me} onAdd={add} onChange={change} onRemove={remove} />. It uses Remarks, Markdown and the small Markdown editor.",
+  "a11y": {
+    "name": "The list has a label; the box is named Write a remark.",
+    "role": "An ordered list, then a text box.",
+    "keyboard": "Cmd or Ctrl and Enter sends; the pen on a remark opens it; Escape closes it.",
+    "focus-management": "Opening a remark moves focus into its box.",
+    "live-updates": "The page says when a remark is saved."
+  },
+  "classes": [
+    "fh-remark-thread",
+    "fh-remark-thread__new"
+  ],
+  "tokens": {},
+  "css": "src/component/remark-thread.css"
+}

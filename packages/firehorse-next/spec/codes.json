@@ -740,6 +740,30 @@
       "plain": "Remarks",
       "aliases": []
     },
+    "EDT": {
+      "kind": "unit",
+      "name": "edit-text",
+      "plain": "Edit text",
+      "aliases": []
+    },
+    "MDN": {
+      "kind": "unit",
+      "name": "markdown",
+      "plain": "Markdown",
+      "aliases": []
+    },
+    "MDE": {
+      "kind": "unit",
+      "name": "markdown-editor",
+      "plain": "Markdown editor",
+      "aliases": []
+    },
+    "RMT": {
+      "kind": "unit",
+      "name": "remark-thread",
+      "plain": "Remark thread",
+      "aliases": []
+    },
     "LDR": {
       "kind": "unit",
       "name": "ladder",
@@ -1442,6 +1466,30 @@
       "family": "remarks",
       "level": "component",
       "class": "fh-remarks",
+      "accepts": {}
+    },
+    "EDT": {
+      "family": "edit-text",
+      "level": "component",
+      "class": "fh-edit-text",
+      "accepts": {}
+    },
+    "MDN": {
+      "family": "markdown",
+      "level": "component",
+      "class": "fh-markdown",
+      "accepts": {}
+    },
+    "MDE": {
+      "family": "markdown-editor",
+      "level": "component",
+      "class": "fh-markdown-editor",
+      "accepts": {}
+    },
+    "RMT": {
+      "family": "remark-thread",
+      "level": "component",
+      "class": "fh-remark-thread",
       "accepts": {}
     },
     "LDR": {

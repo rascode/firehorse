@@ -68,5 +68,13 @@ export const icons = {
   up: "M12 19V5M6 11l6-6 6 6",
   voice: "M4 10v4M8 7v10M12 3.5v17M16 7v10M20 10v4",
   warning: "M12 4L2.5 20h19zM12 10v5M12 17.5h.01",
+  bold: "M7 5h6a3.5 3.5 0 0 1 0 7H7zM7 12h7a3.5 3.5 0 0 1 0 7H7z",
+  checklist: "M4 5h7v7H4zM5.8 8.5l1.3 1.3 2.3-2.6M14 8.5h6M4 16h7M14 16h6",
+  heading: "M6 5v14M18 5v14M6 12h12",
+  italic: "M10 5h7M7 19h7M14 5l-4 14",
+  markdown: "M3 6h18v12H3zM6.5 15V9l2.5 3 2.5-3v6M16.5 9v6M14.5 13l2 2 2-2",
+  quote: "M5 7h5v5c0 3-2 4-4 5M14 7h5v5c0 3-2 4-4 5",
+  split: "M4 5h16v14H4zM12 5v14",
+  table: "M4 5h16v14H4zM4 10h16M10 5v14",
 } as const;
 export type IconName = keyof typeof icons;

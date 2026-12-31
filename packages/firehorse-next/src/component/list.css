@@ -9,6 +9,7 @@
   .fh-list__sub { overflow-wrap: anywhere; font-size: var(--fh-text-xs); line-height: 1.35; color: var(--fh-color-muted); }
   .fh-list__row :is(button, a, label):not(.fh-list__title) { position: relative; z-index: 1; }
   .fh-list__row[data-fh-state="done"] .fh-list__title { font-weight: var(--fh-weight-medium); color: var(--fh-color-muted); }
+  .fh-list__title:not(a):has(textarea) { font-weight: var(--fh-weight-semibold); color: var(--fh-color-text); }
   .fh-list__row > .fh-list__pick { position: static; cursor: pointer; }
   .fh-list__pick::after { content: ""; position: absolute; inset: 0; }
   .fh-list[data-fh-look="card"] { padding-inline: var(--fh-space-4); border-radius: var(--fh-radius-inner); background: var(--fh-color-raised); }

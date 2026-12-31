@@ -1,0 +1,6 @@
+@layer fh.component {
+  .fh-remark-thread { display: grid; justify-items: start; gap: var(--fh-space-2); }
+  .fh-remark-thread > * { min-inline-size: 0; }
+  .fh-remark-thread > :not(button) { inline-size: 100%; }
+  .fh-remark-thread__new { display: flex; align-items: flex-start; gap: var(--fh-space-3); }
+}

@@ -1,0 +1,20 @@
+@layer fh.component {
+  .fh-edit-text { position: relative; display: inline-flex; align-items: center; vertical-align: top; gap: var(--fh-space-2); max-inline-size: 100%; border-radius: var(--fh-radius-control); }
+  .fh-edit-text__words { min-inline-size: 0; overflow-wrap: anywhere; white-space: pre-line; border-radius: var(--fh-radius-mark); cursor: text; }
+  .fh-edit-text__words:hover { box-shadow: 0 0 0 0.25rem var(--fh-color-soft); background: var(--fh-color-soft); }
+  .fh-edit-text__words[data-empty] { color: var(--fh-color-muted); }
+  .fh-edit-text__pen { flex: none; display: grid; place-items: center; align-self: center; inline-size: 1.75rem; block-size: 1.75rem; margin: -0.25rem 0; padding: 0; border: 0; border-radius: var(--fh-radius-pill); background: none; color: var(--fh-color-muted); opacity: 0; cursor: pointer; }
+  .fh-edit-text:hover > .fh-edit-text__pen, .fh-edit-text__pen:focus-visible { opacity: 1; }
+  .fh-edit-text__pen:hover { color: var(--fh-color-text); }
+  .fh-edit-text[data-open] { display: flex; }
+  .fh-edit-text__box { display: grid; flex: 1; min-inline-size: 0; border-radius: var(--fh-radius-mark); background: var(--fh-color-soft); box-shadow: 0 0 0 0.25rem var(--fh-color-soft); }
+  .fh-edit-text__box:focus-within { outline: 2px solid var(--fh-color-sky); outline-offset: 0.25rem; }
+  .fh-edit-text__box > * { grid-area: 1 / 1; min-inline-size: 0; box-sizing: border-box; margin: 0; padding: 0; border: 0; font: inherit; letter-spacing: inherit; white-space: pre-wrap; overflow-wrap: anywhere; }
+  /* room for the tails of g and p in a tight title */
+  .fh-edit-text__box { margin-block: -0.15em; }
+  .fh-edit-text__box > * { padding-block: 0.15em; }
+  .fh-edit-text__box > span { visibility: hidden; }
+  .fh-edit-text__box > textarea { inline-size: 100%; block-size: 100%; overflow: hidden; resize: none; outline-color: transparent; background: none; color: inherit; }
+  .fh-edit-text__done { flex: none; display: flex; align-items: center; gap: var(--fh-space-1); align-self: center; }
+  @media (pointer: coarse) { .fh-edit-text__pen { inline-size: 2.75rem; block-size: 2.75rem; margin-block: -0.5rem; opacity: 1; } .fh-edit-text__box { font-size: max(1em, 1rem); } }
+}

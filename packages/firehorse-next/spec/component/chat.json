@@ -3,8 +3,8 @@
   "code": "cha",
   "level": "component",
   "name": "Chat",
-  "plain": "A talk with an agent. The window is the full chat; inline is one line inside a card that opens in place. Example: \"Ask Maya anything\" under Maya's photo.",
-  "agent": "React, from react/interactive: <Chat look=\"inline\" agent={maya} me={dana} turns={…} onSend={…} />. The agent's photo comes first. The people in a talk always show their photos. look=\"docked\" is the message box at the end of a page: sending from it opens the TalkPanel.",
+  "plain": "A talk with an agent. The window is the full chat: the agent's photo with its dot, role, day and time, and a three-line mark that closes it. Inline is one line inside a card that opens in place. The dock is the chat at rest in the corner of a page. Example: \"Ask Maya anything\" under Maya's photo.",
+  "agent": "React, from react/interactive: <Chat look=\"inline\" agent={maya} me={dana} turns={…} onSend={…} />. The agent's photo comes first. The people in a talk always show their photos. look=\"docked\" is the message box at the end of a page: sending from it opens the TalkPanel. Give the window role, presence and now, so every chat has the same head. hello and sub make the opening, with the large photo, until the first turn. writing shows three dots; after holds a Notice at the end of the talk. <ChatDock agent={maya} words=\"Ask Maya\" sub=\"AI agent, online\" onPress={…} /> opens it.",
   "a11y": {
     "name": "The section is named \"Talk with Maya\"; the box \"Message Maya\".",
     "role": "Section, list and native textarea.",
@@ -15,13 +15,21 @@
   "classes": [
     "fh-chat",
     "fh-chat__head",
+    "fh-chat__who",
+    "fh-chat__now",
+    "fh-chat__fold",
+    "fh-chat__opening",
     "fh-chat__hello",
+    "fh-chat__sub",
     "fh-chat__log",
     "fh-chat__turn",
     "fh-chat__line",
     "fh-chat__asks",
     "fh-chat__box",
-    "fh-chat__me"
+    "fh-chat__me",
+    "fh-chat__writing",
+    "fh-chat__note",
+    "fh-chat-dock"
   ],
   "tokens": {
     "--fh-chat-box": {

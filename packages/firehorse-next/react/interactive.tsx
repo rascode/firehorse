@@ -5,33 +5,51 @@ import { ActionRow, Avatar, Button, Chip, Drawing, Facts, Icon, SearchBox, type 
 
 export type Turn = { from: "me" | "them"; text: string; time?: string };
 export type ChatProps = {
-  /** Always first, in front. */ agent: Person; me: Person; turns: Turn[]; look?: "window" | "inline" | "docked"; hello?: string;
-  asks?: { text: string; icon?: IconName; tone?: Tone }[]; open?: boolean; onSend: (text: string) => void; onVoice?: () => void;
+  /** Always first, in front. Its status is the dot on every photo of the agent. */ agent: Person; me: Person; turns: Turn[]; look?: "window" | "inline" | "docked";
+  /** The large words of the opening, under the agent's large photo. Shown until the first turn. */ hello?: string; /** One line under the hello. */ sub?: string;
+  /** What the agent is, under the name: "AI agent". */ role?: string; /** The dot in words: "online", "away". */ presence?: string; /** Shown at the right of the head. The page gives it, so server and browser write the same. */ now?: Date;
+  asks?: { text: string; icon?: IconName; tone?: Tone }[]; open?: boolean; /** Three dots while the agent writes. */ writing?: boolean; /** A Notice or a card at the end of the talk. */ after?: ReactNode; /** One small line under the box. */ note?: string;
+  /** Turns the message box off, for an agent who is away. */ off?: boolean;
+  onSend: (text: string) => void; onVoice?: () => void; /** Puts the three-line mark in the head, which closes the window. */ onClose?: () => void;
 };
+const FoldMark = () => <svg viewBox="0 0 34 16" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round" aria-hidden="true"><path d="M2 2h30M12 8h20M22 14h10" /></svg>;
 /** window: the full chat. inline: one line inside a card that opens in place. docked: the message box at the end of a page; sending from it opens the talk. */
-export function Chat({ agent, me, turns, look = "window", hello, asks, open: startsOpen, onSend, onVoice }: ChatProps) {
+export function Chat({ agent, me, turns, look = "window", hello, sub, role, presence, now, asks, open: startsOpen, writing, after, note, off, onSend, onVoice, onClose }: ChatProps) {
   const [open, setOpen] = useState(look === "window" || !!startsOpen);
   const [text, setText] = useState("");
   const log = useRef<HTMLUListElement>(null);
   const box = useId();
-  useEffect(() => { if (log.current) log.current.scrollTop = log.current.scrollHeight; }, [turns.length, open]);
-  const send = (words = text) => { if (!words.trim()) return; onSend(words.trim()); setText(""); if (look !== "docked") setOpen(true); };
+  useEffect(() => { if (log.current) log.current.scrollTop = log.current.scrollHeight; }, [turns.length, open, writing, after]);
+  const send = (words = text) => { if (off || !words.trim()) return; onSend(words.trim()); setText(""); if (look !== "docked") setOpen(true); };
   return (
     <section className="fh-chat" data-fh-look={look} aria-label={`Talk with ${agent.name}`}>
-      {open && <div className="fh-chat__head"><Avatar {...agent} size="xl" shape="square" quiet /><strong>{look === "window" ? agent.name : `Talk with ${agent.name}`}</strong>{look === "inline" && <Button look="ghost" size="sm" icon="close" label="Fold the talk" onPress={() => setOpen(false)} />}</div>}
+      {open && <div className="fh-chat__head">
+        <Avatar {...agent} size="xl" shape="square" quiet />
+        <div className="fh-chat__who"><strong>{look === "window" ? agent.name : `Talk with ${agent.name}`}</strong>{(role || presence) && <p>{role && <b>{role}</b>} {presence}</p>}</div>
+        {now && <p className="fh-chat__now"><b>{now.toLocaleDateString("en-US", { weekday: "long" })}</b><span>{now.toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })}</span></p>}
+        {look === "window" && onClose && <button type="button" className="fh-chat__fold" aria-label={`Close the talk with ${agent.name}`} onClick={onClose}><FoldMark /></button>}
+        {look === "inline" && <Button look="ghost" size="sm" icon="close" label="Fold the talk" onPress={() => setOpen(false)} />}
+      </div>}
       {open && <ul className="fh-chat__log" ref={log} aria-live="polite" tabIndex={0} aria-label="Messages">
-        {hello && <li><p className="fh-chat__hello">{hello}</p></li>}
-        {turns.map((t, n) => { const who = t.from === "me" ? me : agent; const face = <Avatar name={who.name} photo={who.photo} size="lg" shape="square" />; return <li className="fh-chat__turn" data-from={t.from} key={n}>{t.from === "them" && face}<p className="fh-chat__line">{t.text}</p>{t.from === "me" && face}{t.time && <time>{t.time}</time>}</li>; })}
+        {hello && !turns.length && <li className="fh-chat__opening">{look === "window" && <Avatar {...agent} size="4xl" shape="square" quiet />}<p className="fh-chat__hello">{hello}</p>{sub && <p className="fh-chat__sub">{sub}</p>}</li>}
+        {turns.map((t, n) => { const who = t.from === "me" ? me : agent; const face = (t.from === "them" || who.photo) && <Avatar {...who} size="lg" shape="square" />; return <li className="fh-chat__turn" data-from={t.from} key={n}>{t.from === "them" && face}<p className="fh-chat__line">{t.text}</p>{t.from === "me" && face}{t.time && <time>{t.time}</time>}</li>; })}
+        {writing && <li className="fh-chat__turn" data-from="them"><Avatar {...agent} size="lg" shape="square" quiet /><p className="fh-chat__writing" role="img" aria-label={`${agent.name} is writing`}><i /><i /><i /></p></li>}
+        {after && <li>{after}</li>}
       </ul>}
       {(open || look === "docked") && asks && <div className="fh-chat__asks">{asks.map((a) => <Chip key={a.text} icon={a.icon} tone={a.tone} onPress={() => send(a.text)}>{a.text}</Chip>)}</div>}
       <div className="fh-chat__box">
         {look === "inline" && !open && <button type="button" className="fh-chat__me" aria-label={`Open the talk with ${agent.name}`} onClick={() => setOpen(true)}><Avatar {...agent} size="lg" quiet /></button>}
-        <textarea id={box} rows={1} aria-label={`Message ${agent.name}`} placeholder={`Ask ${agent.name} anything`} value={text} onChange={(e) => setText(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); send(); } }} />
+        <textarea id={box} rows={1} aria-label={`Message ${agent.name}`} placeholder={off ? `${agent.name} is away right now` : `Ask ${agent.name} anything`} disabled={off} value={text} onChange={(e) => setText(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); send(); } }} />
         {onVoice && <Button look="ghost" size="sm" icon="microphone" label={`Talk to ${agent.name} out loud`} onPress={onVoice} />}
-        <Button icon="up" size="sm" label="Send" onPress={() => send()} />
+        <Button icon="up" size={look === "window" ? undefined : "sm"} label="Send" disabled={off} onPress={() => send()} />
       </div>
+      {note && <p className="fh-chat__note">{note}</p>}
     </section>
   );
+}
+/** The chat at rest: the agent's photo with its dot, the name and one line. Opens the window; stays in the corner under it. */
+export function ChatDock({ agent, words, sub, open, onPress }: { agent: Person; words: string; sub?: string; open?: boolean; onPress: () => void }) {
+  return <button type="button" className="fh-chat-dock" aria-expanded={!!open} aria-label={`${open ? "Close" : "Open"} the talk with ${agent.name}`} onClick={onPress}><Avatar {...agent} size="3xl" quiet /><span><b>{words}</b>{sub && <small>{sub}</small>}</span></button>;
 }
 
 export type Choice = { value: string; title: string; sub?: string; recommended?: boolean };
@@ -89,8 +107,8 @@ export function AddLine({ label, button, disabled, note, onAdd }: { label: strin
 
 export type WhoOption = { value: string; who: Who; sub?: string };
 /** Who does something: the photo and name of the one who has it, which opens people first, then agents. */
-export function WhoPicker({ label, value, who, options, none, busy, onPick }: { label: string; value: string; /** Who has it now, as shown on the button. */ who: Who; options: WhoOption[]; /** Words for naming nobody. */ none?: string; busy?: boolean; onPick: (value: string) => void }) {
-  const [open, setOpen] = useState(false), [words, setWords] = useState("");
+export function WhoPicker({ label, value, who, options, none, busy, open: startsOpen, onPick }: { label: string; value: string; /** Who has it now, as shown on the button. */ who: Who; options: WhoOption[]; /** Words for naming nobody. */ none?: string; busy?: boolean; /** Open with the page. */ open?: boolean; onPick: (value: string) => void }) {
+  const [open, setOpen] = useState(!!startsOpen), [words, setWords] = useState("");
   const root = useRef<HTMLDivElement>(null), button = useRef<HTMLButtonElement>(null), id = useId();
   useEffect(() => {
     if (!open) return;

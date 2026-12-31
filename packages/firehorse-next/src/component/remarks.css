@@ -7,4 +7,7 @@
   .fh-remarks__by > strong { font-weight: var(--fh-weight-semibold); }
   .fh-remarks__by > time { font-size: var(--fh-text-xs); color: var(--fh-color-muted); }
   .fh-remarks__text { margin: 0; overflow-wrap: anywhere; white-space: pre-line; }
+  .fh-remarks__text:has(> div) { white-space: normal; }
+  .fh-remarks__by > button { margin-inline-start: auto; margin-block: -0.25rem; align-self: center; }
+  @media (pointer: coarse) { .fh-remarks__by > button { margin-block: -0.75rem; } }
 }

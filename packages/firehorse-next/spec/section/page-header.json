@@ -20,7 +20,8 @@
     "fh-page-header__meta",
     "fh-page-header__progress",
     "fh-page-header__about",
-    "fh-page-header__facts"
+    "fh-page-header__facts",
+    "fh-page-header__people"
   ],
   "tokens": {},
   "css": "src/section/page-header.css"

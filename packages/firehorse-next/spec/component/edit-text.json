@@ -1,0 +1,24 @@
+{
+  "id": "edit-text",
+  "code": "edt",
+  "level": "component",
+  "name": "Edit text",
+  "plain": "Words a person changes where they stand. Example: double-click the title \"Move the Agents page\", type, and press Enter. On a phone one tap opens it.",
+  "agent": "React: <EditText label=\"title\" value={title} onSave={save} />, inside the heading or paragraph it belongs to. Add long for more than one line and empty=\"Add a description\" when it may be blank. Never open a separate form to change one piece of text.",
+  "a11y": {
+    "name": "The pen is named, such as Change the title; the box carries the same word.",
+    "role": "Text with a button; a text box while open.",
+    "keyboard": "Tab to the pen and press Enter to open. Enter saves (Cmd or Ctrl and Enter when long), Escape puts the words back.",
+    "focus-management": "Opening moves focus into the box; saving with a key brings it back to the pen.",
+    "live-updates": "Marked busy while saving."
+  },
+  "classes": [
+    "fh-edit-text",
+    "fh-edit-text__words",
+    "fh-edit-text__pen",
+    "fh-edit-text__box",
+    "fh-edit-text__done"
+  ],
+  "tokens": {},
+  "css": "src/component/edit-text.css"
+}
