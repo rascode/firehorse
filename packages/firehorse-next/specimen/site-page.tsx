@@ -17,7 +17,7 @@ const Service = ({ id, title, sub, icon, tone, rows }: { id: string; title: stri
 
 export function HomePage({ media, theme }: { media: Media; theme?: "dark" | "light" }) {
   const reginald: F.Person = { name: "Reginald", photo: media.reginald, status: "active" };
-  const [turns, setTurns] = useState<Turn[]>([{ from: "them", text: "Hello, I am Reginald, an AI agent. I run the day here, and I report to Rascode." }, { from: "them", text: "The Key Maker reports to me. It looks after every key, and tells us before one runs out." }]);
+  const [turns, setTurns] = useState<Turn[]>([{ from: "them", text: "Hello, I am Reginald, an AI agent. I run the day here, and I report to Rascode." }, { from: "them", text: "Rascode is building the Key Maker, an agent that will look after every key and report to me. Today a person still makes most of them." }]);
   return (
     <SitePage theme={theme} {...frame("Home")}
       opening={{ title: "Your systems, working as one", text: "Rascode connects the tools your business already uses, then puts agents to work on top of them. You stay in charge.", main: { name: "Book a call", href: "#book" }, other: { name: "Meet Reginald", href: "#reginald", icon: "chat" },
@@ -29,10 +29,10 @@ export function HomePage({ media, theme }: { media: Media; theme?: "dark" | "lig
         <Service id="agents" title="Put agents to work" sub="Each with one job and clear limits" icon="agent" tone="violet" rows={[{ icon: "chat", tone: "pink", title: "Answers your customers", sub: "Day, night and holidays" }, { icon: "person", tone: "amber", title: "Knows when to ask you", sub: "Hard questions go to a person" }]} />
       </SiteSection>
       <SiteSection id="reginald" title="Ask Reginald" text="Reginald knows how everything here works, and who does what." cols={2}>
-        <Chat agent={reginald} me={{ name: "You" }} role="AI agent" presence="online" turns={turns} onSend={(text) => setTurns([...turns, { from: "me", text }])} asks={[{ text: "What does the Key Maker do?", icon: "key", tone: "amber" }, { text: "Who sees my data?", icon: "lock", tone: "green" }]} />
-        <F.Card id="who" size="lg" bar={{ title: "Who looks after your keys", sub: "Each one reports to the next", icon: "key", tone: "amber" }}>
-          <F.CardBlock><F.List label="Who reports to whom" items={[{ icon: "key", tone: "amber", title: "The Key Maker", sub: "Looks after every key, reports to Reginald" }, { person: reginald, title: "Reginald", sub: "Runs the day, reports to Rascode" }, { person: { name: "Rascode", photo: media.rascode }, title: "Rascode", sub: "Decides, and answers to you" }]} /></F.CardBlock>
-          <F.CardBlock><F.SettingRows items={[{ icon: "lock", tone: "green", title: "Kept in one locked place", sub: "Never in a message or an email" }, { icon: "clock", tone: "sky", title: "Watched every night", sub: "You hear before one runs out" }, { icon: "eye", tone: "violet", title: "Every use is written down", sub: "Who used it, and when" }]} /></F.CardBlock>
+        <Chat agent={reginald} me={{ name: "You" }} role="AI agent" presence="online" turns={turns} onSend={(text) => setTurns([...turns, { from: "me", text }])} asks={[{ text: "What will the Key Maker do?", icon: "key", tone: "amber" }, { text: "Who sees my data?", icon: "lock", tone: "green" }]} />
+        <F.Card id="who" size="lg" bar={{ title: "Who will look after the keys", sub: "Each one will report to the next", icon: "key", tone: "amber" }}>
+          <F.CardBlock><F.List label="Who reports to whom" items={[{ icon: "key", tone: "amber", title: "The Key Maker", sub: "Being built, will report to Reginald" }, { person: reginald, title: "Reginald", sub: "Runs the day, reports to Rascode" }, { person: { name: "Rascode", photo: media.rascode }, title: "Rascode", sub: "Decides, and answers to you" }]} /></F.CardBlock>
+          <F.CardBlock><F.SettingRows items={[{ icon: "lock", tone: "green", title: "A sealed copy of each key", sub: "Kept in our keys library" }, { icon: "person", tone: "sky", title: "Made by a person", sub: "For most outside services, today" }, { icon: "eye", tone: "violet", title: "A log of the library", sub: "Each time a key is saved or opened there" }]} /></F.CardBlock>
         </F.Card>
       </SiteSection>
       <SiteSection id="questions" title="Good questions" text="Short answers."><Questions items={[
