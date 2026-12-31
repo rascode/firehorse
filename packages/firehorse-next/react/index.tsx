@@ -38,7 +38,7 @@ export function Chip({ children, icon, end, tone, href, onPress, look, label }: 
   return onPress ? <button {...shared} type="button" onClick={onPress}>{inside}</button> : <span {...shared}>{inside}</span>;
 }
 
-export type Person = { name: string; photo?: string; status?: Status; /** An agent: with no photo of its own it shows the agent icon, never letters. */ agent?: boolean };
+export type Person = { name: string; photo?: string; status?: Status; /** An agent: with no photo of its own it shows the agent icon, never letters. */ agent?: boolean; /** An agent with no photo of its own: the mark of the model it runs on. */ mark?: string };
 /** Who does something: a person, or an agent and the person it acts for. */
 export type Who = Person & { actsFor?: Person };
 const initials = (n: string) => n.split(/\s+/).map((w) => w[0]).slice(0, 2).join("").toUpperCase();
@@ -48,11 +48,11 @@ export type AvatarProps = Person & {
   /** Small photo on the corner: the person this agent acts for. */ actsFor?: Person;
   /** True when the name is written right beside it. */ quiet?: boolean;
 };
-export function Avatar({ name, photo, status, size, shape, did, didTone, actsFor, agent, quiet }: AvatarProps) {
+export function Avatar({ name, photo, status, size, shape, did, didTone, actsFor, agent, mark, quiet }: AvatarProps) {
   const said = [name, status, actsFor && `acting for ${actsFor.name}`].filter(Boolean).join(", ");
   return (
-    <span className="fh-avatar" data-fh-size={size} data-fh-shape={shape} data-fh-presence={status} data-fh-kind={agent && !photo ? "agent" : undefined} {...(quiet ? { "aria-hidden": true } : { role: "img", "aria-label": said })}>
-      {photo && <img src={photo} alt="" />}{photo ? null : agent ? <Icon name="agent" /> : initials(name)}
+    <span className="fh-avatar" data-fh-size={size} data-fh-shape={shape} data-fh-presence={status} data-fh-kind={photo ? undefined : mark ? "mark" : agent ? "agent" : undefined} {...(quiet ? { "aria-hidden": true } : { role: "img", "aria-label": said })}>
+      {(photo ?? mark) && <img src={photo ?? mark} alt="" />}{photo || mark ? null : agent ? <Icon name="agent" /> : initials(name)}
       {did && <span className="fh-avatar__mark" data-fh-tone={didTone}><Icon name={did} /></span>}
       {actsFor && <span className="fh-avatar__mark">{actsFor.photo ? <img src={actsFor.photo} alt="" /> : initials(actsFor.name)}</span>}
     </span>
@@ -174,7 +174,7 @@ export function Checkbox({ label, on, name, value, shape, showLabel = true, onCh
 export function Swatch({ name, value, note, color }: { name: string; value: string; note?: string; color: string }) {
   return <figure className="fh-swatch" style={v({ "--fh-swatch-color": `var(--fh-${color})` })}><span className="fh-swatch__chip" aria-hidden="true" /><figcaption><span className="fh-swatch__name">{name}</span> <span className="fh-swatch__value">{value}</span>{note && <> <span className="fh-swatch__note">{note}</span></>}</figcaption></figure>;
 }
-export type LogoProps = { name: string; src: string; size?: "xs" | "lg"; shape?: "round"; look?: "mark"; quiet?: boolean };
+export type LogoProps = { name: string; src: string; size?: "sm" | "xs" | "lg"; shape?: "round"; look?: "mark"; quiet?: boolean };
 export function Logo({ name, src, size, shape, look, quiet }: LogoProps) {
   return <span className="fh-logo" data-fh-size={size} data-fh-shape={shape} data-fh-look={look}><img src={src} alt={quiet ? "" : name} /></span>;
 }
@@ -191,8 +191,8 @@ export function Photo({ src, alt, name, role, badges, state, stateTone, size, he
     </div>
   );
 }
-export function Drawing({ name, tone, label, labelIcon }: { name: DrawingName; tone?: Tone; label?: string; labelIcon?: IconName }) {
-  return <span className="fh-drawing" data-fh-tone={tone}><svg viewBox="0 0 220 170" aria-hidden="true" dangerouslySetInnerHTML={{ __html: drawings[name] }} />{label && <span className="fh-drawing__label"><Badge icon={labelIcon} tone={tone === "pink" ? undefined : tone}>{label}</Badge></span>}</span>;
+export function Drawing({ name, tone, label, labelIcon, size }: { name: DrawingName; tone?: Tone; label?: string; labelIcon?: IconName; /** fill: a large picture in place of a photo. sm: the mark of a small card, with nothing behind it. */ size?: "fill" | "sm" }) {
+  return <span className="fh-drawing" data-fh-tone={tone} data-fh-size={size}><svg viewBox="0 0 220 170" aria-hidden="true" dangerouslySetInnerHTML={{ __html: drawings[name] }} />{label && <span className="fh-drawing__label"><Badge icon={labelIcon} tone={tone === "pink" ? undefined : tone}>{label}</Badge></span>}</span>;
 }
 
 /* ---------- groups ---------- */
@@ -226,12 +226,12 @@ export function Name({ title, sub, person, logo, icon, iconTone, href, size, bad
   const inside = <>{person && <Avatar shape="square" size={size ? undefined : "lg"} {...person} name={title} quiet />}{logo && <Logo {...logo} name={title} quiet />}{icon && <Icon size="lg" name={icon} tone={iconTone} />}<span className="fh-name__words"><span className="fh-name__title">{title}</span>{sub && <span className="fh-name__sub">{sub}</span>}{badge && <span className="fh-name__badge">{badge}</span>}</span></>;
   return href ? <a className="fh-name" data-fh-size={size} href={href}>{inside}</a> : <span className="fh-name" data-fh-size={size}>{inside}</span>;
 }
-export type Fact = { icon: IconName; tone?: Tone; name?: string; value: ReactNode };
+export type Fact = { /** A company mark, in place of the icon. */ logo?: string; icon: IconName; tone?: Tone; name?: string; value: ReactNode };
 export function DataLine({ items }: { items: Fact[] }) {
   return <ul className="fh-data-line">{items.map((i, n) => <li key={n} data-fh-tone={i.tone}><Icon name={i.icon} />{i.name && <span className="fh-sr-only">{i.name}: </span>}{i.value}</li>)}</ul>;
 }
-export function Facts({ items }: { items: (Fact & { name: string })[] }) {
-  return <ul className="fh-facts">{items.map((i) => <li key={i.name} data-fh-tone={i.tone}><Icon name={i.icon} /><span className="fh-facts__name">{i.name}</span><span className="fh-facts__value">{i.value}</span></li>)}</ul>;
+export function Facts({ items, plain }: { items: (Fact & { name: string })[]; /** The value says enough by itself, such as "Claude Opus": its name is only read aloud. */ plain?: boolean }) {
+  return <ul className="fh-facts" data-fh-look={plain ? "plain" : undefined}>{items.map((i) => <li key={i.name} data-fh-tone={i.tone}>{i.logo ? <Logo name={i.name} src={i.logo} size="sm" look="mark" quiet /> : <Icon name={i.icon} />}<span className={plain ? "fh-sr-only" : "fh-facts__name"}>{i.name}</span><span className="fh-facts__value">{i.value}</span></li>)}</ul>;
 }
 export function SettingRows({ items, size }: { items: { icon: IconName; tone?: Tone; title: string; sub?: string; end?: ReactNode }[]; size?: "sm" }) {
   return <ul className="fh-rows" data-fh-size={size}>{items.map((i) => <li className="fh-rows__row" key={i.title} data-fh-tone={i.tone}><Icon name={i.icon} /><span className="fh-rows__words"><span className="fh-rows__title">{i.title}</span>{i.sub && <span className="fh-rows__sub">{i.sub}</span>}</span>{i.end && <span className="fh-rows__end">{i.end}</span>}</li>)}</ul>;
@@ -294,6 +294,7 @@ export type LeadCardProps = {
   /** Text, or what stands in its place while it loads or when it is not known. A zero is an answer: write "0". */ figure: string | "loading" | { unknown: string };
   label?: string; progress?: { value: number; max?: number; label: string }; chart?: ReactNode; rows?: LeadRow[];
 };
+const CardRows = ({ rows }: { rows: LeadRow[] }) => <ul className="fh-card__rows">{rows.map((r, n) => <li className="fh-card__row" key={`${n}-${r.text}`}>{r.tick && <Checkbox label={r.tick.label} shape="round" showLabel={false} onChange={r.tick.onChange} />}{r.who && <Avatar {...r.who} status={undefined} size="sm" shape="square" />}{r.logo ? <Logo name={r.text} src={r.logo} size="xs" quiet /> : r.icon && <Icon name={r.icon} tone={r.tone} />}{r.href ? <a className="fh-card__row-text" href={r.href}>{r.text}</a> : <span className="fh-card__row-text">{r.text}</span>}{r.meta && <span className="fh-card__row-meta" data-fh-late={r.late ? "" : undefined}>{r.meta}</span>}{r.action}</li>)}</ul>;
 export function LeadCard({ id, title, sub, person, icon, tone, figure, label, progress, chart, rows }: LeadCardProps) {
   return (
     <article className="fh-card" data-fh-tone={tone} aria-labelledby={id}>
@@ -305,7 +306,7 @@ export function LeadCard({ id, title, sub, person, icon, tone, figure, label, pr
         {label && <p className="fh-card__label">{label}</p>}
         {chart && <div className="fh-card__aside">{chart}</div>}
       </div>
-      {rows && <ul className="fh-card__rows">{rows.map((r, n) => <li className="fh-card__row" key={`${n}-${r.text}`}>{r.tick && <Checkbox label={r.tick.label} shape="round" showLabel={false} onChange={r.tick.onChange} />}{r.who && <Avatar {...r.who} status={undefined} size="sm" shape="square" />}{r.logo ? <Logo name={r.text} src={r.logo} size="xs" quiet /> : r.icon && <Icon name={r.icon} tone={r.tone} />}{r.href ? <a className="fh-card__row-text" href={r.href}>{r.text}</a> : <span className="fh-card__row-text">{r.text}</span>}{r.meta && <span className="fh-card__row-meta" data-fh-late={r.late ? "" : undefined}>{r.meta}</span>}{r.action}</li>)}</ul>}
+      {rows && <CardRows rows={rows} />}
     </article>
   );
 }
@@ -343,6 +344,38 @@ export function AgentCard({ id, name, role, photo, status, shift, onBoard, chat,
         {trial && <div className="fh-card__under"><ProgressSteps done={trial.day} of={trial.of} label={trial.label} tone="amber" /></div>}
         {renews && <div className="fh-card__under">{renews}</div>}
         {actions && <div className="fh-card__under"><ActionRow look="even">{actions}</ActionRow></div>}</div>
+    </article>
+  );
+}
+/** The picture at the top of an agent: its photo, or its drawing when it has none. */
+export type AgentPicture = { photo: string } | { drawing: DrawingName; tone?: Tone };
+const picture = (p: AgentPicture, block: string) => ("photo" in p ? <img className={block} src={p.photo} alt="" /> : <span className={block}><Drawing name={p.drawing} tone={p.tone} size="fill" /></span>);
+export type AgentFacts = (Fact & { name: string })[];
+/** What an agent has used against what it may use. A budget always says its period and when it starts over. */
+export type AgentSpending = { title: string; spent: string; of?: string; percent?: number; note: string; tone?: Tone; foot?: Fact[] };
+/** One agent of the team, in Helm: who it is and what it runs on, then titled groups of facts, then its spending. */
+export function AgentRecordCard({ id, name, role, href, picture: top, who, status, runs, groups, spending }: { id: string; name: string; role: string; href?: string; picture: AgentPicture; /** Its photo or its model's mark, with the dot that says if it is here. */ who: Omit<AvatarProps, "name">; status: { name: string; tone?: BadgeProps["tone"] }; /** The model and where it runs. */ runs: AgentFacts; groups: { title: string; icon: IconName; tone?: Tone; facts: AgentFacts }[]; spending?: AgentSpending }) {
+  const title = (t: string, icon: IconName, tone?: Tone) => <h4 className="fh-card__group"><Icon name={icon} tone={tone} />{t}</h4>;
+  return (
+    <article className="fh-card" data-fh-version="portrait" aria-labelledby={id}>
+      {picture(top, "fh-card__media")}
+      <div className="fh-card__body"><div className="fh-card__person"><Avatar size="3xl" shape="square" {...who} name={name} quiet /><div><h3 className="fh-card__name" id={id}>{href ? <a href={href}>{name}</a> : name}</h3><p className="fh-card__sub">{role}</p></div><Badge tone={status.tone}>{status.name}</Badge></div><Facts items={runs} plain /></div>
+      {groups.map((g) => <div className="fh-card__body" key={g.title}>{title(g.title, g.icon, g.tone)}<Facts items={g.facts} /></div>)}
+      {spending && <div className="fh-card__body" data-fh-place="foot">{title(spending.title, "money", "green")}
+        <p className="fh-card__spent"><strong>{spending.spent}</strong>{spending.of && <>of <strong>{spending.of}</strong></>}{spending.percent !== undefined && <span>{Math.round(spending.percent)}%</span>}</p>
+        {spending.percent !== undefined && <Progress value={spending.percent} label={`${spending.spent} of ${spending.of}`} tone={spending.tone ?? "green"} />}
+        <p className="fh-card__note"><Icon name="calendar" size="sm" />{spending.note}</p>
+        {spending.foot && <div className="fh-card__edge"><DataLine items={spending.foot} /></div>}</div>}
+    </article>
+  );
+}
+/** One thing that happened, or one person who matters here: a small drawing or a wide photo, what it is, and two rows that act. */
+export function MomentCard({ id, photo, drawing, tone, badge, kind, title, text, rows }: { id: string; photo?: string; drawing?: DrawingName; tone?: Tone; badge?: ReactNode; kind: string; title: string; text?: string; rows: LeadRow[] }) {
+  return (
+    <article className="fh-card" data-fh-version="moment" aria-labelledby={id}>
+      {photo && <div className="fh-card__wide"><img src={photo} alt="" />{badge}</div>}
+      <div className="fh-card__body">{!photo && <div className="fh-card__headline">{drawing && <Drawing name={drawing} tone={tone} size="sm" />}{badge}</div>}<p className="fh-card__kind">{kind}</p><h3 className="fh-card__title" id={id}>{title}</h3>{text && <p className="fh-card__sub">{text}</p>}</div>
+      <CardRows rows={rows} />
     </article>
   );
 }
@@ -489,8 +522,17 @@ export type PageHeaderProps = {
   about?: ReactNode; facts?: HeadFact[]; progress?: ReactNode;
   /** In place of the plain title: an EditText with the same words. */ heading?: ReactNode;
   /** Who works on it, large, in place of the icon. */ faces?: Who[]; /** Who does it, first on the line of facts: a WhoPicker, with words above and below. */ doer?: { title: string; pick: ReactNode; note?: string };
+  /** An agent's own page: a large picture, then who it is, then what it runs on, as three blocks on one gray. `about` is what it does. */
+  agent?: { picture: AgentPicture; who: Omit<AvatarProps, "name">; /** Chips, or the box where a person asks it something. */ foot?: ReactNode; runs: { title: string; icon: IconName; tone?: Tone; logo?: string; sub?: Fact[]; facts: AgentFacts } };
 };
-export function PageHeader({ title, sub, icon, photo, badges, actions, about, facts, progress, heading, faces, doer }: PageHeaderProps) {
+export function PageHeader({ title, sub, icon, photo, badges, actions, about, facts, progress, heading, faces, doer, agent }: PageHeaderProps) {
+  if (agent) return (
+    <header className="fh-page-header" data-fh-look="agent">{picture(agent.picture, "fh-page-header__picture")}
+      <div className="fh-page-header__block"><div className="fh-page-header__top"><Avatar size="head" shape="square" {...agent.who} name={title} quiet /><div className="fh-page-header__main"><h1 className="fh-page-header__title">{heading ?? title}</h1>{sub && <p className="fh-page-header__sub">{sub}</p>}</div>{badges && <div className="fh-page-header__meta">{badges}</div>}</div>
+        {about && <div className="fh-page-header__about">{about}</div>}{agent.foot && <div className="fh-page-header__foot">{agent.foot}</div>}{actions && <div className="fh-page-header__side"><ActionRow>{actions}</ActionRow></div>}</div>
+      <div className="fh-page-header__block"><TitleBar title={agent.runs.title} {...(agent.runs.logo ? { logo: { src: agent.runs.logo, size: "sm" as const, look: "mark" as const } } : { icon: agent.runs.icon, tone: agent.runs.tone })} level={2} />{agent.runs.sub && <div className="fh-page-header__home"><DataLine items={agent.runs.sub} /></div>}<Facts items={agent.runs.facts} /></div>
+    </header>
+  );
   const detail = about !== undefined || facts || progress || faces || doer;
   return (
     <header className="fh-page-header" data-fh-look={detail ? "detail" : undefined}>{faces ? <div className="fh-page-header__faces"><AvatarStack people={faces} size="head" shape="square" /></div> : (icon || photo) && <span className="fh-page-header__icon" aria-hidden="true">{photo ? <img src={photo} alt="" /> : <Icon name={icon!} />}</span>}<div className="fh-page-header__main"><h1 className="fh-page-header__title">{heading ?? title}</h1>{sub && <p className="fh-page-header__sub">{sub}</p>}</div>
@@ -507,7 +549,7 @@ export function PageHeader({ title, sub, icon, photo, badges, actions, about, fa
 /** The bands of a page, one under another, with the same gap everywhere. The page layouts use it. */
 export function PageStack({ children }: { children: ReactNode }) { return <div className="fh-page-stack">{children}</div>; }
 /** One titled part of a page. `framed` puts cards that belong together on one gray. */
-export function Band({ title, intro, cols, framed, bar, phone, children }: { title?: ReactNode; intro?: { title: string; text: ReactNode }; cols?: 2 | 3 | 4 | 5 | "wide-side"; framed?: boolean; bar?: ReactNode; /** On a phone the cards lie side by side and a thumb moves them. */ phone?: "swipe"; children: ReactNode }) {
+export function Band({ title, intro, cols, framed, bar, phone, children }: { title?: ReactNode; intro?: { title: string; text: ReactNode }; cols?: 2 | 3 | 4 | 5 | "wide-side" | /** A person first, as wide as the picture above, then four. */ "agent"; framed?: boolean; bar?: ReactNode; /** On a phone the cards lie side by side and a thumb moves them. */ phone?: "swipe"; children: ReactNode }) {
   const items = <div className="fh-band__items" data-fh-cols={cols} data-fh-phone={phone} {...(phone ? { role: "group", "aria-label": "Key figures", tabIndex: 0 } : {})}>{children}</div>;
   return <section className="fh-band">{intro && <div className="fh-band__intro"><h2>{intro.title}</h2><p>{intro.text}</p></div>}{title}{framed ? <div className="fh-band__frame">{bar && <div className="fh-band__bar">{bar}</div>}{items}</div> : items}</section>;
 }

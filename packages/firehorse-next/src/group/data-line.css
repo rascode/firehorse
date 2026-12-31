@@ -8,4 +8,5 @@
   .fh-facts > li + li { border-block-start: 1px dashed var(--fh-color-hairline); }
   .fh-facts__name { color: var(--fh-color-muted); }
   .fh-facts__value { margin-inline-start: auto; font-weight: var(--fh-weight-semibold); text-align: end; font-variant-numeric: tabular-nums; }
+  .fh-facts[data-fh-look="plain"] .fh-facts__value { margin-inline-start: 0; font-weight: var(--fh-weight-medium); text-align: start; }
 }

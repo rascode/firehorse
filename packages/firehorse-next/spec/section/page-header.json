@@ -22,7 +22,12 @@
     "fh-page-header__about",
     "fh-page-header__facts",
     "fh-page-header__people",
-    "fh-page-header__faces"
+    "fh-page-header__faces",
+    "fh-page-header__picture",
+    "fh-page-header__block",
+    "fh-page-header__home",
+    "fh-page-header__top",
+    "fh-page-header__foot"
   ],
   "tokens": {},
   "css": "src/section/page-header.css"

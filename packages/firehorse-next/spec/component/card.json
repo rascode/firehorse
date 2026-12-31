@@ -39,7 +39,14 @@
     "fh-card__price",
     "fh-card__period",
     "fh-card__under",
-    "fh-card__unknown"
+    "fh-card__unknown",
+    "fh-card__person",
+    "fh-card__group",
+    "fh-card__spent",
+    "fh-card__note",
+    "fh-card__edge",
+    "fh-card__wide",
+    "fh-card__kind"
   ],
   "tokens": {
     "--fh-card-tone": {

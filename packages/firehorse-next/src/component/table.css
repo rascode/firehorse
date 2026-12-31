@@ -10,6 +10,10 @@
   .fh-table__cell[data-fh-kind="mono"] { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: var(--fh-text-xs); color: var(--fh-color-muted); }
   .fh-table__cell[data-fh-kind="muted"] { color: var(--fh-color-muted); }
   .fh-table__cell[data-fh-kind="progress"] { font-variant-numeric: tabular-nums; font-size: var(--fh-text-xs); color: var(--fh-color-muted); }
+  .fh-table__used { display: grid; gap: var(--fh-space-2); min-inline-size: 9rem; }
+  .fh-table__used > span { display: flex; align-items: baseline; gap: var(--fh-space-1); font-size: var(--fh-text-xs); color: var(--fh-color-muted); }
+  .fh-table__used strong { font-size: var(--fh-text-sm); font-weight: var(--fh-weight-semibold); color: var(--fh-color-text); }
+  .fh-table__used small { font-size: inherit; }
   .fh-table__bar { display: grid; grid-template-columns: minmax(4rem, 1fr) 2.25rem; align-items: center; gap: var(--fh-space-3); min-inline-size: 8rem; }
   .fh-table__name { display: inline-flex; align-items: center; gap: var(--fh-space-3); }
   .fh-table__tile { margin-block: -0.125rem; --_tone: var(--fh-table-tone, var(--fh-color-sky)); flex: none; display: grid; place-items: center; color: var(--_tone); }

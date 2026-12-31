@@ -1,20 +1,21 @@
 "use client";
 // Many of one thing. A page gives the things once, and the piece shows them as a table, cards, lanes or a timeline.
-import { useState, type ReactNode } from "react";
+import { Fragment, useState, type ReactNode } from "react";
 import { ActionRow, Avatar, AvatarStack, Badge, Band, Button, Card, CardBlock, Checkbox, Chip, Count, DataLine, Facts, Icon, Logo, Name, Progress, ProgressSteps, SearchBox, SegmentedControl, State, type BadgeProps, type Fact, type IconName, type Tone, type Who } from "./index";
 
 /** A record named in a cell: its photo, mark or icon, then its name, which opens it. */
-export type CellLink = { name: string; href?: string; who?: Who; logo?: string; icon?: IconName; tone?: Tone; /** Opens outside Helm. */ away?: boolean };
+export type CellLink = { name: string; href?: string; who?: Who; logo?: string; /** A model's or tool's own mark, with nothing behind it. */ mark?: string; icon?: IconName; tone?: Tone; /** Opens outside Helm. */ away?: boolean };
 /**
  * What stands in a cell. Words get the icon of their column, so no cell is bare text. Or: words and a quieter word, red when late; who does it;
  * how far along it is, null when nobody measures it; one other record; a few chips; or nothing yet, said quietly.
  */
-export type Cell = ReactNode | { main: string; sub?: string; late?: boolean; icon?: IconName; tone?: Tone } | { who: Who | Who[]; sub?: string } | { done: number | null; tone?: Tone } | { to: CellLink } | { chips: (Omit<CellLink, "who"> & { /** A state: a dot, no icon. */ dot?: BadgeProps["tone"] })[]; none?: string } | { none: string };
+export type Cell = ReactNode | { main: string; sub?: string; late?: boolean; icon?: IconName; tone?: Tone } | { who: Who | Who[]; sub?: string } | { done: number | null; tone?: Tone } | { /** Used against what may be used: "$17.99 of $50". Without a limit, only what was used and what the missing limit is called. */ used: string; of?: string; percent?: number; none?: string; tone?: Tone } | { to: CellLink } | { chips: (Omit<CellLink, "who"> & { /** A state: a dot, no icon. */ dot?: BadgeProps["tone"] })[]; none?: string } | { none: string };
 export type Item = {
   id: string; title: string; sub?: string; icon?: IconName; tone?: Tone; /** A company mark, in place of the icon. */ logo?: string; href?: string;
   status?: { name: string; tone?: BadgeProps["tone"] }; people?: Who[]; /** Percent. */ done?: number; when?: string; late?: boolean;
   /** For the table: what stands under each column. */ cells?: Record<string, Cell>;
   /** For cards. */ facts?: (Fact & { name: string })[]; /** For cards: the big number, and pieces done of all. */ figure?: string; steps?: { done: number; of: number; name: string }; /** For groups and lanes. */ group?: string; lane?: string;
+  /** For cards: the page draws its own card from the library, such as AgentRecordCard. */ card?: ReactNode;
   /** For the timeline: the first and last day, counted from 0. */ days?: [number, number]; note?: string;
 };
 export type Column = { key: string; name: string; kind?: "money" | "num" | "mono" | "muted" | "progress"; /** Stays on a phone. Only the name and the status do otherwise. */ phone?: boolean; /** What this column is about, in front of its words. */ icon?: IconName; tone?: Tone };
@@ -34,11 +35,12 @@ function cell(c: Cell, at?: Column): ReactNode {
   const own = (icon?: IconName, tone?: Tone) => (icon ?? at?.icon) && <Icon name={(icon ?? at?.icon)!} size="sm" tone={tone ?? at?.tone} />;
   if (typeof c === "string" || typeof c === "number") return c === "" ? null : at?.icon ? <span className="fh-table__said">{own()}{c}</span> : c;
   if (!c || typeof c !== "object") return c as ReactNode;
-  if ("none" in c && !("chips" in c)) return <span className="fh-table__said" data-fh-none="">{c.none}</span>;
+  if ("none" in c && !("chips" in c) && !("used" in c)) return <span className="fh-table__said" data-fh-none="">{c.none}</span>;
   if ("main" in c) return <span className="fh-table__said">{own(c.icon, c.tone)}{c.main}{c.sub && <small data-fh-late={c.late ? "" : undefined}>{c.sub}</small>}</span>;
   if ("who" in c) return Array.isArray(c.who) ? <AvatarStack people={c.who} shape="square" size="lg" /> : <span className="fh-table__who"><Name title={c.who.name} sub={c.sub ?? (c.who.actsFor && `for ${c.who.actsFor.name}`)} person={c.who} size="sm" /></span>;
   if ("done" in c) return c.done === null ? <span className="fh-table__said" data-fh-none="">Not measured</span> : <span className="fh-table__bar"><Progress value={c.done} label={`${Math.round(c.done)}% done`} tone={c.tone} /><span>{Math.round(c.done)}%</span></span>;
-  if ("to" in c) { const t = c.to; return <span className="fh-table__said">{t.who ? <Avatar {...t.who} status={undefined} size="sm" shape="square" quiet /> : t.logo ? <Logo name={t.name} src={t.logo} size="xs" quiet /> : own(t.icon, t.tone)}{t.href ? <a href={t.href} {...(t.away ? { target: "_blank", rel: "noreferrer" } : {})}>{t.name}{t.away && <span className="fh-sr-only"> (opens in a new tab)</span>}</a> : t.name}</span>; }
+  if ("used" in c) return <span className="fh-table__used"><span><strong>{c.used}</strong>{c.of ? <>of <strong>{c.of}</strong></> : c.none && <small>{c.none}</small>}</span>{c.percent !== undefined && <Progress value={c.percent} label={`${c.used} of ${c.of}`} tone={c.tone ?? "green"} />}</span>;
+  if ("to" in c) { const t = c.to; return <span className="fh-table__said">{t.who ? <Avatar {...t.who} status={undefined} size="sm" shape="square" quiet /> : t.mark ? <Logo name={t.name} src={t.mark} size="sm" look="mark" quiet /> : t.logo ? <Logo name={t.name} src={t.logo} size="xs" quiet /> : own(t.icon, t.tone)}{t.href ? <a href={t.href} {...(t.away ? { target: "_blank", rel: "noreferrer" } : {})}>{t.name}{t.away && <span className="fh-sr-only"> (opens in a new tab)</span>}</a> : t.name}</span>; }
   if ("chips" in c) {
     if (!c.chips.length) return <span className="fh-table__said" data-fh-none="">{c.none ?? "None"}</span>;
     const shown = c.chips.length > MANY + 1 ? c.chips.slice(0, MANY) : c.chips, rest = c.chips.slice(shown.length);
@@ -55,7 +57,7 @@ export function Collection(p: CollectionProps) {
   const find = words.trim().toLowerCase();
   const items = p.onSearch || !find ? p.items : p.items.filter((i) => `${i.title} ${i.sub ?? ""} ${i.group ?? ""}`.toLowerCase().includes(find));
   const pick = (ids: string[], yes: boolean) => setOn((was) => (yes ? [...new Set([...was, ...ids])] : was.filter((id) => !ids.includes(id))));
-  const shown = { Table: () => <TableView {...p} items={items} on={on} pick={pick} />, Cards: () => <Band cols={3}>{items.map((i) => <ItemCard key={i.id} item={i} />)}</Band>, Lanes: () => <LanesView {...p} items={items} />, Timeline: () => <TimelineView {...p} items={items} /> };
+  const shown = { Table: () => <TableView {...p} items={items} on={on} pick={pick} />, Cards: () => <Band cols={items.some((i) => i.card) ? 4 : 3}>{items.map((i) => i.card ? <Fragment key={i.id}>{i.card}</Fragment> : <ItemCard key={i.id} item={i} />)}</Band>, Lanes: () => <LanesView {...p} items={items} />, Timeline: () => <TimelineView {...p} items={items} /> };
   return (
     <section className="fh-collection" data-fh-look={view === "Table" ? undefined : "open"} aria-label={p.what}>
       <div className="fh-collection__bar"><SearchBox label={`Search ${p.what}`} onChange={(w) => { setWords(w); p.onSearch?.(w); }} />

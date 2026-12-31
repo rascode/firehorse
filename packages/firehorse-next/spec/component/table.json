@@ -27,7 +27,8 @@
     "fh-table__chips",
     "fh-table__open",
     "fh-table__bar",
-    "fh-table__who"
+    "fh-table__who",
+    "fh-table__used"
   ],
   "tokens": {
     "--fh-table-tone": {

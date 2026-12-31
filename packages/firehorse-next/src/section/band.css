@@ -11,6 +11,7 @@
   .fh-band__items[data-fh-cols="3"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .fh-band__items[data-fh-cols="4"] { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .fh-band__items[data-fh-cols="5"] { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .fh-band__items[data-fh-cols="agent"] { grid-template-columns: 18.75rem repeat(4, minmax(0, 1fr)); }
   .fh-band__items[data-fh-cols="wide-side"] { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
   /* framed: the cards belong together, so they sit close on one gray */
   .fh-band__frame { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--fh-space-3); padding: var(--fh-space-2); border-radius: var(--fh-radius-frame); background: var(--fh-color-surface); }
@@ -26,6 +27,7 @@
   .fh-band__lead > :last-child:not(:is(h2, p)) { margin-block-start: auto; padding-block-start: var(--fh-space-6); }
   @container (max-width: 64rem) {
     .fh-band__items[data-fh-cols="4"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .fh-band__items[data-fh-cols="agent"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .fh-band__items[data-fh-cols="5"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .fh-band__items:is([data-fh-cols="2"], [data-fh-cols="3"], [data-fh-cols="wide-side"]) { grid-template-columns: minmax(0, 1fr); }
   }

@@ -33,6 +33,8 @@
   /* record card: a title bar, gray blocks and an action row, any number of blocks */
   .fh-card__bar { padding: var(--fh-space-4) var(--fh-space-4) 0; }
   .fh-card__block { margin: var(--fh-space-3) var(--fh-space-3) 0; padding: var(--fh-space-1) 0.875rem; border-radius: var(--fh-radius-inner); background: var(--fh-color-surface); --fh-avatar-ring: var(--fh-color-surface); }
+  /* figures, a bar or words keep the same room above as beside them; a list brings its own */
+  .fh-card__block:not([data-fh-look]):not(:has(> :is(ul, ol))) { padding-block: 0.875rem; }
   .fh-card__block[data-fh-look="flush"] { padding: 0; overflow: clip; }
   .fh-card__block[data-fh-look="quote"] { padding: var(--fh-space-3) 0.875rem; font-size: var(--fh-text-md); line-height: 1.45; color: var(--fh-color-muted); text-wrap: pretty; }
   .fh-card__plain { padding: var(--fh-space-3) var(--fh-space-4) 0; }
@@ -60,6 +62,28 @@
   .fh-card__footer { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--fh-space-2); margin: auto 0 0; padding-block-start: var(--fh-space-4); }
   .fh-card__price { font-family: var(--fh-font-head); font-size: var(--fh-text-title); font-weight: var(--fh-weight-head); line-height: 1; letter-spacing: var(--fh-tracking-title); }
   .fh-card__period { font-size: var(--fh-text-xs); line-height: 1; color: var(--fh-color-muted); }
+  /* an agent of the team: who it is, then titled groups of facts, then its spending */
+  .fh-card__person { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--fh-space-3); padding-block-end: var(--fh-space-3); border-block-end: 1px dashed var(--fh-color-hairline); }
+  .fh-card__person .fh-card__sub { margin-block-start: 0.125rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .fh-card[data-fh-version="portrait"] > .fh-card__body:has(> .fh-card__person, > .fh-card__group) { flex: none; padding-block-end: var(--fh-space-2); }
+  .fh-card__group { display: flex; align-items: center; gap: var(--fh-space-2); margin: 0 0 var(--fh-space-2); padding-block-end: var(--fh-space-3); border-block-end: 1px dashed var(--fh-color-hairline); font-family: var(--fh-font-head); font-size: var(--fh-text-md); font-weight: var(--fh-weight-head); line-height: 1.2; letter-spacing: var(--fh-tracking-title); }
+  .fh-card__group:not(:has(+ ul)) { margin: 0 0 var(--fh-space-3); padding: 0; border: 0; }
+  .fh-card__group:has(+ ul) { margin-block-end: 0; }
+  .fh-card[data-fh-version="portrait"] > .fh-card__body[data-fh-place="foot"] { margin-block-start: auto; padding-block-end: 0; }
+  .fh-card__spent { display: flex; align-items: baseline; gap: var(--fh-space-2); margin: 0 0 var(--fh-space-3); font-size: var(--fh-text-xs); color: var(--fh-color-muted); }
+  .fh-card__spent strong { font-family: var(--fh-font-head); font-size: var(--fh-text-title); font-weight: var(--fh-weight-head); line-height: 1; letter-spacing: var(--fh-tracking-title); color: var(--fh-color-text); }
+  .fh-card__spent span { margin-inline-start: auto; }
+  .fh-card__note { display: flex; align-items: center; gap: var(--fh-space-2); margin: var(--fh-space-3) 0; font-size: var(--fh-text-xs); line-height: 1.35; color: var(--fh-color-muted); }
+  .fh-card__edge { margin: var(--fh-space-2) calc(-1 * var(--fh-space-4)) 0; padding: var(--fh-space-3) var(--fh-space-4); border-block-start: 1px dashed var(--fh-color-hairline); }
+  .fh-card__edge > ul { justify-content: space-between; }
+  /* moment: one thing that happened, or one person */
+  .fh-card[data-fh-version="moment"] > .fh-card__body { display: flex; flex-direction: column; padding: var(--fh-space-4); background: none; }
+  .fh-card__wide { position: relative; block-size: 7.25rem; }
+  .fh-card__wide > img { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; object-position: 50% 35%; }
+  .fh-card__wide > :not(img) { position: absolute; inset: var(--fh-space-3) auto auto var(--fh-space-3); }
+  .fh-card[data-fh-version="moment"] .fh-card__headline { align-items: flex-start; margin-block-end: var(--fh-space-3); }
+  .fh-card__kind { margin: 0 0 0.1875rem; font-size: var(--fh-text-xs); line-height: 1.35; color: var(--fh-color-muted); }
+  .fh-card[data-fh-version="moment"] .fh-card__row { padding-inline: var(--fh-space-4); }
   .fh-card__under { margin-block-start: var(--fh-space-3); }
   /* add: an empty place that invites one more */
   .fh-card[data-fh-version="add"] { gap: var(--fh-space-4); padding: var(--fh-space-6); background: none; border: 1px dashed color-mix(in oklab, var(--fh-color-text) 30%, transparent); border-radius: var(--fh-radius-frame); font-size: var(--fh-text-sm); --fh-avatar-ring: var(--fh-color-bg); }
