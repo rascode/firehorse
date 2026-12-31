@@ -22,6 +22,7 @@
   .fh-table__file > svg { inline-size: 1rem; block-size: 1rem; }
   .fh-table__cell[data-fh-kind="money"] { font-weight: var(--fh-weight-semibold); text-align: end; }
   .fh-table thead th[data-fh-kind] { text-align: end; }
+  .fh-table :is(thead th[data-fh-kind], .fh-table__cell:is([data-fh-kind="num"], [data-fh-kind="money"])):not(:last-child) { padding-inline-end: var(--fh-space-6); }
   .fh-table__row[data-fh-state="picked"] > * { background: var(--fh-color-soft); }
   .fh-table__row:hover > * { background: var(--fh-color-soft); }
   .fh-table__group > * { padding: var(--fh-space-2) var(--fh-space-3) var(--fh-space-2) 0; background: var(--fh-color-surface); font-weight: var(--fh-weight-semibold); }

@@ -10,7 +10,7 @@ export type Item = {
   /** For cards. */ facts?: (Fact & { name: string })[]; /** For groups and lanes. */ group?: string; lane?: string;
   /** For the timeline: the first and last day, counted from 0. */ days?: [number, number]; note?: string;
 };
-export type Column = { key: string; name: string; kind?: "money" | "num"; /** Stays on a phone. Only the name and the status do otherwise. */ phone?: boolean };
+export type Column = { key: string; name: string; kind?: "money" | "num" | "mono" | "muted"; /** Stays on a phone. Only the name and the status do otherwise. */ phone?: boolean };
 export type View = "Table" | "Cards" | "Lanes" | "Timeline";
 export type CollectionProps = {
   /** What these are, such as "clients". */ what: string; items: Item[]; columns?: Column[]; lanes?: { name: string; tone: Tone }[]; timeline?: { days: string[] };
@@ -45,20 +45,24 @@ export function Collection(p: CollectionProps) {
   );
 }
 
-function TableView({ what, items, columns = [], groups, picked, on, pick }: CollectionProps & { on: string[]; pick: (ids: string[], yes: boolean) => void }) {
+/** A short table inside a card: no search, no views. It goes in a CardBlock with the flush look. */
+export function CardTable({ first, ...p }: Pick<CollectionProps, "what" | "items" | "columns" | "groups"> & { /** Heading of the first column. */ first: string }) { return <TableView {...p} first={first} on={[]} pick={() => {}} />; }
+
+const right = (kind: Column["kind"]) => (kind === "money" || kind === "num" ? kind : undefined);
+function TableView({ what, first = "Name", items, columns = [], groups, picked, on, pick }: Pick<CollectionProps, "what" | "items" | "columns" | "groups" | "picked"> & { first?: string; on: string[]; pick: (ids: string[], yes: boolean) => void }) {
   const names = [...new Set(items.map((i) => i.group ?? ""))];
-  const status = items.some((i) => i.status), all = items.every((i) => on.includes(i.id));
+  const status = items.some((i) => i.status), opens = items.some((i) => i.href), all = items.every((i) => on.includes(i.id));
   const wide = 1 + (picked ? 1 : 0) + (status ? 1 : 0);
   return (
     <div className="fh-table__wrap" data-fh-look="plain" tabIndex={0} role="region" aria-label={`Table of ${what}`}><table className="fh-table">
-      <thead><tr>{picked && <th scope="col"><Checkbox key={String(all)} label={`Pick all ${what}`} showLabel={false} on={all} onChange={(yes) => pick(items.map((i) => i.id), yes)} /></th>}<th scope="col">Name</th>{status && <th scope="col">Status</th>}{columns.map((c) => <th scope="col" key={c.key} data-fh-kind={c.kind} data-fh-phone={c.phone ? undefined : "hide"}>{c.name}</th>)}<th scope="col" data-fh-phone="hide"><span className="fh-sr-only">Open</span></th></tr></thead>
+      <thead><tr>{picked && <th scope="col"><Checkbox key={String(all)} label={`Pick all ${what}`} showLabel={false} on={all} onChange={(yes) => pick(items.map((i) => i.id), yes)} /></th>}<th scope="col">{first}</th>{status && <th scope="col">Status</th>}{columns.map((c) => <th scope="col" key={c.key} data-fh-kind={right(c.kind)} data-fh-phone={c.phone ? undefined : "hide"}>{c.name}</th>)}{opens && <th scope="col" data-fh-phone="hide"><span className="fh-sr-only">Open</span></th>}</tr></thead>
       {names.map((g) => <tbody key={g}>
-        {g && <tr className="fh-table__group"><th scope="rowgroup" colSpan={wide}>{g} <span className="fh-table__rel">{items.filter((i) => i.group === g).length}</span></th>{columns.map((c) => <td key={c.key} className="fh-table__cell" data-fh-kind={c.kind} data-fh-phone={c.phone ? undefined : "hide"}>{groups?.[g]?.column === c.key && groups[g]!.value}</td>)}<td data-fh-phone="hide" /></tr>}
+        {g && <tr className="fh-table__group"><th scope="rowgroup" colSpan={wide}>{g} <span className="fh-table__rel">{items.filter((i) => i.group === g).length}</span></th>{columns.map((c) => <td key={c.key} className="fh-table__cell" data-fh-kind={c.kind} data-fh-phone={c.phone ? undefined : "hide"}>{groups?.[g]?.column === c.key && groups[g]!.value}</td>)}{opens && <td data-fh-phone="hide" />}</tr>}
         {items.filter((i) => (i.group ?? "") === g).map((i) => { const is = on.includes(i.id); return (
           <tr className="fh-table__row" key={i.id} data-fh-state={is ? "picked" : undefined}>{picked && <td className="fh-table__cell"><Checkbox key={String(is)} label={`Pick ${i.title}`} showLabel={false} on={is} onChange={(yes) => pick([i.id], yes)} /></td>}
             <th scope="row"><Name title={i.title} sub={i.sub} icon={i.icon} iconTone={i.tone} logo={i.logo ? { src: i.logo } : undefined} person={i.icon || i.logo ? undefined : i.people?.[0]} size="sm" href={i.href} /></th>{status && <td className="fh-table__cell">{i.status && <Badge tone={i.status.tone}>{i.status.name}</Badge>}</td>}
             {columns.map((c) => <td className="fh-table__cell" key={c.key} data-fh-kind={c.kind} data-fh-phone={c.phone ? undefined : "hide"}>{cell(i.cells?.[c.key])}</td>)}
-            <td className="fh-table__cell" data-fh-kind="action">{i.href && <Button look="soft" size="xs" end="right" href={i.href} label={`Open ${i.title}`}>Open</Button>}</td></tr>); })}</tbody>)}
+            {opens && <td className="fh-table__cell" data-fh-kind="action">{i.href && <Button look="soft" size="xs" end="right" href={i.href} label={`Open ${i.title}`}>Open</Button>}</td>}</tr>); })}</tbody>)}
     </table></div>
   );
 }

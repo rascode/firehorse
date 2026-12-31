@@ -13,6 +13,7 @@
   .fh-page-header:not(:has(.fh-page-header__icon)) { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "main side" "meta meta" "progress progress"; align-items: start; }
   .fh-page-header:not(:has(.fh-page-header__icon)) .fh-page-header__side { grid-row: 1; align-self: start; flex-direction: row; }
   .fh-page-header:not(:has(.fh-page-header__meta, .fh-page-header__progress)) { row-gap: 0; }
+  @container (max-width: 40rem) { .fh-page-header:has(.fh-page-header__side) { row-gap: var(--fh-space-3); } }
   @container (max-width: 40rem) { .fh-page-header:not(:has(.fh-page-header__icon)) { grid-template-columns: minmax(0, 1fr); grid-template-areas: "main" "side" "meta" "progress"; row-gap: var(--fh-space-3); } .fh-page-header:not(:has(.fh-page-header__icon)) .fh-page-header__side { grid-row: auto; justify-self: start; } }
   .fh-page-header[data-fh-look="mono"] .fh-page-header__title { margin-block-start: var(--fh-space-3); font-family: var(--fh-font-mono); font-size: 1.875rem; font-weight: var(--fh-weight-semibold); letter-spacing: -0.02em; line-height: 1.2; }
   .fh-page-header[data-fh-look="mono"] .fh-page-header__sub { margin-block-start: var(--fh-space-2); max-inline-size: 40rem; line-height: 1.6; }
