@@ -27,6 +27,8 @@ const open = async (theme, viewport = { width: 900, height: 900 }) => {
   await page.goto(`${base}/specimen/component.html`);
   await page.evaluate((t) => document.documentElement.setAttribute("data-fh-theme", t), theme);
   await page.waitForSelector("#dp-single[data-ready]");
+  // the theme just changed: measure colors only once their fade has ended
+  await page.evaluate(async () => { await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))); await Promise.allSettled(document.getAnimations().filter((a) => a instanceof CSSTransition).map((a) => a.finished)); });
   return { page, errors };
 };
 const active = (page) => page.evaluate(() => ({ tag: document.activeElement.tagName, cls: document.activeElement.className, label: document.activeElement.getAttribute("aria-label"), id: document.activeElement.id }));
