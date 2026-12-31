@@ -782,6 +782,18 @@
       "plain": "Pick rows",
       "aliases": []
     },
+    "QNS": {
+      "kind": "unit",
+      "name": "questions",
+      "plain": "Questions that open",
+      "aliases": []
+    },
+    "WSC": {
+      "kind": "unit",
+      "name": "site-section",
+      "plain": "Website section",
+      "aliases": []
+    },
     "LDR": {
       "kind": "unit",
       "name": "ladder",
@@ -1526,6 +1538,18 @@
       "family": "pick-rows",
       "level": "component",
       "class": "fh-pick",
+      "accepts": {}
+    },
+    "QNS": {
+      "family": "questions",
+      "level": "component",
+      "class": "fh-questions",
+      "accepts": {}
+    },
+    "WSC": {
+      "family": "site-section",
+      "level": "section",
+      "class": "fh-site-section",
       "accepts": {}
     },
     "LDR": {

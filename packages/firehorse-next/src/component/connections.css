@@ -32,7 +32,7 @@
     .fh-connections__row { grid-template-columns: minmax(0, 1fr) auto; }
     .fh-connections__lanes { grid-column: 1 / -1; order: 3; }
     .fh-connections__lane { border-radius: var(--fh-radius-frame); }
-    .fh-connections__lane > .fh-connections__what { flex: 1; }
+    .fh-connections__lane > .fh-connections__what { flex: 1; min-inline-size: 0; overflow-wrap: anywhere; }
     .fh-connections__faces[data-fh-look="column"] { flex-direction: row; }
     .fh-connections__faces[data-fh-look="column"] > img { inline-size: 0; min-block-size: 100%; }
     .fh-connections__way, .fh-connections__dots { display: none; }

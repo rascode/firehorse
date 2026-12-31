@@ -327,23 +327,31 @@ export function CardBlock({ children, look = "gray" }: { children: ReactNode; lo
   return look === "plain" ? <div className="fh-card__plain">{children}</div> : <div className="fh-card__block" data-fh-look={look === "gray" ? undefined : look}>{children}</div>;
 }
 export type AgentCardProps = {
-  id: string; name: string; role: string; /** Without one, the name stands beside the agent's letters. */ photo?: string; status: Status; shift?: string; onBoard?: string;
+  id: string; name: string; role: string; /** Without one, the name stands beside the agent's letters. */ photo?: string; /** Left out for an agent nobody has hired yet. */ status?: Status; shift?: string; onBoard?: string;
   chat?: ReactNode; next?: { title: string; sub?: string; icon: IconName; tone?: Tone; actions: ReactNode };
   facts: (Fact & { name: string })[]; /** Left out for a person who may not see money. */ price?: string; period?: string; renews?: ReactNode; trial?: { day: number; of: number; label: string }; actions?: ReactNode;
+  /** An agent for sale: one line on its job over the facts, then the price in a block of its own, ending in a few short notes. */ offer?: { job: string; notes?: Fact[] };
 };
 const statusTone = { active: "green", warning: "amber", stopped: "red", retired: undefined } as const;
-export function AgentCard({ id, name, role, photo, status, shift, onBoard, chat, next, facts, price, period, renews, trial, actions }: AgentCardProps) {
+export function AgentCard({ id, name, role, photo, status, shift, onBoard, chat, next, facts, price, period, renews, trial, actions, offer }: AgentCardProps) {
+  const tone = status && statusTone[status];
   return (
     <article className="fh-card" data-fh-version="portrait" aria-labelledby={id}>
-      {photo ? <Photo src={photo} alt="" name={name} heading={{ level: 3, id }} state={shift} stateTone={statusTone[status]} badges={[{ text: role, tone: statusTone[status] }, ...(onBoard ? [{ text: onBoard, icon: "calendar" as const }] : [])]} />
-        : <TitleBar title={name} sub={onBoard ? `${role}, ${onBoard}` : role} icon="agent" tone="violet" id={id} end={shift && <Badge tone={statusTone[status]}>{shift}</Badge>} />}
+      {photo ? <Photo src={photo} alt="" name={name} heading={{ level: 3, id }} state={shift} stateTone={tone} badges={[{ text: role, tone }, ...(onBoard ? [{ text: onBoard, icon: "calendar" as const }] : [])]} />
+        : <TitleBar title={name} sub={onBoard ? `${role}, ${onBoard}` : role} icon="agent" tone="violet" id={id} end={shift && <Badge tone={tone}>{shift}</Badge>} />}
       {chat && <div className="fh-card__block">{chat}</div>}
       {next && <div className="fh-card__block"><div className="fh-card__stack"><Name title={next.title} sub={next.sub} icon={next.icon} iconTone={next.tone} size="sm" /><ActionRow look="even">{next.actions}</ActionRow></div></div>}
-      <div className="fh-card__body"><Facts items={facts} />
+      {offer ? <>
+        <div className="fh-card__body"><h4 className="fh-card__group"><Icon name="bolt" tone="violet" />The job</h4><p className="fh-card__job">{offer.job}</p><Facts items={facts} /></div>
+        <div className="fh-card__body" data-fh-place="foot"><h4 className="fh-card__group"><Icon name="money" tone="green" />The price</h4>
+          <p className="fh-card__cost"><span className="fh-card__price">{price}</span><span className="fh-card__period">{period}</span></p>
+          {actions && <ActionRow look="even">{actions}</ActionRow>}
+          {offer.notes && <div className="fh-card__notes"><DataLine items={offer.notes} /></div>}</div>
+      </> : <div className="fh-card__body"><Facts items={facts} />
         {price && <p className="fh-card__footer"><span className="fh-card__price">{price}</span><span className="fh-card__period">{period}</span></p>}
         {trial && <div className="fh-card__under"><ProgressSteps done={trial.day} of={trial.of} label={trial.label} tone="amber" /></div>}
         {renews && <div className="fh-card__under">{renews}</div>}
-        {actions && <div className="fh-card__under"><ActionRow look="even">{actions}</ActionRow></div>}</div>
+        {actions && <div className="fh-card__under"><ActionRow look="even">{actions}</ActionRow></div>}</div>}
     </article>
   );
 }

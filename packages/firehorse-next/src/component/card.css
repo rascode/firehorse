@@ -72,6 +72,12 @@
   .fh-card__group:not(:has(+ ul)) { margin: 0 0 var(--fh-space-3); padding: 0; border: 0; }
   .fh-card__group:has(+ ul) { margin-block-end: 0; }
   .fh-card[data-fh-version="portrait"] > .fh-card__body[data-fh-place="foot"] { margin-block-start: auto; padding-block-end: 0; }
+  /* an agent for sale: its job in a line, then its price with notes along the foot */
+  .fh-card__job { margin: 0; padding-block-end: var(--fh-space-3); border-block-end: 1px dashed var(--fh-color-hairline); font-size: var(--fh-text-md); line-height: 1.4; color: var(--fh-color-muted); text-wrap: pretty; }
+  .fh-card__cost { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--fh-space-2); margin: 0 0 var(--fh-space-4); }
+  .fh-card__cost .fh-card__price { font-size: var(--fh-text-xl); }
+  .fh-card__notes { margin: var(--fh-space-4) calc(-1 * var(--fh-space-4)) 0; padding: var(--fh-space-3) var(--fh-space-4); border-block-start: 1px dashed var(--fh-color-edge); }
+  .fh-card__notes > ul { justify-content: space-between; color: var(--fh-color-muted); }
   .fh-card__spent { display: flex; align-items: baseline; gap: var(--fh-space-2); margin: 0 0 var(--fh-space-3); font-size: var(--fh-text-xs); color: var(--fh-color-muted); }
   .fh-card__spent strong { font-family: var(--fh-font-head); font-size: var(--fh-text-title); font-weight: var(--fh-weight-head); line-height: 1; letter-spacing: var(--fh-tracking-title); color: var(--fh-color-text); }
   .fh-card__spent span { margin-inline-start: auto; }

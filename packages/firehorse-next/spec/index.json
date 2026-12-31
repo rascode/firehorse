@@ -136,6 +136,7 @@
       "day-and-week",
       "chat",
       "question-card",
+      "questions",
       "permissions",
       "connections",
       "cover-card",
@@ -165,6 +166,7 @@
       "band",
       "site-header",
       "banner",
+      "site-section",
       "site-footer"
     ],
     "page": [

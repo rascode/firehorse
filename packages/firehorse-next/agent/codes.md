@@ -323,6 +323,12 @@ No version, size, shape, tone or option codes. Write `data-code="KEY"`.
 ## PKR Pick rows (component, class fh-pick)
 No version, size, shape, tone or option codes. Write `data-code="PKR"`.
 
+## QNS Questions that open (component, class fh-questions)
+No version, size, shape, tone or option codes. Write `data-code="QNS"`.
+
+## WSC Website section (section, class fh-site-section)
+No version, size, shape, tone or option codes. Write `data-code="WSC"`.
+
 ## LDR Ladder (component, class fh-ladder)
 No version, size, shape, tone or option codes. Write `data-code="LDR"`.
 

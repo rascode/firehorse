@@ -1,7 +1,7 @@
 "use client";
-// The three parts every website page shares: the header, the opening banner and the footer. Each measures its own width, so a phone needs no second version.
+// The parts website pages share: the header, the opening banner, a section with its title, questions that open and the footer. Each measures its own width, so a phone needs no second version.
 import { useState, type ReactNode } from "react";
-import { Button, DataLine, Icon, type Fact, type IconName } from "./index";
+import { Button, DataLine, Icon, type Fact, type IconName, type Tone } from "./index";
 
 type Place = { name: string; href: string };
 /** The name, up to four links, a sign in and one main button. */
@@ -21,6 +21,14 @@ export function SiteHeader({ name, icon, home, links, signIn, main }: { name: st
 /** The top of a page: a large title, one paragraph, up to two buttons and a few facts. `side` holds a Gallery, a Photo or a Chat; without it the words sit in the middle. */
 export function Banner({ title, text, main, other, facts, side, below }: { title: string; text: string; main: Place & { icon?: IconName }; other?: Place & { icon?: IconName }; facts?: Fact[]; side?: ReactNode; /** Rises from the bottom of a centered banner. */ below?: ReactNode }) {
   return <section className="fh-banner" data-fh-look={side ? undefined : "center"}><div className="fh-banner__grid"><div className="fh-banner__words"><h1 className="fh-banner__title">{title}</h1><p className="fh-banner__text">{text}</p><div className="fh-banner__do"><Button size="lg" end={main.icon ?? "right"} href={main.href}>{main.name}</Button>{other && <Button size="lg" look="soft" end={other.icon} href={other.href}>{other.name}</Button>}</div>{facts && <div className="fh-banner__facts"><DataLine items={facts} /></div>}</div>{(side ?? below) && <div className="fh-banner__aside">{side ?? below}</div>}</div></section>;
+}
+/** One part of a page: a large title, one plain line, and at the right a control for what is below. `cols` lays cards side by side. */
+export function SiteSection({ id, title, text, end, cols, children }: { id: string; title: string; text?: string; end?: ReactNode; cols?: 2 | 3 | 4; children?: ReactNode }) {
+  return <section className="fh-site-section" id={id} aria-labelledby={`${id}-title`}><div className="fh-site-section__head"><div className="fh-site-section__words"><h2 className="fh-site-section__title" id={`${id}-title`}>{title}</h2>{text && <p className="fh-site-section__text">{text}</p>}</div>{end && <div className="fh-site-section__end">{end}</div>}</div>{children && (cols ? <div className="fh-site-section__items" data-fh-cols={cols}>{children}</div> : children)}</section>;
+}
+/** One row for each question. The first one is open; each opens and closes by itself. */
+export function Questions({ items }: { items: { icon: IconName; tone?: Tone; question: string; answer: ReactNode }[] }) {
+  return <div className="fh-questions">{items.map((q, n) => <details className="fh-questions__row" key={q.question} open={n === 0}><summary className="fh-questions__ask"><Icon name={q.icon} size="lg" tone={q.tone} /><h3 className="fh-questions__words">{q.question}</h3><Icon name="right" /></summary><div className="fh-questions__answer">{q.answer}</div></details>)}</div>;
 }
 /** One last ask, up to three short columns and the small print. */
 export function SiteFooter({ name, about, ask, columns, print, social }: { name: string; about: string; ask?: Place & { title: string }; columns: { title: string; links: Place[] }[]; print: string; social?: Place[] }) {
