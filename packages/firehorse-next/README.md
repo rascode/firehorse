@@ -19,6 +19,7 @@ npm test
 
 - **React pieces.** `react/index.tsx` holds one function for each piece, and `react/interactive.tsx` holds the ones a person types into. A piece takes words, numbers and choices from a short list. No piece takes a class or a style, so a page cannot restyle one.
 - **A page is only pieces.** `specimen/client-page.tsx` is the first full page: a client's Agent on Board page with no class, no style and no markup of its own. `test/react.test.mjs` holds that rule.
+- **Layouts.** `react/layouts.tsx` holds the page layouts. `Overview` shows many things at a glance (`specimen/today-page.tsx`); `Record` shows one thing and everything about it, and turns into fields while a person edits (`specimen/record-page.tsx`). A layout draws the frame, the header, the tabs and the figures, so a page only fills its named parts. List, Workspace and Focus come next.
 - **Client look.** Put `data-fh-view="client"` on the outermost element (or `<AppShell view="client">`) for any page a client sees: no label is in capitals.
 - **Fonts.** The page loads Inter and Inter Tight. The library names the fonts and ships no font files.
 - **Pictures.** Photos and company marks come from the app. Check each company's rules before you show its mark.

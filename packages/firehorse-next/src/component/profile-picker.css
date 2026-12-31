@@ -7,4 +7,5 @@
   .fh-profile-picker__item { inline-size: 100%; min-block-size: var(--fh-target-min); padding: var(--fh-space-1) var(--fh-space-2); border: 0; border-radius: var(--fh-radius-control); background: transparent; color: var(--fh-color-text); font: inherit; font-size: var(--fh-text-sm); text-align: start; cursor: pointer; }
   .fh-profile-picker__item:hover { background: var(--fh-color-hairline); }
   @media (pointer: coarse) { .fh-profile-picker__button, .fh-profile-picker__item { min-block-size: var(--fh-target-comfort); } }
+  @media (max-width: 48rem) { header .fh-profile-picker__button > :not(:first-child) { display: none; } }
 }

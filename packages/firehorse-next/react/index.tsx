@@ -108,6 +108,26 @@ export function TextInput({ label, note, error, id, name, type = "text", value, 
   );
 }
 
+/** A choice from a fixed list. `dot` is the color of the picked state. */
+export function Select({ label, note, id, value, options, dot, onChange }: { label: string; id: string; note?: string; value: string; options: { value: string; name: string }[]; dot?: Tone; onChange?: (value: string) => void }) {
+  return (
+    <div className="fh-field">
+      <label className="fh-field__label" htmlFor={id}>{label}</label>
+      {note && <span className="fh-field__note" id={`${id}-note`}>{note}</span>}
+      <span className="fh-select" data-fh-lead={dot && "dot"}>{dot && <span className="fh-select__lead" aria-hidden="true"><span className="fh-select__dot" style={v({ "--fh-choice-dot": `var(--fh-color-${dot})` })} /></span>}
+        <select className="fh-input" id={id} name={id} defaultValue={value} aria-describedby={note && `${id}-note`} onChange={onChange && ((e) => onChange(e.target.value))}>{options.map((o) => <option key={o.value} value={o.value}>{o.name}</option>)}</select></span>
+    </div>
+  );
+}
+/** The fields of one card, one under another. */
+export function Fields({ children }: { children: ReactNode }) { return <div className="fh-field-stack">{children}</div>; }
+/** Gray shapes in place of what is on its way. `label` says what is loading. */
+export function Loading({ label, shape, rows = 3 }: { label: string; shape: "page" | "list" | "figure"; rows?: number }) {
+  const bar = (n: number, kind?: string) => <span className="fh-skeleton" data-fh-shape={kind} key={n} />;
+  const row = (n: number) => <span className="fh-loading__row" key={n}>{bar(0, "tile")}<span className="fh-loading__words">{bar(1)}{bar(2)}</span></span>;
+  return <div className="fh-loading" data-fh-look={shape} role="status" aria-label={label}>{shape === "list" ? Array.from({ length: rows }, (_, n) => row(n)) : shape === "figure" ? <>{bar(0)}{bar(1)}</> : <>{row(0)}{bar(1, "block")}{bar(2, "block")}{bar(3, "block")}</>}</div>;
+}
+
 export function SectionTitle({ children, count, tone, statusKey, level = 2, size, id }: { children: ReactNode; count?: number; tone?: Tone; /** Names what each status dot means, once per section. */ statusKey?: { status: Status; name: string }[]; level?: 2 | 3; size?: "sm"; id?: string }) {
   const H = `h${level}` as "h2" | "h3";
   return (
@@ -215,14 +235,29 @@ export function Notice({ title, sub, icon, tone = "green", action }: { title: st
 
 /* ---------- components ---------- */
 
+/** The day, one line for each thing in it. */
+export function Agenda({ items, label }: { items: { time: string; title: string; sub?: string; tone?: Tone; end?: string; now?: boolean }[]; label: string }) {
+  return <ol className="fh-agenda" aria-label={label}>{items.map((i) => <li className="fh-agenda__item" key={i.time + i.title} data-fh-tone={i.tone} aria-current={i.now ? "time" : undefined}><time className="fh-agenda__time">{i.time}</time><span className="fh-agenda__words"><strong>{i.title}</strong>{i.sub && <small>{i.sub}</small>}</span>{i.end && <span className="fh-agenda__end">{i.end}</span>}</li>)}</ol>;
+}
+/** A goal: how far along it is, and its objectives as steps. */
+export function GoalCard({ id, title, sub, icon, tone, done, note, objectives, href }: { id: string; title: string; sub: string; icon: IconName; tone: Tone; done: number; note: string; objectives: { done: number; of: number }; href?: string }) {
+  const said = `${objectives.done} of ${objectives.of} objectives`;
+  return <article className="fh-card" data-fh-version="goal" aria-labelledby={id}><div className="fh-card__bar"><TitleBar id={id} title={title} sub={sub} icon={icon} tone={tone} end={href && <Button look="ghost" size="xs" icon="open" href={href} label={`Open ${title}`} />} /></div><div className="fh-card__body"><p className="fh-card__figure">{done}%</p><p className="fh-card__sub">{note}</p><div className="fh-card__under"><ProgressSteps done={objectives.done} of={objectives.of} label={`${said} done`} tone={tone} /></div><p className="fh-card__sub">{said}</p></div></article>;
+}
+
 export type LeadRow = { text: string; meta?: string; href?: string; action?: ReactNode; tick?: { label: string; onChange?: (on: boolean) => void } };
-export function LeadCard({ id, title, sub, person, tone, figure, label, progress, chart, rows }: { id: string; title: string; sub?: string; person?: Person; tone?: "sky" | "green" | "amber" | "violet"; figure: string; label?: string; progress?: { value: number; max?: number; label: string }; chart?: ReactNode; rows?: LeadRow[] }) {
+export type LeadCardProps = {
+  id: string; title: string; sub?: string; /** One photo, or a few overlapping: who is behind the figure. */ person?: Person | Person[]; tone?: "sky" | "green" | "amber" | "violet";
+  /** Text, or what stands in its place while it loads or when it is not known. A zero is an answer: write "0". */ figure: string | "loading" | { unknown: string };
+  label?: string; progress?: { value: number; max?: number; label: string }; chart?: ReactNode; rows?: LeadRow[];
+};
+export function LeadCard({ id, title, sub, person, tone, figure, label, progress, chart, rows }: LeadCardProps) {
   return (
     <article className="fh-card" data-fh-tone={tone} aria-labelledby={id}>
       <div className="fh-card__body">
-        <h3 className="fh-card__title" id={id}>{person ? <Avatar {...person} status={undefined} shape="square" quiet /> : <span className="fh-card__dot" aria-hidden="true" />}{title}</h3>
+        <h3 className="fh-card__title" id={id}>{Array.isArray(person) ? <AvatarStack people={person} shape="square" /> : person ? <Avatar {...person} status={undefined} shape="square" quiet /> : <span className="fh-card__dot" aria-hidden="true" />}{title}</h3>
         {sub && <p className="fh-card__sub">{sub}</p>}
-        <p className="fh-card__figure">{figure}</p>
+        {figure === "loading" ? <Loading shape="figure" label={`Loading ${title}`} /> : typeof figure === "string" ? <p className="fh-card__figure">{figure}</p> : <p className="fh-card__unknown"><Icon name="warning" tone="red" />{figure.unknown}</p>}
         {progress && <progress className="fh-progress" value={progress.value} max={progress.max ?? 100} aria-label={progress.label} />}
         {label && <p className="fh-card__label">{label}</p>}
         {chart && <div className="fh-card__aside">{chart}</div>}
@@ -306,8 +341,9 @@ export function Gallery({ items, label, look, add, ring }: { items: { src: strin
     </ul>
   );
 }
-export function State({ kind, title, text, action, icon }: { kind: "empty" | "loading" | "error"; title: string; text?: string; action?: ReactNode; icon?: IconName }) {
-  return <div className="fh-state" data-fh-kind={kind} role={kind === "error" ? "alert" : "status"}>{kind === "loading" ? <span className="fh-spinner" aria-hidden="true" /> : <IconTile name={icon ?? (kind === "error" ? "warning" : "plus")} tone={kind === "error" ? "red" : undefined} />}<p className="fh-state__title">{title}</p>{text && <p className="fh-state__text">{text}</p>}{action}</div>;
+export function State({ kind, title, text, action, icon, level }: { kind: "empty" | "loading" | "error"; title: string; text?: string; action?: ReactNode; icon?: IconName; /** Set when it stands in for the whole page, so the page still has a title. */ level?: 1 }) {
+  const H = level ? "h1" : "p";
+  return <div className="fh-state" data-fh-kind={kind} role={kind === "error" ? "alert" : "status"}>{kind === "loading" ? <span className="fh-spinner" aria-hidden="true" /> : <IconTile name={icon ?? (kind === "error" ? "warning" : "plus")} tone={kind === "error" ? "red" : undefined} />}<H className="fh-state__title">{title}</H>{text && <p className="fh-state__text">{text}</p>}{action}</div>;
 }
 
 const chartTone = (n?: 1 | 2 | 3 | 4 | 5) => (n ? v({ "--fh-chart-tone": `var(--fh-chart-${n})` }) : undefined);
@@ -334,8 +370,8 @@ export function DayChart({ rows, open }: { rows: { who: Person; tone: Tone; hour
       <p className="fh-day__key"><span><i data-open="" />While you are open</span><span><i />While you are closed</span></p></>
   );
 }
-export function WeekChart({ days, label }: { days: { day: string; date: string; today?: boolean; items: { text: string; tone?: Tone }[] }[]; label: string }) {
-  return <ol className="fh-week" aria-label={label}>{days.map((d) => <li className="fh-week__day" key={d.date} aria-current={d.today ? "date" : undefined}><span className="fh-week__date"><span>{d.day}</span><strong>{d.date}</strong></span>{d.items.map((i) => <span className="fh-week__item" key={i.text} data-fh-tone={i.tone}>{i.text}</span>)}</li>)}</ol>;
+export function WeekChart({ days, label }: { days: { day: string; date: string; today?: boolean; /** Said when the day is empty. */ free?: string; items: { text: string; sub?: string; tone?: Tone }[] }[]; label: string }) {
+  return <ol className="fh-week" aria-label={label} style={v({ "--fh-week-days": days.length })}>{days.map((d) => <li className="fh-week__day" key={d.date} aria-current={d.today ? "date" : undefined}><span className="fh-week__date"><span>{d.day}</span><strong>{d.date}</strong></span>{d.items.map((i) => <span className="fh-week__item" key={i.text} data-fh-tone={i.tone}>{i.text}{i.sub && <small>{i.sub}</small>}</span>)}{!d.items.length && <span className="fh-week__free">{d.free ?? "Nothing planned"}</span>}</li>)}</ol>;
 }
 export function Permissions({ rules, look, label }: { rules: { title: string; sub?: string; icon: IconName; tone?: Tone; end?: ReactNode }[]; look?: "stack"; label: string }) {
   return <ul className="fh-permissions" data-fh-look={look} aria-label={label}>{rules.map((r) => <li className="fh-permissions__rule" key={r.title}><IconTile name={r.icon} tone={r.tone} /><span className="fh-permissions__words">{r.title}{r.sub && <small>{r.sub}</small>}</span>{r.end}</li>)}</ul>;
@@ -375,6 +411,10 @@ export function CoverCard({ title, href, drawing, tone, kind, kindIcon, facts, p
 export function AppShell({ rail, bar, children, aside, theme, view }: { rail: ReactNode; bar: ReactNode; children: ReactNode; aside?: ReactNode; theme?: "dark" | "light"; view?: "client" }) {
   return <div className="fh-app-shell" data-fh-theme={theme} data-fh-view={view}><a className="fh-app-shell__skip" href="#main">Skip to content</a><div className="fh-app-shell__side">{rail}</div><header className="fh-app-shell__bar">{bar}</header><main className="fh-app-shell__main" id="main" tabIndex={-1}>{children}</main>{aside && <div className="fh-app-shell__aside">{aside}</div>}</div>;
 }
+/** Opens the search that covers all of Helm. */
+export function FindButton({ onOpen }: { onOpen: () => void }) { return <button type="button" className="fh-top-bar__find" aria-label="Find anything" onClick={onOpen}><Icon name="search" /><span>Find anything</span></button>; }
+/** Opens the talk with the agent who can see this page. */
+export function AskButton({ agent, onOpen }: { agent: Person; onOpen: () => void }) { return <button type="button" className="fh-top-bar__ask" aria-label={`Ask ${agent.name}`} onClick={onOpen}><Avatar {...agent} quiet /><span>Ask {agent.name}</span></button>; }
 export function TopBar({ trail, end }: { trail: { name: string; href?: string }[]; end?: ReactNode }) {
   return <div className="fh-top-bar"><nav className="fh-top-bar__trail" aria-label="Breadcrumb"><ol>{trail.map((t) => <li key={t.name}>{t.href ? <a href={t.href}>{t.name}</a> : <span aria-current="page">{t.name}</span>}</li>)}</ol></nav>{end && <div className="fh-top-bar__end">{end}</div>}</div>;
 }
@@ -384,10 +424,14 @@ export function PageHeader({ title, sub, icon, photo, badges, actions }: { title
 /** The bands of a page, one under another, with the same gap everywhere. The page layouts use it. */
 export function PageStack({ children }: { children: ReactNode }) { return <div className="fh-page-stack">{children}</div>; }
 /** One titled part of a page. `framed` puts cards that belong together on one gray. */
-export function Band({ title, intro, cols, framed, bar, children }: { title?: ReactNode; intro?: { title: string; text: ReactNode }; cols?: 2 | 3 | 4 | "wide-side"; framed?: boolean; bar?: ReactNode; children: ReactNode }) {
-  const items = <div className="fh-band__items" data-fh-cols={cols}>{children}</div>;
+export function Band({ title, intro, cols, framed, bar, phone, children }: { title?: ReactNode; intro?: { title: string; text: ReactNode }; cols?: 2 | 3 | 4 | 5 | "wide-side"; framed?: boolean; bar?: ReactNode; /** On a phone the cards lie side by side and a thumb moves them. */ phone?: "swipe"; children: ReactNode }) {
+  const items = <div className="fh-band__items" data-fh-cols={cols} data-fh-phone={phone} {...(phone ? { role: "group", "aria-label": "Key figures", tabIndex: 0 } : {})}>{children}</div>;
   return <section className="fh-band">{intro && <div className="fh-band__intro"><h2>{intro.title}</h2><p>{intro.text}</p></div>}{title}{framed ? <div className="fh-band__frame">{bar && <div className="fh-band__bar">{bar}</div>}{items}</div> : items}</section>;
 }
 export function BandLead({ title, text, picture, actions }: { title: string; text: ReactNode; picture?: ReactNode; actions?: ReactNode }) {
   return <div className="fh-band__lead">{picture}<h2>{title}</h2><p>{text}</p>{actions && <ActionRow>{actions}</ActionRow>}</div>;
+}
+/** Sits on top of a page while a person changes it. */
+export function EditBanner({ name, changes, onSave, onCancel }: { name: string; changes: number; onSave: () => void; onCancel: () => void }) {
+  return <div className="fh-edit-banner" role="region" aria-label={`Editing ${name}`}><p className="fh-edit-banner__text"><span className="fh-edit-banner__mode">Editing</span><span>{changes ? <><strong>{changes === 1 ? "1 change" : `${changes} changes`}</strong> to {name}. Nobody sees {changes === 1 ? "it" : "them"} until you save.</> : `No changes to ${name} yet.`}</span></p><div className="fh-edit-banner__actions"><Button look="soft" size="sm" onPress={onCancel}>Cancel</Button><Button size="sm" end="done" disabled={!changes} onPress={onSave}>Save</Button></div></div>;
 }

@@ -1,6 +1,6 @@
 @layer fh.section {
   .fh-page-stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--fh-space-7); }
-  .fh-band { display: grid; gap: var(--fh-space-4); min-inline-size: 0; }
+  .fh-band { display: grid; align-content: start; gap: var(--fh-space-4); min-inline-size: 0; }
   .fh-band__intro { display: grid; gap: var(--fh-space-3); max-inline-size: 47.5rem; margin-block-start: var(--fh-space-5); font: var(--fh-text-lg) / 1.55 var(--fh-font-sans); color: var(--fh-color-muted); }
   .fh-band__intro > :is(h2, p) { margin: 0; }
   .fh-band__intro > h2 { font-family: var(--fh-font-head); font-size: var(--fh-text-2xl); font-weight: var(--fh-weight-head); line-height: 1.05; letter-spacing: var(--fh-tracking-display); color: var(--fh-color-text); }
@@ -10,6 +10,7 @@
   .fh-band__items[data-fh-cols="2"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .fh-band__items[data-fh-cols="3"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .fh-band__items[data-fh-cols="4"] { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .fh-band__items[data-fh-cols="5"] { grid-template-columns: repeat(5, minmax(0, 1fr)); }
   .fh-band__items[data-fh-cols="wide-side"] { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
   /* framed: the cards belong together, so they sit close on one gray */
   .fh-band__frame { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--fh-space-3); padding: var(--fh-space-2); border-radius: var(--fh-radius-frame); background: var(--fh-color-surface); }
@@ -25,11 +26,15 @@
   .fh-band__lead > :last-child:not(:is(h2, p)) { margin-block-start: auto; padding-block-start: var(--fh-space-6); }
   @container (max-width: 64rem) {
     .fh-band__items[data-fh-cols="4"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .fh-band__items[data-fh-cols="5"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .fh-band__items:is([data-fh-cols="2"], [data-fh-cols="3"], [data-fh-cols="wide-side"]) { grid-template-columns: minmax(0, 1fr); }
   }
   @container (max-width: 36rem) {
     .fh-band__items[data-fh-cols] { grid-template-columns: minmax(0, 1fr); }
+    .fh-band__items[data-fh-phone="swipe"][data-fh-cols] { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 86%; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+    .fh-band__items[data-fh-phone="swipe"] > * { scroll-snap-align: start; }
     .fh-band__lead { padding: var(--fh-space-5); }
     .fh-band__lead > h2 { font-size: var(--fh-text-2xl); }
   }
+
 }

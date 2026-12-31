@@ -1,21 +1,21 @@
 "use client";
 // The pieces that keep something in mind between presses: the chat, a question and the profile picker.
-import { useEffect, useId, useRef, useState } from "react";
-import { Avatar, Button, Chip, Icon, type IconName, type Person, type Tone } from "./index";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { ActionRow, Avatar, Button, Chip, Drawing, Icon, type DrawingName, type IconName, type Person, type Tone } from "./index";
 
 export type Turn = { from: "me" | "them"; text: string; time?: string };
 export type ChatProps = {
-  /** Always first, in front. */ agent: Person; me: Person; turns: Turn[]; look?: "window" | "inline"; hello?: string;
+  /** Always first, in front. */ agent: Person; me: Person; turns: Turn[]; look?: "window" | "inline" | "docked"; hello?: string;
   asks?: { text: string; icon?: IconName; tone?: Tone }[]; open?: boolean; onSend: (text: string) => void; onVoice?: () => void;
 };
-/** window: the full chat. inline: one line inside a card that opens in place. */
+/** window: the full chat. inline: one line inside a card that opens in place. docked: the message box at the end of a page; sending from it opens the talk. */
 export function Chat({ agent, me, turns, look = "window", hello, asks, open: startsOpen, onSend, onVoice }: ChatProps) {
   const [open, setOpen] = useState(look === "window" || !!startsOpen);
   const [text, setText] = useState("");
   const log = useRef<HTMLUListElement>(null);
   const box = useId();
   useEffect(() => { if (log.current) log.current.scrollTop = log.current.scrollHeight; }, [turns.length, open]);
-  const send = (words = text) => { if (!words.trim()) return; onSend(words.trim()); setText(""); setOpen(true); };
+  const send = (words = text) => { if (!words.trim()) return; onSend(words.trim()); setText(""); if (look !== "docked") setOpen(true); };
   return (
     <section className="fh-chat" data-fh-look={look} aria-label={`Talk with ${agent.name}`}>
       {open && <div className="fh-chat__head"><Avatar {...agent} size="xl" shape="square" quiet /><strong>{look === "window" ? agent.name : `Talk with ${agent.name}`}</strong>{look === "inline" && <Button look="ghost" size="sm" icon="close" label="Fold the talk" onPress={() => setOpen(false)} />}</div>}
@@ -23,7 +23,7 @@ export function Chat({ agent, me, turns, look = "window", hello, asks, open: sta
         {hello && <li><p className="fh-chat__hello">{hello}</p></li>}
         {turns.map((t, n) => { const who = t.from === "me" ? me : agent; const face = <Avatar name={who.name} photo={who.photo} size="lg" shape="square" />; return <li className="fh-chat__turn" data-from={t.from} key={n}>{t.from === "them" && face}<p className="fh-chat__line">{t.text}</p>{t.from === "me" && face}{t.time && <time>{t.time}</time>}</li>; })}
       </ul>}
-      {open && asks && <div className="fh-chat__asks">{asks.map((a) => <Chip key={a.text} icon={a.icon} tone={a.tone} onPress={() => send(a.text)}>{a.text}</Chip>)}</div>}
+      {(open || look === "docked") && asks && <div className="fh-chat__asks">{asks.map((a) => <Chip key={a.text} icon={a.icon} tone={a.tone} onPress={() => send(a.text)}>{a.text}</Chip>)}</div>}
       <div className="fh-chat__box">
         {look === "inline" && !open && <button type="button" className="fh-chat__me" aria-label={`Open the talk with ${agent.name}`} onClick={() => setOpen(true)}><Avatar {...agent} size="lg" quiet /></button>}
         <textarea id={box} rows={1} aria-label={`Message ${agent.name}`} placeholder={`Ask ${agent.name} anything`} value={text} onChange={(e) => setText(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); send(); } }} />
@@ -73,4 +73,28 @@ export function ProfilePicker({ person, items }: { person: Person; items: { name
       <ul className="fh-profile-picker__list" id={id} hidden={!open}>{items.map((i) => <li key={i.name}><button className="fh-profile-picker__item" type="button" onClick={() => { setOpen(false); i.onPress(); }}>{i.name}</button></li>)}</ul>
     </div>
   );
+}
+
+/** Opens over the page: Escape, the close button and a press beside it all close it, and focus goes back to what opened it. */
+function Over({ open, onClose, name, talk, children }: { open: boolean; onClose: () => void; name: string; talk?: boolean; children: ReactNode }) {
+  const box = useRef<HTMLDialogElement>(null);
+  useEffect(() => { const d = box.current; if (!d) return; if (open && !d.open) d.showModal(); if (!open && d.open) d.close(); }, [open]);
+  return <dialog className="fh-sidecar-panel" data-fh-look={talk ? "talk" : "over"} ref={box} aria-label={name} onClose={onClose} onClick={(e) => { if (e.target === box.current) onClose(); }}>{children}</dialog>;
+}
+export type SidePanelProps = {
+  open: boolean; onClose: () => void; /** Where this belongs, such as "Halden Dental". */ from: string; title: string; figure?: string; badge?: ReactNode;
+  /** The full page, when there is one. */ href?: string; drawing?: { name: DrawingName; tone?: Tone }; children: ReactNode; actions?: ReactNode;
+};
+export function SidePanel({ open, onClose, from, title, figure, badge, href, drawing, children, actions }: SidePanelProps) {
+  return (
+    <Over open={open} onClose={onClose} name={title}>
+      <header className="fh-sidecar-panel__head"><span className="fh-sidecar-panel__trail">{from} / {title}</span><span className="fh-sidecar-panel__actions">{href && <Button look="soft" size="sm" icon="open" href={href} label={`Open the full page: ${title}`} />}<Button look="soft" size="sm" icon="close" label={`Close ${title}`} onPress={onClose} /></span></header>
+      <div className="fh-sidecar-panel__body">{drawing && <div className="fh-sidecar-panel__art"><Drawing name={drawing.name} tone={drawing.tone} /></div>}<div className="fh-sidecar-panel__sum"><h2 className="fh-sidecar-panel__title">{figure && <small>{title}</small>}{figure ?? title}</h2>{badge}</div>{children}</div>
+      {actions && <footer className="fh-sidecar-panel__foot"><ActionRow look="fill">{actions}</ActionRow></footer>}
+    </Over>
+  );
+}
+/** The talk with an agent, over the page it is about. */
+export function TalkPanel({ open, onClose, reading, ...chat }: { open: boolean; onClose: () => void; /** The page the agent can see. */ reading: string } & Omit<ChatProps, "look" | "open">) {
+  return <Over open={open} onClose={onClose} name={`Talk with ${chat.agent.name}`} talk><header className="fh-sidecar-panel__head"><span className="fh-sidecar-panel__trail">Reading: {reading}</span><Button look="soft" size="sm" icon="close" label="Close the talk" onPress={onClose} /></header><Chat {...chat} look="window" /></Over>;
 }

@@ -7,4 +7,13 @@
   .fh-top-bar__trail a:hover { color: var(--fh-color-text); }
   .fh-top-bar__trail [aria-current="page"] { color: var(--fh-color-text); }
   .fh-top-bar__end { display: flex; align-items: center; gap: var(--fh-space-2); flex: none; }
+  .fh-top-bar__find, .fh-top-bar__ask { display: flex; align-items: center; gap: var(--fh-space-2); box-sizing: border-box; min-block-size: 2rem; padding: 0 var(--fh-space-3); border: 0; border-radius: var(--fh-radius-pill); background: var(--fh-color-raised); color: var(--fh-color-muted); font: var(--fh-weight-medium) var(--fh-text-sm) / 1 var(--fh-font-sans); cursor: pointer; }
+  .fh-top-bar__find { inline-size: 13rem; }
+  .fh-top-bar__ask { padding-inline-start: var(--fh-space-1); color: var(--fh-color-text); --fh-avatar-ring: var(--fh-color-raised); }
+  .fh-top-bar__find:hover, .fh-top-bar__ask:hover { color: var(--fh-color-text); background: var(--fh-color-hairline); }
+  @media (max-width: 48rem) {
+    .fh-top-bar__find { inline-size: 2.25rem; min-block-size: 2.25rem; padding: 0; justify-content: center; }
+    .fh-top-bar__ask { padding: var(--fh-space-1); }
+    .fh-top-bar__find > span, .fh-top-bar__ask > span:last-child { display: none; }
+  }
 }

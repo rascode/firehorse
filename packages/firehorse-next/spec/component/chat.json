@@ -4,7 +4,7 @@
   "level": "component",
   "name": "Chat",
   "plain": "A talk with an agent. The window is the full chat; inline is one line inside a card that opens in place. Example: \"Ask Maya anything\" under Maya's photo.",
-  "agent": "React, from react/interactive: <Chat look=\"inline\" agent={maya} me={dana} turns={…} onSend={…} />. The agent's photo comes first. The people in a talk always show their photos.",
+  "agent": "React, from react/interactive: <Chat look=\"inline\" agent={maya} me={dana} turns={…} onSend={…} />. The agent's photo comes first. The people in a talk always show their photos. look=\"docked\" is the message box at the end of a page: sending from it opens the TalkPanel.",
   "a11y": {
     "name": "The section is named \"Talk with Maya\"; the box \"Message Maya\".",
     "role": "Section, list and native textarea.",

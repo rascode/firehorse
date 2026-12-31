@@ -4,7 +4,7 @@
   "level": "section",
   "name": "Band",
   "plain": "One titled part of a page, with its cards in 2, 3 or 4 columns or a wide part and a side part. Framed puts cards that belong together on one gray. Example: \"Agents on board\" with four cards.",
-  "agent": "React: <Band title={<SectionTitle count={3}>Agents on board</SectionTitle>} cols={4}>…</Band>. A page is a stack of bands and nothing sits outside one. On a phone every band is one column.",
+  "agent": "React: <Band title={<SectionTitle count={3}>Agents on board</SectionTitle>} cols={4}>…</Band>. A page is a stack of bands and nothing sits outside one. On a phone every band is one column. cols={5} is for goals. phone=\"swipe\" lets a row of figures move sideways on a phone.",
   "a11y": {
     "landmark": "A section; name it with its title.",
     "heading-order": "The title is an h2; card titles are h3.",

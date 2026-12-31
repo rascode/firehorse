@@ -10,7 +10,7 @@ const read = (p) => readFileSync(join(root, p), "utf8");
 const css = read("src/firehorse.css");
 
 test("every class the ready-made pieces use is drawn by the library", () => {
-  for (const file of ["react/index.tsx", "react/interactive.tsx"]) {
+  for (const file of ["react/index.tsx", "react/interactive.tsx", "react/layouts.tsx"]) {
     for (const [, name] of read(file).matchAll(/["'` ](fh-[a-z0-9_-]+)["'` ]/g)) {
       if (name === "fh-sr-only") continue; // checked below: it must exist too
       assert.ok(css.includes("." + name), `${file} uses .${name}, which no family defines`);
@@ -20,11 +20,19 @@ test("every class the ready-made pieces use is drawn by the library", () => {
 });
 
 test("no piece accepts a class or a style from a page", () => {
-  assert.doesNotMatch(read("react/index.tsx") + read("react/interactive.tsx"), /className\?:|style\?:|className: string|style: CSS/);
+  assert.doesNotMatch(read("react/index.tsx") + read("react/interactive.tsx") + read("react/layouts.tsx"), /className\?:|style\?:|className: string|style: CSS/);
 });
 
-test("the client page holds only library pieces: no class, no style, no raw markup", () => {
-  const page = read("specimen/client-page.tsx").replace(/^\s*\/\/.*$/gm, "");
+for (const name of ["client-page", "today-page", "record-page"]) test(`${name} holds only library pieces: no class, no style, no raw markup`, () => {
+  const page = read(`specimen/${name}.tsx`).replace(/^\s*\/\/.*$/gm, "");
   assert.doesNotMatch(page, /className|style=/);
   assert.deepEqual([...page.matchAll(/<([a-z][a-z0-9]*)[\s>]/g)].map((m) => m[1]).filter((t) => t !== "strong"), []);
+});
+
+test("a page starts from a layout and never builds its own frame", () => {
+  for (const [name, layout] of [["client-page", "Overview"], ["today-page", "Overview"], ["record-page", "Record"]]) {
+    const page = read(`specimen/${name}.tsx`);
+    assert.match(page, new RegExp(`<${layout}\\b`), `${name} does not use the ${layout} layout`);
+    assert.doesNotMatch(page, /<F\.(AppShell|PageStack|PageHeader|TopBar|Rail|Tabs)\b/, `${name} draws a part the layout already draws`);
+  }
 });

@@ -7,4 +7,5 @@
 @layer fh.element {
   .fh-error { margin: var(--fh-space-1) 0 0; font: var(--fh-weight-medium) var(--fh-text-xs) / var(--fh-leading-body) var(--fh-font-sans); color: var(--fh-color-red); }
   .fh-error::before { content: "\26A0\FE0E  "; }
+  .fh-field-stack { display: grid; gap: 0.875rem; }
 }
