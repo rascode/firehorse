@@ -99,7 +99,7 @@ export function ProgressUprights({ items, label, tone }: { items: { name: string
   return <ul className="fh-progress-uprights" aria-label={label} style={progressTone(tone)}>{items.map((i) => <li key={i.name} aria-label={`${i.name}, ${i.value} percent`}><i style={v({ "--_v": pct(i.value) })} /><span>{i.name}</span></li>)}</ul>;
 }
 
-export function TextInput({ label, note, error, id, name, type = "text", value, placeholder, required, size, long, onChange }: { label: string; id: string; note?: string; error?: string; name?: string; type?: "text" | "email" | "tel" | "url" | "password"; value?: string; placeholder?: string; required?: boolean; size?: "sm" | "lg"; long?: boolean; onChange?: (value: string) => void }) {
+export function TextInput({ label, note, error, id, name, type = "text", value, placeholder, required, size, long, onChange }: { label: string; id: string; note?: string; error?: string; name?: string; type?: "text" | "email" | "tel" | "url" | "password" | "date" | "time" | "number"; value?: string; placeholder?: string; required?: boolean; size?: "sm" | "lg"; long?: boolean; onChange?: (value: string) => void }) {
   const said = [note && `${id}-note`, error && `${id}-error`].filter(Boolean).join(" ") || undefined;
   const shared = { className: "fh-input", id, name: name ?? id, defaultValue: value, placeholder, required, "data-fh-size": size, "aria-describedby": said, "aria-invalid": error ? true : undefined, onChange: onChange && ((e: { target: { value: string } }) => onChange(e.target.value)) };
   return (
@@ -123,7 +123,6 @@ export function Select({ label, note, id, value, options, dot, onChange }: { lab
     </div>
   );
 }
-/** The fields of one card, one under another. */
 /** Fields under one another. With `onSubmit` they are one form: Enter sends it, and a browser can fill in a saved password. */
 export function Fields({ children, onSubmit }: { children: ReactNode; onSubmit?: () => void }) { return onSubmit ? <form className="fh-field-stack" onSubmit={(e) => { e.preventDefault(); onSubmit(); }}>{children}</form> : <div className="fh-field-stack">{children}</div>; }
 /** Gray shapes in place of what is on its way. `label` says what is loading. */
