@@ -16,8 +16,8 @@ export function checkPage(source) {
   find(/\bstyle\s*=\s*[{"']/g, () => "sets a style. Colors, sizes and gaps come from the library.");
   find(/dangerouslySetInnerHTML/g, () => "writes raw HTML.");
   find(/\bcreateElement\s*\(/g, () => "makes an element by hand. Use a library piece.");
-  find(/(?<![\w$)\].])<(?!strong\b)([a-z][a-z0-9-]*)(?=[\s/>])/g, (m) => `draws a raw <${m[1]}>. Use a library piece, or have the piece designed on the canvas first.`);
-  // <strong> inside a sentence is the one tag a page may write.
+  find(/(?<![\w$)\].])<(?!(?:strong|title)\b)([a-z][a-z0-9-]*)(?=[\s/>])/g, (m) => `draws a raw <${m[1]}>. Use a library piece, or have the piece designed on the canvas first.`);
+  // <strong> inside a sentence, and <title> for the name of the browser tab, are the only tags a page may write.
   find(/import\s*(?:[^"';]*from\s*)?["']([^"']+\.(?:css|scss|sass|less))["']/g, (m) => `loads its own styles (${m[1]}).`);
   find(new RegExp(`<(?:\\w+\\.)?(${frame.join("|")})\\b`, "g"), (m) => `draws ${m[1]} itself. The layout does that.`);
   // A page that only loads data may hand everything to the view beside it: then the view is the one that starts from a layout.

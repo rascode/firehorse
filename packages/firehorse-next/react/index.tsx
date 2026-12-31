@@ -124,7 +124,8 @@ export function Select({ label, note, id, value, options, dot, onChange }: { lab
   );
 }
 /** The fields of one card, one under another. */
-export function Fields({ children }: { children: ReactNode }) { return <div className="fh-field-stack">{children}</div>; }
+/** Fields under one another. With `onSubmit` they are one form: Enter sends it, and a browser can fill in a saved password. */
+export function Fields({ children, onSubmit }: { children: ReactNode; onSubmit?: () => void }) { return onSubmit ? <form className="fh-field-stack" onSubmit={(e) => { e.preventDefault(); onSubmit(); }}>{children}</form> : <div className="fh-field-stack">{children}</div>; }
 /** Gray shapes in place of what is on its way. `label` says what is loading. */
 export function Loading({ label, shape, rows = 3 }: { label: string; shape: "page" | "list" | "figure"; rows?: number }) {
   const bar = (n: number, kind?: string) => <span className="fh-skeleton" data-fh-shape={kind} key={n} />;
@@ -197,7 +198,7 @@ export function Activity({ items, label = "Activity" }: { items: ActivityItem[];
     <ol className="fh-entry-list" aria-label={label}>{items.map((i, n) => (
       <li className="fh-entry" key={n}>
         <div className="fh-entry__mark"><Avatar {...i.who} status={undefined} size="xl" shape="square" did={i.icon} didTone={i.tone} quiet /></div>
-        <div className="fh-entry__body"><p className="fh-entry__line">{i.who.name} <Link look="quiet" href={i.href}>{i.did}</Link>{i.about && ` ${i.about}`}</p><p className="fh-entry__foot"><span>{i.detail}</span><time>{i.time}</time></p></div>
+        <div className="fh-entry__body"><p className="fh-entry__line">{i.who.name} {i.href ? <Link look="quiet" href={i.href}>{i.did}</Link> : i.did}{i.about && ` ${i.about}`}</p><p className="fh-entry__foot"><span>{i.detail}</span><time>{i.time}</time></p></div>
       </li>))}</ol>
   );
 }
@@ -287,19 +288,20 @@ export function CardBlock({ children, look = "gray" }: { children: ReactNode; lo
   return look === "plain" ? <div className="fh-card__plain">{children}</div> : <div className="fh-card__block" data-fh-look={look === "gray" ? undefined : look}>{children}</div>;
 }
 export type AgentCardProps = {
-  id: string; name: string; role: string; photo: string; status: Status; shift?: string; onBoard?: string;
+  id: string; name: string; role: string; /** Without one, the name stands beside the agent's letters. */ photo?: string; status: Status; shift?: string; onBoard?: string;
   chat?: ReactNode; next?: { title: string; sub?: string; icon: IconName; tone?: Tone; actions: ReactNode };
-  facts: (Fact & { name: string })[]; price: string; period: string; renews?: ReactNode; trial?: { day: number; of: number; label: string }; actions?: ReactNode;
+  facts: (Fact & { name: string })[]; /** Left out for a person who may not see money. */ price?: string; period?: string; renews?: ReactNode; trial?: { day: number; of: number; label: string }; actions?: ReactNode;
 };
 const statusTone = { active: "green", warning: "amber", stopped: "red", retired: undefined } as const;
 export function AgentCard({ id, name, role, photo, status, shift, onBoard, chat, next, facts, price, period, renews, trial, actions }: AgentCardProps) {
   return (
     <article className="fh-card" data-fh-version="portrait" aria-labelledby={id}>
-      <Photo src={photo} alt="" name={name} heading={{ level: 3, id }} state={shift} stateTone={statusTone[status]} badges={[{ text: role, tone: statusTone[status] }, ...(onBoard ? [{ text: onBoard, icon: "calendar" as const }] : [])]} />
+      {photo ? <Photo src={photo} alt="" name={name} heading={{ level: 3, id }} state={shift} stateTone={statusTone[status]} badges={[{ text: role, tone: statusTone[status] }, ...(onBoard ? [{ text: onBoard, icon: "calendar" as const }] : [])]} />
+        : <TitleBar title={name} sub={onBoard ? `${role}, ${onBoard}` : role} icon="agent" tone="violet" id={id} end={shift && <Badge tone={statusTone[status]}>{shift}</Badge>} />}
       {chat && <div className="fh-card__block">{chat}</div>}
       {next && <div className="fh-card__block"><div className="fh-card__stack"><Name title={next.title} sub={next.sub} icon={next.icon} iconTone={next.tone} size="sm" /><ActionRow look="even">{next.actions}</ActionRow></div></div>}
       <div className="fh-card__body"><Facts items={facts} />
-        <p className="fh-card__footer"><span className="fh-card__price">{price}</span><span className="fh-card__period">{period}</span></p>
+        {price && <p className="fh-card__footer"><span className="fh-card__price">{price}</span><span className="fh-card__period">{period}</span></p>}
         {trial && <div className="fh-card__under"><ProgressSteps done={trial.day} of={trial.of} label={trial.label} tone="amber" /></div>}
         {renews && <div className="fh-card__under">{renews}</div>}
         {actions && <div className="fh-card__under"><ActionRow look="even">{actions}</ActionRow></div>}</div>
