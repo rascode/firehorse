@@ -111,12 +111,6 @@ ${light.join("\n")}
 ${linked.join("\n")}
   }
 ${Object.entries(looks).map(([k, l]) => `  [data-fh-view="${k}"] {\n${l.join("\n")}\n  }`).join("\n")}
-  @media (prefers-color-scheme: light) {
-    :root:not([data-fh-theme]) {
-${light.map((l) => "  " + l).join("\n")}
-      color-scheme: light;
-    }
-  }
   @media (prefers-reduced-motion: reduce) {
     :root {
 ${motion.reducedMotion.map((n) => `      ${n}: 0ms;`).join("\n")}

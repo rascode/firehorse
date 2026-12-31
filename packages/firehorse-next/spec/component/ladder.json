@@ -1,0 +1,32 @@
+{
+  "id": "ladder",
+  "code": "ldr",
+  "level": "component",
+  "name": "Ladder",
+  "plain": "A goal's objectives one under another, each with its progress, person, date and state. Open one to see its actions, each with a ring that has one line for each step. Example: \"Move 12 pages over\", 58%, Reginald, due in 12 days, with \"Move the Agents page, 2 of 4 steps\" inside.",
+  "agent": "React: <Ladder title=\"Objectives\" note=\"2 done, 2 active\" rungs={[…]} />. Each rung is a native details element. A step is one link that covers its row. Put it straight in a Card's plain block or on the page; it brings its own gray. Dates carry how far off they are, and late ones say so in words.",
+  "a11y": {
+    "name": "The ladder is a section named by its title. The ring says how many steps are done.",
+    "role": "Native details and summary, lists of links.",
+    "keyboard": "Each rung is one stop that opens with Enter or Space; each step inside is one link.",
+    "focus-management": "Focus stays on the rung when it opens or closes.",
+    "live-updates": "Not live."
+  },
+  "classes": [
+    "fh-ladder",
+    "fh-ladder__head",
+    "fh-ladder__rung",
+    "fh-ladder__row",
+    "fh-ladder__words",
+    "fh-ladder__bar",
+    "fh-ladder__due",
+    "fh-ladder__steps",
+    "fh-ladder__step",
+    "fh-ladder__foot",
+    "fh-ladder__ring",
+    "fh-ladder__who",
+    "fh-ladder__state"
+  ],
+  "tokens": {},
+  "css": "src/component/ladder.css"
+}

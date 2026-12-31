@@ -17,7 +17,8 @@
     "fh-list__row",
     "fh-list__text",
     "fh-list__title",
-    "fh-list__sub"
+    "fh-list__sub",
+    "fh-list__pick"
   ],
   "tokens": {},
   "css": "src/component/list.css"

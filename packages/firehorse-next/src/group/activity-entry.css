@@ -1,5 +1,5 @@
 @layer fh.group {
-  .fh-entry-list { margin: 0; padding: 0; list-style: none; }
+  .fh-entry-list { margin: 0; padding: var(--fh-space-2) 0; list-style: none; }
   .fh-entry { display: grid; grid-template-columns: var(--fh-entry-mark) minmax(0, 1fr); gap: 0 0.875rem; font: var(--fh-text-md) / 1.35 var(--fh-font-sans); }
   .fh-entry__mark { display: flex; flex-direction: column; align-items: center; }
   .fh-entry:not(:last-child) .fh-entry__mark::after { content: ""; flex: 1; inline-size: 2px; margin-block: var(--fh-space-2) 0; border-radius: var(--fh-radius-pill); background: color-mix(in oklab, var(--fh-color-text) 22%, transparent); }

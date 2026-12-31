@@ -293,6 +293,9 @@ No version, size, shape, tone or option codes. Write `data-code="BND"`.
 ## COL Collection (component, class fh-collection)
 No version, size, shape, tone or option codes. Write `data-code="COL"`.
 
+## LDR Ladder (component, class fh-ladder)
+No version, size, shape, tone or option codes. Write `data-code="LDR"`.
+
 ## LAN Lanes (component, class fh-lanes)
 No version, size, shape, tone or option codes. Write `data-code="LAN"`.
 

@@ -1,8 +1,9 @@
 @layer fh.section {
   .fh-page-header { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "icon main side" "meta meta side" "progress progress progress"; align-items: end; column-gap: var(--fh-space-5); row-gap: var(--fh-space-3); font-family: var(--fh-font-sans); color: var(--fh-color-text); }
-  .fh-page-header__icon { grid-area: icon; display: grid; place-items: center; overflow: hidden; inline-size: 4.5rem; block-size: 4.5rem; border-radius: var(--fh-radius-card); background: var(--fh-color-raised); }
-  .fh-page-header__icon > img { inline-size: 100%; block-size: 100%; object-fit: cover; object-position: 50% 15%; }
+  .fh-page-header__icon { grid-area: icon; display: grid; place-items: center; }
+  .fh-page-header__icon > img { inline-size: 4.5rem; block-size: 4.5rem; border-radius: var(--fh-radius-card); object-fit: cover; object-position: 50% 15%; }
   .fh-page-header__icon > svg { inline-size: 2rem; block-size: 2rem; }
+  .fh-page-header:has(.fh-page-header__icon > svg) { column-gap: var(--fh-space-3); align-items: center; }
   .fh-page-header__main { grid-area: main; min-inline-size: 0; }
   .fh-page-header__title { margin: 0; font-family: var(--fh-font-head); font-size: var(--fh-text-2xl); font-weight: var(--fh-weight-head); letter-spacing: var(--fh-tracking-display); line-height: 1.05; }
   .fh-page-header__sub { margin: var(--fh-space-1) 0 0; font-size: var(--fh-text-md); color: var(--fh-color-muted); }

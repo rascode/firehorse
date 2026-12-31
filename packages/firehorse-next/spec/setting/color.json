@@ -27,6 +27,11 @@
       "light": "#ffffff",
       "plain": "Card background. A card is one step lighter than the group it sits on, so it needs no outline"
     },
+    "--fh-color-lifted": {
+      "dark": "#2a2a2a",
+      "light": "#ffffff",
+      "plain": "A card face one step above raised, as the canvas lead card body (#262626). Use it for the top of a card whose rows sit on raised."
+    },
     "--fh-color-text": {
       "dark": "#f0f0f0",
       "light": "#1b1b1a",
@@ -72,11 +77,6 @@
       "dark": "#f87171",
       "light": "#b91c1c",
       "plain": "Error tone"
-    },
-    "--fh-color-lifted": {
-      "dark": "#262626",
-      "light": "#ffffff",
-      "plain": "A card face one step above raised, as the canvas lead card body (#262626). Use it for the top of a card whose rows sit on raised."
     },
     "--fh-color-pink": {
       "dark": "#f472b6",

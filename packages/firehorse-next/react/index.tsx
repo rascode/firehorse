@@ -13,11 +13,8 @@ const pct = (n: number) => `${Math.max(0, Math.min(100, n))}%`;
 
 /* ---------- elements ---------- */
 
-export function Icon({ name, size, tone }: { name: IconName; size?: "sm" | "lg"; tone?: Tone }) {
+export function Icon({ name, size, tone }: { name: IconName; size?: "sm" | "lg" | "xl"; tone?: Tone }) {
   return <svg className="fh-icon" data-fh-size={size} data-fh-tone={tone} viewBox="0 0 24 24" aria-hidden="true"><path d={icons[name]} /></svg>;
-}
-export function IconTile({ name, tone, size }: { name: IconName; tone?: Tone; size?: "lg" }) {
-  return <span className="fh-icon-tile" data-fh-tone={tone} data-fh-size={size} aria-hidden="true"><Icon name={name} /></span>;
 }
 
 export type ButtonProps = {
@@ -41,7 +38,9 @@ export function Chip({ children, icon, end, tone, href, onPress, look, label }: 
   return onPress ? <button {...shared} type="button" onClick={onPress}>{inside}</button> : <span {...shared}>{inside}</span>;
 }
 
-export type Person = { name: string; photo?: string; status?: Status };
+export type Person = { name: string; photo?: string; status?: Status; /** An agent: with no photo of its own it shows the agent icon, never letters. */ agent?: boolean };
+/** Who does something: a person, or an agent and the person it acts for. */
+export type Who = Person & { actsFor?: Person };
 const initials = (n: string) => n.split(/\s+/).map((w) => w[0]).slice(0, 2).join("").toUpperCase();
 export type AvatarProps = Person & {
   size?: "sm" | "lg" | "xl" | "2xl"; shape?: "square";
@@ -49,22 +48,22 @@ export type AvatarProps = Person & {
   /** Small photo on the corner: the person this agent acts for. */ actsFor?: Person;
   /** True when the name is written right beside it. */ quiet?: boolean;
 };
-export function Avatar({ name, photo, status, size, shape, did, didTone, actsFor, quiet }: AvatarProps) {
+export function Avatar({ name, photo, status, size, shape, did, didTone, actsFor, agent, quiet }: AvatarProps) {
   const said = [name, status, actsFor && `acting for ${actsFor.name}`].filter(Boolean).join(", ");
   return (
-    <span className="fh-avatar" data-fh-size={size} data-fh-shape={shape} data-fh-presence={status} {...(quiet ? { "aria-hidden": true } : { role: "img", "aria-label": said })}>
-      {photo && <img src={photo} alt="" />}{photo ? null : initials(name)}
+    <span className="fh-avatar" data-fh-size={size} data-fh-shape={shape} data-fh-presence={status} data-fh-kind={agent && !photo ? "agent" : undefined} {...(quiet ? { "aria-hidden": true } : { role: "img", "aria-label": said })}>
+      {photo && <img src={photo} alt="" />}{photo ? null : agent ? <Icon name="agent" /> : initials(name)}
       {did && <span className="fh-avatar__mark" data-fh-tone={didTone}><Icon name={did} /></span>}
       {actsFor && <span className="fh-avatar__mark">{actsFor.photo ? <img src={actsFor.photo} alt="" /> : initials(actsFor.name)}</span>}
     </span>
   );
 }
-export function AvatarStack({ people, label, size, shape, max = 4, did, didTone }: { people: Person[]; label?: string; size?: "sm" | "lg" | "xl"; shape?: "square"; max?: number; did?: IconName; didTone?: Tone }) {
+export function AvatarStack({ people, label, size, shape, max = 4, did, didTone }: { people: Who[]; label?: string; size?: "sm" | "lg" | "xl"; shape?: "square"; max?: number; did?: IconName; didTone?: Tone }) {
   // never hide just one person behind a number
   const shown = people.length > max + 1 ? people.slice(0, max) : people;
   return (
     <ul className="fh-avatar-stack" data-fh-size={size} aria-label={label ?? people.map((p) => p.name).join(", ")}>
-      {shown.map((p, i) => <li key={p.name}><Avatar name={p.name} photo={p.photo} size={size} shape={shape} did={i === shown.length - 1 ? did : undefined} didTone={didTone} /></li>)}
+      {shown.map((p, i) => <li key={p.name}><Avatar {...p} status={undefined} size={size} shape={shape} did={i === shown.length - 1 ? did : undefined} didTone={didTone} /></li>)}
       {people.length > shown.length && <li><span className="fh-avatar-stack__more">+{people.length - shown.length}</span></li>}
     </ul>
   );
@@ -86,6 +85,16 @@ export function Used({ used, usedLabel, limit, limitLabel, value, label, tone }:
 export function ProgressSteps({ done, of, label, tone }: { done: number; of: number; label: string; tone?: Tone }) {
   return <div className="fh-progress-steps" role="img" aria-label={label} style={progressTone(tone)}>{Array.from({ length: of }, (_, i) => <i key={i} data-on={i < done ? "" : undefined} />)}</div>;
 }
+/** The same, with a name under each piece: what a goal needs before it can start. */
+export function NamedSteps({ steps, label, tone }: { steps: { name: string; on: boolean }[]; label: string; tone?: Tone }) {
+  return <ol className="fh-progress-steps" aria-label={label} style={progressTone(tone)}>{steps.map((s) => <li key={s.name} data-on={s.on ? "" : undefined}><span>{s.name}<span className="fh-sr-only">{s.on ? ", filled in" : ", missing"}</span></span></li>)}</ol>;
+}
+/** A small ring with one thin line for each step, and a tick once all are done. */
+export function StepRing({ done, of, tone }: { done: number; of: number; tone?: Tone }) {
+  const n = Math.max(1, of), gap = n > 1 ? 0.21 : 0, at = (a: number) => `${(11 + 10 * Math.sin(a)).toFixed(2)} ${(11 - 10 * Math.cos(a)).toFixed(2)}`, full = of > 0 && done >= of;
+  const line = (i: number) => { const a = (2 * Math.PI * i) / n + gap, b = (2 * Math.PI * (i + 1)) / n - gap; return n > 1 ? `M${at(a)}A10 10 0 ${b - a > Math.PI ? 1 : 0} 1 ${at(b)}` : "M11 1a10 10 0 1 1 0 20a10 10 0 1 1 0-20Z"; };
+  return <span className="fh-step-ring" role="img" aria-label={of ? `${done} of ${of} steps done` : "No steps yet"} style={progressTone(tone)}><svg viewBox="0 0 22 22" aria-hidden="true">{Array.from({ length: n }, (_, i) => <path key={i} d={line(i)} data-on={i < done ? "" : undefined} />)}</svg>{full && <Icon name="check" />}</span>;
+}
 export function ProgressRing({ value, label, tone, children }: { value: number; label: string; tone?: Tone; children?: ReactNode }) {
   const round = 2 * Math.PI * 16;
   return (
@@ -99,12 +108,12 @@ export function ProgressUprights({ items, label, tone }: { items: { name: string
   return <ul className="fh-progress-uprights" aria-label={label} style={progressTone(tone)}>{items.map((i) => <li key={i.name} aria-label={`${i.name}, ${i.value} percent`}><i style={v({ "--_v": pct(i.value) })} /><span>{i.name}</span></li>)}</ul>;
 }
 
-export function TextInput({ label, note, error, id, name, type = "text", value, placeholder, required, size, long, onChange }: { label: string; id: string; note?: string; error?: string; name?: string; type?: "text" | "email" | "tel" | "url" | "password" | "date" | "time" | "number"; value?: string; placeholder?: string; required?: boolean; size?: "sm" | "lg"; long?: boolean; onChange?: (value: string) => void }) {
+export function TextInput({ label, icon, note, error, id, name, type = "text", value, placeholder, required, size, long, onChange }: { label: string; /** What the field is, at a glance. */ icon?: IconName; id: string; note?: string; error?: string; name?: string; type?: "text" | "email" | "tel" | "url" | "password" | "date" | "time" | "number"; value?: string; placeholder?: string; required?: boolean; size?: "sm" | "lg"; long?: boolean; onChange?: (value: string) => void }) {
   const said = [note && `${id}-note`, error && `${id}-error`].filter(Boolean).join(" ") || undefined;
   const shared = { className: "fh-input", id, name: name ?? id, defaultValue: value, placeholder, required, "data-fh-size": size, "aria-describedby": said, "aria-invalid": error ? true : undefined, onChange: onChange && ((e: { target: { value: string } }) => onChange(e.target.value)) };
   return (
     <div className="fh-field">
-      <label className="fh-field__label" htmlFor={id}>{label}</label>
+      <label className="fh-field__label" htmlFor={id}>{icon && <Icon name={icon} size="sm" />}{label}</label>
       {note && <span className="fh-field__note" id={`${id}-note`}>{note}</span>}
       {long ? <textarea {...shared} /> : <input {...shared} type={type} />}
       {error && <p className="fh-error" id={`${id}-error`} role="alert">{error}</p>}
@@ -113,10 +122,10 @@ export function TextInput({ label, note, error, id, name, type = "text", value, 
 }
 
 /** A choice from a fixed list. `dot` is the color of the picked state. */
-export function Select({ label, note, id, value, options, dot, onChange }: { label: string; id: string; note?: string; value: string; options: { value: string; name: string }[]; dot?: Tone; onChange?: (value: string) => void }) {
+export function Select({ label, icon, note, id, value, options, dot, onChange }: { label: string; icon?: IconName; id: string; note?: string; value: string; options: { value: string; name: string }[]; dot?: Tone; onChange?: (value: string) => void }) {
   return (
     <div className="fh-field">
-      <label className="fh-field__label" htmlFor={id}>{label}</label>
+      <label className="fh-field__label" htmlFor={id}>{icon && <Icon name={icon} size="sm" />}{label}</label>
       {note && <span className="fh-field__note" id={`${id}-note`}>{note}</span>}
       <span className="fh-select" data-fh-lead={dot && "dot"}>{dot && <span className="fh-select__lead" aria-hidden="true"><span className="fh-select__dot" style={v({ "--fh-choice-dot": `var(--fh-color-${dot})` })} /></span>}
         <select className="fh-input" id={id} name={id} defaultValue={value} aria-describedby={note && `${id}-note`} onChange={onChange && ((e) => onChange(e.target.value))}>{options.map((o) => <option key={o.value} value={o.value}>{o.name}</option>)}</select></span>
@@ -205,7 +214,7 @@ export function SearchBox({ label, name = "q", value, onChange }: { label: strin
   return <span className="fh-search"><Icon name="search" /><input type="search" name={name} aria-label={label} placeholder={label} defaultValue={value} onChange={onChange && ((e) => onChange(e.target.value))} /></span>;
 }
 export function Name({ title, sub, person, logo, icon, iconTone, href, size, badge }: { title: string; sub?: string; person?: Omit<AvatarProps, "name">; logo?: Omit<LogoProps, "name">; icon?: IconName; iconTone?: Tone; href?: string; size?: "sm"; /** A word on its state, under the name. */ badge?: ReactNode }) {
-  const inside = <>{person && <Avatar shape="square" size={size ? undefined : "lg"} {...person} name={title} quiet />}{logo && <Logo {...logo} name={title} quiet />}{icon && <IconTile name={icon} tone={iconTone} />}<span className="fh-name__words"><span className="fh-name__title">{title}</span>{sub && <span className="fh-name__sub">{sub}</span>}{badge && <span className="fh-name__badge">{badge}</span>}</span></>;
+  const inside = <>{person && <Avatar shape="square" size={size ? undefined : "lg"} {...person} name={title} quiet />}{logo && <Logo {...logo} name={title} quiet />}{icon && <Icon size="lg" name={icon} tone={iconTone} />}<span className="fh-name__words"><span className="fh-name__title">{title}</span>{sub && <span className="fh-name__sub">{sub}</span>}{badge && <span className="fh-name__badge">{badge}</span>}</span></>;
   return href ? <a className="fh-name" data-fh-size={size} href={href}>{inside}</a> : <span className="fh-name" data-fh-size={size}>{inside}</span>;
 }
 export type Fact = { icon: IconName; tone?: Tone; name?: string; value: ReactNode };
@@ -221,7 +230,7 @@ export function SettingRows({ items, size }: { items: { icon: IconName; tone?: T
 export type TitleBarProps = { title: string; sub?: string; icon?: IconName; tone?: Tone; logo?: Omit<LogoProps, "name">; count?: number; end?: ReactNode; level?: 2 | 3; id?: string };
 export function TitleBar({ title, sub, icon, tone, logo, count, end, level = 3, id }: TitleBarProps) {
   const H = `h${level}` as "h2" | "h3";
-  return <div className="fh-title-bar">{icon && <IconTile name={icon} tone={tone} />}{logo && <Logo {...logo} name={title} quiet />}<div className="fh-title-bar__words"><H className="fh-title-bar__title" id={id}>{title}{count !== undefined && <Count>{count}</Count>}</H>{sub && <p className="fh-title-bar__sub">{sub}</p>}</div>{end && <div className="fh-title-bar__end">{end}</div>}</div>;
+  return <div className="fh-title-bar">{icon && <Icon size="lg" name={icon} tone={tone} />}{logo && <Logo {...logo} name={title} quiet />}<div className="fh-title-bar__words"><H className="fh-title-bar__title" id={id}>{title}{count !== undefined && <Count>{count}</Count>}</H>{sub && <p className="fh-title-bar__sub">{sub}</p>}</div>{end && <div className="fh-title-bar__end">{end}</div>}</div>;
 }
 export function ShareBar({ parts, label }: { parts: { name: string; share: number; value: string; sub?: string; person?: Person }[]; label: string }) {
   return (
@@ -244,14 +253,35 @@ export function Agenda({ items, label }: { items: { time: string; title: string;
   return <ol className="fh-agenda" aria-label={label}>{items.map((i) => <li className="fh-agenda__item" key={i.time + i.title} data-fh-tone={i.tone} aria-current={i.now ? "time" : undefined}><time className="fh-agenda__time">{i.time}</time><span className="fh-agenda__words"><strong>{i.title}</strong>{i.sub && <small>{i.sub}</small>}</span>{i.end && <span className="fh-agenda__end">{i.end}</span>}</li>)}</ol>;
 }
 /** A goal: how far along it is, and its objectives as steps. */
+export type Due = { main: string; sub?: string; late?: boolean };
+export type RungStep = { id: string; title: string; sub: string; href: string; done: number; of: number; finished?: boolean; who?: Who; due?: Due; status: { name: string; tone?: BadgeProps["tone"] } };
+export type Rung = { id: string; title: string; sub?: string; icon?: IconName; tone?: Tone; /** Percent; null when it is not measured. */ done: number | null; who?: Who; due?: Due; status: { name: string; tone?: BadgeProps["tone"] }; /** Its own page. */ href?: string; steps: RungStep[]; add?: { name: string; note: string; onPress?: () => void }; open?: boolean };
+const DueWords = ({ due }: { due?: Due }) => <span className="fh-ladder__due">{due?.main ?? "No date"}{due?.sub && <small data-fh-late={due.late ? "" : undefined}>{due.sub}</small>}</span>;
+/** Objectives one under another; each opens to its actions, and people, dates and states stand in shared columns. */
+export function Ladder({ title, count, note, rungs }: { title: string; count?: number; note?: string; rungs: Rung[] }) {
+  return (
+    <section className="fh-ladder" aria-label={title}><h3 className="fh-ladder__head">{title}{count !== undefined && <Count>{count}</Count>}{note && <small>{note}</small>}</h3>
+      {rungs.map((r) => (
+        <details className="fh-ladder__rung" key={r.id} open={r.open} data-fh-tone={r.tone}>
+          <summary className="fh-ladder__row"><Icon name={r.icon ?? "target"} size="lg" tone={r.tone} /><span className="fh-ladder__words"><strong>{r.title}</strong>{r.sub && <small>{r.sub}</small>}</span>
+            <span className="fh-ladder__bar">{r.done === null ? <span>Not measured</span> : <><Progress value={r.done} label={`${r.title}, ${Math.round(r.done)}% done`} tone={r.tone} /><span>{Math.round(r.done)}%</span></>}</span>
+            <span className="fh-ladder__who">{r.who && <Avatar {...r.who} size="lg" shape="square" />}</span><DueWords due={r.due} /><span className="fh-ladder__state"><Badge tone={r.status.tone}>{r.status.name}</Badge></span><Icon name="down" /></summary>
+          {r.steps.length > 0 && <ul className="fh-ladder__steps">{r.steps.map((s) => (
+            <li key={s.id}><a className="fh-ladder__row fh-ladder__step" href={s.href} data-fh-state={s.finished ? "done" : undefined}><span className="fh-ladder__ring"><StepRing done={s.finished ? Math.max(1, s.of) : s.done} of={s.finished ? Math.max(1, s.of) : s.of} tone={r.tone} /></span><span className="fh-ladder__words"><strong>{s.title}</strong><small>{s.sub}</small></span>
+              <span className="fh-ladder__who">{s.who && <Avatar {...s.who} size="lg" shape="square" />}</span><DueWords due={s.due} /><span className="fh-ladder__state"><Badge tone={s.status.tone}>{s.status.name}</Badge></span><Icon name="open" /></a></li>))}</ul>}
+          {(r.add || r.href) && <div className="fh-ladder__foot">{r.add && <Button look="soft" size="sm" icon="plus" disabled={!r.add.onPress} onPress={r.add.onPress}>{r.add.name}</Button>}{r.href && <Button look="ghost" size="sm" end="open" href={r.href} label={`Open ${r.title}`}>Open</Button>}{r.add?.note}</div>}
+        </details>))}
+    </section>
+  );
+}
 export function GoalCard({ id, title, sub, icon, tone, done, note, objectives, href }: { id: string; title: string; sub: string; icon: IconName; tone: Tone; done: number; note: string; objectives: { done: number; of: number }; href?: string }) {
   const said = `${objectives.done} of ${objectives.of} objectives`;
   return <article className="fh-card" data-fh-version="goal" aria-labelledby={id}><div className="fh-card__bar"><TitleBar id={id} title={title} sub={sub} icon={icon} tone={tone} end={href && <Button look="ghost" size="xs" icon="open" href={href} label={`Open ${title}`} />} /></div><div className="fh-card__body"><p className="fh-card__figure">{done}%</p><p className="fh-card__sub">{note}</p><div className="fh-card__under"><ProgressSteps done={objectives.done} of={objectives.of} label={`${said} done`} tone={tone} /></div><p className="fh-card__sub">{said}</p></div></article>;
 }
 
-export type LeadRow = { text: string; meta?: string; href?: string; action?: ReactNode; tick?: { label: string; onChange?: (on: boolean) => void } };
+export type LeadRow = { text: string; meta?: string; /** The date has passed. */ late?: boolean; /** Who does it, as a small photo before the words. */ who?: Who; href?: string; action?: ReactNode; tick?: { label: string; onChange?: (on: boolean) => void } };
 export type LeadCardProps = {
-  id: string; title: string; sub?: string; /** One photo, or a few overlapping: who is behind the figure. */ person?: Person | Person[]; tone?: "sky" | "green" | "amber" | "violet";
+  id: string; title: string; sub?: string; /** One photo, or a few overlapping: who is behind the figure. */ person?: Who | Who[]; tone?: "sky" | "green" | "amber" | "violet";
   /** Text, or what stands in its place while it loads or when it is not known. A zero is an answer: write "0". */ figure: string | "loading" | { unknown: string };
   label?: string; progress?: { value: number; max?: number; label: string }; chart?: ReactNode; rows?: LeadRow[];
 };
@@ -259,14 +289,14 @@ export function LeadCard({ id, title, sub, person, tone, figure, label, progress
   return (
     <article className="fh-card" data-fh-tone={tone} aria-labelledby={id}>
       <div className="fh-card__body">
-        <h3 className="fh-card__title" id={id}>{Array.isArray(person) ? <AvatarStack people={person} shape="square" /> : person ? <Avatar {...person} status={undefined} shape="square" quiet /> : <span className="fh-card__dot" aria-hidden="true" />}{title}</h3>
+        <h3 className="fh-card__title" id={id}>{Array.isArray(person) ? <AvatarStack people={person} shape="square" /> : person ? <Avatar {...person} status={undefined} shape="square" /> : <span className="fh-card__dot" aria-hidden="true" />}{title}</h3>
         {sub && <p className="fh-card__sub">{sub}</p>}
         {figure === "loading" ? <Loading shape="figure" label={`Loading ${title}`} /> : typeof figure === "string" ? <p className="fh-card__figure">{figure}</p> : <p className="fh-card__unknown"><Icon name="warning" tone="red" />{figure.unknown}</p>}
         {progress && <progress className="fh-progress" value={progress.value} max={progress.max ?? 100} aria-label={progress.label} />}
         {label && <p className="fh-card__label">{label}</p>}
         {chart && <div className="fh-card__aside">{chart}</div>}
       </div>
-      {rows && <ul className="fh-card__rows">{rows.map((r) => <li className="fh-card__row" key={r.text}>{r.tick && <Checkbox label={r.tick.label} shape="round" showLabel={false} onChange={r.tick.onChange} />}{r.href ? <a className="fh-card__row-text" href={r.href}>{r.text}</a> : <span className="fh-card__row-text">{r.text}</span>}{r.meta && <span className="fh-card__row-meta">{r.meta}</span>}{r.action}</li>)}</ul>}
+      {rows && <ul className="fh-card__rows">{rows.map((r) => <li className="fh-card__row" key={r.text}>{r.tick && <Checkbox label={r.tick.label} shape="round" showLabel={false} onChange={r.tick.onChange} />}{r.who && <Avatar {...r.who} status={undefined} size="sm" shape="square" />}{r.href ? <a className="fh-card__row-text" href={r.href}>{r.text}</a> : <span className="fh-card__row-text">{r.text}</span>}{r.meta && <span className="fh-card__row-meta" data-fh-late={r.late ? "" : undefined}>{r.meta}</span>}{r.action}</li>)}</ul>}
     </article>
   );
 }
@@ -317,21 +347,21 @@ export function AddCard({ id, title, text, people, facts, action }: { id: string
   );
 }
 
-export type ListItem = { title: string; sub?: string; href?: string; person?: Person; icon?: IconName; tone?: Tone; end?: ReactNode };
+export type ListItem = { title: string; sub?: string; href?: string; person?: Who; /** A round box to tick, in place of an icon. A ticked line steps back. */ tick?: { label: string; on?: boolean; onChange?: (on: boolean) => void }; icon?: IconName; tone?: Tone; end?: ReactNode };
 export function List({ items, label }: { items: ListItem[]; label: string }) {
-  return <ul className="fh-list" aria-label={label}>{items.map((i, n) => <li className="fh-list__row" key={`${i.title}-${n}`}>{i.person && <Avatar {...i.person} size="2xl" shape="square" quiet />}{i.icon && <IconTile name={i.icon} tone={i.tone} />}<span className="fh-list__text">{i.href ? <a className="fh-list__title" href={i.href}>{i.title}</a> : <span className="fh-list__title">{i.title}</span>}{i.sub && <span className="fh-list__sub">{i.sub}</span>}</span>{i.end}</li>)}</ul>;
+  return <ul className="fh-list" aria-label={label}>{items.map((i, n) => <li className="fh-list__row" key={`${i.title}-${n}-${i.tick?.on}`} data-fh-state={i.tick?.on ? "done" : undefined}>{i.tick && <Checkbox label={i.tick.label} on={i.tick.on} shape="round" showLabel={false} onChange={i.tick.onChange} />}{i.person && <Avatar {...i.person} size="xl" shape="square" quiet />}{i.icon && <Icon size="lg" name={i.icon} tone={i.tone} />}<span className="fh-list__text">{i.href ? <a className="fh-list__title" href={i.href}>{i.title}</a> : <span className="fh-list__title">{i.title}</span>}{i.sub && <span className="fh-list__sub">{i.sub}</span>}</span>{i.end}</li>)}</ul>;
 }
 /** Names an icon button, explains a word, or says why a button cannot be pressed yet. Never for something a person must read. */
 export function Hint({ id, title, text, press, children }: { id: string; title?: string; text: string; /** The key that does the same. */ press?: string; /** A Button with the same name, or the word itself. */ children: ReactNode }) {
   return <span className="fh-hint">{typeof children === "string" ? <button type="button" className="fh-hint__word" aria-describedby={id}>{children}</button> : children}<span className="fh-hint__words" role="tooltip" id={id}>{title && <b>{title}</b>}{text}{press && <kbd>{press}</kbd>}</span></span>;
 }
-export type Choice = { value: string; name: string; sub?: string; person?: Person; dot?: Tone };
+export type Choice = { value: string; name: string; sub?: string; person?: Who; dot?: Tone };
 /** Pick one of a few. rows: one under another with a photo and a second line, for people and agents. */
-export function Choices({ label, name, options, value, look, onChange }: { label: string; name: string; options: Choice[]; value?: string; look?: "rows"; onChange?: (value: string) => void }) {
+export function Choices({ label, icon, titled, name, options, value, look, onChange }: { label: string; icon?: IconName; /** Shows the label over rows too, as in a form. */ titled?: boolean; name: string; options: Choice[]; value?: string; look?: "rows"; onChange?: (value: string) => void }) {
   const input = (o: Choice) => <input type="radio" name={name} value={o.value} defaultChecked={o.value === value} onChange={onChange && (() => onChange(o.value))} />;
   return (
-    <fieldset className="fh-choice-group"><legend className={look ? "fh-sr-only" : "fh-choice-group__legend"}>{label}</legend>
-      {look === "rows" ? <ul className="fh-list" data-fh-look="card">{options.map((o) => <li className="fh-list__row" key={o.value}>{o.person && <Avatar {...o.person} status={undefined} size="xl" shape="square" quiet />}<span className="fh-list__text"><span className="fh-list__title">{o.name}</span>{o.sub && <span className="fh-list__sub">{o.sub}</span>}</span><label className="fh-checkbox" data-fh-shape="round">{input(o)}<span className="fh-sr-only">{o.name}</span></label></li>)}</ul>
+    <fieldset className="fh-choice-group"><legend className={look && !titled ? "fh-sr-only" : "fh-choice-group__legend"}>{icon && <Icon name={icon} size="sm" />}{label}</legend>
+      {look === "rows" ? <ul className="fh-list" data-fh-look="card">{options.map((o) => <li className="fh-list__row" key={o.value}>{o.person ? <Avatar {...o.person} status={undefined} size="xl" shape="square" quiet /> : null}<span className="fh-list__text"><span className="fh-list__title">{o.name}</span>{o.sub && <span className="fh-list__sub">{o.sub}</span>}</span><label className="fh-checkbox fh-list__pick" data-fh-shape="round">{input(o)}<span className="fh-sr-only">{o.name}</span></label></li>)}</ul>
         : <div className="fh-choice-group__items">{options.map((o) => <label className="fh-choice" key={o.value}>{input(o)}<span className="fh-choice__face">{o.dot && <span className="fh-choice__dot" style={v({ "--fh-choice-dot": `var(--fh-color-${o.dot})` })} />}{o.name}</span></label>)}</div>}
     </fieldset>
   );
@@ -367,7 +397,7 @@ export function Gallery({ items, label, look, add, ring }: { items: { src: strin
 }
 export function State({ kind, title, text, action, icon, level }: { kind: "empty" | "loading" | "error"; title: string; text?: string; action?: ReactNode; icon?: IconName; /** Set when it stands in for the whole page, so the page still has a title. */ level?: 1 }) {
   const H = level ? "h1" : "p";
-  return <div className="fh-state" data-fh-kind={kind} role={kind === "error" ? "alert" : "status"}>{kind === "loading" ? <span className="fh-spinner" aria-hidden="true" /> : <IconTile name={icon ?? (kind === "error" ? "warning" : "plus")} tone={kind === "error" ? "red" : undefined} />}<H className="fh-state__title">{title}</H>{text && <p className="fh-state__text">{text}</p>}{action}</div>;
+  return <div className="fh-state" data-fh-kind={kind} role={kind === "error" ? "alert" : "status"}>{kind === "loading" ? <span className="fh-spinner" aria-hidden="true" /> : <Icon size="xl" name={icon ?? (kind === "error" ? "warning" : "plus")} tone={kind === "error" ? "red" : undefined} />}<H className="fh-state__title">{title}</H>{text && <p className="fh-state__text">{text}</p>}{action}</div>;
 }
 
 const chartTone = (n?: 1 | 2 | 3 | 4 | 5) => (n ? v({ "--fh-chart-tone": `var(--fh-chart-${n})` }) : undefined);
@@ -398,7 +428,7 @@ export function WeekChart({ days, label }: { days: { day: string; date: string; 
   return <ol className="fh-week" aria-label={label} style={v({ "--fh-week-days": days.length })}>{days.map((d) => <li className="fh-week__day" key={d.date} aria-current={d.today ? "date" : undefined}><span className="fh-week__date"><span>{d.day}</span><strong>{d.date}</strong></span>{d.items.map((i) => <span className="fh-week__item" key={i.text} data-fh-tone={i.tone}>{i.text}{i.sub && <small>{i.sub}</small>}</span>)}{!d.items.length && <span className="fh-week__free">{d.free ?? "Nothing planned"}</span>}</li>)}</ol>;
 }
 export function Permissions({ rules, look, label }: { rules: { title: string; sub?: string; icon: IconName; tone?: Tone; end?: ReactNode }[]; look?: "stack"; label: string }) {
-  return <ul className="fh-permissions" data-fh-look={look} aria-label={label}>{rules.map((r) => <li className="fh-permissions__rule" key={r.title}><IconTile name={r.icon} tone={r.tone} /><span className="fh-permissions__words">{r.title}{r.sub && <small>{r.sub}</small>}</span>{r.end}</li>)}</ul>;
+  return <ul className="fh-permissions" data-fh-look={look} aria-label={label}>{rules.map((r) => <li className="fh-permissions__rule" key={r.title}><Icon size="lg" name={r.icon} tone={r.tone} /><span className="fh-permissions__words">{r.title}{r.sub && <small>{r.sub}</small>}</span>{r.end}</li>)}</ul>;
 }
 export type Lane = { way: "in" | "out"; what: string; off?: string };
 export type ConnectionRow = { id: string; name: string; sub: string; logo?: string; icon?: IconName; tone?: Tone; state?: string; /** Green unless the system is off or needs someone; null is gray. */ stateTone?: BadgeProps["tone"] | null; source?: { name: string; logo?: string; icon?: IconName }; lanes: Lane[]; action?: ReactNode };
@@ -468,7 +498,7 @@ export function Outline({ items }: { items: { name: string; icon: IconName; href
 }
 /** What can be added. */
 export function PartTray({ title = "Add a part", parts, onAdd }: { title?: string; parts: { name: string; icon: IconName; tone?: Tone }[]; onAdd: (name: string) => void }) {
-  return <div className="fh-part-tray" role="group" aria-label={title}><p className="fh-part-tray__title">{title}</p><div className="fh-part-tray__parts">{parts.map((p) => <button type="button" className="fh-part-tray__part" key={p.name} aria-label={`Add ${p.name}`} onClick={() => onAdd(p.name)}><IconTile name={p.icon} tone={p.tone} />{p.name}</button>)}</div></div>;
+  return <div className="fh-part-tray" role="group" aria-label={title}><p className="fh-part-tray__title">{title}</p><div className="fh-part-tray__parts">{parts.map((p) => <button type="button" className="fh-part-tray__part" key={p.name} aria-label={`Add ${p.name}`} onClick={() => onAdd(p.name)}><Icon size="lg" name={p.icon} tone={p.tone} />{p.name}</button>)}</div></div>;
 }
 export type PaperPart = { id: string; kind: "Opening" | "Words" | "Quote"; title?: string; text: string } | { id: string; kind: "Chart"; title?: string; chart: ReactNode };
 /** What is being written, as it will read. The picked part has a ring and says what it is. */

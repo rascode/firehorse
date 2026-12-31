@@ -4,6 +4,6 @@
   .fh-name__title { font-weight: var(--fh-weight-semibold); overflow-wrap: anywhere; }
   .fh-name__sub { overflow-wrap: anywhere; font-size: var(--fh-text-xs); color: var(--fh-color-muted); }
   .fh-name__badge { margin-block-start: var(--fh-space-1); }
-  .fh-name[data-fh-size="sm"] { gap: var(--fh-space-2); font-size: var(--fh-text-sm); }
+  .fh-name[data-fh-size="sm"] { gap: 0.625rem; font-size: var(--fh-text-sm); }
   a.fh-name:hover .fh-name__title { text-decoration: underline; }
 }

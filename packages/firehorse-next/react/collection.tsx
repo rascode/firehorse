@@ -1,16 +1,18 @@
 "use client";
 // Many of one thing. A page gives the things once, and the piece shows them as a table, cards, lanes or a timeline.
 import { useState, type ReactNode } from "react";
-import { ActionRow, AvatarStack, Badge, Band, Button, Card, CardBlock, Checkbox, Chip, Count, DataLine, Facts, Name, Progress, SearchBox, SegmentedControl, State, type BadgeProps, type Fact, type IconName, type Person, type Tone } from "./index";
+import { ActionRow, AvatarStack, Badge, Band, Button, Card, CardBlock, Checkbox, Chip, Count, DataLine, Facts, Name, Progress, ProgressSteps, SearchBox, SegmentedControl, State, type BadgeProps, type Fact, type IconName, type Tone, type Who } from "./index";
 
+/** What stands in a cell: words; two lines, the second red when late; who does it; or how far along it is, null when nobody measures it. */
+export type Cell = ReactNode | { main: string; sub?: string; late?: boolean } | { who: Who | Who[]; sub?: string } | { done: number | null; tone?: Tone };
 export type Item = {
   id: string; title: string; sub?: string; icon?: IconName; tone?: Tone; /** A company mark, in place of the icon. */ logo?: string; href?: string;
-  status?: { name: string; tone?: BadgeProps["tone"] }; people?: Person[]; /** Percent. */ done?: number; when?: string; late?: boolean;
-  /** For the table: what stands under each column. */ cells?: Record<string, ReactNode | { main: string; sub?: string; late?: boolean }>;
-  /** For cards. */ facts?: (Fact & { name: string })[]; /** For groups and lanes. */ group?: string; lane?: string;
+  status?: { name: string; tone?: BadgeProps["tone"] }; people?: Who[]; /** Percent. */ done?: number; when?: string; late?: boolean;
+  /** For the table: what stands under each column. */ cells?: Record<string, Cell>;
+  /** For cards. */ facts?: (Fact & { name: string })[]; /** For cards: the big number, and pieces done of all. */ figure?: string; steps?: { done: number; of: number; name: string }; /** For groups and lanes. */ group?: string; lane?: string;
   /** For the timeline: the first and last day, counted from 0. */ days?: [number, number]; note?: string;
 };
-export type Column = { key: string; name: string; kind?: "money" | "num" | "mono" | "muted"; /** Stays on a phone. Only the name and the status do otherwise. */ phone?: boolean };
+export type Column = { key: string; name: string; kind?: "money" | "num" | "mono" | "muted" | "progress"; /** Stays on a phone. Only the name and the status do otherwise. */ phone?: boolean };
 export type View = "Table" | "Cards" | "Lanes" | "Timeline";
 export type CollectionProps = {
   /** What these are, such as "clients". */ what: string; items: Item[]; columns?: Column[]; lanes?: { name: string; tone: Tone }[]; timeline?: { days: string[] };
@@ -22,7 +24,13 @@ export type CollectionProps = {
   empty: { title: string; text: string; action?: ReactNode };
 };
 const look = { Table: { icon: "list", tone: "sky" }, Cards: { icon: "box", tone: "green" }, Lanes: { icon: "layers", tone: "violet" }, Timeline: { icon: "calendar", tone: "amber" } } as const;
-const cell = (c: ReactNode | { main: string; sub?: string; late?: boolean }) => c && typeof c === "object" && "main" in c ? <span className="fh-table__two"><strong>{c.main}</strong>{c.sub && <small data-fh-late={c.late ? "" : undefined}>{c.sub}</small>}</span> : (c as ReactNode);
+function cell(c: Cell): ReactNode {
+  if (!c || typeof c !== "object") return c as ReactNode;
+  if ("main" in c) return <span className="fh-table__two"><strong>{c.main}</strong>{c.sub && <small data-fh-late={c.late ? "" : undefined}>{c.sub}</small>}</span>;
+  if ("who" in c) return Array.isArray(c.who) ? <AvatarStack people={c.who} shape="square" size="lg" /> : <span className="fh-table__who"><Name title={c.who.name} sub={c.sub ?? (c.who.actsFor && `for ${c.who.actsFor.name}`)} person={c.who} size="sm" /></span>;
+  if ("done" in c) return c.done === null ? "Not measured" : <span className="fh-table__bar"><Progress value={c.done} label={`${Math.round(c.done)}% done`} tone={c.tone} /><span>{Math.round(c.done)}%</span></span>;
+  return c as ReactNode;
+}
 
 export function Collection(p: CollectionProps) {
   const [own, setOwn] = useState<View>(p.view ?? p.views[0]);
@@ -76,9 +84,10 @@ function TableView({ what, first = "Name", items, columns = [], groups, picked, 
   );
 }
 const ItemCard = ({ item: i }: { item: Item }) => (
-  <Card id={`card-${i.id}`} bar={{ title: i.title, sub: i.sub, icon: i.icon, tone: i.tone, logo: i.logo ? { src: i.logo } : undefined, end: i.status && <Badge tone={i.status.tone}>{i.status.name}</Badge> }} actions={i.href && <Button size="lg" end="right" href={i.href} label={`Open ${i.title}`}>Open</Button>}>
+  <Card id={`card-${i.id}`} bar={{ title: i.title, sub: i.sub, icon: i.icon, tone: i.tone, logo: i.logo ? { src: i.logo } : undefined, end: i.status && <Badge tone={i.status.tone}>{i.status.name}</Badge> }} sum={i.figure ? { label: i.steps ? (i.steps.of ? `${i.steps.done} of ${i.steps.of} ${i.steps.name}` : `No ${i.steps.name} yet`) : "", value: i.figure, aside: i.people && <AvatarStack people={i.people} size="xl" shape="square" /> } : undefined} actions={i.href && <Button look="soft" size="lg" end="right" href={i.href} label={`Open ${i.title}`}>Open</Button>}>
+    {i.steps && i.steps.of > 0 && <CardBlock look="plain"><ProgressSteps done={i.steps.done} of={i.steps.of} label={`${i.steps.done} of ${i.steps.of} ${i.steps.name}`} tone={i.tone} /></CardBlock>}
     {i.facts && <CardBlock><Facts items={i.facts} /></CardBlock>}
-    {(i.people || i.done !== undefined) && <CardBlock look="plain"><ActionRow look="fill" label={`${i.title}, so far`}>{i.done !== undefined && <Progress value={i.done} label={`${i.done}% done`} tone="sky" />}{i.people && <AvatarStack people={i.people} shape="square" />}</ActionRow></CardBlock>}
+    {!i.figure && (i.people || i.done !== undefined) && <CardBlock look="plain"><ActionRow look="fill" label={`${i.title}, so far`}>{i.done !== undefined && <Progress value={i.done} label={`${i.done}% done`} tone="sky" />}{i.people && <AvatarStack people={i.people} shape="square" />}</ActionRow></CardBlock>}
   </Card>
 );
 function LanesView({ items, lanes = [], onAddTo }: CollectionProps) {

@@ -11,7 +11,7 @@ export function FocusPage({ media, theme, show = "sign-in" }: { media: Media; th
     </Focus>
   );
   if (show === "nothing-here") return (
-    <Focus theme={theme} mark={<F.IconTile name="search" size="lg" />} title="This page is not here" text="It may have moved. Look for it, or go back to where you were." foot="Helm by Rascode"><F.SearchBox label="Find anything" /><F.Button wide size="lg" end="home" href="#today">Go to Today</F.Button></Focus>
+    <Focus theme={theme} mark={<F.Icon name="search" size="xl" />} title="This page is not here" text="It may have moved. Look for it, or go back to where you were." foot="Helm by Rascode"><F.SearchBox label="Find anything" /><F.Button wide size="lg" end="home" href="#today">Go to Today</F.Button></Focus>
   );
   return (
     <Focus theme={theme} mark={<F.Avatar name="Rascode" photo={media.rascode} size="2xl" shape="square" quiet />} title="Good day, Rascode" text="Use your passkey, or have a link sent to your email." foot="Helm by Rascode">

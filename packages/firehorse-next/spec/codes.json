@@ -722,6 +722,12 @@
       "plain": "Collection",
       "aliases": []
     },
+    "LDR": {
+      "kind": "unit",
+      "name": "ladder",
+      "plain": "Ladder",
+      "aliases": []
+    },
     "LAN": {
       "kind": "unit",
       "name": "lanes",
@@ -1400,6 +1406,12 @@
       "family": "collection",
       "level": "component",
       "class": "fh-collection",
+      "accepts": {}
+    },
+    "LDR": {
+      "family": "ladder",
+      "level": "component",
+      "class": "fh-ladder",
       "accepts": {}
     },
     "LAN": {
