@@ -401,7 +401,7 @@ export function Permissions({ rules, look, label }: { rules: { title: string; su
   return <ul className="fh-permissions" data-fh-look={look} aria-label={label}>{rules.map((r) => <li className="fh-permissions__rule" key={r.title}><IconTile name={r.icon} tone={r.tone} /><span className="fh-permissions__words">{r.title}{r.sub && <small>{r.sub}</small>}</span>{r.end}</li>)}</ul>;
 }
 export type Lane = { way: "in" | "out"; what: string; off?: string };
-export type ConnectionRow = { id: string; name: string; sub: string; logo?: string; icon?: IconName; tone?: Tone; state?: string; source?: { name: string; logo?: string; icon?: IconName }; lanes: Lane[]; action?: ReactNode };
+export type ConnectionRow = { id: string; name: string; sub: string; logo?: string; icon?: IconName; tone?: Tone; state?: string; /** Green unless the system is off or needs someone; null is gray. */ stateTone?: Tone | null; source?: { name: string; logo?: string; icon?: IconName }; lanes: Lane[]; action?: ReactNode };
 export function Connections({ rows, agents, label, side, chooses }: { rows: ConnectionRow[]; agents: Person[]; label: string; side?: { title: string; text?: string; faces: Person[]; children?: ReactNode }; /** Name of the group when picking a row opens its details below. */ chooses?: { name: string; value: string; onChange?: (id: string) => void } }) {
   return (
     <div className="fh-connections"><ul className="fh-connections__list" aria-label={label}>{rows.map((r) => {
@@ -410,7 +410,7 @@ export function Connections({ rows, agents, label, side, chooses }: { rows: Conn
       return (
         <li className="fh-connections__row" key={r.id}>
           {chooses && <input type="radio" name={chooses.name} value={r.id} defaultChecked={chooses.value === r.id} aria-label={r.name} onChange={() => chooses.onChange?.(r.id)} />}
-          <Name title={r.name} sub={r.sub} logo={r.logo ? { src: r.logo, size: "lg" } : undefined} icon={r.logo ? undefined : r.icon} iconTone={r.tone} badge={r.state && <Badge tone="green">{r.state}</Badge>} />
+          <Name title={r.name} sub={r.sub} logo={r.logo ? { src: r.logo, size: "lg" } : undefined} icon={r.logo ? undefined : r.icon} iconTone={r.tone} badge={r.state && <Badge tone={r.stateTone === null ? undefined : r.stateTone ?? "green"}>{r.state}</Badge>} />
           <div className="fh-connections__lanes">{r.lanes.map((l) => {
             const crew = <AvatarStack people={agents} size="lg" did={l.off ? undefined : l.way === "in" ? "eye" : "pen"} didTone={l.way === "in" ? "green" : "sky"} />;
             return <p className="fh-connections__lane" key={l.way} data-fh-tone={l.way === "in" ? "green" : "sky"} data-fh-state={l.off ? "off" : undefined}>{l.way === "in" ? system : crew}<span className="fh-connections__way" data-quiet={r.lanes.length === 1 ? "" : undefined}>{l.way === "in" ? "Comes in" : "Goes out"}</span><span className="fh-connections__what">{l.what}</span><span className="fh-connections__dots" aria-hidden="true" />{l.off ? <Badge icon="lock">{l.off}</Badge> : <span className="fh-connections__go" aria-hidden="true"><Icon name="arrow" /></span>}{l.way === "in" ? crew : system}</p>;
