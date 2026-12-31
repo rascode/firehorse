@@ -6,7 +6,7 @@
   .fh-banner__text { margin: 0; max-inline-size: 46ch; font-size: var(--fh-text-lg); line-height: 1.55; color: var(--fh-color-muted); text-wrap: pretty; }
   .fh-banner__do { display: flex; flex-wrap: wrap; gap: var(--fh-space-3); }
   .fh-banner__facts { padding-block-start: var(--fh-space-5); border-block-start: 1px dashed var(--fh-color-edge); }
-  .fh-banner__aside { min-inline-size: 0; }
+  .fh-banner__aside { min-inline-size: 0; text-align: start; }
   .fh-banner[data-fh-look="center"] .fh-banner__grid { grid-template-columns: minmax(0, 1fr); gap: var(--fh-space-8); padding-block-end: 0; text-align: center; }
   .fh-banner[data-fh-look="center"] .fh-banner__words { justify-items: center; }
   .fh-banner[data-fh-look="center"] .fh-banner__do { justify-content: center; }

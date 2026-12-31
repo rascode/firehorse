@@ -10,5 +10,5 @@
   .fh-lanes__item a::after { content: ""; position: absolute; inset: 0; }
   .fh-lanes__foot { display: flex; align-items: center; justify-content: space-between; gap: var(--fh-space-2); }
   .fh-lanes__none { margin: 0; padding: var(--fh-space-4) var(--fh-space-2); font-size: var(--fh-text-xs); color: var(--fh-color-muted); }
-  @media (max-width: 64rem) { .fh-lanes { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(17rem, 40%); overflow-x: auto; scroll-snap-type: x proximity; } .fh-lanes__lane { scroll-snap-align: start; } }
+  @media (max-width: 64rem) { .fh-lanes { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(17rem, 40%); overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity; } .fh-lanes__lane { scroll-snap-align: start; } }
 }

@@ -15,6 +15,7 @@
   "classes": [
     "fh-collection",
     "fh-collection__bar",
+    "fh-collection__table",
     "fh-collection__picked",
     "fh-collection__foot",
     "fh-collection__pager"

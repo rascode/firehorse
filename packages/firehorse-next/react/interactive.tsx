@@ -1,7 +1,7 @@
 "use client";
 // The pieces that keep something in mind between presses: the chat, a question and the profile picker.
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
-import { ActionRow, Avatar, Button, Chip, Drawing, Facts, Icon, SearchBox, type DrawingName, type Fact, type IconName, type Person, type Tone, type Who } from "./index";
+import { ActionRow, Avatar, AvatarStack, Button, Chip, Drawing, Facts, Icon, SearchBox, type DrawingName, type Fact, type IconName, type Person, type Tone, type Who } from "./index";
 
 export type Turn = { from: "me" | "them"; text: string; time?: string };
 export type ChatProps = {
@@ -107,7 +107,7 @@ export function AddLine({ label, button, disabled, note, onAdd }: { label: strin
 
 export type WhoOption = { value: string; who: Who; sub?: string };
 /** Who does something: the photo and name of the one who has it, which opens people first, then agents. */
-export function WhoPicker({ label, value, who, options, none, busy, open: startsOpen, onPick }: { label: string; value: string; /** Who has it now, as shown on the button. */ who: Who; options: WhoOption[]; /** Words for naming nobody. */ none?: string; busy?: boolean; /** Open with the page. */ open?: boolean; onPick: (value: string) => void }) {
+export function WhoPicker({ label, value, who, options, none, busy, open: startsOpen, after, onPick }: { label: string; /** The person it is done for. Their photo stands first on the button, then the one who does it; the label moves to whatever holds the picker, such as the head of a page. */ after?: Who; value: string; /** Who has it now, as shown on the button. */ who: Who; options: WhoOption[]; /** Words for naming nobody. */ none?: string; busy?: boolean; /** Open with the page. */ open?: boolean; onPick: (value: string) => void }) {
   const [open, setOpen] = useState(!!startsOpen), [words, setWords] = useState("");
   const root = useRef<HTMLDivElement>(null), button = useRef<HTMLButtonElement>(null), id = useId();
   useEffect(() => {
@@ -122,8 +122,8 @@ export function WhoPicker({ label, value, who, options, none, busy, open: starts
   const row = (v: string, name: string, face: ReactNode, sub?: string) => <li key={v || "none"}><button className="fh-who-picker__option" type="button" aria-pressed={v === value} onClick={() => pick(v)}>{face}<span className="fh-who-picker__words">{name}{sub && <small>{sub}</small>}</span>{v === value && <Icon name="check" />}</button></li>;
   const group = (name: string, list: WhoOption[]) => list.length > 0 && <li key={name}><p className="fh-who-picker__group">{name}</p><ul>{list.map((o) => row(o.value, o.who.name, <Avatar {...o.who} size="lg" shape="square" quiet />, o.sub))}</ul></li>;
   return (
-    <div className="fh-who-picker" ref={root}>
-      <button className="fh-who-picker__button" type="button" ref={button} aria-expanded={open} aria-controls={id} disabled={busy} onClick={() => setOpen(!open)}><Avatar {...who} status={undefined} size="lg" shape="square" quiet /><span className="fh-who-picker__words"><small>{label}</small>{who.name}</span><Icon name="down" /></button>
+    <div className="fh-who-picker" data-fh-look={after ? "pair" : undefined} ref={root}>
+      <button className="fh-who-picker__button" type="button" ref={button} aria-expanded={open} aria-controls={id} disabled={busy} onClick={() => setOpen(!open)}>{after ? <AvatarStack people={after.name === who.name ? [who] : [after, { ...who, actsFor: undefined }]} size="xl" shape="square" /> : <Avatar {...who} status={undefined} size="lg" shape="square" quiet />}<span className="fh-who-picker__words">{after ? <span className="fh-sr-only">{label}: </span> : <small>{label}</small>}{who.name}</span><Icon name="down" /></button>
       <div className="fh-who-picker__box" id={id} hidden={!open} role="group" aria-label={label}>
         {options.length > 6 && <SearchBox label="Find a person or agent" value={words} onChange={setWords} />}
         <ul className="fh-who-picker__list">{group("People", shown.filter((o) => !o.who.agent))}{group("Agents", shown.filter((o) => o.who.agent))}{none && !find && row("", none, <Icon name="person" size="xl" />)}{find && !shown.length && <li><p className="fh-who-picker__group">Nobody called “{words.trim()}”</p></li>}</ul>

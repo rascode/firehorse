@@ -26,7 +26,7 @@
   .fh-setup__words { display: grid; gap: 2px; font-weight: var(--fh-weight-semibold); }
   .fh-setup__words small { font-size: var(--fh-text-xs); font-weight: 400; color: var(--fh-color-muted); }
   /* stages: how far along one thing is, side by side, the current one tinted */
-  .fh-stages { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(8.5rem, 1fr); gap: var(--fh-space-2); margin: 0; padding: 0; overflow-x: auto; list-style: none; font: var(--fh-text-xs) / 1.4 var(--fh-font-sans); color: var(--fh-color-muted); }
+  .fh-stages { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(8.5rem, 1fr); gap: var(--fh-space-2); margin: 0; padding: 0; overflow-x: auto; scrollbar-width: none; list-style: none; font: var(--fh-text-xs) / 1.4 var(--fh-font-sans); color: var(--fh-color-muted); }
   .fh-stages__stage { display: grid; align-content: start; gap: var(--fh-space-1); padding: var(--fh-space-3); border-radius: var(--fh-radius-inner); background: var(--fh-color-surface); }
   .fh-stages__stage > strong { font-size: var(--fh-text-sm); font-weight: var(--fh-weight-semibold); color: var(--fh-color-text); }
   .fh-stages__stage > svg { inline-size: 1.125rem; block-size: 1.125rem; }

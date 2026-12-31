@@ -3,6 +3,8 @@
   .fh-who-picker__button { display: flex; align-items: center; gap: var(--fh-space-3); min-block-size: 3rem; padding: var(--fh-space-2) var(--fh-space-3) var(--fh-space-2) var(--fh-space-2); border: 0; border-radius: var(--fh-radius-inner); background: var(--fh-color-raised); color: inherit; font: inherit; text-align: start; cursor: pointer; }
   .fh-who-picker__button:hover { background: var(--fh-color-lifted); }
   .fh-who-picker__button:disabled { opacity: 0.5; cursor: progress; }
+  .fh-who-picker[data-fh-look="pair"] > .fh-who-picker__button { gap: var(--fh-space-2); min-block-size: 0; margin-inline-start: calc(-1 * var(--fh-space-1)); padding: var(--fh-space-1) var(--fh-space-3) var(--fh-space-1) var(--fh-space-1); font-size: var(--fh-text-md); }
+  .fh-who-picker[data-fh-look="pair"] > .fh-who-picker__box { inset-inline: 0 auto; }
   .fh-who-picker__words { display: grid; gap: 1px; min-inline-size: 0; }
   .fh-who-picker__words > small { font-size: var(--fh-text-xs); font-weight: 400; color: var(--fh-color-muted); }
   .fh-who-picker__option > .fh-who-picker__words { flex: 1; }

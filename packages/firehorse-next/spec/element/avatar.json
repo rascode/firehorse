@@ -21,8 +21,8 @@
   ],
   "tokens": {
     "--fh-avatar-tone": {
-      "value": "var(--fh-dot-sky)",
-      "plain": "Circle color. Use a dot color (--fh-dot-*); the letters are dark on all of them."
+      "value": "var(--fh-color-float)",
+      "plain": "What stands behind the letters of someone without a photo: a quiet gray, so the photos beside it lead."
     },
     "--fh-avatar-ring": {
       "value": "var(--fh-color-raised)",
