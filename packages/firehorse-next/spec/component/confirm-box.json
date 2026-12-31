@@ -1,0 +1,25 @@
+{
+  "id": "confirm-box",
+  "code": "cfm",
+  "level": "component",
+  "name": "Confirm box",
+  "plain": "One question in the middle of the page, before something other people see or something that ends. Example: \"Turn off this key?\" with Keep it and Turn it off.",
+  "agent": "React, from react/interactive: <ConfirmBox open onNo onYes icon title text facts no=\"Keep it\" yes=\"Turn it off\" ends />. The title asks and the button answers with the same verb. Red only with ends. For anything that can be undone, use UndoMessage and do not ask.",
+  "a11y": {
+    "name": "The title, described by the sentence.",
+    "role": "dialog with role alertdialog.",
+    "keyboard": "Tab stays inside, Escape is the safe answer.",
+    "focus-management": "Opens on the main button, or on the safe answer when something ends; closing returns to the button that opened it.",
+    "live-updates": "Not live."
+  },
+  "classes": [
+    "fh-confirm",
+    "fh-confirm__head",
+    "fh-confirm__title",
+    "fh-confirm__text",
+    "fh-confirm__facts",
+    "fh-confirm__do"
+  ],
+  "tokens": {},
+  "css": "src/component/confirm-box.css"
+}

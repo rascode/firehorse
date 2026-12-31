@@ -1,0 +1,17 @@
+@layer fh.section {
+  .fh-site-footer { container-type: inline-size; background: var(--fh-color-bg); font-family: var(--fh-font-sans); color: var(--fh-color-text); background: var(--fh-color-surface); }
+  .fh-site-footer__in { display: grid; gap: 3.5rem; padding: 4rem var(--fh-space-7) var(--fh-space-7); }
+  .fh-site-footer__ask { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--fh-space-6); }
+  .fh-site-footer__title { margin: 0; max-inline-size: 14ch; font: var(--fh-weight-head) clamp(2rem, 4.4cqi, 3.75rem) / 0.98 var(--fh-font-head); letter-spacing: var(--fh-tracking-display); text-wrap: balance; }
+  .fh-site-footer__cols { display: grid; grid-template-columns: 1.6fr repeat(3, minmax(0, 1fr)); gap: var(--fh-space-7); padding-block-start: var(--fh-space-7); border-block-start: 1px solid var(--fh-color-hairline); font-size: var(--fh-text-sm); }
+  .fh-site-footer__name { margin: 0; font: var(--fh-weight-head) var(--fh-text-xl) / 1 var(--fh-font-head); letter-spacing: var(--fh-tracking-title); }
+  .fh-site-footer__about { margin: var(--fh-space-3) 0 0; max-inline-size: 32ch; line-height: 1.55; color: var(--fh-color-muted); }
+  .fh-site-footer__head { margin: 0 0 var(--fh-space-2); font: var(--fh-weight-head) var(--fh-text-md) / 1.2 var(--fh-font-head); letter-spacing: var(--fh-tracking-title); }
+  .fh-site-footer__list { margin: 0; padding: 0; list-style: none; }
+  .fh-site-footer__link { display: inline-flex; align-items: center; min-block-size: 2.25rem; color: var(--fh-color-muted); text-decoration: none; }
+  .fh-site-footer__link:hover { color: var(--fh-color-text); }
+  .fh-site-footer__end { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--fh-space-3) var(--fh-space-6); font-size: var(--fh-text-xs); color: var(--fh-color-muted); }
+  .fh-site-footer__social { display: flex; gap: var(--fh-space-4); }
+  @container (max-width: 60rem) { .fh-site-footer__cols { grid-template-columns: repeat(3, minmax(0, 1fr)); } .fh-site-footer__cols > :first-child { grid-column: 1 / -1; } }
+  @container (max-width: 36rem) { .fh-site-footer__in { gap: 2.25rem; padding: 2.75rem var(--fh-space-5) var(--fh-space-6); } .fh-site-footer__ask > a { inline-size: 100%; } .fh-site-footer__cols { grid-template-columns: 1fr 1fr; } }
+}

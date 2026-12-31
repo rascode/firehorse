@@ -1,7 +1,7 @@
 "use client";
 // The pieces that keep something in mind between presses: the chat, a question and the profile picker.
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
-import { ActionRow, Avatar, Button, Chip, Drawing, Icon, type DrawingName, type IconName, type Person, type Tone } from "./index";
+import { ActionRow, Avatar, Button, Chip, Drawing, Facts, Icon, type DrawingName, type Fact, type IconName, type Person, type Tone } from "./index";
 
 export type Turn = { from: "me" | "them"; text: string; time?: string };
 export type ChatProps = {
@@ -97,4 +97,19 @@ export function SidePanel({ open, onClose, from, title, sub, figure, badge, href
 /** The talk with an agent, over the page it is about. */
 export function TalkPanel({ open, onClose, reading, ...chat }: { open: boolean; onClose: () => void; /** The page the agent can see. */ reading: string } & Omit<ChatProps, "look" | "open">) {
   return <Over open={open} onClose={onClose} name={`Talk with ${chat.agent.name}`} talk><header className="fh-sidecar-panel__head"><span className="fh-sidecar-panel__trail">Reading: {reading}</span><Button look="soft" size="sm" icon="close" label="Close the talk" onPress={onClose} /></header><Chat {...chat} look="window" /></Over>;
+}
+
+/** One question in the middle of the page, before something that others see or that ends something. The title asks and the button answers with the same verb. */
+export function ConfirmBox({ open, onNo, onYes, icon, tone = "sky", title, text, facts, no, yes, ends }: { open: boolean; onNo: () => void; onYes: () => void; icon: IconName; tone?: Tone; title: string; text: string; /** What it is about, up to three. */ facts?: (Fact & { name: string })[]; no: string; yes: string; /** Something stops or goes away: the button is red, and the safe answer is picked first. */ ends?: boolean }) {
+  const box = useRef<HTMLDialogElement>(null), id = useId();
+  useEffect(() => { const d = box.current; if (!d) return; if (open && !d.open) { d.showModal(); d.querySelector<HTMLElement>(`[data-fh-first] ${ends ? "button:first-child" : "button:last-child"}`)?.focus(); } if (!open && d.open) d.close(); }, [open, ends]);
+  return <dialog className="fh-confirm" role="alertdialog" ref={box} data-fh-tone={ends ? "red" : tone} aria-labelledby={`${id}-t`} aria-describedby={`${id}-s`} onClose={onNo}><header className="fh-confirm__head"><Icon name={icon} /><h2 className="fh-confirm__title" id={`${id}-t`}>{title}</h2><p className="fh-confirm__text" id={`${id}-s`}>{text}</p></header>{facts && <div className="fh-confirm__facts"><Facts items={facts} /></div>}<footer className="fh-confirm__do" data-fh-first=""><Button look="soft" onPress={onNo}>{no}</Button><Button look={ends ? "end" : undefined} onPress={onYes}>{yes}</Button></footer></dialog>;
+}
+/** Says what just happened, bottom left, one at a time. The ring is the time left to undo. Pass a new `id` for each message. */
+export function UndoMessage({ id, icon, tone = "green", text, sub, undo, again, seconds = 10, onGone, place = "page" }: { id: string; icon: IconName; tone?: Tone; text: string; sub?: string; undo?: () => void; /** For a red one. */ again?: () => void; seconds?: number; onGone: () => void; place?: "page" | "here" }) {
+  const gone = useRef(onGone); gone.current = onGone;
+  const [held, setHeld] = useState(false);
+  // It stays while a person points at it or is on its button, and a failure stays until it is closed.
+  useEffect(() => { if (held || tone === "red") return; const t = setTimeout(() => gone.current(), seconds * 1000); return () => clearTimeout(t); }, [id, held, seconds, tone]);
+  return <div key={id} className="fh-said" role={tone === "red" ? "alert" : "status"} data-fh-tone={tone} data-fh-place={place === "page" ? "page" : undefined} style={{ "--fh-said-time": `${seconds}s` } as React.CSSProperties} onPointerEnter={() => setHeld(true)} onPointerLeave={() => setHeld(false)} onFocus={() => setHeld(true)} onBlur={() => setHeld(false)}><Icon name={icon} /><span className="fh-said__words">{text}{sub && <small>{sub}</small>}</span>{undo && <button type="button" className="fh-said__undo" onClick={undo}><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5" /><circle cx="10" cy="10" r="7.5" /></svg>Undo</button>}{again && <Button look="soft" icon="reply" onPress={again}>Try again</Button>}<Button look="ghost" size="sm" icon="close" label="Close" onPress={onGone} /></div>;
 }

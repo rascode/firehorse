@@ -1,0 +1,25 @@
+{
+  "id": "banner",
+  "code": "bnr",
+  "level": "section",
+  "name": "Opening banner",
+  "plain": "The first thing on a website page: a large title, one paragraph, two buttons and a few facts, beside a crew of photos or one person. Example: \"Someone always answers\".",
+  "agent": "React, from react/website: <Banner title text main other facts side={<Gallery look=\"stack\" … />} />. Without side the words sit in the middle. One a page.",
+  "a11y": {
+    "landmark": "A section inside main.",
+    "heading-order": "The title is the one h1.",
+    "reading-order": "Words, buttons, facts, then the picture."
+  },
+  "classes": [
+    "fh-banner",
+    "fh-banner__grid",
+    "fh-banner__words",
+    "fh-banner__title",
+    "fh-banner__text",
+    "fh-banner__do",
+    "fh-banner__facts",
+    "fh-banner__aside"
+  ],
+  "tokens": {},
+  "css": "src/section/banner.css"
+}

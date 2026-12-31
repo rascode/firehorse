@@ -1,0 +1,27 @@
+{
+  "id": "undo-message",
+  "code": "und",
+  "level": "component",
+  "name": "Message with undo",
+  "plain": "Says what just happened, at the bottom left, one at a time, with the time left to undo. Example: \"Halden Dental is archived\" with Undo.",
+  "agent": "React, from react/interactive: <UndoMessage id icon text undo={…} onGone={…} />. Red for a failure, with again={…}; a failure stays until it is closed.",
+  "a11y": {
+    "name": "Its own words.",
+    "role": "status, or alert when red.",
+    "keyboard": "Undo and Close are stops.",
+    "focus-management": "Focus stays where it was. The time stops while a person points at it or is on its button.",
+    "live-updates": "Announced once."
+  },
+  "classes": [
+    "fh-said",
+    "fh-said__words",
+    "fh-said__undo"
+  ],
+  "tokens": {
+    "--fh-said-time": {
+      "value": "10s",
+      "plain": "How long a person can undo"
+    }
+  },
+  "css": "src/component/undo-message.css"
+}

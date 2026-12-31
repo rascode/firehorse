@@ -747,6 +747,52 @@
       "name": "paper",
       "plain": "Paper",
       "aliases": []
+    },
+    "HNT": {
+      "kind": "unit",
+      "name": "hint",
+      "plain": "Hint",
+      "aliases": []
+    },
+    "CFM": {
+      "kind": "unit",
+      "name": "confirm-box",
+      "plain": "Confirm box",
+      "aliases": [
+        "confirm box"
+      ]
+    },
+    "UND": {
+      "kind": "unit",
+      "name": "undo-message",
+      "plain": "Message with undo",
+      "aliases": [
+        "message with undo"
+      ]
+    },
+    "SHD": {
+      "kind": "unit",
+      "name": "site-header",
+      "plain": "Site header",
+      "aliases": [
+        "site header"
+      ]
+    },
+    "BNR": {
+      "kind": "unit",
+      "name": "banner",
+      "plain": "Opening banner",
+      "aliases": [
+        "opening banner"
+      ]
+    },
+    "SFT": {
+      "kind": "unit",
+      "name": "site-footer",
+      "plain": "Site footer",
+      "aliases": [
+        "site footer"
+      ]
     }
   },
   "units": {
@@ -1378,6 +1424,42 @@
       "family": "paper",
       "level": "component",
       "class": "fh-paper",
+      "accepts": {}
+    },
+    "HNT": {
+      "family": "hint",
+      "level": "element",
+      "class": "fh-hint",
+      "accepts": {}
+    },
+    "CFM": {
+      "family": "confirm-box",
+      "level": "component",
+      "class": "fh-confirm",
+      "accepts": {}
+    },
+    "UND": {
+      "family": "undo-message",
+      "level": "component",
+      "class": "fh-said",
+      "accepts": {}
+    },
+    "SHD": {
+      "family": "site-header",
+      "level": "section",
+      "class": "fh-site-header",
+      "accepts": {}
+    },
+    "BNR": {
+      "family": "banner",
+      "level": "section",
+      "class": "fh-banner",
+      "accepts": {}
+    },
+    "SFT": {
+      "family": "site-footer",
+      "level": "section",
+      "class": "fh-site-footer",
       "accepts": {}
     }
   }

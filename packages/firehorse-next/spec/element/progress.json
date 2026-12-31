@@ -4,7 +4,7 @@
   "level": "element",
   "name": "Progress",
   "plain": "A thin bar that shows how far along something is. Example: a green bar filled to 68% beside the text \"68% of setup done\". Without a value it shows that work is happening.",
-  "agent": "Use <progress class=\"fh-progress\" max=\"100\" value=\"68\" aria-label=\"Setup\"></progress> and write the amount as text beside it, for example 68%. Leave out value for an unknown wait. Set the color on one bar with style=\"--fh-progress-tone: var(--fh-color-sky)\". Never use a div that only looks like a bar. Also: fh-progress-steps (a piece for each step), fh-progress-ring (a part of a whole) and fh-progress-uprights (a few slim bars side by side). Each is one image with a label that gives the number.",
+  "agent": "Use <progress class=\"fh-progress\" max=\"100\" value=\"68\" aria-label=\"Setup\"></progress> and write the amount as text beside it, for example 68%. Leave out value for an unknown wait. Set the color on one bar with style=\"--fh-progress-tone: var(--fh-color-sky)\". Never use a div that only looks like a bar. Also: fh-progress-steps (a piece for each step), fh-progress-ring (a part of a whole) and fh-progress-uprights (a few slim bars side by side). Each is one image with a label that gives the number. fh-used shows what is used and its limit with the same weight, such as $18.42 of $40.00. React: <Used … />. Always name the period.",
   "a11y": {
     "name": "aria-label, or a label element that points at it with for, names what is progressing.",
     "role": "Native progress element, read as a progress bar with its value.",
@@ -17,7 +17,9 @@
     "fh-progress",
     "fh-progress-steps",
     "fh-progress-ring",
-    "fh-progress-uprights"
+    "fh-progress-uprights",
+    "fh-used",
+    "fh-used__pair"
   ],
   "tokens": {
     "--fh-progress-tone": {

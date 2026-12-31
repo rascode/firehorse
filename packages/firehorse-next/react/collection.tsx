@@ -4,7 +4,7 @@ import { useState, type ReactNode } from "react";
 import { ActionRow, AvatarStack, Badge, Band, Button, Card, CardBlock, Checkbox, Chip, Count, DataLine, Facts, Name, Progress, SearchBox, SegmentedControl, State, type BadgeProps, type Fact, type IconName, type Person, type Tone } from "./index";
 
 export type Item = {
-  id: string; title: string; sub?: string; icon?: IconName; tone?: Tone; href?: string;
+  id: string; title: string; sub?: string; icon?: IconName; tone?: Tone; /** A company mark, in place of the icon. */ logo?: string; href?: string;
   status?: { name: string; tone?: BadgeProps["tone"] }; people?: Person[]; /** Percent. */ done?: number; when?: string; late?: boolean;
   /** For the table: what stands under each column. */ cells?: Record<string, ReactNode | { main: string; sub?: string; late?: boolean }>;
   /** For cards. */ facts?: (Fact & { name: string })[]; /** For groups and lanes. */ group?: string; lane?: string;
@@ -56,14 +56,14 @@ function TableView({ what, items, columns = [], groups, picked, on, pick }: Coll
         {g && <tr className="fh-table__group"><th scope="rowgroup" colSpan={wide}>{g} <span className="fh-table__rel">{items.filter((i) => i.group === g).length}</span></th>{columns.map((c) => <td key={c.key} className="fh-table__cell" data-fh-kind={c.kind} data-fh-phone={c.phone ? undefined : "hide"}>{groups?.[g]?.column === c.key && groups[g]!.value}</td>)}<td data-fh-phone="hide" /></tr>}
         {items.filter((i) => (i.group ?? "") === g).map((i) => { const is = on.includes(i.id); return (
           <tr className="fh-table__row" key={i.id} data-fh-state={is ? "picked" : undefined}>{picked && <td className="fh-table__cell"><Checkbox key={String(is)} label={`Pick ${i.title}`} showLabel={false} on={is} onChange={(yes) => pick([i.id], yes)} /></td>}
-            <th scope="row"><Name title={i.title} sub={i.sub} icon={i.icon} iconTone={i.tone} person={i.icon ? undefined : i.people?.[0]} size="sm" href={i.href} /></th>{status && <td className="fh-table__cell">{i.status && <Badge tone={i.status.tone}>{i.status.name}</Badge>}</td>}
+            <th scope="row"><Name title={i.title} sub={i.sub} icon={i.icon} iconTone={i.tone} logo={i.logo ? { src: i.logo } : undefined} person={i.icon || i.logo ? undefined : i.people?.[0]} size="sm" href={i.href} /></th>{status && <td className="fh-table__cell">{i.status && <Badge tone={i.status.tone}>{i.status.name}</Badge>}</td>}
             {columns.map((c) => <td className="fh-table__cell" key={c.key} data-fh-kind={c.kind} data-fh-phone={c.phone ? undefined : "hide"}>{cell(i.cells?.[c.key])}</td>)}
             <td className="fh-table__cell" data-fh-kind="action">{i.href && <Button look="soft" size="xs" end="right" href={i.href} label={`Open ${i.title}`}>Open</Button>}</td></tr>); })}</tbody>)}
     </table></div>
   );
 }
 const ItemCard = ({ item: i }: { item: Item }) => (
-  <Card id={`card-${i.id}`} bar={{ title: i.title, sub: i.sub, icon: i.icon, tone: i.tone, end: i.status && <Badge tone={i.status.tone}>{i.status.name}</Badge> }} actions={i.href && <Button size="lg" end="right" href={i.href} label={`Open ${i.title}`}>Open</Button>}>
+  <Card id={`card-${i.id}`} bar={{ title: i.title, sub: i.sub, icon: i.icon, tone: i.tone, logo: i.logo ? { src: i.logo } : undefined, end: i.status && <Badge tone={i.status.tone}>{i.status.name}</Badge> }} actions={i.href && <Button size="lg" end="right" href={i.href} label={`Open ${i.title}`}>Open</Button>}>
     {i.facts && <CardBlock><Facts items={i.facts} /></CardBlock>}
     {(i.people || i.done !== undefined) && <CardBlock look="plain"><ActionRow look="fill" label={`${i.title}, so far`}>{i.done !== undefined && <Progress value={i.done} label={`${i.done}% done`} tone="sky" />}{i.people && <AvatarStack people={i.people} shape="square" />}</ActionRow></CardBlock>}
   </Card>

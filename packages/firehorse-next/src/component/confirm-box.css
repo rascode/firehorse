@@ -1,0 +1,11 @@
+@layer fh.component {
+  .fh-confirm { box-sizing: border-box; inline-size: min(26.25rem, 100% - 2 * var(--fh-space-4)); max-block-size: calc(100dvh - 2 * var(--fh-space-4)); margin: auto; padding: var(--fh-space-5) var(--fh-space-3) var(--fh-space-3); overflow: auto; border: 0; border-radius: var(--fh-radius-card); background: var(--fh-color-raised); font: var(--fh-text-sm) / 1.5 var(--fh-font-sans); color: var(--fh-color-text); }
+  .fh-confirm[open] { display: grid; gap: var(--fh-space-4); }
+  .fh-confirm::backdrop { background: color-mix(in oklab, black 55%, transparent); }
+  .fh-confirm__head { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: var(--fh-space-1) var(--fh-space-3); padding-inline: var(--fh-space-2); }
+  .fh-confirm__head > svg { inline-size: 1.25rem; block-size: 1.25rem; color: var(--fh-tone); }
+  .fh-confirm__title { margin: 0; font: var(--fh-weight-head) var(--fh-text-xl) / 1.12 var(--fh-font-head); letter-spacing: var(--fh-tracking-title); text-wrap: balance; }
+  .fh-confirm__text { grid-column: 1 / -1; margin: var(--fh-space-1) 0 0; color: var(--fh-color-muted); text-wrap: pretty; }
+  .fh-confirm > .fh-confirm__facts { margin: 0; padding: var(--fh-space-1) 0.875rem; border-radius: var(--fh-radius-inner); background: var(--fh-color-surface); }
+  .fh-confirm__do { display: grid; grid-template-columns: 1fr 1fr; gap: var(--fh-space-2); }
+}

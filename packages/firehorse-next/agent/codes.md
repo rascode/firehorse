@@ -304,3 +304,21 @@ No version, size, shape, tone or option codes. Write `data-code="PTR"`.
 
 ## PAP Paper (component, class fh-paper)
 No version, size, shape, tone or option codes. Write `data-code="PAP"`.
+
+## HNT Hint (element, class fh-hint)
+No version, size, shape, tone or option codes. Write `data-code="HNT"`.
+
+## CFM Confirm box (component, class fh-confirm)
+No version, size, shape, tone or option codes. Write `data-code="CFM"`.
+
+## UND Message with undo (component, class fh-said)
+No version, size, shape, tone or option codes. Write `data-code="UND"`.
+
+## SHD Site header (section, class fh-site-header)
+No version, size, shape, tone or option codes. Write `data-code="SHD"`.
+
+## BNR Opening banner (section, class fh-banner)
+No version, size, shape, tone or option codes. Write `data-code="BNR"`.
+
+## SFT Site footer (section, class fh-site-footer)
+No version, size, shape, tone or option codes. Write `data-code="SFT"`.

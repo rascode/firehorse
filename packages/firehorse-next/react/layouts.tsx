@@ -1,7 +1,7 @@
 "use client";
 // The page layouts. A page picks one, fills its named parts with library pieces and stops there: a layout has no part for anything else.
 import type { ReactNode } from "react";
-import { AppShell, AskButton, Badge, Button, Band, EditBanner, FindButton, LeadCard, Loading, PageHeader, PageStack, Rail, State, Tabs, TopBar, type BadgeProps, type IconName, type LeadCardProps, type Person, type RailItem } from "./index";
+import { AppShell, AskButton, Badge, Button, Band, EditBanner, FindButton, LeadCard, Loading, Notice, PageHeader, PageStack, Rail, State, Tabs, TopBar, type BadgeProps, type IconName, type LeadCardProps, type Person, type RailItem, type Tone } from "./index";
 import { ProfilePicker } from "./interactive";
 import { Collection, type CollectionProps } from "./collection";
 
@@ -55,10 +55,10 @@ export function Record({ head, tabs, leads, main, side, editing, instead, ...fra
   );
 }
 
-export type ListProps = FrameProps & Omit<CollectionProps, "view"> & { /** Which view is open, when the page keeps it. */ show?: CollectionProps["view"]; head: PageHead; /** Saved ways to look at the list, with a count each. */ tabs?: PageTabs; leads?: Leads; instead?: WholePage };
+export type ListProps = FrameProps & Omit<CollectionProps, "view"> & { /** Which view is open, when the page keeps it. */ show?: CollectionProps["view"]; head: PageHead; /** Saved ways to look at the list, with a count each. */ tabs?: PageTabs; leads?: Leads; /** How the last press went, or something the whole list needs. */ note?: { icon: IconName; tone?: Tone; title: string; sub?: string; action?: ReactNode }; instead?: WholePage };
 /** Many of one thing: clients, goals, keys, work. The page gives the things once; a person picks table, cards, lanes or timeline. */
-export function ListPage({ head, tabs, leads, instead, home, areas, settings, trail, me, account, onFind, ask, over, theme, view, show, ...list }: ListProps) {
-  return <Frame {...{ home, areas, settings, trail, me, account, onFind, ask, over, theme, view, instead }}><PageStack><PageHeader {...head} />{tabs && <Tabs label={head.title} items={tabs} />}{leads && <LeadRow leads={leads} framed />}<Collection {...list} view={show} /></PageStack></Frame>;
+export function ListPage({ head, tabs, leads, note, instead, home, areas, settings, trail, me, account, onFind, ask, over, theme, view, show, ...list }: ListProps) {
+  return <Frame {...{ home, areas, settings, trail, me, account, onFind, ask, over, theme, view, instead }}><PageStack><PageHeader {...head} />{tabs && <Tabs label={head.title} items={tabs} />}{leads && <LeadRow leads={leads} framed />}{note && <Notice {...note} />}<Collection {...list} view={show} /></PageStack></Frame>;
 }
 
 export type WorkspaceProps = FrameProps & {

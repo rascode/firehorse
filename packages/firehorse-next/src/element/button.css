@@ -33,4 +33,5 @@
   .fh-btn:disabled, .fh-btn[aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; }
   @media (pointer: coarse) { .fh-btn { min-block-size: var(--fh-target-comfort); } .fh-btn[data-fh-shape="round"] { min-inline-size: var(--fh-target-comfort); } }
   .fh-btn[data-fh-wide] { inline-size: 100%; }
+  .fh-btn[data-fh-look="end"] { --_bg: var(--fh-color-red); --_fg: var(--fh-color-bg); }
 }

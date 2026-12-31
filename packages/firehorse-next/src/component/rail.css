@@ -15,8 +15,8 @@
   @media (max-width: 48rem) {
     .fh-rail { flex-direction: row; justify-content: space-around; inline-size: 100%; min-block-size: 0; padding: var(--fh-space-1) var(--fh-space-2); border-radius: var(--fh-radius-frame); }
     .fh-rail__brand { display: none; }
-    .fh-rail__list { flex-direction: row; gap: 0; justify-content: space-around; flex: 5; }
+    .fh-rail__list { flex-direction: row; gap: 0; justify-content: safe space-around; flex: 5; min-inline-size: 0; overflow-x: auto; scrollbar-width: none; }
     .fh-rail__list--end { flex: 1; margin-block-start: 0; }
-    .fh-rail__item { inline-size: var(--fh-target-comfort); block-size: var(--fh-target-comfort); }
+    .fh-rail__item { flex: none; inline-size: var(--fh-target-comfort); block-size: var(--fh-target-comfort); }
   }
 }

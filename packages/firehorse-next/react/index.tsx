@@ -21,7 +21,7 @@ export function IconTile({ name, tone, size }: { name: IconName; tone?: Tone; si
 }
 
 export type ButtonProps = {
-  children?: ReactNode; look?: "soft" | "outline" | "ghost" | "pay"; size?: "xs" | "sm" | "lg" | "xl"; tone?: Tone;
+  children?: ReactNode; look?: "soft" | "outline" | "ghost" | "pay" | "end"; size?: "xs" | "sm" | "lg" | "xl"; tone?: Tone;
   /** Icon before the words. */ icon?: IconName;
   /** Icon after the words. */ end?: IconName;
   /** Puts the icon after the words in its own segment, behind a fine line. */ go?: IconName;
@@ -78,6 +78,10 @@ export function Badge({ children, tone, icon, look }: BadgeProps) {
 const progressTone = (tone?: Tone) => (tone ? v({ "--fh-progress-tone": `var(--fh-color-${tone})` }) : undefined);
 export function Progress({ value, max = 100, label, tone }: { value: number; max?: number; label: string; tone?: Tone }) {
   return <progress className="fh-progress" value={value} max={max} aria-label={label} style={progressTone(tone)} />;
+}
+/** What is used and its limit, side by side and equally large, such as $18.42 spent of $40.00. Always say the period in the words. */
+export function Used({ used, usedLabel, limit, limitLabel, value, label, tone }: { used: string; usedLabel: string; limit: string; limitLabel: string; value: number; label: string; tone?: Tone }) {
+  return <div className="fh-used"><span className="fh-used__pair"><strong>{used}</strong><strong>{limit}</strong></span><Progress value={value} label={label} tone={tone} /><span className="fh-used__pair"><span>{usedLabel}</span><span>{limitLabel}</span></span></div>;
 }
 export function ProgressSteps({ done, of, label, tone }: { done: number; of: number; label: string; tone?: Tone }) {
   return <div className="fh-progress-steps" role="img" aria-label={label} style={progressTone(tone)}>{Array.from({ length: of }, (_, i) => <i key={i} data-on={i < done ? "" : undefined} />)}</div>;
@@ -316,6 +320,10 @@ export type ListItem = { title: string; sub?: string; href?: string; person?: Pe
 export function List({ items, label }: { items: ListItem[]; label: string }) {
   return <ul className="fh-list" aria-label={label}>{items.map((i, n) => <li className="fh-list__row" key={`${i.title}-${n}`}>{i.person && <Avatar {...i.person} size="2xl" shape="square" quiet />}{i.icon && <IconTile name={i.icon} tone={i.tone} />}<span className="fh-list__text">{i.href ? <a className="fh-list__title" href={i.href}>{i.title}</a> : <span className="fh-list__title">{i.title}</span>}{i.sub && <span className="fh-list__sub">{i.sub}</span>}</span>{i.end}</li>)}</ul>;
 }
+/** Names an icon button, explains a word, or says why a button cannot be pressed yet. Never for something a person must read. */
+export function Hint({ id, title, text, press, children }: { id: string; title?: string; text: string; /** The key that does the same. */ press?: string; /** A Button with the same name, or the word itself. */ children: ReactNode }) {
+  return <span className="fh-hint">{typeof children === "string" ? <button type="button" className="fh-hint__word" aria-describedby={id}>{children}</button> : children}<span className="fh-hint__words" role="tooltip" id={id}>{title && <b>{title}</b>}{text}{press && <kbd>{press}</kbd>}</span></span>;
+}
 export type Choice = { value: string; name: string; sub?: string; person?: Person; dot?: Tone };
 /** Pick one of a few. rows: one under another with a photo and a second line, for people and agents. */
 export function Choices({ label, name, options, value, look, onChange }: { label: string; name: string; options: Choice[]; value?: string; look?: "rows"; onChange?: (value: string) => void }) {
@@ -334,6 +342,10 @@ export function Rail({ home, items, end }: { home: { name: string; href: string;
 }
 export function Tabs({ label, items }: { label: string; items: { name: string; href: string; current?: boolean; count?: number }[] }) {
   return <nav className="fh-tabs" aria-label={label}><ul className="fh-tabs__list">{items.map((i) => <li key={i.href}><a className="fh-tabs__tab" href={i.href} aria-current={i.current ? "page" : undefined}>{i.name}{i.count !== undefined && <Count on={i.current}>{i.count}</Count>}</a></li>)}</ul></nav>;
+}
+/** How far along one thing is, such as a data set: Drafted, Reviewed, Signed off, Built, Live. */
+export function Stages({ label, stages }: { label: string; stages: { name: string; sub?: string; state: "done" | "now" | "next" }[] }) {
+  return <ol className="fh-stages" aria-label={label} tabIndex={0}>{stages.map((s) => <li className="fh-stages__stage" key={s.name} data-fh-state={s.state} aria-current={s.state === "now" ? "step" : undefined}><Icon name={s.state === "done" ? "done" : s.state === "now" ? "clock" : "more"} /><strong>{s.name}</strong><span>{s.sub ?? (s.state === "done" ? "Done" : s.state === "now" ? "Now" : "Not yet")}</span></li>)}</ol>;
 }
 export function Flow({ label, steps }: { label: string; steps: { kind: string; title: string; sub?: string; tone?: "sky" | "violet" | "green" | "amber" }[] }) {
   return <ol className="fh-flow" aria-label={label}>{steps.map((s) => <li className="fh-flow__step" key={s.title} data-fh-tone={s.tone}><p className="fh-flow__kind">{s.kind}</p><p className="fh-flow__title">{s.title}</p>{s.sub && <p className="fh-flow__sub">{s.sub}</p>}</li>)}</ol>;

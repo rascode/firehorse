@@ -1,0 +1,27 @@
+{
+  "id": "site-header",
+  "code": "shd",
+  "level": "section",
+  "name": "Site header",
+  "plain": "The top of a website page: the name, up to four links, sign in and one main button. On a phone the links open below. Example: Agent on Board with Agents, Pricing, How it works and Questions.",
+  "agent": "React, from react/website: <SiteHeader name icon home links signIn main />. Put it before main.",
+  "a11y": {
+    "landmark": "header with a nav named Main.",
+    "heading-order": "No heading.",
+    "reading-order": "Name, links, sign in, main button, then the opened menu."
+  },
+  "classes": [
+    "fh-site-header",
+    "fh-site-header__row",
+    "fh-site-header__name",
+    "fh-site-header__links",
+    "fh-site-header__link",
+    "fh-site-header__do",
+    "fh-site-header__quiet",
+    "fh-site-header__menu",
+    "fh-site-header__open",
+    "fh-site-header__big"
+  ],
+  "tokens": {},
+  "css": "src/section/site-header.css"
+}
