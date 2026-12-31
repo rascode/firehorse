@@ -14,16 +14,17 @@ export function checkPage(source) {
   const find = (rule, words) => { for (const m of text.matchAll(rule)) wrong.push([text.slice(0, m.index).split("\n").length, words(m)]); };
   find(/\bclassName\b/g, () => "sets a class. A piece takes no class; pick one of its looks.");
   find(/\bstyle\s*=\s*[{"']/g, () => "sets a style. Colors, sizes and gaps come from the library.");
+  find(/\[Write [^\]]*\]/g, (m) => `still has starter words: ${m[0]}`);
   find(/dangerouslySetInnerHTML/g, () => "writes raw HTML.");
   find(/\bcreateElement\s*\(/g, () => "makes an element by hand. Use a library piece.");
   find(/(?<![\w$)\].])<(?!(?:strong|title)\b)([a-z][a-z0-9-]*)(?=[\s/>])/g, (m) => `draws a raw <${m[1]}>. Use a library piece, or have the piece designed on the canvas first.`);
   // <strong> inside a sentence, and <title> for the name of the browser tab, are the only tags a page may write.
   find(/import\s*(?:[^"';]*from\s*)?["']([^"']+\.(?:css|scss|sass|less))["']/g, (m) => `loads its own styles (${m[1]}).`);
   find(new RegExp(`<(?:\\w+\\.)?(${frame.join("|")})\\b`, "g"), (m) => `draws ${m[1]} itself. The layout does that.`);
-  // A page that only loads data may hand everything to the view beside it: then the view is the one that starts from a layout.
+  // A page that only loads data may hand everything to the view beside it: then the view is the one that starts from a layout. JsonLd is facts for search engines and draws nothing.
   const beside = new Set([...text.matchAll(/import\s*\{([^}]*)\}\s*from\s*["']\.\/[\w-]+["']/g)].flatMap((m) => m[1].split(",").map((n) => n.trim().split(/\s+as\s+/).pop())));
   const drawn = [...text.matchAll(/(?<![\w$)\].])<([A-Z][\w.]*)/g)].map((m) => m[1]);
-  if (drawn.some((n) => !beside.has(n)) && !new RegExp(`<(?:\\w+\\.)?(${layouts.join("|")})\\b`).test(text)) wrong.push([1, `does not start from a layout. Use one of ${layouts.join(", ")}.`]);
+  if (drawn.some((n) => n !== "JsonLd" && !beside.has(n)) && !new RegExp(`<(?:\\w+\\.)?(${layouts.join("|")})\\b`).test(text)) wrong.push([1, `does not start from a layout. Use one of ${layouts.join(", ")}.`]);
   return wrong.sort((a, b) => a[0] - b[0]);
 }
 const pages = (at) => !statSync(at).isDirectory() ? [at] : readdirSync(at, { withFileTypes: true }).flatMap((e) => e.name === "node_modules" || e.name.startsWith(".") ? [] : e.isDirectory() ? pages(join(at, e.name)) : /\.(tsx|jsx)$/.test(e.name) ? [join(at, e.name)] : []);

@@ -58,9 +58,9 @@ export function FactChoice({ label, value, options, onSave }: { label: string; v
 }
 
 /* ---------- Markdown: what a reader sees ---------- */
-/** Words inside a line: code first, then links, bold, italic. Only web, page and in-page links become links. */
+/** Words inside a line: code first, then links, bold, italic. Only web, email, page and in-page links become links. */
 function inline(text: string): ReactNode[] {
-  return text.split(/(`[^`]+`|\[[^\]]+\]\((?:https?:[^)\s]+|\/[^)\s]*|#[^)\s]*)\)|\*\*.+?\*\*|\*[^*\s][^*]*\*|https?:\/\/[^\s)]+[^\s).,;:!?])/).map((p, n) => {
+  return text.split(/(`[^`]+`|\[[^\]]+\]\((?:(?:https?|mailto):[^)\s]+|\/[^)\s]*|#[^)\s]*)\)|\*\*.+?\*\*|\*[^*\s][^*]*\*|https?:\/\/[^\s)]+[^\s).,;:!?])/).map((p, n) => {
     if (n % 2 === 0) return p;
     if (p[0] === "`") return <code key={n}>{p.slice(1, -1)}</code>;
     const link = p.match(/^\[(.+)\]\((.+)\)$/);

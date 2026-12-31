@@ -9,7 +9,11 @@
   .fh-site-section__items[data-fh-cols="2"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .fh-site-section__items[data-fh-cols="3"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .fh-site-section__items[data-fh-cols="4"] { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .fh-site-section__items > [data-fh-version="add"] { grid-column: span 2; align-self: stretch; }
+  /* two or three pieces in a row end on the same line; a talk grows with its words, to a point */
+  .fh-site-section__items:is([data-fh-cols="2"], [data-fh-cols="3"]) { align-items: stretch; }
+  .fh-site-section__items > [data-fh-look="window"] { block-size: auto; min-block-size: 30rem; max-block-size: 56rem; }
   @container (max-width: 68rem) { .fh-site-section__items[data-fh-cols] { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 36rem) { .fh-site-section { padding: var(--fh-space-7) var(--fh-space-5); } }
-  @container (max-width: 36rem) { .fh-site-section__title { font-size: var(--fh-text-2xl); } .fh-site-section__items[data-fh-cols] { grid-template-columns: minmax(0, 1fr); } }
+  @container (max-width: 36rem) { .fh-site-section__title { font-size: var(--fh-text-2xl); } .fh-site-section__items[data-fh-cols] { grid-template-columns: minmax(0, 1fr); } .fh-site-section__items > [data-fh-version="add"] { grid-column: auto; } }
 }

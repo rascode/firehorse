@@ -1,6 +1,6 @@
 @layer fh.section {
-  .fh-site-footer { container-type: inline-size; background: var(--fh-color-bg); font-family: var(--fh-font-sans); color: var(--fh-color-text); background: var(--fh-color-surface); }
-  .fh-site-footer__in { display: grid; gap: 3.5rem; padding: 4rem var(--fh-space-7) var(--fh-space-7); }
+  .fh-site-footer { container-type: inline-size; background: var(--fh-color-surface); font-family: var(--fh-font-sans); color: var(--fh-color-text); }
+  .fh-site-footer__in { box-sizing: border-box; max-inline-size: 90rem; margin-inline: auto; display: grid; gap: 3.5rem; padding: 4rem var(--fh-space-7) var(--fh-space-7); }
   .fh-site-footer__ask { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--fh-space-6); }
   .fh-site-footer__title { margin: 0; max-inline-size: 14ch; font: var(--fh-weight-head) clamp(2rem, 4.4cqi, 3.75rem) / 0.98 var(--fh-font-head); letter-spacing: var(--fh-tracking-display); text-wrap: balance; }
   .fh-site-footer__cols { display: grid; grid-template-columns: 1.6fr repeat(3, minmax(0, 1fr)); gap: var(--fh-space-7); padding-block-start: var(--fh-space-7); border-block-start: 1px solid var(--fh-color-hairline); font-size: var(--fh-text-sm); }

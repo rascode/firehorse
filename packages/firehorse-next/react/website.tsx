@@ -18,7 +18,7 @@ export function SiteHeader({ name, icon, home, links, signIn, main }: { name: st
     </header>
   );
 }
-/** The top of a page: a large title, one paragraph, up to two buttons and a few facts. `side` holds a Gallery, a Photo or a Chat; without it the words sit in the middle. */
+/** The top of a page: a large title, one paragraph, up to two buttons and a few facts. `side` holds a Gallery, a Photo, a Chat, or a Photo and a Chat together; without it the words sit in the middle. */
 export function Banner({ title, text, main, other, facts, side, below }: { title: string; text: string; main: Place & { icon?: IconName }; other?: Place & { icon?: IconName }; facts?: Fact[]; side?: ReactNode; /** Rises from the bottom of a centered banner. */ below?: ReactNode }) {
   return <section className="fh-banner" data-fh-look={side ? undefined : "center"}><div className="fh-banner__grid"><div className="fh-banner__words"><h1 className="fh-banner__title">{title}</h1><p className="fh-banner__text">{text}</p><div className="fh-banner__do"><Button size="lg" end={main.icon ?? "right"} href={main.href}>{main.name}</Button>{other && <Button size="lg" look="soft" end={other.icon} href={other.href}>{other.name}</Button>}</div>{facts && <div className="fh-banner__facts"><DataLine items={facts} /></div>}</div>{(side ?? below) && <div className="fh-banner__aside">{side ?? below}</div>}</div></section>;
 }

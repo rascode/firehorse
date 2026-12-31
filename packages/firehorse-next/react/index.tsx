@@ -405,13 +405,13 @@ export function List({ items, label }: { items: ListItem[]; label: string }) {
 export function Hint({ id, title, text, press, children }: { id: string; title?: string; text: string; /** The key that does the same. */ press?: string; /** A Button with the same name, or the word itself. */ children: ReactNode }) {
   return <span className="fh-hint">{typeof children === "string" ? <button type="button" className="fh-hint__word" aria-describedby={id}>{children}</button> : children}<span className="fh-hint__words" role="tooltip" id={id}>{title && <b>{title}</b>}{text}{press && <kbd>{press}</kbd>}</span></span>;
 }
-export type Choice = { value: string; name: string; sub?: string; person?: Who; dot?: Tone };
+export type Choice = { value: string; name: string; sub?: string; person?: Who; dot?: Tone; /** In rows, what it costs: "$1,495". */ price?: string };
 /** Pick one of a few. rows: one under another with a photo and a second line, for people and agents. */
 export function Choices({ label, icon, titled, name, options, value, look, onChange }: { label: string; icon?: IconName; /** Shows the label over rows too, as in a form. */ titled?: boolean; name: string; options: Choice[]; value?: string; look?: "rows"; onChange?: (value: string) => void }) {
   const input = (o: Choice) => <input type="radio" name={name} value={o.value} defaultChecked={o.value === value} onChange={onChange && (() => onChange(o.value))} />;
   return (
     <fieldset className="fh-choice-group"><legend className={look && !titled ? "fh-sr-only" : "fh-choice-group__legend"}>{icon && <Icon name={icon} size="sm" />}{label}</legend>
-      {look === "rows" ? <ul className="fh-list" data-fh-look="card">{options.map((o) => <li className="fh-list__row" key={o.value}>{o.person ? <Avatar {...o.person} status={undefined} size="xl" shape="square" quiet /> : null}<span className="fh-list__text"><span className="fh-list__title">{o.name}</span>{o.sub && <span className="fh-list__sub">{o.sub}</span>}</span><label className="fh-checkbox fh-list__pick" data-fh-shape="round">{input(o)}<span className="fh-sr-only">{o.name}</span></label></li>)}</ul>
+      {look === "rows" ? <ul className="fh-list" data-fh-look="card">{options.map((o) => <li className="fh-list__row" key={o.value}>{o.person ? <Avatar {...o.person} status={undefined} size="xl" shape="square" quiet /> : null}<span className="fh-list__text"><span className="fh-list__title">{o.name}</span>{o.sub && <span className="fh-list__sub">{o.sub}</span>}</span>{o.price && <span className="fh-list__price">{o.price}</span>}<label className="fh-checkbox fh-list__pick" data-fh-shape="round">{input(o)}<span className="fh-sr-only">{o.name}</span></label></li>)}</ul>
         : <div className="fh-choice-group__items">{options.map((o) => <label className="fh-choice" key={o.value}>{input(o)}<span className="fh-choice__face">{o.dot && <span className="fh-choice__dot" style={v({ "--fh-choice-dot": `var(--fh-color-${o.dot})` })} />}{o.name}</span></label>)}</div>}
     </fieldset>
   );

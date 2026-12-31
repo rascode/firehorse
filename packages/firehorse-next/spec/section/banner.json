@@ -4,7 +4,7 @@
   "level": "section",
   "name": "Opening banner",
   "plain": "The first thing on a website page: a large title, one paragraph, two buttons and a few facts, beside a crew of photos or one person. Example: \"Someone always answers\".",
-  "agent": "React, from react/website: <Banner title text main other facts side={<Gallery look=\"stack\" … />} />. Without side the words sit in the middle. One a page.",
+  "agent": "React, from react/website: <Banner title text main other facts side={<Gallery look=\"stack\" … />} />. side also takes a Photo size=fill and a Chat together, which stand side by side. Without side the words sit in the middle. One a page.",
   "a11y": {
     "landmark": "A section inside main.",
     "heading-order": "The title is the one h1.",

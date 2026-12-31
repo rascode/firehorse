@@ -18,6 +18,7 @@
     "fh-list__text",
     "fh-list__title",
     "fh-list__sub",
+    "fh-list__price",
     "fh-list__pick"
   ],
   "tokens": {},
