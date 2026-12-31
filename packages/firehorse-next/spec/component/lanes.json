@@ -1,0 +1,31 @@
+{
+  "id": "lanes",
+  "code": "lan",
+  "level": "component",
+  "name": "Lanes",
+  "plain": "Work in columns by how far along it is. Example: Next, Doing, Waiting on you, Done, with \"Fix the booking page\" under Doing.",
+  "agent": "Through <Collection views={[\"Lanes\"]} lanes={[{ name: \"Doing\", tone: \"sky\" }]} />. The title of a job is its only link and covers the card. On a phone the lanes scroll sideways.",
+  "a11y": {
+    "name": "Each lane is a section named by its title.",
+    "role": "Lists of links.",
+    "keyboard": "One stop a job, plus the add button of a lane.",
+    "focus-management": "Focus never moves by itself.",
+    "live-updates": "Not live."
+  },
+  "classes": [
+    "fh-lanes",
+    "fh-lanes__lane",
+    "fh-lanes__head",
+    "fh-lanes__list",
+    "fh-lanes__item",
+    "fh-lanes__foot",
+    "fh-lanes__none"
+  ],
+  "tokens": {
+    "--fh-lanes": {
+      "value": "4",
+      "plain": "How many lanes stand side by side"
+    }
+  },
+  "css": "src/component/lanes.css"
+}

@@ -1,0 +1,24 @@
+{
+  "id": "collection",
+  "code": "col",
+  "level": "component",
+  "name": "Collection",
+  "plain": "Many of one thing with its tools: search, a choice of view, filters, what to do with the picked ones, and pages. Example: six clients, two picked, with \"Send a message\".",
+  "agent": "React, from react/collection: <Collection what=\"clients\" items={…} columns={…} views={[\"Table\", \"Cards\"]} picked={(ids) => …} empty={…} />. Give the things once; every view draws from the same list. With no picked, there are no tick boxes. The List layout places it.",
+  "a11y": {
+    "name": "Named by what it lists.",
+    "role": "Section holding a native table or lists.",
+    "keyboard": "Search, view, filters, then the things in order.",
+    "focus-management": "Picking rows leaves focus on the tick box.",
+    "live-updates": "The number picked is announced politely."
+  },
+  "classes": [
+    "fh-collection",
+    "fh-collection__bar",
+    "fh-collection__picked",
+    "fh-collection__foot",
+    "fh-collection__pager"
+  ],
+  "tokens": {},
+  "css": "src/component/collection.css"
+}

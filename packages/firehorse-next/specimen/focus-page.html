@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<!-- Made from focus-page.tsx, with drawn stand-ins for the photos and company marks. Change that file, not this one. -->
+<head>
+<meta charset="utf-8">
+<title>Focus layout specimen</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../src/firehorse.css">
+</head>
+<body style="margin:0;background:var(--fh-color-bg)">
+<main class="fh-page-empty"><div class="fh-page-empty__body"><span class="fh-avatar" data-fh-size="2xl" data-fh-shape="square" aria-hidden="true"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2090%20120%22%3E%3Cpath%20fill%3D%22%238a8f98%22%20d%3D%22M0%200h90v120H0z%22%2F%3E%3Cpath%20fill%3D%22%230d0a09%22%20d%3D%22M22%2048c0-46%2046-46%2046%200v26H22z%22%2F%3E%3Cpath%20fill%3D%22%235b3a26%22%20d%3D%22M38%2062h14v20H38z%22%2F%3E%3Cellipse%20cx%3D%2245%22%20cy%3D%2249%22%20rx%3D%2215%22%20ry%3D%2219%22%20fill%3D%22%235b3a26%22%2F%3E%3Cpath%20fill%3D%22%230d0a09%22%20d%3D%22M29%2046c2-22%2030-22%2032%200c-8-1-14-5-18-11c-3%206-8%2010-14%2011z%22%2F%3E%3Cpath%20fill%3D%22%231f2937%22%20d%3D%22M8%20120c0-26%2016-38%2030-40q7%208%2014%200c14%202%2030%2014%2030%2040z%22%2F%3E%3C%2Fsvg%3E" alt=""/></span><h1 class="fh-page-empty__title">Good day, Rascode</h1><p class="fh-page-empty__text">Use your passkey, or have a link sent to your email.</p><div class="fh-page-empty__do"><button class="fh-btn" data-fh-size="lg" data-fh-wide="" type="button">Sign in with a passkey<svg class="fh-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 11a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM11 12l9-9M16 7l3 3"></path></svg></button><div class="fh-field"><label class="fh-field__label" for="email">Email</label><input class="fh-input" id="email" type="email" name="email" value="rascode@helm.example"/></div><button class="fh-btn" data-fh-look="soft" data-fh-size="lg" data-fh-wide="" type="button">Send me a link<svg class="fh-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 7 9-7"></path></svg></button></div></div><footer class="fh-page-empty__foot">Helm by Rascode</footer></main>
+<script>
+  const b = document.querySelector(".fh-profile-picker__button"), l = document.querySelector(".fh-profile-picker__list");
+  b?.addEventListener("click", () => { b.setAttribute("aria-expanded", l.hidden); l.hidden = !l.hidden; });
+</script>
+</body>
+</html>

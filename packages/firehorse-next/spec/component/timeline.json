@@ -1,0 +1,29 @@
+{
+  "id": "timeline",
+  "code": "tln",
+  "level": "component",
+  "name": "Timeline",
+  "plain": "What runs from which day to which, a bar for each job. Example: \"New website\" from Dec 7 to Dec 11.",
+  "agent": "Through <Collection views={[\"Timeline\"]} timeline={{ days: [\"Mon 7\", …] }} />, with days: [first, last] on each item, counted from 0. The first day is today.",
+  "a11y": {
+    "name": "Named by its first and last day; each bar says its days in words.",
+    "role": "A list of links.",
+    "keyboard": "One stop a job. The block scrolls with the arrow keys.",
+    "focus-management": "Focus never moves by itself.",
+    "live-updates": "Not live."
+  },
+  "classes": [
+    "fh-timeline",
+    "fh-timeline__days",
+    "fh-timeline__row",
+    "fh-timeline__list",
+    "fh-timeline__span"
+  ],
+  "tokens": {
+    "--fh-timeline-days": {
+      "value": "10",
+      "plain": "How many days it shows"
+    }
+  },
+  "css": "src/component/timeline.css"
+}

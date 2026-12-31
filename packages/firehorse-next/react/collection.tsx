@@ -1,0 +1,84 @@
+"use client";
+// Many of one thing. A page gives the things once, and the piece shows them as a table, cards, lanes or a timeline.
+import { useState, type ReactNode } from "react";
+import { ActionRow, AvatarStack, Badge, Band, Button, Card, CardBlock, Checkbox, Chip, Count, DataLine, Facts, Name, Progress, SearchBox, SegmentedControl, State, type BadgeProps, type Fact, type IconName, type Person, type Tone } from "./index";
+
+export type Item = {
+  id: string; title: string; sub?: string; icon?: IconName; tone?: Tone; href?: string;
+  status?: { name: string; tone?: BadgeProps["tone"] }; people?: Person[]; /** Percent. */ done?: number; when?: string; late?: boolean;
+  /** For the table: what stands under each column. */ cells?: Record<string, ReactNode | { main: string; sub?: string; late?: boolean }>;
+  /** For cards. */ facts?: (Fact & { name: string })[]; /** For groups and lanes. */ group?: string; lane?: string;
+  /** For the timeline: the first and last day, counted from 0. */ days?: [number, number]; note?: string;
+};
+export type Column = { key: string; name: string; kind?: "money" | "num"; /** Stays on a phone. Only the name and the status do otherwise. */ phone?: boolean };
+export type View = "Table" | "Cards" | "Lanes" | "Timeline";
+export type CollectionProps = {
+  /** What these are, such as "clients". */ what: string; items: Item[]; columns?: Column[]; lanes?: { name: string; tone: Tone }[]; timeline?: { days: string[] };
+  /** The first one opens. */ views: [View, ...View[]]; /** The one that opens, if not the first. With onView, the page keeps it. */ view?: View; onView?: (view: View) => void;
+  /** What a group row adds at its end, by group name, such as a sum. */ groups?: Record<string, { column: string; value: string }>;
+  filters?: { name: string; onRemove: () => void }[]; onFilter?: () => void; onSearch?: (words: string) => void; onAddTo?: (lane: string) => void;
+  /** Buttons for the picked ones. With none, there are no tick boxes. */ picked?: (ids: string[]) => ReactNode; startPicked?: string[];
+  page?: { from: number; to: number; of: number; number: number; pages: number; onTurn: (page: number) => void };
+  empty: { title: string; text: string; action?: ReactNode };
+};
+const look = { Table: { icon: "list", tone: "sky" }, Cards: { icon: "box", tone: "green" }, Lanes: { icon: "layers", tone: "violet" }, Timeline: { icon: "calendar", tone: "amber" } } as const;
+const cell = (c: ReactNode | { main: string; sub?: string; late?: boolean }) => c && typeof c === "object" && "main" in c ? <span className="fh-table__two"><strong>{c.main}</strong>{c.sub && <small data-fh-late={c.late ? "" : undefined}>{c.sub}</small>}</span> : (c as ReactNode);
+
+export function Collection(p: CollectionProps) {
+  const [own, setOwn] = useState<View>(p.view ?? p.views[0]);
+  const [words, setWords] = useState("");
+  const [on, setOn] = useState<string[]>(p.startPicked ?? []);
+  const view = (p.onView && p.view) || own;
+  const find = words.trim().toLowerCase();
+  const items = p.onSearch || !find ? p.items : p.items.filter((i) => `${i.title} ${i.sub ?? ""} ${i.group ?? ""}`.toLowerCase().includes(find));
+  const pick = (ids: string[], yes: boolean) => setOn((was) => (yes ? [...new Set([...was, ...ids])] : was.filter((id) => !ids.includes(id))));
+  const shown = { Table: () => <TableView {...p} items={items} on={on} pick={pick} />, Cards: () => <Band cols={3}>{items.map((i) => <ItemCard key={i.id} item={i} />)}</Band>, Lanes: () => <LanesView {...p} items={items} />, Timeline: () => <TimelineView {...p} items={items} /> };
+  return (
+    <section className="fh-collection" data-fh-look={view === "Table" ? undefined : "open"} aria-label={p.what}>
+      <div className="fh-collection__bar"><SearchBox label={`Search ${p.what}`} onChange={(w) => { setWords(w); p.onSearch?.(w); }} />
+        {p.views.length > 1 ? <SegmentedControl label="Show as" name={`view-${p.what}`} value={view} onChange={(v) => { setOwn(v as View); p.onView?.(v as View); }} options={p.views.map((v) => ({ value: v, name: v, ...look[v] }))} /> : <span />}
+        {p.filters?.map((f) => <Chip key={f.name} look="soft" onPress={f.onRemove} label={`Remove the filter: ${f.name}`} end="close">{f.name}</Chip>)}{p.onFilter && <Button look="soft" size="xs" end="filter" onPress={p.onFilter}>Filter</Button>}</div>
+      {p.picked && on.length > 0 && items.length > 0 && view === "Table" && <div className="fh-collection__picked" role="region" aria-label={`${on.length} picked`}><strong aria-live="polite">{on.length} picked</strong>{p.picked(on)}<Button look="soft" size="sm" icon="close" label="Pick none" onPress={() => setOn([])} /></div>}
+      {items.length ? shown[view]() : find ? <State kind="empty" icon="search" title={`Nothing called “${words.trim()}”`} text="Try fewer letters, or another word." /> : <State kind="empty" {...p.empty} />}
+      {p.page && items.length > 0 && <nav className="fh-collection__foot" aria-label={`Pages of ${p.what}`}><span>{p.page.from} to {p.page.to} of {p.page.of} {p.what}</span><span className="fh-collection__pager"><Button look="soft" size="sm" icon="left" label="Previous page" disabled={p.page.number <= 1} onPress={() => p.page!.onTurn(p.page!.number - 1)} />Page {p.page.number} of {p.page.pages}<Button look="soft" size="sm" icon="right" label="Next page" disabled={p.page.number >= p.page.pages} onPress={() => p.page!.onTurn(p.page!.number + 1)} /></span></nav>}
+    </section>
+  );
+}
+
+function TableView({ what, items, columns = [], groups, picked, on, pick }: CollectionProps & { on: string[]; pick: (ids: string[], yes: boolean) => void }) {
+  const names = [...new Set(items.map((i) => i.group ?? ""))];
+  const status = items.some((i) => i.status), all = items.every((i) => on.includes(i.id));
+  const wide = 1 + (picked ? 1 : 0) + (status ? 1 : 0);
+  return (
+    <div className="fh-table__wrap" data-fh-look="plain" tabIndex={0} role="region" aria-label={`Table of ${what}`}><table className="fh-table">
+      <thead><tr>{picked && <th scope="col"><Checkbox key={String(all)} label={`Pick all ${what}`} showLabel={false} on={all} onChange={(yes) => pick(items.map((i) => i.id), yes)} /></th>}<th scope="col">Name</th>{status && <th scope="col">Status</th>}{columns.map((c) => <th scope="col" key={c.key} data-fh-kind={c.kind} data-fh-phone={c.phone ? undefined : "hide"}>{c.name}</th>)}<th scope="col" data-fh-phone="hide"><span className="fh-sr-only">Open</span></th></tr></thead>
+      {names.map((g) => <tbody key={g}>
+        {g && <tr className="fh-table__group"><th scope="rowgroup" colSpan={wide}>{g} <span className="fh-table__rel">{items.filter((i) => i.group === g).length}</span></th>{columns.map((c) => <td key={c.key} className="fh-table__cell" data-fh-kind={c.kind} data-fh-phone={c.phone ? undefined : "hide"}>{groups?.[g]?.column === c.key && groups[g]!.value}</td>)}<td data-fh-phone="hide" /></tr>}
+        {items.filter((i) => (i.group ?? "") === g).map((i) => { const is = on.includes(i.id); return (
+          <tr className="fh-table__row" key={i.id} data-fh-state={is ? "picked" : undefined}>{picked && <td className="fh-table__cell"><Checkbox key={String(is)} label={`Pick ${i.title}`} showLabel={false} on={is} onChange={(yes) => pick([i.id], yes)} /></td>}
+            <th scope="row"><Name title={i.title} sub={i.sub} icon={i.icon} iconTone={i.tone} person={i.icon ? undefined : i.people?.[0]} size="sm" href={i.href} /></th>{status && <td className="fh-table__cell">{i.status && <Badge tone={i.status.tone}>{i.status.name}</Badge>}</td>}
+            {columns.map((c) => <td className="fh-table__cell" key={c.key} data-fh-kind={c.kind} data-fh-phone={c.phone ? undefined : "hide"}>{cell(i.cells?.[c.key])}</td>)}
+            <td className="fh-table__cell" data-fh-kind="action">{i.href && <Button look="soft" size="xs" end="right" href={i.href} label={`Open ${i.title}`}>Open</Button>}</td></tr>); })}</tbody>)}
+    </table></div>
+  );
+}
+const ItemCard = ({ item: i }: { item: Item }) => (
+  <Card id={`card-${i.id}`} bar={{ title: i.title, sub: i.sub, icon: i.icon, tone: i.tone, end: i.status && <Badge tone={i.status.tone}>{i.status.name}</Badge> }} actions={i.href && <Button size="lg" end="right" href={i.href} label={`Open ${i.title}`}>Open</Button>}>
+    {i.facts && <CardBlock><Facts items={i.facts} /></CardBlock>}
+    {(i.people || i.done !== undefined) && <CardBlock look="plain"><ActionRow look="fill" label={`${i.title}, so far`}>{i.done !== undefined && <Progress value={i.done} label={`${i.done}% done`} tone="sky" />}{i.people && <AvatarStack people={i.people} shape="square" />}</ActionRow></CardBlock>}
+  </Card>
+);
+function LanesView({ items, lanes = [], onAddTo }: CollectionProps) {
+  return (
+    <div className="fh-lanes" style={{ "--fh-lanes": lanes.length } as React.CSSProperties} tabIndex={0} role="group" aria-label="Lanes">{lanes.map((l) => { const own = items.filter((i) => i.lane === l.name); return (
+      <section className="fh-lanes__lane" key={l.name} aria-label={l.name} data-fh-tone={l.tone}><h2 className="fh-lanes__head">{l.name}<Count>{own.length}</Count>{onAddTo && <Button look="ghost" size="sm" icon="plus" label={`Add to ${l.name}`} onPress={() => onAddTo(l.name)} />}</h2>
+        {own.length ? <ul className="fh-lanes__list">{own.map((i) => <li className="fh-lanes__item" key={i.id}><Name title={i.title} sub={i.sub} icon={i.icon} iconTone={i.tone} size="sm" href={i.href} />{i.done !== undefined && <Progress value={i.done} label={`${i.done}% done`} tone={i.tone} />}<span className="fh-lanes__foot">{i.people ? <AvatarStack people={i.people} shape="square" /> : <span />}{i.when && <DataLine items={[{ icon: "calendar", tone: i.late ? "red" : i.tone, name: "When", value: i.when }]} />}</span></li>)}</ul> : <p className="fh-lanes__none">Nothing here</p>}</section>); })}</div>
+  );
+}
+function TimelineView({ items, timeline }: CollectionProps) {
+  const days = timeline?.days ?? [];
+  return (
+    <div className="fh-timeline" style={{ "--fh-timeline-days": days.length } as React.CSSProperties} tabIndex={0} role="group" aria-label={`From ${days[0]} to ${days[days.length - 1]}`}><div className="fh-timeline__days" aria-hidden="true">{days.map((d, n) => <span key={d} data-fh-today={n ? undefined : ""}>{d}</span>)}</div>
+      <ul className="fh-timeline__list">{items.filter((i) => i.days).map((i) => <li className="fh-timeline__row" key={i.id}><Name title={i.title} sub={i.sub} person={i.people?.[0]} size="sm" href={i.href} /><span className="fh-timeline__span" data-fh-tone={i.tone} style={{ gridColumn: `${i.days![0] + 2} / ${i.days![1] + 3}` }}><span className="fh-sr-only">{days[i.days![0]]} to {days[i.days![1]]}: </span>{i.note ?? i.when}</span></li>)}</ul></div>
+  );
+}

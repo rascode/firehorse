@@ -1,8 +1,9 @@
 "use client";
 // The page layouts. A page picks one, fills its named parts with library pieces and stops there: a layout has no part for anything else.
 import type { ReactNode } from "react";
-import { AppShell, AskButton, Band, EditBanner, FindButton, LeadCard, Loading, PageHeader, PageStack, Rail, State, Tabs, TopBar, type IconName, type LeadCardProps, type Person, type RailItem } from "./index";
+import { AppShell, AskButton, Badge, Button, Band, EditBanner, FindButton, LeadCard, Loading, PageHeader, PageStack, Rail, State, Tabs, TopBar, type BadgeProps, type IconName, type LeadCardProps, type Person, type RailItem } from "./index";
 import { ProfilePicker } from "./interactive";
+import { Collection, type CollectionProps } from "./collection";
 
 /** What stays the same on every page of Helm, or of a client's side. */
 export type FrameProps = {
@@ -52,4 +53,32 @@ export function Record({ head, tabs, leads, main, side, editing, instead, ...fra
       </div>
     </Frame>
   );
+}
+
+export type ListProps = FrameProps & Omit<CollectionProps, "view"> & { /** Which view is open, when the page keeps it. */ show?: CollectionProps["view"]; head: PageHead; /** Saved ways to look at the list, with a count each. */ tabs?: PageTabs; leads?: Leads; instead?: WholePage };
+/** Many of one thing: clients, goals, keys, work. The page gives the things once; a person picks table, cards, lanes or timeline. */
+export function ListPage({ head, tabs, leads, instead, home, areas, settings, trail, me, account, onFind, ask, over, theme, view, show, ...list }: ListProps) {
+  return <Frame {...{ home, areas, settings, trail, me, account, onFind, ask, over, theme, view, instead }}><PageStack><PageHeader {...head} />{tabs && <Tabs label={head.title} items={tabs} />}{leads && <LeadRow leads={leads} framed />}<Collection {...list} view={show} /></PageStack></Frame>;
+}
+
+export type WorkspaceProps = FrameProps & {
+  title: string; sub?: string; back: { name: string; href: string }; state?: { name: string; tone?: BadgeProps["tone"] }; actions: ReactNode;
+  /** Outline and PartTray. */ tray?: ReactNode; /** What is being made. */ children: ReactNode; /** Settings for the picked part. */ inspector?: ReactNode; instead?: WholePage;
+};
+/** A full-height tool: writing, drawing a page, the store's studio. */
+export function Workspace({ title, sub, back, state, actions, tray, children, inspector, instead, ...frame }: WorkspaceProps) {
+  return (
+    <Frame {...frame} instead={instead}>
+      <div className="fh-page-editor">
+        <header className="fh-page-editor__toolbar"><Button look="soft" size="sm" icon="left" href={back.href} label={`Back to ${back.name}`} /><h1 className="fh-page-editor__title">{title}{sub && <small>{sub}</small>}</h1>{state && <Badge tone={state.tone}>{state.name}</Badge>}<div className="fh-page-editor__do">{actions}</div></header>
+        <div className="fh-page-editor__canvas">{children}</div>{tray && <div className="fh-page-editor__tray">{tray}</div>}{inspector && <aside className="fh-page-editor__inspector" aria-label="Settings">{inspector}</aside>}
+      </div>
+    </Frame>
+  );
+}
+
+export type FocusProps = { theme?: "dark" | "light"; view?: "client"; /** A photo, a few photos or one icon. */ mark?: ReactNode; title: string; text: string; /** Buttons, one field, or a short list to pick from. */ children: ReactNode; foot?: string; step?: { now: number; of: number } };
+/** One thing in the middle and nothing else to press: sign in, a first visit, an address that is not a page. */
+export function Focus({ theme, view, mark, title, text, children, foot, step }: FocusProps) {
+  return <main className="fh-page-empty" data-fh-theme={theme} data-fh-view={view}><div className="fh-page-empty__body">{mark}<h1 className="fh-page-empty__title">{title}</h1><p className="fh-page-empty__text">{text}</p><div className="fh-page-empty__do">{children}</div></div><footer className="fh-page-empty__foot">{step ? <span className="fh-page-empty__steps" role="img" aria-label={`Step ${step.now} of ${step.of}`}>{Array.from({ length: step.of }, (_, n) => <i key={n} data-fh-on={n < step.now ? "" : undefined} />)}</span> : foot}</footer></main>;
 }

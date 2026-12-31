@@ -8,4 +8,5 @@
   .fh-list__row:hover > .fh-list__text > a.fh-list__title { text-decoration: underline; text-decoration-color: color-mix(in oklab, currentcolor 40%, transparent); text-underline-offset: 0.2em; }
   .fh-list__sub { font-size: var(--fh-text-xs); line-height: 1.35; color: var(--fh-color-muted); }
   .fh-list__row :is(button, a, label):not(.fh-list__title) { position: relative; z-index: 1; }
+  .fh-list[data-fh-look="card"] { padding-inline: var(--fh-space-4); border-radius: var(--fh-radius-inner); background: var(--fh-color-raised); }
 }

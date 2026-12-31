@@ -307,14 +307,6 @@
         "empty page"
       ]
     },
-    "PFM": {
-      "kind": "unit",
-      "name": "page-form",
-      "plain": "Form page",
-      "aliases": [
-        "form page"
-      ]
-    },
     "PLS": {
       "kind": "unit",
       "name": "page-list",
@@ -723,6 +715,38 @@
       "name": "band",
       "plain": "Band",
       "aliases": []
+    },
+    "COL": {
+      "kind": "unit",
+      "name": "collection",
+      "plain": "Collection",
+      "aliases": []
+    },
+    "LAN": {
+      "kind": "unit",
+      "name": "lanes",
+      "plain": "Lanes",
+      "aliases": []
+    },
+    "TLN": {
+      "kind": "unit",
+      "name": "timeline",
+      "plain": "Timeline",
+      "aliases": []
+    },
+    "PTR": {
+      "kind": "unit",
+      "name": "part-tray",
+      "plain": "Part tray",
+      "aliases": [
+        "part tray"
+      ]
+    },
+    "PAP": {
+      "kind": "unit",
+      "name": "paper",
+      "plain": "Paper",
+      "aliases": []
     }
   },
   "units": {
@@ -1098,12 +1122,6 @@
       "class": "fh-page-empty",
       "accepts": {}
     },
-    "PFM": {
-      "family": "page-form",
-      "level": "page",
-      "class": "fh-page-form",
-      "accepts": {}
-    },
     "PLS": {
       "family": "page-list",
       "level": "page",
@@ -1330,6 +1348,36 @@
       "family": "band",
       "level": "section",
       "class": "fh-page-stack",
+      "accepts": {}
+    },
+    "COL": {
+      "family": "collection",
+      "level": "component",
+      "class": "fh-collection",
+      "accepts": {}
+    },
+    "LAN": {
+      "family": "lanes",
+      "level": "component",
+      "class": "fh-lanes",
+      "accepts": {}
+    },
+    "TLN": {
+      "family": "timeline",
+      "level": "component",
+      "class": "fh-timeline",
+      "accepts": {}
+    },
+    "PTR": {
+      "family": "part-tray",
+      "level": "component",
+      "class": "fh-part-tray",
+      "accepts": {}
+    },
+    "PAP": {
+      "family": "paper",
+      "level": "component",
+      "class": "fh-paper",
       "accepts": {}
     }
   }

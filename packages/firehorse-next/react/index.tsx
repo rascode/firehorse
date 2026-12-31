@@ -26,17 +26,17 @@ export type ButtonProps = {
   /** Icon after the words. */ end?: IconName;
   /** Puts the icon after the words in its own segment, behind a fine line. */ go?: IconName;
   /** Spoken name. Required when the button shows only an icon; use it to say which row a "Reply" belongs to. */ label?: string;
-  href?: string; onPress?: () => void; submit?: boolean; disabled?: boolean;
+  href?: string; onPress?: () => void; submit?: boolean; disabled?: boolean; /** As wide as what holds it. */ wide?: boolean;
 };
-export function Button({ children, look, size, tone, icon, end, go, label, href, onPress, submit, disabled }: ButtonProps) {
+export function Button({ children, look, size, tone, icon, end, go, label, href, onPress, submit, disabled, wide }: ButtonProps) {
   const inside = <>{icon && <Icon name={icon} />}{children}{end && <Icon name={end} />}{go && <span className="fh-btn__go"><Icon name={go} /></span>}</>;
-  const shared = { className: "fh-btn", "data-fh-look": look, "data-fh-size": size, "data-fh-tone": tone, "data-fh-shape": children ? undefined : "round", "aria-label": label };
+  const shared = { className: "fh-btn", "data-fh-look": look, "data-fh-size": size, "data-fh-tone": tone, "data-fh-shape": children ? undefined : "round", "data-fh-wide": wide ? "" : undefined, "aria-label": label };
   return href ? <a {...shared} href={href}>{inside}</a> : <button {...shared} type={submit ? "submit" : "button"} onClick={onPress} disabled={disabled}>{inside}</button>;
 }
 
-export function Chip({ children, icon, tone, href, onPress, look }: { children: ReactNode; icon?: IconName; tone?: Tone; href?: string; onPress?: () => void; look?: "soft" }) {
-  const shared = { className: "fh-chip", "data-fh-tone": tone, "data-fh-look": look };
-  const inside = <>{icon && <Icon name={icon} />}{children}</>;
+export function Chip({ children, icon, end, tone, href, onPress, look, label }: { children: ReactNode; icon?: IconName; end?: IconName; tone?: Tone; href?: string; onPress?: () => void; look?: "soft"; /** Spoken name, when the words alone do not say what a press does. */ label?: string }) {
+  const shared = { className: "fh-chip", "data-fh-tone": tone, "data-fh-look": look, "aria-label": label };
+  const inside = <>{icon && <Icon name={icon} />}{children}{end && <Icon name={end} />}</>;
   if (href) return <a {...shared} href={href}>{inside}</a>;
   return onPress ? <button {...shared} type="button" onClick={onPress}>{inside}</button> : <span {...shared}>{inside}</span>;
 }
@@ -316,6 +316,17 @@ export type ListItem = { title: string; sub?: string; href?: string; person?: Pe
 export function List({ items, label }: { items: ListItem[]; label: string }) {
   return <ul className="fh-list" aria-label={label}>{items.map((i) => <li className="fh-list__row" key={i.title}>{i.person && <Avatar {...i.person} size="2xl" shape="square" quiet />}{i.icon && <IconTile name={i.icon} tone={i.tone} />}<span className="fh-list__text">{i.href ? <a className="fh-list__title" href={i.href}>{i.title}</a> : <span className="fh-list__title">{i.title}</span>}{i.sub && <span className="fh-list__sub">{i.sub}</span>}</span>{i.end}</li>)}</ul>;
 }
+export type Choice = { value: string; name: string; sub?: string; person?: Person; dot?: Tone };
+/** Pick one of a few. rows: one under another with a photo and a second line, for people and agents. */
+export function Choices({ label, name, options, value, look, onChange }: { label: string; name: string; options: Choice[]; value?: string; look?: "rows"; onChange?: (value: string) => void }) {
+  const input = (o: Choice) => <input type="radio" name={name} value={o.value} defaultChecked={o.value === value} onChange={onChange && (() => onChange(o.value))} />;
+  return (
+    <fieldset className="fh-choice-group"><legend className={look ? "fh-sr-only" : "fh-choice-group__legend"}>{label}</legend>
+      {look === "rows" ? <ul className="fh-list" data-fh-look="card">{options.map((o) => <li className="fh-list__row" key={o.value}>{o.person && <Avatar {...o.person} status={undefined} size="xl" shape="square" quiet />}<span className="fh-list__text"><span className="fh-list__title">{o.name}</span>{o.sub && <span className="fh-list__sub">{o.sub}</span>}</span><label className="fh-checkbox" data-fh-shape="round">{input(o)}<span className="fh-sr-only">{o.name}</span></label></li>)}</ul>
+        : <div className="fh-choice-group__items">{options.map((o) => <label className="fh-choice" key={o.value}>{input(o)}<span className="fh-choice__face">{o.dot && <span className="fh-choice__dot" style={v({ "--fh-choice-dot": `var(--fh-color-${o.dot})` })} />}{o.name}</span></label>)}</div>}
+    </fieldset>
+  );
+}
 export type RailItem = { name: string; href: string; icon: IconName; current?: boolean };
 export function Rail({ home, items, end }: { home: { name: string; href: string; icon: IconName }; items: RailItem[]; end?: RailItem[] }) {
   const row = (i: RailItem) => <li key={i.href}><a className="fh-rail__item" href={i.href} aria-label={i.name} title={i.name} aria-current={i.current ? "page" : undefined}><Icon name={i.icon} size="lg" /></a></li>;
@@ -434,4 +445,20 @@ export function BandLead({ title, text, picture, actions }: { title: string; tex
 /** Sits on top of a page while a person changes it. */
 export function EditBanner({ name, changes, onSave, onCancel }: { name: string; changes: number; onSave: () => void; onCancel: () => void }) {
   return <div className="fh-edit-banner" role="region" aria-label={`Editing ${name}`}><p className="fh-edit-banner__text"><span className="fh-edit-banner__mode">Editing</span><span>{changes ? <><strong>{changes === 1 ? "1 change" : `${changes} changes`}</strong> to {name}. Nobody sees {changes === 1 ? "it" : "them"} until you save.</> : `No changes to ${name} yet.`}</span></p><div className="fh-edit-banner__actions"><Button look="soft" size="sm" onPress={onCancel}>Cancel</Button><Button size="sm" end="done" disabled={!changes} onPress={onSave}>Save</Button></div></div>;
+}
+
+/* ---------- the parts of a full-height tool ---------- */
+
+/** The parts of what is being made, in order. */
+export function Outline({ items }: { items: { name: string; icon: IconName; href: string; current?: boolean; onPick?: () => void }[] }) {
+  return <nav className="fh-part-tray" aria-label="Outline"><p className="fh-part-tray__title">Outline <span>{items.length}</span></p><ul className="fh-part-tray__outline">{items.map((i) => <li key={i.href}><a className="fh-part-tray__link" href={i.href} aria-current={i.current ? "true" : undefined} onClick={i.onPick}><Icon name={i.icon} />{i.name}</a></li>)}</ul></nav>;
+}
+/** What can be added. */
+export function PartTray({ title = "Add a part", parts, onAdd }: { title?: string; parts: { name: string; icon: IconName; tone?: Tone }[]; onAdd: (name: string) => void }) {
+  return <div className="fh-part-tray" role="group" aria-label={title}><p className="fh-part-tray__title">{title}</p><div className="fh-part-tray__parts">{parts.map((p) => <button type="button" className="fh-part-tray__part" key={p.name} aria-label={`Add ${p.name}`} onClick={() => onAdd(p.name)}><IconTile name={p.icon} tone={p.tone} />{p.name}</button>)}</div></div>;
+}
+export type PaperPart = { id: string; kind: "Opening" | "Words" | "Quote"; title?: string; text: string } | { id: string; kind: "Chart"; title?: string; chart: ReactNode };
+/** What is being written, as it will read. The picked part has a ring and says what it is. */
+export function Paper({ parts, picked }: { parts: PaperPart[]; picked?: string }) {
+  return <article className="fh-paper">{parts.map((p) => { const H = p.kind === "Opening" ? "h1" : "h2"; return <section className="fh-paper__part" id={p.id} key={p.id} data-fh-state={p.id === picked ? "picked" : undefined} aria-label={p.id === picked ? `Picked: ${p.kind}` : undefined}>{p.id === picked && <span className="fh-paper__tag">{p.kind}</span>}{p.title && <H>{p.title}</H>}{p.kind === "Chart" ? <div className="fh-paper__chart">{p.chart}</div> : p.kind === "Quote" ? <blockquote>{p.text}</blockquote> : <p>{p.text}</p>}</section>; })}</article>;
 }

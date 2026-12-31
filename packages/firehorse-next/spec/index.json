@@ -137,7 +137,12 @@
       "question-card",
       "permissions",
       "connections",
-      "cover-card"
+      "cover-card",
+      "collection",
+      "lanes",
+      "timeline",
+      "part-tray",
+      "paper"
     ],
     "section": [
       "app-shell",
@@ -149,7 +154,6 @@
       "page-overview",
       "page-list",
       "page-detail",
-      "page-form",
       "page-empty",
       "page-editor",
       "page-landing"

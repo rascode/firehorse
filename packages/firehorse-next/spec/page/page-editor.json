@@ -3,19 +3,22 @@
   "code": "ped",
   "level": "page",
   "name": "Editor page",
-  "plain": "A page for working on one thing: a toolbar on top, the canvas in the middle and an inspector on the right. Example: the page template editor.",
-  "agent": "<div class=\"fh-page-editor\"><div class=\"fh-page-editor__toolbar\">\u2026</div><div class=\"fh-page-editor__canvas\">\u2026</div><div class=\"fh-page-editor__inspector\">\u2026</div></div>. Slots: toolbar, canvas, inspector. Put it inside main of the app shell. The header slot holds the one h1. Leave a slot out and its area collapses; never add a slot that is not listed.",
+  "plain": "The Workspace layout: a full-height tool with a bar on top, the parts on the left, the thing in the middle and its settings on the right. Example: writing \"What an agent does all night\".",
+  "agent": "React: <Workspace title sub back state actions tray={<><Outline/><PartTray/></>} inspector={…}><Paper …/></Workspace> in react/layouts.tsx. Leave tray or inspector out when there is nothing to put there. Slots: toolbar, tray, canvas, inspector.",
   "a11y": {
-    "title": "The page has one h1 in the header slot; the document title matches it.",
+    "title": "The one h1 is in the toolbar; the document title matches it.",
     "skip-link": "The app shell provides the skip link to main; the template adds none.",
-    "landmarks": "Slots are plain divs; put real landmarks (nav, aside, section with a heading) inside them.",
-    "responsive-reflow": "The grid collapses to one column in a container narrower than 48rem, with no horizontal scrolling at 320px."
+    "landmarks": "The toolbar is a header, the settings are an aside named Settings.",
+    "responsive-reflow": "One column in a container narrower than 64rem, with no horizontal scrolling at 320px."
   },
   "classes": [
     "fh-page-editor",
     "fh-page-editor__toolbar",
-    "fh-page-editor__canvas",
-    "fh-page-editor__inspector"
+    "fh-page-editor__title",
+    "fh-page-editor__do",
+    "fh-page-editor__tray",
+    "fh-page-editor__inspector",
+    "fh-page-editor__canvas"
   ],
   "tokens": {},
   "css": "src/page/page-editor.css"

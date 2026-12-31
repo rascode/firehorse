@@ -176,9 +176,6 @@ No version, size, shape, tone or option codes. Write `data-code="PED"`.
 ## PEM Empty page (page, class fh-page-empty)
 No version, size, shape, tone or option codes. Write `data-code="PEM"`.
 
-## PFM Form page (page, class fh-page-form)
-No version, size, shape, tone or option codes. Write `data-code="PFM"`.
-
 ## PLS List page (page, class fh-page-list)
 No version, size, shape, tone or option codes. Write `data-code="PLS"`.
 
@@ -292,3 +289,18 @@ No version, size, shape, tone or option codes. Write `data-code="TOP"`.
 
 ## BND Band (section, class fh-page-stack)
 No version, size, shape, tone or option codes. Write `data-code="BND"`.
+
+## COL Collection (component, class fh-collection)
+No version, size, shape, tone or option codes. Write `data-code="COL"`.
+
+## LAN Lanes (component, class fh-lanes)
+No version, size, shape, tone or option codes. Write `data-code="LAN"`.
+
+## TLN Timeline (component, class fh-timeline)
+No version, size, shape, tone or option codes. Write `data-code="TLN"`.
+
+## PTR Part tray (component, class fh-part-tray)
+No version, size, shape, tone or option codes. Write `data-code="PTR"`.
+
+## PAP Paper (component, class fh-paper)
+No version, size, shape, tone or option codes. Write `data-code="PAP"`.

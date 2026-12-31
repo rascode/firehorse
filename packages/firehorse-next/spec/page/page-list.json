@@ -4,7 +4,7 @@
   "level": "page",
   "name": "List page",
   "plain": "A page for a table of records: header with a primary action, a filter row, then the table. Example: the Ideas page with the title, a New idea button, filters for Owner and Status, and the table below.",
-  "agent": "<div class=\"fh-page-list\"><div class=\"fh-page-list__header\">\u2026</div><div class=\"fh-page-list__filters\">\u2026</div><div class=\"fh-page-list__content\">\u2026</div><div class=\"fh-page-list__footer\">\u2026</div></div>. Slots: header, filters, content, footer. Put it inside main of the app shell. The header slot holds the one h1. Leave a slot out and its area collapses; never add a slot that is not listed.",
+  "agent": "<div class=\"fh-page-list\"><div class=\"fh-page-list__header\">…</div><div class=\"fh-page-list__filters\">…</div><div class=\"fh-page-list__content\">…</div><div class=\"fh-page-list__footer\">…</div></div>. Slots: header, filters, content, footer. Put it inside main of the app shell. The header slot holds the one h1. Leave a slot out and its area collapses; never add a slot that is not listed. React: use <ListPage> in react/layouts.tsx for a new page. This older markup stays for plain HTML.",
   "a11y": {
     "title": "The page has one h1 in the header slot; the document title matches it.",
     "skip-link": "The app shell provides the skip link to main; the template adds none.",

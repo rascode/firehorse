@@ -4,13 +4,14 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { checkPage } from "../tools/check-pages.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const read = (p) => readFileSync(join(root, p), "utf8");
 const css = read("src/firehorse.css");
 
 test("every class the ready-made pieces use is drawn by the library", () => {
-  for (const file of ["react/index.tsx", "react/interactive.tsx", "react/layouts.tsx"]) {
+  for (const file of ["react/index.tsx", "react/interactive.tsx", "react/layouts.tsx", "react/collection.tsx"]) {
     for (const [, name] of read(file).matchAll(/["'` ](fh-[a-z0-9_-]+)["'` ]/g)) {
       if (name === "fh-sr-only") continue; // checked below: it must exist too
       assert.ok(css.includes("." + name), `${file} uses .${name}, which no family defines`);
@@ -20,19 +21,21 @@ test("every class the ready-made pieces use is drawn by the library", () => {
 });
 
 test("no piece accepts a class or a style from a page", () => {
-  assert.doesNotMatch(read("react/index.tsx") + read("react/interactive.tsx") + read("react/layouts.tsx"), /className\?:|style\?:|className: string|style: CSS/);
+  assert.doesNotMatch(read("react/index.tsx") + read("react/interactive.tsx") + read("react/layouts.tsx") + read("react/collection.tsx"), /className\?:|style\?:|className: string|style: CSS/);
 });
 
-for (const name of ["client-page", "today-page", "record-page"]) test(`${name} holds only library pieces: no class, no style, no raw markup`, () => {
-  const page = read(`specimen/${name}.tsx`).replace(/^\s*\/\/.*$/gm, "");
-  assert.doesNotMatch(page, /className|style=/);
-  assert.deepEqual([...page.matchAll(/<([a-z][a-z0-9]*)[\s>]/g)].map((m) => m[1]).filter((t) => t !== "strong"), []);
-});
+const pages = ["client-page", "today-page", "record-page", "list-page", "workspace-page", "focus-page"];
+for (const name of pages) test(`${name} starts from a layout and holds only library pieces`, () => assert.deepEqual(checkPage(read(`specimen/${name}.tsx`)), []));
 
-test("a page starts from a layout and never builds its own frame", () => {
-  for (const [name, layout] of [["client-page", "Overview"], ["today-page", "Overview"], ["record-page", "Record"]]) {
-    const page = read(`specimen/${name}.tsx`);
-    assert.match(page, new RegExp(`<${layout}\\b`), `${name} does not use the ${layout} layout`);
-    assert.doesNotMatch(page, /<F\.(AppShell|PageStack|PageHeader|TopBar|Rail|Tabs)\b/, `${name} draws a part the layout already draws`);
-  }
+test("the page check catches what a page may not do", () => {
+  const says = (body) => checkPage(body).map(([, words]) => words).join(" ");
+  const ok = `export const P = () => <ListPage {...x}><F.Card>Hello</F.Card></ListPage>;`;
+  assert.equal(says(ok), "");
+  assert.equal(says(`// <div className="a"> in a comment is fine\nconst a: Map<string, number> = new Map(); const b = useState<string>(); const c = n <max;\n${ok}`), "");
+  assert.match(says(ok.replace("<F.Card>", `<F.Card className="x">`)), /sets a class/);
+  assert.match(says(ok.replace("<F.Card>", "<F.Card style={{ color: 1 }}>")), /sets a style/);
+  assert.match(says(ok.replace("Hello", "<div>Hello</div>")), /raw <div>/);
+  assert.match(says(`import "./page.css";\n${ok}`), /its own styles/);
+  assert.match(says(ok.replace("<F.Card>", "<F.Tabs /><F.Card>")), /draws Tabs itself/);
+  assert.match(says("export const P = () => <F.Card>Hello</F.Card>;"), /does not start from a layout/);
 });
