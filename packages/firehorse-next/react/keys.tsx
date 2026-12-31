@@ -13,7 +13,7 @@ export function MayLines({ items, none = "Nothing yet" }: { items: May[]; none?:
 /** What a role can do: its verbs as chips in the middle of a sentence. In the text, [read], [write], [mutate] and [manage] become chips. */
 const VERB = { manage: ["key", "violet"], read: ["eye", "sky"], write: ["plus", "green"], mutate: ["pen", "amber"] } as const;
 export function CanDo({ text }: { text: string }) {
-  return <span className="fh-can">{text.split(/(\[\w+\])/).filter((t) => t.trim()).map((t, n) => { const verb = t.slice(1, -1) as keyof typeof VERB; return t[0] === "[" && VERB[verb] ? <span className="fh-can__verb" key={n} data-fh-tone={VERB[verb][1]}><Icon name={VERB[verb][0]} size="sm" />{verb}</span> : <span key={n}>{t.trim()}</span>; })}</span>;
+  return <span className="fh-can">{text.split(/(\[\w+\])/).filter((t) => t.trim()).map((t, n) => { const verb = t.slice(1, -1) as keyof typeof VERB; return t[0] === "[" && VERB[verb] ? <span className="fh-can__verb" key={n} data-fh-tone={VERB[verb][1]}><Icon name={VERB[verb][0]} size="sm" />{verb}</span> : <span key={n} data-fh-near={/^\s*[,.;]/.test(t) ? "" : undefined}>{t.trim()}</span>; })}</span>;
 }
 /** One plain sentence that sums up a panel. The words between two stars stand out: "**Reginald** can read **Goals**. Nothing else." */
 export function PlainSay({ text, action }: { text: string; action?: ReactNode }) {

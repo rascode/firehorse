@@ -5,6 +5,7 @@
   .fh-may > span { white-space: nowrap; }
   .fh-may b { font-weight: var(--fh-weight-semibold); color: var(--fh-color-text); margin-inline-start: -0.25rem; }
   .fh-can { display: flex; flex-wrap: wrap; align-items: center; gap: var(--fh-space-1) var(--fh-space-2); font: var(--fh-text-xs) / 1.4 var(--fh-font-sans); color: var(--fh-color-muted); }
+  .fh-can > [data-fh-near] { margin-inline-start: calc(-1 * var(--fh-space-2)); }
   .fh-can__verb { display: inline-flex; align-items: center; gap: 0.375rem; min-block-size: 1.625rem; padding-inline: 0.625rem; border-radius: var(--fh-radius-pill); background: color-mix(in oklab, var(--fh-tone) 16%, transparent); font-weight: var(--fh-weight-medium); color: var(--fh-color-text); }
   .fh-can__verb > svg { color: var(--fh-tone); }
   .fh-say { margin: 0; padding: 0.8125rem 0.875rem; border-radius: var(--fh-radius-inner); background: var(--fh-color-surface); font: var(--fh-weight-medium) var(--fh-text-md) / 1.45 var(--fh-font-sans); color: var(--fh-color-muted); text-wrap: pretty; }

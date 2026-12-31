@@ -11,5 +11,5 @@
   .fh-collection[data-fh-look="open"] { gap: var(--fh-space-3); overflow: visible; padding: 0; border-radius: 0; background: none; }
   .fh-collection[data-fh-look="open"] > .fh-collection__bar { padding: 0; }
   .fh-collection[data-fh-look="open"] > .fh-collection__foot { padding: 0; }
-  @media (max-width: 48rem) { .fh-collection__bar > :is(:first-child, fieldset + *) { flex: 1 1 100%; inline-size: auto; } .fh-collection__bar > fieldset { max-inline-size: 100%; } }
+  @media (max-width: 48rem) { .fh-collection__bar > :is(:first-child, fieldset:first-child + *) { flex: 1 1 100%; inline-size: auto; } .fh-collection__bar > fieldset { max-inline-size: 100%; } }
 }
