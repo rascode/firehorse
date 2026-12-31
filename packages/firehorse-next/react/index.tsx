@@ -124,7 +124,7 @@ export function Select({ label, note, id, value, options, dot, onChange }: { lab
   );
 }
 /** Fields under one another. With `onSubmit` they are one form: Enter sends it, and a browser can fill in a saved password. */
-export function Fields({ children, onSubmit }: { children: ReactNode; onSubmit?: () => void }) { return onSubmit ? <form className="fh-field-stack" onSubmit={(e) => { e.preventDefault(); onSubmit(); }}>{children}</form> : <div className="fh-field-stack">{children}</div>; }
+export function Fields({ children, onSubmit }: { children: ReactNode; onSubmit?: () => void }) { return onSubmit ? <form className="fh-field-stack" onSubmit={(e) => { e.preventDefault(); onSubmit(); }}>{children}<button type="submit" hidden tabIndex={-1} /></form> : <div className="fh-field-stack">{children}</div>; }
 /** Gray shapes in place of what is on its way. `label` says what is loading. */
 export function Loading({ label, shape, rows = 3 }: { label: string; shape: "page" | "list" | "figure"; rows?: number }) {
   const bar = (n: number, kind?: string) => <span className="fh-skeleton" data-fh-shape={kind} key={n} />;

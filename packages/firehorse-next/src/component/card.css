@@ -39,6 +39,9 @@
   .fh-card__sum strong { display: block; margin-block-start: var(--fh-space-1); font-family: var(--fh-font-head); font-size: var(--fh-text-figure); font-weight: var(--fh-weight-head); line-height: 1; letter-spacing: var(--fh-tracking-display); color: var(--fh-color-text); }
   .fh-card[data-fh-size="lg"] .fh-card__sum strong { font-size: var(--fh-text-3xl); }
   .fh-card__acts { margin-block-start: auto; padding: var(--fh-space-4) var(--fh-space-3) var(--fh-space-3); }
+  /* what stands in for the blocks: nothing yet, loading, a problem */
+  .fh-card > :is([role="status"], [role="alert"]) { margin: var(--fh-space-3) var(--fh-space-3) 0; }
+  .fh-card > :is([role="status"], [role="alert"]):last-child { margin-block-end: var(--fh-space-3); }
   .fh-card > .fh-card__block:last-child { margin-block-end: var(--fh-space-3); }
   .fh-card > .fh-card__plain:last-child { padding-block-end: var(--fh-space-4); }
   .fh-card__media { display: block; inline-size: auto; block-size: var(--fh-card-media-height); object-fit: cover; object-position: 50% 20%; background: var(--fh-color-surface); }
