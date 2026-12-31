@@ -1,0 +1,26 @@
+{
+  "id": "who-picker",
+  "code": "whp",
+  "level": "component",
+  "name": "Who picker",
+  "plain": "The photo and name of whoever does something, which opens a list to give it to someone else: people first, then agents. Example: \"Reginald\" with rascode's small photo on the corner, opening Rascode, Ava and Reginald.",
+  "agent": "React: <WhoPicker label=\"Who does it\" value={id} who={{ name: \"Reginald\", agent: true, actsFor: owner }} options={[{ value, who, sub }]} none=\"Nobody yet\" onPick={save} />. Goes at the top right of a detail page, in PageHeader's who. Every option has a photo or the agent icon. More than six options bring a search box. Save on the press and offer Undo.",
+  "a11y": {
+    "name": "The button says what it is for and who has it.",
+    "role": "A disclosure: a button with aria-expanded and a group of buttons; the current one is pressed.",
+    "keyboard": "Enter or Space opens; Tab moves through the names; Escape closes.",
+    "focus-management": "Escape and a pick return focus to the button.",
+    "live-updates": "Not live; the message after saving says what changed."
+  },
+  "classes": [
+    "fh-who-picker",
+    "fh-who-picker__button",
+    "fh-who-picker__words",
+    "fh-who-picker__box",
+    "fh-who-picker__list",
+    "fh-who-picker__group",
+    "fh-who-picker__option"
+  ],
+  "tokens": {},
+  "css": "src/component/who-picker.css"
+}

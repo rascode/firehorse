@@ -1,0 +1,11 @@
+@layer fh.component {
+  .fh-add-line { display: grid; gap: var(--fh-space-2); margin: 0; font: var(--fh-text-md) / 1.35 var(--fh-font-sans); }
+  .fh-add-line__box { display: flex; align-items: center; gap: var(--fh-space-3); min-block-size: 3rem; padding: 0 var(--fh-space-2) 0 var(--fh-space-3); border-radius: var(--fh-radius-inner); background: var(--fh-color-raised); color: var(--fh-color-muted); }
+  .fh-add-line__box:focus-within { outline: 2px solid var(--fh-color-sky); outline-offset: 2px; }
+  .fh-add-line__box > input { flex: 1; min-inline-size: 0; min-block-size: 2.75rem; padding: 0; border: 0; outline-color: transparent; background: none; color: var(--fh-color-text); font: inherit; }
+  .fh-add-line__box > input::placeholder { color: var(--fh-color-muted); opacity: 1; }
+  .fh-add-line__box > button { min-block-size: 2rem; padding: 0 var(--fh-space-4); border: 0; border-radius: var(--fh-radius-pill); background: var(--fh-color-text); color: var(--fh-color-bg); font: var(--fh-weight-semibold) var(--fh-text-sm) / 1 var(--fh-font-sans); cursor: pointer; }
+  .fh-add-line__box > button:disabled { background: var(--fh-color-hairline); color: var(--fh-color-muted); cursor: default; }
+  .fh-add-line__note { margin: 0; font-size: var(--fh-text-xs); color: var(--fh-color-muted); }
+  @media (pointer: coarse) { .fh-add-line__box > button { min-block-size: var(--fh-target-comfort); } }
+}

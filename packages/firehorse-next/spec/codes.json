@@ -722,6 +722,24 @@
       "plain": "Collection",
       "aliases": []
     },
+    "WHP": {
+      "kind": "unit",
+      "name": "who-picker",
+      "plain": "Who picker",
+      "aliases": []
+    },
+    "ADL": {
+      "kind": "unit",
+      "name": "add-line",
+      "plain": "Add line",
+      "aliases": []
+    },
+    "RMK": {
+      "kind": "unit",
+      "name": "remarks",
+      "plain": "Remarks",
+      "aliases": []
+    },
     "LDR": {
       "kind": "unit",
       "name": "ladder",
@@ -1406,6 +1424,24 @@
       "family": "collection",
       "level": "component",
       "class": "fh-collection",
+      "accepts": {}
+    },
+    "WHP": {
+      "family": "who-picker",
+      "level": "component",
+      "class": "fh-who-picker",
+      "accepts": {}
+    },
+    "ADL": {
+      "family": "add-line",
+      "level": "component",
+      "class": "fh-add-line",
+      "accepts": {}
+    },
+    "RMK": {
+      "family": "remarks",
+      "level": "component",
+      "class": "fh-remarks",
       "accepts": {}
     },
     "LDR": {

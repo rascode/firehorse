@@ -3,6 +3,6 @@
   .fh-page-detail__header { grid-area: header; min-inline-size: 0; }
   .fh-page-detail__main { grid-area: main; }
   .fh-page-detail__aside { grid-area: aside; }
-  .fh-page-detail__main, .fh-page-detail__aside { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--fh-space-4); min-inline-size: 0; }
+  .fh-page-detail__main, .fh-page-detail__aside { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--fh-space-7); min-inline-size: 0; }
   @container (max-width: 60rem) { .fh-page-detail { grid-template-areas: "header" "main" "aside"; grid-template-columns: minmax(0, 1fr); row-gap: var(--fh-space-4); } }
 }

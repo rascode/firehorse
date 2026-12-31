@@ -293,6 +293,15 @@ No version, size, shape, tone or option codes. Write `data-code="BND"`.
 ## COL Collection (component, class fh-collection)
 No version, size, shape, tone or option codes. Write `data-code="COL"`.
 
+## WHP Who picker (component, class fh-who-picker)
+No version, size, shape, tone or option codes. Write `data-code="WHP"`.
+
+## ADL Add line (component, class fh-add-line)
+No version, size, shape, tone or option codes. Write `data-code="ADL"`.
+
+## RMK Remarks (component, class fh-remarks)
+No version, size, shape, tone or option codes. Write `data-code="RMK"`.
+
 ## LDR Ladder (component, class fh-ladder)
 No version, size, shape, tone or option codes. Write `data-code="LDR"`.
 

@@ -210,6 +210,11 @@ export function Activity({ items, label = "Activity" }: { items: ActivityItem[];
       </li>))}</ol>
   );
 }
+export type Remark = { who: Person; text: string; time: string };
+/** What people wrote about one thing, each with a photo, a name and when. */
+export function Remarks({ items, label }: { items: Remark[]; label: string }) {
+  return <ol className="fh-remarks" aria-label={label}>{items.map((r, n) => <li className="fh-remarks__one" key={n}><Avatar {...r.who} status={undefined} size="xl" shape="square" quiet /><div className="fh-remarks__words"><p className="fh-remarks__by"><strong>{r.who.name}</strong><time>{r.time}</time></p><p className="fh-remarks__text">{r.text}</p></div></li>)}</ol>;
+}
 export function SearchBox({ label, name = "q", value, onChange }: { label: string; name?: string; value?: string; onChange?: (text: string) => void }) {
   return <span className="fh-search"><Icon name="search" /><input type="search" name={name} aria-label={label} placeholder={label} defaultValue={value} onChange={onChange && ((e) => onChange(e.target.value))} /></span>;
 }
@@ -472,8 +477,23 @@ export function AskButton({ agent, onOpen }: { agent: Person; onOpen: () => void
 export function TopBar({ trail, end }: { trail: { name: string; href?: string }[]; end?: ReactNode }) {
   return <div className="fh-top-bar"><nav className="fh-top-bar__trail" aria-label="Breadcrumb"><ol>{trail.map((t) => <li key={t.name}>{t.href ? <a href={t.href}>{t.name}</a> : <span aria-current="page">{t.name}</span>}</li>)}</ol></nav>{end && <div className="fh-top-bar__end">{end}</div>}</div>;
 }
-export function PageHeader({ title, sub, icon, photo, badges, actions }: { title: string; sub?: string; icon?: IconName; photo?: string; badges?: ReactNode; actions?: ReactNode }) {
-  return <header className="fh-page-header">{(icon || photo) && <span className="fh-page-header__icon" aria-hidden="true">{photo ? <img src={photo} alt="" /> : <Icon name={icon!} />}</span>}<div className="fh-page-header__main"><h1 className="fh-page-header__title">{title}</h1>{sub && <p className="fh-page-header__sub">{sub}</p>}</div>{actions && <div className="fh-page-header__side"><ActionRow>{actions}</ActionRow></div>}{badges && <div className="fh-page-header__meta">{badges}</div>}</header>;
+/** A fact in the head of a detail page. With onPress it opens where a person changes it. */
+export type HeadFact = { icon: IconName; tone?: Tone; name: string; value: string; note?: string; late?: boolean; onPress?: () => void };
+export type PageHeaderProps = {
+  title: string; sub?: string; icon?: IconName; photo?: string; badges?: ReactNode; actions?: ReactNode;
+  /** A detail page puts all of it in the head, in place of cards: what it is, its facts, how far along, and who has it at the top right. */
+  about?: string; facts?: HeadFact[]; progress?: { value: number; label: string; note: string; tone?: Tone }; who?: ReactNode;
+};
+export function PageHeader({ title, sub, icon, photo, badges, actions, about, facts, progress, who }: PageHeaderProps) {
+  const detail = about !== undefined || facts || progress || who;
+  return (
+    <header className="fh-page-header" data-fh-look={detail ? "detail" : undefined}>{(icon || photo) && <span className="fh-page-header__icon" aria-hidden="true">{photo ? <img src={photo} alt="" /> : <Icon name={icon!} />}</span>}<div className="fh-page-header__main"><h1 className="fh-page-header__title">{title}</h1>{sub && <p className="fh-page-header__sub">{sub}</p>}</div>
+      {(actions || who) && <div className="fh-page-header__side">{who}{actions && <ActionRow>{actions}</ActionRow>}</div>}{badges && <div className="fh-page-header__meta">{badges}</div>}
+      {about && <p className="fh-page-header__about">{about}</p>}
+      {facts && <ul className="fh-page-header__facts">{facts.map((f) => { const inside = <><Icon name={f.icon} size="lg" tone={f.tone} /><span><small>{f.name}</small><strong>{f.value}</strong></span>{f.note && <em data-fh-late={f.late ? "" : undefined}>{f.note}</em>}</>; return <li key={f.name}>{f.onPress ? <button type="button" onClick={f.onPress} aria-label={`Change ${f.name.toLowerCase()}: ${[f.value, f.note].filter(Boolean).join(", ")}`}>{inside}</button> : <span>{inside}</span>}</li>; })}</ul>}
+      {progress && <div className="fh-page-header__progress"><strong>{Math.round(progress.value)}%</strong><Progress value={progress.value} label={progress.label} tone={progress.tone} /><span>{progress.note}</span></div>}
+    </header>
+  );
 }
 /** The bands of a page, one under another, with the same gap everywhere. The page layouts use it. */
 export function PageStack({ children }: { children: ReactNode }) { return <div className="fh-page-stack">{children}</div>; }

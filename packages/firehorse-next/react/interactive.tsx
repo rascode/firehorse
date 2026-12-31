@@ -1,7 +1,7 @@
 "use client";
 // The pieces that keep something in mind between presses: the chat, a question and the profile picker.
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
-import { ActionRow, Avatar, Button, Chip, Drawing, Facts, Icon, type DrawingName, type Fact, type IconName, type Person, type Tone } from "./index";
+import { ActionRow, Avatar, Button, Chip, Drawing, Facts, Icon, SearchBox, type DrawingName, type Fact, type IconName, type Person, type Tone, type Who } from "./index";
 
 export type Turn = { from: "me" | "them"; text: string; time?: string };
 export type ChatProps = {
@@ -71,6 +71,45 @@ export function ProfilePicker({ person, items }: { person: Person; items: { name
     <div className="fh-profile-picker" ref={root}>
       <button className="fh-profile-picker__button" type="button" ref={button} aria-expanded={open} aria-controls={id} onClick={() => setOpen(!open)}><Avatar {...person} quiet /><span>{person.name}</span><Icon name="down" size="sm" /></button>
       <ul className="fh-profile-picker__list" id={id} hidden={!open}>{items.map((i) => <li key={i.name}><button className="fh-profile-picker__item" type="button" onClick={() => { setOpen(false); i.onPress(); }}>{i.name}</button></li>)}</ul>
+    </div>
+  );
+}
+
+/** One line at the end of a list that adds to it: type, then Enter or the button. It empties once onAdd answers true. */
+export function AddLine({ label, button, disabled, note, onAdd }: { label: string; /** The word on the button, such as "Add". */ button: string; disabled?: boolean; /** Under it, such as why it is closed. */ note?: string; onAdd: (text: string) => Promise<boolean> }) {
+  const [text, setText] = useState(""), [busy, setBusy] = useState(false), id = useId();
+  const add = async () => { const said = text.trim(); if (!said || busy) return; setBusy(true); try { if (await onAdd(said)) setText(""); } finally { setBusy(false); } };
+  return (
+    <form className="fh-add-line" onSubmit={(e) => { e.preventDefault(); void add(); }}>
+      <span className="fh-add-line__box"><Icon name="plus" /><input aria-label={label} placeholder={label} value={text} disabled={disabled} aria-describedby={note ? id : undefined} onChange={(e) => setText(e.target.value)} /><button type="submit" disabled={disabled || busy || !text.trim()}>{button}</button></span>
+      {note && <p className="fh-add-line__note" id={id}>{note}</p>}
+    </form>
+  );
+}
+
+export type WhoOption = { value: string; who: Who; sub?: string };
+/** Who does something: the photo and name of the one who has it, which opens people first, then agents. */
+export function WhoPicker({ label, value, who, options, none, busy, onPick }: { label: string; value: string; /** Who has it now, as shown on the button. */ who: Who; options: WhoOption[]; /** Words for naming nobody. */ none?: string; busy?: boolean; onPick: (value: string) => void }) {
+  const [open, setOpen] = useState(false), [words, setWords] = useState("");
+  const root = useRef<HTMLDivElement>(null), button = useRef<HTMLButtonElement>(null), id = useId();
+  useEffect(() => {
+    if (!open) return;
+    const away = (e: MouseEvent) => { if (!root.current?.contains(e.target as Node)) setOpen(false); };
+    const key = (e: KeyboardEvent) => { if (e.key === "Escape") { setOpen(false); button.current?.focus(); } };
+    document.addEventListener("click", away); document.addEventListener("keydown", key);
+    return () => { document.removeEventListener("click", away); document.removeEventListener("keydown", key); };
+  }, [open]);
+  const find = words.trim().toLowerCase(), shown = options.filter((o) => o.who.name.toLowerCase().includes(find));
+  const pick = (v: string) => { setOpen(false); setWords(""); button.current?.focus(); if (v !== value) onPick(v); };
+  const row = (v: string, name: string, face: ReactNode, sub?: string) => <li key={v || "none"}><button className="fh-who-picker__option" type="button" aria-pressed={v === value} onClick={() => pick(v)}>{face}<span className="fh-who-picker__words">{name}{sub && <small>{sub}</small>}</span>{v === value && <Icon name="check" />}</button></li>;
+  const group = (name: string, list: WhoOption[]) => list.length > 0 && <li key={name}><p className="fh-who-picker__group">{name}</p><ul>{list.map((o) => row(o.value, o.who.name, <Avatar {...o.who} size="lg" shape="square" quiet />, o.sub))}</ul></li>;
+  return (
+    <div className="fh-who-picker" ref={root}>
+      <button className="fh-who-picker__button" type="button" ref={button} aria-expanded={open} aria-controls={id} disabled={busy} onClick={() => setOpen(!open)}><Avatar {...who} status={undefined} size="lg" shape="square" quiet /><span className="fh-who-picker__words"><small>{label}</small>{who.name}</span><Icon name="down" /></button>
+      <div className="fh-who-picker__box" id={id} hidden={!open} role="group" aria-label={label}>
+        {options.length > 6 && <SearchBox label="Find a person or agent" value={words} onChange={setWords} />}
+        <ul className="fh-who-picker__list">{group("People", shown.filter((o) => !o.who.agent))}{group("Agents", shown.filter((o) => o.who.agent))}{none && !find && row("", none, <Icon name="person" size="xl" />)}{find && !shown.length && <li><p className="fh-who-picker__group">Nobody called “{words.trim()}”</p></li>}</ul>
+      </div>
     </div>
   );
 }

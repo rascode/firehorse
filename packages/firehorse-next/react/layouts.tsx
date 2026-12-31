@@ -1,7 +1,7 @@
 "use client";
 // The page layouts. A page picks one, fills its named parts with library pieces and stops there: a layout has no part for anything else.
 import type { ReactNode } from "react";
-import { AppShell, AskButton, Badge, Button, Band, EditBanner, FindButton, LeadCard, Loading, Notice, PageHeader, PageStack, Rail, State, Tabs, TopBar, type BadgeProps, type IconName, type LeadCardProps, type Person, type RailItem, type Tone } from "./index";
+import { AppShell, AskButton, Badge, Button, Band, EditBanner, FindButton, LeadCard, Loading, Notice, PageHeader, type PageHeaderProps, PageStack, Rail, State, Tabs, TopBar, type BadgeProps, type IconName, type LeadCardProps, type Person, type RailItem, type Tone } from "./index";
 import { ProfilePicker } from "./interactive";
 import { Collection, type CollectionProps } from "./collection";
 
@@ -13,7 +13,7 @@ export type FrameProps = {
   /** SidePanel and TalkPanel go here. They open over the page. */ over?: ReactNode;
   theme?: "dark" | "light"; view?: "client";
 };
-export type PageHead = { title: string; sub?: string; icon?: IconName; photo?: string; badges?: ReactNode; actions?: ReactNode };
+export type PageHead = PageHeaderProps;
 export type PageTabs = { name: string; href: string; current?: boolean; count?: number }[];
 /** One to four, always on one row. */
 export type Leads = [LeadCardProps] | [LeadCardProps, LeadCardProps] | [LeadCardProps, LeadCardProps, LeadCardProps] | [LeadCardProps, LeadCardProps, LeadCardProps, LeadCardProps];
