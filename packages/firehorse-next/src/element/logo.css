@@ -1,0 +1,8 @@
+@layer fh.element {
+  .fh-logo { display: grid; place-items: center; flex: none; box-sizing: border-box; inline-size: 2.125rem; block-size: 2.125rem; padding: 0.4375rem; border-radius: var(--fh-radius-tile); background: var(--fh-color-logo-tile); }
+  .fh-logo > :is(img, svg) { display: block; inline-size: 100%; block-size: 100%; object-fit: contain; }
+  .fh-logo[data-fh-size="xs"] { inline-size: 1.625rem; block-size: 1.625rem; padding: 0.3125rem; border-radius: var(--fh-radius-control); }
+  .fh-logo[data-fh-size="lg"] { inline-size: 2.75rem; block-size: 2.75rem; padding: 0.5625rem; border-radius: var(--fh-radius-inner); }
+  .fh-logo[data-fh-shape="round"] { inline-size: 1.75rem; block-size: 1.75rem; padding: 0.375rem; border-radius: var(--fh-radius-pill); }
+  .fh-logo[data-fh-look="mark"] { padding: 0; border-radius: 0; background: none; color: var(--fh-color-text); }
+}

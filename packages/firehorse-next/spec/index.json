@@ -53,6 +53,7 @@
   "families": {
     "setting": [
       "color",
+      "data-colors",
       "level-colors",
       "type",
       "space",
@@ -84,7 +85,13 @@
       "time",
       "duration",
       "select",
-      "swatch"
+      "swatch",
+      "icon",
+      "checkbox",
+      "logo",
+      "count",
+      "photo",
+      "drawing"
     ],
     "group": [
       "choice-group",
@@ -95,7 +102,14 @@
       "upload",
       "activity-entry",
       "form-section",
-      "code-box"
+      "code-box",
+      "search-box",
+      "name",
+      "data-line",
+      "setting-row",
+      "title-bar",
+      "share-bar",
+      "action-row"
     ],
     "component": [
       "sidebar",
@@ -114,11 +128,22 @@
       "flow",
       "edit-banner",
       "part-frame",
-      "document"
+      "document",
+      "gallery",
+      "state",
+      "chart",
+      "day-and-week",
+      "chat",
+      "question-card",
+      "permissions",
+      "connections",
+      "cover-card"
     ],
     "section": [
       "app-shell",
-      "page-header"
+      "page-header",
+      "top-bar",
+      "band"
     ],
     "page": [
       "page-overview",

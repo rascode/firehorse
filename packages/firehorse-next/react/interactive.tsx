@@ -1,0 +1,76 @@
+"use client";
+// The pieces that keep something in mind between presses: the chat, a question and the profile picker.
+import { useEffect, useId, useRef, useState } from "react";
+import { Avatar, Button, Chip, Icon, type IconName, type Person, type Tone } from "./index";
+
+export type Turn = { from: "me" | "them"; text: string; time?: string };
+export type ChatProps = {
+  /** Always first, in front. */ agent: Person; me: Person; turns: Turn[]; look?: "window" | "inline"; hello?: string;
+  asks?: { text: string; icon?: IconName; tone?: Tone }[]; open?: boolean; onSend: (text: string) => void; onVoice?: () => void;
+};
+/** window: the full chat. inline: one line inside a card that opens in place. */
+export function Chat({ agent, me, turns, look = "window", hello, asks, open: startsOpen, onSend, onVoice }: ChatProps) {
+  const [open, setOpen] = useState(look === "window" || !!startsOpen);
+  const [text, setText] = useState("");
+  const log = useRef<HTMLUListElement>(null);
+  const box = useId();
+  useEffect(() => { if (log.current) log.current.scrollTop = log.current.scrollHeight; }, [turns.length, open]);
+  const send = (words = text) => { if (!words.trim()) return; onSend(words.trim()); setText(""); setOpen(true); };
+  return (
+    <section className="fh-chat" data-fh-look={look} aria-label={`Talk with ${agent.name}`}>
+      {open && <div className="fh-chat__head"><Avatar {...agent} size="xl" shape="square" quiet /><strong>{look === "window" ? agent.name : `Talk with ${agent.name}`}</strong>{look === "inline" && <Button look="ghost" size="sm" icon="close" label="Fold the talk" onPress={() => setOpen(false)} />}</div>}
+      {open && <ul className="fh-chat__log" ref={log} aria-live="polite" tabIndex={0} aria-label="Messages">
+        {hello && <li><p className="fh-chat__hello">{hello}</p></li>}
+        {turns.map((t, n) => { const who = t.from === "me" ? me : agent; const face = <Avatar name={who.name} photo={who.photo} size="lg" shape="square" />; return <li className="fh-chat__turn" data-from={t.from} key={n}>{t.from === "them" && face}<p className="fh-chat__line">{t.text}</p>{t.from === "me" && face}{t.time && <time>{t.time}</time>}</li>; })}
+      </ul>}
+      {open && asks && <div className="fh-chat__asks">{asks.map((a) => <Chip key={a.text} icon={a.icon} tone={a.tone} onPress={() => send(a.text)}>{a.text}</Chip>)}</div>}
+      <div className="fh-chat__box">
+        {look === "inline" && !open && <button type="button" className="fh-chat__me" aria-label={`Open the talk with ${agent.name}`} onClick={() => setOpen(true)}><Avatar {...agent} size="lg" quiet /></button>}
+        <textarea id={box} rows={1} aria-label={`Message ${agent.name}`} placeholder={`Ask ${agent.name} anything`} value={text} onChange={(e) => setText(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); send(); } }} />
+        {onVoice && <Button look="ghost" size="sm" icon="microphone" label={`Talk to ${agent.name} out loud`} onPress={onVoice} />}
+        <Button icon="up" size="sm" label="Send" onPress={() => send()} />
+      </div>
+    </section>
+  );
+}
+
+export type Choice = { value: string; title: string; sub?: string; recommended?: boolean };
+/** One press picks. "Other" is always the last choice and opens a box to write in; the piece adds it, so no page can leave it out. */
+export function QuestionCard({ asks, answers, question, choices, onAnswer }: { asks: Person; answers: Person; question: string; choices: Choice[]; onAnswer: (value: string, words?: string) => void }) {
+  const name = useId();
+  const [picked, setPicked] = useState<string>();
+  const [words, setWords] = useState("");
+  const [sent, setSent] = useState(false);
+  const first = choices.find((c) => c.recommended)?.value; // at most one is recommended
+  return (
+    <fieldset className="fh-question" data-fh-state={(picked && picked !== "other") || sent ? "answered" : undefined}>
+      <legend className="fh-sr-only">{question}</legend>
+      <div className="fh-question__who"><Avatar {...asks} status={undefined} shape="square" size="lg" /><Icon name="swap" /><Avatar {...answers} status={undefined} shape="square" size="lg" /></div>
+      <p className="fh-question__ask" aria-hidden="true">{question}</p>
+      <ul className="fh-question__choices">
+        {[...choices, { value: "other", title: "Other", sub: "Write your own answer" } as Choice].map((c) => <li key={c.value}><label className="fh-question__choice"><input type="radio" name={name} value={c.value} checked={picked === c.value} onChange={() => { setPicked(c.value); setSent(false); if (c.value !== "other") onAnswer(c.value); }} /><span className="fh-question__words">{c.title}{c.sub && <small>{c.sub}</small>}</span>{c.value === first && <Recommended />}</label></li>)}
+      </ul>
+      <div className="fh-question__other"><div className="fh-chat__box"><textarea rows={1} aria-label="Your answer" placeholder="Write your answer" value={words} onChange={(e) => { setWords(e.target.value); setSent(false); }} /><Button icon="up" size="sm" label="Send" onPress={() => { if (words.trim()) { onAnswer("other", words.trim()); setSent(true); } }} /></div></div>
+    </fieldset>
+  );
+}
+const Recommended = () => <span className="fh-badge" data-fh-tone="sky">Recommended</span>;
+
+export function ProfilePicker({ person, items }: { person: Person; items: { name: string; onPress: () => void }[] }) {
+  const [open, setOpen] = useState(false);
+  const root = useRef<HTMLDivElement>(null), button = useRef<HTMLButtonElement>(null);
+  const id = useId();
+  useEffect(() => {
+    if (!open) return;
+    const away = (e: MouseEvent) => { if (!root.current?.contains(e.target as Node)) setOpen(false); };
+    const key = (e: KeyboardEvent) => { if (e.key === "Escape") { setOpen(false); button.current?.focus(); } };
+    document.addEventListener("click", away); document.addEventListener("keydown", key);
+    return () => { document.removeEventListener("click", away); document.removeEventListener("keydown", key); };
+  }, [open]);
+  return (
+    <div className="fh-profile-picker" ref={root}>
+      <button className="fh-profile-picker__button" type="button" ref={button} aria-expanded={open} aria-controls={id} onClick={() => setOpen(!open)}><Avatar {...person} quiet /><span>{person.name}</span><Icon name="down" size="sm" /></button>
+      <ul className="fh-profile-picker__list" id={id} hidden={!open}>{items.map((i) => <li key={i.name}><button className="fh-profile-picker__item" type="button" onClick={() => { setOpen(false); i.onPress(); }}>{i.name}</button></li>)}</ul>
+    </div>
+  );
+}

@@ -1,0 +1,12 @@
+@layer fh.component {
+  .fh-cover { position: relative; display: flex; flex-direction: column; min-inline-size: 0; overflow: clip; border-radius: var(--fh-radius-card); background: var(--fh-color-raised); font: var(--fh-text-xs) / 1.4 var(--fh-font-sans); color: var(--fh-color-muted); }
+  .fh-cover__art { margin: var(--fh-space-2) var(--fh-space-2) 0; }
+  .fh-cover__body { flex: 1; display: flex; flex-direction: column; gap: 0.3125rem; padding: var(--fh-space-4); }
+  .fh-cover__title { margin: 0; font-family: var(--fh-font-head); font-size: var(--fh-text-lg); font-weight: var(--fh-weight-head); line-height: 1.2; letter-spacing: var(--fh-tracking-title); color: var(--fh-color-text); }
+  .fh-cover__title > a { color: inherit; text-decoration: none; }
+  .fh-cover__title > a::after { content: ""; position: absolute; inset: 0; border-radius: var(--fh-radius-card); }
+  .fh-cover:hover .fh-cover__title > a { text-decoration: underline; text-decoration-color: color-mix(in oklab, currentcolor 40%, transparent); text-underline-offset: 0.2em; }
+  .fh-cover__text { margin: 0; }
+  .fh-cover__foot { display: flex; align-items: center; justify-content: space-between; gap: var(--fh-space-2); margin-block-start: auto; padding-block-start: 0.875rem; }
+  .fh-cover__foot :is(button, a) { position: relative; z-index: 1; }
+}

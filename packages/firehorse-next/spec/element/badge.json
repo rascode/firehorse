@@ -4,7 +4,7 @@
   "level": "element",
   "name": "Badge",
   "plain": "A small read-only status label with a colored dot and a word. Example: a green dot and \"Live\" on an agent, an amber dot and \"Paused\" on a key. A badge shows a state; a chip is a label you can act on.",
-  "agent": "Use <span class=\"fh-badge\" data-fh-tone=\"green\"><span class=\"fh-badge__dot\"></span>Live</span>. The word is required; the dot never carries the meaning alone. data-fh-tone is one of sky, green, amber, violet, red. Never put a button inside a badge: use a chip for that. For a kind label (OBJECTIVE, IDEA) use data-fh-look=\"tag\": uppercase, the tone color on a tint, no dot.",
+  "agent": "Use <span class=\"fh-badge\" data-fh-tone=\"green\"><span class=\"fh-badge__dot\"></span>Live</span>. The word is required; the dot never carries the meaning alone. data-fh-tone is one of sky, green, amber, violet, red. Never put a button inside a badge: use a chip for that. For a kind label (OBJECTIVE, IDEA) use data-fh-look=\"tag\": uppercase, the tone color on a tint, no dot. data-fh-look=\"photo\" on a picture. fh-status-word is a dot and a word with no pill, for the key beside a section title.",
   "a11y": {
     "name": "Its text is the name. The dot is decoration.",
     "role": "A span read as text. The status word is in the text, so no extra role is needed.",
@@ -15,16 +15,13 @@
   },
   "classes": [
     "fh-badge",
-    "fh-badge__dot"
+    "fh-badge__dot",
+    "fh-status-word"
   ],
   "tokens": {
     "--fh-badge-tone": {
       "value": "var(--fh-color-muted)",
       "plain": "Dot color. Set by data-fh-tone."
-    },
-    "--fh-badge-mono": {
-      "value": "ui-monospace, \"SF Mono\", Menlo, monospace",
-      "plain": "The mono face of the badge word, as the canvas status tags."
     }
   },
   "css": "src/element/badge.css"

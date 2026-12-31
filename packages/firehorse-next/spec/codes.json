@@ -559,6 +559,170 @@
       "name": "document",
       "plain": "Document",
       "aliases": []
+    },
+    "ICO": {
+      "kind": "unit",
+      "name": "icon",
+      "plain": "Icon",
+      "aliases": []
+    },
+    "CHK": {
+      "kind": "unit",
+      "name": "checkbox",
+      "plain": "Checkbox",
+      "aliases": []
+    },
+    "LGO": {
+      "kind": "unit",
+      "name": "logo",
+      "plain": "Logo",
+      "aliases": []
+    },
+    "CNT": {
+      "kind": "unit",
+      "name": "count",
+      "plain": "Count",
+      "aliases": []
+    },
+    "PHO": {
+      "kind": "unit",
+      "name": "photo",
+      "plain": "Photo",
+      "aliases": []
+    },
+    "DRW": {
+      "kind": "unit",
+      "name": "drawing",
+      "plain": "Drawing",
+      "aliases": []
+    },
+    "SRC": {
+      "kind": "unit",
+      "name": "search-box",
+      "plain": "Search box",
+      "aliases": [
+        "search box"
+      ]
+    },
+    "NAM": {
+      "kind": "unit",
+      "name": "name",
+      "plain": "Name",
+      "aliases": []
+    },
+    "DLN": {
+      "kind": "unit",
+      "name": "data-line",
+      "plain": "Data line",
+      "aliases": [
+        "data line"
+      ]
+    },
+    "SRW": {
+      "kind": "unit",
+      "name": "setting-row",
+      "plain": "Setting row",
+      "aliases": [
+        "setting row"
+      ]
+    },
+    "TBR": {
+      "kind": "unit",
+      "name": "title-bar",
+      "plain": "Title bar",
+      "aliases": [
+        "title bar"
+      ]
+    },
+    "SHR": {
+      "kind": "unit",
+      "name": "share-bar",
+      "plain": "Share bar",
+      "aliases": [
+        "share bar"
+      ]
+    },
+    "ACT": {
+      "kind": "unit",
+      "name": "action-row",
+      "plain": "Action row",
+      "aliases": [
+        "action row"
+      ]
+    },
+    "GLY": {
+      "kind": "unit",
+      "name": "gallery",
+      "plain": "Gallery",
+      "aliases": []
+    },
+    "STA": {
+      "kind": "unit",
+      "name": "state",
+      "plain": "State",
+      "aliases": []
+    },
+    "CHT": {
+      "kind": "unit",
+      "name": "chart",
+      "plain": "Chart",
+      "aliases": []
+    },
+    "DAY": {
+      "kind": "unit",
+      "name": "day-and-week",
+      "plain": "Day and week",
+      "aliases": [
+        "day and week"
+      ]
+    },
+    "CHA": {
+      "kind": "unit",
+      "name": "chat",
+      "plain": "Chat",
+      "aliases": []
+    },
+    "QST": {
+      "kind": "unit",
+      "name": "question-card",
+      "plain": "Question card",
+      "aliases": [
+        "question card"
+      ]
+    },
+    "PRM": {
+      "kind": "unit",
+      "name": "permissions",
+      "plain": "Permissions",
+      "aliases": []
+    },
+    "CNX": {
+      "kind": "unit",
+      "name": "connections",
+      "plain": "Connections",
+      "aliases": []
+    },
+    "COV": {
+      "kind": "unit",
+      "name": "cover-card",
+      "plain": "Cover card",
+      "aliases": [
+        "cover card"
+      ]
+    },
+    "TOP": {
+      "kind": "unit",
+      "name": "top-bar",
+      "plain": "Top bar",
+      "aliases": [
+        "top bar"
+      ]
+    },
+    "BND": {
+      "kind": "unit",
+      "name": "band",
+      "plain": "Band",
+      "aliases": []
     }
   },
   "units": {
@@ -1022,6 +1186,150 @@
       "family": "document",
       "level": "component",
       "class": "fh-document",
+      "accepts": {}
+    },
+    "ICO": {
+      "family": "icon",
+      "level": "element",
+      "class": "fh-icon",
+      "accepts": {}
+    },
+    "CHK": {
+      "family": "checkbox",
+      "level": "element",
+      "class": "fh-checkbox",
+      "accepts": {}
+    },
+    "LGO": {
+      "family": "logo",
+      "level": "element",
+      "class": "fh-logo",
+      "accepts": {}
+    },
+    "CNT": {
+      "family": "count",
+      "level": "element",
+      "class": "fh-count",
+      "accepts": {}
+    },
+    "PHO": {
+      "family": "photo",
+      "level": "element",
+      "class": "fh-photo",
+      "accepts": {}
+    },
+    "DRW": {
+      "family": "drawing",
+      "level": "element",
+      "class": "fh-drawing",
+      "accepts": {}
+    },
+    "SRC": {
+      "family": "search-box",
+      "level": "group",
+      "class": "fh-search",
+      "accepts": {}
+    },
+    "NAM": {
+      "family": "name",
+      "level": "group",
+      "class": "fh-name",
+      "accepts": {}
+    },
+    "DLN": {
+      "family": "data-line",
+      "level": "group",
+      "class": "fh-data-line",
+      "accepts": {}
+    },
+    "SRW": {
+      "family": "setting-row",
+      "level": "group",
+      "class": "fh-rows",
+      "accepts": {}
+    },
+    "TBR": {
+      "family": "title-bar",
+      "level": "group",
+      "class": "fh-title-bar",
+      "accepts": {}
+    },
+    "SHR": {
+      "family": "share-bar",
+      "level": "group",
+      "class": "fh-share",
+      "accepts": {}
+    },
+    "ACT": {
+      "family": "action-row",
+      "level": "group",
+      "class": "fh-actions",
+      "accepts": {}
+    },
+    "GLY": {
+      "family": "gallery",
+      "level": "component",
+      "class": "fh-gallery",
+      "accepts": {}
+    },
+    "STA": {
+      "family": "state",
+      "level": "component",
+      "class": "fh-state",
+      "accepts": {}
+    },
+    "CHT": {
+      "family": "chart",
+      "level": "component",
+      "class": "fh-chart",
+      "accepts": {}
+    },
+    "DAY": {
+      "family": "day-and-week",
+      "level": "component",
+      "class": "fh-day",
+      "accepts": {}
+    },
+    "CHA": {
+      "family": "chat",
+      "level": "component",
+      "class": "fh-chat",
+      "accepts": {}
+    },
+    "QST": {
+      "family": "question-card",
+      "level": "component",
+      "class": "fh-question",
+      "accepts": {}
+    },
+    "PRM": {
+      "family": "permissions",
+      "level": "component",
+      "class": "fh-permissions",
+      "accepts": {}
+    },
+    "CNX": {
+      "family": "connections",
+      "level": "component",
+      "class": "fh-connections",
+      "accepts": {}
+    },
+    "COV": {
+      "family": "cover-card",
+      "level": "component",
+      "class": "fh-cover",
+      "accepts": {}
+    },
+    "TOP": {
+      "family": "top-bar",
+      "level": "section",
+      "class": "fh-top-bar",
+      "accepts": {}
+    },
+    "BND": {
+      "family": "band",
+      "level": "section",
+      "class": "fh-page-stack",
       "accepts": {}
     }
   }

@@ -1,0 +1,36 @@
+@layer fh.component {
+  .fh-gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--fh-gallery-min)), 1fr)); gap: var(--fh-space-2); margin: 0; padding: 0; list-style: none; font-family: var(--fh-font-sans); }
+  .fh-gallery__item { position: relative; display: block; min-inline-size: 0; overflow: hidden; block-size: var(--fh-gallery-height); border-radius: var(--fh-radius-inner); background: var(--fh-color-surface); }
+  .fh-gallery__item > :is(a, button) { position: absolute; inset: 0; display: block; padding: 0; border: 0; border-radius: inherit; background: none; color: inherit; cursor: pointer; }
+  .fh-gallery__item > :is(a, button):focus-visible { outline-offset: calc(-1 * var(--fh-focus-width)); }
+  .fh-gallery__item img { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; object-position: 50% 18%; }
+  /* carousel: one row that scrolls and stops on each photo */
+  .fh-gallery[data-fh-look="carousel"] { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .fh-gallery[data-fh-look="carousel"] > .fh-gallery__item { flex: 0 0 min(80%, 18rem); scroll-snap-align: start; }
+  /* stack: photos overlap, the first in front */
+  .fh-gallery[data-fh-look="stack"] { display: flex; gap: 0; isolation: isolate; --_lap: 2.125rem; }
+  .fh-gallery[data-fh-look="stack"] > .fh-gallery__item { flex: 0 1 13.25rem; overflow: visible; border-radius: var(--fh-radius-frame); box-shadow: 0 0 0 0.3125rem var(--fh-gallery-ring); }
+  .fh-gallery[data-fh-look="stack"] > .fh-gallery__item + .fh-gallery__item { margin-inline-start: calc(-1 * var(--_lap)); }
+  .fh-gallery[data-fh-look="stack"] > .fh-gallery__item:nth-child(1) { z-index: 5; }
+  .fh-gallery[data-fh-look="stack"] > .fh-gallery__item:nth-child(2) { z-index: 4; }
+  .fh-gallery[data-fh-look="stack"] > .fh-gallery__item:nth-child(3) { z-index: 3; }
+  .fh-gallery[data-fh-look="stack"] > .fh-gallery__item:nth-child(4) { z-index: 2; }
+  .fh-gallery[data-fh-look="stack"] > .fh-gallery__item > :is(a, button) { overflow: hidden; }
+  .fh-gallery__item > :is(a, button):has(.fh-gallery__words)::after { content: ""; position: absolute; inset: 48% 0 0; background: linear-gradient(transparent, var(--fh-color-photo-shade)); }
+  .fh-gallery__words { position: absolute; z-index: 1; inset: auto var(--fh-space-3) var(--fh-space-4) var(--fh-space-4); display: grid; gap: var(--fh-space-1); font-size: var(--fh-text-xs); text-align: start; color: var(--fh-color-on-photo); }
+  .fh-gallery[data-fh-look="stack"] > .fh-gallery__item + .fh-gallery__item .fh-gallery__words { inset-inline-start: calc(var(--_lap) + var(--fh-space-4)); }
+  .fh-gallery__name { font-family: var(--fh-font-head); font-size: var(--fh-text-xl); font-weight: var(--fh-weight-head); line-height: 1; letter-spacing: var(--fh-tracking-display); }
+  .fh-gallery__state { position: absolute; z-index: 2; inset: auto 0.125rem 0.125rem auto; inline-size: 1.125rem; block-size: 1.125rem; border-radius: var(--fh-radius-pill); background: var(--_on, var(--fh-status-retired)); box-shadow: 0 0 0 0.25rem var(--fh-gallery-ring); }
+  .fh-gallery__state[data-fh-presence="active"] { --_on: var(--fh-status-active); }
+  .fh-gallery__state[data-fh-presence="warning"] { --_on: var(--fh-status-warning); }
+  .fh-gallery__state[data-fh-presence="stopped"] { --_on: var(--fh-status-stopped); }
+  .fh-gallery > .fh-gallery__item[data-fh-kind="add"] { background: none; box-shadow: none; }
+  .fh-gallery__item[data-fh-kind="add"] > :is(a, button) { box-sizing: border-box; display: grid; place-content: center; justify-items: center; gap: var(--fh-space-2); border: 1px dashed color-mix(in oklab, var(--fh-color-text) 34%, transparent); font-size: var(--fh-text-sm); font-weight: var(--fh-weight-semibold); text-align: center; text-decoration: none; color: var(--fh-color-text); }
+  .fh-gallery[data-fh-look="stack"] > .fh-gallery__item[data-fh-kind="add"] > :is(a, button) { padding-inline-start: var(--_lap); }
+  .fh-gallery__item[data-fh-kind="add"] small { font-size: var(--fh-text-xs); font-weight: 400; color: var(--fh-color-muted); }
+  @media (max-width: 48rem) {
+    .fh-gallery[data-fh-look="stack"] { --_lap: 1.5rem; --fh-gallery-height: 11.875rem; }
+    .fh-gallery[data-fh-look="stack"] .fh-gallery__name { font-size: var(--fh-text-lg); }
+    .fh-gallery[data-fh-look="stack"] :is(.fh-gallery__words > small, .fh-gallery__item[data-fh-kind="add"]) { display: none; }
+  }
+}

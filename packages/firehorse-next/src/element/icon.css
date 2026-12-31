@@ -1,0 +1,8 @@
+@layer fh.element {
+  .fh-icon { flex: none; inline-size: 1rem; block-size: 1rem; fill: none; stroke: currentcolor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .fh-icon[data-fh-size="sm"] { inline-size: 0.8125rem; block-size: 0.8125rem; }
+  .fh-icon[data-fh-size="lg"] { inline-size: 1.125rem; block-size: 1.125rem; }
+  .fh-icon[data-fh-tone] { color: var(--fh-tone); }
+  .fh-icon-tile { display: grid; place-items: center; flex: none; inline-size: 2.125rem; block-size: 2.125rem; border-radius: var(--fh-radius-tile); color: var(--fh-tone); background: color-mix(in oklab, var(--fh-tone) 13%, transparent); }
+  .fh-icon-tile[data-fh-size="lg"] { inline-size: 2.75rem; block-size: 2.75rem; border-radius: var(--fh-radius-inner); }
+}

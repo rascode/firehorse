@@ -1,0 +1,22 @@
+{
+  "id": "icon",
+  "code": "ico",
+  "level": "element",
+  "name": "Icon",
+  "plain": "A small line picture that tells a person what a row is about before they read it. Example: a calendar beside \"Visits booked\". A tile puts the icon on a soft square of its own color, as beside \"Needs you\".",
+  "agent": "<svg class=\"fh-icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"…\"/></svg>. React: <Icon name=\"calendar\" />, <IconTile name=\"list\" tone=\"amber\" />. Take the drawing from react/icons.ts; never paste one from elsewhere. Sizes: sm 13px, default 16px, lg 18px. Color comes from data-fh-tone or from the words beside the icon.",
+  "a11y": {
+    "name": "An icon has no name of its own; the words beside it carry the meaning. An icon alone in a button gets its name from the button.",
+    "role": "Decoration: aria-hidden.",
+    "keyboard": "Not interactive.",
+    "focus-visible": "Shows the shared focus ring when it can be reached; never outline: none.",
+    "target-size": "Not a target.",
+    "state-not-by-color-alone": "The icon is a shape, so it still says something without color."
+  },
+  "classes": [
+    "fh-icon",
+    "fh-icon-tile"
+  ],
+  "tokens": {},
+  "css": "src/element/icon.css"
+}

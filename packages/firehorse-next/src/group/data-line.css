@@ -1,0 +1,11 @@
+@layer fh.group {
+  .fh-data-line { display: flex; flex-wrap: wrap; align-items: center; gap: var(--fh-space-1) var(--fh-space-3); margin: 0; padding: 0; list-style: none; font: var(--fh-weight-medium) var(--fh-text-xs) / 1.35 var(--fh-font-sans); color: var(--fh-color-text); font-variant-numeric: tabular-nums; }
+  .fh-data-line > li { display: inline-flex; align-items: center; gap: 0.3125rem; }
+  .fh-data-line svg, .fh-facts svg { flex: none; inline-size: 0.875rem; block-size: 0.875rem; color: var(--fh-tone); }
+  /* facts: one a line, the name at the left and the value at the right */
+  .fh-facts { display: grid; margin: 0; padding: 0; list-style: none; font: var(--fh-text-sm) / 1.35 var(--fh-font-sans); color: var(--fh-color-text); }
+  .fh-facts > li { display: flex; align-items: center; gap: 0.625rem; min-block-size: 2.25rem; }
+  .fh-facts > li + li { border-block-start: 1px dashed var(--fh-color-hairline); }
+  .fh-facts__name { color: var(--fh-color-muted); }
+  .fh-facts__value { margin-inline-start: auto; font-weight: var(--fh-weight-semibold); text-align: end; font-variant-numeric: tabular-nums; }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "name",
+  "code": "nam",
+  "level": "group",
+  "name": "Name",
+  "plain": "A photo, logo or icon with a name and a short line. Example: Billy, Head of Agent Services at Rascode. Every person, agent and company on a page is shown with this piece.",
+  "agent": "React: <Name title=\"Maya\" sub=\"Monthly, renews Jan 1\" person={{ photo }} />, or logo={{ src }}, or icon=\"globe\". A person or an agent always has a photo or a model mark, never plain gray text.",
+  "a11y": {
+    "grouping-label": "The name text comes first; the picture beside it is decoration.",
+    "keyboard-order": "One tab stop when it is a link, none otherwise.",
+    "error-association": "Not applicable: nothing is typed or picked here, so there is no error to tie to a field."
+  },
+  "classes": [
+    "fh-name",
+    "fh-name__words",
+    "fh-name__title",
+    "fh-name__sub",
+    "fh-name__badge"
+  ],
+  "tokens": {},
+  "css": "src/group/name.css"
+}

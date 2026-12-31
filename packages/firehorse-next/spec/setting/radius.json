@@ -1,10 +1,44 @@
 {
-  "id": "radius", "level": "setting", "name": "Radius",
-  "plain": "How round corners are. Controls have small corners (3px) and chips and badges are pills. Example: an input has radius-control, a status badge has radius-pill.",
-  "agent": "Use radius-control for inputs, buttons and cards, radius-pill for chips, badges and avatars.",
-  "a11y": { "contrast": "not applicable", "scalable-units": "Radii are in rem.", "reduced-motion": "not applicable", "focus-visible": "The focus ring follows the radius of the thing it surrounds.", "target-size": "not applicable" },
+  "id": "radius",
+  "level": "setting",
+  "name": "Radius",
+  "plain": "How round corners are. The corner grows with the thing: a small control 8px, an icon tile 10px, a block inside a card 12px, a card 16px, a frame around cards 20px. Buttons, chips and badges are pills.",
+  "agent": "Use radius-control for inputs and menu rows, radius-tile for icon tiles and square photos, radius-inner for a block inside a card, radius-card for a card, radius-frame for a group of cards, radius-pill for buttons, chips and badges, radius-mark only for chart bars and legend squares.",
+  "a11y": {
+    "contrast": "not applicable",
+    "scalable-units": "Radii are in rem.",
+    "reduced-motion": "not applicable",
+    "focus-visible": "The focus ring follows the radius of the thing it surrounds.",
+    "target-size": "not applicable"
+  },
   "tokens": {
-    "--fh-radius-control": { "value": "0.1875rem", "plain": "3px: inputs, buttons, cards" },
-    "--fh-radius-pill": { "value": "62rem", "plain": "Fully round: chips, badges" }
+    "--fh-radius-mark": {
+      "value": "0.1875rem",
+      "plain": "3px: chart bars and legend squares"
+    },
+    "--fh-radius-control": {
+      "value": "0.5rem",
+      "plain": "8px: inputs, menu rows, small photos"
+    },
+    "--fh-radius-tile": {
+      "value": "0.625rem",
+      "plain": "10px: icon tiles, logos, square photos"
+    },
+    "--fh-radius-inner": {
+      "value": "0.75rem",
+      "plain": "12px: a block inside a card"
+    },
+    "--fh-radius-card": {
+      "value": "1rem",
+      "plain": "16px: cards"
+    },
+    "--fh-radius-frame": {
+      "value": "1.25rem",
+      "plain": "20px: a frame around a group of cards"
+    },
+    "--fh-radius-pill": {
+      "value": "62rem",
+      "plain": "Fully round: buttons, chips, badges"
+    }
   }
 }

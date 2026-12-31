@@ -1,0 +1,23 @@
+{
+  "id": "search-box",
+  "code": "src",
+  "level": "group",
+  "name": "Search box",
+  "plain": "A pill-shaped field with a magnifier that filters what is on the page. Example: \"Find a source\".",
+  "agent": "<span class=\"fh-search\"><svg class=\"fh-icon\">…</svg><input type=\"search\" aria-label=\"Find a source\" placeholder=\"Find a source\"></span>. React: <SearchBox label=\"Find a source\" />.",
+  "a11y": {
+    "grouping-label": "The input is named by aria-label.",
+    "keyboard-order": "One tab stop.",
+    "error-association": "Say \"Nothing found\" in a State piece below, not as a field error."
+  },
+  "classes": [
+    "fh-search"
+  ],
+  "tokens": {
+    "--fh-search-fill": {
+      "value": "var(--fh-color-raised)",
+      "plain": "Fill of the search field"
+    }
+  },
+  "css": "src/group/search-box.css"
+}

@@ -3,7 +3,7 @@
   "level": "setting",
   "name": "Color",
   "plain": "The page, card and text colors, in a dark and a light version. Dark is the default, as in the canvas. Example: card text on a card is #f0f0f0 on #1b1b1a in dark.",
-  "agent": "Use only these custom properties for color. Never write a hex value in an element or group. Text goes on bg, surface or raised using text or muted. edge is the solid line around a control (3:1 needed); hairline is a decorative divider and carries no meaning.",
+  "agent": "Use only these custom properties for color. Never write a hex value in an element or group. Text goes on bg, surface or raised using text or muted. edge is the solid line around a control (3:1 needed); hairline is a decorative divider and carries no meaning. Set data-fh-tone=\"sky|green|amber|violet|red|pink\" on a piece to color it; the piece reads var(--fh-tone).",
   "a11y": {
     "contrast": "Every text pair in pairs is checked at 4.5:1 and every control edge at 3:1, in dark and light, by `npm run check`.",
     "scalable-units": "not applicable: colors have no size",
@@ -14,18 +14,18 @@
   "tokens": {
     "--fh-color-bg": {
       "dark": "#161616",
-      "light": "#fafaf9",
+      "light": "#fbfbfa",
       "plain": "Page background"
     },
     "--fh-color-surface": {
       "dark": "#1c1c1c",
-      "light": "#f4f4f2",
-      "plain": "Card background"
+      "light": "#f6f6f5",
+      "plain": "The one group gray: the background behind every group of cards, and the inset block inside a card"
     },
     "--fh-color-raised": {
       "dark": "#232323",
       "light": "#ffffff",
-      "plain": "Menus and inputs sitting on a card"
+      "plain": "Card background. A card is one step lighter than the group it sits on, so it needs no outline"
     },
     "--fh-color-text": {
       "dark": "#f0f0f0",
@@ -75,7 +75,7 @@
     },
     "--fh-color-lifted": {
       "dark": "#262626",
-      "light": "#fbfbfa",
+      "light": "#ffffff",
       "plain": "A card face one step above raised, as the canvas lead card body (#262626). Use it for the top of a card whose rows sit on raised."
     },
     "--fh-color-pink": {
@@ -84,9 +84,9 @@
       "plain": "The designer agent's color on the canvas. Use it for tags and avatars of that role."
     },
     "--fh-color-field": {
-      "dark": "#1f1f1f",
-      "light": "#ffffff",
-      "plain": "Fill of an input, a little darker than the panel it sits on in dark"
+      "dark": "#1c1c1c",
+      "light": "#f6f6f5",
+      "plain": "Fill of an input: the group gray, so a field reads as a well in the card it sits on"
     },
     "--fh-color-panel": {
       "dark": "#262626",
@@ -129,10 +129,51 @@
       "plain": "Bright pink for dots and avatars (designer agent)"
     },
     "--fh-color-field-edge": {
-      "dark": "rgba(255,255,255,.11)",
-      "light": "rgba(0,0,0,.12)",
-      "plain": "Pale outline around an input or a choice button, as on the canvas. Below 3:1 on purpose; people who ask for more contrast get --fh-color-edge instead.",
+      "dark": "transparent",
+      "light": "transparent",
+      "plain": "Line around an input or a choice button. None by default, because the field has its own gray fill; people who ask for more contrast get --fh-color-edge instead.",
       "decorative": true
+    },
+    "--fh-color-float": {
+      "dark": "#454545",
+      "light": "#ededeb",
+      "plain": "Menus, hovers and picked rows: one step lighter than a card in dark, one step darker in light"
+    },
+    "--fh-color-soft": {
+      "dark": "rgba(255,255,255,.05)",
+      "light": "rgba(0,0,0,.06)",
+      "plain": "Faintest line, between rows inside one block. Decorative only.",
+      "decorative": true
+    },
+    "--fh-color-card-edge": {
+      "dark": "transparent",
+      "light": "transparent",
+      "plain": "Line around a card. None by default; people who ask for more contrast get --fh-color-edge.",
+      "decorative": true
+    },
+    "--fh-color-on-photo": {
+      "dark": "#ffffff",
+      "light": "#ffffff",
+      "plain": "Words on a photo, always over the photo shade"
+    },
+    "--fh-color-photo-shade": {
+      "dark": "rgba(0,0,0,.72)",
+      "light": "rgba(0,0,0,.72)",
+      "plain": "The soft dark fade behind words on a photo. It starts at the bottom left and never covers a face."
+    },
+    "--fh-color-photo-chip": {
+      "dark": "rgba(20,20,20,.72)",
+      "light": "rgba(20,20,20,.72)",
+      "plain": "Background of a badge that sits on a photo"
+    },
+    "--fh-color-logo-tile": {
+      "dark": "#ffffff",
+      "light": "#ffffff",
+      "plain": "Tile behind a company logo, white in both themes so every logo keeps its own colors"
+    },
+    "--fh-tone": {
+      "value": "var(--fh-color-muted)",
+      "plain": "The color of the nearest data-fh-tone. A piece reads this one name, so no piece keeps its own list of colors."
     }
   },
   "pairs": [
@@ -265,6 +306,43 @@
       "fg": "--fh-color-on-dot",
       "bg": "--fh-dot-pink",
       "min": 4.5
+    },
+    {
+      "fg": "--fh-color-text",
+      "bg": "--fh-color-float",
+      "min": 4.5
+    },
+    {
+      "fg": "--fh-color-sky",
+      "bg": "--fh-color-raised",
+      "min": 4.5
+    },
+    {
+      "fg": "--fh-color-green",
+      "bg": "--fh-color-raised",
+      "min": 4.5
+    },
+    {
+      "fg": "--fh-color-amber",
+      "bg": "--fh-color-raised",
+      "min": 4.5
+    },
+    {
+      "fg": "--fh-color-violet",
+      "bg": "--fh-color-raised",
+      "min": 4.5
+    },
+    {
+      "fg": "--fh-color-red",
+      "bg": "--fh-color-raised",
+      "min": 4.5
+    },
+    {
+      "fg": "--fh-color-pink",
+      "bg": "--fh-color-raised",
+      "min": 4.5
     }
-  ]
+  ],
+  "css": "src/setting/color.css",
+  "classes": []
 }

@@ -1,0 +1,168 @@
+{
+  "id": "data-colors",
+  "level": "setting",
+  "name": "Data colors",
+  "plain": "The colors that carry facts: a status dot, a share of a total, a bar in a chart, a finished check. Example: a green dot beside \"Active\" and a yellow dot beside \"Trial ends tomorrow\".",
+  "agent": "Use these only for data, never for decoration, and always beside a word that says the same thing. Status: active, warning, stopped, retired. Shares of one total use share-1 to share-4 in order of size. Separate lines or bars in a chart use chart-1 to chart-5 in order.",
+  "a11y": {
+    "contrast": "Chart and status colors are drawn at 3:1 or more against a card where a shape must be told apart; the words beside the shape always say the same thing.",
+    "scalable-units": "not applicable: colors have no size",
+    "reduced-motion": "not applicable",
+    "focus-visible": "see focus",
+    "target-size": "not applicable"
+  },
+  "tokens": {
+    "--fh-status-active": {
+      "dark": "#22c55e",
+      "light": "#16a34a",
+      "plain": "Active, works, paid"
+    },
+    "--fh-status-warning": {
+      "dark": "#fbbf24",
+      "light": "#d97706",
+      "plain": "Needs a look soon: a trial that ends tomorrow"
+    },
+    "--fh-status-stopped": {
+      "dark": "#f87171",
+      "light": "#dc2626",
+      "plain": "Suspended, or a balance is due"
+    },
+    "--fh-status-retired": {
+      "dark": "#8a8a86",
+      "light": "#171714",
+      "plain": "Retired. A hollow ring: black on light, gray on dark, because black vanishes on a dark card."
+    },
+    "--fh-share-1": {
+      "dark": "#7a4dff",
+      "light": "#7a4dff",
+      "plain": "Largest share"
+    },
+    "--fh-share-2": {
+      "dark": "#a98bff",
+      "light": "#9a78ff",
+      "plain": "Second share"
+    },
+    "--fh-share-3": {
+      "dark": "#d3c6ff",
+      "light": "#b9a5f5",
+      "plain": "Third share"
+    },
+    "--fh-share-4": {
+      "dark": "#7c7799",
+      "light": "#8d88a8",
+      "plain": "Everything else"
+    },
+    "--fh-chart-1": {
+      "dark": "#38bdf8",
+      "light": "#0284c7",
+      "plain": "First series: blue"
+    },
+    "--fh-chart-2": {
+      "dark": "#c084fc",
+      "light": "#9333ea",
+      "plain": "Second series: violet"
+    },
+    "--fh-chart-3": {
+      "dark": "#22c55e",
+      "light": "#16a34a",
+      "plain": "Third series: green"
+    },
+    "--fh-chart-4": {
+      "dark": "#fbbf24",
+      "light": "#d97706",
+      "plain": "Fourth series: amber"
+    },
+    "--fh-chart-5": {
+      "dark": "#f472b6",
+      "light": "#db2777",
+      "plain": "Fifth series: pink"
+    },
+    "--fh-code-key": {
+      "dark": "#7dd3fc",
+      "light": "#0369a1",
+      "plain": "Names in code"
+    },
+    "--fh-code-text": {
+      "dark": "#86efac",
+      "light": "#15803d",
+      "plain": "Text values in code"
+    },
+    "--fh-code-number": {
+      "dark": "#fcd34d",
+      "light": "#8f5806",
+      "plain": "Numbers in code"
+    },
+    "--fh-check-done": {
+      "dark": "#22c55e",
+      "light": "#16a34a",
+      "plain": "A finished check"
+    }
+  },
+  "pairs": [
+    {
+      "fg": "--fh-status-active",
+      "bg": "--fh-color-raised",
+      "min": 3
+    },
+    {
+      "fg": "--fh-status-warning",
+      "bg": "--fh-color-raised",
+      "min": 3
+    },
+    {
+      "fg": "--fh-status-stopped",
+      "bg": "--fh-color-raised",
+      "min": 3
+    },
+    {
+      "fg": "--fh-status-retired",
+      "bg": "--fh-color-raised",
+      "min": 3
+    },
+    {
+      "fg": "--fh-check-done",
+      "bg": "--fh-color-raised",
+      "min": 3
+    },
+    {
+      "fg": "--fh-chart-1",
+      "bg": "--fh-color-raised",
+      "min": 3
+    },
+    {
+      "fg": "--fh-chart-2",
+      "bg": "--fh-color-raised",
+      "min": 3
+    },
+    {
+      "fg": "--fh-chart-3",
+      "bg": "--fh-color-raised",
+      "min": 3
+    },
+    {
+      "fg": "--fh-chart-4",
+      "bg": "--fh-color-raised",
+      "min": 3
+    },
+    {
+      "fg": "--fh-chart-5",
+      "bg": "--fh-color-raised",
+      "min": 3
+    },
+    {
+      "fg": "--fh-code-key",
+      "bg": "--fh-color-surface",
+      "min": 4.5
+    },
+    {
+      "fg": "--fh-code-text",
+      "bg": "--fh-color-surface",
+      "min": 4.5
+    },
+    {
+      "fg": "--fh-code-number",
+      "bg": "--fh-color-surface",
+      "min": 4.5
+    }
+  ]
+}

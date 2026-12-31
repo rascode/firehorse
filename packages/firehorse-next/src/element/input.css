@@ -21,9 +21,3 @@
   .fh-input__stack > span + span { margin-inline-start: -0.375rem; }
   .fh-input:is([type="date"], [type="time"], [type="datetime-local"], [type="month"], [type="week"]):focus-within { outline: var(--fh-focus-width) solid var(--fh-focus-color); outline-offset: var(--fh-focus-offset); }
 }
-
-@layer fh.element {
-  @media (prefers-contrast: more), (forced-colors: active) {
-    :root, [data-fh-theme] { --fh-color-field-edge: var(--fh-color-edge); }
-  }
-}

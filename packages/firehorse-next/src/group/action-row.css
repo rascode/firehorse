@@ -1,0 +1,10 @@
+@layer fh.group {
+  .fh-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--fh-space-2); }
+  .fh-actions[data-fh-look="fill"] > :first-child { flex: 1 1 auto; }
+  .fh-actions[data-fh-look="even"] > * { flex: 1 1 0; }
+  .fh-actions[data-fh-look="notice"] { flex-wrap: nowrap; gap: var(--fh-space-3); padding: var(--fh-space-3) 0.875rem; border-radius: var(--fh-radius-inner); background: color-mix(in oklab, var(--fh-tone) 11%, var(--fh-color-raised)); font: var(--fh-text-sm) / 1.35 var(--fh-font-sans); color: var(--fh-color-text); }
+  .fh-actions[data-fh-look="notice"] > svg { flex: none; inline-size: 1rem; block-size: 1rem; color: var(--fh-tone); }
+  .fh-actions__words { display: grid; flex: 1; gap: 2px; min-inline-size: 0; }
+  .fh-actions__title { font-weight: var(--fh-weight-semibold); }
+  .fh-actions__sub { font-size: var(--fh-text-xs); color: var(--fh-color-muted); }
+}

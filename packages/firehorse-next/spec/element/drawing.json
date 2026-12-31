@@ -1,0 +1,27 @@
+{
+  "id": "drawing",
+  "code": "drw",
+  "level": "element",
+  "name": "Drawing",
+  "plain": "An etched line picture for things that have no photo, such as a website or a price list. Example: a browser window on the \"Your website\" card.",
+  "agent": "React: <Drawing name=\"website\" tone=\"green\" label=\"Website\" labelIcon=\"globe\" />. Add a new drawing to react/drawings.ts at 220 by 170 with the same line weight; data-fill hides lines behind a shape and data-etch marks fine hatching.",
+  "a11y": {
+    "name": "The drawing is decoration; its label says the kind.",
+    "role": "aria-hidden svg.",
+    "keyboard": "Not interactive.",
+    "focus-visible": "Shows the shared focus ring when it can be reached; never outline: none.",
+    "target-size": "Not a target.",
+    "state-not-by-color-alone": "The label says the kind in words."
+  },
+  "classes": [
+    "fh-drawing",
+    "fh-drawing__label"
+  ],
+  "tokens": {
+    "--fh-drawing-height": {
+      "value": "8.75rem",
+      "plain": "140px, the top of a cover card"
+    }
+  },
+  "css": "src/element/drawing.css"
+}

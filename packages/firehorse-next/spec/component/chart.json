@@ -1,0 +1,33 @@
+{
+  "id": "chart",
+  "code": "cht",
+  "level": "component",
+  "name": "Chart",
+  "plain": "A few bars, or one line with a soft area below it, and up to four figures under it. Example: visits booked over ten weeks, 96 in December.",
+  "agent": "React: <BarChart label=\"Chairs filled: Monday 3, Tuesday 2\" bars={…} />, <LineChart label points series={2} />, <Figures items={…} />. The label reads the numbers aloud. Flat color, no gradient. Series 1 to 5 in order.",
+  "a11y": {
+    "name": "One image named by a label that gives the numbers.",
+    "role": "role=img.",
+    "keyboard": "Not interactive.",
+    "focus-management": "Focus never moves by itself.",
+    "live-updates": "When the numbers change on their own, put role=status on the figure beside it."
+  },
+  "classes": [
+    "fh-chart",
+    "fh-chart__bars",
+    "fh-chart__line",
+    "fh-chart__axis",
+    "fh-chart__figures"
+  ],
+  "tokens": {
+    "--fh-chart-tone": {
+      "value": "var(--fh-chart-1)",
+      "plain": "Color of the bars or the line"
+    },
+    "--fh-chart-height": {
+      "value": "5.5rem",
+      "plain": "88px"
+    }
+  },
+  "css": "src/component/chart.css"
+}

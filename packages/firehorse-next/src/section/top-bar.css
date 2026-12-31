@@ -1,0 +1,10 @@
+@layer fh.section {
+  .fh-top-bar { display: flex; flex: 1; align-items: center; justify-content: space-between; gap: var(--fh-space-3); min-inline-size: 0; min-block-size: 3rem; font: var(--fh-text-sm) / 1.3 var(--fh-font-sans); color: var(--fh-color-muted); }
+  .fh-top-bar__trail { min-inline-size: 0; }
+  .fh-top-bar__trail > ol { display: flex; flex-wrap: wrap; align-items: center; gap: var(--fh-space-1) var(--fh-space-2); margin: 0; padding: 0; list-style: none; }
+  .fh-top-bar__trail li + li::before { content: "/" / ""; margin-inline-end: var(--fh-space-2); }
+  .fh-top-bar__trail a { display: inline-block; padding-block: var(--fh-space-1); color: inherit; text-decoration: none; }
+  .fh-top-bar__trail a:hover { color: var(--fh-color-text); }
+  .fh-top-bar__trail [aria-current="page"] { color: var(--fh-color-text); }
+  .fh-top-bar__end { display: flex; align-items: center; gap: var(--fh-space-2); flex: none; }
+}

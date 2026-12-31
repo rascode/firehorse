@@ -1,0 +1,25 @@
+{
+  "id": "cover-card",
+  "code": "cov",
+  "level": "component",
+  "name": "Cover card",
+  "plain": "A card for a thing you can open: a drawing on top, its kind in the corner, the title, a line of facts, who uses it and when. Example: Fee schedule, 3 pages, updated Dec 14. Also for data sets, models and schemas.",
+  "agent": "React: <CoverCard title=\"Fee schedule\" href=\"…\" drawing=\"prices\" tone=\"red\" kind=\"Price list\" facts={…} people={…} when={…} />. The title is the only link and covers the card.",
+  "a11y": {
+    "name": "The title link.",
+    "role": "Article with a heading.",
+    "keyboard": "One tab stop a card.",
+    "focus-management": "Focus never moves by itself.",
+    "live-updates": "Not live."
+  },
+  "classes": [
+    "fh-cover",
+    "fh-cover__art",
+    "fh-cover__body",
+    "fh-cover__title",
+    "fh-cover__text",
+    "fh-cover__foot"
+  ],
+  "tokens": {},
+  "css": "src/component/cover-card.css"
+}

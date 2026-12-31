@@ -1,0 +1,21 @@
+{
+  "id": "checkbox",
+  "code": "chk",
+  "level": "element",
+  "name": "Checkbox",
+  "plain": "A box a person ticks. Round for a task that gets finished in place. Example: tick \"Call Mrs. Nguyen\" on the Cleaning recall card.",
+  "agent": "<label class=\"fh-checkbox\"><input type=\"checkbox\">Send me a copy</label>; data-fh-shape=\"round\" for a task. React: <Checkbox label=\"Call Mrs. Nguyen\" shape=\"round\" showLabel={false} />. Use a switch for something that turns on at once.",
+  "a11y": {
+    "name": "The label text.",
+    "role": "Native checkbox.",
+    "keyboard": "Space ticks it (native).",
+    "focus-visible": "Shows the shared focus ring when it can be reached; never outline: none.",
+    "target-size": "The label is at least target-min tall.",
+    "state-not-by-color-alone": "A tick mark shows inside when it is on."
+  },
+  "classes": [
+    "fh-checkbox"
+  ],
+  "tokens": {},
+  "css": "src/element/checkbox.css"
+}

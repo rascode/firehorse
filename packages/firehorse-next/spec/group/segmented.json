@@ -4,7 +4,7 @@
   "level": "group",
   "name": "Segmented control",
   "plain": "A bar of joined buttons where exactly one is on. Example: \"View\" with Day, Week, Month, and Week selected.",
-  "agent": "<fieldset class=\"fh-segmented\"><legend class=\"fh-segmented__legend\">View</legend><div class=\"fh-segmented__items\"><label class=\"fh-segmented__item\"><input type=\"radio\" name=\"view\" checked><span class=\"fh-segmented__face\">Day</span></label>\u2026</div></fieldset>. Radios sharing one name. Use choice buttons instead when there are more than five options or they wrap.",
+  "agent": "<fieldset class=\"fh-segmented\"><legend class=\"fh-segmented__legend\">View</legend><div class=\"fh-segmented__items\"><label class=\"fh-segmented__item\"><input type=\"radio\" name=\"view\" checked><span class=\"fh-segmented__face\">Day</span></label>…</div></fieldset>. Radios sharing one name. Use choice buttons instead when there are more than five options or they wrap. Each option can carry an icon in its own color. The options sit on one soft pill and scroll sideways on a phone.",
   "a11y": {
     "grouping-label": "The legend is the group name.",
     "keyboard-order": "Native radio order: Tab enters the set, arrow keys move the choice.",

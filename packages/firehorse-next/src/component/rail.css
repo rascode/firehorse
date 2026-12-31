@@ -2,13 +2,21 @@
   .fh-rail {
     display: flex; flex-direction: column; align-items: center; gap: var(--fh-space-2);
     box-sizing: border-box; inline-size: var(--fh-rail-width); min-block-size: 100%;
-    padding-block: var(--fh-space-4); background: var(--fh-color-raised); border-radius: var(--fh-radius-control);
+    padding-block: var(--fh-space-2); background: var(--fh-color-raised); border-radius: var(--fh-radius-card);
   }
-  .fh-rail__brand { display: grid; place-items: center; inline-size: var(--fh-rail-item); block-size: var(--fh-rail-item); margin-block-end: var(--fh-space-3); color: var(--fh-color-text); background: var(--fh-color-bg); border-radius: var(--fh-radius-control); }
+  .fh-rail__brand { display: grid; place-items: center; inline-size: var(--fh-rail-item); block-size: var(--fh-rail-item); margin-block-end: var(--fh-space-3); color: var(--fh-color-text); background: var(--fh-color-bg); border-radius: var(--fh-radius-tile); }
   .fh-rail__list { display: flex; flex-direction: column; gap: var(--fh-space-2); margin: 0; padding: 0; list-style: none; }
   .fh-rail__list--end { margin-block-start: auto; }
-  .fh-rail__item { display: grid; place-items: center; inline-size: var(--fh-rail-item); block-size: var(--fh-rail-item); color: var(--fh-color-muted); text-decoration: none; border-radius: var(--fh-radius-control); transition: color var(--fh-duration-fast) var(--fh-ease), background-color var(--fh-duration-fast) var(--fh-ease); }
+  .fh-rail__item { display: grid; place-items: center; inline-size: var(--fh-rail-item); block-size: var(--fh-rail-item); color: var(--fh-color-muted); text-decoration: none; border-radius: var(--fh-radius-tile); transition: color var(--fh-duration-fast) var(--fh-ease), background-color var(--fh-duration-fast) var(--fh-ease); }
   .fh-rail__item:hover { color: var(--fh-color-text); background: color-mix(in oklab, var(--fh-color-text) 6%, transparent); }
-  .fh-rail__item[aria-current="page"] { color: var(--fh-color-text); background: color-mix(in oklab, var(--fh-color-text) 8%, transparent); box-shadow: inset 0 0 0 1px var(--fh-color-hairline); }
+  .fh-rail__item[aria-current="page"] { color: var(--fh-color-text); background: color-mix(in oklab, var(--fh-color-text) 8%, transparent); }
   .fh-rail__item svg, .fh-rail__brand svg { inline-size: 1.125rem; block-size: 1.125rem; }
+  /* on a phone the rail lies along the bottom edge, under the thumb */
+  @media (max-width: 48rem) {
+    .fh-rail { flex-direction: row; justify-content: space-around; inline-size: 100%; min-block-size: 0; padding: var(--fh-space-1) var(--fh-space-2); border-radius: var(--fh-radius-frame); }
+    .fh-rail__brand { display: none; }
+    .fh-rail__list { flex-direction: row; gap: 0; justify-content: space-around; flex: 5; }
+    .fh-rail__list--end { flex: 1; margin-block-start: 0; }
+    .fh-rail__item { inline-size: var(--fh-target-comfort); block-size: var(--fh-target-comfort); }
+  }
 }

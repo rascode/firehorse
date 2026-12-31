@@ -1,0 +1,33 @@
+{
+  "id": "chat",
+  "code": "cha",
+  "level": "component",
+  "name": "Chat",
+  "plain": "A talk with an agent. The window is the full chat; inline is one line inside a card that opens in place. Example: \"Ask Maya anything\" under Maya's photo.",
+  "agent": "React, from react/interactive: <Chat look=\"inline\" agent={maya} me={dana} turns={…} onSend={…} />. The agent's photo comes first. The people in a talk always show their photos.",
+  "a11y": {
+    "name": "The section is named \"Talk with Maya\"; the box \"Message Maya\".",
+    "role": "Section, list and native textarea.",
+    "keyboard": "Enter sends, Shift and Enter makes a new line. Every button has a name.",
+    "focus-management": "Opening keeps focus on the box; folding leaves focus on the page.",
+    "live-updates": "New messages are announced politely."
+  },
+  "classes": [
+    "fh-chat",
+    "fh-chat__head",
+    "fh-chat__hello",
+    "fh-chat__log",
+    "fh-chat__turn",
+    "fh-chat__line",
+    "fh-chat__asks",
+    "fh-chat__box",
+    "fh-chat__me"
+  ],
+  "tokens": {
+    "--fh-chat-box": {
+      "value": "var(--fh-color-surface)",
+      "plain": "Fill of the message box"
+    }
+  },
+  "css": "src/component/chat.css"
+}

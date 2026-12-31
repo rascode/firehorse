@@ -1,9 +1,13 @@
 @layer fh.element {
   .fh-link {
     color: var(--fh-color-sky); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em;
-    font: inherit; border-radius: var(--fh-radius-control);
+    font: inherit; border-radius: var(--fh-radius-mark);
   }
   .fh-link[data-fh-look="plain"] { color: inherit; }
   .fh-link:hover { text-decoration-thickness: 2px; }
   .fh-link[data-fh-external]::after { content: "\2197" / ""; margin-inline-start: 0.15em; text-decoration: none; display: inline-block; }
+  /* inside a sentence: faint dots under the words, so the line still reads as a sentence */
+  .fh-link[data-fh-look="quiet"] { padding: 0; border: 0; background: none; cursor: pointer; color: var(--fh-color-text); text-decoration: underline dotted 1px color-mix(in oklab, var(--fh-color-text) 38%, transparent); text-underline-offset: 0.25em; }
+  .fh-link[data-fh-look="quiet"]:hover { text-decoration-color: currentcolor; }
+  .fh-link[data-fh-look="quiet"] > svg { display: inline-block; margin-inline-start: 0.1875rem; inline-size: 0.625rem; block-size: 0.625rem; opacity: 0.55; }
 }

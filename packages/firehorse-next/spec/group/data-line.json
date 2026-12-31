@@ -1,0 +1,21 @@
+{
+  "id": "data-line",
+  "code": "dln",
+  "level": "group",
+  "name": "Data line",
+  "plain": "Small facts with an icon each. In a line: \"18 pages, kept by your team\". As facts, one a line with the value at the right: Conversations 251.",
+  "agent": "React: <DataLine items={[{ icon: \"file\", value: \"18 pages\" }]} /> or <Facts items={[{ icon: \"chat\", tone: \"violet\", name: \"Conversations\", value: 251 }]} />. When, cost, place and source always use this piece, never plain gray text.",
+  "a11y": {
+    "grouping-label": "A plain list; each fact is read as name then value.",
+    "keyboard-order": "Not interactive unless a value is a link.",
+    "error-association": "Not applicable: nothing is typed or picked here, so there is no error to tie to a field."
+  },
+  "classes": [
+    "fh-data-line",
+    "fh-facts",
+    "fh-facts__name",
+    "fh-facts__value"
+  ],
+  "tokens": {},
+  "css": "src/group/data-line.css"
+}

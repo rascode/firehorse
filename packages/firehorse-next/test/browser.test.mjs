@@ -11,7 +11,10 @@ let chromium; try { ({ chromium } = require("playwright")); } catch { /* no play
 const url = (name, theme) => "file://" + join(dirname(fileURLToPath(import.meta.url)), "..", "specimen", name) + `?t=${theme}`;
 
 const inPage = () => {
-  const parse = (c) => { const m = c.match(/rgba?\(([^)]+)\)/); if (!m) return null; const [r, g, b, a = 1] = m[1].split(/[ ,\/]+/).filter(Boolean).map(Number); return { r, g, b, a }; };
+  const dot = Object.assign(document.createElement("canvas"), { width: 1, height: 1 }).getContext("2d", { willReadFrequently: true });
+  // a mixed color comes back as oklab(), so let the browser paint it and read the pixel
+  const paint = (c) => { dot.clearRect(0, 0, 1, 1); dot.fillStyle = c; dot.fillRect(0, 0, 1, 1); const [r, g, b, a] = dot.getImageData(0, 0, 1, 1).data; return { r, g, b, a: a / 255 }; };
+  const parse = (c) => { const m = c.match(/rgba?\(([^)]+)\)/); if (!m) return paint(c); const [r, g, b, a = 1] = m[1].split(/[ ,\/]+/).filter(Boolean).map(Number); return { r, g, b, a }; };
   const lin = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; };
   const L = ({ r, g, b }) => 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
   const ratio = (a, b) => { const [x, y] = [L(a), L(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
@@ -22,10 +25,12 @@ const inPage = () => {
   document.querySelectorAll("button").forEach((b) => { if (!name(b)) out.unnamed.push(b.outerHTML.slice(0, 60)); });
   document.querySelectorAll("input,select,textarea").forEach((i) => { if ((!i.labels || !i.labels.length) && !(i.getAttribute("aria-label") || "").trim() && !i.getAttribute("aria-labelledby")) out.noLabel.push(i.outerHTML.slice(0, 60)); });
   const targets = document.querySelectorAll("button, input:not([type=radio]):not([type=checkbox]):not(.fh-tag-field__input), select, textarea, .fh-choice__face, .fh-tag-field__add");
-  targets.forEach((t) => { const r = t.getBoundingClientRect(); if (r.width < 24 || r.height < 24) out.small.push(t.className + " " + Math.round(r.width) + "x" + Math.round(r.height)); });
+  targets.forEach((t) => { if (!t.checkVisibility()) return; const r = t.getBoundingClientRect(); if (r.width < 24 || r.height < 24) out.small.push(t.className + " " + Math.round(r.width) + "x" + Math.round(r.height)); });
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   for (let n = walker.nextNode(); n; n = walker.nextNode()) {
-    const el = n.parentElement; if (!n.textContent.trim() || el.closest("[disabled], style, script")) continue;
+    const el = n.parentElement; if (!n.textContent.trim() || el.closest("[disabled], style, script, .fh-sr-only")) continue;
+    // words on a picture sit on its dark fade, which a background color cannot tell us
+    if (el.closest(".fh-photo, .fh-gallery") && !el.closest(".fh-gallery__add")) continue;
     const fg = parse(getComputedStyle(el).color); const r = ratio(fg, bgOf(el));
     const big = parseFloat(getComputedStyle(el).fontSize) >= 24;
     if (r < (big ? 3 : 4.5)) out.lowText.push(el.className + " " + r.toFixed(2));
@@ -34,7 +39,7 @@ const inPage = () => {
   return out;
 };
 
-for (const [specimen, theme] of ["element", "group", "shell", "proof", "forms", "structure", "proof-goal", "new-project", "page-landing", "proof-dataset", "proof-cells", "proof-invoice", "proof-editor"].flatMap((s) => ["dark", "light"].map((t) => [s, t]))) {
+for (const [specimen, theme] of ["element", "group", "shell", "proof", "forms", "structure", "proof-goal", "new-project", "page-landing", "proof-dataset", "proof-cells", "proof-invoice", "proof-editor", "client-page"].flatMap((s) => ["dark", "light"].map((t) => [s, t]))) {
   test(`${specimen} specimen in a real browser, ${theme} theme`, { skip: !chromium && "playwright is not installed" }, async () => {
     const browser = await chromium.launch(); 
     try {
@@ -57,7 +62,9 @@ for (const [specimen, theme] of ["element", "group", "shell", "proof", "forms", 
         await page.keyboard.press("Tab");
         const ring = await page.evaluate(() => {
           const a = document.activeElement; if (!a || a === document.body) return null;
-          const t = a.matches("input[type=radio],input[type=checkbox]") ? a.nextElementSibling : a;
+          // a radio button or a checkbox may show the ring on the part it draws: its neighbor, its label or its row
+          const drawn = a.matches("input[type=radio],input[type=checkbox]") ? [a.nextElementSibling, a.closest("label"), a.closest("li"), a].filter(Boolean) : [a];
+          const t = drawn.find((e) => getComputedStyle(e).outlineStyle === "solid") ?? drawn[0];
           const s = getComputedStyle(t); return { el: a.tagName + (a.id ? "#" + a.id : ""), style: s.outlineStyle, width: parseFloat(s.outlineWidth) };
         });
         if (ring && !(ring.style === "solid" && ring.width >= 2)) missing.push(ring.el);

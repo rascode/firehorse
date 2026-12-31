@@ -191,6 +191,12 @@ No version, size, shape, tone or option codes. Write `data-code="TBS"`.
 ## PHD Page header (section, class fh-page-header)
 No version, size, shape, tone or option codes. Write `data-code="PHD"`.
 
+## SEL Select with a leading dot, avatar or icon (element, class fh-select)
+No version, size, shape, tone or option codes. Write `data-code="SEL"`.
+
+## FSC Form section (group, class fh-form-section)
+No version, size, shape, tone or option codes. Write `data-code="FSC"`.
+
 ## SWC Swatch (element, class fh-swatch)
 No version, size, shape, tone or option codes. Write `data-code="SWC"`.
 
@@ -199,3 +205,90 @@ No version, size, shape, tone or option codes. Write `data-code="CDB"`.
 
 ## PLD Landing page (page, class fh-page-landing)
 No version, size, shape, tone or option codes. Write `data-code="PLD"`.
+
+## STT Stat (component, class fh-stat)
+No version, size, shape, tone or option codes. Write `data-code="STT"`.
+
+## FLW Flow (component, class fh-flow)
+No version, size, shape, tone or option codes. Write `data-code="FLW"`.
+
+## EBN Edit banner (component, class fh-edit-banner)
+No version, size, shape, tone or option codes. Write `data-code="EBN"`.
+
+## PFR Part frame (component, class fh-part-frame)
+No version, size, shape, tone or option codes. Write `data-code="PFR"`.
+
+## DOC Document (component, class fh-document)
+No version, size, shape, tone or option codes. Write `data-code="DOC"`.
+
+## ICO Icon (element, class fh-icon)
+No version, size, shape, tone or option codes. Write `data-code="ICO"`.
+
+## CHK Checkbox (element, class fh-checkbox)
+No version, size, shape, tone or option codes. Write `data-code="CHK"`.
+
+## LGO Logo (element, class fh-logo)
+No version, size, shape, tone or option codes. Write `data-code="LGO"`.
+
+## CNT Count (element, class fh-count)
+No version, size, shape, tone or option codes. Write `data-code="CNT"`.
+
+## PHO Photo (element, class fh-photo)
+No version, size, shape, tone or option codes. Write `data-code="PHO"`.
+
+## DRW Drawing (element, class fh-drawing)
+No version, size, shape, tone or option codes. Write `data-code="DRW"`.
+
+## SRC Search box (group, class fh-search)
+No version, size, shape, tone or option codes. Write `data-code="SRC"`.
+
+## NAM Name (group, class fh-name)
+No version, size, shape, tone or option codes. Write `data-code="NAM"`.
+
+## DLN Data line (group, class fh-data-line)
+No version, size, shape, tone or option codes. Write `data-code="DLN"`.
+
+## SRW Setting row (group, class fh-rows)
+No version, size, shape, tone or option codes. Write `data-code="SRW"`.
+
+## TBR Title bar (group, class fh-title-bar)
+No version, size, shape, tone or option codes. Write `data-code="TBR"`.
+
+## SHR Share bar (group, class fh-share)
+No version, size, shape, tone or option codes. Write `data-code="SHR"`.
+
+## ACT Action row (group, class fh-actions)
+No version, size, shape, tone or option codes. Write `data-code="ACT"`.
+
+## GLY Gallery (component, class fh-gallery)
+No version, size, shape, tone or option codes. Write `data-code="GLY"`.
+
+## STA State (component, class fh-state)
+No version, size, shape, tone or option codes. Write `data-code="STA"`.
+
+## CHT Chart (component, class fh-chart)
+No version, size, shape, tone or option codes. Write `data-code="CHT"`.
+
+## DAY Day and week (component, class fh-day)
+No version, size, shape, tone or option codes. Write `data-code="DAY"`.
+
+## CHA Chat (component, class fh-chat)
+No version, size, shape, tone or option codes. Write `data-code="CHA"`.
+
+## QST Question card (component, class fh-question)
+No version, size, shape, tone or option codes. Write `data-code="QST"`.
+
+## PRM Permissions (component, class fh-permissions)
+No version, size, shape, tone or option codes. Write `data-code="PRM"`.
+
+## CNX Connections (component, class fh-connections)
+No version, size, shape, tone or option codes. Write `data-code="CNX"`.
+
+## COV Cover card (component, class fh-cover)
+No version, size, shape, tone or option codes. Write `data-code="COV"`.
+
+## TOP Top bar (section, class fh-top-bar)
+No version, size, shape, tone or option codes. Write `data-code="TOP"`.
+
+## BND Band (section, class fh-page-stack)
+No version, size, shape, tone or option codes. Write `data-code="BND"`.
