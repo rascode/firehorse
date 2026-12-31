@@ -11,7 +11,7 @@ const read = (p) => readFileSync(join(root, p), "utf8");
 const css = read("src/firehorse.css");
 
 test("every class the ready-made pieces use is drawn by the library", () => {
-  for (const file of ["react/index.tsx", "react/interactive.tsx", "react/layouts.tsx", "react/collection.tsx", "react/website.tsx", "react/writing.tsx"]) {
+  for (const file of ["react/index.tsx", "react/interactive.tsx", "react/layouts.tsx", "react/collection.tsx", "react/website.tsx", "react/writing.tsx", "react/keys.tsx"]) {
     for (const [, name] of read(file).matchAll(/["'` ](fh-[a-z0-9_-]+)["'` ]/g)) {
       if (name === "fh-sr-only") continue; // checked below: it must exist too
       assert.ok(css.includes("." + name), `${file} uses .${name}, which no family defines`);
@@ -21,7 +21,7 @@ test("every class the ready-made pieces use is drawn by the library", () => {
 });
 
 test("no piece accepts a class or a style from a page", () => {
-  assert.doesNotMatch(read("react/index.tsx") + read("react/interactive.tsx") + read("react/layouts.tsx") + read("react/collection.tsx") + read("react/website.tsx") + read("react/writing.tsx"), /className\?:|style\?:|className: string|style: CSS/);
+  assert.doesNotMatch(read("react/index.tsx") + read("react/interactive.tsx") + read("react/layouts.tsx") + read("react/collection.tsx") + read("react/website.tsx") + read("react/writing.tsx") + read("react/keys.tsx"), /className\?:|style\?:|className: string|style: CSS/);
 });
 
 const pages = ["client-page", "today-page", "record-page", "list-page", "workspace-page", "focus-page", "asking-page"];

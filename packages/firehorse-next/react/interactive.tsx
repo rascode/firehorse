@@ -139,14 +139,14 @@ function Over({ open, onClose, name, talk, children }: { open: boolean; onClose:
   return <dialog className="fh-sidecar-panel" data-fh-look={talk ? "talk" : "over"} ref={box} aria-label={name} onClose={onClose} onClick={(e) => { if (e.target === box.current) onClose(); }}>{children}</dialog>;
 }
 export type SidePanelProps = {
-  open: boolean; onClose: () => void; /** Where this belongs, such as "Halden Dental". */ from: string; title: string; /** One sentence under the title. */ sub?: string; figure?: string; badge?: ReactNode;
+  open: boolean; onClose: () => void; /** Where this belongs, such as "Halden Dental". */ from: string; title: string; /** One sentence under the title. */ sub?: string; figure?: string; /** Before the title, plain. */ icon?: IconName; tone?: Tone; badge?: ReactNode;
   /** The full page, when there is one. */ href?: string; drawing?: { name: DrawingName; tone?: Tone }; children: ReactNode; actions?: ReactNode;
 };
-export function SidePanel({ open, onClose, from, title, sub, figure, badge, href, drawing, children, actions }: SidePanelProps) {
+export function SidePanel({ open, onClose, from, title, sub, figure, icon, tone, badge, href, drawing, children, actions }: SidePanelProps) {
   return (
     <Over open={open} onClose={onClose} name={title}>
       <header className="fh-sidecar-panel__head"><span className="fh-sidecar-panel__trail">{from} / {title}</span><span className="fh-sidecar-panel__actions">{href && <Button look="soft" size="sm" icon="open" href={href} label={`Open the full page: ${title}`} />}<Button look="soft" size="sm" icon="close" label={`Close ${title}`} onPress={onClose} /></span></header>
-      <div className="fh-sidecar-panel__body">{drawing && <div className="fh-sidecar-panel__art"><Drawing name={drawing.name} tone={drawing.tone} /></div>}<div className="fh-sidecar-panel__sum"><h2 className="fh-sidecar-panel__title">{figure && <small>{title}</small>}{figure ?? title}{sub && <small>{sub}</small>}</h2>{badge}</div>{children}</div>
+      <div className="fh-sidecar-panel__body">{drawing && <div className="fh-sidecar-panel__art"><Drawing name={drawing.name} tone={drawing.tone} /></div>}<div className="fh-sidecar-panel__sum">{icon && <Icon name={icon} size="lg" tone={tone} />}<h2 className="fh-sidecar-panel__title">{figure && <small>{title}</small>}{figure ?? title}{sub && <small>{sub}</small>}</h2>{badge}</div>{children}</div>
       {actions && <footer className="fh-sidecar-panel__foot"><ActionRow look="fill">{actions}</ActionRow></footer>}
     </Over>
   );

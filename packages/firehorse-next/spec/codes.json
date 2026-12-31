@@ -764,6 +764,24 @@
       "plain": "Remark thread",
       "aliases": []
     },
+    "GRN": {
+      "kind": "unit",
+      "name": "grants",
+      "plain": "Grants",
+      "aliases": []
+    },
+    "KEY": {
+      "kind": "unit",
+      "name": "key",
+      "plain": "Key",
+      "aliases": []
+    },
+    "PKR": {
+      "kind": "unit",
+      "name": "pick-rows",
+      "plain": "Pick rows",
+      "aliases": []
+    },
     "LDR": {
       "kind": "unit",
       "name": "ladder",
@@ -1490,6 +1508,24 @@
       "family": "remark-thread",
       "level": "component",
       "class": "fh-remark-thread",
+      "accepts": {}
+    },
+    "GRN": {
+      "family": "grants",
+      "level": "component",
+      "class": "fh-grants",
+      "accepts": {}
+    },
+    "KEY": {
+      "family": "key",
+      "level": "component",
+      "class": "fh-key",
+      "accepts": {}
+    },
+    "PKR": {
+      "family": "pick-rows",
+      "level": "component",
+      "class": "fh-pick",
       "accepts": {}
     },
     "LDR": {

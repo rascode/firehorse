@@ -1,0 +1,24 @@
+{
+  "id": "key",
+  "code": "key",
+  "level": "component",
+  "name": "Key",
+  "plain": "A key and its name: covered with dots until Show is pressed, a name in colored parts, and one large field to name or paste it. Example: \"rascode_\" followed by dots, with Show beside it.",
+  "agent": "React: <CoveredKey label start=\"rascode_\" secret={once} />, <KeyName label parts={[{ text: \"RASCODE\", is: \"Whose\" }]} />, <PanelField label id secret />. A key shows once, right after it is made. Never put a key in a table, a sample or a picture.",
+  "a11y": {
+    "name": "The label names the key or the field.",
+    "role": "Text with a button, a description list, or a field.",
+    "keyboard": "Tab reaches Show and the field.",
+    "focus-management": "Focus stays on Show when the key opens.",
+    "live-updates": "Not live."
+  },
+  "classes": [
+    "fh-key",
+    "fh-key__label",
+    "fh-key__line",
+    "fh-key__input",
+    "fh-key__name"
+  ],
+  "tokens": {},
+  "css": "src/component/key.css"
+}

@@ -1,0 +1,32 @@
+{
+  "id": "pick-rows",
+  "code": "pkr",
+  "level": "component",
+  "name": "Pick rows",
+  "plain": "The settings of a panel, one under another; pressing one opens its list or its month right under it. Example: \"Ends: Mar 31, in 3 months\" opening three quick picks and a calendar.",
+  "agent": "React: <PickRows label rows={[{ id, icon, tone, name, value, options, picked, onPick }]} />. many keeps the list open and adds Done; day opens a month. Without onPick the row only shows its value. Give every row a plain icon.",
+  "a11y": {
+    "name": "Each button says the setting and its value.",
+    "role": "A list of disclosure buttons; the current option is pressed.",
+    "keyboard": "Enter or Space opens; Tab moves through; Escape closes only the list.",
+    "focus-management": "A pick and Escape return focus to the row.",
+    "live-updates": "The month is announced when it turns."
+  },
+  "classes": [
+    "fh-pick",
+    "fh-pick__button",
+    "fh-pick__name",
+    "fh-pick__value",
+    "fh-pick__box",
+    "fh-pick__list",
+    "fh-pick__group",
+    "fh-pick__option",
+    "fh-pick__words",
+    "fh-pick__foot",
+    "fh-pick__quick",
+    "fh-pick__turn",
+    "fh-pick__days"
+  ],
+  "tokens": {},
+  "css": "src/component/pick-rows.css"
+}

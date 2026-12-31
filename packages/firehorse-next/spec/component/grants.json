@@ -1,0 +1,25 @@
+{
+  "id": "grants",
+  "code": "grn",
+  "level": "component",
+  "name": "Grants",
+  "plain": "What someone may do, in plain words, and the lines where it is set. Example: \"can read Goals and Workouts\" with an eye, and \"Goals: No, Can read, Can manage\".",
+  "agent": "React: <MayLines items={[{ can: \"read\", what: [\"Goals\"] }]} /> in a table cell ({ may: [...] }); <CanDo text=\"Can [read] everything\" /> for a role; <PlainSay text=\"**Reginald** can read **Goals**.\" /> once at the end of a panel; <GrantPicker label areas onChange />. Say it in words before you show a setting. Never show a scope code.",
+  "a11y": {
+    "name": "Each line of choices is named by its area.",
+    "role": "A list; each line holds one radio group.",
+    "keyboard": "Tab moves between areas; arrows change the choice.",
+    "focus-management": "Focus stays on the choice.",
+    "live-updates": "Not live; the sentence below changes with the choice."
+  },
+  "classes": [
+    "fh-may",
+    "fh-can",
+    "fh-can__verb",
+    "fh-say",
+    "fh-grants",
+    "fh-grants__name"
+  ],
+  "tokens": {},
+  "css": "src/component/grants.css"
+}

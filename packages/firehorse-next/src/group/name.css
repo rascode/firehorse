@@ -6,4 +6,6 @@
   .fh-name__badge { margin-block-start: var(--fh-space-1); }
   .fh-name[data-fh-size="sm"] { gap: 0.625rem; font-size: var(--fh-text-sm); }
   a.fh-name:hover .fh-name__title { text-decoration: underline; }
+  .fh-name__sub[data-fh-code] { overflow-wrap: anywhere; font-family: var(--fh-font-mono); font-size: var(--fh-text-2xs); }
+  @media (max-width: 48rem) { .fh-name__sub[data-fh-code] { display: none; } }
 }

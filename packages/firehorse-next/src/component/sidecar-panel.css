@@ -16,6 +16,9 @@
   .fh-sidecar-panel__trail { min-inline-size: 0; font-size: var(--fh-text-xs); color: var(--fh-color-muted); overflow-wrap: anywhere; }
   .fh-sidecar-panel__art { display: grid; block-size: 11.875rem; overflow: clip; border-radius: var(--fh-radius-inner); }
   .fh-sidecar-panel__sum { display: flex; align-items: end; justify-content: space-between; gap: var(--fh-space-3); }
+  .fh-sidecar-panel__sum:has(> svg:first-child) { align-items: center; justify-content: start; padding: 0 var(--fh-space-2) var(--fh-space-1); }
+  .fh-sidecar-panel__sum:has(> svg:first-child) > .fh-sidecar-panel__title { flex: 1; font-size: var(--fh-text-xl); line-height: 1.2; letter-spacing: var(--fh-tracking-title); }
+  .fh-sidecar-panel__title > small:last-child { margin-block: var(--fh-space-1) 0; }
   /* over: the panel of a page, 8px in from the edges. talk: the same place, for the chat. */
   dialog.fh-sidecar-panel { inline-size: min(32.5rem, 100% - 2 * var(--fh-space-3)); max-inline-size: none; block-size: calc(100dvh - 2 * var(--fh-space-3)); max-block-size: none; margin: var(--fh-space-3) var(--fh-space-3) var(--fh-space-3) auto; padding: 0; border: 0; border-radius: var(--fh-radius-frame); overflow: clip; background: var(--fh-color-raised); }
   dialog.fh-sidecar-panel:not([open]) { display: none; }

@@ -314,6 +314,15 @@ No version, size, shape, tone or option codes. Write `data-code="MDE"`.
 ## RMT Remark thread (component, class fh-remark-thread)
 No version, size, shape, tone or option codes. Write `data-code="RMT"`.
 
+## GRN Grants (component, class fh-grants)
+No version, size, shape, tone or option codes. Write `data-code="GRN"`.
+
+## KEY Key (component, class fh-key)
+No version, size, shape, tone or option codes. Write `data-code="KEY"`.
+
+## PKR Pick rows (component, class fh-pick)
+No version, size, shape, tone or option codes. Write `data-code="PKR"`.
+
 ## LDR Ladder (component, class fh-ladder)
 No version, size, shape, tone or option codes. Write `data-code="LDR"`.
 

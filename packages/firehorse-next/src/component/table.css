@@ -29,11 +29,12 @@
   .fh-table thead th[data-fh-kind] { text-align: end; }
   .fh-table :is(thead th[data-fh-kind], .fh-table__cell:is([data-fh-kind="num"], [data-fh-kind="money"])):not(:last-child) { padding-inline-end: var(--fh-space-6); }
   .fh-table__row:hover > * { background: var(--fh-color-soft); }
-  .fh-table__group > * { block-size: 2.375rem; box-sizing: border-box; padding: 0 var(--fh-space-4) 0 0; background: var(--fh-color-soft); border-block: 1px solid var(--fh-color-soft); font-weight: var(--fh-weight-semibold); }
+  .fh-table .fh-table__group > * { block-size: 2.375rem; box-sizing: border-box; padding: 0 var(--fh-space-4) 0 0; background: var(--fh-color-soft); border-block: 1px solid var(--fh-color-soft); font-weight: var(--fh-weight-semibold); }
   .fh-table .fh-table__group > th { font-weight: var(--fh-weight-semibold); }
   .fh-table__group > :first-child { padding-inline-start: var(--fh-space-4); }
   /* what a cell says: an icon, the words, and a quieter word beside them */
   .fh-table__said { display: inline-flex; align-items: center; gap: var(--fh-space-2); max-inline-size: 100%; }
+  .fh-table__said[data-fh-short] { white-space: nowrap; }
   .fh-table__said > svg { flex: none; }
   .fh-table__said > small { font-size: var(--fh-text-xs); color: var(--fh-color-muted); white-space: nowrap; }
   .fh-table__said > small[data-fh-late] { color: var(--fh-color-red); }
@@ -50,5 +51,5 @@
   .fh-table__wrap[data-fh-look="plain"] :is(tbody th, .fh-table__row > td) { padding-block: var(--fh-space-2); }
   /* on a phone the photo says who; the name is still read out */
   @media (max-width: 48rem) { .fh-table tbody th { min-inline-size: 8.5rem; } .fh-table__bar { min-inline-size: 6rem; gap: var(--fh-space-2); } .fh-table__who > :first-child > :last-child:not(:first-child) { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); } }
-  @media (max-width: 48rem) { .fh-table [data-fh-phone="hide"] { display: none; } .fh-table__wrap[data-fh-look="plain"] .fh-table__cell[data-fh-kind="action"] { display: none; } }
+  @media (max-width: 48rem) { .fh-table [data-fh-phone="hide"] { display: none; } .fh-table__wrap[data-fh-look="plain"] .fh-table__cell[data-fh-kind="action"]:not([data-fh-phone="keep"]) { display: none; } }
 }
