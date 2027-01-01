@@ -18,8 +18,5 @@
     { "fg": "--fh-level-component", "bg": "--fh-color-surface", "min": 4.5 },
     { "fg": "--fh-level-section", "bg": "--fh-color-surface", "min": 4.5 },
     { "fg": "--fh-level-page", "bg": "--fh-color-surface", "min": 4.5 }
-  ],
-  "looks": {
-    "rascode": { "--fh-level-setting": "#075985", "--fh-level-group": "#115e59", "--fh-level-component": "#7c4a03", "--fh-level-section": "#9a3412", "--fh-level-page": "#3f6212" }
-  }
+  ]
 }

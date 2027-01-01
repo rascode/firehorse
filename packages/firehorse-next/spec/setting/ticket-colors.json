@@ -3,7 +3,7 @@
   "level": "setting",
   "name": "Ticket colors",
   "plain": "The paper, the ink and the grays of a ticket. Example: a cream ticket with black words and a blue band at its foot, the same in the dark and the light theme.",
-  "agent": "Put data-fh-paper on a piece that is paper: every piece inside then reads dark ink, its lines and its tones from these settings, in both themes. Put data-fh-key=\"sky|violet|green|amber|pink|red\" on a part to give it one key's tone as --fh-key. Use only these tones. In the Rascode look (data-fh-view=\"rascode\") the paper is soft gray, the lead of a long ticket is near black and the small touches are warm sand.",
+  "agent": "Put data-fh-paper on a piece that is paper: every piece inside then reads dark ink, its lines and its tones from these settings, in both themes. Put data-fh-key=\"sky|violet|green|amber|pink|red\" on a part to give it one key's tone as --fh-key. Use only these tones. In the Rascode look (data-fh-view=\"rascode\") the paper is Firehorse gray, the lead of a long ticket is near black and the small touches are warm sand.",
   "a11y": {
     "contrast": "Ink on paper, on the gray of a step ahead and on every key tone is checked at 4.5:1 by `npm run check`.",
     "scalable-units": "not applicable: colors have no size",
@@ -157,13 +157,11 @@
   "css": "src/setting/ticket-colors.css",
   "looks": {
     "rascode": {
-      "--fh-ticket-paper": "#d8d8d4",
-      "--fh-ticket-well": "#e4e4e0",
-      "--fh-ticket-ahead": "#c9c9c4",
-      "--fh-ticket-wait": "#c9c9c4",
-      "--fh-ticket-soft": "#4d4d48",
+      "--fh-ticket-paper": "#e0e0db",
+      "--fh-ticket-well": "#f1f1ee",
+      "--fh-ticket-wait": "#d6d6d6",
       "--fh-ticket-lead": "#161616",
-      "--fh-ticket-on-lead": "#f1f0ec",
+      "--fh-ticket-on-lead": "#f0f0f0",
       "--fh-ticket-touch": "#e6dccb"
     }
   },

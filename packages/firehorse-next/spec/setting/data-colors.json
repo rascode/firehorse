@@ -194,18 +194,5 @@
       "bg": "--fh-color-surface",
       "min": 4.5
     }
-  ],
-  "looks": {
-    "rascode": {
-      "--fh-status-active": "#15803d",
-      "--fh-status-warning": "#b45309",
-      "--fh-check-done": "#15803d",
-      "--fh-chart-3": "#15803d",
-      "--fh-chart-4": "#b45309",
-      "--fh-code-key": "#075985",
-      "--fh-code-text": "#166534",
-      "--fh-code-number": "#7c4a03",
-      "--fh-code-yes": "#9d174d"
-    }
-  }
+  ]
 }
