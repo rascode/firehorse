@@ -1,0 +1,23 @@
+{
+  "id": "rating",
+  "code": "RTG",
+  "level": "element",
+  "name": "Rating",
+  "plain": "Stars out of five, with the number in words. Example: four and a half stars beside \"4.8 of 5\".",
+  "agent": "React: <Rating value={4.8} /> shows stars and speaks the number. showValue writes it too. Never let a person give a rating with it; use choice buttons for that.",
+  "a11y": {
+    "name": "role img with \"4.8 out of 5 stars\".",
+    "role": "role img.",
+    "keyboard": "Not interactive.",
+    "focus-visible": "Shows the shared focus ring when it can be reached; never outline: none.",
+    "target-size": "Not a target.",
+    "state-not-by-color-alone": "Its words or its spoken name say the same thing."
+  },
+  "classes": [
+    "fh-rating",
+    "fh-rating__star",
+    "fh-rating__stars"
+  ],
+  "tokens": {},
+  "css": "src/element/rating.css"
+}

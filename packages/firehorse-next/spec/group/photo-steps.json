@@ -1,0 +1,25 @@
+{
+  "id": "photo-steps",
+  "code": "PST",
+  "level": "group",
+  "name": "Photo steps",
+  "plain": "Ways to move through photos that all say where you are: arrows with dots, a bar for each photo, small photos, albums, or the photo before and after by name. Example: three dots and two arrows in a slim pill at the foot of a photo.",
+  "agent": "React: <PhotoPager now={2} of={7} onGo={…} /> for up to seven (more turns into \"3 of 12\"), <PhotoBars>, <PhotoThumbs>, <PhotoBeside before={…} after={…} />. Albums are a SegmentedControl. Set on=\"photo\" when it lies on the photo. One of them per gallery.",
+  "a11y": {
+    "grouping-label": "A nav with an aria-label such as \"Photos\".",
+    "keyboard-order": "Back, each photo, next.",
+    "error-association": "No errors: nothing here is typed."
+  },
+  "classes": [
+    "fh-photo-steps",
+    "fh-photo-steps__arrow",
+    "fh-photo-steps__at",
+    "fh-photo-steps__bar",
+    "fh-photo-steps__dot",
+    "fh-photo-steps__dots",
+    "fh-photo-steps__name",
+    "fh-photo-steps__thumb"
+  ],
+  "tokens": {},
+  "css": "src/group/photo-steps.css"
+}

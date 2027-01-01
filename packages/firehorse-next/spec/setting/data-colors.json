@@ -96,6 +96,21 @@
       "dark": "#22c55e",
       "light": "#16a34a",
       "plain": "A finished check"
+    },
+    "--fh-code-yes": {
+      "dark": "#f9a8d4",
+      "light": "#be185d",
+      "plain": "Yes and no values in code"
+    },
+    "--fh-code-word": {
+      "dark": "#d8b4fe",
+      "light": "#7e22ce",
+      "plain": "Words the language keeps for itself"
+    },
+    "--fh-code-note": {
+      "dark": "#989898",
+      "light": "#5c5c58",
+      "plain": "Notes in code, and line numbers"
     }
   },
   "pairs": [
@@ -161,6 +176,21 @@
     },
     {
       "fg": "--fh-code-number",
+      "bg": "--fh-color-surface",
+      "min": 4.5
+    },
+    {
+      "fg": "--fh-code-yes",
+      "bg": "--fh-color-surface",
+      "min": 4.5
+    },
+    {
+      "fg": "--fh-code-word",
+      "bg": "--fh-color-surface",
+      "min": 4.5
+    },
+    {
+      "fg": "--fh-code-note",
       "bg": "--fh-color-surface",
       "min": 4.5
     }

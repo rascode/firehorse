@@ -103,12 +103,33 @@
     "--fh-label-case": {
       "value": "uppercase",
       "plain": "Letter case of small labels. The client look sets none, so no client page shows all caps."
+    },
+    "--fh-text-4xl": {
+      "value": "3.25rem",
+      "plain": "52px: title of a large card on a website page"
+    },
+    "--fh-text-5xl": {
+      "value": "4rem",
+      "plain": "64px: title of a part of a website page"
+    },
+    "--fh-text-6xl": {
+      "value": "5.25rem",
+      "plain": "84px: the largest title on a page"
+    },
+    "--fh-tracking-giant": {
+      "value": "-0.055em",
+      "plain": "Tightest of all, for prices and titles over 60px"
     }
   },
   "looks": {
     "client": {
       "--fh-label-case": "none",
       "--fh-tracking-label": "0"
+    },
+    "editorial": {
+      "--fh-font-sans": "\"Inter Tight\", \"Inter\", ui-sans-serif, system-ui, sans-serif",
+      "--fh-weight-head": "800",
+      "--fh-tracking-title": "-0.05em"
     }
   }
 }

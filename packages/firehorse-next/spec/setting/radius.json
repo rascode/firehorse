@@ -39,6 +39,10 @@
     "--fh-radius-pill": {
       "value": "62rem",
       "plain": "Fully round: buttons, chips, badges"
+    },
+    "--fh-radius-slab": {
+      "value": "2rem",
+      "plain": "32px: a full-width slab or a story card on a website page"
     }
   }
 }

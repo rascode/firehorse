@@ -1,0 +1,12 @@
+@layer fh.element {
+  .fh-wordmark { display: inline-flex; align-items: center; gap: var(--fh-space-3); max-inline-size: 100%; color: var(--fh-color-text); }
+  .fh-wordmark > svg, .fh-wordmark__art > svg { display: block; inline-size: auto; block-size: var(--_h, 1.5rem); max-inline-size: 100%; }
+  .fh-wordmark__art { display: block; min-inline-size: 0; }
+  .fh-wordmark__mark { flex: none; display: block; overflow: clip; border-radius: var(--fh-radius-control); }
+  .fh-wordmark__mark > svg { display: block; inline-size: calc(var(--_h, 1.5rem) * 1.35); block-size: calc(var(--_h, 1.5rem) * 1.35); }
+  .fh-wordmark[data-fh-size="sm"] { --_h: 1rem; }
+  .fh-wordmark[data-fh-size="lg"] { --_h: 2.125rem; }
+  .fh-wordmark[data-fh-size="xl"] { --_h: 3.5rem; }
+  .fh-wordmark[data-fh-size="fill"], .fh-wordmark[data-fh-size="fill"] > .fh-wordmark__art { inline-size: 100%; }
+  .fh-wordmark[data-fh-size="fill"] .fh-wordmark__art > svg { inline-size: 100%; block-size: auto; }
+}

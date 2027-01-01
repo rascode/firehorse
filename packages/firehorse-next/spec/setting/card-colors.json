@@ -1,0 +1,157 @@
+{
+  "id": "card-colors",
+  "level": "setting",
+  "name": "Card colors",
+  "plain": "Twelve solid colors for a whole card: the six Firehorse tones and six more for cards that tell a story. Example: a blue card with white words, and two rows at its foot one shade darker.",
+  "agent": "Put data-fh-fill=\"sky|green|amber|violet|red|pink|blue|indigo|teal|magenta|rust|ink\" on a card. Every piece inside then reads its words, lines and buttons from that color, so add no other color inside. Use at most one fill per card and never a gradient or a pastel. In React pass fill to StoryCard, PriceCard or StatementCard.",
+  "a11y": {
+    "contrast": "White words on each fill, and dark words on amber, are checked at 4.5:1 by `npm run check`.",
+    "scalable-units": "not applicable: colors have no size",
+    "reduced-motion": "not applicable",
+    "focus-visible": "The focus ring turns white on a fill, and dark on amber.",
+    "target-size": "not applicable"
+  },
+  "tokens": {
+    "--fh-fill-sky": {
+      "dark": "#0369a1",
+      "light": "#0369a1",
+      "plain": "Firehorse blue"
+    },
+    "--fh-fill-green": {
+      "dark": "#15803d",
+      "light": "#15803d",
+      "plain": "Firehorse green"
+    },
+    "--fh-fill-amber": {
+      "dark": "#fbbf24",
+      "light": "#fbbf24",
+      "plain": "Firehorse amber, the one fill with dark words"
+    },
+    "--fh-fill-violet": {
+      "dark": "#7e22ce",
+      "light": "#7e22ce",
+      "plain": "Firehorse violet"
+    },
+    "--fh-fill-red": {
+      "dark": "#b91c1c",
+      "light": "#b91c1c",
+      "plain": "Firehorse red"
+    },
+    "--fh-fill-pink": {
+      "dark": "#be185d",
+      "light": "#be185d",
+      "plain": "Firehorse pink"
+    },
+    "--fh-fill-blue": {
+      "dark": "#1c56c9",
+      "light": "#1c56c9",
+      "plain": "Story blue: a card that owns something"
+    },
+    "--fh-fill-indigo": {
+      "dark": "#5a38bd",
+      "light": "#5a38bd",
+      "plain": "Story indigo"
+    },
+    "--fh-fill-teal": {
+      "dark": "#0c7d77",
+      "light": "#0c7d77",
+      "plain": "Story teal"
+    },
+    "--fh-fill-magenta": {
+      "dark": "#a62f86",
+      "light": "#a62f86",
+      "plain": "Story magenta"
+    },
+    "--fh-fill-rust": {
+      "dark": "#b2431c",
+      "light": "#b2431c",
+      "plain": "Story rust"
+    },
+    "--fh-fill-ink": {
+      "dark": "#161616",
+      "light": "#161616",
+      "plain": "Near black"
+    },
+    "--fh-on-fill-light": {
+      "dark": "#ffffff",
+      "light": "#ffffff",
+      "plain": "Words on every fill except amber"
+    },
+    "--fh-on-fill-dark": {
+      "dark": "#161616",
+      "light": "#161616",
+      "plain": "Words on amber"
+    },
+    "--fh-fill": {
+      "value": "var(--fh-color-raised)",
+      "plain": "The fill of the nearest data-fh-fill"
+    },
+    "--fh-fill-row": {
+      "value": "color-mix(in oklab, black 20%, var(--fh-fill))",
+      "plain": "The darker shade under the rows at the foot of a filled card"
+    }
+  },
+  "pairs": [
+    {
+      "fg": "--fh-on-fill-light",
+      "bg": "--fh-fill-sky",
+      "min": 4.5
+    },
+    {
+      "fg": "--fh-on-fill-light",
+      "bg": "--fh-fill-green",
+      "min": 4.5
+    },
+    {
+      "fg": "--fh-on-fill-dark",
+      "bg": "--fh-fill-amber",
+      "min": 4.5
+    },
+    {
+      "fg": "--fh-on-fill-light",
+      "bg": "--fh-fill-violet",
+      "min": 4.5
+    },
+    {
+      "fg": "--fh-on-fill-light",
+      "bg": "--fh-fill-red",
+      "min": 4.5
+    },
+    {
+      "fg": "--fh-on-fill-light",
+      "bg": "--fh-fill-pink",
+      "min": 4.5
+    },
+    {
+      "fg": "--fh-on-fill-light",
+      "bg": "--fh-fill-blue",
+      "min": 4.5
+    },
+    {
+      "fg": "--fh-on-fill-light",
+      "bg": "--fh-fill-indigo",
+      "min": 4.5
+    },
+    {
+      "fg": "--fh-on-fill-light",
+      "bg": "--fh-fill-teal",
+      "min": 4.5
+    },
+    {
+      "fg": "--fh-on-fill-light",
+      "bg": "--fh-fill-magenta",
+      "min": 4.5
+    },
+    {
+      "fg": "--fh-on-fill-light",
+      "bg": "--fh-fill-rust",
+      "min": 4.5
+    },
+    {
+      "fg": "--fh-on-fill-light",
+      "bg": "--fh-fill-ink",
+      "min": 4.5
+    }
+  ],
+  "css": "src/setting/card-colors.css"
+}

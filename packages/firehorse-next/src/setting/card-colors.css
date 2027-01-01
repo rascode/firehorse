@@ -1,0 +1,25 @@
+@layer fh.setting {
+  [data-fh-fill="sky"] { --fh-fill: var(--fh-fill-sky); }
+  [data-fh-fill="green"] { --fh-fill: var(--fh-fill-green); }
+  [data-fh-fill="amber"] { --fh-fill: var(--fh-fill-amber); }
+  [data-fh-fill="violet"] { --fh-fill: var(--fh-fill-violet); }
+  [data-fh-fill="red"] { --fh-fill: var(--fh-fill-red); }
+  [data-fh-fill="pink"] { --fh-fill: var(--fh-fill-pink); }
+  [data-fh-fill="blue"] { --fh-fill: var(--fh-fill-blue); }
+  [data-fh-fill="indigo"] { --fh-fill: var(--fh-fill-indigo); }
+  [data-fh-fill="teal"] { --fh-fill: var(--fh-fill-teal); }
+  [data-fh-fill="magenta"] { --fh-fill: var(--fh-fill-magenta); }
+  [data-fh-fill="rust"] { --fh-fill: var(--fh-fill-rust); }
+  [data-fh-fill="ink"] { --fh-fill: var(--fh-fill-ink); }
+  /* a colored card turns every piece inside it: words, icons, lines and buttons read the same names as anywhere else */
+  [data-fh-fill] {
+    color-scheme: dark; --fh-fill-row: color-mix(in oklab, black 20%, var(--fh-fill)); --_on: var(--fh-on-fill-light);
+    --fh-color-text: var(--_on); --fh-color-muted: color-mix(in oklab, var(--_on) 88%, var(--fh-fill));
+    --fh-color-bg: var(--fh-on-fill-dark); --fh-color-surface: var(--fh-fill-row); --fh-color-raised: var(--fh-fill); --fh-color-lifted: var(--fh-fill);
+    --fh-color-field: var(--fh-fill-row); --fh-color-edge: color-mix(in oklab, var(--_on) 70%, var(--fh-fill));
+    --fh-color-hairline: color-mix(in oklab, var(--_on) 26%, transparent); --fh-color-soft: color-mix(in oklab, var(--_on) 16%, transparent);
+    --fh-color-float: color-mix(in oklab, var(--_on) 18%, var(--fh-fill)); --fh-tone: var(--_on); --fh-focus-color: var(--_on);
+  }
+  [data-fh-fill="amber"] { color-scheme: light; --_on: var(--fh-on-fill-dark); --fh-color-bg: var(--fh-on-fill-light); }
+  [data-fh-fill] [data-fh-tone] { --fh-tone: var(--fh-color-text); }
+}

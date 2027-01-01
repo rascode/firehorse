@@ -61,7 +61,9 @@
       "motion",
       "focus",
       "target",
-      "screen-reader"
+      "screen-reader",
+      "card-colors",
+      "shadow"
     ],
     "element": [
       "button",
@@ -92,7 +94,16 @@
       "count",
       "photo",
       "drawing",
-      "hint"
+      "hint",
+      "wordmark",
+      "etching",
+      "rating",
+      "voice-wave",
+      "seal",
+      "signature",
+      "plate",
+      "menu-mark",
+      "bar-code"
     ],
     "group": [
       "choice-group",
@@ -110,7 +121,14 @@
       "setting-row",
       "title-bar",
       "share-bar",
-      "action-row"
+      "action-row",
+      "joined-buttons",
+      "access-picker",
+      "photo-steps",
+      "photo-field",
+      "price-line",
+      "pay-ways",
+      "slider-row"
     ],
     "component": [
       "sidebar",

@@ -1,0 +1,18 @@
+{
+  "id": "joined-buttons",
+  "code": "JBT",
+  "level": "group",
+  "name": "Joined buttons",
+  "plain": "Two buttons that share one gray pill and stay two buttons. Example: \"Book a call\" and the menu mark at the top right of a website.",
+  "agent": "React: <JoinedButtons label=\"Main actions\"><Button go=\"up\" size=\"lg\">Book a call</Button><MenuMark … /></JoinedButtons>. Two, never three. The first is the main action.",
+  "a11y": {
+    "grouping-label": "role group with an aria-label.",
+    "keyboard-order": "In the order they are read.",
+    "error-association": "No errors: nothing here is typed."
+  },
+  "classes": [
+    "fh-joined-buttons"
+  ],
+  "tokens": {},
+  "css": "src/group/joined-buttons.css"
+}

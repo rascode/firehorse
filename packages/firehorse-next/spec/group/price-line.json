@@ -1,0 +1,20 @@
+{
+  "id": "price-line",
+  "code": "PRL",
+  "level": "group",
+  "name": "Price line",
+  "plain": "One large price with how often it is paid. Example: \"$1,495\" beside \"every month, draft price\".",
+  "agent": "React: <PriceLine price=\"$1,495\" period=\"every month\" note=\"Draft price\" size=\"lg\" />. The number is a string, already written out. Say \"Draft price\" until it is final. size lg is for a price card, xl for a page about one thing.",
+  "a11y": {
+    "grouping-label": "The price and its period read as one sentence.",
+    "keyboard-order": "Not interactive.",
+    "error-association": "No errors: nothing here is typed."
+  },
+  "classes": [
+    "fh-price-line",
+    "fh-price-line__price",
+    "fh-price-line__words"
+  ],
+  "tokens": {},
+  "css": "src/group/price-line.css"
+}

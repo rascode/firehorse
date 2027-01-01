@@ -1,0 +1,23 @@
+{
+  "id": "wordmark",
+  "code": "WMK",
+  "level": "element",
+  "name": "Wordmark",
+  "plain": "A name drawn as art, or the small mark that goes with it. Example: a product name in heavy capitals across the top of a page, and the same name small in the footer.",
+  "agent": "React: <Wordmark label=\"Name\" art={svg} size=\"sm|lg|xl|fill\" />. art is the inside-out svg text with currentColor, kept in the page's own repository: this library is public and holds no logo. Use mark for a square sign beside it.",
+  "a11y": {
+    "name": "aria-label holds the name as people say it.",
+    "role": "role img.",
+    "keyboard": "Not interactive.",
+    "focus-visible": "Shows the shared focus ring when it can be reached; never outline: none.",
+    "target-size": "Not a target.",
+    "state-not-by-color-alone": "Its words or its spoken name say the same thing."
+  },
+  "classes": [
+    "fh-wordmark",
+    "fh-wordmark__art",
+    "fh-wordmark__mark"
+  ],
+  "tokens": {},
+  "css": "src/element/wordmark.css"
+}

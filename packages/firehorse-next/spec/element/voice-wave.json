@@ -1,0 +1,21 @@
+{
+  "id": "voice-wave",
+  "code": "WAV",
+  "level": "element",
+  "name": "Voice wave",
+  "plain": "A row of thin colored bars that stand for a voice. They move while someone speaks. Example: the bars beside \"Listening\" in a chat.",
+  "agent": "React: <VoiceWave live label=\"Reginald is speaking\" />. live makes it move; without a label it is decoration. Keep it beside words that say what is going on.",
+  "a11y": {
+    "name": "aria-label when it carries meaning, hidden when words beside it say it.",
+    "role": "role img, or aria-hidden.",
+    "keyboard": "Not interactive.",
+    "focus-visible": "Shows the shared focus ring when it can be reached; never outline: none.",
+    "target-size": "Not a target.",
+    "state-not-by-color-alone": "Its words or its spoken name say the same thing."
+  },
+  "classes": [
+    "fh-voice-wave"
+  ],
+  "tokens": {},
+  "css": "src/element/voice-wave.css"
+}

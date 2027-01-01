@@ -43,6 +43,14 @@
     "--fh-space-8": {
       "value": "2.5rem",
       "plain": "40px"
+    },
+    "--fh-space-9": {
+      "value": "4rem",
+      "plain": "64px: between parts of a website page on a phone"
+    },
+    "--fh-space-10": {
+      "value": "6rem",
+      "plain": "96px: between parts of a website page"
     }
   }
 }

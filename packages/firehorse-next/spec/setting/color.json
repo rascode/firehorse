@@ -3,7 +3,7 @@
   "level": "setting",
   "name": "Color",
   "plain": "The page, card and text colors, in a dark and a light version. Dark is the default, as in the canvas. Example: card text on a card is #f0f0f0 on #1b1b1a in dark.",
-  "agent": "Use only these custom properties for color. Never write a hex value in an element or group. Text goes on bg, surface or raised using text or muted. edge is the solid line around a control (3:1 needed); hairline is a decorative divider and carries no meaning. Set data-fh-tone=\"sky|green|amber|violet|red|pink\" on a piece to color it; the piece reads var(--fh-tone).",
+  "agent": "Use only these custom properties for color. Never write a hex value in an element or group. Text goes on bg, surface or raised using text or muted. edge is the solid line around a control (3:1 needed); hairline is a decorative divider and carries no meaning. Set data-fh-tone=\"sky|green|amber|violet|red|pink\" on a piece to color it; the piece reads var(--fh-tone). data-fh-ground=\"paper\" on a website page gives the warm off-white ground with white cards. data-fh-view=\"editorial\" with data-fh-theme=\"light\" is the gallery look: white paper, black ink, one deep red, almost square corners, large capital titles.",
   "a11y": {
     "contrast": "Every text pair in pairs is checked at 4.5:1 and every control edge at 3:1, in dark and light, by `npm run check`.",
     "scalable-units": "not applicable: colors have no size",
@@ -174,6 +174,21 @@
     "--fh-tone": {
       "value": "var(--fh-color-muted)",
       "plain": "The color of the nearest data-fh-tone. A piece reads this one name, so no piece keeps its own list of colors."
+    },
+    "--fh-color-paper": {
+      "dark": "#161616",
+      "light": "#f1f1ee",
+      "plain": "Ground of a website page that uses the paper look: warm off-white in light"
+    },
+    "--fh-color-paper-card": {
+      "dark": "#232323",
+      "light": "#ffffff",
+      "plain": "A card or a pill on the paper ground"
+    },
+    "--fh-color-paper-well": {
+      "dark": "#2a2a2a",
+      "light": "#e0e0db",
+      "plain": "A well on the paper ground, such as the pill that holds two joined buttons"
     }
   },
   "pairs": [
@@ -341,8 +356,46 @@
       "fg": "--fh-color-pink",
       "bg": "--fh-color-raised",
       "min": 4.5
+    },
+    {
+      "fg": "--fh-color-text",
+      "bg": "--fh-color-paper",
+      "min": 4.5
+    },
+    {
+      "fg": "--fh-color-muted",
+      "bg": "--fh-color-paper",
+      "min": 4.5
     }
   ],
   "css": "src/setting/color.css",
-  "classes": []
+  "classes": [],
+  "looks": {
+    "editorial": {
+      "--fh-color-bg": "#ffffff",
+      "--fh-color-surface": "#ececea",
+      "--fh-color-raised": "#ffffff",
+      "--fh-color-lifted": "#f3f2ee",
+      "--fh-color-panel": "#ececea",
+      "--fh-color-field": "#ffffff",
+      "--fh-color-text": "#1a1a1a",
+      "--fh-color-muted": "#6b6862",
+      "--fh-color-edge": "#1a1a1a",
+      "--fh-color-hairline": "rgba(26,26,26,.22)",
+      "--fh-color-field-edge": "rgba(26,26,26,.22)",
+      "--fh-fill-red": "#a30505",
+      "--fh-fill-rust": "#5a3f26",
+      "--fh-fill-ink": "#1d1d1b",
+      "--fh-on-fill-light": "#fffaf3",
+      "--fh-radius-control": "0.3125rem",
+      "--fh-radius-tile": "0.3125rem",
+      "--fh-radius-inner": "0.3125rem",
+      "--fh-radius-card": "0.5rem",
+      "--fh-radius-frame": "0.5rem",
+      "--fh-radius-slab": "0.5rem",
+      "--fh-focus-color": "#1a1a1a",
+      "--fh-duration-base": "250ms",
+      "--fh-duration-slow": "450ms"
+    }
+  }
 }

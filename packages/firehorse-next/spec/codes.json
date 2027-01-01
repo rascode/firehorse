@@ -883,6 +883,102 @@
       "aliases": [
         "site footer"
       ]
+    },
+    "WMK": {
+      "kind": "unit",
+      "name": "wordmark",
+      "plain": "Wordmark",
+      "aliases": []
+    },
+    "ETC": {
+      "kind": "unit",
+      "name": "etching",
+      "plain": "Etching",
+      "aliases": []
+    },
+    "RTG": {
+      "kind": "unit",
+      "name": "rating",
+      "plain": "Rating",
+      "aliases": []
+    },
+    "WAV": {
+      "kind": "unit",
+      "name": "voice-wave",
+      "plain": "Voice wave",
+      "aliases": []
+    },
+    "SEA": {
+      "kind": "unit",
+      "name": "seal",
+      "plain": "Seal",
+      "aliases": []
+    },
+    "SIG": {
+      "kind": "unit",
+      "name": "signature",
+      "plain": "Signature",
+      "aliases": []
+    },
+    "PLT": {
+      "kind": "unit",
+      "name": "plate",
+      "plain": "Plate",
+      "aliases": []
+    },
+    "MNM": {
+      "kind": "unit",
+      "name": "menu-mark",
+      "plain": "Menu mark",
+      "aliases": []
+    },
+    "BRC": {
+      "kind": "unit",
+      "name": "bar-code",
+      "plain": "Bar code",
+      "aliases": []
+    },
+    "JBT": {
+      "kind": "unit",
+      "name": "joined-buttons",
+      "plain": "Joined buttons",
+      "aliases": []
+    },
+    "ACC": {
+      "kind": "unit",
+      "name": "access-picker",
+      "plain": "Access picker",
+      "aliases": []
+    },
+    "PST": {
+      "kind": "unit",
+      "name": "photo-steps",
+      "plain": "Photo steps",
+      "aliases": []
+    },
+    "PFD": {
+      "kind": "unit",
+      "name": "photo-field",
+      "plain": "Photo field",
+      "aliases": []
+    },
+    "PRL": {
+      "kind": "unit",
+      "name": "price-line",
+      "plain": "Price line",
+      "aliases": []
+    },
+    "PAY": {
+      "kind": "unit",
+      "name": "pay-ways",
+      "plain": "Ways to pay",
+      "aliases": []
+    },
+    "SLR": {
+      "kind": "unit",
+      "name": "slider-row",
+      "plain": "Slider row",
+      "aliases": []
     }
   },
   "units": {
@@ -1640,6 +1736,102 @@
       "family": "site-footer",
       "level": "section",
       "class": "fh-site-footer",
+      "accepts": {}
+    },
+    "WMK": {
+      "family": "wordmark",
+      "level": "element",
+      "class": "fh-wordmark",
+      "accepts": {}
+    },
+    "ETC": {
+      "family": "etching",
+      "level": "element",
+      "class": "fh-etching",
+      "accepts": {}
+    },
+    "RTG": {
+      "family": "rating",
+      "level": "element",
+      "class": "fh-rating",
+      "accepts": {}
+    },
+    "WAV": {
+      "family": "voice-wave",
+      "level": "element",
+      "class": "fh-voice-wave",
+      "accepts": {}
+    },
+    "SEA": {
+      "family": "seal",
+      "level": "element",
+      "class": "fh-seal",
+      "accepts": {}
+    },
+    "SIG": {
+      "family": "signature",
+      "level": "element",
+      "class": "fh-signature",
+      "accepts": {}
+    },
+    "PLT": {
+      "family": "plate",
+      "level": "element",
+      "class": "fh-plate",
+      "accepts": {}
+    },
+    "MNM": {
+      "family": "menu-mark",
+      "level": "element",
+      "class": "fh-menu-mark",
+      "accepts": {}
+    },
+    "BRC": {
+      "family": "bar-code",
+      "level": "element",
+      "class": "fh-bar-code",
+      "accepts": {}
+    },
+    "JBT": {
+      "family": "joined-buttons",
+      "level": "group",
+      "class": "fh-joined-buttons",
+      "accepts": {}
+    },
+    "ACC": {
+      "family": "access-picker",
+      "level": "group",
+      "class": "fh-access-picker",
+      "accepts": {}
+    },
+    "PST": {
+      "family": "photo-steps",
+      "level": "group",
+      "class": "fh-photo-steps",
+      "accepts": {}
+    },
+    "PFD": {
+      "family": "photo-field",
+      "level": "group",
+      "class": "fh-photo-field",
+      "accepts": {}
+    },
+    "PRL": {
+      "family": "price-line",
+      "level": "group",
+      "class": "fh-price-line",
+      "accepts": {}
+    },
+    "PAY": {
+      "family": "pay-ways",
+      "level": "group",
+      "class": "fh-pay-ways",
+      "accepts": {}
+    },
+    "SLR": {
+      "family": "slider-row",
+      "level": "group",
+      "class": "fh-slider-row",
       "accepts": {}
     }
   }

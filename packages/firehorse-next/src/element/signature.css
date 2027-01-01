@@ -1,0 +1,7 @@
+@layer fh.element {
+  .fh-signature { display: grid; margin: 0; font-family: var(--fh-font-sans); }
+  .fh-signature__line { display: flex; align-items: flex-end; min-block-size: 4.75rem; padding-block-end: var(--fh-space-2); border-block-end: 1px solid var(--fh-color-edge); font-size: var(--fh-text-md); color: var(--fh-color-muted); }
+  .fh-signature__line > img { display: block; block-size: 4.5rem; inline-size: auto; max-inline-size: 100%; }
+  .fh-signature__name { padding-block-start: var(--fh-space-2); font-size: var(--fh-text-xs); color: var(--fh-color-muted); }
+  [data-fh-theme="light"] .fh-signature__line > img[data-fh-ink="white"] { filter: invert(1); }
+}

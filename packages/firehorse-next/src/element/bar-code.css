@@ -1,0 +1,6 @@
+@layer fh.element {
+  .fh-bar-code { display: grid; justify-items: center; gap: var(--fh-space-2); font: var(--fh-weight-medium) var(--fh-text-2xs) / 1 var(--fh-font-mono); letter-spacing: 0.08em; color: var(--fh-color-muted); }
+  .fh-bar-code > svg { display: block; box-sizing: border-box; inline-size: 100%; block-size: 3.125rem; padding: var(--fh-space-2); border-radius: var(--fh-radius-control); background: var(--fh-color-logo-tile); fill: var(--fh-color-on-dot); shape-rendering: crispedges; }
+  .fh-bar-code[data-fh-shape="square"] { inline-size: 7rem; }
+  .fh-bar-code[data-fh-shape="square"] > svg { block-size: 7rem; }
+}

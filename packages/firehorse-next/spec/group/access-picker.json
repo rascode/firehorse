@@ -1,0 +1,20 @@
+{
+  "id": "access-picker",
+  "code": "ACC",
+  "level": "group",
+  "name": "Access picker",
+  "plain": "Three small ovals with an icon each: no access, can read, can manage. Only the chosen one shows its word. Example: the line \"Calendar\" with Can read chosen.",
+  "agent": "React: <AccessPicker label=\"Calendar\" name=\"calendar\" value=\"read\" onChange={…} />. Put one at the end of a row that names the thing. For other choices of two to four words use SegmentedControl.",
+  "a11y": {
+    "grouping-label": "A fieldset; its legend names the thing.",
+    "keyboard-order": "One stop; the arrow keys move between the three.",
+    "error-association": "No errors: nothing here is typed."
+  },
+  "classes": [
+    "fh-access-picker",
+    "fh-access-picker__item",
+    "fh-access-picker__word"
+  ],
+  "tokens": {},
+  "css": "src/group/access-picker.css"
+}

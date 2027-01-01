@@ -1,0 +1,22 @@
+{
+  "id": "slider-row",
+  "code": "SLR",
+  "level": "group",
+  "name": "Slider row",
+  "plain": "A setting with a slider: icon, name, what it is set to, and a word at each end. Example: \"Speed, 1.0 times\" from Slower to Faster.",
+  "agent": "React: <SliderRows items={[{ icon, tone, title, id, value, min, max, unit, ends }]} />. Inside a CardBlock, mixed with SettingRows when needed.",
+  "a11y": {
+    "grouping-label": "Each slider has its own label and says its value.",
+    "keyboard-order": "Top to bottom.",
+    "error-association": "No errors: nothing here is typed."
+  },
+  "classes": [
+    "fh-slider-row",
+    "fh-slider-row__ends",
+    "fh-slider-row__name",
+    "fh-slider-row__value",
+    "fh-slider-rows"
+  ],
+  "tokens": {},
+  "css": "src/group/slider-row.css"
+}

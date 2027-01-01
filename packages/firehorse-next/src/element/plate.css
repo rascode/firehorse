@@ -1,0 +1,5 @@
+@layer fh.element {
+  .fh-plate { display: inline-grid; justify-items: center; gap: 0.1875rem; padding: var(--fh-space-2) var(--fh-space-4); border: 1px solid var(--fh-color-edge); border-radius: var(--fh-radius-control); color: var(--fh-color-text); line-height: 1; }
+  .fh-plate__top { font: var(--fh-weight-medium) var(--fh-text-2xs) / 1 var(--fh-font-sans); color: var(--fh-color-muted); }
+  .fh-plate__word { font: var(--fh-weight-semibold) var(--fh-text-lg) / 1 var(--fh-font-mono); letter-spacing: 0.05em; }
+}

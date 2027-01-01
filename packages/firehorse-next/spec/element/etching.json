@@ -1,0 +1,21 @@
+{
+  "id": "etching",
+  "code": "ETC",
+  "level": "element",
+  "name": "Etching",
+  "plain": "A large line drawing for a colored card: a car, a key, a steering wheel. Example: a vacuum cleaner at the top of the first price card.",
+  "agent": "React: <Etching name=\"car\" />. It takes the color of the words around it. Thirteen smaller ones belong to data sets and models, such as map or parcel: <Etching name=\"map\" />. Never use one beside a photo of the same thing.",
+  "a11y": {
+    "name": "Decoration; the title beside it names the thing.",
+    "role": "aria-hidden svg.",
+    "keyboard": "Not interactive.",
+    "focus-visible": "Shows the shared focus ring when it can be reached; never outline: none.",
+    "target-size": "Not a target.",
+    "state-not-by-color-alone": "Its words or its spoken name say the same thing."
+  },
+  "classes": [
+    "fh-etching"
+  ],
+  "tokens": {},
+  "css": "src/element/etching.css"
+}

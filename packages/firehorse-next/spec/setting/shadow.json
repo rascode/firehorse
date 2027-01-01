@@ -1,0 +1,31 @@
+{
+  "id": "shadow",
+  "level": "setting",
+  "name": "Shadow",
+  "plain": "Three soft dark shadows for things that lie on top of each other on a light page. Each layer below has a smaller one. Example: an account bar over a product screen over two small cards.",
+  "agent": "Use shadow-1 for the lowest layer, shadow-2 for the middle and shadow-3 for the top. Only on the paper ground or over a picture; cards in Helm have no shadow. Never a white or glowing shadow.",
+  "a11y": {
+    "contrast": "Decoration only: every layer also has its own fill.",
+    "scalable-units": "Offsets are in rem.",
+    "reduced-motion": "not applicable",
+    "focus-visible": "not applicable",
+    "target-size": "not applicable"
+  },
+  "tokens": {
+    "--fh-shadow-1": {
+      "dark": "0 0.875rem 1.375rem -0.75rem rgba(0,0,0,.5)",
+      "light": "0 0.875rem 1.375rem -0.75rem rgba(12,15,30,.45)",
+      "plain": "Lowest layer"
+    },
+    "--fh-shadow-2": {
+      "dark": "0 2.125rem 2.75rem -1.5rem rgba(0,0,0,.55), 0 0.625rem 1rem -0.5rem rgba(0,0,0,.3)",
+      "light": "0 2.125rem 2.75rem -1.5rem rgba(12,15,30,.5), 0 0.625rem 1rem -0.5rem rgba(12,15,30,.28)",
+      "plain": "Middle layer"
+    },
+    "--fh-shadow-3": {
+      "dark": "0 3.875rem 5rem -2.75rem rgba(0,0,0,.65), 0 1.125rem 1.875rem -1.125rem rgba(0,0,0,.45)",
+      "light": "0 3.875rem 5rem -2.75rem rgba(12,15,30,.6), 0 1.125rem 1.875rem -1.125rem rgba(12,15,30,.4)",
+      "plain": "Top layer"
+    }
+  }
+}

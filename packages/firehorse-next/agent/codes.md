@@ -367,3 +367,51 @@ No version, size, shape, tone or option codes. Write `data-code="BNR"`.
 
 ## SFT Site footer (section, class fh-site-footer)
 No version, size, shape, tone or option codes. Write `data-code="SFT"`.
+
+## WMK Wordmark (element, class fh-wordmark)
+No version, size, shape, tone or option codes. Write `data-code="WMK"`.
+
+## ETC Etching (element, class fh-etching)
+No version, size, shape, tone or option codes. Write `data-code="ETC"`.
+
+## RTG Rating (element, class fh-rating)
+No version, size, shape, tone or option codes. Write `data-code="RTG"`.
+
+## WAV Voice wave (element, class fh-voice-wave)
+No version, size, shape, tone or option codes. Write `data-code="WAV"`.
+
+## SEA Seal (element, class fh-seal)
+No version, size, shape, tone or option codes. Write `data-code="SEA"`.
+
+## SIG Signature (element, class fh-signature)
+No version, size, shape, tone or option codes. Write `data-code="SIG"`.
+
+## PLT Plate (element, class fh-plate)
+No version, size, shape, tone or option codes. Write `data-code="PLT"`.
+
+## MNM Menu mark (element, class fh-menu-mark)
+No version, size, shape, tone or option codes. Write `data-code="MNM"`.
+
+## BRC Bar code (element, class fh-bar-code)
+No version, size, shape, tone or option codes. Write `data-code="BRC"`.
+
+## JBT Joined buttons (group, class fh-joined-buttons)
+No version, size, shape, tone or option codes. Write `data-code="JBT"`.
+
+## ACC Access picker (group, class fh-access-picker)
+No version, size, shape, tone or option codes. Write `data-code="ACC"`.
+
+## PST Photo steps (group, class fh-photo-steps)
+No version, size, shape, tone or option codes. Write `data-code="PST"`.
+
+## PFD Photo field (group, class fh-photo-field)
+No version, size, shape, tone or option codes. Write `data-code="PFD"`.
+
+## PRL Price line (group, class fh-price-line)
+No version, size, shape, tone or option codes. Write `data-code="PRL"`.
+
+## PAY Ways to pay (group, class fh-pay-ways)
+No version, size, shape, tone or option codes. Write `data-code="PAY"`.
+
+## SLR Slider row (group, class fh-slider-row)
+No version, size, shape, tone or option codes. Write `data-code="SLR"`.

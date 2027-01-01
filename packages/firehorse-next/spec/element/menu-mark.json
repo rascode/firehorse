@@ -1,0 +1,21 @@
+{
+  "id": "menu-mark",
+  "code": "MNM",
+  "level": "element",
+  "name": "Menu mark",
+  "plain": "Three lines of different length that open a menu, and turn into a cross while it is open. Example: the last button at the top right of a website.",
+  "agent": "React: <MenuMark open={open} onPress={() => setOpen(!open)} controls=\"menu\" />. One per page header. Inside JoinedButtons it gets the lighter face.",
+  "a11y": {
+    "name": "aria-label \"Open the menu\" or \"Close the menu\".",
+    "role": "A button with aria-expanded.",
+    "keyboard": "Enter and Space open and close it.",
+    "focus-visible": "Shows the shared focus ring when it can be reached; never outline: none.",
+    "target-size": "40px high, 44px on touch.",
+    "state-not-by-color-alone": "The lines turn into a cross and the name changes."
+  },
+  "classes": [
+    "fh-menu-mark"
+  ],
+  "tokens": {},
+  "css": "src/element/menu-mark.css"
+}
