@@ -1,0 +1,21 @@
+{
+  "id": "windshield",
+  "code": "WND",
+  "level": "component",
+  "name": "Windshield",
+  "plain": "The glass of a car with small certificates on it, the way a car wash leaves its sticker. Example: five stickers on one windshield.",
+  "agent": "React: <Windshield label=\"On the windshield\">{stickers}</Windshield>. Put <Certificate size=\"sm\"> in it, one to six. On a phone the glass goes and the stickers stand in one column.",
+  "a11y": {
+    "name": "A section named by label.",
+    "role": "section",
+    "keyboard": "Nothing here takes a press.",
+    "focus-management": "It never takes focus.",
+    "live-updates": "Nothing here updates while the page is open."
+  },
+  "classes": [
+    "fh-windshield",
+    "fh-windshield__all"
+  ],
+  "tokens": {},
+  "css": "src/component/windshield.css"
+}

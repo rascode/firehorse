@@ -1,0 +1,10 @@
+@layer fh.component {
+  .fh-fingerprint { display: grid; gap: var(--fh-space-2); padding: var(--fh-space-3); border-radius: var(--fh-radius-card); background: var(--fh-color-raised); color: var(--fh-color-text); font: var(--fh-text-sm) / 1.45 var(--fh-font-sans); }
+  .fh-fingerprint p { margin: 0; }
+  .fh-fingerprint__top { display: flex; align-items: center; justify-content: space-between; gap: var(--fh-space-3); padding: var(--fh-space-1) var(--fh-space-1) var(--fh-space-2); }
+  .fh-fingerprint .fh-fingerprint__kick, .fh-fingerprint__name { font-size: var(--fh-text-xs); color: var(--fh-color-muted); }
+  .fh-fingerprint__title { margin: 2px 0 0; font: var(--fh-weight-head) var(--fh-text-xl) / 1.15 var(--fh-font-head); letter-spacing: var(--fh-tracking-title); }
+  .fh-fingerprint__one { display: grid; gap: var(--fh-space-2); padding: 0.875rem; border-radius: var(--fh-radius-inner); background: var(--fh-color-surface); }
+  .fh-fingerprint__row { display: flex; align-items: center; gap: var(--fh-space-3); }
+  .fh-fingerprint__row > code { flex: 1; min-inline-size: 0; font: var(--fh-text-2xs) / 1.6 var(--fh-font-mono); overflow-wrap: anywhere; }
+}

@@ -1,0 +1,11 @@
+@layer fh.component {
+  .fh-countdown { display: flex; align-items: center; gap: var(--fh-space-6); font: var(--fh-text-xs) / 1.4 var(--fh-font-sans); color: var(--fh-color-muted); }
+  .fh-countdown p { margin: 0; }
+  .fh-countdown__big { font: var(--fh-weight-head) var(--fh-text-xl) / 1 var(--fh-font-head); letter-spacing: var(--fh-tracking-title); color: var(--fh-color-text); font-variant-numeric: tabular-nums; }
+  .fh-countdown small { font-size: var(--fh-text-xs); font-weight: 400; color: var(--fh-color-muted); }
+  .fh-countdown__words { display: grid; gap: var(--fh-space-1); min-inline-size: 0; }
+  .fh-countdown__words > .fh-actions { margin-block-start: var(--fh-space-3); }
+  .fh-countdown p.fh-countdown__ends { font: var(--fh-weight-head) var(--fh-text-lg) / 1.2 var(--fh-font-head); letter-spacing: var(--fh-tracking-title); color: var(--fh-color-text); }
+  .fh-countdown[data-fh-look="line"] { gap: var(--fh-space-2); margin: 0; }
+  .fh-countdown[data-fh-look="line"] > strong { font-weight: var(--fh-weight-semibold); color: var(--fh-color-text); font-variant-numeric: tabular-nums; }
+}

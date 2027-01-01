@@ -1,0 +1,33 @@
+{
+  "id": "medal",
+  "code": "MDL",
+  "level": "element",
+  "name": "Medal",
+  "plain": "A medal in metal for work that is finished and signed, with words around the edge. Its light follows the certificate it sits on. Example: \"Wax • Store model • Rascode certified\" in platinum.",
+  "agent": "React: <Medal words=\"Level 4 • Sample • Certified •\" metal=\"platinum\" dial={picture} />. Part the words with •. metal is platinum, rainbow, opal or gold, and gold is for VIP clients only. dial is a picture set inside it. For ink in place of metal use <Seal>.",
+  "a11y": {
+    "name": "The words around the edge, parted by commas.",
+    "role": "img",
+    "keyboard": "not applicable",
+    "focus-visible": "not applicable",
+    "target-size": "not applicable",
+    "state-not-by-color-alone": "The words name the level, so the metal is never the only sign."
+  },
+  "classes": [
+    "fh-icon",
+    "fh-medal",
+    "fh-medal__core",
+    "fh-medal__dial",
+    "fh-medal__edge",
+    "fh-medal__glint",
+    "fh-medal__rose",
+    "fh-medal__whole"
+  ],
+  "tokens": {
+    "--fh-medal-size": {
+      "value": "15.5rem",
+      "plain": "How wide the medal is"
+    }
+  },
+  "css": "src/element/medal.css"
+}

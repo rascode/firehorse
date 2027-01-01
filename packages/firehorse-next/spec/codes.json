@@ -1093,6 +1093,84 @@
       "name": "photo-viewer",
       "plain": "Photo viewer",
       "aliases": []
+    },
+    "MDL": {
+      "kind": "unit",
+      "name": "medal",
+      "plain": "Medal",
+      "aliases": []
+    },
+    "SMP": {
+      "kind": "unit",
+      "name": "stamp-row",
+      "plain": "Stamp row",
+      "aliases": []
+    },
+    "CER": {
+      "kind": "unit",
+      "name": "certificate",
+      "plain": "Certificate",
+      "aliases": []
+    },
+    "WND": {
+      "kind": "unit",
+      "name": "windshield",
+      "plain": "Windshield",
+      "aliases": []
+    },
+    "CLB": {
+      "kind": "unit",
+      "name": "climb",
+      "plain": "Climb",
+      "aliases": []
+    },
+    "SGN": {
+      "kind": "unit",
+      "name": "sign-off",
+      "plain": "Sign-off",
+      "aliases": []
+    },
+    "TRP": {
+      "kind": "unit",
+      "name": "trip-line",
+      "plain": "Trip line",
+      "aliases": []
+    },
+    "STN": {
+      "kind": "unit",
+      "name": "stations",
+      "plain": "Stations",
+      "aliases": []
+    },
+    "NXT": {
+      "kind": "unit",
+      "name": "next-things",
+      "plain": "Next things",
+      "aliases": []
+    },
+    "SPL": {
+      "kind": "unit",
+      "name": "stop-list",
+      "plain": "Stop list",
+      "aliases": []
+    },
+    "CDN": {
+      "kind": "unit",
+      "name": "countdown",
+      "plain": "Countdown",
+      "aliases": []
+    },
+    "PSH": {
+      "kind": "unit",
+      "name": "prompt-show",
+      "plain": "Prompt to show",
+      "aliases": []
+    },
+    "FPR": {
+      "kind": "unit",
+      "name": "fingerprint",
+      "plain": "Fingerprint check",
+      "aliases": []
     }
   },
   "units": {
@@ -2060,6 +2138,84 @@
       "family": "photo-viewer",
       "level": "component",
       "class": "fh-photo-viewer",
+      "accepts": {}
+    },
+    "MDL": {
+      "family": "medal",
+      "level": "element",
+      "class": "fh-medal",
+      "accepts": {}
+    },
+    "SMP": {
+      "family": "stamp-row",
+      "level": "group",
+      "class": "fh-stamp-row",
+      "accepts": {}
+    },
+    "CER": {
+      "family": "certificate",
+      "level": "component",
+      "class": "fh-certificate",
+      "accepts": {}
+    },
+    "WND": {
+      "family": "windshield",
+      "level": "component",
+      "class": "fh-windshield",
+      "accepts": {}
+    },
+    "CLB": {
+      "family": "climb",
+      "level": "component",
+      "class": "fh-climb",
+      "accepts": {}
+    },
+    "SGN": {
+      "family": "sign-off",
+      "level": "component",
+      "class": "fh-sign-off",
+      "accepts": {}
+    },
+    "TRP": {
+      "family": "trip-line",
+      "level": "group",
+      "class": "fh-trip-line",
+      "accepts": {}
+    },
+    "STN": {
+      "family": "stations",
+      "level": "component",
+      "class": "fh-stations",
+      "accepts": {}
+    },
+    "NXT": {
+      "family": "next-things",
+      "level": "group",
+      "class": "fh-next-things",
+      "accepts": {}
+    },
+    "SPL": {
+      "family": "stop-list",
+      "level": "component",
+      "class": "fh-stop-list",
+      "accepts": {}
+    },
+    "CDN": {
+      "family": "countdown",
+      "level": "component",
+      "class": "fh-countdown",
+      "accepts": {}
+    },
+    "PSH": {
+      "family": "prompt-show",
+      "level": "component",
+      "class": "fh-prompt-show",
+      "accepts": {}
+    },
+    "FPR": {
+      "family": "fingerprint",
+      "level": "component",
+      "class": "fh-fingerprint",
       "accepts": {}
     }
   }

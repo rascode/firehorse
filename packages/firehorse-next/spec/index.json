@@ -63,7 +63,8 @@
       "target",
       "screen-reader",
       "card-colors",
-      "shadow"
+      "shadow",
+      "metal"
     ],
     "element": [
       "button",
@@ -103,7 +104,8 @@
       "signature",
       "plate",
       "menu-mark",
-      "bar-code"
+      "bar-code",
+      "medal"
     ],
     "group": [
       "choice-group",
@@ -129,7 +131,10 @@
       "price-line",
       "pay-ways",
       "slider-row",
-      "photo-label"
+      "photo-label",
+      "stamp-row",
+      "trip-line",
+      "next-things"
     ],
     "component": [
       "sidebar",
@@ -194,7 +199,16 @@
       "ask-panel",
       "unfold",
       "photo-wall",
-      "photo-viewer"
+      "photo-viewer",
+      "certificate",
+      "windshield",
+      "climb",
+      "sign-off",
+      "stations",
+      "stop-list",
+      "countdown",
+      "prompt-show",
+      "fingerprint"
     ],
     "section": [
       "app-shell",

@@ -1,0 +1,33 @@
+{
+  "id": "stations",
+  "code": "STN",
+  "level": "component",
+  "name": "Stations",
+  "plain": "A ride through a car wash that shows where a piece of work is. Each station has a drawing, the car stands at the one being worked on, and a flag waits at the end. Example: \"At the brushes\", station 4 of 8.",
+  "agent": "React: <Stations id title text stations={[{ name, sub, art: \"soak\", state: \"done\" }]} end={{ name: \"Live\" }} plate crew />. art is soak, jets, bubbles, brushes, wax, mist, dryer or shine. One station is now, or none when the ride is over. Say what really happens at each one. On a narrow page it slides to the car.",
+  "a11y": {
+    "name": "Named by its title. Each stop says done, here now or ahead.",
+    "role": "section, ol, aria-current=\"step\".",
+    "keyboard": "The line takes focus, so the arrow keys slide it.",
+    "focus-management": "It never takes focus.",
+    "live-updates": "Nothing here updates while the page is open."
+  },
+  "classes": [
+    "fh-stations",
+    "fh-stations__art",
+    "fh-stations__bay",
+    "fh-stations__brush",
+    "fh-stations__kick",
+    "fh-stations__line",
+    "fh-stations__pin",
+    "fh-stations__rail",
+    "fh-stations__side",
+    "fh-stations__stop",
+    "fh-stations__suds",
+    "fh-stations__text",
+    "fh-stations__title",
+    "fh-stations__top"
+  ],
+  "tokens": {},
+  "css": "src/component/stations.css"
+}

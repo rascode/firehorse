@@ -1,0 +1,26 @@
+{
+  "id": "fingerprint",
+  "code": "FPR",
+  "level": "component",
+  "name": "Fingerprint check",
+  "plain": "A sentence and the long number made from it, so a person can check in any other tool that nothing changed. Example: \"It matches\", with the certificate’s sentence and your own.",
+  "agent": "React: <Fingerprint id title=\"It matches\" match items={[{ name: \"Your sentence\", text, print }]} />. print is the full SHA-256 of text, never shortened and never made up. It proves that words did not change, not that they are true.",
+  "a11y": {
+    "name": "Named by its title. Each Copy says which number it copies.",
+    "role": "article, native buttons.",
+    "keyboard": "Each Copy, top to bottom.",
+    "focus-management": "It never takes focus.",
+    "live-updates": "Copy says \"Copied\" in its own name."
+  },
+  "classes": [
+    "fh-fingerprint",
+    "fh-fingerprint__kick",
+    "fh-fingerprint__name",
+    "fh-fingerprint__one",
+    "fh-fingerprint__row",
+    "fh-fingerprint__title",
+    "fh-fingerprint__top"
+  ],
+  "tokens": {},
+  "css": "src/component/fingerprint.css"
+}

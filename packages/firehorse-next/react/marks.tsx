@@ -54,7 +54,8 @@ export function Seal({ words, state = "done", tone = "green", icon = "check", si
 export function Signature({ name, picture, note, ink = "white" }: { name: string; picture?: string; note?: string; ink?: "white" | "color" }) {
   return <figure className="fh-signature"><div className="fh-signature__line">{picture ? <img src={picture} alt={`Signed by ${name}`} data-fh-ink={ink} /> : "Sign here"}</div><figcaption className="fh-signature__name">{name}{note && `, ${note}`}</figcaption></figure>;
 }
-export function Plate({ top, children }: { top?: string; children: string }) { return <span className="fh-plate">{top && <span className="fh-plate__top">{top}</span>}<span className="fh-plate__word">{children}</span></span>; }
+/** line: both on one line, for the corner of a certificate. */
+export function Plate({ top, children, look }: { top?: string; children: string; look?: "line" }) { return <span className="fh-plate" data-fh-look={look}>{top && <span className="fh-plate__top">{top}</span>}<span className="fh-plate__word">{children}</span></span>; }
 export function MenuMark({ open, onPress, controls }: { open: boolean; onPress: () => void; controls?: string }) {
   return <button className="fh-menu-mark" type="button" aria-expanded={open} aria-controls={controls} aria-label={open ? "Close the menu" : "Open the menu"} onClick={onPress}><svg viewBox="0 0 28 16" aria-hidden="true"><line x1="2" y1="2" x2="26" y2="2" /><line x1="8" y1="8" x2="26" y2="8" /><line x1="2" y1="14" x2={open ? 26 : 18} y2="14" /></svg></button>;
 }

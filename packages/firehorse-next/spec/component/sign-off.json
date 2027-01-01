@@ -1,0 +1,31 @@
+{
+  "id": "sign-off",
+  "code": "SGN",
+  "level": "component",
+  "name": "Sign-off",
+  "plain": "The one place where a person puts their name under a piece of work. It waits with an empty line, and once signed it has the signature, a stamp, the checksum and the date. Example: \"The Store model needs your name\", then \"The Store model is approved\".",
+  "agent": "React: <SignOff title who sealWords counts brief={{ title, onOpen }} checksum={{ value, from }} signed={{ picture, on, iso }} actions />. The brief is required: nobody signs what they can not read in a minute. Counts are real. Buttons say \"Sign off\" and \"Ask for changes\". The checksum is the SHA-256 of the file it names.",
+  "a11y": {
+    "name": "Named by its title.",
+    "role": "article, native buttons and details.",
+    "keyboard": "The brief, the checksum, each Copy, then the buttons.",
+    "focus-management": "The brief gives focus back when it closes.",
+    "live-updates": "Copy says \"Copied\" in its own name."
+  },
+  "classes": [
+    "fh-sign-off",
+    "fh-sign-off__counts",
+    "fh-sign-off__kick",
+    "fh-sign-off__line",
+    "fh-sign-off__none",
+    "fh-sign-off__open",
+    "fh-sign-off__row",
+    "fh-sign-off__rows",
+    "fh-sign-off__seal",
+    "fh-sign-off__state",
+    "fh-sign-off__title",
+    "fh-sign-off__who"
+  ],
+  "tokens": {},
+  "css": "src/component/sign-off.css"
+}

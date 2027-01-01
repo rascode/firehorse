@@ -99,10 +99,10 @@ export function StepRing({ done, of, tone }: { done: number; of: number; tone?: 
   const line = (i: number) => { const a = (2 * Math.PI * i) / n + gap, b = (2 * Math.PI * (i + 1)) / n - gap; return n > 1 ? `M${at(a)}A10 10 0 ${b - a > Math.PI ? 1 : 0} 1 ${at(b)}` : "M11 1a10 10 0 1 1 0 20a10 10 0 1 1 0-20Z"; };
   return <span className="fh-step-ring" role="img" aria-label={of ? `${done} of ${of} steps done` : "No steps yet"} style={progressTone(tone)}><svg viewBox="0 0 22 22" aria-hidden="true">{Array.from({ length: n }, (_, i) => <path key={i} d={line(i)} data-on={i < done ? "" : undefined} />)}</svg>{full && <Icon name="check" />}</span>;
 }
-export function ProgressRing({ value, label, tone, children }: { value: number; label: string; tone?: Tone; children?: ReactNode }) {
+export function ProgressRing({ value, label, tone, children, size }: { value: number; label: string; tone?: Tone; children?: ReactNode; size?: "lg" }) {
   const round = 2 * Math.PI * 16;
   return (
-    <span className="fh-progress-ring" role="img" aria-label={label} style={progressTone(tone)}>
+    <span className="fh-progress-ring" data-fh-size={size} role="img" aria-label={label} style={progressTone(tone)}>
       <svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="16" /><circle cx="18" cy="18" r="16" strokeDasharray={`${(round * value) / 100} ${round}`} /></svg>
       <span>{children ?? `${value}%`}</span>
     </span>

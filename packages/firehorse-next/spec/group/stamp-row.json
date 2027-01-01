@@ -1,0 +1,21 @@
+{
+  "id": "stamp-row",
+  "code": "SMP",
+  "level": "group",
+  "name": "Stamp row",
+  "plain": "Small round stamps with a name under each, for a count that fills up over time. Example: twelve washes, one a month, with December stamped.",
+  "agent": "React: <StampRow title=\"12 washes\" note=\"1 stamped\" stamps={[{ name: \"Dec\", on: true }]} metal=\"rainbow\" linked />. Six in a row, or four when linked. Short names only. For steps of one job use ProgressSteps.",
+  "a11y": {
+    "grouping-label": "The title stands above the stamps, and each stamp says whether it is stamped.",
+    "keyboard-order": "Left to right, top to bottom.",
+    "error-association": "No errors: nothing here is typed."
+  },
+  "classes": [
+    "fh-stamp-row",
+    "fh-stamp-row__all",
+    "fh-stamp-row__stamp",
+    "fh-stamp-row__top"
+  ],
+  "tokens": {},
+  "css": "src/group/stamp-row.css"
+}

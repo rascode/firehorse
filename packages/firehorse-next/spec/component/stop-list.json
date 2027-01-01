@@ -1,0 +1,33 @@
+{
+  "id": "stop-list",
+  "code": "SPL",
+  "level": "component",
+  "name": "Stop list",
+  "plain": "Every stop of a longer job, one under the other on one line. A stop opens to show its parts, each with its own color, what came of it and a button. Example: \"Brushes, 2 of 5 clean\", open, with Links, Data sets, Life cycle, Rules and Access.",
+  "agent": "React: <StopList label=\"Stop by stop\" stops={[{ name, sub, icon, state, result, parts, swaps, note, open }]} />, inside a <Card>. Open only the stop it is at. Each part keeps one color wherever it shows. swaps shows old words that came off and ours in their place.",
+  "a11y": {
+    "name": "Each stop is a row that opens, named by the stop, its result and its state.",
+    "role": "ol, details and summary.",
+    "keyboard": "Each stop, then the buttons of the open one.",
+    "focus-management": "Focus stays on the row when it opens.",
+    "live-updates": "Nothing here updates while the page is open."
+  },
+  "classes": [
+    "fh-badge",
+    "fh-stop-list",
+    "fh-stop-list__bits",
+    "fh-stop-list__by",
+    "fh-stop-list__end",
+    "fh-stop-list__in",
+    "fh-stop-list__note",
+    "fh-stop-list__parts",
+    "fh-stop-list__pin",
+    "fh-stop-list__result",
+    "fh-stop-list__row",
+    "fh-stop-list__stop",
+    "fh-stop-list__swaps",
+    "fh-stop-list__words"
+  ],
+  "tokens": {},
+  "css": "src/component/stop-list.css"
+}

@@ -1,0 +1,25 @@
+@layer fh.component {
+  .fh-climb { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); margin: 0; padding: 0; list-style: none; font-family: var(--fh-font-sans); }
+  .fh-climb__step { position: relative; display: grid; align-content: start; padding-inline-end: var(--fh-space-4); }
+  .fh-climb__step:not(:last-child)::before { content: ""; position: absolute; inset-block-start: 0.8125rem; inset-inline: 2.25rem var(--fh-space-2); border-block-start: 2px solid var(--fh-color-edge); }
+  .fh-climb__step:has(+ [data-fh-material="later"])::before { border-block-start-style: dashed; }
+  .fh-climb__dot { box-sizing: border-box; inline-size: 1.75rem; block-size: 1.75rem; margin-block-end: var(--fh-space-4); border-radius: 50%; background: color-mix(in oklab, var(--fh-color-text) 62%, transparent); }
+  .fh-climb__step[data-fh-material="empty"] > .fh-climb__dot { border: 2px solid var(--fh-color-edge); background: none; }
+  .fh-climb__step[data-fh-material="later"] > .fh-climb__dot { border: 2px dashed var(--fh-color-edge); background: none; }
+  .fh-climb__step[data-fh-material="blue"] > .fh-climb__dot { background: var(--fh-color-sky); }
+  .fh-climb__step[data-fh-material="platinum"] > .fh-climb__dot { background: conic-gradient(from 40deg, var(--fh-metal-steel)); }
+  .fh-climb__step[data-fh-material="rainbow"] > .fh-climb__dot { background: conic-gradient(from 220deg, var(--fh-metal-rainbow)); }
+  .fh-climb__step[data-fh-material="opal"] > .fh-climb__dot { background: conic-gradient(from 220deg, var(--fh-metal-opal)); box-shadow: 0 0 0 2px var(--fh-color-bg), 0 0 0 0.25rem var(--fh-color-text); }
+  .fh-climb__step[data-fh-material="gold"] > .fh-climb__dot { background: conic-gradient(from 220deg, var(--fh-metal-gold)); }
+  .fh-climb__name { font-size: var(--fh-text-md); font-weight: var(--fh-weight-semibold); line-height: 1.75rem; }
+  .fh-climb__price { font: var(--fh-weight-head) var(--fh-text-title) / 1.2 var(--fh-font-head); letter-spacing: var(--fh-tracking-title); font-variant-numeric: tabular-nums; }
+  .fh-climb__note { margin-block-start: var(--fh-space-1); font-size: var(--fh-text-xs); line-height: 1.45; color: var(--fh-color-muted); text-wrap: pretty; }
+  @container (max-width: 60rem) {
+    .fh-climb { grid-auto-flow: row; grid-auto-columns: auto; }
+    .fh-climb__step { grid-template-columns: 1.75rem minmax(0, 1fr) auto; column-gap: 0.875rem; padding: 0 0 1.5rem; }
+    .fh-climb__dot { grid-row: 1 / span 2; margin: 0; }
+    .fh-climb__price { line-height: 1.75rem; }
+    .fh-climb__note { grid-column: 2 / -1; margin: 0; }
+    .fh-climb__step:not(:last-child)::before { inset: 2.125rem auto 0.375rem 0.8125rem; border-block-start: 0; border-inline-start: 2px solid var(--fh-color-edge); }
+  }
+}

@@ -15,12 +15,12 @@
   },
   "classes": [
     "fh-progress",
-    "fh-progress-steps",
     "fh-progress-note",
     "fh-progress-note__line",
-    "fh-step-ring",
     "fh-progress-ring",
+    "fh-progress-steps",
     "fh-progress-uprights",
+    "fh-step-ring",
     "fh-used",
     "fh-used__pair"
   ],

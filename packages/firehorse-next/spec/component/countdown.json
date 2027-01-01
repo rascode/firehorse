@@ -1,0 +1,24 @@
+{
+  "id": "countdown",
+  "code": "CDN",
+  "level": "component",
+  "name": "Countdown",
+  "plain": "Time that is left, as a ring with the minutes in it, beside the time it ends. It turns amber for the last five minutes. Example: \"18 min left of 30, ends at 2:34 PM\", with + 15 min and End now.",
+  "agent": "React: <Countdown ends=\"2:34 PM\" iso={end} of={30} note=\"Started at 2:04 PM\" actions />. With iso it counts by itself and calls onEnd. left holds it still, for a picture or a pause. look=\"line\" is one line for the top of a phone. Only for time that really runs out, never to hurry a buyer.",
+  "a11y": {
+    "name": "The ring says how many minutes are left of how many.",
+    "role": "img for the ring, native buttons.",
+    "keyboard": "The buttons only.",
+    "focus-management": "It never takes focus.",
+    "live-updates": "Says the time left at five minutes, at one and at the end, politely."
+  },
+  "classes": [
+    "fh-actions",
+    "fh-countdown",
+    "fh-countdown__big",
+    "fh-countdown__ends",
+    "fh-countdown__words"
+  ],
+  "tokens": {},
+  "css": "src/component/countdown.css"
+}

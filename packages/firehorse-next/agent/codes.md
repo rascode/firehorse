@@ -472,3 +472,42 @@ No version, size, shape, tone or option codes. Write `data-code="PHW"`.
 
 ## PHV Photo viewer (component, class fh-photo-viewer)
 No version, size, shape, tone or option codes. Write `data-code="PHV"`.
+
+## MDL Medal (element, class fh-medal)
+No version, size, shape, tone or option codes. Write `data-code="MDL"`.
+
+## SMP Stamp row (group, class fh-stamp-row)
+No version, size, shape, tone or option codes. Write `data-code="SMP"`.
+
+## CER Certificate (component, class fh-certificate)
+No version, size, shape, tone or option codes. Write `data-code="CER"`.
+
+## WND Windshield (component, class fh-windshield)
+No version, size, shape, tone or option codes. Write `data-code="WND"`.
+
+## CLB Climb (component, class fh-climb)
+No version, size, shape, tone or option codes. Write `data-code="CLB"`.
+
+## SGN Sign-off (component, class fh-sign-off)
+No version, size, shape, tone or option codes. Write `data-code="SGN"`.
+
+## TRP Trip line (group, class fh-trip-line)
+No version, size, shape, tone or option codes. Write `data-code="TRP"`.
+
+## STN Stations (component, class fh-stations)
+No version, size, shape, tone or option codes. Write `data-code="STN"`.
+
+## NXT Next things (group, class fh-next-things)
+No version, size, shape, tone or option codes. Write `data-code="NXT"`.
+
+## SPL Stop list (component, class fh-stop-list)
+No version, size, shape, tone or option codes. Write `data-code="SPL"`.
+
+## CDN Countdown (component, class fh-countdown)
+No version, size, shape, tone or option codes. Write `data-code="CDN"`.
+
+## PSH Prompt to show (component, class fh-prompt-show)
+No version, size, shape, tone or option codes. Write `data-code="PSH"`.
+
+## FPR Fingerprint check (component, class fh-fingerprint)
+No version, size, shape, tone or option codes. Write `data-code="FPR"`.
