@@ -471,17 +471,54 @@
     --fh-label-case: none;
     --fh-tracking-display: -0.03em;
   }
+  [data-fh-view="rascode"] {
+    --fh-color-bg: #e4e4e0;
+    --fh-color-surface: #d8d8d4;
+    --fh-color-raised: #ecebe7;
+    --fh-color-lifted: #f1f0ec;
+    --fh-color-panel: #d8d8d4;
+    --fh-color-field: #f1f0ec;
+    --fh-color-float: #e6dccb;
+    --fh-color-soft: rgba(22,22,22,.05);
+    --fh-color-text: #161616;
+    --fh-color-muted: #4d4d48;
+    --fh-color-edge: #6b6b66;
+    --fh-color-hairline: rgba(22,22,22,.16);
+    --fh-color-field-edge: #6b6b66;
+    --fh-color-card-edge: rgba(22,22,22,.14);
+    --fh-color-sky: #075985;
+    --fh-color-green: #166534;
+    --fh-color-amber: #7c4a03;
+    --fh-color-violet: #6b21a8;
+    --fh-color-red: #991b1b;
+    --fh-color-pink: #9d174d;
+    --fh-focus-color: #161616;
+    --fh-status-active: #15803d;
+    --fh-status-warning: #b45309;
+    --fh-check-done: #15803d;
+    --fh-chart-3: #15803d;
+    --fh-chart-4: #b45309;
+    --fh-code-key: #075985;
+    --fh-code-text: #166534;
+    --fh-code-number: #7c4a03;
+    --fh-code-yes: #9d174d;
+    --fh-level-setting: #075985;
+    --fh-level-group: #115e59;
+    --fh-level-component: #7c4a03;
+    --fh-level-section: #9a3412;
+    --fh-level-page: #3f6212;
+    --fh-ticket-paper: #d8d8d4;
+    --fh-ticket-well: #e4e4e0;
+    --fh-ticket-ahead: #c9c9c4;
+    --fh-ticket-wait: #c9c9c4;
+    --fh-ticket-soft: #4d4d48;
+    --fh-ticket-lead: #161616;
+    --fh-ticket-on-lead: #f1f0ec;
+    --fh-ticket-touch: #e6dccb;
+  }
   [data-fh-view="client"] {
     --fh-label-case: none;
     --fh-tracking-label: 0;
-  }
-  [data-fh-view="rascode"] {
-    --fh-ticket-paper: #e0e0db;
-    --fh-ticket-well: #f1f1ee;
-    --fh-ticket-wait: #d6d6d6;
-    --fh-ticket-lead: #161616;
-    --fh-ticket-on-lead: #f0f0f0;
-    --fh-ticket-touch: #e6dccb;
   }
   @media (prefers-reduced-motion: reduce) {
     :root {
@@ -828,6 +865,8 @@
   .fh-used { display: grid; gap: var(--fh-space-3); font: var(--fh-text-xs) / 1.3 var(--fh-font-sans); color: var(--fh-color-muted); }
   .fh-used__pair { display: flex; align-items: baseline; justify-content: space-between; gap: var(--fh-space-3); }
   .fh-used__pair > strong { font: var(--fh-weight-head) var(--fh-text-xl) / 1 var(--fh-font-head); letter-spacing: var(--fh-tracking-title); color: var(--fh-color-text); }
+  /* the Rascode look: every bar is painted in the Firehorse tones */
+  [data-fh-view="rascode"] :is(.fh-progress, .fh-progress-steps) { --fh-color-sky: var(--fh-dot-sky); --fh-color-green: var(--fh-dot-green); --fh-color-amber: var(--fh-dot-amber); --fh-color-violet: var(--fh-dot-violet); --fh-color-red: var(--fh-dot-red); --fh-color-pink: var(--fh-dot-pink); }
 }
 
 /* element/section-title */
@@ -2297,6 +2336,13 @@
   .fh-card[data-fh-version="goal"] > .fh-card__body { display: block; background: none; }
   .fh-card[data-fh-version="goal"] .fh-card__figure { font-size: var(--fh-text-2xl); line-height: 1; }
   .fh-card[data-fh-version="goal"] .fh-card__under { margin-block: var(--fh-space-6) var(--fh-space-2); }
+  /* the Rascode look: a card's bar is painted in its Firehorse tone */
+  [data-fh-view="rascode"] .fh-card[data-fh-tone="sky"] { --fh-progress-tone: var(--fh-dot-sky); }
+  [data-fh-view="rascode"] .fh-card[data-fh-tone="green"] { --fh-progress-tone: var(--fh-dot-green); }
+  [data-fh-view="rascode"] .fh-card[data-fh-tone="amber"] { --fh-progress-tone: var(--fh-dot-amber); }
+  [data-fh-view="rascode"] .fh-card[data-fh-tone="violet"] { --fh-progress-tone: var(--fh-dot-violet); }
+  [data-fh-view="rascode"] .fh-card[data-fh-tone="red"] { --fh-progress-tone: var(--fh-dot-red); }
+  [data-fh-view="rascode"] .fh-card[data-fh-tone="pink"] { --fh-progress-tone: var(--fh-dot-pink); }
 }
 
 /* component/tabs */

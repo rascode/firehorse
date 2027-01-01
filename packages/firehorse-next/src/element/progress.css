@@ -45,4 +45,6 @@
   .fh-used { display: grid; gap: var(--fh-space-3); font: var(--fh-text-xs) / 1.3 var(--fh-font-sans); color: var(--fh-color-muted); }
   .fh-used__pair { display: flex; align-items: baseline; justify-content: space-between; gap: var(--fh-space-3); }
   .fh-used__pair > strong { font: var(--fh-weight-head) var(--fh-text-xl) / 1 var(--fh-font-head); letter-spacing: var(--fh-tracking-title); color: var(--fh-color-text); }
+  /* the Rascode look: every bar is painted in the Firehorse tones */
+  [data-fh-view="rascode"] :is(.fh-progress, .fh-progress-steps) { --fh-color-sky: var(--fh-dot-sky); --fh-color-green: var(--fh-dot-green); --fh-color-amber: var(--fh-dot-amber); --fh-color-violet: var(--fh-dot-violet); --fh-color-red: var(--fh-dot-red); --fh-color-pink: var(--fh-dot-pink); }
 }

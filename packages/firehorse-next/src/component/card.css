@@ -112,4 +112,11 @@
   .fh-card[data-fh-version="goal"] > .fh-card__body { display: block; background: none; }
   .fh-card[data-fh-version="goal"] .fh-card__figure { font-size: var(--fh-text-2xl); line-height: 1; }
   .fh-card[data-fh-version="goal"] .fh-card__under { margin-block: var(--fh-space-6) var(--fh-space-2); }
+  /* the Rascode look: a card's bar is painted in its Firehorse tone */
+  [data-fh-view="rascode"] .fh-card[data-fh-tone="sky"] { --fh-progress-tone: var(--fh-dot-sky); }
+  [data-fh-view="rascode"] .fh-card[data-fh-tone="green"] { --fh-progress-tone: var(--fh-dot-green); }
+  [data-fh-view="rascode"] .fh-card[data-fh-tone="amber"] { --fh-progress-tone: var(--fh-dot-amber); }
+  [data-fh-view="rascode"] .fh-card[data-fh-tone="violet"] { --fh-progress-tone: var(--fh-dot-violet); }
+  [data-fh-view="rascode"] .fh-card[data-fh-tone="red"] { --fh-progress-tone: var(--fh-dot-red); }
+  [data-fh-view="rascode"] .fh-card[data-fh-tone="pink"] { --fh-progress-tone: var(--fh-dot-pink); }
 }
