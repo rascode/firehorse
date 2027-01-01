@@ -105,7 +105,9 @@
       "plate",
       "menu-mark",
       "bar-code",
-      "medal"
+      "medal",
+      "type-tag",
+      "data-chip"
     ],
     "group": [
       "choice-group",
@@ -134,7 +136,14 @@
       "photo-label",
       "stamp-row",
       "trip-line",
-      "next-things"
+      "next-things",
+      "field-list",
+      "data-row",
+      "data-field",
+      "relations",
+      "code-lines",
+      "manifest",
+      "file-list"
     ],
     "component": [
       "sidebar",
@@ -208,7 +217,17 @@
       "stop-list",
       "countdown",
       "prompt-show",
-      "fingerprint"
+      "fingerprint",
+      "data-card",
+      "data-picker",
+      "sheet",
+      "check-board",
+      "linked-cards",
+      "facet-grid",
+      "connector",
+      "operations",
+      "brief",
+      "code-card"
     ],
     "section": [
       "app-shell",

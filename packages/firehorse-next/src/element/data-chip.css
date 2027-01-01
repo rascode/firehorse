@@ -1,0 +1,9 @@
+@layer fh.element {
+  .fh-data-chip { display: inline-flex; align-items: center; gap: 0.4375rem; box-sizing: border-box; min-block-size: 1.625rem; padding-inline: 0.5625rem; border-radius: var(--fh-radius-pill); background: var(--fh-color-hairline); color: var(--fh-color-text); font: var(--fh-weight-medium) var(--fh-text-xs) / 1 var(--fh-font-sans); white-space: nowrap; }
+  .fh-data-chip > svg { flex: none; color: var(--fh-tone); }
+  .fh-data-chip > code { font: var(--fh-text-2xs) / 1 var(--fh-font-mono); color: var(--fh-color-muted); }
+  .fh-data-chip > button { display: grid; place-items: center; inline-size: 1.5rem; block-size: 1.5rem; margin-inline-end: -0.5rem; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--fh-color-muted); cursor: pointer; }
+  .fh-data-chip > button:hover { color: var(--fh-color-text); }
+  .fh-data-chip > button:focus-visible { outline: var(--fh-focus-width) solid var(--fh-focus-color); outline-offset: var(--fh-focus-offset); }
+  .fh-data-chip > button > svg { inline-size: 0.75rem; block-size: 0.75rem; }
+}

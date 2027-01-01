@@ -21,7 +21,7 @@
   .fh-stations__stop > * { grid-column: 1; }
   .fh-stations__stop > strong { grid-row: 3; }
   .fh-stations__stop > small { grid-row: 4; }
-  .fh-stations__stop::before, .fh-stations__stop::after { content: ""; position: absolute; grid-row: 2; align-self: center; block-size: var(--fh-progress-size); background: color-mix(in oklab, var(--fh-color-text) 16%, var(--fh-color-surface)); }
+  .fh-stations__stop::before, .fh-stations__stop::after { content: ""; position: absolute; grid-row: 2 / 3; inset-block: 0; margin-block: auto; block-size: var(--fh-progress-size); background: color-mix(in oklab, var(--fh-color-text) 16%, var(--fh-color-surface)); }
   .fh-stations__stop::before { inset-inline: 0 50%; }
   .fh-stations__stop::after { inset-inline: 50% 0; }
   .fh-stations__stop:first-child::before { inset-inline-start: 0.5rem; border-start-start-radius: var(--fh-radius-pill); border-end-start-radius: var(--fh-radius-pill); }

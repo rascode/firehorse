@@ -1,0 +1,10 @@
+@layer fh.group {
+  .fh-data-field { position: relative; display: flex; align-items: center; gap: var(--fh-space-2); box-sizing: border-box; min-block-size: 4rem; padding: var(--fh-space-2) 0.875rem var(--fh-space-2) var(--fh-space-2); border-radius: var(--fh-radius-inner); background: var(--fh-color-raised); color: var(--fh-color-muted); font: var(--fh-text-sm) / 1.3 var(--fh-font-sans); }
+  .fh-data-field__open { position: absolute; inset: 0; border: 0; border-radius: inherit; background: none; cursor: pointer; }
+  .fh-data-field__open:focus-visible { outline: var(--fh-focus-width) solid var(--fh-focus-color); outline-offset: var(--fh-focus-offset); }
+  .fh-data-field__now { flex: 1; display: flex; flex-wrap: wrap; align-items: center; gap: var(--fh-space-2); min-inline-size: 0; padding-inline-start: var(--fh-space-2); pointer-events: none; }
+  .fh-data-field__now button { position: relative; pointer-events: auto; }
+  .fh-data-field__now:has(> .fh-data-row) { padding: 0; }
+  .fh-data-field .fh-data-row { min-block-size: 3rem; padding: 0; }
+  .fh-data-field:hover { background: var(--fh-color-lifted); }
+}

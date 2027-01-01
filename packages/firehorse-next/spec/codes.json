@@ -1171,6 +1171,120 @@
       "name": "fingerprint",
       "plain": "Fingerprint check",
       "aliases": []
+    },
+    "TPG": {
+      "kind": "unit",
+      "name": "type-tag",
+      "plain": "Type tag",
+      "aliases": []
+    },
+    "FDL": {
+      "kind": "unit",
+      "name": "field-list",
+      "plain": "Field list",
+      "aliases": []
+    },
+    "DTC": {
+      "kind": "unit",
+      "name": "data-card",
+      "plain": "Data card",
+      "aliases": []
+    },
+    "DTR": {
+      "kind": "unit",
+      "name": "data-row",
+      "plain": "Data row",
+      "aliases": []
+    },
+    "DCH": {
+      "kind": "unit",
+      "name": "data-chip",
+      "plain": "Data chip",
+      "aliases": []
+    },
+    "DPK": {
+      "kind": "unit",
+      "name": "data-picker",
+      "plain": "Data picker",
+      "aliases": []
+    },
+    "DFD": {
+      "kind": "unit",
+      "name": "data-field",
+      "plain": "Data field",
+      "aliases": []
+    },
+    "SHT": {
+      "kind": "unit",
+      "name": "sheet",
+      "plain": "Sheet",
+      "aliases": []
+    },
+    "RLT": {
+      "kind": "unit",
+      "name": "relations",
+      "plain": "Relations",
+      "aliases": []
+    },
+    "CKB": {
+      "kind": "unit",
+      "name": "check-board",
+      "plain": "Check board",
+      "aliases": []
+    },
+    "LKC": {
+      "kind": "unit",
+      "name": "linked-cards",
+      "plain": "Linked cards",
+      "aliases": []
+    },
+    "FGR": {
+      "kind": "unit",
+      "name": "facet-grid",
+      "plain": "Facet grid",
+      "aliases": []
+    },
+    "CNV": {
+      "kind": "unit",
+      "name": "connector",
+      "plain": "Connector view",
+      "aliases": []
+    },
+    "OPR": {
+      "kind": "unit",
+      "name": "operations",
+      "plain": "Operations",
+      "aliases": []
+    },
+    "BRF": {
+      "kind": "unit",
+      "name": "brief",
+      "plain": "Brief",
+      "aliases": []
+    },
+    "CDL": {
+      "kind": "unit",
+      "name": "code-lines",
+      "plain": "Code lines",
+      "aliases": []
+    },
+    "CDC": {
+      "kind": "unit",
+      "name": "code-card",
+      "plain": "Code card",
+      "aliases": []
+    },
+    "MNF": {
+      "kind": "unit",
+      "name": "manifest",
+      "plain": "Manifest rows",
+      "aliases": []
+    },
+    "FLS": {
+      "kind": "unit",
+      "name": "file-list",
+      "plain": "File list",
+      "aliases": []
     }
   },
   "units": {
@@ -2216,6 +2330,120 @@
       "family": "fingerprint",
       "level": "component",
       "class": "fh-fingerprint",
+      "accepts": {}
+    },
+    "TPG": {
+      "family": "type-tag",
+      "level": "element",
+      "class": "fh-type-tag",
+      "accepts": {}
+    },
+    "FDL": {
+      "family": "field-list",
+      "level": "group",
+      "class": "fh-field-list",
+      "accepts": {}
+    },
+    "DTC": {
+      "family": "data-card",
+      "level": "component",
+      "class": "fh-data-card",
+      "accepts": {}
+    },
+    "DTR": {
+      "family": "data-row",
+      "level": "group",
+      "class": "fh-data-row",
+      "accepts": {}
+    },
+    "DCH": {
+      "family": "data-chip",
+      "level": "element",
+      "class": "fh-data-chip",
+      "accepts": {}
+    },
+    "DPK": {
+      "family": "data-picker",
+      "level": "component",
+      "class": "fh-data-picker",
+      "accepts": {}
+    },
+    "DFD": {
+      "family": "data-field",
+      "level": "group",
+      "class": "fh-data-field",
+      "accepts": {}
+    },
+    "SHT": {
+      "family": "sheet",
+      "level": "component",
+      "class": "fh-sheet",
+      "accepts": {}
+    },
+    "RLT": {
+      "family": "relations",
+      "level": "group",
+      "class": "fh-relations",
+      "accepts": {}
+    },
+    "CKB": {
+      "family": "check-board",
+      "level": "component",
+      "class": "fh-check-board",
+      "accepts": {}
+    },
+    "LKC": {
+      "family": "linked-cards",
+      "level": "component",
+      "class": "fh-linked-cards",
+      "accepts": {}
+    },
+    "FGR": {
+      "family": "facet-grid",
+      "level": "component",
+      "class": "fh-facet-grid",
+      "accepts": {}
+    },
+    "CNV": {
+      "family": "connector",
+      "level": "component",
+      "class": "fh-connector",
+      "accepts": {}
+    },
+    "OPR": {
+      "family": "operations",
+      "level": "component",
+      "class": "fh-operations",
+      "accepts": {}
+    },
+    "BRF": {
+      "family": "brief",
+      "level": "component",
+      "class": "fh-brief",
+      "accepts": {}
+    },
+    "CDL": {
+      "family": "code-lines",
+      "level": "group",
+      "class": "fh-code-lines",
+      "accepts": {}
+    },
+    "CDC": {
+      "family": "code-card",
+      "level": "component",
+      "class": "fh-code-card",
+      "accepts": {}
+    },
+    "MNF": {
+      "family": "manifest",
+      "level": "group",
+      "class": "fh-manifest",
+      "accepts": {}
+    },
+    "FLS": {
+      "family": "file-list",
+      "level": "group",
+      "class": "fh-file-list",
       "accepts": {}
     }
   }

@@ -1,0 +1,25 @@
+{
+  "id": "operations",
+  "code": "OPR",
+  "level": "component",
+  "name": "Operations",
+  "plain": "What can be done with a record, one line each: the permission it needs, the agent tool, the API address, whether an agent may do it alone, and whether it works today. Example: \"Create a product\" waits for a yes.",
+  "agent": "React: <Operations label items={[{ name, icon, needs: \"[read]\", tool, calls: [{ verb: \"GET\", path }], ask: { how: \"waits\", who }, today: { state: \"works\" } }]} />. Several calls in one tool stand under each other. Say \"None yet\" and \"Planned\" rather than leave a hole.",
+  "a11y": {
+    "name": "A region named by label.",
+    "role": "table with row and column headers.",
+    "keyboard": "The table takes focus, so the arrow keys slide it.",
+    "focus-management": "It never takes focus.",
+    "live-updates": "Nothing here updates while the page is open."
+  },
+  "classes": [
+    "fh-operations",
+    "fh-operations__ask",
+    "fh-operations__calls",
+    "fh-operations__name",
+    "fh-operations__none",
+    "fh-operations__yes"
+  ],
+  "tokens": {},
+  "css": "src/component/operations.css"
+}

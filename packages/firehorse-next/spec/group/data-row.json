@@ -1,0 +1,22 @@
+{
+  "id": "data-row",
+  "code": "DTR",
+  "level": "group",
+  "name": "Data row",
+  "plain": "A data set, a model or a schema on one line: its drawing, its name, its name in the code and the count. Example: \"Places\", 77,430 rows.",
+  "agent": "React: <DataRow {...subject} href /> or onPick and picked in a picker. Same subject as <DataCard>.",
+  "a11y": {
+    "grouping-label": "Named by its words.",
+    "keyboard-order": "One stop for each row that opens or picks.",
+    "error-association": "No errors: nothing here is typed."
+  },
+  "classes": [
+    "fh-data-row",
+    "fh-data-row__art",
+    "fh-data-row__count",
+    "fh-data-row__tick",
+    "fh-data-row__words"
+  ],
+  "tokens": {},
+  "css": "src/group/data-row.css"
+}

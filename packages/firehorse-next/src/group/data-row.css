@@ -1,0 +1,16 @@
+@layer fh.group {
+  .fh-data-row { display: flex; align-items: center; gap: var(--fh-space-3); box-sizing: border-box; inline-size: 100%; min-block-size: 4rem; padding: var(--fh-space-1) var(--fh-space-2); border: 0; border-radius: var(--fh-radius-inner); background: none; color: var(--fh-color-text); font: var(--fh-text-sm) / 1.3 var(--fh-font-sans); text-align: start; text-decoration: none; }
+  :is(a, button).fh-data-row { cursor: pointer; }
+  :is(a, button).fh-data-row:is(:hover, [aria-pressed="true"]) { background: var(--fh-color-float); }
+  .fh-data-row:focus-visible { outline: var(--fh-focus-width) solid var(--fh-focus-color); outline-offset: var(--fh-focus-offset); }
+  .fh-data-row__art { flex: none; display: grid; place-items: center; inline-size: 4.75rem; block-size: 3rem; overflow: hidden; border-radius: var(--fh-radius-control); background: color-mix(in oklab, var(--fh-tone, var(--fh-color-muted)) 12%, var(--fh-color-raised)); color: color-mix(in oklab, var(--fh-tone, var(--fh-color-muted)) 65%, var(--fh-color-muted)); }
+  .fh-data-row__art > svg { inline-size: 4.25rem; }
+  .fh-data-row__art > svg > path:first-child { display: none; }
+  .fh-data-row__words { flex: 1; display: grid; gap: 0.1875rem; min-inline-size: 0; }
+  .fh-data-row strong { font-weight: var(--fh-weight-semibold); }
+  .fh-data-row__words > code { overflow: hidden; text-overflow: ellipsis; font: var(--fh-text-xs) / 1.3 var(--fh-font-mono); color: var(--fh-color-muted); white-space: nowrap; }
+  .fh-data-row__count { display: grid; justify-items: end; gap: 0.1875rem; font-size: var(--fh-text-xs); color: var(--fh-color-muted); }
+  .fh-data-row__count > strong { font: var(--fh-weight-semibold) var(--fh-text-xs) / 1.3 var(--fh-font-mono); color: var(--fh-color-text); }
+  .fh-data-row__tick { flex: none; display: grid; place-items: center; inline-size: 1.375rem; block-size: 1.375rem; border-radius: 50%; color: var(--fh-on-fill-light); }
+  [aria-pressed="true"] > .fh-data-row__tick { background: var(--fh-fill-blue); }
+}

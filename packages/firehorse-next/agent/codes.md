@@ -511,3 +511,60 @@ No version, size, shape, tone or option codes. Write `data-code="PSH"`.
 
 ## FPR Fingerprint check (component, class fh-fingerprint)
 No version, size, shape, tone or option codes. Write `data-code="FPR"`.
+
+## TPG Type tag (element, class fh-type-tag)
+No version, size, shape, tone or option codes. Write `data-code="TPG"`.
+
+## FDL Field list (group, class fh-field-list)
+No version, size, shape, tone or option codes. Write `data-code="FDL"`.
+
+## DTC Data card (component, class fh-data-card)
+No version, size, shape, tone or option codes. Write `data-code="DTC"`.
+
+## DTR Data row (group, class fh-data-row)
+No version, size, shape, tone or option codes. Write `data-code="DTR"`.
+
+## DCH Data chip (element, class fh-data-chip)
+No version, size, shape, tone or option codes. Write `data-code="DCH"`.
+
+## DPK Data picker (component, class fh-data-picker)
+No version, size, shape, tone or option codes. Write `data-code="DPK"`.
+
+## DFD Data field (group, class fh-data-field)
+No version, size, shape, tone or option codes. Write `data-code="DFD"`.
+
+## SHT Sheet (component, class fh-sheet)
+No version, size, shape, tone or option codes. Write `data-code="SHT"`.
+
+## RLT Relations (group, class fh-relations)
+No version, size, shape, tone or option codes. Write `data-code="RLT"`.
+
+## CKB Check board (component, class fh-check-board)
+No version, size, shape, tone or option codes. Write `data-code="CKB"`.
+
+## LKC Linked cards (component, class fh-linked-cards)
+No version, size, shape, tone or option codes. Write `data-code="LKC"`.
+
+## FGR Facet grid (component, class fh-facet-grid)
+No version, size, shape, tone or option codes. Write `data-code="FGR"`.
+
+## CNV Connector view (component, class fh-connector)
+No version, size, shape, tone or option codes. Write `data-code="CNV"`.
+
+## OPR Operations (component, class fh-operations)
+No version, size, shape, tone or option codes. Write `data-code="OPR"`.
+
+## BRF Brief (component, class fh-brief)
+No version, size, shape, tone or option codes. Write `data-code="BRF"`.
+
+## CDL Code lines (group, class fh-code-lines)
+No version, size, shape, tone or option codes. Write `data-code="CDL"`.
+
+## CDC Code card (component, class fh-code-card)
+No version, size, shape, tone or option codes. Write `data-code="CDC"`.
+
+## MNF Manifest rows (group, class fh-manifest)
+No version, size, shape, tone or option codes. Write `data-code="MNF"`.
+
+## FLS File list (group, class fh-file-list)
+No version, size, shape, tone or option codes. Write `data-code="FLS"`.

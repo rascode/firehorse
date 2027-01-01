@@ -1,0 +1,22 @@
+{
+  "id": "file-list",
+  "code": "FLS",
+  "level": "group",
+  "name": "File list",
+  "plain": "Files that changed, one per line, with the lines that came in and went out. Example: \"store.yaml, +6, -1\".",
+  "agent": "React: <FileList label=\"What changed\" files={[{ name, added: 6, removed: 1, onOpen }]} />, inside a card.",
+  "a11y": {
+    "grouping-label": "label names the list; the counts are read in words.",
+    "keyboard-order": "One stop for each file.",
+    "error-association": "No errors: nothing here is typed."
+  },
+  "classes": [
+    "fh-file-list",
+    "fh-file-list__minus",
+    "fh-file-list__name",
+    "fh-file-list__plus",
+    "fh-file-list__row"
+  ],
+  "tokens": {},
+  "css": "src/group/file-list.css"
+}

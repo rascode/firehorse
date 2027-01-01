@@ -1,0 +1,29 @@
+{
+  "id": "sheet",
+  "code": "SHT",
+  "level": "component",
+  "name": "Sheet",
+  "plain": "One large sheet that shows one thing in full: a head with a few figures, then panels in rows. Example: the record type Product, with its own fields, what it points to and the parts it shares.",
+  "agent": "React: <Sheet id title sub icon figures><SheetRow cols={3}><SheetPanel title quiet>…</SheetPanel></SheetRow><SheetRow title=\"Parts it shares\" cols={4} flow>…</SheetRow></Sheet>. Three to five figures. flow packs panels of many heights. A panel holds one list or one table.",
+  "a11y": {
+    "name": "Named by its title; each panel has its own heading.",
+    "role": "section, ul.",
+    "keyboard": "Left to right, top to bottom.",
+    "focus-management": "It never takes focus.",
+    "live-updates": "Nothing here updates while the page is open."
+  },
+  "classes": [
+    "fh-sheet",
+    "fh-sheet__cap",
+    "fh-sheet__count",
+    "fh-sheet__figures",
+    "fh-sheet__head",
+    "fh-sheet__panel",
+    "fh-sheet__row",
+    "fh-sheet__title",
+    "fh-sheet__top",
+    "fh-sheet__words"
+  ],
+  "tokens": {},
+  "css": "src/component/sheet.css"
+}

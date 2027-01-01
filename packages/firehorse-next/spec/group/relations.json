@@ -1,0 +1,22 @@
+{
+  "id": "relations",
+  "code": "RLT",
+  "level": "group",
+  "name": "Relations",
+  "plain": "What a record links to, and what links to it, each as words that read as a sentence. Example: \"Store, is sold by, store_id, one\".",
+  "agent": "React: <RelationList label=\"Points to\" items={[{ name: \"Store\", icon: \"store\", says: \"is sold by\", field: \"store_id\" }]} />. many lists the names behind \"+6 items\". A link without words says \"No wording yet\".",
+  "a11y": {
+    "grouping-label": "label names the list.",
+    "keyboard-order": "Each row, then its button.",
+    "error-association": "No errors: nothing here is typed."
+  },
+  "classes": [
+    "fh-field-list__more",
+    "fh-relations",
+    "fh-relations__all",
+    "fh-relations__row",
+    "fh-relations__words"
+  ],
+  "tokens": {},
+  "css": "src/group/relations.css"
+}

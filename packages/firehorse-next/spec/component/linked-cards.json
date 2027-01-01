@@ -1,0 +1,26 @@
+{
+  "id": "linked-cards",
+  "code": "LKC",
+  "level": "component",
+  "name": "Linked cards",
+  "plain": "Models side by side with the words that link them, each with its fields in titled groups. The compact look closes the groups and leaves one icon for each field. Example: Store sells Product, Product has Product variant.",
+  "agent": "React: <LinkedCards label models={[{ name, icon, sub: \"23 fields\", link: { says: \"sells\", how: \"one to many\" }, groups }]} look=\"compact\" />. The link words make a full sentence with the two names. Two to four models; for more use <FacetGrid>.",
+  "a11y": {
+    "name": "label names the list; each model is a heading.",
+    "role": "ol, details and summary.",
+    "keyboard": "Each group that opens, in order.",
+    "focus-management": "Focus stays on the group when it opens.",
+    "live-updates": "Nothing here updates while the page is open."
+  },
+  "classes": [
+    "fh-linked-cards",
+    "fh-linked-cards__bits",
+    "fh-linked-cards__card",
+    "fh-linked-cards__checked",
+    "fh-linked-cards__group",
+    "fh-linked-cards__link",
+    "fh-linked-cards__top"
+  ],
+  "tokens": {},
+  "css": "src/component/linked-cards.css"
+}

@@ -1,0 +1,33 @@
+{
+  "id": "data-card",
+  "code": "DTC",
+  "level": "component",
+  "name": "Data card",
+  "plain": "One card for a data set, a model or a schema, in three sizes: a block of quiet color with a line drawing that runs off its edge, then the name, the name in the code and the count. Example: \"Places\", 77,430 rows, 11 fields.",
+  "agent": "React: <DataCard name code kind=\"Data set\" art=\"map\" icon=\"place\" tone=\"amber\" count={{ value: \"77,430\", of: \"rows\" }} fields href />. size=\"tile\" for a grid of many, size=\"banner\" at the top of its own page with about, mix and facts. One drawing for each subject; a subject without its own uses \"records\". Counts are real.",
+  "a11y": {
+    "name": "The name is a heading, and a link when it opens.",
+    "role": "article, ul and dl.",
+    "keyboard": "The name, then the links in its fields.",
+    "focus-management": "It never takes focus.",
+    "live-updates": "Nothing here updates while the page is open."
+  },
+  "classes": [
+    "fh-data-card",
+    "fh-data-card__about",
+    "fh-data-card__art",
+    "fh-data-card__body",
+    "fh-data-card__code",
+    "fh-data-card__draw",
+    "fh-data-card__facts",
+    "fh-data-card__foot",
+    "fh-data-card__kind",
+    "fh-data-card__list",
+    "fh-data-card__mix",
+    "fh-data-card__name",
+    "fh-data-card__nums",
+    "fh-data-card__title"
+  ],
+  "tokens": {},
+  "css": "src/component/data-card.css"
+}

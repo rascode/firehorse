@@ -1,0 +1,28 @@
+{
+  "id": "brief",
+  "code": "BRF",
+  "level": "component",
+  "name": "Brief",
+  "plain": "One minute of reading before a person signs: ready or not, what it is, the figures, what happens if they sign, what happens if they do not, and what could go wrong. Example: \"Not ready to sign, 7 of 14 checks have passed\".",
+  "agent": "React: <Brief id title text facts ready={{ yes: false, title, text, percent }} parts={[{ title, icon, cols: 4, points }]} actions full />. Order: ready, overview, the figures, if you sign, if you ask for changes, what could go wrong, then the link to the whole plan. Real counts only. It opens from the Brief row of a <SignOff>.",
+  "a11y": {
+    "name": "Named by its title; each part has a heading.",
+    "role": "article, sections, lists.",
+    "keyboard": "Links in the parts, then the two buttons.",
+    "focus-management": "When it opens in a dialog, the dialog holds focus.",
+    "live-updates": "Nothing here updates while the page is open."
+  },
+  "classes": [
+    "fh-brief",
+    "fh-brief__foot",
+    "fh-brief__part",
+    "fh-brief__parts",
+    "fh-brief__points",
+    "fh-brief__ready",
+    "fh-brief__title",
+    "fh-brief__top",
+    "fh-progress-note"
+  ],
+  "tokens": {},
+  "css": "src/component/brief.css"
+}

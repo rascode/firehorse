@@ -1,0 +1,21 @@
+{
+  "id": "code-lines",
+  "code": "CDL",
+  "level": "group",
+  "name": "Code lines",
+  "plain": "Lines of code with their numbers and six quiet colors. A line can be picked out, added, removed or marked as wrong. Example: line 10, where \"slugg\" should be \"slug\".",
+  "agent": "React: <CodeLines label=\"store.yaml\" language=\"yaml\" from={41} lines={[\"a: b\", { text: \"verb: belongs to\", mark: \"added\" }]} most={8} />. <RunLines> shows a command and what it said; <CodeWord> is code inside a sentence. Colors come from the code settings. Never show a real key: write $NAME.",
+  "a11y": {
+    "grouping-label": "A region named by label; marked lines say so before their words.",
+    "keyboard-order": "The block takes focus, so the arrow keys slide it.",
+    "error-association": "A wrong line is named in words beside the code, never only underlined."
+  },
+  "classes": [
+    "fh-code-lines",
+    "fh-code-lines__line",
+    "fh-code-lines__n",
+    "fh-code-lines__word"
+  ],
+  "tokens": {},
+  "css": "src/group/code-lines.css"
+}
