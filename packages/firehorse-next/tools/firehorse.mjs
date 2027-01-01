@@ -62,6 +62,21 @@ export function check() {
     results.push({ theme, fg: p.fg, bg: p.bg, ratio: +r.toFixed(2), min: p.min });
     if (r < p.min) errors.push(`${f.file}: ${theme} ${p.fg} ${fg} on ${p.bg} ${bg} is ${r.toFixed(2)}:1, needs ${p.min}:1`);
   }
+  // each look is checked on the theme it sits on: its own values first, then that theme's
+  const isHex = (v) => /^#[0-9a-fA-F]{3,6}$/.test(String(v ?? ""));
+  const lookThemes = Object.assign({}, ...families.map((f) => f.lookThemes ?? {}));
+  for (const [look, theme] of Object.entries(lookThemes)) {
+    const over = Object.assign({}, ...families.map((f) => f.looks?.[look] ?? {}));
+    if (!Object.keys(over).length) { errors.push(`lookThemes names "${look}", which no family defines`); continue; }
+    for (const f of families) for (const p of f.pairs ?? []) {
+      if (!(p.fg in over) && !(p.bg in over)) continue;
+      const fg = over[p.fg] ?? tokens[p.fg]?.[theme], bg = over[p.bg] ?? tokens[p.bg]?.[theme];
+      if (!isHex(fg) || !isHex(bg)) continue;
+      const r = ratio(fg, bg);
+      results.push({ theme: look, fg: p.fg, bg: p.bg, ratio: +r.toFixed(2), min: p.min });
+      if (r < p.min) errors.push(`${f.file}: look "${look}" ${p.fg} ${fg} on ${p.bg} ${bg} is ${r.toFixed(2)}:1, needs ${p.min}:1`);
+    }
+  }
   // hand-written CSS follows the rules
   for (const f of families.filter((x) => x.css)) {
     if (!existsSync(join(root, f.css))) { errors.push(`${f.file}: css file ${f.css} is missing`); continue; }

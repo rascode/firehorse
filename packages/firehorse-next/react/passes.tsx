@@ -5,6 +5,7 @@ import { Avatar, Badge, Button, Checkbox, Icon, Name, Progress, SegmentedControl
 import { CodeLines } from "./code";
 import { VoiceWave } from "./marks";
 import { FacePair, Tear, type KeyState } from "./tickets";
+import { WhoPicker, type WhoOption } from "./interactive";
 
 const art = (svg: string) => ({ __html: svg });
 type Css = React.CSSProperties;
@@ -34,12 +35,17 @@ export function PricingTicket({ id, label, mark, plans, adviser, note }: Pricing
 
 export type BayFact = { title: string; sub: string };
 export type Bay = { /** In the ring at the join. */ no: string; icon: IconName; tone: Tone; /** "Source", "Runs on" */ kick: string; title?: string; text?: string; facts?: BayFact[]; used?: { value: number; label: string }; state?: KeyState; /** Close to a limit: the bay turns gold. */ near?: boolean; action?: ReactNode };
-export type BayTicketProps = { id: string; lead: { title: string; text: string; kick?: string; icon?: IconName; tone?: Tone; /** In place of the icon. */ who?: Person & { actsFor?: Person }; state?: string; stateTone?: BadgeProps["tone"]; /** "No. 001 · Dec 2026" */ no?: string }; bays: Bay[]; label?: string };
+/** Who the agent works for, on a small warm-sand touch under the title; picking someone else calls onPick. */
+export type BayPrincipal = { label?: string; value: string; options: WhoOption[]; onPick: (value: string) => void; /** Open with the page. */ open?: boolean };
+export type BayTicketProps = { id: string; lead: { title: string; text: string; kick?: string; icon?: IconName; tone?: Tone; /** In place of the icon. */ who?: Person & { actsFor?: Person }; state?: string; stateTone?: BadgeProps["tone"]; /** "No. 001 · Dec 2026" */ no?: string; principal?: BayPrincipal }; bays: Bay[]; label?: string;
+  /** Show more and Show less: folded, each bay shows only its first fact. "closed" starts folded. */ fold?: "open" | "closed" };
 const says = { done: "Done", now: "Here now", ahead: "Not yet" } as const;
-export function BayTicket({ id, lead, bays, label = "Bays" }: BayTicketProps) {
+export function BayTicket({ id, lead, bays, label = "Bays", fold }: BayTicketProps) {
+  const [folded, setFolded] = useState(fold === "closed"), p = lead.principal, picked = p?.options.find((o) => o.value === p.value);
   const title = <>{lead.kick && <p className="fh-bay-ticket__kick">{lead.kick}</p>}<h3 className="fh-bay-ticket__title" id={id}>{lead.title}</h3><p>{lead.text}</p></>;
-  return <article className="fh-bay-ticket" data-fh-paper="" aria-labelledby={id}><div className="fh-bay-ticket__in" data-fh-bays={bays.length}><div className="fh-bay-ticket__lead" data-fh-tone={lead.tone}>{lead.who ? <div className="fh-bay-ticket__person"><FacePair agent={lead.who} person={lead.who.actsFor} size="lg" status={lead.who.status} /><div>{title}</div></div> : <>{lead.icon && <Icon name={lead.icon} tone={lead.tone} />}{title}</>}{(lead.no || lead.state) && <div className="fh-bay-ticket__foot">{lead.no && <span className="fh-bay-ticket__kick">{lead.no}</span>}{lead.state && <Badge tone={lead.stateTone}>{lead.state}</Badge>}</div>}</div>
-    <ol className="fh-bay-ticket__bays" aria-label={label}>{bays.map((b) => <li key={b.no} className="fh-bay-ticket__bay" data-fh-state={b.state} data-fh-near={b.near ? "" : undefined}><Tear>{b.no}</Tear><Tear way="down">{b.no}</Tear><div className="fh-bay-ticket__head"><Icon name={b.icon} tone={b.tone} /><span className="fh-sr-only">{b.no}. </span>{b.kick}{b.state && <span className="fh-bay-ticket__state">{b.state === "done" && <Icon name="check" />}<span className="fh-sr-only">{says[b.state]}</span></span>}</div>
+  const more = fold && <button className="fh-bay-ticket__more" type="button" aria-expanded={!folded} aria-controls={`${id}-bays`} onClick={() => setFolded(!folded)}><Icon name="down" />{folded ? "Show more" : "Show less"}</button>;
+  return <article className="fh-bay-ticket" data-fh-paper="" aria-labelledby={id}><div className="fh-bay-ticket__in" data-fh-bays={bays.length} data-fh-fold={folded ? "" : undefined}><div className="fh-bay-ticket__lead" data-fh-tone={lead.tone}>{lead.who ? <div className="fh-bay-ticket__person"><FacePair agent={lead.who} person={lead.who.actsFor} size="lg" status={lead.who.status} /><div>{title}</div></div> : <>{lead.icon && <Icon name={lead.icon} tone={lead.tone} />}{title}</>}{p && picked && <div className="fh-bay-ticket__principal"><WhoPicker label={p.label ?? "Principal"} value={p.value} who={picked.who} options={p.options} open={p.open} onPick={p.onPick} /></div>}{(lead.no || lead.state || more) && <div className="fh-bay-ticket__foot">{more}{lead.no && <span className="fh-bay-ticket__kick">{lead.no}</span>}{lead.state && <Badge tone={lead.stateTone}>{lead.state}</Badge>}</div>}</div>
+    <ol className="fh-bay-ticket__bays" id={`${id}-bays`} aria-label={label}>{bays.map((b) => <li key={b.no} className="fh-bay-ticket__bay" data-fh-state={b.state} data-fh-near={b.near ? "" : undefined}><Tear>{b.no}</Tear><Tear way="down">{b.no}</Tear><div className="fh-bay-ticket__head"><Icon name={b.icon} tone={b.tone} /><span className="fh-sr-only">{b.no}. </span>{b.kick}{b.state && <span className="fh-bay-ticket__state">{b.state === "done" && <Icon name="check" />}<span className="fh-sr-only">{says[b.state]}</span></span>}</div>
       {b.used && <Progress value={b.used.value} label={b.used.label} />}{b.title && <strong>{b.title}</strong>}{b.text && <p>{b.text}</p>}{b.facts && <ul className="fh-bay-ticket__facts">{b.facts.map((f) => <li key={f.title}><strong>{f.title}</strong><span>{f.sub}</span></li>)}</ul>}{b.action}</li>)}</ol></div></article>;
 }
 

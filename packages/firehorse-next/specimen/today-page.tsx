@@ -11,7 +11,7 @@ export const settings: F.RailItem[] = [{ name: "Settings", href: "#settings", ic
 export const act = (word: string, about: string, end: F.IconName, onPress?: () => void) => <F.Button look="soft" size="xs" end={end} label={`${word}: ${about}`} onPress={onPress}>{word}</F.Button>;
 const nothing = () => {};
 
-export function TodayPage({ media, theme }: { media: Media; theme?: "dark" | "light" }) {
+export function TodayPage({ media, theme, view }: { media: Media; theme?: "dark" | "light"; view?: F.View }) {
   const rascode = { name: "Rascode", photo: media.rascode }, ava = { name: "Ava", photo: media.ava }, eleanor = { name: "Eleanor", photo: media.eleanor };
   const reginald = { name: "Reginald", photo: media.reginald, status: "active" as const };
   const [over, setOver] = useState<"talk" | "invoices">();
@@ -20,7 +20,7 @@ export function TodayPage({ media, theme }: { media: Media; theme?: "dark" | "li
   const asks = [{ text: "What is due this week?", icon: "calendar" as const, tone: "sky" as const }, { text: "Summarize my inbox", icon: "mail" as const, tone: "violet" as const }];
 
   return (
-    <Overview theme={theme} home={{ name: "Helm", href: "#home", icon: "hash" }} areas={areas("Home")} settings={settings} trail={[{ name: "Helm", href: "#home" }, { name: "Today" }]}
+    <Overview theme={theme} view={view} home={{ name: "Helm", href: "#home", icon: "hash" }} areas={areas("Home")} settings={settings} trail={[{ name: "Helm", href: "#home" }, { name: "Today" }]}
       me={rascode} account={[{ name: "Your profile", onPress: nothing }, { name: "Sign out", onPress: nothing }]} onFind={nothing} ask={{ agent: reginald, onOpen: () => setOver("talk") }}
       over={<>
         <TalkPanel open={over === "talk"} onClose={() => setOver(undefined)} reading="Today" agent={reginald} me={rascode} turns={turns} onSend={send} onVoice={nothing} />

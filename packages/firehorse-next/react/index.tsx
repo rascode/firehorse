@@ -521,8 +521,10 @@ export function CoverCard({ title, href, drawing, tone, kind, kindIcon, facts, p
 
 /* ---------- sections ---------- */
 
+/** Which look a page wears: "client" for pages a client sees (no label is in capitals); "rascode" for Rascode's own look (soft grays, near black, tones as accents, warm sand in small touches), with theme="light". */
+export type View = "client" | "rascode";
 /** The frame around every page. `view="client"` is for pages a client sees: no label is in capitals. */
-export function AppShell({ rail, bar, children, aside, theme, view }: { rail: ReactNode; bar: ReactNode; children: ReactNode; aside?: ReactNode; theme?: "dark" | "light"; view?: "client" }) {
+export function AppShell({ rail, bar, children, aside, theme, view }: { rail: ReactNode; bar: ReactNode; children: ReactNode; aside?: ReactNode; theme?: "dark" | "light"; view?: View }) {
   return <div className="fh-app-shell" data-fh-theme={theme} data-fh-view={view}><a className="fh-app-shell__skip" href="#main">Skip to content</a><div className="fh-app-shell__side">{rail}</div><header className="fh-app-shell__bar">{bar}</header><main className="fh-app-shell__main" id="main" tabIndex={-1}>{children}</main>{aside && <div className="fh-app-shell__aside">{aside}</div>}</div>;
 }
 /** Opens the search that covers all of Helm. */

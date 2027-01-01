@@ -4,12 +4,12 @@
   "level": "component",
   "name": "Bay ticket",
   "plain": "A flow, a set of stages or an agent's setup as one long ticket: the first part holds the title, and each part after it is a bay with a numbered ring at the join. Example: Source, Load, Data set and Mapped to, with a check on the two that are done and the third in gold.",
-  "agent": "In React use <BayTicket id lead bays />. lead has a title and either an icon or a person with their state. A bay has a small label and either a title with one line, or a list of facts; state shows a check, a dashed ring or gray, and near turns a bay gold, such as spending close to its limit. Icons stand alone, never on a colored box. For a flow inside a plain card use Flow; use this where the flow is the main thing on the page.",
+  "agent": "In React use <BayTicket id lead bays fold? />. lead has a title and either an icon or a person with their state. A bay has a small label and either a title with one line, or a list of facts; state shows a check, a dashed ring or gray, and near turns a bay gold, such as spending close to its limit. Icons stand alone, never on a colored box. For a flow inside a plain card use Flow; use this where the flow is the main thing on the page. For an agent, lead.principal={ value, options, onPick } adds the principal picker (the person the agent works for) on a small warm-sand touch under the title. fold=\"closed\" starts with each bay showing only its first fact and a Show more button; fold=\"open\" starts open with Show less. Inside data-fh-view=\"rascode\" the lead is near black, the bays soft gray, each bay icon sits on its own tone, and a spending bar stays green even near its limit.",
   "a11y": {
     "name": "An article named by its title; each bay is an item that starts with its number.",
     "role": "An ordered list of bays.",
-    "keyboard": "Only the button a bay may hold.",
-    "focus-management": "not applicable",
+    "keyboard": "Show more and the principal picker are stops, then only the button a bay may hold. Escape closes the picker.",
+    "focus-management": "Focus stays on Show more when it is pressed; picking a principal returns focus to the picker.",
     "live-updates": "The state is said in words: \"Done\", \"Here now\", \"Not yet\"."
   },
   "classes": [
@@ -22,13 +22,18 @@
     "fh-bay-ticket__in",
     "fh-bay-ticket__kick",
     "fh-bay-ticket__lead",
+    "fh-bay-ticket__more",
     "fh-bay-ticket__person",
+    "fh-bay-ticket__principal",
     "fh-bay-ticket__state",
     "fh-bay-ticket__title",
     "fh-btn",
     "fh-progress",
     "fh-tear",
-    "fh-tear__ring"
+    "fh-tear__ring",
+    "fh-who-picker",
+    "fh-who-picker__box",
+    "fh-who-picker__button"
   ],
   "tokens": {},
   "css": "src/component/bay-ticket.css"

@@ -3,7 +3,7 @@
   "level": "setting",
   "name": "Ticket colors",
   "plain": "The paper, the ink and the grays of a ticket. Example: a cream ticket with black words and a blue band at its foot, the same in the dark and the light theme.",
-  "agent": "Put data-fh-paper on a piece that is paper: every piece inside then reads dark ink, its lines and its tones from these settings, in both themes. Put data-fh-key=\"sky|violet|green|amber|pink|red\" on a part to give it one key's tone as --fh-key. Use only these tones.",
+  "agent": "Put data-fh-paper on a piece that is paper: every piece inside then reads dark ink, its lines and its tones from these settings, in both themes. Put data-fh-key=\"sky|violet|green|amber|pink|red\" on a part to give it one key's tone as --fh-key. Use only these tones. In the Rascode look (data-fh-view=\"rascode\") the paper is soft gray, the lead of a long ticket is near black and the small touches are warm sand.",
   "a11y": {
     "contrast": "Ink on paper, on the gray of a step ahead and on every key tone is checked at 4.5:1 by `npm run check`.",
     "scalable-units": "not applicable: colors have no size",
@@ -41,6 +41,21 @@
       "dark": "#5f5a50",
       "light": "#5f5a50",
       "plain": "Small words and dashed lines on paper"
+    },
+    "--fh-ticket-lead": {
+      "dark": "#fff6e5",
+      "light": "#fff6e5",
+      "plain": "The first part of a long ticket, where its title is"
+    },
+    "--fh-ticket-on-lead": {
+      "dark": "#161616",
+      "light": "#161616",
+      "plain": "Words on the first part of a long ticket"
+    },
+    "--fh-ticket-touch": {
+      "dark": "#ece4d4",
+      "light": "#ece4d4",
+      "plain": "A small touch on paper: the principal picker and a stub"
     },
     "--fh-key": {
       "value": "var(--fh-dot-amber)",
@@ -122,7 +137,37 @@
       "fg": "--fh-ticket-soft",
       "bg": "--fh-ticket-now",
       "min": 4.5
+    },
+    {
+      "fg": "--fh-ticket-on-lead",
+      "bg": "--fh-ticket-lead",
+      "min": 4.5
+    },
+    {
+      "fg": "--fh-color-on-dot",
+      "bg": "--fh-ticket-touch",
+      "min": 4.5
+    },
+    {
+      "fg": "--fh-ticket-soft",
+      "bg": "--fh-ticket-touch",
+      "min": 4.5
     }
   ],
-  "css": "src/setting/ticket-colors.css"
+  "css": "src/setting/ticket-colors.css",
+  "looks": {
+    "rascode": {
+      "--fh-ticket-paper": "#d8d8d4",
+      "--fh-ticket-well": "#e4e4e0",
+      "--fh-ticket-ahead": "#c9c9c4",
+      "--fh-ticket-wait": "#c9c9c4",
+      "--fh-ticket-soft": "#4d4d48",
+      "--fh-ticket-lead": "#161616",
+      "--fh-ticket-on-lead": "#f1f0ec",
+      "--fh-ticket-touch": "#e6dccb"
+    }
+  },
+  "lookThemes": {
+    "rascode": "light"
+  }
 }

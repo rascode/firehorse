@@ -1,7 +1,7 @@
 "use client";
 // The page layouts. A page picks one, fills its named parts with library pieces and stops there: a layout has no part for anything else.
 import type { ComponentProps, ReactNode } from "react";
-import { AppShell, AskButton, Avatar, Badge, Button, Band, DataLine, EditBanner, FindButton, Icon, LeadCard, Loading, Notice, PageHeader, type PageHeaderProps, PageStack, Rail, State, Tabs, TopBar, type BadgeProps, type Fact, type IconName, type LeadCardProps, type Person, type RailItem, type Tone } from "./index";
+import { AppShell, AskButton, Avatar, Badge, Button, Band, DataLine, EditBanner, FindButton, Icon, LeadCard, Loading, Notice, PageHeader, type PageHeaderProps, PageStack, Rail, State, Tabs, TopBar, type BadgeProps, type Fact, type IconName, type LeadCardProps, type Person, type RailItem, type Tone, type View } from "./index";
 import { ProfilePicker } from "./interactive";
 import { Collection, type CollectionProps } from "./collection";
 import { Banner, NameOpening, SiteFooter, SiteHeader } from "./website";
@@ -14,7 +14,7 @@ export type FrameProps = {
   trail: { name: string; href?: string }[]; me: Person; account: { name: string; onPress: () => void }[];
   onFind?: () => void; ask?: { agent: Person; onOpen: () => void };
   /** SidePanel and TalkPanel go here. They open over the page. */ over?: ReactNode;
-  theme?: "dark" | "light"; view?: "client";
+  theme?: "dark" | "light"; view?: View;
 };
 export type PageHead = PageHeaderProps;
 export type PageTabs = { name: string; href: string; current?: boolean; count?: number }[];
@@ -80,7 +80,7 @@ export function Workspace({ title, sub, back, state, actions, tray, children, in
   );
 }
 
-export type FocusProps = { theme?: "dark" | "light"; view?: "client"; /** A photo, a few photos or one icon. */ mark?: ReactNode; title: string; text: string; /** Buttons, one field, or a short list to pick from. */ children: ReactNode; foot?: string; step?: { now: number; of: number } };
+export type FocusProps = { theme?: "dark" | "light"; view?: View; /** A photo, a few photos or one icon. */ mark?: ReactNode; title: string; text: string; /** Buttons, one field, or a short list to pick from. */ children: ReactNode; foot?: string; step?: { now: number; of: number } };
 /** One thing in the middle and nothing else to press: sign in, a first visit, an address that is not a page. */
 export function Focus({ theme, view, mark, title, text, children, foot, step }: FocusProps) {
   return <main className="fh-page-empty" data-fh-theme={theme} data-fh-view={view}><div className="fh-page-empty__body">{mark}<h1 className="fh-page-empty__title">{title}</h1><p className="fh-page-empty__text">{text}</p><div className="fh-page-empty__do">{children}</div></div><footer className="fh-page-empty__foot">{step ? <span className="fh-page-empty__steps" role="img" aria-label={`Step ${step.now} of ${step.of}`}>{Array.from({ length: step.of }, (_, n) => <i key={n} data-fh-on={n < step.now ? "" : undefined} />)}</span> : foot}</footer></main>;
