@@ -1,0 +1,39 @@
+{
+  "id": "connections",
+  "code": "cnx",
+  "level": "component",
+  "name": "Connections",
+  "plain": "Which systems the agents use, and what comes in and goes out of each. Example: Calendar, Google Calendar: busy times come in, booked visits go out.",
+  "agent": "React: <Connections label=\"Systems\" agents={…} rows={[{ id, name: \"Calendar\", sub: \"Google Calendar\", logo, lanes: [{ way: \"in\", what: \"Busy and open times\" }] }]} side={…} />. A lane that is off says so in words. chooses={…} opens details below when a row is picked.",
+  "a11y": {
+    "name": "Each row is named by the system; each lane is a sentence: system, comes in, what, agents.",
+    "role": "Native list; radio buttons when rows can be picked.",
+    "keyboard": "Arrow keys move between rows when they can be picked.",
+    "focus-management": "Focus stays on the row; its details open below.",
+    "live-updates": "Not live."
+  },
+  "classes": [
+    "fh-connections",
+    "fh-connections__side",
+    "fh-connections__list",
+    "fh-connections__row",
+    "fh-btn",
+    "fh-connections__lanes",
+    "fh-connections__lane",
+    "fh-connections__way",
+    "fh-connections__dots",
+    "fh-connections__go",
+    "fh-connections__faces",
+    "fh-connections__title",
+    "fh-connections__note",
+    "fh-connections__logos",
+    "fh-connections__what"
+  ],
+  "tokens": {
+    "--fh-connections-side": {
+      "value": "13.75rem",
+      "plain": "220px side block"
+    }
+  },
+  "css": "src/component/connections.css"
+}

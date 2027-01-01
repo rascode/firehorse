@@ -1,0 +1,21 @@
+{
+  "id": "next-things",
+  "code": "NXT",
+  "level": "group",
+  "name": "Next things",
+  "plain": "A strip with the two or three things that move the work on, each with its button. Example: \"Three things move Store to the wax\", then Link them, See, Run.",
+  "agent": "React: <NextThings id title items={[{ icon, tone, title, sub, action: <Button size=\"sm\" end=\"link\">Link them</Button> }]} />. At most three, in the order to do them. For a whole list of tasks use a list.",
+  "a11y": {
+    "grouping-label": "The title names the list.",
+    "keyboard-order": "Left to right; each button belongs to the words before it.",
+    "error-association": "No errors: nothing here is typed."
+  },
+  "classes": [
+    "fh-next-things",
+    "fh-next-things__all",
+    "fh-next-things__title",
+    "fh-next-things__words"
+  ],
+  "tokens": {},
+  "css": "src/group/next-things.css"
+}

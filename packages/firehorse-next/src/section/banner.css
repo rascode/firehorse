@@ -1,0 +1,49 @@
+@layer fh.section {
+  .fh-banner { container-type: inline-size; background: var(--fh-color-bg); font-family: var(--fh-font-sans); color: var(--fh-color-text); }
+  .fh-banner__grid { box-sizing: border-box; max-inline-size: 90rem; margin-inline: auto; display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); align-items: center; gap: 3.5rem; padding: 4.5rem var(--fh-space-7) 5rem; }
+  .fh-banner__words { display: grid; justify-items: start; gap: var(--fh-space-5); }
+  .fh-banner__title { margin: 0; font: var(--fh-weight-head) clamp(2.5rem, 6.2cqi, 5.25rem) / 0.95 var(--fh-font-head); letter-spacing: var(--fh-tracking-display); text-wrap: balance; }
+  .fh-banner__text { margin: 0; max-inline-size: 46ch; font-size: var(--fh-text-lg); line-height: 1.55; color: var(--fh-color-muted); text-wrap: pretty; }
+  .fh-banner__do { display: flex; flex-wrap: wrap; gap: var(--fh-space-3); }
+  .fh-banner__facts { padding-block-start: var(--fh-space-5); border-block-start: 1px dashed var(--fh-color-edge); }
+  .fh-banner__aside { min-inline-size: 0; text-align: start; }
+  /* a photo and a talk, side by side */
+  .fh-banner__aside:has(> * + *) { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr); gap: var(--fh-space-4); }
+  .fh-banner__aside:has(> * + *) > * { block-size: 30rem; }
+  .fh-banner[data-fh-look="center"] .fh-banner__grid { grid-template-columns: minmax(0, 1fr); gap: var(--fh-space-8); padding-block-end: 0; text-align: center; }
+  .fh-banner[data-fh-look="center"] .fh-banner__words { justify-items: center; }
+  .fh-banner[data-fh-look="center"] .fh-banner__do { justify-content: center; }
+  /* two people, the talk between them, and what it is about */
+  .fh-banner[data-fh-look="scene"] .fh-banner__grid { grid-template-columns: minmax(0, 1fr); gap: var(--fh-space-7); padding-block: 2.25rem 3rem; }
+  .fh-banner[data-fh-look="scene"] .fh-banner__words { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); align-items: end; gap: 2.5rem; }
+  .fh-banner[data-fh-look="scene"] .fh-banner__title { font-size: clamp(2.75rem, 5vw, 4.5rem); }
+  .fh-banner__lead { display: grid; justify-items: start; gap: var(--fh-space-5); }
+  .fh-banner__scene { display: grid; grid-template-columns: 25rem minmax(0, 1fr) 21.5rem; gap: var(--fh-space-3); padding: var(--fh-space-3); border-radius: 1.75rem; background: var(--fh-color-surface); }
+  .fh-banner__who { display: grid; grid-template-rows: auto 1fr; gap: var(--fh-space-3); min-inline-size: 0; }
+  .fh-banner__pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--fh-space-3); block-size: 21.25rem; }
+  .fh-banner__say { display: grid; align-content: start; gap: var(--fh-space-4); padding: var(--fh-space-6); border-radius: var(--fh-radius-frame); background: var(--fh-color-raised); }
+  .fh-banner__say-title { margin: 0; font: var(--fh-weight-head) 2.125rem / 1.02 var(--fh-font-head); letter-spacing: var(--fh-tracking-display); }
+  .fh-banner__say-title > span { display: block; }
+  .fh-banner__say-text { margin: 0; font-size: var(--fh-text-lg); line-height: 1.5; color: var(--fh-color-muted); text-wrap: pretty; }
+  .fh-banner__scene > [data-fh-look="window"] { block-size: auto; min-block-size: 36rem; max-block-size: 56rem; background: var(--fh-color-bg); }
+  .fh-banner__more { display: grid; grid-template-rows: auto 1fr; gap: var(--fh-space-3); min-inline-size: 0; }
+  @container (max-width: 80rem) { .fh-banner__scene { grid-template-columns: repeat(2, minmax(0, 1fr)); } .fh-banner__more { grid-column: 1 / -1; grid-template: none / minmax(0, 1fr); } }
+  @container (max-width: 52rem) { .fh-banner[data-fh-look="scene"] .fh-banner__words, .fh-banner__scene, .fh-banner__more { grid-template-columns: minmax(0, 1fr); } .fh-banner[data-fh-look="scene"] .fh-banner__words { gap: var(--fh-space-5); } }
+  @container (max-width: 36rem) { .fh-banner__pair { block-size: 14.75rem; } .fh-banner__scene { margin-inline: calc(-1 * var(--fh-space-2)); } }
+  @container (max-width: 60rem) { .fh-banner__grid { grid-template-columns: minmax(0, 1fr); gap: 2.25rem; padding-block: 2.75rem 3.25rem; } }
+  @container (max-width: 36rem) { .fh-banner__grid { padding-inline: var(--fh-space-5); } .fh-banner__words { gap: var(--fh-space-4); } .fh-banner__do { inline-size: 100%; } .fh-banner__do > * { flex: 1 1 auto; } .fh-banner__aside:has(> * + *) { grid-template-columns: minmax(0, 1fr); } .fh-banner__aside:has(> * + *) > * { block-size: 24rem; } }
+  /* done, and a card at the side */
+  .fh-banner__title { white-space: pre-line; }
+  .fh-banner__note { margin: 0; max-inline-size: 42ch; font-size: var(--fh-text-md); line-height: 1.5; color: var(--fh-color-muted); text-wrap: pretty; }
+  .fh-banner__done { display: grid; place-items: center; inline-size: 3.5rem; block-size: 3.5rem; border-radius: var(--fh-radius-pill); background: var(--fh-dot-green); color: black; }
+  .fh-banner__done > svg { inline-size: 1.625rem; block-size: 1.625rem; }
+  .fh-banner[data-fh-size="card"] .fh-banner__grid { grid-template-columns: minmax(0, 1fr) 26rem; }
+  .fh-banner[data-fh-size="card"] .fh-banner__aside { min-block-size: 26.25rem; display: grid; }
+  @container (max-width: 60rem) { .fh-banner[data-fh-size="card"] .fh-banner__grid { grid-template-columns: minmax(0, 1fr); } .fh-banner[data-fh-size="card"] .fh-banner__aside { max-inline-size: 26rem; inline-size: 100%; } }
+  .fh-banner[data-fh-look="split"] .fh-banner__grid { grid-template-columns: minmax(0, 1fr); padding-block: 4.5rem 0; }
+  .fh-banner[data-fh-look="split"] .fh-banner__words { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); align-items: end; gap: var(--fh-space-5) 2.5rem; }
+  @container (max-width: 48rem) { .fh-banner[data-fh-look="split"] .fh-banner__grid { padding-block-start: 2.5rem; } .fh-banner[data-fh-look="split"] .fh-banner__words { grid-template-columns: minmax(0, 1fr); } }
+  /* a photo as wide as a card */
+  .fh-banner[data-fh-size="card"] .fh-banner__title { font-size: clamp(2.5rem, 4.6cqi, 4rem); }
+  .fh-banner[data-fh-size="card"] .fh-banner__aside > [data-fh-size="fill"] { block-size: 26.25rem; }
+}

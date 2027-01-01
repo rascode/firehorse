@@ -1,0 +1,27 @@
+{
+  "id": "key-ring",
+  "code": "KRG",
+  "level": "component",
+  "name": "Key ring",
+  "plain": "Every connected app with its own key. Example: five app squares in a row, each with a small key at its corner, beside the line \"Lend the keys a job needs, never the whole ring.\"",
+  "agent": "In React use <KeyRing title text apps points />. Each app has a name, a tone and, where you may show it, its logo. points are two to four short facts on how lending works. Never say there is one single key. For the keys of one job use JobPass.",
+  "a11y": {
+    "name": "The title names the section; each app says its name and how many keys it has.",
+    "role": "A list of apps and a list of facts.",
+    "keyboard": "Nothing to press.",
+    "focus-management": "not applicable",
+    "live-updates": "not applicable"
+  },
+  "classes": [
+    "fh-key-ring",
+    "fh-key-ring__app",
+    "fh-key-ring__apps",
+    "fh-key-ring__points",
+    "fh-key-ring__tile",
+    "fh-key-ring__title",
+    "fh-key-ring__top",
+    "fh-key-ring__words"
+  ],
+  "tokens": {},
+  "css": "src/component/key-ring.css"
+}

@@ -1,0 +1,22 @@
+{
+  "id": "manifest",
+  "code": "MNF",
+  "level": "group",
+  "name": "Manifest rows",
+  "plain": "A file as rows a person can read: each name with its icon, and what it holds at the right. A row with more inside opens. Example: \"fields 8\", with store_id, name and slug under it.",
+  "agent": "React: <ManifestRows label rows={[{ name: \"slug\", icon: \"link\", must: true, holds: { kind: \"web name\" } }]} onPick />. Values are gray or white, never in code colors. Mostly you use <Manifest>, the card around it.",
+  "a11y": {
+    "grouping-label": "label names the list; a needed row says so.",
+    "keyboard-order": "Each row in order; rows inside a closed one are skipped.",
+    "error-association": "No errors: nothing here is typed."
+  },
+  "classes": [
+    "fh-manifest",
+    "fh-manifest__end",
+    "fh-manifest__name",
+    "fh-manifest__pictures",
+    "fh-manifest__row"
+  ],
+  "tokens": {},
+  "css": "src/group/manifest.css"
+}

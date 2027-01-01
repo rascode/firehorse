@@ -1,7 +1,11 @@
 @layer fh.element {
-  .fh-section-title { display: flex; align-items: center; gap: var(--fh-space-2); margin: 0; padding-block-end: var(--fh-space-3); border-block-end: 1px solid var(--fh-color-hairline); font-family: var(--fh-font-sans); font-size: var(--fh-text-lg); font-weight: var(--fh-weight-semibold); letter-spacing: var(--fh-tracking-title); color: var(--fh-color-text); }
+  .fh-section-title { display: flex; align-items: center; gap: var(--fh-space-2); margin: 0; min-block-size: 1.5rem; padding-block-end: var(--fh-space-3); border-block-end: 1px solid var(--fh-color-hairline); font-size: var(--fh-text-lg); line-height: var(--fh-leading-tight); color: var(--fh-color-text); font-family: var(--fh-font-head); font-weight: var(--fh-weight-head); letter-spacing: var(--fh-tracking-title); }
   .fh-section-title::before { content: ""; flex: none; inline-size: 0; block-size: 0; margin-inline-end: var(--fh-space-1); border-inline: 0.25rem solid transparent; border-block-start: 0.3125rem solid var(--fh-color-muted); }
   .fh-section-title[data-fh-static]::before { display: none; }
-  .fh-section-title__count { margin-inline-start: auto; min-inline-size: 1.5rem; min-block-size: 1.5rem; display: grid; place-items: center; padding: 0 var(--fh-space-2); box-sizing: border-box; border-radius: var(--fh-radius-control); background: var(--fh-color-lifted); font: var(--fh-weight-semibold) var(--fh-text-2xs) / 1 ui-monospace, "SF Mono", Menlo, monospace; text-align: center; color: var(--fh-section-tone, var(--fh-color-muted)); }
+  .fh-section-title__count { min-inline-size: 1.5rem; min-block-size: 1.5rem; display: grid; place-items: center; padding: 0 var(--fh-space-2); box-sizing: border-box; border-radius: var(--fh-radius-pill); background: var(--fh-color-hairline); font: var(--fh-weight-semibold) var(--fh-text-2xs) / 1 var(--fh-font-sans); letter-spacing: 0; color: var(--fh-section-tone); }
+  .fh-section-title > .fh-section-title__count { margin-inline-start: auto; }
+  .fh-section-title__key { display: flex; flex-wrap: wrap; gap: var(--fh-space-1) var(--fh-space-4); margin-inline-start: auto; font: 400 var(--fh-text-xs) / 1 var(--fh-font-sans); letter-spacing: 0; color: var(--fh-color-muted); }
+  .fh-section-title > .fh-section-title__key + .fh-section-title__count { margin-inline-start: var(--fh-space-2); }
   .fh-section-title[data-fh-size="sm"] { font-size: var(--fh-text-md); }
+  @container (max-width: 48rem) { .fh-section-title__key { display: none; } }
 }

@@ -1,0 +1,21 @@
+@layer fh.component {
+  .fh-tone-panel { container-type: inline-size; box-sizing: border-box; min-inline-size: 0; overflow: clip; border-radius: var(--fh-radius-slab); background: var(--fh-fill, var(--fh-color-raised)); color: var(--fh-color-text); font-family: var(--fh-font-sans); }
+  .fh-tone-panel__in { box-sizing: border-box; display: flex; flex-direction: column; gap: var(--fh-space-7); block-size: 100%; padding: clamp(var(--fh-space-5), 5cqi, 2.75rem); }
+  .fh-tone-panel__head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--fh-space-5) var(--fh-space-8); }
+  .fh-tone-panel__words { flex: 1 1 18rem; display: grid; justify-items: start; gap: var(--fh-space-4); min-inline-size: 0; }
+  .fh-tone-panel__title { margin: 0; font: var(--fh-weight-head) clamp(var(--fh-text-2xl), 8cqi, 3rem) / 1.03 var(--fh-font-head); letter-spacing: var(--fh-tracking-display); text-wrap: balance; white-space: pre-line; }
+  .fh-tone-panel[data-fh-size="sm"] .fh-tone-panel__title { font-size: var(--fh-text-figure); line-height: 1.08; }
+  .fh-tone-panel__text { margin: 0; max-inline-size: 34em; font-size: var(--fh-text-title); line-height: 1.45; color: var(--fh-color-muted); text-wrap: pretty; }
+  .fh-tone-panel[data-fh-size="sm"] .fh-tone-panel__text { font-size: var(--fh-text-lg); }
+  .fh-tone-panel[data-fh-size="sm"] .fh-tone-panel__words { gap: var(--fh-space-2); }
+  .fh-tone-panel__thing { min-inline-size: 0; margin-block: auto; color: var(--fh-color-text); }
+  .fh-tone-panel__note { margin: var(--fh-space-3) 0 0; font-size: var(--fh-text-md); color: var(--fh-color-muted); }
+  .fh-tone-panel__mark { display: block; min-inline-size: 0; }
+  .fh-tone-panel__mark > svg { display: block; inline-size: 100%; max-block-size: 26rem; }
+  .fh-tone-panel[data-fh-look="sunk"] > .fh-tone-panel__in { padding-block-end: 0; }
+  @container (min-width: 52rem) {
+    .fh-tone-panel[data-fh-look="split"] > .fh-tone-panel__in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr); align-items: center; gap: var(--fh-space-8); }
+    .fh-tone-panel[data-fh-look="split"]:has(> .fh-tone-panel__in > .fh-tone-panel__mark) > .fh-tone-panel__in { grid-template-columns: minmax(0, 0.72fr) minmax(0, 1fr); }
+    .fh-tone-panel__in > .fh-tone-panel__mark { grid-row: 1 / span 2; }
+  }
+}

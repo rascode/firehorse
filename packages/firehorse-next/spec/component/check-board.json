@@ -1,0 +1,29 @@
+{
+  "id": "check-board",
+  "code": "CKB",
+  "level": "component",
+  "name": "Check board",
+  "plain": "Every check on a piece of work, each with a color of its own in the bar and in the list, what it looks for, who ran it and how it came out. Example: 50 percent, 7 of 14 checks passed.",
+  "agent": "React: <CheckBoard id checks={[{ name, text, icon, state: \"passed\", by: { name, href, when } }]} last={…} action />. Keep the order: a check keeps its color everywhere. Never say passed for a check nobody ran. In a small view use <ProgressSteps>.",
+  "a11y": {
+    "name": "Named by its title. Each result is a word.",
+    "role": "section, lists.",
+    "keyboard": "The button, then the link in each check.",
+    "focus-management": "It never takes focus.",
+    "live-updates": "Nothing here updates while the page is open."
+  },
+  "classes": [
+    "fh-check-board",
+    "fh-check-board__all",
+    "fh-check-board__bar",
+    "fh-check-board__big",
+    "fh-check-board__by",
+    "fh-check-board__key",
+    "fh-check-board__result",
+    "fh-check-board__title",
+    "fh-check-board__top",
+    "fh-check-board__words"
+  ],
+  "tokens": {},
+  "css": "src/component/check-board.css"
+}

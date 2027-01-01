@@ -1,0 +1,24 @@
+{
+  "id": "remarks",
+  "code": "rmk",
+  "level": "component",
+  "name": "Remarks",
+  "plain": "What people wrote about one thing, each with a photo, a name and when. Example: Dana, 5 minutes ago: \"Use the new photo here.\"",
+  "agent": "React: <Remarks label=\"Notes\" items={[{ who, text, time, end }]} />. text takes plain words or a Markdown piece. RemarkThread adds the box to write in.",
+  "a11y": {
+    "name": "The list has a label; the photo is decorative because the name is beside it.",
+    "role": "An ordered list.",
+    "keyboard": "Nothing to press.",
+    "focus-management": "None.",
+    "live-updates": "Not live."
+  },
+  "classes": [
+    "fh-remarks",
+    "fh-remarks__one",
+    "fh-remarks__words",
+    "fh-remarks__by",
+    "fh-remarks__text"
+  ],
+  "tokens": {},
+  "css": "src/component/remarks.css"
+}

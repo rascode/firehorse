@@ -1,0 +1,34 @@
+@layer fh.component {
+  .fh-connector { display: grid; gap: var(--fh-space-2); min-inline-size: 0; padding: var(--fh-space-2); border-radius: var(--fh-radius-slab); background: var(--fh-color-surface); font: var(--fh-text-xs) / 1.4 var(--fh-font-sans); color: var(--fh-color-text); }
+  .fh-connector ul { margin: 0; padding: 0; list-style: none; }
+  .fh-connector p { margin: 0; color: var(--fh-color-muted); }
+  .fh-connector h3 { margin: 0; font: var(--fh-weight-head) var(--fh-text-md) / 1.25 var(--fh-font-head); letter-spacing: var(--fh-tracking-title); }
+  .fh-connector__all { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: var(--fh-space-2); }
+  .fh-connector__one, .fh-connector__table { min-inline-size: 0; padding: var(--fh-space-4) var(--fh-space-5); border-radius: var(--fh-radius-inner); background: var(--fh-color-raised); }
+  .fh-connector__one > header { display: flex; align-items: center; gap: var(--fh-space-3); padding-block-end: var(--fh-space-3); }
+  .fh-connector__one > header > img { inline-size: 1.5rem; block-size: 1.5rem; object-fit: contain; }
+  .fh-connector__one > header > svg { color: var(--fh-tone); }
+  .fh-connector__pairs > li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto minmax(0, 1fr); align-items: center; gap: 0.625rem; min-block-size: 2.75rem; border-block-start: 1px dashed var(--fh-color-hairline); font-size: var(--fh-text-sm); }
+  .fh-connector__pairs > li > svg { color: var(--fh-color-sky); }
+  .fh-connector__pairs > li > svg:last-of-type { color: var(--fh-tone); }
+  .fh-connector__way { display: inline-grid; color: var(--fh-tone); }
+  .fh-connector__sum { display: flex; justify-content: space-between; gap: var(--fh-space-3); padding-block: var(--fh-space-3) var(--fh-space-2); }
+  .fh-connector__sums { display: flex; gap: var(--fh-space-3); }
+  .fh-connector__sums > span { display: inline-flex; align-items: center; gap: var(--fh-space-1); }
+  .fh-connector__table { position: relative; overflow-x: auto; scrollbar-width: none; }
+  .fh-connector__table:focus-visible { outline: var(--fh-focus-width) solid var(--fh-focus-color); outline-offset: var(--fh-focus-offset); }
+  .fh-connector__table > table { inline-size: 100%; min-inline-size: 44rem; margin-block-start: var(--fh-space-3); border-collapse: separate; border-spacing: 0; }
+  .fh-connector__table > table { table-layout: fixed; }
+  .fh-connector__table :is(th, td) { block-size: 2.625rem; padding: var(--fh-space-1) var(--fh-space-3) var(--fh-space-1) 0; border-block-start: 1px dashed var(--fh-color-hairline); text-align: start; font-weight: normal; }
+  .fh-connector__table thead th { color: var(--fh-color-muted); font-weight: var(--fh-weight-medium); }
+  .fh-connector__table tbody th { white-space: nowrap; }
+  .fh-connector__table tbody th > svg { margin-inline-end: 0.625rem; vertical-align: -0.1875rem; color: var(--fh-tone, var(--fh-color-muted)); }
+  .fh-connector__table code { font: var(--fh-text-xs) / 1.4 var(--fh-font-mono); }
+  .fh-connector__match { display: flex; gap: 0.625rem; }
+  .fh-connector__match small { display: block; font-size: var(--fh-text-xs); color: var(--fh-color-muted); }
+  .fh-connector__match > .fh-connector__way { margin-block-start: 2px; align-self: start; }
+  .fh-connector__no { color: var(--fh-color-muted); }
+  .fh-connector__key { display: flex; flex-wrap: wrap; gap: var(--fh-space-2) var(--fh-space-6); padding-block-start: var(--fh-space-4); border-block-start: 1px dashed var(--fh-color-hairline); color: var(--fh-color-muted); }
+  .fh-connector .fh-connector__key { padding-block-start: var(--fh-space-4); }
+  .fh-connector__key > li { display: flex; align-items: center; gap: var(--fh-space-2); }
+}

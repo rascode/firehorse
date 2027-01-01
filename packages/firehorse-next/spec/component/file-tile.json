@@ -1,0 +1,23 @@
+{
+  "id": "file-tile",
+  "code": "FTL",
+  "level": "component",
+  "name": "File tile",
+  "plain": "A paper: its first page on a quiet color, and its name under it. Example: \"Full CV, the whole story\", or a proposal with a drawing beside it.",
+  "agent": "React: <FileTile title sub href tone page={{ src, alt }} />, in a grid. size=\"lg\" with drawing for one proposal or agreement. Without a picture of the first page, a drawn page stands in.",
+  "a11y": {
+    "name": "Named by its title; the drawn page is decoration.",
+    "role": "article, and a link when it opens.",
+    "keyboard": "The title, when it is a link.",
+    "focus-management": "It never takes focus.",
+    "live-updates": "Nothing here updates while the page is open."
+  },
+  "classes": [
+    "fh-file-tile",
+    "fh-file-tile__art",
+    "fh-file-tile__page",
+    "fh-file-tile__words"
+  ],
+  "tokens": {},
+  "css": "src/component/file-tile.css"
+}

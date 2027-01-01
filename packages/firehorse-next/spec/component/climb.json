@@ -1,0 +1,25 @@
+{
+  "id": "climb",
+  "code": "CLB",
+  "level": "component",
+  "name": "Climb",
+  "plain": "Prices for going up one level at a time, when everything already paid counts. Each dot is made of its level. Example: $99, then +$900, then +$1,401.",
+  "agent": "React: <Climb label=\"What each step costs\" steps={[{ name: \"Level 1\", price: \"+$900\", note: \"$999 in total\", material: \"plain\" }]} />. material \"empty\" is the free or first look, \"later\" is what is not set yet. Two to seven steps. The prices come from the page.",
+  "a11y": {
+    "name": "A list named by label.",
+    "role": "ol",
+    "keyboard": "Nothing here takes a press.",
+    "focus-management": "It never takes focus.",
+    "live-updates": "Nothing here updates while the page is open."
+  },
+  "classes": [
+    "fh-climb",
+    "fh-climb__dot",
+    "fh-climb__name",
+    "fh-climb__note",
+    "fh-climb__price",
+    "fh-climb__step"
+  ],
+  "tokens": {},
+  "css": "src/component/climb.css"
+}

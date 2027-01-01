@@ -1,0 +1,30 @@
+{
+  "id": "site-footer",
+  "code": "sft",
+  "level": "section",
+  "name": "Site footer",
+  "plain": "The end of a website page: one last ask, up to three short columns and the small print. Example: \"Put someone on your front desk tonight\".",
+  "agent": "React, from react/website: <SiteFooter name about ask columns print social />. Put it after main. look=\"slab\" is a dark block with round corners; logo and maker take Wordmarks. look=\"quiet\" is one line for checkout: print is the promise, social holds Terms, Privacy and Refunds.",
+  "a11y": {
+    "landmark": "footer, with a nav named Social.",
+    "heading-order": "The ask is an h2 and each column an h3.",
+    "reading-order": "The ask, the columns, then the small print."
+  },
+  "classes": [
+    "fh-site-footer",
+    "fh-site-footer__about",
+    "fh-site-footer__ask",
+    "fh-site-footer__cols",
+    "fh-site-footer__end",
+    "fh-site-footer__head",
+    "fh-site-footer__in",
+    "fh-site-footer__link",
+    "fh-site-footer__list",
+    "fh-site-footer__name",
+    "fh-site-footer__safe",
+    "fh-site-footer__social",
+    "fh-site-footer__title"
+  ],
+  "tokens": {},
+  "css": "src/section/site-footer.css"
+}

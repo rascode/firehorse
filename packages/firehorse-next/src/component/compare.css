@@ -1,0 +1,12 @@
+@layer fh.component {
+  .fh-compare { position: relative; overflow-x: auto; border-radius: var(--fh-radius-card); background: var(--fh-color-surface); color: var(--fh-color-text); font-family: var(--fh-font-sans); }
+  .fh-compare__table { inline-size: 100%; min-inline-size: 60rem; border-collapse: collapse; font-size: var(--fh-text-sm); text-align: start; }
+  .fh-compare__head { padding: var(--fh-space-5) var(--fh-space-4) var(--fh-space-3) 0; font-size: var(--fh-text-xs); font-weight: var(--fh-weight-semibold); line-height: 1.3; text-align: start; vertical-align: bottom; color: var(--fh-color-muted); }
+  .fh-compare__cell, .fh-compare__name { block-size: 4rem; box-sizing: border-box; padding: var(--fh-space-2) var(--fh-space-4) var(--fh-space-2) 0; border-block-start: 1px solid var(--fh-color-hairline); text-align: start; font-weight: normal; }
+  .fh-compare :is(.fh-compare__head, .fh-compare__name):first-child { padding-inline-start: var(--fh-space-5); }
+  .fh-compare__name > span { display: flex; align-items: center; gap: var(--fh-space-3); font-size: var(--fh-text-lg); font-weight: var(--fh-weight-semibold); white-space: nowrap; }
+  .fh-compare__two { display: grid; gap: var(--fh-space-1); font-size: var(--fh-text-xs); color: var(--fh-color-muted); }
+  .fh-compare__two > strong { font: var(--fh-weight-head) var(--fh-text-title) / 1 var(--fh-font-head); letter-spacing: var(--fh-tracking-title); font-variant-numeric: tabular-nums; color: var(--fh-color-text); }
+  .fh-compare__bar { display: grid; gap: var(--fh-space-2); min-inline-size: 9rem; font-size: var(--fh-text-xs); color: var(--fh-color-muted); }
+  .fh-compare__no { display: inline-block; inline-size: 0.875rem; border-block-start: 2px solid var(--fh-color-edge); opacity: 0.5; vertical-align: middle; }
+}

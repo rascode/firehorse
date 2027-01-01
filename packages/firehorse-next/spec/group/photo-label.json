@@ -1,0 +1,20 @@
+{
+  "id": "photo-label",
+  "code": "PHL",
+  "level": "group",
+  "name": "Photo label",
+  "plain": "A solid label on a photo: a title, and at the right one more fact such as a date, a count or a price. It lies on the photo as a pill, or stands under it as the foot. Example: \"Pier at dusk\" with \"Dec 3, 2026\".",
+  "agent": "React: <PhotoLabel title=\"Pier at dusk\" end=\"Dec 3, 2026\" fill=\"red\" look=\"pill\" />. Mostly you pass `label` to a photo in a PhotoWall. Title at the left, the fact at the right, never more than two.",
+  "a11y": {
+    "grouping-label": "The words are text beside the photo.",
+    "keyboard-order": "Read after the photo.",
+    "error-association": "No errors: nothing here is typed."
+  },
+  "classes": [
+    "fh-photo-label",
+    "fh-photo-label__end",
+    "fh-photo-label__title"
+  ],
+  "tokens": {},
+  "css": "src/group/photo-label.css"
+}

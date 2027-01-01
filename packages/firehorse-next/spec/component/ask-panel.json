@@ -1,0 +1,26 @@
+{
+  "id": "ask-panel",
+  "code": "ASP",
+  "level": "component",
+  "name": "Ask panel",
+  "plain": "The last invitation on a page: two photos, one question in large letters, a few answers to tap and a box to write in. Example: \"What do you drive?\" with \"Spreadsheets, mostly\" and a box to ask the agent.",
+  "agent": "React: <AskPanel id people={[…, …]} title text asks={[…]} agent onSend={…} />. Sending opens the TalkRoom with those words. One on a page. The question asks one thing.",
+  "a11y": {
+    "name": "A section named by its question.",
+    "role": "Native section, buttons and textarea.",
+    "keyboard": "The answers, then the box, then Send. Enter sends.",
+    "focus-management": "Sending opens the talk, which takes focus.",
+    "live-updates": "Nothing here updates while the page is open."
+  },
+  "classes": [
+    "fh-ask-panel",
+    "fh-ask-panel__asks",
+    "fh-ask-panel__box",
+    "fh-ask-panel__faces",
+    "fh-ask-panel__text",
+    "fh-ask-panel__title",
+    "fh-ask-panel__words"
+  ],
+  "tokens": {},
+  "css": "src/component/ask-panel.css"
+}

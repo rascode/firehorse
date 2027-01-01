@@ -1,0 +1,23 @@
+{
+  "id": "prompt-show",
+  "code": "PSH",
+  "level": "component",
+  "name": "Prompt to show",
+  "plain": "Words shown large on a shared screen, for a guest to copy into their own window, with a blank for a sentence of their own. Example: \"Make a fingerprint for this sentence of mine: write your own sentence here\".",
+  "agent": "React: <PromptShow person={<Avatar … />} note=\"Copy it from the call’s chat.\">Check … <Blank>write your own sentence here</Blank></PromptShow>. size=\"sm\" is the same words as a block in a card. One prompt at a time.",
+  "a11y": {
+    "name": "The words are plain text.",
+    "role": "p",
+    "keyboard": "Nothing here takes a press.",
+    "focus-management": "It never takes focus.",
+    "live-updates": "Nothing here updates while the page is open."
+  },
+  "classes": [
+    "fh-prompt-show",
+    "fh-prompt-show__blank",
+    "fh-prompt-show__note",
+    "fh-prompt-show__words"
+  ],
+  "tokens": {},
+  "css": "src/component/prompt-show.css"
+}

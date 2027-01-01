@@ -1,0 +1,7 @@
+@layer fh.component {
+  .fh-just-talk { display: grid; gap: var(--fh-space-4); min-inline-size: 0; padding: var(--fh-space-4); border-radius: var(--fh-radius-card); background: var(--fh-color-surface); color: var(--fh-color-text); font: var(--fh-text-lg) / 1.4 var(--fh-font-sans); }
+  .fh-just-talk > span:first-child { justify-content: space-between; inline-size: 100%; block-size: 3.25rem; }
+  .fh-just-talk > p { margin: 0; min-block-size: 1.4em; }
+  .fh-just-talk__foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--fh-space-2); }
+  .fh-just-talk__foot > time { margin-inline-start: auto; color: var(--fh-color-muted); font: var(--fh-text-sm) / 1 var(--fh-font-mono); }
+}

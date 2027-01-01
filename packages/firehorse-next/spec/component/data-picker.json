@@ -1,0 +1,33 @@
+{
+  "id": "data-picker",
+  "code": "DPK",
+  "level": "component",
+  "name": "Data picker",
+  "plain": "Finds a data set, a model or a schema. A short list picks one; a gallery picks several and adds them at the foot. Example: two picked, \"Add 2 items\".",
+  "agent": "React: <DataPicker subjects lately={[\"datasets.geo_places\"]} look=\"gallery\" picked onPick={(codes) => …} onCancel />, inside a dialog or under the field that opens it. The list answers on the first press; the gallery waits for Add.",
+  "a11y": {
+    "name": "A region named \"Pick data\". Each choice says its name and count.",
+    "role": "section, native buttons with aria-pressed.",
+    "keyboard": "Search, kind, each choice, then Cancel and Add.",
+    "focus-management": "Put it in a dialog, which gives focus back to the field.",
+    "live-updates": "Says how many are picked, and when nothing is found."
+  },
+  "classes": [
+    "fh-data-picker",
+    "fh-data-picker__cap",
+    "fh-data-picker__chips",
+    "fh-data-picker__foot",
+    "fh-data-picker__none",
+    "fh-data-picker__rows",
+    "fh-data-picker__tick",
+    "fh-data-picker__tiles",
+    "fh-data-picker__top",
+    "fh-search",
+    "fh-segmented",
+    "fh-segmented__face",
+    "fh-segmented__item",
+    "fh-segmented__items"
+  ],
+  "tokens": {},
+  "css": "src/component/data-picker.css"
+}

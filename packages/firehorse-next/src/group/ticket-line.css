@@ -1,0 +1,8 @@
+@layer fh.group {
+  .fh-ticket-line { display: inline-flex; justify-self: start; max-inline-size: 100%; box-sizing: border-box; margin: 0; padding: 0; overflow-x: auto; position: relative; border-radius: var(--fh-radius-pill); background: var(--fh-color-lifted); color: var(--fh-color-text); list-style: none; scrollbar-width: none; font: var(--fh-weight-semibold) var(--fh-text-xs) / 1 var(--fh-font-sans); }
+  .fh-ticket-line:focus-visible { outline: var(--fh-focus-width) solid var(--fh-focus-color); outline-offset: var(--fh-focus-offset); }
+  .fh-ticket-line__step { flex: none; padding: 0.625rem 1.25rem; white-space: nowrap; }
+  .fh-ticket-line__step + .fh-ticket-line__step { border-inline-start: 1px dashed var(--fh-color-edge); }
+  .fh-ticket-line__step[data-fh-now] { background: color-mix(in oklab, var(--fh-color-sky) 24%, var(--fh-color-lifted)); }
+  .fh-ticket-line__step:last-child { background: var(--fh-color-text); color: var(--fh-color-bg); }
+}

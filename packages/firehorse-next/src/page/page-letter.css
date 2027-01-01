@@ -1,0 +1,5 @@
+@layer fh.page {
+  .fh-page-letter { box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 40rem); align-content: start; justify-content: center; gap: var(--fh-space-6); min-block-size: 100dvh; padding: 2.5rem var(--fh-space-4); background: var(--fh-color-bg); color: var(--fh-color-text); font-family: var(--fh-font-sans); }
+  .fh-page-letter__name { padding-inline: var(--fh-space-3); font: var(--fh-weight-head) var(--fh-text-xl) / 1 var(--fh-font-head); letter-spacing: var(--fh-tracking-title); }
+  .fh-page-letter__foot { padding-inline: var(--fh-space-3); font-size: var(--fh-text-sm); line-height: 1.55; color: var(--fh-color-muted); text-wrap: pretty; }
+}

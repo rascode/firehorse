@@ -1,0 +1,23 @@
+{
+  "id": "session-log",
+  "code": "SLG",
+  "level": "component",
+  "name": "Session log",
+  "plain": "What happened while an agent worked, in parts that open and close: the time, who did it, what they said or chose. Example: 2:26 PM, \"You approved\" eight job descriptions, with the answer that was picked.",
+  "agent": "React: <SessionLog label parts={[{ title, when: \"2:24 to 3:01 PM\", lines: [{ time, who, lead: \"You approved\", text, choices, quote, links }] }]} />. Oldest first. Use a person's own words in quote, never made up. Use <Activity> for the short list on a record.",
+  "a11y": {
+    "name": "Each part is named by its title.",
+    "role": "details and summary, ol, time.",
+    "keyboard": "Each part, then the links in its lines.",
+    "focus-management": "Focus stays on the part when it opens.",
+    "live-updates": "Nothing here updates while the page is open."
+  },
+  "classes": [
+    "fh-session-log",
+    "fh-session-log__choices",
+    "fh-session-log__line",
+    "fh-session-log__part"
+  ],
+  "tokens": {},
+  "css": "src/component/session-log.css"
+}

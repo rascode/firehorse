@@ -1,0 +1,7 @@
+@layer fh.group {
+  .fh-search { position: relative; display: block; inline-size: 15rem; max-inline-size: 100%; color: var(--fh-color-muted); }
+  .fh-search > svg { position: absolute; inset-inline-start: var(--fh-space-3); inset-block-start: 50%; translate: 0 -50%; inline-size: 0.875rem; block-size: 0.875rem; pointer-events: none; }
+  .fh-search > input { box-sizing: border-box; inline-size: 100%; min-block-size: 2rem; padding: 0 var(--fh-space-3) 0 2.125rem; border: 1px solid var(--fh-color-field-edge); border-radius: var(--fh-radius-pill); background: var(--fh-search-fill); color: var(--fh-color-text); font: var(--fh-text-sm) / 1 var(--fh-font-sans); }
+  .fh-search > input::placeholder { color: var(--fh-color-muted); opacity: 1; }
+  @media (pointer: coarse) { .fh-search > input { min-block-size: var(--fh-target-comfort); font-size: var(--fh-text-lg); } }
+}

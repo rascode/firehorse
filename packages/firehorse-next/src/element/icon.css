@@ -1,0 +1,7 @@
+@layer fh.element {
+  .fh-icon { flex: none; inline-size: 1rem; block-size: 1rem; fill: none; stroke: currentcolor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .fh-icon[data-fh-size="sm"] { inline-size: 0.8125rem; block-size: 0.8125rem; }
+  .fh-icon[data-fh-size="lg"] { inline-size: 1.125rem; block-size: 1.125rem; }
+  .fh-icon[data-fh-size="xl"] { inline-size: 1.75rem; block-size: 1.75rem; stroke-width: 1.4; }
+  .fh-icon[data-fh-tone] { color: var(--fh-tone); }
+}

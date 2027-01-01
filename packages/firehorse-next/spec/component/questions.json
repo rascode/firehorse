@@ -1,0 +1,26 @@
+{
+  "id": "questions",
+  "code": "qns",
+  "level": "component",
+  "name": "Questions that open",
+  "plain": "One row for each question people ask, with a plain colored icon; pressing a row shows its answer under it. Example: \"What happens in the free trial?\"",
+  "agent": "React, from react/website: <Questions items={[{ icon, tone, question, answer }]} />. The first is open. Keep an answer to a few short sentences. With title and id it is a card of its own, beside an AskPanel in a SiteSection cols=\"ending\".",
+  "a11y": {
+    "name": "Each row is named by its question.",
+    "role": "A native disclosure (details and summary); each question is a heading.",
+    "keyboard": "Enter or Space opens and closes; Tab moves to the next question.",
+    "reduced-motion": "The arrow turns at once.",
+    "focus-management": "Focus stays on the question.",
+    "live-updates": "None; the reader says open or closed."
+  },
+  "classes": [
+    "fh-questions",
+    "fh-questions__answer",
+    "fh-questions__ask",
+    "fh-questions__row",
+    "fh-questions__title",
+    "fh-questions__words"
+  ],
+  "tokens": {},
+  "css": "src/component/questions.css"
+}

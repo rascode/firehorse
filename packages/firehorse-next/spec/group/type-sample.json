@@ -1,0 +1,18 @@
+{
+  "id": "type-sample",
+  "code": "TSP",
+  "level": "group",
+  "name": "Type sample",
+  "plain": "The letters a brand is set in, shown in its own words. Example: Headings, \"Good teeth, kindly done.\"",
+  "agent": "React: <TypeSample samples={[{ use: \"Headings\", words, size: \"lg\" }, { use: \"Everything else\", words }]} />. Use the brand's own sentences, never the alphabet.",
+  "a11y": {
+    "grouping-label": "Each sample is named by its use.",
+    "keyboard-order": "It never takes focus.",
+    "error-association": "No errors: nothing here is typed."
+  },
+  "classes": [
+    "fh-type-sample"
+  ],
+  "tokens": {},
+  "css": "src/group/type-sample.css"
+}

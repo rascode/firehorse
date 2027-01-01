@@ -1,0 +1,21 @@
+{
+  "id": "logo",
+  "code": "lgo",
+  "level": "element",
+  "name": "Logo",
+  "plain": "A company mark on a white tile, so every logo keeps its own colors in dark and light. Example: the Google Calendar mark beside \"Calendar\".",
+  "agent": "<span class=\"fh-logo\"><img src=\"…\" alt=\"Google Calendar\"></span>. React: <Logo name=\"Google Calendar\" src={…} />. Shape round inside a connection lane; look mark for a payment or model mark with no tile. The app supplies the picture; the library ships no company marks. Check the owner's rules before using one.",
+  "a11y": {
+    "name": "The image alt is the company name, or empty when the name is written beside it.",
+    "role": "Native image.",
+    "keyboard": "Not interactive.",
+    "focus-visible": "Shows the shared focus ring when it can be reached; never outline: none.",
+    "target-size": "Not a target.",
+    "state-not-by-color-alone": "Not a state."
+  },
+  "classes": [
+    "fh-logo"
+  ],
+  "tokens": {},
+  "css": "src/element/logo.css"
+}

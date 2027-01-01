@@ -1,0 +1,38 @@
+@layer fh.component {
+  .fh-markdown-editor { container-type: inline-size; padding: var(--fh-space-2); border-radius: var(--fh-radius-frame); background: var(--fh-color-lifted); font-family: var(--fh-font-sans); color: var(--fh-color-text); }
+  .fh-markdown-editor__bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--fh-space-2) var(--fh-space-4); padding: 0.25rem 0.25rem var(--fh-space-3) var(--fh-space-2); }
+  .fh-markdown-editor__name { display: flex; align-items: center; gap: var(--fh-space-2); margin: 0 auto 0 0; font-family: var(--fh-font-head); font-size: var(--fh-text-lg); font-weight: var(--fh-weight-head); letter-spacing: var(--fh-tracking-title); line-height: 1.2; }
+  .fh-markdown-editor__tools { display: flex; gap: 2px; }
+  .fh-markdown-editor__tools > button { display: grid; place-items: center; flex: none; inline-size: 2rem; block-size: 2rem; padding: 0; border: 0; border-radius: var(--fh-radius-control); background: none; color: var(--fh-color-muted); cursor: pointer; }
+  .fh-markdown-editor__tools > button:hover { background: var(--fh-color-hairline); color: var(--fh-color-text); }
+  .fh-markdown-editor__sides { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--fh-space-2); }
+  .fh-markdown-editor[data-fh-side="both"] > .fh-markdown-editor__sides { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fh-markdown-editor__paper { display: grid; min-block-size: 9rem; border-radius: var(--fh-radius-inner); background: var(--fh-color-raised); }
+  .fh-markdown-editor__paper:focus-within { outline: 2px solid var(--fh-color-sky); outline-offset: 0; }
+  .fh-markdown-editor__paper > * { grid-area: 1 / 1; box-sizing: border-box; min-inline-size: 0; inline-size: 100%; margin: 0; padding: var(--fh-space-4) var(--fh-space-5); border: 0; border-radius: inherit; font: var(--fh-text-md) / 1.7 var(--fh-font-mono); letter-spacing: 0; white-space: pre-wrap; overflow-wrap: break-word; }
+  .fh-markdown-editor__paper > textarea { block-size: 100%; overflow: hidden; resize: none; outline-color: transparent; background: none; color: transparent; caret-color: var(--fh-color-text); }
+  .fh-markdown-editor__paper > textarea::placeholder { color: var(--fh-color-muted); font-family: var(--fh-font-sans); opacity: 1; }
+  .fh-markdown-editor__paper > textarea::selection { background: color-mix(in oklab, var(--fh-color-sky) 34%, transparent); }
+  .fh-markdown-editor__paper i { font-style: normal; color: var(--fh-color-muted); }
+  .fh-markdown-editor__paper b { font-weight: var(--fh-weight-head); }
+  .fh-markdown-editor__paper [data-code] { color: var(--fh-color-green); }
+  .fh-markdown-editor__paper [data-link] { color: var(--fh-color-sky); }
+  .fh-markdown-editor__read { min-inline-size: 0; padding: var(--fh-space-4) var(--fh-space-5) var(--fh-space-5); border-radius: var(--fh-radius-inner); background: var(--fh-color-raised); }
+  .fh-markdown-editor__read > * { max-inline-size: 46rem; }
+  .fh-markdown-editor__read > p { margin: 0; font-size: var(--fh-text-md); color: var(--fh-color-muted); }
+  .fh-markdown-editor__foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--fh-space-2) var(--fh-space-3); padding: var(--fh-space-2) 0.25rem 0 var(--fh-space-1); font-size: var(--fh-text-xs); color: var(--fh-color-muted); }
+  .fh-markdown-editor__foot > :last-child { margin-inline-start: auto; }
+  /* small: for one remark. One line until a person writes in it. */
+  .fh-markdown-editor[data-fh-size="sm"] { flex: 1; min-inline-size: 0; padding: var(--fh-space-1); border-radius: var(--fh-radius-card); }
+  .fh-markdown-editor[data-fh-size="sm"] > .fh-markdown-editor__paper { min-block-size: 0; }
+  .fh-markdown-editor[data-fh-size="sm"] > .fh-markdown-editor__paper > * { padding: 0.625rem var(--fh-space-4); }
+  .fh-markdown-editor[data-fh-size="sm"] > .fh-markdown-editor__foot { gap: var(--fh-space-2); padding: 0.25rem 0 0; }
+  .fh-markdown-editor[data-fh-size="sm"] > .fh-markdown-editor__foot > :first-child { margin-inline-end: auto; }
+  .fh-markdown-editor[data-fh-size="sm"] > .fh-markdown-editor__foot > :last-child { margin: 0; }
+  .fh-markdown-editor[data-fh-size="sm"]:not([data-written], :focus-within) > .fh-markdown-editor__foot { display: none; }
+  @container (max-width: 30rem) { .fh-markdown-editor__foot:has(> button) > .fh-markdown-editor__tools { flex-basis: 100%; } .fh-markdown-editor__foot > .fh-markdown-editor__tools + button { margin-inline-end: auto; } }
+  /* a line of its own for the tools before they would squeeze the name */
+  @container (max-width: 44rem) { .fh-markdown-editor__bar > .fh-markdown-editor__tools { order: 3; flex-basis: 100%; overflow-x: auto; scrollbar-width: none; } }
+  @container (max-width: 34rem) { .fh-markdown-editor[data-fh-side] > .fh-markdown-editor__sides { grid-template-columns: minmax(0, 1fr); } }
+  @media (pointer: coarse) { .fh-markdown-editor__tools > button { inline-size: 2.75rem; block-size: 2.75rem; } .fh-markdown-editor__paper > * { font-size: 1rem; } }
+}

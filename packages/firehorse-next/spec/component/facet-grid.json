@@ -1,0 +1,21 @@
+{
+  "id": "facet-grid",
+  "code": "FGR",
+  "level": "component",
+  "name": "Facet grid",
+  "plain": "Which records share which parts, as a grid of small icons. Read across for what one record can do, down for everything that shares a part. Example: Product has a status, an owner and ratings.",
+  "agent": "React: <FacetGrid label facets={[{ key, name, icon, tone }]} rows={[{ name, icon, has: [\"status\"], fields: 27 }]} />. A part keeps one icon and one color everywhere. On a phone it slides sideways and the first column stays.",
+  "a11y": {
+    "name": "A region named by label; each cell says yes or no.",
+    "role": "table with row and column headers.",
+    "keyboard": "The grid takes focus, so the arrow keys slide it.",
+    "focus-management": "It never takes focus.",
+    "live-updates": "Nothing here updates while the page is open."
+  },
+  "classes": [
+    "fh-facet-grid",
+    "fh-facet-grid__no"
+  ],
+  "tokens": {},
+  "css": "src/component/facet-grid.css"
+}

@@ -1,0 +1,22 @@
+{
+  "id": "field-list",
+  "code": "FDL",
+  "level": "group",
+  "name": "Field list",
+  "plain": "The fields of a record, one per line: an icon, the name from the code with a red dot when it is needed, and what it holds. Example: \"base_price_value\", money.",
+  "agent": "React: <FieldList fields={[{ name: \"slug\", kind: \"web name\", must: true }, { name: \"kind\", to: \"product_kinds\" }]} more={4} />. means adds a middle column for a wide list: then one field per row, never two side by side. more hides the rest behind \"+2 more\", never just one.",
+  "a11y": {
+    "grouping-label": "label names the list; a needed field says so.",
+    "keyboard-order": "Top to bottom, then the button for the rest.",
+    "error-association": "No errors: nothing here is typed."
+  },
+  "classes": [
+    "fh-field-list",
+    "fh-field-list__means",
+    "fh-field-list__more",
+    "fh-field-list__must",
+    "fh-field-list__name"
+  ],
+  "tokens": {},
+  "css": "src/group/field-list.css"
+}

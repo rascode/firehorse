@@ -1,0 +1,8 @@
+@layer fh.component {
+  .fh-permissions { display: grid; gap: var(--fh-space-2); margin: 0; padding: 0; list-style: none; font: var(--fh-text-sm) / 1.4 var(--fh-font-sans); color: var(--fh-color-text); }
+  .fh-permissions__rule { display: flex; align-items: center; gap: var(--fh-space-3); min-block-size: 3.5rem; box-sizing: border-box; padding: var(--fh-space-2) var(--fh-space-3); border-radius: var(--fh-radius-inner); background: var(--fh-color-raised); }
+  .fh-permissions__words { display: grid; flex: 1; gap: 2px; min-inline-size: 0; font-weight: var(--fh-weight-semibold); }
+  .fh-permissions__words small { font-size: var(--fh-text-xs); font-weight: 400; color: var(--fh-color-muted); }
+  .fh-permissions[data-fh-look="stack"] { gap: var(--fh-space-4); }
+  .fh-permissions[data-fh-look="stack"] > .fh-permissions__rule { display: grid; gap: var(--fh-space-2); padding: 0; background: none; }
+}

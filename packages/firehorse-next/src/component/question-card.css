@@ -1,0 +1,19 @@
+@layer fh.component {
+  .fh-question { display: grid; gap: var(--fh-space-3); min-inline-size: 0; margin: 0; padding: var(--fh-space-4); border: 0; border-radius: var(--fh-radius-card); background: var(--fh-color-raised); font: var(--fh-text-sm) / 1.4 var(--fh-font-sans); color: var(--fh-color-text); }
+  .fh-question__who { display: flex; align-items: center; gap: var(--fh-space-2); color: var(--fh-color-muted); }
+  .fh-question__who > svg { inline-size: 1rem; block-size: 1rem; }
+  .fh-question[data-fh-state="answered"] .fh-question__who > svg { color: var(--fh-check-done); }
+  .fh-question__ask { margin: 0; padding: 0; font-family: var(--fh-font-head); font-size: var(--fh-text-lg); font-weight: var(--fh-weight-head); line-height: 1.25; letter-spacing: var(--fh-tracking-title); text-wrap: pretty; }
+  .fh-question__choices { display: grid; gap: var(--fh-space-2); margin: 0; padding: 0; list-style: none; }
+  .fh-question__choice { position: relative; display: flex; align-items: center; gap: var(--fh-space-3); min-block-size: 3rem; box-sizing: border-box; padding: var(--fh-space-2) var(--fh-space-3); border-radius: var(--fh-radius-inner); background: var(--fh-color-surface); cursor: pointer; }
+  .fh-question__choice:hover { background: var(--fh-color-float); }
+  .fh-question__choice > input { position: absolute; inline-size: 1px; block-size: 1px; opacity: 0; margin: 0; }
+  .fh-question__choice:has(:focus-visible) { outline: var(--fh-focus-width) solid var(--fh-focus-color); outline-offset: var(--fh-focus-offset); }
+  .fh-question__choice:has(:checked) { background: var(--fh-color-float); }
+  .fh-question__choice::after { content: ""; flex: none; box-sizing: border-box; inline-size: 1.125rem; block-size: 1.125rem; margin-inline-start: auto; border: 1px solid var(--fh-color-edge); border-radius: var(--fh-radius-pill); }
+  .fh-question__choice:has(:checked)::after { border: 0.3125rem solid var(--fh-check-done); }
+  .fh-question__words { display: grid; gap: 2px; min-inline-size: 0; font-weight: var(--fh-weight-semibold); }
+  .fh-question__words small { font-size: var(--fh-text-xs); font-weight: 400; color: var(--fh-color-muted); }
+  .fh-question__other { display: none; }
+  .fh-question__choices:has([value="other"]:checked) + .fh-question__other { display: block; }
+}

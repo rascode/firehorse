@@ -1,0 +1,22 @@
+{
+  "id": "years-bar",
+  "code": "YBR",
+  "level": "element",
+  "name": "Years bar",
+  "plain": "When something began and ended, on a line every row shares. Example: 2016 to 2020, on a line from 2000 to now.",
+  "agent": "React: <YearsBar from={2016} to={2020} first={2000} last={2026} tone=\"green\" />, in a cell of a <CardTable>. Leave to out while it still goes on. Every row gets the same first and last.",
+  "a11y": {
+    "name": "The years are text; the line is decoration.",
+    "role": "Text.",
+    "keyboard": "Nothing to press.",
+    "focus-visible": "It never takes focus.",
+    "target-size": "Not a control.",
+    "state-not-by-color-alone": "The years are always written out."
+  },
+  "classes": [
+    "fh-years-bar",
+    "fh-years-bar__line"
+  ],
+  "tokens": {},
+  "css": "src/element/years-bar.css"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "code-card",
+  "code": "CDC",
+  "level": "component",
+  "name": "Code card",
+  "plain": "A card for code: a file, a change, a call and its answer, a run or a problem. It can switch between two views and copies what is shown. Example: \"List products\", as a call to the API or to the agent tool.",
+  "agent": "React: <CodeCard id title sub views={[{ key, name, icon, body: <CodeLines … />, copy }]} problem foot actions />. <LongFile> shows eight lines, then the rest. <Manifest> shows a file as rows or as itself. Say a problem in words and offer the fix as the first button.",
+  "a11y": {
+    "name": "Named by its title. Copy says what it copies.",
+    "role": "article, native buttons and radios.",
+    "keyboard": "The views, Copy, the code, then the buttons.",
+    "focus-management": "It never takes focus.",
+    "live-updates": "Says \"Copied\", or what to press when copying fails."
+  },
+  "classes": [
+    "fh-code-card",
+    "fh-code-card__acts",
+    "fh-code-card__body",
+    "fh-code-card__foot",
+    "fh-code-card__problem",
+    "fh-code-card__top"
+  ],
+  "tokens": {},
+  "css": "src/component/code-card.css"
+}

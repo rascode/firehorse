@@ -1,0 +1,60 @@
+{
+  "id": "metal",
+  "level": "setting",
+  "name": "Metal",
+  "plain": "Colors for the few things made to look like metal or glass: medals, certificates and stickers. Each is a run of colors that turns with the light. Example: platinum is silver light on black.",
+  "agent": "Only for a medal, a certificate, a sticker or a stamp, which mark finished work. Never on a button, a card or behind words. Write them inside a conic-gradient that starts from the light. Gold is for VIP clients only.",
+  "a11y": {
+    "contrast": "Words on metal are light on near black, over 12:1.",
+    "scalable-units": "not applicable",
+    "reduced-motion": "The light stands still when a person asks for less motion.",
+    "focus-visible": "not applicable",
+    "target-size": "not applicable"
+  },
+  "tokens": {
+    "--fh-metal-steel": {
+      "value": "#1d1e22, #eef0f5 7%, #7c808b 14%, #2a2b30 23%, #9da1ac 32%, #fff 39%, #5a5d66 47%, #1d1e22 56%, #d8dbe3 65%, #6b6f79 74%, #2a2b30 82%, #f8f9fc 91%, #1d1e22",
+      "plain": "The rim of every medal and the edge of a metal certificate"
+    },
+    "--fh-metal-platinum": {
+      "value": "#9fb4cc, #e9eef5 12%, #8494aa 25%, #c8d3e0 37%, #f6f8fb 48%, #8fa0b6 60%, #dbe3ec 73%, #76869c 86%, #9fb4cc",
+      "plain": "Silver light with a breath of blue"
+    },
+    "--fh-metal-rainbow": {
+      "value": "#8fd6ff, #b9b4ff 14%, #f3b6e4 27%, #ffd9b0 39%, #f4f6fa 48%, #a9f0df 60%, #8fc4ff 73%, #d3b5ff 86%, #8fd6ff",
+      "plain": "Soft light that changes color"
+    },
+    "--fh-metal-opal": {
+      "value": "#5fd4ff, #7f9bff 14%, #b98cff 27%, #ff8fd0 38%, #ffd3a6 46%, #fff 51%, #86f0d2 61%, #5cc2ff 74%, #a78bff 87%, #5fd4ff",
+      "plain": "Bright light that changes color, for the highest level"
+    },
+    "--fh-metal-gold": {
+      "value": "#8a6a2c, #f6e3ae 12%, #b98f3e 25%, #e8cc86 37%, #fff6da 48%, #a67c30 60%, #f0d898 73%, #7d5f26 86%, #8a6a2c",
+      "plain": "Gold, for VIP clients"
+    },
+    "--fh-metal-ring": {
+      "value": "#ff9ecb, #ffc48a 9%, #fff 15%, #8fe9d0 24%, #4cc3f5 33%, #fff 41%, #7d9bff 50%, #b48cff 60%, #ff9ecb 68%, #fff 75%, #ffc48a 82%, #6fd8f0 91%, #ff9ecb",
+      "plain": "The light around the highest level"
+    },
+    "--fh-metal-black": {
+      "value": "#0b0b0d",
+      "plain": "The darkest part of a metal sheet"
+    },
+    "--fh-metal-slate": {
+      "value": "#1b1c1f",
+      "plain": "Where the sheet begins"
+    },
+    "--fh-metal-sheen": {
+      "value": "#3a3b42",
+      "plain": "Where the light falls on it"
+    },
+    "--fh-metal-blue": {
+      "value": "#37414f",
+      "plain": "The same with a breath of blue"
+    },
+    "--fh-metal-light": {
+      "value": "#f5f6fa",
+      "plain": "Words, hairlines and glints on metal"
+    }
+  }
+}

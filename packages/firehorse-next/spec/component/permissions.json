@@ -1,0 +1,22 @@
+{
+  "id": "permissions",
+  "code": "prm",
+  "level": "component",
+  "name": "Permissions",
+  "plain": "What an agent may do, each written as a sentence. Example: \"Only you and Rascode change them. An agent can suggest a change.\"",
+  "agent": "React: <Permissions label=\"The rules\" rules={[{ icon: \"lock\", tone: \"red\", title: \"Never charts, X-rays or payroll\", sub: \"These are not connected at all\" }]} />. look=\"stack\" in a narrow side block. Sentences, never read/write codes.",
+  "a11y": {
+    "name": "The list is named by its label.",
+    "role": "Native list.",
+    "keyboard": "Only controls at the end of a row are stops.",
+    "focus-management": "Focus never moves by itself.",
+    "live-updates": "Not live."
+  },
+  "classes": [
+    "fh-permissions",
+    "fh-permissions__rule",
+    "fh-permissions__words"
+  ],
+  "tokens": {},
+  "css": "src/component/permissions.css"
+}

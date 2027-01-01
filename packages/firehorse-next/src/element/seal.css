@@ -1,0 +1,15 @@
+@layer fh.element {
+  .fh-seal { position: relative; display: block; inline-size: var(--fh-seal-size); max-inline-size: 100%; aspect-ratio: 1; color: var(--fh-tone); transform: rotate(-8deg); }
+  .fh-seal > svg, .fh-seal > img { display: block; inline-size: 100%; block-size: 100%; }
+  .fh-seal > svg { fill: none; stroke: currentcolor; stroke-width: 1; }
+  .fh-seal__words { fill: var(--fh-color-text); stroke: none; font: var(--fh-weight-semibold) 0.75rem / 1 var(--fh-font-sans); }
+  .fh-seal__core { fill: currentcolor; stroke: none; }
+  .fh-seal__sign { stroke: var(--fh-color-bg); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .fh-seal[data-fh-state="waiting"] { color: var(--fh-color-muted); }
+  .fh-seal[data-fh-state="waiting"] .fh-seal__core { fill: none; stroke: currentcolor; }
+  .fh-seal[data-fh-state="waiting"] .fh-seal__sign { stroke: currentcolor; stroke-width: 1.5; }
+  .fh-seal[data-fh-state="waiting"] .fh-seal__words { fill: var(--fh-color-muted); }
+  .fh-seal[data-fh-size="sm"] { --fh-seal-size: 5.5rem; }
+  .fh-seal[data-fh-size="xs"] { --fh-seal-size: 2rem; transform: none; }
+  .fh-seal[data-fh-size="lg"] { --fh-seal-size: 17.75rem; }
+}

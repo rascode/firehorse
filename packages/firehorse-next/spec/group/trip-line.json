@@ -1,0 +1,23 @@
+{
+  "id": "trip-line",
+  "code": "TRP",
+  "level": "group",
+  "name": "Trip line",
+  "plain": "A short line with a car on it and a square at the end. It says how far along something is, where the full ride would not fit: a list, a phone, an email. Example: a car at 44 percent, \"Station 4 of 8\".",
+  "agent": "React: <TripLine value={44} label=\"Station 4 of 8\" />. Put the words beside it too. One line per thing. For a plain amount use <Progress>.",
+  "a11y": {
+    "grouping-label": "The label says where the car is.",
+    "keyboard-order": "Nothing here takes focus.",
+    "error-association": "No errors: nothing here is typed."
+  },
+  "classes": [
+    "fh-trip-line",
+    "fh-trip-line__body",
+    "fh-trip-line__glass",
+    "fh-trip-line__hub",
+    "fh-trip-line__seam",
+    "fh-trip-line__tire"
+  ],
+  "tokens": {},
+  "css": "src/group/trip-line.css"
+}

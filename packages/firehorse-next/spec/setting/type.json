@@ -1,24 +1,150 @@
 {
-  "id": "type", "level": "setting", "name": "Type",
-  "plain": "The font, the sizes and the weights. Sizes are in rem, so they grow when a person raises their browser text size. Example: body text is 0.8125rem (13px at the default), page titles 1.75rem (28px).",
-  "agent": "Use only these sizes and weights. Never write a size in px. Labels are small uppercase with wide tracking; titles are bold with tight tracking.",
-  "a11y": { "contrast": "not applicable", "scalable-units": "Every size is in rem. The check fails any px size.", "reduced-motion": "not applicable", "focus-visible": "not applicable", "target-size": "not applicable" },
+  "id": "type",
+  "level": "setting",
+  "name": "Type",
+  "plain": "The fonts, the ten sizes and the weights. Titles are Inter Tight, reading text is Inter. Sizes are in rem, so they grow when a person raises their browser text size. Example: body text is 0.8125rem (13px at the default), page titles 2rem (32px).",
+  "agent": "Use only these sizes and weights. Never write a size in px. Titles use font-head with weight-head. Small labels use text-transform: var(--fh-label-case). The app loads Inter (400 to 700) and Inter Tight (700); without them the system font shows. Put data-fh-view=\"client\" on the outermost element of any page a client sees: labels lose their capitals and nothing else changes.",
+  "a11y": {
+    "contrast": "not applicable",
+    "scalable-units": "Every size is in rem. The check fails any px size.",
+    "reduced-motion": "not applicable",
+    "focus-visible": "not applicable",
+    "target-size": "not applicable"
+  },
   "tokens": {
-    "--fh-font-sans": { "value": "ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif", "plain": "The one font" },
-    "--fh-text-2xs": { "value": "0.6875rem", "plain": "11px: smallest label" },
-    "--fh-text-xs": { "value": "0.75rem", "plain": "12px: meta line" },
-    "--fh-text-sm": { "value": "0.8125rem", "plain": "13px: body in dense admin pages" },
-    "--fh-text-md": { "value": "0.875rem", "plain": "14px: body" },
-    "--fh-text-lg": { "value": "1rem", "plain": "16px: field text floor" },
-    "--fh-text-xl": { "value": "1.5rem", "plain": "24px: big figure in a card" },
-    "--fh-text-2xl": { "value": "2rem", "plain": "32px: page title" },
-    "--fh-text-3xl": { "value": "2.5rem", "plain": "40px: display" },
-    "--fh-weight-medium": { "value": "500", "plain": "Normal emphasis" },
-    "--fh-weight-semibold": { "value": "600", "plain": "Labels and names" },
-    "--fh-weight-bold": { "value": "700", "plain": "Titles" },
-    "--fh-leading-body": { "value": "1.5", "plain": "Line height for reading text" },
-    "--fh-leading-tight": { "value": "1.15", "plain": "Line height for titles" },
-    "--fh-tracking-label": { "value": "0.12em", "plain": "Space between letters of small uppercase labels" },
-    "--fh-tracking-title": { "value": "-0.03em", "plain": "Tight spacing for page titles" }
+    "--fh-font-sans": {
+      "value": "\"Inter\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Arial, sans-serif",
+      "plain": "Reading text"
+    },
+    "--fh-font-head": {
+      "value": "\"Inter Tight\", \"Inter\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Arial, sans-serif",
+      "plain": "Titles and large numbers"
+    },
+    "--fh-font-mono": {
+      "value": "ui-monospace, \"SF Mono\", Menlo, monospace",
+      "plain": "Code and keys only, never labels"
+    },
+    "--fh-text-2xs": {
+      "value": "0.6875rem",
+      "plain": "11px: smallest label"
+    },
+    "--fh-text-xs": {
+      "value": "0.75rem",
+      "plain": "12px: meta line"
+    },
+    "--fh-text-sm": {
+      "value": "0.8125rem",
+      "plain": "13px: body in dense admin pages"
+    },
+    "--fh-text-md": {
+      "value": "0.875rem",
+      "plain": "14px: body"
+    },
+    "--fh-text-lg": {
+      "value": "1rem",
+      "plain": "16px: field text floor"
+    },
+    "--fh-text-title": {
+      "value": "1.125rem",
+      "plain": "18px: title of a cover card or a small part"
+    },
+    "--fh-text-xl": {
+      "value": "1.5rem",
+      "plain": "24px: big figure in a card"
+    },
+    "--fh-text-figure": {
+      "value": "1.75rem",
+      "plain": "28px: the one big number on a card, and a name on a photo"
+    },
+    "--fh-text-2xl": {
+      "value": "2rem",
+      "plain": "32px: page title"
+    },
+    "--fh-text-3xl": {
+      "value": "2.5rem",
+      "plain": "40px: display"
+    },
+    "--fh-weight-medium": {
+      "value": "500",
+      "plain": "Normal emphasis"
+    },
+    "--fh-weight-semibold": {
+      "value": "600",
+      "plain": "Labels and names"
+    },
+    "--fh-weight-bold": {
+      "value": "700",
+      "plain": "Titles"
+    },
+    "--fh-weight-head": {
+      "value": "700",
+      "plain": "Every title in the head font"
+    },
+    "--fh-leading-body": {
+      "value": "1.5",
+      "plain": "Line height for reading text"
+    },
+    "--fh-leading-tight": {
+      "value": "1.15",
+      "plain": "Line height for titles"
+    },
+    "--fh-tracking-label": {
+      "value": "0.05em",
+      "plain": "Space between letters of small uppercase labels"
+    },
+    "--fh-tracking-title": {
+      "value": "-0.02em",
+      "plain": "Tight spacing for titles"
+    },
+    "--fh-tracking-display": {
+      "value": "-0.04em",
+      "plain": "Tightest spacing, for page titles and large numbers"
+    },
+    "--fh-label-case": {
+      "value": "uppercase",
+      "plain": "Letter case of small labels. The client look sets none, so no client page shows all caps."
+    },
+    "--fh-text-4xl": {
+      "value": "3.25rem",
+      "plain": "52px: title of a large card on a website page"
+    },
+    "--fh-text-5xl": {
+      "value": "4rem",
+      "plain": "64px: title of a part of a website page"
+    },
+    "--fh-text-6xl": {
+      "value": "5.25rem",
+      "plain": "84px: the largest title on a page"
+    },
+    "--fh-tracking-giant": {
+      "value": "-0.055em",
+      "plain": "Tightest of all, for prices and titles over 60px"
+    }
+  },
+  "looks": {
+    "client": {
+      "--fh-label-case": "none",
+      "--fh-tracking-label": "0"
+    },
+    "editorial": {
+      "--fh-font-sans": "\"Inter Tight\", \"Inter\", ui-sans-serif, system-ui, sans-serif",
+      "--fh-weight-head": "800",
+      "--fh-tracking-title": "-0.05em"
+    },
+    "letter": {
+      "--fh-font-head": "\"Newsreader\", Georgia, serif",
+      "--fh-font-sans": "\"Source Sans 3\", system-ui, sans-serif",
+      "--fh-weight-head": "600",
+      "--fh-label-case": "none",
+      "--fh-tracking-title": "-0.02em",
+      "--fh-tracking-display": "-0.02em"
+    },
+    "portrait": {
+      "--fh-font-head": "\"Bricolage Grotesque\", system-ui, sans-serif",
+      "--fh-font-sans": "\"Figtree\", system-ui, sans-serif",
+      "--fh-weight-head": "700",
+      "--fh-label-case": "none",
+      "--fh-tracking-display": "-0.03em"
+    }
   }
 }

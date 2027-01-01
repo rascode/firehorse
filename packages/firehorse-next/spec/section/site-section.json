@@ -1,0 +1,24 @@
+{
+  "id": "site-section",
+  "code": "wsc",
+  "level": "section",
+  "name": "Website section",
+  "plain": "One part of a website page: a large title, one plain line under it, and a control at the right when the part needs one. Example: \"What every agent promises\", \"The same for all ten.\"",
+  "agent": "React, from react/website: <SiteSection id title text end={<SegmentedControl … />} cols={4}>cards</SiteSection>. cols lays the cards side by side; leave it out for one wide piece. head=\"split\" sets the largest title at the left and its line at the right; head=\"center\" centers both. ground=\"dark\" makes it a dark slab. cols=\"ending\" is the last question beside a card, without a title.",
+  "a11y": {
+    "landmark": "A section named by its title.",
+    "heading-order": "The title is an h2, after the banner's h1.",
+    "reading-order": "Title, line, control, then the content."
+  },
+  "classes": [
+    "fh-site-section",
+    "fh-site-section__end",
+    "fh-site-section__head",
+    "fh-site-section__items",
+    "fh-site-section__text",
+    "fh-site-section__title",
+    "fh-site-section__words"
+  ],
+  "tokens": {},
+  "css": "src/section/site-section.css"
+}

@@ -1,0 +1,23 @@
+{
+  "id": "paper",
+  "code": "pap",
+  "level": "component",
+  "name": "Paper",
+  "plain": "What is being written, the way it will read, with a ring around the picked part. Example: the opening of \"What an agent does all night\".",
+  "agent": "React: <Paper parts={[{ id, kind: \"Opening\", title, text }]} picked=\"opening\" />. In the middle of the Workspace layout.",
+  "a11y": {
+    "name": "An article; the picked part is named \"Picked: Opening\".",
+    "role": "Article with real headings.",
+    "keyboard": "The outline picks a part.",
+    "focus-management": "Focus never moves by itself.",
+    "live-updates": "Not live."
+  },
+  "classes": [
+    "fh-paper",
+    "fh-paper__part",
+    "fh-paper__tag",
+    "fh-paper__chart"
+  ],
+  "tokens": {},
+  "css": "src/component/paper.css"
+}

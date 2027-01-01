@@ -1,0 +1,23 @@
+{
+  "id": "hint",
+  "code": "hnt",
+  "level": "element",
+  "name": "Hint",
+  "plain": "A short line that names an icon button, explains a word, or says why a button cannot be pressed yet. Example: \"Free for 14 days\" over the words \"On trial\".",
+  "agent": "React: <Hint id=\"copy\" text=\"Copy the name\" press=\"C\"><Button icon=\"copy\" label=\"Copy the name\" /></Hint>, or a word as the child. Never for something a person must read.",
+  "a11y": {
+    "name": "The button or word it belongs to, tied to it by aria-describedby.",
+    "role": "tooltip.",
+    "keyboard": "Shows while its button or word has the focus.",
+    "focus-visible": "The button inside shows the shared focus ring; never outline: none.",
+    "target-size": "The button inside keeps its size.",
+    "state-not-by-color-alone": "Not a state."
+  },
+  "classes": [
+    "fh-hint",
+    "fh-hint__words",
+    "fh-hint__word"
+  ],
+  "tokens": {},
+  "css": "src/element/hint.css"
+}

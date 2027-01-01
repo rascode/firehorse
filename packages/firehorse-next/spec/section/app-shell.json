@@ -12,11 +12,11 @@
   },
   "classes": [
     "fh-app-shell",
-    "fh-app-shell__skip",
     "fh-app-shell__side",
     "fh-app-shell__bar",
     "fh-app-shell__main",
-    "fh-app-shell__aside"
+    "fh-app-shell__aside",
+    "fh-app-shell__skip"
   ],
   "tokens": {},
   "css": "src/section/app-shell.css"

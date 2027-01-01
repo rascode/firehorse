@@ -1,0 +1,21 @@
+{
+  "id": "data-field",
+  "code": "DFD",
+  "level": "group",
+  "name": "Data field",
+  "plain": "The form field that opens the data picker. It shows nothing picked, one with its drawing, or several as chips. Example: \"Pick a data set\".",
+  "agent": "React: <DataField label id picked onOpen onRemove open />. Pair it with <DataPicker>.",
+  "a11y": {
+    "grouping-label": "The label names it, and what is picked is read after it.",
+    "keyboard-order": "The field, then the cross of each chip.",
+    "error-association": "Put the error under it, as for any field."
+  },
+  "classes": [
+    "fh-data-field",
+    "fh-data-field__now",
+    "fh-data-field__open",
+    "fh-data-row"
+  ],
+  "tokens": {},
+  "css": "src/group/data-field.css"
+}

@@ -1,0 +1,21 @@
+{
+  "id": "data-chip",
+  "code": "DCH",
+  "level": "element",
+  "name": "Data chip",
+  "plain": "A data set, a model or a schema inside a sentence or a table cell: its icon, its name and its count. Example: \"Places 77,430\".",
+  "agent": "React: <DataChip name=\"Places\" icon=\"place\" tone=\"amber\" count=\"77,430\" onRemove />. onRemove adds a small cross, in a picker or a form.",
+  "a11y": {
+    "name": "The name, then the count.",
+    "role": "Text, with a button when it can be removed.",
+    "keyboard": "Enter or Space removes it.",
+    "focus-visible": "The shared focus ring on the cross.",
+    "target-size": "The cross is at least 24px.",
+    "state-not-by-color-alone": "It has a name and an icon, not only a color."
+  },
+  "classes": [
+    "fh-data-chip"
+  ],
+  "tokens": {},
+  "css": "src/element/data-chip.css"
+}

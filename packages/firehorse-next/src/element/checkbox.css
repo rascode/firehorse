@@ -1,0 +1,11 @@
+@layer fh.element {
+  .fh-checkbox { display: inline-flex; align-items: center; gap: var(--fh-space-2); min-block-size: var(--fh-target-min); font: var(--fh-text-sm) / var(--fh-leading-tight) var(--fh-font-sans); color: var(--fh-color-text); cursor: pointer; }
+  .fh-checkbox > input { -webkit-appearance: none; appearance: none; display: grid; place-items: center; flex: none; box-sizing: border-box; inline-size: 1.125rem; block-size: 1.125rem; margin: 0; border: 1px solid var(--fh-color-edge); border-radius: calc(var(--fh-radius-mark) * 1.5); background: transparent; color: var(--fh-color-raised); cursor: inherit; }
+  .fh-checkbox[data-fh-shape="round"] > input { border-radius: var(--fh-radius-pill); }
+  .fh-checkbox > input::before { content: ""; inline-size: 0.5625rem; block-size: 0.3125rem; border: solid currentcolor; border-width: 0 0 2px 2px; transform: translateY(-0.0625rem) rotate(-45deg); opacity: 0; }
+  .fh-checkbox > input:is(:checked, :indeterminate) { background: var(--fh-check-done); border-color: var(--fh-check-done); }
+  .fh-checkbox > input:is(:checked, :indeterminate)::before { opacity: 1; }
+  .fh-checkbox > input:indeterminate::before { block-size: 0; border-width: 0 0 2px; transform: none; }
+  .fh-checkbox:hover > input:not(:checked) { border-color: var(--fh-color-text); }
+  .fh-checkbox:has(input:disabled) { opacity: 0.5; cursor: not-allowed; }
+}

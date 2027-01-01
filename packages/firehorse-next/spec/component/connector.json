@@ -1,0 +1,30 @@
+{
+  "id": "connector",
+  "code": "CNV",
+  "level": "component",
+  "name": "Connector view",
+  "plain": "What our records become in each outside system, and which fields go across, out, in or both ways. Example: our \"name\" goes out to \"title\" in one shop, and 9 of 13 fields match.",
+  "agent": "React: <ConnectorView id title=\"Product, field by field\" connectors={[{ name, mark, tone, state, pairs }]} fields={[{ field, icon, to: [{ name, note, way: \"out\" }, null] }]} />. Ours always stands first, and the outside name follows. Say when a match is only proposed. Company marks come from the page.",
+  "a11y": {
+    "name": "The table is named by its title; each arrow says its way in words.",
+    "role": "ul, table with row and column headers.",
+    "keyboard": "The table takes focus, so the arrow keys slide it.",
+    "focus-management": "It never takes focus.",
+    "live-updates": "Nothing here updates while the page is open."
+  },
+  "classes": [
+    "fh-connector",
+    "fh-connector__all",
+    "fh-connector__key",
+    "fh-connector__match",
+    "fh-connector__no",
+    "fh-connector__one",
+    "fh-connector__pairs",
+    "fh-connector__sum",
+    "fh-connector__sums",
+    "fh-connector__table",
+    "fh-connector__way"
+  ],
+  "tokens": {},
+  "css": "src/component/connector.css"
+}

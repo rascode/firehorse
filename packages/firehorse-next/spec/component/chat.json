@@ -1,0 +1,119 @@
+{
+  "id": "chat",
+  "code": "cha",
+  "level": "component",
+  "name": "Chat",
+  "plain": "A talk with an agent. The window is the full chat: the agent's photo with its dot, role, day and time, and a three-line mark that closes it. Its opening is a large photo with a greeting, or a photo from edge to edge. Inline is one line inside a card that opens in place. The bar is the chat folded to its head, where you can also talk out loud. The dock is the chat at rest in the corner of a page. Example: \"Ask Maya anything\" under Maya's photo.",
+  "agent": "React, from react/interactive: <Chat look=\"inline\" agent={maya} me={dana} turns={…} onSend={…} />. The agent's photo comes first. The people in a talk always show their photos. look=\"docked\" is the message box at the end of a page: sending from it opens the TalkPanel. Give the window role, presence and now, so every chat has the same head. hello and sub make the opening until the first turn; opening=\"photo\" fills the top with the agent's photo. agents and onPick turn the name into a picker. adds puts a plus in the box. links stand along the foot. writing shows three dots; after holds a Notice at the end of the talk. <ChatBar …/> is the folded chat; listening={{ words, time }} shows the wave and the words as they come. <ChatDock agent={maya} words=\"Ask Maya\" sub=\"AI agent, online\" onPress={…} /> opens it; mark adds the three-line mark, people a second photo.",
+  "a11y": {
+    "name": "The section is named \"Talk with Maya\"; the box \"Message Maya\".",
+    "role": "Section, list and native textarea.",
+    "keyboard": "Enter sends, Shift and Enter makes a new line. Every button has a name.",
+    "focus-management": "Opening keeps focus on the box; folding leaves focus on the page.",
+    "live-updates": "New messages are announced politely."
+  },
+  "classes": [
+    "fh-chat",
+    "fh-chat-dock",
+    "fh-chat-dock__faces",
+    "fh-chat-dock__mark",
+    "fh-chat-dock__say",
+    "fh-chat-dock__words",
+    "fh-chat__asks",
+    "fh-chat__both",
+    "fh-chat__box",
+    "fh-chat__choice",
+    "fh-chat__fold",
+    "fh-chat__head",
+    "fh-chat__hello",
+    "fh-chat__keys",
+    "fh-chat__line",
+    "fh-chat__links",
+    "fh-chat__live",
+    "fh-chat__log",
+    "fh-chat__me",
+    "fh-chat__menu",
+    "fh-chat__name",
+    "fh-chat__note",
+    "fh-chat__now",
+    "fh-chat__opening",
+    "fh-chat__pick",
+    "fh-chat__plus",
+    "fh-chat__said",
+    "fh-chat__scene",
+    "fh-chat__sub",
+    "fh-chat__turn",
+    "fh-chat__up",
+    "fh-chat__voice",
+    "fh-chat__who",
+    "fh-chat__writing"
+  ],
+  "tokens": {
+    "--fh-chat-box": {
+      "value": "var(--fh-color-surface)",
+      "plain": "Fill of the message box"
+    },
+    "--fh-chat-accent": {
+      "dark": "#f0f0f0",
+      "light": "#161616",
+      "plain": "Fill of Send and of the voice button"
+    },
+    "--fh-chat-on-accent": {
+      "dark": "#161616",
+      "light": "#ffffff",
+      "plain": "The sign on that fill"
+    },
+    "--fh-chat-head": {
+      "dark": "#232323",
+      "light": "#f2f2f0",
+      "plain": "Head of the window"
+    },
+    "--fh-chat-head-text": {
+      "dark": "#f0f0f0",
+      "light": "#161616",
+      "plain": "Name in the head"
+    },
+    "--fh-chat-head-muted": {
+      "dark": "#a3a3a3",
+      "light": "#5c5c58",
+      "plain": "Quieter words in the head"
+    },
+    "--fh-chat-mine": {
+      "dark": "#353535",
+      "light": "#e9e9e6",
+      "plain": "What you said"
+    },
+    "--fh-chat-mine-text": {
+      "dark": "#f0f0f0",
+      "light": "#161616",
+      "plain": "Your words"
+    },
+    "--fh-chat-round": {
+      "value": "1.5rem",
+      "plain": "Corners of the window"
+    }
+  },
+  "css": "src/component/chat.css",
+  "pairs": [
+    {
+      "fg": "--fh-chat-on-accent",
+      "bg": "--fh-chat-accent",
+      "min": 4.5
+    },
+    {
+      "fg": "--fh-chat-head-text",
+      "bg": "--fh-chat-head",
+      "min": 4.5
+    },
+    {
+      "fg": "--fh-chat-head-muted",
+      "bg": "--fh-chat-head",
+      "min": 4.5
+    },
+    {
+      "fg": "--fh-chat-mine-text",
+      "bg": "--fh-chat-mine",
+      "min": 4.5
+    }
+  ]
+}

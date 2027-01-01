@@ -1,0 +1,15 @@
+@layer fh.component {
+  .fh-facet-grid { position: relative; overflow-x: auto; scrollbar-width: none; padding: var(--fh-space-2); border-radius: var(--fh-radius-frame); background: var(--fh-color-surface); font: var(--fh-text-xs) / 1.3 var(--fh-font-sans); color: var(--fh-color-text); }
+  .fh-facet-grid:focus-visible { outline: var(--fh-focus-width) solid var(--fh-focus-color); outline-offset: var(--fh-focus-offset); }
+  .fh-facet-grid > table { inline-size: 100%; border-collapse: separate; border-spacing: 0; }
+  .fh-facet-grid :is(th, td) { block-size: 3.25rem; padding: 0 var(--fh-space-2); text-align: center; border-block-start: 1px dashed var(--fh-color-hairline); }
+  .fh-facet-grid thead th { border: 0; font-weight: var(--fh-weight-medium); color: var(--fh-color-muted); white-space: nowrap; }
+  .fh-facet-grid tr > th:first-child { position: sticky; inset-inline-start: 0; z-index: 1; padding-inline: var(--fh-space-3); background: var(--fh-color-surface); text-align: start; }
+  .fh-facet-grid tbody th > span { display: flex; align-items: center; gap: 0.625rem; font-size: var(--fh-text-sm); font-weight: var(--fh-weight-semibold); white-space: nowrap; }
+  .fh-facet-grid tbody th a { color: inherit; text-decoration: none; }
+  .fh-facet-grid tbody th a:hover { text-decoration: underline; text-underline-offset: 0.25rem; }
+  .fh-facet-grid tbody th svg { color: var(--fh-color-muted); }
+  .fh-facet-grid td > svg { vertical-align: middle; color: var(--fh-tone); }
+  .fh-facet-grid__no { display: inline-block; inline-size: 0.1875rem; block-size: 0.1875rem; border-radius: 50%; background: var(--fh-color-edge); vertical-align: middle; }
+  .fh-facet-grid tbody tr:hover > * { background: var(--fh-color-raised); }
+}

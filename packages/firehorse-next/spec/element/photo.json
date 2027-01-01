@@ -1,0 +1,30 @@
+{
+  "id": "photo",
+  "code": "pho",
+  "level": "element",
+  "name": "Photo",
+  "plain": "A picture with rounded corners that can carry a name, a role and badges over a soft dark fade. Example: Maya, Dental Front Desk Agent, 29 days on board. The fade starts in the bottom left corner and never covers a face.",
+  "agent": "React: <Photo src alt name=\"Maya\" badges={[{ text: \"Dental Front Desk Agent\", tone: \"green\" }]} state=\"On shift\" />. Words on a photo always sit in fh-photo__words. No blur and no color wash.",
+  "a11y": {
+    "name": "The alt text, or empty when the name is written on the photo.",
+    "role": "Native image.",
+    "keyboard": "Not interactive.",
+    "focus-visible": "Shows the shared focus ring when it can be reached; never outline: none.",
+    "target-size": "Not a target.",
+    "state-not-by-color-alone": "Status badges carry the word as well as the dot."
+  },
+  "classes": [
+    "fh-photo",
+    "fh-photo__words",
+    "fh-photo__name",
+    "fh-photo__chips",
+    "fh-photo__state"
+  ],
+  "tokens": {
+    "--fh-photo-height": {
+      "value": "17rem",
+      "plain": "272px, the photo on an agent card"
+    }
+  },
+  "css": "src/element/photo.css"
+}

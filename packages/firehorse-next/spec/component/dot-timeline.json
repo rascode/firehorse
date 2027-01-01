@@ -1,0 +1,23 @@
+{
+  "id": "dot-timeline",
+  "code": "DTM",
+  "level": "component",
+  "name": "Dot timeline",
+  "plain": "The shape of a stretch of time: one line for each kind of thing, one dot for each time it happened. Example: 19 decisions and 27 errors between 2:24 and 5:30 PM.",
+  "agent": "React: <DotTimeline label rows={[{ name: \"You decided\", icon: \"question\", tone: \"violet\", at: [2, 6, 19] }]} marks={[{ at: 0, name: \"2:24 PM\" }]} />. at runs from 0 to 100. Three to six rows. Real times only.",
+  "a11y": {
+    "name": "label names it. Each row says its name and count.",
+    "role": "group, list.",
+    "keyboard": "It never takes focus.",
+    "focus-management": "It never takes focus.",
+    "live-updates": "Nothing here updates while the page is open."
+  },
+  "classes": [
+    "fh-dot-timeline",
+    "fh-dot-timeline__line",
+    "fh-dot-timeline__marks",
+    "fh-dot-timeline__rows"
+  ],
+  "tokens": {},
+  "css": "src/component/dot-timeline.css"
+}

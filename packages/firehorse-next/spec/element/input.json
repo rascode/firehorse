@@ -3,7 +3,7 @@
   "code": "inp",
   "level": "element",
   "name": "Text input, textarea and select",
-  "plain": "The box a person types in or picks from. It is 38px tall with a solid thin edge, dark enough to see (3:1), which the canvas's very pale ring is not. Example: the \"Project name\" box and the \"Area\" select on the New project form. Three sizes: small, medium, large.",
+  "plain": "The box a person types in or picks from. It has its own gray fill and no line around it; a person who asks their device for more contrast gets a solid edge. Example: the \"Project name\" box. Three sizes: small, medium, large.",
   "agent": "Use native <input class=\"fh-input\">, <textarea class=\"fh-input\"> and <select class=\"fh-input\">. Keep the native select arrow. Invalid uses aria-invalid=\"true\", which turns the edge red and thicker; the error text comes from the Group level. Sizes: data-fh-size=\"sm|lg\" (medium has no attribute). Pair an input with the button of the same size.",
   "a11y": {
     "name": "Named by its label (see field).",

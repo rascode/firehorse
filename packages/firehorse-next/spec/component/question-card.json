@@ -1,0 +1,26 @@
+{
+  "id": "question-card",
+  "code": "qst",
+  "level": "component",
+  "name": "Question card",
+  "plain": "How an agent asks: one question, the choices one under another, and always \"Other\" with a box to write in. One press picks. Example: \"Keep Isla after the trial?\" with Keep, Let go and Other.",
+  "agent": "React, from react/interactive: <QuestionCard asks={ava} answers={dana} question choices={[{ value, title, sub, recommended: true }]} onAnswer={…} />. The piece adds Other itself. Mark one choice recommended only when there is a real reason.",
+  "a11y": {
+    "name": "The question is the legend of the group.",
+    "role": "Native radio buttons in a fieldset.",
+    "keyboard": "Arrow keys move between choices, Space picks, Tab reaches the box after Other.",
+    "focus-management": "Focus stays on the choice.",
+    "live-updates": "The arrow turns green when answered, and the picked choice is read by the radio button."
+  },
+  "classes": [
+    "fh-question",
+    "fh-question__who",
+    "fh-question__ask",
+    "fh-question__choices",
+    "fh-question__choice",
+    "fh-question__words",
+    "fh-question__other"
+  ],
+  "tokens": {},
+  "css": "src/component/question-card.css"
+}

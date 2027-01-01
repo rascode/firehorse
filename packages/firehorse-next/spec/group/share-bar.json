@@ -1,0 +1,23 @@
+{
+  "id": "share-bar",
+  "code": "shr",
+  "level": "group",
+  "name": "Share bar",
+  "plain": "One thin bar split into parts of a total, with a line for each part. Example: December spend $3,390: Maya $1,895, Ava $1,495, Isla $0.",
+  "agent": "React: <ShareBar label=\"Maya $1,895, Ava $1,495\" parts={[{ name: \"Maya\", share: 1895, value: \"$1,895\" }]} />. Largest first. Four colors at most; put the rest together as \"Everything else\".",
+  "a11y": {
+    "grouping-label": "The bar is one image whose label reads the parts aloud; the list repeats them.",
+    "keyboard-order": "Not interactive.",
+    "error-association": "Not applicable: nothing is typed or picked here, so there is no error to tie to a field."
+  },
+  "classes": [
+    "fh-share",
+    "fh-share__bar",
+    "fh-share__key",
+    "fh-share__sub",
+    "fh-share__words",
+    "fh-share__value"
+  ],
+  "tokens": {},
+  "css": "src/group/share-bar.css"
+}

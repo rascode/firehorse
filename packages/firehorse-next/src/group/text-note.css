@@ -1,0 +1,5 @@
+@layer fh.group {
+  .fh-text-note { display: flex; align-items: flex-end; gap: var(--fh-space-3); margin: 0; font: var(--fh-text-md) / 1.5 var(--fh-font-sans); color: var(--fh-color-text); }
+  .fh-text-note blockquote { margin: 0; padding: var(--fh-space-3) var(--fh-space-4); border-radius: var(--fh-radius-card) var(--fh-radius-card) var(--fh-radius-card) var(--fh-radius-mark); background: var(--fh-color-raised); text-wrap: pretty; }
+  .fh-text-note figcaption { margin: var(--fh-space-1) 0 0 var(--fh-space-4); font-size: var(--fh-text-xs); color: var(--fh-color-muted); }
+}

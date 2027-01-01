@@ -1,0 +1,8 @@
+@layer fh.group {
+  .fh-bar-list { container-type: inline-size; margin: 0; padding: 0; list-style: none; font: var(--fh-text-sm) / 1.35 var(--fh-font-sans); color: var(--fh-color-text); }
+  .fh-bar-list > li { display: grid; grid-template-columns: minmax(0, 0.55fr) minmax(0, 1fr) 3.5rem; align-items: center; gap: var(--fh-space-3); min-block-size: 2.875rem; }
+  .fh-bar-list > li + li { border-block-start: 1px solid var(--fh-color-soft); }
+  .fh-bar-list small { display: block; font-size: var(--fh-text-xs); color: var(--fh-color-muted); }
+  .fh-bar-list > li > strong { text-align: end; font-weight: var(--fh-weight-semibold); }
+  @container (max-width: 22rem) { .fh-bar-list > li { grid-template-columns: minmax(0, 1fr) auto; row-gap: var(--fh-space-1); padding-block: var(--fh-space-2); } .fh-bar-list > li > :nth-child(2) { grid-column: 1 / -1; grid-row: 2; } }
+}

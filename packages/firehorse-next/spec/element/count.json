@@ -1,0 +1,21 @@
+{
+  "id": "count",
+  "code": "cnt",
+  "level": "element",
+  "name": "Count",
+  "plain": "A number in a small pill. Filled blue on the item that is picked. Example: Agents 3.",
+  "agent": "<span class=\"fh-count\">3</span>; data-fh-on on the picked item. React: <Count on>3</Count>. Say what is counted in the words before the number.",
+  "a11y": {
+    "name": "Read as text after the words it counts.",
+    "role": "Plain text.",
+    "keyboard": "Not interactive.",
+    "focus-visible": "Shows the shared focus ring when it can be reached; never outline: none.",
+    "target-size": "Not a target.",
+    "state-not-by-color-alone": "The picked item also has aria-current and a gray background."
+  },
+  "classes": [
+    "fh-count"
+  ],
+  "tokens": {},
+  "css": "src/element/count.css"
+}

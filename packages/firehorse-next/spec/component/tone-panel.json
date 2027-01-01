@@ -1,0 +1,28 @@
+{
+  "id": "tone-panel",
+  "code": "TPN",
+  "level": "component",
+  "name": "Tone panel",
+  "plain": "A wide panel in one solid color: a large title, a line or two and a button, with something real beside it or under it. Example: a green panel, \"No records system? We'll set one up\", beside a white table of records.",
+  "agent": "React: <TonePanel id fill=\"green\" title text action={…} look=\"split\">…the thing…</TonePanel>. split puts it at the right, stack puts it under, sunk lets it run off the foot. `end` is a control at the right of the title, `mark` a large drawing at the left. Fills are the card colors, never a pastel. What is inside keeps the page's own theme with theme=\"light\" or \"dark\". Inside <Mosaic> give `span`.",
+  "a11y": {
+    "name": "A section named by its heading.",
+    "role": "Native section and heading.",
+    "keyboard": "Only what you put in it is a stop.",
+    "focus-management": "Focus stays where it is.",
+    "live-updates": "Nothing here updates while the page is open."
+  },
+  "classes": [
+    "fh-tone-panel",
+    "fh-tone-panel__head",
+    "fh-tone-panel__in",
+    "fh-tone-panel__mark",
+    "fh-tone-panel__note",
+    "fh-tone-panel__text",
+    "fh-tone-panel__thing",
+    "fh-tone-panel__title",
+    "fh-tone-panel__words"
+  ],
+  "tokens": {},
+  "css": "src/component/tone-panel.css"
+}

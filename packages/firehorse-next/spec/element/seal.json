@@ -1,0 +1,29 @@
+{
+  "id": "seal",
+  "code": "SEA",
+  "level": "element",
+  "name": "Seal",
+  "plain": "A round stamp with fine lines and words around its edge. Example: a green seal that says \"Signed off\" once a model is approved, and a gray one before that.",
+  "agent": "React: <Seal words=\"Signed off • Store model\" state=\"done|waiting\" tone=\"green\" icon=\"check\" />. Give `picture` for a seal in metal; the page keeps that picture. One seal per document.",
+  "a11y": {
+    "name": "role img; the words around the edge are its name.",
+    "role": "role img.",
+    "keyboard": "Not interactive.",
+    "focus-visible": "Shows the shared focus ring when it can be reached; never outline: none.",
+    "target-size": "Not a target.",
+    "state-not-by-color-alone": "Its words or its spoken name say the same thing."
+  },
+  "classes": [
+    "fh-seal",
+    "fh-seal__core",
+    "fh-seal__sign",
+    "fh-seal__words"
+  ],
+  "tokens": {
+    "--fh-seal-size": {
+      "value": "11.25rem",
+      "plain": "180px: a seal on a certificate"
+    }
+  },
+  "css": "src/element/seal.css"
+}

@@ -1,0 +1,34 @@
+{
+  "id": "photo-wall",
+  "code": "PHW",
+  "level": "component",
+  "name": "Photo wall",
+  "plain": "Many photos in one of eight layouts, and every photo opens the same viewer. Set: up to four in one block, the last counts the rest. Lead: one large and four small. Rows and columns: no photo is cropped. Grid: even squares. Strip: a row to swipe. Fan: a few behind one card. One: a large photo with small ones under it. Example: twelve photos as a block of four with \"+8\" on the last.",
+  "agent": "React: <PhotoWall label=\"Coast and country\" look=\"set\" photos={[{ src, alt, name, shape, about, facts, label, video }]} />. shape is width over height, and rows and columns need it. It brings its own PhotoViewer; href on a photo goes to a page in place of that. `state` shows loading, failed or picked. A video shows its length and a play mark.",
+  "a11y": {
+    "name": "A list with an aria-label. Each button is named by what its photo shows.",
+    "role": "ul, li and native buttons.",
+    "keyboard": "One stop for each photo. Enter opens the viewer.",
+    "focus-management": "The viewer takes focus and gives it back to the photo that opened it.",
+    "live-updates": "Nothing here updates while the page is open."
+  },
+  "classes": [
+    "fh-photo-label",
+    "fh-photo-wall",
+    "fh-photo-wall__all",
+    "fh-photo-wall__chip",
+    "fh-photo-wall__frame",
+    "fh-photo-wall__item",
+    "fh-photo-wall__label",
+    "fh-photo-wall__more",
+    "fh-photo-wall__name",
+    "fh-photo-wall__none",
+    "fh-photo-wall__on",
+    "fh-photo-wall__open",
+    "fh-photo-wall__play",
+    "fh-photo-wall__steps",
+    "fh-photo-wall__tick"
+  ],
+  "tokens": {},
+  "css": "src/component/photo-wall.css"
+}

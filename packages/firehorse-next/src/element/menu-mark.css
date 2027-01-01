@@ -1,0 +1,10 @@
+@layer fh.element {
+  .fh-menu-mark { display: grid; place-items: center; inline-size: 3.5rem; block-size: 2.5rem; min-block-size: var(--fh-target-min); padding: 0; border: 0; border-radius: var(--fh-radius-pill); color: var(--fh-color-text); background: var(--fh-color-raised); cursor: pointer; transition: background-color var(--fh-duration-fast) var(--fh-ease); }
+  .fh-menu-mark:hover { background: var(--fh-color-float); }
+  .fh-menu-mark > svg { inline-size: 1.625rem; block-size: auto; fill: none; stroke: currentcolor; stroke-width: 2; stroke-linecap: round; overflow: visible; }
+  .fh-menu-mark line { transform-box: view-box; transform-origin: 50% 50%; transition: transform var(--fh-duration-base) var(--fh-ease-unfold), opacity var(--fh-duration-fast); }
+  .fh-menu-mark[aria-expanded="true"] line:nth-child(1) { transform: translateY(0.375rem) rotate(45deg); }
+  .fh-menu-mark[aria-expanded="true"] line:nth-child(2) { opacity: 0; }
+  .fh-menu-mark[aria-expanded="true"] line:nth-child(3) { transform: translateY(-0.375rem) rotate(-45deg); }
+  @media (pointer: coarse) { .fh-menu-mark { block-size: var(--fh-target-comfort); } }
+}

@@ -1,0 +1,34 @@
+{
+  "id": "split-ticket",
+  "code": "SPT",
+  "level": "component",
+  "name": "Split ticket",
+  "plain": "Every step as one long ticket, torn off step by step: a small drawing, three short lines, who did it, and a strip of color once it is done. Example: eight keys and the last stop side by side, Key 4 framed in gold because the work is there now.",
+  "agent": "In React use <SplitTicket label stops />. Each stop has its own tone; done stops keep it, the one in progress has a gold frame, and those ahead are gray. Use it to show a whole trip on a website; for one step use KeyTicket, for a header use TicketLine. It scrolls sideways in its own box where the page is narrower.",
+  "a11y": {
+    "name": "The ticket is a list with your label; each stop is an item that starts with its key and name.",
+    "role": "A list, in order.",
+    "keyboard": "The box takes focus, so the arrow keys scroll it.",
+    "focus-management": "Focus never moves by itself.",
+    "live-updates": "not applicable"
+  },
+  "classes": [
+    "fh-bar-code",
+    "fh-split-ticket",
+    "fh-split-ticket__art",
+    "fh-split-ticket__band",
+    "fh-split-ticket__foot",
+    "fh-split-ticket__name",
+    "fh-split-ticket__points",
+    "fh-split-ticket__say",
+    "fh-split-ticket__stop",
+    "fh-split-ticket__stops",
+    "fh-split-ticket__tick",
+    "fh-split-ticket__top",
+    "fh-split-ticket__who",
+    "fh-tear",
+    "fh-tear__ring"
+  ],
+  "tokens": {},
+  "css": "src/component/split-ticket.css"
+}

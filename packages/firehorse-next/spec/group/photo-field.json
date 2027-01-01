@@ -1,0 +1,29 @@
+{
+  "id": "photo-field",
+  "code": "PFD",
+  "level": "group",
+  "name": "Photo field",
+  "plain": "One field for adding photos in any form: drop, paste or choose, and on a phone the camera first. Example: a habit that asks for a photo when it is checked off.",
+  "agent": "React: <PhotoField label=\"Photo\" id=\"photo\" photos={…} onAdd={(files) => …} onRemove={…} />. Give each photo a percent while it is on its way; nothing has to wait for it. problem names the file and says what to do. look=\"line\" is one row for a long form.",
+  "a11y": {
+    "grouping-label": "A label above it, and \"You can leave this empty\" beside it when true.",
+    "keyboard-order": "The drop area, then each photo's remove button, then the button to add.",
+    "error-association": "role alert under the photos; it names the file and the limit."
+  },
+  "classes": [
+    "fh-photo-field",
+    "fh-photo-field__ask",
+    "fh-photo-field__camera",
+    "fh-photo-field__do",
+    "fh-photo-field__more",
+    "fh-photo-field__off",
+    "fh-photo-field__pick",
+    "fh-photo-field__say",
+    "fh-photo-field__shot",
+    "fh-photo-field__shots",
+    "fh-photo-field__top",
+    "fh-photo-field__well"
+  ],
+  "tokens": {},
+  "css": "src/group/photo-field.css"
+}

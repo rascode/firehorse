@@ -3,8 +3,8 @@
   "code": "btn",
   "level": "element",
   "name": "Button",
-  "plain": "A button that does something when pressed. Three looks: solid (the main action), soft (secondary, like Cancel) and ghost (low emphasis). Example: \"Create project\" is solid, \"Cancel\" is soft. Five sizes (XS to XL), medium by default. Labels are in sentence case.",
-  "agent": "Use <button class=\"fh-btn\" data-fh-look=\"solid|soft|ghost\" data-fh-size=\"xs|sm|md|lg|xl\">; leave out data-fh-size for medium. Ghost (GH) has no fill and no edge; \"quiet\" is its plain-name alias. Pick the size by the row it sits in, not by importance: sm beside inputs and in table toolbars, md in form footers, lg and xl on public pages. Put the verb in the label. Use <a class=\"fh-btn\"> only for navigation. Never a div. An icon-only button must have aria-label. Disabled uses the disabled attribute. A bordered low-key button is data-fh-look=\"outline\" (panel fill, hairline edge). Add the data-fh-mono attribute for mono type on small utility buttons such as \"Hide details\".",
+  "plain": "A pill that does something when pressed. Looks: solid (the main action), soft (the one beside it), outline, ghost and pay. Example: \"See bills\" is solid and \"Change card\" is soft. Five sizes. Labels are in sentence case and usually carry an icon.",
+  "agent": "Use <button class=\"fh-btn\" data-fh-look=\"solid|soft|ghost\" data-fh-size=\"xs|sm|md|lg|xl\">; leave out data-fh-size for medium. Ghost (GH) has no fill and no edge; \"quiet\" is its plain-name alias. Pick the size by the row it sits in, not by importance: sm beside inputs and in table toolbars, md in form footers, lg and xl on public pages. Put the verb in the label. Use <a class=\"fh-btn\"> only for navigation. Never a div. An icon-only button must have aria-label. Disabled uses the disabled attribute. A bordered low-key button is data-fh-look=\"outline\" (panel fill, hairline edge). Add the data-fh-mono attribute for mono type on small utility buttons such as \"Hide details\". React: <Button look=\"soft\" size=\"lg\" icon=\"chat\">Open conversations</Button>. An icon after the words says what happens next; go puts it in its own segment behind a fine line. An icon alone makes a round button and needs a label. look=\"pay\" is for the one pay button on an invoice. data-fh-wide fills the width of what holds it, for the one action of a small page. look=\"end\" is the red button of a confirm box, only when something stops or goes away.",
   "a11y": {
     "name": "The visible label is the accessible name. Icon-only buttons need aria-label; the browser check fails a button with neither.",
     "role": "Native HTML element, so the role is built in.",
@@ -14,7 +14,8 @@
     "state-not-by-color-alone": "Disabled lowers contrast (exempt under WCAG 1.4.3) and changes the cursor; pressed shows a visible inset."
   },
   "classes": [
-    "fh-btn"
+    "fh-btn",
+    "fh-btn__go"
   ],
   "tokens": {
     "--fh-btn-height": {
@@ -56,6 +57,14 @@
     "--fh-btn-pad-xl": {
       "value": "1.5rem",
       "plain": "Side padding, extra large"
+    },
+    "--fh-btn-pay": {
+      "value": "#15803d",
+      "plain": "Fill of the one pay button on a page"
+    },
+    "--fh-btn-on-pay": {
+      "value": "#ffffff",
+      "plain": "Words on the pay button"
     }
   },
   "css": "src/element/button.css"

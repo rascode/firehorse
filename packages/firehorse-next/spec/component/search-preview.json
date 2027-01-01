@@ -1,0 +1,24 @@
+{
+  "id": "search-preview",
+  "code": "SPV",
+  "level": "component",
+  "name": "Search preview",
+  "plain": "How a page looks to people who have not opened it: in a search, as a shared link, or inside an AI answer. Example: \"Straw sun hat\" with its address and one line.",
+  "agent": "React: <SearchPreview as=\"result\" site path title text /> or as=\"link\" with photo, or as=\"answer\" with question. Put it in a <Card> that names where it is seen. Use the real title and text, so a person sees what is missing. Nobody can promise an answer engine will quote it.",
+  "a11y": {
+    "name": "The card around it names it.",
+    "role": "Text, and a link when it opens.",
+    "keyboard": "The title, when it is a link.",
+    "focus-management": "It never takes focus.",
+    "live-updates": "Nothing here updates while the page is open."
+  },
+  "classes": [
+    "fh-search-preview",
+    "fh-search-preview__none",
+    "fh-search-preview__said",
+    "fh-search-preview__title",
+    "fh-search-preview__where"
+  ],
+  "tokens": {},
+  "css": "src/component/search-preview.css"
+}

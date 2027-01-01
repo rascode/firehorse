@@ -1,0 +1,23 @@
+{
+  "id": "signature",
+  "code": "SIG",
+  "level": "element",
+  "name": "Signature",
+  "plain": "A written name above a line, or an empty line that waits for one. Example: \"Sign here\" before approval, the drawn name after.",
+  "agent": "React: <Signature name=\"Dana Reyes\" picture={src} /> or <Signature name=\"Dana Reyes\" /> while it waits. The picture is the person's own file; never draw or type one for them.",
+  "a11y": {
+    "name": "The picture's alt says \"Signed by\" and the name; an empty line says \"Sign here\".",
+    "role": "A figure with its caption.",
+    "keyboard": "Not interactive.",
+    "focus-visible": "Shows the shared focus ring when it can be reached; never outline: none.",
+    "target-size": "Not a target.",
+    "state-not-by-color-alone": "Its words or its spoken name say the same thing."
+  },
+  "classes": [
+    "fh-signature",
+    "fh-signature__line",
+    "fh-signature__name"
+  ],
+  "tokens": {},
+  "css": "src/element/signature.css"
+}

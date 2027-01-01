@@ -1,0 +1,12 @@
+@layer fh.component {
+  .fh-paper { box-sizing: border-box; inline-size: 100%; max-inline-size: 41.25rem; margin-inline: auto; font: var(--fh-text-lg) / 1.65 var(--fh-font-sans); color: var(--fh-color-muted); }
+  .fh-paper__part { position: relative; margin-inline: calc(-1 * var(--fh-space-5)); padding: var(--fh-space-3) var(--fh-space-5); border-radius: var(--fh-radius-inner); }
+  .fh-paper__part[data-fh-state="picked"] { box-shadow: 0 0 0 2px var(--fh-color-sky); }
+  .fh-paper__tag { position: absolute; inset-block-start: -0.75rem; inset-inline-start: var(--fh-space-4); padding: var(--fh-space-1) var(--fh-space-3); border: 0; border-radius: var(--fh-radius-pill); background: var(--fh-color-sky); color: var(--fh-color-bg); font: var(--fh-weight-semibold) var(--fh-text-2xs) / 1.2 var(--fh-font-sans); }
+  .fh-paper :is(h1, h2) { margin: 0 0 var(--fh-space-2); font-family: var(--fh-font-head); font-weight: var(--fh-weight-head); letter-spacing: var(--fh-tracking-display); color: var(--fh-color-text); text-wrap: balance; }
+  .fh-paper h1 { font-size: var(--fh-text-3xl); line-height: 1.02; }
+  .fh-paper h2 { font-size: var(--fh-text-xl); line-height: 1.1; }
+  .fh-paper p { margin: 0; text-wrap: pretty; }
+  .fh-paper blockquote { margin: 0; padding: var(--fh-space-4) var(--fh-space-5); border-radius: var(--fh-radius-inner); background: var(--fh-color-raised); font-weight: var(--fh-weight-medium); color: var(--fh-color-text); }
+  .fh-paper__chart { max-inline-size: 22rem; }
+}

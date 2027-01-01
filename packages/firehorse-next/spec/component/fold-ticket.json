@@ -1,0 +1,27 @@
+{
+  "id": "fold-ticket",
+  "code": "FDT",
+  "level": "component",
+  "name": "Folding ticket",
+  "plain": "A ticket that folds as the page scrolls: each finished part closes with a small lock, until the last one turns to gold. Example: Key 1 to Key 8 close one by one, then \"Golden key, minted for Store\" and its certificate slide in.",
+  "agent": "In React use <FoldTicket label stops last done minted>{what slides in at the end}</FoldTicket>. Only finished stops fold: done says how many, and sealed says the last one is closed too. It follows the scroll by itself and opens again on the way up. at holds it at one frame, for a picture or a small card. Use one on a page. Sound plays only after a person turns it on with the button; leave sound out to show no button.",
+  "a11y": {
+    "name": "A list with your label; a folded stop says its name and \"locked\".",
+    "role": "A list, then what slides in.",
+    "keyboard": "Only the sound button. Scrolling with the keyboard folds it too.",
+    "focus-management": "Focus never moves by itself.",
+    "live-updates": "Nothing is announced while scrolling; the list always reads right."
+  },
+  "classes": [
+    "fh-fold-ticket",
+    "fh-fold-ticket__after",
+    "fh-fold-ticket__gold",
+    "fh-fold-ticket__sound",
+    "fh-fold-ticket__stay",
+    "fh-fold-ticket__stop",
+    "fh-fold-ticket__stops",
+    "fh-fold-ticket__words"
+  ],
+  "tokens": {},
+  "css": "src/component/fold-ticket.css"
+}

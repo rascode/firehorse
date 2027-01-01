@@ -1,0 +1,9 @@
+@layer fh.group {
+  .fh-photo-label { box-sizing: border-box; display: inline-flex; align-items: center; gap: 0.1875rem; max-inline-size: 100%; padding: 0.1875rem; border-radius: var(--fh-radius-pill); background: var(--fh-fill, var(--fh-fill-red)); color: var(--fh-on-fill-light); font: var(--fh-weight-semibold) var(--fh-text-sm) / 1.2 var(--fh-font-sans); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .fh-photo-label[data-fh-fill="amber"] { color: var(--fh-on-fill-dark); }
+  .fh-photo-label__title, .fh-photo-label__end { min-inline-size: 0; padding: 0.3125rem 0.625rem; border-radius: inherit; }
+  .fh-photo-label__title { overflow: hidden; text-overflow: ellipsis; }
+  .fh-photo-label__end { flex: none; background: color-mix(in oklab, currentcolor 16%, transparent); }
+  .fh-photo-label[data-fh-look="foot"] { display: flex; justify-content: space-between; padding: 0.375rem; border-radius: 0; }
+  .fh-photo-label[data-fh-look="foot"] > * { padding: var(--fh-space-2) 0.625rem; border-radius: var(--fh-radius-control); }
+}

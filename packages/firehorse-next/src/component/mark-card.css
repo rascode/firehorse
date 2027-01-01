@@ -1,0 +1,14 @@
+@layer fh.component {
+  .fh-mark-card { container-type: inline-size; min-inline-size: 0; border-radius: var(--fh-radius-card); background: var(--fh-color-raised); color: var(--fh-color-text); font: var(--fh-text-md) / 1.5 var(--fh-font-sans); }
+  .fh-mark-card__in { display: grid; gap: var(--fh-space-5); padding: var(--fh-space-5); }
+  .fh-mark-card :where(p, h3, ul) { margin: 0; padding: 0; list-style: none; }
+  .fh-mark-card__art { display: grid; place-items: center; min-block-size: 10rem; border-radius: var(--fh-radius-inner); background: var(--fh-color-surface); }
+  .fh-mark-card__art > svg { inline-size: auto; block-size: 6rem; }
+  .fh-mark-card__words { display: grid; align-content: center; justify-items: start; gap: var(--fh-space-3); }
+  .fh-mark-card__title { font: var(--fh-weight-head) clamp(1.5rem, 6cqi, 2.125rem) / 1.1 var(--fh-font-head); letter-spacing: var(--fh-tracking-title); text-wrap: balance; }
+  .fh-mark-card__words > p { color: var(--fh-color-muted); }
+  .fh-mark-card__words > ul { justify-self: stretch; }
+  .fh-mark-card__words li { display: flex; align-items: center; justify-content: space-between; gap: var(--fh-space-3); padding-block: var(--fh-space-2); }
+  .fh-mark-card__words li + li { border-block-start: 1px dashed var(--fh-color-hairline); }
+  @container (min-width: 32rem) { .fh-mark-card__in { grid-template-columns: minmax(8rem, 1fr) 1.9fr; } .fh-mark-card__art > svg { block-size: 9rem; } }
+}

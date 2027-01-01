@@ -1,0 +1,6 @@
+@layer fh.group {
+  .fh-type-sample { display: grid; gap: var(--fh-space-3); margin: 0; font: var(--fh-text-md) / 1.5 var(--fh-font-sans); color: var(--fh-color-text); }
+  .fh-type-sample dt { font-size: var(--fh-text-xs); color: var(--fh-color-muted); }
+  .fh-type-sample dd { margin: var(--fh-space-1) 0 0; }
+  .fh-type-sample [data-fh-size="lg"] > dd { font: var(--fh-weight-head) var(--fh-text-3xl) / 1.1 var(--fh-font-head); letter-spacing: var(--fh-tracking-display); text-wrap: balance; }
+}

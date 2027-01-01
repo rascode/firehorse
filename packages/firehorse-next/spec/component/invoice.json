@@ -1,0 +1,25 @@
+{
+  "id": "invoice",
+  "code": "IVC",
+  "level": "component",
+  "name": "Invoice lines",
+  "plain": "The inside of a bill: who it is from and for, each line, the sums, and what is due. Example: Managed support, 1 month, $900.00, and $1,170.00 due.",
+  "agent": "React: <Card id bar sum={{ label: \"Invoice INV-1042\", value: \"$1,170.00\" }}><InvoiceLines from to lines sums due note /></Card>. Amounts are right-aligned with cents. Say why in note, in the sender's own words. The button that pays stands in the page's head and under the card.",
+  "a11y": {
+    "name": "The table is named \"What is billed\".",
+    "role": "table with row headers and a foot.",
+    "keyboard": "The table takes focus, so the arrow keys slide it on a phone.",
+    "focus-management": "It never takes focus.",
+    "live-updates": "Nothing here updates while the page is open."
+  },
+  "classes": [
+    "fh-invoice",
+    "fh-invoice__due",
+    "fh-invoice__many",
+    "fh-invoice__note",
+    "fh-invoice__sheet",
+    "fh-invoice__who"
+  ],
+  "tokens": {},
+  "css": "src/component/invoice.css"
+}

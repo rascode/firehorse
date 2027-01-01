@@ -1,0 +1,22 @@
+{
+  "id": "talk-photos",
+  "code": "TPH",
+  "level": "component",
+  "name": "Photos that open a talk",
+  "plain": "Two photos in one bubble with a short line beside them, like people leaning into the page. Pressing any of it opens the talk. Example: the agent and the person who leads it, and \"Ask about our hats\".",
+  "agent": "React: <TalkPhotos people={[reginald, rascode]} words=\"Ask about\" mark={<Wordmark … />} onPress={open} />. It goes inside <TalkRoom>. The agent stands first. One on a page.",
+  "a11y": {
+    "name": "The button says what the talk is about.",
+    "role": "One native button around all of it.",
+    "keyboard": "One stop. Enter and Space open the talk.",
+    "focus-management": "The talk takes focus, and gives it back here when it closes.",
+    "live-updates": "Nothing here updates while the page is open."
+  },
+  "classes": [
+    "fh-talk-photos",
+    "fh-talk-photos__face",
+    "fh-talk-photos__say"
+  ],
+  "tokens": {},
+  "css": "src/component/talk-photos.css"
+}

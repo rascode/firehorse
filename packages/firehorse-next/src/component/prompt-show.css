@@ -1,0 +1,8 @@
+@layer fh.component {
+  .fh-prompt-show { display: grid; align-content: center; justify-items: start; gap: var(--fh-space-6); box-sizing: border-box; min-block-size: 28rem; padding: var(--fh-space-7); border-radius: var(--fh-radius-frame); background: var(--fh-color-surface); font-family: var(--fh-font-sans); }
+  .fh-prompt-show__words { margin: 0; font: var(--fh-weight-head) var(--fh-text-2xl) / 1.35 var(--fh-font-head); letter-spacing: var(--fh-tracking-title); color: var(--fh-color-text); text-wrap: pretty; }
+  .fh-prompt-show__blank { padding: 0 0.3em; border: 1px dashed var(--fh-color-edge); border-radius: 0.3em; color: var(--fh-color-muted); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+  .fh-prompt-show__note { margin: 0; max-inline-size: 34em; font-size: var(--fh-text-sm); line-height: 1.5; color: var(--fh-color-muted); }
+  .fh-prompt-show[data-fh-size="sm"] { min-block-size: 0; padding: 0; background: none; }
+  .fh-prompt-show[data-fh-size="sm"] > .fh-prompt-show__words { font: var(--fh-text-sm) / 1.55 var(--fh-font-sans); letter-spacing: 0; }
+}

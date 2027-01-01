@@ -1,0 +1,22 @@
+{
+  "id": "type-tag",
+  "code": "TPG",
+  "level": "element",
+  "name": "Type tag",
+  "plain": "What a field holds, as one small icon and a word, or the table it points to, underlined. Example: \"short text\", \"money\", or \"product_kinds\".",
+  "agent": "React: <TypeTag kind=\"money\" /> or <TypeTag to=\"product_kinds\" href />. A field that has a data set always points to it, never to a word. Never an abbreviation.",
+  "a11y": {
+    "name": "The word is the name.",
+    "role": "A link when it points somewhere, otherwise text.",
+    "keyboard": "Enter follows the link.",
+    "focus-visible": "The shared focus ring.",
+    "target-size": "The link sits in a row at least 2rem tall.",
+    "state-not-by-color-alone": "Each kind has its own icon and word, not only a color."
+  },
+  "classes": [
+    "fh-type-tag",
+    "fh-type-tag__to"
+  ],
+  "tokens": {},
+  "css": "src/element/type-tag.css"
+}

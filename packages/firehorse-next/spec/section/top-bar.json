@@ -1,0 +1,22 @@
+{
+  "id": "top-bar",
+  "code": "top",
+  "level": "section",
+  "name": "Top bar",
+  "plain": "The line at the top of every page: where you are, and who you are. Example: Halden Dental / Agents, and Dana Reyes.",
+  "agent": "React: <TopBar trail={[{ name: \"Halden Dental\", href: \"/\" }, { name: \"Agents\" }]} end={<ProfilePicker …/>} />. Lives in the bar of the app shell. React: <FindButton onOpen={…} /> opens the search, <AskButton agent={…} onOpen={…} /> opens the talk. On a phone both become round. The page layouts place them.",
+  "a11y": {
+    "landmark": "Sits in the page banner; the trail is a nav named Breadcrumb.",
+    "heading-order": "No heading.",
+    "reading-order": "Trail first, then the profile."
+  },
+  "classes": [
+    "fh-top-bar",
+    "fh-top-bar__trail",
+    "fh-top-bar__end",
+    "fh-top-bar__find",
+    "fh-top-bar__ask"
+  ],
+  "tokens": {},
+  "css": "src/section/top-bar.css"
+}

@@ -1,0 +1,27 @@
+{
+  "id": "compare",
+  "code": "CMP",
+  "level": "component",
+  "name": "Comparison table",
+  "plain": "Offers side by side, one row each: what it is called, its price, how much it holds, and a tick or a line for each thing inside. Example: six levels down the side, \"Signed\" across the top, and a tick from the fourth level on.",
+  "agent": "React: <CompareTable label columns={[\"Price\", …]} rows={[{ name, icon, tone, cells: [{ main: \"$99\", sub: \"once\" }, { value: 38, label: \"3 of 8\" }, true, false, \"Once\"] }]} />. Use it for three or more offers that differ in the same ways. For records use Collection.",
+  "a11y": {
+    "name": "The table has a caption for screen readers, and every row and column has a heading.",
+    "role": "A native table. A tick reads \"Yes\" and a line reads \"No\".",
+    "keyboard": "The table scrolls sideways with the arrow keys when it does not fit.",
+    "focus-management": "Focus stays where it is.",
+    "live-updates": "Nothing here updates while the page is open."
+  },
+  "classes": [
+    "fh-compare",
+    "fh-compare__bar",
+    "fh-compare__cell",
+    "fh-compare__head",
+    "fh-compare__name",
+    "fh-compare__no",
+    "fh-compare__table",
+    "fh-compare__two"
+  ],
+  "tokens": {},
+  "css": "src/component/compare.css"
+}

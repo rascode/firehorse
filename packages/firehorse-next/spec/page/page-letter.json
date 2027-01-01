@@ -1,0 +1,21 @@
+{
+  "id": "page-letter",
+  "code": "PLR",
+  "level": "page",
+  "name": "Letter page",
+  "plain": "One email shown as a page: whose it is, the letter with one button, and why the person gets it. Examples: you are in, your receipt, your card was declined.",
+  "agent": "React: <LetterPage name={<Wordmark … />} letter={{ id, from, subject, when, title, text, rows, action }} foot=\"…\" /> in react/layouts.tsx, for \"See it in a browser\". Mail programs ignore stylesheets, so the email itself comes from letterHtml(…) in react/email.ts, with the same words. One letter says one thing and has one button.",
+  "a11y": {
+    "title": "The letter's title is the one h1.",
+    "skip-link": "Not needed: nothing comes before the letter but the name.",
+    "landmarks": "header, main and footer, each once.",
+    "responsive-reflow": "One column, never wider than 40rem; nothing scrolls sideways at 320px."
+  },
+  "classes": [
+    "fh-page-letter",
+    "fh-page-letter__foot",
+    "fh-page-letter__name"
+  ],
+  "tokens": {},
+  "css": "src/page/page-letter.css"
+}

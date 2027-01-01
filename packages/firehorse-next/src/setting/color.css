@@ -1,0 +1,14 @@
+/* One tone, set once. Every piece inside reads --fh-tone. */
+@layer fh.setting {
+  [data-fh-tone="sky"] { --fh-tone: var(--fh-color-sky); }
+  [data-fh-tone="green"] { --fh-tone: var(--fh-color-green); }
+  [data-fh-tone="amber"] { --fh-tone: var(--fh-color-amber); }
+  [data-fh-tone="violet"] { --fh-tone: var(--fh-color-violet); }
+  [data-fh-tone="red"] { --fh-tone: var(--fh-color-red); }
+  [data-fh-tone="pink"] { --fh-tone: var(--fh-color-pink); }
+  /* the warm ground of a website page; cards on it are white */
+  [data-fh-ground="paper"] { --fh-color-bg: var(--fh-color-paper); --fh-color-raised: var(--fh-color-paper-card); --fh-color-lifted: var(--fh-color-paper-card); }
+  @media (prefers-contrast: more), (forced-colors: active) {
+    :root, [data-fh-theme] { --fh-color-card-edge: var(--fh-color-edge); --fh-color-field-edge: var(--fh-color-edge); }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "id": "review",
+  "code": "RVW",
+  "level": "component",
+  "name": "Review",
+  "plain": "What someone wrote about the business, their stars, and what the owner said back. Example: three stars, \"I waited 35 minutes\", and a reply that is ready to send.",
+  "agent": "React: <Review id name=\"Tom A.\" when=\"Yesterday\" stars={3} words reply or waiting actions />. Real reviews only, word for word. When nobody has replied, the first button sends the draft.",
+  "a11y": {
+    "name": "Named by the writer.",
+    "role": "article, blockquote.",
+    "keyboard": "Its buttons.",
+    "focus-management": "It never takes focus.",
+    "live-updates": "Nothing here updates while the page is open."
+  },
+  "classes": [
+    "fh-review"
+  ],
+  "tokens": {},
+  "css": "src/component/review.css"
+}

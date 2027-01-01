@@ -1,0 +1,27 @@
+{
+  "id": "markdown-editor",
+  "code": "mde",
+  "level": "component",
+  "name": "Markdown editor",
+  "plain": "A page to write in, with buttons for bold, lists and boxes to tick, and a switch between Write, Both and Read. It saves by itself. Example: the notes on one action.",
+  "agent": "React: <MarkdownEditor name=\"Notes\" value={text} onSave={save} hint=\"Write down what matters here\" />. The small one, for one remark, comes with RemarkThread.",
+  "a11y": {
+    "name": "The section and its box carry the name; each tool is named.",
+    "role": "A labeled section with a text box and native buttons.",
+    "keyboard": "Cmd or Ctrl with B, I and K for bold, italic and a link; Enter carries a list on; Escape or Cmd and Enter goes back to reading.",
+    "focus-management": "Opening for writing moves focus to the end of the words.",
+    "live-updates": "A status says Saved, Saving or Not saved."
+  },
+  "classes": [
+    "fh-markdown-editor",
+    "fh-markdown-editor__bar",
+    "fh-markdown-editor__name",
+    "fh-markdown-editor__tools",
+    "fh-markdown-editor__sides",
+    "fh-markdown-editor__paper",
+    "fh-markdown-editor__read",
+    "fh-markdown-editor__foot"
+  ],
+  "tokens": {},
+  "css": "src/component/markdown-editor.css"
+}

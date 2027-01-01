@@ -1,0 +1,25 @@
+{
+  "id": "testimonial",
+  "code": "TSM",
+  "level": "component",
+  "name": "Testimonial",
+  "plain": "What one person says about an agent or a service, between the agent's photo and their own. Until the person has said something, the space says so. Example: \"Waiting for their own words\" beside an empty photo place.",
+  "agent": "React: <Testimonial id fill=\"violet\" about={{ photo, name, role }} who={{ name, role, photo }} quote=\"…\" />. With no quote pass waiting={{ note, title, text }}. Never write words for a person who has not said them, and never show a stock photo as them.",
+  "a11y": {
+    "name": "An article named by its heading.",
+    "role": "A figure with a blockquote, or a plain heading while it waits.",
+    "keyboard": "Nothing to press.",
+    "focus-management": "Focus stays where it is.",
+    "live-updates": "Nothing here updates while the page is open."
+  },
+  "classes": [
+    "fh-testimonial",
+    "fh-testimonial__place",
+    "fh-testimonial__text",
+    "fh-testimonial__title",
+    "fh-testimonial__who",
+    "fh-testimonial__words"
+  ],
+  "tokens": {},
+  "css": "src/component/testimonial.css"
+}

@@ -1,0 +1,15 @@
+@layer fh.component {
+  .fh-chart { position: relative; display: grid; margin: 0; font: var(--fh-text-2xs) / 1 var(--fh-font-sans); color: var(--fh-color-muted); }
+  .fh-chart__bars { display: flex; align-items: stretch; gap: 0.3125rem; block-size: var(--fh-chart-height); margin: 0; padding: 0; list-style: none; }
+  .fh-chart__bars > li { flex: 1; display: grid; grid-template-rows: 1fr auto; gap: 0.375rem; min-inline-size: 0; text-align: center; }
+  .fh-chart__bars > li > i { align-self: end; block-size: max(2px, var(--_v, 0%)); border-radius: var(--fh-radius-mark) var(--fh-radius-mark) 0 0; background: var(--fh-chart-tone); }
+  .fh-chart__line { display: block; inline-size: 100%; block-size: var(--fh-chart-height); overflow: visible; }
+  .fh-chart__line > path { fill: none; stroke: var(--fh-chart-tone); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+  .fh-chart__line > path[data-area] { stroke: none; fill: color-mix(in oklab, var(--fh-chart-tone) 13%, transparent); }
+  .fh-chart__axis { display: flex; justify-content: space-between; padding: var(--fh-space-2) var(--fh-space-3); }
+  .fh-chart[data-fh-size="lg"] { --fh-chart-height: 8rem; }
+  .fh-chart[data-fh-size="sm"] { --fh-chart-height: 3.625rem; }
+  .fh-chart__figures { display: flex; gap: var(--fh-space-3); margin: 0; font-size: var(--fh-text-xs); }
+  .fh-chart__figures > div { flex: 1; display: grid; gap: var(--fh-space-1); align-content: start; }
+  .fh-chart__figures dd { order: -1; margin: 0; font-family: var(--fh-font-head); font-size: var(--fh-text-title); font-weight: var(--fh-weight-head); letter-spacing: var(--fh-tracking-title); color: var(--fh-color-text); }
+}

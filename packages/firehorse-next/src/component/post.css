@@ -1,0 +1,7 @@
+@layer fh.component {
+  .fh-post { display: grid; gap: var(--fh-space-3); padding: var(--fh-space-4); border-radius: var(--fh-radius-inner); background: var(--fh-color-surface); font: var(--fh-text-md) / 1.5 var(--fh-font-sans); color: var(--fh-color-text); }
+  .fh-post > img { inline-size: 100%; aspect-ratio: 16 / 9; border-radius: var(--fh-radius-control); object-fit: cover; }
+  .fh-post > strong { font-weight: var(--fh-weight-semibold); }
+  .fh-post > p { margin: 0; text-wrap: pretty; }
+  .fh-post__did { padding: var(--fh-space-3) var(--fh-space-1) 0; }
+}

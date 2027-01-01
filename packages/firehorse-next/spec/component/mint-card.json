@@ -1,0 +1,25 @@
+{
+  "id": "mint-card",
+  "code": "MNT",
+  "level": "component",
+  "name": "Minting certificate",
+  "plain": "One wide line that marks the moment a model is finished: a mark in a dashed ring, what was finished, and its number, date and name. Example: \"Golden key minted for Store\", No. 0042, Jan 1, 2027, signed by Rascode.",
+  "agent": "In React use <MintCard id mark kind title text facts />. Put it right after FoldTicket or where a trip ends. For the full certificate, with a seal and a signature, use Certificate.",
+  "a11y": {
+    "name": "An article named by its title.",
+    "role": "A list of facts with names.",
+    "keyboard": "not applicable: nothing to press",
+    "focus-management": "not applicable",
+    "live-updates": "not applicable"
+  },
+  "classes": [
+    "fh-mint-card",
+    "fh-mint-card__facts",
+    "fh-mint-card__kind",
+    "fh-mint-card__mark",
+    "fh-mint-card__title",
+    "fh-mint-card__words"
+  ],
+  "tokens": {},
+  "css": "src/component/mint-card.css"
+}

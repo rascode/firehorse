@@ -1,0 +1,21 @@
+{
+  "id": "action-row",
+  "code": "act",
+  "level": "group",
+  "name": "Action row",
+  "plain": "The buttons that finish a card: the main one is wide, the others sit beside it. A notice is the same row on a soft color with a reason. Example: See bills, Change card. Notice: \"Save $6,780 a year\", Compare.",
+  "agent": "React: <ActionRow look=\"fill\"><Button size=\"lg\">See bills</Button><Button size=\"lg\" look=\"soft\">Change card</Button></ActionRow>, or <Notice icon=\"tag\" title=\"Save $6,780 a year\" action={…} />. One main button at most.",
+  "a11y": {
+    "grouping-label": "role=group with a label.",
+    "keyboard-order": "Main action first, in reading order.",
+    "error-association": "Not applicable: nothing is typed or picked here, so there is no error to tie to a field."
+  },
+  "classes": [
+    "fh-actions",
+    "fh-actions__words",
+    "fh-actions__title",
+    "fh-actions__sub"
+  ],
+  "tokens": {},
+  "css": "src/group/action-row.css"
+}

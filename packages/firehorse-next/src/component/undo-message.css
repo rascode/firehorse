@@ -1,0 +1,13 @@
+@layer fh.component {
+  .fh-said { display: flex; align-items: center; gap: var(--fh-space-3); box-sizing: border-box; min-block-size: 3.5rem; padding: var(--fh-space-2) var(--fh-space-2) var(--fh-space-2) var(--fh-space-4); border-radius: var(--fh-radius-pill); background: var(--fh-color-panel); font: var(--fh-weight-medium) var(--fh-text-sm) / 1.35 var(--fh-font-sans); color: var(--fh-color-text); }
+  .fh-said > svg { flex: none; inline-size: 1.125rem; block-size: 1.125rem; color: var(--fh-tone); }
+  .fh-said__words { flex: 1; min-inline-size: 0; }
+  .fh-said__words > small { display: block; font-size: var(--fh-text-xs); font-weight: 400; color: var(--fh-color-muted); }
+  .fh-said__undo { display: inline-flex; align-items: center; gap: var(--fh-space-2); block-size: 2.5rem; padding: 0 var(--fh-space-4) 0 var(--fh-space-3); border: 0; border-radius: var(--fh-radius-pill); background: var(--fh-color-hairline); color: inherit; font: var(--fh-weight-semibold) var(--fh-text-xs) / 1 var(--fh-font-sans); cursor: pointer; }
+  .fh-said__undo > svg { inline-size: 1.125rem; block-size: 1.125rem; rotate: -90deg; fill: none; stroke: currentColor; stroke-width: 2; }
+  .fh-said__undo circle:first-child { opacity: 0.22; }
+  .fh-said__undo circle + circle { stroke-dasharray: 47; animation: fh-said-time var(--fh-said-time) linear forwards; }
+  .fh-said[data-fh-place="page"] { position: fixed; z-index: 30; inset-block-end: var(--fh-space-5); inset-inline-start: 5.5rem; max-inline-size: min(30rem, 100vw - 7rem); }
+  @keyframes fh-said-time { to { stroke-dashoffset: 47; } }
+  @media (max-width: 48rem) { .fh-said[data-fh-place="page"] { inset-block-end: 5.5rem; inset-inline: var(--fh-space-3); max-inline-size: none; } }
+}

@@ -1,0 +1,24 @@
+{
+  "id": "pay-ways",
+  "code": "PAY",
+  "level": "group",
+  "name": "Ways to pay",
+  "plain": "One choice from a short list, each with a line of explanation, its marks at the end and its own fields below while it is chosen. Example: Card with two card logos and the number field, then bank account, then invoice.",
+  "agent": "React: <ChoiceRows label=\"How do you want to pay?\" name=\"way\" value=\"card\" options={[{ value, title, sub, logos, end, panel }]} />. end holds a price for a plan. Never ask for a card number in a field of your own: panel receives the payment service's own fields.",
+  "a11y": {
+    "grouping-label": "A fieldset; its legend asks the question.",
+    "keyboard-order": "One stop for the choice, then the fields of the chosen one.",
+    "error-association": "The fields in the panel carry their own."
+  },
+  "classes": [
+    "fh-pay-ways",
+    "fh-pay-ways__end",
+    "fh-pay-ways__legend",
+    "fh-pay-ways__logos",
+    "fh-pay-ways__panel",
+    "fh-pay-ways__row",
+    "fh-pay-ways__words"
+  ],
+  "tokens": {},
+  "css": "src/group/pay-ways.css"
+}

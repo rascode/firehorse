@@ -4,7 +4,7 @@
   "level": "component",
   "name": "Calendar",
   "plain": "A month you can pick days from. Example: choosing a due date, or a stay from December 10 to December 14. It has month and year jumps and can mark days as unavailable.",
-  "agent": "Write <div class=\"fh-calendar\" data-mode=\"single\" data-label=\"Due date\"></div> and load calendar.js; it builds the rest. data-mode is single or range. Optional: data-min and data-max (YYYY-MM-DD), data-disabled=\"2026-12-25,2026-12-26\", data-value or data-start and data-end, data-locale. Read the result from the fh:calendar-change event (detail.start, detail.end, detail.complete) or calendar.fhCalendar.value(). Never build the grid by hand. For a form field use the date picker (dtp) instead.",
+  "agent": "React: <Calendar label today value onChange />, or kind=\"range\" with until. closed lists days nobody can pick. Write <div class=\"fh-calendar\" data-mode=\"single\" data-label=\"Due date\"></div> and load calendar.js; it builds the rest. data-mode is single or range. Optional: data-min and data-max (YYYY-MM-DD), data-disabled=\"2026-12-25,2026-12-26\", data-value or data-start and data-end, data-locale. Read the result from the fh:calendar-change event (detail.start, detail.end, detail.complete) or calendar.fhCalendar.value(). Never build the grid by hand. For a form field use the date picker (dtp) instead.",
   "a11y": {
     "name": "The calendar is a group named by its label, the grid is named by the month shown, and every day button says its full date, for example \"Thursday, December 10, 2026\".",
     "role": "A table with role grid, column headers with full weekday names, and gridcells that carry aria-selected. Today carries aria-current=date. Unavailable days carry aria-disabled.",
@@ -14,13 +14,13 @@
   },
   "classes": [
     "fh-calendar",
+    "fh-calendar__day",
+    "fh-calendar__grid",
     "fh-calendar__head",
     "fh-calendar__nav",
     "fh-calendar__select",
-    "fh-calendar__title",
-    "fh-calendar__grid",
-    "fh-calendar__day",
-    "fh-calendar__status"
+    "fh-calendar__status",
+    "fh-calendar__title"
   ],
   "tokens": {},
   "css": "src/component/calendar.css",

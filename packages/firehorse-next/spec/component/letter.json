@@ -1,0 +1,22 @@
+{
+  "id": "letter",
+  "code": "LTR",
+  "level": "component",
+  "name": "Letter",
+  "plain": "An email as the person gets it: who it is from, one message, one button. Example: \"You are in, Dana\", with $0 today and one button, \"Open your page\".",
+  "agent": "React: <Letter id from subject when title text rows action foot />. One job and one button for each letter. Money letters say the amount first. Never ask for two things at once. <TextNote> shows a text message.",
+  "a11y": {
+    "name": "Named by its title.",
+    "role": "article, list.",
+    "keyboard": "Its one button.",
+    "focus-management": "It never takes focus.",
+    "live-updates": "Nothing here updates while the page is open."
+  },
+  "classes": [
+    "fh-letter",
+    "fh-letter__body",
+    "fh-letter__rows"
+  ],
+  "tokens": {},
+  "css": "src/component/letter.css"
+}

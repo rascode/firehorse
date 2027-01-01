@@ -1,0 +1,19 @@
+@layer fh.component {
+  .fh-dot-timeline { container-type: inline-size; font: var(--fh-text-sm) / 1.3 var(--fh-font-sans); color: var(--fh-color-text); }
+  .fh-dot-timeline__rows { margin: 0; padding: 0; list-style: none; }
+  .fh-dot-timeline__rows > li { display: grid; grid-template-columns: auto 8.5rem minmax(0, 1fr) 2.5rem; align-items: center; gap: var(--fh-space-3); min-block-size: 2.625rem; font-weight: var(--fh-weight-medium); }
+  .fh-dot-timeline__rows > li > svg { color: var(--fh-tone); }
+  .fh-dot-timeline__rows > li > strong { text-align: end; }
+  .fh-dot-timeline__line { position: relative; block-size: 1px; margin-inline: 0.3125rem; background: var(--fh-color-edge); }
+  .fh-dot-timeline__line > i { position: absolute; inset-block-start: 50%; inline-size: 0.625rem; block-size: 0.625rem; border-radius: 50%; background: var(--fh-tone, var(--fh-color-muted)); translate: -50% -50%; box-shadow: 0 0 0 1px var(--fh-color-surface); }
+  .fh-dot-timeline__marks { position: relative; block-size: 1.5rem; margin-inline: 11.375rem 3.5625rem; font-size: var(--fh-text-xs); color: var(--fh-color-muted); white-space: nowrap; }
+  .fh-dot-timeline__marks > span { position: absolute; inset-block-end: 0; }
+  .fh-dot-timeline__marks > span:not(:first-child) { translate: -50% 0; }
+  .fh-dot-timeline__marks > span[data-fh-end] { translate: -100% 0; }
+  @container (max-width: 36rem) {
+    .fh-dot-timeline__rows > li { grid-template-columns: auto minmax(0, 1fr) auto; padding-block: var(--fh-space-2); }
+    .fh-dot-timeline__line { grid-column: 1 / -1; grid-row: 2; margin-block: var(--fh-space-2); }
+    .fh-dot-timeline__marks { margin-inline: 0.3125rem; }
+    .fh-dot-timeline__marks > span:not(:first-child, [data-fh-end]) { display: none; }
+  }
+}

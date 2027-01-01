@@ -1,0 +1,22 @@
+{
+  "id": "title-bar",
+  "code": "tbr",
+  "level": "group",
+  "name": "Title bar",
+  "plain": "The top of a card: icon, title, one line below it and a badge or button at the right. Example: Needs you, \"Passed to you by your agents\", 4 waiting.",
+  "agent": "React: <TitleBar icon=\"list\" tone=\"amber\" title=\"Needs you\" sub=\"Passed to you by your agents\" end={<Badge tone=\"amber\">4 waiting</Badge>} />. Card draws it for you through bar={…}.",
+  "a11y": {
+    "grouping-label": "The title is a real heading.",
+    "keyboard-order": "The icon is not a stop; the button at the end is.",
+    "error-association": "Not applicable: nothing is typed or picked here, so there is no error to tie to a field."
+  },
+  "classes": [
+    "fh-title-bar",
+    "fh-title-bar__words",
+    "fh-title-bar__title",
+    "fh-title-bar__sub",
+    "fh-title-bar__end"
+  ],
+  "tokens": {},
+  "css": "src/group/title-bar.css"
+}

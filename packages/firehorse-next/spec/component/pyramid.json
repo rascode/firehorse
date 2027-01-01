@@ -1,0 +1,24 @@
+{
+  "id": "pyramid",
+  "code": "PYR",
+  "level": "component",
+  "name": "Portrait pyramid",
+  "plain": "A team as tall photos that step down from the one who leads. Everyone keeps their name, and a green dot if they are on shift. Example: the lead in the middle, four agents on each side.",
+  "agent": "React: <PortraitPyramid label people={[…]} />. The first person stands in the middle; the rest go out to the sides in order, so list the closest first. Three, five, seven or nine people. On a phone the five in the middle stay.",
+  "a11y": {
+    "name": "A list with an aria-label. Each photo has its name as text.",
+    "role": "A list of links, or of figures when there is nowhere to go.",
+    "keyboard": "One stop for each person with a page.",
+    "focus-management": "Focus stays where it is.",
+    "live-updates": "Nothing here updates while the page is open."
+  },
+  "classes": [
+    "fh-pyramid",
+    "fh-pyramid__dot",
+    "fh-pyramid__item",
+    "fh-pyramid__photo",
+    "fh-pyramid__words"
+  ],
+  "tokens": {},
+  "css": "src/component/pyramid.css"
+}

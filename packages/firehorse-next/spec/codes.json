@@ -299,20 +299,24 @@
         "editor page"
       ]
     },
+    "PWS": {
+      "kind": "unit",
+      "name": "page-site",
+      "plain": "Site page",
+      "aliases": []
+    },
+    "PRD": {
+      "kind": "unit",
+      "name": "page-reading",
+      "plain": "Reading page",
+      "aliases": []
+    },
     "PEM": {
       "kind": "unit",
       "name": "page-empty",
       "plain": "Empty page",
       "aliases": [
         "empty page"
-      ]
-    },
-    "PFM": {
-      "kind": "unit",
-      "name": "page-form",
-      "plain": "Form page",
-      "aliases": [
-        "form page"
       ]
     },
     "PLS": {
@@ -558,6 +562,986 @@
       "kind": "unit",
       "name": "document",
       "plain": "Document",
+      "aliases": []
+    },
+    "ICO": {
+      "kind": "unit",
+      "name": "icon",
+      "plain": "Icon",
+      "aliases": []
+    },
+    "CHK": {
+      "kind": "unit",
+      "name": "checkbox",
+      "plain": "Checkbox",
+      "aliases": []
+    },
+    "LGO": {
+      "kind": "unit",
+      "name": "logo",
+      "plain": "Logo",
+      "aliases": []
+    },
+    "CNT": {
+      "kind": "unit",
+      "name": "count",
+      "plain": "Count",
+      "aliases": []
+    },
+    "PHO": {
+      "kind": "unit",
+      "name": "photo",
+      "plain": "Photo",
+      "aliases": []
+    },
+    "DRW": {
+      "kind": "unit",
+      "name": "drawing",
+      "plain": "Drawing",
+      "aliases": []
+    },
+    "SRC": {
+      "kind": "unit",
+      "name": "search-box",
+      "plain": "Search box",
+      "aliases": [
+        "search box"
+      ]
+    },
+    "NAM": {
+      "kind": "unit",
+      "name": "name",
+      "plain": "Name",
+      "aliases": []
+    },
+    "DLN": {
+      "kind": "unit",
+      "name": "data-line",
+      "plain": "Data line",
+      "aliases": [
+        "data line"
+      ]
+    },
+    "SRW": {
+      "kind": "unit",
+      "name": "setting-row",
+      "plain": "Setting row",
+      "aliases": [
+        "setting row"
+      ]
+    },
+    "TBR": {
+      "kind": "unit",
+      "name": "title-bar",
+      "plain": "Title bar",
+      "aliases": [
+        "title bar"
+      ]
+    },
+    "SHR": {
+      "kind": "unit",
+      "name": "share-bar",
+      "plain": "Share bar",
+      "aliases": [
+        "share bar"
+      ]
+    },
+    "ACT": {
+      "kind": "unit",
+      "name": "action-row",
+      "plain": "Action row",
+      "aliases": [
+        "action row"
+      ]
+    },
+    "GLY": {
+      "kind": "unit",
+      "name": "gallery",
+      "plain": "Gallery",
+      "aliases": []
+    },
+    "STA": {
+      "kind": "unit",
+      "name": "state",
+      "plain": "State",
+      "aliases": []
+    },
+    "CHT": {
+      "kind": "unit",
+      "name": "chart",
+      "plain": "Chart",
+      "aliases": []
+    },
+    "DAY": {
+      "kind": "unit",
+      "name": "day-and-week",
+      "plain": "Day and week",
+      "aliases": [
+        "day and week"
+      ]
+    },
+    "CHA": {
+      "kind": "unit",
+      "name": "chat",
+      "plain": "Chat",
+      "aliases": []
+    },
+    "QST": {
+      "kind": "unit",
+      "name": "question-card",
+      "plain": "Question card",
+      "aliases": [
+        "question card"
+      ]
+    },
+    "PRM": {
+      "kind": "unit",
+      "name": "permissions",
+      "plain": "Permissions",
+      "aliases": []
+    },
+    "CNX": {
+      "kind": "unit",
+      "name": "connections",
+      "plain": "Connections",
+      "aliases": []
+    },
+    "COV": {
+      "kind": "unit",
+      "name": "cover-card",
+      "plain": "Cover card",
+      "aliases": [
+        "cover card"
+      ]
+    },
+    "TOP": {
+      "kind": "unit",
+      "name": "top-bar",
+      "plain": "Top bar",
+      "aliases": [
+        "top bar"
+      ]
+    },
+    "BND": {
+      "kind": "unit",
+      "name": "band",
+      "plain": "Band",
+      "aliases": []
+    },
+    "COL": {
+      "kind": "unit",
+      "name": "collection",
+      "plain": "Collection",
+      "aliases": []
+    },
+    "WHP": {
+      "kind": "unit",
+      "name": "who-picker",
+      "plain": "Who picker",
+      "aliases": []
+    },
+    "ADL": {
+      "kind": "unit",
+      "name": "add-line",
+      "plain": "Add line",
+      "aliases": []
+    },
+    "RMK": {
+      "kind": "unit",
+      "name": "remarks",
+      "plain": "Remarks",
+      "aliases": []
+    },
+    "EDT": {
+      "kind": "unit",
+      "name": "edit-text",
+      "plain": "Edit text",
+      "aliases": []
+    },
+    "MDN": {
+      "kind": "unit",
+      "name": "markdown",
+      "plain": "Markdown",
+      "aliases": []
+    },
+    "MDE": {
+      "kind": "unit",
+      "name": "markdown-editor",
+      "plain": "Markdown editor",
+      "aliases": []
+    },
+    "RMT": {
+      "kind": "unit",
+      "name": "remark-thread",
+      "plain": "Remark thread",
+      "aliases": []
+    },
+    "GRN": {
+      "kind": "unit",
+      "name": "grants",
+      "plain": "Grants",
+      "aliases": []
+    },
+    "KEY": {
+      "kind": "unit",
+      "name": "key",
+      "plain": "Key",
+      "aliases": []
+    },
+    "PKR": {
+      "kind": "unit",
+      "name": "pick-rows",
+      "plain": "Pick rows",
+      "aliases": []
+    },
+    "QNS": {
+      "kind": "unit",
+      "name": "questions",
+      "plain": "Questions that open",
+      "aliases": []
+    },
+    "WSC": {
+      "kind": "unit",
+      "name": "site-section",
+      "plain": "Website section",
+      "aliases": []
+    },
+    "LDR": {
+      "kind": "unit",
+      "name": "ladder",
+      "plain": "Ladder",
+      "aliases": []
+    },
+    "LAN": {
+      "kind": "unit",
+      "name": "lanes",
+      "plain": "Lanes",
+      "aliases": []
+    },
+    "TLN": {
+      "kind": "unit",
+      "name": "timeline",
+      "plain": "Timeline",
+      "aliases": []
+    },
+    "PTR": {
+      "kind": "unit",
+      "name": "part-tray",
+      "plain": "Part tray",
+      "aliases": [
+        "part tray"
+      ]
+    },
+    "PAP": {
+      "kind": "unit",
+      "name": "paper",
+      "plain": "Paper",
+      "aliases": []
+    },
+    "HNT": {
+      "kind": "unit",
+      "name": "hint",
+      "plain": "Hint",
+      "aliases": []
+    },
+    "CFM": {
+      "kind": "unit",
+      "name": "confirm-box",
+      "plain": "Confirm box",
+      "aliases": [
+        "confirm box"
+      ]
+    },
+    "UND": {
+      "kind": "unit",
+      "name": "undo-message",
+      "plain": "Message with undo",
+      "aliases": [
+        "message with undo"
+      ]
+    },
+    "SHD": {
+      "kind": "unit",
+      "name": "site-header",
+      "plain": "Site header",
+      "aliases": [
+        "site header"
+      ]
+    },
+    "BNR": {
+      "kind": "unit",
+      "name": "banner",
+      "plain": "Opening banner",
+      "aliases": [
+        "opening banner"
+      ]
+    },
+    "SFT": {
+      "kind": "unit",
+      "name": "site-footer",
+      "plain": "Site footer",
+      "aliases": [
+        "site footer"
+      ]
+    },
+    "WMK": {
+      "kind": "unit",
+      "name": "wordmark",
+      "plain": "Wordmark",
+      "aliases": []
+    },
+    "ETC": {
+      "kind": "unit",
+      "name": "etching",
+      "plain": "Etching",
+      "aliases": []
+    },
+    "RTG": {
+      "kind": "unit",
+      "name": "rating",
+      "plain": "Rating",
+      "aliases": []
+    },
+    "WAV": {
+      "kind": "unit",
+      "name": "voice-wave",
+      "plain": "Voice wave",
+      "aliases": []
+    },
+    "SEA": {
+      "kind": "unit",
+      "name": "seal",
+      "plain": "Seal",
+      "aliases": []
+    },
+    "SIG": {
+      "kind": "unit",
+      "name": "signature",
+      "plain": "Signature",
+      "aliases": []
+    },
+    "PLT": {
+      "kind": "unit",
+      "name": "plate",
+      "plain": "Plate",
+      "aliases": []
+    },
+    "MNM": {
+      "kind": "unit",
+      "name": "menu-mark",
+      "plain": "Menu mark",
+      "aliases": []
+    },
+    "BRC": {
+      "kind": "unit",
+      "name": "bar-code",
+      "plain": "Bar code",
+      "aliases": []
+    },
+    "JBT": {
+      "kind": "unit",
+      "name": "joined-buttons",
+      "plain": "Joined buttons",
+      "aliases": []
+    },
+    "ACC": {
+      "kind": "unit",
+      "name": "access-picker",
+      "plain": "Access picker",
+      "aliases": []
+    },
+    "PST": {
+      "kind": "unit",
+      "name": "photo-steps",
+      "plain": "Photo steps",
+      "aliases": []
+    },
+    "PFD": {
+      "kind": "unit",
+      "name": "photo-field",
+      "plain": "Photo field",
+      "aliases": []
+    },
+    "PRL": {
+      "kind": "unit",
+      "name": "price-line",
+      "plain": "Price line",
+      "aliases": []
+    },
+    "PAY": {
+      "kind": "unit",
+      "name": "pay-ways",
+      "plain": "Ways to pay",
+      "aliases": []
+    },
+    "SLR": {
+      "kind": "unit",
+      "name": "slider-row",
+      "plain": "Slider row",
+      "aliases": []
+    },
+    "STC": {
+      "kind": "unit",
+      "name": "story-card",
+      "plain": "Story card",
+      "aliases": []
+    },
+    "LVL": {
+      "kind": "unit",
+      "name": "level-card",
+      "plain": "Level card",
+      "aliases": []
+    },
+    "CMP": {
+      "kind": "unit",
+      "name": "compare",
+      "plain": "Comparison table",
+      "aliases": []
+    },
+    "TSM": {
+      "kind": "unit",
+      "name": "testimonial",
+      "plain": "Testimonial",
+      "aliases": []
+    },
+    "ORS": {
+      "kind": "unit",
+      "name": "order-summary",
+      "plain": "Order summary",
+      "aliases": []
+    },
+    "SHF": {
+      "kind": "unit",
+      "name": "shelf",
+      "plain": "Shelf",
+      "aliases": []
+    },
+    "TPH": {
+      "kind": "unit",
+      "name": "talk-photos",
+      "plain": "Photos that open a talk",
+      "aliases": []
+    },
+    "TRM": {
+      "kind": "unit",
+      "name": "talk-room",
+      "plain": "Talk room",
+      "aliases": []
+    },
+    "TPN": {
+      "kind": "unit",
+      "name": "tone-panel",
+      "plain": "Tone panel",
+      "aliases": []
+    },
+    "MOS": {
+      "kind": "unit",
+      "name": "mosaic",
+      "plain": "Mosaic",
+      "aliases": []
+    },
+    "SCF": {
+      "kind": "unit",
+      "name": "screen-frame",
+      "plain": "Screen frame",
+      "aliases": []
+    },
+    "PYR": {
+      "kind": "unit",
+      "name": "pyramid",
+      "plain": "Portrait pyramid",
+      "aliases": []
+    },
+    "ACD": {
+      "kind": "unit",
+      "name": "access-card",
+      "plain": "Access card",
+      "aliases": []
+    },
+    "LKT": {
+      "kind": "unit",
+      "name": "linked-tables",
+      "plain": "Linked tables",
+      "aliases": []
+    },
+    "ASP": {
+      "kind": "unit",
+      "name": "ask-panel",
+      "plain": "Ask panel",
+      "aliases": []
+    },
+    "UNF": {
+      "kind": "unit",
+      "name": "unfold",
+      "plain": "Unfolding rows",
+      "aliases": []
+    },
+    "PHL": {
+      "kind": "unit",
+      "name": "photo-label",
+      "plain": "Photo label",
+      "aliases": []
+    },
+    "PHW": {
+      "kind": "unit",
+      "name": "photo-wall",
+      "plain": "Photo wall",
+      "aliases": []
+    },
+    "PHV": {
+      "kind": "unit",
+      "name": "photo-viewer",
+      "plain": "Photo viewer",
+      "aliases": []
+    },
+    "MDL": {
+      "kind": "unit",
+      "name": "medal",
+      "plain": "Medal",
+      "aliases": []
+    },
+    "SMP": {
+      "kind": "unit",
+      "name": "stamp-row",
+      "plain": "Stamp row",
+      "aliases": []
+    },
+    "CER": {
+      "kind": "unit",
+      "name": "certificate",
+      "plain": "Certificate",
+      "aliases": []
+    },
+    "WND": {
+      "kind": "unit",
+      "name": "windshield",
+      "plain": "Windshield",
+      "aliases": []
+    },
+    "CLB": {
+      "kind": "unit",
+      "name": "climb",
+      "plain": "Climb",
+      "aliases": []
+    },
+    "SGN": {
+      "kind": "unit",
+      "name": "sign-off",
+      "plain": "Sign-off",
+      "aliases": []
+    },
+    "TRP": {
+      "kind": "unit",
+      "name": "trip-line",
+      "plain": "Trip line",
+      "aliases": []
+    },
+    "STN": {
+      "kind": "unit",
+      "name": "stations",
+      "plain": "Stations",
+      "aliases": []
+    },
+    "NXT": {
+      "kind": "unit",
+      "name": "next-things",
+      "plain": "Next things",
+      "aliases": []
+    },
+    "SPL": {
+      "kind": "unit",
+      "name": "stop-list",
+      "plain": "Stop list",
+      "aliases": []
+    },
+    "CDN": {
+      "kind": "unit",
+      "name": "countdown",
+      "plain": "Countdown",
+      "aliases": []
+    },
+    "PSH": {
+      "kind": "unit",
+      "name": "prompt-show",
+      "plain": "Prompt to show",
+      "aliases": []
+    },
+    "FPR": {
+      "kind": "unit",
+      "name": "fingerprint",
+      "plain": "Fingerprint check",
+      "aliases": []
+    },
+    "TPG": {
+      "kind": "unit",
+      "name": "type-tag",
+      "plain": "Type tag",
+      "aliases": []
+    },
+    "FDL": {
+      "kind": "unit",
+      "name": "field-list",
+      "plain": "Field list",
+      "aliases": []
+    },
+    "DTC": {
+      "kind": "unit",
+      "name": "data-card",
+      "plain": "Data card",
+      "aliases": []
+    },
+    "DTR": {
+      "kind": "unit",
+      "name": "data-row",
+      "plain": "Data row",
+      "aliases": []
+    },
+    "DCH": {
+      "kind": "unit",
+      "name": "data-chip",
+      "plain": "Data chip",
+      "aliases": []
+    },
+    "DPK": {
+      "kind": "unit",
+      "name": "data-picker",
+      "plain": "Data picker",
+      "aliases": []
+    },
+    "DFD": {
+      "kind": "unit",
+      "name": "data-field",
+      "plain": "Data field",
+      "aliases": []
+    },
+    "SHT": {
+      "kind": "unit",
+      "name": "sheet",
+      "plain": "Sheet",
+      "aliases": []
+    },
+    "RLT": {
+      "kind": "unit",
+      "name": "relations",
+      "plain": "Relations",
+      "aliases": []
+    },
+    "CKB": {
+      "kind": "unit",
+      "name": "check-board",
+      "plain": "Check board",
+      "aliases": []
+    },
+    "LKC": {
+      "kind": "unit",
+      "name": "linked-cards",
+      "plain": "Linked cards",
+      "aliases": []
+    },
+    "FGR": {
+      "kind": "unit",
+      "name": "facet-grid",
+      "plain": "Facet grid",
+      "aliases": []
+    },
+    "CNV": {
+      "kind": "unit",
+      "name": "connector",
+      "plain": "Connector view",
+      "aliases": []
+    },
+    "OPR": {
+      "kind": "unit",
+      "name": "operations",
+      "plain": "Operations",
+      "aliases": []
+    },
+    "BRF": {
+      "kind": "unit",
+      "name": "brief",
+      "plain": "Brief",
+      "aliases": []
+    },
+    "CDL": {
+      "kind": "unit",
+      "name": "code-lines",
+      "plain": "Code lines",
+      "aliases": []
+    },
+    "CDC": {
+      "kind": "unit",
+      "name": "code-card",
+      "plain": "Code card",
+      "aliases": []
+    },
+    "MNF": {
+      "kind": "unit",
+      "name": "manifest",
+      "plain": "Manifest rows",
+      "aliases": []
+    },
+    "FLS": {
+      "kind": "unit",
+      "name": "file-list",
+      "plain": "File list",
+      "aliases": []
+    },
+    "VBR": {
+      "kind": "unit",
+      "name": "voice-bar",
+      "plain": "Voice bar",
+      "aliases": []
+    },
+    "DTM": {
+      "kind": "unit",
+      "name": "dot-timeline",
+      "plain": "Dot timeline",
+      "aliases": []
+    },
+    "SLG": {
+      "kind": "unit",
+      "name": "session-log",
+      "plain": "Session log",
+      "aliases": []
+    },
+    "PRS": {
+      "kind": "unit",
+      "name": "persona",
+      "plain": "Persona",
+      "aliases": []
+    },
+    "SGP": {
+      "kind": "unit",
+      "name": "skill-groups",
+      "plain": "Skill groups",
+      "aliases": []
+    },
+    "YBR": {
+      "kind": "unit",
+      "name": "years-bar",
+      "plain": "Years bar",
+      "aliases": []
+    },
+    "BLS": {
+      "kind": "unit",
+      "name": "bar-list",
+      "plain": "Bar list",
+      "aliases": []
+    },
+    "RVW": {
+      "kind": "unit",
+      "name": "review",
+      "plain": "Review",
+      "aliases": []
+    },
+    "PTC": {
+      "kind": "unit",
+      "name": "post",
+      "plain": "Post",
+      "aliases": []
+    },
+    "SPV": {
+      "kind": "unit",
+      "name": "search-preview",
+      "plain": "Search preview",
+      "aliases": []
+    },
+    "TSP": {
+      "kind": "unit",
+      "name": "type-sample",
+      "plain": "Type sample",
+      "aliases": []
+    },
+    "FTL": {
+      "kind": "unit",
+      "name": "file-tile",
+      "plain": "File tile",
+      "aliases": []
+    },
+    "IVC": {
+      "kind": "unit",
+      "name": "invoice",
+      "plain": "Invoice lines",
+      "aliases": []
+    },
+    "PYP": {
+      "kind": "unit",
+      "name": "payment-progress",
+      "plain": "Payment progress",
+      "aliases": []
+    },
+    "LTR": {
+      "kind": "unit",
+      "name": "letter",
+      "plain": "Letter",
+      "aliases": []
+    },
+    "TXN": {
+      "kind": "unit",
+      "name": "text-note",
+      "plain": "Text note",
+      "aliases": []
+    },
+    "SNG": {
+      "kind": "unit",
+      "name": "snag",
+      "plain": "Snag card",
+      "aliases": []
+    },
+    "NOP": {
+      "kind": "unit",
+      "name": "name-opening",
+      "plain": "Name opening",
+      "aliases": []
+    },
+    "ACH": {
+      "kind": "unit",
+      "name": "account-header",
+      "plain": "Account header",
+      "aliases": []
+    },
+    "PCK": {
+      "kind": "unit",
+      "name": "page-checkout",
+      "plain": "Checkout page",
+      "aliases": []
+    },
+    "PLR": {
+      "kind": "unit",
+      "name": "page-letter",
+      "plain": "Letter page",
+      "aliases": []
+    },
+    "TER": {
+      "kind": "unit",
+      "name": "tear",
+      "plain": "Ticket edge",
+      "aliases": []
+    },
+    "KRW": {
+      "kind": "unit",
+      "name": "key-row",
+      "plain": "Key row",
+      "aliases": []
+    },
+    "VFD": {
+      "kind": "unit",
+      "name": "verified",
+      "plain": "Verified",
+      "aliases": []
+    },
+    "FCP": {
+      "kind": "unit",
+      "name": "face-pair",
+      "plain": "Face pair",
+      "aliases": []
+    },
+    "TKT": {
+      "kind": "unit",
+      "name": "ticket",
+      "plain": "Ticket",
+      "aliases": []
+    },
+    "SPT": {
+      "kind": "unit",
+      "name": "split-ticket",
+      "plain": "Split ticket",
+      "aliases": []
+    },
+    "TST": {
+      "kind": "unit",
+      "name": "ticket-stack",
+      "plain": "Ticket stack",
+      "aliases": []
+    },
+    "TKL": {
+      "kind": "unit",
+      "name": "ticket-line",
+      "plain": "Ticket line",
+      "aliases": []
+    },
+    "KRG": {
+      "kind": "unit",
+      "name": "key-ring",
+      "plain": "Key ring",
+      "aliases": []
+    },
+    "JPS": {
+      "kind": "unit",
+      "name": "job-pass",
+      "plain": "Job pass",
+      "aliases": []
+    },
+    "PRT": {
+      "kind": "unit",
+      "name": "pricing-ticket",
+      "plain": "Pricing ticket",
+      "aliases": []
+    },
+    "BTK": {
+      "kind": "unit",
+      "name": "bay-ticket",
+      "plain": "Bay ticket",
+      "aliases": []
+    },
+    "DTK": {
+      "kind": "unit",
+      "name": "data-contract",
+      "plain": "Data contract",
+      "aliases": []
+    },
+    "SND": {
+      "kind": "unit",
+      "name": "send-to-agent",
+      "plain": "Send to your agent",
+      "aliases": []
+    },
+    "KTG": {
+      "kind": "unit",
+      "name": "key-tag",
+      "plain": "Key tag",
+      "aliases": []
+    },
+    "BFA": {
+      "kind": "unit",
+      "name": "before-after",
+      "plain": "Before and after",
+      "aliases": []
+    },
+    "JTK": {
+      "kind": "unit",
+      "name": "just-talk",
+      "plain": "Just talk",
+      "aliases": []
+    },
+    "MKC": {
+      "kind": "unit",
+      "name": "mark-card",
+      "plain": "Mark card",
+      "aliases": []
+    },
+    "FDT": {
+      "kind": "unit",
+      "name": "fold-ticket",
+      "plain": "Folding ticket",
+      "aliases": []
+    },
+    "MNT": {
+      "kind": "unit",
+      "name": "mint-card",
+      "plain": "Minting certificate",
+      "aliases": []
+    },
+    "PTI": {
+      "kind": "unit",
+      "name": "point-intro",
+      "plain": "Intro with points",
+      "aliases": []
+    },
+    "RLA": {
+      "kind": "unit",
+      "name": "rules-around",
+      "plain": "Rules in the air",
       "aliases": []
     }
   },
@@ -928,16 +1912,22 @@
       "class": "fh-page-editor",
       "accepts": {}
     },
+    "PWS": {
+      "family": "page-site",
+      "level": "page",
+      "class": "fh-page-site",
+      "accepts": {}
+    },
+    "PRD": {
+      "family": "page-reading",
+      "level": "page",
+      "class": "fh-page-reading",
+      "accepts": {}
+    },
     "PEM": {
       "family": "page-empty",
       "level": "page",
       "class": "fh-page-empty",
-      "accepts": {}
-    },
-    "PFM": {
-      "family": "page-form",
-      "level": "page",
-      "class": "fh-page-form",
       "accepts": {}
     },
     "PLS": {
@@ -1022,6 +2012,954 @@
       "family": "document",
       "level": "component",
       "class": "fh-document",
+      "accepts": {}
+    },
+    "ICO": {
+      "family": "icon",
+      "level": "element",
+      "class": "fh-icon",
+      "accepts": {}
+    },
+    "CHK": {
+      "family": "checkbox",
+      "level": "element",
+      "class": "fh-checkbox",
+      "accepts": {}
+    },
+    "LGO": {
+      "family": "logo",
+      "level": "element",
+      "class": "fh-logo",
+      "accepts": {}
+    },
+    "CNT": {
+      "family": "count",
+      "level": "element",
+      "class": "fh-count",
+      "accepts": {}
+    },
+    "PHO": {
+      "family": "photo",
+      "level": "element",
+      "class": "fh-photo",
+      "accepts": {}
+    },
+    "DRW": {
+      "family": "drawing",
+      "level": "element",
+      "class": "fh-drawing",
+      "accepts": {}
+    },
+    "SRC": {
+      "family": "search-box",
+      "level": "group",
+      "class": "fh-search",
+      "accepts": {}
+    },
+    "NAM": {
+      "family": "name",
+      "level": "group",
+      "class": "fh-name",
+      "accepts": {}
+    },
+    "DLN": {
+      "family": "data-line",
+      "level": "group",
+      "class": "fh-data-line",
+      "accepts": {}
+    },
+    "SRW": {
+      "family": "setting-row",
+      "level": "group",
+      "class": "fh-rows",
+      "accepts": {}
+    },
+    "TBR": {
+      "family": "title-bar",
+      "level": "group",
+      "class": "fh-title-bar",
+      "accepts": {}
+    },
+    "SHR": {
+      "family": "share-bar",
+      "level": "group",
+      "class": "fh-share",
+      "accepts": {}
+    },
+    "ACT": {
+      "family": "action-row",
+      "level": "group",
+      "class": "fh-actions",
+      "accepts": {}
+    },
+    "GLY": {
+      "family": "gallery",
+      "level": "component",
+      "class": "fh-gallery",
+      "accepts": {}
+    },
+    "STA": {
+      "family": "state",
+      "level": "component",
+      "class": "fh-state",
+      "accepts": {}
+    },
+    "CHT": {
+      "family": "chart",
+      "level": "component",
+      "class": "fh-chart",
+      "accepts": {}
+    },
+    "DAY": {
+      "family": "day-and-week",
+      "level": "component",
+      "class": "fh-day",
+      "accepts": {}
+    },
+    "CHA": {
+      "family": "chat",
+      "level": "component",
+      "class": "fh-chat",
+      "accepts": {}
+    },
+    "QST": {
+      "family": "question-card",
+      "level": "component",
+      "class": "fh-question",
+      "accepts": {}
+    },
+    "PRM": {
+      "family": "permissions",
+      "level": "component",
+      "class": "fh-permissions",
+      "accepts": {}
+    },
+    "CNX": {
+      "family": "connections",
+      "level": "component",
+      "class": "fh-connections",
+      "accepts": {}
+    },
+    "COV": {
+      "family": "cover-card",
+      "level": "component",
+      "class": "fh-cover",
+      "accepts": {}
+    },
+    "TOP": {
+      "family": "top-bar",
+      "level": "section",
+      "class": "fh-top-bar",
+      "accepts": {}
+    },
+    "BND": {
+      "family": "band",
+      "level": "section",
+      "class": "fh-page-stack",
+      "accepts": {}
+    },
+    "COL": {
+      "family": "collection",
+      "level": "component",
+      "class": "fh-collection",
+      "accepts": {}
+    },
+    "WHP": {
+      "family": "who-picker",
+      "level": "component",
+      "class": "fh-who-picker",
+      "accepts": {}
+    },
+    "ADL": {
+      "family": "add-line",
+      "level": "component",
+      "class": "fh-add-line",
+      "accepts": {}
+    },
+    "RMK": {
+      "family": "remarks",
+      "level": "component",
+      "class": "fh-remarks",
+      "accepts": {}
+    },
+    "EDT": {
+      "family": "edit-text",
+      "level": "component",
+      "class": "fh-edit-text",
+      "accepts": {}
+    },
+    "MDN": {
+      "family": "markdown",
+      "level": "component",
+      "class": "fh-markdown",
+      "accepts": {}
+    },
+    "MDE": {
+      "family": "markdown-editor",
+      "level": "component",
+      "class": "fh-markdown-editor",
+      "accepts": {}
+    },
+    "RMT": {
+      "family": "remark-thread",
+      "level": "component",
+      "class": "fh-remark-thread",
+      "accepts": {}
+    },
+    "GRN": {
+      "family": "grants",
+      "level": "component",
+      "class": "fh-grants",
+      "accepts": {}
+    },
+    "KEY": {
+      "family": "key",
+      "level": "component",
+      "class": "fh-key",
+      "accepts": {}
+    },
+    "PKR": {
+      "family": "pick-rows",
+      "level": "component",
+      "class": "fh-pick",
+      "accepts": {}
+    },
+    "QNS": {
+      "family": "questions",
+      "level": "component",
+      "class": "fh-questions",
+      "accepts": {}
+    },
+    "WSC": {
+      "family": "site-section",
+      "level": "section",
+      "class": "fh-site-section",
+      "accepts": {}
+    },
+    "LDR": {
+      "family": "ladder",
+      "level": "component",
+      "class": "fh-ladder",
+      "accepts": {}
+    },
+    "LAN": {
+      "family": "lanes",
+      "level": "component",
+      "class": "fh-lanes",
+      "accepts": {}
+    },
+    "TLN": {
+      "family": "timeline",
+      "level": "component",
+      "class": "fh-timeline",
+      "accepts": {}
+    },
+    "PTR": {
+      "family": "part-tray",
+      "level": "component",
+      "class": "fh-part-tray",
+      "accepts": {}
+    },
+    "PAP": {
+      "family": "paper",
+      "level": "component",
+      "class": "fh-paper",
+      "accepts": {}
+    },
+    "HNT": {
+      "family": "hint",
+      "level": "element",
+      "class": "fh-hint",
+      "accepts": {}
+    },
+    "CFM": {
+      "family": "confirm-box",
+      "level": "component",
+      "class": "fh-confirm",
+      "accepts": {}
+    },
+    "UND": {
+      "family": "undo-message",
+      "level": "component",
+      "class": "fh-said",
+      "accepts": {}
+    },
+    "SHD": {
+      "family": "site-header",
+      "level": "section",
+      "class": "fh-site-header",
+      "accepts": {}
+    },
+    "BNR": {
+      "family": "banner",
+      "level": "section",
+      "class": "fh-banner",
+      "accepts": {}
+    },
+    "SFT": {
+      "family": "site-footer",
+      "level": "section",
+      "class": "fh-site-footer",
+      "accepts": {}
+    },
+    "WMK": {
+      "family": "wordmark",
+      "level": "element",
+      "class": "fh-wordmark",
+      "accepts": {}
+    },
+    "ETC": {
+      "family": "etching",
+      "level": "element",
+      "class": "fh-etching",
+      "accepts": {}
+    },
+    "RTG": {
+      "family": "rating",
+      "level": "element",
+      "class": "fh-rating",
+      "accepts": {}
+    },
+    "WAV": {
+      "family": "voice-wave",
+      "level": "element",
+      "class": "fh-voice-wave",
+      "accepts": {}
+    },
+    "SEA": {
+      "family": "seal",
+      "level": "element",
+      "class": "fh-seal",
+      "accepts": {}
+    },
+    "SIG": {
+      "family": "signature",
+      "level": "element",
+      "class": "fh-signature",
+      "accepts": {}
+    },
+    "PLT": {
+      "family": "plate",
+      "level": "element",
+      "class": "fh-plate",
+      "accepts": {}
+    },
+    "MNM": {
+      "family": "menu-mark",
+      "level": "element",
+      "class": "fh-menu-mark",
+      "accepts": {}
+    },
+    "BRC": {
+      "family": "bar-code",
+      "level": "element",
+      "class": "fh-bar-code",
+      "accepts": {}
+    },
+    "JBT": {
+      "family": "joined-buttons",
+      "level": "group",
+      "class": "fh-joined-buttons",
+      "accepts": {}
+    },
+    "ACC": {
+      "family": "access-picker",
+      "level": "group",
+      "class": "fh-access-picker",
+      "accepts": {}
+    },
+    "PST": {
+      "family": "photo-steps",
+      "level": "group",
+      "class": "fh-photo-steps",
+      "accepts": {}
+    },
+    "PFD": {
+      "family": "photo-field",
+      "level": "group",
+      "class": "fh-photo-field",
+      "accepts": {}
+    },
+    "PRL": {
+      "family": "price-line",
+      "level": "group",
+      "class": "fh-price-line",
+      "accepts": {}
+    },
+    "PAY": {
+      "family": "pay-ways",
+      "level": "group",
+      "class": "fh-pay-ways",
+      "accepts": {}
+    },
+    "SLR": {
+      "family": "slider-row",
+      "level": "group",
+      "class": "fh-slider-row",
+      "accepts": {}
+    },
+    "STC": {
+      "family": "story-card",
+      "level": "component",
+      "class": "fh-story-card",
+      "accepts": {}
+    },
+    "LVL": {
+      "family": "level-card",
+      "level": "component",
+      "class": "fh-level-card",
+      "accepts": {}
+    },
+    "CMP": {
+      "family": "compare",
+      "level": "component",
+      "class": "fh-compare",
+      "accepts": {}
+    },
+    "TSM": {
+      "family": "testimonial",
+      "level": "component",
+      "class": "fh-testimonial",
+      "accepts": {}
+    },
+    "ORS": {
+      "family": "order-summary",
+      "level": "component",
+      "class": "fh-order-summary",
+      "accepts": {}
+    },
+    "SHF": {
+      "family": "shelf",
+      "level": "component",
+      "class": "fh-shelf",
+      "accepts": {}
+    },
+    "TPH": {
+      "family": "talk-photos",
+      "level": "component",
+      "class": "fh-talk-photos",
+      "accepts": {}
+    },
+    "TRM": {
+      "family": "talk-room",
+      "level": "component",
+      "class": "fh-talk-room",
+      "accepts": {}
+    },
+    "TPN": {
+      "family": "tone-panel",
+      "level": "component",
+      "class": "fh-tone-panel",
+      "accepts": {}
+    },
+    "MOS": {
+      "family": "mosaic",
+      "level": "component",
+      "class": "fh-mosaic",
+      "accepts": {}
+    },
+    "SCF": {
+      "family": "screen-frame",
+      "level": "component",
+      "class": "fh-screen-frame",
+      "accepts": {}
+    },
+    "PYR": {
+      "family": "pyramid",
+      "level": "component",
+      "class": "fh-pyramid",
+      "accepts": {}
+    },
+    "ACD": {
+      "family": "access-card",
+      "level": "component",
+      "class": "fh-access-card",
+      "accepts": {}
+    },
+    "LKT": {
+      "family": "linked-tables",
+      "level": "component",
+      "class": "fh-linked-tables",
+      "accepts": {}
+    },
+    "ASP": {
+      "family": "ask-panel",
+      "level": "component",
+      "class": "fh-ask-panel",
+      "accepts": {}
+    },
+    "UNF": {
+      "family": "unfold",
+      "level": "component",
+      "class": "fh-unfold",
+      "accepts": {}
+    },
+    "PHL": {
+      "family": "photo-label",
+      "level": "group",
+      "class": "fh-photo-label",
+      "accepts": {}
+    },
+    "PHW": {
+      "family": "photo-wall",
+      "level": "component",
+      "class": "fh-photo-wall",
+      "accepts": {}
+    },
+    "PHV": {
+      "family": "photo-viewer",
+      "level": "component",
+      "class": "fh-photo-viewer",
+      "accepts": {}
+    },
+    "MDL": {
+      "family": "medal",
+      "level": "element",
+      "class": "fh-medal",
+      "accepts": {}
+    },
+    "SMP": {
+      "family": "stamp-row",
+      "level": "group",
+      "class": "fh-stamp-row",
+      "accepts": {}
+    },
+    "CER": {
+      "family": "certificate",
+      "level": "component",
+      "class": "fh-certificate",
+      "accepts": {}
+    },
+    "WND": {
+      "family": "windshield",
+      "level": "component",
+      "class": "fh-windshield",
+      "accepts": {}
+    },
+    "CLB": {
+      "family": "climb",
+      "level": "component",
+      "class": "fh-climb",
+      "accepts": {}
+    },
+    "SGN": {
+      "family": "sign-off",
+      "level": "component",
+      "class": "fh-sign-off",
+      "accepts": {}
+    },
+    "TRP": {
+      "family": "trip-line",
+      "level": "group",
+      "class": "fh-trip-line",
+      "accepts": {}
+    },
+    "STN": {
+      "family": "stations",
+      "level": "component",
+      "class": "fh-stations",
+      "accepts": {}
+    },
+    "NXT": {
+      "family": "next-things",
+      "level": "group",
+      "class": "fh-next-things",
+      "accepts": {}
+    },
+    "SPL": {
+      "family": "stop-list",
+      "level": "component",
+      "class": "fh-stop-list",
+      "accepts": {}
+    },
+    "CDN": {
+      "family": "countdown",
+      "level": "component",
+      "class": "fh-countdown",
+      "accepts": {}
+    },
+    "PSH": {
+      "family": "prompt-show",
+      "level": "component",
+      "class": "fh-prompt-show",
+      "accepts": {}
+    },
+    "FPR": {
+      "family": "fingerprint",
+      "level": "component",
+      "class": "fh-fingerprint",
+      "accepts": {}
+    },
+    "TPG": {
+      "family": "type-tag",
+      "level": "element",
+      "class": "fh-type-tag",
+      "accepts": {}
+    },
+    "FDL": {
+      "family": "field-list",
+      "level": "group",
+      "class": "fh-field-list",
+      "accepts": {}
+    },
+    "DTC": {
+      "family": "data-card",
+      "level": "component",
+      "class": "fh-data-card",
+      "accepts": {}
+    },
+    "DTR": {
+      "family": "data-row",
+      "level": "group",
+      "class": "fh-data-row",
+      "accepts": {}
+    },
+    "DCH": {
+      "family": "data-chip",
+      "level": "element",
+      "class": "fh-data-chip",
+      "accepts": {}
+    },
+    "DPK": {
+      "family": "data-picker",
+      "level": "component",
+      "class": "fh-data-picker",
+      "accepts": {}
+    },
+    "DFD": {
+      "family": "data-field",
+      "level": "group",
+      "class": "fh-data-field",
+      "accepts": {}
+    },
+    "SHT": {
+      "family": "sheet",
+      "level": "component",
+      "class": "fh-sheet",
+      "accepts": {}
+    },
+    "RLT": {
+      "family": "relations",
+      "level": "group",
+      "class": "fh-relations",
+      "accepts": {}
+    },
+    "CKB": {
+      "family": "check-board",
+      "level": "component",
+      "class": "fh-check-board",
+      "accepts": {}
+    },
+    "LKC": {
+      "family": "linked-cards",
+      "level": "component",
+      "class": "fh-linked-cards",
+      "accepts": {}
+    },
+    "FGR": {
+      "family": "facet-grid",
+      "level": "component",
+      "class": "fh-facet-grid",
+      "accepts": {}
+    },
+    "CNV": {
+      "family": "connector",
+      "level": "component",
+      "class": "fh-connector",
+      "accepts": {}
+    },
+    "OPR": {
+      "family": "operations",
+      "level": "component",
+      "class": "fh-operations",
+      "accepts": {}
+    },
+    "BRF": {
+      "family": "brief",
+      "level": "component",
+      "class": "fh-brief",
+      "accepts": {}
+    },
+    "CDL": {
+      "family": "code-lines",
+      "level": "group",
+      "class": "fh-code-lines",
+      "accepts": {}
+    },
+    "CDC": {
+      "family": "code-card",
+      "level": "component",
+      "class": "fh-code-card",
+      "accepts": {}
+    },
+    "MNF": {
+      "family": "manifest",
+      "level": "group",
+      "class": "fh-manifest",
+      "accepts": {}
+    },
+    "FLS": {
+      "family": "file-list",
+      "level": "group",
+      "class": "fh-file-list",
+      "accepts": {}
+    },
+    "VBR": {
+      "family": "voice-bar",
+      "level": "group",
+      "class": "fh-voice-bar",
+      "accepts": {}
+    },
+    "DTM": {
+      "family": "dot-timeline",
+      "level": "component",
+      "class": "fh-dot-timeline",
+      "accepts": {}
+    },
+    "SLG": {
+      "family": "session-log",
+      "level": "component",
+      "class": "fh-session-log",
+      "accepts": {}
+    },
+    "PRS": {
+      "family": "persona",
+      "level": "component",
+      "class": "fh-persona",
+      "accepts": {}
+    },
+    "SGP": {
+      "family": "skill-groups",
+      "level": "group",
+      "class": "fh-skill-groups",
+      "accepts": {}
+    },
+    "YBR": {
+      "family": "years-bar",
+      "level": "element",
+      "class": "fh-years-bar",
+      "accepts": {}
+    },
+    "BLS": {
+      "family": "bar-list",
+      "level": "group",
+      "class": "fh-bar-list",
+      "accepts": {}
+    },
+    "RVW": {
+      "family": "review",
+      "level": "component",
+      "class": "fh-review",
+      "accepts": {}
+    },
+    "PTC": {
+      "family": "post",
+      "level": "component",
+      "class": "fh-post",
+      "accepts": {}
+    },
+    "SPV": {
+      "family": "search-preview",
+      "level": "component",
+      "class": "fh-search-preview",
+      "accepts": {}
+    },
+    "TSP": {
+      "family": "type-sample",
+      "level": "group",
+      "class": "fh-type-sample",
+      "accepts": {}
+    },
+    "FTL": {
+      "family": "file-tile",
+      "level": "component",
+      "class": "fh-file-tile",
+      "accepts": {}
+    },
+    "IVC": {
+      "family": "invoice",
+      "level": "component",
+      "class": "fh-invoice",
+      "accepts": {}
+    },
+    "PYP": {
+      "family": "payment-progress",
+      "level": "group",
+      "class": "fh-payment-progress",
+      "accepts": {}
+    },
+    "LTR": {
+      "family": "letter",
+      "level": "component",
+      "class": "fh-letter",
+      "accepts": {}
+    },
+    "TXN": {
+      "family": "text-note",
+      "level": "group",
+      "class": "fh-text-note",
+      "accepts": {}
+    },
+    "SNG": {
+      "family": "snag",
+      "level": "component",
+      "class": "fh-snag",
+      "accepts": {}
+    },
+    "NOP": {
+      "family": "name-opening",
+      "level": "section",
+      "class": "fh-name-opening",
+      "accepts": {}
+    },
+    "ACH": {
+      "family": "account-header",
+      "level": "section",
+      "class": "fh-account-header",
+      "accepts": {}
+    },
+    "PCK": {
+      "family": "page-checkout",
+      "level": "page",
+      "class": "fh-page-checkout",
+      "accepts": {}
+    },
+    "PLR": {
+      "family": "page-letter",
+      "level": "page",
+      "class": "fh-page-letter",
+      "accepts": {}
+    },
+    "TER": {
+      "family": "tear",
+      "level": "element",
+      "class": "fh-tear",
+      "accepts": {}
+    },
+    "KRW": {
+      "family": "key-row",
+      "level": "element",
+      "class": "fh-key-row",
+      "accepts": {}
+    },
+    "VFD": {
+      "family": "verified",
+      "level": "element",
+      "class": "fh-verified",
+      "accepts": {}
+    },
+    "FCP": {
+      "family": "face-pair",
+      "level": "group",
+      "class": "fh-face-pair",
+      "accepts": {}
+    },
+    "TKT": {
+      "family": "ticket",
+      "level": "component",
+      "class": "fh-ticket",
+      "accepts": {}
+    },
+    "SPT": {
+      "family": "split-ticket",
+      "level": "component",
+      "class": "fh-split-ticket",
+      "accepts": {}
+    },
+    "TST": {
+      "family": "ticket-stack",
+      "level": "component",
+      "class": "fh-ticket-stack",
+      "accepts": {}
+    },
+    "TKL": {
+      "family": "ticket-line",
+      "level": "group",
+      "class": "fh-ticket-line",
+      "accepts": {}
+    },
+    "KRG": {
+      "family": "key-ring",
+      "level": "component",
+      "class": "fh-key-ring",
+      "accepts": {}
+    },
+    "JPS": {
+      "family": "job-pass",
+      "level": "component",
+      "class": "fh-job-pass",
+      "accepts": {}
+    },
+    "PRT": {
+      "family": "pricing-ticket",
+      "level": "component",
+      "class": "fh-pricing-ticket",
+      "accepts": {}
+    },
+    "BTK": {
+      "family": "bay-ticket",
+      "level": "component",
+      "class": "fh-bay-ticket",
+      "accepts": {}
+    },
+    "DTK": {
+      "family": "data-contract",
+      "level": "component",
+      "class": "fh-data-contract",
+      "accepts": {}
+    },
+    "SND": {
+      "family": "send-to-agent",
+      "level": "component",
+      "class": "fh-send-to-agent",
+      "accepts": {}
+    },
+    "KTG": {
+      "family": "key-tag",
+      "level": "component",
+      "class": "fh-key-tag",
+      "accepts": {}
+    },
+    "BFA": {
+      "family": "before-after",
+      "level": "group",
+      "class": "fh-before-after",
+      "accepts": {}
+    },
+    "JTK": {
+      "family": "just-talk",
+      "level": "component",
+      "class": "fh-just-talk",
+      "accepts": {}
+    },
+    "MKC": {
+      "family": "mark-card",
+      "level": "component",
+      "class": "fh-mark-card",
+      "accepts": {}
+    },
+    "FDT": {
+      "family": "fold-ticket",
+      "level": "component",
+      "class": "fh-fold-ticket",
+      "accepts": {}
+    },
+    "MNT": {
+      "family": "mint-card",
+      "level": "component",
+      "class": "fh-mint-card",
+      "accepts": {}
+    },
+    "PTI": {
+      "family": "point-intro",
+      "level": "section",
+      "class": "fh-point-intro",
+      "accepts": {}
+    },
+    "RLA": {
+      "family": "rules-around",
+      "level": "section",
+      "class": "fh-rules-around",
       "accepts": {}
     }
   }

@@ -1,0 +1,9 @@
+@layer fh.component {
+  .fh-access-card { box-sizing: border-box; display: grid; align-content: start; gap: var(--fh-space-4); min-inline-size: 0; padding: var(--fh-space-5); border-radius: var(--fh-radius-slab); background: var(--fh-color-paper-card); color: var(--fh-color-text); font-family: var(--fh-font-sans); container-type: inline-size; }
+  .fh-access-card__items { margin: 0; padding: var(--fh-space-1) var(--fh-space-4); border-radius: var(--fh-radius-card); background: var(--fh-color-paper-well); list-style: none; }
+  .fh-access-card__item { display: flex; align-items: center; gap: var(--fh-space-3); min-block-size: 3.375rem; font-size: var(--fh-text-md); font-weight: var(--fh-weight-medium); }
+  .fh-access-card__item + .fh-access-card__item { border-block-start: 1px dashed var(--fh-color-hairline); }
+  .fh-access-card__item > span { flex: 1; min-inline-size: 0; }
+  .fh-access-card__said { margin: 0; padding: var(--fh-space-4); border-radius: var(--fh-radius-card); background: var(--fh-color-paper-well); font-size: var(--fh-text-md); line-height: 1.5; text-wrap: pretty; }
+  @container (max-width: 17rem) { .fh-access-card__item { flex-wrap: wrap; padding-block: var(--fh-space-2); } .fh-access-card__item > span { flex: 1 0 60%; } }
+}

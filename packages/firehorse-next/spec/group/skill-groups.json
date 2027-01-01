@@ -1,0 +1,18 @@
+{
+  "id": "skill-groups",
+  "code": "SGP",
+  "level": "group",
+  "name": "Skill groups",
+  "plain": "Skills in their groups, each with its count and the few that matter most. Example: Design, 16 skills, with Design systems and CSS named.",
+  "agent": "React: <SkillGroups label groups={[{ name, sub: \"4 areas\", icon, tone, count: 16, best: [\"CSS\"] }]} />. Put a <ShareBar> or a split bar above it. Name three at most in each group.",
+  "a11y": {
+    "grouping-label": "label names the list.",
+    "keyboard-order": "It never takes focus.",
+    "error-association": "No errors: nothing here is typed."
+  },
+  "classes": [
+    "fh-skill-groups"
+  ],
+  "tokens": {},
+  "css": "src/group/skill-groups.css"
+}

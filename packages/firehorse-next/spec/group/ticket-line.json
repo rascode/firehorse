@@ -1,0 +1,19 @@
+{
+  "id": "ticket-line",
+  "code": "TKL",
+  "level": "group",
+  "name": "Ticket line",
+  "plain": "The whole trip on one line, torn into parts, for a header or a row of a list. Example: Key 1 to Key 8 with Key 4 lit and the last stop in white.",
+  "agent": "In React use <TicketLine label steps at />. at is the place in the list where the work is, from 0. For more than the names use SplitTicket.",
+  "a11y": {
+    "grouping-label": "A list with your label; the lit part says \"here now\".",
+    "keyboard-order": "Nothing to press.",
+    "error-association": "not applicable"
+  },
+  "classes": [
+    "fh-ticket-line",
+    "fh-ticket-line__step"
+  ],
+  "tokens": {},
+  "css": "src/group/ticket-line.css"
+}

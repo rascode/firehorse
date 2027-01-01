@@ -1,0 +1,22 @@
+{
+  "id": "add-line",
+  "code": "adl",
+  "level": "component",
+  "name": "Add line",
+  "plain": "One line under a list that adds to it. Example: \"Add a sub action\", then Enter, and the new one appears above.",
+  "agent": "React: <AddLine label=\"Add a sub action\" button=\"Add\" onAdd={save} />. onAdd answers true once saved, and the line empties; answer false and the words stay. Use it for things that are only words; anything with more fields opens a side panel.",
+  "a11y": {
+    "name": "The input is named by its label, which is also its placeholder.",
+    "role": "A form with one text input and a submit button.",
+    "keyboard": "Enter adds.",
+    "focus-management": "Focus stays in the input, ready for the next one.",
+    "live-updates": "Not live; the page's message says what was added."
+  },
+  "classes": [
+    "fh-add-line",
+    "fh-add-line__box",
+    "fh-add-line__note"
+  ],
+  "tokens": {},
+  "css": "src/component/add-line.css"
+}

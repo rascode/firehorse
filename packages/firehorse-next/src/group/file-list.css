@@ -1,0 +1,10 @@
+@layer fh.group {
+  .fh-file-list { margin: 0; padding: 0; list-style: none; }
+  .fh-file-list > li + li { border-block-start: 1px dashed var(--fh-color-hairline); }
+  .fh-file-list__row { display: flex; align-items: center; gap: 0.6875rem; inline-size: 100%; min-block-size: 2.75rem; padding: 0 var(--fh-space-1); border: 0; background: none; color: var(--fh-color-text); font: var(--fh-weight-medium) var(--fh-text-sm) / 1.3 var(--fh-font-sans); text-align: start; text-decoration: none; cursor: pointer; }
+  .fh-file-list__row:focus-visible { outline: var(--fh-focus-width) solid var(--fh-focus-color); outline-offset: var(--fh-focus-offset); border-radius: var(--fh-radius-control); }
+  .fh-file-list__row > svg:last-child { color: var(--fh-color-muted); }
+  .fh-file-list__name { flex: 1; min-inline-size: 0; overflow-wrap: anywhere; }
+  .fh-file-list__plus, .fh-file-list__minus { font: var(--fh-text-xs) / 1 var(--fh-font-mono); color: var(--fh-color-green); }
+  .fh-file-list__minus { color: var(--fh-color-red); }
+}

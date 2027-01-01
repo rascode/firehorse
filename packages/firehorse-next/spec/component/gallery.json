@@ -1,0 +1,37 @@
+{
+  "id": "gallery",
+  "code": "gly",
+  "level": "component",
+  "name": "Gallery",
+  "plain": "Photos together: a grid, one row that scrolls, or a stack where the first photo is in front. Example: Maya, Ava and Isla overlapping above \"Good day, Dana\".",
+  "agent": "React: <Gallery look=\"stack\" label=\"Your agents\" items={…} add={{ title: \"Add an agent\", href: \"/shelf\" }} />. Five photos at most in a stack. Leave name out when the photo stands alone.",
+  "a11y": {
+    "name": "The list has a label; each photo is named by its alt text or by the name written on it.",
+    "role": "Native list with links.",
+    "keyboard": "One tab stop a photo. The carousel scrolls with the arrow keys.",
+    "focus-management": "Focus never moves by itself.",
+    "live-updates": "Not live."
+  },
+  "classes": [
+    "fh-gallery",
+    "fh-gallery__item",
+    "fh-gallery__words",
+    "fh-gallery__name",
+    "fh-gallery__state"
+  ],
+  "tokens": {
+    "--fh-gallery-height": {
+      "value": "16.375rem",
+      "plain": "262px"
+    },
+    "--fh-gallery-min": {
+      "value": "12rem",
+      "plain": "Narrowest photo in the grid"
+    },
+    "--fh-gallery-ring": {
+      "value": "var(--fh-color-raised)",
+      "plain": "Gap between stacked photos: the color they sit on"
+    }
+  },
+  "css": "src/component/gallery.css"
+}

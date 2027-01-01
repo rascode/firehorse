@@ -1,0 +1,9 @@
+@layer fh.page {
+  .fh-page-site { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; min-block-size: 100dvh; background: var(--fh-color-bg); color: var(--fh-color-text); font-family: var(--fh-font-sans); }
+  .fh-page-site__skip { position: absolute; inset-inline-start: var(--fh-space-3); inset-block-start: calc(-1 * var(--fh-space-8) * 2); z-index: 9; padding: var(--fh-space-2) var(--fh-space-3); border-radius: var(--fh-radius-pill); background: var(--fh-color-text); color: var(--fh-color-bg); font-size: var(--fh-text-sm); }
+  .fh-page-site__skip:focus { inset-block-start: var(--fh-space-3); }
+  .fh-page-site__main { min-inline-size: 0; padding-block-end: 4rem; }
+  .fh-page-site__main:focus-visible { outline-offset: calc(-1 * var(--fh-focus-width)); }
+  .fh-page-site__talk { position: fixed; inset-block-end: var(--fh-space-5); inset-inline-end: var(--fh-space-5); z-index: 8; max-inline-size: calc(100% - 2 * var(--fh-space-5)); }
+  @media print { .fh-page-site__talk { display: none; } }
+}

@@ -1,0 +1,7 @@
+@layer fh.component {
+  .fh-mosaic { display: grid; gap: var(--fh-space-3); }
+  @container (min-width: 60rem) {
+    .fh-mosaic { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+    .fh-mosaic > * { grid-column: span var(--_span, 12); grid-row: span var(--_tall, 1); }
+  }
+}

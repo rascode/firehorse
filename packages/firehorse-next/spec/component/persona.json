@@ -1,0 +1,25 @@
+{
+  "id": "persona",
+  "code": "PRS",
+  "level": "component",
+  "name": "Persona",
+  "plain": "One of the faces a person shows the world: photo, name, name on social networks, a few words, and what goes with it. Example: an artist in a hat and the same person as a founder in a suit.",
+  "agent": "React: <Persona id name photo handle={{ name: \"@samhats\", network, logo }} role bio state=\"In use\" facts={[{ name: \"Agents\", … }]} actions />, one under the other. The bio is the person's own. Network marks come from the page.",
+  "a11y": {
+    "name": "Named by its heading.",
+    "role": "article, dl.",
+    "keyboard": "The social name, then the buttons and links.",
+    "focus-management": "It never takes focus.",
+    "live-updates": "Nothing here updates while the page is open."
+  },
+  "classes": [
+    "fh-persona",
+    "fh-persona__facts",
+    "fh-persona__handle",
+    "fh-persona__photo",
+    "fh-persona__role",
+    "fh-persona__words"
+  ],
+  "tokens": {},
+  "css": "src/component/persona.css"
+}

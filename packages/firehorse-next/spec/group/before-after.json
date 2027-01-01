@@ -1,0 +1,18 @@
+{
+  "id": "before-after",
+  "code": "BFA",
+  "level": "group",
+  "name": "Before and after",
+  "plain": "What was there and what stands there now, side by side. Example: \"State, city and postal code are typed by hand\" beside \"State, city and postal code come from their data sets\".",
+  "agent": "In React use <BeforeAfter before after />, one sentence each, about the same thing. For outside names that changed into your own use StopList with swaps.",
+  "a11y": {
+    "grouping-label": "Each half starts with its word, \"Before\" or \"After\".",
+    "keyboard-order": "not applicable",
+    "error-association": "not applicable"
+  },
+  "classes": [
+    "fh-before-after"
+  ],
+  "tokens": {},
+  "css": "src/group/before-after.css"
+}

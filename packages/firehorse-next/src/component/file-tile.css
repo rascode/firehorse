@@ -1,0 +1,20 @@
+@layer fh.component {
+  .fh-file-tile { position: relative; display: flex; flex-direction: column; min-inline-size: 0; overflow: hidden; border-radius: var(--fh-radius-inner); background: var(--fh-color-surface); font: var(--fh-text-sm) / 1.35 var(--fh-font-sans); color: var(--fh-color-text); }
+  .fh-file-tile__art { display: flex; justify-content: center; gap: var(--fh-space-7); block-size: 9.5rem; padding: 1.125rem var(--fh-space-4) 0; box-sizing: border-box; overflow: hidden; background: color-mix(in oklab, var(--fh-tone, var(--fh-color-muted)) 14%, var(--fh-color-raised)); }
+  .fh-file-tile__page, .fh-file-tile__art > img { flex: none; box-sizing: border-box; inline-size: 7rem; block-size: 9.5rem; border-radius: var(--fh-radius-mark) var(--fh-radius-mark) 0 0; background: color-mix(in oklab, white 96%, var(--fh-tone)); object-fit: cover; object-position: top; box-shadow: var(--fh-shadow-1); }
+  .fh-file-tile__page { display: grid; align-content: start; gap: 0.625rem; padding: 0.75rem 0.625rem; }
+  .fh-file-tile__page > i { block-size: 0.1875rem; border-radius: var(--fh-radius-pill); background: color-mix(in oklab, black 22%, white); }
+  .fh-file-tile__page > i:first-child { inline-size: 55%; block-size: 0.3125rem; background: color-mix(in oklab, black 86%, white); }
+  .fh-file-tile__page > i:nth-child(4) { inline-size: 72%; }
+  .fh-file-tile__page > i:last-child { inline-size: 42%; margin-block-start: 0.375rem; background: var(--fh-tone); }
+  .fh-file-tile__art > svg { flex: 0 1 12rem; min-inline-size: 0; margin: 0; block-size: auto; align-self: center; color: var(--fh-tone); }
+  .fh-file-tile__words { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px var(--fh-space-3); padding: var(--fh-space-3) var(--fh-space-4) var(--fh-space-4); }
+  .fh-file-tile__words > strong { font-weight: var(--fh-weight-semibold); }
+  .fh-file-tile__words > span { grid-row: 2; font-size: var(--fh-text-xs); color: var(--fh-color-muted); }
+  .fh-file-tile__words > svg { color: var(--fh-color-muted); }
+  .fh-file-tile__words a { color: inherit; text-decoration: none; }
+  .fh-file-tile__words a::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+  .fh-file-tile:has(a:focus-visible) { outline: var(--fh-focus-width) solid var(--fh-focus-color); outline-offset: var(--fh-focus-offset); }
+  .fh-file-tile[data-fh-size="lg"] > .fh-file-tile__art { block-size: 11.75rem; padding-block-start: 1.5rem; }
+  .fh-file-tile[data-fh-size="lg"] .fh-file-tile__page { inline-size: 8.25rem; block-size: 11rem; }
+}

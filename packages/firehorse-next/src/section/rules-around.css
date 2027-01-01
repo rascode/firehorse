@@ -1,0 +1,42 @@
+@layer fh.section {
+  .fh-rules-around { container-type: inline-size; display: grid; gap: var(--fh-space-5); min-inline-size: 0; color: var(--fh-color-text); font: var(--fh-text-sm) / 1.45 var(--fh-font-sans); }
+  .fh-rules-around :where(h2, h3, p, ul, ol) { margin: 0; padding: 0; list-style: none; }
+  .fh-rules-around__title { font: var(--fh-weight-head) clamp(1.75rem, 4cqi, 2.5rem) / 1.1 var(--fh-font-head); letter-spacing: var(--fh-tracking-display); }
+  .fh-rules-around__sky { display: grid; gap: var(--fh-space-4); min-inline-size: 0; }
+  .fh-rules-around__shot { position: relative; min-inline-size: 0; }
+  .fh-rules-around__dot { position: absolute; z-index: 2; inset: var(--_y) auto auto var(--_x); display: grid; place-items: center; inline-size: 1.25rem; block-size: 1.25rem; border-radius: var(--fh-radius-pill); background: var(--fh-dot-amber); color: var(--fh-color-on-dot); font: var(--fh-weight-bold) var(--fh-text-2xs) / 1 var(--fh-font-head); box-shadow: 0 0 0 0.25rem color-mix(in oklab, var(--fh-dot-amber) 25%, transparent); transform: translate(-50%, -50%); }
+  .fh-rules-around__pins { display: grid; gap: var(--fh-space-2); counter-reset: pin; }
+  .fh-rules-around__pin { padding: 0.5rem 0.75rem; border: 1px solid var(--fh-color-amber); border-radius: var(--fh-radius-control); background: var(--fh-color-float); font-size: var(--fh-text-xs); counter-increment: pin; }
+  .fh-rules-around__pin > strong { display: block; color: var(--fh-color-amber); font-size: var(--fh-text-2xs); letter-spacing: 0.08em; text-transform: var(--fh-label-case); }
+  .fh-rules-around__pin > strong::before { content: counter(pin) ". "; }
+  .fh-rules-around__rules { position: relative; display: flex; gap: var(--fh-space-3); overflow-x: auto; padding-block: var(--fh-space-2) var(--fh-space-3); scroll-snap-type: x proximity; }
+  .fh-rules-around__rule { flex: 0 0 14rem; scroll-snap-align: start; }
+  .fh-rules-around__card { display: grid; align-content: start; gap: var(--fh-space-1); box-sizing: border-box; inline-size: 100%; block-size: 100%; padding: 0.75rem 0.875rem; border: 1px solid var(--fh-color-edge); border-radius: var(--fh-radius-inner); background: var(--fh-color-float); color: inherit; font: inherit; font-size: var(--fh-text-xs); text-align: start; cursor: pointer; box-shadow: var(--fh-shadow-1); }
+  .fh-rules-around__card > small { display: inline-flex; align-items: center; gap: 0.25rem; color: var(--fh-color-amber); font-size: var(--fh-text-2xs); font-weight: var(--fh-weight-semibold); }
+  .fh-rules-around__card > strong { font-size: var(--fh-text-sm); font-weight: var(--fh-weight-semibold); }
+  .fh-rules-around__card > em { margin-block-start: var(--fh-space-1); padding-block-start: var(--fh-space-1); border-block-start: 1px dashed var(--fh-color-edge); font-size: var(--fh-text-2xs); font-style: normal; }
+  .fh-rules-around__card:focus-visible { outline: var(--fh-focus-width) solid var(--fh-focus-color); outline-offset: var(--fh-focus-offset); }
+  .fh-rules-around__more { padding-block-start: var(--fh-space-1); }
+  @container (min-width: 64rem) {
+    .fh-rules-around__sky { position: relative; display: block; min-block-size: 40rem; overflow: clip; border: 1px solid var(--fh-color-edge); border-radius: var(--fh-radius-card); background: var(--fh-color-bg); }
+    .fh-rules-around__shot { position: absolute; inset: 3rem 18% auto; z-index: 1; }
+    .fh-rules-around__rules { position: static; display: block; overflow: visible; padding: 0; }
+    .fh-rules-around__rule { position: absolute; z-index: 2; inset: var(--_top) auto auto var(--_left); inline-size: 13rem; }
+    .fh-rules-around__card { block-size: auto; transform: rotate(var(--_tilt)) scale(var(--_s, 1)); transition: transform var(--fh-duration-base) var(--fh-ease), opacity var(--fh-duration-base) var(--fh-ease), filter var(--fh-duration-base) var(--fh-ease); }
+    .fh-rules-around__rule[data-fh-at="left-top"] { --_left: 2%; --_top: 8%; --_tilt: -4deg; z-index: 4; }
+    .fh-rules-around__rule[data-fh-at="left-middle"] { --_left: 3%; --_top: 40%; --_tilt: 3deg; }
+    .fh-rules-around__rule[data-fh-at="left-bottom"] { --_tilt: -2deg; inset: auto auto 2rem 5%; }
+    .fh-rules-around__rule[data-fh-at="right-top"] { --_left: calc(98% - 13rem); --_top: 3%; --_tilt: 4deg; }
+    .fh-rules-around__rule[data-fh-at="right-middle"] { --_left: calc(97% - 13rem); --_top: 48%; --_tilt: -3deg; }
+    .fh-rules-around__rule[data-fh-at="right-bottom"] { --_tilt: 2deg; inset: auto 4% 2.5rem auto; }
+    .fh-rules-around__rule[data-fh-at="top"] { --_left: 42%; --_top: 1%; --_tilt: -1deg; }
+    .fh-rules-around__rule:is([data-fh-at="left-middle"], [data-fh-at="right-top"], [data-fh-at="right-bottom"]) > .fh-rules-around__card { --_s: 0.92; }
+    .fh-rules-around__rule:is([data-fh-at="left-bottom"], [data-fh-at="right-middle"], [data-fh-at="top"]) > .fh-rules-around__card { --_s: 0.8; }
+    .fh-rules-around__rule:is([data-fh-at="left-bottom"], [data-fh-at="right-middle"], [data-fh-at="top"]) > .fh-rules-around__card:not(:hover, :focus-visible, [aria-expanded="true"]) { filter: blur(1px); opacity: 0.72; }
+    .fh-rules-around__rule:has(:hover, :focus-visible, [aria-expanded="true"]) { z-index: 6; }
+    .fh-rules-around__card:is(:hover, :focus-visible, [aria-expanded="true"]) { --_s: 1.06; border-color: var(--fh-color-amber); }
+    .fh-rules-around__rule > .fh-rules-around__card:is(:hover, :focus-visible, [aria-expanded="true"]) { --_s: 1.06; }
+    .fh-rules-around__pins { position: absolute; z-index: 3; inset: auto 24% 1.5rem; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); }
+  }
+  @media (prefers-reduced-motion: reduce) { .fh-rules-around__card { transition: none; } }
+}

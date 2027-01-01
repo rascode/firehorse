@@ -1,0 +1,21 @@
+{
+  "id": "snag",
+  "code": "SNG",
+  "level": "component",
+  "name": "Snag card",
+  "plain": "Something went wrong while a person was paying or signing up. It says what happened, what it means for their money, and the next step. Example: \"Your card was declined\", nothing was charged, \"Use another card\".",
+  "agent": "React: <Snag id title icon tone who text rows actions={<><Button look=\"outline\">Try again</Button><Button>Use another card</Button></>} />. Say first what happened to the money. Never blame the person. A person or an agent stays beside them.",
+  "a11y": {
+    "name": "Named by its title.",
+    "role": "article, list.",
+    "keyboard": "Its two buttons.",
+    "focus-management": "When it opens in a dialog, the dialog holds focus.",
+    "live-updates": "When it appears by itself, the page around it says it out loud."
+  },
+  "classes": [
+    "fh-snag",
+    "fh-snag__rows"
+  ],
+  "tokens": {},
+  "css": "src/component/snag.css"
+}

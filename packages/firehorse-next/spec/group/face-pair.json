@@ -1,0 +1,25 @@
+{
+  "id": "face-pair",
+  "code": "FCP",
+  "level": "group",
+  "name": "Face pair",
+  "plain": "An agent with the person it works for: a large picture, the person in a small square at its corner, and a dot that says if the agent is here. Example: Reginald with Rascode at the corner and a green dot.",
+  "agent": "In React use <FacePair agent person size />. The large picture is who does the work, the small one is who approves it. Where a row has no room, use Avatar with actsFor. On a colored strip use look=\"round\".",
+  "a11y": {
+    "grouping-label": "One label says both names and the state.",
+    "keyboard-order": "not applicable",
+    "error-association": "not applicable"
+  },
+  "classes": [
+    "fh-face-pair",
+    "fh-face-pair__big",
+    "fh-face-pair__small"
+  ],
+  "tokens": {
+    "--fh-face-pair-ring": {
+      "value": "var(--fh-avatar-ring)",
+      "plain": "The line around the small face and the dot: the color of what lies behind"
+    }
+  },
+  "css": "src/group/face-pair.css"
+}

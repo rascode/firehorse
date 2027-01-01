@@ -1,0 +1,25 @@
+{
+  "id": "page-reading",
+  "code": "prd",
+  "level": "page",
+  "name": "Reading page",
+  "plain": "A page people read from top to bottom, in one comfortable column: a title, who wrote it and when, then the words. Examples: an article, privacy, terms.",
+  "agent": "React: <ReadingPage header footer back title text writer facts words={markdown} next={…} /> in react/layouts.tsx. words is Markdown; start its headings at ##. Leave writer out for a legal page.",
+  "a11y": {
+    "title": "One h1; the words' headings start at h2.",
+    "skip-link": "The layout draws one; it lands on main.",
+    "landmarks": "header, main and footer; the words are an article named by the title.",
+    "responsive-reflow": "One column at every width, at most 48rem wide."
+  },
+  "classes": [
+    "fh-page-reading",
+    "fh-page-reading__head",
+    "fh-page-reading__title",
+    "fh-page-reading__text",
+    "fh-page-reading__by",
+    "fh-page-reading__writer",
+    "fh-page-reading__next"
+  ],
+  "tokens": {},
+  "css": "src/page/page-reading.css"
+}

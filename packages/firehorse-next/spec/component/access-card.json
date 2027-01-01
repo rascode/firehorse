@@ -1,0 +1,23 @@
+{
+  "id": "access-card",
+  "code": "ACD",
+  "level": "component",
+  "name": "Access card",
+  "plain": "What one agent may open, thing by thing, and the same in one sentence at the foot. Example: Calendar \"Can manage\", Invoices \"Can read\", Bank \"No\", then \"Maya can manage Calendar, and can read Invoices. Nothing else.\"",
+  "agent": "React: <AccessCard id who={maya} title=\"What Maya can do\" sub items={[{ name, icon, tone, value }]} onChange={(name, value) => …} />. The card writes the sentence itself, so the words and the picks never disagree.",
+  "a11y": {
+    "name": "An article named by its title; each row's picker is named by the thing.",
+    "role": "Article, list and radio buttons.",
+    "keyboard": "One stop a row; arrow keys pick.",
+    "focus-management": "Focus stays where it is.",
+    "live-updates": "The sentence is a status: a change is read out."
+  },
+  "classes": [
+    "fh-access-card",
+    "fh-access-card__item",
+    "fh-access-card__items",
+    "fh-access-card__said"
+  ],
+  "tokens": {},
+  "css": "src/component/access-card.css"
+}

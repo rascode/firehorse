@@ -1,0 +1,41 @@
+{
+  "id": "verified",
+  "code": "VFD",
+  "level": "element",
+  "name": "Verified",
+  "plain": "A blue seal with a check, alone beside a name or in a strip with the date and the ID. Example: \"Verified 28 Dec · 01JH-8PRE\".",
+  "agent": "In React use <Verified label /> beside a name and <VerifiedStrip date id /> where the date and the ID matter. Only for something that was really checked; something that waits has a Badge.",
+  "a11y": {
+    "name": "The seal says \"Verified\", or the label you give.",
+    "role": "none: it is not a control",
+    "keyboard": "not applicable: not a control",
+    "focus-visible": "not applicable",
+    "target-size": "not applicable",
+    "state-not-by-color-alone": "The check and the word carry it, not the blue."
+  },
+  "classes": [
+    "fh-verified",
+    "fh-verified-strip",
+    "fh-verified__check"
+  ],
+  "tokens": {
+    "--fh-verified-seal": {
+      "dark": "#38bdf8",
+      "light": "#38bdf8",
+      "plain": "The seal"
+    },
+    "--fh-verified-check": {
+      "dark": "#161616",
+      "light": "#161616",
+      "plain": "The check in it"
+    }
+  },
+  "pairs": [
+    {
+      "fg": "--fh-verified-check",
+      "bg": "--fh-verified-seal",
+      "min": 4.5
+    }
+  ],
+  "css": "src/element/verified.css"
+}

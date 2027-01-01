@@ -1,0 +1,26 @@
+{
+  "id": "linked-tables",
+  "code": "LKT",
+  "level": "component",
+  "name": "Linked tables",
+  "plain": "Two small tables and a dashed line between them, with the same key lit in both, to show how one record points to another. Example: key K-014 opens Billing, and \"Send invoice\" uses K-014.",
+  "agent": "React: <LinkedTables from={{ title, columns, rows }} to={{…}} lit=\"K-014\" mark={…} />. On a colored panel give theme=\"light\", so the tables are white and their titles stay readable. Cells are words, or { who } for a person. Three rows are enough.",
+  "a11y": {
+    "name": "Each table is named by its title.",
+    "role": "Two native tables.",
+    "keyboard": "Nothing to press.",
+    "focus-management": "Focus stays where it is.",
+    "live-updates": "Nothing here updates while the page is open."
+  },
+  "classes": [
+    "fh-linked-tables",
+    "fh-linked-tables__box",
+    "fh-linked-tables__line",
+    "fh-linked-tables__lit",
+    "fh-linked-tables__table",
+    "fh-linked-tables__title",
+    "fh-linked-tables__who"
+  ],
+  "tokens": {},
+  "css": "src/component/linked-tables.css"
+}

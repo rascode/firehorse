@@ -1,0 +1,20 @@
+{
+  "id": "mosaic",
+  "code": "MOS",
+  "level": "component",
+  "name": "Mosaic",
+  "plain": "Panels of different widths that fill a page edge to edge, like a wall of photos. On a phone they stand under each other. Example: one tall panel at the left with four smaller ones beside it.",
+  "agent": "React: <Mosaic><TonePanel span={5} tall={3} … /> … </Mosaic>. Twelve columns; the spans of a row add up to twelve. `tall` counts rows.",
+  "a11y": {
+    "name": "None of its own: each panel has a name.",
+    "role": "A plain group.",
+    "keyboard": "In reading order, left to right and down.",
+    "focus-management": "Focus stays where it is.",
+    "live-updates": "Nothing here updates while the page is open."
+  },
+  "classes": [
+    "fh-mosaic"
+  ],
+  "tokens": {},
+  "css": "src/component/mosaic.css"
+}

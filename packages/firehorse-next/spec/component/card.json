@@ -3,8 +3,8 @@
   "code": "crd",
   "level": "component",
   "name": "Card",
-  "plain": "One card piece with three versions, so there are not dozens of card styles. Standard is a title with text. Stat is a number with a bar and up to two recent rows, like the \"Leads: 14 new\" card on a business page. Portrait is a picture, a name with a status, a few tags and a price, like the agent card \"Ava, Lead Capture Agent, $1,495 a month\". The tone color is set once per card.",
-  "agent": "<article class=\"fh-card\" data-fh-version=\"portrait\" data-fh-tone=\"sky|green|amber|violet\" aria-labelledby=\"ID\"> with a heading inside whose id is ID. Leave out data-fh-version for the standard card. Stat: <div class=\"fh-card__body\"><h3 class=\"fh-card__title\" id=\"ID\"><span class=\"fh-card__dot\" aria-hidden=\"true\"></span>Leads</h3><p class=\"fh-card__sub\">Turned into requests.</p><p class=\"fh-card__figure\">14 new</p><progress class=\"fh-progress\" max=\"100\" value=\"62\" aria-label=\"62 percent of the goal\"></progress><p class=\"fh-card__label\">this month</p></div><ul class=\"fh-card__rows\"><li class=\"fh-card__row\"><span class=\"fh-card__row-text\">Dana at Halden Dental</span><span class=\"fh-card__row-meta\">2 days ago</span></li></ul>. Portrait: <img class=\"fh-card__media\" src alt=\"\"> then <div class=\"fh-card__body\"><div class=\"fh-card__headline\"><h3 class=\"fh-card__name\" id=\"ID\">Ava</h3><span class=\"fh-badge\" data-fh-tone=\"sky\"><span class=\"fh-badge__dot\"></span>On shelf</span></div><p class=\"fh-card__sub\">Lead Capture Agent</p><ul class=\"fh-card__chips\"><li><span class=\"fh-chip\">Website chat</span></li></ul><p class=\"fh-card__footer\"><span class=\"fh-card__price\">$1,495</span> <span class=\"fh-card__period\">/ month</span></p></div>. A card that goes somewhere has one link, on the heading text; do not wrap the whole card in a link. A picture that adds meaning gets alt text; a portrait that repeats the name keeps alt=\"\". Never add a new card class: ask for a new version. Leave out data-fh-version for the standard card and the stat card; only portrait needs it.",
+  "plain": "The one card. Lead: a title, one figure and up to two rows that act, like \"New leads: 31\". Rich: a title bar, gray blocks and an action row, like \"Needs you\". Agent: a photo, a chat line, the next step and facts, like Maya. Add: a dashed place for one more. Sizes: standard and large.",
+  "agent": "React: <LeadCard>, <Card bar={…} actions={…}><CardBlock>…</CardBlock></Card>, <AgentCard>, <AddCard>. In HTML: <article class=\"fh-card\" aria-labelledby=\"ID\"> with a heading whose id is ID; data-fh-version=\"portrait\" for separate blocks on the group gray, \"add\" for the dashed place. A card that goes somewhere has one link, on the heading. Rows act where that helps: Reply, Call, a tick. No outline: a card is one step lighter than what it sits on. Never add a new card class: ask for a new kind on the canvas first. <GoalCard> (version goal) is a figure with its objectives as steps. A lead card takes figure=\"loading\", or figure={{ unknown: \"Not known right now\" }} when Helm has no answer; a zero is an answer, so write it. A lead card is two-tone: the figure on the lighter part, two rows that act on the darker part. Give it both rows wherever there is something to open, answer or tick.",
   "a11y": {
     "name": "Each card is an article named by its heading with aria-labelledby. The status badge says its meaning in words, not by color alone.",
     "role": "Native article, heading, ul and progress elements. The bar is a native progress with its own aria-label.",
@@ -16,21 +16,40 @@
     "fh-card",
     "fh-card__body",
     "fh-card__title",
+    "fh-card__name",
     "fh-card__dot",
     "fh-card__sub",
     "fh-card__figure",
     "fh-card__label",
+    "fh-card__aside",
     "fh-card__rows",
     "fh-card__row",
     "fh-card__row-text",
     "fh-card__row-meta",
+    "fh-card__bar",
+    "fh-card__block",
+    "fh-card__plain",
+    "fh-card__sum",
+    "fh-card__acts",
     "fh-card__media",
     "fh-card__headline",
-    "fh-card__name",
+    "fh-card__stack",
     "fh-card__chips",
     "fh-card__footer",
     "fh-card__price",
-    "fh-card__period"
+    "fh-card__period",
+    "fh-card__under",
+    "fh-card__unknown",
+    "fh-card__person",
+    "fh-card__group",
+    "fh-card__job",
+    "fh-card__cost",
+    "fh-card__notes",
+    "fh-card__spent",
+    "fh-card__note",
+    "fh-card__edge",
+    "fh-card__wide",
+    "fh-card__kind"
   ],
   "tokens": {
     "--fh-card-tone": {
@@ -39,11 +58,7 @@
     },
     "--fh-card-media-height": {
       "value": "12.5rem",
-      "plain": "200px picture on the portrait version"
-    },
-    "--fh-card-mono": {
-      "value": "ui-monospace, \"SF Mono\", Menlo, monospace",
-      "plain": "Small labels and prices, as on the canvas"
+      "plain": "200px picture"
     }
   },
   "css": "src/component/card.css"

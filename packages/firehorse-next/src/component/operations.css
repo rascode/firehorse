@@ -1,0 +1,23 @@
+@layer fh.component {
+  .fh-operations { position: relative; overflow-x: auto; scrollbar-width: none; font: var(--fh-text-sm) / 1.35 var(--fh-font-sans); color: var(--fh-color-text); }
+  .fh-operations:focus-visible { outline: var(--fh-focus-width) solid var(--fh-focus-color); outline-offset: var(--fh-focus-offset); }
+  .fh-operations > table { inline-size: 100%; min-inline-size: 66rem; border-collapse: separate; border-spacing: 0; }
+  .fh-operations :is(th, td) { block-size: 2.75rem; padding: var(--fh-space-2) var(--fh-space-4) var(--fh-space-2) 0; border-block-start: 1px dashed var(--fh-color-hairline); text-align: start; font-weight: normal; }
+  .fh-operations thead th { font-size: var(--fh-text-xs); font-weight: var(--fh-weight-medium); color: var(--fh-color-muted); }
+  .fh-operations__name { display: flex; gap: 0.625rem; }
+  .fh-operations__name > svg { flex: none; margin-block-start: 0.125rem; color: var(--fh-color-muted); }
+  .fh-operations small { display: block; font-size: var(--fh-text-xs); color: var(--fh-color-muted); }
+  .fh-operations code { font: var(--fh-text-xs) / 1.5 var(--fh-font-mono); white-space: nowrap; }
+  .fh-operations__none { color: var(--fh-color-muted); }
+  .fh-operations__calls { margin: 0; padding: 0; list-style: none; }
+  .fh-operations__calls[data-fh-many] { padding-inline-start: 0.625rem; border-inline-start: 1px dashed var(--fh-color-edge); }
+  .fh-operations__calls > li { display: grid; grid-template-columns: 3.25rem auto; align-items: baseline; }
+  .fh-operations__calls b { font: var(--fh-weight-semibold) var(--fh-text-2xs) / 1.6 var(--fh-font-mono); color: var(--fh-color-sky); }
+  .fh-operations__calls b[data-fh-verb="POST"] { color: var(--fh-color-green); }
+  .fh-operations__calls b[data-fh-verb="PATCH"] { color: var(--fh-color-amber); }
+  .fh-operations__calls b[data-fh-verb="DELETE"] { color: var(--fh-color-red); }
+  .fh-operations__ask { display: flex; align-items: center; gap: var(--fh-space-2); white-space: nowrap; }
+  .fh-operations__ask > svg { color: var(--fh-tone, var(--fh-color-muted)); }
+  .fh-operations__yes { display: grid; place-items: center; box-sizing: border-box; inline-size: 1.375rem; block-size: 1.375rem; border: 1px dashed var(--fh-color-edge); border-radius: 50%; color: var(--fh-color-muted); }
+  .fh-operations__yes[data-fh-on] { border: 0; background: var(--fh-check-done); color: var(--fh-color-raised); }
+}

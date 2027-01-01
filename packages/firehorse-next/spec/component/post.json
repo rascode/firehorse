@@ -1,0 +1,21 @@
+{
+  "id": "post",
+  "code": "PTC",
+  "level": "component",
+  "name": "Post",
+  "plain": "One post as it reads, whether it is live, and how it did. Example: \"Our holiday hours\", 640 views and 21 clicks.",
+  "agent": "React: <Post id kind=\"News\" icon when state=\"Live\" title text photo figures={[{ value: \"640\", name: \"Views\" }]} actions />. Two figures. A draft says what is missing in state.",
+  "a11y": {
+    "name": "Named by its kind.",
+    "role": "article, dl.",
+    "keyboard": "Its buttons.",
+    "focus-management": "It never takes focus.",
+    "live-updates": "Nothing here updates while the page is open."
+  },
+  "classes": [
+    "fh-post",
+    "fh-post__did"
+  ],
+  "tokens": {},
+  "css": "src/component/post.css"
+}

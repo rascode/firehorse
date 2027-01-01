@@ -1,0 +1,11 @@
+@layer fh.component {
+  .fh-state { display: grid; justify-items: center; align-content: center; gap: var(--fh-space-3); box-sizing: border-box; min-block-size: 11rem; padding: var(--fh-space-6); border-radius: var(--fh-radius-inner); background: var(--fh-color-surface); font: var(--fh-text-sm) / var(--fh-leading-body) var(--fh-font-sans); text-align: center; color: var(--fh-color-muted); }
+  .fh-state[data-fh-kind="empty"] { background: none; border: 1px dashed color-mix(in oklab, var(--fh-color-text) 30%, transparent); }
+  .fh-state[data-fh-look="line"] { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.125rem var(--fh-space-3); min-block-size: 0; padding: var(--fh-space-4); border: 0; background: none; }
+  .fh-state[data-fh-look="line"] > svg { align-self: center; }
+  .fh-state__title { margin: 0; font-family: var(--fh-font-head); font-size: var(--fh-text-title); font-weight: var(--fh-weight-head); line-height: 1.15; letter-spacing: var(--fh-tracking-title); color: var(--fh-color-text); }
+  .fh-state[data-fh-look="line"] > .fh-state__title { font-family: var(--fh-font-sans); font-size: var(--fh-text-sm); font-weight: var(--fh-weight-semibold); letter-spacing: 0; }
+  .fh-state__text { margin: 0; max-inline-size: 26rem; text-wrap: balance; }
+  .fh-state__title + .fh-state__text { margin-block-start: calc(-1 * var(--fh-space-1)); }
+  .fh-state[data-fh-look="line"] > .fh-state__text { margin: 0; max-inline-size: none; }
+}

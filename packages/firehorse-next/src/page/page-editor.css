@@ -1,7 +1,13 @@
 @layer fh.page {
-  .fh-page-editor { display: grid; gap: var(--fh-space-6); grid-template-areas:"toolbar toolbar" "canvas inspector"; grid-template-columns:minmax(0,1fr) 20rem; }
-  .fh-page-editor__toolbar { grid-area: toolbar; min-inline-size: 0; }
-  .fh-page-editor__canvas { grid-area: canvas; min-inline-size: 0; }
-  .fh-page-editor__inspector { grid-area: inspector; min-inline-size: 0; }
-  @container (max-width: 48rem) { .fh-page-editor { grid-template-areas: "toolbar" "canvas" "inspector"; grid-template-columns: minmax(0, 1fr); } }
+  .fh-page-editor { display: grid; grid-template-columns: 14.5rem minmax(0, 1fr) 21.25rem; grid-template-rows: auto minmax(0, 1fr); grid-template-areas: "toolbar toolbar toolbar" "tray canvas inspector"; gap: var(--fh-space-2); min-block-size: calc(100dvh - 4.5rem); font-family: var(--fh-font-sans); color: var(--fh-color-text); }
+  .fh-page-editor__toolbar { grid-area: toolbar; display: flex; flex-wrap: wrap; align-items: center; gap: var(--fh-space-2) var(--fh-space-3); padding: var(--fh-space-2) var(--fh-space-3); border-radius: var(--fh-radius-card); background: var(--fh-color-raised); }
+  .fh-page-editor__title { margin: 0; font: var(--fh-weight-semibold) var(--fh-text-sm) / 1.3 var(--fh-font-sans); }
+  .fh-page-editor__title > small { display: block; font-size: var(--fh-text-xs); font-weight: 400; color: var(--fh-color-muted); }
+  .fh-page-editor__do { display: flex; flex-wrap: wrap; align-items: center; gap: var(--fh-space-2); margin-inline-start: auto; }
+  .fh-page-editor__tray, .fh-page-editor__inspector { display: grid; align-content: start; gap: var(--fh-space-4); min-inline-size: 0; padding: var(--fh-space-4); border-radius: var(--fh-radius-card); background: var(--fh-color-raised); }
+  .fh-page-editor__tray { grid-area: tray; }
+  .fh-page-editor__inspector { grid-area: inspector; }
+  .fh-page-editor__inspector > * { margin-inline: 0; }
+  .fh-page-editor__canvas { grid-area: canvas; min-inline-size: 0; overflow: auto; padding: var(--fh-space-8) var(--fh-space-8); border-radius: var(--fh-radius-card); background: var(--fh-color-surface); }
+  @container (max-width: 64rem) { .fh-page-editor { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-template-areas: "toolbar" "canvas" "inspector" "tray"; min-block-size: 0; } .fh-page-editor__canvas { padding: var(--fh-space-6) var(--fh-space-7); } }
 }

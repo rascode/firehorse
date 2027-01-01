@@ -1,0 +1,24 @@
+{
+  "id": "setting-row",
+  "code": "srw",
+  "level": "group",
+  "name": "Setting row",
+  "plain": "A row with an icon, what the setting is, one line on what it does, and the control at the right. Example: \"Text after 9:00 PM\" with its switch off.",
+  "agent": "React: <SettingRows items={[{ icon: \"moon\", tone: \"violet\", title: \"Text after 9:00 PM\", sub: \"Off, reminders wait until morning\", end: <Switch label=\"Text after 9:00 PM\" /> }]} />. The switch label repeats the title for a screen reader. A row can carry value with onPress, which opens that setting, or off=\"Not with this service\", which keeps a setting in view that the service lacks.",
+  "a11y": {
+    "grouping-label": "A plain list; each control is named by the row title.",
+    "keyboard-order": "Reading order, one control a row.",
+    "error-association": "A row that cannot be saved shows its reason in the second line and an alert above the list."
+  },
+  "classes": [
+    "fh-rows",
+    "fh-rows__end",
+    "fh-rows__go",
+    "fh-rows__row",
+    "fh-rows__sub",
+    "fh-rows__title",
+    "fh-rows__words"
+  ],
+  "tokens": {},
+  "css": "src/group/setting-row.css"
+}

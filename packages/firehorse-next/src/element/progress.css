@@ -1,6 +1,6 @@
 @layer fh.element {
   .fh-progress {
-    -webkit-appearance: none; appearance: none; display: block; inline-size: 100%; block-size: var(--fh-progress-size, 0.25rem);
+    -webkit-appearance: none; appearance: none; display: block; inline-size: 100%; block-size: var(--fh-progress-size);
     border: 0; border-radius: var(--fh-radius-pill); overflow: hidden; background: var(--fh-color-hairline); color: var(--fh-progress-tone);
   }
   .fh-progress::-webkit-progress-bar { background: var(--fh-color-hairline); }
@@ -11,4 +11,38 @@
     animation: fh-progress-wait calc(var(--fh-duration-slow) * 3) linear infinite;
   }
   @keyframes fh-progress-wait { from { background-position: 100% 0; } to { background-position: -100% 0; } }
+  /* steps: one piece per step. ring: one part of a whole. uprights: a few small amounts side by side */
+  .fh-progress-steps { display: flex; gap: var(--fh-space-1); }
+  .fh-progress-steps > i { flex: 1; block-size: var(--fh-progress-size); border-radius: var(--fh-radius-pill); background: var(--fh-color-hairline); }
+  .fh-progress-steps > i[data-on] { background: var(--fh-progress-tone); }
+  .fh-progress-steps:is(ol) { margin: 0; padding: 0; list-style: none; font: var(--fh-text-2xs) / 1.3 var(--fh-font-sans); color: var(--fh-color-muted); }
+  .fh-progress-steps > li { flex: 1; display: grid; gap: var(--fh-space-2); min-inline-size: 0; }
+  .fh-progress-steps > li::before { content: ""; block-size: var(--fh-progress-size); border-radius: var(--fh-radius-pill); background: var(--fh-color-hairline); }
+  .fh-progress-steps > li[data-on] { color: var(--fh-color-text); }
+  .fh-progress-steps > li[data-on]::before { background: var(--fh-progress-tone); }
+  /* small, for a page head: words above and below */
+  .fh-progress-note { display: grid; gap: var(--fh-space-2); inline-size: 100%; font: var(--fh-text-xs) / 1.3 var(--fh-font-sans); color: var(--fh-color-muted); }
+  .fh-progress-note__line { display: flex; justify-content: space-between; gap: var(--fh-space-3); margin: 0; }
+  .fh-progress-note__line > strong { font-weight: var(--fh-weight-semibold); color: var(--fh-color-text); }
+  /* small ring with one thin line for each step */
+  .fh-step-ring { position: relative; display: inline-grid; place-items: center; flex: none; inline-size: 1.375rem; block-size: 1.375rem; color: var(--fh-progress-tone); }
+  .fh-step-ring > svg { grid-area: 1 / 1; }
+  .fh-step-ring > svg:first-child { inline-size: 100%; block-size: 100%; fill: none; stroke: color-mix(in oklab, var(--fh-color-text) 30%, transparent); stroke-width: 2; stroke-linecap: round; }
+  .fh-step-ring > svg:first-child > path[data-on] { stroke: var(--fh-progress-tone); }
+  .fh-step-ring > svg + svg { inline-size: 0.625rem; block-size: 0.625rem; stroke-width: 3; }
+  .fh-progress-ring { display: inline-grid; place-items: center; inline-size: 3.5rem; aspect-ratio: 1; border-radius: var(--fh-radius-pill); font: var(--fh-weight-semibold) var(--fh-text-xs) / 1 var(--fh-font-sans); color: var(--fh-color-text); }
+  .fh-progress-ring > svg { grid-area: 1 / 1; inline-size: 100%; block-size: 100%; transform: rotate(-90deg); fill: none; stroke: var(--fh-color-hairline); stroke-width: 3; }
+  .fh-progress-ring > svg > circle + circle { stroke: var(--fh-progress-tone); stroke-linecap: round; }
+  .fh-progress-ring > span { grid-area: 1 / 1; }
+  .fh-progress-ring[data-fh-size="lg"] { inline-size: 8rem; }
+  .fh-progress-ring[data-fh-size="lg"] > svg { stroke-width: 1.8; }
+  .fh-progress-ring[data-fh-size="lg"] > span { display: grid; justify-items: center; gap: var(--fh-space-1); }
+  .fh-progress-uprights { display: flex; align-items: end; gap: var(--fh-space-3); block-size: 4.5rem; margin: 0; padding: 0; list-style: none; }
+  .fh-progress-uprights > li { display: grid; grid-template-rows: 1fr auto; justify-items: center; gap: var(--fh-space-1); block-size: 100%; font: var(--fh-text-2xs) / 1 var(--fh-font-sans); color: var(--fh-color-muted); }
+  .fh-progress-uprights > li > i { position: relative; overflow: hidden; inline-size: 0.5rem; border-radius: var(--fh-radius-pill); background: var(--fh-color-hairline); }
+  .fh-progress-uprights > li > i::after { content: ""; position: absolute; inset: auto 0 0; block-size: var(--_v, 0%); border-radius: inherit; background: var(--fh-progress-tone); }
+  /* a part used and its limit, with the same weight */
+  .fh-used { display: grid; gap: var(--fh-space-3); font: var(--fh-text-xs) / 1.3 var(--fh-font-sans); color: var(--fh-color-muted); }
+  .fh-used__pair { display: flex; align-items: baseline; justify-content: space-between; gap: var(--fh-space-3); }
+  .fh-used__pair > strong { font: var(--fh-weight-head) var(--fh-text-xl) / 1 var(--fh-font-head); letter-spacing: var(--fh-tracking-title); color: var(--fh-color-text); }
 }

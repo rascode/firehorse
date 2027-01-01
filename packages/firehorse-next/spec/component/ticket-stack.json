@@ -1,0 +1,25 @@
+{
+  "id": "ticket-stack",
+  "code": "TST",
+  "level": "component",
+  "name": "Ticket stack",
+  "plain": "Every step as a colored edge, with the last ticket in front: upright one under another, or sideways like cards in a box. Example: eight colored strips from Pre-soak to Detail bay, then the cream ticket that closes the trip.",
+  "agent": "In React use <TicketStack label stops look>{a KeyTicket with cover}</TicketStack>. look=\"sideways\" turns the strips on their side where there is room; on a phone the stack always stands upright. Each strip needs a tone that differs from the one next to it.",
+  "a11y": {
+    "name": "The strips are a list with your label; the ticket in front has its own name.",
+    "role": "A list, then an article.",
+    "keyboard": "Only the ticket in front has controls.",
+    "focus-management": "Focus never moves by itself.",
+    "live-updates": "not applicable"
+  },
+  "classes": [
+    "fh-ticket",
+    "fh-ticket-stack",
+    "fh-ticket-stack__edge",
+    "fh-ticket-stack__edges",
+    "fh-ticket-stack__in",
+    "fh-ticket-stack__no"
+  ],
+  "tokens": {},
+  "css": "src/component/ticket-stack.css"
+}

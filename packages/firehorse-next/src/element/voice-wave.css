@@ -1,0 +1,8 @@
+@layer fh.element {
+  .fh-voice-wave { display: flex; align-items: center; gap: 2px; min-inline-size: 0; block-size: 2.25rem; overflow: clip; }
+  .fh-voice-wave > i { flex: 1 1 0; max-inline-size: 0.1875rem; min-inline-size: 1px; block-size: var(--_v); border-radius: var(--fh-radius-pill); background: var(--fh-tone); }
+  .fh-voice-wave[data-fh-live] > i { animation: fh-voice-wave 900ms var(--fh-ease) var(--_d) infinite alternate; }
+  .fh-voice-wave[data-fh-size="sm"] { block-size: 1.25rem; }
+  @keyframes fh-voice-wave { to { block-size: calc(var(--_v) * 0.35 + 8%); } }
+  @media (prefers-reduced-motion: reduce) { .fh-voice-wave[data-fh-live] > i { animation: none; } }
+}

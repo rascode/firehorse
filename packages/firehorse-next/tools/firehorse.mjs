@@ -41,6 +41,7 @@ export function check() {
       if (seenToken.has(name)) errors.push(`${at}: token ${name} already defined in ${seenToken.get(name)}`); seenToken.set(name, at);
       if (!t.plain) errors.push(`${at}: token ${name} has no plain text`);
       const themed = "dark" in t || "light" in t;
+      for (const v of [t.dark, t.light, t.value]) for (const m of String(v ?? "").matchAll(/var\((--fh-[\w-]+)/g)) if (!families.some((x) => m[1] in (x.tokens ?? {}))) errors.push(`${at}: token ${name} points at ${m[1]}, which is not in the spec`);
       if (themed && !("dark" in t && "light" in t)) errors.push(`${at}: token ${name} needs both dark and light`);
       if (!themed && !("value" in t)) errors.push(`${at}: token ${name} has no value`);
       if (f.id === "type" || f.id === "space" || f.id === "radius" || f.id === "target") {
@@ -49,6 +50,7 @@ export function check() {
       tokens[name] = t;
     }
   }
+  for (const f of families) for (const [look, set] of Object.entries(f.looks ?? {})) for (const n of Object.keys(set)) if (!tokens[n]) errors.push(`${f.file}: look "${look}" changes ${n}, which is not in the spec`);
   const motion = families.find((f) => f.id === "motion");
   if (!motion?.reducedMotion?.length) errors.push("spec/setting/motion.json: no reducedMotion list");
   // contrast
@@ -83,10 +85,12 @@ export function check() {
 
 export function generate(write = true) {
   const { families } = loadSpec();
-  const dark = [], light = [], plain = [];
+  const dark = [], light = [], plain = [], linked = [];
+  const looks = {};
   for (const f of families) for (const [n, t] of Object.entries(f.tokens)) {
-    if ("dark" in t) { dark.push(`    ${n}: ${t.dark};`); light.push(`    ${n}: ${t.light};`); } else plain.push(`    ${n}: ${t.value};`);
+    if ("dark" in t) { dark.push(`    ${n}: ${t.dark};`); light.push(`    ${n}: ${t.light};`); } else { plain.push(`    ${n}: ${t.value};`); if (String(t.value).includes("var(")) linked.push(`    ${n}: ${t.value};`); }
   }
+  for (const f of families) for (const [look, set] of Object.entries(f.looks ?? {})) (looks[look] ??= []).push(...Object.entries(set).map(([n, v]) => `    ${n}: ${v};`));
   const motion = families.find((f) => f.id === "motion");
   const css = `/* Generated from spec by tools/firehorse.mjs. Do not edit by hand. */
 @layer fh.setting, fh.element, fh.group, fh.component, fh.section, fh.page;
@@ -102,12 +106,11 @@ ${dark.join("\n")}
 ${light.join("\n")}
     color-scheme: light;
   }
-  @media (prefers-color-scheme: light) {
-    :root:not([data-fh-theme]) {
-${light.map((l) => "  " + l).join("\n")}
-      color-scheme: light;
-    }
+  /* values that point at a theme color are read again wherever a theme starts, so a light part inside a dark page is light all through */
+  :where([data-fh-theme]) {
+${linked.join("\n")}
   }
+${Object.entries(looks).map(([k, l]) => `  [data-fh-view="${k}"] {\n${l.join("\n")}\n  }`).join("\n")}
   @media (prefers-reduced-motion: reduce) {
     :root {
 ${motion.reducedMotion.map((n) => `      ${n}: 0ms;`).join("\n")}

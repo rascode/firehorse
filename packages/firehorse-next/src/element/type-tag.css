@@ -1,0 +1,7 @@
+@layer fh.element {
+  .fh-type-tag { display: inline-flex; align-items: center; gap: 0.4375rem; min-inline-size: 0; font: var(--fh-text-xs) / 1.3 var(--fh-font-sans); color: var(--fh-color-muted); white-space: nowrap; }
+  .fh-type-tag > svg { flex: none; inline-size: 0.875rem; block-size: 0.875rem; color: var(--fh-tone, var(--fh-color-muted)); }
+  .fh-type-tag[data-fh-to] > svg { color: var(--fh-color-muted); }
+  .fh-type-tag__to { overflow: hidden; text-overflow: ellipsis; color: inherit; text-decoration: underline dotted var(--fh-color-edge); text-underline-offset: 0.25rem; }
+  a.fh-type-tag__to[href]:hover { color: var(--fh-color-text); }
+}

@@ -1,0 +1,21 @@
+{
+  "id": "shelf",
+  "code": "SHF",
+  "level": "component",
+  "name": "Shelf",
+  "plain": "Cards side by side that turn into a row to swipe on a phone, with the edge of the next card showing. Example: four story cards across a wide page, one and a bit on a phone.",
+  "agent": "React: <Shelf label=\"Four steps\" cols={4}>…cards…</Shelf>. cols is 2, 3, 4 or 6. Use it for cards that tell one story in order; for cards to scan use SiteSection cols.",
+  "a11y": {
+    "name": "A list with an aria-label.",
+    "role": "ul and li.",
+    "keyboard": "The row scrolls with the arrow keys when it does not fit; tabbing to a card brings it in view.",
+    "focus-management": "Focus stays where it is.",
+    "live-updates": "Nothing here updates while the page is open."
+  },
+  "classes": [
+    "fh-shelf",
+    "fh-shelf__item"
+  ],
+  "tokens": {},
+  "css": "src/component/shelf.css"
+}

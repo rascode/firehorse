@@ -1,0 +1,28 @@
+{
+  "id": "rules-around",
+  "code": "RLA",
+  "level": "section",
+  "name": "Rules in the air",
+  "plain": "Small cards with rules, at three depths around a picture of a real page, and gold markers on the fields those rules shaped. Example: \"Define once\" floats in front while a marker on State says it points to the list of states.",
+  "agent": "In React use <RulesAround id title rules pins>{the picture}</RulesAround>. Up to seven rules; each takes a place by name, and its place decides its depth. A press brings a card forward and shows more. pins give x and y in percent of the picture. Use a ScreenFrame or a card with sample data as the picture, never a client's page. On a phone the picture stands on top, the markers become a numbered list and the cards swipe sideways.",
+  "a11y": {
+    "landmark": "A section named by its title.",
+    "heading-order": "The title is a level 2 heading and each rule a level 3 one.",
+    "reading-order": "The picture comes first, then the markers, then the rules."
+  },
+  "classes": [
+    "fh-rules-around",
+    "fh-rules-around__card",
+    "fh-rules-around__dot",
+    "fh-rules-around__more",
+    "fh-rules-around__pin",
+    "fh-rules-around__pins",
+    "fh-rules-around__rule",
+    "fh-rules-around__rules",
+    "fh-rules-around__shot",
+    "fh-rules-around__sky",
+    "fh-rules-around__title"
+  ],
+  "tokens": {},
+  "css": "src/section/rules-around.css"
+}

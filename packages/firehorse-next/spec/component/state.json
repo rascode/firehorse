@@ -1,0 +1,22 @@
+{
+  "id": "state",
+  "code": "sta",
+  "level": "component",
+  "name": "State",
+  "plain": "What a part of a page shows when there is nothing yet, while it loads, or when it failed. Example: \"No agents yet\" with an \"Open the shelf\" button.",
+  "agent": "React: <State kind=\"empty|loading|error\" title=\"No agents yet\" text=\"Pick one from the shelf.\" action={…} />. Say what happened and what to do next. Every list, table and chart needs all three. level={1} when it stands in for the whole page, so the page still has an h1.",
+  "a11y": {
+    "name": "The title.",
+    "role": "role=status, or role=alert for an error.",
+    "keyboard": "Only the button is a stop.",
+    "focus-management": "Focus stays where it was.",
+    "live-updates": "Status and alert are announced."
+  },
+  "classes": [
+    "fh-state",
+    "fh-state__title",
+    "fh-state__text"
+  ],
+  "tokens": {},
+  "css": "src/component/state.css"
+}

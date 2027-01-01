@@ -1,0 +1,26 @@
+{
+  "id": "send-to-agent",
+  "code": "SND",
+  "level": "component",
+  "name": "Send to your agent",
+  "plain": "Hands a contract, a pass or keys to the agent you name, and says how it gets there. Example: the data contract and the pass go to Reginald through his tools, with one button, and can be taken back.",
+  "agent": "In React use <SendToAgent id title text to items ways onSend />. An item that cannot go yet is off and its line says why. Each way has one line on what happens, shown for the one you pick. Call onSend with what was picked; after it, the card says it was sent. Nothing is sent before the button is pressed.",
+  "a11y": {
+    "name": "A form named by its title.",
+    "role": "Check boxes, then one set of choices, then one button.",
+    "keyboard": "Everything works with the keyboard in reading order.",
+    "focus-management": "Focus stays on the button after sending.",
+    "live-updates": "\"Sent to Reginald\" is said out loud."
+  },
+  "classes": [
+    "fh-checkbox",
+    "fh-send-to-agent",
+    "fh-send-to-agent__foot",
+    "fh-send-to-agent__item",
+    "fh-send-to-agent__title",
+    "fh-send-to-agent__to",
+    "fh-send-to-agent__top"
+  ],
+  "tokens": {},
+  "css": "src/component/send-to-agent.css"
+}

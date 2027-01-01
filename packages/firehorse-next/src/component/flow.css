@@ -1,18 +1,36 @@
 @layer fh.component {
   .fh-flow { display: flex; align-items: stretch; margin: 0; padding: 0; list-style: none; font-family: var(--fh-font-sans); container-type: inline-size; }
-  .fh-flow__step { --_tone: var(--fh-color-hairline); position: relative; flex: 1; min-inline-size: 0; box-sizing: border-box; padding: 0.875rem; background: var(--fh-color-raised); border: 1px solid var(--_tone); border-radius: var(--fh-radius-control); }
+  .fh-flow__step { --_tone: var(--fh-color-hairline); position: relative; flex: 1; min-inline-size: 0; box-sizing: border-box; padding: 0.875rem; background: var(--fh-color-raised); border-radius: var(--fh-radius-inner); }
   .fh-flow__step[data-fh-tone="sky"] { --_tone: var(--fh-color-sky); }
   .fh-flow__step[data-fh-tone="violet"] { --_tone: var(--fh-color-violet); }
   .fh-flow__step[data-fh-tone="green"] { --_tone: var(--fh-color-green); }
   .fh-flow__step[data-fh-tone="amber"] { --_tone: var(--fh-color-amber); }
   .fh-flow__step + .fh-flow__step { margin-inline-start: 1.75rem; }
   .fh-flow__step + .fh-flow__step::before { content: ""; position: absolute; inset-block: 0; inset-inline-end: 100%; inline-size: 1.75rem; background: var(--fh-color-muted); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center / 1rem no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center / 1rem no-repeat; }
-  .fh-flow__kind { margin: 0; font: var(--fh-text-2xs) / 1 ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: var(--fh-tracking-label); text-transform: uppercase; color: var(--_tone); }
-  .fh-flow__title { margin: 0.5rem 0 0; font-size: var(--fh-text-md); font-weight: var(--fh-weight-semibold); color: var(--fh-color-text); }
+  .fh-flow__kind { margin: 0; font-size: var(--fh-text-2xs); line-height: 1; font-weight: var(--fh-weight-semibold); letter-spacing: var(--fh-tracking-label); text-transform: var(--fh-label-case); color: var(--_tone); }
+  .fh-flow__title { margin: 0.5rem 0 0; font-family: var(--fh-font-head); font-size: var(--fh-text-md); font-weight: var(--fh-weight-head); letter-spacing: var(--fh-tracking-title); color: var(--fh-color-text); }
   .fh-flow__sub { margin: 0.25rem 0 0; font-size: var(--fh-text-xs); line-height: 1.5; color: var(--fh-color-muted); }
   @container (max-width: 36rem) {
     .fh-flow { flex-direction: column; }
     .fh-flow__step + .fh-flow__step { margin-inline-start: 0; margin-block-start: 1.75rem; }
     .fh-flow__step + .fh-flow__step::before { inset: auto 0 100% 0; inline-size: auto; block-size: 1.75rem; transform: rotate(90deg); }
   }
+  /* setup: the same steps, top to bottom, each with a check and who does it next */
+  .fh-setup { display: grid; margin: 0; padding: 0; list-style: none; font: var(--fh-text-sm) / 1.35 var(--fh-font-sans); color: var(--fh-color-text); }
+  .fh-setup__step { position: relative; display: grid; grid-template-columns: 1.5rem minmax(0, 1fr) auto; align-items: center; gap: var(--fh-space-3); min-block-size: 3.25rem; }
+  .fh-setup__step:not(:last-child)::after { content: ""; position: absolute; inset-inline-start: calc(0.75rem - 1px); inset-block: calc(50% + 1rem) calc(-50% + 1rem); border-inline-start: 2px solid var(--fh-color-hairline); }
+  .fh-setup__mark { display: grid; place-items: center; inline-size: 1.5rem; block-size: 1.5rem; box-sizing: border-box; border: 1px dashed var(--fh-color-edge); border-radius: var(--fh-radius-pill); color: var(--fh-color-raised); font-size: var(--fh-text-2xs); }
+  .fh-setup__mark > svg { inline-size: 0.875rem; block-size: 0.875rem; stroke-width: 2.4; }
+  .fh-setup__step[data-fh-state="done"] .fh-setup__mark { border-style: solid; border-color: var(--fh-check-done); background: var(--fh-check-done); }
+  .fh-setup__step[data-fh-state="now"] .fh-setup__mark { border: 2px solid var(--fh-color-sky); }
+  .fh-setup__words { display: grid; gap: 2px; font-weight: var(--fh-weight-semibold); }
+  .fh-setup__words small { font-size: var(--fh-text-xs); font-weight: 400; color: var(--fh-color-muted); }
+  /* stages: how far along one thing is, side by side, the current one tinted */
+  .fh-stages { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(8.5rem, 1fr); gap: var(--fh-space-2); margin: 0; padding: 0; overflow-x: auto; scrollbar-width: none; list-style: none; font: var(--fh-text-xs) / 1.4 var(--fh-font-sans); color: var(--fh-color-muted); }
+  .fh-stages__stage { display: grid; align-content: start; gap: var(--fh-space-1); padding: var(--fh-space-3); border-radius: var(--fh-radius-inner); background: var(--fh-color-surface); }
+  .fh-stages__stage > strong { font-size: var(--fh-text-sm); font-weight: var(--fh-weight-semibold); color: var(--fh-color-text); }
+  .fh-stages__stage > svg { inline-size: 1.125rem; block-size: 1.125rem; }
+  .fh-stages__stage[data-fh-state="done"] > svg { color: var(--fh-check-done); }
+  .fh-stages__stage[data-fh-state="now"] { background: color-mix(in oklab, var(--fh-color-sky) 14%, var(--fh-color-surface)); }
+  .fh-stages__stage[data-fh-state="now"] > svg { color: var(--fh-color-sky); }
 }

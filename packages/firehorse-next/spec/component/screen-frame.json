@@ -1,0 +1,23 @@
+{
+  "id": "screen-frame",
+  "code": "SCF",
+  "level": "component",
+  "name": "Screen frame",
+  "plain": "A page of a product inside a computer or a phone, or one of each overlapping. Example: a dashboard on a wide screen with the same page on a phone in front.",
+  "agent": "React: <ScreenFrame kind=\"wide\" src alt /> or <ScreenPair wide={…} phone={…} />. Children instead of src draw a live page, made small with `scale`. Use the real product with sample records, and say \"sample\" near it. Inside a TonePanel look=\"sunk\" the frames run off the foot.",
+  "a11y": {
+    "name": "A picture says what the page shows. A live page inside is hidden from screen readers and named as a picture.",
+    "role": "Figure with an image.",
+    "keyboard": "A live page inside takes no stops.",
+    "focus-management": "Focus stays where it is.",
+    "live-updates": "Nothing here updates while the page is open."
+  },
+  "classes": [
+    "fh-screen-frame",
+    "fh-screen-frame__live",
+    "fh-screen-frame__page",
+    "fh-screen-frame__pair"
+  ],
+  "tokens": {},
+  "css": "src/component/screen-frame.css"
+}

@@ -1,0 +1,40 @@
+{
+  "id": "day-and-week",
+  "code": "day",
+  "level": "component",
+  "name": "Day and week",
+  "plain": "Who works when. Day: one row an agent, one bar an hour, paler while the business is open. Week: one column a day with the date on top. Example: Maya answers most between 5 PM and 9 PM.",
+  "agent": "React: <DayChart open={[8, 17]} rows={[{ who, tone: \"sky\", hours: [24 numbers], total: \"24/7\" }]} />, <WeekChart label=\"This week\" days={…} />. <Agenda label=\"Your day\" items={[{ time: \"2:00 PM\", title: \"Invoice run\", tone: \"violet\", end: \"In 2 hours\" }]} /> lists one day. Mark one item now.",
+  "a11y": {
+    "name": "Each row is an image whose label names the agent and the busiest hour.",
+    "role": "Native lists.",
+    "keyboard": "Not interactive.",
+    "focus-management": "Focus never moves by itself.",
+    "live-updates": "Not live."
+  },
+  "classes": [
+    "fh-day",
+    "fh-day__row",
+    "fh-day__bars",
+    "fh-day__total",
+    "fh-day__axis",
+    "fh-day__key",
+    "fh-week",
+    "fh-week__day",
+    "fh-week__date",
+    "fh-week__item",
+    "fh-week__free",
+    "fh-agenda",
+    "fh-agenda__item",
+    "fh-agenda__time",
+    "fh-agenda__words",
+    "fh-agenda__end"
+  ],
+  "tokens": {
+    "--fh-week-days": {
+      "value": "7",
+      "plain": "How many days the week shows side by side"
+    }
+  },
+  "css": "src/component/day-and-week.css"
+}

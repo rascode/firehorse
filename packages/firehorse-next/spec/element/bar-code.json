@@ -1,0 +1,21 @@
+{
+  "id": "bar-code",
+  "code": "BRC",
+  "level": "element",
+  "name": "Bar code",
+  "plain": "The bars or the square code on a certificate or a pass, always dark on white so a phone can read it. Example: bars with the number RIN-0001 below.",
+  "agent": "React: <BarCode value=\"RIN-0001\" /> draws real Code 39 bars for capital letters, numbers and - . $ / + %. For a square code pass <SquareCode path={path} size={45} label=\"Opens your certificate\" />; the page makes the path. Say so when a sample opens nothing.",
+  "a11y": {
+    "name": "role img; its name says what it opens or the number in it.",
+    "role": "role img.",
+    "keyboard": "Not interactive.",
+    "focus-visible": "Shows the shared focus ring when it can be reached; never outline: none.",
+    "target-size": "Not a target.",
+    "state-not-by-color-alone": "Its words or its spoken name say the same thing."
+  },
+  "classes": [
+    "fh-bar-code"
+  ],
+  "tokens": {},
+  "css": "src/element/bar-code.css"
+}

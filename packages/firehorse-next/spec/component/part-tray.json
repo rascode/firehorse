@@ -1,0 +1,25 @@
+{
+  "id": "part-tray",
+  "code": "ptr",
+  "level": "component",
+  "name": "Part tray",
+  "plain": "The left side of a tool: the parts there are, in order, and the parts that can be added. Example: Opening, Words, Chart, and \"Add a quote\".",
+  "agent": "React: <Outline items={…} /> and <PartTray parts={…} onAdd={…} />. Only in the tray of the Workspace layout.",
+  "a11y": {
+    "name": "A nav named Outline and a group named by its title.",
+    "role": "Links and native buttons.",
+    "keyboard": "Every part is one stop; Enter adds it.",
+    "focus-management": "Focus never moves by itself.",
+    "live-updates": "Not live."
+  },
+  "classes": [
+    "fh-part-tray",
+    "fh-part-tray__title",
+    "fh-part-tray__outline",
+    "fh-part-tray__link",
+    "fh-part-tray__parts",
+    "fh-part-tray__part"
+  ],
+  "tokens": {},
+  "css": "src/component/part-tray.css"
+}
