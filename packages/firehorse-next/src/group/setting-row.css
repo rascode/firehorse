@@ -20,4 +20,6 @@
   .fh-rows__go > svg { color: var(--fh-color-muted); }
   .fh-rows__go:hover > svg { color: var(--fh-color-text); }
   .fh-rows__go:focus-visible { outline: var(--fh-focus-width) solid var(--fh-focus-color); outline-offset: var(--fh-focus-offset); }
+  /* long addresses break */
+  .fh-rows__words { overflow-wrap: anywhere; }
 }

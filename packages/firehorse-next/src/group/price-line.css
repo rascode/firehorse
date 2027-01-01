@@ -6,4 +6,7 @@
   .fh-price-line[data-fh-size="lg"] { --_p: clamp(var(--fh-text-4xl), 22cqi, 4.75rem); }
   .fh-price-line[data-fh-size="xl"] { --_p: clamp(var(--fh-text-5xl), 12cqi, 8rem); }
   .fh-price-line[data-fh-size="xl"] > .fh-price-line__words { font-size: var(--fh-text-lg); }
+  /* the words wrap beside the price, not under it */
+  .fh-price-line[data-fh-size="lg"] { flex-wrap: nowrap; }
+  .fh-price-line[data-fh-size="lg"] > .fh-price-line__words { min-inline-size: 0; }
 }

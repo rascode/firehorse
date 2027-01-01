@@ -4,7 +4,9 @@
   .fh-talk-photos__face { position: relative; display: block; inline-size: clamp(5.75rem, 20cqi, 9.75rem); aspect-ratio: 156 / 226; }
   .fh-talk-photos__face > img { display: block; inline-size: 100%; block-size: 100%; border-radius: var(--fh-radius-frame); object-fit: cover; object-position: 50% 20%; }
   .fh-talk-photos__face::after { content: ""; position: absolute; inset: 0.875rem auto auto 0.875rem; inline-size: 0.5rem; block-size: 0.5rem; border: 0.1875rem solid var(--fh-color-paper-card); border-radius: var(--fh-radius-pill); background: var(--fh-dot-green); }
-  .fh-talk-photos__say { position: absolute; inset: var(--fh-space-6) auto auto calc(100% - 0.375rem); display: grid; gap: 0.4375rem; padding: 0.8125rem var(--fh-space-5) 0.875rem; border-radius: var(--fh-radius-frame) var(--fh-radius-frame) var(--fh-radius-frame) 0.3125rem; background: var(--fh-color-text); color: var(--fh-color-bg); font-size: var(--fh-text-lg); font-weight: var(--fh-weight-semibold); line-height: 1.25; white-space: nowrap; }
+  .fh-talk-photos__say { position: absolute; inset: var(--fh-space-6) auto auto calc(100% - 0.375rem); display: grid; gap: 0.4375rem; padding: 0.8125rem var(--fh-space-5) 0.875rem; border-radius: var(--fh-radius-frame) var(--fh-radius-frame) var(--fh-radius-frame) 0.3125rem; background: var(--fh-color-bg); color: var(--fh-color-text); font-size: var(--fh-text-lg); font-weight: var(--fh-weight-semibold); line-height: 1.25; white-space: nowrap; }
   @container (max-width: 40rem) { .fh-talk-photos__say { inset: var(--fh-space-4) auto auto calc(100% - 1.5rem); padding: 0.6875rem var(--fh-space-3) var(--fh-space-3); font-size: var(--fh-text-md); } }
   @media (prefers-reduced-motion: reduce) { .fh-talk-photos { transition: none; } .fh-talk-photos:hover { transform: none; } }
+  /* the smallest phones */
+  @container (max-width: 20rem) { .fh-talk-photos__face { inline-size: 4.25rem; } .fh-talk-photos__say { font-size: var(--fh-text-sm); } }
 }

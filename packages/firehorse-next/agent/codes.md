@@ -619,3 +619,15 @@ No version, size, shape, tone or option codes. Write `data-code="TXN"`.
 
 ## SNG Snag card (component, class fh-snag)
 No version, size, shape, tone or option codes. Write `data-code="SNG"`.
+
+## NOP Name opening (section, class fh-name-opening)
+No version, size, shape, tone or option codes. Write `data-code="NOP"`.
+
+## ACH Account header (section, class fh-account-header)
+No version, size, shape, tone or option codes. Write `data-code="ACH"`.
+
+## PCK Checkout page (page, class fh-page-checkout)
+No version, size, shape, tone or option codes. Write `data-code="PCK"`.
+
+## PLR Letter page (page, class fh-page-letter)
+No version, size, shape, tone or option codes. Write `data-code="PLR"`.

@@ -16,4 +16,6 @@
     .fh-pyramid__item { inline-size: calc(var(--_w) * (1 - var(--_k) * 0.13)); block-size: calc(var(--_w) * (1.6 - var(--_k) * 0.25)); }
     .fh-pyramid__words { font-size: 0; }
   }
+  /* small portraits keep whole names */
+  @container (max-width: 48rem) { .fh-pyramid__words > strong { font-size: calc(var(--_w) * (0.23 - var(--_k) * 0.03)); } .fh-pyramid__words { inset-block-end: var(--fh-space-2); } .fh-pyramid__item[data-fh-side="left"] .fh-pyramid__words { inset-inline-end: calc(var(--_w) * 0.2); } .fh-pyramid__item[data-fh-side="right"] .fh-pyramid__words { inset-inline-start: calc(var(--_w) * 0.2); } }
 }

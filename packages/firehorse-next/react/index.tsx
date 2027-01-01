@@ -197,9 +197,9 @@ export function Drawing({ name, tone, label, labelIcon, size }: { name: DrawingN
 
 /* ---------- groups ---------- */
 
-export function SegmentedControl({ label, name, options, value, onChange, showLabel }: { label: string; name: string; options: { value: string; name: string; icon?: IconName; tone?: Tone }[]; value: string; onChange?: (value: string) => void; showLabel?: boolean }) {
+export function SegmentedControl({ label, name, options, value, onChange, showLabel, look }: { /** Larger, with the chosen one in white. bright: on a colored panel. open: on a dark header, with nothing behind the others. */ look?: "bright" | "open"; label: string; name: string; options: { value: string; name: string; icon?: IconName; tone?: Tone }[]; value: string; onChange?: (value: string) => void; showLabel?: boolean }) {
   return (
-    <fieldset className="fh-segmented"><legend className={showLabel ? "fh-segmented__legend" : "fh-sr-only"}>{label}</legend>
+    <fieldset className="fh-segmented" data-fh-look={look}><legend className={showLabel ? "fh-segmented__legend" : "fh-sr-only"}>{label}</legend>
       <div className="fh-segmented__items">{options.map((o) => <label key={o.value} className="fh-segmented__item"><input type="radio" name={name} value={o.value} defaultChecked={o.value === value} onChange={onChange && (() => onChange(o.value))} /><span className="fh-segmented__face" data-fh-tone={o.tone}>{o.icon && <Icon name={o.icon} size="sm" />}{o.name}</span></label>)}</div>
     </fieldset>
   );

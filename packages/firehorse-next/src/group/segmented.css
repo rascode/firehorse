@@ -11,4 +11,11 @@
   .fh-segmented__item > input:focus-visible + .fh-segmented__face { outline: var(--fh-focus-width) solid var(--fh-focus-color); outline-offset: calc(-1 * var(--fh-focus-width)); }
   .fh-segmented__item > input:disabled + .fh-segmented__face { opacity: 0.5; cursor: not-allowed; }
   @media (pointer: coarse) { .fh-segmented__face { min-block-size: var(--fh-target-comfort); } }
+  /* bright and open, over a picture or a color */
+  .fh-segmented:is([data-fh-look="bright"], [data-fh-look="open"]) .fh-segmented__items { gap: var(--fh-space-1); padding: 0.3125rem; background: color-mix(in srgb, black 22%, transparent); }
+  .fh-segmented[data-fh-look="open"] .fh-segmented__items { padding: 0; background: none; }
+  .fh-segmented:is([data-fh-look="bright"], [data-fh-look="open"]) .fh-segmented__face { gap: var(--fh-space-2); min-block-size: 2.625rem; padding-inline: var(--fh-space-4); font-size: var(--fh-text-md); color: var(--fh-color-text); }
+  .fh-segmented:is([data-fh-look="bright"], [data-fh-look="open"]) .fh-segmented__item > input:checked + .fh-segmented__face { background: var(--fh-color-text); color: var(--fh-color-bg); }
+  /* icons follow the words */
+  .fh-segmented:is([data-fh-look="bright"], [data-fh-look="open"]) .fh-segmented__face:not([data-fh-tone]) > svg { color: inherit; }
 }

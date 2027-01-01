@@ -10,4 +10,10 @@
   .fh-questions__answer { max-inline-size: 46rem; padding: 0 var(--fh-space-5) var(--fh-space-5) 3.375rem; font-size: var(--fh-text-md); line-height: 1.55; color: var(--fh-color-muted); text-wrap: pretty; }
   @media (max-width: 36rem) { .fh-questions__answer { padding-inline-start: var(--fh-space-5); } }
   @media (prefers-reduced-motion: reduce) { .fh-questions__ask > svg:last-child { transition: none; } }
+  /* a card of its own */
+  .fh-questions[data-fh-look="card"] { align-content: start; padding: 2.5rem var(--fh-space-5) var(--fh-space-5); border-radius: var(--fh-radius-slab); background: var(--fh-color-raised); }
+  .fh-questions__title { margin: 0 var(--fh-space-3) var(--fh-space-3); font: var(--fh-weight-head) 2.5rem / 1.05 var(--fh-font-head); letter-spacing: var(--fh-tracking-display); text-wrap: balance; }
+  .fh-questions[data-fh-look="card"] .fh-questions__ask { padding: var(--fh-space-4) var(--fh-space-3); }
+  .fh-questions[data-fh-look="card"] .fh-questions__answer { padding: 0 var(--fh-space-3) var(--fh-space-4); }
+  @media (max-width: 36rem) { .fh-questions[data-fh-look="card"] { padding: 1.75rem var(--fh-space-3) var(--fh-space-3); } .fh-questions__title { font-size: 2.25rem; } }
 }

@@ -6,6 +6,8 @@ import * as M from "../react/marks";
 const word = '<svg viewBox="0 0 200 24" fill="currentColor"><path d="M0 0h6v24H0zM12 0h16v6h-5v18h-6V6h-5zM34 0h14v6h-8v3h7v6h-7v3h8v6H34zM54 0h6l6 12 6-12h6v24h-6V12l-4 9h-4l-4-9v12h-6z"/></svg>';
 export const sampleWord = word;
 export const sampleMark = '<svg viewBox="0 0 24 24"><path fill="#161616" d="M0 0h24v24H0z"/><path stroke="#fff" stroke-width="2.500" d="M6 18h12"/></svg>';
+/** Three lines of plain blocks, where a page puts its own drawn name. */
+export const bigName = '<svg viewBox="0 0 470 300" fill="currentColor"><path d="M0 0h200v28H114v56H86V28H0zM0 104h28v28h84v-28h28v84h-28v-28H28v28H0zM170 104h140v28H198v56h-28zM340 104h130v84H340zM368 132v28h74v-28zM0 208h28v60h120v28H0zM178 208h140v28H206v32h112v28H178zM348 208h28v32h66v-32h28v88h-28v-28h-66v28h-28z"/></svg>';
 const fills: M.Fill[] = ["sky", "green", "amber", "violet", "red", "pink", "blue", "indigo", "teal", "magenta", "rust", "ink"];
 export function NewElements({ signature }: { signature?: string }) {
   const [open, setOpen] = useState(false);

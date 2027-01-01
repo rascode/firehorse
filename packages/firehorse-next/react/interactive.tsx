@@ -84,12 +84,12 @@ export function ChatDock({ agent, people, words, sub, open, mark, size, onPress 
 }
 /** Two people in one bubble, and what you can ask them. Pressing it opens the talk. */
 export function TalkPhotos({ people, words, mark, label, onPress }: { people: [Person, Person]; words: string; /** A wordmark under the words. */ mark?: ReactNode; /** All of it in words, for a screen reader. */ label: string; onPress: (from: DOMRect) => void }) {
-  return <button type="button" className="fh-talk-photos" aria-label={label} onClick={(e) => onPress(e.currentTarget.getBoundingClientRect())}>{people.map((p) => <span className="fh-talk-photos__face" key={p.name}><img src={p.photo} alt="" /></span>)}<span className="fh-talk-photos__say">{words}{mark}</span></button>;
+  return <button type="button" className="fh-talk-photos" aria-label={label} onClick={(e) => onPress(e.currentTarget.getBoundingClientRect())}>{people.map((p) => <span className="fh-talk-photos__face" key={p.name}><img src={p.photo} alt="" /></span>)}<span className="fh-talk-photos__say" data-fh-theme="dark">{words}{mark}</span></button>;
 }
 const still = () => matchMedia("(prefers-reduced-motion: reduce)").matches, unfold = "cubic-bezier(.16,1,.3,1)";
 const small = () => innerWidth <= 760 || (innerHeight <= 520 && matchMedia("(pointer: coarse)").matches);
 /** The talk over a website page. Wide: it grows from what was pressed. On a phone: the whole screen, and it folds into a bar that keeps the talk. */
-export function TalkRoom({ children, folded = "Tap to carry on", onEnd, ...chat }: { /** What opens it: a ChatDock, TalkPhotos or a button. */ children: (open: (from: DOMRect) => void) => ReactNode; /** On the bar at the bottom. */ folded?: string; /** X ends the talk: clear the turns here. */ onEnd?: () => void } & Omit<ChatProps, "look" | "open" | "onClose" | "onFold">) {
+export function TalkRoom({ children, folded = "Tap to carry on", onEnd, theme, ...chat }: { /** dark over a light page, as in Helm. */ theme?: "dark" | "light"; /** What opens it: a ChatDock, TalkPhotos or a button. */ children: (open: (from: DOMRect) => void) => ReactNode; /** On the bar at the bottom. */ folded?: string; /** X ends the talk: clear the turns here. */ onEnd?: () => void } & Omit<ChatProps, "look" | "open" | "onClose" | "onFold">) {
   const [is, setIs] = useState<"shut" | "open" | "full" | "folded">("shut");
   const box = useRef<HTMLDialogElement>(null), from = useRef<DOMRect | null>(null), back = useRef<HTMLElement | null>(null);
   const open = (rect: DOMRect) => { from.current = rect; back.current = document.activeElement as HTMLElement; setIs(small() ? "full" : "open"); };
@@ -126,10 +126,10 @@ export function TalkRoom({ children, folded = "Tap to carry on", onEnd, ...chat 
     onTouchEnd: (e: React.TouchEvent) => { const g = drag.current, d = box.current; drag.current = null; if (!g?.by || !d) return; if (g.by > 130 || (g.by > 40 && g.by / (e.timeStamp - g.t) > 0.6)) void leave("folded", g.by); else { d.style.transform = ""; if (!still()) d.animate([{ transform: `translateY(${g.by}px)` }, { transform: "none" }], { duration: 320, easing: unfold }); } },
   } : {};
   return <>{children(open)}
-    <dialog className="fh-talk-room" ref={box} data-fh-full={is === "full" ? "" : undefined} aria-label={`Talk with ${chat.agent.name}`} onCancel={(e) => { e.preventDefault(); void leave("folded"); }} onKeyDown={(e) => { if (e.key === "Escape" && is === "open") void leave("shut"); }} {...swipe}>
+    <dialog className="fh-talk-room" data-fh-theme={theme} ref={box} data-fh-full={is === "full" ? "" : undefined} aria-label={`Talk with ${chat.agent.name}`} onCancel={(e) => { e.preventDefault(); void leave("folded"); }} onKeyDown={(e) => { if (e.key === "Escape" && is === "open") void leave("shut"); }} {...swipe}>
       {is === "full" && <span className="fh-talk-room__grip" aria-hidden="true" />}{(is === "open" || is === "full") && <Chat {...chat} look="window" onClose={is === "full" ? end : () => void leave("shut")} onFold={is === "full" ? () => void leave("folded") : undefined} />}
     </dialog>
-    {is === "folded" && <div className="fh-talk-room__bar" role="group" aria-label={`The talk with ${chat.agent.name}`}><button type="button" className="fh-talk-room__carry" onClick={(e) => open(e.currentTarget.parentElement!.getBoundingClientRect())}><Avatar {...chat.agent} size="3xl" quiet /><span>{chat.agent.name}<small>{folded}</small></span><Icon name="up" size="lg" /></button><button type="button" className="fh-talk-room__end" aria-label="End the talk" onClick={end}><Icon name="close" /></button></div>}
+    {is === "folded" && <div className="fh-talk-room__bar" data-fh-theme={theme} role="group" aria-label={`The talk with ${chat.agent.name}`}><button type="button" className="fh-talk-room__carry" onClick={(e) => open(e.currentTarget.parentElement!.getBoundingClientRect())}><Avatar {...chat.agent} size="3xl" quiet /><span>{chat.agent.name}<small>{folded}</small></span><Icon name="up" size="lg" /></button><button type="button" className="fh-talk-room__end" aria-label="End the talk" onClick={end}><Icon name="close" /></button></div>}
   </>;
 }
 

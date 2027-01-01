@@ -254,7 +254,9 @@
       "site-header",
       "banner",
       "site-section",
-      "site-footer"
+      "site-footer",
+      "name-opening",
+      "account-header"
     ],
     "page": [
       "page-overview",
@@ -264,7 +266,9 @@
       "page-site",
       "page-reading",
       "page-editor",
-      "page-landing"
+      "page-landing",
+      "page-checkout",
+      "page-letter"
     ]
   },
   "accessibility": {

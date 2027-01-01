@@ -25,7 +25,7 @@ export type SearchPreviewProps = Where & ({ as: "result"; title: string; text: s
 /** How a page looks to people who have not opened it: in a search, as a shared link, or inside an AI answer. */
 export function SearchPreview(p: SearchPreviewProps) {
   const where = <p className="fh-search-preview__where"><Icon name="globe" size="sm" /><strong>{p.site}</strong><span>{p.path}</span></p>;
-  return <div className="fh-search-preview" data-fh-as={p.as}>{p.as === "answer" ? <><p className="fh-search-preview__asked">Someone asks: {p.question}</p><p className="fh-search-preview__said">{p.text}</p>{where}</> : p.as === "result" ? <>{where}<strong className="fh-search-preview__title">{p.href ? <a href={p.href}>{p.title}</a> : p.title}</strong><p>{p.text}</p></> : <>{p.photo ? <img src={p.photo.src} alt={p.photo.alt} /> : <span className="fh-search-preview__none"><Icon name="photo" />No picture yet</span>}<div><strong className="fh-search-preview__title">{p.title}</strong><p>{p.text}</p>{where}</div></>}</div>;
+  return <div className="fh-search-preview" data-fh-as={p.as}>{p.as === "answer" ? <><p>Someone asks: {p.question}</p><p className="fh-search-preview__said">{p.text}</p>{where}</> : p.as === "result" ? <>{where}<strong className="fh-search-preview__title">{p.href ? <a href={p.href}>{p.title}</a> : p.title}</strong><p>{p.text}</p></> : <>{p.photo ? <img src={p.photo.src} alt={p.photo.alt} /> : <span className="fh-search-preview__none"><Icon name="photo" />No picture yet</span>}<div><strong className="fh-search-preview__title">{p.title}</strong><p>{p.text}</p>{where}</div></>}</div>;
 }
 
 /** The letters a brand is set in, shown in its own words. */
@@ -55,10 +55,10 @@ export function PaymentProgress({ title = "Payments", paid, of, percent, note, s
 
 /* ---------- letters and texts ---------- */
 export type LetterRow = { icon: IconName; tone?: Tone; title: string; sub?: string };
-export type LetterProps = { id: string; from: Person; subject: string; when: string; title: string; text: string; rows?: LetterRow[]; /** One button, for the one job this letter has. */ action?: ReactNode; /** Why they get it. */ foot?: string };
+export type LetterProps = { id: string; from: Person; subject: string; when: string; title: string; text: string; rows?: LetterRow[]; /** One button, for the one job this letter has. */ action?: ReactNode; /** Why they get it. */ foot?: string; /** h1 when the letter is the whole page. */ heading?: "h1" };
 /** An email as the person gets it: who it is from, one message, one button. */
-export function Letter({ id, from, subject, when, title, text, rows, action, foot }: LetterProps) {
-  return <article className="fh-letter" aria-labelledby={id}><header><Avatar {...from} status={undefined} shape="square" size="lg" /><div><strong>{subject}</strong><small>{when}</small></div></header><div className="fh-letter__body"><h3 id={id}>{title}</h3><p>{text}</p>{rows && <div className="fh-letter__rows"><SettingRows items={rows} /></div>}{action}{foot && <small>{foot}</small>}</div></article>;
+export function Letter({ id, from, subject, when, title, text, rows, action, foot, heading: H = "h3" as "h1" }: LetterProps) {
+  return <article className="fh-letter" aria-labelledby={id}><header><Avatar {...from} status={undefined} shape="square" size="lg" /><div><strong>{subject}</strong><small>{when}</small></div></header><div className="fh-letter__body"><H id={id}>{title}</H><p>{text}</p>{rows && <div className="fh-letter__rows"><SettingRows items={rows} /></div>}{action}{foot && <small>{foot}</small>}</div></article>;
 }
 /** A text message, and when it went. */
 export function TextNote({ from, text, when }: { from: Person; text: string; when: string }) {

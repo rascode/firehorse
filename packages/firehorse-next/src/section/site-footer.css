@@ -14,4 +14,17 @@
   .fh-site-footer__social { display: flex; gap: var(--fh-space-4); }
   @container (max-width: 60rem) { .fh-site-footer__cols { grid-template-columns: repeat(3, minmax(0, 1fr)); } .fh-site-footer__cols > :first-child { grid-column: 1 / -1; } }
   @container (max-width: 36rem) { .fh-site-footer__in { gap: 2.25rem; padding: 2.75rem var(--fh-space-5) var(--fh-space-6); } .fh-site-footer__ask > a { inline-size: 100%; } .fh-site-footer__cols { grid-template-columns: 1fr 1fr; } }
+  /* slab and quiet */
+  .fh-site-footer[data-fh-look="slab"] { box-sizing: border-box; inline-size: calc(100% - 2 * var(--fh-space-4)); max-inline-size: 88rem; margin: 0 auto var(--fh-space-4); border-radius: var(--fh-radius-slab); background: var(--fh-color-bg); }
+  .fh-site-footer[data-fh-look="slab"] .fh-site-footer__in { gap: 2.75rem; padding: 3.25rem 2.5rem 1.875rem; }
+  .fh-site-footer[data-fh-look="slab"] .fh-site-footer__cols { grid-template-columns: 2fr repeat(3, minmax(0, 1fr)); padding: 0; border: 0; font-size: var(--fh-text-md); }
+  .fh-site-footer[data-fh-look="slab"] .fh-site-footer__head { font-size: var(--fh-text-lg); }
+  .fh-site-footer[data-fh-look="slab"] .fh-site-footer__end { padding-block-start: var(--fh-space-6); border-block-start: 1px dashed var(--fh-color-hairline); font-size: var(--fh-text-sm); }
+  .fh-site-footer[data-fh-look="quiet"] { background: none; }
+  .fh-site-footer[data-fh-look="quiet"] .fh-site-footer__in { padding-block: 2.5rem; }
+  .fh-site-footer[data-fh-look="quiet"] .fh-site-footer__end { font-size: var(--fh-text-sm); }
+  .fh-site-footer__safe { display: inline-flex; align-items: center; gap: var(--fh-space-2); }
+  .fh-site-footer__safe > svg { inline-size: 0.875rem; block-size: 0.875rem; }
+  @container (max-width: 60rem) { .fh-site-footer[data-fh-look="slab"] .fh-site-footer__cols { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @container (max-width: 36rem) { .fh-site-footer[data-fh-look="slab"] .fh-site-footer__in { padding: 2rem var(--fh-space-5) var(--fh-space-5); } .fh-site-footer[data-fh-look="slab"] .fh-site-footer__cols { grid-template-columns: 1fr 1fr; } }
 }

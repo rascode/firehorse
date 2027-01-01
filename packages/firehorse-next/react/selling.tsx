@@ -56,12 +56,14 @@ export function Testimonial({ id, fill, about, who, quote, waiting }: Testimonia
   return <article className="fh-testimonial" data-fh-fill={fill} aria-labelledby={id}><Photo src={about.photo} alt="" name={about.name} role={about.role} size="fill" />{who.photo ? <Photo src={who.photo} alt={who.name} size="fill" /> : <div className="fh-testimonial__place"><Icon name="person" size="xl" />{`${who.name.split(" ")[0]}’s photo goes here`}</div>}{words}</article>;
 }
 export type OrderLine = { name: string; sub?: string; value: string; tone?: "green" };
+/** The lines of an order by themselves: on a receipt, in a CardBlock look="bare". */
+export function OrderLines({ lines }: { lines: OrderLine[] }) { return <dl className="fh-order-summary__lines">{lines.map((l) => <div className="fh-order-summary__line" key={l.name}><dt className="fh-order-summary__name">{l.name}</dt><dd className="fh-order-summary__value" data-fh-tone={l.tone}>{l.value}</dd>{l.sub && <dd className="fh-order-summary__sub">{l.sub}</dd>}</div>)}</dl>; }
 export function OrderSummary({ id, title, sub, photo, person, lines, due, action, foot }: { id: string; title: string; sub?: string; /** Across the top. */ photo?: { src: string; name: string; role?: string }; person?: Parameters<typeof TitleBar>[0]["person"]; lines: OrderLine[]; due: { label: string; value: string; note?: string }; action?: ReactNode; foot?: ReactNode }) {
   return (
     <article className="fh-order-summary" aria-labelledby={id}>
       {photo && <Photo src={photo.src} alt="" name={photo.name} badges={photo.role ? [{ text: photo.role }] : undefined} />}
       <div className="fh-order-summary__top"><TitleBar title={title} sub={sub} id={id} person={person} icon={person ? undefined : "card"} tone="green" /></div>
-      <dl className="fh-order-summary__lines">{lines.map((l) => <div className="fh-order-summary__line" key={l.name}><dt className="fh-order-summary__name">{l.name}</dt><dd className="fh-order-summary__value" data-fh-tone={l.tone}>{l.value}</dd>{l.sub && <dd className="fh-order-summary__sub">{l.sub}</dd>}</div>)}</dl>
+      <OrderLines lines={lines} />
       <p className="fh-order-summary__due" role="status">{due.label} <strong>{due.value}</strong></p>{due.note && <p className="fh-order-summary__note">{due.note}</p>}
       {action && <div className="fh-order-summary__do">{action}</div>}{foot && <p className="fh-order-summary__foot">{foot}</p>}
     </article>

@@ -1,0 +1,27 @@
+{
+  "id": "account-header",
+  "code": "ACH",
+  "level": "section",
+  "name": "Account header",
+  "plain": "Whose screens a visitor is looking at: the business, whether it is live, its owner, and which part shows. Example: Larkfield Hats, live, Sam Amari, \"Linked records\".",
+  "agent": "React, from react/website: <AccountHeader id icon title text chips link owner role tabs tab onTab />. It sits over product screens on a website page. Say \"Sample data\" in a chip when the business is made up. Inside Helm use PageHeader and ProfileHeader.",
+  "a11y": {
+    "landmark": "A header inside the section it heads.",
+    "heading-order": "The business is an h2.",
+    "reading-order": "The business, its state, its owner, then the parts."
+  },
+  "classes": [
+    "fh-account-header",
+    "fh-account-header__chips",
+    "fh-account-header__icon",
+    "fh-account-header__link",
+    "fh-account-header__owner",
+    "fh-account-header__side",
+    "fh-account-header__tabs",
+    "fh-account-header__text",
+    "fh-account-header__title",
+    "fh-account-header__who"
+  ],
+  "tokens": {},
+  "css": "src/section/account-header.css"
+}

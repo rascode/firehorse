@@ -136,4 +136,8 @@
     .fh-chat-dock:hover .fh-chat-dock__mark path:last-child { transform: none; opacity: 1; }
   }
   @media (prefers-reduced-motion: reduce) { .fh-chat-dock__mark, .fh-chat-dock__mark path { transition: none; } }
+  /* last touches */
+  .fh-chat[data-fh-look="bar"] > .fh-chat__head:last-child { border-radius: var(--fh-chat-round); }
+  .fh-chat__both { flex-wrap: wrap-reverse; }
+  .fh-chat__both > :last-child:not(:first-child) { margin-inline-start: auto; }
 }

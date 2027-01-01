@@ -9,4 +9,6 @@
   .fh-wordmark[data-fh-size="xl"] { --_h: 3.5rem; }
   .fh-wordmark[data-fh-size="fill"], .fh-wordmark[data-fh-size="fill"] > .fh-wordmark__art { inline-size: 100%; }
   .fh-wordmark[data-fh-size="fill"] .fh-wordmark__art > svg { inline-size: 100%; block-size: auto; }
+  /* the mark keeps its edge on a ground of its own color */
+  .fh-wordmark__mark { box-shadow: 0 0 0 1px var(--fh-color-hairline); }
 }

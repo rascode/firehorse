@@ -1,10 +1,11 @@
 "use client";
 // The page layouts. A page picks one, fills its named parts with library pieces and stops there: a layout has no part for anything else.
 import type { ComponentProps, ReactNode } from "react";
-import { AppShell, AskButton, Avatar, Badge, Button, Band, DataLine, EditBanner, FindButton, LeadCard, Loading, Notice, PageHeader, type PageHeaderProps, PageStack, Rail, State, Tabs, TopBar, type BadgeProps, type Fact, type IconName, type LeadCardProps, type Person, type RailItem, type Tone } from "./index";
+import { AppShell, AskButton, Avatar, Badge, Button, Band, DataLine, EditBanner, FindButton, Icon, LeadCard, Loading, Notice, PageHeader, type PageHeaderProps, PageStack, Rail, State, Tabs, TopBar, type BadgeProps, type Fact, type IconName, type LeadCardProps, type Person, type RailItem, type Tone } from "./index";
 import { ProfilePicker } from "./interactive";
 import { Collection, type CollectionProps } from "./collection";
-import { Banner, SiteFooter, SiteHeader } from "./website";
+import { Banner, NameOpening, SiteFooter, SiteHeader } from "./website";
+import { Letter, type LetterProps } from "./business";
 import { Markdown } from "./writing";
 
 /** What stays the same on every page of Helm, or of a client's side. */
@@ -86,14 +87,14 @@ export function Focus({ theme, view, mark, title, text, children, foot, step }: 
 }
 
 /** What stays the same on every page of a website. */
-export type SiteFrameProps = { theme?: "dark" | "light"; header: ComponentProps<typeof SiteHeader>; footer: ComponentProps<typeof SiteFooter>; /** A ChatDock, or the talk it opens. It stays in the corner. */ talk?: ReactNode };
-function Site({ theme, header, footer, talk, children }: SiteFrameProps & { children: ReactNode }) {
-  return <div className="fh-page-site" data-fh-theme={theme} data-fh-view="client"><a className="fh-page-site__skip" href="#main">Skip to content</a><SiteHeader {...header} /><main className="fh-page-site__main" id="main" tabIndex={-1}>{children}</main><SiteFooter {...footer} />{talk && <div className="fh-page-site__talk">{talk}</div>}</div>;
+export type SiteFrameProps = { theme?: "dark" | "light"; /** Warm paper in place of white. */ ground?: "paper"; header: ComponentProps<typeof SiteHeader>; footer: ComponentProps<typeof SiteFooter>; /** A ChatDock, or the talk it opens. It stays in the corner. */ talk?: ReactNode };
+function Site({ theme, ground, header, footer, talk, children }: SiteFrameProps & { children: ReactNode }) {
+  return <div className="fh-page-site" data-fh-theme={ground ? "light" : theme} data-fh-ground={ground} data-fh-view="client"><a className="fh-page-site__skip" href="#main">Skip to content</a><SiteHeader {...header} /><main className="fh-page-site__main" id="main" tabIndex={-1}>{children}</main><SiteFooter {...footer} />{talk && <div className="fh-page-site__talk">{talk}</div>}</div>;
 }
-export type SitePageProps = SiteFrameProps & { opening: ComponentProps<typeof Banner>; /** SiteSections, in the order they matter. */ children?: ReactNode };
+export type SitePageProps = SiteFrameProps & { /** A Banner's parts, or a NameOpening's: those have a name. */ opening: ComponentProps<typeof Banner> | ComponentProps<typeof NameOpening>; /** SiteSections, in the order they matter. */ children?: ReactNode };
 /** A website page that explains or sells: home, services, one service, agents, about, questions, contact. */
 export function SitePage({ opening, children, ...frame }: SitePageProps) {
-  return <Site {...frame}><Banner {...opening} />{children}</Site>;
+  return <Site {...frame}>{"name" in opening ? <NameOpening {...opening} /> : <Banner {...opening} />}{children}</Site>;
 }
 export type ReadingPageProps = SiteFrameProps & { title: string; /** One or two sentences under the title. */ text?: string; /** Where this page belongs: "Articles". */ back?: { name: string; href: string }; writer?: Person; /** The date, and how long it takes to read. */ facts?: Fact[]; /** The words, as Markdown. */ words: string; /** What to read or do next: a Card, or a few CoverCards. */ next?: ReactNode };
 /** A page people read from top to bottom: an article, privacy, terms, refunds. */
@@ -108,4 +109,19 @@ export function ReadingPage({ title, text, back, writer, facts, words, next, ...
       </article>
     </Site>
   );
+}
+export type CheckoutPageProps = { theme?: "dark" | "light"; ground?: "paper"; header: Omit<ComponentProps<typeof SiteHeader>, "look" | "links" | "menu" | "signIn" | "main">; footer: Omit<ComponentProps<typeof SiteFooter>, "look" | "columns" | "ask">;
+  /** What this step asks for, with the way back. */ step?: { title: string; text?: string; back?: { name: string; href: string } }; /** In place of step, after paying: a Banner with done. */ done?: Omit<ComponentProps<typeof Banner>, "done">;
+  /** Three LeadCards about what the person is buying. */ proof?: ReactNode; /** The order, or what happens next. It stays in view while the rest scrolls. */ side: ReactNode; /** Cards to fill in or to keep. */ children: ReactNode };
+/** Buying, one step at a time, and the page after it: nothing leads away, and the order stays in view. */
+export function CheckoutPage({ step, done, proof, side, children, header, footer, ...frame }: CheckoutPageProps) {
+  return <Site {...frame} header={{ ...header, look: "quiet" }} footer={{ ...footer, look: "quiet" }}>
+    {done ? <Banner {...done} done /> : step && <div className="fh-page-checkout__head">{step.back && <a className="fh-page-checkout__back" href={step.back.href}><Icon name="left" />{step.back.name}</a>}<h1 className="fh-page-checkout__title">{step.title}</h1>{step.text && <p className="fh-page-checkout__text">{step.text}</p>}</div>}
+    <div className="fh-page-checkout">{proof && <div className="fh-page-checkout__proof">{proof}</div>}<div className="fh-page-checkout__main">{children}</div><aside className="fh-page-checkout__side" aria-label={done ? "What happens next" : "Your order"}>{side}</aside></div>
+  </Site>;
+}
+export type LetterPageProps = { theme?: "dark" | "light"; ground?: "paper"; /** A Wordmark, or the name. */ name: ReactNode; letter: LetterProps; /** Why this person gets it, and how to stop it. */ foot: ReactNode };
+/** One email, as a page: what "See it in a browser" opens. letterHtml in react/email makes the email itself. */
+export function LetterPage({ theme, ground, name, letter, foot }: LetterPageProps) {
+  return <div className="fh-page-letter" data-fh-theme={ground ? "light" : theme} data-fh-ground={ground} data-fh-view="client"><header className="fh-page-letter__name">{name}</header><main><Letter {...letter} heading="h1" /></main><footer className="fh-page-letter__foot">{foot}</footer></div>;
 }

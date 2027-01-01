@@ -1,0 +1,26 @@
+{
+  "id": "name-opening",
+  "code": "NOP",
+  "level": "section",
+  "name": "Name opening",
+  "plain": "The top of a page that leads with a name: the name as large as a headline, what it promises beside it, two ways in, and the product's own screens right below.",
+  "agent": "React, from react/website: <NameOpening name={<Wordmark size=\"fill\" … />} title text main talk={<ChatDock size=\"lg\" mark … />} photos={<TalkPhotos … />}>an AccountHeader, then an Unfold of cards</NameOpening>. In place of a Banner; one a page. The name drawing stays with the page, because this library is public. For a page with no name of its own, use Banner.",
+  "a11y": {
+    "landmark": "A section inside main.",
+    "heading-order": "The name is the h1, what it promises is the h2.",
+    "reading-order": "The name, the promise, the buttons, the photos, then the screens."
+  },
+  "classes": [
+    "fh-name-opening",
+    "fh-name-opening__do",
+    "fh-name-opening__name",
+    "fh-name-opening__photos",
+    "fh-name-opening__show",
+    "fh-name-opening__text",
+    "fh-name-opening__title",
+    "fh-name-opening__top",
+    "fh-name-opening__words"
+  ],
+  "tokens": {},
+  "css": "src/section/name-opening.css"
+}

@@ -1387,6 +1387,30 @@
       "name": "snag",
       "plain": "Snag card",
       "aliases": []
+    },
+    "NOP": {
+      "kind": "unit",
+      "name": "name-opening",
+      "plain": "Name opening",
+      "aliases": []
+    },
+    "ACH": {
+      "kind": "unit",
+      "name": "account-header",
+      "plain": "Account header",
+      "aliases": []
+    },
+    "PCK": {
+      "kind": "unit",
+      "name": "page-checkout",
+      "plain": "Checkout page",
+      "aliases": []
+    },
+    "PLR": {
+      "kind": "unit",
+      "name": "page-letter",
+      "plain": "Letter page",
+      "aliases": []
     }
   },
   "units": {
@@ -2648,6 +2672,30 @@
       "family": "snag",
       "level": "component",
       "class": "fh-snag",
+      "accepts": {}
+    },
+    "NOP": {
+      "family": "name-opening",
+      "level": "section",
+      "class": "fh-name-opening",
+      "accepts": {}
+    },
+    "ACH": {
+      "family": "account-header",
+      "level": "section",
+      "class": "fh-account-header",
+      "accepts": {}
+    },
+    "PCK": {
+      "family": "page-checkout",
+      "level": "page",
+      "class": "fh-page-checkout",
+      "accepts": {}
+    },
+    "PLR": {
+      "family": "page-letter",
+      "level": "page",
+      "class": "fh-page-letter",
       "accepts": {}
     }
   }

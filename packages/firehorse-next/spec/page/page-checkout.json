@@ -1,0 +1,26 @@
+{
+  "id": "page-checkout",
+  "code": "PCK",
+  "level": "page",
+  "name": "Checkout page",
+  "plain": "Buying, one step at a time, and the page after paying. Nothing leads away, one person can help, and the order stays in view. Examples: order, account, payment, paid.",
+  "agent": "React: <CheckoutPage header={{ name, icon, home, help }} step={{ title, text, back }} proof side={<OrderSummary … />} footer={{ print, social }}>Cards</CheckoutPage> in react/layouts.tsx. After paying, give done={…} (a Banner without its look) in place of step. Use the same page for every step, so the order never moves.",
+  "a11y": {
+    "title": "The step is the one h1; after paying, the done title is.",
+    "skip-link": "The layout draws one; it lands on main.",
+    "landmarks": "header, main and footer, each once; the order is an aside with a name.",
+    "responsive-reflow": "Under 64rem the order comes after the cards; nothing scrolls sideways at 320px."
+  },
+  "classes": [
+    "fh-page-checkout",
+    "fh-page-checkout__back",
+    "fh-page-checkout__head",
+    "fh-page-checkout__main",
+    "fh-page-checkout__proof",
+    "fh-page-checkout__side",
+    "fh-page-checkout__text",
+    "fh-page-checkout__title"
+  ],
+  "tokens": {},
+  "css": "src/page/page-checkout.css"
+}
