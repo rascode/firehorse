@@ -1,0 +1,37 @@
+{
+  "id": "pricing-ticket",
+  "code": "PRT",
+  "level": "component",
+  "name": "Pricing ticket",
+  "plain": "Every plan on one long ticket, torn off side by side: the name, one line, the price in the largest letters, a button and what you get. Example: six passes from $99 to $25,000, with Wax wider and in gold because Reginald recommends it.",
+  "agent": "In React use <PricingTicket label plans adviser note />. Give each plan its own tone. Mark one plan with pick: it turns gold, stands a third wider than the others and shows who recommends it; pressing that opens the talk you pass as adviser.talk right under the ticket. about opens more words in place. Say \"Draft price\" in note until the prices are final, and never say \"most popular\" without the sales to show it. The plans stand one under another on a phone. For a full comparison add CompareTable below.",
+  "a11y": {
+    "name": "The ticket is a list with your label; each plan is an item with its name as a heading.",
+    "role": "A list of plans, each with a list of what you get.",
+    "keyboard": "The words that open, the recommendation and the buttons all work with Enter and Space.",
+    "focus-management": "Opening the talk moves focus to its Close button; closing gives focus back.",
+    "live-updates": "The talk says its own new lines."
+  },
+  "classes": [
+    "fh-avatar",
+    "fh-pricing-ticket",
+    "fh-pricing-ticket__close",
+    "fh-pricing-ticket__gets",
+    "fh-pricing-ticket__go",
+    "fh-pricing-ticket__mark",
+    "fh-pricing-ticket__more",
+    "fh-pricing-ticket__name",
+    "fh-pricing-ticket__note",
+    "fh-pricing-ticket__pick",
+    "fh-pricing-ticket__plan",
+    "fh-pricing-ticket__plans",
+    "fh-pricing-ticket__price",
+    "fh-pricing-ticket__say",
+    "fh-pricing-ticket__talk",
+    "fh-pricing-ticket__top",
+    "fh-tear",
+    "fh-tear__ring"
+  ],
+  "tokens": {},
+  "css": "src/component/pricing-ticket.css"
+}

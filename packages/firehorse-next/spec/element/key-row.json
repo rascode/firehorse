@@ -1,0 +1,22 @@
+{
+  "id": "key-row",
+  "code": "KRW",
+  "level": "element",
+  "name": "Key row",
+  "plain": "How many keys are turned, as a row of small circles, each in its own color. Example: 1, 2 and 3 filled, 4 to 8 and the key at the end dashed and gray.",
+  "agent": "In React use <KeyRow keys label end />. Each key has a tone and a state: done (filled), part (filled but pale: this person did not work on it) or ahead (dashed). keysUpTo(tones, n) fills the first n. label says the same in words, such as \"4 of 8 keys turned\". end draws a key symbol after the numbers for the last stop.",
+  "a11y": {
+    "name": "One label says how many are turned; the circles are hidden from screen readers.",
+    "role": "none: it is not a control",
+    "keyboard": "not applicable: not a control",
+    "focus-visible": "not applicable",
+    "target-size": "not applicable",
+    "state-not-by-color-alone": "A turned key is filled and one ahead is dashed, so color is never the only sign."
+  },
+  "classes": [
+    "fh-key-row",
+    "fh-key-row__key"
+  ],
+  "tokens": {},
+  "css": "src/element/key-row.css"
+}

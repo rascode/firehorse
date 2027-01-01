@@ -1411,6 +1411,138 @@
       "name": "page-letter",
       "plain": "Letter page",
       "aliases": []
+    },
+    "TER": {
+      "kind": "unit",
+      "name": "tear",
+      "plain": "Ticket edge",
+      "aliases": []
+    },
+    "KRW": {
+      "kind": "unit",
+      "name": "key-row",
+      "plain": "Key row",
+      "aliases": []
+    },
+    "VFD": {
+      "kind": "unit",
+      "name": "verified",
+      "plain": "Verified",
+      "aliases": []
+    },
+    "FCP": {
+      "kind": "unit",
+      "name": "face-pair",
+      "plain": "Face pair",
+      "aliases": []
+    },
+    "TKT": {
+      "kind": "unit",
+      "name": "ticket",
+      "plain": "Ticket",
+      "aliases": []
+    },
+    "SPT": {
+      "kind": "unit",
+      "name": "split-ticket",
+      "plain": "Split ticket",
+      "aliases": []
+    },
+    "TST": {
+      "kind": "unit",
+      "name": "ticket-stack",
+      "plain": "Ticket stack",
+      "aliases": []
+    },
+    "TKL": {
+      "kind": "unit",
+      "name": "ticket-line",
+      "plain": "Ticket line",
+      "aliases": []
+    },
+    "KRG": {
+      "kind": "unit",
+      "name": "key-ring",
+      "plain": "Key ring",
+      "aliases": []
+    },
+    "JPS": {
+      "kind": "unit",
+      "name": "job-pass",
+      "plain": "Job pass",
+      "aliases": []
+    },
+    "PRT": {
+      "kind": "unit",
+      "name": "pricing-ticket",
+      "plain": "Pricing ticket",
+      "aliases": []
+    },
+    "BTK": {
+      "kind": "unit",
+      "name": "bay-ticket",
+      "plain": "Bay ticket",
+      "aliases": []
+    },
+    "DTK": {
+      "kind": "unit",
+      "name": "data-contract",
+      "plain": "Data contract",
+      "aliases": []
+    },
+    "SND": {
+      "kind": "unit",
+      "name": "send-to-agent",
+      "plain": "Send to your agent",
+      "aliases": []
+    },
+    "KTG": {
+      "kind": "unit",
+      "name": "key-tag",
+      "plain": "Key tag",
+      "aliases": []
+    },
+    "BFA": {
+      "kind": "unit",
+      "name": "before-after",
+      "plain": "Before and after",
+      "aliases": []
+    },
+    "JTK": {
+      "kind": "unit",
+      "name": "just-talk",
+      "plain": "Just talk",
+      "aliases": []
+    },
+    "MKC": {
+      "kind": "unit",
+      "name": "mark-card",
+      "plain": "Mark card",
+      "aliases": []
+    },
+    "FDT": {
+      "kind": "unit",
+      "name": "fold-ticket",
+      "plain": "Folding ticket",
+      "aliases": []
+    },
+    "MNT": {
+      "kind": "unit",
+      "name": "mint-card",
+      "plain": "Minting certificate",
+      "aliases": []
+    },
+    "PTI": {
+      "kind": "unit",
+      "name": "point-intro",
+      "plain": "Intro with points",
+      "aliases": []
+    },
+    "RLA": {
+      "kind": "unit",
+      "name": "rules-around",
+      "plain": "Rules in the air",
+      "aliases": []
     }
   },
   "units": {
@@ -2696,6 +2828,138 @@
       "family": "page-letter",
       "level": "page",
       "class": "fh-page-letter",
+      "accepts": {}
+    },
+    "TER": {
+      "family": "tear",
+      "level": "element",
+      "class": "fh-tear",
+      "accepts": {}
+    },
+    "KRW": {
+      "family": "key-row",
+      "level": "element",
+      "class": "fh-key-row",
+      "accepts": {}
+    },
+    "VFD": {
+      "family": "verified",
+      "level": "element",
+      "class": "fh-verified",
+      "accepts": {}
+    },
+    "FCP": {
+      "family": "face-pair",
+      "level": "group",
+      "class": "fh-face-pair",
+      "accepts": {}
+    },
+    "TKT": {
+      "family": "ticket",
+      "level": "component",
+      "class": "fh-ticket",
+      "accepts": {}
+    },
+    "SPT": {
+      "family": "split-ticket",
+      "level": "component",
+      "class": "fh-split-ticket",
+      "accepts": {}
+    },
+    "TST": {
+      "family": "ticket-stack",
+      "level": "component",
+      "class": "fh-ticket-stack",
+      "accepts": {}
+    },
+    "TKL": {
+      "family": "ticket-line",
+      "level": "group",
+      "class": "fh-ticket-line",
+      "accepts": {}
+    },
+    "KRG": {
+      "family": "key-ring",
+      "level": "component",
+      "class": "fh-key-ring",
+      "accepts": {}
+    },
+    "JPS": {
+      "family": "job-pass",
+      "level": "component",
+      "class": "fh-job-pass",
+      "accepts": {}
+    },
+    "PRT": {
+      "family": "pricing-ticket",
+      "level": "component",
+      "class": "fh-pricing-ticket",
+      "accepts": {}
+    },
+    "BTK": {
+      "family": "bay-ticket",
+      "level": "component",
+      "class": "fh-bay-ticket",
+      "accepts": {}
+    },
+    "DTK": {
+      "family": "data-contract",
+      "level": "component",
+      "class": "fh-data-contract",
+      "accepts": {}
+    },
+    "SND": {
+      "family": "send-to-agent",
+      "level": "component",
+      "class": "fh-send-to-agent",
+      "accepts": {}
+    },
+    "KTG": {
+      "family": "key-tag",
+      "level": "component",
+      "class": "fh-key-tag",
+      "accepts": {}
+    },
+    "BFA": {
+      "family": "before-after",
+      "level": "group",
+      "class": "fh-before-after",
+      "accepts": {}
+    },
+    "JTK": {
+      "family": "just-talk",
+      "level": "component",
+      "class": "fh-just-talk",
+      "accepts": {}
+    },
+    "MKC": {
+      "family": "mark-card",
+      "level": "component",
+      "class": "fh-mark-card",
+      "accepts": {}
+    },
+    "FDT": {
+      "family": "fold-ticket",
+      "level": "component",
+      "class": "fh-fold-ticket",
+      "accepts": {}
+    },
+    "MNT": {
+      "family": "mint-card",
+      "level": "component",
+      "class": "fh-mint-card",
+      "accepts": {}
+    },
+    "PTI": {
+      "family": "point-intro",
+      "level": "section",
+      "class": "fh-point-intro",
+      "accepts": {}
+    },
+    "RLA": {
+      "family": "rules-around",
+      "level": "section",
+      "class": "fh-rules-around",
       "accepts": {}
     }
   }

@@ -1,0 +1,9 @@
+@layer fh.element {
+  .fh-tear { position: relative; display: block; block-size: 0; border-block-start: 2px dashed var(--fh-tear-line); }
+  .fh-tear[data-fh-way="down"] { inline-size: 0; block-size: auto; align-self: stretch; border-block-start: 0; border-inline-start: 2px dashed var(--fh-tear-line); }
+  .fh-tear__ring { position: absolute; z-index: 1; inset: 50% auto auto 50%; display: grid; place-items: center; min-inline-size: 2.125rem; block-size: 2.125rem; box-sizing: border-box; border-radius: var(--fh-radius-pill); background: var(--fh-color-on-dot); color: var(--fh-ticket-paper); font: var(--fh-weight-bold) var(--fh-text-sm) / 1 var(--fh-font-mono); transform: translate(-50%, -50%); }
+  .fh-tear__ring > svg { inline-size: 1rem; block-size: 1rem; }
+  /* punched: the holes are real, so whatever lies behind the ticket shows through */
+  .fh-tear[data-fh-look="punched"] { block-size: calc(var(--fh-tear-hole) * 2); border: 0; background: linear-gradient(var(--fh-ticket-paper) 0 0); mask: radial-gradient(circle var(--fh-tear-hole) at 0 50%, transparent 97%, black) 0 0 / 51% 100% no-repeat, radial-gradient(circle var(--fh-tear-hole) at 100% 50%, transparent 97%, black) 100% 0 / 51% 100% no-repeat; }
+  .fh-tear[data-fh-look="punched"]::before { content: ""; position: absolute; inset: 50% calc(var(--fh-tear-hole) * 1.6) auto; border-block-start: 2px dashed var(--fh-key, var(--fh-tear-line)); }
+}

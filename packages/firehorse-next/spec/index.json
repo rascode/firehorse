@@ -64,7 +64,8 @@
       "screen-reader",
       "card-colors",
       "shadow",
-      "metal"
+      "metal",
+      "ticket-colors"
     ],
     "element": [
       "button",
@@ -108,7 +109,10 @@
       "medal",
       "type-tag",
       "data-chip",
-      "years-bar"
+      "years-bar",
+      "tear",
+      "key-row",
+      "verified"
     ],
     "group": [
       "choice-group",
@@ -150,7 +154,10 @@
       "bar-list",
       "type-sample",
       "payment-progress",
-      "text-note"
+      "text-note",
+      "face-pair",
+      "ticket-line",
+      "before-after"
     ],
     "component": [
       "sidebar",
@@ -244,7 +251,21 @@
       "file-tile",
       "invoice",
       "letter",
-      "snag"
+      "snag",
+      "ticket",
+      "split-ticket",
+      "ticket-stack",
+      "key-ring",
+      "job-pass",
+      "pricing-ticket",
+      "bay-ticket",
+      "data-contract",
+      "send-to-agent",
+      "key-tag",
+      "just-talk",
+      "mark-card",
+      "fold-ticket",
+      "mint-card"
     ],
     "section": [
       "app-shell",
@@ -256,7 +277,9 @@
       "site-section",
       "site-footer",
       "name-opening",
-      "account-header"
+      "account-header",
+      "point-intro",
+      "rules-around"
     ],
     "page": [
       "page-overview",

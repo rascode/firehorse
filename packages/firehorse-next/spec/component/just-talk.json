@@ -1,0 +1,21 @@
+{
+  "id": "just-talk",
+  "code": "JTK",
+  "level": "component",
+  "name": "Just talk",
+  "plain": "Talking out loud with an agent: a wave that moves, the words as they are heard, and how long you have talked. Example: \"Remind Lumen about the invoice, and tell them\", 0:12, with Mute, Type instead and End.",
+  "agent": "In React use <JustTalk name words time muted onMute onType onEnd />. words is what was heard so far. The wave stands still while muted. For a voice that reads something out use VoiceBar.",
+  "a11y": {
+    "name": "A group named \"Talking with\" and the agent's name.",
+    "role": "The words are text; the wave is a picture and hidden.",
+    "keyboard": "Three buttons in reading order. Mute says if it is on.",
+    "focus-management": "End is never focused by itself.",
+    "live-updates": "The words are said politely as they come in; the clock is not."
+  },
+  "classes": [
+    "fh-just-talk",
+    "fh-just-talk__foot"
+  ],
+  "tokens": {},
+  "css": "src/component/just-talk.css"
+}

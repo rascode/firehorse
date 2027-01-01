@@ -631,3 +631,69 @@ No version, size, shape, tone or option codes. Write `data-code="PCK"`.
 
 ## PLR Letter page (page, class fh-page-letter)
 No version, size, shape, tone or option codes. Write `data-code="PLR"`.
+
+## TER Ticket edge (element, class fh-tear)
+No version, size, shape, tone or option codes. Write `data-code="TER"`.
+
+## KRW Key row (element, class fh-key-row)
+No version, size, shape, tone or option codes. Write `data-code="KRW"`.
+
+## VFD Verified (element, class fh-verified)
+No version, size, shape, tone or option codes. Write `data-code="VFD"`.
+
+## FCP Face pair (group, class fh-face-pair)
+No version, size, shape, tone or option codes. Write `data-code="FCP"`.
+
+## TKT Ticket (component, class fh-ticket)
+No version, size, shape, tone or option codes. Write `data-code="TKT"`.
+
+## SPT Split ticket (component, class fh-split-ticket)
+No version, size, shape, tone or option codes. Write `data-code="SPT"`.
+
+## TST Ticket stack (component, class fh-ticket-stack)
+No version, size, shape, tone or option codes. Write `data-code="TST"`.
+
+## TKL Ticket line (group, class fh-ticket-line)
+No version, size, shape, tone or option codes. Write `data-code="TKL"`.
+
+## KRG Key ring (component, class fh-key-ring)
+No version, size, shape, tone or option codes. Write `data-code="KRG"`.
+
+## JPS Job pass (component, class fh-job-pass)
+No version, size, shape, tone or option codes. Write `data-code="JPS"`.
+
+## PRT Pricing ticket (component, class fh-pricing-ticket)
+No version, size, shape, tone or option codes. Write `data-code="PRT"`.
+
+## BTK Bay ticket (component, class fh-bay-ticket)
+No version, size, shape, tone or option codes. Write `data-code="BTK"`.
+
+## DTK Data contract (component, class fh-data-contract)
+No version, size, shape, tone or option codes. Write `data-code="DTK"`.
+
+## SND Send to your agent (component, class fh-send-to-agent)
+No version, size, shape, tone or option codes. Write `data-code="SND"`.
+
+## KTG Key tag (component, class fh-key-tag)
+No version, size, shape, tone or option codes. Write `data-code="KTG"`.
+
+## BFA Before and after (group, class fh-before-after)
+No version, size, shape, tone or option codes. Write `data-code="BFA"`.
+
+## JTK Just talk (component, class fh-just-talk)
+No version, size, shape, tone or option codes. Write `data-code="JTK"`.
+
+## MKC Mark card (component, class fh-mark-card)
+No version, size, shape, tone or option codes. Write `data-code="MKC"`.
+
+## FDT Folding ticket (component, class fh-fold-ticket)
+No version, size, shape, tone or option codes. Write `data-code="FDT"`.
+
+## MNT Minting certificate (component, class fh-mint-card)
+No version, size, shape, tone or option codes. Write `data-code="MNT"`.
+
+## PTI Intro with points (section, class fh-point-intro)
+No version, size, shape, tone or option codes. Write `data-code="PTI"`.
+
+## RLA Rules in the air (section, class fh-rules-around)
+No version, size, shape, tone or option codes. Write `data-code="RLA"`.

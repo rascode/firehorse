@@ -1,0 +1,24 @@
+{
+  "id": "mark-card",
+  "code": "MKC",
+  "level": "component",
+  "name": "Mark card",
+  "plain": "A large mark beside what it stands for and the people and agents behind it, each with who they report to. Example: a large letter beside \"We have our own Key Maker\", with three names under it.",
+  "agent": "In React use <MarkCard id mark badge title text people />. mark is svg text in currentColor and comes from the page. Say plainly in badge when the thing is still being built. people stand in order of who reports to whom.",
+  "a11y": {
+    "name": "An article named by its title; the mark is hidden because the title says the same.",
+    "role": "A list of people in reporting order.",
+    "keyboard": "not applicable: nothing to press",
+    "focus-management": "not applicable",
+    "live-updates": "not applicable"
+  },
+  "classes": [
+    "fh-mark-card",
+    "fh-mark-card__art",
+    "fh-mark-card__in",
+    "fh-mark-card__title",
+    "fh-mark-card__words"
+  ],
+  "tokens": {},
+  "css": "src/component/mark-card.css"
+}

@@ -1,0 +1,38 @@
+{
+  "id": "tear",
+  "code": "TER",
+  "level": "element",
+  "name": "Ticket edge",
+  "plain": "Where one part of a ticket tears off: a dashed line, with a ring at the join or a half circle punched out at both ends. Example: a long ticket with a line between Key 3 and Key 4 and a black ring that says 4.",
+  "agent": "In React use <Tear />. way=\"down\" stands between two columns; children is the word in the ring, such as a number. look=\"punched\" cuts a half circle at both ends of the line: use it between two parts that lie right under each other. Only for paper, never as a plain divider (use Divider).",
+  "a11y": {
+    "name": "The line is hidden from screen readers; the ring reads its number only where the part has no name of its own.",
+    "role": "none: it is not a control",
+    "keyboard": "not applicable: not a control",
+    "focus-visible": "not applicable",
+    "target-size": "not applicable",
+    "state-not-by-color-alone": "not applicable"
+  },
+  "classes": [
+    "fh-tear",
+    "fh-tear__ring"
+  ],
+  "tokens": {
+    "--fh-tear-hole": {
+      "value": "0.5625rem",
+      "plain": "How far a punched half circle reaches in"
+    },
+    "--fh-tear-line": {
+      "value": "color-mix(in oklab, var(--fh-color-on-dot) 38%, transparent)",
+      "plain": "The dashes"
+    }
+  },
+  "pairs": [
+    {
+      "fg": "--fh-ticket-paper",
+      "bg": "--fh-color-on-dot",
+      "min": 4.5
+    }
+  ],
+  "css": "src/element/tear.css"
+}

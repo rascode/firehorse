@@ -1,0 +1,27 @@
+{
+  "id": "job-pass",
+  "code": "JPS",
+  "level": "component",
+  "name": "Job pass",
+  "plain": "The keys one job may use, from when to when. Example: Bookings, for Ava: Google and Airtable, read and write, until Mar 31, with Retire and Refresh.",
+  "agent": "In React use <JobPass id title starts ends may keys used onChange actions />. List a key that is not on the pass too, with off and the reason, so it is clear what the job cannot open. Put Refresh as the main button and Retire as the soft one. Never show a key itself.",
+  "a11y": {
+    "name": "An article with the job as its name; each Take back button names its key.",
+    "role": "A list of keys.",
+    "keyboard": "Buttons in reading order.",
+    "focus-management": "After a key is taken back, its row stays and says so; focus stays on the row's button.",
+    "live-updates": "The row says \"Taken back\" out loud."
+  },
+  "classes": [
+    "fh-job-pass",
+    "fh-job-pass__dates",
+    "fh-job-pass__foot",
+    "fh-job-pass__key",
+    "fh-job-pass__keys",
+    "fh-job-pass__kind",
+    "fh-job-pass__title",
+    "fh-job-pass__top"
+  ],
+  "tokens": {},
+  "css": "src/component/job-pass.css"
+}

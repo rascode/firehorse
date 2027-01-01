@@ -1,0 +1,35 @@
+{
+  "id": "bay-ticket",
+  "code": "BTK",
+  "level": "component",
+  "name": "Bay ticket",
+  "plain": "A flow, a set of stages or an agent's setup as one long ticket: the first part holds the title, and each part after it is a bay with a numbered ring at the join. Example: Source, Load, Data set and Mapped to, with a check on the two that are done and the third in gold.",
+  "agent": "In React use <BayTicket id lead bays />. lead has a title and either an icon or a person with their state. A bay has a small label and either a title with one line, or a list of facts; state shows a check, a dashed ring or gray, and near turns a bay gold, such as spending close to its limit. Icons stand alone, never on a colored box. For a flow inside a plain card use Flow; use this where the flow is the main thing on the page.",
+  "a11y": {
+    "name": "An article named by its title; each bay is an item that starts with its number.",
+    "role": "An ordered list of bays.",
+    "keyboard": "Only the button a bay may hold.",
+    "focus-management": "not applicable",
+    "live-updates": "The state is said in words: \"Done\", \"Here now\", \"Not yet\"."
+  },
+  "classes": [
+    "fh-bay-ticket",
+    "fh-bay-ticket__bay",
+    "fh-bay-ticket__bays",
+    "fh-bay-ticket__facts",
+    "fh-bay-ticket__foot",
+    "fh-bay-ticket__head",
+    "fh-bay-ticket__in",
+    "fh-bay-ticket__kick",
+    "fh-bay-ticket__lead",
+    "fh-bay-ticket__person",
+    "fh-bay-ticket__state",
+    "fh-bay-ticket__title",
+    "fh-btn",
+    "fh-progress",
+    "fh-tear",
+    "fh-tear__ring"
+  ],
+  "tokens": {},
+  "css": "src/component/bay-ticket.css"
+}

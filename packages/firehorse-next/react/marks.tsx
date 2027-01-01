@@ -12,10 +12,10 @@ type Vars = React.CSSProperties;
 const v = (vars: Record<string, string | number>) => vars as Vars;
 
 /** `art` and `mark` are svg text that draws in currentColor. Keep them with the page: this library is public. */
-export type WordmarkProps = { label: string; art: string; mark?: string; size?: "sm" | "lg" | "xl" | "fill"; href?: string };
-export function Wordmark({ label, art, mark, size, href }: WordmarkProps) {
+export type WordmarkProps = { label: string; art: string; mark?: string; /** line: as tall as the words it stands among. */ size?: "line" | "sm" | "lg" | "xl" | "fill"; /** The color of the words, or gold. */ tone?: "amber"; href?: string };
+export function Wordmark({ label, art, mark, size, tone, href }: WordmarkProps) {
   const inside = <>{mark && <span className="fh-wordmark__mark" aria-hidden="true" dangerouslySetInnerHTML={{ __html: mark }} />}<span className="fh-wordmark__art" aria-hidden="true" dangerouslySetInnerHTML={{ __html: art }} /></>;
-  return href ? <a className="fh-wordmark" data-fh-size={size} href={href} aria-label={label}>{inside}</a> : <span className="fh-wordmark" data-fh-size={size} role="img" aria-label={label}>{inside}</span>;
+  return href ? <a className="fh-wordmark" data-fh-size={size} data-fh-tone={tone} href={href} aria-label={label}>{inside}</a> : <span className="fh-wordmark" data-fh-size={size} data-fh-tone={tone} role="img" aria-label={label}>{inside}</span>;
 }
 const hatch = (gap: number) => Array.from({ length: Math.ceil(900 / gap) }, (_, n) => `M-200 ${-300 + n * gap}H500`).join("");
 export type AnyEtching = EtchingName | DataDrawingName;
@@ -62,10 +62,10 @@ export function MenuMark({ open, onPress, controls }: { open: boolean; onPress: 
 
 const c39 = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ-. $/+%*", c39bits = [52, 289, 97, 352, 49, 304, 112, 37, 292, 100, 265, 73, 328, 25, 280, 88, 13, 268, 76, 28, 259, 67, 322, 19, 274, 82, 7, 262, 70, 22, 385, 193, 448, 145, 400, 208, 133, 388, 196, 168, 162, 138, 42, 148];
 /** Real Code 39 bars for capital letters, numbers and - . $ / + % */
-export function BarCode({ value, label }: { value: string; label?: string }) {
+export function BarCode({ value, label, look, size }: { value: string; label?: string; /** Only the bars, on a ticket. */ look?: "bare"; size?: "lg" }) {
   let x = 0, d = "";
   for (const ch of `*${value.toUpperCase()}*`) { const bits = c39bits[c39.indexOf(ch)]; if (bits === undefined) continue; for (let n = 0; n < 9; n++) { const w = (bits >> (8 - n)) & 1 ? 3 : 1; if (n % 2 === 0) d += `M${x} 0h${w}v40h-${w}z`; x += w; } x += 1; }
-  return <span className="fh-bar-code" role="img" aria-label={label ?? `Bar code, ${value}`}><svg viewBox={`0 0 ${x - 1} 40`} preserveAspectRatio="none" aria-hidden="true"><path d={d} /></svg><span aria-hidden="true">{value}</span></span>;
+  return <span className="fh-bar-code" data-fh-look={look} data-fh-size={size} role="img" aria-label={label ?? `Bar code, ${value}`}><svg viewBox={`0 0 ${x - 1} 40`} preserveAspectRatio="none" aria-hidden="true"><path d={d} /></svg>{look !== "bare" && <span aria-hidden="true">{value}</span>}</span>;
 }
 /** `path` holds the dark squares on a grid of `size` units. */
 export function SquareCode({ path, size, label }: { path: string; size: number; label: string }) { return <span className="fh-bar-code" data-fh-shape="square" role="img" aria-label={label}><svg viewBox={`0 0 ${size} ${size}`} aria-hidden="true"><path d={path} /></svg></span>; }

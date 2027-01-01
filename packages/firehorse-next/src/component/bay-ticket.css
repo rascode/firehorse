@@ -1,0 +1,40 @@
+@layer fh.component {
+  .fh-bay-ticket { container-type: inline-size; min-inline-size: 0; }
+  .fh-bay-ticket :where(p, h3, ol, ul) { margin: 0; padding: 0; list-style: none; }
+  .fh-bay-ticket__in { display: grid; overflow: clip; border-radius: var(--fh-radius-card); background: var(--fh-ticket-paper); font: var(--fh-text-xs) / 1.45 var(--fh-font-mono); }
+  .fh-bay-ticket__lead { display: flex; flex-direction: column; gap: 0.625rem; padding: var(--fh-space-5); }
+  .fh-bay-ticket__lead > svg { inline-size: 1.5rem; block-size: 1.5rem; }
+  .fh-bay-ticket__person { display: flex; gap: var(--fh-space-4); }
+  .fh-bay-ticket__kick { color: var(--fh-color-muted); font-weight: var(--fh-weight-bold); font-size: var(--fh-text-2xs); letter-spacing: 0.08em; text-transform: var(--fh-label-case); }
+  .fh-bay-ticket__title { font: 800 var(--fh-text-xl) / 1.15 var(--fh-font-head); letter-spacing: var(--fh-tracking-title); }
+  .fh-bay-ticket__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--fh-space-2); align-self: end; margin-block-start: auto; }
+  .fh-bay-ticket__bays { display: grid; }
+  .fh-bay-ticket__bay { position: relative; display: grid; align-content: start; gap: 0.25rem; padding: var(--fh-space-5) var(--fh-space-5) var(--fh-space-5) 2.25rem; background: var(--fh-ticket-paper); }
+  .fh-bay-ticket__bay > .fh-tear { position: absolute; z-index: 1; inset: -0.0625rem 0 auto; }
+  .fh-bay-ticket__bay > .fh-tear[data-fh-way="down"] { display: none; }
+  .fh-bay-ticket__head { display: flex; align-items: center; gap: var(--fh-space-2); min-block-size: 1.625rem; margin-block-end: var(--fh-space-2); font-weight: var(--fh-weight-bold); font-size: var(--fh-text-2xs); letter-spacing: 0.08em; text-transform: var(--fh-label-case); }
+  .fh-bay-ticket__head > svg { inline-size: 1.25rem; block-size: 1.25rem; }
+  .fh-bay-ticket__state { flex: none; display: grid; place-items: center; box-sizing: border-box; inline-size: 1.625rem; block-size: 1.625rem; margin-inline-start: auto; border: 2px solid var(--fh-color-muted); border-radius: var(--fh-radius-pill); }
+  .fh-bay-ticket__state > svg { inline-size: 0.875rem; block-size: 0.875rem; stroke-width: 2.6; }
+  .fh-bay-ticket__bay[data-fh-state="done"] .fh-bay-ticket__state { border-color: var(--fh-color-on-dot); background: var(--fh-color-on-dot); color: var(--fh-ticket-paper); }
+  .fh-bay-ticket__bay[data-fh-state="now"] .fh-bay-ticket__state { border: 2px dashed var(--fh-color-on-dot); }
+  .fh-bay-ticket__bay > strong { font: var(--fh-weight-bold) var(--fh-text-lg) / 1.25 var(--fh-font-head); letter-spacing: var(--fh-tracking-title); }
+  .fh-bay-ticket__bay > p { color: var(--fh-color-muted); }
+  .fh-bay-ticket__bay > .fh-btn { justify-self: start; margin-block-start: var(--fh-space-3); }
+  .fh-bay-ticket__bay[data-fh-state="now"], .fh-bay-ticket__bay[data-fh-near] { background: var(--fh-ticket-now); }
+  .fh-bay-ticket__bay[data-fh-state="ahead"] { background: var(--fh-ticket-wait); }
+  .fh-bay-ticket__facts > li { padding-block: 0.5rem; }
+  .fh-bay-ticket__facts > li + li { border-block-start: 1px dashed var(--fh-color-hairline); }
+  .fh-bay-ticket__facts strong { display: block; font: var(--fh-weight-semibold) var(--fh-text-md) / 1.3 var(--fh-font-sans); }
+  .fh-bay-ticket__facts span { color: var(--fh-color-muted); }
+  .fh-bay-ticket__bay .fh-progress { --fh-progress-tone: var(--fh-color-on-dot); inline-size: 100%; margin-block-end: var(--fh-space-1); }
+  @container (min-width: 60rem) {
+    .fh-bay-ticket__in { grid-template-columns: minmax(13rem, 1.5fr) 4fr; }
+    .fh-bay-ticket__in[data-fh-bays="3"] { grid-template-columns: 1.5fr 3.2fr; }
+    .fh-bay-ticket__bays { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+    .fh-bay-ticket__bay { min-block-size: 9rem; }
+    .fh-bay-ticket__bay > .fh-tear { display: none; }
+    .fh-bay-ticket__bay > .fh-tear[data-fh-way="down"] { display: block; inset: 0 auto 0 -0.0625rem; }
+  }
+  @container (max-width: 59.99rem) { .fh-bay-ticket__bay { padding-block-start: 1.75rem; padding-inline-start: var(--fh-space-5); } .fh-bay-ticket__bay > .fh-tear .fh-tear__ring { inset-inline-start: 50%; } }
+}

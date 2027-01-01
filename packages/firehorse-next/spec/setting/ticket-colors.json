@@ -1,0 +1,128 @@
+{
+  "id": "ticket-colors",
+  "level": "setting",
+  "name": "Ticket colors",
+  "plain": "The paper, the ink and the grays of a ticket. Example: a cream ticket with black words and a blue band at its foot, the same in the dark and the light theme.",
+  "agent": "Put data-fh-paper on a piece that is paper: every piece inside then reads dark ink, its lines and its tones from these settings, in both themes. Put data-fh-key=\"sky|violet|green|amber|pink|red\" on a part to give it one key's tone as --fh-key. Use only these tones.",
+  "a11y": {
+    "contrast": "Ink on paper, on the gray of a step ahead and on every key tone is checked at 4.5:1 by `npm run check`.",
+    "scalable-units": "not applicable: colors have no size",
+    "reduced-motion": "not applicable",
+    "focus-visible": "The focus ring turns to the ink on paper.",
+    "target-size": "not applicable"
+  },
+  "tokens": {
+    "--fh-ticket-paper": {
+      "dark": "#fff6e5",
+      "light": "#fff6e5",
+      "plain": "The paper"
+    },
+    "--fh-ticket-well": {
+      "dark": "#ece4d4",
+      "light": "#ece4d4",
+      "plain": "A part that sits lower on the paper, and a chip"
+    },
+    "--fh-ticket-ahead": {
+      "dark": "#d9d1c3",
+      "light": "#d9d1c3",
+      "plain": "The band of a key that is still ahead"
+    },
+    "--fh-ticket-wait": {
+      "dark": "#d6d6d6",
+      "light": "#d6d6d6",
+      "plain": "A bay that is still ahead, on a long ticket"
+    },
+    "--fh-ticket-now": {
+      "dark": "#fcd88f",
+      "light": "#fcd88f",
+      "plain": "The bay a long ticket is at"
+    },
+    "--fh-ticket-soft": {
+      "dark": "#5f5a50",
+      "light": "#5f5a50",
+      "plain": "Small words and dashed lines on paper"
+    },
+    "--fh-key": {
+      "value": "var(--fh-dot-amber)",
+      "plain": "The tone of one key; data-fh-key sets it"
+    }
+  },
+  "pairs": [
+    {
+      "fg": "--fh-color-on-dot",
+      "bg": "--fh-ticket-paper",
+      "min": 4.5
+    },
+    {
+      "fg": "--fh-color-on-dot",
+      "bg": "--fh-ticket-well",
+      "min": 4.5
+    },
+    {
+      "fg": "--fh-color-on-dot",
+      "bg": "--fh-ticket-ahead",
+      "min": 4.5
+    },
+    {
+      "fg": "--fh-color-on-dot",
+      "bg": "--fh-ticket-wait",
+      "min": 4.5
+    },
+    {
+      "fg": "--fh-color-on-dot",
+      "bg": "--fh-ticket-now",
+      "min": 4.5
+    },
+    {
+      "fg": "--fh-color-on-dot",
+      "bg": "--fh-dot-sky",
+      "min": 4.5
+    },
+    {
+      "fg": "--fh-color-on-dot",
+      "bg": "--fh-dot-violet",
+      "min": 4.5
+    },
+    {
+      "fg": "--fh-color-on-dot",
+      "bg": "--fh-dot-green",
+      "min": 4.5
+    },
+    {
+      "fg": "--fh-color-on-dot",
+      "bg": "--fh-dot-amber",
+      "min": 4.5
+    },
+    {
+      "fg": "--fh-color-on-dot",
+      "bg": "--fh-dot-pink",
+      "min": 4.5
+    },
+    {
+      "fg": "--fh-color-on-dot",
+      "bg": "--fh-dot-red",
+      "min": 4.5
+    },
+    {
+      "fg": "--fh-ticket-soft",
+      "bg": "--fh-ticket-paper",
+      "min": 4.5
+    },
+    {
+      "fg": "--fh-ticket-soft",
+      "bg": "--fh-ticket-well",
+      "min": 4.5
+    },
+    {
+      "fg": "--fh-ticket-soft",
+      "bg": "--fh-ticket-wait",
+      "min": 4.5
+    },
+    {
+      "fg": "--fh-ticket-soft",
+      "bg": "--fh-ticket-now",
+      "min": 4.5
+    }
+  ],
+  "css": "src/setting/ticket-colors.css"
+}

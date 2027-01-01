@@ -1,0 +1,28 @@
+{
+  "id": "key-tag",
+  "code": "KTG",
+  "level": "component",
+  "name": "Key tag",
+  "plain": "The keepsake at the end of a trip, drawn as a security key on a tag: who it is for, two large letters and the last characters of its number. Example: a gold tag that says KL, with dots and 2A89 for its number.",
+  "agent": "In React use <KeyTag label top stamp letters name number facts />. number is dots and the last four characters, never more: this is a picture of a key, not a key. Use it once, where the trip ends, beside a certificate.",
+  "a11y": {
+    "name": "One label says what it is, whose it is and how its number ends.",
+    "role": "An image.",
+    "keyboard": "not applicable: nothing to press",
+    "focus-management": "not applicable",
+    "live-updates": "not applicable"
+  },
+  "classes": [
+    "fh-key-tag",
+    "fh-key-tag__face",
+    "fh-key-tag__foot",
+    "fh-key-tag__mid",
+    "fh-key-tag__plate",
+    "fh-key-tag__plug",
+    "fh-key-tag__row",
+    "fh-key-tag__stamp",
+    "fh-key-tag__top"
+  ],
+  "tokens": {},
+  "css": "src/component/key-tag.css"
+}

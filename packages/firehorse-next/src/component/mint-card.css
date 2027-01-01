@@ -1,0 +1,13 @@
+@layer fh.component {
+  .fh-mint-card { display: flex; flex-wrap: wrap; align-items: center; gap: var(--fh-space-4) var(--fh-space-5); min-inline-size: 0; margin: 0.375rem; padding: var(--fh-space-4); border: 1px solid color-mix(in oklab, var(--fh-color-amber) 60%, transparent); border-radius: var(--fh-radius-inner); outline: 1px solid var(--fh-color-amber); outline-offset: 0.3125rem; background: var(--fh-color-surface); color: var(--fh-color-text); font: var(--fh-text-sm) / 1.5 var(--fh-font-sans); }
+  .fh-mint-card :where(p, h3, dl, dd) { margin: 0; }
+  .fh-mint-card__mark { flex: none; display: grid; place-items: center; box-sizing: border-box; inline-size: 5.5rem; block-size: 5.5rem; border: 2px dashed var(--fh-color-amber); border-radius: var(--fh-radius-pill); color: var(--fh-color-amber); }
+  .fh-mint-card__mark > svg { inline-size: auto; block-size: 2.75rem; }
+  .fh-mint-card__words { flex: 1 1 16rem; }
+  .fh-mint-card__words > p { color: var(--fh-color-muted); }
+  .fh-mint-card__kind { font-size: var(--fh-text-2xs); letter-spacing: 0.1em; text-transform: var(--fh-label-case); }
+  .fh-mint-card__title { margin: 0.125rem 0 0.25rem; font: var(--fh-weight-head) var(--fh-text-xl) / 1.2 var(--fh-font-head); letter-spacing: var(--fh-tracking-title); }
+  .fh-mint-card__facts { display: flex; flex-wrap: wrap; gap: var(--fh-space-3) var(--fh-space-5); }
+  .fh-mint-card__facts dt { color: var(--fh-color-muted); font-size: var(--fh-text-xs); }
+  .fh-mint-card__facts dd { font-weight: var(--fh-weight-semibold); }
+}

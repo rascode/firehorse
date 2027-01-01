@@ -1,0 +1,37 @@
+@layer fh.component {
+  .fh-fold-ticket { position: relative; min-inline-size: 0; color: var(--fh-color-text); font-family: var(--fh-font-sans); }
+  .fh-fold-ticket[data-fh-follow] { block-size: calc(26rem + var(--_steps) * 9rem); }
+  .fh-fold-ticket__stay { container-type: inline-size; display: grid; gap: var(--fh-space-3); }
+  .fh-fold-ticket[data-fh-follow] > .fh-fold-ticket__stay { position: sticky; inset-block-start: 6rem; }
+  .fh-fold-ticket__stops { display: flex; flex-direction: column; margin: 0; padding: 0; overflow: clip; border-radius: var(--fh-radius-card); background: var(--fh-color-lifted); list-style: none; }
+  .fh-fold-ticket__stop { position: relative; box-sizing: border-box; display: grid; align-items: center; min-inline-size: 0; block-size: 2.5rem; overflow: clip; transition: flex-grow var(--fh-duration-slow) var(--fh-ease), block-size var(--fh-duration-slow) var(--fh-ease), background-color var(--fh-duration-base) var(--fh-ease); }
+  .fh-fold-ticket__stop + .fh-fold-ticket__stop { border-block-start: 1px dashed var(--fh-color-edge); }
+  .fh-fold-ticket__words { display: flex; align-items: baseline; gap: var(--fh-space-3); padding-inline: 0.875rem; font-size: var(--fh-text-sm); transition: opacity var(--fh-duration-base) var(--fh-ease); }
+  .fh-fold-ticket__words > small { color: var(--fh-color-muted); font-size: var(--fh-text-2xs); letter-spacing: 0.1em; text-transform: var(--fh-label-case); white-space: nowrap; }
+  .fh-fold-ticket__words > strong { font-weight: var(--fh-weight-semibold); line-height: 1.25; }
+  .fh-fold-ticket__stop > svg { position: absolute; inset: 0; inline-size: 1rem; block-size: 1rem; margin: auto; color: var(--fh-color-green); opacity: 0; scale: 1.6; transition: opacity var(--fh-duration-fast) var(--fh-ease), scale var(--fh-duration-base) var(--fh-ease); }
+  .fh-fold-ticket__stop[data-fh-now] { block-size: 3.5rem; box-shadow: inset 0 2px 0 var(--fh-color-sky); }
+  .fh-fold-ticket__stop[data-fh-folded] { block-size: 1.5rem; }
+  .fh-fold-ticket__stop[data-fh-folded] > .fh-fold-ticket__words { opacity: 0; }
+  .fh-fold-ticket__stop[data-fh-folded] > svg { opacity: 1; scale: 1; }
+  .fh-fold-ticket__stop[data-fh-last] { background: var(--fh-color-text); color: var(--fh-color-bg); }
+  .fh-fold-ticket__stop[data-fh-last] small { color: inherit; }
+  .fh-fold-ticket__gold { display: flex; align-items: center; gap: var(--fh-space-3); box-sizing: border-box; min-block-size: 4.25rem; margin: 0; padding: 0.625rem 0.875rem; border: 1px solid var(--fh-color-amber); border-radius: var(--fh-radius-card); background: color-mix(in oklab, var(--fh-color-amber) 24%, var(--fh-color-surface)); font-size: var(--fh-text-sm); animation: fh-fold-mint var(--fh-duration-slow) var(--fh-ease); }
+  .fh-fold-ticket__gold > span:first-child { flex: none; display: block; color: var(--fh-color-amber); }
+  .fh-fold-ticket__gold > span:first-child > svg { display: block; inline-size: auto; block-size: 1.75rem; }
+  .fh-fold-ticket__gold small { display: block; font-size: var(--fh-text-2xs); letter-spacing: 0.1em; text-transform: var(--fh-label-case); }
+  .fh-fold-ticket__gold strong { font-weight: var(--fh-weight-semibold); }
+  .fh-fold-ticket__after { animation: fh-fold-up var(--fh-duration-unfold) var(--fh-ease-unfold); }
+  .fh-fold-ticket__sound { justify-self: end; }
+  @keyframes fh-fold-mint { from { opacity: 0; scale: 0.98 1; } }
+  @keyframes fh-fold-up { from { opacity: 0; transform: translateY(1.5rem); } }
+  @container (min-width: 56rem) {
+    .fh-fold-ticket__stops { flex-direction: row; }
+    .fh-fold-ticket__stop, .fh-fold-ticket__stop[data-fh-now], .fh-fold-ticket__stop[data-fh-folded] { flex: 1 1 1.75rem; block-size: 4.25rem; }
+    .fh-fold-ticket__stop[data-fh-now] { flex-grow: 2.4; }
+    .fh-fold-ticket__stop[data-fh-folded] { flex-grow: 0; }
+    .fh-fold-ticket__stop + .fh-fold-ticket__stop { border-block-start: 0; border-inline-start: 1px dashed var(--fh-color-edge); }
+    .fh-fold-ticket__words { display: grid; gap: 0.1875rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { .fh-fold-ticket__stop, .fh-fold-ticket__words, .fh-fold-ticket__stop > svg { transition: none; } .fh-fold-ticket__gold, .fh-fold-ticket__after { animation: none; } }
+}

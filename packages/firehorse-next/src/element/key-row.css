@@ -1,0 +1,7 @@
+@layer fh.element {
+  .fh-key-row { display: inline-flex; flex-wrap: wrap; gap: 0.3125rem; color: var(--fh-color-text); }
+  .fh-key-row__key { display: grid; place-items: center; box-sizing: border-box; inline-size: 1.625rem; block-size: 1.625rem; border: 2px solid var(--fh-key); border-radius: var(--fh-radius-pill); background: var(--fh-key); color: var(--fh-color-on-dot); font: var(--fh-weight-bold) var(--fh-text-2xs) / 1 var(--fh-font-head); }
+  .fh-key-row__key[data-fh-state="part"] { border-color: transparent; background: color-mix(in oklab, var(--fh-key) 38%, transparent); color: inherit; }
+  .fh-key-row__key[data-fh-state="ahead"] { border: 1px dashed color-mix(in oklab, currentcolor 62%, transparent); background: none; color: var(--fh-color-muted); }
+  .fh-key-row__key > svg { inline-size: 0.9375rem; block-size: 0.9375rem; stroke-width: 2.2; }
+}

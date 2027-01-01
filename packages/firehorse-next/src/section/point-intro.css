@@ -1,0 +1,15 @@
+@layer fh.section {
+  .fh-point-intro { container-type: inline-size; min-inline-size: 0; border: 1px solid var(--fh-color-edge); border-radius: var(--fh-radius-card); background: var(--fh-color-surface); color: var(--fh-color-text); font: var(--fh-text-lg) / 1.55 var(--fh-font-sans); }
+  .fh-point-intro__in { display: grid; gap: var(--fh-space-6); padding: var(--fh-space-6); }
+  .fh-point-intro :where(p, h2, ul) { margin: 0; padding: 0; list-style: none; }
+  .fh-point-intro__kick { display: flex; align-items: center; gap: var(--fh-space-2); color: var(--fh-color-amber); font-size: var(--fh-text-md); letter-spacing: 0.1em; text-transform: var(--fh-label-case); }
+  .fh-point-intro__kick > span > svg { display: block; inline-size: auto; block-size: 1.625rem; }
+  .fh-point-intro__words { display: grid; align-content: start; gap: var(--fh-space-4); }
+  .fh-point-intro__title { font: var(--fh-weight-head) clamp(1.75rem, 4cqi, 2.5rem) / 1.1 var(--fh-font-head); letter-spacing: var(--fh-tracking-display); text-wrap: balance; }
+  .fh-point-intro__words > p:not(.fh-point-intro__kick) { max-inline-size: 42em; color: var(--fh-color-muted); text-wrap: pretty; }
+  .fh-point-intro__points > li { position: relative; padding: 0.875rem 0 0.875rem 1.25rem; font-size: var(--fh-text-sm); line-height: 1.5; color: var(--fh-color-muted); }
+  .fh-point-intro__points > li + li { border-block-start: 1px dashed var(--fh-color-edge); }
+  .fh-point-intro__points > li::before { content: ""; position: absolute; inset: 1.3125rem auto auto 0; inline-size: 0.5rem; block-size: 0.5rem; border-radius: var(--fh-radius-pill); background: var(--fh-color-amber); }
+  .fh-point-intro__points strong { display: block; color: var(--fh-color-text); font-weight: var(--fh-weight-semibold); font-size: var(--fh-text-md); }
+  @container (min-width: 56rem) { .fh-point-intro__in { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: var(--fh-space-8); } }
+}

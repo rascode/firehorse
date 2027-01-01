@@ -11,4 +11,7 @@
   .fh-wordmark[data-fh-size="fill"] .fh-wordmark__art > svg { inline-size: 100%; block-size: auto; }
   /* the mark keeps its edge on a ground of its own color */
   .fh-wordmark__mark { box-shadow: 0 0 0 1px var(--fh-color-hairline); }
+  /* line: as tall as the words it stands among; gold is the one other color a mark may have */
+  .fh-wordmark[data-fh-size="line"] { --_h: 1.1em; display: inline-flex; vertical-align: -0.2em; color: inherit; }
+  .fh-wordmark[data-fh-tone] { color: var(--fh-tone); }
 }

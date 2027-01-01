@@ -3,4 +3,9 @@
   .fh-bar-code > svg { display: block; box-sizing: border-box; inline-size: 100%; block-size: 3.125rem; padding: var(--fh-space-2); border-radius: var(--fh-radius-control); background: var(--fh-color-logo-tile); fill: var(--fh-color-on-dot); shape-rendering: crispedges; }
   .fh-bar-code[data-fh-shape="square"] { inline-size: 7rem; }
   .fh-bar-code[data-fh-shape="square"] > svg { block-size: 7rem; }
+  /* bare: only the bars, in the color of the words around it */
+  .fh-bar-code[data-fh-look="bare"] { display: block; inline-size: 8.25rem; max-inline-size: 100%; color: inherit; }
+  .fh-bar-code[data-fh-look="bare"] > svg { block-size: 0.75rem; padding: 0; border-radius: 0; background: none; fill: currentcolor; }
+  .fh-bar-code[data-fh-look="bare"][data-fh-size="lg"] { inline-size: 9.5rem; }
+  .fh-bar-code[data-fh-look="bare"][data-fh-size="lg"] > svg { block-size: 1.125rem; }
 }

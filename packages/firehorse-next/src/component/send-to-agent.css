@@ -1,0 +1,19 @@
+@layer fh.component {
+  .fh-send-to-agent { display: grid; gap: var(--fh-space-5); min-inline-size: 0; max-inline-size: 48rem; padding: var(--fh-space-6); border: 1px solid var(--fh-color-edge); border-radius: var(--fh-radius-card); background: var(--fh-color-surface); color: var(--fh-color-text); font: var(--fh-text-sm) / 1.5 var(--fh-font-sans); }
+  .fh-send-to-agent :where(p, h3, ul) { margin: 0; padding: 0; list-style: none; }
+  .fh-send-to-agent__top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--fh-space-4); }
+  .fh-send-to-agent__top > div { flex: 1 1 18rem; }
+  .fh-send-to-agent__title { font: 800 2rem / 1.1 var(--fh-font-head); letter-spacing: var(--fh-tracking-title); }
+  .fh-send-to-agent__top p, .fh-send-to-agent__item small, .fh-send-to-agent__foot { color: var(--fh-color-muted); }
+  .fh-send-to-agent__top p { max-inline-size: 30em; margin-block-start: var(--fh-space-2); font-size: var(--fh-text-md); }
+  .fh-send-to-agent__to { display: flex; align-items: center; gap: var(--fh-space-3); padding: 0.5rem 0.75rem; border-radius: var(--fh-radius-inner); background: var(--fh-color-raised); }
+  .fh-send-to-agent__to > small { color: var(--fh-color-muted); font: var(--fh-weight-medium) var(--fh-text-2xs) / 1 var(--fh-font-mono); letter-spacing: 0.08em; text-transform: var(--fh-label-case); }
+  .fh-send-to-agent__item { position: relative; padding-block: var(--fh-space-3); }
+  .fh-send-to-agent__item + .fh-send-to-agent__item { border-block-start: 1px dashed var(--fh-color-hairline); }
+  .fh-send-to-agent__item .fh-checkbox { font-weight: var(--fh-weight-semibold); font-size: var(--fh-text-md); }
+  .fh-send-to-agent__item small { display: block; padding-inline-start: 1.75rem; font-size: var(--fh-text-sm); }
+  .fh-send-to-agent__item > strong { display: flex; align-items: center; gap: 0.5rem; color: var(--fh-color-muted); font-weight: var(--fh-weight-semibold); font-size: var(--fh-text-md); }
+  .fh-send-to-agent__item > strong > svg { inline-size: 1.125rem; block-size: 1.125rem; }
+  .fh-send-to-agent__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--fh-space-4); }
+  .fh-send-to-agent__foot > p { flex: 1 1 16rem; }
+}

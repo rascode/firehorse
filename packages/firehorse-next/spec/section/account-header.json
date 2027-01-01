@@ -15,6 +15,7 @@
     "fh-account-header__chips",
     "fh-account-header__icon",
     "fh-account-header__link",
+    "fh-account-header__logo",
     "fh-account-header__owner",
     "fh-account-header__side",
     "fh-account-header__tabs",

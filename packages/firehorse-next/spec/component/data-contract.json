@@ -1,0 +1,31 @@
+{
+  "id": "data-contract",
+  "code": "DTK",
+  "level": "component",
+  "name": "Data contract",
+  "plain": "The contract a client walks away with, readable two ways: in plain words for people and as a file for agents. Example: XYZ Company Data Contract, sealed Jan 1, with which jobs need one key and which need both.",
+  "agent": "In React use <DataContract id title sealed seal number facts keys jobs file />. Both views must say the same thing: build them from the same record, never by hand. keys shows the seal with two keys, one for the person and one for their agent. Leave keys out when every job needs one key.",
+  "a11y": {
+    "name": "An article with the contract as its name.",
+    "role": "A set of two choices, then the view you picked.",
+    "keyboard": "The choice moves with the arrow keys; the file scrolls with them too.",
+    "focus-management": "Focus stays on the choice.",
+    "live-updates": "The new view comes right after the choice, so it needs no message."
+  },
+  "classes": [
+    "fh-data-contract",
+    "fh-data-contract__facts",
+    "fh-data-contract__jobs",
+    "fh-data-contract__key",
+    "fh-data-contract__keys",
+    "fh-data-contract__lock",
+    "fh-data-contract__name",
+    "fh-data-contract__no",
+    "fh-data-contract__part",
+    "fh-data-contract__seal",
+    "fh-data-contract__top",
+    "fh-segmented"
+  ],
+  "tokens": {},
+  "css": "src/component/data-contract.css"
+}

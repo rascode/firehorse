@@ -1,0 +1,23 @@
+{
+  "id": "point-intro",
+  "code": "PTI",
+  "level": "section",
+  "name": "Intro with points",
+  "plain": "Opens a part of a website: a mark and a name, a large title and the story at the left, and a list of short points at the right. Example: \"One clean wash, every single time\" with five points beside it.",
+  "agent": "In React use <PointIntro id mark kick title text points />. text is one or two paragraphs, points are three to five, each with one line. mark is a Wordmark or svg text. Use it to open the part that the tickets, a contract or a price table then shows.",
+  "a11y": {
+    "landmark": "A section named by its title.",
+    "heading-order": "The title is a level 2 heading; the points are a list.",
+    "reading-order": "The story comes before the points, also on a phone."
+  },
+  "classes": [
+    "fh-point-intro",
+    "fh-point-intro__in",
+    "fh-point-intro__kick",
+    "fh-point-intro__points",
+    "fh-point-intro__title",
+    "fh-point-intro__words"
+  ],
+  "tokens": {},
+  "css": "src/section/point-intro.css"
+}

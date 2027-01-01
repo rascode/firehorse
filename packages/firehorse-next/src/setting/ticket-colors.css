@@ -1,0 +1,15 @@
+@layer fh.setting {
+  [data-fh-key="sky"] { --fh-key: var(--fh-dot-sky); }
+  [data-fh-key="violet"] { --fh-key: var(--fh-dot-violet); }
+  [data-fh-key="green"] { --fh-key: var(--fh-dot-green); }
+  [data-fh-key="amber"] { --fh-key: var(--fh-dot-amber); }
+  [data-fh-key="pink"] { --fh-key: var(--fh-dot-pink); }
+  [data-fh-key="red"] { --fh-key: var(--fh-dot-red); }
+  /* paper stays paper in both themes, and the pieces on it read the same names as anywhere else */
+  [data-fh-paper] {
+    color-scheme: light; color: var(--fh-color-on-dot);
+    --fh-color-text: var(--fh-color-on-dot); --fh-color-muted: var(--fh-ticket-soft); --fh-color-bg: var(--fh-ticket-paper); --fh-color-surface: var(--fh-ticket-well); --fh-color-raised: var(--fh-ticket-paper); --fh-color-lifted: var(--fh-ticket-well);
+    --fh-color-edge: var(--fh-ticket-soft); --fh-color-hairline: color-mix(in oklab, var(--fh-color-on-dot) 18%, transparent); --fh-color-soft: color-mix(in oklab, var(--fh-color-on-dot) 8%, transparent); --fh-tone: var(--fh-color-on-dot); --fh-focus-color: var(--fh-color-on-dot); --fh-avatar-tone: var(--fh-ticket-ahead); --fh-avatar-ring: var(--fh-ticket-paper); --fh-face-pair-ring: var(--fh-ticket-paper);
+    --fh-color-sky: var(--fh-fill-sky); --fh-color-green: var(--fh-fill-green); --fh-color-violet: var(--fh-fill-violet); --fh-color-red: var(--fh-fill-red); --fh-color-pink: var(--fh-fill-pink); --fh-color-amber: color-mix(in oklab, var(--fh-fill-amber) 50%, black);
+  }
+}

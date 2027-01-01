@@ -1,0 +1,6 @@
+@layer fh.group {
+  .fh-before-after { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: var(--fh-space-2); margin: 0; font: var(--fh-text-md) / 1.45 var(--fh-font-sans); color: var(--fh-color-text); }
+  .fh-before-after > div { padding: var(--fh-space-3); border-radius: var(--fh-radius-inner); background: var(--fh-color-surface); }
+  .fh-before-after dt { color: var(--fh-color-muted); font-size: var(--fh-text-xs); }
+  .fh-before-after dd { margin: 0.125rem 0 0; }
+}

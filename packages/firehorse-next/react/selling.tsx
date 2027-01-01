@@ -12,11 +12,12 @@ export type StoryCardProps = {
   id: string; fill: Fill; drawing: AnyEtching; title: string; text: string; rows: LeadRow[]; /** Before the title. */ icon?: IconName;
   /** With a price the card sells: pass the button as `action`. */ price?: Omit<PriceLineProps, "size">; /** What the climb from the card before costs. */ step?: ReactNode; action?: ReactNode;
   /** In the corner of the one card you point to, such as "Our pick". */ pick?: string;
+  /** inset: the card stays dark and only the drawing stands on the color, for a story told in steps. */ look?: "inset";
 };
-export function StoryCard({ id, fill, drawing, title, text, rows, icon, price, step, action, pick }: StoryCardProps) {
+export function StoryCard({ id, fill, drawing, title, text, rows, icon, price, step, action, pick, look }: StoryCardProps) {
   return (
-    <article className="fh-story-card" data-fh-fill={fill} aria-labelledby={id}>
-      <div className="fh-story-card__art"><Etching name={drawing} /></div>
+    <article className="fh-story-card" data-fh-look={look} data-fh-fill={look ? undefined : fill} aria-labelledby={id}>
+      <div className="fh-story-card__art" data-fh-fill={look ? fill : undefined}><Etching name={drawing} /></div>
       <div className="fh-story-card__words"><h3 className="fh-story-card__title" id={id}>{icon && <Icon name={icon} />}{title}</h3><p className="fh-story-card__text">{text}</p>
         {(price || action) && <div className="fh-story-card__cost">{price && <PriceLine {...price} size="lg" />}{step && <p className="fh-story-card__step">{step}</p>}{action}</div>}</div>
       {pick && <span className="fh-story-card__pick">{pick}</span>}
