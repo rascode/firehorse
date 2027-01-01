@@ -7,7 +7,7 @@ export type Turn = { from: "me" | "them"; text: string; time?: string };
 export type ChatProps = {
   /** Always first, in front. Its status is the dot on every photo of the agent. */ agent: Person; me: Person; turns: Turn[]; look?: "window" | "inline" | "docked";
   /** The large words of the opening, under the agent's large photo. Shown until the first turn. */ hello?: string; /** One line under the hello. */ sub?: string;
-  /** What the agent is, under the name: "AI agent". */ role?: string; /** The dot in words: "online", "away". */ presence?: string; /** Shown at the right of the head. The page gives it, so server and browser write the same. */ now?: Date;
+  /** What the agent is, under the name: "AI agent". */ role?: string; /** The dot in words: "online", "away". */ presence?: string; /** Shown at the right of the head. The page gives it, so server and browser write the same. */ now?: Date | { title: string; sub: string };
   asks?: { text: string; icon?: IconName; tone?: Tone }[]; open?: boolean; /** Three dots while the agent writes. */ writing?: boolean; /** A Notice or a card at the end of the talk. */ after?: ReactNode; /** One small line under the box. */ note?: string;
   /** Turns the message box off, for an agent who is away. */ off?: boolean;
   onSend: (text: string) => void; onVoice?: () => void; /** Puts the three-line mark in the head, which closes the window. */ onClose?: () => void;
@@ -26,7 +26,7 @@ export function Chat({ agent, me, turns, look = "window", hello, sub, role, pres
       {open && <div className="fh-chat__head">
         <Avatar {...agent} size="xl" shape="square" quiet />
         <div className="fh-chat__who"><strong>{look === "window" ? agent.name : `Talk with ${agent.name}`}</strong>{(role || presence) && <p>{role && <b>{role}</b>} {presence}</p>}</div>
-        {now && <p className="fh-chat__now"><b>{now.toLocaleDateString("en-US", { weekday: "long" })}</b><span>{now.toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })}</span></p>}
+        {now && <p className="fh-chat__now"><b>{now instanceof Date ? now.toLocaleDateString("en-US", { weekday: "long" }) : now.title}</b><span>{now instanceof Date ? now.toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) : now.sub}</span></p>}
         {look === "window" && onClose && <button type="button" className="fh-chat__fold" aria-label={`Close the talk with ${agent.name}`} onClick={onClose}><FoldMark /></button>}
         {look === "inline" && <Button look="ghost" size="sm" icon="close" label="Fold the talk" onPress={() => setOpen(false)} />}
       </div>}

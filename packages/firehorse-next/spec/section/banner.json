@@ -4,7 +4,7 @@
   "level": "section",
   "name": "Opening banner",
   "plain": "The first thing on a website page: a large title, one paragraph, two buttons and a few facts, beside a crew of photos or one person. Example: \"Someone always answers\".",
-  "agent": "React, from react/website: <Banner title text main other facts side={<Gallery look=\"stack\" … />} />. side also takes a Photo size=fill and a Chat together, which stand side by side. Without side the words sit in the middle. One a page.",
+  "agent": "React, from react/website: <Banner title text main other facts side={<Gallery look=\"stack\" … />} />. side also takes a Photo size=fill and a Chat together, which stand side by side. Without side the words sit in the middle. scene={{ people, title, text, talk: <Chat … />, more: <><LeadCard … /><Card … /></> }} puts two people, their talk and what it is about under the title. One a page.",
   "a11y": {
     "landmark": "A section inside main.",
     "heading-order": "The title is the one h1.",
@@ -18,7 +18,15 @@
     "fh-banner__text",
     "fh-banner__do",
     "fh-banner__facts",
-    "fh-banner__aside"
+    "fh-banner__aside",
+    "fh-banner__lead",
+    "fh-banner__scene",
+    "fh-banner__who",
+    "fh-banner__pair",
+    "fh-banner__say",
+    "fh-banner__say-title",
+    "fh-banner__say-text",
+    "fh-banner__more"
   ],
   "tokens": {},
   "css": "src/section/banner.css"

@@ -3,6 +3,8 @@
   .fh-rows__row { display: flex; align-items: center; gap: var(--fh-space-3); min-block-size: 3.5rem; }
   .fh-rows__row + .fh-rows__row { border-block-start: 1px solid var(--fh-color-soft); }
   .fh-rows__row > svg { flex: none; inline-size: 1rem; block-size: 1rem; color: var(--fh-tone); }
+  .fh-rows[data-fh-cols] { grid-template-columns: repeat(auto-fit, minmax(max(15rem, 22%), 1fr)); column-gap: var(--fh-space-7); }
+  .fh-rows[data-fh-cols] > .fh-rows__row { border-block-start: 0; }
   .fh-rows__words { display: grid; flex: 1; gap: 2px; min-inline-size: 0; }
   .fh-rows__title { font-weight: var(--fh-weight-semibold); }
   .fh-rows__sub { font-size: var(--fh-text-xs); color: var(--fh-color-muted); }

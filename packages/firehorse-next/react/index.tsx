@@ -233,8 +233,8 @@ export function DataLine({ items }: { items: Fact[] }) {
 export function Facts({ items, plain }: { items: (Fact & { name: string })[]; /** The value says enough by itself, such as "Claude Opus": its name is only read aloud. */ plain?: boolean }) {
   return <ul className="fh-facts" data-fh-look={plain ? "plain" : undefined}>{items.map((i) => <li key={i.name} data-fh-tone={i.tone}>{i.logo ? <Logo name={i.name} src={i.logo} size="sm" look="mark" quiet /> : <Icon name={i.icon} />}<span className={plain ? "fh-sr-only" : "fh-facts__name"}>{i.name}</span><span className="fh-facts__value">{i.value}</span></li>)}</ul>;
 }
-export function SettingRows({ items, size }: { items: { icon: IconName; tone?: Tone; title: string; sub?: string; end?: ReactNode }[]; size?: "sm" }) {
-  return <ul className="fh-rows" data-fh-size={size}>{items.map((i) => <li className="fh-rows__row" key={i.title} data-fh-tone={i.tone}><Icon name={i.icon} /><span className="fh-rows__words"><span className="fh-rows__title">{i.title}</span>{i.sub && <span className="fh-rows__sub">{i.sub}</span>}</span>{i.end && <span className="fh-rows__end">{i.end}</span>}</li>)}</ul>;
+export function SettingRows({ items, size, cols }: { /** Side by side on a wide page, for a long list of short facts. */ cols?: 4; items: { icon: IconName; tone?: Tone; title: string; sub?: string; end?: ReactNode }[]; size?: "sm" }) {
+  return <ul className="fh-rows" data-fh-size={size} data-fh-cols={cols}>{items.map((i) => <li className="fh-rows__row" key={i.title} data-fh-tone={i.tone}><Icon name={i.icon} /><span className="fh-rows__words"><span className="fh-rows__title">{i.title}</span>{i.sub && <span className="fh-rows__sub">{i.sub}</span>}</span>{i.end && <span className="fh-rows__end">{i.end}</span>}</li>)}</ul>;
 }
 export type TitleBarProps = { title: string; sub?: string; icon?: IconName; tone?: Tone; logo?: Omit<LogoProps, "name">; count?: number; end?: ReactNode; level?: 2 | 3; id?: string };
 export function TitleBar({ title, sub, icon, tone, logo, count, end, level = 3, id }: TitleBarProps) {
