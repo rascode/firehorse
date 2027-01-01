@@ -38,6 +38,7 @@
   .fh-card__block:not([data-fh-look]):not(:has(> :is(ul, ol))) { padding-block: 0.875rem; }
   .fh-card__block[data-fh-look="flush"] { padding: 0; overflow: clip; }
   .fh-card__block[data-fh-look="quote"] { padding: var(--fh-space-3) 0.875rem; font-size: var(--fh-text-md); line-height: 1.45; color: var(--fh-color-muted); text-wrap: pretty; }
+  .fh-card__block[data-fh-look="bare"] { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--fh-space-2); padding: 0; background: none; border-radius: 0; }
   /* in a side panel the panel keeps the distance */
   dialog > div > .fh-card__block { margin: 0; }
   .fh-card__plain { padding: var(--fh-space-3) var(--fh-space-4) 0; }

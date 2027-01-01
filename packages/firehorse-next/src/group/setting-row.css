@@ -11,4 +11,13 @@
   .fh-rows__end { display: flex; align-items: center; gap: var(--fh-space-2); flex: none; margin-inline-start: auto; font-size: var(--fh-text-xs); font-weight: var(--fh-weight-medium); }
   .fh-rows__end > svg { inline-size: 0.8125rem; block-size: 0.8125rem; color: var(--fh-color-muted); }
   .fh-rows[data-fh-size="sm"] .fh-rows__row { min-block-size: 2.5rem; }
+  .fh-rows__row[data-fh-off] > :is(svg, .fh-rows__words) { opacity: 0.55; }
+  .fh-rows__row[data-fh-off] > .fh-rows__end { color: var(--fh-color-muted); }
+  .fh-rows__row:has(> .fh-rows__end > fieldset) { flex-wrap: wrap; row-gap: var(--fh-space-2); padding-block: var(--fh-space-2); }
+  .fh-rows__row:has(> .fh-rows__end > fieldset) > .fh-rows__words { flex-basis: 6.5rem; }
+  .fh-rows__end:has(> fieldset) { min-inline-size: 0; max-inline-size: 100%; }
+  .fh-rows__go { position: relative; display: inline-flex; align-items: center; gap: var(--fh-space-3); flex: none; margin-inline-start: auto; min-block-size: 2rem; padding: 0; border: 0; border-radius: var(--fh-radius-control); background: none; color: inherit; font: var(--fh-weight-semibold) var(--fh-text-sm) / 1.3 var(--fh-font-sans); text-align: end; cursor: pointer; }
+  .fh-rows__go > svg { color: var(--fh-color-muted); }
+  .fh-rows__go:hover > svg { color: var(--fh-color-text); }
+  .fh-rows__go:focus-visible { outline: var(--fh-focus-width) solid var(--fh-focus-color); outline-offset: var(--fh-focus-offset); }
 }

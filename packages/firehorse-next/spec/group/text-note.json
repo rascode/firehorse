@@ -1,0 +1,18 @@
+{
+  "id": "text-note",
+  "code": "TXN",
+  "level": "group",
+  "name": "Text note",
+  "plain": "A text message as the person gets it, and when it went. Example: \"I am live and just answered my first message.\" Tuesday, 9:05 AM.",
+  "agent": "React: <TextNote from text when />. Texts are only for things that cannot wait. Say who writes; an agent says it is an AI agent the first time.",
+  "a11y": {
+    "grouping-label": "The writer, the words, then the time.",
+    "keyboard-order": "It never takes focus.",
+    "error-association": "No errors: nothing here is typed."
+  },
+  "classes": [
+    "fh-text-note"
+  ],
+  "tokens": {},
+  "css": "src/group/text-note.css"
+}

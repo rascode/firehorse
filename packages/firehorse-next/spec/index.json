@@ -107,7 +107,8 @@
       "bar-code",
       "medal",
       "type-tag",
-      "data-chip"
+      "data-chip",
+      "years-bar"
     ],
     "group": [
       "choice-group",
@@ -143,7 +144,13 @@
       "relations",
       "code-lines",
       "manifest",
-      "file-list"
+      "file-list",
+      "voice-bar",
+      "skill-groups",
+      "bar-list",
+      "type-sample",
+      "payment-progress",
+      "text-note"
     ],
     "component": [
       "sidebar",
@@ -227,7 +234,17 @@
       "connector",
       "operations",
       "brief",
-      "code-card"
+      "code-card",
+      "dot-timeline",
+      "session-log",
+      "persona",
+      "review",
+      "post",
+      "search-preview",
+      "file-tile",
+      "invoice",
+      "letter",
+      "snag"
     ],
     "section": [
       "app-shell",

@@ -1,0 +1,7 @@
+@layer fh.component {
+  .fh-snag { display: flex; flex-direction: column; gap: var(--fh-space-3); min-inline-size: 0; padding: var(--fh-space-4) var(--fh-space-3) var(--fh-space-3); border-radius: var(--fh-radius-card); background: var(--fh-color-raised); font: var(--fh-text-sm) / 1.45 var(--fh-font-sans); color: var(--fh-color-text); }
+  .fh-snag > header { display: flex; align-items: center; gap: var(--fh-space-3); padding-inline: var(--fh-space-2); }
+  .fh-snag h3 { flex: 1; margin: 0; font: var(--fh-weight-head) var(--fh-text-lg) / 1.2 var(--fh-font-head); letter-spacing: var(--fh-tracking-title); }
+  .fh-snag > p { margin: 0; padding-inline: var(--fh-space-2); color: var(--fh-color-muted); text-wrap: pretty; }
+  .fh-snag__rows { flex: 1; padding-inline: var(--fh-space-4); border-radius: var(--fh-radius-inner); background: var(--fh-color-surface); }
+}

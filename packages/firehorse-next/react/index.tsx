@@ -233,8 +233,8 @@ export function DataLine({ items }: { items: Fact[] }) {
 export function Facts({ items, plain }: { items: (Fact & { name: string })[]; /** The value says enough by itself, such as "Claude Opus": its name is only read aloud. */ plain?: boolean }) {
   return <ul className="fh-facts" data-fh-look={plain ? "plain" : undefined}>{items.map((i) => <li key={i.name} data-fh-tone={i.tone}>{i.logo ? <Logo name={i.name} src={i.logo} size="sm" look="mark" quiet /> : <Icon name={i.icon} />}<span className={plain ? "fh-sr-only" : "fh-facts__name"}>{i.name}</span><span className="fh-facts__value">{i.value}</span></li>)}</ul>;
 }
-export function SettingRows({ items, size, cols }: { /** Side by side on a wide page, for a long list of short facts. */ cols?: 4; items: { icon: IconName; tone?: Tone; title: string; sub?: string; end?: ReactNode }[]; size?: "sm" }) {
-  return <ul className="fh-rows" data-fh-size={size} data-fh-cols={cols}>{items.map((i) => <li className="fh-rows__row" key={i.title} data-fh-tone={i.tone}><Icon name={i.icon} /><span className="fh-rows__words"><span className="fh-rows__title">{i.title}</span>{i.sub && <span className="fh-rows__sub">{i.sub}</span>}</span>{i.end && <span className="fh-rows__end">{i.end}</span>}</li>)}</ul>;
+export function SettingRows({ items, size, cols }: { /** Side by side on a wide page, for a long list of short facts. */ cols?: 4; items: { icon: IconName; tone?: Tone; title: string; sub?: string; end?: ReactNode; /** What it is set to. With onPress the row opens it. */ value?: string; onPress?: () => void; /** A setting this service does not have: it stays in view, steps back and says why. */ off?: string }[]; size?: "sm" }) {
+  return <ul className="fh-rows" data-fh-size={size} data-fh-cols={cols}>{items.map((i) => <li className="fh-rows__row" key={i.title} data-fh-tone={i.tone} data-fh-off={i.off ? "" : undefined}><Icon name={i.icon} /><span className="fh-rows__words"><span className="fh-rows__title">{i.title}</span>{i.sub && <span className="fh-rows__sub">{i.sub}</span>}</span>{i.off ? <span className="fh-rows__end">{i.off}</span> : i.onPress ? <button type="button" className="fh-rows__go" aria-label={`Change ${i.title}${i.value ? `, now ${i.value}` : ""}`} onClick={i.onPress}>{i.value}<Icon name="right" size="sm" /></button> : (i.end || i.value) && <span className="fh-rows__end">{i.value}{i.end}</span>}</li>)}</ul>;
 }
 export type TitleBarProps = { title: string; /** Who it is about, in place of the icon: an agent with the person it works for. */ person?: Who; sub?: string; icon?: IconName; tone?: Tone; logo?: Omit<LogoProps, "name">; count?: number; end?: ReactNode; level?: 2 | 3; id?: string };
 export function TitleBar({ person, title, sub, icon, tone, logo, count, end, level = 3, id }: TitleBarProps) {
@@ -322,8 +322,8 @@ export function Card({ id, bar, photo, sum, size, children, actions }: { id: str
     </article>
   );
 }
-/** gray: the inset block. flush: the same with no padding, for a chart. quote: a sentence. plain: no block at all. */
-export function CardBlock({ children, look = "gray" }: { children: ReactNode; look?: "gray" | "flush" | "quote" | "plain" }) {
+/** gray: the inset block. flush: the same with no padding, for a chart. quote: a sentence. plain: no block at all. bare: the room of a block for pieces that bring their own, such as an invoice. */
+export function CardBlock({ children, look = "gray" }: { children: ReactNode; look?: "gray" | "flush" | "quote" | "plain" | "bare" }) {
   return look === "plain" ? <div className="fh-card__plain">{children}</div> : <div className="fh-card__block" data-fh-look={look === "gray" ? undefined : look}>{children}</div>;
 }
 export type AgentCardProps = {

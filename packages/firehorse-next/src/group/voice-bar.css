@@ -1,0 +1,12 @@
+@layer fh.group {
+  .fh-voice-bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--fh-space-2); font: var(--fh-text-sm) / 1.35 var(--fh-font-sans); color: var(--fh-color-text); }
+  .fh-voice-bar__sound { flex: 1 1 24rem; display: flex; align-items: center; gap: var(--fh-space-4); box-sizing: border-box; min-inline-size: 0; min-block-size: 4rem; padding: var(--fh-space-3); border-radius: var(--fh-radius-inner); background: color-mix(in oklab, var(--fh-color-violet) 14%, var(--fh-color-raised)); }
+  .fh-voice-bar__sound > :nth-child(2) { flex: 1; max-inline-size: 22rem; justify-content: space-between; }
+  .fh-voice-bar__play { flex: none; display: grid; place-items: center; inline-size: 2rem; block-size: 2rem; padding: 0; border: 0; border-radius: 50%; background: var(--fh-color-violet); color: var(--fh-color-bg); cursor: pointer; }
+  .fh-voice-bar__play:focus-visible { outline: var(--fh-focus-width) solid var(--fh-focus-color); outline-offset: var(--fh-focus-offset); }
+  .fh-voice-bar__sound p { display: grid; margin: 0; min-inline-size: 9rem; }
+  .fh-voice-bar__sound p > span { font-size: var(--fh-text-xs); color: var(--fh-color-muted); }
+  @media (max-width: 40rem) { .fh-voice-bar__sound { flex-wrap: wrap; } .fh-voice-bar__sound p { order: 1; } }
+  @media (pointer: coarse) { .fh-voice-bar__sound > :nth-child(2) { flex: 1; max-inline-size: 22rem; justify-content: space-between; }
+  .fh-voice-bar__play { inline-size: var(--fh-target-comfort); block-size: var(--fh-target-comfort); } }
+}

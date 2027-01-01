@@ -1,0 +1,18 @@
+{
+  "id": "payment-progress",
+  "code": "PYP",
+  "level": "group",
+  "name": "Payment progress",
+  "plain": "How much of an agreed price has been paid, and whether it is on time. Example: $3,300 of $4,470, 2 of 3 invoices paid, on time.",
+  "agent": "React: <PaymentProgress paid=\"$3,300\" of=\"$4,470\" percent={74} note=\"2 of 3 invoices paid\" state=\"On time\" stateTone=\"green\" />, on a proposal or an agreement.",
+  "a11y": {
+    "grouping-label": "The bar says what was paid of what.",
+    "keyboard-order": "It never takes focus.",
+    "error-association": "No errors: nothing here is typed."
+  },
+  "classes": [
+    "fh-payment-progress"
+  ],
+  "tokens": {},
+  "css": "src/group/payment-progress.css"
+}

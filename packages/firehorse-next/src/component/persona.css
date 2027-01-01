@@ -1,0 +1,21 @@
+@layer fh.component {
+  .fh-persona { container-type: inline-size; }
+  .fh-persona { display: grid; grid-template-columns: 0.55fr 1.2fr 0.65fr; gap: var(--fh-space-2); min-inline-size: 0; font: var(--fh-text-md) / 1.55 var(--fh-font-sans); color: var(--fh-color-text); }
+  .fh-persona__photo { inline-size: 100%; block-size: 100%; min-block-size: 12rem; max-block-size: 16rem; border-radius: var(--fh-radius-inner); object-fit: cover; object-position: 50% 20%; }
+  .fh-persona__words, .fh-persona__facts { box-sizing: border-box; min-inline-size: 0; padding: var(--fh-space-4) var(--fh-space-5); border-radius: var(--fh-radius-inner); background: var(--fh-color-raised); }
+  .fh-persona__facts { display: grid; align-items: center; padding-block: var(--fh-space-2); }
+  .fh-persona__words { display: flex; flex-direction: column; }
+  .fh-persona__words > header { display: flex; flex-wrap: wrap; align-items: center; gap: var(--fh-space-1) var(--fh-space-3); }
+  .fh-persona__words > header > :last-child:not(h3, .fh-persona__handle) { margin-inline-start: auto; }
+  .fh-persona h3 { margin: 0; font: var(--fh-weight-head) var(--fh-text-xl) / 1.15 var(--fh-font-head); letter-spacing: var(--fh-tracking-title); }
+  .fh-persona__facts li > span:last-child { display: inline-flex; align-items: center; gap: var(--fh-space-2); }
+  .fh-persona__handle { display: inline-flex; align-items: center; gap: 0.4375rem; font-weight: var(--fh-weight-medium); }
+  .fh-persona__handle > img { inline-size: 1.125rem; block-size: 1.125rem; object-fit: contain; }
+  .fh-persona__handle > a { color: inherit; text-decoration: none; }
+  .fh-persona__handle > a:hover { text-decoration: underline; }
+  .fh-persona__words p { margin: 0; }
+  .fh-persona__words > .fh-persona__role { margin-block-end: var(--fh-space-3); font-size: var(--fh-text-sm); color: var(--fh-color-muted); }
+  .fh-persona__words > :last-child:not(p) { margin-block-start: auto; padding-block-start: var(--fh-space-4); }
+  @media (max-width: 64rem) { .fh-persona { grid-template-columns: 0.6fr 1fr; } .fh-persona__facts { grid-column: 1 / -1; } }
+  @media (max-width: 40rem) { .fh-persona { grid-template-columns: minmax(0, 1fr); } }
+}

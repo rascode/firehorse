@@ -1285,6 +1285,108 @@
       "name": "file-list",
       "plain": "File list",
       "aliases": []
+    },
+    "VBR": {
+      "kind": "unit",
+      "name": "voice-bar",
+      "plain": "Voice bar",
+      "aliases": []
+    },
+    "DTM": {
+      "kind": "unit",
+      "name": "dot-timeline",
+      "plain": "Dot timeline",
+      "aliases": []
+    },
+    "SLG": {
+      "kind": "unit",
+      "name": "session-log",
+      "plain": "Session log",
+      "aliases": []
+    },
+    "PRS": {
+      "kind": "unit",
+      "name": "persona",
+      "plain": "Persona",
+      "aliases": []
+    },
+    "SGP": {
+      "kind": "unit",
+      "name": "skill-groups",
+      "plain": "Skill groups",
+      "aliases": []
+    },
+    "YBR": {
+      "kind": "unit",
+      "name": "years-bar",
+      "plain": "Years bar",
+      "aliases": []
+    },
+    "BLS": {
+      "kind": "unit",
+      "name": "bar-list",
+      "plain": "Bar list",
+      "aliases": []
+    },
+    "RVW": {
+      "kind": "unit",
+      "name": "review",
+      "plain": "Review",
+      "aliases": []
+    },
+    "PTC": {
+      "kind": "unit",
+      "name": "post",
+      "plain": "Post",
+      "aliases": []
+    },
+    "SPV": {
+      "kind": "unit",
+      "name": "search-preview",
+      "plain": "Search preview",
+      "aliases": []
+    },
+    "TSP": {
+      "kind": "unit",
+      "name": "type-sample",
+      "plain": "Type sample",
+      "aliases": []
+    },
+    "FTL": {
+      "kind": "unit",
+      "name": "file-tile",
+      "plain": "File tile",
+      "aliases": []
+    },
+    "IVC": {
+      "kind": "unit",
+      "name": "invoice",
+      "plain": "Invoice lines",
+      "aliases": []
+    },
+    "PYP": {
+      "kind": "unit",
+      "name": "payment-progress",
+      "plain": "Payment progress",
+      "aliases": []
+    },
+    "LTR": {
+      "kind": "unit",
+      "name": "letter",
+      "plain": "Letter",
+      "aliases": []
+    },
+    "TXN": {
+      "kind": "unit",
+      "name": "text-note",
+      "plain": "Text note",
+      "aliases": []
+    },
+    "SNG": {
+      "kind": "unit",
+      "name": "snag",
+      "plain": "Snag card",
+      "aliases": []
     }
   },
   "units": {
@@ -2444,6 +2546,108 @@
       "family": "file-list",
       "level": "group",
       "class": "fh-file-list",
+      "accepts": {}
+    },
+    "VBR": {
+      "family": "voice-bar",
+      "level": "group",
+      "class": "fh-voice-bar",
+      "accepts": {}
+    },
+    "DTM": {
+      "family": "dot-timeline",
+      "level": "component",
+      "class": "fh-dot-timeline",
+      "accepts": {}
+    },
+    "SLG": {
+      "family": "session-log",
+      "level": "component",
+      "class": "fh-session-log",
+      "accepts": {}
+    },
+    "PRS": {
+      "family": "persona",
+      "level": "component",
+      "class": "fh-persona",
+      "accepts": {}
+    },
+    "SGP": {
+      "family": "skill-groups",
+      "level": "group",
+      "class": "fh-skill-groups",
+      "accepts": {}
+    },
+    "YBR": {
+      "family": "years-bar",
+      "level": "element",
+      "class": "fh-years-bar",
+      "accepts": {}
+    },
+    "BLS": {
+      "family": "bar-list",
+      "level": "group",
+      "class": "fh-bar-list",
+      "accepts": {}
+    },
+    "RVW": {
+      "family": "review",
+      "level": "component",
+      "class": "fh-review",
+      "accepts": {}
+    },
+    "PTC": {
+      "family": "post",
+      "level": "component",
+      "class": "fh-post",
+      "accepts": {}
+    },
+    "SPV": {
+      "family": "search-preview",
+      "level": "component",
+      "class": "fh-search-preview",
+      "accepts": {}
+    },
+    "TSP": {
+      "family": "type-sample",
+      "level": "group",
+      "class": "fh-type-sample",
+      "accepts": {}
+    },
+    "FTL": {
+      "family": "file-tile",
+      "level": "component",
+      "class": "fh-file-tile",
+      "accepts": {}
+    },
+    "IVC": {
+      "family": "invoice",
+      "level": "component",
+      "class": "fh-invoice",
+      "accepts": {}
+    },
+    "PYP": {
+      "family": "payment-progress",
+      "level": "group",
+      "class": "fh-payment-progress",
+      "accepts": {}
+    },
+    "LTR": {
+      "family": "letter",
+      "level": "component",
+      "class": "fh-letter",
+      "accepts": {}
+    },
+    "TXN": {
+      "family": "text-note",
+      "level": "group",
+      "class": "fh-text-note",
+      "accepts": {}
+    },
+    "SNG": {
+      "family": "snag",
+      "level": "component",
+      "class": "fh-snag",
       "accepts": {}
     }
   }

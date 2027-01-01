@@ -1,0 +1,3 @@
+@layer fh.component {
+  .fh-review { margin: 0; padding: var(--fh-space-4); border-radius: var(--fh-radius-inner); background: var(--fh-color-surface); font: var(--fh-text-md) / 1.55 var(--fh-font-sans); color: var(--fh-color-text); text-wrap: pretty; }
+}

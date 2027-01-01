@@ -568,3 +568,54 @@ No version, size, shape, tone or option codes. Write `data-code="MNF"`.
 
 ## FLS File list (group, class fh-file-list)
 No version, size, shape, tone or option codes. Write `data-code="FLS"`.
+
+## VBR Voice bar (group, class fh-voice-bar)
+No version, size, shape, tone or option codes. Write `data-code="VBR"`.
+
+## DTM Dot timeline (component, class fh-dot-timeline)
+No version, size, shape, tone or option codes. Write `data-code="DTM"`.
+
+## SLG Session log (component, class fh-session-log)
+No version, size, shape, tone or option codes. Write `data-code="SLG"`.
+
+## PRS Persona (component, class fh-persona)
+No version, size, shape, tone or option codes. Write `data-code="PRS"`.
+
+## SGP Skill groups (group, class fh-skill-groups)
+No version, size, shape, tone or option codes. Write `data-code="SGP"`.
+
+## YBR Years bar (element, class fh-years-bar)
+No version, size, shape, tone or option codes. Write `data-code="YBR"`.
+
+## BLS Bar list (group, class fh-bar-list)
+No version, size, shape, tone or option codes. Write `data-code="BLS"`.
+
+## RVW Review (component, class fh-review)
+No version, size, shape, tone or option codes. Write `data-code="RVW"`.
+
+## PTC Post (component, class fh-post)
+No version, size, shape, tone or option codes. Write `data-code="PTC"`.
+
+## SPV Search preview (component, class fh-search-preview)
+No version, size, shape, tone or option codes. Write `data-code="SPV"`.
+
+## TSP Type sample (group, class fh-type-sample)
+No version, size, shape, tone or option codes. Write `data-code="TSP"`.
+
+## FTL File tile (component, class fh-file-tile)
+No version, size, shape, tone or option codes. Write `data-code="FTL"`.
+
+## IVC Invoice lines (component, class fh-invoice)
+No version, size, shape, tone or option codes. Write `data-code="IVC"`.
+
+## PYP Payment progress (group, class fh-payment-progress)
+No version, size, shape, tone or option codes. Write `data-code="PYP"`.
+
+## LTR Letter (component, class fh-letter)
+No version, size, shape, tone or option codes. Write `data-code="LTR"`.
+
+## TXN Text note (group, class fh-text-note)
+No version, size, shape, tone or option codes. Write `data-code="TXN"`.
+
+## SNG Snag card (component, class fh-snag)
+No version, size, shape, tone or option codes. Write `data-code="SNG"`.

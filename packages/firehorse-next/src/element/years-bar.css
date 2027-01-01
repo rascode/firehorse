@@ -1,0 +1,7 @@
+@layer fh.element {
+  .fh-years-bar { display: flex; align-items: center; gap: var(--fh-space-3); min-inline-size: 11rem; font: var(--fh-text-sm) / 1.3 var(--fh-font-sans); white-space: nowrap; color: var(--fh-color-muted); }
+  .fh-years-bar strong { font-weight: var(--fh-weight-semibold); color: var(--fh-color-text); }
+  .fh-years-bar > :last-child { min-inline-size: 5.5rem; }
+  .fh-years-bar__line { position: relative; flex: 1; min-inline-size: 5rem; block-size: var(--fh-progress-size); border-radius: var(--fh-radius-pill); background: var(--fh-color-hairline); overflow: hidden; }
+  .fh-years-bar__line > i { position: absolute; inset-block: 0; border-radius: inherit; background: var(--fh-tone, var(--fh-color-sky)); }
+}

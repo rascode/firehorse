@@ -1,0 +1,18 @@
+{
+  "id": "bar-list",
+  "code": "BLS",
+  "level": "group",
+  "name": "Bar list",
+  "plain": "Words, a bar and a number, so a list can be compared at a glance. Example: where people found you, \"Search\" 1,240 and \"Maps\" 520.",
+  "agent": "React: <BarList label tone items={[{ name, sub: \"up 12%\", value: 1240 }]} />, longest first, one color for the whole list. Five or six rows. For stars, give every row, with 5 first.",
+  "a11y": {
+    "grouping-label": "label names the list; each bar says its number.",
+    "keyboard-order": "It never takes focus.",
+    "error-association": "No errors: nothing here is typed."
+  },
+  "classes": [
+    "fh-bar-list"
+  ],
+  "tokens": {},
+  "css": "src/group/bar-list.css"
+}

@@ -1,0 +1,7 @@
+@layer fh.group {
+  .fh-payment-progress { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--fh-space-2); padding: var(--fh-space-3) var(--fh-space-4) var(--fh-space-4); border-radius: var(--fh-radius-inner); background: var(--fh-color-surface); font: var(--fh-text-sm) / 1.35 var(--fh-font-sans); color: var(--fh-color-text); }
+  .fh-payment-progress > strong { font-weight: var(--fh-weight-semibold); }
+  .fh-payment-progress > span:not([class]) { color: var(--fh-color-muted); }
+  .fh-payment-progress > :nth-child(2) { justify-self: end; }
+  .fh-payment-progress > :last-child { grid-column: 1 / -1; }
+}

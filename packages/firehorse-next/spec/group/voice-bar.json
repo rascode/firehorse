@@ -1,0 +1,20 @@
+{
+  "id": "voice-bar",
+  "code": "VBR",
+  "level": "group",
+  "name": "Voice bar",
+  "plain": "Plays the voice you are setting and shows the words it says. Example: \"Warm\", with \"Good day. Two things need you.\"",
+  "agent": "React: <VoiceBar name=\"Warm\" says=\"…\" onPlay actions={<Button>Save</Button>} />, above the voice settings. Use <SettingRows> with value and onPress for what it is set to, off for a setting the service lacks, and <SliderRows> for how it sounds. Never name a service as if it were the setting.",
+  "a11y": {
+    "grouping-label": "The play button says which voice it plays.",
+    "keyboard-order": "Play, then the buttons.",
+    "error-association": "No errors: nothing here is typed."
+  },
+  "classes": [
+    "fh-voice-bar",
+    "fh-voice-bar__play",
+    "fh-voice-bar__sound"
+  ],
+  "tokens": {},
+  "css": "src/group/voice-bar.css"
+}
