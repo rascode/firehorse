@@ -130,6 +130,21 @@
       "--fh-font-sans": "\"Inter Tight\", \"Inter\", ui-sans-serif, system-ui, sans-serif",
       "--fh-weight-head": "800",
       "--fh-tracking-title": "-0.05em"
+    },
+    "letter": {
+      "--fh-font-head": "\"Newsreader\", Georgia, serif",
+      "--fh-font-sans": "\"Source Sans 3\", system-ui, sans-serif",
+      "--fh-weight-head": "600",
+      "--fh-label-case": "none",
+      "--fh-tracking-title": "-0.02em",
+      "--fh-tracking-display": "-0.02em"
+    },
+    "portrait": {
+      "--fh-font-head": "\"Bricolage Grotesque\", system-ui, sans-serif",
+      "--fh-font-sans": "\"Figtree\", system-ui, sans-serif",
+      "--fh-weight-head": "700",
+      "--fh-label-case": "none",
+      "--fh-tracking-display": "-0.03em"
     }
   }
 }

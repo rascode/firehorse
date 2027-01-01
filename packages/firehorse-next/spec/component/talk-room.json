@@ -1,0 +1,24 @@
+{
+  "id": "talk-room",
+  "code": "TRM",
+  "level": "component",
+  "name": "Talk room",
+  "plain": "The talk that opens over a website page. On a wide page it grows out of what was pressed. On a phone it fills the screen: X ends it, and the arrow or a swipe down folds it into a bar at the bottom that keeps the talk. Example: a visitor folds the talk, reads the prices, and taps \"Tap to carry on\".",
+  "agent": "React: <TalkRoom {...chat props} folded=\"Tap to carry on\" onEnd={…}>{(open) => <ChatDock … onPress={open} />}</TalkRoom>. One on a page. onEnd clears the turns, because X ends the talk. Inside Helm use TalkPanel.",
+  "a11y": {
+    "name": "The dialog is named \"Talk with Maya\".",
+    "role": "Native dialog, and a bar with two buttons when folded.",
+    "keyboard": "Escape folds it on a phone and closes it on a wide page. The fold and end buttons are 44px.",
+    "focus-management": "Focus goes into the dialog when it opens and back to what opened it when it closes.",
+    "live-updates": "New messages are announced politely by the chat inside."
+  },
+  "classes": [
+    "fh-talk-room",
+    "fh-talk-room__bar",
+    "fh-talk-room__carry",
+    "fh-talk-room__end",
+    "fh-talk-room__grip"
+  ],
+  "tokens": {},
+  "css": "src/component/talk-room.css"
+}

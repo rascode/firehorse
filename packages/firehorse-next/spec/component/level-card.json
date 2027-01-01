@@ -1,0 +1,26 @@
+{
+  "id": "level-card",
+  "code": "LVL",
+  "level": "component",
+  "name": "Level card",
+  "plain": "One step of a ladder of offers, on a dark card: its medal, name, line, price, how far the level goes, and two rows filled with its own color. Example: \"Level three, $2,400\" with five of eight steps done and blue rows.",
+  "agent": "React: <LevelCard id fill=\"sky\" title text price picture={…} done={{ value: 5, of: 8, label: \"5 of 8 stations\" }} rows={[…]} />. `picture` is an image kept with the page, or a <Seal>. Side by side, each level has its own color. Lay them out with <Shelf cols={6}>.",
+  "a11y": {
+    "name": "An article named by its heading.",
+    "role": "Native article, heading, progress and list.",
+    "keyboard": "Only its row actions are stops.",
+    "focus-management": "Focus stays where it is.",
+    "live-updates": "Nothing here updates while the page is open."
+  },
+  "classes": [
+    "fh-level-card",
+    "fh-level-card__art",
+    "fh-level-card__cost",
+    "fh-level-card__rows",
+    "fh-level-card__text",
+    "fh-level-card__title",
+    "fh-level-card__words"
+  ],
+  "tokens": {},
+  "css": "src/component/level-card.css"
+}

@@ -236,10 +236,10 @@ export function Facts({ items, plain }: { items: (Fact & { name: string })[]; /*
 export function SettingRows({ items, size, cols }: { /** Side by side on a wide page, for a long list of short facts. */ cols?: 4; items: { icon: IconName; tone?: Tone; title: string; sub?: string; end?: ReactNode }[]; size?: "sm" }) {
   return <ul className="fh-rows" data-fh-size={size} data-fh-cols={cols}>{items.map((i) => <li className="fh-rows__row" key={i.title} data-fh-tone={i.tone}><Icon name={i.icon} /><span className="fh-rows__words"><span className="fh-rows__title">{i.title}</span>{i.sub && <span className="fh-rows__sub">{i.sub}</span>}</span>{i.end && <span className="fh-rows__end">{i.end}</span>}</li>)}</ul>;
 }
-export type TitleBarProps = { title: string; sub?: string; icon?: IconName; tone?: Tone; logo?: Omit<LogoProps, "name">; count?: number; end?: ReactNode; level?: 2 | 3; id?: string };
-export function TitleBar({ title, sub, icon, tone, logo, count, end, level = 3, id }: TitleBarProps) {
+export type TitleBarProps = { title: string; /** Who it is about, in place of the icon: an agent with the person it works for. */ person?: Who; sub?: string; icon?: IconName; tone?: Tone; logo?: Omit<LogoProps, "name">; count?: number; end?: ReactNode; level?: 2 | 3; id?: string };
+export function TitleBar({ person, title, sub, icon, tone, logo, count, end, level = 3, id }: TitleBarProps) {
   const H = `h${level}` as "h2" | "h3";
-  return <div className="fh-title-bar">{icon && <Icon size="lg" name={icon} tone={tone} />}{logo && <Logo {...logo} name={title} quiet />}<div className="fh-title-bar__words"><H className="fh-title-bar__title" id={id}>{title}{count !== undefined && <Count>{count}</Count>}</H>{sub && <p className="fh-title-bar__sub">{sub}</p>}</div>{end && <div className="fh-title-bar__end">{end}</div>}</div>;
+  return <div className="fh-title-bar">{person && <Avatar {...person} status={undefined} shape="square" size="lg" quiet />}{icon && <Icon size="lg" name={icon} tone={tone} />}{logo && <Logo {...logo} name={title} quiet />}<div className="fh-title-bar__words"><H className="fh-title-bar__title" id={id}>{title}{count !== undefined && <Count>{count}</Count>}</H>{sub && <p className="fh-title-bar__sub">{sub}</p>}</div>{end && <div className="fh-title-bar__end">{end}</div>}</div>;
 }
 export function ShareBar({ parts, label }: { parts: { name: string; share: number; value: string; sub?: string; person?: Person }[]; label: string }) {
   return (
@@ -294,7 +294,7 @@ export type LeadCardProps = {
   /** Text, or what stands in its place while it loads or when it is not known. A zero is an answer: write "0". */ figure: string | "loading" | { unknown: string };
   label?: string; progress?: { value: number; max?: number; label: string }; chart?: ReactNode; rows?: LeadRow[];
 };
-const CardRows = ({ rows }: { rows: LeadRow[] }) => <ul className="fh-card__rows">{rows.map((r, n) => <li className="fh-card__row" key={`${n}-${r.text}`}>{r.tick && <Checkbox label={r.tick.label} shape="round" showLabel={false} onChange={r.tick.onChange} />}{r.who && <Avatar {...r.who} status={undefined} size="sm" shape="square" />}{r.logo ? <Logo name={r.text} src={r.logo} size="xs" quiet /> : r.icon && <Icon name={r.icon} tone={r.tone} />}{r.href ? <a className="fh-card__row-text" href={r.href}>{r.text}</a> : <span className="fh-card__row-text">{r.text}</span>}{r.meta && <span className="fh-card__row-meta" data-fh-late={r.late ? "" : undefined}>{r.meta}</span>}{r.action}</li>)}</ul>;
+export const CardRows = ({ rows }: { rows: LeadRow[] }) => <ul className="fh-card__rows">{rows.map((r, n) => <li className="fh-card__row" key={`${n}-${r.text}`}>{r.tick && <Checkbox label={r.tick.label} shape="round" showLabel={false} onChange={r.tick.onChange} />}{r.who && <Avatar {...r.who} status={undefined} size="sm" shape="square" />}{r.logo ? <Logo name={r.text} src={r.logo} size="xs" quiet /> : r.icon && <Icon name={r.icon} tone={r.tone} />}{r.href ? <a className="fh-card__row-text" href={r.href}>{r.text}</a> : <span className="fh-card__row-text">{r.text}</span>}{r.meta && <span className="fh-card__row-meta" data-fh-late={r.late ? "" : undefined}>{r.meta}</span>}{r.action}</li>)}</ul>;
 export function LeadCard({ id, title, sub, person, icon, tone, figure, label, progress, chart, rows }: LeadCardProps) {
   return (
     <article className="fh-card" data-fh-tone={tone} aria-labelledby={id}>
@@ -383,6 +383,16 @@ export function MomentCard({ id, photo, drawing, tone, badge, kind, title, text,
     <article className="fh-card" data-fh-version="moment" aria-labelledby={id}>
       {photo && <div className="fh-card__wide"><img src={photo} alt="" />{badge}</div>}
       <div className="fh-card__body">{!photo && <div className="fh-card__headline">{drawing && <Drawing name={drawing} tone={tone} size="sm" />}{badge}</div>}<p className="fh-card__kind">{kind}</p><h3 className="fh-card__title" id={id}>{title}</h3>{text && <p className="fh-card__sub">{text}</p>}</div>
+      <CardRows rows={rows} />
+    </article>
+  );
+}
+/** Something for sale with a face: a large photo, what it does, its price and two rows. */
+export function OfferCard({ id, photo, state, stateTone, title, text, price, period, href, rows }: { id: string; photo: string; /** On the photo, such as "On the shelf". */ state?: string; stateTone?: BadgeProps["tone"]; title: string; text: string; price: string; period: string; href?: string; rows: LeadRow[] }) {
+  return (
+    <article className="fh-card" data-fh-version="moment" aria-labelledby={id}>
+      <div className="fh-card__wide" data-fh-tall=""><img src={photo} alt="" />{state && <Badge look="photo" tone={stateTone}>{state}</Badge>}</div>
+      <div className="fh-card__body"><h3 className="fh-card__title" id={id}>{href ? <a href={href}>{title}</a> : title}</h3><p className="fh-card__sub">{text}</p><p className="fh-card__cost"><span className="fh-card__price">{price}</span><span className="fh-card__period">{period}</span></p></div>
       <CardRows rows={rows} />
     </article>
   );

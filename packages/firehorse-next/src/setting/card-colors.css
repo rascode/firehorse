@@ -21,5 +21,5 @@
     --fh-color-float: color-mix(in oklab, var(--_on) 18%, var(--fh-fill)); --fh-tone: var(--_on); --fh-focus-color: var(--_on);
   }
   [data-fh-fill="amber"] { color-scheme: light; --_on: var(--fh-on-fill-dark); --fh-color-bg: var(--fh-on-fill-light); }
-  [data-fh-fill] [data-fh-tone] { --fh-tone: var(--fh-color-text); }
+  [data-fh-fill] [data-fh-tone]:not([data-fh-fill] [data-fh-theme] *) { --fh-tone: var(--fh-color-text); }
 }

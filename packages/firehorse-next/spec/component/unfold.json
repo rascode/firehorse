@@ -1,0 +1,21 @@
+{
+  "id": "unfold",
+  "code": "UNF",
+  "level": "component",
+  "name": "Unfolding rows",
+  "plain": "Rows of cards that open from left to right, one after the other, as they scroll into view. Example: a product header opens first, then the three cards under it.",
+  "agent": "React: <Unfold><UnfoldRow>…cards…</UnfoldRow></Unfold>, or one <UnfoldRow>. Each child of a row is a piece. It plays once. With less motion asked for, or with no script, everything just stands there. Use it on one part of a page, not on all of it.",
+  "a11y": {
+    "name": "None of its own.",
+    "role": "A plain group.",
+    "keyboard": "The pieces are in the page from the start, so tabbing reaches them before they play.",
+    "focus-management": "A piece that gets focus shows at once.",
+    "live-updates": "Nothing here updates while the page is open."
+  },
+  "classes": [
+    "fh-unfold",
+    "fh-unfold__row"
+  ],
+  "tokens": {},
+  "css": "src/component/unfold.css"
+}

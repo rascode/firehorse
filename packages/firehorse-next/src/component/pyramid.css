@@ -1,0 +1,19 @@
+@layer fh.component {
+  .fh-pyramid { --_w: clamp(6.25rem, 16.4cqi, 14.75rem); display: flex; justify-content: center; align-items: flex-end; margin: 0; padding: 0; list-style: none; font-family: var(--fh-font-sans); }
+  .fh-pyramid__item { position: relative; z-index: calc(9 - var(--_k)); flex: none; inline-size: calc(var(--_w) * (1 - var(--_k) * 0.072)); block-size: calc(var(--_w) * (1.69 - var(--_k) * 0.195)); margin-inline: calc(var(--_w) * -0.0875); }
+  .fh-pyramid__photo { position: relative; display: block; block-size: 100%; overflow: clip; border-radius: clamp(var(--fh-radius-card), calc(var(--_w) * 0.11), 1.625rem); background: var(--fh-color-surface); box-shadow: 0 0 0 0.375rem var(--fh-color-bg); color: var(--fh-color-on-photo); text-decoration: none; }
+  .fh-pyramid__photo > img { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; object-position: 50% 20%; }
+  .fh-pyramid__photo::after { content: ""; position: absolute; inset: 55% 0 0; background: linear-gradient(transparent, var(--fh-color-photo-shade)); }
+  .fh-pyramid__words { position: absolute; z-index: 1; inset: auto 0 0.875rem; text-align: center; font-size: var(--fh-text-sm); line-height: 1.2; }
+  .fh-pyramid__words > strong { display: block; font: var(--fh-weight-head) calc(1.75rem - var(--_k) * 0.16rem) / 1.1 var(--fh-font-head); letter-spacing: var(--fh-tracking-title); }
+  .fh-pyramid__item[data-fh-side="left"] .fh-pyramid__words { inset-inline-end: calc(var(--_w) * 0.175); }
+  .fh-pyramid__item[data-fh-side="right"] .fh-pyramid__words { inset-inline-start: calc(var(--_w) * 0.175); }
+  .fh-pyramid__dot { position: absolute; z-index: 1; inset: 1rem auto auto 1rem; inline-size: 0.875rem; block-size: 0.875rem; border-radius: var(--fh-radius-pill); background: var(--fh-dot-green); box-shadow: 0 0 0 0.25rem var(--fh-color-photo-chip); }
+  .fh-pyramid__item:not([data-fh-side="left"]) .fh-pyramid__dot { inset-inline: auto 1rem; }
+  @container (max-width: 48rem) {
+    .fh-pyramid { --_w: clamp(5.5rem, 27.5cqi, 12rem); }
+    .fh-pyramid__item:nth-child(-n + 2):nth-last-child(n + 8), .fh-pyramid__item:nth-child(n + 8) { display: none; }
+    .fh-pyramid__item { inline-size: calc(var(--_w) * (1 - var(--_k) * 0.13)); block-size: calc(var(--_w) * (1.6 - var(--_k) * 0.25)); }
+    .fh-pyramid__words { font-size: 0; }
+  }
+}

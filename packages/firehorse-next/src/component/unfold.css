@@ -1,0 +1,15 @@
+@layer fh.component {
+  .fh-unfold { display: grid; gap: var(--fh-space-4); }
+  .fh-unfold__row { display: grid; grid-template-columns: var(--_cols, minmax(0, 1fr)); gap: var(--fh-space-3); align-items: start; }
+  .fh-unfold__row > * { transform-origin: 0 50%; min-inline-size: 0; }
+  @media (prefers-reduced-motion: no-preference) {
+    .fh-unfold__row[data-fh-wait] > *:not(:focus-within) { opacity: 0; }
+    .fh-unfold__row[data-fh-play] > * { animation: fh-unfold var(--fh-duration-unfold) var(--fh-ease-unfold) calc(var(--_n, 0) * var(--fh-duration-step)) backwards; }
+    .fh-unfold__row[data-fh-play] > :nth-child(2) { --_n: 1; }
+    .fh-unfold__row[data-fh-play] > :nth-child(3) { --_n: 2; }
+    .fh-unfold__row[data-fh-play] > :nth-child(4) { --_n: 3; }
+    .fh-unfold__row[data-fh-play] > :nth-child(n + 5) { --_n: 4; }
+  }
+  @keyframes fh-unfold { from { opacity: 0; transform: perspective(90rem) translate3d(-1.25rem, 0.75rem, 0) rotateY(-24deg); } 40% { opacity: 1; } }
+  @container (max-width: 48rem) { .fh-unfold__row { grid-template-columns: minmax(0, 1fr); } }
+}

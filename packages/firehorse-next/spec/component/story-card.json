@@ -1,0 +1,28 @@
+{
+  "id": "story-card",
+  "code": "STC",
+  "level": "component",
+  "name": "Story card",
+  "plain": "One whole card in a solid color: a large line drawing, a title, a line or two, and rows on a deeper shade. With a price it becomes a price card with a button. Example: a blue card with a drawn car, \"It's your car\", and the rows \"On the title: Your business\" and \"For how long: Always\".",
+  "agent": "React: <StoryCard id fill=\"blue\" drawing=\"car\" title text rows={[…]} />. Add `price` and `action` for a price card, `icon` before the title, `pick` for the one you point to, `step` for what the climb costs. Two to four rows; the same number on every card beside it. One color per card, no color twice in a row of cards. Lay them out with <Shelf>.",
+  "a11y": {
+    "name": "An article named by its heading.",
+    "role": "Native article, heading and list. The drawing is decoration and hidden.",
+    "keyboard": "Only its button and its row actions are stops.",
+    "focus-management": "Focus stays where it is.",
+    "live-updates": "Nothing here updates while the page is open."
+  },
+  "classes": [
+    "fh-story-card",
+    "fh-story-card__art",
+    "fh-story-card__cost",
+    "fh-story-card__pick",
+    "fh-story-card__rows",
+    "fh-story-card__step",
+    "fh-story-card__text",
+    "fh-story-card__title",
+    "fh-story-card__words"
+  ],
+  "tokens": {},
+  "css": "src/component/story-card.css"
+}

@@ -979,6 +979,102 @@
       "name": "slider-row",
       "plain": "Slider row",
       "aliases": []
+    },
+    "STC": {
+      "kind": "unit",
+      "name": "story-card",
+      "plain": "Story card",
+      "aliases": []
+    },
+    "LVL": {
+      "kind": "unit",
+      "name": "level-card",
+      "plain": "Level card",
+      "aliases": []
+    },
+    "CMP": {
+      "kind": "unit",
+      "name": "compare",
+      "plain": "Comparison table",
+      "aliases": []
+    },
+    "TSM": {
+      "kind": "unit",
+      "name": "testimonial",
+      "plain": "Testimonial",
+      "aliases": []
+    },
+    "ORS": {
+      "kind": "unit",
+      "name": "order-summary",
+      "plain": "Order summary",
+      "aliases": []
+    },
+    "SHF": {
+      "kind": "unit",
+      "name": "shelf",
+      "plain": "Shelf",
+      "aliases": []
+    },
+    "TPH": {
+      "kind": "unit",
+      "name": "talk-photos",
+      "plain": "Photos that open a talk",
+      "aliases": []
+    },
+    "TRM": {
+      "kind": "unit",
+      "name": "talk-room",
+      "plain": "Talk room",
+      "aliases": []
+    },
+    "TPN": {
+      "kind": "unit",
+      "name": "tone-panel",
+      "plain": "Tone panel",
+      "aliases": []
+    },
+    "MOS": {
+      "kind": "unit",
+      "name": "mosaic",
+      "plain": "Mosaic",
+      "aliases": []
+    },
+    "SCF": {
+      "kind": "unit",
+      "name": "screen-frame",
+      "plain": "Screen frame",
+      "aliases": []
+    },
+    "PYR": {
+      "kind": "unit",
+      "name": "pyramid",
+      "plain": "Portrait pyramid",
+      "aliases": []
+    },
+    "ACD": {
+      "kind": "unit",
+      "name": "access-card",
+      "plain": "Access card",
+      "aliases": []
+    },
+    "LKT": {
+      "kind": "unit",
+      "name": "linked-tables",
+      "plain": "Linked tables",
+      "aliases": []
+    },
+    "ASP": {
+      "kind": "unit",
+      "name": "ask-panel",
+      "plain": "Ask panel",
+      "aliases": []
+    },
+    "UNF": {
+      "kind": "unit",
+      "name": "unfold",
+      "plain": "Unfolding rows",
+      "aliases": []
     }
   },
   "units": {
@@ -1832,6 +1928,102 @@
       "family": "slider-row",
       "level": "group",
       "class": "fh-slider-row",
+      "accepts": {}
+    },
+    "STC": {
+      "family": "story-card",
+      "level": "component",
+      "class": "fh-story-card",
+      "accepts": {}
+    },
+    "LVL": {
+      "family": "level-card",
+      "level": "component",
+      "class": "fh-level-card",
+      "accepts": {}
+    },
+    "CMP": {
+      "family": "compare",
+      "level": "component",
+      "class": "fh-compare",
+      "accepts": {}
+    },
+    "TSM": {
+      "family": "testimonial",
+      "level": "component",
+      "class": "fh-testimonial",
+      "accepts": {}
+    },
+    "ORS": {
+      "family": "order-summary",
+      "level": "component",
+      "class": "fh-order-summary",
+      "accepts": {}
+    },
+    "SHF": {
+      "family": "shelf",
+      "level": "component",
+      "class": "fh-shelf",
+      "accepts": {}
+    },
+    "TPH": {
+      "family": "talk-photos",
+      "level": "component",
+      "class": "fh-talk-photos",
+      "accepts": {}
+    },
+    "TRM": {
+      "family": "talk-room",
+      "level": "component",
+      "class": "fh-talk-room",
+      "accepts": {}
+    },
+    "TPN": {
+      "family": "tone-panel",
+      "level": "component",
+      "class": "fh-tone-panel",
+      "accepts": {}
+    },
+    "MOS": {
+      "family": "mosaic",
+      "level": "component",
+      "class": "fh-mosaic",
+      "accepts": {}
+    },
+    "SCF": {
+      "family": "screen-frame",
+      "level": "component",
+      "class": "fh-screen-frame",
+      "accepts": {}
+    },
+    "PYR": {
+      "family": "pyramid",
+      "level": "component",
+      "class": "fh-pyramid",
+      "accepts": {}
+    },
+    "ACD": {
+      "family": "access-card",
+      "level": "component",
+      "class": "fh-access-card",
+      "accepts": {}
+    },
+    "LKT": {
+      "family": "linked-tables",
+      "level": "component",
+      "class": "fh-linked-tables",
+      "accepts": {}
+    },
+    "ASP": {
+      "family": "ask-panel",
+      "level": "component",
+      "class": "fh-ask-panel",
+      "accepts": {}
+    },
+    "UNF": {
+      "family": "unfold",
+      "level": "component",
+      "class": "fh-unfold",
       "accepts": {}
     }
   }

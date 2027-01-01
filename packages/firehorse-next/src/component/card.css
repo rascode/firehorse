@@ -32,6 +32,7 @@
   .fh-card__row-meta[data-fh-late] { color: var(--fh-color-red); }
   /* record card: a title bar, gray blocks and an action row, any number of blocks */
   .fh-card__bar { padding: var(--fh-space-4) var(--fh-space-4) 0; }
+  .fh-card__bar:last-child { padding-block-end: var(--fh-space-4); }
   .fh-card__block { margin: var(--fh-space-3) var(--fh-space-3) 0; padding: var(--fh-space-1) 0.875rem; border-radius: var(--fh-radius-inner); background: var(--fh-color-surface); --fh-avatar-ring: var(--fh-color-surface); }
   /* figures, a bar or words keep the same room above as beside them; a list brings its own */
   .fh-card__block:not([data-fh-look]):not(:has(> :is(ul, ol))) { padding-block: 0.875rem; }
@@ -90,6 +91,10 @@
   .fh-card__wide > img { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; object-position: 50% 35%; }
   .fh-card__wide > :not(img) { position: absolute; inset: var(--fh-space-3) auto auto var(--fh-space-3); }
   .fh-card[data-fh-version="moment"] .fh-card__headline { align-items: flex-start; margin-block-end: var(--fh-space-3); }
+  .fh-card__wide[data-fh-tall] { block-size: 14rem; margin: var(--fh-space-2) var(--fh-space-2) 0; border-radius: var(--fh-radius-inner); overflow: clip; }
+  .fh-card__wide[data-fh-tall] > img { object-position: 50% 20%; }
+  .fh-card__wide[data-fh-tall] > :not(img) { inset: var(--fh-space-3) var(--fh-space-3) auto auto; }
+  .fh-card__body > .fh-card__cost:last-child { margin-block-start: auto; padding-block-start: var(--fh-space-4); }
   .fh-card__kind { margin: 0 0 0.1875rem; font-size: var(--fh-text-xs); line-height: 1.35; color: var(--fh-color-muted); }
   .fh-card[data-fh-version="moment"] .fh-card__row { padding-inline: var(--fh-space-4); }
   .fh-card__under { margin-block-start: var(--fh-space-3); }

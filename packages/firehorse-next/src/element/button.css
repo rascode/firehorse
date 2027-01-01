@@ -34,4 +34,5 @@
   @media (pointer: coarse) { .fh-btn { min-block-size: var(--fh-target-comfort); } .fh-btn[data-fh-shape="round"] { min-inline-size: var(--fh-target-comfort); } }
   .fh-btn[data-fh-wide] { inline-size: 100%; }
   .fh-btn[data-fh-look="end"] { --_bg: var(--fh-color-red); --_fg: var(--fh-color-bg); }
+  .fh-btn[data-fh-wide]:has(> .fh-btn__go) { justify-content: space-between; }
 }

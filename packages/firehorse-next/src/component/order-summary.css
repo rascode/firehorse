@@ -1,0 +1,15 @@
+@layer fh.component {
+  .fh-order-summary { container-type: inline-size; box-sizing: border-box; display: flex; flex-direction: column; min-inline-size: 0; overflow: clip; border-radius: var(--fh-radius-card); background: var(--fh-color-raised); color: var(--fh-color-text); font-family: var(--fh-font-sans); }
+  .fh-order-summary__top { padding: var(--fh-space-4) var(--fh-space-4) 0; }
+  .fh-order-summary__lines { display: grid; gap: var(--fh-space-5); margin: var(--fh-space-4) var(--fh-space-3) 0; padding: var(--fh-space-4) 0.875rem; border-radius: var(--fh-radius-inner); background: var(--fh-color-surface); }
+  .fh-order-summary__line { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.1875rem var(--fh-space-4); font-size: var(--fh-text-md); line-height: 1.35; }
+  .fh-order-summary__name { font-weight: var(--fh-weight-medium); }
+  .fh-order-summary__value { margin: 0; font-weight: var(--fh-weight-semibold); font-variant-numeric: tabular-nums; text-align: end; }
+  .fh-order-summary__value[data-fh-tone="green"] { color: var(--fh-color-green); }
+  .fh-order-summary__sub { grid-column: 1 / -1; margin: 0; font-size: var(--fh-text-xs); color: var(--fh-color-muted); }
+  .fh-order-summary__due { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--fh-space-4); padding: var(--fh-space-5) 1.625rem 0; font-size: var(--fh-text-md); font-weight: var(--fh-weight-medium); line-height: 1; }
+  .fh-order-summary__due > strong { font: var(--fh-weight-head) var(--fh-text-3xl) / 0.86 var(--fh-font-head); letter-spacing: var(--fh-tracking-giant); font-variant-numeric: tabular-nums; }
+  .fh-order-summary__note { margin: var(--fh-space-3) 1.625rem 0; font-size: var(--fh-text-sm); line-height: var(--fh-leading-body); color: var(--fh-color-muted); text-wrap: pretty; }
+  .fh-order-summary__do { padding: var(--fh-space-5) var(--fh-space-3) var(--fh-space-3); }
+  .fh-order-summary__foot { margin: 0; padding: var(--fh-space-1) var(--fh-space-4) var(--fh-space-5); font-size: var(--fh-text-sm); line-height: 1.4; text-align: center; color: var(--fh-color-muted); }
+}

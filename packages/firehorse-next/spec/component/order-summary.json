@@ -1,0 +1,30 @@
+{
+  "id": "order-summary",
+  "code": "ORS",
+  "level": "component",
+  "name": "Order summary",
+  "plain": "Everything someone is about to buy, in one card that stays beside the steps: what it is, each price, what is due today and one button. Example: \"Agent, $1,495 a month. Set-up, Included. Due today, $0.\"",
+  "agent": "React: <OrderSummary id title sub photo={…} lines={[…]} due={{ label: \"Due today\", value: \"$0\", note: \"Then …\" }} action={<Button …/>} foot={…} />. A free line has tone=\"green\". What comes after today always stands in `note`.",
+  "a11y": {
+    "name": "An article named by its title.",
+    "role": "Native article, heading and definition list.",
+    "keyboard": "The button, then the link under it.",
+    "focus-management": "Focus stays where it is when a price changes.",
+    "live-updates": "What is due is a status: a screen reader hears the new amount when a choice changes it."
+  },
+  "classes": [
+    "fh-order-summary",
+    "fh-order-summary__do",
+    "fh-order-summary__due",
+    "fh-order-summary__foot",
+    "fh-order-summary__line",
+    "fh-order-summary__lines",
+    "fh-order-summary__name",
+    "fh-order-summary__note",
+    "fh-order-summary__sub",
+    "fh-order-summary__top",
+    "fh-order-summary__value"
+  ],
+  "tokens": {},
+  "css": "src/component/order-summary.css"
+}

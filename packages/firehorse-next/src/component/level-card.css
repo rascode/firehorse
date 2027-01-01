@@ -1,0 +1,10 @@
+@layer fh.component {
+  .fh-level-card { box-sizing: border-box; display: flex; flex-direction: column; min-inline-size: 0; overflow: clip; border-radius: var(--fh-radius-frame); background: var(--fh-color-raised); color: var(--fh-color-text); font-family: var(--fh-font-sans); }
+  .fh-level-card__art { display: grid; place-items: center; block-size: 13.5rem; padding: var(--fh-space-5) var(--fh-space-5) 0; }
+  .fh-level-card__art > img { display: block; inline-size: 80%; block-size: 100%; min-block-size: 0; object-fit: contain; }
+  .fh-level-card__words { flex: 1; padding: var(--fh-space-4) var(--fh-space-4) var(--fh-space-5); }
+  .fh-level-card__title { margin: 0; font: var(--fh-weight-head) var(--fh-text-figure) / 1.1 var(--fh-font-head); letter-spacing: var(--fh-tracking-display); }
+  .fh-level-card__text { margin: var(--fh-space-2) 0 0; font-size: var(--fh-text-md); line-height: 1.4; color: var(--fh-color-muted); text-wrap: pretty; }
+  .fh-level-card__rows { color: var(--fh-color-text); }
+  .fh-level-card__cost { display: grid; gap: var(--fh-space-3); padding: 0 var(--fh-space-4) var(--fh-space-4); }
+}

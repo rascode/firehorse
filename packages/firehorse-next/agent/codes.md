@@ -415,3 +415,51 @@ No version, size, shape, tone or option codes. Write `data-code="PAY"`.
 
 ## SLR Slider row (group, class fh-slider-row)
 No version, size, shape, tone or option codes. Write `data-code="SLR"`.
+
+## STC Story card (component, class fh-story-card)
+No version, size, shape, tone or option codes. Write `data-code="STC"`.
+
+## LVL Level card (component, class fh-level-card)
+No version, size, shape, tone or option codes. Write `data-code="LVL"`.
+
+## CMP Comparison table (component, class fh-compare)
+No version, size, shape, tone or option codes. Write `data-code="CMP"`.
+
+## TSM Testimonial (component, class fh-testimonial)
+No version, size, shape, tone or option codes. Write `data-code="TSM"`.
+
+## ORS Order summary (component, class fh-order-summary)
+No version, size, shape, tone or option codes. Write `data-code="ORS"`.
+
+## SHF Shelf (component, class fh-shelf)
+No version, size, shape, tone or option codes. Write `data-code="SHF"`.
+
+## TPH Photos that open a talk (component, class fh-talk-photos)
+No version, size, shape, tone or option codes. Write `data-code="TPH"`.
+
+## TRM Talk room (component, class fh-talk-room)
+No version, size, shape, tone or option codes. Write `data-code="TRM"`.
+
+## TPN Tone panel (component, class fh-tone-panel)
+No version, size, shape, tone or option codes. Write `data-code="TPN"`.
+
+## MOS Mosaic (component, class fh-mosaic)
+No version, size, shape, tone or option codes. Write `data-code="MOS"`.
+
+## SCF Screen frame (component, class fh-screen-frame)
+No version, size, shape, tone or option codes. Write `data-code="SCF"`.
+
+## PYR Portrait pyramid (component, class fh-pyramid)
+No version, size, shape, tone or option codes. Write `data-code="PYR"`.
+
+## ACD Access card (component, class fh-access-card)
+No version, size, shape, tone or option codes. Write `data-code="ACD"`.
+
+## LKT Linked tables (component, class fh-linked-tables)
+No version, size, shape, tone or option codes. Write `data-code="LKT"`.
+
+## ASP Ask panel (component, class fh-ask-panel)
+No version, size, shape, tone or option codes. Write `data-code="ASP"`.
+
+## UNF Unfolding rows (component, class fh-unfold)
+No version, size, shape, tone or option codes. Write `data-code="UNF"`.

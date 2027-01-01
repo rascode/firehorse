@@ -1,0 +1,15 @@
+@layer fh.component {
+  .fh-screen-frame { box-sizing: border-box; display: block; margin: 0; overflow: clip; padding: 0.625rem 0.625rem 0; border-radius: var(--fh-radius-frame) var(--fh-radius-frame) 0 0; background: var(--fh-on-fill-dark); box-shadow: 0 0 0 1px var(--fh-color-hairline), var(--fh-shadow-2); }
+  .fh-screen-frame[data-fh-kind="phone"] { padding: 0.5rem 0.5rem 0; border-radius: var(--fh-space-8) var(--fh-space-8) 0 0; }
+  .fh-screen-frame[data-fh-whole] { padding-block-end: 0.625rem; border-radius: var(--fh-radius-frame); }
+  .fh-screen-frame[data-fh-kind="phone"][data-fh-whole] { padding-block-end: 0.5rem; border-radius: var(--fh-space-8); }
+  .fh-screen-frame__page { position: relative; display: block; overflow: clip; inline-size: 100%; aspect-ratio: var(--_shape, 1.9); border-radius: var(--fh-radius-inner) var(--fh-radius-inner) 0 0; background: var(--fh-color-bg); }
+  .fh-screen-frame[data-fh-kind="phone"] .fh-screen-frame__page { --_shape: 0.55; border-radius: var(--fh-space-7) var(--fh-space-7) 0 0; }
+  .fh-screen-frame[data-fh-whole] .fh-screen-frame__page { border-radius: var(--fh-radius-inner); }
+  .fh-screen-frame[data-fh-kind="phone"][data-fh-whole] .fh-screen-frame__page { border-radius: var(--fh-space-7); }
+  .fh-screen-frame__page > img { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; object-position: 0 0; }
+  .fh-screen-frame__live { position: absolute; inset: 0 auto auto 0; inline-size: calc(100% / var(--_scale)); transform: scale(var(--_scale)); transform-origin: 0 0; container-type: inline-size; }
+  .fh-screen-frame__pair { position: relative; display: block; margin: 0; padding-inline-end: 9%; }
+  .fh-screen-frame__pair > :last-child { position: absolute; inset: auto 0 0 auto; inline-size: 21%; }
+  @container (max-width: 40rem) { .fh-screen-frame__pair { padding-inline-end: 0; } .fh-screen-frame__pair > :last-child { inline-size: 32%; } }
+}

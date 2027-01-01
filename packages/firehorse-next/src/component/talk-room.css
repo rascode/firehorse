@@ -1,0 +1,16 @@
+@layer fh.component {
+  .fh-talk-room { position: fixed; inset: auto; z-index: 20; box-sizing: border-box; inline-size: 30rem; max-inline-size: calc(100vw - 2rem); max-block-size: none; margin: 0; padding: 0; border: 0; overflow: visible; background: none; color: inherit; filter: drop-shadow(0 1.5rem 2rem var(--fh-color-photo-shade)); }
+  .fh-talk-room::backdrop { background: var(--fh-color-photo-shade); }
+  .fh-talk-room > section { max-block-size: calc(100dvh - 2rem); }
+  .fh-talk-room[data-fh-full] { inset: var(--_roomtop, 0) 0 auto; inline-size: 100%; max-inline-size: none; block-size: var(--_room, 100dvh); overflow: hidden; filter: none; background: var(--fh-color-surface); }
+  .fh-talk-room[data-fh-full] > section[data-fh-look] { block-size: 100%; max-block-size: none; border-radius: 0; }
+  .fh-talk-room[data-fh-full] > section > :last-child { padding-block-end: max(var(--fh-space-3), env(safe-area-inset-bottom, 0)); }
+  .fh-talk-room__grip { position: absolute; z-index: 6; inset: 0.5rem auto auto 50%; inline-size: 2.5rem; block-size: 0.3125rem; margin-inline-start: -1.25rem; border-radius: var(--fh-radius-pill); background: var(--fh-color-on-photo); opacity: 0.5; }
+  .fh-talk-room__bar { position: fixed; z-index: 19; inset: auto var(--fh-space-3) calc(var(--fh-space-3) + env(safe-area-inset-bottom, 0)); display: flex; align-items: center; gap: var(--fh-space-1); padding: 0.4375rem; border-radius: var(--fh-radius-pill); background: var(--fh-color-raised); color: var(--fh-color-text); font-family: var(--fh-font-sans); box-shadow: 0 0 0 1px var(--fh-color-hairline), var(--fh-shadow-2); animation: fh-talk-room-bar var(--fh-duration-slow) var(--fh-ease-unfold); --fh-avatar-ring: var(--fh-color-raised); }
+  .fh-talk-room__carry { flex: 1; display: flex; align-items: center; gap: var(--fh-space-3); min-inline-size: 0; padding: 0 var(--fh-space-3) 0 0; border: 0; border-radius: var(--fh-radius-pill); background: none; color: inherit; font: inherit; text-align: start; cursor: pointer; }
+  .fh-talk-room__carry > span:not([class]) { flex: 1; display: grid; font-size: var(--fh-text-lg); font-weight: var(--fh-weight-semibold); line-height: 1.25; }
+  .fh-talk-room__carry small { font-size: var(--fh-text-sm); font-weight: normal; color: var(--fh-color-muted); }
+  .fh-talk-room__end { display: grid; place-items: center; flex: none; inline-size: 2.75rem; block-size: 2.75rem; padding: 0; border: 0; border-radius: var(--fh-radius-pill); background: var(--fh-color-soft); color: inherit; cursor: pointer; }
+  @keyframes fh-talk-room-bar { from { transform: translateY(110%); } }
+  @media (prefers-reduced-motion: reduce) { .fh-talk-room__bar { animation: none; } }
+}
