@@ -1,0 +1,33 @@
+{
+  "id": "photo-viewer",
+  "code": "PHV",
+  "level": "component",
+  "name": "Photo viewer",
+  "plain": "One photo large on a dark screen, with the rest as small photos under it. Arrows, keys and a swipe move it, a double tap or the glass zooms, and a panel tells what the photo is. Example: \"Pier at dusk\", 3 of 12, with who took it and a button to download it.",
+  "agent": "React: <PhotoViewer photos at={3} open onClose onLike />. A PhotoWall brings its own, so use this alone only for a photo that is not in a wall. It is always dark, on light pages too.",
+  "a11y": {
+    "name": "The dialog is named \"Photos\"; each photo by what it shows.",
+    "role": "Native dialog with named buttons. The count reads \"3 of 12\".",
+    "keyboard": "Left and right arrows move, Home and End jump, plus zooms, I opens the details, Escape closes.",
+    "focus-management": "Focus goes into the dialog and back to the photo that opened it.",
+    "live-updates": "The count is a status, so a screen reader hears where it is."
+  },
+  "classes": [
+    "fh-photo-viewer",
+    "fh-photo-viewer__about",
+    "fh-photo-viewer__acts",
+    "fh-photo-viewer__bar",
+    "fh-photo-viewer__do",
+    "fh-photo-viewer__foot",
+    "fh-photo-viewer__in",
+    "fh-photo-viewer__info",
+    "fh-photo-viewer__slide",
+    "fh-photo-viewer__stage",
+    "fh-photo-viewer__title",
+    "fh-photo-viewer__track",
+    "fh-photo-viewer__turn",
+    "fh-photo-viewer__words"
+  ],
+  "tokens": {},
+  "css": "src/component/photo-viewer.css"
+}

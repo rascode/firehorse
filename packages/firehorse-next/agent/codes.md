@@ -463,3 +463,12 @@ No version, size, shape, tone or option codes. Write `data-code="ASP"`.
 
 ## UNF Unfolding rows (component, class fh-unfold)
 No version, size, shape, tone or option codes. Write `data-code="UNF"`.
+
+## PHL Photo label (group, class fh-photo-label)
+No version, size, shape, tone or option codes. Write `data-code="PHL"`.
+
+## PHW Photo wall (component, class fh-photo-wall)
+No version, size, shape, tone or option codes. Write `data-code="PHW"`.
+
+## PHV Photo viewer (component, class fh-photo-viewer)
+No version, size, shape, tone or option codes. Write `data-code="PHV"`.

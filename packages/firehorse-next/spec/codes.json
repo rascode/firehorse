@@ -1075,6 +1075,24 @@
       "name": "unfold",
       "plain": "Unfolding rows",
       "aliases": []
+    },
+    "PHL": {
+      "kind": "unit",
+      "name": "photo-label",
+      "plain": "Photo label",
+      "aliases": []
+    },
+    "PHW": {
+      "kind": "unit",
+      "name": "photo-wall",
+      "plain": "Photo wall",
+      "aliases": []
+    },
+    "PHV": {
+      "kind": "unit",
+      "name": "photo-viewer",
+      "plain": "Photo viewer",
+      "aliases": []
     }
   },
   "units": {
@@ -2024,6 +2042,24 @@
       "family": "unfold",
       "level": "component",
       "class": "fh-unfold",
+      "accepts": {}
+    },
+    "PHL": {
+      "family": "photo-label",
+      "level": "group",
+      "class": "fh-photo-label",
+      "accepts": {}
+    },
+    "PHW": {
+      "family": "photo-wall",
+      "level": "component",
+      "class": "fh-photo-wall",
+      "accepts": {}
+    },
+    "PHV": {
+      "family": "photo-viewer",
+      "level": "component",
+      "class": "fh-photo-viewer",
       "accepts": {}
     }
   }

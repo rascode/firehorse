@@ -128,7 +128,8 @@
       "photo-field",
       "price-line",
       "pay-ways",
-      "slider-row"
+      "slider-row",
+      "photo-label"
     ],
     "component": [
       "sidebar",
@@ -191,7 +192,9 @@
       "access-card",
       "linked-tables",
       "ask-panel",
-      "unfold"
+      "unfold",
+      "photo-wall",
+      "photo-viewer"
     ],
     "section": [
       "app-shell",
