@@ -471,24 +471,17 @@
     --fh-label-case: none;
     --fh-tracking-display: -0.03em;
   }
+  [data-fh-view="client"] {
+    --fh-label-case: none;
+    --fh-tracking-label: 0;
+  }
   [data-fh-view="rascode"] {
-    --fh-color-bg: #f6f6f5;
-    --fh-color-surface: #f6f6f5;
-    --fh-color-raised: #ffffff;
-    --fh-color-lifted: #ffffff;
-    --fh-color-panel: #ffffff;
-    --fh-color-field: #f6f6f5;
-    --fh-color-float: #ededeb;
     --fh-ticket-paper: #e0e0db;
     --fh-ticket-well: #f1f1ee;
     --fh-ticket-wait: #d6d6d6;
     --fh-ticket-lead: #161616;
     --fh-ticket-on-lead: #f0f0f0;
     --fh-ticket-touch: #e6dccb;
-  }
-  [data-fh-view="client"] {
-    --fh-label-case: none;
-    --fh-tracking-label: 0;
   }
   @media (prefers-reduced-motion: reduce) {
     :root {

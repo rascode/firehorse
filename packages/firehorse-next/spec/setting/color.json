@@ -3,7 +3,7 @@
   "level": "setting",
   "name": "Color",
   "plain": "The page, card and text colors, in a dark and a light version. Dark is the default, as in the canvas. Example: card text on a card is #f0f0f0 on #1b1b1a in dark.",
-  "agent": "Use only these custom properties for color. Never write a hex value in an element or group. Text goes on bg, surface or raised using text or muted. edge is the solid line around a control (3:1 needed); hairline is a decorative divider and carries no meaning. Set data-fh-tone=\"sky|green|amber|violet|red|pink\" on a piece to color it; the piece reads var(--fh-tone). data-fh-ground=\"paper\" on a website page gives the warm off-white ground with white cards. data-fh-view=\"editorial\" with data-fh-theme=\"light\" is the gallery look: white paper, black ink, one deep red, almost square corners, large capital titles. Two looks for a client's own chat: data-fh-view=\"letter\" (light, square, a serif voice; load Newsreader and Source Sans 3) and data-fh-view=\"portrait\" (warm, dark, round; load Bricolage Grotesque and Figtree). Put them on the element around the chat. The Rascode look: data-fh-view=\"rascode\" with data-fh-theme=\"light\" on the outermost element. Every value is a Firehorse value: the paper ground with white cards, Firehorse grays, and the Firehorse tones unchanged as the accents. Long tickets turn Firehorse gray with a near-black lead, and warm sand shows only as a small touch (the principal picker). Never put warm sand on a large area.",
+  "agent": "Use only these custom properties for color. Never write a hex value in an element or group. Text goes on bg, surface or raised using text or muted. edge is the solid line around a control (3:1 needed); hairline is a decorative divider and carries no meaning. Set data-fh-tone=\"sky|green|amber|violet|red|pink\" on a piece to color it; the piece reads var(--fh-tone). data-fh-ground=\"paper\" on a website page gives the warm off-white ground with white cards. data-fh-view=\"editorial\" with data-fh-theme=\"light\" is the gallery look: white paper, black ink, one deep red, almost square corners, large capital titles. Two looks for a client's own chat: data-fh-view=\"letter\" (light, square, a serif voice; load Newsreader and Source Sans 3) and data-fh-view=\"portrait\" (warm, dark, round; load Bricolage Grotesque and Figtree). Put them on the element around the chat. The Rascode look: data-fh-view=\"rascode\" with data-fh-theme=\"light\" on the outermost element. Every color is the Firehorse light theme, unchanged. Long tickets turn Firehorse gray with a near-black lead, and warm sand shows only as a small touch (the principal picker). Never put warm sand on a large area.",
   "a11y": {
     "contrast": "Every text pair in pairs is checked at 4.5:1 and every control edge at 3:1, in dark and light, by `npm run check`.",
     "scalable-units": "not applicable: colors have no size",
@@ -465,18 +465,6 @@
       "--fh-chat-mine": "#ff9248",
       "--fh-chat-mine-text": "#241006",
       "--fh-chat-round": "2.125rem"
-    },
-    "rascode": {
-      "--fh-color-bg": "#f6f6f5",
-      "--fh-color-surface": "#f6f6f5",
-      "--fh-color-raised": "#ffffff",
-      "--fh-color-lifted": "#ffffff",
-      "--fh-color-panel": "#ffffff",
-      "--fh-color-field": "#f6f6f5",
-      "--fh-color-float": "#ededeb"
     }
-  },
-  "lookThemes": {
-    "rascode": "light"
   }
 }
